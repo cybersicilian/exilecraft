@@ -8,7 +8,7 @@
   "quark:wraith"
  ],
  "quark:crab": {
-  "kind": "creature",
+  "kind": "critter",
   "habitat": [
    "#minecraft:is_beach"
   ],
@@ -27,7 +27,7 @@
   "behaviour": "Tamed with bones; fetches what you drop and carries it in its mouth."
  },
  "quark:stoneling": {
-  "kind": "creature",
+  "kind": "critter",
   "habitat": [
    "minecraft:overworld"
   ],

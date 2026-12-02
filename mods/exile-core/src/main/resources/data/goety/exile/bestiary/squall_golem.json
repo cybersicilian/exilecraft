@@ -1,0 +1,19 @@
+{
+  "entity": "goety:squall_golem",
+  "kind": "creature",
+  "act": 6,
+  "level": 30,
+  "habitat": [
+    "goety:wind_shrine",
+    "minecraft:overworld"
+  ],
+  "drops": "goety:entities/squall_golem",
+  "weaknesses": [
+    "blunt"
+  ],
+  "resistances": [
+    "blades"
+  ],
+  "lore": "exile_bestiary.account.goety.squall_golem",
+  "behaviour": "exile_core.bestiary.goety.squall_golem.behaviour"
+}

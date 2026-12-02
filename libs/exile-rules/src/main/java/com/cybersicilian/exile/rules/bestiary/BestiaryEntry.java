@@ -32,9 +32,9 @@ import java.util.Set;
 public record BestiaryEntry(String entity, Kind kind, int act, int level, List<String> habitat, String drops,
                             List<String> weaknesses, List<String> resistances, List<String> prey, List<String> flees,
                             String lore, String behaviour, List<Stage> stages) {
-    /** What a creature is to the book: it picks the default stages and how the page is drawn. */
+    /** What a creature is to the book: it picks the default stages and how the page is drawn. A critter fits a jar, a cage or a bucket. */
     public enum Kind {
-        MONSTER, BOSS, CREATURE, TOWNSFOLK;
+        MONSTER, BOSS, CREATURE, CRITTER, TOWNSFOLK;
 
         public String id() { return name().toLowerCase(Locale.ROOT); }
     }
@@ -70,6 +70,7 @@ public record BestiaryEntry(String entity, Kind kind, int act, int level, List<S
             Kind.MONSTER, new int[] {1, 5, 10, 20, 30},
             Kind.BOSS, new int[] {1, 2, 3, 5, 8},
             Kind.CREATURE, new int[] {1, 3, 5, 10, 15},
+            Kind.CRITTER, new int[] {1, 3, 5, 10, 15},
             Kind.TOWNSFOLK, new int[] {1, 2, 3, 4, 5});
 
     public BestiaryEntry {

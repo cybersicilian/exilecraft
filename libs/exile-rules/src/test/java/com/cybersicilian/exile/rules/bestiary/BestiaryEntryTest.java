@@ -44,6 +44,14 @@ class BestiaryEntryTest {
     }
 
     @Test
+    void aCritterFillsLikeACreature() {
+        BestiaryEntry e = BestiaryEntry.parse("{\"entity\": \"tide:carp\", \"kind\": \"critter\", \"habitat\": [\"#minecraft:is_river\"]}");
+        assertEquals(Kind.CRITTER, e.kind());
+        assertEquals(List.of(), e.problems());
+        assertEquals(BestiaryEntry.defaultStages(Kind.CREATURE), BestiaryEntry.defaultStages(Kind.CRITTER));
+    }
+
+    @Test
     void stagesFillWithStudies() {
         BestiaryEntry e = BestiaryEntry.parse(RING);
         assertEquals(EnumSet.noneOf(Field.class), e.revealed(0, 0, false));

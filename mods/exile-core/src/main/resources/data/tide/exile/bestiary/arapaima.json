@@ -1,0 +1,13 @@
+{
+  "entity": "tide:arapaima",
+  "kind": "critter",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#c:is_jungle",
+    "#c:is_swamp"
+  ],
+  "drops": "tide:entities/arapaima",
+  "lore": "exile_bestiary.account.tide.arapaima",
+  "behaviour": "exile_core.bestiary.tide.arapaima.behaviour"
+}

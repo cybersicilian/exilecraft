@@ -52,6 +52,19 @@ class SystemaTest {
     }
 
     @Test
+    void aFormCountsForThePageOfItsSpecies() {
+        Systema s = new Systema(Map.of(), Map.of("minecraft:wolf", "Canis lupus", "ars:summon_wolf", "Canis lupus",
+                "a:elephant", "Loxodonta africana", "b:elephant", "Loxodonta africana", "c:elephant", "Loxodonta africana",
+                "a:peddler", "Homo sapiens", "a:wayfarer", "Homo sapiens", "b:priest", "Homo sapiens"));
+        List<String> pages = List.of("minecraft:wolf", "b:elephant", "a:elephant", "a:peddler", "a:wayfarer");
+        assertEquals("minecraft:wolf", s.page("ars:summon_wolf", pages).orElseThrow());
+        assertEquals("b:elephant", s.page("b:elephant", pages).orElseThrow());
+        assertEquals("a:elephant", s.page("c:elephant", pages).orElseThrow());
+        assertTrue(s.page("b:priest", pages).isEmpty(), "one stranger is not another");
+        assertTrue(s.page("d:unnamed", pages).isEmpty());
+    }
+
+    @Test
     void findsMalformedNamesUnknownGeneraAndATangledTree() {
         Systema s = Systema.parse("""
                 {

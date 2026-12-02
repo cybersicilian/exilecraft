@@ -1,0 +1,12 @@
+{
+  "entity": "tide:dragon_fish",
+  "kind": "critter",
+  "act": 8,
+  "level": 40,
+  "habitat": [
+    "minecraft:the_end"
+  ],
+  "drops": "tide:entities/dragon_fish",
+  "lore": "exile_bestiary.account.tide.dragon_fish",
+  "behaviour": "exile_core.bestiary.tide.dragon_fish.behaviour"
+}

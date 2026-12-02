@@ -1,0 +1,12 @@
+{
+  "entity": "goety:hostile_zombie_vindicator",
+  "kind": "monster",
+  "act": 5,
+  "level": 42,
+  "habitat": [
+    "minecraft:mansion"
+  ],
+  "drops": "goety:entities/hostile_zombie_vindicator",
+  "lore": "exile_bestiary.account.goety.hostile_zombie_vindicator",
+  "behaviour": "exile_core.bestiary.goety.hostile_zombie_vindicator.behaviour"
+}

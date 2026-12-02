@@ -1,6 +1,6 @@
 {
   "entity": "minecraft:fox",
-  "kind": "creature",
+  "kind": "critter",
   "act": 1,
   "habitat": [
     "#minecraft:is_taiga",

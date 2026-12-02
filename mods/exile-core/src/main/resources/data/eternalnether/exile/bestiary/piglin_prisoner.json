@@ -1,0 +1,12 @@
+{
+  "entity": "eternalnether:piglin_prisoner",
+  "kind": "creature",
+  "act": 4,
+  "level": 20,
+  "habitat": [
+    "eternalnether:catacomb"
+  ],
+  "drops": "eternalnether:entities/piglin_prisoner",
+  "lore": "exile_bestiary.account.eternalnether.piglin_prisoner",
+  "behaviour": "exile_core.bestiary.eternalnether.piglin_prisoner.behaviour"
+}

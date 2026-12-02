@@ -1,0 +1,13 @@
+{
+  "entity": "wildernature:beaver",
+  "kind": "creature",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "minecraft:river",
+    "#minecraft:is_river"
+  ],
+  "drops": "wildernature:entities/beaver",
+  "lore": "exile_bestiary.account.wildernature.beaver",
+  "behaviour": "exile_core.bestiary.wildernature.beaver.behaviour"
+}

@@ -1,0 +1,12 @@
+{
+  "entity": "wildernature:minisheep",
+  "kind": "creature",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "minecraft:meadow"
+  ],
+  "drops": "wildernature:entities/minisheep",
+  "lore": "exile_bestiary.account.wildernature.minisheep",
+  "behaviour": "exile_core.bestiary.wildernature.minisheep.behaviour"
+}

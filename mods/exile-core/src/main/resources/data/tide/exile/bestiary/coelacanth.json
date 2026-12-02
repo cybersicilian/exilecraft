@@ -1,0 +1,12 @@
+{
+  "entity": "tide:coelacanth",
+  "kind": "critter",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#minecraft:is_deep_ocean"
+  ],
+  "drops": "tide:entities/coelacanth",
+  "lore": "exile_bestiary.account.tide.coelacanth",
+  "behaviour": "exile_core.bestiary.tide.coelacanth.behaviour"
+}

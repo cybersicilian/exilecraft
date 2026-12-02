@@ -16,7 +16,7 @@ but `MobCategory.MISC`) that have no page.
 | Field | Required | Meaning |
 | --- | --- | --- |
 | `entity` | yes | The entity type id, `namespace:path` |
-| `kind` | no (`monster`) | `monster`, `boss`, `creature` or `townsfolk`: picks the default stages and the page's look |
+| `kind` | no (`monster`) | `monster`, `boss`, `creature`, `critter` (an animal that fits a jar, a cage or a bucket) or `townsfolk`: picks the default stages, the page's look and the filter it answers to |
 | `act` | no (0) | The act the creature belongs to, 0 to 12 |
 | `level` | no (act x 10, at least 1) | Its usual Exile level, 1 to 100. A monster spawned with Core's `exile_core:level` tag shows that instead |
 | `habitat` | yes | One id or a list: dimensions, biomes or structures where it is found, or `#` biome or structure tags. It also decides whether a world shows the page at all (below), so list every place |
@@ -70,7 +70,7 @@ Defaults when `stages` is left out, trimmed to the fields the entry has:
 | --- | --- |
 | monster | 1, 5, 10, 20, 30 |
 | boss | 1, 2, 3, 5, 8 |
-| creature | 1, 3, 5, 10, 15 |
+| creature, critter | 1, 3, 5, 10, 15 |
 | townsfolk | 1, 2, 3, 4, 5 |
 
 Exploration speeds the fill: each study counts for `1 + exploration.bestiary` (the skill's flat bonus, +50% at 99),
@@ -184,6 +184,18 @@ isn't studied, or when two mods have the same animal and neither is the parent, 
 nest a new variant, give it its parent's species in `species.csv`. `ledger/client/ListFold` draws and remembers the
 folding, for any Ledger list.
 
+## Every creature, and its forms
+
+Every creature in the pack has a page: what hunts you, what you tame, what a jar, a cage or a bucket holds, the fish in
+the water, what a spell raises. One page a species: a form that shares a page's scientific name and has none of its own
+(a caterpillar, a chrysalis, a summoned copy, a size, a colour) counts its studies on that page (`Systema.page`, read by
+`BestiaryBook.of`). Where several pages share the name, it is the one whose id the form's builds on, else vanilla's, else
+none (one stranger is not another). A form that fights or lives in its own way (a queen, a boss, a caste with a job) gets
+a page.
+
+Left out on purpose: what is cut or hidden in the ledger (Ars familiars, Immersive Engineering's gunners), what nothing in
+the pack spawns (the zombie horse, Twilight Forest's Adherent, cubes and plateau placeholder), and things with a body
+that are not creatures (`NOT_MOBS` in `gen_systema.py`).
 
 ## Which creatures a world shows
 

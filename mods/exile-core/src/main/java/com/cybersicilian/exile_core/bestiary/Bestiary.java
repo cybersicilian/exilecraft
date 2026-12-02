@@ -72,12 +72,14 @@ public final class Bestiary {
     }
 
     /**
-     * Records {@code n} studies of an entity type (fewer with a head injury, {@link #dazed}). Each stage newly reached pays its first (once per player and page
-     * stage, however the stage was reached) with a page-turn sound. Returns false when the entity has no page.
+     * Records {@code n} studies of an entity type (fewer with a head injury, {@link #dazed}), on its own page or its
+     * species' ({@link BestiaryBook#of}). Each stage newly reached pays its first (once per player and page
+     * stage, however the stage was reached) with a page-turn sound. Returns false when it has neither page.
      */
     public static boolean study(ServerPlayer player, ResourceLocation entity, int n) {
-        BestiaryEntry entry = BestiaryBook.get(entity).orElse(null);
+        BestiaryEntry entry = BestiaryBook.of(entity).orElse(null);
         if (entry == null || n <= 0) return false;
+        entity = ResourceLocation.parse(entry.entity());
         n = dazed(player, n);   // a hurt head learns less from what it sees (#242)
         if (n <= 0) return true;
         double fill = fillSpeed(player);

@@ -1,0 +1,19 @@
+{
+  "entity": "irons_spellbooks:citadel_keeper",
+  "kind": "monster",
+  "act": 5,
+  "level": 42,
+  "habitat": [
+    "irons_spellbooks:citadel",
+    "irons_spellbooks:ancient_battleground"
+  ],
+  "drops": "irons_spellbooks:entities/citadel_keeper",
+  "weaknesses": [
+    "blunt"
+  ],
+  "resistances": [
+    "fire"
+  ],
+  "lore": "exile_bestiary.account.irons_spellbooks.citadel_keeper",
+  "behaviour": "exile_core.bestiary.irons_spellbooks.citadel_keeper.behaviour"
+}

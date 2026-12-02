@@ -1,0 +1,12 @@
+{
+  "entity": "meadow:umbra_cow",
+  "kind": "creature",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#minecraft:has_structure/woodland_mansion"
+  ],
+  "drops": "meadow:entities/umbra_cow",
+  "lore": "exile_bestiary.account.meadow.umbra_cow",
+  "behaviour": "exile_core.bestiary.meadow.umbra_cow.behaviour"
+}

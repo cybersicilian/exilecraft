@@ -1,0 +1,15 @@
+{
+  "entity": "goety:apostle",
+  "kind": "boss",
+  "act": 7,
+  "level": 55,
+  "habitat": [
+    "minecraft:the_nether"
+  ],
+  "drops": "goety:entities/apostle",
+  "resistances": [
+    "fire"
+  ],
+  "lore": "exile_bestiary.account.goety.apostle",
+  "behaviour": "exile_core.bestiary.goety.apostle.behaviour"
+}

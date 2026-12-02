@@ -1,0 +1,18 @@
+{
+  "entity": "legendary_monsters:frostbitten_golem",
+  "kind": "boss",
+  "act": 5,
+  "level": 36,
+  "habitat": [
+    "legendary_monsters:frostbitten_temple"
+  ],
+  "drops": "legendary_monsters:entities/frostbitten_golem",
+  "weaknesses": [
+    "fire"
+  ],
+  "resistances": [
+    "cold"
+  ],
+  "lore": "exile_bestiary.account.legendary_monsters.frostbitten_golem",
+  "behaviour": "exile_core.bestiary.legendary_monsters.frostbitten_golem.behaviour"
+}

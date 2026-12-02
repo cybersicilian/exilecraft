@@ -1,0 +1,12 @@
+{
+  "entity": "celestisynth:traverser",
+  "kind": "monster",
+  "act": 7,
+  "level": 58,
+  "habitat": [
+    "minecraft:fortress"
+  ],
+  "drops": "celestisynth:entities/traverser",
+  "lore": "exile_bestiary.account.celestisynth.traverser",
+  "behaviour": "exile_core.bestiary.celestisynth.traverser.behaviour"
+}

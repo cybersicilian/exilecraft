@@ -1,0 +1,12 @@
+{
+  "entity": "terramity:pink_fairy",
+  "kind": "critter",
+  "act": 1,
+  "level": 5,
+  "habitat": [
+    "#minecraft:is_overworld",
+    "terramity:fairy_fountain"
+  ],
+  "lore": "exile_bestiary.account.terramity.pink_fairy",
+  "behaviour": "exile_core.bestiary.terramity.pink_fairy.behaviour"
+}

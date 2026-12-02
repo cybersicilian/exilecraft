@@ -6,9 +6,10 @@ and behaviour lines are exile_core.bestiary.<ns>.<path>.lore and .behaviour in C
 
 A generator builds a Table (its species, a loot lookup and the namespaces it owns) and calls run(table, check). The
 table owns every page and every bestiary lang key in its namespaces: a species dropped from the table loses its page
-and keys on the next run, so two tables must not share a namespace. Everything else in the lang file is left as it is,
-in its order. A table gives a new page its first words and leaves the ones already written alone (the lang file is
-where they are edited), as it does a page's `prey` and `flees`.
+and keys on the next run, so two tables must not share a namespace. A page whose lore is an account
+(exile_bestiary.account.*, docs/bestiary.md) was written by hand: it and its lines are left alone, as is everything
+else in the lang file, in its order. A table gives a new page its first words and leaves the ones already written alone
+(the lang file is where they are edited), as it does a page's `prey` and `flees`.
 
     python3 tools/progression/bestiary_pages.py [--check]
 
@@ -22,11 +23,13 @@ from typing import Callable, Iterable
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
 CORE = os.path.join(ROOT, "mods/exile-core/src/main/resources/data")
 LANG = os.path.join(ROOT, "mods/exile-core/src/main/resources/assets/exile_core/lang/en_us.json")
-KINDS = ("monster", "boss", "creature", "townsfolk")
+KINDS = ("monster", "boss", "creature", "critter", "townsfolk")
 DAMAGE = ("blunt", "blades", "piercing", "ranged", "fire", "cold", "lightning")  # the kinds docs/bestiary.md names
 MAX_ACT = 12
 MAX_LEVEL = 100
 SUFFIXES = ("lore", "behaviour")
+ACCOUNTS = os.path.join(ROOT, "mods/exile-core/src/main/resources/assets/exile_bestiary/lang/en_us.json")
+ACCOUNT = "exile_bestiary.account."  # a page whose lore starts with this is written by hand
 KEPT = ("prey", "flees")  # written by hand on the page, not in a table
 
 
@@ -132,11 +135,14 @@ def plan(table: Table, lang: dict[str, str]) -> tuple[dict[str, str], list[str],
     if errors:
         sys.exit(f"{table.label}: " + "; ".join(errors))
     pages = {page_file(s.id): dumps(page(s, table.has_loot(s.id))) for s in table.species}
-    delete = sorted(f for ns in table.owned() for f in glob.glob(os.path.join(CORE, ns, "exile/bestiary/*.json"))
-                    if f not in pages)
+    others = {f: json.loads(read(f)) for ns in table.owned()
+              for f in glob.glob(os.path.join(CORE, ns, "exile/bestiary/*.json")) if f not in pages}
+    by_hand = {f: p for f, p in others.items() if p.get("lore", "").startswith(ACCOUNT)}
+    delete = sorted(others.keys() - by_hand.keys())
+    keep = {p[x] for p in by_hand.values() for x in SUFFIXES if x in p}
     wanted = {s.key(x): line for s in table.species for x, line in zip(SUFFIXES, (s.lore, s.behaviour))}
     owned_key = re.compile(r"exile_core\.bestiary\.(%s)\.[^.]+\.(lore|behaviour)" % "|".join(map(re.escape, table.owned())))
-    new_lang = {k: v for k, v in lang.items() if k in wanted or not owned_key.fullmatch(k)}
+    new_lang = {k: v for k, v in lang.items() if k in wanted or k in keep or not owned_key.fullmatch(k)}
     new_lang.update({k: v for k, v in wanted.items() if k not in lang})
     return pages, delete, new_lang
 
@@ -177,8 +183,8 @@ def cli(make_table: Callable[[], Table], argv: Iterable[str] | None = None) -> N
 
 
 def unresolved() -> list[str]:
-    """Every Core page whose lore or behaviour key is missing from Core's lang file."""
-    lang = json.loads(read(LANG) or "{}")
+    """Every Core page whose lore or behaviour key is missing from Core's lang file or the accounts'."""
+    lang = json.loads(read(LANG) or "{}") | json.loads(read(ACCOUNTS) or "{}")
     out = []
     for f in sorted(glob.glob(os.path.join(CORE, "*/exile/bestiary/*.json"))):
         with open(f, encoding="utf-8") as src:

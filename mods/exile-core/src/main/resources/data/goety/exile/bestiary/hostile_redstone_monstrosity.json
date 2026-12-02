@@ -1,0 +1,19 @@
+{
+  "entity": "goety:hostile_redstone_monstrosity",
+  "kind": "boss",
+  "act": 6,
+  "level": 50,
+  "habitat": [
+    "goety:ominous_blacksmith"
+  ],
+  "drops": "goety:entities/hostile_redstone_monstrosity",
+  "weaknesses": [
+    "blunt"
+  ],
+  "resistances": [
+    "blades",
+    "fire"
+  ],
+  "lore": "exile_bestiary.account.goety.hostile_redstone_monstrosity",
+  "behaviour": "exile_core.bestiary.goety.hostile_redstone_monstrosity.behaviour"
+}

@@ -1,0 +1,12 @@
+{
+  "entity": "minetorio:charger",
+  "kind": "monster",
+  "act": 5,
+  "level": 36,
+  "habitat": [
+    "minecraft:overworld",
+    "minetorio:biter_dimension"
+  ],
+  "lore": "exile_bestiary.account.minetorio.charger",
+  "behaviour": "exile_core.bestiary.minetorio.charger.behaviour"
+}

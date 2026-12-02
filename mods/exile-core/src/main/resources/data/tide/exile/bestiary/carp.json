@@ -1,0 +1,12 @@
+{
+  "entity": "tide:carp",
+  "kind": "critter",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#minecraft:is_river"
+  ],
+  "drops": "tide:entities/carp",
+  "lore": "exile_bestiary.account.tide.carp",
+  "behaviour": "exile_core.bestiary.tide.carp.behaviour"
+}

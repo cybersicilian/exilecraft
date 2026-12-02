@@ -1,6 +1,6 @@
 {
   "entity": "species:birt",
-  "kind": "creature",
+  "kind": "critter",
   "act": 0,
   "level": 1,
   "habitat": [

@@ -1,0 +1,12 @@
+{
+  "entity": "goety:crone",
+  "kind": "boss",
+  "act": 5,
+  "level": 36,
+  "habitat": [
+    "goety:blighted_shack"
+  ],
+  "drops": "goety:entities/crone",
+  "lore": "exile_bestiary.account.goety.crone",
+  "behaviour": "exile_core.bestiary.goety.crone.behaviour"
+}

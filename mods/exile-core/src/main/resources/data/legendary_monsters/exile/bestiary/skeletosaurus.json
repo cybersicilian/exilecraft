@@ -1,0 +1,19 @@
+{
+  "entity": "legendary_monsters:skeletosaurus",
+  "kind": "boss",
+  "act": 5,
+  "level": 36,
+  "habitat": [
+    "minecraft:soul_sand_valley",
+    "legendary_monsters:skeletosaurus_nest"
+  ],
+  "drops": "legendary_monsters:entities/skeletosaurus",
+  "weaknesses": [
+    "blunt"
+  ],
+  "resistances": [
+    "piercing"
+  ],
+  "lore": "exile_bestiary.account.legendary_monsters.skeletosaurus",
+  "behaviour": "exile_core.bestiary.legendary_monsters.skeletosaurus.behaviour"
+}

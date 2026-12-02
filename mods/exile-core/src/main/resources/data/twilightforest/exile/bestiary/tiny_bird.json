@@ -1,6 +1,6 @@
 {
   "entity": "twilightforest:tiny_bird",
-  "kind": "creature",
+  "kind": "critter",
   "act": 4,
   "habitat": [
     "twilightforest:clearing",

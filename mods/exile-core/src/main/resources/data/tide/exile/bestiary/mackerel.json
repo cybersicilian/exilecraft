@@ -1,0 +1,12 @@
+{
+  "entity": "tide:mackerel",
+  "kind": "critter",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#minecraft:is_ocean"
+  ],
+  "drops": "tide:entities/mackerel",
+  "lore": "exile_bestiary.account.tide.mackerel",
+  "behaviour": "exile_core.bestiary.tide.mackerel.behaviour"
+}

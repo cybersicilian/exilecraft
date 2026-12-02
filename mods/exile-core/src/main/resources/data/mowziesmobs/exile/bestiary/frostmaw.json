@@ -1,0 +1,18 @@
+{
+  "entity": "mowziesmobs:frostmaw",
+  "kind": "boss",
+  "act": 5,
+  "level": 36,
+  "habitat": [
+    "mowziesmobs:frostmaw_spawn"
+  ],
+  "drops": "mowziesmobs:entities/frostmaw",
+  "weaknesses": [
+    "fire"
+  ],
+  "resistances": [
+    "cold"
+  ],
+  "lore": "exile_bestiary.account.mowziesmobs.frostmaw",
+  "behaviour": "exile_core.bestiary.mowziesmobs.frostmaw.behaviour"
+}

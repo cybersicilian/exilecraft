@@ -1,0 +1,12 @@
+{
+  "entity": "goety:warlock",
+  "kind": "monster",
+  "act": 5,
+  "level": 42,
+  "habitat": [
+    "goety:mangrove_tower"
+  ],
+  "drops": "goety:entities/warlock",
+  "lore": "exile_bestiary.account.goety.warlock",
+  "behaviour": "exile_core.bestiary.goety.warlock.behaviour"
+}

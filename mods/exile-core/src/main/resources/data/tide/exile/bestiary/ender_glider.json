@@ -1,0 +1,12 @@
+{
+  "entity": "tide:ender_glider",
+  "kind": "critter",
+  "act": 8,
+  "level": 40,
+  "habitat": [
+    "minecraft:the_end"
+  ],
+  "drops": "tide:entities/ender_glider",
+  "lore": "exile_bestiary.account.tide.ender_glider",
+  "behaviour": "exile_core.bestiary.tide.ender_glider.behaviour"
+}

@@ -1,0 +1,12 @@
+{
+  "entity": "legendary_monsters:fractured_apostle",
+  "kind": "monster",
+  "act": 7,
+  "level": 55,
+  "habitat": [
+    "legendary_monsters:collapsed_kingdom"
+  ],
+  "drops": "legendary_monsters:entities/fractured_apostle",
+  "lore": "exile_bestiary.account.legendary_monsters.fractured_apostle",
+  "behaviour": "exile_core.bestiary.legendary_monsters.fractured_apostle.behaviour"
+}

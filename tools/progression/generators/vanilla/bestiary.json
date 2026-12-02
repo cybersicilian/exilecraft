@@ -16,12 +16,12 @@
     "behaviour": "Eats grass to regrow its wool after shearing, takes any dye, and breeds on wheat. Gives mutton for meals, wool for cloth, and leaves night soil for the soil each time it is fed."
   },
   "minecraft:chicken": {
-    "kind": "creature",
+    "kind": "critter",
     "lore": "The common farm bird. Its feathers fletch arrows.",
     "behaviour": "Lays an egg every five to ten minutes, flaps to slow its fall, and breeds on seeds. Gives eggs and poultry for meals, and feathers for fletching and the Archery and Featherfall brews."
   },
   "minecraft:rabbit": {
-    "kind": "creature",
+    "kind": "critter",
     "lore": "A small, quick animal that eats crops.",
     "behaviour": "Bolts when approached, raids carrot crops, and breeds on carrots, golden carrots or dandelions; its coat matches its biome. Gives lean meat, hide for fur linings, and a foot for the Hare's draught."
   },
@@ -43,7 +43,7 @@
     "behaviour": "Born only when a horse and a donkey breed; tamed like a horse, it takes a chest of fifteen stacks and cannot breed itself. Gives leather."
   },
   "minecraft:cat": {
-    "kind": "creature",
+    "kind": "critter",
     "habitat": ["#minecraft:village"],
     "lore": "Cats live in villages, and some choose to follow people.",
     "behaviour": "Tamed with raw cod or salmon; a tame cat asleep on your bed may leave a morning gift such as string, a feather, rabbit hide or a phantom membrane. Creepers and phantoms keep away from it."
@@ -54,7 +54,7 @@
     "behaviour": "Tamed with bones; a tame wolf follows, sits on command, attacks what you attack, and wears armour made from armadillo scutes. Wild packs hunt sheep, rabbits, foxes and skeletons, and keep clear of llamas. A wild wolf gives fur for cold-weather linings."
   },
   "minecraft:bat": {
-    "kind": "creature",
+    "kind": "critter",
     "lore": "Lives in dark caves and avoids light.",
     "behaviour": "Roosts upside down on cave ceilings and flutters about at random when woken; it drops nothing, and fits a jar or cage."
   },
@@ -64,17 +64,17 @@
     "behaviour": "Drifts in oceans and rivers and squirts a cloud of ink when hurt. Gives ink sacs for writing ink and black dye."
   },
   "minecraft:cod": {
-    "kind": "creature",
+    "kind": "critter",
     "lore": "A schooling fish of cooler seas.",
     "behaviour": "Swims in schools in temperate and cold oceans, can be scooped into a bucket, and flops to death on land. Gives fish for meals and bone meal for the soil; like every fish it follows the water's temperature."
   },
   "minecraft:salmon": {
-    "kind": "creature",
+    "kind": "critter",
     "lore": "A fish that swims from the sea into rivers.",
     "behaviour": "Swims in small schools in rivers and cold oceans and can be scooped into a bucket. Gives fatty fish for meals and bone meal for the soil."
   },
   "minecraft:bee": {
-    "kind": "creature",
+    "kind": "critter",
     "habitat": ["minecraft:plains", "minecraft:sunflower_plains", "minecraft:forest", "minecraft:flower_forest", "minecraft:birch_forest", "minecraft:old_growth_birch_forest", "minecraft:meadow", "minecraft:cherry_grove", "minecraft:mangrove_swamp"],
     "lore": "Wild bees nest in oak, birch and cherry trees. Smoke calms the nest.",
     "behaviour": "Pollinates flowers, speeds the crops it flies over, and fills its nest with honey; it stings anyone who angers it and soon dies of it. A campfire under the nest lets you take honey and comb in peace, for meals, mead and wax."
@@ -88,7 +88,7 @@
     "behaviour": "Built by hand; it throws snowballs at hostile mobs, which only push most of them back but hurt blazes. It leaves snow where it walks, melts in warm biomes and rain, and is a cheap yard guard and a source of snow."
   },
   "minecraft:fox": {
-    "kind": "creature",
+    "kind": "critter",
     "job": "proposed",
     "lore": "Sleeps by day, hunts at night and takes items off the ground.",
     "behaviour": "Sleeps by day and hunts chickens, rabbits and fish at night; it picks up and carries items, eats sweet berries, and pounces into snow. A fox bred from a pair you fed trusts you and attacks what attacks you."
@@ -99,13 +99,13 @@
     "behaviour": "Glows in dark underground water and dims for a while when hurt. Gives glow ink sacs, for glowing signs and the Shine and Veil brews."
   },
   "minecraft:tropical_fish": {
-    "kind": "creature",
+    "kind": "critter",
     "job": "proposed",
     "lore": "Brightly coloured reef fish.",
     "behaviour": "Swims in warm oceans, lush caves and mangrove swamps in thousands of colour patterns; one scooped into a bucket keeps in a tank as decor. Gives a poor raw meal and bone meal for the soil."
   },
   "minecraft:pufferfish": {
-    "kind": "creature",
+    "kind": "critter",
     "job": "proposed",
     "lore": "A fish that swells with spines. It is poisonous to eat.",
     "behaviour": "Puffs up when a player or mob comes near and poisons whatever touches it; eaten, it brings poison, hunger and nausea. Gives bone meal for the soil."
@@ -122,18 +122,18 @@
     "behaviour": "Lays eggs on its home beach, which hatch mostly at night; zombies seek out and trample them. A hatchling drops a turtle scute when it grows up, and the turtle breeds on seagrass."
   },
   "minecraft:axolotl": {
-    "kind": "creature",
+    "kind": "critter",
     "job": "proposed",
     "lore": "Lives in flooded caves, hunts fish and plays dead when hurt.",
     "behaviour": "Hunts fish, squid, drowned and guardians underwater, plays dead to heal, and dries out on land; when you kill what it was fighting, you may gain Regeneration. An underwater ally, caught in a bucket and bred on tropical fish."
   },
   "minecraft:frog": {
-    "kind": "creature",
+    "kind": "critter",
     "lore": "Eats small slimes and magma cubes.",
     "behaviour": "Its colour follows the climate it grew up in; it eats small slimes, which leave a slime ball, and small magma cubes, which leave a froglight in the frog's colour. Breeds on slime balls and lays frogspawn."
   },
   "minecraft:tadpole": {
-    "kind": "creature",
+    "kind": "critter",
     "job": "proposed",
     "from": ["minecraft:frog"],
     "lore": "The young of frogs. The climate it grows up in sets the kind of frog.",
@@ -151,12 +151,12 @@
     "behaviour": "Hatched from a sniffer egg brushed out of warm ocean ruins, it sniffs out and digs up torchflower seeds and pitcher pods from grass, dirt and moss. Breeds on torchflower seeds and lays another egg."
   },
   "minecraft:armadillo": {
-    "kind": "creature",
+    "kind": "critter",
     "lore": "Rolls into its shell when scared. Brushing it gives scutes.",
     "behaviour": "Rolls up when hurt or when a player sprints close, and sheds a scute every five to ten minutes; brushing it gives one at once. Scutes make wolf armour and the Ironskin brew, and are an armour plating modifier."
   },
   "minecraft:allay": {
-    "kind": "creature",
+    "kind": "critter",
     "habitat": ["minecraft:pillager_outpost", "minecraft:mansion"],
     "lore": "A small flying spirit, often caged by pillagers. A freed one collects items for you.",
     "behaviour": "Hand it an item and it gathers matching items nearby and brings them to you, or to a note block played near it. It dances to a jukebox, and an amethyst shard given while it dances makes a second allay."
@@ -174,13 +174,13 @@
     "behaviour": "Leaps high, rams mobs and players off ledges, and loses a horn when it rams stone, logs, packed ice or ore; it can be milked. Gives milk for cheese and the Musk draught, and horns for tool handles, bow limbs and the Titan brew."
   },
   "minecraft:parrot": {
-    "kind": "creature",
+    "kind": "critter",
     "job": "proposed",
     "lore": "Copies the sounds of nearby creatures, including hostile ones.",
     "behaviour": "Tamed with seeds, it rides on your shoulder, dances to a jukebox and mimics the hostile mobs nearby, which warns you of them; a cookie poisons it. Gives feathers."
   },
   "minecraft:ocelot": {
-    "kind": "creature",
+    "kind": "critter",
     "job": "proposed",
     "lore": "A wild cat of the jungle. Creepers avoid it.",
     "behaviour": "Shy; it comes to trust a player who holds raw cod or salmon and stands still, and then stops running. It hunts chickens and baby turtles, and creepers and phantoms flee from it, so it guards a camp."

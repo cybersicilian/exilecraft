@@ -1,0 +1,19 @@
+{
+  "entity": "goety:rattled",
+  "kind": "monster",
+  "act": 5,
+  "level": 42,
+  "habitat": [
+    "#minecraft:is_overworld"
+  ],
+  "drops": "goety:entities/rattled",
+  "weaknesses": [
+    "blunt"
+  ],
+  "resistances": [
+    "lightning",
+    "piercing"
+  ],
+  "lore": "exile_bestiary.account.goety.rattled",
+  "behaviour": "exile_core.bestiary.goety.rattled.behaviour"
+}

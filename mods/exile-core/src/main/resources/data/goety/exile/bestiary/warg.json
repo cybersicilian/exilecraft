@@ -1,0 +1,11 @@
+{
+  "entity": "goety:warg",
+  "kind": "creature",
+  "act": 5,
+  "level": 25,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "lore": "exile_bestiary.account.goety.warg",
+  "behaviour": "exile_core.bestiary.goety.warg.behaviour"
+}

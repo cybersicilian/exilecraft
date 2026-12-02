@@ -1,0 +1,12 @@
+{
+  "entity": "tide:sailfish",
+  "kind": "critter",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#minecraft:is_ocean"
+  ],
+  "drops": "tide:entities/sailfish",
+  "lore": "exile_bestiary.account.tide.sailfish",
+  "behaviour": "exile_core.bestiary.tide.sailfish.behaviour"
+}

@@ -1,0 +1,12 @@
+{
+  "entity": "tide:elytrout",
+  "kind": "critter",
+  "act": 8,
+  "level": 40,
+  "habitat": [
+    "minecraft:the_end"
+  ],
+  "drops": "tide:entities/elytrout",
+  "lore": "exile_bestiary.account.tide.elytrout",
+  "behaviour": "exile_core.bestiary.tide.elytrout.behaviour"
+}

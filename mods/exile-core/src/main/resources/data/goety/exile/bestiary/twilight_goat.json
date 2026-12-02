@@ -1,0 +1,11 @@
+{
+  "entity": "goety:twilight_goat",
+  "kind": "creature",
+  "act": 5,
+  "level": 25,
+  "habitat": [
+    "#minecraft:is_mountain"
+  ],
+  "lore": "exile_bestiary.account.goety.twilight_goat",
+  "behaviour": "exile_core.bestiary.goety.twilight_goat.behaviour"
+}

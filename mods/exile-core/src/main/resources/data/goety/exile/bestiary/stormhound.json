@@ -1,0 +1,14 @@
+{
+  "entity": "goety:stormhound",
+  "kind": "creature",
+  "act": 5,
+  "level": 25,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "resistances": [
+    "lightning"
+  ],
+  "lore": "exile_bestiary.account.goety.stormhound",
+  "behaviour": "exile_core.bestiary.goety.stormhound.behaviour"
+}

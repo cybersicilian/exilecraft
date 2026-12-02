@@ -1,0 +1,11 @@
+{
+  "entity": "farmers_spell:foodgeist",
+  "kind": "creature",
+  "act": 3,
+  "level": 15,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "lore": "exile_bestiary.account.farmers_spell.foodgeist",
+  "behaviour": "exile_core.bestiary.farmers_spell.foodgeist.behaviour"
+}

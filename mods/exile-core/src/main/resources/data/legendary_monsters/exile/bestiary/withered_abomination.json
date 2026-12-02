@@ -1,0 +1,18 @@
+{
+  "entity": "legendary_monsters:withered_abomination",
+  "kind": "boss",
+  "act": 6,
+  "level": 45,
+  "habitat": [
+    "legendary_monsters:soul_fortress_remains"
+  ],
+  "drops": "legendary_monsters:entities/withered_abomination",
+  "weaknesses": [
+    "blunt"
+  ],
+  "resistances": [
+    "fire"
+  ],
+  "lore": "exile_bestiary.account.legendary_monsters.withered_abomination",
+  "behaviour": "exile_core.bestiary.legendary_monsters.withered_abomination.behaviour"
+}

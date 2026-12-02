@@ -1,0 +1,18 @@
+{
+  "entity": "irons_spellbooks:fire_boss",
+  "kind": "boss",
+  "act": 5,
+  "level": 36,
+  "habitat": [
+    "irons_spellbooks:citadel"
+  ],
+  "drops": "irons_spellbooks:entities/fire_boss",
+  "weaknesses": [
+    "cold"
+  ],
+  "resistances": [
+    "fire"
+  ],
+  "lore": "exile_bestiary.account.irons_spellbooks.fire_boss",
+  "behaviour": "exile_core.bestiary.irons_spellbooks.fire_boss.behaviour"
+}

@@ -1,0 +1,12 @@
+{
+  "entity": "goety:minister",
+  "kind": "monster",
+  "act": 5,
+  "level": 42,
+  "habitat": [
+    "goety:dark_manor"
+  ],
+  "drops": "goety:entities/minister",
+  "lore": "exile_bestiary.account.goety.minister",
+  "behaviour": "exile_core.bestiary.goety.minister.behaviour"
+}

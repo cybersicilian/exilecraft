@@ -1,0 +1,12 @@
+{
+  "entity": "tide:slimy_salmon",
+  "kind": "critter",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#c:is_swamp"
+  ],
+  "drops": "tide:entities/slimy_salmon",
+  "lore": "exile_bestiary.account.tide.slimy_salmon",
+  "behaviour": "exile_core.bestiary.tide.slimy_salmon.behaviour"
+}

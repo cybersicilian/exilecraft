@@ -1,6 +1,6 @@
 {
   "entity": "minecraft:pufferfish",
-  "kind": "creature",
+  "kind": "critter",
   "act": 1,
   "habitat": [
     "minecraft:deep_lukewarm_ocean",

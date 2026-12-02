@@ -1,0 +1,12 @@
+{
+  "entity": "tide:aquathorn",
+  "kind": "critter",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "minecraft:monument"
+  ],
+  "drops": "tide:entities/aquathorn",
+  "lore": "exile_bestiary.account.tide.aquathorn",
+  "behaviour": "exile_core.bestiary.tide.aquathorn.behaviour"
+}

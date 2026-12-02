@@ -1,0 +1,23 @@
+{
+  "entity": "monsterexpansion:ignathos",
+  "kind": "boss",
+  "act": 3,
+  "level": 20,
+  "habitat": [
+    "#minecraft:is_forest",
+    "minecraft:stony_peaks",
+    "minecraft:windswept_hills",
+    "minecraft:windswept_gravelly_hills",
+    "minecraft:windswept_forest",
+    "monsterexpansion:ignathos_structure"
+  ],
+  "drops": "monsterexpansion:entities/ignathos",
+  "weaknesses": [
+    "cold"
+  ],
+  "resistances": [
+    "fire"
+  ],
+  "lore": "exile_bestiary.account.monsterexpansion.ignathos",
+  "behaviour": "exile_core.bestiary.monsterexpansion.ignathos.behaviour"
+}

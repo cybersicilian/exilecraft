@@ -1,0 +1,12 @@
+{
+  "entity": "goety:wavewhisperer",
+  "kind": "creature",
+  "act": 6,
+  "level": 30,
+  "habitat": [
+    "#minecraft:is_ocean"
+  ],
+  "drops": "goety:entities/wavewhisperer",
+  "lore": "exile_bestiary.account.goety.wavewhisperer",
+  "behaviour": "exile_core.bestiary.goety.wavewhisperer.behaviour"
+}

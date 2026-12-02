@@ -1,0 +1,12 @@
+{
+  "entity": "tide:darkness_eater",
+  "kind": "critter",
+  "act": 7,
+  "level": 35,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "drops": "tide:entities/darkness_eater",
+  "lore": "exile_bestiary.account.tide.darkness_eater",
+  "behaviour": "exile_core.bestiary.tide.darkness_eater.behaviour"
+}

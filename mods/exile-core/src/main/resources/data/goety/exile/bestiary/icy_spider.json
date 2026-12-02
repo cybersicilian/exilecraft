@@ -1,0 +1,18 @@
+{
+  "entity": "goety:icy_spider",
+  "kind": "monster",
+  "act": 5,
+  "level": 42,
+  "habitat": [
+    "goety:crypt"
+  ],
+  "drops": "goety:entities/icy_spider",
+  "weaknesses": [
+    "fire"
+  ],
+  "resistances": [
+    "cold"
+  ],
+  "lore": "exile_bestiary.account.goety.icy_spider",
+  "behaviour": "exile_core.bestiary.goety.icy_spider.behaviour"
+}

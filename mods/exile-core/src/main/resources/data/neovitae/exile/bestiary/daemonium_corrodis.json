@@ -1,0 +1,12 @@
+{
+  "entity": "neovitae:daemonium_corrodis",
+  "kind": "monster",
+  "act": 7,
+  "level": 58,
+  "habitat": [
+    "neovitae:dungeon"
+  ],
+  "drops": "neovitae:entities/daemonium_corrodis",
+  "lore": "exile_bestiary.account.neovitae.daemonium_corrodis",
+  "behaviour": "exile_core.bestiary.neovitae.daemonium_corrodis.behaviour"
+}

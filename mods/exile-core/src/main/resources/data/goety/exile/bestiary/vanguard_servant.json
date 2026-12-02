@@ -1,0 +1,17 @@
+{
+  "entity": "goety:vanguard_servant",
+  "kind": "creature",
+  "act": 5,
+  "level": 25,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "weaknesses": [
+    "blunt"
+  ],
+  "resistances": [
+    "piercing"
+  ],
+  "lore": "exile_bestiary.account.goety.vanguard_servant",
+  "behaviour": "exile_core.bestiary.goety.vanguard_servant.behaviour"
+}

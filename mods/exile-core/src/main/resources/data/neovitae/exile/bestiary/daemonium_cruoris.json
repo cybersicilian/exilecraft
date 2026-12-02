@@ -1,0 +1,12 @@
+{
+  "entity": "neovitae:daemonium_cruoris",
+  "kind": "monster",
+  "act": 7,
+  "level": 58,
+  "habitat": [
+    "neovitae:dungeon"
+  ],
+  "drops": "neovitae:entities/daemonium_cruoris",
+  "lore": "exile_bestiary.account.neovitae.daemonium_cruoris",
+  "behaviour": "exile_core.bestiary.neovitae.daemonium_cruoris.behaviour"
+}

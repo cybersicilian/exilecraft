@@ -8,12 +8,22 @@ Abyssopiscis ululans,arm,Pinna metronomica,keeps time for a bar that never ends
 Abyssopiscis vorax,head,Auris aquatica,takes a tossed pebble for an invitation
 Abyssopiscis vorax,mouth,Os insatiabile,"has tried the boat, preferred the oars"
 Abyssopiscis vorax,tail,Cauda propellens,"idle at the shore, resentful"
+Acipenser sturio,head,Rostrum antiquum,same pattern since the great lizards
+Acipenser sturio,mouth,Os telescopicum,"lowered on request, toothless"
+Acipenser sturio,back,Scuta quinque,"five rows of armour, no known enemy"
+Acipenser sturio,tail,Cauda heterocerca,"borrowed from a shark, not returned"
 Actias aurea,eye,Oculus lucernae,saw a lantern once and thinks of no other
 Actias aurea,wing,Aurum fixum,"gilt, and does not come off on the jar"
 Actias aurea,tail,Cauda glacialis,"trails in the spray, and has never iced"
 Actias luna,mouth,Os nullum,"left out, to save weight"
 Actias luna,belly,Viaticum septenum,"provisions for a week, and no plans after"
 Actias luna,tail,Cauda decipiens,"spins, and is what the bat gets"
+Aculeovermis stalactiticus,head,Caput dissimulans,"passes for a rock, until greeted"
+Aculeovermis stalactiticus,back,Spina stalactitica,"hangs upward, against all precedent"
+Aculeovermis stalactiticus,leg,Pedes plures,"counted twice, with two results"
+Advena stellaris,head,Vultus mutabilis,"glad, sad or afraid, one at a time"
+Advena stellaris,arm,Manus salutatrix,"waves at anyone, and at some lamps"
+Advena stellaris,back,Stellae dorsales,"four known charts, all of elsewhere"
 Aedes crepuscularis,head,Capita plurima,"several hundred, all of one mind"
 Aedes crepuscularis,mouth,Proboscides gregariae,"one dinner, shared without discussion"
 Aedes crepuscularis,wing,Susurrus communis,"the whine, pitched for the small hours"
@@ -24,6 +34,13 @@ Aegithalos caudatus japonicus,tail,Cauda manubrium,"handle, as on a small white 
 Aenocyon dirus,head,Cranium fossile,of a kind otherwise met with in rock
 Aenocyon dirus,mouth,Dentes ossifragi,treats bone as the crust
 Aenocyon dirus,foot,Pes seriatus,"leaves one track, with eleven more inside it"
+Aenocyon triceps,head,Capita trigemina,"three, and a single opinion"
+Aenocyon triceps,mouth,Ora ignivoma,"always full, which is poor manners"
+Aenocyon triceps,neck,Cervix ramosa,branches before anyone can object
+Aenocyon triceps,tail,Cauda residua,"one left, of the three put in"
+Aenocyon vargus,mouth,Dens gladiator,"holds a sword, by the right end"
+Aenocyon vargus,back,Dorsum praelatum,broadened on promotion
+Aenocyon vargus,leg,Crus murifugum,treats a wall as a suggestion
 Aglais io,eye,Oculus verus,"the real one, which nobody remembers"
 Aglais io,wing,Ocelli mendaces,"four eyes, none of which can see"
 Aglais io,back,Vena stridens,"the hiss comes from here, not the mouth"
@@ -64,6 +81,25 @@ Anas platyrhynchos,tail,Cauda inversa,the part on view while dining
 Anax junius,eye,Oculus universus,"thirty thousand lenses, all on the same gnat"
 Anax junius,wing,Alae quattuor,"four, each with its own view of the wind"
 Anax junius,leg,Corbis cruralis,"a basket of legs, closed around lunch"
+Anguilla cavernicola,head,Caput cunei,"if this fits, the rest has agreed to"
+Anguilla cavernicola,back,Vertebrae superfluae,one joint for each bend ahead
+Anguilla cavernicola,belly,Venter compressus,"holds one small meal, lengthwise"
+Anguilla cavernicola,tail,Cauda valedicens,the part usually described
+Anguilla petrophaga,mouth,Os voragineum,room in it for the rest of the eel
+Anguilla petrophaga,belly,Ventriculus lapidum,"digests the floor, slowly"
+Anguilla petrophaga,tail,Cauda flagellaris,"the rest of the fish, by courtesy"
+Animopiscis iratus,eye,Oculus infensus,already knows who did it
+Animopiscis iratus,mouth,Dentes ultores,settle an account of unknown date
+Animopiscis iratus,back,Spina irata,"raised at birth, not since lowered"
+Animopiscis iratus,tail,Cauda querula,beats out the grievance in full
+Animopiscis marcidus,eye,Oculus superstes,the last organ to be informed
+Animopiscis marcidus,arm,Pinna contagiosa,a handshake is not advised
+Animopiscis marcidus,back,Spina residua,all that stayed when the rest left
+Animopiscis marcidus,belly,Venter subductus,"withdrawn, forwarding address unknown"
+Animopiscis textilis,eye,Lumen textum,"two glowing knots, tied by nobody"
+Animopiscis textilis,back,Textura animata,"plain weave, one thread pulled"
+Animopiscis textilis,belly,Sutura ventralis,closed from the inside
+Animopiscis textilis,tail,Fimbria caudalis,"frayed, never hemmed"
 Anobium turricola,head,Frons pulsans,"knocks, from the inside"
 Anobium turricola,mouth,Terebra parietalis,"makes its own doors, and no windows"
 Anobium turricola,belly,Venter carminatus,glows faintly after a good wall
@@ -86,6 +122,9 @@ Aptenodytes forsteri,foot,Pes incubans,"also a nest, which limits walking"
 Ara macao,eye,Iris pulsans,widens when about to repeat something
 Ara macao,mouth,Lingua aliena,"fluent in creeper, accent excellent"
 Ara macao,belly,Argilla medicata,lined with river bank
+Arachnocampa luminosa,mouth,Filum pendulum,"seventy lines out, and no rod"
+Arachnocampa luminosa,belly,Abdomen pellucidum,"transparent, and so keeps no secrets"
+Arachnocampa luminosa,tail,Lucerna caudalis,"a lamp, turned down after meals"
 Araneus carminis,eye,Oculi rubentes,lit from a common supply
 Araneus carminis,belly,Abdomen machinale,hums on the same note as the tower
 Araneus carminis,leg,Crura carminea,"eight, by imitation"
@@ -95,15 +134,38 @@ Araneus cavernarum,leg,Crus subterraneum,knows which prop is about to go
 Araneus dumeti,eye,Oculi diurni,"eight, all of them early risers"
 Araneus dumeti,back,Dorsum topiarium,"clipped twice yearly, by instinct"
 Araneus dumeti,leg,Crus sarmentosum,indistinguishable from twig until it waves
+Araneus genetrix,eye,Oculi parentales,"eight, to watch four hundred children"
+Araneus genetrix,mouth,Chelicera materna,poisons even those past caring
+Araneus genetrix,belly,Abdomen matronale,"a nursery, with the doors left open"
+Araneus genetrix,leg,Crus circumiens,walks in circles while the children dine
 Araneus gigas,eye,Oculi octoni,"see everything, admire none of it"
 Araneus gigas,belly,Fusus posterior,never loses the thread
 Araneus gigas,leg,Crus scansorium,treats the ceiling as another floor
+Araneus glacialis,mouth,Chelicera algida,"numbs first, by way of apology"
+Araneus glacialis,belly,Glandula glacialis,spins icicles where thread was expected
+Araneus glacialis,leg,Crura pruinifera,"frost forms outward, marrow last"
 Araneus gregarius,mouth,Chelicera pusilla,"bites little, then there are the others"
 Araneus gregarius,back,Dorsum sequax,immediately behind it is another spider
 Araneus gregarius,leg,Crura minuta,"eight each, eight hundred per visit"
+Araneus ossifer,mouth,Os iaculans,"spits splinters, and whittles the next"
+Araneus ossifer,back,Thorax ossuarius,"many donors, none consulted"
+Araneus ossifer,leg,Femur alienum,"a thigh bone, on its ninth owner"
+Araneus pruinosus,mouth,Morsus torpifer,"bites once, and then has time"
+Araneus pruinosus,back,Dorsum canum,"hoar frost, combed to the left"
+Araneus pruinosus,foot,Tarsus nivalis,"eight snowshoes, worn from birth"
 Araneus rex,head,Corona ocularis,"a crown of eyes, all facing subjects"
 Araneus rex,back,Sella regalis,"saddle, hollowed by long occupancy"
 Araneus rex,leg,Columna gradiens,eight columns in search of a portico
+Araneus textor,eye,Oculi cauti,"eight, all looking for the way out"
+Araneus textor,belly,Fusus torquens,throws the whole skein at once
+Araneus textor,leg,Crus regrediens,the backward stride is the longer
+Araneus verrucosus,mouth,Os novem momentorum,nine seconds to make an impression
+Araneus verrucosus,belly,Verruca ambulans,a wart that has left home
+Araneus verrucosus,leg,Crus revertens,"knows the way back, and what happens there"
+Arapaima gigas,head,Caput paternum,goes dark when the children visit
+Arapaima gigas,mouth,Lingua ossea,"bone, for use on other fish"
+Arapaima gigas,back,Squama bilaminata,"hard outside, corrugated within"
+Arapaima gigas,belly,Vesica spirans,"a float, retrained as a lung"
 Archilochus colubris,mouth,Lingua bifida,laps faster than the flower can object
 Archilochus colubris,wing,Ala invisibilis,known chiefly by its hum
 Archilochus colubris,belly,Cor praeceps,idles at a gallop
@@ -117,9 +179,43 @@ Ariolimax columbianus,tail,Cauda lubrica,"where it was, for the next several hou
 Armadillidium vulgare,back,Testudo plena,"shuts all round, leaving no one to speak to"
 Armadillidium vulgare,belly,Branchiae terrestres,"gills, and a long way from the sea"
 Armadillidium vulgare,leg,Crura quattuordecim,"fourteen, put away in under a second"
+Armatura antiqua,head,Somnus armatus,snores in an older dialect
+Armatura antiqua,arm,Ancora terrestris,holds fast to nothing in reach
+Armatura antiqua,belly,Costae externae,"worn over the armour, as a courtesy"
+Armatura antiqua,foot,Pes expergefactus,the last part to be told
+Armatura ferrea,head,Visor severus,creaks before it frowns
+Armatura ferrea,arm,Securis maxima,needs a moment after every swing
+Armatura ferrea,back,Hiatus dorsalis,the one thing the smith left out
+Armatura ferrea,foot,Pes praenuntius,the floor is told in advance
+Armatura inquieta,head,Galea insomnis,the visor stays down out of tact
+Armatura inquieta,arm,Scutum praevium,"shield first, spirit after"
+Armatura inquieta,belly,Cavum honorabile,"empty, and buttoned to the neck"
+Armatura inquieta,leg,Ocrea resonans,"rings when it kneels, so it stands"
+Armatura maledicta,head,Caput stipitis,"a knob, and it has noticed"
+Armatura maledicta,arm,Cubitus suspectus,was bent the other way this morning
+Armatura maledicta,back,Dorsum positum,"holds a pose, nursing a reason"
+Armatura maledicta,foot,Basis lignea,"one leg, three screws, no mercy"
 Armatura oblita,head,Galea sine incola,a helmet with no forwarding address
 Armatura oblita,arm,Brachium ponderis,arrives late but arrives entirely
 Armatura oblita,back,Dorsum immemor,the rust is older than most languages
+Armatura obsessa,eye,Lumen galeae,"cold light, standing orders"
+Armatura obsessa,neck,Collare vacuum,"the wind speaks here, briefly"
+Armatura obsessa,arm,Gladius perseverans,on the second day of an old siege
+Armatura obsessa,foot,Sabaton iterans,climbs stairs no longer there
+Armatura regia,head,Corona interior,"the oath thinks, the helm agrees"
+Armatura regia,arm,Spatha animarum,a sword with a congregation
+Armatura regia,back,Pallium regium,trails two steps behind the tragedy
+Armatura regia,leg,Crus triplex,"jointed for kneeling, out of practice"
+Armatura vigilans,head,Cassis sedens,"sits when unseen, denies it"
+Armatura vigilans,arm,Hasta securis,a spear that could not decide
+Armatura vigilans,back,Latus reservatum,keeps a place on the left
+Armatura vigilans,leg,Crus stationarium,has outstood the doorway
+Aspergicauda vulgaris,mouth,Os vulgare,"opens on everything, closes on most"
+Aspergicauda vulgaris,back,Squama portuensis,"local colour, disputed one port along"
+Aspergicauda vulgaris,tail,Cauda aspergens,wets the front row
+Asterias cadens,mouth,Os praecipitans,"underneath, and so first to hit the sea"
+Asterias cadens,arm,Radius cadens,"five, each with its own landing in mind"
+Asterias cadens,back,Dorsum adustum,singed on the way down
 Asterias rubens,mouth,Gaster eversus,goes out to meals
 Asterias rubens,arm,Bracchium quintum,opinions differ on which is the fifth
 Asterias rubens,foot,Pes ambulacralis,"hundreds, hydraulic, in no hurry"
@@ -138,6 +234,18 @@ Aurelia abyssicola,belly,Lampas tactilis,"lit by contact, like some scholars"
 Aurelia aurita,head,Cerebrum nullum,"no brain, and no decline in five ages"
 Aurelia aurita,arm,Tentaculum dimissum,"hangs down, and hopes"
 Aurelia aurita,belly,Stomachus pellucidus,"lunch, on view"
+Aurelia lucifera,head,Umbella lucida,a ceiling lamp without a ceiling
+Aurelia lucifera,mouth,Os centrale,"entrance and exit, by turns"
+Aurelia lucifera,arm,Tentaculum hospitale,stings out of politeness only
+Aurelia lucifera,belly,Annuli quaterni,"four pale horseshoes, and no horse"
+Aurelia solaris,head,Discus solaris,"rises at night, an old disagreement"
+Aurelia solaris,mouth,Os eclipticum,"dark spot in the middle, normal"
+Aurelia solaris,arm,Cirrus aureus,"trails warmth, or the idea of it"
+Aurelia solaris,back,Testa radiata,the one jelly with a hard outlook
+Aurivulpes stellata,eye,Oculus aurisensus,blind to people behind a nugget
+Aurivulpes stellata,mouth,Bucca thesauraria,"a strongroom, with berry stains"
+Aurivulpes stellata,foot,Pes refugus,leaves before the rest agrees
+Aurivulpes stellata,tail,Cauda argentaria,fluffs in the presence of money
 Azaleptera florens,head,Stamen frontale,"has the pollen, and is willing to use it"
 Azaleptera florens,wing,Petala volantia,"in bloom, and therefore airborne"
 Azaleptera florens,leg,Radices plicatae,"roots, folded until wanted"
@@ -163,6 +271,9 @@ Bathypterois tripodis,eye,Oculus formalis,kept for the sake of symmetry
 Bathypterois tripodis,arm,Pinna palpatrix,reads the current like small print
 Bathypterois tripodis,belly,Crura ventralia,"stilts, grown against the damp"
 Bathypterois tripodis,tail,Cauda tertia,"the third leg, promoted from tail"
+Bellibranchia pugnax,mouth,Os lacessens,has never once declined
+Bellibranchia pugnax,neck,Branchia bellica,"flared, by way of declaration"
+Bellibranchia pugnax,back,Cicatrix ordinata,"scars, worn in order of campaign"
 Betulavis loquax,head,Antenna lucifera,"sends, receives, gossips"
 Betulavis loquax,wing,Ala rotunda,"lifts it, to general surprise"
 Betulavis loquax,belly,Corpus pomiforme,"rolls, if set down carelessly"
@@ -185,12 +296,27 @@ Bombyx mori,wing,Alae honorariae,"retained by title, the duties having lapsed"
 Bos taurus,eye,Oculus placidus,"has seen the gate, and is thinking about it"
 Bos taurus,mouth,Ruminatio profunda,on its second opinion of the grass
 Bos taurus,belly,Quattuor camerae,"four rooms, with a corridor for seconds"
+Bos taurus alatus,eye,Oculus imperturbatus,"regards the abyss, and chews"
+Bos taurus alatus,wing,Ala insufficiens,has not read the calculations
+Bos taurus alatus,foot,Ungula pendula,"dangles, as if waiting for a floor"
+Bos taurus distortus,head,Cornua discordia,"point two ways, neither of them up"
+Bos taurus distortus,mouth,Os mycetophagum,"has tried grass, and found it loud"
+Bos taurus distortus,back,Pellis cyanea,"the colour of dinner, worn outside"
 Bos taurus floriferus,eye,Oculus heliotropus,"follows the sun, as do the buttercups"
 Bos taurus floriferus,mouth,Os abstinens,"eats around the flowers, as a courtesy"
 Bos taurus floriferus,back,Pratum portatile,"a meadow, taken along"
 Bos taurus fungiferus,eye,Oculus fulguratus,has seen lightning from the inside
 Bos taurus fungiferus,mouth,Os mycophilum,grazes the relatives of its passenger
 Bos taurus fungiferus,back,Mycelium dorsale,the fungus considers this the ground
+Bos taurus lanatus,head,Cornu latissimum,wide enough to hold doors for others
+Bos taurus lanatus,eye,Oculus velatus,"presumed, behind the fringe"
+Bos taurus lanatus,back,Tunica duplex,"two coats, and nowhere to hang either"
+Bos taurus pacificatus,eye,Oculus praepositus,someone else is looking out of it
+Bos taurus pacificatus,mouth,Os mellitum,"hums, with the lips closed"
+Bos taurus pacificatus,belly,Alvearium bovinum,"a hive, in the second stomach"
+Bos taurus umbrosus,eye,Oculi bini,all that is seen of it after supper
+Bos taurus umbrosus,back,Pellis umbrosa,"absorbs light, and some of the rain"
+Bos taurus umbrosus,foot,Ungula discreta,set down with consideration
 Brachylagus idahoensis,head,Auricula modica,ears kept in scale with expectations
 Brachylagus idahoensis,foot,Pes domificus,"builds its own house, unlike its cousins"
 Brachylagus idahoensis,tail,Cauda omissa,"very nearly left off, and not missed"
@@ -200,12 +326,26 @@ Breviceps macrops,leg,Crus abbreviatum,reaches the ground and stops there
 Bruta dentata,head,Auris gregaria,takes offence on behalf of all
 Bruta dentata,mouth,Dentes antecedentes,"tusks, arriving slightly ahead"
 Bruta dentata,back,Scapulae immodicae,where the rest of the animal is kept
+Bubalus bubalis,head,Cornu falcatum,"swept back, for going under branches"
+Bubalus bubalis,back,Crusta lutea,"mud, put on daily, never taken off"
+Bubalus bubalis,foot,Ungula palustris,"splayed, and at home in soup"
 Bubo bubo,head,Cornua plumea,"neither horns nor ears, ask no further"
 Bubo bubo,neck,Collum rotatorium,stops one quarter short of unscrewing
 Bubo bubo,wing,Ala tacita,noise omitted at the leading edge
 Bufo distortus,eye,Oculus distortus,follows the fly past the usual limits
 Bufo distortus,mouth,Lingua praelonga,"rewinds, given time"
 Bufo distortus,back,Glandula parotoidea,"the diagnostic wart, do not remove"
+Buthus occitanus,arm,Pedipalpus prehensor,"holds the introduction, then holds on"
+Buthus occitanus,back,Dorsum gestans,"seats thirty, standing room at the front"
+Buthus occitanus,tail,Telson deliberatum,"the last word, held over the head"
+Cacofatua susurrans,head,Auris indiscreta,keeps every secret for an hour
+Cacofatua susurrans,mouth,Os discordans,"two whispers at once, in disagreement"
+Cacofatua susurrans,arm,Digitus furax,"takes the crust, leaves the guilt"
+Cacofatua susurrans,wing,Ala foliacea,"a leaf by day, an alibi by night"
+Caelipiscis uranius,head,Vultus solemnis,looks as though it had been consulted
+Caelipiscis uranius,arm,Pinna rubens,"blushes, at nothing on record"
+Caelipiscis uranius,back,Squama calendaris,scales that keep to a lunar month
+Caelipiscis uranius,tail,Cauda velata,"trails veils, for the moon's benefit"
 Caiman crocodilus,eye,Crista ocularis,"a bony bridge, for spectacles not supplied"
 Caiman crocodilus,mouth,Os nutricium,"a cradle, with seventy-odd teeth"
 Caiman crocodilus,tail,Cauda natatrix,where all the swimming is done
@@ -218,6 +358,22 @@ Camelus dromedarius,back,Gibbus adiposus,"fat, and corrected by hand in most cop
 Caniacus saccharinus,mouth,Dens saccharosus,"the sweet tooth, in the literal sense"
 Caniacus saccharinus,arm,Uncus menthae,"a hook, minty to the last"
 Caniacus saccharinus,leg,Crura alternantia,"four for running, two for the argument"
+Canis ater,eye,Oculus praesagus,"an omen, usually of itself"
+Canis ater,mouth,Morsus nuntius,first news of the wolf
+Canis ater,back,Pellis evanescens,goes out like a candle at the scent
+Canis ater fulmineus,mouth,Dens electricus,completes the circuit
+Canis ater fulmineus,back,Pili erecti,on end since birth
+Canis ater fulmineus,tail,Cauda fulgurata,"forks, just before it strikes"
+Canis ater gehennae,mouth,Os damnatorium,has the list by heart
+Canis ater gehennae,belly,Fornax costalis,"a grate, seen between the ribs"
+Canis ater gehennae,foot,Pes exustor,leaves tracks that want putting out
+Canis ater hibernus,mouth,Gingiva caerulea,"blue, the only colour carried"
+Canis ater hibernus,back,Pellis hibernalis,"the winter coat, and the only one issued"
+Canis ater hibernus,foot,Palma nivalis,has never once sunk
+Canis familiaris,head,Naris bipartita,"left for strangers, right for supper"
+Canis familiaris,eye,Musculus supplex,"lifts the brow, lowers the resistance"
+Canis familiaris,foot,Pes fossor,"digs, forgets the reason, digs on"
+Canis familiaris,tail,Cauda dextrorsa,"wags right for friends, left for doubts"
 Canis infernalis,mouth,Os flammiferum,"lights what it bites, as an afterthought"
 Canis infernalis,back,Pellis candens,"warm to the hand, then very warm"
 Canis infernalis,tail,Cauda scintillans,"wags in sparks, when pleased"
@@ -243,6 +399,9 @@ Cantor susurrans,leg,Crura excelsa,has never met a lintel it liked
 Capra hircus,head,Frons arietans,the first part to arrive
 Capra hircus,eye,Pupilla horizontalis,keeps the horizon straight when it is not
 Capra hircus,foot,Ungula bisulca,"two toes, which disagree usefully"
+Capra vespertina,head,Cornua vesperi,"put on at dusk, and into people"
+Capra vespertina,mouth,Os vicarium,stands in for the horns
+Capra vespertina,foot,Ungula ominosa,heard on the roof beforehand
 Caprisuga nocturna,eye,Oculus testium,glows in the accounts of all witnesses
 Caprisuga nocturna,mouth,Dentes potorii,"drinks, and leaves the rest of the goat"
 Caprisuga nocturna,back,Spinae nudae,"spines, hair having been declined"
@@ -253,6 +412,19 @@ Carbunculus pendens,mouth,Os supinum,"opens down, so meals must come up"
 Carbunculus pendens,arm,Tentaculum demissum,"lowered daily, like a flag"
 Carbunculus pendens,belly,Moles carnea,"the lump, from which it takes its airs"
 Carbunculus pendens,foot,Discus tectorius,considers the ceiling the floor
+Carcharhinus leucas,head,Rostrum pulsator,"knocks first, then comes in"
+Carcharhinus leucas,mouth,Os sine discrimine,sends nothing back to the kitchen
+Carcharhinus leucas,belly,Renes ambidextri,"kidneys, briefed for either water"
+Carcharhinus leucas,tail,Cauda adversa,goes upstream as a matter of principle
+Carcharhinus umbra,mouth,Dens tenebrosus,longer than the animal is thick
+Carcharhinus umbra,back,Cutis umbratilis,"thin as dusk, and tears like it"
+Carcharhinus umbra,tail,Cauda vacui,"pushes against nothing, and advances"
+Carcharias taurus,eye,Oculus malae famae,"mild, and never believed"
+Carcharias taurus,mouth,Dentes indiscreti,on view even when the mouth is closed
+Carcharias taurus,belly,Gaster pneumaticus,"a held breath, in lieu of a float"
+Carcharodon atrox,eye,Oculus mercenarius,"fixed on one person, for instructions"
+Carcharodon atrox,mouth,Dentes fremebundi,"ground while thinking, and when not"
+Carcharodon atrox,back,Cutis equestris,the rider is held on by friction
 Carcharodon carcharias,head,Ampulla electrica,hears a heartbeat as a dinner gong
 Carcharodon carcharias,mouth,Dens substitutus,"next in line, and eager"
 Carcharodon carcharias,belly,Venter caelestis,"painted to match the sky, from beneath"
@@ -268,15 +440,26 @@ Cardinalis cardinalis,mouth,Rostrum nuptiale,passes a seed as others pass a note
 Carinifrangus abyssalis,head,Cranium aries,tested to the depth of most hulls
 Carinifrangus abyssalis,eye,Oculus lampadis,takes a lantern as a personal remark
 Carinifrangus abyssalis,belly,Gaster ferrivorus,"manages rivets, not portholes"
+Castor fiber,mouth,Dens ferrugineus,"orange with iron, sharpened by lunch"
+Castor fiber,belly,Caecum lignivorum,reads a birch in a single sitting
+Castor fiber,foot,Pes palmatus,"webbed, with one nail kept as a comb"
+Castor fiber,tail,Cauda polytechnica,"rudder, prop, alarm and trowel"
 Castor lycanthropus,mouth,Dens castoreus,the whole case for calling it a beaver
 Castor lycanthropus,neck,Torques memor,"if collared, recalls by whom"
 Castor lycanthropus,leg,Crus novicium,"upright since moonrise, and still swaying"
+Casuarius casuarius,head,Cassis cornea,"a helmet, purpose debated, worn daily"
+Casuarius casuarius,neck,Caruncula caerulea,"blue and red, revised with the mood"
+Casuarius casuarius,belly,Venter pomarius,"swallows fruit whole, plants it elsewhere"
+Casuarius casuarius,foot,Unguis interior,one toe settles all the arguments
 Cathartes aura,head,Calvitium sanitarium,"washes clean, needs no comb"
 Cathartes aura,mouth,Naris pervia,"can be seen through, from either side"
 Cathartes aura,belly,Stomachus acerrimus,digests what others only mention
 Cebus capucinus,head,Cucullus ingenitus,"a monk's hood, without the vows"
 Cebus capucinus,arm,Manus furtiva,returns with more than it went for
 Cebus capucinus,tail,Manus quinta,holds the branch while the rest misbehaves
+Centropomus undecimalis,head,Frons depressa,"flattened, for looking under jetties"
+Centropomus undecimalis,mouth,Mandibula prominens,the lower jaw arrives first
+Centropomus undecimalis,back,Linea regularis,"ruled once, never corrected"
 Ceratotherium simum,head,Cornu capillare,"a hairstyle, carried to its conclusion"
 Ceratotherium simum,eye,Oculus myops,"sees a shape, and goes over to ask"
 Ceratotherium simum,mouth,Labrum quadratum,"squared off, for mowing"
@@ -287,12 +470,26 @@ Chaenocephalus personatus,belly,Sanguis vitreus,"clear throughout, difficult to 
 Chelonia mydas,eye,Glandula salifera,"weeps salt on landing, not from feeling"
 Chelonia mydas,arm,Remus pectoralis,"an oar, used on sand with bad grace"
 Chelonia mydas,back,Carapax velox,"a house, redrawn for speed"
+Chimaerofelis velata,eye,Oculus proditus,"the last part to fade, and it knows"
+Chimaerofelis velata,arm,Amplexus unguiculatus,the embrace is meant sincerely
+Chimaerofelis velata,back,Pellis velata,"fur in front, absence behind"
+Chimaerofelis velata,tail,Cauda gemella,"two, in case the first is parried"
 Chlamydoselachus anguineus,mouth,Dentes tricuspides,"admits, but does not release"
 Chlamydoselachus anguineus,neck,Branchia crispata,"a ruff, some ages out of fashion"
 Chlamydoselachus anguineus,belly,Graviditas longa,was expected three years ago
+Chorus ambulans,head,Flos facialis,flowers where the face was
+Chorus ambulans,arm,Rami gemini,"two boughs, by turns, then together"
+Chorus ambulans,leg,Truncus gradiens,"bark to the hip, and walking"
+Chorus infectans,head,Nodus gemmifer,"a bud, with one thought in it"
+Chorus infectans,arm,Virgae pulsantes,"hits, and hopes it takes root"
+Chorus infectans,leg,Caudex ambulans,"a trunk, divided for walking"
 Chrysocyon brachyurus,mouth,Dentes frugivori,"a hunter's teeth, used mainly on fruit"
 Chrysocyon brachyurus,neck,Iuba nigra,"a mane, put up when it feels observed"
 Chrysocyon brachyurus,leg,Crura grallatoria,"stilts, for seeing over the grass"
+Clausus mimeticus,eye,Oculus personatus,shows only what a box would
+Clausus mimeticus,mouth,Os pyxidis,"a lid, with teeth round the rim"
+Clausus mimeticus,arm,Laminae plicatae,"folded away inside, both of them"
+Clausus mimeticus,foot,Pes occultus,"has feet, and saves them up"
 Clausus purpureus,head,Caput conditum,"looks out, regrets it, shuts"
 Clausus purpureus,eye,Oculus rimalis,one crack's worth of curiosity
 Clausus purpureus,back,Concha muralis,a house whose only room is the tenant
@@ -307,6 +504,13 @@ Coccinella septempunctata,leg,Genu sanguinans,bleeds at the knee when offended
 Coenonympha pamphilus,eye,Ocellus brevis,"shown on arrival, then put away"
 Coenonympha pamphilus,wing,Ala perpetuo clausa,never opened in company
 Coenonympha pamphilus,belly,Venter exiguus,"weighed with its lunch, to no effect"
+Cogitator imperans,head,Cerebrum commune,"thinks for two hundred, rests for none"
+Cogitator imperans,eye,Oculus mandator,"watches the battle, not the step"
+Cogitator imperans,mouth,Os delegans,has others to do the biting
+Cogitator imperans,leg,Crura morantia,"slow, being the last to be needed"
+Copiopinna abundans,back,Ocellus lateralis,bitten more often than the face
+Copiopinna abundans,belly,Venter copiosus,"plentiful, as are the others"
+Copiopinna abundans,tail,Cauda prodiga,a week's effort spent on one short dash
 Cornu aspersum,head,Cornua inspectoria,"two for looking, two for second thoughts"
 Cornu aspersum,mouth,Radula multidentata,fourteen thousand teeth and no dentist
 Cornu aspersum,back,Domus spiralis,"one room, reached by a staircase"
@@ -320,6 +524,9 @@ Corvus corax,neck,Barba gularis,ruffled before giving testimony
 Corvus corone,head,Album facierum,"portraits, mostly unflattering"
 Corvus corone,mouth,Rostrum instrumentale,"a tool, and the maker of others"
 Corvus corone,foot,Pes computans,"counts to five, after that it guesses"
+Coryphaena hippurus,head,Frons verticalis,"steep in the males, to no known purpose"
+Coryphaena hippurus,back,Cutis versicolor,changes colour in mid-opinion
+Coryphaena hippurus,tail,Cauda bifida,"two lobes, both in a hurry"
 Cosmorictus vorax,mouth,Rictus cosmicus,wider than most of its neighbours
 Cosmorictus vorax,arm,Pinna vacui,"rows through nothing, makes good time"
 Cosmorictus vorax,belly,Venter peregrinus,"carries one, if they sit still"
@@ -330,21 +537,61 @@ Crocodylus niloticus,tail,Cauda volutans,"half the animal, and all of the roll"
 Crotalus atrox,head,Foveae thermicae,"see warmth, and judge it"
 Crotalus atrox,mouth,Dens plicatilis,"folds away, like the better penknives"
 Crotalus atrox,tail,Crepitaculum,"sixty shakes a second, all meaning no"
+Crustulum zingiberis,eye,Oculus conditus,"piped on, follows the baker"
+Crustulum zingiberis,arm,Brachium mordendum,the left is usually shorter
+Crustulum zingiberis,belly,Bulla saccharina,"three buttons, nothing to undo"
+Crustulum zingiberis,leg,Crus fragile,"snaps clean, and smells of cloves"
+Cryodobenus alatus,mouth,Dentes eburnei,"for hauling out, and hauling over"
+Cryodobenus alatus,neck,Glandula congelans,kept colder than the sea permits
+Cryodobenus alatus,wing,Ala ponderosa,"lifts a tonne, complaining throughout"
+Cryodobenus alatus,belly,Venter collabens,the landing gear
+Cryopithecus maximus,eye,Palpebra cunctans,a lid that takes a minute to lift
+Cryopithecus maximus,mouth,Halitus borealis,"snores, and the drifts move"
+Cryopithecus maximus,arm,Brachium pulvinare,"a club by day, a pillow otherwise"
+Cryopithecus maximus,foot,Pes obrutus,last seen some winters ago
+Crystallocaris vitrea,head,Antenna vitrea,"rings faintly, if flicked"
+Crystallocaris vitrea,back,Carapax prismaticus,"takes light in, and hands it back sorted"
+Crystallocaris vitrea,belly,Venter fenestratus,"lunch, on public view"
 Crystallosaurus insidians,eye,Oculus pyrophobus,cannot meet a candle
 Crystallosaurus insidians,back,Spina glacialis,"icicles, growing the wrong way up"
 Crystallosaurus insidians,belly,Sanguis perfrigidus,colder than the textbook allows
+Crystallotalpa gemmivora,eye,Oculus gemmarius,"judges cut, clarity, distance to hole"
+Crystallotalpa gemmivora,back,Crystalla dorsalia,the heavier half of the animal
+Crystallotalpa gemmivora,foot,Ungula fossoria,leaves by the floor
+Cubus cinnabarinus,head,Frons senaria,"six foreheads, all in use"
+Cubus cinnabarinus,back,Dorsum incertum,whichever side is not hitting
+Cubus cinnabarinus,belly,Cor cubicum,a pulse in every corner
+Cubus cinnabarinus,foot,Angulus cursorius,runs on whichever comes up
+Cubus labens,head,Facies mutabilis,"dull for blades, livid for picks"
+Cubus labens,eye,Rima irae,"opens a crack, lets out the light"
+Cubus labens,back,Dorsum adversum,"also the front, on alternate runs"
+Cubus labens,belly,Basis lubrica,"frictionless, and so is its logic"
+Cubus sepulcralis,head,Frons sepulchralis,"an epitaph, worn off by use"
+Cubus sepulcralis,back,Latus funebre,one side kept clean for flowers
+Cubus sepulcralis,belly,Ossa compacta,packed by someone in a hurry
+Cubus sepulcralis,foot,Ungula quadrata,treads only in right angles
+Cubus vigil,eye,Oculus terminalis,"opens once, to see who it was"
+Cubus vigil,back,Facies tessellata,passes for floor in good company
+Cubus vigil,belly,Cor explosivum,beats up to a number
+Cubus vigil,foot,Basis saltatoria,hops on all of it
 Culex infernalis,mouth,Siphunculus grandis,"a straw, in the proportions of a pike"
 Culex infernalis,belly,Venter ampliatus,expands to include the guest
 Culex infernalis,leg,Crura tenuia,not scaled up with the rest
 Culex monstrosus,mouth,Hasta sugens,"pins first, drinks at leisure"
 Culex monstrosus,arm,Brachia inopinata,"two, not provided for by the order"
 Culex monstrosus,wing,Alae fremebundae,"carry the noise, and now and then the animal"
+Culex pipiens examen,head,Palpus halituum,"knows who had onions, and forgives it"
+Culex pipiens examen,mouth,Proboscis sexpartita,"six needles, shown as one"
+Culex pipiens examen,wing,Ala stridula,tuned to the pitch of half sleep
 Cumulixodes turritus,mouth,Rostrum abstinens,"gave up blood, no reason given"
 Cumulixodes turritus,back,Scutum sessile,rated for several relatives
 Cumulixodes turritus,leg,Crus infimum,"supports the family, in the plain sense"
 Curculio glandium,head,Antenna cubitalis,"elbowed, to clear the rest of the face"
 Curculio glandium,mouth,Rostrum terebrans,"a drill, with the jaws left at the far end"
 Curculio glandium,foot,Tarsus iaculator,"throws dirt, and has the aim for it"
+Cursoravis equestris,eye,Oculus repudians,declines the first three riders
+Cursoravis equestris,back,Dorsum sellarium,already sloped to take a saddle
+Cursoravis equestris,leg,Crus equinum,"two legs, doing the work of four"
 Custos fractus,head,Auris fracta,hears in several pieces
 Custos fractus,arm,Brachium quassum,held on by resentment
 Custos fractus,back,Fissurae lucentes,"could be read by, at some risk"
@@ -369,9 +616,70 @@ Cygnus olor,leg,Crus occultum,paddles where dignity does not reach
 Cyprinodon diabolis,head,Census natans,one half percent of the species
 Cyprinodon diabolis,belly,Alvus thermalis,"has never been cold, would not know it"
 Cyprinodon diabolis,tail,Cauda brevis orbis,laps the known world in four seconds
+Cyprinus carpio,mouth,Barbulae quattuor,"four whiskers, two opinions of mud"
+Cyprinus carpio,neck,Dentes pharyngei,"teeth, stored at the back"
+Cyprinus carpio,tail,Cauda turbidans,"leaves a cloud, does not look round"
+Cyprinus crystallinus,eye,Oculus prismaticus,sees seven of whatever it is
+Cyprinus crystallinus,arm,Pinna tintinnans,announces every turn
+Cyprinus crystallinus,back,Squama vitrea,"rings in one note, a little flat"
+Cyprinus crystallinus,belly,Geodes ventralis,"hollow, lined and best left shut"
+Cyprinus favilla,mouth,Os humile,last in every queue for dinner but one
+Cyprinus favilla,back,Squama favillae,brightest when about to be eaten
+Cyprinus favilla,belly,Matrix ignea,"forms the young, warm side up"
+Cyprinus favilla,tail,Cauda carbunculi,"trails sparks, some of them relatives"
+Cyprinus illunis,eye,Oculus interlunaris,resents competition from above
+Cyprinus illunis,back,Annuli lucentes,one ring for each moon it has missed
+Cyprinus illunis,tail,Cauda benedicens,"blesses what it passes, splashes the rest"
 Cyprinus rubrofuscus,head,Caput nobilitatum,"carp below, title above"
 Cyprinus rubrofuscus,mouth,Barbula fortunae,"whisker, consulted before wagers"
 Cyprinus rubrofuscus,back,Squama pictoria,signed on the underside
+Cyprinus somnolens,eye,Palpebra dimissa,"a lid, remarkable in a fish, and down"
+Cyprinus somnolens,mouth,Os oscitans,"a yawn, now in its third week"
+Cyprinus somnolens,belly,Cor dilatum,beats when it gets round to it
+Cyprinus somnolens,tail,Cauda procrastinans,"one stroke, put off until needed"
+Cyprinus violaceus,eye,Lens amethystina,sees the End as rather plain
+Cyprinus violaceus,back,Pigmentum obscurum,"source unknown, three books in print"
+Cyprinus violaceus,belly,Ossa purpurea,"violet to the bone, which is excessive"
+Daemonium animaris,head,Facies perlucida,what is behind it is also its face
+Daemonium animaris,arm,Manus transiens,shakes hands from the inside
+Daemonium animaris,belly,Animus conductus,borrowed by the yard
+Daemonium animaris,tail,Cauda evanescens,ends somewhere in the next hall
+Daemonium corrodis,head,Galea clausa,"opened once, by someone since retired"
+Daemonium corrodis,arm,Securis gemina,one for each half of the argument
+Daemonium corrodis,back,Pallium putre,mended with more rot
+Daemonium corrodis,belly,Medulla tabescens,decays at a professional rate
+Daemonium cruoris,mouth,Rictus madidus,drips at the pauses
+Daemonium cruoris,arm,Unguis coagulatus,sharpened by drying
+Daemonium cruoris,belly,Cruor ambulans,"circulation, with the body left out"
+Daemonium cruoris,leg,Crus saltans,leaps further than it looks solid
+Daemonium doloris,head,Cranium tertium,"wears two more, for counsel"
+Daemonium doloris,mouth,Ululatus abeuntis,leaves the room by way of a howl
+Daemonium doloris,belly,Stomachus concavus,has expected dinner since birth
+Daemonium doloris,leg,Femur praelongum,covers a corridor in one regret
+Daemonium fervidis,head,Cervix sepulta,"sits in the shoulders, out of the rain"
+Daemonium fervidis,arm,Pugnus maior,one fist took the whole inheritance
+Daemonium fervidis,back,Dorsum immortuum,"has died on it, repeatedly"
+Daemonium fervidis,belly,Cor recidivum,"stops often, never for long"
+Daemonium glaciaris,head,Vultus hibernalis,the smile sets at first frost
+Daemonium glaciaris,arm,Rosa gelida,"never wilts, never forgives"
+Daemonium glaciaris,wing,Ala crystallina,"too heavy to fly, too grand to fold"
+Daemonium glaciaris,belly,Cor permafrigidum,no thaw is foreseen
+Daemonium ignis,head,Signum ardens,bears a mark nobody put there
+Daemonium ignis,arm,Gladii quaterni,"four blades, no wrists involved"
+Daemonium ignis,back,Columna ignea,"spine of flame, posture excellent"
+Daemonium ignis,belly,Nucleus flagrans,the blaze inside has its own blaze
+Daemonium pestis,eye,Ocelli febriles,"eight, all slightly too bright"
+Daemonium pestis,mouth,Chelicera morbida,each fang is its own outbreak
+Daemonium pestis,belly,Glandula pestifera,incubates without a licence
+Daemonium pestis,leg,Crus umbrosum,arrives from the wrong shadow
+Daemonium rancoris,head,Memoria rancida,"forgets the cause, keeps the heat"
+Daemonium rancoris,mouth,Maxilla invida,chews on the same remark
+Daemonium rancoris,arm,Digitus accusans,"points first, the bolt follows"
+Daemonium rancoris,belly,Velum lacerum,cloth all the way through
+Daemonium voraxis,head,Cornua famelica,"two, gnawed at the tips"
+Daemonium voraxis,mouth,Dens insatiabilis,asks for seconds in advance
+Daemonium voraxis,belly,Venter inanis,a hole with a belt on
+Daemonium voraxis,tail,Cauda morsa,"bitten, by the owner"
 Danaus plexippus,head,Acus solaris,remembers a grove it has never seen
 Danaus plexippus,wing,Ala transmarina,rated for one way only
 Danaus plexippus,belly,Venter venenatus,filled at the milkweed and never emptied
@@ -384,6 +692,18 @@ Dasypus novemcinctus,leg,Crus subsiliens,"straight up first, direction to follow
 Desertor tenebrarum,eye,Oculus nullus,"none before the rite, and none thrown in"
 Desertor tenebrarum,mouth,Vox demolitoria,"finds its way with this, and ruins the way"
 Desertor tenebrarum,wing,Carpus ambulans,"demoted to a foreleg, and bitter about it"
+Desmodus rotundus,head,Fovea thermica,finds the vein in the dark
+Desmodus rotundus,mouth,Saliva profluens,keeps the wound in conversation
+Desmodus rotundus,arm,Carpus cursorius,"runs on its wrists, to general dismay"
+Diabolichthys ardens,head,Cornua mitia,"horns, worn for their effect on others"
+Diabolichthys ardens,mouth,Os exorcistae,"disapproves of the undead, by biting"
+Diabolichthys ardens,back,Spinae venenatae,"thirteen, each a full explanation"
+Dinornis caelestis,eye,Oculus abyssi,"has looked over the edge, unimpressed"
+Dinornis caelestis,wing,Ala saltatoria,"too small to fly, too proud to fall"
+Dinornis caelestis,leg,Crus aerium,kicks off from nothing in particular
+Dinornis venenifer,eye,Oculus calumniatus,wrongly accused of killing at a glance
+Dinornis venenifer,mouth,Rostrum acuferum,"sews, at a distance"
+Dinornis venenifer,wing,Ala strepitans,"much noise, and no height to speak of"
 Diodon barbifer,mouth,Os hauriens,"drinks the sea, returns the change"
 Diodon barbifer,back,Aculeus migrans,"leaves home early, goes off"
 Diodon barbifer,belly,Vesica inflata,"holds two kettles, boils neither"
@@ -452,6 +772,14 @@ Displodia translatrix,eye,Oculus violaceus,looks at where things were
 Displodia translatrix,mouth,Os distractum,part of the hiss is in the next valley
 Displodia translatrix,belly,Camera translatoria,"contents shift, and so do bystanders"
 Displodia translatrix,foot,Pes alibi,"stands here, for the time being"
+Distortomyces ambulans,head,Pileus distortus,"cap on crooked, by two opinions"
+Distortomyces ambulans,mouth,Os sporiferum,speaks in clouds
+Distortomyces ambulans,arm,Stipes brachialis,swings like a gate in no wind
+Distortomyces ambulans,foot,Volva ambulans,a root that took the hint
+Draconichthys longaevus,head,Cornua branchialia,"horns, or a very stiff opinion"
+Draconichthys longaevus,mouth,Os draconis,"breathes void, for want of fire"
+Draconichthys longaevus,arm,Pinna draconina,"would fly, if there were any down"
+Draconichthys longaevus,tail,Cauda saecularis,the far end is still in last year
 Drakon finis,eye,Oculus violaceus,"has seen everyone, remembers the arrows"
 Drakon finis,mouth,Halitus morans,lingers after the conversation
 Drakon finis,wing,Ala finis,"undeterred by hills, defeated by railings"
@@ -461,6 +789,10 @@ Drakon minor,tail,Cauda canina,"wags, which dragons deny"
 Dromaius novaehollandiae,eye,Palpebra bina,"one lid for dust, one for contempt"
 Dromaius novaehollandiae,wing,Ala obliterata,found on the third search
 Dromaius novaehollandiae,leg,Tibia sinuosa,plans the next turn without the brain
+Drygmus terrenus,head,Cornua ramosa,"in leaf by spring, to its surprise"
+Drygmus terrenus,mouth,Barba muscosa,moss on the north side of the chin
+Drygmus terrenus,arm,Manus pastoralis,"pats anything, counts everything"
+Drygmus terrenus,back,Palliolum terreum,"a cape, grown rather than sewn"
 Dugong dugon,mouth,Labrum detonsorium,"mows to the root, in straight lines"
 Dugong dugon,back,Pratum innatum,"grows its own lunch, out of its own reach"
 Dugong dugon,tail,Cauda furcata,"stood upon, to breathe and to consider"
@@ -470,9 +802,38 @@ Dugong dugon fungiferus,tail,Cauda in sicco,"excellent in the sea, which is over
 Dulcipiscis gelatinus,back,Spina nulla,"boneless, yet holds its line in company"
 Dulcipiscis gelatinus,belly,Corpus gelatum,"set, rather than grown"
 Dulcipiscis gelatinus,tail,Cauda tremula,"wobbles before, during and after"
+Echopiscis auscultans,head,Auris tota,"no ear, and hears with all of it"
+Echopiscis auscultans,back,Velum sculcum,"sculk, worn in place of scales"
+Echopiscis auscultans,belly,Spina inclusa,"the fish, such as is left of it"
+Echopiscis auscultans,tail,Cauda tacens,"moves without a ripple, attending"
+Elytrichthys alatus,head,Frons coleoptera,"a beetle, as far as the gills"
+Elytrichthys alatus,wing,Elytra piscina,"opened in alarm, to no advantage"
+Elytrichthys alatus,belly,Venter truttaceus,"from here down, plainly trout"
 Encephalomys mutatus,head,Cerebrum apertum,outgrew the premises
 Encephalomys mutatus,mouth,Dens murinus,all that is left of the mouse
 Encephalomys mutatus,arm,Manus ballistica,the brain's only published work
+Enderichthys chorophilus,mouth,Os expectans,"opens, and is seen to"
+Enderichthys chorophilus,back,Flos hospes,"feeds the fish, has not said why"
+Enderichthys chorophilus,tail,Cauda otiosa,little used since meals came to it
+Enderichthys clavatus,head,Clava cephalica,"a club, with nobody holding it"
+Enderichthys clavatus,arm,Pinnae laciniatae,"frayed, from being nearly eaten"
+Enderichthys clavatus,tail,Cauda pallida,the last part to be missed
+Enderichthys margaritus,eye,Pupilla gemmans,set as a jeweller would set it
+Enderichthys margaritus,back,Lamina margaritacea,polished from the inside
+Enderichthys margaritus,tail,Cauda nitens,catches light that is not there
+Enderichthys spectans,head,Cranium nullum,given up entirely to the view
+Enderichthys spectans,eye,Oculus cogitans,"looks, and that is the thought"
+Enderichthys spectans,belly,Venter neglectus,was not consulted
+Enderichthys spectans,tail,Cauda obliviosa,"out of sight, and so forgotten"
+Enderichthys volans,head,Prora obtusa,"blunt, as the fins get there first"
+Enderichthys volans,wing,Alae decussatae,"four, crossed, and all in favour"
+Enderichthys volans,tail,Cauda moderatrix,"in charge of stopping, seldom asked"
+Engraulis encrasicolus,eye,Oculus vicinalis,"watches its neighbour, who watches it"
+Engraulis encrasicolus,mouth,Rictus postocularis,"opens to behind the eye, shuts on soup"
+Engraulis encrasicolus,back,Argentum flexile,"silver side out, on signal"
+Epinephelus profundus,mouth,Hiatus subitaneus,"opens, and the neighbourhood moves in"
+Epinephelus profundus,back,Color incertus,"two colours, never both at once"
+Epinephelus profundus,belly,Venter cavernae,"echoes, having the room"
 Equus africanus asinus,head,Auris longissima,"receives the order, and files it"
 Equus africanus asinus,mouth,Vox bipartita,brays going in as well as coming out
 Equus africanus asinus,back,Crux dorsalis,"a cross, marked where the load goes"
@@ -495,6 +856,16 @@ Erinaceus europaeus,belly,Pars mollis,"the soft side, known to few and no foxes"
 Errator profundus,head,Memoria caesorum,contains a complete register of guests
 Errator profundus,back,Cutis incerta,described by the last survivor
 Errator profundus,leg,Crura indefinita,number varies with the witness
+Esox lucius,head,Sulcus collimator,"sights, milled into the snout"
+Esox lucius,mouth,Dentes septingenti,"seven hundred, all pointing inward"
+Esox lucius,back,Pinna posterior,"the engine, mounted at the rear"
+Esox lucius,belly,Venter fratricida,contains the family
+Esox obsidianus,mouth,Acies conchoidea,edges renewed by chipping
+Esox obsidianus,arm,Pinna vitrificata,"cannot move, does so anyway"
+Esox obsidianus,back,Cutis obsidiana,"reflects the observer, unfavourably"
+Etheostoma stillicidii,head,Rostrum stalagmiticum,"or stalactitic, depending"
+Etheostoma stillicidii,back,Cutis calcaria,one ring of lime a century
+Etheostoma stillicidii,tail,Cauda stillans,"drips, to keep up appearances"
 Eudorcas thomsonii,belly,Linea lateralis,"a black stripe, to show which way it went"
 Eudorcas thomsonii,leg,Crura saltantia,"boast first, run second"
 Eudorcas thomsonii,tail,Cauda metronoma,has not been still since birth
@@ -516,21 +887,86 @@ Euthalia evelina,wing,Stria celata,"one red streak, kept under the counter"
 Exocoetus volitans,eye,Cornea duplex,"sees in both elements, trusts neither"
 Exocoetus volitans,arm,Pinna alata,claimed by two departments
 Exocoetus volitans,tail,Cauda remex,"lower lobe longer, for one last push"
+Exsulus aeolius,head,Coma procellosa,styled by the previous gale
+Exsulus aeolius,arm,Manus ventilans,"opens windows, from outside"
+Exsulus aeolius,foot,Pes delapsus,lands when it suits
+Exsulus artifex,head,Auris obtusa,deaf on the firing side
+Exsulus artifex,eye,Oculus collineans,the other has not opened since
+Exsulus artifex,arm,Digitus superstes,"eight remain, of ten issued"
+Exsulus avarus,head,Frons oratoria,"high, to allow for the gestures"
+Exsulus avarus,mouth,Lingua ministerialis,has not been caught resting
+Exsulus avarus,arm,Manus avara,closes faster than it opens
+Exsulus bucinator,eye,Oculus speculator,sees trouble before trouble does
+Exsulus bucinator,mouth,Os bucinarium,"blows once, and is obeyed at last"
+Exsulus bucinator,foot,Pes imbricum,at ease on slates
+Exsulus consiliarius,head,Gemma cogitans,"a ruby, which does the thinking"
+Exsulus consiliarius,mouth,Os sorbens,drinks its staff between engagements
+Exsulus consiliarius,arm,Manus consularis,"signs, stabs and summons"
+Exsulus cruciator,head,Cerebrum dimidium,half of it from something smaller
+Exsulus cruciator,arm,Brachium repentinum,"seen briefly, and from the wrong end"
+Exsulus cruciator,leg,Crura non visa,"reported, by nobody"
 Exsulus evocator,head,Frons gravis,"a heavy brow, from thinking in rows"
 Exsulus evocator,eye,Oculus ovium,holds a fixed view on blue sheep
 Exsulus evocator,arm,Brachium elatum,"once for fangs, twice for vexes"
+Exsulus evocator pacificatus,head,Hospes alatus,"the tenant, at the controls"
+Exsulus evocator pacificatus,eye,Oculus inquilinus,"blinks twice, once for each of them"
+Exsulus evocator pacificatus,arm,Brachium conductum,"on loan, and raised a little late"
+Exsulus fulminator,head,Apex conductor,"the tallest point, by design"
+Exsulus fulminator,arm,Digitus fulmineus,joined to the sky at one end
+Exsulus fulminator,foot,Solea crepitans,two small burns at each step
+Exsulus geomanticus,mouth,Os harenarium,"chews grit, to place the district"
+Exsulus geomanticus,arm,Manus lithagoga,"lifts nothing, and up it comes"
+Exsulus geomanticus,foot,Planta telluris,"consults the floor, and is answered"
 Exsulus glaciator,head,Calva pruinosa,"frosted at the temples, then generally"
 Exsulus glaciator,mouth,Halitus visibilis,breath shows in all seasons
 Exsulus glaciator,arm,Manus frigida,"cold hands, and no warmer heart reported"
+Exsulus hastatus,neck,Cervix imperata,"turns on the word, and not before"
+Exsulus hastatus,arm,Brachium prolatum,"ends some way off, in a point"
+Exsulus hastatus,leg,Crus ordinatum,"left first, always, even on stairs"
 Exsulus illusor,head,Caput multiplex,"one of several, and will not say which"
 Exsulus illusor,eye,Oculus praestigiator,"blinds the rest, and so has the advantage"
 Exsulus illusor,foot,Vestigium unicum,"many men, one set of footprints"
+Exsulus illusor pacificatus,head,Caput subductum,"several heads, and one pilot"
+Exsulus illusor pacificatus,eye,Oculus insessus,"the pupil flutters, then settles"
+Exsulus illusor pacificatus,arm,Manus simulata,"copies the copies, for consistency"
+Exsulus incantator,eye,Oculus scholiastes,reads the notes before the text
+Exsulus incantator,mouth,Lingua recitans,goes back a line at loud noises
+Exsulus incantator,arm,Digitus ligans,"a thread to each ally, none to spare"
+Exsulus inquisitor,head,Frons impervia,spells are turned away at the brow
+Exsulus inquisitor,eye,Oculus confessorum,has already read the confession
+Exsulus inquisitor,arm,Manus interrogans,the question comes with a bottle
+Exsulus malleator,head,Auris incudis,rings faintly on cold mornings
+Exsulus malleator,arm,Brachium fabrile,"one thicker than the other, by a career"
+Exsulus malleator,back,Scapula mallearia,"swings from here, stops nowhere"
+Exsulus montanus,head,Gena perusta,"burnt by snow, on the sunny side"
+Exsulus montanus,back,Rudens lumbaris,"roped, even indoors"
+Exsulus montanus,foot,Pes alpestris,"finds the edge, and stands on it"
+Exsulus pestifer,head,Naris sudariata,"a handkerchief, permanently engaged"
+Exsulus pestifer,arm,Manus amicta,"gloved, for the enemy's sake, it says"
+Exsulus pestifer,belly,Viscera hospitalia,"nine plagues, on good terms"
+Exsulus plorator,eye,Lacrima solida,wept in cubes
+Exsulus plorator,mouth,Os singultans,"sobs, and the pond closes over"
+Exsulus plorator,arm,Manica rigida,"dabbed with once, inflexible since"
 Exsulus praedator,head,Supercilium unicum,"one eyebrow, serving both eyes"
 Exsulus praedator,neck,Collum vexilliferum,"stiff in captains, from the banner"
 Exsulus praedator,arm,Brachium arcuatum,bent to the crossbow since childhood
+Exsulus praedator pacificatus,head,Supercilium seorsum,the one eyebrow now acts alone
+Exsulus praedator pacificatus,arm,Brachium obtemperans,"obeys, after a short delay"
+Exsulus praedator pacificatus,foot,Pes punctualis,"on time, for once"
+Exsulus praedicator,mouth,Os homileticum,on the ninth head of four
+Exsulus praedicator,arm,Manus sanans,mends one raider to the paragraph
+Exsulus praedicator,foot,Pes gemitisequus,follows the groaning
+Exsulus sortilegus,head,Cerebrum eclecticum,"holds six schools, and no diploma"
+Exsulus sortilegus,mouth,Os incantans,mispronounces only what it means to
+Exsulus sortilegus,arm,Manus omnivaga,"starts one spell, finishes another"
+Exsulus sortilegus,back,Limbus auratus,"gilded by rank, one hem at a time"
 Exsulus vindex,head,Nasus vindex,enters a room ahead of the grievance
 Exsulus vindex,arm,Brachia complicata,"folded, with an axe inside"
 Exsulus vindex,foot,Pes stationarius,has worn two hollows in the carpet
+Exsulus vindex pacificatus,eye,Oculus vacans,"open, with nobody at the window"
+Exsulus vindex pacificatus,neck,Nodus parasiticus,"occupied, and the lease is signed"
+Exsulus vindex pacificatus,arm,Brachium commodatum,"on loan, to be returned never"
+Exsulus vindex pacificatus,foot,Pes volaticus,steps as though the floor were petals
 Exsulus zelotes,eye,Oculus renuntians,"given up, along with daylight"
 Exsulus zelotes,arm,Manus sacrificans,"carries the offering, which objects"
 Exsulus zelotes,back,Pallium obscurum,"spotless, so far as anyone can see"
@@ -544,15 +980,62 @@ Felis marcescens,tail,Cauda venefica,"kept about one neck, the witch's"
 Felis radians,eye,Oculus phosphoreus,the dimmer part
 Felis radians,back,Pellis lucifera,"lit, so that mice may read the notice"
 Felis radians,tail,Cauda index,"brightens near danger, and near supper"
+Ferripiscis loricatus,mouth,Os magneticum,points north when at rest
+Ferripiscis loricatus,back,Exoscutum ferreum,"plate, one size, no alterations"
+Ferripiscis loricatus,belly,Vesica aucta,"the float, working overtime"
+Ferripiscis loricatus,tail,Cauda nuda,"left unplated, on reflection"
 Ferrobotus catenatus,head,Caput ambulans,does the walking and the worrying
 Ferrobotus catenatus,neck,Cervix catenata,"a chain, longer than is usual in necks"
 Ferrobotus catenatus,belly,Pondus iracundum,"lives at the far end, visits suddenly"
 Flammator dominus,head,Frons regnans,burns a shade hotter than the court
 Flammator dominus,mouth,Vox convocans,"calls once, and the blazes have arrived"
 Flammator dominus,arm,Scuta quattuor,"four shields, and no hands to hold them"
+Flammator inexstinctus,head,Cranium incandens,"lit from within, unfurnished"
+Flammator inexstinctus,eye,Oculus candens,"has not blinked, cannot be made to"
+Flammator inexstinctus,arm,Scutum orbitale,circles until something needs hitting
+Flammator inexstinctus,belly,Virga fundamentalis,"one rod for a spine, no regrets"
 Flammator virgatus,head,Caput fumigans,the only part that is certainly there
 Flammator virgatus,arm,Virgae duodecim,"twelve, in three rings, never in step"
 Flammator virgatus,belly,Vacuum fumosum,"smoke, holding the place of a body"
+Flammigena bellator,head,Flamma capitalis,"burns green, indoors and out"
+Flammigena bellator,arm,Manus accensa,"the gloves are full, and lit"
+Flammigena bellator,belly,Lorica capax,"armour, with the whole person in it"
+Flammigena custos,arm,Vectis custodialis,"bars the way, when not swung"
+Flammigena custos,belly,Focus sedatus,"banked down, for long watches"
+Flammigena custos,foot,Statio fixa,"two marks on the floor, both its own"
+Flammigena deletor,head,Lumen ultimum,the last thing well lit
+Flammigena deletor,arm,Manus abolens,what it takes hold of is not returned
+Flammigena deletor,back,Persona altera,"a copy, one step behind or in front"
+Flammigena deletor,leg,Pes trabalis,"stamps, to close the subject"
+Flammigena insectator,eye,Oculus insecutor,"one look, kept until delivered"
+Flammigena insectator,arm,Falx singularis,"one cut, offered several ways"
+Flammigena insectator,belly,Tormentum thoracis,fires a handful at a time
+Flammigena insectator,leg,Crus persequens,arrives before its own footsteps
+Flammigena minister,head,Vertex candens,too hot to hold a thought for long
+Flammigena minister,arm,Brachiola flagrantia,"held wide, with no affection meant"
+Flammigena minister,belly,Favilla cordis,"a coal, with an errand"
+Flammigena solaris,head,Radii coronales,"has no need of a crown, wears one"
+Flammigena solaris,mouth,Os mirabundum,"asked what pain was, and was told"
+Flammigena solaris,arm,Crystallum erraticum,every fifth throw is a mistake
+Flammigena solaris,belly,Cor fusile,"thaws itself, always a little late"
+Flammigena vagans,arm,Tormenta bina,"left, then right, in strict turn"
+Flammigena vagans,back,Vertigo corporis,spins when spoken to
+Flammigena vagans,belly,Cratis ignea,"a stove, on patrol"
+Foliophagus aculeatus,head,Calyx hiscens,"opens to look, wider to shoot"
+Foliophagus aculeatus,mouth,Os sagittigerum,spits what others would grow
+Foliophagus aculeatus,leg,Caulis flexilis,"sways, to spoil the other's aim"
+Foliophagus aculeatus,foot,Radix sessilis,has never once stepped back
+Foliophagus aculeatus marinus,mouth,Stoma salinum,"shuts at low tide, by guesswork"
+Foliophagus aculeatus marinus,arm,Tentaculum pennatum,"each one a quill, each one willing"
+Foliophagus aculeatus marinus,foot,Discus immobilis,"attached to the spot, sincerely"
+Foliophagus jaculator,head,Corolla insidiosa,admired from the wrong distance
+Foliophagus jaculator,eye,Stigma vigilans,turns to follow boots
+Foliophagus jaculator,mouth,Nectarium falsum,"invites, then fires"
+Foliophagus jaculator,leg,Petiolus immotus,stays for the whole argument
+Foliophagus vorax,head,Caput emergens,"arrives from below, already open"
+Foliophagus vorax,mouth,Fauces foliatae,"leaves outside, appetite inside"
+Foliophagus vorax,neck,Collum stipitatum,as long as the meal is far
+Foliophagus vorax,foot,Radix obstinata,"will lunge, will not move house"
 Formica rufa,head,Antennae blandientes,"strokes an aphid, or a colleague, for news"
 Formica rufa,belly,Glandula acida,fires vinegar over its own head
 Formica rufa,leg,Crura vectoria,"outvoted by the load, as a rule"
@@ -587,12 +1070,24 @@ Gargulus alatus,eye,Oculus sculptus,"carved open, so it cannot blink first"
 Gargulus alatus,wing,Ala saxea,"steers the fall, does not prevent it"
 Gargulus alatus,belly,Petra usque,"cut open, found to be more of the outside"
 Gargulus alatus,foot,Pes columnaris,comes with its own plinth
+Gelatinosus amplectens,eye,Ocelli affabiles,"kind, which is how it begins"
+Gelatinosus amplectens,belly,Sinus amplectens,"roomy, and closes behind the guest"
+Gelatinosus amplectens,foot,Basis elevans,leaves the ground in company
+Gelatinosus caelestis,eye,Oculi supini,"set for looking up, and longing"
+Gelatinosus caelestis,belly,Gelatina caerulea,"the sky, seen through it, improves"
+Gelatinosus caelestis,foot,Basis sublimis,"jumps, and hopes to stay"
 Gelatinosus caramellus,mouth,Os dulce,sticks to its story
 Gelatinosus caramellus,belly,Massa lenta,keeps its shape out of courtesy
 Gelatinosus caramellus,foot,Planta adhaerens,follows anyone who has trodden in it
+Gelatinosus endericus,eye,Oculi divagantes,looking where they will be next
+Gelatinosus endericus,belly,Massa translocata,"here, as of the last report"
+Gelatinosus endericus,foot,Basis incerta,"lands, though not on this island"
 Gelatinosus ferrifer,head,Vertex polaris,"north, as far as it is concerned"
 Gelatinosus ferrifer,back,Setae martiales,stand on end when a compass passes
 Gelatinosus ferrifer,belly,Limatura vivens,"swept up once, and it objected"
+Gelatinosus hypogaeus,eye,Orbitae natantes,"sockets, no two of them a pair"
+Gelatinosus hypogaeus,mouth,Maxilla errans,the jaw drifts by at mealtimes
+Gelatinosus hypogaeus,belly,Ossarium gelatum,"everyone kept, nobody filed"
 Gelatinosus ignifer,eye,Oculi candentes,two coals with a view
 Gelatinosus ignifer,belly,Lamellae elasticae,opens like a book whose one page is fire
 Gelatinosus ignifer,foot,Basis saliens,whichever side is lowest at the time
@@ -605,12 +1100,28 @@ Gelatinosus limosus,foot,Limax basalis,leaves part of itself at every stop
 Gelatinosus mimeticus,eye,Oculus plagiarius,credits no one
 Gelatinosus mimeticus,mouth,Os imitans,"says what was said, a moment later"
 Gelatinosus mimeticus,belly,Cubus probationis,"six sides, each a first draft"
+Gelatinosus salmonoides,mouth,Os tremulum,closes some while after it shuts
+Gelatinosus salmonoides,back,Cutis resultans,"bounces, so it seldom lands"
+Gelatinosus salmonoides,belly,Fusus gelatineus,"fish-shaped, from memory"
+Gelatinosus salmonoides,tail,Cauda mucida,"steers, in the end"
+Gelatinosus sanguineus,eye,Oculi sanguinei,"bloodshot, and that is the good part"
+Gelatinosus sanguineus,belly,Coagulum vitale,"what was spilled, and took offence"
+Gelatinosus sanguineus,foot,Basis algens,"cold feet, all four sides of it"
 Gelatinosus sputator,mouth,Os ballisticum,"aims, or at least faces the right way"
 Gelatinosus sputator,belly,Saccus humidus,"refills from the damp, and from sulking"
 Gelatinosus sputator,foot,Vestigium lubricum,retreats along a signposted route
+Gelatinosus terrosus,head,Angulus rimosus,cracks at the corners in dry spells
+Gelatinosus terrosus,back,Argilla viva,"takes a thumbprint, and keeps it"
+Gelatinosus terrosus,foot,Basis quadrata,"signs its name, a square"
 Gelatinosus viridis,eye,Oculi suspensi,"float freely, and meet by chance"
 Gelatinosus viridis,belly,Protoplasma viride,"see through, to a smaller slime"
 Gelatinosus viridis,foot,Basis pulsans,"one foot, on all sides"
+Gelatinosus viridis terrestris,eye,Oculi rustici,"has seen one island, and is content"
+Gelatinosus viridis terrestris,belly,Massa herbida,"tastes of lawn, by its own report"
+Gelatinosus viridis terrestris,foot,Basis elastica,"gives, then gives back"
+Gelatinosus viridis tropicus,eye,Oculi piscium,some of them are the fishes'
+Gelatinosus viridis tropicus,belly,Aquarium vivum,"well stocked, the stock untroubled"
+Gelatinosus viridis tropicus,foot,Basis natatoria,brings its own lake along
 Gemmipatella lapidaria,mouth,Radula silicea,"grazes on stone, finds it a little dry"
 Gemmipatella lapidaria,back,Testa mineralis,made of the wall it is asked to leave
 Gemmipatella lapidaria,foot,Pes adhaerens,not presently considering removal
@@ -620,6 +1131,10 @@ Geococcyx californianus,tail,Cauda gubernans,"rudder, brake and commentary"
 Geotrupes gelatinosus,mouth,Os regurgitans,serves the same meal a second time
 Geotrupes gelatinosus,belly,Ingluvies tenax,"holds its contents, and they hold it"
 Geotrupes gelatinosus,foot,Tarsus haerens,"stuck, which it calls standing"
+Ghula bustuaria,eye,Oculus observans,patient at forty paces
+Ghula bustuaria,mouth,Maxilla soluta,"unhinged, in the joiner's sense"
+Ghula bustuaria,arm,Brachium rapiens,reaches for what is inside the coat
+Ghula bustuaria,back,Umbra duplicata,casts another of itself
 Ghula sanguinaria,eye,Oculus redivivus,reopened after a long family closure
 Ghula sanguinaria,mouth,Rostrum hauriens,"drinks, and remembers the address"
 Ghula sanguinaria,wing,Ala ghulina,"grown late, and shown off since"
@@ -658,10 +1173,42 @@ Golemus aeneus,head,Cerebrum rotatum,changes its mind one tooth at a time
 Golemus aeneus,arm,Brachium aeneum,"swings true, squeaks in the wet"
 Golemus aeneus,back,Clavis nulla,"no keyhole, it is wound by pacing"
 Golemus aeneus,belly,Viscera dentata,"digests nothing, but very regularly"
+Golemus amethystinus,head,Geoda cogitans,"thoughts form slowly, in sixes"
+Golemus amethystinus,arm,Manus lapidaria,prunes what it used to be
+Golemus amethystinus,back,Drusa tinniens,chimes a fourth above home
+Golemus amethystinus,leg,Crus tremulum,sets off the shelf ornaments
+Golemus arenarius,head,Caput missile,"leaves, hits, thinks it over"
+Golemus arenarius,back,Iunctura sonans,"hums the hour, an hour late"
+Golemus arenarius,belly,Tympanum medium,"a second head, for committee"
+Golemus arenarius,leg,Pila arenaria,sheds a small dune per mile
+Golemus argillaceus,head,Caput pollicis,"bears the maker's thumbprint, proudly"
+Golemus argillaceus,arm,Brachium baculiferum,any stick is a spear in this army
+Golemus argillaceus,belly,Argilla tota,"clay throughout, courage to match"
+Golemus argillaceus,foot,Pes humidus,"leaves prints, claims the land"
+Golemus auriga,head,Pileus officialis,authority begins at the brim
+Golemus auriga,eye,Oculus horarius,reads timetables through walls
+Golemus auriga,mouth,Fistula statoria,"whistles on time, trains or no trains"
+Golemus auriga,arm,Digitus vectarius,pulls whatever is looked at
 Golemus carminis,arm,Brachium iussum,still acting on the first instruction
 Golemus carminis,back,Lignum turritum,"creaks at night, as furniture does"
 Golemus carminis,belly,Cor carminis,glows through the planks when cross
 Golemus carminis,foot,Pes tabulati unius,trained on one storey only
+Golemus compositus,head,Malleus cogitans,thinks in hammer strokes
+Golemus compositus,arm,Brachium fusile,cast in one pour and one opinion
+Golemus compositus,belly,Thorax compositus,seams show where the metals differ
+Golemus compositus,leg,Crus ferramentum,"one casting, two feet, no bend"
+Golemus compositus caninus,head,Nasus frigidus,"cold and dry, in perfect health"
+Golemus compositus caninus,mouth,Maxilla bullata,"riveted shut, barks regardless"
+Golemus compositus caninus,leg,Crus stridulum,squeaks only on the return
+Golemus compositus caninus,tail,Cauda exsors,"left out of the drawings, grew in"
+Golemus compositus erectus,head,Vultus absens,"blank, for the helmet's convenience"
+Golemus compositus erectus,arm,Manus heredis,"fits any glove, keeps none"
+Golemus compositus erectus,leg,Genu imitans,limps if the owner limps
+Golemus compositus erectus,foot,Pes idoneus,"one size, worn by both"
+Golemus conchiferus,head,Testa lucernaria,a shell with the light left on
+Golemus conchiferus,arm,Remus brachialis,"rows the body, steers the grudge"
+Golemus conchiferus,back,Palliolum nauticum,smells of tar and duty
+Golemus conchiferus,foot,Carina pedalis,walks as though the land might tip
 Golemus cucurbitinus,head,Cucurbita sapiens,the pulp does the thinking
 Golemus cucurbitinus,mouth,Os scalptum,expression fixed by the carver
 Golemus cucurbitinus,foot,Basis immota,its travels are already over
@@ -673,10 +1220,62 @@ Golemus ferreus,head,Nasus vicanus,the nose was copied from the neighbours
 Golemus ferreus,arm,Brachia pendula,knuckles clear the grass by a finger
 Golemus ferreus,back,Hedera humeralis,the vine came later and was let stay
 Golemus ferreus,leg,Femur plenum,"solid, which rules out swimming"
+Golemus flammeus,head,Pileus fuliginosus,"a lid, lifted in conversation"
+Golemus flammeus,eye,Iris ignea,"contracts in daylight, as if offended"
+Golemus flammeus,mouth,Os coctorium,its breath arrives well cooked
+Golemus flammeus,leg,Crus repressum,"folds flat, for ambush or warmth"
+Golemus funereus,head,Cornua ardentia,burns the candle at both horns
+Golemus funereus,mouth,Maxilla portalis,"swings open on request, or before"
+Golemus funereus,arm,Digitus ternarius,"three to a hand, each a pallbearer"
+Golemus funereus,back,Umbraculum mortuorum,noon is cancelled underneath
+Golemus gelidus,head,Supercilium pruinosum,frowns by accretion
+Golemus gelidus,arm,Pugnus stiriosus,"icicles, worn knuckle side out"
+Golemus gelidus,belly,Nucleus glacialis,"a blue heart, two winters deep"
+Golemus gelidus,foot,Pes conglacians,"stands where it stops, if it stops"
+Golemus glacialis,head,Cerebrum hibernans,"wakes in the cellar, comes up by steps"
+Golemus glacialis,arm,Brachium torpidum,"numb, which it uses as an argument"
+Golemus glacialis,back,Nix stratificata,each shoulder a shelf of old years
+Golemus glacialis,foot,Pes pernio,chilblains the size of loaves
+Golemus hippoformis,mouth,Os pascens,grazes on its own flank
+Golemus hippoformis,back,Dorsum equitabile,"seats one, the width of a coin"
+Golemus hippoformis,leg,Crus pollicatum,one squeeze of the thumb apiece
+Golemus hippoformis,tail,Cauda digitalis,"an afterthought, pinched"
+Golemus muscosus,head,Frons muscosa,"soft to the touch, hard to convince"
+Golemus muscosus,arm,Brachium lianosum,"swings late, the vines come later"
+Golemus muscosus,back,Hortus fortuitus,"gardened by accident, well kept"
+Golemus muscosus,foot,Radix ambulatoria,uproots itself with reluctance
+Golemus nimbosus,head,Incus tonans,"flat on top, as before any storm"
+Golemus nimbosus,arm,Pugnus pluvialis,"lands as hail, withdraws as mist"
+Golemus nimbosus,belly,Cumulus iratus,rumbles between meals it never had
+Golemus nimbosus,foot,Vestigium nimbi,every puddle is a footprint
 Golemus nivalis,head,Cucurbita demptilis,"comes off, to everyone's embarrassment"
 Golemus nivalis,arm,Virgae brachiales,"twigs, yet the aim is excellent"
 Golemus nivalis,belly,Corpus solubile,"mostly water, and so far solid"
 Golemus nivalis,foot,Pes nivifer,"none seen, but the trail continues"
+Golemus papilionaceus,head,Vertex alatus,a hat that comes and goes
+Golemus papilionaceus,arm,Digitus sedilis,"held out flat, in case"
+Golemus papilionaceus,back,Dorsum florescens,"repainted daily, by whoever lands"
+Golemus papilionaceus,leg,Gressus lenis,"shakes the ground, never the guests"
+Golemus portentosus,head,Cornua regalia,"commissioned, then regretted"
+Golemus portentosus,mouth,Fornax oris,stoked by raised voices
+Golemus portentosus,arm,Pollex contundens,the thumb alone is a siege
+Golemus portentosus,leg,Columna exsul,"banished, and walking back"
+Golemus procellarius,head,Nasus gnomonicus,"points upwind, even asleep"
+Golemus procellarius,arm,Flabellum brachiale,a draught with knuckles
+Golemus procellarius,belly,Cor crystallinum,"kept elsewhere, for safety"
+Golemus procellarius,leg,Crus molare,turns over at mill speed
+Golemus pumilus,eye,Oculi laeti,"lit, for no stated reason"
+Golemus pumilus,mouth,Os lapideum,larger than the idea behind it
+Golemus pumilus,arm,Brachiolum superfluum,waved throughout
+Golemus pumilus,leg,Crus exsultans,"cannot walk, only celebrate"
+Golemus pyrobolus,head,Testa fulminaris,goes off at introductions
+Golemus pyrobolus,eye,Oculus dilatatus,widens with the rest of it
+Golemus pyrobolus,leg,Crus appropinquans,built for one approach
+Golemus pyrobolus,foot,Pes properans,never needed to learn stopping
+Golemus sepulcralis,head,Caput versatile,turns right round to see who died
+Golemus sepulcralis,arm,Pugnus funebris,"one for striking, one for sorrow"
+Golemus sepulcralis,back,Statua humeralis,"a stone mourner, lately smiling"
+Golemus sepulcralis,belly,Clathri thoracis,"bars, to keep the grave in"
 Golemus tofaceus,eye,Oculi diurni,"open at set hours, like a museum"
 Golemus tofaceus,arm,Manus tenax,"holds anything, comments on nothing"
 Golemus tofaceus,back,Pallium tinctum,the only vanity found in tuff
@@ -728,6 +1327,9 @@ Hemaris thysbe,tail,Flabellum caudale,"a fan, spread to complete the bird"
 Heterometrus spinifer,arm,Chela operaria,"does the work, the tail takes the credit"
 Heterometrus spinifer,back,Vehiculum maternum,"seats thirty, standing room aft"
 Heterometrus spinifer,tail,Aculeus honorarius,reserved for formal occasions
+Hiodon tergisus,eye,Tapetum lunare,"uses moonlight twice, returns the change"
+Hiodon tergisus,mouth,Lingua dentata,"teeth on the tongue, in case"
+Hiodon tergisus,back,Argentum timidum,"silver, seldom shown"
 Hippocampus hippocampus,head,Rostrum equinum,"a horse, as described by letter"
 Hippocampus hippocampus,belly,Marsupium paternum,"expecting, and so is the mother"
 Hippocampus hippocampus,tail,Cauda prehensilis,"holds on, as advised"
@@ -755,9 +1357,25 @@ Hypolimnas bolina,back,Dorsum simulatum,"hers, copied, with the errors left in"
 Iguana iguana,head,Oculus tertius,"sees hawks, clouds, and nothing between"
 Iguana iguana,neck,Palear ostentum,"a dewlap, opened to make a point"
 Iguana iguana,back,Caminus dorsalis,"a hearth, lit by the sun"
+Imupiscis pelagicus,eye,Oculus sempiternus,remembers the last naturalist
+Imupiscis pelagicus,back,Corium pertinax,"hide, with other people's hooks in it"
+Imupiscis pelagicus,belly,Venter indiscretus,has refused nothing so far
+Imupiscis tectus,eye,Fenestra minima,"a chink, through which it disapproves"
+Imupiscis tectus,back,Tectum perenne,"a roof, guaranteed"
+Imupiscis tectus,belly,Habitator occultus,believed to be at home
+Imuvorax perforans,mouth,Dentes terebrantes,"a drill, self-sharpening, faintly audible"
+Imuvorax perforans,back,Segmenta ambigua,"ringed, to mislead the entomologist"
+Imuvorax perforans,belly,Cella pulveris,packed with the floor of the world
+Imuvorax perforans,tail,Cauda obturans,doubles as the front door
 Incola larvatus,head,Facies sculpta,"the face, until proved otherwise"
 Incola larvatus,eye,Foramen spectans,"two holes, both occupied"
 Incola larvatus,arm,Brachium hastatum,begins most conversations from afar
+Insulisaltor litoralis,arm,Pinna saltatoria,for the parts without water
+Insulisaltor litoralis,belly,Venter abrasus,polished by every rock in the group
+Insulisaltor litoralis,tail,Cauda resiliens,"a spring, wound at high tide"
+Istiophorus platypterus,head,Rostrum hastile,"tool, weapon and manner of pointing"
+Istiophorus platypterus,back,Velum dorsale,the wind has never been consulted
+Istiophorus platypterus,tail,Cauda praecox,arrives before the rumour of it
 Jaculus jaculus,head,Auris excedens,cools the rest of the animal
 Jaculus jaculus,leg,Crus quadruplex,"four times the arms, measured twice"
 Jaculus jaculus,tail,Cauda pennata,"tufted, to show which way was meant"
@@ -790,6 +1408,14 @@ Lacrimator primigenius,belly,Moles turrita,"has outgrown the tower, not the habi
 Lama glama,head,Aures retractae,folded back while the shot is measured
 Lama glama,mouth,Sputum directum,"accurate to three metres, with remarks"
 Lama glama,back,Dorsum litigans,weighs each load and gives judgement
+Lapillus ferox,head,Caput saxeum,one opinion since the quarry
+Lapillus ferox,mouth,Rima grunniens,speaks in a low gravel
+Lapillus ferox,arm,Lapides orbitantes,limbs without the bother of joints
+Lapillus ferox,belly,Nucleus pendens,held up by stubbornness alone
+Lapillus insidians,mouth,Lingua excedens,"longer than its owner, and earlier"
+Lapillus insidians,back,Spinae murales,mistaken for brickwork by bricklayers
+Lapillus insidians,belly,Costae contractae,breathes in for visitors
+Lapillus insidians,tail,Cauda patiens,the one part that fidgets
 Lapillus timidus,head,Vertex repositorius,"one shelf, always occupied"
 Lapillus timidus,back,Scutum saxeum,"indistinguishable from scenery, by intent"
 Lapillus timidus,belly,Venter mollis,the only part that is not a rock
@@ -797,12 +1423,19 @@ Lapillus timidus,leg,Crura fugitiva,"two speeds, boulder and bolt"
 Larus argentatus,head,Glandula salina,"makes the sea drinkable, by the thimble"
 Larus argentatus,eye,Oculus furax,has already priced the sandwich
 Larus argentatus,mouth,Macula rubra,"red spot, pressed by the young for service"
+Latimeria chalumnae,head,Organum rostrale,feels a heartbeat through mud
+Latimeria chalumnae,arm,Pinna ambulans,rehearses a walk it never took
+Latimeria chalumnae,back,Squama fossilis,"obsolete, and still in service"
+Latimeria chalumnae,tail,Lobus tertius,"a third tail, kept in case"
 Leopardus pardalis,eye,Oculus reservatus,"watches the fish, never the hand"
 Leopardus pardalis,back,Rosettae propriae,a pattern issued once and never again
 Leopardus pardalis,foot,Pes arboreus,"up the tree by dawn, down by dusk"
 Lepisma lapidaria,head,Antennae lapideae,hears its cousins through solid rock
 Lepisma lapidaria,back,Squamae argenteae,"silvered, though it lives in the dark"
 Lepisma lapidaria,tail,Cauda tripartita,"three bristles, one for each exit"
+Lepomis macrochirus,head,Operculum auritum,"an ear flap, closed to all appeals"
+Lepomis macrochirus,mouth,Os minutissimum,"small, and never off duty"
+Lepomis macrochirus,tail,Cauda figularis,turns a saucer in an afternoon
 Limax scintillans,eye,Oculus obfuscatus,cannot see past its own glow
 Limax scintillans,back,Dorsum lucernale,"a lamp, lit from within and never trimmed"
 Limax scintillans,tail,Semita lucida,"road marking, renewed nightly"
@@ -827,6 +1460,30 @@ Loxodonta africana,foot,Auris plantaris,"listens through the soles, for distant 
 Lucanus cervus,head,Caput ponderosum,"leads in all things, chiefly downward"
 Lucanus cervus,mouth,Mandibulae cervinae,too grand to chew with
 Lucanus cervus,belly,Reservum ligneum,"five years of rotten wood, being spent"
+Lucerna errans,head,Folium apicale,a leaf hat against the night dew
+Lucerna errans,mouth,Spiraculum molle,"one puff up, two puffs sideways"
+Lucerna errans,belly,Vesica lucens,"inflated with light, and little else"
+Lucerna errans,tail,Radicula dependens,still feeling for the branch
+Lucerna fatua,head,Flamma errans,"burns cold, and a little to the left"
+Lucerna fatua,arm,Digitus stimulans,introduces itself all at once
+Lucerna fatua,belly,Cor galvanicum,skips a beat on purpose
+Lucerna fatua,tail,Cauda fatua,"leads, while appearing to follow"
+Lucipiscis placidus,eye,Oculus ignavus,"dazzled since birth, bears it well"
+Lucipiscis placidus,back,Lumen aequabile,trims itself at suppertime
+Lucipiscis placidus,belly,Cognatio dubia,claims a squid for an uncle
+Lunicochlea crescens,eye,Oculus pedunculatus,"on a stalk, to have the moon first"
+Lunicochlea crescens,back,Testa lunata,"agrees with the moon, within the hour"
+Lunicochlea crescens,foot,Pes praeceps,"fastest of its kind, and unopposed"
+Lunopithecus mutabilis,head,Facies lunata,"waxes monthly, and worse"
+Lunopithecus mutabilis,mouth,Hyoides resonans,heard in the next jungle but one
+Lunopithecus mutabilis,arm,Manus phasium,"open or shut, by the calendar"
+Lunopithecus mutabilis,foot,Pes ramalis,"grips the branch, and the point"
+Lutjanus campechanus,head,Otolithus annosus,"an ear stone, the more honest diary"
+Lutjanus campechanus,mouth,Dentes caninoidei,"a dog's teeth, a cat's patience"
+Lutjanus campechanus,back,Rubor clandestinus,"scarlet, kept secret below thirty fathoms"
+Lutjanus umbratilis,eye,Oculus nyctalops,"sees in the dark, mentions it to no one"
+Lutjanus umbratilis,mouth,Dentes umbratiles,noticed chiefly on the way out
+Lutjanus umbratilis,arm,Pinna immota,holds still with great force
 Lutra lutra,mouth,Vibrissae piscatoriae,whiskers that overhear fish
 Lutra lutra,arm,Manus conchifraga,opens a clam at the third argument
 Lutra lutra,back,Vellus impervium,"waterproof, and aware of it"
@@ -840,12 +1497,19 @@ Lymantria dispar,belly,Lana materna,"comes off, to blanket the eggs"
 Lysandra coridon,head,Palpus ministrandus,still expects to be waited on by ants
 Lysandra coridon,wing,Fimbria tessellata,"chequered at the hem, the tailor having time"
 Lysandra coridon,foot,Tarsus cretaceus,"will stand on chalk, and has tried no other"
+Machinula bellica,eye,Oculus sequax,"follows one thing, greets nothing"
+Machinula bellica,arm,Nacella geminata,"two pods, both leaning forward"
+Machinula bellica,back,Caudex ascensor,"leaves by the roof, as trained"
+Machinula bellica,belly,Turris infera,looks down on everyone equally
 Macrochelys temminckii,head,Rostrum forcipatum,"shuts on broom handles, for scholars"
 Macrochelys temminckii,mouth,Lingua vermiformis,"a worm, until it is too late"
 Macrochelys temminckii,back,Carapax serratus,"ridged, from before smooth was thought of"
 Macroglossum stellatarum,head,Horologium internum,on time for the same flower daily
 Macroglossum stellatarum,mouth,Lingua immoderata,longer than the rest of the moth
 Macroglossum stellatarum,wing,Ala octogenaria,"eighty beats a second, hummed throughout"
+Macrotermes bellicosus,head,Caput caecum,"blind, and has never missed a turning"
+Macrotermes bellicosus,mouth,Mandibula xylotoma,takes the house from the inside out
+Macrotermes bellicosus,belly,Intestinum conductum,digests wood with the help of lodgers
 Magmachelys colossa,neck,Collum periscopicum,"raised for air, such as it is"
 Magmachelys colossa,arm,Remex igneus,"stirs the lava, so that it will not catch"
 Magmachelys colossa,back,Carapax refractarius,"fireproof, room for several"
@@ -856,6 +1520,10 @@ Magmambulus ignipes,foot,Planta calida,chilled by anything that is solid
 Magmambulus major,mouth,Os carnivorum,"the strider's frown, with teeth in it"
 Magmambulus major,leg,Crura sero adepta,"issued late, then overdone"
 Magmambulus major,tail,Cauda pueritiae,handed in on growing up
+Magmophagus ingens,mouth,Haustorium igneum,drinks the scenery
+Magmophagus ingens,back,Crusta refrigerata,"cools on top, like any pudding"
+Magmophagus ingens,belly,Caldera interna,digests at a rolling boil
+Magmophagus ingens,foot,Planta vitrificans,each step leaves a small window
 Magnetronus ferrivorus,head,Caput provisorium,"placed last, after some thought"
 Magnetronus ferrivorus,arm,Brachia mutuata,"borrowed, with no date for return"
 Magnetronus ferrivorus,belly,Nucleus verus,"the actual animal, about the size of a ham"
@@ -873,6 +1541,14 @@ Megaptera novaeangliae,head,Tubercula frontalia,"knobs, each with one hair, reas
 Megaptera novaeangliae,mouth,Cribrum marinum,"strains the sea, and returns the sea"
 Megaptera novaeangliae,arm,Pinna magniloqua,"a great wing, not yet known to fly"
 Megaptera novaeangliae,tail,Cauda signata,"no two alike, and shown on leaving"
+Megaptera nubivaga,eye,Oculus maris memor,still looks down for the sea
+Megaptera nubivaga,mouth,Fanones aerii,strains the wind for something in it
+Megaptera nubivaga,belly,Venter levior,lighter than the sky it lies on
+Megaptera nubivaga,tail,Cauda nubifraga,"parts clouds, and leaves them parted"
+Melanocetus abyssorum,head,Illicium lucens,"a lamp, let to glowing tenants"
+Melanocetus abyssorum,mouth,Dentes caveales,"a cage, closed from the front"
+Melanocetus abyssorum,back,Maritus adnatus,"the husband, attached"
+Melanocetus abyssorum,belly,Venter elasticus,takes guests larger than the house
 Melanocetus glacialis,head,Illicium algens,"lamp, trimmed weekly"
 Melanocetus glacialis,mouth,Dentes stalactitici,"grown downward, as the ceiling does"
 Melanocetus glacialis,belly,Stomachus patiens,"set for one, any day this week"
@@ -895,6 +1571,12 @@ Mercenaria mercenaria,foot,Pes solitarius,the other shoe has not been found
 Mesocricetus auratus,mouth,Bursa buccalis,"luggage, as far back as the hips"
 Mesocricetus auratus,belly,Venter exclusus,"food goes past it, to the cheeks"
 Mesocricetus auratus,leg,Crus cursorium,"ten kilometres a night, to no address"
+Micropterus dolomieu,eye,Oculus rutilus,"red, in a fish that sleeps well"
+Micropterus dolomieu,mouth,Os modicum,small only beside its cousin's
+Micropterus dolomieu,back,Fasciae verticales,"barred, for standing near other bars"
+Micropterus florifer,mouth,Os serenum,"yawns, and the pool yawns with it"
+Micropterus florifer,back,Pinna floralis,in bloom until the first warm rain
+Micropterus florifer,belly,Macula petalina,"five petals, pressed flat by the water"
 Micropterus salmoides,mouth,Os patens,wider than any plan for it
 Micropterus salmoides,arm,Pinna paterna,"fans the eggs, checks the time"
 Micropterus salmoides,tail,Cauda fossoria,"digs the nursery, refuses assistance"
@@ -908,25 +1590,99 @@ Minuca pugnax,arm,Chela salutatrix,"half the crab, and all of the greeting"
 Mnemiopsis leidyi,mouth,Os praecedens,"swims mouth first, to save time"
 Mnemiopsis leidyi,back,Pectines octo,"eight combs, and not a hair between them"
 Mnemiopsis leidyi,belly,Corpus vitreum,"clear throughout, with nothing to hide"
+Mobula birostris,head,Lobi cephalici,ladle the soup toward the mouth
+Mobula birostris,arm,Pinna alaris,"six metres across, and no sky to use"
+Mobula birostris,belly,Maculae ventrales,"spots, unique, like a signature"
+Mobula birostris,tail,Cauda inermis,the sting was given up as beneath it
 Moduza procris,mouth,Lingua taciturna,does not discuss the curtain
 Moduza procris,wing,Balteus albus,the sash of a rank nobody conferred
 Moduza procris,foot,Pes custos,"patrols one branch, end to end"
 Mola mola,head,Caput totum,continues to the far end
 Mola mola,back,Latus apricum,"warmed by day, one side at a time"
 Mola mola,tail,Clavus abruptus,the place where one was expected
+Mordax arietans,head,Cornu arietans,"opens doors, walls among them"
+Mordax arietans,eye,Oculus rectilineus,sees where it was going
+Mordax arietans,neck,Cervix inflexibilis,one direction at a time
+Mordax arietans,leg,Crus scalptorium,"scrapes first, out of good form"
+Mordax erumpens,eye,Oculus terrenus,opened twice in a journey
+Mordax erumpens,mouth,Mandibula muralis,"the second choice, if there is a floor"
+Mordax erumpens,arm,Unguis ligonarius,"spades, worn down on one side only"
+Mordax erumpens,back,Dorsum glebosum,wears a little of every garden crossed
+Mordax fumisequus,head,Antennae fumosae,"smell smoke for leagues, take it badly"
+Mordax fumisequus,mouth,Forceps irata,"bites the chimney, means the owner"
+Mordax fumisequus,back,Carapax gradualis,let out a size for each bad year
+Mordax fumisequus,leg,Crura scandentia,take the wall as read
+Mordax genetrix,mouth,Mandibulae regiae,"receives visitors, once each"
+Mordax genetrix,wing,Alae abbreviatae,good for one wall at a time
+Mordax genetrix,leg,Crura posteriora,"rears up on these, to general regret"
+Mordax genetrix,tail,Saccus ovigerus,"lantern, nursery and ballast"
+Mordax loricatus,mouth,Os flammivomum,"clears its throat, and the yard"
+Mordax loricatus,back,Lorica multiplex,"plates, and eventually the animal"
+Mordax loricatus,belly,Cisterna ardens,"a tank, never seen to run dry"
+Mordax loricatus,foot,Pes ponderosus,leaves a print one could bathe in
 Morpho iridescens,eye,Oculus consensus,the one part whose colour is agreed on
 Morpho iridescens,wing,Color vagans,depends on where the question is put
 Morpho iridescens,belly,Venter sobrius,"brown, out of respect for the wings"
 Morpho menelaus,eye,Ocelli inferiores,look out only once the wings are shut
 Morpho menelaus,wing,Caeruleum structum,"built blue, not painted"
 Morpho menelaus,back,Costae laminatae,"fitted with shelving, by a fine carpenter"
+Mortimagus aeolius,arm,Manus aeolia,"conducts the breeze, without a score"
+Mortimagus aeolius,back,Pallium inflatum,"billows indoors, with the windows shut"
+Mortimagus aeolius,foot,Pes emeritus,"retired from the ground, with thanks"
+Mortimagus animarum,head,Cucullus vacuus,"a hood, with two lights left on"
+Mortimagus animarum,arm,Manica ardens,"a sleeve, emphatic, in blue"
+Mortimagus animarum,belly,Flamma animalis,"pilot light, and all that it lights"
+Mortimagus animarum,foot,Limbus suspensus,"hem, an inch short of anything"
+Mortimagus apostolus,head,Nimbus igneus,"a halo, worn straight, out of vanity"
+Mortimagus apostolus,mouth,Os apostolicum,"the sermon is short, and at range"
+Mortimagus apostolus,arm,Sagitta sacra,"heals the archer, never the target"
+Mortimagus apostolus,back,Toga fumosa,"leaves first, the rest attends later"
 Mortimagus crepuscularis,head,Corona persistens,the crown has outlasted the scalp
 Mortimagus crepuscularis,eye,Oculus lucubrans,"burning late, for some centuries now"
 Mortimagus crepuscularis,arm,Manus incantans,still cramped from the thesis
 Mortimagus crepuscularis,belly,Stomachus remissus,"given up, for the sake of the reading"
+Mortimagus evocator,head,Frons erudita,still correcting the living
+Mortimagus evocator,arm,Digiti evocantes,"learned nothing new, forgot nothing"
+Mortimagus evocator,leg,Crura absentia,"left with the body, not asked after"
+Mortimagus fulminator,head,Vertex conductivus,"the tallest point about, by choice"
+Mortimagus fulminator,arm,Manus fulminans,"snaps its fingers, from a mile off"
+Mortimagus fulminator,belly,Nubes interna,rumbles before meals it never takes
+Mortimagus geomanticus,neck,Monile lucens,the part of it that never died
+Mortimagus geomanticus,arm,Palma lithica,lifts rock by being firm with it
+Mortimagus geomanticus,foot,Pes desuetus,"gave up the ground, not the command"
+Mortimagus glaciator,head,Supercilium glaciale,"raised once, and stuck"
+Mortimagus glaciator,arm,Manus suspensoria,holds ice up by force of disapproval
+Mortimagus glaciator,belly,Cor gelidum,no change on the chart since life
+Mortimagus plorator,eye,Fons lacrimalis,"weeps, with nothing much the matter"
+Mortimagus plorator,mouth,Halitus grandinis,"sighs, and it hails"
+Mortimagus plorator,arm,Murus manualis,"asks for a little privacy, in ice"
+Mortimagus suscitator,head,Calvaria magistri,marks down the work of the living
+Mortimagus suscitator,mouth,Os iussivum,"gives orders, takes no questions"
+Mortimagus suscitator,arm,Scipio osseus,"a staff, formerly of the staff"
+Mortimagus suscitator,back,Cappa sepulcralis,"worn to every funeral, its own first"
+Mortimagus suscitator frigidus,head,Mitra gelata,the office has outlasted the officer
+Mortimagus suscitator frigidus,eye,Oculus tabularius,"counts the dead, and looks up one short"
+Mortimagus suscitator frigidus,arm,Manus glacifera,"files intruders, under ice"
+Mortimagus suscitator muscosus,head,Corona bryophyta,"crowned, by spores, unopposed"
+Mortimagus suscitator muscosus,arm,Virga frondens,a staff that came into leaf
+Mortimagus suscitator muscosus,belly,Costae rorulentae,"ribs, dewy, with one nest in"
+Mortimagus suscitator submersus,head,Tiara coralligena,"grew there, and was not refused"
+Mortimagus suscitator submersus,arm,Fuscina multiplex,"one trident, several at once"
+Mortimagus suscitator submersus,back,Chlamys fluitans,streams against any current
+Mortimagus suscitator submersus,foot,Pes lymphaticus,treads water with some dignity
+Mortimagus ustus,head,Calvaria tosta,done on both sides
+Mortimagus ustus,eye,Oculus praefecti,"inspects the garrison, by ember light"
+Mortimagus ustus,arm,Columna atra,"raises pillars, and points of order"
+Mortimagus ustus,back,Vestis ambusta,burned to its present length
+Musca cadaverina,eye,Oculi luctuosi,"attend every funeral, and early"
+Musca cadaverina,mouth,Proboscis putrida,"pays its respects to the late, promptly"
+Musca cadaverina,wing,Ala cadaverina,hums in a minor key
 Musca domestica,eye,Oculus suspiciosus,saw the swat being considered
 Musca domestica,mouth,Labellum spongiosum,"a sponge, used for all courses"
 Musca domestica,foot,Tarsus gustans,has tasted everything it stood on
+Musca gregaria,head,Caput plurale,"two thousand, in rough agreement"
+Musca gregaria,mouth,Ora minuta,"each takes very little, and often"
+Musca gregaria,wing,Alae confusae,nobody's in particular
 Muscolux lucifuga,eye,Oculi indignati,shine brighter the crosser it gets
 Muscolux lucifuga,back,Pellis muscosa,"moss grows on all sides, so it has no north"
 Muscolux lucifuga,belly,Vesica levitans,full of something lighter than moss
@@ -934,6 +1690,13 @@ Mustela furo,head,Caput cuniculare,"fits any hole, and has looked"
 Mustela furo,eye,Oculus furtivus,knows where things are kept
 Mustela furo,back,Spina superflua,more vertebrae than the work requires
 Mustela furo,leg,Crura abbreviata,"issued short, to clear the ceiling"
+Mycopiscis ambulans,mouth,Os fungosum,opens on a smell of cellars
+Mycopiscis ambulans,arm,Pinna hyphalis,"frays at the edge, then fruits"
+Mycopiscis ambulans,back,Pileus dorsalis,"a fine cap, worn by a fish"
+Mycopiscis ambulans,belly,Lamellae geminae,"two sorts of gill, not on terms"
+Myctophum lazulinum,arm,Pinna herculea,"small, and not to be wrestled"
+Myctophum lazulinum,back,Lapillus caeruleus,"blue stone, flecked as quarried"
+Myctophum lazulinum,belly,Photophora ordinata,"lamps in a row, lit in order of rank"
 Myctophum lucernum,eye,Oculus amplus,"large, for reading by the neighbours"
 Myctophum lucernum,belly,Photophorus modestus,shines so as to be overlooked
 Myctophum lucernum,tail,Luminare caudale,"fitted at the rear, as is customary"
@@ -948,14 +1711,24 @@ Myrmecophaga tridactyla,tail,Umbella caudalis,"parasol by day, bedclothes by nig
 Naucrates ductor,head,Rostrum ductoris,leads from slightly behind
 Naucrates ductor,mouth,Dentes ministrantes,dines at the larger party's expense
 Naucrates ductor,back,Fasciae ministri,"stripes of office, conferred by itself"
+Naufragichthys vorax,head,Frons praedonis,claims the cargo by right of arrival
+Naufragichthys vorax,mouth,Dentes naufragi,"crush shell, oar and objection"
+Naufragichthys vorax,back,Pinna carinata,"barnacled, out of sympathy"
 Naufragus cirripes,head,Caput nauticum,still facing the last known heading
 Naufragus cirripes,arm,Brachium remigis,"stiff, but remembers the oar"
 Naufragus cirripes,back,Cirripedia comites,"passengers, none of whom paid"
 Naufragus cirripes,leg,Genu balanatum,"jointed once, barnacled since"
+Nautilus martius,eye,Oculus sine lente,"a pinhole, letting the view in unfocused"
+Nautilus martius,arm,Tentacula pulverea,"ninety, with dust under every one"
+Nautilus martius,back,Testa ferruginea,"rusts, though no iron was found"
 Necrosus aprinus,head,Frons arietans,arrives a little before the rest
 Necrosus aprinus,mouth,Dens ejectorius,sorts all comers into up and sideways
 Necrosus aprinus,back,Crista putrida,"bristles, in the order they fell out"
 Necrosus aprinus,belly,Viscera aperta,"open to the air, and past minding"
+Necrosus decollatus,neck,Collum audax,"ends early, in good spirits"
+Necrosus decollatus,arm,Brachium spectrale,"a ghost arm, the better fencer"
+Necrosus decollatus,back,Pallia gemina,"two capes, nothing to choose between"
+Necrosus decollatus,leg,Crus memor,knows the way without being told
 Necrosus equinus bellator,head,Frontale ferreum,"rust, worn at the regulation angle"
 Necrosus equinus bellator,back,Ephippium concretum,"the saddle, now classed as bone"
 Necrosus equinus bellator,leg,Crus militare,"halts smartly, sometimes mid charge"
@@ -963,21 +1736,48 @@ Necrosus infestus,head,Cranium strepens,rustles when it thinks
 Necrosus infestus,mouth,Os exitus,one of several exits
 Necrosus infestus,arm,Manus crepitans,scratches itself from the inside
 Necrosus infestus,belly,Nidus pectoralis,"where a heart would be, forty small ones"
+Necrosus loricatus,head,Cassis tacita,"fills the helmet, leaves no room over"
+Necrosus loricatus,arm,Clava spinifera,"one argument, many points"
+Necrosus loricatus,belly,Abdomen loricatum,"plated, though past worrying"
+Necrosus loricatus,foot,Ocrea gravis,"slow, so that dread has time"
 Necrosus porcinus,head,Auris gregalis,hears an insult for the whole herd
 Necrosus porcinus,mouth,Rostrum dimidium,"has half a nose, keeps it out of things"
 Necrosus porcinus,arm,Manus aurifera,"holds gold, past all use for it"
+Necrosus redivivus,head,Visor levatus,lifts to show there is no answer
+Necrosus redivivus,back,Spina revocata,"recalled to service, the rest to follow"
+Necrosus redivivus,belly,Costae evidentes,left open for inspection
+Necrosus redivivus,foot,Gradus lateralis,sidesteps both blows and questions
+Necrosus vastatorum,head,Cornu emeritum,"one horn on duty, one on leave"
+Necrosus vastatorum,mouth,Rugitus posthumus,the roar outlived the lungs
+Necrosus vastatorum,back,Sella ossea,"saddle sunk in, now structural"
+Necrosus vastatorum,leg,Crus indefessum,no longer told when to stop
 Necrosus vicanorum,head,Nasus residuus,the last feature to surrender
 Necrosus vicanorum,eye,Oculus mercatoris,still pricing things
 Necrosus vicanorum,arm,Brachia solventia,unfolded for the first time since birth
+Necrosus vindicum,head,Supercilium iunctum,"one brow, and it survived the grave"
+Necrosus vindicum,arm,Manus inhumata,"interred with the axe, by the grip"
+Necrosus vindicum,leg,Crus domesticum,still skips the stair that creaks
 Necrosus vulgaris,head,Cerebrum otiosum,used as ballast
 Necrosus vulgaris,arm,Brachia porrecta,"held out, in hope of a wall"
 Necrosus vulgaris,foot,Pes trahens,"one leads, the other is brought along"
 Necrosus vulgaris arenarius,head,Cutis papyracea,"has been written on, in places"
 Necrosus vulgaris arenarius,mouth,Os siccum,last watered some dynasties ago
 Necrosus vulgaris arenarius,arm,Brachium arefactum,rattles slightly in a crosswind
+Necrosus vulgaris catacumbarum,head,Galea aliena,"helmet, on loan from the next niche"
+Necrosus vulgaris catacumbarum,back,Dorsum loculare,"flat, from centuries on one shelf"
+Necrosus vulgaris catacumbarum,leg,Ocrea dispar,greaves of two separate centuries
+Necrosus vulgaris congelatus,head,Nasus stillicidii,"icicle, grown since the burial"
+Necrosus vulgaris congelatus,arm,Lacertus iaculans,"throws overarm, a habit of boyhood"
+Necrosus vulgaris congelatus,foot,Planta crepitans,"squeaks on fresh snow, betraying all"
+Necrosus vulgaris fulguratus,head,Capillus erectus,"stands on end, as do the witnesses'"
+Necrosus vulgaris fulguratus,arm,Nervus scintillans,"fires at random, then in earnest"
+Necrosus vulgaris fulguratus,foot,Pes fulguratus,"boots gone, toes still pointing at them"
 Necrosus vulgaris glacialis,eye,Cilia pruinosa,"lashes intact, the envy of the crypt"
 Necrosus vulgaris glacialis,arm,Digiti algentes,"numb, and generous with it"
 Necrosus vulgaris glacialis,foot,Pes glaciatus,"slides, and calls it walking"
+Necrosus vulgaris muscosus,head,Auris fungifera,"hears well, for a shelf"
+Necrosus vulgaris muscosus,arm,Digitus toxicus,"green to the second knuckle, and shares it"
+Necrosus vulgaris muscosus,back,Stratum muscosum,thickest on the side away from the sun
 Necrosus vulgaris resurgens,head,Vertex terebrans,"first through the flagstones, unthanked"
 Necrosus vulgaris resurgens,arm,Brachium sublatum,"raised, as if it had a question"
 Necrosus vulgaris resurgens,back,Dorsum pavimenti,brings some of the floor with it
@@ -990,13 +1790,34 @@ Necrosus vulgaris silvestris,foot,Radix pedalis,takes root if the talk runs long
 Necrosus vulgaris submersus,head,Capillus algalis,"weed, combed by the current"
 Necrosus vulgaris submersus,belly,Pulmo plenus,"full, and no trouble since"
 Necrosus vulgaris submersus,foot,Pes fundicola,knows the riverbed by heart
+Nidivermis excubitor,eye,Oculus excubitor,off duty when the nest is
+Nidivermis excubitor,mouth,Fistula acida,reaches what the rest cannot be bothered to
+Nidivermis excubitor,belly,Annuli innumeri,"rings, counted as far as the shovel went"
+Nidivermis excubitor,tail,Radix ignota,believed to have an end
 Noctipenna insomnialis,eye,Oculus insomnis,has noticed the yawning
 Noctipenna insomnialis,mouth,Os vigiliarum,eats only the overtired
 Noctipenna insomnialis,wing,Ala somniculosa,beats in time with a nodding head
 Noctipenna insomnialis,tail,Cauda incerta,"trails off, like the testimony"
+Nocturodon caeruleus,mouth,Dentes fuscati,the only part left unlit
+Nocturodon caeruleus,back,Lampades dorsales,"lit, against losing itself"
+Nocturodon caeruleus,belly,Gaster squamifer,sorts scales by hardness
+Nocturodon nephrosilu,eye,Oculus porphyreus,"bright, and already on the matter"
+Nocturodon nephrosilu,arm,Pinna novacularis,trims whatever swims abreast
+Nocturodon nephrosilu,back,Spina recurva,"bent, to look behind at leisure"
+Nocturodon revertens,eye,Oculus praevidens,sees the hook before it is bought
+Nocturodon revertens,belly,Acus reversoria,a compass that points at home
+Nocturodon revertens,tail,Cauda transmundana,last seen in another place
 Notor volitans,eye,Oculus notarius,"writes everything down, shows no one"
 Notor volitans,mouth,Os non additum,"never fitted, as answers were not wanted"
 Notor volitans,wing,Rotor verticalis,"the wing, after much simplification"
+Nubicola flator,eye,Oculus meditans,narrows before each breath
+Nubicola flator,mouth,Os inflans,winter is kept in the cheeks
+Nubicola flator,belly,Utriculus nivis,"one lungful, one snowball"
+Nubicola flator,tail,Cauda nubila,"trails off, like its train of thought"
+Nubicola mercator,head,Caput cumulatum,clears by noon
+Nubicola mercator,arm,Pugnus vaporeus,"closes on a bargain, or a jaw"
+Nubicola mercator,belly,Crumena ventosa,"counts in breaths, gives change"
+Nubicola mercator,tail,Vortex sessilis,"sits on a draught, by preference"
 Numida meleagris,head,Galea cornea,"helmet, for collisions with its own views"
 Numida meleagris,mouth,Os tocsinum,"one setting, which is loud"
 Numida meleagris,back,Pluma guttata,"counted twice, no two totals agree"
@@ -1015,6 +1836,13 @@ Octopus vulgaris,arm,Bracchium sapiens,"has informed the head, as a courtesy"
 Oculopiscis custos,eye,Oculus iaculans,"looks can, in this case"
 Oculopiscis custos,back,Spina pudica,"retracts when shy, rises when not"
 Oculopiscis custos,tail,Cauda pisciformis,the one part that admits to being fish
+Oculopiscis judex,head,Cranium exiguum,fits round the eyes as best it can
+Oculopiscis judex,eye,Oculus judicialis,has already seen the evidence
+Oculopiscis judex,mouth,Os taciturnum,gives no reasons
+Oculopiscis judex,tail,Cauda recedens,adjourns the court
+Oculopiscis minor,eye,Oculus mitis,"the family stare, without the fire"
+Oculopiscis minor,back,Spina proavita,"the original thorns, kept sharp"
+Oculopiscis minor,tail,Cauda grandaeva,precedes the guardians by some ages
 Oculopiscis senex,eye,Oculus censorius,disapproves through solid prismarine
 Oculopiscis senex,back,Spina canescens,"gone pale, kept sharp"
 Oculopiscis senex,belly,Venter sedentarius,has not seen the outside of the building
@@ -1027,6 +1855,12 @@ Odontodactylus scyllarus,tail,Telson clipeatum,"a shield, raised in family dispu
 Olfactorius antiquus,head,Nasus archaeologicus,smells one age below the others
 Olfactorius antiquus,back,Dorsum muscosum,mossed over while it was extinct
 Olfactorius antiquus,leg,Crura sena,"six, two of them still catching up"
+Oncorhynchus mykiss,head,Caput adversum,"faces upstream, as a matter of principle"
+Oncorhynchus mykiss,back,Iris lateralis,"one stripe of the rainbow, on loan"
+Oncorhynchus mykiss,tail,Cauda punctata,"spotted right to the edge, then stops"
+Ophidrakon marinus,mouth,Fauces veneniferae,"aims ahead, allowing for the wind"
+Ophidrakon marinus,wing,Ala rupestris,"folds like a chart, and as unwillingly"
+Ophidrakon marinus,tail,Cauda colubrina,"the part that was a snake, and remembers"
 Ophidrakon silvanus,head,Frons arietans,turns corners by striking them
 Ophidrakon silvanus,belly,Segmentum caducum,"shed under protest, speeds the remainder"
 Ophidrakon silvanus,tail,Cauda brevians,was further off yesterday
@@ -1043,10 +1877,28 @@ Oryctolagus cuniculus,head,Auris rotatoria,faces the rear without telling the fr
 Oryctolagus cuniculus,mouth,Dentes perpetui,"always growing, and always catching up"
 Oryctolagus cuniculus,foot,Pes posticus,"thumps once to warn, twice to gossip"
 Oryctolagus cuniculus,tail,Scutum album,"shows white, so all may know it left"
+Oryctolagus cuniculus aerius,belly,Corpus globosum,"mostly a breath, with ears"
+Oryctolagus cuniculus aerius,leg,Crus saltuarium,"jumps first, and hopes"
+Oryctolagus cuniculus aerius,tail,Cauda nubilosa,"mistaken for cloud, by cloud"
 Osphranter rufus,arm,Brachium pugil,"short reach, strong views on boxing"
 Osphranter rufus,belly,Marsupium,a nursery with one door and no bell
 Osphranter rufus,leg,Tendo elasticus,lends each bound to the next
 Osphranter rufus,tail,Crus quintum,"a fifth leg, on the same terms as the rest"
+Ossarius antesignanus,head,Vultus frontalis,"faces front, as the name requires"
+Ossarius antesignanus,arm,Radius procerus,a glaive longer than the argument
+Ossarius antesignanus,back,Dorsum integrum,never yet shown to an enemy
+Ossarius antesignanus,foot,Pes ordinatus,"in step, with those not present"
+Ossarius antiquus,head,Cassis clausa,"visor rusted shut, sees by rote"
+Ossarius antiquus,arm,Gladius concretus,"sword and wrist, now one bone"
+Ossarius antiquus,foot,Statio perpetua,relief is expected hourly
+Ossarius ardens,head,Cranium volatile,the whole of the animal
+Ossarius ardens,eye,Orbita lucida,"lit, from an absence of mind"
+Ossarius ardens,mouth,Maxilla strepitans,"laughs on the way in, once"
+Ossarius ardens,tail,Cauda flammea,"blue fire, worn as a body"
+Ossarius dominus,head,Caput superstes,keeps its distance from the rest
+Ossarius dominus,arm,Lamina algida,"one cut, and winter sets in"
+Ossarius dominus,belly,Corpus vicarium,"a body, sent to do the fighting"
+Ossarius dominus,leg,Femur reconditum,reassembled in order of rank
 Ossarius druida,head,Calvaria viridis,"a green thumb, oddly situated"
 Ossarius druida,arm,Manus sarritoria,"weeds in the dark, by rote"
 Ossarius druida,back,Toga frondea,"changed each autumn, for the same one"
@@ -1054,19 +1906,58 @@ Ossarius druida,belly,Costae pergulae,"ribs, trained as a trellis"
 Ossarius eques,head,Galea demissa,"visor down, and nobody asks"
 Ossarius eques,arm,Manus salutans,"salutes before striking, from habit"
 Ossarius eques,leg,Femur equitans,"bowed, and lost without a horse"
+Ossarius eques niger,head,Conus niger,"helmet, as black as the wearer"
+Ossarius eques niger,arm,Scutum pertinax,argues from behind a shield
+Ossarius eques niger,belly,Thorax exutilis,"taken off it, to its advantage"
+Ossarius eques niger,leg,Crus expeditum,waited years to be let out
 Ossarius equinus,head,Naris sine naso,"snorts, on no evidence"
 Ossarius equinus,belly,Cavea ventosa,the wind has right of way
 Ossarius equinus,leg,Ungula tonitrus,"arrives with the thunder, takes the blame"
 Ossarius equinus,tail,Cauda ossicula,still dismissing flies that gave up
+Ossarius equinus niger,head,Calvaria caballina,"blinkered, from inside"
+Ossarius equinus niger,belly,Cavum sellare,"no stomach, hence no oats"
+Ossarius equinus niger,leg,Tibia fuliginosa,"soot to the knee, and above the knee"
+Ossarius equinus niger,foot,Ungula levis,"treads on souls, lightly"
+Ossarius latro,head,Galea imperialis,"kept the crest, lost the empire"
+Ossarius latro,arm,Radius gravis,looses arrows the size of fence posts
+Ossarius latro,belly,Costae depraedatae,"robbed already, by someone thorough"
+Ossarius lupinus,head,Rostrum nudatum,"sniffs, out of respect for the nose"
+Ossarius lupinus,belly,Costae canorae,"howls through these, in two octaves"
+Ossarius lupinus,tail,Cauda articulata,"wags one joint at a time, audibly"
+Ossarius molossus,head,Cranium molossicum,carried at the height of the rider's chin
+Ossarius molossus,mouth,Dens retentus,"kept the teeth, and the grip on matters"
+Ossarius molossus,leg,Crus transiliens,"leaps now, rattles on arrival"
+Ossarius monstrosus,mouth,Fauces animivorae,"eats the soul, leaves the rest standing"
+Ossarius monstrosus,arm,Brachia conflata,"several left arms, in agreement"
+Ossarius monstrosus,belly,Costae commixtae,"ribs of four, shared out unfairly"
 Ossarius niger,head,Calvaria carbonata,"soot throughout, and marks the pillow"
 Ossarius niger,arm,Radius tabificus,whatever it touches is soon less
 Ossarius niger,leg,Tibia producta,the extra height is all shin
 Ossarius oblitus,head,Petasus ultimus,the hat outranks the skull
 Ossarius oblitus,arm,Manus alternans,"one for the bow, one for second thoughts"
 Ossarius oblitus,foot,Pes abyssicola,has only known stairs to go down
+Ossarius obsessus,head,Cranium conductum,"let furnished, to a wex"
+Ossarius obsessus,arm,Manus obsessa,steered from the ribs
+Ossarius obsessus,belly,Thorax inhabitatus,the tenant leaves by the front
+Ossarius praedatorum,head,Mentum praedonis,"juts as it did, with less behind it"
+Ossarius praedatorum,arm,Manus ballistaria,"kept one finger, the one that matters"
+Ossarius praedatorum,leg,Crus vigiliarum,"stands watch, having no seat"
+Ossarius rex,head,Corona inhaerens,"will not come off, nor will he"
+Ossarius rex,arm,Sceptrum cruentum,"rules by it, and leans on it"
+Ossarius rex,back,Dorsum regium,"shaped to the throne, or the reverse"
+Ossarius rex,belly,Vena theoretica,"blood, known from the books"
 Ossarius sagittarius,head,Rictus perpetuus,"amused, by anatomy alone"
 Ossarius sagittarius,arm,Radius arcuarius,draws a bow with no muscle in the matter
 Ossarius sagittarius,belly,Costae vacuae,"storage, never taken up"
+Ossarius sagittarius fulguratus,mouth,Dentes crepitantes,chatter in a code not yet read
+Ossarius sagittarius fulguratus,arm,Radius galvanicus,"lets go, then feels it too"
+Ossarius sagittarius fulguratus,leg,Genu tintinnans,"foretells thunder, a little late"
+Ossarius sagittarius marinus,head,Cranium abyssale,takes a crab's view of things
+Ossarius sagittarius marinus,arm,Ballista marina,"harpoons first, identifies after"
+Ossarius sagittarius marinus,belly,Cavea balanorum,"barnacles in every rib, by size"
+Ossarius sagittarius muscosus,head,Muscus temporalis,"grows inward, where there is room"
+Ossarius sagittarius muscosus,arm,Digitus bryoides,dabs each arrow before it goes
+Ossarius sagittarius muscosus,leg,Genu pulvinatum,kneels in comfort
 Ossarius sagittarius nivalis,head,Cucullus rigidus,a hood that stays where it was put
 Ossarius sagittarius nivalis,arm,Digitus gelidus,lets go of the string when it thaws
 Ossarius sagittarius nivalis,back,Pannus congelatus,"a shroud, worn as outerwear"
@@ -1079,10 +1970,24 @@ Ossarius sagittarius silvicola,back,Tegmen muscosum,"greener than the living, an
 Ossarius sagittarius submersus,head,Barba laminaria,"beard of kelp, trimmed by snails"
 Ossarius sagittarius submersus,belly,Costae nassae,"ribs, with a resident crab"
 Ossarius sagittarius submersus,leg,Crus aestuarium,assembled twice daily by the sea
+Ossarius securifer,arm,Humerus securiger,"swings from the heel, and ends there"
+Ossarius securifer,back,Scapula praegrandis,widens doors by leaving through them
+Ossarius securifer,leg,Femur columnare,"holds up the rest, and once a ceiling"
+Ossarius vicanorum,head,Nasus osseus,the nose was bone all along
+Ossarius vicanorum,arm,Ulnae complicatae,"folded, until there is a quarrel"
+Ossarius vicanorum,back,Stola vicana,robe of a post since filled
 Ossipiscis gladius,head,Rostrum gladiatum,the longest opinion on the reef
 Ossipiscis gladius,back,Pinna costata,"a fin, with the fin taken out"
 Ossipiscis gladius,belly,Carina vacua,"draws no water, being mostly gaps"
 Ossipiscis gladius,tail,Cauda superstes,"still wagging, the news has not arrived"
+Ossisaurus rapax,mouth,Cavum rugitus,the roar has more room than most
+Ossisaurus rapax,arm,Digitus falcatus,"one claw kept up, for emphasis"
+Ossisaurus rapax,leg,Tibia praecurrens,sets off before the thought arrives
+Ossisaurus rapax,tail,Cauda libratoria,balances a weight no longer carried
+Ossisaurus tyrannus,head,Cranium fenestratum,more window than wall
+Ossisaurus tyrannus,mouth,Dentes serrulati,"all present, none of them kind"
+Ossisaurus tyrannus,arm,Brachium exiguum,"reaches nothing, resents everything"
+Ossisaurus tyrannus,tail,Cauda malleolaris,the far end has a temper of its own
 Ossophis ignifluus,head,Caput tostum,done on all sides
 Ossophis ignifluus,mouth,Fauces sine gula,"swallows, and it all comes straight out"
 Ossophis ignifluus,back,Vertebrae dubiae,count abandoned at the waterline
@@ -1090,6 +1995,15 @@ Ossophis ignifluus,tail,Cauda sequax,arrives some minutes after the head
 Ovis aries,head,Memoria vultuum,"fifty faces on file, and no names"
 Ovis aries,mouth,Os consentiens,says the same as the last one
 Ovis aries,back,Vellus indefinitum,no end has been found to it
+Ovis aries alpina,mouth,Os pani deditum,"eats bread, against all advice"
+Ovis aries alpina,back,Vellus bilamellatum,keeps two weathers apart
+Ovis aries alpina,foot,Ungula alpina,walks on snow by not mentioning it
+Ovis aries inflata,eye,Oculus attonitus,"surprised, each time"
+Ovis aries inflata,back,Vellus inflabile,"fills in a breath, empties in a sulk"
+Ovis aries inflata,foot,Ungula volitans,"last to leave the ground, first to miss it"
+Ovis aries nana,head,Fiducia plena,"confidence, issued in the full size"
+Ovis aries nana,back,Vellus minutum,"one cloud, travelling size"
+Ovis aries nana,leg,Crus vix sufficiens,"reaches the ground, with none to spare"
 Ovis aries quaerens,head,Frons quaesitoria,"creased, from telling cyan from light blue"
 Ovis aries quaerens,eye,Oculus numerarius,"counts to sixteen, and starts again"
 Ovis aries quaerens,back,Vellus candidum,"sixteen colours wanted, none of them supplied"
@@ -1149,9 +2063,15 @@ Pendulator insidians frondicola,back,Folium dorsale,autumn comes to it a week la
 Pendulator insidians rupestris,eye,Oculus verticalis,considers the ground a rumour
 Pendulator insidians rupestris,mouth,Lingua funicularis,"let down on a still day, like washing"
 Pendulator insidians rupestris,arm,Manus quaterna,"four, none free"
+Pentapus translucens,head,Organon ambiguum,"eye or brain, and will not say"
+Pentapus translucens,arm,Brachia quina,"three short, and has not noticed"
+Pentapus translucens,belly,Pellis translucida,"nothing to hide, and shows it"
 Pepsis grossa,wing,Ala rutila,"the colour of a notice, and meant as one"
 Pepsis grossa,leg,Uncus tractorius,for moving a spider that is not helping
 Pepsis grossa,tail,Aculeus superlativus,"first on the list, by common outcry"
+Perca flavescens,eye,Oculus diurnus,shuts up shop at dusk
+Perca flavescens,back,Fasciae septem,"seven bars, six on alternate sides"
+Perca flavescens,belly,Taenia ovorum,"a ribbon, pleated without hands"
 Periophthalmus barbarus,eye,Oculus volutus,"rolled at the observer, for moisture only"
 Periophthalmus barbarus,mouth,Bucca aquaria,"holds the sea, or the part it needs"
 Periophthalmus barbarus,arm,Pinna cubiculata,an elbow in all but ancestry
@@ -1162,6 +2082,13 @@ Periplaneta americana,tail,Cerci monitores,know a slipper by its breeze
 Petaurus breviceps,eye,Oculus praegrandis,"large, and always slightly alarmed"
 Petaurus breviceps,arm,Patagium ad libitum,"a kite, worn folded under the arms"
 Petaurus breviceps,tail,Cauda directrix,"steers, within reason"
+Petrichthys succineus,arm,Pinna lapidea,"flaps, against all advice"
+Petrichthys succineus,back,Muscus succineus,"orange, and watered by no one"
+Petrichthys succineus,belly,Gastrolithus totus,"a stomach stone, and so is the rest"
+Petroceras fodiens,head,Rostrum fossorium,"digs first, considers after"
+Petroceras fodiens,back,Dorsum collinum,has been surveyed twice as a ridge
+Petroceras fodiens,leg,Columna insistens,steps over walls without noticing
+Petroceras fodiens,tail,Cauda compensans,keeps the front from leading
 Petrophthalmus rex,head,Corona squamata,"conferred by no one, contested by no one"
 Petrophthalmus rex,eye,Oculus lapidans,"blinks seldom, for want of company"
 Petrophthalmus rex,belly,Venter regius,"crawls, but in state"
@@ -1171,6 +2098,10 @@ Phagovacuus endericus,tail,Tubus injectorius,puts its case directly
 Phantasma animarum,mouth,Os plurivocum,each voice believes it is the soloist
 Phantasma animarum,arm,Bracchium lentum,"arrives late, apologises never"
 Phantasma animarum,belly,Venter inquilinus,"occupied by several, none introduced"
+Phantasma apostolicum,head,Cucullus doctrinae,"full of doctrine, short of face"
+Phantasma apostolicum,arm,Manus lectoris,"one for the page, one for the knife"
+Phantasma apostolicum,back,Umbra homiletica,"the congregation, most of it"
+Phantasma apostolicum,belly,Truncus interruptus,leaves off in the middle of a sentence
 Phantasma civis,eye,Oculus vespertinus,"shuts for lamps, opens for corners"
 Phantasma civis,mouth,Os civile,"has a grievance, finds the office closed"
 Phantasma civis,foot,Pes consuetudinis,steps over a kerb removed years ago
@@ -1180,16 +2111,43 @@ Phantasma crepusculare,belly,Venter pervius,walked through by those in a hurry
 Phantasma cruciatum,arm,Bracchium remigans,"rows in its sleep, which is permanent"
 Phantasma cruciatum,back,Paenula algida,"never dried, no longer expected to"
 Phantasma cruciatum,foot,Pes nauticus,still correcting for the swell
+Phantasma culinarium,head,Olla inseparabilis,"a pot, worn to save washing it"
+Phantasma culinarium,mouth,Os flagitans,shows the want before naming the dish
+Phantasma culinarium,arm,Brachium cochleare,"ends in a spoon, by long habit"
+Phantasma culinarium,belly,Venter spiritualis,"holds nothing, and has room for more"
+Phantasma damnatum,head,Caput praeceps,"goes first, having no say in where"
+Phantasma damnatum,mouth,Os conclamans,"opened for the one scream, not since shut"
+Phantasma damnatum,arm,Manicae ardentes,"shackled, in case it should miss"
+Phantasma damnatum,back,Sudarium lacerum,"a shroud, singed at the trailing edge"
 Phantasma equestre,head,Galea inhabitata,"visor kept down, there being no face"
 Phantasma equestre,arm,Bracchium hastatum,"waits its turn, sixth in line"
 Phantasma equestre,back,Thorax vacuus,"polished daily, by whom is unknown"
 Phantasma equestre,leg,Femur equestre,bowed for a horse no one has found
+Phantasma equinum,neck,Juba fumosa,a mane that goes through the comb
+Phantasma equinum,back,Dorsum unicum,"bears one rider, the one who asked"
+Phantasma equinum,leg,Crura nebulosa,"four, by agreement rather than count"
+Phantasma equinum,foot,Ungula sine ferro,"unshod, the nail having nowhere to go"
+Phantasma falciferum,head,Tenebrae cucullatae,"kept dark, the face having upset people"
+Phantasma falciferum,arm,Manus messoria,"mows left to right, never stoops"
+Phantasma falciferum,belly,Venter animivorus,"hungry for souls, not particular which"
+Phantasma falciferum,leg,Limbus pendens,"a hem, with no ankles reported"
+Phantasma flammiferum,head,Galea ignifera,"wears the first flame, or says it is the first"
+Phantasma flammiferum,mouth,Os iteratum,gives the old orders to an empty hall
+Phantasma flammiferum,arm,Brachium resonans,repeats the last blow it ever struck
+Phantasma flammiferum,belly,Pectus cinereum,"ash, kept at full heat"
 Phantasma fodiens,head,Pilleus lucernalis,"lamp out, habit of squinting intact"
 Phantasma fodiens,eye,Oculus carbonarius,"got used to the dark, then joined it"
 Phantasma fodiens,arm,Bracchium fossorium,"swings on, though unpaid since the fall"
+Phantasma fractum,mouth,Mandibula soluta,"works loose, is not missed"
+Phantasma fractum,neck,Collum praetermissum,"a gap, politely overlooked by the head"
+Phantasma fractum,arm,Carpus catenatus,"each chained, to prevent its going alone"
+Phantasma fractum,belly,Costae pendulae,kept in order by memory
 Phantasma gladiatorium,arm,Carpus gladiator,parries objections with equal skill
 Phantasma gladiatorium,back,Theca spirituum,"goes home to the blade, as others to bed"
 Phantasma gladiatorium,leg,Crus prosiliens,"lunges first, consults the knee later"
+Phantasma infestans,head,Frons exhalata,"breathed out, and shaped on the way"
+Phantasma infestans,arm,Manus vaporis,"cold, brief and aimed by someone else"
+Phantasma infestans,tail,Cauda evanida,begins leaving before the rest
 Phantasma piraticum,head,Caput praefectum,outranks the iceberg
 Phantasma piraticum,eye,Oculus horizontis,"watches for a thaw, reports none"
 Phantasma piraticum,mouth,Os imperans,still shouting at a crew of icicles
@@ -1197,6 +2155,18 @@ Phantasma piraticum,arm,Bracchium anceps,undecided between sword and other sword
 Phantasma susurrans,head,Caput peregrinans,sends word home when it remembers
 Phantasma susurrans,neck,Collum vagabundum,continues round the next corner
 Phantasma susurrans,belly,Truncus exspectans,"waits up, with the lamp unlit"
+Phantasma umbrosum,head,Caput velatum,"veiled, to the relief of both parties"
+Phantasma umbrosum,eye,Oculus longinquus,prefers company at thirty paces
+Phantasma umbrosum,arm,Manus frigifera,"kindles frost, and feels no irony"
+Phantasma umbrosum,leg,Crus translaticium,elsewhere by the time it is looked for
+Phantasma umbrosum limitaneum,mouth,Halitus algidus,"a cold reception, given in person"
+Phantasma umbrosum limitaneum,arm,Manus parca,"sends fewer flames, means them more"
+Phantasma umbrosum limitaneum,back,Pallium custodis,"frost on the shoulders, never brushed off"
+Phantasma umbrosum limitaneum,leg,Crus limitaneum,"will not cross, vanish or hurry"
+Phantasma umbrosum paludosum,head,Caput limosum,"mud to the brow, ghost above that"
+Phantasma umbrosum paludosum,arm,Manus nebulifera,"opens, and the room empties"
+Phantasma umbrosum paludosum,back,Sindon putrida,damp for as long as records go
+Phantasma umbrosum paludosum,belly,Venter paludis,"marsh gas, with the marsh retained"
 Phantasma vallis,head,Facies integra,constitutes the whole of the animal
 Phantasma vallis,eye,Pupilla sequax,has never lost sight of anyone
 Phantasma vallis,tail,Cauda lucida,"what there would be, had there been more"
@@ -1213,6 +2183,13 @@ Phoenicopterus gyrans,foot,Planta superstans,has not been told about water
 Photinus pyralis,eye,Oculus exspectans,scans the hedge for a reply in code
 Photinus pyralis,wing,Elytron operculum,"a lid, raised on warm evenings only"
 Photinus pyralis,tail,Lampas frigida,a lamp that has never warmed anyone
+Phoxinus auratus,back,Squama inaurata,"gold leaf, applied without consent"
+Phoxinus auratus,belly,Pondus aureum,heavier by one misfortune
+Phoxinus auratus,tail,Cauda reminiscens,"remembers the touch, leaves promptly"
+Phoxinus midas,eye,Oculus ieiunus,"follows the shrimp, knows better"
+Phoxinus midas,mouth,Os aurificum,everything tastes of yellow
+Phoxinus midas,arm,Pinna contrectans,kept folded among friends
+Phoxinus midas,belly,Alvus opulenta,"rich, empty and sorry"
 Phyllium giganteum,back,Folium dorsale,"a leaf, with the nibbled edge supplied"
 Phyllium giganteum,belly,Venter venosus,"veined, for the botanists"
 Phyllium giganteum,leg,Crura tremula,sways in a breeze it has brought itself
@@ -1225,6 +2202,22 @@ Pieris luminosa,wing,Squamae lucentes,"lit until dawn, then plain white again"
 Pieris rapae,eye,Oculus candidus,tells her from him by a colour people lack
 Pieris rapae,belly,Ovarium distributum,"three hundred eggs, no two of them together"
 Pieris rapae,foot,Tarsus rapae,finds the one cabbage among the roses
+Pixia versicolor,head,Antenna venusta,curled to hear compliments
+Pixia versicolor,eye,Oculus blandus,"one look, three forgiven crimes"
+Pixia versicolor,wing,Ala pulverea,"sheds a glow, denies the moult"
+Pixia versicolor,foot,Pes aerius,lands only where it is admired
+Pixia volans,head,Cerebellum unicum,"room for one idea, now taken"
+Pixia volans,eye,Oculus directus,never learned to look aside
+Pixia volans,wing,Ala fervida,beats faster than the eye objects
+Pixia volans,tail,Scintilla terminalis,the last of it to disappear
+Platichthys flesus,eye,Oculus transmigrans,moved in with the other at a month old
+Platichthys flesus,mouth,Os transversum,"set sideways, never straightened"
+Platichthys flesus,back,Latus superius,"gravel today, sand tomorrow"
+Platichthys flesus,belly,Latus caecum,"white, nobody being expected below"
+Platichthys gelidus,eye,Oculus congelatus,has not blinked since autumn
+Platichthys gelidus,arm,Acus glacialis,"needles, sharp until questioned indoors"
+Platichthys gelidus,back,Pruina dorsalis,"two coats, worn one over the other"
+Platichthys gelidus,belly,Venter torpens,"one meal, kept on ice"
 Plodia interpunctella,head,Palpi claustrarii,reads the thread of a lid by touch
 Plodia interpunctella,wing,Ala dimidiata,"bronze, as far as the money went"
 Plodia interpunctella,belly,Venter granarius,somebody's oats
@@ -1234,22 +2227,50 @@ Plumiraptor distortus,foot,Unguis memor,"the sickle claw, which keeps the tally"
 Plutella xylostella,head,Antennae porrectae,"held straight out, as if into rain"
 Plutella xylostella,wing,Ala ventivaga,lets the weather choose the country
 Plutella xylostella,back,Rhombi dorsales,"a row of diamonds, lost on opening the wings"
+Poecilia infernalis,mouth,Os supervacuum,kept for yawning
+Poecilia infernalis,belly,Fornax minima,"a stove, always lit, nothing cooked"
+Poecilia infernalis,tail,Cauda flammula,passes most tests for a flame
+Poecilia mycelians,eye,Oculus socialis,"one for the fish, one for the fungus"
+Poecilia mycelians,back,Hyphae itinerantes,"threads, seeing the world at last"
+Poecilia mycelians,tail,Cauda communis,"shared, by written agreement"
+Poecilia reticulata,eye,Oculus impiger,has never been seen to finish looking
+Poecilia reticulata,belly,Nidus internus,"the next thirty, fully assembled"
+Poecilia reticulata,tail,Cauda ostentans,"two thirds of the fish, all opinion"
 Pogona vitticeps,neck,Barba irata,blackens with the mood
 Pogona vitticeps,arm,Brachium pacificum,"waves, and so ends the war"
 Pogona vitticeps,tail,Cauda relinquenda,left behind as a deposit
 Polycephalus palustris,head,Caput subsidiarium,"understudy, always ready"
 Polycephalus palustris,neck,Colla plura,number correct at time of drawing
 Polycephalus palustris,belly,Venter communis,"serves all heads, takes no sides"
+Pomacanthus imperator,mouth,Os spongivorum,"scrubs the reef, swallows the sponge"
+Pomacanthus imperator,back,Strigae imperatoriae,"stripes, conferred on coming of age"
+Pomacanthus imperator,belly,Tympanum minax,knocks before being rude
 Pomatomus saltatrix,eye,Oculus cruentus,"sees red, then a good deal more of it"
 Pomatomus saltatrix,mouth,Mandibula inertialis,takes some time to stop
 Pomatomus saltatrix,belly,Venter repletus,overruled by the jaw
+Pomoxis annularis,eye,Oculus suspiciens,food being an overhead matter
+Pomoxis annularis,mouth,Os chartaceum,"paper, not to be written on"
+Pomoxis annularis,back,Spinae sex,"counted by scholars, and by the pike"
+Pomoxis nigromaculatus,arm,Pinna flabellaris,"fans the nest until relieved, is not relieved"
+Pomoxis nigromaculatus,back,Maculae aspersae,"ink, shaken on in the dark"
+Pomoxis nigromaculatus,belly,Venter pistoris,keeps the hours of a baker
 Porcinus aurifer,eye,Oculus aurarius,checks every stranger for gold trim
 Porcinus aurifer,mouth,Rostrum mercantile,"has smelled an ingot, and is now listening"
 Porcinus aurifer,arm,Manus permutans,"bites the coin, then tosses something back"
+Procellichthys fulgurans,eye,Oculus barometricus,knows about it the day before
+Procellichthys fulgurans,back,Spina fulminis,"a rod, earthed in nothing but nerve"
+Procellichthys fulgurans,tail,Cauda tonitrus,heard some seconds after it has gone
 Procyon lotor,head,Memoria serarum,recalls every latch and no apology
 Procyon lotor,eye,Larva congenita,"a mask, worn from birth in readiness"
 Procyon lotor,arm,Manus inquirens,"five fingers, each with its own errand"
 Procyon lotor,belly,Venter nocturnus,filled by other people's arrangements
+Protopiscis candens,head,Calor cephalicus,thinks at red heat
+Protopiscis candens,eye,Punctum nigrum,a dark spot in a bright career
+Protopiscis candens,belly,Cutis pellucida,withholds nothing
+Protopiscis candens,tail,Cauda larvalis,will be explained when it grows up
+Protopiscis primus,head,Caput archetypum,all later heads are revisions
+Protopiscis primus,arm,Pinna prima,"the first fin, still in use"
+Protopiscis primus,back,Dorsum notum,"familiar, like a face in a crowd"
 Psychrolutes marcidus,head,Nasus pressorius,handsome below a thousand metres
 Psychrolutes marcidus,mouth,Labium demissum,"not sad, only decompressed"
 Psychrolutes marcidus,belly,Gelatina natans,does the swimming by not sinking
@@ -1265,15 +2286,30 @@ Putridus minor,leg,Crus cursorium,"outruns its own smell, briefly"
 Putridus ructator,mouth,Os valvatum,opens outward only
 Putridus ructator,neck,Gula praemonens,"gives a second's notice, as a courtesy"
 Putridus ructator,belly,Saccus fermentans,a wine cellar with legs
+Pygocentrus mordax,eye,Oculus obsequens,"red, and kept on the master's finger"
+Pygocentrus mordax,mouth,Dentes fabulosi,"as described, for once"
+Pygocentrus mordax,belly,Venter calumniae,"fed on rumour, then on the rest"
 Pygocentrus nattereri,head,Cranium obtusum,"blunt, as is everything it says"
 Pygocentrus nattereri,mouth,Dentes serrati,"interlock, so no one tooth is blamed"
 Pygocentrus nattereri,belly,Vesica latrans,"produces the bark, kennel not located"
+Pyrichthys cinereus,eye,Oculus fumosus,sees well through other people's smoke
+Pyrichthys cinereus,arm,Pinna cineraria,sheds ash on the turn
+Pyrichthys cinereus,back,Squamae pumiceae,"floats by default, sinks by effort"
+Pyrichthys cinereus,belly,Alvus tepida,"runs a fever, its lowest on record"
+Pyrichthys dentatus,eye,Oculus suillus,fixed at the height of a pig
+Pyrichthys dentatus,mouth,Maxilla dominans,the fish is an attachment
+Pyrichthys dentatus,belly,Gaster porcinus,"holds half a hoglin, or all of one"
+Pyrichthys dentatus,tail,Cauda vectoria,delivers the mouth
 Pyrocustos torridus,head,Crusta frontalis,cools to a frown
 Pyrocustos torridus,belly,Caldarium internum,"kept molten, by worrying"
 Pyrocustos torridus,foot,Pes exurens,"leaves prints, already glazed"
 Pyrophorus ignifer,mouth,Os ignivomum,where the introduction is made
 Pyrophorus ignifer,back,Elytra fuliginosa,"blackened, the wind having once turned"
 Pyrophorus ignifer,belly,Cellae separatae,"two tanks, on no account to be introduced"
+Pyrornis xylophagus,mouth,Rostrum lignarium,"fells, saws and stacks"
+Pyrornis xylophagus,neck,Ingluvies ignaria,a crop that has never been let go out
+Pyrornis xylophagus,foot,Pes exstinctor,"stamps on fires, mostly its own"
+Pyrornis xylophagus,tail,Cauda fuliginosa,"sweeps the chimney, and the observer"
 Radiobranchus viridis,eye,Oculus tertius,"watches the ceiling, in case"
 Radiobranchus viridis,mouth,Branchia corrosiva,gargles what dissolves the net
 Radiobranchus viridis,back,Squama viridula,"glows faintly, denies it"
@@ -1283,9 +2319,21 @@ Ramphastos toco,tail,Cauda plicatilis,"hinged, for tidy storage"
 Rana temporaria,eye,Oculus deglutiens,lends a hand at meals
 Rana temporaria,belly,Cutis respirans,inhales whatever it sits in
 Rana temporaria,leg,Crus saltatorium,"folded in three, contents under pressure"
+Rangifer tarandus,head,Cornu utriusque sexus,"worn by both, kept longer by one"
+Rangifer tarandus,eye,Tapetum mutabile,"gold for summer, blue for the dark"
+Rangifer tarandus,mouth,Naris calefaciens,warms the air before letting it in
+Rangifer tarandus,leg,Tendo crepitans,"clicks, so as not to be lost"
+Ranidomus cantor,eye,Oculus ianitor,"rises first, to see who is calling"
+Ranidomus cantor,mouth,Os choricum,"given the bass part, and kept it"
+Ranidomus cantor,arm,Manus citharoedica,"four fingers, four strings, no coincidence"
+Ranidomus cantor,foot,Pes pulsans,beats time on its own porch
 Raphus cucullatus,head,Cerebrum securum,no entry under danger
 Raphus cucullatus,mouth,Rostrum sputatorium,"range excellent, effect nil"
 Raphus cucullatus,wing,Ala abdicata,surrendered without a struggle
+Raptoteuthis abyssi,eye,Oculus abyssorum,"has looked down, and kept going"
+Raptoteuthis abyssi,mouth,Rostrum patiens,"dines below, where it is quiet"
+Raptoteuthis abyssi,arm,Brachia hamata,"hooked, and shut at a touch"
+Raptoteuthis abyssi,belly,Mantellum pressile,"as deep as it likes, then deeper"
 Rattus norvegicus,mouth,Cachinnus inauditus,"laughs, out of hearing"
 Rattus norvegicus,foot,Pes quinquetabulatus,lands well from any window
 Rattus norvegicus,tail,Cauda temperans,cools the rat and chills the observer
@@ -1307,6 +2355,16 @@ Saccharicornis candidus,foot,Ungula nougatina,"soft underfoot, and quiet with it
 Salmo salar,head,Nasus natalis,recalls one address perfectly
 Salmo salar,belly,Stomachus clausus,closed for the season
 Salmo salar,tail,Cauda ascendens,regards a waterfall as stairs
+Salvelinus fontinalis,eye,Oculus umbraticus,sees the hat before the hat sees it
+Salvelinus fontinalis,arm,Pinna marginata,"a white hem, always turned out neatly"
+Salvelinus fontinalis,back,Vermiculatio pallida,"script, so far undeciphered"
+Sander vitreus,eye,Oculus parietalis,looks at the wall behind one
+Sander vitreus,mouth,Dentes crepusculares,"wait for dusk, then do not wait"
+Sander vitreus,tail,Cauda cretata,"one white corner, as if dipped"
+Sanguiviator cautus,head,Auris arrecta,hears a sword being considered
+Sanguiviator cautus,arm,Falx sanguinea,"throws the cut, keeps the arm"
+Sanguiviator cautus,leg,Genu elasticum,bends for entrances
+Sanguiviator cautus,foot,Pes retrogradus,already leaving on arrival
 Sarcophilus harrisii,head,Larynx infernalis,louder than the quarrel deserves
 Sarcophilus harrisii,mouth,Maxilla non delicata,"begins with the bone, as others with soup"
 Sarcophilus harrisii,tail,Cauda pinguis,"the larder, checked before travel"
@@ -1317,6 +2375,16 @@ Sciurus vulgaris,head,Aures penicillatae,"tufted in winter, for the occasion"
 Sciurus vulgaris,mouth,Dens avellanarius,opens a hazelnut without asking its age
 Sciurus vulgaris,foot,Tarsus reversus,"turns about, to descend head first"
 Sciurus vulgaris,tail,Cauda commentans,"balance, blanket and running commentary"
+Scolopendra gigantea,head,Antennae sciscitantes,"ask the wall the way, and ask again"
+Scolopendra gigantea,mouth,Forcipula venenata,"a front pair of legs, gone to the bad"
+Scolopendra gigantea,leg,Pedes impares,"an odd number of pairs, no exceptions"
+Scolopendra gigantea,tail,Crura postrema,"trail behind, posing as antennae"
+Scomber magmaticus,arm,Pinna remigialis,"oars, for rowing in stone"
+Scomber magmaticus,back,Strigae magmaticae,"stripes, still setting"
+Scomber magmaticus,belly,Venter ignifugus,lined with something nobody can name
+Scomber scombrus,back,Undae dorsales,"waves, copied from above"
+Scomber scombrus,belly,Vesica nulla,"no float, no brakes, no regrets"
+Scomber scombrus,tail,Cauda perpetua,has been going since it hatched
 Scotoplanes porcellus,mouth,Cochlearia oris,"ten spoons, all of them muddy"
 Scotoplanes porcellus,back,Pedes superni,"spare feet, in case the sea is turned over"
 Scotoplanes porcellus,leg,Crus hydraulicum,"filled with sea, and walks about in it"
@@ -1330,25 +2398,85 @@ Sculcopendra iracunda,head,Frons iracunda,"cross, from keeping step"
 Sculcopendra iracunda,mouth,Forcipula irata,"poisoned, and eager to explain"
 Sculcopendra iracunda,back,Segmenta continua,to be continued
 Sculcopendra iracunda,leg,Crura innumera,each is certain that it is the first
+Sebastes norvegicus,eye,Oculus amplissimus,"large, for a light that seldom comes"
+Sebastes norvegicus,back,Aculei rubri,"stiff, red and slow to forgive"
+Sebastes norvegicus,belly,Proles interna,"the young, held until presentable"
+Sepia saturnia,head,Anulus orbitans,"a ring, in attendance but not attached"
+Sepia saturnia,arm,Brachia decem,all ten kept politely inside the ring
+Sepia saturnia,back,Pallium exsangue,"turned pale once, and has stayed so"
+Silurus fallax,eye,Oculus refractus,"sees the traveller, also misplaced"
+Silurus fallax,mouth,Barbulae verae,"whiskers, the only part confirmed"
+Silurus fallax,back,Cutis fallax,lies one yard to the left
 Silurus glanis,mouth,Barba gustans,six whiskers with firm views on mud
 Silurus glanis,back,Cutis linguata,"one long tongue, the wrong way out"
 Silurus glanis,belly,Ventriculus musealis,"contains two boots, not a pair"
+Silurus tenebrivorus,head,Barbulae nocturnae,"feel for the edges of things, remove them"
+Silurus tenebrivorus,mouth,Hiatus maximus,"admits five golems, standing"
+Silurus tenebrivorus,belly,Nox ingesta,where the dark is put by
+Silurus tenebrivorus,tail,Cauda remotissima,reported by a separate expedition
+Silvambulus saltator,head,Flos verticis,"blooms when calm, so seldom"
+Silvambulus saltator,arm,Radix pugilis,"a fist, wound from forty roots"
+Silvambulus saltator,leg,Crus arcuatum,"bends like a bough, and pays it back"
+Silvambulus saltator,foot,Digiti bibentes,drinks through the toes
+Silvambulus susurrans,head,Caput frondosum,"rustles, to fill the pauses"
+Silvambulus susurrans,mouth,Os clamosum,"has one volume, and this is it"
+Silvambulus susurrans,arm,Manus viminea,"gestures, and shrubs take it to heart"
+Silvambulus susurrans marinus,mouth,Os undisonum,"heard in every cabin, by each in turn"
+Silvambulus susurrans marinus,back,Thallus dorsalis,"kelp, its one good coat"
+Silvambulus susurrans marinus,belly,Lampas cyanea,lit before the thorns arrive
+Silvambulus vigilans ardens,head,Coma flagrans,"autumn colour, in all seasons, alight"
+Silvambulus vigilans ardens,arm,Ramus pyrogenus,strikes its own light
+Silvambulus vigilans ardens,leg,Stirps calefacta,"snow keeps off, to the knee"
+Silvambulus vigilans cascadens,head,Coma stillans,"drips, for choice on the observer"
+Silvambulus vigilans cascadens,arm,Ramus gelascens,"one touch, and the sap stops"
+Silvambulus vigilans cascadens,foot,Radix rivalis,leaves small streams for footprints
+Silvambulus vigilans florens,head,Coma verna,"three nests, and will not be hurried"
+Silvambulus vigilans florens,arm,Palmes captans,"takes the ankle first, like all vines"
+Silvambulus vigilans florens,foot,Planta seminifera,sows while pacing
+Silvambulus vigilans vexans,head,Coma purpurascens,"casts a shade, and means it"
+Silvambulus vigilans vexans,eye,Nodus malevolus,"a knot in the bark, which follows"
+Silvambulus vigilans vexans,arm,Ramus exsecrans,"points, and the day gets worse"
+Simulacrum arcarium,mouth,Operculum dentatum,"a lid, keener to shut than to open"
+Simulacrum arcarium,back,Cardo vertebralis,"two vertebrae, both hinges"
+Simulacrum arcarium,belly,Arca stomachalis,lined with the hats of former owners
+Simulacrum arcarium,foot,Fundus saltans,"hops, the corners taking turns"
+Simulacrum arcarium caeleste,mouth,Fauces capsulares,"shuts on the hand, then on the subject"
+Simulacrum arcarium caeleste,belly,Loculus simulatus,"a compartment, containing appetite"
+Simulacrum arcarium caeleste,leg,Crura plicatilia,"fold flat, then run flat out"
 Simulacrum fictile,mouth,Labrum rotundum,"rim, round and unsuited to speech"
 Simulacrum fictile,arm,Ansa auricularis,"handle, resents being lifted by it"
 Simulacrum fictile,belly,Venter fictilis,contains the rest of the animal
 Simulacrum fictile,foot,Basis ambulans,leaves a ring on every shelf it has held
+Simulacrum gaiae,head,Vultus mutuatus,"borrowed from the challenger, worn better"
+Simulacrum gaiae,arm,Manus rogans,asks whether the caller was sure
+Simulacrum gaiae,back,Tergum inobservatum,not yet seen by anyone
+Simulacrum gaiae,leg,Crus instabile,"stood in nine places, stands in none"
 Solavis aurea,eye,Oculus heliacus,"stares at the sun, which looks away"
 Solavis aurea,wing,Ala solaris,frays where the daylight gets out
 Solavis aurea,foot,Pes ignotus,after a sketch by a nervous climber
+Sonodrakon fremens,head,Corona sonora,"a frill, opened before bad news"
+Sonodrakon fremens,neck,Plica vocalis gemina,"two voices, which do not agree"
+Sonodrakon fremens,wing,Ala verberans,"slaps, where singing has failed"
+Sonodrakon fremens,tail,Cauda percussionis,marks the beat on whatever is near
 Spectator occultus,head,Facies omissa,left out to make room
 Spectator occultus,eye,Oculus commodatus,"sees through others, to spare its own"
 Spectator occultus,foot,Pes otiosus,"seldom used, others' being available"
+Spectrimanta antennata,head,Antennae loquaces,"says it again, more slowly"
+Spectrimanta antennata,wing,Alae raiformes,"a ray's, on loan to a wyvern"
+Spectrimanta antennata,tail,Cauda placida,"barbed, and apologetic"
 Spectrimanta pellucida,wing,Ala velaris,wider than there is any call for
 Spectrimanta pellucida,belly,Viscera perspicua,"on full view, and there are none"
 Spectrimanta pellucida,tail,Cauda extenuata,thins until it is a matter of opinion
 Speculator remotus,head,Caput varians,"drawn from three reports, all different"
 Speculator remotus,eye,Oculus praevius,arrives ahead of the rest
 Speculator remotus,arm,Manus subita,"nearer than it was, and than it looks"
+Speculator vagus,eye,Globus solutus,"all pupil, and nobody teaching it"
+Speculator vagus,belly,Humor viridis,"green, and filled to the brim"
+Speculator vagus,tail,Catenula optica,"links, once leading to someone"
+Speluncambulus quadrupes,belly,Acetabulum vagum,grips the rock the fish is leaving
+Speluncambulus quadrupes,leg,Crura piscis,"four, to general embarrassment"
+Speluncambulus quadrupes,foot,Pes tectorius,"holds to ceilings, lets go of theories"
+Speluncambulus quadrupes,tail,Cauda dedita,"still swims, when asked"
 Spheniscus humboldti,mouth,Vox asinina,"brays, to confirm identity"
 Spheniscus humboldti,back,Vestis bicolor,"dressed for dinner, which is swimming"
 Spheniscus humboldti,foot,Palma tarda,"hurries, without visible result"
@@ -1361,6 +2489,20 @@ Sphyrna mokarran,mouth,Naris lateralis,smells port and starboard separately
 Spiracollis extensibilis,head,Caput adveniens,"arrives last, and from above"
 Spiracollis extensibilis,neck,Collum helicoideum,"kept coiled, out of consideration"
 Spiracollis extensibilis,leg,Crura fulcientia,hold still while the neck is out
+Spumipiscis ferox,mouth,Os labrosum,"thick in the lip, pleased with the noise"
+Spumipiscis ferox,belly,Venter percussor,"strikes the water flat, on purpose"
+Spumipiscis ferox,tail,Cauda plaudens,applauds itself
+Sputator causticus,eye,Oculus ballisticus,"allows for wind, slope and grudge"
+Sputator causticus,mouth,Buccae corrosivae,"hold it, unlike the floor"
+Sputator causticus,back,Glandula acerba,"brews steadily, stirred by walking"
+Sputator causticus,leg,Crura cauta,two steps back for each step forward
+Sputator obsidionalis,eye,Oculus presbyopicus,"farsighted, and happily so"
+Sputator obsidionalis,neck,Collum parabolicum,had the arc worked out beforehand
+Sputator obsidionalis,back,Vesica plasmatica,recharges while others do the talking
+Sputator obsidionalis,leg,Crura stataria,"planted at sixty paces, moved for no one"
+Stagnipiscis placidus,eye,Oculus contentus,"takes in the pond, wants no other"
+Stagnipiscis placidus,mouth,Os rotundulum,"a round remark, never completed"
+Stagnipiscis placidus,belly,Venter placidus,undisturbed since hatching
 Sternutosaurus somnolentus,head,Naris explosiva,sneezes the last age onto this one
 Sternutosaurus somnolentus,eye,Palpebra gravis,half shut for sixty million years
 Sternutosaurus somnolentus,belly,Venter titillandus,"ticklish, as the record shows"
@@ -1383,6 +2525,9 @@ Sula nebouxii,foot,Pes caeruleus,"presented first, left then right"
 Sus domesticus,mouth,Rostrum fodiens,a spade that can smell
 Sus domesticus,belly,Cutis lutosa,"mud, applied in place of sweating"
 Sus domesticus,tail,Cauda helica,"curled, the direction left to the pig"
+Sus domesticus alatus,mouth,Rostrum aerophilum,"roots in cloud, and finds less"
+Sus domesticus alatus,wing,Ala proverbialis,"refutes an old saying, twice a day"
+Sus domesticus alatus,tail,Cauda torta,"steers, a little to the left"
 Sus glacialis,mouth,Dentes nivales,lay the table by clearing it of snow
 Sus glacialis,back,Vellus mammuthi,inherited from something larger
 Sus glacialis,leg,Fimbria congelata,"iced at the hem, and rings"
@@ -1392,6 +2537,9 @@ Sus infernalis,mouth,Dentes cruenti,"red, but only with fungus"
 Sus scrofa,head,Nasus cuneatus,"a wedge, for settling hedges"
 Sus scrofa,mouth,Cotes mutuae,tusks that sharpen each other at meals
 Sus scrofa,back,Striae infantiles,"issued with stripes, which wash out by autumn"
+Sus scrofa silvestris,mouth,Discus rostralis,"lifts turf, stones and objections"
+Sus scrofa silvestris,back,Crista dorsalis,"raised, in place of the voice"
+Sus scrofa silvestris,foot,Ungula succenturiata,"two spare toes, for soft ground"
 Takifugu rubripes,mouth,Quattuor dentes,"four teeth, reduced to two opinions"
 Takifugu rubripes,back,Spina erecta,lies flat in agreeable company
 Takifugu rubripes,belly,Vesica terrifica,"doubles the fish, halves the speed"
@@ -1430,15 +2578,35 @@ Theropithecus gelada,back,Sella innata,"padded behind, for a seated career"
 Thunnus thynnus,mouth,Os semiapertum,"open for breath, mistaken for surprise"
 Thunnus thynnus,arm,Pinna conditiva,"folds into a slot, leaving no draught"
 Thunnus thynnus,belly,Caldarium musculare,"heated throughout, at its own expense"
+Thunnus volcanicus,eye,Oculus postremus,the last window to be shuttered
+Thunnus volcanicus,back,Crusta annalis,"one thin coat a year, never removed"
+Thunnus volcanicus,belly,Caldera ventralis,"rumbles after meals, sometimes before"
 Thylarctos plummetus,head,Cranium gravidum,the end that arrives first
 Thylarctos plummetus,belly,Venter obnoxius,"lands on this, if the traveller moves"
 Thylarctos plummetus,foot,Unguis pensilis,"hooked, and released at leisure"
+Tibialis volans,mouth,Os tibiale,"the open end, sized for nobody"
+Tibialis volans,back,Calx falsa,"a heel, with no leg to explain it"
+Tibialis volans,belly,Lumen vacuum,"room for one foot, at a pinch"
+Tibialis volans,tail,Digitus clausus,"darned, by cell division"
 Tinea pellionella,head,Caput prodiens,"put out at either end, as convenient"
 Tinea pellionella,back,Paenula portatilis,"an overcoat, built from the evidence"
 Tinea pellionella,belly,Venter textilis,"part cardigan, by weight"
 Tineola bisselliella,mouth,Os inculpatum,"does not work, and is tired of saying so"
 Tineola bisselliella,wing,Alae linteae,"straw gold, folded like linen"
 Tineola bisselliella,leg,Crura lucifuga,"runs from lamps, though it has wings"
+Transitor colossus,head,Vertex turrium,"clears the gate, lintel included"
+Transitor colossus,eye,Oculus insititius,"fitted later, sees for someone else"
+Transitor colossus,arm,Malleus geminus,"two arms, one conclusion"
+Transitor colossus,leg,Crus gigantis,the view from the knee is good
+Transitor eques,head,Galea vacui,"nothing in it, and a great deal of that"
+Transitor eques,arm,Ensis immanis,"reaches across the hall, and back"
+Transitor eques,belly,Sinus attrahens,"draws company in, then declines it"
+Transitor jaculator,arm,Manus tubulares,"no fingers, two spouts"
+Transitor jaculator,belly,Fornax interna,stoked by being looked at
+Transitor jaculator,leg,Crus refugum,made for going away on
+Transitor laqueator,mouth,Os viscosum,"speaks seldom, and it sticks"
+Transitor laqueator,arm,Brachia rotantia,"turned by rage, or by a light wind"
+Transitor laqueator,back,Folliculus flavus,"yellow, full, and under pressure"
 Transitor longipes,eye,Oculus pudicus,"not to be met, by arrangement"
 Transitor longipes,arm,Manus transferens,"puts things back, wrongly"
 Transitor longipes,leg,Femur interminatum,the knee is some way off
@@ -1500,6 +2668,9 @@ Transitor minimus,head,Vertex humilis,"clears the table, but not the insult"
 Transitor minimus,eye,Oculus irritabilis,"met by accident, at belt height"
 Transitor minimus,arm,Brachium minusculum,"carries pebbles, with ceremony"
 Transitor minimus,leg,Crura brevia,"in proportion, and sensitive on the point"
+Transitor vigil,eye,Oculus spectatoris,"watching, also from elsewhere"
+Transitor vigil,arm,Brachium clavatum,"big, plain, and in front of one"
+Transitor vigil,leg,Crus praesens,"there, then not, then nearer"
 Tremor percussor,head,Lamina receptrix,"a plate, for taking things badly"
 Tremor percussor,belly,Thesaurus ictuum,"every blow, filed until called for"
 Tremor percussor,leg,Crus refundens,"repays standing, in full"
@@ -1513,6 +2684,10 @@ Tricephalus marcescens,head,Capita tria,"a quorum is two, the middle one chairs"
 Tricephalus marcescens,mouth,Os dissentiens,"each holds a separate opinion, explosive"
 Tricephalus marcescens,belly,Costae abruptae,"the body stops here, without notice"
 Tricephalus marcescens,tail,Spina pendens,legs were left out of the plan
+Tricephalus roseus,head,Capita concordia,"three, and they have made it up"
+Tricephalus roseus,eye,Oculi amabiles,"six, all kindly, all at once"
+Tricephalus roseus,belly,Costae roseae,"pink at the bone, under protest"
+Tricephalus roseus,tail,Spina blanda,"trails hearts, meant for no one"
 Trichophaga tapetzella,wing,Ala bipartita,"dark hall, cream landing"
 Trichophaga tapetzella,back,Tergum cuniculare,"held low, from years in a tunnel of silk"
 Trichophaga tapetzella,belly,Venter tapetinus,"owl pellet by descent, rug by preference"
@@ -1544,6 +2719,12 @@ Ursus arctos horribilis,back,Pili canescentes,"grey at the tips, from waiting fo
 Ursus maritimus,head,Nasus conspicuus,"the one black spot, said to be covered"
 Ursus maritimus,neck,Collum prolatum,"long, so that a swim may be supervised"
 Ursus maritimus,foot,Pes natatorius,"paddle, brake and snowshoe, none of them loud"
+Ursus pelagius,head,Auris musica,"tuned to one instrument, and hates it"
+Ursus pelagius,back,Vellus salsum,"salted, and never quite dry"
+Ursus pelagius,foot,Palma remigans,"paddles, until it does not"
+Vacuacarus natans,head,Frons anoculata,"no eyes, and no complaints"
+Vacuacarus natans,back,Testa rubiginosa,"red, which it has never been told"
+Vacuacarus natans,leg,Pedes cursitantes,not to be counted at that speed
 Vacuacarus vorax,mouth,Rostellum vorax,"has been eating, but what is not clear"
 Vacuacarus vorax,back,Cutis violacea,smells faintly of elsewhere
 Vacuacarus vorax,leg,Crura celata,"none on show, all in use"
@@ -1557,21 +2738,71 @@ Vanessa atalanta,leg,Crura quattuor,"walks on four, the front two being brushes"
 Varanus komodoensis,mouth,Saliva pertinax,begins the meal some days early
 Varanus komodoensis,belly,Venter cervinus,"fits most of a deer, then reclines"
 Varanus komodoensis,tail,Cauda verberans,answers questions put from behind
+Vastator calcator,head,Frons demissa,lowered since the sentence was read
+Vastator calcator,eye,Oculus memor,remembers having had hands
+Vastator calcator,foot,Pes calcator,goes over things on principle
 Vastator ferox,head,Frons arietaria,"used on gates, and on those behind them"
 Vastator ferox,mouth,Rictus iratus,"roars after a stun, to regain the floor"
 Vastator ferox,leg,Crus arvense,has been through many a wheat field
+Venatorculus fidus,head,Auris laudum,hears its own praises at great distance
+Venatorculus fidus,arm,Manus auxiliaria,"holds a shield, a flask and an opinion"
+Venatorculus fidus,foot,Pes brevior,"two strides to one, and never behind"
+Venefica haeresiarcha,head,Cornua ossea,"borrowed antlers, original zeal"
+Venefica haeresiarcha,mouth,Os praedicans,longest sermon on record is unfinished
+Venefica haeresiarcha,arm,Manus benedicens,the blessing is mostly fire
+Venefica haeresiarcha,back,Pallium ambustum,hem scorched by its own arguments
+Venefica haeretica,head,Pileus haereticus,"worn low, against second thoughts"
+Venefica haeretica,mouth,Lingua blasphema,chants in a language nobody invented
+Venefica haeretica,arm,Manus libraria,"turns the page, then the listener"
+Venefica haeretica,foot,Planta tosta,warm from years of near misses
 Venefica liquiritia,head,Nasus anisatus,"smells aniseed, and little else now"
 Venefica liquiritia,mouth,Dentes inexplicati,"flawless, in defiance of the address"
 Venefica liquiritia,arm,Manus caramellata,sticks slightly to every gesture
 Venefica malefica,head,Verruca professa,"a wart, taken up with the profession"
 Venefica malefica,mouth,Os potatorium,"takes its own advice, by the bottle"
 Venefica malefica,arm,Manus distributrix,"pours freely, at a distance"
+Venefica malefica pacificata,head,Pileus inhabitatus,something under the hat has views
+Venefica malefica pacificata,eye,Oculus papilionis,looks first at the flowers
+Venefica malefica pacificata,mouth,Risus alienus,cackles on the wrong beat
+Venefica malefica pacificata,arm,Manus propinatrix,pours by a memory not its own
 Venefica marcescens,eye,Oculus familiaris,"shared with the cat, on alternate nights"
 Venefica marcescens,mouth,Palatum exstinctum,"has tasted everything, and tastes nothing"
 Venefica marcescens,arm,Manus immunis,"stirs with the finger, out of pride"
+Venefica perjura,head,Verruca nasalis,the mole has seniority
+Venefica perjura,mouth,Os perfidum,any oath given is already broken
+Venefica perjura,arm,Manus fungosa,sheds spores when shaking hands
+Venefica perjura,back,Vestis mycelialis,"a robe, or possibly an undergrowth"
+Venefica reproba,head,Nasus exustus,gone quiet since the third mixture
+Venefica reproba,arm,Humerus dolifer,"shaped to the cask, or the reverse"
+Venefica reproba,belly,Stomachus probator,lined by long tasting
+Venefica reproba,leg,Crus vacillans,goes where the liquid leans
+Venefica sicaria,eye,Oculus turgidus,pupil keeps time with the potion
+Venefica sicaria,mouth,Os temerarium,"swallows first, reads the label after"
+Venefica sicaria,arm,Falx uncta,the blade is seasoned daily
+Venefica sicaria,leg,Crus fugax,retreats only toward refreshment
+Venefica vetula,head,Pileus venerabilis,outranks the head beneath it
+Venefica vetula,mouth,Dens ultimus,"the survivor, and proud of it"
+Venefica vetula,arm,Manus agitans,stirs even when there is no pot
+Venefica vetula,back,Gibbus annosus,where the winters are kept
 Ventulus arenarius,head,Caput granosum,rebuilt hourly from local materials
 Ventulus arenarius,eye,Oculus procellae,"calm, as is usual at the centre"
 Ventulus arenarius,belly,Vortex arenae,"a stomach, running clockwise"
+Ventulus dominus,head,Supercilium rotans,"raises each eyebrow in turn, forever"
+Ventulus dominus,arm,Pugnus cyclonicus,"lands by the next gale, if not this"
+Ventulus dominus,back,Tergum deflectens,arrows are sent on elsewhere
+Ventulus dominus,belly,Cor grave,the only part that stays in
+Ventulus errabundus,head,Vertex apertus,"open at the top, nothing to add"
+Ventulus errabundus,mouth,Os spirale,"swallows in circles, returns in bulk"
+Ventulus errabundus,belly,Venter rapax,"contents vary, none of them its own"
+Ventulus errabundus,foot,Pes punctiformis,"one toe, and it never rests"
+Ventulus piscatus,mouth,Os anemonum,whistles on the turn
+Ventulus piscatus,arm,Pinna ventosa,fans itself to top speed
+Ventulus piscatus,belly,Vesica procellosa,"swim bladder, gusting to strong"
+Ventulus piscatus,tail,Cauda praeteriens,usually all that is seen
+Ventulus procellosus,head,Vultus nebulosus,expression forecast as severe
+Ventulus procellosus,arm,Pugnus suspensus,hangs until there is a reason
+Ventulus procellosus,belly,Vacuum custodiens,guards a temple with an empty middle
+Ventulus procellosus,tail,Turbo basalis,holds that the floor is common
 Ventulus turbinis,head,Frons deflectens,arrows are referred elsewhere
 Ventulus turbinis,mouth,Follis inhalans,"breathes in, then makes its point"
 Ventulus turbinis,belly,Turbo inferior,"the lower half, which is weather"
@@ -1582,15 +2813,40 @@ Vermivacuus colossus,tail,Cauda litigans,disputes the head's account
 Vespertilio umbrarum,head,Nasus substitutus,took over when the eyes resigned
 Vespertilio umbrarum,wing,Patagium praecurrens,a cloak that gets there before its owner
 Vespertilio umbrarum,foot,Unguis laquearis,holds the ceiling until company arrives
+Vetustisquama regia,head,Caput memoriale,"recalls the road, not the errand"
+Vetustisquama regia,back,Squama tegularis,"roof tile, some lichen"
+Vetustisquama regia,tail,Cauda aevi prioris,keeps time with an older sea
 Vexator malignus,mouth,Rictus malignus,the smile precedes the face
 Vexator malignus,arm,Manus armata,arrived holding it
 Vexator malignus,wing,Ala permeans,"ignores masonry, beats all the same"
+Vexator marcescens,head,Calvaria minuta,"child's size, with an adult's temper"
+Vexator marcescens,mouth,Os wexans,"wexes, the verb being its own"
+Vexator marcescens,wing,Ala pruinosa,the only part anyone has called pretty
+Vexator marcescens,belly,Costae apertae,"ribs, with nothing left to keep in"
+Vexator molestus,eye,Oculus conducticius,"aims well, picks its employers badly"
+Vexator molestus,arm,Manus missilis,"throws first, by strict instruction"
+Vexator molestus,wing,Ala famularis,"hovers at the proper distance, for now"
+Vexator molestus,belly,Vita mutuata,"on loan, recalled at short notice"
 Vicanus mercator,head,Nasus mercatorius,"large, and put into every bargain"
 Vicanus mercator,mouth,Vocabulum unicum,"one word, in forty shades of doubt"
 Vicanus mercator,arm,Brachia manicata,"folded, and opened only for business"
+Vicanus mercator pacificatus,eye,Oculus serus,follows a conversation from behind
+Vicanus mercator pacificatus,mouth,Risus sedatus,smiles on a timetable
+Vicanus mercator pacificatus,neck,Fibula viva,a brooch that breathes
+Vicanus mercator pacificatus,arm,Manus complicatae,"still folded, now for a reason"
 Vicanus mercator vagans,head,Facies evanida,"absent from dusk, hat included"
 Vicanus mercator vagans,back,Pallium peregrinum,a robe no village will admit to weaving
 Vicanus mercator vagans,foot,Pes festinans,always about to leave
+Volucer aculeatus,eye,Oculus tormentarius,finds the gun before the gunner does
+Volucer aculeatus,wing,Alae quaternae,"four, of which two are for leaving"
+Volucer aculeatus,tail,Aculeus repetens,"delivered, withdrawn, delivered again"
+Volucer forcipatus,arm,Forceps itineris,good for one short ride
+Volucer forcipatus,wing,Alae subitae,"silent coming down, noisy going up"
+Volucer forcipatus,belly,Abdomen vectoris,"a passenger, seldom expected"
+Volucer spuens,mouth,Os sputans,"aims for the eyes, settles for the coat"
+Volucer spuens,wing,Ala recens,"a late addition, and a loud one"
+Volucer spuens,belly,Vesica acida,"filled with acid, at some personal risk"
+Volucer spuens,tail,Cauda repulsa,"brakes, when the mouth goes off"
 Vorago anguinea,mouth,Os subitum,opens before the silt has settled
 Vorago anguinea,belly,Truncus cupaceus,"fits the hole, or the hole fits it"
 Vorago anguinea,tail,Cauda domestica,has never left the burrow
@@ -1600,12 +2856,50 @@ Vorago hians,belly,Vestibulum gastricum,"a corridor, briefly"
 Vorago labyrinthi,head,Frons glacifraga,opens doors where none were fitted
 Vorago labyrinthi,back,Crystallus dorsalis,"grown, not worn, though it suits her"
 Vorago labyrinthi,belly,Alvus labyrinthi,the young leave by following the left wall
+Vulpes velox,leg,Crus velocissimum,"arrives, and is then noticed"
+Vulpes velox,foot,Planta villosa,"slippers, for going unrecorded"
+Vulpes velox,tail,Apex atratus,"dipped in ink, and nothing signed"
 Vulpes vulpes,head,Aures subnivales,hear a mouse change its mind under snow
 Vulpes vulpes,mouth,Os colligens,"carrying something, and not saying whose"
 Vulpes vulpes,tail,Cauda gubernans,"steers the pounce, and takes the credit"
+Wildenus chimaera,head,Cornua mutuata,"horns of a cousin, worn with pride"
+Wildenus chimaera,wing,Ala dissimulata,folded until the wrong moment
+Wildenus chimaera,back,Spinae retractiles,put away for company
+Wildenus chimaera,tail,Cauda pinnata,"has fins, and has found no water"
+Wildenus defensor,eye,Oculus lenticulus,"the size of a lentil, and as keen"
+Wildenus defensor,arm,Brachium hystricinum,embraces nobody twice
+Wildenus defensor,back,Spinae erectae,each one points at a grievance
+Wildenus defensor,leg,Crus tardum,"arrives, in the end"
+Wildenus insidiator,head,Rostrum praeceps,points down well before the rest
+Wildenus insidiator,wing,Ala cursoria,"a wing aloft, a crutch ashore"
+Wildenus insidiator,foot,Unguis raptorius,signs its work in fours
+Wildenus insidiator,tail,Cauda librans,leans out on the turns
+Wildenus venator,head,Cornu pilosum,"hair, with ambitions"
+Wildenus venator,mouth,Ululatus conscribens,"one howl, and wolves enlist"
+Wildenus venator,leg,Crus velox,at the kill before the decision
+Wildenus venator,tail,Cauda vexillaris,"carried high, as a standard"
+Wixia saga,head,Pileus superstes,the only part that stayed to size
+Wixia saga,mouth,Os cantillans,"hums the same four spells, off key"
+Wixia saga,arm,Manus coquens,"stirs clockwise, tastes the other way"
+Wixia saga,leg,Crus pendulum,swings over the rim while thinking
+Xiphias flagrans,head,Rostrum candens,"tempered daily, by its surroundings"
+Xiphias flagrans,eye,Oculus incombustus,has not watered yet
+Xiphias flagrans,back,Squama micans,"part shimmer of scale, part shimmer of heat"
+Xiphias flagrans,tail,Cauda tudicula,"stirs the lava, leaves it lumpy"
+Xiphias gladius,head,Gladius osseus,"never sheathed, there being no sheath"
+Xiphias gladius,eye,Oculus calefactus,"heated, the rest left at sea temperature"
+Xiphias gladius,mouth,Os edentulum,"toothless, having chosen the sword"
+Xiphias gladius,back,Pinna rigida,"cannot be lowered, even in company"
 Zingiberanthropus glacitus,arm,Brachium separabile,"comes off, and is not mentioned"
 Zingiberanthropus glacitus,belly,Fibulae inutiles,"three buttons, fastening nothing"
 Zingiberanthropus glacitus,foot,Pes celer,"cannot be caught, by reputation"
+aether:valkyrie,mouth,Os despiciens,"remarks on size, freely"
+aether:valkyrie,arm,Lancea cubitalis,raised by invitation only
+aether:valkyrie,wing,Ala candida,"folded indoors, out of pride"
+aether:valkyrie_queen,head,Diadema argenteum,"worn into battle, never straightened"
+aether:valkyrie_queen,eye,Oculus regius,"looks at, then over, then through"
+aether:valkyrie_queen,arm,Fulmen tardum,"thunder, sent on ahead, in no hurry"
+aether:valkyrie_queen,wing,Ala regalis,each beat is a dismissal
 aquamirae:scuttler,eye,Oculus reversus,sees a lantern and remembers an errand
 aquamirae:scuttler,mouth,Os coriarium,"partial to boots, left or right"
 aquamirae:scuttler,leg,Crura cursoria,quicker over ice than the ice would like
@@ -1621,6 +2915,12 @@ deeperdarker:fear_pot,belly,Venter tremulus,"rattles, though there is nothing in
 deeperdarker:sorrow_pot,eye,Fons lacrimalis niger,"leaks from the glaze, not the lid"
 deeperdarker:sorrow_pot,mouth,Angulus depressus,corners sag further in damp weather
 deeperdarker:sorrow_pot,belly,Cisterna maeroris,"refills overnight, source unknown"
+eternalnether:piglin_hunter,eye,Oculus venaticus,shut to gold until the shift ends
+eternalnether:piglin_hunter,mouth,Rostrum vestigans,follows a trail through brimstone
+eternalnether:piglin_hunter,foot,Ungula silvestris,"muffled, by long practice and moss"
+eternalnether:piglin_prisoner,mouth,Rostrum tacens,"told its gaolers nothing, at length"
+eternalnether:piglin_prisoner,arm,Manus cancellata,"passes between bars, if there is a reason"
+eternalnether:piglin_prisoner,leg,Crus compeditum,one ankle thinner than the other
 exile_commons:townsperson,mouth,Lingua docens,begins where the question ended
 exile_commons:townsperson,arm,Manus fabrilis,"knows one trade, and will explain it"
 exile_commons:townsperson,foot,Pes domesticus,returns by itself at dusk
@@ -1650,9 +2950,45 @@ exile_legends:peddler,foot,Pes viarius,"knows the road, and is bored by it"
 exile_legends:wayfarer,eye,Oculus viatoris,"seeks a roof or a shrine, according to party"
 exile_legends:wayfarer,back,Humerus oneratus,"carries the house, what is left of it"
 exile_legends:wayfarer,foot,Calceus tertius,"third pair of soles, same pair of feet"
+goety:envioker,head,Fragmentum rubinum,"set in the brow, and still growing"
+goety:envioker,mouth,Os obiurgans,arrives in mid-accusation
+goety:envioker,arm,Manus invidens,cannot see a book without closing it
+goety:malghast,eye,Oculus siccatus,"wept out, and sharper for it"
+goety:malghast,mouth,Os eructans,"speaks in lava, at length"
+goety:malghast,arm,Tentaculum accusans,"nine, all pointing the same way"
+goety:malghast,belly,Fornax ventralis,draws well in any weather
+goety:mini_ghast,eye,Oculus semiapertus,"cries smaller, at the same length"
+goety:mini_ghast,mouth,Os scintillans,"coughs sparks, apologises for none"
+goety:mini_ghast,arm,Tentacula novena,"nine legs, and no floor wanted"
+goety:mini_ghast,belly,Vesica levis,buoyed by self-pity
+goety:ripper,head,Cranium angustum,"little room, and that let to the jaw"
+goety:ripper,mouth,Dens laniarius,"opens parcels, fences, acquaintances"
+goety:ripper,neck,Torques securitatis,the collar is to reassure the handler
 hybrid_birds:rooster,head,Crista imperialis,reddens with rank
 hybrid_birds:rooster,mouth,Syrinx matutina,"set early, cannot be reset"
 hybrid_birds:rooster,leg,Calcar duellans,"spur, for settling who crows second"
+irons_spellbooks:apothecarist,eye,Oculus viridatus,stained by an early result
+irons_spellbooks:apothecarist,mouth,Lingua experta,"has tried it, and has the scar"
+irons_spellbooks:apothecarist,arm,Manus instillans,"measures by the pinch, stops in time"
+irons_spellbooks:archevoker,head,Cerebrum castrense,"plans in stone, forgets in logs"
+irons_spellbooks:archevoker,eye,Oculus dubitans,"has seen a cellar, and is told not"
+irons_spellbooks:archevoker,arm,Manus diaria,"ink on one cuff, soot on the other"
+irons_spellbooks:cryomancer,mouth,Lingua hiberna,"speaks slowly, to avoid chipping"
+irons_spellbooks:cryomancer,arm,Digitus glaciatus,"points, and the kettle sets"
+irons_spellbooks:cryomancer,foot,Calceus lubricus,"the stairs are taken slowly, or at once"
+irons_spellbooks:cultist,head,Cucullus communis,"one size of hood, several of head"
+irons_spellbooks:cultist,eye,Oculus fervens,fixed on a point behind the observer
+irons_spellbooks:cultist,arm,Vena devota,"opened weekly, by arrangement"
+irons_spellbooks:magehunter_vindicator,head,Frons indignata,"the grudge is inherited, the frown is not"
+irons_spellbooks:magehunter_vindicator,eye,Oculus inquisitor,"sees sparks, infers heresy"
+irons_spellbooks:magehunter_vindicator,mouth,Labrum obstinatum,has never once said the magic word
+irons_spellbooks:magehunter_vindicator,arm,Ferrum antimagum,"argues with spells, and usually wins"
+irons_spellbooks:necromancer,head,Cranium propinquum,nearer the surface than is usual
+irons_spellbooks:necromancer,arm,Manus resuscitans,"beckons, and the floor answers"
+irons_spellbooks:necromancer,foot,Pes inter duos,"one in the grave, by preference"
+irons_spellbooks:pyromancer,head,Supercilium fictum,"drawn on, most mornings"
+irons_spellbooks:pyromancer,mouth,Os fumarium,"exhales smoke, and no pipe is found"
+irons_spellbooks:pyromancer,arm,Manica usta,the sleeve goes first
 minecraft:piglin_brute,head,Frons angusta,"room for one idea, which is the door"
 minecraft:piglin_brute,eye,Oculus incorruptus,"gold goes in here, and nothing follows"
 minecraft:piglin_brute,arm,Manus occupata,"holds the axe, so nothing is exchanged"
@@ -1662,6 +2998,15 @@ minecraft:tadpole,tail,Cauda temporaria,"eaten from within, on schedule"
 mobs_of_mythology:kobold,head,Facies canina,"a dog's, less the obedience"
 mobs_of_mythology:kobold,arm,Manus colligens,takes up anything put down
 mobs_of_mythology:kobold,tail,Cauda numerata,counted nightly among the possessions
+mowziesmobs:sculptor,eye,Oculus exigens,"has seen better climbing, and says so"
+mowziesmobs:sculptor,arm,Manus formatrix,shows the mountain where to go
+mowziesmobs:sculptor,back,Dorsum meditans,"straight, after forty years on a rock"
+mowziesmobs:umvuthana,head,Larva adnata,"a mask, with no face found behind"
+mowziesmobs:umvuthana,mouth,Os follicans,"a dart first, and remarks afterward"
+mowziesmobs:umvuthana,leg,Crus tripudians,"advances in step, to its own music"
+mowziesmobs:umvuthi,head,Persona solaris,"looks at the sun, which looks away"
+mowziesmobs:umvuthi,belly,Venter regalis,"solid, after years of offerings"
+mowziesmobs:umvuthi,leg,Crura pusilla,"carry a god, at short notice"
 naturalist:butterfly,eye,Oculus vulgaris,"sees cabbage, and what is not cabbage"
 naturalist:butterfly,wing,Squamae caducae,"comes off on the thumb, and flies regardless"
 naturalist:butterfly,foot,Tarsus degustans,"drums on a leaf, and tastes the answer"

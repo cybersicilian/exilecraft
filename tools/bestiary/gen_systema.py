@@ -50,6 +50,7 @@ NOT_MOBS = {
     "goety:totemic_wall": "a summoned totem wall",
     "goety:totemic_bomb": "a summoned totem that explodes",
     "goety:spider_egg": "a Brood Mother's egg on a fuse",
+    "celestisynth:star_monolith": "a standing stone",
     "goety:extra_servant": "a datapack shell that wears another mob",
 }
 # Exile Core's bestiary logs every non-MISC entity type without a page in one line at each reload.

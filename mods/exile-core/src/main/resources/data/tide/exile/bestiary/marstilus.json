@@ -1,0 +1,12 @@
+{
+  "entity": "tide:marstilus",
+  "kind": "critter",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "drops": "tide:entities/marstilus",
+  "lore": "exile_bestiary.account.tide.marstilus",
+  "behaviour": "exile_core.bestiary.tide.marstilus.behaviour"
+}

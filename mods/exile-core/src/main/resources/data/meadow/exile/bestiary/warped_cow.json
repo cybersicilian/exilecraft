@@ -1,0 +1,12 @@
+{
+  "entity": "meadow:warped_cow",
+  "kind": "creature",
+  "act": 4,
+  "level": 20,
+  "habitat": [
+    "minecraft:warped_forest"
+  ],
+  "drops": "meadow:entities/warped_cow",
+  "lore": "exile_bestiary.account.meadow.warped_cow",
+  "behaviour": "exile_core.bestiary.meadow.warped_cow.behaviour"
+}

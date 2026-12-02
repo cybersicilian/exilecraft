@@ -1,0 +1,15 @@
+{
+  "entity": "aether:flying_cow",
+  "kind": "creature",
+  "act": 5,
+  "level": 36,
+  "habitat": [
+    "aether:skyroot_forest",
+    "aether:skyroot_woodland",
+    "aether:skyroot_meadow",
+    "aether:skyroot_grove"
+  ],
+  "drops": "aether:entities/flying_cow",
+  "lore": "exile_bestiary.account.aether.flying_cow",
+  "behaviour": "exile_core.bestiary.aether.flying_cow.behaviour"
+}

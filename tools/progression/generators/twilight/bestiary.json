@@ -107,7 +107,7 @@
     "behaviour": "Flees at the first sound; gives venison and hide."
   },
   "twilightforest:dwarf_rabbit": {
-    "kind": "creature",
+    "kind": "critter",
     "habitat": [
       "twilightforest:clearing",
       "twilightforest:dense_forest",
@@ -125,7 +125,7 @@
     "behaviour": "Hops between roots and bolts from footsteps."
   },
   "twilightforest:squirrel": {
-    "kind": "creature",
+    "kind": "critter",
     "habitat": [
       "twilightforest:clearing",
       "twilightforest:dense_forest",
@@ -143,7 +143,7 @@
     "behaviour": "Darts about the forest floor and scatters when you come near."
   },
   "twilightforest:tiny_bird": {
-    "kind": "creature",
+    "kind": "critter",
     "habitat": [
       "twilightforest:clearing",
       "twilightforest:dense_forest",
@@ -161,7 +161,7 @@
     "behaviour": "Flits from branch to ground and away at the first step."
   },
   "twilightforest:raven": {
-    "kind": "creature",
+    "kind": "critter",
     "habitat": [
       "twilightforest:clearing",
       "twilightforest:dense_forest",
@@ -180,7 +180,7 @@
     "behaviour": "Hops about open ground and takes wing when approached; drops its feathers."
   },
   "twilightforest:penguin": {
-    "kind": "creature",
+    "kind": "critter",
     "habitat": [
       "twilightforest:glacier"
     ],

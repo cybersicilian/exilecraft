@@ -1,0 +1,20 @@
+{
+  "entity": "irons_spellbooks:ice_spider",
+  "kind": "monster",
+  "act": 2,
+  "level": 18,
+  "habitat": [
+    "#c:is_snowy",
+    "#c:is_icy",
+    "irons_spellbooks:ice_spider_den"
+  ],
+  "drops": "irons_spellbooks:entities/ice_spider",
+  "weaknesses": [
+    "fire"
+  ],
+  "resistances": [
+    "cold"
+  ],
+  "lore": "exile_bestiary.account.irons_spellbooks.ice_spider",
+  "behaviour": "exile_core.bestiary.irons_spellbooks.ice_spider.behaviour"
+}

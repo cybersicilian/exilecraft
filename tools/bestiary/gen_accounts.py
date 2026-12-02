@@ -45,7 +45,7 @@ def main():
     systema = json.loads((CORE / "exile_core/systema.json").read_text())
     taxa, genera = systema["entities"], systema["genera"]
     pages = sorted(json.loads(p.read_text())["entity"]
-                   for p in ROOT.glob("mods/*/src/main/resources/data/*/exile/bestiary/*.json"))
+                   for p in ROOT.glob("mods/*/src/main/resources/data/*/exile/bestiary/**/*.json"))
     lang, used, wrong = {}, set(), []
     for entity in pages:
         key = entity if entity in accounts else taxa.get(entity)

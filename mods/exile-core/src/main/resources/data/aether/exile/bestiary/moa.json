@@ -1,0 +1,15 @@
+{
+  "entity": "aether:moa",
+  "kind": "creature",
+  "act": 5,
+  "level": 36,
+  "habitat": [
+    "aether:skyroot_forest",
+    "aether:skyroot_woodland",
+    "aether:skyroot_meadow",
+    "aether:skyroot_grove"
+  ],
+  "drops": "aether:entities/moa",
+  "lore": "exile_bestiary.account.aether.moa",
+  "behaviour": "exile_core.bestiary.aether.moa.behaviour"
+}

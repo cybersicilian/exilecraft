@@ -1,0 +1,16 @@
+{
+  "entity": "goety:storm_caster",
+  "kind": "monster",
+  "act": 6,
+  "level": 50,
+  "habitat": [
+    "goety:wind_shrine",
+    "goety:ominous_blacksmith"
+  ],
+  "drops": "goety:entities/storm_caster",
+  "resistances": [
+    "lightning"
+  ],
+  "lore": "exile_bestiary.account.goety.storm_caster",
+  "behaviour": "exile_core.bestiary.goety.storm_caster.behaviour"
+}

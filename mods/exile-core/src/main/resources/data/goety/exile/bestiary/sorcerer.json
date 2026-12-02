@@ -1,0 +1,12 @@
+{
+  "entity": "goety:sorcerer",
+  "kind": "monster",
+  "act": 5,
+  "level": 42,
+  "habitat": [
+    "goety:sorcerous_keep"
+  ],
+  "drops": "goety:entities/sorcerer",
+  "lore": "exile_bestiary.account.goety.sorcerer",
+  "behaviour": "exile_core.bestiary.goety.sorcerer.behaviour"
+}

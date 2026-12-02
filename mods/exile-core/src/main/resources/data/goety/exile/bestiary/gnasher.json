@@ -1,0 +1,11 @@
+{
+  "entity": "goety:gnasher",
+  "kind": "creature",
+  "act": 5,
+  "level": 25,
+  "habitat": [
+    "#minecraft:is_ocean"
+  ],
+  "lore": "exile_bestiary.account.goety.gnasher",
+  "behaviour": "exile_core.bestiary.goety.gnasher.behaviour"
+}

@@ -1,6 +1,6 @@
 {
   "entity": "quark:stoneling",
-  "kind": "creature",
+  "kind": "critter",
   "act": 1,
   "habitat": [
     "minecraft:overworld"

@@ -1,0 +1,12 @@
+{
+  "entity": "alexsmobs:centipede_head",
+  "kind": "monster",
+  "act": 2,
+  "level": 18,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "drops": "alexsmobs:entities/centipede_head",
+  "lore": "exile_bestiary.account.alexsmobs.centipede_head",
+  "behaviour": "exile_core.bestiary.alexsmobs.centipede_head.behaviour"
+}

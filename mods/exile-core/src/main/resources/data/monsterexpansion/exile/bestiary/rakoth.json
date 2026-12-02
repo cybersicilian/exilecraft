@@ -1,0 +1,16 @@
+{
+  "entity": "monsterexpansion:rakoth",
+  "kind": "boss",
+  "act": 4,
+  "level": 28,
+  "habitat": [
+    "minecraft:desert",
+    "minecraft:badlands",
+    "minecraft:eroded_badlands",
+    "minecraft:wooded_badlands",
+    "monsterexpansion:rakoth_structure"
+  ],
+  "drops": "monsterexpansion:entities/rakoth",
+  "lore": "exile_bestiary.account.monsterexpansion.rakoth",
+  "behaviour": "exile_core.bestiary.monsterexpansion.rakoth.behaviour"
+}

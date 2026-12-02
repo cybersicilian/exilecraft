@@ -1,0 +1,12 @@
+{
+  "entity": "irons_spellbooks:necromancer",
+  "kind": "monster",
+  "act": 5,
+  "level": 42,
+  "habitat": [
+    "irons_spellbooks:catacombs"
+  ],
+  "drops": "irons_spellbooks:entities/necromancer",
+  "lore": "exile_bestiary.account.irons_spellbooks.necromancer",
+  "behaviour": "exile_core.bestiary.irons_spellbooks.necromancer.behaviour"
+}

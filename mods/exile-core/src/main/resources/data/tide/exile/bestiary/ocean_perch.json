@@ -1,0 +1,12 @@
+{
+  "entity": "tide:ocean_perch",
+  "kind": "critter",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#minecraft:is_ocean"
+  ],
+  "drops": "tide:entities/ocean_perch",
+  "lore": "exile_bestiary.account.tide.ocean_perch",
+  "behaviour": "exile_core.bestiary.tide.ocean_perch.behaviour"
+}

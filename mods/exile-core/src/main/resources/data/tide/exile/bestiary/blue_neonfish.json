@@ -1,0 +1,12 @@
+{
+  "entity": "tide:blue_neonfish",
+  "kind": "critter",
+  "act": 7,
+  "level": 35,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "drops": "tide:entities/blue_neonfish",
+  "lore": "exile_bestiary.account.tide.blue_neonfish",
+  "behaviour": "exile_core.bestiary.tide.blue_neonfish.behaviour"
+}

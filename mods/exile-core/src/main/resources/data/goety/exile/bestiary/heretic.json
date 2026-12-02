@@ -1,0 +1,13 @@
+{
+  "entity": "goety:heretic",
+  "kind": "monster",
+  "act": 5,
+  "level": 42,
+  "habitat": [
+    "goety:black_assembly",
+    "goety:ruined_monastery"
+  ],
+  "drops": "goety:entities/heretic",
+  "lore": "exile_bestiary.account.goety.heretic",
+  "behaviour": "exile_core.bestiary.goety.heretic.behaviour"
+}

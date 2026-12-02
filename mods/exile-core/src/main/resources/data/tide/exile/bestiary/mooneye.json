@@ -1,0 +1,12 @@
+{
+  "entity": "tide:mooneye",
+  "kind": "critter",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#minecraft:is_river"
+  ],
+  "drops": "tide:entities/mooneye",
+  "lore": "exile_bestiary.account.tide.mooneye",
+  "behaviour": "exile_core.bestiary.tide.mooneye.behaviour"
+}

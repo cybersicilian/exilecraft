@@ -1,0 +1,12 @@
+{
+  "entity": "tide:red_40",
+  "kind": "critter",
+  "act": 8,
+  "level": 40,
+  "habitat": [
+    "minecraft:the_end"
+  ],
+  "drops": "tide:entities/red_40",
+  "lore": "exile_bestiary.account.tide.red_40",
+  "behaviour": "exile_core.bestiary.tide.red_40.behaviour"
+}

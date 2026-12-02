@@ -1,0 +1,11 @@
+{
+  "entity": "goety:irk",
+  "kind": "monster",
+  "act": 5,
+  "level": 42,
+  "habitat": [
+    "goety:sorcerous_keep"
+  ],
+  "lore": "exile_bestiary.account.goety.irk",
+  "behaviour": "exile_core.bestiary.goety.irk.behaviour"
+}

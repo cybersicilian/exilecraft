@@ -1,0 +1,11 @@
+{
+  "entity": "goety:tropical_slime_servant",
+  "kind": "creature",
+  "act": 5,
+  "level": 25,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "lore": "exile_bestiary.account.goety.tropical_slime_servant",
+  "behaviour": "exile_core.bestiary.goety.tropical_slime_servant.behaviour"
+}

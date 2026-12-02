@@ -1,0 +1,14 @@
+{
+  "entity": "goety:poison_quill_vine",
+  "kind": "creature",
+  "act": 5,
+  "level": 25,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "weaknesses": [
+    "fire"
+  ],
+  "lore": "exile_bestiary.account.goety.poison_quill_vine",
+  "behaviour": "exile_core.bestiary.goety.poison_quill_vine.behaviour"
+}

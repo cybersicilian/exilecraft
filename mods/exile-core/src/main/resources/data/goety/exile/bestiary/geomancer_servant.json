@@ -1,0 +1,11 @@
+{
+  "entity": "goety:geomancer_servant",
+  "kind": "creature",
+  "act": 5,
+  "level": 25,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "lore": "exile_bestiary.account.goety.geomancer_servant",
+  "behaviour": "exile_core.bestiary.goety.geomancer_servant.behaviour"
+}

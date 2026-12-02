@@ -1,6 +1,6 @@
 {
   "entity": "minecraft:axolotl",
-  "kind": "creature",
+  "kind": "critter",
   "act": 1,
   "habitat": [
     "minecraft:lush_caves"

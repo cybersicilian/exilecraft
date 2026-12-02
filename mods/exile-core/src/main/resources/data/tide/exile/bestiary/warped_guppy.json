@@ -1,0 +1,15 @@
+{
+  "entity": "tide:warped_guppy",
+  "kind": "critter",
+  "act": 4,
+  "level": 20,
+  "habitat": [
+    "minecraft:the_nether"
+  ],
+  "drops": "tide:entities/warped_guppy",
+  "resistances": [
+    "fire"
+  ],
+  "lore": "exile_bestiary.account.tide.warped_guppy",
+  "behaviour": "exile_core.bestiary.tide.warped_guppy.behaviour"
+}

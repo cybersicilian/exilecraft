@@ -1,0 +1,17 @@
+{
+  "entity": "goety:cerberus",
+  "kind": "creature",
+  "act": 5,
+  "level": 25,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "weaknesses": [
+    "cold"
+  ],
+  "resistances": [
+    "fire"
+  ],
+  "lore": "exile_bestiary.account.goety.cerberus",
+  "behaviour": "exile_core.bestiary.goety.cerberus.behaviour"
+}

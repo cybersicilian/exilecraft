@@ -7,6 +7,12 @@
       "Ophidiiformes",
       "Abyssopiscidae"
     ],
+    "Acipenser": [
+      "Animalia",
+      "Actinopterygii",
+      "Acipenseriformes",
+      "Acipenseridae"
+    ],
     "Actias": [
       "Animalia",
       "Insecta",
@@ -121,6 +127,18 @@
       "Odonata",
       "Aeshnidae"
     ],
+    "Anguilla": [
+      "Animalia",
+      "Actinopterygii",
+      "Anguilliformes",
+      "Anguillidae"
+    ],
+    "Animopiscis": [
+      "Animae",
+      "Umbrae",
+      "Animopisciformes",
+      "Animopiscidae"
+    ],
     "Anobium": [
       "Animalia",
       "Insecta",
@@ -174,6 +192,12 @@
       "Arachnida",
       "Araneae",
       "Araneidae"
+    ],
+    "Arapaima": [
+      "Animalia",
+      "Actinopterygii",
+      "Osteoglossiformes",
+      "Arapaimidae"
     ],
     "Archilochus": [
       "Animalia",
@@ -379,6 +403,18 @@
       "Scorpiones",
       "Buthidae"
     ],
+    "Cacofatua": [
+      "Fae",
+      "Sylvestria",
+      "Cacofatiformes",
+      "Cacofatuidae"
+    ],
+    "Caelipiscis": [
+      "Sidera",
+      "Astrozoa",
+      "Advenae",
+      "Caelipiscidae"
+    ],
     "Caiman": [
       "Animalia",
       "Reptilia",
@@ -445,6 +481,18 @@
       "Carbunculiformes",
       "Carbunculidae"
     ],
+    "Carcharhinus": [
+      "Animalia",
+      "Chondrichthyes",
+      "Carcharhiniformes",
+      "Carcharhinidae"
+    ],
+    "Carcharias": [
+      "Animalia",
+      "Chondrichthyes",
+      "Lamniformes",
+      "Carchariidae"
+    ],
     "Carcharodon": [
       "Animalia",
       "Chondrichthyes",
@@ -492,6 +540,12 @@
       "Mammalia",
       "Primates",
       "Cebidae"
+    ],
+    "Centropomus": [
+      "Animalia",
+      "Actinopterygii",
+      "Carangiformes",
+      "Centropomidae"
     ],
     "Cepaea": [
       "Animalia",
@@ -595,6 +649,12 @@
       "Passeriformes",
       "Corvidae"
     ],
+    "Coryphaena": [
+      "Animalia",
+      "Actinopterygii",
+      "Carangiformes",
+      "Coryphaenidae"
+    ],
     "Cosmorictus": [
       "Vacua",
       "Enderia",
@@ -630,6 +690,12 @@
       "Mammalia",
       "Primates",
       "Hominidae"
+    ],
+    "Crystallocaris": [
+      "Animalia",
+      "Malacostraca",
+      "Decapoda",
+      "Palaemonidae"
     ],
     "Crystallosaurus": [
       "Animalia",
@@ -781,6 +847,12 @@
       "Igniagaricales",
       "Igniagaricaceae"
     ],
+    "Draconichthys": [
+      "Vacua",
+      "Enderia",
+      "Natantes",
+      "Draconichthyidae"
+    ],
     "Drakon": [
       "Animalia",
       "Draconia",
@@ -811,11 +883,41 @@
       "Gelatiniformes",
       "Dulcipiscidae"
     ],
+    "Echopiscis": [
+      "Sculcata",
+      "Auditoria",
+      "Fractoriformes",
+      "Echopiscidae"
+    ],
+    "Elytrichthys": [
+      "Vacua",
+      "Enderia",
+      "Natantes",
+      "Elytrichthyidae"
+    ],
     "Encephalomys": [
       "Animalia",
       "Mammalia",
       "Rodentia",
       "Encephalomyidae"
+    ],
+    "Enderichthys": [
+      "Vacua",
+      "Enderia",
+      "Natantes",
+      "Enderichthyidae"
+    ],
+    "Engraulis": [
+      "Animalia",
+      "Actinopterygii",
+      "Clupeiformes",
+      "Engraulidae"
+    ],
+    "Epinephelus": [
+      "Animalia",
+      "Actinopterygii",
+      "Perciformes",
+      "Serranidae"
     ],
     "Equus": [
       "Animalia",
@@ -834,6 +936,18 @@
       "Abyssozoa",
       "Erratiformes",
       "Erratoridae"
+    ],
+    "Esox": [
+      "Animalia",
+      "Actinopterygii",
+      "Esociformes",
+      "Esocidae"
+    ],
+    "Etheostoma": [
+      "Animalia",
+      "Actinopterygii",
+      "Perciformes",
+      "Percidae"
     ],
     "Eudorcas": [
       "Animalia",
@@ -888,6 +1002,12 @@
       "Mammalia",
       "Carnivora",
       "Felidae"
+    ],
+    "Ferripiscis": [
+      "Animalia",
+      "Actinopterygii",
+      "Characiformes",
+      "Ferripiscidae"
     ],
     "Ferrobotus": [
       "Machinae",
@@ -1141,6 +1261,12 @@
       "Scorpiones",
       "Scorpionidae"
     ],
+    "Hiodon": [
+      "Animalia",
+      "Actinopterygii",
+      "Hiodontiformes",
+      "Hiodontidae"
+    ],
     "Hippocampus": [
       "Animalia",
       "Actinopterygii",
@@ -1195,6 +1321,18 @@
       "Squamata",
       "Iguanidae"
     ],
+    "Imupiscis": [
+      "Animalia",
+      "Actinopterygii",
+      "Ophidiiformes",
+      "Imuvoracidae"
+    ],
+    "Imuvorax": [
+      "Animalia",
+      "Actinopterygii",
+      "Ophidiiformes",
+      "Imuvoracidae"
+    ],
     "Incognitus": [
       "Animae",
       "Umbrae",
@@ -1212,6 +1350,12 @@
       "Actinopterygii",
       "Gobiiformes",
       "Gobiidae"
+    ],
+    "Istiophorus": [
+      "Animalia",
+      "Actinopterygii",
+      "Carangiformes",
+      "Istiophoridae"
     ],
     "Jaculus": [
       "Animalia",
@@ -1267,6 +1411,12 @@
       "Primates",
       "Larvatidae"
     ],
+    "Latimeria": [
+      "Animalia",
+      "Sarcopterygii",
+      "Coelacanthiformes",
+      "Latimeriidae"
+    ],
     "Leopardus": [
       "Animalia",
       "Mammalia",
@@ -1278,6 +1428,12 @@
       "Insecta",
       "Zygentoma",
       "Lepismatidae"
+    ],
+    "Lepomis": [
+      "Animalia",
+      "Actinopterygii",
+      "Centrarchiformes",
+      "Centrarchidae"
     ],
     "Librivermis": [
       "Animalia",
@@ -1333,11 +1489,29 @@
       "Luciformes",
       "Lucernidae"
     ],
+    "Lucipiscis": [
+      "Animalia",
+      "Actinopterygii",
+      "Myctophiformes",
+      "Myctophidae"
+    ],
+    "Lunicochlea": [
+      "Animalia",
+      "Gastropoda",
+      "Littorinimorpha",
+      "Lunicochleidae"
+    ],
     "Lunopithecus": [
       "Animalia",
       "Mammalia",
       "Primates",
       "Hylobatidae"
+    ],
+    "Lutjanus": [
+      "Animalia",
+      "Actinopterygii",
+      "Acanthuriformes",
+      "Lutjanidae"
     ],
     "Lutra": [
       "Animalia",
@@ -1483,6 +1657,12 @@
       "Lobata",
       "Bolinopsidae"
     ],
+    "Mobula": [
+      "Animalia",
+      "Chondrichthyes",
+      "Myliobatiformes",
+      "Mobulidae"
+    ],
     "Moduza": [
       "Animalia",
       "Insecta",
@@ -1531,6 +1711,12 @@
       "Carnivora",
       "Mustelidae"
     ],
+    "Mycopiscis": [
+      "Fungi",
+      "Agaricomycetes",
+      "Agaricales",
+      "Mycopiscaceae"
+    ],
     "Myctophum": [
       "Animalia",
       "Actinopterygii",
@@ -1567,6 +1753,12 @@
       "Golemiformes",
       "Naufragidae"
     ],
+    "Nautilus": [
+      "Animalia",
+      "Cephalopoda",
+      "Nautilida",
+      "Nautilidae"
+    ],
     "Necrosus": [
       "Necrota",
       "Revenantia",
@@ -1584,6 +1776,12 @@
       "Revenantia",
       "Volitantes",
       "Noctipennidae"
+    ],
+    "Nocturodon": [
+      "Vacua",
+      "Enderia",
+      "Natantes",
+      "Nocturodontidae"
     ],
     "Notor": [
       "Machinae",
@@ -1650,6 +1848,12 @@
       "Mammalia",
       "Olfactoriformes",
       "Olfactoriidae"
+    ],
+    "Oncorhynchus": [
+      "Animalia",
+      "Actinopterygii",
+      "Salmoniformes",
+      "Salmonidae"
     ],
     "Ophidrakon": [
       "Animalia",
@@ -1783,11 +1987,23 @@
       "Pendentiformes",
       "Pendulatoridae"
     ],
+    "Pentapus": [
+      "Vacua",
+      "Enderia",
+      "Natantes",
+      "Pentapodidae"
+    ],
     "Pepsis": [
       "Animalia",
       "Insecta",
       "Hymenoptera",
       "Pompilidae"
+    ],
+    "Perca": [
+      "Animalia",
+      "Actinopterygii",
+      "Perciformes",
+      "Percidae"
     ],
     "Periophthalmus": [
       "Animalia",
@@ -1806,6 +2022,12 @@
       "Mammalia",
       "Diprotodontia",
       "Petauridae"
+    ],
+    "Petrichthys": [
+      "Vacua",
+      "Enderia",
+      "Natantes",
+      "Petrichthyidae"
     ],
     "Petroceras": [
       "Animalia",
@@ -1855,6 +2077,12 @@
       "Coleoptera",
       "Lampyridae"
     ],
+    "Phoxinus": [
+      "Animalia",
+      "Actinopterygii",
+      "Cypriniformes",
+      "Leuciscidae"
+    ],
     "Phyllium": [
       "Animalia",
       "Insecta",
@@ -1885,6 +2113,12 @@
       "Astrariformes",
       "Orreriidae"
     ],
+    "Platichthys": [
+      "Animalia",
+      "Actinopterygii",
+      "Pleuronectiformes",
+      "Pleuronectidae"
+    ],
     "Plodia": [
       "Animalia",
       "Insecta",
@@ -1903,6 +2137,12 @@
       "Lepidoptera",
       "Plutellidae"
     ],
+    "Poecilia": [
+      "Animalia",
+      "Actinopterygii",
+      "Cyprinodontiformes",
+      "Poeciliidae"
+    ],
     "Pogona": [
       "Animalia",
       "Reptilia",
@@ -1915,11 +2155,23 @@
       "Draconiformes",
       "Draconidae"
     ],
+    "Pomacanthus": [
+      "Animalia",
+      "Actinopterygii",
+      "Perciformes",
+      "Pomacanthidae"
+    ],
     "Pomatomus": [
       "Animalia",
       "Actinopterygii",
       "Scombriformes",
       "Pomatomidae"
+    ],
+    "Pomoxis": [
+      "Animalia",
+      "Actinopterygii",
+      "Centrarchiformes",
+      "Centrarchidae"
     ],
     "Porcinus": [
       "Animalia",
@@ -1939,6 +2191,12 @@
       "Carnivora",
       "Procyonidae"
     ],
+    "Protopiscis": [
+      "Animalia",
+      "Actinopterygii",
+      "Osteoglossiformes",
+      "Protopiscidae"
+    ],
     "Psychrolutes": [
       "Animalia",
       "Actinopterygii",
@@ -1956,6 +2214,12 @@
       "Actinopterygii",
       "Characiformes",
       "Serrasalmidae"
+    ],
+    "Pyrichthys": [
+      "Inferna",
+      "Magmanatantes",
+      "Pyrichthyiformes",
+      "Pyrichthyidae"
     ],
     "Pyrocustos": [
       "Elementa",
@@ -2011,6 +2275,12 @@
       "Columbiformes",
       "Columbidae"
     ],
+    "Raptoteuthis": [
+      "Vacua",
+      "Enderia",
+      "Natantes",
+      "Raptoteuthidae"
+    ],
     "Rattus": [
       "Animalia",
       "Mammalia",
@@ -2047,6 +2317,24 @@
       "Salmoniformes",
       "Salmonidae"
     ],
+    "Salvelinus": [
+      "Animalia",
+      "Actinopterygii",
+      "Salmoniformes",
+      "Salmonidae"
+    ],
+    "Sander": [
+      "Animalia",
+      "Actinopterygii",
+      "Perciformes",
+      "Percidae"
+    ],
+    "Sanguiviator": [
+      "Inferna",
+      "Sanguinea",
+      "Viatoriformes",
+      "Sanguiviatoridae"
+    ],
     "Sarcophilus": [
       "Animalia",
       "Mammalia",
@@ -2071,6 +2359,12 @@
       "Scolopendromorpha",
       "Scolopendridae"
     ],
+    "Scomber": [
+      "Animalia",
+      "Actinopterygii",
+      "Scombriformes",
+      "Scombridae"
+    ],
     "Scotoplanes": [
       "Animalia",
       "Holothuroidea",
@@ -2094,6 +2388,18 @@
       "Auditoria",
       "Repentes",
       "Sculcopendridae"
+    ],
+    "Sebastes": [
+      "Animalia",
+      "Actinopterygii",
+      "Scorpaeniformes",
+      "Sebastidae"
+    ],
+    "Sepia": [
+      "Animalia",
+      "Cephalopoda",
+      "Sepiida",
+      "Sepiidae"
     ],
     "Silurus": [
       "Animalia",
@@ -2143,6 +2449,12 @@
       "Advenae",
       "Speculatoridae"
     ],
+    "Speluncambulus": [
+      "Animalia",
+      "Actinopterygii",
+      "Gobiiformes",
+      "Speluncambulidae"
+    ],
     "Spheniscus": [
       "Animalia",
       "Aves",
@@ -2190,6 +2502,12 @@
       "Actinopterygii",
       "Cypriniformes",
       "Cyprinidae"
+    ],
+    "Stellicustos": [
+      "Sidera",
+      "Astrozoa",
+      "Custodes",
+      "Stellicustodidae"
     ],
     "Sternutosaurus": [
       "Animalia",
@@ -2298,6 +2616,12 @@
       "Mammalia",
       "Diprotodontia",
       "Phascolarctidae"
+    ],
+    "Tibialis": [
+      "Protozoa",
+      "Myxogastria",
+      "Cubiformes",
+      "Tibialidae"
     ],
     "Tinea": [
       "Animalia",
@@ -2496,6 +2820,12 @@
       "Sylvestria",
       "Fontiformes",
       "Fontidae"
+    ],
+    "Xiphias": [
+      "Animalia",
+      "Actinopterygii",
+      "Carangiformes",
+      "Xiphiidae"
     ],
     "Zingiberanthropus": [
       "Dulcia",
@@ -2996,6 +3326,8 @@
     "camping:mosquito_swarm": "Culex pipiens examen",
     "celestech:combat_drone": "Machinula bellica",
     "celestech:stellar_alien": "Advena stellaris",
+    "celestisynth:traverser": "Sanguiviator cautus",
+    "celestisynth:veilguard": "Stellicustos velatus",
     "clay:horse/cake": "Golemus hippoformis",
     "clay:horse/carrot": "Golemus hippoformis",
     "clay:horse/clay": "Golemus hippoformis",
@@ -3344,6 +3676,7 @@
     "goetydelight:ghost_farmer": "Phantasma umbrosum",
     "goetydelight:soul_lich": "Mortimagus animarum",
     "gravestone:player_ghost": "Phantasma sepulcrale",
+    "hexalia:cacofey": "Cacofatua susurrans",
     "hybrid_birds:albatross": "Diomedea exulans",
     "hybrid_birds:duck": "Anas platyrhynchos",
     "hybrid_birds:goose": "Anser anser domesticus",
@@ -3357,7 +3690,7 @@
     "hybrid_birds:turkey": "Meleagris gallopavo",
     "immersiveengineering:bulwark": "Exsulus propugnator",
     "immersiveengineering:commando": "Exsulus sclopetarius",
-    "immersiveengineering:fusilier": "Exsulus fulminator",
+    "immersiveengineering:fusilier": "Exsulus ballistarius",
     "irons_artifice:gunslinger": "Homo sapiens",
     "irons_artifice:illificer": "Exsulus artifex",
     "irons_spellbooks:apothecarist": "Homo sapiens",
@@ -3541,6 +3874,9 @@
     "mobs_of_mythology:kobold_warrior": "Koboldus palustris bellator",
     "mobs_of_mythology:pegasus": "Equus alatus",
     "mobs_of_mythology:sporeling": "Amanita ambulans",
+    "modulargolems:dog_golem": "Golemus compositus caninus",
+    "modulargolems:humanoid_golem": "Golemus compositus erectus",
+    "modulargolems:metal_golem": "Golemus compositus",
     "monsterexpansion:arborix": "Cursoravis equestris",
     "monsterexpansion:ignathos": "Pyrornis xylophagus",
     "monsterexpansion:kobeko": "Venatorculus fidus",
@@ -3697,6 +4033,108 @@
     "terramity:blue_fairy": "Pixia versicolor",
     "terramity:green_fairy": "Pixia versicolor",
     "terramity:pink_fairy": "Pixia versicolor",
+    "tide:abyss_angler": "Melanocetus abyssorum",
+    "tide:alpha_fish": "Protopiscis primus",
+    "tide:amber_rockfish": "Petrichthys succineus",
+    "tide:anchovy": "Engraulis encrasicolus",
+    "tide:angelfish": "Pomacanthus imperator",
+    "tide:anglerfish": "Melanocetus johnsonii",
+    "tide:aquathorn": "Oculopiscis minor",
+    "tide:arapaima": "Arapaima gigas",
+    "tide:ash_perch": "Pyrichthys cinereus",
+    "tide:bedrock_bug": "Imuvorax perforans",
+    "tide:bedrock_tetra": "Imupiscis tectus",
+    "tide:black_crappie": "Pomoxis nigromaculatus",
+    "tide:blazing_swordfish": "Xiphias flagrans",
+    "tide:blossom_bass": "Micropterus florifer",
+    "tide:blue_neonfish": "Nocturodon caeruleus",
+    "tide:bluegill": "Lepomis macrochirus",
+    "tide:brook_trout": "Salvelinus fontinalis",
+    "tide:bull_shark": "Carcharhinus leucas",
+    "tide:carp": "Cyprinus carpio",
+    "tide:catfish": "Silurus glanis",
+    "tide:cave_crawler": "Speluncambulus quadrupes",
+    "tide:cave_eel": "Anguilla cavernicola",
+    "tide:chasm_eel": "Anguilla petrophaga",
+    "tide:chorus_cod": "Enderichthys chorophilus",
+    "tide:coelacanth": "Latimeria chalumnae",
+    "tide:crimson_fangjaw": "Pyrichthys dentatus",
+    "tide:crystal_shrimp": "Crystallocaris vitrea",
+    "tide:crystalline_carp": "Cyprinus crystallinus",
+    "tide:darkness_eater": "Silurus tenebrivorus",
+    "tide:deep_blue": "Imupiscis pelagicus",
+    "tide:deep_grouper": "Epinephelus profundus",
+    "tide:devils_hole_pupfish": "Cyprinodon diabolis",
+    "tide:dragon_fish": "Draconichthys longaevus",
+    "tide:dripstone_darter": "Etheostoma stillicidii",
+    "tide:dutchman_sock": "Tibialis volans",
+    "tide:echo_snapper": "Echopiscis auscultans",
+    "tide:elytrout": "Elytrichthys alatus",
+    "tide:ember_koi": "Cyprinus favilla",
+    "tide:ender_glider": "Enderichthys volans",
+    "tide:enderfin": "Enderichthys margaritus",
+    "tide:endergazer": "Enderichthys spectans",
+    "tide:flounder": "Platichthys flesus",
+    "tide:frostbite_flounder": "Platichthys gelidus",
+    "tide:gilded_minnow": "Phoxinus auratus",
+    "tide:glowfish": "Lucipiscis placidus",
+    "tide:great_white_shark": "Carcharodon carcharias",
+    "tide:guppy": "Poecilia reticulata",
+    "tide:incandescent_larva": "Protopiscis candens",
+    "tide:inferno_guppy": "Poecilia infernalis",
+    "tide:iron_tetra": "Ferripiscis loricatus",
+    "tide:judgment_fish": "Oculopiscis judex",
+    "tide:lapis_lanternfish": "Myctophum lazulinum",
+    "tide:largemouth_bass": "Micropterus salmoides",
+    "tide:luminescent_jellyfish": "Aurelia lucifera",
+    "tide:mackerel": "Scomber scombrus",
+    "tide:magma_mackerel": "Scomber magmaticus",
+    "tide:mahi_mahi": "Coryphaena hippurus",
+    "tide:manta_ray": "Mobula birostris",
+    "tide:mantyvern": "Spectrimanta antennata",
+    "tide:marstilus": "Nautilus martius",
+    "tide:midas_fish": "Phoxinus midas",
+    "tide:mirage_catfish": "Silurus fallax",
+    "tide:mooneye": "Hiodon tergisus",
+    "tide:nephrosilu": "Nocturodon nephrosilu",
+    "tide:neptune_koi": "Cyprinus illunis",
+    "tide:obsidian_pike": "Esox obsidianus",
+    "tide:ocean_perch": "Sebastes norvegicus",
+    "tide:pale_clubfish": "Enderichthys clavatus",
+    "tide:pentapus": "Pentapus translucens",
+    "tide:pike": "Esox lucius",
+    "tide:pluto_snail": "Lunicochlea crescens",
+    "tide:rainbow_trout": "Oncorhynchus mykiss",
+    "tide:red_40": "Vacuacarus natans",
+    "tide:red_snapper": "Lutjanus campechanus",
+    "tide:sailfish": "Istiophorus platypterus",
+    "tide:sand_tiger_shark": "Carcharias taurus",
+    "tide:saturn_cuttlefish": "Sepia saturnia",
+    "tide:shadow_shark": "Carcharhinus umbra",
+    "tide:shadow_snapper": "Lutjanus umbratilis",
+    "tide:shooting_starfish": "Asterias cadens",
+    "tide:sleepy_carp": "Cyprinus somnolens",
+    "tide:slimy_salmon": "Gelatinosus salmonoides",
+    "tide:smallmouth_bass": "Micropterus dolomieu",
+    "tide:snatcher_squid": "Raptoteuthis abyssi",
+    "tide:snook": "Centropomus undecimalis",
+    "tide:soulscale": "Animopiscis textilis",
+    "tide:spore_stalker": "Mycopiscis ambulans",
+    "tide:sturgeon": "Acipenser sturio",
+    "tide:sun_emblem": "Aurelia solaris",
+    "tide:swordfish": "Xiphias gladius",
+    "tide:tuna": "Thunnus thynnus",
+    "tide:uranias_pisces": "Caelipiscis uranius",
+    "tide:vengeance": "Animopiscis iratus",
+    "tide:violet_carp": "Cyprinus violaceus",
+    "tide:voidseeker": "Nocturodon revertens",
+    "tide:volcano_tuna": "Thunnus volcanicus",
+    "tide:walleye": "Sander vitreus",
+    "tide:warped_guppy": "Poecilia mycelians",
+    "tide:white_crappie": "Pomoxis annularis",
+    "tide:windbass": "Ventulus piscatus",
+    "tide:witherfin": "Animopiscis marcidus",
+    "tide:yellow_perch": "Perca flavescens",
     "twilightforest:adherent": "Phantasma adhaerens",
     "twilightforest:alpha_yeti": "Cryopithecus nivalis",
     "twilightforest:armored_giant": "Gigantopithecus armatus",

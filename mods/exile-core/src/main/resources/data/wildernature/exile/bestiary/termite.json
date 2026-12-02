@@ -1,0 +1,11 @@
+{
+  "entity": "wildernature:termite",
+  "kind": "critter",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "minecraft:savanna"
+  ],
+  "lore": "exile_bestiary.account.wildernature.termite",
+  "behaviour": "exile_core.bestiary.wildernature.termite.behaviour"
+}

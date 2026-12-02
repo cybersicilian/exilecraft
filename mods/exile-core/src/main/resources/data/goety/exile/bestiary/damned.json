@@ -1,0 +1,17 @@
+{
+  "entity": "goety:damned",
+  "kind": "monster",
+  "act": 7,
+  "level": 58,
+  "habitat": [
+    "minecraft:the_nether"
+  ],
+  "weaknesses": [
+    "cold"
+  ],
+  "resistances": [
+    "fire"
+  ],
+  "lore": "exile_bestiary.account.goety.damned",
+  "behaviour": "exile_core.bestiary.goety.damned.behaviour"
+}

@@ -1,0 +1,12 @@
+{
+  "entity": "tide:pale_clubfish",
+  "kind": "critter",
+  "act": 8,
+  "level": 40,
+  "habitat": [
+    "minecraft:the_end"
+  ],
+  "drops": "tide:entities/pale_clubfish",
+  "lore": "exile_bestiary.account.tide.pale_clubfish",
+  "behaviour": "exile_core.bestiary.tide.pale_clubfish.behaviour"
+}

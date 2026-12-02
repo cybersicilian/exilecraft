@@ -1,0 +1,12 @@
+{
+  "entity": "mowziesmobs:naga",
+  "kind": "boss",
+  "act": 3,
+  "level": 20,
+  "habitat": [
+    "minecraft:stony_shore"
+  ],
+  "drops": "mowziesmobs:entities/naga",
+  "lore": "exile_bestiary.account.mowziesmobs.naga",
+  "behaviour": "exile_core.bestiary.mowziesmobs.naga.behaviour"
+}

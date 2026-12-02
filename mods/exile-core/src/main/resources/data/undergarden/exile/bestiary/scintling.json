@@ -1,6 +1,6 @@
 {
   "entity": "undergarden:scintling",
-  "kind": "creature",
+  "kind": "critter",
   "act": 4,
   "habitat": [
     "undergarden:ancient_sea",

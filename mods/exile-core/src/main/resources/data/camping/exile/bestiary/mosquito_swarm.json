@@ -1,0 +1,14 @@
+{
+  "entity": "camping:mosquito_swarm",
+  "kind": "monster",
+  "act": 0,
+  "level": 2,
+  "habitat": [
+    "minecraft:swamp",
+    "minecraft:mangrove_swamp",
+    "#minecraft:is_jungle",
+    "#minecraft:is_river"
+  ],
+  "lore": "exile_bestiary.account.camping.mosquito_swarm",
+  "behaviour": "exile_core.bestiary.camping.mosquito_swarm.behaviour"
+}

@@ -1,0 +1,13 @@
+{
+  "entity": "ars_nouveau:wilden_guardian",
+  "kind": "monster",
+  "act": 3,
+  "level": 26,
+  "habitat": [
+    "ars_additions:arcane_library",
+    "ars_nouveau:guardian_wilden_den"
+  ],
+  "drops": "ars_nouveau:entities/wilden_guardian",
+  "lore": "exile_bestiary.account.ars_nouveau.wilden_guardian",
+  "behaviour": "exile_core.bestiary.ars_nouveau.wilden_guardian.behaviour"
+}

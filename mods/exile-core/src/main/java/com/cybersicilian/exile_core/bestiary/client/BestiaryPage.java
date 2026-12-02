@@ -82,6 +82,7 @@ public final class BestiaryPage {
         KINDS.put("monster", Items.IRON_SWORD);
         KINDS.put("boss", Items.NETHER_STAR);
         KINDS.put("creature", Items.WHEAT);
+        KINDS.put("critter", Items.GLASS_BOTTLE);
         KINDS.put("townsfolk", Items.BELL);
     }
 
@@ -359,7 +360,6 @@ public final class BestiaryPage {
             range = BestiaryRange.of(rangeOf);
         }
         int ix = x;
-        MutableComponent words = Component.empty();
         List<Component> unseen = new ArrayList<>();
         for (BestiaryRange.Place place : range.places()) {
             if (!place.pictured() || ix + 16 > x1) {
@@ -372,12 +372,20 @@ public final class BestiaryPage {
             hot.add(ix - 1, y + 1, 18, 18, null, List.of(place.name()));
             ix += 20;
         }
-        for (int i = 0; i < unseen.size(); i++) words.append(i == 0 ? "" : ", ").append(unseen.get(i));
         int room = x1 - ix - 2;
         if (unseen.isEmpty() || room < 24) return;
-        List<FormattedCharSequence> lines = font.split(words, room);
+        int told = unseen.size();
+        List<FormattedCharSequence> lines = font.split(listed(unseen, told), room);
+        while (lines.size() > 2 && told > 1) lines = font.split(listed(unseen, --told), room);
         for (int i = 0; i < Math.min(2, lines.size()); i++) g.drawString(font, lines.get(i), ix + 2, y + (lines.size() == 1 ? 6 : 1) + i * 9, INK, false);
         hot.add(ix, y, room, 20, null, unseen);
+    }
+
+    /** The first names, and how many more there are. */
+    private static Component listed(List<Component> names, int told) {
+        MutableComponent out = Component.empty();
+        for (int i = 0; i < told; i++) out.append(i == 0 ? "" : ", ").append(names.get(i));
+        return told < names.size() ? out.append(" +" + (names.size() - told)) : out;
     }
 
     private static Optional<Item> item(Drop d) {
@@ -390,20 +398,20 @@ public final class BestiaryPage {
         int ix = x;
         for (Drop d : p.drops()) {
             ItemStack stack = item(d).map(ItemStack::new).orElse(ItemStack.EMPTY);
-            if (stack.isEmpty() || ix + 20 > x1) continue;
+            if (stack.isEmpty()) continue;
             String count = d.max() <= 1 ? "" : d.min() == d.max() ? Integer.toString(d.max()) : d.min() + "-" + d.max();
-            g.renderItem(stack, ix + 2, y);
-            g.renderItemDecorations(font, stack, ix + 2, y, count);
+            String chance = d.chance() < 0.995 ? percent(d.chance()) : "";
+            String under = count.isEmpty() || chance.isEmpty() ? count + chance : count + " " + chance;
+            int w = Math.max(20, font.width(under));
+            if (ix + w > x1) continue;
+            g.renderItem(stack, ix + w / 2 - 8, y);
+            if (!under.isEmpty()) LedgerInk.text(g, font, Component.literal(under), ix + (w - font.width(under)) / 2, y + 17, FADED);
             List<Component> tip = new ArrayList<>(Screen.getTooltipFromItem(Minecraft.getInstance(), stack));
             if (!count.isEmpty()) tip.add(Component.literal(count).withStyle(ChatFormatting.GRAY));
-            if (d.chance() < 0.995) {
-                String chance = percent(d.chance());
-                LedgerInk.text(g, font, Component.literal(chance), ix + 10 - font.width(chance) / 2, y + 17, FADED);
-                tip.add(Component.literal(chance).withStyle(ChatFormatting.GRAY));
-            }
+            if (!chance.isEmpty()) tip.add(Component.literal(chance).withStyle(ChatFormatting.GRAY));
             if (EmiUses.here()) tip.add(tr("bestiary.uses").withStyle(ChatFormatting.DARK_GRAY));
-            hot.add(ix, y, 20, 26, EmiUses.here() ? () -> EmiUses.show(stack) : null, tip);
-            ix += 25;
+            hot.add(ix, y, w, 26, EmiUses.here() ? () -> EmiUses.show(stack) : null, tip);
+            ix += w + 5;
         }
     }
 

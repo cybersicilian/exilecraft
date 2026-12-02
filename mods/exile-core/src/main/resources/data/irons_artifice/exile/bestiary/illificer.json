@@ -1,0 +1,13 @@
+{
+  "entity": "irons_artifice:illificer",
+  "kind": "monster",
+  "act": 2,
+  "level": 18,
+  "habitat": [
+    "minecraft:overworld",
+    "#minecraft:village"
+  ],
+  "drops": "irons_artifice:entities/illificer",
+  "lore": "exile_bestiary.account.irons_artifice.illificer",
+  "behaviour": "exile_core.bestiary.irons_artifice.illificer.behaviour"
+}

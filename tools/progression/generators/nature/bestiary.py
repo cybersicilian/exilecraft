@@ -63,7 +63,7 @@ def table() -> Table:
         keys = s["habitats"] or (homes[kin] if s["variant"] else [])
         habitat = [HABITAT[k] for k in keys] or NO_HABITAT.get(s["id"], ["minecraft:overworld"])
         lore, behaviour = lines(s, keys)
-        species.append(Species(f"butterflies:{s['id']}", "creature", ACTS.get(s["id"], 0), tuple(habitat), lore, behaviour))
+        species.append(Species(f"butterflies:{s['id']}", "critter", ACTS.get(s["id"], 0), tuple(habitat), lore, behaviour))
     return Table(species, lambda _: False, frozenset({"butterflies"}), "butterflies bestiary")
 
 
