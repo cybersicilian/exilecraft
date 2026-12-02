@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 12:32 MST, by local-agent-mode-eng-journal: Ian's clothes icon sheet is the style guide for sprites across the pack: docs/sprite-style.md (the look, what it covers, how a ChatGPT draft is fitted to 16 px) with both reference images in docs/art/. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 12:33 MST, by local-agent-mode-eng-journal: More day than night at every latitude (c3644bea): the sky's pole is turned off the Foundry (poleTurn 50°), the sun shows half its seasonal climb (sunSwing) and leans 20° toward each place (sunLean), in libs/exile-rules… Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -70,11 +70,11 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 2026-12-02: **A new world's history is made at creation when the simulation is linked** (Ian: "Yes, start #1421"; b0ea3596, 8cbbe965, [#1421](https://github.com/cybersicilian/exilecraft/issues/1421); [lore-generation.md](docs/lore-generation.md)): `RealmLands` reads the map as lands, the four peoples are data (`legends/realm/peoples/`), `RealmHistory` waits for the link before the spawn is prepared, `/legends realm` shows who holds the land. `RealmLandsTest` (seed 2027): 101 lands, 475 sites, 405 Chronicle lines. Not seen in a world, not booted. The link ([#1755](https://github.com/cybersicilian/exilecraft/issues/1755), [spacetime.md](docs/spacetime.md)) is off by default, works against a local server, and nothing is on Maincloud.
 
-2026-12-02: **A playtest server runs main** (Ian: "no more boot checks, get this all composited, and then running on a server"; [#1354](https://github.com/cybersicilian/exilecraft/issues/1354)): `pack-run/playtest/server`, port 25565, up since 10:28 on fe23617f, after one full `buildMods` (unit tests pass); its first start crashed building the Foundry (Dusty Decorations' papers, fixed in fe23617f) and the second built it; fresh world `playtest`, RogueAustralian opped, the diegetics kit loaded, e4mc's tunnel off. Leave it up: Ian asked for it. `pack/tools/play-server.sh` syncs and starts it, `stop`, `cmd TEXT`. `fg27-test-all` was installed from the same jars. Ian's first client launch crashed at start (`Ae2Pages.Facades` read AE2 items before they were registered, from 22a0edd1; fixed, the rebuilt exile_core is in the instance); no client has joined yet: the server refused Ian's first try at 10:49 because the instance still had `jd_resource_nodes.jar`, cut on 30 Nov (`install-instance.sh` never removed our dropped jars; it does now, by `mods/.exile-ours`; the jar moved to `.jar-backups` at 11:07; no join seen since). While it runs it holds the game slot. Not landed: the story-events WIP in `.claude/worktrees/quizzical-knuth-aa93e4` ([#1649](https://github.com/cybersicilian/exilecraft/issues/1649)).
+2026-12-02: **The playtest server is down since the Mac rebooted at 12:10** (not running at 12:35; Ian asked for it to be left up, [#1354](https://github.com/cybersicilian/exilecraft/issues/1354)): `pack-run/playtest/server`, port 25565, `pack/tools/play-server.sh` syncs and starts it, `stop`, `cmd TEXT`. While it runs it holds the game slot. Not landed: the story-events WIP in `.claude/worktrees/quizzical-knuth-aa93e4` ([#1649](https://github.com/cybersicilian/exilecraft/issues/1649)).
 
 Still true from the entries moved below: cut-id pruning is off (`unload.json` `enabled: []`) until [#1297](https://github.com/cybersicilian/exilecraft/issues/1297)'s keep list is booted, and 103 issues whose code is on `main` wait on a boot ([#1506](https://github.com/cybersicilian/exilecraft/issues/1506)).
 
-**Older entries of 1 and 2 Dec, a file per pass:** parts 21 to 77 of [docs/handoff/pack-state/](docs/handoff/pack-state/), newest last; `grep -rn <word> docs/handoff/pack-state/` finds one.
+**Older entries of 1 and 2 Dec, a file per pass:** parts 21 to 78 of [docs/handoff/pack-state/](docs/handoff/pack-state/), newest last; `grep -rn <word> docs/handoff/pack-state/` finds one.
 
 **Systems built earlier, waiting on a client look:** skills, meals, coins and shops, townsfolk, invasions, the Resonant Art, turrets, weather, irrigation, wires and the aesthetic pass; the list with its issues is in [docs/handoff/systems-awaiting-client-look.md](docs/handoff/systems-awaiting-client-look.md).
 
@@ -190,7 +190,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - [#1449](https://github.com/cybersicilian/exilecraft/issues/1449) Lockpicking follow-ups: client look, lock sync, hopper bypass, padlock.
 - [#1447](https://github.com/cybersicilian/exilecraft/issues/1447) Pickpocketing: lifted items sell for more; #1448 the client look.
 - [#1452](https://github.com/cybersicilian/exilecraft/issues/1452) Region gazetteer: holding, law, trade and history sections after the realms phases.
-- [#1724](https://github.com/cybersicilian/exilecraft/issues/1724) History and Linguistics: built, a client look left; next [#1725](https://github.com/cybersicilian/exilecraft/issues/1725) more in other tongues (landmark books, talk box), [#1726](https://github.com/cybersicilian/exilecraft/issues/1726) the realms' history on the timeline (waits on #1421).
+- [#1724](https://github.com/cybersicilian/exilecraft/issues/1724) History and Linguistics: built, a client look left; next [#1725](https://github.com/cybersicilian/exilecraft/issues/1725) more in other tongues (landmark books, talk box), [#1726](https://github.com/cybersicilian/exilecraft/issues/1726) the realms' history on the timeline.
 - [#1501](https://github.com/cybersicilian/exilecraft/issues/1501) Niche skills wave 5, crime ([skills-niche-6.md](docs/progression/skills-niche-6.md)): all 16 tables in; Looting, Plundering, Grave Robbing, Arson and Bounty Hunting train, with their unlocks and perks (`exile_core/crime/`). Next: the five's law-bound pieces and the other 11 once the law (#1427) lands.
 - [#1552](https://github.com/cybersicilian/exilecraft/issues/1552) Crime skills' new items: Firebomb, Fuse Trail and Plunder Sack, and the bonus stats that ride on them.
 - [#1553](https://github.com/cybersicilian/exilecraft/issues/1553) Crime skills' Legends pieces: First Pick, Trophy, Dread Name, Heirloom, Barrow King, Description, Stakeout and Trail.
@@ -239,7 +239,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 12:32 MST** · local-agent-mode-eng-journal · `h-89fdd3` — Ian's clothes icon sheet is the style guide for sprites across the pack: docs/sprite-style.md (the look, what it covers, how a ChatGPT draft is fitted to 16 px) with both reference images in docs/art/. **Next:** #1794: one shared fitter that snaps to palette.json's ramps (once h-4b8e92 lands the vanity clothes), then redraw item icons set by set, exile-core first. **Issues:** opened #1794.
+- **2026-12-02 12:33 MST** · local-agent-mode-eng-journal · `h-5e045b` — More day than night at every latitude (c3644bea): the sky's pole is turned off the Foundry (poleTurn 50°), the sun shows half its seasonal climb (sunSwing) and leans 20° toward each place (sunLean), in libs/exile-rules sky/ (Sky, SkyCalibration, ShadedSide). **Next:** #1688 boot and look check (sunrise at the Foundry, dark nights, no jump round the still point).
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
