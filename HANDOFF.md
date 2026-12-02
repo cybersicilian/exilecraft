@@ -67,9 +67,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-2026-12-02: **Alchemy #86 remains open.** Life flasks now target the most injured body part including arms and legs; the pure body rule was checked with javac and a direct example. Gradle could not start because the sandbox denied its wrapper lock in `~/.gradle`; the full tests and build still need running. Chemistry's real reagents and salts remain #1127, and the node playtest awaits an available game slot and permission to resume client playtesting. The other #86 follow-ups remain to be audited and completed.
+2026-12-02: **Alchemy #86 remains open.** Life flasks target the most injured body part including limbs (0b1ce519; pure rule checked, Gradle build blocked by sandbox wrapper lock). Current main supplies base item tags and chemistry reagent mappings, including sodium chloride for sea salt; runtime integration and the remaining salts need verification. Mana, keen, thrift, flow and several sense consumers exist. Audit the other effects and features; node tuning still needs a playtest. See [#86](https://github.com/cybersicilian/exilecraft/issues/86) and [#1127](https://github.com/cybersicilian/exilecraft/issues/1127).
 
-2026-12-02: **The simulation's SpacetimeDB module and the game's link work against a local server** (Ian: "Yes, start #1755"; 2da37f5c, caeca86a, [#1755](https://github.com/cybersicilian/exilecraft/issues/1755); [spacetime.md](docs/spacetime.md)): `SimLiveTest` and `check.py` pass through `libs/exile-sim/module/local.sh`. Off by default; no world uses it yet, not booted, nothing on Maincloud.
 2026-12-02: **F3 is an instrument roll in survival; the compass bar and map follow technology** (Ian; 28718c50, [#1789](https://github.com/cybersicilian/exilecraft/issues/1789); DESIGN-CALLS § Instruments). Unit tested, not seen in a client.
 
 2026-12-02: **Seasons differ by hemisphere; migrants follow them** (Ian; #1786, #1780; [sky.md](docs/sky.md), [migrants.md](docs/migrants.md)): tests pass, unseen in a client.
@@ -262,9 +261,8 @@ One line per piece of work; the issue holds the detail. The section's full text 
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- **2026-12-02 11:22 MST** · local-agent-mode-eng-journal · `h-1affb5` — A book button on the inventory opens the Ledger and closing it goes back to the inventory; it replaces the red ribbon (exile_core ledger/client/LedgerButton, #1769). **Next:** #1769: put the next exile_core in fg27-test-all when Ian's client is closed; Ian looks at the button on each inventory.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-02 13:02 MST** · local-agent-mode-eng-journal · `h-87f2b8` — Every species but the Human has its own build, most with born parts and some with bare slots (c92f957c; tools/skins/forms.py, Build/Form in exile-rules, SpeciesBody and two mixins), and every species (its own head, drawn live), background, boon and flaw has a… **Next:** Ian looks at the species in a client (#1802); then cloaks, held items and Coilkin's legs (#1802). **Issues:** opened #1802.
+- **2026-12-02 11:22 MST** · local-agent-mode-eng-journal · `h-1affb5` — A book button on the inventory opens the Ledger and closing it goes back to the inventory; it replaces the red ribbon (exile_core ledger/client/LedgerButton, #1769). **Next:** #1769: put the next exile_core in fg27-test-all when Ian's client is closed; Ian looks at the button on each inventory.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
