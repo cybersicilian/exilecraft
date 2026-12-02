@@ -1,13 +1,15 @@
-"""Icons for exile_tinkers' Tinkers modifiers (#1733, docs/feedback.md § Icons before words): one 16x16 sprite each, so
-no two modifiers share a picture. Tinkers shows them wherever it lists a modifier (station, EMI, books).
+"""Icons for exile_tinkers' Tinkers modifiers, and for Tinkers' own material traits that came without one (#1733,
+docs/feedback.md § Icons before words): one 16x16 sprite each, so no two modifiers share a picture. Tinkers shows them
+wherever it lists a modifier (station, EMI, books), and a tool's tooltip draws them in place of the names.
 
     python3 tools/textures/modifier_icons.py                  # write the sprites and modifier_icons.json
     python3 tools/textures/modifier_icons.py --check          # exit 1 if any is stale, missing or drawn twice
     python3 tools/textures/modifier_icons.py --sheet out.png  # every icon at 6x, named
 
-The art is in modifier_icons_art.py (one letter per material, ramps from palette.json). Shading is done here, by
-vanilla's rules: light from the top-left, and a 1 px outline in the darkest shade of the material it bounds.
-Every modifier named in the lang file must have art, and every drawing a modifier.
+The art is in modifier_icons_art.py and, for the traits, modifier_icons_traits*.py (one letter per material, ramps from
+palette.json). Shading is done here, by vanilla's rules: light from the top-left, and a 1 px outline in the darkest
+shade of the material it bounds. Every modifier named in our lang file must have art, and every drawing a modifier. A
+trait that is another modifier under a second id takes that modifier's icon (SAME).
 """
 from __future__ import annotations
 
@@ -21,6 +23,7 @@ from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from modifier_icons_art import ICONS, LETTERS  # noqa: E402
+from modifier_icons_traits import SAME, TRAITS  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 NS = "exile_tinkers"
@@ -93,7 +96,10 @@ def modifiers() -> set[str]:
 
 def outputs() -> dict[Path, bytes]:
     out = {SPRITES / f"{k}.png": png(draw(v)) for k, v in ICONS.items()}
+    out |= {SPRITES / f"trait/{k}.png": png(draw(v)) for k, v in TRAITS.items()}
     table = {f"{NS}:{k}": f"{NS}:gui/modifiers/{k}" for k in ICONS}
+    table |= {f"tconstruct:{k}": f"{NS}:gui/modifiers/trait/{k}" for k in TRAITS}
+    table |= {f"tconstruct:{k}": v for k, v in SAME.items()}
     out[TABLE] = (json.dumps(table, indent=2) + "\n").encode()
     return out
 
@@ -103,7 +109,7 @@ def problems() -> list[str]:
     found += [f"{k}: no icon" for k in sorted(named - set(ICONS))]
     found += [f"{k}: drawn, but no modifier has that name" for k in sorted(set(ICONS) - named)]
     seen: dict[bytes, str] = {}
-    for k, v in ICONS.items():
+    for k, v in (ICONS | TRAITS).items():
         pixels = draw(v).tobytes()
         if pixels in seen:
             found.append(f"{k}: the same picture as {seen[pixels]}")
@@ -111,16 +117,16 @@ def problems() -> list[str]:
     return found
 
 
-def sheet(path: Path) -> None:
+def sheet(path: Path, icons: dict) -> None:
     s, cols = 6, 10
     cw, ch = N * s + 14, N * s + 26
-    names = list(ICONS)
+    names = list(icons)
     im = Image.new("RGBA", (cols * cw, -(-len(names) // cols) * ch), (46, 40, 34, 255))
     d = ImageDraw.Draw(im)
     for i, k in enumerate(names):
         x, y = (i % cols) * cw + 7, (i // cols) * ch + 4
         d.rectangle((x, y, x + N * s, y + N * s), fill=(139, 139, 139, 255))
-        one = draw(ICONS[k])
+        one = draw(icons[k])
         im.alpha_composite(one.resize((N * s, N * s), Image.NEAREST), (x, y))
         im.alpha_composite(one, (x + N * s - 14, y + N * s + 4))
         d.text((x, y + N * s + 6), k[:13], fill=(230, 220, 200, 255))
@@ -131,20 +137,21 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--sheet", type=Path)
+    ap.add_argument("--only", choices=["ours", "traits"], help="which icons the sheet shows")
     args = ap.parse_args()
     bad = problems()
     out = outputs()
     if args.sheet:
-        sheet(args.sheet)
+        sheet(args.sheet, {"ours": ICONS, "traits": TRAITS}[args.only] if args.only else ICONS | TRAITS)
         return 0
     if args.check:
         bad += [f"{p.relative_to(ROOT)}: stale" for p, b in out.items() if not p.exists() or p.read_bytes() != b]
-        bad += [f"{p.relative_to(ROOT)}: nothing draws it" for p in sorted(SPRITES.glob("*.png")) if p not in out]
+        bad += [f"{p.relative_to(ROOT)}: nothing draws it" for p in sorted(SPRITES.rglob("*.png")) if p not in out]
     elif not bad:
         for p, b in out.items():
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_bytes(b)
-    print("\n".join(bad) or f"{len(ICONS)} modifier icons, one each")
+    print("\n".join(bad) or f"{len(ICONS)} modifier icons and {len(TRAITS)} trait icons, one each")
     return 1 if bad else 0
 
 
