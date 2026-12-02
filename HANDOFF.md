@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 15:02 MST, by claude-code: #71: great and elder redwoods pay Logging once per tree through Core's new GiantTrees (chunk-attachment record from worldgen or sapling; the last foot log pays width*height/4 oak-log awards, at most 512); redwood trunk… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 15:09 MST, by local-agent-mode-eng-journal: Packaged main: 12 finished ej/* branches landed, failing pack checks fixed (2d422289), buildMods and tests passed at 21e27cfd, Tide rebuilt, playtest server restarted on those jars with a fresh world (playtest-2026-12-0… Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -252,11 +252,16 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-02 15:09 MST** · local-agent-mode-eng-journal · `h-bf671d` — Packaged main: 12 finished ej/* branches landed, failing pack checks fixed (2d422289), buildMods and tests passed at 21e27cfd, Tide rebuilt, playtest server restarted on those jars with a fresh world (playtest-2026-12-02b, Done 15:03), fg27-test-all installed… **Next:** Repackage when the work landed after 21e27cfd (icon batches #1794, country rock #1775, redwoods #71) should reach players; country rock is a world update. **Issues:** closed #1834.
 - **2026-12-02 15:02 MST** · claude-code · `h-a5bd84` — #71: great and elder redwoods pay Logging once per tree through Core's new GiantTrees (chunk-attachment record from worldgen or sapling; the last foot log pays width*height/4 oak-log awards, at most 512); redwood trunk blocks pay calories but no XP per log; G… **Next:** #71: run `(cd mods/exile-lens && ../../gradlew runClient -PlensTour=redwoods)` after `build.py :exile-wilderness:jar`, judge the great and elder trees in the shots, grow a 7x7 sapling square, and fel… **Issues:** opened #1805.
 - **2026-12-02 14:28 MST** · claude-code · `h-26c9b6` — Asked: rebuild everything so I can test it Ended with: Everything is rebuilt and installed in your "Exilecraft · everything (test)" profile, so you can play it now.
 - **2026-12-02 14:28 MST** · claude-code · `h-32e46d` — Asked: Loot in the sunken foundry and decorations should leverage the full extent (+1 follow-up request) Ended with: [#1748](https://github.com/cybersicilian/exilecraft/issues/1748) is fixed and closed.
 - **2026-12-02 14:28 MST** · claude-code · `h-32243f` — Asked: [image] buffs and shit look shit (+1 follow-up request) Ended with: I've told [Test rebuild](#local_e4acd766-e9ea-4c21-ab6e-3e2df2d939f9) that my build and install are done, so it can start its own.
 - **2026-12-02 14:28 MST** · claude-code · `h-ed04cf` — Asked: books in the wake hall's library look too ordered and organized, and it doesn't feel much like a library.
+- **2026-12-02 14:28 MST** · claude-code · `h-332ca2` — Asked: The sunken foundry - if it doesn't have a clear exit to the surface level - should have a stair case Ended with: The Wake Hall (the sunken foundry's entrance) now gets a staircase to the surface whenever you can't walk from its door to open land.
+- **2026-12-02 14:28 MST** · claude-code · `h-fd5d58` — Asked: The screen shake and white border effect is intense.
+- **2026-12-02 14:28 MST** · claude-code · `h-706522` — Asked: I'd like a old, decrepit steampunk robot in the wakehall that doesn't do much or have much dialogue that is called the "Caretaker" Ended with: The Caretaker's GameTest passes: there is one Caretaker in the hall, hitting it does nothing, and it can walk…
+- **2026-12-02 14:28 MST** · claude-code · `h-6b2540` — Asked: Especially when looking at modifiers and attributes, favor iconography over text heavy designs (+3 follow-up requests) Ended with: All of Tinkers' material traits that show on a tool or part now have an icon, committed on `main` (2f52470b, not pushed).
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
