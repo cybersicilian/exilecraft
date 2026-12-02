@@ -65,6 +65,7 @@ public final class ExileTinkers {
         event.enqueueWork(FoundryBreakers::hookFrontier);
         com.cybersicilian.exile_tinkers.compat.TinkersWares.register();
         com.cybersicilian.exile_tinkers.modifier.LeadLining.register();
+        com.cybersicilian.exile_tinkers.modifier.BreathingTank.register();   // worn air against thin air (#1608)
         com.cybersicilian.exile_tinkers.modifier.Conduction.register();
     }
 

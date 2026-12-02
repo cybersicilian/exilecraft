@@ -49,6 +49,9 @@ public final class SicknessSources {
     /** Worn masks that cut lung exposure (smoke, dust, soot). */
     public static final TagKey<Item> RESPIRATORS = TagKey.create(Registries.ITEM,
             ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "respirators"));
+    /** Worn air that cuts thin air (#1608): sealed helmets; Create's diving helmet counts on a charged backtank. */
+    public static final TagKey<Item> AIR_SUPPLIES = TagKey.create(Registries.ITEM,
+            ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "air_supplies"));
 
     @SubscribeEvent
     public void onFoodPoisoning(FoodPoisoningEvent event) {
@@ -145,22 +148,38 @@ public final class SicknessSources {
     /** Adds {@code amount} of a source's sickness, cut by worn protection (public for the lead lining GameTest, #938). */
     public static void expose(ServerPlayer player, Source s, double amount) {
         for (Ward w : WARDS) if (w.sickness() == s.sickness() && w.holds().test(player)) return;
-        if (s.protectedBy() != null && shielded(player, s.protectedBy())) amount *= 1 - s.protection();
+        if (s.protectedBy() != null && shield(player, s.protectedBy())) amount *= 1 - s.protection();
         if (amount > 0) ExileBody.expose(player, s.sickness(), amount);
     }
 
     /** Whether the player wears armour of {@code tag}, or protection registered to count as it ({@link #shielding}). */
     public static boolean shielded(ServerPlayer player, TagKey<Item> tag) {
-        for (EquipmentSlot slot : EquipmentSlot.values()) {
-            if (slot.isArmor() && player.getItemBySlot(slot).is(tag)) return true;
-        }
+        if (wearing(player, tag)) return true;
         for (Shield shield : SHIELDS) {
             if (shield.counts().equals(tag) && shield.worn().test(player)) return true;
         }
         return false;
     }
 
-    private record Shield(TagKey<Item> counts, Predicate<ServerPlayer> worn) {}
+    /** {@link #shielded}, spending what a registered shield uses up (backtank air, #1608) when it is the one that counts. */
+    private static boolean shield(ServerPlayer player, TagKey<Item> tag) {
+        if (wearing(player, tag)) return true;
+        for (Shield shield : SHIELDS) {
+            if (!shield.counts().equals(tag) || !shield.worn().test(player)) continue;
+            shield.spend().accept(player);
+            return true;
+        }
+        return false;
+    }
+
+    private static boolean wearing(ServerPlayer player, TagKey<Item> tag) {
+        for (EquipmentSlot slot : EquipmentSlot.values()) {
+            if (slot.isArmor() && player.getItemBySlot(slot).is(tag)) return true;
+        }
+        return false;
+    }
+
+    private record Shield(TagKey<Item> counts, Predicate<ServerPlayer> worn, Consumer<ServerPlayer> spend) {}
 
     private static final List<Shield> SHIELDS = new CopyOnWriteArrayList<>();
 
@@ -178,6 +197,14 @@ public final class SicknessSources {
      * player counts as wearing an item of {@code counts}, the tag an exposure source's {@code protected_by} names.
      */
     public static void shielding(TagKey<Item> counts, Predicate<ServerPlayer> worn) {
-        SHIELDS.add(new Shield(counts, worn));
+        shielding(counts, worn, p -> {});
+    }
+
+    /**
+     * {@link #shielding(TagKey, Predicate)} for protection that runs out: {@code spend} runs each time this shield cuts a
+     * dose, about once a second per source (a diving helmet drawing backtank air against thin air, #1608).
+     */
+    public static void shielding(TagKey<Item> counts, Predicate<ServerPlayer> worn, Consumer<ServerPlayer> spend) {
+        SHIELDS.add(new Shield(counts, worn, spend));
     }
 }

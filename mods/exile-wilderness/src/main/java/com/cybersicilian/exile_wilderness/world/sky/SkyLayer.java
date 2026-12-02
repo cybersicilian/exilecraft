@@ -8,7 +8,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.level.LevelEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 
-/** Wires the Welkin in (docs/welkin.md): its types, the terrain on level load, the crossing and the commands. */
+/** Wires the Welkin in (docs/welkin.md): its types, the terrain on level load, the crossing, its weather and the commands. */
 public final class SkyLayer {
     private SkyLayer() {
     }
@@ -22,9 +22,12 @@ public final class SkyLayer {
         NeoForge.EVENT_BUS.addListener(SkyCrossing::onEntityTick);
         NeoForge.EVENT_BUS.addListener(SkyCrossing::onServerTick);
         NeoForge.EVENT_BUS.addListener(WelkinCommands::register);
+        // Thunderheads over the cloud sea (#1608): the Welkin's own weather, which the overworld-only engine never makes.
+        WelkinSky.register();
         NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> {
             SkyCrossing.onServerStopped();
             SkyWiring.onServerStopped();
+            WelkinSky.reset();
         });
     }
 

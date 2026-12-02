@@ -5,12 +5,13 @@ principle (`README.md` § Principles): aim for roads from two lenses from Act 4 
 a distinct thing to do, and the game tests a condition, not a key item. The roads below are known examples,
 not the answers: anything that meets a problem's test solves it.
 
-20 problems, 89 roads: 40 built, 15 wired, 34 designed, 0 hole. 0 errors, 0 notes against the principle.
+21 problems, 93 roads: 40 built, 19 wired, 34 designed, 0 hole. 0 errors, 0 notes against the principle.
 
 ## Summary
 
 | Act | Problem | Lenses (have/aim) | Built roads | Gap |
 | --- | --- | --- | --- | --- |
+| 2 | thin-air | alchemy, build, gear, tech (4/1) | 0 of 4 |  |
 | 4 | keeper-quench | build, fight, magic, tech (4/2) | 4 of 4 |  |
 | 4 | nether-heat | alchemy, build, gear, move (4/2) | 4 of 4 |  |
 | 5 | act5-bosses | build, fight, magic, summon, tech (5/2) | 5 of 5 |  |
@@ -48,6 +49,21 @@ not the answers: anything that meets a problem's test solves it.
 | husbandry | animals, crops, bees |
 | people | towns, trade, residents |
 | knowledge | scouting, instruments, maps |
+
+## Act 2: thin-air
+
+Climb the great summits above the clouds, where past y 600 the air thins and pressure sickness builds the higher you go.
+
+**Test:** standing in the Welkin at or above y 600, one band more every 100 blocks, outside a built enclosed room: Core's AREA exposure trigger, exile_wilderness exile/exposure/thin_air.json; worn air (#exile_core:air_supplies) stops it
+
+_Pressure sickness, the Deep's turned upward (#1608): a soft gate that slows and drains stamina, never kills, and airs out below 600. Wrought bodies never take it._
+
+| Lens | Verb | Road | Delivered by | Status |
+| --- | --- | --- | --- | --- |
+| tech | wear a backtank | Create's diving helmet on a backtank charged at a compressor breathes for you, spending one air a second. | `create:kinetics` | ◐ wired #1672 |
+| gear | carry a tank of oxygen | A Tinkers armour tank of oxygen from electrolysis (#exile_tinkers:breathable) is worn air up here, 2 mB a second. | `tconstruct:modifiers`, `chemlib:elements` | ◐ wired #1672 |
+| alchemy | drink before the climb | The clearbreath draught counts as worn air above the clouds. | `exile_core:alchemy` | ◐ wired #1672 |
+| build | build a refuge | A built, enclosed room keeps it off: a hut on the climb is a rest stop, and its bed cures the sickness. | `exile_core:home` | ◐ wired #1672 |
 
 ## Act 4: keeper-quench
 
