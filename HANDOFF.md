@@ -68,7 +68,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 2026-12-02: **Every skill, perk, level unlock, bonus and boon has its own drawn icon** (Ian: "Each skill should have an individual icon of course"; 6cbd0728, 2ac14812, 4edeb6ec, [#740](https://github.com/cybersicilian/exilecraft/issues/740)): 2,070 sprites from `tools/skills/skill_icons.py` (`--check` passes: none missing, shared or stale); the stand-in items are gone. Builds; **not seen in a client yet**.
 
-2026-12-02: **Twelve superskills hold the skills in groups** (Ian; ee55f626, 3c763aea, [#1761](https://github.com/cybersicilian/exilecraft/issues/1761); [superskills.md](docs/progression/superskills.md)): XP, learning, head starts and three perks each; one Skills page in the Ledger. Rules tests pass; no GameTest or client look yet.
+2026-12-02: **Twelve superskills hold the skills in groups** (Ian; ee55f626, 3c763aea, [#1761](https://github.com/cybersicilian/exilecraft/issues/1761); [superskills.md](docs/progression/superskills.md)): XP, learning, head starts and three perks each; one Skills page in the Ledger. Its 11 GameTests pass; no client look yet.
 
 2026-12-02: **The Herbarium and the Lapidary open beside the Bestiary** (Ian: "let's do something similar with the herbarium, etc."; aa2790fc, af5324c2, 9f62ee86; [bestiary.md](docs/bestiary.md)): 428 plants, 159 minerals (`gen_cabinet.py`); a study is picking one up, once a day, or sketching it. Seen in a client (`-PlensTour=cabinet -PlensMods=exile-core`), not in the full pack; GameTests not run.
 
@@ -138,7 +138,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 One line per piece of work; the issue holds the detail. The section's full text as of 1 Dec is in [pack-state/25](docs/handoff/pack-state/25-moved-from-handoffmd-open-work-2026-12-01.md); older epics and backlog in [open-issues.md](docs/handoff/open-issues.md). Advancements (#1405, #1251) and vanilla 1.21 systems (#1478) moved to [pack-state/35](docs/handoff/pack-state/35-moved-from-handoffmd-current-state-2026-12-01-thirteenth-pass.md).
 
 - [#1751](https://github.com/cybersicilian/exilecraft/issues/1751) Rooms and the Realtor: levels and sketch unseen in a client, a verdict with pictures (512x288 since Jev refused 384x216), the talk box, Ian's verdict.
-- [#1761](https://github.com/cybersicilian/exilecraft/issues/1761) Superskills: GameTests, a client look, untested perks.
+- [#1761](https://github.com/cybersicilian/exilecraft/issues/1761) Superskills: a client look, untested perks.
 - [#1767](https://github.com/cybersicilian/exilecraft/issues/1767) Herbarium and Lapidary: first look in the full pack.
 - [#1763](https://github.com/cybersicilian/exilecraft/issues/1763) The coin turret's GameTest draws no coin.
 - [#1760](https://github.com/cybersicilian/exilecraft/issues/1760) Act 0 without a crafting grid: first client look.
