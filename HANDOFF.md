@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 07:06 MST, by local-agent-mode-eng-journal: Icons for Tinkers' material traits (#1733, 2f52470b): 135 drawn (tools/textures/modifier_icons_traits*.py, shared shapes in modifier_icons_shapes.py), 10 ids that repeat another modifier take its icon, iron_armor never… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 07:08 MST, by local-agent-mode-eng-journal: Softer fights (2e393985, #1740): First Aid's adrenaline display at 30% (was 75%), Perception's shake at half, and a Bravery niche skill that takes down the rest (shake, pale edge, muffling; Monster Expansion's roar). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -65,6 +65,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2026-12-02: **Fights shake and pale less; Bravery takes down the rest** (Ian; 2e393985, [#1740](https://github.com/cybersicilian/exilecraft/issues/1740); [skills-niche-8.md](docs/progression/skills-niche-8.md)): First Aid's adrenaline display at 30%, Perception's shake at half, `skills/Bravery` softens both. `:exile-core:build` passes; not booted, GameTests not run.
+
 2026-12-02: **Tinkers' material traits have icons** (Ian; 2f52470b, [#1733](https://github.com/cybersicilian/exilecraft/issues/1733)): 135 drawn by `tools/textures/modifier_icons.py`, 10 repeats share one, so tool tooltips (1b5c0a0c, `IconLine`) are icons for every trait they list. `:exile-core:build :exile-tinkers:build` passes; not seen in a client.
 
 2026-12-02: **More looks, starting clothes and 3D parts for sleepers** (Ian: "more character customization options", "cosmetic options … which the player starts with in their vanity slots", "better assets … 3d layers"; 32061b2a, [#1742](https://github.com/cybersicilian/exilecraft/issues/1742); [characters.md](docs/characters.md) § The Look page, Boxes, The Clothes page): 14 look slots with about 200 parts, 48 clothes picked on a Clothes page and worn from the first wake, all drawn as boxes on the player model. exile-core builds by Gradle and its look and character tests pass; **not booted** ([#1645](https://github.com/cybersicilian/exilecraft/issues/1645)). Exile Commons and Frontier don't compile in the shared tree while other sessions edit them.
@@ -72,8 +74,6 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 2026-12-02: **The Caretaker stands in the Wake Hall** (Ian: "a old, decrepit steampunk robot … that doesn't do much or have much dialogue"; 7cf20674, [#1741](https://github.com/cybersicilian/exilecraft/issues/1741)): `foundry/CaretakerEntity` limps from pod to pod and has four lines; older halls get one on their next start. `Cue.say` takes a speaker's own voice. GameTest `theCaretakerKeepsTheHall` passes; not seen in a client.
 
 2026-12-02: **Buffs on the inventory hang in a parchment tray**, not EMI's frames over the tabs (Ian; a2305e99, [#1745](https://github.com/cybersicilian/exilecraft/issues/1745); [hud-and-inventory.md](docs/handoff/hud-and-inventory.md)); the purse and tabs tidied with it. Compiled and unit-tested; not booted or installed.
-
-2026-12-02: **Boons, flaws, species and backgrounds on one scale** (Ian: "more unique and interesting … more balanced"; 717ce8c7, [#1644](https://github.com/cybersicilian/exilecraft/issues/1644); [characters.md](docs/characters.md) § Boons and flaws): 29 boons and 20 flaws all act, each background has its own, three new backgrounds. Rules tests and `tools/skills/check_traits.py` pass; exile-core builds; not booted ([#1645](https://github.com/cybersicilian/exilecraft/issues/1645)).
 
 2026-12-02: **A stair out of the Wake Hall** (Ian; 40a453c7, [#1739](https://github.com/cybersicilian/exilecraft/issues/1739)): where you can't walk from the door to the land, `foundry/WakeStair` builds a stair to it. New worlds only. Unit tests pass, classes compile alone; GameTest not run.
 
@@ -94,6 +94,7 @@ Still true from the entries moved below: cut-id pruning is off (`unload.json` `e
 - Agents (one game slot): [#1637](https://github.com/cybersicilian/exilecraft/issues/1637) small: both geometry levers landed (77526e23, f3d2d163); lever 3 needs none. Two loaded benches disagree: +8.4% and +9.6% a chunk at 9,000 and 2,500, or +18.4% and +35.7%. Rerun on a quiet machine, or Ian accepts about +9% (reads are +8.8%).
 - Agents (one game slot): [#1659](https://github.com/cybersicilian/exilecraft/issues/1659) small: export a fresh world (`/exile_wilderness worldmap`, `tools/worldgen/biome_audit.py`); done when the ten ring biomes stand only on their `like` ground and none is a ghost. Best in #1653's boot; their blocks and mechanics are in Open work.
 - Agents (one game slot): [#1645](https://github.com/cybersicilian/exilecraft/issues/1645) small: boot the sleepers and the BG3-style sheet (#1704); done when the issue's checks (sleepers, the 32 species, kits, the sheet, looks, clothes and 3D parts) are seen.
+- Agents (one game slot): [#1740](https://github.com/cybersicilian/exilecraft/issues/1740) small: look at the softer shake and pale edge, and Bravery, in a client; done when each check on the issue is seen or has its own issue.
 - Agents (one game slot): [#1737](https://github.com/cybersicilian/exilecraft/issues/1737) small: look at the card rack and the tally board in a client; done when each check on the issue is seen or has its own issue.
 - Agents (one game slot): [#1688](https://github.com/cybersicilian/exilecraft/issues/1688) small: boot the local sky; done when each check on the issue is seen or has its own issue.
 - Agents: [#1689](https://github.com/cybersicilian/exilecraft/issues/1689) medium (no game): our night systems (storm nights, invasions, vermin, raids, forms, town schedules) read the sun over their place, not the world clock; done when each reads `LocalSky` or is listed in docs/sky.md as on the world clock.
@@ -135,6 +136,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 One line per piece of work; the issue holds the detail. The section's full text as of 1 Dec is in [pack-state/25](docs/handoff/pack-state/25-moved-from-handoffmd-open-work-2026-12-01.md); older epics and backlog in [open-issues.md](docs/handoff/open-issues.md). Advancements (#1405, #1251) and vanilla 1.21 systems (#1478) moved to [pack-state/35](docs/handoff/pack-state/35-moved-from-handoffmd-current-state-2026-12-01-thirteenth-pass.md).
 
+- [#1740](https://github.com/cybersicilian/exilecraft/issues/1740) Softer fights and Bravery: first client look, strengths, GameTests.
 - [#1741](https://github.com/cybersicilian/exilecraft/issues/1741) The Caretaker in the Wake Hall: first client look.
 - [#1746](https://github.com/cybersicilian/exilecraft/issues/1746) A mock player in a GameTest fails on `Characters.onName`.
 - [#1745](https://github.com/cybersicilian/exilecraft/issues/1745) Buff tray, purse and tabs on the inventory: first client look.
@@ -226,7 +228,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 07:06 MST** · local-agent-mode-eng-journal · `h-171429` — Icons for Tinkers' material traits (#1733, 2f52470b): 135 drawn (tools/textures/modifier_icons_traits*.py, shared shapes in modifier_icons_shapes.py), 10 ids that repeat another modifier take its icon, iron_armor never shows. **Next:** One client look at the 61 modifier icons, the 135 trait icons, the Self page and the icon tooltips.
+- **2026-12-02 07:08 MST** · local-agent-mode-eng-journal · `h-e8a066` — Softer fights (2e393985, #1740): First Aid's adrenaline display at 30% (was 75%), Perception's shake at half, and a Bravery niche skill that takes down the rest (shake, pale edge, muffling; Monster Expansion's roar). **Next:** Client look and strengths (#1740). **Issues:** opened #1740.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
