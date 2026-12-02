@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_wilderness.client;
 
+import com.cybersicilian.exile.rules.survey.Readings.Instrument;
+import com.cybersicilian.exile_core.survey.Survey;
 import com.cybersicilian.exile_wilderness.world.atlas.AtlasContents;
 import com.cybersicilian.exile_wilderness.world.atlas.AtlasItem;
 import com.cybersicilian.exile_wilderness.world.gazetteer.Gazetteer;
@@ -181,8 +183,9 @@ public final class AtlasScreen extends Screen {
         if (sheets.isEmpty()) {
             centred(g, Component.translatable("screen.exile_wilderness.atlas.empty"), (p[0] + p[2]) / 2, (p[1] + p[3]) / 2 - 4, FADED_INK);
         }
-        Component hint = Component.translatable("screen.exile_wilderness.atlas.hint");
-        g.drawString(font, hint, (width - font.width(hint)) / 2, b[3] + 5, 0xFFB8A888, true);
+        if (Math.abs(mouseX - (p[2] - 20)) < 14 && Math.abs(mouseY - (p[1] + 22)) < 14) {   // the keys wait on the rose's hover
+            g.renderTooltip(font, Component.translatable("screen.exile_wilderness.atlas.hint"), mouseX, mouseY);
+        }
     }
 
     /** Leather boards, two pages, the stacked leaves under each page and the stitched spine. */
@@ -274,9 +277,12 @@ public final class AtlasScreen extends Screen {
         return false;
     }
 
-    /** You: the arrow, ringed in red ink so it reads over any ground. */
+    /** You, once you carry a compass: the arrow, ringed in red ink so it reads over any ground. */
     private void drawYou(GuiGraphics g, int[] p, float partialTick) {
         LocalPlayer player = minecraft.player;
+        if (!Survey.carries(player, Instrument.COMPASS)) {
+            return;
+        }
         double px = Mth.lerp(partialTick, player.xo, player.getX());
         double pz = Mth.lerp(partialTick, player.zo, player.getZ());
         float x = (p[0] + p[2]) / 2f + (float) ((px - cx) * ppb());

@@ -30,25 +30,21 @@ TOOLS: dict[str, dict] = {
         "parts": [("bowstring", "cord"), ("bow_grip", "pouch")],
         "stats": {"projectile_damage": 2.0, "velocity": 1.0, "accuracy": 0.75, "draw_speed": 1.0},
         "traits": ["exile_tinkers:slinging"], "act": 0, "skill": "archery", "melee": False, "ranged": True,
-        "name": "Sling", "desc": "A cord and pouch. Hold use to whirl it and let go to loose a stone (a loose rock or cobblestone) "
-        "from your ammo slot or bag; the longer the whirl, the harder it flies. Stones that hit a block can be "
-        "picked up again. Trains Archery.",
+        "name": "Sling", "desc": "Hold use to whirl, let go to loose a stone; longer flies harder. Trains Archery.",
     },
     "quarterstaff": {
         "parts": [("tool_binding", "top"), ("tool_binding", "bottom"), ("tool_handle", "haft")],
         "stats": {"attack_damage": 2.0, "attack_speed": 1.6, "block_amount": 10.0},
         "traits": ["tconstruct:blocking"], "act": 0, "skill": "warrior", "melee": True, "kind": "blunt",
         "bettercombat": {"parent": "bettercombat:battlestaff"},
-        "name": "Quarterstaff", "desc": "A shod haft for both hands. Quick strikes from either end, and hold use "
-        "to parry. Trains Warrior (blunt).",
+        "name": "Quarterstaff", "desc": "Quick two-handed strikes; hold use to parry. Trains Warrior (blunt).",
     },
     "mace": {
         "parts": [("hammer_head", "head"), ("tool_handle", "handle")],
         "stats": {"attack_damage": 4.0, "attack_speed": 0.9},
         "traits": ["exile_tinkers:denting"], "act": 1, "skill": "warrior", "melee": True, "kind": "blunt",
         "bettercombat": {"parent": "bettercombat:mace"},
-        "name": "Mace", "desc": "A flanged head on a short haft, one-handed. A full hit dents the foe's armour, so "
-        "the next blows land harder. Trains Warrior (blunt).",
+        "name": "Mace", "desc": "One-handed. A full hit dents armour, so the next lands harder. Trains Warrior (blunt).",
     },
     "throwing_knife": {
         "parts": [("small_blade", "blade"), ("bow_grip", "grip")],
@@ -71,20 +67,17 @@ TOOLS: dict[str, dict] = {
         "stats": {"attack_damage": 2.0, "attack_speed": 1.3},
         "traits": ["tconstruct:reach", "exile_tinkers:marking"], "act": 1, "skill": "summoning", "melee": True,
         "kind": "whips", "bettercombat": {"parent": "bettercombat:rapier", "attributes": {"attack_range": 4.5}},
-        "name": "Whip", "desc": "A lash on a stiff handle that reaches further than a blade. Its crack marks a foe: "
-        "everything you own nearby (constructs, tamed beasts) turns on it, and it glows a while. Trains Summoning.",
+        "name": "Whip", "desc": "Long reach. Its crack marks a foe for your constructs and tamed beasts. Trains Summoning.",
     },
     "brass_horn": {
         "parts": [("round_plate", "bell"), ("tool_binding", "reed")],
         "stats": {}, "traits": ["exile_tinkers:call"], "act": 1, "skill": "performance", "melee": False,
-        "name": "Brass Horn", "desc": "A call. One blast rallies everyone in earshot (Strength for ten seconds), then "
-        "the horn rests. Trains Performance, more for a bigger audience.",
+        "name": "Brass Horn", "desc": "Strength for all in earshot for ten seconds, then it rests. Trains Performance.",
     },
     "lute": {
         "parts": [("large_plate", "body"), ("bowstring", "strings")],
         "stats": {}, "traits": ["exile_tinkers:song"], "act": 4, "skill": "performance", "melee": False,
-        "name": "Lute", "desc": "A held song. While you keep playing, everyone in earshot mends; stop and it fades. "
-        "Trains Performance, more for a bigger audience.",
+        "name": "Lute", "desc": "All in earshot mend while you play. Trains Performance.",
     },
 }
 MODIFIERS = {

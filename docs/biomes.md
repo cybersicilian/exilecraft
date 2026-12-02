@@ -103,8 +103,14 @@ As built, the blocks the designs below name are settled this way (docs/progressi
 - **Sphagnum** is cut: the First Aid bandage it dressed is gone, and moss blocks make the fen's mats.
 - **Rock salt** is Expanded Delight's salt ore under the flats, and the crust's calcite grinds to Exile Core's rock
   salt; **fulgurite** is Immersive Weathering's, made where lightning strikes sand.
-- **Peat, shelf fungus, salt crust and the petrified wood family**, and the Erg's extra lightning and the Fogwood's
-  fog distance, come next (#1659 follow-ups); until then mud, moss, calcite and terracotta stand in.
+- **Peat** is built (#1708): Exile Wilderness's `peat`, 2-4 blocks deep under the fen's moss, dug with a shovel, a
+  slow fuel (2400 ticks, coal 1600). Its drying rack, cold-smoking (#169) and the brushed relics wait on those
+  mechanisms (#1806). **Salt crust** is built too (#1710).
+- **Shelf fungus and the petrified wood family**, and the Erg's extra lightning, come next (#1659 follow-ups); until
+  then moss and terracotta stand in.
+- **The Fogwood's fog** is its grey fog colour and, in biomes tagged `#exile_wilderness:dense_fog`, a nearer fog: it
+  starts at a third of the view distance and is solid by three quarters, eased in and out (Exile Wilderness
+  `client/sky/DenseFog`, #1713). Client only.
 
 ### Settling (Acts 1 to 2)
 
@@ -221,9 +227,13 @@ counts as a place the Lens can tour.
 | **Salt lick** | Grassland and steppe | A pale patch of salty mud, trampled bare | Wild grazers gather there at dawn and dusk; a little salt | Hunting, husbandry (#330), salt (#169) |
 | **Deadfall** | Old forests, the redwood grove | A great fallen trunk, rotten, ferns and fungus on it | Forage and slugs or beetles for terrariums | Foraging, critters (#314) |
 | **Fumarole field** | Volcanic and badland biomes, Hardlands outward | Steam vents through cracked ground, yellow-crusted | A hazard and a sulphur source; new block: a vent that puffs steam | Chemistry, Create |
+| **Travertine terraces** (#1783) | Hills, mountain slopes, Sinkwater Karst, Terralith's Yellowstone, Settling outward | Four to six stepped rings of pools in calcite rims, the spring's own pool on top | Warm pools to camp by (the same warmth as a warm spring, over a whole hillside) | Climate (#21), masonry |
+| **Basalt causeway** (#1783) | Beaches and stony shores, every ring | A stand of stepped basalt columns walking out into the sea (the column shape, #1671's) | Basalt on the coast, and a way out over the water | Masonry, fishing |
+| **Flowstone** (#1783) | Caves under limestone, travertine or chalk, y 8 to 90, every ring | Calcite curtains and columns, and pools with cave pearls (dripstone nubs) | Calcite and dripstone; a named cave | Masonry, named geography (#485) |
 
 **Built (#503, Ian: "all twelve, each lean"):** Exile Wilderness's one `exile_wilderness:landform` feature
-(`world/landform/`), six shapes (cone, bowl, shaft, boulders, log, vents) configured in data. The table in
+(`world/landform/`), shapes (cone, bowl, shaft, boulders, log, vents; since #1783 terraces, column and flowstone, in
+`RockShapes`) configured in data. The table in
 `mods/exile-wilderness/tools/gen_microbiomes.py` writes each one's configured and placed features, a biome tag
 `exile_wilderness:has_microbiome/<name>` (biome kinds by `c:` tag, plus our own biomes by id), a biome modifier, and
 the Lens tour `mods/exile-lens/tours/microbiomes.json` (one stop each). The ring hold is the placement filter

@@ -3,9 +3,12 @@ package com.cybersicilian.exile_wilderness.world.landform;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.Optional;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.TagKey;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.util.valueproviders.IntProvider;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
@@ -16,12 +19,14 @@ import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvi
  * the mass (cone, boulder, log, rim and shore, crust), {@code inner} the heart (throat, floor, specimens in cracks,
  * vents), {@code fluid} the water a hollow holds or a spring spills, {@code dressing} what grows on the rim or on top,
  * {@code finds} what a player can take from it ({@link LandformFinds}), {@code site} the kind it is recorded as, so a
- * player finding it learns its name ({@link LandformSite}; voices.json names each kind); without it, it stays unnamed.
+ * player finding it learns its name ({@link LandformSite}; voices.json names each kind); without it, it stays unnamed;
+ * {@code host} the rock a cave's ceiling must be (flowstone).
  */
 public record LandformConfig(Shape shape, IntProvider radius, IntProvider height, IntProvider rim,
                              BlockStateProvider body, BlockStateProvider inner, Optional<BlockState> fluid,
                              Optional<BlockStateProvider> dressing, float dressingChance, float innerChance,
-                             boolean thaw, LandformFinds finds, Optional<String> site) implements FeatureConfiguration {
+                             boolean thaw, LandformFinds finds, Optional<String> site,
+                             Optional<TagKey<Block>> host) implements FeatureConfiguration {
     /**
      * Largest radius: a feature may write only in the 3x3 chunks round its own (23 blocks from the centre), and the
      * outline wobbles up to 18% out.
@@ -41,10 +46,11 @@ public record LandformConfig(Shape shape, IntProvider radius, IntProvider height
             Codec.floatRange(0, 1).optionalFieldOf("inner_chance", 0.05f).forGetter(LandformConfig::innerChance),
             Codec.BOOL.optionalFieldOf("thaw", false).forGetter(LandformConfig::thaw),
             LandformFinds.CODEC.forGetter(LandformConfig::finds),
-            Codec.STRING.optionalFieldOf("site").forGetter(LandformConfig::site)
+            Codec.STRING.optionalFieldOf("site").forGetter(LandformConfig::site),
+            TagKey.hashedCodec(Registries.BLOCK).optionalFieldOf("host").forGetter(LandformConfig::host)
     ).apply(i, LandformConfig::new));
 
-    /** The six shapes the twelve microbiomes share (docs/biomes.md, "Microbiomes"). */
+    /** The shapes the microbiomes share (docs/biomes.md, "Microbiomes"). */
     public enum Shape implements StringRepresentable {
         /** A cone with a crater; a throat of {@code inner} below it; with a fluid, the crater holds a spring that spills. */
         CONE,
@@ -66,7 +72,16 @@ public record LandformConfig(Shape shape, IntProvider radius, IntProvider height
          */
         LOG,
         /** A patch of {@code body} crust over the ground with {@code inner} vents scattered through it. */
-        VENTS;
+        VENTS,
+        /** A mound of {@code height} stepped pools, rimmed with {@code body}, floored with {@code inner}, filled with fluid. */
+        TERRACES,
+        /** A stand of {@code body} columns up to {@code height} tall, a few capped with {@code inner}. */
+        COLUMN,
+        /**
+         * In a cave whose ceiling is {@code host}: curtains and columns of {@code body}, and pools on {@code inner} with
+         * cave pearls. Placed where it lands, not at its chunk's centre.
+         */
+        FLOWSTONE;
 
         public static final Codec<Shape> CODEC = StringRepresentable.fromEnum(Shape::values);
 

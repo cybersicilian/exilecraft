@@ -1,0 +1,28 @@
+{
+  "values": [
+    {
+      "id": "create:limestone",
+      "required": false
+    },
+    {
+      "id": "quark:limestone",
+      "required": false
+    },
+    {
+      "id": "alexscaves:limestone",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:travertin",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:marlstone",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:chalk",
+      "required": false
+    }
+  ]
+}

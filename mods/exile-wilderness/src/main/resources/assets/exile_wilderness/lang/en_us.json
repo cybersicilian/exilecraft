@@ -120,6 +120,9 @@
   "exile_wilderness.site.erratic": "Erratic",
   "exile_wilderness.site.salt_lick": "Salt lick",
   "exile_wilderness.site.fumarole_field": "Fumarole field",
+  "exile_wilderness.site.travertine_terraces": "Travertine terraces",
+  "exile_wilderness.site.basalt_causeway": "Basalt causeway",
+  "exile_wilderness.site.flowstone": "Flowstone cave",
   "biome.exile_wilderness.foxfire_hollows": "Foxfire Hollows",
   "biome.exile_wilderness.welkin": "Above the Clouds",
   "biome.exile_wilderness.sky_isle": "Sky Isle",
@@ -423,5 +426,7 @@
   "block.exile_wilderness.anemone": "Sea Anemone",
   "block.exile_wilderness.sea_fan": "Sea Fan",
   "block.exile_wilderness.urchin": "Sea Urchin",
-  "item.exile_wilderness.urchin_roe": "Urchin Roe"
+  "item.exile_wilderness.urchin_roe": "Urchin Roe",
+  "block.exile_wilderness.salt_crust": "Salt Crust",
+  "block.exile_wilderness.peat": "Peat"
 }
