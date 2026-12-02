@@ -23,18 +23,26 @@ but `MobCategory.MISC`) that have no page.
 | `drops` | no | The loot table the drops page lists (`namespace:entities/<path>`) |
 | `weaknesses` | no | Damage kinds it takes more from (`blunt`, `blades`, `piercing`, `ranged`, `fire`, `cold`, `lightning`, ...) |
 | `resistances` | no | Damage kinds it takes less from |
-| `lore` | no | Translation key of the lore line |
+| `lore` | no | Translation key of the lore line; its stage is the one that shows the account |
 | `behaviour` | no | Translation key of the behaviour note |
 | `stages` | no (by kind) | What each study count reveals, see below |
 
 The name and the sketches come from the entity: its translation key, and its own model, drawn in pencil
 (`bestiary/client/BestiaryPlates`). No page needs a picture file.
 
-Below its lore line a page prints an **account**: two lines of natural history. Accounts are one table,
-`tools/bestiary/accounts.csv` (`of`: a scientific name, for every page of that taxon, or an entity id, for one page),
-and `python3 tools/bestiary/gen_accounts.py` writes them to `assets/exile_bestiary/lang/en_us.json` as
-`exile_bestiary.account.<namespace>.<path>`. `--check` fails when that file is stale or a page has no account. Say what
-the creature is and does, in plain words, and nothing the lore or behaviour line already says.
+Two tables hold a page's words, and `python3 tools/bestiary/gen_accounts.py` writes them to
+`assets/exile_bestiary/lang/en_us.json`:
+
+- **`tools/bestiary/accounts.csv`** (`of`, `account`): the account, two or three sentences in the voice of a learned,
+  dry field naturalist. `of` is a scientific name (every page of that taxon) or an entity id (one page). Say what the
+  creature is, what is strange about it and what scholars make of it. Never say what it drops, yields or is used for:
+  the page's icons do that. No game words (mob, spawn, block, level), no "you", no real places or people.
+- **`tools/bestiary/anatomy.csv`** (`of`, `part`, `term`, `note`): comic notes that sound like science, pointed at the
+  sketch. `part` is one of `head`, `eye`, `mouth`, `neck`, `arm`, `wing`, `back`, `belly`, `leg`, `foot`, `tail`; `of`
+  is an entity id, a scientific name or any rank of the lineage (a joke a whole family shares). The closest rank's note
+  wins for each part, up to four on a page.
+
+`--check` fails when the file is stale, a page has no account or fewer than three notes, or an account talks of drops.
 
 ## Stages
 
@@ -42,7 +50,7 @@ A study is a kill, a sketch (the sketching kit studies without killing) or a cat
 `{"at": <studies>, "reveals": [...]}` with `at` rising; the reveals are `name`, `sketch`, `habitat`, `taxon`, `size`,
 `level`, `health`, `poses`, `drops`, `weaknesses`, `resistances`, `behaviour`, `lore`, each in one stage only, and only
 for data the entry carries. The default order is name and sketch, then habitat, scientific name, size and level, then
-drops and poses, then weaknesses and resistances, then the lore line.
+drops and poses, then weaknesses and resistances, then the account (`lore`).
 
 Three reveals come from the creature itself, so a page whose `stages` don't list them still has them: `taxon` (the
 lineage) and `size` (the diagram) ride with `habitat` (or the first stage), and `poses` with `drops` (or, with no
@@ -116,17 +124,27 @@ Every mob in the pack has a scientific name, page or no page, kept in one table 
 | Sketch | `sketch`, `weaknesses`, `resistances` | The model in pencil, with a harm icon per weakness and per resistance called out from it (`tools/textures/stat_icons.py` draws `ledger/harm/<kind>`) |
 | Size | `size` | The creature beside you, on one scale, against a ruler in blocks |
 | Lineage | `taxon` | The tree from kingdom to species, with its studied kin |
-| Poses | `poses` | Front, side and back |
+| Anatomy | `poses` | Up to four notes beside the sketch, each joined by a line to the part it names (`BestiaryAnatomy`), and the creature from the front, side and back |
 | Range | `habitat` | An icon per biome, structure or dimension (`BestiaryRange`), its name on hover |
-| Drops | `drops` | The items of its loot table (`BestiaryDrops` and `Drops`), each with its count and chance |
-| Habits | `behaviour` | The behaviour line |
-| Account | `lore` | The lore line and the account |
+| Drops | `drops` | The items of its loot table (`BestiaryDrops` and `Drops`), each with its count and chance; a click shows what it is used for (EMI) |
+| Habits and uses | `behaviour` | The behaviour line, over a row of icons for what the creature is good for (`BestiaryUses`): what it eats to breed, whether it can be tamed, ridden, shorn, milked or carried in a bucket, its pelt and its trophy. They are read off the creature, so no page lists them |
+| See also | | After the uses: your books about it, and the skills you have trained that it feeds; under them, the creatures you know from the same grounds. Each opens what it names |
+| Account | `lore` | The account |
 
 A part that is not learned yet is an empty frame in its place, with its icon or name and a bar of the studies it
 needs (`7/20`), so the page shows what is left and how far off it is.
 
 Core ships most other mods' pages (Exile Frontier ships its oceans' and the deep's); each of our own mods ships its
 own.
+
+## Finding a page
+
+`ledger/client/ListSearch` is the search line and filter icons that every list in the Ledger has: the Bestiary (kind;
+more to learn or fully studied), the Library, Places, Fish, History, Brews and Keys. Every word typed must appear
+somewhere in an entry (`rules/text/Search`; case and accents don't count): on a bestiary page, anything learned, such
+as its name, any rank of its lineage, a place, a drop or a weakness. Icons of one group add up, and groups narrow each
+other; an icon that would keep everything or nothing is left out. Ctrl or Cmd+F goes to the line, Escape empties it
+first, and the wheel scrolls the list. A new list in the Ledger takes a `ListSearch` too.
 
 ## Which creatures a world shows
 
@@ -154,7 +172,8 @@ The server log says how many biomes and structures the world can hold.
 2. Add `data/<namespace>/exile/bestiary/<path>.json` and its `lore` and `behaviour` lang lines.
 3. Name it in `tools/bestiary/species.csv` (adding a genus to `genera.csv` only when no existing genus fits), then
    run `python3 tools/bestiary/gen_systema.py`.
-4. Give it (or its taxon) an account in `tools/bestiary/accounts.csv`, then run `python3 tools/bestiary/gen_accounts.py`.
+4. Give it (or its taxon) an account in `tools/bestiary/accounts.csv` and three or four notes in `tools/bestiary/anatomy.csv`,
+   then run `python3 tools/bestiary/gen_accounts.py`.
 5. In Exile Frontier, add the type to `BestiaryCheck.LIVING` so a missing page fails loudly.
 6. Check the log after a reload: Core warns once, with names, about living entity types that have no page. Exile Frontier also
    keeps a hard error for its own mobs (step 5).
