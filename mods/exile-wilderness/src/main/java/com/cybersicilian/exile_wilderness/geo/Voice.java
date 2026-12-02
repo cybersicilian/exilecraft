@@ -14,6 +14,8 @@ import java.util.Map;
 public record Voice(String id, Map<String, List<Slot>> words, Map<String, List<String>> forms, WordSource source) {
     /** A glued name longer than this is set apart in two words, when its ending can stand as one. */
     private static final int GLUED_MAX = 12;
+    /** A glued name longer than this leaves off an ending too short to stand as a word. */
+    private static final int SHORT_MAX = 10;
     /** The shortest ending that can stand as a word of its own (dale, wood, not by or ham). */
     private static final int STANDALONE = 4;
 
@@ -75,13 +77,20 @@ public record Voice(String id, Map<String, List<Slot>> words, Map<String, List<S
         return collapse(before + body);
     }
 
-    /** Glues an ending on, or sets it apart when the whole would run too long: Ashdale, but Witchridge Dale. */
+    /**
+     * Glues an ending on; when the whole would run too long, sets the ending apart if it can stand as a word, else
+     * leaves it off: Ashdale and Ashton, but Witchridge Dale and Silverhallow.
+     */
     private static String join(String stem, String after) {
         int end = 0;
         while (end < after.length() && Character.isLetter(after.charAt(end))) {
             end++;
         }
-        return end >= STANDALONE && stem.length() + end > GLUED_MAX ? stem + " " + capitalise(after) : glue(stem, after);
+        int length = stem.length() + end;
+        if (end >= STANDALONE) {
+            return length > GLUED_MAX ? stem + " " + capitalise(after) : glue(stem, after);
+        }
+        return length > SHORT_MAX ? stem + after.substring(end) : glue(stem, after);
     }
 
     /** Joins two parts, dropping a doubled letter at the seam where it would read wrong (Mill + ley, Ae + ella). */
