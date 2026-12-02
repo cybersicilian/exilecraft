@@ -99,7 +99,7 @@
     {"exile_wilderness:item/atlas": ["leather", "parchment", "brass"]}
   ]},
   "misc_02": {"grid": [5, 4], "cells": [
-    {"exile_wilderness:item/chanterelle": ["topaz", "gold"]},
+    {},
     {"exile_wilderness:item/cochineal": ["naphtha", "blood"]},
     {},
     {"exile_wilderness:item/enderite_ingot": ["enderite"]},
@@ -107,7 +107,7 @@
     {},
     {},
     {},
-    {"exile_wilderness:item/oyster": ["quartz"]},
+    {},
     {},
     {"exile_wilderness:item/raw_enderite": ["enderite"]},
     {"exile_wilderness:item/salamander_milk": ["glass", "nickel", "bellbronze"]},
