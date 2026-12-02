@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 09:35 MST, by local-agent-mode-eng-journal: Ian's world hung at "Making the world" because a build rewrote a jar the running Lens client had open, and vanilla drops a worldgen Error. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 09:43 MST, by local-agent-mode-eng-journal: Herbarium (428 plants) and Lapidary (159 minerals) in the Ledger, in the Bestiary's form; seen in a client. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -68,7 +68,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 2026-12-02: **Twelve superskills hold the skills in groups** (Ian; ee55f626, 3c763aea, [#1761](https://github.com/cybersicilian/exilecraft/issues/1761); [superskills.md](docs/progression/superskills.md)): XP, learning, head starts and three perks each; one Skills page in the Ledger. Rules tests pass; no GameTest or client look yet.
 
-2026-12-02: **Rooms are read by quality and aesthetics, and a Realtor assesses how they look through Jev** (Ian; 807c14b2, [#1751](https://github.com/cybersicilian/exilecraft/issues/1751); [houses.md](docs/houses.md)): the Ledger's Home page draws the house by storeys with its rooms in a table; furniture items say what they add. An unassessed room adds no aesthetics, so homes score lower until seen. Seen in a client, the showing by GameTest; no real Jev answer yet.
+2026-12-02: **The Herbarium and the Lapidary open beside the Bestiary** (Ian: "let's do something similar with the herbarium, etc."; aa2790fc, af5324c2, 9f62ee86; [bestiary.md](docs/bestiary.md)): 428 plants, 159 minerals (`gen_cabinet.py`); a study is picking one up, once a day, or sketching it. Seen in a client (`-PlensTour=cabinet -PlensMods=exile-core`), not in the full pack; GameTests not run.
 
 2026-12-02: **The Bestiary is an illustrated natural history, and every Ledger list searches and filters** (Ian; 5c1557ef, 01717cda, 143a7d55, f6658f52, [#242](https://github.com/cybersicilian/exilecraft/issues/242); [bestiary.md](docs/bestiary.md)): sketch plates, scholarly accounts and comic notes (`tools/bestiary/*.csv`) that never name a drop; 33 named traits and the hunts, prey, flight and packs are read off the creatures (`BestiaryNature`); variants fold under their species (`ListFold`); critters have pages. Unit tests and the Bestiary's GameTests pass; traits, ecology and folds not yet seen in a client (`-PlensTour=bestiary -PlensMods=exile-core`); modded creatures' nature is read only in the full pack.
 
@@ -78,7 +78,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 Still true from the entries moved below: cut-id pruning is off (`unload.json` `enabled: []`) until [#1297](https://github.com/cybersicilian/exilecraft/issues/1297)'s keep list is booted, and 103 issues whose code is on `main` wait on a boot ([#1506](https://github.com/cybersicilian/exilecraft/issues/1506)).
 
-**Older entries of 1 and 2 Dec, a file per pass:** parts 21 to 73 of [docs/handoff/pack-state/](docs/handoff/pack-state/), newest last; `grep -rn <word> docs/handoff/pack-state/` finds one.
+**Older entries of 1 and 2 Dec, a file per pass:** parts 21 to 74 of [docs/handoff/pack-state/](docs/handoff/pack-state/), newest last; `grep -rn <word> docs/handoff/pack-state/` finds one.
 
 **Systems built earlier, waiting on a client look:** skills, meals, coins and shops, townsfolk, invasions, the Resonant Art, turrets, weather, irrigation, wires and the aesthetic pass; the list with its issues is in [docs/handoff/systems-awaiting-client-look.md](docs/handoff/systems-awaiting-client-look.md).
 
@@ -136,6 +136,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 - [#1751](https://github.com/cybersicilian/exilecraft/issues/1751) Rooms and the Realtor: a real Jev answer, the talk box in a client, Ian's verdict.
 - [#1761](https://github.com/cybersicilian/exilecraft/issues/1761) Superskills: GameTests, a client look, untested perks.
+- [#1767](https://github.com/cybersicilian/exilecraft/issues/1767) Herbarium and Lapidary: first look in the full pack.
 - [#1763](https://github.com/cybersicilian/exilecraft/issues/1763) The coin turret's GameTest draws no coin.
 - [#1760](https://github.com/cybersicilian/exilecraft/issues/1760) Act 0 without a crafting grid: first client look.
 - [#1762](https://github.com/cybersicilian/exilecraft/issues/1762) Bloomwrap's prefix, which dropped Tinkers' modifiable and the armor tags: fixed (cc00be37); left is one Tinkers GameTest run.
@@ -236,7 +237,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 09:35 MST** · local-agent-mode-eng-journal · `h-3d23ac` — Ian's world hung at "Making the world" because a build rewrote a jar the running Lens client had open, and vanilla drops a worldgen Error. **Next:** #1703: a WorldPrep stage for the blank gap between the rings and the spawn area (Lens without Frontier).
+- **2026-12-02 09:43 MST** · local-agent-mode-eng-journal · `h-3cd4d1` — Herbarium (428 plants) and Lapidary (159 minerals) in the Ledger, in the Bestiary's form; seen in a client. **Next:** Look at both in the full pack (#1767). **Issues:** opened #1767; closed #1416.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
