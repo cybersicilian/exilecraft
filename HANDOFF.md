@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 08:02 MST, by local-agent-mode-eng-journal: The SpacetimeDB spike (#1753, 3670d1fe), local server only: plain Java drives a Rust module; fresh identities may call, worlds stay apart, deeds count once across a restart, Dice and exp give Java's bits. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 08:11 MST, by local-agent-mode-eng-journal: The SpacetimeDB toy published to Maincloud on Ian's word, measured from plain Java and deleted by its identity (Ian confirmed; the other three databases untouched). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -67,7 +67,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 2026-12-02: **The Bestiary is an illustrated natural history, and every Ledger list searches and filters** (Ian; 5c1557ef, 79c3867b, [#242](https://github.com/cybersicilian/exilecraft/issues/242), [#1412](https://github.com/cybersicilian/exilecraft/issues/1412); [bestiary.md](docs/bestiary.md)): sketch plates with comic anatomy notes, diagrams, lineage, drops as items, uses and see-also, bars to each unlock; 545 scholarly accounts and 1,709 notes (`tools/bestiary/accounts.csv`, `anatomy.csv`) that never name a drop; `ListSearch` on seven lists (the menus outside the Ledger are [#1752](https://github.com/cybersicilian/exilecraft/issues/1752)). Builds and unit tests pass; not seen in a client (`:exile-lens:runClient -PlensTour=bestiary -PlensMods=exile-core`).
 
-2026-12-02: **The lore and world simulation go to SpacetimeDB** (Ian; epic [#1442](https://github.com/cybersicilian/exilecraft/issues/1442), [spacetime.md](docs/spacetime.md)): divided with the sandbox, rules in Rust, on Maincloud. The spike is done, locally only (`libs/exile-sim/spike`); no game code, nothing on Maincloud. The Java rules are the truth until [#1756](https://github.com/cybersicilian/exilecraft/issues/1756).
+2026-12-02: **The lore and world simulation go to SpacetimeDB** (Ian; epic [#1442](https://github.com/cybersicilian/exilecraft/issues/1442), [spacetime.md](docs/spacetime.md)): divided with the sandbox, rules in Rust, on Maincloud. The spike is done, locally and on Maincloud (`libs/exile-sim/spike`; its database deleted); no game code. The Java rules are the truth until [#1756](https://github.com/cybersicilian/exilecraft/issues/1756).
 
 2026-12-02: **Main is installed for Ian's playtest** ([#1354](https://github.com/cybersicilian/exilecraft/issues/1354); 07:18, from 1bd0b7fe plus the bestiary and Wilderness edits uncommitted then; full `buildMods`, 435 jars, ours compared equal; **no client boot**). `install-instance.sh` never carried `datapacks/*`, so the instance ran 30 Nov's; it mirrors them now (`export.sh` still does not: [#1731](https://github.com/cybersicilian/exilecraft/issues/1731)). The local sky broke entity ticks on a dedicated server under Async ([#896](https://github.com/cybersicilian/exilecraft/issues/896)); fixed in 90660387, unbooted: done when a server log has no "Error in async entity tick". CI's Checks steps pass locally.
 
@@ -226,7 +226,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 08:02 MST** · local-agent-mode-eng-journal · `h-ce22ff` — The SpacetimeDB spike (#1753, 3670d1fe), local server only: plain Java drives a Rust module; fresh identities may call, worlds stay apart, deeds count once across a restart, Dice and exp give Java's bits. **Next:** #1754 the realm rules in Rust with golden fixtures; then #1755, whose first steps are Maincloud's round trip, limits and cost (on Ian's word) and rewind. **Issues:** closed #1753.
+- **2026-12-02 08:11 MST** · local-agent-mode-eng-journal · `h-de5787` — The SpacetimeDB toy published to Maincloud on Ian's word, measured from plain Java and deleted by its identity (Ian confirmed; the other three databases untouched). **Next:** #1754 the realm rules in Rust with golden fixtures; then #1755, which reads the real charge from the dashboard and tries rewind.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
