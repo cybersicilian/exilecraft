@@ -393,6 +393,9 @@
           "role": "Flint, stone and copper tools by hand before the smeltery.",
           "takes": [
             {"from": "minecraft:terrain", "via": "material", "what": "flint, stone"},
+            {"from": "twilightforest:woods", "via": "material", "what": "any log stripped on a cutting board gives bark strips, the pack's one bark", "optional": true},
+            {"from": "culturaldelights:woods", "via": "material", "what": "avocado and lemon logs give bark strips", "optional": true},
+            {"from": "spawn:creatures", "via": "material", "what": "date and rotten logs give bark strips"},
             {"from": "exile_core:pottery", "via": "part", "what": "copper cast in moulds"}
           ]},
         "assembly": {"name": "The assembly bench: tools, prefabs and looks", "pillar": "fight", "act": 0,

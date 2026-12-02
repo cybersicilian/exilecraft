@@ -107,8 +107,8 @@ bakery,bakery:cake_stand,Cake Stand,block,1,"Act 1 kitchen, Cooking 5",exile:kit
 bakery,bakery:cake_tower,Cake Tower,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
 bakery,bakery:chocolate_box,Chocolate Box,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
 bakery,bakery:chocolate_bread,Chocolate Bread,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
-bakery,bakery:chocolate_cake,Chocolate Cake,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
-bakery,bakery:chocolate_cake_slice,Slice of Chocolate Cake,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:chocolate_cake,Chocolate Cake,block,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: bakery; paced: material-acts
+bakery,bakery:chocolate_cake_slice,Slice of Chocolate Cake,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: bakery; paced: material-acts
 bakery,bakery:chocolate_cookie_block,Chocolate Glazed Cookies,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
 bakery,bakery:chocolate_gateau,Chocolate Gateau,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
 bakery,bakery:chocolate_gateau_slice,Slice of Chocolate Gateau,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery

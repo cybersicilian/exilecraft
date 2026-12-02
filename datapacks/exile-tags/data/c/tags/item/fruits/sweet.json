@@ -12,10 +12,6 @@
     {
       "id": "fruitsdelight:pineapple",
       "required": false
-    },
-    {
-      "id": "oritech:banana",
-      "required": false
     }
   ]
 }

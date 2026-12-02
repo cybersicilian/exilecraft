@@ -1,4 +1,24 @@
 {
+  "block.decocraft.barrel": "Ornamental Barrel",
+  "block.decocraft.bucket": "Ornamental Bucket",
+  "block.decocraft.calendar": "Wall Calendar",
   "block.decocraft.crystal_ball": "Ornamental Crystal Ball",
-  "item.decocraft.crystal_ball": "Ornamental Crystal Ball"
+  "block.decocraft.cuckoo_clock": "Ornamental Cuckoo Clock",
+  "block.decocraft.fish_tank": "Ornamental Fish Tank",
+  "block.decocraft.fishing_net": "Hanging Fishing Net",
+  "block.decocraft.jukebox": "Ornamental Jukebox",
+  "block.decocraft.microscope": "Ornamental Microscope",
+  "block.decocraft.pumpkin_pie": "Ornamental Pumpkin Pie",
+  "block.decocraft.string": "Ornamental String",
+  "item.decocraft.barrel": "Ornamental Barrel",
+  "item.decocraft.bucket": "Ornamental Bucket",
+  "item.decocraft.calendar": "Wall Calendar",
+  "item.decocraft.crystal_ball": "Ornamental Crystal Ball",
+  "item.decocraft.cuckoo_clock": "Ornamental Cuckoo Clock",
+  "item.decocraft.fish_tank": "Ornamental Fish Tank",
+  "item.decocraft.fishing_net": "Hanging Fishing Net",
+  "item.decocraft.jukebox": "Ornamental Jukebox",
+  "item.decocraft.microscope": "Ornamental Microscope",
+  "item.decocraft.pumpkin_pie": "Ornamental Pumpkin Pie",
+  "item.decocraft.string": "Ornamental String"
 }

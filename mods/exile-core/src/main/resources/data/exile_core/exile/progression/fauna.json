@@ -417,7 +417,7 @@
     {
       "id": "alexsmobs:fish_bones",
       "act": 0,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "alexsmobs:fish_oil",
@@ -1837,7 +1837,7 @@
     {
       "id": "crittersandcompanions:silk",
       "act": 1,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "crittersandcompanions:silk_cocoon",
@@ -2730,17 +2730,17 @@
     {
       "id": "mobs_of_mythology:bronze_block",
       "act": 3,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "mobs_of_mythology:bronze_block_cut",
       "act": 3,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "mobs_of_mythology:bronze_ingot",
       "act": 3,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "mobs_of_mythology:chupacabra_meat",
@@ -2760,7 +2760,7 @@
     {
       "id": "mobs_of_mythology:cut_bronze_block",
       "act": 3,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "mobs_of_mythology:drake_egg",
@@ -2775,7 +2775,7 @@
     {
       "id": "mobs_of_mythology:gear",
       "act": 3,
-      "change": "keep"
+      "change": "recipe"
     },
     {
       "id": "mobs_of_mythology:kobold_spawn_egg",
@@ -2905,12 +2905,12 @@
     {
       "id": "naturalist:blobfish",
       "act": 0,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "naturalist:blobfish_bucket",
       "act": 0,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "naturalist:blobfish_spawn_egg",
@@ -2965,12 +2965,12 @@
     {
       "id": "naturalist:catfish",
       "act": 0,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "naturalist:catfish_bucket",
       "act": 0,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "naturalist:catfish_spawn_egg",
@@ -3025,7 +3025,7 @@
     {
       "id": "naturalist:cooked_catfish",
       "act": 0,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "naturalist:cooked_clam_meat",
@@ -4379,8 +4379,8 @@
     },
     {
       "id": "spawn:clam_chowder",
-      "act": 0,
-      "change": "keep"
+      "act": 2,
+      "change": "merge"
     },
     {
       "id": "spawn:clam_giant_clam",

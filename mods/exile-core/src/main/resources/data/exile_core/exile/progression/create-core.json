@@ -11508,10 +11508,7 @@
     {
       "id": "createcasing:industrial_iron_sheet",
       "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "create:mechanical_press"
+      "change": "merge"
     },
     {
       "id": "createcasing:industrial_iron_slicer",

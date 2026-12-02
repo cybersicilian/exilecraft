@@ -42,18 +42,16 @@ The shape has not changed: the front half is crowded and mostly made of other mo
 
 ## Where the phases stand (2026-12-01, after two passes)
 
-- **0. Trust the instruments: done.** Eight tool bugs fixed, generated files current, a new hole, a row in two
-  families, a row a later glob reverses or an act tab missing a built pillar now fails a check. Monster Expansion
-  came in unplaced with its port (#1469).
+- **0. Trust the instruments: done.** Tool bugs fixed, generated files current. A new hole, a merged item still made
+  or taken, a row in two families, a row a later glob reverses, an act tab missing a built pillar, a Chipped bench
+  input in two recipes or a stale packwiz hash now fails a check. Every mod is placed in the matrix.
 - **1. Close the holes: done**, except five tree seeds with no row and the hook rows collected in #1528 (each to be
   confirmed built or filed).
-- **2. Collapse what repeats: done for every pillar.** Make and Survive (one kitchen, #1384), Build (decor sets
-  whole, 27 look-alikes one), Power (#1385), Materials (#1386), then Store, Move, Fight and Magic in a third pass (a
-  dozen true repeats merged; the rest of the 110 shared names are different things). Ian answered the second pass's
-  calls by card: the oven came back, chip, belt and spreader tiers stay as each act's grade, both sprinklers stay,
-  Chipped's wood looks stay vanilla-only. Left: the kitchen's duplicate dishes and the 208 warnings (#1590), the
-  Chipped bench's one recipe per input (#1591), two woods named twice (#1621), names shared by different things
-  (#1622), and #1391's four material calls.
+- **2. Collapse what repeats: done for every pillar and every family.** One kitchen (#1384) and its duplicate
+  dishes (#1590), decor sets and the Chipped bench (#1591), late-tech (#1385), materials (#1386), then the look-alikes
+  of every family in two rounds. A merge row now has to be true in the game: `check_holes.py` fails on a merged item
+  that a live recipe still makes or takes. Ian answered the calls of the second and third passes by card. Left: the
+  pairs that are his to choose and the items on #1640.
 - **3. Stitch the seams: done.** Matrix, weave, and every act tab from 2 to 9 moves every built pillar (#1376, #1407);
   Act 8's fifteenth node and Act 10 wait on ids (#1408). Roads: #1390 (the Dark Realm and built roads remain).
 - **4. Fill the back half: not started.** New content for Acts 6-10 (#1380, #1389); Store has no verb at Act 6 (#1589).

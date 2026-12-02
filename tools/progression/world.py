@@ -32,6 +32,34 @@ def our_resources():
                   for p in glob.glob(os.path.join(ROOT, "mods", depth, "src", kind, "resources")))
 
 
+def _entry(x):
+    """A tag entry as an id or #tag: the bare string or its "id", with minecraft's namespace when it names none
+    (Chipped writes "andesite")."""
+    v = x if isinstance(x, str) else x.get("id", "")
+    if v and ":" not in v:
+        v = ("#minecraft:" + v[1:]) if v.startswith("#") else "minecraft:" + v
+    return v
+
+
+def unified_tags(resolve):
+    """The item tags Almost Unified unifies (pack/config/almostunified): its tag patterns over its materials, and the
+    tags it substitutes into them. An item in one is rewritten to the preferred member in every recipe, so a `merge`
+    row there needs no swap and no removal."""
+    base = os.path.join(ROOT, "pack/config/almostunified")
+    try:
+        au = json.load(open(os.path.join(base, "unification/materials.json"), encoding="utf-8"))
+        mats = json.load(open(os.path.join(base, "placeholders.json"), encoding="utf-8")).get("material", [])
+        subs = json.load(open(os.path.join(base, "tags.json"), encoding="utf-8")).get("tag_substitutions", {})
+    except (OSError, ValueError):
+        return set()
+    names = {t.replace("{material}", m) for t in au.get("tags", []) for m in mats} | {s for ss in subs.values() for s in ss}
+    out = set()
+    for t in names:
+        ns, path = t.split(":", 1)
+        out |= resolve(f"{ns}:item/{path}")
+    return out - set(au.get("ignored_items", []))
+
+
 def load(idxdir):
     items, tags, recipes = set(), defaultdict(set), {}
     def walk(d):
@@ -42,7 +70,7 @@ def load(idxdir):
             if p[0] in ("item", "block") and len(p) == 3:
                 items.add(p[1] + ":" + p[2])
         for t, v in d.get("tags", {}).items():
-            tags[t] |= set(x if isinstance(x, str) else x.get("id", "") for x in v)
+            tags[t] |= set(_entry(x) for x in v)
         for r, j in d.get("recipes", {}).items():
             recipes[r] = j
         for sub in d.get("jarjar", {}).values():
@@ -78,7 +106,9 @@ def load(idxdir):
             for ns in ("exile_core", "exile_frontier", "exile_commons", "exile_tinkers", "exile_wilderness"):
                 if ns.replace("_", "-") in java:
                     items.add(ns + ":" + name)
-    tagroots = [DP] + glob.glob(os.path.join(ROOT, "mods/*/src/main/resources/data"))
+    # the generated exile-tags pack is loaded in game like the data pack; then our mods
+    tagroots = [DP, os.path.join(ROOT, "datapacks/exile-tags/data")] + glob.glob(os.path.join(ROOT, "mods/*/src/main/resources/data"))
+    removed = defaultdict(set)   # a tag file's `remove` entries, applied after every `values` is in
     for base in tagroots:
         for p in glob.glob(os.path.join(base, "*/tags/item/**/*.json"), recursive=True) + glob.glob(os.path.join(base, "*/tags/items/**/*.json"), recursive=True):
             rel = os.path.relpath(p, base).split(os.sep)
@@ -87,7 +117,8 @@ def load(idxdir):
                 j = json.load(open(p))
             except Exception:
                 continue
-            vals = set(x if isinstance(x, str) else x.get("id", "") for x in j.get("values", []))
+            vals = set(_entry(x) for x in j.get("values", []))
+            removed[t] |= set(_entry(x) for x in j.get("remove", []))
             if j.get("replace"):
                 tags[t] = vals
             else:
@@ -106,6 +137,8 @@ def load(idxdir):
                 tags[t] = vals
             else:
                 tags[t] |= vals
+    for t, gone in removed.items():
+        tags[t] -= gone
     # data pack recipes
     touched, disabled = {}, set()
     for p in glob.glob(os.path.join(DP, "*/recipe/**/*.json"), recursive=True):
@@ -204,9 +237,10 @@ def load(idxdir):
         conds = j.get("neoforge:conditions") or j.get("conditions") or []
         return not (isinstance(conds, list) and False in [cond_ok(c) for c in conds])
 
+    merged = {i: r for i, r in last.items() if r["change"] == "merge"}
     return SimpleNamespace(items=items, tags=tags, recipes=recipes, touched=touched, disabled=disabled, mods=mods,
                            resolve=resolve, last=last, cut=cut, nsfam=nsfam, idx=idx, enabled=enabled,
-                           possible=possible)
+                           possible=possible, merged=merged, unified=unified_tags(resolve))
 
 
 # Input and output keys across the pack's recipe types: vanilla, Create and most mods use the first; Ars' apparatus

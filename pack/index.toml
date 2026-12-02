@@ -62,7 +62,7 @@ hash = "4b0e2eb9318e39a40a011adb1c033c394d49a607624eab1d266d3175f800cb80"
 
 [[files]]
 file = "config/almostunified/unification/materials.json"
-hash = "383465e948384c0dcb16aa22d824e1ee6c756d968a49414cdee8923a588e2053"
+hash = "0740a05c04270bbadc11db583eed444599913deabfaf8be56c3dc8e160c95204"
 
 [[files]]
 file = "config/alpinewhispers-common.toml"
@@ -338,7 +338,7 @@ hash = "a6235607beb343b96c1f72b646b867142964f09b18199ead0f7bd9a49b198cb6"
 
 [[files]]
 file = "config/exile_compat/unload.json"
-hash = "2d4029045369d65416a26663f9f384cf26cd55e3272e5148e04e406dde0c730d"
+hash = "b342c4c687438bca9b1e33e81498e7b6674eed32439314a3aafe710d20da8138"
 
 [[files]]
 file = "config/exposure-server.toml"

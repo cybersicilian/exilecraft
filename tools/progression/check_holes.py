@@ -11,6 +11,11 @@ ones. Reports, per family (by recipe namespace):
   missing-item a recipe names an item no jar or mod registers
   cut-made     a recipe still makes an item the ledger cuts (a leak)
   cut-used     an enabled recipe needs an item the ledger cuts (it can never be made)
+  merge-made   a recipe still makes an item the ledger merges into another, and Almost Unified does not unify it
+  merge-used   an enabled recipe needs such an item (the ledger offers only its owner)
+A swap (Exile Core's IngredientSwaps) answers cut-used and merge-used, except on stonecutting, smelting and the other
+single-ingredient recipes, whose ingredient list is a copy the swap cannot reach: those need an override file. A
+recipe that turns a merged item into its own owner is a conversion and no hole.
 Only recipes the data pack touched are checked for empty-tag and missing-item, unless --all. A fluid ingredient or
 result (under a fluid key, or a stack with an amount) is checked against fluid tags, never as an item, and a tag may be
 written with or without its leading '#' (Brewin' and Chewin's keg: {"tag": "#c:water"}).
@@ -45,6 +50,9 @@ def swapped():
 
 
 SWAPPED = swapped()
+# recipe types that hand out a copy of their one ingredient: IngredientSwaps cannot re-point them (#1624)
+NO_SWAP = {"minecraft:stonecutting", "minecraft:smelting", "minecraft:blasting", "minecraft:smoking",
+           "minecraft:campfire_cooking"}
 
 
 def main(argv):
@@ -108,9 +116,20 @@ def main(argv):
         for o, _ in outs:
             if o in cut:
                 problems[fam].append(f"cut-made {rid} -> {o} (cut by {cut[o]})")
+        swaps = set() if j.get("type") in NO_SWAP else SWAPPED
         for i, kind in ins:
-            if kind == "item" and i in cut and i not in SWAPPED:
+            if kind == "item" and i in cut and i not in swaps:
                 problems[fam].append(f"cut-used {rid} needs {i} (cut by {cut[i]})")
+        made = {o for o, _ in outs}
+        for o in sorted(made):
+            if o in w.merged and o not in w.unified:
+                problems[fam].append(f"merge-made {rid} -> {o} (merged into {w.merged[o]['replaced_by'][:60]})")
+        for i, kind in ins:
+            if kind == "item" and i in w.merged and i not in w.unified and i not in swaps:
+                owner = w.merged[i]["replaced_by"].split(" ")[0]
+                if owner in made or (owner.startswith("#") and made & resolve(tag_key(owner, "item"))):
+                    continue   # a conversion: the merged item into its owner
+                problems[fam].append(f"merge-used {rid} needs {i} (merged into {w.merged[i]['replaced_by'][:60]})")
         if rid in touched or check_all:
             for i, kind in ins:
                 if kind == "empty":

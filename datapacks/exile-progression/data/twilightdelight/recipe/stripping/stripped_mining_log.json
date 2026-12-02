@@ -1,0 +1,29 @@
+{
+  "ingredients": [
+    {
+      "item": "twilightforest:mining_log"
+    }
+  ],
+  "result": [
+    {
+      "item": {
+        "count": 1,
+        "id": "twilightforest:stripped_mining_log"
+      }
+    },
+    {
+      "item": {
+        "count": 1,
+        "id": "exile_tinkers:bark_strip"
+      }
+    }
+  ],
+  "sound": {
+    "sound_id": "minecraft:item.axe.strip"
+  },
+  "tool": {
+    "action": "axe_strip",
+    "type": "farmersdelight:item_ability"
+  },
+  "type": "farmersdelight:cutting"
+}

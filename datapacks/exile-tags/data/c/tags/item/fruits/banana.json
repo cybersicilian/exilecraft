@@ -4,10 +4,6 @@
     {
       "id": "fishofthieves:banana",
       "required": false
-    },
-    {
-      "id": "oritech:banana",
-      "required": false
     }
   ]
 }
