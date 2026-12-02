@@ -268,7 +268,7 @@ public final class LedgerScreen extends Screen {
     /** What else of the Ledger a nature page leads to. */
     private BestiaryPage.Links links() {
         return new BestiaryPage.Links(view.library(), view.skills().stream().map(LedgerView.SkillPage::skill).toList(),
-                s -> new ItemStack(LedgerHud.ICONS.getOrDefault(s, Items.WRITABLE_BOOK)), id -> send(Ledger.Action.READ_BOOK, id), this::toSkill);
+                id -> send(Ledger.Action.READ_BOOK, id), this::toSkill);
     }
 
     private Hotspot under(int x, int y) { return hotspots.stream().filter(h -> h.in(x, y)).findFirst().orElse(null); }

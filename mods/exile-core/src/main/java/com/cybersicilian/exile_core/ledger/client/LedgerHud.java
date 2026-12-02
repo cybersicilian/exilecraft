@@ -3,14 +3,8 @@ package com.cybersicilian.exile_core.ledger.client;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.hud.client.Bezel;
 import com.cybersicilian.exile_core.ledger.Ledger;
-import java.util.HashMap;
-import java.util.Map;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 
 /**
  * The Ledger's part of the HUD plate ({@code hud/client/HudPlate}), with no words or numbers (one-mod rule:
@@ -47,42 +41,6 @@ public final class LedgerHud {
     static long remindUntil, noteUntil;
     /** A note was written and the Diary has not been opened since: the inventory ribbon shows a quill dot. */
     static boolean notesUnread;
-
-    /** Stand-in icons per skill until the Ledger's skill sprites land (#218): {@code ledger/skill/<id>} wins when present. */
-    static final Map<Skill, Item> ICONS = new HashMap<>();
-
-    static {
-        ICONS.put(Skill.MINING, Items.IRON_PICKAXE);
-        ICONS.put(Skill.LOGGING, Items.IRON_AXE);
-        ICONS.put(Skill.FARMING, Items.WHEAT);
-        ICONS.put(Skill.HUSBANDRY, Items.LEAD);
-        ICONS.put(Skill.FORAGING, Items.SWEET_BERRIES);
-        ICONS.put(Skill.HUNTING, Items.LEATHER);
-        ICONS.put(Skill.FISHING, Items.FISHING_ROD);
-        ICONS.put(Skill.EXPLORATION, Items.COMPASS);
-        ICONS.put(Skill.TRADE, Items.GOLD_NUGGET); // a coin, not the emerald: emeralds are a gem, never money
-        ICONS.put(Skill.AGILITY, Items.FEATHER);
-        ICONS.put(Skill.SMITHING, Items.ANVIL);
-        ICONS.put(Skill.GUNSMITHING, Items.TRIPWIRE_HOOK);
-        ICONS.put(Skill.ENGINEERING, Items.PISTON);
-        ICONS.put(Skill.ARCANA, Items.AMETHYST_SHARD);
-        ICONS.put(Skill.ENCHANTING, Items.ENCHANTED_BOOK);
-        ICONS.put(Skill.ALCHEMY, Items.GLASS_BOTTLE);
-        ICONS.put(Skill.COOKING, Items.BREAD);
-        ICONS.put(Skill.CONSTRUCTION, Items.BRICKS);
-        ICONS.put(Skill.TAILORING, Items.STRING);
-        ICONS.put(Skill.GEMCUTTING, Items.DIAMOND);
-        ICONS.put(Skill.WARRIOR, Items.IRON_SWORD);
-        ICONS.put(Skill.SENTINEL, Items.SHIELD);
-        ICONS.put(Skill.ARCHERY, Items.BOW);
-        ICONS.put(Skill.GUNNERY, Items.FIRE_CHARGE);
-        ICONS.put(Skill.CHANNELING, Items.BLAZE_ROD);
-        ICONS.put(Skill.WARDING, Items.GLISTERING_MELON_SLICE);
-        ICONS.put(Skill.SUMMONING, Items.BONE);
-        ICONS.put(Skill.PERFORMANCE, Items.GOAT_HORN);
-        ICONS.put(Skill.THROWING, Items.TRIDENT);
-        ICONS.put(Skill.SIEGECRAFT, Items.TNT);
-    }
 
     private LedgerHud() {}
 
@@ -147,24 +105,9 @@ public final class LedgerHud {
         if (now < noteUntil) quill(g, x + w - 27, top, Math.round(255 * Mth.clamp((noteUntil - now) / (float) FADE_MS, 0f, 1f)));
     }
 
-    /** A skill's {@code size} x {@code size} icon: its Ledger sprite when the resource pack has one, else a stand-in item. */
+    /** A skill's icon at {@code size} x {@code size}. */
     public static void skillIcon(GuiGraphics g, Skill skill, int x, int y, int size) {
-        ResourceLocation sprite = LedgerScreen.sprite("skill/" + skill.id());
-        g.pose().pushPose();
-        g.pose().translate(x, y, 0);
-        g.pose().scale(size / 16f, size / 16f, 1f);
-        if (Bezel.hasSprite(sprite)) g.blitSprite(sprite, 0, 0, 16, 16);
-        else g.renderItem(new ItemStack(ICONS.getOrDefault(skill, Items.BOOK)), 0, 0);
-        g.pose().popPose();
-    }
-
-    /** The Ledger's red bookmark standing out of the plate's top edge; it sways while {@code flutterAt} >= 0. */
-    static void bookmark(GuiGraphics g, int x, int top, long flutterAt) {
-        int bx = x + (flutterAt >= 0 ? Math.round(Mth.sin((flutterAt % 1600) / 1600f * Mth.TWO_PI)) : 0);
-        g.fill(bx, top - 7, bx + 6, top + 2, RIBBON);
-        g.fill(bx, top - 9, bx + 2, top - 7, RIBBON);       // the notched end
-        g.fill(bx + 4, top - 9, bx + 6, top - 7, RIBBON);
-        g.fill(bx + 2, top - 5, bx + 4, top - 3, LEVEL);    // a brass eyelet
+        g.blitSprite(LedgerScreen.sprite("skill/" + skill.id()), x, y, size, size);
     }
 
     /** A slip of paper with a quill, standing out of the plate's top edge. */

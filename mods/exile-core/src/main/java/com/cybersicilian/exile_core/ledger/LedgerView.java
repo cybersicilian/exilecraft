@@ -48,22 +48,23 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
                             int stamina, int carry, int mana,
                             String species, String speciesText, String background, String kit, List<Trait> traits) {}
 
-    public record Bonus(String text, String value) {}
+    /** stat is {@code <skill>.<stat>}, its icon's name. */
+    public record Bonus(String stat, String text, String value) {}
 
     public record Unlock(int level, String text) {}
 
     /**
      * One card of the level-up offer. kind is a {@link com.cybersicilian.exile.rules.Draft.Kind} id; an attribute
-     * card's name and text come from the client's lang file, so they are empty here. icon is an item id or "".
+     * card's name and text come from the client's lang file, so they are empty here.
      * fresh: no player in this world has kept it yet.
      */
-    public record Card(String key, String kind, String id, String name, String text, String skill, String icon,
+    public record Card(String key, String kind, String id, String name, String text, String skill,
                        boolean fresh) {
         public boolean attribute() { return "attribute".equals(kind); }
     }
 
     /** A perk the player took, or was dealt and passed over (glimpsed). */
-    public record PerkLine(String id, String name, String text, String icon, boolean taken) {}
+    public record PerkLine(String id, String name, String text, boolean taken) {}
 
     /** unlocks: only the ones reached. nextUnlock: the level of the next one, or 0 when none is left. */
     public record SkillPage(Skill skill, int level, long xp, long from, long to, int legendary, boolean canLegendary,
@@ -75,7 +76,7 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
     }
 
     /** A feat the player took, or was dealt and passed over. */
-    public record FeatLine(String id, String name, String text, String icon, boolean taken) {}
+    public record FeatLine(String id, String name, String text, boolean taken) {}
 
     public record BackgroundLine(String id, String name, String headStart, String trait, String flaw) {}
 
@@ -169,7 +170,6 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
                 ct.putString("name", shown.name());
                 ct.putString("text", shown.text());
                 ct.putString("skill", shown.skill() == null ? "" : shown.skill().id());
-                ct.putString("icon", shown.icon());
                 ct.putBoolean("fresh", shown.card().kind() != Draft.Kind.ATTRIBUTE && !census.contains(key));
                 offer.add(ct);
             });
@@ -195,6 +195,7 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
                 ListTag bonuses = new ListTag();
                 def.bonuses().forEach((stat, at99) -> {
                     CompoundTag b = new CompoundTag();
+                    b.putString("stat", stat);
                     b.putString("text", def.bonusText().getOrDefault(stat, stat));
                     double now = ExileSkills.bonus(player, stat);
                     b.putString("value", at99 >= 2 ? String.format(Locale.ROOT, "%.1f", now)
@@ -318,7 +319,6 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
         t.putString("id", id);
         t.putString("name", name);
         t.putString("text", text);
-        t.putString("icon", SkillTable.icon(id));
         t.putBoolean("taken", taken);
         return t;
     }
@@ -404,7 +404,10 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
             }
             List<Bonus> bonuses = new ArrayList<>();
             ListTag bl = k.getList("bonuses", Tag.TAG_COMPOUND);
-            for (int j = 0; j < bl.size(); j++) bonuses.add(new Bonus(bl.getCompound(j).getString("text"), bl.getCompound(j).getString("value")));
+            for (int j = 0; j < bl.size(); j++) {
+                CompoundTag b = bl.getCompound(j);
+                bonuses.add(new Bonus(b.getString("stat"), b.getString("text"), b.getString("value")));
+            }
             List<Unlock> unlocks = new ArrayList<>();
             ListTag ul = k.getList("unlocks", Tag.TAG_COMPOUND);
             for (int j = 0; j < ul.size(); j++) unlocks.add(new Unlock(ul.getCompound(j).getInt("level"), ul.getCompound(j).getString("text")));
@@ -412,8 +415,7 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
             ListTag pl = k.getList("perks", Tag.TAG_COMPOUND);
             for (int j = 0; j < pl.size(); j++) {
                 CompoundTag pt = pl.getCompound(j);
-                perks.add(new PerkLine(pt.getString("id"), pt.getString("name"), pt.getString("text"), pt.getString("icon"),
-                        pt.getBoolean("taken")));
+                perks.add(new PerkLine(pt.getString("id"), pt.getString("name"), pt.getString("text"), pt.getBoolean("taken")));
             }
             skills.add(new SkillPage(s, k.getInt("level"), k.getLong("xp"), k.getLong("from"), k.getLong("to"),
                     k.getInt("legendary"), k.getBoolean("can_legendary"), k.getString("trained_by"),
@@ -425,15 +427,14 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
         for (int i = 0; i < ol.size(); i++) {
             CompoundTag o = ol.getCompound(i);
             offer.add(new Card(o.getString("key"), o.getString("kind"), o.getString("id"), o.getString("name"),
-                    o.getString("text"), o.getString("skill"), o.getString("icon"), o.getBoolean("fresh")));
+                    o.getString("text"), o.getString("skill"), o.getBoolean("fresh")));
         }
 
         List<FeatLine> feats = new ArrayList<>();
         ListTag fl = t.getList("feats", Tag.TAG_COMPOUND);
         for (int i = 0; i < fl.size(); i++) {
             CompoundTag f = fl.getCompound(i);
-            feats.add(new FeatLine(f.getString("id"), f.getString("name"), f.getString("text"), f.getString("icon"),
-                    f.getBoolean("taken")));
+            feats.add(new FeatLine(f.getString("id"), f.getString("name"), f.getString("text"), f.getBoolean("taken")));
         }
 
         List<BackgroundLine> bgs = new ArrayList<>();

@@ -27,7 +27,7 @@ import net.minecraft.util.FormattedCharSequence;
  * row of icons per skill, the glimpsed ones faded. No tree, no list of what is still to find.
  */
 final class GrowthPage {
-    private static final int CARD_H = 46, ICON = 18, NAME_W = 84;
+    private static final int CARD_H = 46, ICON = 18, NAME_W = 100;
 
     /** The cards picked, oldest first, until they are written in. */
     private final List<String> picked = new ArrayList<>();
@@ -35,7 +35,7 @@ final class GrowthPage {
     private final ListScroll scroll = new ListScroll();
 
     /** A perk or feat as the right page shows it. */
-    private record Held(String id, String name, String text, String icon, boolean taken) {}
+    private record Held(String id, String name, String text, boolean taken) {}
 
     /** A line of the right page: whose perks these are (empty when the line above says), and up to a line of them. */
     private record Row(Component whose, Skill skill, List<Held> held) {}
@@ -112,7 +112,7 @@ final class GrowthPage {
         int h = 25 + shown.size() * c.font().lineHeight;
         boolean on = picked.contains(card.key());
         LedgerInk.slip(c.g(), x, y, w(), h, on);
-        LedgerInk.icon(c.g(), card.id(), card.icon(), skill, x + 4, y + 4);
+        LedgerInk.perk(c.g(), card.id(), x + 4, y + 4);
         c.g().drawString(c.font(), c.font().plainSubstrByWidth(card.name(), w() - 38), x + 24, y + 4, on ? GOLD : INK, false);
         LedgerInk.text(c.g(), c.font(), skill != null ? SkillPages.skillName(skill) : tr("draft.feat"), x + 24, y + 13, FADED);
         if (card.fresh()) LedgerInk.right(c.g(), c.font(), "✧", x + w() - 5, y + 4, RESONANT);
@@ -139,7 +139,7 @@ final class GrowthPage {
                 int px = at;
                 offer.stream().filter(card -> card.key().equals(key)).findFirst().ifPresent(card -> {
                     if (card.attribute()) Attribute.byId(card.id()).ifPresent(a -> LedgerInk.attribute(c.g(), a, px + 2, y + 2));
-                    else LedgerInk.icon(c.g(), card.id(), card.icon(), card.skill().isEmpty() ? null : Skill.byId(card.skill()).orElse(null), px + 2, y + 2);
+                    else LedgerInk.perk(c.g(), card.id(), px + 2, y + 2);
                     c.hot().add(px, y, 20, 20, () -> toggle(key), List.of(tr("draft.unpick")));
                 });
             }
@@ -174,13 +174,15 @@ final class GrowthPage {
         for (Row r : rows.subList(from, Math.min(rows.size(), from + fits))) {
             if (!r.whose().getString().isEmpty()) {
                 if (y > c.top() + 20) c.g().fill(x, y - 2, x + w(), y - 1, PAPER_EDGE);
-                String name = c.font().plainSubstrByWidth(r.whose().getString(), NAME_W - 6);
-                LedgerInk.text(c.g(), c.font(), Component.literal(name), x, y + 4, INK);
+                int indent = r.skill() == null ? 0 : 19;
+                if (r.skill() != null) LedgerInk.skill(c.g(), r.skill(), x, y);
+                String name = c.font().plainSubstrByWidth(r.whose().getString(), NAME_W - 6 - indent);
+                LedgerInk.text(c.g(), c.font(), Component.literal(name), x + indent, y + 4, INK);
                 if (r.skill() != null) c.hot().add(x, y, NAME_W - 4, ICON, () -> open.accept(r.skill()), List.of(tr("draft.open_skill", r.whose())));
             }
             int ix = x + NAME_W;
             for (Held h : r.held()) {
-                LedgerInk.icon(c.g(), h.id(), h.icon(), r.skill(), ix, y);
+                LedgerInk.perk(c.g(), h.id(), ix, y);
                 if (!h.taken()) c.g().fill(ix, y, ix + 16, y + 16, 0xA8EADCB8);
                 c.hot().add(ix, y, 16, 16, null, List.of(Component.literal(h.name()).withStyle(h.taken() ? ChatFormatting.GOLD : ChatFormatting.GRAY),
                         Component.literal(h.text()), tr(h.taken() ? "taken" : "glimpsed").copy().withStyle(ChatFormatting.GRAY)));
@@ -192,10 +194,10 @@ final class GrowthPage {
 
     private static List<Row> rows(LedgerCtx c, int perLine) {
         List<Row> rows = new ArrayList<>();
-        lines(rows, tr("feats"), null, c.view().feats().stream().map(f -> new Held(f.id(), f.name(), f.text(), f.icon(), f.taken())).toList(), perLine);
+        lines(rows, tr("feats"), null, c.view().feats().stream().map(f -> new Held(f.id(), f.name(), f.text(), f.taken())).toList(), perLine);
         for (LedgerView.SkillPage p : c.view().skills()) {
             lines(rows, SkillPages.skillName(p.skill()), p.skill(),
-                    p.perks().stream().map(l -> new Held(l.id(), l.name(), l.text(), l.icon(), l.taken())).toList(), perLine);
+                    p.perks().stream().map(l -> new Held(l.id(), l.name(), l.text(), l.taken())).toList(), perLine);
         }
         return rows;
     }

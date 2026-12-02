@@ -71,7 +71,7 @@ public final class BestiaryPage {
     }
 
     /** What else of the Ledger a page leads to: your books, the skills you have trained, and opening either. */
-    public record Links(List<Book> books, List<Skill> trained, Function<Skill, ItemStack> icon, Consumer<String> read, Consumer<Skill> open) {}
+    public record Links(List<Book> books, List<Skill> trained, Consumer<String> read, Consumer<Skill> open) {}
 
     /** How wide the list of creatures is; the page takes the rest. */
     public static final int LIST = 118;

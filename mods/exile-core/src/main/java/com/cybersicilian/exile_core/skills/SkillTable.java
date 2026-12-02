@@ -22,8 +22,8 @@ import net.minecraft.util.profiling.ProfilerFiller;
  * The skills table (Skills and perks tab), from {@code data/<ns>/exile/skills/<skill>.json}: each skill's flat bonuses
  * at 99, fixed unlocks and perk constellation (a free root plus three branches of five nodes at 15, 30, 50, 70, 90;
  * a branch's first node needs the root, each later one the node before it). Node ids are {@code <skill>.<node>}.
- * Backgrounds come from {@code data/<ns>/exile/backgrounds/*.json}, feats from {@code data/<ns>/exile/feats/*.json}
- * and perk and feat icons from {@code data/<ns>/exile/perk_icons/*.json}. Players never see the constellations: they
+ * Backgrounds come from {@code data/<ns>/exile/backgrounds/*.json} and feats from {@code data/<ns>/exile/feats/*.json};
+ * what each looks like is drawn by tools/skills/skill_icons.py. Players never see the constellations: they
  * decide what the level-up draft may deal ({@link SkillDraft}).
  * {@code tools/skills/gen_skills.py} writes the skills and feats files from the design tab; the backgrounds are kept
  * by hand (docs/characters.md).
@@ -43,7 +43,6 @@ public final class SkillTable {
     public static final Skills SKILLS = new Skills();
     public static final Backgrounds BACKGROUNDS = new Backgrounds();
     public static final FeatList FEATS = new FeatList();
-    public static final Icons ICONS = new Icons();
 
     /** Replaced whole on each reload, so readers on other threads see one table or the next, never half of one. */
     private static volatile Map<Skill, Def> DEFS = Map.of();
@@ -51,7 +50,6 @@ public final class SkillTable {
     /** Each background's kit, as item stacks still in JSON (kit.StarterKits). */
     private static final Map<String, List<JsonElement>> KITS = new LinkedHashMap<>();
     private static final Map<String, Feats.Feat> FEAT_MAP = new LinkedHashMap<>();
-    private static final Map<String, String> ICON_MAP = new LinkedHashMap<>();
 
     private SkillTable() {}
 
@@ -100,12 +98,6 @@ public final class SkillTable {
 
     /** What a background hands over, as item stacks still in JSON. */
     public static List<JsonElement> kit(String background) { return KITS.getOrDefault(background, List.of()); }
-
-    /**
-     * A perk's or feat's stand-in icon, an item id from {@code exile/perk_icons}, or "" when none is listed. A drawn
-     * sprite at {@code textures/gui/sprites/perk/<id with dots as slashes>.png} wins over it on the client.
-     */
-    public static String icon(String id) { return ICON_MAP.getOrDefault(id, ""); }
 
     /** The feats list by id, in table order. */
     public static Map<String, Feats.Feat> feats() { return FEAT_MAP; }
@@ -224,24 +216,6 @@ public final class SkillTable {
                 }
             });
             ExileCore.LOGGER.info("Exile Core: {} feats", FEAT_MAP.size());
-        }
-    }
-
-    /** {@code data/<ns>/exile/perk_icons/*.json}: {@code {"icons": {"mining.tap_test": "minecraft:iron_nugget", ...}}}. */
-    public static final class Icons extends SimpleJsonResourceReloadListener {
-        private Icons() { super(new Gson(), "exile/perk_icons"); }
-
-        @Override
-        protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager rm, ProfilerFiller profiler) {
-            ICON_MAP.clear();
-            files.forEach((file, json) -> {
-                try {
-                    json.getAsJsonObject().getAsJsonObject("icons").entrySet()
-                            .forEach(e -> ICON_MAP.put(e.getKey(), e.getValue().getAsString()));
-                } catch (RuntimeException ex) {
-                    ExileCore.LOGGER.error("Bad perk icons file {}: {}", file, ex.getMessage());
-                }
-            });
         }
     }
 }

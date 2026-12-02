@@ -202,7 +202,7 @@ final class SelfPage {
         y += 19;
         for (LedgerView.SkillPage p : best) {
             if (y + SKILL > bottom) break;
-            c.g().renderItem(new ItemStack(LedgerHud.ICONS.getOrDefault(p.skill(), Items.WRITABLE_BOOK)), x, y);
+            LedgerInk.skill(c.g(), p.skill(), x, y);
             LedgerInk.text(c.g(), c.font(), SkillPages.skillName(p.skill()), x + 20, y + 1, INK);
             c.right(Integer.toString(p.level()), x + w() - 2, y + 4, INK);
             LedgerInk.bar(c.g(), x + 20, y + 11, w() - 44, 3, p.fraction(), RESONANT);

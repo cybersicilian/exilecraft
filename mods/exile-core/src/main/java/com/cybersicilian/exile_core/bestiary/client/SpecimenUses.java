@@ -52,7 +52,7 @@ final class SpecimenUses {
         int at = p.shows(Field.BEHAVIOUR) ? BestiaryUses.marks(g, uses, x, y, x1, hot) : x;
         List<Mark> train = new ArrayList<>();
         for (Skill s : feeds(p.kind())) {
-            if (links.trained().contains(s)) train.add(new Mark(links.icon().apply(s), List.of(Component.translatable("exile_core.skill." + s.id())), () -> links.open().accept(s)));
+            if (links.trained().contains(s)) train.add(new Mark(s, links));
         }
         if (at > x && !train.isEmpty()) {
             g.vLine(at + 1, y, y + 16, PAPER_EDGE);

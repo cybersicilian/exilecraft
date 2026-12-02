@@ -974,7 +974,8 @@ toward perks this player hasn't seen; perks need icons; skill level passively af
    as seen.
 8. **The Ledger shows only what you know:** found skills, the unlocks reached ("More comes with practice" when one
    is left), perks and feats kept or glimpsed (dealt and passed over), and a ✧ on a card nobody here has kept.
-9. **Icons:** stand-in vanilla items now (`perk_icons/icons.json`); a drawn sprite at `gui/sprites/perk/...` wins.
+9. **Icons:** stand-in vanilla items at first; since 2026-12-02 every skill, perk, unlock, bonus and boon has a drawn
+   icon of its own (`tools/skills/skill_icons.py`, #740) and there are no stand-ins.
 10. **Passive level effects** (`skills/SkillPassives`): a fractional bonus is a chance of one more, never a
     fraction of an item. Wired: crop, log and hand-ore yield, twins, bow draw, shield wear, villager prices, the Cook's
     Table and crafting stump sparing one ingredient (never for a recipe that crafts back into it), and furniture

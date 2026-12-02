@@ -10,8 +10,7 @@ rewrite. This script:
 - writes the 13 new skills (Warrior, Sentinel, Gunnery, Warding, Performance, Throwing, Siegecraft, Gunsmithing,
   Enchanting, Gemcutting, Husbandry, Foraging, Hunting) and the changed branches of Channeling, Summoning, Arcana,
   Farming and Mining;
-- removes blades, blunt, polearms and defense (saves migrate in ProgressNbt);
-- re-keys perk_icons/icons.json for nodes that moved, and drops icons of nodes that are gone.
+- removes blades, blunt, polearms and defense (saves migrate in ProgressNbt).
 
 A cell written "Name (carried)" takes its text from the node of that name in the old files. Stat ids are code-facing
 and fixed here (STATS); only their level-99 figures come from the draft. Rerun after the draft changes:
@@ -33,7 +32,7 @@ from player_text import apply  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 MD = ROOT / "docs/progression/perk-trees-30.md"
-# The 21-skill files as they stood before #548 (and their icons), frozen so reruns read the same carried nodes.
+# The 21-skill files as they stood before #548, frozen so reruns read the same carried nodes.
 LEGACY = Path(__file__).resolve().parent / "legacy21"
 OUT = ROOT / "mods/exile-core/src/main/resources/data/exile_core/exile"
 LEVELS = [15, 30, 50, 70, 90]
@@ -311,22 +310,6 @@ def build():
     return files, moved
 
 
-def icons(moved, files):
-    path = OUT / "perk_icons/icons.json"
-    d = json.loads((LEGACY / "_icons.json").read_text(encoding="utf-8"))
-    current = json.loads(path.read_text(encoding="utf-8"))["icons"]
-    for k, v in current.items():   # icons added since the freeze, for nodes still live
-        d["icons"].setdefault(k, v)
-    live = {f"{s}.{n['id']}" for s, f in files.items() for b in f["branches"] for n in b["nodes"]}
-    out = {}
-    for k, v in d["icons"].items():
-        k2 = moved.get(k, k)
-        if k2 in live or k.split(".")[0] not in files and k.split(".")[0] not in RETIRED:   # feats and others stay
-            out.setdefault(k2, v)
-    d["icons"] = out
-    return path, d
-
-
 def dump(obj):
     return json.dumps(obj, indent=2, ensure_ascii=False) + "\n"
 
@@ -335,8 +318,6 @@ def main():
     check = "--check" in sys.argv
     files, moved = build()
     writes = {OUT / "skills" / f"{s}.json": dump(d) for s, d in files.items()}
-    ipath, idoc = icons(moved, files)
-    writes[ipath] = dump(idoc)
     removes = [OUT / "skills" / f"{s}.json" for s in RETIRED if (OUT / "skills" / f"{s}.json").exists()]
     stale = [p for p, t in writes.items() if not p.exists() or p.read_text(encoding="utf-8") != t] + removes
     if check:

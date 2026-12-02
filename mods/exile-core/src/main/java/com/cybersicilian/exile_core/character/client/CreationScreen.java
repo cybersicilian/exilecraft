@@ -19,6 +19,7 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.neoforged.neoforge.network.PacketDistributor;
 
@@ -114,7 +115,7 @@ final class CreationScreen extends Screen {
         lists.add(new PaperList(Component.translatable("exile_core.creation.background"), backgroundRows(),
                 id -> draft.background != null && draft.background.id().equals(id), id -> true, draft::background)
                 .marking(draft::suits));
-        lists.add(new PaperList(Component.translatable("exile_core.creation.boons"), rows(draft.view.feats()),
+        lists.add(new PaperList(Component.translatable("exile_core.creation.boons"), boonRows(draft.view.feats()),
                 draft.boons::contains, draft::canTakeBoon, id -> draft.toggle(draft.boons, id)));
         lists.add(new PaperList(Component.translatable("exile_core.creation.flaws"), rows(draft.view.flaws()),
                 draft.flaws::contains, draft::canTakeFlaw, id -> draft.toggle(draft.flaws, id)));
@@ -137,6 +138,11 @@ final class CreationScreen extends Screen {
             rows.add(new PaperList.Row(b.id(), Component.literal(b.name())));
         }
         return rows;
+    }
+
+    private static List<PaperList.Row> boonRows(List<Line> lines) {
+        return lines.stream().map(l -> new PaperList.Row(l.id(), Component.literal(l.name()),
+                ResourceLocation.fromNamespaceAndPath("exile_core", "perk/" + l.id()))).toList();
     }
 
     private static List<PaperList.Row> rows(List<Line> lines) {

@@ -19,8 +19,8 @@ import net.minecraft.server.level.ServerPlayer;
 public final class SkillDraft {
     private SkillDraft() {}
 
-    /** A card as the pages show it: what it is called, what it does, which skill it belongs to and its icon. */
-    public record Shown(Draft.Card card, String name, String text, Skill skill, String icon) {}
+    /** A card as the pages show it: what it is called, what it does and which skill it belongs to. */
+    public record Shown(Draft.Card card, String name, String text, Skill skill) {}
 
     /** The trees this player may be dealt from: every skill's, but a form's only while in the form ({@link Forms}). */
     public static List<Perks.Constellation> trees(ServerPlayer player) {
@@ -50,17 +50,17 @@ public final class SkillDraft {
         return r;
     }
 
-    /** The card behind a key, with its words and icon, or empty when no table knows it. */
+    /** The card behind a key, with its words, or empty when no table knows it. */
     public static Optional<Shown> describe(String key) {
         Draft.Card c = Draft.Card.parse(key).orElse(null);
         if (c == null) return Optional.empty();
         return switch (c.kind()) {
             case ATTRIBUTE -> com.cybersicilian.exile.rules.Attribute.byId(c.id())
-                    .map(a -> new Shown(c, "", "", null, ""));
+                    .map(a -> new Shown(c, "", "", null));
             case PERK -> SkillTable.node(c.id()).filter(n -> !n.isRoot())
-                    .map(n -> new Shown(c, n.name(), n.text(), n.skill(), SkillTable.icon(n.id())));
+                    .map(n -> new Shown(c, n.name(), n.text(), n.skill()));
             case FEAT -> Optional.ofNullable(SkillTable.feats().get(c.id()))
-                    .map(f -> new Shown(c, f.name(), f.text(), null, SkillTable.icon(f.id())));
+                    .map(f -> new Shown(c, f.name(), f.text(), null));
         };
     }
 }

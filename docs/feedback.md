@@ -39,6 +39,9 @@ How, as agents' defaults:
   hover. A page never spells out what an icon with a number says ("+10 stamina, +5 carry" is two icons).
 - **One icon per meaning, everywhere.** Use the icon the pack already has (vanilla's and Quark's attribute icons, the
   skill's, the perk's, the Tinkers modifier's) before drawing one; two meanings never share one.
+- **Every skill, and each perk, level unlock, bonus and boon it gives, has an icon of its own** (Ian, 2026-12-02), drawn
+  by `tools/skills/skill_icons.py` from a thing and up to two corner marks (`tools/skills/icons`). A new one gets a line
+  in `tables/`; `--check` fails on one missing, shared or stale.
 - Text stays where the words are the thing: names, letters, lore, the Systema, a rule with no shorter form.
 - Every icon has a hover that names it, and colour is never its only tell.
 - **On a tooltip** the line stays written as words (searches find it) and Exile Core's `ui/client/IconLine.swap` draws

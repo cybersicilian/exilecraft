@@ -26,9 +26,9 @@ final class SkillPages {
 
     static Component skillName(Skill s) { return com.cybersicilian.exile_core.skills.SkillTable.name(s.id()); }
 
-    /** One perk or feat you hold (ink) or glimpsed (faded), with its icon. Returns the next y. */
-    private static int line(LedgerCtx c, String id, String name, String text, String icon, Skill skill, boolean taken, int x, int y) {
-        LedgerInk.icon(c.g(), id, icon, skill, x, y);
+    /** One perk you hold (ink) or glimpsed (faded), with its icon. Returns the next y. */
+    private static int line(LedgerCtx c, String id, String name, String text, boolean taken, int x, int y) {
+        LedgerInk.perk(c.g(), id, x, y);
         if (!taken) c.g().fill(x, y, x + 16, y + 16, 0x88EADCB8);
         LedgerInk.text(c.g(), c.font(), Component.literal(name), x + 19, y + 4, taken ? INK : FADED);
         c.hot().add(x, y, w(), 17, null, List.of(Component.literal(name).withStyle(taken ? ChatFormatting.GOLD : ChatFormatting.GRAY),
@@ -57,13 +57,16 @@ final class SkillPages {
                 focus = p.skill();
                 c.g().fill(x - 2, y - 2, x + pageW() - 4, y + row - 2, PAPER_SHADE);
             }
-            LedgerInk.text(c.g(), c.font(), skillName(p.skill()), x, y, INK);
+            int icon = Math.min(16, row - 2);
+            LedgerHud.skillIcon(c.g(), p.skill(), x, y - 1, icon);
+            int tx = x + icon + 4;
+            LedgerInk.text(c.g(), c.font(), skillName(p.skill()), tx, y, INK);
             String lvl = Integer.toString(p.level());
             LedgerInk.right(c.g(), c.font(), lvl, x + pageW() - 8, y, INK);
             if (p.legendary() > 0) {
                 LedgerInk.right(c.g(), c.font(), "★".repeat(Math.min(3, p.legendary())), x + pageW() - 12 - c.font().width(lvl), y, GOLD);
             }
-            LedgerInk.bar(c.g(), x, y + 10, pageW() - 8, 3, p.fraction(), RESONANT);
+            LedgerInk.bar(c.g(), tx, y + 10, pageW() - 8 - icon - 4, 3, p.fraction(), RESONANT);
             Skill target = p.skill();
             c.hot().add(x - 2, y - 2, pageW() - 2, row, () -> open.accept(target), null);
             y += row;
@@ -71,7 +74,7 @@ final class SkillPages {
         LedgerView.SkillPage p = c.view().skill(focus);
         x = c.rx();
         y = c.top();
-        LedgerInk.header(c.g(), c.font(), skillName(focus), x, y);
+        LedgerInk.header(c.g(), c.font(), focus, skillName(focus), x, y);
         y = summary(c, p, x, y + 20) + 3;
         LedgerInk.text(c.g(), c.font(), tr("perks_taken", p.taken()), x, y, INK);
         return focus;
@@ -87,8 +90,33 @@ final class SkillPages {
         if (!p.stations().isEmpty() && !p.stations().equalsIgnoreCase("none")) {
             y = LedgerInk.wrap(c.g(), c.font(), tr("stations", p.stations()), x, y, w(), FADED);
         }
-        for (LedgerView.Bonus b : p.bonuses()) y = LedgerInk.wrap(c.g(), c.font(), bonus(b), x, y, w(), 0xFF3E6A2A);
-        return y;
+        return bonuses(c, p.bonuses(), x, y + 2);
+    }
+
+    /** Each bonus's icon and figure, across the page; its words on hover. Returns the next y. */
+    private static int bonuses(LedgerCtx c, List<LedgerView.Bonus> bonuses, int x, int y) {
+        int at = x;
+        for (LedgerView.Bonus b : bonuses) {
+            int bw = 18 + c.font().width(b.value());
+            if (at > x && at + bw > x + w()) {
+                at = x;
+                y += 18;
+            }
+            LedgerInk.bonus(c.g(), b.stat(), at, y);
+            LedgerInk.text(c.g(), c.font(), Component.literal(b.value()), at + 18, y + 4, 0xFF3E6A2A);
+            c.hot().add(at, y, bw, 17, null, List.of(bonus(b)));
+            at += bw + 8;
+        }
+        return bonuses.isEmpty() ? y : y + 18;
+    }
+
+    /** An unlock you have reached: its icon, its level, what it gives. Returns the next y. */
+    private static int unlock(LedgerCtx c, Skill s, LedgerView.Unlock u, int x, int y) {
+        Component text = Component.literal(u.text());
+        LedgerInk.unlock(c.g(), s, u.level(), x, y);
+        LedgerInk.text(c.g(), c.font(), Component.literal(Integer.toString(u.level())), x + 18, y + 4, FADED);
+        int one = c.font().width(text) <= w() - 34 ? 4 : 0;
+        return Math.max(y + 18, LedgerInk.wrap(c.g(), c.font(), text, x + 34, y + one, w() - 34, INK) + 2);
     }
 
     private static Component bonus(LedgerView.Bonus b) {
@@ -108,13 +136,13 @@ final class SkillPages {
         }
         int x = c.lx(), y = c.top();
         Component title = p.legendary() > 0 ? skillName(s).copy().append(" " + "★".repeat(Math.min(3, p.legendary()))) : skillName(s);
-        LedgerInk.header(c.g(), c.font(), title, x, y);
+        LedgerInk.header(c.g(), c.font(), s, title, x, y);
         y = summary(c, p, x, y + 20) + 3;
         LedgerInk.text(c.g(), c.font(), tr("unlocks"), x, y, INK);
         y += 10;
         for (LedgerView.Unlock u : p.unlocks()) {
             if (y > c.bottom() - 30) break;
-            y = LedgerInk.wrap(c.g(), c.font(), Component.literal("✓ " + u.level() + "  " + u.text()), x, y, w(), INK);
+            y = unlock(c, s, u, x, y);
         }
         if (p.nextUnlock() > 0 && y < c.bottom() - 30) LedgerInk.wrap(c.g(), c.font(), tr("more_with_practice"), x, y + 1, w(), FADED);
         if (p.canLegendary()) {
@@ -136,7 +164,7 @@ final class SkillPages {
         }
         for (LedgerView.PerkLine l : p.perks()) {
             if (y > c.bottom() - 16) break;
-            y = line(c, l.id(), l.name(), l.text(), l.icon(), s, l.taken(), x, y);
+            y = line(c, l.id(), l.name(), l.text(), l.taken(), x, y);
         }
     }
 }

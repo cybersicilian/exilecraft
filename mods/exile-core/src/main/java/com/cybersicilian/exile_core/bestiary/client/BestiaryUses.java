@@ -13,6 +13,7 @@ import com.cybersicilian.exile_core.critters.Gilding;
 import com.cybersicilian.exile_core.hunt.HuntTrophies;
 import com.cybersicilian.exile_core.hunt.pelt.Pelts;
 import com.cybersicilian.exile_core.ledger.LibraryPage.Book;
+import com.cybersicilian.exile_core.ledger.client.LedgerInk;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -47,7 +48,18 @@ final class BestiaryUses {
     private static final int STEP = 18, FOODS = 8, NEIGHBOURS = 4;
 
     /** One icon of a row of uses; a click, where it leads anywhere. */
-    record Mark(ItemStack icon, List<Component> tip, Runnable click) {}
+    record Mark(Icon icon, List<Component> tip, Runnable click) {
+        Mark(ItemStack item, List<Component> tip, Runnable click) { this((g, x, y) -> g.renderItem(item, x, y), tip, click); }
+
+        /** A skill it feeds, opening the skill's page. */
+        Mark(Skill skill, Links links) {
+            this((g, x, y) -> LedgerInk.skill(g, skill, x, y), List.of(Component.translatable("exile_core.skill." + skill.id())), () -> links.open().accept(skill));
+        }
+    }
+
+    interface Icon {
+        void draw(GuiGraphics g, int x, int y);
+    }
 
     private String of = "";
     private List<Mark> uses = List.of();
@@ -70,7 +82,7 @@ final class BestiaryUses {
     static int marks(GuiGraphics g, List<Mark> marks, int x, int y, int x1, Hot hot) {
         for (Mark m : marks) {
             if (x + 16 > x1) return x;
-            g.renderItem(m.icon, x, y);
+            m.icon.draw(g, x, y);
             hot.add(x, y, 16, 17, m.click, m.tip);
             x += STEP;
         }
@@ -116,7 +128,7 @@ final class BestiaryUses {
         if (model instanceof WaterAnimal) feeds.add(Skill.FISHING);
         feeds.add(Skill.HUNTING);
         for (Skill s : feeds) {
-            if (links.trained().contains(s)) out.add(new Mark(links.icon().apply(s), List.of(Component.translatable("exile_core.skill." + s.id())), () -> links.open().accept(s)));
+            if (links.trained().contains(s)) out.add(new Mark(s, links));
         }
         return out;
     }

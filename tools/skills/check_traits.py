@@ -38,16 +38,12 @@ def main():
     flaws = {f["id"]: f for f in load("characters/flaws.json")["flaws"]}
     species = {s["id"]: s for s in load("characters/species.json")["species"]}
     backgrounds = {b["id"]: b for b in load("backgrounds/landfall.json")["backgrounds"]}
-    icons = load("perk_icons/icons.json")["icons"]
     skills = {p.stem for p in (DATA / "skills").glob("*.json")}
     java = "\n".join(p.read_text(encoding="utf-8") for p in (CORE / "java").rglob("*.java"))
 
     for fid, f in feats.items():
         need(fid in levers or f'"{fid}"' in java, f"boon {fid}: nothing carries it out")
-        need(fid in icons, f"boon {fid}: no icon")
     need(set(levers) <= set(feats), f"levers for no boon: {sorted(set(levers) - set(feats))}")
-    # A perk's icon is keyed skill.perk, a boon's by its bare id.
-    need({k for k in icons if "." not in k} <= set(feats), "an icon for no boon")
 
     for fid, f in flaws.items():
         need(f.get("effects"), f"flaw {fid}: does nothing")

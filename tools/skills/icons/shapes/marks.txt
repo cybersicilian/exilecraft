@@ -1,19 +1,19 @@
 # The corner marks: what a perk does to its subject. At most 7x7; each is set in a corner with a pixel cleared round it.
 == up f=malachite q=quartz
 .fffff.
+fffffff
 fffQfff
 ffQQQff
 fQQQQQf
-ffQQQff
-ffQQQff
+fffffff
 .fffff.
 == down f=blood q=quartz
 .fffff.
-ffQQQff
-ffQQQff
+fffffff
 fQQQQQf
 ffQQQff
 fffQfff
+fffffff
 .fffff.
 == plus f=malachite q=quartz
 .fffff.

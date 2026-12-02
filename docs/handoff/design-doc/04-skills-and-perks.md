@@ -122,7 +122,7 @@ Each skill has one hidden constellation: a root (the skill itself, never dealt) 
 
 - **Branch nodes** can be dealt once the node before them is kept and the skill reaches 15, 30, 50, 70 or 90. A branch's first node needs only the level.
 - **Capstones** sit at the end of each branch at skill 90. You can hold all three if the draft deals them, but picks are scarce, so few do.
-- **Icons.** Every perk and feat has an icon: a drawn sprite at `textures/gui/sprites/perk/<skill>/<node>.png` (or `perk/<feat>.png`) when one exists, else a stand-in item from `data/exile_core/exile/perk_icons/icons.json`.
+- **Icons.** Every skill, perk, boon, level unlock and passive bonus has a 16x16 icon of its own (#740), at `textures/gui/sprites/` `ledger/skill/<skill>`, `perk/<skill>/<node>`, `perk/<boon>`, `unlock/<skill>/<level>` and `bonus/<skill>/<stat>`. `tools/skills/skill_icons.py` draws them all; give a new one a line in `tools/skills/icons/tables/` and run it (`--check` fails on one missing, shared or stale).
 - **What perks do.** Every perk is a new verb: something you can now do, build, see or choose. A perk is never only a bigger number. It never unlocks a recipe (research does that) or a grid ring (skill level does that).
 
 ## Every skill: what its levels unlock

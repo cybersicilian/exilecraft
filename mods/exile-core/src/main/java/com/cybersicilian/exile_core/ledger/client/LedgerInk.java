@@ -13,13 +13,9 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FormattedCharSequence;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 
 /** The Ledger's pen: how its pages write text, headers and bars, and draw a perk's icon. Shared by its page classes. */
 public final class LedgerInk {
@@ -46,12 +42,20 @@ public final class LedgerInk {
     }
 
     /** A heading in the pen's larger hand, its first letter in red, over a pen stroke across the column. */
-    public static void header(GuiGraphics g, Font font, Component c, int x, int y) {
+    public static void header(GuiGraphics g, Font font, Component c, int x, int y) { header(g, font, c, x, y, 0); }
+
+    /** A skill's name as a heading, its icon before it. */
+    static void header(GuiGraphics g, Font font, Skill skill, Component c, int x, int y) {
+        skill(g, skill, x, y - 5);
+        header(g, font, c, x, y, 20);
+    }
+
+    private static void header(GuiGraphics g, Font font, Component c, int x, int y, int indent) {
         String words = c.getString();
         int first = words.isEmpty() ? 0 : Character.charCount(words.codePointAt(0));
         String initial = words.substring(0, first);
         g.pose().pushPose();
-        g.pose().translate(x, y, 0);
+        g.pose().translate(x + indent, y, 0);
         g.pose().scale(1.25f, 1.25f, 1f);
         g.drawString(font, initial, 0, 0, RED_INK, false);
         g.drawString(font, words.substring(first), font.width(initial), 0, INK, false);
@@ -106,19 +110,19 @@ public final class LedgerInk {
         return x + 18;
     }
 
-    /**
-     * A perk's or feat's 16x16 icon: its drawn sprite {@code exile_core:perk/<id, dots as slashes>} when one exists,
-     * else its stand-in item from the perk icons table, else the skill's stand-in, else a book.
-     */
-    static void icon(GuiGraphics g, String id, String item, Skill skill, int x, int y) {
-        ResourceLocation sprite = ResourceLocation.fromNamespaceAndPath("exile_core", "perk/" + id.replace('.', '/'));
-        if (has(sprite)) {
-            g.blitSprite(sprite, x, y, 16, 16);
-            return;
-        }
-        ResourceLocation rl = item.isEmpty() ? null : ResourceLocation.tryParse(item);
-        Item it = rl == null ? Items.AIR : BuiltInRegistries.ITEM.get(rl);
-        if (it == Items.AIR && skill != null) it = LedgerHud.ICONS.getOrDefault(skill, Items.AIR);
-        g.renderItem(new ItemStack(it == Items.AIR ? Items.WRITABLE_BOOK : it), x, y);
+    // ---- The 16x16 icons of skills and what they give, each its own (tools/skills/skill_icons.py) ----------------
+
+    public static void skill(GuiGraphics g, Skill skill, int x, int y) { icon(g, "ledger/skill/" + skill.id(), x, y); }
+
+    /** A perk ({@code <skill>.<node>}) or a boon. */
+    public static void perk(GuiGraphics g, String id, int x, int y) { icon(g, "perk/" + id.replace('.', '/'), x, y); }
+
+    static void unlock(GuiGraphics g, Skill skill, int level, int x, int y) { icon(g, "unlock/" + skill.id() + "/" + level, x, y); }
+
+    /** A skill's bonus, by its stat ({@code <skill>.<stat>}). */
+    static void bonus(GuiGraphics g, String stat, int x, int y) { icon(g, "bonus/" + stat.replaceFirst("\\.", "/"), x, y); }
+
+    private static void icon(GuiGraphics g, String path, int x, int y) {
+        g.blitSprite(ResourceLocation.fromNamespaceAndPath("exile_core", path), x, y, 16, 16);
     }
 }
