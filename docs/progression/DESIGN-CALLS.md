@@ -5230,8 +5230,9 @@ sea"):
    one more band every hundred blocks (21 minutes to sickness at 600, 3.5 on the tallest summits). It slows and drains
    stamina, never kills, airs out below 600, and a sealed-room bed cures it. No new sickness, no new item: one more
    `area` exposure source on the system we have.
-2. **Many roads, no key.** Worn air (Create's diving helmet on a charged backtank, spending one air a second; any
-   sealed helmet added to `#exile_core:air_supplies`), the clearbreath draught (it now also counts as worn air, so it
+2. **Many roads, no key.** Worn air (Create's diving helmet on a charged backtank, spending one air a second; a
+   Tinkers tank of oxygen, which holds only breath in the Deep but is what thin air lacks, 2 mB a second; any sealed
+   helmet added to `#exile_core:air_supplies`), the clearbreath draught (it now also counts as worn air, so it
    answers thin air and leaves the Deep to its own roads), a built enclosed room, or simply coming down. Wrought bodies
    are immune and Pressure-shy ones twice as quick, as for the Deep (their texts now say so). Options: a new
    "altitude sickness"; an oxygen-mask item. Applied: reuse pressure sickness and gear the pack has.

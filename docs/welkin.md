@@ -153,7 +153,8 @@ Pressure sickness slows you and drains stamina; it airs out once you are back be
 cures it. Many roads (README rule 13):
 
 - **Worn air**: Create's diving helmet on a charged backtank (spends one air a second while it works, the rate it
-  breathes underwater), or any sealed helmet in `#exile_core:air_supplies` (none yet).
+  breathes underwater); a Tinkers armour tank of oxygen from electrolysis (Exile Tinkers' `BreathingTank`, 2 mB a
+  second, so 1,000 mB lasts about eight minutes); or any sealed helmet in `#exile_core:air_supplies` (none yet).
 - **The clearbreath draught**: Alchemy's lung ward also counts as worn air up here.
 - **Shelter**: a built, enclosed room keeps it off, so a hut on the climb is a rest stop.
 - **Pace**: go up, come down, let it air out. A Wrought body has no lungs and never takes it; a Pressure-shy one
@@ -235,7 +236,7 @@ registered density functions while a level's noise is built, shared with the Bou
 
 Thin air and storms: `exile/exposure/thin_air.json` (Wilderness data; Core's `Area` counts its altitude bands, Core's
 `SicknessSources.shielding` spends a backtank's air, registered in `compat/CreateCompat`, the draught in
-`alchemy/DraughtVerbs`), `world/sky/WelkinSky` (the Welkin's `Sky.Source`, installed per level with
+`alchemy/DraughtVerbs`, Exile Tinkers' oxygen tank in `modifier/BreathingTank`), `world/sky/WelkinSky` (the Welkin's `Sky.Source`, installed per level with
 `Sky.install(level, source)`), `libs/exile-rules` `weather/CloudSea`. Unit tests: `AreaTest`, `CloudSeaTest`.
 
 Summits: `world/landmark/` (`SummitSearch`, `SummitSite`, `SummitBuilders`, `SignLines`; `LandmarkStructure`'s

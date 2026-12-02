@@ -209,6 +209,19 @@
       "notes": "Pressure sickness (slows, drains stamina) is its own sickness, cured by sleeping in a sealed room. Core cannot see the rings, so depth is the gate: a Wake-ring deep ocean floor reaches only the first band (design-calls-sweep-1130.md)."
     },
     {
+      "id": "thin-air",
+      "act": 2,
+      "problem": "Climb the great summits above the clouds, where past y 600 the air thins and pressure sickness builds the higher you go.",
+      "test": "standing in the Welkin at or above y 600, one band more every 100 blocks, outside a built enclosed room: Core's AREA exposure trigger, exile_wilderness exile/exposure/thin_air.json; worn air (#exile_core:air_supplies) stops it",
+      "roads": [
+        {"lens": "tech", "how": "Create's diving helmet on a backtank charged at a compressor breathes for you, spending one air a second.", "verb": "wear a backtank", "by": ["create:kinetics"], "status": "wired", "issue": "#1672"},
+        {"lens": "gear", "how": "A Tinkers armour tank of oxygen from electrolysis (#exile_tinkers:breathable) is worn air up here, 2 mB a second.", "verb": "carry a tank of oxygen", "by": ["tconstruct:modifiers", "chemlib:elements"], "status": "wired", "issue": "#1672"},
+        {"lens": "alchemy", "how": "The clearbreath draught counts as worn air above the clouds.", "verb": "drink before the climb", "by": ["exile_core:alchemy"], "status": "wired", "issue": "#1672"},
+        {"lens": "build", "how": "A built, enclosed room keeps it off: a hut on the climb is a rest stop, and its bed cures the sickness.", "verb": "build a refuge", "by": ["exile_core:home"], "status": "wired", "issue": "#1672"}
+      ],
+      "notes": "Pressure sickness, the Deep's turned upward (#1608): a soft gate that slows and drains stamina, never kills, and airs out below 600. Wrought bodies never take it."
+    },
+    {
       "id": "muffling",
       "act": 6,
       "problem": "Keep your hearing through a long stay in the sculk: sounds fade and footsteps go quiet.",
