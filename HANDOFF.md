@@ -66,7 +66,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-2026-12-02: **The location tag names the building you are in and its owner** (Ian; [#1798](https://github.com/cybersicilian/exilecraft/issues/1798)): Exile Core `house/Buildings`, Commons `TownBuildings`, Wilderness `CapitalBuildings`; rules in [docs/houses.md](docs/houses.md) § What a building is. Built and unit-tested, not seen in a client, server cost not measured. `PlaceSync` is version 2, so client and server take the same jars.
+2026-12-02: **The location tag names the building and its owner** (Ian; dc13c039, [#1798](https://github.com/cybersicilian/exilecraft/issues/1798); [houses.md](docs/houses.md)): builds and tests pass, unseen in a client.
 
 2026-12-02: **Everyone who keeps a shop has Shop in both talk boxes, and only they speak of prices** (Ian; a61f4381; `TownShop.keeps`, `TownShop.serve`): built, unit tests pass; its GameTest (`TownShopGameTest`) not run, not booted. Next: [#1801](https://github.com/cybersicilian/exilecraft/issues/1801), a worker's prices don't follow their mood as they say.
 
