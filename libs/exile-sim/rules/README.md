@@ -22,7 +22,7 @@ Not part of the Gradle build. Homebrew's own Rust has no Wasm target:
 
 ## The Java is the truth until #1756
 
-`tests/fixtures` are golden histories the Java printed: 6 worlds, 64,164 events, all 46 kinds of event, some with players'
+`tests/fixtures` are golden histories the Java printed: 6 worlds, 57,024 events, all 46 kinds of event, some with players'
 orders and sieges fought on-screen. `cargo test` reproduces every event, state and town in them; `GoldenHistoryTest`
 (`:exile-rules:test`) fails when the Java no longer does. To change a rule:
 

@@ -66,7 +66,7 @@ final class Golden {
                 case FEATURED_90 -> history(featured(29, 90, false), 100);
                 case PLAIN_40 -> history(plain(7, 40), 300);
                 case HEIRS_48 -> history(featured(5, 48, true), 300);
-                case LIVE_48 -> live(featured(17, 48, false).setup(), 80, 240);
+                case LIVE_48 -> live(featured(18, 48, false).setup(), 80, 240);
                 case LIVE_HEIRS_40 -> live(featured(23, 40, true).setup(), 60, 240);
             };
         }

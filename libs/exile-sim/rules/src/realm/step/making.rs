@@ -19,7 +19,7 @@ struct Candidate<'a> {
     maker: &'a Person,
     salience: i32,
     cause: Cause,
-    at: LandId,
+    at: &'a Head,
 }
 
 pub fn run(x: &mut Ctx) {
@@ -59,7 +59,10 @@ fn commission(x: &mut Ctx) {
             n => cu.materials[x.pick(c.maker.id.l(), c.form as i32, n)].clone(),
         };
         let id = ArtifactId::new(x.new_id());
-        let mut head = x.head(c.salience + 10, c.at, &[c.cause], &[c.maker.id.l(), id.l()]);
+        let mut head = x.head(c.salience + 10, c.at.at, &[c.cause], &[c.maker.id.l(), id.l()]);
+        if head.site.is_none() {
+            head = head.like(c.at); // a beast slain where nobody lives
+        }
         if c.form == ArtifactForm::Relic {
             head = shrine(x, cu, house, head);
         }
@@ -78,7 +81,7 @@ fn commission(x: &mut Ctx) {
 }
 
 /// What an event this season might be marked with, and by whom.
-fn candidate<'a>(x: &Ctx<'_, 'a>, e: &RealmEvent) -> Option<Candidate<'a>> {
+fn candidate<'i>(x: &Ctx<'i, '_>, e: &'i RealmEvent) -> Option<Candidate<'i>> {
     use ArtifactForm::{Banner, Blade, Crown, Relic, Ring};
     let ix = x.ix;
     let (form, occasion, maker, salience) = match &e.what {
@@ -108,11 +111,7 @@ fn candidate<'a>(x: &Ctx<'_, 'a>, e: &RealmEvent) -> Option<Candidate<'a>> {
         }
         _ => return None,
     };
-    let at = match &e.what {
-        Event::HamletFounded { land, .. } => *land,
-        _ => e.head.at,
-    };
-    Some(Candidate { form, occasion, maker: maker?, salience, cause: e.cause(), at })
+    Some(Candidate { form, occasion, maker: maker?, salience, cause: e.cause(), at: &e.head })
 }
 
 /// A relic is kept at its people's shrine: at the feature they want most on the land it was made for.

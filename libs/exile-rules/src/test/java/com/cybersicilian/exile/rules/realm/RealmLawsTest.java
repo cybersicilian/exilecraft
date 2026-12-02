@@ -131,6 +131,27 @@ class RealmLawsTest {
         assertEquals("Ash", n.givenFree(0, Set.of("Bryn", "Cole"), Set.of("Ash")), "an old name before a living one");
     }
 
+    /** Every founding couple is a woman and a man, so both can have more children, and a mother is a woman (#1765). */
+    @Test
+    void foundersAreAWomanAndAMan() {
+        int couples = 0;
+        for (long seed = 1; seed <= 8; seed++) {
+            RealmState s = RealmFixture.setup(seed, 40).genesis();
+            Map<PersonId, Person> by = new HashMap<>();
+            s.people().forEach(p -> by.put(p.id(), p));
+            for (Person p : s.people()) {
+                String why = "seed " + seed + ": " + p.given() + " (" + p.id().v() + ")";
+                if (p.spouse().isPresent()) {
+                    assertNotEquals(p.sex(), by.get(p.spouse().get()).sex(), why);
+                    couples++;
+                }
+                p.mother().ifPresent(m -> assertEquals(Person.Sex.FEMALE, by.get(m).sex(), "mother of " + why));
+                p.father().ifPresent(f -> assertEquals(Person.Sex.MALE, by.get(f).sex(), "father of " + why));
+            }
+        }
+        assertTrue(couples > 0, "couples checked");
+    }
+
     /**
      * Across many seeds, no one weds within their house, a parent, child, grandparent, grandchild or sibling, someone
      * with a living spouse, or someone of their own given name; and no two living members of a house share a name
