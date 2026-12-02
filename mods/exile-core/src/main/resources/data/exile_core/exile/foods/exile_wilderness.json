@@ -1,0 +1,56 @@
+{
+  "exile_wilderness:chanterelle": {
+    "calories": 60,
+    "carbs": 1,
+    "protein": 2,
+    "fat": 0,
+    "vitamins": 4,
+    "tier": "raw",
+    "group": "mushroom"
+  },
+  "exile_wilderness:oyster": {
+    "calories": 70,
+    "carbs": 1,
+    "protein": 3,
+    "fat": 0,
+    "vitamins": 3,
+    "tier": "raw",
+    "group": "mushroom"
+  },
+  "exile_wilderness:puffball": {
+    "calories": 60,
+    "carbs": 1,
+    "protein": 2,
+    "fat": 0,
+    "vitamins": 2,
+    "tier": "raw",
+    "group": "mushroom"
+  },
+  "exile_wilderness:ink_cap": {
+    "calories": 50,
+    "carbs": 1,
+    "protein": 2,
+    "fat": 0,
+    "vitamins": 2,
+    "tier": "raw",
+    "group": "mushroom"
+  },
+  "exile_wilderness:death_cap": {
+    "calories": 60,
+    "carbs": 1,
+    "protein": 2,
+    "fat": 0,
+    "vitamins": 2,
+    "tier": "raw",
+    "group": "mushroom"
+  },
+  "exile_wilderness:truffle": {
+    "calories": 110,
+    "carbs": 1,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 3,
+    "tier": "raw",
+    "group": "mushroom"
+  }
+}

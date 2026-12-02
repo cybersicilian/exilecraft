@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#exile_frontier:fishing/boreal",
+      "required": false
+    },
+    {
+      "id": "#exile_frontier:fishing/temperate",
+      "required": false
+    },
+    {
+      "id": "#exile_frontier:fishing/upland",
+      "required": false
+    },
+    {
+      "id": "#exile_frontier:fishing/warm",
+      "required": false
+    }
+  ]
+}

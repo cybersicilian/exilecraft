@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "cap=puffball,stage=0": {
+      "model": "exile_wilderness:block/spore_puffball_laid"
+    },
+    "cap=puffball,stage=1": {
+      "model": "exile_wilderness:block/spore_puffball_laid"
+    },
+    "cap=puffball,stage=2": {
+      "model": "exile_wilderness:block/spore_puffball_print"
+    },
+    "cap=death_cap,stage=0": {
+      "model": "exile_wilderness:block/spore_death_cap_laid"
+    },
+    "cap=death_cap,stage=1": {
+      "model": "exile_wilderness:block/spore_death_cap_laid"
+    },
+    "cap=death_cap,stage=2": {
+      "model": "exile_wilderness:block/spore_death_cap_print"
+    },
+    "cap=chanterelle,stage=0": {
+      "model": "exile_wilderness:block/spore_chanterelle_laid"
+    },
+    "cap=chanterelle,stage=1": {
+      "model": "exile_wilderness:block/spore_chanterelle_laid"
+    },
+    "cap=chanterelle,stage=2": {
+      "model": "exile_wilderness:block/spore_chanterelle_print"
+    },
+    "cap=oyster,stage=0": {
+      "model": "exile_wilderness:block/spore_oyster_laid"
+    },
+    "cap=oyster,stage=1": {
+      "model": "exile_wilderness:block/spore_oyster_laid"
+    },
+    "cap=oyster,stage=2": {
+      "model": "exile_wilderness:block/spore_oyster_print"
+    },
+    "cap=ink_cap,stage=0": {
+      "model": "exile_wilderness:block/spore_ink_cap_laid"
+    },
+    "cap=ink_cap,stage=1": {
+      "model": "exile_wilderness:block/spore_ink_cap_laid"
+    },
+    "cap=ink_cap,stage=2": {
+      "model": "exile_wilderness:block/spore_ink_cap_print"
+    }
+  }
+}

@@ -294,7 +294,7 @@ hash = "1673b1e9ca60de26cb0c6c246e7d9a37819469f3e0e56bbc4137b15d0b50dcb7"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "6d8cc20885ec20df563406db04f210b000adf7d49434c352789d7922ab92653f"
+hash = "b0ce1ed7ec0670f60f02470ca426fa0133909c60a49cbcd2c06cb72ce3bbc3a8"
 
 [[files]]
 file = "config/defaultoptions/options.txt"
@@ -463,6 +463,10 @@ hash = "6385f6d797d7b71fae6f9b8865361a948e0a1bbdf9bb27b79e369189bd96d44c"
 [[files]]
 file = "config/irons_spellbooks-server.toml"
 hash = "ad90b5d685d49db989113e2481789e71a1bd0a277ab9cf5f9f86353974bb918d"
+
+[[files]]
+file = "config/jade/jade.json"
+hash = "d950de5d78666abe99201c355915908b4d419d2a1615cf965834e76deab17edb"
 
 [[files]]
 file = "config/legendary_monsters-common.toml"
@@ -2430,11 +2434,6 @@ hash = "b66eafdfececfbf620287485b229d72ae613dc4766e23879e590bb8508acfc4a"
 metafile = true
 
 [[files]]
-file = "mods/simple-voice-chat.pw.toml"
-hash = "8eae737eb20a0488e9b57b6a59f0681d142732bcb22fc896ad4e5ff924ec5683"
-metafile = true
-
-[[files]]
 file = "mods/smartbrainlib.pw.toml"
 hash = "6e7ce9c2aee5bb72d2698eb89035c9b2458d20daa0782e1a03cfba7a6647621e"
 metafile = true
@@ -2696,4 +2695,4 @@ metafile = true
 
 [[files]]
 file = "shaderpacks/ExileLantern.zip"
-hash = "1e65aa84742844cd2ce17618a1fbf2f0584e215d07f1c1d95ee694324163fefa"
+hash = "d3df5724b2e6cd511bb059366a9f0e9fc39fdbc35f705c8741f027977b0a5371"

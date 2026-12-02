@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.sky.Dir;
 import com.cybersicilian.exile.rules.sky.Sky;
 import com.cybersicilian.exile_core.sky.LocalSky;
 import com.cybersicilian.exile_core.sky.client.ClientSky;
+import com.cybersicilian.exile_core.sky.client.SkyMist;
 import net.irisshaders.iris.gl.uniform.UniformHolder;
 import net.irisshaders.iris.gl.uniform.UniformUpdateFrequency;
 import net.irisshaders.iris.uniforms.CapturedRenderingState;
@@ -11,6 +12,7 @@ import net.irisshaders.iris.uniforms.CelestialUniforms;
 import net.minecraft.client.Minecraft;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
+import org.joml.Vector2f;
 import org.joml.Vector3f;
 import org.joml.Vector4f;
 import org.spongepowered.asm.mixin.Mixin;
@@ -24,7 +26,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * the camera's sky frame, with the sun path's real tilt instead of the pack's {@code sunPathRotation}. The moon slot
  * stays opposite the sun, as packs expect of it. Three more uniforms carry the frame itself in world axes
  * ({@code exileSkyX}, {@code exileSkyY}, {@code exileSkyZ}) and the celestial pole ({@code exileNorthPole}), so a pack
- * can wheel its own stars; they are zero where the sky is vanilla's.
+ * can wheel its own stars; they are zero where the sky is vanilla's. {@code exileMist} is the ground mist's thickness and
+ * the height of its top ({@link SkyMist}, #1784).
  */
 @Mixin(value = CelestialUniforms.class, remap = false)
 abstract class CelestialUniformsSkyMixin {
@@ -54,7 +57,8 @@ abstract class CelestialUniformsSkyMixin {
                     Sky.View v = exile$view();
                     return v == null || LocalSky.frame(Minecraft.getInstance().level) == null ? new Vector3f()
                             : new Vector3f((float) v.pole().x(), (float) v.pole().y(), (float) v.pole().z());
-                });
+                })
+                .uniform2f(UniformUpdateFrequency.PER_FRAME, "exileMist", () -> new Vector2f(SkyMist.strength(), SkyMist.top()));
     }
 
     private static Vector3f exile$axis(double x, double y, double z) {

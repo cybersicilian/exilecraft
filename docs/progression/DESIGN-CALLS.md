@@ -5388,10 +5388,23 @@ Ruins):
    like any other, and the first a realm goes back to on its own land. The first cut, which never built on any ruin,
    kept 15 heirlooms on `RealmHistoryTest`'s seed 1 (47 with no #1700 rules; the test wants 20 to 80) and left featured
    seeds 1 to 3 no ruin under 30 years old.
-5. **The target is a handful.** Featured seeds 1 to 3 (40 lands, 300 years) each leave 3 to 15 ruins, and at least
-   one has a ruin within the last 30 years (the director's memory), so ruin board jobs fire without a hand-made ruin.
-   Histories are chaotic: over featured seeds 1 to 16, the probe's version of these rules left 3 to 15 ruins on 10
-   seeds, fewer than 3 on the other 6 and never more than 9, and 6 seeds had one within 30 years.
+5. **The target is a handful, on average.** A history leaves a handful of ruins and some world has one within the
+   last 30 years (the director's memory), so ruin board jobs fire without a hand-made ruin.
+6. **Few ruins is a reading of the history, not a fault (#1730; 2026-12-02).** Ruins come only from the sacking
+   people's (the Hollowed's) won sieges against strangers' villages and hamlets; beasts ravage only a hamlet left
+   under three, which no featured history did. Over featured seeds 1 to 16 (40 lands, 300 years) the ruins left were
+   `6 3 10 0 3 1 3 5 12 0 10 1 1 11 6 3` (75, 4.7 a world), 6 worlds with one within 30 years. The Hollowed lived to
+   the end or nearly on every seed; the low worlds are where their wars won little from strangers' small places. On
+   seeds 4 and 10 they fought few wars against other peoples (10 and 4 wars; one razing, then none). On seeds 12 and 13
+   their neighbours were towns and cities by the time they won (44 and 30 town or city sacks, one and two razings). On
+   seed 6 two of the three hamlets they razed were built over once forgotten. Accepted, not fixed: a quiet frontier
+   leaves few ruins, and a sacking people's border is where the ruins are. Raising the count would mean burning towns
+   or making beasts ravage more, both of which would also flood the busy worlds (seed 3 had 34 beast raids on villages).
+7. **Tests hold the count over sixteen worlds, not per seed.** Histories are chaotic: moving the memory cutoff by one
+   season took seed 1 from 7 ruins to 18. `RealmSitesTest.sixteenHistoriesLeaveAHandfulOfRuinsEach` wants 2 to 10 a
+   world over featured seeds 1 to 16, a ruin within memory in at least one, and some realm resettling its ruined land;
+   seeds 1 to 3 still check every ruin's cause and that no one builds on a fresh one. `StorySitesTest` looks for a
+   ruin board job past seed 3, up to 16, until it finds one.
 
 ## RimWorld in Exile AI: one pace, riches, breaks, pasts (#1718-#1721; 2026-12-01)
 
@@ -5444,10 +5457,15 @@ defaults (design: `docs/sky.md`):
    moon's slot in shader packs stays opposite the sun, as packs expect for night shadows.
 4. **The Hollow Star is the celestial pole** in Exile Lantern on the globe ("the other stars wheel round it"): toward
    the Foundry, as high as your latitude, under the horizon south of the equator. Off the globe it hangs in the north.
-5. **New worlds wake on the 1st of Sowing**, so the Foundry opens in twilight and the midnight sun rises a week later;
+5. **New worlds wake on the 1st of Sowing**, in the Foundry's morning (call 7);
    the first Bellmorn rings a month before the first anniversary.
 6. **Headings keep the map's compass** (Ian's card on #1690, "Keep map compass"): F3 Facing and the Ledger read north
    as −z, as #1630 set; the sun rises in true east, so the two agree only on the prime meridian.
+7. **More day than night at every latitude** (Ian, 2 Dec: "more "natural" at all latitudes, regardless of hyper
+   realism", "more daylight than night especially in the starting area"). Default: the sky's pole is turned off the
+   Foundry (50° there, none on the equator), the sun shows half its seasonal climb and leans 20° toward you. The Foundry
+   has the sky of 40° north, 53% to 64% day, and the sun rises in the map's east there. The still points go to the far
+   side's meridian, 51° north and south. This replaces the Foundry-pole card's months of midnight sun and night.
 
 ## History and Linguistics (#1724; 2026-12-01)
 
@@ -5476,7 +5494,10 @@ Calls made with defaults (design: [skills-niche-8.md](skills-niche-8.md)):
 2. **Bravery is a niche skill**, found by hitting what should scare you. Its bonus takes 70% of what is left by 99; the
    unlocks take whole parts away (the jolt, the muffling, the wash, then all of it).
 3. **A great beast's roar keeps its full shake** until you are brave: it is a boss's cue.
-4. **Pain is not fear.** The red edge, the blur and the narrowed view from wounds stay as they are.
+4. **Pain is not fear.** Bravery doesn't touch the red edge, the blur or the narrowed view from wounds. They first stayed
+   as they were; later that day Ian: "let's lighten up the first aid shaders please too", so the pain blur, the red edge
+   and wash, and the medicines' colour shader show at 30% for everyone, adrenaline's share
+   (`mixin/compat/firstaid/client/PainDisplayMixin`). The narrowed view is no shader and stays.
 
 ## Variety in Exile AI: a tone and a tenor for every questline (#1729; 2026-12-02)
 
