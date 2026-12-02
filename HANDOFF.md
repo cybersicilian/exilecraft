@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 10:59 MST, by local-agent-mode-eng-journal: Cancel no longer sits on the status text of the connecting screen in a tall window (exile_core ui/client/ConnectCancel, #1769). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 11:08 MST, by local-agent-mode-eng-journal: Ian quit the client and jd_resource_nodes.jar moved out of fg27-test-all/mods to .jar-backups at 11:07; mods/.exile-ours is seeded (#1354). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -66,7 +66,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-2026-12-02: **A playtest server runs main** (Ian: "no more boot checks, get this all composited, and then running on a server"; [#1354](https://github.com/cybersicilian/exilecraft/issues/1354)): `pack-run/playtest/server`, port 25565, up since 10:28 on fe23617f, after one full `buildMods` (unit tests pass); its first start crashed building the Foundry (Dusty Decorations' papers, fixed in fe23617f) and the second built it; fresh world `playtest`, RogueAustralian opped, the diegetics kit loaded, e4mc's tunnel off. Leave it up: Ian asked for it. `pack/tools/play-server.sh` syncs and starts it, `stop`, `cmd TEXT`. `fg27-test-all` was installed from the same jars. Ian's first client launch crashed at start (`Ae2Pages.Facades` read AE2 items before they were registered, from 22a0edd1; fixed, the rebuilt exile_core is in the instance); no client has joined yet: the server refused Ian's first try at 10:49 because the instance still had `jd_resource_nodes.jar`, cut on 30 Nov (`install-instance.sh` never removed our dropped jars; it does now, by `mods/.exile-ours`; the jar moves to `.jar-backups` when that client quits). While it runs it holds the game slot. Not landed: the story-events WIP in `.claude/worktrees/quizzical-knuth-aa93e4` ([#1649](https://github.com/cybersicilian/exilecraft/issues/1649)).
+2026-12-02: **A playtest server runs main** (Ian: "no more boot checks, get this all composited, and then running on a server"; [#1354](https://github.com/cybersicilian/exilecraft/issues/1354)): `pack-run/playtest/server`, port 25565, up since 10:28 on fe23617f, after one full `buildMods` (unit tests pass); its first start crashed building the Foundry (Dusty Decorations' papers, fixed in fe23617f) and the second built it; fresh world `playtest`, RogueAustralian opped, the diegetics kit loaded, e4mc's tunnel off. Leave it up: Ian asked for it. `pack/tools/play-server.sh` syncs and starts it, `stop`, `cmd TEXT`. `fg27-test-all` was installed from the same jars. Ian's first client launch crashed at start (`Ae2Pages.Facades` read AE2 items before they were registered, from 22a0edd1; fixed, the rebuilt exile_core is in the instance); no client has joined yet: the server refused Ian's first try at 10:49 because the instance still had `jd_resource_nodes.jar`, cut on 30 Nov (`install-instance.sh` never removed our dropped jars; it does now, by `mods/.exile-ours`; the jar moved to `.jar-backups` at 11:07; no join seen since). While it runs it holds the game slot. Not landed: the story-events WIP in `.claude/worktrees/quizzical-knuth-aa93e4` ([#1649](https://github.com/cybersicilian/exilecraft/issues/1649)).
 
 2026-12-02: **EMI is out; the Ledger is the recipe viewer** (Ian; 22a0edd1, 4beab46c, [#1758](https://github.com/cybersicilian/exilecraft/issues/1758); DESIGN-CALLS § The Ledger's recipes): Craft has Catalogue, Recipes and Plan; R, U and A work over a slot; JEI only reads the other mods' plugins, with no screen of its own. Built with tests; **not seen in a client** (Ian stopped all tours).
 
@@ -243,7 +243,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 10:59 MST** · local-agent-mode-eng-journal · `h-7cc7c6` — Cancel no longer sits on the status text of the connecting screen in a tall window (exile_core ui/client/ConnectCancel, #1769). **Next:** Install the next exile_core into fg27-test-all when Ian's client is closed; Ian sees the connecting screen on his next join.
+- **2026-12-02 11:08 MST** · local-agent-mode-eng-journal · `h-9ebfc6` — Ian quit the client and jd_resource_nodes.jar moved out of fg27-test-all/mods to .jar-backups at 11:07; mods/.exile-ours is seeded (#1354). **Next:** #1354: Ian relaunches and joins localhost:25565; no join has been seen yet.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
