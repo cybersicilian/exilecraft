@@ -178,7 +178,7 @@ Moved out of HANDOFF.md's Triage on 2026-11-29 (size limit); HANDOFF.md keeps th
 - #84 medium: food follow-ups (stack merging in containers, storage aging, body links).
 - #86 large: alchemy follow-ups (effect consumers, chemistry fluids and salts, node tuning).
 - #80 medium: body follow-ups (First Aid pack config, callers).
-- #79 small: Jev follow-ups (one budget, contest re-asks, live endpoint check on the server host).
+- #79 small (human, server host and key): one budget and contest re-asks done (2fa4509f); run `JevLiveCheck` on the server host; done when it prints PASS.
 - #5 large: Exile Core first slice (compiles and loads at 3694b4f; needs an in-game check); done when skill XP rises with the meal x home multiplier in a dev world.
 - #4 medium: first wave of mods in `pack/`; done when the exported .mrpack launches.
 - #6 large (review and merge, Ian): Exile Tinkers first slice, draft PR from claude/exile-tinkers-slice-1; done when merged and a dev client finds an affixed Tinkers tool with its rarity modifier and a socket.
