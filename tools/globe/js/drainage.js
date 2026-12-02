@@ -4,7 +4,7 @@
 // gathers downstream; basins become lakes; water whose top runs well below the ground runs in a tunnel.
 export const DRAIN = {
   cell: 32,
-  streamArea: 12,
+  streamArea: 8,
   widthArea: 160,
   dryFloor: 0.15,
   lakeDepth: 3,

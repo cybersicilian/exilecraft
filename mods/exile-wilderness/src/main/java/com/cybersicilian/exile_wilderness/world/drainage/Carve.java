@@ -36,7 +36,7 @@ import net.neoforged.neoforge.common.Tags;
  *   ({@link Spill}).</li>
  * </ul>
  * A column holding anything not natural ground (a structure) is left alone. Then {@link Banks} slopes the land beside
- * open streams down to them.
+ * open streams down to them, and {@link Shores} dresses the shores: bars, islands, grit and plants.
  */
 final class Carve {
     private static final BlockState WATER = Blocks.WATER.defaultBlockState();
@@ -100,8 +100,11 @@ final class Carve {
                 }
             }
         }
-        if (columns == 0) {
-            return Banks.slope(level, chunk, cols, config); // a stream just past the chunk may still slope its banks
+        Spill.Sheet sheet = Spill.of(cols);
+        if (columns == 0) { // a stream just past the chunk may still slope and dress its banks
+            int cut = Banks.slope(level, chunk, cols, config);
+            Shores.dress(level, chunk, cols, sheet);
+            return cut;
         }
         letForeignWaterIn(level, cols, work, m);
         for (long p : work.water) {
@@ -127,7 +130,7 @@ final class Carve {
         freeze(level, work, m);
         BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
         LongOpenHashSet spilt = new LongOpenHashSet();
-        Spill.place(level, chunk, cols, Spill.of(cols),
+        Spill.place(level, chunk, cols, sheet,
                 p -> work.surface.contains(p) && level.getFluidState(at.set(p)).is(FluidTags.WATER), spilt::add, m);
         for (long p : spilt) { // a spill's sides get banks like the water under it, so it never runs off
             for (Direction d : SIDES) {
@@ -138,7 +141,9 @@ final class Carve {
             }
         }
         fall(level, cols, work, m);
-        return columns + Banks.slope(level, chunk, cols, config);
+        int cut = Banks.slope(level, chunk, cols, config);
+        Shores.dress(level, chunk, cols, sheet);
+        return columns + cut;
     }
 
     private static boolean column(WorldGenLevel level, int x, int z, int lvl, int depth, int lake, byte heading,

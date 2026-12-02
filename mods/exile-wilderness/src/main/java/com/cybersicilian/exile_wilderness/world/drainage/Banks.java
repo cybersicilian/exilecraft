@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_wilderness.world.drainage;
 
+import com.cybersicilian.exile_wilderness.geo.Seeded;
 import com.cybersicilian.exile_wilderness.geo.drainage.Channel;
 import com.cybersicilian.exile_wilderness.geo.drainage.DrainageConfig;
 import com.cybersicilian.exile_wilderness.geo.drainage.DrainagePlan;
@@ -12,8 +13,9 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * Sloped banks: beside an open stream the land steps down to it a block at a time (its ground one block over the
- * water's top beside it, one more for each block further off), so a cut through rising ground opens into a small valley instead of a slot.
+ * Sloped banks: beside an open stream the land steps down to it about a block at a time (its ground a block over the
+ * water's top beside it, about one more for each block further off, the lean wandering so the sides read as earth
+ * rather than stairs), so a cut through rising ground opens into a small valley instead of a slot.
  * A column is cut only where the stream beside it would run open (its ground no more than tunnel_cover over the water,
  * plus the slope's own rise), never under a tree, never into anything built, and never where it would let a pond out.
  * Each column depends only on the plan and its own ground, so neighbouring chunks agree.
@@ -47,7 +49,7 @@ final class Banks {
                 int r = (int) best;
                 Carve.Ground g = Carve.Ground.read(level, x, z, m);
                 int top = g.top();
-                int bank = water + r;
+                int bank = water + rise(x, z, r);
                 if (g.wet() || top <= bank || top - water > reach + r) {
                     continue; // under water, already low enough, or so high the stream beside it runs under ground
                 }
@@ -84,6 +86,15 @@ final class Banks {
             }
         }
         return best;
+    }
+
+    /**
+     * How far over the water a bank r blocks off stands: about a block a block, a little steeper or gentler from
+     * place to place (a shelf here, a steeper cut there) so the sides don't read as stairs; never under a block.
+     */
+    private static int rise(int x, int z, int r) {
+        double lean = 0.65 + 0.7 * Seeded.noise(0xBA4C, x / 7.0, z / 7.0, 0x51);
+        return Math.max(1, (int) Math.round(r * lean));
     }
 
     /** Lowers the column's ground from top to bank, keeping its surface block on top; false when it must be left. */
