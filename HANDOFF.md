@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 07:17 MST, by local-agent-mode-eng-journal: No decor palette places a block the ledger cuts (51072aa2, closed #1748): six Wilderness palettes swapped, and check_decor_palettes.py reads the generated ledger and runs in regen.sh --check (32 problems before, none of… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 07:20 MST, by local-agent-mode-eng-journal: Full buildMods green at 1bd0b7fe (plus the uncommitted bestiary and Wilderness edits) and installed into fg27-test-all at 07:18: 435 jars, our 18, the data packs, shader zip and Tide compared equal. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -73,7 +73,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 2026-12-02: **The Sunken Foundry uses the whole pack** (Ian; 23478dfa, [#1198](https://github.com/cybersicilian/exilecraft/issues/1198)): labyrinth rooms furnished by purpose from four decor palettes (`FoundrySuite`; `DecorPalettes` is Exile Core's now), twelve loot tables by place at Acts 1, 4 and 5 from `tools/progression/site_loot.py`. New worlds only. Builds; Foundry GameTests pass, two others fail ([#1746](https://github.com/cybersicilian/exilecraft/issues/1746), [#1556](https://github.com/cybersicilian/exilecraft/issues/1556)); not seen in a client.
 
-2026-12-02: **Main is installed for Ian's playtest** ([#1354](https://github.com/cybersicilian/exilecraft/issues/1354); 07:15, from ad667bfa plus the bestiary and Wilderness edits uncommitted then; full `buildMods`, 435 jars, ours compared equal; **no client boot**). `install-instance.sh` never carried `datapacks/*`, so the instance ran 30 Nov's; it mirrors them now (`export.sh` still does not: [#1731](https://github.com/cybersicilian/exilecraft/issues/1731)). The local sky broke entity ticks on a dedicated server under Async ([#896](https://github.com/cybersicilian/exilecraft/issues/896)); fixed in 90660387, unbooted: done when a server log has no "Error in async entity tick". CI's Checks steps pass locally.
+2026-12-02: **Main is installed for Ian's playtest** ([#1354](https://github.com/cybersicilian/exilecraft/issues/1354); 07:18, from 1bd0b7fe plus the bestiary and Wilderness edits uncommitted then; full `buildMods`, 435 jars, ours compared equal; **no client boot**). `install-instance.sh` never carried `datapacks/*`, so the instance ran 30 Nov's; it mirrors them now (`export.sh` still does not: [#1731](https://github.com/cybersicilian/exilecraft/issues/1731)). The local sky broke entity ticks on a dedicated server under Async ([#896](https://github.com/cybersicilian/exilecraft/issues/896)); fixed in 90660387, unbooted: done when a server log has no "Error in async entity tick". CI's Checks steps pass locally.
 
 Still true from the entries moved below: cut-id pruning is off (`unload.json` `enabled: []`) until [#1297](https://github.com/cybersicilian/exilecraft/issues/1297)'s keep list is booted, and 103 issues whose code is on `main` wait on a boot ([#1506](https://github.com/cybersicilian/exilecraft/issues/1506)).
 
@@ -102,7 +102,7 @@ Still true from the entries moved below: cut-id pruning is off (`unload.json` `e
 - Agents: [#1698](https://github.com/cybersicilian/exilecraft/issues/1698) large (pure part first, no game): events from ties and the season's ledger, letters with replies; it stages plots' signs and strikes on players. Done when a pure test turns a history plus ties into a season within budget, and one letter is answered in game. Then [#1716](https://github.com/cybersicilian/exilecraft/issues/1716) medium: ties and epithets in play.
 - Agents: [#1687](https://github.com/cybersicilian/exilecraft/issues/1687) medium (no game): capital loot tables by room kind at each ring's act, then regen; done when `regen.sh --check` passes.
 - Human (Ian): [#1703](https://github.com/cybersicilian/exilecraft/issues/1703) small: make a new singleplayer world and look at the loading screen; agents fix what he reports. Agents (one game slot, quiet Mac): why the spawn area took 87 s; done when one boot at low load says load or the Foundry spawn.
-- Human (Ian): [#1354](https://github.com/cybersicilian/exilecraft/issues/1354) small: play "Exilecraft · everything (test)" (installed from da34b6c2 on 2 Dec; make a new world); agents fix what he reports first; look at a TNT blast ([#1738](https://github.com/cybersicilian/exilecraft/issues/1738)) (logs in `fg27-build/instances/fg27-test-all`).
+- Human (Ian): [#1354](https://github.com/cybersicilian/exilecraft/issues/1354) small: play "Exilecraft · everything (test)" (installed from 1bd0b7fe on 2 Dec; make a new world); agents fix what he reports first; look at a TNT blast ([#1738](https://github.com/cybersicilian/exilecraft/issues/1738)) (logs in `fg27-build/instances/fg27-test-all`).
 - Human (Ian): [#1684](https://github.com/cybersicilian/exilecraft/issues/1684) small: `/place structure exile_wilderness:capital_settler` (`_starwatch`, `_hollowed`) and walk it; agents fix what he reports.
 - Agents (one game slot): [#1572](https://github.com/cybersicilian/exilecraft/issues/1572) large: Exile Portals with the spike's changes (listed on the issue); done as the issue says.
 - Agents: [#1733](https://github.com/cybersicilian/exilecraft/issues/1733) medium: the creation sheet as icons (check who edits it), then Tinkers' 22 other modifiers without one; done when the issue's table is clear.
@@ -227,7 +227,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 07:17 MST** · local-agent-mode-eng-journal · `h-4a3f22` — No decor palette places a block the ledger cuts (51072aa2, closed #1748): six Wilderness palettes swapped, and check_decor_palettes.py reads the generated ledger and runs in regen.sh --check (32 problems before, none of 11 palettes now). **Next:** See the capitals, ruins and homesteads' new pieces in a client with the next world (#1684, #602). **Issues:** closed #1748.
+- **2026-12-02 07:20 MST** · local-agent-mode-eng-journal · `h-f4d6d2` — Full buildMods green at 1bd0b7fe (plus the uncommitted bestiary and Wilderness edits) and installed into fg27-test-all at 07:18: 435 jars, our 18, the data packs, shader zip and Tide compared equal. **Next:** Ian plays it (#1354); reinstall after the bestiary lands.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
