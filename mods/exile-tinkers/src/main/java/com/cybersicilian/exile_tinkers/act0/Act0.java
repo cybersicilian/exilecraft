@@ -44,7 +44,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  * Act 0, by hand (design doc "By hand" tab, #156): the first tools come from knapping, with no menu. Loose stones and
  * fallen sticks lie on the ground ({@code world}); a hard stone laid on the ground is knapped chip by chip into a
  * Tinkers head ({@code knapping}), and a stick or a bone laid the same way is whittled or carved with a knife into a
- * handle; bindings come off the crafting grid (data, {@code recipe/act0}).
+ * handle; a knife on the top of a log makes the first bench ({@link StumpCut}); bindings come off that bench's grid
+ * (data, {@code recipe/act0}).
  *
  * <p>Kept apart from the rest of Exile Tinkers: one call, {@link #register}, from the mod's constructor.
  */
@@ -151,6 +152,7 @@ public final class Act0 {
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, KnapEvents::onRightClickBlock);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, BarkStrips::onToolModify);
         NeoForge.EVENT_BUS.addListener(BarkStrips::onBareHand);
+        NeoForge.EVENT_BUS.addListener(StumpCut::onRightClickBlock);
         if (!net.neoforged.fml.loading.FMLEnvironment.production) {
             NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_tinkers.act0.carving.CarvingDemo::register);
             NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_tinkers.forge.ForgingDemo::register);

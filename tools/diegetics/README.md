@@ -6,7 +6,7 @@ group needs; `furnaces`, `forging` and `machines` also place blocks around you, 
 | Command | What it sets up |
 |---|---|
 | `/function diegetics:cues` | The cue kit, a campfire and the clock stopped at noon |
-| `/function diegetics:stump` | Stump, crafting mat, workbench and recipe cards |
+| `/function diegetics:stump` | Stump, a knife and logs to cut one from, workbench and recipe cards |
 | `/function diegetics:knapping` | Knapping, carving and putting a tool together on a stump |
 | `/function diegetics:grindstone` | Grindstone and fletching table (put the pickaxe together first) |
 | `/function diegetics:pottery` | Pinching clay, firing it, the bow drill and casting a mould |

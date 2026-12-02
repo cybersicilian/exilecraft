@@ -1,5 +1,5 @@
 {
-  "parent": "exile_core:landfall/first_night",
+  "parent": "exile_core:landfall/edge",
   "display": {
     "icon": {
       "id": "exile_core:oak_crafting_stump"
@@ -35,8 +35,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_core:landfall/hands",
-          "exile_core:landfall/first_night"
+          "exile_core:landfall/edge"
         ],
         "any": false
       }

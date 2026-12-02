@@ -9,12 +9,12 @@
           "root": "The player has every skill at level 1 from the first minute.",
           "role": "Every verb levels a skill and every skill gates a tier: the one progression clock under all the mods."},
         "stations": {"name": "Stations", "pillar": "make", "act": 0,
-          "root": "The crafting stump and the hand are there at landfall.",
+          "root": "The crafting stump is there at landfall, cut from a log with a knapped knife.",
           "role": "Where each kind of thing is made (workbench, forge, kitchen, loom, arcana and alchemy benches); a station names the skill a recipe levels.",
           "takes": [
             {"from": "exile_core:skills", "via": "gate", "what": "a station's tier opens at a skill level"},
             {"from": "exile_core:racks", "via": "carry", "what": "craft from nearby and the recipe rack draw on what racks and the brew shelf hold (GearRackGameTest)"},
-            {"from": "exile_tinkers:act0_tools", "via": "part", "what": "a bark strip makes the crafting mat that turns a log into its crafting stump; two tan a barked hide"},
+            {"from": "exile_tinkers:act0_tools", "via": "part", "what": "a knapped knife cuts the top of a log into its crafting stump; two bark strips tan a barked hide"},
             {"from": "alloyed:alloys", "via": "material", "what": "steel in the Grand Assembly Table and the vent cap (Act 7); a bronze arc on the sextant (Act 3)", "optional": true}
           ]},
         "body": {"name": "Body: calories, stomach, continence, sickness, adrenaline", "pillar": "survive", "act": 0,

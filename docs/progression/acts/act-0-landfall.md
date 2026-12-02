@@ -1,7 +1,7 @@
 # Act 0 node map: Landfall (2026-11-30)
 
 The core steps through Act 0 as advancement nodes, ending on the act's **capstone**, and how the act hands over to
-Act 1. Sources: `tools/advancements/tabs/landfall.json` (33 nodes), the first hour
+Act 1. Sources: `tools/advancements/tabs/landfall.json` (40 nodes), the first hour
 ([act0-first-hour.md](../../act0-first-hour.md)), the Act 0 ladder row of every pillar ([ladder.md](../ladder.md)).
 Advancements are record only (rule 12, [advancements.md](../advancements.md)): no node gates anything; the required
 nodes decide when the player's act turns.
@@ -21,7 +21,7 @@ shafts.
 | Beat | Job | Target time | Required | Optional |
 | --- | --- | --- | --- | --- |
 | 1. Waking | out of the pod, bare hands | first 10 minutes | awake, hands, first_night | grave, first_kill, bandage |
-| 2. Hand tools | a station, cordage, an edge, a bound tool | first hour | stump, twist, edge, bound | spear, mortar |
+| 2. Hand tools | an edge, a station cut with it, cordage, a hafted knife, a bound tool | first hour | edge, stump, twist, hafted, bound | spear, mortar |
 | 3. Camp | fire, food, storage, a roof, a field, a glider | first day and night | fire, keep, hunt, table, roof, sown, petals, dry, glide | ride, dressed, furnished |
 | 4. Kiln and casting | charcoal heat, fired clay, poured copper | days 2 to 3 | charcoal, clay, copper | bellows, shingles, salt, chemist |
 | 5. First machine | the wheel turns | days 3 to 5 | **turning** (capstone) | flour, windmill |
@@ -40,23 +40,25 @@ all of them. In Better Advancements (key L) the columns read left to right:
 | --- | --- |
 | 1 | awake |
 | 2 | hands, first_night, *grave*, *camp* |
-| 3 | stump (head: Hand tools), *first_kill*, *bandage*, *lore*, *hum* |
-| 4 | twist, edge, bound, *spear*, *mortar* |
-| 5 | fire (head: Camp) |
-| 6 | keep, roof, hunt, table, sown, petals, *furnished* |
-| 7 | charcoal (head: Kiln and casting), dry, *ride* |
-| 8 | clay, copper, glide, *dressed*, *bellows* |
-| 9 | *shingles*, *salt*, *chemist* (under clay) |
-| 10 | **turning** (capstone) |
-| 11 | *flour*, *windmill* |
+| 3 | edge (head: Hand tools), *first_kill*, *bandage*, *lore*, *hum* |
+| 4 | stump |
+| 5 | twist, hafted, bound, *spear*, *mortar* |
+| 6 | fire (head: Camp) |
+| 7 | keep, roof, hunt, table, sown, petals, *furnished* |
+| 8 | charcoal (head: Kiln and casting), dry, *ride* |
+| 9 | clay, copper, glide, *dressed*, *bellows* |
+| 10 | *shingles*, *salt*, *chemist* (under clay) |
+| 11 | **turning** (capstone) |
+| 12 | *flour*, *windmill* |
 
 ```mermaid
 flowchart LR
   awake([Awake]) --> hands[With bare hands]
   awake --> first_night[The first night]
-  first_night --> stump{{Somewhere to work}}
+  first_night --> edge{{An edge}}
+  edge --> stump{{Somewhere to work}}
   stump --> twist[Twist]
-  stump --> edge{{An edge}}
+  stump --> hafted[Hafted]
   stump --> bound[Bound]
   bound --> fire{{Fire}}
   fire --> keep{{A place to put things}}
@@ -107,11 +109,12 @@ Every node also waits on its parent (the sequence); "after" lists the rest it wa
 | awake | root | | task | yes | wake; hold flint |
 | hands | awake | | task | yes | 3 logs, 3 plant fibre, a loose rock |
 | first_night | awake | | task | yes | live through a night |
-| stump | first_night | hands | goal | yes | a crafting stump; 4 sticks |
+| edge | first_night | hands | goal | yes | a knapped blade (or a dagger) |
+| stump | edge | | goal | yes | a crafting stump; 4 sticks |
 | twist | stump | | task | yes | 2 cordage |
-| edge | stump | | goal | yes | a knapped head; a tinker station; a dagger |
-| bound | stump | twist, edge | task | yes | a hand axe; 2 bark strips |
-| fire | bound | twist, edge | goal | yes | a bow drill; light a campfire |
+| hafted | stump | | task | yes | a tinker station; a dagger |
+| bound | stump | twist, hafted | task | yes | a hand axe; 2 bark strips |
+| fire | bound | twist, hafted | goal | yes | a bow drill; light a campfire |
 | keep | fire | | goal | yes | rope a stockpile; a basket, crate, sack, crock or jar |
 | roof | fire | keep | task | yes | a room the home score counts |
 | hunt | fire | | task | yes | kill 2 grazers; 2 rawhide strips; a hide sack |
@@ -143,7 +146,7 @@ Every node also waits on its parent (the sequence); "after" lists the rest it wa
 | flour | turning | | task | no | wheat flour |
 | windmill | turning | | task | no | place a windmill bearing |
 
-20 required, 19 optional: every stage has at least one (#1331). Acts 0-3 got a node in every pillar on 2026-12-01: [acts-1-3.md](acts-1-3.md). `blood_moon` (live through a lunar event) waits on a lunar-event hint trigger.
+21 required, 19 optional: every stage has at least one (#1331). Acts 0-3 got a node in every pillar on 2026-12-01: [acts-1-3.md](acts-1-3.md). `blood_moon` (live through a lunar event) waits on a lunar-event hint trigger.
 
 ## Act 1, rebuilt to end on the Ring
 

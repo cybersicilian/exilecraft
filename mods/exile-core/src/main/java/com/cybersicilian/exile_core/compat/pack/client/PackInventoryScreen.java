@@ -222,6 +222,8 @@ public final class PackInventoryScreen extends BackpackScreen {
     /** What's blocked now, and why: grid cells past your ring, your locked rows, the closed accessory places. */
     private void blocked(Place each) {
         PackInventoryMenu m = pack();
+        Slot made = m.handResult();
+        if (!made.isActive()) each.at(made.x, made.y, "exile_core.inventory.hand_grid");
         List<Slot> body = m.getExtraSlots();
         for (int i = 0; i < HandGrid.SIZE * HandGrid.SIZE; i++) {
             Slot cell = body.get(PackInventoryMenu.CELLS + i);

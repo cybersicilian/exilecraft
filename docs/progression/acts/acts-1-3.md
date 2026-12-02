@@ -9,7 +9,7 @@ Sources: `tools/advancements/tabs/{landfall,tolling_ring,shards_and_steam,first_
 
 | Tab | Required | Optional | Was (this morning) |
 | --- | --- | --- | --- |
-| Landfall (Act 0) | 20 | 19 | 16 / 18 |
+| Landfall (Act 0) | 21 | 19 | 16 / 18 |
 | The Tolling Ring (Act 1) | 16 | 16 | 4 / 13 |
 | Shards and Steam (Act 2) | 15 | 11 | 5 / 6 |
 | First Spark (Act 3) | 15 | 10 | 6 / 5 |
@@ -27,7 +27,7 @@ Act 1 counts 16 since its press and brass were split (#1406). Acts 4-7 are in [a
 | Survive | **first_night, fire, table**, bandage | **stove** | **feast** | **machine_kitchen** |
 | Settle | **roof, sown** | **market** | deed | mellarium |
 | Build | **roof**, shingles, furnished | **concrete**, chisel | printer | **facade** |
-| Make | **edge, clay, copper**, mortar | **press, brass, crushing, wire, smeltery**, cast iron | **grey_metals**, cupel | **computer**, magnet |
+| Make | **edge, hafted, clay, copper**, mortar | **press, brass, crushing, wire, smeltery**, cast iron | **grey_metals**, cupel | **computer**, magnet |
 | Power | **charcoal, turning**, bellows, windmill | **heat, fireclay**, blast, horse_crank | **precision, steam, battery** | **spark, wiring, overhead**, diesel |
 | Store | **keep** | **pipes** (tanks), backpack | **arm, ejector** | **drawers, drawer_controller, vault** |
 | Move | **glide**, ride | **cart** | flight | **wheels** |

@@ -171,17 +171,33 @@
       ],
       "required": false
     },
-    "stump": {
+    "edge": {
       "pillar": "make",
       "parent": "first_night",
       "after": [
-        "hands",
-        "first_night"
+        "hands"
       ],
+      "frame": "goal",
+      "icon": "tconstruct:small_blade",
+      "title": "An edge",
+      "description": "Flint flakes clean if I strike it right. Held bare, the blade cuts grass and pares wood.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "tconstruct:small_blade|tconstruct:dagger"
+        }
+      ],
+      "notes": [
+        "exile_core:first_knap_stone"
+      ]
+    },
+    "stump": {
+      "pillar": "make",
+      "parent": "edge",
       "frame": "goal",
       "icon": "exile_core:oak_crafting_stump",
       "title": "Somewhere to work",
-      "description": "A log set on its end makes a bench of sorts. Planks off the log, sticks off the planks.",
+      "description": "The blade pares the top off a log, and the log makes a bench of sorts. Planks off another, sticks off the planks.",
       "criteria": [
         {
           "kind": "hint",
@@ -218,18 +234,13 @@
         "exile_core:first_plant_fibre"
       ]
     },
-    "edge": {
+    "hafted": {
       "pillar": "make",
       "parent": "stump",
-      "frame": "goal",
-      "icon": "tconstruct:small_blade",
-      "title": "An edge",
-      "description": "Flint flakes clean if I strike it right. A blade and a handle; a knife wants no binding.",
+      "icon": "tconstruct:dagger",
+      "title": "Hafted",
+      "description": "A handle whittled to fit the blade. A knife wants no binding, and this one outlasts bare flint.",
       "criteria": [
-        {
-          "kind": "have",
-          "match": "tconstruct:small_blade|tconstruct:small_axe_head|tconstruct:pick_head|tconstruct:adze_head|tconstruct:hammer_head|tconstruct:broad_axe_head|tconstruct:broad_blade"
-        },
         {
           "kind": "hint",
           "trigger": "place",
@@ -241,7 +252,6 @@
         }
       ],
       "notes": [
-        "exile_core:first_knap_stone",
         "exile_core:first_tool_head"
       ]
     },
@@ -250,7 +260,7 @@
       "parent": "stump",
       "after": [
         "twist",
-        "edge"
+        "hafted"
       ],
       "icon": "tconstruct:hand_axe",
       "title": "Bound",
@@ -276,7 +286,7 @@
       "parent": "bound",
       "after": [
         "twist",
-        "edge",
+        "hafted",
         "bound"
       ],
       "frame": "goal",

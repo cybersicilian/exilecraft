@@ -243,6 +243,7 @@ stump did nothing: a hole in every biome whose trees are a mod's. So each pack w
 3. **Art: the wood's own log textures**, as the vanilla stumps wear vanilla's (the stump is a log section, not our
    design like the crate), read from each log's model in its jar. Redwood's stump now wears redwood's log, not mangrove's.
 4. **Ledger**: a row per stump at its log's act; the twelve core stumps' gates now say "a crafting mat laid on a log".
+   Since 2026-12-02 a knife on the log's top makes it instead (DESIGN-CALLS "No crafting grid to start with"); the tags stay, read by `LogStumps`.
 
 ## Redwood's crate and the pack woods in the wood family (#1253)
 

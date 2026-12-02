@@ -6,8 +6,7 @@
   "steps": [
     {
       "items": [
-        "#exile_core:bark_strips",
-        "exile_core:crafting_mat",
+        "tconstruct:small_blade",
         "#minecraft:logs"
       ]
     },

@@ -24,7 +24,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
- * The hands-on side of crafting: the inventory's grid shrinks to its top-left cell, the crafting stump is worked
+ * The hands-on side of crafting: vanilla's 2x2 hand grid is shut, the crafting stump is worked
  * by using it (top face: the grid; sides: craft, or the recipe-card rack), and the vanilla crafting table no longer
  * opens (it is still made on a stump, as a part other recipes ask for). Interactions are claimed here, before
  * item use, so sneak-using a cell with coins in hand reaches the stump.
@@ -53,6 +53,7 @@ public final class CraftingEvents {
             if (cell == null) return;
             claim(event);
             if (!(player instanceof ServerPlayer sp) || !(level.getBlockEntity(pos) instanceof CraftingStumpBlockEntity stump)) return;
+            if (stump.justCut()) return;
             int r = cell[0], c = cell[1];
             if (!stump.owns(r, c)) {
                 if (sneak) stump.buy(sp, r, c);
@@ -80,7 +81,7 @@ public final class CraftingEvents {
         event.setCancellationResult(InteractionResult.SUCCESS);
     }
 
-    /** Every player (both sides, every time one is made) gets the one-cell grid. */
+    /** Every player (both sides, every time one is made) has vanilla's hand grid shut. */
     @SubscribeEvent
     public void onJoin(EntityJoinLevelEvent event) {
         if (event.getEntity() instanceof Player player) lockHandGrid(player.inventoryMenu);
@@ -88,7 +89,7 @@ public final class CraftingEvents {
 
     /**
      * Other menus that carry their own copy of the hand grid (Curios' inventory-with-accessories, which the pack opens
-     * in place of the vanilla inventory) get the same one cell, checked every tick on both sides because such a menu
+     * in place of the vanilla inventory) are shut the same way, checked every tick on both sides because such a menu
      * can rebuild its slots (a Curios page turn).
      */
     @SubscribeEvent
@@ -98,13 +99,14 @@ public final class CraftingEvents {
     }
 
     /**
-     * Locks every cell but the first of each 2x2 crafting grid in {@code menu}: the hand grid, wherever a menu shows
-     * it. Bigger grids (tables, stations) are left alone.
+     * Locks every cell of each 2x2 crafting grid in {@code menu}: the hand grid, wherever a menu shows it. Your own
+     * grid is {@link com.cybersicilian.exile_core.inventory.HandGrid}, which a perk opens. Bigger grids (tables,
+     * stations) are left alone.
      */
     static void lockHandGrid(AbstractContainerMenu menu) {
         for (int i = 0; i < menu.slots.size(); i++) {
             Slot old = menu.slots.get(i);
-            if (old instanceof LockedSlot || old instanceof ResultSlot || old.getContainerSlot() == 0) continue;
+            if (old instanceof LockedSlot || old instanceof ResultSlot) continue;
             if (!(old.container instanceof CraftingContainer grid) || grid.getWidth() != 2 || grid.getHeight() != 2) continue;
             LockedSlot locked = new LockedSlot(old.container, old.getContainerSlot(), old.x, old.y);
             locked.index = old.index;

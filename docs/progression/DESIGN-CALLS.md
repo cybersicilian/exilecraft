@@ -3575,6 +3575,8 @@ Ian's call: fluids keep their age, it averages out naturally, and age matters on
 
 ## The crafting stump comes from a mat, not a recipe (Ian, 30 Nov 2026)
 
+> Superseded 2026-12-02: the mat is cut and the stump is cut from a log with a knife ("No crafting grid to start with").
+
 The stump was one log in your own grid, and planks were one log on the stump: the same input for two results. Ian:
 make the stump a tangible interaction instead.
 
@@ -5571,3 +5573,24 @@ need some love", and "the body should change depending on what species you are".
    First Aid's six; a Coilkin's two legs are its upper and lower coils, a Mantlefolk's limbs its eight arms in fours.
    The HUD's small figure is the same for everyone.
 6. **The effects on you stand on the Body page** as the inventory tray draws them.
+
+## No crafting grid to start with (Ian, 2 Dec 2026)
+
+Ian: "I don't want the player to start with a crafting grid at all; they can unlock it from a skill. The intended
+progression would be to knap a knife and strip the top of a log to turn it into a crafting bench", and "breaking the
+log should drop a crafting stump".
+
+1. **Your own grid starts shut** (`CraftGrid.HAND_START` 0, `inventory/HandGrid`): nine cells and the result drawn
+   blocked, as everything you don't have yet is. Vanilla's 2x2 is shut wherever a menu still shows it.
+2. **Construction's Joinery (level 15) opens it, 2x2; Fine Work (70) makes it 3x3**, the two perks that grew it before.
+   Default: no new perk and no 1x1 step, since one cell is not worth a perk. Option: an earlier perk of its own, or
+   Bushcraft instead of Construction.
+3. **The stump is cut from a log**: a knife (`#exile_tinkers:carving_knives`; a bare knapped blade is the first) used on
+   the top of a log, not sneaking, turns it into that wood's crafting stump where it stands (`act0/StumpCut`,
+   `crafting/LogStumps`). It costs the knife one cut, and a log in its bark sheds its strip. Broken, it drops the
+   stump, cells kept.
+4. **The crafting mat is cut** (item, recipe, art): its one verb was this.
+5. **A bare hand still peels a log for bark.** It no longer leads to a bench; it stays for the bark binding and tanning.
+   Option: make bark a knife's work too.
+6. **Landfall's order follows**: An edge (knap a blade), then Somewhere to work (the stump), then Hafted (a Tinker
+   Station and a dagger, which An edge asked for before). 21 required nodes.

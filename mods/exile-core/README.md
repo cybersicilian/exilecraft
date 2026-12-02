@@ -313,10 +313,11 @@ in #37. Items without an `isValidRepairItem` material need a data-driven repair 
 
 ## Crafting at Act 0 (issue #20)
 
-`crafting/` (registered by `CraftingRegistry.init`). Your own grid is one cell: the inventory's 2x2 keeps only its
-top-left slot (the other three are inactive and drawn as inlaid wood). A log there makes planks; a bark strip (peeled
-from a log bare-handed) makes a crafting mat, and the mat used on top of a log turns it into a crafting stump
-(`CraftingMatItem`; the stump has no recipe). One stump block
+`crafting/` (registered by `CraftingRegistry.init`). You start with no grid of your own (Ian, 2026-12-02): vanilla's 2x2
+is shut, and `inventory/HandGrid` starts at ring 0, drawn blocked, until Construction's Joinery opens it 2x2 and Fine
+Work 3x3 (`hand_grid.ring` grants). The first bench is a knife used on the top of a log, which turns it into that
+wood's crafting stump (`LogStumps`; the knife's side is Exile Tinkers' `act0/StumpCut`; the stump has no recipe and
+drops itself). One stump block
 per wood (`CraftingRegistry.WOODS`; assets and data from `tools/gen_crafting_stumps.py`). The stump is worked in the
 world, not in a menu: its 3x3 grid is inlaid on its top (`StumpRenderer`), starting with the 2x2.
 

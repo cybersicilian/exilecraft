@@ -1641,12 +1641,6 @@
       "change": "keep"
     },
     {
-      "id": "exile_core:crafting_mat",
-      "act": 0,
-      "change": "keep",
-      "station": "exile_core:hand"
-    },
-    {
       "id": "exile_core:crimson_crafting_stump",
       "act": 4,
       "change": "keep"

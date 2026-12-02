@@ -18,10 +18,10 @@ class CarryRoomTest {
     }
 
     @Test
-    void carpentryGrowsYourOwnGridToThreeByThree() {
-        assertEquals(1, CraftGrid.handRing(0));
-        assertEquals(2, CraftGrid.handRing(1));
-        assertEquals(3, CraftGrid.handRing(2));
+    void carpentryOpensYourOwnGridAndGrowsItToThreeByThree() {
+        assertEquals(0, CraftGrid.handRing(0), "no grid of your own until a perk opens it");
+        assertEquals(2, CraftGrid.handRing(2), "Joinery");
+        assertEquals(3, CraftGrid.handRing(3), "and Fine Work");
         assertEquals(CraftGrid.HAND_MAX, CraftGrid.handRing(9));
         assertEquals(3, CraftGrid.ringOf(2, 0), "the 3x3's bottom row is ring 3");
     }

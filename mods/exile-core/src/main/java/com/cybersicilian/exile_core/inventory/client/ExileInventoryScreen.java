@@ -69,6 +69,7 @@ public final class ExileInventoryScreen extends AbstractContainerScreen<ExileInv
         for (int i = menu.packSize(); i < PackRows.MAX; i++) {
             each.at(packX(i), packY(i), menu.packSize() == 0 ? "exile_core.inventory.pack_none" : "exile_core.inventory.pack_more");
         }
+        if (menu.handRing() == 0) each.at(RESULT_X, RESULT_Y, "exile_core.inventory.hand_grid");
         for (int r = 0; r < CRAFT_SIZE; r++) {
             for (int c = 0; c < CRAFT_SIZE; c++) {
                 if (CraftGrid.ringOf(r, c) > menu.handRing()) each.at(CRAFT_X + c * SLOT, CRAFT_Y + r * SLOT, "exile_core.inventory.hand_grid");

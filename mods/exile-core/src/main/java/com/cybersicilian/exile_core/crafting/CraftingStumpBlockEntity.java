@@ -62,6 +62,9 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
      * renderer lifts the last-seen grid items into the result (crafting/client/StumpRenderer).
      */
     private int crafts;
+    /** Game time the stump was cut from its log, and the ticks its top then takes nothing ({@link #cutNow}). */
+    private long cutAt;
+    private static final int CUT_REST = 10;
 
     public CraftingStumpBlockEntity(BlockPos pos, BlockState state) {
         super(CraftingRegistry.STUMP_BE.get(), pos, state);
@@ -101,6 +104,11 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
     /** The last recipe worked on this stump, or null. */
     @Nullable
     public net.minecraft.resources.ResourceLocation last() { return last; }
+
+    /** Cut from a log this moment (never saved): the use that cut it, still held, must not lay the knife on the grid. */
+    void cutNow() { cutAt = level == null ? 0 : level.getGameTime(); }
+
+    boolean justCut() { return level != null && cutAt > 0 && level.getGameTime() - cutAt < CUT_REST; }
 
     boolean gridEmpty() {
         for (ItemStack s : items) if (!s.isEmpty()) return false;

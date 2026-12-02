@@ -57,10 +57,10 @@
         {
           "id": "joinery",
           "name": "Joinery",
-          "text": "furniture without nails, which can be lifted and moved whole; your own crafting grid grows to 2x2",
+          "text": "furniture without nails, which can be lifted and moved whole; opens your own crafting grid, 2x2",
           "level": 15,
           "grants": {
-            "hand_grid.ring": 1
+            "hand_grid.ring": 2
           }
         },
         {

@@ -240,7 +240,7 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | UNCHECKED | `exile_core:food` | `farm_and_charm:kitchen` | yeast in every keg ferment; wild nettle in nettle beer | our mods' recipes are not indexed |
 | UNCHECKED | `exile_core:heater` | `createaddition:rolling` | two copper spools, the coil | our mods' recipes are not indexed |
 | UNCHECKED | `exile_core:heater` | `tfmg:industry` | fireproof bricks, the lining | our mods' recipes are not indexed |
-| UNCHECKED | `exile_core:stations` | `exile_tinkers:act0_tools` | a bark strip makes the crafting mat that turns a log into its crafting stump; two tan a barked hide | our mods' recipes are not indexed |
+| UNCHECKED | `exile_core:stations` | `exile_tinkers:act0_tools` | a knapped knife cuts the top of a log into its crafting stump; two bark strips tan a barked hide | our mods' recipes are not indexed |
 | UNCHECKED | `exile_tinkers:act0_tools` | `exile_core:pottery` | copper cast in moulds | our mods' recipes are not indexed |
 | UNCHECKED | `exile_tinkers:assembly` | `butterflies:bugs` | silk moth silk in the Hexalia prefabs | our mods' recipes are not indexed |
 | UNCHECKED | `exile_tinkers:assembly` | `hexalia:herbcraft` | Hexalia's herbs, resin, element nodes and celestial crystal are the fittings of its twenty prefabs (the athame first, #1497) | our mods' recipes are not indexed |

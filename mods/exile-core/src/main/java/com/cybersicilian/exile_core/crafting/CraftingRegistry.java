@@ -33,8 +33,8 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
- * Crafting by grid (design: Crafting, The grid; issues #20, #700): your own grid shrinks to one cell, a log in it makes
- * a crafting stump, and the stump's 2x2 grows to 3x3 a coin-bought cell at a time; the workbench, engineering bench
+ * Crafting by grid (design: Crafting, The grid; issues #20, #700): you start with no grid of your own; a knife on the
+ * top of a log makes it a crafting stump ({@link LogStumps}), and the stump's 2x2 grows to 3x3 a coin-bought cell at a time; the workbench, engineering bench
  * and grand assembly table grow on to 4x4, 5x5 and 6x6, and recipes up to 6x6 ({@code exile_core:shaped}) need them. Recipes are assigned to stations by
  * data ({@link StationAssignments}), and the recipe-card rack crafts from storage in reach ({@link RecipeRack}).
  * Registered from ExileCore's constructor with one call.
@@ -45,7 +45,7 @@ public final class CraftingRegistry {
     /**
      * Every wood with a stump (logical completion): vanilla's eleven, then the pack's own; the pack's third-party woods
      * follow in {@link PackWoodStumps} (generated, #1024). A stump block is registered even when its wood's mod is
-     * absent; its source, a crafting mat laid on a log ({@link CraftingMatItem}), reads {@code exile_core:stump_logs/<wood>}.
+     * absent; its source, a log cut with a knife ({@link LogStumps}), reads {@code exile_core:stump_logs/<wood>}.
      */
     public static final List<String> WOODS = List.of("oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove",
             "cherry", "crimson", "warped", "bamboo", "redwood",
@@ -84,9 +84,6 @@ public final class CraftingRegistry {
      * (Act 4), grand assembly table 6x6 (Act 7); and the Arcana bench, the study's 3x3 for magic (Act 1). Each is a
      * {@link CraftingStumpBlock} of its {@link StationKind}.
      */
-    /** The crafting mat: a bark strip in your own grid, laid on a log to make the stump ({@link CraftingMatItem}). */
-    public static final DeferredItem<CraftingMatItem> CRAFTING_MAT = ITEMS.registerItem("crafting_mat", CraftingMatItem::new);
-
     public static final Map<StationKind, DeferredBlock<CraftingStumpBlock>> STATIONS = new LinkedHashMap<>();
     public static final Map<StationKind, DeferredItem<BlockItem>> STATION_ITEMS = new LinkedHashMap<>();
 
@@ -134,7 +131,6 @@ public final class CraftingRegistry {
         COMPONENTS.register(modBus);
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() != CreativeModeTabs.FUNCTIONAL_BLOCKS) return;
-            e.accept(CRAFTING_MAT.get());
             for (DeferredItem<BlockItem> item : STUMP_ITEMS.values()) e.accept(item.get());
             for (DeferredItem<BlockItem> item : STATION_ITEMS.values()) e.accept(item.get());
             e.accept(PREP_TABLE_ITEM.get());

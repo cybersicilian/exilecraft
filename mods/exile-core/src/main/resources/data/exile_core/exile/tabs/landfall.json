@@ -11,9 +11,10 @@
     "exile_core:landfall/camp",
     "exile_core:landfall/lore",
     "exile_core:landfall/hum",
+    "exile_core:landfall/edge",
     "exile_core:landfall/stump",
     "exile_core:landfall/twist",
-    "exile_core:landfall/edge",
+    "exile_core:landfall/hafted",
     "exile_core:landfall/bound",
     "exile_core:landfall/fire",
     "exile_core:landfall/keep",
@@ -46,9 +47,10 @@
     "exile_core:landfall/awake",
     "exile_core:landfall/hands",
     "exile_core:landfall/first_night",
+    "exile_core:landfall/edge",
     "exile_core:landfall/stump",
     "exile_core:landfall/twist",
-    "exile_core:landfall/edge",
+    "exile_core:landfall/hafted",
     "exile_core:landfall/bound",
     "exile_core:landfall/fire",
     "exile_core:landfall/keep",
@@ -75,14 +77,16 @@
     "exile_core:landfall/first_night": [
       "exile_core:first_night"
     ],
+    "exile_core:landfall/edge": [
+      "exile_core:first_knap_stone"
+    ],
     "exile_core:landfall/stump": [
       "exile_core:first_stump"
     ],
     "exile_core:landfall/twist": [
       "exile_core:first_plant_fibre"
     ],
-    "exile_core:landfall/edge": [
-      "exile_core:first_knap_stone",
+    "exile_core:landfall/hafted": [
       "exile_core:first_tool_head"
     ],
     "exile_core:landfall/bound": [

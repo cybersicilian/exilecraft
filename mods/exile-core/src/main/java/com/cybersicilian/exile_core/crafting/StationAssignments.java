@@ -50,7 +50,7 @@ import net.minecraft.world.level.Level;
  */
 public final class StationAssignments extends SimpleJsonResourceReloadListener {
     public static final StationAssignments INSTANCE = new StationAssignments();
-    /** Your own grid: the inventory's one cell (and any vanilla crafting menu, which counts as no station). */
+    /** Your own grid: the inventory's, once a perk opens it (and any vanilla crafting menu, which counts as no station). */
     public static final ResourceLocation HAND = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "hand");
     public static final ResourceLocation STUMP = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "crafting_stump");
     /** The kitchen's prep table: dishes, by food tier (its station file). */
