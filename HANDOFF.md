@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 11:11 MST, by local-agent-mode-eng-journal: Ian asked what flora, fauna and minerals could still beautify the natural world, then "Write up all 11": issues #1775 to #1785 filed, the call and its defaults in docs/progression/design-calls-biomes.md. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 11:13 MST, by local-agent-mode-eng-journal: The SpacetimeDB module and the game's link work on a local server: history, seasons, deeds, cut link, rewind, kept-apart identities (#1755). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -42,7 +42,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `libs/exile-rules/`: the pack's pure rules in plain Java (XP curve, calories and stomach, spoilage, crafting grid cells, room scan, home score,
   multiplier, scaling, coins, inventory). No Minecraft classes; tested with `cd libs/exile-rules && ../../gradlew test`.
   Exile Core compiles these sources into its jar (`srcDir` in its `build.gradle`).
-- `libs/exile-sim/`: the simulation in Rust, outside Gradle: `rules` (its README; `cargo test`), `view` (its web page, `preview.sh`) and the finished `spike`.
+- `libs/exile-sim/`: the simulation in Rust, outside Gradle: `rules` (`cargo test`), `module` (the SpacetimeDB database; `local.sh`), `view` (its web page, `preview.sh`) and the finished `spike`. The game's half: `rules.sim` in `libs/exile-rules`, `exile_core/sim/`.
 - `mods/exile-commons/`: settlements, market, coins, townspeople, chunk keeping (see its README). First slice merged
   2026-11-28: builds and passes 25 tests on the Mac; not yet run in a server (#24).
 - `mods/oritech/`: our private Oritech fork (upstream 1.2.15, CC0), its own Gradle build: `cd mods/oritech && ./gradlew :neoforge:build` (about 5 min warm; `:neoforge:runServer` boots in about 3 min, run dir `neoforge/run`, gitignored). FORK.md lists every pack change. Recipe cuts for Oritech live in `user/Ian`'s `datapacks/exile-progression`, not in the fork.
@@ -66,23 +66,19 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2026-12-02: **The simulation's SpacetimeDB module and the game's link work against a local server** (Ian: "Yes, start #1755"; 2da37f5c, caeca86a, [#1755](https://github.com/cybersicilian/exilecraft/issues/1755); [spacetime.md](docs/spacetime.md)): `SimLiveTest` and `check.py` pass through `libs/exile-sim/module/local.sh`. Off by default; no world uses it yet, not booted, nothing on Maincloud.
+
 2026-12-02: **A playtest server runs main** (Ian: "no more boot checks, get this all composited, and then running on a server"; [#1354](https://github.com/cybersicilian/exilecraft/issues/1354)): `pack-run/playtest/server`, port 25565, up since 10:28 on fe23617f, after one full `buildMods` (unit tests pass); its first start crashed building the Foundry (Dusty Decorations' papers, fixed in fe23617f) and the second built it; fresh world `playtest`, RogueAustralian opped, the diegetics kit loaded, e4mc's tunnel off. Leave it up: Ian asked for it. `pack/tools/play-server.sh` syncs and starts it, `stop`, `cmd TEXT`. `fg27-test-all` was installed from the same jars. Ian's first client launch crashed at start (`Ae2Pages.Facades` read AE2 items before they were registered, from 22a0edd1; fixed, the rebuilt exile_core is in the instance); no client has joined yet: the server refused Ian's first try at 10:49 because the instance still had `jd_resource_nodes.jar`, cut on 30 Nov (`install-instance.sh` never removed our dropped jars; it does now, by `mods/.exile-ours`; the jar moved to `.jar-backups` at 11:07; no join seen since). While it runs it holds the game slot. Not landed: the story-events WIP in `.claude/worktrees/quizzical-knuth-aa93e4` ([#1649](https://github.com/cybersicilian/exilecraft/issues/1649)).
 
 2026-12-02: **EMI is out; the Ledger is the recipe viewer** (Ian; 22a0edd1, 4beab46c, [#1758](https://github.com/cybersicilian/exilecraft/issues/1758); DESIGN-CALLS § The Ledger's recipes): Craft has Catalogue, Recipes and Plan; R, U and A work over a slot; JEI only reads the other mods' plugins, with no screen of its own. Built with tests; **not seen in a client** (Ian stopped all tours).
 
 2026-12-02: **Screens, HUD and tooltips have the dusk look** (Ian: "more RPG", "simpler; more aesthetic"; e7d3cc51, 13431f2a, [#1769](https://github.com/cybersicilian/exilecraft/issues/1769); [feedback.md](docs/feedback.md) § The look of a screen): grey GUI textures are inked at load, a crown of thin bars over the hotbar, rank marks, cards that nest on Alt and compare gear, a boss bar, a portrait dialogue box. Partly seen in a client; Ian then stopped all tours (10:13), so start none until he says. On the connecting screen Cancel stays under the status in a tall window (`ui/client/ConnectCancel`); in `fg27-test-all` since 11:08, not seen yet.
 
-2026-12-02: **Every skill, perk, level unlock, bonus and boon has its own drawn icon** (Ian: "Each skill should have an individual icon of course"; 6cbd0728, 2ac14812, 4edeb6ec, [#740](https://github.com/cybersicilian/exilecraft/issues/740)): 2,070 sprites from `tools/skills/skill_icons.py` (`--check` passes: none missing, shared or stale); the stand-in items are gone. Builds; **not seen in a client yet**.
-
-2026-12-02: **Twelve superskills hold the skills in groups** (Ian; ee55f626, 3c763aea, [#1761](https://github.com/cybersicilian/exilecraft/issues/1761); [superskills.md](docs/progression/superskills.md)): XP, learning, head starts and three perks each; one Skills page in the Ledger. Its 11 GameTests pass; no client look yet.
-
 2026-12-02: **The Bestiary has every creature, and every Ledger list searches and filters** (Ian; 5c1557ef, 143a7d55, f6658f52, [#242](https://github.com/cybersicilian/exilecraft/issues/242); [bestiary.md](docs/bestiary.md)): 975 pages (322 critters, own filter; forms count for their species) with accounts and notes. The notes are anatomical highlights under plain, shared part names, in the Herbarium and Lapidary too (Ian; 7436df9d, 85ff0971). The page was seen in a client at 08:17; the fixes since (9aa8d72f: notes beside their parts, inked leaders, boxes that fit what is drawn), traits, folds and critters were not: Ian stopped all tours (10:13). Guessed facts: [#1766](https://github.com/cybersicilian/exilecraft/issues/1766).
-
-2026-12-02: **Waiting for a build slot is cheap** (c5c385a1, [#1706](https://github.com/cybersicilian/exilecraft/issues/1706)): eight waiting builds start 5 processes a second, not 100. Same rules and messages; `python3 tools/game-slot/test_build_slot.py` passes.
 
 Still true from the entries moved below: cut-id pruning is off (`unload.json` `enabled: []`) until [#1297](https://github.com/cybersicilian/exilecraft/issues/1297)'s keep list is booted, and 103 issues whose code is on `main` wait on a boot ([#1506](https://github.com/cybersicilian/exilecraft/issues/1506)).
 
-**Older entries of 1 and 2 Dec, a file per pass:** parts 21 to 75 of [docs/handoff/pack-state/](docs/handoff/pack-state/), newest last; `grep -rn <word> docs/handoff/pack-state/` finds one.
+**Older entries of 1 and 2 Dec, a file per pass:** parts 21 to 76 of [docs/handoff/pack-state/](docs/handoff/pack-state/), newest last; `grep -rn <word> docs/handoff/pack-state/` finds one.
 
 **Systems built earlier, waiting on a client look:** skills, meals, coins and shops, townsfolk, invasions, the Resonant Art, turrets, weather, irrigation, wires and the aesthetic pass; the list with its issues is in [docs/handoff/systems-awaiting-client-look.md](docs/handoff/systems-awaiting-client-look.md).
 
@@ -103,7 +99,8 @@ Still true from the entries moved below: cut-id pruning is off (`unload.json` `e
 - Agents (one game slot): [#1737](https://github.com/cybersicilian/exilecraft/issues/1737) small: look at the card rack and the tally board in a client; done when each check on the issue is seen or has its own issue.
 - Agents (one game slot): [#1688](https://github.com/cybersicilian/exilecraft/issues/1688) small: boot the local sky; done when each check on the issue is seen or has its own issue.
 - Agents: [#1689](https://github.com/cybersicilian/exilecraft/issues/1689) medium (no game): our night systems (storm nights, invasions, vermin, raids, forms, town schedules) read the sun over their place, not the world clock; done when each reads `LocalSky` or is listed in docs/sky.md as on the world clock.
-- Agents: [#1755](https://github.com/cybersicilian/exilecraft/issues/1755) large (no game at first): the SpacetimeDB module and the game's link; done as the issue says.
+- Agents: [#1421](https://github.com/cybersicilian/exilecraft/issues/1421) large: history at world creation through `ExileServices.sim()` (on from a local server); done as the issue says. Then [#1423](https://github.com/cybersicilian/exilecraft/issues/1423), the live season.
+- Agents: [#1773](https://github.com/cybersicilian/exilecraft/issues/1773) small (Ian picks the rule): who may make worlds, before Maincloud; done when `check.py` proves it.
 - Agents: [#1656](https://github.com/cybersicilian/exilecraft/issues/1656) large (no game; live run needs `ANTHROPIC_API_KEY` on the server): the `Writer` contract and fact check, the Claude adapter and `ExileServices.ai()`; done when a fake writer's invented name is turned down, a keyed run keeps one questline, and a keyless run is clean.
 - Agents: [#1698](https://github.com/cybersicilian/exilecraft/issues/1698) large (pure part first): events from ties and the season's ledger, letters with replies; it stages plots' signs and strikes on players. Done when a pure test turns a history plus ties into a season within budget, and one letter is answered in game. Then [#1716](https://github.com/cybersicilian/exilecraft/issues/1716) medium: ties and epithets in play.
 - Agents: [#1687](https://github.com/cybersicilian/exilecraft/issues/1687) medium (no game): capital loot tables by room kind at each ring's act, then regen; done when `regen.sh --check` passes.
@@ -117,7 +114,7 @@ Still true from the entries moved below: cut-id pruning is off (`unload.json` `e
 - Human (Ian): [#1734](https://github.com/cybersicilian/exilecraft/issues/1734) small: judge the new Exploration pace (52f30e34) on the server.
 - Human (Ian): [#1600](https://github.com/cybersicilian/exilecraft/issues/1600) small: climate by latitude on the sphere, or per act (default).
 - Human (Ian): [#1391](https://github.com/cybersicilian/exilecraft/issues/1391) medium: the 2026-12-01 audit's calls (HV wires, machine upgrades, emeralds in treasure, chicken boxes, magnets, source gem, rose gold, duratium).
-- Blocked: [#1677](https://github.com/cybersicilian/exilecraft/issues/1677) large: ledger sites built as structures in game, after [#1421](https://github.com/cybersicilian/exilecraft/issues/1421) runs the history at world creation; then [#1694](https://github.com/cybersicilian/exilecraft/issues/1694) medium: the pack's beast roster as data, live beasts, raids near players.
+- Blocked: [#1677](https://github.com/cybersicilian/exilecraft/issues/1677) large: ledger sites built as structures in game, after #1421; then [#1694](https://github.com/cybersicilian/exilecraft/issues/1694) medium: the pack's beast roster as data, live beasts, raids near players.
 
 The rest of the ranked list, with each item's done-criteria: [docs/handoff/triage-backlog.md](docs/handoff/triage-backlog.md). Every open item is a line in Open work.
 
@@ -187,7 +184,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - [#1464](https://github.com/cybersicilian/exilecraft/issues/1464) Via Romana town roads: the in-game check.
 - [#1520](https://github.com/cybersicilian/exilecraft/issues/1520) Systema: re-run the creature audit with `--log` after the next full pack boot (six mods pinned 2026-12-01 unscanned).
 - [#1641](https://github.com/cybersicilian/exilecraft/issues/1641) Calendar feasts do their verbs ([calendar.md](docs/calendar.md)).
-- [#1442](https://github.com/cybersicilian/exilecraft/issues/1442) The simulation on SpacetimeDB ([spacetime.md](docs/spacetime.md)): #1755 module and link, #1756 story rules, #1757 unloaded factory lines; #1421 and #1423 wait for #1755. [#1770](https://github.com/cybersicilian/exilecraft/issues/1770) the web view: recorded histories done, a live world with #1755.
+- [#1442](https://github.com/cybersicilian/exilecraft/issues/1442) The simulation on SpacetimeDB ([spacetime.md](docs/spacetime.md)): module and link done; #1756 story rules, #1757 unloaded factory lines, [#1773](https://github.com/cybersicilian/exilecraft/issues/1773) who may make worlds, [#1774](https://github.com/cybersicilian/exilecraft/issues/1774) copied saves. [#1770](https://github.com/cybersicilian/exilecraft/issues/1770) the web view: recorded histories done, a live world next.
 - [#1418](https://github.com/cybersicilian/exilecraft/issues/1418) Realms epic ([realms.md](docs/realms.md)), phases #1419-#1428; #1459 regional staples into towns; #1634, #1674, #1677, #1694, #1730 lore and places ([lore-generation.md](docs/lore-generation.md)).
 - [#1649](https://github.com/cybersicilian/exilecraft/issues/1649) Exile AI epic ([exile-ai.md](docs/exile-ai.md)): #1655 director, #1695 adapt and #1680 places (landed), #1696 player ties and epithets (landed; in play #1716), #1697 plots (landed), #1702 usurp, sway and slander plots, #1698 events and letters, #1699 road encounters, #1656 service (writer, fact check, `ExileServices.ai()`), #1658 fleshing, #1660 undertakings in play, #1662 deeds and seasonal events, #1664 the saga, #1729 variety (landed; in play #1732), #1665 DF yardstick (needs a DF legends export); from RimWorld: #1718 one pace, #1719 riches and #1720 breaks (landed), #1721 townsfolk with a past (after #1421).
 - [#1722](https://github.com/cybersicilian/exilecraft/issues/1722) Skald, the quest language ([quest-script.md](docs/quest-script.md)): [#1723](https://github.com/cybersicilian/exilecraft/issues/1723) P0, the rest in the epic.
@@ -244,7 +241,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 11:11 MST** · local-agent-mode-eng-journal · `h-fea2f1` — Ian asked what flora, fauna and minerals could still beautify the natural world, then "Write up all 11": issues #1775 to #1785 filed, the call and its defaults in docs/progression/design-calls-biomes.md. **Next:** None is started or ranked in Triage. **Issues:** opened #1775, #1776, #1777, #1778, #1779, #1780, #1781, #1782, #1783, #1784, #1785.
+- **2026-12-02 11:13 MST** · local-agent-mode-eng-journal · `h-db58b1` — The SpacetimeDB module and the game's link work on a local server: history, seasons, deeds, cut link, rewind, kept-apart identities (#1755). **Next:** #1421 history at world creation through ExileServices.sim(), then #1423. **Issues:** opened #1773, #1774; closed #1755.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
