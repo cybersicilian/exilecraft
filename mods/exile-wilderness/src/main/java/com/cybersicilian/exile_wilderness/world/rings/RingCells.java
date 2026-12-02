@@ -20,9 +20,9 @@ import java.util.function.ToDoubleFunction;
 public class RingCells implements Cells {
     /**
      * Bumped when cell keys or the climate the niches sample change meaning, so a level's RingCache sites its anchors
-     * again. 2: cells on the sphere (#1615). 3: climate sampled on the ball (#1614).
+     * again. 2: cells on the sphere (#1615). 3: climate sampled on the ball (#1614). 4: niches weigh ball area (#1639).
      */
-    static final int GEOMETRY = 3;
+    static final int GEOMETRY = 4;
 
     final long seed;
     final int cellSize;

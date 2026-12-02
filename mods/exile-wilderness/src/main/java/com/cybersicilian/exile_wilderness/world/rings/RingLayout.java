@@ -71,6 +71,11 @@ public final class RingLayout extends RingCells {
 
     final Sharing sharing;
 
+    /** The rings, centre out (read-only). */
+    public List<Ring> rings() {
+        return java.util.Collections.unmodifiableList(rings);
+    }
+
     RingLayout(long seed, int cellSize, int warp, double sphereRadius, int unlistedFrom, int anchorsPerBiome,
             List<Ring> rings) {
         this(seed, cellSize, warp, sphereRadius, unlistedFrom, anchorsPerBiome, rings, Sharing.OFF);

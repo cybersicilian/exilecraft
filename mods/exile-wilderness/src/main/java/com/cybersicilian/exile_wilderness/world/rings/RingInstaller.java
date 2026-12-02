@@ -119,7 +119,7 @@ public final class RingInstaller {
             }
             int sampleRadius = Math.max(borderRadius, list.isEmpty() ? 0 : list.get(list.size() - 1).outer());
             rings.setNiches(RingNiches.sample(rings.delegate(), level.getChunkSource().randomState().sampler(),
-                    sampleRadius, 384, b -> rings.kindOf(b) != RingBiomeSource.Kind.PASS));
+                    sampleRadius, 384, sea.on() ? sea.sphere() : 0, b -> rings.kindOf(b) != RingBiomeSource.Kind.PASS));
             ExileWilderness.LOGGER.info("Overworld rings: {} biome niches sampled in {} ms.", rings.niches().size(),
                     (System.nanoTime() - t0) / 1_000_000);
             t0 = System.nanoTime();
