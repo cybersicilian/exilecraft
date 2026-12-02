@@ -289,6 +289,8 @@ dependencies {
     // recipes the Ledger shows (#1758); its own screens stay off. Optional: only compat/jei names its classes.
     compileOnly 'maven.modrinth:u6dRKJwZ:Eynzc0hl'
     localRuntime 'maven.modrinth:u6dRKJwZ:Eynzc0hl'
+    // MezzConfig 0.7.1 (7tEfOcA7, V6oWFnxW: pack/mods/mezzconfig.pw.toml), which JEI needs at runtime.
+    localRuntime 'maven.modrinth:7tEfOcA7:V6oWFnxW'
     // In the dev run only with -PwithRamps (runs RecipeRackGameTest's ramp case, #398): Exile Ramps' jar, built first
     // with `./gradlew :exile-ramps:jar`. Core never compiles against Ramps; the rack reads its recipe like any other.
     if (project.hasProperty('withRamps')) {

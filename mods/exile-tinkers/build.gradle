@@ -113,6 +113,8 @@ dependencies {
     // JEI 19.76.1.484 (Modrinth u6dRKJwZ, version Eynzc0hl: the file pack/mods/jei.pw.toml pins), dev runtime only: the
     // other mods' recipes in the Ledger (Core's compat/jei).
     localRuntime 'maven.modrinth:u6dRKJwZ:Eynzc0hl'
+    // MezzConfig 0.7.1 (7tEfOcA7, V6oWFnxW), which JEI needs at runtime.
+    localRuntime 'maven.modrinth:7tEfOcA7:V6oWFnxW'
 
     // Guns (docs/guns-and-brewing.md): Iron's Arms 'n Artifice 1.2.0 (Modrinth yOy4oSzi, version ulTMIOdu) and NTGL
     // 3.2.0 (5m2kV8xK, zd7xJnqO), the files pack/mods pins. Optional: only compat/irons and compat/ntgl name their
