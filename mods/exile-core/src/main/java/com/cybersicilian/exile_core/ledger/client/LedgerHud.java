@@ -37,7 +37,7 @@ public final class LedgerHud {
     static Line training;
     static Ledger.Hud hud = Ledger.Hud.EMPTY;
     static long remindUntil, noteUntil;
-    /** A note was written and the Diary has not been opened since: the inventory ribbon shows a quill dot. */
+    /** A note was written and the Diary has not been opened since: the inventory's button shows a pale gem. */
     static boolean notesUnread;
 
     private LedgerHud() {}

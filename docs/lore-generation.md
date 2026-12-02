@@ -123,7 +123,8 @@ the settlement. What the history makes today:
   fall, the realm that still holds the land sends settlers back, full or not, before it reaches for new land. They
   build on no ruin within living memory (30 years, the director's) and on none a beast dens in, so a fresh ruin stays
   a place to find; a forgotten one is a site like any other, and the realm's own is the first it goes back to.
-  `RealmSitesTest` holds featured 300-year histories on 40 lands (seeds 1 to 3) to 3 to 15 ruins each.
+  `RealmSitesTest` holds featured 300-year histories on 40 lands to 2 to 10 ruins a world over seeds 1 to 16, since
+  one seed's count is chaotic; a world whose sackers win little from strangers' small places leaves few (#1730).
 - **Heirlooms** lost in a siege or a mishap lie in the site where it happened (`Artifact.lostIn`).
 - **Names with eras** (#1678): seats, hamlets, order houses and shrines are named by their builders when made; a
   town taken by another people gets their name for it (`SiteRenamed`). The ledger keeps only who named it and when;
