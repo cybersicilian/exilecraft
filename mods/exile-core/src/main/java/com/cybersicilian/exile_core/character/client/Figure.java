@@ -1,14 +1,17 @@
 package com.cybersicilian.exile_core.character.client;
 
 import com.cybersicilian.exile.rules.character.Appearance;
+import com.cybersicilian.exile.rules.look.Build;
 import com.cybersicilian.exile.rules.look.LookKit;
 import com.cybersicilian.exile_core.look.client.WornMesh;
+import com.cybersicilian.exile_core.mixin.character.PlayerInfoAccessor;
 import com.cybersicilian.exile_core.vanity.VanityItems.Place;
 import com.cybersicilian.exile_core.vanity.client.ClothesLayer;
 import com.cybersicilian.exile_core.vanity.client.CloakLayer;
 import com.mojang.blaze3d.platform.Lighting;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.client.Minecraft;
@@ -42,6 +45,8 @@ final class Figure {
     private static PlayerModel<LivingEntity> wide, slim;
     /** Degrees the figure is turned from facing the viewer; dragging changes it. */
     float yaw = -20;
+    /** Each species' picture. */
+    private static final Map<String, Appearance> PORTRAITS = new HashMap<>();
     /** The look last drawn and its overlays as a mesh. */
     private Appearance meshed;
     private @Nullable WornMesh overlays;
@@ -61,28 +66,28 @@ final class Figure {
         Minecraft mc = Minecraft.getInstance();
         var uuid = mc.getUser().getProfileId();
         PlayerInfo info = mc.getConnection() == null ? null : mc.getConnection().getPlayerInfo(uuid);
-        return info != null ? info.getSkin() : DefaultPlayerSkin.get(uuid);
+        return info != null ? ((PlayerInfoAccessor) info).exile$ownSkin().get() : DefaultPlayerSkin.get(uuid);
     }
 
     /**
      * Draws a look in its clothes with its feet at ({@code cx}, {@code feetY}), a Human standing {@code tall} pixels,
      * scaled by the species' {@code scale}; {@code mx}/{@code my} is the pointer the head follows.
      */
-    void render(GuiGraphics g, Appearance look, Map<Place, ItemStack> clothes, int cx, int feetY, int tall, float scale,
-                int mx, int my, float age) {
+    void render(GuiGraphics g, Appearance look, Build build, Map<Place, ItemStack> clothes, int cx, int feetY, int tall,
+                float scale, int mx, int my, float age) {
         plinth(g, cx, feetY, tall);
         if (!look.equals(meshed)) {
             meshed = look;
             overlays = SleeperSkins.image(look, ownSkin().texture()).map(i -> WornMesh.overlays(i, look.slender())).orElse(null);
         }
         int headY = (int) (feetY - tall * scale * 0.9f);
-        draw(g, body(look, overlays), clothes, cx, feetY, tall / HEIGHT * scale, yaw, Mth.clamp((mx - cx) / 60f, -0.8f, 0.8f),
+        draw(g, body(look, overlays), build, clothes, cx, feetY, tall / HEIGHT * scale, yaw, Mth.clamp((mx - cx) / 60f, -0.8f, 0.8f),
                 Mth.clamp((my - headY) / 90f, -0.5f, 0.5f), age);
     }
 
     /** What a cell shows of a look ({@code LookKit.Slot#view}): pixels a block is drawn at and the height at its middle. */
     private enum View {
-        HEAD(1.35f, 1.66f, -28), BODY(0.5f, 0.93f, -24), BACK(0.56f, 0.98f, 150);
+        HEAD(1.35f, 1.66f, -28), PORTRAIT(1.25f, 1.72f, -28), BODY(0.5f, 0.93f, -24), BACK(0.56f, 0.98f, 150);
 
         private final float zoom, middle, yaw;
 
@@ -102,18 +107,30 @@ final class Figure {
     }
 
     /** Draws the part of a look a slot is seen on in a cell at ({@code x}, {@code y}). */
-    static void cell(GuiGraphics g, Appearance look, String slotView, int x, int y, int w, int h) {
-        View v = View.of(slotView);
+    static void cell(GuiGraphics g, Appearance look, Build build, String slotView, int x, int y, int w, int h) {
+        cell(g, look, build, View.of(slotView), x, y, w, h);
+    }
+
+    /** A species' picture in a list, 16 pixels square: the head of its {@link LookKit#portrait}. */
+    static void portrait(GuiGraphics g, String species, int x, int y) {
+        cell(g, PORTRAITS.computeIfAbsent(species, Draft.kit()::portrait), Draft.kit().form(species).build(), View.PORTRAIT, x, y, 16, 16);
+    }
+
+    /** The portraits are the kit's: forgotten when it reloads. */
+    static void forgetPortraits() { PORTRAITS.clear(); }
+
+    private static void cell(GuiGraphics g, Appearance look, Build build, View v, int x, int y, int w, int h) {
         float px = h * v.zoom;
         g.enableScissor(x, y, x + w, y + h);
-        draw(g, body(look, null), Map.of(), x + w / 2f, y + h / 2f + v.middle * px, px, v.yaw, 0, 0, 0);
+        draw(g, body(look, null), build, Map.of(), x + w / 2f, y + h / 2f + (v == View.BODY ? v.middle : v.middle - build.neck() / 17) * px, px,
+                v.yaw, 0, 0, 0);
         g.disableScissor();
     }
 
-    private static void draw(GuiGraphics g, Body b, Map<Place, ItemStack> clothes, float cx, float feetY, float px, float yaw,
+    private static void draw(GuiGraphics g, Body b, Build build, Map<Place, ItemStack> clothes, float cx, float feetY, float px, float yaw,
                              float headYaw, float headPitch, float age) {
         PlayerModel<LivingEntity> model = model(b.slim());
-        pose(model, age, headYaw, headPitch);
+        pose(model, build, age, headYaw, headPitch);
         PoseStack pose = g.pose();
         pose.pushPose();
         pose.translate(cx, feetY, 150);
@@ -167,7 +184,7 @@ final class Figure {
     }
 
     /** Standing at rest: arms breathing as an idle player's do, the head turned toward the pointer. */
-    private static void pose(PlayerModel<LivingEntity> m, float age, float headYaw, float headPitch) {
+    private static void pose(PlayerModel<LivingEntity> m, Build build, float age, float headYaw, float headPitch) {
         m.young = false;
         m.crouching = false;
         m.riding = false;
@@ -177,6 +194,7 @@ final class Figure {
         m.head.yRot = headYaw;
         m.head.xRot = headPitch;
         AnimationUtils.bobArms(m.rightArm, m.leftArm, age);
+        SpeciesBody.apply(m, build);
         m.hat.copyFrom(m.head);
         m.jacket.copyFrom(m.body);
         m.rightSleeve.copyFrom(m.rightArm);

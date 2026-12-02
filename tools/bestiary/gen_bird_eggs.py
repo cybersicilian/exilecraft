@@ -47,7 +47,9 @@ EXISTING = {
     "species:birt": "species:birt_egg",
 }
 # Birds whose own mod already hatches them some other way; a nest would be a second road to the same job.
-HATCHED_ELSEWHERE = {"aether:moa": "Aether's Incubator hatches moas from its moa eggs (ledger aether.csv)"}
+HATCHED_ELSEWHERE = {"aether:moa": "Aether's Incubator hatches moas from its moa eggs (ledger aether.csv)",
+                    "monsterexpansion:arborix": "no egg drawn yet: a tameable bird, so #1788 owes it one",
+                    "monsterexpansion:ignathos": "a large monster (AbstractLargeMonster), not an animal that could take the nest goal"}
 # Eggs Incubation nests itself (its chicken, Environmental's duck and Autumnity's turkey nests).
 INCUBATION_NESTS = {"minecraft:egg", "environmental:duck_egg", "autumnity:turkey_egg"}
 # A common name where the entity's path is not one.
@@ -83,6 +85,14 @@ SHELLS = {
     "puffin": ("#f3f1ea", "#b9a6a9", "speckled", "normal"),
     "shima_enaga": ("#f6f2ec", "#c0715a", "speckled", "tiny"),
     "cockatrice": ("#d9d2e6", "#7a4f9a", "spotted", "large"),
+    "thrush": ("#6fb6b4", "#2c2a28", "spotted", "small"),
+    "wren": ("#f5f0e6", "#a5604a", "speckled", "tiny"),
+    "finch": ("#c9d3cf", "#6b4038", "blotched", "tiny"),
+    "woodpecker": ("#f6f4ee", None, "plain", "small"),
+    "kingfisher": ("#f8f6f2", None, "plain", "small"),
+    "heron": ("#9cc9c4", None, "plain", "large"),
+    "crane": ("#b3a27a", "#6a4f3a", "blotched", "large"),
+    "quail": ("#e2d3a8", "#4c3626", "blotched", "small"),
     # Nest-only textures for eggs other mods draw, matched to their item art.
     "alexsmobs_emu": ("#139ead", "#077082", "plain", "large"),
     "duckling_duck": ("#b99a72", "#665046", "speckled", "normal"),

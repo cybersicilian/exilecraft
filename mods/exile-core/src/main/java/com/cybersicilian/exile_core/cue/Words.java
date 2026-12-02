@@ -30,7 +30,7 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 /**
  * Words that belong to the world rather than the screen (one-mod rule: no expository on-screen text). Three homes:
  * <ul>
- *   <li>{@link #say}: a speaker's line, in a small parchment bubble over their head that follows them and fades.
+ *   <li>{@link #say}: a speaker's line, in a small dusk bubble over their head that follows them and fades.
  *       Everyone near sees it. Dialogue only; never figures or instructions.</li>
  *   <li>{@link #read}: a document the player is looking at (a town ledger, a board of asks, a census): a parchment
  *       page opens, as if reading the thing itself. Closing it returns to play.</li>

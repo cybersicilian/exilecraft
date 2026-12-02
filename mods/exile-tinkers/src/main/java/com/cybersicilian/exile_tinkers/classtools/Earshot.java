@@ -27,11 +27,11 @@ final class Earshot {
                 p -> p.isAlive() && p.distanceToSqr(player) <= range * range);
     }
 
-    /** Gives every listener the effect, trains the player's Performance by the audience; returns the audience. */
-    static int play(Player player, double range, Holder<MobEffect> effect, int ticks, double xpScale) {
+    /** Gives every listener the effect ({@code held}: the player keeps it up, so no countdown), trains the player's Performance by the audience; returns the audience. */
+    static int play(Player player, double range, Holder<MobEffect> effect, int ticks, boolean held, double xpScale) {
         List<Player> heard = listeners(player, range);
         for (Player p : heard) {
-            p.addEffect(new MobEffectInstance(effect, ticks, 0, true, true), player);
+            p.addEffect(new MobEffectInstance(effect, ticks, 0, held, true), player);
         }
         if (player instanceof ServerPlayer sp) {
             ExileXp.award(sp, Skill.PERFORMANCE, xpScale * (XP_BASE + XP_PER_LISTENER * (heard.size() - 1)));

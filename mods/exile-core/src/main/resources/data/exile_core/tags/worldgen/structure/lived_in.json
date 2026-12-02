@@ -1,0 +1,50 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:village",
+    {
+      "id": "#nova_structures:taverns",
+      "required": false
+    },
+    {
+      "id": "#nova_structures:hamlet",
+      "required": false
+    },
+    {
+      "id": "nova_structures:village_birch",
+      "required": false
+    },
+    {
+      "id": "nova_structures:village_jungle",
+      "required": false
+    },
+    {
+      "id": "nova_structures:village_swamp",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:capital_settler",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:capital_starwatch",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:capital_hollowed",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:trapper_lodge",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:cold_camp",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:hedge_hut",
+      "required": false
+    }
+  ]
+}

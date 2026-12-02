@@ -42,6 +42,7 @@ public final class ExileLegends {
         com.cybersicilian.exile_legends.raids.RaidsInit.init(modBus);
         com.cybersicilian.exile_legends.calling.CallingInit.init(modBus);
         com.cybersicilian.exile_legends.record.RecordInit.init(modBus);
+        com.cybersicilian.exile_legends.realm.RealmInit.init();
         com.cybersicilian.exile_legends.vermin.VerminInit.init(modBus);
         com.cybersicilian.exile_legends.seep.SeepInit.init(modBus);
         com.cybersicilian.exile_legends.heat.HeatInit.init(modBus);

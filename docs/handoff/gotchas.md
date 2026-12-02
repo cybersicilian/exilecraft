@@ -54,7 +54,7 @@ Moved from HANDOFF.md's Known issues on 2026-11-29 evening (compaction).
 - `tools/pack-audit/keeps_state.py` skips any path with a `.claude` part, so from an agent worktree it scans nothing and reports "All 0 block entities"; run it from a checkout elsewhere.
 - A new block entity must implement `KeepsState` (listing any contents it spills in `spilledKeys`) or be `@KeepsState.Exempt`; `tools/pack-audit/keeps_state.py` fails otherwise.
 - `scrub_purposeless_loot.py` reads pack-run's jars: until exile-wilderness and exile-scp are rebuilt into pack-run it re-adds data-pack copies of their four chest tables (#1451).
-- Boot tests: a server dying seconds after Done is Simple Voice Chat failing to bind UDP 24454 (another server holds it); `boot-test.sh` uses `BOOT_VOICE_PORT`. Test after ModernFix's "took N seconds to load", not Done (`pack/BOOT-TEST.md` run 19).
+- Boot tests: test after ModernFix's "took N seconds to load", not Done (`pack/BOOT-TEST.md` run 19).
 - A build no longer rewrites a jar a running game has open: the root `build.gradle` deletes the old jar first (a world hung for good at "Making the world" on 2 Dec, its Wilderness jar rewritten under it; Core's `WorldgenErrorMixin` turns such an Error into a crash report). A run's own `build/classes` and `build/resources` are still live, so a build of that module can still break it. Never run `./gradlew --stop`: it stops every session's builds of that Gradle version.
 
 ## Moved from HANDOFF.md Known issues (2026-12-02, size limit)

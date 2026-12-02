@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_wilderness.world.places;
 
+import com.cybersicilian.exile.rules.survey.SurveyRules.Layer;
+import com.cybersicilian.exile_core.survey.Survey;
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.geo.Geography;
 import com.cybersicilian.exile_wilderness.geo.Landmass;
@@ -143,7 +145,9 @@ public final class PlaceMaps {
             return; // still working it out; the next check letters it
         }
         List<Placed> all = new ArrayList<>(geo);
-        all.addAll(found(player, cx, cz, size));
+        if (Survey.layers(player).contains(Layer.STRUCTURES)) { // the sites wait for the sextant
+            all.addAll(found(player, cx, cz, size));
+        }
         ServerLevel level = player.serverLevel();
         for (Placed p : all) {
             if (explored(data, p.x(), p.z())) {

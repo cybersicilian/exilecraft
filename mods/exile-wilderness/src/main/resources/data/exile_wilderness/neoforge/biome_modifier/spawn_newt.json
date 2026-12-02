@@ -1,0 +1,12 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#exile_wilderness:spawns/newt",
+  "spawners": [
+    {
+      "type": "exile_wilderness:newt",
+      "weight": 3,
+      "minCount": 1,
+      "maxCount": 2
+    }
+  ]
+}

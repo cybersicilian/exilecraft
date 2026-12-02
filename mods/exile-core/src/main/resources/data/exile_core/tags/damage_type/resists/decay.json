@@ -1,0 +1,63 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:wither",
+    "minecraft:wither_skull",
+    {
+      "id": "goety:death",
+      "required": false
+    },
+    {
+      "id": "goety:doom",
+      "required": false
+    },
+    {
+      "id": "goety:rot",
+      "required": false
+    },
+    {
+      "id": "goety:soul",
+      "required": false
+    },
+    {
+      "id": "goety:indirect_soul",
+      "required": false
+    },
+    {
+      "id": "goety:soul_burn",
+      "required": false
+    },
+    {
+      "id": "goety:soul_leech",
+      "required": false
+    },
+    {
+      "id": "goety:life_leech",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:blood_magic",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:heartstop",
+      "required": false
+    },
+    {
+      "id": "irons_artifice:soul",
+      "required": false
+    },
+    {
+      "id": "twilightforest:lifedrain",
+      "required": false
+    },
+    {
+      "id": "twilightforest:haunt",
+      "required": false
+    },
+    {
+      "id": "undergarden:utheric_infection",
+      "required": false
+    }
+  ]
+}

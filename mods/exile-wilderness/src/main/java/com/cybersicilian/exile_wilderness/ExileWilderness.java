@@ -42,11 +42,20 @@ public final class ExileWilderness {
         WakeBlocks.bootstrap();
         com.cybersicilian.exile_wilderness.block.HollowBlocks.bootstrap();
         com.cybersicilian.exile_wilderness.block.DyePlants.bootstrap(); // the rare dye plants and cochineal (#1536, #1533)
+        // Woodland mushrooms: flushes, spore prints and truffle pigs (#1776).
+        com.cybersicilian.exile_wilderness.block.mushroom.WildMushrooms.bootstrap();
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.block.mushroom.SporePaperBlock::onUse);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.block.mushroom.TruffleHunters::onTick);
+        com.cybersicilian.exile_wilderness.block.reef.ReefBlocks.bootstrap(); // the barrier reef (#1782)
         WildOres.bootstrap();
         com.cybersicilian.exile_wilderness.block.SeamBlocks.bootstrap(); // the globe's layer seams (#1574)
         WildBlocks.BLOCKS.register(modBus);
         WildBlocks.ITEMS.register(modBus);
         com.cybersicilian.exile_wilderness.entity.WildEntities.register(modBus);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.entity.WildChorus::onPlayerTick); // birdsong at the local dawn (#1777)
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.entity.CagedCrickets::onPlayerTick); // a caged cricket reads the air (#1778)
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.entity.CagedCrickets::onLogout);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.entity.FrogCalls::onPlayerTick); // frogs call before a storm (#1779)
         com.cybersicilian.exile_wilderness.particle.WildParticles.register(modBus); // running water's foam, spray, bubbles and drift
         WildFeatures.FEATURES.register(modBus);
         WildFeatures.PLACEMENTS.register(modBus);
@@ -57,6 +66,7 @@ public final class ExileWilderness {
         com.cybersicilian.exile_wilderness.world.rings.InRing.register(modBus);
         Landmarks.register(modBus);
         com.cybersicilian.exile_wilderness.world.capital.Capitals.register(modBus);
+        com.cybersicilian.exile_wilderness.world.capital.CapitalBuildings.init(); // its buildings, for the location tag
         // Floating islands: minor ones in the overworld's sky, major ones in the Welkin (docs/welkin.md).
         com.cybersicilian.exile_wilderness.world.island.SkyIslands.register(modBus);
         com.cybersicilian.exile_wilderness.world.globe.Globes.register(modBus); // placing on the ball: globe_density, globe_spread, the ground metric (#1617)

@@ -23,7 +23,7 @@ import java.util.stream.Stream;
  * with and every common one, whose irises are painted over the body ({@code iris}).
  */
 public record LookKit(List<Tone> tones, Map<String, List<Swatch>> palettes, List<Slot> slots, List<Part> parts,
-                      String iris) {
+                      String iris, List<Form> forms) {
     public static final LookKit EMPTY = new LookKit(List.of(), Map.of(), List.of(), List.of(), "");
     /** The palette eye colours are in. */
     public static final String EYES = "eyes";
@@ -104,7 +104,13 @@ public record LookKit(List<Tone> tones, Map<String, List<Swatch>> palettes, List
         }
     }
 
+    /** A kit with no species' own bodies in it. */
+    public LookKit(List<Tone> tones, Map<String, List<Swatch>> palettes, List<Slot> slots, List<Part> parts, String iris) {
+        this(tones, palettes, slots, parts, iris, List.of());
+    }
+
     public LookKit {
+        forms = List.copyOf(forms);
         tones = List.copyOf(tones);
         palettes = Map.copyOf(palettes);
         slots = List.copyOf(slots);
@@ -115,7 +121,7 @@ public record LookKit(List<Tone> tones, Map<String, List<Swatch>> palettes, List
         Map<String, List<Swatch>> all = new LinkedHashMap<>(palettes);
         o.palettes.forEach((id, colours) -> all.merge(id, colours, LookKit::join));
         return new LookKit(join(tones, o.tones), all, join(slots, o.slots), join(parts, o.parts),
-                iris.isEmpty() ? o.iris : iris);
+                iris.isEmpty() ? o.iris : iris, join(forms, o.forms));
     }
 
     /** The tones a species may take: its own palette, or the common tones when it has none. */
@@ -156,6 +162,9 @@ public record LookKit(List<Tone> tones, Map<String, List<Swatch>> palettes, List
     public List<Slot> slots(String species) {
         return slots.stream().filter(s -> !parts(s.id(), species).isEmpty()).toList();
     }
+
+    /** What marks a species' body. */
+    public Form form(String species) { return find(forms, species, Form::species).orElseGet(() -> Form.plain(species)); }
 
     /** Whether a species can wear a built look at all here (the kit has a tone for it). */
     public boolean dresses(String species) { return !tones(species).isEmpty(); }
@@ -213,7 +222,13 @@ public record LookKit(List<Tone> tones, Map<String, List<Swatch>> palettes, List
         if (palette.isEmpty()) return Appearance.OWN;
         Tone tone = pick(palette, rng);
         Appearance a = new Appearance(false, rng.nextBoolean(), tone.id(), rollEyes(tone, rng), Map.of());
+        Form form = form(species);
         for (Slot slot : slots) {
+            if (form.bare().contains(slot.id())) continue;
+            if (form.features().containsKey(slot.id())) {
+                a = a.with(slot.id(), feature(slot, species, rng));
+                continue;
+            }
             boolean fills = slot.required() || rng.nextInt(100) < (a.slender() ? slot.slender() : slot.broad());
             if (fills) a = a.with(slot.id(), rollPick(slot, species, tone, rng));
         }
@@ -254,6 +269,54 @@ public record LookKit(List<Tone> tones, Map<String, List<Swatch>> palettes, List
             else if (!pick.isNone()) out = out.with(slot.id(), Pick.NONE);
         }
         return out;
+    }
+
+    /** One of the parts only a species (or those like it) has in a slot it is born with something in. */
+    private Pick feature(Slot slot, String species, RandomGenerator rng) {
+        List<Part> own = parts(slot.id(), species).stream().filter(p -> !p.species().isEmpty()).toList();
+        return own.isEmpty() ? Pick.NONE : new Pick(pick(own, rng).id(), "");
+    }
+
+    /**
+     * The look as another species wears it: {@link #fit}, with the old species' features gone, the new one's in the
+     * slots that leaves empty, and its bare slots emptied. The own skin stays the own skin.
+     */
+    public Appearance become(Appearance a, String from, String to, RandomGenerator rng) {
+        if (a.own()) return a;
+        Appearance shed = a;
+        for (var f : form(from).features().entrySet()) {
+            if (a.pick(f.getKey()).part().equals(f.getValue())) shed = shed.with(f.getKey(), Pick.NONE);
+        }
+        Appearance out = fit(shed, to, rng);
+        if (out.own()) return out;
+        return born(out, to);
+    }
+
+    /** A look with a species' features in their empty slots and nothing in its bare ones. */
+    private Appearance born(Appearance a, String species) {
+        Form form = form(species);
+        for (String slot : form.bare()) a = a.with(slot, Pick.NONE);
+        for (var f : form.features().entrySet()) {
+            if (a.pick(f.getKey()).isNone()) a = a.with(f.getKey(), new Pick(f.getValue(), ""));
+        }
+        return a;
+    }
+
+    /** The plainest look of a species, always the same: what stands for it in a list. */
+    public Appearance portrait(String species) {
+        List<Tone> palette = tones(species);
+        if (palette.isEmpty()) return Appearance.OWN;
+        int nth = Math.floorMod(species.hashCode(), 97);
+        Tone tone = palette.get(nth % palette.size());
+        List<Swatch> eyes = eyes(tone);
+        Appearance a = new Appearance(false, false, tone.id(), eyes.isEmpty() ? "" : eyes.get(0).id(), Map.of());
+        for (Slot slot : slots) {
+            List<Part> from = parts(slot.id(), species);
+            if (from.isEmpty() || !(slot.required() || slot.broad() > 80)) continue;
+            List<Swatch> colours = slot.follows().isEmpty() ? colours(slot, tone) : List.of();
+            a = a.with(slot.id(), new Pick(from.get(nth % from.size()).id(), colours.isEmpty() ? "" : colours.get(nth % colours.size()).id()));
+        }
+        return born(a, species);
     }
 
     /** The look in another tone, its eyes kept when the tone can have them, else the tone's first. */

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "fruiting=false": {
+      "model": "exile_wilderness:block/mushroom_threads"
+    },
+    "fruiting=true": {
+      "model": "exile_wilderness:block/chanterelle"
+    }
+  }
+}

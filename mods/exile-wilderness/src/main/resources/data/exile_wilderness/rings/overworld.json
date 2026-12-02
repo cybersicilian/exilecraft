@@ -22,7 +22,8 @@
       "exile_wilderness:stormglass_erg": "minecraft:desert",
       "exile_wilderness:smokewater_hollows": "minecraft:snowy_taiga",
       "exile_wilderness:tusk_steppe": "minecraft:snowy_plains",
-      "exile_wilderness:stonewood_barrens": "minecraft:wooded_badlands"
+      "exile_wilderness:stonewood_barrens": "minecraft:wooded_badlands",
+      "exile_wilderness:barrier_reef": "minecraft:warm_ocean"
     }
   },
   "world_border": 10000,

@@ -4,8 +4,6 @@ Exile Core names a gilded critter "Gilded <species>" (critters/Gilding.java). Fo
 entity this writes, inside Exile Core's resources:
   assets/<ns>/etf/random/entity/<path>.properties   names.1=regex:Gilded .*   ->  textures.1=2
   assets/<ns>/etf/random/entity/<path>2.png         the same texture on the gold ramp
-It also draws the gilt item (#488), the gold-leaf flakes a brush lifts from a gilded critter, by hand on
-vanilla's gold-nugget shades.
 Entity textures keep their UV layout, so this is the sanctioned recolour (tools/textures/README.md): every pixel
 stays where the critter's own artist put it; only the colours move onto vanilla's gold.
 
@@ -50,39 +48,7 @@ BY_ENTITY = {
     "terramity:blue_fairy": ["assets/terramity/textures/entities/fairyblue"],
     "terramity:green_fairy": ["assets/terramity/textures/entities/fairygreen"],
 }
-GILT = CORE_RES / "assets/exile_core/textures/item/gilt.png"
 # Three curled flakes of gold leaf and a glint, lit from the top left. Digits are shades 0 (outline) to 6 (glint).
-GILT_ART = [
-    "................",
-    "..00............",
-    ".0650...........",
-    ".06540......00..",
-    ".065430....0650.",
-    "..0543200.06540.",
-    "..05432100654320",
-    "...0432100543210",
-    "....03210.043210",
-    ".....000..03210.",
-    "...........000..",
-    "....00..........",
-    "...0650.....0...",
-    "...05420...060..",
-    "....0310....0...",
-    ".....00.........",
-]
-
-
-def gilt_item() -> Image.Image:
-    img = np.array(VanillaJar.find().texture("item/gold_nugget").convert("RGBA"))
-    cols = np.unique(img[img[..., 3] > 0][:, :3], axis=0)
-    cols = cols[np.argsort(cols @ np.array([0.2126, 0.7152, 0.0722]))]
-    shades = cols[np.linspace(0, len(cols) - 1, 7).round().astype(int)]
-    out = np.zeros((16, 16, 4), np.uint8)
-    for y, row in enumerate(GILT_ART):
-        for x, ch in enumerate(row):
-            if ch != ".":
-                out[y, x] = (*shades[int(ch)], 255)
-    return Image.fromarray(out)
 
 
 def png(img: Image.Image) -> bytes:
@@ -133,7 +99,7 @@ class Sources:
 def outputs(src: Sources) -> tuple[dict[Path, bytes], list[str], list[tuple[str, list]]]:
     ramp = gold_ramp()
     ids = [v["id"] for v in json.loads(TAG.read_text())["values"]]
-    out: dict[Path, bytes] = {GILT: png(gilt_item())}
+    out: dict[Path, bytes] = {}
     missing, rows = [], []
     for entity in ids:
         skins = src.skins(entity)

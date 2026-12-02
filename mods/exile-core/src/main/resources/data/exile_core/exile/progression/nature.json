@@ -11246,6 +11246,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_wilderness:eye_of_newt",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_wilderness:fig_boat",
       "act": 0,
       "change": "keep"
@@ -12088,6 +12093,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_wilderness:salamander_milk",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_wilderness:soulwick",
       "act": 4,
       "change": "keep"
@@ -12200,6 +12210,11 @@
     {
       "id": "exile_wilderness:stripped_redwood_wood",
       "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:tree_frog_slime",
+      "act": 0,
       "change": "keep"
     },
     {

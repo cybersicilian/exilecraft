@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_tinkers.forge;
 
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile.rules.forging.DrawGrid;
 import com.cybersicilian.exile.rules.forging.ForgeQuality;
 import com.cybersicilian.exile.rules.forging.Temper;
@@ -221,7 +222,7 @@ public class WorkpieceBlockEntity extends BlockEntity {
         }
         Optional<Temper> temper = metal.treatment() == ForgeTable.Treatment.QUENCH ? Optional.of(Temper.SOFT)
                 : Optional.empty();
-        made.set(Forge.FORGED.get(), new Forged(grade, temper, player.getGameProfile().getName(), metal.id()));
+        made.set(Forge.FORGED.get(), new Forged(grade, temper, Characters.name(player), metal.id()));
         GunForms.stamp(made, "forging", part.id());
         Carved marks = work.marks();
         if (marks.marked()) {
