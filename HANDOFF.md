@@ -66,6 +66,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2026-12-02: **Townsfolk's and pre-placed beds don't make a home, and inns let rooms** (Ian; 9e5646bf, [#1793](https://github.com/cybersicilian/exilecraft/issues/1793); [houses.md](docs/houses.md)): the place is judged, not the bed (`OthersBeds`, `BedRights`), so breaking and re-placing it changes nothing. Anyone of the town inside an inn lets its nearest free room for a week (`Lettings`, `Leases`). Compiles, unit tests pass, not seen in a game ([#1804](https://github.com/cybersicilian/exilecraft/issues/1804)).
+
 2026-12-02: **Clothes and armour resist elements and harsh places**, as pips on their cards (Ian; 96800e65, [#1800](https://github.com/cybersicilian/exilecraft/issues/1800); [resistances.md](docs/resistances.md)). Compiled and unit tested, not booted.
 
 2026-12-02: **Every species has its own body, and the creation sheet has icons** (Ian; c92f957c, [#1802](https://github.com/cybersicilian/exilecraft/issues/1802), [#1733](https://github.com/cybersicilian/exilecraft/issues/1733); [characters.md](docs/characters.md) § Species bodies): builds and `LookKitTest` passes, not seen in a client. Cloaks and held items don't follow the build yet, and Coilkin still have legs.
