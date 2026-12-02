@@ -245,7 +245,6 @@ One line per piece of work; the issue holds the detail. The section's full text 
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-02 10:57 MST** · me · `h-e204bc` — Verified #1765 Rust tests against regenerated goldens from main; Java full rules suite passed in the other session **Next:** No #1765 work remains; this sandbox cannot independently write the shared Gradle build queue
 - **2026-12-02 10:53 MST** · local-agent-mode-eng-journal · `h-4a43c4` — The playtest server refused Ian's client because fg27-test-all still had jd_resource_nodes.jar (Resource Nodes, cut 30 Nov). **Next:** #1354: Ian quits, relaunches and joins localhost:25565.
 - **2026-12-02 10:53 MST** · local-agent-mode-eng-journal · `h-aca6b9` — Main builds whole at 463f8523 (buildMods, 10:52; exile-rules 1,174 tests pass) and was pushed at 754edb1c; tours are cancelled at Ian's word. **Next:** Push the commits since 754edb1c when Ian says so; #242's look is Ian's; #1764's nine Core GameTests are not rerun.
