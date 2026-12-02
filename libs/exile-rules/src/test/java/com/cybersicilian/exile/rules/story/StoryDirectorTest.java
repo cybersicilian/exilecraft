@@ -41,7 +41,7 @@ class StoryDirectorTest {
         return Director.plan(x.w(), Director.Config.defaults(), Choices.seeded(x.seed()));
     }
 
-    private static final long[] SEEDS = {7, 11, 2027, 3, 42};
+    private static final long[] SEEDS = {7, 11, 2027, 9, 42};
     private static final Set<Hook.Kind> PLOT_HOOKS = EnumSet.of(Hook.Kind.PLOT_AFOOT, Hook.Kind.MURDER_UNSOLVED,
             Hook.Kind.PLOT_FOUND);
 
