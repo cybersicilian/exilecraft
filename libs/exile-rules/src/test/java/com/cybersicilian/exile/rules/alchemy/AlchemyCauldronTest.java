@@ -142,19 +142,9 @@ class AlchemyCauldronTest {
     }
 
     @Test
-    void wideCatchAtThirtyReachesFartherButGradesByTheBaseRadius() {
-        AlchemyIngredient off = new AlchemyIngredient("off", List.of(new Vec3(1.2, 5, 0)), null);
-        AlchemyCauldron low = fresh(29);
-        low.add(off, 1);
-        stirAll(low);
-        heatFull(low);
-        assertTrue(low.result().isEmpty(), "1.2 away misses a radius-1 node");
-
-        AlchemyCauldron high = fresh(30);
-        high.add(off, 1);
-        stirAll(high);
-        heatFull(high);
-        AlchemyBrew.Effect e = high.result().orElseThrow().effects().get(0);
+    void widerCatchReachesFartherButGradesByTheBaseRadius() {
+        assertTrue(landOff(1.2, AlchemySkill.Brewer.of(30)).isEmpty(), "1.2 away misses a radius-1 node; no step at 30 (#98)");
+        AlchemyBrew.Effect e = landOff(1.2, new AlchemySkill.Brewer(30, false, false, 0.25, 0)).orElseThrow().effects().get(0);
         assertEquals(0.0, e.accuracy(), 1e-9);
         assertEquals(1, e.grade());
     }
