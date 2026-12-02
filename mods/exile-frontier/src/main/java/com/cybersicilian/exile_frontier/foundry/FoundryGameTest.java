@@ -20,6 +20,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -153,6 +154,28 @@ public final class FoundryGameTest {
         level.setBlock(at, was, Block.UPDATE_ALL);
         helper.assertTrue(player.lastTeleport == null,
                 "an Ascent gate in " + level.dimension().location() + ", outside the landing's layer, moved the player");
+    }
+
+    /** The Wake Hall has one Caretaker, nothing hurts it, and it walks to the pods. */
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void theCaretakerKeepsTheHall(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        CryoData cryo = CryoData.get(level.getServer());
+        helper.assertTrue(!cryo.pods().isEmpty(), "the Foundry has no cryopods");
+        BlockPos home = WakeDevices.caretaker(cryo.pods().get(0).at().getY() - 1);
+        level.getChunkAt(home);
+        helper.runAtTickTime(3, () -> {
+            List<CaretakerEntity> found = level.getEntitiesOfClass(CaretakerEntity.class, new AABB(home).inflate(WakeHall.R * 2));
+            helper.assertTrue(found.size() == 1, "expected one Caretaker in the Wake Hall, found " + found.size());
+            CaretakerEntity caretaker = found.get(0);
+            caretaker.hurt(level.damageSources().generic(), 100.0F);
+            helper.assertTrue(caretaker.getHealth() == caretaker.getMaxHealth(), "the Caretaker was hurt");
+            for (CryoData.Pod pod : cryo.pods()) {
+                Path path = caretaker.getNavigation().createPath(pod.at().relative(pod.out(), 3), 1);
+                helper.assertTrue(path != null && path.canReach(), "the Caretaker can't walk to the pod at " + pod.at());
+            }
+            helper.succeed();
+        });
     }
 
     /** The library in front of the Wake Hall holds four copies of every shelved book this game has. */

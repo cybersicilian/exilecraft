@@ -18,6 +18,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.Filterable;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
@@ -85,15 +86,20 @@ public final class Words {
      * {@code speaker} says a line: a bubble over their head for everyone in earshot, and a murmur. A speaker of another
      * tongue is understood by each listener as far as they know it ({@link Hearing}).
      */
-    public static void say(Entity speaker, Component line) {
+    public static void say(Entity speaker, Component line) { say(speaker, line, SoundEvents.VILLAGER_AMBIENT, 0.3f, 1.25f); }
+
+    /** {@link #say(Entity, Component)} in the speaker's own voice, at the pitch it was recorded. */
+    public static void say(Entity speaker, Component line, SoundEvent voice) { say(speaker, line, voice, 0.6f, 0.9f); }
+
+    private static void say(Entity speaker, Component line, SoundEvent voice, float volume, float pitch) {
         if (!(speaker.level() instanceof ServerLevel level)) return;
         for (ServerPlayer p : level.players()) {
             if (p.distanceToSqr(speaker) <= EARSHOT * EARSHOT) {
                 ToClient.send(p, new Say(speaker.getId(), line, Hearing.speech(p, speaker)));
             }
         }
-        level.playSound(null, speaker.getX(), speaker.getEyeY(), speaker.getZ(), SoundEvents.VILLAGER_AMBIENT,
-                SoundSource.NEUTRAL, 0.3f, 1.25f + level.random.nextFloat() * 0.2f);
+        level.playSound(null, speaker.getX(), speaker.getEyeY(), speaker.getZ(), voice,
+                SoundSource.NEUTRAL, volume, pitch + level.random.nextFloat() * 0.2f);
     }
 
     /** The player reads a document: a parchment opens with these lines. */

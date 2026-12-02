@@ -105,6 +105,11 @@ public final class Cue {
     /** A speaker's line, in a bubble over their head for everyone in earshot. */
     public static void say(Entity speaker, net.minecraft.network.chat.Component line) { Words.say(speaker, line); }
 
+    /** The same, in a speaker's own voice (a machine's creak) instead of the murmur. */
+    public static void say(Entity speaker, net.minecraft.network.chat.Component line, SoundEvent voice) {
+        Words.say(speaker, line, voice);
+    }
+
     /** The player reads a document: a parchment opens with these lines. */
     public static void read(ServerPlayer player, List<? extends net.minecraft.network.chat.Component> lines) {
         Words.read(player, lines);

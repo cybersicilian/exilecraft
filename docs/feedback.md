@@ -80,7 +80,7 @@ Refusals and glances go only to the acting player; successes are heard by all ne
 
 | Call | When | What the player sees |
 |---|---|---|
-| `Cue.say(speaker, line)` | someone speaks (townsfolk, captives, pilgrims, a relic read aloud) | a parchment bubble over the speaker's head for everyone within 16 blocks, a murmur; it follows them and fades |
+| `Cue.say(speaker, line)` | someone speaks (townsfolk, captives, pilgrims, a relic read aloud) | a parchment bubble over the speaker's head for everyone within 16 blocks, a murmur (or the sound passed as its voice, for a machine); it follows them and fades |
 | `Cue.read(player, lines)` | the player reads a document (Town Ledger, reeve's board, census, a calling's list) | a parchment page opens (vanilla book view), laid out into pages |
 | `Words.letter(player, title, from, body)` | news from elsewhere (an outpost's upkeep) | a sealed letter in the pack, with a rustle |
 | `Cue.no(player, entity)` | a creature won't (turns away, refuses service) | the knock and dust at its head |

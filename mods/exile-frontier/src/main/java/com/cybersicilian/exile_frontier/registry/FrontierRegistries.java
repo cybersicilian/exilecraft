@@ -12,6 +12,7 @@ import com.cybersicilian.exile_frontier.boss.OrreryPlanetEntity;
 import com.cybersicilian.exile_frontier.boss.StormLensItem;
 import com.cybersicilian.exile_frontier.boss.TollingBellEntity;
 import com.cybersicilian.exile_frontier.boss.TollingRingEntity;
+import com.cybersicilian.exile_frontier.foundry.CaretakerEntity;
 import com.cybersicilian.exile_frontier.foundry.CryopodBlockEntity;
 import com.cybersicilian.exile_frontier.foundry.DescentGateBlock;
 import com.cybersicilian.exile_frontier.foundry.FoundryBarrierBlock;
@@ -76,6 +77,12 @@ public final class FrontierRegistries {
     public static final DeferredHolder<EntityType<?>, EntityType<OrreryPlanetEntity>> ORRERY_PLANET = ENTITIES.register("orrery_planet",
             () -> EntityType.Builder.<OrreryPlanetEntity>of(OrreryPlanetEntity::new, MobCategory.MONSTER)
                     .sized(0.9F, 0.9F).fireImmune().clientTrackingRange(10).build(ExileFrontier.MOD_ID + ":orrery_planet"));
+
+    /** The Wake Hall's Caretaker: a resident of the hall, so MISC, and nothing spawns it but the hall. */
+    public static final DeferredHolder<EntityType<?>, EntityType<CaretakerEntity>> CARETAKER = ENTITIES.register("caretaker",
+            () -> EntityType.Builder.<CaretakerEntity>of(CaretakerEntity::new, MobCategory.MISC)
+                    .sized(0.8F, 1.9F).eyeHeight(1.6F).fireImmune().clientTrackingRange(10)
+                    .build(ExileFrontier.MOD_ID + ":caretaker"));
 
     // Blocks: the Descent (Foundry floor, down to the Undergarden) and the Ascent (the landing below, back up).
     private static BlockBehaviour.Properties gateProperties() {
@@ -242,6 +249,10 @@ public final class FrontierRegistries {
     public static final Supplier<SoundEvent> CRYOPOD_HISS = sound("block.cryopod.hiss");
     public static final Supplier<SoundEvent> CRYOPOD_VENT = sound("block.cryopod.vent");
     public static final Supplier<SoundEvent> CRYOPOD_UNSEAL = sound("block.cryopod.unseal");
+
+    /** The Caretaker's joints and its leaking valve: vanilla copper and the cryopod's hiss, under its own subtitles. */
+    public static final Supplier<SoundEvent> CARETAKER_CREAK = sound("entity.caretaker.creak");
+    public static final Supplier<SoundEvent> CARETAKER_STEAM = sound("entity.caretaker.steam");
 
     private static Supplier<SoundEvent> sound(String name) {
         return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(ExileFrontier.id(name)));

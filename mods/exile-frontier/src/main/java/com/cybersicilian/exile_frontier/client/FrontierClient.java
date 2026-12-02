@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_frontier.client;
 
 import com.cybersicilian.exile_frontier.ExileFrontier;
+import com.cybersicilian.exile_frontier.client.model.CaretakerModel;
 import com.cybersicilian.exile_frontier.client.model.FoundryKeeperModel;
 import com.cybersicilian.exile_frontier.client.model.TollingBellModel;
 import com.cybersicilian.exile_frontier.client.model.TollingRingModel;
@@ -27,6 +28,7 @@ public final class FrontierClient {
         event.registerEntityRenderer(FrontierRegistries.MOLTEN_GLOB.get(), c -> new ThrownItemRenderer<>(c, 1.5F, true));
         event.registerEntityRenderer(FrontierRegistries.GALE_ORRERY.get(), OrreryRenderer::orrery);
         event.registerEntityRenderer(FrontierRegistries.ORRERY_PLANET.get(), OrreryRenderer::planet);
+        event.registerEntityRenderer(FrontierRegistries.CARETAKER.get(), CaretakerRenderer::new);
         event.registerBlockEntityRenderer(FrontierRegistries.CRYOPOD_ENTITY.get(), CryopodRenderer::new);
         event.registerBlockEntityRenderer(FrontierRegistries.SPECIMEN_GLASS_ENTITY.get(), SpecimenGlassRenderer::new);
         event.registerBlockEntityRenderer(FrontierRegistries.RECKONING_BOARD_ENTITY.get(), ReckoningBoardRenderer::new);
@@ -44,6 +46,7 @@ public final class FrontierClient {
         event.registerLayerDefinition(TollingRingModel.LAYER, TollingRingModel::createBodyLayer);
         event.registerLayerDefinition(TollingBellModel.LAYER, TollingBellModel::createBodyLayer);
         event.registerLayerDefinition(FoundryKeeperModel.LAYER, FoundryKeeperModel::createBodyLayer);
+        event.registerLayerDefinition(CaretakerModel.LAYER, CaretakerModel::createBodyLayer);
     }
 
     @SubscribeEvent

@@ -8,6 +8,7 @@ import com.cybersicilian.exile_frontier.boss.TollingBellEntity;
 import com.cybersicilian.exile_frontier.boss.TollingRingEntity;
 import com.cybersicilian.exile_frontier.boss.Recurrence;
 import com.cybersicilian.exile_frontier.boss.Resonance;
+import com.cybersicilian.exile_frontier.foundry.CaretakerEntity;
 import com.cybersicilian.exile_frontier.foundry.CryoWake;
 import com.cybersicilian.exile_frontier.foundry.DescentDrop;
 import com.cybersicilian.exile_frontier.foundry.FoundryClearing;
@@ -87,6 +88,7 @@ public final class ExileFrontier {
                 com.cybersicilian.exile_frontier.boss.SlagRegentEntity.createAttributes().build());
         event.put(FrontierRegistries.GALE_ORRERY.get(), GaleOrreryEntity.createAttributes().build());
         event.put(FrontierRegistries.ORRERY_PLANET.get(), OrreryPlanetEntity.createAttributes().build());
+        event.put(FrontierRegistries.CARETAKER.get(), CaretakerEntity.createAttributes().build());
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
