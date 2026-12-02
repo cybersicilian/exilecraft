@@ -4,6 +4,7 @@ import com.cybersicilian.exile_wilderness.geo.Seeded;
 import com.cybersicilian.exile_wilderness.geo.drainage.Channel;
 import com.cybersicilian.exile_wilderness.geo.drainage.DrainageConfig;
 import com.cybersicilian.exile_wilderness.geo.drainage.DrainagePlan;
+import com.cybersicilian.exile_wilderness.geo.drainage.SpillPlan;
 import com.cybersicilian.exile_wilderness.block.StreamWaterBlock;
 import com.cybersicilian.exile_wilderness.block.WildBlocks;
 import it.unimi.dsi.fastutil.longs.Long2ByteOpenHashMap;
@@ -100,7 +101,7 @@ final class Carve {
                 }
             }
         }
-        Spill.Sheet sheet = Spill.of(cols);
+        SpillPlan sheet = SpillPlan.of(cols);
         if (columns == 0) { // a stream just past the chunk may still slope and dress its banks
             int cut = Banks.slope(level, chunk, cols, config);
             Shores.dress(level, chunk, cols, sheet);

@@ -5196,3 +5196,29 @@ what the geography holds):
    Sky Isles: their mountain spawns carried up, no new mobs or materials.
 5. **Not done here:** an airship wreck (a story placed at random), a climbers' refuge (no cold or thin air to shelter
    from yet), ores of the Welkin's own. Thin air and storms stay open in #1608.
+
+## Streams fitted to the land, the way Streams Reflowing shows them (2026-12-01)
+
+Ian, 1 Dec, after the running-water boot: "You REALLY need to be emulating the streams mod better". The gap, judged
+from Streams Reflowing's public gallery and its config's descriptions (its code is still unread: its notice keeps it
+to collaborators the author names): our streams sat in 3 to 5 block trenches on straight Bezier paths, as flat pools
+with full-block steps, between stair-cut banks. Calls made with defaults (`docs/worldgen.md` § Water):
+
+1. **Each stretch is fitted to the land** (`Reach`). The plan's 32-block cells say where water goes; the path between
+   them takes the low ground (read on an 8-block lattice), winds within the valley floor, and its water follows the
+   ground down: flush with the land, never rising. Trenches only where a ridge must be crossed. `bow` now scales the
+   winding.
+2. **Steps slope or fall** (`Spill`). A one-block step spills over the lower water as a sheet of flowing water (the
+   surface slopes over seven blocks), two or more falls as a curtain into a plunge pool. Every block holds what
+   vanilla's spreading would give it, so nothing moves when a chunk wakes: fluids stay finite and still at rest.
+3. **Shores read as old water** (`Shores`): bars and islands on wide reaches, gravel and coarse dirt at the
+   waterline, grass back over cut dirt, bankside grass, ferns and (warm) sugar cane, lily pads on slow water, seagrass
+   in pools. Vanilla plants only; no new blocks or materials. Banks lean between 0.65 and 1.35 blocks a block, not a
+   fixed stair.
+4. **A denser network:** `stream_area` 8 (was 12), so most small valleys carry a stream as in the gallery. Widths
+   stay as Ian set them (about 4 blocks at a head).
+5. **Alive on the client** (`client/stream`): foam and spray at falls, bubbles and froth riding the current, leaves
+   and twigs drifting down, a fall's roar, all from vanilla's block sampling on low odds with particle caps; our own
+   sprites drawn by vanilla's rules.
+6. **Not done:** a frozen stream's steps stay as ice terraces (a sheet over ice would run off); Sodium's look at the
+   turned flow is still unchecked (#1579).

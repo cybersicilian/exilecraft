@@ -3,6 +3,7 @@ package com.cybersicilian.exile_wilderness.world.drainage;
 import com.cybersicilian.exile_wilderness.geo.Seeded;
 import com.cybersicilian.exile_wilderness.geo.drainage.Channel;
 import com.cybersicilian.exile_wilderness.geo.drainage.DrainagePlan;
+import com.cybersicilian.exile_wilderness.geo.drainage.SpillPlan;
 import it.unimi.dsi.fastutil.ints.IntArrayList;
 import java.util.Arrays;
 import net.minecraft.core.BlockPos;
@@ -31,7 +32,7 @@ final class Shores {
     private Shores() {
     }
 
-    static void dress(WorldGenLevel level, ChunkPos chunk, Channel.Columns cols, Spill.Sheet sheet) {
+    static void dress(WorldGenLevel level, ChunkPos chunk, Channel.Columns cols, SpillPlan sheet) {
         int[] toBank = distance(cols, true);
         int[] toWater = distance(cols, false);
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
@@ -51,8 +52,8 @@ final class Shores {
         }
     }
 
-    /** A stream column: a bar or island where the reach is wide, else lily pads and seagrass. */
-    private static void water(WorldGenLevel level, Channel.Columns cols, Spill.Sheet sheet, int[] toBank, int k, int x,
+    /** A stream column: a bar or island where the reach is wide and slow (no step near), else lily pads and seagrass. */
+    private static void water(WorldGenLevel level, Channel.Columns cols, SpillPlan sheet, int[] toBank, int k, int x,
                               int z, BlockPos.MutableBlockPos m) {
         int top = cols.level[k];
         BlockState surface = level.getBlockState(m.set(x, top, z));
@@ -76,7 +77,7 @@ final class Shores {
         long h = Seeded.hash(0x5A4D, x, z, 0x5E);
         BlockState grit = Seeded.unit(Seeded.mix(h, 1)) < 0.35 || level.getBlockState(m.set(x, top - 3, z)).is(BlockTags.SAND)
                 ? Blocks.SAND.defaultBlockState() : Blocks.GRAVEL.defaultBlockState();
-        if (toBank[k] == 1 && widest >= 3 && bar > 0.62 || toBank[k] >= 3 && isle > 0.72) {
+        if (flat && (toBank[k] == 1 && widest >= 3 && bar > 0.62 || toBank[k] >= 3 && isle > 0.72)) {
             fill(level, x, top, z, grit, m);
             if (toBank[k] >= 4 && isle > 0.82) { // an island's crown stands clear, grassed
                 level.setBlock(m.set(x, top + 1, z), Blocks.GRASS_BLOCK.defaultBlockState(), 2);

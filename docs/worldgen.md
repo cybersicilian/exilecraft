@@ -103,20 +103,41 @@ is closed (ARR, obfuscated), so this one is written from its public description,
   the climate's humidity.
   A priority-flood from the sea past the land's circle gives every cell the water top it would stand at with every
   basin filled, and the neighbour toward the sea over the lowest pass. Every cell drains to the sea that way.
-- **Streams.** Rain gathers downstream (less in dry climates, `dry_floor`); a cell carrying `stream_area` (12) cells of
-  it has a stream, about 350 km of them on seed 2027's disc. Width grows with the square root of what it carries over
+- **Streams.** Rain gathers downstream (less in dry climates, `dry_floor`); a cell carrying `stream_area` (8) cells of
+  it has a stream (12 until 1 Dec, about 350 km of them on seed 2027's disc; lowered so the network is as dense as
+  Streams Reflowing's, most small valleys carrying one). Width grows with the square root of what it carries over
   `width_area`: about 4 blocks at its head, 6 once it carries 160 cells, 16 at the widest (Ian, 1 Dec: "streams
   should be wider"). Width is laid when a chunk carves, so change it before a world is started, or old and new land
-  meet at a seam. A stream's water top is its cell's ground less one, so it runs in a shallow bed; it never rises
-  downstream.
+  meet at a seam. It never rises downstream.
+- **Course** (`Reach`, `TerrainLattice`). The plan's cells only say where water goes; between them each stretch is
+  fitted to the land, the way the water would find it. The ground is read on an 8-block lattice from the terrain
+  noise (each node searched from its neighbour's answer, a handful of density readings where the land is smooth;
+  tiles of 64 blocks kept in a bounded cache). A stream runs from the midpoint it shares with each cell flowing in to
+  its cell's node, and on to the midpoint it shares with the next: each stretch takes the cheapest way through the
+  low ground of a corridor around the straight line (Dijkstra on a 2-block grid, high ground and straying both
+  costing), smoothed, then winds from side to side (about 3 blocks either way at a head, up to 6; wavelength 26
+  blocks and longer for wider water; less on steep runs; never up the valley's side; `bow` scales it). Its water top
+  follows the ground along the path: level with it (flush with the land), stepping down where the ground does,
+  never rising, kept between the levels its ends are given and ramped into the lower one at no more than a block
+  in two; where the ground rises ahead it cuts through. Where stretches meet, the water stands as high as the
+  ground there, held between the plan's levels for the cells either side, so both agree. The width wanders a
+  quarter about its trend and narrows to 0.6 down steep runs; the bed is U-shaped (deepest mid-stream, a block at
+  the edges), and a fall of two or more digs a plunge pool up to three deeper below it. Every column still depends
+  only on the plan, the seed and the terrain noise, so neighbouring chunks carve the same stream.
 - **Running water** (`StreamWaterBlock`, `StreamFlowMixin`). A stream's water is running water: the same water (a
   source a bucket takes, plain water where it spreads) whose block keeps one of sixteen headings, the way the plan
   runs there. A mixin on `FlowingFluid.getFlow` hands that heading back, so the renderer draws the flowing texture
   turned downstream, and vanilla's own fluid push carries what floats: on the #1579 boot a dropped stick ran 41 blocks
   down a brook in 12 seconds. Sodium asks the same call but has not been looked at in the pack (#1579). A boat is
   pushed the same way; at 4 blocks a brook has room for one, though none has yet been seen afloat on one (#1579).
-  Where it steps down, the step spills into a short flowing ramp, and over a drop it falls. Lakes stay still. This is
-  the look Streams Reflowing gave (judged from its gallery, not its code).
+  Where it steps down a block, the upper water spills over the lower as a sheet of flowing water thinning a level a
+  block, so the surface slopes down the step over seven blocks; a step of two or more falls as a curtain to the
+  lower water (`Spill`). Each sheet block holds the amount vanilla's spreading would give it and flowing water over
+  water never spreads, so none of it moves when the chunk wakes; sheets are worked out over the painted plan, so a
+  spill across a chunk edge matches. A sheet keeps the stream's heading too; a curtain keeps vanilla's downward
+  pull. A stream stands at its planned top over ground a block or two lower, on low levees; where the ground falls
+  further, it falls in. Lakes stay still. This is the look Streams Reflowing gave (judged from its gallery and its
+  config's descriptions, never its code).
 
   On the client it is alive (`client/stream`: `StreamEffects`, `FloatingParticle`, `SprayParticle`; our own sprites,
   drawn by vanilla's rules in `tools/textures/stream_particles.py`). Where water falls, foam spreads on the pool and breaks up as it rides a few blocks down,
@@ -130,9 +151,16 @@ is closed (ARR, obfuscated), so this one is written from its public description,
   of those), debris 1 in 48. Floating things read the water under them every 4 ticks and never collide. Caps (vanilla
   `ParticleGroup`s): 64 foam, 64 spray, 96 bubbles, 24 leaves and twigs. Particles: Minimal shows none and Decreased
   halves the odds; sounds play at any setting.
-- **Banks** (`Banks`). Beside an open stream the land steps down to it a block at a time, one block over the water
-  beside it and one more for each block out, up to `tunnel_cover` blocks, so a cut through rising ground opens into a
-  small terraced valley rather than a slot. Never under a tree, into anything built, or where it would let a pond out.
+- **Banks** (`Banks`). Beside an open stream the land steps down to it about a block at a time, a block over the
+  water beside it and about one more for each block out (the lean wanders between 0.65 and 1.35 from place to
+  place, a shelf here and a steeper cut there, so the sides read as earth, not stairs), up to `tunnel_cover` blocks,
+  so a cut through rising ground opens into a small valley rather than a slot. Never under a tree, into anything
+  built, or where it would let a pond out.
+- **Shores** (`Shores`). Along wide reaches (five blocks and more) gravel and sand bars narrow the edges in places
+  and islands stand mid-stream, the biggest crowned with grass; at a low waterline the bank turns to gravel or
+  coarse dirt in patches; bare dirt from a levee or a cut grows grass again; the banks carry short and tall grass and
+  ferns, sugar cane where it's warm; lily pads float on slow wide water and seagrass grows in pools three deep.
+  Never on a spill; nothing on frozen ground.
 - **Lakes.** A basin holds a lake when a stream runs into it, or when it is at least `lake_depth` deep and `lake_cells`
   across. A lake stands at its brim and spills out over its lowest pass, unless that is more than `lake_max_depth`
   over its floor or would cover more than `lake_max_cells`; then it stands lower and drains under its rim. Either
