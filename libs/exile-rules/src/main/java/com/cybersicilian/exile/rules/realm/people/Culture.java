@@ -47,6 +47,13 @@ public record Culture(CultureId id, SuccessionLaw law, int fairTithe, int levySh
         settlesBy = List.copyOf(settlesBy);
     }
 
+    /** The same people, its words and names replaced. */
+    public Culture with(RankNames n) {
+        return new Culture(id, law, fairTithe, levyShare, baseline, aggression, conquest, sacks, claimMemory, grudgeDecay,
+                maxWarTurns, fertility, maxChildren, landed, marriesWith, alwaysHostile, prefers, rulerTraitWeights, n,
+                materials, settlesBy);
+    }
+
     public boolean marries(Culture other) {
         return marriesWith.contains(other.id) && other.marriesWith.contains(id);
     }
