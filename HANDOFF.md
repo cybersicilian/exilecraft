@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 06:27 MST, by local-agent-mode-eng-journal: #1733, first part: one drawn icon for each of the 61 exile_tinkers modifiers (the 13 borrowed ones replaced; tools/textures/modifier_icons.py with --check and --sheet), and the Ledger's Self page attribute table and lev… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 06:34 MST, by local-agent-mode-eng-journal: MineTorio's hand crafting is gone (Ian; 44b5e198): Exile Compat's MINETORIO_NO_HAND_CRAFTING keeps its G key out of Controls and unbinds it, and leaves its tab out of the row beside the inventory. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,19 +64,17 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2026-12-02: **MineTorio's hand crafting is gone** (Ian; [factory-sim.md](docs/progression/families/factory-sim.md)): Exile Compat (`MINETORIO_NO_HAND_CRAFTING`) drops its G key from Controls and unbinds it, and leaves its tab out of the row beside the inventory. Exile Compat compiles against Core's last good classes (Core itself is held up by the Look page edits); not booted or installed, the look is a box on [#1335](https://github.com/cybersicilian/exilecraft/issues/1335).
+
 2026-12-02: **Icons before words, first part** ([#1733](https://github.com/cybersicilian/exilecraft/issues/1733)): all 61 exile_tinkers modifiers have their own icon (`tools/textures/modifier_icons.py`), and the Ledger's Self page and stat cards show icons and figures. No full build yet: `:exile-core` did not compile with another session's `LookKit` edits in the checkout; the three changed classes compile alone. No client look.
 
 2026-12-02: **Characters no longer start at Exploration 20 to 25** (Ian; e73cb79d; [worldgen.md](docs/worldgen.md) § Exploration XP). The region and land that hold the world spawn are recorded and credited but train nothing. Wilderness's 200 tests pass, with Core's last good classes: Core doesn't compile while the Look page edits are in the tree. Not booted or installed. The next finds are still worth up to 18 levels each: [#1734](https://github.com/cybersicilian/exilecraft/issues/1734).
-
-2026-12-02: **First Aid's knockdown rules popup is off** (Ian; 5b80a196, [#1259](https://github.com/cybersicilian/exilecraft/issues/1259)): Exile Core cancels it as it opens. The class compiles; a full `:exile-core:build` waits on the Look page edits in the tree, and the playtest install (da34b6c2) still shows the popup until it is rebuilt.
-
-2026-12-02: **Plain words on the creation sheet and in the Ledger** (Ian: "slop everywhere"; 070e69f9; rule in [feedback.md](docs/feedback.md) § Plain words). Species, flaws, kits, page labels, Notes, skill pages and the bestiary (Core, Frontier, Legends) are rewritten. Skill pages print `tools/skills/player_text.json`, not the docs' notes; the generators stop on a design note. 82 bestiary pages had lost their language lines and printed raw keys; restored. **No Gradle build passed:** it stopped in the Look page's files, half-changed by another session; our three Java files compile alone. Not booted ([#1645](https://github.com/cybersicilian/exilecraft/issues/1645)).
 
 2026-12-02: **Main is installed for Ian's playtest** ([#1354](https://github.com/cybersicilian/exilecraft/issues/1354); da34b6c2, full `buildMods`, 435 jars, our jars and data packs compared equal to the checkout; **no client boot**). `install-instance.sh` never carried `datapacks/*`, so the instance ran 30 Nov's; it mirrors them now (`export.sh` still does not: [#1731](https://github.com/cybersicilian/exilecraft/issues/1731)). The local sky broke entity ticks on a dedicated server under Async ([#896](https://github.com/cybersicilian/exilecraft/issues/896)); fixed in 90660387, unbooted: done when a server log has no "Error in async entity tick". CI's Checks steps pass locally.
 
 Still true from the entries moved below: cut-id pruning is off (`unload.json` `enabled: []`) until [#1297](https://github.com/cybersicilian/exilecraft/issues/1297)'s keep list is booted, and 103 issues whose code is on `main` wait on a boot ([#1506](https://github.com/cybersicilian/exilecraft/issues/1506)).
 
-**Older entries of 1 and 2 Dec, a file per pass:** parts 21 to 61 of [docs/handoff/pack-state/](docs/handoff/pack-state/), newest last; `grep -rn <word> docs/handoff/pack-state/` finds one.
+**Older entries of 1 and 2 Dec, a file per pass:** parts 21 to 62 of [docs/handoff/pack-state/](docs/handoff/pack-state/), newest last; `grep -rn <word> docs/handoff/pack-state/` finds one.
 
 **Systems built earlier, waiting on a client look:** skills, meals, coins and shops, townsfolk, invasions, the Resonant Art, turrets, weather, irrigation, wires and the aesthetic pass; the list with its issues is in [docs/handoff/systems-awaiting-client-look.md](docs/handoff/systems-awaiting-client-look.md).
 
@@ -222,7 +220,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 06:27 MST** · local-agent-mode-eng-journal · `h-d8e69c` — #1733, first part: one drawn icon for each of the 61 exile_tinkers modifiers (the 13 borrowed ones replaced; tools/textures/modifier_icons.py with --check and --sheet), and the Ledger's Self page attribute table and level-up stat cards as icons and figures wi… **Next:** Rebuild :exile-core and :exile-tinkers once the Look page session (h-634b6a) lands, and one client look at the modifier icons (Tinkers station, EMI) and the Self page.
+- **2026-12-02 06:34 MST** · local-agent-mode-eng-journal · `h-1729eb` — MineTorio's hand crafting is gone (Ian; 44b5e198): Exile Compat's MINETORIO_NO_HAND_CRAFTING keeps its G key out of Controls and unbinds it, and leaves its tab out of the row beside the inventory. **Next:** The next full build and install carries it; then #1335's new box: no Hand Crafting key in Controls, G opens only the accessories, no tab and no gap beside the inventory.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
