@@ -37,8 +37,8 @@ a ruin where a town used to be, and rumours in a tavern. This plan adds that, in
 
 1. **Ledger, not entities.** Realms, wars and trade are rows in saved data. Entities show up only near players
    (as roads/ already does). Nothing loads a chunk.
-2. **Two clocks.** Towns keep Commons' daily step. Realms get a **world turn**, once a season (8 in-game days by
-   default), which settles growth, feuds, wars and founding. The rules are pure code in `libs/exile-rules`
+2. **Two clocks.** Towns keep Commons' daily step. Realms get a **world turn**, once a season (42 in-game days: three
+   14-day months of the calendar, [calendar.md](calendar.md)), which settles growth, feuds, wars and founding. The rules are pure code in `libs/exile-rules`
    (`realm` package, no Minecraft types, JUnit-tested). That makes them reusable as a general polity simulation
    and fast enough to run off the main thread.
 3. **Broken, never gone, for player work.** NPC towns can burn, fall and become ruins. A town players built or
@@ -225,9 +225,16 @@ Ian, 2026-12-01: a few centuries. At world creation, the world turn's own rules 
 handful of founding houses per people. They run on regions only: no blocks, a seeded and pure core, off-thread,
 with a budget of a few seconds. What comes out is today's holdings tree, the living houses with their family trees,
 claims and grudges, the kingdoms that rose and fell, wars and their battlefields, and the artifacts made and lost
-(R9). The existing 60-year Founding Record becomes the last chapter of that history. Fallen seats are bound to real
-ruins (the rebuilt Artificer and Settler structures, as the Record already does), and the lore books are written
-from it. The Chronicle opens with that history, so the Archive (R6) can be read from the first day.
+(R9). The existing 60-year Founding Record becomes the last chapter of that history (years 1 to 60 of the Fall; the
+deep history is years 240 to 1 before it, dated in the calendar's Reckoning, [lore/history.md](lore/history.md)). The
+Chronicle opens with that history, so the Archive (R6) can be read from the first day.
+
+**Places and history are made together** (Ian, 2026-12-01: "locations should emerge from the lore and lore from the
+locations. It should be proper dwarf fortress lore generation"). The history runs on lands that carry their real
+features (rivers and fords, passes, peaks, coasts, ore, caves, craters), so seats, wars and lairs follow the land.
+Every event with a place writes a site to one ledger, and the ruins, battlefields, tombs, mines and lairs generate
+from that ledger where the history put them, instead of being bound afterwards to structures placed on their own.
+Lore text renders only facts the ledger holds. The contract is `docs/lore-generation.md` (#1632, #1633, #1634).
 
 ### R8. Titles (M): *hold*
 

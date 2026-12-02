@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.world;
 
+import com.cybersicilian.exile_core.calendar.WorldCalendar;
 import com.cybersicilian.exile_legends.chronicle.Chronicle;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -29,27 +30,36 @@ public final class ChronicleData extends SavedData {
                 new SavedData.Factory<>(ChronicleData::new, ChronicleData::load, null), NAME);
     }
 
-    /** The world day the Chronicle uses: overworld day time / 24000 (day 0 is the first wake). */
+    /**
+     * The world day Legends' rules count with: overworld day time / 24000 (day 0 is the first wake). Dates shown to
+     * players are the calendar's ({@code WorldCalendar}); each entry carries both.
+     */
     public static long day(MinecraftServer server) {
         return server.overworld().getDayTime() / 24000L;
     }
 
-    /** Records an event where it happened, on today's date. */
+    /** Records an event where it happened, on today's world day and today's calendar day. */
     public static Chronicle.Entry record(ServerLevel level, String kind, BlockPos at, Map<String, String> args,
                                          List<UUID> people, boolean major) {
         MinecraftServer server = level.getServer();
         ChronicleData data = get(server);
-        Chronicle.Entry e = data.chronicle.record(day(server), kind, level.dimension().location().toString(),
-                at.getX(), at.getY(), at.getZ(), args, people, major);
+        Chronicle.Entry e = data.chronicle.record(day(server), WorldCalendar.today(server), kind,
+                level.dimension().location().toString(), at.getX(), at.getY(), at.getZ(), args, people, major);
         data.setDirty();
         return e;
     }
 
-    /** Records an event on a given day (the Founding Record writes negative days, before the Wake). */
-    public static Chronicle.Entry recordOn(MinecraftServer server, long day, String kind, String dimension,
+    /**
+     * Records an event on a given calendar day (docs/calendar.md). The Founding Record writes its sixty years this way,
+     * and the calendar its year lines; the world day is the same number shifted by how far the calendar has fallen
+     * behind it, so "recent" filters still see a calendar line as today's.
+     */
+    public static Chronicle.Entry recordOn(MinecraftServer server, long dated, String kind, String dimension,
                                            BlockPos at, Map<String, String> args, List<UUID> people, boolean major) {
         ChronicleData data = get(server);
-        Chronicle.Entry e = data.chronicle.record(day, kind, dimension, at.getX(), at.getY(), at.getZ(), args, people, major);
+        long day = dated < 0 ? dated : day(server) + dated - WorldCalendar.today(server);
+        Chronicle.Entry e = data.chronicle.record(day, dated, kind, dimension, at.getX(), at.getY(), at.getZ(), args,
+                people, major);
         data.setDirty();
         return e;
     }
@@ -61,6 +71,7 @@ public final class ChronicleData extends SavedData {
             CompoundTag t = new CompoundTag();
             t.putLong("id", e.id());
             t.putLong("day", e.day());
+            t.putLong("dated", e.dated());
             t.putString("kind", e.kind());
             t.putString("dim", e.dimension());
             t.putIntArray("pos", new int[] {e.x(), e.y(), e.z()});
@@ -92,7 +103,9 @@ public final class ChronicleData extends SavedData {
             for (String k : a.getAllKeys()) args.put(k, a.getString(k));
             List<UUID> people = new ArrayList<>();
             for (Tag p : t.getList("people", Tag.TAG_COMPOUND)) people.add(((CompoundTag) p).getUUID("u"));
-            data.chronicle.restore(new Chronicle.Entry(t.getLong("id"), t.getLong("day"), t.getString("kind"),
+            long day = t.getLong("day");
+            data.chronicle.restore(new Chronicle.Entry(t.getLong("id"), day, t.contains("dated") ? t.getLong("dated") : day,
+                    t.getString("kind"),
                     t.getString("dim"), pos[0], pos[1], pos[2], args, people, t.getBoolean("major")));
         }
         return data;

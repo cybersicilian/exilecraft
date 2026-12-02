@@ -1,0 +1,46 @@
+{
+  "type": "exile_wilderness:sky_island",
+  "biomes": "#exile_wilderness:has_structure/major_sky_island",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "radius": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 20,
+    "max_inclusive": 36
+  },
+  "depth": 0.75,
+  "level": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 340,
+    "max_inclusive": 500
+  },
+  "floor": 304,
+  "ceiling": 620,
+  "clearance": 16,
+  "lake": {
+    "chance": 0.4,
+    "size": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 0.14,
+      "max_exclusive": 0.24
+    },
+    "offset": 0.4,
+    "depth": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 2,
+      "max_inclusive": 3
+    },
+    "spill": true
+  },
+  "hut": {
+    "chance": 1.0,
+    "loot": "exile_wilderness:chests/sky_aerie"
+  },
+  "satellites": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 0,
+    "max_inclusive": 3
+  },
+  "biome": "exile_wilderness:sky_isle"
+}

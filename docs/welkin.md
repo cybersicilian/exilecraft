@@ -69,12 +69,54 @@ above the clouds. Change the numbers in the data file, not the code.
 - **One biome, "Above the Clouds"** (`exile_wilderness:welkin`): cold, never rains, deep blue sky. Surfaces are
   packed snow, with bare stone where it is steep; vanilla's freeze step lays snow and ice. The snow line is the cloud
   line.
-- **No structures, no ores of its own, no spawns yet.** What lives up there is a later, lean pass (#1608).
+- **Major floating islands** (below); no ores of its own and no spawns yet. What lives up there is a later, lean
+  pass (#1608).
 - **Border.** 1:1 with the overworld, as the Aether: a disc of 10,019, the sphere map's south pole
   (`rings/dimensions.json`). The Boundary Seas' wrap is the overworld's alone.
 - **Cost.** The Welkin's generator (`exile_wilderness:welkin`, a noise generator) skips every chunk whose lifted
   ground stays under its floor: most of the Welkin is empty cloud sea and costs nothing to generate. Only chunks
   round a piercing mountain run the noise.
+
+## Floating islands
+
+Ian, 2026-12-01: "Floating islands should come in Minor and Major varieties. Minor ones are accessible in the main
+surface dimension, major ones are in the welkin", then "I'm thinking Terraria style floating islands as "major" with
+skylakes etc."
+
+One structure type makes both, `exile_wilderness:sky_island`: its JSON says what kind of island it is, so the kinds
+differ only in numbers (`worldgen/structure/minor_sky_island.json`, `major_sky_island.json`, `sky_lake.json`).
+
+| | Minor | Major |
+|---|---|---|
+| Structures | `minor_sky_island` | `major_sky_island` and `sky_lake`, 3 to 2 |
+| Where | The overworld's sky, over dry land | The Welkin, over the cloud sea |
+| Height | Level 150 to 226: at least 24 blocks clear of the ground, never into the fog at 240 | Level 330 to 620, underside never below 304 (the cloud sea is at 296), 16 clear of any peak |
+| Size | Radius 5 to 12 | Radius 20 to 36 (sky lakes 18 to 30), with up to three islets round it |
+| Made of | The land below it: grass and dirt over stone; sand over sandstone in deserts and on beaches; red sand over terracotta in badlands. The biome's own plants, trees and ores dress it | Grass, dirt and stone in a biome of its own, the **Sky Isle** (temperate, no rain, the Welkin's sky): birch and oak, meadow flowers, grass |
+| On it | Nothing more: a place to get up to | **An aerie** on every major island, the old artificer order's lookout (weathered copper, cracked stone brick, grates, an unlit bulb), holding the sky chest; a pond on 2 in 5. **Sky lakes** have no aerie: a lake about half the island across, 4 to 6 deep on clay |
+| Water | None: overworld water belongs to the drainage plan | Every lake spills over the rim down a straight channel, and the waterfall drops through the cloud sea |
+| How often | A try every 24 chunks (about 384 blocks); water and mountains rule some out | A try every 16 chunks (256 blocks) |
+
+**The sky chest.** The aerie's chest (`loot_table/chests/sky_aerie.json`) holds one mobility accessory, as Terraria's
+do: the Lucky Horseshoe (no fall damage), a Cloud in a Bottle, Bunny Hoppers or the Helium Flamingo; and 3 to 8
+glowstone, a start on an Aether portal's frame without the Nether's (many roads); and 10 to 30 coins, as the elder
+redwoods' chambers. Like the other Exile Wilderness tables it is written by hand for where it stands, and the
+structure-loot pass leaves it alone (`exile_*:*` is in its skip list).
+
+**Other floating things.** Tinkers' sky slime islands stay (slime's source, their own job). Terralith's skylands stay
+in the Outlands. Moog's two floating islands stay cut, the minor islands now in their place. The Skyland anchor
+landmark (Act 9) is unchanged.
+
+**How an island is drawn** (`world/island/`). The start picks a spot in its chunk, draws a radius and a level, then
+raises the level until the underside clears the highest ground under the island, and gives up when that passes the
+ceiling or, for a minor island, when water stands at the spot. The ground under the centre picks the palette. The
+outline is a circle bent by four slow waves and roughened per column; the top is the level with a crown, rolling
+hills on the big islands and a step down at the rim; the underside a rough cone with the odd spur (`IslandShape`,
+pure, `IslandShapeTest`). A lake is a bowl that keeps a bank all round; its channel runs straight to the rim, where a
+fluid tick starts the waterfall once the chunk is live. Everything the start chose is saved with the piece
+(`IslandPlan`), so every chunk draws the same island. In the Welkin, the generator paints each major island's box with
+the Sky Isle once a chunk's biomes are filled (`PaintedBiomeSource`, the Welkin's biome source now), so its own
+decoration dresses the island and its lake doesn't freeze.
 
 ## The Aether's portal
 
@@ -105,6 +147,10 @@ Many roads, no keys (README rule 13): the only test is altitude.
 - The lift changes overworld terrain above 240 in **new chunks only**. An existing world shows a seam where old high
   ground meets newly generated chunks; start a new world.
 - Blocks placed in the 8-block hysteresis band are not mirrored; only the crossing pad carries anything over.
+- A waterfall off a major island falls to the Welkin's floor at 272 and spreads a little there, under the cloud sea
+  where nobody sees it.
+- Under a minor island the ground has no trees or grass: decoration lands on the island's top, which is the
+  highest block in those columns.
 
 ## Open work
 
@@ -112,6 +158,7 @@ Many roads, no keys (README rule 13): the only test is altitude.
 - #1609: cross without the loading screen (with #1572).
 - #1607: airships and contraptions across the deck.
 - #1608: what lives above the clouds (lean): named peaks, a creature or two, thin air.
+- #1635: look at minor and major floating islands in a client and tune their spacing and sizes.
 
 ## Where the code is
 
@@ -121,3 +168,8 @@ registered density functions while a level's noise is built, shared with the Bou
 `client/sky/` (`CloudDeck`, `DeckMesh`, `DeckFootprint`, `WelkinEffects`). Data: `data/exile_wilderness/` `dimension`,
 `dimension_type`, `worldgen/noise_settings` and `worldgen/biome` `welkin.json`, `sky/welkin.json`,
 `tags/entity_type/below_the_clouds.json`. Unit test: `LiftTest`.
+
+Floating islands: `world/island/` (`SkyIslandStructure`, `SkyIslandPiece`, `IslandSpec`, `IslandPlan`,
+`IslandShape`, `Aerie`, `PaintedBiomeSource`, `SkyIslands`). Data: `worldgen/structure` and `worldgen/structure_set`
+`*sky_island*`, `sky_lake`, `worldgen/biome/sky_isle.json`, `worldgen/placed_feature/sky_isle_trees.json`,
+`tags/worldgen/biome/has_structure/*_sky_island.json`, `loot_table/chests/sky_aerie.json`. Unit test: `IslandShapeTest`.

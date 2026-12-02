@@ -1,26 +1,44 @@
 package com.cybersicilian.exile_wilderness.world.drainage;
 
+import com.cybersicilian.exile_wilderness.block.StreamWaterBlock;
+import com.cybersicilian.exile_wilderness.geo.Geography;
+import com.cybersicilian.exile_wilderness.geo.WaterBody;
 import com.cybersicilian.exile_wilderness.geo.drainage.Channel;
 import com.cybersicilian.exile_wilderness.geo.drainage.DrainageConfig;
 import com.cybersicilian.exile_wilderness.geo.drainage.DrainageGrid;
 import com.cybersicilian.exile_wilderness.geo.drainage.DrainagePlan;
+import com.cybersicilian.exile_wilderness.geo.drainage.Watercourses;
+import com.cybersicilian.exile_wilderness.world.places.Places;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
+import java.util.Set;
 import java.util.function.IntPredicate;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 /**
  * /exile_wilderness drainage: the plan's counts; "here" for the cell you stand on (its catchment, its water and how
- * far it runs to the sea); "nearest lake|stream|tunnel|sealed" for the closest such cell's node, to go and look.
+ * far it runs to the sea, its name, and the water laid below you); "nearest lake|stream|tunnel|sealed" for the
+ * closest such water; "nearest <kind> tp" takes you there (above and behind it, facing it, or inside a tunnel looking
+ * downstream), "nearest <kind> above" right over it, looking straight down.
  */
 final class DrainageCommands {
     private static final int SEARCH = 96;
     /** Blocks out from the Foundry per band of the stream-order line. */
     private static final int BAND = 2000;
+    /** How far from a cell's node to look for its painted water. */
+    private static final int SNAP = 16;
+
+    private enum Go { SAY, TP, ABOVE }
 
     private DrainageCommands() {
     }
@@ -36,7 +54,9 @@ final class DrainageCommands {
                                     }
                                     return b.buildFuture();
                                 })
-                                .executes(DrainageCommands::nearest)))));
+                                .executes(ctx -> nearest(ctx, Go.SAY))
+                                .then(Commands.literal("tp").executes(ctx -> nearest(ctx, Go.TP)))
+                                .then(Commands.literal("above").executes(ctx -> nearest(ctx, Go.ABOVE)))))));
     }
 
     private static Drainage.Planned ready(CommandSourceStack src) {
@@ -113,15 +133,24 @@ final class DrainageCommands {
         }
         double[] f = ch.flow(cell);
         String toward = f[0] == 0 && f[1] == 0 ? "" : ", flowing " + compass(f);
-        int steps = plan.stepsToSea(cell);
         double blocks = plan.distanceToSea(cell);
+        int x = (int) Math.floor(at.x);
+        int z = (int) Math.floor(at.z);
+        int real = ctx.getSource().getLevel().getHeight(Heightmap.Types.OCEAN_FLOOR, x, z) - 1;
+        Watercourses.Ref ref = p.courses().of(cell);
+        Geography geo = Places.of(ctx.getSource().getLevel());
+        WaterBody named = ref == null || geo == null ? null : geo.nearest(x, z, ref.kind(), 96);
+        String name = named == null ? "" : String.format(" It is %s, a %s about %d blocks long.", named.title(),
+                named.kind().id, named.length());
+        String laid = laid(ctx.getSource().getLevel(), x, (int) Math.floor(at.y), z);
         ctx.getSource().sendSuccess(() -> Component.literal(String.format(
-                "Cell [%d, %d]: ground y %d, catchment %.0f cells; %s%s. It drains to the sea in about %.0f blocks of ground.",
-                g.col(cell), g.row(cell), g.surface()[cell], plan.catchment(cell), water, toward, blocks)), false);
-        return steps;
+                "Cell [%d, %d]: ground y %d (here %d), catchment %.0f cells; %s%s. It drains to the sea in about %.0f blocks of ground.%s%s",
+                g.col(cell), g.row(cell), g.surface()[cell], real, plan.catchment(cell), water, toward, blocks,
+                name, laid)), false);
+        return (int) blocks;
     }
 
-    private static int nearest(CommandContext<CommandSourceStack> ctx) {
+    private static int nearest(CommandContext<CommandSourceStack> ctx, Go go) {
         Drainage.Planned p = ready(ctx.getSource());
         if (p == null) {
             return 0;
@@ -153,10 +182,17 @@ final class DrainageCommands {
                     }
                     int k = g.index(ci + di, cj + dj);
                     if (!g.sink(k) && test.test(k)) {
-                        double[] n = ch.node(k);
+                        double[] n = snap(ch, ch.node(k));
                         int y = plan.wet(k) ? plan.level(k) : g.surface()[k];
                         ctx.getSource().sendSuccess(() -> Component.literal(String.format("Nearest %s: %d %d %d (%d blocks away).",
                                 kind, (int) n[0], y, (int) n[1], (int) Math.hypot(n[0] - at.x, n[1] - at.z))), false);
+                        if (go == Go.TP) {
+                            visit(ctx.getSource(), n[0], y, n[1], ch.flow(k), kind.equals("tunnel"));
+                        } else if (go == Go.ABOVE && ctx.getSource().getEntity() != null) {
+                            ServerLevel level = ctx.getSource().getLevel();
+                            ctx.getSource().getEntity().teleportTo(level, n[0] + 0.5,
+                                    clear(level, (int) Math.floor(n[0]), y, (int) Math.floor(n[1])), n[1] + 0.5, Set.of(), 0, 90);
+                        }
                         return 1;
                     }
                 }
@@ -164,6 +200,114 @@ final class DrainageCommands {
         }
         ctx.getSource().sendFailure(Component.literal("No " + kind + " within " + SEARCH * g.cell() + " blocks."));
         return 0;
+    }
+
+    /**
+     * Where to hang over water at y to look down on it: 9 blocks up, or just under whatever is over the water first (a
+     * canopy, a tunnel's roof, an overhang), so the view is not leaves or rock.
+     */
+    private static double clear(ServerLevel level, int x, int y, int z) {
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos(x, y + 1, z);
+        for (; p.getY() <= y + 9; p.move(0, 1, 0)) {
+            if (!level.getBlockState(p).isAir()) {
+                return Math.max(y + 1, p.getY() - 2);
+            }
+        }
+        return y + 9;
+    }
+
+    /**
+     * Mid-channel near a node (a reach bends past its node): of the painted water columns within half the widest stream
+     * of the one nearest the node, the one farthest from dry ground, so a view or a dropped boat is over open water and
+     * not on the bank. The node itself when no water is near.
+     */
+    private static double[] snap(Channel ch, double[] node) {
+        int x0 = (int) Math.floor(node[0]) - SNAP;
+        int z0 = (int) Math.floor(node[1]) - SNAP;
+        int side = 2 * SNAP + 1;
+        Channel.Columns cols = ch.paint(x0, z0, side, side);
+        int n = side * side;
+        // Steps from each column to dry ground, spreading out from every dry column.
+        int[] dry = new int[n];
+        int[] queue = new int[n];
+        int size = 0;
+        int near = -1;
+        double best = Double.MAX_VALUE;
+        for (int k = 0; k < n; k++) {
+            if (cols.level[k] == DrainagePlan.DRY && cols.lake[k] == DrainagePlan.DRY) {
+                queue[size++] = k;
+                continue;
+            }
+            dry[k] = -1;
+            double d = Math.hypot(x0 + k % side - node[0], z0 + k / side - node[1]);
+            if (d < best) {
+                best = d;
+                near = k;
+            }
+        }
+        if (near < 0) {
+            return node;
+        }
+        for (int h = 0; h < size; h++) {
+            int c = queue[h];
+            for (int d = 0; d < 4; d++) {
+                int i = c % side + (d == 0 ? 1 : d == 1 ? -1 : 0);
+                int j = c / side + (d == 2 ? 1 : d == 3 ? -1 : 0);
+                if (i >= 0 && j >= 0 && i < side && j < side && dry[j * side + i] < 0) {
+                    dry[j * side + i] = dry[c] + 1;
+                    queue[size++] = j * side + i;
+                }
+            }
+        }
+        int reach = (int) Math.ceil(ch.plan().config().maxHalf());
+        int out = near;
+        for (int k = 0; k < n; k++) {
+            int di = k % side - near % side;
+            int dj = k / side - near / side;
+            if (dry[k] > dry[out] && di * di + dj * dj <= reach * reach) {
+                out = k;
+            }
+        }
+        return new double[] {x0 + out % side, z0 + out / side};
+    }
+
+    private static void visit(CommandSourceStack src, double x, int y, double z, double[] flow, boolean inside) {
+        Entity e = src.getEntity();
+        if (e == null) {
+            return;
+        }
+        double len = Math.hypot(flow[0], flow[1]);
+        double fx = len == 0 ? 0 : flow[0] / len;
+        double fz = len == 0 ? 1 : flow[1] / len;
+        double back = inside ? 3 : 22;
+        double cx = x + 0.5 - fx * back;
+        double cz = z + 0.5 - fz * back;
+        double cy = inside ? y - 0.1 : Math.max(y + 16, src.getLevel().getHeight(Heightmap.Types.MOTION_BLOCKING, (int) cx, (int) cz) + 6);
+        double tx = inside ? x + 0.5 + fx * 8 : x + 0.5;
+        double ty = inside ? y + 1.2 : y; // the eye is 1.6 over the feet: in the tunnel's air, over the water
+        double tz = inside ? z + 0.5 + fz * 8 : z + 0.5;
+        float yaw = (float) Math.toDegrees(-Math.atan2(tx - cx, tz - cz));
+        float pitch = (float) Math.toDegrees(-Math.atan2(ty - cy, Math.hypot(tx - cx, tz - cz)));
+        e.teleportTo(src.getLevel(), cx, cy, cz, Set.of(), yaw, pitch);
+    }
+
+    /** The first water below (x, y, z) within 32 blocks: running water and its heading, or still water. */
+    private static String laid(ServerLevel level, int x, int y, int z) {
+        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos(x, y, z);
+        for (int i = 0; i < 32; i++, m.move(0, -1, 0)) {
+            BlockState s = level.getBlockState(m);
+            if (s.getBlock() instanceof StreamWaterBlock) {
+                Vec3 f = StreamWaterBlock.flow(s);
+                return String.format(" Below, at y %d: running water heading %s.", m.getY(), compass(new double[] {f.x, f.z}));
+            }
+            if (s.getFluidState().is(FluidTags.WATER)) {
+                return String.format(" Below, at y %d: %s water.", m.getY(), s.getFluidState().isSource() ? "still" : "flowing");
+            }
+            if (!s.isAir() && !s.canBeReplaced()) {
+                return "";
+            }
+        }
+        return "";
     }
 
     private static String compass(double[] f) {

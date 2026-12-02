@@ -54,6 +54,8 @@ public final class ExileCore {
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.adrenaline.client.AdrenalineClient.init(modBus);
         JevSetup.init(modBus, container);
         com.cybersicilian.exile_core.ledger.Ledger.init(modBus);
+        com.cybersicilian.exile_core.geo.GeoFrames.init(modBus);   // places as latitude, longitude, altitude
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.geo.client.GeoClient.init();
         com.cybersicilian.exile_core.cue.Cue.init(modBus);
         com.cybersicilian.exile_core.house.Houses.init();
         com.cybersicilian.exile_core.house.Sleep.init();
@@ -145,6 +147,8 @@ public final class ExileCore {
         com.cybersicilian.exile_core.boost.MachineBoosts.init(modBus);   // drive shards and echo cores (#1116)
         com.cybersicilian.exile_core.technique.Techniques.init(modBus);   // timed player animations (#1457)
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.technique.client.TechniqueClient.init();
+        com.cybersicilian.exile_core.calendar.WorldCalendar.init(modBus);   // the reckoning of the Fall (docs/calendar.md)
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.calendar.client.CalendarTooltip.init();
         com.cybersicilian.exile_core.stealth.Stealth.init(modBus);   // the real Sight and the Rogue's Stealth (#1429)
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.stealth.client.StealthClient.init(modBus);
         modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> e.register(com.cybersicilian.exile_core.stealth.StealthGameTest.class));

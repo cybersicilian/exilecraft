@@ -20,7 +20,11 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.StructureTags;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
@@ -46,6 +50,8 @@ public final class PlaceDiscovery {
     private static final int MARK_MAX = 24;
     /** How near a peak's top (in blocks, each way) counts as having climbed it. */
     private static final int PEAK_REACH = 24;
+    /** How near water must be to be the water you are at: a quick crossing of a brook is still caught. */
+    private static final int WET_REACH = 3;
 
     private static final Map<UUID, Here> HERE = new ConcurrentHashMap<>();
 
@@ -94,7 +100,7 @@ public final class PlaceDiscovery {
         // A river is traced off-thread; until it is known, keep what we last said rather than flicker.
         long waterId = was.water();
         String waterName = was.sent().water();
-        Optional<WaterBody> water = g.waterNow(pos.getX(), pos.getZ());
+        Optional<WaterBody> water = g.waterNow(pos.getX(), pos.getZ()).filter(w -> wet(player, pos));
         if (water.isPresent()) {
             WaterBody w = water.get();
             waterName = w.title();
@@ -103,8 +109,7 @@ public final class PlaceDiscovery {
                 arrive(player, w.kind().id + ":" + w.id(), w.title(), w.kind().id, pos, Component.literal(w.kind().label));
             }
         } else if (g.ground(pos.getX(), pos.getZ()) != Terrain.Ground.RIVER) { // still water or the sea: unnamed, or quick
-            waterId = 0;
-            waterName = "";
+            waterName = ""; // off the water; its id is kept, so wading back across the same brook rings no bell
         }
         // An island or land: traced off-thread; kept while that runs, and while afloat (only landing finds one).
         String landKey = was.land();
@@ -146,6 +151,36 @@ public final class PlaceDiscovery {
     }
 
     /** A site's name: as the player first wrote it down, else drawn from its region (null while that is worked out). */
+    /**
+     * Whether real water is at hand: the player is in it, or open water (or ice) tops a column within WET_REACH, or
+     * water runs within a few blocks of the player's height (a stream in a tunnel). The drainage plan's lakes are
+     * known only cell by cell, so a dry crag in a lake's cell is not named for it.
+     */
+    private static boolean wet(ServerPlayer player, BlockPos pos) {
+        if (player.isInWater()) {
+            return true;
+        }
+        ServerLevel level = player.serverLevel();
+        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
+        for (int dz = -WET_REACH; dz <= WET_REACH; dz++) {
+            for (int dx = -WET_REACH; dx <= WET_REACH; dx++) {
+                int x = pos.getX() + dx;
+                int z = pos.getZ() + dz;
+                int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z) - 1;
+                BlockState s = level.getBlockState(m.set(x, top, z));
+                if (s.getFluidState().is(FluidTags.WATER) || s.is(BlockTags.ICE)) {
+                    return true;
+                }
+                for (int y = pos.getY() - 3; y <= pos.getY(); y++) {
+                    if (level.getFluidState(m.set(x, y, z)).is(FluidTags.WATER)) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
     private static String siteName(ServerPlayer player, Geography g, LandformSite site) {
         CompoundTag known = player.getPersistentData().getCompound(KEY).getCompound(site.key());
         if (known.contains("name")) {

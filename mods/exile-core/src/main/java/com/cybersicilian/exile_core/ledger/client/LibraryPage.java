@@ -48,7 +48,8 @@ final class LibraryPage {
         y += 6;
         line(g, font, Component.translatable("exile_core.ledger.library.by", open.author()), rx, y, FADED);
         y += 14;
-        Component location = Component.translatable("exile_core.ledger.library.found", open.dimension(), open.x(), open.y(), open.z());
+        Component location = Component.translatable("exile_core.ledger.library.found", open.dimension(),
+                com.cybersicilian.exile_core.geo.GeoText.clientPlace(open.dimension(), open.x(), open.y(), open.z()));
         for (var text : font.split(location, pageW() - 6)) {
             g.drawString(font, text, rx, y, FADED, false); y += 10;
         }

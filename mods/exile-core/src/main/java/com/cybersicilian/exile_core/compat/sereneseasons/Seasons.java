@@ -22,7 +22,8 @@ import sereneseasons.season.SeasonHooks;
 
 /**
  * Serene Seasons' season, for the weather rules: summer dries land for wildfire twice as fast, winter half as fast;
- * and room climate's outdoor temperature (#436). Loaded only when Serene Seasons is.
+ * room climate's outdoor temperature (#436); and the calendar, whose months are its sub-seasons (docs/calendar.md).
+ * Loaded only when Serene Seasons is.
  */
 public final class Seasons {
     private Seasons() {}
@@ -31,6 +32,7 @@ public final class Seasons {
     public static void init() {
         Wildfires.installSeasons(Seasons::at);
         RoomClimates.installOutdoor(Seasons::celsius);
+        com.cybersicilian.exile_core.calendar.WorldCalendar.installSource(Seasons::dayOfYear);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(Seasons::onHarvest);
     }
 
@@ -65,6 +67,12 @@ public final class Seasons {
      */
     static double celsius(Level level, BlockPos pos) {
         return RoomClimate.celsiusOfBiome(SeasonHooks.getBiomeTemperature(level, level.getBiome(pos), pos));
+    }
+
+    /** The season clock's day of the year: its sub-seasons are the calendar's months, so this is the calendar's day. */
+    static int dayOfYear(Level level) {
+        var state = SeasonHelper.getSeasonState(level);
+        return state.getSeasonCycleTicks() / Math.max(1, state.getDayDuration());
     }
 
     static Wildfire.Season at(Level level) {

@@ -48,7 +48,9 @@
     "superbwarfare.ParachuteOpenCacheMixin",
     "emi.SharedTagValuesMixin",
     "emi.UnshareMarkedStacksMixin",
-    "emi.UnshareCatalystsMixin"
+    "emi.UnshareCatalystsMixin",
+    "betterf3.CoordsModuleMixin",
+    "gravestone.ObituaryLocationMixin"
   ],
   "injectors": {
     "defaultRequire": 1

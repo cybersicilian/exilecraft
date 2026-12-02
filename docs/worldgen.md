@@ -14,8 +14,9 @@ judged by features:
 1. **Every change is looked at.** Exile Lens (`mods/exile-lens`) flies a camera tour of a fresh world and saves
    screenshots. A world-gen change lands with a tour from before and after it. Nothing ships on "it should look fine".
 2. **Vanilla-plus, not a theme park.** Terrain is big and believable (Tectonic), biomes are vanilla-plus (Terralith).
-   No neon biomes, no candy palettes, no floating junk. The bible's look holds: physical, made by hand, materials tell
-   the act.
+   No neon biomes, no candy palettes, no floating junk: the one floating thing in the overworld's sky is the minor
+   floating island, a clod of the land below it (Ian, 2026-12-01; `docs/welkin.md`, "Floating islands"). The bible's
+   look holds: physical, made by hand, materials tell the act.
 3. **Sparse structures, each one worth finding.** A world dotted with a hundred unrelated buildings reads as a mod
    list. We keep few structure families, spread them out, and make each fit the Starfall story.
 4. **One palette for things people built.** Every generated building, ruin or village uses the bible's act materials:
@@ -94,19 +95,38 @@ with JUnit tests; data in `data/exile_wilderness/drainage/overworld.json`). It t
 mod planned streams one 768-block watershed at a time, so nothing tied its lakes and dead ends to the sea, and its code
 is closed (ARR, obfuscated), so this one is written from its public description, not its code.
 
-- **The plan.** On the first chunk that asks, the whole disc is read from the terrain noise on a 32-block grid (the
-  smooth initial density, as vanilla's aquifers read the surface, and the climate's humidity for rain), on all but two
-  cores, and cached in the level (`exile_wilderness_drainage`), so only a world's first start pays; the asker waits.
+- **The plan.** On the first chunk that asks, the whole disc is read from the terrain noise on a 32-block grid, on all
+  but two cores, and cached in the level (`exile_wilderness_drainage`), so only a world's first start pays; the asker
+  waits. The ground is found from the full final density (a coarse scan of the smooth density, then 8-block steps
+  and a bisection): the smooth density alone, which vanilla's aquifers read, strayed 16 blocks on average and 70 at
+  worst from this pack's ground (Tectonic, the Boundary Seas' coast), leaving streams in the air or buried. Rain is
+  the climate's humidity.
   A priority-flood from the sea past the land's circle gives every cell the water top it would stand at with every
   basin filled, and the neighbour toward the sea over the lowest pass. Every cell drains to the sea that way.
-- **Streams.** Rain gathers downstream (less in dry climates, `dry_floor`); a cell carrying `stream_area` cells of it
-  has a stream, wider the more it carries (about 3 blocks at its head to 15 at the widest). A stream's water top is its
-  cell's ground less one, so it runs in a shallow bed; it never rises downstream.
+- **Streams.** Rain gathers downstream (less in dry climates, `dry_floor`); a cell carrying `stream_area` (12) cells of
+  it has a stream, about 350 km of them on seed 2027's disc. Width grows with the square root of what it carries over
+  `width_area`: about 4 blocks at its head, 6 once it carries 160 cells, 16 at the widest (Ian, 1 Dec: "streams
+  should be wider"). Width is laid when a chunk carves, so change it before a world is started, or old and new land
+  meet at a seam. A stream's water top is its cell's ground less one, so it runs in a shallow bed; it never rises
+  downstream.
+- **Running water** (`StreamWaterBlock`, `StreamFlowMixin`). A stream's water is running water: the same water (a
+  source a bucket takes, plain water where it spreads) whose block keeps one of sixteen headings, the way the plan
+  runs there. A mixin on `FlowingFluid.getFlow` hands that heading back, so the renderer draws the flowing texture
+  turned downstream, and vanilla's own fluid push carries what floats: on the #1579 boot a dropped stick ran 41 blocks
+  down a brook in 12 seconds. Sodium asks the same call but has not been looked at in the pack (#1579). A boat is
+  pushed the same way; at 4 blocks a brook has room for one, though none has yet been seen afloat on one (#1579).
+  Where it steps down, the step spills into a short flowing ramp, and over a drop it falls. Lakes stay still. This is
+  the look Streams Reflowing gave (judged from its gallery, not its code).
+- **Banks** (`Banks`). Beside an open stream the land steps down to it a block at a time, one block over the water
+  beside it and one more for each block out, up to `tunnel_cover` blocks, so a cut through rising ground opens into a
+  small terraced valley rather than a slot. Never under a tree, into anything built, or where it would let a pond out.
 - **Lakes.** A basin holds a lake when a stream runs into it, or when it is at least `lake_depth` deep and `lake_cells`
   across. A lake stands at its brim and spills out over its lowest pass, unless that is more than `lake_max_depth`
   over its floor or would cover more than `lake_max_cells`; then it stands lower and drains under its rim. Either
   way it drains out at one outlet, and the dry ground of its basin runs down into it (`LakeOutlets`, #1625; before,
-  a lake below its brim poured out as a sheet of parallel streams, one per cell on its spill side).
+  a lake below its brim poured out as a sheet of parallel streams, one per cell on its spill side). The outlet's way
+  keeps the flood's route all the way to the next lake or the sea: kept only to the basin's edge, a way that stepped
+  out over a rim cell and back in looped, and seed 2027's plan failed outright (#1579; `LakeOutletsTest`).
   Sea-level water shut in by land (an inland pool, a stranded stretch of river) stays at sea level and drains under
   the land at that level.
 - **Underground.** Where a stream's planned top is more than `tunnel_cover` blocks below the ground it runs in a
@@ -118,17 +138,34 @@ is closed (ARR, obfuscated), so this one is written from its public description,
   gravel, sand on sand, clay in patches. Water is never left against open air, a cave or lava off the plan: those are
   sealed with the local ground, a low levee down to the ground under it. Where a stream steps down, the upper water is
   set to flow, so the step falls. Frozen biomes freeze it. A column holding anything built is left alone.
-- **Currents** (`Currents`). In a stream, items, mobs, an empty boat and a swimming player are carried downstream at
-  `current`; a river runs the way its land drains. Fish and squid hold; lakes are still. A boat someone steers is not
-  pushed yet: its movement is the rider's own game's (#1581).
+- **Currents** (`Currents`). Streams carry what floats in them by their running water. A river biome's water is plain
+  sea-level water, so there items, mobs, an empty boat and a swimming player are pushed the way the land drains, at
+  `current`. Fish and squid hold; lakes are still. A boat someone steers on a river is not pushed yet (#1581).
+- **Names** (`geo/drainage/Watercourses`, `geo/PlannedWater`). Each stream's course is named, from its source to
+  where it ends (the sea, a lake, or the bigger stream it joins; at a fork the branch that gathers the most rain keeps
+  the course), and each lake the carving floods. A course that has gathered `river_area` (200) cells of rain by its
+  end is a river (River Ash, the Ashbourne), the rest streams (the Ashbrook, Ash Beck, the Ash Burn), lakes as before
+  (Ashmere): voices.json's `stream`, `river` and `lake` forms in the voice of the ring where the course ends. The place
+  index asks the plan first (arrival toasts, the location tag, map labels, the gazetteer, `/exile_wilderness places`),
+  then traces river biomes as before; a village by a brook takes its name from the brook when no river is near.
+  Discovery XP counts streams (`stream`, weight 0.25).
 - **Springs stay off.** Vanilla's water and lava springs are no-ops (`data/minecraft/worldgen/configured_feature/
   spring_*.json`, moved from Streams Reflowing's data pack): fluids stay finite.
 - **Looking at it.** `/exile_wilderness drainage` gives the counts; `here` the cell you stand on (catchment, water,
-  how far to the sea); `nearest lake|stream|tunnel|sealed` the closest such place to go and see. The log reports how
-  long the reading took and how far the smooth surface strays from the full terrain.
-- **Not yet.** Streams and lakes have no names (the named rivers are still river biomes) and no river biome of their
-  own for fish and spawns (#485, #1582); our microbiome pools (kettle ponds, spring heads, warm springs, crater lakes)
-  are placed by chance and stand apart from the plan (#1580); not yet booted (#1579).
+  how far to the sea, the water's name, and the water laid below you with its heading); `nearest
+  lake|stream|tunnel|sealed [tp|above]` the closest such place, `tp` to go and look at it, `above` to hang over it
+  looking straight down, over mid-channel rather than the bank. The log reports how long the reading took and how far it strays from the ground. The Exile
+  Lens tour `drainage` visits each kind in every ring; `drainage-look` looks down on a stream in each ring and drops a
+  boat and a stick on one to watch them drift (`./gradlew :exile-wilderness:jar :exile-lens:runClient
+  -PlensTour=drainage-look`).
+- **Measured** (#1579, seed 2027, this Mac): the first start reads the plan in 58 to 106 s, as busy as the machine is
+  (#1619), and solves it in 0.2 s; the reading is 0.8 blocks off the ground on average, 5 at worst. 10,579 stream
+  cells (about 340 km) in about 1,270 courses (65 of them rivers), 738 lakes over 8 km² (307 drain underground),
+  15,557 wet cells, 1,038 of them under ground.
+- **Not yet.** Streams have no river biome of their own for fish and spawns (#485); our microbiome pools (kettle
+  ponds, spring heads, warm springs, crater lakes) are placed by chance and stand apart from the plan (#1580); the
+  first read is slow (#1619); planned lakes in jagged peaks carve dry, so a planned body is only announced where there
+  is water at hand (#1620).
 
 ## Ores: one table, keyed to the acts
 
@@ -618,6 +655,11 @@ Ledger mark (#130).
 | Orrery | Outlands (7) | Craters | Starwatch | A brass orrery the size of a house in a Starfall crater |
 | Caldera forge | Outlands (8) | Volcanic | Artificer | A forge fed by the volcano. High-tier smithing |
 | Skyland anchor | Outlands (9) | Skylands | Starwatch | The chains that held a floating island down, snapped |
+
+**Changing (2026-12-01):** landmarks become sites the history makes (`docs/lore-generation.md`). Each is founded
+where its feature is (a peak, a ford, a coast, a crater) and the ring sets its era and act; its founder, keeper,
+dates and book come from the site ledger, not from a random roll (#1633, #1634). The roster below is the list of
+site kinds.
 
 Each new landmark is one `LandmarkKind` entry, a builder, a structure, a structure set and a loot table. Its lore
 pool lives in `LandmarkLore`. Issue #129 tracks the roster.

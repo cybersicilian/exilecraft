@@ -18,8 +18,11 @@ import java.util.function.ToDoubleFunction;
  * deterministic, thread-safe and never repeats; RingLayout adds the biomes, and tools/ring_map.py draws it.
  */
 public class RingCells implements Cells {
-    /** Bumped when cell keys change meaning, so a level's RingCache sites its anchors again. 2: on the sphere (#1615). */
-    static final int GEOMETRY = 2;
+    /**
+     * Bumped when cell keys or the climate the niches sample change meaning, so a level's RingCache sites its anchors
+     * again. 2: cells on the sphere (#1615). 3: climate sampled on the ball (#1614).
+     */
+    static final int GEOMETRY = 3;
 
     final long seed;
     final int cellSize;

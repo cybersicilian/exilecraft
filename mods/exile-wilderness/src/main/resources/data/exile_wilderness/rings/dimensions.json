@@ -1,5 +1,5 @@
 {
-  "_comment": "Each dimension's world border, scaled from the overworld's (Ian, 2026-12-01: 'Appropriately scale the other dimensions'; DimensionBorders, docs/worldgen.md 'The world in rings'). scale: the share of the overworld's size (with the Boundary Seas, the sphere's map out to the south pole, 10,019 round the Foundry, so 0.125 is 1,252; docs/globe.md). A dimension reached through coordinate-mapped portals takes the portal's mapping, so every exit from inside the overworld's disc lands inside its own; one placed by its content takes what the content needs. centre: 'follow' (default; the overworld's centre through vanilla's coordinate scale) or 'origin' (the dimension's own 0, 0). shape: 'disc' (default) or 'square' (vanilla's square, for a dimension that maps the square itself). exempt: no border at all, for dimensions that put rooms, plots or instances far out. Dimensions not listed take 'default'. _why says where each number comes from.",
+  "_comment": "Each dimension's world border, scaled from the overworld's (Ian, 2026-12-01: 'Appropriately scale the other dimensions'; DimensionBorders, docs/worldgen.md 'The world in rings'). scale: the share of the overworld's size (with the Boundary Seas, the sphere's map out to the south pole, 10,019 round the Foundry, so 0.125 is 1,252; docs/globe.md). A dimension reached through coordinate-mapped portals takes the portal's mapping, so every exit from inside the overworld's disc lands inside its own; one placed by its content takes what the content needs. centre: 'follow' (default; the overworld's centre through vanilla's coordinate scale) or 'origin' (the dimension's own 0, 0). shape: 'disc' (default) or 'square' (vanilla's square, for a dimension that maps the square itself). A listed disc that follows the overworld's centre maps the overworld's sphere at its scale, so places in it are shown as latitude, longitude and altitude (docs/globe.md 'Coordinates'); altitude reads from its own sea level, or from the overworld's with heights: 'overworld' (a layer with the overworld's y). exempt: no border at all, for dimensions that put rooms, plots or instances far out. Dimensions not listed take 'default'. _why says where each number comes from.",
   "default": {
     "scale": 1.0,
     "_why": "Unlisted dimensions (Ars Nouveau's planarium jars, made at runtime round their own origin) keep the overworld's disc, as vanilla gives them its square."
@@ -33,6 +33,7 @@
     },
     "exile_wilderness:welkin": {
       "scale": 1.0,
+      "heights": "overworld",
       "_why": "The Welkin, the cloud layer (docs/welkin.md), has the overworld's x, y and z: 10,019, as the Aether, whose portals now start there."
     },
     "deeperdarker:otherside": {

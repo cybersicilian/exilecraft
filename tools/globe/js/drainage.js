@@ -4,15 +4,16 @@
 // gathers downstream; basins become lakes; water whose top runs well below the ground runs in a tunnel.
 export const DRAIN = {
   cell: 32,
-  streamArea: 160,
+  streamArea: 12,
+  widthArea: 160,
   dryFloor: 0.15,
   lakeDepth: 3,
   lakeCells: 2,
   lakeMaxDepth: 12,
   lakeMaxCells: 600,
-  minHalf: 0.8,
-  widthScale: 0.9,
-  maxHalf: 7,
+  minHalf: 1.6,
+  widthScale: 1.4,
+  maxHalf: 8,
   tunnelCover: 5,
 };
 export const DRY = 1 << 30;
@@ -256,8 +257,9 @@ function oneOutlet(N, parent, order, popped, basin, flooded) {
     }
     let out = s;
     for (let q = 0; q < qt; q++) if (rank[queue[q]] < rank[out]) out = queue[q];
-    // the way out keeps its parents; the pool runs to the outlet
-    for (let p = parent[out]; p >= 0 && basin[p] === basin[out] && !flooded(p) && !keep[p]; p = parent[p]) keep[p] = 1;
+    // the way out keeps its parents all the way to the next pool or the sea (stopping at the basin's edge let a way
+    // that steps out and back in loop, #1579); the pool runs to the outlet
+    for (let p = parent[out]; p >= 0 && !flooded(p) && !keep[p]; p = parent[p]) keep[p] = 1;
     for (let q = 0; q < qt; q++) pool[queue[q]] = -1;
     let h = 0;
     let t = 0;
@@ -310,4 +312,4 @@ function oneOutlet(N, parent, order, popped, basin, flooded) {
 
 /** A stream's half width in blocks for its catchment (cells of full rain). */
 export const halfWidth = (acc) =>
-  Math.min(DRAIN.maxHalf, DRAIN.minHalf + DRAIN.widthScale * Math.sqrt(Math.max(0, acc / DRAIN.streamArea - 1)));
+  Math.min(DRAIN.maxHalf, DRAIN.minHalf + DRAIN.widthScale * Math.sqrt(Math.max(0, acc) / DRAIN.widthArea));

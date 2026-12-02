@@ -29,8 +29,10 @@ public final class DrainageFeature extends Feature<NoneFeatureConfiguration> {
             return false;
         }
         ChunkPos chunk = new ChunkPos(ctx.origin());
-        // One block past the chunk on each side, so the seals know where the neighbours' water will be.
-        Channel.Columns cols = planned.channel().paint(chunk.getMinBlockX() - 1, chunk.getMinBlockZ() - 1, 18, 18);
+        // Past the chunk on each side, so the seals know where the neighbours' water will be and the banks can slope
+        // down to a stream just over the edge.
+        int r = Banks.reach(planned.config());
+        Channel.Columns cols = planned.channel().paint(chunk.getMinBlockX() - r, chunk.getMinBlockZ() - r, 16 + 2 * r, 16 + 2 * r);
         return cols.any() && Carve.chunk(ctx.level(), chunk, cols, planned.config()) > 0;
     }
 }

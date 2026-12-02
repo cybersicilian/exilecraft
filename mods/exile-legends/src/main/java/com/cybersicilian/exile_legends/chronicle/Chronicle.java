@@ -19,8 +19,13 @@ import java.util.function.Predicate;
 public final class Chronicle {
     public static final int MINOR_CAP = 2000;
 
-    /** One event. {@code args} fill the template named by {@code kind}; {@code people} are the UUIDs it concerns. */
-    public record Entry(long id, long day, String kind, String dimension, int x, int y, int z,
+    /**
+     * One event. {@code day} is the world day it happened on (what Legends' rules compare); {@code dated} is its day
+     * on the calendar (docs/calendar.md), which its line is written with. The two part when the seasons wait on an empty
+     * server. Before the Wake they are the same number. {@code args} fill the template named by {@code kind};
+     * {@code people} are the UUIDs it concerns.
+     */
+    public record Entry(long id, long day, long dated, String kind, String dimension, int x, int y, int z,
                         Map<String, String> args, List<UUID> people, boolean major) {
         public Entry {
             args = Map.copyOf(args);
@@ -38,10 +43,16 @@ public final class Chronicle {
     private long nextId = 1;
     private int minors;
 
-    /** Records an event and returns it. */
+    /** Records an event dated by its world day (the two agree: tests, and anything before the Wake). */
     public Entry record(long day, String kind, String dimension, int x, int y, int z,
                         Map<String, String> args, List<UUID> people, boolean major) {
-        Entry e = new Entry(nextId++, day, kind, dimension, x, y, z, args, people, major);
+        return record(day, day, kind, dimension, x, y, z, args, people, major);
+    }
+
+    /** Records an event on a world day and a calendar day, and returns it. */
+    public Entry record(long day, long dated, String kind, String dimension, int x, int y, int z,
+                        Map<String, String> args, List<UUID> people, boolean major) {
+        Entry e = new Entry(nextId++, day, dated, kind, dimension, x, y, z, args, people, major);
         entries.add(e);
         if (!major) {
             minors++;

@@ -62,8 +62,10 @@ final class LakeOutlets {
                     }
                 }
             }
-            // The way out keeps its parents; every cell on it was reached before the outlet, so none is in the pool.
-            for (int p = parent[out]; p >= 0 && basin[p] == basin[out] && !flooded.test(p) && !keep[p]; p = parent[p]) {
+            // The way out keeps its parents, all the way to the next pool or the sea: every cell on it was reached before
+            // the outlet, so none is in this pool. A way that only stopped at the basin's edge could step out of the
+            // basin and back in, and the dry-ground pass below would point that ground back into the pool: a loop.
+            for (int p = parent[out]; p >= 0 && !flooded.test(p) && !keep[p]; p = parent[p]) {
                 keep[p] = true;
             }
             // The pool runs to its outlet, nearest first.

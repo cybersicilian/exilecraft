@@ -29,8 +29,9 @@ public final class StoriedClient {
         });
     }
 
+    /** A story's world day, dated on the calendar the server last sent (docs/calendar.md). */
     private static String when(long day) {
-        return Notables.lowerFirst(ChronicleText.when(day));
+        return Notables.lowerFirst(ChronicleText.when(com.cybersicilian.exile_core.calendar.CalendarSync.clientDated(day)));
     }
 
     /** The story in the lore voice: who made it, what it brought down, who has carried it. */

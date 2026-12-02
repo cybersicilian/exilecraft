@@ -3,6 +3,7 @@ package com.cybersicilian.exile_wilderness.world.places;
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.geo.DiscoveryXp;
 import com.cybersicilian.exile_wilderness.geo.Geography;
+import com.cybersicilian.exile_wilderness.world.drainage.Drainage;
 import com.cybersicilian.exile_wilderness.geo.Voices;
 import com.cybersicilian.exile_wilderness.world.rings.RingBiomeSource;
 import com.google.gson.JsonObject;
@@ -107,7 +108,8 @@ public final class Places {
         synchronized (BY_SOURCE) {
             return BY_SOURCE.computeIfAbsent(rings, r -> new Geography(r.seed(), r.layout(),
                     new LevelTerrain(generator, random,
-                            LevelHeightAccessor.create(heights.getMinBuildHeight(), heights.getHeight())), voices, config, WORK));
+                            LevelHeightAccessor.create(heights.getMinBuildHeight(), heights.getHeight())), voices, config, WORK,
+                    Drainage::watercourses));
         }
     }
 

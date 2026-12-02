@@ -21,13 +21,16 @@ import com.google.gson.JsonObject;
  * @param headroom    air over a tunnel's water
  * @param jitter      how far a cell's node wanders from its centre, as a share of the cell
  * @param bow         how far a reach bends off its chord, as a share of the cell
- * @param current     the push a stream's current gives what floats or swims in it, blocks per tick per tick
+ * @param current     the push a river biome's current gives what floats or swims in it, blocks per tick per tick (the
+ *                    plan's own streams run by their water)
+ * @param riverArea   catchment at its end that makes a stream's course a river, for its name
  */
 public record DrainageConfig(boolean enabled, int cell, double streamArea, double dryFloor, int lakeDepth, int lakeCells,
-                             int lakeMaxDepth, int lakeMaxCells, double minHalf, double widthScale, double maxHalf,
-                             int tunnelCover, int headroom, double jitter, double bow, double current) {
-    public static final DrainageConfig DEFAULT = new DrainageConfig(true, 32, 160, 0.15, 3, 2, 12, 600, 0.8, 0.9, 7.0,
-            5, 2, 0.3, 0.15, 0.015);
+                             int lakeMaxDepth, int lakeMaxCells, double minHalf, double widthScale, double widthArea,
+                             double maxHalf, int tunnelCover, int headroom, double jitter, double bow, double current,
+                             double riverArea) {
+    public static final DrainageConfig DEFAULT = new DrainageConfig(true, 32, 12, 0.15, 3, 2, 12, 600, 1.6, 1.4, 160, 8.0,
+            5, 2, 0.3, 0.15, 0.015, 200);
 
     public static DrainageConfig parse(JsonObject o) {
         DrainageConfig d = DEFAULT;
@@ -36,14 +39,16 @@ public record DrainageConfig(boolean enabled, int cell, double streamArea, doubl
                 i(o, "cell", d.cell), n(o, "stream_area", d.streamArea), n(o, "dry_floor", d.dryFloor),
                 i(o, "lake_depth", d.lakeDepth), i(o, "lake_cells", d.lakeCells),
                 i(o, "lake_max_depth", d.lakeMaxDepth), i(o, "lake_max_cells", d.lakeMaxCells),
-                n(o, "min_half_width", d.minHalf), n(o, "width_scale", d.widthScale), n(o, "max_half_width", d.maxHalf),
+                n(o, "min_half_width", d.minHalf), n(o, "width_scale", d.widthScale), n(o, "width_area", d.widthArea),
+                n(o, "max_half_width", d.maxHalf),
                 i(o, "tunnel_cover", d.tunnelCover), i(o, "headroom", d.headroom),
-                n(o, "jitter", d.jitter), n(o, "bow", d.bow), n(o, "current", d.current));
+                n(o, "jitter", d.jitter), n(o, "bow", d.bow), n(o, "current", d.current),
+                n(o, "river_area", d.riverArea));
     }
 
-    /** A stream's half-width for its catchment. */
+    /** A stream's half-width for its catchment: widthScale more for each square root of widthArea cells drained. */
     public double halfWidth(double catchment) {
-        return Math.min(maxHalf, minHalf + widthScale * Math.sqrt(Math.max(0, catchment) / streamArea));
+        return Math.min(maxHalf, minHalf + widthScale * Math.sqrt(Math.max(0, catchment) / widthArea));
     }
 
     /** How deep a stream of that half-width runs below its water's top, the top block counted. */
