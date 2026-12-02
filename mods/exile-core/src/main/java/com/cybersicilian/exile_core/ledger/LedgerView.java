@@ -292,6 +292,8 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
         t.put("places", LedgerPlaces.write(player));
         t.put(FishingPage.KEY, FishingPage.write(player));
         t.put(ChartPage.KEY, ChartPage.write(player));
+        t.put(HistoryPage.KEY, HistoryPage.write(player));
+        t.put(TonguesPage.KEY, TonguesPage.write(player));
         t.put("bestiary", Bestiary.view(player).write());
         t.put("library", com.cybersicilian.exile_core.lore.LoreBooks.writeLibrary(player));
         return t;

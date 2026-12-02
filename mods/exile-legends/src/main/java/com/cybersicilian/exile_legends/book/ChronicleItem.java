@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.book;
 
+import com.cybersicilian.exile_core.history.History;
 import com.cybersicilian.exile_legends.chronicle.Chronicle;
 import com.cybersicilian.exile_legends.world.ChronicleData;
 import com.cybersicilian.exile_legends.world.ChronicleTemplates;
@@ -28,6 +29,7 @@ public class ChronicleItem extends Item {
         ItemStack stack = player.getItemInHand(hand);
         if (player instanceof ServerPlayer sp) {
             send(sp);
+            History.study(sp);
             sp.awardStat(Stats.ITEM_USED.get(this));
         }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());

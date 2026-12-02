@@ -149,7 +149,9 @@ public final class Characters {
      */
     public static int regard(MinecraftServer server, UUID character, String people) {
         Species s = server == null ? null : species(server, character);
-        return s == null ? 0 : s.regard(people);
+        int regard = s == null ? 0 : s.regard(people);
+        // a linguist who speaks their tongue well is half forgiven for the rest (docs/languages.md, Fair Speech)
+        return regard < 0 && com.cybersicilian.exile_core.tongue.Hearing.speaksFair(awake(server, character), people) ? regard / 2 : regard;
     }
 
     /** Whether the player is, right now, the character with this id. */

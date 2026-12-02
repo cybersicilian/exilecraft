@@ -7,6 +7,10 @@ import com.cybersicilian.exile_commons.world.DailyTick;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.event.NicheActs;
+import com.cybersicilian.exile_core.history.History;
+import com.cybersicilian.exile_core.skills.ExileSkills;
+import com.cybersicilian.exile.rules.annals.Recall;
 import com.cybersicilian.exile_legends.family.FamilyData;
 import com.cybersicilian.exile_legends.family.FamilyRules;
 import com.cybersicilian.exile_legends.family.FamilyTree;
@@ -121,8 +125,18 @@ public final class TalkActions {
         else c.say("work.ask", ReeveHooks.what(open.get(0)));
     }
 
+    /** Oral History (docs/history-skill.md): once a day each, something that happened round their town. */
+    private static boolean tale(Ctx c) {
+        if (!ExileSkills.has(c.player(), "history.oral_history")
+                || !NicheActs.oncePerDay(c.target(), "tale:" + Characters.id(c.player()))) return false;
+        Optional<String> line = History.tale(c.player(), c.found().town().center, Recall.HERE);
+        line.ifPresent(l -> Cue.say(c.target(), Component.literal(l)));
+        return line.isPresent();
+    }
+
     /** Word of the nearest other town in this dimension, by how its people feel. */
     private static void news(Ctx c) {
+        if (tale(c)) return;
         SettlementData.Town here = c.found().town();
         List<SettlementData.Town> others = new ArrayList<>();
         SettlementData.get(c.server()).towns().forEach(t -> {

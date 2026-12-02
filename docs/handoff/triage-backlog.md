@@ -1,5 +1,9 @@
 # Triage backlog
 
+## Added 2026-12-01 (History and Linguistics)
+
+- Agents (one game slot): [#1724](https://github.com/cybersicilian/exilecraft/issues/1724) small: client look at the Ledger's History and Tongues pages, a bubble and a lore book in a tongue, and `HistoryGameTest` and `LinguisticsGameTest`; done when its checks are ticked.
+
 ## Moved from HANDOFF.md Triage (2026-12-01, RimWorld pass)
 
 - Agents: [#1651](https://github.com/cybersicilian/exilecraft/issues/1651) small: one saltpeter (Core's into chemlib's); then [#1650](https://github.com/cybersicilian/exilecraft/issues/1650) small: one cooking-oil tag, one fish oil with a job; [#1652](https://github.com/cybersicilian/exilecraft/issues/1652) medium: recipes ledgered before their reagent's act, plus a check.

@@ -5371,3 +5371,19 @@ defaults (design: `docs/sky.md`):
    the first Bellmorn rings a month before the first anniversary.
 6. **Headings keep the map's compass** (Ian's card on #1690, "Keep map compass"): F3 Facing and the Ledger read north
    as −z, as #1630 set; the sun rises in true east, so the two agree only on the prime meridian.
+
+## History and Linguistics (#1724; 2026-12-01)
+
+Ian asked for both skills. Calls made with defaults (designs: `docs/history-skill.md`, `docs/languages.md`):
+
+1. **The timeline reads Legends' Chronicle**, not the realm history, which doesn't run in game yet (#1726 puts it on the
+   same page once #1421 lands).
+2. **Standing somewhere gives a glimpse, not the story.** A source tells it whole, and the level turns the ground into a
+   source. The Chronicle book teaches a few lines a day rather than everything at once.
+3. **Towns speak the common tongue.** Only the faction peoples speak their own, so trade, quests and the order's captives
+   (the Archivist, the Mechanist) stay readable. Options: (a) as applied; (b) townsfolk of Starwatch or artificer
+   heritage speak theirs among themselves. Recommend (a) until realms have cultures of their own.
+4. **A tongue is learned by living with it**, with no Linguistics at all; the skill only shortens the road.
+5. **Three lore books are in other tongues**: A Reckoning of the Year (Vigil), Workshop Stoppage and A Measure of Bells
+   (the Order's Cant). Books that point to a place stay in the common tongue.
+6. **The lines people mutter are true** (gifts they want, plans, fears), so understanding them pays.

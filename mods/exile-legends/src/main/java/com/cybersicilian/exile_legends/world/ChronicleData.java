@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_legends.world;
 
 import com.cybersicilian.exile_core.calendar.WorldCalendar;
+import com.cybersicilian.exile_core.history.History;
 import com.cybersicilian.exile_legends.chronicle.Chronicle;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -46,6 +47,7 @@ public final class ChronicleData extends SavedData {
         Chronicle.Entry e = data.chronicle.record(day(server), WorldCalendar.today(server), kind,
                 level.dimension().location().toString(), at.getX(), at.getY(), at.getZ(), args, people, major);
         data.setDirty();
+        History.happened(server, e);   // who saw it knows it (docs/history-skill.md)
         return e;
     }
 
@@ -61,6 +63,7 @@ public final class ChronicleData extends SavedData {
         Chronicle.Entry e = data.chronicle.record(day, dated, kind, dimension, at.getX(), at.getY(), at.getZ(), args,
                 people, major);
         data.setDirty();
+        if (dated == WorldCalendar.today(server)) History.happened(server, e);
         return e;
     }
 

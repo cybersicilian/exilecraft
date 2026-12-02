@@ -1,0 +1,79 @@
+{
+  "skill": "linguistics",
+  "area": "odd",
+  "discovered": "New skill: Linguistics. You understood a word of that. It was the rude one.",
+  "trained_by": "overhearing people who speak another tongue (kobolds, Deep Ones, Umvuthana, piglins, endermen, the Hollowed) and reading what was written in one. Each tongue you study is kept on the Tongues page of the Ledger.",
+  "stations": "None",
+  "root": {
+    "name": "Linguistics",
+    "text": "Free: names Linguistics as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "linguistics.ear",
+      "at99": 0.5,
+      "text": "of any tongue understood unstudied"
+    },
+    {
+      "stat": "linguistics.study",
+      "at99": 1.0,
+      "text": "more learned from each line"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "First Words: the commonest words of any tongue come through, studied or not"
+    },
+    {
+      "level": 45,
+      "text": "Educated Guess: words you nearly know show as a guess, with a question mark"
+    },
+    {
+      "level": 70,
+      "text": "Fluent Reader: three quarters of a tongue is enough to read it whole"
+    },
+    {
+      "level": 99,
+      "text": "Polyglot: half of a tongue is enough to understand all of it"
+    }
+  ],
+  "branches": [
+    {
+      "id": "philology",
+      "name": "Philology",
+      "nodes": [
+        {
+          "id": "good_ear",
+          "name": "Good Ear",
+          "text": "a speech bubble in a foreign tongue names the tongue",
+          "level": 15
+        },
+        {
+          "id": "interpreter",
+          "name": "Interpreter",
+          "text": "players within 8 blocks understand what you understand",
+          "level": 30
+        },
+        {
+          "id": "marginalia",
+          "name": "Marginalia",
+          "text": "a page in another tongue teaches you three times as much",
+          "level": 50
+        },
+        {
+          "id": "cognates",
+          "name": "Cognates",
+          "text": "studying a tongue teaches you half as much of its kin",
+          "level": 70
+        },
+        {
+          "id": "fair_speech",
+          "name": "Fair Speech",
+          "text": "a people whose tongue you speak well hold half their first dislike of you",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

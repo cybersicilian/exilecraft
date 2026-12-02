@@ -149,8 +149,10 @@ public class MemorialBlock extends BaseEntityBlock {
         if (!player.getMainHandItem().isEmpty() || !(level.getBlockEntity(pos) instanceof MemorialBlockEntity be)) {
             return InteractionResult.PASS;
         }
-        // the words are carved on its face (read by looking); a blank stone asks for a carving chisel
-        if (!be.carved() && player instanceof net.minecraft.server.level.ServerPlayer sp) {
+        // the words are carved on its face (read by looking; the hand on it fixes them in mind); a blank stone asks for a carving chisel
+        if (!(player instanceof net.minecraft.server.level.ServerPlayer sp)) return InteractionResult.sidedSuccess(level.isClientSide);
+        if (be.carved()) com.cybersicilian.exile_core.history.History.read(sp, be.entryId());
+        else {
             Cue.want(sp, pos, new net.minecraft.world.item.ItemStack(MemorialInit.CARVING_CHISEL.get()));
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
