@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-01 22:52 MST, by local-agent-mode-eng-journal: History and Linguistics skills (d14543a8, #1724). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-01 22:58 MST, by local-agent-mode-eng-journal: #1637 measured, left open. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -86,7 +86,7 @@ Still true from the entries moved below: cut-id pruning is off (`unload.json` `e
 
 - Agents (one game slot): [#1653](https://github.com/cybersicilian/exilecraft/issues/1653) small: boot a fresh world, `/exile_wilderness worldmap`, `tools/worldgen/biome_audit.py --check`, tune `slot_sharing`; done when before/after numbers are in docs/biome-expansion.md (#1614 landed; best after #1673, or BC2027's export).
 - Agents (one game slot): [#1673](https://github.com/cybersicilian/exilecraft/issues/1673) small: check 3a19db48 on a fresh world (the "lifted by" log line, a land Wake, 35% sea by ball area in an export); lever 1 (orientation per seed) is uncommitted in `.claude/worktrees/sphere-1673`, owner unknown since the 20:17 reboot, and must merge main first.
-- Agents (one game slot): [#1637](https://github.com/cybersicilian/exilecraft/issues/1637) small: both geometry levers landed (77526e23 sqrt and atan2, f3d2d163 column cache: the point 70 → 10 ns a read); run `sphere bench 9000` on a fresh world and post it. Done when it is within 10% a chunk or Ian accepts the rest (BC2027: +8.7% more reads on the ball's other ground).
+- Agents (one game slot): [#1637](https://github.com/cybersicilian/exilecraft/issues/1637) small: both geometry levers landed (77526e23, f3d2d163); lever 3 needs none. Two loaded benches disagree: +8.4% and +9.6% a chunk at 9,000 and 2,500, or +18.4% and +35.7%. Rerun on a quiet machine, or Ian accepts about +9% (reads are +8.8%).
 - Agents (one game slot): [#1659](https://github.com/cybersicilian/exilecraft/issues/1659) small: export a fresh world (`/exile_wilderness worldmap`, `tools/worldgen/biome_audit.py`); done when the ten ring biomes stand only on their `like` ground and none is a ghost. Best in #1653's boot; their blocks and mechanics are in Open work.
 - Agents (one game slot): [#1645](https://github.com/cybersicilian/exilecraft/issues/1645) small: boot the sleepers and the BG3-style sheet (#1704); done when the issue's checks (sleepers, the 32 species, kits, the sheet and built looks) are seen.
 - Agents (one game slot): [#1688](https://github.com/cybersicilian/exilecraft/issues/1688) small: boot the local sky; done when each check on the issue is seen or has its own issue.
@@ -218,7 +218,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-01 22:52 MST** · local-agent-mode-eng-journal · `h-977673` — History and Linguistics skills (d14543a8, #1724). **Next:** #1724: the client look and the two GameTests (HistoryGameTest, LinguisticsGameTest). **Issues:** opened #1724, #1725, #1726.
+- **2026-12-01 22:58 MST** · local-agent-mode-eng-journal · `h-c1669c` — #1637 measured, left open. **Next:** #1637: bench on a quiet machine, or Ian accepts about +9% a chunk.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
