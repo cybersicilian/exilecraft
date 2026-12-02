@@ -162,11 +162,11 @@ def rimmed(mat: np.ndarray, idx: np.ndarray) -> None:
     idx[thin & (~down | ~east) & (up | west)] = 0
 
 
-def capped(mat: np.ndarray, idx: np.ndarray) -> None:
-    """At most MOST colours: the rarest joins the nearest shade in use of its own ramp."""
+def capped(mat: np.ndarray, idx: np.ndarray, most: int = MOST) -> None:
+    """At most that many colours: the rarest joins the nearest shade in use of its own ramp."""
     while True:
         used, counts = np.unique(np.stack([mat[mat >= 0], idx[mat >= 0]], 1), axis=0, return_counts=True)
-        if len(used) <= MOST:
+        if len(used) <= most:
             return
         for k, i in used[np.argsort(counts, kind="stable")]:
             others = used[(used[:, 0] == k) & (used[:, 1] != i)][:, 1]

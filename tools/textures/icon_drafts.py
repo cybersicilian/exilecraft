@@ -13,7 +13,7 @@ from pathlib import Path
 
 import numpy as np
 
-from sprite_fit import LIT, bared, cells, keyed, ramp, vote
+from sprite_fit import LIT, bared, capped, cells, keyed, ramp, vote
 
 HERE = Path(__file__).resolve().parent
 DRAFTS = HERE / "icon_drafts"
@@ -21,6 +21,7 @@ RAMPS: dict[str, list[str]] = json.loads((HERE / "palette.json").read_text())["r
 INK = "#"
 ASTRAY = 8.0  # Lab a sprite pixel: a material strays this much for every pixel past the first from where it was
 MIDDLE = 0.5  # the usual light of a material; a pale draft is brought down to it, so it keeps its highlights
+SHADES = 12  # colours in a picture with its outline, so that a corner mark brings it to about 16
 FINE = 4  # steps a sprite pixel
 INKED = 0.6  # a picture with ink lines of its own (a page, a face) takes one where 40% of a cell is dark
 
@@ -64,6 +65,7 @@ def redrawn(name: str, art: Grid) -> Grid:
     ink = any(r == INK for _, (_, r, _) in old)
     mat, idx = vote(part, [ramp(RAMPS[r]) for r in materials], int(at.max()) + 1, INKED if ink else LIT,
                     expected(art, materials, part.shape[:2]))
+    capped(mat, idx, max(2 * len(materials), SHADES - len(materials)))  # each material's outline is one more colour
     out: Grid = {}
     for k, wanted in enumerate(materials):
         top = len(RAMPS[wanted]) - 1
