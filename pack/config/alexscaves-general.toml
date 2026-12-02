@@ -1,6 +1,7 @@
 # Alex's Caves Continued 1.1.3 (common config). Only the keys the pack changes; NeoForge fills in the rest.
-# Depths family, #574 (docs/progression/families/depths.md). Cave biome generation keeps its defaults: caves follow
-# the terrain, not the act rings.
+# Depths family, #574 (docs/progression/families/depths.md). Cave biome generation keeps its defaults (caves follow
+# the terrain, not the act rings) but for the Abyssal Chasm: alexscaves_biome_generation/abyssal_chasm.json. The sea lift
+# (about 0.45) keeps the inland seas over -0.35, so its -0.95 to -0.65 never came; it now takes the open sea, under -0.2 (#1812).
 
 [mob-spawning]
 	# The diving suit is cut (Create's copper diving gear is the one diving set), so drowned never wear it.

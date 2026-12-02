@@ -46,7 +46,11 @@ hash = "95be4e1cbf853032d728c78704d243e3f6aa95b7be1b431b308fd45ba767c941"
 
 [[files]]
 file = "config/alexscaves-general.toml"
-hash = "cc32f0367f82a1b0c64add5e6478a4894bc01bc0e622b8e2333b2dab26c237d6"
+hash = "baa9e629c3d998ca82396d86fdbb369dcf71658a72b63286e560d9b99e360edb"
+
+[[files]]
+file = "config/alexscaves_biome_generation/abyssal_chasm.json"
+hash = "4187cef00da71d49b1a0afe9077635fba11dfc7f353d43e062d41e23d21c91a2"
 
 [[files]]
 file = "config/almostunified/placeholders.json"
