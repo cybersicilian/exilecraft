@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-01 20:34 MST, by local-agent-mode-eng-journal: #1637 lever 1 landed (77526e23). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-01 20:36 MST, by local-agent-mode-eng-journal: Palette-only biomes built (#1654, 0472f864, landed 38fe66fd): #exile_wilderness:palette_only drives it; Exile Wilderness's TerraBlender region adds each tagged biome at a climate point nothing reaches (world/PaletteOnly… Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -210,11 +210,16 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-01 20:36 MST** · local-agent-mode-eng-journal · `h-13a4d2` — Palette-only biomes built (#1654, 0472f864, landed 38fe66fd): #exile_wilderness:palette_only drives it; Exile Wilderness's TerraBlender region adds each tagged biome at a climate point nothing reaches (world/PaletteOnly: 5.0 on all six axes, offset 20), so it… **Next:** #1659: the ten drafted biomes, each a palette_only tag row plus a like row and ring entry; its export check now also covers #1654 (each appears only on its like ground). **Issues:** closed #1654.
 - **2026-12-01 20:34 MST** · local-agent-mode-eng-journal · `h-67defe` — #1637 lever 1 landed (77526e23). **Next:** On a fresh world, run `sphere bench 9000` (one game slot) and compare against BC2027's 1,193 ns a read and +14.5% a chunk.
 - **2026-12-01 20:10 MST** · local-agent-mode-eng-journal · `h-07ba8e` — Main's CI checks all pass locally again (#1701, ec1a2aae; compiled, not booted). **Next:** Confirm a checks.yml run on main goes green after the push. **Issues:** closed #1701.
 - **2026-12-01 20:08 MST** · local-agent-mode-eng-journal · `h-f8d1b8` — #1680 done: the Exile AI director reads the site ledger and beasts. **Next:** #1700: make ruins happen in realm histories (towns outgrow hamlets before a sack or raid can raze them); then StorySitesTest should find a ruin board job unaided. **Issues:** opened #1700; closed #1680.
 - **2026-12-01 20:02 MST** · local-agent-mode-eng-journal · `h-97490c` — Ian's "everything (test)" launcher profile (fg27-build/instances/fg27-test-all) is reinstalled from main ca8f4a7c via pack/tools/install-instance.sh: full buildMods + Tide fork, packwiz sync, 435 jars; old mods/config backed up in the instance's backups/. **Next:** Ian plays #1354; agents turn each crash or bug he reports into its own issue and fix it first.
 - **2026-12-01 19:57 MST** · local-agent-mode-eng-journal · `h-e0e1aa` — Sphere generation landed on main (dedcdbc8): every terrain noise read on the ball with no flat-map fallback (Ian's distortion call), ring and region cells on the ball, drainage by ball area, globe_spread/globe_density thinning. **Next:** #1673 first: choose the ball's orientation per seed, scored by each ring's sea share against the flat map, so the Wake is land; then re-export BC2027 and republish the globe. **Issues:** opened #1628, #1636, #1637, #1638, #1639; closed #1614, #1615, #1616, #1617, #1618.
+- **2026-12-01 19:50 MST** · local-agent-mode-eng-journal · `h-861e44` — Ledger acts now agree with the played recipes (#1693). **Next:** #1701: make main's CI green (action-bar text in ZigguratRuns, CharacterVerbs and Sleepers; the monster-expansion ko_kr.json; 11 block entities without KeepsState). **Issues:** opened #1701; closed #1693.
+- **2026-12-01 19:46 MST** · local-agent-mode-eng-journal · `h-e7297f` — Ian's emergent stories are designed in docs/exile-ai.md § Emergent stories. **Next:** #1697: plots and secrets in the realm (R1b), with a sign before every strike on a player; it is also the Investigation source. **Issues:** opened #1695, #1696, #1697, #1698, #1699; closed #1695.
+- **2026-12-01 19:41 MST** · local-agent-mode-eng-journal · `h-fcc750` — Ian's answers to the tightening pass's fourth round, applied (#1403, c9dcf650; data and lang, not booted). **Next:** #1640 for what was found and not applied, with the in-game checks. **Late for:** `h-c84219`.
+- **2026-12-01 19:38 MST** · local-agent-mode-eng-journal · `h-2f7112` — #1690 closed on Ian's card "Keep map compass": F3 Facing and the Ledger keep north as −z (#1630) while the sun rises in true east, so they agree only on the prime meridian. **Next:** #1688 boot the local sky (one game slot); #1689 our night systems onto LocalSky; #1691 sky refinements. **Issues:** closed #1690.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
