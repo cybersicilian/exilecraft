@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 06:14 MST, by local-agent-mode-eng-journal: Plain words on the creation sheet, the Ledger (skill pages, page labels, Notes) and the bestiary (070e69f9). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 06:19 MST, by local-agent-mode-eng-journal: First Aid's knockdown rules popup never opens: Exile Core cancels KnockdownNoticeScreen as it opens (5b80a196; FirstAidStatus.init). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2026-12-02: **First Aid's knockdown rules popup is off** (Ian; 5b80a196, [#1259](https://github.com/cybersicilian/exilecraft/issues/1259)): Exile Core cancels it as it opens. The class compiles; a full `:exile-core:build` waits on the Look page edits in the tree, and the playtest install (da34b6c2) still shows the popup until it is rebuilt.
+
 2026-12-02: **Plain words on the creation sheet and in the Ledger** (Ian: "slop everywhere"; 070e69f9; rule in [feedback.md](docs/feedback.md) § Plain words). Species, flaws, kits, page labels, Notes, skill pages and the bestiary (Core, Frontier, Legends) are rewritten. Skill pages print `tools/skills/player_text.json`, not the docs' notes; the generators stop on a design note. 82 bestiary pages had lost their language lines and printed raw keys; restored. **No Gradle build passed:** it stopped in the Look page's files, half-changed by another session; our three Java files compile alone. Not booted ([#1645](https://github.com/cybersicilian/exilecraft/issues/1645)).
 
 2026-12-02: **The land change works, and the globe shows it** ([#1673](https://github.com/cybersicilian/exilecraft/issues/1673); 73b2d21d; [#1636](https://github.com/cybersicilian/exilecraft/issues/1636) closed). On a fresh BC2027 world the export reads 70.1% land by ball area (46.0% before), the Wake 91.1% (2.6%), the Foundry on land at Y 156, and no dry column past 9,763. The target is 65%: caves at both of `SeaShare.share`'s test heights count 3.8% of the ball as sea. Export: `pack-run/globe-server/globe/exile_worldmap/` (gitignored), copied to `tools/globe/worldmap.json`, published at https://claude.ai/artifact/BRTMUD33KUadDoFV4zAWBU (not looked at rendered). Not run: the game test `aSplineCoordinateReadsTheRewiredFunction`. The rings audit of the same boot, for [#1653](https://github.com/cybersicilian/exilecraft/issues/1653) and [#1659](https://github.com/cybersicilian/exilecraft/issues/1659): 71.3% of land columns swapped, unfit 127, snow breaks 0, frozen beside hot 53, gating biomes 22 of 22.
@@ -72,11 +74,9 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 2026-12-02: **Variety in Exile AI** ([quest-script.md](docs/quest-script.md) § Variety; [#1729](https://github.com/cybersicilian/exilecraft/issues/1729) closed; unit-tested rules, nothing in game calls them yet: [#1732](https://github.com/cybersicilian/exilecraft/issues/1732)). Every questline has a tenor, which picks its roads, and a mood; the director repeats nothing while anything else is left. Every archetype has roads only some tenors open.
 
-2026-12-02: **Townsfolk breaks** ([exile-ai.md](docs/exile-ai.md) § The pace, Built; [#1720](https://github.com/cybersicilian/exilecraft/issues/1720); unit-tested, not booted). Legends `folk/Breaks`: walk out, come to blows, drink the stores, each said a day before and headed off. Commons' clock asks Legends first; people on the road arrive as themselves.
-
 Still true from the entries moved below: cut-id pruning is off (`unload.json` `enabled: []`) until [#1297](https://github.com/cybersicilian/exilecraft/issues/1297)'s keep list is booted, and 103 issues whose code is on `main` wait on a boot ([#1506](https://github.com/cybersicilian/exilecraft/issues/1506)).
 
-**Older entries of 1 and 2 Dec, a file per pass:** parts 21 to 59 of [docs/handoff/pack-state/](docs/handoff/pack-state/), newest last; `grep -rn <word> docs/handoff/pack-state/` finds one.
+**Older entries of 1 and 2 Dec, a file per pass:** parts 21 to 60 of [docs/handoff/pack-state/](docs/handoff/pack-state/), newest last; `grep -rn <word> docs/handoff/pack-state/` finds one.
 
 **Systems built earlier, waiting on a client look:** skills, meals, coins and shops, townsfolk, invasions, the Resonant Art, turrets, weather, irrigation, wires and the aesthetic pass; the list with its issues is in [docs/handoff/systems-awaiting-client-look.md](docs/handoff/systems-awaiting-client-look.md).
 
@@ -220,7 +220,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 06:14 MST** · local-agent-mode-eng-journal · `h-ec3082` — Plain words on the creation sheet, the Ledger (skill pages, page labels, Notes) and the bestiary (070e69f9). **Next:** A full Gradle build once the Look page rework lands (it covers 070e69f9), then #1645's look at the sheet and Ledger.
+- **2026-12-02 06:19 MST** · local-agent-mode-eng-journal · `h-660c04` — First Aid's knockdown rules popup never opens: Exile Core cancels KnockdownNoticeScreen as it opens (5b80a196; FirstAidStatus.init). **Next:** The next full build and install carries it; then #1259's client look: join a world and see no notice.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
