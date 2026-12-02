@@ -70,6 +70,9 @@ public final class ExileWilderness {
         // The disc: every dimension's border scaled from the overworld's and round, and the wind at its edge (2026-12-01).
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOW,
                 com.cybersicilian.exile_wilderness.world.border.DimensionBorders::onServerStarted);
+        // Places shown as latitude, longitude and altitude: the globe's frames, after the borders' rules are read.
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOW,
+                com.cybersicilian.exile_wilderness.world.globe.GlobeFrames::onServerStarted);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.border.DimensionBorders::onLevelLoad);
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) ->
                 com.cybersicilian.exile_wilderness.world.border.DimensionBorders.onServerStopped());

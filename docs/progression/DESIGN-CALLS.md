@@ -5053,3 +5053,26 @@ defaults (design: `docs/welkin.md`):
 7. **Many roads, one test: altitude.** Climb, fly, or build to 280; no key, no unlock (README rule 13, soft gates).
 8. **Bare for now, lean later.** One snow biome, no spawns, structures or ores (#1608). Airships and contraptions do
    not cross yet (#1607); the loading screen on crossing goes with Exile Portals' work (#1609, #1572).
+
+## Places shown as latitude, longitude and altitude (2026-12-01)
+
+Ian, 1 Dec: "I want you to convert coordinates as far as display goes to latitude, longitude, altitude". Calls made
+with defaults (design: `docs/globe.md` § Coordinates):
+
+1. **Display only.** Blocks stay the game's coordinates: commands, `/tp`, operator command output, saved data and the
+   F3 chunk lines keep x, y and z. Everything that shows a player where a place is reads latitude, longitude and
+   altitude.
+2. **Latitude is linear in map distance** (the map is azimuthal-equidistant): 90° N at the Foundry, the equator at
+   5,009, 90° S at the rim; about 55.7 blocks a degree.
+3. **The prime meridian runs due south (+z) of the Foundry, east positive.** On it the map's compass and the globe's
+   agree (north toward the Foundry, east toward +x), and the Rising is drawn there. 180° runs due north (−z).
+4. **Altitude is metres above the layer's sea level.** The Welkin reads from the overworld's (it shares the
+   overworld's heights; `"heights": "overworld"` in `rings/dimensions.json`). Each lower layer reads from its own.
+5. **Which dimensions:** every listed disc in `rings/dimensions.json` that follows the overworld's centre, at its
+   scale. Dimensions centred on their own origin, unlisted ones and a world without the sphere keep x, y and z.
+6. **Where:** vanilla's F3 and BetterF3 (the XYZ line becomes `Lat Long Alt` to 0.0001°, the Block line the block's
+   centre to 0.001° and whole metres), the Gravestone obituary, the Ledger's places and library finds (0.01°), and both
+   web maps, which keep the blocks beside it in grey because they are used to find places to teleport to.
+7. **Directions keep the map's compass.** F3's Facing and the Ledger's "a way NE" still call −z north, where the sun
+   and the vanilla compass agree; only on the prime meridian is that the globe's north too. A geographic heading is
+   Ian's call (#1630); the in-game look is #1629.

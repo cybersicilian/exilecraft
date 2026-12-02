@@ -92,6 +92,33 @@ lacks, it doesn't show. `js/sphere.js` holds the primitives that #1613 ported to
 
 The lower layers follow the same rules on their own spheres (#1618). They still don't wrap (default f).
 
+## Coordinates
+
+Ian, 2026-12-01: "convert coordinates as far as display goes to latitude, longitude, altitude". Blocks stay the game's
+own (commands, data, `/tp` and command output keep x, y, z); every place shown to a player on the globe reads as
+latitude, longitude and altitude.
+
+- **Latitude** falls evenly with distance from the Foundry: 90° N at the Foundry, 0° at half the pole distance (5,009
+  out), 90° S at the rim (10,019). One degree is about 55.7 blocks north-south.
+- **Longitude** is the angle round the Foundry, east positive. 0° is the meridian running due south (+z) of the
+  Foundry, where the map's compass and the globe's agree: north toward the Foundry, east toward +x. It runs 90° E
+  along +x, 90° W along −x and 180° due north (−z). A point in the margin past the rim reads as the point that far
+  short of it on the opposite bearing.
+- **Altitude** is metres (blocks) above the layer's sea level; the Welkin reads from the overworld's, since it shares
+  the overworld's heights.
+- **Every layer** that maps the sphere (`rings/dimensions.json`: a listed disc that follows the overworld's centre: the
+  Undergarden, the Nether, the Core, the Welkin, the Aether, the Otherside and the biter world) uses its own pole
+  distance, so the point under a spot has that spot's latitude and longitude in every layer. Dimensions centred on
+  their own origin (the End, the Twilight Forest, the Quiet, Cyberspace, the moon), unlisted ones and a world without
+  the Boundary Seas keep showing x, y and z.
+
+Where: the rule is `world/Geo` in `libs/exile-rules` (tested); Exile Wilderness publishes each dimension's frame at
+server start (`world/globe/GlobeFrames`) and Exile Core sends them to every client (`geo/GeoFrames`, `geo/GeoText`).
+Shown on vanilla's F3 (`geo/client/GeoClient`), BetterF3's coordinate lines and the Gravestone obituary (Exile Compat
+`mixin/betterf3`, `mixin/gravestone`), the Ledger's places and library finds, and both web maps (`tools/globe`,
+the world map viewer), which keep the blocks beside it in grey. Directions (F3's Facing, the Ledger's "a way NE")
+still use the map's compass: north is −z, where the sun and the vanilla compass agree.
+
 ## The poles
 
 The only ways between the overworld and the underground are the two poles.

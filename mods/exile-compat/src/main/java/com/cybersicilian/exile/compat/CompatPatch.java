@@ -175,7 +175,14 @@ public enum CompatPatch {
      * Mystical Agriculture's cut crops are taken out of its crop map before it registers their blocks, essences and
      * seeds ({@code unload.CutCropsPlugin}, #1231). No mixin: MA calls the plugin.
      */
-    MYSTICAL_CUT_CROPS(Set.of(), Set.of(), Mods.MYSTICAL_AGRICULTURE);
+    MYSTICAL_CUT_CROPS(Set.of(), Set.of(), Mods.MYSTICAL_AGRICULTURE),
+    /**
+     * Places shown as latitude, longitude and altitude on the globe (docs/globe.md § Coordinates; Exile Core's
+     * {@code geo.GeoText}): BetterF3's coordinate lines ({@code betterf3.CoordsModuleMixin}) and the Gravestone
+     * obituary's death location ({@code gravestone.ObituaryLocationMixin}).
+     */
+    BETTERF3_LAT_LONG_ALT("CoordsModuleMixin", null, Mods.BETTERF3, Mods.EXILE_CORE),
+    GRAVESTONE_LAT_LONG_ALT("ObituaryLocationMixin", null, Mods.GRAVESTONE, Mods.EXILE_CORE);
 
     private final Set<String> mixins;
     private final Set<String> replaces;
@@ -240,6 +247,8 @@ public enum CompatPatch {
         public static final String TERRA_CURIO = "terra_curio";
         public static final String PARCOOL_X_SABLE = "parcoolxsable";
         public static final String IRONS_SPELLBOOKS = "irons_spellbooks";
+        public static final String BETTERF3 = "betterf3";
+        public static final String GRAVESTONE = "gravestone";
 
         private Mods() {
         }
