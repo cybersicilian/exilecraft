@@ -18,6 +18,10 @@ import java.util.concurrent.ConcurrentHashMap;
  * stray piece to the neighbour it touches, and RegionSlivers folds any piece under three cells into the neighbour
  * it shares the longest border with on its own side of water. A region's terrain is read from probes over its own
  * cells.
+ *
+ * <p>On a sphere's map (Cells.sphereRadius; docs/globe.md § Generated on the sphere) the cells are laid on the ball,
+ * sites are kept in proportion to ball area, and reach and growth are measured on the ball (Ball), so regions near
+ * the rim are as round on the ball, and as many per area of it, as regions round the Foundry.
  */
 public final class Regions {
     /**
@@ -78,8 +82,9 @@ public final class Regions {
         this.cells = cells;
         this.size = size;
         this.grid = Math.max(3, grid);
-        this.sites = new RegionSites(seed, size);
-        this.growth = new RegionGrowth(seed, terrain, Math.max(16, size / 10), size * 5 / 2);
+        Ball ball = Ball.of(cells);
+        this.sites = new RegionSites(seed, size, ball);
+        this.growth = new RegionGrowth(seed, terrain, Math.max(16, size / 10), size * 5 / 2, ball);
         this.claims = new RegionClaims(cells, growth, this::owner);
         this.slivers = new RegionSlivers(cells, claims, growth, this::claimed, this::full);
     }
@@ -180,10 +185,16 @@ public final class Regions {
                 bestCost = c;
             }
         }
-        if (best == null) { // past every reach (never on a sound layout): the nearest site by weighted distance
-            List<Site> wide = sites.near(cx, cz, growth.reach() * 2.0, this::settledSite);
-            best = wide.stream().min(Comparator.<Site>comparingDouble(s -> growth.bound(s, tx, tz))
-                    .thenComparingInt(Site::sx).thenComparingInt(Site::sz)).orElseThrow();
+        // Past every reach (never on a sound layout, though sites thinned toward the south pole could leave a gap):
+        // the nearest site by weighted distance, looking ever wider.
+        for (double wide = growth.reach() * 2.0; best == null; wide *= 2) {
+            best = sites.near(cx, cz, wide, this::settledSite).stream()
+                    .min(Comparator.<Site>comparingDouble(s -> growth.bound(s, tx, tz))
+                            .thenComparingInt(Site::sx).thenComparingInt(Site::sz))
+                    .orElse(null);
+            if (best == null && wide > growth.reach() * 64.0) {
+                throw new IllegalStateException("no region site near tile " + tx + ", " + tz);
+            }
         }
         return best;
     }
