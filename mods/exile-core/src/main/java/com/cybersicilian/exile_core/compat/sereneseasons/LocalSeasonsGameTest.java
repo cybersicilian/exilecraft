@@ -23,8 +23,8 @@ import sereneseasons.season.SeasonTime;
 @PrefixGameTestTemplate(false)
 public final class LocalSeasonsGameTest {
     private static final double POLE = 8000;
-    /** 45° N, the equator and 45° S on a frame whose south pole lies {@link #POLE} out. */
-    private static final BlockPos NORTH = new BlockPos(2000, 120, 0), EQUATOR = new BlockPos(4000, 120, 0), SOUTH = new BlockPos(6000, 120, 0);
+    /** 45° N, the equator and 45° S on a frame whose south pole lies {@link #POLE} out; under the height where temperature varies by place. */
+    private static final BlockPos NORTH = new BlockPos(2000, 64, 0), EQUATOR = new BlockPos(4000, 64, 0), SOUTH = new BlockPos(6000, 64, 0);
     private static final int MIDSUMMER = 4, MIDWINTER = 10;
 
     private LocalSeasonsGameTest() {
