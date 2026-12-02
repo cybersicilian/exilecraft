@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 11:47 MST, by local-agent-mode-eng-journal: Simple Voice Chat is out of the pack (Ian; 0e2dddc4): mod file, index, roster, its five key bindings, boot-test.sh's BOOT_VOICE_PORT, and the docs that planned around it. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 11:49 MST, by claude-code: Asked: [image] World generation should show a proper progress bar and live feedback please (+3 follow-up requests) Ended with: The cleanup has finished: the worktree, its branch and the bench copy are gone, and `1f81a41… Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -237,11 +237,11 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 11:47 MST** · local-agent-mode-eng-journal · `h-203355` — Simple Voice Chat is out of the pack (Ian; 0e2dddc4): mod file, index, roster, its five key bindings, boot-test.sh's BOOT_VOICE_PORT, and the docs that planned around it. **Next:** The playtest server and installed clients still have the jar until their next sync from pack/pack.toml (the "Journal button in inventory" session, h-7b4be3, is doing that).
-- **2026-12-02 11:47 MST** · claude-code · `h-2dfe21` — Asked: Background (from the session that started this one): Ian asked (2026-12-01) that names use a combination of racial, syllabic, phonetic and other generators for massive diversity.
-- **2026-12-02 11:46 MST** · claude-code · `h-0361dd` — Asked: https://modrinth.com/mod/fastsuite https://modrinth.com/mod/fastserverpings https://modrinth.com/mod/goety-awaken (+6 follow-up requests) Ended with: Pushed: `origin/main` is now at `9e4e05bd`.
-- **2026-12-02 11:46 MST** · claude-code · `h-782cc6` — Asked: Gemstones - we need to flesh out this system substantially.
-- **2026-12-02 11:46 MST** · claude-code · `h-2c864f` — Asked: https://modrinth.com/mod/monster-expansion Let's add this, and add its systems seamlessly in, as well as the mobs and content, etc.
+- **2026-12-02 11:49 MST** · claude-code · `h-f0107f` — Asked: [image] World generation should show a proper progress bar and live feedback please (+3 follow-up requests) Ended with: The cleanup has finished: the worktree, its branch and the bench copy are gone, and `1f81a41a` is still on `main`.
+- **2026-12-02 11:49 MST** · claude-code · `h-97f000` — Asked: When doing lore generation, locations should emerge from the lore and lore from the locations.
+- **2026-12-02 11:49 MST** · claude-code · `h-b79f75` — Asked: can we optimize details about the world since we know it is a finite scope?
+- **2026-12-02 11:49 MST** · claude-code · `h-8feb2b` — Asked: character creation should be more baldur's gate 3 esque Ended with: I've been checking the DCSS session's report against the repo, and that check is now done: the species and backgrounds pass is on `main` and pushed.
+- **2026-12-02 11:49 MST** · claude-code · `h-6e951c` — Asked: Background (from the session that started this one): Exilecraft is a NeoForge 1.21.1 modpack (repo cybersicilian/exilecraft).
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
