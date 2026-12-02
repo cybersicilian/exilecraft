@@ -278,7 +278,6 @@ One line per piece of work; the issue holds the detail. The section's full text 
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-02 14:04 MST** · me (after claude-code) · `h-8e7ced` — Rivers flow (Ian): the top two blocks of river-biome rivers are laid as running water in new chunks (11b0f27b, #1581); roads bridge running water. **Next:** #1581: see a river in fresh chunks (ridden boat, bends, sea join).
 - **2026-12-02 14:04 MST** · local-agent-mode-eng-journal · `h-60bdda` — Item sprites redrawn to docs/sprite-style.md from ChatGPT sheets: 714 across Exile Core, Tide, Oritech, Monster Expansion and ten smaller mods (83da908e to 36727922). **Next:** See the sprites in a client; then, if Ian wants them, the kinds left out (#1794).
 - **2026-12-02 14:01 MST** · local-agent-mode-eng-journal · `h-7b4be3` — Reset for Ian ("Let's get all current changes wried in, reset the server and client"; "Fresh world").
