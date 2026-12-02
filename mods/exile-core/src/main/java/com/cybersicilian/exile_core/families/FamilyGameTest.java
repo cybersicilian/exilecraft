@@ -37,6 +37,19 @@ public final class FamilyGameTest {
         } else helper.succeed();
     }
 
+    /** A cut, open or data-proved member names no item, so the registry check passes it by (#90). */
+    @GameTest(template = "empty")
+    public static void nonItemMembersAreSkipped(GameTestHelper helper) {
+        var gaps = new ArrayList<String>();
+        for (String key : new String[] {"cut", "open", "data", "recipe", "source"}) {
+            var member = new JsonObject();
+            member.addProperty(key, "x");
+            FamilyTable.INSTANCE.checkMember(gaps, key, member);
+        }
+        if (gaps.isEmpty()) helper.succeed();
+        else helper.fail("Expected no gaps for non-item members, got: " + gaps);
+    }
+
     /** A tag from an unloaded mod is skipped like its items (#546); a loaded mod's or a `c:` tag still has to hold. */
     @GameTest(template = "empty")
     public static void onlyUnloadedModTagsAreSkipped(GameTestHelper helper) {

@@ -5739,3 +5739,32 @@ have an atlas to see your map at all." His word on art: "Remember to use ChatGPT
    craters are not drawn yet.
 5. **Defaults taken:** the atlas counts as charcoal and paper; a vanilla compass is not a compass here (the brass one
    is); sextant, theodolite and star chart give nothing under cover.
+
+## Logical completion: the family audit (2026-12-02, #90)
+
+The family manifest (`exile/families/pack.json`) now holds every family member as filled, cut with its reason, or open
+on an issue, and `tools/pack-audit/check.py` (in CI) fails on any member with none of the three. `family_fill.py` fills
+what the pack's content index proves; hidden items never count. Defaults taken, each a cut in the manifest:
+
+1. **Rubber is not a wood variant**: it is a jungle log (rubber trees, #7), so jungle's family is its family. Its
+   variant asks only for the log, the Tinkers handle (through `#minecraft:jungle_logs`) and the Dynamic Trees species.
+2. **Nether woods get no boats** (vanilla makes none; there is no water in the Nether). Crimson's "leaves" is the
+   nether wart block, warped's the warped wart block, and their saplings are the fungi.
+3. **Bamboo**: the bamboo block and its stripped form are its log forms; it has no wood block, no leaves and no
+   Dynamic Trees species (a grass, not a tree); its sapling is bamboo itself, its boat the raft.
+4. **Alloys are made, not mined**: bronze, brass, steel and cast iron have no ore, raw, raw block or crushed form.
+5. **Amethyst has no ore**: it grows in geodes from budding amethyst.
+6. **Resonium is not a gem variant**: it is a tag over amethyst and the salts (above: amethyst counts as Resonium).
+7. **Rye, ash wheat and starbarley are cut as grain variants**: no such crop is in the pack. A grain added later joins
+   with its full family.
+8. **Fluids**: the tank display and the AE2 cell are cut (every tank shows any fluid, and an AE2 fluid cell holds any
+   fluid); the finite source rule is the `waterSourceConversion` and `lavaSourceConversion` gamerules in
+   `exile-world`'s `load.mcfunction`.
+9. **One item stands for a set**: Handcrafted's chair, Macaw's wardrobe (its pieces that duplicate Handcrafted are
+   hidden), Macaw's roof, Farmer's Delight's cabinet, Create's window, Chipped's planks panel. A Tinkers handle is a log
+   in `#tconstruct:wood_variants/logs`; a metal's Tinkers material is its material definition and its casts the ingot
+   casting recipe; a Dynamic Trees species is its seed, or its species file when the seed is hidden.
+
+Open, by issue: metal decor and forms #1826, Tinkers materials #1827, grain #1828, dairy #1829, fruit forms #1830,
+the holy and blood schools #1831, decor leftovers #1832, meat, fish and brew inventory #1833, stumps and crates for
+nine pack woods #1468, Create's palette stones #88, cut gems #683, other gem forms #1517.
