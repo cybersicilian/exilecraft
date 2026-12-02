@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 10:29 MST, by local-agent-mode-eng-journal: Waiting for a build slot is cheap (c5c385a1, #1706): eight waiting builds start about 5 processes a second instead of over 100. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 10:44 MST, by local-agent-mode-eng-journal: Founding couples are a woman and a man, and an heirloom made for a beast slain where nobody lives keeps the kill's site, in the Java and the Rust (463f8523, #1765). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -104,7 +104,7 @@ Still true from the entries moved below: cut-id pruning is off (`unload.json` `e
 - Agents (one game slot): [#1737](https://github.com/cybersicilian/exilecraft/issues/1737) small: look at the card rack and the tally board in a client; done when each check on the issue is seen or has its own issue.
 - Agents (one game slot): [#1688](https://github.com/cybersicilian/exilecraft/issues/1688) small: boot the local sky; done when each check on the issue is seen or has its own issue.
 - Agents: [#1689](https://github.com/cybersicilian/exilecraft/issues/1689) medium (no game): our night systems (storm nights, invasions, vermin, raids, forms, town schedules) read the sun over their place, not the world clock; done when each reads `LocalSky` or is listed in docs/sky.md as on the world clock.
-- Agents: [#1755](https://github.com/cybersicilian/exilecraft/issues/1755) large (no game at first): the SpacetimeDB module and the game's link; done as the issue says. [#1765](https://github.com/cybersicilian/exilecraft/issues/1765) small first: founding couples share a sex.
+- Agents: [#1755](https://github.com/cybersicilian/exilecraft/issues/1755) large (no game at first): the SpacetimeDB module and the game's link; done as the issue says.
 - Agents: [#1656](https://github.com/cybersicilian/exilecraft/issues/1656) large (no game; live run needs `ANTHROPIC_API_KEY` on the server): the `Writer` contract and fact check, the Claude adapter and `ExileServices.ai()`; done when a fake writer's invented name is turned down, a keyed run keeps one questline, and a keyless run is clean.
 - Agents: [#1698](https://github.com/cybersicilian/exilecraft/issues/1698) large (pure part first): events from ties and the season's ledger, letters with replies; it stages plots' signs and strikes on players. Done when a pure test turns a history plus ties into a season within budget, and one letter is answered in game. Then [#1716](https://github.com/cybersicilian/exilecraft/issues/1716) medium: ties and epithets in play.
 - Agents: [#1687](https://github.com/cybersicilian/exilecraft/issues/1687) medium (no game): capital loot tables by room kind at each ring's act, then regen; done when `regen.sh --check` passes.
@@ -186,7 +186,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - [#1464](https://github.com/cybersicilian/exilecraft/issues/1464) Via Romana town roads: the in-game check.
 - [#1520](https://github.com/cybersicilian/exilecraft/issues/1520) Systema: re-run the creature audit with `--log` after the next full pack boot (six mods pinned 2026-12-01 unscanned).
 - [#1641](https://github.com/cybersicilian/exilecraft/issues/1641) Calendar feasts do their verbs ([calendar.md](docs/calendar.md)).
-- [#1442](https://github.com/cybersicilian/exilecraft/issues/1442) The simulation on SpacetimeDB ([spacetime.md](docs/spacetime.md)): #1755 module and link, #1756 story rules, #1757 unloaded factory lines; #1421 and #1423 wait for #1755. [#1770](https://github.com/cybersicilian/exilecraft/issues/1770) the web view: recorded histories done, a live world with #1755. [#1765](https://github.com/cybersicilian/exilecraft/issues/1765) Genesis gives a founding couple one sex.
+- [#1442](https://github.com/cybersicilian/exilecraft/issues/1442) The simulation on SpacetimeDB ([spacetime.md](docs/spacetime.md)): #1755 module and link, #1756 story rules, #1757 unloaded factory lines; #1421 and #1423 wait for #1755. [#1770](https://github.com/cybersicilian/exilecraft/issues/1770) the web view: recorded histories done, a live world with #1755.
 - [#1418](https://github.com/cybersicilian/exilecraft/issues/1418) Realms epic ([realms.md](docs/realms.md)), phases #1419-#1428; #1459 regional staples into towns; #1634, #1674, #1677, #1694, #1730 lore and places ([lore-generation.md](docs/lore-generation.md)).
 - [#1649](https://github.com/cybersicilian/exilecraft/issues/1649) Exile AI epic ([exile-ai.md](docs/exile-ai.md)): #1655 director, #1695 adapt and #1680 places (landed), #1696 player ties and epithets (landed; in play #1716), #1697 plots (landed), #1702 usurp, sway and slander plots, #1698 events and letters, #1699 road encounters, #1656 service (writer, fact check, `ExileServices.ai()`), #1658 fleshing, #1660 undertakings in play, #1662 deeds and seasonal events, #1664 the saga, #1729 variety (landed; in play #1732), #1665 DF yardstick (needs a DF legends export); from RimWorld: #1718 one pace, #1719 riches and #1720 breaks (landed), #1721 townsfolk with a past (after #1421).
 - [#1722](https://github.com/cybersicilian/exilecraft/issues/1722) Skald, the quest language ([quest-script.md](docs/quest-script.md)): [#1723](https://github.com/cybersicilian/exilecraft/issues/1723) P0, the rest in the epic.
@@ -243,9 +243,9 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-02 10:44 MST** · local-agent-mode-eng-journal · `h-35357d` — Founding couples are a woman and a man, and an heirloom made for a beast slain where nobody lives keeps the kill's site, in the Java and the Rust (463f8523, #1765). **Next:** #1755, the SpacetimeDB module and the game's link. **Issues:** closed #1765.
 - **2026-12-02 10:29 MST** · local-agent-mode-eng-journal · `h-aab19d` — Waiting for a build slot is cheap (c5c385a1, #1706): eight waiting builds start about 5 processes a second instead of over 100. **Next:** Nothing left.
 - **2026-12-02 10:24 MST** · local-agent-mode-eng-journal · `h-18d09a` — A web view of the simulation (libs/exile-sim/view, eaee3c17, #1770): a map of who holds what, a season slider and tables, over the golden histories, with no game or server. **Next:** #1770: any season exactly (the rules crate in Wasm), then a live world with #1755. **Issues:** opened #1770.
-- **2026-12-02 10:23 MST** · local-agent-mode-eng-journal · `h-4a4880` — Everything settled is on main and a playtest server runs it: pack-run/playtest/server on port 25565 (localhost, or 192.168.68.50 on the LAN), fresh world, RogueAustralian opped, diegetics kit in it. **Next:** Ian plays; agents fix what is reported first (#1354). **Issues:** opened #1772.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
