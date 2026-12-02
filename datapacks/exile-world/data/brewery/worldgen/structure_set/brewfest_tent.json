@@ -1,0 +1,31 @@
+{
+  "_comment": "tools/worldgen/structure_spread.py (on the ball): 63.6 attempts on the ball at spacing 88: thinned to stand evenly on it (globe_spread keeps a candidate with probability k). Rerun the script to change it; don't edit by hand.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "brewery"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "brewery:brewfest_tent",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "salt": 99761,
+    "spacing": 88,
+    "separation": 76,
+    "globe": "minecraft:overworld"
+  },
+  "_original": {
+    "source": "jar:letsdo-brewery-neoforge-2.1.14.jar",
+    "placement": {
+      "salt": 99761,
+      "spacing": 88,
+      "separation": 76,
+      "type": "minecraft:random_spread"
+    }
+  }
+}

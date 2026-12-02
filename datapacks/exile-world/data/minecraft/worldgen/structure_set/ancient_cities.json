@@ -1,0 +1,31 @@
+{
+  "_comment": "tools/worldgen/structure_spread.py (on the ball): 855.6 attempts on the ball at spacing 24: thinned to stand evenly on it (globe_spread keeps a candidate with probability k). Rerun the script to change it; don't edit by hand.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mr_dungeons_andtavernsancientcityoverhaul"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "minecraft:ancient_city",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "salt": 20083232,
+    "spacing": 24,
+    "separation": 8,
+    "globe": "minecraft:overworld"
+  },
+  "_original": {
+    "source": "jar:dungeons-and-taverns-ancient-city-overhaul-v2.jar",
+    "placement": {
+      "spacing": 24,
+      "separation": 8,
+      "salt": 20083232,
+      "type": "minecraft:random_spread"
+    }
+  }
+}

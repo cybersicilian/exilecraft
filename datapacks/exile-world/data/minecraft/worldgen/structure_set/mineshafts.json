@@ -1,0 +1,33 @@
+{
+  "_comment": "tools/worldgen/structure_spread.py (on the ball): 1,971.4 attempts on the ball at spacing 1: thinned to stand evenly on it (globe_spread keeps a candidate with probability k). Rerun the script to change it; don't edit by hand.",
+  "structures": [
+    {
+      "structure": "minecraft:mineshaft",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft:mineshaft_mesa",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "salt": 0,
+    "spacing": 1,
+    "separation": 0,
+    "frequency_reduction_method": "legacy_type_3",
+    "frequency": 0.004,
+    "globe": "minecraft:overworld"
+  },
+  "_original": {
+    "source": "jar:1.21.1.jar",
+    "placement": {
+      "type": "minecraft:random_spread",
+      "frequency": 0.004,
+      "frequency_reduction_method": "legacy_type_3",
+      "salt": 0,
+      "separation": 0,
+      "spacing": 1
+    }
+  }
+}

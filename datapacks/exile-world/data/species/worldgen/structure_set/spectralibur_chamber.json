@@ -1,0 +1,34 @@
+{
+  "_comment": "tools/worldgen/structure_spread.py (on the ball): 77.0 attempts on the ball at spacing 80: thinned to stand evenly on it (globe_spread keeps a candidate with probability k) (dropped project_start_to_heightmap). Rerun the script to change it; don't edit by hand.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "species"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "species:spectralibur_chamber",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "salt": 12345678,
+    "spacing": 80,
+    "separation": 15,
+    "spread_type": "triangular",
+    "globe": "minecraft:overworld"
+  },
+  "_original": {
+    "source": "jar:species-4.1_1.21.1.jar",
+    "placement": {
+      "project_start_to_heightmap": "world_surface_wg",
+      "type": "minecraft:random_spread",
+      "spread_type": "triangular",
+      "spacing": 80,
+      "separation": 15,
+      "salt": 12345678
+    }
+  }
+}

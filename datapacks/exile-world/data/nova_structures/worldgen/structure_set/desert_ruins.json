@@ -1,0 +1,39 @@
+{
+  "_comment": "tools/worldgen/structure_spread.py (on the ball): 62.0 attempts on the ball at spacing 80: thinned to stand evenly on it (globe_spread keeps a candidate with probability k). Rerun the script to change it; don't edit by hand.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mr_dungeons_andtaverns"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "nova_structures:desert_ruins",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "salt": 239021,
+    "spacing": 80,
+    "separation": 12,
+    "exclusion_zone": {
+      "other_set": "minecraft:villages",
+      "chunk_count": 10
+    },
+    "globe": "minecraft:overworld"
+  },
+  "_original": {
+    "source": "jar:dungeons-and-taverns-v4.4.4.jar",
+    "placement": {
+      "exclusion_zone": {
+        "other_set": "minecraft:villages",
+        "chunk_count": 10
+      },
+      "spacing": 80,
+      "separation": 12,
+      "salt": 239021,
+      "type": "minecraft:random_spread"
+    }
+  }
+}

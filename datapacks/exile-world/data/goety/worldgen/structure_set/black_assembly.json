@@ -1,0 +1,35 @@
+{
+  "_comment": "tools/worldgen/structure_spread.py (on the ball): 30.4 attempts on the ball at spacing 60: thinned to stand evenly on it (globe_spread keeps a candidate with probability k). Rerun the script to change it; don't edit by hand.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "goety"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "goety:black_assembly",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "salt": 1987656789,
+    "spacing": 60,
+    "separation": 20,
+    "frequency_reduction_method": "legacy_type_1",
+    "frequency": 0.5,
+    "globe": "minecraft:overworld"
+  },
+  "_original": {
+    "source": "jar:goety-3.2.3.jar",
+    "placement": {
+      "salt": 1987656789,
+      "spacing": 60,
+      "separation": 20,
+      "type": "minecraft:random_spread",
+      "frequency": 0.5,
+      "frequency_reduction_method": "legacy_type_1"
+    }
+  }
+}

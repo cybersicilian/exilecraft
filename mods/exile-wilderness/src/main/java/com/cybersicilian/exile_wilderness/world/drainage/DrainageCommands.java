@@ -19,6 +19,8 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
  */
 final class DrainageCommands {
     private static final int SEARCH = 96;
+    /** Blocks out from the Foundry per band of the stream-order line. */
+    private static final int BAND = 2000;
 
     private DrainageCommands() {
     }
@@ -55,12 +57,31 @@ final class DrainageCommands {
         DrainageGrid g = p.plan().grid();
         long area = (long) g.cell() * g.cell();
         ctx.getSource().sendSuccess(() -> Component.literal(String.format(
-                "Drainage: %d x %d cells of %d blocks (%s, %d ms). Streams in %d cells (%.0f km), %d lakes over %d cells "
-                        + "(%.2f km2), %d of them draining underground below their brim; %d wet cells, %d under ground.",
+                "Drainage: %d x %d cells of %d blocks (%s, %d ms). Streams in %d cells (%.0f km of ground), %d lakes over "
+                        + "%d cells (%.2f km2), %d of them draining underground below their brim; %d wet cells, %d under ground.",
                 g.size(), g.size(), g.cell(), p.cached() ? "read from the level" : "read from the terrain", p.millis(),
-                s.streamCells(), s.streamCells() * (double) g.cell() / 1000, s.lakes(), s.lakeCells(),
+                s.streamCells(), s.streamLength() / 1000, s.lakes(), s.lakeCells(),
                 s.lakeCells() * area / 1e6, s.sealedWaters(), s.wetCells(), s.buriedCells())), false);
+        ctx.getSource().sendSuccess(() -> Component.literal("Highest stream order by distance out: " + ordersByBand(p.plan())), false);
         return s.wetCells();
+    }
+
+    /** The highest Strahler order in each band of BAND blocks out from the Foundry: it falls off toward the rim (#1616). */
+    private static String ordersByBand(DrainagePlan plan) {
+        DrainageGrid g = plan.grid();
+        int[] order = plan.orders();
+        int[] best = new int[(int) Math.ceil((double) g.radius() / BAND) + 1];
+        for (int k = 0; k < order.length; k++) {
+            int band = (int) (Math.hypot(g.centre(g.col(k)), g.centre(g.row(k))) / BAND);
+            if (order[k] > 0 && band < best.length) {
+                best[band] = Math.max(best[band], order[k]);
+            }
+        }
+        StringBuilder out = new StringBuilder();
+        for (int b = 0; b < best.length; b++) {
+            out.append(b == 0 ? "" : ", ").append(b * BAND / 1000).append('-').append((b + 1) * BAND / 1000).append("k ").append(best[b]);
+        }
+        return out.toString();
     }
 
     private static int here(CommandContext<CommandSourceStack> ctx) {
@@ -93,9 +114,10 @@ final class DrainageCommands {
         double[] f = ch.flow(cell);
         String toward = f[0] == 0 && f[1] == 0 ? "" : ", flowing " + compass(f);
         int steps = plan.stepsToSea(cell);
+        double blocks = plan.distanceToSea(cell);
         ctx.getSource().sendSuccess(() -> Component.literal(String.format(
-                "Cell [%d, %d]: ground y %d, catchment %.0f cells; %s%s. It drains to the sea in about %d blocks.",
-                g.col(cell), g.row(cell), g.surface()[cell], plan.catchment(cell), water, toward, steps * g.cell())), false);
+                "Cell [%d, %d]: ground y %d, catchment %.0f cells; %s%s. It drains to the sea in about %.0f blocks of ground.",
+                g.col(cell), g.row(cell), g.surface()[cell], plan.catchment(cell), water, toward, blocks)), false);
         return steps;
     }
 

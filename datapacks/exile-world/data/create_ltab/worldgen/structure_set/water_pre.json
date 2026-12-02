@@ -1,0 +1,35 @@
+{
+  "_comment": "tools/worldgen/structure_spread.py (on the ball): 136.9 attempts on the ball at spacing 60: thinned to stand evenly on it (globe_spread keeps a candidate with probability k). Rerun the script to change it; don't edit by hand.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_ltab"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "create_ltab:water_pre",
+      "weight": 2
+    },
+    {
+      "structure": "create_ltab:oil_rig",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "salt": 711266687,
+    "spacing": 60,
+    "separation": 10,
+    "globe": "minecraft:overworld"
+  },
+  "_original": {
+    "source": "jar:create_ltab-4.1.1.jar",
+    "placement": {
+      "type": "minecraft:random_spread",
+      "spacing": 60,
+      "separation": 10,
+      "salt": 711266687
+    }
+  }
+}

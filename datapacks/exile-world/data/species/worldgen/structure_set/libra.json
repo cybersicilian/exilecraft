@@ -1,0 +1,45 @@
+{
+  "_comment": "tools/worldgen/structure_spread.py (on the ball): 36.1 attempts on the ball at spacing 64: thinned to stand evenly on it (globe_spread keeps a candidate with probability k). Rerun the script to change it; don't edit by hand.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "species"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "species:libra",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "salt": 165745296,
+    "spacing": 64,
+    "separation": 16,
+    "spread_type": "linear",
+    "frequency_reduction_method": "legacy_type_1",
+    "frequency": 0.3,
+    "exclusion_zone": {
+      "chunk_count": 10,
+      "other_set": "minecraft:villages"
+    },
+    "globe": "minecraft:overworld"
+  },
+  "_original": {
+    "source": "jar:species-4.1_1.21.1.jar",
+    "placement": {
+      "type": "minecraft:random_spread",
+      "exclusion_zone": {
+        "chunk_count": 10,
+        "other_set": "minecraft:villages"
+      },
+      "frequency": 0.3,
+      "frequency_reduction_method": "legacy_type_1",
+      "spread_type": "linear",
+      "spacing": 64,
+      "separation": 16,
+      "salt": 165745296
+    }
+  }
+}

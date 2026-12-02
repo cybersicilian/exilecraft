@@ -1,0 +1,31 @@
+{
+  "_comment": "tools/worldgen/structure_spread.py (on the ball): 68.2 attempts on the ball at spacing 85: thinned to stand evenly on it (globe_spread keeps a candidate with probability k). Rerun the script to change it; don't edit by hand.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_spellbooks"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "irons_spellbooks:pyromancer_tower",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:globe_spread",
+    "salt": 1512684,
+    "spacing": 85,
+    "separation": 50,
+    "globe": "minecraft:overworld"
+  },
+  "_original": {
+    "source": "jar:irons_spellbooks-1.21.1-3.16.4.jar",
+    "placement": {
+      "salt": 1512684,
+      "spacing": 85,
+      "separation": 50,
+      "type": "minecraft:random_spread"
+    }
+  }
+}

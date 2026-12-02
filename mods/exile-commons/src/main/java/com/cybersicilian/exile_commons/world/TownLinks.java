@@ -4,6 +4,7 @@ import com.cybersicilian.exile_commons.town.Route;
 import com.cybersicilian.exile_commons.economy.trade.TownTrade;
 import com.cybersicilian.exile_commons.town.Transport;
 import com.cybersicilian.exile_commons.town.Townsperson;
+import com.cybersicilian.exile_core.api.ExileServices;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -45,7 +46,9 @@ public final class TownLinks {
                 String key = key(a.settlement.id, b.settlement.id);
                 Transport.Link link = links.get(key);
                 if (link == null) {
-                    double straight = Math.hypot(a.center.getX() - b.center.getX(), a.center.getZ() - b.center.getZ());
+                    // Counted on the ground the map stands for: the overworld is a sphere's map (#1617).
+                    double straight = ExileServices.surface(a.dimension).distance(a.center.getX(), a.center.getZ(),
+                            b.center.getX(), b.center.getZ());
                     link = Transport.open(a.settlement.id, b.settlement.id, straight, ends);
                     if (link == null) continue;
                     links.put(key, link);
