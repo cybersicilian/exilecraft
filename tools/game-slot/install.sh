@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Links game-slot.init.gradle into ~/.gradle/init.d so every Gradle build on this machine that uses ModDevGradle waits
-# for the game slot before a run task. Run once per machine; re-running is harmless.
+# Links game-slot.init.gradle into ~/.gradle/init.d, so every Gradle build on this machine queues for a build slot
+# (exilecraft builds) and every ModDevGradle run task waits for the game slot. Run once per machine from the main
+# checkout (the link follows that checkout's copy); re-running is harmless. `build-slot.sh status` shows the queue.
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 dest="${GRADLE_USER_HOME:-$HOME/.gradle}/init.d"
