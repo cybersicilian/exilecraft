@@ -14,7 +14,7 @@ class DraftTest {
 
     static Progress atLevel(int characterLevel) {
         Progress p = new Progress();
-        p.restoreCharacterXp(CharacterLevel.xpForLevel(characterLevel));
+        p.pinCharacterXp(CharacterLevel.xpForLevel(characterLevel));
         return p;
     }
 
@@ -44,6 +44,7 @@ class DraftTest {
     void anOfferIsThreeStatsAndUpToThreeEligibleCards() {
         Progress p = atLevel(2);
         p.restoreXp(Skill.MINING, XpCurve.xpForLevel(15));
+        p.pinCharacterXp(CharacterLevel.xpForLevel(2));
         assertEquals(1, p.draftsPending());
         assertTrue(p.needsDeal());
         List<String> offer = p.deal(List.of(MINING), FEAT_IDS, Set.of(), new SplittableRandom(1));
@@ -64,6 +65,7 @@ class DraftTest {
     void keepingTwoAppliesThemAndClearsTheTable() {
         Progress p = atLevel(3);
         p.restoreXp(Skill.MINING, XpCurve.xpForLevel(15));
+        p.pinCharacterXp(CharacterLevel.xpForLevel(3));
         p.deal(List.of(MINING), FEAT_IDS, Set.of(), new SplittableRandom(1));
         String vit = Draft.Card.of(Attribute.VITALITY).key();
         assertEquals(Draft.ChooseResult.WRONG_COUNT, p.choose(List.of(vit)));
@@ -147,6 +149,7 @@ class DraftTest {
                 List.of(Skill.SMITHING, Skill.MINING), "", "burn_scarred", "");
         assertFalse(p.canBuyOffFlaw(), "no background");
         p.chooseBackground(smith);
+        p.pinCharacterXp(CharacterLevel.xpForLevel(2));
         assertTrue(p.discovered(Skill.SMITHING), "a head start counts as found");
         assertFalse(p.discovered(Skill.COOKING));
         p.deal(List.of(MINING), FEAT_IDS, Set.of(), new SplittableRandom(1));
