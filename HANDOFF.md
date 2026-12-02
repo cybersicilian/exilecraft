@@ -66,11 +66,11 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2026-12-02: **Clothes and armour resist elements and harsh places**, as pips on their cards (Ian; 96800e65, [#1800](https://github.com/cybersicilian/exilecraft/issues/1800); [resistances.md](docs/resistances.md)). Compiled and unit tested, not booted.
+
 2026-12-02: **Every species has its own body, and the creation sheet has icons** (Ian; c92f957c, [#1802](https://github.com/cybersicilian/exilecraft/issues/1802), [#1733](https://github.com/cybersicilian/exilecraft/issues/1733); [characters.md](docs/characters.md) § Species bodies): builds and `LookKitTest` passes, not seen in a client. Cloaks and held items don't follow the build yet, and Coilkin still have legs.
 
 2026-12-02: **The inventory panel is as tall as its open rows** (Ian: "Yes, shrink it"; [#1795](https://github.com/cybersicilian/exilecraft/issues/1795)). `inventory/InventoryRows` closes Exile's inventory up over pack and own rows not open, `PackInventoryScreen.cut` does the same for your own rows with a backpack worn; both grow as pockets and packs open rows. Built, unit-tested, not seen in a client. Detail: [hud-and-inventory.md](docs/handoff/hud-and-inventory.md).
-
-2026-12-02: **Speech bubbles are dark panels, Jade's box is at the top left** (Ian; 3b1110fd; `cue/client/SpeechRenderer`, `pack/config/jade`): compiled, not seen in a client ([#672](https://github.com/cybersicilian/exilecraft/issues/672)).
 
 2026-12-02: **Stream foam no longer crashes the client** ([#1797](https://github.com/cybersicilian/exilecraft/issues/1797), de3510a0; a zero lifetime divided by): on `main`, and that one class patched into `fg27-test-all`'s jar (backup in its `.jar-backups`); not seen in a client. Ian's 12:10 freeze at a tower was the whole Mac (boot reason `pwrbtn`, no panic), short of CPU since 11:40; no game fault found.
 
@@ -80,7 +80,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 Still true from the entries moved below: cut-id pruning is off (`unload.json` `enabled: []`) until [#1297](https://github.com/cybersicilian/exilecraft/issues/1297)'s keep list is booted, and 103 issues whose code is on `main` wait on a boot ([#1506](https://github.com/cybersicilian/exilecraft/issues/1506)).
 
-**Older entries of 1 and 2 Dec, a file per pass:** parts 21 to 81 of [docs/handoff/pack-state/](docs/handoff/pack-state/), newest last; `grep -rn <word> docs/handoff/pack-state/` finds one.
+**Older entries of 1 and 2 Dec, a file per pass:** parts 21 to 82 of [docs/handoff/pack-state/](docs/handoff/pack-state/), newest last; `grep -rn <word> docs/handoff/pack-state/` finds one.
 
 **Systems built earlier, waiting on a client look:** skills, meals, coins and shops, townsfolk, invasions, the Resonant Art, turrets, weather, irrigation, wires and the aesthetic pass; the list with its issues is in [docs/handoff/systems-awaiting-client-look.md](docs/handoff/systems-awaiting-client-look.md).
 
@@ -95,6 +95,7 @@ Still true from the entries moved below: cut-id pruning is off (`unload.json` `e
 - Agents (one game slot): [#1751](https://github.com/cybersicilian/exilecraft/issues/1751) small: see the levels and the room sketch on the Home page (home tour stops levels to turned), then a showing from the talk box; done when its boxes are ticked.
 - Agents (one game slot): [#1760](https://github.com/cybersicilian/exilecraft/issues/1760) and #1761 small: look at each in a client; done when their checks are seen.
 - Agents (one game slot): [#1645](https://github.com/cybersicilian/exilecraft/issues/1645) and #1749 small: boot the sleepers and the BG3-style sheet (#1704); done when both issues' checks are seen.
+- Agents (one game slot): [#1800](https://github.com/cybersicilian/exilecraft/issues/1800) small: see the resistances in a client; done when its checks are seen, then balance.
 - Agents: [#1750](https://github.com/cybersicilian/exilecraft/issues/1750) small: the slot wait comes before the GameTest world is wiped; done when a run queued in one checkout leaves the running world alone and starts fresh.
 - Agents: [#1768](https://github.com/cybersicilian/exilecraft/issues/1768) small: done when two queued Lens tours each shoot their own.
 - Agents (one game slot): [#740](https://github.com/cybersicilian/exilecraft/issues/740) small: run the skills tour (`-PlensTour=skills -PlensMods=exile-core`), look at the icons and fix what is off; done when the Growth page, the skill list, a skill's page and its hovers are seen.
