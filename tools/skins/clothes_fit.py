@@ -10,6 +10,7 @@ cloth ramp, which the game tints) and trim is not; a piece with no cloth is all 
 from __future__ import annotations
 
 import argparse
+import json
 from pathlib import Path
 
 import numpy as np
@@ -32,7 +33,16 @@ PIECES = tuple(p for _, _, ids in SHEETS.values() for p in ids)
 CLOTH_SHADES = (0x5A, 0x86, 0xA0, 0xB8, 0xCE, 0xE2, 0xF6)  # the outline, then clothes.CLOTH's ramp
 NEUTRAL = 26  # a pixel whose channels differ by less is cloth
 DARK = 62  # a pixel darker is a draft's outline or an opening
-SIZE = 16
+SIZE, MOST = 16, 16
+RAMPS = json.loads((HERE.parents[1] / "textures/palette.json").read_text())["ramps"]
+# what trim is made of: parchment only in its light shades, its dark ones being too near leather's
+TRIM = np.array([[int(h[i:i + 2], 16) for i in (0, 2, 4)]
+                 for h in RAMPS["brass"] + RAMPS["leather"] + RAMPS["parchment"][3:] + RAMPS["sapphire"]], float)
+
+
+def snapped(c: np.ndarray) -> np.ndarray:
+    """A trim colour as the nearest shade of the pack's materials (tools/textures/palette.json)."""
+    return TRIM[((TRIM - c) ** 2).sum(1).argmin()]
 
 
 def keyed(path: Path) -> np.ndarray:
@@ -85,18 +95,29 @@ def fit(part: np.ndarray, cloth: bool) -> np.ndarray:
             c, g, l = colour[box][solid], grey[box][solid], light[box][solid]
             trim = ~g & (l > DARK)
             if trim.mean() > (0.34 if cloth else 0.2):
-                c = np.median(c[trim], axis=0)
-                c = c if c.max() > c.min() else c + (3, 0, 0)  # a grey trim must not read as cloth
+                c = snapped(np.median(c[trim], axis=0))
             elif cloth:
                 body = l[g & (l > DARK)]
                 t = (np.median(body) - low) / max(1, high - low) if len(body) * 2 > len(l) else -1
                 c = np.array([CLOTH_SHADES[0] if t < 0 and len(body) * 2 <= len(l) else
                               CLOTH_SHADES[1 + int(np.clip(round(t * 5), 0, 5))]] * 3)
             else:
-                c = np.median(c, axis=0)
-                c = c if c.max() > c.min() else c + (3, 0, 0)
+                c = snapped(np.median(c, axis=0))
             out[top + y, left + x] = (*np.clip(c, 0, 255).astype(int), 255)
-    return outlined(out, cloth)
+    return capped(outlined(out, cloth))
+
+
+def capped(a: np.ndarray) -> np.ndarray:
+    """At most MOST colours (docs/sprite-style.md): the rarest trim shade becomes its nearest, until it is so."""
+    while True:
+        shades, n = np.unique(a[a[..., 3] > 0][:, :3], axis=0, return_counts=True)
+        if len(shades) <= MOST:
+            return a
+        trim = np.flatnonzero(shades.max(1) != shades.min(1))
+        rare = trim[n[trim].argmin()]
+        others = [i for i in trim if i != rare]
+        near = others[((shades[others].astype(float) - shades[rare]) ** 2).sum(1).argmin()]
+        a[(a[..., :3] == shades[rare]).all(2) & (a[..., 3] > 0), :3] = shades[near]
 
 
 def outlined(a: np.ndarray, cloth: bool) -> np.ndarray:
@@ -108,9 +129,7 @@ def outlined(a: np.ndarray, cloth: bool) -> np.ndarray:
         if cloth and c.max() == c.min():
             c[:] = CLOTH_SHADES[0]
         else:
-            c[:] = (c * 0.6).astype(np.uint8)
-            if c.max() == c.min():
-                c[0] += 1
+            c[:] = snapped(c * 0.6)
     return a
 
 
