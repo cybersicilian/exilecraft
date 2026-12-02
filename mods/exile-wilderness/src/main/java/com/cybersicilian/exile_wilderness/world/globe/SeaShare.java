@@ -40,6 +40,8 @@ final class SeaShare {
     private static final double NEAR = 0.005;
     /** The lift stays within a whole unit of continentalness either way (Tectonic clamps raw continents to -1..2). */
     private static final double LIFT = 1;
+    /** A target missed by more than this is worth a warning: the lift isn't reaching the terrain, or can't. */
+    private static final double MISSED = 0.02;
 
     private SeaShare() {
     }
@@ -83,6 +85,11 @@ final class SeaShare {
         ExileWilderness.LOGGER.info("Generated on the sphere: the flat map is {}% sea within {} of the Foundry and the "
                 + "ball {}% by area; the continents lifted by {} for {}% (sea_share {}%).", pct(map), Math.round(inner),
                 pct(plain), String.format("%.3f", lift), pct(kept), pct(target));
+        if (Math.abs(kept - target) > MISSED) {
+            ExileWilderness.LOGGER.warn("Generated on the sphere: sea_share {}% was not reached (the ball is {}% sea with "
+                    + "the continents lifted by {}): does every read of the continents go through SeaContinents?",
+                    pct(target), pct(kept), String.format("%.3f", lift));
+        }
         return Tuning.lifted(lift);
     }
 

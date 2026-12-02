@@ -55,8 +55,9 @@ The export has no drainage streams or lakes yet, only the sea and the River biom
 | `js/names.js` | place names from the pack's own files, read in Node: the voices' forms, the ring weights, the cultures' `land` and `place` words | `geography/voices.json`, `world/places/PeopleWords`, `geo/NameBook` | none |
 | `js/naming.js` | the name engine: list, syllabic, Markov, derived and mix generators, spelling rules (the same odds, not the same draws) | `libs/exile-rules` `names`, `geo/Voice` | none |
 
-The terrain stand-in is tuned (`CONTINENTS` in `js/terrain.js`) to the 2026-12-01 export of the real generator: about
-60% of the ball is sea, ring by ring as in the game, and land heights match its spread.
+The terrain stand-in is tuned (`CONTINENTS` and `HOME` in `js/terrain.js`) to what the pack asks of the real generator
+(`boundary_sea` in `rings/overworld.json`): 35% of the ball is sea on every seed, with land round the Foundry. Its land
+heights match the spread of the 2026-12-01 export.
 
 ## Rules for editing
 

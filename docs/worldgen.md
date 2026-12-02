@@ -566,7 +566,10 @@ source at server start (`world/rings/`), and the layout is data: `data/exile_wil
   - *The coast.* The land falls to the sea over its last 512 blocks: when the overworld loads, `SeaWiring` wires its
     noise again with Tectonic's continentalness (`tectonic:noise/raw_continents`, or vanilla's without Tectonic)
     eased toward deep ocean (`SeaContinents`, a density function type), so heights, roughness, rivers and the biome
-    climate all see the coast, and no land or Tectonic island stands past the circle. In code rather than a data
+    climate all see the coast, and no land or Tectonic island stands past the circle. Two hooks, because the game maps
+    a reference two ways: a function's argument (`SeaHolderMixin`) and a spline's coordinate (`SeaCoordinateMixin`,
+    #1636). Tectonic reads its continents through nine spline coordinates and three arguments; before the second hook,
+    neither the coast, the home land nor the lift reached the height splines. In code rather than a data
     pack override, so Tectonic's built-in pack can't win the load order. The coastline wanders inside the band with
     the land's own lie; the circle itself is always sea.
   - *The home land* (Ian, 2026-12-01: "The sunken foundry NEEDS to start on land"; then "the wake doesn't have to be
