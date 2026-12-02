@@ -19,6 +19,26 @@
     {
       "id": "herbalbrews:dried_oolong_tea",
       "required": false
+    },
+    {
+      "id": "hexalia:dream_paste",
+      "required": false
+    },
+    {
+      "id": "hexalia:fragrant_nectar",
+      "required": false
+    },
+    {
+      "id": "hexalia:purifying_sac",
+      "required": false
+    },
+    {
+      "id": "hexalia:siren_paste",
+      "required": false
+    },
+    {
+      "id": "hexalia:tree_resin",
+      "required": false
     }
   ]
 }

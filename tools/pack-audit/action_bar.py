@@ -37,6 +37,8 @@ NEEDLES = re.compile(NAMES.encode())
 ALLOWED = {
     "mods/exile-core/src/main/java/com/cybersicilian/exile_core/mixin/ActionBarMixin.java":
         "the ban itself: drops every overlay message on the client and logs its key",
+    "mods/exile-core/src/main/java/com/cybersicilian/exile_core/mixin/compat/firstaid/client/LoginTipMixin.java":
+        "names the call as its injection target, to cancel First Aid's login chat line (#1808)",
     "mods/exile-lens/src/main/java/com/cybersicilian/exile_lens/LensClient.java":
         "Exile Lens is a dev capture tool; a chat line (overlay false) for a missing tour (docs/feedback.md)",
 }
