@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 11:36 MST, by local-agent-mode-eng-journal: The book button's build (exile_core at 16c6a634) is in Ian's fg27-test-all client since 11:35; only that jar was swapped, the old one is in .jar-backups as exile_core.jar.pre-book-button (#1769). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 11:47 MST, by local-agent-mode-eng-journal: Simple Voice Chat is out of the pack (Ian; 0e2dddc4): mod file, index, roster, its five key bindings, boot-test.sh's BOOT_VOICE_PORT, and the docs that planned around it. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -237,11 +237,11 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 11:36 MST** · local-agent-mode-eng-journal · `h-410a14` — The book button's build (exile_core at 16c6a634) is in Ian's fg27-test-all client since 11:35; only that jar was swapped, the old one is in .jar-backups as exile_core.jar.pre-book-button (#1769). **Next:** #1769: Ian relaunches and looks at the button.
-- **2026-12-02 11:35 MST** · claude-code · `h-51e4f0` — Asked: oil spouts look like shit Ended with: I fixed the oil spouts.
-- **2026-12-02 11:35 MST** · claude-code · `h-36550a` — Asked: how do I make a tol rod Ended with: You were right: you couldn't make a tool handle (the old "tool rod").
-- **2026-12-02 11:35 MST** · claude-code · `h-656c4a` — Asked: All UI elements that refer to redstone signal / etc.
-- **2026-12-02 11:35 MST** · claude-code · `h-b9b269` — Asked: open launcher (+2 follow-up requests) Ended with: The profile is updated to `main`.
+- **2026-12-02 11:47 MST** · local-agent-mode-eng-journal · `h-203355` — Simple Voice Chat is out of the pack (Ian; 0e2dddc4): mod file, index, roster, its five key bindings, boot-test.sh's BOOT_VOICE_PORT, and the docs that planned around it. **Next:** The playtest server and installed clients still have the jar until their next sync from pack/pack.toml (the "Journal button in inventory" session, h-7b4be3, is doing that).
+- **2026-12-02 11:47 MST** · claude-code · `h-2dfe21` — Asked: Background (from the session that started this one): Ian asked (2026-12-01) that names use a combination of racial, syllabic, phonetic and other generators for massive diversity.
+- **2026-12-02 11:46 MST** · claude-code · `h-0361dd` — Asked: https://modrinth.com/mod/fastsuite https://modrinth.com/mod/fastserverpings https://modrinth.com/mod/goety-awaken (+6 follow-up requests) Ended with: Pushed: `origin/main` is now at `9e4e05bd`.
+- **2026-12-02 11:46 MST** · claude-code · `h-782cc6` — Asked: Gemstones - we need to flesh out this system substantially.
+- **2026-12-02 11:46 MST** · claude-code · `h-2c864f` — Asked: https://modrinth.com/mod/monster-expansion Let's add this, and add its systems seamlessly in, as well as the mobs and content, etc.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
