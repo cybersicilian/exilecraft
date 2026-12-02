@@ -51,34 +51,73 @@ It needs, and does not replace, the play-side runtime (#1660).
 - **Text** for authors and models: one statement per line, the first word is the keyword, two-space indentation, no
   braces, no closing words, no optional punctuation. The grammar is LL(1), so a parser reads it in one pass without
   lookahead, and `fmt` prints one canonical spelling, so a model's edit changes only the lines it means to. Names are
-  short dotted ids; ids are stable (`lost_heirloom/ask/letter`), which is also how a patch names a part.
+  short dotted ids; ids are stable (`lost_heirloom/setup/letter`), which is also how a patch names a part.
 - **IR** for code: flat tables of records indexed by integer id (conditions, beats, goals, endings, cues), content
   hashed, so the interpreter walks arrays instead of text. Every IR file can also be written as JSON with a published
   JSON Schema, so a model in structured-output mode can write a quest directly and code checks it the same way.
 - A published grammar (EBNF and the GBNF form used for constrained decoding) ships with the compiler.
 
+The sample follows `Arcs.recovery` (goals, deeds, rewards and endings as the Java has them), with two things Skald adds
+(the letter cue and the lapse) and two it leaves out (the shape's reversal, and skipping `reach` in the site's own
+land). No parser has read it yet, and the facts and events in `bad_harvest` are placeholders for the vocabulary (P1).
+
 ```
+package exile.heirlooms 1.0
+use exile.realm
+
 quest lost_heirloom on lead HEIRLOOM_LOST
-  when not player.house is patron.house
   cast
-    patron  = lead.patron
-    holder  = lead.holder
-    witness = known player | third_ruler patron holder
-  beat ask
-    cue letter patron player story.lost_heirloom.ask patron holder
-    goal recover lead.artifact at lead.land
-    goal talk witness
+    role patron lead.patron
+    role prize  lead.prize
+    role place  lead.place
+    role home   lead.home optional
+    role site   lead.site optional
+  beat setup
+    cue letter patron player story.recovery.setup patron prize
+    goal talk patron
+  beat complication
+    goal read site when cast site
+    goal reach place
+    goal recover prize
   choose
-    give_back patron -> returned
-      deed ARTIFACT_RETURNED patron
+    road return
+      goal deliver patron HEIRLOOM prize
+      deed ARTIFACT_RETURNED prize patron.house
+      coin home when cast home
       gain patron.house
-    keep -> kept
-      deed ARTIFACT_KEPT holder
+      title CHAMPION patron.house
+    road keep
+      goal recover prize
+      deed ARTIFACT_KEPT prize
+      heirloom prize
       loss patron.house
-    ransom holder -> ransomed
-      deed ARTIFACT_RANSOMED holder
-      coin holder
-  lapse after 12d -> lapsed
+  lapse after 12d
+
+quest taken_heirloom on lead HEIRLOOM_TAKEN
+  cast
+    role patron lead.patron
+    role rival  lead.rival
+    role prize  lead.prize
+    role place  lead.place
+  beat setup
+    goal talk patron
+  beat complication
+    goal find rival
+  choose
+    road steal
+      goal reach place
+      goal take prize
+      deed ARTIFACT_RETURNED prize patron.house
+      gain patron.house
+      title CHAMPION patron.house
+      loss rival.house
+    road ransom
+      goal talk rival
+      goal deliver rival ENVOY_OFFER
+      deed ARTIFACT_RANSOMED prize patron.house
+      gain patron.house
+      gain rival.house
+  lapse after 12d
 
 trigger bad_harvest on season.turn
   when unrest town >= 60
@@ -86,6 +125,8 @@ trigger bad_harvest on season.turn
   limit town 1 per year
   cue rumour town rumour.bad_harvest town
 ```
+
+Every road is an ending. Its goals come first, and its last goal is the ending's verb, as `Ending` requires.
 
 - **Facts and conditions.** A fact is a question with a typed answer: yes, no, or unknown (the chunk isn't loaded, the
   server can't say). Conditions are `all`, `any`, `not`, comparisons and counts over facts. A gate opens, and a trigger
@@ -110,15 +151,15 @@ A patch changes named parts of a package for a context, without copying it.
 
 ```
 patch exile.heirlooms 1.0 for culture frostmarch
-  set lost_heirloom/ask/letter/key story.lost_heirloom.ask_frost
-  add lost_heirloom/choose send_retainer -> ransomed
+  set lost_heirloom/setup/letter/key story.recovery.setup_frost
+  set lost_heirloom/lapse/after 30d
   disable bad_harvest
 ```
 
 - **Contexts, lowest to highest:** package base, datapack, ring, culture, realm, house, server, world. A patch
   declares its context and the package version range it is written against. The most specific patch wins. Two at the
   same level on the same part with different values are a conflict, and a conflict stops the build and says where.
-- **Ids are stable** (`quest/lost_heirloom/beat/ask`), so patches survive edits elsewhere in the file. A patch to a
+- **Ids are stable** (`lost_heirloom/setup`), so patches survive edits elsewhere in the file. A patch to a
   part that no longer exists is an error, not a no-op.
 - **A patch is checked after it is applied.** A patch can't leave a quest with one ending, or a verb with no target.
   The checker runs on the result.
@@ -151,7 +192,7 @@ to commute for every base. `curve PROOF.curve --verdict` passes both. The emitte
 
 | # | Law | Protects |
 | --- | --- | --- |
-| L1 | Every condition has an answer for every set of facts | No crash and no "can't tell" at run time |
+| L1 | Every condition comes to yes, no or unknown for every set of facts | No crash and no missing answer at run time |
 | L2 | Learning a fact never turns a yes into no or a no into yes (only unknown resolves) | Gates behave the same whether a chunk is loaded |
 | L3 | The compiler's simplifications keep the answer (for conditions and flow) | What we run is what was written |
 | L4 | Every run of a quest ends in an ending or a lapse | No dead ends (never leave a hole) |
