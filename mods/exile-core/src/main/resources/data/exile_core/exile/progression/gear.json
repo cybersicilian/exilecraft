@@ -1386,6 +1386,246 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:clothes/apron",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/baggy_trousers",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/bandolier",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/beret",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/blouse",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/boots",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/breeches",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/cap",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/circlet",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/clogs",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/doublet",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/eyepatch",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/face_scarf",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/foot_wraps",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/fur_boots",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/fur_mantle",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/headband",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/headscarf",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/hood",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/jacket",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/jerkin",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/kerchief",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/kilt",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/leg_wraps",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/long_coat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/long_skirt",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/poncho",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/robe",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/sandals",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/scarf",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/shawl",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/shirt",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/shoes",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/short_skirt",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/skullcap",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/smock",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/spectacles",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/striped_trousers",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/tabard",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/tall_boots",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/tall_hat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/tricorn",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/trousers",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/tunic",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/waistcoat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/wide_brim",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/wool_hat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:clothes/work_trousers",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:core_regulator",
       "act": 7,
       "change": "hide"
@@ -2450,6 +2690,206 @@
       "skill": "smithing",
       "level": 5,
       "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:molten_bellbronze_bucket",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_bellbronze_fluid",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_cinderite_bucket",
+      "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_cinderite_fluid",
+      "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_cloggrum_bucket",
+      "act": 4,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_cloggrum_fluid",
+      "act": 4,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_elementium_bucket",
+      "act": 6,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_elementium_fluid",
+      "act": 6,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_enderite_bucket",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_enderite_fluid",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_forgotten_metal_bucket",
+      "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_forgotten_metal_fluid",
+      "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_froststeel_bucket",
+      "act": 4,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_froststeel_fluid",
+      "act": 4,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_gaia_bucket",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_gaia_fluid",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_lithium_bucket",
+      "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_lithium_fluid",
+      "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_manasteel_bucket",
+      "act": 4,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_manasteel_fluid",
+      "act": 4,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_prometheum_bucket",
+      "act": 9,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_prometheum_fluid",
+      "act": 9,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_pyrium_bucket",
+      "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_pyrium_fluid",
+      "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_refined_radiance_bucket",
+      "act": 7,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_refined_radiance_fluid",
+      "act": 7,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_rogdorium_bucket",
+      "act": 4,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_rogdorium_fluid",
+      "act": 4,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_scorchsteel_bucket",
+      "act": 4,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_scorchsteel_fluid",
+      "act": 4,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_shadow_steel_bucket",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_shadow_steel_fluid",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_terrasteel_bucket",
+      "act": 6,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_terrasteel_fluid",
+      "act": 6,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_titanium_alloy_bucket",
+      "act": 9,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_titanium_alloy_fluid",
+      "act": 9,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_titanium_bucket",
+      "act": 9,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_titanium_fluid",
+      "act": 9,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_wrought_iron_bucket",
+      "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:molten_wrought_iron_fluid",
+      "act": 5,
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:moonweave_bindings",
