@@ -114,10 +114,12 @@ is closed (ARR, obfuscated), so this one is written from its public description,
   basin filled, and the neighbour toward the sea over the lowest pass. Every cell drains to the sea that way.
 - **Streams.** Rain gathers downstream (less in dry climates, `dry_floor`); a cell carrying `stream_area` (12) cells of
   it has a stream, about 350 km of them on seed 2027's disc. Width grows with the square root of what it carries over
-  `width_area`: about 4 blocks at its head, 6 once it carries 160 cells, 16 at the widest (Ian, 1 Dec: "streams
-  should be wider"). Width is laid when a chunk carves, so change it before a world is started, or old and new land
-  meet at a seam. A stream's water top is its cell's ground less one, so it runs in a shallow bed; it never rises
-  downstream.
+  `width_area`: a creek about 4 blocks wide at its head, 7 once it carries 40 cells, 14 at 200 (what makes a river),
+  32 at the widest, from about 1,000 (Ian, 2 Dec: "Streams and rivers should be generally wider please; 4 blocks wide
+  ain't nothing. (though small creeks can be that small)"). On seed 2027 about a quarter of the stream cells are under
+  5 wide, where three in five were before. Water deepens with width up to 4 blocks. Width is laid when a chunk carves,
+  so change it before a world is started, or old and new land meet at a seam. A stream's water top is its cell's
+  ground less one, so it runs in a shallow bed; it never rises downstream.
 - **Running water** (`StreamWaterBlock`, `StreamFlowMixin`). A stream's water is running water: the same water (a
   source a bucket takes, plain water where it spreads) whose block keeps one of sixteen headings, the way the plan
   runs there. A mixin on `FlowingFluid.getFlow` hands that heading back, so the renderer draws the flowing texture
