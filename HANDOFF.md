@@ -67,6 +67,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2026-12-02: **Favourite foods are learned by offering them** ([#1817](https://github.com/cybersicilian/exilecraft/issues/1817); [bestiary.md](docs/bestiary.md)): `bestiary/Diet`; a food used on a creature, or that it comes to, is recorded and is one study. `:exile-core:build` passed; not seen in a game.
+
 2026-12-02: **Level-up banners and skill XP rows** (Ian; 75849976, [#1816](https://github.com/cybersicilian/exilecraft/issues/1816); `LevelBanner`, `SkillRows`): `exile-core` tests pass, not seen in a client.
 
 2026-12-02: **The atlas lists its landmarks** (Ian; [#1814](https://github.com/cybersicilian/exilecraft/issues/1814); [worldgen.md](docs/worldgen.md) § Maps and the atlas): a searchable column of the peaks, villages, landmarks and landforms its maps letter; hovering one rings it on the plate or points to it from the edge, clicking centres on it. `exile-wilderness` builds and `AtlasPlacesTest` passes; not seen in a client.
@@ -160,6 +162,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [#1808](https://github.com/cybersicilian/exilecraft/issues/1808): CSC's whitelist notice and other mods' join messages still show in chat.
 One line per piece of work; the issue holds the detail. The section's full text as of 1 Dec is in [pack-state/25](docs/handoff/pack-state/25-moved-from-handoffmd-open-work-2026-12-01.md); older epics and backlog in [open-issues.md](docs/handoff/open-issues.md). Advancements (#1405, #1251) and vanilla 1.21 systems (#1478) moved to [pack-state/35](docs/handoff/pack-state/35-moved-from-handoffmd-current-state-2026-12-01-thirteenth-pass.md).
 
+- [#1817](https://github.com/cybersicilian/exilecraft/issues/1817) Bestiary foods: a client look and a GameTest.
 - [#1751](https://github.com/cybersicilian/exilecraft/issues/1751) Rooms and the Realtor: levels and sketch unseen in a client, a verdict with pictures (512x288 since Jev refused 384x216), the talk box, Ian's verdict.
 - [#1761](https://github.com/cybersicilian/exilecraft/issues/1761) Superskills: a client look, untested perks.
 - [#1767](https://github.com/cybersicilian/exilecraft/issues/1767) Herbarium and Lapidary: first look in the full pack.
