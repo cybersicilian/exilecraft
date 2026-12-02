@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 15:10 MST, by local-agent-mode-eng-journal: Country rock (#1775, b23b8c4d) and rock landforms (#1783, 5b0ddce9) on main, GameTests pass; looks, seam and pack boot owed. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 15:12 MST, by local-agent-mode-eng-journal: 21e27cfd: up to 240 stat picks by 999 (Draft.STAT_CAP) and starting skill levels never count toward 999 (Progress.characterTotal). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -252,6 +252,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-02 15:12 MST** · local-agent-mode-eng-journal · `h-f998b2` — 21e27cfd: up to 240 stat picks by 999 (Draft.STAT_CAP) and starting skill levels never count toward 999 (Progress.characterTotal). **Next:** #1837: verbs for the 70 wave 9 perks. **Issues:** opened #1837.
 - **2026-12-02 15:10 MST** · local-agent-mode-eng-journal · `h-753082` — Country rock (#1775, b23b8c4d) and rock landforms (#1783, 5b0ddce9) on main, GameTests pass; looks, seam and pack boot owed. **Next:** Ian: country-rock and microbiomes tours, pack boot, seam; say when the shade-moss tour may run.
 - **2026-12-02 15:09 MST** · local-agent-mode-eng-journal · `h-bf671d` — Packaged main: 12 finished ej/* branches landed, failing pack checks fixed (2d422289), buildMods and tests passed at 21e27cfd, Tide rebuilt, playtest server restarted on those jars with a fresh world (playtest-2026-12-02b, Done 15:03), fg27-test-all installed… **Next:** Repackage when the work landed after 21e27cfd (icon batches #1794, country rock #1775, redwoods #71) should reach players; country rock is a world update. **Issues:** closed #1834.
 - **2026-12-02 15:02 MST** · claude-code · `h-a5bd84` — #71: great and elder redwoods pay Logging once per tree through Core's new GiantTrees (chunk-attachment record from worldgen or sapling; the last foot log pays width*height/4 oak-log awards, at most 512); redwood trunk blocks pay calories but no XP per log; G… **Next:** #71: run `(cd mods/exile-lens && ../../gradlew runClient -PlensTour=redwoods)` after `build.py :exile-wilderness:jar`, judge the great and elder trees in the shots, grow a 7x7 sapling square, and fel… **Issues:** opened #1805.
@@ -261,7 +262,6 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - **2026-12-02 14:28 MST** · claude-code · `h-ed04cf` — Asked: books in the wake hall's library look too ordered and organized, and it doesn't feel much like a library.
 - **2026-12-02 14:28 MST** · claude-code · `h-332ca2` — Asked: The sunken foundry - if it doesn't have a clear exit to the surface level - should have a stair case Ended with: The Wake Hall (the sunken foundry's entrance) now gets a staircase to the surface whenever you can't walk from its door to open land.
 - **2026-12-02 14:28 MST** · claude-code · `h-fd5d58` — Asked: The screen shake and white border effect is intense.
-- **2026-12-02 14:28 MST** · claude-code · `h-706522` — Asked: I'd like a old, decrepit steampunk robot in the wakehall that doesn't do much or have much dialogue that is called the "Caretaker" Ended with: The Caretaker's GameTest passes: there is one Caretaker in the hall, hitting it does nothing, and it can walk…
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
