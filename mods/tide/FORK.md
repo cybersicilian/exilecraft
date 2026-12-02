@@ -115,6 +115,10 @@ Every pack change is marked `Exilecraft fork (FORK.md, change N)` in the source.
     `item.tide.depth_meter.band`). Exile Core sends the Deep's band by depth alone (#1299, the Deep's sounding road), so
     it reads the same in a diving bell as in the open water outside.
 
+13. **The season by place.** `CatchGates` also takes `"season"` (`BiFunction<Level, BlockPos, String>`): the season at
+    a place, or null for the seasons mod's own. `SeasonsCompat.getSeason(level, pos)` asks it first, for the hook, the
+    unattended line and fish spawning. Exile Core sends the local season (docs/sky.md, #1786).
+
 Configuration instead of code: `pack/config/tide/tide_server.json` turns off the fishing journal (`giveJournal=false`;
 a screen, against the no-menus rule; the Ledger gets a Fishing page instead, #350). Recipe cuts (journal, fishy notes,
 satchel, Starlight Bow, Dragonfin Boots, the fish-to-ore conversions) are in the progression data pack

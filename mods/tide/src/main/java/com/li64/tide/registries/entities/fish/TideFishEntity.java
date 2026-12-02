@@ -106,7 +106,7 @@ public class TideFishEntity extends AbstractSchoolingFish {
                 level.getLevel(), null, null, random, pos.getCenter(), pos, 0,
                 medium.id().getPath(), biome, nearestBiome, level.getLevel().dimension(),
                 TideUtils.getTemperatureAt(pos, level.getLevel()),
-                level.getMoonPhase(), SeasonsCompat.getSeason(level.getLevel())
+                level.getMoonPhase(), SeasonsCompat.getSeason(level.getLevel(), pos)
         );
 
         boolean conditionsMatch = data.shouldKeep(context);
