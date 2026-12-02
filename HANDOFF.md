@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 06:41 MST, by local-agent-mode-eng-journal: No static trees left that a check can find (Ian: "There are still trees generating that aren't dynamic"; 74fd9f20, #812). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 06:44 MST, by local-agent-mode-eng-journal: MineTorio's Power suit and Research tabs hidden beside the inventory too (Ian; 508a324b): HiddenTabsMixin, patch MINETORIO_HIDDEN_TABS. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -220,7 +220,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 06:41 MST** · local-agent-mode-eng-journal · `h-85ffd7` — No static trees left that a check can find (Ian: "There are still trees generating that aren't dynamic"; 74fd9f20, #812). **Next:** #1736: boot a fresh world, look at the biomes, run StaticTreesGameTest in the full pack; then close #1375. **Issues:** opened #1735, #1736.
+- **2026-12-02 06:44 MST** · local-agent-mode-eng-journal · `h-e0259e` — MineTorio's Power suit and Research tabs hidden beside the inventory too (Ian; 508a324b): HiddenTabsMixin, patch MINETORIO_HIDDEN_TABS. **Next:** The next full build and install carries it; then #1335's hand-crafting box.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
