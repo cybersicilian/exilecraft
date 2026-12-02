@@ -1,0 +1,13 @@
+{
+  "_comment": "Every chunk of the Welkin is a candidate (spacing 1): a summit landmark stands only in the chunk that owns a summit (LandmarkStructure 'summit', SummitSite), so each great peak gets one. The storm-watch is tried first on most summits and needs a broad one; the cairn takes the rest.",
+  "structures": [
+    { "structure": "exile_wilderness:storm_watch", "weight": 3 },
+    { "structure": "exile_wilderness:summit_cairn", "weight": 1 }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 1327705193,
+    "spacing": 1,
+    "separation": 0
+  }
+}

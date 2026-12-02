@@ -110,3 +110,11 @@ lute, when they exist, use the same table.
   (#858): IE's steel wire, rolled at Act 4, fills the tag and the lute takes it.
 - **gear**: the trumpet and lute are Bard tools, not weapons (rule 6 doesn't cut them); when Exile Tinkers builds the
   horn and lute, say whether these merge into them.
+
+## Look-alikes, 1 Dec 2026 (#1403, loose ends: the wild families)
+
+- The glass photograph frame was listed as a dead end. It is hung like a painting (its own entity,
+  `GlassPhotographFrameEntity`) and shows the photograph set in it; the row has the verb.
+- Three "Camera"s stay (Exposure's, Meadow's tripod camera, which takes its own paper photos and dazzles monsters
+  with its flash, and Dusty Decorations' prop) and two "Flute"s (Immersive Melodies' instrument, Supplementaries' pet
+  call). Renames are proposed in the pass's report.

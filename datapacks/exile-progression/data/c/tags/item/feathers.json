@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "alexsmobs:emu_feather",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:roadrunner_feather",
+      "required": false
+    },
+    {
+      "id": "friendsandfoes:penguin_feather",
+      "required": false
+    },
+    {
+      "id": "monsterexpansion:ignathos_feather",
+      "required": false
+    }
+  ]
+}

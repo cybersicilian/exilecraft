@@ -5093,9 +5093,9 @@ with defaults (design: `docs/globe.md` § Coordinates):
 6. **Where:** vanilla's F3 and BetterF3 (the XYZ line becomes `Lat Long Alt` to 0.0001°, the Block line the block's
    centre to 0.001° and whole metres), the Gravestone obituary, the Ledger's places and library finds (0.01°), and both
    web maps, which keep the blocks beside it in grey because they are used to find places to teleport to.
-7. **Directions keep the map's compass.** F3's Facing and the Ledger's "a way NE" still call −z north, where the sun
-   and the vanilla compass agree; only on the prime meridian is that the globe's north too. A geographic heading is
-   Ian's call (#1630); the in-game look is #1629.
+7. **Directions keep the map's compass** (Ian, 1 Dec, #1630: "Keep map compass"). F3's Facing and the Ledger's "a way
+   NE" call −z north, where the sun and the vanilla compass agree; only on the prime meridian is that the globe's north
+   too. No true bearing on the globe. The in-game look is #1629.
 
 ## Lore and places, made together (#1632, #1633, #1634; 2026-12-01)
 
@@ -5117,3 +5117,82 @@ be proper dwarf fortress lore generation." Calls made with defaults (contract: `
 6. **Bosses with lairs are historical figures.** Their dens and razed towns are sites; fight and placement rules are
    unchanged.
 7. **Method, not content.** Realms rule 5 holds: our peoples and our Starfall, nothing that reads as Dwarf Fortress.
+
+## Floating islands: minor in the overworld, major in the Welkin (#1635; 2026-12-01)
+
+Ian, 1 Dec: "Floating islands should come in Minor and Major varieties. Minor ones are accessible in the main surface
+dimension, major ones are in the welkin", then "I'm thinking Terraria style floating islands as "major" with skylakes
+etc." Calls made with defaults (design: `docs/welkin.md`, "Floating islands"):
+
+1. **One mechanism, two kinds.** A structure type, `exile_wilderness:sky_island`, whose JSON is the kind (size, height,
+   palette, lake, aerie, islets, biome). Minor and major differ only in data; a third kind is a JSON file.
+2. **Minor: a clod of the land below.** The overworld's sky over dry land, radius 5 to 12, level 150 to 226: 24 clear of
+   the ground and never into the cloud deck's fog. Its blocks follow the ground under it (grass, sand in deserts and on
+   beaches, red sand and terracotta in badlands) and the biome's own plants, trees and ores dress it. Nothing else on
+   it: its one verb is *reach* (climb, build, glide), the early taste of the sky. Worldgen rule 2 ("no floating junk")
+   now names it as the one floating thing in the overworld.
+3. **Minor islands stay dry.** Every overworld water joins the drainage plan, so no lakes or waterfalls on them.
+4. **Major: Terraria's sky islands.** The Welkin over its cloud sea, radius 20 to 36, level 330 to 620 with the
+   underside above 304, up to three islets round each. Every major island has **an aerie** (Terraria's every island has
+   its house), the old artificer order's lookout in the bible's ruin palette, and 2 in 5 a pond. **Sky lakes** are their
+   own kind (3 islands to 2 lakes): a lake about half the island across on a clay bed, no aerie. Every lake spills over
+   the rim and falls through the cloud sea.
+5. **The Sky Isle, painted.** Major islands carry their own biome, temperate and rainless under the Welkin's sky, so
+   birch, oak, meadow flowers and grass grow and lakes don't freeze; the Welkin paints it over each island's box
+   (`PaintedBiomeSource`). No spawns yet: a creature for the islands belongs to #1608.
+6. **The sky chest is mobility and the way up.** One of the Lucky Horseshoe, Cloud in a Bottle, Bunny Hoppers or
+   Helium Flamingo (Terraria's sky-chest job, items the ledger keeps), and 3 to 8 glowstone: a start on an Aether
+   portal's frame without the Nether's (rule 13, many roads); 10 to 30 coins, as the elder redwoods' chambers. Our own
+   tables are hand-written for where they stand (the structure-loot pass skips `exile_*:*`).
+7. **The other floating things stay as they are.** Tinkers' sky slime islands (slime's source), Terralith's Outlands
+   skylands and the Act 9 Skyland anchor are untouched; Moog's floating islands stay cut, now replaced by the minor
+   islands (ledger `replaced_by`); Trek's floating farm stays cut.
+8. **Numbers in data, tuned on sight** (#1635): spacing 24 chunks (minor) and 16 (major).
+
+## Characters: sleepers and the creation sheet (#1643; 2026-12-01)
+
+Ian, 1 Dec: "I'd like players to have multiple character slots, please (we will also need a proper character creation
+process - species / background / traits)". Calls made with defaults (design: `docs/characters.md`):
+
+1. **Characters are sleepers in their pods.** The slots are diegetic: an account keeps up to `exileSleepers` (default
+   3) bodies; one is awake, the others sleep where they lay down. Options: (a) per-world sleepers swapped in place;
+   (b) a title-screen character picker before joining. Applied: (a), since a picker can't see the world the pods are
+   in and a server needs no new login flow.
+2. **Per character: the whole body.** Inventory, ender chest, effects, every attachment (skills, background, feats,
+   ailments, the Ledger), advancements, spawn point, Frontier's pod and Iteration. **Per account:** world data keyed by
+   account UUID (homes, claims, town standing, statistics) and attachments marked `keepWithAccount` (hints seen).
+   Options: give claims and standing per character too. Applied: shared, since a town that trusts one of your hands
+   trusts the account that owns them; a mod that should differ switches to `Characters.id`.
+3. **Switch anywhere, out of trouble.** The pause menu's Sleepers button; refused while dead, asleep, in combat (ten
+   seconds) or falling. Options: only at a bed, or only at the Wake Hall's pods. Applied: anywhere (fewer clicks); the
+   sleeper left behind is not in the world, so there is nothing to grief.
+4. **Six species, each one verb and one price.** Human (one more trait point), Smallfolk (half height / short
+   reach), Wrought (no lung, pressure or wound sickness / heavy in water), Mosskin (sun-fed / fire ×1.5), Tidekin
+   (gills / dries out), Starborn (light-bodied / Resonance ×2). No new art; they differ by what they do (#1647).
+5. **Traits are point-buy on the tables we have.** A boon is a feat from the feats table (one point); a flaw gives one;
+   Human +1; at most two of each; only flaws that act are offered (#1644). Boons don't use up the skill-point feat
+   draft. Options: a separate traits table. Applied: reuse feats, so one table holds every perk.
+6. **Players from before characters keep their self.** A save with a background, a character level above 1 or a
+   minute of play skips the sheet; its first sleeper is its old body, a Human. The first character's id is the
+   account UUID, so nothing keyed by UUID moves.
+7. **The character's name is the name others see** (chat, nameplate); the tab list adds the account in grey.
+
+## The Welkin's summits and life (#1608, #1672; 2026-12-01)
+
+Ian, 1 Dec: "let's flesh out the welkin some more, add some appropriate structures, etc." Calls made with defaults
+(design: `docs/welkin.md`, "Summits"), held to the lore contract (sites come from the geography, text states only
+what the geography holds):
+
+1. **Every great peak is named, and its top is a landmark.** One per summit above the cloud sea, titled with the
+   peak's name from the overworld's geography (the region's named peak, else a peak name in the region's voice), and
+   recorded on discovery like any landmark. A landmark structure's `summit` field does the siting, so any kind can
+   stand on summits.
+2. **Summit cairn: verb *summit*.** Dry stone, a flag, a sign with the name and height, and the Summit Register (a
+   writable book a party signs: the pack is played multiplayer). No loot beyond it: reaching the top is the reward.
+3. **Storm-watch: verb *call*.** The Artificers' sky-reading post, only on summits broad enough for the Gale Orrery,
+   with its rod up: the world shows where to hold the Storm Lens. No loot, no lore text. The Orrery's own rules are
+   unchanged.
+4. **Life from mobs we already have.** Goats, snow leopards and bald eagles on the peaks, pegasi and eagles on the
+   Sky Isles: their mountain spawns carried up, no new mobs or materials.
+5. **Not done here:** an airship wreck (a story placed at random), a climbers' refuge (no cold or thin air to shelter
+   from yet), ores of the Welkin's own. Thin air and storms stay open in #1608.

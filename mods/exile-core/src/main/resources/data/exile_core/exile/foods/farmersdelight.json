@@ -204,16 +204,6 @@
     "group": "bread",
     "poison": 0.2
   },
-  "farmersdelight:wheat_dough": {
-    "calories": 150,
-    "carbs": 6,
-    "protein": 1,
-    "fat": 0,
-    "vitamins": 0,
-    "tier": "raw",
-    "group": "bread",
-    "poison": 0.2
-  },
   "farmersdelight:milk_bottle": {
     "calories": 120,
     "carbs": 3,

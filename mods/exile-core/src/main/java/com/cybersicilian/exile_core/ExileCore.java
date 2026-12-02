@@ -72,6 +72,8 @@ public final class ExileCore {
         com.cybersicilian.exile_core.implant.ImplantInit.init(modBus, container);
         com.cybersicilian.exile_core.adrenaline.Adrenaline.init(modBus);
         com.cybersicilian.exile_core.naming.NameTags.init(modBus);
+        com.cybersicilian.exile_core.character.Characters.init(modBus);   // sleepers and character creation (docs/characters.md)
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.character.client.CharacterClient.init();
         com.cybersicilian.exile_core.lockpick.Lockpick.init(modBus);   // locks and picks (#1431)
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.naming.client.NameTagScreen.install();
         com.cybersicilian.exile_core.killcam.KillCams.init(modBus);
@@ -145,6 +147,8 @@ public final class ExileCore {
         com.cybersicilian.exile_core.boost.MachineBoosts.init(modBus);   // drive shards and echo cores (#1116)
         com.cybersicilian.exile_core.technique.Techniques.init(modBus);   // timed player animations (#1457)
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.technique.client.TechniqueClient.init();
+        com.cybersicilian.exile_core.calendar.WorldCalendar.init(modBus);   // the reckoning of the Fall (docs/calendar.md)
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.calendar.client.CalendarTooltip.init();
         com.cybersicilian.exile_core.stealth.Stealth.init(modBus);   // the real Sight and the Rogue's Stealth (#1429)
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.stealth.client.StealthClient.init(modBus);
         modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> e.register(com.cybersicilian.exile_core.stealth.StealthGameTest.class));

@@ -8,6 +8,14 @@
     {
       "id": "minecraft:honeycomb",
       "required": false
+    },
+    {
+      "id": "immersive_weathering:tallow",
+      "required": false
+    },
+    {
+      "id": "species:wicked_wax",
+      "required": false
     }
   ]
 }

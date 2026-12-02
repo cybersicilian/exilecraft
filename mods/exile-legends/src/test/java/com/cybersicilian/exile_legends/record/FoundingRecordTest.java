@@ -82,10 +82,12 @@ class FoundingRecordTest {
             assertTrue(e.day() >= last);
             last = e.day();
             assertTrue(e.yearBefore() >= 1 && e.yearBefore() <= FoundingRecord.YEARS);
-            assertTrue(ChronicleText.when(e.day()).contains("before the Wake"));
+            assertTrue(ChronicleText.when(e.day()).contains(" of the Fall"));
             for (int id : e.figures()) assertTrue(id >= 0 && id < r.figures().size());
         }
-        assertEquals("60 years before the Wake", ChronicleText.when(r.events().get(0).day()));
+        assertEquals("On the 7th of Reaping, year 1 of the Fall", ChronicleText.when(r.events().get(0).day()));
+        assertEquals("record_ring_fell", r.events().get(1).kind());
+        assertEquals(r.events().get(0).day(), r.events().get(1).day());
     }
 
     @Test

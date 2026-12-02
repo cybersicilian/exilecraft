@@ -14,8 +14,9 @@ judged by features:
 1. **Every change is looked at.** Exile Lens (`mods/exile-lens`) flies a camera tour of a fresh world and saves
    screenshots. A world-gen change lands with a tour from before and after it. Nothing ships on "it should look fine".
 2. **Vanilla-plus, not a theme park.** Terrain is big and believable (Tectonic), biomes are vanilla-plus (Terralith).
-   No neon biomes, no candy palettes, no floating junk. The bible's look holds: physical, made by hand, materials tell
-   the act.
+   No neon biomes, no candy palettes, no floating junk: the one floating thing in the overworld's sky is the minor
+   floating island, a clod of the land below it (Ian, 2026-12-01; `docs/welkin.md`, "Floating islands"). The bible's
+   look holds: physical, made by hand, materials tell the act.
 3. **Sparse structures, each one worth finding.** A world dotted with a hundred unrelated buildings reads as a mod
    list. We keep few structure families, spread them out, and make each fit the Starfall story.
 4. **One palette for things people built.** Every generated building, ruin or village uses the bible's act materials:
@@ -520,6 +521,13 @@ source at server start (`world/rings/`), and the layout is data: `data/exile_wil
   border: swaps that don't fit went from 94% to 3%, snow-for-rain breaks from 545 to 8 (the last resort is now
   snow-safe too; measured again in #632's boot), and frozen-beside-hot pairs are no more than the climate map's own.
   Follow-ups (startup cost, forced Wake anchors): #638.
+- **Slots are shared by ecoregion** (Ian, 2026-12-01, #1653; [biome-expansion.md](biome-expansion.md) § 1). An allowed
+  biome no longer keeps its whole climate slot. Up to six biomes its ring allows, of its kind and within the swap fit
+  of its niche, take turns with it, one per ecoregion (a clump of whole cells about 640 blocks across). So a ring shows
+  all of its palette in patches as large as before, and a region reads as one kind of country. Swaps go by ecoregion
+  too. `#exile_wilderness:own_slot` keeps sub-biomes and one-site showpieces (the Scintillant Sands) to their own slot.
+  `slot_sharing.like` gives a biome the climate map rarely places another's sampled ground. Settings are in the ring
+  data's `slot_sharing`. `tools/worldgen/biome_audit.py` measures the result on a world-map export.
 - **Only gating biomes are guaranteed** (Ian, 2026-11-29: "not every biome has to generate in that radius as long as
   no meaningful content is gated"). A ring's `guaranteed` list names the biomes that hold something found nowhere
   else: a boss's or landmark's site, a wood, a creature, a material. Each gets two anchor cells in its ring, sited in the
@@ -654,6 +662,12 @@ Ledger mark (#130).
 | Orrery | Outlands (7) | Craters | Starwatch | A brass orrery the size of a house in a Starfall crater |
 | Caldera forge | Outlands (8) | Volcanic | Artificer | A forge fed by the volcano. High-tier smithing |
 | Skyland anchor | Outlands (9) | Skylands | Starwatch | The chains that held a floating island down, snapped |
+| **Summit cairn** (built) | The Welkin (2) | Great peaks above the clouds | Settler | One per great peak, named for it; a flag, a sign with its height, the Summit Register a party signs (`docs/welkin.md`, "Summits") |
+| **Storm-watch** (built) | The Welkin (5) | Broad summits above the clouds | Artificer | Its rod is a place to call the Gale Orrery; pin footings and a fallen ring arc. No loot |
+
+**Summits.** A landmark structure with a `summit` field skips the ring placement and the highest-dry-ground search:
+it stands on the top block of the summit its chunk owns, and takes the peak's name for `{summit}` in its sited titles
+(`SummitSite`, `SummitSearch`). The Welkin's cairns and storm-watches use it; any kind can.
 
 **Changing (2026-12-01):** landmarks become sites the history makes (`docs/lore-generation.md`). Each is founded
 where its feature is (a peak, a ford, a coast, a crater) and the ring sets its era and act; its founder, keeper,

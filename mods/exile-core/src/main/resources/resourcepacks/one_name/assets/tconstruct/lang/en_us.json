@@ -1,0 +1,21 @@
+{
+  "block.tconstruct.potted_sky_slime_sapling": "Potted Skybark Sapling",
+  "block.tconstruct.sky_slime_sapling": "Skybark Sapling",
+  "block.tconstruct.skyroot_button": "Skybark Button",
+  "block.tconstruct.skyroot_door": "Skybark Door",
+  "block.tconstruct.skyroot_fence": "Skybark Fence",
+  "block.tconstruct.skyroot_fence_gate": "Skybark Fence Gate",
+  "block.tconstruct.skyroot_hanging_sign": "Skybark Hanging Sign",
+  "block.tconstruct.skyroot_log": "Skybark Log",
+  "block.tconstruct.skyroot_planks": "Skybark Planks",
+  "block.tconstruct.skyroot_planks_slab": "Skybark Slab",
+  "block.tconstruct.skyroot_planks_stairs": "Skybark Stairs",
+  "block.tconstruct.skyroot_pressure_plate": "Skybark Pressure Plate",
+  "block.tconstruct.skyroot_sign": "Skybark Sign",
+  "block.tconstruct.skyroot_trapdoor": "Skybark Trapdoor",
+  "block.tconstruct.skyroot_wall_hanging_sign": "Skybark Hanging Sign",
+  "block.tconstruct.skyroot_wall_sign": "Skybark Sign",
+  "block.tconstruct.skyroot_wood": "Skybark Wood",
+  "block.tconstruct.stripped_skyroot_log": "Stripped Skybark Log",
+  "block.tconstruct.stripped_skyroot_wood": "Stripped Skybark Wood"
+}

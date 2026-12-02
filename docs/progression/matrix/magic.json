@@ -11,6 +11,7 @@
           "takes": [
             {"from": "exile_core:alchemy", "via": "hook", "what": "Hexalia's brew effects are Core brews on the Alchemy map; its own small cauldron is cut (rule 1)"},
             {"from": "exile_core:chemistry", "via": "part", "what": "each element node takes the lab's salt of its element: sulfur, quicklime, saltpeter and salt"},
+            {"from": "chemlib:elements", "via": "part", "what": "those salts are ChemLib's dusts (sulfur, calcium oxide, sodium chloride), and Hexalia's own salt is ChemLib's", "items": ["chemlib:sulfur_dust", "hexalia:fire_node"]},
             {"from": "butterflies:bugs", "via": "part", "what": "silk moth silk (Hexalia's own silk merged into it) in the silk idol"}
           ]}
       }

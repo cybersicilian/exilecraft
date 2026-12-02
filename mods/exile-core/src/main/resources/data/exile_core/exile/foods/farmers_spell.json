@@ -83,15 +83,6 @@
   "tier": "cooked",
   "group": "cooked"
  },
- "farmers_spell:mithril_cheese": {
-  "calories": 160,
-  "carbs": 3,
-  "protein": 3,
-  "fat": 3,
-  "vitamins": 3,
-  "tier": "cooked",
-  "group": "cooked"
- },
  "farmers_spell:amethyst_mooncake": {
   "calories": 470,
   "carbs": 18,

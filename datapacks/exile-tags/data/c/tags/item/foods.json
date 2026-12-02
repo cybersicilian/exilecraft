@@ -1038,6 +1038,10 @@
       "required": false
     },
     {
+      "id": "createcafe:avocado_milk_tea",
+      "required": false
+    },
+    {
       "id": "createcafe:banana_iced_coffee",
       "required": false
     },
@@ -3978,10 +3982,6 @@
       "required": false
     },
     {
-      "id": "rusticdelight:fried_fish",
-      "required": false
-    },
-    {
       "id": "rusticdelight:fried_mushrooms",
       "required": false
     },
@@ -4175,10 +4175,6 @@
     },
     {
       "id": "seeddelight:acorn_tofu",
-      "required": false
-    },
-    {
-      "id": "seeddelight:cherry",
       "required": false
     },
     {

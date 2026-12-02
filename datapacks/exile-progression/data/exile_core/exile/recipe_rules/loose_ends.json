@@ -1,0 +1,6 @@
+{
+  "_comment": "Tightening pass, fourth round (#1403), the coordinator's own removals. Create Deco's unpack of Create's industrial iron block gave nine industrial iron ingots, which Almost Unified folds into cast iron, while Create's stonecutter makes two of those blocks from one iron ingot: one iron ingot became eighteen cast iron.",
+  "remove": [
+    "createdeco:industrial_iron_ingot_from_industrial_iron_block"
+  ]
+}

@@ -140,3 +140,12 @@ IW's blocks are the pack's one of each where another mod had the same block:
 
 - **The flower crown calls bees** (`FollowFlowerCrownGoal`, a tempt goal on bees): its row has the verb. It shares a
   name with Candlelight's dress-set crown and Simple Hats' cosmetic; a rename went to the pass coordinator.
+
+## Look-alikes, 1 Dec 2026 (#1403, loose ends: the wild families)
+
+Nothing merged; all eight shared names are different things. Frost is a block layer (Garnished's is a sugar
+ingredient); the icicle grows under eaves and falls (Macaw's are ornaments); mortar mends cracked bricks (Superb
+Warfare's is a gun); permafrost is a frozen soil that falls like gravel (Quark's is a stone family); the stone brick
+is one brick (MineTorio's is a paving block); the stone wall is a wall of plain stone (MineTorio's is the wall biters
+chew); the sand layer is named "Sand Pile" like Beachparty's sandcastle mound. Renames are proposed in the pass's
+report.

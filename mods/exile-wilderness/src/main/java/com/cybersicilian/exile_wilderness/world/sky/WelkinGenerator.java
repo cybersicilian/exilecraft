@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_wilderness.world.sky;
 
 import com.cybersicilian.exile_wilderness.ExileWilderness;
+import com.cybersicilian.exile_wilderness.world.island.PaintedBiomeSource;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.concurrent.CompletableFuture;
@@ -21,7 +22,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 /**
  * The Welkin's generator ({@code exile_wilderness:welkin}): a noise generator on the overworld's own terrain
  * (SkyWiring) that leaves a chunk empty when no ground near it can reach the Welkin's floor. Most of the Welkin is open
- * cloud sea, so most chunks cost nothing; only chunks round a mountain that pierces the clouds run the noise.
+ * cloud sea, so most chunks cost nothing; only chunks round a mountain that pierces the clouds run the noise. With a
+ * painted biome source, the floating islands that name a biome (the major islands' sky isle) get it over themselves.
  */
 public final class WelkinGenerator extends NoiseBasedChunkGenerator {
     public static final MapCodec<WelkinGenerator> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
@@ -47,6 +49,16 @@ public final class WelkinGenerator extends NoiseBasedChunkGenerator {
     @Override
     protected MapCodec<? extends ChunkGenerator> codec() {
         return CODEC;
+    }
+
+    @Override
+    public CompletableFuture<ChunkAccess> createBiomes(RandomState random, Blender blender, StructureManager structures,
+            ChunkAccess chunk) {
+        CompletableFuture<ChunkAccess> filled = super.createBiomes(random, blender, structures, chunk);
+        if (!(getBiomeSource() instanceof PaintedBiomeSource painted)) {
+            return filled;
+        }
+        return filled.thenApply(c -> painted.paint(c, structures, random.sampler()));
     }
 
     @Override

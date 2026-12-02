@@ -26,6 +26,7 @@
           "takes": [
             {"from": "terralith:biomes", "via": "place", "what": "spawns in its biomes"},
             {"from": "amcdelight:dishes", "via": "part", "what": "blubber and game cuts render to fat on the cutting board"},
+            {"from": "alexsmobs:creatures", "via": "drop", "what": "Alex's blobfish cooks into the cooked blobfish (Naturalist's own fish merged into Alex's)"},
             {"from": "accdelight:dishes", "via": "part", "what": "gloom cut and vesper strips render to fat", "optional": true}
           ]}
       }

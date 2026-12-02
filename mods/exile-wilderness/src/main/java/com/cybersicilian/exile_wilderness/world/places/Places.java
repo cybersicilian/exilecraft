@@ -6,6 +6,8 @@ import com.cybersicilian.exile_wilderness.geo.Geography;
 import com.cybersicilian.exile_wilderness.world.drainage.Drainage;
 import com.cybersicilian.exile_wilderness.geo.Voices;
 import com.cybersicilian.exile_wilderness.world.rings.RingBiomeSource;
+import com.cybersicilian.exile_wilderness.world.sky.Welkin;
+import com.cybersicilian.exile_wilderness.world.sky.WelkinGenerator;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import java.io.Reader;
@@ -31,6 +33,7 @@ import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.neoforged.fml.InterModComms;
 import net.neoforged.fml.event.lifecycle.InterModEnqueueEvent;
 import net.neoforged.neoforge.event.level.LevelEvent;
+import net.neoforged.neoforge.server.ServerLifecycleHooks;
 
 /**
  * The overworld's named geography, in the game: reads the voices and the tuning (data/exile_wilderness/geography/)
@@ -120,6 +123,27 @@ public final class Places {
 
     public static Geography of(ServerLevel level) {
         return of(level.getChunkSource().getGenerator(), level.getChunkSource().randomState(), level);
+    }
+
+    /**
+     * The geography under a place: the level's own, or for a level that lies 1:1 over the overworld's map and has
+     * none of its own (the Welkin above the clouds), the overworld's. A summit over the clouds is the top of a
+     * mountain the overworld names. Null when there is none.
+     */
+    public static Geography under(ChunkGenerator generator, RandomState random, LevelHeightAccessor heights) {
+        Geography own = of(generator, random, heights);
+        return own != null || !(generator instanceof WelkinGenerator) ? own : overworld();
+    }
+
+    /** As {@link #under(ChunkGenerator, RandomState, LevelHeightAccessor)}, for a live level. */
+    public static Geography under(ServerLevel level) {
+        Geography own = of(level);
+        return own != null || level.dimension() != Welkin.LEVEL ? own : of(level.getServer().overworld());
+    }
+
+    private static Geography overworld() {
+        MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+        return server == null ? null : of(server.overworld());
     }
 
     /**

@@ -3176,7 +3176,7 @@
     {
       "id": "extendedae:ex_interface",
       "act": 7,
-      "change": "merge"
+      "change": "keep"
     },
     {
       "id": "extendedae:ex_interface_part",
@@ -3210,7 +3210,7 @@
     {
       "id": "extendedae:ex_pattern_provider",
       "act": 7,
-      "change": "merge"
+      "change": "keep"
     },
     {
       "id": "extendedae:ex_pattern_provider_part",

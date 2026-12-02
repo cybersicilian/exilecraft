@@ -1,0 +1,18 @@
+{
+  "_comment": "Loose ends of the tightening pass (#1403, #1591), looks lane: recipes of pieces that became looks of one crafted base, made from it at a Chipped bench. Macaw's six cobblestone pavings are looks of Stoneworks' stone pavers (chipped:stone) and its six mossy cobblestone pavings looks of Macaw's mossy stone flagstone (chipped:exile/mossy_stone_paving), as every other stone's pavings are. Hand-kept.",
+  "remove": [
+    "mcwpaths:cobblestone_basket_weave_paving",
+    "mcwpaths:cobblestone_clover_paving",
+    "mcwpaths:cobblestone_diamond_paving",
+    "mcwpaths:cobblestone_dumble_paving",
+    "mcwpaths:cobblestone_honeycomb_paving",
+    "mcwpaths:cobblestone_square_paving",
+    "mcwpaths:mossy_cobblestone_basket_weave_paving",
+    "mcwpaths:mossy_cobblestone_clover_paving",
+    "mcwpaths:mossy_cobblestone_diamond_paving",
+    "mcwpaths:mossy_cobblestone_dumble_paving",
+    "mcwpaths:mossy_cobblestone_honeycomb_paving",
+    "mcwpaths:mossy_cobblestone_square_paving"
+  ],
+  "remove_outputs": []
+}

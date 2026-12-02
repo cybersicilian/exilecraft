@@ -1,0 +1,7 @@
+{
+  "_doc": "Levers for feats from exile/feats (docs/characters.md): what a feat does when its whole verb is a sickness, damage or attribute lever. Feats with code of their own (weatherwise, sure_footed, overreach) are not listed.",
+  "feats": {
+    "iron_stomach": {"sickness": {"food_poisoning": 0}},
+    "thick_skin": {"damage": {"minecraft:cactus": 0, "minecraft:sweet_berry_bush": 0}}
+  }
+}

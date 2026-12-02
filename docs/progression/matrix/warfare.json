@@ -28,6 +28,7 @@
           "takes": [
             {"from": "superbwarfare:emplacements", "via": "part", "what": "the assembling table and its modules"},
             {"from": "createaddition:power", "via": "part", "what": "electric motors"},
+            {"from": "oritech:machines", "via": "part", "what": "Oritech's motor in 27 of the vehicles (tanks, helicopters, trucks, the towers)"},
             {"from": "createbigcannons:munitions", "via": "part", "what": "Big Cannons' shot, shells, powder charges and impact fuzes make its large shells; an autocannon cartridge makes a small shell"}
           ]}
       }

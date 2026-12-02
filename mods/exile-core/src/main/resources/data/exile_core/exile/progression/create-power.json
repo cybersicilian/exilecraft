@@ -537,10 +537,7 @@
     {
       "id": "createaddition:chocolate_cake",
       "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "createaddition:connector",
@@ -2246,10 +2243,7 @@
     {
       "id": "light_bulb_addon_create_crafts_and__addions:hazard_concrete",
       "act": 1,
-      "change": "recipe",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:workbench"
+      "change": "merge"
     },
     {
       "id": "light_bulb_addon_create_crafts_and__addions:high_voltage_battery",

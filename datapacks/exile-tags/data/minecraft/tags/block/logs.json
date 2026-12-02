@@ -2,10 +2,6 @@
   "replace": false,
   "values": [
     {
-      "id": "decocraft:yule_log",
-      "required": false
-    },
-    {
       "id": "fishofthieves:budding_prismarized_log",
       "required": false
     },

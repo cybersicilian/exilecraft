@@ -123191,50 +123191,50 @@
     {
       "id": "mcwpaths:cobblestone_basket_weave_paving",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:masonry_table"
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:cobblestone_clover_paving",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:masonry_table"
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:cobblestone_diamond_paving",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:masonry_table"
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:cobblestone_dumble_paving",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:masonry_table"
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:cobblestone_honeycomb_paving",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:masonry_table"
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:cobblestone_square_paving",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:masonry_table"
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:crimson_planks_path",
@@ -124023,50 +124023,50 @@
     {
       "id": "mcwpaths:mossy_cobblestone_basket_weave_paving",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:masonry_table"
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:mossy_cobblestone_clover_paving",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:masonry_table"
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:mossy_cobblestone_diamond_paving",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:masonry_table"
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:mossy_cobblestone_dumble_paving",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:masonry_table"
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:mossy_cobblestone_honeycomb_paving",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:masonry_table"
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:mossy_cobblestone_square_paving",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:masonry_table"
+      "station": "chipped:mason_table"
     },
     {
       "id": "mcwpaths:mossy_stone_crystal_floor",

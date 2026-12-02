@@ -86,3 +86,13 @@ aether 1-4).
 
 None open: Ian settled the act, gate, bosses, roles, the boss reworks and the Keeper split on 2026-11-29. Defaults applied without a call: reward-chest
 counts, mana costs, food numbers, Mining XP, and diamonds in Act 7 tables also becoming coins (no extra diamond source).
+
+## Look-alikes, 1 Dec 2026 (#1403, loose ends: the wild families)
+
+- **Candy cane.** The Aether's candy cane had no source: nothing makes or drops it but a kill with the Candy Cane
+  Sword (`CandyCaneSwordItem`), which is cut, and the present gives gingerbread men. It is a `merge` row onto Create
+  Confectionery's candy cane, and Macaw's red candy cane block takes that (ingredient swap).
+- **Not merges:** carved stone, crystal leaves, golden oak leaves and the present share a name with a Chipped look, a
+  crabapple tree's leaves and Supplementaries' gift box. Tinkers' Skyroot is a different tree with the Aether's
+  wood's name (17 blocks, about 430 states, on the sky slime islands); a rename for Tinkers' set is proposed, as
+  Goety's Rotten became Blighted.

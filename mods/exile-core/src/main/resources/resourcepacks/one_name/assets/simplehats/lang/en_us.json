@@ -1,3 +1,13 @@
 {
-  "item.simplehats.hatdisplay": "Hat Display"
+  "item.simplehats.apple": "Apple Hat",
+  "item.simplehats.bucket": "Bucket Hat",
+  "item.simplehats.candleonhead": "Candle Hat",
+  "item.simplehats.candycane": "Candy Cane Hat",
+  "item.simplehats.carrotonstick": "Carrot on a Stick Hat",
+  "item.simplehats.dragonhead": "Dragon Head Hat",
+  "item.simplehats.fakefire": "Fire Hat",
+  "item.simplehats.hatdisplay": "Hat Display",
+  "item.simplehats.propelhat": "Propeller Hat",
+  "item.simplehats.sombrero": "Sombrero Hat",
+  "item.simplehats.traffic_cone": "Traffic Cone Hat"
 }

@@ -1,23 +1,4 @@
 {
-  "hybrid_birds:duck": {
-    "calories": 240,
-    "carbs": 0,
-    "protein": 8,
-    "fat": 5,
-    "vitamins": 0,
-    "tier": "raw",
-    "group": "raw_meat",
-    "poison": 0.3
-  },
-  "hybrid_birds:cooked_duck": {
-    "calories": 340,
-    "carbs": 0,
-    "protein": 11,
-    "fat": 7,
-    "vitamins": 0,
-    "tier": "campfire",
-    "group": "cooked"
-  },
   "hybrid_birds:goose": {
     "calories": 260,
     "carbs": 0,

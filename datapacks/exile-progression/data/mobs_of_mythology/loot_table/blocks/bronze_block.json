@@ -1,0 +1,22 @@
+{
+  "_comment": "Fauna (#1403): one bronze block. A placed Mobs of Mythology bronze block drops Alloyed's.",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "name": "alloyed:bronze_block",
+          "type": "minecraft:item"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "mobs_of_mythology:blocks/bronze_block",
+  "type": "minecraft:block"
+}

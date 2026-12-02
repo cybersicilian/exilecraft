@@ -243,3 +243,15 @@ have been loaded in a game yet.
 The Harbinger Cube and the Roving Cube are `hide` now: nothing in TF 4.8 spawns them (no biome, structure or spawner
 names either; the jar's classes only register them), and they drop nothing. `UNSPAWNED` in
 `tools/progression/generators/twilight/gen_ledger.py`.
+
+## Look-alikes, 1 Dec 2026 (#1403, loose ends: the wild families)
+
+- **One blueberry.** The Twilight bush stays and gives Fruits Delight's blueberry (its berry table, which the bush
+  rolls when broken or picked); `twilightforest:blueberry` is a `merge` row, as the island mango's fruit became
+  Fruits Delight's (#1314). Rows in `gen_ledger.py`. Twilight Delight's `#twilightdelight:berries` still lists the
+  merged id and not Fruits Delight's: a food-family tag.
+- **Not merges:** the smoker (a swamp vent), the brazier (a castle block, tagged work in progress), the magic beans
+  (the giants' beanstalk), the fallen leaves (a forest floor block and a stew ingredient) and the fiddlehead fern
+  (Alex's Caves' fiddlehead is a Primordial plant with its own salad).
+- **Banisters.** 19 Twilight banisters (11 vanilla woods, 8 Twilight woods) are crafted from slabs and sticks while
+  Dusty Decorations' 12 are looks of Macaw's railing at a Chipped bench (#597). Left for the decor family.

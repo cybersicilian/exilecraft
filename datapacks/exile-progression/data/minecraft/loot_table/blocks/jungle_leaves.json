@@ -1,5 +1,5 @@
 {
-  "_comment": "Vanilla family (docs/progression/families/vanilla.md): NeoForge's jungle leaves (shears_dig ability, so Tinkers shears work) plus Oritech's banana pool. Oritech's own override tested for minecraft:shears, which gear cuts.",
+  "_comment": "Vanilla family (docs/progression/families/vanilla.md): NeoForge's jungle leaves (shears_dig ability, so Tinkers shears work) plus Oritech's banana pool, which gives the pack's one banana, Fish of Thieves' (oritech:banana merges into it, #1403). Oritech's own override tested for minecraft:shears, which gear cuts.",
   "pools": [
     {
       "bonus_rolls": 0.0,
@@ -177,7 +177,7 @@
               "enchantment": "minecraft:fortune"
             }
           ],
-          "name": "oritech:banana",
+          "name": "fishofthieves:banana",
           "type": "minecraft:item"
         }
       ],

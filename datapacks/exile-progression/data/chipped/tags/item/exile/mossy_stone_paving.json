@@ -2,6 +2,30 @@
   "replace": true,
   "values": [
     {
+      "id": "mcwpaths:mossy_cobblestone_basket_weave_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mossy_cobblestone_clover_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mossy_cobblestone_diamond_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mossy_cobblestone_dumble_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mossy_cobblestone_honeycomb_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mossy_cobblestone_square_paving",
+      "required": false
+    },
+    {
       "id": "mcwpaths:mossy_stone_crystal_floor",
       "required": false
     },

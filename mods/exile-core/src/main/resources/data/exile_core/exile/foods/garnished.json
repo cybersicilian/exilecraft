@@ -29,16 +29,6 @@
     "group": "preserved",
     "variety": "garnished_nuts"
   },
-  "garnished:sweetened_almond": {
-    "calories": 170,
-    "carbs": 6,
-    "protein": 3,
-    "fat": 5,
-    "vitamins": 1,
-    "tier": "cooked",
-    "group": "preserved",
-    "variety": "sweetened_nuts"
-  },
   "garnished:honeyed_almond": {
     "calories": 180,
     "carbs": 7,
@@ -64,26 +54,6 @@
     "carbs": 3,
     "protein": 3,
     "fat": 5,
-    "vitamins": 1,
-    "tier": "cooked",
-    "group": "preserved",
-    "variety": "cinder_nuts"
-  },
-  "garnished:melted_cinder_almond": {
-    "calories": 150,
-    "carbs": 3,
-    "protein": 3,
-    "fat": 6,
-    "vitamins": 1,
-    "tier": "cooked",
-    "group": "preserved",
-    "variety": "cinder_nuts"
-  },
-  "garnished:cinder_almond_haste": {
-    "calories": 150,
-    "carbs": 3,
-    "protein": 3,
-    "fat": 6,
     "vitamins": 1,
     "tier": "cooked",
     "group": "preserved",
@@ -119,16 +89,6 @@
     "group": "preserved",
     "variety": "garnished_nuts"
   },
-  "garnished:sweetened_cashew": {
-    "calories": 170,
-    "carbs": 6,
-    "protein": 3,
-    "fat": 5,
-    "vitamins": 1,
-    "tier": "cooked",
-    "group": "preserved",
-    "variety": "sweetened_nuts"
-  },
   "garnished:honeyed_cashew": {
     "calories": 180,
     "carbs": 7,
@@ -154,26 +114,6 @@
     "carbs": 3,
     "protein": 3,
     "fat": 5,
-    "vitamins": 1,
-    "tier": "cooked",
-    "group": "preserved",
-    "variety": "cinder_nuts"
-  },
-  "garnished:melted_cinder_cashew": {
-    "calories": 150,
-    "carbs": 3,
-    "protein": 3,
-    "fat": 6,
-    "vitamins": 1,
-    "tier": "cooked",
-    "group": "preserved",
-    "variety": "cinder_nuts"
-  },
-  "garnished:cinder_cashew_speed": {
-    "calories": 150,
-    "carbs": 3,
-    "protein": 3,
-    "fat": 6,
     "vitamins": 1,
     "tier": "cooked",
     "group": "preserved",
@@ -209,16 +149,6 @@
     "group": "preserved",
     "variety": "garnished_nuts"
   },
-  "garnished:sweetened_chestnut": {
-    "calories": 170,
-    "carbs": 6,
-    "protein": 3,
-    "fat": 5,
-    "vitamins": 1,
-    "tier": "cooked",
-    "group": "preserved",
-    "variety": "sweetened_nuts"
-  },
   "garnished:honeyed_chestnut": {
     "calories": 180,
     "carbs": 7,
@@ -244,26 +174,6 @@
     "carbs": 3,
     "protein": 3,
     "fat": 5,
-    "vitamins": 1,
-    "tier": "cooked",
-    "group": "preserved",
-    "variety": "cinder_nuts"
-  },
-  "garnished:melted_cinder_chestnut": {
-    "calories": 150,
-    "carbs": 3,
-    "protein": 3,
-    "fat": 6,
-    "vitamins": 1,
-    "tier": "cooked",
-    "group": "preserved",
-    "variety": "cinder_nuts"
-  },
-  "garnished:cinder_chestnut_slow_falling": {
-    "calories": 150,
-    "carbs": 3,
-    "protein": 3,
-    "fat": 6,
     "vitamins": 1,
     "tier": "cooked",
     "group": "preserved",
@@ -299,16 +209,6 @@
     "group": "preserved",
     "variety": "garnished_nuts"
   },
-  "garnished:sweetened_hazelnut": {
-    "calories": 170,
-    "carbs": 6,
-    "protein": 3,
-    "fat": 5,
-    "vitamins": 1,
-    "tier": "cooked",
-    "group": "preserved",
-    "variety": "sweetened_nuts"
-  },
   "garnished:honeyed_hazelnut": {
     "calories": 180,
     "carbs": 7,
@@ -334,26 +234,6 @@
     "carbs": 3,
     "protein": 3,
     "fat": 5,
-    "vitamins": 1,
-    "tier": "cooked",
-    "group": "preserved",
-    "variety": "cinder_nuts"
-  },
-  "garnished:melted_cinder_hazelnut": {
-    "calories": 150,
-    "carbs": 3,
-    "protein": 3,
-    "fat": 6,
-    "vitamins": 1,
-    "tier": "cooked",
-    "group": "preserved",
-    "variety": "cinder_nuts"
-  },
-  "garnished:cinder_hazelnut_speed_potent": {
-    "calories": 150,
-    "carbs": 3,
-    "protein": 3,
-    "fat": 6,
     "vitamins": 1,
     "tier": "cooked",
     "group": "preserved",
@@ -389,16 +269,6 @@
     "group": "preserved",
     "variety": "garnished_nuts"
   },
-  "garnished:sweetened_macadamia": {
-    "calories": 170,
-    "carbs": 6,
-    "protein": 3,
-    "fat": 5,
-    "vitamins": 1,
-    "tier": "cooked",
-    "group": "preserved",
-    "variety": "sweetened_nuts"
-  },
   "garnished:honeyed_macadamia": {
     "calories": 180,
     "carbs": 7,
@@ -424,26 +294,6 @@
     "carbs": 3,
     "protein": 3,
     "fat": 5,
-    "vitamins": 1,
-    "tier": "cooked",
-    "group": "preserved",
-    "variety": "cinder_nuts"
-  },
-  "garnished:melted_cinder_macadamia": {
-    "calories": 150,
-    "carbs": 3,
-    "protein": 3,
-    "fat": 6,
-    "vitamins": 1,
-    "tier": "cooked",
-    "group": "preserved",
-    "variety": "cinder_nuts"
-  },
-  "garnished:cinder_macadamia_fire_resistance": {
-    "calories": 150,
-    "carbs": 3,
-    "protein": 3,
-    "fat": 6,
     "vitamins": 1,
     "tier": "cooked",
     "group": "preserved",
@@ -479,16 +329,6 @@
     "group": "preserved",
     "variety": "garnished_nuts"
   },
-  "garnished:sweetened_peanut": {
-    "calories": 170,
-    "carbs": 6,
-    "protein": 3,
-    "fat": 5,
-    "vitamins": 1,
-    "tier": "cooked",
-    "group": "preserved",
-    "variety": "sweetened_nuts"
-  },
   "garnished:honeyed_peanut": {
     "calories": 180,
     "carbs": 7,
@@ -514,26 +354,6 @@
     "carbs": 3,
     "protein": 3,
     "fat": 5,
-    "vitamins": 1,
-    "tier": "cooked",
-    "group": "preserved",
-    "variety": "cinder_nuts"
-  },
-  "garnished:melted_cinder_peanut": {
-    "calories": 150,
-    "carbs": 3,
-    "protein": 3,
-    "fat": 6,
-    "vitamins": 1,
-    "tier": "cooked",
-    "group": "preserved",
-    "variety": "cinder_nuts"
-  },
-  "garnished:cinder_peanut_effect": {
-    "calories": 150,
-    "carbs": 3,
-    "protein": 3,
-    "fat": 6,
     "vitamins": 1,
     "tier": "cooked",
     "group": "preserved",
@@ -569,16 +389,6 @@
     "group": "preserved",
     "variety": "garnished_nuts"
   },
-  "garnished:sweetened_pecan": {
-    "calories": 170,
-    "carbs": 6,
-    "protein": 3,
-    "fat": 5,
-    "vitamins": 1,
-    "tier": "cooked",
-    "group": "preserved",
-    "variety": "sweetened_nuts"
-  },
   "garnished:honeyed_pecan": {
     "calories": 180,
     "carbs": 7,
@@ -604,26 +414,6 @@
     "carbs": 3,
     "protein": 3,
     "fat": 5,
-    "vitamins": 1,
-    "tier": "cooked",
-    "group": "preserved",
-    "variety": "cinder_nuts"
-  },
-  "garnished:melted_cinder_pecan": {
-    "calories": 150,
-    "carbs": 3,
-    "protein": 3,
-    "fat": 6,
-    "vitamins": 1,
-    "tier": "cooked",
-    "group": "preserved",
-    "variety": "cinder_nuts"
-  },
-  "garnished:cinder_pecan_resistance": {
-    "calories": 150,
-    "carbs": 3,
-    "protein": 3,
-    "fat": 6,
     "vitamins": 1,
     "tier": "cooked",
     "group": "preserved",
@@ -659,16 +449,6 @@
     "group": "preserved",
     "variety": "garnished_nuts"
   },
-  "garnished:sweetened_pistachio": {
-    "calories": 170,
-    "carbs": 6,
-    "protein": 3,
-    "fat": 5,
-    "vitamins": 1,
-    "tier": "cooked",
-    "group": "preserved",
-    "variety": "sweetened_nuts"
-  },
   "garnished:honeyed_pistachio": {
     "calories": 180,
     "carbs": 7,
@@ -694,26 +474,6 @@
     "carbs": 3,
     "protein": 3,
     "fat": 5,
-    "vitamins": 1,
-    "tier": "cooked",
-    "group": "preserved",
-    "variety": "cinder_nuts"
-  },
-  "garnished:melted_cinder_pistachio": {
-    "calories": 150,
-    "carbs": 3,
-    "protein": 3,
-    "fat": 6,
-    "vitamins": 1,
-    "tier": "cooked",
-    "group": "preserved",
-    "variety": "cinder_nuts"
-  },
-  "garnished:cinder_pistachio_night_vision": {
-    "calories": 150,
-    "carbs": 3,
-    "protein": 3,
-    "fat": 6,
     "vitamins": 1,
     "tier": "cooked",
     "group": "preserved",
@@ -749,16 +509,6 @@
     "group": "preserved",
     "variety": "garnished_nuts"
   },
-  "garnished:sweetened_walnut": {
-    "calories": 170,
-    "carbs": 6,
-    "protein": 3,
-    "fat": 5,
-    "vitamins": 1,
-    "tier": "cooked",
-    "group": "preserved",
-    "variety": "sweetened_nuts"
-  },
   "garnished:honeyed_walnut": {
     "calories": 180,
     "carbs": 7,
@@ -789,42 +539,12 @@
     "group": "preserved",
     "variety": "cinder_nuts"
   },
-  "garnished:melted_cinder_walnut": {
-    "calories": 150,
-    "carbs": 3,
-    "protein": 3,
-    "fat": 6,
-    "vitamins": 1,
-    "tier": "cooked",
-    "group": "preserved",
-    "variety": "cinder_nuts"
-  },
-  "garnished:cinder_walnut_strength": {
-    "calories": 150,
-    "carbs": 3,
-    "protein": 3,
-    "fat": 6,
-    "vitamins": 1,
-    "tier": "cooked",
-    "group": "preserved",
-    "variety": "cinder_nuts"
-  },
   "garnished:nut_mix": {
     "calories": 400,
     "carbs": 8,
     "protein": 8,
     "fat": 12,
     "vitamins": 4,
-    "tier": "cooked",
-    "group": "preserved",
-    "variety": "nut_mix"
-  },
-  "garnished:sweetened_nut_mix": {
-    "calories": 450,
-    "carbs": 14,
-    "protein": 8,
-    "fat": 12,
-    "vitamins": 3,
     "tier": "cooked",
     "group": "preserved",
     "variety": "nut_mix"
@@ -1017,15 +737,6 @@
     "tier": "cooked",
     "group": "preserved"
   },
-  "garnished:sugar_cube": {
-    "calories": 60,
-    "carbs": 4,
-    "protein": 0,
-    "fat": 0,
-    "vitamins": 0,
-    "tier": "raw",
-    "group": "never"
-  },
   "garnished:slime_drop": {
     "calories": 40,
     "carbs": 3,
@@ -1155,15 +866,6 @@
     "vitamins": 4,
     "tier": "cooked",
     "group": "cooked"
-  },
-  "garnished:apple_cider": {
-    "calories": 200,
-    "carbs": 9,
-    "protein": 0,
-    "fat": 0,
-    "vitamins": 6,
-    "tier": "cooked",
-    "group": "preserved"
   },
   "garnished:bitter_apple_cider": {
     "calories": 200,
@@ -1570,17 +1272,6 @@
     "group": "cooked",
     "table_effect": "steady_hands"
   },
-  "garnished:venerable_delicacy": {
-    "calories": 900,
-    "carbs": 20,
-    "protein": 6,
-    "fat": 10,
-    "vitamins": 6,
-    "tier": "complex",
-    "group": "bread",
-    "table_effect": "sure_foot",
-    "variety": "venerable_delicacy"
-  },
   "garnished:venerable_delicacy_red": {
     "calories": 900,
     "carbs": 20,
@@ -1591,121 +1282,6 @@
     "group": "bread",
     "table_effect": "sure_foot",
     "variety": "venerable_delicacy"
-  },
-  "garnished:venerable_delicacy_orange": {
-    "calories": 900,
-    "carbs": 20,
-    "protein": 6,
-    "fat": 10,
-    "vitamins": 6,
-    "tier": "complex",
-    "group": "bread",
-    "table_effect": "sure_foot",
-    "variety": "venerable_delicacy"
-  },
-  "garnished:venerable_delicacy_yellow": {
-    "calories": 900,
-    "carbs": 20,
-    "protein": 6,
-    "fat": 10,
-    "vitamins": 6,
-    "tier": "complex",
-    "group": "bread",
-    "table_effect": "sure_foot",
-    "variety": "venerable_delicacy"
-  },
-  "garnished:venerable_delicacy_green": {
-    "calories": 900,
-    "carbs": 20,
-    "protein": 6,
-    "fat": 10,
-    "vitamins": 6,
-    "tier": "complex",
-    "group": "bread",
-    "table_effect": "sure_foot",
-    "variety": "venerable_delicacy"
-  },
-  "garnished:venerable_delicacy_blue": {
-    "calories": 900,
-    "carbs": 20,
-    "protein": 6,
-    "fat": 10,
-    "vitamins": 6,
-    "tier": "complex",
-    "group": "bread",
-    "table_effect": "sure_foot",
-    "variety": "venerable_delicacy"
-  },
-  "garnished:venerable_delicacy_purple": {
-    "calories": 900,
-    "carbs": 20,
-    "protein": 6,
-    "fat": 10,
-    "vitamins": 6,
-    "tier": "complex",
-    "group": "bread",
-    "table_effect": "sure_foot",
-    "variety": "venerable_delicacy"
-  },
-  "garnished:slime_drop_blue": {
-    "calories": 40,
-    "carbs": 3,
-    "protein": 0,
-    "fat": 0,
-    "vitamins": 0,
-    "tier": "cooked",
-    "group": "never",
-    "variety": "slime_drop"
-  },
-  "garnished:slime_drop_green": {
-    "calories": 40,
-    "carbs": 3,
-    "protein": 0,
-    "fat": 0,
-    "vitamins": 0,
-    "tier": "cooked",
-    "group": "never",
-    "variety": "slime_drop"
-  },
-  "garnished:slime_drop_orange": {
-    "calories": 40,
-    "carbs": 3,
-    "protein": 0,
-    "fat": 0,
-    "vitamins": 0,
-    "tier": "cooked",
-    "group": "never",
-    "variety": "slime_drop"
-  },
-  "garnished:slime_drop_purple": {
-    "calories": 40,
-    "carbs": 3,
-    "protein": 0,
-    "fat": 0,
-    "vitamins": 0,
-    "tier": "cooked",
-    "group": "never",
-    "variety": "slime_drop"
-  },
-  "garnished:slime_drop_red": {
-    "calories": 40,
-    "carbs": 3,
-    "protein": 0,
-    "fat": 0,
-    "vitamins": 0,
-    "tier": "cooked",
-    "group": "never",
-    "variety": "slime_drop"
-  },
-  "garnished:slime_drop_yellow": {
-    "calories": 40,
-    "carbs": 3,
-    "protein": 0,
-    "fat": 0,
-    "vitamins": 0,
-    "tier": "cooked",
-    "group": "never",
-    "variety": "slime_drop"
   },
   "garnished:crimson_tusk": {
     "calories": 450,

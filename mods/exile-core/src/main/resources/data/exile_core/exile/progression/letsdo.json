@@ -619,26 +619,17 @@
     {
       "id": "bakery:apple_jam",
       "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "bakery:apple_pie",
       "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "bakery:apple_pie_slice",
       "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "bakery:baguette",
@@ -852,18 +843,18 @@
     },
     {
       "id": "bakery:chocolate_cake",
-      "act": 1,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:chocolate_cake_slice",
-      "act": 1,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
@@ -1010,10 +1001,7 @@
     {
       "id": "bakery:glowberry_jam",
       "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "bakery:glowberry_pie_slice",
@@ -1316,10 +1304,7 @@
     {
       "id": "bakery:sweetberry_jam",
       "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "bakery:toast",
@@ -6312,10 +6297,7 @@
     {
       "id": "brewery:fried_chicken",
       "act": 3,
-      "change": "keep",
-      "skill": "construction",
-      "level": 15,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "brewery:gingerbread",
@@ -6404,10 +6386,7 @@
     {
       "id": "brewery:potato_salad",
       "act": 0,
-      "change": "keep",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "change": "merge"
     },
     {
       "id": "brewery:pretzel",
@@ -6574,10 +6553,7 @@
     {
       "id": "camping:marshmallow",
       "act": 0,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 1,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "camping:marshmallow_on_a_stick",
@@ -7154,10 +7130,7 @@
     {
       "id": "candlelight:chocolate_box",
       "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "candlelight:chocolate_mousse",
@@ -8704,10 +8677,7 @@
     {
       "id": "farm_and_charm:onion_soup",
       "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "farm_and_charm:packed_dirt",
@@ -15163,10 +15133,10 @@
     },
     {
       "id": "meadow:cheese_stick",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 5,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
@@ -16929,10 +16899,7 @@
     {
       "id": "wok_and_bowl:egg_fried_rice",
       "act": 2,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 10,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "wok_and_bowl:fermented_sauce",
@@ -17107,10 +17074,7 @@
     {
       "id": "wok_and_bowl:rice_ball",
       "act": 2,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 10,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "wok_and_bowl:rice_bundle",

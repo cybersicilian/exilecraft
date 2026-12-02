@@ -3,6 +3,7 @@ package com.cybersicilian.exile_wilderness.world.landmark;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
@@ -17,6 +18,8 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.SignBlockEntity;
+import net.minecraft.world.level.block.entity.SignText;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -36,7 +39,7 @@ public final class Placer {
     final BlockPos origin;
     final Direction facing;
 
-    Placer(WorldGenLevel level, ChunkGenerator generator, BoundingBox chunkBox, BlockPos origin, Direction facing) {
+    public Placer(WorldGenLevel level, ChunkGenerator generator, BoundingBox chunkBox, BlockPos origin, Direction facing) {
         this(level, generator, Ground.generated(level, generator), chunkBox, origin, facing);
     }
 
@@ -205,6 +208,26 @@ public final class Placer {
         if (chunkBox.isInside(p)) {
             level.setBlock(p, container, 2);
             RandomizableContainer.setBlockEntityLootTable(level, rnd, p, table);
+        }
+    }
+
+    /**
+     * A sign at a local block with up to four lines on its face (a summit's name and height), waxed: the world wrote
+     * it, nobody edits it.
+     */
+    public void sign(int x, int y, int z, BlockState sign, String... lines) {
+        BlockPos p = world(x, y, z);
+        if (!chunkBox.isInside(p)) {
+            return;
+        }
+        level.setBlock(p, sign, 2);
+        if (level.getBlockEntity(p) instanceof SignBlockEntity be) {
+            SignText text = be.getFrontText();
+            for (int i = 0; i < Math.min(4, lines.length); i++) {
+                text = text.setMessage(i, Component.literal(lines[i]));
+            }
+            be.setText(text, true);
+            be.setWaxed(true);
         }
     }
 

@@ -1,13 +1,4 @@
 {
- "seeddelight:cherry": {
-  "calories": 80,
-  "carbs": 4,
-  "protein": 0,
-  "fat": 0,
-  "vitamins": 6,
-  "tier": "raw",
-  "group": "fruit"
- },
  "seeddelight:rosehip": {
   "calories": 80,
   "carbs": 4,

@@ -134,15 +134,6 @@
     "tier": "cooked",
     "group": "never"
   },
-  "brewinandchewin:kombucha": {
-    "calories": 150,
-    "carbs": 6,
-    "protein": 0,
-    "fat": 0,
-    "vitamins": 4,
-    "tier": "cooked",
-    "group": "preserved"
-  },
   "brewinandchewin:kimchi": {
     "calories": 250,
     "carbs": 3,
@@ -150,15 +141,6 @@
     "fat": 0,
     "vitamins": 12,
     "tier": "cooked",
-    "group": "preserved"
-  },
-  "brewinandchewin:jerky": {
-    "calories": 250,
-    "carbs": 0,
-    "protein": 14,
-    "fat": 2,
-    "vitamins": 0,
-    "tier": "campfire",
     "group": "preserved"
   },
   "brewinandchewin:pickled_pickles": {

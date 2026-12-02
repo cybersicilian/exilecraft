@@ -2,14 +2,14 @@
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
-      "modid": "farmersdelight"
+      "modid": "supplementaries"
     }
   ],
   "type": "minecraft:crafting_shapeless",
   "category": "equipment",
   "ingredients": [
     {
-      "item": "farmersdelight:rope"
+      "item": "supplementaries:rope"
     }
   ],
   "result": {

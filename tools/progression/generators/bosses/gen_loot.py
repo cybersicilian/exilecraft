@@ -145,7 +145,10 @@ def load_ledger(progression_dir):
 # Left off: sophisticatedbackpacks (copper -> iron backpack, Act 4; gold -> diamond, Act 7: a grade up in the outer
 # rings); immersiveengineering, neovitae, superbwarfare (their owners are c: tags, which
 # Almost Unified's loot_unification already applies, and a tag owner would skip the later-act rule).
-LOOT_MERGE_MODS = {"terra_curio", "kaleidoscope_cookery", "wok_and_bowl", "eternalnether", "minecraft", "fishofthieves"}
+# Goety (#1626): its pine goes to Meadow's (Act 5 to Act 0, the same wood), its cut end stones to Stoneworks' and its
+# steels to the cursed ingot at their own acts, cobbled dirt and the gold trapdoor to an earlier act: no grade up.
+LOOT_MERGE_MODS = {"terra_curio", "kaleidoscope_cookery", "wok_and_bowl", "eternalnether", "minecraft", "fishofthieves",
+                   "goety"}
 LEDGER_MERGE = {}
 ITEM_ID = re.compile(r"[a-z0-9_.-]+:[a-z0-9_./-]+")
 

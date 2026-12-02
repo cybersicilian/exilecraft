@@ -515,6 +515,7 @@
           "takes": [
             {"from": "minecraft:terrain", "via": "place", "what": "wild peppers in jungles"},
             {"from": "farmersdelight:kitchen", "via": "gate", "what": "cutting board, cooking pot and campfire"},
+            {"from": "culturaldelights:kitchen", "via": "material", "what": "the pack's one cooking oil (Rustic Delight's merged into it) fries its six dishes"},
             {"from": "farmersdelight:kitchen", "via": "material", "what": "cooked rice, pumpkin slices and pie crust in its rolls and stacks"},
             {"from": "exile_core:food", "via": "hook", "what": "calories and spoilage"}
           ]}

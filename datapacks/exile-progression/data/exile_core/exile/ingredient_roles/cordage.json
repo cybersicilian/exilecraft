@@ -1,0 +1,19 @@
+{
+  "role": "#exile_core:cordage",
+  "stands_for": [
+    "minecraft:string",
+    "#c:strings"
+  ],
+  "recipes": [
+    "*"
+  ],
+  "except": [
+    "minecraft:white_wool_from_string",
+    "*cobweb*",
+    "botania:mana_infusion/mana_string",
+    "botania:apparatus/rune_of_air",
+    "tconstruct:tools/materials/string",
+    "cyberspace:graphite_fiber_recipe",
+    "exile_tinkers:act0/tool_binding_string"
+  ]
+}

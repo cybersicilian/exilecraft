@@ -90,6 +90,7 @@ public final class ExileBody {
 
     /** Sets a sickness in at once (for example food poisoning from a spoiled meal). Returns false if already sick. */
     public static boolean sicken(ServerPlayer player, Sickness sickness) {
+        if (com.cybersicilian.exile_core.character.Characters.sicknessScale(player, sickness) <= 0) return false;   // immune
         boolean set = data(player).sicknesses.sicken(sickness, cfg());
         if (set) feel(player, true);
         return set;
@@ -100,6 +101,7 @@ public final class ExileBody {
      * true when the sickness sets in.
      */
     public static boolean expose(ServerPlayer player, Sickness sickness, double amount) {
+        amount *= com.cybersicilian.exile_core.character.Characters.sicknessScale(player, sickness);   // species and flaws
         boolean set = data(player).sicknesses.expose(sickness, amount, cfg());
         if (set) feel(player, true);
         return set;

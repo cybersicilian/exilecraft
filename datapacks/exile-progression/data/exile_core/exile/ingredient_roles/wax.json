@@ -1,0 +1,15 @@
+{
+  "role": "#c:wax",
+  "stands_for": ["minecraft:honeycomb"],
+  "recipes": ["*"],
+  "except": [
+    "*beehive",
+    "complicated_bees:apiary*",
+    "apothic_enchanting:beeshelf",
+    "apothic_enchanting:cobweb",
+    "create_mobile_packages:robo_bee",
+    "minecraft:honeycomb_block",
+    "mysticalagriculture:honey_agglomeratio",
+    "beachparty:palm_bar_mixing/*"
+  ]
+}
