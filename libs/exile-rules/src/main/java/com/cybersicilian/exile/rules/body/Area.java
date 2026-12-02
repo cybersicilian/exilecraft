@@ -7,7 +7,9 @@ package com.cybersicilian.exile.rules.body;
  * dose: dig below the band, light the cave, scrub the air, build a roof, or hold air around your head.
  *
  * <p>The Deep (#1170) is a depth band: from {@link #minDepth} blocks below sea level, every {@link #band} blocks
- * further down is one more band, and {@link #bands} says how many times over the place doses.
+ * further down is one more band, and {@link #bands} says how many times over the place doses. Thin air (#1608) is the
+ * same upward: with no {@code minDepth}, a {@code band} counts from {@link #minY}, one more band every {@code band}
+ * blocks higher.
  *
  * @param minY         lowest block height (the feet) that is dosed, inclusive
  * @param maxY         highest, inclusive
@@ -17,7 +19,8 @@ package com.cybersicilian.exile.rules.body;
  * @param storm        only under the open sky while a storm is overhead
  * @param shelter      a solid block within this many blocks above the head stops the dose; 0 means no roof helps
  * @param minDepth     least depth below sea level (the feet) that is dosed, inclusive; {@link Integer#MIN_VALUE} for any
- * @param band         blocks per further band below {@code minDepth}; 0 means one band however deep
+ * @param band         blocks per further band below {@code minDepth} (or, with no {@code minDepth}, above
+ *                     {@code minY}); 0 means one band however deep or high
  * @param underwater   only while the head is under water (an air pocket, a sealed room or a diving bell keeps it off)
  */
 public record Area(int minY, int maxY, int minLight, int maxLight, double minPollution, boolean storm, int shelter,
@@ -71,10 +74,22 @@ public record Area(int minY, int maxY, int minLight, int maxLight, double minPol
         return !sheltered(h);
     }
 
-    /** How many times over {@code h} is dosed: 0 when it isn't, 1 in the first band, one more each {@link #band} deeper. */
+    /**
+     * How many times over {@code h} is dosed: 0 when it isn't, 1 in the first band, one more each {@link #band} deeper
+     * (or, for an altitude band, higher).
+     */
     public int bands(Here h) {
         if (!doses(h)) return 0;
-        return minDepth == Integer.MIN_VALUE ? 1 : bandAt(h.depth());
+        return minDepth == Integer.MIN_VALUE ? altitudeBandAt(h.y()) : bandAt(h.depth());
+    }
+
+    /**
+     * The altitude band at block height {@code y} (#1608, thin air): 1 from {@link #minY}, one more every {@link #band}
+     * blocks higher. 1 for an area with no band or no floor, as any area that doses at all.
+     */
+    public int altitudeBandAt(int y) {
+        if (band <= 0 || minY == Integer.MIN_VALUE || y < minY) return 1;
+        return 1 + (y - minY) / band;
     }
 
     /**

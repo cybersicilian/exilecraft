@@ -15,6 +15,6 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 abstract class FireRainMixin {
     @Redirect(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerLevel;isRaining()Z"))
     private boolean exile$anyRain(ServerLevel level) {
-        return Sky.local() || level.isRaining();
+        return Sky.local(level) || level.isRaining();
     }
 }

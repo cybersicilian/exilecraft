@@ -5232,3 +5232,27 @@ made with defaults:
    members are born and die there (plague there reaches them).
 6. **In game later.** Structures from the ledger wait for the history at world creation (#1421, #1677); the kinds the
    history has no facts for yet (vault, shrine, camp, road, lair, names with eras) are #1678.
+
+## Thin air and storms over the cloud sea (#1608; 2026-12-01)
+
+Ian, 1 Dec: "Yes, do #1608." Calls made with defaults (design: `docs/welkin.md`, "Thin air" and "Storms over the cloud
+sea"):
+
+1. **Thin air is the Deep turned upward, a soft gate.** Pressure sickness, banded by altitude: from y 600 in the Welkin,
+   one more band every hundred blocks (21 minutes to sickness at 600, 3.5 on the tallest summits). It slows and drains
+   stamina, never kills, airs out below 600, and a sealed-room bed cures it. No new sickness, no new item: one more
+   `area` exposure source on the system we have.
+2. **Many roads, no key.** Worn air (Create's diving helmet on a charged backtank, spending one air a second; a
+   Tinkers tank of oxygen, which holds only breath in the Deep but is what thin air lacks, 2 mB a second; any sealed
+   helmet added to `#exile_core:air_supplies`), the clearbreath draught (it now also counts as worn air, so it
+   answers thin air and leaves the Deep to its own roads), a built enclosed room, or simply coming down. Wrought bodies
+   are immune and Pressure-shy ones twice as quick, as for the Deep (their texts now say so). Options: a new
+   "altitude sickness"; an oxygen-mask item. Applied: reuse pressure sickness and gear the pack has.
+3. **The Welkin has weather of its own: dry thunderheads.** WS&T runs only in the overworld, so nothing thundered
+   above the clouds and the storm-watch could never call the Gale Orrery. `Sky` now takes a source per level; the
+   Welkin's builds thunder cells near players, readiest over summits, drifting with the overworld's wind. No rain up
+   here (the biome never rains). Flashes are light and sound; the hazard is the pack's existing lightning-seeks-metal
+   rule, which a player sees coming (the flashes) and answers as below. Options: WS&T in the Welkin (its storms are
+   overworld-shaped and cost particles); real strikes on peaks (fires, unfair hits). Applied: our own light cells.
+4. **Not done here:** the cloud sea darkening under a thunderhead in the client (#1679); the feel and rates in a
+   client (#1672). A climbers' refuge structure stays out: any built room is the refuge.
