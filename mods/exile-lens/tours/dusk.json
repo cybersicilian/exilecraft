@@ -152,8 +152,9 @@
             "fill -1 200 0 -1 201 1 minecraft:barrier",
             "fill 1 200 0 1 201 1 minecraft:barrier",
             "fill 0 200 1 0 201 1 minecraft:barrier",
+            "kill @e[type=!player,distance=..24]",
             "tp @s 0.5 200 -0.8 0 8",
-            "summon minecraft:villager 0.5 200 0.5 {NoAI:1b,Silent:1b,Rotation:[180f,0f],VillagerData:{profession:\"minecraft:farmer\",level:2,type:\"minecraft:plains\"}}"
+            "summon exile_commons:townsperson 0.5 200 0.5 {Outfit:\"smith\",NoAI:1b,Rotation:[180f,0f]}"
           ],
           "wait_ticks": 30
         },

@@ -43,6 +43,7 @@ public final class ExileClient {
         com.cybersicilian.exile_core.ui.client.BuffTray.init();
         com.cybersicilian.exile_core.ui.client.dusk.DuskText.init();
         com.cybersicilian.exile_core.ui.client.dusk.DuskCard.init();
+        com.cybersicilian.exile_core.ui.client.dusk.CardInk.init();
         com.cybersicilian.exile_core.ui.client.dusk.CardStack.init();
         com.cybersicilian.exile_core.ui.client.dusk.GearCompare.init();
         com.cybersicilian.exile_core.inventory.client.InventoryPlate.init();

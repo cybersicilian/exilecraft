@@ -67,6 +67,7 @@ the boss bar and the name plate; then "nested tooltips, gear comparisons, all of
   a reading at its rest is off the screen. A boss has one long thin bar under its spaced name (`BossBars`).
 - **A card** (`DuskCard`, every tooltip): the frame in the colour of the item's rank, a rule under the name, the rank as
   gems. `ItemRank` is the game's rarity or a finer one a mod adds (`ItemRank.add`); the same rank glows in the slot.
+  Words keep vanilla's sixteen colours' meaning in muted shades, the name its rank's (`CardInk`); a mod's own colour stays.
 - **Cards in cards** (`CardStack`): holding Alt shows a card's icons as words and keeps the card still; pointing at an
   underlined word opens its own card, and so on. A word joins by having a description line beside its name in its
   language file (`Glossary`), so a new modifier, effect, enchantment, attribute or spell gets one by being described.
