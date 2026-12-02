@@ -67,7 +67,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-2026-12-02: **Sprites to the style guide** ([#1794](https://github.com/cybersicilian/exilecraft/issues/1794)): items, skill and perk icons, Tinkers tools, layered and larger sprites redrawn (to 9946f0fa); not pushed, built or seen. What stayed and why is on the issue.
+2026-12-02: **Sprites to the style guide** ([#1794](https://github.com/cybersicilian/exilecraft/issues/1794)): items, skill and perk icons, Tinkers tools, layered and larger sprites redrawn (to c998bcf5); not pushed, built or seen. What stayed and why is on the issue.
 
 2026-12-02: **Great and elder redwoods pay Logging once per tree** ([#71](https://github.com/cybersicilian/exilecraft/issues/71); bb9fca93; Core `event/GiantTrees`; DESIGN-CALLS § "Giant trees pay per tree"). The grove had never generated under Terralith; it and the three other TerraBlender swap biomes are now palette-only, and Lens finds a grove at (3011, 1465) on seed 2027. Shots still to take (triage). Nine unrelated Core GameTests fail: [#1805](https://github.com/cybersicilian/exilecraft/issues/1805).
 
