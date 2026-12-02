@@ -67,6 +67,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2026-12-02: **Bloomwrap prefix verified, brass horn loads** ([#1762](https://github.com/cybersicilian/exilecraft/issues/1762) closed). Two Tinkers GameTest runs after cc00be37 log no `tconstruct:modifiable` tag error; failures went from 22 to 4. The brass horn named `tconstruct:round_plate`, which Neo Tinkers renamed `adze_head`, so its tool definition never loaded (df328d36). What still fails has an issue: [#1839](https://github.com/cybersicilian/exilecraft/issues/1839) (horn and whip tests, two flakes) and [#1149](https://github.com/cybersicilian/exilecraft/issues/1149) (hushed-kill sensor). [#1840](https://github.com/cybersicilian/exilecraft/issues/1840) (gun loot modifiers) was found in the same logs.
+
 2026-12-02: **Sprites to the style guide** ([#1794](https://github.com/cybersicilian/exilecraft/issues/1794)): items, skill and perk icons, Tinkers tools, layered and larger sprites redrawn (to 56c0bdbe); not pushed, built or seen. What stayed and why is on the issue.
 
 2026-12-02: **Great and elder redwoods pay Logging once per tree** ([#71](https://github.com/cybersicilian/exilecraft/issues/71); bb9fca93; Core `event/GiantTrees`; DESIGN-CALLS § "Giant trees pay per tree"). The grove had never generated under Terralith; it and the three other TerraBlender swap biomes are now palette-only, and Lens finds a grove at (3011, 1465) on seed 2027. Shots still to take (triage). Nine unrelated Core GameTests fail: [#1805](https://github.com/cybersicilian/exilecraft/issues/1805).
@@ -83,6 +85,8 @@ Still true from the entries moved below: cut-id pruning is off (`unload.json` `e
 
 ## Triage
 
+- Agents: [#1840](https://github.com/cybersicilian/exilecraft/issues/1840) small, data only: add `"post_conditions": []` to the two gun loot modifiers (and `gen_gun_forms.py` if it writes them); done when a Tinkers GameTest run logs no `Could not decode GlobalLootModifier ... exile_tinkers:gun_`.
+- Agents (GameTest slot): [#1839](https://github.com/cybersicilian/exilecraft/issues/1839) small: whip `mark` by owner UUID, a horn test player that `ExileXp` trains, waits on conditions for the two flakes; done when two Tinkers runs in a row fail only #1149.
 - Agents (one game slot): [#71](https://github.com/cybersicilian/exilecraft/issues/71) small: `(cd mods/exile-lens && ../../gradlew runClient -PlensTour=redwoods)` after `build.py :exile-wilderness:jar`; done when the tour finds a grove (no "isn't in the overworld's climate map" for the grove and the three other swap biomes), the shots show great and elder trees, and a 7x7 sapling square grows an elder.
 - Agents (one game slot): [#1789](https://github.com/cybersicilian/exilecraft/issues/1789) small: one client look at the F3 roll, compass bar and outline atlas; done when its list is seen.
 - Agents (one game slot): [#1653](https://github.com/cybersicilian/exilecraft/issues/1653) small: boot a fresh world, `/exile_wilderness worldmap`, `tools/worldgen/biome_audit.py --check`, tune `slot_sharing`; done when before/after numbers are in docs/biome-expansion.md (best after #1673).
@@ -144,7 +148,8 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - [#1772](https://github.com/cybersicilian/exilecraft/issues/1772) The brass horn names a Tinkers part that is gone.
 - [#1763](https://github.com/cybersicilian/exilecraft/issues/1763) The coin turret's GameTest draws no coin.
 - [#1760](https://github.com/cybersicilian/exilecraft/issues/1760) Act 0 without a crafting grid: first client look.
-- [#1762](https://github.com/cybersicilian/exilecraft/issues/1762) Bloomwrap's prefix, which dropped Tinkers' modifiable and the armor tags: fixed (cc00be37); left is one Tinkers GameTest run.
+- [#1839](https://github.com/cybersicilian/exilecraft/issues/1839) Tinkers GameTests: the horn call and whip crack tests use a FakePlayer the code passes over (XP, `getOwner`); withering armor and shards burst flake. Fix ideas on the issue.
+- [#1840](https://github.com/cybersicilian/exilecraft/issues/1840) Gun salvage and boss relic loot modifiers fail to decode (`mantle:add_entry` needs `post_conditions`), so no gun parts drop: add `"post_conditions": []`.
 - [#1503](https://github.com/cybersicilian/exilecraft/issues/1503) The Ledger as a journal: left are the GUI scales 2 to 4 in the full pack and limbs with First Aid. [#1759](https://github.com/cybersicilian/exilecraft/issues/1759) the HUD's body figure per species. [#1796](https://github.com/cybersicilian/exilecraft/issues/1796) First Aid's painkillers, morphine and injectors become Core draughts. [#1412](https://github.com/cybersicilian/exilecraft/issues/1412) Meals and Chart to one line a row.
 - [#1758](https://github.com/cybersicilian/exilecraft/issues/1758) The Ledger as recipe viewer: first client look, full pack and joined server. [#1771](https://github.com/cybersicilian/exilecraft/issues/1771) dim slots that miss the search. [#1263](https://github.com/cybersicilian/exilecraft/issues/1263) heap with one index. [#1261](https://github.com/cybersicilian/exilecraft/issues/1261) biome icons seen.
 - [#740](https://github.com/cybersicilian/exilecraft/issues/740) Skill, perk, unlock, bonus and boon icons: drawn and wired; left is the first client look.
