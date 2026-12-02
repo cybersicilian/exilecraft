@@ -126,6 +126,32 @@ public final class Characters {
         return SleeperRegister.get(server).accountOf(character);
     }
 
+    /** The player's species, or null for a body not yet made (or a species no longer in the data). */
+    public static @Nullable Species species(Player p) { return CharacterTable.species().get(p.getData(DATA).species); }
+
+    /** A character's species, awake or asleep (from the sleepers' register), or null when unknown. */
+    public static @Nullable Species species(MinecraftServer server, UUID character) {
+        ServerPlayer awake = awake(server, character);
+        if (awake != null) return species(awake);
+        String id = SleeperRegister.get(server).sleeper(character).map(Roster.Sleeper::species).orElse("");
+        return CharacterTable.species().get(id);
+    }
+
+    /** The faction whose race the player is (Exile Legends' faction id), or empty. */
+    public static String kin(Player p) {
+        Species s = species(p);
+        return s == null ? "" : s.kin();
+    }
+
+    /**
+     * A stranger's first impression of a character, before anything has happened between them (docs/characters.md
+     * § Prejudice): its species' regard from {@code people}, {@link Species#TOWNSFOLK} or a faction id. 0 when unknown.
+     */
+    public static int regard(MinecraftServer server, UUID character, String people) {
+        Species s = server == null ? null : species(server, character);
+        return s == null ? 0 : s.regard(people);
+    }
+
     /** Whether the player is, right now, the character with this id. */
     public static boolean is(Player p, UUID character) { return character != null && character.equals(id(p)); }
 
