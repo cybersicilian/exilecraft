@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-01 19:30 MST, by local-agent-mode-eng-journal: The sky over the globe (docs/sky.md): the sun, moon and stars stand where they would over each place on the sphere. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-01 19:34 MST, by local-agent-mode-eng-journal: #1682 done: beasts are figures in the realm history (libs/exile-rules realm, schema 5). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -211,11 +211,11 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-01 19:34 MST** · local-agent-mode-eng-journal · `h-978ee2` — #1682 done: beasts are figures in the realm history (libs/exile-rules realm, schema 5). **Next:** #1694 (blocked on #1421 and #1677): the pack's beast roster as data, live beasts spawned at their lairs, raids near players fought on-screen. **Issues:** opened #1694; closed #1682.
 - **2026-12-01 19:30 MST** · local-agent-mode-eng-journal · `h-5c5382` — The sky over the globe (docs/sky.md): the sun, moon and stars stand where they would over each place on the sphere. **Next:** #1688 boot and look check (one game slot): Foundry twilight Wake, prime meridian vs vanilla, moon place and limb, Iris + Exile Lantern, CelesTech moon and panels, Sands dusk, local sleep and phantoms. **Issues:** opened #1688, #1689, #1690, #1691.
 - **2026-12-01 19:26 MST** · local-agent-mode-eng-journal · `h-245784` — #1675 done, compiled tooling only (no game needed): tools/progression/ingredient_rewrite.py is Core's load-time rewrite for recipe JSON (swaps, then roles; one-ingredient recipes untouched, #1624; a list standing as one ingredient is one slot, as in game).
 - **2026-12-01 19:23 MST** · local-agent-mode-eng-journal · `h-2f7dc4` — Three faction capitals as worldgen structures (Settler crown city, Starwatch city, Hollowed citadel; 160 buildings, 298 rooms on seed 2027), planned by a pure planner (city/) from data and drawn per chunk (world/capital/). **Next:** #1684 (Ian): /place each capital and walk it. **Issues:** opened #1684, #1685, #1686, #1687.
 - **2026-12-01 19:18 MST** · local-agent-mode-eng-journal · `h-bf0e5b` — Exile AI's director landed (#1655): libs/exile-rules `story` turns a realm history into checked, seeded questlines. **Next:** #1680: site-ledger hooks (tombs, battlefields, razed hamlets, lairs) in story/Legacies.java. **Issues:** opened #1680; closed #1655.
-- **2026-12-01 19:14 MST** · local-agent-mode-eng-journal · `h-35b434` — #1678 done: the site ledger deepened in libs/exile-rules realm (schema 4).
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
