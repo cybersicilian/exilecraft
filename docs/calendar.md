@@ -87,11 +87,17 @@ dedicated server left empty overnight, that is about 24 world days with no seaso
 | A world day as a calendar day | `WorldCalendar.dated(server, worldDay)`; on the client `CalendarSync.clientDated(worldDay)` |
 | Something on a given day (a feast, a new year, a new season) | `CalendarEvents.register`: called once per calendar day crossed, in order, so sleeping never skips a feast |
 | A Chronicle line on a given date | `ChronicleData.recordOn(server, dated, ...)` |
+| The sun's place: solstices, equinoxes, day length where you stand | `sky/Sky` and `SkyCalibration.FALL` in `libs/exile-rules`; in game `LocalSky` ([sky.md](sky.md)) |
 
 **The realms' world turn** runs once a season (docs/realms.md, R4): 42 days, three months. Its deep history (R7,
 [#1421](https://github.com/cybersicilian/exilecraft/issues/1421)) runs four turns a year from 300 years before the
 Wake: years 240 to 1 before the Fall. Date turn *t*'s Chronicle lines `Reckonings.FALL.seasonStart(year, season)` and
 write them through `recordOn`, so they read "In the autumn, 212 years before the Fall".
+
+**The sun keeps the calendar** ([sky.md](sky.md)): Hearthwatch is the longest night, the 7th of Highsun the longest
+day, the 7th of Sowing and Harvest Home the equinoxes. New worlds wake on the **1st of Sowing**
+(`starting_sub_season = 2`), so the Wake's year opens without its Bellmorn and the first Bellmorn rings a month
+before the first anniversary.
 
 **Changing the month length** means changing `sub_season_duration` in `pack/config/sereneseasons/seasons.toml` and
 `Reckonings.FALL` together. `ReckoningTest` fails while they differ.

@@ -24,6 +24,7 @@ Ian, 1 Dec 2026: claims and standing are per character, like the body.
 | Homes (the bed claim and its score), fitted locks, outpost deeds and their upkeep, hired hands' employer and the Ledger's notes | Command orders' commander (who gave an order on a unit) |
 | Town standing: every townsperson's feelings, coin accounts at towns, service refusals, pickpocket grudges; Legends' kin and marriages, merchants' goodwill, caravan escorts, relief givers and callings | Chronicle entries' lists of who was there (history keeps the account) |
 | Crime records (the law's perpetrator, victim and stolen-goods marks), Frontier's cryo pod and Iteration, the chronicle | |
+| Skill credit for what a character built, set or took (#1676): machines' builds and first runs, CC programs' authors, Create trains' builders, cook's tables, rod holders, workshop batches, cooking vessels, fish trap nets, the overclocked machine, a store's first take. A sleeper earns nothing until it wakes | |
 
 Every such key is `Characters.id(player)`, resolved back with `Characters.awake(server, id)`. The first character's id
 is the account UUID, so everything keyed by UUID before characters existed stays with the first sleeper.
@@ -72,12 +73,48 @@ Each has one verb and one price (README rule 1: one job; rule 2: verbs, not numb
 | Mosskin | Sun-fed: daylight under open sky slowly fills calories | Kindling: fire hurts ×1.5 | settler |
 | Tidekin | Gills: breathe under water, swim +50% | Dries out: after ten minutes dry, slow and weak until wet | settler |
 | Starborn | Light-bodied: falls slower, lands softer | The Star's pull: Resonance sickness ×2 | starwatch |
-| Delver | Darksight: sees in the dark with no sky overhead | Sun-sapped: weak in open daylight | settler |
+| Duskfolk | Darksight: sees in the dark with no sky overhead | Sun-sapped: weak in open daylight | settler |
 | Cinderborn | Fireproof: flame, embers and magma never burn (lava does) | Doused: weak and slow while wet | settler |
 | Graven | Stone-footed: no knockback, steps up a block without jumping | Earthbound: can hardly jump | artificer |
 | Shardborn | Attuned: Resonance never sickens | Brittle: falls hurt ×2 | starwatch |
 
+Duskfolk were called Delvers until 1 Dec 2026; "the delver" is the kobolds' envoy.
+
+**The factions' races** (Ian, 1 Dec 2026: "each faction's races represented as options"). Each is kin to one Exile
+Legends faction (`docs/mob-uses-and-factions.md`); its verb is that kinship (below, § Prejudice) plus one small
+body trait, and its price is how townsfolk first take it.
+
+| Species | Kin of | Verb: kinship and | Price: townsfolk start at |
+|---|---|---|---|
+| Deep One | Deep Ones (open) | digs under water as fast as on land | −20, uneasy |
+| Kobold | Kobolds (open) | digs a third faster | −20, uneasy |
+| Umvuthana | Umvuthana (open) | reaches a block further | −30, wary |
+| Piglin | Cinder Host (locked) | blows knock back further | −50, wary |
+| Endling | Gleaning (locked) | reaches blocks 1.5 further | −50, wary |
+| Illager | Hollowed (locked) | sneaks twice as fast | −60, hostile |
+
+The Hush and the Biters have no playable race: they are not peoples. Older species have small likings of their own:
+Tidekin +10 with the Deep Ones' envoy, Mosskin +10 with the Umvuthana's, Duskfolk and Graven +10 with the kobolds'.
+
 No species art yet: they differ by what they do (see Limits).
+
+### Prejudice
+
+A species' `regard` is how a people takes a stranger of that species before anything has happened between them
+(`Relationship.firstImpression`, −100..100). Townsfolk judge by the `townsfolk` key; a faction's envoy judges by its
+faction's id (`Relationship.people`, set by Exile Legends), and a species' kin faction is +25 (friendly) unless it
+says otherwise. A feeling starts at the first impression, every deed moves it from there as before, and the daily
+drift fades it back to the first impression instead of to neutral: a Piglin can win a town over, but strangers there
+still start wary. An Illager starts below wary, so shops refuse them until a gift, courting, relief or an escort lifts
+that person past −50 (Ian, 1 Dec 2026, by card: prejudice doubled from the first draft). A town's standing for a character (`Settlement.standing`) averages these feelings, so a town of
+strangers starts where the species' prejudice puts it.
+
+Kinship (`species.kin`, an Exile Legends faction id) does more than regard:
+
+- **Left be.** Every member of the kin faction, locked factions too and raiders and invaders mid-raid, leaves the
+  character be. A member the character strikes fights back, and for 30 seconds after striking any member of their own
+  people the whole faction takes them for a foe (`FactionHooks.KIN_GRUDGE`).
+- **Gifts count double.** A wanted gift handed to a member of an open kin faction steps the town's standing twice.
 
 ### Backgrounds, boons and flaws
 
@@ -107,6 +144,9 @@ Species, flaws and feats carry the same `effects` object, combined per character
   `sun_blind`, `doused`).
 - **trait_points**: extra points on the creation sheet.
 
+A species also takes `kin` (an Exile Legends faction id) and `regard` (`{"townsfolk": -25, "<faction id>": 10}`),
+both optional (§ Prejudice).
+
 Feats with a lever-only verb get it from `exile/characters/feats.json` (`iron_stomach`, `thick_skin`); feats with code
 of their own keep it.
 
@@ -119,6 +159,8 @@ of their own keep it.
 - `Characters.keepWithAccount(attachmentId)`: an attachment that stays with the account across swaps.
 - `SleeperWokeEvent`: after a wake or a new character (`fresh`).
 - `Characters.sicknessScale(player, sickness)`, `Characters.effects(player)`: the character's levers.
+- `Characters.species(player)`, `Characters.species(server, id)` (awake or asleep), `Characters.kin(player)`,
+  `Characters.regard(server, id, people)`: the character's species, kin faction and first impression on a people.
 - `Sleepers.awaitingCreation(player)`: the body waits for its first sheet; hold first-login scenes until it's done.
 - `Characters.handOverAt(HandOverPlace)`: ties hand-over to a place (Exile Frontier registers the pods);
   `Characters.openRegister(player)` opens the register from it.
@@ -132,5 +174,5 @@ of their own keep it.
 
 - No boot or GameTest has run yet (#1645).
 - Species have no look of their own beyond Smallfolk's scale (#1647).
-- Third-party mods that key data by account UUID share it across sleepers; ours key ownership and standing by
-  `Characters.id`. XP credit for player-built machines and programs still finds the awake player by account (#1676).
+- Third-party mods that key data by account UUID share it across sleepers; ours key ownership, standing and skill
+  credit by `Characters.id`.

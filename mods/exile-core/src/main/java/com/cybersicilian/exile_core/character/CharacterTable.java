@@ -93,8 +93,11 @@ public final class CharacterTable extends SimpleJsonResourceReloadListener {
     }
 
     private static Species species(JsonObject o) {
+        Map<String, Integer> regard = new java.util.LinkedHashMap<>();
+        if (o.has("regard")) o.getAsJsonObject("regard").entrySet().forEach(e -> regard.put(e.getKey(), e.getValue().getAsInt()));
         return new Species(str(o, "id"), str(o, "name"), str(o, "text"), str(o, "verb"), str(o, "verb_text"),
-                str(o, "price"), str(o, "price_text"), str(o, "culture"), effects(o.getAsJsonObject("effects")));
+                str(o, "price"), str(o, "price_text"), str(o, "culture"), effects(o.getAsJsonObject("effects")),
+                str(o, "kin"), regard);
     }
 
     /** Reads a lever set; null or empty is {@link Effects#NONE}. */

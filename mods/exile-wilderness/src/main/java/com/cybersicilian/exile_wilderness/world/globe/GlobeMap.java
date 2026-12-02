@@ -70,9 +70,14 @@ public final class GlobeMap {
         return Math.max(0, Math.sin(r / sphereRadius) / (r / sphereRadius));
     }
 
-    /** The point on the ball (blocks, +Y toward the Foundry) a map position stands for. */
+    /**
+     * The point on the ball (blocks, +Y toward the Foundry) a map position stands for. Every noise read on the ball
+     * passes through here (SphereField.point), so r is a plain square root: map coordinates never come near the
+     * overflow or underflow that Math.hypot guards against, and hypot is about half the cost of a read's geometry
+     * (#1637).
+     */
     public static double[] toSphere(double x, double z, double sphereRadius) {
-        double r = Math.hypot(x, z);
+        double r = Math.sqrt(x * x + z * z);
         double t = areaScale(r, sphereRadius);
         return new double[] {x * t, sphereRadius * Math.cos(r / sphereRadius), z * t};
     }
@@ -94,10 +99,20 @@ public final class GlobeMap {
         return arcOf(toSphere(ax, az, sphereRadius), toSphere(bx, bz, sphereRadius), sphereRadius);
     }
 
-    /** Great-circle distance between two points on the ball. */
+    /**
+     * Great-circle distance between two points on the ball: the angle between them, as atan2 of their cross and dot
+     * products, which is well conditioned everywhere. The chord's asin loses digits near the antipode, where the
+     * chord is flat in the angle, and the points' own rounding then shows (#1637). Never less than the chord, which
+     * on the ball it always exceeds: a map position past the pole lands inside the ball ({@link #toSphere}), and a
+     * route's search bound (the chord, GlobeMetric) must still never beat its distance.
+     */
     public static double arcOf(double[] a, double[] b, double sphereRadius) {
-        double chord = Math.sqrt(chord2(a, b));
-        return 2 * sphereRadius * Math.asin(Math.min(1, chord / (2 * sphereRadius)));
+        double cx = a[1] * b[2] - a[2] * b[1];
+        double cy = a[2] * b[0] - a[0] * b[2];
+        double cz = a[0] * b[1] - a[1] * b[0];
+        double dot = a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+        double arc = sphereRadius * Math.atan2(Math.sqrt(cx * cx + cy * cy + cz * cz), dot);
+        return Math.max(arc, Math.sqrt(chord2(a, b)));
     }
 
     /** Squared straight-line distance between two points on the ball. */

@@ -1,0 +1,10 @@
+{
+  "type": "exile_wilderness:capital",
+  "capital": "starwatch",
+  "min_radius": 3100,
+  "max_radius": 5300,
+  "biomes": "#minecraft:is_overworld",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

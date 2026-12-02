@@ -199,7 +199,7 @@ framedblocks,framedblocks:framed_obsidian_*,,block,4,Needs obsidian (Act 4),exil
 framedblocks,framedblocks:framed_waterloggable_obsidian_*,,block,4,Needs obsidian (Act 4),exile:carpentry_bench,construction,22,gate,none,,
 framedblocks,framedblocks:framed_soul_*,,block,4,Needs soul soil (Act 4),exile:carpentry_bench,construction,22,gate,none,,
 framedblocks,framedblocks:framed_redstone_*,,block,1,Needs redstone (Act 1),exile:carpentry_bench,construction,5,gate,none,,
-framedblocks,framedblocks:framed_glowing_*,,block,4,Needs glowstone or glow ink (Act 4),exile:carpentry_bench,construction,22,gate,none,,
+framedblocks,framedblocks:framed_glowing_*,,block,1,Needs a luminant or glow ink (Act 1),exile:carpentry_bench,construction,5,gate,none,,
 framedblocks,framedblocks:framed_reinforcement,,block,4,Needs obsidian (Act 4),exile:carpentry_bench,construction,22,gate,none,,
 framedblocks,framedblocks:framed_lantern,,block,1,Needs iron nuggets (Act 1),exile:carpentry_bench,construction,5,gate,none,,
 framedblocks,framedblocks:framed_chain,,block,1,Needs iron (Act 1),exile:carpentry_bench,construction,5,gate,none,,
@@ -330,6 +330,7 @@ createframed,createframed:brass_window*,,block,1,Needs brass (Act 1),exile:mason
 createframed,createframed:zinc_window*,,block,1,Needs zinc (Act 1),exile:masonry_table,construction,5,gate,none,,
 createframed,createframed:*karpboard*,,block,1,Needs Create cardboard (Act 1),exile:masonry_table,construction,5,gate,none,,
 createframed,createframed:pulp_block,,block,1,Needs Create pulp (Act 1),exile:masonry_table,construction,5,gate,none,,
+createframed,createframed:*tinted*,,block,2,Needs tinted glass (Act 2),exile:masonry_table,construction,10,gate,none,,Its only recipe stonecuts tinted glass; the createframed:* row above said Act 1 (#1693)
 createframed,createframed:framed_radon_lamp_*,,block,1,"Not offered: made from Alex's Caves radon lamps, not in the pack",,,,hide,datapack,,Recipes conditional on alexscaves
 createframed,createframed:*rare*,,item,4,Easter-egg package skins,,,,hide,datapack,,
 createframed,createframed:amber_*,,block,1,Not offered: needs Dye Depot,,,,hide,datapack,the 16 vanilla colours,
@@ -515,8 +516,8 @@ bits_n_bobs,bits_n_bobs:brass_*,,block,1,Needs brass (Act 1),exile:workbench,eng
 bits_n_bobs,bits_n_bobs:*_tile*,,block,0,Needs Create's palette stones,exile:masonry_table,construction,1,keep,none,,
 bits_n_bobs,bits_n_bobs:*_tiles,,block,0,Needs Create's palette stones,exile:masonry_table,construction,1,keep,none,,
 bits_n_bobs,bits_n_bobs:*nixie*,,block,1,"Needs glass, iron and redstone (Act 1)",exile:workbench,engineering,5,gate,none,,
-bits_n_bobs,bits_n_bobs:lightbulb,,block,4,Needs glass and iron (Act 4),exile:workbench,engineering,22,gate,none,,paced: material-acts
-bits_n_bobs,bits_n_bobs:headlamp,,block,4,Needs brass (Act 4),exile:workbench,engineering,22,gate,none,,paced: material-acts
+bits_n_bobs,bits_n_bobs:lightbulb,,block,3,"Needs redstone (Act 3), glass and a luminant",exile:workbench,engineering,15,gate,none,,paced: material-acts
+bits_n_bobs,bits_n_bobs:headlamp,,block,3,Made from a lightbulb (Act 3),exile:workbench,engineering,15,gate,none,,paced: material-acts
 bits_n_bobs,bits_n_bobs:*scorchia*,,block,4,Needs scorchia (Act 4),exile:masonry_table,construction,22,gate,none,,
 bits_n_bobs,bits_n_bobs:*scoria*,,block,4,Needs scoria (Act 4),exile:masonry_table,construction,22,gate,none,,
 bits_n_bobs,bits_n_bobs:*industrial*,,block,1,Needs industrial iron (Act 1),exile:masonry_table,construction,5,gate,none,,
@@ -892,7 +893,7 @@ dustydecorations,dustydecorations:beet_o_lantern,Beet o'Lantern,block,0,"Inputs 
 dustydecorations,dustydecorations:nutcracker,Nutcracker,block,0,"Inputs open at Act 0; at the carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,#597: Winter figure (no Macaw's equivalent)
 dustydecorations,dustydecorations:plushie,Stuffed Toy,block,0,"Inputs open at Act 0; at the loom, Tailoring 1",exile:loom,tailoring,1,keep,none,,#597: Toy (Mowzie's plushie is hidden)
 dustydecorations,dustydecorations:cowhide_rug,Cowhide Rug,block,0,"Inputs open at Act 0; at the loom, Tailoring 1",exile:loom,tailoring,1,keep,none,,#597: Hide rug: a use for tanned leather
-dustydecorations,dustydecorations:fairy_lights,Fairy Lights,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,keep,none,,"#597: The one string of fairy lights (Alpine Whispers' is hidden onto it). Glowstone puts it at Act 4, like Macaw's glowstone string lights"
+dustydecorations,dustydecorations:fairy_lights,Fairy Lights,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,"#597: The one string of fairy lights (Alpine Whispers' is hidden onto it). A luminant puts it at Act 1 (glow ink), like Macaw's string lights (#1675)"
 dustydecorations,dustydecorations:big_nautilus_shell,Big Nautilus Shell,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#597: Nine nautilus shells; the Nautilus Golem's head with a lantern
 dustydecorations,dustydecorations:small_nautilus_shell,Small Nautilus Shell,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#597: The placed form of one nautilus shell
 dustydecorations,dustydecorations:big_nautilus_lantern,Big Nautilus Lantern,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#597: Lit big shell; builds the Nautilus Golem
@@ -1052,7 +1053,7 @@ dustydecorations,dustydecorations:soul_wallpaper,Soul Wallpaper,block,0,"A look 
 dustydecorations,dustydecorations:striped_festive_wallpaper,Striped Festive Wallpaper,block,0,"A look of Sailor Wallpaper: made from it at a Chipped bench (loom table), Construction 1",chipped:loom_table,construction,1,recipe,datapack,,"#597: one job, one recipe (dustydecorations:sailor_wallpaper); its own recipe is off; Chipped group 'wallpaper' (looks.json). One wallpaper, many patterns"
 dustydecorations,dustydecorations:sunflower_wallpaper,Sunflower Wallpaper,block,0,"A look of Sailor Wallpaper: made from it at a Chipped bench (loom table), Construction 1",chipped:loom_table,construction,1,recipe,datapack,,"#597: one job, one recipe (dustydecorations:sailor_wallpaper); its own recipe is off; Chipped group 'wallpaper' (looks.json). One wallpaper, many patterns"
 dustydecorations,dustydecorations:vine_wallpaper,Vine Wallpaper,block,0,"A look of Sailor Wallpaper: made from it at a Chipped bench (loom table), Construction 1",chipped:loom_table,construction,1,recipe,datapack,,"#597: one job, one recipe (dustydecorations:sailor_wallpaper); its own recipe is off; Chipped group 'wallpaper' (looks.json). One wallpaper, many patterns"
-dustydecorations,dustydecorations:stellar_wallpaper,Stellar Wallpaper,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,keep,none,,"#597: Glowing wallpaper (glowstone, Act 4): it gives light, so it keeps its own recipe"
+dustydecorations,dustydecorations:stellar_wallpaper,Stellar Wallpaper,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,"#597: Glowing wallpaper (a luminant): it gives light, so it keeps its own recipe"
 dustydecorations,dustydecorations:small_glass_buoys,Small Glass Buoys,block,2,"A look of Glass Buoy: made from it at a Chipped bench (tinkering table), Construction 10",chipped:tinkering_table,construction,10,recipe,datapack,,"#597: one job, one recipe (dustydecorations:glass_buoy); its own recipe is off; Chipped group 'glass_buoy' (looks.json). Its back-conversion recipe is off too"
 dustydecorations,dustydecorations:vintage_globe,Vintage Globe,block,1,"A look of Globe: made from it at a Chipped bench (tinkering table), Construction 5",chipped:tinkering_table,construction,5,recipe,datapack,,"#597: one job, one recipe (dustydecorations:globe); its own recipe is off; Chipped group 'globe' (looks.json)"
 dustydecorations,dustydecorations:movie_camera,Movie Camera,block,2,"A look of Camera: made from it at a Chipped bench (tinkering table), Construction 10",chipped:tinkering_table,construction,10,recipe,datapack,,"#597: one job, one recipe (dustydecorations:camera); its own recipe is off; Chipped group 'camera' (looks.json)"
@@ -1762,8 +1763,8 @@ mcwholidays,mcwholidays:white_*,Macaw's Holidays: white,block,1,"Inputs open at 
 mcwholidays,mcwholidays:*_white_*,Macaw's Holidays: white,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
 mcwholidays,mcwholidays:golden_*,Macaw's Holidays: golden,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
 mcwholidays,mcwholidays:*_golden_*,Macaw's Holidays: golden,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
-mcwholidays,mcwholidays:orange_*,Macaw's Holidays: orange,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,keep,none,,#570
-mcwholidays,mcwholidays:*_orange_*,Macaw's Holidays: orange,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,keep,none,,#570
+mcwholidays,mcwholidays:orange_*,Macaw's Holidays: orange,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
+mcwholidays,mcwholidays:*_orange_*,Macaw's Holidays: orange,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
 mcwholidays,mcwholidays:purple_*,Macaw's Holidays: purple,block,0,"Inputs open at Act 0; at the workbench, Construction 1",exile:workbench,construction,1,keep,none,,#570
 mcwholidays,mcwholidays:*_purple_*,Macaw's Holidays: purple,block,0,"Inputs open at Act 0; at the workbench, Construction 1",exile:workbench,construction,1,keep,none,,#570
 mcwholidays,mcwholidays:*_spruce_*,Macaw's Holidays: spruce,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
@@ -1779,19 +1780,19 @@ mcwholidays,mcwholidays:bell_wall_deco_3,Bell Wall Deco 3,block,0,"Inputs open a
 mcwholidays,mcwholidays:bell_wall_deco_4,Bell Wall Deco 4,block,0,"Inputs open at Act 0; at the forge, Smithing 1",exile:forge,smithing,1,keep,none,,#570
 mcwholidays,mcwholidays:bells_wall_deco_1,Bells Wall Deco 1,block,0,"Inputs open at Act 0; at the forge, Smithing 1",exile:forge,smithing,1,keep,none,,#570
 mcwholidays,mcwholidays:bells_wall_deco_2,Bells Wall Deco 2,block,0,"Inputs open at Act 0; at the forge, Smithing 1",exile:forge,smithing,1,keep,none,,#570
-mcwholidays,mcwholidays:blue_candy_cane_block,Blue Candy Cane Block,block,5,"Inputs open at Act 5; at the workbench, Construction 30",exile:workbench,construction,30,keep,none,,#570
-mcwholidays,mcwholidays:blue_candy_cane_slab,Blue Candy Cane Slab,block,5,"Inputs open at Act 5; at the workbench, Construction 30",exile:workbench,construction,30,keep,none,,#570
-mcwholidays,mcwholidays:blue_candy_cane_slim,Blue Candy Cane Slim,block,5,"Inputs open at Act 5; at the workbench, Construction 30",exile:workbench,construction,30,keep,none,,#570
-mcwholidays,mcwholidays:blue_candy_cane_stairs,Blue Candy Cane Stairs,block,5,"Inputs open at Act 5; at the workbench, Construction 30",exile:workbench,construction,30,keep,none,,#570
-mcwholidays,mcwholidays:blue_cube_string_lights,Blue Cube String Lights,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,keep,none,,#570
+mcwholidays,mcwholidays:blue_candy_cane_block,Blue Candy Cane Block,block,3,"Inputs open at Act 3; at the workbench, Construction 15",exile:workbench,construction,15,keep,none,,#570
+mcwholidays,mcwholidays:blue_candy_cane_slab,Blue Candy Cane Slab,block,3,"Inputs open at Act 3; at the workbench, Construction 15",exile:workbench,construction,15,keep,none,,#570
+mcwholidays,mcwholidays:blue_candy_cane_slim,Blue Candy Cane Slim,block,3,"Inputs open at Act 3; at the workbench, Construction 15",exile:workbench,construction,15,keep,none,,#570
+mcwholidays,mcwholidays:blue_candy_cane_stairs,Blue Candy Cane Stairs,block,3,"Inputs open at Act 3; at the workbench, Construction 15",exile:workbench,construction,15,keep,none,,#570
+mcwholidays,mcwholidays:blue_cube_string_lights,Blue Cube String Lights,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
 mcwholidays,mcwholidays:blue_decorated_christmas_tree_base,Blue Decorated Christmas Tree Base,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
 mcwholidays,mcwholidays:blue_decorated_christmas_tree_bottom,Blue Decorated Christmas Tree Bottom,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
 mcwholidays,mcwholidays:blue_decorated_christmas_tree_middle,Blue Decorated Christmas Tree Middle,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
 mcwholidays,mcwholidays:blue_decorated_christmas_tree_top,Blue Decorated Christmas Tree Top,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
 mcwholidays,mcwholidays:blue_present,Blue Present,block,0,Not offered: supplementaries:present_blue does this job,,,,hide,datapack,supplementaries:present_blue,"#570: same name as supplementaries:present_blue, which the pack already offers; recipes off"
 mcwholidays,mcwholidays:blue_stocking,Blue Stocking,block,0,"Inputs open at Act 0; at the loom, Tailoring 1",exile:loom,tailoring,1,keep,none,,#570
-mcwholidays,mcwholidays:blue_string_lights,Blue String Lights,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,keep,none,,#570
-mcwholidays,mcwholidays:blue_tiny_string_lights,Blue Tiny String Lights,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,keep,none,,#570
+mcwholidays,mcwholidays:blue_string_lights,Blue String Lights,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
+mcwholidays,mcwholidays:blue_tiny_string_lights,Blue Tiny String Lights,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
 mcwholidays,mcwholidays:brown_stocking,Brown Stocking,block,0,"Inputs open at Act 0; at the loom, Tailoring 1",exile:loom,tailoring,1,keep,none,,#570
 mcwholidays,mcwholidays:candy_cane,Candy Cane,item,0,Not offered: create_confectionery:candy_cane does this job,,,,hide,datapack,create_confectionery:candy_cane,"#570: same name as create_confectionery:candy_cane, which the pack already offers; recipes off"
 mcwholidays,mcwholidays:carved_evil_pumpkin,Carved Evil Pumpkin,block,0,Not offered: minecraft:carved_pumpkin does this job,,,,hide,datapack,minecraft:carved_pumpkin,#570: carved faces are Chipped's group on the pumpkin; recipes off
@@ -1803,13 +1804,13 @@ mcwholidays,mcwholidays:christmas_tree_base,Christmas Tree Base,block,1,"Inputs 
 mcwholidays,mcwholidays:christmas_tree_bottom,Christmas Tree Bottom,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
 mcwholidays,mcwholidays:christmas_tree_middle,Christmas Tree Middle,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
 mcwholidays,mcwholidays:christmas_tree_top,Christmas Tree Top,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
-mcwholidays,mcwholidays:colorful_cube_string_lights,Colorful Cube String Lights,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,keep,none,,#570
+mcwholidays,mcwholidays:colorful_cube_string_lights,Colorful Cube String Lights,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
 mcwholidays,mcwholidays:colorful_decorated_christmas_tree_base,Colorful Decorated Christmas Tree Base,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
 mcwholidays,mcwholidays:colorful_decorated_christmas_tree_bottom,Colorful Decorated Christmas Tree Bottom,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
 mcwholidays,mcwholidays:colorful_decorated_christmas_tree_middle,Colorful Decorated Christmas Tree Middle,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
 mcwholidays,mcwholidays:colorful_decorated_christmas_tree_top,Colorful Decorated Christmas Tree Top,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
-mcwholidays,mcwholidays:colorful_string_lights,Colorful String Lights,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,keep,none,,#570
-mcwholidays,mcwholidays:colorful_tiny_string_lights,Colorful Tiny String Lights,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,keep,none,,#570
+mcwholidays,mcwholidays:colorful_string_lights,Colorful String Lights,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
+mcwholidays,mcwholidays:colorful_tiny_string_lights,Colorful Tiny String Lights,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
 mcwholidays,mcwholidays:couple_bells,Couple Bells,block,2,"Inputs open at Act 2; at the forge, Smithing 10",exile:forge,smithing,10,keep,none,,#570
 mcwholidays,mcwholidays:couple_blue_presents,Couple Blue Presents,block,0,"Inputs open at Act 0; at the workbench, Construction 1",exile:workbench,construction,1,recipe,datapack,,#570: recipe swaps an input the pack cut or hides
 mcwholidays,mcwholidays:couple_blue_stockings,Couple Blue Stockings,block,0,"Inputs open at Act 0; at the loom, Tailoring 1",exile:loom,tailoring,1,keep,none,,#570
@@ -1827,32 +1828,32 @@ mcwholidays,mcwholidays:cyan_present,Cyan Present,block,0,Not offered: supplemen
 mcwholidays,mcwholidays:flat_dirt_gravestone,Flat Dirt Gravestone,block,0,"Inputs open at Act 0; at the masonry table, Construction 1",exile:masonry_table,construction,1,keep,none,,#570
 mcwholidays,mcwholidays:flat_gravestone,Flat Gravestone,block,0,"Inputs open at Act 0; at the masonry table, Construction 1",exile:masonry_table,construction,1,keep,none,,#570
 mcwholidays,mcwholidays:garland,Garland,block,0,Not offered: alpinewhispers:garland does this job,,,,hide,datapack,alpinewhispers:garland,"#570: same name as alpinewhispers:garland, which the pack already offers; recipes off"
-mcwholidays,mcwholidays:garland_blue_lights,Garland Blue Lights,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,recipe,datapack,,#570: recipe swaps an input the pack cut or hides
-mcwholidays,mcwholidays:garland_colorful_lights,Garland Colorful Lights,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,recipe,datapack,,#570: recipe swaps an input the pack cut or hides
-mcwholidays,mcwholidays:garland_green_lights,Garland Green Lights,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,recipe,datapack,,#570: recipe swaps an input the pack cut or hides
-mcwholidays,mcwholidays:garland_orange_lights,Garland Orange Lights,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,recipe,datapack,,#570: recipe swaps an input the pack cut or hides
-mcwholidays,mcwholidays:garland_purple_lights,Garland Purple Lights,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,recipe,datapack,,#570: recipe swaps an input the pack cut or hides
-mcwholidays,mcwholidays:garland_red_lights,Garland Red Lights,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,recipe,datapack,,#570: recipe swaps an input the pack cut or hides
-mcwholidays,mcwholidays:garland_yellow_lights,Garland Yellow Lights,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,recipe,datapack,,#570: recipe swaps an input the pack cut or hides
+mcwholidays,mcwholidays:garland_blue_lights,Garland Blue Lights,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,recipe,datapack,,#570: recipe swaps an input the pack cut or hides
+mcwholidays,mcwholidays:garland_colorful_lights,Garland Colorful Lights,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,recipe,datapack,,#570: recipe swaps an input the pack cut or hides
+mcwholidays,mcwholidays:garland_green_lights,Garland Green Lights,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,recipe,datapack,,#570: recipe swaps an input the pack cut or hides
+mcwholidays,mcwholidays:garland_orange_lights,Garland Orange Lights,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,recipe,datapack,,#570: recipe swaps an input the pack cut or hides
+mcwholidays,mcwholidays:garland_purple_lights,Garland Purple Lights,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,recipe,datapack,,#570: recipe swaps an input the pack cut or hides
+mcwholidays,mcwholidays:garland_red_lights,Garland Red Lights,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,recipe,datapack,,#570: recipe swaps an input the pack cut or hides
+mcwholidays,mcwholidays:garland_yellow_lights,Garland Yellow Lights,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,recipe,datapack,,#570: recipe swaps an input the pack cut or hides
 mcwholidays,mcwholidays:ghost,Ghost,block,0,"Inputs open at Act 0; at the loom, Tailoring 1",exile:loom,tailoring,1,keep,none,,#570
 mcwholidays,mcwholidays:ghost_doormat,Ghost Doormat,block,0,"Inputs open at Act 0; at the loom, Tailoring 1",exile:loom,tailoring,1,keep,none,,#570
 mcwholidays,mcwholidays:ghost_wall_deco_1,Ghost Wall Deco,block,0,"Inputs open at Act 0; at the loom, Tailoring 1",exile:loom,tailoring,1,keep,none,,#570
 mcwholidays,mcwholidays:ghost_wall_deco_2,Ghost Wall Deco 2,block,0,"Inputs open at Act 0; at the loom, Tailoring 1",exile:loom,tailoring,1,keep,none,,#570
 mcwholidays,mcwholidays:golden_balloon,Golden Balloon,block,0,"Inputs open at Act 0; at the workbench, Construction 1",exile:workbench,construction,1,keep,none,,#570
 mcwholidays,mcwholidays:gravestone,Gravestone,block,0,"Inputs open at Act 0; at the masonry table, Construction 1",exile:masonry_table,construction,1,keep,none,,#570
-mcwholidays,mcwholidays:green_candy_cane_block,Green Candy Cane Block,block,5,"Inputs open at Act 5; at the workbench, Construction 30",exile:workbench,construction,30,keep,none,,#570
-mcwholidays,mcwholidays:green_candy_cane_slab,Green Candy Cane Slab,block,5,"Inputs open at Act 5; at the workbench, Construction 30",exile:workbench,construction,30,keep,none,,#570
-mcwholidays,mcwholidays:green_candy_cane_slim,Green Candy Cane Slim,block,5,"Inputs open at Act 5; at the workbench, Construction 30",exile:workbench,construction,30,keep,none,,#570
-mcwholidays,mcwholidays:green_candy_cane_stairs,Green Candy Cane Stairs,block,5,"Inputs open at Act 5; at the workbench, Construction 30",exile:workbench,construction,30,keep,none,,#570
-mcwholidays,mcwholidays:green_cube_string_lights,Green Cube String Lights,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,keep,none,,#570
+mcwholidays,mcwholidays:green_candy_cane_block,Green Candy Cane Block,block,3,"Inputs open at Act 3; at the workbench, Construction 15",exile:workbench,construction,15,keep,none,,#570
+mcwholidays,mcwholidays:green_candy_cane_slab,Green Candy Cane Slab,block,3,"Inputs open at Act 3; at the workbench, Construction 15",exile:workbench,construction,15,keep,none,,#570
+mcwholidays,mcwholidays:green_candy_cane_slim,Green Candy Cane Slim,block,3,"Inputs open at Act 3; at the workbench, Construction 15",exile:workbench,construction,15,keep,none,,#570
+mcwholidays,mcwholidays:green_candy_cane_stairs,Green Candy Cane Stairs,block,3,"Inputs open at Act 3; at the workbench, Construction 15",exile:workbench,construction,15,keep,none,,#570
+mcwholidays,mcwholidays:green_cube_string_lights,Green Cube String Lights,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
 mcwholidays,mcwholidays:green_decorated_christmas_tree_base,Green Decorated Christmas Tree Base,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
 mcwholidays,mcwholidays:green_decorated_christmas_tree_bottom,Green Decorated Christmas Tree Bottom,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
 mcwholidays,mcwholidays:green_decorated_christmas_tree_middle,Green Decorated Christmas Tree Middle,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
 mcwholidays,mcwholidays:green_decorated_christmas_tree_top,Green Decorated Christmas Tree Top,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
 mcwholidays,mcwholidays:green_present,Green Present,block,0,Not offered: supplementaries:present_green does this job,,,,hide,datapack,supplementaries:present_green,"#570: same name as supplementaries:present_green, which the pack already offers; recipes off"
 mcwholidays,mcwholidays:green_stocking,Green Stocking,block,0,"Inputs open at Act 0; at the loom, Tailoring 1",exile:loom,tailoring,1,keep,none,,#570
-mcwholidays,mcwholidays:green_string_lights,Green String Lights,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,keep,none,,#570
-mcwholidays,mcwholidays:green_tiny_string_lights,Green Tiny String Lights,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,keep,none,,#570
+mcwholidays,mcwholidays:green_string_lights,Green String Lights,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
+mcwholidays,mcwholidays:green_tiny_string_lights,Green Tiny String Lights,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
 mcwholidays,mcwholidays:ground_skeleton,Ground Skeleton,block,0,"Inputs open at Act 0; at the masonry table, Construction 1",exile:masonry_table,construction,1,keep,none,,#570
 mcwholidays,mcwholidays:hanging_cobweb,Hanging Cobweb,block,0,Not offered: chipped:hanging_cobweb does this job,,,,hide,datapack,chipped:hanging_cobweb,"#570: same name as chipped:hanging_cobweb, which the pack already offers; recipes off"
 mcwholidays,mcwholidays:happy_ghost,Happy Ghost,block,0,"Inputs open at Act 0; at the loom, Tailoring 1",exile:loom,tailoring,1,keep,none,,#570
@@ -1868,12 +1869,12 @@ mcwholidays,mcwholidays:orange_balloon,Orange Balloon,block,0,"Inputs open at Ac
 mcwholidays,mcwholidays:orange_oak_leaves,Orange Oak Leaves,block,0,Not offered: chipped:orange_oak_leaves does this job,,,,hide,datapack,chipped:orange_oak_leaves,"#570: same name as chipped:orange_oak_leaves, which the pack already offers; recipes off"
 mcwholidays,mcwholidays:orange_oak_leaves_carpet,Orange Oak Leaves Carpet,block,0,"Inputs open at Act 0; at the workbench, Construction 1",exile:workbench,construction,1,recipe,datapack,,#570: recipe swaps an input the pack cut or hides
 mcwholidays,mcwholidays:orange_ornament,Orange Ornament,block,0,"Inputs open at Act 0; at the workbench, Construction 1",exile:workbench,construction,1,keep,none,,#570
-mcwholidays,mcwholidays:orn_blue_garland,Orn Blue Garland,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,recipe,datapack,,#570: recipe swaps an input the pack cut or hides; paced: material-acts
+mcwholidays,mcwholidays:orn_blue_garland,Orn Blue Garland,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,recipe,datapack,,#570: recipe swaps an input the pack cut or hides; paced: material-acts
 mcwholidays,mcwholidays:orn_blue_wavy_garland,Orn Blue Wavy Garland,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
-mcwholidays,mcwholidays:orn_golden_garland,Orn Golden Garland,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,recipe,datapack,,#570: recipe swaps an input the pack cut or hides; paced: material-acts
-mcwholidays,mcwholidays:orn_red_garland,Orn Red Garland,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,recipe,datapack,,#570: recipe swaps an input the pack cut or hides; paced: material-acts
+mcwholidays,mcwholidays:orn_golden_garland,Orn Golden Garland,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,recipe,datapack,,#570: recipe swaps an input the pack cut or hides; paced: material-acts
+mcwholidays,mcwholidays:orn_red_garland,Orn Red Garland,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,recipe,datapack,,#570: recipe swaps an input the pack cut or hides; paced: material-acts
 mcwholidays,mcwholidays:orn_red_wavy_garland,Orn Red Wavy Garland,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
-mcwholidays,mcwholidays:orn_silver_garland,Orn Silver Garland,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,recipe,datapack,,#570: recipe swaps an input the pack cut or hides; paced: material-acts
+mcwholidays,mcwholidays:orn_silver_garland,Orn Silver Garland,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,recipe,datapack,,#570: recipe swaps an input the pack cut or hides; paced: material-acts
 mcwholidays,mcwholidays:orn_silver_wavy_garland,Orn Silver Wavy Garland,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
 mcwholidays,mcwholidays:pile_of_oak_wood,Pile Of Oak Wood,block,0,"Inputs open at Act 0; at the carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,#570
 mcwholidays,mcwholidays:pile_of_spruce_wood,Pile Of Spruce Wood,block,1,"Inputs open at Act 1; at the carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,#570
@@ -1883,19 +1884,19 @@ mcwholidays,mcwholidays:pine_top,Pine Top,block,1,"Inputs open at Act 1; at the 
 mcwholidays,mcwholidays:present_doormat,Present Doormat,block,0,"Inputs open at Act 0; at the loom, Tailoring 1",exile:loom,tailoring,1,keep,none,,#570
 mcwholidays,mcwholidays:pumpkin_doormat,Pumpkin Doormat,block,0,"Inputs open at Act 0; at the loom, Tailoring 1",exile:loom,tailoring,1,keep,none,,#570
 mcwholidays,mcwholidays:pumpkin_wheelbarrow,Pumpkin Wheelbarrow,block,0,"Inputs open at Act 0; at the carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,#570
-mcwholidays,mcwholidays:purple_cube_string_lights,Purple Cube String Lights,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,keep,none,,#570
+mcwholidays,mcwholidays:purple_cube_string_lights,Purple Cube String Lights,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
 mcwholidays,mcwholidays:purple_decorated_christmas_tree_base,Purple Decorated Christmas Tree Base,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
 mcwholidays,mcwholidays:purple_decorated_christmas_tree_bottom,Purple Decorated Christmas Tree Bottom,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
 mcwholidays,mcwholidays:purple_decorated_christmas_tree_middle,Purple Decorated Christmas Tree Middle,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
 mcwholidays,mcwholidays:purple_decorated_christmas_tree_top,Purple Decorated Christmas Tree Top,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
 mcwholidays,mcwholidays:purple_present,Purple Present,block,0,Not offered: supplementaries:present_purple does this job,,,,hide,datapack,supplementaries:present_purple,"#570: same name as supplementaries:present_purple, which the pack already offers; recipes off"
-mcwholidays,mcwholidays:purple_string_lights,Purple String Lights,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,keep,none,,#570
-mcwholidays,mcwholidays:purple_tiny_string_lights,Purple Tiny String Lights,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,keep,none,,#570
-mcwholidays,mcwholidays:red_candy_cane_block,Red Candy Cane Block,block,5,"Inputs open at Act 5; at the workbench, Construction 30",exile:workbench,construction,30,recipe,datapack,,#570: recipe swaps an input the pack cut or hides
-mcwholidays,mcwholidays:red_candy_cane_slab,Red Candy Cane Slab,block,5,"Inputs open at Act 5; at the workbench, Construction 30",exile:workbench,construction,30,keep,none,,#570
-mcwholidays,mcwholidays:red_candy_cane_slim,Red Candy Cane Slim,block,5,"Inputs open at Act 5; at the workbench, Construction 30",exile:workbench,construction,30,keep,none,,#570
-mcwholidays,mcwholidays:red_candy_cane_stairs,Red Candy Cane Stairs,block,5,"Inputs open at Act 5; at the workbench, Construction 30",exile:workbench,construction,30,keep,none,,#570
-mcwholidays,mcwholidays:red_cube_string_lights,Red Cube String Lights,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,keep,none,,#570
+mcwholidays,mcwholidays:purple_string_lights,Purple String Lights,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
+mcwholidays,mcwholidays:purple_tiny_string_lights,Purple Tiny String Lights,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
+mcwholidays,mcwholidays:red_candy_cane_block,Red Candy Cane Block,block,3,"Inputs open at Act 3; at the workbench, Construction 15",exile:workbench,construction,15,recipe,datapack,,#570: recipe swaps an input the pack cut or hides
+mcwholidays,mcwholidays:red_candy_cane_slab,Red Candy Cane Slab,block,3,"Inputs open at Act 3; at the workbench, Construction 15",exile:workbench,construction,15,keep,none,,#570
+mcwholidays,mcwholidays:red_candy_cane_slim,Red Candy Cane Slim,block,3,"Inputs open at Act 3; at the workbench, Construction 15",exile:workbench,construction,15,keep,none,,#570
+mcwholidays,mcwholidays:red_candy_cane_stairs,Red Candy Cane Stairs,block,3,"Inputs open at Act 3; at the workbench, Construction 15",exile:workbench,construction,15,keep,none,,#570
+mcwholidays,mcwholidays:red_cube_string_lights,Red Cube String Lights,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
 mcwholidays,mcwholidays:red_decorated_christmas_tree_base,Red Decorated Christmas Tree Base,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
 mcwholidays,mcwholidays:red_decorated_christmas_tree_bottom,Red Decorated Christmas Tree Bottom,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
 mcwholidays,mcwholidays:red_decorated_christmas_tree_middle,Red Decorated Christmas Tree Middle,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
@@ -1904,8 +1905,8 @@ mcwholidays,mcwholidays:red_oak_leaves,Red Oak Leaves,block,0,Not offered: chipp
 mcwholidays,mcwholidays:red_oak_leaves_carpet,Red Oak Leaves Carpet,block,0,"Inputs open at Act 0; at the workbench, Construction 1",exile:workbench,construction,1,recipe,datapack,,#570: recipe swaps an input the pack cut or hides
 mcwholidays,mcwholidays:red_present,Red Present,block,0,Not offered: supplementaries:present_red does this job,,,,hide,datapack,supplementaries:present_red,"#570: same name as supplementaries:present_red, which the pack already offers; recipes off"
 mcwholidays,mcwholidays:red_stocking,Red Stocking,block,0,"Inputs open at Act 0; at the loom, Tailoring 1",exile:loom,tailoring,1,keep,none,,#570
-mcwholidays,mcwholidays:red_string_lights,Red String Lights,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,keep,none,,#570
-mcwholidays,mcwholidays:red_tiny_string_lights,Red Tiny String Lights,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,keep,none,,#570
+mcwholidays,mcwholidays:red_string_lights,Red String Lights,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
+mcwholidays,mcwholidays:red_tiny_string_lights,Red Tiny String Lights,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
 mcwholidays,mcwholidays:reindeer_doormat,Reindeer Doormat,block,0,"Inputs open at Act 0; at the loom, Tailoring 1",exile:loom,tailoring,1,keep,none,,#570
 mcwholidays,mcwholidays:santa_hat_wall_deco,Santa Hat Wall Deco,block,0,"Inputs open at Act 0; at the loom, Tailoring 1",exile:loom,tailoring,1,keep,none,,#570
 mcwholidays,mcwholidays:scarecrow,Scarecrow,block,0,"Inputs open at Act 0; at the loom, Tailoring 1",exile:loom,tailoring,1,keep,none,,#570
@@ -1932,46 +1933,46 @@ mcwholidays,mcwholidays:tall_gravestone,Tall Gravestone,block,0,"Inputs open at 
 mcwholidays,mcwholidays:tree_doormat,Tree Doormat,block,0,"Inputs open at Act 0; at the loom, Tailoring 1",exile:loom,tailoring,1,keep,none,,#570
 mcwholidays,mcwholidays:unmeltable_snow,Unmeltable Snow,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
 mcwholidays,mcwholidays:wavy_garland,Wavy Garland,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
-mcwholidays,mcwholidays:wavy_garland_blue_lights,Wavy Garland Blue Lights,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,keep,none,,#570
-mcwholidays,mcwholidays:wavy_garland_colorful_lights,Wavy Garland Colorful Lights,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,keep,none,,#570
-mcwholidays,mcwholidays:wavy_garland_green_lights,Wavy Garland Green Lights,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,keep,none,,#570
-mcwholidays,mcwholidays:wavy_garland_purple_lights,Wavy Garland Purple Lights,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,keep,none,,#570
-mcwholidays,mcwholidays:wavy_garland_red_lights,Wavy Garland Red Lights,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,keep,none,,#570
-mcwholidays,mcwholidays:wavy_garland_yellow_lights,Wavy Garland Yellow Lights,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,keep,none,,#570
+mcwholidays,mcwholidays:wavy_garland_blue_lights,Wavy Garland Blue Lights,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
+mcwholidays,mcwholidays:wavy_garland_colorful_lights,Wavy Garland Colorful Lights,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
+mcwholidays,mcwholidays:wavy_garland_green_lights,Wavy Garland Green Lights,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
+mcwholidays,mcwholidays:wavy_garland_purple_lights,Wavy Garland Purple Lights,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
+mcwholidays,mcwholidays:wavy_garland_red_lights,Wavy Garland Red Lights,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
+mcwholidays,mcwholidays:wavy_garland_yellow_lights,Wavy Garland Yellow Lights,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
 mcwholidays,mcwholidays:white_balloon,White Balloon,block,0,"Inputs open at Act 0; at the workbench, Construction 1",exile:workbench,construction,1,keep,none,,#570
-mcwholidays,mcwholidays:white_garland_blue_lights,White Garland Blue Lights,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,keep,none,,#570
-mcwholidays,mcwholidays:white_garland_colorful_lights,White Garland Colorful Lights,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,keep,none,,#570
-mcwholidays,mcwholidays:white_garland_green_lights,White Garland Green Lights,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,keep,none,,#570
-mcwholidays,mcwholidays:white_garland_purple_lights,White Garland Purple Lights,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,keep,none,,#570
-mcwholidays,mcwholidays:white_garland_red_lights,White Garland Red Lights,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,keep,none,,#570
-mcwholidays,mcwholidays:white_garland_yellow_lights,White Garland Yellow Lights,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,keep,none,,#570
+mcwholidays,mcwholidays:white_garland_blue_lights,White Garland Blue Lights,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
+mcwholidays,mcwholidays:white_garland_colorful_lights,White Garland Colorful Lights,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
+mcwholidays,mcwholidays:white_garland_green_lights,White Garland Green Lights,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
+mcwholidays,mcwholidays:white_garland_purple_lights,White Garland Purple Lights,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
+mcwholidays,mcwholidays:white_garland_red_lights,White Garland Red Lights,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
+mcwholidays,mcwholidays:white_garland_yellow_lights,White Garland Yellow Lights,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
 mcwholidays,mcwholidays:white_stocking,White Stocking,block,0,"Inputs open at Act 0; at the loom, Tailoring 1",exile:loom,tailoring,1,keep,none,,#570
-mcwholidays,mcwholidays:white_wavy_garland_blue_lights,White Wavy Garland Blue Lights,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,keep,none,,#570
-mcwholidays,mcwholidays:white_wavy_garland_colorful_lights,White Wavy Garland Colorful Lights,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,keep,none,,#570
-mcwholidays,mcwholidays:white_wavy_garland_green_lights,White Wavy Garland Green Lights,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,keep,none,,#570
-mcwholidays,mcwholidays:white_wavy_garland_purple_lights,White Wavy Garland Purple Lights,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,keep,none,,#570
-mcwholidays,mcwholidays:white_wavy_garland_red_lights,White Wavy Garland Red Lights,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,keep,none,,#570
-mcwholidays,mcwholidays:white_wavy_garland_yellow_lights,White Wavy Garland Yellow Lights,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,keep,none,,#570
+mcwholidays,mcwholidays:white_wavy_garland_blue_lights,White Wavy Garland Blue Lights,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
+mcwholidays,mcwholidays:white_wavy_garland_colorful_lights,White Wavy Garland Colorful Lights,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
+mcwholidays,mcwholidays:white_wavy_garland_green_lights,White Wavy Garland Green Lights,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
+mcwholidays,mcwholidays:white_wavy_garland_purple_lights,White Wavy Garland Purple Lights,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
+mcwholidays,mcwholidays:white_wavy_garland_red_lights,White Wavy Garland Red Lights,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
+mcwholidays,mcwholidays:white_wavy_garland_yellow_lights,White Wavy Garland Yellow Lights,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
 mcwholidays,mcwholidays:witch_cauldron,Witch Cauldron,block,1,"Inputs open at Act 1; at the forge, Smithing 5",exile:forge,smithing,5,recipe,datapack,,#570: recipe swaps an input the pack cut or hides
 mcwholidays,mcwholidays:witch_hat,Witch Hat,block,2,"Inputs open at Act 2; at the loom, Tailoring 10",exile:loom,tailoring,10,keep,none,,#570
 mcwholidays,mcwholidays:witch_hat_wall_deco_1,Witch Hat Wall Deco,block,0,"Inputs open at Act 0; at the loom, Tailoring 1",exile:loom,tailoring,1,keep,none,,#570
 mcwholidays,mcwholidays:witch_hat_wall_deco_2,Witch Hat Wall Deco 2,block,0,"Inputs open at Act 0; at the loom, Tailoring 1",exile:loom,tailoring,1,keep,none,,#570
 mcwholidays,mcwholidays:wooden_cross,Wooden Cross,block,0,"Inputs open at Act 0; at the carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,#570
 mcwholidays,mcwholidays:wooden_sled,Wooden Sled,block,1,"Inputs open at Act 1; at the carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,#570
-mcwholidays,mcwholidays:yellow_candy_cane_block,Yellow Candy Cane Block,block,5,"Inputs open at Act 5; at the workbench, Construction 30",exile:workbench,construction,30,keep,none,,#570
-mcwholidays,mcwholidays:yellow_candy_cane_slab,Yellow Candy Cane Slab,block,5,"Inputs open at Act 5; at the workbench, Construction 30",exile:workbench,construction,30,keep,none,,#570
-mcwholidays,mcwholidays:yellow_candy_cane_slim,Yellow Candy Cane Slim,block,5,"Inputs open at Act 5; at the workbench, Construction 30",exile:workbench,construction,30,keep,none,,#570
-mcwholidays,mcwholidays:yellow_candy_cane_stairs,Yellow Candy Cane Stairs,block,5,"Inputs open at Act 5; at the workbench, Construction 30",exile:workbench,construction,30,keep,none,,#570
-mcwholidays,mcwholidays:yellow_cube_string_lights,Yellow Cube String Lights,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,keep,none,,#570
+mcwholidays,mcwholidays:yellow_candy_cane_block,Yellow Candy Cane Block,block,3,"Inputs open at Act 3; at the workbench, Construction 15",exile:workbench,construction,15,keep,none,,#570
+mcwholidays,mcwholidays:yellow_candy_cane_slab,Yellow Candy Cane Slab,block,3,"Inputs open at Act 3; at the workbench, Construction 15",exile:workbench,construction,15,keep,none,,#570
+mcwholidays,mcwholidays:yellow_candy_cane_slim,Yellow Candy Cane Slim,block,3,"Inputs open at Act 3; at the workbench, Construction 15",exile:workbench,construction,15,keep,none,,#570
+mcwholidays,mcwholidays:yellow_candy_cane_stairs,Yellow Candy Cane Stairs,block,3,"Inputs open at Act 3; at the workbench, Construction 15",exile:workbench,construction,15,keep,none,,#570
+mcwholidays,mcwholidays:yellow_cube_string_lights,Yellow Cube String Lights,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
 mcwholidays,mcwholidays:yellow_decorated_christmas_tree_base,Yellow Decorated Christmas Tree Base,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
 mcwholidays,mcwholidays:yellow_decorated_christmas_tree_bottom,Yellow Decorated Christmas Tree Bottom,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
 mcwholidays,mcwholidays:yellow_decorated_christmas_tree_middle,Yellow Decorated Christmas Tree Middle,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
 mcwholidays,mcwholidays:yellow_decorated_christmas_tree_top,Yellow Decorated Christmas Tree Top,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
 mcwholidays,mcwholidays:yellow_present,Yellow Present,block,0,Not offered: supplementaries:present_yellow does this job,,,,hide,datapack,supplementaries:present_yellow,"#570: same name as supplementaries:present_yellow, which the pack already offers; recipes off"
-mcwholidays,mcwholidays:yellow_string_lights,Yellow String Lights,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,keep,none,,#570
-mcwholidays,mcwholidays:yellow_tiny_string_lights,Yellow Tiny String Lights,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,keep,none,,#570
+mcwholidays,mcwholidays:yellow_string_lights,Yellow String Lights,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
+mcwholidays,mcwholidays:yellow_tiny_string_lights,Yellow Tiny String Lights,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
 mcwlights,mcwlights:*,Macaw's Lights and Lamps,block,1,"Inputs open at Act 1; at the forge, Smithing 5",exile:forge,smithing,5,keep,none,,"#570: catch-all; the rows below set each material and every exception; Coverage (#1403): per-wood pieces for the 11 vanilla woods (10 for one, no bamboo), lamps in 16 colours, metal pieces in three metals; Every Compat makes the ceiling fan light for 54 modded woods. Whole"
-mcwlights,mcwlights:oak_*,Macaw's Lights and Lamps: oak,block,4,"Inputs open at Act 4; at the carpentry bench, Construction 22",exile:carpentry_bench,construction,22,keep,none,,#570
+mcwlights,mcwlights:oak_*,Macaw's Lights and Lamps: oak,block,1,"Inputs open at Act 1; at the carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,#570
 mcwlights,mcwlights:red_*,Macaw's Lights and Lamps: red,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,recipe,datapack,,#570
 mcwlights,mcwlights:blue_*,Macaw's Lights and Lamps: blue,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,recipe,datapack,,#570
 mcwlights,mcwlights:cyan_*,Macaw's Lights and Lamps: cyan,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,recipe,datapack,,#570
@@ -1980,25 +1981,25 @@ mcwlights,mcwlights:iron_*,Macaw's Lights and Lamps: iron,block,1,"Inputs open a
 mcwlights,mcwlights:lime_*,Macaw's Lights and Lamps: lime,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,recipe,datapack,,#570
 mcwlights,mcwlights:pink_*,Macaw's Lights and Lamps: pink,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,recipe,datapack,,#570
 mcwlights,mcwlights:soul_*,Macaw's Lights and Lamps: soul,block,4,"Inputs open at Act 4; at the forge, Smithing 22",exile:forge,smithing,22,keep,none,,#570
-mcwlights,mcwlights:birch_*,Macaw's Lights and Lamps: birch,block,4,"Inputs open at Act 4; at the carpentry bench, Construction 22",exile:carpentry_bench,construction,22,keep,none,,#570
+mcwlights,mcwlights:birch_*,Macaw's Lights and Lamps: birch,block,1,"Inputs open at Act 1; at the carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,#570
 mcwlights,mcwlights:*_birch_*,Macaw's Lights and Lamps: birch,block,4,"Inputs open at Act 4; at the carpentry bench, Construction 22",exile:carpentry_bench,construction,22,keep,none,,#570
 mcwlights,mcwlights:black_*,Macaw's Lights and Lamps: black,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,recipe,datapack,,#570
 mcwlights,mcwlights:brown_*,Macaw's Lights and Lamps: brown,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,recipe,datapack,,#570
 mcwlights,mcwlights:green_*,Macaw's Lights and Lamps: green,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,recipe,datapack,,#570
 mcwlights,mcwlights:white_*,Macaw's Lights and Lamps: white,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,recipe,datapack,,#570
-mcwlights,mcwlights:acacia_*,Macaw's Lights and Lamps: acacia,block,4,"Inputs open at Act 4; at the carpentry bench, Construction 22",exile:carpentry_bench,construction,22,keep,none,,#570
+mcwlights,mcwlights:acacia_*,Macaw's Lights and Lamps: acacia,block,1,"Inputs open at Act 1; at the carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,#570
 mcwlights,mcwlights:*_acacia_*,Macaw's Lights and Lamps: acacia,block,4,"Inputs open at Act 4; at the carpentry bench, Construction 22",exile:carpentry_bench,construction,22,keep,none,,#570
 mcwlights,mcwlights:bamboo_*,Macaw's Lights and Lamps: bamboo,block,1,"Inputs open at Act 1; at the carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,#570
 mcwlights,mcwlights:*_bamboo_*,Macaw's Lights and Lamps: bamboo,block,1,"Inputs open at Act 1; at the carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,#570
-mcwlights,mcwlights:cherry_*,Macaw's Lights and Lamps: cherry,block,4,"Inputs open at Act 4; at the carpentry bench, Construction 22",exile:carpentry_bench,construction,22,keep,none,,#570
+mcwlights,mcwlights:cherry_*,Macaw's Lights and Lamps: cherry,block,1,"Inputs open at Act 1; at the carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,#570
 mcwlights,mcwlights:*_cherry_*,Macaw's Lights and Lamps: cherry,block,4,"Inputs open at Act 4; at the carpentry bench, Construction 22",exile:carpentry_bench,construction,22,keep,none,,#570
 mcwlights,mcwlights:copper_*,Macaw's Lights and Lamps: copper,block,0,"Inputs open at Act 0; at the forge, Smithing 1",exile:forge,smithing,1,keep,none,,#570
 mcwlights,mcwlights:golden_*,Macaw's Lights and Lamps: golden,block,2,"Inputs open at Act 2; at the forge, Smithing 10",exile:forge,smithing,10,keep,none,,#570
-mcwlights,mcwlights:jungle_*,Macaw's Lights and Lamps: jungle,block,4,"Inputs open at Act 4; at the carpentry bench, Construction 22",exile:carpentry_bench,construction,22,keep,none,,#570
+mcwlights,mcwlights:jungle_*,Macaw's Lights and Lamps: jungle,block,1,"Inputs open at Act 1; at the carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,#570
 mcwlights,mcwlights:*_jungle_*,Macaw's Lights and Lamps: jungle,block,4,"Inputs open at Act 4; at the carpentry bench, Construction 22",exile:carpentry_bench,construction,22,keep,none,,#570
 mcwlights,mcwlights:orange_*,Macaw's Lights and Lamps: orange,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,recipe,datapack,,#570
 mcwlights,mcwlights:purple_*,Macaw's Lights and Lamps: purple,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,recipe,datapack,,#570
-mcwlights,mcwlights:spruce_*,Macaw's Lights and Lamps: spruce,block,4,"Inputs open at Act 4; at the carpentry bench, Construction 22",exile:carpentry_bench,construction,22,keep,none,,#570
+mcwlights,mcwlights:spruce_*,Macaw's Lights and Lamps: spruce,block,1,"Inputs open at Act 1; at the carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,#570
 mcwlights,mcwlights:*_spruce_*,Macaw's Lights and Lamps: spruce,block,4,"Inputs open at Act 4; at the carpentry bench, Construction 22",exile:carpentry_bench,construction,22,keep,none,,#570
 mcwlights,mcwlights:warped_*,Macaw's Lights and Lamps: warped,block,4,"Inputs open at Act 4; at the carpentry bench, Construction 22",exile:carpentry_bench,construction,22,keep,none,,#570
 mcwlights,mcwlights:*_warped_*,Macaw's Lights and Lamps: warped,block,4,"Inputs open at Act 4; at the carpentry bench, Construction 22",exile:carpentry_bench,construction,22,keep,none,,#570
@@ -2006,9 +2007,9 @@ mcwlights,mcwlights:yellow_*,Macaw's Lights and Lamps: yellow,block,4,"Inputs op
 mcwlights,mcwlights:crimson_*,Macaw's Lights and Lamps: crimson,block,4,"Inputs open at Act 4; at the carpentry bench, Construction 22",exile:carpentry_bench,construction,22,keep,none,,#570
 mcwlights,mcwlights:*_crimson_*,Macaw's Lights and Lamps: crimson,block,4,"Inputs open at Act 4; at the carpentry bench, Construction 22",exile:carpentry_bench,construction,22,keep,none,,#570
 mcwlights,mcwlights:magenta_*,Macaw's Lights and Lamps: magenta,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,recipe,datapack,,#570
-mcwlights,mcwlights:dark_oak_*,Macaw's Lights and Lamps: dark oak,block,4,"Inputs open at Act 4; at the carpentry bench, Construction 22",exile:carpentry_bench,construction,22,keep,none,,#570
+mcwlights,mcwlights:dark_oak_*,Macaw's Lights and Lamps: dark oak,block,1,"Inputs open at Act 1; at the carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,#570
 mcwlights,mcwlights:*_dark_oak_*,Macaw's Lights and Lamps: dark oak,block,4,"Inputs open at Act 4; at the carpentry bench, Construction 22",exile:carpentry_bench,construction,22,keep,none,,#570
-mcwlights,mcwlights:mangrove_*,Macaw's Lights and Lamps: mangrove,block,4,"Inputs open at Act 4; at the carpentry bench, Construction 22",exile:carpentry_bench,construction,22,keep,none,,#570
+mcwlights,mcwlights:mangrove_*,Macaw's Lights and Lamps: mangrove,block,1,"Inputs open at Act 1; at the carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,#570
 mcwlights,mcwlights:*_mangrove_*,Macaw's Lights and Lamps: mangrove,block,4,"Inputs open at Act 4; at the carpentry bench, Construction 22",exile:carpentry_bench,construction,22,keep,none,,#570
 mcwlights,mcwlights:light_blue_*,Macaw's Lights and Lamps: light blue,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,recipe,datapack,,#570
 mcwlights,mcwlights:light_gray_*,Macaw's Lights and Lamps: light gray,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,recipe,datapack,,#570
@@ -2021,11 +2022,11 @@ mcwlights,mcwlights:blue_paper_lamp,Blue Paper Lamp,block,0,"Inputs open at Act 
 mcwlights,mcwlights:brown_lamp,Brown Lamp,block,0,"Another look of a crafted piece (looks.json): made from it at a Chipped bench, Construction 1",chipped:carpenters_table,construction,1,recipe,datapack,,"#570: one job, one recipe (looks.py); its own recipe is off"
 mcwlights,mcwlights:brown_paper_lamp,Brown Paper Lamp,block,0,"Inputs open at Act 0; at the workbench, Construction 1",exile:workbench,construction,1,keep,none,,#570
 mcwlights,mcwlights:cherry_tiki_torch,Cherry Tiki Torch,block,1,"Inputs open at Act 1; at the carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,#570
-mcwlights,mcwlights:covered_garden_light,Covered Garden Light,block,4,"Inputs open at Act 4; at the forge, Smithing 22",exile:forge,smithing,22,keep,none,,#570
+mcwlights,mcwlights:covered_garden_light,Covered Garden Light,block,1,"Inputs open at Act 1; at the forge, Smithing 5",exile:forge,smithing,5,keep,none,,#570
 mcwlights,mcwlights:cyan_lamp,Cyan Lamp,block,0,"Another look of a crafted piece (looks.json): made from it at a Chipped bench, Construction 1",chipped:carpenters_table,construction,1,recipe,datapack,,"#570: one job, one recipe (looks.py); its own recipe is off"
 mcwlights,mcwlights:cyan_paper_lamp,Cyan Paper Lamp,block,0,"Inputs open at Act 0; at the workbench, Construction 1",exile:workbench,construction,1,keep,none,,#570
 mcwlights,mcwlights:dark_oak_tiki_torch,Dark Oak Tiki Torch,block,1,"Inputs open at Act 1; at the carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,#570
-mcwlights,mcwlights:garden_light,Garden Light,block,4,"Inputs open at Act 4; at the forge, Smithing 22",exile:forge,smithing,22,keep,none,,#570
+mcwlights,mcwlights:garden_light,Garden Light,block,1,"Inputs open at Act 1; at the forge, Smithing 5",exile:forge,smithing,5,keep,none,,#570
 mcwlights,mcwlights:glowstone_slab,Glowstone Slab,block,4,"Inputs open at Act 4; at the masonry table, Construction 22",exile:masonry_table,construction,22,keep,none,,#570
 mcwlights,mcwlights:gray_lamp,Gray Lamp,block,0,"Another look of a crafted piece (looks.json): made from it at a Chipped bench, Construction 1",chipped:carpenters_table,construction,1,recipe,datapack,,"#570: one job, one recipe (looks.py); its own recipe is off"
 mcwlights,mcwlights:gray_paper_lamp,Gray Paper Lamp,block,0,"Inputs open at Act 0; at the workbench, Construction 1",exile:workbench,construction,1,keep,none,,#570
@@ -2051,7 +2052,7 @@ mcwlights,mcwlights:purple_paper_lamp,Purple Paper Lamp,block,0,"Inputs open at 
 mcwlights,mcwlights:red_lamp,Red Lamp,block,0,"Another look of a crafted piece (looks.json): made from it at a Chipped bench, Construction 1",chipped:carpenters_table,construction,1,recipe,datapack,,"#570: one job, one recipe (looks.py); its own recipe is off"
 mcwlights,mcwlights:red_paper_lamp,Red Paper Lamp,block,0,"Inputs open at Act 0; at the workbench, Construction 1",exile:workbench,construction,1,keep,none,,#570
 mcwlights,mcwlights:redstone_lamp_slab,Redstone Lamp Slab,block,0,Not offered: light_bulb_addon_create_crafts_and__addions:industrial_lamp does this job,,,,hide,datapack,light_bulb_addon_create_crafts_and__addions:industrial_lamp,#570: the redstone lamp is cut (lamps run on FE); recipes off
-mcwlights,mcwlights:round_garden_light,Round Garden Light,block,4,"Inputs open at Act 4; at the forge, Smithing 22",exile:forge,smithing,22,keep,none,,#570
+mcwlights,mcwlights:round_garden_light,Round Garden Light,block,1,"Inputs open at Act 1; at the forge, Smithing 5",exile:forge,smithing,5,keep,none,,#570
 mcwlights,mcwlights:rustic_torch,Rustic Torch,block,1,"Inputs open at Act 1; at the workbench, Construction 5",exile:workbench,construction,5,keep,none,,#570
 mcwlights,mcwlights:sea_lantern_slab,Sea Lantern Slab,block,3,"Inputs open at Act 3; at the masonry table, Construction 15",exile:masonry_table,construction,15,keep,none,,#570
 mcwlights,mcwlights:shroomlight_slab,Shroomlight Slab,block,4,"Inputs open at Act 4; at the masonry table, Construction 22",exile:masonry_table,construction,22,keep,none,,#570
@@ -2059,9 +2060,9 @@ mcwlights,mcwlights:soul_bamboo_tiki_torch,Soul Bamboo Tiki Torch,block,4,"Input
 mcwlights,mcwlights:soul_oak_tiki_torch,Soul Oak Tiki Torch,block,4,"Inputs open at Act 4; at the carpentry bench, Construction 22",exile:carpentry_bench,construction,22,keep,none,,#570
 mcwlights,mcwlights:spruce_tiki_torch,Spruce Tiki Torch,block,1,"Inputs open at Act 1; at the carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,#570
 mcwlights,mcwlights:square_wall_lamp,Square Wall Lamp,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,recipe,datapack,,#570: recipe swaps an input the pack cut or hides
-mcwlights,mcwlights:striped_garden_light,Striped Garden Light,block,4,"Inputs open at Act 4; at the forge, Smithing 22",exile:forge,smithing,22,keep,none,,#570
-mcwlights,mcwlights:thin_garden_light,Thin Garden Light,block,4,"Inputs open at Act 4; at the forge, Smithing 22",exile:forge,smithing,22,keep,none,,#570
-mcwlights,mcwlights:tower_garden_light,Tower Garden Light,block,4,"Inputs open at Act 4; at the forge, Smithing 22",exile:forge,smithing,22,keep,none,,#570
+mcwlights,mcwlights:striped_garden_light,Striped Garden Light,block,1,"Inputs open at Act 1; at the forge, Smithing 5",exile:forge,smithing,5,keep,none,,#570
+mcwlights,mcwlights:thin_garden_light,Thin Garden Light,block,1,"Inputs open at Act 1; at the forge, Smithing 5",exile:forge,smithing,5,keep,none,,#570
+mcwlights,mcwlights:tower_garden_light,Tower Garden Light,block,1,"Inputs open at Act 1; at the forge, Smithing 5",exile:forge,smithing,5,keep,none,,#570
 mcwlights,mcwlights:wall_lamp,Wall Lamp,block,4,"Inputs open at Act 4; at the workbench, Construction 22",exile:workbench,construction,22,recipe,datapack,,#570: recipe swaps an input the pack cut or hides
 mcwlights,mcwlights:wall_lantern,Wall Lantern,block,0,Not offered: minecraft:lantern does this job,,,,hide,datapack,minecraft:lantern,#570: Amendments hangs any lantern on a wall; recipes off
 mcwlights,mcwlights:white_lamp,White Lamp,block,0,"Another look of a crafted piece (looks.json): made from it at a Chipped bench, Construction 1",chipped:carpenters_table,construction,1,recipe,datapack,,"#570: one job, one recipe (looks.py); its own recipe is off"

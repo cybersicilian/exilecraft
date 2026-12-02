@@ -19,8 +19,9 @@ templates belong to the gear family, so this ledger has no rows for them.
   - Create: Let The Adventure Begin adds Create items to the mineshaft, bastion-treasure, buried-treasure,
     cartographer and fishing tables. My rewrites start from its versions.
   - Incendium's `minecraft:dispenser` uses a bow. My dispenser recipe replaces it.
-  - Oritech's `blocks/jungle_leaves` adds bananas. The pack's table is NeoForge's plus that pool, and since 1 Dec
-    (#1403) the pool gives `fishofthieves:banana`, the pack's one banana.
+  - Oritech's `blocks/jungle_leaves` adds bananas. The pack's table is NeoForge's, without that pool since Ian's card
+    of 1 Dec (#1403, "Alex's Mobs' banana"): Alex's loot modifier `alexsmobs:banana_drop` already adds the pack's one
+    banana to this table, so the pool would be a second roll for it.
 - **Already done elsewhere**, recorded here and not redone:
   - Exile Core: no vanilla XP (`VanillaXpRemoval`) and no brewing-stand recipe (Core's
     `data/minecraft/recipe/brewing_stand.json`).
@@ -402,3 +403,13 @@ Redstone blocks are removed or run on electricity, and the Block of Redstone is 
   becomes glowstone); Tinkers' melting lists drop them. All 78 recipe files come from
   `tools/progression/generators/vanilla/redstone_electric.py --index DIR` (idempotent; `--check`).
 - Rotation to FE and back stays Crafts & Additions' alternator and electric motor (Ian: no per-machine electric input).
+
+## One sunflower (Ian, 2026-12-01, by card; #1403)
+
+"Vanilla's, Spawn's as a crop." `minecraft:sunflower` is the pack's sunflower: 13 live recipes take it by id (yellow
+dye three ways, cooking oil, sunny quartz, the Teru Teru Bozu, Botania's flower cycle, the hummingbird feeder, three
+Hexalia recipes, the sunshine sugar bun and Spawn's seeds) and ten more by tag. Two mods had taken its patch out of
+sunflower plains, the only biome that lists `minecraft:patch_sunflower`: Spawn swapped it for its own crop and Blooming
+Nature removed it for its own flower. Both are undone by data at the mods' own ids (fauna.md, letsdo.md), so the
+vanilla patch generates again at vanilla's rate. Restoring it cannot make a feature-order cycle: no other biome lists
+it. Not booted.

@@ -20,7 +20,7 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Step 13: deeds earn epithets (three sieges taken: the Breaker; a contest won in defence: the Unbowed), and the
+ * Step 15: deeds earn epithets (three sieges taken: the Breaker; a contest won in defence: the Unbowed), and the
  * season's events are budgeted so each realm has at most {@code majorsPerRealm} major (told) events; the rest are
  * quieted just below the major line. Rumours spread for salience/10 seasons in the glue.
  */

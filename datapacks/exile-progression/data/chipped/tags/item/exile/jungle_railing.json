@@ -12,6 +12,10 @@
     {
       "id": "mcwstairs:jungle_railing",
       "required": false
+    },
+    {
+      "id": "twilightforest:jungle_banister",
+      "required": false
     }
   ]
 }

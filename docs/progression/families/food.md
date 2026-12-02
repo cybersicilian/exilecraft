@@ -507,4 +507,48 @@ ingredients, stations and food values. Create Cafe's mango and peach tea are flu
 
 Open: two lemons (Cultural Delights' tree and Fruits Delight's bush), two bananas, two clam chowders and two
 blueberries each need a ledger outside this family or a loot table of Exile Core's; six of Farmer's Spell's drinks have
-calories between 20,470 and 81,500 in `exile/foods/farmers_spell.json`.
+calories between 20,470 and 81,500 in `exile/foods/farmers_spell.json`. (The lemons and bananas are settled below.)
+
+## One banana, one lemon, 1 Dec 2026 (#1403, Ian's cards)
+
+Ian answered two of the open look-alikes by card. The sunflower's side is in `letsdo.md`, `fauna.md` and `vanilla.md`.
+
+- **The banana is Alex's Mobs'** ("Alex's Mobs' banana"). `fishofthieves:banana` is a `merge` row into
+  `alexsmobs:banana` (fauna's row has the verb), as `oritech:banana` is (late-tech). The banana plant still grows on
+  its island and in sparse jungle, and its ripe clusters give Alex's banana
+  (`data/fishofthieves/loot_table/blocks/ripe_banana_cluster.json` and `ripe_banana_cluster_plant.json`). The seapost
+  barrel rolls it, and the two chest pools Fish of Thieves adds in code (shipwreck supply and jungle temple,
+  `FOTLootManager`) are swapped by a loot modifier, `data/fishofthieves/loot_modifiers/one_banana.json` (Mantle's
+  `replace_item`, registered in the pack's `global_loot_modifiers.json`). The food row is the one in
+  `exile/foods/alexsmobs.json`; `foods/fishofthieves.json` held only the banana and is gone. No recipe took a banana by
+  id: the sliced banana takes `#alexsmobs:bananas`, Create Cafe's banana tea `#c:foods/banana` or `#c:fruits/banana`.
+- **The lemon grows on the tree** ("One lemon, on the tree, and move the lemon slice to that lemon"). The kept id is
+  `fruitsdelight:lemon`: the Dynamic Trees lemon's fruit block drops it (Exile Core
+  `loot_table/blocks/lemon_fruit.json`), and it is still the lemon the board cuts into the slice. Fruits Delight
+  names its lemon in code and in data only it reads (a chest-find loot modifier, a wandering-trader offer, and
+  `#c:foods/fruits/lemon` under the slice, jam, tart, cookie and juice), while Cultural Delights' lemon was named only
+  by the tree's fruit table and its crate, so moving the tree's drop left nothing behind. `culturaldelights:lemon`
+  and `culturaldelights:lemon_crate` are `merge` rows (their two crate recipes are off), the produce commodity tag
+  names the kept lemon, and `culturaldelights:fruiting_lemon_leaves`, which nothing has placed since #812, is hidden.
+- **The lemon bush is cut**: `fruitsdelight:lemon_tree`, `fruitsdelight:lemon_seeds`, the wild patches
+  (`data/fruitsdelight/neoforge/biome_modifier/lemon.json`, off like the apple and cranberry beside it) and the grid
+  recipe that turned a lemon into seeds (`recipe_rules/loose_orchard.json`). The cutting board gives four slices and
+  no seed (`data/fruitsdelight/recipe/cutting/lemon.json`); the tree grows from its own pip.
+- **The lemon is Act 2 now, and the jams with it.** Every Fruits Delight jam takes a lemon slice in both of its
+  recipes, so the 21 jams (chorus jam stays Act 8), their blocks, the jellos, jam bread, the hawberry roll, mango
+  salad and fig pudding move from Act 1 to Act 2, with the lemon slice, juice, tart and cookie. The jams and the
+  lemon's own dishes have exact rows: `act_audit.py` reads the first glob that matches an id, `build.py` the last.
+  Bakery's pudding stays Act 1 (chocolate jam). Cultural Delights' lemonade, muffin, liqueur, mojito and margarita
+  were Act 2 already and Create Cafe's lemon tea Act 3.
+- **Food rows.** Fruits Delight's lemon row stays (80 kcal); Cultural Delights' (20 kcal) is removed with the merge.
+
+Defaults to overrule: a cut lemon gives no pip (it could give one `exile_core:lemon_seed`); a lemon can still turn up
+in a village, igloo or shipwreck chest (Fruits Delight's `chest_fruits_and_saplings` modifier, one roll in twenty, one
+item of sixteen) or in a wandering trader's offer before the player reaches a savanna.
+
+Outside this family's files, for whoever holds them: `tools/progression/generators/nature/dt_woods/culturaldelights.json`
+still says the lemon fruit's item is `culturaldelights:lemon`, so a rerun of `dt_species.py` would write the old drop
+back, and `trees/exile_core/fruits/lemon.json` (`item_stack`, the fruit block's pick) still names it;
+`tools/bestiary/flora.csv` line 192 and `taxonomy/flora/fruitsdelight.json` name the cut bush and seeds as the Lemon
+species; `exile/skill_xp/fruitsdelight.json` still has the bush. Create Cafe's four syrups (banana, raspberry,
+strawberry, vanilla) read `neoforge:fruits/*` tags that nothing fills, so they cannot be mixed.

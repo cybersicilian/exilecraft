@@ -43,6 +43,30 @@ class BoundarySeaTest {
     }
 
     @Test
+    void theFoundryStandsOnLand() {
+        BoundarySea s = BoundarySea.parse(JsonParser.parseString("{\"sphere_radius\": 3189, \"width\": 256, "
+                + "\"home\": {\"radius\": 384, \"shore\": 640, \"continentalness\": 0.2}}").getAsJsonObject(), 10000);
+        assertEquals(0.2, s.continents(-0.6, 0, 0), 1e-9, "deep sea at the Foundry is lifted to inland");
+        assertEquals(0.2, s.continents(-0.6, 300, 200), 1e-9, "all the way to the home land's radius");
+        assertEquals(0.7, s.continents(0.7, 100, 0), 1e-9, "higher ground keeps its own");
+        assertEquals(-0.2, s.continents(-0.6, 704, 0), 1e-9, "halfway through its shore, halfway up");
+        assertEquals(-0.6, s.continents(-0.6, 0, 1024), 1e-9, "past its shore, the terrain's own");
+        assertEquals(-0.47, s.continents(0.8, 0, 9900), 1e-9, "the Boundary Seas are untouched");
+        assertEquals(-0.6, SEA.continents(-0.6, 0, 0), 1e-9, "no home land without one in the data");
+    }
+
+    @Test
+    void theWholeWakeIsHomeLand() {
+        BoundarySea s = BoundarySea.parse(JsonParser.parseString("{\"sphere_radius\": 3189, \"width\": 256, "
+                + "\"home\": {\"radius\": 1000, \"shore\": 600}, \"sea_share\": 0.35}").getAsJsonObject(), 10000);
+        assertEquals(0.1, s.continents(-0.6, 600, 600), 1e-9, "inland across the Wake, by default 0.1");
+        assertTrue(s.continents(-0.6, 1200, 0) > -0.15, "still land at the Wake's edge, 1,200 out");
+        assertEquals(-0.6, s.continents(-0.6, 1600, 0), 1e-9, "the Settling's own sea past the home land");
+        assertEquals(0.35, s.seaShare(), 1e-9, "the sea share every seed is held to");
+        assertEquals(0, SEA.seaShare(), 1e-9, "none set: the flat map's share is kept");
+    }
+
+    @Test
     void sailingOverThePoleComesBackOnTheOppositeBearing() {
         assertArrayEquals(new double[] {0, 0}, SEA.wrap(10019, 0), 1e-9, "on the pole, not yet over");
         assertArrayEquals(new double[] {0, 0}, SEA.wrap(7000, 7000), 1e-9, "9,899 out: short of the pole");

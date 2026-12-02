@@ -8,6 +8,10 @@
     {
       "id": "mcwstairs:crimson_railing",
       "required": false
+    },
+    {
+      "id": "twilightforest:crimson_banister",
+      "required": false
     }
   ]
 }

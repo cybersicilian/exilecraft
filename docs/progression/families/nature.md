@@ -503,3 +503,11 @@ Garbage: foul soup is already `#c:foods/soup`. Compost: Autumnity's own data map
   sapling has a seed; only this pair shares a name), and the island mango's leaves beside the grafted mango's (two
   varieties of one family, on one wood, with one fruit).
 - **Left for Ian:** three sunflowers (vanilla's, Blooming Nature's and Spawn's crop); facts in the pass's report.
+  Answered by card on 1 Dec ("Vanilla's, Spawn's as a crop"): vanilla's grows in sunflower plains, Blooming Nature's
+  merges into it (letsdo.md) and Spawn's is a planted seed crop (fauna.md).
+- **Plants behind two other cards (1 Dec, #1403).** The banana plant's rows here are unchanged: it grows where it
+  grew, and its ripe clusters give the pack's one banana, Alex's Mobs' (food.md). The Dynamic Trees lemon's fruit
+  block (`exile_core:lemon_fruit`) drops the pack's one lemon, Fruits Delight's, and Fruits Delight's lemon bush is cut
+  (food.md); the tree still grows from `exile_core:lemon_seed`. `dt_woods/culturaldelights.json` still names
+  `culturaldelights:lemon` as the lemon fruit's item: change it before `dt_species.py` is run again, or the run writes
+  the old drop back.

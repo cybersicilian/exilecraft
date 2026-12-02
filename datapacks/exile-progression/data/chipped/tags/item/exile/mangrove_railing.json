@@ -12,6 +12,10 @@
     {
       "id": "mcwstairs:mangrove_railing",
       "required": false
+    },
+    {
+      "id": "twilightforest:vangrove_banister",
+      "required": false
     }
   ]
 }

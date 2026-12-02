@@ -1,0 +1,19 @@
+{
+  "ingredients": [
+    {
+      "tag": "c:foods/fruits/lemon"
+    }
+  ],
+  "result": [
+    {
+      "item": {
+        "count": 4,
+        "id": "fruitsdelight:lemon_slice"
+      }
+    }
+  ],
+  "tool": {
+    "tag": "c:tools/knife"
+  },
+  "type": "farmersdelight:cutting"
+}

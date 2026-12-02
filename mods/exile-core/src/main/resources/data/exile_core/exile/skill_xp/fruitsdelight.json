@@ -92,13 +92,6 @@
         "age": "4"
       }
     },
-    "fruitsdelight:lemon_tree": {
-      "xp": 3,
-      "calories": 1,
-      "use": {
-        "age": "4"
-      }
-    },
     "fruitsdelight:pineapple": {
       "xp": 3,
       "calories": 1

@@ -1,5 +1,5 @@
 {
-  "_doc": "Playable species (docs/characters.md). Each has one verb and one price, carried out by its effects: attribute modifiers, sickness and damage scales, and named verbs with code of their own (exile_core.character.CharacterVerbs). The first species is the sheet's default and what characters from before species are.",
+  "_doc": "Playable species (docs/characters.md). Each has one verb and one price, carried out by its effects: attribute modifiers, sickness and damage scales, and named verbs with code of their own (exile_core.character.CharacterVerbs). The first species is the sheet's default and what characters from before species are. A faction's race names its kin (an Exile Legends faction id): that faction's members take the character for one of their own. regard gives first impressions by people (townsfolk, or a faction id for that faction's envoys), -100 to 100, before anything has happened between them (docs/characters.md, Prejudice).",
   "species": [
     {
       "id": "human", "name": "Human", "culture": "settler",
@@ -32,6 +32,7 @@
       "text": "Grown, not born, in the Wake Grove's light.",
       "verb": "Sun-fed", "verb_text": "Daylight under open sky slowly fills your calories.",
       "price": "Kindling", "price_text": "Fire burns you half again as hard.",
+      "regard": {"exile_legends:umvuthana": 10},
       "effects": {"verbs": ["sun_fed"], "damage": {"#minecraft:is_fire": 1.5}}
     },
     {
@@ -39,6 +40,7 @@
       "text": "From the drowned coasts of the Boundary Seas.",
       "verb": "Gills", "verb_text": "Breathe under water, and swim half again as fast.",
       "price": "Dries out", "price_text": "Ten minutes out of water and rain leave you slow and weak until you are wet again.",
+      "regard": {"exile_legends:deep_ones": 10},
       "effects": {"verbs": ["dries_out"], "attributes": [
         {"attribute": "minecraft:generic.oxygen_bonus", "amount": 100, "operation": "add_value"},
         {"attribute": "neoforge:swim_speed", "amount": 0.5, "operation": "add_multiplied_base"}]}
@@ -55,10 +57,11 @@
           {"attribute": "minecraft:generic.safe_fall_distance", "amount": 4, "operation": "add_value"}]}
     },
     {
-      "id": "delver", "name": "Delver", "culture": "settler",
+      "id": "duskfolk", "name": "Duskfolk", "culture": "settler",
       "text": "Born under the Undergarden's roof, in the dark between the layers.",
       "verb": "Darksight", "verb_text": "With no sky overhead, underground or indoors, you see in the dark.",
       "price": "Sun-sapped", "price_text": "Open daylight leaves you weak.",
+      "regard": {"exile_legends:kobolds": 10},
       "effects": {"verbs": ["darksight", "sun_blind"]}
     },
     {
@@ -74,6 +77,7 @@
       "text": "Hewn folk of the deep stone, slow to move and slower to fall over.",
       "verb": "Stone-footed", "verb_text": "Nothing knocks you back, and you step up a block without jumping.",
       "price": "Earthbound", "price_text": "You can hardly jump.",
+      "regard": {"exile_legends:kobolds": 10},
       "effects": {"attributes": [
         {"attribute": "minecraft:generic.knockback_resistance", "amount": 1, "operation": "add_value"},
         {"attribute": "minecraft:generic.step_height", "amount": 0.5, "operation": "add_value"},
@@ -85,6 +89,54 @@
       "verb": "Attuned", "verb_text": "Resonance never sickens you.",
       "price": "Brittle", "price_text": "Falls hurt twice as hard.",
       "effects": {"sickness": {"resonance_sickness": 0}, "damage": {"#minecraft:is_fall": 2}}
+    },
+    {
+      "id": "deep_one", "name": "Deep One", "culture": "settler", "kin": "exile_legends:deep_ones",
+      "text": "Born of the Deep Ones under the sea, and come up into the light.",
+      "verb": "Kin of the Deep", "verb_text": "The Deep Ones take you for one of their own: they leave you be unless struck, their envoys warm to you, and your gifts count double. You dig under water as fast as on land.",
+      "price": "Fish-eyed", "price_text": "Townsfolk start uneasy with you.",
+      "regard": {"townsfolk": -20},
+      "effects": {"attributes": [{"attribute": "minecraft:player.submerged_mining_speed", "amount": 0.8, "operation": "add_value"}]}
+    },
+    {
+      "id": "kobold", "name": "Kobold", "culture": "settler", "kin": "exile_legends:kobolds",
+      "text": "A runaway of the Kobold Warrens, with an eye for ore and shiny things.",
+      "verb": "Kin of the Warrens", "verb_text": "Kobolds take you for one of their own: they leave you be unless struck, their delvers warm to you, and your gifts count double. You dig a third faster.",
+      "price": "Sneak-thief's name", "price_text": "Townsfolk start uneasy with you.",
+      "regard": {"townsfolk": -20},
+      "effects": {"attributes": [{"attribute": "minecraft:player.block_break_speed", "amount": 0.33, "operation": "add_multiplied_base"}]}
+    },
+    {
+      "id": "umvuthana", "name": "Umvuthana", "culture": "settler", "kin": "exile_legends:umvuthana",
+      "text": "Masked, of the sun-grove tribes, who serve Umvuthi.",
+      "verb": "Kin of the Grove", "verb_text": "The Umvuthana take you for one of their own: they leave you be unless struck, their healers warm to you, and your gifts count double. Your spear-arm reaches a block further.",
+      "price": "Masked stranger", "price_text": "Townsfolk start wary of you.",
+      "regard": {"townsfolk": -30},
+      "effects": {"attributes": [{"attribute": "minecraft:player.entity_interaction_range", "amount": 1, "operation": "add_value"}]}
+    },
+    {
+      "id": "piglin", "name": "Piglin", "culture": "settler", "kin": "exile_legends:cinder_host",
+      "text": "Out of the Cinder Host's ranks: a captive who walked free, or a deserter.",
+      "verb": "Kin of the Cinder Host", "verb_text": "The Host's brutes, blazes and wildfires take you for one of their own and leave you be unless struck. Your blows knock foes further back.",
+      "price": "Cinder-marked", "price_text": "The Host burns towns: townsfolk start wary of you, and slow to warm.",
+      "regard": {"townsfolk": -50},
+      "effects": {"attributes": [{"attribute": "minecraft:generic.attack_knockback", "amount": 1, "operation": "add_value"}]}
+    },
+    {
+      "id": "endling", "name": "Endling", "culture": "starwatch", "kin": "exile_legends:gleaning",
+      "text": "Gaunt, long-armed, of the Gleaning that steals what it touches.",
+      "verb": "Kin of the Gleaning", "verb_text": "Endermen and the Gleaning's scarabs and spirits take you for one of their own and leave you be unless struck, even when you meet their eyes. Your long arms reach blocks a block and a half further.",
+      "price": "Gleaner's shadow", "price_text": "The Gleaning robs towns: townsfolk start wary of you, and slow to warm.",
+      "regard": {"townsfolk": -50},
+      "effects": {"attributes": [{"attribute": "minecraft:player.block_interaction_range", "amount": 1.5, "operation": "add_value"}]}
+    },
+    {
+      "id": "illager", "name": "Illager", "culture": "hollowed", "kin": "exile_legends:hollowed",
+      "text": "Hollowed-born, who left the raiders' camps.",
+      "verb": "Kin of the Hollowed", "verb_text": "Pillagers, vindicators and evokers take you for one of their own and leave you be unless struck, even mid-raid. You move twice as fast sneaking.",
+      "price": "Raider's face", "price_text": "The Hollowed raid towns: townsfolk start hostile, and won't serve you until you win them over.",
+      "regard": {"townsfolk": -60},
+      "effects": {"attributes": [{"attribute": "minecraft:player.sneaking_speed", "amount": 0.3, "operation": "add_value"}]}
     }
   ]
 }

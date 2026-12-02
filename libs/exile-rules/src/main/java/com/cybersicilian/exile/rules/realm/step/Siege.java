@@ -32,8 +32,8 @@ import java.util.Optional;
  * A = 0.6·P_a·fed·e(h) (h: hops from the attacker's seat to the town, so power wanes far from home) and
  * D = (D_t + 0.4·(P_d + allies))·c, c the defence of the crossing the attacker comes in by (a pass 1.5, a ford, bridge
  * or sea lane 1.25, open ground 1). The siege is placed at that crossing's feature, so a war over a ford is fought at
- * the ford, on the battlefield every war there returns to; a pass or ford held gets its defenders' tower, and a razed
- * town falls to a ruin. Taking the seat ends the war.
+ * the ford, on the battlefield every war there returns to; a pass or ford held gets its defenders' tower, a town
+ * taken by another people gets their name for it, and a razed town falls to a ruin. Taking the seat ends the war.
  */
 public final class Siege {
     private Siege() {
@@ -160,6 +160,11 @@ public final class Siege {
                 t.land(), List.of(w.cause()), w.attacker().v(), w.defender().v(), t.id().v()), f, goal), w.id(), t.id(),
                 out, loot, lootTo, dead, Math.max(-100, Math.min(100, score)), victor.map(Person::id)));
         if (out == Outcome.HELD) fortify(x, w, goal, t.land(), f, ev);
+        if (out == Outcome.TAKEN) {
+            x.dwelling(t.land()).filter(s -> s.settlement() && s.standing() && !s.namer().equals(ac.id())).ifPresent(s ->
+                    x.emit(new SiteRenamed(x.head(15, t.land(), List.of(ev.cause()), w.attacker().v()).at(s), s.id(),
+                            new Site.Name(ac.id(), x.turn))));
+        }
         if (out == Outcome.RAZED) {
             x.dwelling(t.land()).filter(s -> s.settlement() && s.standing()).ifPresent(s ->
                     x.emit(new SiteFell(x.head(0, t.land(), List.of(ev.cause()), t.id().v()), s.id(), Site.How.RAZED)));

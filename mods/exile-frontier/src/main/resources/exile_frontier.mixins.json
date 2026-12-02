@@ -8,9 +8,7 @@
     "ChunkGeneratorMixin",
     "StructureCheckMixin"
   ],
-  "client": [
-    "ClientLevelTwilightMixin"
-  ],
+  "client": [],
   "injectors": {
     "defaultRequire": 1
   }

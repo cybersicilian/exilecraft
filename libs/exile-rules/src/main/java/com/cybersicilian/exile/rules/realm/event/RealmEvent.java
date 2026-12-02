@@ -5,7 +5,10 @@ import com.cybersicilian.exile.rules.realm.model.Claim;
 import com.cybersicilian.exile.rules.realm.model.Grudge;
 import com.cybersicilian.exile.rules.realm.model.Holding;
 import com.cybersicilian.exile.rules.realm.model.House;
+import com.cybersicilian.exile.rules.realm.model.Beast;
 import com.cybersicilian.exile.rules.realm.model.Ids.ArtifactId;
+import com.cybersicilian.exile.rules.realm.model.Ids.BeastId;
+import com.cybersicilian.exile.rules.realm.model.Ids.CultureId;
 import com.cybersicilian.exile.rules.realm.model.Ids.GrudgeId;
 import com.cybersicilian.exile.rules.realm.model.Ids.HoldingId;
 import com.cybersicilian.exile.rules.realm.model.Ids.HouseId;
@@ -52,7 +55,7 @@ public sealed interface RealmEvent {
     /** This event as a cause of later ones. */
     default Cause cause() { return new Cause(id(), turn()); }
 
-    enum Death { AGE, PLAGUE, STARFALL, WAR, FLOOD }
+    enum Death { AGE, PLAGUE, STARFALL, WAR, FLOOD, BEAST }
 
     enum Outcome { HELD, SACKED, TAKEN, RAZED }
 
@@ -156,6 +159,20 @@ public sealed interface RealmEvent {
     record SiteMade(Head head, Site site) implements RealmEvent {}
 
     record SiteFell(Head head, SiteId site, Site.How how) implements RealmEvent {}
+
+    /** A people gives a site its own name (a town taken by another people). */
+    record SiteRenamed(Head head, SiteId site, Site.Name name) implements RealmEvent {}
+
+    /** A beast wakes at its lair (the head names it; the lair is made by this event). */
+    record BeastWoke(Head head, Beast beast) implements RealmEvent {}
+
+    /** A beast falls on a town: {@code dead} of its people, the town razed when it was a hamlet left too few to stand,
+     * the house that held it {@code wronged}, and its people name the beast when it had no name. */
+    record BeastRaided(Head head, BeastId beast, TownId town, Optional<HouseId> wronged, int dead, boolean razed,
+                       Optional<CultureId> named) implements RealmEvent {}
+
+    /** A hero of a wronged house kills a beast at its lair. */
+    record BeastSlain(Head head, BeastId beast, PersonId hero) implements RealmEvent {}
 
     record Drifted(Head head, List<HoldingDrift> holdings, List<HeatDrift> heats, List<PersonId> folded) implements RealmEvent {}
 }

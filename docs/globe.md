@@ -86,6 +86,17 @@ Settling 17%, the Frontier 35.6%, the Hardlands 32% and the Outlands 11.6% (39% 
 fewer regions, settlements and landmarks per block walked. RingAudit must still place every gating biome family
 (#1615).
 
+**Land and sea** (Ian, 2026-12-01: "make the world more land", "go for 65% land"; #1673). The ball is 35% sea
+inside the shore band, by ball area, on every seed: `boundary_sea.sea_share` in rings/overworld.json. `SeaShare` lifts
+the Boundary Seas' eased continentalness (`SeaContinents.lift`, the same move as raising Tectonic's `ocean_offset`)
+until 3,000 points spread evenly on the ball give that share, so the coasts stay the noise's own. A column is sea
+when the final terrain has no ground at the water's top (sea level less one) nor 12 blocks above it; the old
+preliminary-surface test read about 20 points wetter than the exported surface (80% against 58% on seed
+7345393490440590965), counting low coasts as sea. Without `sea_share` the ball keeps the share the flat map gives
+the seed, by scaling the continents' broadest noise. Round the Foundry, `boundary_sea.home` holds the land inland
+across the whole Wake (docs/worldgen.md § The home land). The log line "Generated on the sphere: ... lifted by"
+gives each world's numbers.
+
 **Measuring.** `/exile_wilderness sphere bench [r] [chunks]` (op 2) times noise fill and biomes for the same fresh
 chunks round a parallel, flat map against ball, in one running server, and counts noise reads per chunk: the ball's
 terrain differs, and splines read some noises only on some ground, so a cost per read separates the warp's own cost
@@ -124,7 +135,15 @@ server start (`world/globe/GlobeFrames`) and Exile Core sends them to every clie
 Shown on vanilla's F3 (`geo/client/GeoClient`), BetterF3's coordinate lines and the Gravestone obituary (Exile Compat
 `mixin/betterf3`, `mixin/gravestone`), the Ledger's places and library finds, and both web maps (`tools/globe`,
 the world map viewer), which keep the blocks beside it in grey. Directions (F3's Facing, the Ledger's "a way NE")
-keep the map's compass (Ian, #1630): north is −z, where the sun and the vanilla compass agree.
+keep the map's compass (Ian, #1630): north is −z, where the vanilla compass agrees. The sun now follows the globe
+([sky.md](sky.md)) and rises in true east, so it agrees with the map's compass only on the prime meridian; headings
+keep the map's compass all the same (Ian, [#1690](https://github.com/cybersicilian/exilecraft/issues/1690)).
+
+## The sky
+
+The sun, moon and stars stand where they would over each place on the sphere, and day and night follow the sun over
+you: the spin axis runs through the Foundry, tilted like Earth's, calibrated so the prime meridian's equator at an
+equinox has vanilla's day tick for tick. See [sky.md](sky.md).
 
 ## The poles
 

@@ -28,7 +28,7 @@ import java.util.TreeMap;
 
 /**
  * A stand-in for Commons and Legends between history turns: it applies the turn's town-facing events (tithes, loot,
- * tribute, the siege dead, razings, new hamlets, last season's floods), grows towns toward their land's capacity, rolls
+ * tribute, the dead of sieges and beasts' raids, razings, new hamlets, last season's floods), grows towns toward their land's capacity, rolls
  * famines, takes the next season's plagues and floods from {@link Shocks}, and drifts town ties (kin realms warm,
  * enemies cool). Pure and seeded, like the turn itself.
  */
@@ -58,6 +58,10 @@ public final class SyntheticTowns {
                 }
                 case PeaceMade p -> p.tributeFrom().ifPresent(f -> move(money, f, p.tributeTo(), p.tributeCopper()));
                 case HamletFounded f -> founded.add(f.land());
+                case BeastRaided b -> {
+                    dead.merge(b.town().v(), b.dead(), Integer::sum);
+                    if (b.razed()) razed.add(b.town().v());
+                }
                 default -> { }
             }
         }

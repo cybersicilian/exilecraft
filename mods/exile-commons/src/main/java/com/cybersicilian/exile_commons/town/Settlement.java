@@ -323,12 +323,21 @@ public final class Settlement {
      * Keeps {@link Duties#guardsWanted} guards: drafts the jobless first, then the lowest-skilled workers; stands the
      * newest guards down when there are too many.
      */
-    /** Feelings fade a point a day toward neutral ({@link Relationship.Event#DAILY_DRIFT}), except where a bond keeps them. */
+    /**
+     * Feelings fade a point a day ({@link Relationship.Event#DAILY_DRIFT}) back toward the first impression (neutral,
+     * or a prejudice), except where a bond keeps them; a feeling back at its first impression is forgotten.
+     */
     public void drift() {
         for (Townsperson p : people) {
-            p.relationships.replaceAll((player, v) -> Relationship.bond.keeps(p.id, player) ? v
-                    : Relationship.apply(v, Relationship.Event.DAILY_DRIFT));
-            p.relationships.values().removeIf(v -> v == 0);
+            var it = p.relationships.entrySet().iterator();
+            while (it.hasNext()) {
+                var e = it.next();
+                if (Relationship.bond.keeps(p.id, e.getKey())) continue;
+                int base = Relationship.firstImpression.of(p, e.getKey());
+                int v = base + Relationship.apply(e.getValue() - base, Relationship.Event.DAILY_DRIFT);
+                if (v == base) it.remove();
+                else e.setValue(v);
+            }
         }
     }
 

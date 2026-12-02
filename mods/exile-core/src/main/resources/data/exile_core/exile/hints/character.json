@@ -1,0 +1,8 @@
+{
+  "_note": "Characters (character/CharacterVerbs.java, docs/characters.md): a species' price, written once in the Ledger's Notes the first time it bites; the moment itself is a sound (#1701).",
+  "character_drying": {
+    "trigger": "exile_core:character",
+    "match": "drying",
+    "text": "exile_core.hint.character.drying"
+  }
+}

@@ -37,6 +37,7 @@
           "role": "Six wood sets and the crypt, ominous, shade, siltstone and marble palettes, made at the carpentry bench and masonry table like every set.",
           "leaf": "Blocks to build with: homes score them as any wood or stone set.",
           "takes": [
+            {"from": "stoneworks:stone_forms", "via": "material", "what": "its cut end stones are Stoneworks' (Goety's merged into them); its End recipes take those", "optional": true},
             {"from": "goety:places", "via": "place", "what": "the trees and stones are found in Goety's structures and the Windswept Peaks"}
           ]},
         "spells": {"name": "Goety's spells: 102 foci cast from the Dark Wand, and the lich form", "pillar": "magic", "act": 5,

@@ -1634,6 +1634,13 @@
    "gap": "",
    "takes": [
     {
+     "from": "tconstruct:tools",
+     "via": "part",
+     "what": "its recipes that asked for a vanilla fishing rod or helmet take the Tinkers build",
+     "known": true,
+     "optional": false
+    },
+    {
      "from": "terralith:biomes",
      "via": "place",
      "what": "spawns in its biomes",
@@ -1673,6 +1680,11 @@
      "to": "betterfishtanks:tanks",
      "via": "host",
      "what": "small sea creatures go in a tank"
+    },
+    {
+     "to": "createcafe:drinks",
+     "via": "material",
+     "what": "banana tea and banana syrup take the pack's one banana, Alex's Mobs' (c:fruits/banana)"
     },
     {
      "to": "amcdelight:dishes",
@@ -12819,6 +12831,13 @@
    "gap": "",
    "takes": [
     {
+     "from": "vinery:vineyard",
+     "via": "material",
+     "what": "the cherry is Vinery's (Seed Delight's merged into it)",
+     "known": true,
+     "optional": false
+    },
+    {
      "from": "minecraft:farming",
      "via": "material",
      "what": "rose bushes, cherry leaves, saplings, pumpkin and melon seeds",
@@ -13123,6 +13142,11 @@
     }
    ],
    "feeds": [
+    {
+     "to": "goety:decor",
+     "via": "material",
+     "what": "its cut end stones are Stoneworks' (Goety's merged into them); its End recipes take those"
+    },
     {
      "to": "immersive_weathering:aging",
      "via": "place",
@@ -13557,6 +13581,11 @@
      "to": "exile_tinkers:assembly",
      "via": "part",
      "what": "Tinkers parts: blades, handles, plating and maille"
+    },
+    {
+     "to": "alexsmobs:creatures",
+     "via": "part",
+     "what": "its recipes that asked for a vanilla fishing rod or helmet take the Tinkers build"
     },
     {
      "to": "farmersdelight:kitchen",
@@ -14102,6 +14131,11 @@
     }
    ],
    "feeds": [
+    {
+     "to": "seeddelight:forage",
+     "via": "material",
+     "what": "the cherry is Vinery's (Seed Delight's merged into it)"
+    },
     {
      "to": "vinery:winery",
      "via": "material",
@@ -15497,6 +15531,11 @@
      "to": "kaleidoscope_cookery:wok",
      "via": "material",
      "what": "flour (#c:flours/wheat) and oil from the millstone"
+    },
+    {
+     "to": "twilightdelight:dishes",
+     "via": "material",
+     "what": "wheat dough (#c:foods/dough/wheat)"
     },
     {
      "to": "creategoggles:goggles",
@@ -19169,6 +19208,13 @@
    "gap": "",
    "takes": [
     {
+     "from": "expandeddelight:pantry",
+     "via": "material",
+     "what": "its cheese dishes take the cask's cheese slice (its own cheese merged into it)",
+     "known": true,
+     "optional": true
+    },
+    {
      "from": "minecraft:farming",
      "via": "material",
      "what": "the sniffer's ancient crops, cherry and pitcher",
@@ -19904,6 +19950,11 @@
      "to": "culturaldelights:kitchen",
      "via": "part",
      "what": "the cask's cheese in crackers, chips and wraps (one cheese maker, #1384)"
+    },
+    {
+     "to": "trailandtales_delight:dishes",
+     "via": "material",
+     "what": "its cheese dishes take the cask's cheese slice (its own cheese merged into it)"
     },
     {
      "to": "displaydelight:plates",
@@ -22607,6 +22658,13 @@
      "what": "durian, fig, kiwi, lemon, lychee, orange, peach, persimmon and pineapple teas take its fruit (c:fruits/<fruit>)",
      "known": true,
      "optional": false
+    },
+    {
+     "from": "alexsmobs:creatures",
+     "via": "material",
+     "what": "banana tea and banana syrup take the pack's one banana, Alex's Mobs' (c:fruits/banana)",
+     "known": true,
+     "optional": false
     }
    ],
    "feeds": []
@@ -25107,6 +25165,13 @@
    "gap": "",
    "takes": [
     {
+     "from": "create:processing",
+     "via": "material",
+     "what": "wheat dough (#c:foods/dough/wheat)",
+     "known": true,
+     "optional": false
+    },
+    {
      "from": "twilightforest:dimension",
      "via": "place",
      "what": "the forest's plants and creatures",
@@ -26166,6 +26231,13 @@
    "role": "Six wood sets and the crypt, ominous, shade, siltstone and marble palettes, made at the carpentry bench and masonry table like every set.",
    "gap": "",
    "takes": [
+    {
+     "from": "stoneworks:stone_forms",
+     "via": "material",
+     "what": "its cut end stones are Stoneworks' (Goety's merged into them); its End recipes take those",
+     "known": true,
+     "optional": true
+    },
     {
      "from": "goety:places",
      "via": "place",
@@ -32078,69 +32150,69 @@
  "stats": {
   "matrix": {
    "subsystems": 515,
-   "links": 1771,
+   "links": 1777,
    "mods": 261
   },
   "ledger": {
-   "rows": 23765,
+   "rows": 23817,
    "byChange": {
-    "keep": 10948,
+    "keep": 10980,
     "loot": 529,
-    "cut": 5620,
-    "hide": 2329,
+    "cut": 5624,
+    "hide": 2331,
     "hook": 555,
-    "merge": 948,
+    "merge": 952,
     "retag": 50,
-    "recipe": 1702,
+    "recipe": 1711,
     "config": 86,
-    "gate": 836,
+    "gate": 837,
     "worldgen": 162
    },
    "byActChange": {
     "1": {
-     "keep": 2047,
+     "keep": 2106,
      "hook": 74,
      "merge": 243,
-     "hide": 409,
-     "recipe": 385,
+     "hide": 410,
+     "recipe": 397,
      "loot": 54,
      "worldgen": 27,
      "retag": 13,
-     "gate": 70,
+     "gate": 71,
      "config": 4,
      "cut": 1
     },
     "2": {
      "loot": 67,
-     "merge": 85,
-     "keep": 1142,
+     "merge": 87,
+     "keep": 1176,
      "hook": 38,
      "recipe": 118,
      "hide": 38,
      "worldgen": 16,
      "config": 13,
-     "gate": 45,
+     "gate": 46,
      "retag": 1
     },
     "4": {
      "loot": 140,
      "merge": 98,
-     "recipe": 213,
-     "keep": 1024,
+     "recipe": 200,
+     "keep": 961,
      "worldgen": 17,
      "hook": 26,
      "cut": 3,
      "hide": 94,
-     "gate": 116,
+     "gate": 113,
      "config": 14,
      "retag": 1
     },
     "5": {
      "loot": 81,
-     "keep": 669,
+     "keep": 655,
      "hide": 156,
      "retag": 3,
-     "recipe": 91,
+     "recipe": 90,
      "config": 13,
      "merge": 47,
      "gate": 85,
@@ -32149,7 +32221,7 @@
     },
     "8": {
      "loot": 26,
-     "keep": 425,
+     "keep": 426,
      "recipe": 55,
      "gate": 149,
      "hide": 139,
@@ -32161,28 +32233,28 @@
      "cut": 4
     },
     "cut": {
-     "cut": 5605
+     "cut": 5609
     },
     "0": {
      "hide": 1097,
      "hook": 74,
-     "keep": 3749,
-     "merge": 225,
+     "keep": 3745,
+     "merge": 227,
      "loot": 52,
      "config": 24,
-     "recipe": 478,
+     "recipe": 488,
      "cut": 4,
      "gate": 9,
      "retag": 14,
      "worldgen": 28
     },
     "3": {
-     "keep": 1010,
+     "keep": 1029,
      "merge": 64,
      "hook": 47,
-     "recipe": 151,
-     "gate": 112,
-     "hide": 210,
+     "recipe": 152,
+     "gate": 114,
+     "hide": 211,
      "loot": 43,
      "worldgen": 19,
      "config": 10,
@@ -32285,13 +32357,13 @@
      "10": 9
     },
     "botania": {
-     "3": 82,
+     "3": 84,
      "8": 37,
      "7": 3,
      "0": 26,
-     "4": 64,
+     "1": 4,
      "6": 47,
-     "1": 2,
+     "4": 60,
      "9": 1
     },
     "brewing": {
@@ -32323,16 +32395,16 @@
      "2": 7,
      "0": 3,
      "6": 1,
-     "4": 18,
+     "4": 16,
      "7": 15
     },
     "decor": {
      "0": 1184,
-     "2": 25,
-     "4": 316,
-     "5": 29,
-     "1": 791,
-     "3": 42,
+     "2": 26,
+     "4": 248,
+     "5": 13,
+     "1": 857,
+     "3": 60,
      "6": 1,
      "8": 17
     },
@@ -32358,7 +32430,7 @@
      "2": 1
     },
     "fauna": {
-     "0": 280,
+     "0": 283,
      "1": 138,
      "5": 30,
      "3": 136,
@@ -32383,12 +32455,12 @@
      "9": 1
     },
     "food": {
-     "1": 376,
+     "1": 377,
      "3": 518,
-     "0": 475,
+     "0": 471,
      "4": 111,
-     "8": 64,
-     "2": 557,
+     "8": 65,
+     "2": 593,
      "6": 37,
      "7": 1,
      "5": 88,
@@ -32462,8 +32534,8 @@
     },
     "letsdo": {
      "0": 1514,
-     "1": 397,
-     "4": 12,
+     "1": 400,
+     "4": 9,
      "3": 66,
      "2": 131,
      "8": 2,
@@ -32500,12 +32572,12 @@
     "nature": {
      "0": 453,
      "4": 54,
-     "1": 104,
+     "1": 105,
      "8": 215,
      "2": 47,
-     "3": 30,
+     "3": 31,
      "7": 226,
-     "5": 12,
+     "5": 13,
      "6": 2,
      "10": 21,
      "9": 47
@@ -32536,14 +32608,14 @@
      "0": 13,
      "8": 44,
      "9": 26,
-     "3": 29,
-     "4": 6,
+     "3": 30,
+     "4": 5,
      "6": 2,
      "2": 1
     },
     "twilight": {
      "4": 284,
-     "0": 32,
+     "0": 41,
      "5": 82,
      "6": 58,
      "7": 46,
@@ -32567,8 +32639,8 @@
     },
     "vehicles": {
      "0": 42,
-     "3": 88,
-     "4": 74,
+     "3": 89,
+     "4": 73,
      "5": 34,
      "8": 17,
      "1": 26,

@@ -211,7 +211,7 @@ storagedrawers,storagedrawers:netherite_storage_upgrade,Storage Upgrade (VII),,3
 storagedrawers,storagedrawers:creative_*_upgrade,,,-,Cut,,,,cut,datapack,storagedrawers:iron_storage_upgrade,Creative storage and vending cut (#76); disabled in config
 storagedrawers,storagedrawers:conversion_upgrade,Conversion Upgrade,,3,Lapis (Act 3),exile:carpentry_bench,construction,15,keep,none,,Ian: conversion stays
 storagedrawers,storagedrawers:void_upgrade,Void Upgrade,,4,Obsidian (Act 4),exile:carpentry_bench,construction,22,keep,none,,Ian: void stays
-storagedrawers,storagedrawers:illumination_upgrade,Illumination Upgrade,,4,Glowstone (Act 4),exile:carpentry_bench,construction,22,keep,none,,
+storagedrawers,storagedrawers:illumination_upgrade,Illumination Upgrade,,3,An upgrade template (Act 3) and a luminant,exile:carpentry_bench,construction,15,keep,none,,
 storagedrawers,storagedrawers:hopper_upgrade,Hopper Upgrade,,-,Cut,,,,cut,datapack,create:andesite_funnel,"Create funnels and belts on stockpiles move items (design 'Storage', Act 3)"
 storagedrawers,storagedrawers:magnet_upgrade*,,,-,Cut,,,,cut,datapack,create:andesite_funnel,Item pickup into a block is Create's job; disabled in config
 storagedrawers,storagedrawers:*redstone_upgrade,,,-,Cut,,,,cut,datapack,create:stockpile_switch,Fill-level signals come from Create's threshold switch onto the wiring

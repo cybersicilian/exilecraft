@@ -23,10 +23,10 @@ written with or without its leading '#' (Brewin' and Chewin's keg: {"tag": "#c:w
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '.'))
 from repo_paths import CONTENT_INDEX as _IDX  # noqa: E402  (#1042)
-import glob, json, os, re, sys
+import os, re, sys
 from collections import defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import world
+import ingredient_rewrite, world
 
 FLUID_KEYS = {"fluid", "fluids", "base_fluid", "fluid_ingredient", "fluid_input", "input_fluid", "fluid_output",
               "output_fluid", "fluid_result"}
@@ -39,20 +39,11 @@ NOT_ITEM_KEYS = {"neoforge:conditions", "conditions", "type", "structure", "enti
 ID_RESULT = re.compile(r"tconstruct:.*(modifier|material)")
 
 
-def swapped():
-    """Cut items Exile Core's IngredientSwaps re-points at load (data/*/exile/ingredient_swaps/*.json): a recipe asking
-    for one gets its replacement in game, so it is no hole."""
-    out = set()
-    for f in glob.glob(os.path.join(world.ROOT, "mods/*/src/main/resources/data/*/exile/ingredient_swaps/*.json")) + \
-            glob.glob(os.path.join(world.ROOT, "datapacks/*/data/*/exile/ingredient_swaps/*.json")):
-        out |= set(json.load(open(f, encoding="utf-8")).get("swaps", {}))
-    return out
-
-
-SWAPPED = swapped()
+# Cut items Exile Core's IngredientSwaps re-points at load (data/*/exile/ingredient_swaps/*.json): world.load already
+# swapped them, and a recipe it could not rewrite still gets its replacement in game unless it copies its ingredient list
+SWAPPED = set(ingredient_rewrite.load_swaps())
 # recipe types that hand out a copy of their one ingredient: IngredientSwaps cannot re-point them (#1624)
-NO_SWAP = {"minecraft:stonecutting", "minecraft:smelting", "minecraft:blasting", "minecraft:smoking",
-           "minecraft:campfire_cooking"}
+NO_SWAP = ingredient_rewrite.COPYING_TYPES
 
 
 def main(argv):

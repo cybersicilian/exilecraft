@@ -19,7 +19,7 @@ import java.util.*;
  * settle by has a free site on it. Founding seats come from {@link Genesis#seats}, by what each people wants, inside
  * the same heartlands the plain fixture uses.
  */
-final class FeaturedFixture {
+public final class FeaturedFixture {
     private static final Set<Kind> SETTLED = EnumSet.of(Kind.FORD, Kind.CONFLUENCE, Kind.HARBOUR, Kind.ORE, Kind.CAVE,
             Kind.FLOODPLAIN, Kind.MARSH, Kind.RIVER, Kind.PEAK, Kind.CRATER);
     private static final String[] ORES = {"silver", "iron", "copper", "tin", "lead"};
@@ -29,7 +29,7 @@ final class FeaturedFixture {
     private FeaturedFixture() {
     }
 
-    static RealmFixture.Setup setup(long seed, int landCount) {
+    public static RealmFixture.Setup setup(long seed, int landCount) {
         double[][] pts = RealmFixture.points(seed, landCount);
         List<Land> lands = feature(seed, pts, RealmFixture.lands(seed, pts));
         TurnConfig c = RealmFixture.config(seed);

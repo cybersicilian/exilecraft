@@ -214,3 +214,23 @@ limestone, Hearth and Timber's shingles), which are sets and merge whole or not 
 - **Wilder Nature's rotten log** is a log termites have eaten (moisture and infestation states), not a wood; it
   shares a name with Goety's and Spawn's rotten woods, which stay two sets.
 - **Blooming Nature's dry grass** is a plant that generates on beaches and in the oasis; Botania's is a grass block.
+
+## One sunflower, 1 Dec 2026 (#1403, Ian's card)
+
+Ian, by card: "Vanilla's, Spawn's as a crop". `bloomingnature:sunflower` is a `merge` row into `minecraft:sunflower`:
+it had no recipe, and vanilla's carries the pack's sunflower recipes. How Blooming Nature changed sunflower plains, and
+what the data pack does about it (`datapacks/exile-progression/data/bloomingnature/`):
+
+- Its biome modifier `removals_sunflower_plains` removed three vanilla features from the biome: two grass patches and
+  `minecraft:patch_sunflower`. Our override of that file keeps the grass removals, no longer removes vanilla's
+  sunflower patch, and removes Blooming Nature's own sunflower patch
+  (`bloomingnature:flowers/sunflower_plains_sunflower_patch_placed`) instead. Its patch is a copy of vanilla's (one
+  chunk in three, 96 tries), so leaving both would double the flowers. Removals run after additions, so its
+  `additions_sunflower_plains` list is untouched and its golden rod, forsythia, freesia and genisteae still grow there.
+- Its configured feature `flowers/sunflower_plains_sunflower_patch` places `minecraft:sunflower` now, so nothing can
+  place the merged block.
+- `loot_table/blocks/sunflower.json`: one already standing in a world breaks into vanilla's.
+
+Spawn's swap of the same vanilla patch is switched off beside it (fauna.md). Blooming Nature's wild sunflower (aspen
+forest, its own yellow dye recipe) is a different flower and stays. The block and its block entity stay registered: a
+merge does not unload them. Not booted: read from the two jars' data and NeoForge's modifier phases.
