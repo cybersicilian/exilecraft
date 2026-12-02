@@ -115,6 +115,8 @@ public final class DraughtVerbs {
         Concentrating.spellguard(p -> AlchemyEffects.level(p, FOCUS) > 0);
         ExileXp.boost(p -> AlchemyEffects.level(p, SCHOLARS) > 0 ? SCHOLAR_BOOST : 1);
         SicknessSources.ward(Sickness.LUNG_SICKNESS, p -> AlchemyEffects.level(p, CLEARBREATH) > 0);
+        // Thin air (#1608): the clearbreath draught counts as worn air, so it answers only sources cut by air supplies.
+        SicknessSources.shielding(SicknessSources.AIR_SUPPLIES, p -> AlchemyEffects.level(p, CLEARBREATH) > 0);
         SicknessSources.ward(Sickness.RESONANCE_SICKNESS, p -> AlchemyEffects.level(p, EARTHING) > 0);
     }
 

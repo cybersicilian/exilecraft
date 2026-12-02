@@ -1,5 +1,9 @@
 package com.cybersicilian.exile_frontier.foundry;
 
+import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.character.HandOverPlace;
+import com.cybersicilian.exile_core.character.SleeperWokeEvent;
+import com.cybersicilian.exile_core.character.Sleepers;
 import com.cybersicilian.exile_core.scene.Scenes;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -17,7 +21,8 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
  * the Wake Hall on top of the Sunken Foundry, as Iteration 1. Every death moves them on an Iteration, and
  * respawning without a bed (at the world spawn) wakes them in their pod again, with the new number on the title
  * and on the pod's panel. The cycle itself (hiss, frost, unseal, the door) is the pod's own:
- * {@link CryopodBlockEntity}.
+ * {@link CryopodBlockEntity}. Pods and Iterations belong to characters, not accounts (docs/characters.md): each of an
+ * account's sleepers has its own, keyed by {@link Characters#id}, and a newly made one wakes here as Iteration 1.
  */
 public final class CryoWake {
     /** The first wake's scene: {@code data/exile_frontier/exile/scenes/wake.json}. */
@@ -29,7 +34,8 @@ public final class CryoWake {
     @SubscribeEvent
     public static void loggedIn(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer player && !player.isSpectator()
-                && CryoData.get(player.getServer()).iteration(player.getUUID()) == 0) {
+                && CryoData.get(player.getServer()).iteration(Characters.id(player)) == 0
+                && !Sleepers.awaitingCreation(player)) {   // a new account wakes once its creation screen is done
             wake(player);
         }
     }
@@ -45,15 +51,54 @@ public final class CryoWake {
                 wake(player);
             }
         } else {
-            CryoData.get(player.getServer()).nextIteration(player.getUUID());
+            CryoData.get(player.getServer()).nextIteration(Characters.id(player));
         }
     }
+
+    /**
+     * A sleeper hands over in the Wake Hall (docs/characters.md): a character just made wakes in its own pod, the first
+     * wake's scene and all; a kept sleeper steps out of its pod as in a recall, with no new Iteration.
+     */
+    @SubscribeEvent
+    public static void sleeperWoke(SleeperWokeEvent event) {
+        ServerPlayer player = event.player();
+        if (player.isSpectator()) {
+            return;
+        }
+        if (CryoData.get(player.getServer()).iteration(event.character()) == 0) {
+            wake(player);
+        } else {
+            recall(player);
+        }
+    }
+
+    /** Sleepers hand over only at a pod in the Wake Hall, once the hall is built (Ian, 1 Dec 2026). */
+    public static final HandOverPlace AT_POD = new HandOverPlace() {
+        @Override
+        public boolean active(MinecraftServer server) {
+            return !CryoData.get(server).pods().isEmpty();
+        }
+
+        @Override
+        public boolean at(ServerPlayer player) {
+            if (player.level() != player.getServer().overworld()) {
+                return false;
+            }
+            for (CryoData.Pod pod : CryoData.get(player.getServer()).pods()) {
+                if (pod.at().closerToCenterThan(player.position(), POD_REACH)) {
+                    return true;
+                }
+            }
+            return false;
+        }
+    };
+    private static final double POD_REACH = 4.5;
 
     /** Moves the player on an Iteration and wakes them in their pod (or a free one, if theirs is mid-cycle). */
     static void wake(ServerPlayer player) {
         MinecraftServer server = player.getServer();
         CryoData cryo = CryoData.get(server);
-        CryoData.Pod pod = cryo.podFor(player.getUUID());
+        CryoData.Pod pod = cryo.podFor(Characters.id(player));
         if (pod == null) {
             return;
         }
@@ -71,7 +116,7 @@ public final class CryoWake {
         if (be == null) {
             return;
         }
-        int iteration = cryo.nextIteration(player.getUUID());
+        int iteration = cryo.nextIteration(Characters.id(player));
         be.wake(player, iteration);
         if (iteration == 1) {
             // The first wake is a scene (W1, docs/score-and-scenes.md): out of the pod and down the row of eleven.
@@ -88,7 +133,7 @@ public final class CryoWake {
     public static boolean recall(ServerPlayer player) {
         MinecraftServer server = player.getServer();
         CryoData cryo = CryoData.get(server);
-        CryoData.Pod pod = cryo.podFor(player.getUUID());
+        CryoData.Pod pod = cryo.podFor(Characters.id(player));
         if (pod == null) {
             return false;
         }
@@ -96,7 +141,7 @@ public final class CryoWake {
         if (be == null || be.busy()) {
             return false;
         }
-        be.wake(player, Math.max(1, cryo.iteration(player.getUUID())));
+        be.wake(player, Math.max(1, cryo.iteration(Characters.id(player))));
         return true;
     }
 

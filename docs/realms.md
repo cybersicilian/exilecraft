@@ -218,6 +218,8 @@ The Chronicle becomes the pack's quest system, without quest books (README rule 
 - **The Archive.** A new room type (study plus shelves of Chronicle volumes) in a town of tier town or higher. In
   it, a lectern opens the Chronicle as a legends browser by **figure, site, realm, artifact and war**, which the
   Chronicle doesn't have yet. Skeuomorphic: you read bound volumes, never a menu tree.
+- **Questlines.** Exile AI ([exile-ai.md](exile-ai.md), #1649) builds questlines, figure arcs and each season's
+  narrative events on the Chronicle, rumours and the site ledger, and players' deeds in them feed the next world turn.
 
 ### R7. Deep history: a few centuries (L): *(at worldgen)*
 

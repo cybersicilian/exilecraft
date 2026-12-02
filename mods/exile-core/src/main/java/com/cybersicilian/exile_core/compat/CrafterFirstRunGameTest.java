@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.compat;
 
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.api.MockPlayers;
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.simibubi.create.content.kinetics.crafter.RecipeGridHandler;
 import java.util.Set;
@@ -37,7 +38,7 @@ public final class CrafterFirstRunGameTest {
         BlockEntity crafter = h.getBlockEntity(CRAFTER);
         ServerPlayer p = MockPlayers.join(h, "crafter_owner");
         try {
-            crafter.setData(CompatAttachments.MACHINE_OWNER, p.getUUID());
+            crafter.setData(CompatAttachments.MACHINE_OWNER, Characters.id(p));
             long before = ExileXp.of(p).xp(Skill.ENGINEERING);
             ItemStack first = craft(h, crafter);
             if (first.isEmpty()) { h.fail("a lone oak log crafted nothing in the crafter"); return; }

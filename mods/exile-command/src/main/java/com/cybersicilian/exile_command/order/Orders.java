@@ -72,7 +72,7 @@ public final class Orders {
                 List<PathfinderMob> hands = units.stream().filter(Orders::canWork).toList();
                 if (hands.isEmpty() || !CoreWork.loaded() || !CoreWork.isStation(level, target)
                         || !look.reachesBlock(level, target)) return 0;
-                hands.forEach(u -> Roles.assign(u, target, player.getUUID()));
+                hands.forEach(u -> Roles.assign(u, target, CoreWork.employer(player)));
                 return hands.size();
             }
             case HOLD -> units.forEach(u -> put(u, Order.hold(u.blockPosition()).withStance(stanceOf(u)), player));

@@ -325,3 +325,61 @@ three Flower Crowns, two Hat Stands...) are different things; proposed renames a
 Left by the Pine merge, on [#1626](https://github.com/cybersicilian/exilecraft/issues/1626): the Goety pine crate and
 crafting stump are still registered (generated Java lists), `gen_loot.py` does not know Goety's merges, and
 `DESIGN-CALLS.md`'s #812 wood list still names the species.
+
+## Fourth round: the loose ends, and the families no pass had covered (2026-12-01)
+
+The filed loose ends (#1590, #1591, #1623, #1624, #1626), the same look-alike review for every family the earlier
+passes had skipped, and what Almost Unified's own log showed. Defaults applied; each is a line to overrule.
+
+64. **One soup at one bowl size** (#1623). Tinkers' and Delightful Creators' beetroot soup, mushroom stew and rabbit
+    stew meet through the `c:` fluid tags, and a bowl is 333 mB everywhere it becomes fluid or back (Tinkers' casts,
+    Mantle's six tank transfers, the sip, the melting yields: five beetroots or two mushrooms still fill a bowl).
+65. **The wing membrane is copied at the grand assembly table** for 32 dragon scales, Tinkers' own price (#1624). The
+    part-builder copy could never match: the scale's material recipe is cut with the material, and the membrane is no
+    pattern. Alternative: eight scales on a crafting grid.
+66. **Goety's pine is out of Exile Core too** (#1626): its crate and crafting stump leave the two wood lists, and
+    `gen_crates.py` keeps an id once issued, so Meadow's pieces keep theirs.
+67. **Twelve dishes and staples that existed twice are one** (#1590): Bakery's apple, glowberry and sweetberry jam and
+    its apple pie; Farm and Charm's onion soup; Brewery's fried chicken and potato salad; Wok and Bowl's egg fried rice
+    and rice ball; Camping's marshmallow; Rustic Delight's cooking oil and fried fish; Seed Delight's cherry;
+    Candlelight's chocolate box. Avocado tea is offered (it was hidden but makeable). The onion soup lost its Warm
+    Belly effect with Farm and Charm's version.
+68. **The Chipped bench has one recipe per input, and a check holds it** (#1591). The 12 cobblestone and mossy
+    cobblestone pavings are looks of their stone like every other paving, so they start from the stone paver, not
+    from cobblestone. Alternative: looks of cobblestone itself.
+69. **Every Compat stops copying Twilight's three hidden hollow-log forms** onto 43 woods (about 1,000 block states).
+    Read from its code, where the item set must go with the three block sets; not booted.
+70. **Wildlife and world.** Naturalist's leftover catfish and blobfish items are Alex's Mobs' (their animals lost
+    their spawns on 29 Nov); silk is Butterflies'; clam chowder is Crabber's; fish bones are Tide's; Mobs of
+    Mythology's bronze is Alloyed's; the Aether's sourceless candy cane is Create Confectionery's; Twilight's blueberry
+    is Fruits Delight's.
+71. **Tech and materials.** TFMG's slag, slag bricks and cinder block, Advanced Electricity's hazard concrete, Crafts
+    and Additions' chocolate cake and Oritech's banana merge into the kept one. Steel and electrum dust, which had no
+    use but the smelt back, lose their 14 loop recipes.
+72. **What Almost Unified was doing unseen** (read from its log):
+    - Lithium had no ore: it preferred TFMG's cut ore and removed the pack's spodumene. Fixed by tag.
+    - It removed the Undergarden's, the Otherside's and the Magnetic Caves' own ore features, which the ledger keeps.
+      Their stones are now stone variants (`depthrock`, `shiverstone`, `gloomslate`, `sculk_stone`, `galena`).
+      Alternative: turn its world-generation unification off.
+    - It kept TFMG's silicon over AE2's, against the ledger; AE2's is the pick now.
+    - One iron ingot became eighteen cast iron through Create Deco's unpack of the industrial iron block; removed.
+    - The golem Diamond Upgrade was tagged a diamond by the tag audit and hidden; golem upgrades and DecoCraft
+      ornaments are no longer sibling-tagged.
+73. **A merged item is only one item if something makes it so.** Of 971 merge rows, Almost Unified covers 237. For the
+    rest, 62 live recipes still made a merged item and 93 still took one (47 took a vanilla cauldron, which nothing
+    makes: sinks, bathtubs, Oritech machines). `check_holes.py` now reports both; they are at zero through swaps,
+    overrides and removals.
+74. **Ian's card answer applied to the rules audit's tier merges.** CelesTech's fluid and gas tanks 2 to 5, Oritech's
+    machine cores 4 to 7, the large bee-frame housing and ExtendedAE's extended interface and pattern provider were
+    merged on 1 Dec as "a number only" but kept their recipes, so they were craftable and hidden. They are un-merged,
+    as tiers. Alternative: enforce the merges and remove their recipes (#1391).
+75. **Every mod is in the matrix.** Monster Expansion and the dye system are placed, the last recipe hand-offs are
+    declared, and Better Strongholds and Streams Reflowing, cut today, are excluded.
+76. **About ninety more shared names are told apart** in `resourcepacks/one_name`, on the pattern Ian approved:
+    Tinkers' Skyroot is "Skybark" (the Aether keeps Skyroot), Alex's Caves' limestone is "Primordial Limestone" and
+    Meadow's "Alpine Limestone", DecoCraft's props are "Ornamental ...", SimpleHats' hats say "... Hat".
+
+Not applied, with their reasons, on [#1640](https://github.com/cybersicilian/exilecraft/issues/1640): a rebuild of
+the structure chest tables (81 differ from the generator, which would bring back splash potions and bundles), the
+cobbled blackstone merge, Cooking XP at the cask (Java), Mantle's tank tooltip, and the pairs that are Ian's to
+choose.

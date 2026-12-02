@@ -1,0 +1,13 @@
+{
+  "role": "#exile_core:fire_reagents",
+  "stands_for": [
+    "minecraft:blaze_powder"
+  ],
+  "recipes": [
+    "*"
+  ],
+  "except": [
+    "*ender_eye*",
+    "tconstruct:smeltery/casting/ender/*"
+  ]
+}

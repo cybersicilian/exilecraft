@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_commons.world;
 
 import com.cybersicilian.exile_commons.look.Wearer;
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_commons.resident.ResidentDefinition;
 import com.cybersicilian.exile_commons.resident.ResidentDefinitions;
@@ -272,8 +273,8 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
             SettlementData data = SettlementData.get(server.getServer());
             if (refusal.isPresent()) {
                 ServiceGate.Condition condition = refusal.get();
-                data.recordRefusal(player.getUUID(), t.settlement.id, getUUID(), condition.reasonKey(), condition.detail());
-            } else data.clearRefusal(player.getUUID(), t.settlement.id, getUUID());
+                data.recordRefusal(Characters.id(player), t.settlement.id, getUUID(), condition.reasonKey(), condition.detail());
+            } else data.clearRefusal(Characters.id(player), t.settlement.id, getUUID());
         });
         refusal.ifPresent(condition -> Cue.say(this, Component.literal("Waiting for: " + condition.detail())));
         return refusal.isPresent();
@@ -286,7 +287,7 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
 
     private Optional<ServiceGate.Condition> refusal(ServerLevel server, Player player) {
         Optional<Townsperson> person = person(server);
-        int relationship = person.map(p -> p.relationship(player.getUUID())).orElse(0);
+        int relationship = person.map(p -> p.relationship(Characters.id(player))).orElse(0);
         ResidentDefinition definition = residentId().map(ResidentDefinitions::get).orElse(null);
         ServiceGate.Context context = new ServiceGate.Context() {
             public int relationship() { return relationship; }
@@ -359,7 +360,7 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
         boolean hurt = super.hurt(source, amount);
         if (hurt && source.getEntity() instanceof Player player && level() instanceof ServerLevel server) {
             person(server).ifPresent(person -> {
-                person.feel(player.getUUID(), Relationship.Event.HARMED);
+                person.feel(Characters.id(player), Relationship.Event.HARMED);
                 SettlementData.get(server.getServer()).setDirty();
             });
         }

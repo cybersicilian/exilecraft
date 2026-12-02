@@ -131,7 +131,7 @@ minecraft,minecraft:nether_wart_block,Nether Wart Block,block,4,"The Nether, thr
 minecraft,minecraft:nether_brick,Nether Brick,item,4,Netherrack fired in a kiln,exile_core:kiln_hatch,construction,22,keep,none,,
 minecraft,minecraft:smooth_basalt,Smooth Basalt,block,2,"Amethyst geode crust (Act 2), or basalt fired",exile:masonry_table,construction,10,keep,none,,
 minecraft,minecraft:quartz,Nether Quartz,item,4,Nether quartz ore,,mining,22,keep,none,,
-minecraft,minecraft:glowstone_dust,Glowstone Dust,item,4,"Glowstone, in the Nether",,mining,22,keep,none,,
+minecraft,minecraft:glowstone_dust,Glowstone Dust,item,4,"Glowstone, in the Nether",,mining,22,keep,none,,"Phosphorus dust and glow ink stand in on 93 lighting recipes (#exile_core:luminants); the block, AE2, foci and food stay glowstone (#1666)"
 minecraft,minecraft:obsidian,Obsidian,block,4,Lava meeting water (lava is finite); an Act 4 Tinkers pick,,mining,22,keep,none,,Act 4 material (materials.md); frames never light (Frontier NetherPortalLockout)
 minecraft,minecraft:crying_obsidian,Crying Obsidian,block,4,Ruined portals and bastions; piglin barter,,mining,22,keep,none,,
 minecraft,minecraft:end_stone*,End Stone,block,8,"The End (Act 8, Hardmode); masonry table for cut forms",exile:masonry_table,construction,55,keep,none,,
@@ -412,7 +412,7 @@ minecraft,minecraft:glow_item_frame,Glow Item Frame,item,1,An item frame and glo
 minecraft,minecraft:armor_stand,Armor Stand,item,0,Sticks and a slab; displays Tinkers armor,exile:carpentry_bench,construction,1,keep,none,,
 minecraft,minecraft:beehive,Beehive,block,1,Planks and honeycomb: the Act 1 skep before the apiary (Act 2),exile:carpentry_bench,farming,5,gate,none,,Nature's mechanic:vanilla_bees row; wild nests stay Act 0
 minecraft,minecraft:bee_nest,Bee Nest,block,0,"Wild, in birch and flower forests",,farming,1,keep,none,,
-minecraft,minecraft:honeycomb,Honeycomb,item,0,Sheared from hives,,farming,1,keep,none,,
+minecraft,minecraft:honeycomb,Honeycomb,item,0,Sheared from hives,,farming,1,keep,none,,"Waxes as #c:wax with beeswax, tallow and wicked wax; hives, apiaries and honeycomb blocks stay honeycomb (#1631)"
 minecraft,minecraft:honeycomb_block,Honeycomb Block,block,0,Four honeycomb,exile:workbench,construction,1,keep,none,,
 minecraft,minecraft:honey_block,Honey Block,block,0,Honey bottles,exile:workbench,construction,1,keep,none,,
 minecraft,minecraft:slime_block,Slime Block,block,1,Slime balls,exile:workbench,construction,5,keep,none,,
@@ -456,7 +456,7 @@ minecraft,minecraft:saddle,Saddle,item,0,"Leather, cordage and a stick (Exile Co
 minecraft,minecraft:carrot_on_a_stick,Carrot on a Stick,item,0,A rod from #c:tools/fishing_rod (Tinkers' rod) and a carrot,exile:workbench,farming,1,recipe,datapack,,The vanilla rod is cut (gear)
 minecraft,minecraft:stick,Stick,item,0,Planks,,,,keep,none,,
 minecraft,minecraft:bowl,Bowl,item,0,Planks,exile:carpentry_bench,construction,1,keep,none,,
-minecraft,minecraft:paper,Paper,item,0,Sugar cane,exile:workbench,construction,1,keep,none,,
+minecraft,minecraft:paper,Paper,item,0,Sugar cane,exile:workbench,construction,1,keep,none,,Parchment stands in where paper is written on (#exile_core:writing_surfaces) (#1666)
 minecraft,minecraft:book,Book,item,0,Paper and leather,exile:workbench,construction,1,keep,none,,
 minecraft,minecraft:writable_book,Book and Quill,item,0,"A book, ink and a feather",exile:workbench,construction,1,keep,none,,
 minecraft,minecraft:written_book,Written Book,item,0,A signed book; lore books are logged in the Ledger (#45),,,,keep,none,,
@@ -469,7 +469,7 @@ minecraft,minecraft:fire_charge,Fire Charge,item,4,"Blaze powder, coal and gunpo
 minecraft,minecraft:snowball,Snowball,item,0,Snow,,,,keep,none,,
 minecraft,minecraft:egg,Egg,item,0,Chickens,,farming,1,keep,none,,
 minecraft,minecraft:bone_meal,Bone Meal,item,0,Bones; phosphorus for the soil (#21),,farming,1,keep,none,,
-minecraft,minecraft:sugar,Sugar,item,0,Sugar cane,exile:kitchen,cooking,1,keep,none,,
+minecraft,minecraft:sugar,Sugar,item,0,Sugar cane,exile:kitchen,cooking,1,keep,none,,"Honey droplets and brown sugar sweeten as #exile_core:sweeteners; speed, chemistry and sugar-as-material recipes stay sugar (#1666)"
 minecraft,minecraft:potion,Potion (water bottle),item,0,A glass bottle of water; brewed potions are not made,,,,keep,none,,"Kept for the water bottle (mud, concrete); brewed effects are Exile Core flasks"
 minecraft,minecraft:splash_potion,Splash Potion,item,0,Not brewed (no brewing stand),,,,hide,none,exile_core:flask (Splash finish),
 minecraft,minecraft:lingering_potion,Lingering Potion,item,0,Not brewed (no brewing stand),,,,hide,none,exile_core:flask (Lingering finish),
@@ -480,25 +480,25 @@ minecraft,minecraft:nautilus_shell,Nautilus Shell,item,1,Fishing treasure and dr
 minecraft,minecraft:turtle_scute,Turtle Scute,item,1,"Baby turtles growing up, on beaches",,farming,5,keep,none,,
 minecraft,minecraft:scute,Scute,item,1,Legacy id of the turtle scute,,,,keep,none,,
 minecraft,minecraft:armadillo_scute,Armadillo Scute,item,1,"Armadillos, savanna and badlands",,farming,5,keep,none,,Wolf armor is the gear family's row
-minecraft,minecraft:goat_horn,Goat Horn,item,3,Goats on the peaks,,,,keep,none,,
+minecraft,minecraft:goat_horn,Goat Horn,item,3,Goats on the peaks,,,,keep,none,,Goety's soul brazier takes one for an echo shard (#1666)
 minecraft,minecraft:breeze_rod,Breeze Rod,item,3,Breezes in trial chambers,,,,keep,none,,
 minecraft,minecraft:wind_charge,Wind Charge,item,3,Breeze rods,exile:alchemy_bench,alchemy,15,keep,none,,
 minecraft,minecraft:heavy_core,Heavy Core,block,5,Ominous vaults (Act 5),,,,keep,none,,Exile Tinkers' hammer (mace) head material: the gear family's call
 minecraft,minecraft:trial_key,Trial Key,item,3,Trial spawners,,,,keep,none,,
 minecraft,minecraft:ominous_trial_key,Ominous Trial Key,item,5,Ominous trial spawners,,,,keep,none,,
-minecraft,minecraft:echo_shard,Echo Shard,item,6,Ancient cities (Act 6),,,,keep,none,,
+minecraft,minecraft:echo_shard,Echo Shard,item,5,"Ancient cities (Act 6); Goety's soul brazier from Act 5: amethyst, a goat horn and grave dust (250 souls)",,,,recipe,datapack,,the brazier took a sculk sensor (Act 6); a goat horn carries the echo instead (#1666)
 minecraft,minecraft:disc_fragment_5,Disc Fragment,item,6,Ancient cities,,,,keep,none,,
 minecraft,minecraft:nether_star,Nether Star,item,7,The Wither (Act 7),,,,keep,none,,The first infinite sources (Act 7)
 minecraft,minecraft:dragon_egg,Dragon Egg,block,8,The Ender Dragon (Act 8): a trophy,,,,keep,none,,
 minecraft,minecraft:dragon_breath,Dragon's Breath,item,8,Bottled from the dragon,,alchemy,55,keep,none,,
 minecraft,minecraft:ender_pearl,Ender Pearl,item,1,Endermen,,,,keep,none,,
 minecraft,minecraft:ender_eye,Eye of Ender,item,4,A pearl and blaze powder (Act 4); flies toward the nearest Sealed Gate; the End portal waits for Act 8 (hook),exile:alchemy_bench,alchemy,22,keep,none,,
-minecraft,minecraft:blaze_rod,Blaze Rod,item,4,Blazes (Nether fortresses),,,,keep,none,,
-minecraft,minecraft:blaze_powder,Blaze Powder,item,4,Blaze rods; Blazing heat,,alchemy,22,keep,none,,
-minecraft,minecraft:ghast_tear,Ghast Tear,item,4,Ghasts,,,,keep,none,,
+minecraft,minecraft:blaze_rod,Blaze Rod,item,4,Blazes (Nether fortresses),,,,keep,none,,"Scorchsteel (the Foundry Keeper, Act 4) stands in as #exile_core:fire_rods: boilers, frontlights, glyphs, tomes, foci; grinding to powder stays blaze (#1666)"
+minecraft,minecraft:blaze_powder,Blaze Powder,item,4,Blaze rods; Blazing heat,,alchemy,22,keep,none,,"Fire essence (Ars, Act 3) stands in as #exile_core:fire_reagents; eyes of ender stay blaze (#1666)"
+minecraft,minecraft:ghast_tear,Ghast Tear,item,4,"Ghasts; the Ara Vitae, tier 2: a phantom membrane wept over (2,000 LP, Act 5)",,,,recipe,datapack,,the blood mage's road (#1666)
 minecraft,minecraft:magma_cream,Magma Cream,item,4,Magma cubes,,alchemy,22,keep,none,,
 minecraft,minecraft:magma_block,Magma Block,block,1,Ocean floors and ravines; magma cream,,,,keep,none,,
-minecraft,minecraft:nether_wart,Nether Wart,item,4,Fortress gardens,,farming,22,keep,none,,
+minecraft,minecraft:nether_wart,Nether Wart,item,4,Fortress gardens,,farming,22,keep,none,,Ergot (wheat blight) stands in for it as #exile_core:brewing_fungi; wart blocks and bricks stay wart (#1666)
 minecraft,minecraft:fermented_spider_eye,Fermented Spider Eye,item,0,"A spider eye, sugar and a mushroom",exile:alchemy_bench,alchemy,1,keep,none,,
 minecraft,minecraft:glistering_melon_slice,Glistering Melon Slice,item,2,Gold nuggets and a melon slice,exile:alchemy_bench,alchemy,10,keep,none,,
 minecraft,minecraft:golden_carrot,Golden Carrot,item,2,Gold nuggets and a carrot,exile:kitchen,cooking,10,keep,none,,
@@ -506,10 +506,10 @@ minecraft,minecraft:golden_apple,Golden Apple,item,2,Gold ingots and an apple,ex
 minecraft,minecraft:enchanted_golden_apple,Enchanted Golden Apple,item,5,"Loot only (bastions, Act 5)",,,,keep,none,,
 minecraft,minecraft:rotten_flesh,Rotten Flesh,item,0,A mob drop or gathered (Act 0),,,,keep,none,,
 minecraft,minecraft:bone,Bone,item,0,A mob drop or gathered (Act 0),,,,keep,none,,
-minecraft,minecraft:string,String,item,0,A mob drop or gathered (Act 0),,,,keep,none,,
+minecraft,minecraft:string,String,item,0,A mob drop or gathered (Act 0),,,,keep,none,,"Ties, binds and hangs as #exile_core:cordage with plant cordage and twistytwig; silk, wool and Tinkers' string material stay string (#1631)"
 minecraft,minecraft:spider_eye,Spider Eye,item,0,A mob drop or gathered (Act 0),,,,keep,none,,
 minecraft,minecraft:gunpowder,Gunpowder,item,0,A mob drop or gathered (Act 0),,,,keep,none,,
-minecraft,minecraft:feather,Feather,item,0,A mob drop or gathered (Act 0),,,,keep,none,,
+minecraft,minecraft:feather,Feather,item,0,A mob drop or gathered (Act 0),,,,keep,none,,"Fletches, quills and stuffs as #c:feathers with raven, emu, roadrunner, penguin and Ignathos feathers (#1631)"
 minecraft,minecraft:leather,Leather,item,0,"Tanned by hand: a raw hide packed with two bark strips on the stump (a barked hide), dried on a drying rack",twilightforest:oak_drying_rack,tailoring,1,recipe,datapack,,"Animals drop exile_core:raw_hide where they dropped leather (Exile Tinkers' mantle:replace_item on entity loot; chest, fishing and trade leather unchanged). The hide-to-leather shortcuts (rabbit hide 2x2, Naturalist hide smelting, Alex's kangaroo hides) are cut; those hides become raw hides. Leather grades wait on Tailoring's Tanning Pits"
 minecraft,minecraft:rabbit_hide,Rabbit Hide,item,0,A mob drop or gathered (Act 0),,,,keep,none,,Four make a raw hide on the stump (exile_core:raw_hide_from_rabbit_hide)
 minecraft,minecraft:rabbit_foot,Rabbit Foot,item,0,A mob drop or gathered (Act 0),,,,keep,none,,
@@ -691,7 +691,7 @@ minecraft,mob:minecraft:armadillo,Armadillo,mob,1,Spawns: savanna and badlands,,
 minecraft,mob:minecraft:allay,Allay,mob,1,Spawns: pillager outposts and mansions (caged),,,,keep,none,,"verb: fetcher: handed an item, it gathers matching drops and brings them to its note block. Jarred too (#supplementaries:jar_catchable); Item fetcher"
 minecraft,mob:minecraft:skeleton_horse,Skeleton Horse,mob,1,Spawns: lightning traps,,,,keep,none,,
 minecraft,mob:minecraft:zombie_horse,Zombie Horse,mob,1,Spawns: unused in survival,,,,keep,none,,
-minecraft,mob:minecraft:goat,Goat,mob,3,Spawns: peaks (Frontier ring),,,,keep,none,,"verb: milked with a bucket, and sheds its horn when it rams a block. Kids are caged (#supplementaries:cage_baby_catchable); Horns"
+minecraft,mob:minecraft:goat,Goat,mob,3,Spawns: peaks (Frontier ring) and the Welkin's peaks above the clouds,,,,keep,none,,"verb: milked with a bucket, and sheds its horn when it rams a block. Kids are caged (#supplementaries:cage_baby_catchable); Horns"
 minecraft,mob:minecraft:parrot,Parrot,mob,3,Spawns: jungles,,,,keep,none,,
 minecraft,mob:minecraft:ocelot,Ocelot,mob,3,Spawns: jungles,,,,keep,none,,"verb: critter: caged (#supplementaries:cage_catchable). Fed raw fish it comes to trust, and creepers keep away from it"
 minecraft,mob:minecraft:camel,Camel,mob,3,Spawns: deserts and their villages,,,,keep,none,,Two-seat mount
@@ -791,7 +791,7 @@ minecraft,loot:minecraft:pots/*,Trial pots,loot,0,Emeralds and diamonds become c
 minecraft,loot:minecraft:shearing/*,Shearing,loot,0,Unchanged,,,,keep,none,,
 minecraft,loot:minecraft:blocks/*,Block drops,loot,0,Unchanged; NeoForge's shears checks accept the Tinkers kama; emerald ore is never placed,,,,keep,none,,
 minecraft,loot:minecraft:entities/wither,Wither drops,loot,6,Emptied over Incendium's table (a named netherite sword); the nether star comes from code,,,,loot,datapack,,Bosses family's request
-minecraft,loot:minecraft:blocks/jungle_leaves,Jungle leaves,loot,1,NeoForge's table (shears_dig ability) plus Oritech's banana pool,,,,merge,datapack,minecraft:blocks/jungle_leaves (one table),"Oritech's override tested for minecraft:shears, which gear cuts"
+minecraft,loot:minecraft:blocks/jungle_leaves,Jungle leaves,loot,1,NeoForge's table (shears_dig ability) plus Oritech's banana pool,,,,merge,datapack,minecraft:blocks/jungle_leaves (one table),"Oritech's override tested for minecraft:shears, which gear cuts. Its banana pool gives fishofthieves:banana, the pack's one banana (oritech:banana merges into it, #1403)"
 minecraft,loot:minecraft:entities/ghast,Ghast drops,loot,4,"Incendium's table: tears and gunpowder, as vanilla",,,,keep,none,,"Checked, kept"
 minecraft,loot:minecraft:entities/silverfish,Silverfish drops,loot,1,Incendium's table: gravel in the Nether,,,,keep,none,,"Checked, kept"
 minecraft,mechanic:vanilla_xp,Vanilla xp,mechanic,-,"Orbs never spawn, levels never move",,,,cut,core-hook,exile_core skill XP and player level,Done: VanillaXpRemoval (Exile Core)

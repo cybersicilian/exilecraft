@@ -13,6 +13,12 @@ chemlib,chemlib:aluminum_hydroxide_dust,Aluminium Hydroxide,item,7,Alum spun cle
 chemlib,chemlib:aluminum_oxide_dust,Alumina,item,7,Aluminium hydroxide calcined in a furnace (Act 7),minecraft:furnace,,,recipe,datapack,,"#1527: the feed of the gem lab: white corundum, ruby, jade and ultramarine. Not aluminium metal (Act 9)"
 exile_core,exile_core:ultramarine,Ultramarine,item,7,"Create mixer (heated): alumina, quartz, salt, sulfur and charcoal (Guimet's synthetic ultramarine)",create:mechanical_mixer,,,recipe,datapack,,"#1527: the blue of rare ink in lapis's place (exile_core:pigments/ultramarine); a pigment, it cuts nothing"
 exile_core,recipe:exile_core:grown/*,Grown gems,recipe,7,"Create's superheated mixer: 4 alumina to 4 white corundum; with a chromium oxide, 4 ruby; beryl crystal, chromium oxide and litharge to 4 emerald. Superheated press: salt, alumina and quartz to 2 Goety jade",create:mechanical_mixer,,,recipe,datapack,,Ian 2026-12-01 (#1527): gems with a job can be lab-grown; same items as found ones (docs/gemstones.md Grown stones)
+exile_core,exile_core:hoof,Hoof,item,0,"Horses, donkeys, mules, cattle, goats, deer, bison, buffalo, moose, zebra and giraffe drop one or two (#exile_core:drops_hooves)",,,,keep,none,,"#1631: the glue stock; boiled to hide glue in the cooking pot (design-calls-ingredient-roles.md)"
+exile_core,exile_core:hide_glue,Hide Glue,item,1,"Cooking pot: two hooves and a bone boil down to three",farmersdelight:cooking_pot,,,keep,none,,"#1631: binder and gelling agent (#exile_core:binders, #exile_core:gelling_agents), the husbandry road to glue and jelly"
+exile_core,exile_core:congealed_blood,Congealed Blood,item,5,"Ara Vitae, tier 1: 500 LP set on salt, two to a cast",neovitae:ara_vitae,,,keep,none,,"#1631: binder (#exile_core:binders), the blood mage's road to glue"
+exile_core,exile_core:ergot,Ergot,item,0,"Ripe wheat, now and then (the ergot blight)",,,,keep,none,,"#1666: the overworld's brewing fungus; stands in for nether wart (#exile_core:brewing_fungi) in brews, ferments, rituals and stews (design-calls-ingredient-roles.md)"
+exile_core,exile_core:parchment,Parchment,item,0,"A raw hide and slaked lime: hide limed and scraped, three sheets",,,,keep,none,,"#1666: a writing surface beside paper (#exile_core:writing_surfaces): scrolls, maps, books, charters, cards, calendars"
+exile_core,exile_core:agar,Agar,item,1,Cooking pot: three kelp boil down to two,farmersdelight:cooking_pot,,,keep,none,,"#1666: the coast's gelling agent (#exile_core:gelling_agents), beside hide glue and slime"
 chemlib,recipe:chemlib:centrifuge/aluminum_hydroxide_from_alum,Aluminium hydroxide from alum,recipe,7,Oritech centrifuge with water,oritech:centrifuge_block,,,recipe,datapack,,#1527
 chemlib,recipe:chemlib:smelting/alumina_from_hydroxide,Alumina from aluminium hydroxide,recipe,7,Furnace,minecraft:furnace,,,recipe,datapack,,#1527
 create,recipe:create:splashing/immersiveengineering/crushed_raw_nickel,Washing crushed nickel,recipe,7,Encased fan through water: 9 nickel nuggets and a 1 in 4 chromium oxide,create:encased_fan,,,recipe,datapack,,#1527: chromite rides with nickel ore; the Oritech water and acid centrifuge recipes for nickel clumps give one too
@@ -38,7 +44,7 @@ chemlib,chemlib:sodium_nugget,,item,3,no recipe makes it in this pack,,,,hide,da
 chemlib,chemlib:sodium_plate,,item,3,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:sodium_metal_block,,item,3,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:aluminum,,item,9,no recipe makes it in this pack,,,,hide,datapack,chemlib:aluminum_ingot,Chemist's Chart entry (#34) shows it by formula
-chemlib,chemlib:aluminum_dust,,item,9,no recipe makes it in this pack,,,,hide,datapack,chemlib:aluminum_ingot,no source: hidden (wave 3)
+chemlib,chemlib:aluminum_dust,,item,9,"Oritech's grinder, pulverizer and refinery, from aluminium ore, raw ore or ingots (Act 9)",,,,keep,none,,"canonical form (Almost Unified). Loose ends (#1403): had been hidden as having no source, but Oritech's IE-compat grinder, pulverizer and refinery recipes (live since IE joined) make IE's grit, which Almost Unified folds into this dust (its log, 1 Dec); it smelts to the ingot"
 chemlib,chemlib:aluminum_ingot,,item,9,made from aluminum (Act 9),,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:aluminum_nugget,,item,9,made from aluminum (Act 9),,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:aluminum_plate,,item,9,made from aluminum (Act 9),,,,keep,none,,canonical form (Almost Unified)
@@ -96,7 +102,7 @@ chemlib,chemlib:zinc_metal_block,,item,1,one item: create:zinc_block,,,,merge,co
 chemlib,chemlib:arsenic,,item,5,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:arsenic_dust,,item,2,Retort: white arsenic roasted from pyrite (Chemist's lab),exile_core:retort,chemistry,1,keep,datapack,exile_core Chemist's Chart entry (#34),"White arsenic, the alchemy map's sinking poison (#1219, Ian 1 Dec 2026: an element named in a brew must exist in the chemistry)"
 chemlib,chemlib:silver,,item,2,no recipe makes it in this pack,,,,hide,datapack,chemlib:silver_ingot,Chemist's Chart entry (#34) shows it by formula
-chemlib,chemlib:silver_dust,,item,2,no recipe makes it in this pack,,,,hide,datapack,chemlib:silver_ingot,no source: hidden (wave 3)
+chemlib,chemlib:silver_dust,,item,7,"Oritech's grinder, pulverizer and refinery, from silver ore, raw silver or ingots (Act 7)",,,,keep,none,,"canonical form (Almost Unified). Loose ends (#1403): had been hidden as having no source, but Oritech's IE-compat grinder, pulverizer and refinery recipes (live since IE joined) make IE's grit, which Almost Unified folds into this dust (its log, 1 Dec); it smelts to the ingot"
 chemlib,chemlib:silver_ingot,,item,2,made from silver (Act 2),,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:silver_nugget,,item,2,"Cupel hearth: lead on bone ash over a fire, with litharge (Chemist's lab); faster from crushed galena in a heated mixer",exile_core:cupel_hearth,chemistry,1,keep,none,,"canonical form (Almost Unified); Act 2 silver (#1125)"
 chemlib,chemlib:silver_plate,,item,2,made from silver (Act 2),,,,keep,none,,canonical form (Almost Unified)
@@ -123,7 +129,7 @@ chemlib,chemlib:platinum,,item,8,no recipe makes it in this pack,,,,hide,datapac
 chemlib,chemlib:platinum_dust,,item,8,made from platinum (Act 8),,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:platinum_ingot,,item,8,made from platinum (Act 8),,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:platinum_nugget,,item,8,made from platinum (Act 8),,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:platinum_plate,,item,8,no recipe makes it in this pack,,,,hide,datapack,chemlib:platinum_ingot,no source: hidden (wave 3)
+chemlib,chemlib:platinum_plate,,item,8,Pressed from a platinum ingot (Act 8),,,,keep,none,,"canonical form (Almost Unified). Loose ends (#1403): had been hidden as having no source, but Create Propulsion's press makes its platinum sheet, which Almost Unified folds into this plate (its log, 1 Dec); the ion thruster's parts take it"
 chemlib,chemlib:platinum_metal_block,,block,8,made from platinum (Act 8),,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:osmium_ingot,,item,8,made from osmium (Act 8): washing crushed raw platinum gives a 1 in 4 osmium nugget,create:encased_fan,,,keep,datapack,,canonical form (Almost Unified); Ian 2026-12-01 (#1494): osmium gets ingots
 chemlib,chemlib:osmium_nugget,,item,8,made from osmium (Act 8): washing crushed raw platinum gives a 1 in 4 osmium nugget,create:encased_fan,,,keep,datapack,,canonical form (Almost Unified); Ian 2026-12-01 (#1494): osmium gets ingots
@@ -134,7 +140,7 @@ chemlib,chemlib:gold_plate,,item,2,one item: create:golden_sheet,,,,merge,config
 chemlib,chemlib:mercury,,item,2,Retort: cinnabar (crushed redstone ore) on a fire (Chemist's lab),exile_core:retort,chemistry,1,keep,none,exile_core Chemist's Chart entry (#34),Quicksilver (#1120); the alchemy Quick finish (material roles C9)
 chemlib,chemlib:mercury_bucket,,item,2,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:lead,,item,2,no recipe makes it in this pack,,,,hide,datapack,chemlib:lead_ingot,Chemist's Chart entry (#34) shows it by formula
-chemlib,chemlib:lead_dust,,item,2,no recipe makes it in this pack,,,,hide,datapack,chemlib:lead_ingot,no source: hidden (wave 3)
+chemlib,chemlib:lead_dust,,item,7,"Oritech's grinder, pulverizer and refinery, from lead ore, raw lead or ingots (Act 7)",,,,keep,none,,"canonical form (Almost Unified). Loose ends (#1403): had been hidden as having no source, but Oritech's IE-compat grinder, pulverizer and refinery recipes (live since IE joined) make IE's grit, which Almost Unified folds into this dust (its log, 1 Dec); it smelts to the ingot"
 chemlib,chemlib:lead_ingot,,item,2,made from lead (Act 2),,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:lead_nugget,,item,2,made from lead (Act 2),,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:lead_plate,,item,2,made from lead (Act 2),,,,keep,none,,canonical form (Almost Unified)
@@ -523,7 +529,7 @@ tfmg,tfmg:rebar_pile,,block,4,steel (Act 4),,construction,22,keep,none,,
 tfmg,tfmg:rebar_pillar,,block,4,steel (Act 4),,construction,22,keep,none,,
 tfmg,tfmg:rebar_stairs,,block,4,steel (Act 4),,construction,22,keep,none,,
 tfmg,tfmg:rebar_wall,,block,4,steel (Act 4),,construction,22,keep,none,,
-tfmg,tfmg:cinder_block,,block,4,concrete or cinder flour with rebar,,construction,22,keep,none,,
+tfmg,tfmg:cinder_block,,block,4,Not offered: see replaced_by,,,,merge,datapack,alexscaves:cinder_block,"Loose ends (#1403, rule 1): one cinder block, Alex's Caves': the same two-cell block (textures compared), with a slab, stairs and wall, crafted from cinder bricks that any concrete makes (#alexscaves:concrete holds #c:concretes). TFMG's recipe is removed (recipe_rules/loose_works.json); the cinderflour block stays"
 tfmg,tfmg:cinderflour_block,,block,4,concrete or cinder flour with rebar,,construction,22,keep,none,,
 tfmg,tfmg:debug_cinderblock,,block,0,debug,,,,hide,datapack,,
 tfmg,tfmg:*caution_block,Caution blocks,block,1,decor,,construction,5,keep,none,,
@@ -604,9 +610,9 @@ tfmg,tfmg:nitrate_dust,Nitrate Dust,item,1,Almost Unified (c:dusts/saltpeter),,,
 tfmg,tfmg:plastic_sheet,Plastic Sheet,item,7,Almost Unified (c:plates/plastic),,,,merge,config,oritech:plastic_sheet,
 tfmg,tfmg:plastic_block,Block of Plastic,block,7,Almost Unified,,,,merge,config,oritech:plastic_block,
 tfmg,tfmg:silicon_ingot,Silicon Ingot,item,7,Almost Unified (c:silicon),,,,merge,config,ae2:silicon,
-tfmg,tfmg:slag,Slag,block,4,reduction byproduct,,,,hook,core-hook,Exile Core reduction step and slag processing (#86),"the pack's slag item; its blast-furnace source is cut, Core's Reduce step should emit it"
-tfmg,tfmg:slag_block,Slag,block,4,reduction byproduct,,,,hook,core-hook,Exile Core reduction step and slag processing (#86),"the pack's slag item; its blast-furnace source is cut, Core's Reduce step should emit it"
-tfmg,tfmg:slag_bricks,Slag,block,4,reduction byproduct,,,,hook,core-hook,Exile Core reduction step and slag processing (#86),"the pack's slag item; its blast-furnace source is cut, Core's Reduce step should emit it"
+tfmg,tfmg:slag,Slag,item,4,Not offered: see replaced_by,,,,merge,datapack,immersiveengineering:slag,"Loose ends (#1403, rule 1): one slag. IE's blast furnace gives immersiveengineering:slag (#c:slag) today and its bricks, glass and gravel are built on it; TFMG's had no source. TFMG's concrete mixture from slag takes #c:slag (data/tfmg/recipe/mixing/concrete_mixture_from_slag.json), so slag's reuse in concrete is live. #86's Reduce step should give #c:slag"
+tfmg,tfmg:slag_block,Block of Slag,block,-,cut: never made,,,,cut,datapack,immersiveengineering:slag,"Loose ends (#1403): its only source was the cut TFMG blast furnace and nothing packs slag into it; IE's slag bricks, glass and gravel are slag's blocks. Its crushing and stonecutting recipes are removed (recipe_rules/loose_works.json)"
+tfmg,tfmg:slag_bricks,Slag Bricks,block,4,Not offered: see replaced_by,,,,merge,datapack,immersiveengineering:slag_brick,"Loose ends (#1403, rule 1): one slag brick, IE's (crafted from #c:slag, with its slab, stairs and wall); TFMG's came only from the slag block, which is never made"
 tfmg,mechanic:tfmg_worldgen,TFMG ore and oil generation,config,0,tfmg-common.toml toggles,,,,worldgen,config,,"off: oil deposits and wells, nickel, lithium, bauxite, galena, lignite; on: lead ore, sulfur, fireclay, nether fireclay"
 tfmg,mechanic:tfmg_electricity,TFMG voltage and current network,mechanic,-,cut,,,,cut,datapack,createaddition (Act 3 electricity) and the FE network (Act 7),rule 1: one electricity ladder
 tfmg,mechanic:tfmg_oil,"TFMG oil deposits, pumpjack and distillation",mechanic,-,cut,,,,cut,config,"oritech oil springs, pump and refinery (Act 7)",design: crude oil is Oritech's at Act 7 (DESIGN CALL 2)
@@ -720,8 +726,8 @@ createmetallurgy,createmetallurgy:tungsten_nugget,,item,-,duplicate,,,,cut,datap
 createmetallurgy,createmetallurgy:tungsten_block,,item,1,duplicate,,,,merge,datapack,chemlib:tungsten_metal_block,one item per material
 createmetallurgy,createmetallurgy:tungsten_sheet,,item,-,duplicate,,,,cut,datapack,chemlib:tungsten_ingot,one item per material
 createmetallurgy,createmetallurgy:tungsten_dust,,item,1,duplicate,,,,merge,config,chemlib:tungsten_ingot,one item per material
-createmetallurgy,createmetallurgy:slag,,item,-,duplicate,,,,cut,datapack,tfmg:slag,one item per material
-createmetallurgy,createmetallurgy:slag_block,,item,-,duplicate,,,,cut,datapack,tfmg:slag_block,one item per material
+createmetallurgy,createmetallurgy:slag,,item,-,duplicate,,,,cut,datapack,immersiveengineering:slag,one item per material
+createmetallurgy,createmetallurgy:slag_block,,item,-,duplicate,,,,cut,datapack,immersiveengineering:slag,one item per material
 createmetallurgy,createmetallurgy:refractory_mortar,,item,-,duplicate,,,,cut,datapack,tfmg:fireproof_bricks,one item per material
 createmetallurgy,createmetallurgy:refractory_mortar_ball,,item,-,duplicate,,,,cut,datapack,tfmg:fireclay_ball,one item per material
 createmetallurgy,createmetallurgy:graphite,,item,-,duplicate,,,,cut,datapack,pantographsandwires:graphite,one item per material
@@ -984,7 +990,7 @@ create_mechanical_extruder,recipe:create_mechanical_extruder:extruding/ochrum,Ex
 create_mechanical_extruder,recipe:create_mechanical_extruder:extruding/veridium,Extruded veridium,recipe,-,cut,,,,cut,datapack,create:veridium from its finite ore (Act 7 endless ore is Oritech's deep drill),Rule 1 (#432): no third endless ore
 createoreexcavation,createoreexcavation:*,Create: Ore Excavation (all content),item,-,Cut,,,,cut,datapack,"immersiveengineering:excavator (finite mineral veins, Act 6); exile-ores for zinc and lead","#1043 (IE call 3): endless veins broke finite early and repeated IE's excavator, the one vein system. Every recipe removed by rule; the mod leaves the pack"
 almostunified,mechanic:almost_unified,Almost Unified: one item per element and alloy,config,0,pack/config/almostunified,,,,config,config,,priorities and overrides in families/materials.md (canonical table); recipe viewer hiding and loot unification on
-tfmg,tfmg:cinderblock,Cinderblock (item),item,-,folded,,,,cut,datapack,tfmg:cinder_block,wave 3 fold: concrete goes straight into the cinder block recipe
+tfmg,tfmg:cinderblock,Cinderblock (item),item,-,folded,,,,cut,datapack,alexscaves:cinder_block,wave 3 fold: concrete goes straight into the cinder block recipe
 tfmg,tfmg:cinderflourblock,Cinderflourblock (item),item,-,folded,,,,cut,datapack,tfmg:cinderflour_block,wave 3 fold: cinder flour goes straight into the cinderflour block recipe
 chemlib,recipe:chemlib:milling/cassiterite_from_sand,Cassiterite from sand (interim tin),recipe,-,cut: tin stone is placed now (#7),,,,cut,datapack,exile_wilderness:cassiterite_ore,R9 interim removed: the recipe file is deleted
 chemlib,recipe:chemlib:smelting/tin_ingot_from_cassiterite,Tin from cassiterite,recipe,1,smelted in a blast furnace,exile_core:blast_furnace,smithing,5,recipe,datapack,,
@@ -1192,3 +1198,4 @@ molten_metals,molten_metals:molten_tin_bucket,Molten Tin Bucket,item,-,Cut,,,,cu
 molten_metals,molten_metals:molten_zinc,Molten Zinc,fluid,-,Cut,,,,cut,datapack,#c:molten_zinc (Tinkers' molten zinc),one molten fluid per metal: Tinkers' at 90 mB an ingot (the port's is 144); every recipe that made it is removed
 molten_metals,molten_metals:molten_zinc_bucket,Molten Zinc Bucket,item,-,Cut,,,,cut,datapack,#c:molten_zinc (Tinkers' molten zinc),one molten fluid per metal: Tinkers' at 90 mB an ingot (the port's is 144); every recipe that made it is removed
 create_mechanical_extruder,recipe:create_mechanical_extruder:extruding/cobblestone,Extruded cobblestone,recipe,-,cut,,,,cut,datapack,createcobblestone:mechanical_generator (the one early infinite),rule 1
+tfmg,tfmg:aluminum_wire,Aluminum Wire,item,9,"Cut or rolled from an aluminium plate: IE's wire cutter, Create's saw or the rolling mill (Act 9)",,,,keep,none,,"Loose ends (#1403): the pack's one aluminium wire. Almost Unified's priority picks TFMG's over IE's (IE is not in the priority list; its log hides IE's), so IE's three wire recipes give this item and IE's HV wire coil (Act 9) takes it. TFMG's own electric content stays cut (the tfmg:*_wire row above)"

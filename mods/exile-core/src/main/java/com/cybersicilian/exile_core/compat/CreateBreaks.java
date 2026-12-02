@@ -168,10 +168,10 @@ public final class CreateBreaks extends SavedData {
         return out;
     }
 
-    /** The machine {@code player} has overclocked in this level, if any. */
+    /** The machine the character {@code player} ({@code Characters.id}) has overclocked in this level, if any. */
     public Optional<BlockPos> overclock(UUID player) { return Optional.ofNullable(overclocks.get(player)); }
 
-    /** Every overclocked machine in this level (one per player at most), for their look (#1303). */
+    /** Every overclocked machine in this level (one per character at most), for their look (#1303). */
     public List<BlockPos> marks() { return overclocks.isEmpty() ? List.of() : List.copyOf(overclocks.values()); }
 
     /** Sets (or, with null, clears) {@code player}'s overclocked machine; returns the one it replaced. */

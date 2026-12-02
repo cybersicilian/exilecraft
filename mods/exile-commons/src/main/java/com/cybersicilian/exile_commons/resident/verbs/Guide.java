@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_commons.resident.verbs;
 
 import com.cybersicilian.exile_commons.world.SettlementData;
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.progress.Progress;
 import java.util.List;
@@ -15,7 +16,7 @@ final class Guide implements Verb {
     @Override
     public Component press(Context c) {
         SettlementData data = SettlementData.get(c.player().server);
-        List<SettlementData.Refusal> refusals = data.refusals(c.player().getUUID());
+        List<SettlementData.Refusal> refusals = data.refusals(Characters.id(c.player()));
         if (!refusals.isEmpty()) {
             SettlementData.Refusal r = refusals.get(0);
             String town = data.town(r.town()).map(t -> t.settlement.name).orElse("Town");

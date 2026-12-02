@@ -1,0 +1,19 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "tag": "alexsmobs:bananas"
+    }
+  ],
+  "result": [
+    {
+      "item": {
+        "count": 3,
+        "id": "amcdelight:sliced_banana"
+      }
+    }
+  ],
+  "tool": {
+    "tag": "amcdelight:knives"
+  }
+}

@@ -137,9 +137,12 @@ public final class LandmarkDiscovery {
         announce(player);
     }
 
-    /** The region a spot lies in, if its name is known yet (it is worked out off-thread), or null off the overworld. */
+    /**
+     * The region a spot lies in, if its name is known yet (it is worked out off-thread), or null where no geography
+     * lies under the level (the Welkin's summits lie in the overworld's regions).
+     */
     public static String regionOf(ServerPlayer player, BlockPos at) {
-        Geography g = Places.of(player.serverLevel());
+        Geography g = Places.under(player.serverLevel());
         return g == null ? null : g.regionNow(at.getX(), at.getZ()).map(Region::title).orElse(null);
     }
 

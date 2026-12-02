@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.pickpocket.PickpocketRules;
 import com.cybersicilian.exile_commons.town.Relationship;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_commons.town.Townsperson;
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.pickpocket.Pickpocket;
 import java.util.Optional;
 import java.util.UUID;
@@ -26,7 +27,7 @@ public final class PickpocketGrudge {
     static void hold(ServerLevel level, LivingEntity mark, ServerPlayer thief, double weight) {
         SettlementData data = SettlementData.get(level.getServer());
         person(data, mark.getUUID()).ifPresent(p -> {
-            UUID id = thief.getUUID();
+            UUID id = Characters.id(thief);
             p.relationships.put(id, Relationship.clamp(p.relationship(id)
                     + PickpocketRules.grudgeDelta(Relationship.Event.THEFT.delta, weight)));
             data.setDirty();

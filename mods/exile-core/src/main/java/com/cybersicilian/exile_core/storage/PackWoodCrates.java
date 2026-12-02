@@ -15,7 +15,7 @@ final class PackWoodCrates {
             "baobab", "cactus", "chestnut", "cypress", "ebony", "fan_palm",
             "fir", "larch", "swamp_cypress", "swamp_oak", "dreamwood", "livingwood",
             "echo", "cinnamon", "nut", "sepia", "chorus", "corrupt_chorus",
-            "haunted", "marsh", "goety_pine", "goety_rotten", "windswept", "meadow_pine",
+            "haunted", "marsh", "goety_rotten", "windswept", "meadow_pine",
             "ancient", "azalea", "blossom", "date", "spawn_rotten", "bloodshroom",
             "enderbark", "greenheart", "tconstruct_skyroot");
 }

@@ -414,6 +414,10 @@
       "required": false
     },
     {
+      "id": "aether:candy_cane",
+      "required": false
+    },
+    {
       "id": "aether:candy_cane_sword",
       "required": false
     },
@@ -2886,6 +2890,10 @@
       "required": false
     },
     {
+      "id": "alexsmobs:fish_bones",
+      "required": false
+    },
+    {
       "id": "alexsmobs:flying_fish_boots",
       "required": false
     },
@@ -5338,6 +5346,18 @@
       "required": false
     },
     {
+      "id": "bakery:apple_jam",
+      "required": false
+    },
+    {
+      "id": "bakery:apple_pie",
+      "required": false
+    },
+    {
+      "id": "bakery:apple_pie_slice",
+      "required": false
+    },
+    {
       "id": "bakery:bakery_banner",
       "required": false
     },
@@ -5350,11 +5370,19 @@
       "required": false
     },
     {
+      "id": "bakery:glowberry_jam",
+      "required": false
+    },
+    {
       "id": "bakery:pancake",
       "required": false
     },
     {
       "id": "bakery:small_cooking_pot",
+      "required": false
+    },
+    {
+      "id": "bakery:sweetberry_jam",
       "required": false
     },
     {
@@ -7270,7 +7298,15 @@
       "required": false
     },
     {
+      "id": "brewery:fried_chicken",
+      "required": false
+    },
+    {
       "id": "brewery:netherite_brewingstation",
+      "required": false
+    },
+    {
+      "id": "brewery:potato_salad",
       "required": false
     },
     {
@@ -8466,6 +8502,10 @@
       "required": false
     },
     {
+      "id": "camping:marshmallow",
+      "required": false
+    },
+    {
       "id": "camping:mosquito_swarm_spawn_egg",
       "required": false
     },
@@ -8511,6 +8551,10 @@
     },
     {
       "id": "candlelight:chefs_pants",
+      "required": false
+    },
+    {
+      "id": "candlelight:chocolate_box",
       "required": false
     },
     {
@@ -8595,38 +8639,6 @@
     },
     {
       "id": "celestech:energy_bank",
-      "required": false
-    },
-    {
-      "id": "celestech:fluid_tank_2",
-      "required": false
-    },
-    {
-      "id": "celestech:fluid_tank_3",
-      "required": false
-    },
-    {
-      "id": "celestech:fluid_tank_4",
-      "required": false
-    },
-    {
-      "id": "celestech:fluid_tank_5",
-      "required": false
-    },
-    {
-      "id": "celestech:gas_tank_2",
-      "required": false
-    },
-    {
-      "id": "celestech:gas_tank_3",
-      "required": false
-    },
-    {
-      "id": "celestech:gas_tank_4",
-      "required": false
-    },
-    {
-      "id": "celestech:gas_tank_5",
       "required": false
     },
     {
@@ -9323,10 +9335,6 @@
     },
     {
       "id": "chemlib:aluminum",
-      "required": false
-    },
-    {
-      "id": "chemlib:aluminum_dust",
       "required": false
     },
     {
@@ -10662,10 +10670,6 @@
       "required": false
     },
     {
-      "id": "chemlib:lead_dust",
-      "required": false
-    },
-    {
       "id": "chemlib:lead_iodide",
       "required": false
     },
@@ -11226,10 +11230,6 @@
       "required": false
     },
     {
-      "id": "chemlib:platinum_plate",
-      "required": false
-    },
-    {
       "id": "chemlib:plutonium",
       "required": false
     },
@@ -11679,10 +11679,6 @@
     },
     {
       "id": "chemlib:silver",
-      "required": false
-    },
-    {
-      "id": "chemlib:silver_dust",
       "required": false
     },
     {
@@ -12807,10 +12803,6 @@
     },
     {
       "id": "complicated_bees:honeyed_wall_sign",
-      "required": false
-    },
-    {
-      "id": "complicated_bees:mellarium_frame_housing_3",
       "required": false
     },
     {
@@ -15314,6 +15306,10 @@
       "required": false
     },
     {
+      "id": "createaddition:chocolate_cake",
+      "required": false
+    },
+    {
       "id": "createaddition:connector",
       "required": false
     },
@@ -15731,18 +15727,6 @@
     },
     {
       "id": "createcafe:apricot_tea_bucket",
-      "required": false
-    },
-    {
-      "id": "createcafe:avocado_milk_tea",
-      "required": false
-    },
-    {
-      "id": "createcafe:avocado_tea",
-      "required": false
-    },
-    {
-      "id": "createcafe:avocado_tea_bucket",
       "required": false
     },
     {
@@ -16379,6 +16363,10 @@
     },
     {
       "id": "createcasing:creative_slicer",
+      "required": false
+    },
+    {
+      "id": "createcasing:industrial_iron_sheet",
       "required": false
     },
     {
@@ -19839,6 +19827,10 @@
     },
     {
       "id": "crittersandcompanions:shima_enaga_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "crittersandcompanions:silk",
       "required": false
     },
     {
@@ -23858,18 +23850,6 @@
       "required": false
     },
     {
-      "id": "exile_core:goety_pine_crafting_stump",
-      "required": false
-    },
-    {
-      "id": "exile_core:goety_pine_crate",
-      "required": false
-    },
-    {
-      "id": "exile_core:goety_pine_seed",
-      "required": false
-    },
-    {
       "id": "exile_core:golden_oak_branch",
       "required": false
     },
@@ -24566,15 +24546,7 @@
       "required": false
     },
     {
-      "id": "extendedae:ex_interface",
-      "required": false
-    },
-    {
       "id": "extendedae:ex_molecular_assembler",
-      "required": false
-    },
-    {
-      "id": "extendedae:ex_pattern_provider",
       "required": false
     },
     {
@@ -24759,6 +24731,10 @@
     },
     {
       "id": "farm_and_charm:onion_crop",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:onion_soup",
       "required": false
     },
     {
@@ -34314,6 +34290,10 @@
       "required": false
     },
     {
+      "id": "light_bulb_addon_create_crafts_and__addions:hazard_concrete",
+      "required": false
+    },
+    {
       "id": "light_bulb_addon_create_crafts_and__addions:keyboard",
       "required": false
     },
@@ -39266,7 +39246,23 @@
       "required": false
     },
     {
+      "id": "mobs_of_mythology:bronze_block",
+      "required": false
+    },
+    {
+      "id": "mobs_of_mythology:bronze_block_cut",
+      "required": false
+    },
+    {
+      "id": "mobs_of_mythology:bronze_ingot",
+      "required": false
+    },
+    {
       "id": "mobs_of_mythology:chupacabra_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "mobs_of_mythology:cut_bronze_block",
       "required": false
     },
     {
@@ -42998,6 +42994,14 @@
       "required": false
     },
     {
+      "id": "naturalist:blobfish",
+      "required": false
+    },
+    {
+      "id": "naturalist:blobfish_bucket",
+      "required": false
+    },
+    {
       "id": "naturalist:blobfish_spawn_egg",
       "required": false
     },
@@ -43030,6 +43034,14 @@
       "required": false
     },
     {
+      "id": "naturalist:catfish",
+      "required": false
+    },
+    {
+      "id": "naturalist:catfish_bucket",
+      "required": false
+    },
+    {
       "id": "naturalist:catfish_spawn_egg",
       "required": false
     },
@@ -43055,6 +43067,10 @@
     },
     {
       "id": "naturalist:cooked_anglerfish",
+      "required": false
+    },
+    {
+      "id": "naturalist:cooked_catfish",
       "required": false
     },
     {
@@ -46086,6 +46102,10 @@
       "required": false
     },
     {
+      "id": "oritech:banana",
+      "required": false
+    },
+    {
       "id": "oritech:basic_battery",
       "required": false
     },
@@ -46159,10 +46179,6 @@
     },
     {
       "id": "oritech:charger_block",
-      "required": false
-    },
-    {
-      "id": "oritech:coal_dust",
       "required": false
     },
     {
@@ -46398,22 +46414,6 @@
       "required": false
     },
     {
-      "id": "oritech:machine_core_4",
-      "required": false
-    },
-    {
-      "id": "oritech:machine_core_5",
-      "required": false
-    },
-    {
-      "id": "oritech:machine_core_6",
-      "required": false
-    },
-    {
-      "id": "oritech:machine_core_7",
-      "required": false
-    },
-    {
       "id": "oritech:machine_core_hidden",
       "required": false
     },
@@ -46482,10 +46482,6 @@
       "required": false
     },
     {
-      "id": "oritech:plutonium_dust",
-      "required": false
-    },
-    {
       "id": "oritech:portable_laser",
       "required": false
     },
@@ -46503,10 +46499,6 @@
     },
     {
       "id": "oritech:quarry_beam_ring",
-      "required": false
-    },
-    {
-      "id": "oritech:quartz_dust",
       "required": false
     },
     {
@@ -50194,6 +50186,10 @@
       "required": false
     },
     {
+      "id": "rusticdelight:cooking_oil",
+      "required": false
+    },
+    {
       "id": "rusticdelight:cotton",
       "required": false
     },
@@ -50219,6 +50215,10 @@
     },
     {
       "id": "rusticdelight:fried_calamari",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:fried_fish",
       "required": false
     },
     {
@@ -50327,6 +50327,14 @@
     },
     {
       "id": "seeddelight:acorn",
+      "required": false
+    },
+    {
+      "id": "seeddelight:cherry",
+      "required": false
+    },
+    {
+      "id": "seeddelight:cherry_crate",
       "required": false
     },
     {
@@ -50771,6 +50779,10 @@
     },
     {
       "id": "spawn:casting_net_full",
+      "required": false
+    },
+    {
+      "id": "spawn:clam_chowder",
       "required": false
     },
     {
@@ -54618,10 +54630,6 @@
       "required": false
     },
     {
-      "id": "tfmg:aluminum_wire",
-      "required": false
-    },
-    {
       "id": "tfmg:asphalt",
       "required": false
     },
@@ -54783,6 +54791,10 @@
     },
     {
       "id": "tfmg:centrifuge",
+      "required": false
+    },
+    {
+      "id": "tfmg:cinder_block",
       "required": false
     },
     {
@@ -55979,6 +55991,18 @@
     },
     {
       "id": "tfmg:simple_large_engine",
+      "required": false
+    },
+    {
+      "id": "tfmg:slag",
+      "required": false
+    },
+    {
+      "id": "tfmg:slag_block",
+      "required": false
+    },
+    {
+      "id": "tfmg:slag_bricks",
       "required": false
     },
     {
@@ -57415,6 +57439,10 @@
     },
     {
       "id": "twilightforest:blockchain_goblin_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "twilightforest:blueberry",
       "required": false
     },
     {
@@ -60366,11 +60394,19 @@
       "required": false
     },
     {
+      "id": "wok_and_bowl:egg_fried_rice",
+      "required": false
+    },
+    {
       "id": "wok_and_bowl:rice",
       "required": false
     },
     {
       "id": "wok_and_bowl:rice_bag",
+      "required": false
+    },
+    {
+      "id": "wok_and_bowl:rice_ball",
       "required": false
     },
     {

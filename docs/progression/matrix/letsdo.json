@@ -30,6 +30,7 @@
           "leaf": "Ends in the body.",
           "takes": [
             {"from": "farm_and_charm:crops", "via": "material", "what": "flour, strawberries"},
+            {"from": "fruitsdelight:preserves", "via": "material", "what": "apple, glowberry and sweetberry jam are Fruits Delight's (Bakery's merged into them) on its cupcakes, cakes and cookies"},
             {"from": "minecraft:farming", "via": "material", "what": "wheat, eggs, milk, berries"},
             {"from": "exile_core:stations", "via": "gate", "what": "exile:kitchen"},
             {"from": "exile_core:food", "via": "hook", "what": "calories and spoilage"},

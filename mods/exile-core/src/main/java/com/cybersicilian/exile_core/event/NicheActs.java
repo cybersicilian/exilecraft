@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.event;
 
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.data.ActXpTable;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.house.HouseData;
@@ -319,10 +320,10 @@ public final class NicheActs {
      */
     private static void guest(ServerPlayer guest, BlockPos at) {
         Optional<UUID> owner = homeOwnerAt(guest.level(), at);
-        if (owner.isEmpty() || owner.get().equals(guest.getUUID())) return;
+        if (owner.isEmpty() || Characters.account(guest.server, owner.get()).equals(guest.getUUID())) return;   // not your own sleepers' homes
         if (!rationed(guest, "guest:" + owner.get(), GUEST_GAP)) return;
         pay(guest, FREELOAD, null, 0);
-        credit(guest.server.getPlayerList().getPlayer(owner.get()), HOST, null, 0);
+        credit(Characters.awake(guest.server, owner.get()), HOST, null, 0);
     }
 
     /** Gardening: flowers, saplings and hedges planted in your own home's bounds. */
@@ -335,7 +336,7 @@ public final class NicheActs {
     }
 
     private static boolean ownHome(Entity player, BlockPos pos) {
-        return homeOwnerAt(player.level(), pos).map(player.getUUID()::equals).orElse(false);
+        return player instanceof Player p && homeOwnerAt(player.level(), pos).map(o -> Characters.is(p, o)).orElse(false);
     }
 
     /** Napping: sleeping through a night. */

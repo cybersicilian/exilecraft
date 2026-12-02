@@ -4,9 +4,7 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 
 ## Problems
 
-### Unplaced mods (1)
-
-- `monsterexpansion` (ledger family hunt)
+None.
 
 ## Where everything sits
 
@@ -16,61 +14,62 @@ Subsystems per pillar and act.
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Survive | 32 | 14 | 6 | 5 | 2 | 2 |  |  | 1 | 1 |  |  |
 | Settle | 23 | 10 | 7 | 1 | 1 |  |  |  |  | 1 |  |  |
-| Build | 47 | 15 | 1 | 4 | 2 | 6 |  | 1 | 1 | 1 |  |  |
+| Build | 48 | 15 | 1 | 4 | 2 | 6 |  | 1 | 1 | 1 |  |  |
 | Make | 12 | 17 | 2 | 5 | 7 | 1 | 2 | 7 | 4 | 2 |  |  |
 | Power | 4 | 9 | 1 | 6 | 2 |  | 1 | 5 | 1 | 1 | 1 |  |
 | Store | 6 | 2 |  | 4 | 2 |  | 1 | 4 | 1 | 2 |  |  |
-| Move | 8 | 2 | 1 | 8 | 8 | 8 |  |  | 2 | 3 |  |  |
+| Move | 8 | 3 | 1 | 8 | 8 | 8 |  |  | 2 | 3 |  |  |
 | Magic | 1 | 3 | 2 | 14 | 3 | 6 | 2 |  | 2 |  |  |  |
-| Fight | 13 | 18 | 5 | 7 | 3 | 6 | 1 | 1 | 2 | 1 | 1 |  |
-| Explore | 43 | 11 | 3 | 4 | 9 | 3 | 3 | 4 | 5 | 1 | 1 |  |
+| Fight | 13 | 18 | 6 | 7 | 3 | 6 | 1 | 1 | 2 | 1 | 1 |  |
+| Explore | 42 | 11 | 3 | 4 | 8 | 3 | 3 | 4 | 5 | 1 | 1 |  |
 
 ## Which family takes from which
 
 Declared links between families (row takes from column).
 
-| Takes from → | accessories | aether | ars | automata | bosses | botania | brewing | computers | create-core | create-power | decor | depths | exile | factory-sim | fauna | fishing | food | frameworks | gear | goety | guns | immersive-engineering | late-tech | letsdo | magic | materials | nature | nether | pastimes | quark | storage | twilight | undergarden | vanilla | vehicles | vitae | warfare | weathering |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| **accessories** | · |  |  |  |  |  |  |  |  |  |  |  | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 3 |  |  |  |  |
-| **aether** |  | · |  |  |  | 1 |  |  |  |  |  |  | 4 |  |  |  |  |  | 2 |  |  |  |  |  |  |  | 1 |  |  | 1 |  |  |  | 1 |  |  |  |  |
-| **ars** |  |  | · |  | 2 | 2 |  |  | 3 |  |  |  | 5 |  |  |  |  |  | 1 |  |  |  |  |  | 1 | 3 |  |  |  |  | 3 |  |  | 2 |  |  |  |  |
-| **automata** |  |  |  | · |  |  |  |  | 1 |  |  |  | 2 |  |  |  |  |  | 1 |  |  |  |  |  | 1 |  |  |  |  |  |  | 1 |  | 1 |  |  |  |  |
-| **bosses** |  |  |  |  | · |  |  |  |  |  |  | 2 | 4 |  |  |  |  |  | 3 |  |  |  |  |  |  | 1 |  |  |  |  |  | 1 |  | 7 |  |  |  |  |
-| **botania** |  |  | 2 |  | 1 | · |  |  | 1 |  |  |  | 3 |  |  |  |  |  |  |  |  |  |  |  |  | 5 | 1 |  |  |  |  |  |  | 4 |  |  |  |  |
-| **brewing** |  |  |  |  |  |  | · |  |  |  |  |  | 5 |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |
-| **computers** |  |  |  |  |  |  |  | · | 7 | 3 |  |  | 6 |  |  |  |  |  | 1 |  |  |  | 1 |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |
-| **create-core** |  |  | 2 |  |  |  |  |  | · | 4 | 5 | 1 | 35 | 1 |  |  | 1 |  |  |  |  |  | 1 |  |  | 7 | 1 |  |  |  | 1 |  |  | 16 | 1 |  |  |  |
-| **create-power** |  |  |  |  |  |  |  |  | 12 | · |  | 1 | 10 |  |  |  | 1 |  |  |  |  | 1 | 2 |  |  | 6 |  |  |  |  |  |  |  | 5 | 2 |  |  |  |
-| **decor** |  |  |  |  |  | 1 |  |  | 21 | 1 | · | 1 | 24 |  | 1 |  | 1 |  | 2 | 1 |  |  |  | 2 |  | 2 |  |  |  | 3 |  |  |  | 56 |  |  |  |  |
-| **depths** |  |  |  |  |  |  |  |  |  |  |  | · | 3 |  |  |  |  |  |  |  |  |  | 1 |  |  | 1 | 1 |  |  |  |  |  |  | 5 |  |  |  |  |
-| **exile** |  |  |  | 1 | 8 | 2 |  |  | 4 | 4 | 14 | 5 | · |  | 26 | 3 | 6 |  | 9 | 1 |  |  | 6 | 6 | 2 | 7 | 5 |  |  | 5 | 1 | 4 | 2 | 11 |  | 1 |  |  |
-| **factory-sim** |  |  |  |  |  |  |  |  | 7 | 5 |  |  | 16 | · |  |  |  |  | 1 |  |  |  | 4 |  |  | 9 |  |  |  |  | 2 |  |  | 6 |  |  |  |  |
-| **fauna** |  |  |  |  | 10 |  |  |  |  |  |  |  | 5 |  | · |  | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 16 |  |  |  |  |
-| **fishing** |  |  |  |  |  |  |  |  | 1 |  |  |  | 6 |  | 3 | · |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  | 5 |  |  |  |  |
-| **food** |  |  |  |  | 1 |  | 1 |  | 10 |  |  | 3 | 62 |  | 7 |  | · |  | 2 | 3 |  |  |  | 2 | 1 | 5 | 9 |  |  | 1 |  | 2 |  | 32 |  |  |  |  |
-| **frameworks** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | · |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| **gear** |  |  |  |  | 8 |  |  |  | 3 | 1 |  |  | 21 |  | 2 |  |  |  | · |  |  |  |  |  |  | 3 | 1 |  |  |  |  | 2 |  | 9 | 1 |  |  |  |
-| **goety** |  |  | 2 |  | 1 |  |  |  | 1 |  |  |  | 4 |  |  |  | 1 |  |  | · |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  | 1 |  |  |
-| **guns** |  |  |  |  |  |  |  |  | 2 |  |  |  | 6 |  |  |  |  |  | 1 |  | · |  |  |  |  | 4 |  |  |  |  |  |  |  | 2 |  |  |  |  |
-| **immersive-engineering** |  |  |  |  |  |  |  |  | 1 | 3 |  |  | 6 |  |  |  |  |  |  |  |  | · |  |  |  | 3 |  |  |  |  |  |  |  | 1 |  |  |  |  |
-| **late-tech** |  |  |  |  |  |  |  |  | 9 | 5 |  |  | 19 |  |  |  |  |  |  |  |  |  | · |  |  | 13 |  |  |  |  | 4 |  |  | 3 | 2 |  |  |  |
-| **letsdo** |  |  |  |  |  |  | 1 |  | 3 |  |  |  | 24 |  |  |  | 7 |  |  |  |  |  |  | · |  | 1 |  |  |  |  |  |  |  | 15 |  |  |  |  |
-| **magic** |  |  |  |  | 3 |  |  |  | 8 | 1 |  |  | 11 |  |  |  | 1 |  | 2 |  |  |  | 1 |  | · | 3 | 1 |  |  |  |  | 1 |  | 3 |  | 1 |  |  |
-| **materials** |  |  |  |  |  |  |  |  | 7 |  |  |  | 13 |  | 1 |  | 1 |  | 3 |  |  | 1 | 1 |  |  | · |  |  |  | 1 |  |  |  | 2 | 1 |  |  |  |
-| **nature** |  |  |  |  | 4 |  |  |  | 3 | 1 |  |  | 10 |  |  |  |  |  |  |  |  |  | 1 |  |  | 3 | · |  |  |  | 1 |  |  | 11 |  |  |  |  |
-| **nether** |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | · |  |  |  |  |  |  |  |  |  |  |
-| **pastimes** |  |  |  |  |  |  |  |  | 2 |  |  |  | 5 |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  | · |  |  |  |  | 1 |  |  |  |  |
-| **quark** |  |  |  |  |  |  |  |  | 1 |  |  |  | 4 |  | 5 |  |  |  |  |  |  |  |  |  |  | 1 | 2 |  |  | · |  |  |  | 24 |  |  |  |  |
-| **storage** |  |  |  |  |  |  |  |  | 6 | 1 |  |  | 15 |  |  |  | 2 |  |  |  |  |  | 5 |  |  | 2 | 1 |  |  |  | · |  |  | 2 |  |  |  |  |
-| **twilight** |  |  |  |  |  |  |  |  | 1 |  |  |  | 5 |  |  |  | 2 |  | 2 |  |  |  |  |  |  |  | 1 |  |  |  |  | · |  | 3 |  |  |  |  |
-| **undergarden** |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  | 1 | 1 |  |  |  |  |  | · | 1 |  |  |  |  |
-| **vanilla** |  |  |  |  |  |  |  |  | 1 |  |  |  | 11 |  |  |  |  |  |  |  |  |  |  |  |  |  | 5 |  |  |  |  |  |  | · |  |  |  |  |
-| **vehicles** |  |  |  |  | 2 |  |  |  | 24 | 2 | 1 |  | 43 |  |  |  | 1 |  | 3 |  |  |  | 4 |  |  | 7 |  |  |  | 1 |  | 2 |  | 10 | · |  |  |  |
-| **vitae** |  |  | 3 |  |  | 1 |  |  | 1 |  |  |  | 2 |  |  |  |  |  | 1 |  |  |  |  |  | 1 | 1 |  |  |  |  | 2 |  |  |  |  | · |  |  |
-| **warfare** |  |  |  |  |  |  |  |  | 1 | 1 |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |  | 1 | 1 |  | · |  |
-| **weathering** |  |  |  |  |  |  |  |  |  |  | 3 |  | 5 |  |  |  |  |  |  |  |  |  |  |  |  |  | 3 |  |  | 1 |  | 1 |  | 8 |  |  |  | · |
+| Takes from → | accessories | aether | ars | automata | bosses | botania | brewing | computers | create-core | create-power | decor | depths | exile | factory-sim | fauna | fishing | food | frameworks | gear | goety | guns | hunt | immersive-engineering | late-tech | letsdo | magic | materials | nature | nether | pastimes | quark | storage | twilight | undergarden | vanilla | vehicles | vitae | warfare | weathering |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| **accessories** | · |  |  |  |  |  |  |  |  |  |  |  | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 3 |  |  |  |  |
+| **aether** |  | · |  |  |  | 1 |  |  |  |  |  |  | 4 |  |  |  |  |  | 2 |  |  |  |  |  |  |  |  | 1 |  |  | 1 |  |  |  | 1 |  |  |  |  |
+| **ars** |  |  | · |  | 2 | 2 |  |  | 3 |  |  |  | 5 |  |  |  |  |  | 1 |  |  |  |  |  |  | 1 | 3 |  |  |  |  | 3 |  |  | 2 |  |  |  |  |
+| **automata** |  |  |  | · |  |  |  |  | 1 |  |  |  | 2 |  |  |  |  |  | 1 |  |  |  |  |  |  | 1 |  |  |  |  |  |  | 1 |  | 1 |  |  |  |  |
+| **bosses** |  |  |  |  | · |  |  |  |  |  |  | 2 | 4 |  |  |  |  |  | 3 |  |  |  |  |  |  |  | 1 |  |  |  |  |  | 1 |  | 7 |  |  |  |  |
+| **botania** |  |  | 2 |  | 1 | · |  |  | 1 |  |  |  | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  | 5 | 1 |  |  |  |  |  |  | 4 |  |  |  |  |
+| **brewing** |  |  |  |  |  |  | · |  |  |  |  |  | 5 |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |
+| **computers** |  |  |  |  |  |  |  | · | 7 | 3 |  |  | 6 |  |  |  |  |  | 1 |  |  |  |  | 1 |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |
+| **create-core** |  |  | 2 |  |  |  |  |  | · | 4 | 5 | 1 | 35 | 1 |  |  | 1 |  |  |  |  |  |  | 1 |  |  | 7 | 1 |  |  |  | 1 |  |  | 16 | 1 |  |  |  |
+| **create-power** |  |  |  |  |  |  |  |  | 12 | · |  | 1 | 10 |  |  |  | 1 |  |  |  |  |  | 1 | 2 |  |  | 6 |  |  |  |  |  |  |  | 5 | 2 |  |  |  |
+| **decor** |  |  |  |  |  | 1 |  |  | 21 | 1 | · | 1 | 24 |  | 1 |  | 1 |  | 2 | 1 |  |  |  |  | 2 |  | 2 |  |  |  | 3 |  |  |  | 56 |  |  |  |  |
+| **depths** |  |  |  |  |  |  |  |  |  |  |  | · | 3 |  |  |  |  |  |  |  |  |  |  | 1 |  |  | 1 | 1 |  |  |  |  |  |  | 5 |  |  |  |  |
+| **exile** |  |  |  | 1 | 8 | 2 |  |  | 4 | 4 | 14 | 6 | · |  | 28 | 3 | 7 |  | 9 | 1 |  |  |  | 6 | 6 | 2 | 7 | 5 |  |  | 5 | 1 | 5 | 2 | 12 |  | 1 |  |  |
+| **factory-sim** |  |  |  |  |  |  |  |  | 7 | 5 |  |  | 16 | · |  |  |  |  | 1 |  |  |  |  | 4 |  |  | 9 |  |  |  |  | 2 |  |  | 6 |  |  |  |  |
+| **fauna** |  |  |  |  | 10 |  |  |  |  |  |  |  | 5 |  | · |  | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 16 |  |  |  |  |
+| **fishing** |  |  |  |  |  |  |  |  | 1 |  |  |  | 6 |  | 3 | · |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  | 5 |  |  |  |  |
+| **food** |  |  |  |  | 1 |  | 1 |  | 10 |  |  | 3 | 62 |  | 7 |  | · |  | 2 | 3 |  |  |  |  | 2 | 1 | 5 | 9 |  |  | 1 |  | 2 |  | 32 |  |  |  |  |
+| **frameworks** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | · |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| **gear** |  |  |  |  | 8 |  |  |  | 3 | 1 |  |  | 21 |  | 2 |  |  |  | · |  |  |  |  |  |  |  | 3 | 1 |  |  |  |  | 2 |  | 9 | 1 |  |  |  |
+| **goety** |  |  | 2 |  | 1 |  |  |  | 1 |  |  |  | 4 |  |  |  | 1 |  |  | · |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  | 1 |  |  |
+| **guns** |  |  |  |  |  |  |  |  | 2 |  |  |  | 6 |  |  |  |  |  | 1 |  | · |  |  |  |  |  | 4 |  |  |  |  |  |  |  | 2 |  |  |  |  |
+| **hunt** |  |  |  |  | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | · |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| **immersive-engineering** |  |  |  |  |  |  |  |  | 1 | 3 |  |  | 6 |  |  |  |  |  |  |  |  |  | · |  |  |  | 3 |  |  |  |  |  |  |  | 1 |  |  |  |  |
+| **late-tech** |  |  |  |  |  |  |  |  | 9 | 5 |  |  | 19 |  |  |  |  |  |  |  |  |  |  | · |  |  | 13 |  |  |  |  | 4 |  |  | 3 | 2 |  |  |  |
+| **letsdo** |  |  |  |  |  |  | 1 |  | 3 |  |  |  | 24 |  |  |  | 8 |  |  |  |  |  |  |  | · |  | 1 |  |  |  |  |  |  |  | 15 |  |  |  |  |
+| **magic** |  |  |  |  | 3 |  |  |  | 8 | 1 |  |  | 11 |  |  |  | 1 |  | 2 |  |  |  |  | 1 |  | · | 4 | 1 |  |  |  |  | 1 |  | 3 |  | 1 |  |  |
+| **materials** |  |  |  |  |  |  |  |  | 7 |  |  |  | 13 |  | 1 |  | 1 |  | 3 |  |  |  | 1 | 1 |  |  | · |  |  |  | 1 |  |  |  | 2 | 1 |  |  |  |
+| **nature** |  |  |  |  | 4 |  |  |  | 3 | 1 |  |  | 10 |  |  |  |  |  |  |  |  |  |  | 1 |  |  | 3 | · |  |  |  | 1 |  |  | 11 |  |  |  |  |
+| **nether** |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | · |  |  |  |  |  |  |  |  |  |  |
+| **pastimes** |  |  |  |  |  |  |  |  | 2 |  |  |  | 5 |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  | · |  |  |  |  | 1 |  |  |  |  |
+| **quark** |  |  |  |  |  |  |  |  | 1 |  |  |  | 4 |  | 5 |  |  |  |  |  |  |  |  |  |  |  | 1 | 2 |  |  | · |  |  |  | 24 |  |  |  |  |
+| **storage** |  |  |  |  |  |  |  |  | 6 | 1 |  |  | 15 |  |  |  | 2 |  |  |  |  |  |  | 5 |  |  | 2 | 1 |  |  |  | · |  |  | 2 |  |  |  |  |
+| **twilight** |  |  |  |  |  |  |  |  | 1 |  |  |  | 5 |  |  |  | 2 |  | 2 |  |  |  |  |  |  |  |  | 1 |  |  |  |  | · |  | 3 |  |  |  |  |
+| **undergarden** |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  | 1 | 1 |  |  |  |  |  | · | 1 |  |  |  |  |
+| **vanilla** |  |  |  |  |  |  |  |  | 1 |  |  |  | 11 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 5 |  |  |  |  |  |  | · |  |  |  |  |
+| **vehicles** |  |  |  |  | 2 |  |  |  | 24 | 2 | 1 |  | 43 |  |  |  | 1 |  | 3 |  |  |  |  | 4 |  |  | 7 |  |  |  | 1 |  | 2 |  | 10 | · |  |  |  |
+| **vitae** |  |  | 3 |  |  | 1 |  |  | 1 |  |  |  | 2 |  |  |  |  |  | 1 |  |  |  |  |  |  | 1 | 1 |  |  |  |  | 2 |  |  |  |  | · |  |  |
+| **warfare** |  |  |  |  |  |  |  |  | 1 | 1 |  |  | 2 |  |  |  |  |  |  |  |  |  |  | 1 |  |  | 2 |  |  |  |  |  |  |  | 1 | 1 |  | · |  |
+| **weathering** |  |  |  |  |  |  |  |  |  |  | 3 |  | 5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 3 |  |  | 1 |  | 1 |  | 8 |  |  |  | · |
 
-Carriers: gate 413, material 368, part 300, place 175, host 159, hook 149, drop 83, power 66, fluid 20, carry 17, trade 10
+Carriers: gate 413, material 374, part 302, place 176, host 158, hook 149, drop 86, power 66, fluid 20, carry 17, trade 10
 
 ## Survive
 
@@ -109,17 +108,17 @@ Carriers: gate 413, material 368, part 300, place 175, host 159, hook 149, drop 
 | 0 | Ube's Delight | Filipino crops, dishes and the baking mat (`ubesdelight:kitchen`) | Ube, garlic, ginger and lemongrass (wild from Act 0) cooked into Filipino dishes at the Act 1 kitchen, and the baking mat: dough rolled flat with the one wooden rolling pin and baked in stages where it sits. | `minecraft:terrain` (place); `farmersdelight:kitchen` (gate); `farmersdelight:crops` (material); `exile_core:food` (hook) | leaf |
 | 0 | Weather, Storms & Tornadoes | Storms, tornadoes, sandstorms and wind (`weather2:storms`) | The pack's one weather engine: what the weather is (storms, tornadoes, sandstorms, wind); Exile Core decides what it does. | `minecraft:terrain` (place); `create:processing` (part) | `exile_core:climate`; `immersive_weathering:sand_and_lightning` |
 | 1 | Autumnity | Foul berries, maple syrup, pumpkin bread and foul soup (`autumnity:food`) | Autumn foods: maple syrup (the pack's one syrup, the topping for Supplementaries' pancakes), pumpkin bread, and foul berries whose Foul Taste lets you eat past full. | `autumnity:maple` (part); `autumnity:biomes` (place); `minecraft:farming` (material); `sereneseasons:seasons` (gate); `exile_core:stations` (gate) | leaf |
-| 1 | Let's Do Bakery | Breads, cakes, tarts, jams and the baker's counter (`bakery:baking`) | Baking: doughs rolled with the pin and baked into breads, cakes and tarts set out whole on stands and displays, and jams to spread. | `farm_and_charm:crops` (material); `minecraft:farming` (material); `exile_core:stations` (gate); `exile_core:food` (hook); `create:food` (material) | leaf |
+| 1 | Let's Do Bakery | Breads, cakes, tarts, jams and the baker's counter (`bakery:baking`) | Baking: doughs rolled with the pin and baked into breads, cakes and tarts set out whole on stands and displays, and jams to spread. | `farm_and_charm:crops` (material); `fruitsdelight:preserves` (material); `minecraft:farming` (material); `exile_core:stations` (gate); `exile_core:food` (hook); `create:food` (material) | leaf |
 | 1 | Barbeque's Delight | The grill, the basin and skewers (`barbequesdelight:grill`) | The pack's one grill, an Act 1 kitchen station: two meats and two sides are threaded on a stick at the basin and grilled in the world, flipped once (left too long, it burns); kebab wraps, sandwiches and bibimbap build on the skewers. Let's Do Camping's grill folds into it. | `minecraft:farming` (material); `farmersdelight:kitchen` (material); `exile_core:stations` (gate); `exile_core:food` (hook) | leaf |
 | 1 | Let's Do Brewery | Beers, whiskies, pub food and the bar (`brewery:pub`) | The pub: beers and whiskies poured from the keg as Exile Core fluids, pretzels and sausages, and the bar counter, tables and barrels that make a room a tavern. | `brewinandchewin:keg` (gate); `farm_and_charm:crops` (material); `exile_core:food` (hook); `farmersdelight:kitchen` (material); `create:food` (material) | `exile_core:food` |
 | 1 | Brewin' and Chewin' | The keg, ferments and cheese (`brewinandchewin:keg`) | Fermenting is its verb: beer, mead, spirits and cheese in the keg at Act 1, warmer brews with the heating cask at 4; drinks are fluids that pour through Create. | `farmersdelight:crops` (part); `exile_core:fire` (hook); `exile_core:skills` (gate); `minecraft:farming` (material); `farmersdelight:kitchen` (gate); `exile_core:stations` (gate); `exile_core:skills` (gate); `exile_core:food` (hook) | `displaydelight:plates`; `brewery:pub` |
 | 1 | Create Crafts & Additions | Honey and chocolate cakes (`createaddition:cakes`) | Cakes from a Create dough base filled with honey or chocolate by spout. | `create:food` (part) | leaf |
 | 1 | Cultural Delights | Keg drinks: cola, ginger beer, spirits, cocktails, vinegar and pickles (`culturaldelights:drinks`) | CD's own drinks, moved from its vat to the one fermenter (Brewin' and Chewin's keg): a cold keg chills, a warm keg distils. Beer, vodka, mead, rum, wine and cider are other mods' drinks. | `culturaldelights:crops` (material); `minecraft:farming` (material); `exile_core:stations` (gate); `exile_core:food` (hook) | `exile_core:food` |
-| 1 | Cultural Delights | World dishes: tacos, burritos, curries, rolls, toasts, muffins and the oven (`culturaldelights:kitchen`) | Mexican, Japanese, Indian, British and American dishes from the new crops on Farmer's Delight's stations, plus a brick oven for its own bakes; complex plates carry table effects. | `culturaldelights:crops` (material); `farmersdelight:crops` (material); `minecraft:farming` (material); `minecraft:fishing` (material); `farmersdelight:kitchen` (gate); `exile_core:stations` (gate); `exile_core:skills` (gate); `exile_core:food` (hook); `farm_and_charm:crops` (material); `chemlib:elements` (material); `create:food` (material); `expandeddelight:pantry` (part); `expandeddelight:crops` (material) | `displaydelight:plates` |
+| 1 | Cultural Delights | World dishes: tacos, burritos, curries, rolls, toasts, muffins and the oven (`culturaldelights:kitchen`) | Mexican, Japanese, Indian, British and American dishes from the new crops on Farmer's Delight's stations, plus a brick oven for its own bakes; complex plates carry table effects. | `culturaldelights:crops` (material); `farmersdelight:crops` (material); `minecraft:farming` (material); `minecraft:fishing` (material); `farmersdelight:kitchen` (gate); `exile_core:stations` (gate); `exile_core:skills` (gate); `exile_core:food` (hook); `farm_and_charm:crops` (material); `chemlib:elements` (material); `create:food` (material); `expandeddelight:pantry` (part); `expandeddelight:crops` (material) | `displaydelight:plates`; `rusticdelight:kitchen` |
 | 1 | Create: Dreams & Desires | Milkshakes (`dndesires:milkshakes`) | Five milkshakes mixed in a Create mixer from sugar, snow and a flavour: a cold Act 1 drink. | `minecraft:farming` (material); `create:processing` (gate) | leaf |
-| 1 | Fruits Delight | Jams, jellos and fruit dishes (`fruitsdelight:preserves`) | What the orchard is for in the kitchen: each fruit boiled into jam (bottled, or set down as a jam block), jello, and tarts, pies, cookies and salads at the Act 1 kitchen. | `fruitsdelight:orchard` (part); `farmersdelight:kitchen` (gate); `expandeddelight:crops` (material); `exile_core:food` (hook) | leaf |
+| 1 | Fruits Delight | Jams, jellos and fruit dishes (`fruitsdelight:preserves`) | What the orchard is for in the kitchen: each fruit boiled into jam (bottled, or set down as a jam block), jello, and tarts, pies, cookies and salads at the Act 1 kitchen. | `fruitsdelight:orchard` (part); `farmersdelight:kitchen` (gate); `expandeddelight:crops` (material); `exile_core:food` (hook) | `bakery:baking` |
 | 1 | Miner's Delight | The cave larder (`minersdelight:cave_larder`) | Cooking what caves give: cave carrots (wild from Act 0), arthropods, bat wings, spider legs and silverfish eggs become soups, sandwiches and skewers at the Act 1 kitchen. Its copper pot and cups are cut for Farmer's Delight's pot and bowls. | `minecraft:mobs` (drop); `minecraft:terrain` (place); `farmersdelight:kitchen` (gate); `farmersdelight:crops` (material); `oceansdelight:dishes` (material); `exile_core:food` (hook) | `displaydelight:plates` |
-| 1 | Rustic Delight | Bell peppers, pancakes and cheesecakes (`rusticdelight:kitchen`) | Bell peppers in nine colours (wild in jungles, three crops) roasted, sliced, stuffed and rolled, and pot pancakes and cheesecakes set down as feasts that each carry a table effect. Its coffee, cotton and calamari are off. | `minecraft:terrain` (place); `farmersdelight:kitchen` (gate); `farmersdelight:kitchen` (material); `exile_core:food` (hook) | leaf |
+| 1 | Rustic Delight | Bell peppers, pancakes and cheesecakes (`rusticdelight:kitchen`) | Bell peppers in nine colours (wild in jungles, three crops) roasted, sliced, stuffed and rolled, and pot pancakes and cheesecakes set down as feasts that each carry a table effect. Its coffee, cotton and calamari are off. | `minecraft:terrain` (place); `farmersdelight:kitchen` (gate); `culturaldelights:kitchen` (material); `farmersdelight:kitchen` (material); `exile_core:food` (hook) | leaf |
 | 1 | Let's Do Smoker | The smoking station (`smoker:smoking`) | Smoking: the wood burned under the food adds its saturation or an effect, so the wood kind is the flavour. | `minecraft:wood` (material); `exile_core:food` (hook) | leaf |
 | 1 | Trail & Tales Delight | The 1.20 finds' kitchen (`trailandtales_delight:dishes`) | Cooks what the sniffer and the trail ruins turn up (cherry blossom, pitcher pods, torchflower seeds, the sniffer's ancient crops) at the Act 1 kitchen. | `minecraft:farming` (material); `farmersdelight:kitchen` (gate); `exile_core:food` (hook) | leaf |
 | 2 | Alex's Caves Delight | Cave cuisine from Alex's Caves (`accdelight:dishes`) | The underground kitchen: each dish opens with its cave (Primordial 2 to Toxic 8), so a meal tells you how deep you have been. | `alexscaves:creatures` (drop); `alexscaves:caves` (place); `farmersdelight:kitchen` (gate); `exile_core:food` (hook); `naturalist:animals` (part); `chemlib:elements` (material) | `naturalist:animals` |

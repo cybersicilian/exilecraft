@@ -1,0 +1,17 @@
+{
+  "_comment": "The gelling-agent role (docs/progression/design-calls-ingredient-roles.md): what sets a jelly where a recipe asked for a slime ball. Hide glue is gelatin (calf's-foot jelly). Exile Core's IngredientRoles points those slots here (exile/ingredient_roles/gelling_agents.json).",
+  "replace": false,
+  "values": [
+    "minecraft:slime_ball",
+    {
+      "id": "#c:slime_balls",
+      "required": false
+    },
+    {
+      "id": "#c:slimeballs",
+      "required": false
+    },
+    "exile_core:hide_glue",
+    "exile_core:agar"
+  ]
+}

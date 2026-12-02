@@ -1,7 +1,0 @@
-{
-  "parent": "exile_core:block/crafting_stump",
-  "textures": {
-    "side": "goety:block/pine_log",
-    "end": "goety:block/pine_log_top"
-  }
-}

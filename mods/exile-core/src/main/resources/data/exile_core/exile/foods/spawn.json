@@ -47,15 +47,6 @@
     "tier": "cooked",
     "group": "cooked"
   },
-  "spawn:clam_chowder": {
-    "calories": 650,
-    "carbs": 10,
-    "protein": 12,
-    "fat": 8,
-    "vitamins": 6,
-    "tier": "cooked",
-    "group": "cooked"
-  },
   "spawn:cooked_bluefish": {
     "calories": 300,
     "carbs": 0,

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.compat.computercraft;
 
+import com.cybersicilian.exile_core.character.Characters;
 import dan200.computercraft.shared.computer.inventory.AbstractComputerMenu;
 import java.util.UUID;
 import net.minecraft.server.MinecraftServer;
@@ -33,12 +34,15 @@ public final class CcPrograms {
         onServer(server -> ProgramAuthors.carried(server, id, from, to, move));
     }
 
-    /** The player with computer {@code id}'s terminal open (a computer's, turtle's or pocket computer's screen). */
+    /**
+     * The character ({@link Characters#id}) of the player with computer {@code id}'s terminal open (a computer's,
+     * turtle's or pocket computer's screen).
+     */
     static @Nullable UUID atTerminal(MinecraftServer server, int id) {
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
             if (!(p instanceof FakePlayer) && p.containerMenu instanceof AbstractComputerMenu menu
                     && menu.getComputer() != null && menu.getComputer().getID() == id) {
-                return p.getUUID();
+                return Characters.id(p);
             }
         }
         return null;

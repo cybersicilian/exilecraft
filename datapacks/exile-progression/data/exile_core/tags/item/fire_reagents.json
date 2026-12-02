@@ -1,0 +1,9 @@
+{
+  "values": [
+    "minecraft:blaze_powder",
+    {
+      "id": "ars_nouveau:fire_essence",
+      "required": false
+    }
+  ]
+}

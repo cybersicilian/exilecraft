@@ -9,5 +9,15 @@
       "id": "celestech:deepslate_spodumene_ore",
       "required": false
     }
+  ],
+  "remove": [
+    {
+      "id": "tfmg:lithium_ore",
+      "required": false
+    },
+    {
+      "id": "tfmg:deepslate_lithium_ore",
+      "required": false
+    }
   ]
 }

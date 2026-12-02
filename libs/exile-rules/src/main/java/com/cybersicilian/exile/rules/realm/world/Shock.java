@@ -5,12 +5,12 @@ import com.cybersicilian.exile.rules.realm.model.Ids.LandId;
 import java.util.List;
 
 /**
- * Something that falls on the realms from outside this season: a plague, a famine, the Starfall. {@code severity} is
- * permille: an extra death chance per person (plague), or the share of seats struck (the Starfall). An empty land list
+ * Something that falls on the realms from outside this season: a plague, a famine, a flood, the Starfall. {@code severity} is
+ * permille: an extra death chance per person (plague, flood), or the share of seats struck (the Starfall). An empty land list
  * means everywhere.
  */
 public record Shock(Kind kind, List<LandId> lands, int severity) {
-    public enum Kind { PLAGUE, FAMINE, STARFALL }
+    public enum Kind { PLAGUE, FAMINE, STARFALL, FLOOD }
 
     public Shock {
         lands = List.copyOf(lands);

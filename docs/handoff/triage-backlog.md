@@ -1,5 +1,24 @@
 # Triage backlog
 
+## Moved from HANDOFF.md Triage (2026-12-01, Exile AI pass)
+
+- Agents: [#1593](https://github.com/cybersicilian/exilecraft/issues/1593) small: cut the Undergarden Catalysts and portal frame from the ledger, fix the "only way into the Nether" text, regen with the pack index; done when `regen.sh --check` passes.
+- Agents: [#1510](https://github.com/cybersicilian/exilecraft/issues/1510) small: Apotheosis's 23 gems become minerals (lang, makeup, Opal's XP line); then [#1509](https://github.com/cybersicilian/exilecraft/issues/1509) medium: 56 new gem kinds as data from gems.json; done when each issue's GameTests pass.
+
+## Moved from HANDOFF.md Triage (2026-12-01, characters pass)
+
+- Agents (one game slot): [#1604](https://github.com/cybersicilian/exilecraft/issues/1604) small: in a world, `/exile_wilderness places` on an island names the land with a small land timing; landing on an islet or bigger rings the bell and records `land/<size>`; a held map letters islands and bays and straits as seas; done with screenshots or log lines.
+- Agents (one game slot): [#1563](https://github.com/cybersicilian/exilecraft/issues/1563) small: on a pregenerated dedicated server add a test world update listing an ore; done when unvisited land regenerates and visited land gains the ore.
+- Agents (one game slot): [#1458](https://github.com/cybersicilian/exilecraft/issues/1458) small: boot look at the nine fruit woods (signs, boats, Every Compat sets, fruit trees on their own trunks, grafting on a wild stock seed), then regenerate the index-backed progression outputs from an index that holds the new Exile Wilderness jar.
+- Agents (one game slot): [#1531](https://github.com/cybersicilian/exilecraft/issues/1531) small: one boot checks that cut vanilla stays out (Tinkers armour on mobs, no bow or trident drops, no lifted bow, inert church brewing stand with its cue, temple piston breaks into nothing); done when the issue's seven checks hold.
+- Agents (one game slot): [#1464](https://github.com/cybersicilian/exilecraft/issues/1464) small: town roads pave, chart and carry travelers on Via Romana in game; done when the issue's four checks are seen.
+- Agents: [#1601](https://github.com/cybersicilian/exilecraft/issues/1601) medium: Exile Lantern lights window geometry by the far world's rules; done as the issue says.
+- Agents: [#1613](https://github.com/cybersicilian/exilecraft/issues/1613) small (no game): sphere primitives in `GlobeMap` (`toSphere`, `arc`, `areaScale`, `stepLen`) with GlobeMapTest cases; then [#1614](https://github.com/cybersicilian/exilecraft/issues/1614) medium (one game slot): spike a density function that samples Tectonic's fields at the sphere point and report its cost; done as each issue says.
+- Agents: [#1593](https://github.com/cybersicilian/exilecraft/issues/1593) small: cut the Undergarden Catalysts and portal frame from the ledger, fix the "only way into the Nether" text, regen with the pack index; done when `regen.sh --check` passes.
+- Agents: [#1510](https://github.com/cybersicilian/exilecraft/issues/1510) small: Apotheosis's 23 gems become minerals (lang, makeup, Opal's XP line); then [#1509](https://github.com/cybersicilian/exilecraft/issues/1509) medium: 56 new gem kinds as data from gems.json; done when each issue's GameTests pass.
+- Agents (one game slot): [#1584](https://github.com/cybersicilian/exilecraft/issues/1584) small: Exile Lens survey finds all eighteen rare dye plants in their biomes and cochineal off the prickly pear; done with screenshots or log lines.
+- Agents (one game slot, Undergarden installed): [#1574](https://github.com/cybersicilian/exilecraft/issues/1574) small: run `GlobeGameTest` (exile-wilderness) and Frontier's `FoundryGameTest`, `DescentDropGameTest`, `FoundryClearingGameTest`, `PortalLockoutGameTest` for #1573-#1575, then walk Descent → Undergarden → its floor → Nether → its floor → Core → the far side; done when they pass and each crossing lands in its lantern hollow.
+
 ## Moved from HANDOFF.md Triage (2026-12-01, Exile Portals spike pass)
 
 - Agents (rides on any full boot): [#1520](https://github.com/cybersicilian/exilecraft/issues/1520) small: Systema audit with `--log`; done when it prints 0 without a name.

@@ -118,3 +118,12 @@ The fishing rows the audit flagged were all Better Fish Tanks': its tank decor (
 set in a tank's decoration slots), the four fish food containers (a tank's food slot), the glass container the table
 fills, and the fish bag. Each row now starts with `verb:`. No Tide or Fish of Thieves item was flagged. The guardian
 fruit tree has a structure row: it is where guardian fruit grows.
+
+## Look-alikes, 1 Dec 2026 (#1403, loose ends: the wild families)
+
+- **Fish bones.** Tide's fish bone is the pack's: Alex's Mobs' fish bones merged into it (fauna's row), after
+  Crabber's on 29 Nov. Wok and Bowl's fish bones (a `#c:bones` item) and Dusty Decorations' fossil block remain.
+- **Not merges:** the fish bag (carries a live fish; Lili's is a sack of nine), the fish tank and fishing net (Deco
+  Craft's are props), and the island fruit. Fish of Thieves' banana, coconut and pineapple rows are the food
+  family's; its loot tables are this family's namespace, so the pineapple follow-up (DESIGN-CALLS 1201 call 3) needs
+  both.

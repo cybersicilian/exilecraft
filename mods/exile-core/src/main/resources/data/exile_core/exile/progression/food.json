@@ -1793,10 +1793,10 @@
     },
     {
       "id": "create_confectionery:marshmallow",
-      "act": 3,
+      "act": 0,
       "change": "keep",
       "skill": "cooking",
-      "level": 15,
+      "level": 1,
       "station": "exile:kitchen"
     },
     {
@@ -2029,17 +2029,26 @@
     {
       "id": "createcafe:avocado_milk_tea",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "exile:kitchen"
     },
     {
       "id": "createcafe:avocado_tea",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "exile:kitchen"
     },
     {
       "id": "createcafe:avocado_tea_bucket",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "exile:kitchen"
     },
     {
       "id": "createcafe:banana_iced_coffee",
@@ -26441,10 +26450,7 @@
     {
       "id": "rusticdelight:cooking_oil",
       "act": 2,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 10,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "rusticdelight:cotton",
@@ -26538,10 +26544,7 @@
     {
       "id": "rusticdelight:fried_fish",
       "act": 2,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 10,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "rusticdelight:fried_mushrooms",
@@ -27087,16 +27090,12 @@
     {
       "id": "seeddelight:cherry",
       "act": 0,
-      "change": "keep",
-      "skill": "farming",
-      "level": 1,
-      "station": "farmersdelight:cutting_board"
+      "change": "merge"
     },
     {
       "id": "seeddelight:cherry_crate",
       "act": 0,
-      "change": "keep",
-      "station": "exile:workbench"
+      "change": "merge"
     },
     {
       "id": "seeddelight:cherry_ice_cream",
@@ -31468,10 +31467,11 @@
     },
     {
       "id": "vinery:cherry",
-      "act": 2,
+      "act": 0,
       "change": "loot",
       "skill": "farming",
-      "level": 10
+      "level": 1,
+      "station": "farmersdelight:cutting_board"
     },
     {
       "id": "vinery:cherry_bag",

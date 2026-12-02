@@ -16,7 +16,7 @@ exposure,exposure:chromatic_sheet,Chromatic Sheet,item,2,"Three black-and-white 
 exposure,exposure:album,Photo Album,item,0,A book and quill and a phantom membrane,,,,keep,none,,
 exposure,exposure:signed_album,Signed Photo Album,item,0,An album signed in hand,,,,keep,none,,
 exposure,exposure:photograph_frame,Photograph Frame,item,0,"An item frame, planks and sticks",,,,keep,none,,Hung like a painting (an entity). Hook: the room scan should score hung photographs and paintings as decor
-exposure,exposure:glass_photograph_frame,Glass Photograph Frame,item,0,A frame behind glass panes,,,,keep,none,,
+exposure,exposure:glass_photograph_frame,Glass Photograph Frame,item,0,A frame behind glass panes,,,,keep,none,,"verb: hung like a painting on a wall, floor or ceiling: a glass-fronted frame that shows the photograph set in it (its own entity, GlassPhotographFrameEntity, 1.9.21 jar)"
 exposure,exposure:interplanar_projector,Interplanar Projector,item,4,An eye of ender and tinted glass (Act 4),,,,keep,none,,"A filter that loads an image from a file or URL on the photographer's PC. Its prints carry no survey stamp, so commissions ignore them. Design call (families/pastimes.md)"
 exposure,exposure:broken_interplanar_projector,Broken Interplanar Projector,item,0,No source in this pack (no loot or trade places it),,,,hide,datapack,,
 exposure,loot:exposure:chests/*,Exposure's chest additions,loot,0,"Old photographs and a few film rolls in village, mineshaft, dungeon, shipwreck and stronghold chests",,,,keep,none,,"Photographs only: no gear, coins, emeralds or XP items"

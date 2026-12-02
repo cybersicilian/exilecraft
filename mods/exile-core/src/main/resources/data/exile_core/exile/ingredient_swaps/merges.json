@@ -1,0 +1,12 @@
+{
+  "_comment": "Tightening pass (#1403): items the ledger merges that Almost Unified does not unify (no c: material tag), where live recipes still asked for the merged id. check_holes.py's merge-used finds a new one.",
+  "swaps": {
+    "ae2:dense_energy_cell": "ae2:energy_cell",
+    "minecraft:cauldron": "exile_core:cauldron",
+    "trailandtales_delight:cheese_slice": "expandeddelight:cheese_slice",
+    "trailandtales_delight:cherry_cheese_slice": "expandeddelight:cheese_slice",
+    "trailandtales_delight:pottery_bowl": "minecraft:bowl",
+    "twilightforest:maze_slime_ball": "minecraft:slime_ball",
+    "twilightforest:blueberry": "fruitsdelight:blueberry"
+  }
+}

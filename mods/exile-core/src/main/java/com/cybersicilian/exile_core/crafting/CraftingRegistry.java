@@ -149,6 +149,7 @@ public final class CraftingRegistry {
         modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> { e.register(RecipeRackGameTest.class); e.register(BigGridGameTest.class); e.register(StationCoverageGameTest.class); e.register(com.cybersicilian.exile_core.crafting.rules.RecipeRulesGameTest.class); });
         NeoForge.EVENT_BUS.register(new CraftingEvents());
         IngredientSwaps.register(NeoForge.EVENT_BUS);
+        RoleMaterials.init(modBus);
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(StationAssignments.INSTANCE));
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(RecipeSkills.INSTANCE));
         if (FMLEnvironment.dist == Dist.CLIENT) CraftingClient.init(modBus);

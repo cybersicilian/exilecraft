@@ -1,0 +1,14 @@
+{
+  "_comment": "Fauna (#1403): three mods add a banana. Alex's capuchins and gorillas read #alexsmobs:bananas (the jar fills it from #c:crops/banana and #c:fruits/banana, which hold only Alex's own), so the plant-grown banana and Oritech's count too.",
+  "replace": false,
+  "values": [
+    {
+      "id": "fishofthieves:banana",
+      "required": false
+    },
+    {
+      "id": "oritech:banana",
+      "required": false
+    }
+  ]
+}

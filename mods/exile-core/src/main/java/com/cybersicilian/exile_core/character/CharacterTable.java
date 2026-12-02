@@ -1,0 +1,127 @@
+package com.cybersicilian.exile_core.character;
+
+import com.cybersicilian.exile.rules.body.Sickness;
+import com.cybersicilian.exile.rules.character.Creation;
+import com.cybersicilian.exile.rules.character.Effects;
+import com.cybersicilian.exile.rules.character.Flaw;
+import com.cybersicilian.exile.rules.character.Species;
+import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.skills.SkillTable;
+import com.google.gson.Gson;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.EnumMap;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.resources.ResourceManager;
+import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
+import net.minecraft.util.profiling.ProfilerFiller;
+
+/**
+ * The character tables (docs/characters.md), from {@code data/<ns>/exile/characters/}: {@code species.json}
+ * ({@code {"species": [...]}}), {@code flaws.json} ({@code {"flaws": [...]}}) and {@code feats.json}
+ * ({@code {"feats": {"<feat id>": <effects>}}}, the levers of feats from the feats table). Exile Core's files load
+ * first; a data pack's entries join ours or replace them by id. Effects are written as:
+ * <pre>{"attributes": [{"attribute": "minecraft:generic.scale", "amount": -0.5, "operation": "add_multiplied_total"}],
+ *  "sickness": {"lung_sickness": 2}, "damage": {"#minecraft:is_fire": 1.5, "minecraft:cactus": 0},
+ *  "verbs": ["sinks"], "trait_points": 1}</pre>
+ */
+public final class CharacterTable extends SimpleJsonResourceReloadListener {
+    public static final CharacterTable INSTANCE = new CharacterTable();
+
+    private volatile Map<String, Species> species = Map.of();
+    private volatile Map<String, Flaw> flaws = Map.of();
+    private volatile Map<String, Effects> feats = Map.of();
+
+    private CharacterTable() { super(new Gson(), "exile/characters"); }
+
+    public static Map<String, Species> species() { return INSTANCE.species; }
+
+    public static Map<String, Flaw> flaws() { return INSTANCE.flaws; }
+
+    /** The levers of a feat from the feats table; {@link Effects#NONE} when it has none here (its code is its own). */
+    public static Effects feat(String id) { return INSTANCE.feats.getOrDefault(id, Effects.NONE); }
+
+    /** The first species in the table: what a sheet starts on, and what characters from before species are. */
+    public static String defaultSpecies() {
+        return species().keySet().stream().findFirst().orElse("human");
+    }
+
+    /** Everything creation chooses from, as loaded now. */
+    public static Creation.Catalog catalog() {
+        return new Creation.Catalog(species(), SkillTable.backgrounds(), SkillTable.feats().keySet(), flaws());
+    }
+
+    @Override
+    protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager rm, ProfilerFiller profiler) {
+        Map<String, Species> sp = new LinkedHashMap<>();
+        Map<String, Flaw> fl = new LinkedHashMap<>();
+        Map<String, Effects> ft = new HashMap<>();
+        files.entrySet().stream()
+                .sorted(Comparator.comparing((Map.Entry<ResourceLocation, JsonElement> e) -> !e.getKey().getNamespace().equals(ExileCore.MODID))
+                        .thenComparing(e -> e.getKey().toString()))
+                .forEach(e -> {
+                    try {
+                        JsonObject root = e.getValue().getAsJsonObject();
+                        if (root.has("species")) for (JsonElement j : root.getAsJsonArray("species")) {
+                            Species s = species(j.getAsJsonObject());
+                            sp.put(s.id(), s);
+                        }
+                        if (root.has("flaws")) for (JsonElement j : root.getAsJsonArray("flaws")) {
+                            JsonObject o = j.getAsJsonObject();
+                            Flaw f = new Flaw(str(o, "id"), str(o, "name"), str(o, "text"), effects(o.getAsJsonObject("effects")));
+                            fl.put(f.id(), f);
+                        }
+                        if (root.has("feats")) root.getAsJsonObject("feats").entrySet()
+                                .forEach(f -> ft.put(f.getKey(), effects(f.getValue().getAsJsonObject())));
+                    } catch (RuntimeException ex) {
+                        ExileCore.LOGGER.error("Bad character table {}: {}", e.getKey(), ex.getMessage());
+                    }
+                });
+        species = java.util.Collections.unmodifiableMap(sp);
+        flaws = java.util.Collections.unmodifiableMap(fl);
+        feats = Map.copyOf(ft);
+        ExileCore.LOGGER.info("Exile Core: {} species, {} flaws, {} feats with levers", sp.size(), fl.size(), ft.size());
+    }
+
+    private static Species species(JsonObject o) {
+        Map<String, Integer> regard = new java.util.LinkedHashMap<>();
+        if (o.has("regard")) o.getAsJsonObject("regard").entrySet().forEach(e -> regard.put(e.getKey(), e.getValue().getAsInt()));
+        return new Species(str(o, "id"), str(o, "name"), str(o, "text"), str(o, "verb"), str(o, "verb_text"),
+                str(o, "price"), str(o, "price_text"), str(o, "culture"), effects(o.getAsJsonObject("effects")),
+                str(o, "kin"), regard);
+    }
+
+    /** Reads a lever set; null or empty is {@link Effects#NONE}. */
+    static Effects effects(JsonObject o) {
+        if (o == null) return Effects.NONE;
+        List<Effects.AttributeMod> attrs = new ArrayList<>();
+        if (o.has("attributes")) for (JsonElement j : o.getAsJsonArray("attributes")) {
+            JsonObject a = j.getAsJsonObject();
+            attrs.add(new Effects.AttributeMod(str(a, "attribute"), a.get("amount").getAsDouble(),
+                    Effects.Operation.valueOf(str(a, "operation").toUpperCase(Locale.ROOT))));
+        }
+        Map<Sickness, Double> sick = new EnumMap<>(Sickness.class);
+        if (o.has("sickness")) o.getAsJsonObject("sickness").entrySet()
+                .forEach(s -> sick.put(Sickness.valueOf(s.getKey().toUpperCase(Locale.ROOT)), s.getValue().getAsDouble()));
+        List<Effects.DamageScale> dmg = new ArrayList<>();
+        if (o.has("damage")) o.getAsJsonObject("damage").entrySet()
+                .forEach(d -> dmg.add(new Effects.DamageScale(d.getKey(), d.getValue().getAsDouble())));
+        Set<String> verbs = new LinkedHashSet<>();
+        if (o.has("verbs")) o.getAsJsonArray("verbs").forEach(v -> verbs.add(v.getAsString()));
+        int points = o.has("trait_points") ? o.get("trait_points").getAsInt() : 0;
+        return new Effects(attrs, sick, dmg, verbs, points);
+    }
+
+    private static String str(JsonObject o, String key) {
+        return o.has(key) && !o.get(key).isJsonNull() ? o.get(key).getAsString() : "";
+    }
+}

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.compat.computercraft;
 
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.event.NicheMods;
 import java.util.HashMap;
@@ -15,15 +16,17 @@ import org.jetbrains.annotations.Nullable;
 
 /**
  * Who wrote each program on each CC: Tweaked computer (Programming, #1000). CC keeps no author, so a file written
- * while a player has that computer's terminal open is theirs ({@link CcPrograms}); a move or copy carries the author.
- * When a program of theirs is opened to run, its author trains, once per program per day. Lua's {@code loadfile} and
- * the editor open a file the same way, so a day's first edit-open counts too. Holds no CC types; tested without it.
+ * while a player has that computer's terminal open is their character's ({@link CcPrograms}); a move or copy carries
+ * the author. When a program of theirs is opened to run, its author trains if awake (a sleeper earns nothing), once
+ * per program per day. Lua's {@code loadfile} and the editor open a file the same way, so a day's first edit-open
+ * counts too. Holds no CC types; tested without it.
  */
 public final class ProgramAuthors extends SavedData {
     static final String NAME = "exile_core_program_authors";
     /** Files remembered per computer; the oldest goes first. */
     static final int MAX_FILES = 256;
 
+    /** {@code author} is a character id ({@link Characters#id}); data from before characters holds the account's. */
     record Entry(UUID author, long paidDay) {}
 
     private final Map<Integer, LinkedHashMap<String, Entry>> computers = new HashMap<>();
@@ -63,7 +66,7 @@ public final class ProgramAuthors extends SavedData {
         else if (files != null && files.remove(norm(to)) != null) data.setDirty();
     }
 
-    /** A program opened to run: its author, if online, trains, once per program per Minecraft day. */
+    /** A program opened to run: its author, if awake, trains, once per program per Minecraft day. */
     public static void ran(MinecraftServer server, int computer, String path) {
         if (!isProgram(path)) return;
         ProgramAuthors data = get(server);
@@ -71,7 +74,7 @@ public final class ProgramAuthors extends SavedData {
         Entry e = files == null ? null : files.get(norm(path));
         long day = server.overworld().getDayTime() / 24000L;
         if (e == null || e.paidDay() == day) return;
-        var author = server.getPlayerList().getPlayer(e.author());
+        var author = Characters.awake(server, e.author());
         if (author == null) return;
         files.put(norm(path), new Entry(e.author(), day));
         data.setDirty();

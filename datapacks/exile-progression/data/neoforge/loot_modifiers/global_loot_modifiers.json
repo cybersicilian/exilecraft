@@ -58,6 +58,8 @@
     "dropthemeat:exile/butchery/game",
     "dropthemeat:exile/butchery/predator",
     "dropthemeat:exile/butchery/reptile",
-    "dropthemeat:exile/butchery/small_game"
+    "dropthemeat:exile/butchery/small_game",
+    "exile_core:hooves",
+    "exile_core:ergot"
   ]
 }

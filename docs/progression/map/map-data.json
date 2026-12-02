@@ -1665,6 +1665,11 @@
      "what": "a bestiary page per mob, weaknesses from the Systema"
     },
     {
+     "to": "naturalist:animals",
+     "via": "drop",
+     "what": "Alex's blobfish cooks into the cooked blobfish (Naturalist's own fish merged into Alex's)"
+    },
+    {
      "to": "betterfishtanks:tanks",
      "via": "host",
      "what": "small sea creatures go in a tank"
@@ -2581,6 +2586,11 @@
      "to": "meadow:alpine",
      "via": "material",
      "what": "salt (#c:salts) in its cooked meats and cheese dishes"
+    },
+    {
+     "to": "hexalia:herbcraft",
+     "via": "part",
+     "what": "those salts are ChemLib's dusts (sulfur, calcium oxide, sodium chloride), and Hexalia's own salt is ChemLib's"
     },
     {
      "to": "irons_spellbooks:spells",
@@ -3950,6 +3960,11 @@
    ],
    "feeds": [
     {
+     "to": "exile_core:dyes",
+     "via": "drop",
+     "what": "dragonfly wing and sea bunny slime make effect dyes"
+    },
+    {
      "to": "exile_frontier:bestiary",
      "via": "host",
      "what": "a bestiary page per mob, weaknesses from the Systema"
@@ -4978,6 +4993,41 @@
      "what": "logical completion: a variant exists across every family it belongs to"
     }
    ]
+  },
+  {
+   "id": "exile_core:dyes",
+   "family": "exile",
+   "mod": "exile_core",
+   "modName": "Exile Core",
+   "name": "Wearable dyes, dye slots and paint",
+   "pillar": "build",
+   "act": 0,
+   "role": "A look, never a stat: a dye in a dye slot colours what the player wears in that row, and a paint pot colours a block. Mordanted, blended and effect dyes come from plants, minerals and rare creature parts (#1532).",
+   "gap": "",
+   "takes": [
+    {
+     "from": "minecraft:farming",
+     "via": "material",
+     "what": "the sixteen plain dyes and the plants behind them",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "aquamirae:ice_maze",
+     "via": "drop",
+     "what": "esca, jellyfish jelly and luminescent bubbles make effect dyes",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "crittersandcompanions:animals",
+     "via": "drop",
+     "what": "dragonfly wing and sea bunny slime make effect dyes",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
   },
   {
    "id": "exile_core:finite",
@@ -7888,6 +7938,27 @@
      "optional": false
     },
     {
+     "from": "twilightforest:woods",
+     "via": "material",
+     "what": "any log stripped on a cutting board gives bark strips, the pack's one bark",
+     "known": true,
+     "optional": true
+    },
+    {
+     "from": "culturaldelights:woods",
+     "via": "material",
+     "what": "avocado and lemon logs give bark strips",
+     "known": true,
+     "optional": true
+    },
+    {
+     "from": "spawn:creatures",
+     "via": "material",
+     "what": "date and rotten logs give bark strips",
+     "known": true,
+     "optional": false
+    },
+    {
      "from": "exile_core:pottery",
      "via": "part",
      "what": "copper cast in moulds",
@@ -9413,6 +9484,13 @@
      "optional": false
     },
     {
+     "from": "chemlib:elements",
+     "via": "part",
+     "what": "those salts are ChemLib's dusts (sulfur, calcium oxide, sodium chloride), and Hexalia's own salt is ChemLib's",
+     "known": true,
+     "optional": false
+    },
+    {
      "from": "butterflies:bugs",
      "via": "part",
      "what": "silk moth silk (Hexalia's own silk merged into it) in the silk idol",
@@ -9892,13 +9970,6 @@
      "from": "bettermineshafts:mineshafts",
      "via": "host",
      "what": "minecart chests",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "betterstrongholds:strongholds",
-     "via": "host",
-     "what": "stronghold chests",
      "known": true,
      "optional": false
     },
@@ -10799,6 +10870,11 @@
      "to": "exile_core:food",
      "via": "material",
      "what": "crops and meat"
+    },
+    {
+     "to": "exile_core:dyes",
+     "via": "material",
+     "what": "the sixteen plain dyes and the plants behind them"
     },
     {
      "to": "exile_genomics:crop_genetics",
@@ -12164,6 +12240,13 @@
      "optional": false
     },
     {
+     "from": "alexsmobs:creatures",
+     "via": "drop",
+     "what": "Alex's blobfish cooks into the cooked blobfish (Naturalist's own fish merged into Alex's)",
+     "known": true,
+     "optional": false
+    },
+    {
      "from": "accdelight:dishes",
      "via": "part",
      "what": "gloom cut and vesper strips render to fat",
@@ -12939,6 +13022,11 @@
      "what": "a bestiary page per mob, weaknesses from the Systema"
     },
     {
+     "to": "exile_tinkers:act0_tools",
+     "via": "material",
+     "what": "date and rotten logs give bark strips"
+    },
+    {
      "to": "seeddelight:forage",
      "via": "material",
      "what": "sunflower seeds and roasted seeds (Spawn's sunflower)"
@@ -13041,27 +13129,6 @@
      "what": "59 Stoneworks blocks with mossy or cracked twins"
     }
    ]
-  },
-  {
-   "id": "streamsreflowing:streams",
-   "family": "bosses",
-   "mod": "streamsreflowing",
-   "modName": "Streams Reflowing",
-   "name": "Streams, tiered lakes and river currents",
-   "pillar": "explore",
-   "act": 0,
-   "role": "Water that goes somewhere: streams follow the land downhill into rivers and the sea, lakes sit at their own heights, and rivers carry a current to the ocean that carries boats. Plain water, so a bucketed stream stays empty and fluids stay finite.",
-   "gap": "",
-   "takes": [
-    {
-     "from": "tectonic:terrain",
-     "via": "place",
-     "what": "the land it runs down",
-     "known": true,
-     "optional": false
-    }
-   ],
-   "feeds": []
   },
   {
    "id": "supplementaries:decor",
@@ -13554,11 +13621,6 @@
      "to": "betteroceanmonuments:monuments",
      "via": "place",
      "what": "deep oceans"
-    },
-    {
-     "to": "streamsreflowing:streams",
-     "via": "place",
-     "what": "the land it runs down"
     }
    ]
   },
@@ -13636,11 +13698,6 @@
      "to": "abridged:bridges",
      "via": "place",
      "what": "the biome picks the bridge's wood or stone"
-    },
-    {
-     "to": "betterstrongholds:strongholds",
-     "via": "place",
-     "what": "Frontier ring and out"
     },
     {
      "to": "additionalstructures:structures",
@@ -13761,6 +13818,16 @@
      "to": "goety:places",
      "via": "place",
      "what": "the ring biomes each structure's has_structure tag lists (rings/overworld.json)"
+    },
+    {
+     "to": "monsterexpansion:hunts",
+     "via": "place",
+     "what": "each monster roosts at ring anchors in its own biomes (Skrythe 2, Ignathos 3, Rakoth 4, Leivekilth 5)"
+    },
+    {
+     "to": "monsterexpansion:companions",
+     "via": "place",
+     "what": "wild in the Wake and Settling rings' biomes"
     },
     {
      "to": "irons_spellbooks:mages",
@@ -14514,6 +14581,13 @@
      "from": "farm_and_charm:crops",
      "via": "material",
      "what": "flour, strawberries",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "fruitsdelight:preserves",
+     "via": "material",
+     "what": "apple, glowberry and sweetberry jam are Fruits Delight's (Bakery's merged into them) on its cupcakes, cakes and cookies",
      "known": true,
      "optional": false
     },
@@ -16453,6 +16527,11 @@
      "to": "displaydelight:plates",
      "via": "host",
      "what": "Cultural Delights' rolls, tacos and plates"
+    },
+    {
+     "to": "rusticdelight:kitchen",
+     "via": "material",
+     "what": "the pack's one cooking oil (Rustic Delight's merged into it) fries its six dishes"
     }
    ]
   },
@@ -16489,7 +16568,13 @@
      "optional": false
     }
    ],
-   "feeds": []
+   "feeds": [
+    {
+     "to": "exile_tinkers:act0_tools",
+     "via": "material",
+     "what": "avocado and lemon logs give bark strips"
+    }
+   ]
   },
   {
    "id": "decocraft:ornaments",
@@ -17412,7 +17497,13 @@
      "optional": false
     }
    ],
-   "feeds": []
+   "feeds": [
+    {
+     "to": "bakery:baking",
+     "via": "material",
+     "what": "apple, glowberry and sweetberry jam are Fruits Delight's (Bakery's merged into them) on its cupcakes, cakes and cookies"
+    }
+   ]
   },
   {
    "id": "ftbultimine:veinmining",
@@ -18062,6 +18153,27 @@
    ]
   },
   {
+   "id": "monsterexpansion:companions",
+   "family": "hunt",
+   "mod": "monsterexpansion",
+   "modName": "Monster Expansion (our port)",
+   "name": "Kobeko companion and Arborix mount",
+   "pillar": "move",
+   "act": 1,
+   "role": "A tamed hunting companion that carries a pack, and a running, leaping bird to ride: a road beside horses.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "terralith:biomes",
+     "via": "place",
+     "what": "wild in the Wake and Settling rings' biomes",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
+  },
+  {
    "id": "mowziesmobs:creatures",
    "family": "bosses",
    "mod": "mowziesmobs",
@@ -18329,6 +18441,13 @@
      "from": "farmersdelight:kitchen",
      "via": "gate",
      "what": "cutting board, cooking pot and campfire",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "culturaldelights:kitchen",
+     "via": "material",
+     "what": "the pack's one cooking oil (Rustic Delight's merged into it) fries its six dishes",
      "known": true,
      "optional": false
     },
@@ -20106,6 +20225,34 @@
    ]
   },
   {
+   "id": "monsterexpansion:hunts",
+   "family": "hunt",
+   "mod": "monsterexpansion",
+   "modName": "Monster Expansion (our port)",
+   "name": "Large monsters, hitzones and severed parts",
+   "pillar": "fight",
+   "act": 2,
+   "role": "The hunt: five large monsters, one per ring from the Settling ring to the End, each fought part by part (hitzones with their own health and weaknesses, a tail to sever, a dodge roll to live through it); their parts and rare organs are the materials of prefab gear.",
+   "gap": "#1470",
+   "takes": [
+    {
+     "from": "terralith:biomes",
+     "via": "place",
+     "what": "each monster roosts at ring anchors in its own biomes (Skrythe 2, Ignathos 3, Rakoth 4, Leivekilth 5)",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "nullscape:outer_end",
+     "via": "place",
+     "what": "Rhyza roams the End's highlands, midlands and barrens (Act 8)",
+     "known": true,
+     "optional": true
+    }
+   ],
+   "feeds": []
+  },
+  {
    "id": "numismatics:banking",
    "family": "create-core",
    "mod": "numismatics",
@@ -20888,6 +21035,11 @@
     }
    ],
    "feeds": [
+    {
+     "to": "exile_core:dyes",
+     "via": "drop",
+     "what": "esca, jellyfish jelly and luminescent bubbles make effect dyes"
+    },
     {
      "to": "exile_frontier:bestiary",
      "via": "host",
@@ -23796,33 +23948,6 @@
    ]
   },
   {
-   "id": "betterstrongholds:strongholds",
-   "family": "bosses",
-   "mod": "betterstrongholds",
-   "modName": "YUNG's Better Strongholds",
-   "name": "Strongholds",
-   "pillar": "explore",
-   "act": 4,
-   "role": "The Act 4 strongholds that hold the way to the End, with Act 4 loot, empty armour stands and no weapon frames.",
-   "gap": "",
-   "takes": [
-    {
-     "from": "terralith:biomes",
-     "via": "place",
-     "what": "Frontier ring and out",
-     "known": true,
-     "optional": false
-    }
-   ],
-   "feeds": [
-    {
-     "to": "lootr:per_player_loot",
-     "via": "host",
-     "what": "stronghold chests"
-    }
-   ]
-  },
-  {
    "id": "botania:materials",
    "family": "botania",
    "mod": "botania",
@@ -25247,6 +25372,11 @@
     }
    ],
    "feeds": [
+    {
+     "to": "exile_tinkers:act0_tools",
+     "via": "material",
+     "what": "any log stripped on a cutting board gives bark strips, the pack's one bark"
+    },
     {
      "to": "railways:trains",
      "via": "part",
@@ -28308,6 +28438,11 @@
      "to": "ae2:certus",
      "via": "part",
      "what": "the charger charges by induction through an Oritech coil (weave)"
+    },
+    {
+     "to": "superbwarfare:vehicles",
+     "via": "part",
+     "what": "Oritech's motor in 27 of the vehicles (tanks, helicopters, trucks, the towers)"
     }
    ]
   },
@@ -29287,6 +29422,11 @@
      "to": "tconstruct:slime_islands",
      "via": "place",
      "what": "ender slime islands"
+    },
+    {
+     "to": "monsterexpansion:hunts",
+     "via": "place",
+     "what": "Rhyza roams the End's highlands, midlands and barrens (Act 8)"
     }
    ]
   },
@@ -30087,6 +30227,13 @@
      "from": "createaddition:power",
      "via": "part",
      "what": "electric motors",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "oritech:machines",
+     "via": "part",
+     "what": "Oritech's motor in 27 of the vehicles (tanks, helicopters, trucks, the towers)",
      "known": true,
      "optional": false
     },
@@ -31930,32 +32077,32 @@
  },
  "stats": {
   "matrix": {
-   "subsystems": 514,
-   "links": 1760,
-   "mods": 262
+   "subsystems": 515,
+   "links": 1771,
+   "mods": 261
   },
   "ledger": {
-   "rows": 23741,
+   "rows": 23765,
    "byChange": {
-    "keep": 10945,
+    "keep": 10948,
     "loot": 529,
     "cut": 5620,
-    "hide": 2334,
-    "hook": 558,
-    "merge": 932,
+    "hide": 2329,
+    "hook": 555,
+    "merge": 948,
     "retag": 50,
-    "recipe": 1695,
+    "recipe": 1702,
     "config": 86,
     "gate": 836,
-    "worldgen": 156
+    "worldgen": 162
    },
    "byActChange": {
     "1": {
-     "keep": 2056,
+     "keep": 2047,
      "hook": 74,
-     "merge": 232,
+     "merge": 243,
      "hide": 409,
-     "recipe": 386,
+     "recipe": 385,
      "loot": 54,
      "worldgen": 27,
      "retag": 13,
@@ -31964,24 +32111,24 @@
      "cut": 1
     },
     "2": {
-     "loot": 68,
-     "merge": 80,
-     "keep": 1143,
+     "loot": 67,
+     "merge": 85,
+     "keep": 1142,
      "hook": 38,
      "recipe": 118,
-     "hide": 40,
-     "worldgen": 15,
+     "hide": 38,
+     "worldgen": 16,
      "config": 13,
      "gate": 45,
      "retag": 1
     },
     "4": {
      "loot": 140,
-     "merge": 94,
-     "recipe": 210,
-     "keep": 1027,
-     "worldgen": 14,
-     "hook": 29,
+     "merge": 98,
+     "recipe": 213,
+     "keep": 1024,
+     "worldgen": 17,
+     "hook": 26,
      "cut": 3,
      "hide": 94,
      "gate": 116,
@@ -31990,25 +32137,25 @@
     },
     "5": {
      "loot": 81,
-     "keep": 668,
+     "keep": 669,
      "hide": 156,
      "retag": 3,
-     "recipe": 90,
+     "recipe": 91,
      "config": 13,
+     "merge": 47,
      "gate": 85,
      "hook": 37,
-     "worldgen": 20,
-     "merge": 49
+     "worldgen": 21
     },
     "8": {
      "loot": 26,
-     "keep": 421,
+     "keep": 425,
      "recipe": 55,
      "gate": 149,
-     "hide": 140,
+     "hide": 139,
      "worldgen": 23,
      "config": 6,
-     "merge": 88,
+     "merge": 85,
      "hook": 74,
      "retag": 2,
      "cut": 4
@@ -32019,23 +32166,23 @@
     "0": {
      "hide": 1097,
      "hook": 74,
-     "keep": 3755,
-     "merge": 214,
-     "loot": 51,
+     "keep": 3749,
+     "merge": 225,
+     "loot": 52,
      "config": 24,
-     "recipe": 475,
+     "recipe": 478,
      "cut": 4,
      "gate": 9,
      "retag": 14,
-     "worldgen": 27
+     "worldgen": 28
     },
     "3": {
      "keep": 1010,
-     "merge": 60,
+     "merge": 64,
      "hook": 47,
-     "recipe": 150,
+     "recipe": 151,
      "gate": 112,
-     "hide": 211,
+     "hide": 210,
      "loot": 43,
      "worldgen": 19,
      "config": 10,
@@ -32043,7 +32190,7 @@
      "retag": 10
     },
     "6": {
-     "keep": 304,
+     "keep": 303,
      "retag": 1,
      "loot": 31,
      "recipe": 50,
@@ -32055,7 +32202,7 @@
      "config": 1
     },
     "7": {
-     "keep": 378,
+     "keep": 385,
      "loot": 35,
      "hide": 136,
      "recipe": 100,
@@ -32063,18 +32210,18 @@
      "gate": 48,
      "config": 1,
      "cut": 2,
-     "merge": 82,
+     "merge": 77,
      "hook": 44,
      "retag": 4
     },
     "9": {
      "hook": 66,
      "recipe": 43,
-     "keep": 158,
+     "keep": 169,
      "retag": 1,
-     "hide": 43,
+     "hide": 42,
      "gate": 142,
-     "merge": 31
+     "merge": 22
     },
     "10": {
      "hook": 57,
@@ -32160,7 +32307,7 @@
     },
     "create-core": {
      "0": 162,
-     "1": 297,
+     "1": 298,
      "2": 107,
      "4": 105,
      "5": 31,
@@ -32172,7 +32319,7 @@
     "create-power": {
      "3": 45,
      "5": 3,
-     "1": 51,
+     "1": 52,
      "2": 7,
      "0": 3,
      "6": 1,
@@ -32211,12 +32358,12 @@
      "2": 1
     },
     "fauna": {
-     "0": 277,
+     "0": 280,
      "1": 138,
      "5": 30,
      "3": 136,
      "8": 13,
-     "2": 67,
+     "2": 68,
      "4": 4,
      "7": 4,
      "6": 3,
@@ -32237,11 +32384,11 @@
     },
     "food": {
      "1": 376,
-     "3": 516,
-     "0": 473,
+     "3": 518,
+     "0": 475,
      "4": 111,
      "8": 64,
-     "2": 558,
+     "2": 557,
      "6": 37,
      "7": 1,
      "5": 88,
@@ -32262,7 +32409,7 @@
      "8": 43,
      "3": 53,
      "2": 48,
-     "5": 51,
+     "5": 49,
      "6": 20,
      "7": 9,
      "9": 22,
@@ -32315,10 +32462,10 @@
     },
     "letsdo": {
      "0": 1514,
-     "1": 400,
+     "1": 397,
      "4": 12,
-     "2": 130,
-     "3": 64,
+     "3": 66,
+     "2": 131,
      "8": 2,
      "6": 1
     },
@@ -32339,26 +32486,26 @@
      "9": 1
     },
     "materials": {
-     "0": 47,
+     "0": 50,
      "3": 41,
-     "9": 54,
-     "7": 59,
+     "9": 55,
+     "7": 61,
      "8": 35,
-     "5": 42,
-     "2": 53,
-     "1": 135,
-     "4": 43,
+     "1": 137,
+     "5": 43,
+     "2": 51,
+     "4": 42,
      "6": 4
     },
     "nature": {
-     "0": 451,
-     "4": 51,
+     "0": 453,
+     "4": 54,
      "1": 104,
      "8": 215,
-     "2": 44,
+     "2": 47,
      "3": 30,
      "7": 226,
-     "5": 11,
+     "5": 12,
      "6": 2,
      "10": 21,
      "9": 47
@@ -32395,7 +32542,7 @@
      "2": 1
     },
     "twilight": {
-     "4": 282,
+     "4": 284,
      "0": 32,
      "5": 82,
      "6": 58,
@@ -32415,8 +32562,8 @@
      "2": 40,
      "8": 29,
      "7": 8,
-     "6": 23,
-     "5": 21
+     "6": 22,
+     "5": 22
     },
     "vehicles": {
      "0": 42,

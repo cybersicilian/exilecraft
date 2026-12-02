@@ -21,3 +21,10 @@ Generator: `tools/progression/generators/nether/gen_nether.py INDEX_DIR`. Ledger
   bone meal), the netherite bell (decor, never a source of netherite), the warped ender pearl and the music disc.
 - **Open (#647):** two warped endermen, this mod's in the Citadel and Enderman Overhaul's in the warped forest. If they
   read as one mob twice, cut this one from the Citadel's pool. Also look at the structures beside Incendium's.
+
+## Look-alikes, 1 Dec 2026 (#1403, loose ends: the wild families)
+
+- **Cobbled blackstone twice.** Eternal Nether makes blackstone drop a cobbled form (its override of
+  `minecraft:blocks/blackstone`) and Stoneworks cuts its own cobbled blackstone with stairs, slabs, walls and a
+  Chipped group. The same block; Stoneworks' is the one to keep. Not applied here: the drop and two tags are in the
+  `minecraft` namespace, the vanilla family's. The files are prepared (pass report).
