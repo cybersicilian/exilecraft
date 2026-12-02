@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 12:37 MST, by local-agent-mode-eng-journal: Ian's 12:23 client crash (#1797, de3510a0): FloatingParticle (stream foam) set lifetime = 0 with no water under it and its sprite divided by that; it is now removed. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 12:40 MST, by local-agent-mode-eng-journal: First Aid's pain blur, red edge and wash, and the medicines' colour shader show at 30% for everyone (Ian: "let's lighten up the first aid shaders please too"; bc755d6c, #1740): compat mixin PainDisplayMixin. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -146,7 +146,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - [#1503](https://github.com/cybersicilian/exilecraft/issues/1503) The Ledger as a journal: left are the GUI scales 2 to 4 in the full pack and limbs with First Aid. [#1759](https://github.com/cybersicilian/exilecraft/issues/1759) the HUD's body figure per species. [#1412](https://github.com/cybersicilian/exilecraft/issues/1412) Meals and Chart to one line a row.
 - [#1758](https://github.com/cybersicilian/exilecraft/issues/1758) The Ledger as recipe viewer: first client look, full pack and joined server. [#1771](https://github.com/cybersicilian/exilecraft/issues/1771) dim slots that miss the search. [#1263](https://github.com/cybersicilian/exilecraft/issues/1263) heap with one index. [#1261](https://github.com/cybersicilian/exilecraft/issues/1261) biome icons seen.
 - [#740](https://github.com/cybersicilian/exilecraft/issues/740) Skill, perk, unlock, bonus and boon icons: drawn and wired; left is the first client look.
-- [#1740](https://github.com/cybersicilian/exilecraft/issues/1740) Softer fights and Bravery: first client look, strengths, GameTests.
+- [#1740](https://github.com/cybersicilian/exilecraft/issues/1740) Softer fights, lighter pain and medicine effects (First Aid at 30%, bc755d6c), and Bravery: first client look, strengths, GameTests.
 - [#1741](https://github.com/cybersicilian/exilecraft/issues/1741) The Caretaker in the Wake Hall: first client look.
 - [#1746](https://github.com/cybersicilian/exilecraft/issues/1746) A mock player in a GameTest fails on `Characters.onName`.
 - [#1745](https://github.com/cybersicilian/exilecraft/issues/1745) Buff tray, purse and tabs on the inventory: first client look.
@@ -246,7 +246,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 12:37 MST** · local-agent-mode-eng-journal · `h-fa6b75` — Ian's 12:23 client crash (#1797, de3510a0): FloatingParticle (stream foam) set lifetime = 0 with no water under it and its sprite divided by that; it is now removed. **Next:** Ian stands by a fall in the client (#1797). **Issues:** opened #1797.
+- **2026-12-02 12:40 MST** · local-agent-mode-eng-journal · `h-0bfb7a` — First Aid's pain blur, red edge and wash, and the medicines' colour shader show at 30% for everyone (Ian: "let's lighten up the first aid shaders please too"; bc755d6c, #1740): compat mixin PainDisplayMixin. **Next:** #1740's client look, now with pain and morphine; install the rebuilt exile_core jar in Ian's client.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
