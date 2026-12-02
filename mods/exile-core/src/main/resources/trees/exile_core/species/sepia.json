@@ -1,0 +1,29 @@
+{
+  "family": "exile_core:sepia",
+  "leaves_properties": "exile_core:sepia",
+  "generate_seed": true,
+  "generate_sapling": true,
+  "primitive_sapling": "garnished:sepia_fungus",
+  "lang_overrides": {
+    "species": "Sepia Fungus",
+    "seed": "Sepia Fungus Cap"
+  },
+  "type": "dynamictrees:nether_fungus",
+  "tapering": 0,
+  "signal_energy": 14.0,
+  "up_probability": 6,
+  "lowest_branch_height": 3,
+  "growth_rate": 1,
+  "soil_longevity": 3,
+  "growth_logic_kit": "dynamictrees:nether_fungus",
+  "climate_tolerance": 1.0,
+  "acceptable_soils": [
+    "fungus_like",
+    "nether_soil_like",
+    "dirt_like"
+  ],
+  "features": [
+    "clear_volume",
+    "shroomlight"
+  ]
+}

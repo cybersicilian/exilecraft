@@ -82,8 +82,8 @@ sets for the woods below. Every other wood is an Exile Core species from
 `tools/progression/generators/nature/dt_woods/` (#812): the modded overworld woods, the orchards, Tinkers' slime trees,
 the Twilight Forest, the Aether, the Undergarden, the Otherside and Trail&Tales' crystal crabapple. The 1 Dec 2026
 audit of `#minecraft:logs` records every wood without a species and why in DESIGN-CALLS § "Every #minecraft:logs wood
-(#812 audit)". Young and mature redwoods are species since #1374 (great and elder stay ours, #71). **Gap left (kept static until
-done):** Garnished's sepia fungus (#1375).
+(#812 audit)". Young and mature redwoods are species since #1374 (great and elder stay ours, #71) and Garnished's
+sepia fungus since #1375. What stays static, with reasons: `EXCEPTIONS` in `tools/pack-audit/static_trees.py`.
 
 ## Hooks needed (each can become an issue)
 

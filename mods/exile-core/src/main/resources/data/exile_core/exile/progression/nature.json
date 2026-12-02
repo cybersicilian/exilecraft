@@ -10243,6 +10243,27 @@
       "change": "hide"
     },
     {
+      "id": "exile_core:sepia_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:sepia_sapling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:sepia_seed",
+      "act": 4,
+      "change": "keep",
+      "skill": "farming"
+    },
+    {
+      "id": "exile_core:sepia_wart",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:sky_slime_leaves",
       "act": 0,
       "change": "keep"
@@ -10523,6 +10544,11 @@
     },
     {
       "id": "exile_core:stripped_rotten_branch",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_core:stripped_sepia_branch",
       "act": 0,
       "change": "hide"
     },

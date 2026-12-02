@@ -3,7 +3,6 @@ package com.cybersicilian.exile_frontier.foundry;
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.data.worldgen.features.TreeFeatures;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -19,8 +18,8 @@ import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 /**
  * The first binding is plant fibre, pulled from grass by hand, so the Wake Hall's door must open onto grass and a
  * few trees (#213). A river, beach or ocean at the world's centre can take them away; then a small grove is planted
- * in front of the door: a raised turf pad with grass, ferns and young oaks and birches. Ground that already has
- * enough is left as it is.
+ * in front of the door: a raised turf pad with grass, ferns and young oaks and birches (Exile Core's species features,
+ * so they are Dynamic Trees; README rule 1). Ground that already has enough is left as it is.
  */
 final class WakeGrove {
     /** How far from the door the grass and trees must be. */
@@ -30,6 +29,11 @@ final class WakeGrove {
     /** Blocks that yield plant fibre (Exile Tinkers' tag); vanilla grass and ferns count without it. */
     private static final TagKey<Block> FIBRE =
             TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("exile_tinkers", "yields_plant_fibre"));
+    /** The soil under a Dynamic Trees trunk, which is not in {@code #minecraft:dirt}. */
+    private static final TagKey<Block> ROOTY_SOIL =
+            TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("dynamictrees", "rooty_soil"));
+    private static final ResourceKey<ConfiguredFeature<?, ?>> OAK = species("oak");
+    private static final ResourceKey<ConfiguredFeature<?, ?>> BIRCH = species("birch");
     private static final int PAD = 6;
     private static final int[][] TREES = {{-3, -2}, {3, -1}, {-2, 3}, {3, 3}};
 
@@ -67,7 +71,7 @@ final class WakeGrove {
                     BlockState s = level.getBlockState(p.set(x, y, z));
                     if (isFibre(s)) {
                         grass++;
-                    } else if (s.is(BlockTags.LOGS) && level.getBlockState(p.set(x, y - 1, z)).is(BlockTags.DIRT)) {
+                    } else if (s.is(BlockTags.LOGS) && isSoil(level.getBlockState(p.set(x, y - 1, z)))) {
                         trees++;
                         break;
                     } else if (!s.isAir() && !s.is(BlockTags.LEAVES) && !s.is(BlockTags.LOGS) && !s.canBeReplaced()) {
@@ -87,6 +91,15 @@ final class WakeGrove {
     private static boolean isFibre(BlockState s) {
         return s.is(FIBRE) || s.is(Blocks.SHORT_GRASS) || s.is(Blocks.TALL_GRASS) || s.is(Blocks.FERN)
                 || s.is(Blocks.LARGE_FERN);
+    }
+
+    private static boolean isSoil(BlockState s) {
+        return s.is(BlockTags.DIRT) || s.is(ROOTY_SOIL);
+    }
+
+    private static ResourceKey<ConfiguredFeature<?, ?>> species(String name) {
+        return ResourceKey.create(Registries.CONFIGURED_FEATURE,
+                ResourceLocation.fromNamespaceAndPath("exile_core", "species/" + name));
     }
 
     /** A round turf pad at the door's level, built up from whatever is below (water, sand, stone). */
@@ -119,7 +132,7 @@ final class WakeGrove {
         for (int i = 0; i < TREES.length; i++) {
             BlockPos at = new BlockPos(centre.getX() + TREES[i][0], floor + 1, centre.getZ() + TREES[i][1]);
             level.setBlock(at, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
-            grow(level, i % 2 == 0 ? TreeFeatures.OAK : TreeFeatures.BIRCH, at, random);
+            grow(level, i % 2 == 0 ? OAK : BIRCH, at, random);
         }
     }
 

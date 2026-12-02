@@ -1,0 +1,12 @@
+{
+  "only_if_loaded": "garnished",
+  "type": "dynamictrees:nether_fungus",
+  "common_species": "exile_core:sepia",
+  "common_leaves": "exile_core:sepia",
+  "primitive_log": "garnished:sepia_stem",
+  "max_branch_radius": 24,
+  "lang_overrides": {
+    "branch": "Sepia Stem"
+  },
+  "primitive_stripped_log": "garnished:stripped_sepia_stem"
+}

@@ -248,5 +248,6 @@ Summits: `world/landmark/` (`SummitSearch`, `SummitSite`, `SummitBuilders`, `Sig
 
 Floating islands: `world/island/` (`SkyIslandStructure`, `SkyIslandPiece`, `IslandSpec`, `IslandPlan`,
 `IslandShape`, `Aerie`, `PaintedBiomeSource`, `SkyIslands`). Data: `worldgen/structure` and `worldgen/structure_set`
-`*sky_island*`, `sky_lake`, `worldgen/biome/sky_isle.json`, `worldgen/placed_feature/sky_isle_trees.json`,
+`*sky_island*`, `sky_lake`, `worldgen/biome/sky_isle.json` (its birches and oaks are Dynamic Trees', from Exile Core's
+`trees/exile_core/world_gen/default.json`),
 `tags/worldgen/biome/has_structure/*_sky_island.json`, `loot_table/chests/sky_aerie.json`. Unit test: `IslandShapeTest`.

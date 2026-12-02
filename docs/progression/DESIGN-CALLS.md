@@ -3594,9 +3594,8 @@ Ian: "Something is generating non-dynamic trees in the world. This is a failure 
 1. **Every overworld biome cancels static trees.** Dynamic Trees' own canceller reaches only `minecraft:*` biomes and
    dtterralith's only `terralith:*`; Exile Core's tree pack (`trees/exile_core/world_gen/feature_cancellers.json`)
    cancels `minecraft:`-type tree features in every biome tagged `#minecraft:is_overworld` or `#c:is_overworld`. On main
-   that left 55 static tree placements in 35 biomes (Blooming Nature's, ours, Ars', Spawn's). Left alone: Terralith's
-   floating alpha islands (no Dynamic Trees populator; dtterralith skips them too) and the Twilight Forest (its own
-   dimension, #812).
+   that left 55 static tree placements in 35 biomes (Blooming Nature's, ours, Ars', Spawn's). Left alone: the Twilight
+   Forest (its own dimension, #812). Terralith's floating alpha islands, left alone until 2 Dec 2026, grow oaks now.
 2. **Stand-in species until #812.** The biomes that lost their trees grow the nearest Dynamic Trees wood
    (`trees/exile_core/world_gen/default.json`): Blooming Nature's aspen as birch, larch, fir and cypress as spruce,
    baobab as acacia, fan palm and ebony as jungle, swamp cypress as swamp oak; the hazel coppice's standards as oak; the
@@ -4307,14 +4306,30 @@ ancient), DT Terralith, DT Plus, and Exile Core's species from `tools/progressio
 4. **Kept static, reasons already recorded:** the Twilight Forest's magic trees (each grows a core block, above),
    Alex's Caves' pewen and thornwood (cave floors, no populator), Goety's haunted tree (leafless, sapling only) and
    chorus woods (the End), great and elder redwoods (Ian's split by size, #71).
-5. **Waiting on a follow-up, kept static meanwhile:** Garnished's sepia fungus in soul sand valleys (#1375: the first
-   Nether species, with a soil and a Nether populator nobody has checked in game).
+5. **The sepia fungus is a species (#1375, 2026-12-02).** The first Nether one: shaped like Dynamic Trees' crimson
+   fungus, shroomlights and all, on the soul soil of soul sand valleys (`dt_woods/garnished.json`); Garnished's own
+   feature is removed by `remove_static_trees/garnished.json`.
 6. **Young and mature redwoods are species (#1374, 2026-12-01).** `exile_core:redwood` (spruce's numbers, a little
    taller) and `exile_core:mature_redwood` (mega spruce's thick trunk and JoCodes) on the redwood family and leaves.
    The grove's populator grows them two to one, as its static features did; a single redwood sapling or a 3x3 square
    grows them through `exile_core:species/redwood` and `species/mature_redwood` (5x5 and 7x7 still grow ours). Neither
    species has a seed or sapling: the squares stay the one way to plant a redwood, so their leaves drop redwood
    saplings and they do not claim the sapling as a primitive (Dynamic Trees would grow each sapling alone).
+
+7. **What still grew static (Ian, 2 Dec 2026: "There are still trees generating that aren't dynamic").** Dynamic
+   Trees' cancellers work in the vegetal decoration step alone unless they name stages, and see no tree inside a patch.
+   Blooming Nature's aspen forest, forest edge, fen, baobab savanna, brushland, cypress fields, oasis, jungle river and
+   glades (and Terralith's fractured savanna and siberian woods, unless dtterralith's fix pack is on) place their trees
+   in other steps, so they kept them beside the dynamic ones. The canceller now names every stage. Also dynamic or gone:
+   the cypress groves (a patch), the sky isles' and alpha islands' trees, the Wake Hall's grove, `trees_plains` in
+   Alex's Caves' biomes, Incendium's crimson jungle trees in the crimson forest, the pillage's decor oak, the abandoned
+   castle's dark oaks and the farmstead's oak. The glades' oak bushes are Dynamic Trees' oak undergrowth.
+8. **Kept static, recorded with it:** Incendium's inverted forest (warped trees that hang from the ceiling; Dynamic
+   Trees grows up only) and its castle's potted fungi; trees of basalt, granite, glowstone or water, which are shapes,
+   not wood; fallen logs; and trees built into structure templates, which are building, not worldgen
+   ([#1735](https://github.com/cybersicilian/exilecraft/issues/1735)). The list is `EXCEPTIONS` in
+   `tools/pack-audit/static_trees.py`, which now reads vanilla's data, decoration steps, hidden trees, template pools and
+   our Java, and covers every dimension.
 
 ## Ingredient moves, the rest (#1083, 2026-12-01)
 

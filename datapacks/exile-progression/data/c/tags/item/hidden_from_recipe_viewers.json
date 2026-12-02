@@ -24002,6 +24002,10 @@
       "required": false
     },
     {
+      "id": "exile_core:sepia_branch",
+      "required": false
+    },
+    {
       "id": "exile_core:servo",
       "required": false
     },
@@ -24183,6 +24187,10 @@
     },
     {
       "id": "exile_core:stripped_rotten_branch",
+      "required": false
+    },
+    {
+      "id": "exile_core:stripped_sepia_branch",
       "required": false
     },
     {

@@ -4362,5 +4362,11 @@
   "exile_core.bestiary.butterflies.swallowtail.lore": "A common butterfly of plains.",
   "exile_core.bestiary.butterflies.swallowtail.behaviour": "Flies by day and feeds on azure bluet. Can be caught in a net or a jar.",
   "exile_core.bestiary.butterflies.white-lined-sphinx.lore": "A uncommon moth of plains; it hovers at flowers like a hummingbird.",
-  "exile_core.bestiary.butterflies.white-lined-sphinx.behaviour": "Flies by night and feeds on azure bluet. Can be caught in a net or a jar."
+  "exile_core.bestiary.butterflies.white-lined-sphinx.behaviour": "Flies by night and feeds on azure bluet. Can be caught in a net or a jar.",
+  "block.exile_core.sepia_branch": "Sepia Stem",
+  "block.exile_core.stripped_sepia_branch": "Stripped Sepia Stem",
+  "block.exile_core.sepia_wart": "Sepia Wart Block",
+  "species.exile_core.sepia": "Sepia Fungus",
+  "item.exile_core.sepia_seed": "Sepia Fungus Cap",
+  "block.exile_core.sepia_sapling": "Sepia Fungus Sapling"
 }
