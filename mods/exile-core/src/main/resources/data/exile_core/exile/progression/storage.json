@@ -5174,10 +5174,10 @@
     },
     {
       "id": "storagedrawers:illumination_upgrade",
-      "act": 4,
+      "act": 3,
       "change": "keep",
       "skill": "construction",
-      "level": 22,
+      "level": 15,
       "station": "exile:carpentry_bench"
     },
     {

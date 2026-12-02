@@ -180,7 +180,7 @@ createbigcannons,createbigcannons:nitropowder,Nitropowder,item,4,Engineering 22;
 createbigcannons,createbigcannons:proximity_fuze,Proximity Fuze,item,4,Engineering 22; blaze powder or Nether quartz (Act 4),create:mechanical_mixer,engineering,22,keep,none,,
 createbigcannons,createbigcannons:inertia_fuze,Inertia Fuze,item,4,Engineering 22; blaze powder or Nether quartz (Act 4),create:mechanical_mixer,engineering,22,keep,none,,
 createbigcannons,createbigcannons:delayed_inertia_fuze,Delayed Inertia Fuze,item,4,Engineering 22; blaze powder or Nether quartz (Act 4),create:mechanical_mixer,engineering,22,keep,none,,
-createbigcannons,createbigcannons:tracer_tip,Tracer Tip,item,4,Engineering 22; blaze powder or Nether quartz (Act 4),create:mechanical_mixer,engineering,22,keep,none,,
+createbigcannons,createbigcannons:tracer_tip,Tracer Tip,item,3,Engineering 15; a luminant and fire essence or blaze powder (Act 3),create:mechanical_mixer,engineering,15,keep,none,,
 createbigcannons,#createbigcannons:nitro_acidifiers,Nitro acidifiers,item,3,Saltpeter (Act 1),,,,retag,datapack,,"Was redstone dust; nitration now takes saltpeter (#c:dusts/saltpeter, #c:dusts/niter), as chemistry says"
 createbigcannons,createbigcannons:*steel_cannon_*,Steel cannon layers and chambers,block,4,"Engineering 22; steel (Act 4), Blazing heat for the welder",create:mechanical_crafter,engineering,22,keep,none,,New verbs: built-up construction (layered barrels heated together) and breech loading by screw
 createbigcannons,createbigcannons:built_up_*,Built-up cannons,block,4,"Engineering 22; steel (Act 4), Blazing heat for the welder",create:mechanical_crafter,engineering,22,keep,none,,New verbs: built-up construction (layered barrels heated together) and breech loading by screw
