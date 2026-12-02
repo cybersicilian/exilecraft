@@ -59,6 +59,9 @@ public final class WildBlocks {
             () -> new LogStrapBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).noCollission().strength(0.2F)
                     .sound(SoundType.WOOL).ignitedByLava().pushReaction(PushReaction.DESTROY)));
 
+    public static final DeferredBlock<Block> SALT_CRUST = block("salt_crust",
+            () -> new Block(copy(Blocks.SAND).strength(0.5F)));
+
     /** Running water: plain water that keeps its stream's heading, laid by the drainage carving (no item, no drops). */
     public static final DeferredBlock<StreamWaterBlock> STREAM_WATER = BLOCKS.register("stream_water",
             () -> new StreamWaterBlock(copy(Blocks.WATER).noLootTable()));

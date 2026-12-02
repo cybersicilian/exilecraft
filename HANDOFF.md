@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 13:00 MST, by local-agent-mode-eng-journal: Local seasons (#1786: a2463b48, 531b6a13, dec676e4, fd0e8ede, e7035d4e) and migrants (#1780: 7f8bd737) on main, not pushed; rule tests and the exile_seasons GameTest pass. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 13:05 MST, by me: Saltcrust Flats gains salt crust, rock salt loot, salt lick and Frontier guarantee (#1710); generated assets checked. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -65,6 +65,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Ian's local checkout: `~/Documents/Projects/exilecraft`. The old `~/Documents/Projects/friendsgiving-mc-27` path is a symlink to it (moved 2026-11-30), so older worktrees and scripts still resolve. Modlab workspace: `~/Documents/Projects/modlab`.
 
 ## Current state
+
+2026-12-02: Saltcrust Flats has shovelable salt crust yielding rock salt and is guaranteed in the Frontier (#1710); generated data and texture checked, build queue blocked by sandbox permissions, and in-game verification remains under #1659.
 
 2026-12-02: **Seasons differ by hemisphere; migrants follow them** (Ian; #1786, #1780; [sky.md](docs/sky.md), [migrants.md](docs/migrants.md)): tests pass, unseen in a client.
 
@@ -258,9 +260,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 13:00 MST** · local-agent-mode-eng-journal · `h-8431ca` — Local seasons (#1786: a2463b48, 531b6a13, dec676e4, fd0e8ede, e7035d4e) and migrants (#1780: 7f8bd737) on main, not pushed; rule tests and the exile_seasons GameTest pass. **Next:** Ian looks in a client (foliage, birch, Dynamic Trees, Tide, flocks); #1781 needs a client look and art. **Issues:** closed #1780, #1786.
-- **2026-12-02 13:00 MST** · local-agent-mode-eng-journal · `h-f3872f` — Songbirds and waders (#1777), singing insects (#1778) and salamanders and tree frogs (#1779) are on main in cbad3693 and c21588c7, not pushed. **Next:** Ian in game: spawns by biome, nesting and laying, catching, dawn and night choruses, looks and sounds. **Issues:** opened #1788.
-- **2026-12-02 12:58 MST** · local-agent-mode-eng-journal · `h-85157a` — a61f4381: everyone who keeps a shop has Shop in their talk box and in the sneak-talk, sold out or not (TownShop.keeps, TownShop.serve); Happiness mentions prices only for them. **Next:** #1801: a worker's prices don't follow their mood as they say. **Issues:** opened #1801.
+- **2026-12-02 13:05 MST** · me · `h-22afbb` — Saltcrust Flats gains salt crust, rock salt loot, salt lick and Frontier guarantee (#1710); generated assets checked. **Next:** Build and verify the flats and drops in game under #1659; build queue state directory was sandbox-blocked.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
