@@ -130,4 +130,43 @@ public final class GlobeMap {
         double across = ux * dz - uz * dx;
         return Math.sqrt(along * along + k * k * across * across);
     }
+
+    /**
+     * The map box {minX, minZ, maxX, maxZ} holding every point within great-circle distance {@code d} of
+     * ({@code x}, {@code z}), for scanning a grid by reach. Out from the centre the reach is true; round it, a circle
+     * of the ball spans the bearings within asin(sin(d/R) / sin(r/R)). A circle round either pole takes every bearing.
+     */
+    public static double[] reachBox(double x, double z, double d, double sphereRadius) {
+        double pole = poleDistance(sphereRadius);
+        double r = Math.hypot(x, z);
+        double r0 = Math.max(0, r - d);
+        double r1 = Math.min(pole, r + d);
+        double s = Math.sin(d / sphereRadius) / Math.sin(r / sphereRadius);
+        if (r - d <= 0 || r + d >= pole || !(s < 1)) {
+            return new double[] {-r1, -r1, r1, r1};
+        }
+        double half = Math.asin(s);
+        double at = Math.atan2(z, x);
+        double[] box = {Double.MAX_VALUE, Double.MAX_VALUE, -Double.MAX_VALUE, -Double.MAX_VALUE};
+        for (double a : new double[] {at - half, at + half}) {
+            widen(box, r0, a);
+            widen(box, r1, a);
+        }
+        for (int q = -3; q <= 3; q++) { // the outer arc bulges past its ends where it crosses an axis
+            double a = q * Math.PI / 2;
+            if (a > at - half && a < at + half) {
+                widen(box, r1, a);
+            }
+        }
+        return box;
+    }
+
+    private static void widen(double[] box, double r, double bearing) {
+        double x = r * Math.cos(bearing);
+        double z = r * Math.sin(bearing);
+        box[0] = Math.min(box[0], x);
+        box[1] = Math.min(box[1], z);
+        box[2] = Math.max(box[2], x);
+        box[3] = Math.max(box[3], z);
+    }
 }

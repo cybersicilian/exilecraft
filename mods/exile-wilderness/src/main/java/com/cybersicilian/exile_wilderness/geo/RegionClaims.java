@@ -22,6 +22,9 @@ import java.util.function.LongPredicate;
  * orphan: its whole run goes to the cheapest neighbouring site whose home run it touches, so it joins that region
  * whole. Connectivity is read on a lattice of points half a tile apart, so it works for any cell shape. Everything is
  * a pure function of the tile owners and the cell layout, so the answer never depends on who asks first.
+ *
+ * <p>On a sphere's map the lattice stays on the map: connectivity is the same on the ball, and the costs and reach
+ * that decide who owns what come from RegionGrowth, measured on the ball.
  */
 final class RegionClaims {
     /** The site that owns a tile (Regions.owner). */
@@ -45,8 +48,12 @@ final class RegionClaims {
     }
 
     private static final int CLAIM_CACHE = 1_024;
-    /** Most lattice points one flood visits; far past any region (forty cells is under 2,000 points). */
-    private static final int FLOOD_CAP = 40_000;
+    /**
+     * Most lattice points one flood visits; far past any region. Forty cells is under 2,000 points round the Foundry,
+     * but on a sphere's map a cell near the rim is 1 / areaScale longer round it (a cell at the land's circle, 9,763
+     * out, spans about 1,200 points), so the cap allows for a large region there.
+     */
+    private static final int FLOOD_CAP = 160_000;
 
     private final Cells cells;
     private final RegionGrowth growth;
