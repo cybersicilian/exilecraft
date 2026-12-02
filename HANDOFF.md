@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 10:53 MST, by local-agent-mode-eng-journal: The playtest server refused Ian's client because fg27-test-all still had jd_resource_nodes.jar (Resource Nodes, cut 30 Nov). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 10:57 MST, by me: Verified #1765 Rust tests against regenerated goldens from main; Java full rules suite passed in the other session Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -65,6 +65,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Ian's local checkout: `~/Documents/Projects/exilecraft`. The old `~/Documents/Projects/friendsgiving-mc-27` path is a symlink to it (moved 2026-11-30), so older worktrees and scripts still resolve. Modlab workspace: `~/Documents/Projects/modlab`.
 
 ## Current state
+
+2026-12-02: **#1765 is fixed:** founding spouses have opposite sexes in Java and Rust, and the Java goldens were regenerated in 463f8523. A full Java rules run on that commit passed 1,174 tests (handoff h-aca6b9); Rust `cargo test` passed against the regenerated fixtures in this worktree. This sandbox could not independently rerun Gradle because it cannot write the shared build-slot queue.
 
 2026-12-02: **A playtest server runs main** (Ian: "no more boot checks, get this all composited, and then running on a server"; [#1354](https://github.com/cybersicilian/exilecraft/issues/1354)): `pack-run/playtest/server`, port 25565, up since 10:28 on fe23617f, after one full `buildMods` (unit tests pass); its first start crashed building the Foundry (Dusty Decorations' papers, fixed in fe23617f) and the second built it; fresh world `playtest`, RogueAustralian opped, the diegetics kit loaded, e4mc's tunnel off. Leave it up: Ian asked for it. `pack/tools/play-server.sh` syncs and starts it, `stop`, `cmd TEXT`. `fg27-test-all` was installed from the same jars. Ian's first client launch crashed at start (`Ae2Pages.Facades` read AE2 items before they were registered, from 22a0edd1; fixed, the rebuilt exile_core is in the instance); no client has joined yet: the server refused Ian's first try at 10:49 because the instance still had `jd_resource_nodes.jar`, cut on 30 Nov (`install-instance.sh` never removed our dropped jars; it does now, by `mods/.exile-ours`; the jar moves to `.jar-backups` when that client quits). While it runs it holds the game slot. Not landed: the story-events WIP in `.claude/worktrees/quizzical-knuth-aa93e4` ([#1649](https://github.com/cybersicilian/exilecraft/issues/1649)).
 
@@ -244,10 +246,9 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-02 10:57 MST** · me · `h-e204bc` — Verified #1765 Rust tests against regenerated goldens from main; Java full rules suite passed in the other session **Next:** No #1765 work remains; this sandbox cannot independently write the shared Gradle build queue
 - **2026-12-02 10:53 MST** · local-agent-mode-eng-journal · `h-4a43c4` — The playtest server refused Ian's client because fg27-test-all still had jd_resource_nodes.jar (Resource Nodes, cut 30 Nov). **Next:** #1354: Ian quits, relaunches and joins localhost:25565.
-- **2026-12-02 10:29 MST** · local-agent-mode-eng-journal · `h-aab19d` — Waiting for a build slot is cheap (c5c385a1, #1706): eight waiting builds start about 5 processes a second instead of over 100. **Next:** Nothing left.
-- **2026-12-02 10:24 MST** · local-agent-mode-eng-journal · `h-18d09a` — A web view of the simulation (libs/exile-sim/view, eaee3c17, #1770): a map of who holds what, a season slider and tables, over the golden histories, with no game or server. **Next:** #1770: any season exactly (the rules crate in Wasm), then a live world with #1755. **Issues:** opened #1770.
-- **2026-12-02 10:23 MST** · local-agent-mode-eng-journal · `h-4a4880` — Everything settled is on main and a playtest server runs it: pack-run/playtest/server on port 25565 (localhost, or 192.168.68.50 on the LAN), fresh world, RogueAustralian opped, diegetics kit in it. **Next:** Ian plays; agents fix what is reported first (#1354). **Issues:** opened #1772.
+- **2026-12-02 10:53 MST** · local-agent-mode-eng-journal · `h-aca6b9` — Main builds whole at 463f8523 (buildMods, 10:52; exile-rules 1,174 tests pass) and was pushed at 754edb1c; tours are cancelled at Ian's word. **Next:** Push the commits since 754edb1c when Ian says so; #242's look is Ian's; #1764's nine Core GameTests are not rerun.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
