@@ -100,6 +100,7 @@
   "exile_core.food.stage.spoiling": "Spoiling",
   "exile_core.food.stage.rotten": "Rotten",
   "exile_core.food.salted": "Salted: keeps three times as long",
+  "exile_core.food.kept": "Stored: ages at %s%% of normal speed",
   "exile_core.food.grade": "Quality +%s",
   "exile_core.food.variety_heart": "A new dish: variety hearts now %s",
   "exile_core.food.table_effect": "%s for %s min",

@@ -109,6 +109,7 @@ public final class ExileFood {
         game.register(new KeenNose());
         game.register(new TautLine());
         game.register(new Vessels());
+        game.register(new FoodKeeping());
         game.addListener((AddReloadListenerEvent e) -> {
             e.addListener(KitchenRecipes.INSTANCE);
             e.addListener(com.cybersicilian.exile_core.food.kitchen.Handwork.INSTANCE);

@@ -13,8 +13,8 @@ import net.minecraft.world.level.Level;
 /**
  * Batch days on food stacks (Design tab: Calories and cuisine, food spoils). A food stack with a shelf life gets
  * today's batch day the first time it reaches a player's inventory, or when a cook makes it. Rotten stacks become
- * rot. Stacks that differ only by batch day merge into one, keeping the older day: vanilla refuses to stack items
- * whose components differ, so the inventory pass does the merging instead.
+ * rot. Stacks that differ only by batch day stack as they are moved ({@link FoodMerge}); the inventory pass also
+ * merges any it finds apart, keeping the older day, and settles stacks just taken out of storage ({@link FoodKeeping}).
  */
 public final class FoodStacks {
     public static final long TICKS_PER_DAY = 24000L;
@@ -78,17 +78,15 @@ public final class FoodStacks {
                 stack.set(ExileFood.STAMP.get(), FoodStamp.of(today, 0, 0, shelf));
                 continue;
             }
-            if (!s.equals(s.withShelf(shelf))) {   // the food table or the pace changed under a reload
-                s = s.withShelf(shelf);
-                stack.set(ExileFood.STAMP.get(), s);
-            }
+            FoodStamp now = s.withShelf(shelf).settled(today); // a reload changed the shelf, or it left storage
+            if (!now.equals(s)) stack.set(ExileFood.STAMP.get(), s = now);
             if (s.stage(today) == Spoilage.Stage.ROTTEN) items.set(i, new ItemStack(ExileFood.ROT.get(), stack.getCount()));
         }
-        merge(items);
+        merge(items, today);
     }
 
     /** Merges stacks of one food that differ only by stamp, keeping the older batch day. */
-    static void merge(NonNullList<ItemStack> items) {
+    static void merge(NonNullList<ItemStack> items, long today) {
         for (int i = 0; i < items.size(); i++) {
             ItemStack a = items.get(i);
             FoodStamp sa = a.get(ExileFood.STAMP.get());
@@ -98,7 +96,7 @@ public final class FoodStacks {
                 FoodStamp sb = b.get(ExileFood.STAMP.get());
                 if (sb == null || !sameButStamp(a, b)) continue;
                 int move = Math.min(b.getCount(), a.getMaxStackSize() - a.getCount());
-                sa = FoodStamp.merge(sa, sb);
+                sa = FoodStamp.merge(sa, sb, today);
                 a.set(ExileFood.STAMP.get(), sa);
                 a.grow(move);
                 b.shrink(move);

@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.Spoilage;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.food.Beverages;
 import com.cybersicilian.exile_core.food.ExileFood;
+import com.cybersicilian.exile_core.food.FoodMerge;
 import com.cybersicilian.exile_core.food.FoodStamp;
 import com.cybersicilian.exile_core.food.FoodStacks;
 import com.cybersicilian.exile_core.cue.client.CueRenderer;
@@ -36,6 +37,10 @@ public final class FoodClient {
     public static void init(IEventBus modBus) {
         HudPlate.vital(CALORIES, HudPlate.ORDER_CALORIES, FoodClient::calories);
         NeoForge.EVENT_BUS.addListener(ItemTooltipEvent.class, FoodClient::onTooltip);
+        FoodMerge.clientClock(() -> {
+            Minecraft mc = Minecraft.getInstance();
+            return mc.level == null ? FoodMerge.NO_DAY : FoodStacks.today(mc.level);
+        });
         modBus.addListener(FoodClient::drinkFluids);
         modBus.addListener(EntityRenderersEvent.RegisterRenderers.class, VesselRenderer::register);
     }
@@ -69,6 +74,10 @@ public final class FoodClient {
         event.getToolTip().add(Component.translatable("exile_core.food.stage." + stage.name().toLowerCase(Locale.ROOT)).withStyle(colour));
         if (event.getItemStack().has(com.cybersicilian.exile_core.hunt.pelt.Pelts.SALTED.get())) {
             event.getToolTip().add(Component.translatable("exile_core.food.salted").withStyle(ChatFormatting.GRAY));
+        }
+        if (stamp.stored()) {
+            String pct = String.valueOf(Math.round(stamp.storedRate() * 100));
+            event.getToolTip().add(Component.translatable("exile_core.food.kept", pct).withStyle(ChatFormatting.GRAY));
         }
         if (stamp.grade() > 0) {
             event.getToolTip().add(Component.translatable("exile_core.food.grade", stamp.grade()).withStyle(ChatFormatting.AQUA));
