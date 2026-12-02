@@ -234,7 +234,7 @@ under it and gives nothing. Each view places them by its `vanity/VanityLayout` (
 ## Wearable dyes (2026-12-01)
 
 Five dye slots, one per vanity row, and the `exile_core:wearable_dye` vial ([docs/dyes.md](../../docs/dyes.md), #1534,
-#1535). The kinds are data written by `tools/progression/gen_dyes.py`; the vial art by `tools/gen_wearable_dye_art.py`.
+#1535). The kinds are data written by `tools/progression/gen_dyes.py`; the vial art by `tools/textures/layered_drafts.py`.
 
 - `vanity/dye/Dyes`: registration (item, `dye_kind` and `dye_blend` components, the blend recipe, the synced
   `exile_core:dye_kind` registry), what fits a dye slot, a stack's plain dye colour.
