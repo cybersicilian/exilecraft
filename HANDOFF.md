@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 13:50 MST, by local-agent-mode-eng-journal: b54733a2: RingInstaller samples the climate map before wrapping it, so Alex's Caves can find the overworld (0 of 36,344 generated chunks held its biomes); its Tectonic warning off; Better Clouds' GPU message key correct… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 13:51 MST, by local-agent-mode-eng-journal: Weapon swings (Ian: "All weapons should have animations", #1813), commit 750ba1a9, data and tools only, no build and no game run. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -232,6 +232,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - [#1552](https://github.com/cybersicilian/exilecraft/issues/1552) Crime skills' new items: Firebomb, Fuse Trail and Plunder Sack, and the bonus stats that ride on them.
 - [#1553](https://github.com/cybersicilian/exilecraft/issues/1553) Crime skills' Legends pieces: First Pick, Trophy, Dread Name, Heirloom, Barrow King, Description, Stakeout and Trail.
 - [#1028](https://github.com/cybersicilian/exilecraft/issues/1028) Arcana: named cards and unravelling.
+- [#1813](https://github.com/cybersicilian/exilecraft/issues/1813) Weapon swings: client look; ranged, cast, other mods.
 - [#1453](https://github.com/cybersicilian/exilecraft/issues/1453) Celestisynth port: dev-client look; then #1454 Tinkers prefabs, #1455 world features, #1456 Better Combat finishers.
 - [#1466](https://github.com/cybersicilian/exilecraft/issues/1466) Mod wave 1201 in-world checks: #1460, #1466, #1467, #1493, #1495, #1496; molten metals landed (53 metals, 12 alloys gated by act, osmium ingots, cinderslime at Act 5; #1494 and #1519 closed; osmium's verb #1507); Hexalia gear landed as 20 Tinkers prefabs (Ian; #1497, #1504 closed), in-world checks #1505 (armour looks via `ItemModelLooks` first); regen run 2026-12-01 against the installed pack (0 ledger errors); #1498 Systema species.
 - Older backlog (8 GB and performance, Lantern, pruning, Wake Hall, factory and power, chemistry, workshops, skills, weaves and the like, 65 lines): [pack-state/41](docs/handoff/pack-state/41-moved-from-handoffmd-open-work-2026-12-01-second-pass.md).
@@ -276,7 +277,9 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-02 13:51 MST** · local-agent-mode-eng-journal · `h-666f47` — Weapon swings (Ian: "All weapons should have animations", #1813), commit 750ba1a9, data and tools only, no build and no game run.
 - **2026-12-02 13:50 MST** · local-agent-mode-eng-journal · `h-148e68` — b54733a2: RingInstaller samples the climate map before wrapping it, so Alex's Caves can find the overworld (0 of 36,344 generated chunks held its biomes); its Tectonic warning off; Better Clouds' GPU message key corrected. **Next:** #1812: fresh-world check that cave biomes generate, CSC notice, voice chat macOS message (Ian's call). **Issues:** opened #1812.
+- **2026-12-02 13:47 MST** · local-agent-mode-eng-journal · `h-93a346` — #1782: biome_audit.py reads the Barrier Reef as sea and --check flags a shared sea biome that is a ghost (8ea98165, not pushed; tried on a made-up export only). **Next:** #1782, on Ian's word: a fresh world export with biome_audit.py --check (and #1659's ring biomes), the barrier-reef tour, the tide-pool critter to tank.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
