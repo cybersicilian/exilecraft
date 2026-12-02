@@ -167,6 +167,13 @@ for g in ("raspberry*", "blueberry*", "blackberry*", "maloberry*", "duskberry*",
         continue
     R(T + g, 4, "keep", kind="item", skill="farming", nm="TF wild plants and berries",
       notes="Foraged in TF; foods in exile/foods/twilightforest.json; bushes harvest by right click (RightClickHarvest)")
+# One blueberry (#1403, rule 1, as the island mango of #1314): the Twilight bush stays and gives Fruits Delight's fruit
+R(T + "blueberry", 4, "merge", gate="None: the Twilight blueberry bush gives Fruits Delight's blueberry", kind="item", skill="farming",
+  rep="fruitsdelight:blueberry",
+  notes="Rule 1 (#1403): the same fruit twice. The bush's berry table gives Fruits Delight's (twilightforest/loot_table/blocks/blueberry_bush_berries.json); "
+        "no recipe named this id, only tags. Its food row in exile/foods/twilightforest.json is dead")
+R(T + "blueberry_bush", 4, "keep", kind="block", skill="farming",
+  notes="Foraged in TF; harvested by right click (RightClickHarvest) for Fruits Delight's blueberry: one blueberry (#1403)")
 for g in ("raw_venison", "cooked_venison", "shika_senbei", "stale_bread"):
     R(T + g, 4, "keep", kind="item", station="exile:kitchen", skill="cooking", nm="TF meats and meals")
 R(T + "boarkchop", 4, "hide", kind="item", station="exile:kitchen", skill="cooking", nm="TF meats and meals", mech="none",

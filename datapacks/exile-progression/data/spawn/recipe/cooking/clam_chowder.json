@@ -1,0 +1,29 @@
+{
+  "_comment": "Fauna (#1403): one clam chowder. Spawn's own chowder is merged into Crabber's Delight's, and Spawn's clam (the pack's clam animal) still makes it: its cooked clam stands where Crabber's clam meat does, the rest is Crabber's recipe as the pack has it (data/crabbersdelight/recipe/cooking/clam_chowder.json).",
+  "type": "farmersdelight:cooking",
+  "container": {
+    "count": 1,
+    "id": "minecraft:bowl"
+  },
+  "cookingtime": 400,
+  "experience": 2.0,
+  "ingredients": [
+    {
+      "item": "spawn:cooked_clam"
+    },
+    {
+      "tag": "c:foods/onion"
+    },
+    {
+      "item": "minecraft:potato"
+    },
+    {
+      "tag": "c:drinks/milk"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "count": 1,
+    "id": "crabbersdelight:clam_chowder"
+  }
+}

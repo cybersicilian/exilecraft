@@ -1,0 +1,8 @@
+{
+  "_comment": "Loose ends of the tightening pass (#1403), wild lane: merged items that a live recipe still named by id. Critters and Companions' silk is Bok's Butterflies' (the grappling hook and silk lead); Alex's Mobs' fish bones are Tide's fish bone (the pupfish locator); the Aether's candy cane is Create Confectionery's (Macaw's red candy cane block). All three sit in shaped recipes, which hand out their real ingredient lists. Naturalist's blobfish is not here: the cooked blobfish recipes are cooking recipes, which hand out a copy (#1624), so they have overrides in data/naturalist/recipe.",
+  "swaps": {
+    "crittersandcompanions:silk": "butterflies:silk",
+    "alexsmobs:fish_bones": "tide:fish_bone",
+    "aether:candy_cane": "create_confectionery:candy_cane"
+  }
+}

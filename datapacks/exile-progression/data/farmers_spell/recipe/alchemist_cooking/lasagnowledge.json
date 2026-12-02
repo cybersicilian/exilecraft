@@ -1,0 +1,32 @@
+{
+  "container": {
+    "id": "farmers_spell:wheat_book"
+  },
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "item": "farmers_spell:foodgeist_cheese"
+    },
+    {
+      "item": "farmers_spell:foodgeist_cheese"
+    },
+    {
+      "item": "farmersdelight:tomato_sauce"
+    },
+    {
+      "item": "minecraft:blaze_powder"
+    },
+    {
+      "item": "farmersdelight:minced_beef"
+    },
+    {
+      "item": "minecraft:golden_carrot"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmers_spell:lasagnowledge"
+  },
+  "type": "farmers_spell:alchemist_cooking"
+}

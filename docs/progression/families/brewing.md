@@ -57,5 +57,7 @@ for its own pass. This is that pass.
 - **Cheese opens at Act 2**, with the cask, not Act 1: pizza, quiche, the sandwich, cheesy pasta, creamy onion soup and
   the vegetable omelet have Act 2 rows.
 
-Open: the three dead rows in `exile/foods/brewinandchewin.json` and the unripe flaxen wheel's entry in
-`exile/beverages/brewinandchewin.json`.
+Open: the unripe flaxen wheel's entry in `exile/beverages/brewinandchewin.json`. The dead rows in
+`exile/foods/brewinandchewin.json` (jerky, kombucha) are dropped (#1590).
+
+Quiche has no twin: `bakery:quiche` is a name left in Bakery's lang file, and the jar registers no such item (#1590).

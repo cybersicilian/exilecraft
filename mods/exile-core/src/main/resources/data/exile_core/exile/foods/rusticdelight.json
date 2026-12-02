@@ -820,15 +820,6 @@
     "tier": "cooked",
     "group": "cooked"
   },
-  "rusticdelight:fried_fish": {
-    "calories": 450,
-    "carbs": 8,
-    "protein": 14,
-    "fat": 9,
-    "vitamins": 1,
-    "tier": "cooked",
-    "group": "cooked"
-  },
   "rusticdelight:fried_dough": {
     "calories": 300,
     "carbs": 16,

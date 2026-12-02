@@ -53,15 +53,6 @@
   "tier": "cooked",
   "group": "preserved"
  },
- "aether:candy_cane": {
-  "calories": 150,
-  "carbs": 9,
-  "protein": 0,
-  "fat": 0,
-  "vitamins": 0,
-  "tier": "cooked",
-  "group": "preserved"
- },
  "aether:gingerbread_man": {
   "calories": 220,
   "carbs": 10,

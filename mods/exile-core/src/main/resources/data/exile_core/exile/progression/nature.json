@@ -6548,7 +6548,7 @@
     {
       "id": "complicated_bees:mellarium_frame_housing_3",
       "act": 5,
-      "change": "merge",
+      "change": "keep",
       "skill": "farming",
       "level": 30
     },
@@ -9183,11 +9183,6 @@
       "id": "exile_core:goety_pine_sapling",
       "act": 0,
       "change": "keep"
-    },
-    {
-      "id": "exile_core:goety_pine_seed",
-      "act": -1,
-      "change": "cut"
     },
     {
       "id": "exile_core:golden_larch_leaves",
@@ -12074,6 +12069,11 @@
     {
       "id": "exile_wilderness:starwort",
       "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:stream_water",
+      "act": 0,
       "change": "keep"
     },
     {

@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [],
+  "remove": [
+    {
+      "id": "alloyed:waxed_bronze_block",
+      "required": false
+    }
+  ]
+}

@@ -478,3 +478,33 @@ it at the cask; `docs/kitchen-by-hand.md` still names the form as the cheese sta
 
 - **Cultural Delights' salt block is the pack's one salt block.** Hexalia's (nine salt packed, no other job) is
   merged into it (magic.md).
+
+## Duplicate dishes and staples, 1 Dec 2026 (#1590)
+
+The same dish or staple under two ids is one now (rule 1); the Let's Do side is in `letsdo.md`.
+
+- **Cooking oil is Cultural Delights' bottle.** Rustic Delight's bottle merges into it and its pot recipe is off;
+  `#rusticdelight:cooking_oil` takes the pack's bottle, so Rustic Delight's six fried dishes still cook.
+- **Fried fish is Crabber's Delight's** (the fish sandwich takes it); Rustic Delight's is merged.
+- **One cherry, Vinery's.** Seed Delight's cherry and its crate merge into Vinery's cherry and bag. Cutting cherry
+  leaves on the board gives Vinery's cherry, so the cherry is Act 0 again, and Seed Delight's jam jar, cherry pork,
+  ice cream and mousse take it (`ingredient_swaps/loose_kitchen.json`).
+- **One marshmallow, Create Confectionery's**, from Act 0: Camping's hand recipe makes it.
+- **Wheat dough had a hole.** Farmer's Delight's wheat dough was merged into Create's dough on 29 Nov, but five recipes
+  still asked for it by id and two still made it. They take any wheat dough now (`#c:foods/dough/wheat`: the swap table,
+  and an override for Delightful Creators' dumpling line); the Recipe Tome cuts back into Create's dough and the
+  Tinkers casting recipe for it is off.
+- **Avocado tea is offered.** Its rows hid it as "a fruit the pack lacks", but Create Cafe's own recipe mixes Cultural
+  Delights' cut avocado, so it could be made all along.
+- **The Foodgeist no longer gives mithril cheese**, which is cut (`data/farmers_spell/loot_table/gameplay`).
+- **98 dead food rows dropped** from `exile/foods/` (rows for ids the ledger cuts, hides or merges), after checking
+  that no live recipe, loot table or loot modifier still gives one.
+
+Not merges: Goety Delight's baklava (a necromancer's ritual) beside Garnished's (the mixer), Farmer's Spell's Butter
+Beer (the arcane pot) beside Cultural Delights' butterbeer (the keg), Kaleidoscope's steamed bamboo tube rice beside
+Trail and Tales Delight's pot-cooked one, and Rustic Delight's pancake beside Supplementaries': different
+ingredients, stations and food values. Create Cafe's mango and peach tea are fluids; Fruits Delight's are bottles.
+
+Open: two lemons (Cultural Delights' tree and Fruits Delight's bush), two bananas, two clam chowders and two
+blueberries each need a ledger outside this family or a loot table of Exile Core's; six of Farmer's Spell's drinks have
+calories between 20,470 and 81,500 in `exile/foods/farmers_spell.json`.

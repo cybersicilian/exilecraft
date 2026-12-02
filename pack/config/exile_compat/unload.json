@@ -67,6 +67,7 @@
    "agility_cape",
    "altar",
    "blue_cape",
+   "candy_cane",
    "candy_cane_sword",
    "chainmail_gloves",
    "chainmail_gloves_amethyst_trim",
@@ -580,6 +581,7 @@
    "dimensional_carver_shard_9",
    "emu_leggings",
    "enderiophage_rocket",
+   "fish_bones",
    "flying_fish_boots",
    "froststalker_helmet",
    "ghostly_pickaxe",
@@ -1023,11 +1025,16 @@
    "turkey_piece"
   ],
   "bakery": [
+   "apple_jam",
+   "apple_pie",
+   "apple_pie_slice",
    "bakery_banner",
    "bakery_wall_banner",
    "dough",
+   "glowberry_jam",
    "pancake",
-   "small_cooking_pot"
+   "small_cooking_pot",
+   "sweetberry_jam"
   ],
   "beachparty": [
    "beach_hat",
@@ -1452,7 +1459,9 @@
    "brewfest_shoes",
    "brewfest_trousers",
    "copper_brewingstation",
+   "fried_chicken",
    "netherite_brewingstation",
+   "potato_salad",
    "wooden_brewingstation"
   ],
   "brewinandchewin": [
@@ -1467,6 +1476,7 @@
    "goodybag",
    "grill",
    "large_backpack",
+   "marshmallow",
    "multitool",
    "sheepbag",
    "small_backpack",
@@ -1480,6 +1490,7 @@
    "chefs_boots",
    "chefs_jacket",
    "chefs_pants",
+   "chocolate_box",
    "cooking_hat",
    "cooking_pan",
    "cooking_pot"
@@ -1500,14 +1511,6 @@
    "diamond_dust",
    "emerald_dust",
    "energy_bank",
-   "fluid_tank_2",
-   "fluid_tank_3",
-   "fluid_tank_4",
-   "fluid_tank_5",
-   "gas_tank_2",
-   "gas_tank_3",
-   "gas_tank_4",
-   "gas_tank_5",
    "gold_dust",
    "ilmenite",
    "ilmenite_ore",
@@ -1669,7 +1672,6 @@
    "honey_generator",
    "honeyed_frame",
    "honeyed_stick",
-   "mellarium_frame_housing_3",
    "meter",
    "pearl_shard",
    "waxed_frame",
@@ -1974,6 +1976,7 @@
    "bioethanol_bucket",
    "biomass",
    "biomass_pellet",
+   "chocolate_cake",
    "connector",
    "diamond_grit_sandpaper",
    "electrum_amulet",
@@ -2030,6 +2033,7 @@
   ],
   "createcasing": [
    "andesite_sheet",
+   "industrial_iron_sheet",
    "zinc_sheet"
   ],
   "createdeco": [
@@ -2274,6 +2278,7 @@
    "turpentine_bucket"
   ],
   "crittersandcompanions": [
+   "silk",
    "snail_slime_bottle"
   ],
   "culturaldelights": [
@@ -2567,9 +2572,7 @@
   "extendedae": [
    "drive_upgrade",
    "ex_drive",
-   "ex_interface",
    "ex_molecular_assembler",
-   "ex_pattern_provider",
    "infinity_cobblestone_cell",
    "infinity_water_cell",
    "void_cell"
@@ -2612,6 +2615,7 @@
    "oat_pancake_block",
    "onion",
    "onion_bag",
+   "onion_soup",
    "pitchfork",
    "plow",
    "potato_bag",
@@ -4032,6 +4036,7 @@
    "diving_suit",
    "electric_valve",
    "gpu",
+   "hazard_concrete",
    "keyboard",
    "laptop",
    "laptop_case",
@@ -4379,6 +4384,9 @@
    "wrench"
   ],
   "mobs_of_mythology": [
+   "bronze_block",
+   "bronze_ingot",
+   "cut_bronze_block",
    "kobold_spear"
   ],
   "modulargolems": [
@@ -5035,8 +5043,13 @@
    "zombie_seeds"
   ],
   "naturalist": [
+   "blobfish",
+   "blobfish_bucket",
    "capture_net",
+   "catfish",
+   "catfish_bucket",
    "chrysalis",
+   "cooked_catfish",
    "cooked_duck",
    "cooked_egg",
    "duck",
@@ -5458,6 +5471,7 @@
    "advanced_augment_station",
    "arcane_augment_station",
    "augment_application_block",
+   "banana",
    "basic_battery",
    "basic_generator_block",
    "bio_generator_block",
@@ -5471,7 +5485,6 @@
    "ceiling_light_hanging",
    "chainsaw",
    "charger_block",
-   "coal_dust",
    "copper_dust",
    "copper_nugget",
    "crop_filter_addon",
@@ -5523,10 +5536,6 @@
    "large_storage_block",
    "lava_generator_block",
    "low_yield_nuke",
-   "machine_core_4",
-   "machine_core_5",
-   "machine_core_6",
-   "machine_core_7",
    "machine_frame_block",
    "netherite_paint",
    "nickel_block",
@@ -5542,11 +5551,9 @@
    "platinum_dust",
    "platinum_ingot",
    "platinum_nugget",
-   "plutonium_dust",
    "portable_laser",
    "promethium_axe",
    "promethium_pickaxe",
-   "quartz_dust",
    "raw_silicon",
    "redstone_paint",
    "resource_node_emerald",
@@ -6371,6 +6378,7 @@
    "coffee_pancakes",
    "cooked_calamari",
    "cooked_calamari_slice",
+   "cooking_oil",
    "cotton",
    "cotton_boll",
    "cotton_boll_crate",
@@ -6378,6 +6386,7 @@
    "cotton_seeds_bag",
    "dark_coffee",
    "fried_calamari",
+   "fried_fish",
    "golden_coffee_beans",
    "honey_coffee",
    "milk_coffee",
@@ -6392,6 +6401,8 @@
   ],
   "seeddelight": [
    "acorn",
+   "cherry",
+   "cherry_crate",
    "cherry_wine",
    "fried_sunflower_seed",
    "pine_needle_wine",
@@ -6467,6 +6478,7 @@
    "blue_footed_boots",
    "casting_net",
    "casting_net_full",
+   "clam_chowder",
    "coastal_crab_claw",
    "coastal_crab_claw_empty",
    "coastal_crab_claw_shooting0",
@@ -7087,7 +7099,6 @@
    "aluminum_smart_fluid_pipe",
    "aluminum_spool",
    "aluminum_sword",
-   "aluminum_wire",
    "asphalt",
    "asphalt_mixture",
    "asphalt_slab",
@@ -7126,6 +7137,7 @@
    "cast_iron_smart_fluid_pipe",
    "casting_basin",
    "centrifuge",
+   "cinder_block",
    "cinderblock",
    "cinderflourblock",
    "circuit_board",
@@ -7421,6 +7433,9 @@
    "silicon_ingot",
    "simple_engine_cylinder",
    "simple_large_engine",
+   "slag",
+   "slag_block",
+   "slag_bricks",
    "small_bauxite_brick_slab",
    "small_bauxite_brick_stairs",
    "small_bauxite_brick_wall",
@@ -7607,6 +7622,7 @@
    "arctic_leggings_redstone_trim",
    "block_and_chain",
    "block_and_chain_thrown",
+   "blueberry",
    "brittle_flask_0",
    "brittle_flask_0_damaged",
    "brittle_flask_0_splintered",
@@ -8133,8 +8149,10 @@
   ],
   "wok_and_bowl": [
    "bamboo_steamer",
+   "egg_fried_rice",
    "rice",
    "rice_bag",
+   "rice_ball",
    "rice_bundle",
    "wild_rice",
    "wok",

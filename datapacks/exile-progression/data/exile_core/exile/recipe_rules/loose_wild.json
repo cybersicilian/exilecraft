@@ -1,0 +1,16 @@
+{
+  "_comment": "Loose ends of the tightening pass (#1403), wild lane: recipes of items merged as the same thing twice. Naturalist's cooked catfish (Alex's Mobs' is the pack's catfish); Critters and Companions' 1-to-2 string from silk (Bok's silk is the pack's and has its own string recipe); Spawn's two grid clam chowders (its pot recipe stays and gives Crabber's Delight's chowder); Mobs of Mythology's bronze block, its unpacking and its cut bronze (Alloyed's bronze is the pack's); Alex's Mobs' bone meal from fish bones (Tide's fish bone is the pack's). Hand-kept.",
+  "remove": [
+    "alexsmobs:bonemeal_from_fish_bones",
+    "crittersandcompanions:string_from_silk",
+    "mobs_of_mythology:bronze_block",
+    "mobs_of_mythology:bronze_ingot_from_bronze_block",
+    "mobs_of_mythology:cut_bronze_block",
+    "naturalist:cooked_catfish",
+    "naturalist:cooked_catfish_from_campfire_cooking",
+    "naturalist:cooked_catfish_from_smoking",
+    "spawn:clam_chowder",
+    "spawn:clam_chowder_fd"
+  ],
+  "remove_outputs": []
+}

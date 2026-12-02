@@ -2,19 +2,7 @@
   "replace": false,
   "values": [
     {
-      "id": "bakery:apple_pie",
-      "required": false
-    },
-    {
       "id": "bakery:chocolate_cake",
-      "required": false
-    },
-    {
-      "id": "decocraft:apple_pie",
-      "required": false
-    },
-    {
-      "id": "decocraft:turkey",
       "required": false
     },
     {

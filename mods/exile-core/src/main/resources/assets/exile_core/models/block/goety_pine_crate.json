@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/cube_bottom_top",
-  "textures": {
-    "side": "exile_core:block/crate/goety_pine_side",
-    "top": "exile_core:block/crate/goety_pine_top",
-    "bottom": "exile_core:block/crate/goety_pine_top"
-  }
-}

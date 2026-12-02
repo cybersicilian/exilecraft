@@ -1,0 +1,29 @@
+{
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "item": "minecraft:blaze_powder"
+    },
+    {
+      "item": "minecraft:blaze_powder"
+    },
+    {
+      "item": "farmers_spell:blood_tofu"
+    },
+    {
+      "item": "farmers_spell:blood_tofu"
+    },
+    {
+      "tag": "c:foods/vegetable"
+    },
+    {
+      "tag": "c:foods/vegetable"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmers_spell:cinderous_hotpot"
+  },
+  "type": "farmers_spell:alchemist_cooking"
+}

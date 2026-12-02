@@ -185,6 +185,17 @@ def replaced(r, merge_ok=False):
         (r["change"] == "hide" and bool(r.get("replaced_by")))
 
 
+# Entry sets that are items, which this tool cannot see (it reads blocks): Every Compat builds Twilight's hollow log
+# item from its three hollow log blocks with no null check, so the item's set must be blacklisted with them (#1591).
+# Entry sets where an original merged into another mod's block counts as out. Not the rule in general: Quark's
+# vertical planks are merged into Chipped's for vanilla woods, and Every Compat's copies are what modded woods have.
+# Twilight's hollow logs: seven woods hidden for Quark's, mangrove merged into it (#1591).
+MERGED_IS_OUT = {"twilightforest:hollow_log_horizontal", "twilightforest:hollow_log_vertical",
+                 "twilightforest:hollow_log_climbable"}
+WITH_BLOCK_SETS = {"twilightforest:hollow_log": ("twilightforest:hollow_log_horizontal", "twilightforest:hollow_log_vertical",
+                                                 "twilightforest:hollow_log_climbable")}
+
+
 def everycomp(per, blocks, live_ns):
     """Every Compat copies wood blocks a module has in several vanilla woods; an entry set is out when every
     vanilla-wood original is out, and a wood type is out when its planks are."""
@@ -193,8 +204,12 @@ def everycomp(per, blocks, live_ns):
         ns, _, path = i.partition(":")
         key = entry_key(path) if ns in live_ns and ns not in NOT_MODULES and i in blocks else None
         if key and not key.startswith("pale"):
-            sets[f"{ns}:{key}"].append(replaced(r))
-    entries = sorted(k for k, v in sets.items() if len(v) >= 3 and all(v))
+            sets[f"{ns}:{key}"].append(replaced(r, merge_ok=f"{ns}:{key}" in MERGED_IS_OUT))
+    entries = {k for k, v in sets.items() if len(v) >= 3 and all(v)}
+    for item_set, block_sets in WITH_BLOCK_SETS.items():   # an item's set goes with the block sets it is built from
+        if all(b in entries for b in block_sets):
+            entries.add(item_set)
+    entries = sorted(entries)
     woods = sorted({i[:-len("_planks")] for i, r in per.items()
                     if i.endswith("_planks") and ":" in i and not i.split(":")[1].startswith("vertical_")
                     and i.split(":")[0] in live_ns and replaced(r, merge_ok=True)})

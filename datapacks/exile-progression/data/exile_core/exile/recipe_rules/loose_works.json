@@ -1,0 +1,24 @@
+{
+  "_comment": "Loose ends of the tightening pass (#1403), works lane: recipes of things that are one with another (rule 1). Create Encased's industrial iron sheet is the cast iron sheet (Almost Unified substitutes #c:plates/industrial_iron into #c:plates/cast_iron), so pressing Create's industrial iron block, which is stonecut two from one iron ingot, made cast iron sheet with no casting. TFMG's slag is IE's slag: its slag block was never made, so the two recipes that started from the block go. Advanced Electricity's hazard concrete is MineTorio's. TFMG's cinder block is Alex's Caves' cinder block, which any concrete makes by way of cinder bricks. Steel and electrum have no dust form (every dust of theirs is a merge row and nothing takes one but the smelt back), so the recipes that ground ingots into dust, IE's gold and silver dust mix and the smelts back go.",
+  "remove": [
+    "createaddition:compat/immersiveengineering/crushing/steel_ingot",
+    "createcasing:pressing/industrial_iron",
+    "immersiveengineering:crafting/electrum_mix",
+    "immersiveengineering:smelting/ingot_electrum_from_dust",
+    "immersiveengineering:smelting/ingot_electrum_from_dust_from_blasting",
+    "immersiveengineering:smelting/ingot_steel_from_dust",
+    "immersiveengineering:smelting/ingot_steel_from_dust_from_blasting",
+    "light_bulb_addon_create_crafts_and__addions:hazard_concrete",
+    "oritech:electrum_ingot_from_blasting_electrum_dust",
+    "oritech:electrum_ingot_from_smelting_electrum_dust",
+    "oritech:grinder/electrum",
+    "oritech:grinder/steel",
+    "oritech:pulverizer/electrum",
+    "oritech:pulverizer/steel",
+    "oritech:steel_ingot_from_blasting_steel_dust",
+    "oritech:steel_ingot_from_smelting_steel_dust",
+    "tfmg:crafting/materials/cinder_block",
+    "tfmg:crushing/slag_block",
+    "tfmg:slag_bricks_from_slag_block_stonecutting"
+  ]
+}

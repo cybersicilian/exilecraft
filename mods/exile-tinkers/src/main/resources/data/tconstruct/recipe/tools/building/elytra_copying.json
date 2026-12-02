@@ -1,10 +1,24 @@
 {
-  "type": "tconstruct:item_part_builder",
-  "cost": 32,
-  "material": "tconstruct:dragon_scale",
-  "pattern": "tconstruct:maille",
-  "pattern_item": {
-    "item": "exile_tinkers:wing_membrane"
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "item": "tconstruct:dragon_scale"
+    },
+    "W": {
+      "item": "exile_tinkers:wing_membrane"
+    }
   },
-  "result": "exile_tinkers:wing_membrane"
+  "pattern": [
+    "SSSSSS",
+    "SSSSSS",
+    "SS  SS",
+    "SSW SS",
+    "SSSSSS",
+    "SSSSSS"
+  ],
+  "result": {
+    "count": 2,
+    "id": "exile_tinkers:wing_membrane"
+  }
 }

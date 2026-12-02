@@ -158,9 +158,49 @@ kettles to one with a look. Written by the lane's scripts
 `exile_core/exile/recipe_rules/collapse_kitchen.json`. Nothing was booted.
 
 Open: the looks' Chipped group is not in the decor family's `looks.json`; the Jam Pot and the copper kettle have no
-furniture change; the duplicates `consolidate.py` lists for this family (three jams beside Fruits Delight's, onion
-soup, apple pie, dumplings, fried chicken, potato salad, quiche, egg fried rice, rice ball, strawberry tea,
-marshmallow) are not settled.
+furniture change. The duplicate dishes are settled below.
+
+## Duplicate dishes and staples, 1 Dec 2026 (#1590)
+
+`consolidate.py` listed 240 names shared by two ids for this family. Most are furniture the decor ledger already
+holds as looks, or one name on two different things. These were the same dish or staple twice (rule 1); each has a
+`merge` row, and nothing is booted.
+
+| Merged | Into | What moved |
+| --- | --- | --- |
+| Bakery's apple, glowberry and sweetberry jam | Fruits Delight's jams | Bakery's three pot recipes are deleted. Pudding takes either mod's jam. The apple cupcake and the sweetberry cake, cookie and cupcake are topped from the bottle and hand the bottle back (`data/bakery/recipe/blank_cake_interaction`). Strawberry jam and chocolate spread have no twin and stay in the jar. `#bakery:jam` is not widened: bread with a Fruits Delight jam is already Fruits Delight's jam bread, and both recipes would match |
+| Bakery's apple pie and slice | Farmer's Delight's | The stove bake and its slicing are off (`recipe_rules/loose_kitchen.json`) |
+| Farm & Charm's onion soup | Farmer's Delight's | Its pot recipe and food row are gone. Its row gave warm_belly; Farmer's Delight's gives no table effect |
+| Brewery's fried chicken and potato salad | Rustic Delight's | Both recipes are off; neither had a food row |
+| Wok and Bowl's egg fried rice | Kaleidoscope's | Both cooked in Kaleidoscope's pot; recipe and food row gone |
+| Wok and Bowl's rice ball | Cultural Delights' | Board recipe and food row gone |
+| Camping's marshmallow | Create Confectionery's | Camping's hand recipe (sugar and an egg) makes the pack's marshmallow, so it is Act 0; Camping's stick and campfire roast take it (`data/camping/recipe`) |
+| Candlelight's chocolate box | Bakery's | Board recipe gone |
+
+Not merges, each checked in data or the jar:
+
+- **Dumplings.** Brewery's are potato dumplings (mashed potato and cabbage, a plate block); Farmer's Delight's are
+  filled dumplings (dough, cabbage, onion, meat). Two plates with one name.
+- **Strawberry tea, lavender tea, coffee.** Create Cafe's are fluids (the milk tea a cup is filled with); Farm &
+  Charm's and Herbal Brews' are the drinks and their placed blocks.
+- **Cooked cod and cooked salmon.** Farm & Charm's are plated meals (fish with cabbage, butter and a vegetable, a food
+  row with taut_line); vanilla's are the plain fish.
+- **Dog food.** Farm & Charm's pet bowl takes its own dog and cat food by item (`PetBowlBlock`); Farmer's Delight's is
+  the bowl fed to a wolf by hand.
+- **Quiche, bag of strawberries.** `bakery:quiche` and `bakery:strawberry_crate` are names left in Bakery's lang
+  file; the jar registers neither.
+- **Tray, canvas, jar, sausage, toast, pretzel, pudding, fish oil.** One name on two different things: a baker's
+  tray and a skewer tray, cloth and a painter's canvas, a jam jar and a storage jar, a plate and a Simple Hats hat or
+  a DecoCraft prop, a fuel and an eagle's treat.
+- **Salad.** Candlelight's is cabbage, tomato and cheese in the mixing bowl; Garnished's is leaves, nuts and berries
+  in the pot.
+
+Also here: **Meadow's cheese stick is Act 2** (bread dipped in a fondue pot of cask cheese; the cask opens at Act 2).
+
+Left: Camping's marshmallow on a stick roasts in the hand at a campfire while Create Confectionery's two-marshmallow
+skewer caramelizes on one; the furniture row of the merged potato salad (`exile/furniture/brewery.json`); the wood and
+stone look-alikes (Alpine Whispers', Beachparty's and Meadow's cabinets beside Furniture's, Lili's bricks, Meadow's
+limestone, Hearth and Timber's shingles), which are sets and merge whole or not at all.
 
 ## Look-alikes, 1 Dec 2026 (#1403, phase 2: the Magic pillar)
 

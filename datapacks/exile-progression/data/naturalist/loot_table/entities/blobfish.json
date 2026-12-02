@@ -1,0 +1,33 @@
+{
+  "_comment": "Fauna (#1403): Naturalist's blobfish is the duplicate animal (no spawn since #426; Alex's Mobs' is the pack's), and its blobfish item is merged into Alex's. A blobfish from a spawn egg gives the pack's fish.",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "functions": [
+            {
+              "conditions": [
+                {
+                  "condition": "minecraft:entity_properties",
+                  "entity": "this",
+                  "predicate": {
+                    "flags": {
+                      "is_on_fire": true
+                    }
+                  }
+                }
+              ],
+              "function": "minecraft:furnace_smelt"
+            }
+          ],
+          "name": "alexsmobs:blobfish",
+          "type": "minecraft:item"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "naturalist:entities/blobfish",
+  "type": "minecraft:entity"
+}
