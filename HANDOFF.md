@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 14:06 MST, by local-agent-mode-eng-journal: One talk box (Legends' options join Commons', the Builder talks), four new topics with 104 lang lines, a two-column TalkBox, and quest (! Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 14:14 MST, by claude-code: #98 perk verbs, first pass: tools/skills/check_perks.py makes the done-criterion checkable (every node acts or exile/perk_status/deferred.json gives a reason + issue). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -262,7 +262,9 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-02 14:14 MST** · claude-code · `h-b09622` — #98 perk verbs, first pass: tools/skills/check_perks.py makes the done-criterion checkable (every node acts or exile/perk_status/deferred.json gives a reason + issue). **Next:** Work #1818 (Settle rest: Trade price perks via the SkillPassives MerchantMenu hook, Logging via DynamicTreesCompat), then #1819/#1820/#1821 skill by skill; delete each deferred.json line as its verb… **Issues:** opened #1818, #1819, #1820, #1821, #1822, #1823.
 - **2026-12-02 14:06 MST** · local-agent-mode-eng-journal · `h-018fe0` — One talk box (Legends' options join Commons', the Builder talks), four new topics with 104 lang lines, a two-column TalkBox, and quest (! **Next:** See the marks and the talk box in a client, as HANDOFF allows boots (#1811, #1810); greetings by relationship level, envoy and delver lines (#1810); a line on marks in docs/feedback.md. **Issues:** opened #1810, #1811.
+- **2026-12-02 14:06 MST** · local-agent-mode-eng-journal · `h-093a58` — Townsfolk a zombie kills rise as zombie townsfolk (Ian: "Yes, they rise"): Commons world/Risen (same id and face, ledger record carried, trade sent to clients), Legends' dead hold the coffin and shade until they fall, and a cure restores them to their town. **Next:** #1815: see the look, a rising, a fall and a cure in a game; a cured person's Legends ties are drawn anew; Goety's servant.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
