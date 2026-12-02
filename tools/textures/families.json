@@ -12,6 +12,7 @@
   "iron": ["2f2f34", "46464c", "616168", "85858d", "a9a9b0"],
   "leaves": ["404040", "4f4f4f", "6a6a6a", "848484", "989898", "a8a8a8"],
   "needle": ["1d3b22", "2a5030", "3a6840", "4f8550"],
+  "salt": ["6b6660", "8f8a82", "b3aea5", "d2cec6", "e8e5df", "f7f5f1"],
   "chalk": ["6c6d6e", "8a8a86", "a6a5a0", "bdbcb5", "d0cec6", "e0ded5", "eeece3"],
   "flint": ["14161b", "20242b", "2e343e", "414a58", "5d6878", "8893a3", "f5f3ea"],
   "hazel": ["302821", "42382f", "544a3f", "665b4e", "776c5d", "89806f", "9d9584"],
@@ -200,6 +201,9 @@
    {"out": "entity/signs/redwood", "from": "entity/signs/spruce", "ramp": "redwood_wood_tone", "pbr": "none"},
    {"out": "entity/signs/hanging/redwood", "from": "entity/signs/hanging/spruce", "pbr": "none", "regions": [{"like": "block/stripped_spruce_log", "ramp": "redwood_wood_tone"}]},
    {"out": "gui/hanging_signs/redwood", "from": "gui/hanging_signs/spruce", "pbr": "none", "regions": [{"like": "block/stripped_spruce_log", "ramp": "redwood_wood_tone"}]}
+  ]},
+  {"name": "salt_crust", "namespace": "exile_wilderness", "root": "mods/exile-wilderness/src/main/resources", "pbr": "stone", "members": [
+   {"out": "block/salt_crust", "draw": "salt_crust", "compare": "block/calcite"}
   ]},
   {"name": "chalk", "namespace": "exile_wilderness", "root": "mods/exile-wilderness/src/main/resources", "pbr": "stone", "members": [
    {"out": "block/chalk", "draw": "chalk", "compare": "block/calcite"},

@@ -23,7 +23,8 @@ import net.neoforged.neoforge.event.RegisterGameTestsEvent;
  * Engineering's diagnose unlock ({@link Diagnose}) counts a held wrench as goggles, so Create's overlay reads machines.
  * Field Repair and Overclock ({@link MachineWrench}) and Percussive Maintenance's thump ({@link Thump}) work on the
  * machines Create pops ({@link CreateBreaks}). A diving helmet on a charged backtank is worn air against the Welkin's thin
- * air ({@link SicknessSources#AIR_SUPPLIES}, #1608).
+ * air ({@link SicknessSources#AIR_SUPPLIES}, #1608). A contraption's mounted storage counts as nearby storage
+ * ({@link ContraptionStores}, #73).
  *
  * <p>First runs (#81): every Create processing recipe rolls its results while its machine ticks, so the press, mixer,
  * millstone, crushing wheels (through the controller between them), fan, spout and deployer report to
@@ -45,6 +46,8 @@ final class CreateCompat {
             @Override public void changed(BlockEntity be) { MachineWrench.refreshStress(be.getLevel(), be.getBlockPos()); }
         });
         Thump.init(game);
+        // A contraption's chests and vaults are mobile storage, read wherever it stands (#73).
+        ContraptionStores.init();
         // Geothermal vents (#1118): a vent cap on a vent is a boiler heater that needs no fuel.
         BoilerHeater capHeat = (level, pos, state) -> VentCapBlock.heat(level, pos);
         BoilerHeater.REGISTRY.registerProvider(block -> block == GeothermalVents.CAP.get() ? capHeat : null);
