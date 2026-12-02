@@ -1,8 +1,5 @@
 package com.cybersicilian.exile_core.bestiary.client;
 
-import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.FADED;
-import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.INK;
-
 import com.cybersicilian.exile.rules.bestiary.Taxon;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -11,12 +8,9 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
-import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.locale.Language;
-import net.minecraft.network.chat.Component;
-import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.entity.LivingEntity;
 import org.joml.Vector2f;
 
@@ -29,7 +23,6 @@ final class BestiaryAnatomy {
     /** Turned a little from the side, so a head and a tail both show. */
     static final float POSE = 215f;
     private static final int MOST = 4;
-    private static final float SCALE = 0.75f;
 
     /** A part of the body: where to look for it on the figure, from 1 (its front, or its top) to -1 (its back, or its feet). */
     private enum Part {
@@ -73,44 +66,7 @@ final class BestiaryAnatomy {
             points = points(plates.outline(entity, model, x + (w - figureW) / 2, y, figureW, h, POSE));
         }
         if (points.isEmpty()) return;
-        List<Note> byX = new ArrayList<>(notes);
-        byX.sort(Comparator.comparingDouble(n -> points.get(n.part).x));
-        int left = (byX.size() + 1) / 2, side = (w - figureW) / 2 - 4;
-        column(g, font, byX.subList(0, left), x + 3, y, side, h, false);
-        column(g, font, byX.subList(left, byX.size()), x + w - 3 - side, y, side, h, true);
-    }
-
-    private void column(GuiGraphics g, Font font, List<Note> side, int x, int y, int w, int h, boolean right) {
-        List<Note> down = new ArrayList<>(side);
-        down.sort(Comparator.comparingDouble(n -> points.get(n.part).y));
-        int room = h / Math.max(1, down.size());
-        for (int i = 0; i < down.size(); i++) {
-            Note note = down.get(i);
-            List<FormattedCharSequence> lines = font.split(words(note.text), (int) (w / SCALE));
-            int tall = Math.round(lines.size() * font.lineHeight * SCALE), ty = y + i * room + Math.max(2, (room - tall) / 2);
-            g.pose().pushPose();
-            g.pose().translate(x, ty, 0);
-            g.pose().scale(SCALE, SCALE, 1f);
-            for (int l = 0; l < lines.size(); l++) g.drawString(font, lines.get(l), 0, l * font.lineHeight, INK, false);
-            g.pose().popPose();
-            leader(g, right ? x - 2 : x + w + 1, ty + 3, points.get(note.part));
-        }
-    }
-
-    /** Level from the note, then up or down to the part, ending in a dot. */
-    private static void leader(GuiGraphics g, int from, int y, Vector2f to) {
-        int tx = Math.round(to.x), ty = Math.round(to.y), colour = FADED & 0xBBFFFFFF;
-        g.hLine(Math.min(from, tx), Math.max(from, tx), y, colour);
-        g.vLine(tx, Math.min(y, ty), Math.max(y, ty), colour);
-        g.fill(tx - 1, ty - 1, tx + 2, ty + 2, INK);
-    }
-
-    /** The term in italics, then the remark. */
-    private static Component words(String text) {
-        int cut = text.indexOf(": ");
-        if (cut < 0) return Component.literal(text);
-        return Component.literal(text.substring(0, cut + 1)).withStyle(ChatFormatting.ITALIC).append(Component.literal(text.substring(cut + 1))
-                .withStyle(s -> s.withItalic(false)));
+        PlateNotes.draw(g, font, notes.stream().map(n -> new PlateNotes.Note(n.text, points.get(n.part))).toList(), x, y, w, h, figureW);
     }
 
     /** Each part's place: the drawn point nearest to where that part of a body is. The figure's front is on the left. */

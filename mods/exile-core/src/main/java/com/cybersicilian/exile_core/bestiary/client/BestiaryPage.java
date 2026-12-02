@@ -4,14 +4,12 @@ import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.FADED;
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.GOLD;
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.INK;
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.PAPER_EDGE;
-import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.PAPER_SHADE;
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.RED_INK;
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.RESONANT;
 
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.bestiary.BestiaryEntry.Field;
 import com.cybersicilian.exile.rules.bestiary.Drops.Drop;
-import com.cybersicilian.exile.rules.bestiary.StudyTrack;
 import com.cybersicilian.exile.rules.bestiary.StudyTrack.Unlock;
 import com.cybersicilian.exile.rules.bestiary.Taxon;
 import com.cybersicilian.exile.rules.bestiary.Variants;
@@ -78,6 +76,7 @@ public final class BestiaryPage {
     /** How wide the list of creatures is; the page takes the rest. */
     public static final int LIST = 118;
     private static final int GUTTER = 16, ROW = 13, GAP = 4, STRIP_H = 54, WORDS_H = 40, HARM_H = 20, LOCK_H = 24, PLATE_MOST = 240, TEXT_GREEN = 0xFF3E6A2A;
+    private static final StudyInk STUDY = new StudyInk("bestiary");
     private static final Map<String, ItemLike> KINDS = new LinkedHashMap<>();
 
     static {
@@ -159,7 +158,7 @@ public final class BestiaryPage {
             Line<Page> line = lines.get(i);
             Page p = line.row();
             int in = line.nested() ? 8 : 0, end = line.folds() ? fold.arrow(g, font, line.group(), all, x + LIST, y, ROW, hot) : x + LIST;
-            if (line.nested()) branch(g, x + 2, y);
+            if (line.nested()) StudyInk.branch(g, x + 2, y);
             Component name = p == null ? line.group().name() : name(p);
             String fits = font.plainSubstrByWidth(name.getString(), end - x - in);
             boolean here = p == open || p == null && line.group().rest().contains(open) && !lines.contains(new Line<>(line.group(), open, true));
@@ -194,7 +193,7 @@ public final class BestiaryPage {
     private void page(GuiGraphics g, Font font, BestiaryView view, Page p, int x, int x1, int top, int bottom, Hot hot, Links links) {
         int w = x1 - x;
         title(g, font, p, x, x1, top, hot);
-        track(g, font, p, x, top + 28, w, hot);
+        STUDY.track(g, font, p.track(), x, top + 28, w, hot);
 
         int half = (w - 10) / 2;
         List<FormattedCharSequence> habits = lines(font, habits(p), half), lore = lines(font, lore(p), half);
@@ -224,7 +223,7 @@ public final class BestiaryPage {
         plates.ink(g, x, y, w, ey + eco - y);
         if (notes && model != null) anatomy.draw(g, font, plates, p.entity(), model, x, y + 2, a, figureH, figureW);
         harms(g, p, x, y + plateH - HARM_H, a, hot);
-        if (toLearn != null) locked(g, font, p, toLearn, p.track().unlock(toLearn).get(), x, y + plateH - LOCK_H, a, hot);
+        if (toLearn != null) STUDY.locked(g, font, p.track(), toLearn, p.track().unlock(toLearn).get(), x, y + plateH - LOCK_H, a, hot);
 
         found(g, font, p, fx, foot, x1, hot);
         drops(g, font, p, fx, foot + 25, x1, hot);
@@ -279,38 +278,7 @@ public final class BestiaryPage {
         return x1 - font.width(s);
     }
 
-    /** One segment for each unlock, filling towards it, with what it shows and its study count under it. */
-    private static void track(GuiGraphics g, Font font, Page p, int x, int y, int w, Hot hot) {
-        StudyTrack t = p.track();
-        int n = t.unlocks().size();
-        if (n == 0) return;
-        int seg = (w - (n - 1) * 3) / n, reached = t.reached();
-        for (int i = 0; i < n; i++) {
-            Unlock u = t.unlocks().get(i);
-            int sx = x + i * (seg + 3);
-            LedgerInk.bar(g, sx, y, seg, 6, (float) t.filled(i), i < reached ? GOLD : RESONANT);
-            String count = i < reached ? "" : i == reached ? t.studies() + "/" + u.at() : Integer.toString(u.at());
-            int room = seg - (count.isEmpty() ? 0 : font.width(count) + 3), colour = i < reached ? GOLD : i == reached ? INK : FADED;
-            LedgerInk.text(g, font, Component.literal(font.plainSubstrByWidth(field(lead(u)).getString(), room)), sx, y + 8, colour);
-            LedgerInk.right(g, font, count, sx + seg, y + 8, colour);
-            hot.add(sx, y - 1, seg, 18, null, unlockTip(p, u));
-        }
-    }
-
-    /** The field an unlock goes by on the bar: the first of these it shows. */
-    private static Field lead(Unlock u) {
-        for (Field f : List.of(Field.LORE, Field.WEAKNESSES, Field.RESISTANCES, Field.BEHAVIOUR, Field.DROPS, Field.POSES, Field.HABITAT, Field.SKETCH)) {
-            if (u.reveals().contains(f)) return f;
-        }
-        return u.reveals().stream().findFirst().orElse(Field.NAME);
-    }
-
-    private static List<Component> unlockTip(Page p, Unlock u) {
-        List<Component> tip = new ArrayList<>();
-        tip.add(tr("bestiary.at", Math.min(p.track().studies(), u.at()), u.at()));
-        for (Field f : Field.values()) if (u.reveals().contains(f)) tip.add(field(f).withStyle(ChatFormatting.GRAY));
-        return tip;
-    }
+    private static List<Component> unlockTip(Page p, Unlock u) { return STUDY.tip(p.track(), u); }
 
     // ---- The plates --------------------------------------------------------------------------------------------
 
@@ -318,34 +286,8 @@ public final class BestiaryPage {
         return frame(g, font, p, f, x, y, w, h, hot, true);
     }
 
-    /**
-     * A plate's frame. Returns whether the page shows {@code f}; when it is still to learn, the frame holds its name and
-     * the bar that fills it instead, and when the page has no such field there is no frame at all.
-     */
     private static boolean frame(GuiGraphics g, Font font, Page p, Field f, int x, int y, int w, int h, Hot hot, boolean always) {
-        boolean shown = p.shows(f);
-        Optional<Unlock> unlock = p.track().unlock(f);
-        if (!shown && unlock.isEmpty()) return false;
-        if (!shown) g.fill(x, y, x + w, y + h, PAPER_SHADE);
-        if (!shown || always) {
-            g.hLine(x, x + w - 1, y, PAPER_EDGE);
-            g.hLine(x, x + w - 1, y + h - 1, PAPER_EDGE);
-            g.vLine(x, y, y + h - 1, PAPER_EDGE);
-            g.vLine(x + w - 1, y, y + h - 1, PAPER_EDGE);
-        }
-        if (!shown) locked(g, font, p, f, unlock.get(), x, y + h / 2 - 10, w, hot);
-        return shown;
-    }
-
-    /** A field still to learn: its name, and the bar to the study count that shows it, centred in {@code w}. */
-    private static void locked(GuiGraphics g, Font font, Page p, Field f, Unlock u, int x, int y, int w, Hot hot) {
-        Component name = field(f);
-        LedgerInk.text(g, font, name, x + (w - font.width(name)) / 2, y, FADED);
-        String count = Math.min(p.track().studies(), u.at()) + "/" + u.at();
-        int bw = Math.min(70, w - 12), by = y + 10, all = bw + 4 + font.width(count), bx = x + (w - all) / 2;
-        LedgerInk.bar(g, bx, by + 1, bw, 6, p.track().studies() / (float) u.at(), RESONANT);
-        LedgerInk.text(g, font, Component.literal(count), bx + bw + 4, by, FADED);
-        hot.add(x, y, w, 20, null, unlockTip(p, u));
+        return STUDY.frame(g, font, p.track(), p.shows(f), f, x, y, w, h, hot, always);
     }
 
     /** What hurts it, under the sketch on the left, and what does not on the right. */
@@ -398,34 +340,8 @@ public final class BestiaryPage {
 
     /** Its place in the Systema: kingdom down to its own name, then the studied creatures of its genus, one click away. */
     private void lineage(GuiGraphics g, Font font, BestiaryView view, Page p, int x, int y, int w, int h, Hot hot) {
-        List<String> ranks = TaxonTooltips.systema().lineage(p.entity());
-        int ly = y + 4, indent = 0;
-        for (int i = 0; i < ranks.size(); i++) {
-            boolean own = i == ranks.size() - 1;
-            int ix = x + 5 + indent;
-            if (i > 0) branch(g, ix, ly);
-            Component rank = Component.literal(font.plainSubstrByWidth(ranks.get(i), x + w - ix - 10));
-            LedgerInk.text(g, font, i >= ranks.size() - 2 ? rank.copy().withStyle(ChatFormatting.ITALIC) : rank, ix + (i > 0 ? 6 : 0), ly, own ? INK : FADED);
-            ly += 10;
-            if (!own) indent += 4;
-        }
-        List<Page> kin = kin(view, p);
-        for (int i = 0; i < kin.size() && ly + 9 < y + h; i++, ly += 10) {
-            int ix = x + 5 + indent;
-            branch(g, ix, ly);
-            if (ly + 19 >= y + h && i < kin.size() - 1) {
-                LedgerInk.text(g, font, Component.literal("+" + (kin.size() - i)), ix + 6, ly, FADED);
-                return;
-            }
-            Page k = kin.get(i);
-            LedgerInk.text(g, font, Component.literal(font.plainSubstrByWidth(name(k).getString(), x + w - ix - 10)), ix + 6, ly, RESONANT);
-            hot.add(ix, ly - 1, x + w - ix - 4, 10, () -> select(k), null);
-        }
-    }
-
-    private static void branch(GuiGraphics g, int x, int y) {
-        g.vLine(x, y - 3, y + 4, PAPER_EDGE);
-        g.hLine(x, x + 3, y + 4, PAPER_EDGE);
+        List<StudyInk.Kin> kin = kin(view, p).stream().map(k -> new StudyInk.Kin(name(k), () -> select(k))).toList();
+        StudyInk.lineage(g, font, TaxonTooltips.systema().lineage(p.entity()), 2, kin, x, y, w, h, hot);
     }
 
     /** The other studied creatures of its genus whose own scientific name is learned. */
@@ -523,8 +439,6 @@ public final class BestiaryPage {
     static Component name(Page p) {
         return p.shows(Field.NAME) ? Bestiary.name(ResourceLocation.parse(p.entity())) : Component.literal("???");
     }
-
-    private static MutableComponent field(Field f) { return tr("bestiary.field." + f.id()); }
 
     /** A damage kind in words: its {@code exile_core.damage_kind.<id>} line, else the id itself (#242). */
     private static Component kind(String id) {
