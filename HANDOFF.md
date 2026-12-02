@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 14:05 MST, by local-agent-mode-eng-journal: Welkin: the overworld's cloud banks gather only over ground, so floating islands, skylands and towers get no chunk-wide cloud walls; the deck crossing opens no terrain screen between y 256 and 296, tickets the far side'… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 14:06 MST, by local-agent-mode-eng-journal: One talk box (Legends' options join Commons', the Builder talks), four new topics with 104 lang lines, a two-column TalkBox, and quest (! Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -77,6 +77,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 2026-12-02: **The atlas lists its landmarks** (Ian; [#1814](https://github.com/cybersicilian/exilecraft/issues/1814); [worldgen.md](docs/worldgen.md) § Maps and the atlas): a searchable column of the peaks, villages, landmarks and landforms its maps letter; hovering one rings it on the plate or points to it from the edge, clicking centres on it. `exile-wilderness` builds and `AtlasPlacesTest` passes; not seen in a client.
 
+2026-12-02: **One talk box with many more topics; quest and shop marks over NPCs** (Ian; [#1810](https://github.com/cybersicilian/exilecraft/issues/1810), [#1811](https://github.com/cybersicilian/exilecraft/issues/1811); cf4a75e9): built, Commons unit tests pass; not booted, no GameTest, unseen in a client. Left: greetings by relationship, envoy and delver lines.
+
 2026-12-02: **The Abyssal Chasm has a range it can reach** ([#1812](https://github.com/cybersicilian/exilecraft/issues/1812)): open sea under -0.2, since the sea lift keeps inland seas over -0.35 (worked out from Tectonic's formulas and the server log, not generated). Simple Voice Chat's leftover jar is out of `fg27-test-all`. A fresh world to prove all six is still wanted.
 
 2026-12-02: **Alex's Caves can find the overworld again; its Tectonic warning and Better Clouds' GPU message are off** ([#1812](https://github.com/cybersicilian/exilecraft/issues/1812)): `RingBiomeSource` hid the level from the mod, and 0 of 36,344 generated chunks held a cave biome; `RingInstaller` samples the climate map before wrapping it. Compiled, not booted; fresh-world check, CSC's notice and voice chat's macOS message are open there.
@@ -126,6 +128,7 @@ Still true from the entries moved below: cut-id pruning is off (`unload.json` `e
 - Agents: [#1656](https://github.com/cybersicilian/exilecraft/issues/1656) large (no game; live run needs `ANTHROPIC_API_KEY` on the server): the `Writer` contract and fact check, the Claude adapter and `ExileServices.ai()`; done when a fake writer's invented name is turned down, a keyed run keeps one questline, and a keyless run is clean.
 - Agents: [#1698](https://github.com/cybersicilian/exilecraft/issues/1698) large (pure part first): events from ties and the season's ledger, letters with replies; it stages plots' signs and strikes on players. Done when a pure test turns a history plus ties into a season within budget, and one letter is answered in game. Then [#1716](https://github.com/cybersicilian/exilecraft/issues/1716) medium: ties and epithets in play.
 - Agents: [#1687](https://github.com/cybersicilian/exilecraft/issues/1687) medium (no game): capital loot tables by room kind at each ring's act, then regen; done when `regen.sh --check` passes.
+- Agents: [#1811](https://github.com/cybersicilian/exilecraft/issues/1811) small (boots as HANDOFF allows): see the marks (Angler, Builder, reeve, shops) change in a client, and the two-column talk box ([#1810](https://github.com/cybersicilian/exilecraft/issues/1810)); done when both are seen right.
 - Human (Ian): [#1769](https://github.com/cybersicilian/exilecraft/issues/1769) small: play with the dusk look (Alt on a card, a trade, a talk; level up, #1816); agents fix what he reports.
 - Human (Ian): [#242](https://github.com/cybersicilian/exilecraft/issues/242) small: open the Bestiary in the playtest (no tours); done when the page, notes, filters, traits and folds look right.
 - Human (Ian): [#1703](https://github.com/cybersicilian/exilecraft/issues/1703) small: make a new singleplayer world and look at the loading screen; agents fix what he reports. Agents (one game slot, quiet Mac): why the spawn area took 87 s; done when one boot at low load says load or the Foundry spawn.
@@ -156,6 +159,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 One line per piece of work; the issue holds the detail. The section's full text as of 1 Dec is in [pack-state/25](docs/handoff/pack-state/25-moved-from-handoffmd-open-work-2026-12-01.md); older epics and backlog in [open-issues.md](docs/handoff/open-issues.md). Advancements (#1405, #1251) and vanilla 1.21 systems (#1478) moved to [pack-state/35](docs/handoff/pack-state/35-moved-from-handoffmd-current-state-2026-12-01-thirteenth-pass.md).
 
 - [#1817](https://github.com/cybersicilian/exilecraft/issues/1817) Bestiary foods: a client look and a GameTest.
+- [#1810](https://github.com/cybersicilian/exilecraft/issues/1810) NPC dialogue: greetings by relationship, envoy and delver lines, a client look; [#1811](https://github.com/cybersicilian/exilecraft/issues/1811) quest and shop marks: a client look.
 - [#1751](https://github.com/cybersicilian/exilecraft/issues/1751) Rooms and the Realtor: levels and sketch unseen in a client, a verdict with pictures (512x288 since Jev refused 384x216), the talk box, Ian's verdict.
 - [#1761](https://github.com/cybersicilian/exilecraft/issues/1761) Superskills: a client look, untested perks.
 - [#1767](https://github.com/cybersicilian/exilecraft/issues/1767) Herbarium and Lapidary: first look in the full pack.
@@ -273,10 +277,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 14:05 MST** · local-agent-mode-eng-journal · `h-fcde14` — Welkin: the overworld's cloud banks gather only over ground, so floating islands, skylands and towers get no chunk-wide cloud walls; the deck crossing opens no terrain screen between y 256 and 296, tickets the far side's chunks ahead, and its fog closes evenl… **Next:** Look in a client (#1609, #1635): cross up and down walking, gliding and falling, with and without shaders; no bank round a floating island reaching 256, banks still over real mountains.
-- **2026-12-02 14:04 MST** · me (after claude-code) · `h-8e7ced` — Rivers flow (Ian): the top two blocks of river-biome rivers are laid as running water in new chunks (11b0f27b, #1581); roads bridge running water. **Next:** #1581: see a river in fresh chunks (ridden boat, bends, sea join).
-- **2026-12-02 14:04 MST** · local-agent-mode-eng-journal · `h-60bdda` — Item sprites redrawn to docs/sprite-style.md from ChatGPT sheets: 714 across Exile Core, Tide, Oritech, Monster Expansion and ten smaller mods (83da908e to 36727922). **Next:** See the sprites in a client; then, if Ian wants them, the kinds left out (#1794).
-- **2026-12-02 14:01 MST** · local-agent-mode-eng-journal · `h-7b4be3` — Reset for Ian ("Let's get all current changes wried in, reset the server and client"; "Fresh world").
+- **2026-12-02 14:06 MST** · local-agent-mode-eng-journal · `h-018fe0` — One talk box (Legends' options join Commons', the Builder talks), four new topics with 104 lang lines, a two-column TalkBox, and quest (! **Next:** See the marks and the talk box in a client, as HANDOFF allows boots (#1811, #1810); greetings by relationship level, envoy and delver lines (#1810); a line on marks in docs/feedback.md. **Issues:** opened #1810, #1811.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
