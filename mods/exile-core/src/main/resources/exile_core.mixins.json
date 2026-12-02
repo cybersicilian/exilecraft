@@ -148,6 +148,7 @@
     "vanity.CompositeRenderTypeAccessor",
     "vanity.CompositeStateAccessor",
     "elytra.LocalPlayerBackFlightMixin",
+    "SprintGateMixin",
     "perf.QuietAmbientBiomeMixin",
     "paint.ModelBlockRendererPaintMixin",
     "paint.SectionCompilerPaintMixin",
