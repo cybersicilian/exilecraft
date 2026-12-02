@@ -61,6 +61,7 @@
     "oritech.AcceleratorFirstRunMixin",
     "oritech.OritechFirstWorkMixin",
     "irons.PortalFrameCrossingMixin",
+    "irons.ScrollForgeActMixin",
     "sereneseasons.SeasonHooksMixin",
     "sereneseasons.ModFertilityMixin",
     "sereneseasons.RandomUpdateHandlerMixin",
