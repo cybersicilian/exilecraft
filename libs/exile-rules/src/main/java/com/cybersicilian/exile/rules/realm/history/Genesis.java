@@ -130,7 +130,7 @@ public final class Genesis {
         }
         List<Site> sites = sites(lands, founders, ids, c, next);
         return new RealmState(RealmVersion.CURRENT, 0, next[0], holdings, houses, people, List.of(), List.of(),
-                List.of(), List.of(), List.of(), List.of(), List.of(), sites, List.of(), dj).checkSorted();
+                List.of(), List.of(), List.of(), List.of(), List.of(), sites, List.of(), List.of(), dj).checkSorted();
     }
 
     /** The sites standing at genesis: seats (and their mines), then the orders' houses on lands no seat took. */

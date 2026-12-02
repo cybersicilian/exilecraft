@@ -132,7 +132,7 @@ class StoryAdaptTest {
         List<Person> people = s.people().stream().map(p -> p.id().equals(id) ? p.died(s.turn()) : p).toList();
         RealmState t = new RealmState(s.version(), s.turn(), s.nextId(), s.holdings(), s.houses(), people,
                 s.lineages(), s.claims(), s.grudges(), s.wars(), s.pacts(), s.pending(), s.artifacts(), s.sites(),
-                s.beasts(), s.deJure());
+                s.beasts(), s.plots(), s.deJure());
         return new StoryWorld(t, w.w, w.c, w.history());
     }
 }

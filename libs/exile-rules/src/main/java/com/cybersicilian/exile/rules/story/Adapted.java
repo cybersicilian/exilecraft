@@ -22,7 +22,8 @@ public record Adapted(Questline questline, Fate fate, List<Recast> recast, List<
         PATRON_LINE_ENDED,
         /** The figure an arc is about died; the arc ends with them. */
         FIGURE_DIED,
-        /** A successor already plays another part (the claimant inherited, the rival became the patron's heir). */
+        /** A successor already plays another part (the claimant inherited, the rival became the patron's heir), or
+         * the plot an investigation chased came to light or died with its plotter. */
         SETTLED,
         /** The war a war line is about has ended. */
         WAR_ENDED,

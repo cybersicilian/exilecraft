@@ -38,6 +38,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class StorySitesTest {
     private static final int YEARS = 300;
     private static final long[] SEEDS = {1, 2, 3};
+    /** Whether a beast still lives at year 300 is the seed's luck (about half of them, with plots or without,
+     * #1697), so bounties are looked for over more seeds. */
+    private static final long[] BOUNTY_SEEDS = {1, 2, 3, 4, 5, 6};
     private static final Map<Long, StoryWorld> WORLDS = new HashMap<>();
 
     static synchronized StoryWorld world(long seed) {
@@ -106,7 +109,7 @@ class StorySitesTest {
                 ? x.fallen(new Site.Fall(fell.cause(), Site.How.RAZED)) : x).toList();
         RealmState ruined = new RealmState(st.version(), st.turn(), (int) id + 2, st.holdings(), st.houses(),
                 st.people(), st.lineages(), st.claims(), st.grudges(), st.wars(), st.pacts(), st.pending(),
-                st.artifacts(), sites, st.beasts(), st.deJure());
+                st.artifacts(), sites, st.beasts(), st.plots(), st.deJure());
         List<RealmEvent> history = new ArrayList<>(base.history());
         history.add(sack);
         history.add(fell);
@@ -134,7 +137,7 @@ class StorySitesTest {
     void aBountyIsForTheHouseTheBeastWrongedAndAimsAtTheLivingBeast() {
         Director.Config cfg = Director.Config.defaults();
         int bounties = 0;
-        for (long seed : SEEDS) {
+        for (long seed : BOUNTY_SEEDS) {
             StoryWorld w = world(seed);
             for (Lead l : Hooks.find(w, cfg)) {
                 if (l.archetype() != Archetype.BOUNTY) continue;
@@ -155,7 +158,7 @@ class StorySitesTest {
     @Test
     void aBountyClosesWhenItsBeastIsSlainByAnotherHand() {
         Director.Config cfg = Director.Config.defaults();
-        for (long seed : SEEDS) {
+        for (long seed : BOUNTY_SEEDS) {
             StoryWorld w = world(seed);
             Optional<Lead> bounty = Hooks.find(w, cfg).stream().filter(l -> l.archetype() == Archetype.BOUNTY)
                     .findFirst();
@@ -170,12 +173,12 @@ class StorySitesTest {
                     .toList();
             RealmState after = new RealmState(st.version(), st.turn(), st.nextId() + 1, st.holdings(), st.houses(),
                     st.people(), st.lineages(), st.claims(), st.grudges(), st.wars(), st.pacts(), st.pending(),
-                    st.artifacts(), st.sites(), beasts, st.deJure());
+                    st.artifacts(), st.sites(), beasts, st.plots(), st.deJure());
             Adapted a = Adapt.adapt(q, new StoryWorld(after, w.w, w.c, w.history()));
             assertEquals(Optional.of(Adapted.Closure.BEAST_SLAIN), a.closure(), q.id());
             return;
         }
-        throw new AssertionError("no bounty in seeds 1-3");
+        throw new AssertionError("no bounty in seeds 1-6");
     }
 
     @Test

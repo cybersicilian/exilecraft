@@ -174,7 +174,7 @@ final class Vitals {
      * A title-holder is buried in the house's crypt on the land they died in (a cave there if it has one, else by the
      * settlement), dug by the first death that needs it.
      */
-    private static Head crypt(Ctx x, HouseId house, Head h) {
+    static Head crypt(Ctx x, HouseId house, Head h) {
         if (h.where().equals(LandId.NONE)) return h;
         Land land = x.ix.geo.land(h.where());
         return x.place(new Site.Plan(Site.Kind.TOMB, land.id(), Optional.empty(), Grounds.cave(land),
@@ -193,7 +193,7 @@ final class Vitals {
     }
 
     /** A head for an event of a house's own life: at its lodging when it has one, else where {@code home} put it. */
-    private static Head lodged(Index ix, HouseId house, Head h) {
+    static Head lodged(Index ix, HouseId house, Head h) {
         return lodging(ix, house).map(h::at).orElse(h);
     }
 }

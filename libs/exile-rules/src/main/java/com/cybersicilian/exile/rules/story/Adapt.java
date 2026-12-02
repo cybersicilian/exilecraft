@@ -74,7 +74,8 @@ public final class Adapt {
         return new Adapted(r, Adapted.Fate.RECAST, recast, dropped, Optional.empty());
     }
 
-    /** What the world settled on its own: a war that ended, a beast slain, a patron's house that died out. */
+    /** What the world settled on its own: a war that ended, a beast slain, a patron's house that died out, a plot
+     * that came to light (or died with its plotter) before anyone ran it down. */
     private static Optional<Closure> settledByWorld(Questline q, StoryWorld w) {
         if (q.cast().stream().anyMatch(c -> c.ref() instanceof Ref.WarRef x && !w.resolves(x))) {
             return Optional.of(Closure.WAR_ENDED);
@@ -83,6 +84,10 @@ public final class Adapt {
         Optional<HouseId> patronHouse = q.role(Role.PATRON)
                 .flatMap(p -> p instanceof Ref.PersonRef x ? w.houseOf(x.id()) : Optional.empty());
         if (patronHouse.isPresent() && !w.living(patronHouse.get())) return Optional.of(Closure.PATRON_LINE_ENDED);
+        Hook.Kind k = q.hook().kind();
+        if ((k == Hook.Kind.PLOT_AFOOT || k == Hook.Kind.MURDER_UNSOLVED) && !Intrigues.stillSecret(q.hook(), w)) {
+            return Optional.of(Closure.SETTLED);
+        }
         return Optional.empty();
     }
 

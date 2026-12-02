@@ -305,6 +305,23 @@ that the player can read and act on: a friend's warning letter, a rumour, a stra
 taken ill. No sign, no strike. Every strike can be met (a guard posted, a bed left empty, an antidote brewed), so it
 is fair as the player sees it.
 
+**Built ([#1697](https://github.com/cybersicilian/exilecraft/issues/1697)).** The realm's `PLOTS` step (realms.md
+R1b) runs right after the season's deaths, so a murdered lord's titles pass the same season and the lord lies in the
+house tomb. A ruler with a motive the ledger holds and traits that lean to it hatches a murder (for a hot grudge, or
+for a claim on another's title when the claimant is cruel or crafty as well as ambitious; a claim alone makes a
+usurper, [#1702](https://github.com/cybersicilian/exilecraft/issues/1702)) or a theft (of an heirloom their house's
+forebear made). Each season the plot may be found
+(talk, a taken letter, a confession); ripe, it strikes as `PersonDied` (murder) or `ArtifactMoved` (stolen), or the
+plotter is caught. A wronged house swears a grudge on the plotter's. A plot that struck unseen stays a secret while
+its plotter lives. On a player's house a plot signs a season ahead and the realm never strikes; play stages it.
+Five seeded 300-year histories hatch 118 plots: 82 found, 49 struck (35 murders, 14 thefts), 33 abandoned when the
+plotter died first; wars stay within a few percent of a plot-free run's. Ten years of hot grudges on a player's house
+give 14 plots, and each of the 13 strikes had a sign at least a season earlier. In `story`, `Intrigues` opens Investigations from murder plots afoot
+(`PLOT_AFOOT`), struck unseen (`MURDER_UNSOLVED`) or found within memory short of catching the plotter
+(`PLOT_FOUND`). A third house's ruler is the witness, an ally of the plotter's first. `Director.adapt` closes the
+first two once the plot comes to light. `StoryIntriguesTest` checks each road on plots laid by hand. Defaults: 5‰ a season per point of lean to hatch, 4% a season to be found,
+70% to succeed, and at most one plot in the making per eight lands.
+
 **How events reach the player** (Ian's card): **letters they answer**. `Words.letter` brings a sealed letter whose
 page ends in two or three replies, and picking one is the choice. Or a visitor at the gate, a scene on the road, a
 talk option. The Journal spread records each. No event window.
@@ -437,7 +454,7 @@ wired in.
    [#1696](https://github.com/cybersicilian/exilecraft/issues/1696)
 9. **Plots and secrets** (realm R1b): among figures and on players, a sign before every strike. Done when a seeded
    history shows plots found and resolved and the director opens Investigations from them.
-   [#1697](https://github.com/cybersicilian/exilecraft/issues/1697)
+   [#1697](https://github.com/cybersicilian/exilecraft/issues/1697), landed 2026-12-01 (§ Events, Built).
 10. **Events and letters you answer**: the event catalogue and budget, `Words.letter` with replies, gatherings,
     reactions to deeds. Done when a season of events stays in budget and one letter is answered in game.
     [#1698](https://github.com/cybersicilian/exilecraft/issues/1698)
