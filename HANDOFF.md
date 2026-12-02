@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-01 18:46 MST, by local-agent-mode-eng-journal: #1633 rules half done: the realm history keeps a site ledger (RealmState.sites, model/Site, schema 3 with migration). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-01 18:54 MST, by local-agent-mode-eng-journal: The Welkin's thin air and thunderheads (#1608, closed; 98090399): pressure sickness by altitude band from y 600 in the Welkin (Area counts altitude bands; thin_air.json), answered by worn air (#exile_core:air_supplies:… Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -208,6 +208,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-01 18:54 MST** · local-agent-mode-eng-journal · `h-91c6cb` — The Welkin's thin air and thunderheads (#1608, closed; 98090399): pressure sickness by altitude band from y 600 in the Welkin (Area counts altitude bands; thin_air.json), answered by worn air (#exile_core:air_supplies: Create's diving helmet on a charged back… **Next:** #1672 (one game slot): in a client, climb a summit past y 600 (sickness, backtank and oxygen tank drain, clearbreath) and watch thunderheads come and flash; tune CloudSea.Config.welkin and thin_air.j… **Issues:** opened #1679; closed #1608.
 - **2026-12-01 18:47 MST** · local-agent-mode-eng-journal · `h-22cf27` — Ian's character cards applied (on main at 68d01955): sleepers hand over only at the Wake Hall's pods (a pod not mid-wake opens the register; Core's HandOverPlace, Frontier registers the pods; pause-menu button only where there is no Wake Hall); claims and sta… **Next:** #1645 (one game slot): the boot check, now with checks 8-10 on the issue (pods, per-character claims and standing, the four new species). **Late for:** `h-c21796`. **Issues:** opened #1676.
 - **2026-12-01 18:46 MST** · local-agent-mode-eng-journal · `h-2b7302` — #1633 rules half done: the realm history keeps a site ledger (RealmState.sites, model/Site, schema 3 with migration).
 - **2026-12-01 18:44 MST** · local-agent-mode-eng-journal · `h-ca5a80` — Ian's gate calls (#1666, all yes) landed at f34e5594, compiled, not booted: luminants (phosphorus, glow ink on 93 lights), fire reagents (Ars fire essence for blaze powder; ender eyes stay blaze) and fire rods (scorchsteel for blaze rods), ergot (new; ripe wh… **Next:** #1675: world.load applies ingredient roles and swaps as Core does, then regen, so the luminant lights ledger at Acts 1-2 (their generated rows and Construction 22 still say Act 4). **Issues:** opened #1675; closed #1666.
@@ -217,7 +218,6 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - **2026-12-01 17:53 MST** · local-agent-mode-eng-journal · `h-98e42d` — #1614 spike (2D fields only) ran in one server on seed 7345393490440590965. **Next:** One game slot, fresh world: run /exile_wilderness sphere bench 9000, bench 2500 and survey on main's every-noise version; post the numbers on #1637 (10% criterion, judged per read and over many paral… **Issues:** opened #1673; closed #1639.
 - **2026-12-01 17:53 MST** · local-agent-mode-eng-journal · `h-3527e7` — The Welkin's summits and life (d00467da): every great peak above the clouds gets one landmark on its top block, named for the peak from the overworld's geography — a summit cairn (flag, sign with name and height, Summit Register a party signs) or, on a summit…
 - **2026-12-01 17:47 MST** · local-agent-mode-eng-journal · `h-ccf91a` — Ingredient roles (#1631, on main at 335a6f25, compiled, not booted): Exile Core's IngredientRoles points a recipe slot at a role tag only where the item does a job others can do. **Next:** #1631 boot: the server log should print "Ingredient roles re-pointed {...}" with counts close to check_roles.py; EMI shows the role tag on a lead; cows drop hooves. **Issues:** opened #1631, #1650, #1651, #1652, #1666.
-- **2026-12-01 17:45 MST** · local-agent-mode-eng-journal · `h-fdbc23` — Exile AI planned (design only, 304deae4): docs/exile-ai.md. **Next:** #1655 first (no game): the director in libs/exile-rules story, proven on a seeded 300-year History.run before any model is wired. **Issues:** opened #1649, #1655, #1656, #1658, #1660, #1662, #1664, #1665.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
