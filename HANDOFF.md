@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 12:40 MST, by local-agent-mode-eng-journal: First Aid's pain blur, red edge and wash, and the medicines' colour shader show at 30% for everyone (Ian: "let's lighten up the first aid shaders please too"; bc755d6c, #1740): compat mixin PainDisplayMixin. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 12:41 MST, by local-agent-mode-eng-journal: Speech bubbles (the Caretaker and every Cue.say speaker) are dark dusk panels with cream words drawn in front; the old paper was drawn over its words within about four blocks. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -66,6 +66,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2026-12-02: **Speech bubbles are dark panels, Jade's box is at the top left** (Ian; 3b1110fd; `cue/client/SpeechRenderer`, `pack/config/jade`): compiled, not seen in a client ([#672](https://github.com/cybersicilian/exilecraft/issues/672)).
+
 2026-12-02: **Stream foam no longer crashes the client** ([#1797](https://github.com/cybersicilian/exilecraft/issues/1797), de3510a0; a zero lifetime divided by): on `main`, and that one class patched into `fg27-test-all`'s jar (backup in its `.jar-backups`); not seen in a client. Ian's 12:10 freeze at a tower was the whole Mac (boot reason `pwrbtn`, no panic), short of CPU since 11:40; no game fault found.
 
 2026-12-02: **New icons for all 48 vanity clothes** (Ian; a39af03f, 92bcae45; [characters.md](docs/characters.md)); not seen in a client ([#1645](https://github.com/cybersicilian/exilecraft/issues/1645)).
@@ -74,13 +76,11 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 2026-12-02: **Sprites have one style guide**, [docs/sprite-style.md](docs/sprite-style.md) (Ian); nothing redrawn yet ([#1794](https://github.com/cybersicilian/exilecraft/issues/1794)).
 
-2026-12-02: **A new world's history is made at creation when the simulation is linked** (Ian: "Yes, start #1421"; b0ea3596, 8cbbe965, [#1421](https://github.com/cybersicilian/exilecraft/issues/1421); [lore-generation.md](docs/lore-generation.md)): `RealmLands` reads the map as lands, the four peoples are data (`legends/realm/peoples/`), `RealmHistory` waits for the link before the spawn is prepared, `/legends realm` shows who holds the land. `RealmLandsTest` (seed 2027): 101 lands, 475 sites, 405 Chronicle lines. Not seen in a world, not booted. The link ([#1755](https://github.com/cybersicilian/exilecraft/issues/1755), [spacetime.md](docs/spacetime.md)) is off by default, works against a local server, and nothing is on Maincloud.
-
 2026-12-02: **The playtest server is down since the Mac rebooted at 12:10** (not running at 12:35; Ian asked for it to be left up, [#1354](https://github.com/cybersicilian/exilecraft/issues/1354)): `pack-run/playtest/server`, port 25565, `pack/tools/play-server.sh` syncs and starts it, `stop`, `cmd TEXT`. While it runs it holds the game slot. Not landed: the story-events WIP in `.claude/worktrees/quizzical-knuth-aa93e4` ([#1649](https://github.com/cybersicilian/exilecraft/issues/1649)).
 
 Still true from the entries moved below: cut-id pruning is off (`unload.json` `enabled: []`) until [#1297](https://github.com/cybersicilian/exilecraft/issues/1297)'s keep list is booted, and 103 issues whose code is on `main` wait on a boot ([#1506](https://github.com/cybersicilian/exilecraft/issues/1506)).
 
-**Older entries of 1 and 2 Dec, a file per pass:** parts 21 to 79 of [docs/handoff/pack-state/](docs/handoff/pack-state/), newest last; `grep -rn <word> docs/handoff/pack-state/` finds one.
+**Older entries of 1 and 2 Dec, a file per pass:** parts 21 to 80 of [docs/handoff/pack-state/](docs/handoff/pack-state/), newest last; `grep -rn <word> docs/handoff/pack-state/` finds one.
 
 **Systems built earlier, waiting on a client look:** skills, meals, coins and shops, townsfolk, invasions, the Resonant Art, turrets, weather, irrigation, wires and the aesthetic pass; the list with its issues is in [docs/handoff/systems-awaiting-client-look.md](docs/handoff/systems-awaiting-client-look.md).
 
@@ -246,7 +246,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 12:40 MST** · local-agent-mode-eng-journal · `h-0bfb7a` — First Aid's pain blur, red edge and wash, and the medicines' colour shader show at 30% for everyone (Ian: "let's lighten up the first aid shaders please too"; bc755d6c, #1740): compat mixin PainDisplayMixin. **Next:** #1740's client look, now with pain and morphine; install the rebuilt exile_core jar in Ian's client.
+- **2026-12-02 12:41 MST** · local-agent-mode-eng-journal · `h-f07879` — Speech bubbles (the Caretaker and every Cue.say speaker) are dark dusk panels with cream words drawn in front; the old paper was drawn over its words within about four blocks. **Next:** Look at the bubble near and far with shaders on, and at Jade's place, in the next client session (#672).
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
