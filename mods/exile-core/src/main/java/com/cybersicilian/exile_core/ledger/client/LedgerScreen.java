@@ -12,18 +12,11 @@ import com.cybersicilian.exile_core.ledger.HistoryPage;
 import com.cybersicilian.exile_core.ledger.TonguesPage;
 import com.cybersicilian.exile_core.ledger.Ledger;
 import com.cybersicilian.exile_core.ledger.LedgerView;
-import com.cybersicilian.exile_core.recipes.Jotter;
-import com.cybersicilian.exile_core.recipes.Leaf;
-import com.cybersicilian.exile_core.recipes.PageKind;
-import com.cybersicilian.exile_core.recipes.RecipeBook.Look;
-import com.cybersicilian.exile_core.recipes.Thing;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
-import javax.annotation.Nullable;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.advancements.AdvancementsScreen;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
@@ -89,7 +82,7 @@ public final class LedgerScreen extends Screen {
         SKILLS(Chapter.SKILLS),
         PLACES(Chapter.WORLD), HISTORY(Chapter.WORLD), TONGUES(Chapter.WORLD), LIBRARY(Chapter.WORLD),
         BESTIARY(Chapter.NATURE), HERBARIUM(Chapter.NATURE), LAPIDARY(Chapter.NATURE), FISHING(Chapter.NATURE),
-        CATALOGUE(Chapter.CRAFT), RECIPES(Chapter.CRAFT), PLAN(Chapter.CRAFT), BREWS(Chapter.CRAFT), CHART(Chapter.CRAFT),
+        BREWS(Chapter.CRAFT), CHART(Chapter.CRAFT),
         SOUND(Chapter.SETTINGS), SIGHT(Chapter.SETTINGS), KEYS(Chapter.SETTINGS), CHAT(Chapter.SETTINGS), COMFORT(Chapter.SETTINGS);
 
         final Chapter chapter;
@@ -98,9 +91,6 @@ public final class LedgerScreen extends Screen {
 
         /** One of the game's settings pages. */
         boolean settings() { return chapter == Chapter.SETTINGS; }
-
-        /** A page of things to look up ({@link ThingPage}). */
-        boolean things() { return this == CATALOGUE || this == RECIPES || this == PLAN; }
 
         /** A plate across both pages, beside its narrow list. */
         boolean plate() { return this == BESTIARY || this == HERBARIUM || this == LAPIDARY; }
@@ -128,11 +118,8 @@ public final class LedgerScreen extends Screen {
     private final BrewsPage brewsPage = new BrewsPage();
     private final ChartSpread chartSpread = new ChartSpread();
     private final HistorySpread historySpread = new HistorySpread();
-    private final CataloguePage cataloguePage = new CataloguePage(this);
-    private final RecipesPage recipesPage = new RecipesPage(this);
-    private final PlanPage planPage = new PlanPage(this);
     private final SettingsPages settings = new SettingsPages();
-    /** The screen the Ledger was opened over (the pause menu, a container), back to it on close; null when opened in play. */
+    /** The screen the Ledger came from (the pause menu, for Options), back to it on close; null when opened in play. */
     private Screen parent;
     /** The cover, pages and tabs, laid out by {@link #init}; and where its two columns begin, in canvas units. */
     private LedgerBook book;
@@ -156,50 +143,6 @@ public final class LedgerScreen extends Screen {
         return s;
     }
 
-    /** The Ledger open over another screen, and back to it on close. */
-    static LedgerScreen over(@Nullable Screen parent) {
-        LedgerScreen s = new LedgerScreen(LedgerClient.latest);
-        s.parent = parent;
-        return s;
-    }
-
-    @Nullable
-    Screen parent() { return parent; }
-
-    /** Opens what makes a thing, or what it makes. */
-    void recipes(Thing t, Look look) {
-        Jotter.look(t);
-        recipes(RecipeView.of(t, look));
-    }
-
-    void recipes(List<PageKind> kinds) { recipes(RecipeView.of(kinds)); }
-
-    void recipes(PageKind kind, List<Leaf> leaves) { recipes(RecipeView.of(kind, leaves)); }
-
-    private void recipes(RecipeView view) {
-        recipesPage.show(view);
-        turnTo(Spread.RECIPES, null);
-    }
-
-    /** The open page when it is one of things, else null. */
-    @Nullable
-    ThingPage things() {
-        return switch (spread) {
-            case CATALOGUE -> cataloguePage;
-            case RECIPES -> recipesPage;
-            case PLAN -> planPage;
-            default -> null;
-        };
-    }
-
-    /** The thing under the mouse, or null. */
-    @Nullable
-    Thing thingUnder() { return things() == null ? null : things().under(mouseX(), mouseY()); }
-
-    private double mouseX() { return minecraft.mouseHandler.xpos() * width / minecraft.getWindow().getScreenWidth() / k; }
-
-    private double mouseY() { return minecraft.mouseHandler.ypos() * height / minecraft.getWindow().getScreenHeight() / k; }
-
     @Override
     protected void init() {
         float fit = Math.min(width / (float) CANVAS_W, height / (float) CANVAS_H);
@@ -213,7 +156,7 @@ public final class LedgerScreen extends Screen {
     }
 
     @Override
-    public boolean isPauseScreen() { return parent instanceof PauseScreen; }   // from the pause menu the game stays paused
+    public boolean isPauseScreen() { return parent != null; }   // from the pause menu the game stays paused
 
     /** The world dims behind the Ledger; the game keeps running unless it came from the pause menu. */
     @Override
@@ -259,7 +202,6 @@ public final class LedgerScreen extends Screen {
         List<Component> tip = ledger(g, (int) (mouseX / k), (int) (mouseY / k));
         g.pose().popPose();
         if (tip != null && !tip.isEmpty()) g.renderComponentTooltip(font, tip, mouseX, mouseY);
-        else if (things() != null && !book.hover((int) (mouseX / k), (int) (mouseY / k))) things().tip(g, font, mouseX / k, mouseY / k, mouseX, mouseY);
     }
 
     /** Draws the book and the open page, and returns the tooltip under the mouse (drawn afterwards, unscaled). */
@@ -269,7 +211,7 @@ public final class LedgerScreen extends Screen {
         if (book.hover(mouseX, mouseY)) mouseX = mouseY = -1;   // a fan covers the page: the page has no mouse
         book.draw(g, spread, pageNumber(), this::hot);
         int top = book.top, bottom = book.bottom;
-        if (view == null && !spread.settings() && !spread.things()) {
+        if (view == null && !spread.settings()) {
             g.drawCenteredString(font, tr("opening"), book.centreX(), book.centreY(), FADED);
             return null;
         }
@@ -288,7 +230,6 @@ public final class LedgerScreen extends Screen {
             case BODY -> BodyPage.draw(c);
             case PLACES -> logPages.places(c);
             case FISHING -> logPages.fishing(c);
-            case CATALOGUE, RECIPES, PLAN -> things().draw(c);
             case BREWS -> brewsPage.draw(g, font, lx, rx, top, bottom, this::hot, this::send);
             case CHART -> chartSpread.draw(g, font, lx, rx, top, bottom, this::hot);
             case HISTORY -> historySpread.draw(c);
@@ -357,7 +298,6 @@ public final class LedgerScreen extends Screen {
     /** Whether a page shows: the open one always, the rest once there is something on them. */
     boolean shown(Spread s) {
         if (s == spread || s.settings()) return true;
-        if (s.things()) return s != Spread.RECIPES || RecipesPage.any();
         if (view == null) return s.chapter.ordinal() <= Chapter.HOME.ordinal();
         return switch (s) {
             case SKILLS -> !view.skills().isEmpty();
@@ -416,7 +356,6 @@ public final class LedgerScreen extends Screen {
             case PLACES -> logPages.places;
             case FISHING -> logPages.fish;
             case LIBRARY -> libraryPage.search;
-            case CATALOGUE -> CataloguePage.search();
             case BREWS -> brewsPage.search;
             case HISTORY -> historySpread.search;
             default -> settings.search(spread);
@@ -429,7 +368,6 @@ public final class LedgerScreen extends Screen {
         ListSearch<?> search = search();
         if (search != null) search.focus(false);   // a click on the line takes it back
         if (spread.settings() && settings.mouseClicked(spread, mouseX, mouseY, button)) return true;
-        if (things() != null && !book.hover((int) mouseX, (int) mouseY) && things().clicked(mouseX, mouseY, button)) return true;
         if (button == 1 && open != null) {   // right-click closes a skill's page, back to the list
             turnTo(spread, null);
             return true;
@@ -447,7 +385,6 @@ public final class LedgerScreen extends Screen {
     public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
         ListSearch<?> search = search();
         if (search != null && search.scrolled(mouseX / k, mouseY / k, scrollY)) return true;
-        if (things() != null && things().scrolled(mouseX / k, mouseY / k, scrollY)) return true;
         if (spread == Spread.DRAFT && growthPage.scrolled(mouseX / k, mouseY / k, scrollY)) return true;
         turn(scrollY < 0 ? 1 : -1);
         return true;
@@ -491,7 +428,6 @@ public final class LedgerScreen extends Screen {
         if (settings.keyPressed(spread, keyCode, scanCode)) return true;
         ListSearch<?> search = search();
         if (search != null && search.keyPressed(keyCode, scanCode, modifiers)) return true;
-        if (things() != null && things().key(keyCode, scanCode, mouseX(), mouseY())) return true;
         if (LedgerClient.OPEN.matches(keyCode, scanCode) || minecraft.options.keyInventory.matches(keyCode, scanCode)) {
             onClose();
             return true;
