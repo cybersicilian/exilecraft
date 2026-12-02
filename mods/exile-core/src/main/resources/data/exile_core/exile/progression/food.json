@@ -7822,6 +7822,11 @@
       "level": 1
     },
     {
+      "id": "exile_core:crane_egg",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:crow_egg",
       "act": 0,
       "change": "keep"
@@ -7846,6 +7851,11 @@
       "skill": "farming",
       "level": 10,
       "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:finch_egg",
+      "act": 0,
+      "change": "keep"
     },
     {
       "id": "exile_core:flaminco_egg",
@@ -8061,7 +8071,17 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:heron_egg",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:hummingbird_egg",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:kingfisher_egg",
       "act": 0,
       "change": "keep"
     },
@@ -8155,6 +8175,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:quail_egg",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:raven_egg",
       "act": 0,
       "change": "keep"
@@ -8197,6 +8222,11 @@
     },
     {
       "id": "exile_core:sunbird_egg",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:thrush_egg",
       "act": 0,
       "change": "keep"
     },
@@ -8402,6 +8432,16 @@
     },
     {
       "id": "exile_core:vulture_egg",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:woodpecker_egg",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:wren_egg",
       "act": 0,
       "change": "keep"
     },

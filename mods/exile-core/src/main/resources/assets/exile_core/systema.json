@@ -73,6 +73,12 @@
       "Decapoda",
       "Paguridae"
     ],
+    "Alcedo": [
+      "Animalia",
+      "Aves",
+      "Coraciiformes",
+      "Alcedinidae"
+    ],
     "Alces": [
       "Animalia",
       "Mammalia",
@@ -210,6 +216,12 @@
       "Cephalopoda",
       "Oegopsida",
       "Architeuthidae"
+    ],
+    "Ardea": [
+      "Animalia",
+      "Aves",
+      "Pelecaniformes",
+      "Ardeidae"
     ],
     "Ariolimax": [
       "Animalia",
@@ -583,6 +595,12 @@
       "Hexanchiformes",
       "Chlamydoselachidae"
     ],
+    "Chorthippus": [
+      "Animalia",
+      "Insecta",
+      "Orthoptera",
+      "Acrididae"
+    ],
     "Chorus": [
       "Plantae",
       "Vacuopsida",
@@ -660,6 +678,12 @@
       "Enderia",
       "Natantes",
       "Cosmorictidae"
+    ],
+    "Coturnix": [
+      "Animalia",
+      "Aves",
+      "Galliformes",
+      "Phasianidae"
     ],
     "Crocodylus": [
       "Animalia",
@@ -798,6 +822,12 @@
       "Mammalia",
       "Cingulata",
       "Dasypodidae"
+    ],
+    "Dendrocopos": [
+      "Animalia",
+      "Aves",
+      "Piciformes",
+      "Picidae"
     ],
     "Desertor": [
       "Animalia",
@@ -1057,6 +1087,12 @@
       "Charadriiformes",
       "Alcidae"
     ],
+    "Fringilla": [
+      "Animalia",
+      "Aves",
+      "Passeriformes",
+      "Fringillidae"
+    ],
     "Fungilepus": [
       "Animalia",
       "Mammalia",
@@ -1201,6 +1237,18 @@
       "Ornithischia",
       "Ceratopsidae"
     ],
+    "Grus": [
+      "Animalia",
+      "Aves",
+      "Gruiformes",
+      "Gruidae"
+    ],
+    "Gryllus": [
+      "Animalia",
+      "Insecta",
+      "Orthoptera",
+      "Gryllidae"
+    ],
     "Gulocrocus": [
       "Animalia",
       "Reptilia",
@@ -1302,6 +1350,12 @@
       "Mammalia",
       "Rodentia",
       "Caviidae"
+    ],
+    "Hyla": [
+      "Animalia",
+      "Amphibia",
+      "Anura",
+      "Hylidae"
     ],
     "Hyles": [
       "Animalia",
@@ -1531,6 +1585,12 @@
       "Lepidoptera",
       "Erebidae"
     ],
+    "Lyristes": [
+      "Animalia",
+      "Insecta",
+      "Hemiptera",
+      "Cicadidae"
+    ],
     "Lysandra": [
       "Animalia",
       "Insecta",
@@ -1596,6 +1656,12 @@
       "Mammalia",
       "Proboscidea",
       "Elephantidae"
+    ],
+    "Mantis": [
+      "Animalia",
+      "Insecta",
+      "Mantodea",
+      "Mantidae"
     ],
     "Megaptera": [
       "Animalia",
@@ -2311,6 +2377,12 @@
       "Confectiformes",
       "Saccharicornidae"
     ],
+    "Salamandra": [
+      "Animalia",
+      "Amphibia",
+      "Caudata",
+      "Salamandridae"
+    ],
     "Salmo": [
       "Animalia",
       "Actinopterygii",
@@ -2683,6 +2755,18 @@
       "Notostraca",
       "Triopsidae"
     ],
+    "Triturus": [
+      "Animalia",
+      "Amphibia",
+      "Caudata",
+      "Salamandridae"
+    ],
+    "Troglodytes": [
+      "Animalia",
+      "Aves",
+      "Passeriformes",
+      "Troglodytidae"
+    ],
     "Troides": [
       "Animalia",
       "Insecta",
@@ -2700,6 +2784,12 @@
       "Sylvestria",
       "Fontiformes",
       "Fontidae"
+    ],
+    "Turdus": [
+      "Animalia",
+      "Aves",
+      "Passeriformes",
+      "Turdidae"
     ],
     "Tursiops": [
       "Animalia",
@@ -3462,7 +3552,22 @@
     "exile_legends:wayfarer": "Homo sapiens",
     "exile_scp:carbuncle": "Carbunculus pendens",
     "exile_scp:composer": "Cantor susurrans",
+    "exile_wilderness:cicada": "Lyristes plebejus",
+    "exile_wilderness:crane": "Grus grus",
+    "exile_wilderness:cricket": "Gryllus campestris",
+    "exile_wilderness:finch": "Fringilla coelebs",
+    "exile_wilderness:fire_salamander": "Salamandra salamandra",
     "exile_wilderness:glowworm": "Arachnocampa luminosa",
+    "exile_wilderness:grasshopper": "Chorthippus brunneus",
+    "exile_wilderness:heron": "Ardea cinerea",
+    "exile_wilderness:kingfisher": "Alcedo atthis",
+    "exile_wilderness:mantis": "Mantis religiosa",
+    "exile_wilderness:newt": "Triturus cristatus",
+    "exile_wilderness:quail": "Coturnix coturnix",
+    "exile_wilderness:thrush": "Turdus philomelos",
+    "exile_wilderness:tree_frog": "Hyla arborea",
+    "exile_wilderness:woodpecker": "Dendrocopos major",
+    "exile_wilderness:wren": "Troglodytes troglodytes",
     "farmers_spell:foodgeist": "Phantasma culinarium",
     "fishofthieves:ancientscale": "Vetustisquama regia",
     "fishofthieves:battlegill": "Bellibranchia pugnax",
