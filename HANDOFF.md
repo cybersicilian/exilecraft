@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 07:08 MST, by local-agent-mode-eng-journal: Softer fights (2e393985, #1740): First Aid's adrenaline display at 30% (was 75%), Perception's shake at half, and a Bravery niche skill that takes down the rest (shake, pale edge, muffling; Monster Expansion's roar). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 07:13 MST, by local-agent-mode-eng-journal: The Sunken Foundry uses the whole pack (23478dfa, #1198, #602): labyrinth rooms, Archive, stair and Keeper's Hall bays furnished by purpose from four decor palettes (about 300 blocks, 29 mods; DecorPalettes moved to Exi… Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -65,23 +65,19 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2026-12-02: **The Sunken Foundry uses the whole pack** (Ian; 23478dfa, [#1198](https://github.com/cybersicilian/exilecraft/issues/1198)): labyrinth rooms furnished by purpose from four decor palettes (`FoundrySuite`; `DecorPalettes` is Exile Core's now), twelve loot tables by place at Acts 1, 4 and 5 from `tools/progression/site_loot.py`. New worlds only. Builds; Foundry GameTests pass, two others fail ([#1746](https://github.com/cybersicilian/exilecraft/issues/1746), [#1556](https://github.com/cybersicilian/exilecraft/issues/1556)); not seen in a client.
+
 2026-12-02: **Fights shake and pale less; Bravery takes down the rest** (Ian; 2e393985, [#1740](https://github.com/cybersicilian/exilecraft/issues/1740); [skills-niche-8.md](docs/progression/skills-niche-8.md)): First Aid's adrenaline display at 30%, Perception's shake at half, `skills/Bravery` softens both. `:exile-core:build` passes; not booted, GameTests not run.
 
 2026-12-02: **Tinkers' material traits have icons** (Ian; 2f52470b, [#1733](https://github.com/cybersicilian/exilecraft/issues/1733)): 135 drawn by `tools/textures/modifier_icons.py`, 10 repeats share one, so tool tooltips (1b5c0a0c, `IconLine`) are icons for every trait they list. `:exile-core:build :exile-tinkers:build` passes; not seen in a client.
 
 2026-12-02: **More looks, starting clothes and 3D parts for sleepers** (Ian: "more character customization options", "cosmetic options … which the player starts with in their vanity slots", "better assets … 3d layers"; 32061b2a, [#1742](https://github.com/cybersicilian/exilecraft/issues/1742); [characters.md](docs/characters.md) § The Look page, Boxes, The Clothes page): 14 look slots with about 200 parts, 48 clothes picked on a Clothes page and worn from the first wake, all drawn as boxes on the player model. exile-core builds by Gradle and its look and character tests pass; **not booted** ([#1645](https://github.com/cybersicilian/exilecraft/issues/1645)). Exile Commons and Frontier don't compile in the shared tree while other sessions edit them.
 
-2026-12-02: **The Caretaker stands in the Wake Hall** (Ian: "a old, decrepit steampunk robot … that doesn't do much or have much dialogue"; 7cf20674, [#1741](https://github.com/cybersicilian/exilecraft/issues/1741)): `foundry/CaretakerEntity` limps from pod to pod and has four lines; older halls get one on their next start. `Cue.say` takes a speaker's own voice. GameTest `theCaretakerKeepsTheHall` passes; not seen in a client.
-
-2026-12-02: **Buffs on the inventory hang in a parchment tray**, not EMI's frames over the tabs (Ian; a2305e99, [#1745](https://github.com/cybersicilian/exilecraft/issues/1745); [hud-and-inventory.md](docs/handoff/hud-and-inventory.md)); the purse and tabs tidied with it. Compiled and unit-tested; not booted or installed.
-
-2026-12-02: **A stair out of the Wake Hall** (Ian; 40a453c7, [#1739](https://github.com/cybersicilian/exilecraft/issues/1739)): where you can't walk from the door to the land, `foundry/WakeStair` builds a stair to it. New worlds only. Unit tests and GameTest pass; no client look yet.
-
 2026-12-02: **Main is installed for Ian's playtest** ([#1354](https://github.com/cybersicilian/exilecraft/issues/1354); da34b6c2, full `buildMods`, 435 jars, our jars and data packs compared equal to the checkout; **no client boot**). `install-instance.sh` never carried `datapacks/*`, so the instance ran 30 Nov's; it mirrors them now (`export.sh` still does not: [#1731](https://github.com/cybersicilian/exilecraft/issues/1731)). The local sky broke entity ticks on a dedicated server under Async ([#896](https://github.com/cybersicilian/exilecraft/issues/896)); fixed in 90660387, unbooted: done when a server log has no "Error in async entity tick". CI's Checks steps pass locally.
 
 Still true from the entries moved below: cut-id pruning is off (`unload.json` `enabled: []`) until [#1297](https://github.com/cybersicilian/exilecraft/issues/1297)'s keep list is booted, and 103 issues whose code is on `main` wait on a boot ([#1506](https://github.com/cybersicilian/exilecraft/issues/1506)).
 
-**Older entries of 1 and 2 Dec, a file per pass:** parts 21 to 66 of [docs/handoff/pack-state/](docs/handoff/pack-state/), newest last; `grep -rn <word> docs/handoff/pack-state/` finds one.
+**Older entries of 1 and 2 Dec, a file per pass:** parts 21 to 67 of [docs/handoff/pack-state/](docs/handoff/pack-state/), newest last; `grep -rn <word> docs/handoff/pack-state/` finds one.
 
 **Systems built earlier, waiting on a client look:** skills, meals, coins and shops, townsfolk, invasions, the Resonant Art, turrets, weather, irrigation, wires and the aesthetic pass; the list with its issues is in [docs/handoff/systems-awaiting-client-look.md](docs/handoff/systems-awaiting-client-look.md).
 
@@ -164,7 +160,8 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - [#1525](https://github.com/cybersicilian/exilecraft/issues/1525) Seven market-filling trades and the baked townsfolk looks (#1524): see them at work in the pack client; [#1526](https://github.com/cybersicilian/exilecraft/issues/1526) a collier and a bookbinder.
 - [#1731](https://github.com/cybersicilian/exilecraft/issues/1731) the exported `.mrpack` leaves out our data packs.
 - [#1354](https://github.com/cybersicilian/exilecraft/issues/1354) Ian's first playtest of the "everything (test)" profile; agents fix what he reports first.
-- [#1198](https://github.com/cybersicilian/exilecraft/issues/1198) The Sunken Foundry as a dungeon: the Lens tour and GameTests, then halls, atrium, traps and deeper layers. [#1739](https://github.com/cybersicilian/exilecraft/issues/1739) its stair's client look; [#1747](https://github.com/cybersicilian/exilecraft/issues/1747) two boss GameTests.
+- [#1748](https://github.com/cybersicilian/exilecraft/issues/1748) Decor palettes place blocks the ledger cuts.
+- [#1198](https://github.com/cybersicilian/exilecraft/issues/1198) The Sunken Foundry as a dungeon: a new world's look, Lootr chests, the Lens tour, then halls, atrium, traps and deeper layers. [#1739](https://github.com/cybersicilian/exilecraft/issues/1739) its stair's client look; [#1747](https://github.com/cybersicilian/exilecraft/issues/1747) two boss GameTests.
 - [#1458](https://github.com/cybersicilian/exilecraft/issues/1458) Fruit woods: boot look and index regen; #1468 stumps and crates for seven pack woods.
 - [#1403](https://github.com/cybersicilian/exilecraft/issues/1403) Tighten the content in phases ([TIGHTENING.md](docs/progression/TIGHTENING.md)).
 - [#1464](https://github.com/cybersicilian/exilecraft/issues/1464) Via Romana town roads: the in-game check.
@@ -228,7 +225,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 07:08 MST** · local-agent-mode-eng-journal · `h-e8a066` — Softer fights (2e393985, #1740): First Aid's adrenaline display at 30% (was 75%), Perception's shake at half, and a Bravery niche skill that takes down the rest (shake, pale edge, muffling; Monster Expansion's roar). **Next:** Client look and strengths (#1740). **Issues:** opened #1740.
+- **2026-12-02 07:13 MST** · local-agent-mode-eng-journal · `h-4fa22f` — The Sunken Foundry uses the whole pack (23478dfa, #1198, #602): labyrinth rooms, Archive, stair and Keeper's Hall bays furnished by purpose from four decor palettes (about 300 blocks, 29 mods; DecorPalettes moved to Exile Core); twelve loot tables by place fr… **Next:** See the furnished rooms in a client in a new world and that Lootr makes the chests and stores per-player (#1198); fix palettes that place cut blocks (#1748); capitals' loot with site_loot.py (#1687);… **Issues:** opened #1748.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
