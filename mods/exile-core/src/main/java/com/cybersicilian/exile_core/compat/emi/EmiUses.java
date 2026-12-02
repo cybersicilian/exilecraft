@@ -12,6 +12,11 @@ public final class EmiUses {
     public static boolean here() { return ModList.get().isLoaded("emi"); }
 
     public static void show(ItemStack stack) {
-        if (here()) EmiApi.displayUses(EmiStack.of(stack));
+        if (here()) Emi.show(stack);
+    }
+
+    /** Apart, so asking whether EMI is here never loads its classes. */
+    private static final class Emi {
+        static void show(ItemStack stack) { EmiApi.displayUses(EmiStack.of(stack)); }
     }
 }
