@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 12:41 MST, by local-agent-mode-eng-journal: Speech bubbles (the Caretaker and every Cue.say speaker) are dark dusk panels with cream words drawn in front; the old paper was drawn over its words within about four blocks. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 12:47 MST, by claude-code: #80 audited item by item. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -246,7 +246,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 12:41 MST** · local-agent-mode-eng-journal · `h-f07879` — Speech bubbles (the Caretaker and every Cue.say speaker) are dark dusk panels with cream words drawn in front; the old paper was drawn over its words within about four blocks. **Next:** Look at the bubble near and far with shaders on, and at Jade's place, in the next client session (#672).
+- **2026-12-02 12:47 MST** · claude-code · `h-291fda` — #80 audited item by item. **Next:** Ian answers the cures question (card c-ac62c3), then close #80. **Issues:** opened #1796.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
