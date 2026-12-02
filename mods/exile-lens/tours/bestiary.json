@@ -1,5 +1,5 @@
 {
-  "_comment": "The Ledger's Bestiary spread (docs/bestiary.md, The page): eight creatures studied from once to fully, then each one's page, the creature filter, and an unlock's tip. Clicks assume a 1280x720 Retina window at GUI scale 3. ./gradlew :exile-core:jar, then ./gradlew :exile-lens:runClient -PlensTour=bestiary -PlensMods=exile-core",
+  "_comment": "The Ledger's Bestiary spread (docs/bestiary.md, The page): eight creatures studied from once to fully, then each one's page, the creature filter, and an unlock's tip. Clicks assume the 854x480 Retina window the tour opens, at GUI scale 3. ./gradlew :exile-core:jar, then ./gradlew :exile-lens:runClient -PlensTour=bestiary -PlensMods=exile-core",
   "hud": true,
   "render_distance": 4,
   "wait_ticks": 20,
@@ -194,7 +194,7 @@
       "phases": [
         {
           "commands": [
-            "@drag -335 -125 -335 -125"
+            "@drag -205 -101 -205 -101"
           ],
           "wait_ticks": 20
         }
@@ -206,7 +206,7 @@
       "phases": [
         {
           "commands": [
-            "@drag -335 -108 -335 -108"
+            "@drag -205 -92 -205 -92"
           ],
           "wait_ticks": 20
         }
@@ -218,7 +218,7 @@
       "phases": [
         {
           "commands": [
-            "@drag -335 -91 -335 -91"
+            "@drag -205 -84 -205 -84"
           ],
           "wait_ticks": 20
         }
@@ -230,7 +230,7 @@
       "phases": [
         {
           "commands": [
-            "@drag -335 -73 -335 -73"
+            "@drag -205 -75 -205 -75"
           ],
           "wait_ticks": 20
         }
@@ -242,7 +242,7 @@
       "phases": [
         {
           "commands": [
-            "@drag -335 -56 -335 -56"
+            "@drag -205 -66 -205 -66"
           ],
           "wait_ticks": 20
         }
@@ -254,7 +254,7 @@
       "phases": [
         {
           "commands": [
-            "@drag -335 -39 -335 -39"
+            "@drag -205 -58 -205 -58"
           ],
           "wait_ticks": 20
         }
@@ -266,7 +266,7 @@
       "phases": [
         {
           "commands": [
-            "@drag -335 -21 -335 -21"
+            "@drag -205 -49 -205 -49"
           ],
           "wait_ticks": 20
         }
@@ -278,7 +278,7 @@
       "phases": [
         {
           "commands": [
-            "@drag -335 -4 -335 -4"
+            "@drag -205 -40 -205 -40"
           ],
           "wait_ticks": 20
         }
@@ -290,7 +290,7 @@
       "phases": [
         {
           "commands": [
-            "@drag -380 -143 -380 -143"
+            "@drag -205 -111 -205 -111"
           ],
           "wait_ticks": 20
         }
@@ -302,7 +302,7 @@
       "phases": [
         {
           "commands": [
-            "@cursor 106 -155"
+            "@cursor -51 -117"
           ],
           "wait_ticks": 10
         }

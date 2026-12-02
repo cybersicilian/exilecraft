@@ -23,6 +23,7 @@ import com.cybersicilian.exile_core.ledger.client.LedgerInk;
 import com.cybersicilian.exile_core.ledger.client.ListSearch;
 import com.cybersicilian.exile_core.ledger.client.ListSearch.Filter;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
@@ -71,7 +72,7 @@ public final class BestiaryPage {
 
     /** How wide the list of creatures is; the page takes the rest. */
     public static final int LIST = 118;
-    private static final int GUTTER = 16, ROW = 13, GAP = 4, STRIP_H = 54, WORDS_H = 40, HARM_H = 20, LOCK_H = 24, TEXT_GREEN = 0xFF3E6A2A;
+    private static final int GUTTER = 16, ROW = 13, GAP = 4, STRIP_H = 54, WORDS_H = 40, HARM_H = 20, LOCK_H = 24, PLATE_MOST = 240, TEXT_GREEN = 0xFF3E6A2A;
     private static final Map<String, ItemLike> KINDS = new LinkedHashMap<>();
 
     static {
@@ -83,6 +84,8 @@ public final class BestiaryPage {
 
     public final ListSearch<Page> search = new ListSearch<>(BestiaryPage::words);
     private String selected;
+    private BestiaryView sorted;
+    private List<Page> pages = List.of();
     private final BestiaryAnatomy anatomy = new BestiaryAnatomy();
     private final BestiaryUses uses = new BestiaryUses();
     private final BestiaryPlates plates = new BestiaryPlates();
@@ -98,10 +101,14 @@ public final class BestiaryPage {
             LedgerInk.wrap(g, font, tr("bestiary.empty"), lx, top + 20, LIST, FADED);
             return;
         }
-        int y = search.draw(g, font, lx, top + 20, LIST, view.pages(), filters(), hot);
+        if (sorted != view) {
+            sorted = view;
+            pages = view.pages().stream().sorted(Comparator.comparing((Page p) -> name(p).getString(), String.CASE_INSENSITIVE_ORDER)).toList();
+        }
+        int y = search.draw(g, font, lx, top + 20, LIST, pages, filters(), hot);
         List<Page> kept = search.kept();
-        Page open = view.pages().stream().filter(p -> p.entity().equals(selected)).findFirst()
-                .orElse(kept.isEmpty() ? view.pages().get(0) : kept.get(0));
+        Page open = pages.stream().filter(p -> p.entity().equals(selected)).findFirst()
+                .orElse(kept.isEmpty() ? pages.get(0) : kept.get(0));
         list(g, font, kept, search.active() ? kept.size() : view.total(), open, lx, y, bottom, hot);
         page(g, font, view, open, lx + LIST + GUTTER, x1, top, bottom, hot, links);
     }
@@ -149,7 +156,7 @@ public final class BestiaryPage {
         List<FormattedCharSequence> habits = lines(font, habits(p), half), lore = lines(font, lore(p), half);
         // the plates take what the words leave
         int under = (p.shows(Field.BEHAVIOUR) ? habits.size() * font.lineHeight : WORDS_H) + 2, words = Math.max(under + 18 + font.lineHeight, lore.size() * font.lineHeight);
-        int y = top + 49, plateH = Math.max(96, Math.min(150, bottom - y - STRIP_H - 2 * GAP - 2 - words));
+        int y = top + 49, plateH = Math.max(96, Math.min(PLATE_MOST, bottom - y - STRIP_H - 2 * GAP - 2 - words));
         int a = (w - GAP) * 66 / 100, cx = x + a + GAP, foot = y + plateH + GAP, poses = w * 34 / 100, bx = x + poses + GAP, b = w * 20 / 100, fx = bx + b + GAP;
         Field toLearn = p.shows(Field.SKETCH) ? harmToLearn(p) : null;
         boolean harms = !p.weaknesses().isEmpty() || !p.resistances().isEmpty();
@@ -383,10 +390,7 @@ public final class BestiaryPage {
     // ---- Found, drops and words --------------------------------------------------------------------------------
 
     private void found(GuiGraphics g, Font font, Page p, int x, int y, int x1, Hot hot) {
-        if (!p.shows(Field.HABITAT)) {
-            p.track().unlock(Field.HABITAT).ifPresent(u -> locked(g, font, p, Field.HABITAT, u, x, y + 2, x1 - x, hot));
-            return;
-        }
+        if (!frame(g, font, p, Field.HABITAT, x, y, x1 - x, 24, hot, false)) return;
         if (!rangeOf.equals(p.habitat())) {
             rangeOf = p.habitat();
             range = BestiaryRange.of(rangeOf);
@@ -419,10 +423,7 @@ public final class BestiaryPage {
 
     /** Each drop's own item, how many, and how likely when it is not certain; a click shows what it is used for. */
     private void drops(GuiGraphics g, Font font, Page p, int x, int y, int x1, Hot hot) {
-        if (!p.shows(Field.DROPS)) {
-            p.track().unlock(Field.DROPS).ifPresent(u -> locked(g, font, p, Field.DROPS, u, x, y + 4, x1 - x, hot));
-            return;
-        }
+        if (!frame(g, font, p, Field.DROPS, x, y, x1 - x, STRIP_H - 25, hot, false)) return;
         int ix = x;
         for (Drop d : p.drops()) {
             ItemStack stack = item(d).map(ItemStack::new).orElse(ItemStack.EMPTY);
