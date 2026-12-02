@@ -71,7 +71,7 @@ above the clouds. Change the numbers in the data file, not the code.
   line.
 - **Major floating islands**, **summits** (both below) and **life**: goats, snow leopards and bald eagles on the
   peaks, pegasi and eagles on the Sky Isles, all mobs the pack already has (their mountain spawns, carried up). No
-  ores of its own. Thin air and storms over the cloud sea are still open (#1608).
+  ores of its own. **Thin air** above 600 and **thunderheads** over the cloud sea (both below).
 - **Border.** 1:1 with the overworld, as the Aether: a disc of 10,019, the sphere map's south pole
   (`rings/dimensions.json`). The Boundary Seas' wrap is the overworld's alone.
 - **Cost.** The Welkin's generator (`exile_wilderness:welkin`, a noise generator) skips every chunk whose lifted
@@ -132,8 +132,9 @@ Aelor"). Walking onto the top records it like any landmark: the arrival bell, th
 - **Storm-watch** (broad summits). Verb: *call*. The Artificers read the sky from here: a plinth with a copper post
   and a lightning rod, three pin footings 7 blocks out at 120 degrees and a fallen arc of one of its rings. It stands
   only on a summit that passes the Gale Orrery's test (most columns within 12 blocks no more than 3 below the top), so
-  its rod is a ready place to hold up a Storm Lens in a thunderstorm (`docs/bosses/08-gale-orrery.md`). Tried first on
-  three summits in four; a narrow summit, or the fourth, gets a cairn.
+  its rod is a ready place to hold up a Storm Lens in a thunderstorm (`docs/bosses/08-gale-orrery.md`). Thunderheads
+  build readiest over summits (below), so a storm comes to it in a few minutes. Tried first on three summits in four;
+  a narrow summit, or the fourth, gets a cairn.
 
 **Where they stand.** One per summit, with no placement grid: every Welkin chunk asks whether it owns a summit of the
 land's broad shape (the lifted offset, `SkyWiring.ground`, crags left out), and only the chunk the summit stands in
@@ -142,6 +143,42 @@ on the broad shape within 96 blocks stands higher, so a knob on a ridge is no pe
 real block within 12 of it. Data: `worldgen/structure/summit_cairn.json` and `storm_watch.json` (`"summit"`:
 `min_height`, `prominence`, `min_breadth`), `worldgen/structure_set/welkin_summits.json` (every chunk a candidate; the
 check is cheap, one height read, where the broad ground is low).
+
+## Thin air
+
+From y 600 up the air thins (#1608): a soft gate on the highest summits, never a wall and never a kill. It is the
+Deep's pressure sickness turned upward (`thin_air.json`, an `area` exposure source in the Welkin): every hundred
+blocks higher is one more band of dose, about 21 minutes to sickness at 600, 3.5 on the tallest summits (six bands).
+Pressure sickness slows you and drains stamina; it airs out once you are back below 600, and sleeping in a sealed room
+cures it. Many roads (README rule 13):
+
+- **Worn air**: Create's diving helmet on a charged backtank (spends one air a second while it works, the rate it
+  breathes underwater); a Tinkers armour tank of oxygen from electrolysis (Exile Tinkers' `BreathingTank`, 2 mB a
+  second, so 1,000 mB lasts about eight minutes); or any sealed helmet in `#exile_core:air_supplies` (none yet).
+- **The clearbreath draught**: Alchemy's lung ward also counts as worn air up here.
+- **Shelter**: a built, enclosed room keeps it off, so a hut on the climb is a rest stop.
+- **Pace**: go up, come down, let it air out. A Wrought body has no lungs and never takes it; a Pressure-shy one
+  takes it twice as fast.
+
+## Storms over the cloud sea
+
+No rain falls above the clouds; the weather engine (WS&T) runs only in the overworld. The Welkin has weather of its
+own (#1608, `WelkinSky`): **thunderheads** that tower out of the cloud sea near players. About once a minute each
+player's sky may build one, over the highest of a few spots within 384 blocks: one in three when that is a summit 48
+blocks clear of the sea (warm air climbs the flanks), one in eight over open cloud, never more than two about. A cell
+covers 48 to 112 blocks, drifts with the overworld's wind at that column (at most 1.5 blocks a second), builds over a
+quarter of its three-to-eight-minute life, holds and fades. At full strength it flashes about every five seconds: a
+bolt on a peak inside it, else in the cloud top. The flashes are light and sound only.
+
+A cell is a dry thunderstorm to everything that asks (`Sky.thunderingAt`), so above the clouds:
+
+- the **Storm Lens** works and a **storm-watch** can call the **Gale Orrery** (`docs/bosses/08-gale-orrery.md`);
+- **lightning seeks metal** (Core's `SkyHooks`, rules `weather/Lightning`): the real danger on a stormy summit,
+  answered as below the clouds: carry less metal, get under a roof, or carry a rod that takes the strike;
+- you may **sleep through** a thunderhead as through a storm below.
+
+A summoned storm (a boss's) is a full-strength cell of 96 blocks for five minutes. Cells live in memory: weather, not
+world, gone after a restart. Rules: `CloudSea` (`libs/exile-rules`, `CloudSeaTest`).
 
 ## The Aether's portal
 
@@ -182,9 +219,10 @@ Many roads, no keys (README rule 13): the only test is altitude.
 - #1606: look at the deck, the crossing and the Aether portal in a client (Sodium and Iris), run the survey, tune.
 - #1609: cross without the loading screen (with #1572).
 - #1607: airships and contraptions across the deck.
-- #1608: what lives above the clouds: named peaks and life are in; thin air and storms over the cloud sea are left.
-- #1672: summits and Welkin life in a client: where cairns and storm-watches stand, their names and signs, the
-  register, the spawns, and what the per-chunk summit check costs.
+- #1672: summits, Welkin life and Welkin weather in a client: where cairns and storm-watches stand, their names and
+  signs, the register, the spawns, what the per-chunk summit check costs, how thin air feels and how often
+  thunderheads come and flash.
+- #1679: the cloud sea darkens and billows under a thunderhead (the cells sent to the client).
 - #1635: look at minor and major floating islands in a client and tune their spacing and sizes.
 
 ## Where the code is
@@ -195,6 +233,11 @@ registered density functions while a level's noise is built, shared with the Bou
 `client/sky/` (`CloudDeck`, `DeckMesh`, `DeckFootprint`, `WelkinEffects`). Data: `data/exile_wilderness/` `dimension`,
 `dimension_type`, `worldgen/noise_settings` and `worldgen/biome` `welkin.json`, `sky/welkin.json`,
 `tags/entity_type/below_the_clouds.json`. Unit test: `LiftTest`.
+
+Thin air and storms: `exile/exposure/thin_air.json` (Wilderness data; Core's `Area` counts its altitude bands, Core's
+`SicknessSources.shielding` spends a backtank's air, registered in `compat/CreateCompat`, the draught in
+`alchemy/DraughtVerbs`, Exile Tinkers' oxygen tank in `modifier/BreathingTank`), `world/sky/WelkinSky` (the Welkin's `Sky.Source`, installed per level with
+`Sky.install(level, source)`), `libs/exile-rules` `weather/CloudSea`. Unit tests: `AreaTest`, `CloudSeaTest`.
 
 Summits: `world/landmark/` (`SummitSearch`, `SummitSite`, `SummitBuilders`, `SignLines`; `LandmarkStructure`'s
 `summit` field), `world/places/Places.under` (the overworld's geography under the Welkin). Data:

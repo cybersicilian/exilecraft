@@ -62,6 +62,9 @@ public final class ExileCommons {
         com.cybersicilian.exile_commons.pickpocket.PickpocketGrudge.init();   // a caught pickpocket is grudged (#1430)
         com.cybersicilian.exile_commons.world.EmpathSight.init();   // the empath draught reads townsfolk (#1029)
         com.cybersicilian.exile_commons.town.Relationship.warmth = ExileCommons::tradeWarmth;   // Trade warms folk faster (#1266)
+        com.cybersicilian.exile_commons.town.Relationship.firstImpression = (person, player) -> Characters.regard(   // prejudice
+                net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer(), player,
+                com.cybersicilian.exile_commons.town.Relationship.people.apply(person));
         // Core's coin turret fires our coins as Coin Cannon shots (#505).
         com.cybersicilian.exile_core.defense.CoinLauncher.install((level, muzzle, coin) ->
                 new com.cybersicilian.exile_commons.world.CoinShot(level, muzzle.x, muzzle.y, muzzle.z, coin));

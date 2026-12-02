@@ -37,7 +37,7 @@ final class StormSleep {
 
     /** A local thunderstorm is over {@code pos}, one vanilla's own thunder doesn't already account for. */
     static boolean stormOver(Level level, BlockPos pos) {
-        return Sky.local() && !level.isClientSide() && !level.isThundering() && Sky.thunderingAt(level, pos);
+        return Sky.local(level) && !level.isClientSide() && !level.isThundering() && Sky.thunderingAt(level, pos);
     }
 
     /** Vanilla's own check: a monster within 8 blocks across and 5 up or down of the bed keeps a survival player up. */

@@ -1,12 +1,17 @@
 package com.cybersicilian.exile_core.compat;
 
+import com.cybersicilian.exile_core.body.SicknessSources;
 import com.cybersicilian.exile_core.boost.MachineBoosts;
 import com.cybersicilian.exile_core.power.ElectricHeater;
 import com.cybersicilian.exile_core.power.GeothermalVents;
 import com.cybersicilian.exile_core.power.VentCapBlock;
 import com.simibubi.create.api.boiler.BoilerHeater;
+import com.simibubi.create.content.equipment.armor.BacktankUtil;
+import com.simibubi.create.content.equipment.armor.DivingHelmetItem;
 import com.simibubi.create.content.equipment.goggles.GogglesItem;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
+import java.util.List;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.RegisterGameTestsEvent;
@@ -17,7 +22,8 @@ import net.neoforged.neoforge.event.RegisterGameTestsEvent;
  * schematic table are furniture ({@code furniture/create.json}). Deployers act as fake players and train nothing.
  * Engineering's diagnose unlock ({@link Diagnose}) counts a held wrench as goggles, so Create's overlay reads machines.
  * Field Repair and Overclock ({@link MachineWrench}) and Percussive Maintenance's thump ({@link Thump}) work on the
- * machines Create pops ({@link CreateBreaks}).
+ * machines Create pops ({@link CreateBreaks}). A diving helmet on a charged backtank is worn air against the Welkin's thin
+ * air ({@link SicknessSources#AIR_SUPPLIES}, #1608).
  *
  * <p>First runs (#81): every Create processing recipe rolls its results while its machine ticks, so the press, mixer,
  * millstone, crushing wheels (through the controller between them), fan, spout and deployer report to
@@ -44,6 +50,14 @@ final class CreateCompat {
         BoilerHeater.REGISTRY.registerProvider(block -> block == GeothermalVents.CAP.get() ? capHeat : null);
         // The Electric Heater (#1343) carries Create's heat property, so it registers only with Create; never a boiler heater.
         ElectricHeater.init(modBus);
+        // Thin air (#1608): a diving helmet on a charged backtank is worn air, spending one air a second while it cuts a
+        // dose (the rate Create's own helmet breathes underwater).
+        SicknessSources.shielding(SicknessSources.AIR_SUPPLIES,
+                p -> DivingHelmetItem.isWornBy(p) && !BacktankUtil.getAllWithAir(p).isEmpty(),
+                p -> {
+                    List<ItemStack> tanks = BacktankUtil.getAllWithAir(p);
+                    if (!tanks.isEmpty()) BacktankUtil.consumeAir(p, tanks.get(0), 1);
+                });
         modBus.addListener((RegisterGameTestsEvent e) -> {
             e.register(MachineWrenchGameTest.class);
             e.register(CreateBoostGameTest.class);

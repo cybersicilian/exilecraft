@@ -5172,7 +5172,7 @@ process - species / background / traits)". Calls made with defaults (design: `do
 4. **Ten species, each one verb and one price** (Ian, by card: all six kept, "More species"). Human (one more trait
    point), Smallfolk (half height / short reach), Wrought (no lung, pressure or wound sickness / heavy in water),
    Mosskin (sun-fed / fire ×1.5), Tidekin (gills / dries out), Starborn (light-bodied / Resonance ×2), and four added
-   with defaults: Delver (darksight with no sky overhead / weak in open daylight), Cinderborn (flame and magma never
+   with defaults: Duskfolk, first called Delver (darksight with no sky overhead / weak in open daylight), Cinderborn (flame and magma never
    burn / weak and slow while wet), Graven (no knockback, steps up a block / can hardly jump), Shardborn (Resonance
    never sickens / falls ×2). No new art; they differ by what they do (#1647).
 5. **Traits are point-buy on the tables we have.** A boon is a feat from the feats table (one point); a flaw gives one;
@@ -5182,6 +5182,18 @@ process - species / background / traits)". Calls made with defaults (design: `do
    minute of play skips the sheet; its first sleeper is its old body, a Human. The first character's id is the
    account UUID, so nothing keyed by UUID moves.
 7. **The character's name is the name others see** (chat, nameplate); the tab list adds the account in grey.
+8. **The factions' races are species, and prejudice is a first impression** (Ian, 1 Dec: "each factions races
+   represented as options and how those affect prejudices and relationships"). Six added, one per faction that is a
+   people: Deep One, Kobold, Umvuthana (open factions), Piglin (Cinder Host), Endling (Gleaning), Illager (Hollowed).
+   Each one's verb is kinship with its faction plus one small body trait (underwater digging, dig speed, reach,
+   knockback, block reach, sneak speed); its price is townsfolk's first impression (−10, −10, −15, −25, −25, −30:
+   unease for open peoples, wariness for those who raid towns). Kinship: the faction's members, raiders included,
+   leave the character be until struck (30 s grudge after striking any of them), its envoy starts friendly (+25), and
+   gifts to an open kin faction count double. Prejudice is where a feeling starts and where the daily drift returns
+   it, so deeds still win a town over. Options: (a) a standing penalty applied once; (b) separate prejudice meters;
+   (c) a first impression the drift returns to. Applied: (c), one number on the relationship scale we have, and no new
+   state. **Not playable:** the Hush and the Biters (not peoples). Older species got small likings: Tidekin, Mosskin,
+   Duskfolk and Graven +10 with the Deep Ones', Umvuthana's and kobolds' envoys.
 
 ## The Welkin's summits and life (#1608, #1672; 2026-12-01)
 
@@ -5220,6 +5232,30 @@ made with defaults:
    members are born and die there (plague there reaches them).
 6. **In game later.** Structures from the ledger wait for the history at world creation (#1421, #1677); the kinds the
    history has no facts for yet (vault, shrine, camp, road, lair, names with eras) are #1678.
+
+## Thin air and storms over the cloud sea (#1608; 2026-12-01)
+
+Ian, 1 Dec: "Yes, do #1608." Calls made with defaults (design: `docs/welkin.md`, "Thin air" and "Storms over the cloud
+sea"):
+
+1. **Thin air is the Deep turned upward, a soft gate.** Pressure sickness, banded by altitude: from y 600 in the Welkin,
+   one more band every hundred blocks (21 minutes to sickness at 600, 3.5 on the tallest summits). It slows and drains
+   stamina, never kills, airs out below 600, and a sealed-room bed cures it. No new sickness, no new item: one more
+   `area` exposure source on the system we have.
+2. **Many roads, no key.** Worn air (Create's diving helmet on a charged backtank, spending one air a second; a
+   Tinkers tank of oxygen, which holds only breath in the Deep but is what thin air lacks, 2 mB a second; any sealed
+   helmet added to `#exile_core:air_supplies`), the clearbreath draught (it now also counts as worn air, so it
+   answers thin air and leaves the Deep to its own roads), a built enclosed room, or simply coming down. Wrought bodies
+   are immune and Pressure-shy ones twice as quick, as for the Deep (their texts now say so). Options: a new
+   "altitude sickness"; an oxygen-mask item. Applied: reuse pressure sickness and gear the pack has.
+3. **The Welkin has weather of its own: dry thunderheads.** WS&T runs only in the overworld, so nothing thundered
+   above the clouds and the storm-watch could never call the Gale Orrery. `Sky` now takes a source per level; the
+   Welkin's builds thunder cells near players, readiest over summits, drifting with the overworld's wind. No rain up
+   here (the biome never rains). Flashes are light and sound; the hazard is the pack's existing lightning-seeks-metal
+   rule, which a player sees coming (the flashes) and answers as below. Options: WS&T in the Welkin (its storms are
+   overworld-shaped and cost particles); real strikes on peaks (fires, unfair hits). Applied: our own light cells.
+4. **Not done here:** the cloud sea darkening under a thunderhead in the client (#1679); the feel and rates in a
+   client (#1672). A climbers' refuge structure stays out: any built room is the refuge.
 
 ## More of what the history leaves: names, roads, vaults, shrines, camps (#1678; 2026-12-01)
 
