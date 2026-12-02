@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.food.kitchen;
 
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.XpCurve;
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.food.FoodStacks;
 import com.cybersicilian.exile_core.work.Step;
@@ -59,6 +60,7 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
     private int ticksLeft, ticksTotal;
     private int grade;
     private int cookLevel;
+    /** The character cooking ({@link Characters#id}): only that character, awake, is paid for the dish. */
     @Nullable private UUID cook;
     /** The dish being cooked is a townsperson's: it waits on the table for {@link #take} instead of popping out. */
     private boolean forTake;
@@ -144,7 +146,7 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
         ticksTotal = Math.max(1, ticksLeft);
         grade = player.map(Cooking::rollGrade).orElseGet(() -> Cooking.gradeAt(cookingLevel, level.getRandom()));
         cookLevel = cookingLevel;
-        cook = who.body().getUUID();
+        cook = Characters.idOf(who.body());
         forTake = player.isEmpty();
         setChanged();
         level.playSound(null, worldPosition, SoundEvents.FIRE_AMBIENT, SoundSource.BLOCKS, 0.6f, 1.0f);
@@ -175,12 +177,12 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
             if (level instanceof ServerLevel sl) Cue.done(sl, pos);
             return;
         }
-        ServerPlayer player = cook == null || level.getServer() == null ? null : level.getServer().getPlayerList().getPlayer(cook);
+        ServerPlayer player = cook == null || level.getServer() == null ? null : Characters.awake(level.getServer(), cook);
         if (player != null) {
             Cooking.dishCooked(player, dish, level, r.xp(), grade, cookLevel);
             if (level instanceof ServerLevel sl) Cue.done(sl, pos);
         } else {
-            Cooking.dishCooked(null, dish, level, null);   // the cook left: the dish still comes out, no XP
+            Cooking.dishCooked(null, dish, level, null);   // the cook left or sleeps: the dish still comes out, no XP
         }
         Block.popResourceFromFace(level, pos, Direction.UP, dish);
         level.playSound(null, pos, SoundEvents.PLAYER_BURP, SoundSource.BLOCKS, 0.5f, 1.2f);

@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.food;
 
 import org.jetbrains.annotations.Nullable;
 import net.minecraft.core.registries.BuiltInRegistries;
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.crafting.RecipeSkills;
@@ -65,8 +66,9 @@ public final class Vessels {
         if (!(event.getEntity() instanceof ServerPlayer player) || player instanceof FakePlayer) return;
         if (!event.getLevel().getBlockState(event.getPos()).is(VESSELS)) return;
         BlockEntity be = event.getLevel().getBlockEntity(event.getPos());
-        if (be == null || player.getUUID().equals(be.getData(ExileFood.VESSEL_COOK))) return;
-        be.setData(ExileFood.VESSEL_COOK, player.getUUID());
+        UUID cook = Characters.id(player);
+        if (be == null || cook.equals(be.getData(ExileFood.VESSEL_COOK))) return;
+        be.setData(ExileFood.VESSEL_COOK, cook);
         be.setChanged();
     }
 
@@ -87,7 +89,7 @@ public final class Vessels {
      * crafts have ({@link RecipeSkills}, README rule 12) is paid as the meal finishes. True when a recipe_skills rule
      * names {@code recipe} and the brewer, below its level, botches it ({@link RecipeSkills.Rule#reach}): the vessel
      * knocks for the brewer ({@link RecipeSkills#botched}), who keeps the rule's XP, and the caller takes the meal back (the ingredients are spent). A batch with no
-     * brewer online never botches.
+     * brewer online and awake never botches.
      */
     public static boolean botches(BlockEntity vessel, ResourceLocation recipe) {
         if (!(vessel.getLevel() instanceof ServerLevel level)) return false;
@@ -117,7 +119,7 @@ public final class Vessels {
     @Nullable
     private static ServerPlayer brewer(BlockEntity vessel, ServerLevel level) {
         UUID id = vessel.getData(ExileFood.VESSEL_COOK);
-        return Util.NIL_UUID.equals(id) ? null : level.getServer().getPlayerList().getPlayer(id);
+        return Util.NIL_UUID.equals(id) ? null : Characters.awake(level.getServer(), id);   // a sleeper brews nothing
     }
 
     Vessels() {}

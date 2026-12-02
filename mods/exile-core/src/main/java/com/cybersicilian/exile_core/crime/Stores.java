@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.crime;
 
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.event.CrimeActs;
 import com.cybersicilian.exile_core.event.NicheActs;
@@ -66,7 +67,7 @@ public final class Stores {
     static final int ITEMS_PER_LEVEL = 8, MAX_LEVEL = 8;
     /** A gold coin's worth fills Weigh the Hoard's dial; it reads on a log scale below that. */
     static final long FULL_DIAL = 10_000;
-    /** On a container's block entity: the players who have already carried goods off from it. */
+    /** On a container's block entity: the characters who have already carried goods off from it. */
     static final String TAKERS = "exile_taken_by";
 
     /** A container a player right-clicked ({@code carried} null), then what they carried when its menu opened. */
@@ -128,13 +129,13 @@ public final class Stores {
         if (ExileSkills.has(p, DIVIDE)) divide(p, level, gained);
     }
 
-    /** True the first time this player takes from this container, and marks it so. */
+    /** True the first time this character takes from this container, and marks it so. */
     static boolean firstTake(ServerPlayer p, ServerLevel level, BlockPos pos) {
         BlockEntity be = level.getBlockEntity(pos);
         if (be == null) return false;
         CompoundTag data = be.getPersistentData();
         ListTag takers = data.getList(TAKERS, Tag.TAG_INT_ARRAY);
-        Tag me = NbtUtils.createUUID(p.getUUID());
+        Tag me = NbtUtils.createUUID(Characters.id(p));
         if (takers.contains(me)) return false;
         takers.add(me);
         data.put(TAKERS, takers);
@@ -143,7 +144,7 @@ public final class Stores {
     }
 
     static boolean takenBy(BlockEntity be, ServerPlayer p) {
-        return be.getPersistentData().getList(TAKERS, Tag.TAG_INT_ARRAY).contains(NbtUtils.createUUID(p.getUUID()));
+        return be.getPersistentData().getList(TAKERS, Tag.TAG_INT_ARRAY).contains(NbtUtils.createUUID(Characters.id(p)));
     }
 
     // ---- what was carried off ------------------------------------------------------------------------------------
