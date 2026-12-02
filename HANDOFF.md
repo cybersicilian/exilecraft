@@ -66,6 +66,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2026-12-02: **Every species has its own body, and the creation sheet has icons** (Ian; c92f957c, [#1802](https://github.com/cybersicilian/exilecraft/issues/1802), [#1733](https://github.com/cybersicilian/exilecraft/issues/1733); [characters.md](docs/characters.md) § Species bodies): builds and `LookKitTest` passes, not seen in a client. Cloaks and held items don't follow the build yet, and Coilkin still have legs.
+
 2026-12-02: **The inventory panel is as tall as its open rows** (Ian: "Yes, shrink it"; [#1795](https://github.com/cybersicilian/exilecraft/issues/1795)). `inventory/InventoryRows` closes Exile's inventory up over pack and own rows not open, `PackInventoryScreen.cut` does the same for your own rows with a backpack worn; both grow as pockets and packs open rows. Built, unit-tested, not seen in a client. Detail: [hud-and-inventory.md](docs/handoff/hud-and-inventory.md).
 
 2026-12-02: **Speech bubbles are dark panels, Jade's box is at the top left** (Ian; 3b1110fd; `cue/client/SpeechRenderer`, `pack/config/jade`): compiled, not seen in a client ([#672](https://github.com/cybersicilian/exilecraft/issues/672)).
@@ -110,7 +112,8 @@ Still true from the entries moved below: cut-id pruning is off (`unload.json` `e
 - Human (Ian): [#1354](https://github.com/cybersicilian/exilecraft/issues/1354) small: play "Exilecraft · everything (test)" (installed at 10:14 on 2 Dec; join `localhost:25565`); agents fix what he reports first; look at a TNT blast ([#1738](https://github.com/cybersicilian/exilecraft/issues/1738)).
 - Human (Ian): [#1684](https://github.com/cybersicilian/exilecraft/issues/1684) small: `/place structure exile_wilderness:capital_settler` (`_starwatch`, `_hollowed`) and walk it; agents fix what he reports.
 - Agents (one game slot): [#1572](https://github.com/cybersicilian/exilecraft/issues/1572) large: Exile Portals with the spike's changes (listed on the issue); done as the issue says.
-- Agents: [#1733](https://github.com/cybersicilian/exilecraft/issues/1733) medium: the creation sheet as icons (check who edits it), then Tinkers' 22 other modifiers without one; done when the issue's table is clear.
+- Human (Ian): [#1802](https://github.com/cybersicilian/exilecraft/issues/1802) small: look at the species in a client (sheet, third person, hand); agents fix what he reports, then cloaks, held items and Coilkin.
+- Agents: [#1733](https://github.com/cybersicilian/exilecraft/issues/1733) small: Tinkers' 22 other modifiers without an icon; done when the issue's table is clear.
 - Human (Ian): [#1734](https://github.com/cybersicilian/exilecraft/issues/1734) small: judge the new Exploration pace (52f30e34) on the server.
 - Human (Ian): [#1600](https://github.com/cybersicilian/exilecraft/issues/1600) small: climate by latitude on the sphere, or per act (default).
 - Human (Ian): [#1391](https://github.com/cybersicilian/exilecraft/issues/1391) medium: the 2026-12-01 audit's calls (HV wires, machine upgrades, emeralds in treasure, chicken boxes, magnets, source gem, rose gold, duratium).
@@ -151,7 +154,8 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - [#1795](https://github.com/cybersicilian/exilecraft/issues/1795) The inventory panel at the height of its open rows: first client look.
 - [#1769](https://github.com/cybersicilian/exilecraft/issues/1769) The dusk look: what is left to see. [#1768](https://github.com/cybersicilian/exilecraft/issues/1768) Queued Lens tours share one args file.
 - [#1737](https://github.com/cybersicilian/exilecraft/issues/1737) The card rack and tally board in the world: first client look (part of #38).
-- [#1733](https://github.com/cybersicilian/exilecraft/issues/1733) Icons before words: left are the creation sheet (h-87f2b8, uncommitted), 22 Tinkers modifiers without an icon, and one client look at the 61 modifier, 135 trait and 63 species icons, the Self page and the icon tooltips.
+- [#1802](https://github.com/cybersicilian/exilecraft/issues/1802) Species bodies: the client look, and cloaks, held items and Coilkin's legs.
+- [#1733](https://github.com/cybersicilian/exilecraft/issues/1733) Icons before words: left are 22 Tinkers modifiers without an icon, and one client look at the 61 modifier, 135 trait and 63 species icons, the Self page and the icon tooltips.
 - Static trees (#812): [#1736](https://github.com/cybersicilian/exilecraft/issues/1736) see the 2 Dec sweep in game ([#1375](https://github.com/cybersicilian/exilecraft/issues/1375) sepia fungus with it), [#1735](https://github.com/cybersicilian/exilecraft/issues/1735) trees built into structure templates.
 - [#1683](https://github.com/cybersicilian/exilecraft/issues/1683) World map forecast: honour the Foundry clearing (no starts within 32 chunks of the Foundry); [#1714](https://github.com/cybersicilian/exilecraft/issues/1714) gen_wake.py strips polished chalk's connected textures.
 - The sky over the globe ([docs/sky.md](docs/sky.md); done, not booted): [#1688](https://github.com/cybersicilian/exilecraft/issues/1688) boot and look check, [#1689](https://github.com/cybersicilian/exilecraft/issues/1689) our night systems off the world clock, [#1691](https://github.com/cybersicilian/exilecraft/issues/1691) star drift through the year, Lantern's tilt option, other mods' suns.
