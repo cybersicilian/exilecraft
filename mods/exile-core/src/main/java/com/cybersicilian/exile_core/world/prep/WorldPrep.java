@@ -75,7 +75,7 @@ public final class WorldPrep {
      * Declares a stage, once, at mod construction.
      *
      * @param id      {@code modid:name}; the label's translation key is {@code world_prep.modid.name}
-     * @param order   where it falls in the list; vanilla's are 0 (opening), 20 (other dimensions), 30 (spawn), 50
+     * @param order   where it falls in the list; vanilla's are 0 (opening), 15 (choosing a new world's start), 20 (other dimensions), 30 (spawn), 50
      *                (waking the world's systems)
      * @param seconds about how long it takes on a quiet machine, for the bar's weights and uncounted progress
      * @param english the label when no language file names it
