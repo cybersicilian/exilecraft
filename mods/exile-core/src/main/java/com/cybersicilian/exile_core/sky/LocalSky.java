@@ -7,6 +7,7 @@ import com.cybersicilian.exile_core.geo.GeoFrames;
 import it.unimi.dsi.fastutil.longs.Long2DoubleOpenHashMap;
 import java.util.Set;
 import java.util.concurrent.CopyOnWriteArraySet;
+import java.util.function.Supplier;
 import java.util.function.ToDoubleFunction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
@@ -45,6 +46,12 @@ public final class LocalSky {
 
     /** The camera's time of day on the client (installed by the client), or NaN to keep vanilla's. */
     private static volatile ToDoubleFunction<Level> client = level -> Double.NaN;
+    /** The camera's whole sky on the client's render thread (installed by the client), or null. */
+    private static volatile Supplier<Sky.@Nullable View> clientView = () -> null;
+    /** The last sky worked out for a ticked place on the server: its level, day time and chunk. */
+    private static @Nullable Level hereLevel;
+    private static long hereTime, hereChunk;
+    private static Sky.@Nullable View here;
 
     private LocalSky() {
     }
@@ -81,9 +88,30 @@ public final class LocalSky {
         dayOfYear = source;
     }
 
-    /** Called from the client: the camera's time of day in a level, or NaN for vanilla's. */
-    public static void installClient(ToDoubleFunction<Level> cameraTimeOfDay) {
+    /** Called from the client: the camera's time of day in a level (NaN for vanilla's), and its whole sky. */
+    public static void installClient(ToDoubleFunction<Level> cameraTimeOfDay, Supplier<Sky.@Nullable View> cameraView) {
         client = cameraTimeOfDay;
+        clientView = cameraView;
+    }
+
+    /**
+     * The whole sky over the place being looked from: the ticked place on the server thread, the camera on the
+     * client's render thread; null anywhere else, or where the sun is not local. What other mods' skies turn by.
+     */
+    public static Sky.@Nullable View here() {
+        Level level = SkyContext.current();
+        if (level == null) return clientView.get();
+        Cache c = cache(level);
+        if (c.frame == null) return null;
+        long chunk = ChunkPos.asLong(SkyContext.x() >> 4, SkyContext.z() >> 4);
+        if (level != hereLevel || c.dayTime != hereTime || chunk != hereChunk || here == null) {
+            Geo.Position p = Geo.at(c.frame, (SkyContext.x() & ~15) + 8, 0, (SkyContext.z() & ~15) + 8);
+            here = Sky.view(c.moment, p.latitude(), p.longitude());
+            hereLevel = level;
+            hereTime = c.dayTime;
+            hereChunk = chunk;
+        }
+        return here;
     }
 
     /** Whether a level's sky is drawn over its type's sun and moon at all (whether or not the globe has its frame). */

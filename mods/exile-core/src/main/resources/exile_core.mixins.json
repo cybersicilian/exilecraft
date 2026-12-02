@@ -133,7 +133,9 @@
     "paint.SectionCompilerPaintMixin",
     "paint.BlockFaceCullPaintMixin",
     "paint.BlockEntityRenderDispatcherPaintMixin",
-    "paint.FallingBlockRendererPaintMixin"
+    "paint.FallingBlockRendererPaintMixin",
+    "sky.LevelRendererSkyMixin",
+    "sky.FogRendererSkyMixin"
   ],
   "injectors": {
     "defaultRequire": 1

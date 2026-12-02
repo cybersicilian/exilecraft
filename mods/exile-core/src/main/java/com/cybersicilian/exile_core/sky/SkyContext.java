@@ -43,6 +43,11 @@ public final class SkyContext {
         return depth > 0 && levels[depth - 1] == level && owner == Thread.currentThread();
     }
 
+    /** The level whose place is set on this thread, or null. */
+    static @Nullable Level current() {
+        return depth > 0 && owner == Thread.currentThread() ? levels[depth - 1] : null;
+    }
+
     static int x() {
         return xs[depth - 1];
     }

@@ -36,6 +36,7 @@ public final class FrontierClient {
     public static void clientSetup(net.neoforged.fml.event.lifecycle.FMLClientSetupEvent event) {
         com.cybersicilian.exile_frontier.wake.ReckoningBoardBlock.openScreen =
                 board -> net.minecraft.client.Minecraft.getInstance().setScreen(new ReckoningBoardScreen(board));
+        com.cybersicilian.exile_core.sky.client.ClientSky.hold(SandsTwilight.HOLD);
     }
 
     @SubscribeEvent
