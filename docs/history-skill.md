@@ -3,7 +3,7 @@
 Ian, 2026-12-01: "let's add a history skill that shows information about the history, both locally and globally, and
 fills it in on a timeline."
 
-History is an Odd jobs skill. It shows what the world has on record, and only as much of it as the character has
+History is a Scholar skill. It shows what the world has on record, and only as much of it as the character has
 learned. The record is Exile Legends' Chronicle (the sixty years of the Fall from the Founding Record, then everything
 since the Wake); the realms' own 300 years join it when they run in game
 ([#1726](https://github.com/cybersicilian/exilecraft/issues/1726), waits on #1421).

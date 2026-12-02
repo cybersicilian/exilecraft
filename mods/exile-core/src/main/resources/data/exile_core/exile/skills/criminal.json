@@ -1,0 +1,106 @@
+{
+  "skill": "criminal",
+  "area": "super",
+  "discovered": "New skill: Criminal. We saw nothing.",
+  "trained_by": "training any skill under it",
+  "stations": "None",
+  "groups": [
+    {
+      "id": "theft",
+      "name": "Theft",
+      "skills": [
+        "pickpocketing",
+        "burglary",
+        "lockpicking",
+        "grave_robbing",
+        "rustling",
+        "plundering"
+      ]
+    },
+    {
+      "id": "violence",
+      "name": "Violence",
+      "skills": [
+        "highway_robbery",
+        "arson",
+        "vandalism",
+        "intimidation"
+      ]
+    },
+    {
+      "id": "deceit",
+      "name": "Deceit",
+      "skills": [
+        "lying",
+        "disguise",
+        "forgery",
+        "bribery"
+      ]
+    },
+    {
+      "id": "racket",
+      "name": "Racket",
+      "skills": [
+        "fencing",
+        "smuggling",
+        "tax_evasion",
+        "doing_time"
+      ]
+    }
+  ],
+  "root": {
+    "name": "Criminal",
+    "text": "Free: names Criminal as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "criminal.learning",
+      "at99": 0.25,
+      "text": "Criminal skills train faster"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "a Criminal skill you find starts at level 5"
+    },
+    {
+      "level": 45,
+      "text": "a Criminal skill you find starts at level 10"
+    },
+    {
+      "level": 70,
+      "text": "a Criminal skill you find starts at level 15"
+    },
+    {
+      "level": 99,
+      "text": "a Criminal skill you find starts at level 20"
+    }
+  ],
+  "branches": [
+    {
+      "id": "mastery",
+      "name": "Mastery",
+      "nodes": [
+        {
+          "id": "soft_latch",
+          "name": "Soft Latch",
+          "text": "doors, gates and containers you open or shut make no vibration",
+          "level": 15
+        },
+        {
+          "id": "cut_and_run",
+          "name": "Cut and Run",
+          "text": "train a Criminal skill and you are off at a run for 6 seconds",
+          "level": 50
+        },
+        {
+          "id": "nobody_saw",
+          "name": "Nobody Saw a Thing",
+          "text": "train a Criminal skill while you sneak and every hostile within 16 blocks loses you for 5 seconds, or until you strike, once a minute",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

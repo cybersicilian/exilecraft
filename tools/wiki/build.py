@@ -1277,7 +1277,8 @@ def exile_dirs(name: str) -> list[Path]:
 
 
 def read_skills():
-    area_names = {"settle": "Settle", "make": "Make", "fight": "Fight"}
+    tables = [jload(f) or {} for d in exile_dirs("skills") for f in sorted(d.glob("*.json"))]
+    over = {s: j["skill"] for j in tables for g in j.get("groups", []) for s in g["skills"]}   # skill -> superskill
     xp_by_skill: dict[str, list] = defaultdict(list)
     for d in exile_dirs("skill_xp"):
         for f in sorted(d.glob("*.json")):
@@ -1290,19 +1291,23 @@ def read_skills():
                 for k, v in j.items():
                     if isinstance(v, dict) and v.get("skill"):
                         xp_by_skill[v["skill"]].append((k, v, f.stem))
-    for d in exile_dirs("skills"):
-        for f in sorted(d.glob("*.json")):
-            j = jload(f) or {}
-            sid = j.get("skill", f.stem)
+    for j in tables:
+        if j.get("skill"):
+            sid = j["skill"]
             name = j.get("root", {}).get("name") or pretty(sid)
-            area = area_names.get(j.get("area", ""), pretty(j.get("area", "")))
-            p = W.page(f"skill:{sid}", t=name, k="skill", m="exile_core", sub=area)
-            p["cat"].add(f"{area} skills")
-            W.add_ib(p, "Area", W.link(f"guide-skills", area))
+            above = over.get(sid)
+            sub = pretty(above) if above else "Superskill"
+            p = W.page(f"skill:{sid}", t=name, k="skill", m="exile_core", sub=sub)
+            p["cat"].add(f"{sub} skills" if above else "Superskills")
+            if above:
+                W.add_ib(p, "Superskill", W.link(f"skill:{above}", sub))
             W.add_ib(p, "Trained by", esc(j.get("trained_by", "")))
             W.add_ib(p, "Stations", esc(j.get("stations", "")))
             W.add_ib(p, "Levels", "1–99")
-            p["d"] = f"<p><b>{esc(name)}</b> is one of the seven <b>{esc(area)}</b> skills of Exile Core. It levels from 1 to 99 as you {esc(j.get('trained_by', 'use it').lower())}.</p>"
+            p["d"] = f"<p><b>{esc(name)}</b> is {'a superskill' if not above else f'a <b>{esc(sub)}</b> skill'} of Exile Core. It levels from 1 to 99 as you {esc(j.get('trained_by', 'use it').lower())}.</p>"
+            if j.get("groups"):
+                rows = "".join(f"<tr><th>{esc(g['name'])}</th><td>{', '.join(W.link(f'skill:{s}', pretty(s)) for s in g['skills'])}</td></tr>" for g in j["groups"])
+                W.add_sec(p, "Skills under it", f"<p>Gains a third of what each of these gains.</p><div class='tw'><table class='wt'><tbody>{rows}</tbody></table></div>")
             if j.get("bonuses"):
                 rows = "".join(f"<tr><td>{esc(b.get('text', b.get('stat')))}</td><td class='num'>+{round(b.get('at99', 0) * 100)}%</td></tr>" for b in j["bonuses"])
                 W.add_sec(p, "Flat bonuses", f"<p>Raw skill level grants these evenly from level 1, reaching the full value at 99.</p><div class='tw'><table class='wt'><thead><tr><th>Bonus</th><th>At 99</th></tr></thead><tbody>{rows}</tbody></table></div>")

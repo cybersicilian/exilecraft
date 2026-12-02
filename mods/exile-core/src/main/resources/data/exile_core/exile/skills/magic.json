@@ -1,0 +1,99 @@
+{
+  "skill": "magic",
+  "area": "super",
+  "discovered": "New skill: Magic. Please read the label first.",
+  "trained_by": "training any skill under it",
+  "stations": "None",
+  "groups": [
+    {
+      "id": "casting",
+      "name": "Casting",
+      "skills": [
+        "channeling",
+        "warding",
+        "summoning"
+      ]
+    },
+    {
+      "id": "resonance",
+      "name": "Resonance",
+      "skills": [
+        "arcana",
+        "enchanting"
+      ]
+    },
+    {
+      "id": "laboratory",
+      "name": "Laboratory",
+      "skills": [
+        "alchemy",
+        "chemistry"
+      ]
+    },
+    {
+      "id": "curses",
+      "name": "Curses",
+      "skills": [
+        "cursed",
+        "vampire",
+        "werewolf",
+        "lich"
+      ]
+    }
+  ],
+  "root": {
+    "name": "Magic",
+    "text": "Free: names Magic as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "magic.learning",
+      "at99": 0.25,
+      "text": "Magic skills train faster"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "a Magic skill you find starts at level 5"
+    },
+    {
+      "level": 45,
+      "text": "a Magic skill you find starts at level 10"
+    },
+    {
+      "level": 70,
+      "text": "a Magic skill you find starts at level 15"
+    },
+    {
+      "level": 99,
+      "text": "a Magic skill you find starts at level 20"
+    }
+  ],
+  "branches": [
+    {
+      "id": "mastery",
+      "name": "Mastery",
+      "nodes": [
+        {
+          "id": "backlash",
+          "name": "Backlash",
+          "text": "a spell that hurts you hurts its caster a quarter as much",
+          "level": 15
+        },
+        {
+          "id": "unbind",
+          "name": "Unbind",
+          "text": "your spells strip one good effect from what they hit",
+          "level": 50
+        },
+        {
+          "id": "steal_blessing",
+          "name": "Steal Blessing",
+          "text": "the effect your spell strips becomes yours, for up to 30 seconds",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

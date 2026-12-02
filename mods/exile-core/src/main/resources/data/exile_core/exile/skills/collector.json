@@ -1,0 +1,83 @@
+{
+  "skill": "collector",
+  "area": "super",
+  "discovered": "New skill: Collector. You'll need a bigger shelf.",
+  "trained_by": "training any skill under it",
+  "stations": "None",
+  "groups": [
+    {
+      "id": "finds",
+      "name": "Finds",
+      "skills": [
+        "rummaging",
+        "looting",
+        "digging"
+      ]
+    },
+    {
+      "id": "keeping",
+      "name": "Keeping",
+      "skills": [
+        "hoarding",
+        "curating",
+        "hats",
+        "photography"
+      ]
+    }
+  ],
+  "root": {
+    "name": "Collector",
+    "text": "Free: names Collector as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "collector.learning",
+      "at99": 0.25,
+      "text": "Collector skills train faster"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "a Collector skill you find starts at level 5"
+    },
+    {
+      "level": 45,
+      "text": "a Collector skill you find starts at level 10"
+    },
+    {
+      "level": 70,
+      "text": "a Collector skill you find starts at level 15"
+    },
+    {
+      "level": 99,
+      "text": "a Collector skill you find starts at level 20"
+    }
+  ],
+  "branches": [
+    {
+      "id": "mastery",
+      "name": "Mastery",
+      "nodes": [
+        {
+          "id": "eye_for_it",
+          "name": "Eye for It",
+          "text": "a kind of thing you have never picked up glows when it falls within 16 blocks",
+          "level": 15
+        },
+        {
+          "id": "clear_the_shelves",
+          "name": "Clear the Shelves",
+          "text": "break a chest or barrel and what is in it comes to you first",
+          "level": 50
+        },
+        {
+          "id": "handle_with_care",
+          "name": "Handle with Care",
+          "text": "what you drop lies for an hour, and fire, lava and blasts can't touch it",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "skill": "artisan",
+  "area": "super",
+  "discovered": "New skill: Artisan. It's meant to look like that.",
+  "trained_by": "training any skill under it",
+  "stations": "None",
+  "groups": [
+    {
+      "id": "forge",
+      "name": "Forge",
+      "skills": [
+        "smithing",
+        "gunsmithing"
+      ]
+    },
+    {
+      "id": "kitchen",
+      "name": "Kitchen",
+      "skills": [
+        "cooking",
+        "fermentation",
+        "preserving"
+      ]
+    },
+    {
+      "id": "handicraft",
+      "name": "Handicraft",
+      "skills": [
+        "tailoring",
+        "dyeing",
+        "pottery",
+        "gemcutting"
+      ]
+    }
+  ],
+  "root": {
+    "name": "Artisan",
+    "text": "Free: names Artisan as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "artisan.learning",
+      "at99": 0.25,
+      "text": "Artisan skills train faster"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "an Artisan skill you find starts at level 5"
+    },
+    {
+      "level": 45,
+      "text": "an Artisan skill you find starts at level 10"
+    },
+    {
+      "level": 70,
+      "text": "an Artisan skill you find starts at level 15"
+    },
+    {
+      "level": 99,
+      "text": "an Artisan skill you find starts at level 20"
+    }
+  ],
+  "branches": [
+    {
+      "id": "mastery",
+      "name": "Mastery",
+      "nodes": [
+        {
+          "id": "absorbed",
+          "name": "Absorbed in the Work",
+          "text": "foes more than 4 blocks off take no notice of you while you have a station open",
+          "level": 15
+        },
+        {
+          "id": "in_the_swing",
+          "name": "In the Swing",
+          "text": "train Artisan skills five times without walking off and you have Haste for a minute",
+          "level": 50
+        },
+        {
+          "id": "full_workshop",
+          "name": "Full Workshop",
+          "text": "In the Swing gives Haste to everyone within 8 blocks",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

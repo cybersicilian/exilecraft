@@ -105,6 +105,8 @@ public final class ExileCore {
         com.cybersicilian.exile_core.skills.Fishing.init(modBus);
         com.cybersicilian.exile_core.food.ExileFood.init(modBus);
         com.cybersicilian.exile_core.hints.ExileHints.init(modBus, container);
+        com.cybersicilian.exile_core.recipes.Met.init(modBus);
+        com.cybersicilian.exile_core.recipes.found.Found.init(modBus);
         com.cybersicilian.exile_core.kit.StarterKits.init(modBus);
         com.cybersicilian.exile_core.power.ExilePower.init(modBus, container);
         com.cybersicilian.exile_core.budget.StateCensus.init();
@@ -183,6 +185,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.event.CrimeActs.init(game);   // the crime skills that need no law (#1501)
         game.register(new SkillEffects());
         game.register(new com.cybersicilian.exile_core.skills.SkillPassives());
+        com.cybersicilian.exile_core.skills.superskill.SuperPerks.init(game);   // docs/progression/superskills.md
         com.cybersicilian.exile_core.world.DimensionLocks.init(game);
         com.cybersicilian.exile_core.event.MobLevels.init(game);
         com.cybersicilian.exile_core.skills.PerkUses.init();

@@ -7,6 +7,7 @@ import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.kit.StarterKits;
 import com.cybersicilian.exile_core.skills.SkillTable;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.random.RandomGenerator;
@@ -19,7 +20,10 @@ public final class BackgroundPick {
     /** Gives the player the background, its head start, its kit and its boon; false when they already have one. */
     public static boolean take(ServerPlayer p, Background b) {
         RandomGenerator rng = ThreadLocalRandom.current();
-        if (!ExileXp.of(p).progress().chooseBackground(b, b.draw(List.of(Skill.values()), rng))) return false;
+        Progress progress = ExileXp.of(p).progress();
+        List<Skill> pool = Arrays.stream(Skill.values()).filter(s -> !s.isSuper()).toList();
+        if (!progress.chooseBackground(b, b.draw(pool, rng))) return false;
+        SkillTable.tree().seed(progress);   // the superskills over its head start
         Background kit = b;
         if (b.draws()) {   // what an unremembered life left in its hands was some other one's
             List<Background> others = SkillTable.backgrounds().values().stream().filter(o -> !o.draws()).toList();

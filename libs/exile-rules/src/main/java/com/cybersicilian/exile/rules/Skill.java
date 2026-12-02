@@ -21,11 +21,11 @@ import java.util.regex.Pattern;
 public final class Skill implements Comparable<Skill> {
     /**
      * Settle: gathering, exploring, trading, moving. Make: crafting, cooking, brewing, building, sewing. Fight:
-     * weapons, spells, constructs, armour, songs. Odd: the niche skills, which sit in no area (areas only ever
-     * grouped the visible list).
+     * weapons, spells, constructs, armour, songs. Odd: the niche skills, which sit in no area. Super: a superskill,
+     * which other skills nest under ({@link SkillTree}: it groups the visible list).
      */
     public enum Area {
-        SETTLE, MAKE, FIGHT, ODD;
+        SETTLE, MAKE, FIGHT, ODD, SUPER;
 
         public String id() { return name().toLowerCase(Locale.ROOT); }
 
@@ -193,6 +193,9 @@ public final class Skill implements Comparable<Skill> {
 
     /** The Fight skills (weapons, spells, constructs, armour, songs): the ones monster level gaps scale. */
     public boolean isCombat() { return area == Area.FIGHT; }
+
+    /** Whether other skills nest under this one (a superskill): nothing trains it but their XP. */
+    public boolean isSuper() { return area == Area.SUPER; }
 
     @Override
     public int compareTo(Skill o) { return Integer.compare(order, o.order); }

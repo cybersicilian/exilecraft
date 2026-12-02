@@ -5575,6 +5575,25 @@ need some love", and "the body should change depending on what species you are".
    The HUD's small figure is the same for everyone.
 6. **The effects on you stand on the Body page** as the inventory tray draws them.
 
+## Superskills (2026-12-02)
+
+Ian, 2 Dec: "There should be 'superskills' that nest smaller skills together logically that also gain XP and have perks.
+Things like Combat, Magic, Naturalist, Collector, Architect, Criminal, etc.", then "skills should logically be grouped
+together as well underneath these superskills". Built as [superskills.md](superskills.md). Calls made with defaults:
+
+1. **Twelve**: Ian's six (Combat, Magic, Naturalist, Collector, Architect, Criminal), and Wayfarer, Survivor, Artisan,
+   Industrialist, Scholar and Socialite for what those six can't hold. Each skill nests once, so a skill with two homes
+   (Arcana, Hunting, Performance) sits where it is trained most. Option: let a skill feed two superskills, a sixth each.
+2. **A superskill gains a third of what its skills gain, and nothing else trains it.** So one skill alone leads its
+   superskill, and breadth carries it past any one of them. Option: a half, or only the skills' level-ups.
+3. **It pays in learning, not power**: up to +25% XP under it, and a head start for a skill found late. A combat bonus on
+   top of the weapon skills' own would make the superskill a second bar to fill. Option: the bonus as one verb instead.
+4. **Three perks, at 15, 50 and 90**, where a skill has five to fifteen, because the draft already deals from 130 skills.
+   Each needs two of its skills, or a friend, to pay off.
+5. **Its level-ups feed the character level** like any skill's, so a broad character levels a little faster. Option: no
+   character XP from superskills.
+6. **The four areas are gone from the pages.** Skills is one page of the Ledger, by superskill and group.
+
 ## Rooms read by quality and aesthetics (2026-12-02)
 
 Ian, 2 Dec: "We need a better UI for rooms; and quality and aesthetics", then "Aesthetics should be assessed by a

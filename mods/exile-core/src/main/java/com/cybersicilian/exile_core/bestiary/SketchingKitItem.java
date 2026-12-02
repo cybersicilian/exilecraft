@@ -40,16 +40,20 @@ public final class SketchingKitItem extends Item {
         return InteractionResultHolder.success(stack);
     }
 
-    /** The living creature the player is looking at within reach, with no block in the way. */
+    /** The living creature the player is looking at within the kit's reach, with no block in the way. */
     static LivingEntity target(ServerPlayer player) {
-        double reach = BestiaryConfig.sketchReach();
+        return sighted(player, BestiaryConfig.sketchReach(), e -> !(e instanceof Player));
+    }
+
+    /** The living creature of {@code kind} the player is looking at within {@code reach}, with no block in the way, or null. */
+    public static LivingEntity sighted(ServerPlayer player, double reach, java.util.function.Predicate<Entity> kind) {
         Vec3 eye = player.getEyePosition();
         Vec3 end = eye.add(player.getLookAngle().scale(reach));
         double wall = player.level().clip(new ClipContext(eye, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player))
                 .getLocation().distanceToSqr(eye);
         AABB box = player.getBoundingBox().expandTowards(player.getLookAngle().scale(reach)).inflate(1.0);
         EntityHitResult hit = ProjectileUtil.getEntityHitResult(player, eye, end, box,
-                e -> e instanceof LivingEntity && !(e instanceof Player) && !e.isSpectator() && e.isPickable(), reach * reach);
+                e -> e instanceof LivingEntity && kind.test(e) && !e.isSpectator() && e.isPickable(), reach * reach);
         if (hit == null || hit.getType() != HitResult.Type.ENTITY) return null;
         Entity found = hit.getEntity();
         return found instanceof LivingEntity living && hit.getLocation().distanceToSqr(eye) <= wall ? living : null;

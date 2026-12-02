@@ -11,23 +11,25 @@ import com.cybersicilian.exile.rules.Perks;
 import com.cybersicilian.exile.rules.Progress;
 import com.cybersicilian.exile.rules.RoomClimate;
 import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile.rules.SkillTree;
 import com.cybersicilian.exile.rules.Stomach;
 import com.cybersicilian.exile.rules.XpCurve;
-import com.cybersicilian.exile_core.bestiary.Bestiary;
 import com.cybersicilian.exile.rules.character.Species;
+import com.cybersicilian.exile_core.bestiary.Bestiary;
 import com.cybersicilian.exile_core.bestiary.BestiaryView;
 import com.cybersicilian.exile_core.bestiary.SpecimenView;
 import com.cybersicilian.exile_core.bestiary.Specimens;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.data.PlayerData;
-import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.house.HouseData;
+import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.skills.SkillDraft;
 import com.cybersicilian.exile_core.skills.SkillTable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import javax.annotation.Nullable;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
@@ -66,8 +68,12 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
     /** A perk the player took, or was dealt and passed over (glimpsed). */
     public record PerkLine(String id, String name, String text, boolean taken) {}
 
-    /** unlocks: only the ones reached. nextUnlock: the level of the next one, or 0 when none is left. */
-    public record SkillPage(Skill skill, int level, long xp, long from, long to, int legendary, boolean canLegendary,
+    /**
+     * over and group: the superskill it nests under (null for none, or a superskill itself) and its group's name there.
+     * unlocks: only the ones reached. nextUnlock: the level of the next one, or 0 when none is left.
+     */
+    public record SkillPage(Skill skill, @Nullable Skill over, String group, int level, long xp, long from, long to,
+                            int legendary, boolean canLegendary,
                             String trainedBy, String stations, List<Bonus> bonuses, List<Unlock> unlocks,
                             int nextUnlock, List<PerkLine> perks) {
         public int taken() { return (int) perks.stream().filter(PerkLine::taken).count(); }
@@ -177,12 +183,16 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
         t.put("offer", offer);
 
         ListTag skills = new ListTag();
-        for (Skill s : Skill.values()) {
-            if (!p.discovered(s) || !com.cybersicilian.exile_core.forms.Forms.visible(player, s)) continue;   // a form's tree shows with the form
+        SkillTree tree = SkillTable.tree();
+        for (Skill s : tree.ordered(List.of(Skill.values()))) {
+            boolean found = p.discovered(s) || tree.under(s).stream().anyMatch(p::discovered);
+            if (!found || !com.cybersicilian.exile_core.forms.Forms.visible(player, s)) continue;   // a form's tree shows with the form
             CompoundTag k = new CompoundTag();
             int lvl = p.level(s);
             k.putString("id", s.id());
             k.putString("area", s.area().id());   // a data skill registers on the client from this
+            tree.over(s).ifPresent(over -> k.putString("over", over.id()));
+            tree.group(s).ifPresent(g -> k.putString("group", g.name()));
             k.putInt("level", lvl);
             k.putLong("xp", p.xp(s));
             k.putLong("from", XpCurve.xpForLevel(lvl));
@@ -396,9 +406,10 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
         ListTag sl = t.getList("skills", Tag.TAG_COMPOUND);
         for (int i = 0; i < sl.size(); i++) {
             CompoundTag k = sl.getCompound(i);
-            Skill s;
+            Skill s, over;
             try {
                 s = Skill.of(k.getString("id"), Skill.Area.byId(k.getString("area")));
+                over = k.contains("over") ? Skill.of(k.getString("over"), Skill.Area.SUPER) : null;
             } catch (IllegalArgumentException bad) {
                 continue;
             }
@@ -417,7 +428,7 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
                 CompoundTag pt = pl.getCompound(j);
                 perks.add(new PerkLine(pt.getString("id"), pt.getString("name"), pt.getString("text"), pt.getBoolean("taken")));
             }
-            skills.add(new SkillPage(s, k.getInt("level"), k.getLong("xp"), k.getLong("from"), k.getLong("to"),
+            skills.add(new SkillPage(s, over, k.getString("group"), k.getInt("level"), k.getLong("xp"), k.getLong("from"), k.getLong("to"),
                     k.getInt("legendary"), k.getBoolean("can_legendary"), k.getString("trained_by"),
                     k.getString("stations"), bonuses, unlocks, k.getInt("next_unlock"), perks));
         }

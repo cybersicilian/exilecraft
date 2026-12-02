@@ -18,6 +18,7 @@ import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.BlockItem;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
@@ -34,6 +35,9 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 public final class SkillEffects {
     static final ResourceLocation MOVE = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "agility_speed");
     static final ResourceLocation ATTACK = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "weapon_class_speed");
+    static final ResourceLocation REACH = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "architect_builders_reach");
+    /** Builder's Reach: how much farther a block in hand goes down, in blocks. */
+    static final double BUILDERS_REACH = 2;
     static final ResourceLocation ULTIMINE = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "mining_ultimine_range");
     /** FTB Ultimine's per-player addition to its configured block cap; absent without the mod. */
     private static final ResourceLocation ULTIMINE_BLOCKS = ResourceLocation.fromNamespaceAndPath("ftbultimine", "max_blocks_modifier");
@@ -80,6 +84,8 @@ public final class SkillEffects {
         set(p.getAttribute(Attributes.MOVEMENT_SPEED), MOVE, ExileSkills.bonus(p, "agility.move_speed"));
         Skill weapon = CombatEvents.classOf(p.getMainHandItem());
         set(p.getAttribute(Attributes.ATTACK_SPEED), ATTACK, weapon == null ? 0 : ExileSkills.bonus(p, weapon.id() + ".attack_speed"));
+        boolean building = p.getMainHandItem().getItem() instanceof BlockItem && ExileSkills.has(p, "architect.builders_reach");
+        set(p.getAttribute(Attributes.BLOCK_INTERACTION_RANGE), REACH, building ? BUILDERS_REACH : 0, AttributeModifier.Operation.ADD_VALUE);
         BuiltInRegistries.ATTRIBUTE.getHolder(ULTIMINE_BLOCKS).ifPresent(a -> ultimine(p, a));
         // Iron's Spells' own attributes, absent without it: cast time, and its summons' damage (#744).
         BuiltInRegistries.ATTRIBUTE.getHolder(IRONS_CAST_TIME).ifPresent(a -> set(p.getAttribute(a), CAST_SPEED, ExileSkills.bonus(p, "channeling.cast_speed")));

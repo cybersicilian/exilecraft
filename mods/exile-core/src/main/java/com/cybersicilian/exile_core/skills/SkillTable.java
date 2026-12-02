@@ -4,11 +4,13 @@ import com.cybersicilian.exile.rules.Background;
 import com.cybersicilian.exile.rules.Feats;
 import com.cybersicilian.exile.rules.Perks;
 import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile.rules.SkillTree;
 import com.cybersicilian.exile_core.ExileCore;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -22,6 +24,8 @@ import net.minecraft.util.profiling.ProfilerFiller;
  * The skills table (Skills and perks tab), from {@code data/<ns>/exile/skills/<skill>.json}: each skill's flat bonuses
  * at 99, fixed unlocks and perk constellation (a free root plus three branches of five nodes at 15, 30, 50, 70, 90;
  * a branch's first node needs the root, each later one the node before it). Node ids are {@code <skill>.<node>}.
+ * A file with {@code "groups"} is a superskill's (area {@code super}): the skills that nest under it, group by group
+ * ({@link #tree()}, docs/progression/superskills.md); its perks are one branch of three.
  * Backgrounds come from {@code data/<ns>/exile/backgrounds/*.json} and feats from {@code data/<ns>/exile/feats/*.json};
  * what each looks like is drawn by tools/skills/skill_icons.py. Players never see the constellations: they
  * decide what the level-up draft may deal ({@link SkillDraft}).
@@ -34,11 +38,12 @@ public final class SkillTable {
     /**
      * One skill's table. {@code grants} are counts some perk nodes add (node id to {grant to amount}), from a node's
      * optional {@code "grants"} object: e.g. a pockets node grants {@code inventory.rows: 1}. {@code discovered} is the
-     * line the Ledger shows when the skill is first trained (a niche skill's announcement), or "".
+     * line the Ledger shows when the skill is first trained (a niche skill's announcement), or "". {@code groups} are
+     * the skills nested under a superskill; empty for any other.
      */
     public record Def(Skill skill, String trainedBy, String stations, Map<String, Double> bonuses,
                       Map<String, String> bonusText, List<Unlock> unlocks, Perks.Constellation constellation,
-                      Map<String, Map<String, Integer>> grants, String discovered) {}
+                      Map<String, Map<String, Integer>> grants, String discovered, List<SkillTree.Group> groups) {}
 
     public static final Skills SKILLS = new Skills();
     public static final Backgrounds BACKGROUNDS = new Backgrounds();
@@ -46,6 +51,7 @@ public final class SkillTable {
 
     /** Replaced whole on each reload, so readers on other threads see one table or the next, never half of one. */
     private static volatile Map<Skill, Def> DEFS = Map.of();
+    private static volatile SkillTree TREE = SkillTree.EMPTY;
     private static final Map<String, Background> BG = new LinkedHashMap<>();
     /** Each background's kit, as item stacks still in JSON (kit.StarterKits). */
     private static final Map<String, List<JsonElement>> KITS = new LinkedHashMap<>();
@@ -54,6 +60,9 @@ public final class SkillTable {
     private SkillTable() {}
 
     public static Optional<Def> def(Skill s) { return Optional.ofNullable(DEFS.get(s)); }
+
+    /** Which skills nest under which superskill. */
+    public static SkillTree tree() { return TREE; }
 
     public static Optional<Perks.Constellation> constellation(Skill s) { return def(s).map(Def::constellation); }
 
@@ -117,9 +126,28 @@ public final class SkillTable {
                 }
             });
             DEFS = java.util.Collections.unmodifiableMap(defs);
+            TREE = tree(defs);
             for (Skill s : Skill.core()) if (!defs.containsKey(s)) ExileCore.LOGGER.error("Skill {} has no skills table entry", s.id());
             ExileCore.LOGGER.info("Exile Core: {} skills ({} core), {} perk nodes", defs.size(),
                     defs.keySet().stream().filter(Skill::isCore).count(), defs.values().stream().mapToInt(d -> d.constellation().nodes().size()).sum());
+        }
+
+        /** The superskills of {@code defs} by id, with an error for each skill nested nowhere or not a skill. */
+        private static SkillTree tree(Map<Skill, Def> defs) {
+            SkillTree tree;
+            try {
+                tree = SkillTree.of(defs.values().stream().filter(d -> !d.groups().isEmpty())
+                        .sorted(Comparator.comparing(d -> d.skill().id()))
+                        .map(d -> new SkillTree.Superskill(d.skill(), d.groups())).toList());
+            } catch (IllegalArgumentException ex) {
+                ExileCore.LOGGER.error("Bad superskills: {}", ex.getMessage());
+                return SkillTree.EMPTY;
+            }
+            for (Skill s : tree.loose(defs.keySet())) ExileCore.LOGGER.error("Skill {} is under no superskill", s.id());
+            for (SkillTree.Superskill s : tree.superskills()) {
+                for (Skill n : s.skills()) if (!defs.containsKey(n)) ExileCore.LOGGER.error("Superskill {} holds {}, which has no skills table entry", s.skill(), n);
+            }
+            return tree;
         }
 
         static Def parse(JsonObject o) {
@@ -163,8 +191,15 @@ public final class SkillTable {
                     previous = id;
                 }
             }
+            List<SkillTree.Group> groups = new ArrayList<>();
+            if (o.has("groups")) for (JsonElement e : o.getAsJsonArray("groups")) {
+                JsonObject g = e.getAsJsonObject();
+                List<Skill> nested = new ArrayList<>();
+                for (JsonElement n : g.getAsJsonArray("skills")) nested.add(Skill.named(n.getAsString()));
+                groups.add(new SkillTree.Group(g.get("id").getAsString(), g.get("name").getAsString(), nested));
+            }
             return new Def(skill, str(o, "trained_by"), str(o, "stations"), bonuses, bonusText, unlocks,
-                    new Perks.Constellation(skill, nodes), Map.copyOf(grants), str(o, "discovered"));
+                    new Perks.Constellation(skill, nodes), Map.copyOf(grants), str(o, "discovered"), List.copyOf(groups));
         }
 
         private static String str(JsonObject o, String k) { return o.has(k) ? o.get(k).getAsString() : ""; }
