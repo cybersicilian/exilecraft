@@ -240,7 +240,7 @@ lineage and notes are the Bestiary's (`StudyInk`, `PlateNotes`, `PlateInk`), and
 - **Tables** (`tools/bestiary/`): `flora.csv` (`ids`, `name`, `kind`, `taxon`, `found`; one page for a taxon),
   `minerals.csv` (a gem's blanks come from `docs/progression/gems.json`), `cabinet.csv` (`id`, `habits`, `account`) and
   `cabinet_notes.csv` (`of`, `part`, `term`, `note`; `of` is a page, or a genus, family, class or kind for a note they
-  share). `gen_cabinet.py` writes the book files and `assets/exile_cabinet/lang/en_us.json`, and leaves out an item the
+  share; `term` is a plain, shared name, as in `anatomy.csv`). `gen_cabinet.py` writes the book files and `assets/exile_cabinet/lang/en_us.json`, and leaves out an item the
   ledger cuts, hides or merges. `--check` fails on a stale file, a page without words or three notes, or talk of drops.
   The accounts follow the Bestiary's voice rules above.
 
