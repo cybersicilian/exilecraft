@@ -10,6 +10,7 @@ import java.util.UUID;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -18,7 +19,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 /**
  * #80's done-criterion in a dev world with First Aid loaded: starving hurts the torso alone, and a healing flask heals
  * the most hurt part it treats (head or torso), never a limb. A fake player stands in, as in
- * {@code survey/MovementAndSicknessGameTest}. Passes trivially without First Aid (no part health to read).
+ * {@code survey/MovementAndSicknessGameTest}. Without First Aid there is no part health and both pass at once.
  */
 @GameTestHolder(ExileCore.MODID)
 @PrefixGameTestTemplate(false)
@@ -29,14 +30,19 @@ public final class BodyCallersGameTest {
         return FakePlayerFactory.get(helper.getLevel(), new GameProfile(UUID.randomUUID(), name));
     }
 
+    /** True (and the test done) when there is no part health: fine without First Aid, a failure with it. */
+    private static boolean noBody(GameTestHelper helper, BodyHealth body) {
+        if (body != null) return false;
+        helper.assertFalse(ModList.get().isLoaded("firstaid"), "First Aid is loaded but the player has no part health");
+        helper.succeed();
+        return true;
+    }
+
     @GameTest(template = "empty")
     public static void starvingHurtsTheTorso(GameTestHelper helper) {
         ServerPlayer p = player(helper, "exile_test_80_starve");
         BodyHealth before = ExileBody.health(p);
-        if (before == null) {
-            helper.succeed();
-            return;
-        }
+        if (noBody(helper, before)) return;
         StarvingEvent starving = NeoForge.EVENT_BUS.post(new StarvingEvent(p, 2f, 60));
         helper.assertTrue(starving.isCanceled(), "the body takes starving over");
         BodyHealth after = ExileBody.health(p);
@@ -51,10 +57,7 @@ public final class BodyCallersGameTest {
     @GameTest(template = "empty")
     public static void aFlaskHealsTheHeadOrTorso(GameTestHelper helper) {
         ServerPlayer p = player(helper, "exile_test_80_flask");
-        if (ExileBody.health(p) == null) {
-            helper.succeed();
-            return;
-        }
+        if (noBody(helper, ExileBody.health(p))) return;
         ExileBody.hurt(p, BodyPart.HEAD, 2f, HitLocator.Kind.DIRECTIONAL);
         ExileBody.hurt(p, BodyPart.LEFT_ARM, 2f, HitLocator.Kind.DIRECTIONAL);
         BodyHealth hurt = ExileBody.health(p);
