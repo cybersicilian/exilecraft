@@ -189,6 +189,7 @@
       "phases": [
         {
           "commands": [
+            "@cursor 0 112",
             "@key down"
           ],
           "wait_ticks": 30
