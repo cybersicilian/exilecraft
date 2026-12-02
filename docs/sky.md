@@ -110,6 +110,19 @@ Serene Seasons) gives a `LocalSeason`: `month`, `season`, `dayOfYear`, `hemisphe
 - **Holds**: a place can hold the sun at one height for the camera, turning the whole sky up or down the sun's
   vertical circle (`ClientSky.hold`). The Scintillant Sands hold it 2.9° down, eternal dusk; the server's day goes on.
 
+## Dawn mist and rainbows (#1784)
+
+- **Dawn mist** lies in low ground (the ground 12 blocks round you against the ground 56 blocks round) from first
+  light until the sun stands about 16° up, where the biome is humid and the air cool; rain in the last twenty minutes
+  makes drier country misty too. Vanilla's fog closes round an eye in it; Exile Lantern draws it per pixel under its top,
+  so from a hill it lies in the valley (uniform `exileMist`: thickness, top). It is only ever nearer than the fog already
+  there. Better Clouds and the cloud deck draw above it.
+- **A rainbow** stands 42° round the point opposite the local sun for about four and a half minutes after rain stops over
+  you, while the sun is up and under 42°. The server tells a client when rain starts and stops (`RainSync`), because
+  storms are local.
+- Rules: `libs/exile-rules` `weather/DawnMist` and `weather/Rainbow` (`DawnMistRainbowTest`). Drawing: Exile Wilderness
+  `client/sky/DawnMistClient`, `client/sky/RainbowClient`. The mist reads sixteen heights a second, and only at dawn.
+
 ## Where the code lives
 
 - `libs/exile-rules` `sky/`: `Sky` (the planet, calibration, views, time of day, waking), `SkyCalibration` (Earth's
