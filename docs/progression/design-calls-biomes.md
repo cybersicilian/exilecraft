@@ -46,3 +46,21 @@ still preserving expansiveness and immersiveness".
    eleven placed by surface climate), 6 sub-biomes and 18 more microbiomes (30 in all), with the ten drafted first.
 9. **Trees:** a Dynamic Trees species counts as a biome's one block family (the Cork Dehesa's cork oak). Otherwise
    the catalogue reuses the pack's trees.
+10. **The ten's ground (#1659):** each shares the ground its design reads as: Blackmoss Fen swamp, Heathmoor windswept
+    hills, Fogwood taiga, Banded Scarps badlands, Saltcrust Flats and the Stormglass Erg desert, Sinkwater Karst
+    jungle, Smokewater Hollows snowy taiga, Tusk Steppe snowy plains (cold and dry, so it gets frozen ground without
+    snow at its own temperature), Stonewood Barrens wooded badlands (the high plateau). All are land, not mountain.
+11. **Heather is Prismheath.** The built dye plant is a heather tuft homed in Heathmoor, so a second heather block
+    would repeat it (rule 1). Heathmoor's purple comes from allium and lilac; heather honey, if wanted, is a bee
+    variety keyed to Prismheath (genomics), not a new plant.
+12. **Sphagnum is cut.** Its one verb was the First Aid bandage's dressing, and First Aid's bandage is cut (the pack's
+    bandage is Exile Core's, paper and string). The fen's mats are moss blocks.
+13. **Salt:** the flats' "rock salt" is Expanded Delight's salt ore (already the pack's first salt, #169), under a
+    crust; the crust is new (its own block, waiting on art), and calcite stands in for it, grinding to Exile Core's
+    rock salt as a salt lick's does. One salt still: every salt item ends in ChemLib's sodium chloride.
+14. **Fulgurite is Immersive Weathering's**, which forms where lightning strikes sand (one mod per job). The Erg's
+    part is more lightning, not a block.
+15. **No coal seam.** The Scarps' dark band is deepslate and tuff: ore placement stays exile-ores' (its coal row).
+    Limestone is Create's (Quark's limestone is off); jasper and shale are Quark's.
+16. **Not guaranteed yet.** Blackmoss Fen and Saltcrust Flats join their rings' `guaranteed` lists when peat and the
+    salt crust land, since only then do they gate a material found nowhere else.

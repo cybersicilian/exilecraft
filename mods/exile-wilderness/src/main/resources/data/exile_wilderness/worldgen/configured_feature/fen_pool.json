@@ -1,0 +1,64 @@
+{
+  "type": "exile_wilderness:landform",
+  "config": {
+    "shape": "bowl",
+    "radius": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 3,
+      "max_inclusive": 6
+    },
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 2,
+      "max_inclusive": 3
+    },
+    "body": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 3,
+          "data": {
+            "Name": "minecraft:mud"
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "Name": "minecraft:coarse_dirt"
+          }
+        }
+      ]
+    },
+    "inner": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:mud"
+      }
+    },
+    "fluid": {
+      "Name": "minecraft:water",
+      "Properties": {
+        "level": "0"
+      }
+    },
+    "dressing": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 3,
+          "data": {
+            "Name": "minecraft:moss_carpet"
+          }
+        },
+        {
+          "weight": 1,
+          "data": {
+            "Name": "exile_wilderness:rush"
+          }
+        }
+      ]
+    },
+    "dressing_chance": 0.4,
+    "site": "kettle_pond"
+  }
+}

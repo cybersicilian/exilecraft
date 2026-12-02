@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "naturalist"
+    }
+  ],
+  "type": "neoforge:add_spawns",
+  "biomes": "exile_wilderness:stonewood_barrens",
+  "spawners": [
+    {
+      "type": "naturalist:vulture",
+      "maxCount": 2,
+      "minCount": 1,
+      "weight": 4
+    },
+    {
+      "type": "naturalist:lizard",
+      "maxCount": 2,
+      "minCount": 1,
+      "weight": 6
+    }
+  ]
+}

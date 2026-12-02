@@ -1,7 +1,7 @@
 {
   "_doc": "The Hollowed dominion's citadel (docs/capitals.md): rings of war-camp round the Hollow Spire. Every room is judged by Jev (tools/capitals/jev_rooms.py) and items it added say so in 'by'.",
   "culture": "hollowed",
-  "titles": ["%s, Citadel of the Hollow Star", "The Hollow Seat of %s", "Black %s"],
+  "titles": ["%s, Citadel of the Hollow Star", "Hollow Seat of %s", "Black %s"],
   "brief": "The Hollowed are illager raiders who serve the Hollow Star that fell at the Starfall. Their dominion's citadel is a war-camp hardened into a city: blackened dark oak and deepslate, polished blackstone for the Spire, iron bars and chain, black and grey banners of the Star, soul-fire braziers instead of honest lamps. Cells for captives, pens for ravagers, plunder stacked in storehouses, a shrine where evokers serve the Star. Grim, crowded, ordered for war.",
   "radius": 74,
   "target": 52,

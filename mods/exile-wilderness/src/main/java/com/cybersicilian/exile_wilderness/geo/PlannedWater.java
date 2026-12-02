@@ -24,14 +24,16 @@ final class PlannedWater {
     private final long seed;
     private final Cells cells;
     private final Voices voices;
+    private final NameBook names;
     private final Supplier<Watercourses> source;
     private final Map<Long, WaterBody> made = new ConcurrentHashMap<>();
     private volatile Watercourses current;
 
-    PlannedWater(long seed, Cells cells, Voices voices, Supplier<Watercourses> source) {
+    PlannedWater(long seed, Cells cells, Voices voices, Supplier<Watercourses> source, NameBook names) {
         this.seed = seed;
         this.cells = cells;
         this.voices = voices;
+        this.names = names;
         this.source = source;
     }
 
@@ -103,8 +105,9 @@ final class PlannedWater {
         WaterBody.Kind kind = r.kind();
         long h = Seeded.hash(seed, s.anchorX(), s.anchorZ(), 0x3A7E + kind.ordinal());
         Voice voice = voices.forRing(cells.ringName(cells.ringOf(cells.cellAt(s.anchorX(), s.anchorZ()))), h);
-        String stem = voice.word("stem", Seeded.mix(h, 1));
-        String name = voices.name(voice, kind.id, stem, Seeded.mix(h, 2));
+        NameBook.Named named = names.claim("water:" + id + ":" + kind.id, voices.draws(voice, kind.id, h));
+        String stem = named.stem();
+        String name = named.name();
         int step = Watercourses.STEP;
         long[] keys = IntStream.range(0, s.xs().length)
                 .mapToLong(k -> Seeded.pack(Math.floorDiv(s.xs()[k] + step / 2, step), Math.floorDiv(s.zs()[k] + step / 2, step)))

@@ -1,6 +1,10 @@
 {
   "values": [
     {
+      "id": "exile_wilderness:stonewood_barrens",
+      "required": false
+    },
+    {
       "id": "terralith:stony_spires",
       "required": false
     },

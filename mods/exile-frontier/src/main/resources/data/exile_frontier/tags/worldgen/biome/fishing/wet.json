@@ -56,6 +56,22 @@
     {
       "id": "exile_frontier:verdigris_wilds",
       "required": false
+    },
+    {
+      "id": "exile_wilderness:blackmoss_fen",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:sinkwater_karst",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:fen",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:marshland",
+      "required": false
     }
   ]
 }

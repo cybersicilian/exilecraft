@@ -9,7 +9,10 @@ Realms 2 (#1420) and appear when holdings exist in the world.
 (`.json`), plus `viewer.html`, the page without its data, which fetches `worldmap.json` beside it (for hosting). The
 page opens from disk with nothing else but three.js from cdnjs. Run in the overworld, it also maps the globe: the
 underground, the layers below and the sites. Each lower layer gets a step that gives it about as many samples across as
-the crust (Undergarden 8, Nether 4, Core 2 at the default 16); the underground's grid is twice the step. `/exile_wilderness worldmap probe`
+the crust (Undergarden 8, Nether 4, Core 2 at the default 16); the underground's grid is twice the step.
+`/exile_wilderness worldmap quick [step] [radius]` maps only the surface, its sites and its names, with no underground
+and no layers below: those take most of a full export's time, so quick is the one to run when checking the land share
+or where sites start (#1673, #1683). `/exile_wilderness worldmap probe`
 checks the height probe (`world/places/TerrainHeight`) against the generator. Code: `world/worldmap/` (Java) and the
 viewer beside it in resources (`viewer.html` and its modules, inlined into one page on write).
 

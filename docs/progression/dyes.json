@@ -1075,12 +1075,12 @@
     {
       "id": "wispbell",
       "name": "Wispbell",
-      "home": "Fogwood (stand-ins until it is built)",
+      "home": "Fogwood",
       "biomes": [
+        "exile_wilderness:fogwood",
         "terralith:cloud_forest",
         "minecraft:old_growth_spruce_taiga"
       ],
-      "planned": "Fogwood",
       "ring": "Settling",
       "act": 1,
       "shape": "a bellflower glowing faintly in the mist",
@@ -1091,11 +1091,11 @@
     {
       "id": "nightsedge",
       "name": "Nightsedge",
-      "home": "Blackmoss Fen (stand-ins until it is built)",
+      "home": "Blackmoss Fen",
       "biomes": [
+        "exile_wilderness:blackmoss_fen",
         "minecraft:swamp"
       ],
-      "planned": "Blackmoss Fen",
       "ring": "Settling",
       "act": 1,
       "shape": "a black sedge with a green marsh-light at its tip",
@@ -1106,12 +1106,12 @@
     {
       "id": "prismheath",
       "name": "Prismheath",
-      "home": "Heathmoor (stand-ins until it is built)",
+      "home": "Heathmoor",
       "biomes": [
+        "exile_wilderness:heathmoor",
         "terralith:highlands",
         "terralith:lavender_valley"
       ],
-      "planned": "Heathmoor",
       "ring": "Settling",
       "act": 1,
       "shape": "a heather tuft whose bells shade pink to violet",
@@ -1136,12 +1136,12 @@
     {
       "id": "mirage_lily",
       "name": "Mirage Lily",
-      "home": "Saltcrust Flats (stand-ins until it is built)",
+      "home": "Saltcrust Flats",
       "biomes": [
+        "exile_wilderness:saltcrust_flats",
         "terralith:white_mesa",
         "terralith:mirage_isles"
       ],
-      "planned": "Saltcrust Flats",
       "ring": "Frontier",
       "act": 3,
       "shape": "a white lily whose petals seem to waver",
@@ -1152,12 +1152,12 @@
     {
       "id": "dunebell",
       "name": "Dunebell",
-      "home": "Stormglass Erg (stand-ins until it is built)",
+      "home": "Stormglass Erg",
       "biomes": [
+        "exile_wilderness:stormglass_erg",
         "minecraft:desert",
         "terralith:ancient_sands"
       ],
-      "planned": "Stormglass Erg",
       "ring": "Frontier",
       "act": 3,
       "shape": "a sand-coloured bell on a wiry stem, half buried",
@@ -1168,12 +1168,12 @@
     {
       "id": "weepwort",
       "name": "Weepwort",
-      "home": "Sinkwater Karst (stand-ins until it is built)",
+      "home": "Sinkwater Karst",
       "biomes": [
+        "exile_wilderness:sinkwater_karst",
         "terralith:rocky_jungle",
         "terralith:tropical_jungle"
       ],
-      "planned": "Sinkwater Karst",
       "ring": "Frontier",
       "act": 3,
       "shape": "a drooping fern that weeps green sap",
@@ -1184,13 +1184,13 @@
     {
       "id": "ochrebloom",
       "name": "Ochrebloom",
-      "home": "Banded Scarps (stand-ins until it is built)",
+      "home": "Banded Scarps",
       "biomes": [
+        "exile_wilderness:banded_scarps",
         "minecraft:badlands",
         "terralith:painted_mountains",
         "terralith:bryce_canyon"
       ],
-      "planned": "Banded Scarps",
       "ring": "Frontier",
       "act": 3,
       "shape": "a rust-red cushion flower in the scarp cracks",
@@ -1201,12 +1201,12 @@
     {
       "id": "rimebloom",
       "name": "Rimebloom",
-      "home": "Smokewater Hollows (stand-ins until it is built)",
+      "home": "Smokewater Hollows",
       "biomes": [
+        "exile_wilderness:smokewater_hollows",
         "terralith:yellowstone",
         "terralith:wintry_lowlands"
       ],
-      "planned": "Smokewater Hollows",
       "ring": "Hardlands",
       "act": 5,
       "shape": "a pale flower furred with frost, by the warm springs",
@@ -1235,12 +1235,12 @@
     {
       "id": "ghostbriar",
       "name": "Ghostbriar",
-      "home": "Stonewood Barrens (stand-ins until it is built)",
+      "home": "Stonewood Barrens",
       "biomes": [
+        "exile_wilderness:stonewood_barrens",
         "terralith:stony_spires",
         "terralith:savanna_badlands"
       ],
-      "planned": "Stonewood Barrens",
       "ring": "Outlands",
       "act": 7,
       "shape": "a grey, half-clear bramble among petrified trunks",

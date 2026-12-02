@@ -60,35 +60,35 @@
       "{summit}"
     ],
     "storm_watch": [
-      "The Storm-Watch on {summit}",
+      "Storm-Watch on {summit}",
       "{summit} Storm-Watch"
     ],
     "observatory": [
-      "The Observatory {on} {region}",
+      "Observatory {on} {region}",
       "{peak} Observatory",
-      "The Starwatch on {peak}",
+      "Starwatch on {peak}",
       "{name} Observatory {on} {region}",
-      "The Observatory on {land}"
+      "Observatory on {land}"
     ],
     "hedge_hut": [
-      "The Hedge House on {river}",
-      "The Hedgewife's Hut {on} {region}",
+      "Hedge House on {river}",
+      "Hedgewife's Hut {on} {region}",
       "{stem} Stilt House"
     ],
     "failed_gate": [
-      "The Failed Gate {on} {region}",
-      "The Broken Gate of {name}",
+      "Failed Gate {on} {region}",
+      "Broken Gate of {name}",
       "{name} Gate under {peak}"
     ],
     "hollowed_watch": [
-      "The Hollowed Watch {on} {region}",
+      "Hollowed Watch {on} {region}",
       "{name} Watch over {river}",
       "{name} Watch on {peak}"
     ],
     "reliquary": [
-      "The Sand Reliquary {on} {region}",
+      "Sand Reliquary {on} {region}",
       "Reliquary of {name}",
-      "The Reliquary under {peak}"
+      "Reliquary under {peak}"
     ],
     "adopted": [
       "{own}",
@@ -96,9 +96,9 @@
       "{own} {on} {region}"
     ],
     "trapper_lodge": [
-      "The Trapper's Lodge {on} {region}",
+      "Trapper's Lodge {on} {region}",
       "{stem} Lodge",
-      "The Fur Post on {river}"
+      "Fur Post on {river}"
     ]
   },
   "discovery_xp": {

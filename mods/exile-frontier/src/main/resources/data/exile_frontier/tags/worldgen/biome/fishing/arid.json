@@ -65,6 +65,29 @@
       "id": "terralith:snowy_badlands",
       "required": false
     },
-    "exile_frontier:scintillant_sands"
+    {
+      "id": "exile_wilderness:banded_scarps",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:saltcrust_flats",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:stormglass_erg",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:stonewood_barrens",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:desert_oasis",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:scintillant_sands",
+      "required": false
+    }
   ]
 }

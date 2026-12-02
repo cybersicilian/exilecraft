@@ -116,6 +116,30 @@
     {
       "id": "autumnity:pumpkin_fields",
       "required": false
+    },
+    {
+      "id": "bloomingnature:aspen_forest",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:cypress_fields",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:flower_glade",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:forest_edge",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:golden_glade",
+      "required": false
+    },
+    {
+      "id": "spawn:ant_gardens",
+      "required": false
     }
   ]
 }

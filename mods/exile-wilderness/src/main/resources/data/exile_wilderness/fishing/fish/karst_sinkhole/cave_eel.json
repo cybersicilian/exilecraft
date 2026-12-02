@@ -1,0 +1,42 @@
+{
+  "fish": "tide:cave_eel",
+  "bucket": "tide:cave_eel_bucket",
+  "strength": 0.65,
+  "size": {
+    "record_high_cm": 150.0,
+    "typical_high_cm": 115.0,
+    "typical_low_cm": 90.0
+  },
+  "display_data": {
+    "entity": "tide:cave_eel",
+    "shape": "2x1",
+    "x": -0.05
+  },
+  "parent": "tide:cave_eel",
+  "show_in_journal": false,
+  "conditions": [
+    {
+      "type": "tide:fluid",
+      "fluid": "water"
+    },
+    {
+      "type": "tide:freshwater"
+    },
+    {
+      "type": "tide:dimension",
+      "dimensions": [
+        "minecraft:overworld"
+      ]
+    },
+    {
+      "type": "tide:above",
+      "y": 20
+    },
+    {
+      "type": "tide:block_nearby",
+      "blocks": "exile_wilderness:fishing/karst_sinkhole",
+      "radius": 8
+    }
+  ],
+  "selection_weight": 20
+}

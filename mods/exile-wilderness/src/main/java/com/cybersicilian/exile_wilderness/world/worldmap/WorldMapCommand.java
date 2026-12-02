@@ -9,6 +9,7 @@ import com.cybersicilian.exile_wilderness.world.places.TerrainHeight;
 import com.cybersicilian.exile_wilderness.world.rings.RingBiomeSource;
 import com.cybersicilian.exile_wilderness.world.sea.BoundarySea;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.mojang.brigadier.builder.ArgumentBuilder;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
@@ -37,13 +38,14 @@ import net.minecraft.world.level.storage.LevelResource;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 /**
- * /exile_wilderness worldmap [step] [radius]: samples the level you stand in as it generates (biomes, height, rings
+ * /exile_wilderness worldmap [quick] [step] [radius]: samples the level you stand in as it generates (biomes, height, rings
  * and named regions, ungenerated land included) and writes a web map, one page that opens from disk, to
  * {@code <world>/exile_worldmap/<dimension>.html} beside its data ({@code .json}). The step defaults to 16 blocks; the
  * radius to the Boundary Seas' wrapping edge, or half the world border (at most 10,000) where there is no sea. In the
  * overworld it also maps the globe (docs/worldmap.md): the underground at true scale (cells of 8 blocks on a grid of
  * twice the step), the Undergarden, the Nether and the Core as the layers below, and the forecast structure sites and
- * the founded towns. Off the server thread, a few minutes for the whole disc.
+ * the founded towns. Off the server thread, a few minutes for the whole disc. {@code quick} maps only the surface, its
+ * sites and its names (no underground, no layers below): a fraction of the time, for checking the land and the sites.
  */
 public final class WorldMapCommand {
     private static final AtomicBoolean RUNNING = new AtomicBoolean();
@@ -54,13 +56,20 @@ public final class WorldMapCommand {
     public static void register(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal("exile_wilderness").requires(s -> s.hasPermission(2))
                 .then(Commands.literal("worldmap")
-                        .executes(ctx -> export(ctx.getSource(), 16, 0))
+                        .executes(ctx -> export(ctx.getSource(), 16, 0, false))
                         .then(Commands.literal("probe").executes(ctx -> probe(ctx.getSource())))
-                        .then(Commands.argument("step", IntegerArgumentType.integer(4, 128))
-                                .executes(ctx -> export(ctx.getSource(), IntegerArgumentType.getInteger(ctx, "step"), 0))
-                                .then(Commands.argument("radius", IntegerArgumentType.integer(256, 30000))
-                                        .executes(ctx -> export(ctx.getSource(), IntegerArgumentType.getInteger(ctx, "step"),
-                                                IntegerArgumentType.getInteger(ctx, "radius")))))));
+                        .then(Commands.literal("quick").executes(ctx -> export(ctx.getSource(), 16, 0, true))
+                                .then(sized(true)))
+                        .then(sized(false))));
+    }
+
+    /** {@code <step> [radius]}, the full map or the quick one. */
+    private static ArgumentBuilder<CommandSourceStack, ?> sized(boolean quick) {
+        return Commands.argument("step", IntegerArgumentType.integer(4, 128))
+                .executes(ctx -> export(ctx.getSource(), IntegerArgumentType.getInteger(ctx, "step"), 0, quick))
+                .then(Commands.argument("radius", IntegerArgumentType.integer(256, 30000))
+                        .executes(ctx -> export(ctx.getSource(), IntegerArgumentType.getInteger(ctx, "step"),
+                                IntegerArgumentType.getInteger(ctx, "radius"), quick)));
     }
 
     /** A layer of the globe under the crust (docs/globe.md), outermost first. */
@@ -75,7 +84,7 @@ public final class WorldMapCommand {
                          boolean ceiling) {
     }
 
-    private static int export(CommandSourceStack src, int step, int radiusArg) {
+    private static int export(CommandSourceStack src, int step, int radiusArg, boolean quick) {
         if (!RUNNING.compareAndSet(false, true)) {
             src.sendFailure(Component.literal("A world map is already being made."));
             return 0;
@@ -91,15 +100,16 @@ public final class WorldMapCommand {
         Geography geography = Places.of(level);
         WorldMapSampler.Source source = source(level, geography);
         WorldMapSampler sampler = new WorldMapSampler(source, step, radius, biomes);
-        // The overworld carries the globe: its underground, the layers below, and the sites on it.
+        // The overworld carries the globe: its underground, the layers below, and the sites on it. Quick keeps the sites
+        // and drops the underground and the layers below, which take most of the time.
         boolean globe = level.dimension() == Level.OVERWORLD;
-        WorldMapVolume volume = globe ? new WorldMapVolume(source, 2 * step, radius, 8, 32, biomes) : null;
+        WorldMapVolume volume = globe && !quick ? new WorldMapVolume(source, 2 * step, radius, 8, 32, biomes) : null;
         WorldMapPlaces places = globe ? new WorldMapPlaces(level.getChunkSource().getGeneratorState(), source, radius,
                 level.registryAccess(), server.getStructureManager()) : null;
         List<RegionTowns.Founded> towns = globe ? RegionTowns.founded(server).stream()
                 .filter(t -> t.dimension().equals(level.dimension().location().toString())).toList() : List.of();
         List<Lower> lower = new ArrayList<>();
-        for (Shell shell : globe ? SHELLS : List.<Shell>of()) {
+        for (Shell shell : globe && !quick ? SHELLS : List.<Shell>of()) {
             ServerLevel l = server.getLevel(shell.dimension());
             if (l == null) {
                 continue;
@@ -126,8 +136,9 @@ public final class WorldMapCommand {
         int maxY = level.getMaxBuildHeight();
         // All but two cores: the map is an operator's tool run on a quiet server (pause pregeneration first).
         int threads = Math.max(2, Math.min(16, Runtime.getRuntime().availableProcessors() - 2));
-        say(src, "Making the world map of " + dim + ": " + sampler.size() + " by " + sampler.size() + " samples, "
-                + step + " blocks apart" + (globe ? ", with its underground, " + lower.size() + " layers below and its sites" : "")
+        say(src, "Making the " + (quick ? "quick " : "") + "world map of " + dim + ": " + sampler.size() + " by "
+                + sampler.size() + " samples, " + step + " blocks apart" + (!globe ? "" : quick ? ", with its sites"
+                : ", with its underground, " + lower.size() + " layers below and its sites")
                 + ", on " + threads + " threads...");
         Consumer<String> progress = line -> server.execute(() -> say(src, line));
         CompletableFuture.supplyAsync(() -> {

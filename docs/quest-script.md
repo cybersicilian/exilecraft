@@ -1,0 +1,213 @@
+# Skald: the quest language (design)
+
+Ian, 2026-12-01: "we'll want to make almost a sophisticated scripting language of quests, triggers, cues, conditions,
+etc. to support a framework while also being easily manipulatable and distribuatable across context for localized
+modifications." His two conditions: the compiler into Java is written in TypeScript and can also compile to
+TypeScript, and Curve does the validation.
+
+"Skald" is a working name. Status: design, plus two throwaway Curve spikes (§ Curve). Nothing is in the repo yet. Epic: [#1722](https://github.com/cybersicilian/exilecraft/issues/1722).
+
+## In short
+
+- **One small language** for quests, triggers, conditions, cues and patches, in text files (`*.skald`).
+- **One intermediate form (IR)**, defined once as Curve datatypes. The compiler's TypeScript types come from it, and so
+  do Java records. Quests, conditions and patches mean what the Curve definitions say they mean.
+- **A TypeScript compiler** (Bun, `tools/skald/`) reads the text, checks it with the Curve module and emits three
+  things: Java for the pack's own scripts, TypeScript for tools and tests, and IR JSON for datapack overlays. All three
+  run the same semantics.
+- **Curve proves the checker's laws** and emits it as a guarded `.mjs` with `.d.mts`. The laws are Ian's
+  (`LAWS.curve`); the proofs are ours.
+- **A patch is data, not a fork.** A localized change names the part it touches and the context it is for (a ring, a
+  culture, a house, a server). Two patches that don't touch the same part give the same result in either order.
+- **It replaces nothing on day one.** It starts by taking over one archetype, proven against the Java it replaces.
+
+## What exists (surveyed 2026-12-01, 6516c525)
+
+The pack's quests are Java (`libs/exile-rules` `story`: `Hooks`, `Arcs`, `Plot`). Its conditions are spread over
+about ten formats, and nothing in the mods reads the `story` package yet.
+
+| Piece | Where | What Skald does with it |
+| --- | --- | --- |
+| Quest model: `Questline`, `Undertaking`, `Objective`, `Verb`, `Ending`, `Deed`, `Reward`, `Ref` | `libs/exile-rules` `story` | **Compiles to it.** Cast members are per-world ids, so a script binds roles by query and never holds ids |
+| `Plot` builder (`talk`, `find`, `slay`, `recover`, `deliver`, `end`...) | `story/Plot.java` | the verb vocabulary of Skald |
+| Static half of `Checks` (1-7 undertakings, at least 2 endings, distinct ending verbs, at least 2 approaches, verb and target kinds) | `story/Checks.java` | the first checker laws |
+| `KeyCondition` (`All`, `Any`, `Not`, `Holding`..., with a conservative `disjoint`) | `libs/exile-rules` `keys` | the condition core, generalised. Its `disjoint` proof is duplicated by hand in `pack/tools/keybinds/keybinds.py` |
+| Trigger bus `ExileHints.fire(player, trigger, subject, amount)` (about 43 call sites), advancement criteria, world flags | Core `hints`, `progress`, `world` | the trigger sources |
+| `ServiceGate.Condition`, arrivals' `registerKind` | Commons | the pattern to keep: a condition explains its own refusal, and an open registry of kinds |
+| Match grammar (id, `*`, `#tag`, `\|`) | Core `progress/Match` | the item and block matcher |
+| `Words.letter`, Core `Talk`, `Scenes` cues, chronicle templates | Core `cue`, `scene` | the cue targets (letters with replies wait on #1698) |
+| `gen.py` (JSON source to advancements, with `--check` for staleness) | `tools/advancements` | the build pattern to copy |
+| `libs/exile-rules/src/test/resources/recipe_rules_cases.txt`, run by Java and Python | `libs/exile-rules` | the parity pattern to copy: one corpus, every implementation |
+| TypeScript, Curve, Node in CI | none | new: a Bun toolchain and Curve, with Python staleness checks in CI |
+
+**Gaps Skald fills:** archetypes, casting and arcs as data; one condition core; branching choices with data-driven
+effects; a defined overlay order (the datapack loaders disagree today); lang text for `story.*` and `epithet.*` keys.
+It needs, and does not replace, the play-side runtime (#1660).
+
+## The language
+
+**Surface (Ian, 2026-12-01: "something efficient for LLMs to write and for code to interpret").** Two forms, one meaning:
+
+- **Text** for authors and models: one statement per line, the first word is the keyword, two-space indentation, no
+  braces, no closing words, no optional punctuation. The grammar is LL(1), so a parser reads it in one pass without
+  lookahead, and `fmt` prints one canonical spelling, so a model's edit changes only the lines it means to. Names are
+  short dotted ids; ids are stable (`lost_heirloom/ask/letter`), which is also how a patch names a part.
+- **IR** for code: flat tables of records indexed by integer id (conditions, beats, goals, endings, cues), content
+  hashed, so the interpreter walks arrays instead of text. Every IR file can also be written as JSON with a published
+  JSON Schema, so a model in structured-output mode can write a quest directly and code checks it the same way.
+- A published grammar (EBNF and the GBNF form used for constrained decoding) ships with the compiler.
+
+```
+quest lost_heirloom on lead HEIRLOOM_LOST
+  when not player.house is patron.house
+  cast
+    patron  = lead.patron
+    holder  = lead.holder
+    witness = known player | third_ruler patron holder
+  beat ask
+    cue letter patron player story.lost_heirloom.ask patron holder
+    goal recover lead.artifact at lead.land
+    goal talk witness
+  choose
+    give_back patron -> returned
+      deed ARTIFACT_RETURNED patron
+      gain patron.house
+    keep -> kept
+      deed ARTIFACT_KEPT holder
+      loss patron.house
+    ransom holder -> ransomed
+      deed ARTIFACT_RANSOMED holder
+      coin holder
+  lapse after 12d -> lapsed
+
+trigger bad_harvest on season.turn
+  when unrest town >= 60
+  when harvest_failed town is no
+  limit town 1 per year
+  cue rumour town rumour.bad_harvest town
+```
+
+- **Facts and conditions.** A fact is a question with a typed answer: yes, no, or unknown (the chunk isn't loaded, the
+  server can't say). Conditions are `all`, `any`, `not`, comparisons and counts over facts. A gate opens, and a trigger
+  fires, only on yes; unknown never opens a gate, and `not unknown` stays unknown. A condition can explain
+  itself (`explain`), as `ServiceGate` does.
+- **Triggers** are `on` an event, `when` a condition, with a limit (`once`, a cooldown, a count). They start quests or
+  run cues; they never change facts themselves.
+- **Cues** are outputs: a letter, a talk line, a rumour, a journal entry, a scene, an atlas pin, a sound. They follow
+  `docs/feedback.md` (no HUD text, chat or titles). Text is always a lang key with named roles, so the writer (#1656)
+  can replace it later and nothing invents a name.
+- **Deeds and rewards** are the only effects that change the world, and they come from the declared `Deed.Kind` and
+  `Reward` types. A script can't invent one, and `Reward` can't express XP (house rule 8).
+- **Flow is structured, with no jumps.** A quest is beats, choices and endings. There is no "go to": `retry` with a
+  count is the only loop. So every way through a quest reaches an ending (or lapses), and the Curve checker sees it.
+- **Vocabulary.** A vocabulary file declares the facts, triggers, verbs, cues, roles, deeds and rewards a package may
+  use, with their types. The pack's is `exile.realm`, checked against the Java enums by a test, so the language core
+  knows nothing about exilecraft and can serve another game or project.
+
+## Patches: localized modifications
+
+A patch changes named parts of a package for a context, without copying it.
+
+```
+patch exile.heirlooms 1.0 for culture frostmarch
+  set lost_heirloom/ask/letter/key story.lost_heirloom.ask_frost
+  add lost_heirloom/choose send_retainer -> ransomed
+  disable bad_harvest
+```
+
+- **Contexts, lowest to highest:** package base, datapack, ring, culture, realm, house, server, world. A patch
+  declares its context and the package version range it is written against. The most specific patch wins. Two at the
+  same level on the same part with different values are a conflict, and a conflict stops the build and says where.
+- **Ids are stable** (`quest/lost_heirloom/beat/ask`), so patches survive edits elsewhere in the file. A patch to a
+  part that no longer exists is an error, not a no-op.
+- **A patch is checked after it is applied.** A patch can't leave a quest with one ending, or a verb with no target.
+  The checker runs on the result.
+- **Distribution.** The compiler emits each package as IR JSON (`data/<ns>/skald/*.json`) with a content hash, so a
+  datapack can carry a package or a patch. The pack's own packages compile to Java and don't need the datapack.
+- **Who writes patches.** Pack authors and agents write text. Exile AI's writer (#1656) can propose a patch, which is
+  accepted only if it parses, type-checks, passes the Curve checks and cites ledger facts: "rules own facts; AI
+  proposes" (exile-ai.md rule 1).
+
+## Curve: validation and support
+
+Curve is the reference meaning. The TypeScript compiler and the Java runtime must agree with it.
+
+- **`skald/curve/`** holds `ir.curve` (the datatypes and the meaning: condition evaluation, flow, patches) and
+  `check.curve` (the checker). `LAWS.curve` states the laws; `PROOF.curve` proves them. `curve PROOF.curve --verdict`
+  also checks with the Lean-proven kernel.
+- **Emission.** Curve writes the checker as `skald.mjs` plus `skald.d.mts`: typed, guarded against values outside the
+  types, and callable from TypeScript. The IR's TypeScript types come from there.
+- **Evidence.** The emitted module is checked in with its `curve receipt` (hashes of sources and module). CI is
+  Python without Node or Curve, so it checks the receipt against the files (the `gen.py --check` pattern); the proofs
+  run locally before a commit and in release builds with Curve's pinned toolchain.
+- **Vectors for Java.** The Curve evaluator also writes a corpus of cases (condition, facts, answer; patch, package,
+  result). JUnit runs the same cases against the Java interpreter and the generated Java.
+
+**Spiked (2026-12-01, a throwaway outside the repo; sources in [#1723](https://github.com/cybersicilian/exilecraft/issues/1723)):** a three-valued condition language with
+`not not c = c` and De Morgan proven for every condition and every set of facts, and patches on different keys proven
+to commute for every base. `curve PROOF.curve --verdict` passes both. The emitted module was called from Bun.
+
+**Laws proposed for Ian's `LAWS.curve`** (he owns the file; the first set he chose is L1 to L6 and L10, the rest follow in later phases):
+
+| # | Law | Protects |
+| --- | --- | --- |
+| L1 | Every condition has an answer for every set of facts | No crash and no "can't tell" at run time |
+| L2 | Learning a fact never turns a yes into no or a no into yes (only unknown resolves) | Gates behave the same whether a chunk is loaded |
+| L3 | The compiler's simplifications keep the answer (for conditions and flow) | What we run is what was written |
+| L4 | Every run of a quest ends in an ending or a lapse | No dead ends (never leave a hole) |
+| L5 | Every choice point always has a road open, or says why not | No quest waits on something nobody can do |
+| L6 | Patches on different parts commute; applying a patch twice is applying it once; the empty patch changes nothing | Localized modifications are order-independent |
+| L7 | A patch that passes keeps every law the base held | A patch can't break a quest |
+| L8 | The most specific context wins, and a tie is a conflict | Nothing silently overrides |
+| L9 | A `once` trigger fires at most once; a cooldown holds | Cues don't spam |
+| L10 | Two checked conditions called disjoint can't both be yes | Replaces `keybinds.py`'s hand-written proof |
+
+## The compiler (TypeScript)
+
+`tools/skald/` runs on Bun and `tsc --strict`, with files under 600 lines and no `any`, in the house style. `core/`
+knows the language only; the pack's vocabulary is data, and its Java emitter is the one exilecraft-specific piece.
+
+- **Front:** lexer and parser (position-keeping, so errors point at lines), `fmt` (keeps formatting stable), `resolve`
+  (names against the vocabulary) and `check` (calls the Curve module).
+- **Middle:** normalised IR (one spelling for each meaning), then patches resolved for a context.
+- **Emitters**, each a small module that reads only the IR:
+
+  | Target | Output | For |
+  | --- | --- | --- |
+  | Java | Generated sources: IR as typed Java constants and compiled conditions, in `libs/exile-rules` beside `story`, with a staleness check (`--check`) | The pack's own scripts, run by the Java interpreter |
+  | TypeScript | A module of typed IR with a `simulate()` | Tools, tests and previews |
+  | IR JSON | `Tree`'s form (the record codec in `RULES realm/codec`) | Datapack packages and patches |
+
+- **CLI:** `skald check`, `fmt`, `build`, `explain <condition>` (why it is yes, no or unknown), `sim` (play a quest
+  against a fixture world) and `patch apply|diff`.
+- **Parity.** Every case runs on Curve, TypeScript and Java and must agree. Java parity is the first test of the Java
+  emitter, then one migrated archetype (below).
+
+## Reuse and what stays exilecraft's
+
+The core (language, IR, checker, patch algebra, emitters) knows no game. The exilecraft parts are the vocabulary
+(`exile.realm`), the Java emitter's target types and the host ports (how a fact is read, how a cue is played). Another
+project supplies those. Assumptions: facts are read on the server, scripts are trusted only when they pass the
+checker, and unknown is a first-class answer.
+
+## Phases
+
+Riskiest first. Each names how it is checked.
+
+| Phase | What lands | Done when |
+| --- | --- | --- |
+| P0 | Spike in the repo: `skald/curve` with the IR, the condition algebra, the flow and the patch laws (L1 to L6, L10 drafted for Ian), a compiler that turns a small `.skald` file into IR, the emitted module, and a syntax comparison (tokens and parse time of three candidate surfaces on the same quest) | `curve PROOF.curve --verdict` passes for the drafted laws that are proven (an open law is reported, never claimed); `bun test` checks the sample; the emitted module matches its receipt; the comparison table is in the doc |
+| P1 | Vocabulary `exile.realm` and its parity test against the Java enums; `Tree` codec for IR in Java | A test fails when a `Verb`, `Deed.Kind`, `Reward` or `Role` has no vocabulary entry, and an IR file round-trips through Java |
+| P2 | The checker as Curve laws: L1 to L5, the static half of `Checks`; `keybinds.py`'s `disjoint` replaced by the proven one (L10) | Laws proven; a seeded sample fails each check with a readable message |
+| P3 | Java emitter and interpreter with the vector corpus | Compiled Java, the Java interpreter and Curve agree on the corpus |
+| P4 | TypeScript emitter, `simulate()`, `explain` | A quest plays through in `sim`; types need no hand-written declarations |
+| P5 | Contexts and patches (L7 to L9 and context order), datapack packages, conflict messages | Two patches on different parts commute in the built output; a conflict stops the build with both file positions |
+| P6 | One archetype (Recovery) written in Skald, next to `Arcs`' Java | On the seeds the story tests use, Skald's questlines equal Java's |
+| P7 | Play side: triggers, cues and endings in game | Needs #1660; done with its criteria |
+
+## Ian's calls (2026-12-01, by card)
+
+- **Java output:** compiled Java for the pack's own scripts, and IR JSON for datapack overlays; both on one interpreter.
+- **Surface:** "something efficient for LLMs to write and for code to interpret" (§ The language: Surface).
+- **Patch authors:** pack authors, agents and Exile AI's writer, all through the same checks.
+- **First laws (P0):** L1 to L6 and L10. He owns `LAWS.curve`, so P0 drafts the laws' text for his review.

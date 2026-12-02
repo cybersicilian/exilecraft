@@ -555,7 +555,7 @@ source at server start (`world/rings/`), and the layout is data: `data/exile_wil
   to the ocean on the other side so you can circumnavigate"; 16 chunks; `boundary_sea` in the ring data,
   `world/sea/`). The polar sea round the south pole: from the land's circle (9,763, the pole less 256) out to the
   pole at 10,019, the same width on every bearing. One biome (`exile_wilderness:boundary_sea`, "Boundary Seas": deep
-  ocean's features, darker water) and one named region ("the Boundary Seas", `Regions.BOUNDARY_SEAS`). Sailing past
+  ocean's features, darker water) and one named region ("Boundary Seas", `Regions.BOUNDARY_SEAS`). Sailing past
   the pole brings you back in on the opposite bearing, as far short of it as you went past (`SeaWrap`,
   `GlobeMap.overPole`), still heading the same way on the map, now toward the Foundry: sail due south over the pole
   and you come up due north on the far meridian, and a straight course out from the Foundry comes home from the
@@ -657,7 +657,7 @@ share a plan but never the same ruin. Each copy picks the highest dry ground nea
 **Names and lore.** Each copy is named from its builders' culture: syllable sets for the Artificers (clipped,
 brassy, Latinate), the Starwatch (long vowels, light), the Settlers (plain compounds) and the Hollowed (hard stops).
 The syllables are the same tables the land is named from (`geography/voices.json`, "Named geography" below). Titles read like
-"Aelaris Observatory" or "The Observatory at Serwen". Each copy also generates a founder and a last keeper, named
+"Aelaris Observatory" or "Observatory at Serwen". Each copy also generates a founder and a last keeper, named
 by Exile Core's name engine in the same culture (`docs/naming.md`), and its
 book is assembled from them plus lines drawn from its kind's pool. The books point toward the Foundry from wherever
 they stand. Walking in for the first time shows the name as a title and records the place on the player
@@ -753,8 +753,21 @@ more wayside kinds (a toll bridge, a fishing jetty, a charcoal burner's clearing
 Ian (2026-11-29): "In the world gen, I'd like geography to have generated names and regions, just to make it feel
 alive, and have villages, landmarks, etc., key off of terrain and the names. Rivers should have names, etc." (#485)
 
-The land itself is named: regions, seas, islands, rivers, lakes and peaks. Like rings and landmarks, every name and position comes
-from the seed alone, so nothing is saved and every player sees the same map.
+The land itself is named: regions, seas, islands, rivers, lakes and peaks. Like rings and landmarks, every name and position is
+drawn from the seed, and every player sees the same map.
+
+- **One name, one place; no articles** (Ian, 2026-12-01: "many of the locations are prefixed with 'the'. I don't like
+  that. Also make sure there are no duplicate location names"). No form starts with "the": a sea is "Marl Sea", a
+  river "Ashbourne" or "Aelys", the outer water "Boundary Seas", a landmark "Observatory on Greywether Pike".
+  Every namer claims its name in the server's register, `geo/NameBook` (regions and peaks, lands, rivers and lakes
+  traced or planned, landform sites, landmark and capital titles, adopted structures, a founded town's name): a place
+  whose draw another place already holds (case and spacing aside) takes its next draw, and past 48 draws a numeral
+  ("Oak Skerry II"). Founded towns' names are kept out of new draws, and a town's offered names leave out any a place
+  holds. Owners carry the feature's kind, so a region the terrain reads differently is named afresh. The register is
+  the one thing saved: `world/places/NameLedger` keeps it with the overworld, loaded before anything is named, so a
+  place keeps its name across restarts whatever order places are found in. On the 2026-12-01 BC2027 export, before
+  this, 694 of the 970 lands and waters began with "the" and 60 names repeated (Lake Cassium three times).
+  `NameBookTest`, `UniqueNamesTest`.
 
 - **Regions.** A region is a clump of the ring layout's cells claimed by one site. Its edge is where the biomes change,
   and it never crosses a ring. The regions are irregular on purpose (#1420), so they can carry baronies
@@ -781,16 +794,16 @@ from the seed alone, so nothing is saved and every player sees the same map.
     `settlementNamesNow`, which answer from the cache or queue the work.
 
   Its kind is read from probes over its own cells (biome and land height), as fine as the old 9 by 9 over a
-  kilometre: sea, coast, range, fells, snowfield, waste, marsh, vale (a river runs through it), wood or downs. Its name is drawn in the voice of its ring: "the Sedge Fells", "Yarrow Vale" and "the Rowan Fells" in the
-  Wake; "the Vale of Oris" and "the Heights of Caereth" where the Starwatch named the land; "the Braxara Valley"
+  kilometre: sea, coast, range, fells, snowfield, waste, marsh, vale (a river runs through it), wood or downs. Its name is drawn in the voice of its ring: "Sedge Fells", "Yarrow Vale" and "Rowan Fells" in the
+  Wake; "Vale of Oris" and "Heights of Caereth" where the Starwatch named the land; "Braxara Valley"
   where the Artificers did. A high region also names its highest point ("Harrowling Knott", "Mount Aurex").
   - *Seas by shape* (Ian, 2026-12-01: "bodies of water need more variety"). A sea region's shape is read by
     `geo/SeaShape`: sixteen rays from its middle out to one and a half region spacings, each to the first land.
     Land close on two opposite bearings (the crossing under two thirds of a spacing) with open water two ways is a
-    **strait** ("the Wether Sound", "the Kyle of Ash", "the Strait of Oris", "Fretum Corant"); land on eleven or more
-    bearings opening one way is a **bay** ("Kettle Bay", "the Marl Firth", "the Gulf of Ys", "Sinus Velex"); land on
-    three or fewer is the open **deeps** ("the Crow Main", "the Deeps of Thal", "Oceanus Brax"); the rest stay a
-    **sea** ("Rush Water", "the Hollin Flow", "the Waters of Serys", "Aequor Corus"). Tuned by `sea_shape` in `overworld.json`. On the
+    **strait** ("Wether Sound", "Kyle of Ash", "Strait of Oris", "Fretum Corant"); land on eleven or more
+    bearings opening one way is a **bay** ("Kettle Bay", "Marl Firth", "Gulf of Ys", "Sinus Velex"); land on
+    three or fewer is the open **deeps** ("Crow Main", "Deeps of Thal", "Oceanus Brax"); the rest stay a
+    **sea** ("Rush Water", "Hollin Flow", "Waters of Serys", "Aequor Corus"). Tuned by `sea_shape` in `overworld.json`. On the
     2026-12-01 export of seed 7345393490440590965 the 210 sea regions read as 147 seas, 30 straits, 26 bays and 7
     deeps. The kinds are `RegionKind` BAY, STRAIT and DEEPS beside SEA (`kind.water()`), so discovery, maps and the
     Ledger treat them as seas.
@@ -803,20 +816,20 @@ from the seed alone, so nothing is saved and every player sees the same map.
   (`geo/Landmass`, `geo/LandIndex`). It is traced on a 64-block grid over the biomes, or, for an islet the grid
   misses, on an 8-block one, and takes its name from its smallest sample, so it has one name wherever you land.
   Its size class names it in its ring's voice (`landmass.sizes` in `overworld.json`, forms in `voices.json`):
-  - a **skerry** under 0.05 km2 ("Ash Skerry", "the Tooth of Lumis", "Scopulus Vex");
-  - an **islet** under 0.5 ("Whin Holm", "Swaleling Eyot", "the Pearl of Selion", "Insula Corus Minor");
-  - an **isle** under 3 ("the Isle of Brack", "Otter Isle", "Insula Cororum");
+  - a **skerry** under 0.05 km2 ("Ash Skerry", "Tooth of Lumis", "Scopulus Vex");
+  - an **islet** under 0.5 ("Whin Holm", "Swaleling Eyot", "Pearl of Selion", "Insula Corus Minor");
+  - an **isle** under 3 ("Isle of Brack", "Otter Isle", "Insula Cororum");
   - an **island** under 15 ("Caeris", "Seraeth", "Insula Velara");
-  - a **land** past that ("Terra Braxent", "the Cinder Mainland", "Greywetherland").
+  - a **land** past that ("Terra Braxent", "Cinder Mainland", "Greywetherland").
 
   The 2026-12-01 export had land on 30% of the disc: 3 lands (43, 21 and 15 km2), 5 islands, 15 isles, 47 islets
   and some hundreds of skerries; the biggest trace is about 10,000 samples. `Geography.landAt`, `landNow` (never
   waits) and `landWithin` answer it. Landing on an islet or bigger for the first time is a discovery (`land/isle`
   and so on, `discovery_xp` kind `land`); maps letter land that covers a hundredth of the map or more
-  (`Label.LAND`); `{land}` is a landmark-title token ("The Observatory on the Isle of Stan"); and
+  (`Label.LAND`); `{land}` is a landmark-title token ("Observatory on Isle of Stan"); and
   `/exile_wilderness places` lists the land round you.
 - **Rivers and lakes.** A river is one connected run of river biome, traced on an 8-block grid. It takes its name from
-  its smallest sample, so it keeps one name ("the Crowlingbrook", "the Ysilara") from source to sea, wherever you
+  its smallest sample, so it keeps one name ("Crowlingbrook", "Ysilara") from source to sea, wherever you
   meet it. A lake is a small run of still water that closes (a run bigger than the cap is open sea, which the coast
   regions name instead). A trace is capped (20,000 samples), and `/exile_wilderness places` notes a river that runs on
   past it.
@@ -826,11 +839,11 @@ from the seed alone, so nothing is saved and every player sees the same map.
     coast, a hythe; in a wood, a ley.
   - The name is fixed at the village's start, so the discovery title and Commons' town agree: Exile Commons takes the
     namer over IMC (`settlement_names`) and falls back to `TownNames`.
-  - *Landmarks* take their title from their site when their kind has sited titles: "The Observatory on the Greywether
-    Fells", "Harrowling Knott Observatory", "The Hedge House on the Ashbourne". Founder and keeper are drawn as
+  - *Landmarks* take their title from their site when their kind has sited titles: "Observatory on Greywether
+    Fells", "Harrowling Knott Observatory", "Hedge House on Ashbourne". Founder and keeper are drawn as
     before. The wayside keeps its own names.
   - *Other mods' structures* on the adopted list (#158) either keep their culture title or take their place:
-    "Stronghold on the Sedge Fells", "The Sealed Gate of Aurex in Ashdale" (`landmark_titles.adopted`, with `{label}`
+    "Stronghold on Sedge Fells", "Sealed Gate of Aurex in Ashdale" (`landmark_titles.adopted`, with `{label}`
     and `{own}`).
   - *One naming table.* Landmark names come from `voices.json` too: a landmark's name is its culture's `place`
     word. `LandmarkNames` reads the file from the mod's jar, so worldgen threads need no server; a datapack's copy

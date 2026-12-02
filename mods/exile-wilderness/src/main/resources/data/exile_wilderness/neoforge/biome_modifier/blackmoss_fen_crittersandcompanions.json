@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "crittersandcompanions"
+    }
+  ],
+  "type": "neoforge:add_spawns",
+  "biomes": "exile_wilderness:blackmoss_fen",
+  "spawners": [
+    {
+      "type": "crittersandcompanions:dragonfly",
+      "maxCount": 3,
+      "minCount": 1,
+      "weight": 6
+    }
+  ]
+}

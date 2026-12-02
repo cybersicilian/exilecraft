@@ -99,6 +99,7 @@ public final class ExileWilderness {
         com.cybersicilian.exile_wilderness.world.sky.SkyLayer.register(modBus);
         // Named geography (docs/worldgen.md, "Named geography"): regions, rivers, lakes and the places in them.
         NeoForge.EVENT_BUS.addListener(Places::onLevelLoad);
+        NeoForge.EVENT_BUS.addListener(Places::onServerStarted); // towns' names, kept out of new draws
         NeoForge.EVENT_BUS.addListener(PlaceDiscovery::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(PlaceDiscovery::onLogout);
         NeoForge.EVENT_BUS.addListener(PlaceCommands::register);

@@ -9,35 +9,11 @@ Biome feature lists keep vanilla's steps and relative order, and our own feature
 biomes add no feature-order cycle (#199). Textures come from tools/textures (build_families.py).
 """
 import json
-import pathlib
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent / "src/main/resources"
-NS = "exile_wilderness"
+from biomegen import (AIR, MONSTERS, NS, ROOT, STONE_BLOBS, block_state, feature, i, merge_lang, merge_tag, mob,
+                      simple, spawns_modifier, surface, w, write_biome)
+
 SETS = [("chalk", "chalk"), ("polished_chalk", "polished_chalk"), ("chalk_bricks", "chalk_brick")]
-
-
-def w(path, obj):
-    p = ROOT / path
-    p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps(obj, indent=2) + "\n")
-
-
-def merge_tag(kind, path, values):
-    ns, name = path.split(":")
-    p = ROOT / f"data/{ns}/tags/{kind}/{name}.json"
-    old = json.loads(p.read_text())["values"] if p.exists() else []
-    w(f"data/{ns}/tags/{kind}/{name}.json", {"replace": False, "values": old + [v for v in values if v not in old]})
-
-
-def merge_lang(entries):
-    p = ROOT / f"assets/{NS}/lang/en_us.json"
-    lang = json.loads(p.read_text()) if p.exists() else {}
-    lang.update(entries)
-    w(f"assets/{NS}/lang/en_us.json", lang)
-
-
-def i(name):
-    return f"{NS}:{name}"
 
 
 def b(name):
@@ -301,30 +277,6 @@ shaped("wattle_fence_gate", ["#W#", "#W#"], {"W": {"item": i("withy")}, "#": {"i
        i("wattle_fence_gate"), 1)
 
 # ---- Worldgen features ---------------------------------------------------------------------------------------
-def feature(name, configured, placement):
-    w(f"data/{NS}/worldgen/configured_feature/{name}.json", configured)
-    w(f"data/{NS}/worldgen/placed_feature/{name}.json", {"feature": i(name), "placement": placement})
-
-
-def surface(*extra):
-    return list(extra) + [{"type": "minecraft:in_square"},
-                          {"type": "minecraft:heightmap", "heightmap": "WORLD_SURFACE_WG"},
-                          {"type": "minecraft:biome"}]
-
-
-def simple(state, predicate):
-    return {"feature": {"type": "minecraft:simple_block", "config": {"to_place": state}},
-            "placement": [{"type": "minecraft:block_predicate_filter", "predicate": predicate}]}
-
-
-def block_state(name, props=None):
-    s = {"Name": name}
-    if props:
-        s["Properties"] = props
-    return {"type": "minecraft:simple_state_provider", "state": s}
-
-
-AIR = {"type": "minecraft:matching_blocks", "blocks": "minecraft:air"}
 NEAR_WATER = {"type": "minecraft:any_of", "predicates": [
     {"type": "minecraft:matching_fluids", "offset": o, "fluids": ["minecraft:water", "minecraft:flowing_water"]}
     for o in ([1, -1, 0], [-1, -1, 0], [0, -1, 1], [0, -1, -1])]}
@@ -393,43 +345,14 @@ feature("coppice_bluebells", {"type": "minecraft:random_patch", "config": {"trie
     surface({"type": "minecraft:count", "count": 2}))
 
 # ---- Biomes --------------------------------------------------------------------------------------------------
-STONE_BLOBS = ["minecraft:ore_dirt", "minecraft:ore_gravel", "minecraft:ore_granite_upper", "minecraft:ore_granite_lower",
-               "minecraft:ore_diorite_upper", "minecraft:ore_diorite_lower", "minecraft:ore_andesite_upper",
-               "minecraft:ore_andesite_lower", "minecraft:ore_tuff"]
-MONSTERS = [{"type": "minecraft:spider", "maxCount": 4, "minCount": 4, "weight": 100},
-            {"type": "minecraft:zombie", "maxCount": 4, "minCount": 4, "weight": 95},
-            {"type": "minecraft:zombie_villager", "maxCount": 1, "minCount": 1, "weight": 5},
-            {"type": "minecraft:skeleton", "maxCount": 4, "minCount": 4, "weight": 100},
-            {"type": "minecraft:creeper", "maxCount": 4, "minCount": 4, "weight": 100},
-            {"type": "minecraft:slime", "maxCount": 4, "minCount": 4, "weight": 100},
-            {"type": "minecraft:enderman", "maxCount": 4, "minCount": 1, "weight": 10},
-            {"type": "minecraft:witch", "maxCount": 1, "minCount": 1, "weight": 5}]
-
-
-def mob(t, weight, lo, hi):
-    return {"type": t, "maxCount": hi, "minCount": lo, "weight": weight}
-
-
 def biome(name, temperature, downfall, effects, lakes, ores_extra, vegetation, creatures, water=None):
-    w(f"data/{NS}/worldgen/biome/{name}.json", {
-        "has_precipitation": True, "temperature": temperature, "downfall": downfall,
-        "effects": {"fog_color": 12638463, "sky_color": effects.pop("sky", 7907327),
-                    "water_color": effects.pop("water", 4159204), "water_fog_color": effects.pop("water_fog", 329011),
-                    **effects,
-                    "mood_sound": {"block_search_extent": 8, "offset": 2.0, "sound": "minecraft:ambient.cave",
-                                   "tick_delay": 6000}},
-        "carvers": {"air": ["minecraft:cave", "minecraft:cave_extra_underground", "minecraft:canyon"]},
-        # Vanilla's steps and order; ores come from exile-ores' biome modifiers; ours go last in a step.
-        "features": [
-            [], ["minecraft:lake_lava_underground", "minecraft:lake_lava_surface"] + lakes,
-            ["minecraft:amethyst_geode"], ["minecraft:monster_room", "minecraft:monster_room_deep"], [], [],
-            STONE_BLOBS + ["minecraft:disk_sand", "minecraft:disk_clay", "minecraft:disk_gravel"] + ores_extra,
-            [], ["minecraft:spring_water", "minecraft:spring_lava"],
-            ["minecraft:glow_lichen"] + vegetation, ["minecraft:freeze_top_layer"]],
-        "spawn_costs": {},
-        "spawners": {"ambient": [mob("minecraft:bat", 10, 8, 8)], "axolotls": [], "misc": [],
-                     "underground_water_creature": [mob("minecraft:glow_squid", 10, 4, 6)],
-                     "water_ambient": water or [], "water_creature": [], "creature": creatures, "monster": MONSTERS}})
+    # Vanilla's steps and order; ores come from exile-ores' biome modifiers; ours go last in a step.
+    write_biome(name, temperature, downfall, effects, [
+        [], ["minecraft:lake_lava_underground", "minecraft:lake_lava_surface"] + lakes,
+        ["minecraft:amethyst_geode"], ["minecraft:monster_room", "minecraft:monster_room_deep"], [], [],
+        STONE_BLOBS + ["minecraft:disk_sand", "minecraft:disk_clay", "minecraft:disk_gravel"] + ores_extra,
+        [], ["minecraft:spring_water", "minecraft:spring_lava"],
+        ["minecraft:glow_lichen"] + vegetation, ["minecraft:freeze_top_layer"]], creatures, water)
 
 
 biome("sedgemere", 0.7, 0.9,
@@ -473,9 +396,7 @@ SPAWNS = {
                                                                      mob("naturalist:hedgehog", 4, 1, 2)]),
 }
 for name, (modid, biome_id, spawners) in SPAWNS.items():
-    w(f"data/{NS}/neoforge/biome_modifier/{name}.json", {
-        "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": modid}],
-        "type": "neoforge:add_spawns", "biomes": biome_id, "spawners": spawners})
+    spawns_modifier(name, modid, biome_id, spawners)
 
 LANG.update({f"biome.{NS}.sedgemere": "Sedgemere", f"biome.{NS}.chalk_downs": "Chalk Downs",
              f"biome.{NS}.hazel_coppice": "Hazel Coppice"})

@@ -92,6 +92,14 @@
     {
       "id": "terralith:skylands_autumn",
       "required": false
+    },
+    {
+      "id": "exile_wilderness:heathmoor",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:highland_woods",
+      "required": false
     }
   ]
 }
