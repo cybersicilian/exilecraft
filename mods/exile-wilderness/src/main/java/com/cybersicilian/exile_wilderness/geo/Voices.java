@@ -76,9 +76,15 @@ public final class Voices {
 
     /**
      * Reads {"fallback": id, "voices": {id: {"words": {recipe: [{"parts": [...], "chance": c}]}, "forms": {feature:
-     * [patterns]}}}} and a ring table {ring: {voice: weight}} (the "default" ring covers unlisted ones).
+     * [patterns]}}}} and a ring table {ring: {voice: weight}} (the "default" ring covers unlisted ones). Words come
+     * from the tables alone.
      */
     public static Voices parse(JsonObject root, JsonObject rings) {
+        return parse(root, rings, WordSource.NONE);
+    }
+
+    /** As {@link #parse(JsonObject, JsonObject)}, with words from the source before the tables. */
+    public static Voices parse(JsonObject root, JsonObject rings, WordSource source) {
         Map<String, Voice> out = new LinkedHashMap<>();
         for (Map.Entry<String, JsonElement> e : root.getAsJsonObject("voices").entrySet()) {
             JsonObject o = e.getValue().getAsJsonObject();
@@ -98,7 +104,7 @@ public final class Voices {
                     forms.put(f.getKey(), strings(f.getValue().getAsJsonArray()));
                 }
             }
-            out.put(e.getKey(), new Voice(e.getKey(), Map.copyOf(words), Map.copyOf(forms)));
+            out.put(e.getKey(), new Voice(e.getKey(), Map.copyOf(words), Map.copyOf(forms), source));
         }
         Map<String, Map<String, Integer>> byRing = new LinkedHashMap<>();
         if (rings != null) {

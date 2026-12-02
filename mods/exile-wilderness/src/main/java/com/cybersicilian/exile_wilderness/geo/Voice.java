@@ -8,15 +8,28 @@ import java.util.Map;
  * One culture's way of naming: word recipes (a stem is a few slots of parts, each slot taken with its chance) and
  * forms per feature ("the %sbourne" for a Settler river, "Mount %s" for a Starwatch peak). Everything is drawn from a
  * hash, so a feature's name is a pure function of its key. No Minecraft types; the tables are data (voices.json).
- * Voices name the land and the landmarks; people are named by Exile Core's name engine (docs/naming.md).
+ * Voices name the land and the landmarks. In game their words come from the source, Exile Core's name engine, which
+ * names the people too (docs/naming.md); the word tables answer when it has none.
  */
-public record Voice(String id, Map<String, List<Slot>> words, Map<String, List<String>> forms) {
+public record Voice(String id, Map<String, List<Slot>> words, Map<String, List<String>> forms, WordSource source) {
+    /** A glued name longer than this is set apart in two words, when its ending can stand as one. */
+    private static final int GLUED_MAX = 12;
+    /** The shortest ending that can stand as a word of its own (dale, wood, not by or ham). */
+    private static final int STANDALONE = 4;
+
     /** One slot of a word: a list of parts, taken with the given chance (1 = always). */
     public record Slot(List<String> parts, double chance) {
     }
 
-    /** A word from the named recipe ("stem", "place"), drawn from h; a voice without the recipe uses its stem. */
+    /**
+     * A word from the named recipe ("stem", "place"), drawn from h: the source's, else one from the tables; a voice
+     * without the recipe uses its stem.
+     */
     public String word(String recipe, long h) {
+        String sourced = source.word(id, recipe, h);
+        if (!sourced.isEmpty()) {
+            return capitalise(collapse(sourced));
+        }
         List<Slot> slots = words.get(recipe);
         if ((slots == null || slots.isEmpty()) && !"stem".equals(recipe)) {
             slots = words.get("stem");
@@ -58,8 +71,17 @@ public record Voice(String id, Map<String, List<Slot>> words, Map<String, List<S
         }
         String before = pattern.substring(0, at);
         String after = pattern.substring(at + 2);
-        String body = !after.isEmpty() && Character.isLetter(after.charAt(0)) ? glue(stem, after) : stem + after;
+        String body = !after.isEmpty() && Character.isLetter(after.charAt(0)) ? join(stem, after) : stem + after;
         return collapse(before + body);
+    }
+
+    /** Glues an ending on, or sets it apart when the whole would run too long: Ashdale, but Witchridge Dale. */
+    private static String join(String stem, String after) {
+        int end = 0;
+        while (end < after.length() && Character.isLetter(after.charAt(end))) {
+            end++;
+        }
+        return end >= STANDALONE && stem.length() + end > GLUED_MAX ? stem + " " + capitalise(after) : glue(stem, after);
     }
 
     /** Joins two parts, dropping a doubled letter at the seam where it would read wrong (Mill + ley, Ae + ella). */

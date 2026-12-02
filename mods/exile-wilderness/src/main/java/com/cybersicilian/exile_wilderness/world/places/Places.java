@@ -105,7 +105,7 @@ public final class Places {
                 ExileWilderness.LOGGER.warn("No {} or {}: the overworld's geography is unnamed.", CONFIG, VOICES);
                 return;
             }
-            voices = Voices.parse(v, cfg.getAsJsonObject("ring_voices"));
+            voices = Voices.parse(v, cfg.getAsJsonObject("ring_voices"), PeopleWords.SOURCE);
             config = Geography.Config.parse(cfg);
             Discoveries.reset();
             NameLedger.attach(level, NAMES);
