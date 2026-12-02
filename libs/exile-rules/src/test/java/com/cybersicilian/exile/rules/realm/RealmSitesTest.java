@@ -202,7 +202,7 @@ class RealmSitesTest {
         }
     }
 
-    /** Neither featured seed razes a town, so a hand-built war does: the Hollowed sack a hamlet of two. */
+    /** The chain step by step in a hand-built war: the Hollowed sack a hamlet of two. */
     @Test
     void aRazedHamletFallsToARuinThatItsLandsEventsThenName() {
         Hand h = new Hand(RealmFixture.config(1), 3);
@@ -236,6 +236,49 @@ class RealmSitesTest {
         assertEquals(Optional.of(new Site.Fall(fell.cause(), Site.How.RAZED)), ruin.fell());
         Index ix = new Index(r.next(), h.world(), Geo.of(h.lands), h.config);
         assertEquals(Optional.of(ruin), ix.sites().dwelling(new LandId(2)), "the land's events now name the ruin");
+    }
+
+    /**
+     * #1700: a sacking people burns the villages and hamlets it sacks, and a realm resettles its emptied land at
+     * another site. So every featured history leaves a handful of ruins across its centuries, each a settlement razed
+     * by a siege or ravaged by a beast, no one ever builds on a ruin's site, and some ruined land is settled again
+     * under the barony that held it.
+     */
+    @Test
+    void ruinsFallThroughTheHistoryAndNoOneBuildsOnThem() {
+        int resettled = 0;
+        for (long seed : new long[]{1, 2, 3}) {
+            Run r = run(seed);
+            Map<Long, RealmEvent> byId = new HashMap<>();
+            r.events().forEach(e -> byId.put(e.id(), e));
+            List<Site> ruins = r.end().sites().stream().filter(s -> s.settlement() && !s.standing()).toList();
+            assertTrue(ruins.size() >= 3 && ruins.size() <= 15,
+                    "a handful of ruins on seed " + seed + ": " + ruins.size());
+            for (Site ruin : ruins) {
+                Site.Fall f = ruin.fell().orElseThrow();
+                RealmEvent why = byId.get(((SiteFell) byId.get(f.by().eventId())).head().causes().get(0).eventId());
+                if (f.how() == Site.How.RAZED) {
+                    assertTrue(why instanceof SiegeSettled ss && ss.outcome() == RealmEvent.Outcome.RAZED, "razed by a siege: " + ruin);
+                } else {
+                    assertEquals(Site.How.RAVAGED, f.how(), "a town falls to a siege or a beast: " + ruin);
+                    assertTrue(why instanceof RealmEvent.BeastRaided b && b.razed(), "ravaged by a beast: " + ruin);
+                }
+            }
+            Set<String> slots = new HashSet<>();
+            for (Site s : r.end().sites()) {
+                if (s.settlement() && s.slot().isPresent()) {
+                    assertTrue(slots.add(s.land().v() + ":" + s.slot().get()), "built on a ruin: " + s);
+                }
+            }
+            Set<Integer> held = new HashSet<>();
+            r.f().genesis().holdings().forEach(h -> held.add(h.id().v()));
+            for (HamletFounded h : r.all(HamletFounded.class)) {
+                boolean ruined = ruins.stream().anyMatch(x -> x.land().equals(h.land()) && x.fell().get().by().turn() < h.turn());
+                if (ruined && held.contains(h.barony().id().v())) resettled++;
+                held.add(h.barony().id().v());
+            }
+        }
+        assertTrue(resettled > 0, "some realm went back to its ruined land");
     }
 
     @Test

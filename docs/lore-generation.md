@@ -117,7 +117,13 @@ the settlement. What the history makes today:
   it has one; each house digs its own.
 - **Order house** for a landless order at genesis, at the best site no seat took (the Starwatch's on a peak); the
   order's people are born and die there.
-- **Ruins**: a razed town's settlement falls (`Site.How.RAZED`) and its land's later events name the ruin.
+- **Ruins**: a razed town's settlement falls (`Site.How.RAZED`) and its land's later events name the ruin. A
+  sacking people burns any village or hamlet it sacks, too small to be worth holding; a chartered town, a player's
+  town and a town near players never burn (#1700). A generation (20 years) after the fall, the realm that still
+  holds the land sends settlers back, full or not, before it reaches for new land. They build at another free site,
+  never on a ruin's, so the ruin stays a place to find beside the new hamlet; a land whose every site holds a ruin
+  stays empty. Featured 300-year histories on 40 lands leave 2 to 11 ruins (seeds 1 to 8), some within the last
+  30 years.
 - **Heirlooms** lost in a siege or a mishap lie in the site where it happened (`Artifact.lostIn`).
 - **Names with eras** (#1678): seats, hamlets, order houses and shrines are named by their builders when made; a
   town taken by another people gets their name for it (`SiteRenamed`). The ledger keeps only who named it and when;
@@ -217,7 +223,7 @@ the outer rings hold fewer.
 - [#1678](https://github.com/cybersicilian/exilecraft/issues/1678) Names with eras, roads and bridges, vaults, shrines and camps (done).
 - [#1682](https://github.com/cybersicilian/exilecraft/issues/1682) Beasts as figures, and their lairs (done).
 - [#1680](https://github.com/cybersicilian/exilecraft/issues/1680) The director's questlines at tombs, battlefields, vaults, ruins and lairs (done; exile-ai § Places in the story).
-- [#1700](https://github.com/cybersicilian/exilecraft/issues/1700) Ruins in the history: towns outgrow hamlets before any sack or raid can raze them.
+- [#1700](https://github.com/cybersicilian/exilecraft/issues/1700) Ruins in the history: sacked villages burn and their land is settled again (done).
 - [#1694](https://github.com/cybersicilian/exilecraft/issues/1694) Beasts in game: the pack's roster as data, live beasts at their lairs, raids near players.
 
 They feed Realms 3 ([#1421](https://github.com/cybersicilian/exilecraft/issues/1421)), which runs the history at

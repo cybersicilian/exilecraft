@@ -207,10 +207,10 @@ beasts (#1682), so a questline stands somewhere the history made.
   take a site as a place; Slay and Find take a living beast. Every site and beast a questline names must be in the
   ledger. A bounty closes when its beast dies by another hand (`Adapt`, `story.closed.beast_slain`).
 - **The test.** `StorySitesTest` runs seeds 1 to 3 of the featured fixture (40 lands with caves, fords, marsh and a
-  crater, 300 years). It finds 54 tomb, 42 battlefield, 23 vault and 3 lair leads. Each builds, passes `Checks` and
-  goes to its place, and the director plans with places and turns none down. Those histories raze no town, because
-  towns outgrow hamlets before a sack can raze them ([#1700](https://github.com/cybersicilian/exilecraft/issues/1700)).
-  So the ruin's board job is tested on a ruin made by hand.
+  crater, 300 years). Each lead at a tomb, battlefield, vault, lair or ruin builds, passes `Checks` and goes to its
+  place, and the director plans with places and turns none down. Sacked villages burn and their land is settled
+  again ([#1700](https://github.com/cybersicilian/exilecraft/issues/1700)), so a real history's ruin within memory
+  gives the ruin's board job.
 
 ## Deeds: the loop back into the world
 

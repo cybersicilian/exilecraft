@@ -3,19 +3,14 @@ package com.cybersicilian.exile.rules.story;
 import com.cybersicilian.exile.rules.realm.FeaturedFixture;
 import com.cybersicilian.exile.rules.realm.RealmFixture;
 import com.cybersicilian.exile.rules.realm.event.Cause;
-import com.cybersicilian.exile.rules.realm.event.Head;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.SiegeSettled;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.SiteFell;
 import com.cybersicilian.exile.rules.realm.history.History;
-import com.cybersicilian.exile.rules.realm.model.House;
 import com.cybersicilian.exile.rules.realm.model.Ids.HouseId;
-import com.cybersicilian.exile.rules.realm.model.Ids.WarId;
 import com.cybersicilian.exile.rules.realm.model.Person;
 import com.cybersicilian.exile.rules.realm.model.RealmState;
 import com.cybersicilian.exile.rules.realm.model.Site;
-import com.cybersicilian.exile.rules.realm.world.TownView;
-import com.cybersicilian.exile.rules.realm.world.WorldView;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
@@ -32,8 +27,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * #1680: the site ledger gives the director places. Over featured histories (lands with caves, fords, marsh and a
  * crater), leads are pinned to tombs, battlefields and vaults, and beasts that still raid are bounties; every such
  * lead builds into a questline that passes {@link Checks}, every site and beast it names resolves, and the director
- * plans with them and rejects none. These histories raze no town (their towns outgrow hamlets, #1700), so a ruin's
- * board job is checked on one ruin made by hand.
+ * plans with them and rejects none. Sacked villages burn and their land is settled again (#1700), so ruins within
+ * memory are board jobs for the nearest town.
  */
 class StorySitesTest {
     private static final int YEARS = 300;
@@ -80,54 +75,40 @@ class StorySitesTest {
         }
         System.out.println("Site leads over seeds 1-3: " + counts);
         sample.forEach((k, v) -> System.out.println("== " + k + " ==\n" + v));
-        for (String k : List.of("TOMB", "BATTLEFIELD", "VAULT", "LAIR")) {
+        for (String k : List.of("TOMB", "BATTLEFIELD", "VAULT", "LAIR", "RUIN")) {
             assertTrue(counts.getOrDefault(k, 0) > 0, "a questline at a " + k + ": " + counts);
         }
     }
 
     @Test
     void aRuinWithinMemoryIsABoardJobForTheNearestTown() {
-        StoryWorld base = world(1);
-        Site hamlet = base.s.sites().stream().filter(x -> x.kind() == Site.Kind.HAMLET && x.standing()).findFirst()
-                .orElseThrow();
-        TownView gone = base.w.towns().stream().filter(t -> t.land().equals(hamlet.land())).findFirst().orElseThrow();
-        HouseId sacker = base.s.houses().stream().filter(h -> base.ruler(h.id()).isPresent())
-                .map(House::id).filter(h -> !base.ix.realmHouse(hamlet.land()).equals(Optional.of(h))).findFirst()
-                .orElseThrow();
-        int turn = base.turn() - 8;
-        long id = base.s.nextId();
-        SiegeSettled sack = new SiegeSettled(new Head(id, turn, List.of(), hamlet.land(),
-                List.of((long) sacker.v(), 0L, (long) gone.id().v()), 45, Optional.empty(), Optional.of(hamlet.id())),
-                new WarId(-1), gone.id(), RealmEvent.Outcome.RAZED, 0, Optional.empty(), 3, 0, Optional.empty());
-        SiteFell fell = new SiteFell(new Head(id + 1, turn, List.of(sack.cause()), hamlet.land(), List.of(), 0,
-                Optional.empty(), Optional.of(hamlet.id())), hamlet.id(), Site.How.RAZED);
-        RealmState st = base.s;
-        List<Site> sites = st.sites().stream().map(x -> x.id().equals(hamlet.id())
-                ? x.fallen(new Site.Fall(fell.cause(), Site.How.RAZED)) : x).toList();
-        RealmState ruined = new RealmState(st.version(), st.turn(), (int) id + 2, st.holdings(), st.houses(),
-                st.people(), st.lineages(), st.claims(), st.grudges(), st.wars(), st.pacts(), st.pending(),
-                st.artifacts(), sites, st.beasts(), st.deJure());
-        List<RealmEvent> history = new ArrayList<>(base.history());
-        history.add(sack);
-        history.add(fell);
-        WorldView world = base.w.withTowns(base.w.towns().stream().filter(t -> !t.id().equals(gone.id())).toList(),
-                base.w.ties());
-        StoryWorld w = new StoryWorld(ruined, world, base.c, history);
         Director.Config cfg = Director.Config.defaults();
-        Lead l = Hooks.find(w, cfg).stream().filter(x -> x.subject().equals("ruin:" + hamlet.id().v())).findFirst()
-                .orElseThrow();
-        assertEquals(Archetype.BOARD, l.archetype());
-        assertEquals(Optional.of(Ref.of(hamlet.id())), l.role(Role.SITE));
-        Ref.TownRef town = (Ref.TownRef) l.role(Role.TOWN).orElseThrow();
-        int hops = w.ix.geo.hops(hamlet.land(), w.town(town.id()).orElseThrow().land());
-        assertTrue(world.towns().stream().allMatch(t -> w.ix.geo.hops(hamlet.land(), t.land()) >= hops
-                || w.ix.realmHouse(t.land()).flatMap(w::ruler).isEmpty()), "the nearest town with a lord");
-        l.role(Role.TARGET).ifPresent(t -> assertEquals(Optional.of(sacker), w.houseOf(((Ref.PersonRef) t).id())));
-        Questline q = Arcs.build(l, ArcShape.RESTORATION, w, cfg);
-        assertEquals(List.of(), Checks.check(q, w), q.id());
-        assertTrue(q.undertakings().stream().flatMap(u -> u.stages().stream()).flatMap(st2 -> st2.objectives().stream())
-                .anyMatch(o -> o.verb() == Verb.REACH && o.target().equals(Ref.of(hamlet.id()))), "go to the ruin");
-        System.out.println("== RUIN (made by hand) ==\n" + Outline.render(q, w));
+        int jobs = 0;
+        for (long seed : SEEDS) {
+            StoryWorld w = world(seed);
+            for (Lead l : Hooks.find(w, cfg)) {
+                if (!l.subject().startsWith("ruin:")) continue;
+                jobs++;
+                assertEquals(Archetype.BOARD, l.archetype());
+                Site ruin = w.site(((Ref.SiteRef) l.role(Role.SITE).orElseThrow()).id()).orElseThrow();
+                assertTrue(ruin.settlement() && !ruin.standing(), "a fallen town: " + ruin);
+                assertTrue(w.within(ruin.fell().get().by().turn(), cfg.memoryYears()), "within memory: " + ruin);
+                Ref.TownRef town = (Ref.TownRef) l.role(Role.TOWN).orElseThrow();
+                int hops = w.ix.geo.hops(ruin.land(), w.town(town.id()).orElseThrow().land());
+                assertTrue(w.w.towns().stream().allMatch(t -> w.ix.geo.hops(ruin.land(), t.land()) >= hops
+                        || w.ix.realmHouse(t.land()).flatMap(w::ruler).isEmpty()), "the nearest town with a lord");
+                Optional<HouseId> sacker = w.event(ruin.fell().get().by().eventId(), SiteFell.class)
+                        .flatMap(e -> w.event(e.head().causes().get(0).eventId()))
+                        .filter(e -> e instanceof SiegeSettled).map(e -> new HouseId((int) (long) e.figures().get(0)));
+                l.role(Role.TARGET).ifPresent(t -> assertEquals(sacker, w.houseOf(((Ref.PersonRef) t).id())));
+                Questline q = Arcs.build(l, ArcShape.RESTORATION, w, cfg);
+                assertEquals(List.of(), Checks.check(q, w), q.id());
+                assertTrue(q.undertakings().stream().flatMap(u -> u.stages().stream())
+                        .flatMap(st -> st.objectives().stream())
+                        .anyMatch(o -> o.verb() == Verb.REACH && o.target().equals(Ref.of(ruin.id()))), "go to the ruin");
+            }
+        }
+        assertTrue(jobs >= 1, "a town razed within memory in some history (#1700)");
     }
 
     @Test

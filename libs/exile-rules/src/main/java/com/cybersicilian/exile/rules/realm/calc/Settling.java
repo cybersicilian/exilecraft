@@ -7,6 +7,7 @@ import com.cybersicilian.exile.rules.realm.world.Land;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.BiPredicate;
 
 /**
  * Where a people settles (docs/lore-generation.md rule 1): a site's appeal is what the people wants of the feature it
@@ -35,15 +36,27 @@ public final class Settling {
 
     /** The land's most appealing free site for this people, if it has one. */
     public static Optional<Land.SiteSlot> bestSlot(Culture cu, Land land) {
+        return bestSlot(cu, land, (l, s) -> true);
+    }
+
+    /** The land's most appealing free site for this people among those {@code open} allows. */
+    public static Optional<Land.SiteSlot> bestSlot(Culture cu, Land land, BiPredicate<Land, Land.SiteSlot> open) {
         Land.SiteSlot best = null;
-        for (Land.SiteSlot s : land.freeSites()) if (best == null || appeal(cu, land, s) > appeal(cu, land, best)) best = s;
+        for (Land.SiteSlot s : land.freeSites()) {
+            if (open.test(land, s) && (best == null || appeal(cu, land, s) > appeal(cu, land, best))) best = s;
+        }
         return Optional.ofNullable(best);
     }
 
     /** The best site on any of these lands, by appeal, then land id. */
     public static Optional<Site> best(Culture cu, List<Land> lands) {
+        return best(cu, lands, (l, s) -> true);
+    }
+
+    /** The best site on any of these lands among those {@code open} allows, by appeal, then land id. */
+    public static Optional<Site> best(Culture cu, List<Land> lands, BiPredicate<Land, Land.SiteSlot> open) {
         return lands.stream()
-                .flatMap(l -> bestSlot(cu, l).map(s -> new Site(l, s)).stream())
+                .flatMap(l -> bestSlot(cu, l, open).map(s -> new Site(l, s)).stream())
                 .min(Comparator.comparingInt((Site s) -> -appeal(cu, s.land(), s.slot())).thenComparing(s -> s.land().id()));
     }
 }
