@@ -1,5 +1,6 @@
 package com.cybersicilian.exile.rules.realm.step;
 
+import com.cybersicilian.exile.rules.realm.calc.Grounds;
 import com.cybersicilian.exile.rules.realm.calc.Index;
 import com.cybersicilian.exile.rules.realm.calc.Power;
 import com.cybersicilian.exile.rules.realm.event.Head;
@@ -16,7 +17,6 @@ import com.cybersicilian.exile.rules.realm.model.Person;
 import com.cybersicilian.exile.rules.realm.model.Site;
 import com.cybersicilian.exile.rules.realm.people.Culture;
 import com.cybersicilian.exile.rules.realm.people.TraitTag;
-import com.cybersicilian.exile.rules.realm.world.Feature;
 import com.cybersicilian.exile.rules.realm.world.Land;
 import com.cybersicilian.exile.rules.realm.world.Shock;
 import com.cybersicilian.exile.rules.realm.world.TownView;
@@ -67,7 +67,7 @@ final class Vitals {
                 boolean holds = !ix.heldBy(p.id()).isEmpty();
                 Death d = r < q ? Death.AGE : r < q + plague / 1000.0 ? Death.PLAGUE : Death.FLOOD;
                 Head head = x.head(holds ? 40 : 10, home, p.id().v(), p.house().v());
-                x.emit(new PersonDied(holds ? crypt(x, p.house(), head) : head, p.id(), d));
+                x.emit(new PersonDied(holds ? crypt(x, p.house(), head) : lodged(ix, p.house(), head), p.id(), d));
             }
         }
         for (Person mother : ix.s.people()) births(x, mother, dying);
@@ -103,7 +103,8 @@ final class Vitals {
         Ctx.Name name = x.name(cu, house, cid.v(), regnal(x, house, m, f));
         Person child = new Person(cid, house, name.given(), name.ordinal(), x.turn, 0, sex, Optional.of(m.id()),
                 Optional.of(f.id()), Optional.empty(), traits, List.of(), Optional.empty());
-        x.emit(new PersonBorn(x.head(5, home(ix, house), child.id().v(), m.id().v(), f.id().v()), child));
+        x.emit(new PersonBorn(lodged(ix, house, x.head(5, home(ix, house), child.id().v(), m.id().v(), f.id().v())),
+                child));
     }
 
     /**
@@ -142,7 +143,7 @@ final class Vitals {
         Person p = new Person(pid, h.id(), name.given(), name.ordinal(), x.turn - x.t.adultTurns(), 0, sex,
                 Optional.empty(),
                 Optional.empty(), Optional.empty(), traits, List.of(), Optional.empty());
-        x.emit(new PersonBorn(x.head(5, home(x.ix, h.id()), p.id().v(), h.id().v()), p));
+        x.emit(new PersonBorn(lodged(x.ix, h.id(), x.head(5, home(x.ix, h.id()), p.id().v(), h.id().v())), p));
     }
 
     /** Children join the parent whose house holds land; if both or neither do, the father's. */
@@ -176,17 +177,23 @@ final class Vitals {
     private static Head crypt(Ctx x, HouseId house, Head h) {
         if (h.where().equals(LandId.NONE)) return h;
         Land land = x.ix.geo.land(h.where());
-        Optional<Integer> cave = Optional.empty();
-        for (int i = 0; i < land.features().size() && cave.isEmpty(); i++) {
-            if (land.feature(i).is(Feature.Kind.CAVE)) cave = Optional.of(i);
-        }
-        return x.place(new Site.Plan(Site.Kind.TOMB, land.id(), Optional.empty(), cave, x.ix.house(house).culture(),
-                Optional.of(house)), h);
+        return x.place(new Site.Plan(Site.Kind.TOMB, land.id(), Optional.empty(), Grounds.cave(land),
+                x.ix.house(house).culture(), Optional.of(house)), h);
     }
 
-    /** Where a house lives: its realm's seat, else (an order) its order's house, else nowhere. */
+    /** Where a house lives: its realm's seat, else its order's house or its exiles' camp, else nowhere. */
     static LandId home(Index ix, HouseId house) {
-        return ix.realm(house).map(ix::seat)
-                .or(() -> ix.sites().of(house, Site.Kind.ORDER_HOUSE).map(Site::land)).orElse(LandId.NONE);
+        return ix.realm(house).map(ix::seat).or(() -> lodging(ix, house).map(Site::land)).orElse(LandId.NONE);
+    }
+
+    /** A landless house's own place: its order's house, else its exiles' camp. */
+    static Optional<Site> lodging(Index ix, HouseId house) {
+        if (ix.realm(house).isPresent()) return Optional.empty();
+        return ix.sites().of(house, Site.Kind.ORDER_HOUSE).or(() -> ix.sites().of(house, Site.Kind.CAMP));
+    }
+
+    /** A head for an event of a house's own life: at its lodging when it has one, else where {@code home} put it. */
+    private static Head lodged(Index ix, HouseId house, Head h) {
+        return lodging(ix, house).map(h::at).orElse(h);
     }
 }

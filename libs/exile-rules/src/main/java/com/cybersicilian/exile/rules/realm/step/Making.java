@@ -1,9 +1,11 @@
 package com.cybersicilian.exile.rules.realm.step;
 
+import com.cybersicilian.exile.rules.realm.calc.Grounds;
 import com.cybersicilian.exile.rules.realm.calc.Index;
 import com.cybersicilian.exile.rules.realm.event.Cause;
-import com.cybersicilian.exile.rules.realm.event.RealmEvent;
+import com.cybersicilian.exile.rules.realm.event.Head;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.*;
+import com.cybersicilian.exile.rules.realm.event.RealmEvent;
 import com.cybersicilian.exile.rules.realm.model.Artifact;
 import com.cybersicilian.exile.rules.realm.model.Holding;
 import com.cybersicilian.exile.rules.realm.model.Ids.ArtifactId;
@@ -11,6 +13,7 @@ import com.cybersicilian.exile.rules.realm.model.Ids.HouseId;
 import com.cybersicilian.exile.rules.realm.model.Ids.LandId;
 import com.cybersicilian.exile.rules.realm.model.Person;
 import com.cybersicilian.exile.rules.realm.model.Rank;
+import com.cybersicilian.exile.rules.realm.model.Site;
 import com.cybersicilian.exile.rules.realm.people.Culture;
 import com.cybersicilian.exile.rules.realm.world.TownView;
 
@@ -89,11 +92,19 @@ final class Making {
             String tag = cu.materials().isEmpty() ? "#c:ingots/iron"
                     : cu.materials().get(x.pick(c.maker().id().v(), c.form().ordinal(), cu.materials().size()));
             ArtifactId id = new ArtifactId(x.newId());
-            var head = x.head(c.salience() + 10, c.where(), List.of(c.cause()), c.maker().id().v(), id.v());
+            Head head = x.head(c.salience() + 10, c.where(), List.of(c.cause()), c.maker().id().v(), id.v());
+            if (c.form() == Artifact.Form.RELIC) head = shrine(x, cu, h, c.where(), head);
             Artifact a = new Artifact(id, c.form(), tag, c.maker().id(), Optional.of(h), Optional.empty(), Optional.empty(),
                     List.of(new Cause(head.id(), x.turn)));
             x.emit(new ArtifactMade(head, a, c.occasion()));
         }
+    }
+
+    /** A relic is kept at its people's shrine: at the feature they want most on the land it was made for. */
+    private static Head shrine(Ctx x, Culture cu, HouseId h, LandId land, Head head) {
+        if (land.equals(LandId.NONE)) return head;
+        return Grounds.holiest(cu, List.of(x.ix.geo.land(land))).map(sp -> x.place(new Site.Plan(Site.Kind.SHRINE,
+                land, Optional.empty(), Optional.of(sp.feature()), cu.id(), Optional.of(h)), head)).orElse(head);
     }
 
     private static boolean wealthy(Ctx x, HouseId h) {

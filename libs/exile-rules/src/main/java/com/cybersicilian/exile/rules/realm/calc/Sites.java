@@ -15,11 +15,13 @@ import java.util.Optional;
 public final class Sites {
     private final Map<Integer, Site> byId = new HashMap<>();
     private final Map<Integer, List<Site>> byLand = new HashMap<>();
+    private final Map<Integer, List<Site>> byHouse = new HashMap<>();
 
     public Sites(List<Site> all) {
         for (Site s : all) {
             byId.put(s.id().v(), s);
             byLand.computeIfAbsent(s.land().v(), k -> new ArrayList<>()).add(s);
+            s.house().ifPresent(h -> byHouse.computeIfAbsent(h.v(), k -> new ArrayList<>()).add(s));
         }
     }
 
@@ -41,10 +43,14 @@ public final class Sites {
         return Optional.ofNullable(best);
     }
 
-    /** The house's standing site of this kind (an order's house), the oldest if it has several. */
+    /** The sites a house built, oldest first. */
+    public List<Site> builtBy(HouseId house) {
+        return byHouse.getOrDefault(house.v(), List.of());
+    }
+
+    /** The house's standing site of this kind (an order's house, a camp), the oldest if it has several. */
     public Optional<Site> of(HouseId house, Site.Kind kind) {
-        return byId.values().stream().filter(s -> s.kind() == kind && s.standing() && s.house().equals(Optional.of(house)))
-                .min((a, b) -> Integer.compare(a.id().v(), b.id().v()));
+        return builtBy(house).stream().filter(s -> s.kind() == kind && s.standing()).findFirst();
     }
 
     /** The site this plan names, if it is made already. */

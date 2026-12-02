@@ -2,7 +2,9 @@ package com.cybersicilian.exile.rules.realm;
 
 import com.cybersicilian.exile.rules.realm.calc.Geo;
 import com.cybersicilian.exile.rules.realm.calc.Index;
+import com.cybersicilian.exile.rules.realm.calc.SiteNames;
 import com.cybersicilian.exile.rules.realm.codec.RealmCodec;
+import com.cybersicilian.exile.rules.names.Peoples;
 import com.cybersicilian.exile.rules.realm.event.Cause;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.HamletFounded;
@@ -10,6 +12,7 @@ import com.cybersicilian.exile.rules.realm.event.RealmEvent.PersonDied;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.SiegeSettled;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.SiteFell;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.SiteMade;
+import com.cybersicilian.exile.rules.realm.event.RealmEvent.SiteRenamed;
 import com.cybersicilian.exile.rules.realm.history.History;
 import com.cybersicilian.exile.rules.realm.history.SyntheticTowns;
 import com.cybersicilian.exile.rules.realm.model.Artifact;
@@ -27,8 +30,11 @@ import com.cybersicilian.exile.rules.realm.model.War;
 import com.cybersicilian.exile.rules.realm.people.Culture;
 import com.cybersicilian.exile.rules.realm.world.Feature;
 import com.cybersicilian.exile.rules.realm.world.Land;
+import com.cybersicilian.exile.rules.realm.world.WorldView;
 import org.junit.jupiter.api.Test;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -44,7 +50,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class RealmSitesTest {
     private static final int YEARS = 300;
 
-    record Run(RealmFixture.Setup f, List<RealmEvent> events, RealmState end) {
+    record Run(RealmFixture.Setup f, List<RealmEvent> events, RealmState end, WorldView world) {
         <E extends RealmEvent> List<E> all(Class<E> k) {
             return events.stream().filter(k::isInstance).map(k::cast).toList();
         }
@@ -65,7 +71,7 @@ class RealmSitesTest {
             RealmFixture.Setup f = FeaturedFixture.setup(s, 40);
             List<RealmEvent> events = new ArrayList<>();
             History.Outcome o = History.run(f.genesis(), f.world(), f.config(), YEARS, (r, w) -> events.addAll(r.events()));
-            return new Run(f, events, o.state());
+            return new Run(f, events, o.state(), o.world());
         });
     }
 
@@ -101,7 +107,9 @@ class RealmSitesTest {
                 }
                 assertTrue(made.containsKey(s.id().v()), "SiteMade for " + s);
                 assertTrue(ids.contains(s.made().eventId()), "its cause is in the history: " + s);
-                assertEquals(s.made(), made.get(s.id().v()).head().causes().get(0));
+                SiteMade m = made.get(s.id().v());
+                assertEquals(s.made(), m.head().causes().isEmpty() ? m.cause() : m.head().causes().get(0),
+                        "made by its cause, or a deed by its own SiteMade: " + s);
                 long named = r.events().stream().filter(e -> e.head().site().equals(Optional.of(s.id()))).count();
                 assertTrue(named >= 1, "something happened at " + s);
             }
@@ -131,8 +139,21 @@ class RealmSitesTest {
                             "a battlefield at a crossing into its land: " + s);
                     case WATCHTOWER -> assertTrue(fk.equals(Optional.of(Feature.Kind.PASS))
                             || fk.equals(Optional.of(Feature.Kind.FORD)), "a tower over a pass or ford: " + s);
-                    case TOMB -> assertTrue(fk.isEmpty() || fk.equals(Optional.of(Feature.Kind.CAVE)),
-                            "a crypt in a cave or by the town: " + s);
+                    case TOMB, VAULT -> assertTrue(fk.isEmpty() || fk.equals(Optional.of(Feature.Kind.CAVE)),
+                            "a crypt or vault in a cave or by the town: " + s);
+                    case ROAD, BRIDGE -> {
+                        Land.Link link = land.link(s.to().orElseThrow()).orElseThrow();
+                        assertEquals(link.feature(), s.feature(), "a road over the crossing between its lands: " + s);
+                        assertNotEquals(Land.Crossing.SEA, link.crossing());
+                        assertEquals(s.kind() == Kind.BRIDGE, link.crossing() == Land.Crossing.BRIDGE, "a bridge at a bridge: " + s);
+                        assertTrue(s.land().compareTo(s.to().get()) < 0, "one road a pair, from the lower land: " + s);
+                    }
+                    case SHRINE -> assertTrue(fk.map(k -> cu.wants(k) > 0).orElse(false), "a shrine where its people want: " + s);
+                    case CAMP -> {
+                        assertTrue(s.feature().isEmpty() && s.house().isPresent(), "a camp is a house's: " + s);
+                        assertTrue(r.end().sites().stream().anyMatch(t -> t.settlement() && t.land().equals(s.land())
+                                && t.house().equals(s.house())), "beside a town its house built: " + s);
+                    }
                 }
             }
         }
@@ -160,11 +181,14 @@ class RealmSitesTest {
         }
         for (SiteFell f : r.all(SiteFell.class)) {
             Site s = sites.get(f.site().v());
-            assertTrue(s.settlement() && !s.standing(), "a razed town is a ruin: " + s);
-            assertEquals(Site.How.RAZED, s.fell().orElseThrow().how());
+            assertFalse(s.standing());
+            assertEquals(f.how(), s.fell().orElseThrow().how());
+            if (f.how() == Site.How.RAZED) assertTrue(s.settlement(), "a razed town is a ruin: " + s);
+            else assertEquals(Kind.CAMP, s.kind(), "only camps are abandoned: " + s);
         }
         long razed = r.all(SiegeSettled.class).stream().filter(e -> e.outcome() == RealmEvent.Outcome.RAZED).count();
-        assertEquals(razed, r.all(SiteFell.class).size(), "every razing leaves a ruin");
+        assertEquals(razed, r.all(SiteFell.class).stream().filter(f -> f.how() == Site.How.RAZED).count(),
+                "every razing leaves a ruin");
         for (Artifact a : r.end().artifacts()) {
             if (a.lostAt().isPresent()) assertTrue(a.lostIn().isPresent(), "a lost heirloom lies in a site: " + a);
         }
@@ -207,6 +231,49 @@ class RealmSitesTest {
     }
 
     @Test
+    void namesCarryTheirPeopleAndTheirSeason() {
+        for (long seed : new long[]{1, 2}) {
+            Run r = run(seed);
+            for (Site s : r.end().sites()) {
+                assertEquals(s.kind().named(), !s.names().isEmpty(), "named kinds bear names: " + s);
+                if (s.names().isEmpty()) continue;
+                assertEquals(new Site.Name(s.builder(), s.made().turn()), s.names().get(0), "its builders named it: " + s);
+            }
+            Map<Long, RealmEvent> byId = new HashMap<>();
+            r.events().forEach(e -> byId.put(e.id(), e));
+            for (SiteRenamed n : r.all(SiteRenamed.class)) {
+                RealmEvent why = byId.get(n.head().causes().get(0).eventId());
+                assertTrue(why instanceof SiegeSettled ss && ss.outcome() == RealmEvent.Outcome.TAKEN, "renamed by a taking: " + n);
+                assertEquals(n.turn(), n.name().turn());
+            }
+        }
+        Path data = Path.of("../../mods/exile-core/src/main/resources/data/exile_core/exile/naming");
+        if (!Files.isDirectory(data)) return;
+        Peoples peoples = Peoples.load(data);
+        Run r = run(1);
+        for (Site s : r.end().sites()) {
+            if (s.names().isEmpty() || peoples.culture(s.namer().v()).isEmpty()) continue;
+            assertFalse(SiteNames.current(peoples, r.f().config().seed(), s).isBlank(), "spelled: " + s);
+            assertEquals(SiteNames.current(peoples, r.f().config().seed(), s), SiteNames.current(peoples, r.f().config().seed(), s));
+        }
+    }
+
+    @Test
+    void exilesCampBesideTheTownTheyBuiltUntilTheyHoldLandOrDieOut() {
+        for (long seed : new long[]{1, 2}) {
+            Run r = run(seed);
+            Index ix = new Index(r.end(), r.world(), Geo.of(r.f().lands()), r.f().config());
+            for (Site s : r.end().sites()) {
+                if (s.kind() != Kind.CAMP || !s.standing()) continue;
+                HouseId h = s.house().orElseThrow();
+                assertTrue(ix.house(h).living() && ix.realm(h).isEmpty(), "a standing camp's house is landless: " + s);
+            }
+            long pitched = r.all(SiteMade.class).stream().filter(m -> m.site().kind() == Kind.CAMP).count();
+            assertTrue(pitched > 0, "some house was driven out on seed " + seed);
+        }
+    }
+
+    @Test
     void theHistoryLeavesEveryKindOfSite() {
         Map<Kind, Integer> kinds = new EnumMap<>(Kind.class);
         for (long seed : new long[]{1, 2}) {
@@ -216,6 +283,7 @@ class RealmSitesTest {
     }
 
     @Test
+    @SuppressWarnings("unchecked")
     void theLedgerSurvivesTheCodecAndOldDataStartsEmpty() {
         RealmState end = run(1).end();
         assertEquals(end, RealmCodec.decode(RealmCodec.encode(end)));
@@ -225,6 +293,18 @@ class RealmSitesTest {
         RealmState migrated = RealmCodec.decode(old);
         assertTrue(migrated.sites().isEmpty());
         assertEquals(RealmVersion.CURRENT, migrated.version());
+        Map<String, Object> v3 = new LinkedHashMap<>(RealmCodec.encode(end));
+        v3.put("version", 3);
+        List<Object> unnamed = new ArrayList<>();
+        for (Object o : (List<?>) v3.get("sites")) {
+            Map<String, Object> m = new LinkedHashMap<>((Map<String, Object>) o);
+            m.remove("names");
+            unnamed.add(m);
+        }
+        v3.put("sites", unnamed);
+        RealmState v3up = RealmCodec.decode(v3);
+        assertEquals(end.sites().size(), v3up.sites().size());
+        assertTrue(v3up.sites().stream().allMatch(x -> x.names().isEmpty()), "version 3 sites bore no names");
     }
 
     @Test
@@ -233,6 +313,12 @@ class RealmSitesTest {
         Map<Kind, Long> kinds = r.end().sites().stream().collect(Collectors.groupingBy(Site::kind, () -> new EnumMap<>(Kind.class),
                 Collectors.counting()));
         long ruins = r.end().sites().stream().filter(s -> !s.standing()).count();
+        Path data = Path.of("../../mods/exile-core/src/main/resources/data/exile_core/exile/naming");
+        Peoples peoples = Files.isDirectory(data) ? Peoples.load(data) : Peoples.EMPTY;
+        long seed = r.f().config().seed();
+        System.out.println("Renamed: " + r.all(SiteRenamed.class).size() + "; some names: " + r.end().sites().stream()
+                .filter(s -> !s.names().isEmpty()).limit(12).map(s -> SiteNames.current(peoples, seed, s) + " ("
+                        + s.kind().name().toLowerCase() + ", " + s.namer().v() + ")").toList());
         Map<Integer, Long> at = r.events().stream().filter(e -> e.head().site().isPresent())
                 .collect(Collectors.groupingBy(e -> e.head().site().get().v(), Collectors.counting()));
         System.out.println("Sites after " + YEARS + " years (seed 1): " + kinds + ", " + ruins + " ruined");

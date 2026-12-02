@@ -5220,3 +5220,22 @@ made with defaults:
    members are born and die there (plague there reaches them).
 6. **In game later.** Structures from the ledger wait for the history at world creation (#1421, #1677); the kinds the
    history has no facts for yet (vault, shrine, camp, road, lair, names with eras) are #1678.
+
+## More of what the history leaves: names, roads, vaults, shrines, camps (#1678; 2026-12-01)
+
+Ian, 1 Dec: "Continue to deepen system", after the site ledger (#1633). Calls made with defaults (contract:
+`docs/lore-generation.md` § "What the history leaves in the world"):
+
+1. **Names are who and when, not strings.** The ledger records the people that named a place and the season; the
+   spelling is drawn from the Peoples data by the world seed. Seats, hamlets, order houses and shrines are named;
+   battlefields, towers, crypts, roads and camps are named for their place in the text.
+2. **Only force renames.** A town taken in a siege by another people gets their name; an inheritance or a cession
+   keeps the old one.
+3. **Roads follow trade.** A tie of 45 or more (kin realms, allies) between towns on neighbouring lands wears a road
+   over the crossing between them; a bridge where the crossing is one; no road over a sea lane. Roads don't fall yet.
+4. **Vaults hold the heirless hoards.** A house that dies out with no heir seals its heirlooms where it last lived or
+   buried its dead. Heirlooms of houses with neither are still lost nowhere.
+5. **Shrines keep founding relics**, at the feature the people want most on the founded land.
+6. **Camps only for houses driven from a town they built.** About 160 of 208 houses go landless in a 300-year
+   history (cadet and reeve families), so a camp for each would bury the map; 15 camps on seed 1.
+7. **Lairs wait for beasts** in the history (#1682).

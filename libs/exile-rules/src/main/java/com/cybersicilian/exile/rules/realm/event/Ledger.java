@@ -183,6 +183,7 @@ public final class Ledger {
                 bump(m.site().id().v());
             }
             case SiteFell f -> sites.computeIfPresent(f.site().v(), (k, x) -> x.fallen(new Site.Fall(e.cause(), f.how())));
+            case SiteRenamed r -> sites.computeIfPresent(r.site().v(), (k, x) -> x.renamed(r.name()));
             case Drifted d -> drift(d);
         }
     }

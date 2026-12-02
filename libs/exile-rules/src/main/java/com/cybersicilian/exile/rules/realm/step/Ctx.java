@@ -139,6 +139,15 @@ public final class Ctx {
         return s;
     }
 
+    /** Makes a site that is the deed itself (a road laid, a camp pitched): its SiteMade is the event that made it. */
+    public Site deed(Site.Plan p, int salience, long... figures) {
+        Head h = head(salience, p.land(), List.of(), figures);
+        Site s = p.make(new SiteId(newId()), new Cause(h.id(), turn));
+        emit(new SiteMade(h.at(s), s));
+        made.add(s);
+        return s;
+    }
+
     /**
      * Places a head at the site the plan names: the one there, or a new one whose id is reserved now and which is made
      * when the event carrying this head is emitted (caused by it, so a site's first event is the one that made it).

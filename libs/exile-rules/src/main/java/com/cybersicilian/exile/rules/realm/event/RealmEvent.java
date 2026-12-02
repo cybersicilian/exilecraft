@@ -157,5 +157,8 @@ public sealed interface RealmEvent {
 
     record SiteFell(Head head, SiteId site, Site.How how) implements RealmEvent {}
 
+    /** A people gives a site its own name (a town taken by another people). */
+    record SiteRenamed(Head head, SiteId site, Site.Name name) implements RealmEvent {}
+
     record Drifted(Head head, List<HoldingDrift> holdings, List<HeatDrift> heats, List<PersonId> folded) implements RealmEvent {}
 }
