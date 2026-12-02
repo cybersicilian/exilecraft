@@ -1451,6 +1451,12 @@
     "Clupeiformes",
     "Engraulidae"
   ],
+  "Entacmaea": [
+    "Animalia",
+    "Anthozoa",
+    "Actiniaria",
+    "Actiniidae"
+  ],
   "Ephedra": [
     "Plantae",
     "Gnetopsida",
@@ -1816,6 +1822,12 @@
     "Golemata",
     "Golemiformes",
     "Golemidae"
+  ],
+  "Gorgonia": [
+    "Animalia",
+    "Anthozoa",
+    "Malacalcyonacea",
+    "Gorgoniidae"
   ],
   "Gorilla": [
     "Animalia",
@@ -2218,6 +2230,12 @@
     "Magnoliopsida",
     "Asterales",
     "Asteraceae"
+  ],
+  "Laetiporus": [
+    "Fungi",
+    "Agaricomycetes",
+    "Polyporales",
+    "Laetiporaceae"
   ],
   "Lama": [
     "Animalia",
@@ -4288,6 +4306,12 @@
     "Branchiopoda",
     "Notostraca",
     "Triopsidae"
+  ],
+  "Tripneustes": [
+    "Animalia",
+    "Echinoidea",
+    "Camarodonta",
+    "Toxopneustidae"
   ],
   "Triticum": [
     "Plantae",

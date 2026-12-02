@@ -1,8 +1,18 @@
 # Pack audits (#90, #31)
 
-Run `python3 tools/pack-audit/check.py` from the repository, and `python3 -m unittest discover -s tools/pack-audit -v` for its regression tests. The first command intentionally exits 1 while gaps remain. An unlisted member is unresolved: it may exist in a third-party mod but has not been verified and recorded. A variant may carry its own `required` list, replacing the family's, when it has only some of the members (the pack's third-party woods, written by `mods/exile-core/tools/gen_wood_family.py`, #1253). Local item tags are checked through source tag references; the GameTest checks declared item IDs and tags for loaded mods after reload; inventory completeness remains the source audit’s responsibility. Run `./gradlew :exile-core:runGameTestServer` with the full pack loaded for runtime proof.
+Run `python3 tools/pack-audit/check.py` from the repository, and `python3 -m unittest discover -s tools/pack-audit -v` for its regression tests.
 
-`exile/families/pack.json` is an initial inventory, not a complete catalog: empty variant groups and variants with unlisted members must be researched against the actual pack. It cannot yet represent non-item concepts (fluids, species, recipes or systems); do not invent item IDs to turn the audit green. Non-item requirements need explicit registry/data adapters. The source audit checks a small set of known forbidden whole-mod alternatives and the Frontier/Commons duplication; it does not prove recipes, disabled features, reachable items, full exported pack contents, or every redundancy row. Chipped and Sophisticated Backpacks are approved later decisions. Resolve #90, #31 and #49 before claiming a complete or passing pack audit.
+**The family audit (#90).** `exile/families/pack.json` (Exile Core) lists each family's required members and every variant (design: "Logical completion: the families"; rules 5 and 6). Each required member of a variant is one of:
+
+- **filled**: `{"item": id}` (with `tags` the item must carry), or a non-item proof: `{"data": id}` (a data file the content index lists, such as a Tinkers material definition), `{"recipe": id}` or `{"source": path}` (one of our files that holds the rule, such as the gamerules that make water and lava sources finite);
+- **cut**: `{"cut": "reason"}`, when the member does not fit the variant (no boats for nether woods, no ore for an alloy); a whole variant or family can be cut the same way;
+- **open**: `{"open": "#N"}`, missing content tracked by issue N.
+
+A member with none of these is a gap. `check.py` exits 1 on any gap and lists the open members by issue; `--strict` fails on open members too (the family is complete when that passes). `--index PACK_RUN/content-index` also proves each listed member against the pack: the item exists and is not in `c:hidden_from_recipe_viewers` (a hidden item does not complete a family), and each data file and recipe exists. Every Compat's items (`everycomp:<module>/<wood mod>/<wood>_<piece>`) are made at runtime and only FamilyGameTest sees them. A variant may carry its own `required` list, replacing the family's, when it has only some of the members (the pack's third-party woods, written by `mods/exile-core/tools/gen_wood_family.py`, #1253; a rubber log is a jungle log). Local item tags are checked through source tag references.
+
+`python3 tools/pack-audit/family_fill.py [--index DIR] [--write]` fills unlisted members from the content index by each family's naming rules (in the script; `{v}` is the variant, `#tag`, `@data`, `%recipe` and `ec:` rules are described in its docstring), skipping hidden items and never touching a member that is already filled, cut or open. After adding a variant or after new content lands, run it, then `check.py --index`, and decide what is left: cut it with a reason (and a line in `docs/progression/DESIGN-CALLS.md` when it is a real choice) or open it on an issue. Do not invent item ids to turn the audit green.
+
+FamilyGameTest (`./gradlew :exile-core:runGameTestServer`, full pack for full proof) checks the listed items and tags of loaded mods in the real registries after reload; cut, open and non-item members have nothing to check there. The source audit also checks a small set of known forbidden whole-mod alternatives and the Frontier/Commons duplication; it does not prove recipes, reachable items or every redundancy row.
 
 ## Source audits
 
@@ -11,7 +21,7 @@ Run `python3 tools/pack-audit/check.py` from the repository, and `python3 -m uni
   implementations of one job in our mods. Runs in CI. A removed system's items and recipes are held out elsewhere:
   the ledger's cuts drop their recipes by output (`recipe_rules/ledger_cuts.json`, #607), `check_datapacks.py`
   refuses our own recipe for a cut item (#922), `check_holes.py` lists `cut-made`, and `no_vanilla_gear.py` covers
-  gear. Without `--redundancy` it also runs the family inventory (#90), which still exits 1.
+  gear. Without `--redundancy` it also runs the family audit (#90).
 
 - `python3 tools/pack-audit/action_bar.py` (#518): fails on any action-bar or title-card call (`displayClientMessage`, `setOverlayMessage`, `ClientboundSetActionBarTextPacket`, title packets) and any chat to a player (`.sendSystemMessage(`, #665) in `mods/exile-*` Java outside the allow-list in the script, each entry with its reason, and on allow-list entries that no longer match anything. Feedback goes through Exile Core's Cue kit (`docs/feedback.md`). Runs in CI (`.github/workflows/checks.yml`) with the unit tests above.
 - `python3 tools/pack-audit/keeps_state.py`: every block entity keeps its state on the item or is `@KeepsState.Exempt`. A mod that doesn't depend on Exile Core (Ramps, the Tide fork) can't name the annotation, so its exemptions and reasons sit in the script's `EXEMPT`. Runs in CI (`.github/workflows/checks.yml`).

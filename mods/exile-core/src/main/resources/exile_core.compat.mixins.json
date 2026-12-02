@@ -61,6 +61,7 @@
     "oritech.AcceleratorFirstRunMixin",
     "oritech.OritechFirstWorkMixin",
     "irons.PortalFrameCrossingMixin",
+    "irons.ScrollForgeActMixin",
     "sereneseasons.SeasonHooksMixin",
     "sereneseasons.ModFertilityMixin",
     "sereneseasons.RandomUpdateHandlerMixin",
@@ -70,6 +71,7 @@
   "client": [
     "pack.client.StorageScreenBandMixin",
     "firstaid.client.StatusTextMixin",
+    "firstaid.client.LoginTipMixin",
     "firstaid.client.AdrenalineDisplayMixin",
     "firstaid.client.AdrenalineFeedbackMixin",
     "firstaid.client.AdrenalineWashMixin",

@@ -34,6 +34,8 @@ TOOLS = {
                    [hx("earth_node"), hx("dream_paste"), hx("tree_resin")]),
     "thornbow": ("longbow", ["exile_tinkers:thornshot"], 1, [hx("earth_node"), hx("rabbage"), hx("witchweed")]),
 }
+# Better Combat swings: Tinkers tools carry their attributes on the stack, so its name-matching fallback skips them.
+SWINGS = {"athame": "dagger", "briar_sickle": "sickle", "kelpweave_blade": "sword", "cinderhew": "axe"}
 SLOT = {"helmet": "helmet", "chestplate": "chestplate", "leggings": "leggings", "boots": "boots"}
 # set -> ({slot: piece}, born traits, act, fittings)
 HOOD = {"helmet": "hood", "chestplate": "mantle", "leggings": "bindings", "boots": "footwraps"}
@@ -125,6 +127,8 @@ def main():
         plan(name, d, act, "smithing", fit)
         w(f"assets/exile_tinkers/models/item/{name}.json", {"parent": f"{H}:item/{name}"})
         join_tags(f"exile_tinkers:{name}", os.path.join(TC, "data"), f"tconstruct:{base}")
+        if name in SWINGS:
+            w(f"data/exile_tinkers/weapon_attributes/{name}.json", {"parent": f"bettercombat:{SWINGS[name]}"})
     own = os.path.join(R, "data")
     fur_model = read(os.path.join(R, "assets/exile_tinkers/tinkering/armor_models/fur.json"))
     lengthens = []

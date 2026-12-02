@@ -19,6 +19,13 @@ On server start (dedicated or integrated) Exile Core installs Jev, TypeSafe Syst
 (`jev/JevSetup`, client in `libs/exile-rules` `judge/`). It needs `TYPESAFE_API_KEY` in the server's environment;
 without it the judge is off and the rules decide. The key is never in config, logs or the pack. Tunables (endpoint,
 model, timeouts, 50 calls a day, cache) are in `serverconfig/exile_core-server.toml` under `jev`.
+That daily budget is the pack's only one: mods that ask the judge (Commons' room typer) keep no cap of their own (#79).
+
+**Live check (#79):** on the server host, with the key in the environment, run from the mods folder
+`java -cp exile_core-<version>.jar com.cybersicilian.exile.rules.judge.JevLiveCheck` (add `--image room.png` for real
+room pictures, `--probe-rejection` to learn which code refuses a bad picture). It asks one room question as text and
+once with pictures, uncompressed, prints each status and answer (never the key), and exits 0 when both are valid
+choices. It spends two or three calls of the key's quota.
 
 ## Kill cam
 
@@ -227,7 +234,7 @@ under it and gives nothing. Each view places them by its `vanity/VanityLayout` (
 ## Wearable dyes (2026-12-01)
 
 Five dye slots, one per vanity row, and the `exile_core:wearable_dye` vial ([docs/dyes.md](../../docs/dyes.md), #1534,
-#1535). The kinds are data written by `tools/progression/gen_dyes.py`; the vial art by `tools/gen_wearable_dye_art.py`.
+#1535). The kinds are data written by `tools/progression/gen_dyes.py`; the vial art by `tools/textures/layered_drafts.py`.
 
 - `vanity/dye/Dyes`: registration (item, `dye_kind` and `dye_blend` components, the blend recipe, the synced
   `exile_core:dye_kind` registry), what fits a dye slot, a stack's plain dye colour.

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_wilderness.world.places;
 
+import com.cybersicilian.exile_core.house.Buildings;
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.geo.Geography;
 import com.cybersicilian.exile_wilderness.geo.Landmass;
@@ -35,7 +36,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * walking onto a named landform (a tor, a crater lake: #1038) rings an arrival bell and records its name on the player ("exile_wilderness:places": key -> {name, kind, x, y, z,
  * day, in}, the same shape as the landmark record, for the map, the survey and the Ledger). Returning rings the same
  * bell (#518); the compass bar's location tag (a {@link PlaceSync} sent whenever the place or the nearby marks change)
- * always says where you are, a landmark or village first, then a landform, then the region. A village is named from
+ * always says where you are, the building and its owner first ({@link Buildings}), then a landmark or village, then a landform, then the region. A village is named from
  * the place it stands and recorded with the landmarks, so the map marks villages too.
  */
 public final class PlaceDiscovery {
@@ -69,9 +70,11 @@ public final class PlaceDiscovery {
         Geography g = Places.of(player.serverLevel());
         Here was = HERE.getOrDefault(player.getUUID(), new Here(null, 0, null, null, null, PlaceSync.EMPTY));
         if (g == null) {
-            if (was.sent() != PlaceSync.EMPTY) { // left the overworld: the tag and the marks go
-                PacketDistributor.sendToPlayer(player, PlaceSync.EMPTY);
-                HERE.put(player.getUUID(), new Here(null, 0, null, null, null, PlaceSync.EMPTY));
+            PlaceSync.Building building = building(player); // out of the overworld the rest of the tag and the marks go
+            PlaceSync sync = building.none() ? PlaceSync.EMPTY : new PlaceSync(building, "", "", "", "", List.of());
+            if (!sync.equals(was.sent())) {
+                PacketDistributor.sendToPlayer(player, sync);
+                HERE.put(player.getUUID(), new Here(null, 0, null, null, null, sync));
             }
             return;
         }
@@ -87,7 +90,7 @@ public final class PlaceDiscovery {
             if (!r.key().equals(was.region()) && g.keyNow(wake.getX(), wake.getZ()).isPresent()) {
                 regionKey = r.key();
                 arrive(player, "region:" + r.key().id(), r.title(), "region/" + r.kind().id,
-                        new BlockPos(r.x(), pos.getY(), r.z()), Component.literal(r.kind().label));
+                        new BlockPos(r.x(), pos.getY(), r.z()), Component.literal(withLevels(g, r)));
             }
             Region.Peak peak = r.peak();
             if (peak != null && Math.abs(pos.getX() - peak.x()) <= PEAK_REACH && Math.abs(pos.getZ() - peak.z()) <= PEAK_REACH) {
@@ -140,8 +143,8 @@ public final class PlaceDiscovery {
         }
         String byKey = innerKey != null ? innerKey : regionKey == null ? null : "region:" + regionKey.id();
         String by = byKey == null ? null : Discoveries.firstBy(player.server, byKey);
-        PlaceSync sync = new PlaceSync(inner == null ? "" : inner, regionName, waterName, by == null ? "" : by,
-                marks(player, pos));
+        PlaceSync sync = new PlaceSync(building(player), inner == null ? "" : inner, regionName, waterName,
+                by == null ? "" : by, marks(player, pos));
         if (!sync.equals(was.sent())) {
             PacketDistributor.sendToPlayer(player, sync);
         }
@@ -149,6 +152,10 @@ public final class PlaceDiscovery {
         if (!now.equals(was)) {
             HERE.put(player.getUUID(), now);
         }
+    }
+
+    private static PlaceSync.Building building(ServerPlayer player) {
+        return Buildings.at(player).map(b -> new PlaceSync.Building(b.key(), b.what(), b.owner())).orElse(PlaceSync.Building.NONE);
     }
 
     /** A site's name: as the player first wrote it down, else drawn from its region (null while that is worked out). */
@@ -262,5 +269,11 @@ public final class PlaceDiscovery {
         LandmarkDiscovery.record(player, all, key, name, "village", at);
         LandmarkDiscovery.announce(player, name, Discoveries.credit(player, key, "village", at, Component.literal("Village")));
         ExileWilderness.LOGGER.info("Places: {} found the village {} at {}", player.getGameProfile().getName(), name, at.toShortString());
+    }
+
+    /** What a region is and the character levels it is meant for: "Fells, levels 60 to 180". */
+    private static String withLevels(Geography g, Region r) {
+        var band = Places.levels(g.regions().cells().ringName(r.key().ring()));
+        return r.kind().label + (band == null ? "" : ", " + band.text());
     }
 }

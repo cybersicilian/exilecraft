@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.character;
 
 import com.cybersicilian.exile.rules.Background;
 import com.cybersicilian.exile.rules.Feats;
+import com.cybersicilian.exile.rules.character.Appearance;
 import com.cybersicilian.exile.rules.character.Creation;
 import com.cybersicilian.exile.rules.character.Effects;
 import com.cybersicilian.exile.rules.character.Flaw;
@@ -119,6 +120,27 @@ public final class CharacterNet {
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
+    /** What everyone knows of an account's awake character, in view or not: its name, species and look. */
+    public record Face(UUID account, String name, String species, Appearance look) {
+        static Face of(ServerPlayer p) {
+            CharacterData d = p.getData(Characters.DATA);
+            return new Face(p.getUUID(), Characters.name(p), d.species, d.look);
+        }
+    }
+
+    /** The faces of players online: the tab list, chat heads, maps and player heads show them (docs/characters.md). */
+    public record Faces(List<Face> faces) implements CustomPacketPayload {
+        public static final Type<Faces> TYPE = payloadType("faces");
+        public static final StreamCodec<FriendlyByteBuf, Faces> CODEC = StreamCodec.of(
+                (b, v) -> list(b, v.faces, (o, f) -> {
+                    o.writeUUID(f.account);
+                    CharacterData.writeLook(strings(o, f.name, f.species), f.look);
+                }), b -> new Faces(list(b, i -> new Face(i.readUUID(), s(i), s(i), CharacterData.readLook(i)))));
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
     // ---- client to server ------------------------------------------------------------------------------------------
 
     /** Opens the register ({@code NEW} asks for the creation screen of a new sleeper). */
@@ -167,7 +189,10 @@ public final class CharacterNet {
                         (msg, ctx) -> ctx.enqueueWork(() -> com.cybersicilian.exile_core.character.client.CharacterClient.open(msg)));
                 r.playToClient(Rules.TYPE, Rules.CODEC,
                         (msg, ctx) -> ctx.enqueueWork(() -> com.cybersicilian.exile_core.character.client.CharacterClient.rules(msg)));
+                r.playToClient(Faces.TYPE, Faces.CODEC,
+                        (msg, ctx) -> ctx.enqueueWork(() -> com.cybersicilian.exile_core.character.client.KnownFaces.learn(msg)));
             } else {
+                r.playToClient(Faces.TYPE, Faces.CODEC, (msg, ctx) -> {});
                 r.playToClient(Rules.TYPE, Rules.CODEC, (msg, ctx) -> {});
                 r.playToClient(CreationView.TYPE, CreationView.CODEC, (msg, ctx) -> {});
                 r.playToClient(RegisterView.TYPE, RegisterView.CODEC, (msg, ctx) -> {});
@@ -186,6 +211,14 @@ public final class CharacterNet {
                 else Sleepers.wake(p, msg.sleeper);
             }));
         });
+    }
+
+    /** Shows everyone online the character a player is now, and (when they just came) the player everyone's. */
+    static void showFace(ServerPlayer p, boolean joined) {
+        Faces mine = new Faces(List.of(Face.of(p)));
+        List<ServerPlayer> online = p.getServer().getPlayerList().getPlayers();
+        for (ServerPlayer other : online) if (other != p) ToClient.send(other, mine);
+        ToClient.send(p, joined ? new Faces(online.stream().map(Face::of).toList()) : mine);
     }
 
     // ---- building views --------------------------------------------------------------------------------------------

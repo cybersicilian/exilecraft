@@ -55,6 +55,6 @@ The Ledger's Tongues page lists each tongue studied or born to and how much of i
 - Core `tongue/`: `Tongues` (data, sent to clients through `ViewerTables`), `Hearing` (what each listener makes of it,
   and what they learn), `TongueStudy` (per character), `Heard` (in the packet), `client/TongueText` (writes the line, on
   the client, so it is in the reader's own game language before it is garbled).
-- Tests: `TongueTest` (rules), `LinguisticsGameTest` (Core).
+- Tests: `TongueTest` (rules); `LinguisticsGameTest` and `LinguisticsPerksGameTest` (Core: every unlock, perk and bonus).
 - Next: [#1725](https://github.com/cybersicilian/exilecraft/issues/1725), more in other tongues (landmark books, the
   talk box, letters).

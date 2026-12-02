@@ -3,6 +3,7 @@ package com.cybersicilian.exile_commons.commission;
 import com.cybersicilian.exile_commons.ExileCommons;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Marks;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.mojang.serialization.JsonOps;
@@ -62,26 +63,46 @@ public final class Commissions extends SimpleJsonResourceReloadListener {
                 .sorted(Map.Entry.comparingByKey(Comparator.comparing(ResourceLocation::toString))).toList();
     }
 
+    private static List<Map.Entry<ResourceLocation, Commission>> open(ServerLevel level, SettlementData.Town town, ResourceLocation resident) {
+        CommissionData done = CommissionData.get(level.getServer());
+        return by(resident).stream().filter(e -> !done.isDone(town.settlement.id, e.getKey())).toList();
+    }
+
+    /** "!" while a brief is open, "?" when the player carries a photo that meets one. */
+    public static Marks.Mark mark(ServerPlayer player, SettlementData.Town town, ResourceLocation resident) {
+        List<Map.Entry<ResourceLocation, Commission>> open = open(player.serverLevel(), town, resident);
+        if (open.isEmpty()) return Marks.Mark.NONE;
+        boolean ready = player.getInventory().contains(s -> photos.apply(s)
+                .filter(photo -> open.stream().anyMatch(e -> e.getValue().missing(photo).isEmpty())).isPresent());
+        return ready ? Marks.Mark.READY : Marks.Mark.OFFER;
+    }
+
+    /** The open briefs as a page; the line to say instead when all are done. */
+    public static Optional<Component> read(ServerPlayer player, SettlementData.Town town, ResourceLocation resident) {
+        List<Map.Entry<ResourceLocation, Commission>> open = open(player.serverLevel(), town, resident);
+        if (open.isEmpty()) return Optional.of(Component.translatable("exile_commons.commission.all_done"));
+        List<Component> page = new ArrayList<>();
+        page.add(Component.translatable("exile_commons.commission.open"));
+        for (var e : open) page.add(brief(e.getValue()));
+        Cue.read(player, page);
+        return Optional.empty();
+    }
+
     /**
-     * Handles a talk with {@code resident} ({@code speaker} in the world); false when it posts no commissions, so the
-     * usual greeting runs. Spoken lines are bubbles over the speaker, lists are a page (docs/feedback.md).
+     * Handles a photo shown to {@code resident} ({@code speaker} in the world); false when it posts no commissions or no
+     * survey photo is held, so the usual talk runs ({@link #read} lists the briefs there). Spoken lines are bubbles over the speaker, lists are a page (docs/feedback.md).
      */
     public static boolean interact(ServerLevel level, SettlementData.Town town, ResourceLocation resident,
                                    Entity speaker, ServerPlayer player) {
         List<Map.Entry<ResourceLocation, Commission>> posted = by(resident);
         if (posted.isEmpty()) return false;
         CommissionData done = CommissionData.get(level.getServer());
-        List<Map.Entry<ResourceLocation, Commission>> open = posted.stream()
-                .filter(e -> !done.isDone(town.settlement.id, e.getKey())).toList();
+        List<Map.Entry<ResourceLocation, Commission>> open = open(level, town, resident);
         ItemStack held = player.getItemInHand(InteractionHand.MAIN_HAND);
         Optional<Survey> survey = photos.apply(held);
+        if (survey.isEmpty()) return false;
         if (open.isEmpty()) {
             Cue.say(speaker, Component.translatable("exile_commons.commission.all_done"));
-        } else if (survey.isEmpty()) {
-            List<Component> page = new ArrayList<>();
-            page.add(Component.translatable("exile_commons.commission.open"));
-            for (var e : open) page.add(brief(e.getValue()));
-            Cue.read(player, page);
         } else {
             judge(level, town, speaker, player, held, survey.get(), open, done);
         }

@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_commons.world;
 
 import com.cybersicilian.exile_commons.town.DayPlan;
+import com.cybersicilian.exile_core.house.Houses;
+import com.cybersicilian.exile_core.house.OthersBeds;
 import java.util.Optional;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -94,12 +96,12 @@ final class FolkDay {
 
     private Optional<BlockPos> bed(ServerLevel level) {
         BlockPos bed = person.bed();
-        if (bed != null && !level.getBlockState(bed).is(BlockTags.BEDS)) {
+        if (bed != null && (!level.getBlockState(bed).is(BlockTags.BEDS) || Houses.isHomeBed(level, bed))) {
             person.setBed(null);
             bed = null;
         }
         if (bed == null) {
-            bed = level.getPoiManager().take(h -> h.is(PoiTypes.HOME), (h, p) -> true, person.home(), SEARCH).orElse(null);
+            bed = level.getPoiManager().take(h -> h.is(PoiTypes.HOME), (h, p) -> !Houses.isHomeBed(level, p), person.home(), SEARCH).orElse(null);
             if (bed != null) person.setBed(bed);
         }
         return Optional.ofNullable(bed);
@@ -112,6 +114,7 @@ final class FolkDay {
         if (!(state.getBlock() instanceof BedBlock) || state.getValue(BedBlock.OCCUPIED)) return;
         person.getNavigation().stop();
         person.startSleeping(bed);
+        OthersBeds.sleptIn(level, bed);
         person.goalSelector.disableControlFlag(Goal.Flag.MOVE);
         person.goalSelector.disableControlFlag(Goal.Flag.LOOK);
     }

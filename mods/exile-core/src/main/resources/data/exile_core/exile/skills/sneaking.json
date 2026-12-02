@@ -1,0 +1,74 @@
+{
+  "skill": "sneaking",
+  "area": "odd",
+  "discovered": "New skill: Sneaking. Nobody saw that. Possibly including you.",
+  "trained_by": "moving at a crouch in sight of hostiles that aren't after you",
+  "stations": "None",
+  "root": {
+    "name": "Sneaking",
+    "text": "Free: names Sneaking as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "sneaking.sight_range_hostiles",
+      "at99": 0.3,
+      "text": "less sight range of hostiles while sneaking"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Duck Walk: you sneak half again as fast"
+    },
+    {
+      "level": 45,
+      "text": "Dark Corner: in the dark, hostiles see a sneaker from half as far"
+    },
+    {
+      "level": 70,
+      "text": "From Behind: sneaking, your first hit on a foe that isn't after you does half again as much"
+    },
+    {
+      "level": 99,
+      "text": "Furniture: crouched and still, hostiles can't see you"
+    }
+  ],
+  "branches": [
+    {
+      "id": "shadows",
+      "name": "Shadows",
+      "nodes": [
+        {
+          "id": "soft_feet",
+          "name": "Soft Feet",
+          "text": "sneaking, you set off no pressure plates or tripwires",
+          "level": 15
+        },
+        {
+          "id": "distraction",
+          "name": "Distraction",
+          "text": "throw a stone and heads turn to it",
+          "level": 30
+        },
+        {
+          "id": "cling",
+          "name": "Cling",
+          "text": "sneak against a wall and patrols walk past",
+          "level": 50
+        },
+        {
+          "id": "tail",
+          "name": "Tail",
+          "text": "a foe you follow unseen for ten seconds is marked",
+          "level": 70
+        },
+        {
+          "id": "vanish",
+          "name": "Vanish",
+          "text": "break a foe's sight while sneaking and it loses you at once",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

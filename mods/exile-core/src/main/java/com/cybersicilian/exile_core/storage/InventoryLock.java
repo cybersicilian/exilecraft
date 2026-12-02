@@ -42,6 +42,11 @@ public final class InventoryLock {
         return clientRows;
     }
 
+    /** The main rows this player's inventory shows: the open ones, or all of them when nothing is locked. */
+    public static int shownRows(Player player) {
+        return active(player) ? Inventory.clampRows(rows(player)) : Inventory.MAIN_ROWS;
+    }
+
     /** Sends the open rows again when they changed since the last send (a pockets perk taken). */
     public static void syncIfChanged(ServerPlayer player) {
         Integer last = SENT.get(player.getUUID());

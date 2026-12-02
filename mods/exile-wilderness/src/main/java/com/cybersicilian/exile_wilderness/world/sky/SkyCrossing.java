@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_wilderness.world.sky;
 
 import com.cybersicilian.exile_wilderness.ExileWilderness;
+import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -11,10 +12,12 @@ import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.TicketType;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -38,6 +41,11 @@ public final class SkyCrossing {
             TagKey.create(Registries.ENTITY_TYPE, ExileWilderness.id("below_the_clouds"));
     /** The block a crossing pad is made of: the deck's own, worth nothing. */
     static final BlockState PAD = Blocks.SNOW_BLOCK.defaultBlockState();
+    /** Holds the far side's chunks round a player near the deck; lapses soon after they leave it. */
+    private static final TicketType<ChunkPos> READY =
+            TicketType.create("exile_wilderness:deck", Comparator.comparingLong(ChunkPos::toLong), 60);
+    private static final int READY_EVERY = 10;
+    private static final int READY_RADIUS = 3;
     private static final Map<UUID, Runnable> PENDING = new LinkedHashMap<>();
     /** Players' speeds as they reach the deck, for the crossing at the end of the tick. */
     private static final Map<UUID, Vec3> SPEED = new LinkedHashMap<>();
@@ -54,6 +62,21 @@ public final class SkyCrossing {
                 SPEED.put(player.getUUID(), player.position().subtract(before));
             }
             check(player);
+            if (player.tickCount % READY_EVERY == 0) {
+                ready(player);
+            }
+        }
+    }
+
+    /** Near the deck, the far side's chunks round a player are made ready, so the crossing has nothing to wait for. */
+    private static void ready(ServerPlayer player) {
+        ResourceKey<Level> here = player.level().dimension();
+        double y = player.getY();
+        ResourceKey<Level> far = here == Level.OVERWORLD && y >= Welkin.FOG_BELOW ? Welkin.LEVEL
+                : here == Welkin.LEVEL && y <= Welkin.FOG_ABOVE ? Level.OVERWORLD : null;
+        ServerLevel to = far == null ? null : player.server.getLevel(far);
+        if (to != null) {
+            to.getChunkSource().addRegionTicket(READY, player.chunkPosition(), READY_RADIUS, player.chunkPosition());
         }
     }
 

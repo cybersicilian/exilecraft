@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.data;
 
+import com.cybersicilian.exile_core.food.campfire.DryingRackTakes;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.MockPlayers;
@@ -15,7 +16,10 @@ import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-/** Weaving a banner pattern at the vanilla loom pays Tailoring (#829, mixin/LoomResultMixin). */
+/**
+ * Weaving a banner pattern at the vanilla loom pays Tailoring (#829, mixin/LoomResultMixin); so does leather fresh off a
+ * drying rack, and leather hung up already dry pays nothing (#99, DryingRackTakes).
+ */
 @GameTestHolder(ExileCore.MODID)
 @PrefixGameTestTemplate(false)
 public final class LoomXpGameTest {
@@ -44,5 +48,13 @@ public final class LoomXpGameTest {
             player.containerMenu = player.inventoryMenu;
             MockPlayers.leave(player);
         }
+    }
+
+    @GameTest(template = "empty")
+    public static void rackTannedLeatherPaysTailoring(GameTestHelper helper) {
+        com.cybersicilian.exile_core.skills.SkillsGameTest.gains(helper, "tanner", Skill.TAILORING, 0, p -> {
+            helper.assertFalse(DryingRackTakes.tanned(p, new ItemStack(Items.LEATHER)), "leather hung up dry is no tanning");
+            helper.assertTrue(DryingRackTakes.tanned(p, DryingRackTakes.dried(new ItemStack(Items.LEATHER))), "fresh leather is tanned");
+        });
     }
 }

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.storied;
 
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_legends.hooks.ChronicleHooks;
@@ -61,7 +62,7 @@ public final class StoriedEvents {
         Skill skill = Skill.byId(MakerRule.skillFor(kind(stack))).orElse(Skill.SMITHING);
         if (!MakerRule.signs(ExileSkills.level(player, skill))) return;
         long day = ChronicleData.day(player.getServer());
-        stack.set(StoriedInit.STORY.get(), Story.EMPTY.made(player.getUUID(), player.getName().getString(), day));
+        stack.set(StoriedInit.STORY.get(), Story.EMPTY.made(player.getUUID(), Characters.name(player), day));
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
@@ -80,7 +81,7 @@ public final class StoriedEvents {
             String itemName = weapon.getHoverName().getString();
             addDeed(level, player, weapon, deed);
             ChronicleData.record(level, "storied_deed", victim.blockPosition(), Map.of(
-                    "who", player.getName().getString(), "what", deed.name(), "item", itemName,
+                    "who", Characters.name(player), "what", deed.name(), "item", itemName,
                     "where", PlaceNames.of(level, victim.blockPosition())), List.of(player.getUUID()), false);
         }
         if (boss) {
@@ -94,7 +95,7 @@ public final class StoriedEvents {
     }
 
     private static void addDeed(ServerLevel level, ServerPlayer player, ItemStack stack, Story.Deed deed) {
-        Story s = story(stack).withDeed(deed).withWielder(player.getUUID(), player.getName().getString());
+        Story s = story(stack).withDeed(deed).withWielder(player.getUUID(), Characters.name(player));
         if (s.readyToName()) {
             String path = BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
             String name = StoryNaming.name(s, path, StoriedNames.INSTANCE.table());
@@ -104,7 +105,7 @@ public final class StoriedEvents {
                 stack.set(DataComponents.CUSTOM_NAME, Component.literal(name).withStyle(st -> st.withItalic(false)));
             }
             ChronicleData.record(level, "storied_named", player.blockPosition(), Map.of(
-                    "who", player.getName().getString(), "item", was, "name", name), List.of(player.getUUID()), true);
+                    "who", Characters.name(player), "item", was, "name", name), List.of(player.getUUID()), true);
         }
         stack.set(StoriedInit.STORY.get(), s);
     }
@@ -117,7 +118,7 @@ public final class StoriedEvents {
         ItemStack to = event.getTo();
         Story s = to.get(StoriedInit.STORY.get());
         if (s == null) return;
-        Story next = s.withWielder(player.getUUID(), player.getName().getString());
+        Story next = s.withWielder(player.getUUID(), Characters.name(player));
         if (next != s) to.set(StoriedInit.STORY.get(), next);
     }
 }

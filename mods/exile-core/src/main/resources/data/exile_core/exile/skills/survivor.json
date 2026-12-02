@@ -17,11 +17,27 @@
       "id": "endurance",
       "name": "Endurance",
       "skills": [
+        "resilience",
         "last_legs",
         "running_away",
-        "shivering",
         "fasting",
         "clumsiness"
+      ]
+    },
+    {
+      "id": "affinities",
+      "name": "Affinities",
+      "skills": [
+        "emberskin",
+        "shivering",
+        "grounding",
+        "antivenom",
+        "corrosion",
+        "rotproof",
+        "spellshock",
+        "deep_breaths",
+        "afterglow",
+        "under_pressure"
       ]
     },
     {
@@ -30,7 +46,8 @@
       "skills": [
         "napping",
         "insomnia",
-        "standing_still"
+        "standing_still",
+        "recovery"
       ]
     },
     {

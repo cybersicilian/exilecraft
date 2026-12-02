@@ -114,10 +114,12 @@ is closed (ARR, obfuscated), so this one is written from its public description,
   basin filled, and the neighbour toward the sea over the lowest pass. Every cell drains to the sea that way.
 - **Streams.** Rain gathers downstream (less in dry climates, `dry_floor`); a cell carrying `stream_area` (12) cells of
   it has a stream, about 350 km of them on seed 2027's disc. Width grows with the square root of what it carries over
-  `width_area`: about 4 blocks at its head, 6 once it carries 160 cells, 16 at the widest (Ian, 1 Dec: "streams
-  should be wider"). Width is laid when a chunk carves, so change it before a world is started, or old and new land
-  meet at a seam. A stream's water top is its cell's ground less one, so it runs in a shallow bed; it never rises
-  downstream.
+  `width_area`: a creek about 4 blocks wide at its head, 7 once it carries 40 cells, 14 at 200 (what makes a river),
+  32 at the widest, from about 1,000 (Ian, 2 Dec: "Streams and rivers should be generally wider please; 4 blocks wide
+  ain't nothing. (though small creeks can be that small)"). On seed 2027 about a quarter of the stream cells are under
+  5 wide, where three in five were before. Water deepens with width up to 4 blocks. Width is laid when a chunk carves,
+  so change it before a world is started, or old and new land meet at a seam. A stream's water top is its cell's
+  ground less one, so it runs in a shallow bed; it never rises downstream.
 - **Running water** (`StreamWaterBlock`, `StreamFlowMixin`). A stream's water is running water: the same water (a
   source a bucket takes, plain water where it spreads) whose block keeps one of sixteen headings, the way the plan
   runs there. A mixin on `FlowingFluid.getFlow` hands that heading back, so the renderer draws the flowing texture
@@ -160,9 +162,15 @@ is closed (ARR, obfuscated), so this one is written from its public description,
   gravel, sand on sand, clay in patches. Water is never left against open air, a cave or lava off the plan: those are
   sealed with the local ground, a low levee down to the ground under it. Where a stream steps down, the upper water is
   set to flow, so the step falls. Frozen biomes freeze it. A column holding anything built is left alone.
-- **Currents** (`Currents`). Streams carry what floats in them by their running water. A river biome's water is plain
-  sea-level water, so there items, mobs, an empty boat and a swimming player are pushed the way the land drains, at
-  `current`. Fish and squid hold; lakes are still. A boat someone steers on a river is not pushed yet (#1581).
+- **Rivers** (`Rivers`, `geo/drainage/RiverHeading`). Ian, 2 Dec: "Rivers should ideally have flows". The top two
+  blocks of a river biome's sea-level water are laid as running water too, so a river shows the flowing texture, has the
+  streams' bubbles and leaves, and carries a boat someone steers (#1581). Downstream is the way the land drains there
+  (`Channel.drift`, the four nearest cells blended), bent within about 70 degrees to the heading with the most open
+  water ahead, so it follows the river's own bends. Only the top two, because vanilla's fish and squid spawn only under
+  plain water. Laid as chunks are made, so older chunks keep their plain rivers.
+- **Currents** (`Currents`). Streams and the top of rivers carry what floats in them by their running water. A river's
+  deeper water, and all of it in older chunks, is plain, so there items, mobs, an empty boat and a swimming player are
+  pushed the way the land drains, at `current`. Fish and squid hold; lakes are still.
 - **Names** (`geo/drainage/Watercourses`, `geo/PlannedWater`). Each stream's course is named, from its source to
   where it ends (the sea, a lake, or the bigger stream it joins; at a fork the branch that gathers the most rain keeps
   the course), and each lake the carving floods. A course that has gathered `river_area` (200) cells of rain by its
@@ -198,8 +206,8 @@ the rest by config as each mod joins in #4). `datapacks/tools/check_ores.py` fai
 or if a vanilla ore feature is still active. Numbers are first drafts, to tune on the tour.
 
 **Rich deposits (#1271).** Beside the plain veins, `exile_ores:deposit_<ore>` (Exile Wilderness's
-`exile_wilderness:deposit` feature) puts 4-6 veins of an ore together at its own depths, one chunk in 64 per ore, only
-in the Frontier ring or beyond (or the ore's own act ring if farther), under a tell on the ground: a host-rock boulder
+`exile_wilderness:deposit` feature) puts 4-6 veins of an ore together at its own depths, one chunk in 64 per ore over
+the whole map (held to its own rocks, below, and tried that much oftener there), only in the Frontier ring or beyond (or the ore's own act ring if farther), under a tell on the ground: a host-rock boulder
 with the ore showing through. They are what a Satiscraftory miner is worth placing on (its throughput is the ore it
 scans under it); `check_datapacks.py` fails a deposit held nearer spawn. Resource Nodes, which made nodes of ore blocks,
 was cut (Ian, 2026-11-30).
@@ -256,6 +264,35 @@ so Nether vents seen from Act 4 are a promise, like the deep diamond below.
 
 Mining tier still gates use: a Tinkers tool mines its own act's tier and below (design bible, content spec), so a
 deep diamond seen early is only a promise.
+
+### Country rock
+
+The stone under a region is one kind (#1775), so its cliffs, riverbeds and boulders match. Each ecoregion (the 640-block
+clumps the biomes share, `RingCells.ecoregionOf`) draws a rock by weight from `country_rock` in Exile Wilderness's
+`rings/overworld.json`. `exile_wilderness:country_rock` (`world/rock/CountryRockFeature`, the first generation step, so
+structures and ores come after) turns plain stone to it from about y 32 up. Below that stone and deepslate stay, so
+cobble and the deep ores do too. A rock whose mod isn't loaded leaves its regions plain stone. Every rock is in
+`#minecraft:base_stone_overworld` and `#minecraft:stone_ore_replaceables` (`everyCountryRockTakesOre`), so every plain
+vein forms in all of them; only the rich deposits are held to rocks (`DEPOSIT_ROCKS` in `datapacks/tools/gen_ores.py`).
+Vanilla's upper granite, diorite and andesite blobs are removed. Against land generated before it (world update 2) the
+rock frays into the old stone over 11 blocks; a chunk already whole is never changed.
+
+| Rock | Weight of 22 | Rich deposits | Gems whose home is that rock |
+|---|---|---|---|
+| Stone | 2 | Coal, iron | Rock Crystal, Pyrite (any stone) |
+| Granite | 3 | Tin, gold | Spessartine, Smoky Quartz, Tourmaline (Heathmoor tors); Moonstone (Fogwood coast); Heliodor, Morganite, Cat's Eye, Kunzite (pegmatites) |
+| Diorite | 2 | Copper, gold, nickel | none |
+| Andesite | 2 | Copper, redstone | none |
+| Tuff | 2 | Redstone, diamond | none |
+| Smooth basalt | 2 | Iron, nickel, diamond | Sunstone (cinder cones); Fire Opal, Peridot (the Nether's basalt deltas) |
+| Sandstone | 2 | Coal, copper, lead | Ammolite (sandstone fossils) |
+| Limestone (Create) | 3 | Zinc, lead, lapis | Amazonite (Sinkwater Karst); Fluorite (Chalk Downs veins) |
+| Shale (Quark) | 2 | Coal, zinc | Jet (coal's heart) |
+| Cragstone (Blooming Nature) | 2 | Iron, gold, lapis | none |
+
+Gem homes are biomes and sites (`docs/progression/gems.json`) and don't move with the country rock: the last column says
+which gems belong to a rock of that kind, not that every region of it has them. Deposits are drawn by the region's rock
+even in old land, where the stone above is still plain.
 
 ## Structures
 
@@ -944,6 +981,10 @@ drawn from the seed, and every player sees the same map.
 - Under it, the location tag names where you are, innermost first, with the region and the water beneath, and
   brightens for a moment when a name changes; for a few seconds then, it also says who discovered the place first.
   The server sends it as a `PlaceSync` payload when it changes.
+- In a building (Ian, 2026-12-02: "When you're in a building, it should show what the building is and who owns it as
+  part of the location"), the tag names it first, with its owner beneath ("Tavern", "Owner: Baker of Ashford"), then the
+  landmark or village, the region and the water. This works in every dimension. Going in counts as arriving. What a
+  building is and whose: [houses.md](houses.md) § What a building is.
 - Outside the overworld the card swings, as a compass does there, and marks nothing.
 - The tag shows for four seconds when you arrive somewhere (Ian, 2026-12-01: "it should show briefly"), then fades
   over one and a half; until then it stayed up, and only while you carried a compass (the item tag
@@ -984,6 +1025,9 @@ filled map is the survey map (#239). The plan and what's left is #520.
   - Carried, it draws the map you're on, starts a new map from a blank sheet when you walk off every map it has, and
     letters its maps. New maps go on vanilla's map grid at the atlas's scale (256 blocks a map), so each meets the
     last edge to edge.
+  - Opened, it lists the peaks, villages, landmarks and landforms its maps letter (`client/LandmarkList`, #1814), so the
+    list grows as you explore; the villages, landmarks and landforms wait for the sextant, as on the map. Hovering one
+    rings it on the plate, or points to it from the edge; clicking brings it to the middle.
   - It sends the maps round you to your client itself (vanilla sends only maps carried loose), as patches of what
     changed.
 - **The minimap** (`client/Minimap`): the atlas's maps laid edge to edge round you, north up, at the bottom right, with

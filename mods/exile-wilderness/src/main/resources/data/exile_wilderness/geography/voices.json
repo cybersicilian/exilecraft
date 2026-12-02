@@ -53,7 +53,10 @@
         "tor": ["%s Tor", "%s Tor", "%s Crag"],
         "erratic": ["%s Stone", "%s Rock", "%s Boulder"],
         "salt_lick": ["%s Lick", "%s Salts", "%s Saltings"],
-        "fumarole_field": ["%s Reeks", "%s Smoke", "%s Steams"]
+        "fumarole_field": ["%s Reeks", "%s Smoke", "%s Steams"],
+        "travertine_terraces": ["%s Terraces", "%s Steps", "%s Basins"],
+        "basalt_causeway": ["%s Causeway", "%s Pillars", "%s Staves"],
+        "flowstone": ["%s Curtains", "%s Grotto", "%s Organ"]
       }
     },
     "starwatch": {

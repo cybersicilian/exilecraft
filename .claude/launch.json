@@ -27,6 +27,15 @@
         "mkdir -p pack-run/worldmap && exec python3 -m http.server \"${PORT:-8773}\" --directory pack-run/worldmap"
       ],
       "port": 8773
+    },
+    {
+      "name": "globe",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "exec python3 -m http.server \"${PORT:-8774}\" --directory tools/globe"
+      ],
+      "port": 8774
     }
   ]
 }

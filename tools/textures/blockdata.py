@@ -140,7 +140,9 @@ def loot(ns, bid, rule, drop=None, slab=False):
             dict(entry, conditions=[SILK]), {"type": "minecraft:item", "name": f"{ns}:{drop}"}]}]
     conditions = [{"condition": "minecraft:survives_explosion"}]
     if rule.startswith("breaker:"):
-        conditions.append({"condition": "minecraft:match_tool", "predicate": {"items": rule[len("breaker:"):]}})
+        breaker = rule[len("breaker:"):]
+        conditions.append({"condition": "minecraft:match_tool", "predicate": {"items": breaker}}
+                          if breaker.startswith("#") else {"condition": breaker})
     return {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": entries, "conditions": conditions}]}
 
 

@@ -17,9 +17,9 @@ import net.minecraft.sounds.SoundSource;
 
 /**
  * The one door every skill XP award goes through: meals x home multiplier, and no calories, no XP (with bodily needs
- * off, body.Needs, the home alone and no calorie gate). Fractions of a point carry to the skill's next award. Each
- * skill level-up feeds the character level (Skills and perks tab). What a skill gains, the superskill it nests under
- * gains a share of too ({@link SkillTree}). The vanilla XP bar shows the skill last trained.
+ * off, body.Needs, the home alone and no calorie gate). Fractions of a point carry to the skill's next award. Every
+ * skill's level feeds the character level (Skills and perks tab). A superskill
+ * follows the average of the skills under it ({@link SkillTree}). The vanilla XP bar shows the skill last trained.
  */
 public final class ExileXp {
     private ExileXp() {}
@@ -60,21 +60,19 @@ public final class ExileXp {
         data.lastTrained = skill;
         showBar(player, skill);
         com.cybersicilian.exile_core.ledger.Ledger.gained(player, skill, given, gain.leveled());
-        feedSuper(player, above, given);
+        feedSuper(player, above);
         com.cybersicilian.exile_core.event.NicheActs.taught(player, skill);
         for (var t : TRAINED) t.accept(player, skill);
         return given;
     }
 
-    /** A superskill's share of what a skill under it just gained. The HUD hears of it only when it levels. */
-    private static void feedSuper(ServerPlayer player, Skill above, long nestedXp) {
+    /** Brings a superskill to the average of the skills under it, one of which just gained. The HUD hears of it only when it levels. */
+    private static void feedSuper(ServerPlayer player, Skill above) {
         if (above == null) return;
-        PlayerData data = of(player);
-        long share = data.xpCarry().take(above, SkillTree.share(nestedXp));
-        if (share <= 0) return;
-        Progress.Gain gain = data.progress().addXp(above, share);
+        Progress.Gain gain = SkillTable.tree().settle(of(player).progress(), above);
+        if (gain.xp() <= 0) return;
         report(player, gain);
-        if (gain.leveled()) com.cybersicilian.exile_core.ledger.Ledger.gained(player, above, share, true);
+        if (gain.leveled()) com.cybersicilian.exile_core.ledger.Ledger.gained(player, above, gain.xp(), true);
     }
 
     /**
@@ -91,7 +89,7 @@ public final class ExileXp {
         report(player, gain);
         showBar(player, skill);
         com.cybersicilian.exile_core.ledger.Ledger.gained(player, skill, gain.xp(), true);
-        feedSuper(player, SkillTable.tree().over(skill).orElse(null), gain.xp());
+        feedSuper(player, SkillTable.tree().over(skill).orElse(null));
     }
 
     static void report(ServerPlayer player, Progress.Gain gain) {
