@@ -23,6 +23,8 @@ but `MobCategory.MISC`) that have no page.
 | `drops` | no | The loot table the drops page lists (`namespace:entities/<path>`) |
 | `weaknesses` | no | Damage kinds it takes more from (`blunt`, `blades`, `piercing`, `ranged`, `fire`, `cold`, `lightning`, ...) |
 | `resistances` | no | Damage kinds it takes less from |
+| `prey` | no | What it hunts, for a creature whose goals don't say (below): entity ids, `#` entity tags, `minecraft:player` for people |
+| `flees` | no | What it runs from, in the same way |
 | `lore` | no | Translation key of the lore line; its stage is the one that shows the account |
 | `behaviour` | no | Translation key of the behaviour note |
 | `stages` | no (by kind) | What each study count reveals, see below |
@@ -30,7 +32,7 @@ but `MobCategory.MISC`) that have no page.
 The name and the sketches come from the entity: its translation key, and its own model, drawn in pencil
 (`bestiary/client/BestiaryPlates`). No page needs a picture file.
 
-Two tables hold a page's words, and `python3 tools/bestiary/gen_accounts.py` writes them to
+Three tables hold a page's words, and `python3 tools/bestiary/gen_accounts.py` writes them to
 `assets/exile_bestiary/lang/en_us.json`:
 
 - **`tools/bestiary/accounts.csv`** (`of`, `account`): the account, two or three sentences in the voice of a learned,
@@ -42,19 +44,25 @@ Two tables hold a page's words, and `python3 tools/bestiary/gen_accounts.py` wri
   is an entity id, a scientific name or any rank of the lineage (a joke a whole family shares). The closest rank's note
   wins for each part, up to four on a page.
 
-`--check` fails when the file is stale, a page has no account or fewer than three notes, or an account talks of drops.
+- **`tools/bestiary/traits.csv`** (`id`, `name`, `meaning`): the scholarly name of each shared trait and what it means
+  in one plain sentence (below).
+
+`--check` fails when the file is stale, a page has no account or fewer than three notes, an account talks of drops, or
+a trait is in only one of `traits.csv` and `BodyTrait`.
 
 ## Stages
 
 A study is a kill, a sketch (the sketching kit studies without killing) or a catch. Each stage is
 `{"at": <studies>, "reveals": [...]}` with `at` rising; the reveals are `name`, `sketch`, `habitat`, `taxon`, `size`,
-`level`, `health`, `poses`, `drops`, `weaknesses`, `resistances`, `behaviour`, `lore`, each in one stage only, and only
-for data the entry carries. The default order is name and sketch, then habitat, scientific name, size and level, then
-drops and poses, then weaknesses and resistances, then the account (`lore`).
+`level`, `health`, `poses`, `traits`, `drops`, `weaknesses`, `resistances`, `behaviour`, `ecology`, `lore`, each in one
+stage only, and only for data the entry carries. The default order is name and sketch, then habitat, scientific name,
+size and level, then drops, poses and traits, then weaknesses, resistances, habits and predators and prey (`ecology`),
+then the account (`lore`).
 
-Three reveals come from the creature itself, so a page whose `stages` don't list them still has them: `taxon` (the
-lineage) and `size` (the diagram) ride with `habitat` (or the first stage), and `poses` with `drops` (or, with no
-drops, with `habitat`). `health` carries the attack damage and armour too.
+Five reveals come from the creature itself, so a page whose `stages` don't list them still has them: `taxon` (the
+lineage) and `size` (the diagram) ride with `habitat` (or the first stage), `poses` and `traits` with `drops` (or, with
+no drops, with `habitat`), and `ecology` with `behaviour` (or, with no habits, with `drops`). `health` carries the
+attack damage and armour too.
 
 Defaults when `stages` is left out, trimmed to the fields the entry has:
 
@@ -98,6 +106,25 @@ Every mob in the pack has a scientific name, page or no page, kept in one table 
   species) drawn as a tree whose last branches are the kin studied so far, each of which opens its page. The client
   reads the lineages from `assets/exile_core/systema.json`, which `gen_systema.py` writes too.
 
+## Traits, predators and prey
+
+Nothing here is written page by page: the server makes one body of each creature that has a page, a few a tick once it
+has started (and again when data reloads), reads it and drops it (`bestiary/BestiaryNature`). The bodies are never in
+the world.
+
+- **Traits** (`BodyTrait`, rarest first): what a body or its habits share with others, under a scholar's name. Daylight
+  sets it alight: the *Flamma Reflex*. It hears through the ground: *Seismic Audition*. A trait is a rule over the
+  creature (its type tags, its goals, its navigation), and the entity tag `exile_core:trait/<id>` gives it to a
+  creature the game can't tell it of (a venomous bite). A habits line doesn't repeat a trait. A new trait is one line
+  in `BodyTrait` and one in `traits.csv`.
+- **Hunts and flees** are what the creature's target and avoid goals would choose among those bodies, plus its page's
+  `prey` and `flees` for creatures that choose another way (frogs, axolotls, piglins, bosses). Something that only
+  fights back doesn't hunt you. **Hunted by** is read back from the hunters (`Ecology` in `libs/exile-rules`, tested in
+  `EcologyTest`).
+- **Packs**: the fewest and most that spawn together anywhere in this world, from its biome and structure spawn lists.
+
+The client gets only the creatures the player has studied by name; the rest of those this world can hold are a count.
+
 ## The book in play
 
 - **Studies** are kept per player (attachment `exile_core:bestiary_studies`, kept through death). A player's kill of a
@@ -108,8 +135,8 @@ Every mob in the pack has a scientific name, page or no page, kept in one table 
   (`bestiary/CritterCatch`). A mod's net or trap joins by the tag.
 - **Reaching a stage** pays `study_xp` (default 30) Exploration XP, five times over the first time, with a page-turn
   sound (no text: the Ledger shows what was learned). The numbers live in `config/exile_core-bestiary.toml`.
-- **Reading it**: the Ledger's Bestiary spread lists the creatures you have studied, each over a bar to its
-  next unlock, then a locked `???` row for each other creature this world can hold, with studied of total over a bar in the
+- **Reading it**: the Ledger's Bestiary spread lists the creatures you have studied, by name, each over a bar to its
+  next unlock, with a species' variants folded under their parent (below), then a locked `???` row for each other creature this world can hold, with studied of total over a bar in the
   header. The Artificer's Bestiary item opens the Ledger on that spread. The server sends only the fields a page's
   stage has revealed (for unstudied creatures, only their count) and what each later stage will reveal.
 
@@ -127,9 +154,11 @@ Every mob in the pack has a scientific name, page or no page, kept in one table 
 | Anatomy | `poses` | Up to four notes beside the sketch, each joined by a line to the part it names (`BestiaryAnatomy`), and the creature from the front, side and back |
 | Range | `habitat` | An icon per biome, structure or dimension (`BestiaryRange`), its name on hover |
 | Drops | `drops` | The items of its loot table (`BestiaryDrops` and `Drops`), each with its count and chance; a click shows what it is used for (EMI) |
+| Traits | `traits` | Over the habits, each trait's icon and scholarly name; on hover what it means and how many you have studied share it, and a click lists them |
 | Habits and uses | `behaviour` | The behaviour line, over a row of icons for what the creature is good for (`BestiaryUses`): what it eats to breed, whether it can be tamed, ridden, shorn, milked or carried in a bucket, its pelt and its trophy. They are read off the creature, so no page lists them |
 | See also | | After the uses: your books about it, and the skills you have trained that it feeds; under them, the creatures you know from the same grounds. Each opens what it names |
 | Account | `lore` | The account |
+| Predators and prey | `ecology` | A row under both columns (`BestiaryEcology`): what it hunts, what hunts it and what it flees, each a small sketch that opens its page (you among them), `+n` for the rest, and how many keep together |
 
 A part that is not learned yet is an empty frame in its place, with its icon or name and a bar of the studies it
 needs (`7/20`), so the page shows what is left and how far off it is.
@@ -145,6 +174,16 @@ somewhere in an entry (`rules/text/Search`; case and accents don't count): on a 
 as its name, any rank of its lineage, a place, a drop or a weakness. Icons of one group add up, and groups narrow each
 other; an icon that would keep everything or nothing is left out. Ctrl or Cmd+F goes to the line, Escape empties it
 first, and the wheel scrolls the list. A new list in the Ledger takes a `ListSearch` too.
+
+## Variants
+
+Creatures of one species (the same binomial in the Systema) nest under one header in the list, folded until its arrow or
+the parent itself is clicked; a search shows every variant it finds. The parent is the only one that is no subspecies, or
+vanilla's, or the one whose id the others build on (`Variants` in `libs/exile-rules`, tested in `VariantsTest`); while it
+isn't studied, or when two mods have the same animal and neither is the parent, the header is the scientific name. To
+nest a new variant, give it its parent's species in `species.csv`. `ledger/client/ListFold` draws and remembers the
+folding, for any Ledger list.
+
 
 ## Which creatures a world shows
 
@@ -173,7 +212,8 @@ The server log says how many biomes and structures the world can hold.
 3. Name it in `tools/bestiary/species.csv` (adding a genus to `genera.csv` only when no existing genus fits), then
    run `python3 tools/bestiary/gen_systema.py`.
 4. Give it (or its taxon) an account in `tools/bestiary/accounts.csv` and three or four notes in `tools/bestiary/anatomy.csv`,
-   then run `python3 tools/bestiary/gen_accounts.py`.
+   then run `python3 tools/bestiary/gen_accounts.py`. If it hunts or flees by anything but target and avoid goals, list
+   `prey` or `flees` on its page; tag it `exile_core:trait/<id>` for a trait the game can't see.
 5. In Exile Frontier, add the type to `BestiaryCheck.LIVING` so a missing page fails loudly.
 6. Check the log after a reload: Core warns once, with names, about living entity types that have no page. Exile Frontier also
    keeps a hard error for its own mobs (step 5).

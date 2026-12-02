@@ -7,14 +7,15 @@ and behaviour lines are exile_core.bestiary.<ns>.<path>.lore and .behaviour in C
 A generator builds a Table (its species, a loot lookup and the namespaces it owns) and calls run(table, check). The
 table owns every page and every bestiary lang key in its namespaces: a species dropped from the table loses its page
 and keys on the next run, so two tables must not share a namespace. Everything else in the lang file is left as it is,
-in its order.
+in its order. A table gives a new page its first words and leaves the ones already written alone (the lang file is
+where they are edited), as it does a page's `prey` and `flees`.
 
     python3 tools/progression/bestiary_pages.py [--check]
 
 runs every generator that exposes table() in tools/progression/generators/*/bestiary.py, then checks that every page
 in Core names lang keys that resolve. --check writes nothing and exits 1 when anything is stale.
 """
-import glob, importlib.util, json, os, re, sys
+import argparse, glob, importlib.util, json, os, re, sys
 from dataclasses import dataclass, field
 from typing import Callable, Iterable
 
@@ -26,6 +27,7 @@ DAMAGE = ("blunt", "blades", "piercing", "ranged", "fire", "cold", "lightning") 
 MAX_ACT = 12
 MAX_LEVEL = 100
 SUFFIXES = ("lore", "behaviour")
+KEPT = ("prey", "flees")  # written by hand on the page, not in a table
 
 
 @dataclass(frozen=True)
@@ -100,6 +102,8 @@ def page(s: Species, drops: bool) -> dict:
         out["weaknesses"] = list(s.weaknesses)
     if s.resistances:
         out["resistances"] = list(s.resistances)
+    was = json.loads(read(page_file(s.id)) or "{}")
+    out.update({k: was[k] for k in KEPT if k in was})
     out["lore"], out["behaviour"] = s.key("lore"), s.key("behaviour")
     return out
 
@@ -133,7 +137,7 @@ def plan(table: Table, lang: dict[str, str]) -> tuple[dict[str, str], list[str],
     wanted = {s.key(x): line for s in table.species for x, line in zip(SUFFIXES, (s.lore, s.behaviour))}
     owned_key = re.compile(r"exile_core\.bestiary\.(%s)\.[^.]+\.(lore|behaviour)" % "|".join(map(re.escape, table.owned())))
     new_lang = {k: v for k, v in lang.items() if k in wanted or not owned_key.fullmatch(k)}
-    new_lang.update({k: v for k, v in wanted.items()})
+    new_lang.update({k: v for k, v in wanted.items() if k not in lang})
     return pages, delete, new_lang
 
 
@@ -223,7 +227,9 @@ def generators() -> list[Table]:
 
 
 if __name__ == "__main__":
-    check = "--check" in sys.argv[1:]
+    args = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    args.add_argument("--check", action="store_true", help="write nothing; exit 1 when anything is stale")
+    check = args.parse_args().check
     bad = []
     for t in generators():
         stale = run(t, check)

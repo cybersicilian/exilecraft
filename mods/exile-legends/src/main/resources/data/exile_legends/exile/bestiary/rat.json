@@ -3,7 +3,12 @@
   "kind": "creature",
   "act": 0,
   "level": 1,
-  "habitat": ["minecraft:overworld"],
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "flees": [
+    "minecraft:cat"
+  ],
   "lore": "exile_legends.bestiary.rat.lore",
   "behaviour": "exile_legends.bestiary.rat.behaviour"
 }

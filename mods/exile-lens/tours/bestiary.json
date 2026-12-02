@@ -1,5 +1,5 @@
 {
-  "_comment": "The Ledger's Bestiary spread (docs/bestiary.md, The page): eight creatures studied from once to fully, then each one's page, the creature filter, and an unlock's tip. Clicks assume the 854x480 Retina window the tour opens, at GUI scale 3. ./gradlew :exile-core:jar, then ./gradlew :exile-lens:runClient -PlensTour=bestiary -PlensMods=exile-core",
+  "_comment": "The Ledger's Bestiary spread (docs/bestiary.md, The page): ten creatures studied from once to fully, and two variants of the zombie, then each one's page (the zombie's unfolds its variants), the creature filter, and an unlock's tip. Clicks assume the 854x480 Retina window the tour opens, at GUI scale 3. ./gradlew :exile-core:jar, then ./gradlew :exile-lens:runClient -PlensTour=bestiary -PlensMods=exile-core",
   "hud": true,
   "render_distance": 4,
   "wait_ticks": 20,
@@ -166,6 +166,49 @@
             "execute as @e[type=minecraft:zombie] run damage @s 2000 minecraft:player_attack by @p"
           ],
           "wait_ticks": 30
+        },
+        {
+          "commands": [
+            "summon minecraft:sheep ~ ~ ~4 {NoAI:1b}",
+            "execute as @e[type=minecraft:sheep] run damage @s 2000 minecraft:player_attack by @p"
+          ],
+          "wait_ticks": 30
+        },
+        {
+          "commands": [
+            "summon minecraft:wolf ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:wolf ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:wolf ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:wolf ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:wolf ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:wolf ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:wolf ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:wolf ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:wolf ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:wolf ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:wolf ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:wolf ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:wolf ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:wolf ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:wolf ~ ~ ~4 {NoAI:1b}",
+            "summon minecraft:wolf ~ ~ ~4 {NoAI:1b}",
+            "execute as @e[type=minecraft:wolf] run damage @s 2000 minecraft:player_attack by @p"
+          ],
+          "wait_ticks": 30
+        },
+        {
+          "commands": [
+            "summon minecraft:husk ~ ~ ~4 {NoAI:1b}",
+            "execute as @e[type=minecraft:husk] run damage @s 2000 minecraft:player_attack by @p"
+          ],
+          "wait_ticks": 30
+        },
+        {
+          "commands": [
+            "summon minecraft:drowned ~ ~ ~4 {NoAI:1b}",
+            "execute as @e[type=minecraft:drowned] run damage @s 2000 minecraft:player_attack by @p"
+          ],
+          "wait_ticks": 30
         }
       ]
     },
@@ -249,7 +292,7 @@
       ]
     },
     {
-      "name": "spider",
+      "name": "sheep",
       "settle": false,
       "phases": [
         {
@@ -261,7 +304,7 @@
       ]
     },
     {
-      "name": "villager",
+      "name": "spider",
       "settle": false,
       "phases": [
         {
@@ -273,12 +316,36 @@
       ]
     },
     {
-      "name": "zombie",
+      "name": "villager",
       "settle": false,
       "phases": [
         {
           "commands": [
             "@drag -205 -40 -205 -40"
+          ],
+          "wait_ticks": 20
+        }
+      ]
+    },
+    {
+      "name": "wolf",
+      "settle": false,
+      "phases": [
+        {
+          "commands": [
+            "@drag -205 -32 -205 -32"
+          ],
+          "wait_ticks": 20
+        }
+      ]
+    },
+    {
+      "name": "zombie",
+      "settle": false,
+      "phases": [
+        {
+          "commands": [
+            "@drag -205 -23 -205 -23"
           ],
           "wait_ticks": 20
         }

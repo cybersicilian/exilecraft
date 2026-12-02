@@ -7,6 +7,16 @@
     "minecraft:nether_wastes",
     "minecraft:bastion_remnant"
   ],
+  "prey": [
+    "minecraft:player",
+    "minecraft:hoglin",
+    "minecraft:wither_skeleton",
+    "minecraft:wither"
+  ],
+  "flees": [
+    "minecraft:zombified_piglin",
+    "minecraft:zoglin"
+  ],
   "lore": "exile_core.bestiary.minecraft.piglin.lore",
   "behaviour": "exile_core.bestiary.minecraft.piglin.behaviour"
 }

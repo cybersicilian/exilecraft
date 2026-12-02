@@ -35,6 +35,7 @@ import net.minecraft.world.entity.ai.goal.RestrictSunGoal;
 import net.minecraft.world.entity.ai.goal.SwellGoal;
 import net.minecraft.world.entity.ai.goal.TemptGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
 import net.minecraft.world.entity.ai.navigation.WallClimberNavigation;
 import net.minecraft.world.entity.animal.MushroomCow;
@@ -68,7 +69,8 @@ public enum BodyTrait {
     VENOM(Items.SPIDER_EYE, e -> false),
     SUN(Items.SUNFLOWER, BodyTrait::burnsByDay),
     SHADE(Items.LARGE_FERN, e -> !burnsByDay(e) && (has(e, FleeSunGoal.class) || has(e, RestrictSunGoal.class))),
-    DAYLIGHT(Items.CLOCK, e -> e instanceof Spider),
+    // A spider that also hunts people by a goal of its own (a hedge spider) does so by day too.
+    DAYLIGHT(Items.CLOCK, e -> e instanceof Spider && goals(e).noneMatch(g -> g.getClass() == NearestAttackableTargetGoal.class)),
     WATER(Items.WATER_BUCKET, LivingEntity::isSensitiveToWater),
     FROST(Items.SNOWBALL, e -> e.getType().is(EntityTypeTags.FREEZE_IMMUNE_ENTITY_TYPES)),
     CHILL(Items.ICE, e -> e.getType().is(EntityTypeTags.FREEZE_HURTS_EXTRA_TYPES)),

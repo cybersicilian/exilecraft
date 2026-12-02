@@ -5,6 +5,18 @@
   "habitat": [
     "#minecraft:village"
   ],
+  "flees": [
+    "minecraft:zombie",
+    "minecraft:husk",
+    "minecraft:drowned",
+    "minecraft:zombie_villager",
+    "minecraft:zoglin",
+    "minecraft:pillager",
+    "minecraft:vindicator",
+    "minecraft:evoker",
+    "minecraft:ravager",
+    "minecraft:vex"
+  ],
   "lore": "exile_core.bestiary.minecraft.villager.lore",
   "behaviour": "exile_core.bestiary.minecraft.villager.behaviour"
 }

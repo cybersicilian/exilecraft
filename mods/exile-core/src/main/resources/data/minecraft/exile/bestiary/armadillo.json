@@ -6,6 +6,9 @@
     "#minecraft:is_badlands",
     "#minecraft:is_savanna"
   ],
+  "flees": [
+    "#minecraft:undead"
+  ],
   "lore": "exile_core.bestiary.minecraft.armadillo.lore",
   "behaviour": "exile_core.bestiary.minecraft.armadillo.behaviour"
 }

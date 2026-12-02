@@ -5,6 +5,10 @@
   "habitat": [
     "minecraft:lush_caves"
   ],
+  "prey": [
+    "#minecraft:axolotl_always_hostiles",
+    "#minecraft:axolotl_hunt_targets"
+  ],
   "lore": "exile_core.bestiary.minecraft.axolotl.lore",
   "behaviour": "exile_core.bestiary.minecraft.axolotl.behaviour"
 }
