@@ -110,6 +110,14 @@ public final class ExileCore {
         com.cybersicilian.exile_core.budget.DfuCacheTrim.init();
         com.cybersicilian.exile_core.budget.TemplateExpiry.init();
         com.cybersicilian.exile_core.budget.SpawnPregen.init();
+        com.cybersicilian.exile_core.world.prep.PrepLifecycle.init();   // world making as stages, for the loading screen
+        if (FMLEnvironment.dist == Dist.CLIENT) {
+            try {
+                com.cybersicilian.exile_core.world.prep.PrepLog.install();   // the server's latest line, for the loading screen
+            } catch (LinkageError ex) { // no log4j-core to hook: the screen just goes without the line
+                LOGGER.warn("World prep: can't follow the log ({})", ex.toString());
+            }
+        }
         com.cybersicilian.exile_core.critters.Gilding.init(modBus, container);
         com.cybersicilian.exile_core.progress.ProgressTriggers.init(modBus);   // also the act card and the tab sidecars
         if (FMLEnvironment.dist == Dist.CLIENT) {

@@ -99,6 +99,7 @@
     "world.ChunkMapUpdateMixin",
     "world.ChunkStorageScanMixin",
     "world.ServerLevelUpdateMixin",
+    "world.PrepareLevelsMixin",
     "world.EntitySectionsAccess",
     "world.EntityStorageAccess",
     "paint.ChunkBlockChangePaintMixin",
@@ -136,7 +137,8 @@
     "paint.BlockEntityRenderDispatcherPaintMixin",
     "paint.FallingBlockRendererPaintMixin",
     "sky.LevelRendererSkyMixin",
-    "sky.FogRendererSkyMixin"
+    "sky.FogRendererSkyMixin",
+    "prep.LevelLoadingScreenPrepMixin"
   ],
   "injectors": {
     "defaultRequire": 1

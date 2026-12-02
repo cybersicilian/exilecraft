@@ -95,9 +95,12 @@ with JUnit tests; data in `data/exile_wilderness/drainage/overworld.json`). It t
 mod planned streams one 768-block watershed at a time, so nothing tied its lakes and dead ends to the sea, and its code
 is closed (ARR, obfuscated), so this one is written from its public description, not its code.
 
-- **The plan.** On the first chunk that asks, the whole disc is read from the terrain noise on a 32-block grid, on all
-  but two cores, and cached in the level (`exile_wilderness_drainage`), so only a world's first start pays; the asker
-  waits. The ground is found from the full final density (a coarse scan of the smooth density, then 8-block steps
+- **The plan.** As soon as every level is made and wired (just before the spawn area is prepared; or on the first chunk
+  that asks, if anything asks sooner), the whole disc is read from the terrain noise on a 32-block grid, on all but
+  two cores, and cached in the level (`exile_wilderness_drainage`), so only a world's first start pays; a chunk that
+  wants its water waits. Each thread reads with its own column-cached copy of the router (`world/noise/ColumnReads`:
+  what is marked `flat_cache` or `cache_2d` once per column, a shared holder once per point; the same values), and
+  the loading screen counts its cells off (`WorldPrep`, below). The ground is found from the full final density (a coarse scan of the smooth density, then 8-block steps
   and a bisection): the smooth density alone, which vanilla's aquifers read, strayed 16 blocks on average and 70 at
   worst from this pack's ground (Tectonic, the Boundary Seas' coast), leaving streams in the air or buried. Rain is
   the climate's humidity.
@@ -982,6 +985,32 @@ filled map is the survey map (#239). The plan and what's left is #520.
   - Merging maps of the same square at a cartography table.
 
 **Not yet** (#485): tuning on the tour, and siting generated villages by fords (#131).
+
+## Making a world: stages and the loading screen
+
+Ian, 2026-12-01: "World generation should show a proper progress bar and live feedback please. I also don't want to
+wait 30 minutes to get into a singleplayer world." Vanilla's loading screen counts only the spawn area, so it sat at 0%
+through minutes of the drainage read. Exile Core's `world/prep/WorldPrep` makes the whole wait a list of stages:
+
+| Order | Stage | Driven by | Counted |
+|---|---|---|---|
+| 0 | Opening the world | `ServerAboutToStartEvent` (`PrepLifecycle`) | no |
+| 10 | Laying out the rings | `RingInstaller` | no |
+| 20 | Opening the other dimensions | each level's `LevelEvent.Load` (its name as the detail) | no |
+| 30 | Preparing the spawn area | `prepareLevels` (`mixin/world/PrepareLevelsMixin`) | the screen's own chunk count |
+| 35 | Reading the land for rivers and lakes | `Drainage` | cells |
+| 50 | Waking the world's systems | `ServerStartedEvent`, highest to lowest | no |
+| 60 | Building the Sunken Foundry | `FoundryWorld` (singleplayer; a dedicated server builds it after start) | chunks |
+
+Any mod adds one with `WorldPrep.declare(id, order, seconds, english)` at construction and reports with
+`begin(total)`, `advance(n)`, `detail(text)`, `end()` from any thread; `WorldPrep.beforeSpawn(hook)` runs once every
+level is wired. The screen (`client/prep/PrepPanel`, over `LevelLoadingScreen`) shows one bar for the whole wait
+(stages weighted by their usual seconds; an uncounted stage creeps toward its usual time), the stage being waited on
+with its count and time left, each stage's time, the mod the server thread is in right now (`ModAtWork`, a stack
+sample) and the server's latest INFO line (`PrepLog`). The log gets `World prep: ready in ... (stage times)` on both
+sides, so a dedicated server's start is measured too. A new world's first spawn is the Foundry's centre
+(`FoundryWorld.createSpawn`), so the spawn area is the Foundry's own ground, and in singleplayer the Foundry's chunks
+load together under a region ticket instead of one by one.
 
 ## World updates: new worldgen in old land
 

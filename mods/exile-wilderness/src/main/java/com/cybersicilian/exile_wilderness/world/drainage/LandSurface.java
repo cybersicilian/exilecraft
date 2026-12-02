@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_wilderness.world.drainage;
 
+import com.cybersicilian.exile_wilderness.world.noise.ColumnReads;
+import java.util.function.UnaryOperator;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.DensityFunction;
@@ -35,21 +37,34 @@ final class LandSurface {
     private final int maxY;
     private final int seaLevel;
 
-    private LandSurface(ChunkGenerator generator, RandomState random, LevelHeightAccessor heights) {
+    private LandSurface(ChunkGenerator generator, RandomState random, LevelHeightAccessor heights,
+                        DensityFunction initial, DensityFunction terrain, DensityFunction humidity) {
         this.generator = generator;
         this.random = random;
         this.heights = heights;
-        boolean noise = generator instanceof NoiseBasedChunkGenerator;
-        this.initial = noise ? random.router().initialDensityWithoutJaggedness() : null;
-        this.terrain = noise ? random.router().finalDensity() : null;
-        this.humidity = random.router().vegetation();
+        this.initial = initial;
+        this.terrain = terrain;
+        this.humidity = humidity;
         this.minY = generator.getMinY();
         this.maxY = generator.getMinY() + generator.getGenDepth() - 1;
         this.seaLevel = generator.getSeaLevel();
     }
 
     static LandSurface of(ChunkGenerator generator, RandomState random, LevelHeightAccessor heights) {
-        return new LandSurface(generator, random, heights);
+        boolean noise = generator instanceof NoiseBasedChunkGenerator;
+        return new LandSurface(generator, random, heights,
+                noise ? random.router().initialDensityWithoutJaggedness() : null,
+                noise ? random.router().finalDensity() : null, random.router().vegetation());
+    }
+
+    /**
+     * The same reading for one thread, with each column's 2D noise worked out once instead of at every height tried
+     * ({@link ColumnReads}): the same answers, a fraction of the noise.
+     */
+    LandSurface forThread() {
+        UnaryOperator<DensityFunction> cached = ColumnReads.shared();
+        return new LandSurface(generator, random, heights, initial == null ? null : cached.apply(initial),
+                terrain == null ? null : cached.apply(terrain), cached.apply(humidity));
     }
 
     /** The top solid block of the column, as the terrain has it. */

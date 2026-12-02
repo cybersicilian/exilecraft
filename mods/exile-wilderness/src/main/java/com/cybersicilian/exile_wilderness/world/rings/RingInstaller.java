@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_wilderness.world.rings;
 
+import com.cybersicilian.exile_core.world.prep.WorldPrep;
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.world.WildBiomes;
 import com.cybersicilian.exile_wilderness.world.sea.BoundarySea;
@@ -40,6 +41,8 @@ public final class RingInstaller {
     /** Anything this big is vanilla's own border (59,999,968 blocks across), not one a player or this mod set. */
     private static final double VANILLA_BORDER = 5.0E7;
     /** world_border from the ring data, read at level load and applied once the server has started. */
+    /** Laying the rings out, as a stage of making the world. */
+    private static final WorldPrep.Stage STAGE = WorldPrep.declare("exile_wilderness:rings", 10, 1, "Laying out the rings");
     private static volatile int borderRadius;
     /** boundary_sea from the ring data (the Boundary Seas past the land's circle), or NONE. */
     private static volatile BoundarySea sea = BoundarySea.NONE;
@@ -65,6 +68,15 @@ public final class RingInstaller {
         if (!(event.getLevel() instanceof ServerLevel level) || level.dimension() != Level.OVERWORLD) {
             return;
         }
+        STAGE.begin();
+        try {
+            install(level);
+        } finally {
+            STAGE.end();
+        }
+    }
+
+    private static void install(ServerLevel level) {
         MinecraftServer server = level.getServer();
         ChunkGenerator generator = level.getChunkSource().getGenerator();
         long seed = server.getWorldData().worldGenOptions().seed();

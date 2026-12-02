@@ -6,11 +6,13 @@ import com.cybersicilian.exile_commons.resident.ResidentDefinition;
 import com.cybersicilian.exile_commons.resident.ResidentDefinitions;
 import com.cybersicilian.exile_commons.world.TownspersonEntity;
 import com.cybersicilian.exile_core.world.DropFreeBuild;
+import com.cybersicilian.exile_core.world.prep.WorldPrep;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.character.Sleepers;
 import java.util.Comparator;
 import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
@@ -22,6 +24,7 @@ import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.event.level.LevelEvent;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
@@ -48,6 +51,8 @@ public final class FoundryWorld {
     /** Chunks out from the centre the build writes into: the labyrinth's stone block, the Wake Hall and its grove. */
     private static final int FOUNDRY_CHUNKS = (Math.max(FoundryLabyrinth.SPAN, WakeLibrary.SOUTH + WakeGrove.REACH) >> 4) + 1;
     private static final ChunkPos CENTRE = new ChunkPos(0, 0);
+    /** Building it, as a stage of making the world: its chunks counted, then the build. */
+    private static final WorldPrep.Stage STAGE = WorldPrep.declare("exile_frontier:foundry", 60, 10, "Building the Sunken Foundry");
     /** True while the Foundry's ticket is held and it waits to be built; main thread only. */
     private static boolean pendingFoundry;
     /** The landing's centre chunk while its ticket is held, and the layer it's held in; main thread only. */
@@ -55,6 +60,19 @@ public final class FoundryWorld {
     private static ChunkPos pendingLanding;
     @Nullable
     private static ResourceKey<Level> pendingLayer;
+
+    /**
+     * A new world starts at the Foundry, whose Wake Hall becomes the spawn once it's built. Vanilla would hunt for a
+     * spawn by climate and then prepare the spawn area there, chunks nobody may ever visit; here the spawn area is the
+     * Foundry's own ground, so the build finds a good part of it ready.
+     */
+    @SubscribeEvent
+    public static void createSpawn(LevelEvent.CreateSpawnPosition event) {
+        if (event.getLevel() instanceof ServerLevel level && level.dimension() == Level.OVERWORLD) {
+            event.getSettings().setSpawn(new BlockPos(0, level.getChunkSource().getGenerator().getSeaLevel() + 1, 0), 180.0F);
+            event.setCanceled(true);
+        }
+    }
 
     @SubscribeEvent
     public static void serverStarted(ServerStartedEvent event) {
@@ -69,7 +87,11 @@ public final class FoundryWorld {
                 server.overworld().getChunkSource().addRegionTicket(FOUNDRY_TICKET, CENTRE, FOUNDRY_CHUNKS, CENTRE);
             } else {
                 // Single player and the GameTest server have no watchdog, and their first player or test wants it.
+                STAGE.begin(foundryChunks());
+                loadFoundryChunks(server.overworld());
                 buildFoundry(server, town);
+                server.overworld().getChunkSource().removeRegionTicket(FOUNDRY_TICKET, CENTRE, FOUNDRY_CHUNKS, CENTRE);
+                STAGE.end();
             }
         }
         WakeDevices.retrofit(server, town); // a hall built before the Specimen Glass and the Reckoning Board
@@ -105,6 +127,30 @@ public final class FoundryWorld {
             }
         }
         return true;
+    }
+
+    private static int foundryChunks() {
+        int side = 2 * FOUNDRY_CHUNKS + 1;
+        return side * side;
+    }
+
+    /**
+     * Loads every chunk the build writes into, together: a region ticket puts them all in the queue, so their noise
+     * fills side by side on the worker threads while this waits on each in turn (asked one at a time, as the build
+     * reached them, they generated one after another: 30 s of a new world's start). Counts them off for the screen.
+     */
+    private static void loadFoundryChunks(ServerLevel overworld) {
+        STAGE.detail(Component.literal("Raising the ground round the Wake Hall"));
+        overworld.getChunkSource().addRegionTicket(FOUNDRY_TICKET, CENTRE, FOUNDRY_CHUNKS, CENTRE);
+        int n = 0;
+        int total = foundryChunks();
+        for (int cx = -FOUNDRY_CHUNKS; cx <= FOUNDRY_CHUNKS; cx++) {
+            for (int cz = -FOUNDRY_CHUNKS; cz <= FOUNDRY_CHUNKS; cz++) {
+                overworld.getChunk(cx, cz);
+                STAGE.progress(++n, total);
+            }
+        }
+        STAGE.detail(Component.literal("Carving the labyrinth and the Wake Hall"));
     }
 
     private static void buildFoundry(MinecraftServer server, FoundryData town) {
