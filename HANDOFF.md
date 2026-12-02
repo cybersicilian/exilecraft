@@ -75,7 +75,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 2026-12-02: **Buffs on the inventory hang in a parchment tray**, not EMI's frames over the tabs (Ian; a2305e99, [#1745](https://github.com/cybersicilian/exilecraft/issues/1745); [hud-and-inventory.md](docs/handoff/hud-and-inventory.md)); the purse and tabs tidied with it. Compiled and unit-tested; not booted or installed.
 
-2026-12-02: **A stair out of the Wake Hall** (Ian; 40a453c7, [#1739](https://github.com/cybersicilian/exilecraft/issues/1739)): where you can't walk from the door to the land, `foundry/WakeStair` builds a stair to it. New worlds only. Unit tests pass, classes compile alone; GameTest not run.
+2026-12-02: **A stair out of the Wake Hall** (Ian; 40a453c7, [#1739](https://github.com/cybersicilian/exilecraft/issues/1739)): where you can't walk from the door to the land, `foundry/WakeStair` builds a stair to it. New worlds only. Unit tests and GameTest pass; no client look yet.
 
 2026-12-02: **Main is installed for Ian's playtest** ([#1354](https://github.com/cybersicilian/exilecraft/issues/1354); da34b6c2, full `buildMods`, 435 jars, our jars and data packs compared equal to the checkout; **no client boot**). `install-instance.sh` never carried `datapacks/*`, so the instance ran 30 Nov's; it mirrors them now (`export.sh` still does not: [#1731](https://github.com/cybersicilian/exilecraft/issues/1731)). The local sky broke entity ticks on a dedicated server under Async ([#896](https://github.com/cybersicilian/exilecraft/issues/896)); fixed in 90660387, unbooted: done when a server log has no "Error in async entity tick". CI's Checks steps pass locally.
 
@@ -164,7 +164,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - [#1525](https://github.com/cybersicilian/exilecraft/issues/1525) Seven market-filling trades and the baked townsfolk looks (#1524): see them at work in the pack client; [#1526](https://github.com/cybersicilian/exilecraft/issues/1526) a collier and a bookbinder.
 - [#1731](https://github.com/cybersicilian/exilecraft/issues/1731) the exported `.mrpack` leaves out our data packs.
 - [#1354](https://github.com/cybersicilian/exilecraft/issues/1354) Ian's first playtest of the "everything (test)" profile; agents fix what he reports first.
-- [#1198](https://github.com/cybersicilian/exilecraft/issues/1198) The Sunken Foundry as a dungeon: the Lens tour and GameTests, then halls, atrium, traps and deeper layers. [#1739](https://github.com/cybersicilian/exilecraft/issues/1739) its stair's GameTest and look.
+- [#1198](https://github.com/cybersicilian/exilecraft/issues/1198) The Sunken Foundry as a dungeon: the Lens tour and GameTests, then halls, atrium, traps and deeper layers. [#1739](https://github.com/cybersicilian/exilecraft/issues/1739) its stair's client look; [#1747](https://github.com/cybersicilian/exilecraft/issues/1747) two boss GameTests.
 - [#1458](https://github.com/cybersicilian/exilecraft/issues/1458) Fruit woods: boot look and index regen; #1468 stumps and crates for seven pack woods.
 - [#1403](https://github.com/cybersicilian/exilecraft/issues/1403) Tighten the content in phases ([TIGHTENING.md](docs/progression/TIGHTENING.md)).
 - [#1464](https://github.com/cybersicilian/exilecraft/issues/1464) Via Romana town roads: the in-game check.
