@@ -182,7 +182,12 @@ public enum CompatPatch {
      * obituary's death location ({@code gravestone.ObituaryLocationMixin}).
      */
     BETTERF3_LAT_LONG_ALT("CoordsModuleMixin", null, Mods.BETTERF3, Mods.EXILE_CORE),
-    GRAVESTONE_LAT_LONG_ALT("ObituaryLocationMixin", null, Mods.GRAVESTONE, Mods.EXILE_CORE);
+    GRAVESTONE_LAT_LONG_ALT("ObituaryLocationMixin", null, Mods.GRAVESTONE, Mods.EXILE_CORE),
+    /**
+     * MineTorio lays no starting resource patches or crude oil in a new world ({@code minetorio.NoStartingPatchesMixin});
+     * its ore patches are already off (factory-sim, #1146), and the laying cost about 20 s of a new world's wait (#1703).
+     */
+    MINETORIO_NO_STARTING_PATCHES("NoStartingPatchesMixin", null, Mods.MINETORIO);
 
     private final Set<String> mixins;
     private final Set<String> replaces;
@@ -249,6 +254,7 @@ public enum CompatPatch {
         public static final String IRONS_SPELLBOOKS = "irons_spellbooks";
         public static final String BETTERF3 = "betterf3";
         public static final String GRAVESTONE = "gravestone";
+        public static final String MINETORIO = "minetorio";
 
         private Mods() {
         }

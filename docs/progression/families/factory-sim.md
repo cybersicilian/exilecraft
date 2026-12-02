@@ -155,7 +155,8 @@ output for the jar) writes `ledger/factory-sim.csv`: one row for each of the 311
 (168 items, 105 blocks, 34 entities, 4 both), ten rows for its systems and config, and one placeholder `hook` row each
 for Manifold (#1140), Satiscraftory (#1141) and Resource Nodes (#1142). 324 rows: cut 196, hide 39, hook 44, keep 18,
 recipe 19, merge 5, config 3. It also writes its `deposits` biome modifier as `neoforge:none` (ore patches off, in the
-biter dimension too, whose biomes are the Overworld's), twelve small recipes in pack materials
+biter dimension too, whose biomes are the Overworld's; its starting patches and crude oil, laid round a new world's
+spawn on its first start, are cut by Exile Compat's `minetorio.NoStartingPatchesMixin`, 2026-12-01, #1703), twelve small recipes in pack materials
 (`datapacks/exile-progression/data/minetorio/recipe/`), and a recipe rule removing the jar's other 218 recipes
 (`recipe_rules/progression/minetorio.json`). The seven key pieces (two combinators, three capsules, the dimension gate,
 the spidertron) are big-grid specs, `tools/progression/big_recipes/minetorio.json` (#700); `big_recipes.py` writes
@@ -225,6 +226,7 @@ older than the committed outputs of ten other families, so `build.py --write` wr
 - The G screen lists nothing.
 - `minetorio-server.toml` loads with the keys above (joulesPerFe = 100 since 2026-11-30).
 - No ore patch appears in a new Overworld or biter-dimension chunk.
+- A new world's first start logs no `Laid ... starting resource patches` or `Laid the starting crude oil` line.
 - No nest appears within 3000 blocks of spawn, and world spawn sits near (0, 0).
 - The thirteen big-grid recipes, twenty-seven small recipes and two mixing recipes show at their stations.
 - A gate charges from an FE source.

@@ -1004,13 +1004,17 @@ through minutes of the drainage read. Exile Core's `world/prep/WorldPrep` makes 
 
 Any mod adds one with `WorldPrep.declare(id, order, seconds, english)` at construction and reports with
 `begin(total)`, `advance(n)`, `detail(text)`, `end()` from any thread; `WorldPrep.beforeSpawn(hook)` runs once every
-level is wired. The screen (`client/prep/PrepPanel`, over `LevelLoadingScreen`) shows one bar for the whole wait
-(stages weighted by their usual seconds; an uncounted stage creeps toward its usual time), the stage being waited on
-with its count and time left, each stage's time, the mod the server thread is in right now (`ModAtWork`, a stack
-sample) and the server's latest INFO line (`PrepLog`). The log gets `World prep: ready in ... (stage times)` on both
+level is wired. The screen (`client/prep/PrepPanel`, over `LevelLoadingScreen`) is laid out like Terraria's world
+generation (Ian: "I am thinking of Terraria when I think of the world generation progress bar"): the step being waited
+on in large type, a wide bar for the whole wait with its percentage (stages weighted by their usual seconds; an
+uncounted stage creeps toward its usual time), a thin bar under it for that step, the step's count and time left, and
+in small type "Step n of N" with the clock, the mod the server thread is in right now (`ModAtWork`, a stack sample) and
+the server's latest INFO line (`PrepLog`). The log gets `World prep: ready in ... (stage times)` on both
 sides, so a dedicated server's start is measured too. A new world's first spawn is the Foundry's centre
 (`FoundryWorld.createSpawn`), so the spawn area is the Foundry's own ground, and in singleplayer the Foundry's chunks
-load together under a region ticket instead of one by one.
+load together under a region ticket instead of one by one. MineTorio's starting patches and crude oil, which read
+their ground one chunk at a time after the start (about 20 s), are cut (Exile Compat's
+`minetorio.NoStartingPatchesMixin`; its ore patches were already off, factory-sim).
 
 ## World updates: new worldgen in old land
 
