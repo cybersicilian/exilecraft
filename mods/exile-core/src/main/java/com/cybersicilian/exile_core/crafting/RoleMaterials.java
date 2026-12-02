@@ -23,6 +23,12 @@ public final class RoleMaterials {
     public static final DeferredItem<Item> HIDE_GLUE = ITEMS.registerSimpleItem("hide_glue");
     /** Life essence set on salt at the Ara Vitae: the blood mage's binder. */
     public static final DeferredItem<Item> CONGEALED_BLOOD = ITEMS.registerSimpleItem("congealed_blood");
+    /** The blight on ripe wheat: the overworld's brewing fungus, standing in for nether wart. */
+    public static final DeferredItem<Item> ERGOT = ITEMS.registerSimpleItem("ergot");
+    /** Raw hide limed and scraped: a writing surface beside paper. */
+    public static final DeferredItem<Item> PARCHMENT = ITEMS.registerSimpleItem("parchment");
+    /** Kelp boiled and set: the coast's gelling agent. */
+    public static final DeferredItem<Item> AGAR = ITEMS.registerSimpleItem("agar");
 
     private RoleMaterials() {}
 
@@ -30,7 +36,7 @@ public final class RoleMaterials {
         ITEMS.register(modBus);
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() != CreativeModeTabs.INGREDIENTS) return;
-            for (DeferredItem<Item> item : List.of(HOOF, HIDE_GLUE, CONGEALED_BLOOD)) e.accept(item.get());
+            for (DeferredItem<Item> item : List.of(HOOF, HIDE_GLUE, CONGEALED_BLOOD, ERGOT, PARCHMENT, AGAR)) e.accept(item.get());
         });
     }
 }

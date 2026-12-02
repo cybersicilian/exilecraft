@@ -11,6 +11,7 @@
       "id": "#c:slimeballs",
       "required": false
     },
-    "exile_core:hide_glue"
+    "exile_core:hide_glue",
+    "exile_core:agar"
   ]
 }

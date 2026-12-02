@@ -6567,10 +6567,21 @@
       "change": "merge"
     },
     {
+      "id": "exile_core:agar",
+      "act": 1,
+      "change": "keep",
+      "station": "farmersdelight:cooking_pot"
+    },
+    {
       "id": "exile_core:congealed_blood",
       "act": 5,
       "change": "keep",
       "station": "neovitae:ara_vitae"
+    },
+    {
+      "id": "exile_core:ergot",
+      "act": 0,
+      "change": "keep"
     },
     {
       "id": "exile_core:hide_glue",
@@ -6580,6 +6591,11 @@
     },
     {
       "id": "exile_core:hoof",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:parchment",
       "act": 0,
       "change": "keep"
     },
