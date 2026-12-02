@@ -537,6 +537,10 @@ file = "config/particular-common.toml"
 hash = "27176e7046a0e73afc9717ab6dd43916a8ed9e3a27c173425e5c521fe42f8a98"
 
 [[files]]
+file = "config/perception.yaml"
+hash = "1283f4c124296b31612c62b815f77cf34560baf2c6d38257c1abdf990c737646"
+
+[[files]]
 file = "config/petrolsparts-common.toml"
 hash = "dd44f3a41d89b9cfd1d28c8cf6109556b4366e7a49d1c6d212a0ccbce7a380e6"
 

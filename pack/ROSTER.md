@@ -418,7 +418,7 @@ Subtle motion, added 2026-11-29 (Ian: "Door animations please and other subtle a
 | Particular ✨ Reforged | `particular-reforged` | 1.21.1-NeoForge-1.6.1 | LGPL-3.0-only | Falling leaves with ripples, fireflies at dusk, pollen and spores, waterfall foam, cold breath, footstep dust, campfire embers. Taken over Falling Leaves and Subtle Effects: one mod, configurable per effect |
 | Better Animations Collection | `better-animations-collection` | v21.1.1-1.21.1-NeoForge | MPL-2.0 | Vanilla mobs' parts move (ghast and squid tentacles, wolf tails, wings). Needs Puzzles Lib |
 | Not Enough Animations | `not-enough-animations` | 1.12.7 | LicenseRef-tr7zw-Protective-License | First-person animations seen in third person (the Ledger, maps, eating) |
-| Perception | `perception` | 0.2.1 | LicenseRef-All-Rights-Reserved | Client only (Ian, 2026-11-29). Trails behind projectiles and entities, directional screen shake from loud sounds. Kept as shipped (#608, DESIGN-CALLS). The shake off switch for motion-sick players is its own `enabledShakesModule` (trails and chromatic aberration have one each); the fps cost is #36 |
+| Perception | `perception` | 0.2.1 | LicenseRef-All-Rights-Reserved | Client only (Ian, 2026-11-29). Trails behind projectiles and entities, directional screen shake from loud sounds. Kept for both (#608, DESIGN-CALLS); its chromatic aberration is off in `pack/config/perception.yaml`, as it blacked out the screen on explosions. The shake off switch for motion-sick players is its own `enabledShakesModule` (trails have one too); the fps cost is #36 |
 
 ## Performance and shaders
 

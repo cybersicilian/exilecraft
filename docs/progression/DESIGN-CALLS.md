@@ -1287,8 +1287,13 @@ applied; the boot check is deferred to #632.
    rather than keep two looks.
 2. **Stack Refill is kept as shipped.** Its verb is refilling the hand from the inventory when the last item of a stack
    is used. Quark's Automatic Tool Restock is already off, so it is the one refill.
-3. **Perception is kept as shipped** (client only). It adds projectile and entity trails and a directional shake from
-   loud sounds. It has no items. Its fps cost goes into the #36 budget, and turning the shake down is a player setting.
+3. **Perception is kept for its trails and shake; its chromatic aberration is off** (client only; Ian, 2 Dec 2026, #1738:
+   "Explosions appear to black out my screen"). It adds projectile and entity trails and a directional shake from loud
+   sounds. It has no items. Its colour fringe ran through OctoLib's post chain, which blends with the framebuffer's
+   alpha: the game clears that to 0, so the screen darkened to black for the half second an explosion's fringe lasts
+   (dragon, warden, wither and sculk shrieker sounds too). `pack/config/perception.yaml` turns that module off
+   (`enabledChromaticAberrationModule`); OctoLib's shader is not patched, as the pack kept Perception for the other two.
+   Its fps cost goes into the #36 budget, and turning the shake down is a player setting.
 4. **Effect Timer Plus is kept as shipped** (client only). It adds a countdown and strength on status effect icons
    and nothing else. Its look against the UI kit is checked with the other HUD pieces (#592).
 
