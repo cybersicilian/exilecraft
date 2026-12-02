@@ -24,6 +24,10 @@
 1. **Wire it all in.** Finish the integration you're on: configs, tags, recipes, gating, hiding, and the progression matrix and ledger rows. Then land it.
 2. **Apply the content design rules aggressively.** Hold every piece of content to `docs/progression/README.md` § "Rules every family follows". In short: one mod per job; verbs, not numbers; logical completion; skeuomorphic first; finite early; no vanilla gear; pack materials; no XP or emeralds; never leave a hole; don't block on balance; every material has its own role. Also keep proposals lean: small additions that plug into systems we already have. Settle each piece as keep (name its one verb), merge, gate, hide or cut. Use sensible defaults, and record real choices in `docs/progression/DESIGN-CALLS.md`. Ask Ian only the choices that are truly his, batched as question cards.
 
+## Sprites follow one style guide
+
+**Ian, 2026-12-02**, of the clothes icon sheet: "use this as a general style guide for other sprites throughout the modpack please". Before you draw or redraw an item icon or any 16 px icon, read [docs/sprite-style.md](docs/sprite-style.md): the reference sheet, its look, and how a ChatGPT draft is fitted to 16 px. Judge the sprite at 16 px, not in the draft. Block textures keep their own rules (`tools/textures/README.md`).
+
 ## Handoff policy
 
 Any repository you work in must stay in a state where another agent (Claude, Codex, Gemini, Antigravity, or a human) can pick up the work cold, with no access to this conversation. Two things make that true, and you maintain both:
