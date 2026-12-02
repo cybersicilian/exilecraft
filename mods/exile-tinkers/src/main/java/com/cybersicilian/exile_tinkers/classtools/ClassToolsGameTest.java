@@ -110,7 +110,7 @@ public final class ClassToolsGameTest {
         TestPlayers.TestPlayer bard = TestPlayers.spawn(helper, new Vec3(1.5, 1, 1.5), "horn_test");
         TestPlayers.TestPlayer friend = TestPlayers.spawn(helper, new Vec3(4.5, 1, 4.5), "horn_friend");
         double before = ExileXp.of(bard).xp(Skill.PERFORMANCE);
-        int heard = Earshot.play(bard, CallModifier.RANGE, MobEffects.DAMAGE_BOOST, CallModifier.RALLY_TICKS, 3.0);
+        int heard = Earshot.play(bard, CallModifier.RANGE, MobEffects.DAMAGE_BOOST, CallModifier.RALLY_TICKS, false, 3.0);
         helper.assertTrue(heard == 2, "the bard and the friend hear the call");
         helper.assertTrue(friend.hasEffect(MobEffects.DAMAGE_BOOST), "the friend is rallied");
         helper.assertTrue(ExileXp.of(bard).xp(Skill.PERFORMANCE) > before, "the call trains Performance");

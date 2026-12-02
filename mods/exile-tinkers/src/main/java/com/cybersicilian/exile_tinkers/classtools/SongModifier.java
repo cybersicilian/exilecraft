@@ -69,7 +69,7 @@ public final class SongModifier extends NoLevelsModifier implements GeneralInter
                     SoundSource.PLAYERS, 1.2F, pitch);
         }
         if (played > 0 && played % BAR_TICKS == 0) {
-            Earshot.play(player, RANGE, MobEffects.REGENERATION, LINGER_TICKS, 1.0);
+            Earshot.play(player, RANGE, MobEffects.REGENERATION, LINGER_TICKS, true, 1.0);
             if (played % (BAR_TICKS * BARS_PER_WEAR) == 0) {
                 ToolDamageUtil.damageAnimated(tool, 1, player, player.getUsedItemHand());
             }
