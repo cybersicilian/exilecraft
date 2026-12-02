@@ -24,6 +24,7 @@ Ian, 1 Dec 2026: claims and standing are per character, like the body.
 | Homes (the bed claim and its score), fitted locks, outpost deeds and their upkeep, hired hands' employer and the Ledger's notes | Command orders' commander (who gave an order on a unit) |
 | Town standing: every townsperson's feelings, coin accounts at towns, service refusals, pickpocket grudges; Legends' kin and marriages, merchants' goodwill, caravan escorts, relief givers and callings | Chronicle entries' lists of who was there (history keeps the account) |
 | Crime records (the law's perpetrator, victim and stolen-goods marks), Frontier's cryo pod and Iteration, the chronicle | |
+| Skill credit for what a character built, set or took (#1676): machines' builds and first runs, CC programs' authors, Create trains' builders, cook's tables, rod holders, workshop batches, cooking vessels, fish trap nets, the overclocked machine, a store's first take. A sleeper earns nothing until it wakes | |
 
 Every such key is `Characters.id(player)`, resolved back with `Characters.awake(server, id)`. The first character's id
 is the account UUID, so everything keyed by UUID before characters existed stays with the first sleeper.
@@ -173,5 +174,5 @@ of their own keep it.
 
 - No boot or GameTest has run yet (#1645).
 - Species have no look of their own beyond Smallfolk's scale (#1647).
-- Third-party mods that key data by account UUID share it across sleepers; ours key ownership and standing by
-  `Characters.id`. XP credit for player-built machines and programs still finds the awake player by account (#1676).
+- Third-party mods that key data by account UUID share it across sleepers; ours key ownership, standing and skill
+  credit by `Characters.id`.

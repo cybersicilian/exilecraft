@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.compat.cif;
 
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.compat.CompatAttachments;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.simibubi.create.api.behaviour.movement.MovementBehaviour;
@@ -42,7 +43,7 @@ public final class FishTraps {
     public static final String MODID = "create_integrated_farming";
     public static final String FISH_TRAPS = "fishing.fish_traps";
     public static final ResourceLocation NET = ResourceLocation.fromNamespaceAndPath(MODID, "fishing_net");
-    /** In a net's contraption data: its trap setter's UUID, or empty when it is no trap. */
+    /** In a net's contraption data: its trap setter's character id, or empty when it is no trap. */
     static final String OWNER = "ExileTrapOwner";
     /** Slower than this (blocks per tick, squared) a contraption is at rest. */
     private static final double AT_REST = 1.0E-6;
@@ -63,7 +64,7 @@ public final class FishTraps {
     public static boolean set(ServerLevel level, BlockPos pos, ServerPlayer p) {
         if (!ExileSkills.has(p, FISH_TRAPS)) return false;
         LevelChunk c = level.getChunkAt(pos);
-        c.setData(CompatAttachments.TRAP_WATER, c.getData(CompatAttachments.TRAP_WATER).withNet(pos.asLong(), p.getUUID()));
+        c.setData(CompatAttachments.TRAP_WATER, c.getData(CompatAttachments.TRAP_WATER).withNet(pos.asLong(), Characters.id(p)));
         c.setUnsaved(true);
         return true;
     }

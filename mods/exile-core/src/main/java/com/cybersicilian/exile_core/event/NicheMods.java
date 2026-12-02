@@ -140,11 +140,16 @@ public final class NicheMods {
 
     // ---- Logistics (Create trains) --------------------------------------------------------------------------------
 
-    /** A scheduled train reached a stop ({@code ScheduleRuntime.destinationReached}): its owner trains. */
+    /**
+     * A scheduled train reached a stop ({@code ScheduleRuntime.destinationReached}): the character who built it trains,
+     * if awake ({@link TrainBuilders}); a sleeper's train runs for nobody's credit.
+     */
     public static void trainStopped(Object scheduleRuntime) {
-        if (!(field(field(scheduleRuntime, "train"), "owner") instanceof UUID owner)) return;
+        Object train = field(scheduleRuntime, "train");
+        if (!(field(train, "owner") instanceof UUID owner)) return;
         MinecraftServer server = net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer();
-        ServerPlayer p = server == null ? null : server.getPlayerList().getPlayer(owner);
+        UUID id = field(train, "id") instanceof UUID u ? u : null;
+        ServerPlayer p = server == null ? null : Characters.awake(server, TrainBuilders.builder(server, id, owner));
         if (p != null && NicheActs.rationed(p, "train", TRAIN_GAP)) NicheActs.credit(p, TRAIN_STOP, null, 0);
     }
 

@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.fishing;
 
 import com.cybersicilian.exile.rules.FishingRules;
+import com.cybersicilian.exile_core.character.Characters;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -34,7 +35,7 @@ public final class RodHolderBlockEntity extends BlockEntity {
     /** Sets {@code stack} (one rod) in the holder for {@code by}. */
     void set(ItemStack stack, ServerPlayer by) {
         rod = stack;
-        setter = Optional.of(by.getUUID());
+        setter = Optional.of(Characters.id(by));
         changed();
     }
 
@@ -71,7 +72,8 @@ public final class RodHolderBlockEntity extends BlockEntity {
         if (rod.isEmpty() || !caught.isEmpty() || day == fishedDay || !FishingRules.nightLineHour(level.getDayTime())) return;
         fishedDay = day;
         setChanged();
-        ServerPlayer by = setter.map(id -> level.getServer().getPlayerList().getPlayer(id)).orElse(null);
+        // the setter's character, awake: a sleeper's line waits for it to wake
+        ServerPlayer by = setter.map(id -> Characters.awake(level.getServer(), id)).orElse(null);
         BlockPos water = NightLines.water(level, worldPosition, state.getValue(RodHolderBlock.FACING));
         if (by == null || water == null) return;
         caught.addAll(NightLines.haul(level, water, by, rod));
