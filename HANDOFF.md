@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 13:00 MST, by local-agent-mode-eng-journal: Local seasons (#1786: a2463b48, 531b6a13, dec676e4, fd0e8ede, e7035d4e) and migrants (#1780: 7f8bd737) on main, not pushed; rule tests and the exile_seasons GameTest pass. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 13:02 MST, by local-agent-mode-eng-journal: F3 in survival is a leather instrument roll (compass, watch, depth, sextant, theodolite, star chart, GPS) with ChatGPT art; the text F3 is creative and spectator only; the compass bar needs a compass and a GPS writes co… Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -32,6 +32,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Where things live
 
+- [#1790](https://github.com/cybersicilian/exilecraft/issues/1790) Map: theodolite, star chart and graticule layers.
 - [#1532](https://github.com/cybersicilian/exilecraft/issues/1532) Dyes and paint (`docs/dyes.md`): client looks [#1565](https://github.com/cybersicilian/exilecraft/issues/1565), [#1595](https://github.com/cybersicilian/exilecraft/issues/1595), [#1584](https://github.com/cybersicilian/exilecraft/issues/1584); [#1566](https://github.com/cybersicilian/exilecraft/issues/1566) warmth dye from the server climate, [#1567](https://github.com/cybersicilian/exilecraft/issues/1567) heads, slimesuit and elytra, [#1596](https://github.com/cybersicilian/exilecraft/issues/1596) Glow Coat emission under Lantern, [#1597](https://github.com/cybersicilian/exilecraft/issues/1597) paint on riding block entities and Sable sub-levels, [#1585](https://github.com/cybersicilian/exilecraft/issues/1585) dye plants in alchemy, [#1586](https://github.com/cybersicilian/exilecraft/issues/1586) glowing plant overlays, [#1537](https://github.com/cybersicilian/exilecraft/issues/1537) the Dyer (sells paint too), [#1538](https://github.com/cybersicilian/exilecraft/issues/1538) dye slots for other gear, [#1539](https://github.com/cybersicilian/exilecraft/issues/1539) boss dyes; tooling [#1587](https://github.com/cybersicilian/exilecraft/issues/1587) GameTest logs and the sap tap, [#1588](https://github.com/cybersicilian/exilecraft/issues/1588) Seamless Loading Screen in the dev client.
 - Tightening follow-ups (#1403): [#1640](https://github.com/cybersicilian/exilecraft/issues/1640) what the fourth round found and did not apply (with its in-game checks), #1528 hook rows, #1529 Queen and Overmind trophies, #1545 and #1624 audit blind spots, #1546 empty End landmarks, #1547 bestiary pages, #1548 loose ends, #1589 Store 6 has no verb, #620 template contents, #1408 Act 8's last node and Act 10.
 - [#1469](https://github.com/cybersicilian/exilecraft/issues/1469) Monster Expansion: boot and regen; [#1470](https://github.com/cybersicilian/exilecraft/issues/1470) prefabs, [#1471](https://github.com/cybersicilian/exilecraft/issues/1471) elements from Tinkers, [#1472](https://github.com/cybersicilian/exilecraft/issues/1472) bounties and bestiary, [#1473](https://github.com/cybersicilian/exilecraft/issues/1473) organs in Alchemy, [#1474](https://github.com/cybersicilian/exilecraft/issues/1474) the one dodge's checks.
@@ -66,6 +67,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2026-12-02: **F3 is an instrument roll in survival; the compass bar and map follow technology** (Ian; 28718c50, [#1789](https://github.com/cybersicilian/exilecraft/issues/1789); DESIGN-CALLS § Instruments). Unit tested, not seen in a client.
+
 2026-12-02: **Seasons differ by hemisphere; migrants follow them** (Ian; #1786, #1780; [sky.md](docs/sky.md), [migrants.md](docs/migrants.md)): tests pass, unseen in a client.
 
 2026-12-02: **Players are shown as their character, by the name they chose** (Ian; 78dcf7c4, [#1799](https://github.com/cybersicilian/exilecraft/issues/1799); [characters.md](docs/characters.md) § Wherever you are shown): obituary, graves, tab list, chat heads, player heads, books, maker's marks, chronicle lines. Built, on `main`; not seen in a client, not in the test client's jars.
@@ -80,8 +83,6 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 2026-12-02: **Every species has its own body, and the creation sheet has icons** (c92f957c, [#1802](https://github.com/cybersicilian/exilecraft/issues/1802)): builds, not seen in a client.
 
-2026-12-02: **The inventory panel is as tall as its open rows** (Ian: "Yes, shrink it"; [#1795](https://github.com/cybersicilian/exilecraft/issues/1795)). `inventory/InventoryRows` closes Exile's inventory up over pack and own rows not open, `PackInventoryScreen.cut` does the same for your own rows with a backpack worn; both grow as pockets and packs open rows. Built, unit-tested, not seen in a client. Detail: [hud-and-inventory.md](docs/handoff/hud-and-inventory.md).
-
 2026-12-02: **The playtest server is down since the Mac rebooted at 12:10** (not running at 12:35; Ian asked for it to be left up, [#1354](https://github.com/cybersicilian/exilecraft/issues/1354)): `pack-run/playtest/server`, port 25565, `pack/tools/play-server.sh` syncs and starts it, `stop`, `cmd TEXT`. While it runs it holds the game slot. Not landed: the story-events WIP in `.claude/worktrees/quizzical-knuth-aa93e4` ([#1649](https://github.com/cybersicilian/exilecraft/issues/1649)).
 
 Still true from the entries moved below: cut-id pruning is off (`unload.json` `enabled: []`) until [#1297](https://github.com/cybersicilian/exilecraft/issues/1297)'s keep list is booted, and 103 issues whose code is on `main` wait on a boot ([#1506](https://github.com/cybersicilian/exilecraft/issues/1506)).
@@ -94,6 +95,7 @@ Still true from the entries moved below: cut-id pruning is off (`unload.json` `e
 
 ## Triage
 
+- Agents (one game slot): [#1789](https://github.com/cybersicilian/exilecraft/issues/1789) small: one client look at the F3 roll, compass bar and outline atlas; done when its list is seen.
 - Agents (one game slot): [#1653](https://github.com/cybersicilian/exilecraft/issues/1653) small: boot a fresh world, `/exile_wilderness worldmap`, `tools/worldgen/biome_audit.py --check`, tune `slot_sharing`; done when before/after numbers are in docs/biome-expansion.md (best after #1673).
 - Agents (one game slot): [#1673](https://github.com/cybersicilian/exilecraft/issues/1673) small: test more heights up the column in `SeaShare.share`, then boot and export; done when an export reads 63 to 67% land by ball area, the Wake mostly land, the Foundry on land. Lever 1 (orientation per seed) is uncommitted in `.claude/worktrees/sphere-1673`, owner unknown.
 - Agents (one game slot): [#1637](https://github.com/cybersicilian/exilecraft/issues/1637) small: both geometry levers landed (77526e23, f3d2d163); lever 3 needs none. Two loaded benches disagree (numbers on the issue): rerun on a quiet machine, or Ian accepts about +9%.
@@ -258,9 +260,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 13:00 MST** · local-agent-mode-eng-journal · `h-8431ca` — Local seasons (#1786: a2463b48, 531b6a13, dec676e4, fd0e8ede, e7035d4e) and migrants (#1780: 7f8bd737) on main, not pushed; rule tests and the exile_seasons GameTest pass. **Next:** Ian looks in a client (foliage, birch, Dynamic Trees, Tide, flocks); #1781 needs a client look and art. **Issues:** closed #1780, #1786.
-- **2026-12-02 13:00 MST** · local-agent-mode-eng-journal · `h-f3872f` — Songbirds and waders (#1777), singing insects (#1778) and salamanders and tree frogs (#1779) are on main in cbad3693 and c21588c7, not pushed. **Next:** Ian in game: spawns by biome, nesting and laying, catching, dawn and night choruses, looks and sounds. **Issues:** opened #1788.
-- **2026-12-02 12:58 MST** · local-agent-mode-eng-journal · `h-85157a` — a61f4381: everyone who keeps a shop has Shop in their talk box and in the sneak-talk, sold out or not (TownShop.keeps, TownShop.serve); Happiness mentions prices only for them. **Next:** #1801: a worker's prices don't follow their mood as they say. **Issues:** opened #1801.
+- **2026-12-02 13:02 MST** · local-agent-mode-eng-journal · `h-86bdb5` — F3 in survival is a leather instrument roll (compass, watch, depth, sextant, theodolite, star chart, GPS) with ChatGPT art; the text F3 is creative and spectator only; the compass bar needs a compass and a GPS writes coordinates; maps draw by survey layer (28… **Next:** #1789: look at it in a client after the playtest build and reset (the roll, the bar with and without compass and GPS, an outline-only atlas, BetterF3 in survival). **Issues:** opened #1789, #1790.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
