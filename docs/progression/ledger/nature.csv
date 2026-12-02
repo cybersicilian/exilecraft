@@ -63,7 +63,7 @@ complicated_bees,complicated_bees:drone,Drone,item,0,From a wild nest,,farming,1
 complicated_bees,complicated_bees:queen,Queen,item,2,A princess and a drone in an apiary,,farming,10,keep,none,,
 complicated_bees,complicated_bees:scoop,Scoop,item,0,Sticks and wool,,farming,1,keep,none,,verb: used: catches a bee (code); A utility like shears: asked the gear family whether it becomes a Tinkers tool. Takes wild nests and vanilla bees (#811)
 complicated_bees,complicated_bees:comb,Combs,item,2,Apiary output,create:mechanical_press,farming,10,recipe,datapack,,"Pressed on Create (one recipe per comb, Oritech centrifuge repeats it at Act 7); ore combs give no ore"
-complicated_bees,complicated_bees:beeswax,Beeswax,item,2,Pressing combs,,,,keep,none,,"The one wax: seals jars and casks (SEALED rate), the Sealed brew finish; asked materials for #c:wax"
+complicated_bees,complicated_bees:beeswax,Beeswax,item,2,Pressing combs,,,,keep,none,,"The apiary's wax: in #c:wax with honeycomb, tallow and wicked wax (#1631); seals jars and casks (SEALED rate), the Sealed brew finish; asked materials for #c:wax"
 complicated_bees,complicated_bees:honey_droplet,Honey droplet,item,2,Pressing combs,,,,keep,none,,Three plus a bottle make minecraft:honey_bottle
 complicated_bees,complicated_bees:propolis,Propolis,item,2,Pressing silky and stringy combs,,,,keep,none,,Resin reagent (materials tab)
 complicated_bees,complicated_bees:royal_jelly,Royal jelly,item,2,Pressing royal combs,,,,keep,none,,Restorative reagent (alchemy)
@@ -122,7 +122,7 @@ complicated_bees,complicated_bees:honeyed_*,Honeyed wood decor,block,2,No recipe
 complicated_bees,complicated_bees:honeyed_planks,Honeyed planks,block,2,Planks and honey,,,,keep,none,,Crafting intermediate for mellarium panels and the sorter
 complicated_bees,complicated_bees:honeyed_upgrade,Honeyed upgrade,item,2,Basic upgrade,,farming,15,keep,none,,
 complicated_bees,complicated_bees:*wax*,Wax decor,block,2,Beeswax; stonecutter forms,exile:masonry_table,construction,10,keep,none,,"Decor family: block, smooth, bricks, chiseled, with slabs, stairs and walls"
-complicated_bees,complicated_bees:beeswax,Beeswax,item,2,Pressing combs,,,,keep,none,,The one wax
+complicated_bees,complicated_bees:beeswax,Beeswax,item,2,Pressing combs,,,,keep,none,,The apiary's wax (#c:wax)
 complicated_bees,complicated_bees:waxed_stick,Waxed stick,item,2,Beeswax and a stick,,,,keep,none,,
 complicated_bees,complicated_bees:waxed_upgrade,Waxed upgrade,item,2,Basic upgrade,,farming,15,keep,none,,
 complicated_bees,complicated_bees:gyrofuge_panel,Gyrofuge panel,item,-,Smithing a mellarium panel,,,,cut,datapack,create:mechanical_press,Its recipe sits at minecraft:gyrofuge_panel (vanilla family asked to remove it)
@@ -325,7 +325,7 @@ autumnity,autumnity:foul_berry_pips,Foul berry pips,item,1,Berry Good's recipe o
 autumnity,autumnity:foul_berry_bush_pips,Foul berry pips (block),block,1,Lang key and model only,,,,hide,none,,technical block
 autumnity,autumnity:foul_berry_basket,Basket of foul berries,block,1,Berry Good's recipe only (not in the pack),,,,hide,none,,
 autumnity,autumnity:foul_soup,Foul soup,item,1,"Two foul berries, a spider eye and a bowl",exile:kitchen,cooking,5,keep,none,,Food row; a Cook's Table dish (kitchen_recipes/autumnity.json)
-autumnity,autumnity:syrup_bottle,Syrup bottle,item,1,"Sap boiled over a fire (furnace, campfire or the Cook's Table pot)",exile:kitchen,cooking,5,keep,none,,The pack's one maple syrup: a topping on Supplementaries' pancakes (supplementaries:pancake_syrup) and the sweetener in pumpkin bread; food row
+autumnity,autumnity:syrup_bottle,Syrup bottle,item,1,"Sap boiled over a fire (furnace, campfire or the Cook's Table pot)",exile:kitchen,cooking,5,keep,none,,"The pack's one maple syrup: a topping on Supplementaries' pancakes (supplementaries:pancake_syrup) and the sweetener in pumpkin bread; boils down to sugar (2 a bottle) like honey (#1631); food row"
 autumnity,autumnity:pumpkin_bread,Pumpkin bread,item,1,"Syrup, a pumpkin and two wheat",exile:kitchen,cooking,5,keep,none,,Food row; a Cook's Table dish
 autumnity,autumnity:pancake,Pancake (Autumnity),block,-,Cut: one pancake,,,,cut,datapack,supplementaries:pancake,Supplementaries' stackable pancake takes Autumnity's syrup as a topping
 autumnity,recipe:autumnity:sugar_from_sap_bottle,Sugar from sap,recipe,-,Removed,,,,cut,datapack,minecraft:sugar_cane,One way to make sugar: sap goes to syrup

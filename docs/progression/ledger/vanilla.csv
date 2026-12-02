@@ -412,7 +412,7 @@ minecraft,minecraft:glow_item_frame,Glow Item Frame,item,1,An item frame and glo
 minecraft,minecraft:armor_stand,Armor Stand,item,0,Sticks and a slab; displays Tinkers armor,exile:carpentry_bench,construction,1,keep,none,,
 minecraft,minecraft:beehive,Beehive,block,1,Planks and honeycomb: the Act 1 skep before the apiary (Act 2),exile:carpentry_bench,farming,5,gate,none,,Nature's mechanic:vanilla_bees row; wild nests stay Act 0
 minecraft,minecraft:bee_nest,Bee Nest,block,0,"Wild, in birch and flower forests",,farming,1,keep,none,,
-minecraft,minecraft:honeycomb,Honeycomb,item,0,Sheared from hives,,farming,1,keep,none,,
+minecraft,minecraft:honeycomb,Honeycomb,item,0,Sheared from hives,,farming,1,keep,none,,"Waxes as #c:wax with beeswax, tallow and wicked wax; hives, apiaries and honeycomb blocks stay honeycomb (#1631)"
 minecraft,minecraft:honeycomb_block,Honeycomb Block,block,0,Four honeycomb,exile:workbench,construction,1,keep,none,,
 minecraft,minecraft:honey_block,Honey Block,block,0,Honey bottles,exile:workbench,construction,1,keep,none,,
 minecraft,minecraft:slime_block,Slime Block,block,1,Slime balls,exile:workbench,construction,5,keep,none,,
@@ -506,10 +506,10 @@ minecraft,minecraft:golden_apple,Golden Apple,item,2,Gold ingots and an apple,ex
 minecraft,minecraft:enchanted_golden_apple,Enchanted Golden Apple,item,5,"Loot only (bastions, Act 5)",,,,keep,none,,
 minecraft,minecraft:rotten_flesh,Rotten Flesh,item,0,A mob drop or gathered (Act 0),,,,keep,none,,
 minecraft,minecraft:bone,Bone,item,0,A mob drop or gathered (Act 0),,,,keep,none,,
-minecraft,minecraft:string,String,item,0,A mob drop or gathered (Act 0),,,,keep,none,,
+minecraft,minecraft:string,String,item,0,A mob drop or gathered (Act 0),,,,keep,none,,"Ties, binds and hangs as #exile_core:cordage with plant cordage and twistytwig; silk, wool and Tinkers' string material stay string (#1631)"
 minecraft,minecraft:spider_eye,Spider Eye,item,0,A mob drop or gathered (Act 0),,,,keep,none,,
 minecraft,minecraft:gunpowder,Gunpowder,item,0,A mob drop or gathered (Act 0),,,,keep,none,,
-minecraft,minecraft:feather,Feather,item,0,A mob drop or gathered (Act 0),,,,keep,none,,
+minecraft,minecraft:feather,Feather,item,0,A mob drop or gathered (Act 0),,,,keep,none,,"Fletches, quills and stuffs as #c:feathers with raven, emu, roadrunner, penguin and Ignathos feathers (#1631)"
 minecraft,minecraft:leather,Leather,item,0,"Tanned by hand: a raw hide packed with two bark strips on the stump (a barked hide), dried on a drying rack",twilightforest:oak_drying_rack,tailoring,1,recipe,datapack,,"Animals drop exile_core:raw_hide where they dropped leather (Exile Tinkers' mantle:replace_item on entity loot; chest, fishing and trade leather unchanged). The hide-to-leather shortcuts (rabbit hide 2x2, Naturalist hide smelting, Alex's kangaroo hides) are cut; those hides become raw hides. Leather grades wait on Tailoring's Tanning Pits"
 minecraft,minecraft:rabbit_hide,Rabbit Hide,item,0,A mob drop or gathered (Act 0),,,,keep,none,,Four make a raw hide on the stump (exile_core:raw_hide_from_rabbit_hide)
 minecraft,minecraft:rabbit_foot,Rabbit Foot,item,0,A mob drop or gathered (Act 0),,,,keep,none,,

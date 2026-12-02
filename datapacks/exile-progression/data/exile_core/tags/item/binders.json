@@ -27,6 +27,7 @@
       "id": "wok_and_bowl:steamed_sticky_rice",
       "required": false
     },
+    "minecraft:honey_bottle",
     {
       "id": "alexscaves:pewen_sap",
       "required": false

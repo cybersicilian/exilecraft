@@ -226,8 +226,11 @@ to a shared role (hide glue, congealed blood) has the road as its signature.
 
 | Role tag | Job | Members and their roads |
 | --- | --- | --- |
-| `#exile_core:binders` | Holds things together: leads, glue, tape, sealant, bobbers, book binding | Slime ball (fight slimes, Act 1), dough (kitchen, Act 0), rice balls and sticky rice (paddy and kitchen, Act 2), pewen sap (forage, Act 2), hide glue (husbandry: hooves in the pot, Act 1), congealed blood (blood magic: the Ara Vitae, Act 5) |
+| `#exile_core:binders` | Holds things together: leads, glue, tape, sealant, bobbers, book binding | Slime ball (fight slimes, Act 1), dough (kitchen, Act 0), rice balls and sticky rice (paddy and kitchen, Act 2), honey (the hive, Act 0), pewen sap (forage, Act 2), hide glue (husbandry: hooves in the pot, Act 1), congealed blood (blood magic: the Ara Vitae, Act 5) |
 | `#exile_core:gelling_agents` | Sets a jelly: jellos, jellies, puddings, marshmallow | Slime ball, hide glue (gelatin) |
+| `#exile_core:cordage` | Ties, binds, hangs: leads, rope, nets, lights, bags, saddles, wicks, bowstrings | String (spiders, Act 0), plant cordage (the crafting stump, Act 0), twistytwig (the Undergarden, Act 4) |
+| `#c:wax` | Waxes and seals: waxed copper, bronze and iron, candle holders, the keg, cheese coats | Honeycomb (hives, Act 0), tallow (husbandry: pigs, or fat rendered, Act 0), beeswax (the apiary, Act 2), wicked wax (fight the Wicked, Act 1) |
+| `#c:feathers` | Fletches, quills, stuffs: arrows, quills and books, brushes, cushions, lures, air reagents | Feather (chickens, Act 0), emu, roadrunner and penguin feathers (Act 0), Ignathos feather (the hunt, Act 3), raven feather (Twilight, Act 4) |
 
 ## Collisions
 
