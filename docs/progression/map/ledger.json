@@ -7479,7 +7479,7 @@
 ["factory-sim","mechanic:minetorio:research","Research and 190 technologies","mechanic",1,"Off (enableResearch=false): every MineTorio recipe left is open","hook","","","","Engine research on Manifold (#1145)"],
 ["factory-sim","mechanic:minetorio:tree_killing","Pollution kills trees","mechanic",null,"Off (pollutionKillsTrees=false)","cut","","","","Exile Core's air withers leaves into MineTorio's withered leaves (#1146)"],
 ["factory-sim","mechanic:minetorio:machine_breaking","Biters and meltdowns destroy machines","mechanic",null,"Off (bitersDestroyMachines=false, meltdownDestroysMachines=false)","cut","","","","Breaches stay repairable: biters attack players and defences, never tear machines down"],
-["factory-sim","mechanic:minetorio:hand_crafting","Hand crafting (G)","mechanic",null,"Its screen stays, with nothing to offer","cut","","","","Exile Core's stations"],
+["factory-sim","mechanic:minetorio:hand_crafting","Hand crafting (G)","mechanic",null,"Its key and inventory tab are removed","cut","","","","Exile Core's stations"],
 ["factory-sim","mechanic:minetorio:train_chunk_loading","Trains load chunks","mechanic",null,"Off (trainsLoadChunks=false)","cut","","","","Never offered: the engine's measured clock runs unloaded factories (#1143)"],
 ["factory-sim","mechanic:minetorio:ore_patches","Ore patches (deposits)","mechanic",null,"Its biome modifier removed","cut","","","","Satiscraftory miners on real ore and rich deposits (#1271)"],
 ["factory-sim","mechanic:minetorio:biter_nests","Biter nests in the world","mechanic",3,"From the Frontier ring (nestMinDistanceFromSpawn 3000)","config","","","",""],

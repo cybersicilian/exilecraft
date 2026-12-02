@@ -187,7 +187,12 @@ public enum CompatPatch {
      * MineTorio lays no starting resource patches or crude oil in a new world ({@code minetorio.NoStartingPatchesMixin});
      * its ore patches are already off (factory-sim, #1146), and the laying cost about 20 s of a new world's wait (#1703).
      */
-    MINETORIO_NO_STARTING_PATCHES("NoStartingPatchesMixin", null, Mods.MINETORIO);
+    MINETORIO_NO_STARTING_PATCHES("NoStartingPatchesMixin", null, Mods.MINETORIO),
+    /**
+     * MineTorio's hand crafting is gone (Ian, 2026-12-02): no key and no inventory tab open its screen
+     * ({@code minetorio.NoHandCraftKeyMixin}, {@code minetorio.NoHandCraftTabMixin}).
+     */
+    MINETORIO_NO_HAND_CRAFTING(Set.of("NoHandCraftKeyMixin", "NoHandCraftTabMixin"), Set.of(), Mods.MINETORIO);
 
     private final Set<String> mixins;
     private final Set<String> replaces;

@@ -51,7 +51,9 @@
     "emi.UnshareMarkedStacksMixin",
     "emi.UnshareCatalystsMixin",
     "betterf3.CoordsModuleMixin",
-    "gravestone.ObituaryLocationMixin"
+    "gravestone.ObituaryLocationMixin",
+    "minetorio.NoHandCraftKeyMixin",
+    "minetorio.NoHandCraftTabMixin"
   ],
   "injectors": {
     "defaultRequire": 1

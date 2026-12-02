@@ -60,8 +60,8 @@ the bench like any block: big-grid specs `tools/progression/big_recipes/satiscra
 the materials the old building costs asked for (engineering bench for Acts 6-7, grand assembly table for 8-9; belts
 32 and poles 4 to a craft). Each `building_costs` file now names the building itself (belts 16 per 16 lane blocks,
 so one belt a block), so the build gun spends crafted buildings and demolishing hands them back; a building placed
-by hand works the same. MineTorio's kept pieces were already plain bench recipes, and its G hand-craft screen is
-empty.
+by hand works the same. MineTorio's kept pieces were already plain bench recipes, and its hand crafting is gone
+(below).
 
 | Piece | Verdict | Act | Lens and verb |
 | --- | --- | --- | --- |
@@ -167,8 +167,10 @@ crafting-table recipe (four horns, four carapace, a resin; synthetic biomass sta
 `minetorio:machine` (a `category`: crafting 175, crafting_with_fluid 22, chemistry 13, conversion 10, smelting 4,
 centrifuging 4, oil_processing 3, advanced_crafting 1), plus two `minecraft:smelting`, three vanilla crafting and one
 `minetorio:researched_shaped` (the dimensional converter, which a crafting table makes only after its research). So
-they reach the RecipeManager and Exile Core's recipe rules remove them like any mod's. Its hand-crafting screen (G)
-stays but has nothing left to offer; its 190 technologies stay as data, unused with research off.
+they reach the RecipeManager and Exile Core's recipe rules remove them like any mod's. Its hand crafting is
+removed (Ian, 2026-12-02): Exile Compat neither registers nor binds its G key (`minetorio.NoHandCraftKeyMixin`) and
+leaves its tab out of the row beside the inventory (`minetorio.NoHandCraftTabMixin`), so nothing opens its screen. Its
+190 technologies stay as data, unused with research off.
 
 **Config** (`pack/config/minetorio-server.toml`, a server config with no sections; `minetorio-client.toml`; keys read
 from the jar's `ModConfigSpec`): `enablePollution=false` (its own pollution-drawn attacks stop with it, so waves must
@@ -218,12 +220,11 @@ older than the committed outputs of ten other families, so `build.py --write` wr
   family gives each its rung or core: both always drop, in MineTorio's code.
 - The recipes are defaults picked by material role. The materials family may revise them, and the decor family may
   fold the floors into a Chipped group.
-- Hand crafting is bound to G, and its key may clash (contextual keys, Exile Core's `exile_keys`).
 
 **Boot checks for #632.** These run with the jar installed and Exile Core in the pack:
 - The recipe-rule log line counts MineTorio's 197 removals (218 before the bot network and base defence came back, 2026-11-30).
 - EMI shows no cut MineTorio item, and the hidden tag lists 211 (232 before 2026-11-30).
-- The G screen lists nothing.
+- Controls lists no MineTorio Hand Crafting key, G opens only the accessories, and no tab beside the inventory says Hand crafting.
 - `minetorio-server.toml` loads with the keys above (joulesPerFe = 100 since 2026-11-30).
 - No ore patch appears in a new Overworld or biter-dimension chunk.
 - A new world's first start logs no `Laid ... starting resource patches` or `Laid the starting crude oil` line.
