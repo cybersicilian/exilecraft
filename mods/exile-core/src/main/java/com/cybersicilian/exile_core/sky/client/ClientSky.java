@@ -115,8 +115,7 @@ public final class ClientSky {
     // ---- for the renderer ----
 
     public static Quaternionf quaternion(Rotation r) {
-        double[] q = r.quaternion();
-        return new Quaternionf((float) q[0], (float) q[1], (float) q[2], (float) q[3]);
+        return LocalSky.quaternion(r);
     }
 
     /**

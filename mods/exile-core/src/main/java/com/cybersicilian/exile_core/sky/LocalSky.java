@@ -176,6 +176,21 @@ public final class LocalSky {
         return Sky.skyDarken(Math.cos(t * Math.PI * 2), level.getRainLevel(1.0F), level.getThunderLevel(1.0F));
     }
 
+    /** A sky frame as a JOML quaternion, for renderers and other mods' skies. */
+    public static org.joml.Quaternionf quaternion(com.cybersicilian.exile.rules.sky.Rotation r) {
+        double[] q = r.quaternion();
+        return new org.joml.Quaternionf((float) q[0], (float) q[1], (float) q[2], (float) q[3]);
+    }
+
+    /**
+     * The sky over the place being looked from, if a caller's time of day is this place's (other mods' skies take a
+     * time of day and turn vanilla's way; a different time is a question about another moment, left to them).
+     */
+    public static Sky.@Nullable View hereAt(float timeOfDay) {
+        Sky.View v = here();
+        return v != null && Math.abs((float) v.timeOfDay() - timeOfDay) < 1e-4F ? v : null;
+    }
+
     // ---- what the Level mixin answers ----
 
     /** {@code Level.getTimeOfDay}: the camera's on the client's render thread, the ticked place's on the server. */

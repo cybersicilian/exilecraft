@@ -70,10 +70,12 @@ public final class Sky {
      * @param sky       sky frame to world (see the class note); renderers turn the sun, moon and stars by it
      * @param sun       unit direction to the sun
      * @param moon      unit direction to the moon
+     * @param pole      unit direction to the celestial north pole, the spin axis toward the Foundry: the point the
+     *                  stars wheel round, as high as the place's latitude
      * @param timeOfDay the vanilla time of day whose sun stands as high as this one, on the same side of noon: what
      *                  vanilla's colours, light and darkness read
      */
-    public record View(Rotation sky, Dir sun, Dir moon, double timeOfDay) {
+    public record View(Rotation sky, Dir sun, Dir moon, Dir pole, double timeOfDay) {
         public double sunAltitude() {
             return sun.altitude();
         }
@@ -93,11 +95,13 @@ public final class Sky {
     public static View view(Moment m, double latitude, double longitude) {
         double phi = Math.toRadians(latitude), lambda = Math.toRadians(longitude);
         double hour = TAU * hourAngle(m.dayTime() + DAY * longitude / 360.0, Math.cos(phi));
-        Rotation sky = observer(phi, lambda)
+        Rotation planet = observer(phi, lambda);
+        Rotation sky = planet
                 .times(Rotation.aboutZ(-(hour - lambda + m.sunRightAscension())))
                 .times(frame(m.sunLongitude(), m.obliquity()));
         Dir sun = sky.apply(0, 1, 0);
-        return new View(sky, sun, sky.apply(moonInFrame(m)), timeOfDay(sun.y(), Math.sin(hour) < 0));
+        return new View(sky, sun, sky.apply(moonInFrame(m)), planet.apply(0, 0, 1),
+                timeOfDay(sun.y(), Math.sin(hour) < 0));
     }
 
     public static View view(SkyCalibration c, double dayTime, double dayOfYear, double latitude, double longitude) {
@@ -116,11 +120,14 @@ public final class Sky {
         return timeOfDay(sin, Math.sin(hour) < 0);
     }
 
-    /** Vanilla's own sky, for a world off the globe: {@code rotY(-90°) rotX(timeOfDay * 360°)}, the moon opposite. */
+    /**
+     * Vanilla's own sky, for a world off the globe: {@code rotY(-90°) rotX(timeOfDay * 360°)}, the moon opposite,
+     * turning about the line from north to south on the horizon.
+     */
     public static View vanillaView(double dayTime) {
         double tod = vanillaTimeOfDay(dayTime), a = TAU * tod, c = Math.cos(a), s = Math.sin(a);
         Rotation sky = new Rotation(0, -s, -c, 0, c, -s, 1, 0, 0);
-        return new View(sky, sky.apply(0, 1, 0), sky.apply(0, -1, 0), tod);
+        return new View(sky, sky.apply(0, 1, 0), sky.apply(0, -1, 0), new Dir(0, 0, -1), tod);
     }
 
     /**
@@ -134,7 +141,7 @@ public final class Sky {
         Rotation sky = r.times(v.sky());
         Dir sun = sky.apply(0, 1, 0);
         boolean morning = v.timeOfDay() > 0.5;
-        return new View(sky, sun, r.apply(v.moon()), timeOfDay(sun.y(), morning));
+        return new View(sky, sun, r.apply(v.moon()), r.apply(v.pole()), timeOfDay(sun.y(), morning));
     }
 
     /** The vanilla time of day whose sun has this height ({@code sin} of its altitude), before or after noon. */

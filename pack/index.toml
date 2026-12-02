@@ -578,7 +578,7 @@ hash = "971d0ea6caeca441f26ce393546f88988f954345ed9dfd5356ccb7ac5457e61d"
 
 [[files]]
 file = "config/sereneseasons/seasons.toml"
-hash = "6e786a4e33f1355eeb0b64d06d564b982b3f053e0f5e22652a91c69f8a5155b5"
+hash = "f6901033e11175fdf6e72700893e0f8816c681f4862a6cc00593bae722454226"
 
 [[files]]
 file = "config/serilum/healingcampfire.json"
@@ -2752,4 +2752,4 @@ metafile = true
 
 [[files]]
 file = "shaderpacks/ExileLantern.zip"
-hash = "e4a0cb1ad3481c842798bebb6cca64b0a14a54d7dc85d31c48f2887352b0f2ff"
+hash = "1e65aa84742844cd2ce17618a1fbf2f0584e215d07f1c1d95ee694324163fefa"

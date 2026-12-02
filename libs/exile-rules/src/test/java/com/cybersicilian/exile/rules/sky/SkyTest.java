@@ -228,6 +228,23 @@ class SkyTest {
     }
 
     @Test
+    void theStarsWheelRoundThePole() {
+        for (double lat : new double[]{-40, 0, 25, 70}) {
+            double lon = 130;
+            View a = Sky.view(FALL, 3000, 40, lat, lon), b = Sky.view(FALL, 11000, 40, lat, lon);
+            assertEquals(lat, a.pole().altitude(), 1e-9, "the pole stands as high as the latitude");
+            if (Math.abs(lat) < 89) {
+                Dir north = new Dir(-Math.sin(Math.toRadians(lon)), 0, -Math.cos(Math.toRadians(lon)));
+                assertDir(north, a.pole().horizontal(), 1e-9);
+            }
+            assertDir(a.pole(), b.pole(), 1e-12);
+            // A star keeps its distance from the pole as the sky turns.
+            Dir star = new Dir(0.3, 0.7, -0.648).unit();
+            assertEquals(a.sky().apply(star).dot(a.pole()), b.sky().apply(star).dot(b.pole()), 1e-3);
+        }
+    }
+
+    @Test
     void aHeldSkyKeepsTheSunsBearing() {
         View v = Sky.view(FALL, 9000, 60, 40, 20);
         View h = Sky.held(v, -2.9, 1);
