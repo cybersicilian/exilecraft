@@ -17,6 +17,10 @@ public final class TownEvents {
         default void left(Settlement town, Townsperson person, String why) {
         }
 
+        /** They set out to live in another town; {@link #left} follows when they get there. */
+        default void setsOut(Settlement town, Townsperson person, Settlement to) {
+        }
+
         default void died(Settlement town, Townsperson person, String how) {
         }
 
@@ -40,6 +44,10 @@ public final class TownEvents {
 
     public static void left(Settlement town, Townsperson person, String why) {
         for (Listener l : LISTENERS) l.left(town, person, why);
+    }
+
+    public static void setsOut(Settlement town, Townsperson person, Settlement to) {
+        for (Listener l : LISTENERS) l.setsOut(town, person, to);
     }
 
     public static void died(Settlement town, Townsperson person, String how) {

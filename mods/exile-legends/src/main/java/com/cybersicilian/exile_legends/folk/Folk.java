@@ -19,6 +19,7 @@ public final class Folk {
     public static final double MEMORY_MOOD_CAP = 15;
 
     public final UUID id;
+    /** The town they live in; null while they are on the road between two. */
     public UUID town;
     public String name;
     public final List<String> traits = new ArrayList<>();
@@ -31,6 +32,12 @@ public final class Folk {
     /** Sulking: no work and short answers, until this day. */
     public long sulkUntil = -1;
     public long lastBlackDay = -100;
+    /** What they have half a mind to do, or null. */
+    public Breaks.Looming looming;
+    /** The fight or the drinking they are in the middle of, or null. */
+    public Breaks.Breaking breaking;
+    /** Times they took the road to another town; an entity saved before the last one is stale. */
+    public int moves;
 
     public Folk(UUID id, UUID town, String name) {
         this.id = id;

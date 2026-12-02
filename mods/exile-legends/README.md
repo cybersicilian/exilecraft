@@ -15,7 +15,7 @@ job at world creation.
 | `book/` | 1 | The Chronicle as a book item (vanilla book screen) |
 | `memorial/` | 1 | Memorial stones and plaques carved with a chisel from nearby entries |
 | `storied/` | 2 | Maker's marks, deeds, earned names; the display case |
-| `folk/` | 3 | Townsfolk traits, likes, memories and ties; the Census Board; black moods (`/legends folk`) |
+| `folk/` | 3 | Townsfolk traits, likes, memories and ties; the Census Board; black moods, and `Breaks` said a day before (walk out, come to blows, drink the stores; `docs/exile-ai.md` § The pace) (`/legends folk`) |
 | `family/` | 3 | Marriage by Betrothal Ring, household pregnancy, births through Commons' `Settlement.bear`, coming of age, and a family tree that outlives death (`exile_legends_family`). Rules in `FamilyRules` (#674) |
 | `talk/` | 3 | Sneak and use with an empty hand on a townsperson: a talk parchment whose options are data (`legends/talk.json`: id, order, conditions); the actions are in `TalkActions` (#674) |
 | `dead/` | 4 | Coffins, graves and tombs, headstones, shades of the unburied |

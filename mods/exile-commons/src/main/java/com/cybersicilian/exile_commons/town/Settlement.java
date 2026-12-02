@@ -438,6 +438,7 @@ public final class Settlement {
         return people.stream()
                 .filter(p -> !p.keepsRole() && !p.isChild(day) && p.needs.mood() < Mood.LEAVE_BELOW)
                 .min(Comparator.comparingDouble(p -> p.needs.mood()))
+                .filter(p -> !Migration.clock.answers(this, p))
                 .map(p -> p.id);
     }
 

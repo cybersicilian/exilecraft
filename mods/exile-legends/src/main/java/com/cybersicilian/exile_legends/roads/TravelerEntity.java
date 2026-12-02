@@ -100,6 +100,12 @@ public class TravelerEntity extends AbstractVillager implements Wearer {
             setCustomNameVisible(false);
             return;
         }
+        if (t.walker != null) { // someone who walked out alone goes by their own name and look
+            if (!t.folk.isEmpty()) entityData.set(LOOK, Optional.of(t.folk.get(0)));
+            setCustomName(Component.literal(t.walker));
+            setCustomNameVisible(false);
+            return;
+        }
         String key = switch (t.role) {
             case PEDDLER -> "entity.exile_legends.peddler.named";
             case REFUGEE -> "entity.exile_legends.refugees.named";

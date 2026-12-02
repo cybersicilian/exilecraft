@@ -5394,6 +5394,14 @@ doings**; townsfolk breaks **walk out, come to blows and drink the stores**. Cal
     A toll the players ring is their own choice: counted, never held.
 12. **Ten sapphires of riches weigh as full smoke (#1719).** Ten topaz draw about 6 of the 40, a sapphire about 21,
     so two sapphires hoarded bring a band on a hamlet of four. A raid names its biggest draw only.
+13. **Talk is the talk parchment (#1720).** Using a townsperson says the sign; asking how they are keeping is what heads
+    it off, so trading with someone never does it by accident.
+14. **Anyone on Commons' clock may walk out, whatever their trait (#1720).** The trait picks what a black mood does; the
+    clock's unhappiest says they may go and goes a day later. A player's spouse, parents expecting, hired hands,
+    makers on a Calling, specialists and founders stay.
+15. **Nobody walks out to nowhere (#1720).** With no linked bed and no rival's, they sulk. If the town they set out for
+    is gone they turn back, and with no bed left they are taken in unhoused. Only a player can kill someone on that road.
+16. **The watch sees much, not all (#1720).** Each guard is 15% on an unseen fight or an hour of drinking, to 60%.
 
 ## The sky over the globe (2026-12-01)
 

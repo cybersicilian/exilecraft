@@ -367,6 +367,13 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
         return hurt;
     }
 
+    /** Where something keeps them while awake, not saved: whoever sets it keeps setting it (a drinker's tavern, #1720). */
+    @Nullable private BlockPos haunt;
+
+    @Nullable BlockPos haunt() { return haunt; }
+
+    public void setHaunt(@Nullable BlockPos pos) { haunt = pos; }
+
     /** Begin a persistent journey; ownership moves only after the person reaches the destination. */
     public void migrateTo(UUID town) {
         migrationTown = town;

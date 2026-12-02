@@ -56,6 +56,7 @@ final class TownRooms {
         doors.sort(Comparator.comparingLong(BlockPos::asLong));
         var counts = new java.util.EnumMap<RoomType, Integer>(RoomType.class);
         List<Double> homes = new ArrayList<>();
+        BlockPos tavern = null;
         Set<Pos> visited = new HashSet<>();
         LevelBlockGrid grid = new LevelBlockGrid(level);
         int[][] sides = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
@@ -77,6 +78,7 @@ final class TownRooms {
                 RoomType type = typed == null ? RoomType.UNKNOWN : RoomType.byId(typed.type());
                 if (type == null) type = RoomType.UNKNOWN;
                 counts.merge(type, 1, Integer::sum);
+                if (type == RoomType.TAVERN && tavern == null) tavern = floor(room);
                 boolean bed = HomeScore.bedroomProblems(room).isEmpty();
                 if (bed) bedrooms++;
                 scores.add(new HomeScore.HouseRoom(type.id(), HomeScore.houseRoomScore(room, 0), bed));
@@ -84,6 +86,7 @@ final class TownRooms {
             double score = HomeScore.houseScore(scores);
             for (int i = 0; i < bedrooms; i++) homes.add(score);
         }
+        town.tavern = tavern;
         town.settlement.rooms.clear();
         town.settlement.rooms.putAll(counts);
         List<Townsperson> people = new ArrayList<>(town.settlement.people);
@@ -94,5 +97,14 @@ final class TownRooms {
             person.homeValue = person.housed ? homes.get(i) : 0;
         }
         town.settlement.freeBedrooms = Math.max(0, homes.size() - people.size());
+    }
+
+    /** The lowest open spot nearest the middle of a room: somewhere to stand in it. */
+    private static BlockPos floor(RoomScan.Room room) {
+        double x = room.interior().stream().mapToInt(Pos::x).average().orElse(0);
+        double z = room.interior().stream().mapToInt(Pos::z).average().orElse(0);
+        return room.interior().stream().min(Comparator.comparingInt(Pos::y)
+                        .thenComparingDouble(p -> (p.x() - x) * (p.x() - x) + (p.z() - z) * (p.z() - z)))
+                .map(p -> new BlockPos(p.x(), p.y(), p.z())).orElseThrow();
     }
 }

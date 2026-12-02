@@ -58,6 +58,7 @@ public final class FolkInit {
         game.addListener(FolkHooks::onInteract);
         game.addListener(FolkHooks::onJoin);
         game.addListener(FolkHooks::onDeath);
+        BreakHooks.init(game);
         game.addListener(FolkInit::commands);
     }
 

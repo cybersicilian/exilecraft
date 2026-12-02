@@ -50,6 +50,8 @@ public final class SettlementData extends SavedData {
         public String village = "";
         /** The fixture (Trading Post) of the town's Market Hall, or null ({@link MarketHalls}). */
         @javax.annotation.Nullable public BlockPos marketHall;
+        /** A spot inside the town's tavern, as the last room survey found it, or null. */
+        @javax.annotation.Nullable public BlockPos tavern;
 
         Town(Settlement settlement, String dimension, BlockPos center) {
             this.settlement = settlement;
@@ -374,6 +376,7 @@ public final class SettlementData extends SavedData {
         tag.putLong("center", t.center.asLong());
         if (!t.village.isEmpty()) tag.putString("village", t.village);
         if (t.marketHall != null) tag.putLong("marketHall", t.marketHall.asLong());
+        if (t.tavern != null) tag.putLong("tavern", t.tavern.asLong());
         tag.putLong("treasury", s.market.treasury());
         tag.putInt("freeBedrooms", s.freeBedrooms);
         tag.putDouble("safety", s.safety);
@@ -406,32 +409,7 @@ public final class SettlementData extends SavedData {
         s.biomes.forEach(b -> biomes.add(StringTag.valueOf(b)));
         tag.put("biomes", biomes);
         ListTag people = new ListTag();
-        for (Townsperson p : s.people) {
-            CompoundTag pt = new CompoundTag();
-            pt.putUUID("id", p.id);
-            if (p.specialist != null) pt.putString("specialist", p.specialist);
-            if (p.profession != null) pt.putString("profession", p.profession);
-            pt.putBoolean("spawnPending", p.spawnPending);
-            pt.putBoolean("housed", p.housed);
-            if (p.founder) pt.putBoolean("founder", true);
-            pt.putDouble("homeValue", p.homeValue);
-            if (p.grownOn > 0) pt.putLong("grownOn", p.grownOn);
-            if (!p.ownsBedroom) pt.putBoolean("sharesRoom", true);
-            pt.putDouble("food", p.needs.food);
-            pt.putDouble("home", p.needs.home);
-            pt.putDouble("work", p.needs.work);
-            pt.putDouble("safety", p.needs.safety);
-            pt.putDouble("community", p.needs.community);
-            pt.putDouble("modifier", p.needs.modifier);
-            CompoundTag xp = new CompoundTag();
-            p.skillXp.forEach(xp::putLong);
-            pt.put("xp", xp);
-            CompoundTag rel = new CompoundTag();
-            p.relationships.forEach((k, v) -> rel.putInt(k.toString(), v));
-            pt.put("rel", rel);
-            if (p.employment != null) pt.put("employment", saveEmployment(p.employment));
-            people.add(pt);
-        }
+        for (Townsperson p : s.people) people.add(savePerson(p));
         tag.put("people", people);
         ListTag trophies = new ListTag();
         s.ward.all().forEach((pos, species) -> {
@@ -469,6 +447,7 @@ public final class SettlementData extends SavedData {
         Town t = new Town(s, tag.getString("dim"), BlockPos.of(tag.getLong("center")));
         t.village = tag.getString("village");
         if (tag.contains("marketHall")) t.marketHall = BlockPos.of(tag.getLong("marketHall"));
+        if (tag.contains("tavern")) t.tavern = BlockPos.of(tag.getLong("tavern"));
         CompoundTag accounts = tag.getCompound("accounts");
         for (String k : accounts.getAllKeys()) t.accounts.put(UUID.fromString(k), accounts.getLong(k));
         CompoundTag returns = tag.getCompound("specialistReturns");
@@ -479,27 +458,7 @@ public final class SettlementData extends SavedData {
         for (Tag w : tag.getList("workSites", Tag.TAG_STRING)) s.workSites.add(w.getAsString());
         for (Tag b : tag.getList("biomes", Tag.TAG_STRING)) s.biomes.add(b.getAsString());
         for (Tag raw : tag.getList("people", Tag.TAG_COMPOUND)) {
-            CompoundTag pt = (CompoundTag) raw;
-            Townsperson p = new Townsperson(pt.getUUID("id"), pt.contains("specialist") ? pt.getString("specialist") : null);
-            p.profession = pt.contains("profession") ? com.cybersicilian.exile_commons.town.Profession.renamed(pt.getString("profession")) : null;
-            p.spawnPending = pt.getBoolean("spawnPending");
-            p.housed = pt.getBoolean("housed");
-            p.founder = pt.getBoolean("founder");
-            p.homeValue = pt.getDouble("homeValue");
-            p.grownOn = pt.getLong("grownOn");
-            p.ownsBedroom = !pt.getBoolean("sharesRoom");
-            p.needs.food = pt.getDouble("food");
-            p.needs.home = pt.getDouble("home");
-            p.needs.work = pt.getDouble("work");
-            p.needs.safety = pt.getDouble("safety");
-            p.needs.community = pt.getDouble("community");
-            p.needs.modifier = pt.getDouble("modifier"); // other mods' mood offsets, so a load doesn't zero them until dawn
-            CompoundTag xp = pt.getCompound("xp");
-            for (String k : xp.getAllKeys()) p.skillXp.put(k, xp.getLong(k));
-            CompoundTag rel = pt.getCompound("rel");
-            for (String k : rel.getAllKeys()) p.relationships.put(UUID.fromString(k), rel.getInt(k));
-            if (pt.contains("employment", Tag.TAG_COMPOUND)) p.employment = loadEmployment(pt.getCompound("employment"));
-            s.people.add(p);
+            s.people.add(loadPerson((CompoundTag) raw));
         }
         for (Tag raw : tag.getList("trophies", Tag.TAG_COMPOUND)) {
             CompoundTag tt = (CompoundTag) raw;
@@ -508,6 +467,57 @@ public final class SettlementData extends SavedData {
         }
         for (Tag sp : tag.getList("exhibited", Tag.TAG_STRING)) s.exhibited.add(sp.getAsString());
         return t;
+    }
+
+    /** One person as a town's ledger keeps them; also how another mod saves someone on the road between two. */
+    public static CompoundTag savePerson(Townsperson p) {
+        CompoundTag pt = new CompoundTag();
+        pt.putUUID("id", p.id);
+        if (p.specialist != null) pt.putString("specialist", p.specialist);
+        if (p.profession != null) pt.putString("profession", p.profession);
+        pt.putBoolean("spawnPending", p.spawnPending);
+        pt.putBoolean("housed", p.housed);
+        if (p.founder) pt.putBoolean("founder", true);
+        pt.putDouble("homeValue", p.homeValue);
+        if (p.grownOn > 0) pt.putLong("grownOn", p.grownOn);
+        if (!p.ownsBedroom) pt.putBoolean("sharesRoom", true);
+        pt.putDouble("food", p.needs.food);
+        pt.putDouble("home", p.needs.home);
+        pt.putDouble("work", p.needs.work);
+        pt.putDouble("safety", p.needs.safety);
+        pt.putDouble("community", p.needs.community);
+        pt.putDouble("modifier", p.needs.modifier);
+        CompoundTag xp = new CompoundTag();
+        p.skillXp.forEach(xp::putLong);
+        pt.put("xp", xp);
+        CompoundTag rel = new CompoundTag();
+        p.relationships.forEach((k, v) -> rel.putInt(k.toString(), v));
+        pt.put("rel", rel);
+        if (p.employment != null) pt.put("employment", saveEmployment(p.employment));
+        return pt;
+    }
+
+    public static Townsperson loadPerson(CompoundTag pt) {
+        Townsperson p = new Townsperson(pt.getUUID("id"), pt.contains("specialist") ? pt.getString("specialist") : null);
+        p.profession = pt.contains("profession") ? com.cybersicilian.exile_commons.town.Profession.renamed(pt.getString("profession")) : null;
+        p.spawnPending = pt.getBoolean("spawnPending");
+        p.housed = pt.getBoolean("housed");
+        p.founder = pt.getBoolean("founder");
+        p.homeValue = pt.getDouble("homeValue");
+        p.grownOn = pt.getLong("grownOn");
+        p.ownsBedroom = !pt.getBoolean("sharesRoom");
+        p.needs.food = pt.getDouble("food");
+        p.needs.home = pt.getDouble("home");
+        p.needs.work = pt.getDouble("work");
+        p.needs.safety = pt.getDouble("safety");
+        p.needs.community = pt.getDouble("community");
+        p.needs.modifier = pt.getDouble("modifier"); // other mods' mood offsets, so a load doesn't zero them until dawn
+        CompoundTag xp = pt.getCompound("xp");
+        for (String k : xp.getAllKeys()) p.skillXp.put(k, xp.getLong(k));
+        CompoundTag rel = pt.getCompound("rel");
+        for (String k : rel.getAllKeys()) p.relationships.put(UUID.fromString(k), rel.getInt(k));
+        if (pt.contains("employment", Tag.TAG_COMPOUND)) p.employment = loadEmployment(pt.getCompound("employment"));
+        return p;
     }
 
     private static CompoundTag saveEmployment(com.cybersicilian.exile_commons.town.Employment e) {

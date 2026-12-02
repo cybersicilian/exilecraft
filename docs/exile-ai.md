@@ -135,7 +135,7 @@ riches, three breaks and townsfolk with a past. CK3's events (§ Emergent storie
 | **Threat points** from wealth and colonists, eased after losses | **Raid pressure** reads size, smoke and, new, the town's **riches**; a hurt town's pressure falls and climbs back (Ian's card). The act still picks who comes, and party scaling sizes bosses | Legends `ThreatPressure` (built: `SIZE`, `POLLUTION`, `EVOLUTION`, `WEALTH`) and `Pacing.ease`, [#1719](https://github.com/cybersicilian/exilecraft/issues/1719) |
 | **A mix of incidents**, good ones among the bad | Each event has a **tone** (kindness, news, trouble, threat). In a rest only kindness and news come, and after a loss a kindness comes first: a friend's gift, a linked town's aid, a visitor | #1698's catalogue, relief's `TownTies` aid (built), travelling merchants (built) |
 | **Letters that say what is coming**, and quests that name their danger | **A sign before every strike**: the herald names an invasion's side and roles, a plot shows a sign, a black mood is said a day early. A letter that asks something **names its price** beside each reply (who will take it as a wrong, what it risks), from the ledger | Invasion herald (built), plots' sign (#1697, built), `Words.letter` replies (#1698) |
-| **Needs and moods, then mental breaks** | **Black moods**: refuse, sulk, quarrel (built), and Ian's three: **walk out, come to blows, drink the stores**. Each shows a sign and can be headed off; none kills | Legends `FolkRules` over Commons' needs and mood (built); new [#1720](https://github.com/cybersicilian/exilecraft/issues/1720) |
+| **Needs and moods, then mental breaks** | **Black moods**: refuse, sulk, quarrel (built), and Ian's three: **walk out, come to blows, drink the stores**. Each shows a sign and can be headed off; none kills | Legends `FolkRules` and `Breaks` over Commons' needs and mood, [#1720](https://github.com/cybersicilian/exilecraft/issues/1720) (§ The pace, Built) |
 | **Thoughts**: named, weighted, fading | **Memories**, which talk says aloud. An event leaves one on every townsperson it touched, so the next talk knows of it | Legends `Memory` (built); written by #1698 and [#1718](https://github.com/cybersicilian/exilecraft/issues/1718)'s hurts |
 | **Opinions, romances, rivalries, social fights** | **Ties** forming, marrying and souring are event sources: a courtship, a feud, a mentor's pride. Players have ends of their own | Legends `Tie` and family (built), player ties (#1696) |
 | **Inspirations** | **The Calling**: a maker seized by a work, with grief when it fails | Legends `calling/` (built) |
@@ -183,6 +183,22 @@ about 6, a sapphire about 21, ten sapphires or more 40. `RaidDirector` reads eve
 `Pacing.ease`, so a hurt town is likelier to be passed over and draws a smaller band. A raid's Chronicle line says
 what drew it most (`RaidCause`: its size, the smoke over it, the smoke of years, its riches). Invasions keep their
 own chances and read only the rest.
+
+**Built ([#1720](https://github.com/cybersicilian/exilecraft/issues/1720); rules tested, not booted).** Legends `folk/Breaks`. A trait picks the break
+(`traits.json` `black_mood`: solitary and restless folk `walk_out`, hot-tempered `come_to_blows`, night owls `drink`).
+The black mood only **says** it: talk and the Census Board give the line ("I have half a mind to go.") for a day, and a
+later dawn brings it, one a town a day, unless it was headed off:
+
+| Break | What happens | Headed off by |
+| --- | --- | --- |
+| Walk out | To the linked town with a bed they like best, else a rival town's in road range. A letter on the Census Board for eight days gives the strongest bad memory or the worst need. They walk as a named traveler and settle as the same person (skills, regard, memories, ties) | Talk, a liked gift; before dawn their liked room built, the need met, or mood at 30 |
+| Come to blows | Two rivals fight in the street, eight seconds of fists if it is seen, by the rules if not. Nobody goes under 20 of 40 health. The loser smarts, and kin may take their side | Talk; a hit on either (it lands on neither); a guard of the watch |
+| Drink the stores | They keep to the tavern and drink two units an hour, never past half the stock they sat down to | Talk, food, company (a player for half a minute, or a friend in a fair mood), a guard |
+
+What can't be done turns into the old moods: no rival quarrels; no road, tavern or drink sulks. **Commons' clock** for
+its unhappiest (`Migration.clock`) asks Legends first, which has them say they may go instead. A grown child leaving
+for a room of their own still goes, and leaves a letter. Refugees travel the same way now, so they arrive as
+themselves, with a body. Letters you answer are [#1698](https://github.com/cybersicilian/exilecraft/issues/1698): it takes these as events and their letters as its first.
 
 ## What a questline is
 
@@ -560,7 +576,8 @@ wired in.
     unit tests show a hoard drawing more and a sacked town given time.
     [#1719](https://github.com/cybersicilian/exilecraft/issues/1719), landed 2026-12-01 (§ The pace, Built)
 15. **Breaks** (Legends folk): walk out, come to blows, drink the stores, each after a sign. Done when unit tests show
-    each break and each way of heading it off. [#1720](https://github.com/cybersicilian/exilecraft/issues/1720)
+    each break and each way of heading it off. [#1720](https://github.com/cybersicilian/exilecraft/issues/1720),
+    landed 2026-12-02 (§ The pace, Built)
 16. **Townsfolk with a past**: two ledger facts each, after the history runs in the world (#1421). Done when a hundred
     newcomers' pasts all cite events they could have lived.
     [#1721](https://github.com/cybersicilian/exilecraft/issues/1721)

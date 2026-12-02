@@ -14,6 +14,7 @@ import com.cybersicilian.exile.rules.annals.Recall;
 import com.cybersicilian.exile_legends.family.FamilyData;
 import com.cybersicilian.exile_legends.family.FamilyRules;
 import com.cybersicilian.exile_legends.family.FamilyTree;
+import com.cybersicilian.exile_legends.folk.BreakHooks;
 import com.cybersicilian.exile_legends.folk.Folk;
 import com.cybersicilian.exile_legends.folk.FolkData;
 import com.cybersicilian.exile_legends.folk.FolkHooks;
@@ -89,7 +90,12 @@ public final class TalkActions {
         boolean allowed = TalkRules.visible(TalkBook.options(), facts(c)).stream().anyMatch(o -> o.id().equals(msg.option()));
         if (!allowed) return;
         switch (msg.option()) {
-            case "chat" -> Cue.say(target, FolkHooks.thought(FolkRules.onMind(c.folk(), c.person().needs, c.day())));
+            case "chat" -> {
+                // Talking it over heads off a break (#1720), theirs or the fight they are in; else they say what's on their mind.
+                if (!BreakHooks.talk(c.server(), c.found().town(), c.folk(), player, target, c.day())) {
+                    Cue.say(target, FolkHooks.thought(FolkRules.onMind(c.folk(), c.person().needs, c.day())));
+                }
+            }
             case "town" -> town(c);
             case "work" -> work(c);
             case "news" -> news(c);

@@ -5,13 +5,16 @@ import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_commons.economy.Coins;
 import com.cybersicilian.exile_commons.economy.Commodity;
 import com.cybersicilian.exile_commons.registry.CommonsRegistries;
+import com.cybersicilian.exile_commons.town.Absences;
 import com.cybersicilian.exile_commons.town.Migration;
 import com.cybersicilian.exile_commons.town.Relationship;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile_commons.world.DailyTick;
 import com.cybersicilian.exile_commons.world.SettlementData;
+import com.cybersicilian.exile_commons.world.TownspersonEntity;
 import com.cybersicilian.exile_legends.chronicle.Chronicle;
+import com.cybersicilian.exile_legends.folk.FolkHooks;
 import com.cybersicilian.exile_legends.world.ChronicleData;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -174,11 +177,7 @@ public final class RoadsManager {
                 List<Townsperson> going = s.people.stream().filter(p -> !p.isSpecialist())
                         .sorted(Comparator.comparingDouble(p -> p.needs.mood())).limit(t.people).toList();
                 if (going.isEmpty()) return Optional.empty();
-                for (Townsperson p : going) {
-                    s.remove(p.id);
-                    t.folk.add(p.id);
-                }
-                t.people = t.folk.size();
+                for (Townsperson p : going) takeOut(level, s, t, p);
                 record(level, "refugees_left", at, Map.of("town", s.name, "to", t.toName, "count", String.valueOf(t.people)),
                         List.of(), true);
             }
@@ -193,19 +192,69 @@ public final class RoadsManager {
         return Optional.of(t);
     }
 
+    /** Takes someone out of their town and onto the road as they are: off the ledger, and their body with it. */
+    private static void takeOut(ServerLevel level, Settlement s, Traveler t, Townsperson p) {
+        t.carry(s, p);
+        FolkHooks.tookTheRoad(level.getServer(), p.id);
+        if (level.getEntity(p.id) instanceof TownspersonEntity e) e.discard();
+    }
+
+    /**
+     * Where this person would go if they walked out (#1720), or empty: nowhere has a bed, the roads are full, or they
+     * are someone who stays (a specialist or founder, a hired hand, one away on a Calling).
+     */
+    public static Optional<UUID> walkOutTo(MinecraftServer server, SettlementData.Town from, Townsperson p) {
+        if (p.keepsRole() || p.employed() || Absences.away(from.settlement, p)) return Optional.empty();
+        if (RoadsData.get(server).travelers.size() >= RoadPlanner.MAX_ON_ROAD) return Optional.empty();
+        SettlementData towns = SettlementData.get(server);
+        UUID id = from.settlement.id;
+        List<Migration.Place> places = new ArrayList<>();
+        for (SettlementData.Town o : towns.towns()) {
+            if (o != from && o.dimension.equals(from.dimension)) places.add(place(o));
+        }
+        return RoadPlanner.walkOutTo(place(from), places, linked(id, RoadLinks.source.links(towns)), Migration.ties)
+                .map(Migration.Place::id);
+    }
+
+    /** Puts someone who walked out on the road to {@code to}, by their own name. */
+    public static boolean walkOut(MinecraftServer server, SettlementData.Town from, Townsperson p, UUID to, String name) {
+        Optional<SettlementData.Town> dest = SettlementData.get(server).town(to);
+        ServerLevel level = level(server, from.dimension);
+        if (dest.isEmpty() || level == null) return false;
+        BlockPos a = from.center, b = dest.get().center;
+        String kind = RoadLinks.source.links(SettlementData.get(server)).stream()
+                .filter(l -> l.joins(from.settlement.id, to)).map(RoadPlanner.LinkView::kind).findFirst().orElse("trail");
+        Traveler t = new Traveler(UUID.randomUUID(), Traveler.Role.REFUGEE, from.settlement.id, to, from.settlement.name,
+                dest.get().settlement.name, from.dimension, a.getX(), a.getZ(), b.getX(), b.getZ(), now(server),
+                RoadPlanner.travelDays(Math.hypot(b.getX() - a.getX(), b.getZ() - a.getZ()), kind));
+        t.walker = name;
+        takeOut(level, from.settlement, t, p);
+        RoadsData data = RoadsData.get(server);
+        data.travelers.add(t);
+        data.setDirty();
+        SettlementData.get(server).setDirty();
+        return true;
+    }
+
+    private static Migration.Place place(SettlementData.Town t) {
+        return new Migration.Place(t.settlement.id, t.center.getX(), t.center.getZ(), t.settlement.averageMood(),
+                t.settlement.freeBedrooms);
+    }
+
+    private static Set<UUID> linked(UUID town, List<RoadPlanner.LinkView> links) {
+        return links.stream().filter(l -> l.a().equals(town) || l.b().equals(town)).map(l -> l.other(town))
+                .collect(Collectors.toSet());
+    }
+
     /** Commons' Migration may know a happier linked town with room than the planner's nearest pick. */
     private static Traveler redirect(SettlementData towns, Traveler t, Settlement s, SettlementData.Town from,
                                      List<RoadPlanner.LinkView> links) {
-        Set<UUID> linked = links.stream().filter(l -> l.a().equals(s.id) || l.b().equals(s.id))
-                .map(l -> l.other(s.id)).collect(Collectors.toSet());
+        Set<UUID> linked = linked(s.id, links);
         List<Migration.Place> places = new ArrayList<>();
         for (SettlementData.Town o : towns.towns()) {
-            if (!linked.contains(o.settlement.id)) continue;
-            places.add(new Migration.Place(o.settlement.id, o.center.getX(), o.center.getZ(), o.settlement.averageMood(),
-                    o.settlement.freeBedrooms));
+            if (linked.contains(o.settlement.id)) places.add(place(o));
         }
-        Migration.Place here = new Migration.Place(s.id, from.center.getX(), from.center.getZ(), s.averageMood(), s.freeBedrooms);
-        Optional<SettlementData.Town> better = Migration.destination(here, places, Set.of())
+        Optional<SettlementData.Town> better = Migration.destination(place(from), places, Set.of())
                 .filter(p -> !p.id().equals(t.to)).flatMap(p -> towns.town(p.id()));
         if (better.isEmpty()) return t;
         SettlementData.Town to = better.get();
@@ -343,24 +392,21 @@ public final class RoadsManager {
                 towns.setDirty();
             }
             case REFUGEE -> {
-                Optional<SettlementData.Town> to = towns.town(t.to);
+                // Someone who walked out alone turns back if the town they set out for is gone.
+                Optional<SettlementData.Town> to = towns.town(t.to).or(() -> t.walker == null ? Optional.empty() : towns.town(t.from));
                 if (to.isEmpty()) {
+                    FolkHooks.lost(server, t.folk);
                     record(level, "refugees_scattered", at, Map.of("from", t.fromName, "count", String.valueOf(t.people)),
                             List.of(), true);
                     return Optional.empty();
                 }
                 Settlement s = to.get().settlement;
-                int settled = 0;
-                for (UUID id : t.folk) {
-                    if (s.freeBedrooms <= 0) break;
-                    s.people.add(new Townsperson(id, null));
-                    s.freeBedrooms--;
-                    settled++;
-                }
+                for (UUID id : t.folk) FolkHooks.cameIn(server, s, t.settle(s, id));
                 for (UUID p : escorts) feel(s, p, Relationship.Event.DEFENDED_TOWN);
-                record(level, "refugees_arrived", BlockPos.containing(to.get().center.getX(), to.get().center.getY(),
-                                to.get().center.getZ()),
-                        Map.of("from", t.fromName, "town", s.name, "count", String.valueOf(settled)), t.folk, true);
+                if (t.walker != null) record(level, "townsfolk_walked_in", to.get().center,
+                        Map.of("who", t.walker, "from", t.fromName, "town", s.name), t.folk, false);
+                else record(level, "refugees_arrived", to.get().center,
+                        Map.of("from", t.fromName, "town", s.name, "count", String.valueOf(t.folk.size())), t.folk, true);
                 towns.setDirty();
             }
             case PILGRIM -> {
@@ -397,7 +443,7 @@ public final class RoadsManager {
             }
             String key = switch (t.role) {
                 case PEDDLER -> "message.exile_legends.peddler.talk";
-                case REFUGEE -> "message.exile_legends.refugees.talk";
+                case REFUGEE -> t.walker != null ? "message.exile_legends.walker.talk" : "message.exile_legends.refugees.talk";
                 case PILGRIM -> "message.exile_legends.pilgrims.talk";
             };
             Cue.say(e, Component.translatable(key, t.fromName, t.toName, Coins.format(t.purse)));
@@ -467,7 +513,10 @@ public final class RoadsManager {
         WALKERS.remove(e.travelerId().orElse(null));
         if (found.isEmpty()) return;
         Traveler t = found.get();
+        // Nobody dies of a break (#1720): what falls on someone who walked out, short of a player, they get away from.
+        if (t.walker != null && !(source.getEntity() instanceof ServerPlayer)) return;
         t.status = Traveler.Status.ROBBED;
+        if (t.role == Traveler.Role.REFUGEE) FolkHooks.slain(server, t.folk, t.from);
         RoadsData.get(server).setDirty();
         BlockPos at = e.blockPosition();
         ServerPlayer killer = source.getEntity() instanceof ServerPlayer p ? p : null;

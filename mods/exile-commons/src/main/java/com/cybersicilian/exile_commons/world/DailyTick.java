@@ -9,6 +9,7 @@ import com.cybersicilian.exile_commons.keeping.ChunkKeeping;
 import com.cybersicilian.exile_commons.town.Profession;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile_commons.town.Migration;
+import com.cybersicilian.exile_commons.town.TownEvents;
 import com.cybersicilian.exile_commons.registry.CommonsRegistries;
 import com.cybersicilian.exile_commons.resident.ResidentDefinition;
 import com.cybersicilian.exile_commons.resident.ResidentDefinitions;
@@ -216,7 +217,10 @@ public final class DailyTick {
                     && data.town(other).map(t -> t.settlement.features.contains("train_station")).orElse(false)) rail.add(other);
         }
         Migration.destination(place(from), places, rail).flatMap(p -> data.town(p.id()))
-                .ifPresent(to -> entity.migrateTo(to.settlement.id));
+                .ifPresent(to -> {
+                    entity.migrateTo(to.settlement.id);
+                    from.settlement.person(id).ifPresent(p -> TownEvents.setsOut(from.settlement, p, to.settlement));
+                });
     }
 
     private static Migration.Place place(SettlementData.Town town) {
