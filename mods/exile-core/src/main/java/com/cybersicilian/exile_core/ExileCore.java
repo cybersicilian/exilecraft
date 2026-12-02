@@ -189,6 +189,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.event.CrimeActs.init(game);   // the crime skills that need no law (#1501)
         game.register(new SkillEffects());
         game.register(new com.cybersicilian.exile_core.skills.SkillPassives());
+        game.register(new com.cybersicilian.exile_core.skills.SettlePerks());   // Settle perk verbs (#98)
         com.cybersicilian.exile_core.skills.superskill.SuperPerks.init(game);   // docs/progression/superskills.md
         com.cybersicilian.exile_core.world.DimensionLocks.init(game);
         com.cybersicilian.exile_core.event.MobLevels.init(game);

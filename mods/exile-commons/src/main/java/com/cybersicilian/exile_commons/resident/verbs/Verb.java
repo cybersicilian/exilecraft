@@ -5,6 +5,7 @@ import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_commons.world.TownspersonEntity;
 import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.cue.Marks;
 import com.cybersicilian.exile_core.cue.Talk;
 import java.util.List;
 import java.util.function.Predicate;
@@ -51,6 +52,9 @@ public interface Verb {
 
     /** Items drawn after the label (the Mender's fee in coins); none by default. */
     default List<ItemStack> icons(Context c) { return List.of(); }
+
+    /** The mark over their head for this player: a quest open today, or one the player can hand in now. */
+    default Marks.Mark mark(Context c) { return Marks.Mark.NONE; }
 
     /** The button was pressed: do the verb and say what comes of it; null to close the box. */
     @Nullable

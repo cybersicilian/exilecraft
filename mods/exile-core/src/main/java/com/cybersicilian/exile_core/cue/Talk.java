@@ -29,7 +29,7 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 public final class Talk {
     /** How far the player may stand from the speaker and still press a button. */
     public static final double REACH = 6;
-    static final int MAX_OPTIONS = 8, MAX_ICONS = 4;
+    static final int MAX_OPTIONS = 18, MAX_ICONS = 4;
     /** The option id a client sends when the box closes. */
     public static final String CLOSE = "close";
 

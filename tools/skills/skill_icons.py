@@ -7,7 +7,8 @@ boon, flaw and background of the creation sheet, and each species' gift and pric
     python3 tools/skills/skill_icons.py --sheet out.png [mining cooking ...]   # every icon (or these skills') at 4x
 
 The pictures are in tools/skills/icons: shapes/*.txt draws the things (one letter per material, ramps from
-tools/textures/palette.json, shaded by modifier_icons.paint), tables/*.txt says which entry wears which. An entry's
+tools/textures/palette.json, shaded by modifier_icons.paint), tables/*.txt says which entry wears which. A shape with a
+ChatGPT draft (tools/textures/icon_drafts.py) takes its form and light from that; its letters give materials and size. An entry's
 icon is a shape, and up to two corner marks that say what is done to it:
 
     [mining] ore_pick                       the skill's own picture
@@ -31,6 +32,7 @@ from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/textures"))
+from icon_drafts import Grid, redrawn  # noqa: E402
 from modifier_icons import N, RAMPS, paint, png  # noqa: E402
 from modifier_icons_art import ICONS, LETTERS  # noqa: E402
 from modifier_icons_traits import TRAITS  # noqa: E402
@@ -41,9 +43,6 @@ SPRITES = ROOT / "mods/exile-core/src/main/resources/assets/exile_core/textures/
 KINDS = ("ledger/skill", "perk", "unlock", "bonus", "flaw", "background", "species")
 BOONS = "boons"
 
-Grid = dict[tuple[int, int], tuple[str, str, bool]]   # pixel -> (letter, ramp, lit)
-
-
 class Shapes:
     """The shapes drawn in shapes/*.txt (a mark's name starts with +), and what each is painted with."""
 
@@ -51,6 +50,7 @@ class Shapes:
         self.art: dict[str, list[str]] = {}
         self.ramps: dict[str, dict[str, str]] = {}
         self.file: dict[str, str] = {}
+        self.grids: dict[str, Grid] = {}
         for path in sorted((HERE / "shapes").glob("*.txt")):
             name = None
             for line in path.read_text(encoding="utf-8").splitlines():
@@ -69,21 +69,27 @@ class Shapes:
             name = "@" + name
             self.art[name], self.ramps[name] = art.strip("\n").split("\n"), swaps
 
+    def plain(self, name: str) -> Grid:
+        """A shape in its own materials: its ChatGPT draft if it has one, else its letters."""
+        if name not in self.grids:
+            ramps = self.ramps[name]
+            self.grids[name] = redrawn(name, {
+                (x, y): (ch.lower(), "#" if ch == "#" else ramps.get(ch.lower()) or LETTERS[ch.lower()], ch.isupper())
+                for y, row in enumerate(self.art[name]) for x, ch in enumerate(row) if ch != "."})
+        return dict(self.grids[name])
+
     def grid(self, spec: str) -> Grid:
         """A shape's pixels from (0, 0), by name and repaints (``map~x:gold``)."""
         name, *swaps = spec.split("~")
         if name not in self.art:
             raise KeyError(f"no shape {name!r}")
         paints = self.ramps[name] | dict(s.split(":") for s in swaps)
-        out: Grid = {}
-        for y, row in enumerate(self.art[name]):
-            for x, ch in enumerate(row):
-                if ch == ".":
-                    continue
-                ramp = "#" if ch == "#" else paints.get(ch.lower()) or LETTERS[ch.lower()]
-                if ramp != "#" and ramp not in RAMPS:
-                    raise KeyError(f"no ramp {ramp!r} ({spec})")
-                out[x, y] = (ch.lower(), ramp, ch.isupper())
+        out = self.plain(name)
+        for p, (letter, ramp, light) in out.items():
+            ramp = ramp if ramp == "#" else paints.get(letter, ramp)
+            if ramp != "#" and ramp not in RAMPS:
+                raise KeyError(f"no ramp {ramp!r} ({spec})")
+            out[p] = (letter, ramp, light)
         w, h = size(out)
         if w > 14 or h > 14:
             raise ValueError(f"{name} is {w}x{h}, at most 14x14 so the outline fits")

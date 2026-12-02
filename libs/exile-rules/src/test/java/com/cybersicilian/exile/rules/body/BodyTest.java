@@ -123,9 +123,20 @@ class BodyTest {
         assertTrue(Treatments.allowed(Treatment.BED, BodyPart.TORSO));
         assertFalse(Treatments.allowed(Treatment.REST, BodyPart.TORSO));
         assertTrue(Treatments.allowed(Treatment.SPLINT, BodyPart.LEFT_ARM));
-        assertFalse(Treatments.allowed(Treatment.FLASK, BodyPart.LEFT_ARM));
+        assertTrue(Treatments.allowed(Treatment.FLASK, BodyPart.LEFT_ARM));
+        assertTrue(Treatments.allowed(Treatment.FLASK, BodyPart.LEFT_LEG));
         assertFalse(Treatments.allowed(Treatment.BANDAGE, BodyPart.LEFT_LEG));
         assertFalse(Treatments.allowed(Treatment.SPLINT, BodyPart.HEAD));
+    }
+
+    @Test
+    void flaskTargetsTheMostInjuredLimb() {
+        BodyHealth b = BodyHealth.full(0, CFG);
+        Wounds w = new Wounds();
+        b.damage(BodyPart.HEAD, 1);
+        b.damage(BodyPart.LEFT_LEG, 6);
+        assertEquals(BodyPart.LEFT_LEG, Treatments.target(Treatment.FLASK, b, w).orElseThrow());
+        assertEquals(2, Treatments.apply(Treatment.FLASK, BodyPart.LEFT_LEG, b, w, 2, CFG), 1e-9);
     }
 
     @Test

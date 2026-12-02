@@ -24,6 +24,14 @@ CORE = os.path.join(ROOT, "mods/exile-core/src/main/resources")
 NS = "exile_tinkers"
 
 T = "tconstruct:"
+# The whip's own combo: a sideways lash each way, then an overhead crack (it used to thrust like a rapier).
+WHIP_SWING = {"attributes": {"attack_range": 4.5, "category": "whip", "attacks": [
+    {"hitbox": shape, "damage_multiplier": 1, "angle": angle, "upswing": 0.5, "animation": f"bettercombat:{anim}",
+     "swing_sound": {"id": "bettercombat:rapier_slash"}}
+    for shape, angle, anim in (("HORIZONTAL_PLANE", 90, "one_handed_swipe_horizontal_right"),
+                               ("HORIZONTAL_PLANE", 90, "one_handed_slash_horizontal_left"),
+                               ("FORWARD_BOX", 0, "one_handed_slam"))]}}
+SWINGS = {"spear": "spear", "warhammer": "hammer"}  # the two tools defined outside TOOLS, with their presets
 # name: (parts [(tinkers part, model texture name)], base stats, traits, layout slots, extra)
 TOOLS: dict[str, dict] = {
     "sling": {
@@ -66,7 +74,7 @@ TOOLS: dict[str, dict] = {
         "parts": [("bowstring", "lash"), ("tool_handle", "handle"), ("tool_binding", "binding")],
         "stats": {"attack_damage": 2.0, "attack_speed": 1.3},
         "traits": ["tconstruct:reach", "exile_tinkers:marking"], "act": 1, "skill": "summoning", "melee": True,
-        "kind": "whips", "bettercombat": {"parent": "bettercombat:rapier", "attributes": {"attack_range": 4.5}},
+        "kind": "whips", "bettercombat": WHIP_SWING,
         "name": "Whip", "desc": "Long reach. Its crack marks a foe for your constructs and tamed beasts. Trains Summoning.",
     },
     "brass_horn": {
@@ -154,7 +162,8 @@ def build() -> None:
             tag_add(f"{RES}/data/tconstruct/tags/item/modifiable/{t}.json", [tid])
         if "kind" in spec:
             tag_add(f"{CORE}/data/exile_core/tags/item/weapons/{spec['kind']}.json", [tid])
-    for tool in ("spear", "warhammer"):  # built nowhere until now: neither had a tool-building recipe
+    for tool, preset in SWINGS.items():  # built nowhere until now: neither had a tool-building recipe
+        put(f"{RES}/data/{NS}/weapon_attributes/{tool}.json", {"parent": f"bettercombat:{preset}"})
         put(f"{RES}/data/{NS}/recipe/tools/building/{tool}.json", {"type": "tconstruct:tool_building", "result": f"{NS}:{tool}"})
     tag_add(f"{RES}/data/tconstruct/tags/item/modifiable/melee/parry.json", [f"{NS}:quarterstaff"])
     tag_add(f"{RES}/data/{NS}/tags/item/sling_stones.json", [f"#{NS}:loose_rocks", "#c:cobblestones/normal"])

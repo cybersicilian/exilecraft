@@ -75,7 +75,12 @@
   "screen.exile_wilderness.atlas.held": "%s maps here · %s blank sheets",
   "screen.exile_wilderness.atlas.blocks": "%s blocks",
   "screen.exile_wilderness.atlas.empty": "No maps of this land yet. Drop a filled map or paper on the atlas in your inventory, and carry it.",
-  "screen.exile_wilderness.atlas.hint": "Drag to pan · Scroll to zoom · Click a region for its entry · Space finds you",
+  "screen.exile_wilderness.atlas.hint": "Drag to pan · Scroll to zoom · Click a region for its entry · Click a landmark to go to it · Space finds you",
+  "screen.exile_wilderness.atlas.landmarks": "Landmarks",
+  "screen.exile_wilderness.atlas.kind.peak": "Peak",
+  "screen.exile_wilderness.atlas.kind.village": "Village",
+  "screen.exile_wilderness.atlas.kind.landmark": "Landmark",
+  "screen.exile_wilderness.atlas.kind.site": "Landform",
   "screen.exile_wilderness.gazetteer.surveying": "Turning to the entry…",
   "screen.exile_wilderness.gazetteer.unwalked": "You haven't walked this land. Its entry is blank until you do.",
   "screen.exile_wilderness.gazetteer.land": "The Land",
@@ -427,6 +432,7 @@
   "block.exile_wilderness.sea_fan": "Sea Fan",
   "block.exile_wilderness.urchin": "Sea Urchin",
   "item.exile_wilderness.urchin_roe": "Urchin Roe",
+  "block.exile_wilderness.sulphur_shelf": "Sulphur Shelf",
   "block.exile_wilderness.salt_crust": "Salt Crust",
   "block.exile_wilderness.peat": "Peat"
 }

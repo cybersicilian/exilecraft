@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_commons.world;
 
+import com.cybersicilian.exile_commons.commission.Commissions;
 import com.cybersicilian.exile_commons.resident.ResidentDefinition;
 import com.cybersicilian.exile_commons.resident.ResidentDefinitions;
 import com.cybersicilian.exile_commons.resident.verbs.Verbs;
@@ -25,7 +26,7 @@ import net.minecraft.server.level.ServerPlayer;
  * neighbours and the land, and what that does to their prices if they keep a shop. Close ends it.
  */
 final class TownTalk {
-    static final String SHOP = "shop", HAPPINESS = "happiness";
+    static final String SHOP = "shop", HAPPINESS = "happiness", COMMISSIONS = "commissions";
     static final int GREETINGS = 4;
 
     private TownTalk() {
@@ -47,10 +48,14 @@ final class TownTalk {
             options.add(new Talk.Option(SHOP, Component.translatable("exile_commons.talk.shop")));
         }
         verb(player, e).ifPresent(v -> options.add(v.verb().button(v.context())));
+        if (e.residentId().filter(id -> !Commissions.by(id).isEmpty()).isPresent()) {
+            options.add(new Talk.Option(COMMISSIONS, Component.translatable("exile_commons.talk.commissions")));
+        }
         Lettings.option(player, e).ifPresent(options::add);
         if (e.talkPerson(player.serverLevel()).isPresent()) {
             options.add(new Talk.Option(HAPPINESS, Component.translatable("exile_commons.talk.happiness")));
         }
+        options.addAll(TownTopics.options(player, e));
         e.listenTo(player);
         Talk.open(player, e, line, options);
     }
@@ -79,11 +84,13 @@ final class TownTalk {
                 else say(player, e, reply);
             });
             case Lettings.RENT -> say(player, e, Lettings.rent(player, e));
-            default -> { }
+            case COMMISSIONS -> e.residentId().ifPresent(id -> e.talkTown(level).ifPresent(t ->
+                    Commissions.read(player, t, id).ifPresentOrElse(line -> say(player, e, line), () -> e.listenTo(null))));
+            default -> TownTopics.choose(player, e, option);
         }
     }
 
-    private static Optional<Verbs.Bound> verb(ServerPlayer player, TownspersonEntity e) {
+    static Optional<Verbs.Bound> verb(ServerPlayer player, TownspersonEntity e) {
         ResidentDefinition def = e.residentId().map(ResidentDefinitions::get).orElse(null);
         if (def == null) return Optional.empty();
         ServerLevel level = player.serverLevel();

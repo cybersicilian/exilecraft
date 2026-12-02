@@ -118,6 +118,8 @@
     "nature.TargetingAccess",
     "nature.AvoidGoalAccess",
     "nature.HurtByGoalAccess",
+    "nature.TemptGoalAccess",
+    "nature.TemptGoalMixin",
     "nature.ZombieAccess"
   ],
   "client": [
@@ -156,6 +158,7 @@
     "vanity.CompositeRenderTypeAccessor",
     "vanity.CompositeStateAccessor",
     "elytra.LocalPlayerBackFlightMixin",
+    "SprintGateMixin",
     "perf.QuietAmbientBiomeMixin",
     "paint.ModelBlockRendererPaintMixin",
     "paint.SectionCompilerPaintMixin",

@@ -142,19 +142,9 @@ class AlchemyCauldronTest {
     }
 
     @Test
-    void wideCatchAtThirtyReachesFartherButGradesByTheBaseRadius() {
-        AlchemyIngredient off = new AlchemyIngredient("off", List.of(new Vec3(1.2, 5, 0)), null);
-        AlchemyCauldron low = fresh(29);
-        low.add(off, 1);
-        stirAll(low);
-        heatFull(low);
-        assertTrue(low.result().isEmpty(), "1.2 away misses a radius-1 node");
-
-        AlchemyCauldron high = fresh(30);
-        high.add(off, 1);
-        stirAll(high);
-        heatFull(high);
-        AlchemyBrew.Effect e = high.result().orElseThrow().effects().get(0);
+    void widerCatchReachesFartherButGradesByTheBaseRadius() {
+        assertTrue(landOff(1.2, AlchemySkill.Brewer.of(30)).isEmpty(), "1.2 away misses a radius-1 node; no step at 30 (#98)");
+        AlchemyBrew.Effect e = landOff(1.2, new AlchemySkill.Brewer(30, false, false, 0.25, 0)).orElseThrow().effects().get(0);
         assertEquals(0.0, e.accuracy(), 1e-9);
         assertEquals(1, e.grade());
     }
@@ -169,27 +159,27 @@ class AlchemyCauldronTest {
     }
 
     @Test
-    void catchRadiusBonusWidensTheCatchOnTopOfTheUnlocks() {   // #744
+    void catchRadiusBonusWidensTheCatch() {   // #744
         assertTrue(landOff(1.2, AlchemySkill.Brewer.of(1)).isEmpty());
-        assertTrue(landOff(1.2, new AlchemySkill.Brewer(1, false, false, false, 0.25, 0)).isPresent());
-        assertEquals(1.25 + 0.5, new AlchemySkill.Brewer(30, false, false, false, 0.5, 0).catchMultiplier(), 1e-9);
+        assertTrue(landOff(1.2, new AlchemySkill.Brewer(1, false, false, 0.25, 0)).isPresent());
+        assertEquals(1.5, new AlchemySkill.Brewer(30, false, false, 0.5, 0).catchMultiplier(), 1e-9);
     }
 
     @Test
     void brewStrengthGradesALandingNearerTheCentreButKeepsItsAccuracy() {   // #744
         AlchemyBrew.Effect plain = landOff(0.7, AlchemySkill.Brewer.of(1)).orElseThrow().effects().get(0);
-        AlchemyBrew.Effect strong = landOff(0.7, new AlchemySkill.Brewer(1, false, false, false, 0, 0.4)).orElseThrow().effects().get(0);
+        AlchemyBrew.Effect strong = landOff(0.7, new AlchemySkill.Brewer(1, false, false, 0, 0.4)).orElseThrow().effects().get(0);
         assertEquals(0.3, strong.accuracy(), 1e-9, "the landing is where it fell");
         assertEquals(AlchemyPotency.baseGrade(0.3 + 0.4 * 0.7, CFG), strong.grade());
         assertTrue(strong.grade() >= plain.grade());
-        AlchemyBrew.Effect full = landOff(0.7, new AlchemySkill.Brewer(1, false, false, false, 0, 1)).orElseThrow().effects().get(0);
+        AlchemyBrew.Effect full = landOff(0.7, new AlchemySkill.Brewer(1, false, false, 0, 1)).orElseThrow().effects().get(0);
         assertEquals(3, full.grade(), "full strength grades as a dead-centre landing");
     }
 
     @Test
     void brewStrengthAlsoLengthensTheBrew() {   // #744, Ian 30 Nov: stronger and longer
         AlchemyBrew plain = landOff(0.7, AlchemySkill.Brewer.of(1)).orElseThrow();
-        AlchemyBrew strong = landOff(0.7, new AlchemySkill.Brewer(1, false, false, false, 0, 0.4)).orElseThrow();
+        AlchemyBrew strong = landOff(0.7, new AlchemySkill.Brewer(1, false, false, 0, 0.4)).orElseThrow();
         assertEquals(1, plain.lasting(), 1e-9);
         assertEquals(1.4, strong.lasting(), 1e-9);
         int base = AlchemyPotency.durationTicks(30, 1, false, plain.lasting(), CFG);
@@ -205,10 +195,10 @@ class AlchemyCauldronTest {
 
     @Test
     void brewerBonusesDefaultToNoneAndClamp() {
-        AlchemySkill.Brewer old = new AlchemySkill.Brewer(40, true, false, true);
+        AlchemySkill.Brewer old = new AlchemySkill.Brewer(40, true, true);
         assertEquals(0, old.catchBonus());
         assertEquals(0, old.strength());
-        AlchemySkill.Brewer wild = new AlchemySkill.Brewer(1, false, false, false, -1, 2);
+        AlchemySkill.Brewer wild = new AlchemySkill.Brewer(1, false, false, -1, 2);
         assertEquals(0, wild.catchBonus());
         assertEquals(1, wild.strength());
     }
@@ -249,7 +239,7 @@ class AlchemyCauldronTest {
                 List.of(node("a", 0, 1), node("b", 0, 2), node("c", 0, 3), node("d", 0, 4)), List.of(), List.of());
         AlchemyIngredient up1 = new AlchemyIngredient("up1", List.of(new Vec3(0, 1, 0)), null);
         for (boolean lore : new boolean[] {false, true}) {
-            AlchemyCauldron c = new AlchemyCauldron(dense, CFG, new AlchemySkill.Brewer(1, false, false, lore));
+            AlchemyCauldron c = new AlchemyCauldron(dense, CFG, new AlchemySkill.Brewer(1, false, lore));
             for (int i = 0; i < 4; i++) {
                 c.add(up1, 1);
                 stirAll(c);
@@ -418,7 +408,7 @@ class AlchemyCauldronTest {
 
     @Test
     void steadyPaddleStirsInFinerSteps() {
-        AlchemyCauldron c = new AlchemyCauldron(WATER, CFG, new AlchemySkill.Brewer(1, true, false, false));
+        AlchemyCauldron c = new AlchemyCauldron(WATER, CFG, new AlchemySkill.Brewer(1, true, false));
         c.add(NORTH5, 1);
         c.stir();
         assertEquals(CFG.fineStirStep(), c.marker().y(), 1e-9);

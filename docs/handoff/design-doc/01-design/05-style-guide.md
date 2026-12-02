@@ -91,7 +91,7 @@ Every system takes something from another and gives something back. This table i
 | Enchanting and affixes | Resonance from Arcana machines; gems | Tinkers modifiers through the bridge; accessory affixes | Exile Tinkers, Apotheosis |
 | Create and addons | Ore, rotation | Processing, food, decor, the Gearward's gate | Create |
 | Multiblocks | Rotation, then FE; ore | More output per ore; pollution; the Stellar Cannon | Oritech fork, Exile Core |
-| Storage | Blocks in stockpiles and storehouses; items in chests and AE2 | Autocrafting, logistics | AE2, Exile Core |
+| Storage | Blocks in stockpiles, drawers and storehouses, or Act 7 Resonium AE2 cells; items in chests and AE2 | Autocrafting, logistics | AE2, Exile Core |
 | Villages and economy | Coins, stockpiles, your relationships and objectives | Trades, services (or refusal), town folk | Exile Commons |
 | Bosses, biomes, Reaches | Each act's tech | Cores, keys, exotic materials | Exile Frontier |
 | Ore and worldgen | Nothing: it is the start | Every ore, by act | Ore data pack |

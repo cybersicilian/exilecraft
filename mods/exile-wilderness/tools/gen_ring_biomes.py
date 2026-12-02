@@ -170,7 +170,8 @@ biome("fogwood", "Fogwood", "settling", "taiga", "taiga", 0.3, 0.9,
       drop=["flower_default", "patch_sugar_cane", "patch_pumpkin"],
       add={VEGETAL: [landform("fogwood_deadfall", 6, shape="log", radius=(4, 7), height=(1, 2),
                               body=mix(spruce_log=4, dark_oak_log=1), inner=one("moss_block"), inner_chance=0.2,
-                              dressing=mix(moss_carpet=5, brown_mushroom=1, fern=1), dressing_chance=0.5,
+                              dressing=mix(moss_carpet=5, brown_mushroom=1, fern=1, exile_wilderness__sulphur_shelf=2),
+                              dressing_chance=0.5,
                               critters=["alexsmobs:banana_slug", "spawn:snail"], critter_chance=0.35)],
            TOP: [ground("fogwood_ground", "fogwood",
                         [layer(patches(1660, "podzol", "grass_block", "moss_block", "grass_block", "podzol"), 1)])]},
@@ -228,7 +229,8 @@ biome("stormglass_erg", "Stormglass Erg", "frontier", "desert", "desert", 2.0, 0
                         clear=True)]},
       creatures=[mob("minecraft:rabbit", 3, 1, 2)],
       mods={"alexsmobs": [mob("alexsmobs:roadrunner", 6, 1, 2), mob("alexsmobs:emu", 6, 2, 4)]},
-      tags=["c:is_desert", "c:is_sandy", "c:is_dry/overworld", "c:is_hot/overworld"], precipitation=False)
+      tags=["c:is_desert", "c:is_sandy", "c:is_dry/overworld", "c:is_hot/overworld",
+            "exile_wilderness:lightning_prone"], precipitation=False)
 
 biome("smokewater_hollows", "Smokewater Hollows", "hardlands", "snowy_taiga", "snowy_plains", 0.0, 0.6,
       {"water": 0x3FA3A0, "water_fog": 0x103838, "grass_color": 0x6FA35A, "foliage_color": 0x5E9A4E, "fog": 0xD6DEE2},

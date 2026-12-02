@@ -23,8 +23,12 @@ public final class Welkin {
     public static final int FLOOR = 272;
     /** The cloud sea's top, seen from the Welkin. */
     public static final int SEA_TOP = 296;
+    /** The overworld's fog is a whiteout from here up: under the floor, so a fall through the deck arrives in white. */
+    public static final int WHITE_FROM = 270;
+    /** The Welkin's fog is a whiteout up to here: past the cloud sea's top, so its sheet is never seen edge on. */
+    public static final int WHITE_TO = 298;
     /** Fog thins out above the cloud sea by this height, in the Welkin. */
-    public static final int FOG_ABOVE = 304;
+    public static final int FOG_ABOVE = 320;
 
     private Welkin() {
     }

@@ -1,5 +1,5 @@
 # Source audits that need no Minecraft: fast, run on every push and pull request (tools/pack-audit/README.md).
-# check.py runs with --redundancy only (#31); its family inventory still exits 1 by design while #90's gaps remain.
+# check.py runs the redundancy audit (#31) and the family audit (#90): every family member filled, cut or open on an issue.
 name: Checks
 
 on:
@@ -26,8 +26,8 @@ jobs:
         run: python3 tools/pack-audit/alchemy_lang.py
       - name: Every block entity keeps its state on the item or says why (#664)
         run: python3 tools/pack-audit/keeps_state.py
-      - name: One mod per job (the redundancy audit, #31)
-        run: python3 tools/pack-audit/check.py --redundancy
+      - name: One mod per job and logical completion (the redundancy and family audits, #31, #90)
+        run: python3 tools/pack-audit/check.py
       - name: Packwiz hashes match the pack files (#1403)
         run: python3 tools/progression/packwiz_hash.py --check
       - name: No vanilla gear in recipes or loot (#844; needs a content index and pack-run, skipped without them)

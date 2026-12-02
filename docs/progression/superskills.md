@@ -10,12 +10,12 @@ superskills hold all 130 skills, each skill under exactly one. Calls made with d
 
 | Rule | What it does | Where |
 |---|---|---|
-| A superskill is a skill | Its own XP, level 1 to 99, unlocks, perks in the level-up draft, Legendary; its levels feed the character level | `Skill.Area.SUPER`, a file in `exile/skills/` with `"groups"` |
-| It gains a third | Whatever a skill under it gains, it gains a third of too, fractions carried. Nothing else trains it | `SkillTree.SHARE`, `ExileXp.award` |
+| A superskill is a skill | Level 1 to 99, unlocks, perks in the level-up draft; its levels feed the character level. No Legendary: nothing but its skills raises or resets it | `Skill.Area.SUPER`, a file in `exile/skills/` with `"groups"` |
+| It is the average of its skills | Its XP is the average of theirs, each counted to 99's and no further, so it reaches 99 exactly when they all have (Ian, 2 Dec 2026). A Legendary skill counts as 99 | `SkillTree.xpOf`, `ExileXp.award` |
 | It teaches | Up to +25% XP in every skill under it, at 99 | `<id>.learning`, read in `ExileXp.award` |
-| It gives a head start | A skill you find under a superskill of level 20, 45, 70 or 99 starts at level 5, 10, 15 or 20 (no character XP for the levels skipped) | `SkillTree.headStart` |
+| It gives a head start | A skill you find under a superskill of level 20, 45, 70 or 99 starts at level 5, 10, 15 or 20 (the levels skipped never give character XP) | `SkillTree.headStart` |
 | Three perks each | One branch, at 15, 50 and 90. Each is a verb that reaches across the skills under it | `skills/superskill/` |
-| Old saves | A superskill with no XP starts at a third of what its skills already hold, with no character XP, on load | `SkillTree.seed` |
+| Old saves | Every superskill is set to its skills' average on load, so one that had run ahead drops; perks taken stay | `SkillTree.seed` |
 | Discovery first | A superskill shows once any skill under it is found; groups and skills you haven't found don't show | `LedgerView`, `SkillPages` |
 
 The Ledger's Skills page replaces Settle, Make, Fight and Odd jobs: the superskills down the left, the chosen one's groups

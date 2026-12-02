@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.EngineeringLedger;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.carry.Carrying;
 import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.crafting.RecipeSkills;
 import com.cybersicilian.exile_core.data.ExileXp;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
@@ -20,7 +21,8 @@ import net.neoforged.neoforge.event.level.BlockEvent;
  * Engineering from machines (Skills and perks tab: Engineering is trained by building machines and multiblocks and by a
  * machine's first run of each recipe). Placing a machine from {@link MachineXpTable} pays its builder through
  * {@link EngineeringLedger} and marks the block entity with its owner. {@link #firstRun} is the one door a machine mod
- * calls when a machine finishes a recipe: it pays the owner once per recipe under the firsts rule. Every block the
+ * calls when a machine finishes a recipe: it pays the owner once per recipe under the firsts rule, in Engineering
+ * unless {@code recipe_skills} gives the recipe a skill of its own ({@link #skillOf}). Every block the
  * table names pays, whatever its mod; no compat class has to opt a namespace in (#544). Machines running on
  * their own, and anything a fake player (deployer, annihilation plane) does, train nothing.
  */
@@ -59,7 +61,16 @@ public final class MachineBuilding {
         ServerPlayer owner = Characters.awake(level.getServer(), ownerId);   // a sleeper earns nothing for its machine
         if (owner == null) return 0;
         double xp = ledger(owner).firstRun(recipeId.toString(), machine.firstRun());
-        return xp > 0 ? ExileXp.award(owner, Skill.ENGINEERING, xp) : 0;
+        return xp > 0 ? ExileXp.award(owner, skillOf(recipeId), xp) : 0;
+    }
+
+    /**
+     * The skill a machine's first run of {@code recipeId} trains: the one {@code recipe_skills} names for it (Create
+     * milling wool is spinning, Tailoring; #99), else Engineering. Only the skill is read there, not its level or XP.
+     */
+    static Skill skillOf(ResourceLocation recipeId) {
+        RecipeSkills.Rule rule = RecipeSkills.INSTANCE.rule(recipeId);
+        return rule == null ? Skill.ENGINEERING : rule.skill();
     }
 
     /** One number for a block's place in a dimension; collisions only cost a rare missed payment. */

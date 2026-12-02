@@ -65,7 +65,7 @@ public class AlchemyBenchBlock extends Block {
             charges = charges + 1;
         }
         ItemStack one = stack.split(1);
-        one.set(AlchemyRegistry.BREW.get(), brew.withFinish(finish, effects, charges, max));
+        one.set(AlchemyRegistry.BREW.get(), brew.withFinish(finish, effects, charges, max, AlchemyPlayers.volatileMastery(sp)));
         if (!player.getAbilities().instabuild) additive.shrink(1);
         if (!player.getInventory().add(one)) player.drop(one, false);
         ExileXp.award(sp, Skill.ALCHEMY, AlchemyXp.finish(AlchemyEffects.CFG));

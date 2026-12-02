@@ -26,20 +26,35 @@ class ProgressTest {
     static final List<String> FEAT_IDS = List.of("second_wind", "night_eyes", "iron_stomach");
 
     @Test
-    void characterLevelCurveIsSkyrims() {
-        assertEquals(75, CharacterLevel.costToNext(1));
+    void characterLevelCurveIsSkyrimsScaledToTheSkills() {
         assertEquals(0, CharacterLevel.xpForLevel(1));
-        assertEquals(75, CharacterLevel.xpForLevel(2));
-        assertEquals(75 + 87.5, CharacterLevel.xpForLevel(3));
-        for (int l = 1; l < 300; l++) {
-            assertEquals(CharacterLevel.xpForLevel(l) + CharacterLevel.costToNext(l), CharacterLevel.xpForLevel(l + 1), 1e-9);
-            assertEquals(l, CharacterLevel.levelForXp(CharacterLevel.xpForLevel(l)));
-        }
-        assertEquals(998, CharacterLevel.levelForXp(CharacterLevel.xpForLevel(999) - 0.5));
-        assertEquals(999, CharacterLevel.levelForXp(CharacterLevel.xpForLevel(999)));
+        assertEquals(87.5 / 75, CharacterLevel.costToNext(2) / CharacterLevel.costToNext(1), 1e-9);
+        for (int l = 1; l < 999; l++) assertEquals(l, CharacterLevel.levelForXp(CharacterLevel.xpForLevel(l)));
+        assertEquals(4949, CharacterLevel.SKILL_XP);
+        assertEquals(142 * 4949, CharacterLevel.total());
+        assertEquals(998, CharacterLevel.levelForXp(CharacterLevel.total() - 0.5));
+        assertEquals(999, CharacterLevel.levelForXp(CharacterLevel.total()));
         assertEquals(999, CharacterLevel.levelForXp(1e12), "capped at 999");
-        assertEquals(149, CharacterLevel.levelForXp(CharacterLevel.xpForLevel(150) - 0.5));
+        CharacterLevel.skills(200);
+        assertEquals(999, CharacterLevel.levelForXp(200 * 4949), "more skills, the same 999");
+        CharacterLevel.skills(142);
         assertEquals(12, Feats.earned(125));
+    }
+
+    @Test
+    void everySkillAt99IsLevel999AndNoneGoesPast99() {
+        CharacterLevel.skills(Skill.values().length);
+        Progress p = new Progress();
+        Skill[] all = Skill.values();
+        Skill last = all[all.length - 1];
+        p.chooseBackground(new Background("t", "t", Background.Group.TRADE, List.of(Skill.SMITHING, Skill.MINING), "", "", ""));
+        for (Skill s : all) if (s != last) p.addXp(s, 2 * XpCurve.xpForLevel(99));
+        assertEquals(99, p.level(Skill.MINING));
+        assertTrue(p.characterLevel() < 999, "one skill left: " + p.characterLevel());
+        p.addXp(last, XpCurve.xpForLevel(99));
+        assertEquals(999, p.characterLevel(), "the starting levels are in neither sum");
+        assertEquals(CharacterLevel.total() - 28, p.characterTotal());
+        CharacterLevel.skills(142);
     }
 
     @Test
@@ -48,23 +63,22 @@ class ProgressTest {
         Progress.Gain g = p.addXp(Skill.MINING, XpCurve.xpForLevel(4));
         assertEquals(List.of(2, 3, 4), g.skillLevels());
         assertEquals(2 + 3 + 4, p.characterXp());
-        assertEquals(1, p.characterLevel());
+        assertEquals(CharacterLevel.levelForXp(9), p.characterLevel());
         p.addXp(Skill.COOKING, XpCurve.xpForLevel(10));
-        // 9 + (2..10) = 9 + 54 = 63 < 75
         assertEquals(63, p.characterXp());
         p.addXp(Skill.WARRIOR, XpCurve.xpForLevel(5));
         assertEquals(63 + 14, p.characterXp());
-        assertEquals(2, p.characterLevel());
-        assertEquals(1, p.draftsPending());
+        assertEquals(CharacterLevel.levelForXp(77), p.characterLevel());
+        assertEquals(p.characterLevel() - 1, p.draftsPending());
     }
 
     @Test
-    void everySkillAt99GoesPastTheOldCapOf100() {
+    void everyCoreSkillAt99IsPartOfTheWay() {
         Progress p = new Progress();
         for (Skill s : Skill.core()) p.addXp(s, XpCurve.xpForLevel(99));
-        assertEquals(149, p.characterLevel());   // 30 core skills (#548); was 124 with 21
-        assertEquals(148, p.draftsEarned());
-        assertEquals(14, Feats.earned(p.characterLevel()));
+        assertEquals(CharacterLevel.levelForXp(30 * CharacterLevel.SKILL_XP), p.characterLevel());
+        assertTrue(p.characterLevel() > 149 && p.characterLevel() < 999);
+        assertEquals(p.characterLevel() - 1, p.draftsEarned());
     }
 
     @Test
@@ -128,6 +142,7 @@ class ProgressTest {
         assertFalse(p.chooseBackground(smith));
         assertEquals(5, p.level(Skill.SMITHING));
         assertEquals(0, p.characterXp());
+        assertEquals(1, p.characterLevel());
         assertFalse(p.buyOffFlaw(), "no offer to spend at character level 1");
         assertEquals(5.0, p.first("make:minecraft:bread"));
         assertEquals(1.0, p.first("make:minecraft:bread"));

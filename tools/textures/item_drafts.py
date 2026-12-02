@@ -34,8 +34,18 @@ def drawn() -> set[str]:
 
 
 def path(name: str) -> Path:
+    """A texture's file, in whichever mod's resources hold it."""
     ns, rest = name.split(":")
-    return ROOT / "mods" / ns.replace("_", "-") / "src/main/resources/assets" / ns / "textures" / f"{rest}.png"
+    found = [p for tree in ("src", "common/src") for p in
+             ROOT.glob(f"mods/*/{tree}/main/resources/assets/{ns}/textures/{rest}.png")]
+    if len(found) != 1:
+        raise SystemExit(f"{name}: {len(found)} files")
+    return found[0]
+
+
+def colours(ramps: list) -> list[np.ndarray]:
+    """Ramps by palette name, or given as their own shades."""
+    return [ramp(RAMPS[r] if isinstance(r, str) else r) for r in ramps]
 
 
 def sprites() -> dict[str, Image.Image]:
@@ -43,10 +53,11 @@ def sprites() -> dict[str, Image.Image]:
     for sheet, spec in SHEETS.items():
         columns, rows = spec["grid"]
         for wanted, part in zip(spec["cells"], cells(keyed(DRAFTS / f"{sheet}_raw.png"), columns, rows)):
-            for name, ramps in wanted.items():
+            for name, ramps in wanted.items():  # a later sheet's drawing replaces an earlier one's
                 if part is None:
                     raise SystemExit(f"{sheet}: no drawing for {name}")
-                out[name] = fit(part, [ramp(RAMPS[r]) for r in ramps])
+                snap, paint = (ramps["snap"], ramps["paint"]) if isinstance(ramps, dict) else (ramps, None)
+                out[name] = fit(part, colours(snap), paint and colours(paint))
     return out
 
 
@@ -82,7 +93,6 @@ def main() -> None:
     if args.check:
         sys.exit("stale: " + ", ".join(stale) if stale else 0)
     for n in stale:
-        path(n).parent.mkdir(parents=True, exist_ok=True)
         imgs[n].save(path(n))
     print(f"{len(stale)} of {len(imgs)} textures written")
 

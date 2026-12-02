@@ -31,4 +31,16 @@ class DeadRulesTest {
         assertFalse(DeadRules.maySpawnShade(d, 5, true, false, false), "not to an empty town");
         assertFalse(DeadRules.maySpawnShade(d, 2, true, false, true), "not within the grace days");
     }
+
+    @Test
+    void theRisenAreNotRestlessUntilTheyFall() {
+        Departed d = new Departed(UUID.randomUUID(), UUID.randomUUID(), "Ansel", 10, "by a zombie");
+        d.risen = true;
+        assertFalse(DeadRules.restless(d, 40), "walking");
+        d.risen = false;
+        d.fellDay = 40;
+        assertTrue(DeadRules.onTime(d, 43));
+        assertFalse(DeadRules.restless(d, 43));
+        assertTrue(DeadRules.restless(d, 44));
+    }
 }
