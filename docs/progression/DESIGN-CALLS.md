@@ -5196,3 +5196,21 @@ what the geography holds):
    Sky Isles: their mountain spawns carried up, no new mobs or materials.
 5. **Not done here:** an airship wreck (a story placed at random), a climbers' refuge (no cold or thin air to shelter
    from yet), ores of the Welkin's own. Thin air and storms stay open in #1608.
+
+## The site ledger: what the history leaves (#1633; 2026-12-01)
+
+Places from lore, rules half (contract: `docs/lore-generation.md` § "What the history leaves in the world"). Calls
+made with defaults:
+
+1. **Sites are state, made by events.** `RealmState.sites`, folded from `SiteMade` and `SiteFell` like every other
+   change; every event with a place names its site, by default the settlement on its land.
+2. **One battlefield per crossing.** A second war at a ford returns to the first one's field, so its stone gathers the
+   dead of every battle there.
+3. **One tower per crossing, raised by holding it.** A pass or ford held against a siege gets its defenders' tower; a
+   later holder garrisons the same tower rather than building another.
+4. **A crypt per house per land.** Title-holders are buried in their house's crypt where they died, in a cave on that
+   land when it has one; rivals never share a crypt.
+5. **Orders live at their house.** The Starwatch's house is placed at genesis on the best peak no seat took, and its
+   members are born and die there (plague there reaches them).
+6. **In game later.** Structures from the ledger wait for the history at world creation (#1421, #1677); the kinds the
+   history has no facts for yet (vault, shrine, camp, road, lair, names with eras) are #1678.

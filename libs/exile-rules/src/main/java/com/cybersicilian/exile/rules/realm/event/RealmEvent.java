@@ -11,11 +11,13 @@ import com.cybersicilian.exile.rules.realm.model.Ids.HoldingId;
 import com.cybersicilian.exile.rules.realm.model.Ids.HouseId;
 import com.cybersicilian.exile.rules.realm.model.Ids.LandId;
 import com.cybersicilian.exile.rules.realm.model.Ids.PersonId;
+import com.cybersicilian.exile.rules.realm.model.Ids.SiteId;
 import com.cybersicilian.exile.rules.realm.model.Ids.TownId;
 import com.cybersicilian.exile.rules.realm.model.Ids.WarId;
 import com.cybersicilian.exile.rules.realm.model.Pact;
 import com.cybersicilian.exile.rules.realm.model.PendingSiege;
 import com.cybersicilian.exile.rules.realm.model.Person;
+import com.cybersicilian.exile.rules.realm.model.Site;
 import com.cybersicilian.exile.rules.realm.model.War;
 
 import java.util.List;
@@ -148,6 +150,12 @@ public sealed interface RealmEvent {
     record HouseEnded(Head head, HouseId house) implements RealmEvent {}
 
     record HouseRaised(Head head, House house, Person founder) implements RealmEvent {}
+
+    /** A place the history leaves: a hamlet's site, its mine, a battlefield, a crypt, a tower. Quiet when the event
+     * that caused it is told (a founding, a death), told when the site is the deed itself (a tower raised). */
+    record SiteMade(Head head, Site site) implements RealmEvent {}
+
+    record SiteFell(Head head, SiteId site, Site.How how) implements RealmEvent {}
 
     record Drifted(Head head, List<HoldingDrift> holdings, List<HeatDrift> heats, List<PersonId> folded) implements RealmEvent {}
 }

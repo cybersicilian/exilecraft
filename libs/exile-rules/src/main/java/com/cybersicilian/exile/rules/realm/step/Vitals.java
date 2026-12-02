@@ -2,6 +2,7 @@ package com.cybersicilian.exile.rules.realm.step;
 
 import com.cybersicilian.exile.rules.realm.calc.Index;
 import com.cybersicilian.exile.rules.realm.calc.Power;
+import com.cybersicilian.exile.rules.realm.event.Head;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.Death;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.Drifted;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.PersonBorn;
@@ -12,8 +13,11 @@ import com.cybersicilian.exile.rules.realm.model.Ids.HouseId;
 import com.cybersicilian.exile.rules.realm.model.Ids.LandId;
 import com.cybersicilian.exile.rules.realm.model.Ids.PersonId;
 import com.cybersicilian.exile.rules.realm.model.Person;
+import com.cybersicilian.exile.rules.realm.model.Site;
 import com.cybersicilian.exile.rules.realm.people.Culture;
 import com.cybersicilian.exile.rules.realm.people.TraitTag;
+import com.cybersicilian.exile.rules.realm.world.Feature;
+import com.cybersicilian.exile.rules.realm.world.Land;
 import com.cybersicilian.exile.rules.realm.world.Shock;
 import com.cybersicilian.exile.rules.realm.world.TownView;
 
@@ -40,7 +44,8 @@ final class Vitals {
                 if (sh.kind() != Shock.Kind.STARFALL || !sh.covers(seat)) continue;
                 PersonId p = h.holder().get();
                 if (x.roll(h.id().v(), 7) * 1000 < sh.severity() && dying.add(p.v())) {
-                    x.emit(new PersonDied(x.head(60, seat, p.v(), h.id().v()), p, Death.STARFALL));
+                    Head head = x.head(60, seat, p.v(), h.id().v());
+                    x.emit(new PersonDied(crypt(x, ix.person(p).house(), head), p, Death.STARFALL));
                 }
             }
         }
@@ -61,7 +66,8 @@ final class Vitals {
                 dying.add(p.id().v());
                 boolean holds = !ix.heldBy(p.id()).isEmpty();
                 Death d = r < q ? Death.AGE : r < q + plague / 1000.0 ? Death.PLAGUE : Death.FLOOD;
-                x.emit(new PersonDied(x.head(holds ? 40 : 10, home, p.id().v(), p.house().v()), p.id(), d));
+                Head head = x.head(holds ? 40 : 10, home, p.id().v(), p.house().v());
+                x.emit(new PersonDied(holds ? crypt(x, p.house(), head) : head, p.id(), d));
             }
         }
         for (Person mother : ix.s.people()) births(x, mother, dying);
@@ -136,7 +142,7 @@ final class Vitals {
         Person p = new Person(pid, h.id(), name.given(), name.ordinal(), x.turn - x.t.adultTurns(), 0, sex,
                 Optional.empty(),
                 Optional.empty(), Optional.empty(), traits, List.of(), Optional.empty());
-        x.emit(new PersonBorn(x.head(5, LandId.NONE, p.id().v(), h.id().v()), p));
+        x.emit(new PersonBorn(x.head(5, home(x.ix, h.id()), p.id().v(), h.id().v()), p));
     }
 
     /** Children join the parent whose house holds land; if both or neither do, the father's. */
@@ -163,7 +169,24 @@ final class Vitals {
         return cu.rulerTraitWeights().lastKey();
     }
 
+    /**
+     * A title-holder is buried in the house's crypt on the land they died in (a cave there if it has one, else by the
+     * settlement), dug by the first death that needs it.
+     */
+    private static Head crypt(Ctx x, HouseId house, Head h) {
+        if (h.where().equals(LandId.NONE)) return h;
+        Land land = x.ix.geo.land(h.where());
+        Optional<Integer> cave = Optional.empty();
+        for (int i = 0; i < land.features().size() && cave.isEmpty(); i++) {
+            if (land.feature(i).is(Feature.Kind.CAVE)) cave = Optional.of(i);
+        }
+        return x.place(new Site.Plan(Site.Kind.TOMB, land.id(), Optional.empty(), cave, x.ix.house(house).culture(),
+                Optional.of(house)), h);
+    }
+
+    /** Where a house lives: its realm's seat, else (an order) its order's house, else nowhere. */
     static LandId home(Index ix, HouseId house) {
-        return ix.realm(house).map(ix::seat).orElse(LandId.NONE);
+        return ix.realm(house).map(ix::seat)
+                .or(() -> ix.sites().of(house, Site.Kind.ORDER_HOUSE).map(Site::land)).orElse(LandId.NONE);
     }
 }

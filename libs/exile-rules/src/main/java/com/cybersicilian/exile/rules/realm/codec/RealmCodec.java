@@ -63,7 +63,7 @@ public final class RealmCodec {
     /**
      * Brings an old tree to {@link RealmVersion#CURRENT}. Version 0 predates elevation: its holdings lack
      * {@code outgrowSeasons}, which starts at 0. Version 1 predates regnal names: its people and lineages lack
-     * {@code ordinal}, and each was the first of its name.
+     * {@code ordinal}, and each was the first of its name. Version 2 predates the site ledger: it starts with none.
      */
     @SuppressWarnings("unchecked")
     public static Map<String, Object> migrate(Map<String, Object> tree) {
@@ -76,6 +76,7 @@ public final class RealmCodec {
         if (version < 2) {
             for (String list : List.of("people", "lineages")) t.put(list, withDefault(t.get(list), "ordinal", 1));
         }
+        if (version < 3) t.putIfAbsent("sites", List.of());
         t.put("version", RealmVersion.CURRENT);
         return t;
     }

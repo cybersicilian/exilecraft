@@ -90,7 +90,7 @@ final class Making {
                     : cu.materials().get(x.pick(c.maker().id().v(), c.form().ordinal(), cu.materials().size()));
             ArtifactId id = new ArtifactId(x.newId());
             var head = x.head(c.salience() + 10, c.where(), List.of(c.cause()), c.maker().id().v(), id.v());
-            Artifact a = new Artifact(id, c.form(), tag, c.maker().id(), Optional.of(h), Optional.empty(),
+            Artifact a = new Artifact(id, c.form(), tag, c.maker().id(), Optional.of(h), Optional.empty(), Optional.empty(),
                     List.of(new Cause(head.id(), x.turn)));
             x.emit(new ArtifactMade(head, a, c.occasion()));
         }
@@ -115,7 +115,7 @@ final class Making {
             if (a.isEmpty() || x.roll(s.id(), 13) * 1000 >= x.t.plunderPermille()) continue;
             moved.add(a.get().id().v());
             boolean kept = x.roll(s.id(), 14) < 0.5 && ix.house(sacker).living();
-            x.emit(new ArtifactMoved(x.head(40, e.where(), List.of(e.cause()), a.get().id().v(), sacker.v()),
+            x.emit(new ArtifactMoved(x.head(40, e.where(), List.of(e.cause()), a.get().id().v(), sacker.v()).like(e.head()),
                     a.get().id(), kept ? Optional.of(sacker) : Optional.empty(),
                     kept ? Optional.empty() : Optional.of(e.where()), Loss.PLUNDERED));
         }

@@ -101,6 +101,27 @@ sets the style, its years since falling set the decay, and how it fell sets what
 | Camp | War, exile, a wanderer's death | A cold camp (the wayside's survivor camps) | Whose it was and where they were going |
 | Road, bridge | Links between towns that traded | Via Romana stretches (#1462), broken bridges | Old roads that join the live network |
 
+**Built in the rules (#1633, `libs/exile-rules` `realm`):** the site ledger is `RealmState.sites` (`model/Site`:
+id, kind, land, free-site slot, feature, builder people, builder house, the event that made it, and how and when it
+fell). Sites are made by events and folded like every other change (`SiteMade`, `SiteFell`), and every event with a
+place names its site (`Head.site`): by default the settlement on its land, else an order's house, else the ruin of
+the settlement. What the history makes today:
+
+- **Seat** at genesis, at the slot its people like best; **hamlet** at each founding (`HamletFounded` names it); a
+  **mine** beside either when its slot is an ore body.
+- **Battlefield** at the crossing feature a siege came in by: every later siege there returns to it; the defenders'
+  people raise its cairn. A siege over open ground happens at the town.
+- **Watchtower** over a pass or ford held against a siege, once per crossing; later holders keep it.
+- **Tomb**: a title-holder's death buries them in their house's crypt on the land they died in, in a cave there if
+  it has one; each house digs its own.
+- **Order house** for a landless order at genesis, at the best site no seat took (the Starwatch's on a peak); the
+  order's people are born and die there.
+- **Ruins**: a razed town's settlement falls (`Site.How.RAZED`) and its land's later events name the ruin.
+- **Heirlooms** lost in a siege or a mishap lie in the site where it happened (`Artifact.lostIn`).
+
+Not yet: names with eras, vaults, shrines, camps, roads and bridges, lairs, and falls other than razing (#1678).
+Nothing in game builds from the ledger until the history runs at world creation (#1421); the structures are #1677.
+
 The landmark roster (`docs/worldgen.md` § Landmarks) becomes a list of site kinds the history makes. A landmark is no
 longer placed at random by ring and handed a founder: the history founds it where its feature is, and the ring
 still sets its era and act (older and stronger toward the rim).
@@ -142,7 +163,7 @@ the outer rings hold fewer.
 - **Same seed, same sites.** A test runs the history twice and compares the ledgers.
 - **Every place is in the story.** A test over a seeded history: every event with a place names a site, every site
   has at least one event, and every site's position lies on the feature its kind needs (a mine on ore, a ford town on
-  a ford).
+  a ford). `RealmSitesTest` in `libs/exile-rules`.
 - **Every fact is in the ledger.** Lore renderers are tested against the ledger: every name, year, count and place
   in the text resolves to a ledger or geography entry.
 - **In game:** fly to a ledger ruin (`/exile_wilderness goto`), and its structure, its book and the Chronicle tell
@@ -154,6 +175,8 @@ the outer rings hold fewer.
 - [#1633](https://github.com/cybersicilian/exilecraft/issues/1633) Places from lore: the site ledger, and structures generated from it.
 - [#1634](https://github.com/cybersicilian/exilecraft/issues/1634) Text from the ledger: landmarks, the Record, books and stones say only what happened.
 - [#1674](https://github.com/cybersicilian/exilecraft/issues/1674) Seed-time sources for ore, caves, craters and other mods' structures.
+- [#1677](https://github.com/cybersicilian/exilecraft/issues/1677) Ledger sites built as structures in game (after #1421).
+- [#1678](https://github.com/cybersicilian/exilecraft/issues/1678) The remaining site kinds: names with eras, vault, shrine, camp, road, lair.
 
 They feed Realms 3 ([#1421](https://github.com/cybersicilian/exilecraft/issues/1421)), which runs the history at
 world creation, and the Archive's site pages ([#1428](https://github.com/cybersicilian/exilecraft/issues/1428)).
