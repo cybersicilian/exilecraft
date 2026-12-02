@@ -4,7 +4,7 @@ Ian, 2026-12-02: "the lore and simulation server shouldn't be a separate server,
 what goes there: "We can divvy it up with the core sandbox engine? I'm thinking for things like automation, politics,
 etc." This replaces `exile-realm-sim`, the separate Java process of realms R4, which was never built.
 
-Status: **planned; nothing built.** Epic [#1442](https://github.com/cybersicilian/exilecraft/issues/1442).
+Status: **planned; the spike is done (2026-12-02), no game code yet.** Epic [#1442](https://github.com/cybersicilian/exilecraft/issues/1442).
 
 ## Ian's calls (2026-12-02, question cards)
 
@@ -52,16 +52,19 @@ factory's goods, a town's market and a kingdom's war are the same rows, and a ga
   thin `module` crate with tables and reducers.
 - **One database, many worlds.** Every row carries its world's id, and a world belongs to the identity that created it.
   Reducers check the caller. Tables are private, and views show a caller only its own worlds, so plots stay secret.
+  Reducers in one database run one at a time, so none may run long.
 - **The game's link** is one service in Exile Core, `ExileServices.sim()`. There is no Java SDK, so it is
   `java.net.http`: reducer calls over HTTP (`POST /v1/database/:name/call/:reducer`), rows over the `v1.json` WebSocket.
-  It never runs on a tick, and waits on nothing.
+  It never runs on a tick, and waits on nothing. No doubles on the wire.
+- **Events are taken in, then let go.** The game's view holds only events after the last turn it acknowledged; the rest
+  of the Chronicle is read when a page asks for it.
 - **Deeds go through an outbox** saved with the world, each with its own id. The module ignores an id it has seen, so a
   call whose outcome is unknown is simply sent again.
 - **The game's calendar is the clock.** The module advances a world only to the day the game reports. Nothing happens
   while the server is off, and nothing ticks, which is also what keeps Maincloud cheap.
 - **Unreachable is a mode.** The off-screen world stands still, deeds wait in the outbox, lines near players and the
   measured clock run as they do now, and text falls back to templates. A new world needs the link once, for its history.
-- **World creation** sends the lands and seed, and the history runs in slices of years behind the progress bar (#1703).
+- **World creation** sends the lands and seed, and the history runs in short slices behind the progress bar (#1703).
   The sites come back once and are saved with the world, so worldgen never asks again.
 - **Backups.** The save records the turn it is at. Opening an older save rewinds the ledger to that turn, kept for the
   last eight turns. An older backup than that is refused with the turn it can go back to.
@@ -74,24 +77,38 @@ Maincloud meters reducer calls, egress and table storage. The free plan's monthl
 call every second for a whole month is 2.6 million, so the rule is: **nothing calls per tick**, deeds are batched, and a
 line calls only when it changes hands.
 
-## Checked, and not
+## What the spike found
 
-Checked 2026-12-02: module languages (CLI 2.4.1 and the docs); HTTP reducer calls; the JSON WebSocket protocol's name;
-`POST /v1/identity` gives a new identity and token; private tables and views; scheduled reducers; no network, files or
-shared state in a reducer; Maincloud's prices.
+Measured 2026-12-02 on the dev Mac with SpacetimeDB 2.4.1, standalone on loopback, a Rust module and plain Java
+([libs/exile-sim/spike](../libs/exile-sim/spike/README.md), [#1753](https://github.com/cybersicilian/exilecraft/issues/1753)). The
+Mac was busy (load average about 30), so times are rough.
 
-Not checked, so the spike does: whether a fresh identity's token may call reducers (singleplayer worlds rest on it); the
-JSON messages a subscription sends; the longest a reducer may run (a history slice rests on it); the round trip to
-Maincloud; `Math.exp` giving the same bits in Rust (used twice).
+| Question | Answer |
+| --- | --- |
+| May an identity made a moment ago call reducers? | **Yes.** `POST /v1/identity` needs no credentials, and its token calls reducers and subscribes. Singleplayer worlds stand |
+| Are worlds kept apart? | **Yes.** A second identity saw no rows and got no pushes; its call on the first one's world was refused (530 and the reducer's own message); a private table can't be subscribed to |
+| Does plain Java do? | **Yes**, `java.net.http` plus Gson. A call answers 200, 400 (bad arguments), 404 (no such reducer) or 530 (the reducer refused) |
+| What does a subscription send? | `{"Subscribe":{"query_strings":[…],"request_id":1}}` gets `InitialSubscription`, then `TransactionUpdateLight` with `deletes` and `inserts`. A row is a JSON **string**: an object for a table, an array for a view. `v1.json` is accepted; `v2.json` and `v3.json` are not |
+| How long may a reducer run? | 27 s passed on standalone, so no limit was met. But **a long reducer holds up every other world**: a turn waited 1.5 s behind one. So history goes in short slices: 120 scheduled ones of about 16 ms each arrived in 2.6 s, the worst turn among them 169 ms |
+| How fast is it? | The same Dice work took 27 s in the module and 29 s in the JVM, with the same bits. A turn over HTTP: median 1.8 ms |
+| Does `exp` give the same bits? | **Yes**, all 20,000 inputs against `StrictMath.exp`, which is what the Java uses. But **JSON loses doubles**: 1,888 of 20,000 changed on the way in. Doubles travel as bits (`u64`, which JSON carried exactly). The realm records hold none |
+| How big may a call be? | 2 MB over HTTP (413 above it); 30 MB passed over the WebSocket. A world is far under: for 300 regions the lands are 97 KB and the state after 300 years 502 KB |
+| What does a long chronicle cost? | **A view over all of it slows every turn**: 1.5 ms empty, 11 ms at 6,200 events, 42 ms at 26,300, and 300 years write 13,000 to 51,000. A view of only what the game has not taken in (`fresh_events`, by an index on world and turn) read 2 to 8 ms with 26,000 old events behind it |
+| Does a cut link lose anything? | **No.** Restarting the server under a live client: calls failed until it was back, the same token worked, and the deed sent again counted once |
+
+Not answered, because nothing has been published to Maincloud: its round trip, how long it lets a reducer run, what a
+turn costs there (standalone reports 52 units of energy a Dice round), and whether its newer servers still take
+`v1.json`. Rewind is not tried either. [#1755](https://github.com/cybersicilian/exilecraft/issues/1755) starts with these, on
+Ian's word.
 
 ## Phases
 
 Riskiest first. The rules crate must reproduce the Java: **the same seed gives the same events**, checked against
 fixtures the Java prints, before any Java is deleted.
 
-1. **Spike** (S): a toy module on a local `spacetime start`, called and subscribed to from plain Java; answers § Checked,
-   and not. Needs rustup for the `wasm32-unknown-unknown` target (Homebrew's Rust has no Wasm). [#1753](https://github.com/cybersicilian/exilecraft/issues/1753)
-2. **Realm rules in Rust** (L): 6,644 lines of Java `realm`, with golden fixtures. [#1754](https://github.com/cybersicilian/exilecraft/issues/1754)
+1. **Spike** (S): done 2026-12-02, § What the spike found. [#1753](https://github.com/cybersicilian/exilecraft/issues/1753)
+2. **Realm rules in Rust** (L): 6,644 lines of Java `realm`, with golden fixtures. The Wasm target is rustup's,
+   beside Homebrew's Rust: `export PATH=/opt/homebrew/opt/rustup/bin:$PATH`. [#1754](https://github.com/cybersicilian/exilecraft/issues/1754)
 3. **The module and the link** (L): tables, worlds, the turn, history in slices, `ExileServices.sim()`, outbox, rewind.
    #1421 and #1423 build on this. [#1755](https://github.com/cybersicilian/exilecraft/issues/1755)
 4. **Story rules in Rust** (L): 3,833 lines of Java `story`, last because sessions are still extending it; then the
