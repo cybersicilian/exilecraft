@@ -117,7 +117,7 @@ server start (`world/globe/GlobeFrames`) and Exile Core sends them to every clie
 Shown on vanilla's F3 (`geo/client/GeoClient`), BetterF3's coordinate lines and the Gravestone obituary (Exile Compat
 `mixin/betterf3`, `mixin/gravestone`), the Ledger's places and library finds, and both web maps (`tools/globe`,
 the world map viewer), which keep the blocks beside it in grey. Directions (F3's Facing, the Ledger's "a way NE")
-still use the map's compass: north is −z, where the sun and the vanilla compass agree.
+keep the map's compass (Ian, #1630): north is −z, where the sun and the vanilla compass agree.
 
 ## The poles
 
