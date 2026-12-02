@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 11:22 MST, by local-agent-mode-eng-journal: A book button on the inventory opens the Ledger and closing it goes back to the inventory; it replaces the red ribbon (exile_core ledger/client/LedgerButton, #1769). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 11:36 MST, by local-agent-mode-eng-journal: The book button's build (exile_core at 16c6a634) is in Ian's fg27-test-all client since 11:35; only that jar was swapped, the old one is in .jar-backups as exile_core.jar.pre-book-button (#1769). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -236,8 +236,11 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 11:22 MST** · local-agent-mode-eng-journal · `h-1affb5` — A book button on the inventory opens the Ledger and closing it goes back to the inventory; it replaces the red ribbon (exile_core ledger/client/LedgerButton, #1769). **Next:** #1769: put the next exile_core in fg27-test-all when Ian's client is closed; Ian looks at the button on each inventory.
-- **2026-12-02 11:13 MST** · local-agent-mode-eng-journal · `h-db58b1` — The SpacetimeDB module and the game's link work on a local server: history, seasons, deeds, cut link, rewind, kept-apart identities (#1755). **Next:** #1421 history at world creation through ExileServices.sim(), then #1423. **Issues:** opened #1773, #1774; closed #1755.
+- **2026-12-02 11:36 MST** · local-agent-mode-eng-journal · `h-410a14` — The book button's build (exile_core at 16c6a634) is in Ian's fg27-test-all client since 11:35; only that jar was swapped, the old one is in .jar-backups as exile_core.jar.pre-book-button (#1769). **Next:** #1769: Ian relaunches and looks at the button.
+- **2026-12-02 11:35 MST** · claude-code · `h-51e4f0` — Asked: oil spouts look like shit Ended with: I fixed the oil spouts.
+- **2026-12-02 11:35 MST** · claude-code · `h-36550a` — Asked: how do I make a tol rod Ended with: You were right: you couldn't make a tool handle (the old "tool rod").
+- **2026-12-02 11:35 MST** · claude-code · `h-656c4a` — Asked: All UI elements that refer to redstone signal / etc.
+- **2026-12-02 11:35 MST** · claude-code · `h-b9b269` — Asked: open launcher (+2 follow-up requests) Ended with: The profile is updated to `main`.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
