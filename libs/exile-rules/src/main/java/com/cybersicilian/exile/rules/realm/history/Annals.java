@@ -1,5 +1,6 @@
-package com.cybersicilian.exile.rules.realm;
+package com.cybersicilian.exile.rules.realm.history;
 
+import com.cybersicilian.exile.rules.realm.TurnConfig;
 import com.cybersicilian.exile.rules.realm.calc.Heirlooms;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.*;
@@ -19,12 +20,13 @@ import java.util.Map;
 import java.util.Optional;
 
 /**
- * Renders realm events as plain dated chronicle lines, the way a test (or a debug command) reads history. It learns
+ * Renders realm events as plain chronicle lines, for the Chronicle, a test or a debug command. It must hear every
+ * event, in order: it learns
  * names as it goes: people from genesis and births, houses from genesis and raisings, holdings from their lands (by
  * the lands' display names), wars from their declaring, heirlooms from their commissioning. A siege that holds
  * season after season is told once, when its town falls or its war ends.
  */
-final class Annals {
+public final class Annals {
     private static final String[] SEASONS = {"spring", "summer", "autumn", "winter"};
     private static final String[] MISHAPS = {"was lost to fire", "was lost in a flood", "went down with a ship",
             "was lost on the road"};
@@ -41,7 +43,7 @@ final class Annals {
     private final Map<Integer, String> beasts = new HashMap<>();
     private final int yearZero;
 
-    Annals(RealmState genesis, List<Land> landList, TurnConfig c, int yearZero) {
+    public Annals(RealmState genesis, List<Land> landList, TurnConfig c, int yearZero) {
         this.c = c;
         this.yearZero = yearZero;
         DeJure dj = genesis.deJure();
@@ -61,7 +63,7 @@ final class Annals {
         holdings.put(h.id().v(), "the " + c.culture(h.culture()).names().title(h.rank()) + " of " + place);
     }
 
-    String date(int turn) {
+    public String date(int turn) {
         return String.format("Year %4d, %-6s", yearZero + turn / 4, SEASONS[Math.floorMod(turn, 4)]);
     }
 
@@ -115,10 +117,16 @@ final class Annals {
         return lands.getOrDefault(id.v(), "the wilds");
     }
 
-    /** Learns from the event, then renders it, or returns empty for quiet events. */
-    Optional<String> line(RealmEvent e) {
+    /** {@link #tell} with its date, for anything a season talks of. */
+    public Optional<String> line(RealmEvent e) {
+        return tell(e, 30).map(t -> date(e.turn()) + " | " + t);
+    }
+
+    /** Learns from the event, then says what happened; empty when it is quieter than {@code salience}. */
+    public Optional<String> tell(RealmEvent e, int salience) {
         learn(e);
-        if (e.salience() < 30) return Optional.empty();
+        boolean counts = e instanceof SiegeSettled || e instanceof PeaceMade || e instanceof ArtifactMoved; // these learn as they tell
+        if (e.salience() < salience && !counts) return Optional.empty();
         String text = switch (e) {
             case PersonDied d -> who(d.person()) + switch (d.death()) {
                 case AGE -> " died of old age";
@@ -185,7 +193,7 @@ final class Annals {
                     + land(e.where());
             default -> e.key().value();
         };
-        return text.isEmpty() ? Optional.empty() : Optional.of(date(e.turn()) + " | " + text);
+        return text.isEmpty() || e.salience() < salience ? Optional.empty() : Optional.of(text);
     }
 
     private static String casus(War.Casus casus, String goal) {

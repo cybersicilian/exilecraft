@@ -3,6 +3,7 @@ package com.cybersicilian.exile.rules.realm;
 import com.cybersicilian.exile.rules.realm.event.Apply;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.*;
+import com.cybersicilian.exile.rules.realm.history.Annals;
 import com.cybersicilian.exile.rules.realm.history.History;
 import com.cybersicilian.exile.rules.realm.model.Holding;
 import com.cybersicilian.exile.rules.realm.model.Rank;
