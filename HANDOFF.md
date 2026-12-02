@@ -67,6 +67,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2026-12-02: **Globe shows exports live; a fresh BC2027 world is waiting on Ian.** `tools/globe/preview.html?live` takes each new `worldmap.json` in place (launch entry `globe`, port 8774; run `tools/globe/preview.sh build` first). Ian asked for a new world on seed `BC2027` (level seed 1952937156), surface first; it needs the game slot the playtest server holds (world `playtest-2026-12-02b`, pregenerating, nobody joined), and auto mode denied stopping it. Until then `tools/globe/worldmap.json` is the 05:16 export of that seed (`pack-run/globe-server`), from older code.
+
 2026-12-02: **Bloomwrap prefix verified, brass horn loads** ([#1762](https://github.com/cybersicilian/exilecraft/issues/1762) closed). Two Tinkers GameTest runs after cc00be37 log no `tconstruct:modifiable` tag error; failures went from 22 to 4. The brass horn named `tconstruct:round_plate`, which Neo Tinkers renamed `adze_head`, so its tool definition never loaded (df328d36). What still fails has an issue: [#1839](https://github.com/cybersicilian/exilecraft/issues/1839) (horn and whip tests, two flakes) and [#1149](https://github.com/cybersicilian/exilecraft/issues/1149) (hushed-kill sensor). [#1840](https://github.com/cybersicilian/exilecraft/issues/1840) (gun loot modifiers) was found in the same logs.
 
 2026-12-02: **Sprites to the style guide** ([#1794](https://github.com/cybersicilian/exilecraft/issues/1794)): items, skill and perk icons, Tinkers tools, layered and larger sprites redrawn (to 56c0bdbe); in the package, not seen in a client. What stayed and why is on the issue.
