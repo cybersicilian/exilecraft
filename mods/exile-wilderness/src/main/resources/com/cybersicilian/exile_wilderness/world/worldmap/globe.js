@@ -6,7 +6,7 @@
 "use strict";
 const { $, S, css, store, esc, signed } = WM;
 const PI = Math.PI, TAU = PI * 2, DEG = PI / 180, TERRACE = .22;
-const G = WM.globe = { ex: store.get("g.ex", 2), cut: store.get("g.cut", 0), bearing: store.get("g.bearing", 30), terrace: store.get("g.terrace", true),
+const G = WM.globe = { ex: store.get("g.ex", 2), cut: store.get("g.cut", 0), bearing: store.get("g.bearing", 150), terrace: store.get("g.terrace", true),
   spin: false, az: .5, el: .55, dist: 0, ready: false, data: null };
 let T = null, L = [], dirty = true, running = false, crustStale = false, innerMode = null;
 const pretty = (dim) => dim.split(":").pop().replace(/_/g, " ");

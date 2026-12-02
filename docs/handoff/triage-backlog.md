@@ -1,5 +1,10 @@
 # Triage backlog
 
+## Moved from HANDOFF.md Triage (2026-12-01, capitals pass)
+
+- Agents: [#1644](https://github.com/cybersicilian/exilecraft/issues/1644) medium: give the seven text-only flaws one verb each (or cut them) so the sheet can offer them; done when flaws.json has no inert entry.
+- Agents: [#1640](https://github.com/cybersicilian/exilecraft/issues/1640) medium: the tightening pass's leftovers; done per line.
+
 ## Moved from HANDOFF.md Triage (2026-12-01, Exile AI pass)
 
 - Agents: [#1593](https://github.com/cybersicilian/exilecraft/issues/1593) small: cut the Undergarden Catalysts and portal frame from the ledger, fix the "only way into the Nether" text, regen with the pack index; done when `regen.sh --check` passes.
@@ -14,6 +19,10 @@
 - Agents (one game slot): [#1464](https://github.com/cybersicilian/exilecraft/issues/1464) small: town roads pave, chart and carry travelers on Via Romana in game; done when the issue's four checks are seen.
 - Agents: [#1601](https://github.com/cybersicilian/exilecraft/issues/1601) medium: Exile Lantern lights window geometry by the far world's rules; done as the issue says.
 - Agents: [#1613](https://github.com/cybersicilian/exilecraft/issues/1613) small (no game): sphere primitives in `GlobeMap` (`toSphere`, `arc`, `areaScale`, `stepLen`) with GlobeMapTest cases; then [#1614](https://github.com/cybersicilian/exilecraft/issues/1614) medium (one game slot): spike a density function that samples Tectonic's fields at the sphere point and report its cost; done as each issue says.
+- Agents: [#1593](https://github.com/cybersicilian/exilecraft/issues/1593) small: cut the Undergarden Catalysts and portal frame from the ledger, fix the "only way into the Nether" text, regen with the pack index; done when `regen.sh --check` passes.
+- Agents: [#1510](https://github.com/cybersicilian/exilecraft/issues/1510) small: Apotheosis's 23 gems become minerals (lang, makeup, Opal's XP line); then [#1509](https://github.com/cybersicilian/exilecraft/issues/1509) medium: 56 new gem kinds as data from gems.json; done when each issue's GameTests pass.
+- Agents (one game slot): [#1584](https://github.com/cybersicilian/exilecraft/issues/1584) small: Exile Lens survey finds all eighteen rare dye plants in their biomes and cochineal off the prickly pear; done with screenshots or log lines.
+- Agents (one game slot, Undergarden installed): [#1574](https://github.com/cybersicilian/exilecraft/issues/1574) small: run `GlobeGameTest` (exile-wilderness) and Frontier's `FoundryGameTest`, `DescentDropGameTest`, `FoundryClearingGameTest`, `PortalLockoutGameTest` for #1573-#1575, then walk Descent → Undergarden → its floor → Nether → its floor → Core → the far side; done when they pass and each crossing lands in its lantern hollow.
 
 ## Moved from HANDOFF.md Triage (2026-12-01, Exile Portals spike pass)
 

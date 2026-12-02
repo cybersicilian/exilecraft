@@ -78,8 +78,10 @@ public final class Townsperson {
         skillXp.merge(skill, xp, Long::sum);
     }
 
+    /** What this person feels toward a player: what has happened between them, else a first impression. */
     public int relationship(UUID player) {
-        return relationships.getOrDefault(player, 0);
+        Integer felt = relationships.get(player);
+        return felt != null ? felt : Relationship.firstImpression.of(this, player);
     }
 
     public void feel(UUID player, Relationship.Event event) {

@@ -1,0 +1,16 @@
+{
+  "sources": [
+    {
+      "_comment": "Thin air (#1608, docs/welkin.md): in the Welkin from y 600 up, every hundred blocks higher is one more band of pressure dose. About 21 minutes to pressure sickness in the first band, 3.5 on the tallest summits (six bands); it airs out below the line. Worn air stops it: a diving helmet on a charged backtank (one air a second), a Tinkers tank of oxygen (2 mB a second) or the clearbreath draught. A built, enclosed room keeps it off, and sleeping in one cures it. Wrought bodies never take it; Pressure-shy ones twice as fast.",
+      "sickness": "pressure_sickness",
+      "trigger": "area",
+      "dimension": "exile_wilderness:welkin",
+      "min_y": 600,
+      "band": 100,
+      "room": true,
+      "amount": 0.0008,
+      "protected_by": "#exile_core:air_supplies",
+      "protection": 1.0
+    }
+  ]
+}

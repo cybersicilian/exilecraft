@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.crime;
 import com.cybersicilian.exile.rules.crime.Crime;
 import com.cybersicilian.exile.rules.crime.CrimeKind;
 import com.cybersicilian.exile_core.api.ExileServices;
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.event.CrimeActs;
 import com.cybersicilian.exile_core.event.NicheActs;
@@ -140,7 +141,7 @@ public final class Arson {
     static boolean arsonAt(ServerPlayer p, ServerLevel level, BlockPos pos) {
         if (NicheActs.homeOwnerAt(level, pos).isPresent()) return false;
         if (CrimeActs.inCamp(level, pos)) return true;
-        return ExileServices.crimes().ownerOf(level, pos).map(o -> !o.equals(p.getUUID())).orElse(false);
+        return ExileServices.crimes().ownerOf(level, pos).map(o -> !Characters.is(p, o)).orElse(false);
     }
 
     /**
@@ -151,7 +152,7 @@ public final class Arson {
         if (!arsonAt(p, level, pos)) return false;
         boolean camp = CrimeActs.inCamp(level, pos);
         Optional<UUID> owner = camp ? Optional.empty() : ExileServices.crimes().ownerOf(level, pos);
-        owner.ifPresent(o -> ExileServices.crimes().report(level, pos, Crime.of(CrimeKind.ARSON, p.getUUID(), o, 0),
+        owner.ifPresent(o -> ExileServices.crimes().report(level, pos, Crime.of(CrimeKind.ARSON, Characters.id(p), o, 0),
                 ExileServices.sight().witnesses(level, p, WITNESS_RADIUS).stream().map(LivingEntity::getUUID).toList()));
         if (NicheActs.rationed(p, "arson", ARSON_GAP)) {
             NicheActs.credit(p, CrimeActs.ARSON, BuiltInRegistries.BLOCK.getKey(level.getBlockState(pos).getBlock()), 0);
@@ -173,7 +174,7 @@ public final class Arson {
         wisp.setWaitTime(0);
         wisp.setDuration(SMOULDER_TICKS);
         wisp.setParticle(ParticleTypes.SMOKE);
-        wisp.getPersistentData().putUUID(SMOULDER, p.getUUID());
+        wisp.getPersistentData().putUUID(SMOULDER, Characters.id(p));
         wisp.getPersistentData().putLong(SMOULDER_AT, pos.asLong());
         wisp.getPersistentData().putByte(SMOULDER_FACE, (byte) face.get3DDataValue());
         level.addFreshEntity(wisp);
@@ -196,7 +197,7 @@ public final class Arson {
     static void flame(ServerLevel level, BlockPos pos, Direction face, UUID by) {
         if (!kindling(level, pos, face)) return;
         level.setBlock(pos.relative(face), BaseFireBlock.getState(level, pos.relative(face)), 11);
-        ServerPlayer p = level.getServer().getPlayerList().getPlayer(by);
+        ServerPlayer p = Characters.awake(level.getServer(), by);
         if (p != null && p.level() == level) setAlight(p, level, pos);
     }
 

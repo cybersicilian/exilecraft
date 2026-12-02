@@ -1,11 +1,15 @@
 package com.cybersicilian.exile_frontier.foundry;
 
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import com.mojang.serialization.MapCodec;
 import java.util.EnumMap;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -21,6 +25,7 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -106,6 +111,15 @@ public class CryopodBlock extends BaseEntityBlock {
     protected boolean triggerEvent(BlockState state, Level level, BlockPos pos, int id, int param) {
         BlockEntity be = level.getBlockEntity(pos);
         return be != null && be.triggerEvent(id, param);
+    }
+
+    /** A pod not mid-wake is where one sleeper hands over to another (docs/characters.md): using it opens the register. */
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        BlockPos lower = state.getValue(HALF) == DoubleBlockHalf.LOWER ? pos : pos.below();
+        if (level.getBlockEntity(lower) instanceof CryopodBlockEntity pod && pod.busy()) return InteractionResult.PASS;
+        if (player instanceof ServerPlayer sp) Characters.openRegister(sp);
+        return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
     /** Sets both halves open or shut. */

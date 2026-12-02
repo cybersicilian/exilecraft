@@ -2,7 +2,7 @@ package com.cybersicilian.exile.rules.realm.step;
 
 /** The season's steps, in their fixed order. The ordinal is the step's salt in every dice roll. */
 public enum Step {
-    VITALS, TITHE, OPINION, RELATE, SUCCESSION, UNREST, MATCHMAKING, CLAIMS, WARS, TITLES, FOUNDING, MAKING, TELLING;
+    VITALS, TITHE, OPINION, RELATE, SUCCESSION, UNREST, MATCHMAKING, CLAIMS, WARS, TITLES, FOUNDING, MAKING, PLACES, TELLING;
 
     /** Runs this step against a frozen state; it emits its events into the context. */
     public void run(Ctx x) {
@@ -19,6 +19,7 @@ public enum Step {
             case TITLES -> Titles.run(x);
             case FOUNDING -> Founding.run(x);
             case MAKING -> Making.run(x);
+            case PLACES -> Places.run(x);
             case TELLING -> Telling.run(x);
         }
     }

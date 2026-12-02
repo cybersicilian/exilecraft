@@ -11,6 +11,7 @@ import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.world.CoinItem;
 import com.cybersicilian.exile_commons.world.DailyTick;
 import com.cybersicilian.exile_commons.world.SettlementData;
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.naming.PeopleNames;
 import java.util.HashMap;
 import java.util.List;
@@ -202,7 +203,7 @@ final class MerchantCircuits {
                 RoadsManager.record(level, "merchant_lost", at, Map.of("name", m.name, "to", t.toName), List.of(), false);
             } else {
                 RoadsManager.record(level, "merchant_robbed", at, Map.of("name", m.name, "who",
-                        killer.getGameProfile().getName(), "from", t.fromName, "to", t.toName), List.of(killer.getUUID()), true);
+                        Characters.name(killer), "from", t.fromName, "to", t.toName), List.of(killer.getUUID()), true);
             }
         });
     }
@@ -215,7 +216,7 @@ final class MerchantCircuits {
      */
     static void fillOffers(MinecraftServer server, Merchant m, Traveler t, MerchantOffers offers, @Nullable Player player) {
         SettlementData towns = SettlementData.get(server);
-        double off = player == null ? 0 : MerchantRules.discount(m.regard(player.getUUID()));
+        double off = player == null ? 0 : MerchantRules.discount(m.regard(Characters.id(player)));
         Optional<SettlementData.Town> from = towns.town(t.from);
         for (Map.Entry<String, Integer> c : t.cargo.entrySet()) {
             Optional<Item> item = RoadGoods.INSTANCE.item(c.getKey());
@@ -250,7 +251,7 @@ final class MerchantCircuits {
             RoadGoods.INSTANCE.commodity(result.getItem()).ifPresent(c -> t.take(c, 1));
             if (offer.getCostA().getItem() instanceof CoinItem coin) m.purse += coin.kind.value * offer.getCostA().getCount();
         }
-        if (player != null) m.thank(player.getUUID(), MerchantRules.TRADE_REGARD);
+        if (player != null) m.thank(Characters.id(player), MerchantRules.TRADE_REGARD);
         RoadsData.get(server).setDirty();
     }
 

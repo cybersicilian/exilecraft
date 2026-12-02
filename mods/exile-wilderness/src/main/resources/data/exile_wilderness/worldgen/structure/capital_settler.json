@@ -1,0 +1,10 @@
+{
+  "type": "exile_wilderness:capital",
+  "capital": "settler",
+  "min_radius": 1300,
+  "max_radius": 3100,
+  "biomes": "#minecraft:is_overworld",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

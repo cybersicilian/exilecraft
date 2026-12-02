@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.workshop;
 
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.Workshop;
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import java.util.List;
@@ -25,6 +26,7 @@ public final class Batch {
     private final ResourceLocation recipe;
     private final String domain;
     private final BlockPos table;
+    /** The worker's id ({@link Characters#idOf}): a character's, or a townsperson's own. */
     @Nullable private final UUID worker;
     private final int ticksTotal;
     private int ticksLeft;
@@ -72,8 +74,8 @@ public final class Batch {
         WorkshopRecipes.Recipe r = recipe();
         if (r == null) return List.of();
         List<ItemStack> out = r.results();
-        ServerPlayer p = worker == null ? null : level.getServer().getPlayerList().getPlayer(worker);
-        if (p == null) return out;   // a townsperson's batch, or a worker who left: the products, no share
+        ServerPlayer p = worker == null ? null : Characters.awake(level.getServer(), worker);
+        if (p == null) return out;   // a townsperson's batch, or a worker who left or sleeps: the products, no share
         WorkshopDomains.Domain d = WorkshopDomains.INSTANCE.get(domain);
         if (d.yieldStat() != null && level.random.nextDouble() < ExileSkills.bonus(p, d.yieldStat())) out.get(0).grow(1);
         if (r.perk(WorkshopRecipes.Perk.ONE_MORE, id -> ExileSkills.has(p, id))) out.get(0).grow(1);

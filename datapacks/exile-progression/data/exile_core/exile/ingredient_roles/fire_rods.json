@@ -1,0 +1,18 @@
+{
+  "role": "#exile_core:fire_rods",
+  "stands_for": [
+    "minecraft:blaze_rod",
+    "#c:rods/blaze"
+  ],
+  "recipes": [
+    "*"
+  ],
+  "except": [
+    "minecraft:blaze_powder",
+    "create:crushing/blaze_rod",
+    "minecraft:cutting/blaze_rod",
+    "oritech:grinder/blaze",
+    "oritech:pulverizer/blaze",
+    "handcrafted:blaze_trophy"
+  ]
+}

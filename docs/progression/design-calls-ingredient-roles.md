@@ -28,7 +28,7 @@ recipes where the item does that job.
 table's way for cut parts). Why: the same item does other jobs elsewhere, and a new mod's recipe should not silently
 accept dough where it meant bounce. The cost is that a new mod's glue recipe needs its id added; the checker keeps the
 list honest. The exception: when nearly every use of an item is the one job (string ties, honeycomb waxes, a feather
-fletches), the role takes `*` and an `except` list names the other jobs instead, because a 268-line allowlist would
+fletches), the role takes `*` and an `except` list names the other jobs instead, because a 267-line allowlist would
 hide the eight recipes that matter.
 
 **Call 2. Roads, not tiers.** Members of a role differ by where they come from (a lens: fight, kitchen, husbandry,
@@ -79,7 +79,7 @@ These take `*` with an `except` list (Call 1). Counts are live recipes in the co
 
 | Role | Re-points | Except (another job) | Members |
 | --- | --- | --- | --- |
-| `#exile_core:cordage` | 268 recipes, 281 string and `#c:strings` slots: leads, rope, nets, buntings, lights, bags, saddles, the candle's wick, mesh fences, bound cardboard, Goety's fabrics, MineTorio's wires | wool from string, cobwebs, Botania's mana string and rune of air, Tinkers' string material and the string tool binding, graphite fibre | string, plant cordage (`exile_tinkers:cordage`), twistytwig |
+| `#exile_core:cordage` | 267 recipes, 280 string and `#c:strings` slots: leads, rope, nets, buntings, lights, bags, saddles, the candle's wick, mesh fences, bound cardboard, Goety's fabrics, MineTorio's wires | wool from string, cobwebs, Botania's mana string and rune of air, Tinkers' string material and the string tool binding, graphite fibre | string, plant cordage (`exile_tinkers:cordage`), twistytwig |
 | `#c:wax` | 165 recipes: waxed copper, bronze, corundum and pantograph parts, candle holders, the keg, Tinkers' blunted, the cheese-wheel coat | hives, apiaries, the beeshelf, the robo-bee, the honeycomb block, honey agglomeratio, palm bars, Apothic's cobweb | honeycomb, tallow, beeswax, wicked wax |
 | `#c:feathers` | 40 recipes: quills, books, brushes, cushions, lures, the arrow, air reagents (Ars glyphs, Botania's rune of air) | the feather block (it uncrafts to feathers) | feather, raven, emu, roadrunner, penguin and Ignathos feathers |
 
@@ -113,10 +113,11 @@ Every high-demand ingredient was read for "does it do one job here, and does the
 | Honeycomb: wax | Built (wax) |
 | Feather: fletch, quill | Built (feathers) |
 | Blaze powder in WP rounds | Built (phosphorus) |
-| Sugar: sweeten | Maple syrup to sugar built; a full sweetener role is Ian's ([#1666](https://github.com/cybersicilian/exilecraft/issues/1666)) |
-| Glowstone dust: light | Ian's: it crosses the Nether gate ([#1666](https://github.com/cybersicilian/exilecraft/issues/1666)) |
-| Blaze rod and powder, ghast tear, nether wart, echo shard, shulker shell | Ian's: each is an act's gate ([#1666](https://github.com/cybersicilian/exilecraft/issues/1666)) |
-| Paper: write on | Left: five upstream roads already; hide parchment is an option in #1666 |
+| Sugar: sweeten | Built (maple syrup to sugar; sweeteners, Ian) |
+| Glowstone dust: light | Built (luminants, Ian); the lights' acts wait on [#1675](https://github.com/cybersicilian/exilecraft/issues/1675) |
+| Blaze rod and powder, ghast tear, nether wart, echo shard | Built (Ian): fire rods, fire reagents, the Ara Vitae's tear, ergot, Goety's brazier |
+| Shulker shell | Left: fix the end fluid cannon's act instead ([#1652](https://github.com/cybersicilian/exilecraft/issues/1652)) |
+| Paper: write on | Built (parchment, Ian) |
 | Book, bowl, glass bottle | Left: the second road is upstream (three bindings, clay), and returned containers would launder |
 | Gunpowder | Left: creeper, zinc washing and the chemistry mixer already |
 | Snowball, ice | Left: Act 0 and cheap; coolers should test temperature, not take a tag |
@@ -127,3 +128,40 @@ Found on the way, filed: cooking-oil tags and the two fish oils
 ([#1650](https://github.com/cybersicilian/exilecraft/issues/1650)), the two saltpeters
 ([#1651](https://github.com/cybersicilian/exilecraft/issues/1651)), and recipes ledgered before their reagent's act
 ([#1652](https://github.com/cybersicilian/exilecraft/issues/1652)).
+
+## Ian's answers ([#1666](https://github.com/cybersicilian/exilecraft/issues/1666), 2026-12-01)
+
+Ian took every road the survey offered, including those across a gate: lights without glowstone, a second road to
+blaze rods and powder, ghast tears, nether wart and echo shards, and the three new roads (sweeteners, parchment, agar).
+
+| Role | Re-points | Except | Members (road, act) |
+| --- | --- | --- | --- |
+| `#exile_core:luminants` | 93 lighting recipes (allowlist: Macaw's lights, string lights, frontlights, Quark lamps, fairy lights, glimmering flowers, lumen paintballs, glow foci) | everything else: the glowstone block, AE2 parts, foci, food | glowstone dust (Nether, 4), phosphorus dust (the retort, 2), glow ink (glow squids, 1) |
+| `#exile_core:fire_reagents` | 38 blaze-powder recipes: hellshelves, tomes, the heating cask, fire charges, magma cream, flares, fiery foods | eyes of ender (the Sealed Gate finder stays Act 4) | blaze powder (4), fire essence (Ars, mana pool over magma, 3) |
+| `#exile_core:fire_rods` | 123 blaze-rod recipes: Rails' 68 boilers, frontlights, Ars glyphs, Apothic tomes, Goety foci | grinding a rod to powder, the blaze trophy | blaze rod (Nether fortresses, 4), scorchsteel ingot (the Foundry Keeper, 4) |
+| `#exile_core:brewing_fungi` | 17 recipes: Brewin's ferments, stews, Goety's rituals and warts | the wart block, red nether bricks, compressed sacks, nether agglomeratio | nether wart (fortress gardens, 4), ergot (ripe wheat, 0) |
+| `#exile_core:sweeteners` | 364 sugar recipes | speed reagents, chemistry, sugar as material, brown sugar's own recipes | sugar, honey droplet (apiary, 2), brown sugar |
+| `#exile_core:writing_surfaces` | 261 recipes: scrolls, maps, books, blueprints, charters, ID cards, filters, calendars | paper as material (lanterns, wrappers, walls) is outside the allowlist | paper, parchment (raw hide and slaked lime, 0) |
+| `#exile_core:gelling_agents` | (above) | | adds agar (three kelp in the cooking pot, 1) |
+
+**Call 13. Lights take any luminant.** Phosphorus is the chemistry road, glow ink the sea's. The glowstone block stays
+glowstone (dust to block to dust would launder the Nether). The lights' ledger rows are generated from their inputs by
+tooling that does not apply roles yet, so they keep Act 4 and Construction 22 until
+[#1675](https://github.com/cybersicilian/exilecraft/issues/1675) teaches it; in game the workbench level still gates them till then.
+
+**Call 14. Two fire roads, split by job.** Powder kindles and heats; fire essence (Act 3, magic) stands in. Rods are
+heating elements and focus cores; scorchsteel from the Foundry Keeper stands in, so the road is the overworld boss of
+the same act, not an earlier one. Eyes of ender stay blaze powder: they find the Sealed Gate, Act 4's way forward.
+
+**Call 15. The blood mage weeps ghast tears.** The Ara Vitae, tier 2, turns a phantom membrane into a ghast tear for
+2,000 LP (Act 5). It makes the real item, so all 26 uses take it with no role.
+
+**Call 16. Ergot for wart.** Ripe wheat drops ergot one harvest in 25 (`exile_core:ergot` loot modifier). It is the
+brewing fungus of folk medicine and the poisoner's grain: it stands in wherever wart is brewed, fermented or cooked.
+
+**Call 17. Goety's brazier makes echo shards from Act 5.** Its recipe took a sculk sensor (Act 6), which made it no
+road at all; a goat horn (Act 3) carries the echo instead. Echo shards now open at Act 5 (Ian accepted that the
+Warden's act loses some of its material).
+
+**Call 18. Parchment and agar.** Parchment is a raw hide and slaked lime, three sheets (the lime road of the Chemist's
+lab). Agar is three kelp boiled in the pot, two bars. Both are new Exile Core items with one role each.

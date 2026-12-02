@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.compat;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.character.Characters;
 import java.lang.reflect.Method;
 import java.util.IdentityHashMap;
 import java.util.Map;
@@ -72,13 +73,13 @@ public final class MachineRuns {
      * A machine with no recipes did its job (#1378): its owner's one first run of it pays, under
      * {@code exile_core:first_run/<namespace>/<block>}. Returns whether nothing is left to try on this block entity
      * (paid, owned by nobody, or not a server machine), so a hook on a ticking path can stop calling; false while the
-     * owner is offline.
+     * owner is offline or asleep.
      */
     public static boolean worked(BlockEntity be) {
         if (!(be.getLevel() instanceof ServerLevel level)) return true;
         BlockEntity owned = owned(level, be);
         if (owned == null) return true;
-        if (level.getServer().getPlayerList().getPlayer(owned.getData(CompatAttachments.MACHINE_OWNER)) == null) return false;
+        if (Characters.awake(level.getServer(), owned.getData(CompatAttachments.MACHINE_OWNER)) == null) return false;
         ResourceLocation block = BuiltInRegistries.BLOCK.getKey(owned.getBlockState().getBlock());
         MachineBuilding.firstRun(level, owned.getBlockPos(), ResourceLocation.fromNamespaceAndPath(
                 ExileCore.MODID, "first_run/" + block.getNamespace() + "/" + block.getPath()));

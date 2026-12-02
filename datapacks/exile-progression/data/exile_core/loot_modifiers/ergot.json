@@ -1,0 +1,22 @@
+{
+  "type": "mantle:add_entry",
+  "conditions": [
+    {
+      "condition": "minecraft:block_state_property",
+      "block": "minecraft:wheat",
+      "properties": {
+        "age": "7"
+      }
+    },
+    {
+      "condition": "minecraft:random_chance",
+      "chance": 0.04
+    }
+  ],
+  "entry": {
+    "type": "minecraft:item",
+    "name": "exile_core:ergot"
+  },
+  "functions": [],
+  "post_conditions": []
+}

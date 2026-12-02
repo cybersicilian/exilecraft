@@ -20,8 +20,9 @@ public enum Sickness {
     /** A dose from fission without shielding (Oritech's reactor, #875). Cured by its own brew, the iodine draught
      *  (Alchemy, #1037), not a town healer. Slows healing, drains stamina, turns the stomach. */
     RADIATION_SICKNESS(Source.RADIATION, Cure.IODINE_DRAUGHT, true, true, false, true),
-    /** The Deep's pressure (#1170): long under deep water, worse in the dark. Cured by sleeping in a sealed room
-     *  (homes; the diving bell's recompression), not by any brew. Slows you and drains stamina. */
+    /** The Deep's pressure (#1170): long under deep water, worse in the dark; and the Welkin's thin air (#1608), worse
+     *  each hundred blocks above y 600. Cured by sleeping in a sealed room (homes; the diving bell's recompression),
+     *  not by any brew. Slows you and drains stamina. */
     PRESSURE_SICKNESS(Source.DEPTH, Cure.SEALED_ROOM_BED, false, true, true, false);
 
     /** Where a sickness comes from. */

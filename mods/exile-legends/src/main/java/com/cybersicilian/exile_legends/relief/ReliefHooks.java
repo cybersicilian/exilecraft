@@ -6,6 +6,7 @@ import com.cybersicilian.exile_commons.town.TownEvents;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile_commons.world.DailyTick;
 import com.cybersicilian.exile_commons.world.SettlementData;
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Words;
 import com.cybersicilian.exile_core.world.weather.WeatherEvents;
 import com.cybersicilian.exile_legends.folk.Folk;
@@ -191,8 +192,8 @@ public final class ReliefHooks implements TownEvents.Listener {
     static String names(MinecraftServer server, List<UUID> people) {
         List<String> out = new ArrayList<>();
         for (UUID u : people) {
-            ServerPlayer online = server.getPlayerList().getPlayer(u);
-            String name = online != null ? online.getGameProfile().getName()
+            ServerPlayer online = Characters.awake(server, u);
+            String name = online != null ? Characters.name(online)
                     : server.getProfileCache() == null ? null
                     : server.getProfileCache().get(u).map(GameProfile::getName).orElse(null);
             out.add(name == null ? "a traveller" : name);

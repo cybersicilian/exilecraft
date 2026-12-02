@@ -5,10 +5,12 @@ import com.cybersicilian.exile.rules.realm.TurnConfig;
 import com.cybersicilian.exile.rules.realm.calc.Dice;
 import com.cybersicilian.exile.rules.realm.calc.Geo;
 import com.cybersicilian.exile.rules.realm.calc.Settling;
+import com.cybersicilian.exile.rules.realm.event.Cause;
 import com.cybersicilian.exile.rules.realm.model.*;
 import com.cybersicilian.exile.rules.realm.model.Ids.*;
 import com.cybersicilian.exile.rules.realm.people.Culture;
 import com.cybersicilian.exile.rules.realm.people.TraitTag;
+import com.cybersicilian.exile.rules.realm.world.Feature;
 import com.cybersicilian.exile.rules.realm.world.Land;
 import com.cybersicilian.exile.rules.realm.world.TieView;
 import com.cybersicilian.exile.rules.realm.world.TownView;
@@ -19,7 +21,9 @@ import java.util.*;
 /**
  * The first page of history: the fixed de jure map, then founding houses (no two of one name), each a named ruling
  * couple with a few named children holding one barony (landless peoples get a small order and no land), and the
- * towns on their seats. {@link #seats} chooses those seats by what each people wants of the land.
+ * towns on their seats. {@link #seats} chooses those seats by what each people wants of the land. The first sites
+ * stand where the history starts: each seat at the slot its people like best (and a mine when that is an ore body),
+ * and each order's house at the best site left for it.
  */
 public final class Genesis {
     private static final int STEP = 97;
@@ -90,9 +94,11 @@ public final class Genesis {
         List<House> houses = new ArrayList<>();
         List<Person> people = new ArrayList<>();
         Set<String> used = new HashSet<>();
+        List<HouseId> ids = new ArrayList<>();
         for (Founder f : founders) {
             Culture cu = c.culture(f.culture());
             HouseId hid = new HouseId(next[0]++);
+            ids.add(hid);
             int pick = Dice.pick(seed, 0, STEP, hid.v(), 1, Math.max(1, cu.names().houses().size()));
             String key = cu.names().houseKey(pick, used);
             used.add(key);
@@ -122,8 +128,44 @@ public final class Genesis {
             holdings.add(new Holding(new HoldingId(next[0]++), Rank.BARONY, List.of(f.seat()), Optional.empty(),
                     Optional.of(ruler.id()), cu.id(), 0, 0, 0, 100, false, 0));
         }
+        List<Site> sites = sites(lands, founders, ids, c, next);
         return new RealmState(RealmVersion.CURRENT, 0, next[0], holdings, houses, people, List.of(), List.of(),
-                List.of(), List.of(), List.of(), List.of(), List.of(), dj).checkSorted();
+                List.of(), List.of(), List.of(), List.of(), List.of(), sites, dj).checkSorted();
+    }
+
+    /** The sites standing at genesis: seats (and their mines), then the orders' houses on lands no seat took. */
+    private static List<Site> sites(List<Land> lands, List<Founder> founders, List<HouseId> ids, TurnConfig c,
+                                    int[] next) {
+        Geo geo = Geo.of(lands);
+        List<Site> out = new ArrayList<>();
+        Set<LandId> seated = new HashSet<>();
+        for (int i = 0; i < founders.size(); i++) {
+            Founder f = founders.get(i);
+            Culture cu = c.culture(f.culture());
+            if (!cu.landed() || f.seat().equals(LandId.NONE)) continue;
+            seated.add(f.seat());
+            Land land = geo.land(f.seat());
+            Optional<Land.SiteSlot> slot = Settling.bestSlot(cu, land);
+            Optional<Integer> feature = slot.flatMap(Land.SiteSlot::feature);
+            Optional<HouseId> house = Optional.of(ids.get(i));
+            out.add(new Site.Plan(Site.Kind.SEAT, land.id(), slot.map(Land.SiteSlot::index), feature, cu.id(), house)
+                    .make(new SiteId(next[0]++), Cause.GENESIS));
+            if (feature.map(x -> land.feature(x).is(Feature.Kind.ORE)).orElse(false)) {
+                out.add(new Site.Plan(Site.Kind.MINE, land.id(), Optional.empty(), feature, cu.id(), house)
+                        .make(new SiteId(next[0]++), Cause.GENESIS));
+            }
+        }
+        for (int i = 0; i < founders.size(); i++) {
+            Culture cu = c.culture(founders.get(i).culture());
+            if (cu.landed()) continue;
+            List<Land> open = lands.stream().filter(l -> !seated.contains(l.id())).toList();
+            Optional<Settling.Site> best = Settling.best(cu, open);
+            if (best.isEmpty()) continue;
+            seated.add(best.get().land().id());
+            out.add(new Site.Plan(Site.Kind.ORDER_HOUSE, best.get().land().id(), Optional.of(best.get().slot().index()),
+                    best.get().slot().feature(), cu.id(), Optional.of(ids.get(i))).make(new SiteId(next[0]++), Cause.GENESIS));
+        }
+        return out;
     }
 
     /** A founding member, named apart from the rest of the house ({@code names} so far). */
