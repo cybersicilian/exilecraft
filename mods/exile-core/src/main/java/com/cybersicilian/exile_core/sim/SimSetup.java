@@ -1,0 +1,68 @@
+package com.cybersicilian.exile_core.sim;
+
+import com.cybersicilian.exile.rules.sim.SimClient;
+import com.cybersicilian.exile.rules.sim.SimService;
+import com.cybersicilian.exile.rules.sim.SpacetimeLink;
+import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.api.ExileServices;
+import net.minecraft.server.MinecraftServer;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.config.ModConfig;
+import net.neoforged.neoforge.common.ModConfigSpec;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+
+/**
+ * Installs the link to the simulation as {@code ExileServices.sim()} while a server runs, dedicated or integrated
+ * (docs/spacetime.md). Its thread does the asking; a tick only takes in what has come back ({@link SimEvents}). With no
+ * address in {@code config/exile_core-sim.toml} the link is off.
+ */
+public final class SimSetup {
+    private static final long RETRY_MS = 1_000;
+    private static final ModConfigSpec.ConfigValue<String> URL;
+    private static final ModConfigSpec.ConfigValue<String> DATABASE;
+    private static final ModConfigSpec SPEC;
+
+    static {
+        ModConfigSpec.Builder b = new ModConfigSpec.Builder();
+        URL = b.comment("The SpacetimeDB server the world's politics and history live on, such as http://127.0.0.1:3198",
+                "(libs/exile-sim/module/local.sh). Blank: no simulation.").define("url", "");
+        DATABASE = b.define("database", "exile-sim");
+        SPEC = b.build();
+    }
+
+    private static SimClient live;
+
+    private SimSetup() {
+    }
+
+    public static void init(ModContainer container) {
+        container.registerConfig(ModConfig.Type.COMMON, SPEC, "exile_core-sim.toml");
+        NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> start(e.getServer()));
+        NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post e) -> {
+            if (live != null) live.poll(SimEvents.on(e.getServer()));
+        });
+        NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> stop());
+    }
+
+    private static void start(MinecraftServer server) {
+        stop();
+        String url = URL.get().strip();
+        String database = DATABASE.get().strip();
+        if (url.isEmpty()) return;
+        SimData data = SimData.get(server);
+        live = new SimClient(token -> new SpacetimeLink(url, database, token), data.last(), ExileCore.LOGGER::warn, RETRY_MS);
+        data.follow(live);
+        ExileServices.installSim(live);
+    }
+
+    /** The world is saved by now. */
+    private static void stop() {
+        SimClient old = live;
+        live = null;
+        ExileServices.installSim(SimService.NONE);
+        if (old != null) old.close();
+    }
+}
