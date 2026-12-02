@@ -337,6 +337,25 @@ it, and its other end acts on it every season.
 each other's traits: a just reeve cools to a cruel player, a crafty one warms. Talk and rumours say it. A weightier
 deed replaces it.
 
+**Built ([#1696](https://github.com/cybersicilian/exilecraft/issues/1696), `story`; pure rules, play not wired).**
+`Bonds.after` reads a player's ties off the ending they chose, which already says whose standing it moves. Standing
+gained with a house warms its ruler; standing lost cools them. A house's title above friend, other than a town's reeve,
+swears the player to its ruler. A figure slain cools their successor, and leaves no new tie to the slain. Each figure
+takes the ending's strongest effect once. Warmth makes a friend, reconciles a rival and cools a nemesis to a rival; coldness
+makes a rival, turns a friend into one, and a rival wronged again into a nemesis. Wronging a figure the player is sworn
+to is a deed of its own (`OATH_BROKEN`). A `Bond` is one per pair and remembers the questline, ending and turn that made
+it; a deed that only confirms it leaves it as it was. Couple, mentor and apprentice come from Legends and deeds leave
+them be until they wrong one. A `Renown` tallies a player's deeds and holds the heaviest `Epithet` the tally has met
+(`Epithet.defaults()`, eleven names); a lighter or equal one never replaces it. An epithet carries `TraitTag`s, and
+`regard` reads it by `TraitTag.affinity`, the same sum the realm's `Opinion` uses between figures. `Director.planFor`
+plans for one player: a lead with their ties in the cast weighs `tieWeight` (30) more for a friend asking or fallen, or
+a rival to act against, and a third of it for any other tie; an open witness becomes a third house's ruler they
+know, a friend first. With no ties it plans as `plan` does. Over one 300-year history, six ties made of friends and rivals
+among the leads the plain plan passed over raise questlines with one of them asking or opposed from 9 to 11; over
+another, each of 20 rulers, as a friend, is the witness in every open investigation outside their house. Play keeps
+the ties and names the epithet in
+[#1716](https://github.com/cybersicilian/exilecraft/issues/1716).
+
 ### Events
 
 An event is typed, cites the facts it rests on, and offers one choice by a verb the pack has.
@@ -514,7 +533,8 @@ wired in.
    landed 2026-12-01 (§ When the cast dies, Built).
 8. **Relationships with players**: Legends ties with a player's end, formed from deeds; earned epithets. Done when
    ties form from deeds and the director casts a player's friends and rivals.
-   [#1696](https://github.com/cybersicilian/exilecraft/issues/1696)
+   [#1696](https://github.com/cybersicilian/exilecraft/issues/1696), pure rules landed 2026-12-01 (§ Relationships,
+   Built); play is [#1716](https://github.com/cybersicilian/exilecraft/issues/1716)
 9. **Plots and secrets** (realm R1b): among figures and on players, a sign before every strike. Done when a seeded
    history shows plots found and resolved and the director opens Investigations from them.
    [#1697](https://github.com/cybersicilian/exilecraft/issues/1697), landed 2026-12-01 (§ Events, Built).

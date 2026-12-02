@@ -83,12 +83,7 @@ final class Opinion {
 
     /** Shared leanings minus clashing ones, -2..2. */
     static int affinity(Person a, Person b) {
-        int score = 0;
-        for (TraitTag tag : a.traits()) {
-            if (b.has(tag)) score++;
-            else if (tag.opposite() != tag && b.has(tag.opposite())) score--;
-        }
-        return Math.max(-2, Math.min(2, score));
+        return TraitTag.affinity(a.traits(), b.traits());
     }
 
     /** Close kin (parent, child, sibling, spouse) or married into each other's house; a distant cousin is not. */
