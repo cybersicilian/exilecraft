@@ -102,6 +102,12 @@ a.ok("turn", wid, n + 2, report)
 assert a.rows("my_seasons")[0]["events"] == second[0]["events"]
 for k in range(3, 13):
     a.ok("turn", wid, n + k, "")
+a.ok("do_deed", wid, "deed-1", order)  # retry after the eight-turn rewind window
+a.ok("turn", wid, n + 13, "")
+late_retry = a.rows("my_seasons")[0]["events"]
+a.ok("open", wid, n + 12)
+a.ok("turn", wid, n + 13, "")
+assert a.rows("my_seasons")[0]["events"] == late_retry, "an old deed was applied again"
 print("too old a save:", a.refused("open", wid, n))
 print("a save ahead of the ledger:", a.refused("open", wid, n + 99))
 a.ok("open", wid, n + 4)
