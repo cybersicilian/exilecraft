@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 23:41 MST, by local-agent-mode-eng-journal: Fleshed out three lanes with subagents (Ian's ask), in commits 3d425296 and 75713b17. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-03 06:54 MST, by codex-mcp-client: Split #1745's seven unobserved client checks into individual issues; no client could start because the sandbox denied the Gradle wrapper lock. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Ian's local checkout: `~/Documents/Projects/exilecraft`. The old `~/Documents/Projects/friendsgiving-mc-27` path is a symlink to it (moved 2026-11-30), so older worktrees and scripts still resolve. Modlab workspace: `~/Documents/Projects/modlab`.
 
 ## Current state
+
+2026-12-03: #1745 was split into seven client-acceptance issues, [#1931](https://github.com/cybersicilian/exilecraft/issues/1931)–[#1937](https://github.com/cybersicilian/exilecraft/issues/1937). No checks were observed: this session's sandbox denied the Gradle wrapper lock before launch, and no Minecraft window was available.
 
 2026-12-02: **NPC, CK3 (economy and diplomacy) and tower-defence lanes: four plans, four slices; compiled, not seen** (Ian: "flesh out the NPC mechanics, the CK3 mechanics, and the tower defense mechanics"; then economy and diplomacy over internal affairs, and the Command Post as an Anno-like seat). Plans in `docs/plans/` (npc-deepening, realm-politics-deepening, tower-defence-deepening, command-post-rts). Slices: word gets around ([#1928](https://github.com/cybersicilian/exilecraft/issues/1928)), the realms' law on the roads (tolls by standing, shut at war or embargo, in Commons' daily trade; [#1914](https://github.com/cybersicilian/exilecraft/issues/1914)), the muster reads the walls ([#1929](https://github.com/cybersicilian/exilecraft/issues/1929)) and the plan table in the Command Post ([#1930](https://github.com/cybersicilian/exilecraft/issues/1930)). Their modules build and their tests pass in a copy of HEAD plus these files (the shared tree's Commons fails on another session's `law/watch/Cells.java`); `WallSurveyGameTest` and `PlanGameTest` unrun. The court docket, built then parked, is on [#1927](https://github.com/cybersicilian/exilecraft/issues/1927).
 
@@ -180,7 +182,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - [#1740](https://github.com/cybersicilian/exilecraft/issues/1740) Softer fights, lighter pain and medicine effects (First Aid at 30%, bc755d6c), and Bravery: first client look, strengths, GameTests.
 - [#1741](https://github.com/cybersicilian/exilecraft/issues/1741) The Caretaker in the Wake Hall: first client look.
 - [#1746](https://github.com/cybersicilian/exilecraft/issues/1746) A mock player in a GameTest fails on `Characters.onName`.
-- [#1745](https://github.com/cybersicilian/exilecraft/issues/1745) Buff tray, purse and tabs on the inventory: first client look.
+- Buff tray, purse and tabs: client checks remain in [#1931](https://github.com/cybersicilian/exilecraft/issues/1931), [#1932](https://github.com/cybersicilian/exilecraft/issues/1932), [#1933](https://github.com/cybersicilian/exilecraft/issues/1933), [#1934](https://github.com/cybersicilian/exilecraft/issues/1934), [#1935](https://github.com/cybersicilian/exilecraft/issues/1935), [#1936](https://github.com/cybersicilian/exilecraft/issues/1936), and [#1937](https://github.com/cybersicilian/exilecraft/issues/1937).
 - [#1795](https://github.com/cybersicilian/exilecraft/issues/1795) The inventory panel at the height of its open rows: first client look.
 - [#1769](https://github.com/cybersicilian/exilecraft/issues/1769) The dusk look: what is left to see. [#1816](https://github.com/cybersicilian/exilecraft/issues/1816) Level-up banners, skill XP rows: client look. [#1768](https://github.com/cybersicilian/exilecraft/issues/1768) Queued Lens tours share one args file.
 - [#1737](https://github.com/cybersicilian/exilecraft/issues/1737) The card rack and tally board in the world: first client look (part of #38).
@@ -263,12 +265,9 @@ Older backlog (8 GB and performance, Lantern, pruning, Wake Hall, factory and po
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-03 06:54 MST** · codex-mcp-client · `h-f84226` — Split #1745's seven unobserved client checks into individual issues; no client could start because the sandbox denied the Gradle wrapper lock. **Next:** Run full-pack client acceptance in #1931 through #1937 with the shared game slot. **Issues:** opened #1931, #1932, #1933, #1934, #1935, #1936, #1937; closed #1745.
 - **2026-12-02 23:41 MST** · local-agent-mode-eng-journal · `h-a5972b` — Fleshed out three lanes with subagents (Ian's ask), in commits 3d425296 and 75713b17. **Next:** Agents: #1906, raider roles act on any mob (code only, JUnit plus GameTests written); then #1922, alarm states and the rally point. **Issues:** opened #1898, #1899, #1900, #1901, #1902, #1903, #1904, #1905, #1906, #1907, #1908, #1909, #1910, #1911, #1912, #1913, #1914, #1915, #1916, #1917, #1918, #1919, #1920, #1921, #1922, #1923, #1924, #1925, #1926, #1927, #1928, #1929, #1930.
 - **2026-12-02 23:30 MST** · local-agent-mode-eng-journal · `h-7e73ad` — The Acts 0-3 advancements are now checked by a run (6c86522b). **Next:** #1251: one client look (checklist, Wayfinder step, Awake/Stockpile visible, Act 1 opens, Bellbronze drops).
-- **2026-12-02 23:22 MST** · local-agent-mode-eng-journal · `h-aba1bf` — The Sunken Foundry's surroundings are now the Grove of Einhar, the first "privileged place" (c894ee06). **Next:** #1897: walk the Grove on a new world (best together with #1891's Foundry boot), run EinharsGroveGameTest and FoundingRecordTest once Commons compiles again. **Issues:** opened #1897.
-- **2026-12-02 22:44 MST** · local-agent-mode-eng-journal · `h-bffc55` — Acts 0-3 advancements made useful and guiding (2f48b820). **Next:** #1251: on a fresh world, earn Landfall through Charcoal, Inlay and Clay, see the +/x checklist and the Wayfinder's step, open Act 1 and see the Tolling Ring drop Bellbronze (one game slot). **Issues:** opened #1895, #1896.
-- **2026-12-02 21:40 MST** · local-agent-mode-eng-journal · `h-3862e4` — Molten metal and the Foundry's automata (Ian: "add some of the molten fluid and create animatronics"). **Next:** #1891: look at a new world's Foundry in a client by the issue's list, now including the molten pits, pouring ladles and striking jacks (one game slot).
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
