@@ -1046,8 +1046,6 @@
   "exile_core.purse.title": "Purse: %s",
   "exile_core.purse.take": "Click a bead to take one out (shift: ten)",
   "exile_core.purse.put": "Click with beads to put them back",
-  "exile_core.coins.added": "Added %s to %s's purse (now %s)",
-  "exile_core.coins.added_many": "Added %s to %s purses",
   "gamerule.exileAdrenaline": "Adrenaline meter in boss fights",
   "exile_core.crafting.batch_done": "Worked %s in one sitting.",
   "exile_core.crafting.batch_none": "Nothing in reach for another batch.",
