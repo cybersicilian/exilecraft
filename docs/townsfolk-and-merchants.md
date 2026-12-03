@@ -121,6 +121,33 @@ llamas (`MerchantCircuits.replaceWanderingTraders`).
 On the road and at the square a merchant is a `Traveler` leg (a stay is a leg that starts and ends at the square),
 so the existing walker machinery shows them when a player is near, and nothing ticks for them otherwise.
 
+## Word gets around
+
+Built 2026-12-02 (compiled and unit-tested, not booted). What a character does to a townsperson, or to their whole town,
+is known, said and passed on, the way Skyrim's folk mention your deeds and Dwarf Fortress's pass on news. Plan for the
+rest of the townsfolk work: [plans/npc-deepening.md](plans/npc-deepening.md).
+
+- **Every deed is witnessed.** `Townsperson.feel` (a gift, a courting walk, a work order done, a town defended or fed,
+  a job left undone, a theft, a parting, a killing on the road) tells Commons' `Relationship.witness`. Legends keeps
+  each deed that moved regard by 3 or more as a word on the one who felt it: who did it (the character, never the
+  account), what, to whom, in which town, on which day. A sale is not news.
+- **Kin and friends hear it the next day**, wherever they live: a couple, parents, children, brothers and sisters
+  (the family tree), friends, mentors and apprentices. They tell theirs the day after, and it goes no further. Rivals
+  tell each other nothing. A deed is passed on for a week and known for four weeks; each person holds 16.
+- **Hearing moves regard.** Kin carry half of what the deed did to the one it was done to, friends a third, word of
+  word half again. Hearsay alone never takes regard more than 25 from the first impression, and never pulls back
+  what deeds earned. A whole town's deed is not told to those who were there.
+- **They say it to you.** Talking to someone (a plain use, or Chat) brings the word they hold about your character
+  that they haven't said yet, the weightiest first, once each: first-hand ("You stood by us when it counted.") or
+  heard ("Word is you were good to Mara Reed."). Then what is on their mind, as before.
+
+Code: `libs/exile-rules` `folk/Grapevine` and `Word` (`GrapevineTest`); Legends `folk/WordHooks` (`WordHooksTest`),
+words saved on each folk record; lines `exile_legends.word.<deed>.done|heard`.
+
+Not yet: crimes the law lane records (`law/Witnesses`, `pickpocket/PickpocketGrudge`) set regard directly, so they
+don't become word until those call `Relationship.witness.felt(person, character, Relationship.Event.THEFT)` after
+their own change. Merchants don't carry word between towns yet.
+
 ## Not done
 
 - Not yet seen in a client with the pack (#25): the day, sleeping, guards fighting, merchants at a square.

@@ -7,6 +7,7 @@ import com.cybersicilian.exile_command.logic.Territory;
 import com.cybersicilian.exile_command.logic.Stance;
 import com.cybersicilian.exile_command.order.OrderKind;
 import com.cybersicilian.exile_command.order.Orders;
+import com.cybersicilian.exile_command.post.Planning;
 import com.cybersicilian.exile_command.post.PostRules;
 import com.cybersicilian.exile_command.post.Sessions;
 import com.cybersicilian.exile_command.role.RoleKind;
@@ -25,12 +26,13 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
+import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 /**
  * The view's messages. Server to client: open and close the view, the units in sight (every 10 ticks), the town line
- * (every 40), the town's squads, and an under-attack alert. Client to server: leave the view, an order, a role change
- * and a squad change.
+ * and the planned spots (every 40), the town's squads, and an under-attack alert. Client to server: leave the view, an
+ * order, a role change, a squad change and a planned wall.
  */
 public final class CommandNetwork {
     private static final StreamCodec<ByteBuf, Stance> STANCE = ByteBufCodecs.idMapper(i -> Stance.values()[i], Stance::ordinal);
@@ -120,16 +122,50 @@ public final class CommandNetwork {
         }
     }
 
-    /** Server to client: blocks waiting to be put back around the post, and what the stores lack to do it. */
-    public record Town(int repairs, Map<ResourceLocation, Integer> lacking) implements CustomPacketPayload {
+    /**
+     * Server to client: blocks waiting to be put back around the post, planned blocks waiting to be raised, what the
+     * stores lack for either, and the plannable blocks the stores hold (the plan table's palette).
+     */
+    public record Town(int repairs, int planned, Map<ResourceLocation, Integer> lacking, Map<ResourceLocation, Integer> palette)
+            implements CustomPacketPayload {
         public static final Type<Town> TYPE = new Type<>(ExileCommand.id("town"));
+        private static final StreamCodec<ByteBuf, Map<ResourceLocation, Integer>> COUNTS =
+                ByteBufCodecs.map(java.util.LinkedHashMap::new, ResourceLocation.STREAM_CODEC, ByteBufCodecs.VAR_INT, 64);
         public static final StreamCodec<ByteBuf, Town> CODEC = StreamCodec.composite(
-                ByteBufCodecs.VAR_INT, Town::repairs,
-                ByteBufCodecs.map(java.util.HashMap::new, ResourceLocation.STREAM_CODEC, ByteBufCodecs.VAR_INT, 64), Town::lacking,
-                Town::new);
+                ByteBufCodecs.VAR_INT, Town::repairs, ByteBufCodecs.VAR_INT, Town::planned,
+                COUNTS, Town::lacking, COUNTS, Town::palette, Town::new);
 
         @Override
         public Type<Town> type() {
+            return TYPE;
+        }
+    }
+
+    /** Server to client: the planned spots round the post (packed positions), for the view's outlines. */
+    public record PlanSpots(List<Long> spots) implements CustomPacketPayload {
+        public static final Type<PlanSpots> TYPE = new Type<>(ExileCommand.id("plan_spots"));
+        public static final StreamCodec<ByteBuf, PlanSpots> CODEC =
+                ByteBufCodecs.VAR_LONG.apply(ByteBufCodecs.list(Planning.MAX_SPOTS)).map(PlanSpots::new, PlanSpots::spots);
+
+        @Override
+        public Type<PlanSpots> type() {
+            return TYPE;
+        }
+    }
+
+    /**
+     * Client to server: plan a wall of {@code item}'s block, {@code height} high, along the ground from {@code from} to
+     * {@code to}; or, with {@code erase}, strike off the plans along it.
+     */
+    public record PlanWall(BlockPos from, BlockPos to, int height, ResourceLocation item, boolean erase)
+            implements CustomPacketPayload {
+        public static final Type<PlanWall> TYPE = new Type<>(ExileCommand.id("plan_wall"));
+        public static final StreamCodec<ByteBuf, PlanWall> CODEC = StreamCodec.composite(
+                BlockPos.STREAM_CODEC, PlanWall::from, BlockPos.STREAM_CODEC, PlanWall::to, ByteBufCodecs.VAR_INT, PlanWall::height,
+                ResourceLocation.STREAM_CODEC, PlanWall::item, ByteBufCodecs.BOOL, PlanWall::erase, PlanWall::new);
+
+        @Override
+        public Type<PlanWall> type() {
             return TYPE;
         }
     }
@@ -180,13 +216,17 @@ public final class CommandNetwork {
     }
 
     public static void register(RegisterPayloadHandlersEvent event) {
-        event.registrar("5")
+        event.registrar("6")
                 .playToClient(OpenView.TYPE, OpenView.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> ClientBridge.open(msg)))
                 .playToClient(CloseView.TYPE, CloseView.CODEC, (msg, ctx) -> ctx.enqueueWork(ClientBridge::close))
                 .playToClient(Units.TYPE, Units.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> ClientBridge.units(msg)))
                 .playToClient(Town.TYPE, Town.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> ClientBridge.town(msg)))
                 .playToClient(Alert.TYPE, Alert.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> ClientBridge.alert(msg)))
                 .playToClient(SquadList.TYPE, SquadList.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> ClientBridge.squads(msg)))
+                .playToClient(PlanSpots.TYPE, PlanSpots.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> ClientBridge.spots(msg)))
+                .playToServer(PlanWall.TYPE, PlanWall.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
+                    if (ctx.player() instanceof ServerPlayer p) plan(p, msg);
+                }))
                 .playToServer(SquadEdit.TYPE, SquadEdit.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
                     if (ctx.player() instanceof ServerPlayer p && !SquadEdits.apply(p, msg)) Cue.no(p);
                 }))
@@ -201,6 +241,17 @@ public final class CommandNetwork {
                         Cue.no(p);
                     }
                 }));
+    }
+
+    /** A wall planned (or cleared) from the view: refused with a knock-out at its far end, else the outlines at once. */
+    private static void plan(ServerPlayer player, PlanWall msg) {
+        Sessions.Session s = Sessions.get(player);
+        if (s == null) return;
+        if (Planning.wall(player, s, msg.from(), msg.to(), msg.height(), msg.item(), msg.erase()) == 0) {
+            Cue.no(player, msg.to());
+            return;
+        }
+        PacketDistributor.sendToPlayer(player, new PlanSpots(Planning.spots(player.serverLevel(), s.post(), s.range())));
     }
 
     private static void command(ServerPlayer player, Command msg) {

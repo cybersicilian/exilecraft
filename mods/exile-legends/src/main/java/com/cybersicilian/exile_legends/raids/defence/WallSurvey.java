@@ -1,0 +1,136 @@
+package com.cybersicilian.exile_legends.raids.defence;
+
+import com.cybersicilian.exile.rules.Turrets;
+import com.cybersicilian.exile.rules.defence.Approach;
+import com.cybersicilian.exile.rules.defence.EdgeWalk;
+import com.cybersicilian.exile.rules.defence.Front;
+import com.cybersicilian.exile_legends.raids.RaidManager;
+import com.cybersicilian.exile_legends.raids.invasion.InvasionPlan;
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.util.Mth;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.shapes.VoxelShape;
+
+/**
+ * Reads a town's edge the way raiders meet it (docs/invasions-and-defense.md, the weak points): on each of eight
+ * bearings from a side, exile-rules' {@link EdgeWalk} walks in from the muster ring and reads the first barrier it meets
+ * as a {@link Front}. A block is solid by its collision (plants and fluids aren't; logs and leaves are walked round, since
+ * a tree is no wall), too hard for a breacher by {@link InvasionPlan#breakable}, too deep for a sapper at
+ * {@link InvasionPlan#SAP_RESISTANCE} or as water or lava. Guns are the {@code #exile_legends:defence_turrets} block
+ * entities in reach. Loaded chunks only: nothing is generated, kept or scanned block by block.
+ */
+public final class WallSurvey {
+    /** Where the walk starts: the muster ring, where waves gather. */
+    public static final int OUTER = 48;
+    /** Where it stops: the town's middle, its hall. */
+    public static final int INNER = 6;
+    /** A turret covers a stretch within this many blocks of it: the arrow turret's reach. */
+    public static final double REACH = Turrets.ARROW.range();
+    /** The turrets a survey counts as guns: the pack's, MineTorio's and Guardian Beam Defense's. */
+    public static final TagKey<Block> TURRETS = TagKey.create(Registries.BLOCK,
+            ResourceLocation.fromNamespaceAndPath("exile_legends", "defence_turrets"));
+
+    private WallSurvey() {
+    }
+
+    /** The town's eight stretches, side 0 at {@code first} (the herald's side) and each next an eighth round. */
+    public static List<Front> read(ServerLevel level, BlockPos center, double first) {
+        List<BlockPos> guns = turrets(level, center);
+        List<Front> out = new ArrayList<>(Approach.SIDES);
+        for (int s = 0; s < Approach.SIDES; s++) out.add(front(level, center, Approach.angle(first, s), OUTER, INNER, guns));
+        return List.copyOf(out);
+    }
+
+    /** One stretch: the walk in along {@code angle} (radians, 0 east) from {@code outer} blocks out to {@code inner}. */
+    public static Front front(ServerLevel level, BlockPos center, double angle, int outer, int inner, List<BlockPos> guns) {
+        return EdgeWalk.walk(new Ray(level, center, angle, guns), outer, inner);
+    }
+
+    /** The turrets among the block entities of the loaded chunks round a town. */
+    public static List<BlockPos> turrets(ServerLevel level, BlockPos center) {
+        List<BlockPos> out = new ArrayList<>();
+        int cx = center.getX() >> 4, cz = center.getZ() >> 4, r = RaidManager.AIR_RADIUS;
+        for (int x = cx - r; x <= cx + r; x++) {
+            for (int z = cz - r; z <= cz + r; z++) {
+                LevelChunk chunk = level.getChunkSource().getChunkNow(x, z);
+                if (chunk == null) continue;
+                for (BlockPos p : chunk.getBlockEntities().keySet()) {
+                    if (chunk.getBlockState(p).is(TURRETS)) out.add(p.immutable());
+                }
+            }
+        }
+        return out;
+    }
+
+    /** One bearing's blocks as the walk asks for them: column {@code r} is {@code r} blocks out along {@code angle}. */
+    private record Ray(ServerLevel level, BlockPos center, double angle, List<BlockPos> guns) implements EdgeWalk.Bearing {
+        BlockPos at(int r, int y) {
+            return new BlockPos(center.getX() + Mth.floor(Math.cos(angle) * r + 0.5), y,
+                    center.getZ() + Mth.floor(Math.sin(angle) * r + 0.5));
+        }
+
+        @Override
+        public boolean loaded(int r) {
+            return level.isLoaded(at(r, center.getY()));
+        }
+
+        @Override
+        public int ground(int r) {
+            BlockPos p = at(r, center.getY());
+            return level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, p.getX(), p.getZ());
+        }
+
+        @Override
+        public boolean solid(int r, int y) {
+            BlockPos p = at(r, y);
+            BlockState s = level.getBlockState(p);
+            return !s.is(BlockTags.LOGS) && !s.is(BlockTags.LEAVES) && !s.getCollisionShape(level, p).isEmpty();
+        }
+
+        @Override
+        public double rise(int r, int y) {
+            BlockPos p = at(r, y);
+            VoxelShape shape = level.getBlockState(p).getCollisionShape(level, p);
+            return shape.isEmpty() ? 0 : shape.max(Direction.Axis.Y);
+        }
+
+        @Override
+        public boolean fluid(int r, int y) {
+            return !level.getFluidState(at(r, y)).isEmpty();
+        }
+
+        @Override
+        public boolean hard(int r, int y) {
+            BlockPos p = at(r, y);
+            BlockState s = level.getBlockState(p);
+            return !InvasionPlan.breakable(s.getDestroySpeed(level, p), s.getBlock().getExplosionResistance());
+        }
+
+        @Override
+        public boolean deep(int r, int y) {
+            BlockPos p = at(r, y);
+            BlockState s = level.getBlockState(p);
+            return !s.getFluidState().isEmpty() || s.getDestroySpeed(level, p) < 0
+                    || s.getBlock().getExplosionResistance() >= InvasionPlan.SAP_RESISTANCE;
+        }
+
+        @Override
+        public int guns(int r, int y) {
+            BlockPos p = at(r, y);
+            int n = 0;
+            for (BlockPos g : guns) if (g.distSqr(p) <= REACH * REACH) n++;
+            return n;
+        }
+    }
+}

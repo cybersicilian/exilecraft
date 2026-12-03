@@ -1,5 +1,6 @@
 {
   "invasion_heralded": "drums were heard to the {toward} of {town}: {invasion} was gathering.",
+  "invasion_heralded_roles": "drums were heard to the {toward} of {town}: {invasion} was gathering, and {roles} march with it.",
   "invasion_begun": "{invasion} came against {town} by night.",
   "invasion_won": "{town} broke {invasion}.",
   "invasion_leader_slain": "{leader}, who led {invasion}, fell before {town}.",

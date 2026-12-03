@@ -5,7 +5,10 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
-/** The realms' history at a new world's creation (docs/realms.md R3, #1421), and its seasons in play (R4, #1423). */
+/**
+ * The realms' history at a new world's creation (docs/realms.md R3, #1421), its seasons in play (R4, #1423), and its
+ * law on the roads between towns (R3, {@link RealmTrade}).
+ */
 public final class RealmInit {
     private RealmInit() {}
 
@@ -15,5 +18,6 @@ public final class RealmInit {
         WorldPrep.beforeSpawn(RealmHistory::beforeSpawn);
         RealmSeasons.init();
         RealmHamlets.init();
+        RealmTrade.init();
     }
 }

@@ -1,11 +1,14 @@
 package com.cybersicilian.exile_legends.realm;
 
+import com.cybersicilian.exile.rules.realm.calc.Index;
 import com.cybersicilian.exile.rules.realm.model.Holding;
 import com.cybersicilian.exile.rules.realm.model.House;
+import com.cybersicilian.exile.rules.realm.model.Ids.HouseId;
 import com.cybersicilian.exile.rules.realm.model.Person;
 import com.cybersicilian.exile.rules.realm.model.Rank;
 import com.cybersicilian.exile.rules.realm.model.RealmState;
 import com.cybersicilian.exile.rules.realm.people.People;
+import com.cybersicilian.exile.rules.realm.trade.TradeLaw;
 import com.cybersicilian.exile.rules.realm.world.Land;
 import com.cybersicilian.exile.rules.sim.SimService;
 import com.cybersicilian.exile_core.api.ExileServices;
@@ -18,7 +21,10 @@ import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 
-/** {@code /legends realm} (ops): how the history stands, what it left, and whose land this is; {@code turn} forces a season. */
+/**
+ * {@code /legends realm} (ops): how the history stands, what it left, whose land this is and the law on its roads into
+ * each neighbouring realm; {@code turn} forces a season.
+ */
 final class RealmCommand {
     private RealmCommand() {}
 
@@ -48,16 +54,35 @@ final class RealmCommand {
         if (!data.hamlets().isEmpty()) lines.add(data.hamlets().size() + " hamlets founded, waiting for their ground to load");
         ExileServices.sim().records().ifPresent(r -> lines.add(r.houses().stream().filter(House::living).count() + " houses, "
                 + r.holdings().size() + " holdings, " + r.wars().size() + " wars"));
-        here(src, data).ifPresent(lines::add);
+        here(src).ifPresent(lines::add);
+        lines.addAll(trade(src));
         lines.forEach(l -> src.sendSuccess(() -> Component.literal(l), false));
         return 1;
     }
 
-    private static Optional<String> here(CommandSourceStack src, RealmData data) {
-        Optional<String> region = ExileServices.lands().regionAt(src.getLevel(), BlockPos.containing(src.getPosition()));
-        if (region.isEmpty() || data.made().isEmpty()) return Optional.empty();
-        return data.made().get().survey().lands().stream().filter(l -> l.regionKey().equals(region.get())).findFirst()
+    private static Optional<String> here(CommandSourceStack src) {
+        return RealmTrade.landAt(src.getServer(), src.getLevel(), BlockPos.containing(src.getPosition()))
                 .map(l -> l.name() + ": " + ExileServices.sim().records().map(r -> holder(r, l)).orElse("its records are out of reach"));
+    }
+
+    /** The law on the roads from this land's realm into each realm that borders it (TradeLaw). */
+    private static List<String> trade(CommandSourceStack src) {
+        Optional<Land> land = RealmTrade.landAt(src.getServer(), src.getLevel(), BlockPos.containing(src.getPosition()));
+        Optional<Index> ix = RealmTrade.index(src.getServer());
+        Optional<HouseId> realm = land.flatMap(l -> ix.flatMap(i -> i.realmHouse(l.id())));
+        if (realm.isEmpty()) return List.of();
+        List<String> out = new ArrayList<>();
+        TradeLaw.neighbours(ix.get(), realm.get()).forEach((h, p) -> out.add("Trade with " + houseName(ix.get().s, h) + ": " + plain(p)));
+        return out;
+    }
+
+    /** A crossing in plain words, with its number. */
+    static String plain(TradeLaw.Passage p) {
+        return switch (p.kind()) {
+            case OPEN -> p.why() == TradeLaw.Why.ALLIANCE ? "free, allied" : "free, standing " + p.standing();
+            case TOLLED -> "toll " + p.tollPermille() / 10 + "% of the price, standing " + p.standing();
+            case CLOSED -> p.why() == TradeLaw.Why.WAR ? "shut, at war" : "shut, embargo at standing " + p.standing();
+        };
     }
 
     private static String holder(RealmState r, Land land) {
@@ -74,7 +99,11 @@ final class RealmCommand {
     }
 
     private static String house(RealmState r, Person p) {
-        return r.houses().stream().filter(x -> x.id().equals(p.house())).findFirst()
+        return houseName(r, p.house());
+    }
+
+    private static String houseName(RealmState r, HouseId id) {
+        return r.houses().stream().filter(x -> x.id().equals(id)).findFirst()
                 .map(x -> x.nameKey().replaceFirst("^house\\.", "")).orElse("no house");
     }
 }

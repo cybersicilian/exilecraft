@@ -23,6 +23,7 @@ Status: **all four calls decided** (Ian, 2026-11-29); next is building it (#555,
 | Sentries for Summoning: Spark post 3, Frost spire 4, Grave bell 5, Storm coil 7, Perch crystal 8 | [combat-classes.md](progression/combat-classes.md) | Designed (#543) |
 | The watch (guards per eight people), Command Post orders and roles (mender, hauler, guard, medic) | Commons, Exile Command | Built |
 | Disaster relief: stores spoil, Safety falls, relief asks go up, helpers are remembered | Legends `relief/` ([weather.md](weather.md)) | Built |
+| The muster reads the walls: one `RaidRole` list for invasions; an edge survey that reads eight stretches of a town (wall height, hard or soft, lip, footing, guns); each wave after the first strikes the least-ready side; the herald names the specialists coming; an opt-in `muster` block buys waves from a threat budget | exile-rules `defence/` (`RaidRole`, `Front`, `EdgeWalk`, `WeakPoints`, `Muster`, `Approach`); Legends `raids/defence/WallSurvey`, `raids/invasion/InvasionMuster`, tag `#exile_legends:defence_turrets` | Built 2026-12-02 (below); JUnit run outside Gradle; `WallSurveyGameTest` unrun; no shipped invasion uses `muster` yet. Plan: [plans/tower-defence-deepening.md](plans/tower-defence-deepening.md) |
 
 What is missing: only one invasion, attackers that only test one thing (is the wall hard?), nothing an invasion
 leaves behind but a flag, and no defence piece made for a particular threat.
@@ -66,6 +67,42 @@ thing.
 | Arsonist | Throws fire at flammable blocks in range | Cinder Host, Act 5 |
 | Flier | Flies over walls; dives at whoever stands in the open | Storm Night, Act 5 |
 | Bombard | Sets up 40 to 64 blocks out behind a shield bearer and shells the walls | Starfall Muster, Act 8 |
+
+**Built (2026-12-02): one list.** exile-rules' `defence/RaidRole` holds every role above plus the line's `ranged`
+(archers) and `shield` (shield bearers), and `erupter` (biters, #1327). Invasion files name roles from it
+(`"role": "climber"`); an unknown role fails the file. Fighter, breacher, lander and erupter have their behaviour; the
+rest march and fight as fighters until theirs lands. The nightly bands still use `RaidDirector.Role`; they join the
+list with the role behaviours (plan phase 1, it needs a hook in `RaidManager`).
+
+**Built (2026-12-02): the muster reads the walls.** Three steps, each in exile-rules with no Minecraft types:
+
+1. **The edge survey** (`EdgeWalk`, Legends' `WallSurvey`). Eight bearings, an eighth of a turn apart from the
+   herald's side, each walked in from the muster ring (48 blocks) toward the hall (6 blocks) the way a mob walks: it
+   steps up one block, drops into ditches, floats on water, and stops at the first thing it can't pass. That thing is
+   the stretch's front: its height (1.5 blocks or more is a wall; a fence counts), whether every block is too tough
+   for a breacher (stone holds, planks don't), whether a block juts out over the outer face at the top (a lip), how
+   many blocks under it are too tough to dig (stone bricks or tougher, water or lava; up to 3), and how many turrets
+   (`#exile_legends:defence_turrets`: the pack's, MineTorio's, Guardian Beam's) cover its top. Trees are walked
+   round. Unloaded ground reads open. Loaded chunks only; nothing is generated.
+2. **Weak points** (`WeakPoints`). Each role's pull, 0 to 1, toward each stretch: climbers to a wall with no lip,
+   breachers to a soft one, sappers to a shallow footing, fighters and archers to where the fewest guns are, shield
+   bearers to where the most are. Roles with nothing to read yet (thieves, fire-throwers, landers) pull evenly.
+3. **The approach** (`Approach`). The first wave comes from the side the herald named. Each later wave comes from
+   the side its roles pull hardest, weighted by the points each brings, never the side the wave before came from.
+   Where the edge doesn't choose (no walls yet, all sides alike, an invasion from the water) the waves turn 135
+   degrees each time, as they always have.
+
+**The herald names the roles** (rule 3): the Chronicle's line names the specialists coming ("drums were heard to the
+north of Brackwater: the Hollowed Muster was gathering, and breachers march with it"). Fighters go without saying.
+
+**The `muster` block** (opt-in, in place of `waves`): `"muster": {"budget": [12, 18, 24], "roster": [{"entity",
+"role", "points", "act"}]}`. Each wave spends its budget (for one player; half again per extra player, at most three
+times, as groups scale) on the roster's kinds open at the act of the furthest-along player near the town. The line
+(fighters, archers, shield bearers) takes at least 40%; each specialist role gets a share by how open the town is to
+it, at most 35%, and at least a trickle. The herald names the roles its waves would bring against the walls as they
+stand at dusk; the waves are bought only among those, against the walls as they stand when each comes. So a day
+spent building lips cuts the climbers that come, and nothing comes that wasn't named. A `muster` takes no `climb`.
+The shipped invasions keep their hand-written waves; the on-screen sieges and new rosters are its first users.
 
 **`when`.** Beside `unlock` (a flag) and `chance`: `night` (default), `thunder` (a thunderstorm night), `new_moon`,
 `day`, `pollution` (the region above Core's pollution line), and `first_on` (a flag whose setting brings the
@@ -433,6 +470,7 @@ medic tends the hurt, and a lost invasion goes to relief, where friends who brin
 | Rosters 2 to 13 as data, war banners, the Wallwright and the defector (Frontier `residents/`) | Legends, Frontier | #557 (each roster waits on its mobs) |
 | Leaders as barred minibosses: the `leader` block, the Wildfire and the Stackfed built; the elder and the Eclipse elite with their invasions | Legends | #1166 |
 | Ian's calls below | Ian | #554 |
+| The muster reads the walls: shared roles, edge survey, least-ready side, the herald's roles, the `muster` block (built 2026-12-02); what follows (role behaviours, weak points layer, aftermath, on-screen sieges) | exile-rules, Legends, Command | [plans/tower-defence-deepening.md](plans/tower-defence-deepening.md) |
 
 ## Open calls for Ian
 

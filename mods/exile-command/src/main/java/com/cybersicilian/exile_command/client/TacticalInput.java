@@ -123,7 +123,14 @@ final class TacticalInput {
     }
 
     private void arm(OrderKind kind) {
-        if (!screen.selected.isEmpty()) armed = kind;
+        if (screen.selected.isEmpty()) return;
+        armed = kind;
+        screen.plans.drop();
+    }
+
+    /** Whether the right button has moved far enough since it went down to be a turn, not a click. */
+    boolean turned() {
+        return rightTravel >= CLICK_SLOP;
     }
 
     /**
@@ -306,8 +313,9 @@ final class TacticalInput {
         screen.mark(Vec3.atBottomCenterOf(at).add(0, 0.05, 0), color);
     }
 
+    /** The open block on the ground under screen point (x, y): where a unit would stand, or a planned wall begins. */
     @Nullable
-    private BlockPos groundAt(double x, double y) {
+    BlockPos groundAt(double x, double y) {
         Minecraft mc = Minecraft.getInstance();
         Vec3[] ray = TacticalView.ray(x, y, screen.width, screen.height);
         if (ray == null || mc.level == null) return null;

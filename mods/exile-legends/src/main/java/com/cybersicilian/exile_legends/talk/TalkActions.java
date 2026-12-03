@@ -26,6 +26,7 @@ import com.cybersicilian.exile_legends.folk.FolkRules;
 import com.cybersicilian.exile_legends.folk.Memory;
 import com.cybersicilian.exile_legends.folk.Tie;
 import com.cybersicilian.exile_legends.folk.Towns;
+import com.cybersicilian.exile_legends.folk.WordHooks;
 import com.cybersicilian.exile_legends.realm.RealmRumours;
 import com.cybersicilian.exile_legends.reeve.Ask;
 import com.cybersicilian.exile_legends.reeve.ReeveData;
@@ -113,7 +114,9 @@ public final class TalkActions {
             case "chat" -> {
                 // Talking it over heads off a break (#1720), theirs or the fight they are in; else they say what's on their mind.
                 if (!BreakHooks.talk(c.server(), c.found().town(), c.folk(), player, target, c.day())) {
-                    c.voice().accept(FolkHooks.thought(FolkRules.onMind(c.folk(), c.person().needs, c.day())));
+                    // What they know you did comes first (§ Word gets around), then what is on their mind.
+                    c.voice().accept(WordHooks.say(c.server(), c.folk(), Characters.id(player), c.day())
+                            .orElseGet(() -> FolkHooks.thought(FolkRules.onMind(c.folk(), c.person().needs, c.day()))));
                 }
             }
             case "town" -> town(c);

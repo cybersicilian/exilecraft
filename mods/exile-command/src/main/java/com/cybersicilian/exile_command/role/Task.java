@@ -15,7 +15,9 @@ public enum Task {
     /** A worker whose out crates can't hold what the station has ready. */
     OUTPUT_FULL,
     /** A worker whose wage wasn't paid today (Exile Commons, #690). */
-    UNPAID;
+    UNPAID,
+    /** A mender raising what a commander planned from the post (the plan table). */
+    BUILDING;
 
     public static final StreamCodec<ByteBuf, Task> STREAM_CODEC = ByteBufCodecs.idMapper(i -> values()[i], Task::ordinal);
 

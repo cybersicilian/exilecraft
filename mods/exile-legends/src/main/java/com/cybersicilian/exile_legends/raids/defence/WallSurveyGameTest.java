@@ -1,0 +1,56 @@
+package com.cybersicilian.exile_legends.raids.defence;
+
+import com.cybersicilian.exile.rules.defence.Front;
+import com.cybersicilian.exile_core.defense.DefenseRegistry;
+import com.cybersicilian.exile_legends.ExileLegends;
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.Blocks;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/**
+ * The weak points read in a real world (docs/invasions-and-defense.md): a stone-brick wall with a lip and a footing
+ * reads hard, lipped and deep; a plank wall on dirt reads soft, lipless and shallow; a log is walked round; a turret
+ * near the wall counts as a gun.
+ */
+@GameTestHolder(ExileLegends.MOD_ID)
+@PrefixGameTestTemplate(false)
+public final class WallSurveyGameTest {
+    private WallSurveyGameTest() {
+    }
+
+    @GameTest(template = "empty")
+    public static void aLippedStoneWallAndAPlankWallReadAsBuilt(GameTestHelper h) {
+        for (int x = 0; x <= 4; x++) {
+            for (int z = 0; z <= 4; z++) h.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+        }
+        // z 0: stone bricks three high at x 2, a lip on the outside at the top, and three more under the ground.
+        for (int y = -1; y <= 4; y++) h.setBlock(new BlockPos(2, y, 0), Blocks.STONE_BRICKS);
+        h.setBlock(new BlockPos(3, 4, 0), Blocks.STONE_BRICKS);
+        // z 2: a plank wall two high at x 2, standing on dirt.
+        h.setBlock(new BlockPos(2, 1, 2), Blocks.DIRT);
+        h.setBlock(new BlockPos(2, 2, 2), Blocks.OAK_PLANKS);
+        h.setBlock(new BlockPos(2, 3, 2), Blocks.OAK_PLANKS);
+        // z 4: a tree trunk at x 2, which is no wall.
+        for (int y = 2; y <= 5; y++) h.setBlock(new BlockPos(2, y, 4), Blocks.OAK_LOG);
+        ServerLevel level = h.getLevel();
+        Front stone = WallSurvey.front(level, h.absolutePos(new BlockPos(0, 2, 0)), 0, 4, 0, List.of());
+        h.assertTrue(stone.walled() && stone.hard() && stone.lip(), "the stone wall reads walled, hard and lipped: " + stone);
+        h.assertTrue(stone.footing() == Front.DEEP, "three stone bricks under it are a deep footing: " + stone);
+        h.assertTrue(Math.abs(stone.wall() - 3) < 1e-6, "three blocks high: " + stone);
+        Front planks = WallSurvey.front(level, h.absolutePos(new BlockPos(0, 2, 2)), 0, 4, 0, List.of());
+        h.assertTrue(planks.walled() && !planks.hard() && !planks.lip() && planks.footing() == 0,
+                "the plank wall reads soft, lipless and shallow: " + planks);
+        Front tree = WallSurvey.front(level, h.absolutePos(new BlockPos(0, 2, 4)), 0, 4, 0, List.of());
+        h.assertFalse(tree.walled(), "a tree is walked round: " + tree);
+        h.setBlock(new BlockPos(1, 2, 1), DefenseRegistry.ARROW_TURRET.get());
+        BlockPos center = h.absolutePos(new BlockPos(0, 2, 0));
+        Front guarded = WallSurvey.front(level, center, 0, 4, 0, WallSurvey.turrets(level, center));
+        h.assertTrue(guarded.guns() >= 1, "the arrow turret beside it covers it: " + guarded);
+        h.succeed();
+    }
+}

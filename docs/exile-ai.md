@@ -357,6 +357,10 @@ A player's ties form from deeds, as townsfolk ties form from days together: carr
 friend; slaying their kin, exposing them or taking their title makes a rival. Each tie remembers the deed that made
 it, and its other end acts on it every season.
 
+Townsfolk pass word of a character's deeds to their kin and friends, who warm or cool by a share and say what they
+heard (built 2026-12-02, [townsfolk-and-merchants.md](townsfolk-and-merchants.md) § Word gets around). The rest of the
+townsfolk work (age, wants, gatherings) is [plans/npc-deepening.md](plans/npc-deepening.md).
+
 **Epithets** (Ian's card): deeds earn a player one epithet the world uses ("the Kinslayer", "the Merciful",
 "Oathbreaker"), tagged with the realm's traits (`TraitTag`: cruel, just, generous...). Figures read it as they read
 each other's traits: a just reeve cools to a cruel player, a crafty one warms. Talk and rumours say it. A weightier

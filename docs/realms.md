@@ -158,6 +158,17 @@ Travelling merchants already show this trade near players. Three additions give 
 Inflation, the coin rules and "coins can't be made" stay as they are. Tithes and tolls are the new sinks and
 transfers.
 
+**Built (2026-12-02, compiled, not yet seen in a world): the realms' law on the roads.** `libs/exile-rules`
+`realm/trade/TradeLaw` reads, from the records, how goods cross between two realms: free within a realm, between
+allies and across land no realm holds; shut by a war, or by an embargo once the two houses' standing falls to -60;
+otherwise the realm goods enter takes a toll of 2‰ of the price for each point of standing below 60, at most 25%
+(about 7-14% between most neighbours in the test histories). Commons' `TownTrade` takes its terms each way along a
+link from a `Law`, with a toll as a share of the price kept by the town the goods enter, counted in thousandths of a
+copper so a cheap staple's toll isn't rounded away. Legends `realm/RealmTrade` sets the law from the records
+while a world with a history is open, and `/legends realm` lists the law into each neighbouring realm. Commons'
+daily trade still passes free terms until `world/TownLinks` asks `TownTrade.law()` (one line). The deepening plan is
+[plans/realm-politics-deepening.md](plans/realm-politics-deepening.md).
+
 ### R4. The world turn (L): *(the stage)*
 
 Once a season, every realm and faction takes a turn in a fixed order, resolved by pure rules from its ledger:

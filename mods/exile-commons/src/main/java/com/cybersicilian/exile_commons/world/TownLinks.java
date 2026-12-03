@@ -55,8 +55,8 @@ public final class TownLinks {
                 }
                 SettlementData.Town from = link.a.equals(a.settlement.id) ? a : b;
                 Transport.day(link, ends, builders(from), from.settlement.market);
-                // no realm tolls roads yet; the toll law (docs/realms.md R2) passes its Terms here
-                TownTrade.haul(link, stall(a), stall(b), DailyTick.goods, TownTrade.Terms.FREE);
+                // the realms' law on the roads (docs/realms.md R3): free, tolled or shut each way; free with no history
+                TownTrade.haul(link, stall(a), stall(b), DailyTick.goods, TownTrade.law());
             }
         }
     }

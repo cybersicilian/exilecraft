@@ -1,5 +1,8 @@
 package com.cybersicilian.exile_legends.raids.invasion;
 
+import com.cybersicilian.exile.rules.defence.Approach;
+import com.cybersicilian.exile.rules.defence.Front;
+import com.cybersicilian.exile.rules.defence.RaidRole;
 import com.cybersicilian.exile.rules.story.Blow;
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.cue.Cue;
@@ -80,7 +83,7 @@ public final class InvasionManager {
                 data.herald = null;
                 data.setDirty();
             } else if (InvasionPlan.begins(h.day(), day, night)) {
-                begin(server, data, def.get(), town.get(), day, h.angle());
+                begin(server, data, def.get(), town.get(), day, h.angle(), h.roles());
             } else if (night && def.get().landers()) {
                 // The Wreckers' herald (#1295): lights over the shore where they will land, the night before.
                 ServerLevel level = RaidManager.level(server, town.get().dimension);
@@ -149,19 +152,27 @@ public final class InvasionManager {
         return TargetBlocks.find(level, t.center, def.block().get().block());
     }
 
-    /** Announces {@code def} against {@code town} for the next night, from the side it will come (the water's, if from it). */
+    /**
+     * Announces {@code def} against {@code town} for the next night, from the side it will come (the water's, if from
+     * it), naming the roles that march with it (docs/invasions-and-defense.md, "The muster reads the walls").
+     */
     public static void herald(MinecraftServer server, InvasionData data, InvasionDefinition def,
                               SettlementData.Town town, long day) {
         ServerLevel level = RaidManager.level(server, town.dimension);
         double angle = RNG.nextDouble() * Math.PI * 2;
         if (level != null && def.fromWater()) angle = InvasionSpawner.waterSide(level, town.center, angle).orElse(angle);
-        data.herald = new InvasionData.Herald(def.id(), town.settlement.id, day, angle);
+        List<RaidRole> roles = level == null ? List.copyOf(def.roles()) : InvasionMuster.named(level, def, town.center, angle);
+        data.herald = new InvasionData.Herald(def.id(), town.settlement.id, day, angle, roles);
         data.setDirty();
         TownPace.get(server).blow(town.settlement.id, Blow.INVASION, def.id());
         if (level == null) return;
         String toward = InvasionPlan.compass(angle);
-        ChronicleData.record(level, "invasion_heralded", town.center,
-                Map.of("invasion", def.name(), "town", town.settlement.name, "toward", toward), List.of(), true);
+        // Every threat warned: the line names the specialists coming, so the day before is spent answering them.
+        String words = InvasionPlan.roleWords(roles);
+        Map<String, String> args = new HashMap<>(Map.of("invasion", def.name(), "town", town.settlement.name, "toward", toward));
+        if (!words.isEmpty()) args.put("roles", words);
+        ChronicleData.record(level, words.isEmpty() ? "invasion_heralded" : "invasion_heralded_roles", town.center, args,
+                List.of(), true);
         // Heard, not read (docs/feedback.md): a horn from the quarter they will come from and a smoke signal over it;
         // the name and the town are in the Chronicle.
         for (ServerPlayer p : watchers(level, town.center)) {
@@ -172,9 +183,15 @@ public final class InvasionManager {
         }
     }
 
-    /** Starts {@code def} now (the herald's night, or the test command). */
+    /** Starts {@code def} now (the test command): the roles that march are read from the walls as they stand. */
     public static Optional<Component> begin(MinecraftServer server, InvasionData data, InvasionDefinition def,
                                             SettlementData.Town town, long day, double angle) {
+        return begin(server, data, def, town, day, angle, List.of());
+    }
+
+    /** Starts {@code def} now with the roles its herald {@code named} (none: read from the walls as they stand). */
+    public static Optional<Component> begin(MinecraftServer server, InvasionData data, InvasionDefinition def,
+                                            SettlementData.Town town, long day, double angle, List<RaidRole> named) {
         if (data.active != null) return Optional.of(Component.translatable("commands.exile_legends.invasion.busy"));
         if (RaidData.get(server).active != null) {
             return Optional.of(Component.translatable("commands.exile_legends.raid.busy"));
@@ -189,6 +206,7 @@ public final class InvasionManager {
         data.herald = null;
         data.active = new InvasionData.Active(UUID.randomUUID(), def.id(), town.settlement.id, town.dimension,
                 town.center.getX(), town.center.getY(), town.center.getZ(), day, angle);
+        data.active.named.addAll(named.isEmpty() ? InvasionMuster.named(level, def, town.center, angle) : named);
         BlockPos goal = target.get();
         data.active.targetX = goal.getX();
         data.active.targetY = goal.getY();
@@ -260,33 +278,39 @@ public final class InvasionManager {
     /** Sends the next wave (package-private for the Long Toll's GameTest, #1171). */
     static void sendWave(ServerLevel level, InvasionData.Active a, InvasionDefinition def, BlockPos center, long now) {
         int w = a.wavesSent;
-        double angle = InvasionPlan.side(w, a.firstAngle);
+        int players = Math.max(1, watchers(level, center).size());
+        // The muster reads the walls (docs/invasions-and-defense.md): a muster file's wave is bought against them, already
+        // scaled for the players watching, and every wave after the first strikes the side its roles pull hardest.
+        List<Front> fronts = InvasionMuster.fronts(level, def, center, a.firstAngle);
+        boolean bought = def.muster().isPresent();
+        InvasionDefinition.Wave wave = bought
+                ? InvasionMuster.wave(def, a, w, fronts, RaidManager.act(level, center), players) : def.wave(w);
+        double angle = Approach.angle(a.firstAngle, InvasionMuster.side(a, w, fronts, wave));
         Optional<BlockPos> at = InvasionSpawner.muster(level, center, angle, def.fromWater());
         a.wavesSent++;
         a.lastWaveTick = now;
         a.lastWavePoints = 0;
         if (at.isEmpty()) return;
-        int players = Math.max(1, watchers(level, center).size());
         // Landers come ashore each at its own point along the shore (#1172); with no shore, at the muster.
-        InvasionDefinition.Wave wave = def.wave(w);
-        boolean landers = wave.groups().stream().anyMatch(g -> g.role() == InvasionDefinition.Role.LANDER);
+        boolean landers = wave.groups().stream().anyMatch(g -> g.role() == RaidRole.LANDER);
         List<BlockPos> shore = landers ? InvasionSpawner.landings(level, center) : List.of();
         // Erupters come up out of the ground inside a town over the eruption's line (biters played for horror).
         boolean erupt = def.eruption().map(e -> e.erupts(ExileServices.pollution().pressure(level, center, RaidManager.AIR_RADIUS)))
                 .orElse(false);
         BlockPos goal = new BlockPos(a.targetX, a.targetY, a.targetZ);
         for (InvasionDefinition.Group g : wave.groups()) {
-            if (erupt && g.role() == InvasionDefinition.Role.ERUPTER) {
-                for (int i = 0; i < InvasionPlan.count(g.count(), players); i++) {
+            int count = bought ? g.count() : InvasionPlan.count(g.count(), players);
+            if (erupt && g.role() == RaidRole.ERUPTER) {
+                for (int i = 0; i < count; i++) {
                     InvasionSpawner.erupt(level, a, g, w, goal, center, at.get(), def.eruption().get());
                 }
                 continue;
             }
-            for (int i = 0; i < InvasionPlan.count(g.count(), players); i++) {
-                boolean ashore = g.role() == InvasionDefinition.Role.LANDER && !shore.isEmpty();
+            for (int i = 0; i < count; i++) {
+                boolean ashore = g.role() == RaidRole.LANDER && !shore.isEmpty();
                 Mob m = InvasionSpawner.spawn(level, ashore ? shore.get(RNG.nextInt(shore.size())) : at.get(), g, a.runId);
                 if (m == null) continue;
-                a.alive.put(m.getUUID(), new InvasionData.Member(g.points(), w, g.role() == InvasionDefinition.Role.BREACHER,
+                a.alive.put(m.getUUID(), new InvasionData.Member(g.points(), w, g.role() == RaidRole.BREACHER,
                         m.blockPosition().asLong()));
                 a.lastWavePoints += g.points();
                 a.sentPoints += g.points();
