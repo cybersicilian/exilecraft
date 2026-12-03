@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_command.client;
 
 import com.cybersicilian.exile_command.net.CommandNetwork;
+import com.cybersicilian.exile_command.net.DefenceView;
 import com.cybersicilian.exile_command.net.SquadView;
 import com.cybersicilian.exile_command.net.UnitState;
 import com.cybersicilian.exile_command.role.RoleKind;
@@ -43,6 +44,8 @@ public final class UnitBook {
     /** The town's squads, by number (#1049). */
     private static List<SquadView> squads = List.of();
     private static long lastSound;
+    /** The town's alarm, rally point, weak points and prep list (#1908, #1922). */
+    private static DefenceView defence = DefenceView.NONE;
 
     private UnitBook() {
     }
@@ -104,6 +107,20 @@ public final class UnitBook {
         return Optional.empty();
     }
 
+    /** The defence readout; a rising alarm sounds once for the commander. */
+    public static void defence(DefenceView msg) {
+        if (!TacticalView.active) return;
+        if (msg.state().ordinal() > defence.state().ordinal()) {
+            float pitch = msg.state() == com.cybersicilian.exile.rules.command.Alarm.State.BATTLE ? 0.5F : 0.7F;
+            Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_BELL.value(), pitch, 0.6F));
+        }
+        defence = msg;
+    }
+
+    static DefenceView defence() {
+        return defence;
+    }
+
     public static void alert(CommandNetwork.Alert msg) {
         if (!TacticalView.active) return;
         long now = Util.getMillis();
@@ -124,6 +141,7 @@ public final class UnitBook {
         palette = Map.of();
         spots = List.of();
         squads = List.of();
+        defence = DefenceView.NONE;
     }
 
     static Optional<UnitState> state(int id) {

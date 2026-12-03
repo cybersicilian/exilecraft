@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_command.role.work;
 
+import com.cybersicilian.exile.rules.command.Alarm;
 import com.cybersicilian.exile_command.compat.CoreStores;
 import com.cybersicilian.exile_command.role.DamageLedger;
 import com.cybersicilian.exile_command.role.GapBook;
@@ -54,6 +55,8 @@ public final class Mender extends Work {
     public boolean find() {
         ServerLevel level = (ServerLevel) mob.level();
         lacking = false;
+        // Under an alert the planned walls go up before repairs (#1922).
+        if (duty == Alarm.Duty.PLANS_FIRST) return find(level, PlanBook.get(level)) || find(level, DamageLedger.get(level));
         return find(level, DamageLedger.get(level)) || find(level, PlanBook.get(level));
     }
 
@@ -67,6 +70,9 @@ public final class Mender extends Work {
                 continue;
             }
             if (upperWaitingOnLower(from, d)) continue;
+            if (duty == Alarm.Duty.SAFE_GAPS && !hostiles(level, new net.minecraft.world.phys.AABB(d.pos()).inflate(Alarm.GAP_CLEAR)).isEmpty()) {
+                continue; // in battle, no gap with a hostile near it
+            }
             Long gaveUp = gaveUpAt.get(d.pos().asLong());
             if (gaveUp != null) {
                 if (level.getGameTime() - gaveUp < GAVE_UP_FOR) continue;

@@ -447,9 +447,13 @@ What a town can field, from the existing docs plus the pieces above (new ones in
 Eight, each small, each on something that exists (the content-rules pass of 2026-11-29 cut the Core portcullis,
 the lure bell and the gleaner's cowl; see `docs/progression/DESIGN-CALLS.md`, invasions):
 
-- **Alarm bell** (Act 1). The vanilla bell, inside a town. Ringing it, by hand, by a guard who sees an invader or by
-  a wired switch, sends every role but the guards home, gathers the guards at the bell and alerts anyone in a
-  Command Post. The herald rings it at dusk. (Bells call stars down in this world, and the Hush comes to them.)
+- **Alarm bell** (Act 1, built 2026-12-03, #1922). A cast-iron bell hung from an oak arm, Exile Command's
+  `exile_command:alarm_bell` (planks, a chain and three iron), not the village bell (gold, Act 2). Rung by hand, by an
+  arrow, by a redstone pulse, by a guard who sees an invader (it runs to the nearest bell within 48 blocks) or by the
+  battle peg in a Command Post, it tolls across the town (its own sound, heard 96 blocks off, so it never counts
+  toward the Long Toll) and sets the town's alarm to battle: townsfolk and workers shelter, the guards muster at the
+  bell, and invaders within 48 blocks glow a moment. A herald sets the alarm to alert; it doesn't ring the bell.
+  (Bells call stars down in this world, and the Hush comes to them.)
 - **The gate is Macaw's wooden portcullis** (Act 1, already gated, #570), not a new block. The alarm bell's wired
   switch drops it shut; guards hold it, since breachers can break wood.
 - **Barbed coping** (Act 2, built 2026-12-03, #1907). Exile Core's `exile_core:barbed_coping`, three from three iron
@@ -505,8 +509,8 @@ medic tends the hurt, and a lost invasion goes to relief, where friends who brin
 | Piece | Owner | Issue |
 | --- | --- | --- |
 | Shared `RaidRole` with a goal per role; `when`, `target`, standard-bearer, `sacked` into relief, world spacing; heralds name roles | Exile Legends | #555 |
-| Alarm bell, barbed coping, strongbox, pitch arrows, storm lens, damper, listening drum | Exile Core | #556 |
-| Spotter's glass and the weak points layer | Exile Command | #556 |
+| Barbed coping, strongbox, pitch arrows, storm lens, damper, listening drum | Exile Core | #556 |
+| The alarm bell (built, #1922), spotter's glass and the weak points layer (built, #1908) | Exile Command | #556 |
 | Rosters 2 to 13 as data, war banners, the Wallwright and the defector (Frontier `residents/`) | Legends, Frontier | #557 (each roster waits on its mobs) |
 | Leaders as barred minibosses: the `leader` block, the Wildfire and the Stackfed built; the elder and the Eclipse elite with their invasions | Legends | #1166 |
 | Ian's calls below | Ian | #554 |

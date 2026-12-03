@@ -289,6 +289,9 @@
    {"out": "block/command_post_leg", "draw": "command_post_leg", "compare": "block/oak_log"},
    {"out": "block/command_post_brass", "draw": "command_post_brass", "compare": "block/copper_block"}
   ]},
+  {"name": "alarm_bell", "namespace": "exile_command", "root": "mods/exile-command/src/main/resources", "pbr": "metal", "_doc": "The alarm bell's cast iron (#1922; designs_town.py); its oak arm and brass crown reuse the Command Post's sheets.", "members": [
+   {"out": "block/alarm_bell_iron", "draw": "alarm_bell_iron", "compare": "block/anvil"}
+  ]},
   {"name": "prep_table", "namespace": "exile_core", "root": "mods/exile-core/src/main/resources", "pbr": "wood", "_doc": "The kitchen's Prep Table, a butcher's block (#709; designs_town.py). Its model is the crafting stump's shape: up and down sample the top at 1-15, the sides rows 4-15.", "members": [
    {"out": "block/prep_table_top", "draw": "butcher_block_top", "compare": "block/stripped_oak_log_top"},
    {"out": "block/prep_table_side", "draw": "butcher_block_side", "compare": "block/stripped_oak_log"}

@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2026-12-03: **Command Post: the town's alarm, rally point and alarm bell, the weak points layer and the prep list ([#1922](https://github.com/cybersicilian/exilecraft/issues/1922), [#1908](https://github.com/cybersicilian/exilecraft/issues/1908)); compiled, not seen.** How each works: [command-post-rts.md](docs/plans/command-post-rts.md) §1, C2, C5.
+
 2026-12-03: **The hive: the Outlands' burrows lead down into the biter world, now the globe's layer at 1:2; the dimension gate is cut ([#1952](https://github.com/cybersicilian/exilecraft/issues/1952)); compiled, not seen.** Ian: biter nests scattered round the world are the doors to the biter world, which lies between the crust and the Undergarden and opens onto it. By card, burrows only in the Outlands (Act 7) and the gate cut. Exile Wilderness `world/globe`: `GlobeLayers.HIVE` (1:2, its floor opens one way onto the Undergarden), `Burrows` (a mud-and-bone mound, three MineTorio spawners, a 3x3 shaft with an unseen mouth; the hive's burrow is dug on first arrival), `DeliberateTravel` (past MineTorio's own travel guard), world update `hive_burrows` (epoch 3). Gate, gate frame and Biter Frame cut; nest horn, worm resin and carapace are alchemy ingredients. [docs/globe.md](docs/globe.md) § Burrows.
 
 2026-12-03: **Realm roads: a realm's towns are joined, feeding the capital above them ([#1948](https://github.com/cybersicilian/exilecraft/issues/1948), 17ac6d88); compiled, not seen.** `world/FeederTree` in `libs/exile-rules`, Commons `TownLinks` realm roads, Legends `realm/RealmRoads`; [realms.md](docs/realms.md) R3. Left: [#1949](https://github.com/cybersicilian/exilecraft/issues/1949), [#1950](https://github.com/cybersicilian/exilecraft/issues/1950).
@@ -102,6 +104,7 @@ Earlier current-state details are in [the 2 December archive](docs/handoff/pack-
 - Agents: [#1811](https://github.com/cybersicilian/exilecraft/issues/1811) small (boots as HANDOFF allows): see the marks (Angler, Builder, reeve, shops) change in a client, and the two-column talk box ([#1810](https://github.com/cybersicilian/exilecraft/issues/1810)); done when both are seen right.
 - Agents (one game slot): [#1943](https://github.com/cybersicilian/exilecraft/issues/1943) small: see the Hearth and Kaplan's Keep in a new world's Core; done when the issue's boxes are ticked.
 - Agents: [#1942](https://github.com/cybersicilian/exilecraft/issues/1942) large: build Kaplan's fight in Exile Frontier per docs/bosses/23-kaplan.md; done when the plan's GameTests pass and he is on the Reckoning Board.
+- Agents (one game slot): [#1945](https://github.com/cybersicilian/exilecraft/issues/1945) small: run `AlarmGameTest` and `PostSurveyGameTest`, then try the bell, lamps and prep list in a client; done when the issue's list holds.
 - Agents (one game slot): [#1891](https://github.com/cybersicilian/exilecraft/issues/1891) small: a new world's Foundry, every level and the three modelled blocks, by the issue's list; done when each is seen and the four Foundry GameTests pass.
 - Human (Ian): [#1952](https://github.com/cybersicilian/exilecraft/issues/1952) small: in an Outlands chunk, `/place feature exile_wilderness:burrow`, drop in and come back; done when the issue's five checks hold (burrow and spawners, the hive at half the coordinates, no MineTorio refusal, the floor into the Undergarden, no gate in the Ledger).
 - Human (Ian): [#1897](https://github.com/cybersicilian/exilecraft/issues/1897) small: walk the Grove of Einhar on a new world (all mods built 3 Dec; `SKIP_BUILD=1` install, since the untracked law work's test fails); agents run `EinharsGroveGameTest` in the GameTest slot; done when the issue's boxes are ticked.
@@ -147,6 +150,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [#1942](https://github.com/cybersicilian/exilecraft/issues/1942) Kaplan, Lieutenant of Einhar: the Core's final fight (Exile Frontier).
 - [#1943](https://github.com/cybersicilian/exilecraft/issues/1943) Kaplan's Keep and the Hearth: a client look in a new world's Core.
 - [#1944](https://github.com/cybersicilian/exilecraft/issues/1944) Kaplan's Keep: garrison, Causeway spits, the donjon's lore and its name.
+- [#1945](https://github.com/cybersicilian/exilecraft/issues/1945) The Command Post's alarm and prep list: GameTests and a client look.
+- [#1946](https://github.com/cybersicilian/exilecraft/issues/1946) Alarm and prep list: bands, the listening drum, the three "?" answers.
 - [#1892](https://github.com/cybersicilian/exilecraft/issues/1892) The Foundry's lore contradicts itself (the Descent's destination, how it sank, how long sealed, the Keeper's colour).
 - [#1893](https://github.com/cybersicilian/exilecraft/issues/1893) The Keeper's Hall should go cold when the Keeper falls.
 - [#1894](https://github.com/cybersicilian/exilecraft/issues/1894) A Create water wheel turning under a cistern fall.
