@@ -35,14 +35,24 @@ Ian, 2 Dec 2026 (#1844): "On each save or server, I should have 3 character slot
 or server, I click on a character (or create a new one!)".
 
 The world list and the server list show, under each save's or server's own lines, the account's slots there: one card
-per slot (`exileSleepers`, default 3) with the character's face, name and level, and an empty slot as **New character**.
+per slot (`exileSleepers`, default 3) with the character standing whole,
+its name (in up to two lines, cut short with … past that) and its level, and an empty slot as **+ New**.
 A click on a card joins as that character, so the save or server needs no click of its own. The one awake last has a
 gold frame; the play arrow, a double click and the screen's join button still join as them. A card's tooltip names
 the species and background and when it was last awake.
 
+**Deleting** (Ian, 3 Dec 2026: "it should just be + New I think, with a delete button as well with confirmation"):
+a hovered card shows a × in its corner. A click on it turns the card red, with the name and **Delete** and **Keep**;
+any other click keeps the character too, and Delete's tooltip says what goes. A deleted character leaves the list at
+once, and the save or server retires it at your next join from this computer: the door's answer (`Arrival`) carries
+the deletions, kept until then in `<game dir>/exile_core/sleeper_retiring.dat` by account and place. A sleeper's
+body and advancements go, as Retire does at the pods. A deleted awake character's body is dropped as an unfinished
+one's is, and the one chosen arrives in its place: a plain join brings the sleeper awake most lately, or a new
+character when none is left.
+
 - A **save** is read from its own register file (`<save>/data/exile_core_sleepers.dat`), which keeps each line's look,
-  its species' and background's names and the slot count for this. A save from before keeps no looks: its faces are the
-  own skin until each character has been awake once.
+  its species' and background's names and the slot count for this. A save from before keeps no looks: its figures wear
+  the own skin until each character has been awake once.
 - A **server** can't be read before joining, so the roster it sends at every login and change (`CharacterNet.Slots`) is
   kept in `<game dir>/exile_core/sleeper_slots.dat` under the server's address. A server never visited shows one
   **First visit** card (the first login makes a character anyway). Levels gained since the last change show next time.
