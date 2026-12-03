@@ -4,7 +4,7 @@ Ian, 2026-12-02: "the lore and simulation server shouldn't be a separate server,
 what goes there: "We can divvy it up with the core sandbox engine? I'm thinking for things like automation, politics,
 etc." This replaces `exile-realm-sim`, the separate Java process of realms R4, which was never built.
 
-Status: **the realm rules in Rust, the module and the game's link are done (2026-12-02), on a local server; nothing is on Maincloud. A new world asks it for its history when the link has an address (#1421), and each season the calendar passes turns it (#1423).** Epic [#1442](https://github.com/cybersicilian/exilecraft/issues/1442).
+Status: **the Rust rules, module and an HTTP game link exist on a local server; #1755 remains open because its requested JSON WebSocket row transport is not implemented.** A new world asks for history when the link has an address (#1421), and the calendar passes each season to it (#1423). Nothing is on Maincloud. Epic [#1442](https://github.com/cybersicilian/exilecraft/issues/1442).
 
 ## Ian's calls (2026-12-02, question cards)
 
@@ -55,8 +55,8 @@ factory's goods, a town's market and a kingdom's war are the same rows, and a ga
   Reducers in one database run one at a time, so none may run long.
 - **The game's link** is one service in Exile Core, `ExileServices.sim()`, off until `config/exile_core-sim.toml` names a
   server. There is no Java SDK, so it is `java.net.http`: reducer calls (`POST /v1/database/:name/call/:reducer`) and SQL
-  reads of the caller's views (`POST …/sql`). No WebSocket: only the game turns its own world, so nothing arrives that it
-  did not ask for. Its own thread does the asking; a tick only takes in what came back (`SimEvents`).
+  reads of the caller's views (`POST …/sql`). This differs from #1755's requested JSON WebSocket row transport and remains
+  to be changed and tested. Its own thread does the asking; a tick only takes in what came back (`SimEvents`).
 - **A season is one row**, its events as JSON. The view shows the last season turned, or the ones last asked for
   (`look`, at most 400), so a long Chronicle costs a turn nothing.
 - **Each world has its own identity**, made with it. Its token is kept in the world's save, so whoever has the save has
@@ -139,7 +139,7 @@ fixtures the Java prints, before any Java is deleted.
 2. **Realm rules in Rust** (L): done 2026-12-02, [libs/exile-sim/rules](../libs/exile-sim/rules/README.md), from
    6,644 lines of Java. Its README has the golden histories and how to change a rule while the Java is the truth.
    Left in Java on purpose: spelling names, which no event carries. [#1754](https://github.com/cybersicilian/exilecraft/issues/1754)
-3. **The module and the link** (L): done 2026-12-02, [libs/exile-sim/module](../libs/exile-sim/module/README.md) and
+3. **The module and the link** (L): in progress, [libs/exile-sim/module](../libs/exile-sim/module/README.md) and
    `rules.sim` in `libs/exile-rules`. #1421 and #1423 build on it. [#1755](https://github.com/cybersicilian/exilecraft/issues/1755)
    Before Maincloud: who may make worlds, [#1773](https://github.com/cybersicilian/exilecraft/issues/1773).
 4. **Story rules in Rust** (L): 3,833 lines of Java `story`, last because sessions are still extending it; then the
