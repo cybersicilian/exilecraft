@@ -20,3 +20,7 @@
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
+
+- **2026-12-02 19:58 MST** · local-agent-mode-eng-journal · `h-34da19` — FPS pass across every graphics profile (3823b55e). **Next:** #1332: measure with perf.json when boots return, with a night stop (#1883). **Issues:** opened #1880, #1881, #1882, #1883; closed #1840.
+- **2026-12-02 19:46 MST** · local-agent-mode-eng-journal · `h-e7bc37` — World boards get a search on the plate, a recipe slip beside the card rack, and are seen by everyone near (6e1a9d67, #1874). **Next:** #1874 client look with two players (one game slot): search, slip at stump/workshop/Cook's Table, the shared view; fold it into #1737's look. **Issues:** opened #1874.
+- **2026-12-02 17:40 MST** · local-agent-mode-eng-journal · `h-824760` — Characters at the door (#1844, 449afc94): the world and server lists show three character slots under each save or server (face, name, level, or "New character"); a click joins as that character. **Next:** Client check on #1844 (one game slot): faces and levels on a save, joining as a second character, New character through the sheet to the pod, a server after one visit, an old save without looks. **Issues:** opened #1844.
