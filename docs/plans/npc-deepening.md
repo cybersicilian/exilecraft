@@ -129,6 +129,8 @@ enough to be raided), as `Pacing` already does. An empty server then ages nobody
 
 ## 5. Calls for Ian
 
+**Decided by Ian, 2026-12-02 (card):** ageing is a short life counted on seen days: an elder after about 168 days near players, dead of age within the next year; specialists spared (#1898). Calls 2 and 3 stand at their defaults.
+
 | Call | Options | Recommended |
 | --- | --- | --- |
 | How fast townsfolk age | (a) By the calendar: a year is 168 days, so deaths of age are rare, mostly people who arrive old. (b) A short life: grown townsfolk turn elder after about a year (168 seen days) and die of age within the next year, so a campaign sees a generation. (c) Not at all: only violence kills | **(b)**: children already grow in 8 days, and RimWorld and Dwarf Fortress stories need people to pass; an elder says so a season ahead |
