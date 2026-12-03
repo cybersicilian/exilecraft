@@ -29,7 +29,7 @@ Status: **built** = a fight exists in `mods/exile-frontier/.../boss/` (models on
 | 2 *side* | The Thrummother | drafted (#53) | Read her dance: spoke and buzz count say where the swarm lands | Comb-crusted queen bee, 5.4 blocks long | [04](04-thrummother.md) |
 | 3 | The Mossback Engine | drafted (#13) | Lead its roll: mow the cogvines and break it on the piers | Brass pill-bug machine that curls into a wheel | [05](05-mossback-engine.md) |
 | 4 | The Foundry Keeper | built | Quench it: lure it white-hot under a sluice | Cast-iron furnace on legs, 3.6 blocks | [06](06-foundry-keeper.md) |
-| 5 | The Slag Regent | built (stand-in) | Choke its draught: crank the four flue dampers shut | Walking blast furnace, 4.4 blocks | [07](07-slag-regent.md) |
+| 5 | The Slag Regent | built | Choke its draught: crank the four flue dampers shut | Walking blast furnace, 4.4 blocks | [07](07-slag-regent.md) |
 | 5 | The Gale Orrery | built | Find the lee: put something solid between you and the gust | Brass armillary sphere, 6.5 blocks, detachable ring | [08](08-gale-orrery.md) |
 | 6 | The Warden | new (vanilla rework) | Pass the noise: choose who is loud and who is silent | Vanilla Warden rig at 1.25, bone plates, Echo Heart | [09](09-warden.md) |
 | 7 | The Wither | new (vanilla rework) | Settle the tithe: clear each player's timed brand by touch, or bank it at a Tithe Post | Three skulls on an obsidian yoke, star in a cage | [10](10-wither.md) |
@@ -43,6 +43,7 @@ Status: **built** = a fight exists in `mods/exile-frontier/.../boss/` (models on
 | 10 Reach | The Arc Tyrant | new | Earth its landing: throw the target spire's breaker before the stroke | Crowned coil-chested conductor, 7.5 blocks | [18](18-arc-tyrant.md) |
 | 10 Reach | The Prism Choir | new | Return the song: turn mirrors home so each beam cracks its bell | The Tolling Ring turned over, in crystal | [19](19-prism-choir.md) |
 | 10 | The Hollow Star | new | Carry the stars home against its pull while the group covers | 24-block Nullium cube, star of rays, 40 blocks | [20](20-hollow-star.md) |
+| 10 Core | Kaplan, Lieutenant of Einhar | new (arena built; fight #1942) | Drop the floor under him: cut out the keys of the bay he stands on, and lose that floor | Hooded giant collier, a smoking charcoal clamp on his back, a bearded felling axe; 9 blocks | [23](23-kaplan.md) |
 | 10 Afterlight | The Echoes (three) | new (#182) | Fall: live 3 s ahead. Chord: stand together or apart on call. Voice: strike the first voice | Caged star / cracked cube with notes / robed light figure | [21](21-echoes.md) |
 | 10 Afterlight | The Archon | new (#182) | Choose where you'll be put back on his Count | Thin artificer wearing the twelfth pod's shell | [22](22-archon.md) |
 | 10 Recurrence | The Recurrence | built (rush) | Every boss in ladder order | None (boss rush) | none |
@@ -80,6 +81,10 @@ Status: **built** = a fight exists in `mods/exile-frontier/.../boss/` (models on
 - **Ladder texture.** Six bosses ask the group to work an arena device: Keeper sluices, Regent dampers, Dragon winches,
   Tyrant breakers, Choir mirrors and Loom cards. Each verb is distinct, but a seventh would be one too many. Second
   Starfall star visuals recur at the Ring (cosmetic), the Dragon and the Consort; that is the story of Act 9 and fine.
+- **Kaplan (drop the floor under him) against the Drill Abbot, the Keeper and the arena devices** (2026-12-03). The
+  Abbot's floor is dug for cover and nothing falls. The Keeper is lured under a sluice the arena works. Kaplan's keys
+  are weak points any lens can break, with no held use, so he is not a seventh arena device. His verb spends the
+  group's own floor, which no other boss does.
 - **Fairness.** Every plan gives tells with tick counts, a grace window after knockdown, a largest single hit at or
   under 50%, and a stated way out of the hardest combination. Nothing scanned reads as off-screen or random.
 - **Length.** Most plans run 350 to 480 lines against the brief's 200 to 350. Trim when revising.
@@ -94,7 +99,7 @@ Build these once in Exile Frontier (`boss/` and subpackages). "Grows from" names
 | **BossArena** | Centre and shape, leash with walk-home-and-heal (only to the phase top), reset on wipe or empty, Hollow seal, placed-block policy (crumble, slump, melt), anti-pillar and anti-dig answers, outside-damage refusal, fall catch | All 22 | `LEASH` in the Keeper and Regent, the Regent's anti-pillar `Eruption`, `Recurrence` arena stamping, `ArenaSeal` (Hollow's seal, #183). First slice landed (#891): `boss/BossArena` holds the centre and leash (walk home, heal 1% a second) for the Keeper and the Regent |
 | **Telegraph + GroundMarks** | Scheduled tell then impact: tell ticks, entity event, sound, and a synced floor shape (circle, ring, lane/strip, cone, line, cross, footprint, wedge, flood fill), with a fill-mark countdown | All 22 | The Regent's `Wave`, the Orrery's `Strike`, the Ring's toll tell |
 | **AttackDirector** (fairness) | Data rules: tells in flight (cap 2), minimum landing spacing per player, per-player grace after a big hit or knockdown (`BossHitGrace`), a way-out check (`SafeCell`), damage as a share of on-band health, group scaling ×(1 + 0.75(n − 1)) with count tables | All 22 (merges AttackScheduler, AttackClock, BossSequencer, TelegraphScheduler, AttackBudget, SafeCell/WayOut, BossScaling) | New; the per-boss timers in the built four. First slice landed (#892): `boss/AttackDirector` in FrontierBoss holds the tell cap, landing spacing, per-player grace and group scaling; the Orrery's gusts and strikes and the Regent's waves ask it. Left: the way-out check and damage as a share of band health |
-| **BossParts + PoseTrack** | Multipart PartEntity hitboxes placed from one common-side pose track that also drives the client's AnimationDefinition, with per-part multipliers, health and clang parts | Ring, Ooze, Matriarch, Thrummother, Mossback, Keeper (tongs), Orrery (bob), Wither, Dragon (resized vanilla parts), Loom, Walker, Abbot, Escapement, Wyrm, Choir, Hollow Star, Echoes | New over NeoForge `PartEntity`; poses from `Keys.java` and `*Animations` on `claude/frontier-art-14` |
+| **BossParts + PoseTrack** | Multipart hitboxes placed from one common-side pose track that also drives the client's animation, with per-part multipliers, health and clang parts | Regent (first), Ring, Ooze, Matriarch, Thrummother, Mossback, Keeper (tongs), Orrery (bob), Wither, Dragon (resized vanilla parts), Loom, Walker, Abbot, Escapement, Wyrm, Choir, Hollow Star, Echoes | Built on Monster Expansion's parts (Ian, 2026-12-03, #890): `boss/parts` (`PartedBoss`, `BossParts` zones and wear, `BossPartEntity` = its `MonsterPartEntity`), posed by its server `AnimationPlayer` from the boss's GeckoLib files (`BedrockRig`) |
 | **FightBlocks** | Boss-placed temporary blocks with owner, expiry and NBT save; restore on death, reset or unload; `ArenaStage` scheduled removals and swaps; template snapshot and restore; pose-to-blocks hand-off | Ooze, Thrummother, Mossback, Keeper, Regent, Warden, Wither, Dragon (pillars), Consort, Loom, Walker, Abbot, Wyrm, Tyrant, Choir, Hollow Star | The Regent's saved `fires` map |
 | **ArenaControl** | A player-worked arena device: held-use progress (group-scaled, paused by damage), throw, latch and spring-back, a state the boss can read and undo, and Create drive input | Keeper (sluices), Regent (dampers), Dragon (winches), Tyrant (breakers), Choir (mirrors); Loom cards stay local | New |
 | **Linked adds and weak points** | Owned adds keyed by UUID that shield the boss (takes 1/5 while they live), breakable linked entities with crack stages, orbiting parts | Ring (bells), Orrery (planets), Matriarch (pegs), Choir (bells), Echoes (Chord notes) | `TollingBellEntity`, `OrreryPlanetEntity.setOrbit` |
@@ -110,6 +115,36 @@ Keep these in their boss until a second consumer arrives: NoiseField (Warden), P
 Reflector (Choir; the Prism Reach doors are the second), SegmentChain (Wyrm), Carryable (Hollow Star), DelayedReplay
 (Echoes; the Archon may share), PlayerPattern (Archon, in Exile Core), RailGraph/PerchGraph (Matriarch and Tyrant:
 merge when the second is built), SplitPool (Matriarch), Toll (Ring, plus the Choir's bronze rhyme).
+
+## Building a boss's look (GeckoLib, 2026-12-03)
+
+The Slag Regent and the Gale Orrery are the first two bosses on this pipeline; the rest follow it as they are built.
+Ian's bar: "animated, high fidelity, dynamic, and imposing", every blow with a wind-up, weight and follow-through you
+can read, and still Minecraftesque (box models, pixel art from palette ramps, two texels a model pixel).
+
+1. **Concept and draft.** A concept sheet and a brief go to ChatGPT, which drafts the model as a Bedrock
+   `.geo.json` plus a first animation file. Both live in `tools/textures/boss_drafts/` with the prompt they came from
+   (`<boss>_model_prompt.txt`).
+2. **Rig script** (optional, `boss_drafts/<boss>_rig.py`): rebuilds parts the draft stepped badly, in place, with
+   `tools/textures/geo_build.py` (rings, arcs and rods out of rotated cubes, sizes on the 0.5-pixel grid). The Orrery's
+   gale ring, gimbal, arms, moon and weathervane come from `gale_orrery_rig.py`.
+3. **Materials** (`<boss>.materials.json`): each bone's palette ramp and finishes (verdigris, filigree, ticks, rivets,
+   rust, glow), painted by `geo_paint.py` / `skin.py` into a 2× HD skin and its `_glowmask`.
+4. **Choreography** (`<model>.choreo.json`, or a script that writes it such as `gale_orrery_choreo.py`): key poses
+   with easing, springs for what hangs or trails, beats for a summon cut to its theme. `anim.py` bakes them at 20 fps
+   into GeckoLib clips that replace the draft's of the same name.
+5. **Check** with `geo_preview.py` (the game's view in a mirror; `--anim`, `--at`, `--frames` for a strip of a clip),
+   then **write** everything into the mod with `python3 tools/textures/bosses.py`, and **play** the clips in
+   `tools/textures/geo_viewer/` (the `geo-viewer` server in `.claude/launch.json`, then
+   `/tools/textures/geo_viewer/?model=slag_regent`): the game's own files, in the game's view, each move laid over
+   the idle as the two controllers lay it, with the action controller's transition blend, the crown's dampers and
+   broken zones. A clip's `"marks"` in the choreography (the server's timings: when a blow lands, a hit ring on the
+   ground, when the body is removed) show on its timeline, so you can see whether the picture and the hit agree.
+   `?clip=`, `?t=` and `?view=` link to one frame.
+6. **Code:** the entity is a `GeoEntity` with a "move" controller (idle, walk) and an "action" controller whose clips
+   are triggered by entity events (`*_CUE`); a blow lands on its clip's impact frame through `FrontierBoss.windup`, so
+   what you see is when it hits. `BossGeoRenderer` draws any of them; each boss brings its `GeoModel` (bones its
+   state shows or hides, a vane's yaw) and, if it is parted, `BossWear` for its broken zones.
 
 ## Build order
 

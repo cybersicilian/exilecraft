@@ -368,5 +368,38 @@
       "chemistry.draught_hood": "half_smoke"
     },
     "xp": 6
+  },
+  "exile_core:lab/aqua_fortis": {
+    "result": {
+      "item": "chemlib:nitric_acid",
+      "count": 1
+    },
+    "ingredients": [
+      {
+        "tag": "c:dusts/saltpeter"
+      },
+      {
+        "item": "chemlib:iron_ii_sulfate_dust"
+      }
+    ],
+    "needs": [
+      "retort",
+      "heat"
+    ],
+    "ring": 3,
+    "seconds": 30,
+    "calories": 20,
+    "byproducts": [
+      {
+        "item": "chemlib:iron_oxide_dust",
+        "count": 1
+      }
+    ],
+    "first_xp": 40,
+    "smoke": 4,
+    "perks": {
+      "chemistry.draught_hood": "half_smoke"
+    },
+    "xp": 6
   }
 }

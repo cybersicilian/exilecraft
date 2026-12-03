@@ -90,6 +90,8 @@ public final class ExileFrontier {
         event.put(FrontierRegistries.GALE_ORRERY.get(), GaleOrreryEntity.createAttributes().build());
         event.put(FrontierRegistries.ORRERY_PLANET.get(), OrreryPlanetEntity.createAttributes().build());
         event.put(FrontierRegistries.CARETAKER.get(), CaretakerEntity.createAttributes().build());
+        event.put(FrontierRegistries.BOSS_PART.get(),
+                net.saksolm.monsterexpansion.entity.custom.MonsterPartEntity.createAttributes().build());
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {

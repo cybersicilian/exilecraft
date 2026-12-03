@@ -46,6 +46,18 @@ public enum RoleKind implements StringRepresentable {
         return "role.exile_command." + getSerializedName();
     }
 
+    /** This role as the town's alarm reads it (exile-rules {@code command/Alarm}, #1922). */
+    public com.cybersicilian.exile.rules.command.Alarm.Hand hand() {
+        return switch (this) {
+            case CIVILIAN -> com.cybersicilian.exile.rules.command.Alarm.Hand.CIVILIAN;
+            case MENDER -> com.cybersicilian.exile.rules.command.Alarm.Hand.MENDER;
+            case HAULER -> com.cybersicilian.exile.rules.command.Alarm.Hand.HAULER;
+            case GUARD -> com.cybersicilian.exile.rules.command.Alarm.Hand.GUARD;
+            case MEDIC -> com.cybersicilian.exile.rules.command.Alarm.Hand.MEDIC;
+            case WORKER -> com.cybersicilian.exile.rules.command.Alarm.Hand.WORKER;
+        };
+    }
+
     public static RoleKind byName(String name, RoleKind fallback) {
         for (RoleKind r : values()) if (r.getSerializedName().equals(name)) return r;
         return fallback;

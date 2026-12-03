@@ -93,6 +93,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.accessory.AccessoryRegistry.init(modBus);
         com.cybersicilian.exile_core.purse.Purse.init(modBus);
         com.cybersicilian.exile_core.pickpocket.Pickpocket.init(modBus);   // pickpocketing (#1430)
+        com.cybersicilian.exile_core.explosive.Explosives.init(modBus);   // thrown charges, Terraria's spread (docs/explosives.md)
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.pickpocket.client.PocketClient.init();
         com.cybersicilian.exile_core.vanity.Vanity.init(modBus);
         com.cybersicilian.exile_core.resist.Resistances.init(modBus);   // what clothes and armour resist (docs/resistances.md)
@@ -139,6 +140,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.storage.StockpileRegistry.init(modBus);
         com.cybersicilian.exile_core.multiblock.MultiblockRegistry.init(modBus);
         com.cybersicilian.exile_core.crafting.CraftingRegistry.init(modBus);
+        com.cybersicilian.exile_core.ui.board.BoardRelay.init(modBus);   // world boards seen by the players around
         com.cybersicilian.exile_core.workshop.Workshops.init(modBus);
         com.cybersicilian.exile_core.chemistry.SaltLine.init(modBus);
         com.cybersicilian.exile_core.chemistry.ChemistsChart.init(modBus);

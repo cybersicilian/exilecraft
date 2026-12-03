@@ -220,6 +220,7 @@ final class FoundryLabyrinth {
                 }
             }
         }
+        carver.runnels(new FoundryAccents(b));
         b.addHall(new FoundryBuilder.Hall(entry.cx - entry.hx, entry.f + 1, entry.cz - entry.hz,
                 entry.cx + entry.hx, entry.f + entry.h, entry.cz + entry.hz));
         ExileFrontier.LOG.info("Foundry labyrinth: {} rooms on {} layers, Descent at {} {} {}", rooms.size(), layers,

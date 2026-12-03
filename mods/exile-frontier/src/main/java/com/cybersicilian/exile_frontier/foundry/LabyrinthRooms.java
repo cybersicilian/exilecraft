@@ -25,7 +25,8 @@ import net.minecraft.world.level.block.state.properties.DripstoneThickness;
  * Dresses each labyrinth room by its kind once the maze is cut. The prison layer at the top has its own kinds:
  * cell blocks whose prisoners never left, ossuaries of the crew's bones, the order's archive stacks, and the
  * warders' room. There a lamp hangs only where the warders kept one; candles light the rest, or nothing does.
- * Every room but the Descent is then furnished as the place it was ({@link FoundrySuite}, {@link FoundryFurnish}).
+ * Every room but the Descent is then furnished as the place it was ({@link FoundrySuite}, {@link FoundryFurnish}),
+ * and given its layer's accents ({@link FoundryAccents}).
  */
 final class LabyrinthRooms {
     private final FoundryBuilder b;
@@ -33,6 +34,7 @@ final class LabyrinthRooms {
     private final IntFunction<FoundryBuilder.Style> styleFor;
     private final IntFunction<Theme> themeFor;
     private final FoundryFurnish furnish;
+    private final FoundryAccents accents;
 
     LabyrinthRooms(FoundryLabyrinth maze) {
         this.b = maze.b;
@@ -40,6 +42,7 @@ final class LabyrinthRooms {
         this.styleFor = maze.styleFor;
         this.themeFor = maze.themeFor;
         this.furnish = new FoundryFurnish(maze.b);
+        this.accents = new FoundryAccents(maze.b);
     }
 
     /** Dresses one room; returns {gate, mechanist} for the Descent chamber, else null. */
@@ -77,6 +80,7 @@ final class LabyrinthRooms {
             b.set(r.cx, r.f + r.h, r.cz, FoundryBuilder.hanging(styleFor.apply(r.node.k()).hangingLight()));
         }
         furnish(r, openings);
+        accents.room(r, styleFor.apply(r.node.k()), lamp(r), furnish.keepClear(r, openings));
         return points;
     }
 

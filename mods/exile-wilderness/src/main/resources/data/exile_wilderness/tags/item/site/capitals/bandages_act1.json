@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "exile_core:bandage",
+      "required": false
+    },
+    {
+      "id": "exile_core:splint",
+      "required": false
+    },
+    {
+      "id": "firstaid:painkillers",
+      "required": false
+    }
+  ]
+}

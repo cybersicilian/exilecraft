@@ -40,6 +40,8 @@ public final class ExileWilderness {
 
     public ExileWilderness(IEventBus modBus, ModContainer container) {
         com.cybersicilian.exile_wilderness.world.weather.BiomeLightning.register(container);
+        // Trapdoor railings, fence-post tables and the like in every structure become real decor (Ian, 2026-12-02).
+        com.cybersicilian.exile_wilderness.world.motif.StructureMotifs.register(container);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.weather.BiomeLightning::onPlayerTick);
         WakeBlocks.bootstrap();
         com.cybersicilian.exile_wilderness.block.RingBlocks.bootstrap(); // the ring biomes' blocks: peat (#1708)
@@ -70,6 +72,9 @@ public final class ExileWilderness {
         Landmarks.register(modBus);
         com.cybersicilian.exile_wilderness.world.capital.Capitals.register(modBus);
         com.cybersicilian.exile_wilderness.world.capital.CapitalBuildings.init(); // its buildings, for the location tag
+        // The Core's heart: the Hearth cavern carved by the hollow density function, and Kaplan's Keep in it (#1943).
+        com.cybersicilian.exile_wilderness.world.noise.Hollow.register(modBus);
+        com.cybersicilian.exile_wilderness.world.keep.KaplansKeep.register(modBus);
         // Floating islands: minor ones in the overworld's sky, major ones in the Welkin (docs/welkin.md).
         com.cybersicilian.exile_wilderness.world.island.SkyIslands.register(modBus);
         com.cybersicilian.exile_wilderness.world.globe.Globes.register(modBus); // placing on the ball: globe_density, globe_spread, the ground metric (#1617)

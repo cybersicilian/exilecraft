@@ -67,6 +67,7 @@
 56. [Moved from HANDOFF.md Current state, 2 Dec 2026 (thirty-third pass)](pack-state/86-moved-from-handoffmd-current-state-2026-12-02-thirty-third-pass.md)
 57. [Moved from HANDOFF.md Current state, 2 Dec 2026 (thirty-fifth pass)](pack-state/88-moved-from-handoffmd-current-state-2026-12-02-thirty-fifth-pass.md)
 58. [Moved from HANDOFF.md Current state, 2 Dec 2026 (thirty-sixth pass)](pack-state/89-moved-from-handoffmd-current-state-2026-12-02-thirty-sixth-pass.md)
+59. [Moved from HANDOFF.md Open work, 2 Dec 2026 (the world, the globe and characters)](pack-state/92-moved-from-handoffmd-open-work-2026-12-02-world-globe-and-characters.md)
 
 
 ## Current state detail, 2026-11-29
@@ -212,6 +213,7 @@ Aesthetic cohesion pass (2026-11-29, `f490c11d`, `dc097c94`): one palette (`tool
 Inspiration waves waiting on Ian: #274, #451, #473, the Acts 5-11 plot, mechanics and story #533 ([plot](docs/inspiration/2026-11-29-acts-5-onward.md), [mechanics](docs/inspiration/2026-11-29-acts-5-onward-mechanics.md), [story](docs/inspiration/2026-11-29-story-acts-0-11.md)), the Abiotic Factor notes ([docs/inspiration/](docs/inspiration/)). Compatibility matrix: 125 mods, `check_matrix.py` clean. Memory budget #443; energy wires #406; Oritech fork #8; Leads #259, #260, #470; Living world #153.
 
 ## Additional parts
+## Additional archived parts
 
 - [43-moved-from-handoffmd-current-state-2026-12-01-twenty-first-pass](pack-state/43-moved-from-handoffmd-current-state-2026-12-01-twenty-first-pass.md)
 - [44-moved-from-handoffmd-current-state-2026-12-01-twenty-second-pass](pack-state/44-moved-from-handoffmd-current-state-2026-12-01-twenty-second-pass.md)
@@ -246,3 +248,28 @@ Inspiration waves waiting on Ian: #274, #451, #473, the Acts 5-11 plot, mechanic
 - [84-moved-from-handoffmd-current-state-2026-12-02-thirty-first-pass](pack-state/84-moved-from-handoffmd-current-state-2026-12-02-thirty-first-pass.md)
 - [85-moved-from-handoffmd-current-state-2026-12-02-thirty-second-pass](pack-state/85-moved-from-handoffmd-current-state-2026-12-02-thirty-second-pass.md)
 - [87-moved-from-handoffmd-current-state-2026-12-02-thirty-fourth-pass](pack-state/87-moved-from-handoffmd-current-state-2026-12-02-thirty-fourth-pass.md)
+- [90-welkin-and-banner-2026-12-02](pack-state/90-welkin-and-banner-2026-12-02.md)
+- [91-globe-live-bc2027-2026-12-02](pack-state/91-globe-live-bc2027-2026-12-02.md)
+- [93-moved-from-handoffmd-current-state-2026-12-02-thirty-seventh-pass](pack-state/93-moved-from-handoffmd-current-state-2026-12-02-thirty-seventh-pass.md)
+- [94-handoff-deltas-2026-12-02](pack-state/94-handoff-deltas-2026-12-02.md)
+- [95-current-state-2026-12-02](pack-state/95-current-state-2026-12-02.md)
+- [94-moved-from-handoffmd-current-state-2026-12-02-thirty-eighth-pass](pack-state/94-moved-from-handoffmd-current-state-2026-12-02-thirty-eighth-pass.md)
+- [96-moved-from-handoffmd-current-state-2026-12-02-fortieth-pass](pack-state/96-moved-from-handoffmd-current-state-2026-12-02-fortieth-pass.md)
+- [97-moved-from-handoffmd-current-state-2026-12-02-forty-first-pass](pack-state/97-moved-from-handoffmd-current-state-2026-12-02-forty-first-pass.md)
+- [98-moved-from-handoffmd-current-state-2026-12-02-forty-second-pass](pack-state/98-moved-from-handoffmd-current-state-2026-12-02-forty-second-pass.md)
+- [99-moved-from-handoffmd-current-state-2026-12-02-forty-third-pass](pack-state/99-moved-from-handoffmd-current-state-2026-12-02-forty-third-pass.md)
+- [100-moved-from-handoffmd-current-state-2026-12-02-forty-fourth-pass](pack-state/100-moved-from-handoffmd-current-state-2026-12-02-forty-fourth-pass.md)
+- [101-moved-from-handoffmd-current-state-2026-12-02-forty-fifth-pass](pack-state/101-moved-from-handoffmd-current-state-2026-12-02-forty-fifth-pass.md)
+- [102-moved-from-handoffmd-current-state-2026-12-02-forty-sixth-pass](pack-state/102-moved-from-handoffmd-current-state-2026-12-02-forty-sixth-pass.md)
+- [103-moved-from-handoffmd-current-state-2026-12-03-forty-seventh-pass](pack-state/103-moved-from-handoffmd-current-state-2026-12-03-forty-seventh-pass.md)
+- [104-moved-from-handoffmd-current-state-2026-12-03-forty-eighth-pass](pack-state/104-moved-from-handoffmd-current-state-2026-12-03-forty-eighth-pass.md)
+- [106-moved-from-handoffmd-current-state-2026-12-03-crime-above-the-town](pack-state/106-moved-from-handoffmd-current-state-2026-12-03-crime-above-the-town.md)
+- [107-moved-from-handoffmd-current-state-2026-12-03-boss-parts-pass](pack-state/107-moved-from-handoffmd-current-state-2026-12-03-boss-parts-pass.md)
+- [108-moved-from-handoffmd-current-state-2026-12-03-history-realm-roads-pass](pack-state/108-moved-from-handoffmd-current-state-2026-12-03-history-realm-roads-pass.md)
+- [109-moved-from-handoffmd-open-work-2026-12-03-sea-lanes-pass](pack-state/109-moved-from-handoffmd-open-work-2026-12-03-sea-lanes-pass.md)
+- [110-moved-from-handoffmd-current-state-2026-12-03-skald-p0-pass](pack-state/110-moved-from-handoffmd-current-state-2026-12-03-skald-p0-pass.md)
+- [111-moved-from-handoffmd-current-state-2026-12-03-ferry-pass](pack-state/111-moved-from-handoffmd-current-state-2026-12-03-ferry-pass.md)
+- [112-moved-from-handoffmd-current-state-2026-12-03-mock-players-pass](pack-state/112-moved-from-handoffmd-current-state-2026-12-03-mock-players-pass.md)
+
+
+2026-12-03: **The Gale Orrery's glass and planets break, the storm runs loose, and the rings clear the planets (64c8fd93; compiled, not seen: [#1966](https://github.com/cybersicilian/exilecraft/issues/1966)).** Ian: "The orrery's glass middle should be destructible as should the planets", then "The storm should run loose when the glass is broken". The glass cracks (glowing) and shatters at 6% of the Orrery's health taken (2.0 after); the storm escapes as `loose_storm` (`LooseStormEntity`), a 4-block thundercloud that drifts over one player and then another at half a walk and every 3.5 s (2.25 s Dissonant) rings the ground under itself and brings lightning down 1.5 s later, through the attack director. It cannot be hurt, is never saved (the Orrery lets it out again) and blows apart with the Orrery or the storm. Loose planets crack as they are hurt and burst when knocked out. Ian: "The orrery's rotating rings shouldn't cut through the planets": the gimbal (32 px) and gale ring (33 to 42.5, about 5.6 blocks across) were grown, planet A moved out, B's band trimmed and its moon on a shorter crank, the orbit wires run under the planets; a sweep of every clip finds nothing through a planet. Models from `tools/textures/boss_drafts/gale_orrery_rig.py`; [docs/bosses/08-gale-orrery.md](docs/bosses/08-gale-orrery.md), DESIGN-CALLS.

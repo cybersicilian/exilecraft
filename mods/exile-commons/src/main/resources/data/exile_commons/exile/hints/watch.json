@@ -1,0 +1,31 @@
+{
+  "_note": "The watch (#1427, docs/crime/watch.md): written into the Diary the first time each moment happens. Fired by law/watch (GuardWatch, Challenge, Jail, Watch) with the trigger exile_commons:watch.",
+  "watch_suspect": {
+    "trigger": "exile_commons:watch",
+    "match": "suspect",
+    "text": "exile_commons.hint.watch.suspect"
+  },
+  "watch_wanted": {
+    "trigger": "exile_commons:watch",
+    "match": "wanted",
+    "text": "exile_commons.hint.watch.wanted",
+    "tooltip": true
+  },
+  "watch_outlaw": {
+    "trigger": "exile_commons:watch",
+    "match": "outlaw",
+    "text": "exile_commons.hint.watch.outlaw"
+  },
+  "watch_cell": {
+    "trigger": "exile_commons:watch",
+    "match": "cell",
+    "text": "exile_commons.hint.watch.cell",
+    "tooltip": true
+  },
+  "watch_dungeon": {
+    "trigger": "exile_commons:watch",
+    "match": "dungeon",
+    "text": "exile_commons.hint.watch.dungeon",
+    "tooltip": true
+  }
+}

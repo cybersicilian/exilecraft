@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "facing=north,law=free,open=false": {"model": "exile_legends:block/toll_post"},
+    "facing=north,law=free,open=true": {"model": "exile_legends:block/toll_post_open"},
+    "facing=north,law=tolled,open=false": {"model": "exile_legends:block/toll_post"},
+    "facing=north,law=tolled,open=true": {"model": "exile_legends:block/toll_post_open"},
+    "facing=north,law=shut,open=false": {"model": "exile_legends:block/toll_post"},
+    "facing=north,law=shut,open=true": {"model": "exile_legends:block/toll_post_open"},
+    "facing=east,law=free,open=false": {"model": "exile_legends:block/toll_post", "y": 90},
+    "facing=east,law=free,open=true": {"model": "exile_legends:block/toll_post_open", "y": 90},
+    "facing=east,law=tolled,open=false": {"model": "exile_legends:block/toll_post", "y": 90},
+    "facing=east,law=tolled,open=true": {"model": "exile_legends:block/toll_post_open", "y": 90},
+    "facing=east,law=shut,open=false": {"model": "exile_legends:block/toll_post", "y": 90},
+    "facing=east,law=shut,open=true": {"model": "exile_legends:block/toll_post_open", "y": 90},
+    "facing=south,law=free,open=false": {"model": "exile_legends:block/toll_post", "y": 180},
+    "facing=south,law=free,open=true": {"model": "exile_legends:block/toll_post_open", "y": 180},
+    "facing=south,law=tolled,open=false": {"model": "exile_legends:block/toll_post", "y": 180},
+    "facing=south,law=tolled,open=true": {"model": "exile_legends:block/toll_post_open", "y": 180},
+    "facing=south,law=shut,open=false": {"model": "exile_legends:block/toll_post", "y": 180},
+    "facing=south,law=shut,open=true": {"model": "exile_legends:block/toll_post_open", "y": 180},
+    "facing=west,law=free,open=false": {"model": "exile_legends:block/toll_post", "y": 270},
+    "facing=west,law=free,open=true": {"model": "exile_legends:block/toll_post_open", "y": 270},
+    "facing=west,law=tolled,open=false": {"model": "exile_legends:block/toll_post", "y": 270},
+    "facing=west,law=tolled,open=true": {"model": "exile_legends:block/toll_post_open", "y": 270},
+    "facing=west,law=shut,open=false": {"model": "exile_legends:block/toll_post", "y": 270},
+    "facing=west,law=shut,open=true": {"model": "exile_legends:block/toll_post_open", "y": 270}
+  }
+}

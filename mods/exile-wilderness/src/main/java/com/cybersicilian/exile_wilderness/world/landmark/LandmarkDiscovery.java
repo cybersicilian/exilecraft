@@ -1,11 +1,13 @@
 package com.cybersicilian.exile_wilderness.world.landmark;
 
 import com.cybersicilian.exile_wilderness.geo.Geography;
+import com.cybersicilian.exile_wilderness.geo.Privileged;
 import com.cybersicilian.exile_wilderness.geo.Region;
 import com.cybersicilian.exile_wilderness.world.capital.CapitalPiece;
 import com.cybersicilian.exile_wilderness.world.capital.CapitalStructure;
 import com.cybersicilian.exile_wilderness.world.places.Discoveries;
 import com.cybersicilian.exile_wilderness.world.places.Places;
+import com.cybersicilian.exile_wilderness.world.places.PrivilegedPlaces;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
@@ -145,7 +147,12 @@ public final class LandmarkDiscovery {
      */
     public static String regionOf(ServerPlayer player, BlockPos at) {
         Geography g = Places.under(player.serverLevel());
-        return g == null ? null : g.regionNow(at.getX(), at.getZ()).map(Region::title).orElse(null);
+        if (g == null) {
+            return null;
+        }
+        // A privileged place stands for the region it lies in (docs/grove-of-einhar.md).
+        return PrivilegedPlaces.at(at.getX(), at.getZ()).map(Privileged::name)
+                .or(() -> g.regionNow(at.getX(), at.getZ()).map(Region::title)).orElse(null);
     }
 
     /** The key of the found landmark or village the player stands in, innermost first, or null. */

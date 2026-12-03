@@ -84,8 +84,10 @@ public final class Townsperson {
         return felt != null ? felt : Relationship.firstImpression.of(this, player);
     }
 
+    /** A deed of a player's toward this person: their regard moves, and the {@link Relationship#witness} hears of it. */
     public void feel(UUID player, Relationship.Event event) {
         relationships.put(player, Relationship.apply(relationship(player), event,
                 Relationship.warmth.applyAsDouble(player), java.util.concurrent.ThreadLocalRandom.current().nextDouble()));
+        Relationship.witness.felt(this, player, event);
     }
 }

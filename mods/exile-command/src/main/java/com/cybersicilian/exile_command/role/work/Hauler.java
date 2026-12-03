@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_command.role.work;
 
+import com.cybersicilian.exile.rules.command.Alarm;
 import com.cybersicilian.exile_command.compat.CommonsRoles;
 import com.cybersicilian.exile_command.compat.CoreStores;
 import com.cybersicilian.exile_command.compat.CoreWork;
@@ -51,6 +52,12 @@ public final class Hauler extends Work {
     public boolean find() {
         if (!carried.isEmpty()) return true;
         ServerLevel level = (ServerLevel) mob.level();
+        // Under an alert crates come first; in battle nothing loose is fetched from about the town (#1922).
+        boolean crates = CoreWork.loaded();
+        if (duty == Alarm.Duty.CRATES_FIRST || duty == Alarm.Duty.CRATES_ONLY) {
+            if (crates && findCrate(level)) return true;
+            if (duty == Alarm.Duty.CRATES_ONLY) return false;
+        }
         Optional<ItemEntity> nearest = level.getEntitiesOfClass(ItemEntity.class, mob.getBoundingBox().inflate(RANGE),
                         e -> e.isAlive() && !e.hasPickUpDelay() && e.onGround() && !CLAIMED.contains(e.getUUID())
                                 && !e.getPersistentData().getBoolean(UNSTORED) && inTown(level, e.blockPosition()))
@@ -61,7 +68,7 @@ public final class Hauler extends Work {
             CLAIMED.add(target.getUUID());
             return true;
         }
-        return CoreWork.loaded() && findCrate(level);
+        return duty == Alarm.Duty.USUAL && crates && findCrate(level);
     }
 
     /** An out crate holding something, else an in crate short of its sample that the stores can top up. */

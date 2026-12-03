@@ -32,6 +32,10 @@
   "landmark.exile_wilderness.trapper_lodge": "Trapper's Lodge",
   "landmark.exile_wilderness.summit_cairn": "Summit Cairn",
   "landmark.exile_wilderness.storm_watch": "Storm-Watch",
+  "landmark.exile_wilderness.signal_beacon": "Signal Beacon",
+  "landmark.exile_wilderness.eyrie": "Eyrie",
+  "landmark.exile_wilderness.trig_station": "Trig Station",
+  "landmark.exile_wilderness.lost_expedition": "Last Camp",
   "landmark.exile_wilderness.cold_camp": "Cold Camp",
   "landmark.exile_wilderness.wayside_shrine": "Wayside Shrine",
   "landmark.exile_wilderness.old_well": "Old Well",
@@ -349,6 +353,7 @@
   "block.exile_wilderness.ashpetal": "Ashpetal",
   "block.exile_wilderness.potted_ashpetal": "Potted Ashpetal",
   "block.exile_wilderness.mantle_seam": "Mantle Seam",
+  "block.exile_wilderness.burrow": "Burrow",
   "block.exile_wilderness.core_seam": "Core Seam",
   "biome.exile_wilderness.core": "The Core",
   "biome.exile_wilderness.blackmoss_fen": "Blackmoss Fen",
@@ -434,5 +439,6 @@
   "item.exile_wilderness.urchin_roe": "Urchin Roe",
   "block.exile_wilderness.sulphur_shelf": "Sulphur Shelf",
   "block.exile_wilderness.salt_crust": "Salt Crust",
-  "block.exile_wilderness.peat": "Peat"
+  "block.exile_wilderness.peat": "Peat",
+  "biome.exile_wilderness.grove_of_einhar": "Grove of Einhar"
 }

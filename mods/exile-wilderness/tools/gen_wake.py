@@ -346,6 +346,16 @@ feature("coppice_bluebells", {"type": "minecraft:random_patch", "config": {"trie
         "feature": simple(block_state("minecraft:cornflower"), AIR)}},
     surface({"type": "minecraft:count", "count": 2}))
 
+# The Grove of Einhar (docs/grove-of-einhar.md): the order's old coppice round the Foundry, its stools thick in the cants.
+feature("grove_stools", {"type": "minecraft:random_patch", "config": {"tries": 32, "xz_spread": 7, "y_spread": 1,
+        "feature": simple({"type": "minecraft:randomized_int_state_provider", "property": "age",
+                  "values": {"type": "minecraft:uniform", "min_inclusive": 1, "max_inclusive": 3},
+                  "source": block_state(i("coppice_stool"), {"age": "1"})},
+                 {"type": "minecraft:all_of", "predicates": [AIR, {"type": "minecraft:matching_blocks",
+                  "offset": [0, -1, 0], "blocks": ["minecraft:grass_block", "minecraft:dirt", "minecraft:podzol"]}]})}},
+    surface({"type": "minecraft:count", "count": 5}))
+
+
 # ---- Biomes --------------------------------------------------------------------------------------------------
 def biome(name, temperature, downfall, effects, lakes, ores_extra, vegetation, creatures, water=None):
     # Vanilla's steps and order; ores come from exile-ores' biome modifiers; ours go last in a step.
@@ -380,6 +390,20 @@ biome("hazel_coppice", 0.65, 0.8, {"grass_color": 0x79A951, "foliage_color": 0x6
       [mob("minecraft:sheep", 8, 2, 4), mob("minecraft:pig", 6, 2, 4), mob("minecraft:chicken", 6, 2, 4),
        mob("minecraft:fox", 6, 2, 3), mob("minecraft:rabbit", 4, 2, 3)])
 
+# The Grove of Einhar: laid by its privileged place round the Foundry (geography/privileged.json), nowhere else.
+# A shade deeper than the Hazel Coppice; oak standards over the stools (Dynamic Trees: oak, chestnut, birch, apple oak).
+biome("grove_of_einhar", 0.65, 0.8, {"grass_color": 0x5E9E46, "foliage_color": 0x4F8F36},
+      [], [],
+      ["minecraft:forest_flowers", "minecraft:flower_default", "minecraft:patch_grass_forest",
+       "minecraft:brown_mushroom_normal", "minecraft:red_mushroom_normal",
+       i("coppice_oaks"), i("grove_stools"), i("coppice_bluebells")],
+      [mob("minecraft:sheep", 8, 2, 4), mob("minecraft:pig", 6, 2, 4), mob("minecraft:chicken", 4, 2, 4),
+       mob("minecraft:fox", 4, 2, 3), mob("minecraft:rabbit", 6, 2, 3)])
+merge_tag("worldgen/biome", "minecraft:is_overworld", [i("grove_of_einhar")])
+merge_tag("worldgen/biome", "minecraft:is_forest", [i("grove_of_einhar")])
+merge_tag("worldgen/biome", "exile_wilderness:palette_only", [i("grove_of_einhar")])
+merge_tag("worldgen/biome", "exile_wilderness:own_slot", [i("grove_of_einhar")])
+
 BIOMES = [i("sedgemere"), i("chalk_downs"), i("hazel_coppice")]
 for t in ("is_overworld", "stronghold_biased_to", "has_structure/mineshaft"):
     merge_tag("worldgen/biome", f"minecraft:{t}", BIOMES)
@@ -396,11 +420,13 @@ SPAWNS = {
     "chalk_downs_alexsmobs": ("alexsmobs", i("chalk_downs"), [mob("alexsmobs:crow", 6, 2, 4)]),
     "hazel_coppice_naturalist": ("naturalist", i("hazel_coppice"), [mob("naturalist:deer", 6, 1, 3),
                                                                      mob("naturalist:hedgehog", 4, 1, 2)]),
+    "grove_of_einhar_naturalist": ("naturalist", i("grove_of_einhar"), [mob("naturalist:deer", 8, 1, 3),
+                                                                         mob("naturalist:hedgehog", 4, 1, 2)]),
 }
 for name, (modid, biome_id, spawners) in SPAWNS.items():
     spawns_modifier(name, modid, biome_id, spawners)
 
 LANG.update({f"biome.{NS}.sedgemere": "Sedgemere", f"biome.{NS}.chalk_downs": "Chalk Downs",
-             f"biome.{NS}.hazel_coppice": "Hazel Coppice"})
+             f"biome.{NS}.hazel_coppice": "Hazel Coppice", f"biome.{NS}.grove_of_einhar": "Grove of Einhar"})
 merge_lang(LANG)
 print("ok")

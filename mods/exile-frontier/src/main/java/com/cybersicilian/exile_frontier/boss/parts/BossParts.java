@@ -1,0 +1,410 @@
+package com.cybersicilian.exile_frontier.boss.parts;
+
+import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
+import net.minecraft.core.particles.BlockParticleOption;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.saksolm.monsterexpansion.entity.animations.hitbox.AnimationDefinition;
+import net.saksolm.monsterexpansion.entity.animations.hitbox.AnimationPlayer;
+import org.jetbrains.annotations.Nullable;
+
+/**
+ * A boss's body as Monster Expansion's monsters have it (Ian, 2026-12-03: "use the monster parts system"): hitboxes
+ * that follow the bones of its GeckoLib model through every move, zones with their own hitzone (a weak spot takes
+ * more, a crust plate less), and zones that break. A breakable zone has its own health, a share of the boss's; it
+ * shows its wear as it goes (cracked at a third taken, shattering at two thirds, then broken) and, once broken, its
+ * second hitzone. The wear is synced, two bits a zone, for the renderer ({@link #wear}); the boss answers a break in
+ * {@link PartedBoss#onPartBroken}. Hits on a zone count against the boss's health times the hitzone, and the whole
+ * hit against the zone's own health, so a plate breaks at its own pace however little it lets through.
+ *
+ * <p>Damage from nothing living (fire, lava, falls) and the boss's own globs and blasts don't land on parts: the boss
+ * takes those on its own box as before. Until the model's files ship ({@link BedrockRig#get}) a boss has no hitboxes,
+ * only its box.
+ */
+public final class BossParts {
+    /**
+     * A zone of the body. {@code hitzone} multiplies hits while whole; {@code share} is its health as a share of the
+     * boss's (0: it never breaks); {@code broken} multiplies hits once it has broken (0: its hitbox goes with it).
+     */
+    public record Zone(String name, float hitzone, float share, float broken) {
+        public static Zone weak(String name, float hitzone) {
+            return new Zone(name, hitzone, 0, hitzone);
+        }
+
+        public static Zone breaks(String name, float hitzone, float share, float broken) {
+            return new Zone(name, hitzone, share, broken);
+        }
+
+        public boolean breakable() {
+            return share > 0;
+        }
+    }
+
+    /** A hitbox on {@code bone}: a hit lands on the first of its {@code zones} not yet broken, else on the last. */
+    public record Hitbox(String bone, List<String> zones) {
+        public static Hitbox of(String bone, String... zones) {
+            return new Hitbox(bone, List.of(zones.length == 0 ? new String[]{bone} : zones));
+        }
+    }
+
+    /**
+     * A boss's parts: its model ({@code exile_frontier:slag_regent} for {@code geo/entity/slag_regent.geo.json}), the
+     * scale its renderer draws it at, its hitboxes and zones, and how it sounds and crumbles as zones crack and break.
+     */
+    public record Spec(ResourceLocation model, float scale, List<Hitbox> hitboxes, List<Zone> zones,
+            BlockState debris, SoundEvent crack, SoundEvent shatter) {
+        public Spec {
+            if (zones.stream().filter(Zone::breakable).count() > 16) throw new IllegalArgumentException("over 16 breakable zones");
+            Set<String> names = new HashSet<>();
+            for (Zone z : zones) names.add(z.name());
+            for (Hitbox h : hitboxes) {
+                if (!names.containsAll(h.zones())) throw new IllegalArgumentException("unknown zone in " + h);
+            }
+        }
+    }
+
+    private final PartedBoss boss;
+    private final Spec spec;
+    private final Map<String, Zone> zones = new HashMap<>();
+    /** Each breakable zone's place in the wear bits. */
+    private final Map<String, Integer> wearBit = new HashMap<>();
+    private final Map<String, Float> taken = new HashMap<>();
+    private final Set<String> broken = new HashSet<>();
+    private final BossPartEntity[] entities;
+    private @Nullable AnimationPlayer player;
+    private boolean noRig;
+
+    BossParts(PartedBoss boss, Spec spec) {
+        this.boss = boss;
+        this.spec = spec;
+        for (Zone z : spec.zones()) {
+            zones.put(z.name(), z);
+            if (z.breakable()) wearBit.put(z.name(), wearBit.size() * 2);
+        }
+        entities = new BossPartEntity[spec.hitboxes().size()];
+    }
+
+    public Spec spec() {
+        return spec;
+    }
+
+    /** A zone's wear, as last synced: 0 whole, 1 cracked, 2 shattering, 3 broken (always 0 for zones that can't break). */
+    public int wear(String zone) {
+        Integer bit = wearBit.get(zone);
+        return bit == null ? 0 : (boss.getEntityData().get(PartedBoss.PART_WEAR) >> bit) & 3;
+    }
+
+    public boolean broken(String zone) {
+        return wear(zone) == 3;
+    }
+
+    /** Server: plays a clip of the model on the hitboxes, from its start (a no-op for clips the model hasn't got). */
+    public void play(String clip) {
+        if (player != null && player.getAnimation(clip) != null) {
+            player.stopAnimation(clip);
+            player.playAnimation(clip);
+        }
+    }
+
+    /** Server: stops a clip early (a looping one, or a move cut short). */
+    public void stop(String clip) {
+        if (player != null) player.stopAnimation(clip);
+    }
+
+    /**
+     * Server: breaks a zone outright with no blow behind it (a shed crust, a scripted break): with its sound, debris
+     * and {@link PartedBoss#onPartBroken}, or {@code quiet}ly (a boss loading in a state that has it broken).
+     */
+    public void shatter(String zone, boolean quiet) {
+        Zone z = zones.get(zone);
+        if (z == null || !z.breakable() || broken.contains(zone)) return;
+        if (quiet) {
+            broken.add(zone);
+            syncWear();
+        } else {
+            breakZone(z, null);
+        }
+    }
+
+    /** The zone a hit on hitbox {@code i} lands on now. */
+    private Zone zoneOf(int i) {
+        Hitbox box = spec.hitboxes().get(i);
+        for (String name : box.zones()) {
+            if (!broken.contains(name)) return zones.get(name);
+        }
+        return zones.get(box.zones().getLast());
+    }
+
+    /** Which of the boss's hitboxes {@code part} is, or -1 (a stale one, or another boss's). */
+    private int indexOf(BossPartEntity part) {
+        for (int i = 0; i < entities.length; i++) {
+            if (entities[i] == part) return i;
+        }
+        return -1;
+    }
+
+    /** Where a blow on a hitbox lands: the zone it meets, that zone's hitzone now, and the hitbox's middle. */
+    record Landing(Zone zone, float hitzone, Vec3 at) {}
+
+    /** Server: where a blow by {@code source} on {@code part} lands, or null (no striker, the boss's own, a stale box). */
+    @Nullable Landing land(BossPartEntity part, DamageSource source) {
+        Entity by = source.getEntity();
+        int index = indexOf(part);
+        if (by == null || by == boss || index < 0 || boss.level().isClientSide) return null;
+        Zone zone = zoneOf(index);
+        return new Landing(zone, broken.contains(zone.name()) ? zone.broken() : zone.hitzone(), part.getBoundingBox().getCenter());
+    }
+
+    /** Server: a hit on one of the boss's hitboxes. */
+    boolean hurt(BossPartEntity part, DamageSource source, float amount) {
+        Landing landing = land(part, source);
+        if (landing == null || !boss.hurtFromPart(source, amount * landing.hitzone(), landing.hitzone(), landing.at())) return false;
+        wear(landing, amount, source);
+        return true;
+    }
+
+    /** Server, after a blow has landed: a breakable zone takes the whole blow, and cracks or breaks. */
+    void wear(Landing landing, float amount, DamageSource source) {
+        Zone zone = landing.zone();
+        if (!zone.breakable() || broken.contains(zone.name())) return;
+        int before = stage(zone);
+        taken.merge(zone.name(), amount, Float::sum);
+        if (taken.get(zone.name()) >= zone.share() * boss.getMaxHealth()) {
+            breakZone(zone, source);
+        } else if (stage(zone) > before) {
+            crack(landing.at(), zone);
+        }
+        syncWear();
+    }
+
+    /**
+     * Server: where a blow that met the boss's own box lands, when its line runs through one of the hitboxes: the
+     * striker's aim for a blow in hand, a projectile's flight. A body box can hold a part inside it (the Regent's star
+     * coal, the Orrery's storm glass), which no crosshair or arrow would otherwise reach. Null when the line meets none.
+     */
+    @Nullable Landing onLine(DamageSource source) {
+        Vec3[] line = line(source);
+        if (line == null) return null;
+        BossPartEntity nearest = null;
+        double best = Double.MAX_VALUE;
+        for (BossPartEntity e : entities) {
+            if (e == null || e.isRemoved()) continue;
+            Optional<Vec3> at = e.getBoundingBox().clip(line[0], line[1]);
+            if (at.isPresent() && at.get().distanceToSqr(line[0]) < best) {
+                best = at.get().distanceToSqr(line[0]);
+                nearest = e;
+            }
+        }
+        return nearest == null ? null : land(nearest, source);
+    }
+
+    /** A blow's line, from and to, or null when it has none (a blast, a fall, the weather). */
+    private static Vec3[] line(DamageSource source) {
+        Entity direct = source.getDirectEntity();
+        if (direct instanceof Projectile p) {
+            Vec3 v = p.getDeltaMovement();
+            if (v.lengthSqr() < 1.0E-6) return null;
+            Vec3 dir = v.normalize();
+            return new Vec3[]{p.position().subtract(dir.scale(2)), p.position().add(dir.scale(Math.max(4, v.length() * 2)))};
+        }
+        if (direct instanceof LivingEntity striker) {
+            double reach = striker instanceof Player player ? player.entityInteractionRange() + 1 : 6;
+            Vec3 eye = striker.getEyePosition();
+            return new Vec3[]{eye, eye.add(striker.getViewVector(1F).scale(reach))};
+        }
+        return null;
+    }
+
+    /** 0 whole, 1 a third taken, 2 two thirds taken, 3 broken. */
+    private int stage(Zone zone) {
+        if (broken.contains(zone.name())) return 3;
+        float t = taken.getOrDefault(zone.name(), 0F) / (zone.share() * boss.getMaxHealth());
+        return t >= 2 / 3F ? 2 : t >= 1 / 3F ? 1 : 0;
+    }
+
+    private void syncWear() {
+        int wear = 0;
+        for (Map.Entry<String, Integer> e : wearBit.entrySet()) wear |= stage(zones.get(e.getKey())) << e.getValue();
+        if (boss.getEntityData().get(PartedBoss.PART_WEAR) != wear) boss.getEntityData().set(PartedBoss.PART_WEAR, wear);
+    }
+
+    private void breakZone(Zone zone, @Nullable DamageSource source) {
+        broken.add(zone.name());
+        syncWear();
+        Vec3 at = centreOf(zone);
+        if (boss.level() instanceof ServerLevel level) {
+            level.playSound(null, at.x, at.y, at.z, spec.shatter(), SoundSource.HOSTILE, 2.5F, 0.6F);
+            level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, spec.debris()), at.x, at.y, at.z, 60, 0.5, 0.5, 0.5, 0.25);
+            level.sendParticles(ParticleTypes.LARGE_SMOKE, at.x, at.y, at.z, 12, 0.4, 0.4, 0.4, 0.04);
+        }
+        for (int i = 0; i < entities.length; i++) {
+            if (entities[i] != null && gone(i)) entities[i].discard();
+        }
+        boss.onPartBroken(zone.name(), at, source);
+    }
+
+    private void crack(Vec3 at, Zone zone) {
+        if (boss.level() instanceof ServerLevel level) {
+            level.playSound(null, at.x, at.y, at.z, spec.crack(), SoundSource.HOSTILE, 1.5F, 0.55F);
+            level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, spec.debris()), at.x, at.y, at.z, 20, 0.3, 0.3, 0.3, 0.15);
+        }
+    }
+
+    /** Where a zone is now: the middle of the first hitbox that carries it, else the boss's chest. */
+    private Vec3 centreOf(Zone zone) {
+        for (int i = 0; i < entities.length; i++) {
+            if (entities[i] != null && spec.hitboxes().get(i).zones().contains(zone.name())) {
+                return entities[i].getBoundingBox().getCenter();
+            }
+        }
+        return boss.position().add(0, boss.getBbHeight() * 0.6, 0);
+    }
+
+    /** A hitbox whose every zone is broken and whose last breaks with nothing left (hitzone 0) is gone. */
+    private boolean gone(int i) {
+        List<String> names = spec.hitboxes().get(i).zones();
+        return broken.containsAll(names) && zones.get(names.getLast()).broken() <= 0;
+    }
+
+    /** Server, every tick after the boss moves: poses the bones and puts each hitbox on its bone. */
+    void tick() {
+        if (player == null) {
+            if (noRig) return;
+            BedrockRig rig = BedrockRig.get(spec.model());
+            if (rig == null) {
+                noRig = true;
+                return;
+            }
+            build(rig);
+        }
+        // The walk while it moves, if the model has one; else the idle (a flying boss with no walk idles on the wing).
+        boolean walking = player.getAnimation("walk") != null
+                && Mth.lengthSquared(boss.getX() - boss.xo, boss.getZ() - boss.zo) > 1.0E-4;
+        player.tick();
+        loop("walk", walking);
+        loop("idle", !walking);
+        float yaw = boss.yBodyRot * Mth.DEG_TO_RAD;
+        for (int i = 0; i < entities.length; i++) {
+            if (gone(i)) {
+                if (entities[i] != null) entities[i].discard(); // a zone broken quietly takes its hitbox too
+                entities[i] = null;
+                continue;
+            }
+            BossPartEntity part = entities[i];
+            if (part == null || part.isRemoved()) {
+                part = entities[i] = make(i);
+                place(part, yaw);
+                boss.level().addFreshEntity(part);
+            } else {
+                place(part, yaw);
+            }
+        }
+    }
+
+    /**
+     * Plays or stops a looping clip, held to the world clock (game time, modulo its length), the same point
+     * {@link WorldClockController} draws it at on every client, so a spinning ring's hitboxes stand where it is drawn.
+     */
+    private void loop(String clip, boolean on) {
+        AnimationDefinition def = player.getAnimation(clip);
+        if (def == null) return;
+        if (!on) {
+            player.stopAnimation(clip);
+            return;
+        }
+        player.playAnimation(clip); // a no-op while it plays
+        double length = Math.max(1.0, def.lengthInSeconds() * 20.0);
+        player.setAnimationTick(clip, (float) (boss.level().getGameTime() % length));
+    }
+
+    private final Map<String, float[]> sizes = new HashMap<>();
+
+    private void build(BedrockRig rig) {
+        Set<String> bones = new HashSet<>();
+        for (Hitbox h : spec.hitboxes()) bones.add(h.bone());
+        Map<String, AABB> centres = new HashMap<>();
+        for (String bone : bones) {
+            AABB box = rig.has(bone) ? rig.bounds(bone, without(bones, bone)) : null;
+            if (box == null) continue;
+            centres.put(bone, box);
+            float s = spec.scale() / 16F;
+            sizes.put(bone, new float[]{Math.max(0.4F, (float) Math.max(box.getXsize(), box.getZsize()) * s),
+                    Math.max(0.4F, (float) box.getYsize() * s)});
+        }
+        player = rig.player(centres);
+    }
+
+    private static Set<String> without(Set<String> all, String one) {
+        Set<String> out = new HashSet<>(all);
+        out.remove(one);
+        return out;
+    }
+
+    private BossPartEntity make(int i) {
+        String bone = spec.hitboxes().get(i).bone();
+        float[] size = sizes.getOrDefault(bone, new float[]{0.4F, 0.4F});
+        return new BossPartEntity(FrontierRegistries.BOSS_PART.get(), boss, bone, size[0], size[1]);
+    }
+
+    private void place(BossPartEntity part, float yaw) {
+        if (!sizes.containsKey(part.bone())) {
+            part.setPos(boss.getX(), boss.getY(), boss.getZ());
+            return;
+        }
+        Vec3 local = player.getAbsolutePartPosition(part.bone() + BedrockRig.CENTRE).scale(spec.scale());
+        Vec3 off = new Vec3(-local.x, local.y, -local.z).yRot(-yaw);
+        part.setPos(boss.getX() + off.x, boss.getY() + off.y - part.getBbHeight() / 2, boss.getZ() + off.z);
+        part.setYRot(boss.getYRot());
+    }
+
+    /** Every hitbox the boss has standing, for tests and tools. */
+    public List<BossPartEntity> hitboxes() {
+        List<BossPartEntity> out = new ArrayList<>();
+        for (BossPartEntity e : entities) {
+            if (e != null && !e.isRemoved()) out.add(e);
+        }
+        return out;
+    }
+
+    void save(CompoundTag tag) {
+        CompoundTag parts = new CompoundTag();
+        for (Zone z : spec.zones()) {
+            if (!z.breakable()) continue;
+            CompoundTag one = new CompoundTag();
+            one.putFloat("Taken", taken.getOrDefault(z.name(), 0F));
+            one.putBoolean("Broken", broken.contains(z.name()));
+            parts.put(z.name(), one);
+        }
+        tag.put("Parts", parts);
+    }
+
+    void load(CompoundTag tag) {
+        CompoundTag parts = tag.getCompound("Parts");
+        for (String name : parts.getAllKeys()) {
+            if (!wearBit.containsKey(name)) continue;
+            taken.put(name, parts.getCompound(name).getFloat("Taken"));
+            if (parts.getCompound(name).getBoolean("Broken")) broken.add(name);
+        }
+        syncWear();
+    }
+}

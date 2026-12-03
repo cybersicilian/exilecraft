@@ -1,7 +1,13 @@
 package com.cybersicilian.exile_frontier.boss;
 
 import com.cybersicilian.exile.rules.boss.Draught;
+import com.cybersicilian.exile_frontier.ExileFrontier;
+import com.cybersicilian.exile_frontier.boss.parts.BossPartEntity;
+import com.cybersicilian.exile_frontier.boss.parts.BossParts;
+import com.cybersicilian.exile_frontier.boss.parts.PartedBoss;
+import com.cybersicilian.exile_frontier.boss.parts.WorldClockController;
 import com.cybersicilian.exile_frontier.foundry.FoundryData;
+import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -14,6 +20,10 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
@@ -23,20 +33,31 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.PlayState;
+import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.util.GeckoLibUtil;
 
 /**
  * The Slag Regent, rung 5's Nether-side boss: the slag-forged overseer the old artificer order set over the
@@ -57,9 +78,52 @@ import net.minecraft.world.phys.Vec3;
  * <p>In a Dissonant world ({@link Resonance}) a third phase starts at a quarter health: waves come in pairs, one
  * from the Regent and one from behind you. In a Hollow world it learns to answer pillaring: anyone who keeps more
  * than 3 blocks above it for three seconds has a column of magma erupt under them.
+ *
+ * <p>Its look is a GeckoLib model ({@code geo/entity/slag_regent.geo.json}, {@code SlagRegentGeoModel}) driven from
+ * here so every client sees a move on the same tick: each attack and draught turn is an entity event (the
+ * {@code *_CUE} ids) that triggers its clip on the "action" controller ({@link #CLIPS}), the server plays the same clip
+ * on its part hitboxes ({@link BossParts#play}), and {@link #DRAWING} syncs which flues draw, so the crown's dampers
+ * stand open or lie shut with the court's. Its reveal plays the summon clip on B07's beat (docs/score-and-scenes.md).
  */
-public class SlagRegentEntity extends FrontierBoss {
+public class SlagRegentEntity extends PartedBoss implements GeoEntity {
     public static final String FLAG = "boss/slag_regent";
+    /** Which of the (up to four) flues draw, a bit each; the crown's outer flaps follow it. */
+    private static final EntityDataAccessor<Integer> DRAWING =
+            SynchedEntityData.defineId(SlagRegentEntity.class, EntityDataSerializers.INT);
+    public static final byte SLAM_CUE = 70;
+    public static final byte STAMP_CUE = 71;
+    public static final byte FLING_CUE = 72;
+    public static final byte STOKE_CUE = 73;
+    public static final byte GUTTER_CUE = 74;
+    public static final byte SHED_CUE = 75;
+    public static final byte BACKDRAFT_CUE = 76;
+    public static final byte SUMMON_CUE = 77;
+    /**
+     * Ticks from a blow's cue to its landing, each its clip's impact frame (tools/textures/boss_drafts/
+     * slag_regent.choreo.json): the maul strikes at 0.95 s, the ladle lets go at 0.6 s.
+     */
+    static final int SLAM_IMPACT = 19;
+    static final int FLING_RELEASE = 12;
+    /** Where the maul strikes: this far before the Regent, hitting everyone this near the spot. */
+    private static final double SLAM_REACH = 3.2;
+    private static final double SLAM_RADIUS = 2.6;
+    /** Each cue's clip ({@code animation.slag_regent.<clip>}), by cue id less {@link #SLAM_CUE}. */
+    private static final String[] CLIPS = {"maul_slam", "stamp", "ladle_fling", "stoke_call", "gutter", "shed",
+            "backdraft", "summon"};
+    /** The summon clip's length in ticks (16 beats of B07 at 136 bpm); a shorter reveal plays the stoke call. */
+    private static final int SUMMON_TICKS = 141;
+    private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("animation.slag_regent.idle");
+    private static final RawAnimation WALK = RawAnimation.begin().thenLoop("animation.slag_regent.walk");
+    /** A stamp's slam lands as its wave starts rolling: the tell is the raise. */
+    public static final int STAMP_LANDS = 20;
+    public static final int OUTER_FLUES = 4;
+
+    private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
+    /** Client: each crown flap's open share (outer flues 0-3, the centre 4), this tick and last, eased to DRAWING. */
+    private final float[] flaps = {1, 1, 1, 1, 1};
+    private final float[] flapsBefore = {1, 1, 1, 1, 1};
+    /** Client: the tick each cue last arrived (by id - SLAM_CUE), for effects that land partway through a move. */
+    private final int[] cueTicks = {-1000, -1000, -1000, -1000, -1000, -1000, -1000};
     private static final double LEASH = 32.0;
 
     private static final double CRUST_ARMOR = 18.0;
@@ -128,8 +192,161 @@ public class SlagRegentEntity extends FrontierBoss {
         }
     }
 
+    // Parts (BossParts): Monster Expansion's part hitboxes on the model's bones (Ian, 2026-12-03; #890).
+    /**
+     * Its body as hitboxes: the visor a weak spot; four slag plates that crack and break, letting only 0.6 of a blow
+     * through while whole (the half-health shed breaks any left); the star coal behind the chest plate, a weak spot
+     * once that plate is gone; the maul, whose clinker head breaks off and spills Cinderite; the ladle, which breaks
+     * away, pours its slag and ends the fling.
+     */
+    private static final BossParts.Spec PARTS = new BossParts.Spec(
+            ResourceLocation.fromNamespaceAndPath(ExileFrontier.MOD_ID, "slag_regent"), 1.0F,
+            List.of(BossParts.Hitbox.of("head"), BossParts.Hitbox.of("plate_chest", "plate_chest", "core"),
+                    BossParts.Hitbox.of("plate_back"), BossParts.Hitbox.of("plate_left"),
+                    BossParts.Hitbox.of("plate_right"), BossParts.Hitbox.of("maul"), BossParts.Hitbox.of("ladle")),
+            List.of(BossParts.Zone.weak("head", 1.25F), BossParts.Zone.weak("core", 2.0F),
+                    BossParts.Zone.breaks("plate_chest", 0.6F, 0.06F, 1.0F),
+                    BossParts.Zone.breaks("plate_back", 0.6F, 0.06F, 1.0F),
+                    BossParts.Zone.breaks("plate_left", 0.6F, 0.04F, 1.0F),
+                    BossParts.Zone.breaks("plate_right", 0.6F, 0.04F, 1.0F),
+                    BossParts.Zone.breaks("maul", 0.8F, 0.08F, 1.0F),
+                    BossParts.Zone.breaks("ladle", 1.0F, 0.05F, 0.0F)),
+            Blocks.BLACKSTONE.defaultBlockState(), SoundEvents.STONE_BREAK, SoundEvents.DECORATED_POT_SHATTER);
+    /** The slag crust, as plates; the shed breaks them all. */
+    private static final List<String> PLATES = List.of("plate_chest", "plate_back", "plate_left", "plate_right");
+    /** Cinderite the maul's head spills when it breaks off. */
+    private static final int MAUL_SPILL = 2;
+
+    @Override
+    protected BossParts.Spec partSpec() {
+        return PARTS;
+    }
+
+    /** Molten iron shows through every break; the maul spills Cinderite; the broken ladle pours its slag out. */
+    @Override
+    protected void onPartBroken(String zone, Vec3 at, @org.jetbrains.annotations.Nullable DamageSource source) {
+        if (!(level() instanceof ServerLevel level)) return;
+        level.sendParticles(ParticleTypes.LAVA, at.x, at.y, at.z, 10, 0.4, 0.4, 0.4, 0.0);
+        if (zone.equals("maul")) {
+            ItemEntity spill = new ItemEntity(level, at.x, at.y, at.z, new ItemStack(FrontierRegistries.CINDERITE_INGOT.get(), MAUL_SPILL));
+            spill.setDefaultPickUpDelay();
+            level.addFreshEntity(spill);
+        } else if (zone.equals("ladle")) {
+            for (int i = 0; i < 3; i++) { // the slag in the bowl falls as globs and burns where it lands
+                MoltenGlobProjectile glob = new MoltenGlobProjectile(level, this);
+                glob.setPos(at.x, at.y, at.z);
+                glob.shoot(random.nextGaussian() * 0.3, -0.2, random.nextGaussian() * 0.3, 0.3F, 0.0F);
+                level.addFreshEntity(glob);
+            }
+            level.playSound(null, at.x, at.y, at.z, SoundEvents.LAVA_EXTINGUISH, getSoundSource(), 2.0F, 0.6F);
+        }
+    }
+    // End of Parts.
+
     public SlagRegentEntity(EntityType<? extends SlagRegentEntity> type, Level level) {
         super(type, level, BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_12, 34.0);
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(DRAWING, (1 << OUTER_FLUES) - 1);
+    }
+
+    /** Whether outer flue {@code index} draws, as last synced. */
+    public boolean draws(int index) {
+        return (entityData.get(DRAWING) & (1 << index)) != 0;
+    }
+
+    /** How many outer flues draw, as last synced. */
+    public int drawing() {
+        return Integer.bitCount(entityData.get(DRAWING));
+    }
+
+    /** Client: how far crown flap {@code index} stands open (outer 0-3, centre 4), 0 shut to 1 open. */
+    public float flap(int index, float partialTick) {
+        return Mth.lerp(partialTick, flapsBefore[index], flaps[index]);
+    }
+
+    /** Client: ticks since cue {@code cue} last arrived, or a large number. */
+    public int sinceCue(byte cue) {
+        return tickCount - cueTicks[cue - SLAM_CUE];
+    }
+
+    /** Server: plays a move's clip on every client, and on its part hitboxes. */
+    private void cue(byte cue) {
+        level().broadcastEntityEvent(this, cue);
+        parts().play(CLIPS[cue - SLAM_CUE]);
+    }
+
+    @Override
+    public void handleEntityEvent(byte id) {
+        if (id >= SLAM_CUE && id <= SUMMON_CUE) {
+            triggerAnim("action", CLIPS[id - SLAM_CUE]);
+            if (id <= BACKDRAFT_CUE) {
+                cueTicks[id - SLAM_CUE] = tickCount;
+            }
+            return;
+        }
+        if (id == EntityEvent.DEATH) {
+            triggerAnim("action", "death");
+        }
+        super.handleEntityEvent(id);
+    }
+
+    /** The reveal: the summon clip when the scene plays whole, the stoke call when it is short. */
+    @Override
+    protected void onReveal(int ticks) {
+        cue(ticks >= SUMMON_TICKS ? SUMMON_CUE : STOKE_CUE);
+    }
+
+    @Override
+    protected String musicTrack() {
+        return "B07";
+    }
+
+    /** Its death clip plays out (2 s) before it goes. */
+    @Override
+    protected int deathTicks() {
+        return 44;
+    }
+
+    @Override
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+        // The world clock keeps the idle and walk in step with the part hitboxes the server poses (boss/parts).
+        controllers.add(new WorldClockController<>(this, "move", 6,
+                state -> state.setAndContinue(state.isMoving() && !revealing() ? WALK : IDLE)));
+        AnimationController<SlagRegentEntity> action = new AnimationController<>(this, "action", 2, state -> PlayState.STOP);
+        for (String clip : CLIPS) {
+            action.triggerableAnim(clip, RawAnimation.begin().thenPlay("animation.slag_regent." + clip));
+        }
+        action.triggerableAnim("death", RawAnimation.begin().thenPlayAndHold("animation.slag_regent.death"));
+        controllers.add(action);
+    }
+
+    @Override
+    public AnimatableInstanceCache getAnimatableInstanceCache() {
+        return geoCache;
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (level().isClientSide) {
+            boolean guttering = sinceCue(GUTTER_CUE) < Draught.GUTTER_TICKS;
+            for (int i = 0; i < flaps.length; i++) {
+                boolean open = !isDeadOrDying() && !guttering && (i < OUTER_FLUES ? draws(i) : drawing() > 0);
+                flapsBefore[i] = flaps[i];
+                // A damper bangs open fast and swings shut slower, so a choke reads as a choke.
+                flaps[i] = Mth.approach(flaps[i], open ? 1.0F : 0.0F, open ? 0.25F : 0.1F);
+            }
+        }
+    }
+
+    @Override
+    protected void playStepSound(BlockPos pos, BlockState state) {
+        playSound(SoundEvents.IRON_GOLEM_STEP, 2.0F, 0.45F);
+        playSound(SoundEvents.ANVIL_LAND, 0.35F, 0.4F);
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -171,9 +388,41 @@ public class SlagRegentEntity extends FrontierBoss {
         return super.hurt(source, (float) (amount * draught.damageTaken()));
     }
 
+    /**
+     * The melee goal's swing starts the slam: the maul goes up now and comes down {@link #SLAM_IMPACT} ticks later on
+     * the spot it was aimed at, so whoever reads the wind-up can step out from under it.
+     */
     @Override
     public boolean doHurtTarget(Entity target) {
-        return !draught.stands() && super.doHurtTarget(target); // guttering or drawing breath, it swings at nobody
+        if (draught.stands() || windingUp()) {
+            return false; // guttering or drawing breath, it swings at nobody
+        }
+        Vec3 at = position().add(Vec3.directionFromRotation(0.0F, getYRot()).scale(SLAM_REACH));
+        cue(SLAM_CUE);
+        windup(SLAM_IMPACT, () -> slamLands(at));
+        return true;
+    }
+
+    /** The maul strikes the ground: everyone near the spot is hit and thrown back from the Regent. */
+    private void slamLands(Vec3 at) {
+        if (!(level() instanceof ServerLevel level) || draught.stands()) {
+            return;
+        }
+        float damage = (float) getAttributeValue(Attributes.ATTACK_DAMAGE);
+        AABB blow = new AABB(at, at).inflate(SLAM_RADIUS, 2.0, SLAM_RADIUS);
+        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, blow, e -> e != this && e.isAlive()
+                && !(e instanceof BossPartEntity) && !(e instanceof Player p && (p.isCreative() || p.isSpectator())))) {
+            if (e.hurt(damageSources().mobAttack(this), damage)) {
+                Vec3 push = new Vec3(e.getX() - getX(), 0.0, e.getZ() - getZ()).normalize().scale(0.9);
+                e.push(push.x, 0.35, push.z);
+                e.hurtMarked = true;
+            }
+        }
+        level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.MAGMA_BLOCK.defaultBlockState()),
+                at.x, at.y + 0.2, at.z, 40, 1.2, 0.1, 1.2, 0.15);
+        level.sendParticles(ParticleTypes.LAVA, at.x, at.y + 0.2, at.z, 8, 0.8, 0.1, 0.8, 0.0);
+        playSound(SoundEvents.ANVIL_LAND, 2.0F, 0.5F);
+        playSound(SoundEvents.GENERIC_EXPLODE.value(), 1.2F, 0.7F);
     }
 
     @Override
@@ -183,7 +432,14 @@ public class SlagRegentEntity extends FrontierBoss {
         if (tickCount % 10 == 0) {
             putOutFires(level, false);
         }
-        draught.tick(this, level);
+        switch (draught.tick(this, level)) {
+            case GUTTER -> cue(GUTTER_CUE);
+            case BACKDRAFT_TELL -> cue(BACKDRAFT_CUE);
+            case STOKE_TELL -> cue(STOKE_CUE);
+            default -> {
+            }
+        }
+        entityData.set(DRAWING, draught.openMask());
         if (draught.stands()) {
             getNavigation().stop();
             waves.clear();
@@ -212,6 +468,7 @@ public class SlagRegentEntity extends FrontierBoss {
         if (phase() == 1 && getHealth() <= getMaxHealth() / 2.0F) {
             setPhase(2);
             shedCrust();
+            cue(SHED_CUE);
             playSound(SoundEvents.LAVA_EXTINGUISH, 3.0F, 0.4F);
             level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.MAGMA_BLOCK.defaultBlockState()),
                     getX(), getY() + 2, getZ(), 80, 1, 1.2, 1, 0.2);
@@ -234,7 +491,7 @@ public class SlagRegentEntity extends FrontierBoss {
 
         if (phase() >= 2 && ++globTimer >= GLOB_PERIOD) {
             globTimer = 0;
-            lobGlobs(level, target);
+            fling(level, target);
         }
 
         if (Resonance.hollow(level.getServer())) {
@@ -245,6 +502,7 @@ public class SlagRegentEntity extends FrontierBoss {
 
     /** Phase two: the slag crust falls away. Less armour, more speed. */
     private void shedCrust() {
+        for (String plate : PLATES) parts().shatter(plate, tickCount == 0); // quiet when loading a shed Regent
         AttributeInstance armor = getAttribute(Attributes.ARMOR);
         if (armor != null) {
             armor.setBaseValue(SHED_ARMOR);
@@ -262,6 +520,7 @@ public class SlagRegentEntity extends FrontierBoss {
             return; // the tell cap is full: the next period brings the wave
         }
         waves.add(newWave(home));
+        cue(STAMP_CUE);
         if (phase() >= 3 && director.admit(null, now, WAVE_TELEGRAPH)) {
             // A twin from behind the target, so they're caught between two rings.
             Vec3 dir = new Vec3(target.getX() - home.x, 0, target.getZ() - home.z);
@@ -346,6 +605,7 @@ public class SlagRegentEntity extends FrontierBoss {
     }
 
     private void lobGlobs(ServerLevel level, LivingEntity target) {
+        if (parts().broken("ladle")) return; // no ladle, no fling
         for (int i = -1; i <= 1; i++) {
             MoltenGlobProjectile glob = new MoltenGlobProjectile(level, this);
             glob.setPos(getX(), getEyeY() - 0.2, getZ());
@@ -364,6 +624,15 @@ public class SlagRegentEntity extends FrontierBoss {
             level.addFreshEntity(glob);
         }
         playSound(SoundEvents.BLAZE_SHOOT, 2.0F, 0.5F);
+    }
+
+    /** The ladle swings back now and lets go {@link #FLING_RELEASE} ticks later, on the clip's release frame. */
+    private void fling(ServerLevel level, LivingEntity target) {
+        if (parts().broken("ladle")) return; // no ladle, no fling
+        cue(FLING_CUE);
+        windup(FLING_RELEASE, () -> {
+            if (target.isAlive()) lobGlobs(level, target);
+        });
     }
 
     /** Called by a {@link MoltenGlobProjectile} for each fire block it sets. */
@@ -456,6 +725,7 @@ public class SlagRegentEntity extends FrontierBoss {
     public void die(DamageSource source) {
         super.die(source);
         if (level() instanceof ServerLevel server) {
+            parts().play("death");
             putOutFires(server, true);
             draught.flues().crumble(server);
             FoundryData.get(server.getServer()).setFlag(FLAG);

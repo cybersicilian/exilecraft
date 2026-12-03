@@ -23,13 +23,6 @@ import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.Difficulty;
-import net.minecraft.world.level.GameRules;
-import net.minecraft.world.level.GameType;
-import net.minecraft.world.level.LevelSettings;
-import net.minecraft.world.level.WorldDataConfiguration;
-import net.minecraft.world.level.levelgen.WorldOptions;
-import net.minecraft.world.level.levelgen.presets.WorldPresets;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.client.ClientHooks;
@@ -146,7 +139,7 @@ final class LensClient {
                 // An unattended run's window is rarely in front; pausing on lost focus would freeze the world mid-tour.
                 mc.options.pauseOnLostFocus = false;
                 mc.options.save();
-                createWorld(mc);
+                LensWorld.create(mc, autoTour);
                 return;
             }
             if (autoWorldRequested && !autoTourStarted && mc.player != null && mc.level != null) {
@@ -240,16 +233,6 @@ final class LensClient {
             send(mc, c);
         }
         waitTicks = p.waitTicks() > 0 ? p.waitTicks() : defaultWait;
-    }
-
-    private void createWorld(Minecraft mc) {
-        long seed = Long.parseLong(System.getProperty("exile.lens.seed", "2027"));
-        String name = "lens-" + autoTour + "-" + seed + "-" + System.currentTimeMillis() / 1000;
-        ExileLens.LOGGER.info("Exile Lens: creating world {} (seed {})", name, seed);
-        LevelSettings settings = new LevelSettings(name, GameType.CREATIVE, false, Difficulty.PEACEFUL, true,
-                new GameRules(), WorldDataConfiguration.DEFAULT);
-        WorldOptions options = new WorldOptions(seed, true, false);
-        mc.createWorldOpenFlows().createFreshLevel(name, settings, options, WorldPresets::createNormalWorldDimensions, mc.screen);
     }
 
     private void start(String name) {

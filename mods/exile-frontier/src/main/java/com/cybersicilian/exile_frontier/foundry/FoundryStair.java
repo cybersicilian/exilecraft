@@ -3,11 +3,13 @@ package com.cybersicilian.exile_frontier.foundry;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.VineBlock;
 import net.minecraft.world.level.block.state.properties.SlabType;
 
 /**
@@ -95,6 +97,27 @@ final class FoundryStair {
             }
             if (i % 3 == 2) {
                 niche(b, ring, i, y, (i / 3) % 6);
+            }
+        }
+        vines(b, topY);
+    }
+
+    /** Vines down the wet top of the well, on the wall's inner face, where the cell before it is open. */
+    private static void vines(FoundryBuilder b, int topY) {
+        for (int y = topY - 1; y > topY - DAMP; y--) {
+            if (!walled(b, y)) {
+                continue;
+            }
+            for (Direction out : Direction.Plane.HORIZONTAL) {
+                for (int t = -S; t <= S; t++) {
+                    int x = out.getStepX() * S + (out.getStepX() == 0 ? t : 0);
+                    int z = out.getStepZ() * S + (out.getStepZ() == 0 ? t : 0);
+                    BlockPos at = new BlockPos(x, y, z);
+                    if (b.chance(x, y, z, 3) && b.level().getBlockState(at).isAir()
+                            && b.level().getBlockState(at.relative(out)).isSolidRender(b.level(), at.relative(out))) {
+                        b.set(x, y, z, Blocks.VINE.defaultBlockState().setValue(VineBlock.getPropertyForFace(out), true));
+                    }
+                }
             }
         }
     }

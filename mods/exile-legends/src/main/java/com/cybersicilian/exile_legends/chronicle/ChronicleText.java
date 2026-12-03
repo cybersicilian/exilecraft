@@ -27,6 +27,12 @@ public final class ChronicleText {
         return R.date(dated).year();
     }
 
+    /** A season mid-sentence: "the spring of year 62 of the Fall", "the spring, 212 years before the Fall". */
+    public static String seasonOf(long dated) {
+        long year = year(dated);
+        return "the " + season(dated) + (year >= 0 ? " of " : ", ") + R.yearName(year);
+    }
+
     /** "On the 9th of Haying, year 62 of the Fall"; before the Fall, "In the spring, 212 years before the Fall". */
     public static String when(long dated) {
         CalendarDate d = R.date(dated);

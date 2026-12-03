@@ -127,8 +127,10 @@ def model(elements: list[Element], texture: str, particle: str) -> dict[str, obj
 
 @dataclass
 class Works:
-    """One block: its still boxes, its moving parts by name, boxes only its item shows, and its particle texture."""
+    """One block: its still boxes, its moving parts by name, boxes only its item shows, its particle texture, and the parts
+    its item leaves out (one that only shows while it moves, as a pour)."""
     still: list[Element] = field(default_factory=list)
     parts: dict[str, list[Element]] = field(default_factory=dict)
     variants: dict[str, list[Element]] = field(default_factory=dict)
     particle: str = "timber"
+    unshown: tuple[str, ...] = ()

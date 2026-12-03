@@ -103,6 +103,11 @@
     "apply": { "species": "oak", "density": "noise() * 0.4", "chance": 0.8 }
   },
   {
+    "_comment": "The Grove of Einhar round the Foundry (docs/grove-of-einhar.md): the order's old coppice with standards, oaks grown for bell frames with some sweet chestnut and birch, and a few apple oaks gone wild from the woodward's garden; thicker than the Hazel Coppice.",
+    "select": { "names": [ "exile_wilderness:grove_of_einhar" ] },
+    "apply": { "species": { "random": { "oak": 6, "exile_core:chestnut": 2, "birch": 2, "apple_oak": 1 } }, "density": "noise() * 0.6", "chance": 0.85 }
+  },
+  {
     "_comment": "The ring biomes (#1659, gen_ring_biomes.py): the Blackmoss Fen's stunted spruce and birch over open bog (fen_spruce and fen_birch were sparse vanilla trees).",
     "select": { "names": [ "exile_wilderness:blackmoss_fen" ] },
     "apply": { "species": { "random": { "spruce": 2, "birch": 1 } }, "density": "noise() * 0.15", "chance": 0.12 }

@@ -1,0 +1,13 @@
+Use your built-in image generation tool (image_gen) once to make ONE wide landscape PNG (16:9, as wide as the tool allows), then copy the generated file to ./concept_kaplan.png in this folder. Do only this. Do not write code to draw it, do not read or edit any other file, do not commit, and do not call any tool except image generation and the one copy command.
+
+Image: a character model sheet for a boss in a dark-fantasy Minecraft modpack, built in Minecraft's own entity-model style: every part a rectangular box with flat 16x16-style pixel textures (like the Iron Golem or the Warden), no curves, no smooth surfaces. The boss is shown three times side by side on a plain dark charcoal background with a soft orange underglow: front view, side view facing left, and three-quarter back view. Original design.
+
+Kaplan, master of the colliers (charcoal-burners), lieutenant of a vanished woodward:
+- A hooded giant, stooped forward with hunched shoulders so his head sits lower than the top of the clamp on his back, 9 blocks tall and 6 blocks across the shoulders.
+- A soot-black and charcoal-grey hood with a short peak; a flat clay-red-brown mask with two glowing ember-orange eye slits and a small glowing breath vent below them.
+- Torso of soot-black leather and charcoal cloth with a leather sling strap across it; a belt with a gilded buckle; thick legs bound with iron bands at the knees; heavy boots. Long arms with big hands.
+- On his back, a charcoal clamp: a squat rounded beehive DOME of packed dirt, soot-black earth and patches of turf, wider at its base than his shoulders, with the burning wood stack hidden inside it; only thin glowing orange seams between the earth blocks show the embers. Three iron hoops are bound around the dome. Three small chimney vents on its crown trail smoke and embers. It is a mound of earth, not a barrel and not a stack of visible logs.
+- One felling axe, identical in all three views: a long iron-shod oak haft as long as he is tall, and a single broad iron blade with a hooked beard dropping below the edge (a bearded axe, never a pickaxe, never double-bitted), its edge glowing faintly hot. In the front view he holds it in both hands across his body; in the side and back views he holds it upright, head up, beside him.
+- Palette: soot black, charcoal grey, clay red-brown (#7A3E22), iron grey (#5A5F66), oak brown (#8B6A3E), ember orange (#FF7A1A) for every glowing part.
+- Beside the front view, a plain 2-block-tall Minecraft player figure in simple brown clothes, for scale.
+- No text, no labels, no UI, no watermark.

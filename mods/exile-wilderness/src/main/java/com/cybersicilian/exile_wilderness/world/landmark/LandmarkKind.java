@@ -64,7 +64,16 @@ public enum LandmarkKind {
      * footings, a fallen armillary ring and wind-breaks.
      */
     STORM_WATCH("storm_watch", LandmarkNames.Culture.ARTIFICER, List.of("Storm-Watch of %s", "%s Storm-Watch"), 16, 16, 8, 0,
-            SummitBuilders::stormWatch);
+            SummitBuilders::stormWatch),
+    /** A signal beacon: a campfire laid on hay in a stone basin, unlit, for a smoke seen from the peaks about. */
+    SIGNAL_BEACON("signal_beacon", LandmarkNames.Culture.SETTLER, List.of("%s Beacon"), 5, 9, 4, 0, SummitFinds::beacon),
+    /** The eagles' eyrie: a great nest, a pair of bald eagles, and their hoard under the lining. */
+    EYRIE("eyrie", LandmarkNames.Culture.SETTLER, List.of("%s Eyrie"), 5, 7, 4, 0, SummitFinds::eyrie),
+    /** An Artificer trig station: a pillar with the peak's name and height, and a log that charts the places in sight. */
+    TRIG_STATION("trig_station", LandmarkNames.Culture.ARTIFICER, List.of("%s Trig"), 3, 9, 5, 0, SummitFinds::trigStation),
+    /** A lost expedition's last camp, only up in the thin air: tents, a dead fire, snow, and the pack they left. */
+    LOST_EXPEDITION("lost_expedition", LandmarkNames.Culture.SETTLER, List.of("Last Camp on %s"), 7, 8, 4, 0,
+            SummitFinds::lostExpedition);
 
     /**
      * How a kind picks its spot and whether it is announced. wetDepth: how deep water may stand over the ground (0:

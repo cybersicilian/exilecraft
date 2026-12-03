@@ -62,6 +62,7 @@ public final class ExileCommons {
         com.cybersicilian.exile_commons.world.TownMarks.init();   // quest and shop marks over townsfolk (#1811)
         com.cybersicilian.exile_commons.world.TownBuildings.init();   // whose building you stand in, for the location tag
         com.cybersicilian.exile_commons.pickpocket.PickpocketGrudge.init();   // a caught pickpocket is grudged (#1430)
+        com.cybersicilian.exile_commons.law.LawInit.init(modBus);   // crime and law: heat, the watch, fences, talk (#1427)
         com.cybersicilian.exile_commons.world.EmpathSight.init();   // the empath draught reads townsfolk (#1029)
         com.cybersicilian.exile_commons.town.Relationship.warmth = ExileCommons::tradeWarmth;   // Trade warms folk faster (#1266)
         com.cybersicilian.exile_commons.town.Relationship.firstImpression = (person, player) -> Characters.regard(   // prejudice

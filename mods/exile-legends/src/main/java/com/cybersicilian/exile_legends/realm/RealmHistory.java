@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_legends.realm;
 
 import com.cybersicilian.exile.rules.calendar.Reckonings;
+import com.cybersicilian.exile.rules.realm.event.RealmEvent;
 import com.cybersicilian.exile.rules.realm.model.RealmState;
 import com.cybersicilian.exile.rules.realm.world.LandSurvey;
 import com.cybersicilian.exile.rules.sim.Prehistory;
@@ -72,20 +73,26 @@ final class RealmHistory {
         RealmState records = ExileServices.sim().records().orElseThrow();
         Prehistory.Teller teller = new Prehistory.Teller(spec, records.sites(), survey, ages.get(), Reckonings.FALL);
         List<Prehistory.Line> told = new ArrayList<>();
+        List<RealmEvent> events = new ArrayList<>();
         for (int from = 1; from <= spec.turns(); from += PAGE) {
             CompletableFuture<List<SimService.Past>> page = ExileServices.sim().look(from, Math.min(from + PAGE - 1, spec.turns()));
             if (!await(server, page::isDone)) return;
             List<SimService.Past> seasons = page.join();
             if (seasons.isEmpty()) throw new IllegalStateException("the simulation would not read back its seasons from " + from);
-            seasons.forEach(s -> told.addAll(teller.tell(s)));
+            seasons.forEach(s -> {
+                told.addAll(teller.tell(s));
+                events.addAll(s.events());
+            });
         }
         String overworld = Level.OVERWORLD.location().toString();
         int sea = server.overworld().getSeaLevel();
         for (Prehistory.Line l : told) {
             ChronicleData.recordOn(server, l.day(), l.kind(), overworld, new BlockPos(l.at().x(), sea, l.at().z()),
-                    Map.of("line", l.text()), List.of(), l.salience() >= MAJOR);
+                    Map.of("line", l.text(), "place", l.place()), List.of(), l.salience() >= MAJOR);
         }
         data.make(new RealmData.Made(survey, records.sites()));
+        data.titles(teller.titles());
+        RealmLore.flesh(server, spec, records, events, ages.get(), survey);   // story facts, off the server thread (#1658)
         ExileLegends.LOG.info("The world's history: {} lands, {} seasons, {} lines in the Chronicle, {} sites", survey.lands().size(),
                 spec.turns(), told.size(), records.sites().size());
     }

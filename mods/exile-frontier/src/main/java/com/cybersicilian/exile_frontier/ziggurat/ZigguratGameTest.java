@@ -50,11 +50,12 @@ public final class ZigguratGameTest {
     public static void protectedSealedClearedAndLeft(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         Ziggurat zg = ZigguratSites.raiseAt(level, FAR, FAR);
-        BlockPos wall = zg.at(ZigguratPlan.interiorHalf(1) + 1, 2, 0);
         TestPlayer[] who = new TestPlayer[2];
+        BlockPos[] wallAt = new BlockPos[1]; // known once the builder has sited the plinth (baseY)
         helper.startSequence()
                 .thenWaitUntil(() -> helper.assertTrue(zg.built, "the ziggurat was not raised"))
                 .thenExecute(() -> {
+                    BlockPos wall = wallAt[0] = zg.at(ZigguratPlan.interiorHalf(1) + 1, 2, 0);
                     BlockState before = level.getBlockState(wall);
                     helper.assertFalse(before.isAir(), "floor 1 has no wall at " + wall);
                     who[0] = enter(helper, zg, "zig_climber");
@@ -102,7 +103,7 @@ public final class ZigguratGameTest {
                     helper.assertTrue(level.getBlockEntity(zg.rewardSpot(1)) instanceof ChestBlockEntity c
                             && c.getLootTable() == null && c.isEmpty(), "loot was left behind in an abandoned ziggurat");
                     helper.assertFalse(level.getBlockState(zg.gate().get(0)).is(ZigguratRegistry.ZIGGURAT_SEAL.get()), "the gate stayed sealed");
-                    helper.assertTrue(who[0].gameMode.destroyBlock(wall), "the abandoned ruin can't be quarried");
+                    helper.assertTrue(who[0].gameMode.destroyBlock(wallAt[0]), "the abandoned ruin can't be quarried");
                     TestPlayers.remove(who[0]);
                     TestPlayers.remove(who[1]);
                 })

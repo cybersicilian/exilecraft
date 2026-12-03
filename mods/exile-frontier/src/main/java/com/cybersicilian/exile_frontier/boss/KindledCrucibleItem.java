@@ -66,6 +66,7 @@ public class KindledCrucibleItem extends Item {
         regent.flues().build(server, at); // the stacks it breathes through (#1130), until the court is built
         regent.setTarget(player);
         server.addFreshEntity(regent);
+        regent.reveal(); // its reveal scene and theme, cut to its summon clip (docs/score-and-scenes.md)
 
         server.sendParticles(ParticleTypes.EXPLOSION, at.getX() + 0.5, at.getY() + 1.5, at.getZ() + 0.5, 3, 0.8, 1.0, 0.8, 0.0);
         server.sendParticles(ParticleTypes.LAVA, at.getX() + 0.5, at.getY() + 1.0, at.getZ() + 0.5, 60, 1.2, 1.5, 1.2, 0.2);

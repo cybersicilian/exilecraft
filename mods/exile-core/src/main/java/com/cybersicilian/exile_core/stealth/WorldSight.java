@@ -35,6 +35,7 @@ final class WorldSight implements Sight {
         Vec3 eyes = observer.getEyePosition();
         double distance = eyes.distanceTo(target.getEyePosition());
         if (distance > REACH) return 0;
+        if (com.cybersicilian.exile_core.explosive.Lingering.hides(target.level(), eyes, target.getEyePosition())) return 0;   // a smoke bomb's cloud
         return Notice.of(glimpse(observer, target, eyes, distance));
     }
 
