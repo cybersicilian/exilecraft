@@ -8,17 +8,24 @@ breaks itself on the footings of the shrine's piers.
 
 ## Who it is
 
-We built the Mossback to keep the copper terraces clear. Every morning it tunnelled under them and ploughed the cogvine
-roots out so the steam lines stayed open, and it did the job for ninety years without a complaint. When the order left,
+We built the Mossback to keep the copper terraces clear, and it was the first thing the order ever built out of something
+alive. Inside it is a woodlouse the size of a cart, bred in the terrace damp: the order cased it in brass, geared its
+joints and set Resonance gears in its belly. The bell masters called it **the First Heresy**, because the order tuned
+metal and left living things to their own note (Ian, 2026-12-03: "the first biomechanical creation"). They let it work
+anyway, and it was not the last. Every morning it tunnelled under the terraces and ploughed the cogvine roots out so the
+steam lines stayed open, and it did the job for ninety years without a complaint. When the order left,
 nobody shut it down; it dug in on its last instruction and the moss took it. Mend its heart and it remembers that one order: keep the floor
 clear. You are standing on the floor.
 
-The Engine is a machine in Create's own look, built on the plan of a pill bug: seven segments of brass casing over an
+The Engine is a living pill bug inside a machine in Create's own look: seven segments of brass casing over an
 andesite keel, a Create cogwheel at every joint, three pairs of piston legs on wooden extension poles, two brass gauges
 for eyes over a stepped drill, copper pipes for antennae, two steam whistles on its tail, and a heart of Resonance-driven
 gears in its belly. It curls into a drill wheel and screws itself into the ground, and it travels under the floor with
-only its whistles showing (Ian, 2026-12-03: "a steampunk / create design aesthetic and be a burrowing enemy"). Its
-grudge is not with you; you are one more thing growing where it was told nothing should.
+only its whistles showing (Ian, 2026-12-03: "a steampunk / create design aesthetic and be a burrowing enemy"). The
+animal shows where the casing parts: living chitin between the bands, its pale underside when it curls, its own legs in
+the piston sleeves, and shell under every crack (the model doesn't show it yet,
+[#2062](https://github.com/cybersicilian/exilecraft/issues/2062)). Its grudge is not with you; you are one more thing
+growing where it was told nothing should.
 
 ## Summon and arena
 

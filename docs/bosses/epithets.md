@@ -19,7 +19,7 @@ or adds a row in the same shape.
 | 1b *side* | The Ooze Regent | **Ravenous Slime** (Ian) | none | A pool that drank for a hundred years and learned to want |
 | 2 | The Splinter Matriarch | **Shimmering Brood** (Ian) | Keeper of the Tuning Lines | Crystal spider and her splinterlings |
 | 2 *side* | The Thrummother | **Honeyed Horde** | none | Comb-crusted queen who sends the swarm |
-| 3 | The Mossback Engine | **The First Heresy** (Ian) | none | Ian's title; its plan's lore doesn't yet say what the heresy was |
+| 3 | The Mossback Engine | **The First Heresy** (Ian) | none | The order's first biomechanical creation: a living woodlouse cased in brass |
 | 4 | The Foundry Keeper | **Cast-Iron Jailer** | Keeper of the Sunken Floor | Cast iron; holds the Archivist and the keys |
 | 5 | The Slag Regent | **Molten Tyrant** (Ian) | Overseer Banked in Its Own Furnace | A walking blast furnace |
 | 5 | The Gale Orrery | **Howling Heavens** | Star-Clock of the Order, Wound by Storms | An armillary of the sky, full of wind |
