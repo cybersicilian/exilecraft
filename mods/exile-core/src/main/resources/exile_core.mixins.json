@@ -105,6 +105,7 @@
     "world.ServerLevelUpdateMixin",
     "world.PrepareLevelsMixin",
     "world.WorldgenErrorMixin",
+    "world.StructureRewriteMixin",
     "world.EntitySectionsAccess",
     "world.EntityStorageAccess",
     "paint.ChunkBlockChangePaintMixin",
