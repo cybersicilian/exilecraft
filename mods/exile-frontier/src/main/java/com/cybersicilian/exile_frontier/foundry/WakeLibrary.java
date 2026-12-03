@@ -83,7 +83,7 @@ final class WakeLibrary {
         for (int x = -HALF - 3; x <= HALF + 3; x++) {
             for (int z = NORTH; z <= SOUTH + APRON; z++) {
                 if (z > HALLS_OWN) {
-                    for (int dy = 1; dy <= 24; dy++) {
+                    for (int dy = 1; dy <= WakeHall.CLEARED; dy++) {
                         b.set(x, y + dy, z, Blocks.AIR);
                     }
                 }
