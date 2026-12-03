@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 21:40 MST, by local-agent-mode-eng-journal: Molten metal and the Foundry's automata (Ian: "add some of the molten fluid and create animatronics"). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 22:44 MST, by local-agent-mode-eng-journal: Acts 0-3 advancements made useful and guiding (2f48b820). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -271,11 +271,7 @@ Older backlog (8 GB and performance, Lantern, pruning, Wake Hall, factory and po
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 21:40 MST** · local-agent-mode-eng-journal · `h-3862e4` — Molten metal and the Foundry's automata (Ian: "add some of the molten fluid and create animatronics"). **Next:** #1891: look at a new world's Foundry in a client by the issue's list, now including the molten pits, pouring ladles and striking jacks (one game slot).
-- **2026-12-02 21:27 MST** · local-agent-mode-eng-journal · `h-ffcb3b` — The Sunken Foundry, vibrant at every level (a76eacbc): Foundry and forge stone redrawn as the order's bell foundry (designs_foundry.py); one identity per level (Wake Hall spore blossoms and flowering azalea, stair vines, Archive cobalt runner, Keeper's Hall c… **Next:** #1891: look at a new world's Foundry, every level and the three modelled blocks, by the issue's list (one game slot). **Issues:** opened #1891, #1892, #1893, #1894.
-- **2026-12-02 21:03 MST** · local-agent-mode-eng-journal · `h-a373ef` — The Sunken Foundry's own soundtrack (Ian: "a specific soundtrack using suno"). **Next:** #1890: with Safari on the current desktop, rerun the ChatGPT generation (check the Suno library for an S03 from about 20:47 on 2 Dec first), have Ian pick a take of each (S03 first), then `cut.py new… **Issues:** opened #1890.
-- **2026-12-02 20:52 MST** · local-agent-mode-eng-journal · `h-2d5838` — The Welkin's cloud banks (chunk-wide boxes round tall chunks) are replaced by one cloud layer: its underside at 256 over the whole overworld sky, broken over the lowlands, closed over and round every mountain that reaches it (CloudCover, with a proved reach). **Next:** #1606: one client look at the layer from the lowlands, a climb through the crossing up and down, and the sea from above (Sodium and Iris). **Issues:** opened #1887, #1888; closed #1887.
-- **2026-12-02 20:22 MST** · claude-code · `h-e3e39f` — Ziggurat first boot (#1556, closed): ZigguratGameTest 3/3 pass (the wall check read baseY before the plinth was sited). **Issues:** opened #1886; closed #1556.
+- **2026-12-02 22:44 MST** · local-agent-mode-eng-journal · `h-bffc55` — Acts 0-3 advancements made useful and guiding (2f48b820). **Next:** #1251: on a fresh world, earn Landfall through Charcoal, Inlay and Clay, see the +/x checklist and the Wayfinder's step, open Act 1 and see the Tolling Ring drop Bellbronze (one game slot). **Issues:** opened #1895, #1896.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
