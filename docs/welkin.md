@@ -95,11 +95,11 @@ differ only in numbers (`worldgen/structure/minor_sky_island.json`, `major_sky_i
 |---|---|---|
 | Structures | `minor_sky_island` | `major_sky_island` and `sky_lake`, 3 to 2 |
 | Where | The overworld's sky, over dry land | The Welkin, over the cloud sea |
-| Height | Level 150 to 226: at least 24 blocks clear of the ground, never into the fog at 240 | Level 330 to 620, underside never below 304 (the cloud sea is at 296), 16 clear of any peak |
+| Height | Level 150 to 226: at least 24 blocks clear of the ground, never into the fog at 240 | Level 350 to 620 (sky lakes 340), underside never below 304 (the cloud sea is at 296), 16 clear of any peak |
 | Size | Radius 5 to 12 | Radius 20 to 36 (sky lakes 18 to 30), with up to three islets round it |
-| Made of | The land below it: grass and dirt over stone; sand over sandstone in deserts and on beaches; red sand over terracotta in badlands. The biome's own plants, trees and ores dress it | Grass, dirt and stone in a biome of its own, the **Sky Isle** (temperate, no rain, the Welkin's sky): birch and oak, meadow flowers, grass |
+| Made of | The land below it: grass and dirt over banded stone, andesite and tuff, overgrown; sand over sandstone in deserts and on beaches; red sand over banded terracotta in badlands. The biome's own plants, trees and ores dress it | Grass and dirt over banded stone, andesite and tuff, overgrown, in a biome of its own, the **Sky Isle** (temperate, no rain, the Welkin's sky): birch and oak, meadow flowers, grass |
 | On it | Nothing more: a place to get up to | **An aerie** on every major island, the old artificer order's lookout (weathered copper, cracked stone brick, grates, an unlit bulb), holding the sky chest; a pond on 2 in 5. **Sky lakes** have no aerie: a lake about half the island across, 4 to 6 deep on clay |
-| Water | None: overworld water belongs to the drainage plan | Every lake spills over the rim down a straight channel, and the waterfall drops through the cloud sea |
+| Water | None: overworld water belongs to the drainage plan | Every lake sits in a basin and spills over the rim by a stream that meanders down a valley; the waterfall drops through the cloud sea |
 | How often | A try every 24 chunks (about 384 blocks); water and mountains rule some out | A try every 16 chunks (256 blocks) |
 
 **The sky chest.** The aerie's chest (`loot_table/chests/sky_aerie.json`) holds one mobility accessory, as Terraria's
@@ -114,12 +114,26 @@ landmark (Act 9) is unchanged.
 
 **How an island is drawn** (`world/island/`). The start picks a spot in its chunk, draws a radius and a level, then
 raises the level until the underside clears the highest ground under the island, and gives up when that passes the
-ceiling or, for a minor island, when water stands at the spot. The ground under the centre picks the palette. The
-outline is a circle bent by four slow waves and roughened per column; the top is the level with a crown, rolling
-hills on the big islands and a step down at the rim; the underside a rough cone with the odd spur (`IslandShape`,
-pure, `IslandShapeTest`). A lake is a bowl that keeps a bank all round; its channel runs straight to the rim, where a
-fluid tick starts the waterfall once the chunk is live. Everything the start chose is saved with the piece
-(`IslandPlan`), so every chunk draws the same island. In the Welkin, the generator paints each major island's box with
+ceiling or, for a minor island, when water stands at the spot. The ground under the centre picks the palette.
+`IslandShape` (pure, `IslandShapeTest`) decides every block; water stands at the level and land is at least one
+block over it, so water is held everywhere but at its lip:
+
+- **Outline**: an ellipse drawn out up to 1.3 along a heading, bent by six angular waves into bays and capes, its
+  edge ragged by a block. Every ray from the centre leaves it once, so the island is one piece.
+- **Top**: rolling ground on a dome whose crest sits off the centre (a few blocks high on the big islands), falling to
+  the rim. A lake sits in a basin with a shore a block over the water; its stream leaves on the side the lake leans
+  to, meanders down a valley and pours over the rim at one lip, where a fluid tick starts the waterfall once the chunk
+  is live. The aerie stands on a level pad that the ground blends into.
+- **Underside**: a rounded mass with a few hanging lobes, the biggest near the middle, roughened in blobs a few
+  blocks across (no column hangs more than 4 below its neighbours), and a rim 2 to 4 blocks thick under the level.
+- **Blocks**: the palette's top, 2 to 4 of soil, then rock in warped bands three blocks deep (`strata`). An
+  `overgrown` palette (the grassy ones) hangs vine curtains down the rim, hanging roots under rooted dirt where the
+  soil reaches the underside, and now and then a glow berry vine under the rock.
+- **Islets** are rock chunks set just off the rim, most a little lower, as if broken from it.
+
+Everything the start chose is saved with the piece (`IslandPlan`), so every chunk draws the same island. A world
+that generated part of an island before 2026-12-02 draws the rest in the new shape, with a seam: look in a new world.
+`tools/worldgen/island_preview.py` renders islands from the real `IslandShape` without a game (below). In the Welkin, the generator paints each major island's box with
 the Sky Isle once a chunk's biomes are filled (`PaintedBiomeSource`, the Welkin's biome source now), so its own
 decoration dresses the island and its lake doesn't freeze.
 
@@ -216,6 +230,9 @@ Many roads, no keys (README rule 13): the only test is altitude.
   where nobody sees it.
 - Under a minor island the ground has no trees or grass: decoration lands on the island's top, which is the
   highest block in those columns.
+- **Previewing islands without a game.** `python3 tools/worldgen/island_preview.py out.png` compiles the real
+  `IslandShape` with a small harness and renders major islands, a sky lake and a minor island from above and below,
+  so shape changes can be judged without a game slot.
 
 ## Open work
 

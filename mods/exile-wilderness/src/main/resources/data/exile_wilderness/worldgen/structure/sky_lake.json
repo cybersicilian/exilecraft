@@ -12,8 +12,8 @@
   "depth": 0.7,
   "level": {
     "type": "minecraft:uniform",
-    "min_inclusive": 330,
-    "max_inclusive": 480
+    "min_inclusive": 340,
+    "max_inclusive": 500
   },
   "floor": 304,
   "ceiling": 620,

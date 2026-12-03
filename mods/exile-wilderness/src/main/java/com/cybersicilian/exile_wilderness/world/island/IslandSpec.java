@@ -67,16 +67,31 @@ public record IslandSpec(IntProvider radius, float depth, IntProvider level, int
         return palette;
     }
 
-    /** An island's blocks: its top, the few under it, and the body below. */
-    public record Palette(Optional<HolderSet<Biome>> biomes, BlockState top, BlockState filler, BlockState body) {
+    /**
+     * An island's blocks: its top, the soil under it, and the rock below, in bands of the strata when it has them
+     * (cycled downwards, three blocks a band). An overgrown island grows vines down its rim, hanging roots under its
+     * soil and glow berries under its rock.
+     */
+    public record Palette(Optional<HolderSet<Biome>> biomes, BlockState top, BlockState filler, BlockState body,
+                          List<BlockState> strata, boolean overgrown) {
         public static final Palette MEADOW = new Palette(Optional.empty(), Blocks.GRASS_BLOCK.defaultBlockState(),
-                Blocks.DIRT.defaultBlockState(), Blocks.STONE.defaultBlockState());
+                Blocks.DIRT.defaultBlockState(), Blocks.STONE.defaultBlockState(),
+                List.of(Blocks.STONE.defaultBlockState(), Blocks.STONE.defaultBlockState(),
+                        Blocks.ANDESITE.defaultBlockState(), Blocks.STONE.defaultBlockState(),
+                        Blocks.STONE.defaultBlockState(), Blocks.TUFF.defaultBlockState()), true);
         public static final Codec<Palette> CODEC = RecordCodecBuilder.create(i -> i.group(
                 RegistryCodecs.homogeneousList(Registries.BIOME).optionalFieldOf("biomes").forGetter(Palette::biomes),
                 BlockState.CODEC.fieldOf("top").forGetter(Palette::top),
                 BlockState.CODEC.fieldOf("filler").forGetter(Palette::filler),
-                BlockState.CODEC.fieldOf("body").forGetter(Palette::body)
+                BlockState.CODEC.fieldOf("body").forGetter(Palette::body),
+                BlockState.CODEC.listOf().optionalFieldOf("strata", List.of()).forGetter(Palette::strata),
+                Codec.BOOL.optionalFieldOf("overgrown", false).forGetter(Palette::overgrown)
         ).apply(i, Palette::new));
+
+        /** The rock of a stratum: the strata cycled, or the body when there are none. */
+        public BlockState rock(int stratum) {
+            return strata.isEmpty() ? body : strata.get(Math.floorMod(stratum, strata.size()));
+        }
     }
 
     /**

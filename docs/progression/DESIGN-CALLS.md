@@ -5173,7 +5173,7 @@ etc." Calls made with defaults (design: `docs/welkin.md`, "Floating islands"):
    it: its one verb is *reach* (climb, build, glide), the early taste of the sky. Worldgen rule 2 ("no floating junk")
    now names it as the one floating thing in the overworld.
 3. **Minor islands stay dry.** Every overworld water joins the drainage plan, so no lakes or waterfalls on them.
-4. **Major: Terraria's sky islands.** The Welkin over its cloud sea, radius 20 to 36, level 330 to 620 with the
+4. **Major: Terraria's sky islands.** The Welkin over its cloud sea, radius 20 to 36, level 340 to 620 with the
    underside above 304, up to three islets round each. Every major island has **an aerie** (Terraria's every island has
    its house), the old artificer order's lookout in the bible's ruin palette, and 2 in 5 a pond. **Sky lakes** are their
    own kind (3 islands to 2 lakes): a lake about half the island across on a clay bed, no aerie. Every lake spills over
@@ -5189,6 +5189,15 @@ etc." Calls made with defaults (design: `docs/welkin.md`, "Floating islands"):
    skylands and the Act 9 Skyland anchor are untouched; Moog's floating islands stay cut, now replaced by the minor
    islands (ledger `replaced_by`); Trek's floating farm stays cut.
 8. **Numbers in data, tuned on sight** (#1635): spacing 24 chunks (minor) and 16 (major).
+9. **Islands are rock, not plates** (2026-12-02). Ian, on seeing them: "Welkin structure generation is pretty shit."
+   The first draw was a flat disc on an inverted cone with a hundred one-block spikes under it. Redrawn
+   (`IslandShape`): an outline stretched up to 1.3 along a heading and bent into bays, one piece with no stray columns;
+   a top that rolls on a dome off the centre and falls to the rim; an underside of a rounded mass and a few hanging
+   lobes, rough in blobs, never spikes; rock in warped bands (stone, andesite, tuff; terracotta bands in badlands); a
+   lake in a basin whose stream meanders down a valley to one lip; the aerie on a level pad under a hipped roof of
+   copper stairs; islets set just off the rim, a little lower. Grassy islands are *overgrown*: vine curtains down the
+   rim, hanging roots under the soil, now and then glow berries under the rock (palette data, `overgrown`). Major
+   islands float from level 350 (sky lakes 340), as the deeper undersides still clear 304.
 
 ## Characters: sleepers and the creation sheet (#1643; 2026-12-01)
 
