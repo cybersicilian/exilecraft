@@ -4357,8 +4357,11 @@ ancient), DT Terralith, DT Plus, and Exile Core's species from `tools/progressio
    castle's dark oaks and the farmstead's oak. The glades' oak bushes are Dynamic Trees' oak undergrowth.
 8. **Kept static, recorded with it:** Incendium's inverted forest (warped trees that hang from the ceiling; Dynamic
    Trees grows up only) and its castle's potted fungi; trees of basalt, granite, glowstone or water, which are shapes,
-   not wood; fallen logs; and trees built into structure templates, which are building, not worldgen
-   ([#1735](https://github.com/cybersicilian/exilecraft/issues/1735)). The list is `EXCEPTIONS` in
+   not wood; and fallen logs. **Building art stays static (#1735):** trees beside or on buildings in Let The
+   Adventure Begin's houses, Goety's wind shrine, Integrated Aether, mansion gardens, The Lost Castle and
+   Terralith's mage towers remain part of those structures. This decision does not cover mostly-tree pieces, the
+   descent hall entrance, or the castle's huge fungi; their replacement or removal remains open in
+   [#1735](https://github.com/cybersicilian/exilecraft/issues/1735). The list is `EXCEPTIONS` in
    `tools/pack-audit/static_trees.py`, which now reads vanilla's data, decoration steps, hidden trees, template pools and
    our Java, and covers every dimension.
 
