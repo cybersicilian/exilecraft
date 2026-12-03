@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 19:14 MST, by local-agent-mode-eng-journal: Wheelbarrows, and carts and barrows in towns (37b6f220): a pushed wheelbarrow on AstikorCarts' physics (Core compat/astikor; tips its load onto a stockpile, carries blocks), a mod-neutral vehicle API (Core vehicle/Vehic… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 19:33 MST, by me: #1558: upper Ziggurat tables roll graded Divine prefabs; added reusable loot grading function and updated ledger. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -259,9 +259,9 @@ Older backlog (8 GB and performance, Lantern, pruning, Wake Hall, factory and po
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-02 19:33 MST** · me · `h-6def84` — #1558: upper Ziggurat tables roll graded Divine prefabs; added reusable loot grading function and updated ledger. **Next:** #1558 remains open: compile Exile Tinkers and run loot-table runtime checks; build queue cache was denied by sandbox.
+- **2026-12-02 19:32 MST** · local-agent-mode-eng-journal · `h-5019b2` — Structure motifs (455bc20b, #1864): every structure piece placed into a world, from any mod, is rewritten after its processors by StructureMotifsMixin (@ModifyReturnValue on StructureTemplate.processBlockInfos): open trapdoors over a drop become Macaw's balco… **Next:** Look at the motifs in a client during #602's structure tour (a D&T tavern loft for balcony rails, a village house with trapdoor shutters, a D&T donjon couch); #1865 for the next motifs (planter boxes… **Issues:** opened #1864, #1865; closed #1864.
 - **2026-12-02 19:14 MST** · local-agent-mode-eng-journal · `h-b762a2` — Wheelbarrows, and carts and barrows in towns (37b6f220): a pushed wheelbarrow on AstikorCarts' physics (Core compat/astikor; tips its load onto a stockpile, carries blocks), a mod-neutral vehicle API (Core vehicle/Vehicles), nearby storage as the tag #exile_c… **Next:** #1858 client look (one game slot): push, tip, per-wood paint, a town yard, townsfolk fetching and returning barrows. **Issues:** opened #1858, #1859, #1860, #1861.
-- **2026-12-02 19:11 MST** · local-agent-mode-eng-journal · `h-dd9f3a` — Bench shelves (bcfab8ce): the workbench, engineering bench, grand assembly table and Arcana bench keep six stacks on a shelf under the top (front board plus a new 2-texel step behind it in grid_bench.json), standing upright where they lie. **Next:** #1862: see the shelves in a client (one game slot): items readable from 2-4 blocks, back row over the front, putting and taking by pointing, crafting from the top's edge still easy to hit; tune Stati… **Issues:** opened #1862, #1863.
-- **2026-12-02 19:09 MST** · local-agent-mode-eng-journal · `h-de045c` — Welkin structures: sixteen kinds (3f803e6c). **Next:** Gradle-build Wilderness once Core's company/ package compiles (build.py :exile-wilderness:build).
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
