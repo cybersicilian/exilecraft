@@ -6287,8 +6287,9 @@ Ian: "we should have a Commanding skill that affects Command Post, etc." The des
 1. **One verb: directing units from the post.** The skill follows a unit's standing order to the player who gave it
    (`Order.by`), so it applies after they step off the post. Watchkeeping keeps the watch and the bell line, Coaching
    covers allies fighting beside you, and Middle Management covers paid station hands.
-2. **It trains only on hostile kills,** more for a raider. Hired work, plans and ringing the bell train nothing, so it
-   can't be farmed in peacetime. Building plans could train it later; plans don't record who planned them yet.
+2. **Three things train it** (*Ian's* pick by card, 2026-12-03): hostiles felled by units under your orders (more for
+   raiders), blocks raised from plans you drew, and battles you see out at the post (more for more felled). A bell
+   rung for nothing, hired work and livestock train nothing.
 3. **Hard locks come only from its unlocks** (soft-gates rule). Everything the post did before stays open at level 0.
    The unlocks add things: the raiders' aims on the layer (20), orders to units out of sight (45), the Rally Cry (70)
    and veterans (99).
