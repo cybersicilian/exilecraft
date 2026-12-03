@@ -250,3 +250,4 @@ Inspiration waves waiting on Ian: #274, #451, #473, the Acts 5-11 plot, mechanic
 - [90-welkin-and-banner-2026-12-02](pack-state/90-welkin-and-banner-2026-12-02.md)
 - [91-globe-live-bc2027-2026-12-02](pack-state/91-globe-live-bc2027-2026-12-02.md)
 - [93-moved-from-handoffmd-current-state-2026-12-02-thirty-seventh-pass](pack-state/93-moved-from-handoffmd-current-state-2026-12-02-thirty-seventh-pass.md)
+- [94-handoff-deltas-2026-12-02](pack-state/94-handoff-deltas-2026-12-02.md)
