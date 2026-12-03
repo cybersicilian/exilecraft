@@ -5991,6 +5991,19 @@ reconfigured to the decorative blocks." Calls made with defaults (detail: `docs/
    each gets its own call: #1865.
 5. **A config off switch per motif** (`exile_wilderness-motifs.toml`), since no boot has looked at them yet.
 
+## Trapdoor floors become slabs of their wood (#1987, 2026-12-03)
+
+Ian, 3 Dec, of a spruce walkway of shut trapdoors over a mossy hall: "you're also using trapdoors as a motif here
+that's not appropriate". Calls made with defaults (detail: `docs/worldgen.md`, "Structure motifs"):
+
+1. **A sixth motif, `floor`**: shut trapdoors laid as a floor become slabs of their wood (Every Compat's for a modded
+   wood), not planks throughout, so the walking surface keeps its height: a top slab for a top-half trapdoor; a
+   bottom-half one sinks into the block below (a top slab over air, planks in a floor it covered).
+2. **A floor is two-dimensional or a free bridge**: a group with a 2×2 square and more than four trapdoors, or a
+   straight row of 3+ over a drop with nothing solid beside it. Hatches (four or fewer, or over a ladder or stair) stay
+   trapdoors; lone rows beside a wall (shelves, awnings) and ceilings stay with #1865.
+3. **Motifs run in turn over the whole piece**, so seats and tables claim their trapdoors before floors look.
+
 ## Removed blocks out of structures (#1866, 2026-12-02)
 
 Ian, 2 Dec, after the trapdoor railings (#1864): "Furnaces and crafting benches as well (and other blocks we've removed

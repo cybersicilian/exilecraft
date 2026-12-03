@@ -408,6 +408,7 @@ one-for-one swaps by mod stay with #602.
 | Table (`table`) | A fence post on a floor capped by a shut trapdoor, a pressure plate or a carpet | Handcrafted's table of the cap's wood (else the post's), joined with its neighbours; a carpet becomes its cloth | 1,213 |
 | Seat (`seat`) | Stairs with arms: an open trapdoor or a wall sign hugging the stair's side | Handcrafted chair (one stair) or couch (a straight row of 2 to 4) of the stairs' wood; the arms go | 1,127 arms |
 | Log strap (`log_strap`) | A flat rail lying on a log (#1451) | An Exile Wilderness log strap | 309 |
+| Floor (`floor`, #1987) | Shut trapdoors laid side by side as a floor: walkways across halls, galleries, lofts, decks. A group of one half at one height holding a 2×2 square and more than four trapdoors, or a straight bridge of 3+ over a drop with nothing solid beside it | Slabs of the trapdoors' wood at the same walking height: top-half trapdoors become top slabs; bottom-half ones sink into the block below (a top slab over air, planks in the floor they covered), else bottom slabs where the player still stands under what is over them | 2,206 (2026-12-03 scan, 10,644 templates) |
 
 - **Which blocks.** The decor dedup picked them (`docs/progression/families/decor.md`): Handcrafted's chair, table
   and couch are kept over Macaw's hidden ones, Macaw's shutter is its group's base, and Macaw's balcony is not
@@ -422,7 +423,11 @@ one-for-one swaps by mod stay with #602.
 - **Left alone, on purpose.** Trapdoors at a piece's edge (what lies past them is another piece's), shutters swung out
   square to the wall, wall panelling, ceiling and awning trapdoors, single stairs used as chairs with no arms,
   L-shaped and longer stair rows, and tracks on anything but logs. Planter boxes, trapdoor shelves and the rest of the
-  motifs the scan found are #1865.
+  motifs the scan found are #1865. Of trapdoor floors: hatches (four or fewer, or over a ladder, vine, scaffolding or
+  stair), ceilings (solid over more than a quarter of the group), lone rows beside a wall (shelves, awnings), and
+  iron and copper trapdoors (no slab of their own). A floor cut by a piece's edge is judged on the part in each piece.
+- **Order.** Motifs run one after another over the whole piece: seats and tables claim their trapdoors first, then
+  railings and shutters, then log straps, and floors judge only the shut trapdoors no other motif took.
 - **Turning one off.** `config/exile_wilderness-motifs.toml`, `off = ["shutter"]` and so on; the piece then keeps its
   own blocks.
 - **Found decor is the player's.** Breaking a structure's table gives a Handcrafted table before the player could make
