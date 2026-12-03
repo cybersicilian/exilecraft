@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 20:16 MST, by local-agent-mode-eng-journal: Diegetic processes teach themselves once on a dusk card standing in the world, seen by everyone within 24 blocks (283a662a, c7323cce): "tooltip": true hints, HintTip packet, HintCards client renderer, new look and exile… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 20:22 MST, by claude-code: Ziggurat first boot (#1556, closed): ZigguratGameTest 3/3 pass (the wall check read baseY before the plinth was sited). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -271,9 +271,7 @@ Older backlog (8 GB and performance, Lantern, pruning, Wake Hall, factory and po
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 20:16 MST** · local-agent-mode-eng-journal · `h-a47c33` — Diegetic processes teach themselves once on a dusk card standing in the world, seen by everyone within 24 blocks (283a662a, c7323cce): "tooltip": true hints, HintTip packet, HintCards client renderer, new look and exile_core:board triggers; 34 process hints a… **Next:** #1884: one client look (with a second player) at the cards, tune size and height. **Issues:** opened #1884, #1885.
-- **2026-12-02 19:58 MST** · local-agent-mode-eng-journal · `h-34da19` — FPS pass across every graphics profile (3823b55e). **Next:** #1332: measure with perf.json when boots return, with a night stop (#1883). **Issues:** opened #1880, #1881, #1882, #1883; closed #1840.
-- **2026-12-02 19:46 MST** · local-agent-mode-eng-journal · `h-e7bc37` — World boards get a search on the plate, a recipe slip beside the card rack, and are seen by everyone near (6e1a9d67, #1874). **Next:** #1874 client look with two players (one game slot): search, slip at stump/workshop/Cook's Table, the shared view; fold it into #1737's look. **Issues:** opened #1874.
+- **2026-12-02 20:22 MST** · claude-code · `h-e3e39f` — Ziggurat first boot (#1556, closed): ZigguratGameTest 3/3 pass (the wall check read baseY before the plinth was sited). **Issues:** opened #1886; closed #1556.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
