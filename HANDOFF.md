@@ -268,7 +268,6 @@ One line per piece of work; the issue holds the detail. The section's full text 
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-02 17:40 MST** · local-agent-mode-eng-journal · `h-824760` — Characters at the door (#1844, 449afc94): the world and server lists show three character slots under each save or server (face, name, level, or "New character"); a click joins as that character. **Next:** Client check on #1844 (one game slot): faces and levels on a save, joining as a second character, New character through the sheet to the pod, a server after one visit, an old save without looks. **Issues:** opened #1844.
 <!-- /composite:deltas -->
 
