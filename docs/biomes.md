@@ -110,8 +110,13 @@ As built, the blocks the designs below name are settled this way (docs/progressi
 - **Peat** is built (#1708): Exile Wilderness's `peat`, 2-4 blocks deep under the fen's moss, dug with a shovel, a
   slow fuel (2400 ticks, coal 1600). Its drying rack, cold-smoking (#169) and the brushed relics wait on those
   mechanisms (#1806). **Salt crust** is built too (#1710).
-- **The petrified wood family** and the Erg's extra lightning come next (#1659 follow-ups); until then terracotta
-  stands in.
+- **Petrified wood** is built (#1711): Exile Wilderness's full stone family with a wood grain (the log is the raw
+  member, a pillar; cobbled, polished, bricks, cracked and mossy bricks, tiles, shakes for shingles, pillar, a chiseled
+  fern, Create-style cut, and stairs, slab and wall of four), from the log by 2x2, the stonecutter and the Chipped group
+  (art `tools/textures/designs_petrified.py`, data `blockdata.py`). The Barrens' last feature step stands trunks one to
+  six blocks tall with a **heart** a block or two up, and lays fallen ones (a landform `log`). A heart broken with a pick
+  gives agate's geode nodule half the time (Exile Core rockhounding); Silk Touch gives the plain log, so each rolls
+  once. Opal waits on a rough opal item (#2063). The Erg's extra lightning comes next (#1712).
 - **The Fogwood's fog** is its grey fog colour and, in biomes tagged `#exile_wilderness:dense_fog`, a nearer fog: it
   starts at a third of the view distance and is solid by three quarters, eased in and out (Exile Wilderness
   `client/sky/DenseFog`, #1713). Client only.

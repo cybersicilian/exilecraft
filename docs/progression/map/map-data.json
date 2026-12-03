@@ -215,7 +215,7 @@
    "act": 5,
    "side": false,
    "boss": "The Slag Regent",
-   "status": "built (stand-in)",
+   "status": "built",
    "verb": "Choke its draught: crank the four flue dampers shut",
    "model": "Walking blast furnace, 4.4 blocks"
   },
@@ -32163,13 +32163,13 @@
    "mods": 261
   },
   "ledger": {
-   "rows": 23900,
+   "rows": 23903,
    "byChange": {
-    "keep": 11056,
+    "keep": 11058,
     "loot": 529,
     "cut": 5628,
     "hide": 2330,
-    "hook": 554,
+    "hook": 555,
     "merge": 952,
     "retag": 50,
     "recipe": 1712,
@@ -32283,7 +32283,7 @@
      "config": 1
     },
     "7": {
-     "keep": 384,
+     "keep": 386,
      "loot": 35,
      "hide": 136,
      "recipe": 99,
@@ -32292,7 +32292,7 @@
      "config": 1,
      "cut": 2,
      "merge": 77,
-     "hook": 44,
+     "hook": 45,
      "retag": 4
     },
     "9": {
@@ -32591,7 +32591,7 @@
      "8": 215,
      "2": 50,
      "3": 37,
-     "7": 227,
+     "7": 230,
      "5": 15,
      "6": 2,
      "10": 21,
