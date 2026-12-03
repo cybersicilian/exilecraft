@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 17:35 MST, by local-agent-mode-eng-journal: Floating islands redrawn (9e772382, #1635), from Ian's "Welkin structure generation is pretty shit". Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 17:44 MST, by claude-code: #1659: palette-only biomes take their slot places first; like rows and three climates (Saltcrust 0.8, Erg 1.2, Smokewater 0.2) tuned with the new slot_sharing.py --sweep against the 2 Dec globe export. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -267,7 +267,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 17:35 MST** · local-agent-mode-eng-journal · `h-ea2333` — Floating islands redrawn (9e772382, #1635), from Ian's "Welkin structure generation is pretty shit". **Next:** #1635's client look in a new world: locate major_sky_island and sky_lake in the Welkin and a minor island in the overworld.
+- **2026-12-02 17:44 MST** · claude-code · `h-954dc2` — #1659: palette-only biomes take their slot places first; like rows and three climates (Saltcrust 0.8, Erg 1.2, Smokewater 0.2) tuned with the new slot_sharing.py --sweep against the 2 Dec globe export. **Next:** Export a fresh world in #1653's boot and run biome_audit.py --check; #1659 closes when all ten appear and none is under 0.25%.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
