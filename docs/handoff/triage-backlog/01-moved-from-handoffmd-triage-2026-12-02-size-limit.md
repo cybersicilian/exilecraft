@@ -1,5 +1,9 @@
 [← Triage backlog (index)](../triage-backlog.md)
 
+## Moved from HANDOFF.md Triage (2026-12-03, crime)
+
+- Human (Ian): [#1882](https://github.com/cybersicilian/exilecraft/issues/1882) small: keep or hide Cosmonautics' overworld stars and nebula, drawn over CelesTech's sky.
+
 ## Moved from HANDOFF.md Triage (2026-12-03, toll posts)
 
 - Agents (one game slot): [#1941](https://github.com/cybersicilian/exilecraft/issues/1941) small: toll posts in a world by the issue's list (on the road at crossings, paying, going round, shut roads), and `TollGameTest` in the GameTest slot; done when all five hold.

@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-03 07:55 MST, by local-agent-mode-eng-journal: Toll posts (#1914): where a town road crosses a realm border, the realm raises a toll post with a boom across the road and a board showing each way's arms and share. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-03 08:03 MST, by local-agent-mode-eng-journal: The raider roles' answers are built in Exile Core (3f450709): barbed coping (Act 2) cuts climbers down and reads as a lip in WallSurvey; the listening drum (Act 3) hears sappers dig within 24 blocks, points at the dig a… Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -68,15 +68,11 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 2026-12-03: **The raider roles' answers are built: barbed coping, the listening drum, the bound chest ([#1907](https://github.com/cybersicilian/exilecraft/issues/1907), [#556](https://github.com/cybersicilian/exilecraft/issues/556)); compiled, GameTests written, not run.** docs/invasions-and-defense.md § New pieces says what each does.
 
-2026-12-03: **Kaplan, Lieutenant of Einhar, is the Core's final boss, and his keep is built; compiled, not seen ([#1943](https://github.com/cybersicilian/exilecraft/issues/1943)).** Ian: "The final boss that you fight in the Core is Kaplan, Lieutenant of Einhar. There should be a massive, imposing, Bowser-esque arena in the core." The Core's centre now holds the Hearth, a cavern 300 blocks across carved by the density function `exile_wilderness:hollow`, with Kaplan's Keep on a plinth in it (Exile Wilderness `world/keep/`): the Causeway, two colossi, the curtain and towers, the colliers' Bailey, and the Pit Hall with the Great Span of five oak bays to his throne. The fight is planned in [docs/bosses/23-kaplan.md](docs/bosses/23-kaplan.md) (verb: drop the floor under him) and is [#1942](https://github.com/cybersicilian/exilecraft/issues/1942); the garrison, spits, lore and name are [#1944](https://github.com/cybersicilian/exilecraft/issues/1944). Ian's calls by card: Einhar's grave is empty (he went below, Kaplan serves him; this changes the Grove's canon), Kaplan is an optional Act 10 front, and he relights seven days after a kill.
-
-2026-12-03: **Toll posts: the realms' law on the roads, in play ([#1914](https://github.com/cybersicilian/exilecraft/issues/1914)); compiled, not seen.** Where a town road crosses a realm border, the realm raises a toll post (Legends `realm/toll/`): a boom across the road, a board with each way's arms and share. Laden players pay that share of their goods' price ahead on walking up or using the post; empty-handed pass free; going round is allowed. A shut road shows a chained boom that never lifts. Merchants skip shut roads and pay tolls (`roads/MerchantCircuits`). Rules: exile-rules `realm/trade/TollPost`, `realm/calc/Arms` (JUnit). See docs/realms.md R3. Left: being caught smuggling ([#1939](https://github.com/cybersicilian/exilecraft/issues/1939), crime), packs and carts ([#1940](https://github.com/cybersicilian/exilecraft/issues/1940)), the world check and `TollGameTest` ([#1941](https://github.com/cybersicilian/exilecraft/issues/1941)).
-
-2026-12-03: **Acts 0-3 advancements walked in game, read as a player; not yet seen in a client ([#1251](https://github.com/cybersicilian/exilecraft/issues/1251)).** `FrontierWayfinderGameTest` follows the Wayfinder through Acts 0-3 and every node shows; the steps now say where their tools and materials come from (`docs/progression/acts/acts-1-3.md` § Read as a player). The electron tube has an Act 2 recipe (glass pane, copper wire, iron sheet), so Acts 2-3 can be made in order ([#1896](https://github.com/cybersicilian/exilecraft/issues/1896)). The client look is Ian's ("No running the client").
+2026-12-03: **Crime is whole in town and above it: realm warrants, a court's dungeon, bounty hunters; compiled, not seen ([#1427](https://github.com/cybersicilian/exilecraft/issues/1427)).** The offline crime session's law is landed (Commons `law/`, Core `lockpick/`, `pickpocket/`, `shop/`). A town's heat reaches its barony, duchy and crown by halves (exile-rules `crime/RealmLaw`), so a court's warrant makes you wanted in every town under it, on the reeve's board and as stars on the location banner. Outlaws go to the court's dungeon under its seat town; bounty hunters ride for them on open land (Legends `realm/law/`). [docs/crime/realm.md](docs/crime/realm.md); GameTests and client checks: [#1947](https://github.com/cybersicilian/exilecraft/issues/1947).
 
 Still true from the entries moved below: cut-id pruning is off (`unload.json` `enabled: []`) until [#1297](https://github.com/cybersicilian/exilecraft/issues/1297)'s keep list is booted, and 103 issues whose code is on `main` wait on a boot ([#1506](https://github.com/cybersicilian/exilecraft/issues/1506)).
 
-**Older entries of 1 to 3 Dec, a file per pass:** parts 21 to 104 of [docs/handoff/pack-state/](docs/handoff/pack-state/), newest last; `grep -rn <word> docs/handoff/pack-state/` finds one.
+**Older entries of 1 to 3 Dec, a file per pass:** parts 21 to 106 of [docs/handoff/pack-state/](docs/handoff/pack-state/), newest last; `grep -rn <word> docs/handoff/pack-state/` finds one.
 
 **Systems built earlier, waiting on a client look:** skills, meals, coins and shops, townsfolk, invasions, the Resonant Art, turrets, weather, irrigation, wires and the aesthetic pass; the list with its issues is in [docs/handoff/systems-awaiting-client-look.md](docs/handoff/systems-awaiting-client-look.md).
 
@@ -88,6 +84,7 @@ Earlier current-state details are in [the 2 December archive](docs/handoff/pack-
 
 - Agents: [#1880](https://github.com/cybersicilian/exilecraft/issues/1880) medium, code only (the client look waits for boots): items 4-7 first (bench caches, the folk draw list, clothes ids, HUD rebuilds), then the `WornMesh` fast path; done when each item is compiled and checked off on the issue.
 - Agents (GameTest slot): [#1938](https://github.com/cybersicilian/exilecraft/issues/1938) small: run `RoleGameTest` and tune the raider role goals; done when its six tests pass.
+- Agents (GameTest slot): [#1947](https://github.com/cybersicilian/exilecraft/issues/1947) small: run `DungeonGameTest`, `HunterGameTest`, then its client checks; done when all pass.
 - Agents (one game slot, when boots return): [#1332](https://github.com/cybersicilian/exilecraft/issues/1332) small: perf.json before and after the 30 Nov to 2 Dec passes, with the night stop ([#1883](https://github.com/cybersicilian/exilecraft/issues/1883)); done when the table in docs/performance.md has measured rows.
 - Agents: [#1838](https://github.com/cybersicilian/exilecraft/issues/1838) medium: set 2 of the working blocks, then the sweep [#1842](https://github.com/cybersicilian/exilecraft/issues/1842); done when each is built, compiled and its generator passes `--check`.
 - Agents (GameTest slot): [#1839](https://github.com/cybersicilian/exilecraft/issues/1839) small: fixes on the issue; done when two Tinkers runs fail only #1149.
@@ -118,7 +115,6 @@ Earlier current-state details are in [the 2 December archive](docs/handoff/pack-
 - Human (Ian): [#1802](https://github.com/cybersicilian/exilecraft/issues/1802) small: look at the species in a client; agents fix what he reports.
 - Human (Ian): [#1734](https://github.com/cybersicilian/exilecraft/issues/1734) small: judge the new Exploration pace (52f30e34) on the server.
 - Human (Ian): [#1600](https://github.com/cybersicilian/exilecraft/issues/1600) small: climate by latitude on the sphere, or per act (default).
-- Human (Ian): [#1882](https://github.com/cybersicilian/exilecraft/issues/1882) small: keep or hide Cosmonautics' overworld stars and nebula, drawn over CelesTech's sky.
 
 The rest of the ranked list, with each item's done-criteria: [docs/handoff/triage-backlog.md](docs/handoff/triage-backlog.md). Every open item is a line in Open work.
 
@@ -225,7 +221,8 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - [#1649](https://github.com/cybersicilian/exilecraft/issues/1649) Exile AI epic ([exile-ai.md](docs/exile-ai.md)): #1655 director, #1695 adapt and #1680 places (landed), #1696 player ties and epithets (landed; in play #1716), #1697 plots (landed), #1702 usurp, sway and slander plots, #1698 events and letters, #1699 road encounters, #1656 service (writer, fact check, `ExileServices.ai()`), #1658 fleshing, #1660 undertakings in play, #1662 deeds and seasonal events, #1664 the saga, #1729 variety (landed; in play #1732), #1665 DF yardstick (needs a DF legends export); from RimWorld: #1718 one pace, #1719 riches and #1720 breaks (landed), #1721 townsfolk with a past (after #1421).
 - [#1722](https://github.com/cybersicilian/exilecraft/issues/1722) Skald, the quest language ([quest-script.md](docs/quest-script.md)): [#1723](https://github.com/cybersicilian/exilecraft/issues/1723) P0, the rest in the epic.
 - Faction capitals ([docs/capitals.md](docs/capitals.md); done, not booted): [#1684](https://github.com/cybersicilian/exilecraft/issues/1684) in-game look, [#1685](https://github.com/cybersicilian/exilecraft/issues/1685) seats in the lore ledger, [#1686](https://github.com/cybersicilian/exilecraft/issues/1686) living towns; loot by room kind is done (#1687).
-- [#1427](https://github.com/cybersicilian/exilecraft/issues/1427) Realms 9, crime and law: reads the lockpick and pickpocket reports; five crime skills wait on it.
+- [#1427](https://github.com/cybersicilian/exilecraft/issues/1427) Realms 9, crime and law: landed with realm warrants, the court's dungeon and bounty hunters (docs/crime/); the GameTests and client checks are #1947.
+- [#1947](https://github.com/cybersicilian/exilecraft/issues/1947) Crime above the town: run `DungeonGameTest`, `HunterGameTest`; see warrants, the dungeon, hunters and stars in a client.
 - [#1446](https://github.com/cybersicilian/exilecraft/issues/1446) Rogue: Stealth Strike and Vanish on thrown blades.
 - [#1449](https://github.com/cybersicilian/exilecraft/issues/1449) Lockpicking follow-ups: client look, lock sync, hopper bypass, padlock.
 - [#1447](https://github.com/cybersicilian/exilecraft/issues/1447) Pickpocketing: lifted items sell for more; #1448 the client look.
@@ -273,9 +270,9 @@ Older backlog (8 GB and performance, Lantern, pruning, Wake Hall, factory and po
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-03 08:03 MST** · local-agent-mode-eng-journal · `h-74cf93` — The raider roles' answers are built in Exile Core (3f450709): barbed coping (Act 2) cuts climbers down and reads as a lip in WallSurvey; the listening drum (Act 3) hears sappers dig within 24 blocks, points at the dig and gives redstone to ring the alarm bell… **Next:** #1907: run DefenceAnswersGameTest, ListeningDrumGameTest and WallSurveyGameTest with #1938's RoleGameTest; close #1907 when they pass.
+- **2026-12-03 08:02 MST** · local-agent-mode-eng-journal · `h-52a6ac` — Crime is whole in town and above it (bfac1403, #1427). **Next:** #1947: run DungeonGameTest, HunterGameTest and the crime session's GameTests in the GameTest slot, then the client checks (warrants, the dungeon, hunters, stars). **Issues:** opened #1947; closed #1872.
 - **2026-12-03 07:55 MST** · local-agent-mode-eng-journal · `h-8ec018` — Toll posts (#1914): where a town road crosses a realm border, the realm raises a toll post with a boom across the road and a board showing each way's arms and share. **Next:** #1941: see the posts in a world (on the road at crossings, paying, going round, shut roads) and run TollGameTest in the GameTest slot. **Issues:** opened #1939, #1940, #1941; closed #1914.
-- **2026-12-03 07:20 MST** · local-agent-mode-eng-journal · `h-d700b2` — The electron tube has an Act 2 recipe: glass pane over copper wire over an iron sheet at the Workbench (Engineering 10). **Next:** #1251: Ian's client look in the playtest once it runs this commit or later.
-- **2026-12-03 07:13 MST** · local-agent-mode-eng-journal · `h-074ec8` — Read the Acts 0-3 Wayfinder path as a player against the pack's recipes. **Next:** #1896: an Act 1-2 route to the electron tube (or earlier rose quartz); until then Act 2's Precision Mechanism and Arm and Act 3's Computer can't be made in their act.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
