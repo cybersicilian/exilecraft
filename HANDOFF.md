@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 19:14 MST, by local-agent-mode-eng-journal: Wheelbarrows, and carts and barrows in towns (37b6f220): a pushed wheelbarrow on AstikorCarts' physics (Core compat/astikor; tips its load onto a stockpile, carries blocks), a mod-neutral vehicle API (Core vehicle/Vehic… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 19:32 MST, by local-agent-mode-eng-journal: Structure motifs (455bc20b, #1864): every structure piece placed into a world, from any mod, is rewritten after its processors by StructureMotifsMixin (@ModifyReturnValue on StructureTemplate.processBlockInfos): open tr… Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -32,6 +32,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Where things live
 
+- **2026-12-02 19:32 MST** · local-agent-mode-eng-journal · `h-5019b2` — Structure motifs (455bc20b, #1864): every structure piece placed into a world, from any mod, is rewritten after its processors by StructureMotifsMixin (@ModifyReturnValue on StructureTemplate.processBlockInfos): open trapdoors over a drop become Macaw's balco… **Next:** Look at the motifs in a client during #602's structure tour (a D&T tavern loft for balcony rails, a village house with trapdoor shutters, a D&T donjon couch); #1865 for the next motifs (planter boxes… **Issues:** opened #1864, #1865; closed #1864.
 - Project workstream references and issues: [project references](docs/handoff/project-references.md).
 - `mods/exile-core/`, `mods/exile-tinkers/`: our mods, each a standalone ModDevGradle 2 project (package
   `com.cybersicilian.<modid>`), rendered from Composite Modlab's `neoforge-mod` template
@@ -74,21 +75,11 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 2026-12-02: **Bench shelves** ([#1862](https://github.com/cybersicilian/exilecraft/issues/1862); Ian: "Things like the workbench should have storage space underneath and show items on their shelves"): the workbench, engineering bench, grand assembly table and Arcana bench keep six stacks on a shelf under the top (front board and a new step behind), standing upright where they lie. Point under the top to put or take; the top and its edge stay the grid's. Items only; the rack reads it after your inventory; hoppers, funnels and nearby storage reach it. Reusable `storage/Shelf` and `storage/Places` (DESIGN-CALLS § Bench shelves); other tables: [#1863](https://github.com/cybersicilian/exilecraft/issues/1863). Built with `BenchShelfGameTest`; not seen in a client.
 
-2026-12-02: **The live world turn, with rumours** ([#1423](https://github.com/cybersicilian/exilecraft/issues/1423), detail in docs/realms.md § Phases 5): each calendar season turns the simulation (Legends `realm/RealmSeasons`) and is told into the Chronicle; founded hamlets become Commons towns when their ground loads (`RealmHamlets`); townsfolk's *news* tells fresh off-screen events and pins them in the player's places (`RealmRumours`); `/legends realm turn`. Built with tests; **not seen in a world**. Commons town reports: [#1845](https://github.com/cybersicilian/exilecraft/issues/1845).
-
-2026-12-02: **NPC look kit client checks split**: #1749 closed under its tracking criterion; none was seen because Composite reported the display locked. Eight open client checks: [#1850](https://github.com/cybersicilian/exilecraft/issues/1850) town overlays, [#1851](https://github.com/cybersicilian/exilecraft/issues/1851) children, [#1852](https://github.com/cybersicilian/exilecraft/issues/1852) distance and performance, [#1853](https://github.com/cybersicilian/exilecraft/issues/1853) headgear, [#1854](https://github.com/cybersicilian/exilecraft/issues/1854) biome accents, [#1855](https://github.com/cybersicilian/exilecraft/issues/1855) specialists and poses, [#1856](https://github.com/cybersicilian/exilecraft/issues/1856) shades and old saves, [#1857](https://github.com/cybersicilian/exilecraft/issues/1857) travellers.
-
-2026-12-02: **Characters at the door** ([#1844](https://github.com/cybersicilian/exilecraft/issues/1844)): the world and server lists show each save's or server's character slots (face, name, level, or "New character"); a click joins as that one. `PlayerListArrivalMixin` swaps the bodies on disk before the player loads (asked in a configuration task); pods stay the only switch in play. docs/characters.md § The door. Built with tests; not seen in a client.
-
-2026-12-02: **Welkin structures: sixteen kinds** ([#1635](https://github.com/cybersicilian/exilecraft/issues/1635), [#1672](https://github.com/cybersicilian/exilecraft/issues/1672); Ian: "at least a dozen options"). Major islands draw one of six buildings (`IslandBuilding`: lookout or fallen aerie, pegasus mews, glasshouse, airship wreck, Aether gate), sky lakes a boathouse or drowned dome, level islets a plank bridge, 3 in 10 minor islands a climbers' scaffold; summits one of six (cairn, storm-watch, signal beacon, eyrie, trig station, last camp at 600+). Each has one verb; table in docs/welkin.md. Hand-compiled with javac; the Gradle build stopped in Core on another session's uncommitted `company/` package, so no Gradle build or tests yet. Not seen in a client (facings, the wreck and bridges on real islands, pegasi and eagles spawning, the dome staying dry). `island_preview.py` draws only the lookout. Earlier Welkin, storms and banner work: [details](docs/handoff/pack-state/90-welkin-and-banner-2026-12-02.md); client checks remain in #1635, #1672, #1679 and #1789.
-
 2026-12-02: Globe exports show live (`tools/globe/preview.html?live`); a fresh world on seed `BC2027` waits on Ian and the game slot: [details](docs/handoff/pack-state/91-globe-live-bc2027-2026-12-02.md).
-
-2026-12-02: **`main` packaged at 486bdc41** (Ian; [#1354](https://github.com/cybersicilian/exilecraft/issues/1354)): sprites #1794, country rock #1775, redwoods #71 and wave 9 in; `buildMods` with tests passed, the playtest server and `fg27-test-all` had byte-equal jars at 16:09, new error line [#1841](https://github.com/cybersicilian/exilecraft/issues/1841); no client joined, no GameTest. Since then: **Welkin crash fixed** (695ba1aa: a floating island that names a biome crashed its chunk's biome step; `WelkinGameTest` passes), in `fg27-test-all` but not yet on the server, which the BC2027 session restarted at 16:30 on `playtest-bc2027` with the 16:07 wilderness jar. No `.mrpack` until #1731 lands.
 
 Still true from the entries moved below: cut-id pruning is off (`unload.json` `enabled: []`) until [#1297](https://github.com/cybersicilian/exilecraft/issues/1297)'s keep list is booted, and 103 issues whose code is on `main` wait on a boot ([#1506](https://github.com/cybersicilian/exilecraft/issues/1506)).
 
-**Older entries of 1 and 2 Dec, a file per pass:** parts 21 to 92 of [docs/handoff/pack-state/](docs/handoff/pack-state/), newest last; `grep -rn <word> docs/handoff/pack-state/` finds one.
+**Older entries of 1 and 2 Dec, a file per pass:** parts 21 to 93 of [docs/handoff/pack-state/](docs/handoff/pack-state/), newest last; `grep -rn <word> docs/handoff/pack-state/` finds one.
 
 **Systems built earlier, waiting on a client look:** skills, meals, coins and shops, townsfolk, invasions, the Resonant Art, turrets, weather, irrigation, wires and the aesthetic pass; the list with its issues is in [docs/handoff/systems-awaiting-client-look.md](docs/handoff/systems-awaiting-client-look.md).
 
