@@ -1,7 +1,11 @@
 package com.cybersicilian.exile_frontier.boss;
 
 import com.cybersicilian.exile.rules.boss.Draught;
+import com.cybersicilian.exile_frontier.ExileFrontier;
+import com.cybersicilian.exile_frontier.boss.parts.BossParts;
+import com.cybersicilian.exile_frontier.boss.parts.PartedBoss;
 import com.cybersicilian.exile_frontier.foundry.FoundryData;
+import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -14,6 +18,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
@@ -29,10 +34,12 @@ import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
@@ -58,7 +65,7 @@ import net.minecraft.world.phys.Vec3;
  * from the Regent and one from behind you. In a Hollow world it learns to answer pillaring: anyone who keeps more
  * than 3 blocks above it for three seconds has a column of magma erupt under them.
  */
-public class SlagRegentEntity extends FrontierBoss {
+public class SlagRegentEntity extends PartedBoss {
     public static final String FLAG = "boss/slag_regent";
     private static final double LEASH = 32.0;
 
@@ -127,6 +134,57 @@ public class SlagRegentEntity extends FrontierBoss {
             this.top = top;
         }
     }
+
+    // Parts (BossParts): Monster Expansion's part hitboxes on the model's bones (Ian, 2026-12-03; #890).
+    /**
+     * Its body as hitboxes: the visor a weak spot; four slag plates that crack and break, letting only 0.6 of a blow
+     * through while whole (the half-health shed breaks any left); the star coal behind the chest plate, a weak spot
+     * once that plate is gone; the maul, whose clinker head breaks off and spills Cinderite; the ladle, which breaks
+     * away, pours its slag and ends the fling.
+     */
+    private static final BossParts.Spec PARTS = new BossParts.Spec(
+            ResourceLocation.fromNamespaceAndPath(ExileFrontier.MOD_ID, "slag_regent"), 1.0F,
+            List.of(BossParts.Hitbox.of("head"), BossParts.Hitbox.of("plate_chest", "plate_chest", "core"),
+                    BossParts.Hitbox.of("plate_back"), BossParts.Hitbox.of("plate_left"),
+                    BossParts.Hitbox.of("plate_right"), BossParts.Hitbox.of("maul"), BossParts.Hitbox.of("ladle")),
+            List.of(BossParts.Zone.weak("head", 1.25F), BossParts.Zone.weak("core", 2.0F),
+                    BossParts.Zone.breaks("plate_chest", 0.6F, 0.06F, 1.0F),
+                    BossParts.Zone.breaks("plate_back", 0.6F, 0.06F, 1.0F),
+                    BossParts.Zone.breaks("plate_left", 0.6F, 0.04F, 1.0F),
+                    BossParts.Zone.breaks("plate_right", 0.6F, 0.04F, 1.0F),
+                    BossParts.Zone.breaks("maul", 0.8F, 0.08F, 1.0F),
+                    BossParts.Zone.breaks("ladle", 1.0F, 0.05F, 0.0F)),
+            Blocks.BLACKSTONE.defaultBlockState(), SoundEvents.STONE_BREAK, SoundEvents.DECORATED_POT_SHATTER);
+    /** The slag crust, as plates; the shed breaks them all. */
+    private static final List<String> PLATES = List.of("plate_chest", "plate_back", "plate_left", "plate_right");
+    /** Cinderite the maul's head spills when it breaks off. */
+    private static final int MAUL_SPILL = 2;
+
+    @Override
+    protected BossParts.Spec partSpec() {
+        return PARTS;
+    }
+
+    /** Molten iron shows through every break; the maul spills Cinderite; the broken ladle pours its slag out. */
+    @Override
+    protected void onPartBroken(String zone, Vec3 at, @org.jetbrains.annotations.Nullable DamageSource source) {
+        if (!(level() instanceof ServerLevel level)) return;
+        level.sendParticles(ParticleTypes.LAVA, at.x, at.y, at.z, 10, 0.4, 0.4, 0.4, 0.0);
+        if (zone.equals("maul")) {
+            ItemEntity spill = new ItemEntity(level, at.x, at.y, at.z, new ItemStack(FrontierRegistries.CINDERITE_INGOT.get(), MAUL_SPILL));
+            spill.setDefaultPickUpDelay();
+            level.addFreshEntity(spill);
+        } else if (zone.equals("ladle")) {
+            for (int i = 0; i < 3; i++) { // the slag in the bowl falls as globs and burns where it lands
+                MoltenGlobProjectile glob = new MoltenGlobProjectile(level, this);
+                glob.setPos(at.x, at.y, at.z);
+                glob.shoot(random.nextGaussian() * 0.3, -0.2, random.nextGaussian() * 0.3, 0.3F, 0.0F);
+                level.addFreshEntity(glob);
+            }
+            level.playSound(null, at.x, at.y, at.z, SoundEvents.LAVA_EXTINGUISH, getSoundSource(), 2.0F, 0.6F);
+        }
+    }
+    // End of Parts.
 
     public SlagRegentEntity(EntityType<? extends SlagRegentEntity> type, Level level) {
         super(type, level, BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_12, 34.0);
@@ -245,6 +303,7 @@ public class SlagRegentEntity extends FrontierBoss {
 
     /** Phase two: the slag crust falls away. Less armour, more speed. */
     private void shedCrust() {
+        for (String plate : PLATES) parts().shatter(plate, tickCount == 0); // quiet when loading a shed Regent
         AttributeInstance armor = getAttribute(Attributes.ARMOR);
         if (armor != null) {
             armor.setBaseValue(SHED_ARMOR);
@@ -346,6 +405,7 @@ public class SlagRegentEntity extends FrontierBoss {
     }
 
     private void lobGlobs(ServerLevel level, LivingEntity target) {
+        if (parts().broken("ladle")) return; // no ladle, no fling
         for (int i = -1; i <= 1; i++) {
             MoltenGlobProjectile glob = new MoltenGlobProjectile(level, this);
             glob.setPos(getX(), getEyeY() - 0.2, getZ());

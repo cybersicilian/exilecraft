@@ -6314,3 +6314,32 @@ to access the undergarden from it". The design is in [globe.md](../globe.md) § 
    round it, about one per 1,500 chunks of ball on dry land. The far burrow in the hive is dug the first time
    someone comes through, unguarded. Players only cross.
 6. **Left:** seen in a client (#1952); the Rising's hive mouth (#1576); a see-through shaft (#1572).
+
+## Boss part hitboxes on Monster Expansion's parts, the Slag Regent first ([#890](https://github.com/cybersicilian/exilecraft/issues/890), 2026-12-03)
+
+Ian: "I would also like the bosses to show physical damage, and in particular, use the monster parts system as well."
+
+1. **Built on Monster Expansion's parts** (Ian's word), not on NeoForge's `PartEntity` as `docs/bosses/README.md`
+   planned. Its part hitbox was lifted out as `MonsterPartEntity` so any mob that is a `MonsterPartHost` can own
+   parts (`mods/monster-expansion/FORK.md`), and its server `AnimationPlayer` poses them. Exile Frontier now requires
+   `monsterexpansion`. Frontier's side is `boss/parts`: `PartedBoss` (a layer between `FrontierBoss` and a boss with
+   parts), `BossParts`, `BossPartEntity`, `BedrockRig`.
+2. **One source for the look and the hitboxes:** the server reads the same GeckoLib `geo/entity/<boss>.geo.json` and
+   `animations/entity/<boss>.animation.json` the client draws, so a hitbox swings with the maul through every clip.
+   Molang wobble reads as 0 and keys as linear: a hitbox needs the big moves, not the idle twitch.
+3. **Zones:** a hitbox lands on a zone. Its hitzone multiplies what the boss takes; a breakable zone has its own
+   health (a share of the boss's), and the whole hit counts against it, so a plate breaks at its own pace however
+   little it lets through. Wear shows at a third and two thirds taken, then broken, synced two bits a zone.
+4. **The Regent's zones** (`docs/bosses/07-slag-regent.md`): visor 1.25; four slag plates 0.6, breaking at 6% (chest,
+   back) and 4% (pauldrons); behind the chest plate the star coal, 2.0 once it shows; the maul 0.8, breaking at 8%;
+   the ladle 1.0, breaking at 5%. The half-health shed breaks every plate left.
+5. **A break is a verb or a find, not a number:** the chest plate's break opens the weak spot; the ladle's ends the
+   fling (it pours out as three globs, and its hitbox goes); the maul's head breaks off and spills 2 Cinderite (a
+   break reward, as Monster Expansion's monsters drop parts).
+6. **Only blows land on parts:** fire, lava, falls and the boss's own globs and blasts stay on its own box.
+7. **Damage numbers:** every hit on a parted boss shows Monster Expansion's number, bigger and brighter on a weak
+   spot, mapped from our hitzones (0.5 hard, 1 plain, 2 weak) to its scale.
+8. **Who draws it:** the model's owner hides a zone's bone at wear 3 and shows `<zone>_crack1`, `_crack2` and
+   `_stump` bones ([#1954](https://github.com/cybersicilian/exilecraft/issues/1954)).
+9. **Left:** a GameTest that the hitboxes follow the bones (#890); the Gale Orrery's parts once its redesign settles
+   ([#1953](https://github.com/cybersicilian/exilecraft/issues/1953)); seen in play (Ian).
