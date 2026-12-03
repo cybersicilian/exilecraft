@@ -24,7 +24,7 @@ public final class InvasionPlan {
     /** Breachers break blocks no tougher than planks and doors (3.0); stone (6.0) holds. */
     public static final float BREACH_RESISTANCE = 3.0F;
     /** Sappers dig through blocks softer than stone bricks (6.0): a footing of these, or water or lava, stops them. */
-    public static final float SAP_RESISTANCE = 6.0F;
+    public static final float SAP_RESISTANCE = com.cybersicilian.exile.rules.defence.Assault.SAP_RESISTANCE;
     /** Each wave comes from this far round the town from the last (135 degrees), so one wall isn't enough. */
     public static final double SIDE_STEP = Math.PI * 3 / 4;
     /** Town safety won on victory and lost on defeat (0 to 100). */

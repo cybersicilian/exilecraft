@@ -2,6 +2,7 @@ package com.cybersicilian.exile_legends.raids.defence;
 
 import com.cybersicilian.exile.rules.Turrets;
 import com.cybersicilian.exile.rules.defence.Approach;
+import com.cybersicilian.exile.rules.defence.Assault;
 import com.cybersicilian.exile.rules.defence.EdgeWalk;
 import com.cybersicilian.exile.rules.defence.Front;
 import com.cybersicilian.exile_legends.raids.RaidManager;
@@ -55,6 +56,24 @@ public final class WallSurvey {
     /** One stretch: the walk in along {@code angle} (radians, 0 east) from {@code outer} blocks out to {@code inner}. */
     public static Front front(ServerLevel level, BlockPos center, double angle, int outer, int inner, List<BlockPos> guns) {
         return EdgeWalk.walk(new Ray(level, center, angle, guns), outer, inner);
+    }
+
+    /**
+     * The fan of bearings across the side at {@code side} ({@link Assault#FAN}), each read with where its barrier
+     * stands: what each role picks its stretch from (#1906).
+     */
+    public static List<EdgeWalk.Reach> fan(ServerLevel level, BlockPos center, double side, List<BlockPos> guns) {
+        List<EdgeWalk.Reach> out = new ArrayList<>(Assault.FAN);
+        for (int i = 0; i < Assault.FAN; i++) {
+            out.add(EdgeWalk.meet(new Ray(level, center, Assault.bearing(side, i), guns), OUTER, INNER));
+        }
+        return List.copyOf(out);
+    }
+
+    /** The ground spot {@code r} blocks out from {@code center} along {@code angle}. */
+    public static BlockPos out(ServerLevel level, BlockPos center, double angle, int r) {
+        Ray ray = new Ray(level, center, angle, List.of());
+        return ray.at(r, ray.ground(r));
     }
 
     /** The turrets among the block entities of the loaded chunks round a town. */

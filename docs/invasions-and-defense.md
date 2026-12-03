@@ -61,18 +61,42 @@ thing.
 | Fighter | Marches on the target and fights what it meets | Built |
 | Breacher | Breaks soft blocks (doors, planks, glass) in its way | Built |
 | Lander | Comes ashore at its own landing point along the town's shoreline, then fights: the waterfront is the wall; none lands behind a harbour boom | Built (#1172, boom #1295), the Wreckers, Act 4 |
-| Climber | Climbs any wall face; it can't climb past an overhang | Shard Brood, Act 2 |
-| Sapper | Digs under the wall at its lowest point, through blocks softer than stone bricks | Undermining, Act 3 |
-| Thief | Goes for the stores, takes a stack and runs for the edge of town; carries it until killed | Gleaning, Act 4 |
-| Arsonist | Throws fire at flammable blocks in range | Cinder Host, Act 5 |
-| Flier | Flies over walls; dives at whoever stands in the open | Storm Night, Act 5 |
+| Climber | Climbs any wall face; it can't climb past an overhang | Built (#1906); Shard Brood, Act 2 |
+| Sapper | Digs under the wall at its lowest point, through blocks softer than stone bricks | Built (#1906); Undermining, Act 3 |
+| Thief | Goes for the stores, takes a stack and runs for the edge of town; carries it until killed | Built (#1906); Gleaning, Act 4 |
+| Arsonist | Throws fire at flammable blocks in range | Built (#1906); Cinder Host, Act 5 |
+| Flier | Flies over walls; dives at whoever stands in the open | Marches at its weak point (#1906); a mob that can't fly marches as a fighter; Storm Night, Act 5 |
 | Bombard | Sets up 40 to 64 blocks out behind a shield bearer and shells the walls | Starfall Muster, Act 8 |
 
 **Built (2026-12-02): one list.** exile-rules' `defence/RaidRole` holds every role above plus the line's `ranged`
 (archers) and `shield` (shield bearers), and `erupter` (biters, #1327). Invasion files name roles from it
-(`"role": "climber"`); an unknown role fails the file. Fighter, breacher, lander and erupter have their behaviour; the
-rest march and fight as fighters until theirs lands. The nightly bands still use `RaidDirector.Role`; they join the
-list with the role behaviours (plan phase 1, it needs a hook in `RaidManager`).
+(`"role": "climber"`); an unknown role fails the file.
+
+**Built (2026-12-03): roles on any mob, shared with the bands (#1906).** A raider's role is a set of goals put on
+whatever mob carries it (Legends `raids/roles/`, `RaiderRoles`), kept in its persistent data so it survives a reload.
+The nightly bands use the same list now (`RaidDirector.Role` is retired; a force file's `melee` and `shielded` keys
+read as fighter and shield), so a leader's Trick and an invasion's role are one thing.
+
+- **Each marches at its weak point.** Five bearings are read across the side the wave or band comes from (exile-rules
+  `Assault`, `EdgeWalk.meet`); each role aims two blocks outside the stretch it pulls hardest toward, then marches on
+  the target. Stuck at something it can't walk past, its role works it.
+- **Climbers** climb the face they press against, whatever mob they are; a lip is a ceiling they hang under.
+- **Sappers** tunnel: straight through what is softer than stone bricks, down beside what is harder, along under the
+  wall and up past it. Three courses of hard footing, or water or lava, stop them. Each block takes time and cracks.
+- **Breachers** break doors, planks and glass in front of them, as before.
+- **Thieves** go for the nearest store with anything in it (any block with an item handler, not a strongbox), lift its
+  biggest stack into their hand and walk out; killed, they drop it whole, and past 48 blocks out they are gone with it.
+  The strongbox is the `#exile_legends:strongboxes` block tag, empty until the strongbox is built.
+- **Fire-throwers** throw a fire charge every four seconds at something that burns, once near the town.
+- **Archers** of any kind keep 6 to 14 blocks off and shoot, unless the mob shoots its own way (skeletons, and the
+  `#exile_legends:own_ranged` entity tag: the biters' spitters).
+- **Shield bearers** turn shots that come at them from in front (within 60 degrees); from the side or behind they hit,
+  so the answer is to flank them. This replaced the bands' three-in-four chance from any side.
+- Landers and erupters keep their own arrival; bombards are not built yet.
+
+`RoleGameTest` (written, not run): a climber tops a lipless four-high wall and hangs under a lipped one; a sapper digs
+through earth and stops at a stone-brick footing three deep; a thief lifts a stack and drops it when killed; a
+climbers band's climber gets the same goal.
 
 **Built (2026-12-02): the muster reads the walls.** Three steps, each in exile-rules with no Minecraft types:
 

@@ -78,7 +78,7 @@ public final class RaidsInit {
         // Plundering and Arson read a leader's camp as a hostile camp (#1501).
         com.cybersicilian.exile_core.event.CrimeActs.provideLeaderCamps(RaidManager::inLeaderCamp);
         com.cybersicilian.exile_core.event.CrimeActs.provideRaiders(RaidManager::inBand);
-        game.addListener(RaidManager::onIncomingDamage);
+        com.cybersicilian.exile_legends.raids.roles.RaiderRoles.register(game); // roles on any mob, and the shields (#1906)
         game.addListener(RaidManager::onJoin);
         // Invasions: the Terraria-style event above a band (docs/invasions-and-command.md).
         game.addListener((AddReloadListenerEvent e) -> e.addListener(InvasionDefinitions.INSTANCE));

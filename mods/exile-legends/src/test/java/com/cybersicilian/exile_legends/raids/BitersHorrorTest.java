@@ -47,7 +47,7 @@ class BitersHorrorTest {
         assertEquals(2, f.erupting(6, 0.4, 5), "a third of the band");
         assertEquals(1, f.erupting(1, 1, 7), "at least one");
         for (int i = 0; i < 30; i++) {
-            assertEquals(Optional.of("minetorio:burrower"), f.raider(RaidDirector.Role.SAPPER, 5, new Random(i)));
+            assertEquals(Optional.of("minetorio:burrower"), f.raider(RaidRole.SAPPER, 5, new Random(i)));
         }
     }
 

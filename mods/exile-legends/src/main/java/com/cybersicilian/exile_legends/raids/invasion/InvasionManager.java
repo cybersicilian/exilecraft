@@ -3,6 +3,7 @@ package com.cybersicilian.exile_legends.raids.invasion;
 import com.cybersicilian.exile.rules.defence.Approach;
 import com.cybersicilian.exile.rules.defence.Front;
 import com.cybersicilian.exile.rules.defence.RaidRole;
+import com.cybersicilian.exile_legends.raids.roles.RaiderRoles;
 import com.cybersicilian.exile.rules.story.Blow;
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.cue.Cue;
@@ -298,6 +299,8 @@ public final class InvasionManager {
         boolean erupt = def.eruption().map(e -> e.erupts(ExileServices.pollution().pressure(level, center, RaidManager.AIR_RADIUS)))
                 .orElse(false);
         BlockPos goal = new BlockPos(a.targetX, a.targetY, a.targetZ);
+        // Each invader marches at its role's weak point on the wave's side, then on the goal (#1906); not from the water.
+        Map<RaidRole, BlockPos> aims = def.fromWater() ? Map.of() : RaiderRoles.aims(level, center, angle);
         for (InvasionDefinition.Group g : wave.groups()) {
             int count = bought ? g.count() : InvasionPlan.count(g.count(), players);
             if (erupt && g.role() == RaidRole.ERUPTER) {
@@ -310,6 +313,7 @@ public final class InvasionManager {
                 boolean ashore = g.role() == RaidRole.LANDER && !shore.isEmpty();
                 Mob m = InvasionSpawner.spawn(level, ashore ? shore.get(RNG.nextInt(shore.size())) : at.get(), g, a.runId);
                 if (m == null) continue;
+                RaiderRoles.give(m, g.role(), ashore ? null : aims.get(g.role()), goal);
                 a.alive.put(m.getUUID(), new InvasionData.Member(g.points(), w, g.role() == RaidRole.BREACHER,
                         m.blockPosition().asLong()));
                 a.lastWavePoints += g.points();

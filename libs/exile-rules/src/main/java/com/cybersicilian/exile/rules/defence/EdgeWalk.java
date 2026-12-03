@@ -49,22 +49,31 @@ public final class EdgeWalk {
         int guns(int r, int y);
     }
 
+    /** One stretch as read, and the column its barrier stands in: -1 when nothing stops a walker on the bearing. */
+    public record Reach(Front front, int at) {
+    }
+
     /** Walks in from {@code outer} to {@code inner} (column distances) and reads the first barrier met. */
     public static Front walk(Bearing b, int outer, int inner) {
+        return meet(b, outer, inner).front();
+    }
+
+    /** As {@link #walk}, with where the barrier stands, so a raider can be sent at it (#1906). */
+    public static Reach meet(Bearing b, int outer, int inner) {
         if (outer <= inner) throw new IllegalArgumentException("the walk goes inward");
-        if (!b.loaded(outer)) return Front.OPEN;
+        if (!b.loaded(outer)) return new Reach(Front.OPEN, -1);
         int foot = b.ground(outer);
         for (int r = outer - 1; r >= inner; r--) {
-            if (!b.loaded(r)) return Front.OPEN;
+            if (!b.loaded(r)) return new Reach(Front.OPEN, -1);
             if (!b.solid(r, foot) && !b.solid(r, foot + 1)) {
                 foot = land(b, r, foot);
             } else if (b.solid(r, foot) && b.rise(r, foot) <= 1 && !b.solid(r, foot + 1) && !b.solid(r, foot + 2)) {
                 foot++; // a step up
             } else {
-                return barrier(b, r, foot);
+                return new Reach(barrier(b, r, foot), r);
             }
         }
-        return Front.OPEN.withGuns(b.guns(inner, foot));
+        return new Reach(Front.OPEN.withGuns(b.guns(inner, foot)), -1);
     }
 
     /** Where a walker that came into column {@code r} at {@code foot} ends up: down on the ground, or on the water. */

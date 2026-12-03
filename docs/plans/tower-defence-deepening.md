@@ -132,6 +132,8 @@ Decided by sensible default and recorded here, not asked:
 Phase 0 (built, the muster reads the walls): [#1929](https://github.com/cybersicilian/exilecraft/issues/1929).
 
 **P1. Raider roles act on any mob, and the bands share them** [#1906](https://github.com/cybersicilian/exilecraft/issues/1906)
+- Built 2026-12-03: see docs/invasions-and-defense.md, "Roles on any mob, shared with the bands". JUnit in exile-rules
+  `AssaultTest`; `RoleGameTest` written, not run. Bombards are not built.
 - What: one behaviour goal per `RaidRole`, added to any raider whatever its mob: climber, sapper, thief, arsonist,
   flier, ranged, shield. Retire `RaidDirector.Role` for `RaidRole`, so a band's Trick and an invasion's role are the
   same thing. Each raider marches at its role's weak point (`WeakPoints.worst` on that side), not only the centre.
