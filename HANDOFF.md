@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-03 14:41 MST, by local-agent-mode-eng-journal: Boss omens (#2039, f52b00b4): exile_frontier:boss_omen, an invisible block whose block entity names a boss; each client draws that boss through its own renderer from a copy never added to the level, held on the summon c… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-03 15:16 MST, by local-agent-mode-eng-journal: Bosses-only test pack: pack/slim/bosses.toml plus pack/tools/slim-pack.py (any slim pack: our dist jars by mod id, pinned jars by .pw.toml, hash-checked, an instance under fg27-build/instances and a launcher profile). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Ian's local checkout: `~/Documents/Projects/exilecraft`. The old `~/Documents/Projects/friendsgiving-mc-27` path is a symlink to it (moved 2026-11-30), so older worktrees and scripts still resolve. Modlab workspace: `~/Documents/Projects/modlab`.
 
 ## Current state
+
+2026-12-03: **A bosses-only test pack.** `python3 pack/tools/slim-pack.py bosses` installs `pack/slim/bosses.toml` (Exile Frontier, Core, Commons, Monster Expansion, GeckoLib, playerAnimator: six jars) into `fg27-build/instances/fg27-bosses` and adds the launcher profile "Exilecraft · bosses (test)". Any slim pack works the same way (pack/README.md). Installed from the 15:06 build of the working tree, so it holds other sessions' uncommitted boss work (the Keeper on GeckoLib #1967, Ring sorties #2038, the Regent's pummel) and the Splinter Matriarch as far as her session had got (registered, spawn egg, abilities mid-build). Not booted: Ian tests it. Spawn eggs and omens are on the Exile Frontier creative tab; the Ring needs night and the Orrery a thunderstorm or they leave; `/recurrence start` runs them all. Re-run the script after a build to refresh it. The Mossback is a model only (fight #13).
 
 2026-12-03: **Boss omens** ([#2039](https://github.com/cybersicilian/exilecraft/issues/2039)): `exile_frontier:boss_omen`, one per boss with a summon clip (Tolling Ring, Slag Regent, Gale Orrery) on the creative tab; each client draws the boss on the block, held on its summon's first frame until a player comes within 32 blocks, then the summon and its idle; redstone plays it again. Built with `:exile-frontier:build`, not seen in a client ([#2040](https://github.com/cybersicilian/exilecraft/issues/2040)); none placed in the world yet ([#2041](https://github.com/cybersicilian/exilecraft/issues/2041)). [docs/bosses/README.md](docs/bosses/README.md) § Boss omens.
 
@@ -249,6 +251,7 @@ Older backlog (8 GB and performance, Lantern, pruning, Wake Hall, factory and po
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-03 15:16 MST** · local-agent-mode-eng-journal · `h-181442` — Bosses-only test pack: pack/slim/bosses.toml plus pack/tools/slim-pack.py (any slim pack: our dist jars by mod id, pinned jars by .pw.toml, hash-checked, an instance under fg27-build/instances and a launcher profile). **Next:** Ian plays the bosses in the slim pack (#1966, #2040 checks).
 - **2026-12-03 14:41 MST** · local-agent-mode-eng-journal · `h-99369e` — Boss omens (#2039, f52b00b4): exile_frontier:boss_omen, an invisible block whose block entity names a boss; each client draws that boss through its own renderer from a copy never added to the level, held on the summon clip's first frame until a player comes w… **Next:** #2040: see the omens in a client (with #1966's game slot). **Issues:** opened #2039, #2040, #2041; closed #2039.
 - **2026-12-03 13:45 MST** · codex-mcp-client · `h-fbbbd0` — Recovered superskill changes merged with current main; each remaining client and perk check has its own issue. **Next:** Run build and GameTests #2011, then page #2008, migration #2009, Create damage #2010 and individual perk checks linked from #1761. **Issues:** opened #2008, #2009, #2010, #2011, #2012, #2013, #2014, #2015, #2016, #2017, #2018, #2019, #2020, #2021, #2022, #2023, #2024, #2025, #2026, #2027, #2028, #2029, #2030, #2031, #2032, #2033, #2034, #2035, #2036, #2037; closed #1761.
 - **2026-12-03 11:41 MST** · local-agent-mode-eng-journal · `h-775c70` — Ferry GameTests pass (#1985, f27836cd). **Next:** #1995: try skyAccess = true on the Legends tests that read heights or surfaces (seaside muster, Wreckers' landings, eruption, boom gate), per the comment there. **Issues:** closed #1985.
