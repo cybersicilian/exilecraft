@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-03 09:41 MST, by claude-code: #1658 story facts landed (0f41d424): libs/exile-rules story.facts makes figures' inner lives (closed fields offered only where the figure's events make them true, picked seeded or by Jev with seeded fallback), site stor… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-03 10:00 MST, by local-agent-mode-eng-journal: Boss parts on Monster Expansion. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -239,6 +239,8 @@ Older backlog (8 GB and performance, Lantern, pruning, Wake Hall, factory and po
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-03 10:00 MST** · local-agent-mode-eng-journal · `h-2a6d3f` — Boss parts on Monster Expansion. **Next:** #1966: see the Regent's and the Orrery's parts in a client (hits land where drawn, slabs and planets break off). **Issues:** opened #1966; closed #1953.
+- **2026-12-03 10:00 MST** · codex-mcp-client · `h-4504eb` — #1645 closed under its issue-per-check criterion; seven client checks remain unobserved and individually tracked. **Next:** Run the seven follow-up issues together in one client through the shared game slot with access to the required locks. **Issues:** opened #1978, #1979, #1980, #1981, #1982, #1983, #1984; closed #1645.
 - **2026-12-03 09:41 MST** · claude-code · `h-52f545` — #1658 story facts landed (0f41d424): libs/exile-rules story.facts makes figures' inner lives (closed fields offered only where the figure's events make them true, picked seeded or by Jev with seeded fallback), site stories with last pages, minor figures named… **Next:** #1658: fresh-world check in one game slot (log line "The world fleshed out", story.* lines in the Chronicle book, a story rumour and a lord's talk line from townsfolk news), then close.
 - **2026-12-03 09:27 MST** · claude-code · `h-f71b01` — Skald P0 (#1723) done: L2 (learn_keeps) proven in Curve alongside neg_neg, de_morgan and commute; ends() added and the module and receipt rebuilt. **Next:** Agents: #1970 Skald P1 (vocabulary exile.realm from the Java enums with a parity test, Tree codec for IR). **Issues:** opened #1970, #1971; closed #1723.
 - **2026-12-03 09:27 MST** · local-agent-mode-eng-journal · `h-c1052a` — Lit thrown charges answer Bomb Squad and Siegecraft (explosive/Defusing.java, #1958): an empty hand or a water bucket snuffs a charge back into hand (exile_core:snuff, 8 Bomb Squad XP, gunpowder bonus as a chance), Return to Sender at 99 throws it back (sneak… **Next:** #1959 (Ian): throw each charge in each casing in a client. **Issues:** closed #1957, #1958.
@@ -247,8 +249,6 @@ Older backlog (8 GB and performance, Lantern, pruning, Wake Hall, factory and po
 - **2026-12-03 09:16 MST** · local-agent-mode-eng-journal · `h-a70cd4` — No road over open sea (#1950, 5791570c): RoadWorks reads each link's route for open sea as it is planned (RoutePlanner.crossesSea: more than 48 blocks of water at a stretch). **Next:** #1968: travellers on a sea lane cross by boat (Legends roads). **Issues:** opened #1968; closed #1950.
 - **2026-12-03 09:00 MST** · local-agent-mode-eng-journal · `h-8bfa27` — Realm roads in the history (#1949, e017c403): the Places step (step 14) runs world/FeederTree over each independent realm's settled lands (a barony's lands under its seat, vassal groups under the liege's seat) and lays a ROAD or BRIDGE site at every crossing… **Next:** #1950 (no paved road over open sea in play) is the one realm-roads follow-up left. **Issues:** closed #1949.
 - **2026-12-03 08:30 MST** · local-agent-mode-eng-journal · `h-12d6f3` — Explosives after Terraria's spread (#1956): Exile Core's explosive package adds thirteen thrown charges (clay grenade, powder bomb, fill, wet, smoke, confetti, bomb fish at Act 1; bore charge, honey, dry, beenade at 2; dynamite at 3; magma at 4), each plain,… **Next:** Agents: #1957 ExplosivesGameTest in the GameTest slot; #1958 Bomb Squad snuff/catch/smother and Siegecraft charge strength on thrown charges; #1960 icons from a fitted PixelLab or ChatGPT draft. **Issues:** opened #1956, #1957, #1958, #1959, #1960; closed #1956.
-- **2026-12-03 08:26 MST** · local-agent-mode-eng-journal · `h-6d3d77` — Commanding (#1951) round 2, ded9c875: Ian kept every unlock, perk and the bonus by card and added two training sources. **Next:** #1951: run CommandingGameTest (five tests) in the GameTest slot.
-- **2026-12-03 08:19 MST** · me · `h-092a31` — Recovered the BC2027 live-wiring sphere survey and recorded its ring and height drift on #1673; no terrain changes. **Next:** #1673 remains open: reconcile per-ring and height targets with 35% sea, calibrate surface detection, then survey and export a fresh world.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
