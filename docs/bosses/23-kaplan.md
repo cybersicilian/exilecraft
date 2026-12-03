@@ -16,6 +16,18 @@ nobody stands on again this phase, and he cuts bays too. The lever is a conditio
 holding it falls**. A key takes damage from anything, so blades, shot, blasts, fire, a Create drill or saw on a
 contraption, and servants all meet it (#1130). No held use, so it is not a seventh arena device.
 
+## Concept art
+
+Drawn with ChatGPT through Codex on 2026-12-03 (Ian asked for it). Each prompt is in a text file beside its image in
+`docs/art/kaplans-keep/`. These set the look, not the measures: the keep's measures are `KeepPlan`'s and the model's
+are the table under Model. The sheet draws the clamp larger than its boxes.
+
+| | |
+| --- | --- |
+| ![The approach](../art/kaplans-keep/concept_approach.png) | **The approach.** From the Causeway's mouth: the two colossi, the curtain and gatehouse, and the donjon with its axe banners over the Hearth's lava |
+| ![The Great Span](../art/kaplans-keep/concept_span.png) | **The Pit Hall.** The Span's oak bays on their piers, the lavafalls and fire cages, and Kaplan on his feet before Einhar's empty throne |
+| ![Kaplan](../art/kaplans-keep/concept_kaplan.png) | **Kaplan's model sheet.** Hooded and stooped, with the domed earth clamp in three iron hoops and three smoking vents, and the bearded felling axe. A player stands beside him for scale |
+
 ## Who it is
 
 Kaplan was Einhar's under-woodward: his lieutenant, in a woodward's old sense, the one who held the wood in his stead.
