@@ -54,10 +54,10 @@ public final class FrontierRegistries {
     // Entities
     public static final DeferredHolder<EntityType<?>, EntityType<TollingRingEntity>> TOLLING_RING = ENTITIES.register("tolling_ring",
             () -> EntityType.Builder.<TollingRingEntity>of(TollingRingEntity::new, MobCategory.MONSTER)
-                    .sized(4.0F, 1.5F).fireImmune().clientTrackingRange(16).build(ExileFrontier.MOD_ID + ":tolling_ring"));
+                    .sized(1.4F, 2.8F).fireImmune().clientTrackingRange(16).build(ExileFrontier.MOD_ID + ":tolling_ring"));
     public static final DeferredHolder<EntityType<?>, EntityType<TollingBellEntity>> TOLLING_BELL = ENTITIES.register("tolling_bell",
             () -> EntityType.Builder.<TollingBellEntity>of(TollingBellEntity::new, MobCategory.MONSTER)
-                    .sized(0.8F, 0.9F).fireImmune().clientTrackingRange(10).build(ExileFrontier.MOD_ID + ":tolling_bell"));
+                    .sized(0.9F, 1.5F).fireImmune().clientTrackingRange(10).build(ExileFrontier.MOD_ID + ":tolling_bell"));
 
     public static final DeferredHolder<EntityType<?>, EntityType<FoundryKeeperEntity>> FOUNDRY_KEEPER = ENTITIES.register("foundry_keeper",
             () -> EntityType.Builder.<FoundryKeeperEntity>of(FoundryKeeperEntity::new, MobCategory.MONSTER)

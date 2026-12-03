@@ -104,9 +104,13 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
      */
     static final int SLAM_IMPACT = 19;
     static final int FLING_RELEASE = 12;
-    /** Where the maul strikes: this far before the Regent, hitting everyone this near the spot. */
-    private static final double SLAM_REACH = 3.2;
+    /**
+     * Everyone this near where the maul's head comes down is hit. The spot is the head's on the slam clip's impact
+     * frame ({@link BossParts#boneAt}), so the blow lands where the model draws it; {@code SLAM_REACH} before the
+     * Regent stands in until its hitboxes are built.
+     */
     private static final double SLAM_RADIUS = 2.6;
+    private static final double SLAM_REACH = 2.9;
     /** Each cue's clip ({@code animation.slag_regent.<clip>}), by cue id less {@link #SLAM_CUE}. */
     private static final String[] CLIPS = {"maul_slam", "stamp", "ladle_fling", "stoke_call", "gutter", "shed",
             "backdraft", "summon"};
@@ -114,6 +118,8 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
     private static final int SUMMON_TICKS = 141;
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("animation.slag_regent.idle");
     private static final RawAnimation WALK = RawAnimation.begin().thenLoop("animation.slag_regent.walk");
+    /** The ladle's slag: bubbles swell and pop, drips stretch and fall, on bones no other clip keys. */
+    private static final RawAnimation SLAG = RawAnimation.begin().thenLoop("animation.slag_regent.slag");
     /** A stamp's slam lands as its wave starts rolling: the tell is the raise. */
     public static final int STAMP_LANDS = 20;
     public static final int OUTER_FLUES = 4;
@@ -313,15 +319,20 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+        // A triggered clip blends in over its controller's transition before it starts, so the action controller has
+        // none: each clip's frame t shows t after its cue, when the server lands the blow (docs/bosses/README.md).
         // The world clock keeps the idle and walk in step with the part hitboxes the server poses (boss/parts).
         controllers.add(new WorldClockController<>(this, "move", 6,
                 state -> state.setAndContinue(state.isMoving() && !revealing() ? WALK : IDLE)));
-        AnimationController<SlagRegentEntity> action = new AnimationController<>(this, "action", 2, state -> PlayState.STOP);
+        AnimationController<SlagRegentEntity> action = new AnimationController<>(this, "action", 0, state -> PlayState.STOP);
         for (String clip : CLIPS) {
             action.triggerableAnim(clip, RawAnimation.begin().thenPlay("animation.slag_regent." + clip));
         }
         action.triggerableAnim("death", RawAnimation.begin().thenPlayAndHold("animation.slag_regent.death"));
-        controllers.add(action);
+        controllers.add(BossFx.on(action)); // each clip's embers, smoke and foley: boss_drafts/slag_regent.effects.json
+        // The slag in the ladle bubbles and drips whatever the Regent does (the ladle itself hangs in every clip),
+        // spitting a glob at each burst and letting its drips fall (the slag clip's effects).
+        controllers.add(BossFx.on(new WorldClockController<>(this, "slag", 0, state -> state.setAndContinue(SLAG))));
     }
 
     @Override
@@ -389,21 +400,24 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
     }
 
     /**
-     * The melee goal's swing starts the slam: the maul goes up now and comes down {@link #SLAM_IMPACT} ticks later on
-     * the spot it was aimed at, so whoever reads the wind-up can step out from under it.
+     * The melee goal's swing starts the slam: the maul goes up now and comes down {@link #SLAM_IMPACT} ticks later where
+     * the model's maul head lands, the Regent facing as it did at the swing, so whoever reads the wind-up can step out
+     * from under it.
      */
     @Override
     public boolean doHurtTarget(Entity target) {
         if (draught.stands() || windingUp()) {
             return false; // guttering or drawing breath, it swings at nobody
         }
-        Vec3 at = position().add(Vec3.directionFromRotation(0.0F, getYRot()).scale(SLAM_REACH));
+        Vec3 head = parts().boneAt(CLIPS[0], SLAM_IMPACT, "maul");
+        Vec3 at = head != null ? new Vec3(head.x, getY(), head.z)
+                : position().add(Vec3.directionFromRotation(0.0F, yBodyRot).scale(SLAM_REACH));
         cue(SLAM_CUE);
-        windup(SLAM_IMPACT, () -> slamLands(at));
+        windup(SLAM_IMPACT, new GroundMark(at, SLAM_RADIUS, ParticleTypes.FLAME), () -> slamLands(at));
         return true;
     }
 
-    /** The maul strikes the ground: everyone near the spot is hit and thrown back from the Regent. */
+    /** The maul strikes the ground: everyone within the marked ring is hit and thrown back from the Regent. */
     private void slamLands(Vec3 at) {
         if (!(level() instanceof ServerLevel level) || draught.stands()) {
             return;
@@ -411,7 +425,8 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
         float damage = (float) getAttributeValue(Attributes.ATTACK_DAMAGE);
         AABB blow = new AABB(at, at).inflate(SLAM_RADIUS, 2.0, SLAM_RADIUS);
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, blow, e -> e != this && e.isAlive()
-                && !(e instanceof BossPartEntity) && !(e instanceof Player p && (p.isCreative() || p.isSpectator())))) {
+                && !(e instanceof BossPartEntity) && !(e instanceof Player p && (p.isCreative() || p.isSpectator()))
+                && Mth.square(e.getX() - at.x) + Mth.square(e.getZ() - at.z) <= SLAM_RADIUS * SLAM_RADIUS)) {
             if (e.hurt(damageSources().mobAttack(this), damage)) {
                 Vec3 push = new Vec3(e.getX() - getX(), 0.0, e.getZ() - getZ()).normalize().scale(0.9);
                 e.push(push.x, 0.35, push.z);

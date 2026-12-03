@@ -97,7 +97,7 @@ Build these once in Exile Frontier (`boss/` and subpackages). "Grows from" names
 | --- | --- | --- | --- |
 | **FrontierBoss** base | Synced PHASE and STATE, boss bar, thresholds including the Dissonant extra phase, invulnerable scripted transitions, world flag, `Resonance.bossFell`, per-participant loot | All 22 | The PHASE accessor and `ServerBossEvent` copied into `TollingRingEntity`, `FoundryKeeperEntity`, `SlagRegentEntity`, `GaleOrreryEntity`. First slice landed (#560): `boss/FrontierBoss` holds the phase, bar, persistence and Hollow seal for all four |
 | **BossArena** | Centre and shape, leash with walk-home-and-heal (only to the phase top), reset on wipe or empty, Hollow seal, placed-block policy (crumble, slump, melt), anti-pillar and anti-dig answers, outside-damage refusal, fall catch | All 22 | `LEASH` in the Keeper and Regent, the Regent's anti-pillar `Eruption`, `Recurrence` arena stamping, `ArenaSeal` (Hollow's seal, #183). First slice landed (#891): `boss/BossArena` holds the centre and leash (walk home, heal 1% a second) for the Keeper and the Regent |
-| **Telegraph + GroundMarks** | Scheduled tell then impact: tell ticks, entity event, sound, and a synced floor shape (circle, ring, lane/strip, cone, line, cross, footprint, wedge, flood fill), with a fill-mark countdown | All 22 | The Regent's `Wave`, the Orrery's `Strike`, the Ring's toll tell |
+| **Telegraph + GroundMarks** | Scheduled tell then impact: tell ticks, entity event, sound, and a synced floor shape (circle, ring, lane/strip, cone, line, cross, footprint, wedge, flood fill), with a fill-mark countdown | All 22 | The Regent's `Wave`, the Orrery's `Strike`, the Ring's toll tell. First slice landed (2026-12-03): `FrontierBoss.windup(ticks, GroundMark, land)` and `boss/GroundMark`, a circle with a fill-mark countdown in server particles, on the Regent's slam |
 | **AttackDirector** (fairness) | Data rules: tells in flight (cap 2), minimum landing spacing per player, per-player grace after a big hit or knockdown (`BossHitGrace`), a way-out check (`SafeCell`), damage as a share of on-band health, group scaling ×(1 + 0.75(n − 1)) with count tables | All 22 (merges AttackScheduler, AttackClock, BossSequencer, TelegraphScheduler, AttackBudget, SafeCell/WayOut, BossScaling) | New; the per-boss timers in the built four. First slice landed (#892): `boss/AttackDirector` in FrontierBoss holds the tell cap, landing spacing, per-player grace and group scaling; the Orrery's gusts and strikes and the Regent's waves ask it. Left: the way-out check and damage as a share of band health |
 | **BossParts + PoseTrack** | Multipart hitboxes placed from one common-side pose track that also drives the client's animation, with per-part multipliers, health and clang parts | Regent (first), Ring, Ooze, Matriarch, Thrummother, Mossback, Keeper (tongs), Orrery (bob), Wither, Dragon (resized vanilla parts), Loom, Walker, Abbot, Escapement, Wyrm, Choir, Hollow Star, Echoes | Built on Monster Expansion's parts (Ian, 2026-12-03, #890): `boss/parts` (`PartedBoss`, `BossParts` zones and wear, `BossPartEntity` = its `MonsterPartEntity`), posed by its server `AnimationPlayer` from the boss's GeckoLib files (`BedrockRig`) |
 | **FightBlocks** | Boss-placed temporary blocks with owner, expiry and NBT save; restore on death, reset or unload; `ArenaStage` scheduled removals and swaps; template snapshot and restore; pose-to-blocks hand-off | Ooze, Thrummother, Mossback, Keeper, Regent, Warden, Wither, Dragon (pillars), Consort, Loom, Walker, Abbot, Wyrm, Tyrant, Choir, Hollow Star | The Regent's saved `fires` map |
@@ -131,20 +131,60 @@ can read, and still Minecraftesque (box models, pixel art from palette ramps, tw
 3. **Materials** (`<boss>.materials.json`): each bone's palette ramp and finishes (verdigris, filigree, ticks, rivets,
    rust, glow), painted by `geo_paint.py` / `skin.py` into a 2× HD skin and its `_glowmask`.
 4. **Choreography** (`<model>.choreo.json`, or a script that writes it such as `gale_orrery_choreo.py`): key poses
-   with easing, springs for what hangs or trails, beats for a summon cut to its theme. `anim.py` bakes them at 20 fps
-   into GeckoLib clips that replace the draft's of the same name.
+   with easing, springs for what trails, hangs for what dangles, beats for a summon cut to its theme. `anim.py` bakes
+   them at 20 fps into GeckoLib clips that replace the draft's of the same name. A hang is a pendulum under gravity
+   carried by its parent's real motion, with a loose grip, a floor it comes to rest on and a cone it stays in (the
+   Regent's ladle); springs driven by a hanging bone see its swing (the slag sloshes). A clip's `"tracks"` give bones
+   keys of their own on cycles (`period`, `offset`), for a loop that runs on its own controller over everything else
+   (the Regent's `slag`: bubbles swell and pop, drips stretch and fall); keys may scale as well as turn and move. **Effects** (Ian, 2026-12-03: "make sure attacks
+   have particle effects, etc. as well") go beside it in `<model>.effects.json`, on the clip's clock: particles at a
+   bone (any `/particle` argument, with a count, scatter, drift, a ground ring thrown out or drawn in) and sounds,
+   which `anim_fx.py` bakes into the clips' GeckoLib `particle_effects` and `sound_effects`. Named `points` (the
+   Regent's five flue mouths, its maul head) keep the file short. Every attack clip gets its motion's effects: what
+   the wind-up throws off, the swing's trail, the landing. What a blow does where it lands stays on the server.
+   Every boss fight gets them (Ian: "For all boss fights as well, you'll need to choreograph effects, etc."): the
+   Regent, the Tolling Ring and its bells, the Gale Orrery and its planets have theirs; later bosses as their models
+   land (#1992). Read the entity's own `playSound`/`sendParticles` first so nothing doubles, and throw from a closed
+   part's surface (`ring`) or an opening, since the part hides what is inside it.
 5. **Check** with `geo_preview.py` (the game's view in a mirror; `--anim`, `--at`, `--frames` for a strip of a clip),
    then **write** everything into the mod with `python3 tools/textures/bosses.py`, and **play** the clips in
    `tools/textures/geo_viewer/` (the `geo-viewer` server in `.claude/launch.json`, then
    `/tools/textures/geo_viewer/?model=slag_regent`): the game's own files, in the game's view, each move laid over
-   the idle as the two controllers lay it, with the action controller's transition blend, the crown's dampers and
-   broken zones. A clip's `"marks"` in the choreography (the server's timings: when a blow lands, a hit ring on the
-   ground, when the body is removed) show on its timeline, so you can see whether the picture and the hit agree.
+   the idle as the controllers lay it (and ambient loops such as the slag over both), with the crown's dampers and
+   broken zones. A clip's `"marks"` in the
+   choreography (the server's timings: when a blow lands, a hit ring on the ground, when the body is removed) show on
+   its timeline, so you can see whether the picture and the hit agree. A ring is `[forward, radius]` in blocks, or
+   `{"bone": "maul", "radius": 2.6}` round that part hitbox's middle on the mark's frame, where the server aims it.
+   The clip's effects play too (seeded, so a scrub shows the same burst), listed in a table that jumps to each.
    `?clip=`, `?t=` and `?view=` link to one frame.
 6. **Code:** the entity is a `GeoEntity` with a "move" controller (idle, walk) and an "action" controller whose clips
-   are triggered by entity events (`*_CUE`); a blow lands on its clip's impact frame through `FrontierBoss.windup`, so
-   what you see is when it hits. `BossGeoRenderer` draws any of them; each boss brings its `GeoModel` (bones its
+   are triggered by entity events (`*_CUE`), plus a looping controller per ambient clip (bones nothing else keys);
+   a blow lands on its clip's impact frame through `FrontierBoss.windup`, so what you see is when it hits. The action controller's transition is **0**: GeckoLib blends into a triggered clip
+   over the transition before starting it, so any blend puts every frame that much behind the server. The boss keeps
+   the facing it had at the cue until its blows land, and a parted boss aims a blow where the model puts it:
+   `BossParts.boneAt(clip, impactTick, bone)` is that bone's hitbox middle on the impact frame (the Regent's slam
+   lands round its maul head), marked on the ground till it lands (`windup(ticks, GroundMark, land)`: the hit's edge
+   and a ring filling out to it, server particles everyone sees). `BossFx.on(action)` plays the clips' effects
+   keyframes on each client at the bone as drawn (`BossFxClient`; a hidden, broken bone throws nothing, a keyframe
+   reached late is skipped). `BossGeoRenderer` draws any of them; each boss brings its `GeoModel` (bones its
    state shows or hides, a vane's yaw) and, if it is parted, `BossWear` for its broken zones.
+7. **Damage cracks** (parted bosses; Ian, 2026-12-03: "damage cracks to spider across the models"): `bosses.py`'s
+   `CRACKS` names the model's zones (every zone its `BossParts.Spec` has, weak spots too) and the bones the rest of
+   the body cracks from, and `geo_cracks.py` cuts
+   a crack map beside the skin (`<model>_cracks.png`): a fracture network cut in 3D and read onto every face, so a
+   crack runs on across an edge, with each texel's alpha the damage that shows it. In game `BossCracks` draws the model
+   once more through it with its own shader, each bone carrying its own damage (the body's by health, from 90% down
+   to 10%; each zone's by its own hits alone, Ian: "Parts should have individual cracks and crack effects"), eased so
+   new cracks spider out from the old over a second, their tips glinting. Every hit that deepens a zone's cracks chips
+   its debris (`Zone.chips`, else the boss's) with a tick of its crack sound, louder at a third and two thirds; a boss
+   has up to 32 zones (four bits each, two synced longs). Slag and iron split into glowing fissures (`molten`), brass and other metals into dark splits with a lit
+   lip, glass into pale fractures; light, cloud and cloth don't crack. `geo_cracks.py --preview OUT.gif` draws them
+   growing, and the geo viewer's Damage cracks panel (boss health, each part's hits, "Hurt it") draws them on the posed model. Under an Iris shader pack they draw through vanilla's dragon-dissolve type instead, lit by the pack.
+8. **No flicker at the joints** (Ian, 2026-12-03): where two cubes overlap with their faces in one plane (a plate on
+   an arm, a forearm in an upper arm, blocks round a ring), the depth test can't choose, and a swing about that plane's
+   normal keeps it so. `bosses.py` runs `geo_zfight.py` on every model it writes. It gives such cubes different
+   `inflate` steps of 0.06 px: the deeper bone stands over its parent, and otherwise the steps alternate like map
+   colours. `geo_zfight.py MODEL --check` reports any fights left.
 
 ## Build order
 

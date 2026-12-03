@@ -86,7 +86,10 @@ Ian (2026-11-29, #297): a stone family carries every member of Exile Core's `sto
 
 Boss entity models are painted here too, by `geo_paint.py` and `skin.py` from the same `palette.json` ramps, with
 their own tools: `geo_build.py` (rings and rods out of rotated cubes), `anim.py` (choreography baked into clips),
-`geo_preview.py` (a still or a strip of a clip, without a game), `bosses.py` (writes them into Exile Frontier) and
+`anim_fx.py` (a clip's particles and sounds, `<model>.effects.json`, baked in as GeckoLib keyframes),
+`geo_preview.py` (a still or a strip of a clip, without a game), `geo_cracks.py` (a parted boss's damage crack map),
+`geo_zfight.py` (stands flush faces apart so joints don't flicker),
+`bosses.py` (writes them into Exile Frontier) and
 `geo_viewer/` (a browser page that plays the mod's clips as the game layers them, with the server's timings on the
 timeline; serve the repository with the `geo-viewer` entry in `.claude/launch.json`).
 Drafts and rig scripts live in `boss_drafts/`. The whole pipeline is in `docs/bosses/README.md` § Building a boss's

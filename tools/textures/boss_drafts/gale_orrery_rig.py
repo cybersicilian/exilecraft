@@ -10,9 +10,14 @@ The armillary, from the outside in:
 - ``gale_ring`` turns about the upright axis, pinned on the stem above and the bob's axle below: the outer gimbal.
   Its eight cracked slabs (``segment_N``) carry engraved filigree, a rim, finials and a Resonance jewel each
   (``ring_jewels``); ``edge_N`` is the glowing lip a gust shows.
-- ``gimbal``, a fine gilt hoop pinned to the gale ring at its sides, tips about that pin axis: the inner gimbal.
-- ``orbit`` holds the planets' wire paths; ``orbit_spin`` and ``orbit_spin_b`` carry each planet round on its own
-  arm (A rising from the lower cap, B hanging from the upper, with a ``moon``), inside the gimbal, clear of the glass.
+- ``gimbal``, a fine gilt hoop pinned to the gale ring at its sides, tips about that pin axis: the inner gimbal. Its
+  pins are the ``gimbal`` bone; the hoop is eight segments (``gimbal_N``, a bead in the middle of each).
+- ``orbit`` holds the planets' wire tracks, each in four quarters (``orbit_a_N``, ``orbit_b_N``); ``orbit_spin`` and
+  ``orbit_spin_b`` carry each planet round on its own arm (A rising from the lower cap, B hanging from the upper, with
+  a ``moon``), inside the gimbal, clear of the glass.
+
+Ian, 2026-12-03: "each individual ring segment should be individually destructible". Every gimbal segment and track
+quarter is its own bone, so each is its own part hitbox in Exile Frontier's ``GaleOrreryEntity`` and hides once broken.
 - ``vane`` points the wind above a fixed ``compass`` cross.
 
 It also writes ``loose_storm.geo.json``, the storm let out when the glass breaks (``loose_storm_model``).
@@ -45,6 +50,9 @@ GIMBAL_R = 32.0
 # (14.8) and B of its shoulder, and both inside the gimbal (31), through every turn of planet and orbit.
 PLANET_A, PLANET_B = (21.75, 29.0), (19.0, 45.0)
 TRACK_DROP = 7.5  # each orbit's wire runs this far under its planet's middle: a track it rides over, not through
+# The rings' breakable segments, as GaleOrreryEntity names them: the gimbal hoop in eighths, each track in quarters.
+GIMBAL_SEGMENTS, TRACK_SEGMENTS = 8, 4
+TRACKS = (("a", PLANET_A), ("b", PLANET_B))
 
 
 def bone(geo: dict, name: str, parent: str, pivot: list[float], cubes: list[dict], rotation=None) -> None:
@@ -97,12 +105,16 @@ def build(geo: dict) -> None:
         bone(geo, f"edge_{i}", "gale_edges", pivot, lip)
         jewels += jewel
     bone(geo, "ring_jewels", "gale_spin", centre, jewels)
-    # The inner gimbal: a level gilt hoop with eight beads, pinned to the gale ring's inner face at its sides.
-    hoop = ring((0, CY, 0), GIMBAL_R, 1.0, 1.5, "xz", 40)
-    beads = [cube((GIMBAL_R * math.cos(math.radians(a)), CY, GIMBAL_R * math.sin(math.radians(a))), (1.5, 2, 1.5))
-             for a in range(0, 360, 45)]
+    # The inner gimbal: a level gilt hoop pinned to the gale ring's inner face at its sides. The pins stay with the
+    # ring; the hoop is eight segments, a bead in the middle of each, that break apart one by one.
     pins = [rod((s * (GIMBAL_R + 0.5), CY, 0), (s * (INNER + 0.1), CY, 0), 1.0) for s in (-1, 1)]
-    bone(geo, "gimbal", "gale_ring", centre, hoop + beads + pins)
+    bone(geo, "gimbal", "gale_ring", centre, pins)
+    span = 360.0 / GIMBAL_SEGMENTS
+    for i in reversed(range(GIMBAL_SEGMENTS)):  # each goes in after the gimbal, so in reverse they read in order
+        a = span * i
+        arc = ring((0, CY, 0), GIMBAL_R, 1.0, 1.5, "xz", 40 // GIMBAL_SEGMENTS, start=a - span / 2, end=a + span / 2)
+        bead = cube((GIMBAL_R * math.cos(math.radians(a)), CY, GIMBAL_R * math.sin(math.radians(a))), (1.5, 2, 1.5))
+        bone(geo, f"gimbal_{i}", "gimbal", centre, arc + [bead])
     # The gale ring's bearing: two collars on the stem where it passes through the ring's top gap.
     bone(geo, "ring_axle", "gale_ring", centre, [cube((0, CY + OUT + 0.25, 0), (3, 1.5, 3)),
                                                 cube((0, CY + INNER + 0.75, 0), (3, 1.5, 3))])
@@ -131,8 +143,13 @@ def orbits(geo: dict) -> None:
     geo["bones"] = [b for b in geo["bones"] if not b["name"].startswith("orbit_arc_")]
     orbit = next(b for b in geo["bones"] if b["name"] == "orbit")
     orbit.pop("rotation", None)
-    orbit["cubes"] = (ring((0, PLANET_A[1] - TRACK_DROP, 0), PLANET_A[0], 0.5, 0.5, "xz", 40)
-                      + ring((0, PLANET_B[1] - TRACK_DROP, 0), PLANET_B[0], 0.5, 0.5, "xz", 40))
+    orbit["cubes"] = []
+    span = 360.0 / TRACK_SEGMENTS  # quarters from 0, so each one's box is as small as a quarter's can be
+    for track, (r, y) in reversed(TRACKS):
+        for j in reversed(range(TRACK_SEGMENTS)):
+            bone(geo, f"orbit_{track}_{j}", "orbit", [0.0, CY, 0.0],
+                 ring((0, y - TRACK_DROP, 0), r, 0.5, 0.5, "xz", 40 // TRACK_SEGMENTS, start=span * j,
+                      end=span * (j + 1)))
     for b in geo["bones"]:
         if b["name"] == "planet_a":
             b["parent"] = "orbit_spin"
@@ -336,6 +353,11 @@ def main() -> None:
         mats[f"segment_{i}"] = {"material": "brass", "finish": ["verdigris", "filigree"]}
     mats["ring_jewels"] = {"material": "resonance", "finish": ["glow"]}
     mats["gimbal"] = {"material": "gold", "finish": ["ticks"]}
+    for i in range(GIMBAL_SEGMENTS):
+        mats[f"gimbal_{i}"] = {"material": "gold", "finish": ["ticks"]}
+    for track, _ in TRACKS:
+        for j in range(TRACK_SEGMENTS):
+            mats[f"orbit_{track}_{j}"] = {"material": "brass", "finish": []}
     mats["ring_axle"] = {"material": "brass", "finish": []}
     mats["orbit"] = {"material": "brass", "finish": []}
     mats["orbit_spin"] = {"material": "brass", "finish": []}

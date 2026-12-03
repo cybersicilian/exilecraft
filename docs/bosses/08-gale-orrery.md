@@ -65,10 +65,12 @@ From the outside in:
 - **Gale ring:** eight cracked brass slabs with engraved filigree, verdigris, finials and a Resonance jewel each,
   turning once every 12 s about the upright, pinned on the stem above and the bob's axle below (the outer gimbal).
   Their inner lips glow only through a gust's tell.
-- **Gimbal:** a fine gilt hoop with tick marks and beads, pinned to the gale ring at its sides, rocking ±35°.
+- **Gimbal:** a fine gilt hoop with tick marks and beads, pinned to the gale ring at its sides, rocking ±35°: eight
+  segments (`gimbal_0` to `gimbal_7`, a bead in each), each one a part of its own.
 - **Orbits:** each planet rides its own arm at its own height and speed: the green one rising from the lower cap
   (three times round in 12 s), the blue one hanging from the upper (twice, the other way) with a moon on a crank
-  above it; each spins on its axis, and a fine wire track runs under each orbit. At half health the orbit winds back and
+  above it; each spins on its axis, and a fine wire track runs under each orbit, in quarters (`orbit_a_0` to `_3`,
+  `orbit_b_0` to `_3`). At half health the orbit winds back and
   whips, and the planets fly loose 0.45 s into it (`RELEASE_TICKS`), then hunt as `OrreryPlanetEntity` (the same
   models, the blue one with its moon), rising and shuddering for 1.25 s before every swing.
 - **Storm glass:** the lens, its storm churning inside; lightning shows in it as a strike lands.
@@ -97,6 +99,21 @@ plays on the hitboxes on the same cue as on the clients.
 | `bob` | the plumb bob | 1.0, the low target | never | |
 | `segment_0` to `segment_7` | each slab of the gale ring | 0.6 (brass) | 2.5% each | it tears off and its hitbox goes; every gust loses its share, down to 40% with the ring bare |
 | `planet_a`, `planet_b` | the arm planets | 0.8 | 5% each | it snaps off; at half health only the planets left fly loose, so a planet broken first shortens the planets' shield or skips it |
+| `gimbal_0` to `gimbal_7` | each segment of the gimbal hoop | 0.6 (gilt) | 2% each | it snaps out and leaves a lane of still air (below) |
+| `orbit_a_0` to `_3`, `orbit_b_0` to `_3` | each quarter of a planet's wire track | 0.6 (wire) | 1.5% each | it snaps; the planet on that track derails when it runs onto the gap (below) |
+
+**Every ring segment breaks on its own** (Ian, 2026-12-03: "each individual ring segment should be individually
+destructible"; `OrreryRings`). The gale ring's slabs did already; now the gimbal's eight segments and the tracks' eight
+quarters do too, each with its own verb:
+
+- **A gap in the gimbal is a lane of still air.** Anyone in line with a broken gimbal segment, seen from above, is
+  spared the sweeping gust. The lane turns with the gale ring (a turn every 12 s), so you step into it as it comes round.
+  The gust's tell shows it: no wind streams through you when you will stand in the lane as the gust lands. Aimed
+  gusts (Hollow) still reach you there.
+- **A gap in a track derails its planet.** While the planets ride their arms (phase one), a planet that runs onto a
+  broken quarter of its own track comes off its arm with a grind of sparks and flies loose there and then, as at the
+  release. You fight it while the Orrery still takes full damage, rather than behind the planets' shield at half
+  health. Breaking a planet off outright (its own hitbox) still removes it with no add.
 
 At the release both planets' hitboxes leave the arms. A loose planet cracks as it is hurt (under two thirds and a
 third of its health) and, knocked out, tumbles and bursts apart in its own metal (Ian, 2026-12-03: "The orrery's

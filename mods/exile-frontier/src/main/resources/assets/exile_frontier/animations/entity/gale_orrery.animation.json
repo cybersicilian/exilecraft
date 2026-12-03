@@ -24314,6 +24314,171 @@
       ]
      }
     }
+   },
+   "particle_effects": {
+    "0.1500": {
+     "effect": "minecraft:white_smoke",
+     "locator": "gale_ring",
+     "pre_effect_script": "v.count = 10; v.speed = -0.09; v.ring = 2.6;"
+    },
+    "0.3000": {
+     "effect": "minecraft:white_smoke",
+     "locator": "gale_ring",
+     "pre_effect_script": "v.count = 10; v.speed = -0.09; v.ring = 2.6;"
+    },
+    "0.4500": {
+     "effect": "minecraft:white_smoke",
+     "locator": "gale_ring",
+     "pre_effect_script": "v.count = 10; v.speed = -0.09; v.ring = 2.6;"
+    },
+    "0.6000": {
+     "effect": "minecraft:white_smoke",
+     "locator": "gale_ring",
+     "pre_effect_script": "v.count = 10; v.speed = -0.09; v.ring = 2.6;"
+    },
+    "0.6001": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_0",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "0.6002": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_1",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "0.6003": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_2",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "0.6004": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_3",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "0.6005": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_4",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "0.6006": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_5",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "0.6007": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_6",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "0.6008": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_7",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "0.7500": {
+     "effect": "minecraft:white_smoke",
+     "locator": "gale_ring",
+     "pre_effect_script": "v.count = 10; v.speed = -0.09; v.ring = 2.6;"
+    },
+    "0.9000": {
+     "effect": "minecraft:white_smoke",
+     "locator": "gale_ring",
+     "pre_effect_script": "v.count = 10; v.speed = -0.09; v.ring = 2.6;"
+    },
+    "0.9001": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_0",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "0.9002": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_1",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "0.9003": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_2",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "0.9004": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_3",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "0.9005": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_4",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "0.9006": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_5",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "0.9007": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_6",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "0.9008": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_7",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "1.0500": {
+     "effect": "minecraft:white_smoke",
+     "locator": "gale_ring",
+     "pre_effect_script": "v.count = 10; v.speed = -0.09; v.ring = 2.6;"
+    },
+    "1.2000": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_0",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "1.2001": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_1",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "1.2002": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_2",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "1.2003": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_3",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "1.2004": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_4",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "1.2005": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_5",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "1.2006": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_6",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "1.2007": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_7",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    }
+   },
+   "sound_effects": {
+    "0.0000": {
+     "effect": "minecraft:entity.breeze.inhale|2.5|0.6"
+    },
+    "0.8500": {
+     "effect": "minecraft:entity.breeze.charge|2|0.7"
+    }
    }
   },
   "animation.gale_orrery.gust": {
@@ -26529,6 +26694,223 @@
        0.0
       ]
      }
+    }
+   },
+   "particle_effects": {
+    "0.1000": {
+     "effect": "minecraft:gust_emitter_small",
+     "locator": "storm",
+     "pre_effect_script": "v.count = 1;"
+    },
+    "0.1001": {
+     "effect": "minecraft:cloud",
+     "locator": "gale_ring",
+     "pre_effect_script": "v.count = 28; v.speed = 0.6; v.ring = 1.8;"
+    },
+    "0.1002": {
+     "effect": "minecraft:small_gust",
+     "locator": "edge_0",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2;"
+    },
+    "0.1003": {
+     "effect": "minecraft:small_gust",
+     "locator": "edge_1",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2;"
+    },
+    "0.1004": {
+     "effect": "minecraft:small_gust",
+     "locator": "edge_2",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2;"
+    },
+    "0.1005": {
+     "effect": "minecraft:small_gust",
+     "locator": "edge_3",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2;"
+    },
+    "0.1006": {
+     "effect": "minecraft:small_gust",
+     "locator": "edge_4",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2;"
+    },
+    "0.1007": {
+     "effect": "minecraft:small_gust",
+     "locator": "edge_5",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2;"
+    },
+    "0.1008": {
+     "effect": "minecraft:small_gust",
+     "locator": "edge_6",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2;"
+    },
+    "0.1009": {
+     "effect": "minecraft:small_gust",
+     "locator": "edge_7",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2;"
+    },
+    "0.2000": {
+     "effect": "minecraft:white_smoke",
+     "locator": "edge_0",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2; v.speed = 0.05;"
+    },
+    "0.2001": {
+     "effect": "minecraft:white_smoke",
+     "locator": "edge_1",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2; v.speed = 0.05;"
+    },
+    "0.2002": {
+     "effect": "minecraft:white_smoke",
+     "locator": "edge_2",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2; v.speed = 0.05;"
+    },
+    "0.2003": {
+     "effect": "minecraft:white_smoke",
+     "locator": "edge_3",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2; v.speed = 0.05;"
+    },
+    "0.2004": {
+     "effect": "minecraft:white_smoke",
+     "locator": "edge_4",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2; v.speed = 0.05;"
+    },
+    "0.2005": {
+     "effect": "minecraft:white_smoke",
+     "locator": "edge_5",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2; v.speed = 0.05;"
+    },
+    "0.2006": {
+     "effect": "minecraft:white_smoke",
+     "locator": "edge_6",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2; v.speed = 0.05;"
+    },
+    "0.2007": {
+     "effect": "minecraft:white_smoke",
+     "locator": "edge_7",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2; v.speed = 0.05;"
+    },
+    "0.3000": {
+     "effect": "minecraft:white_smoke",
+     "locator": "edge_0",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2; v.speed = 0.05;"
+    },
+    "0.3001": {
+     "effect": "minecraft:white_smoke",
+     "locator": "edge_1",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2; v.speed = 0.05;"
+    },
+    "0.3002": {
+     "effect": "minecraft:white_smoke",
+     "locator": "edge_2",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2; v.speed = 0.05;"
+    },
+    "0.3003": {
+     "effect": "minecraft:white_smoke",
+     "locator": "edge_3",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2; v.speed = 0.05;"
+    },
+    "0.3004": {
+     "effect": "minecraft:white_smoke",
+     "locator": "edge_4",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2; v.speed = 0.05;"
+    },
+    "0.3005": {
+     "effect": "minecraft:white_smoke",
+     "locator": "edge_5",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2; v.speed = 0.05;"
+    },
+    "0.3006": {
+     "effect": "minecraft:white_smoke",
+     "locator": "edge_6",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2; v.speed = 0.05;"
+    },
+    "0.3007": {
+     "effect": "minecraft:white_smoke",
+     "locator": "edge_7",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2; v.speed = 0.05;"
+    },
+    "0.4000": {
+     "effect": "minecraft:white_smoke",
+     "locator": "edge_0",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2; v.speed = 0.05;"
+    },
+    "0.4001": {
+     "effect": "minecraft:white_smoke",
+     "locator": "edge_1",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2; v.speed = 0.05;"
+    },
+    "0.4002": {
+     "effect": "minecraft:white_smoke",
+     "locator": "edge_2",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2; v.speed = 0.05;"
+    },
+    "0.4003": {
+     "effect": "minecraft:white_smoke",
+     "locator": "edge_3",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2; v.speed = 0.05;"
+    },
+    "0.4004": {
+     "effect": "minecraft:white_smoke",
+     "locator": "edge_4",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2; v.speed = 0.05;"
+    },
+    "0.4005": {
+     "effect": "minecraft:white_smoke",
+     "locator": "edge_5",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2; v.speed = 0.05;"
+    },
+    "0.4006": {
+     "effect": "minecraft:white_smoke",
+     "locator": "edge_6",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2; v.speed = 0.05;"
+    },
+    "0.4007": {
+     "effect": "minecraft:white_smoke",
+     "locator": "edge_7",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2; v.speed = 0.05;"
+    },
+    "0.5000": {
+     "effect": "minecraft:white_smoke",
+     "locator": "edge_0",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2; v.speed = 0.05;"
+    },
+    "0.5001": {
+     "effect": "minecraft:white_smoke",
+     "locator": "edge_1",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2; v.speed = 0.05;"
+    },
+    "0.5002": {
+     "effect": "minecraft:white_smoke",
+     "locator": "edge_2",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2; v.speed = 0.05;"
+    },
+    "0.5003": {
+     "effect": "minecraft:white_smoke",
+     "locator": "edge_3",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2; v.speed = 0.05;"
+    },
+    "0.5004": {
+     "effect": "minecraft:white_smoke",
+     "locator": "edge_4",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2; v.speed = 0.05;"
+    },
+    "0.5005": {
+     "effect": "minecraft:white_smoke",
+     "locator": "edge_5",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2; v.speed = 0.05;"
+    },
+    "0.5006": {
+     "effect": "minecraft:white_smoke",
+     "locator": "edge_6",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2; v.speed = 0.05;"
+    },
+    "0.5007": {
+     "effect": "minecraft:white_smoke",
+     "locator": "edge_7",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2; v.speed = 0.05;"
+    }
+   },
+   "sound_effects": {
+    "0.1000": {
+     "effect": "minecraft:entity.breeze.wind_burst|3|0.7"
     }
    }
   },
@@ -31340,6 +31722,69 @@
        0.017
       ]
      }
+    }
+   },
+   "particle_effects": {
+    "0.4500": {
+     "effect": "minecraft:crit",
+     "locator": "planet_a",
+     "pre_effect_script": "v.count = 14; v.spread = 0.3; v.speed = 0.35;"
+    },
+    "0.4501": {
+     "effect": "minecraft:crit",
+     "locator": "planet_b",
+     "pre_effect_script": "v.count = 14; v.spread = 0.3; v.speed = 0.35;"
+    },
+    "0.4502": {
+     "effect": "minecraft:cloud",
+     "locator": "planet_a",
+     "pre_effect_script": "v.count = 6; v.spread = 0.3; v.speed = 0.1;"
+    },
+    "0.4503": {
+     "effect": "minecraft:cloud",
+     "locator": "planet_b",
+     "pre_effect_script": "v.count = 6; v.spread = 0.3; v.speed = 0.1;"
+    },
+    "0.4504": {
+     "effect": "minecraft:small_gust",
+     "locator": "storm",
+     "pre_effect_script": "v.count = 1;"
+    },
+    "0.6000": {
+     "effect": "minecraft:electric_spark",
+     "locator": "storm",
+     "pre_effect_script": "v.count = 2; v.spread = 0.5; v.speed = 0.05; v.ring = 0.95;"
+    },
+    "0.8000": {
+     "effect": "minecraft:electric_spark",
+     "locator": "storm",
+     "pre_effect_script": "v.count = 2; v.spread = 0.5; v.speed = 0.05; v.ring = 0.95;"
+    },
+    "1.0000": {
+     "effect": "minecraft:electric_spark",
+     "locator": "storm",
+     "pre_effect_script": "v.count = 2; v.spread = 0.5; v.speed = 0.05; v.ring = 0.95;"
+    },
+    "1.2000": {
+     "effect": "minecraft:electric_spark",
+     "locator": "storm",
+     "pre_effect_script": "v.count = 2; v.spread = 0.5; v.speed = 0.05; v.ring = 0.95;"
+    },
+    "1.4000": {
+     "effect": "minecraft:electric_spark",
+     "locator": "storm",
+     "pre_effect_script": "v.count = 2; v.spread = 0.5; v.speed = 0.05; v.ring = 0.95;"
+    }
+   },
+   "sound_effects": {
+    "0.3000": {
+     "effect": "minecraft:block.piston.contract|2|0.6"
+    },
+    "0.4500": {
+     "effect": "minecraft:block.chain.break|2.5|0.7"
+    },
+    "0.4501": {
+     "effect": "minecraft:entity.breeze.shoot|2|0.6"
     }
    }
   },
@@ -37476,6 +37921,129 @@
        0.043
       ]
      }
+    }
+   },
+   "particle_effects": {
+    "0.3000": {
+     "effect": "minecraft:electric_spark",
+     "locator": "storm",
+     "pre_effect_script": "v.count = 3; v.spread = 0.45; v.speed = 0.06; v.ring = 0.95;"
+    },
+    "0.4500": {
+     "effect": "minecraft:electric_spark",
+     "locator": "storm",
+     "pre_effect_script": "v.count = 3; v.spread = 0.45; v.speed = 0.06; v.ring = 0.95;"
+    },
+    "0.6000": {
+     "effect": "minecraft:electric_spark",
+     "locator": "storm",
+     "pre_effect_script": "v.count = 3; v.spread = 0.45; v.speed = 0.06; v.ring = 0.95;"
+    },
+    "0.7500": {
+     "effect": "minecraft:electric_spark",
+     "locator": "storm",
+     "pre_effect_script": "v.count = 3; v.spread = 0.45; v.speed = 0.06; v.ring = 0.95;"
+    },
+    "0.9000": {
+     "effect": "minecraft:electric_spark",
+     "locator": "storm",
+     "pre_effect_script": "v.count = 3; v.spread = 0.45; v.speed = 0.06; v.ring = 0.95;"
+    },
+    "0.9001": {
+     "effect": "minecraft:electric_spark",
+     "locator": "stem",
+     "pre_effect_script": "v.count = 2; v.spread = 0.15; v.speed = 0.04; v.oy = 14;"
+    },
+    "0.9002": {
+     "effect": "minecraft:electric_spark",
+     "locator": "pearl",
+     "pre_effect_script": "v.count = 2; v.spread = 0.15; v.speed = 0.04;"
+    },
+    "1.0000": {
+     "effect": "minecraft:electric_spark",
+     "locator": "stem",
+     "pre_effect_script": "v.count = 2; v.spread = 0.15; v.speed = 0.04; v.oy = 14;"
+    },
+    "1.0001": {
+     "effect": "minecraft:electric_spark",
+     "locator": "pearl",
+     "pre_effect_script": "v.count = 2; v.spread = 0.15; v.speed = 0.04;"
+    },
+    "1.0500": {
+     "effect": "minecraft:electric_spark",
+     "locator": "storm",
+     "pre_effect_script": "v.count = 3; v.spread = 0.45; v.speed = 0.06; v.ring = 0.95;"
+    },
+    "1.1000": {
+     "effect": "minecraft:electric_spark",
+     "locator": "stem",
+     "pre_effect_script": "v.count = 2; v.spread = 0.15; v.speed = 0.04; v.oy = 14;"
+    },
+    "1.1001": {
+     "effect": "minecraft:electric_spark",
+     "locator": "pearl",
+     "pre_effect_script": "v.count = 2; v.spread = 0.15; v.speed = 0.04;"
+    },
+    "1.2000": {
+     "effect": "minecraft:electric_spark",
+     "locator": "storm",
+     "pre_effect_script": "v.count = 3; v.spread = 0.45; v.speed = 0.06; v.ring = 0.95;"
+    },
+    "1.2001": {
+     "effect": "minecraft:electric_spark",
+     "locator": "stem",
+     "pre_effect_script": "v.count = 2; v.spread = 0.15; v.speed = 0.04; v.oy = 14;"
+    },
+    "1.2002": {
+     "effect": "minecraft:electric_spark",
+     "locator": "pearl",
+     "pre_effect_script": "v.count = 2; v.spread = 0.15; v.speed = 0.04;"
+    },
+    "1.3000": {
+     "effect": "minecraft:electric_spark",
+     "locator": "stem",
+     "pre_effect_script": "v.count = 2; v.spread = 0.15; v.speed = 0.04; v.oy = 14;"
+    },
+    "1.3001": {
+     "effect": "minecraft:electric_spark",
+     "locator": "pearl",
+     "pre_effect_script": "v.count = 2; v.spread = 0.15; v.speed = 0.04;"
+    },
+    "1.3500": {
+     "effect": "minecraft:electric_spark",
+     "locator": "storm",
+     "pre_effect_script": "v.count = 3; v.spread = 0.45; v.speed = 0.06; v.ring = 0.95;"
+    },
+    "1.4000": {
+     "effect": "minecraft:electric_spark",
+     "locator": "stem",
+     "pre_effect_script": "v.count = 2; v.spread = 0.15; v.speed = 0.04; v.oy = 14;"
+    },
+    "1.4001": {
+     "effect": "minecraft:electric_spark",
+     "locator": "pearl",
+     "pre_effect_script": "v.count = 2; v.spread = 0.15; v.speed = 0.04;"
+    },
+    "1.5000": {
+     "effect": "minecraft:electric_spark",
+     "locator": "storm",
+     "pre_effect_script": "v.count = 30; v.spread = 0.9; v.speed = 0.3; v.ring = 0.95;"
+    },
+    "1.5001": {
+     "effect": "minecraft:end_rod",
+     "locator": "pearl",
+     "pre_effect_script": "v.count = 10; v.speed = 0.15;"
+    }
+   },
+   "sound_effects": {
+    "0.0000": {
+     "effect": "minecraft:block.respawn_anchor.charge|2|0.8"
+    },
+    "1.2000": {
+     "effect": "minecraft:block.beacon.power_select|2|1.4"
+    },
+    "1.5000": {
+     "effect": "minecraft:entity.lightning_bolt.impact|1.5|1.4"
     }
    }
   },
@@ -82992,6 +83560,463 @@
       ]
      }
     }
+   },
+   "particle_effects": {
+    "0.0000": {
+     "effect": "minecraft:white_smoke",
+     "locator": "cap_top",
+     "pre_effect_script": "v.count = 2; v.spread = 0.4; v.speed = 0.01; v.up = 0.02; v.oy = 5;"
+    },
+    "0.4000": {
+     "effect": "minecraft:white_smoke",
+     "locator": "cap_top",
+     "pre_effect_script": "v.count = 2; v.spread = 0.4; v.speed = 0.01; v.up = 0.02; v.oy = 5;"
+    },
+    "0.8000": {
+     "effect": "minecraft:white_smoke",
+     "locator": "cap_top",
+     "pre_effect_script": "v.count = 2; v.spread = 0.4; v.speed = 0.01; v.up = 0.02; v.oy = 5;"
+    },
+    "1.2000": {
+     "effect": "minecraft:white_smoke",
+     "locator": "cap_top",
+     "pre_effect_script": "v.count = 2; v.spread = 0.4; v.speed = 0.01; v.up = 0.02; v.oy = 5;"
+    },
+    "1.6000": {
+     "effect": "minecraft:white_smoke",
+     "locator": "cap_top",
+     "pre_effect_script": "v.count = 2; v.spread = 0.4; v.speed = 0.01; v.up = 0.02; v.oy = 5;"
+    },
+    "2.0000": {
+     "effect": "minecraft:white_smoke",
+     "locator": "cap_top",
+     "pre_effect_script": "v.count = 2; v.spread = 0.4; v.speed = 0.01; v.up = 0.02; v.oy = 5;"
+    },
+    "2.4000": {
+     "effect": "minecraft:electric_spark",
+     "locator": "storm",
+     "pre_effect_script": "v.count = 36; v.spread = 0.9; v.speed = 0.35; v.ring = 0.95;"
+    },
+    "2.4001": {
+     "effect": "minecraft:end_rod",
+     "locator": "pearl",
+     "pre_effect_script": "v.count = 12; v.speed = 0.15;"
+    },
+    "3.2000": {
+     "effect": "minecraft:electric_spark",
+     "locator": "storm",
+     "pre_effect_script": "v.count = 3; v.spread = 0.5; v.speed = 0.05; v.ring = 0.95;"
+    },
+    "3.6000": {
+     "effect": "minecraft:electric_spark",
+     "locator": "storm",
+     "pre_effect_script": "v.count = 3; v.spread = 0.5; v.speed = 0.05; v.ring = 0.95;"
+    },
+    "4.0000": {
+     "effect": "minecraft:electric_spark",
+     "locator": "storm",
+     "pre_effect_script": "v.count = 3; v.spread = 0.5; v.speed = 0.05; v.ring = 0.95;"
+    },
+    "4.4000": {
+     "effect": "minecraft:electric_spark",
+     "locator": "storm",
+     "pre_effect_script": "v.count = 3; v.spread = 0.5; v.speed = 0.05; v.ring = 0.95;"
+    },
+    "4.8000": {
+     "effect": "minecraft:electric_spark",
+     "locator": "storm",
+     "pre_effect_script": "v.count = 3; v.spread = 0.5; v.speed = 0.05; v.ring = 0.95;"
+    },
+    "5.2000": {
+     "effect": "minecraft:electric_spark",
+     "locator": "storm",
+     "pre_effect_script": "v.count = 3; v.spread = 0.5; v.speed = 0.05; v.ring = 0.95;"
+    },
+    "5.6000": {
+     "effect": "minecraft:electric_spark",
+     "locator": "storm",
+     "pre_effect_script": "v.count = 3; v.spread = 0.5; v.speed = 0.05; v.ring = 0.95;"
+    },
+    "6.0000": {
+     "effect": "minecraft:electric_spark",
+     "locator": "storm",
+     "pre_effect_script": "v.count = 3; v.spread = 0.5; v.speed = 0.05; v.ring = 0.95;"
+    },
+    "6.0001": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_0",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "6.0002": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_1",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "6.0003": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_2",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "6.0004": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_3",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "6.0005": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_4",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "6.0006": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_5",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "6.0007": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_6",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "6.0008": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_7",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "6.2000": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_0",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "6.2001": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_1",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "6.2002": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_2",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "6.2003": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_3",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "6.2004": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_4",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "6.2005": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_5",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "6.2006": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_6",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "6.2007": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_7",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "6.4000": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_0",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "6.4001": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_1",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "6.4002": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_2",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "6.4003": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_3",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "6.4004": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_4",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "6.4005": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_5",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "6.4006": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_6",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "6.4007": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_7",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "6.6000": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_0",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "6.6001": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_1",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "6.6002": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_2",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "6.6003": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_3",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "6.6004": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_4",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "6.6005": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_5",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "6.6006": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_6",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "6.6007": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_7",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "6.8000": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_0",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "6.8001": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_1",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "6.8002": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_2",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "6.8003": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_3",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "6.8004": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_4",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "6.8005": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_5",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "6.8006": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_6",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "6.8007": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_7",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "7.0000": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_0",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "7.0001": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_1",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "7.0002": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_2",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "7.0003": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_3",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "7.0004": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_4",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "7.0005": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_5",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "7.0006": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_6",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "7.0007": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_7",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "7.2000": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_0",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "7.2001": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_1",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "7.2002": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_2",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "7.2003": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_3",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "7.2004": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_4",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "7.2005": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_5",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "7.2006": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_6",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "7.2007": {
+     "effect": "minecraft:cloud",
+     "locator": "edge_7",
+     "pre_effect_script": "v.count = 1; v.spread = 0.1; v.speed = 0.02;"
+    },
+    "8.4000": {
+     "effect": "minecraft:white_smoke",
+     "locator": "gale_ring",
+     "pre_effect_script": "v.count = 10; v.speed = -0.09; v.ring = 2.6;"
+    },
+    "8.6000": {
+     "effect": "minecraft:white_smoke",
+     "locator": "gale_ring",
+     "pre_effect_script": "v.count = 10; v.speed = -0.09; v.ring = 2.6;"
+    },
+    "8.8000": {
+     "effect": "minecraft:white_smoke",
+     "locator": "gale_ring",
+     "pre_effect_script": "v.count = 10; v.speed = -0.09; v.ring = 2.6;"
+    },
+    "9.0000": {
+     "effect": "minecraft:white_smoke",
+     "locator": "gale_ring",
+     "pre_effect_script": "v.count = 10; v.speed = -0.09; v.ring = 2.6;"
+    },
+    "9.2000": {
+     "effect": "minecraft:white_smoke",
+     "locator": "gale_ring",
+     "pre_effect_script": "v.count = 10; v.speed = -0.09; v.ring = 2.6;"
+    },
+    "9.3000": {
+     "effect": "minecraft:gust_emitter_small",
+     "locator": "storm",
+     "pre_effect_script": "v.count = 1;"
+    },
+    "9.3001": {
+     "effect": "minecraft:cloud",
+     "locator": "gale_ring",
+     "pre_effect_script": "v.count = 28; v.speed = 0.6; v.ring = 1.8;"
+    },
+    "9.3002": {
+     "effect": "minecraft:small_gust",
+     "locator": "edge_0",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2;"
+    },
+    "9.3003": {
+     "effect": "minecraft:small_gust",
+     "locator": "edge_1",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2;"
+    },
+    "9.3004": {
+     "effect": "minecraft:small_gust",
+     "locator": "edge_2",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2;"
+    },
+    "9.3005": {
+     "effect": "minecraft:small_gust",
+     "locator": "edge_3",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2;"
+    },
+    "9.3006": {
+     "effect": "minecraft:small_gust",
+     "locator": "edge_4",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2;"
+    },
+    "9.3007": {
+     "effect": "minecraft:small_gust",
+     "locator": "edge_5",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2;"
+    },
+    "9.3008": {
+     "effect": "minecraft:small_gust",
+     "locator": "edge_6",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2;"
+    },
+    "9.3009": {
+     "effect": "minecraft:small_gust",
+     "locator": "edge_7",
+     "pre_effect_script": "v.count = 1; v.spread = 0.2;"
+    }
+   },
+   "sound_effects": {
+    "2.2000": {
+     "effect": "minecraft:block.respawn_anchor.charge|2|0.6"
+    },
+    "2.4000": {
+     "effect": "minecraft:entity.lightning_bolt.impact|2|1.1"
+    },
+    "2.6000": {
+     "effect": "minecraft:block.beacon.activate|2|0.6"
+    },
+    "6.0000": {
+     "effect": "minecraft:entity.breeze.whirl|2|0.6"
+    },
+    "8.4000": {
+     "effect": "minecraft:entity.breeze.inhale|2.5|0.6"
+    },
+    "9.3000": {
+     "effect": "minecraft:entity.breeze.wind_burst|3|0.7"
+    }
    }
   },
   "animation.gale_orrery.death": {
@@ -96868,6 +97893,132 @@
        59.977
       ]
      }
+    }
+   },
+   "particle_effects": {
+    "0.0000": {
+     "effect": "minecraft:electric_spark",
+     "locator": "storm",
+     "pre_effect_script": "v.count = 2; v.spread = 0.5; v.speed = 0.08; v.ring = 0.95;"
+    },
+    "0.2000": {
+     "effect": "minecraft:electric_spark",
+     "locator": "storm",
+     "pre_effect_script": "v.count = 2; v.spread = 0.5; v.speed = 0.08; v.ring = 0.95;"
+    },
+    "0.4000": {
+     "effect": "minecraft:electric_spark",
+     "locator": "storm",
+     "pre_effect_script": "v.count = 2; v.spread = 0.5; v.speed = 0.08; v.ring = 0.95;"
+    },
+    "0.6000": {
+     "effect": "minecraft:electric_spark",
+     "locator": "storm",
+     "pre_effect_script": "v.count = 2; v.spread = 0.5; v.speed = 0.08; v.ring = 0.95;"
+    },
+    "0.8000": {
+     "effect": "minecraft:electric_spark",
+     "locator": "storm",
+     "pre_effect_script": "v.count = 2; v.spread = 0.5; v.speed = 0.08; v.ring = 0.95;"
+    },
+    "1.0000": {
+     "effect": "minecraft:electric_spark",
+     "locator": "storm",
+     "pre_effect_script": "v.count = 2; v.spread = 0.5; v.speed = 0.08; v.ring = 0.95;"
+    },
+    "1.2000": {
+     "effect": "minecraft:electric_spark",
+     "locator": "storm",
+     "pre_effect_script": "v.count = 2; v.spread = 0.5; v.speed = 0.08; v.ring = 0.95;"
+    },
+    "1.4000": {
+     "effect": "minecraft:electric_spark",
+     "locator": "storm",
+     "pre_effect_script": "v.count = 2; v.spread = 0.5; v.speed = 0.08; v.ring = 0.95;"
+    },
+    "1.5000": {
+     "effect": "minecraft:block{block_state:\"minecraft:raw_gold_block\"}",
+     "locator": "edge_0",
+     "pre_effect_script": "v.count = 4; v.spread = 0.2; v.speed = 0.1;"
+    },
+    "1.5001": {
+     "effect": "minecraft:block{block_state:\"minecraft:raw_gold_block\"}",
+     "locator": "edge_1",
+     "pre_effect_script": "v.count = 4; v.spread = 0.2; v.speed = 0.1;"
+    },
+    "1.5002": {
+     "effect": "minecraft:block{block_state:\"minecraft:raw_gold_block\"}",
+     "locator": "edge_2",
+     "pre_effect_script": "v.count = 4; v.spread = 0.2; v.speed = 0.1;"
+    },
+    "1.5003": {
+     "effect": "minecraft:block{block_state:\"minecraft:raw_gold_block\"}",
+     "locator": "edge_3",
+     "pre_effect_script": "v.count = 4; v.spread = 0.2; v.speed = 0.1;"
+    },
+    "1.5004": {
+     "effect": "minecraft:block{block_state:\"minecraft:raw_gold_block\"}",
+     "locator": "edge_4",
+     "pre_effect_script": "v.count = 4; v.spread = 0.2; v.speed = 0.1;"
+    },
+    "1.5005": {
+     "effect": "minecraft:block{block_state:\"minecraft:raw_gold_block\"}",
+     "locator": "edge_5",
+     "pre_effect_script": "v.count = 4; v.spread = 0.2; v.speed = 0.1;"
+    },
+    "1.5006": {
+     "effect": "minecraft:block{block_state:\"minecraft:raw_gold_block\"}",
+     "locator": "edge_6",
+     "pre_effect_script": "v.count = 4; v.spread = 0.2; v.speed = 0.1;"
+    },
+    "1.5007": {
+     "effect": "minecraft:block{block_state:\"minecraft:raw_gold_block\"}",
+     "locator": "edge_7",
+     "pre_effect_script": "v.count = 4; v.spread = 0.2; v.speed = 0.1;"
+    },
+    "2.2000": {
+     "effect": "minecraft:block{block_state:\"minecraft:raw_gold_block\"}",
+     "locator": "storm",
+     "pre_effect_script": "v.count = 28; v.speed = 0.2; v.up = 0.1; v.ring = 1.6; v.ground = 1;"
+    },
+    "2.2001": {
+     "effect": "minecraft:poof",
+     "locator": "storm",
+     "pre_effect_script": "v.count = 14; v.speed = 0.08; v.ring = 2; v.ground = 1;"
+    },
+    "2.3000": {
+     "effect": "minecraft:white_smoke",
+     "locator": "cap_top",
+     "pre_effect_script": "v.count = 2; v.spread = 0.4; v.up = 0.03; v.oy = 5;"
+    },
+    "2.5000": {
+     "effect": "minecraft:white_smoke",
+     "locator": "cap_top",
+     "pre_effect_script": "v.count = 2; v.spread = 0.4; v.up = 0.03; v.oy = 5;"
+    },
+    "2.7000": {
+     "effect": "minecraft:white_smoke",
+     "locator": "cap_top",
+     "pre_effect_script": "v.count = 2; v.spread = 0.4; v.up = 0.03; v.oy = 5;"
+    },
+    "2.9000": {
+     "effect": "minecraft:white_smoke",
+     "locator": "cap_top",
+     "pre_effect_script": "v.count = 2; v.spread = 0.4; v.up = 0.03; v.oy = 5;"
+    }
+   },
+   "sound_effects": {
+    "0.0000": {
+     "effect": "minecraft:block.beacon.deactivate|2.5|0.5"
+    },
+    "0.6000": {
+     "effect": "minecraft:block.glass.break|1.5|0.7"
+    },
+    "1.5000": {
+     "effect": "minecraft:block.chain.break|2.5|0.6"
+    },
+    "2.2000": {
+     "effect": "minecraft:block.anvil.land|2.5|0.5"
     }
    }
   }

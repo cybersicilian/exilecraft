@@ -11,18 +11,17 @@ import software.bernie.geckolib.model.DefaultedEntityGeoModel;
  * The Gale Orrery's GeckoLib model ({@code geo/entity/gale_orrery.geo.json}, built by {@code tools/textures/bosses.py}).
  * The weathervane turns to point the way the next gust will shove ({@link GaleOrreryEntity#vaneYaw}, on top of its
  * clips' flutter, which key the vane every frame), the gale ring's lips glow through a gust's tell, the planets leave
- * their arms once the release has thrown them, and lightning shows in the storm glass as a strike lands. A slab or
- * planet broken off its part hitbox ({@link BossWear}) is no longer drawn, and once the glass shatters its storm has
+ * their arms once the release has thrown them, and lightning shows in the storm glass as a strike lands. A slab,
+ * planet or ring segment broken off its part hitbox ({@link BossWear}) is no longer drawn, and once the glass shatters its storm has
  * run loose ({@code LooseStormEntity}), so the cage is empty.
  */
 public class GaleOrreryGeoModel extends DefaultedEntityGeoModel<GaleOrreryEntity> {
     private static final int SLABS = 8;
     /**
      * Its breakable zones (boss/parts, #1953): the storm glass (cracks glowing with the storm's light, then teeth at
-     * its collars), the gale ring's eight slabs and the two planets (cracking, then gone).
+     * its collars), the gale ring's eight slabs, the two planets and every ring segment (cracking, then gone).
      */
-    private static final String[] ZONES = {"glass", "segment_0", "segment_1", "segment_2", "segment_3", "segment_4",
-            "segment_5", "segment_6", "segment_7", "planet_a", "planet_b"};
+    private static final String[] ZONES = GaleOrreryEntity.WORN.toArray(String[]::new);
     public GaleOrreryGeoModel() {
         super(ResourceLocation.fromNamespaceAndPath(ExileFrontier.MOD_ID, "gale_orrery"));
     }

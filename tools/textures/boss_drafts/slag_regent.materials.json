@@ -361,5 +361,21 @@
   "slag_drip_2": {
     "material": "ember",
     "finish": []
+  },
+  "firebox": {
+    "material": "ember",
+    "finish": []
+  },
+  "slag_bubble_1": {
+    "material": "ember",
+    "finish": []
+  },
+  "slag_bubble_2": {
+    "material": "ember",
+    "finish": []
+  },
+  "slag_bubble_3": {
+    "material": "ember",
+    "finish": []
   }
 }

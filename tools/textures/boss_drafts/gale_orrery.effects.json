@@ -1,0 +1,69 @@
+{
+ "_doc": "What each Gale Orrery clip throws off, on the clip's own clock (anim_fx.py bakes it into gale_orrery.animation.json; BossFx plays it). The server already streams the coming gust's wind through each player, shoves and sweeps them, and marks the lightning; these are the machine's own: air drawn in round the gale ring as the sails spread, the gust bursting off them, charge crawling in the storm glass and up the rod before a strike, the planets let go with a recoil, and the clockwork falling apart. Seconds, or beats in the summon (150 bpm). Anything thrown from the storm sits on the glass (ring 0.95) or leaks from the cap, since the glass hides what is inside it. Points are model pixels from each bone's pivot.",
+ "points": {
+  "sails": {"edge_0": [0, 0, 0], "edge_1": [0, 0, 0], "edge_2": [0, 0, 0], "edge_3": [0, 0, 0], "edge_4": [0, 0, 0], "edge_5": [0, 0, 0], "edge_6": [0, 0, 0], "edge_7": [0, 0, 0]},
+  "planets": {"planet_a": [0, 0, 0], "planet_b": [0, 0, 0]},
+  "rod": {"stem": [0, 14, 0], "pearl": [0, 0, 0]}
+ },
+ "clips": {
+  "gust_windup": [
+   {"t": 0.0, "sound": "minecraft:entity.breeze.inhale", "volume": 2.5, "pitch": 0.6, "note": "the vane snaps round, the sails spread"},
+   {"t": [0.15, 1.05], "every": 0.15, "particle": "minecraft:white_smoke", "bone": "gale_ring", "ring": 2.6, "count": 10, "speed": -0.09, "note": "air drawn in round the gale ring"},
+   {"t": [0.6, 1.2], "every": 0.3, "particle": "minecraft:cloud", "from": "sails", "count": 1, "spread": 0.1, "speed": 0.02},
+   {"t": 0.85, "sound": "minecraft:entity.breeze.charge", "volume": 2.0, "pitch": 0.7}
+  ],
+  "gust": [
+   {"t": 0.1, "sound": "minecraft:entity.breeze.wind_burst", "volume": 3.0, "pitch": 0.7, "note": "the gust leaves the sails"},
+   {"t": 0.1, "particle": "minecraft:gust_emitter_small", "bone": "storm", "count": 1},
+   {"t": 0.1, "particle": "minecraft:cloud", "bone": "gale_ring", "ring": 1.8, "count": 28, "speed": 0.6},
+   {"t": 0.1, "particle": "minecraft:small_gust", "from": "sails", "count": 1, "spread": 0.2},
+   {"t": [0.2, 0.5], "every": 0.1, "particle": "minecraft:white_smoke", "from": "sails", "count": 1, "spread": 0.2, "speed": 0.05}
+  ],
+  "lightning_call": [
+   {"t": 0.0, "sound": "minecraft:block.respawn_anchor.charge", "volume": 2.0, "pitch": 0.8, "note": "charge crawls in the storm glass"},
+   {"t": [0.3, 1.4], "every": 0.15, "particle": "minecraft:electric_spark", "bone": "storm", "count": 3, "spread": 0.45, "speed": 0.06, "ring": 0.95},
+   {"t": [0.9, 1.4], "every": 0.1, "particle": "minecraft:electric_spark", "from": "rod", "count": 2, "spread": 0.15, "speed": 0.04, "note": "and climbs the rod"},
+   {"t": 1.2, "sound": "minecraft:block.beacon.power_select", "volume": 2.0, "pitch": 1.4},
+   {"t": 1.5, "sound": "minecraft:entity.lightning_bolt.impact", "volume": 1.5, "pitch": 1.4, "note": "the lens flashes"},
+   {"t": 1.5, "particle": "minecraft:electric_spark", "bone": "storm", "count": 30, "spread": 0.9, "speed": 0.3, "ring": 0.95},
+   {"t": 1.5, "particle": "minecraft:end_rod", "bone": "pearl", "count": 10, "speed": 0.15}
+  ],
+  "release": [
+   {"t": 0.3, "sound": "minecraft:block.piston.contract", "volume": 2.0, "pitch": 0.6, "note": "the rings lock"},
+   {"t": 0.45, "sound": "minecraft:block.chain.break", "volume": 2.5, "pitch": 0.7, "note": "the planets let go with a recoil"},
+   {"t": 0.45, "sound": "minecraft:entity.breeze.shoot", "volume": 2.0, "pitch": 0.6},
+   {"t": 0.45, "particle": "minecraft:crit", "from": "planets", "count": 14, "spread": 0.3, "speed": 0.35},
+   {"t": 0.45, "particle": "minecraft:cloud", "from": "planets", "count": 6, "spread": 0.3, "speed": 0.1},
+   {"t": 0.45, "particle": "minecraft:small_gust", "bone": "storm", "count": 1},
+   {"t": [0.6, 1.4], "every": 0.2, "particle": "minecraft:electric_spark", "bone": "storm", "count": 2, "spread": 0.5, "speed": 0.05, "ring": 0.95}
+  ],
+  "summon": [
+   {"t": [0, 5], "every": 1, "particle": "minecraft:white_smoke", "bone": "cap_top", "count": 2, "spread": 0.4, "speed": 0.01, "up": 0.02, "note": "dormant, the glass breathing cloud", "at": [0, 5, 0]},
+   {"t": 5.5, "sound": "minecraft:block.respawn_anchor.charge", "volume": 2.0, "pitch": 0.6},
+   {"t": 6, "sound": "minecraft:entity.lightning_bolt.impact", "volume": 2.0, "pitch": 1.1, "note": "lightning in the glass wakes it"},
+   {"t": 6, "particle": "minecraft:electric_spark", "bone": "storm", "count": 36, "spread": 0.9, "speed": 0.35, "ring": 0.95},
+   {"t": 6, "particle": "minecraft:end_rod", "bone": "pearl", "count": 12, "speed": 0.15},
+   {"t": 6.5, "sound": "minecraft:block.beacon.activate", "volume": 2.0, "pitch": 0.6},
+   {"t": [8, 15], "every": 1, "particle": "minecraft:electric_spark", "bone": "storm", "count": 3, "spread": 0.5, "speed": 0.05, "ring": 0.95},
+   {"t": 15, "sound": "minecraft:entity.breeze.whirl", "volume": 2.0, "pitch": 0.6, "note": "it rights itself"},
+   {"t": [15, 18], "every": 0.5, "particle": "minecraft:cloud", "from": "sails", "count": 1, "spread": 0.1, "speed": 0.02},
+   {"t": 21, "sound": "minecraft:entity.breeze.inhale", "volume": 2.5, "pitch": 0.6},
+   {"t": [21, 23], "every": 0.5, "particle": "minecraft:white_smoke", "bone": "gale_ring", "ring": 2.6, "count": 10, "speed": -0.09, "note": "air drawn in round the gale ring"},
+   {"t": 23.25, "sound": "minecraft:entity.breeze.wind_burst", "volume": 3.0, "pitch": 0.7, "note": "the gust leaves the sails"},
+   {"t": 23.25, "particle": "minecraft:gust_emitter_small", "bone": "storm", "count": 1},
+   {"t": 23.25, "particle": "minecraft:cloud", "bone": "gale_ring", "ring": 1.8, "count": 28, "speed": 0.6},
+   {"t": 23.25, "particle": "minecraft:small_gust", "from": "sails", "count": 1, "spread": 0.2}
+  ],
+  "death": [
+   {"t": 0.0, "sound": "minecraft:block.beacon.deactivate", "volume": 2.5, "pitch": 0.5, "note": "the rings slow and stop"},
+   {"t": [0.0, 1.4], "every": 0.2, "particle": "minecraft:electric_spark", "bone": "storm", "count": 2, "spread": 0.5, "speed": 0.08, "ring": 0.95},
+   {"t": 0.6, "sound": "minecraft:block.glass.break", "volume": 1.5, "pitch": 0.7},
+   {"t": 1.5, "sound": "minecraft:block.chain.break", "volume": 2.5, "pitch": 0.6, "note": "the sails come free"},
+   {"t": 1.5, "particle": "minecraft:block{block_state:\"minecraft:raw_gold_block\"}", "from": "sails", "count": 4, "spread": 0.2, "speed": 0.1},
+   {"t": 2.2, "sound": "minecraft:block.anvil.land", "volume": 2.5, "pitch": 0.5, "note": "the clockwork hits the ground"},
+   {"t": 2.2, "particle": "minecraft:block{block_state:\"minecraft:raw_gold_block\"}", "bone": "storm", "ground": 1, "ring": 1.6, "count": 28, "speed": 0.2, "up": 0.1},
+   {"t": 2.2, "particle": "minecraft:poof", "bone": "storm", "ground": 1, "ring": 2.0, "count": 14, "speed": 0.08},
+   {"t": [2.3, 3.0], "every": 0.2, "particle": "minecraft:white_smoke", "bone": "cap_top", "count": 2, "spread": 0.4, "up": 0.03, "note": "its last cloud leaks out", "at": [0, 5, 0]}
+  ]
+ }
+}

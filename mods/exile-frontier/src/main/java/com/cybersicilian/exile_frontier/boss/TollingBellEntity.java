@@ -1,6 +1,5 @@
 package com.cybersicilian.exile_frontier.boss;
 
-import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -12,17 +11,29 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.PlayState;
+import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.util.GeckoLibUtil;
 
-/** A bell broken off the Tolling Ring in its second phase. It flies at you through walls and rings on contact. */
-public class TollingBellEntity extends Monster {
+/**
+ * A bell broken off the Tolling Ring in its second phase. It flies at you through walls and rings on contact. Drawn by
+ * its GeckoLib model ({@code tolling_bell}): a slow sway as it hunts, and a lunge (draw back, ring forward) as it hits,
+ * its mouth lit.
+ */
+public class TollingBellEntity extends Monster implements GeoEntity {
     private static final int LIFETIME = 2400;
     /** Entity event for a melee hit (vanilla's own number for it); starts the lunge. */
     private static final byte ATTACK_EVENT = 4;
     private int attackCooldown;
 
-    // Client-side animation states, read by the model.
-    public final AnimationState idleAnimation = new AnimationState();
-    public final AnimationState lungeAnimation = new AnimationState();
+    private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("animation.tolling_bell.idle");
+    private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
+    /** Client: when its last lunge began. */
+    private int lungeAt = -100;
 
     public TollingBellEntity(EntityType<? extends TollingBellEntity> type, Level level) {
         super(type, level);
@@ -48,9 +59,11 @@ public class TollingBellEntity extends Monster {
     public void tick() {
         noPhysics = true;
         super.tick();
-        if (level().isClientSide) {
-            idleAnimation.startIfStopped(tickCount);
-        }
+    }
+
+    /** Client: it is lunging, so its mouth lights. */
+    public boolean lunging() {
+        return tickCount - lungeAt < 12;
     }
 
     @Override
@@ -62,7 +75,8 @@ public class TollingBellEntity extends Monster {
     @Override
     public void handleEntityEvent(byte id) {
         if (id == ATTACK_EVENT) {
-            lungeAnimation.start(tickCount);
+            lungeAt = tickCount;
+            triggerAnim("action", "lunge");
         } else {
             super.handleEntityEvent(id);
         }
@@ -94,5 +108,17 @@ public class TollingBellEntity extends Monster {
     @Override
     public boolean causeFallDamage(float distance, float multiplier, DamageSource source) {
         return false;
+    }
+
+    @Override
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+        controllers.add(new AnimationController<>(this, "move", 4, state -> state.setAndContinue(IDLE)));
+        controllers.add(BossFx.on(new AnimationController<>(this, "action", 1, state -> PlayState.STOP)
+                .triggerableAnim("lunge", RawAnimation.begin().thenPlay("animation.tolling_bell.lunge"))));
+    }
+
+    @Override
+    public AnimatableInstanceCache getAnimatableInstanceCache() {
+        return geoCache;
     }
 }

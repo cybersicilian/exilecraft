@@ -36,6 +36,15 @@
         "exec python3 -m http.server \"${PORT:-8774}\" --directory tools/globe"
       ],
       "port": 8774
+    },
+    {
+      "name": "geo-viewer",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "exec python3 -m http.server \"${PORT:-8775}\" --bind 127.0.0.1"
+      ],
+      "port": 8775
     }
   ]
 }

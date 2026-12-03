@@ -64,9 +64,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-2026-12-02: **Factory handover #1757 remains open.** `LineReplay` can snapshot and restore fractional input stock and output credit, with validation and a focused test; no line ownership or simulation integration is wired. The implementation plan and remaining acceptance checks are in [docs/spacetime-factory-1757.md](docs/spacetime-factory-1757.md). Java compilation and a direct smoke test passed; the queued Gradle test was blocked by sandbox access to `~/.cache/exile-build-slots/next`.
-
-2026-12-03: **Gale Orrery glass and planets break and release the storm** ([#1966](https://github.com/cybersicilian/exilecraft/issues/1966)); compiled, not seen. Details in [pack state](docs/handoff/pack-state.md).
+2026-12-03: **Bosses on GeckoLib with parts, cracks and effects** (compiled, not seen): Regent, Orrery and Tolling Ring on part hitboxes; each part cracks and chips by its own hits ([#1986](https://github.com/cybersicilian/exilecraft/issues/1986)); every Orrery ring segment breaks alone ([#1991](https://github.com/cybersicilian/exilecraft/issues/1991)); joints don't z-fight ([#1990](https://github.com/cybersicilian/exilecraft/issues/1990)); clip effects on every boss ([#1989](https://github.com/cybersicilian/exilecraft/issues/1989), [#1992](https://github.com/cybersicilian/exilecraft/issues/1992)); the Regent's blows land where drawn ([#1993](https://github.com/cybersicilian/exilecraft/issues/1993)). [README](docs/bosses/README.md) § Building a boss's look.
 
 2026-12-03: **GameTests make players with `MockPlayers.join` everywhere; Legends' GameTest server boots again ([#1746](https://github.com/cybersicilian/exilecraft/issues/1746), [#1994](https://github.com/cybersicilian/exilecraft/issues/1994)).** Frontier's 37 pass; Legends' 19 failures are [#1995](https://github.com/cybersicilian/exilecraft/issues/1995). Core, Command, Compat not run. `main` alone does not compile: `BossBars` calls `DuskArt.barFill`, uncommitted in the main checkout ([#1996](https://github.com/cybersicilian/exilecraft/issues/1996)).
 
@@ -80,7 +78,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 Still true from the entries moved below: cut-id pruning is off (`unload.json` `enabled: []`) until [#1297](https://github.com/cybersicilian/exilecraft/issues/1297)'s keep list is booted, and 103 issues whose code is on `main` wait on a boot ([#1506](https://github.com/cybersicilian/exilecraft/issues/1506)).
 
-**Older entries of 1 to 3 Dec, a file per pass:** parts 21 to 112 of [docs/handoff/pack-state/](docs/handoff/pack-state/), newest last; `grep -rn <word> docs/handoff/pack-state/` finds one.
+**Older entries of 1 to 3 Dec, a file per pass:** parts 21 to 113 of [docs/handoff/pack-state/](docs/handoff/pack-state/), newest last; `grep -rn <word> docs/handoff/pack-state/` finds one.
 
 **Systems built earlier, waiting on a client look:** skills, meals, coins and shops, townsfolk, invasions, the Resonant Art, turrets, weather, irrigation, wires and the aesthetic pass; the list with its issues is in [docs/handoff/systems-awaiting-client-look.md](docs/handoff/systems-awaiting-client-look.md).
 
@@ -90,8 +88,8 @@ Earlier current-state details are in [the 2 December archive](docs/handoff/pack-
 
 ## Triage
 
-- Agents (one game slot): [#1966](https://github.com/cybersicilian/exilecraft/issues/1966) small: summon the Slag Regent and the Gale Orrery and run the issue's checks (now with the glass, the loose storm and the planets breaking); done when each holds or its fix landed, with screenshots.
-- Agents: [#1967](https://github.com/cybersicilian/exilecraft/issues/1967) medium: the Tolling Ring and the Foundry Keeper on the GeckoLib boss pipeline; done when both draw from GeckoLib with wind-up clips and it compiles.
+- Agents (one game slot): [#1966](https://github.com/cybersicilian/exilecraft/issues/1966) small: summon the Regent, Orrery and Tolling Ring and run its checks, with cracks, effects and joints; done when each holds or its fix landed, with screenshots.
+- Agents: [#1967](https://github.com/cybersicilian/exilecraft/issues/1967) medium: the Foundry Keeper on the GeckoLib boss pipeline (the Ring is done); done when it draws from GeckoLib with wind-up clips and clip effects.
 - Agents: [#1880](https://github.com/cybersicilian/exilecraft/issues/1880) medium, code only (the client look waits for boots): items 4-7 first (bench caches, the folk draw list, clothes ids, HUD rebuilds), then the `WornMesh` fast path; done when each item is compiled and checked off on the issue.
 - Agents (GameTest slot): [#1995](https://github.com/cybersicilian/exilecraft/issues/1995) medium: Legends' 19 failing GameTests (factions not loaded in the dev run, a shared leader bar, terrain); done when its server reports all required tests passed.
 - Agents (GameTest slot): [#1938](https://github.com/cybersicilian/exilecraft/issues/1938) small: run `RoleGameTest` and tune the raider role goals; done when its six tests pass.
@@ -136,7 +134,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Open work
 
-- Boss looks on GeckoLib ([docs/bosses/README.md](docs/bosses/README.md) § Building a boss's look): [#1966](https://github.com/cybersicilian/exilecraft/issues/1966) the Regent and Orrery in a client, [#1967](https://github.com/cybersicilian/exilecraft/issues/1967) the Ring and Keeper, [#1953](https://github.com/cybersicilian/exilecraft/issues/1953) the Orrery's parts, [#1954](https://github.com/cybersicilian/exilecraft/issues/1954) the Regent's crack bones.
+- Boss looks on GeckoLib ([docs/bosses/README.md](docs/bosses/README.md) § Building a boss's look): [#1966](https://github.com/cybersicilian/exilecraft/issues/1966) the three bosses in a client, [#1967](https://github.com/cybersicilian/exilecraft/issues/1967) the Keeper, [#1992](https://github.com/cybersicilian/exilecraft/issues/1992) effects for later bosses, [#1954](https://github.com/cybersicilian/exilecraft/issues/1954) the Regent's crack bones.
 - The Stellar Cannon and the Vigil ([docs/stellar-cannon.md](docs/stellar-cannon.md), [#1576](https://github.com/cybersicilian/exilecraft/issues/1576)): the lower sections and crossings ([#1576](https://github.com/cybersicilian/exilecraft/issues/1576)), the acolytes and revenants ([#1961](https://github.com/cybersicilian/exilecraft/issues/1961)), the chargers and the shot ([#1962](https://github.com/cybersicilian/exilecraft/issues/1962)), a client look ([#1963](https://github.com/cybersicilian/exilecraft/issues/1963)), Maserrinth's writings ([#1964](https://github.com/cybersicilian/exilecraft/issues/1964)).
 - Explosives ([docs/explosives.md](docs/explosives.md), #1956): the skills' remaining verbs on charges and TNT in [#1820](https://github.com/cybersicilian/exilecraft/issues/1820) and [#1821](https://github.com/cybersicilian/exilecraft/issues/1821), [#1959](https://github.com/cybersicilian/exilecraft/issues/1959) the client look, [#1960](https://github.com/cybersicilian/exilecraft/issues/1960) icons from a fitted draft.
 - [#1955](https://github.com/cybersicilian/exilecraft/issues/1955) Alchemy and kitchen multiblock stations: in-game test with the kits.
