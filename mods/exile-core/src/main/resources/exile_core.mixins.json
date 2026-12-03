@@ -167,7 +167,8 @@
     "paint.FallingBlockRendererPaintMixin",
     "sky.LevelRendererSkyMixin",
     "sky.FogRendererSkyMixin",
-    "prep.LevelLoadingScreenPrepMixin"
+    "prep.LevelLoadingScreenPrepMixin",
+    "prep.ReceivingLevelScreenPanelMixin"
   ],
   "injectors": {
     "defaultRequire": 1

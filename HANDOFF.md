@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2026-12-02: **"Loading terrain" in the world-making panel's look** ([#1703](https://github.com/cybersicilian/exilecraft/issues/1703), Ian's report): vanilla's bare "Loading terrain..." line after world making (and on every dimension change) is now `client/prep/TerrainPanel`, the same shaded, brass-rimmed box as `PrepPanel` with a shuttle bar, chunks received and the wait (`mixin/prep/ReceivingLevelScreenPanelMixin`); both draw through the shared `client/prep/LoadPanel`. Core built with tests; not yet seen in a client.
+
 2026-12-02: **Working blocks modelled, set 1 of [#1838](https://github.com/cybersicilian/exilecraft/issues/1838)**: the 16 free-standing working blocks (list on the issue) are models with moving parts, used by the part pointed at (`tools/textures/working_blocks.py --check`, Core `part/`). Core and Commons built with tests; not yet seen in a client. `tools/textures/works_blender.py` loads them into Blender. The pack's other blocks: [#1842](https://github.com/cybersicilian/exilecraft/issues/1842).
 
 2026-12-02: **Export datapacks** ([#1731](https://github.com/cybersicilian/exilecraft/issues/1731)): export.sh stages all four packs in Moonlight overrides (1ac05a77). Shell syntax passed; real packwiz export stalled retrieving external files even with a writable copied cache, and imported-client verification remains outstanding. Playtest holds the game slot.
