@@ -37,7 +37,7 @@ import net.neoforged.neoforge.event.AddReloadListenerEvent;
  *   (a crafting table is the stump of the building's wood, a furnace a stove of its stone): {@link Rule}.</li>
  * </ol>
  * The tables are data, {@code data/<ns>/exile/structure_rewrites/*.json}, merged in file order:
- * <pre>{ "wood_aliases": { "pine": ["spruce"] },
+ * <pre>{ "wood_aliases": { "pine": ["spruce"] }, "state_aliases": { "extended=true": ["state=extended"] },
  *   "rules": [ { "from": "minecraft:crafting_table", "to": "exile_core:{wood}_crafting_stump" } ],
  *   "swaps": { "goety:pine_trapdoor": "meadow:pine_trapdoor" } }</pre>
  * Only pieces placed into a world are rewritten: a Create schematic or a Ponder scene keeps its blocks.
@@ -47,9 +47,10 @@ public final class StructureRewrites extends SimpleJsonResourceReloadListener {
     private static final StructureRewrites INSTANCE = new StructureRewrites();
     private static final AtomicBoolean FAILED = new AtomicBoolean();
 
-    /** One load of the tables. */
-    private record Table(List<Rule> rules, Map<Block, Block> swaps, Map<String, List<String>> aliases) {
-        static final Table EMPTY = new Table(List.of(), Map.of(), Map.of());
+    /** One load of the tables: wood aliases for {@code {wood}}, and state renames for {@link Rule#carry}. */
+    private record Table(List<Rule> rules, Map<Block, Block> swaps, Map<String, List<String>> aliases,
+                         Map<String, List<String>> states) {
+        static final Table EMPTY = new Table(List.of(), Map.of(), Map.of(), Map.of());
 
         boolean touches(BlockState s) {
             if (swaps.containsKey(s.getBlock())) return true;
@@ -76,30 +77,37 @@ public final class StructureRewrites extends SimpleJsonResourceReloadListener {
         List<Rule> rules = new ArrayList<>();
         Map<Block, Block> swaps = new HashMap<>();
         Map<String, List<String>> aliases = new HashMap<>();
+        Map<String, List<String>> states = new HashMap<>();
         new TreeMap<>(files).forEach((file, json) -> {
             try {
                 JsonObject o = json.getAsJsonObject();
-                if (o.has("wood_aliases")) {
-                    GsonHelper.getAsJsonObject(o, "wood_aliases").entrySet().forEach(e -> {
-                        List<String> to = new ArrayList<>();
-                        e.getValue().getAsJsonArray().forEach(v -> to.add(v.getAsString()));
-                        aliases.put(e.getKey(), List.copyOf(to));
-                    });
-                }
+                lists(o, "wood_aliases", aliases);
+                lists(o, "state_aliases", states);
                 if (o.has("rules")) {
                     GsonHelper.getAsJsonArray(o, "rules").forEach(r -> rules.add(Rule.parse(r.getAsJsonObject())));
                 }
                 if (o.has("swaps")) {
                     GsonHelper.getAsJsonObject(o, "swaps").entrySet().forEach(e -> BlockMatch.block(e.getKey())
-                            .ifPresent(from -> Rule.resolve(e.getValue().getAsString()).ifPresent(to -> swaps.put(from, to))));
+                            .ifPresent(from -> Rule.resolve(e.getValue().getAsString())
+                                    .ifPresent(to -> swaps.put(from, to))));
                 }
             } catch (RuntimeException ex) {
                 ExileCore.LOGGER.error("Bad structure-rewrite file {}: {}", file, ex.getMessage());
             }
         });
-        table = new Table(List.copyOf(rules), Map.copyOf(swaps), Map.copyOf(aliases));
+        table = new Table(List.copyOf(rules), Map.copyOf(swaps), Map.copyOf(aliases), Map.copyOf(states));
         FAILED.set(false);
         ExileCore.LOGGER.info("Structure rewrites: {} rules, {} swaps", rules.size(), swaps.size());
+    }
+
+    /** Reads {@code o[key]}, an object of string lists, into {@code into}; a later file's key replaces an earlier's. */
+    private static void lists(JsonObject o, String key, Map<String, List<String>> into) {
+        if (!o.has(key)) return;
+        GsonHelper.getAsJsonObject(o, key).entrySet().forEach(e -> {
+            List<String> to = new ArrayList<>();
+            e.getValue().getAsJsonArray().forEach(v -> to.add(v.getAsString()));
+            into.put(e.getKey(), List.copyOf(to));
+        });
     }
 
     /** A piece's processed blocks with the pack's rewrites in; the same list when none apply. */
@@ -113,13 +121,14 @@ public final class StructureRewrites extends SimpleJsonResourceReloadListener {
             Piece p = new Piece(infos, settings.getMirror(), settings.getRotation());
             for (int i = 0; i < p.size(); i++) {
                 Block to = t.swaps().get(p.world(i).getBlock());
-                if (to != null) p.set(i, Rule.carry(p.world(i), to), true);
+                if (to != null) p.set(i, Rule.carry(p.world(i), to, t.states()), true);
             }
             for (Rule rule : t.rules()) {
                 for (int i = 0; i < p.size(); i++) {
                     if (p.done(i) || !rule.applies(p, i)) continue;
                     final int at = i;
-                    rule.target(p, i, t.aliases()).ifPresent(to -> p.claim(at, Rule.carry(p.world(at), to)));
+                    rule.target(p, i, t.aliases())
+                            .ifPresent(to -> p.claim(at, Rule.carry(p.world(at), to, t.states())));
                 }
             }
             return p.result();

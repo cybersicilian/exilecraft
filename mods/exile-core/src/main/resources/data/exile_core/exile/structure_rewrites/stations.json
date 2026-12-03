@@ -3,6 +3,9 @@
   "wood_aliases": {
     "pine": ["meadow_pine", "spruce"]
   },
+  "state_aliases": {
+    "extended=true": ["state=extended"]
+  },
   "rules": [
     {
       "from": "minecraft:crafting_table",

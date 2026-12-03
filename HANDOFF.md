@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 19:38 MST, by local-agent-mode-eng-journal: Structures stop placing removed blocks (6199c479, #1866): Core world/rewrite/StructureRewrites rewrites every structure piece placed into a world (@ModifyReturnValue on StructureTemplate.processBlockInfos, priority 900,… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 19:46 MST, by local-agent-mode-eng-journal: World boards get a search on the plate, a recipe slip beside the card rack, and are seen by everyone near (6e1a9d67, #1874). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -139,7 +139,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [#1809](https://github.com/cybersicilian/exilecraft/issues/1809) Tailoring's sewing act: nothing in the pack sews yet (the sewing kit has no craft); add a sewing step or record that the loom and stump cover it.
 - The world's shape and water: [#1612](https://github.com/cybersicilian/exilecraft/issues/1612), [#1610](https://github.com/cybersicilian/exilecraft/issues/1610), [#1517](https://github.com/cybersicilian/exilecraft/issues/1517); each one's line in [open-work-world.md](docs/handoff/open-work-world.md).
 - [#1808](https://github.com/cybersicilian/exilecraft/issues/1808): CSC's whitelist notice and other mods' join messages still show in chat.
-- Structure rewrites (#1866): [#1868](https://github.com/cybersicilian/exilecraft/issues/1868) code-built pieces (mineshafts, strongholds), [#1869](https://github.com/cybersicilian/exilecraft/issues/1869) one piece view and wood lookup with the motifs.
+- Structure rewrites (#1866): [#1868](https://github.com/cybersicilian/exilecraft/issues/1868) code-built pieces (mineshafts, strongholds), [#1869](https://github.com/cybersicilian/exilecraft/issues/1869) one piece view and wood lookup with the motifs, [#1878](https://github.com/cybersicilian/exilecraft/issues/1878) traps that fire again.
 One line per piece of work; the issue holds the detail. The section's full text as of 1 Dec is in [pack-state/25](docs/handoff/pack-state/25-moved-from-handoffmd-open-work-2026-12-01.md); older epics and backlog in [open-issues.md](docs/handoff/open-issues.md). Advancements (#1405, #1251) and vanilla 1.21 systems (#1478) moved to [pack-state/35](docs/handoff/pack-state/35-moved-from-handoffmd-current-state-2026-12-01-thirteenth-pass.md).
 
 - [#1805](https://github.com/cybersicilian/exilecraft/issues/1805) Core GameTests: 9 required tests fail (combat skill XP, fruit-wood crates, skill tables).
@@ -255,11 +255,12 @@ Older backlog (8 GB and performance, Lantern, pruning, Wake Hall, factory and po
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-02 19:46 MST** · local-agent-mode-eng-journal · `h-e7bc37` — World boards get a search on the plate, a recipe slip beside the card rack, and are seen by everyone near (6e1a9d67, #1874). **Next:** #1874 client look with two players (one game slot): search, slip at stump/workshop/Cook's Table, the shared view; fold it into #1737's look. **Issues:** opened #1874.
 - **2026-12-02 19:38 MST** · local-agent-mode-eng-journal · `h-c92334` — Structures stop placing removed blocks (6199c479, #1866): Core world/rewrite/StructureRewrites rewrites every structure piece placed into a world (@ModifyReturnValue on StructureTemplate.processBlockInfos, priority 900, before #1864's motifs). **Next:** Look at a village (crafting stump, stove, smithy hearth) and a Goety or Legendary Monsters structure in a client when boots resume. **Issues:** opened #1866, #1868, #1869, #1870; closed #1866.
 - **2026-12-02 19:36 MST** · local-agent-mode-eng-journal · `h-c1800f` — The butterfly net catches every critter (c3ba5e89, Ian 2026-12-02). **Next:** #1875: run CritterNetGameTest (3 tests, GameTest slot) and look in a client: net a frog, crab, bee and tiny bird; net to jar from the off hand; a plain net burns on a strider. **Issues:** opened #1875.
 - **2026-12-02 19:35 MST** · local-agent-mode-eng-journal · `h-c2e9b1` — Stations finish with a popup (ccbafa0e, #1873): Core Cue.made (cue/Made, client cue/client/MadeRenderer) gives every station the crafting stump's finish (pieces lift and gather over the block, the made thing pops up, turns once and goes; several burst outward… **Next:** Compile Tinkers once Commons compiles (build.py :exile-tinkers:build), then #1873's six client steps (one game slot). **Issues:** opened #1873.
-- **2026-12-02 19:35 MST** · local-agent-mode-eng-journal · `h-45a927` — /exile coins add <amount> [garnet|topaz|sapphire|diamond] [<targets>] (ops) puts coins in purses (Core purse/PurseCommand). **Next:** #1872: the unfinished law/ code (Witness and Challenge bribes) refunds with Purse.add; switch to Purse.refund when that lane lands law/. **Issues:** opened #1872.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-02 19:35 MST** · local-agent-mode-eng-journal · `h-45a927` — /exile coins add <amount> [garnet|topaz|sapphire|diamond] [<targets>] (ops) puts coins in purses (Core purse/PurseCommand). **Next:** #1872: the unfinished law/ code (Witness and Challenge bribes) refunds with Purse.add; switch to Purse.refund when that lane lands law/. **Issues:** opened #1872.
 - **2026-12-02 19:33 MST** · me · `h-6def84` — #1558: upper Ziggurat tables roll graded Divine prefabs; added reusable loot grading function and updated ledger. **Next:** #1558 remains open: compile Exile Tinkers and run loot-table runtime checks; build queue cache was denied by sandbox.
 - **2026-12-02 15:21 MST** · local-agent-mode-eng-journal · `h-8256a3` — Sprites redrawn to the style guide with ChatGPT (#1794): 2,379 skill/perk/modifier icons from 600 drafts (icon_drafts.py), 10 Tinkers tools (2,708 files), 86 larger sprites, 135 layered, animated and effect sprites. **Next:** See them in a client (skill tree, Tinkers tools with an overlay, tinted vessels, strips); brew_bottles.py's placed bottles still follow the old vessels.
 - **2026-12-02 15:12 MST** · local-agent-mode-eng-journal · `h-f998b2` — 21e27cfd: up to 240 stat picks by 999 (Draft.STAT_CAP) and starting skill levels never count toward 999 (Progress.characterTotal). **Next:** #1837: verbs for the 70 wave 9 perks. **Issues:** opened #1837.
@@ -270,7 +271,6 @@ Older backlog (8 GB and performance, Lantern, pruning, Wake Hall, factory and po
 - **2026-12-02 14:28 MST** · claude-code · `h-32e46d` — Asked: Loot in the sunken foundry and decorations should leverage the full extent (+1 follow-up request) Ended with: [#1748](https://github.com/cybersicilian/exilecraft/issues/1748) is fixed and closed.
 - **2026-12-02 14:28 MST** · claude-code · `h-32243f` — Asked: [image] buffs and shit look shit (+1 follow-up request) Ended with: I've told [Test rebuild](#local_e4acd766-e9ea-4c21-ab6e-3e2df2d939f9) that my build and install are done, so it can start its own.
 - **2026-12-02 14:28 MST** · claude-code · `h-ed04cf` — Asked: books in the wake hall's library look too ordered and organized, and it doesn't feel much like a library.
-- **2026-12-02 14:28 MST** · claude-code · `h-332ca2` — Asked: The sunken foundry - if it doesn't have a clear exit to the surface level - should have a stair case Ended with: The Wake Hall (the sunken foundry's entrance) now gets a staircase to the surface whenever you can't walk from its door to open land.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

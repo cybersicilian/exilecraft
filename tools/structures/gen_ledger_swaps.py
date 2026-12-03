@@ -4,8 +4,8 @@ Every ledger row that cuts, merges or hides a block and names one block that rep
 from every mod build with the pack's blocks (docs/structure-rewrites.md). A glob row maps glob to glob
 (mcwfurnitures:*_chair -> handcrafted:*_chair keeps the wood). Rows are left out when:
   - the replacement is not one registered block (a mechanism, a tag, a list, "see the specific rows");
-  - the block works where structures put it (pistons, dispensers and observers in temple traps, spawners, jigsaws,
-    infested stone, locked dungeon blocks): DENY below; or the replacement would break it there: WRONG_IN_PLACE;
+  - the block works where structures put it (spawners, jigsaws, infested stone, locked dungeon blocks): DENY below;
+    or the replacement would break it there: WRONG_IN_PLACE;
   - a curated rule in stations.json places it by context instead (crafting tables, furnaces, brewing stands): CURATED.
 
 Usage (blocks.json from tools/decor/block_ids.py over the client's mods folder):
@@ -28,8 +28,7 @@ DENY = [
     'minecraft:jigsaw', 'minecraft:structure_void', 'minecraft:structure_block', 'minecraft:barrier',
     'minecraft:bedrock', 'minecraft:light', 'minecraft:spawner', 'minecraft:trial_spawner', 'minecraft:vault',
     'minecraft:reinforced_deepslate', 'minecraft:nether_portal', 'minecraft:end_portal*', 'minecraft:end_gateway',
-    'minecraft:*piston*', 'minecraft:observer', 'minecraft:dispenser', 'minecraft:dropper', 'minecraft:crafter',
-    'minecraft:*command_block', 'minecraft:infested_*', '*:*copycat*', '*:locked_*', '*:boss_doorway_*',
+    'minecraft:moving_piston', 'minecraft:*command_block', 'minecraft:infested_*', '*:*copycat*', '*:locked_*', '*:boss_doorway_*',
     '*:*indestructible*', '*:*spawner*',
 ]
 # Swaps the ledger names that would break what structures put there (judged against the templates, 2026-12-02).
@@ -43,6 +42,12 @@ WRONG_IN_PLACE = {
     'naturalist:knapsack': 'a knapsack holds its contents, as a sack does',
     'naturalist:knapsack_filled': 'a knapsack holds its contents, as a sack does',
     'twilightforest:uncrafting_table': 'a crushing wheel is a machine part, not a table',
+}
+# Where the ledger's replacement is right for the item but not for the block in place. Temple traps' redstone parts
+# become the ledger's Create parts (Ian, 2026-12-02, #1870: "replace them"), so an extended piston's head becomes
+# Create's piston head, not a second piston.
+IN_PLACE = {
+    'minecraft:piston_head': 'create:mechanical_piston_head',
 }
 CURATED = [
     'minecraft:crafting_table', 'minecraft:furnace', 'minecraft:blast_furnace', 'minecraft:brewing_stand',
@@ -83,6 +88,7 @@ def swaps(repo, ids):
             if not ID.match(src) or src.startswith(('mechanic:', 'recipe:')):
                 continue
             for block, target in expand(src, to, ids):
+                target = IN_PLACE.get(block, target)
                 if block == target or target not in ids:
                     continue
                 if block in WRONG_IN_PLACE or any(fnmatch.fnmatch(block, d) for d in DENY + CURATED):

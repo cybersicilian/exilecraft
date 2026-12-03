@@ -132,12 +132,24 @@ record Rule(BlockMatch from, List<String> to, @Nullable BlockMatch near, int rad
         return null;
     }
 
-    /** {@code to}'s default state with every property {@code from} shares by name and value (facing, axis, lit...). */
-    static BlockState carry(BlockState from, Block to) {
+    /**
+     * {@code to}'s default state with every property {@code from} shares by name and value (facing, axis, lit...), then
+     * the {@code states} renames for properties the two name differently: {@code "extended=true" -> ["state=extended"]}
+     * makes an extended vanilla piston an extended Create one.
+     */
+    static BlockState carry(BlockState from, Block to, Map<String, List<String>> states) {
         BlockState out = to.defaultBlockState();
         for (Property<?> p : out.getProperties()) {
             Property<?> mine = from.getBlock().getStateDefinition().getProperty(p.getName());
             if (mine != null) out = set(out, p, valueName(mine, from));
+        }
+        if (states.isEmpty()) return out;
+        for (Property<?> mine : from.getProperties()) {
+            for (String rename : states.getOrDefault(mine.getName() + "=" + valueName(mine, from), List.of())) {
+                int eq = rename.indexOf('=');
+                Property<?> p = eq > 0 ? to.getStateDefinition().getProperty(rename.substring(0, eq)) : null;
+                if (p != null) out = set(out, p, rename.substring(eq + 1));
+            }
         }
         return out;
     }
