@@ -146,3 +146,11 @@ nearest one's state.
   the panel is Lights Out because it is always solvable from a scramble of presses and reads at a glance.
 - No new masonry: the ziggurat is the vanilla sandstone family, so an abandoned one demolishes into sandstone, with
   no valuable block in its walls.
+
+## First boot (2026-12-02, #1556)
+
+`ZigguratGameTest` passes 3/3 (the wall check had read `zg.baseY` before the builder sited the plinth). The Lens tour
+showed the Sands at dusk, the ziggurat standing (28 ticks, about 2 s of builder work, logged per raise), the gate
+sealing after 10 s, floor 1 waking with 5 monsters and a ward (Lens worlds start Peaceful, so the tour sets Normal),
+floors 1 to 4 cleared in turn, a glyph panel on floor 2, cobwebs on floor 3 and floor 4's sinking sand dropping a
+player a floor. Left for hand play (glyph presses, the plate, leaving, a death, room light): #1886.
