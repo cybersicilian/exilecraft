@@ -16,10 +16,16 @@ export type CurveTri =
 export type CurveOver =
   | { $: "Base0" }
   | { $: "Set"; k: number; v: number; rest: CurveOver };
+export type CurveFlow =
+  | { $: "Ending"; id: number }
+  | { $: "Lapse" }
+  | { $: "Beat"; id: number; next: CurveFlow }
+  | { $: "Choice"; left: CurveFlow; right: CurveFlow };
 
 declare const module: {
   "ir:eval"(c: CurveCond, f: CurveFacts): CurveTri;
   "ir:patch_ask"(o: CurveOver, base: number, k: number): number;
+  "ir:ends"(f: CurveFlow): number;
 };
 
 export default module;
