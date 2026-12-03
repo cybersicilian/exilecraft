@@ -269,7 +269,6 @@ Older backlog (8 GB and performance, Lantern, pruning, Wake Hall, factory and po
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-03 07:20 MST** · local-agent-mode-eng-journal · `h-d700b2` — The electron tube has an Act 2 recipe: glass pane over copper wire over an iron sheet at the Workbench (Engineering 10). **Next:** #1251: Ian's client look in the playtest once it runs this commit or later.
 <!-- /composite:deltas -->
 
