@@ -16,8 +16,12 @@
     "SeaHolderMixin",
     "SeaCoordinateMixin",
     "StreamFlowMixin",
+    "FallEndMixin",
     "RandomStateAccessor",
     "ServerLevelLightningInvoker"
+  ],
+  "client": [
+    "FallMistMixin"
   ],
   "injectors": {
     "defaultRequire": 1
