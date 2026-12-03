@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-03 07:00 MST, by local-agent-mode-eng-journal: The Acts 0-3 advancements are walked in game: FrontierWayfinderGameTest (595baf5c) runs the Wayfinder walk over Landfall and Acts 1-3 on Frontier's GameTest server; it finishes every required node and opens Act 4, and e… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-03 07:09 MST, by me: Added explicit GameTest coverage for removal of Garnished static sepia from soul sand valley; existing species implementation predates this turn. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -269,8 +269,7 @@ Older backlog (8 GB and performance, Lantern, pruning, Wake Hall, factory and po
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-03 07:00 MST** · local-agent-mode-eng-journal · `h-24c22d` — The Acts 0-3 advancements are walked in game: FrontierWayfinderGameTest (595baf5c) runs the Wayfinder walk over Landfall and Acts 1-3 on Frontier's GameTest server; it finishes every required node and opens Act 4, and every node shows. **Next:** #1251: Ian's client look in the playtest once it runs 595baf5c or later (checklist, Wayfinder step, Awake/Stockpile visible, Act 1 opens).
+- **2026-12-03 07:09 MST** · me · `h-5b173b` — Added explicit GameTest coverage for removal of Garnished static sepia from soul sand valley; existing species implementation predates this turn. **Next:** #1375: run full-pack GameTest and verify natural generation and planted growth; sandbox denied Gradle wrapper lock. **Late for:** `h-6269e9`.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
