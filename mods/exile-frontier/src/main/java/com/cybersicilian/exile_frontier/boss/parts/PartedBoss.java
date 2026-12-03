@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_frontier.boss.parts;
 
 import com.cybersicilian.exile_frontier.boss.FrontierBoss;
+import java.util.List;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -26,11 +27,16 @@ import org.jetbrains.annotations.Nullable;
  * and brighter on a weak spot, the way its large monsters show theirs.
  */
 public abstract class PartedBoss extends FrontierBoss implements MonsterPartHost {
-    /** Each breakable zone's wear, two bits a zone in the order the spec lists them ({@link BossParts#wear}). */
-    public static final EntityDataAccessor<Integer> PART_WEAR =
-            SynchedEntityData.defineId(PartedBoss.class, EntityDataSerializers.INT);
+    /**
+     * Each zone's crack level ({@link BossParts#level}), four bits a zone in the order the spec lists them, sixteen
+     * zones a long: {@link BossParts#MAX_ZONES} in all.
+     */
+    public static final List<EntityDataAccessor<Long>> PART_CRACKS = List.of(
+            SynchedEntityData.defineId(PartedBoss.class, EntityDataSerializers.LONG),
+            SynchedEntityData.defineId(PartedBoss.class, EntityDataSerializers.LONG));
 
     private @Nullable BossParts parts;
+    private @Nullable Cracks cracks;
     /** While a part's hit runs through {@link #hurt}: its hitzone (else -1) and where it landed. */
     private float partHitzone = -1;
     private Vec3 partAt = Vec3.ZERO;
@@ -51,10 +57,16 @@ public abstract class PartedBoss extends FrontierBoss implements MonsterPartHost
         return parts;
     }
 
+    /** How far its damage cracks have spread, for the renderer (client side; see {@link Cracks}). */
+    public Cracks cracks() {
+        if (cracks == null) cracks = new Cracks(this);
+        return cracks;
+    }
+
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
-        builder.define(PART_WEAR, 0);
+        for (EntityDataAccessor<Long> cracks : PART_CRACKS) builder.define(cracks, 0L);
     }
 
     @Override
@@ -121,6 +133,7 @@ public abstract class PartedBoss extends FrontierBoss implements MonsterPartHost
     public void tick() {
         super.tick();
         if (!level().isClientSide) parts().tick();
+        else cracks().tick();
     }
 
     @Override

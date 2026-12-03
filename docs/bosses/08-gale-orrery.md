@@ -65,13 +65,27 @@ From the outside in:
 - **Gale ring:** eight cracked brass slabs with engraved filigree, verdigris, finials and a Resonance jewel each,
   turning once every 12 s about the upright, pinned on the stem above and the bob's axle below (the outer gimbal).
   Their inner lips glow only through a gust's tell.
-- **Gimbal:** a fine gilt hoop with tick marks and beads, pinned to the gale ring at its sides, rocking ±35°.
+- **Gimbal:** a fine gilt hoop with tick marks and beads, pinned to the gale ring at its sides, rocking ±35°: eight
+  segments (`gimbal_0` to `gimbal_7`, a bead in each), each one a part of its own.
 - **Orbits:** each planet rides its own arm at its own height and speed: the green one rising from the lower cap
   (three times round in 12 s), the blue one hanging from the upper (twice, the other way) with a moon on a crank
-  above it; each spins on its axis, and fine wire paths mark both orbits. At half health the orbit winds back and
+  above it; each spins on its axis, and a fine wire track runs under each orbit, in quarters (`orbit_a_0` to `_3`,
+  `orbit_b_0` to `_3`). At half health the orbit winds back and
   whips, and the planets fly loose 0.45 s into it (`RELEASE_TICKS`), then hunt as `OrreryPlanetEntity` (the same
   models, the blue one with its moon), rising and shuddering for 1.25 s before every swing.
-- **Storm glass:** the lens, its storm churning inside; lightning shows in it as a strike lands.
+- **Storm glass:** the lens, its storm churning inside; lightning shows in it as a strike lands. Between strikes
+  the glass crackles (#2003, Ian, 2026-12-03: "The glass vial in the orrery should have animated electricity"):
+  the cloud is drawn in to 80% of the draft's so clear glass shows round it, and six stepped bolts (`bolt_N`)
+  cross it to the wall and the collars. The crackle clip (a 4 s loop on its own controller) flicks a bolt on for
+  2 or 3 frames, never more than two at once, and turns it at least 60° about the upright before it strikes
+  again, so the strikes jump about the glass. Three bolts strike at full health, all six under a quarter, and the
+  clip runs up to twice as fast as the Orrery is hurt; the bolts go with the storm when the glass shatters and
+  die with the Orrery. The lightning is drawn full bright in the model's own pass (`GaleOrreryRenderer`), since
+  the glowmask pass would be hidden behind the glass.
+- **Clearances** (Ian, 2026-12-03: "The orrery's rotating rings shouldn't cut through the planets"): the glass reaches
+  14.8 px from the centre, the planets (band and moon included) 15 to 30.4, the gimbal 31 to 33 and the gale ring 33
+  to 42.5 (finials 45), so no ring, glass or wire passes through a planet in any clip; the summon's dead slabs hang
+  slack outward and the dying ones are thrown clear of the arms. The armillary is about 5.6 blocks across.
 - **Weathervane:** a long gilt arrow with a stepped head and fletched tail, built as a cross so it reads from any
   side, above a compass cross that does not turn. It points the way the next gust will shove you (synced `VANE`, set
   as the tell starts) and stays on the last one.
@@ -89,14 +103,42 @@ plays on the hitboxes on the same cue as on the clients.
 
 | Hitbox (bone) | Zone | Hitzone | Breaks at (share of max health, whole hits) | Once broken |
 | --- | --- | --- | --- | --- |
-| `glass` | the storm glass | 1.5 (a weak spot) | never | |
+| `glass` | the storm glass | 1.5 (a weak spot) | 6% (it cracks, the storm's light leaking through) | it shatters, leaving teeth at its collars and the storm loose (below); the empty cage takes 2.0, and the Orrery calls no lightning of its own |
 | `bob` | the plumb bob | 1.0, the low target | never | |
 | `segment_0` to `segment_7` | each slab of the gale ring | 0.6 (brass) | 2.5% each | it tears off and its hitbox goes; every gust loses its share, down to 40% with the ring bare |
 | `planet_a`, `planet_b` | the arm planets | 0.8 | 5% each | it snaps off; at half health only the planets left fly loose, so a planet broken first shortens the planets' shield or skips it |
+| `gimbal_0` to `gimbal_7` | each segment of the gimbal hoop | 0.6 (gilt) | 2% each | it snaps out and leaves a lane of still air (below) |
+| `orbit_a_0` to `_3`, `orbit_b_0` to `_3` | each quarter of a planet's wire track | 0.6 (wire) | 1.5% each | it snaps; the planet on that track derails when it runs onto the gap (below) |
 
-At the release both planets' hitboxes leave the arms. A blow on its own box whose line (your aim, an arrow's flight)
+**Every ring segment breaks on its own** (Ian, 2026-12-03: "each individual ring segment should be individually
+destructible"; `OrreryRings`). The gale ring's slabs did already; now the gimbal's eight segments and the tracks' eight
+quarters do too, each with its own verb:
+
+- **A gap in the gimbal is a lane of still air.** Anyone in line with a broken gimbal segment, seen from above, is
+  spared the sweeping gust. The lane turns with the gale ring (a turn every 12 s), so you step into it as it comes round.
+  The gust's tell shows it: no wind streams through you when you will stand in the lane as the gust lands. Aimed
+  gusts (Hollow) still reach you there.
+- **A gap in a track derails its planet.** While the planets ride their arms (phase one), a planet that runs onto a
+  broken quarter of its own track comes off its arm with a grind of sparks and flies loose there and then, as at the
+  release. You fight it while the Orrery still takes full damage, rather than behind the planets' shield at half
+  health. Breaking a planet off outright (its own hitbox) still removes it with no add.
+
+At the release both planets' hitboxes leave the arms. A loose planet cracks as it is hurt (under two thirds and a
+third of its health) and, knocked out, tumbles and bursts apart in its own metal (Ian, 2026-12-03: "The orrery's
+glass middle should be destructible as should the planets"). A blow on its own box whose line (your aim, an arrow's flight)
 runs through a hitbox lands on that part, so the glass inside the body box can be hit. Other hits on the box count as
 plain. Lightning never hurts it, and the planets' shield (a fifth of the damage) applies to part hits too.
+
+**The loose storm** (Ian, 2026-12-03: "The storm should run loose when the glass is broken"). When the glass shatters
+the storm inside escapes as its own entity, `loose_storm` (`LooseStormEntity`, model `loose_storm.geo.json` from
+`gale_orrery_rig.py`): the glass's thundercloud grown about 4 blocks across, churning and raining. It drifts over the
+fight 7 blocks above one player and then another (it turns to someone else every 8 s), at most 0.12 blocks a tick, about
+half a walk. Every 3.5 s (2.25 s once Dissonant) it gathers a strike: the cloud flickers, a thunder rumble, and the
+Orrery's spark ring marks the ground under it, on a player standing within 3 blocks of its middle or else straight down;
+1.5 s later real lightning lands in the ring. One strike at a time, and its tells go through the Orrery's attack
+director with everything else. Nothing hurts it; it blows apart when the Orrery falls or leaves, or the thunderstorm
+passes. It is never saved: an Orrery whose glass is broken lets it out again (after a reload). So breaking the glass is
+a trade: a 2.0 weak spot early, for lightning from the first phase on in every Resonance mode.
 
 **Planned (before the GeckoLib model; the parts above replace the `PartEntity` bob and the ring's "no hitbox"):**
 
@@ -176,6 +218,7 @@ ring pose are synced data that the model reads every frame, so every client sees
 | conjunction | event 76 | 60 + 40 + 40 | the rings stop dead and line up flat; the stripe glows full; it sinks to the ground; the gale ring lifts off and stands on edge upwind, its sails at full speed through the Gale |
 | retrograde | event 77 | 30 | the vane spins a full turn in 20 ticks, then points (Dissonant) |
 | lightning_call | event 78 | 10 | the lens flashes white-blue and the cups stop (Dissonant) |
+| crackle | its own controller | loop (80, faster as hurt) | bolts flick on and off in the storm glass and jump between places |
 | planet aim / knockout / relaunch | planet events 70 / 71 / 72 | 25 / 20 / 40 | the planet holds and brightens / wobbles and drops / shakes in its crater, then lifts |
 | death | vanilla 3 | 80 | the rings slow and stop one by one; the vane spins loose; the gimbal (the inner ring) comes free and falls |
 
@@ -279,8 +322,9 @@ planets are then extra lee during the Gale, and the boss takes full damage, ×1.
 ## Adds
 
 The two planets are the only adds (three with six or more players: a blackened-iron planet_c with the cobalt
-planet's boxes). They are never killed, only knocked out, so their number is capped by construction. No other
-minions: the wind is the crowd.
+planet's boxes). They are never killed, only knocked out, so their number is capped by construction. Besides them
+there is only the loose storm once the glass breaks (above), one cloud that nothing can hurt. No other minions: the
+wind is the crowd.
 
 ## Resonance modes
 

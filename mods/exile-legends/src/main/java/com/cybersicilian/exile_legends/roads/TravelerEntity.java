@@ -222,6 +222,7 @@ public class TravelerEntity extends AbstractVillager implements Wearer {
                 double[] step = ahead(12);
                 int y = level().getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) step[0], (int) step[1]);
                 teleportTo(step[0], y, step[1]);
+                if (level() instanceof ServerLevel server) Ferry.tend(server, this); // set down on water: a boat at once
             }
         }
     }

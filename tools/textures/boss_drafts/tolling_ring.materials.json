@@ -1,0 +1,248 @@
+{
+ "ring": {
+  "material": "iron",
+  "finish": [
+   "rivets",
+   "rust"
+  ]
+ },
+ "hub_window": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "chain_0": {
+  "material": "blackened_iron"
+ },
+ "tenor": {
+  "material": "blackened_iron"
+ },
+ "tenor_bell": {
+  "material": "bellbronze",
+  "finish": [
+   "verdigris",
+   "filigree"
+  ]
+ },
+ "tenor_clapper": {
+  "material": "blackened_iron"
+ },
+ "spoke_0": {
+  "material": "iron",
+  "finish": [
+   "rust"
+  ]
+ },
+ "spoke_1": {
+  "material": "iron",
+  "finish": [
+   "rust"
+  ]
+ },
+ "spoke_2": {
+  "material": "iron",
+  "finish": [
+   "rust"
+  ]
+ },
+ "spoke_3": {
+  "material": "iron",
+  "finish": [
+   "rust"
+  ]
+ },
+ "bell_0": {
+  "material": "bellbronze",
+  "finish": [
+   "verdigris",
+   "lightning"
+  ]
+ },
+ "bell_0_yoke": {
+  "material": "iron",
+  "finish": [
+   "rivets"
+  ]
+ },
+ "bell_0_clapper": {
+  "material": "blackened_iron"
+ },
+ "bell_0_glow": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "bell_1": {
+  "material": "bellbronze",
+  "finish": [
+   "verdigris",
+   "lightning"
+  ]
+ },
+ "bell_1_yoke": {
+  "material": "iron",
+  "finish": [
+   "rivets"
+  ]
+ },
+ "bell_1_clapper": {
+  "material": "blackened_iron"
+ },
+ "bell_1_glow": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "bell_2": {
+  "material": "bellbronze",
+  "finish": [
+   "verdigris",
+   "lightning"
+  ]
+ },
+ "bell_2_yoke": {
+  "material": "iron",
+  "finish": [
+   "rivets"
+  ]
+ },
+ "bell_2_clapper": {
+  "material": "blackened_iron"
+ },
+ "bell_2_glow": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "bell_3": {
+  "material": "bellbronze",
+  "finish": [
+   "verdigris"
+  ]
+ },
+ "bell_3_yoke": {
+  "material": "iron",
+  "finish": [
+   "rivets"
+  ]
+ },
+ "bell_3_clapper": {
+  "material": "blackened_iron"
+ },
+ "bell_3_glow": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "bell_4": {
+  "material": "bellbronze",
+  "finish": [
+   "verdigris",
+   "lightning"
+  ]
+ },
+ "bell_4_yoke": {
+  "material": "iron",
+  "finish": [
+   "rivets"
+  ]
+ },
+ "bell_4_clapper": {
+  "material": "blackened_iron"
+ },
+ "bell_4_glow": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "bell_5": {
+  "material": "bellbronze",
+  "finish": [
+   "verdigris",
+   "lightning"
+  ]
+ },
+ "bell_5_yoke": {
+  "material": "iron",
+  "finish": [
+   "rivets"
+  ]
+ },
+ "bell_5_clapper": {
+  "material": "blackened_iron"
+ },
+ "bell_5_glow": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "bell_6": {
+  "material": "bellbronze",
+  "finish": [
+   "verdigris",
+   "lightning"
+  ]
+ },
+ "bell_6_yoke": {
+  "material": "iron",
+  "finish": [
+   "rivets"
+  ]
+ },
+ "bell_6_clapper": {
+  "material": "blackened_iron"
+ },
+ "bell_6_glow": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "bell_7": {
+  "material": "bellbronze",
+  "finish": [
+   "verdigris"
+  ]
+ },
+ "bell_7_yoke": {
+  "material": "iron",
+  "finish": [
+   "rivets"
+  ]
+ },
+ "bell_7_clapper": {
+  "material": "blackened_iron"
+ },
+ "bell_7_glow": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "bell": {
+  "material": "bellbronze",
+  "finish": [
+   "verdigris",
+   "lightning"
+  ]
+ },
+ "bell_yoke": {
+  "material": "iron"
+ },
+ "bell_clapper": {
+  "material": "blackened_iron"
+ },
+ "bell_glow": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ }
+}

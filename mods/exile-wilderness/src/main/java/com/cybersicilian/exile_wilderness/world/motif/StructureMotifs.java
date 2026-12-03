@@ -21,16 +21,19 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  * {@code config/exile_wilderness-motifs.toml}.
  */
 public final class StructureMotifs {
-    /** In order: seats and tables claim their trapdoors before railings and shutters look at them. */
+    /**
+     * In order, each over the whole piece before the next: seats and tables claim their trapdoors before railings and
+     * shutters look at them, and floors judge only the shut trapdoors no other motif took.
+     */
     private static final List<Motif> MOTIFS = List.of(new Seats(), new Tables(), new Railings(), new Shutters(),
-            new LogStraps());
+            new LogStraps(), new Floors());
     private static final ModConfigSpec SPEC;
     private static final ModConfigSpec.ConfigValue<List<? extends String>> OFF;
 
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
         OFF = builder.comment("Structure motifs to leave as the structure's own blocks, by id: "
-                        + "seat, table, railing, shutter, log_strap.")
+                        + "seat, table, railing, shutter, log_strap, floor.")
                 .defineListAllowEmpty("off", List.of(), () -> "", o -> o instanceof String);
         SPEC = builder.build();
     }
@@ -56,10 +59,10 @@ public final class StructureMotifs {
             return infos;
         }
         PieceView view = new PieceView(infos, settings.getMirror(), settings.getRotation());
-        for (int i = 0; i < view.size(); i++) {
-            BlockState template = view.info(i).state();
-            BlockPos pos = view.info(i).pos();
-            for (Motif motif : on) {
+        for (Motif motif : on) {
+            for (int i = 0; i < view.size(); i++) {
+                BlockState template = view.info(i).state();
+                BlockPos pos = view.info(i).pos();
                 if (motif.starts(template) && !view.taken(pos)) {
                     motif.apply(view, pos, view.at(pos));
                 }

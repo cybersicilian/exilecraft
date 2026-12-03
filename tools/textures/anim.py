@@ -22,11 +22,24 @@ CHOREO (JSON)::
 
 Times are seconds, or beats when the clip gives ``"bpm"`` (``"beats"`` then sets its length). A key's pose lists each
 bone's rotation in degrees, Bedrock's axes, added to the bone's rest rotation as GeckoLib does (``[x, y, z]``, or
-``{"rotation": [...], "position": [...]}``); a bone a key leaves out is at rest at that key. ``loop`` is true, false
-or ``"hold"`` (hold the last frame). Easing names are in ``EASE``. A spring drives off the summed keyed rotation of
-its driver's chain from the root, so a chimney sways with the hips as well as the spine; a spring of ``stiffness`` k trails
-by ``gain`` x the driver's angular acceleration / k degrees (0 none), wobbles out by ``damping``, never further than
-``limit`` degrees (soft), and sways only on ``axes``. Looping clips run the springs three times round and keep the last.
+``{"rotation": [...], "position": [...], "scale": [...]}``); a bone a key leaves out is at rest at that key. ``loop``
+is true, false or ``"hold"`` (hold the last frame). Easing names are in ``EASE``.
+
+A clip may also (or instead) give ``"tracks"``: each bone its own keys (``{"t", "ease", "pose": {channel: value}}``),
+repeated every ``period`` seconds from ``offset`` when given, so bubbles and drips run on cycles of their own.
+
+A spring drives off the summed rotation of its driver's chain from the root, so a chimney sways with the hips as well
+as the spine; a spring of ``stiffness`` k trails by ``gain`` x the driver's angular acceleration / k degrees (0 none),
+wobbles out by ``damping``, never further than ``limit`` degrees (soft), and sways only on ``axes``.
+
+A hang (``"hangs": {"ladle": {"damping": 0.8, "limit": 70, "floor": 0.5}}``) is a pendulum: the bone swings about its
+pivot under gravity (``gravity`` blocks/s², 9.8) as its parent carries the pivot, so a bucket or censer lags a swing,
+overshoots a stop and settles plumb; ``grip`` (1/s²) turns it back toward where its parent holds it, as a loose fist
+does, ``damping`` (1/s) bleeds the swing, and ``soften`` (seconds, 0.08) smooths the path its pivot is carried
+along, since an arm is no rigid rod. It is never more than ``limit`` degrees from that hold and never below
+``floor`` model pixels (it comes to rest on the ground). It starts each clip hanging still. Springs driven by a hanging
+bone see its swing, so the slag in a ladle sloshes. ``only`` / ``except`` list the clips a spring or hang plays in.
+Looping clips run springs and hangs three times round and keep the last.
 """
 from __future__ import annotations
 
@@ -52,13 +65,57 @@ EASE: dict[str, Ease] = {
 }
 
 
+KINDS = ("rotation", "position", "scale")
+REST = {"rotation": [0, 0, 0], "position": [0, 0, 0], "scale": [1, 1, 1]}
+
+
 def channel(pose: dict, bone: str, kind: str) -> np.ndarray:
     v = pose.get(bone)
     if v is None:
-        return np.zeros(3)
+        return np.array(REST[kind], dtype=float)
     if isinstance(v, list):
-        return np.array(v if kind == "rotation" else [0, 0, 0], dtype=float)
-    return np.array(v.get(kind, [0, 0, 0]), dtype=float)
+        return np.array(v if kind == "rotation" else REST[kind], dtype=float)
+    return np.array(v.get(kind, REST[kind]), dtype=float)
+
+
+def tracked(clip: dict, scale: float, length: float) -> dict[str, tuple[list[float], list[str], list[dict]]]:
+    """Each tracked bone's own keys, repeated over the clip when the track has a period."""
+    out = {}
+    for bone, track in clip.get("tracks", {}).items():
+        keys = track["keys"] if isinstance(track, dict) else track
+        period, offset = (track.get("period"), track.get("offset", 0.0)) if isinstance(track, dict) else (None, 0.0)
+        reps = range(-1, int(np.ceil(length / (period * scale))) + 2) if period else [0]
+        ks = sorted(({"t": (k["t"] + offset + r * (period or 0)) * scale, "ease": k.get("ease", "in_out"),
+                      "pose": {bone: k.get("pose", {})}} for r in reps for k in keys), key=lambda k: k["t"])
+        out[bone] = ([k["t"] for k in ks], [k["ease"] for k in ks], [k["pose"] for k in ks])
+    return out
+
+
+def rots(e: np.ndarray) -> np.ndarray:
+    """(N, 3) Bedrock rotations in degrees as (N, 3, 3) matrices in the file's axes, as geo_preview.rot draws them."""
+    x, y, z = np.radians(-e[:, 0]), np.radians(e[:, 1]), np.radians(-e[:, 2])
+    o, i = np.zeros(len(e)), np.ones(len(e))
+    mx = np.stack([i, o, o, o, np.cos(x), -np.sin(x), o, np.sin(x), np.cos(x)], 1).reshape(-1, 3, 3)
+    my = np.stack([np.cos(y), o, np.sin(y), o, i, o, -np.sin(y), o, np.cos(y)], 1).reshape(-1, 3, 3)
+    mz = np.stack([np.cos(z), -np.sin(z), o, np.sin(z), np.cos(z), o, o, o, i], 1).reshape(-1, 3, 3)
+    return mz @ my @ mx
+
+
+def euler(m: np.ndarray) -> np.ndarray:
+    """(N, 3, 3) matrices back to Bedrock rotations in degrees (the inverse of ``rots``), unwrapped over time."""
+    b = np.arcsin(np.clip(-m[:, 2, 0], -1.0, 1.0))
+    a = np.unwrap(np.arctan2(m[:, 1, 0], m[:, 0, 0]))
+    c = np.unwrap(np.arctan2(m[:, 2, 1], m[:, 2, 2]))
+    return np.degrees(np.stack([-c, b, -a], 1))
+
+
+def turn(u: np.ndarray, v: np.ndarray) -> np.ndarray:
+    """The smallest rotation taking unit vector u to unit vector v."""
+    w, c = np.cross(u, v), float(np.dot(u, v))
+    if c < -0.9999:
+        return np.eye(3)  # opposite: no unique turn; hold
+    k = np.array([[0, -w[2], w[1]], [w[2], 0, -w[0]], [-w[1], w[0], 0]])
+    return np.eye(3) + k + k @ k / (1.0 + c)
 
 
 def keyed(clip: dict, scale: float) -> tuple[list[float], list[str], list[dict]]:
@@ -89,29 +146,127 @@ def chain(parents: dict[str, str | None], bone: str) -> list[str]:
     return out
 
 
-def bake_clip(name: str, clip: dict, springs: dict, parents: dict[str, str | None], fps: int) -> dict:
+def plays(spec: dict, name: str) -> bool:
+    return (not spec.get("only") or name in spec["only"]) and name not in spec.get("except", ())
+
+
+def hang(bone: str, spec: dict, geo: dict, parents: dict[str, str | None], at, fine: np.ndarray,
+         loop: bool) -> np.ndarray:
+    """A hanging bone's rotation on the fine grid (keyed rotation included), as its pendulum swings."""
+    bones = {b["name"]: b for b in geo["bones"]}
+    up = chain(parents, parents[bone])[::-1]  # root first, to the hanging bone's parent
+    wr, wt = np.repeat(np.eye(3)[None], len(fine), 0), np.zeros((len(fine), 3))
+    for b in up:
+        piv = np.array(bones[b].get("pivot", [0, 0, 0]), dtype=float)
+        r = rots(np.array(bones[b].get("rotation", [0, 0, 0]), dtype=float) + at(b, "rotation"))
+        t = piv - r @ piv + at(b, "position")
+        wt = wt + np.einsum("nij,nj->ni", wr, t)
+        wr = wr @ r
+    me = bones[bone]
+    piv = np.array(me.get("pivot", [0, 0, 0]), dtype=float)
+    rest = np.array(me.get("rotation", [0, 0, 0]), dtype=float)
+    own = rots(rest + at(bone, "rotation"))
+    pts, mass = [], []  # the bone's and its children's cube corners and centres, relative to its pivot
+    for b in [bone] + [c for c, p in parents.items() if p == bone]:
+        for c in bones[b].get("cubes", []):
+            o, s = np.array(c["origin"], dtype=float), np.array(c["size"], dtype=float)
+            pts += [o + s * np.array(d) - piv for d in np.ndindex(2, 2, 2)]
+            mass.append((np.prod(s), o + s / 2 - piv))
+    pts = np.array(pts)
+    com = sum(v * c for v, c in mass) / sum(v for v, _ in mass)
+    length = float(np.linalg.norm(com))
+    g = np.array([0.0, -spec.get("gravity", 9.8) * 16.0, 0.0])
+    decay, limit, floor = spec.get("damping", 0.8), np.radians(spec.get("limit", 70.0)), spec.get("floor")
+    grip = spec.get("grip", 0.0)  # 1/s²: how hard the hand turns it back toward where it holds it
+    pivot = np.einsum("nij,j->ni", wr, piv) + wt
+    drawn = pivot.copy()  # where the pivot is drawn: the floor holds against this, the swing is driven by the softened
+    soft = spec.get("soften", 0.08)  # seconds: an arm is no rigid rod, so the kinks between keys don't jolt it
+    if soft > 0 and len(fine) > 2:
+        step = fine[1] - fine[0]
+        w = np.exp(-0.5 * (np.arange(-int(3 * soft / step), int(3 * soft / step) + 1) * step / soft) ** 2)
+        pad = len(w) // 2
+        ext = np.concatenate([pivot[-pad - 1:-1], pivot, pivot[1:pad + 1]]) if loop else np.pad(pivot, ((pad, pad), (0, 0)), "edge")
+        pivot = np.stack([np.convolve(ext[:, k], w / w.sum(), "valid") for k in range(3)], 1)
+    held = np.einsum("nij,nj->ni", wr, np.einsum("nij,j->ni", own, com)) / length  # where the parent holds it
+
+    def lowest(i: int, u: np.ndarray) -> float:
+        s = turn(held[i], u) @ wr[i] @ own[i]
+        return float((pts @ s.T)[:, 1].min() + drawn[i, 1])
+
+    def settle(i: int, b: np.ndarray) -> np.ndarray:
+        u = (b - pivot[i]) / max(np.linalg.norm(b - pivot[i]), 1e-9)
+        ang = np.arccos(np.clip(u @ held[i], -1.0, 1.0))
+        if ang > limit:  # no further from where the parent holds it than limit
+            w = np.cross(held[i], u)
+            w = w / max(np.linalg.norm(w), 1e-9)
+            u = np.cos(limit) * held[i] + np.sin(limit) * np.cross(w, held[i])  # toward u, limit from held
+        if floor is not None and lowest(i, u) < floor:
+            # Rest on the ground: tip it up the way it already leans (or the way it is held) until it clears.
+            h = np.array([u[0], 0.0, u[2]])
+            if np.linalg.norm(h) < 0.05:
+                h = np.array([held[i, 0], 0.0, held[i, 2]])
+            h = h / np.linalg.norm(h) if np.linalg.norm(h) > 1e-6 else np.array([0.0, 0.0, -1.0])
+            dip = lambda e: h * np.cos(e) + np.array([0.0, np.sin(e), 0.0])  # e: elevation, below 0 under level
+            lo, hi = float(np.arcsin(np.clip(u[1], -1.0, 1.0))), 0.6  # from where it is, up to a little over level
+            for _ in range(12):
+                mid = (lo + hi) / 2
+                lo, hi = (mid, hi) if lowest(i, dip(mid)) < floor else (lo, mid)
+            u = dip(hi)
+        return pivot[i] + u * length
+
+    dt = fine[1] - fine[0] if len(fine) > 1 else 1.0
+    plumb = settle(0, pivot[0] + np.array([0.0, -length, 0.0]))
+    b, prev = plumb.copy(), plumb.copy()
+    bobs = np.zeros((len(fine), 3))
+    for _ in range(3 if loop else 1):
+        for i in range(len(fine)):
+            pull = g + grip * (pivot[i] + held[i] * length - b)
+            nxt = settle(i, b + (b - prev) * (1.0 - decay * dt) + pull * dt * dt)
+            prev, b = b, nxt
+            bobs[i] = b
+    u = (bobs - pivot) / length
+    swing = np.array([turn(h, v) for h, v in zip(held, u)])
+    local = np.einsum("nji,njk,nkl->nil", wr, swing @ wr, own)  # parent^T . swing . parent . own
+    return euler(local) - rest
+
+
+def bake_clip(name: str, clip: dict, springs: dict, parents: dict[str, str | None], fps: int,
+              hangs: dict | None = None, geo: dict | None = None) -> dict:
     scale = 60.0 / clip["bpm"] if "bpm" in clip else 1.0
     length = clip["beats"] * scale if "beats" in clip else clip["length"]
-    times, eases, poses = keyed(clip, scale)
+    times, eases, poses = keyed(clip, scale) if clip.get("keys") else ([0.0], ["linear"], [{}])
+    tracks = tracked(clip, scale, length)
     loop = clip.get("loop", False)
     n = int(round(length * fps))
     grid = np.arange(n + 1) / fps
-    bones = sorted({b for p in poses for b in p})
-    out: dict[str, dict] = {}
-    for bone in bones:
-        for kind in ("rotation", "position"):
-            vals = curve(times, eases, poses, bone, kind, grid)
-            if np.abs(vals).max() > 1e-6:
-                out.setdefault(bone, {})[kind] = vals
-    # Springs: each sprung bone trails the summed keyed rotation of its driver's chain.
     sub = 12
     dt = 1.0 / (fps * sub)
+    fine = np.minimum(np.arange(n * sub + 1) * dt, length)
+    sim: dict[str, np.ndarray] = {}  # rotations a hang worked out, on the fine grid
+
+    def at(bone: str, kind: str, ts: np.ndarray = fine) -> np.ndarray:
+        if kind == "rotation" and bone in sim:
+            return np.stack([np.interp(ts, fine, sim[bone][:, k]) for k in range(3)], 1)
+        if bone in tracks:
+            return curve(*tracks[bone], bone, kind, ts)
+        return curve(times, eases, poses, bone, kind, ts)
+
+    for bone, spec in (hangs or {}).items():
+        if plays(spec, name) and geo is not None:
+            sim[bone] = hang(bone, spec, geo, parents, at, fine, loop is True)
+    bones = sorted({b for p in poses for b in p} | set(tracks) | set(sim))
+    out: dict[str, dict] = {}
+    for bone in bones:
+        for kind in KINDS:
+            vals = at(bone, kind, grid)
+            if np.abs(vals - np.array(REST[kind])).max() > 1e-6:
+                out.setdefault(bone, {})[kind] = vals
+    # Springs: each sprung bone trails the summed rotation of its driver's chain.
     for bone, spec in springs.items():
-        if spec.get("only") and name not in spec["only"]:
+        if not plays(spec, name):
             continue
         drivers = chain(parents, spec["driver"])
-        fine = np.minimum(np.arange(n * sub + 1) * dt, length)
-        drive = sum(curve(times, eases, poses, d, "rotation", fine) for d in drivers)
+        drive = sum(at(d, "rotation") for d in drivers)
         acc = np.gradient(np.gradient(drive, dt, axis=0), dt, axis=0)
         k, c, g = spec.get("stiffness", 120.0), spec.get("damping", 9.0), spec.get("gain", 0.1)
         limit = spec.get("limit", 25.0)
@@ -128,7 +283,7 @@ def bake_clip(name: str, clip: dict, springs: dict, parents: dict[str, str | Non
             continue
         rot = out.setdefault(bone, {}).get("rotation")
         if rot is None:
-            rot = curve(times, eases, poses, bone, "rotation", grid)
+            rot = at(bone, "rotation", grid)
         out[bone]["rotation"] = rot + offsets[::sub][: n + 1]
     bones_json = {}
     for bone, chans in sorted(out.items()):
@@ -141,12 +296,15 @@ def bake_clip(name: str, clip: dict, springs: dict, parents: dict[str, str | Non
 def bake(choreo: dict, geo: dict) -> dict:
     """Every clip of a choreography, as GeckoLib's {"animation.<model>.<clip>": clip}."""
     parents = {b["name"]: b.get("parent") for b in geo["bones"]}
-    unknown = {b for c in choreo["clips"].values() for k in c["keys"] for b in k.get("pose", {})} - set(parents)
-    unknown |= {b for b in choreo.get("springs", {})} - set(parents)
+    unknown = {b for c in choreo["clips"].values() for k in c.get("keys", []) for b in k.get("pose", {})}
+    unknown |= {b for c in choreo["clips"].values() for b in c.get("tracks", {})}
+    unknown |= set(choreo.get("springs", {})) | set(choreo.get("hangs", {}))
+    unknown -= set(parents)
     if unknown:
         raise SystemExit(f"bones not in the model: {sorted(unknown)}")
     fps = choreo.get("fps", 20)
-    return {f"animation.{choreo['model']}.{name}": bake_clip(name, clip, choreo.get("springs", {}), parents, fps)
+    return {f"animation.{choreo['model']}.{name}": bake_clip(name, clip, choreo.get("springs", {}), parents, fps,
+                                                                 choreo.get("hangs", {}), geo)
             for name, clip in choreo["clips"].items()}
 
 

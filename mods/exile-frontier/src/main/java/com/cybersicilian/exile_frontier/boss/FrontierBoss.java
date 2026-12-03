@@ -68,14 +68,20 @@ public abstract class FrontierBoss extends Monster {
     private final Set<UUID> scored = new HashSet<>();
     /** Blows wound up and not yet landed (see {@link #windup}). */
     private final List<Windup> windups = new ArrayList<>();
+    /** The way the boss faced when its blows began winding up: it keeps facing so until they land. */
+    private float windupYaw;
 
     private static final class Windup {
         int ticks;
+        final int total;
         final Runnable land;
+        final @Nullable GroundMark mark;
 
-        Windup(int ticks, Runnable land) {
+        Windup(int ticks, Runnable land, @Nullable GroundMark mark) {
             this.ticks = ticks;
+            this.total = ticks;
             this.land = land;
+            this.mark = mark;
         }
     }
 
@@ -121,16 +127,27 @@ public abstract class FrontierBoss extends Monster {
         if (windingUp()) {
             getNavigation().stop();
             getMoveControl().setWantedPosition(getX(), getY(), getZ(), 0.0);
+            // Face the way the blow was aimed, not the target: the head (which the body turns after) looks ahead.
+            setYHeadRot(windupYaw);
+            setYBodyRot(windupYaw);
+            Vec3 ahead = position().add(Vec3.directionFromRotation(0.0F, windupYaw).scale(4.0));
+            getLookControl().setLookAt(ahead.x, getEyeY(), ahead.z);
         }
     }
 
     /**
      * A fair blow: its clip starts now and the blow itself lands {@code ticks} later, on the clip's impact frame, so a
-     * player who reads the wind-up can step out of it. The boss holds its ground while it winds up; a blow still
-     * winding when the boss dies never lands.
+     * player who reads the wind-up can step out of it. The boss holds its ground and its facing while it winds up, so a
+     * blow aimed from the clip lands where the clip draws it; a blow still winding when the boss dies never lands.
      */
     protected void windup(int ticks, Runnable land) {
-        windups.add(new Windup(ticks, land));
+        windup(ticks, null, land);
+    }
+
+    /** A {@link #windup(int, Runnable) fair blow} whose spot is {@code mark}ed on the ground while it winds up. */
+    protected void windup(int ticks, @Nullable GroundMark mark, Runnable land) {
+        if (windups.isEmpty()) windupYaw = yBodyRot;
+        windups.add(new Windup(ticks, land, mark));
     }
 
     public boolean windingUp() {
@@ -197,6 +214,9 @@ public abstract class FrontierBoss extends Monster {
                 revealing--;
             }
             if (!windups.isEmpty() && isAlive()) {
+                for (Windup w : windups) {
+                    if (w.mark != null && w.ticks % 3 == 0) w.mark.draw(level, 1.0 - (double) w.ticks / w.total);
+                }
                 List<Runnable> ready = new ArrayList<>();
                 windups.removeIf(w -> --w.ticks <= 0 && ready.add(w.land));
                 ready.forEach(Runnable::run);

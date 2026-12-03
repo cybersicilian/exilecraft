@@ -11,14 +11,20 @@ import software.bernie.geckolib.model.DefaultedEntityGeoModel;
  * The Gale Orrery's GeckoLib model ({@code geo/entity/gale_orrery.geo.json}, built by {@code tools/textures/bosses.py}).
  * The weathervane turns to point the way the next gust will shove ({@link GaleOrreryEntity#vaneYaw}, on top of its
  * clips' flutter, which key the vane every frame), the gale ring's lips glow through a gust's tell, the planets leave
- * their arms once the release has thrown them, and lightning shows in the storm glass as a strike lands. A slab or
- * planet broken off its part hitbox ({@link BossWear}) is no longer drawn.
+ * their arms once the release has thrown them, and lightning shows in the storm glass as a strike lands, small bolts
+ * crackling round the cloud between strikes, more of them as it is hurt. A slab,
+ * planet or ring segment broken off its part hitbox ({@link BossWear}) is no longer drawn, and once the glass shatters its storm has
+ * run loose ({@code LooseStormEntity}), so the cage is empty.
  */
 public class GaleOrreryGeoModel extends DefaultedEntityGeoModel<GaleOrreryEntity> {
     private static final int SLABS = 8;
-    /** Its breakable zones (boss/parts, #1953): the gale ring's eight slabs and the two planets. */
-    private static final String[] ZONES = {"segment_0", "segment_1", "segment_2", "segment_3", "segment_4",
-            "segment_5", "segment_6", "segment_7", "planet_a", "planet_b"};
+    /** The storm's crackling bolts, {@code bolt_0..5} ({@code gale_orrery_rig.py}). */
+    private static final int BOLTS = 6;
+    /**
+     * Its breakable zones (boss/parts, #1953): the storm glass (cracks glowing with the storm's light, then teeth at
+     * its collars), the gale ring's eight slabs, the two planets and every ring segment (cracking, then gone).
+     */
+    private static final String[] ZONES = GaleOrreryEntity.WORN.toArray(String[]::new);
     public GaleOrreryGeoModel() {
         super(ResourceLocation.fromNamespaceAndPath(ExileFrontier.MOD_ID, "gale_orrery"));
     }
@@ -43,6 +49,15 @@ public class GaleOrreryGeoModel extends DefaultedEntityGeoModel<GaleOrreryEntity
             getBone("planet_a").ifPresent(b -> b.setHidden(true));
             getBone("planet_b").ifPresent(b -> b.setHidden(true));
         }
-        getBone("lightning").ifPresent(b -> b.setHidden(!orrery.flashing()));
+        boolean stormOut = orrery.parts().wear("glass") >= 3;
+        getBone("storm").ifPresent(b -> b.setHidden(stormOut));
+        getBone("lightning").ifPresent(b -> b.setHidden(stormOut || !orrery.flashing()));
+        // The glass crackles (#2003): three of its bolts at full health, all six under a quarter; the crackle clip
+        // flicks them. They die with the Orrery.
+        int striking = orrery.isDeadOrDying() ? 0 : BOLTS / 2 + Math.min(BOLTS / 2, (int) (orrery.crackle() * 4.0F));
+        for (int i = 0; i < BOLTS; i++) {
+            boolean dark = i >= striking;
+            getBone("bolt_" + i).ifPresent(b -> b.setHidden(dark));
+        }
     }
 }

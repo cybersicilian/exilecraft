@@ -10,6 +10,7 @@ import com.cybersicilian.exile_command.post.Sessions;
 import com.cybersicilian.exile_command.role.RoleKind;
 import com.cybersicilian.exile_command.role.Roles;
 import com.cybersicilian.exile_commons.world.TownspersonEntity;
+import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.data.ExileXp;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
@@ -37,13 +38,13 @@ public final class CommandingGameTest {
     }
 
     private static ServerPlayer commander(GameTestHelper h, String... perks) {
-        ServerPlayer p = h.makeMockServerPlayerInLevel();
+        ServerPlayer p = MockPlayers.join(h, "commander");
         for (String perk : perks) ExileXp.of(p).progress().restorePerk(perk);
         return p;
     }
 
     private static void dismiss(GameTestHelper h, ServerPlayer p) {
-        h.getLevel().getServer().getPlayerList().remove(p);
+        MockPlayers.leave(p);
     }
 
     @SuppressWarnings("unchecked")

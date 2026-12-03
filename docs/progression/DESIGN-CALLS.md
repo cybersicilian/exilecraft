@@ -5991,6 +5991,19 @@ reconfigured to the decorative blocks." Calls made with defaults (detail: `docs/
    each gets its own call: #1865.
 5. **A config off switch per motif** (`exile_wilderness-motifs.toml`), since no boot has looked at them yet.
 
+## Trapdoor floors become slabs of their wood (#1987, 2026-12-03)
+
+Ian, 3 Dec, of a spruce walkway of shut trapdoors over a mossy hall: "you're also using trapdoors as a motif here
+that's not appropriate". Calls made with defaults (detail: `docs/worldgen.md`, "Structure motifs"):
+
+1. **A sixth motif, `floor`**: shut trapdoors laid as a floor become slabs of their wood (Every Compat's for a modded
+   wood), not planks throughout, so the walking surface keeps its height: a top slab for a top-half trapdoor; a
+   bottom-half one sinks into the block below (a top slab over air, planks in a floor it covered).
+2. **A floor is two-dimensional or a free bridge**: a group with a 2×2 square and more than four trapdoors, or a
+   straight row of 3+ over a drop with nothing solid beside it. Hatches (four or fewer, or over a ladder or stair) stay
+   trapdoors; lone rows beside a wall (shelves, awnings) and ceilings stay with #1865.
+3. **Motifs run in turn over the whole piece**, so seats and tables claim their trapdoors before floors look.
+
 ## Removed blocks out of structures (#1866, 2026-12-02)
 
 Ian, 2 Dec, after the trapdoor railings (#1864): "Furnaces and crafting benches as well (and other blocks we've removed
@@ -6426,3 +6439,115 @@ Follows the Slag Regent's parts (#890) once the Orrery's GeckoLib bones settled 
 5. **Drawn:** a broken slab or planet is no longer drawn (`BossWear`, a slab's glowing lip with it), and both bosses'
    walk and idle controllers run on the world clock. **Left:** a GameTest that hitboxes follow the bones (#890); seen
    in a client (#1966).
+
+## The Gale Orrery's glass and planets break, its storm runs loose, its rings clear the planets (2026-12-03)
+
+Ian: "The orrery's glass middle should be destructible as should the planets". Defaults applied:
+
+- a. **The storm glass breaks:** still the weak spot (1.5), it cracks as it wears, the storm's light glowing through
+  the cracks, and shatters at 6% of the Orrery's health taken, leaving jagged teeth at its two collars. Hits on the
+  empty cage count 2.0, and the Orrery calls no lightning of its own after.
+- b. **The planets break:** on the arms they crack and snap off (#1953); loose, a planet cracks under two thirds and a
+  third of its health, and when knocked out it tumbles and bursts apart in its own metal (cobalt enamel, verdigris
+  copper). It still dies at 36 health, as before.
+- c. **The storm runs loose** (Ian, same day: "The storm should run loose when the glass is broken"): out of the glass
+  it is a thundercloud about 4 blocks across (`loose_storm`) that drifts over the fight after one player and then
+  another, at half a walk, and every 3.5 s (2.25 s Dissonant) marks a ring under itself, on a player beneath it if any,
+  and brings real lightning down there 1.5 s later; one strike at a time, through the attack director. It cannot be
+  hurt and blows apart with the Orrery or the thunderstorm. So the glass is a trade: a 2.0 weak spot early, for
+  lightning from the first phase in every Resonance mode. Default: the Orrery's gusts keep their strength (no second
+  cost), and the storm is not a target.
+- d. **The rings clear the planets** (Ian, same day: "The orrery's rotating rings shouldn't cut through the planets"):
+  the gimbal and the gale ring are grown (gimbal 32 px, ring 33 to 42.5; the armillary about 5.6 blocks across, as the
+  first plan had it) rather than the planets shrunk; planet A rides out at 21.75 clear of the glass's waist, B's band is
+  trimmed and its moon sits on a shorter crank, and each orbit's wire runs under its planet as a track. The summon's
+  dead slabs hang slack outward and the dying slabs are thrown clear of the arms, so no clip passes a ring through a
+  planet.
+- e. **Every ring segment breaks on its own** (Ian, same day: "the orrery, each individual ring segment should be
+  individually destructible"; `OrreryRings`): the gimbal hoop in eight gilt segments (0.6, 2% each) and each planet's
+  wire track in four quarters (0.6, 1.5% each), 28 zones in all. Each break has a verb, not a number. A gap in the
+  gimbal leaves a lane of still air in line with it that the sweeping gust can't reach; the lane turns with the gale
+  ring, and the gust's tell streams no wind through anyone it will spare. A gap in a track derails its planet when the
+  planet runs onto it in phase one, so the planet flies loose early and is fought while the Orrery takes full damage.
+  Defaults: aimed gusts (Hollow) still reach the lane; after the release the tracks are bare and break for nothing.
+- f. **The storm glass crackles** (#2003, Ian, same day: "The glass vial in the orrery should have animated
+  electricity"). Six stepped bolts in the glass flick on for 2 or 3 frames and jump to a new place each strike,
+  never more than two lit. Defaults: the cloud drawn in to 80% so the bolts cross clear glass; three bolts at full
+  health to six under a quarter, the clip up to twice as fast, so the glass reads the Orrery's health; gone with the
+  storm when the glass shatters; it replaces the old now-and-then flash of the big fork, which now shows only on a
+  strike and the summon. No sound or sparks of its own yet: the strikes' thunder carries the storm.
+
+## Boss damage cracks (#1986, 2026-12-03)
+
+Ian: "I would also like damage cracks to spider across the models as well (shader effect perhaps?)"
+
+1. **A crack map and a threshold shader, not stage textures.** Each parted boss's crack map (`geo_cracks.py`) holds
+   every crack texel's damage in its alpha. A small core shader keeps a texel once its bone's damage, carried in the
+   vertex alpha, reaches it. Growth is continuous, it costs one texture a boss, and vanilla's light, hurt flash and fog
+   are kept. Vanilla's entity shaders alpha-test the texture alone, so they can't grow a crack. Under an Iris shader
+   pack, which replaces core shaders, the same test runs through vanilla's dragon dissolve, lit by the pack.
+2. **Cut in 3D.** The fracture network is cellular walls in model space, read onto each face, so cracks run across
+   cube edges. It is fine near where a crack starts and sparse far off, where only a few long cracks run out.
+3. **What drives it.** The body cracks with health, from 90% down to 10%, from a few start bones in turn. Each zone,
+   weak spots too, cracks from its own start by its own hits alone (Ian, same day: "Parts should have individual cracks
+   and crack effects"): a breakable zone by fifteenths of its share, a weak spot by fifteenths of a fifth of the boss's
+   health, so a plate nobody struck stays whole on a boss near death. Every step chips that zone's own debris with a
+   tick of crack sound, loud at a third and two thirds. Levels are four bits a zone in two synced longs, so a boss has up
+   to 32 zones, room for the Orrery's every ring segment
+   ([#1991](https://github.com/cybersicilian/exilecraft/issues/1991)). The client eases each level over about a
+   second, so cracks visibly spider out instead of popping in.
+4. **Look by material.** Slag and iron split into glowing fissures (the Regent is a furnace), metals into dark splits
+   with a lit lip, glass into pale fractures; light, cloud and cloth don't crack. Glow is a per-texel flag (blue's lowest
+   bit), so no boss code chooses it.
+5. **Left:** seeing it in a client, with and without the shader pack (#1986).
+
+## Boss attack effects: on the clip's clock, at the bone ([#1988](https://github.com/cybersicilian/exilecraft/issues/1988), [#1989](https://github.com/cybersicilian/exilecraft/issues/1989), [#1992](https://github.com/cybersicilian/exilecraft/issues/1992), 2026-12-03)
+
+Ian: "let's make sure attacks have particle effects, etc. as well"
+
+1. **The motion's effects ride the clip; the blow's stay on the server.** Each attack clip's particles and sounds are
+   authored beside its choreography (`boss_drafts/<model>.effects.json`) and baked into the clip as GeckoLib particle
+   and sound keyframes (`anim_fx.py`), so they stay on the animation's beat however the clip is retimed: embers off the
+   raised maul, the swing's trail, slag dripping off the ladle, the stacks roaring on the stoke and choking in the
+   gutter. Each particle leaves its bone as the model drew it (`BossFxClient`, GeckoLib's tracked bone matrices), so it
+   follows the swing, and a broken part throws nothing. What a blow does where it lands (the slam's debris and sound,
+   the backdraft's blast ring) stays server-side, where everyone sees and hears it, on screen or not.
+2. **Any vanilla particle, a few verbs.** A particle is a `/particle` argument, so block dust and coloured dust need
+   no code. The settings are a count, scatter, drift, a lift, a ground ring thrown out or drawn in, and a jet
+   direction in the bone's frame (the backdraft out of the door, globs out of the bowl). A keyframe the client reaches
+   late (the boss came into view partway through) is skipped, not played in a burst.
+3. **The slam's spot is marked till it lands.** `FrontierBoss.windup(ticks, GroundMark, land)`: a flame ring at the
+   hit's edge and a second ring filling out to it as the wind-up runs down, in server particles. It is the first slice
+   of the planned Telegraph + GroundMarks primitive (docs/bosses/README.md). The slam now hits inside that circle,
+   not the square box around it, whose corners reached 3.7 blocks out.
+4. **The viewer plays them.** `geo_viewer` simulates each clip's particles (seeded, so scrubbing repeats a burst)
+   and lists the authored effects, so a clip and what it throws off can be judged together before a client run.
+5. **Every boss fight (Ian, relayed the same day: "For all boss fights as well, you'll need to choreograph effects,
+   etc.").** The Tolling Ring (and its loose bells) and the Gale Orrery (and its planets) got theirs the same day
+   (#1988): charge in the bells' mouths and a shock ring along the ground at the stroke, bells snapping off at the yoke;
+   air drawn in round the gale ring and burst off the sails, sparks on the storm glass and up the rod before a strike.
+   Anything thrown from inside a closed part comes from its surface or an opening, since the part hides it in game
+   too. The loose storm has none: its strike and rain are already the server's and the tick's. Every later boss gets
+   its file as its model lands (#1992); seeing them in a client is #1989.
+6. **Joints don't flicker (Ian, same day: "flickering on some of the joints ... z-clipping, probably").** Overlapping
+   cubes with flush faces fight for the depth buffer, and a hinge's swing keeps them flush. The fix is in the model
+   files, not the renderer: `geo_zfight.py` gives such cubes different `inflate` steps of 0.06 px, under a texel. The
+   deeper bone stands over its parent (plates over arms); otherwise the steps alternate like map colours, so a ring of
+   overlapping blocks never climbs past a few steps. `bosses.py` applies it on every write, so rebuilds keep it.
+
+## The Tolling Ring on GeckoLib and boss parts ([#1967](https://github.com/cybersicilian/exilecraft/issues/1967), 2026-12-03)
+
+Ian: "let's do the tolling bell." The Ring follows the Slag Regent and the Gale Orrery: a GeckoLib model from
+`boss_drafts/tolling_ring_rig.py`, bells as Monster Expansion part hitboxes, damage cracks. Defaults applied:
+
+1. **A hit on a bell is a hit on the Ring** (hitzone 1.0). The bells are most of what is drawn, so a plain hitbox on
+   each makes the Ring as wide as it looks; no bell is a weak spot, since the fight's verb is the jump, not aiming.
+2. **The six cracked bells break off early** at 7.5% of its health taken on them, and one broken off before its phase
+   never rises as a loose bell, as the Orrery's planets never fly once knocked off. Stripping bells in phase 1 is the
+   trade: damage spent now for fewer bells hunting you at the Breaking. Bells 3 and 7 are whole and never break.
+3. **Only the clips for moves that exist:** idle, toll, the two breaks, death, the summon (on its reveal's beat, 16
+   beats of B01) and the loose bell's idle and lunge. The Hush, the hourstrike, the low hang, the falter and the Last
+   Hour's tenor links wait for those moves (#561).
+4. **Sizes follow the plan:** the Ring's box 1.4 × 2.8 (hub and tenor), the loose bell's 0.9 × 1.5.
+5. **Known mismatch:** during a toll the server's bell hitboxes carry the idle sway (±6°) on top of the swing, since
+   the server sums clips and GeckoLib lets the later controller win. Under a block at the bell's lip; left as is.

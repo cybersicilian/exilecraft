@@ -1245,6 +1245,46 @@
       ]
      }
     }
+   },
+   "particle_effects": {
+    "0.2000": {
+     "effect": "minecraft:end_rod",
+     "locator": "planet",
+     "pre_effect_script": "v.count = 2; v.spread = 0.45; v.speed = 0.02;"
+    },
+    "0.4000": {
+     "effect": "minecraft:end_rod",
+     "locator": "planet",
+     "pre_effect_script": "v.count = 2; v.spread = 0.45; v.speed = 0.02;"
+    },
+    "0.6000": {
+     "effect": "minecraft:end_rod",
+     "locator": "planet",
+     "pre_effect_script": "v.count = 2; v.spread = 0.45; v.speed = 0.02;"
+    },
+    "0.8000": {
+     "effect": "minecraft:end_rod",
+     "locator": "planet",
+     "pre_effect_script": "v.count = 2; v.spread = 0.45; v.speed = 0.02;"
+    },
+    "1.0000": {
+     "effect": "minecraft:end_rod",
+     "locator": "planet",
+     "pre_effect_script": "v.count = 2; v.spread = 0.45; v.speed = 0.02;"
+    },
+    "1.1500": {
+     "effect": "minecraft:cloud",
+     "locator": "planet",
+     "pre_effect_script": "v.count = 8; v.spread = 0.3; v.speed = 0.12;"
+    }
+   },
+   "sound_effects": {
+    "0.0000": {
+     "effect": "minecraft:block.respawn_anchor.charge|1.2|1.4"
+    },
+    "1.0500": {
+     "effect": "minecraft:entity.breeze.shoot|1.5|0.9"
+    }
    }
   },
   "animation.orrery_planet.knockout": {
@@ -1575,6 +1615,43 @@
        0.0
       ]
      }
+    }
+   },
+   "particle_effects": {
+    "0.0000": {
+     "effect": "minecraft:electric_spark",
+     "locator": "planet",
+     "pre_effect_script": "v.count = 2; v.spread = 0.4; v.speed = 0.08;"
+    },
+    "0.1500": {
+     "effect": "minecraft:electric_spark",
+     "locator": "planet",
+     "pre_effect_script": "v.count = 2; v.spread = 0.4; v.speed = 0.08;"
+    },
+    "0.3000": {
+     "effect": "minecraft:electric_spark",
+     "locator": "planet",
+     "pre_effect_script": "v.count = 2; v.spread = 0.4; v.speed = 0.08;"
+    },
+    "0.4500": {
+     "effect": "minecraft:electric_spark",
+     "locator": "planet",
+     "pre_effect_script": "v.count = 2; v.spread = 0.4; v.speed = 0.08;"
+    },
+    "0.6000": {
+     "effect": "minecraft:electric_spark",
+     "locator": "planet",
+     "pre_effect_script": "v.count = 2; v.spread = 0.4; v.speed = 0.08;"
+    },
+    "1.0000": {
+     "effect": "minecraft:poof",
+     "locator": "planet",
+     "pre_effect_script": "v.count = 8; v.speed = 0.06; v.ring = 0.7; v.ground = 1;"
+    }
+   },
+   "sound_effects": {
+    "1.0000": {
+     "effect": "minecraft:block.anvil.land|1|0.8"
     }
    }
   }

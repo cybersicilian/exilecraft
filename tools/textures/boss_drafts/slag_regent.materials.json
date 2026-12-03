@@ -361,5 +361,37 @@
   "slag_drip_2": {
     "material": "ember",
     "finish": []
+  },
+  "firebox": {
+    "material": "ember",
+    "finish": []
+  },
+  "slag_bubble_1": {
+    "material": "ember",
+    "finish": []
+  },
+  "slag_bubble_2": {
+    "material": "ember",
+    "finish": []
+  },
+  "slag_bubble_3": {
+    "material": "ember",
+    "finish": []
+  },
+  "plate_chest_heat": {
+    "material": "ember",
+    "finish": []
+  },
+  "plate_back_heat": {
+    "material": "ember",
+    "finish": []
+  },
+  "plate_right_heat": {
+    "material": "ember",
+    "finish": []
+  },
+  "plate_left_heat": {
+    "material": "ember",
+    "finish": []
   }
 }

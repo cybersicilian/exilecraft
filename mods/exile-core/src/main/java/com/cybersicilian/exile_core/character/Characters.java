@@ -247,16 +247,20 @@ public final class Characters {
         else e.setAmount((float) (e.getAmount() * scale));
     }
 
+    /**
+     * Names read the attachment without creating it: a name is asked for while a player is being placed, before its
+     * connection can take the attachment sync (#1746), and a body without character data has no name of its own.
+     */
     private static void onName(PlayerEvent.NameFormat e) {
-        CharacterData d = e.getEntity().getData(DATA);
-        if (d.created && !d.name.isEmpty()) e.setDisplayname(Component.literal(d.name));
+        e.getEntity().getExistingData(DATA).filter(d -> d.created && !d.name.isEmpty())
+                .ifPresent(d -> e.setDisplayname(Component.literal(d.name)));
     }
 
     /** The tab list names both: the character, and the account in grey. */
     private static void onTabName(PlayerEvent.TabListNameFormat e) {
-        CharacterData d = e.getEntity().getData(DATA);
+        CharacterData d = e.getEntity().getExistingData(DATA).orElse(null);
         String account = e.getEntity().getGameProfile().getName();
-        if (!d.created || d.name.isEmpty() || d.name.equals(account)) return;
+        if (d == null || !d.created || d.name.isEmpty() || d.name.equals(account)) return;
         e.setDisplayName(Component.literal(d.name).append(Component.literal(" (" + account + ")").withStyle(ChatFormatting.GRAY)));
     }
 
