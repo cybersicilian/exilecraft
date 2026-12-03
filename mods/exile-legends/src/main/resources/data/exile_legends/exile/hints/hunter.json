@@ -1,0 +1,9 @@
+{
+  "_note": "A court's bounty hunters (docs/crime/realm.md): the process card stands by the first band that comes for an outlaw. Fired by realm/law/Hunters with the trigger exile_legends:hunter.",
+  "hunter_found": {
+    "trigger": "exile_legends:hunter",
+    "match": "found",
+    "text": "exile_legends.hint.hunter",
+    "tooltip": true
+  }
+}

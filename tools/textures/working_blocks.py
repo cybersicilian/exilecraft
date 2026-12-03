@@ -12,7 +12,7 @@ every box. Every model shares the textures in exile_core's textures/block/works/
 
 Blocks drawn here: charter, town_ledger, market_stall, trade_post (Exile Commons); cooks_table, work_crate,
 storehouse_controller, arrow_turret, coin_turret, fire_control, arrow_rack, ammo_crate, munitions_rack, breaker,
-electric_heater, vent_cap (Exile Core); bell_mould, casting_ladle, bell_spout, bell_jack (Exile Frontier, the Sunken Foundry).
+electric_heater, vent_cap, barbed_coping, listening_drum, bound_chest (Exile Core); bell_mould, casting_ladle, bell_spout, bell_jack (Exile Frontier, the Sunken Foundry).
 """
 from __future__ import annotations
 
@@ -27,6 +27,7 @@ from pathlib import Path
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import works_defence  # noqa: E402
 import works_faces  # noqa: E402
 import works_foundry  # noqa: E402
 import works_models  # noqa: E402
@@ -37,14 +38,14 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 TEXTURE = "exile_core:block/works/{}"
 COMMONS = ("charter", "town_ledger", "market_stall", "trade_post")
 FRONTIER = ("bell_mould", "casting_ladle", "bell_spout", "bell_jack")
-STILL = ("work_crate", "electric_heater", "vent_cap", "bell_mould")  # no facing
+STILL = ("work_crate", "electric_heater", "vent_cap", "bell_mould", "listening_drum")  # no facing
 TURNS = {"north": 0, "east": 90, "south": 180, "west": 270}
 # an item's face where the block's own is tinted by its renderer
 ITEM_FACE = {"electric_heater": {"coil": "coil_cold"}}
 
 
 def works() -> dict[str, Works]:
-    return {**works_models.models(), **works_models_arms.models(), **works_foundry.models()}
+    return {**works_models.models(), **works_models_arms.models(), **works_foundry.models(), **works_defence.models()}
 
 
 def assets(namespace: str) -> Path:

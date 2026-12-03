@@ -1,5 +1,45 @@
 [← Triage backlog (index)](../triage-backlog.md)
 
+## Moved from HANDOFF.md Triage (2026-12-03, Skald P0)
+
+- Human (Ian): [#1877](https://github.com/cybersicilian/exilecraft/issues/1877) small: look at a wild bee nest in game; done when its four checks hold.
+- Human (Ian): [#79](https://github.com/cybersicilian/exilecraft/issues/79) small: on the server host with `TYPESAFE_API_KEY`, run `java -cp exile_core-<version>.jar com.cybersicilian.exile.rules.judge.JevLiveCheck --probe-rejection` (mods/exile-core/README.md); done when it prints PASS. Blocked until a server host is chosen.
+- Human (Ian): [#1769](https://github.com/cybersicilian/exilecraft/issues/1769) small: play with the dusk look (Alt on a card, a trade, a talk; level up, #1816); agents fix what he reports.
+
+## Moved from HANDOFF.md Triage (2026-12-03, sea lanes)
+
+- Human (Ian): [#242](https://github.com/cybersicilian/exilecraft/issues/242) small: open the Bestiary in the playtest (no tours); done when the page, notes, filters, traits and folds look right.
+- Human (Ian): [#1703](https://github.com/cybersicilian/exilecraft/issues/1703) small: make a new singleplayer world and look at the loading screen; agents fix what he reports. Agents (one game slot, quiet Mac): why the spawn area took 87 s; done when one boot at low load says load or the Foundry spawn.
+
+## Moved from HANDOFF.md Triage (2026-12-03, history realm roads)
+
+- Human (Ian): [#1354](https://github.com/cybersicilian/exilecraft/issues/1354) small: play "Exilecraft · everything (test)" (installed at 10:14 on 2 Dec; join `localhost:25565`); agents fix what he reports first; look at a TNT blast ([#1738](https://github.com/cybersicilian/exilecraft/issues/1738)).
+- Human (Ian): [#1251](https://github.com/cybersicilian/exilecraft/issues/1251) small: once the playtest runs 5992a4e5 or later, a new character: Landfall shows Awake and Stockpile, an unearned node lists its +/x steps, the Wayfinder names a useful next step; agents fix what he reports.
+
+## Moved from HANDOFF.md Triage (2026-12-03, Commanding)
+
+- Human (Ian): [#1684](https://github.com/cybersicilian/exilecraft/issues/1684) small: `/place structure exile_wilderness:capital_settler` (`_starwatch`, `_hollowed`) and walk it; agents fix what he reports.
+- Human (Ian): [#1802](https://github.com/cybersicilian/exilecraft/issues/1802) small: look at the species in a client; agents fix what he reports.
+
+## Moved from HANDOFF.md Triage (2026-12-03, Command Post alarm)
+
+- Human (Ian): [#1734](https://github.com/cybersicilian/exilecraft/issues/1734) small: judge the new Exploration pace (52f30e34) on the server.
+- Human (Ian): [#1600](https://github.com/cybersicilian/exilecraft/issues/1600) small: climate by latitude on the sphere, or per act (default).
+
+## Moved from HANDOFF.md Triage (2026-12-03, realm roads)
+
+- Agents (one game slot): [#1737](https://github.com/cybersicilian/exilecraft/issues/1737) small: look at the card rack and the tally board in a client, with [#1874](https://github.com/cybersicilian/exilecraft/issues/1874)'s search, slip and shared view (two players); done when each check on both issues is seen or has its own issue.
+- Agents (one game slot): [#740](https://github.com/cybersicilian/exilecraft/issues/740) small: run the skills tour (`-PlensTour=skills -PlensMods=exile-core`), look at the icons and fix what is off; done when the Growth page, the skill list, a skill's page and its hovers are seen.
+- Agents (one game slot): [#1799](https://github.com/cybersicilian/exilecraft/issues/1799) small: die as a built-look character and look at each surface; done when its boxes are ticked.
+
+## Moved from HANDOFF.md Triage (2026-12-03, crime)
+
+- Human (Ian): [#1882](https://github.com/cybersicilian/exilecraft/issues/1882) small: keep or hide Cosmonautics' overworld stars and nebula, drawn over CelesTech's sky.
+
+## Moved from HANDOFF.md Triage (2026-12-03, toll posts)
+
+- Agents (one game slot): [#1941](https://github.com/cybersicilian/exilecraft/issues/1941) small: toll posts in a world by the issue's list (on the road at crossings, paying, going round, shut roads), and `TollGameTest` in the GameTest slot; done when all five hold.
+
 ## Moved from HANDOFF.md Triage (2026-12-02, size limit)
 
 - Agents (one game slot): [#1653](https://github.com/cybersicilian/exilecraft/issues/1653) small: boot a fresh world, `/exile_wilderness worldmap`, `tools/worldgen/biome_audit.py --check`, tune `slot_sharing`; done when before/after numbers are in docs/biome-expansion.md (best after #1673).

@@ -1,76 +1,53 @@
 package com.cybersicilian.exile_core.alchemy;
 
-import com.cybersicilian.exile_core.cue.Cue;
-import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.alchemy.AlchemyFinish;
-import com.cybersicilian.exile.rules.alchemy.AlchemyPotency;
-import com.cybersicilian.exile.rules.alchemy.AlchemyXp;
-import com.cybersicilian.exile_core.data.ExileXp;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Locale;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 
 /**
- * The Alchemy bench, Alchemy's station (Skills and perks tab), which holds the finishing rack beside the cauldron
- * (Alchemy tab, finishing). Hold a bottled brew in the main hand and a finishing ingredient in the other and use the
- * bench: one vial takes the finish. Vials have one slot, two at Alchemy 45, three at 85.
+ * The Alchemy bench: Alchemy's station and the apothecary's hub (Ian, 2026-12-03; {@link ApothecaryBench}). With a
+ * bottled brew in the main hand and a finishing ingredient in the other, one vial takes the finish (vials have one
+ * slot, two at Alchemy 45, three at 85); with no finisher in the off hand, the bench stands up a card per finish the
+ * room can give it. With an empty hand it stands up the remembered brews its room's cauldrons can follow, or shows the
+ * parts its room still wants. Any other held item is used as usual, so chests and racks go down against it.
  */
-public class AlchemyBenchBlock extends Block {
+public class AlchemyBenchBlock extends Block implements EntityBlock {
     public AlchemyBenchBlock(Properties props) { super(props); }
+
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new AlchemyBenchBlockEntity(pos, state); }
 
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                               InteractionHand hand, BlockHitResult hit) {
-        if (hand != InteractionHand.MAIN_HAND || !(stack.getItem() instanceof BrewItem)) {
-            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-        }
+        if (hand != InteractionHand.MAIN_HAND || stack.isEmpty()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if (!(stack.getItem() instanceof BrewItem)) return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
         if (level.isClientSide()) return ItemInteractionResult.SUCCESS;
         ServerPlayer sp = (ServerPlayer) player;
-        AlchemyComponents.Brew brew = BrewItem.brew(stack);
         ItemStack additive = player.getOffhandItem();
         AlchemyFinish finish = AlchemyTables.finishFor(additive);
-        if (brew == null || finish == null) {
-            Cue.no(sp, pos);   // a brew in hand and a finishing additive in the other
-            return ItemInteractionResult.SUCCESS;
-        }
-        AlchemyFinish.Check check = AlchemyFinish.canAdd(brew.finishList(), finish, brew.brewKind(), brew.sludge(),
-                AlchemyPlayers.finishingSlots(sp));
-        if (check != AlchemyFinish.Check.OK) {
-            Cue.no(sp, pos);
-            return ItemInteractionResult.SUCCESS;
-        }
-        List<AlchemyComponents.BrewEffect> effects = new ArrayList<>(brew.effects());
-        if (finish == AlchemyFinish.CONCENTRATED) {
-            effects.replaceAll(e -> new AlchemyComponents.BrewEffect(e.id(), AlchemyPotency.regrade(e.grade(), 1, AlchemyEffects.CFG), e.accuracy()));
-        }
-        int max = brew.maxCharges(), charges = brew.charges();
-        if (finish == AlchemyFinish.QUICK) {
-            max = AlchemyPotency.charges(max, -1);
-            charges = Math.min(charges, max);
-        } else if (finish == AlchemyFinish.DEEP) {
-            max = max + 1;
-            charges = charges + 1;
-        }
-        ItemStack one = stack.split(1);
-        one.set(AlchemyRegistry.BREW.get(), brew.withFinish(finish, effects, charges, max, AlchemyPlayers.volatileMastery(sp)));
-        if (!player.getAbilities().instabuild) additive.shrink(1);
-        if (!player.getInventory().add(one)) player.drop(one, false);
-        ExileXp.award(sp, Skill.ALCHEMY, AlchemyXp.finish(AlchemyEffects.CFG));
-        level.playSound(null, pos, SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS, 0.8f, 1.2f);
-        Cue.done(sp.serverLevel(), pos);
+        if (finish == null) ApothecaryBench.openFinishes(sp, pos, stack);
+        else ApothecaryBench.finish(sp, pos, stack, finish, () -> {
+            if (!player.getAbilities().instabuild) additive.shrink(1);
+        });
         return ItemInteractionResult.SUCCESS;
+    }
+
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (level.isClientSide()) return InteractionResult.SUCCESS;
+        if (player instanceof ServerPlayer sp) ApothecaryBench.use(sp, pos);
+        return InteractionResult.CONSUME;
     }
 }

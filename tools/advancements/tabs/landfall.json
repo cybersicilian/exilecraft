@@ -387,7 +387,7 @@
       "required": true,
       "icon": "minecraft:red_bed",
       "title": "A Home",
-      "description": "Build a room with walls, a roof and a door, and put a bed in it (3 wool over 3 planks, on an inlaid stump). Use the bed to make the room your home.",
+      "description": "Build a room with walls, a roof and a door, and put a bed in it (3 wool over 3 planks, on an inlaid stump). Shear sheep with a Kama for wool. Use the bed to make the room your home.",
       "criteria": [
         {
           "kind": "hint",
@@ -542,7 +542,7 @@
       "required": true,
       "icon": "botania:white_mystical_petal",
       "title": "Glowing Petals",
-      "description": "Some wild flowers shed a faint light. Pick one and put it on the stump: each flower gives 2 Mystical Petals.",
+      "description": "Mystical Flowers grow wild in 16 bright colours. Pick one and put it on the stump: each flower gives 2 Mystical Petals.",
       "criteria": [
         {
           "kind": "have",
@@ -630,7 +630,7 @@
       "frame": "goal",
       "icon": "exile_core:crucible",
       "title": "Copper",
-      "description": "Mine copper ore with a flint pick. Set your crucible on a lit campfire and melt raw copper in it, then lift it (sneak, empty hand) and pour into a fired mould: an ingot or a pick head.",
+      "description": "Knap a Pick Head and make a pickaxe at the Tinker Station; mine copper ore. Melt raw copper in your crucible on a lit campfire, lift it (sneak, empty hand) and pour into a clay mould, shaped and fired like a pot.",
       "criteria": [
         {
           "kind": "have",

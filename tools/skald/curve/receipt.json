@@ -12,22 +12,23 @@
   "mode": "verified_build",
   "entry": {
     "path": "PROOF.curve",
-    "sha256": "8afb4de6168f2f6da0ddf41f5dd753ca51f760abd3d7b11852182e2e1fadb9cf",
-    "bytes": 1455
+    "sha256": "091bae59e3eb5459e34100a8677cc90b4b69f7bb8a357e16d257fdd67d94e814",
+    "bytes": 6110
   },
   "sources": [
     {
       "path": "LAWS.curve",
-      "sha256": "b8ca59b9dbb106b78f96aa02a673358208dacf773d94625c3d84dacc84cffe84",
-      "bytes": 1258
+      "sha256": "e2d3207c41b37666aace54547f1381e5111d3b78d4ee32dbeb76ca400938e4d1",
+      "bytes": 1755
     },
     {
       "path": "ir.curve",
-      "sha256": "149ae4cd819e55b6002259e9d5397d7337ca197fdd56b0ee3f3094c90139950e",
-      "bytes": 1825
+      "sha256": "44d0fec745b9523930633eba13237ec7e18d3f85ab6f89c7ba460392650f012e",
+      "bytes": 3017
     }
   ],
   "selected_exports": [
+    "ir:ends",
     "ir:eval",
     "ir:patch_ask"
   ],
@@ -52,6 +53,10 @@
       "result": "verified"
     },
     {
+      "name": "LAWS.learn_keeps",
+      "result": "verified"
+    },
+    {
       "name": "LAWS.neg_neg",
       "result": "verified"
     }
@@ -59,18 +64,19 @@
   "artifacts": [
     {
       "path": "skald.mjs",
-      "sha256": "febae942379c191b204bcdebae2d0bdaf81af351e4419eb212467e88c1a086c5",
-      "bytes": 14992,
+      "sha256": "0b1c4113985051b6ee43a9b6544ccefa373f67589ab166262ead3eb4ad3aaaf8",
+      "bytes": 16716,
       "kind": "module",
       "exports": [
+        "ir:ends",
         "ir:eval",
         "ir:patch_ask"
       ]
     },
     {
       "path": "skald.d.mts",
-      "sha256": "3e64e96ab812a56d931c2b9918483bf311e28623cd4b8876fd227dee36d474b7",
-      "bytes": 772,
+      "sha256": "3972719de7bc5e7d1bfba47a27e8c714166dd2aa05a791661ce15d57f4997e5e",
+      "bytes": 985,
       "kind": "declarations"
     }
   ]

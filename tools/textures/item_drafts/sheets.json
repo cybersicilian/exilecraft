@@ -1012,5 +1012,8 @@
   ]},
   "vehicles_01": {"grid": [4, 4], "cells": [
     {"exile_core:item/wheelbarrow": ["wood", "iron"]}
+  ]},
+  "defence_01": {"grid": [2, 2], "cells": [
+    {"exile_core:item/rumble_sac": ["rumble_hide", "tallow", "rope"]}
   ]}
 }

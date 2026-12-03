@@ -68,12 +68,16 @@ public final class MarkRenderer {
             pose.scale(px, px, px);
             String[] rows = switch (mark) {
                 case READY -> READY;
-                case OFFER -> OFFER;
+                case OFFER, ALARM -> OFFER;
                 default -> SHOP;
             };
             VertexConsumer out = buffers.getBuffer(RenderType.textBackground());
             sign(out, pose.last().pose(), rows, EDGE, 0, DuskArt.opaque(Dusk.PANEL));
-            sign(out, pose.last().pose(), rows, 0, 0.2f, DuskArt.opaque(mark == Mark.SHOP ? Dusk.LINE : Dusk.GILT_HI));
+            sign(out, pose.last().pose(), rows, 0, 0.2f, DuskArt.opaque(switch (mark) {
+                case SHOP -> Dusk.LINE;
+                case ALARM -> Dusk.HEALTH;
+                default -> Dusk.GILT_HI;
+            }));
             pose.popPose();
         });
         buffers.endBatch(RenderType.textBackground());

@@ -18,6 +18,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.FenceGateBlock;
@@ -68,7 +69,7 @@ public final class Locks {
     }
 
     /** A door, trapdoor, fence gate, or any block that holds items. */
-    public static boolean lockable(ServerLevel level, BlockPos pos) {
+    public static boolean lockable(Level level, BlockPos pos) {
         BlockState s = level.getBlockState(pos);
         if (s.getBlock() instanceof DoorBlock || s.getBlock() instanceof TrapDoorBlock || s.getBlock() instanceof FenceGateBlock)
             return true;
@@ -78,7 +79,7 @@ public final class Locks {
     }
 
     /** The position a lock on {@code pos} is kept under: a door's lower half. */
-    public static BlockPos key(ServerLevel level, BlockPos pos) {
+    public static BlockPos key(Level level, BlockPos pos) {
         BlockState s = level.getBlockState(pos);
         if (s.getBlock() instanceof DoorBlock && s.getValue(DoorBlock.HALF) == DoubleBlockHalf.UPPER) return pos.below();
         return pos.immutable();
@@ -179,6 +180,17 @@ public final class Locks {
     /** Lets {@code player} through the lock at {@code pos} until game time {@code until} (they picked it). */
     public static void grantPass(ServerLevel level, ServerPlayer player, BlockPos pos, long until) {
         PASSES.computeIfAbsent(player.getUUID(), u -> new ConcurrentHashMap<>()).put(key(level, pos).asLong(), until);
+    }
+
+    /** The game time {@code player}'s pass through the lock at {@code pos} lapses, or 0 when they hold none. */
+    public static long passUntil(ServerLevel level, ServerPlayer player, BlockPos pos) {
+        Map<Long, Long> mine = PASSES.get(player.getUUID());
+        if (mine == null) return 0;
+        BlockPos k = key(level, pos);
+        Long until = mine.get(k.asLong());
+        BlockPos other = until == null ? otherChestHalf(level, k) : null;
+        if (other != null) until = mine.get(other.asLong());
+        return until == null || until < level.getGameTime() ? 0 : until;
     }
 
     private static boolean hasPass(ServerLevel level, ServerPlayer player, BlockPos pos) {

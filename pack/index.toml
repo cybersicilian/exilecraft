@@ -502,7 +502,7 @@ hash = "cef91c7c32589fa571fff7b6100c4084b143a780c0bf4553915b9d42768acc1f"
 
 [[files]]
 file = "config/minetorio-server.toml"
-hash = "7a8e524036f2d27b047ac7c96ead951ec5ebbc4788e937b8c9b71fc4416cd1a0"
+hash = "d14d6e5ff092787bc45b34d3940a87c8ee17c75592c92338167fc5a706f736da"
 
 [[files]]
 file = "config/modernfix-mixins.properties"

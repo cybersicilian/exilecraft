@@ -41,8 +41,9 @@ import net.minecraft.world.level.levelgen.Heightmap;
 /**
  * The walker a {@link Traveler} becomes when a player is near: a peddler (trades from its cargo), a refugee group or
  * a pilgrim group. It walks the line to the record's destination; {@link RoadsManager} keeps the record in step,
- * removes the walker when nobody is near, and settles arrivals and robberies. Drawn by Commons' folk renderer: the
- * look comes from the merchant's (or the traveler's) id, the outfit from the role, and a merchant carries a pack.
+ * removes the walker when nobody is near, and settles arrivals and robberies. Wide water on the road it crosses in a
+ * boat ({@link Ferry}, #1968). Drawn by Commons' folk renderer: the look comes from the merchant's (or the traveler's)
+ * id, the outfit from the role, and a merchant carries a pack.
  */
 public class TravelerEntity extends AbstractVillager implements Wearer {
     private static final EntityDataAccessor<String> ROLE =
@@ -206,21 +207,33 @@ public class TravelerEntity extends AbstractVillager implements Wearer {
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
+        if (travelerId != null && level() instanceof ServerLevel server) {
+            net.minecraft.world.entity.vehicle.Boat ferry = Ferry.boat(this);
+            if (ferry != null && !isTrading()) Ferry.steer(this, ferry);
+            if (tickCount % 5 == 0 && !isTrading()) Ferry.tend(server, this);
+        }
+        if (isPassenger()) return; // afloat: what follows is for walking
         // Stuck on a fence or a cliff: when no one stands close enough to see, step a little way down the road.
         if (tickCount % 200 == 0) {
             double moved = Math.hypot(getX() - lastX, getZ() - lastZ);
             lastX = getX();
             lastZ = getZ();
             if (moved < 1.0 && !isTrading() && level().getNearestPlayer(this, 16.0) == null) {
-                double[] step = step(12);
+                double[] step = ahead(12);
                 int y = level().getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) step[0], (int) step[1]);
                 teleportTo(step[0], y, step[1]);
+                if (level() instanceof ServerLevel server) Ferry.tend(server, this); // set down on water: a boat at once
             }
         }
     }
 
+    /** Within a couple of blocks of the destination. */
+    boolean arrived() {
+        return Math.hypot(goalX - getX(), goalZ - getZ()) <= 2;
+    }
+
     /** A point {@code ahead} blocks further along the road to the goal (or the goal itself if nearer). */
-    private double[] step(double ahead) {
+    double[] ahead(double ahead) {
         if (route != null && route.length() > 0) {
             double f = route.fractionAt(getX(), getZ());
             if (f < 0.999) return route.at(f + ahead / route.length());
@@ -235,6 +248,13 @@ public class TravelerEntity extends AbstractVillager implements Wearer {
     public void die(DamageSource source) {
         super.die(source);
         if (level() instanceof ServerLevel server) RoadsManager.fell(server, this, source);
+    }
+
+    @Override
+    public void remove(RemovalReason reason) {
+        // Taken off the road or killed: its boat goes too. Unloaded with its chunk, the saved boat is refused on load.
+        if (reason.shouldDestroy() && Ferry.boat(this) != null) getVehicle().discard();
+        super.remove(reason);
     }
 
     @Override
@@ -270,18 +290,17 @@ public class TravelerEntity extends AbstractVillager implements Wearer {
 
         @Override
         public boolean canUse() {
-            return travelerId != null && !isTrading() && getNavigation().isDone()
-                    && Math.hypot(goalX - getX(), goalZ - getZ()) > 2;
+            return travelerId != null && !isTrading() && !isPassenger() && getNavigation().isDone() && !arrived();
         }
 
         @Override
         public boolean canContinueToUse() {
-            return !isTrading() && !getNavigation().isDone();
+            return !isTrading() && !isPassenger() && !getNavigation().isDone();
         }
 
         @Override
         public void start() {
-            double[] p = step(16);
+            double[] p = ahead(16);
             int y = level().getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) Math.floor(p[0]), (int) Math.floor(p[1]));
             getNavigation().moveTo(p[0], y, p[1], 0.6);
         }

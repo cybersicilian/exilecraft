@@ -166,8 +166,45 @@ otherwise the realm goods enter takes a toll of 2‰ of the price for each point
 link from a `Law`, with a toll as a share of the price kept by the town the goods enter, counted in thousandths of a
 copper so a cheap staple's toll isn't rounded away. Legends `realm/RealmTrade` sets the law from the records
 while a world with a history is open, and `/legends realm` lists the law into each neighbouring realm. Commons'
-daily trade still passes free terms until `world/TownLinks` asks `TownTrade.law()` (one line). The deepening plan is
+daily trade (`world/TownLinks`) trades under it. The deepening plan is
 [plans/realm-politics-deepening.md](plans/realm-politics-deepening.md).
+
+**Built (2026-12-03, compiled, not yet seen in a world): toll posts and the law on the merchants** (#1914). Where a
+town road (a Commons link's route) crosses from one realm into another, the realm raises a **toll post** at the
+crossing (Legends `realm/toll/RealmTollPosts`): a post beside the road with a red-and-white boom across it, five
+blocks long. Its board shows, on each face, the arms of the realm you enter going that way, a coin and the toll's
+share ("12%"); the arms are drawn from the house's banner seed by `libs/exile-rules` `realm/calc/Arms`. Walk up to
+the boom carrying goods and the toll is taken from your purse: the share, of what your commodities sell for at the
+market of the nearest town in the realm ahead, which keeps it. The boom lifts; using the post pays from beside it.
+With no goods you pass free, and a paid pass lasts 30 seconds. Short of coin, the post asks for a coin and the boom
+stays down. You may go round (smuggling is a road); being caught is the crime work's (#1939). A road shut by war or
+embargo shows as a chained boom with crossed planks, and the board's coin struck through; it never lifts, and
+townsfolk path round it. Walkers and townsfolk lift an open boom; beasts don't. The posts are the realm's: not
+crafted, no drop, raised again a day after one is broken. Merchants obey the same law (`roads/MerchantRules`,
+`MerchantCircuits`): they never take a shut road, weigh a toll against the gain, and pay it to the buyer town's
+market when they sell. The rules are `libs/exile-rules` `realm/trade/TollPost` (the share of a load, where a route
+crosses, which side of the boom you are on). The how-to is a process card that stands by the post.
+
+**Built (2026-12-03, compiled, not yet seen in a world): realm roads** ([#1948](https://github.com/cybersicilian/exilecraft/issues/1948)).
+Ian, 2026-12-03: "Settlements in the same realm should be generally connected to each other, feeding in to the capital
+of the parent." Each realm is a tree of groups: a barony's towns under its capital, the baronies' capitals under their
+duchy's, the duchies' under the crown's. In each group every town feeds one nearer the group's capital, the cheapest to
+reach counting half of how far that one still is from the capital (`libs/exile-rules` `world/FeederTree`), so
+neighbours join each other and their road runs on toward the capital, and a town out on its own goes straight there.
+Commons opens a **realm road** along every feed (`world/TownLinks`, `Transport.Link.trunk`): it opens whatever its
+length, the town nearer the capital builds it as it builds any road (a hamlet's stays a trail until it is a village),
+and once it is a road it carries trade and travellers the whole way. Legends `realm/RealmRoads` reads the groups from the
+records (a town is in the barony whose land it stands on; a holding's capital is its most-peopled town on its seat's
+land, else its seat-holding vassal's capital), so the roads follow each season's lieges. Towns on unheld land, and
+roads between towns of two realms, still open by reach, and toll posts stand where those cross. The history lays the
+same roads as sites (step 14, `Places`, Java and Rust, [#1949](https://github.com/cybersicilian/exilecraft/issues/1949)):
+a barony's settled lands feed its seat and the seats their liege's, a road or bridge at every land crossing on the way.
+No road is paved over open sea ([#1950](https://github.com/cybersicilian/exilecraft/issues/1950)): a route that
+crosses more than 48 blocks of water at a stretch is a sea lane, which boats carry once both towns could lay a road
+(no dock needed), so an island town stays joined to its realm; a road a player charts across counts as a road.
+A traveller shown on such a lane crosses in a boat ([#1968](https://github.com/cybersicilian/exilecraft/issues/1968),
+Legends `roads/Ferry`): a walker in water with water 8 blocks on along its route puts a spruce boat in, rows the route,
+and steps ashore where land is 3 blocks ahead, and the boat goes with it, so nobody is seen swimming open water.
 
 ### R4. The world turn (L): *(the stage)*
 

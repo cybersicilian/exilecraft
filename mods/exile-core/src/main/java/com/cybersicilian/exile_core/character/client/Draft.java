@@ -62,6 +62,12 @@ final class Draft {
         name = rollNameFor();
     }
 
+    Draft(CharacterNet.LookView view) {
+        this(new CharacterNet.CreationView(false, List.of(new SpeciesLine(view.species(), "", "", "", "", "", "", "", 0,
+                view.scale(), List.of(), List.of())), List.of(), List.of(), List.of(), 0, 0));
+        look = view.look();
+    }
+
     static LookKit kit() { return LookKitLoader.current(); }
 
     String speciesId() { return species == null ? "" : species.id(); }

@@ -5,17 +5,20 @@ import com.cybersicilian.exile_core.defense.DefenseRegistry;
 import com.cybersicilian.exile_legends.ExileLegends;
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
  * The weak points read in a real world (docs/invasions-and-defense.md): a stone-brick wall with a lip and a footing
  * reads hard, lipped and deep; a plank wall on dirt reads soft, lipless and shallow; a log is walked round; a turret
- * near the wall counts as a gun.
+ * near the wall counts as a gun. Barbed coping on a wall's top reads as a lip when its lip leans out, and not when it
+ * leans in (#1907).
  */
 @GameTestHolder(ExileLegends.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -51,6 +54,28 @@ public final class WallSurveyGameTest {
         BlockPos center = h.absolutePos(new BlockPos(0, 2, 0));
         Front guarded = WallSurvey.front(level, center, 0, 4, 0, WallSurvey.turrets(level, center));
         h.assertTrue(guarded.guns() >= 1, "the arrow turret beside it covers it: " + guarded);
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void barbedCopingReadsAsALipWhenItLeansOut(GameTestHelper h) {
+        for (int x = 0; x <= 4; x++) {
+            for (int z = 0; z <= 2; z++) h.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+        }
+        // A stone-brick wall two high at x 2, coped on top: at z 0 its lip leans east, out toward the walk's start;
+        // at z 2 it leans west, into the town.
+        for (int z = 0; z <= 2; z += 2) {
+            h.setBlock(new BlockPos(2, 2, z), Blocks.STONE_BRICKS);
+            h.setBlock(new BlockPos(2, 3, z), Blocks.STONE_BRICKS);
+            h.setBlock(new BlockPos(2, 4, z), DefenseRegistry.BARBED_COPING.get().defaultBlockState()
+                    .setValue(HorizontalDirectionalBlock.FACING, z == 0 ? Direction.EAST : Direction.WEST));
+        }
+        ServerLevel level = h.getLevel();
+        Front out = WallSurvey.front(level, h.absolutePos(new BlockPos(0, 2, 0)), 0, 4, 0, List.of());
+        h.assertTrue(out.walled() && out.lip(), "coping leaning out is a lip: " + out);
+        h.assertTrue(Math.abs(out.wall() - 3) < 1e-6, "the coping is the wall's top course: " + out);
+        Front in = WallSurvey.front(level, h.absolutePos(new BlockPos(0, 2, 2)), 0, 4, 0, List.of());
+        h.assertTrue(in.walled() && !in.lip(), "coping leaning in is no lip to a climber outside: " + in);
         h.succeed();
     }
 }

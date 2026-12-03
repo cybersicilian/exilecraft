@@ -938,6 +938,12 @@ the doc and #556.
    digging to the Command Post; sculk sensors only signal locally and come at Act 6), pitch arrows (the arrow kind's
    fire round; the Incendiary Tip is the gun's), damper (silences machines to listeners), spotter's glass (marks a spot
    for every fire control), the weak points layer (shows where the wall fails each named role).
+8. **Built 2026-12-03 (#1907, #556), defaults taken.** The strongbox block is the **bound chest**: the Plundering perk
+   keeps the name (docs/plans/tower-defence-deepening.md, call 4 (a)). Barbed coping is barbed with iron nuggets, so it
+   stands from Act 2 before the Shard Brood is built; brood barbs stay that invasion's drop, with no second recipe.
+   Rumble sacs drop from cave and dripstone creepers a player kills until the Undermining brings its own. The drum
+   warns where it stands (shiver, boom, needle, redstone); its mark in the Command Post's view is the weak points
+   layer's (#1908).
 
 ## skills (30-skill perk draft, #547)
 
@@ -5985,6 +5991,19 @@ reconfigured to the decorative blocks." Calls made with defaults (detail: `docs/
    each gets its own call: #1865.
 5. **A config off switch per motif** (`exile_wilderness-motifs.toml`), since no boot has looked at them yet.
 
+## Trapdoor floors become slabs of their wood (#1987, 2026-12-03)
+
+Ian, 3 Dec, of a spruce walkway of shut trapdoors over a mossy hall: "you're also using trapdoors as a motif here
+that's not appropriate". Calls made with defaults (detail: `docs/worldgen.md`, "Structure motifs"):
+
+1. **A sixth motif, `floor`**: shut trapdoors laid as a floor become slabs of their wood (Every Compat's for a modded
+   wood), not planks throughout, so the walking surface keeps its height: a top slab for a top-half trapdoor; a
+   bottom-half one sinks into the block below (a top slab over air, planks in a floor it covered).
+2. **A floor is two-dimensional or a free bridge**: a group with a 2×2 square and more than four trapdoors, or a
+   straight row of 3+ over a drop with nothing solid beside it. Hatches (four or fewer, or over a ladder or stair) stay
+   trapdoors; lone rows beside a wall (shelves, awnings) and ceilings stay with #1865.
+3. **Motifs run in turn over the whole piece**, so seats and tables claim their trapdoors before floors look.
+
 ## Removed blocks out of structures (#1866, 2026-12-02)
 
 Ian, 2 Dec, after the trapdoor railings (#1864): "Furnaces and crafting benches as well (and other blocks we've removed
@@ -6125,15 +6144,18 @@ Defaults taken (README rule 10). Ian kept both of his (1 and 7) on 2 Dec: "Keep 
 
 1. **Who Einhar is** (*Ian's*, kept): the order's last woodward, who kept the coppice that fed the bell furnaces charcoal and
    planted oaks for bell frames not yet cast; buried under his first oak in the autumn of year 59, the wood named for
-   him. Chosen because a bell foundry runs on charcoal, the Wake Road already reads as a cart road, and it gives the
+   him. *Changed 2026-12-03 (Ian, by card): the grave is empty. He went below, and Kaplan serves him (the Kaplan
+   section below).* Chosen because a bell foundry runs on charcoal, the Wake Road already reads as a cart road, and it gives the
    Wake Hall's grass-and-trees door (#213) an in-world reason: he left the near cant uncut for whoever came out.
 2. **"Privileged" means a fixed, authored place that outranks the generated geography**: name held in the register,
    shown where the region would be on the location tag, recorded and credited like a region, no Exploration XP (every
    character wakes there), its own biome over its land. General data (`geography/privileged.json`), so the Rising or a
    capital can be listed the same way. It doesn't (yet) keep realms' baronies or the history's houses out: the
    generated region still exists under it.
-3. **Radius 192 blocks**, inside the 300 the globe lifts to land round the Foundry, so it is land nearly everywhere; the
-   Wake ring goes on round it to 1,200.
+3. **Radius 64 blocks** (*Ian's*, 2026-12-03: "The Grove of Einhar should only really be a 64 block radius"; it was
+   192). It holds the hall, the library, the Wake Grove's pad and all five pieces (the colliers' hearth moved in from
+   58 to 52 blocks south so its ring ends inside); the Wake Road runs on out of it. Well inside the 300 the globe lifts
+   to land round the Foundry, so it is land nearly everywhere; the Wake ring goes on round it to 1,200.
 4. **Its own biome, palette-only** (`exile_wilderness:grove_of_einhar`), the Hazel Coppice's kin: stools thicker,
    standards of oak, chestnut and birch, apple oaks. Mountains, rivers, beaches and caves inside keep their own. Ferns
    were left out: vanilla's fern patch would close a feature-order cycle with the taigas.
@@ -6147,3 +6169,297 @@ Defaults taken (README rule 10). Ian kept both of his (1 and 7) on 2 Dec: "Keep 
    were.
 8. New worlds only, as for the Foundry: an existing world keeps its centre (the name and tag work there at once, the
    biome only in chunks not yet generated).
+
+## The electron tube has an Act 2 road: glass, copper wire, an iron sheet ([#1896](https://github.com/cybersicilian/exilecraft/issues/1896), 2026-12-03)
+
+1. **Glass pane over copper wire over an iron sheet** makes an electron tube at the Workbench (Engineering 10, Act 2, as
+   the ledger already paced the tube): `datapacks/exile-progression/data/create/recipe/crafting/materials/electron_tube_from_glass.json`.
+   Every part is made by Act 1 (copper wire from the rolling mill, sheets from the press).
+2. **Why:** the tube's only recipe took polished rose quartz, which the ledger paces to Act 4 at Engineering 22, so three
+   required Wayfinder steps could not be made in their act: Act 2's Precision Mechanism (its deployers), Mechanical Arm
+   and Act 3's Computer. Precision Mechanism roots Act 2's Create strand, so making those nodes optional would have
+   emptied the act.
+3. **Rose quartz keeps its role** (Quick Cast spell gem, Act 4, [gems.md](gems.md)); Create's rose-quartz tube recipe
+   stays as a second road for whoever has it. A vacuum tube is glass round a metal filament, so the new road reads true.
+4. **Not changed:** the deployer and the mechanical crafter keep their ledger acts, so Act 1's crushing and concrete stay
+   optional (the rest of #1896).
+
+## Toll posts: the realms' law on the roads, in play ([#1914](https://github.com/cybersicilian/exilecraft/issues/1914), 2026-12-03)
+
+1. **The realms raise the posts; players don't craft them.** A post stands where a town road (a Commons link's route)
+   crosses from one realm into another, at the crossing nearest the route's middle, on the road surface. It has no recipe
+   and no drop; a broken one is raised again a day later. A post is the realm's, as a town's market is the town's.
+2. **One post serves both ways.** Its board shows, on each face, the arms of the realm you enter going that way and the
+   share; the boom's side you stand on says which way you go (`TollPost.heading`).
+3. **The toll is the law's share of what you carry, priced in the realm ahead,** and kept by the nearest town of that
+   realm: the same share and the same keeper as the towns' own trade, so a player hauling across a border meets the same
+   price gap merchants do. Only commodities count; empty-handed travellers pass free. A paid pass lasts 30 seconds.
+4. **Walking up pays; using the post pays from beside it.** One rule each, no menu. Short of coin, the post asks for a
+   coin (`Cue.want`) and the boom stays down.
+5. **Going round is allowed and costs nothing yet.** Being caught smuggling (heat and standing in the entered realm) is the
+   crime work's, by its witness rule: [#1939](https://github.com/cybersicilian/exilecraft/issues/1939).
+6. **Goods in closed packs, carts and contraptions aren't counted yet** ([#1940](https://github.com/cybersicilian/exilecraft/issues/1940)).
+7. **A shut road shows itself:** the boom chained with crossed planks under it, the coin on the board struck through. It
+   never lifts and townsfolk path round it. Walkers and townsfolk lift an open boom; beasts don't.
+8. **Merchants obey the same law:** never a shut road, a toll weighed against the gain, paid to the buyer town's market
+   on selling.
+
+## Kaplan, Lieutenant of Einhar, and his keep in the Core ([#1942](https://github.com/cybersicilian/exilecraft/issues/1942), 2026-12-03)
+
+Ian: "The final boss that you fight in the Core is Kaplan, Lieutenant of Einhar. There should be a massive, imposing, Bowser-esque arena in the core." Plan: [docs/bosses/23-kaplan.md](../bosses/23-kaplan.md). Defaults taken (README rule 10); Ian settled
+calls 5 to 7 by card the same day.
+
+1. **Kaplan is the Core's final boss** (*Ian's*).
+2. **His keep stands at the Core's centre** (0, 0), the world's heart under the Foundry's axis, facing south toward the
+   Rising. It is one structure (`exile_wilderness:kaplans_keep`), cut into a piece per chunk, on a plinth in a cavern
+   that the terrain itself carves and raises (`exile_wilderness:hollow`), so the cavern costs no block writes. New Core
+   chunks only.
+3. **Bowser-esque, in the pack's own terms:** a keep over lava at the end of a long causeway, colossi of its lord,
+   spiked battlements, lavafalls and fire cages, and a bridge he can be dropped through. No Mario names, shapes or
+   mechanics: the bridge is oak bays held by keys, and the group breaks the keys.
+4. **Verb: drop the floor under him.** A bay with no key falls, and any lens can break a key. Checked against the Drill
+   Abbot, the Keeper and the arena-device count (bosses README, "Checked and left alone").
+5. **Einhar's grave is empty** (*Ian's*, by card, over the recommended "Einhar stays buried"). The woodward went below
+   after his colliers, and Kaplan, his under-woodward and collier-master, serves him still. The order's burial line
+   stands as what the order wrote. The grave was never given remains, so nothing in Act 0 contradicts it, and Act 10
+   shows it. The throne in the keep is Einhar's: Kaplan stands before it and never sits. Where Einhar is now stays
+   open. This changes the Grove's call 1 below.
+6. **His place on the ladder** (*Ian's*, by card): a fifth Act 10 front beside the Reaches, optional to the Hollow
+   Star, level 95.
+7. **Repeat fights** (*Ian's*, by card): the fire relights seven days after a kill.
+8. **Vanilla blocks only** for the keep: blackstone, basalt, magma and firelight, with oak for the Span and the throne
+   (bell-frame oak from the Grove).
+
+## The law above a town: courts, warrants, the dungeon, bounty hunters (#1427, 2026-12-03)
+
+Ian: "do we have a GTA style crime system for settlements and parent settlements? also I suppose that there needs to be
+a jail / dungeon as well". Settled by default, with the rules in [docs/crime/realm.md](../crime/realm.md):
+
+1. **A court is a realm holding over the town:** its barony, the barony's liege, the crown, read from the realms'
+   records through one Commons hook (`law/Courts`). No new map, no separate realm charter.
+2. **Heat reaches the courts by halves** (lord ½, liege ¼, crown ⅛). Only serious crime crosses a barony; the watch acts
+   on the hotter of a town's own heat and its courts' warrants, and settling in any of a court's towns clears its warrant.
+3. **Stars, GTA style, on the location banner:** five, red for how wanted you are where you stand. Icons, no words.
+4. **The dungeon is dug under the court's seat town** the first time it is needed, from vanilla blocks: no structure
+   file, no new block. Outlaws and sentences of four minutes or more go there, for half again the town's time (three to
+   fifteen minutes). Breaking out raises the court's warrant by the whole break-out heat.
+5. **Bounty hunters ride only for a court's outlaw on open land**, one band at a time, one to four hunters by heat. A
+   killing blow from one takes you alive to the dungeon; killing one adds 5 to the warrant; giving up is using one.
+   Creative and spectating players aren't hunted.
+6. **Locks keep people out, not machines** (#1449 item 3): a hopper or pipe under a locked chest still drains it. A lock is
+   the law's answer to a person's hand; automation is the owner's own business.
+
+## Kaplan, Lieutenant of Einhar, and his keep in the Core ([#1942](https://github.com/cybersicilian/exilecraft/issues/1942), 2026-12-03)
+
+Ian: "The final boss that you fight in the Core is Kaplan, Lieutenant of Einhar. There should be a massive, imposing, Bowser-esque arena in the core." Plan: [docs/bosses/23-kaplan.md](../bosses/23-kaplan.md). Defaults taken (README rule 10); Ian settled
+calls 5 to 7 by card the same day.
+
+1. **Kaplan is the Core's final boss** (*Ian's*).
+2. **His keep stands at the Core's centre** (0, 0), the world's heart under the Foundry's axis, facing south toward the
+   Rising. It is one structure (`exile_wilderness:kaplans_keep`), cut into a piece per chunk, on a plinth in a cavern
+   that the terrain itself carves and raises (`exile_wilderness:hollow`), so the cavern costs no block writes. New Core
+   chunks only.
+3. **Bowser-esque, in the pack's own terms:** a keep over lava at the end of a long causeway, colossi of its lord,
+   spiked battlements, lavafalls and fire cages, and a bridge he can be dropped through. No Mario names, shapes or
+   mechanics: the bridge is oak bays held by keys, and the group breaks the keys.
+4. **Verb: drop the floor under him.** A bay with no key falls, and any lens can break a key. Checked against the Drill
+   Abbot, the Keeper and the arena-device count (bosses README, "Checked and left alone").
+5. **Einhar's grave is empty** (*Ian's*, by card, over the recommended "Einhar stays buried"). The woodward went below
+   after his colliers, and Kaplan, his under-woodward and collier-master, serves him still. The order's burial line
+   stands as what the order wrote. The grave was never given remains, so nothing in Act 0 contradicts it, and Act 10
+   shows it. The throne in the keep is Einhar's: Kaplan stands before it and never sits. Where Einhar is now stays
+   open. This changes the Grove's call 1 below.
+6. **His place on the ladder** (*Ian's*, by card): a fifth Act 10 front beside the Reaches, optional to the Hollow
+   Star, level 95.
+7. **Repeat fights** (*Ian's*, by card): the fire relights seven days after a kill.
+8. **Vanilla blocks only** for the keep: blackstone, basalt, magma and firelight, with oak for the Span and the throne
+   (bell-frame oak from the Grove).
+
+## Realm roads: a realm's towns joined, feeding the capital above ([#1948](https://github.com/cybersicilian/exilecraft/issues/1948), 2026-12-03)
+
+Ian: "Settlements in the same realm should be generally connected to each other, feeding in to the capital of the parent."
+
+1. **A tree to the capital, not a web or spokes** (*Ian's* rule; the shape is a default). In each group (a barony's
+   towns, a duchy's baronies, a kingdom's duchies) every member feeds the member nearer the capital that is cheapest
+   to reach, counting half of how far that one still is from the capital (`FeederTree.LEAN` = 0.5). Neighbours join
+   each other and one road runs on; a town out on its own goes straight in. One road fewer than towns, per realm.
+2. **A realm road opens at any length and carries the whole way once it is a road.** Reach still limits trails, and
+   still decides links between towns of two realms and towns on unheld land, so toll posts keep their crossings.
+3. **The town nearer the capital builds it,** from its end, out of its own stone, like any road. The weaker town still
+   limits the kind: a hamlet's realm road stays a trail until it grows to a village.
+4. **The capital in play** is the holding's most-peopled town on its seat's land, else the capital of the vassal holding
+   the seat, else its most-peopled town or vassal capital. A town is in the barony whose land it stands on.
+5. **Roads follow the lieges.** The tree is read each day from the records; a realm road the realm stops wanting is
+   dropped only if nothing was ever done on it (no road begun, no tab) and reach can't keep it.
+6. **The history lays them too** ([#1949](https://github.com/cybersicilian/exilecraft/issues/1949)): step 14 runs the same
+   tree over lands (hops on land, no sea lanes), a road or bridge site at every crossing on the way, built by the
+   crossing's barony's people, else the realm's; old roads stay when lieges change.
+7. **No road over open sea; boats carry it** ([#1950](https://github.com/cybersicilian/exilecraft/issues/1950); the
+   numbers are defaults). Each link's route is read for open sea when it is planned (`RoutePlanner.crossesSea`): more
+   than 48 blocks of water at a stretch, wider than a plank bridge spans a river. Such a link is a sea lane: builders
+   stop, nothing is paved, and boats (`Kind.RIVER`) carry it from the day both towns could lay a road. A sea lane needs
+   no dock, since no town reports one yet and a boat puts in at any shore; rivers still need docks. The feeder tree
+   still counts the lane, so an island town stays joined. A road a player charts across the water is a road.
+8. **Travellers row across** ([#1968](https://github.com/cybersicilian/exilecraft/issues/1968); the numbers are
+   defaults). A walker shown near a player that reaches water with water 8 blocks on along its route puts a plain
+   spruce boat in, rows the route at about a walker's pace and a half, and steps ashore where land is 3 blocks ahead.
+   The boat goes when it lands or when the walker goes; one saved with a chunk is refused on load. Water narrower
+   than about 8 blocks is still waded; wider rivers and lakes are rowed too. No new item or model.
+
+## Commanding: the Command Post's skill ([#1951](https://github.com/cybersicilian/exilecraft/issues/1951), 2026-12-03)
+
+Ian: "we should have a Commanding skill that affects Command Post, etc." The design is in
+[skills-niche-10.md](skills-niche-10.md).
+
+1. **One verb: directing units from the post.** The skill follows a unit's standing order to the player who gave it
+   (`Order.by`), so it applies after they step off the post. Watchkeeping keeps the watch and the bell line, Coaching
+   covers allies fighting beside you, and Middle Management covers paid station hands.
+2. **Three things train it** (*Ian's* pick by card, 2026-12-03): hostiles felled by units under your orders (more for
+   raiders), blocks raised from plans you drew, and battles you see out at the post (more for more felled). A bell
+   rung for nothing, hired work and livestock train nothing.
+3. **Hard locks come only from its unlocks** (soft-gates rule). Everything the post did before stays open at level 0.
+   The unlocks add things: the raiders' aims on the layer (20), orders to units out of sight (45), the Rally Cry (70)
+   and veterans (99).
+4. **Under Combat's Warfare group,** with Siegecraft, Watchkeeping and Coaching.
+
+## The hive: burrows into the biter world, a globe layer ([#1952](https://github.com/cybersicilian/exilecraft/issues/1952), 2026-12-03)
+
+Ian: "I'd like Biter nests to be scattered around the world that are portals to the biter world rather than other
+normal portals", then "It should be canonically between the undergarden and the underground, and you should be able
+to access the undergarden from it". The design is in [globe.md](../globe.md) § Burrows.
+
+1. **Burrows only in the Outlands** (*Ian's* card, Act 7; recommended was the Frontier ring, Act 3). The biter world
+   stays the Act 7 expedition the ledger had, and no row moves act.
+2. **The dimension gate is cut** (*Ian's* card), with its frame and the Biter Frame that only built it. The nest horn,
+   worm resin and biter carapace keep a use as alchemy ingredients (Thorn, Sapping and Bane Oil), like the other biter
+   parts. The gate also carried belts, pipes and trains across; nothing replaces that: the hive is a place you go to.
+3. **The hive is the layer at 1:2** (default), between the crust (1:1) and the Undergarden (1:4), so every step down the
+   globe halves: burrows lead to half the coordinates, and the hive's floor opens onto the Undergarden at half again.
+   Border 5,009.
+4. **One way down to the Undergarden** (default). The hive's floor is mantle seam (iron pick); the Undergarden's roof
+   stays bedrock. A roof that opened up would let Act 4 players into the Act 7 hive and undo call 1.
+5. **A burrow is a nest** (default): a 3x3 shaft nine deep under a mud-and-bone mound, three of MineTorio's spawners
+   round it, about one per 1,500 chunks of ball on dry land. The far burrow in the hive is dug the first time
+   someone comes through, unguarded. Players only cross.
+6. **Left:** seen in a client (#1952); the Rising's hive mouth (#1576); a see-through shaft (#1572).
+
+## Boss part hitboxes on Monster Expansion's parts, the Slag Regent first ([#890](https://github.com/cybersicilian/exilecraft/issues/890), 2026-12-03)
+
+Ian: "I would also like the bosses to show physical damage, and in particular, use the monster parts system as well."
+
+1. **Built on Monster Expansion's parts** (Ian's word), not on NeoForge's `PartEntity` as `docs/bosses/README.md`
+   planned. Its part hitbox was lifted out as `MonsterPartEntity` so any mob that is a `MonsterPartHost` can own
+   parts (`mods/monster-expansion/FORK.md`), and its server `AnimationPlayer` poses them. Exile Frontier now requires
+   `monsterexpansion`. Frontier's side is `boss/parts`: `PartedBoss` (a layer between `FrontierBoss` and a boss with
+   parts), `BossParts`, `BossPartEntity`, `BedrockRig`.
+2. **One source for the look and the hitboxes:** the server reads the same GeckoLib `geo/entity/<boss>.geo.json` and
+   `animations/entity/<boss>.animation.json` the client draws, so a hitbox swings with the maul through every clip.
+   Molang wobble reads as 0 and keys as linear: a hitbox needs the big moves, not the idle twitch.
+3. **Zones:** a hitbox lands on a zone. Its hitzone multiplies what the boss takes; a breakable zone has its own
+   health (a share of the boss's), and the whole hit counts against it, so a plate breaks at its own pace however
+   little it lets through. Wear shows at a third and two thirds taken, then broken, synced two bits a zone.
+4. **The Regent's zones** (`docs/bosses/07-slag-regent.md`): visor 1.25; four slag plates 0.6, breaking at 6% (chest,
+   back) and 4% (pauldrons); behind the chest plate the star coal, 2.0 once it shows; the maul 0.8, breaking at 8%;
+   the ladle 1.0, breaking at 5%. The half-health shed breaks every plate left.
+5. **A break is a verb or a find, not a number:** the chest plate's break opens the weak spot; the ladle's ends the
+   fling (it pours out as three globs, and its hitbox goes); the maul's head breaks off and spills 2 Cinderite (a
+   break reward, as Monster Expansion's monsters drop parts).
+6. **Only blows land on parts:** fire, lava, falls and the boss's own globs and blasts stay on its own box.
+7. **Damage numbers:** every hit on a parted boss shows Monster Expansion's number, bigger and brighter on a weak
+   spot, mapped from our hitzones (0.5 hard, 1 plain, 2 weak) to its scale.
+8. **Who draws it:** the model's owner hides a zone's bone at wear 3 and shows `<zone>_crack1`, `_crack2` and
+   `_stump` bones ([#1954](https://github.com/cybersicilian/exilecraft/issues/1954)).
+9. **Left:** a GameTest that the hitboxes follow the bones (#890); the Gale Orrery's parts once its redesign settles
+   ([#1953](https://github.com/cybersicilian/exilecraft/issues/1953)); seen in play (Ian).
+
+## Thrown charges after Terraria's spread ([#1956](https://github.com/cybersicilian/exilecraft/issues/1956), 2026-12-03)
+
+Ian: "I want a diversity of explosives like Terraria has". He took every charge on three cards (blasts, payloads,
+oddities). The calls made under that (`docs/explosives.md`):
+
+1. **One grenade:** the clay grenade (Act 1, hurts and knocks back, breaks nothing) replaces CGS's frag grenade
+   (cut) and stands for Superb Warfare's grenades, which were already cut to it.
+2. **Rock by charge:** the powder bomb heaves up to stone (hardness 2) with full drops; dynamite (Act 3) takes hard
+   rock and ore up to deepslate (hardness 5) and shatters some; the bore charge (Act 2) cuts a 1x2 tunnel 12 long.
+   Each is its own verb, so none is a stat tier of another (material roles).
+3. **Casings, not more items:** plain, sticky (any binder) and bouncy (rubber) ride on the stack as a component, so
+   thirteen charges make 39 throws without 39 ids.
+4. **Dynamite is real chemistry:** nitric acid enters the pack as the retort's aqua fortis (saltpeter and green
+   vitriol, Chemistry, Act 2); fat gives the glycerol, clay the kieselguhr.
+5. **Siegecraft gates Acts 2 to 4** at the ledger's levels (10, 15, 22); the Act 1 charges have no skill lock and
+   train it (the `exile_core:charge` act).
+6. **Placing is building:** a charge's dirt, lava or quenched rock is a block place by its thrower, cancelled in
+   claims they can't build in; its blast is an explosion every protection hook sees.
+7. **The skills on charges** ([#1958](https://github.com/cybersicilian/exilecraft/issues/1958)): anyone snuffs a lit
+   charge with an empty hand or a water bucket and gets it back (it trains Bomb Squad); Return to Sender throws it
+   back instead, sneak to snuff. Fuse Lore is the sneak-throw's half fuse (its wired trigger waits); Mines is a
+   sneak-use on a block's top, tripping at 1.5 blocks. Siegecraft's charge strength scales every charge but the bees
+   and the confetti.
+
+## Boss looks on GeckoLib: the Slag Regent and the Gale Orrery ([#561](https://github.com/cybersicilian/exilecraft/issues/561), [#181](https://github.com/cybersicilian/exilecraft/issues/181), 2026-12-03)
+
+Ian: "Bosses should be animated, high fidelity, dynamic, and imposing", "Remember, these still have to feel
+Minecraftesque", then of the first pass "both of these are really rough", "Articulation, attack animations, etc.",
+"The orrerry needs more gimbal, animation, and delicate filligree", and "The weather vane doesn't read clearly, and
+the orbs need a better orbitting". The pipeline is in `docs/bosses/README.md` § Building a boss's look.
+
+Defaults applied:
+
+- a. **Minecraftesque HD:** box models only, skins painted from `palette.json` ramps at two texels a model pixel,
+  shaded per model pixel with one-texel rims, so a boss is finer than a mob but never smooth.
+- b. **Every blow is a wind-up you can read:** the Regent's melee is no longer an instant hit. Its maul slam lands
+  0.95 s after the raise, on the spot 3.2 blocks ahead, hitting everyone near it (`FrontierBoss.windup`); the ladle
+  lets go at 0.6 s. The server cues the clip and lands the blow on the clip's impact frame.
+- c. **The Orrery's vane points where the gust will shove you**, not where it comes from as a real weathervane does:
+  it is the fight's read, so the arrow means "this way". It turns as the tell starts and stays on the last gust.
+- d. **The planets leave on the beat:** at half health the orbit whips and the planets fly loose 0.45 s later; a
+  loose planet rises and shudders 1.25 s before every swing, and its first swing waits a whole cycle, so no swing is
+  untold.
+- e. **The reveal plays for every summoned boss:** the Regent, the Orrery and the Ring reveal when summoned, the
+  Keeper on its first target (B06), each to its own scene.
+
+## The Gale Orrery's parts, and hitboxes on the drawn pose (#1953, 2026-12-03)
+
+Follows the Slag Regent's parts (#890) once the Orrery's GeckoLib bones settled (fb05f8b2).
+
+1. **The gale ring's slabs are hitboxes and break,** replacing the plan's "the ring never has a hitbox" (08 § Model):
+   the built model keeps the ring on the body, and a slab is the clearest thing to shoot off an armillary. Brass, 0.6;
+   each breaks at 2.5% of its health taken and is gone.
+2. **A break is a verb:** each slab broken takes its share of every gust, down to 40% with the ring bare (aimed
+   Hollow gusts too), so stripping the ring calms the fight's main threat. A planet broken off its arm before half
+   health is never released, so the planets' shield (a fifth of the damage) is shorter or skipped. The storm glass is
+   a weak spot (1.5); the plumb bob is the plan's low, plain target.
+3. **Loops run on the world clock:** a boss's idle and walk start at game time modulo their length, on the server's
+   hitboxes (`BossParts`) and on every client (`WorldClockController`). A ring turning 30° a second, or a swinging
+   maul, would otherwise stand somewhere other than where it is drawn, and clients aim at the server's hitboxes. A
+   flying boss with no walk clip idles on the wing.
+4. **A blow on the body box lands on the part its line meets:** the striker's aim for a blow in hand, a projectile's
+   flight. Body boxes hold parts inside them (the Regent's star coal, the Orrery's glass), which no crosshair or arrow
+   could otherwise reach. It lands after the boss's own rules, so they apply once.
+5. **Drawn:** a broken slab or planet is no longer drawn (`BossWear`, a slab's glowing lip with it), and both bosses'
+   walk and idle controllers run on the world clock. **Left:** a GameTest that hitboxes follow the bones (#890); seen
+   in a client (#1966).
+
+## The Gale Orrery's glass and planets break, its storm runs loose, its rings clear the planets (2026-12-03)
+
+Ian: "The orrery's glass middle should be destructible as should the planets". Defaults applied:
+
+- a. **The storm glass breaks:** still the weak spot (1.5), it cracks as it wears, the storm's light glowing through
+  the cracks, and shatters at 6% of the Orrery's health taken, leaving jagged teeth at its two collars. Hits on the
+  empty cage count 2.0, and the Orrery calls no lightning of its own after.
+- b. **The planets break:** on the arms they crack and snap off (#1953); loose, a planet cracks under two thirds and a
+  third of its health, and when knocked out it tumbles and bursts apart in its own metal (cobalt enamel, verdigris
+  copper). It still dies at 36 health, as before.
+- c. **The storm runs loose** (Ian, same day: "The storm should run loose when the glass is broken"): out of the glass
+  it is a thundercloud about 4 blocks across (`loose_storm`) that drifts over the fight after one player and then
+  another, at half a walk, and every 3.5 s (2.25 s Dissonant) marks a ring under itself, on a player beneath it if any,
+  and brings real lightning down there 1.5 s later; one strike at a time, through the attack director. It cannot be
+  hurt and blows apart with the Orrery or the thunderstorm. So the glass is a trade: a 2.0 weak spot early, for
+  lightning from the first phase in every Resonance mode. Default: the Orrery's gusts keep their strength (no second
+  cost), and the storm is not a target.
+- d. **The rings clear the planets** (Ian, same day: "The orrery's rotating rings shouldn't cut through the planets"):
+  the gimbal and the gale ring are grown (gimbal 32 px, ring 33 to 42.5; the armillary about 5.6 blocks across, as the
+  first plan had it) rather than the planets shrunk; planet A rides out at 21.75 clear of the glass's waist, B's band is
+  trimmed and its moon sits on a shorter crank, and each orbit's wire runs under its planet as a track. The summon's
+  dead slabs hang slack outward and the dying slabs are thrown clear of the arms, so no clip passes a ring through a
+  planet.

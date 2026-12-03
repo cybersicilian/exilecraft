@@ -47,7 +47,7 @@
       "required": true,
       "icon": "create:precision_mechanism",
       "title": "Precision Mechanism",
-      "description": "Gold ore lies at y 32 and below. Press gold ingots into sheets, then on a depot or belt have deployers add a cogwheel, a large cogwheel and an iron nugget, round and round.",
+      "description": "Gold ore lies at y 32 and below. Press gold ingots into sheets; on a depot, deployers add a cogwheel, a large cogwheel and an iron nugget, round and round. A deployer's tube is glass pane, copper wire, iron sheet.",
       "criteria": [
         {
           "kind": "have",
@@ -60,7 +60,8 @@
       "pillar": "power",
       "after": [
         "bellbronze",
-        "precision"
+        "precision",
+        "grey_metals"
       ],
       "frame": "goal",
       "icon": "create:fluid_tank",
@@ -96,7 +97,7 @@
       "required": true,
       "icon": "create:mechanical_arm",
       "title": "Mechanical Arm",
-      "description": "Make one at the Workbench from brass sheets and casings, an electron tube and a precision mechanism. Click its pick-up and drop-off spots before placing it.",
+      "description": "Make one at the Workbench from brass sheets and casings, an electron tube (glass pane, copper wire, iron sheet) and a precision mechanism. Click its pick-up and drop-off spots before placing it.",
       "criteria": [
         {
           "kind": "hint",
@@ -265,7 +266,8 @@
     "heart_of_the_sea": {
       "pillar": "explore",
       "after": [
-        "bellbronze"
+        "bellbronze",
+        "grey_metals"
       ],
       "frame": "goal",
       "icon": "minecraft:heart_of_the_sea",
@@ -396,7 +398,7 @@
       "required": true,
       "icon": "chemlib:mercury",
       "title": "Quicksilver",
-      "description": "Crush redstone ore with crushing wheels for mercury sulfide dust, then distil it in the Retort beside your Chemist's Bench, with a fire lit.",
+      "description": "Crush redstone ore with crushing wheels for mercury sulfide dust. Distil it in a Retort (copper ingot over pane, bottle, pane) set against your Chemist's Bench room, with a fire lit by it.",
       "criteria": [
         {
           "kind": "have",
@@ -410,7 +412,7 @@
       "parent": "quicksilver",
       "icon": "irons_spellbooks:iron_spell_book",
       "title": "Ironbound Tome",
-      "description": "2 gold ingots, 4 leather, paper, Arcane Cloth and Uncommon Ink. Uncommon Ink is common ink and a silver ingot in a heated mixer. A tome keeps scrolls to cast again.",
+      "description": "2 gold ingots, 4 leather, paper, Arcane Cloth and Uncommon Ink. Arcane Cloth is woven at the loom from wool and arcane essence. Uncommon Ink is common ink and a silver ingot in a heated mixer.",
       "criteria": [
         {
           "kind": "have",
@@ -424,7 +426,7 @@
       "parent": "tome",
       "icon": "irons_spellbooks:frostward_ring",
       "title": "Ward Ring",
-      "description": "At the Arcana Bench, set a silver ingot with a spore blossom or flowering azalea for a Poisonward Ring, or a Permafrost Shard for a Frostward Ring.",
+      "description": "Make an Arcana Bench on an inlaid stump (book, candle over 3 planks over 2 logs). There, set a silver ingot with a spore blossom or flowering azalea for a Poisonward Ring, or a Permafrost Shard for Frostward.",
       "criteria": [
         {
           "kind": "have",

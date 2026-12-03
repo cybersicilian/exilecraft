@@ -79,6 +79,9 @@ public final class RaidsInit {
         com.cybersicilian.exile_core.event.CrimeActs.provideLeaderCamps(RaidManager::inLeaderCamp);
         com.cybersicilian.exile_core.event.CrimeActs.provideRaiders(RaidManager::inBand);
         com.cybersicilian.exile_legends.raids.roles.RaiderRoles.register(game); // roles on any mob, and the shields (#1906)
+        // A sapper's every dig is heard by the listening drums near it (#1907).
+        com.cybersicilian.exile_legends.raids.roles.RaiderRoles.onDig(
+                (level, at, sapper) -> com.cybersicilian.exile_core.defense.ListeningDrums.hear(level, at));
         game.addListener(RaidManager::onJoin);
         // Invasions: the Terraria-style event above a band (docs/invasions-and-command.md).
         game.addListener((AddReloadListenerEvent e) -> e.addListener(InvasionDefinitions.INSTANCE));

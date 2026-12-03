@@ -126,3 +126,18 @@ order the pack really makes things in:
   are gone; each boss has its own table, and the modifier hooks it.
 - Act 2 and Act 3's bosses (the Splinter Matriarch, the Mossback Engine) and the Splinter Core are not built, so their
   `exists`-keyed nodes drop at load and count as met (#260).
+
+**Read as a player (2026-12-03).** Walking the Wayfinder's path in order (`walk.py`) and reading each step's text
+against the pack's recipes found steps that named something without saying where it comes from, or before the path
+taught it:
+
+- **Order:** Act 2's Steam Engine (and with it the Arm, Ejector and Kinetic Battery) needs lead, and the Heart of the
+  Sea's conduit silver; both now wait on Lead and Silver, so the Wayfinder names that first.
+- **How-tos added:** the pickaxe and clay mould for Copper, wool by Kama for the bed, Botania's Mystical Flowers for the
+  petals; coal loaded beside a clay piece in the pit kiln for coke, fired bricks to Bricks blocks for the hearth, the
+  Blaze Burner (4 iron sheets round a campfire, then a coal block) for brass; the Retort, Arcane Cloth and Arcana Bench
+  for Act 2's chemistry and magic; tin's depth, the treated-wood posts, the mana pool's Endoflame and where the Verdigris
+  Wilds lie in Act 3. Market Day asks for one trade, not "a lot".
+- **The electron tube** took polished rose quartz (Act 4, Engineering 22), which put Act 2's Precision Mechanism
+  (deployers), Mechanical Arm and Act 3's Computer out of reach in their act. It now has an Act 2 road, glass pane over
+  copper wire over an iron sheet (DESIGN-CALLS § The electron tube has an Act 2 road, #1896).

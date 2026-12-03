@@ -79,6 +79,8 @@ What the world shows from these years without the Chronicle saying it (each reve
 | Years 1 to 60 | The Dissonance: the ground goes sour where the Hollow Star pulls hardest | Act 2 |
 | Years 1 to 60 | The order's three answers: heat that isn't Resonance (the Foundry, cut down to the Nether); silence (the deep city goes deaf and sets the Warden); a seal on the sky (the End, with the Dragon to keep it) | Acts 5, 6, 8 (story proposal, [#533](https://github.com/cybersicilian/exilecraft/issues/533)) |
 | Years 1 to 60 | The Hollowed: settlers who lived through the Starfall and the drought after it. Their creed says the stars were stolen and the Hollow Star is only taking them back. They keep Hearthwatch as **the Taking** | Acts 1 to 7 |
+| Years 1 to 60 | **The colliers go below.** Kaplan, Einhar's lieutenant and their master, takes them down after the heat, under the Nether to the Core ([../bosses/23-kaplan.md](../bosses/23-kaplan.md)) | Act 10 (Kaplan's Keep) |
+| Autumn of year 59 | **Einhar's grave is empty** (Ian, 2026-12-03). The woodward goes below after his colliers, and Kaplan serves him still. The burial line is what the order wrote | Act 10 (Kaplan's Keep) |
 | Late in year 60 (proposed) | **The Archon seals the Wake Hall**: eleven chosen, their memories taken, sealed in pods fed by the relay pylons; himself in a twelfth pod under the floor, to wake when the Hollow Star falls | Act 4 (the Wake Hall ledger), Afterlight (the twelfth pod) |
 | Before the Wake (proposed) | **Early wakers.** Some pods opened before the eleven's time; their wakers made the cold camps by the south door and did not last | Act 0 (the cold camps). Whether they were earlier Iterations waits on [#533](https://github.com/cybersicilian/exilecraft/issues/533) call 2 |
 

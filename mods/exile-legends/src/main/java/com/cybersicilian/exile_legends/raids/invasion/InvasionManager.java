@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.raids.invasion;
 
+import com.cybersicilian.exile_legends.raids.defence.CommandDefence;
 import com.cybersicilian.exile.rules.defence.Approach;
 import com.cybersicilian.exile.rules.defence.Front;
 import com.cybersicilian.exile.rules.defence.RaidRole;
@@ -61,6 +62,12 @@ public final class InvasionManager {
     private InvasionManager() {
     }
 
+    /** Moves the town's alarm on the Command Post, when there is one (#1922). */
+    private static void alarm(MinecraftServer server, String dimension, java.util.function.Consumer<ServerLevel> move) {
+        ServerLevel level = RaidManager.level(server, dimension);
+        if (level != null && CommandDefence.loaded()) move.accept(level);
+    }
+
     /** Whether an entity was sent by an invasion. */
     public static boolean invader(net.minecraft.world.entity.Entity e) {
         return e.getPersistentData().hasUUID(InvasionSpawner.TAG);
@@ -83,6 +90,7 @@ public final class InvasionManager {
             if (def.isEmpty() || town.isEmpty() || day > h.day() + InvasionPlan.HERALD_LAPSE_DAYS) {
                 data.herald = null;
                 data.setDirty();
+                town.ifPresent(t -> alarm(server, t.dimension, l -> CommandDefence.herald(l, h.town(), false)));
             } else if (InvasionPlan.begins(h.day(), day, night)) {
                 begin(server, data, def.get(), town.get(), day, h.angle(), h.roles());
             } else if (night && def.get().landers()) {
@@ -165,6 +173,7 @@ public final class InvasionManager {
         List<RaidRole> roles = level == null ? List.copyOf(def.roles()) : InvasionMuster.named(level, def, town.center, angle);
         data.herald = new InvasionData.Herald(def.id(), town.settlement.id, day, angle, roles);
         data.setDirty();
+        alarm(server, town.dimension, l -> CommandDefence.herald(l, town.settlement.id, true)); // the town's posts go to alert
         TownPace.get(server).blow(town.settlement.id, Blow.INVASION, def.id());
         if (level == null) return;
         String toward = InvasionPlan.compass(angle);
@@ -292,6 +301,7 @@ public final class InvasionManager {
         a.lastWaveTick = now;
         a.lastWavePoints = 0;
         if (at.isEmpty()) return;
+        if (CommandDefence.loaded()) CommandDefence.wave(level, a.town); // the town's posts go to battle
         // Landers come ashore each at its own point along the shore (#1172); with no shore, at the muster.
         boolean landers = wave.groups().stream().anyMatch(g -> g.role() == RaidRole.LANDER);
         List<BlockPos> shore = landers ? InvasionSpawner.landings(level, center) : List.of();
@@ -350,6 +360,7 @@ public final class InvasionManager {
         ServerLevel level = RaidManager.level(server, a.dimension);
         String name = InvasionDefinitions.INSTANCE.get(a.id).map(InvasionDefinition::name).orElse(a.id);
         if (level == null) return;
+        if (CommandDefence.loaded()) CommandDefence.over(level, a.town); // the town's posts stand down
         for (UUID u : a.alive.keySet()) {
             Entity e = level.getEntity(u);
             if (e != null && e.isAlive()) e.discard();
