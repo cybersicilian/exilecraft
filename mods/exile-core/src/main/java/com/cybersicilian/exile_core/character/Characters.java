@@ -272,6 +272,6 @@ public final class Characters {
         CharacterData d = p.getData(DATA);
         String bg = ExileXp.of(p).progress().background();
         return new Roster.Sleeper(id(p), name(p), d.species, bg == null ? "" : bg, ExileXp.of(p).progress().characterLevel(),
-                p.level().dimension().location().toString(), p.getBlockX(), p.getBlockY(), p.getBlockZ(), lastAwake, d.created);
+                p.level().dimension().location().toString(), p.getBlockX(), p.getBlockY(), p.getBlockZ(), lastAwake, d.created, d.look);
     }
 }

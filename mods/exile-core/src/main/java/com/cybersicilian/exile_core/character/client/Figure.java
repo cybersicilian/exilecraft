@@ -65,7 +65,8 @@ final class Figure {
     static PlayerSkin ownSkin() {
         Minecraft mc = Minecraft.getInstance();
         var uuid = mc.getUser().getProfileId();
-        PlayerInfo info = mc.getConnection() == null ? null : mc.getConnection().getPlayerInfo(uuid);
+        if (mc.getConnection() == null) return mc.getSkinManager().getInsecureSkin(mc.getGameProfile());   // the title screen's lists
+        PlayerInfo info = mc.getConnection().getPlayerInfo(uuid);
         return info != null ? ((PlayerInfoAccessor) info).exile$ownSkin().get() : DefaultPlayerSkin.get(uuid);
     }
 
@@ -128,6 +129,11 @@ final class Figure {
     /** A species' picture in a list, 16 pixels square: the head of its {@link LookKit#portrait}. */
     static void portrait(GuiGraphics g, String species, int x, int y) {
         cell(g, PORTRAITS.computeIfAbsent(species, Draft.kit()::portrait), Draft.kit().form(species).build(), View.PORTRAIT, x, y, 16, 16);
+    }
+
+    /** A character's own face, {@code size} pixels square: the world and server lists' slots ({@link SlotStrip}). */
+    static void face(GuiGraphics g, Appearance look, String species, int x, int y, int size) {
+        cell(g, look, Draft.kit().form(species).build(), View.PORTRAIT, x, y, size, size);
     }
 
     /** The portraits are the kit's: forgotten when it reloads. */
