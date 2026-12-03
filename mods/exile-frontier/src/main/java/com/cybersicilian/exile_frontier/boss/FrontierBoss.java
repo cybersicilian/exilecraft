@@ -175,6 +175,15 @@ public abstract class FrontierBoss extends Monster {
      */
     protected void onReveal(int ticks) {}
 
+    /**
+     * Client: plays the boss's summon clip from its first frame, with the client cues its model reads off the summon
+     * (the Ring's tolls, the Orrery's flash and held idle), just as its reveal's cue does. A boss omen calls it on the
+     * copy it draws ({@code boss/omen/BossOmenBlockEntity}). False for a boss with no summon clip.
+     */
+    public boolean playSummon() {
+        return false;
+    }
+
     /** The boss's theme in {@code docs/music.md} ("B07"), or null when another system plays its music. */
     protected @Nullable String musicTrack() {
         return null;

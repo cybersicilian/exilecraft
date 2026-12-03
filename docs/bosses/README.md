@@ -188,6 +188,28 @@ can read, and still Minecraftesque (box models, pixel art from palette ramps, tw
    `inflate` steps of 0.06 px: the deeper bone stands over its parent, and otherwise the steps alternate like map
    colours. `geo_zfight.py MODEL --check` reports any fights left.
 
+## Boss omens (2026-12-03, #2039)
+
+Ian: "For each boss as well, we need a tile entity that enters right into their summoning animation as well for
+environmental cues." A **boss omen** (`exile_frontier:boss_omen`, `boss/omen/`) is an invisible block whose block
+entity names a boss (`{boss: "exile_frontier:slag_regent"}`); each client draws that boss standing on it, facing the
+way it was placed, through the boss's own renderer, so the omen looks exactly as the boss does (model state, glow,
+the clip's particles and sounds). Nothing exists on the server: no AI, hitbox, music or loot.
+
+- **Asleep** it holds the summon clip's first frame (the Regent knelt, the Ring sunk below its hang), drawn from
+  96 blocks like a landmark. A player within 32 blocks wakes it: the summon plays, then the idle. Once that player is
+  out of its sight it starts over asleep, so the next arrival sees it rise; it never resets where it can be seen.
+- **Redstone**: a rising edge plays the summon again for everyone near (a pressure plate at a ruin's door).
+- **How**: `client/BossOmenDisplay` keeps a copy of the boss that is never added to the level or ticked; it advances
+  only the copy's `tickCount`, which is GeckoLib's clock, and starts the summon with `FrontierBoss.playSummon()`
+  (the boss's own summon cue through `handleEntityEvent`, so the Ring's tolls and the Orrery's flash and held idle
+  come with it). A new boss gets its omen by overriding `playSummon()` and adding its type to the creative tab's
+  omen list in `FrontierRegistries`; the item (named "<Boss> Omen", hidden from the Ledger) draws the boss at rest.
+- **Now**: the Tolling Ring, the Slag Regent and the Gale Orrery. The Foundry Keeper joins with its summon clip when it
+  moves to GeckoLib (#1967).
+- **Placing them** in the bosses' places and the world's ruins is its own piece of work (#2041); place one in a
+  structure with its block entity data, or from the creative tab. Not yet seen in a client: #2040.
+
 ## Build order
 
 1. **Merge `claude/frontier-art-14`** so the model kit (`Keys`, typed models, glow layers) is on main before any new

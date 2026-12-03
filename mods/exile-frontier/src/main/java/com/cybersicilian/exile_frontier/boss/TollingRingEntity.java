@@ -165,6 +165,12 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
     }
 
     @Override
+    public boolean playSummon() {
+        handleEntityEvent(SUMMON_EVENT);
+        return true;
+    }
+
+    @Override
     public void tick() {
         noPhysics = true;
         super.tick();

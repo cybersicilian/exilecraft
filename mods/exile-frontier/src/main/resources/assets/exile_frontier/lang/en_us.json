@@ -129,6 +129,8 @@
   "exile_frontier.resonance.dissonant": "Dissonant",
   "exile_frontier.resonance.hollow": "Hollow",
   "block.exile_frontier.resonance_panel": "Resonance Panel",
+  "block.exile_frontier.boss_omen": "Boss Omen",
+  "block.exile_frontier.boss_omen.of": "%s Omen",
   "exile_frontier.resonance.bar": "%s · %s",
   "exile_frontier.resonance.current": "The world's Resonance is %s.",
   "exile_frontier.resonance.unknown": "There's no Resonance called %s. Try standard, dissonant or hollow.",

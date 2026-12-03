@@ -9,6 +9,7 @@ import com.cybersicilian.exile_frontier.client.model.SlagRegentGeoModel;
 import com.cybersicilian.exile_frontier.client.model.TollingBellGeoModel;
 import com.cybersicilian.exile_frontier.client.model.TollingRingGeoModel;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
+import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.neoforged.api.distmarker.Dist;
@@ -16,6 +17,9 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
+import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import org.jetbrains.annotations.Nullable;
 
 @EventBusSubscriber(modid = ExileFrontier.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class FrontierClient {
@@ -40,6 +44,7 @@ public final class FrontierClient {
         event.registerBlockEntityRenderer(FrontierRegistries.SPECIMEN_GLASS_ENTITY.get(), SpecimenGlassRenderer::new);
         event.registerBlockEntityRenderer(FrontierRegistries.RECKONING_BOARD_ENTITY.get(), ReckoningBoardRenderer::new);
         event.registerBlockEntityRenderer(FrontierRegistries.WORKS_ENTITY.get(), FoundryWorksClient::renderer);
+        event.registerBlockEntityRenderer(FrontierRegistries.BOSS_OMEN_ENTITY.get(), BossOmenRenderer::new);
     }
 
     @SubscribeEvent
@@ -47,6 +52,21 @@ public final class FrontierClient {
         com.cybersicilian.exile_frontier.wake.ReckoningBoardBlock.openScreen =
                 board -> net.minecraft.client.Minecraft.getInstance().setScreen(new ReckoningBoardScreen(board));
         com.cybersicilian.exile_core.sky.client.ClientSky.hold(SandsTwilight.HOLD);
+        com.cybersicilian.exile_frontier.boss.omen.BossOmenBlockEntity.displays = BossOmenDisplay::new;
+    }
+
+    /** A boss omen's item draws its boss. */
+    @SubscribeEvent
+    public static void registerItemExtensions(RegisterClientExtensionsEvent event) {
+        event.registerItem(new IClientItemExtensions() {
+            private @Nullable BossOmenItemRenderer renderer;
+
+            @Override
+            public BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                if (renderer == null) renderer = new BossOmenItemRenderer();
+                return renderer;
+            }
+        }, FrontierRegistries.BOSS_OMEN_ITEM.get());
     }
 
     @SubscribeEvent

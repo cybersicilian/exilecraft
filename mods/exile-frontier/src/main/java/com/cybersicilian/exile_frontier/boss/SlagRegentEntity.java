@@ -316,6 +316,12 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
     }
 
     @Override
+    public boolean playSummon() {
+        handleEntityEvent(SUMMON_CUE);
+        return true;
+    }
+
+    @Override
     protected String musicTrack() {
         return "B07";
     }
