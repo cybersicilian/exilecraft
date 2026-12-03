@@ -66,7 +66,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-2026-12-02: **Storage Drawers #76 partial:** restored Resonium-tag gates to wood drawers, controller, controller IO and density upgrades; the tag still uses amethyst pending #1528. Stockpile integration, AE2 cell filtering, trims, styling and in-world checks remain open in [#76](https://github.com/cybersicilian/exilecraft/issues/76). Later recipe rewrites can overwrite the gates; see `docs/progression/families/storage.md`.
+2026-12-02: **Storage Drawers #76 partial:** restored Resonium-tag gates to wood drawers, controller, controller IO and density upgrades; the tag still uses amethyst pending #1528. Stockpile integration, AE2 cell filtering, trims, styling and in-world checks remain open in [#76](https://github.com/cybersicilian/exilecraft/issues/76). A regeneration check now detects overwritten gates in 75 explicit recipes; alternate recipes and runtime rewrites remain unverified. See `docs/progression/families/storage.md`.
 
 2026-12-02: **Stream foam no longer crashes the client** ([#1797](https://github.com/cybersicilian/exilecraft/issues/1797), de3510a0; a zero lifetime divided by): on `main`, and that one class patched into `fg27-test-all`'s jar (backup in its `.jar-backups`); not seen in a client. Ian's 12:10 freeze at a tower was the whole Mac (boot reason `pwrbtn`, no panic), short of CPU since 11:40; no game fault found.
 
