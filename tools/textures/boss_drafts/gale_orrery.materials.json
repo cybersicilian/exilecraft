@@ -293,5 +293,11 @@
  "orbit_b_3": {
   "material": "brass",
   "finish": []
+ },
+ "bolts": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
  }
 }

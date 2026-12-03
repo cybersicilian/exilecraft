@@ -6470,6 +6470,12 @@ Ian: "The orrery's glass middle should be destructible as should the planets". D
   ring, and the gust's tell streams no wind through anyone it will spare. A gap in a track derails its planet when the
   planet runs onto it in phase one, so the planet flies loose early and is fought while the Orrery takes full damage.
   Defaults: aimed gusts (Hollow) still reach the lane; after the release the tracks are bare and break for nothing.
+- f. **The storm glass crackles** (#2003, Ian, same day: "The glass vial in the orrery should have animated
+  electricity"). Six stepped bolts in the glass flick on for 2 or 3 frames and jump to a new place each strike,
+  never more than two lit. Defaults: the cloud drawn in to 80% so the bolts cross clear glass; three bolts at full
+  health to six under a quarter, the clip up to twice as fast, so the glass reads the Orrery's health; gone with the
+  storm when the glass shatters; it replaces the old now-and-then flash of the big fork, which now shows only on a
+  strike and the summon. No sound or sparks of its own yet: the strikes' thunder carries the storm.
 
 ## Boss damage cracks (#1986, 2026-12-03)
 

@@ -109,6 +109,8 @@ public class GaleOrreryEntity extends PartedBoss implements GeoEntity {
     /** Ticks from the release cue to the planets flying loose: the orbit's whip in the release clip (0.45 s). */
     static final int RELEASE_TICKS = 9;
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("animation.gale_orrery.idle");
+    /** The storm's bolts flicking on and off in the glass (#2003), on a controller of its own. */
+    private static final RawAnimation CRACKLE = RawAnimation.begin().thenLoop("animation.gale_orrery.crackle");
     static final int TELEGRAPH_TICKS = 20;
     static final int STRIKE_TELEGRAPH_TICKS = 30;
     /** Hollow: ticks a player may stand still on the ground before a gust is aimed at them. */
@@ -329,11 +331,22 @@ public class GaleOrreryEntity extends PartedBoss implements GeoEntity {
         return phase() >= 2 && sinceCue(RELEASE_CUE) >= RELEASE_TICKS;
     }
 
-    /** Client: lightning shows in the storm glass as a strike lands, on the summon's beat 6, and now and then. */
+    /**
+     * Client: the big fork of lightning shows in the storm glass as a strike lands and on the summon's beat 6. Between
+     * them the glass crackles with its own small bolts ({@link #crackle}).
+     */
     public boolean flashing() {
         int strike = sinceCue(LIGHTNING_CUE) - STRIKE_TELEGRAPH_TICKS;
         int summon = sinceCue(SUMMON_CUE) - 48;
-        return (strike >= -1 && strike <= 3) || (summon >= 0 && summon <= 4) || (tickCount + getId() * 13) % 53 < 2;
+        return (strike >= -1 && strike <= 3) || (summon >= 0 && summon <= 4);
+    }
+
+    /**
+     * Client: how hard the storm crackles in its glass (#2003), 0 at full health to 1 near death. More of its bolts
+     * strike ({@code GaleOrreryGeoModel}) and the crackle clip runs faster, up to twice its pace.
+     */
+    public float crackle() {
+        return Mth.clamp(1.0F - getHealth() / getMaxHealth(), 0.0F, 1.0F);
     }
 
     /** Client: the summon is playing, so the clockwork waits for it (the idle holds off). */
@@ -381,6 +394,12 @@ public class GaleOrreryEntity extends PartedBoss implements GeoEntity {
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
         controllers.add(new WorldClockController<>(this, "move", 6,
                 state -> summoning() ? PlayState.STOP : state.setAndContinue(IDLE)));
+        // The glass crackles faster as the Orrery is hurt; once it shatters the storm, bolts and all, has run loose.
+        controllers.add(new AnimationController<>(this, "crackle", 0, state -> {
+            if (parts().wear(GLASS) >= 3) return PlayState.STOP;
+            state.getController().setAnimationSpeed(1.0 + crackle());
+            return state.setAndContinue(CRACKLE);
+        }));
         // No transition: GeckoLib blends into a triggered clip over it before starting, which would put each gust and
         // strike behind its cue and the server's hit (docs/bosses/README.md, #1993).
         AnimationController<GaleOrreryEntity> action = new AnimationController<>(this, "action", 0, state -> PlayState.STOP);

@@ -73,7 +73,15 @@ From the outside in:
   `orbit_b_0` to `_3`). At half health the orbit winds back and
   whips, and the planets fly loose 0.45 s into it (`RELEASE_TICKS`), then hunt as `OrreryPlanetEntity` (the same
   models, the blue one with its moon), rising and shuddering for 1.25 s before every swing.
-- **Storm glass:** the lens, its storm churning inside; lightning shows in it as a strike lands.
+- **Storm glass:** the lens, its storm churning inside; lightning shows in it as a strike lands. Between strikes
+  the glass crackles (#2003, Ian, 2026-12-03: "The glass vial in the orrery should have animated electricity"):
+  the cloud is drawn in to 80% of the draft's so clear glass shows round it, and six stepped bolts (`bolt_N`)
+  cross it to the wall and the collars. The crackle clip (a 4 s loop on its own controller) flicks a bolt on for
+  2 or 3 frames, never more than two at once, and turns it at least 60° about the upright before it strikes
+  again, so the strikes jump about the glass. Three bolts strike at full health, all six under a quarter, and the
+  clip runs up to twice as fast as the Orrery is hurt; the bolts go with the storm when the glass shatters and
+  die with the Orrery. The lightning is drawn full bright in the model's own pass (`GaleOrreryRenderer`), since
+  the glowmask pass would be hidden behind the glass.
 - **Clearances** (Ian, 2026-12-03: "The orrery's rotating rings shouldn't cut through the planets"): the glass reaches
   14.8 px from the centre, the planets (band and moon included) 15 to 30.4, the gimbal 31 to 33 and the gale ring 33
   to 42.5 (finials 45), so no ring, glass or wire passes through a planet in any clip; the summon's dead slabs hang
@@ -210,6 +218,7 @@ ring pose are synced data that the model reads every frame, so every client sees
 | conjunction | event 76 | 60 + 40 + 40 | the rings stop dead and line up flat; the stripe glows full; it sinks to the ground; the gale ring lifts off and stands on edge upwind, its sails at full speed through the Gale |
 | retrograde | event 77 | 30 | the vane spins a full turn in 20 ticks, then points (Dissonant) |
 | lightning_call | event 78 | 10 | the lens flashes white-blue and the cups stop (Dissonant) |
+| crackle | its own controller | loop (80, faster as hurt) | bolts flick on and off in the storm glass and jump between places |
 | planet aim / knockout / relaunch | planet events 70 / 71 / 72 | 25 / 20 / 40 | the planet holds and brightens / wobbles and drops / shakes in its crater, then lifts |
 | death | vanilla 3 | 80 | the rings slow and stop one by one; the vane spins loose; the gimbal (the inner ring) comes free and falls |
 

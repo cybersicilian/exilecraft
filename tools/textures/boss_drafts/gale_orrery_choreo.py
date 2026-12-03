@@ -10,7 +10,8 @@ every bone it holds (a bone a key leaves out is at rest there). Run this, then `
 The idle (12 s loop, on the "move" controller) turns everything at once and at its own rate: the gale ring about the
 upright axis (once), the inner gimbal rocking ±35° on its pins, planet A round its arm three times and B the other
 way twice, each planet on its own axis, B's moon round B, the storm churning, the pearl spinning, the bob swinging.
-Action clips (on "action") never key those spinning bones, so a gust or a strike never stops the clockwork.
+Action clips (on "action") never key those spinning bones, so a gust or a strike never stops the clockwork. The
+crackle (4 s loop, on its own "crackle" controller) keys only the storm's bolts, flicking them on and off (#2003).
 
 Server timings these clips are cut to (``GaleOrreryEntity``): the gust's tell is 1.0 s (``TELEGRAPH_TICKS``) and the
 gust clip starts from its coiled pose; a strike lands 1.5 s after its call (``STRIKE_TELEGRAPH_TICKS``); the planets
@@ -21,13 +22,15 @@ from __future__ import annotations
 import json
 import math
 import os
+import random
+
+from gale_orrery_rig import BOLTS, STORM_PUFFS, puff_centre
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CY = 36.0
 SEGMENTS = [f"segment_{i}" for i in range(8)]
 EDGES = [f"edge_{i}" for i in range(8)]
-PUFFS = {"puff_0": (-5, 37, 0), "puff_1": (1, 40, 1), "puff_2": (5, 36, -1), "puff_3": (-3, 32, -2),
-         "puff_4": (3, 31, 1), "puff_5": (-2, 43, 0)}
+PUFFS = {f"puff_{i}": tuple(puff_centre(c)) for i, (c, _, _) in enumerate(STORM_PUFFS)}
 
 Pose = dict[str, dict[str, list[float]]]
 
@@ -248,6 +251,45 @@ def death() -> dict:
         key(3.0, merge(fallen(30, 150), slump, body((30, 0, -24), (0, -11, 0)), puffs(-0.9)), "out")]}
 
 
+def crackle(seed: int = 2003) -> dict:
+    """The storm's electricity in the glass (#2003, on its own "crackle" controller, sped up as the Orrery is hurt): a
+    4 s loop keyed every frame, each bolt dark (scale 0) or lit. A bolt snaps on for 2 or 3 frames, never more than
+    two at once and never the same bolt twice running, and strikes next somewhere else, turned at least 60 degrees
+    about the upright; it turns while dark, a frame after it goes out, so no lit bolt ever sweeps."""
+    fps, length = 20, 4.0
+    rnd = random.Random(seed)
+    frames, n = int(length * fps), len(BOLTS)
+    lit = [[False] * n for _ in range(frames + 1)]
+    turned, free_at, last, strikes = [rnd.randrange(0, 360, 15) for _ in range(n)], [0] * n, -1, []
+    for f in range(frames - 4):
+        if sum(lit[f]) >= 2 or rnd.random() > 0.3:
+            continue
+        pick = [i for i in range(n) if not lit[f][i] and free_at[i] <= f and i != last]
+        if not pick:
+            continue
+        fewest = min(sum(s[0] == j for s in strikes) for j in pick)
+        i = rnd.choice([j for j in pick if sum(s[0] == j for s in strikes) == fewest])
+        dur, yaw = rnd.choice((2, 2, 3)), turned[i]
+        while min(abs(yaw - turned[i]) % 360, 360 - abs(yaw - turned[i]) % 360) < 60:
+            yaw = rnd.randrange(0, 360, 15)
+        turned[i], free_at[i], last = yaw, f + dur + 3, i
+        strikes.append((i, f, dur, yaw))
+        for k in range(f, f + dur):
+            lit[k][i] = True
+    keys = []
+    for f in range(frames + 1):
+        pose: Pose = {}
+        for i in range(n):
+            mine = [s for s in strikes if s[0] == i]
+            # Its yaw: the strike it is in or went out of a frame ago, else the next one (round the loop).
+            now = next((s for s in mine if s[1] <= f <= s[1] + s[2]), None)
+            ahead = now or next((s for s in mine if s[1] > f), mine[0] if mine else None)
+            s = 1.0 if lit[f][i] else 0.0
+            pose[f"bolt_{i}"] = {"scale": [s, s, s], "rotation": [0.0, float(ahead[3] if ahead else 0), 0.0]}
+        keys.append(key(round(f / fps, 4), pose, "linear"))
+    return {"length": length, "loop": True, "keys": keys}
+
+
 def orrery() -> dict:
     springs = {
         "bob": {"driver": "core", "stiffness": 30, "damping": 3, "gain": 0.2, "limit": 25, "axes": [1, 0, 1]},
@@ -258,7 +300,7 @@ def orrery() -> dict:
     }
     return {"model": "gale_orrery", "fps": 20, "springs": springs, "clips": {
         "idle": idle(), "gust_windup": gust_windup(), "gust": gust(), "lightning_call": lightning_call(),
-        "release": release(), "summon": summon(), "death": death()}}
+        "release": release(), "summon": summon(), "death": death(), "crackle": crackle()}}
 
 
 def planet() -> dict:

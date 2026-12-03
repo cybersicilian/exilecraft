@@ -19,6 +19,8 @@ The armillary, from the outside in:
 Ian, 2026-12-03: "each individual ring segment should be individually destructible". Every gimbal segment and track
 quarter is its own bone, so each is its own part hitbox in Exile Frontier's ``GaleOrreryEntity`` and hides once broken.
 - ``vane`` points the wind above a fixed ``compass`` cross.
+- ``storm``, the thundercloud in the glass, is drawn in to 80% of the draft's, and six stepped bolts (``bolt_N`` under
+  ``bolts``) cross the clear glass round it; the crackle clip flicks them on and off (#2003).
 
 It also writes ``loose_storm.geo.json``, the storm let out when the glass breaks (``loose_storm_model``).
 
@@ -53,6 +55,24 @@ TRACK_DROP = 7.5  # each orbit's wire runs this far under its planet's middle: a
 # The rings' breakable segments, as GaleOrreryEntity names them: the gimbal hoop in eighths, each track in quarters.
 GIMBAL_SEGMENTS, TRACK_SEGMENTS = 8, 4
 TRACKS = (("a", PLANET_A), ("b", PLANET_B))
+# The thundercloud in the glass, as the draft drew it: each puff (centre, long, short) three crossed boxes. It is built
+# at CLOUD_SCALE about the glass's middle (#2003), so there is clear glass between it and the wall for the bolts.
+STORM_PUFFS = [((-5, 37, 0), 10, 8), ((1, 40, 1), 12, 10), ((5, 36, -1), 10, 8), ((-3, 32, -2), 10, 8),
+               ((3, 31, 1), 8, 6), ((-2, 43, 0), 8, 6)]
+CLOUD_SCALE = 0.8
+# Ian, 2026-12-03: "The glass vial in the orrery should have animated electricity" (#2003). Each bolt's corners
+# (x, y, z) in a plane through the glass's axis, from the cloud out to the wall: it runs level to the next corner's x,
+# jogs in depth to its z, then drops or climbs to its y, stepped like the loose storm's forks. The crackle clip
+# (gale_orrery_choreo.py) flicks each on and off and turns it about the upright, so one bolt strikes many places.
+BOLTS = [
+    [(7, 37, 0), (8, 36, 1), (8, 34, 1), (10, 33, -1), (10, 31, 0)],                    # cloud to the waist
+    [(7, 33, 0), (8, 34, -1), (8, 36, -1), (9, 37, 1), (9, 39, 0)],                      # cloud up the wall
+    [(4, 29, 0), (6, 28, 1), (6, 25, 1), (7, 24, 0), (7, 22, 0), (5, 21, 0)],            # down to the collar
+    [(-3, 29, 0), (-4, 27, -1), (-3, 25, -1), (-5, 23, 1), (-4, 21, 0)],                 # down, the other side
+    [(3, 44, 0), (5, 46, -1), (5, 47, -1), (4, 49, 1), (3, 51, 0), (2, 54, 0)],          # up to the top collar
+    [(5, 42, 0), (7, 43, 1), (7, 41, 1), (8.5, 40, -1), (8.5, 38, 0)],                   # over the cloud's shoulder
+]
+BOLT_THICK = 1.5
 
 
 def bone(geo: dict, name: str, parent: str, pivot: list[float], cubes: list[dict], rotation=None) -> None:
@@ -122,6 +142,7 @@ def build(geo: dict) -> None:
     vane(geo)
     planet_cracks(geo)
     glass_wear(geo)
+    storm_glass(geo)
 
 
 def move_bones(geo: dict, names: tuple[str, ...], to: tuple[float, float, float]) -> None:
@@ -271,6 +292,49 @@ def glass_wear(geo: dict) -> None:
     bone(geo, "glass_stump", "core", [0.0, CY, 0.0], teeth)
 
 
+def puff_centre(c: tuple) -> list[float]:
+    """A draft puff's centre, drawn in to CLOUD_SCALE about the glass's middle (gale_orrery_choreo.py keys from it)."""
+    return [round(m + (v - m) * CLOUD_SCALE, 3) for v, m in zip(c, (0.0, CY, 0.0))]
+
+
+def bolt_cubes(points: list[tuple]) -> list[dict]:
+    out = []
+    for (x0, y0, z0), (x1, y1, z1) in zip(points, points[1:]):
+        if x1 != x0:
+            out.append(cube(((x0 + x1) / 2, y0, z0), (abs(x1 - x0) + BOLT_THICK, BOLT_THICK, BOLT_THICK)))
+        if z1 != z0:
+            out.append(cube((x1, y0, (z0 + z1) / 2), (BOLT_THICK, BOLT_THICK, abs(z1 - z0) + BOLT_THICK)))
+        if y1 != y0:
+            out.append(cube((x1, (y0 + y1) / 2, z1), (BOLT_THICK, abs(y1 - y0) + BOLT_THICK, BOLT_THICK)))
+    return out
+
+
+def storm_glass(geo: dict) -> None:
+    """The thundercloud in the glass, drawn in (``puff_N``), and its crackling bolts (``bolt_N`` under ``bolts``, turning
+    with the storm). Every bolt must stay inside the glass whichever way it turns: its farthest corner within the
+    glass's slice radius at each height it spans, less the stepped octagon's notch (93%) and half a pixel."""
+    for i, (c, long, short) in enumerate(STORM_PUFFS):
+        at, a, b = puff_centre(c), long * CLOUD_SCALE, short * CLOUD_SCALE
+        bone(geo, f"puff_{i}", "storm", at, [cube(at, (a, b, b)), cube(at, (b, a, b)), cube(at, (b, b, a))])
+    pivot = list(next(b for b in geo["bones"] if b["name"] == "storm")["pivot"])
+    bone(geo, "bolts", "storm", pivot, [])
+    for i in reversed(range(len(BOLTS))):  # each goes in after ``bolts``, so in reverse they read in order
+        bone(geo, f"bolt_{i}", "bolts", pivot, bolt_cubes(BOLTS[i]))
+    reach: dict[int, float] = {}
+    for c in next(b for b in geo["bones"] if b["name"] == "glass")["cubes"]:
+        (x, y, z), (w, h, d) = c["origin"], c["size"]
+        for yy in range(int(y), int(y + h)):
+            reach[yy] = max(reach.get(yy, 0.0), abs(x), abs(x + w), abs(z), abs(z + d))
+    out = []
+    for i, points in enumerate(BOLTS):
+        for c in bolt_cubes(points):
+            (x, y, z), (w, h, d) = c["origin"], c["size"]
+            r = max(math.hypot(px, pz) for px in (x, x + w) for pz in (z, z + d))
+            out += [(i, yy) for yy in range(math.floor(y), math.ceil(y + h)) if r > 0.93 * reach.get(yy, 0.0) - 0.5]
+    if out:
+        raise SystemExit(f"bolts through the storm glass (bolt, height): {sorted(set(out))}")
+
+
 def planet_model(geo: dict) -> None:
     """The loose planets (``orrery_planet``) match the ones on the arms: B keeps its moon when it breaks free, and
     both crack as they are hurt (the model shows the cracks by health)."""
@@ -369,6 +433,7 @@ def main() -> None:
     for level in ("crack1", "crack2"):
         mats[f"glass_{level}"] = {"material": "resonance", "finish": ["glow"]}
     mats["glass_stump"] = {"material": "glass", "finish": ["clear"]}
+    mats["bolts"] = {"material": "resonance", "finish": ["glow"]}  # the crackling bolts, as the strike's lightning
     for name in ("rain_a", "rain_b"):  # the loose storm's rain
         mats[name] = {"material": "glass", "finish": ["clear"]}
     mats["compass"] = {"material": "gold", "finish": []}
