@@ -67,6 +67,7 @@
 56. [Moved from HANDOFF.md Current state, 2 Dec 2026 (thirty-third pass)](pack-state/86-moved-from-handoffmd-current-state-2026-12-02-thirty-third-pass.md)
 57. [Moved from HANDOFF.md Current state, 2 Dec 2026 (thirty-fifth pass)](pack-state/88-moved-from-handoffmd-current-state-2026-12-02-thirty-fifth-pass.md)
 58. [Moved from HANDOFF.md Current state, 2 Dec 2026 (thirty-sixth pass)](pack-state/89-moved-from-handoffmd-current-state-2026-12-02-thirty-sixth-pass.md)
+59. [Moved from HANDOFF.md Open work, 2 Dec 2026 (the world, the globe and characters)](pack-state/92-moved-from-handoffmd-open-work-2026-12-02-world-globe-and-characters.md)
 
 
 ## Current state detail, 2026-11-29

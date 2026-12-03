@@ -5880,3 +5880,28 @@ Carries out Ian's call of 29 Nov ("great and elder redwoods ... pay their own pe
    the grove's deadfalls too.
 4. **General mechanism:** `exile_core.event.GiantTrees.grown(level, base, footRadius, width, height)` records any giant
    tree a mod grows, from world generation or a sapling. Default call; tune the rate in playtest.
+
+## More to find in the Welkin: sixteen structures (#1635, #1672; 2026-12-02)
+
+Ian, 2 Dec: "We need more structure options please", then "We need at least a dozen options". Calls made with
+defaults (design: `docs/welkin.md`, "What stands on the islands" and "Summits"):
+
+1. **Thirteen new, sixteen in all.** Major islands draw one of six buildings: lookout aerie, fallen aerie, pegasus
+   mews, glasshouse, airship wreck, Aether gate. Sky lakes get a boathouse or a drowned dome. Islets level enough get
+   a plank bridge. Three minor islands in ten get a climbers' scaffold. Summits draw one of six: cairn, storm-watch,
+   signal beacon, eyrie, trig station, last camp.
+2. **One verb each, from systems we have:** keep watch, search, tame (Mythology's pegasi), gather, salvage (Create and
+   Aeronautics parts), mend (the Aether's portal, which lights only in the Welkin), fish (Tide's tackle), dive, cross,
+   climb, summit, call, signal (vanilla's signal fire), rob (Alex's Mobs' eagles), chart (Charting, as the survey
+   note), recover. No new items, blocks or mechanics; six small loot tables.
+3. **The sky chest on every building**, so Terraria's rule holds whatever stands on a major island. Sky lakes, bare
+   until now, hold one too.
+4. **The storm-watch keeps first claim** on summits (weight 6 of 17); a kind whose summit test fails passes the summit
+   to the next, so the Orrery's posts stay common on broad summits and no summit is left bare.
+5. **The last camp stands only at 600 and up**, in the thin air that is its story.
+6. **The trig station charts as the survey post does**: the same verb on the summits, accepted rather than merged.
+7. **Not taken:** a mooring mast (no mechanic to moor), a summit shrine (the wayside shrine's job), placing Create's
+   kinetic blocks in world generation (the wreck's propeller is a casing and fences). A climbers' refuge stays out (1
+   Dec: any built room is the refuge).
+8. **Old islands keep their aerie** (the plan is saved whole); the new kinds appear in chunks generated from now on.
+   Not yet seen in a client: #1635 (islands) and #1672 (summits).

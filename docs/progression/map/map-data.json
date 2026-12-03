@@ -32154,7 +32154,7 @@
    "mods": 261
   },
   "ledger": {
-   "rows": 23868,
+   "rows": 23872,
    "byChange": {
     "keep": 11033,
     "loot": 529,
@@ -32166,7 +32166,7 @@
     "recipe": 1711,
     "config": 86,
     "gate": 837,
-    "worldgen": 162
+    "worldgen": 166
    },
    "byActChange": {
     "1": {
@@ -32189,7 +32189,7 @@
      "hook": 38,
      "recipe": 118,
      "hide": 38,
-     "worldgen": 16,
+     "worldgen": 19,
      "config": 13,
      "gate": 46,
      "retag": 1
@@ -32256,7 +32256,7 @@
      "gate": 114,
      "hide": 211,
      "loot": 43,
-     "worldgen": 19,
+     "worldgen": 20,
      "config": 10,
      "cut": 1,
      "retag": 10
@@ -32574,8 +32574,8 @@
      "4": 55,
      "1": 110,
      "8": 215,
-     "2": 47,
-     "3": 36,
+     "2": 50,
+     "3": 37,
      "7": 227,
      "5": 15,
      "6": 2,
