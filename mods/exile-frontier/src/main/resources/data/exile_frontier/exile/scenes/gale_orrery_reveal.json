@@ -2,7 +2,7 @@
   "_doc": "R reveal of the Gale Orrery (docs/score-and-scenes.md, R), on B08's clock: a waltz, 150 bpm in 3/4, 24 beats (8 bars). Anchored at the Orrery, z toward the players it turned to face. Its summon clip runs the same 24 beats: dead and sunk for two bars; lightning wakes it on bar 3's downbeat (the signature sound); the eight ring pieces snap out one a beat (beats 7 to 14) and its name comes up on bar 4; the vane finds north on bar 6; it rises, leans back on beat 21 and looses its first gust on beat 23; a hard cut back on beat 24, where the fight starts.",
   "clock": "beats", "bpm": 150,
   "length": 24,
-  "letterbox": {"in": 1.5, "out": 0.5},
+  "letterbox": {"in": 1.5, "out": 0.5, "style": "intro"},
   "seen": 8,
   "track": [
     {"t": 0,  "pos": [3, 0.2, 17],   "look": [0, 1.5, 0]},

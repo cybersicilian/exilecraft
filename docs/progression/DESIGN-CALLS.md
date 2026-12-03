@@ -6624,3 +6624,20 @@ these open; defaults taken, change what doesn't fit:
    bite 6, by the plan's shares of an on-band player's health. Tuning is data later (#2049).
 6. **Slice 1 is phase one without pluck, brood or restring**, and no phase change at half health: the rest is #2047
    and #2048. Her loot table is empty until her drops exist (#2050).
+
+## Boss intros: Borderlands-style bars and card (2026-12-03)
+
+Ian: "When doing a boss intro, I'd like cinematic bars kinda like a borderlands intro". Defaults taken, change what
+doesn't fit (`scene/client/IntroCard`, docs/score-and-scenes.md):
+
+1. **Only a boss's reveal (R) gets them.** Kill cams, act cards, vistas and story scenes keep the thin 5% bars of
+   2 Dec; a scene opts in with `"style": "intro"` on its letterbox, so a named person's entrance can take them later.
+2. **Bars 12% each**, about a 2.39:1 frame on a 16:9 screen, sliding in on the scene's own `in` time.
+3. **The card stamps in rather than fading**: the name in capitals at three times the text size (shrunk to fit 80% of
+   the width), tilted 4°, slams in from the left with a small overshoot on a band of dark rust ink, standing across the
+   lower bar's edge; a faint warm flash as it lands; the epithet (docs/bosses/epithets.md) comes up in the bar under
+   it; both slide off as the card ends. The pack's own gold on ink, no borrowed lettering or paint splashes.
+4. **No freeze frame.** The world keeps moving under the card; a reveal that wants the held shot holds its camera on
+   two equal keys. A true freeze would stop the client's world render, more than the bars need.
+5. **No new sound.** The stamp lands silent unless the scene puts a hit on the card's beat, so each reveal's sounds
+   stay on its music.
