@@ -104,8 +104,6 @@ Earlier current-state details are in [the 2 December archive](docs/handoff/pack-
 - Agents (one game slot): [#1737](https://github.com/cybersicilian/exilecraft/issues/1737) small: look at the card rack and the tally board in a client, with [#1874](https://github.com/cybersicilian/exilecraft/issues/1874)'s search, slip and shared view (two players); done when each check on both issues is seen or has its own issue.
 - Agents: [#1811](https://github.com/cybersicilian/exilecraft/issues/1811) small (boots as HANDOFF allows): see the marks (Angler, Builder, reeve, shops) change in a client, and the two-column talk box ([#1810](https://github.com/cybersicilian/exilecraft/issues/1810)); done when both are seen right.
 - Agents (one game slot): [#1891](https://github.com/cybersicilian/exilecraft/issues/1891) small: a new world's Foundry, every level and the three modelled blocks, by the issue's list; done when each is seen and the four Foundry GameTests pass.
-- Agents: [#1895](https://github.com/cybersicilian/exilecraft/issues/1895) medium, data only: Acts 4-10 and the trade tabs get plain how-to descriptions and `say` checklist lines, each checked against the recipes (as Acts 0-3 were on 2 Dec); done when `gen.py --check` passes with `LABELLED_THROUGH_ACT = 10`.
-- Agents (one game slot): [#1251](https://github.com/cybersicilian/exilecraft/issues/1251) small: on a fresh world, earn Landfall through Charcoal, Inlay and Clay and see the tree's checklist (+/x lines) and the Wayfinder's step; done when Act 1 opens on the wheel and the Tolling Ring drops Bellbronze.
 - Human (Ian): [#1890](https://github.com/cybersicilian/exilecraft/issues/1890) small: Safari with Suno on the current desktop, nothing full screen, so ChatGPT can make the Foundry takes; then pick them, S03 first.
 - Human (Ian): [#1877](https://github.com/cybersicilian/exilecraft/issues/1877) small: look at a wild bee nest in game; done when its four checks hold.
 - Human (Ian): [#79](https://github.com/cybersicilian/exilecraft/issues/79) small: on the server host with `TYPESAFE_API_KEY`, run `java -cp exile_core-<version>.jar com.cybersicilian.exile.rules.judge.JevLiveCheck --probe-rejection` (mods/exile-core/README.md); done when it prints PASS. Blocked until a server host is chosen.
@@ -135,6 +133,9 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Open work
 
+- [#1251](https://github.com/cybersicilian/exilecraft/issues/1251) Acts 0-3 made guiding (2 Dec): see the tree's +/x checklist, earn Landfall through Charcoal, Inlay and Clay, and see the Tolling Ring drop Bellbronze in a client.
+- [#1895](https://github.com/cybersicilian/exilecraft/issues/1895) Acts 4-10 and the trade tabs still need plain how-to descriptions and `say` checklist lines.
+- [#1896](https://github.com/cybersicilian/exilecraft/issues/1896) Crushing wheels need electron tubes the ledger puts in Acts 2-4, so Act 1's crushing and concrete are optional.
 - [#1891](https://github.com/cybersicilian/exilecraft/issues/1891) The Foundry's vibrancy pass and its three modelled blocks are not yet seen in a client.
 - [#1892](https://github.com/cybersicilian/exilecraft/issues/1892) The Foundry's lore contradicts itself (the Descent's destination, how it sank, how long sealed, the Keeper's colour).
 - [#1893](https://github.com/cybersicilian/exilecraft/issues/1893) The Keeper's Hall should go cold when the Keeper falls.
