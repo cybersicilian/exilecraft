@@ -3,6 +3,7 @@ package com.cybersicilian.exile_wilderness.client.sky;
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.world.sky.DeckRules;
 import com.cybersicilian.exile_wilderness.world.sky.Welkin;
+import it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import it.unimi.dsi.fastutil.longs.LongSet;
 import net.minecraft.client.Minecraft;
@@ -21,15 +22,18 @@ import net.neoforged.neoforge.event.level.ChunkEvent;
  * Where the overworld's cloud banks stand (docs/welkin.md, "The cloud deck"): over every loaded chunk whose ground
  * reaches the deck, and {@link #MARGIN} chunks round it. Elsewhere the sky stays open. The set is the client's own,
  * kept from chunk loads. Only ground counts: an island, a skyland or a tower that reaches the deck gathers no cloud.
+ * Each bank chunk counts the tall chunks it lies round, so a load or unload changes 25 counts, not the whole set.
  */
 @EventBusSubscriber(modid = ExileWilderness.MODID, value = Dist.CLIENT)
 public final class DeckFootprint {
     /** Chunks of cloud round each chunk that reaches the deck. */
     static final int MARGIN = 2;
     private static final LongSet TALL = new LongOpenHashSet();
+    /** Bank chunk to the number of tall chunks it lies round; the banks are its keys. */
+    private static final Long2IntOpenHashMap COVER = new Long2IntOpenHashMap();
     private static LevelAccessor level;
-    private static LongSet banks = new LongOpenHashSet();
-    private static boolean dirty;
+    /** Bumped whenever the banks change, so the deck knows to rebuild its mesh. */
+    private static int version;
 
     private DeckFootprint() {
     }
@@ -40,16 +44,17 @@ public final class DeckFootprint {
             return;
         }
         follow(event.getLevel());
-        if (reachesDeck(event.getChunk())) {
-            TALL.add(event.getChunk().getPos().toLong());
-            dirty = true;
+        long key = event.getChunk().getPos().toLong();
+        if (reachesDeck(event.getChunk()) && TALL.add(key)) {
+            cover(key, 1);
         }
     }
 
     @SubscribeEvent
     static void onUnload(ChunkEvent.Unload event) {
-        if (event.getLevel().isClientSide() && event.getLevel() == level && TALL.remove(event.getChunk().getPos().toLong())) {
-            dirty = true;
+        long key = event.getChunk().getPos().toLong();
+        if (event.getLevel().isClientSide() && event.getLevel() == level && TALL.remove(key)) {
+            cover(key, -1);
         }
     }
 
@@ -59,29 +64,35 @@ public final class DeckFootprint {
         if (mc.level != level) {
             follow(mc.level);
         }
-        if (dirty) {
-            LongSet out = new LongOpenHashSet();
-            TALL.forEach((long key) -> {
-                int cx = ChunkPos.getX(key);
-                int cz = ChunkPos.getZ(key);
-                for (int dx = -MARGIN; dx <= MARGIN; dx++) {
-                    for (int dz = -MARGIN; dz <= MARGIN; dz++) {
-                        out.add(ChunkPos.asLong(cx + dx, cz + dz));
-                    }
+        return COVER.keySet();
+    }
+
+    /** Changes whenever {@link #banks} does. */
+    static int version() {
+        return version;
+    }
+
+    /** Counts a tall chunk in ({@code by} 1) or out (-1) of every bank chunk round it. */
+    private static void cover(long tall, int by) {
+        int cx = ChunkPos.getX(tall);
+        int cz = ChunkPos.getZ(tall);
+        for (int dx = -MARGIN; dx <= MARGIN; dx++) {
+            for (int dz = -MARGIN; dz <= MARGIN; dz++) {
+                long bank = ChunkPos.asLong(cx + dx, cz + dz);
+                if (COVER.addTo(bank, by) + by <= 0) {
+                    COVER.remove(bank);
                 }
-            });
-            banks = out;
-            dirty = false;
+            }
         }
-        return banks;
+        version++;
     }
 
     private static void follow(LevelAccessor now) {
         if (now != level) {
             level = now;
             TALL.clear();
-            banks = new LongOpenHashSet();
-            dirty = false;
+            COVER.clear();
+            version++;
         }
     }
 

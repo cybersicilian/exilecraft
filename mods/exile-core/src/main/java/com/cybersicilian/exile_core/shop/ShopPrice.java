@@ -55,8 +55,9 @@ public final class ShopPrice {
         return n;
     }
 
-    /** Coins the player can spend: the purse plus loose coins in the inventory, in copper. */
+    /** Coins the player can spend: the purse plus loose coins in the inventory, in copper; no limit in creative. */
     public static long spendable(Inventory inv, long purse) {
+        if (Purse.free(inv.player)) return Purse.UNLIMITED;
         long v = purse;
         for (ItemStack s : inv.items) v += Purse.value(s) * s.getCount();
         return v;

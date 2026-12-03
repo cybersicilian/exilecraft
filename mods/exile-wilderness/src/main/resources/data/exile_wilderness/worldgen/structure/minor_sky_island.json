@@ -31,14 +31,30 @@
         "Name": "minecraft:terracotta"
       },
       "strata": [
-        {"Name": "minecraft:terracotta"},
-        {"Name": "minecraft:orange_terracotta"},
-        {"Name": "minecraft:terracotta"},
-        {"Name": "minecraft:yellow_terracotta"},
-        {"Name": "minecraft:brown_terracotta"},
-        {"Name": "minecraft:terracotta"},
-        {"Name": "minecraft:white_terracotta"},
-        {"Name": "minecraft:red_terracotta"}
+        {
+          "Name": "minecraft:terracotta"
+        },
+        {
+          "Name": "minecraft:orange_terracotta"
+        },
+        {
+          "Name": "minecraft:terracotta"
+        },
+        {
+          "Name": "minecraft:yellow_terracotta"
+        },
+        {
+          "Name": "minecraft:brown_terracotta"
+        },
+        {
+          "Name": "minecraft:terracotta"
+        },
+        {
+          "Name": "minecraft:white_terracotta"
+        },
+        {
+          "Name": "minecraft:red_terracotta"
+        }
       ]
     },
     {
@@ -65,5 +81,15 @@
         "Name": "minecraft:sandstone"
       }
     }
-  ]
+  ],
+  "hut": {
+    "chance": 0.3,
+    "loot": "exile_wilderness:chests/climbers_cache",
+    "buildings": [
+      {
+        "kind": "climbers_scaffold",
+        "weight": 1
+      }
+    ]
+  }
 }

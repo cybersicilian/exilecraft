@@ -7,7 +7,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.animal.horse.AbstractChestedHorse;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.Container;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
@@ -28,7 +30,9 @@ import net.neoforged.neoforge.items.wrapper.RangedWrapper;
  * {@code compat.ContraptionStores}) count wherever the contraption stands, riding or parked.
  */
 public final class PackAnimals {
-    private static final ResourceLocation SUPPLY_CART = ResourceLocation.fromNamespaceAndPath("astikorcartsredux", "supply_cart");
+    /** Carts and barrows whose own inventory counts as nearby storage: AstikorCarts' supply and hand carts, the wheelbarrow. */
+    public static final TagKey<EntityType<?>> MOBILE_STORAGE =
+            TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("exile_core", "mobile_storage"));
     public record MobileStorage(Entity entity, IItemHandler handler) {}
 
     /** Another kind of moving storage: adds what stands in {@code box} to {@code out}. Called on the server only. */
@@ -69,14 +73,14 @@ public final class PackAnimals {
         return out;
     }
 
-    /** Pack animals, supply carts and the {@link #addSource} kinds, with their position for the nearby-search highlight. */
+    /** Pack animals, {@link #MOBILE_STORAGE} carts and the {@link #addSource} kinds, with their position for the nearby-search highlight. */
     public static List<MobileStorage> mobileStorage(Level level, BlockPos min, BlockPos max) {
         List<MobileStorage> out = new ArrayList<>();
         for (AbstractChestedHorse animal : near(level, min, max)) out.add(new MobileStorage(animal, packs(animal)));
         if (!level.isClientSide()) {
             AABB box = AABB.encapsulatingFullBlocks(min, max);
             for (Entity entity : level.getEntities((Entity) null, box,
-                    e -> e.isAlive() && SUPPLY_CART.equals(BuiltInRegistries.ENTITY_TYPE.getKey(e.getType())))) {
+                    e -> e.isAlive() && e.getType().is(MOBILE_STORAGE))) {
                 if (entity instanceof Container inventory) out.add(new MobileStorage(entity, new InvWrapper(inventory)));
             }
             for (Source source : SOURCES) source.collect(level, box, out);
