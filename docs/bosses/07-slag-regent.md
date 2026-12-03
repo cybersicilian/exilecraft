@@ -109,6 +109,13 @@ place it shows.
 **Glow layers (`GlowLayer`, from `claude/frontier-art-14`):** molten, brightness 0.3 + 0.175 per open damper (1.0
 at four); flues, per flue on or off with its damper; core, 1.0 once `plate_chest` is gone, pulsing while it gutters.
 
+**As built (2026-12-03):** a GeckoLib model from the pipeline in the [README](README.md) (`boss_drafts/slag_regent.*`,
+`SlagRegentGeoModel`, `BossGeoRenderer`), one 2× HD skin with a glowmask in place of the four images above. Eleven
+clips (`slag_regent.choreo.json`): idle, walk, the maul slam (it lands 0.95 s after the cue, `SLAM_IMPACT`, on the
+spot 3.2 blocks ahead), the stamp, the ladle fling (the glob leaves at 0.6 s, `FLING_RELEASE`), the stoke call,
+gutter, shed, backdraft, the summon (16 beats of B07 at 136 bpm) and death (2.2 s). The crown's dampers swing open
+and shut with `DRAWING`; broken plates hide through `BossWear`.
+
 **Multipart, on Monster Expansion's parts (Ian, 2026-12-03: "use the monster parts system"; #890).** The Regent is
 a `boss/parts/PartedBoss`: Monster Expansion's part hitboxes ride the GeckoLib model's bones, posed on the server by
 its `AnimationPlayer` from the same `geo/entity/slag_regent.geo.json` and `animations/entity/slag_regent.animation.json`

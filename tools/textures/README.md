@@ -81,3 +81,14 @@ Ian (2026-11-29, #297): a stone family carries every member of Exile Core's `sto
 1. Write a function in `designs.py` that returns `(Canvas, glow mask or None)`. Lay it out with `courses`, `grid` or a `stamp`, fill faces with `clumps` or `streaks`, light it with `bevel`, and set joints to shades 0–1. Draw motifs by hand as 16x16 ASCII.
 2. Add a ramp to `families.json`: exactly the shades used, darkest first. For stone and wood: 0–1 joints, 2 shadow, 3–5 faces, 6 highlight.
 3. Add the member, then build with `--sheet`. Judge it at 1x and 8x, tiled 3x3 beside its `compare` texture, before calling it done.
+
+## Boss models (GeckoLib)
+
+Boss entity models are painted here too, by `geo_paint.py` and `skin.py` from the same `palette.json` ramps, with
+their own tools: `geo_build.py` (rings and rods out of rotated cubes), `anim.py` (choreography baked into clips),
+`geo_preview.py` (a still or a strip of a clip, without a game), `bosses.py` (writes them into Exile Frontier) and
+`geo_viewer/` (a browser page that plays the mod's clips as the game layers them, with the server's timings on the
+timeline; serve the repository with the `geo-viewer` entry in `.claude/launch.json`).
+Drafts and rig scripts live in `boss_drafts/`. The whole pipeline is in `docs/bosses/README.md` § Building a boss's
+look.
+

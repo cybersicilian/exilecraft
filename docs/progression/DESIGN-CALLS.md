@@ -6370,3 +6370,25 @@ oddities). The calls made under that (`docs/explosives.md`):
    train it (the `exile_core:charge` act).
 6. **Placing is building:** a charge's dirt, lava or quenched rock is a block place by its thrower, cancelled in
    claims they can't build in; its blast is an explosion every protection hook sees.
+
+## Boss looks on GeckoLib: the Slag Regent and the Gale Orrery ([#561](https://github.com/cybersicilian/exilecraft/issues/561), [#181](https://github.com/cybersicilian/exilecraft/issues/181), 2026-12-03)
+
+Ian: "Bosses should be animated, high fidelity, dynamic, and imposing", "Remember, these still have to feel
+Minecraftesque", then of the first pass "both of these are really rough", "Articulation, attack animations, etc.",
+"The orrerry needs more gimbal, animation, and delicate filligree", and "The weather vane doesn't read clearly, and
+the orbs need a better orbitting". The pipeline is in `docs/bosses/README.md` § Building a boss's look.
+
+Defaults applied:
+
+- a. **Minecraftesque HD:** box models only, skins painted from `palette.json` ramps at two texels a model pixel,
+  shaded per model pixel with one-texel rims, so a boss is finer than a mob but never smooth.
+- b. **Every blow is a wind-up you can read:** the Regent's melee is no longer an instant hit. Its maul slam lands
+  0.95 s after the raise, on the spot 3.2 blocks ahead, hitting everyone near it (`FrontierBoss.windup`); the ladle
+  lets go at 0.6 s. The server cues the clip and lands the blow on the clip's impact frame.
+- c. **The Orrery's vane points where the gust will shove you**, not where it comes from as a real weathervane does:
+  it is the fight's read, so the arrow means "this way". It turns as the tell starts and stays on the last gust.
+- d. **The planets leave on the beat:** at half health the orbit whips and the planets fly loose 0.45 s later; a
+  loose planet rises and shudders 1.25 s before every swing, and its first swing waits a whole cycle, so no swing is
+  untold.
+- e. **The reveal plays for every summoned boss:** the Regent, the Orrery and the Ring reveal when summoned, the
+  Keeper on its first target (B06), each to its own scene.

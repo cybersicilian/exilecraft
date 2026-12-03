@@ -11,6 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.GsonHelper;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * One scene, as read from {@code data/<ns>/exile/scenes/<id>.json} on the server and from the play packet on the
@@ -26,7 +27,8 @@ import net.minecraft.util.GsonHelper;
  *   "frost": [{"t": 0, "from": 1, "to": 0, "length": 40}],
  *   "cues": [{"t": 0, "sound": "exile_core:music.f02", "music": true},
  *            {"t": 10, "sound": "minecraft:block.bell.use", "at": "anchor", "source": "blocks"},
- *            {"t": 20, "card": "exile_core.scene.card.example", "length": 80}]
+ *            {"t": 20, "card": "exile_core.scene.card.example", "under": "exile_core.scene.card.example.under",
+ *             "length": 80}]
  * }</pre>
  * Points are in the scene's frame: x right, y up, z forward from the anchor ({@code docs/score-and-scenes.md}).
  */
@@ -48,8 +50,11 @@ public record SceneSpec(int length, double barIn, double barOut, boolean letterb
     public record Sound(int tick, ResourceLocation sound, float volume, float pitch, boolean music, boolean atAnchor,
             String source) implements Cue {}
 
-    /** A name in the lower letterbox bar (a lang key), for {@code length} ticks. Names only: no narration. */
-    public record Card(int tick, String key, int length) implements Cue {}
+    /**
+     * A name in the lower letterbox bar (a lang key), for {@code length} ticks, with an optional smaller line under it
+     * (a lang key too: a boss's epithet, a place's realm). Names and titles only: no narration.
+     */
+    public record Card(int tick, String key, @Nullable String under, int length) implements Cue {}
 
     public static SceneSpec parse(JsonObject o) {
         double unit = "beats".equals(GsonHelper.getAsString(o, "clock", "ticks"))
@@ -112,7 +117,8 @@ public record SceneSpec(int length, double barIn, double barOut, boolean letterb
                         GsonHelper.getAsBoolean(c, "music", false), "anchor".equals(GsonHelper.getAsString(c, "at", "ui")),
                         GsonHelper.getAsString(c, "source", "master")));
             } else if (c.has("card")) {
-                out.add(new Card(t, GsonHelper.getAsString(c, "card"), ticks(GsonHelper.getAsDouble(c, "length", 80), unit)));
+                out.add(new Card(t, GsonHelper.getAsString(c, "card"), GsonHelper.getAsString(c, "under", null),
+                        ticks(GsonHelper.getAsDouble(c, "length", 80), unit)));
             } else {
                 throw new IllegalArgumentException("a cue needs \"sound\" or \"card\": " + c);
             }

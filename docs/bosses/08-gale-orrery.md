@@ -57,6 +57,32 @@ lightning. The only test it has left for whoever calls it is whether they can st
 
 ## Model
 
+**As built (2026-12-03):** a GeckoLib armillary from the pipeline in the [README](README.md)
+(`boss_drafts/gale_orrery_rig.py` and `gale_orrery_choreo.py`, `GaleOrreryGeoModel`, `BossGeoRenderer`), on the one
+entity the fight has today; the multipart body, the plumb bob's hitbox and the detachable gale ring below are still
+the plan (#1953). From the outside in:
+
+- **Gale ring:** eight cracked brass slabs with engraved filigree, verdigris, finials and a Resonance jewel each,
+  turning once every 12 s about the upright, pinned on the stem above and the bob's axle below (the outer gimbal).
+  Their inner lips glow only through a gust's tell.
+- **Gimbal:** a fine gilt hoop with tick marks and beads, pinned to the gale ring at its sides, rocking ±35°.
+- **Orbits:** each planet rides its own arm at its own height and speed: the green one rising from the lower cap
+  (three times round in 12 s), the blue one hanging from the upper (twice, the other way) with a moon on a crank
+  above it; each spins on its axis, and fine wire paths mark both orbits. At half health the orbit winds back and
+  whips, and the planets fly loose 0.45 s into it (`RELEASE_TICKS`), then hunt as `OrreryPlanetEntity` (the same
+  models, the blue one with its moon), rising and shuddering for 1.25 s before every swing.
+- **Storm glass:** the lens, its storm churning inside; lightning shows in it as a strike lands.
+- **Weathervane:** a long gilt arrow with a stepped head and fletched tail, built as a cross so it reads from any
+  side, above a compass cross that does not turn. It points the way the next gust will shove you (synced `VANE`, set
+  as the tell starts) and stays on the last one.
+
+Clips: idle (12 s loop), gust_windup (the ring opens and the body rears through the 1 s tell), gust (the slabs clap
+shut and it lunges as the shove lands), lightning_call (the storm gathers for 1.5 s and cracks with the bolt),
+release, summon (B08's 24 beats at 150 bpm, as the reveal scene cuts them) and death (3 s, the slabs torn off and
+falling).
+
+**Planned:**
+
 **Silhouette:** a brass armillary sphere almost 6 blocks across. A spinning outer ring with eight canvas sails turns it
 into a sky windmill. A wind vane rides on top and a plumb bob hangs underneath, and both point the way the next gust
 will blow.

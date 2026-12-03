@@ -44,6 +44,7 @@ public class CrackedTuningForkItem extends Item {
         ring.moveTo(player.getX(), player.getY() + 14.0, player.getZ(), 0.0F, 0.0F);
         ring.setTarget(player);
         server.addFreshEntity(ring);
+        ring.reveal(); // its reveal scene and theme, cut to its summon clip (docs/score-and-scenes.md)
         server.playSound(null, player.blockPosition(), SoundEvents.BELL_RESONATE, SoundSource.HOSTILE, 3.0F, 0.7F);
         if (player instanceof net.minecraft.server.level.ServerPlayer sp) {
             com.cybersicilian.exile_core.hints.ExileHints.fire(sp, "exile_frontier:fork_struck", "tolling_ring");
