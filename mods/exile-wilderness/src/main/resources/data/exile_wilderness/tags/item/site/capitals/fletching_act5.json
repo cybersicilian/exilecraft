@@ -1,0 +1,48 @@
+{
+  "values": [
+    {
+      "id": "createbigcannons:gunpowder_pinch",
+      "required": false
+    },
+    {
+      "id": "createbigcannons:nitropowder",
+      "required": false
+    },
+    {
+      "id": "createbigcannons:packed_gunpowder",
+      "required": false
+    },
+    {
+      "id": "createbigcannons:powder_charge",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:cordage",
+      "required": false
+    },
+    {
+      "id": "irons_artifice:bullet",
+      "required": false
+    },
+    {
+      "id": "irons_artifice:bullet_box",
+      "required": false
+    },
+    {
+      "id": "minecraft:feather",
+      "required": false
+    },
+    {
+      "id": "minecraft:flint",
+      "required": false
+    },
+    {
+      "id": "minecraft:stick",
+      "required": false
+    },
+    {
+      "id": "minecraft:string",
+      "required": false
+    }
+  ]
+}

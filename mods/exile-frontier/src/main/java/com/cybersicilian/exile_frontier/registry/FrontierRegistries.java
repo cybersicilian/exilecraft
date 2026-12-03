@@ -29,11 +29,13 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
+import net.minecraft.world.level.block.AmethystClusterBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -231,6 +233,18 @@ public final class FrontierRegistries {
                     .sound(SoundType.COPPER).lightLevel(s -> 3).noLootTable()
                     .isValidSpawn((state, getter, pos, type) -> false));
 
+    /**
+     * Depleted Resonance crystal: the dead lining of the open geode by the Wake Road (WakeRuins), its glow spent.
+     * Scenery: it mines to itself for building and does nothing else (DESIGN-CALLS, 2026-12-02).
+     */
+    public static final DeferredBlock<Block> DEPLETED_RESONANCE_CRYSTAL = BLOCKS.registerSimpleBlock(
+            "depleted_resonance_crystal", BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(1.5F)
+                    .sound(SoundType.AMETHYST).requiresCorrectToolForDrops());
+    public static final DeferredBlock<AmethystClusterBlock> DEPLETED_RESONANCE_CLUSTER = BLOCKS.registerBlock(
+            "depleted_resonance_cluster", p -> new AmethystClusterBlock(7.0F, 3.0F, p),
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).forceSolidOn().noOcclusion().strength(1.5F)
+                    .sound(SoundType.AMETHYST_CLUSTER).pushReaction(PushReaction.DESTROY));
+
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
             DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ExileFrontier.MOD_ID);
     public static final Supplier<BlockEntityType<CryopodBlockEntity>> CRYOPOD_ENTITY =
@@ -261,6 +275,8 @@ public final class FrontierRegistries {
     // Items
     public static final List<DeferredItem<net.minecraft.world.item.BlockItem>> FOUNDRY_STONE_ITEMS =
             FOUNDRY_STONE.stream().map(ITEMS::registerSimpleBlockItem).toList();
+    public static final List<DeferredItem<net.minecraft.world.item.BlockItem>> GEODE_ITEMS =
+            List.of(ITEMS.registerSimpleBlockItem(DEPLETED_RESONANCE_CRYSTAL), ITEMS.registerSimpleBlockItem(DEPLETED_RESONANCE_CLUSTER));
     public static final DeferredItem<Item> CRACKED_TUNING_FORK = ITEMS.registerItem("cracked_tuning_fork",
             CrackedTuningForkItem::new, new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON));
     /** The Tolling Ring's boss core. It gates the Create brass tier and starts Starfall craters. */
@@ -337,6 +353,7 @@ public final class FrontierRegistries {
                         .forEach(i -> out.accept(i.get()));
                 List.of(STORM_LENS, ORRERY_GIMBAL, GALE_ORRERY_SPAWN_EGG).forEach(i -> out.accept(i.get()));
                 FOUNDRY_STONE_ITEMS.forEach(i -> out.accept(i.get()));
+                GEODE_ITEMS.forEach(i -> out.accept(i.get()));
             })
             .build());
 

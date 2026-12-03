@@ -11,8 +11,8 @@ group needs; `furnaces`, `forging` and `machines` also place blocks around you, 
 | `/function diegetics:grindstone` | Grindstone and fletching table (put the pickaxe together first) |
 | `/function diegetics:pottery` | Pinching clay, firing it, the bow drill and casting a mould |
 | `/function diegetics:furnaces` | A brick kiln and a blast furnace, built beside you |
-| `/function diegetics:forging` | Anvils, with lava and quenching water placed beside you |
-| `/function diegetics:guns` | Gun parts, the vise and sockets (gems: the Apotheosis creative tab) |
+| `/function diegetics:forging` | Anvils and a sledge hammer, with lava and quenching water placed beside you |
+| `/function diegetics:guns` | Gun parts, the vise, a sledge hammer and sockets (gems: the Apotheosis creative tab) |
 | `/function diegetics:kitchen` | Prep table, pot, board, keg, hide rack and salt pan |
 | `/function diegetics:lab` | The chemist's bench and its apparatus (light the campfire touching them) |
 | `/function diegetics:alchemy` | Cauldrons, paddle, ladle, bellows and the alchemy bench |
@@ -28,3 +28,6 @@ rsync -a --delete tools/diegetics/pack/ "<instance>/moonlight-global-datapacks/d
 
 `install-instance.sh` mirrors only the packs in `datapacks/`, so it leaves this folder alone. One unknown item drops its
 whole function: look for `Failed to load function` in `logs/latest.log`.
+
+A hammer is anything in `#exile_tinkers:forging/hammers`: the sledge hammer, and every hammerstone (loose rocks and
+flint) too.

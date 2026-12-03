@@ -110,11 +110,11 @@ a.ok("turn", wid, n + 13, "")
 assert a.rows("my_seasons")[0]["events"] == late_retry, "an old deed was applied again"
 print("too old a save:", a.refused("open", wid, n))
 print("a save ahead of the ledger:", a.refused("open", wid, n + 99))
-a.ok("open", wid, n + 4)
+a.ok("open", wid, n + 5)
 
 # Someone else sees nothing and changes nothing.
 assert b.rows("my_worlds") == b.rows("my_ledgers") == b.rows("my_seasons") == []
-for reducer, *args in [("turn", wid, n + 5, ""), ("open", wid, n), ("look", wid, 1, 2), ("do_deed", wid, "x", order)]:
+for reducer, *args in [("turn", wid, n + 6, ""), ("open", wid, n), ("look", wid, 1, 2), ("do_deed", wid, "x", order)]:
     assert "no such world" in b.refused(reducer, *args)
 print("a slice from outside:", b.refused("run_slice", {"id": 0, "scheduled_at": {"Time": 0}, "world": wid})[:90])
 for table in ["world", "ground", "ledger", "season", "deed", "slice"]:

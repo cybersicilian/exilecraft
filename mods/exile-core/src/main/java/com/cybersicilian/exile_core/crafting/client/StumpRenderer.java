@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.crafting.client;
 import com.cybersicilian.exile_core.crafting.CraftingStumpBlock;
 import com.cybersicilian.exile_core.crafting.CraftingStumpBlockEntity;
 import com.cybersicilian.exile_core.crafting.StationKind;
+import com.cybersicilian.exile_core.part.client.PartRenderer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
@@ -28,7 +29,8 @@ import java.util.WeakHashMap;
 
 /**
  * The stump's work surface: the 3x3 grid inlaid on its top (owned cells pale and lit, bare cells dark), the items
- * laid on it lying flat on their cells, and what the layout makes turning slowly above the grid.
+ * laid on it lying flat on their cells, and what the layout makes turning slowly above the grid; under a bench's top,
+ * what stands on its shelf ({@link PartRenderer#shows}).
  *
  * <p>Finishing a craft is animated (Ian, 2026-11-29): when the synced craft count changes, the items the renderer
  * last drew on the grid lift off their cells and draw together into the result's spot, and the made thing pops there
@@ -41,6 +43,12 @@ public class StumpRenderer implements BlockEntityRenderer<CraftingStumpBlockEnti
     static final ResourceLocation CELL_OWNED = ResourceLocation.fromNamespaceAndPath("exile_core", "block/stump_cell_owned");
     static final ResourceLocation CELL_BARE = ResourceLocation.fromNamespaceAndPath("exile_core", "block/stump_cell_bare");
     private final ItemRenderer items;
+    /**
+     * Blocks within which the shelf and the items laid on the grid are drawn. Past it they are three pixels or less, and
+     * a workshop of benches drew hundreds of them a frame (Exilecraft FPS pass, 2 Dec); what is made, turning above the
+     * grid, shows to the block entity's full range.
+     */
+    private static final double DETAIL = 24;
     /** Length of the lift-and-merge tween, in ticks; the merge takes the first {@link #MERGE} of it, the pop the rest. */
     private static final float CRAFT_TICKS = 12f, MERGE = 0.6f;
 
@@ -65,6 +73,9 @@ public class StumpRenderer implements BlockEntityRenderer<CraftingStumpBlockEnti
         BlockState state = be.getBlockState();
         if (!state.hasProperty(CraftingStumpBlock.FACING)) return;
         Direction front = state.getValue(CraftingStumpBlock.FACING);
+        boolean near = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition()
+                .closerThan(be.getBlockPos().getCenter(), DETAIL);
+        if (near) PartRenderer.shows(be, pose, buffers, light);
         StationKind kind = be.kind();
         int size = be.size();
         float y = kind.top() + 0.002f, half = kind.cell() / 2 - INSET * kind.cell() * 4;
@@ -90,7 +101,7 @@ public class StumpRenderer implements BlockEntityRenderer<CraftingStumpBlockEnti
             }
         }
 
-        for (int r = 0; r < size; r++) {
+        for (int r = 0; near && r < size; r++) {
             for (int c = 0; c < size; c++) {
                 ItemStack stack = be.item(r, c);
                 boolean ghost = stack.isEmpty();
