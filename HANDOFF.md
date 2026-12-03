@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 17:20 MST, by local-agent-mode-eng-journal: Every plain loading wait in the world-making panel's look (#1703, 54d1ce0b): a shared client/prep/WaitPanel (title, shuttle bar, time waited) now draws the message screens ("Reading world data", "Preparing for world cre… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 17:27 MST, by local-agent-mode-eng-journal: Location banner now matches the level-up banners and both are animated (6659b07d): Core's new ui/client/dusk/DuskBanner draws the dusk band, emblem diamond, spaced heading and lines, playing in (unroll, emblem pop, lett… Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -263,11 +263,9 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-02 17:27 MST** · local-agent-mode-eng-journal · `h-72357d` — Location banner now matches the level-up banners and both are animated (6659b07d): Core's new ui/client/dusk/DuskBanner draws the dusk band, emblem diamond, spaced heading and lines, playing in (unroll, emblem pop, letters from the middle out, gilt glint) and… **Next:** See it in a client with #1789's look: arrive somewhere new, and level a skill while the location banner shows (the level banner should sit below it and glide back up).
 - **2026-12-02 17:20 MST** · local-agent-mode-eng-journal · `h-c95694` — Every plain loading wait in the world-making panel's look (#1703, 54d1ce0b): a shared client/prep/WaitPanel (title, shuttle bar, time waited) now draws the message screens ("Reading world data", "Preparing for world creation", "Saving world"), the connect scr… **Next:** Ian looks at the whole trip in a client (#1703): world list, world making, Loading terrain, Save and Quit, and joining a server should all read as one panel.
 - **2026-12-02 17:04 MST** · local-agent-mode-eng-journal · `h-ac30f4` — "Loading terrain" screen restyled to match the world-making panel (#1703, a09a8445): TerrainPanel draws PrepPanel's shaded brass-rimmed box with a shuttle bar, chunks received and the wait, on every ReceivingLevelScreen (joins and dimension changes); PrepPane… **Next:** Ian looks at a new world's loading screens (#1703): world making, then Loading terrain, should read as one panel.
-- **2026-12-02 16:55 MST** · local-agent-mode-eng-journal · `h-c4c7d1` — 3D models set 1 (#1838): the 16 free-standing working blocks (Commons: charter, town ledger, market stall, trade post; Core: Cook's Table, work crate, storehouse controller, arrow and coin turrets, fire control, arrow rack, ammo crate, munitions rack, breaker… **Next:** Set 2 of #1838 (factory controller and ports, kiln hatch, blast furnace, the wood crates on one shared model, landfills, reckoning board, cast lock), then creatures and bosses, held items, worn gear. **Issues:** opened #1842.
-- **2026-12-02 16:37 MST** · local-agent-mode-eng-journal · `h-fdfdc2` — Welkin crash fixed (695ba1aa, from Ian's 13:47 crash report): PaintedBiomeSource read chunk.getNoiseBiome inside the chunk's own biome step, which ProtoChunk refuses ("Asking for biomes before we have biomes"); it now reads the section. **Next:** Restart the playtest server on the fixed exile_wilderness jar (the BC2027 session restarted it at 16:30 with the 16:07 jar and owns it now), then force-load chunks round a Welkin sky island to confir…
-- **2026-12-02 16:14 MST** · local-agent-mode-eng-journal · `h-d2732f` — Packaged main at 486bdc41 (icons #1794, country rock #1775, redwoods #71, wave 9): all pack checks passed, buildMods with tests and Tide built, playtest server restarted on playtest-2026-12-02b (Done 16:09; world update 2 pregenerates again), fg27-test-all in… **Next:** Join the server with a client. **Issues:** opened #1841.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
