@@ -6,9 +6,10 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * The cloud deck's geometry, camera-relative: the overworld's blocky banks (a box per chunk, sides only where the bank
- * ends, shaded like vanilla's clouds) and the Welkin's sea (a grid round the camera, fine enough for per-vertex fog and
- * for the weather's dark swells and flashes, {@link SeaWeather}).
+ * The cloud deck's geometry, relative to an origin near the camera ({@link DeckBuffer} keeps it on the GPU): the
+ * overworld's blocky banks (a box per chunk, sides only where the bank ends, shaded like vanilla's clouds) and the
+ * Welkin's sea (a grid on whole cells round the camera, fine enough for per-vertex fog and for the weather's dark swells
+ * and flashes, {@link SeaWeather}).
  */
 final class DeckMesh {
     private static final float BOTTOM = 0.7f;
@@ -24,22 +25,33 @@ final class DeckMesh {
     private DeckMesh() {
     }
 
-    /** The overworld's banks: one box per chunk under cloud, from {@code base} to {@code top}. */
-    static void banks(VertexConsumer b, Vec3 cam, double drift, Vec3 c, LongSet cells, int base, int top) {
-        float y0 = (float) (base - cam.y);
-        float y1 = (float) (top - cam.y);
+    /** Blocks between the Welkin's sea grid points for a sea of {@code radius}. */
+    static float cell(float radius) {
+        return 2 * radius / GRID;
+    }
+
+    /**
+     * The overworld's banks, relative to (ox, 0, oz): one box per chunk under cloud, from {@code base} to {@code top};
+     * the tops only when they can be seen ({@code tops}: the camera is above them).
+     */
+    static void banks(VertexConsumer b, double ox, double oz, double drift, Vec3 c, LongSet cells, int base, int top,
+            boolean tops) {
+        float y0 = base;
+        float y1 = top;
         cells.forEach((long key) -> {
             int cx = ChunkPos.getX(key);
             int cz = ChunkPos.getZ(key);
-            float x0 = (float) ((cx << 4) - cam.x);
-            float z0 = (float) ((cz << 4) - cam.z);
+            float x0 = (float) ((cx << 4) - ox);
+            float z0 = (float) ((cz << 4) - oz);
             float x1 = x0 + 16;
             float z1 = z0 + 16;
             double wx = cx << 4;
             double wz = cz << 4;
             // underside and top
             quadY(b, x0, z0, x1, z1, y0, wx, wz, drift, c, BOTTOM, -1);
-            quadY(b, x0, z0, x1, z1, y1, wx, wz, drift, c, 1f, 1);
+            if (tops) {
+                quadY(b, x0, z0, x1, z1, y1, wx, wz, drift, c, 1f, 1);
+            }
             if (!cells.contains(ChunkPos.asLong(cx - 1, cz))) {
                 quadX(b, x0, z0, z1, y0, y1, wz, base, c, SIDE_X, -1);
             }
@@ -62,17 +74,18 @@ final class DeckMesh {
     }
 
     /**
-     * The Welkin's sea: a square grid of {@code radius} round the camera at {@code y}, seen from above, darkened,
-     * swollen and lit by the weather at each point of the grid.
+     * The Welkin's sea, relative to (ox, 0, oz): a square grid of {@code radius} round that point at {@code y}, seen
+     * from above, darkened, swollen and lit by the weather at each point of the grid. The point stands on a whole
+     * {@link #cell}, so the grid stays put in the world as the camera moves.
      */
-    static void sea(VertexConsumer b, Vec3 cam, double drift, Vec3 c, float radius, int y, Weather weather) {
-        float yy = (float) (y - cam.y);
-        float cell = 2 * radius / GRID;
+    static void sea(VertexConsumer b, double ox, double oz, double drift, Vec3 c, float radius, int y, Weather weather) {
+        float yy = y;
+        float cell = cell(radius);
         int n = GRID + 1;
         float[] w = new float[3];
         for (int i = 0; i < n; i++) {
             for (int j = 0; j < n; j++) {
-                weather.at(cam.x - radius + i * cell, cam.z - radius + j * cell, w);
+                weather.at(ox - radius + i * cell, oz - radius + j * cell, w);
                 int k = (i * n + j) * 4;
                 float lit = 1 - w[0];
                 POINTS[k] = yy + w[2];
@@ -85,8 +98,8 @@ final class DeckMesh {
             for (int j = 0; j < GRID; j++) {
                 float x0 = -radius + i * cell;
                 float z0 = -radius + j * cell;
-                float u0 = (float) ((cam.x + x0 + drift) / CloudDeck.TILE % 1024);
-                float v0 = (float) ((cam.z + z0) / CloudDeck.TILE % 1024);
+                float u0 = (float) ((ox + x0 + drift) / CloudDeck.TILE % 1024);
+                float v0 = (float) ((oz + z0) / CloudDeck.TILE % 1024);
                 float d = cell / CloudDeck.TILE;
                 point(b, x0, z0, u0, v0, (i * n + j) * 4);
                 point(b, x0 + cell, z0, u0 + d, v0, ((i + 1) * n + j) * 4);
