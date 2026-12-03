@@ -35,6 +35,7 @@ public final class ExileClient {
         com.cybersicilian.exile_core.cue.client.CueRenderer.init();
         com.cybersicilian.exile_core.cue.client.SpeechRenderer.init();
         com.cybersicilian.exile_core.ui.client.board.WorldBoards.init();
+        com.cybersicilian.exile_core.part.client.CoreWorks.init(modBus);   // working blocks' moving parts (#1838)
         com.cybersicilian.exile_core.cue.client.TalkScreen.install();
         com.cybersicilian.exile_core.chemistry.client.MakeupTooltips.init(modBus);
         com.cybersicilian.exile_core.bestiary.client.TaxonTooltips.init(modBus);
@@ -74,7 +75,10 @@ public final class ExileClient {
         if (net.neoforged.fml.ModList.get().isLoaded("immersive_weathering")) {
             com.cybersicilian.exile_core.recipes.RecipeBook.add(com.cybersicilian.exile_core.compat.weathering.WeatheringPages::write);
         }
-        if (net.neoforged.fml.ModList.get().isLoaded("create")) com.cybersicilian.exile_core.compat.client.ClipboardLists.init();
+        if (net.neoforged.fml.ModList.get().isLoaded("create")) {
+            com.cybersicilian.exile_core.compat.client.ClipboardLists.init();
+            com.cybersicilian.exile_core.part.client.CoreWorks.heater(modBus);
+        }
     }
 
     /**

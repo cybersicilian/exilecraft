@@ -978,8 +978,10 @@ drawn from the seed, and every player sees the same map.
 - Always, no compass needed (Ian, 2026-12-01: "always show it", "we don't need the compass at all"; until then only
   while you carried one), a strip across the top of the screen shows the way you face: cardinal letters (north in red), ticks between, and pips for the villages and
   landmarks you've found within 1,024 blocks and the Foundry. It sits under any boss bars.
-- Under it, the location tag names where you are, innermost first, with the region and the water beneath, and
-  brightens for a moment when a name changes; for a few seconds then, it also says who discovered the place first.
+- Under it, the location banner names where you are, innermost first, with the region and the water beneath; for a few
+  seconds after a name changes, it also says who discovered the place first. It is the level-up banners' dusk band
+  (`DuskBanner`, Ian 2026-12-02), with the place's pip as its emblem (a house, a landmark's diamond, a compass needle for
+  a region), and it plays in when you arrive; a name that changes while it shows settles in afresh.
   The server sends it as a `PlaceSync` payload when it changes.
 - In a building (Ian, 2026-12-02: "When you're in a building, it should show what the building is and who owns it as
   part of the location"), the tag names it first, with its owner beneath ("Tavern", "Owner: Baker of Ashford"), then the

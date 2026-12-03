@@ -1,5 +1,11 @@
 package com.cybersicilian.exile_core.multiblock.storehouse;
 
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.core.HolderLookup;
+import com.cybersicilian.exile_core.part.PartState;
+import com.cybersicilian.exile_core.part.Moves;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile.rules.Stockpiles;
 import com.cybersicilian.exile.rules.multiblock.MultiblockMatch;
@@ -20,12 +26,43 @@ import net.minecraft.world.level.block.state.BlockState;
  * the structure breaks the stockpile is forgotten and the blocks piled in it stay where they are.
  */
 @KeepsState.Exempt("The storehouse keeps its stockpile in the world (StockpileData) and its shape is re-read from the structure; nothing travels on its item.")
-public final class StorehouseControllerBlockEntity extends MultiblockControllerBlockEntity {
+public final class StorehouseControllerBlockEntity extends MultiblockControllerBlockEntity implements Moves {
+    public static final int BELL = 0, FILL = 1;
     public static final ResourceLocation DEFINITION = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "storehouse");
+
+    private final PartState parts = new PartState(2);
 
     public StorehouseControllerBlockEntity(BlockPos pos, BlockState state) {
         super(StorehouseRegistry.CONTROLLER_BE.get(), pos, state, DEFINITION);
     }
+
+    @Override
+    public PartState parts() { return parts; }
+
+    @Override
+    public boolean triggerEvent(int part, int value) { return parts.event(this, part, value) || super.triggerEvent(part, value); }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        CompoundTag tag = super.getUpdateTag(registries);
+        parts.write(tag);
+        return tag;
+    }
+
+    @Override
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        if (tag.contains("parts")) parts.read(tag);
+    }
+
+    /** The bell on the desk, when someone asks it to count. */
+    void ring() {
+        parts.pulse(this, BELL);
+        if (level != null) level.playSound(null, worldPosition, SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.BLOCKS, 0.5f, 1.6f);
+    }
+
+    /** How full its stockpile is ({@code StockpileWatcher} counts it): the beads show it. */
+    public void tally(int used, int capacity) { parts.set(this, FILL, capacity <= 0 ? 0 : used / (float) capacity); }
 
     @Override
     protected void onFormed(MultiblockMatch match) { register(); }
@@ -35,6 +72,7 @@ public final class StorehouseControllerBlockEntity extends MultiblockControllerB
 
     @Override
     protected void onUnformed() {
+        parts.set(this, FILL, 0);
         if (level instanceof ServerLevel sl) StockpileData.get(sl).removeByStake(worldPosition);
     }
 

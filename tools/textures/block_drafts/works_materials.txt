@@ -1,0 +1,23 @@
+Use your built-in image generation tool (image_gen) once to make ONE square PNG, then copy the generated file to ./materials.png in this folder. Do not write code to draw it.
+
+The picture: a 4 by 4 sheet of sixteen square Minecraft-style block textures on a flat pure magenta (#FF00FF) background, each texture a filled square of the same size, evenly spaced with a wide magenta gap between them, nothing overlapping, no labels, no text, no borders round the sheet.
+
+Style: vanilla Minecraft 16x16 block textures, drawn as large crisp flat square pixels (each texture exactly 16 pixels across and 16 down), 5 to 7 flat shades per material, light from the top left, clumpy hand-placed pixels, no gradients, no dithering, no blur, no outline round the square, the texture runs to all four edges of its square and tiles. Warm, slightly muted colours. Original designs.
+
+In reading order:
+1 horizontal dark oak-brown boards, four boards, one-pixel dark joints, a nail at a few ends
+2 the same brown wood as a squared post, vertical grain
+3 the same brown wood cut across, end grain with square growth rings
+4 a pale butcher-block worktop, staggered end-grain blocks
+5 a dark iron plate with one rivet in each corner
+6 plain forged iron bar stock, dark grey, worn lighter edge on top and left
+7 a polished brass plate, warm yellow-brown
+8 a copper plate with rivets along the top and bottom edges
+9 grey dressed stone blocks, running bond
+10 cream glazed ceramic
+11 olive green painted boards, horizontal, paint worn at the joints
+12 red painted iron, worn edges
+13 cream linen cloth with soft vertical folds
+14 crimson cloth with soft vertical folds
+15 blank parchment, mottled, darker at the edges
+16 woven wicker, over and under

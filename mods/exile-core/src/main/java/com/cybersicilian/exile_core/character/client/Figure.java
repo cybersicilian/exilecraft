@@ -81,8 +81,22 @@ final class Figure {
             overlays = SleeperSkins.image(look, ownSkin().texture()).map(i -> WornMesh.overlays(i, look.slender())).orElse(null);
         }
         int headY = (int) (feetY - tall * scale * 0.9f);
-        draw(g, body(look, overlays), build, clothes, cx, feetY, tall / HEIGHT * scale, yaw, Mth.clamp((mx - cx) / 60f, -0.8f, 0.8f),
+        draw(g, body(look, overlays), build, clothes, cx, feetY, tall / HEIGHT * scale, yaw, neck(yaw, mx - cx),
                 Mth.clamp((my - headY) / 90f, -0.5f, 0.5f), age);
+    }
+
+    /** Degrees the head may turn from the body, as a living player's may. */
+    private static final float NECK = 75;
+
+    /**
+     * The head's turn from the body (radians, + to the figure's own right) that faces the pointer {@code dx} pixels right of
+     * the figure. The figure faces the viewer, so its right is the viewer's left, and its body is already turned
+     * {@code bodyYaw} degrees ({@link #draw}: the face points {@code bodyYaw - headYaw} degrees right of the viewer).
+     * Past the neck's reach the head turns as far as it can toward the pointer.
+     */
+    private static float neck(float bodyYaw, int dx) {
+        float bearing = Mth.clamp(dx / 60f, -0.8f, 0.8f) * Mth.RAD_TO_DEG;
+        return Mth.clamp(Mth.wrapDegrees(bodyYaw - bearing), -NECK, NECK) * Mth.DEG_TO_RAD;
     }
 
     /** What a cell shows of a look ({@code LookKit.Slot#view}): pixels a block is drawn at and the height at its middle. */

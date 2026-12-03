@@ -29,7 +29,17 @@
       },
       "body": {
         "Name": "minecraft:terracotta"
-      }
+      },
+      "strata": [
+        {"Name": "minecraft:terracotta"},
+        {"Name": "minecraft:orange_terracotta"},
+        {"Name": "minecraft:terracotta"},
+        {"Name": "minecraft:yellow_terracotta"},
+        {"Name": "minecraft:brown_terracotta"},
+        {"Name": "minecraft:terracotta"},
+        {"Name": "minecraft:white_terracotta"},
+        {"Name": "minecraft:red_terracotta"}
+      ]
     },
     {
       "biomes": "#c:is_desert",

@@ -89,7 +89,7 @@ public final class GearRackBlock extends StorageBoxBlock {
     private final Kind kind;
 
     public GearRackBlock(Kind kind, Properties props) {
-        super(1, kind.places(), false, StorageRegistry.rackTag(kind.holds), null, props);
+        super(1, kind.places(), false, StorageRegistry.rackTag(kind.holds), props);
         this.kind = kind;
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
