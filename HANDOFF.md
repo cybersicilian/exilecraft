@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2026-12-02: [#1716](https://github.com/cybersicilian/exilecraft/issues/1716) remains blocked on [#1660](https://github.com/cybersicilian/exilecraft/issues/1660) and [#1662](https://github.com/cybersicilian/exilecraft/issues/1662): after updating to main 947a1daa, no game-side `Director.plan`, `Bonds.after` or `Renown.after` calls exist. The eleven epithet translations are present; gameplay and restart/character-switch acceptance are unverified.
+
 2026-12-02: **"Loading terrain" in the world-making panel's look** ([#1703](https://github.com/cybersicilian/exilecraft/issues/1703), Ian's report): vanilla's bare "Loading terrain..." line after world making (and on every dimension change) is now `client/prep/TerrainPanel`, the same shaded, brass-rimmed box as `PrepPanel` with a shuttle bar, chunks received and the wait (`mixin/prep/ReceivingLevelScreenPanelMixin`); both draw through the shared `client/prep/LoadPanel`. Core built with tests; not yet seen in a client.
 
 2026-12-02: **Working blocks modelled, set 1 of [#1838](https://github.com/cybersicilian/exilecraft/issues/1838)**: the 16 free-standing working blocks (list on the issue) are models with moving parts, used by the part pointed at (`tools/textures/working_blocks.py --check`, Core `part/`). Core and Commons built with tests; not yet seen in a client. `tools/textures/works_blender.py` loads them into Blender. The pack's other blocks: [#1842](https://github.com/cybersicilian/exilecraft/issues/1842).
@@ -218,7 +220,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - [#1813](https://github.com/cybersicilian/exilecraft/issues/1813) Weapon swings: client look; ranged, cast.
 - [#1453](https://github.com/cybersicilian/exilecraft/issues/1453) Celestisynth port: dev-client look; then #1454 Tinkers prefabs, #1455 world features, #1456 Better Combat finishers.
 - [#1466](https://github.com/cybersicilian/exilecraft/issues/1466) Mod wave 1201 in-world checks: #1460, #1466, #1467, #1493, #1495, #1496; molten metals landed (53 metals, 12 alloys gated by act, osmium ingots, cinderslime at Act 5; #1494 and #1519 closed; osmium's verb #1507); Hexalia gear landed as 20 Tinkers prefabs (Ian; #1497, #1504 closed), in-world checks #1505 (armour looks via `ItemModelLooks` first); regen run 2026-12-01 against the installed pack (0 ledger errors); #1498 Systema species.
-- Older backlog (8 GB and performance, Lantern, pruning, Wake Hall, factory and power, chemistry, workshops, skills, weaves and the like, 65 lines): [pack-state/41](docs/handoff/pack-state/41-moved-from-handoffmd-open-work-2026-12-01-second-pass.md).
+Older backlog index (8 GB and performance, Lantern, pruning, Wake Hall, factory and power, chemistry, workshops, skills, weaves and the like, 65 lines): [pack-state/41](docs/handoff/pack-state/41-moved-from-handoffmd-open-work-2026-12-01-second-pass.md).
 - Inspiration waves #321, #325, #329: [open-issues.md](docs/handoff/open-issues.md).
 
 ## Known issues and gotchas
@@ -258,11 +260,11 @@ One line per piece of work; the issue holds the detail. The section's full text 
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-02 17:04 MST** · local-agent-mode-eng-journal · `h-ac30f4` — "Loading terrain" screen restyled to match the world-making panel (#1703, a09a8445): TerrainPanel draws PrepPanel's shaded brass-rimmed box with a shuttle bar, chunks received and the wait, on every ReceivingLevelScreen (joins and dimension changes); PrepPane… **Next:** Ian looks at a new world's loading screens (#1703): world making, then Loading terrain, should read as one panel.
 - **2026-12-02 16:55 MST** · local-agent-mode-eng-journal · `h-c4c7d1` — 3D models set 1 (#1838): the 16 free-standing working blocks (Commons: charter, town ledger, market stall, trade post; Core: Cook's Table, work crate, storehouse controller, arrow and coin turrets, fire control, arrow rack, ammo crate, munitions rack, breaker… **Next:** Set 2 of #1838 (factory controller and ports, kiln hatch, blast furnace, the wood crates on one shared model, landfills, reckoning board, cast lock), then creatures and bosses, held items, worn gear. **Issues:** opened #1842.
 - **2026-12-02 16:37 MST** · local-agent-mode-eng-journal · `h-fdfdc2` — Welkin crash fixed (695ba1aa, from Ian's 13:47 crash report): PaintedBiomeSource read chunk.getNoiseBiome inside the chunk's own biome step, which ProtoChunk refuses ("Asking for biomes before we have biomes"); it now reads the section. **Next:** Restart the playtest server on the fixed exile_wilderness jar (the BC2027 session restarted it at 16:30 with the 16:07 jar and owns it now), then force-load chunks round a Welkin sky island to confir…
 - **2026-12-02 16:14 MST** · local-agent-mode-eng-journal · `h-d2732f` — Packaged main at 486bdc41 (icons #1794, country rock #1775, redwoods #71, wave 9): all pack checks passed, buildMods with tests and Tide built, playtest server restarted on playtest-2026-12-02b (Done 16:09; world update 2 pregenerates again), fg27-test-all in… **Next:** Join the server with a client. **Issues:** opened #1841.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-02 16:13 MST** · claude-code · `h-1eae61` — #1762 verified and closed: two Tinkers GameTest runs after cc00be37 log no tconstruct:modifiable tag error, and failures went from 22 to 4. **Next:** #1840 (data only: add post_conditions to the two gun loot modifiers). **Issues:** opened #1839, #1840; closed #1762.
 <!-- /composite:deltas -->
 
