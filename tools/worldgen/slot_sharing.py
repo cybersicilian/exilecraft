@@ -11,7 +11,10 @@ data from this checkout (so an edited `like` row or biome JSON is tried before a
 biome of ours, the slots it shares in its own ring and how much of that ring's climate-map land those slots hold.
 
     python3 tools/worldgen/slot_sharing.py <server dir> [--world globe] [--export <world>/exile_worldmap/x.json]
-        [--biome exile_wilderness:tusk_steppe ...]
+        [--biome exile_wilderness:tusk_steppe ...] [--sweep exile_wilderness:stormglass_erg]
+
+--sweep tries every biome the world saw in that biome's ring (of its kind) as its `like` ground and ranks them by the
+estimated share, so a `like` row can be chosen for both fit and reach (it needs --export).
 
 With --export, a biome's share of its ring is estimated from the export: for each slot it joins, that slot biome's
 count in the export over its pool's size. It ranks options, it doesn't measure them: against the 2 Dec 2026 globe
@@ -208,6 +211,7 @@ def main() -> int:
     ap.add_argument("--narrow", action="store_true", help="possible = seen, palette-only and listed biomes only")
     ap.add_argument("--possible-log", type=Path, help="a file of biome ids the climate map can return, one a line")
     ap.add_argument("--biome", action="append", help="report these (default: every exile_* biome a ring lists)")
+    ap.add_argument("--sweep", help="rank every seen biome of this biome's ring as its like ground")
     args = ap.parse_args()
     world = args.server / args.world
     cache = nbt(world / "data/exile_wilderness_rings.dat")["data"]
@@ -246,20 +250,44 @@ def main() -> int:
     for b in missing:
         print(f"!! like row {b} -> {like[b]}: a biome is unknown to the pack")
     kinds = {b: kind(pack, b) for b in possible}
-    for k, r in enumerate(rings):
-        # Every slot the climate map can fill in this ring with a biome the ring allows, and its pool.
-        slots = sorted(b for b in possible if b not in palette and kinds[b] != "pass" and allowed_in(k, b)
-                       and b not in own_slot)
-        total = sum(n for b, n in land.get(k, Counter()).items() if kinds.get(b) not in (None, "pass"))
-        pools: dict[str, list[tuple[str, float]]] = {}
+
+    def ring_pools(k: int, slots: list[str], like: dict) -> dict[str, list[tuple[str, float]]]:
+        niches = {c: niche(pack, c, means, like) for c in possible}
+        pools = {}
         for b in slots:
-            nb = niche(pack, b, means, like)
-            scored = sorted(((distance(nb, niche(pack, c, means, like)), c) for c in sorted(possible)
+            scored = sorted(((distance(niches[b], niches[c]), c) for c in sorted(possible)
                              if c != b and kinds[c] == kinds[b] and c not in own_slot and allowed_in(k, c)))
             within = [(c, d) for d, c in scored if d <= reach]
             if not args.no_palette_first:  # RingBiomeSource.shares: palette-only biomes take their places first
                 within = [x for x in within if x[0] in palette] + [x for x in within if x[0] not in palette]
             pools[b] = within[:most - 1]
+        return pools
+
+    def share(k: int, t: str, pools: dict, total: int) -> tuple[int, float]:
+        held = [b for b, pool in pools.items() if t in (c for c, _ in pool)]
+        weight = sum(land.get(k, Counter()).get(b, 0) / (1 + len(pools[b])) for b in held)
+        return len(held), (100 * weight / total if total else 0.0)
+
+    def sweep(k: int, slots: list[str], total: int) -> None:
+        t = args.sweep
+        rows = []
+        for ref in sorted(b for b in means if kinds.get(b) == kinds.get(t) and allowed_in(k, b)):
+            n, pct = share(k, t, ring_pools(k, slots, {**like, t: ref}), total)
+            if n:
+                rows.append((pct, n, ref))
+        print(f"{rings[k]['name']}: {t} (now like {like.get(t, '-')}), the best like grounds by estimated share")
+        for pct, n, ref in sorted(rows, reverse=True)[:15]:
+            print(f"    {ref:<40} slots {n:<3} ~{pct:.2f}% of the ring")
+    for k, r in enumerate(rings):
+        # Every slot the climate map can fill in this ring with a biome the ring allows, and its pool.
+        slots = sorted(b for b in possible if b not in palette and kinds[b] != "pass" and allowed_in(k, b)
+                       and b not in own_slot)
+        total = sum(n for b, n in land.get(k, Counter()).items() if kinds.get(b) not in (None, "pass"))
+        pools = ring_pools(k, slots, like)
+        if args.sweep:
+            if home.get(args.sweep) == k:
+                sweep(k, slots, total)
+            continue
         for t in report:
             if home.get(t) != k:
                 continue
