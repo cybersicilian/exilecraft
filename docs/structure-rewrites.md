@@ -34,16 +34,16 @@ Cauldrons (plain, water, lava, powder snow) become `exile_core:cauldron` through
 `gen_ledger_swaps.py` keeps a row out when:
 
 - its replacement is not one registered block (a mechanism, a tag, several blocks, "see the specific rows");
-- the block works where structures put it: pistons, sticky pistons, observers, dispensers, droppers and crafters in
-  temple traps; spawners, trial spawners and vaults; jigsaws, structure blocks and voids, barriers, bedrock, light;
-  infested stone; portals; locked and boss-door dungeon blocks; copycats, whose look is their block entity (`DENY`);
+- the block works where structures put it: spawners, trial spawners and vaults; jigsaws, structure blocks and voids,
+  barriers, bedrock, light; infested stone; portals and a moving piston; locked and boss-door dungeon blocks;
+  copycats, whose look is their block entity (`DENY`);
 - the replacement would break it in place (`WRONG_IN_PLACE`, each with its reason): Supplementaries' sack and Twilight's
   keepsake casket hold loot; a cannon mount is not a cannon; Create's experience block would become a fluid; an
   imbuement chamber would become a working mana pool; a pulley would become a rope pulley needing rotation;
   Naturalist's knapsacks hold their contents; Twilight's uncrafting table would become a crushing wheel;
 - a station rule places it by context instead (`CURATED`: crafting tables, furnaces, brewing stands).
 
-The 2026-12-02 scan (10,676 templates from the client's 417 jars plus vanilla 1.21.1) found 61 of the 1,543 swaps in
+The 2026-12-02 scan (10,676 templates from the client's 417 jars plus vanilla 1.21.1) found 68 of the 1,550 swaps in
 use; the largest: Goety's end stone tiles and pine set, waxed copper bulbs and redstone lamps (to the industrial
 lamp, lit kept), Legendary Monsters' diorite pillars, Terramity's stone tiles, Iron's Spellbooks' book stacks, vanilla
 cauldrons. Stations: 630 crafting tables, 548 furnaces, 258 blast furnaces and 231 brewing stands.
@@ -61,7 +61,10 @@ python3 -I tools/structures/gen_ledger_swaps.py "$PWD" /tmp/blocks.json --report
   `python3 -I tools/structures/census.py pack-run/client/mods --save /tmp/templates.pkl`, which also counts the decor
   motifs.
 - **A station or a choice of replacement**: edit `stations.json`. `to` is tried in order; `{wood}` and `{material}`
-  fill from the building (see `world/rewrite/Rule`); `near` and `radius` limit a rule to a setting. Any datapack can
+  fill from the building (see `world/rewrite/Rule`); `near` and `radius` limit a rule to a setting.
+  `state_aliases` carries a property the two blocks name differently (`"extended=true": ["state=extended"]`).
+- **A replacement right for the item but wrong in place** (a piston head is not a whole piston): `IN_PLACE` in the
+  generator. Any datapack can
   add a file under `exile/structure_rewrites/`.
 
 ## Notes
@@ -72,8 +75,11 @@ python3 -I tools/structures/gen_ledger_swaps.py "$PWD" /tmp/blocks.json --report
   question in the world frame and hands states back in the template frame, so rotated pieces come out right.
 - Not seen in a game yet (Ian runs the tests). Code-built pieces that don't use templates (vanilla mineshafts,
   strongholds, the old witch hut) are not covered: #1868.
-- The temple traps' pistons, dispensers and observers stay as working traps (Ian, 2026-12-02: "Keep as traps";
-  #1870).
+- **Temple traps' redstone parts are replaced too** (Ian, 2026-12-02: "replace them", #1870): they become the ledger's
+  Create parts. Sticky pistons and pistons become mechanical pistons (an extended one stays extended, its head Create's
+  piston head), dispensers deployers, observers smart observers, droppers andesite funnels, crafters mechanical
+  crafters. With no rotation under them they don't move, so the traps no longer fire; their tripwires and redstone
+  stay. Traps that fire again with pack parts: #1878.
 - This hook and the decor motifs' each keep a piece view and a wood lookup; one of each once #1864 lands: #1869.
 
 Issue: #1866.

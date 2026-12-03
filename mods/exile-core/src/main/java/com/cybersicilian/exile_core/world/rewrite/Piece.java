@@ -75,7 +75,8 @@ final class Piece {
 
     /**
      * Sets index {@code i} to the world state {@code to}. The old block's entity data goes with it, unless
-     * {@code keepData} and the new block has an entity of its own: a cut mod's chest swapped for a chest keeps its loot.
+     * {@code keepData} and the new block has an entity of its own: a cut mod's chest swapped for a chest keeps its
+     * loot.
      */
     void set(int i, BlockState to, boolean keepData) {
         state[i] = to.rotate(back).mirror(mirror);
