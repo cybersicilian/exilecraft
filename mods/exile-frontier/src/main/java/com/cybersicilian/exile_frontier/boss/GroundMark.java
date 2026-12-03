@@ -13,11 +13,12 @@ import net.minecraft.world.phys.Vec3;
  * @param radius how far from the spot the blow hits, in blocks
  * @param particle what the rings are drawn in
  */
-public record GroundMark(Vec3 at, double radius, ParticleOptions particle) {
+public record GroundMark(Vec3 at, double radius, ParticleOptions particle) implements GroundTell {
     /** Blocks between the edge's points. */
     private static final double SPACING = 0.8;
 
     /** Draws the mark {@code progress} (0 to 1) of the way through its wind-up. */
+    @Override
     public void draw(ServerLevel level, double progress) {
         ring(level, radius, 0.0);
         if (progress > 0.05) {

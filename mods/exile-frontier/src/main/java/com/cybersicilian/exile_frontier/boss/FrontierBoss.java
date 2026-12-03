@@ -75,9 +75,9 @@ public abstract class FrontierBoss extends Monster {
         int ticks;
         final int total;
         final Runnable land;
-        final @Nullable GroundMark mark;
+        final @Nullable GroundTell mark;
 
-        Windup(int ticks, Runnable land, @Nullable GroundMark mark) {
+        Windup(int ticks, Runnable land, @Nullable GroundTell mark) {
             this.ticks = ticks;
             this.total = ticks;
             this.land = land;
@@ -144,8 +144,11 @@ public abstract class FrontierBoss extends Monster {
         windup(ticks, null, land);
     }
 
-    /** A {@link #windup(int, Runnable) fair blow} whose spot is {@code mark}ed on the ground while it winds up. */
-    protected void windup(int ticks, @Nullable GroundMark mark, Runnable land) {
+    /**
+     * A {@link #windup(int, Runnable) fair blow} {@code mark}ed on the ground while it winds up: its spot
+     * ({@link GroundMark}) or its lane ({@link GroundLane}).
+     */
+    protected void windup(int ticks, @Nullable GroundTell mark, Runnable land) {
         if (windups.isEmpty()) windupYaw = yBodyRot;
         windups.add(new Windup(ticks, land, mark));
     }
