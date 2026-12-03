@@ -43,13 +43,13 @@ final class Ferry {
     }
 
     /**
-     * Every few ticks: a walker in water with water ahead along the road puts a boat in; one afloat with land just ahead
-     * steps ashore there and the boat is gone. Columns not loaded are left alone.
+     * Every few ticks: a walker in water (or on it, just set down there) with water ahead along the road puts a boat in;
+     * one afloat with land just ahead steps ashore there and the boat is gone. Columns not loaded are left alone.
      */
     static void tend(ServerLevel level, TravelerEntity w) {
         Boat boat = boat(w);
         if (boat == null) {
-            if (w.isPassenger() || !w.isInWater()) return;
+            if (w.isPassenger() || !w.isInWater() && surface(level, w.getX(), w.getZ()) != Surface.WATER) return;
             double[] ahead = w.ahead(BOARD_AHEAD);
             if (surface(level, ahead[0], ahead[1]) == Surface.WATER) board(level, w);
             return;
