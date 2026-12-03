@@ -166,6 +166,40 @@ class RealmSitesTest {
         }
     }
 
+    /**
+     * #1949 (Ian, 2026-12-03: "Settlements in the same realm should be generally connected to each other, feeding in
+     * to the capital of the parent"): in every realm whose settled lands one landmass holds, the roads join them all.
+     */
+    @Test
+    void aRealmsSettlementsAreJoinedByRoad() {
+        int realms = 0;
+        for (long seed : new long[]{1, 2}) {
+            Run r = run(seed);
+            Geo geo = Geo.of(r.f().lands());
+            Index ix = new Index(r.end(), r.world(), geo, r.f().config());
+            Set<LandId> settled = r.end().sites().stream().filter(s -> s.settlement() && s.standing())
+                    .map(Site::land).collect(Collectors.toSet());
+            Map<LandId, Set<LandId>> roads = new HashMap<>();
+            for (Site s : r.end().sites()) {
+                if (s.kind() != Kind.ROAD && s.kind() != Kind.BRIDGE) continue;
+                roads.computeIfAbsent(s.land(), k -> new HashSet<>()).add(s.to().orElseThrow());
+                roads.computeIfAbsent(s.to().orElseThrow(), k -> new HashSet<>()).add(s.land());
+            }
+            for (Holding top : ix.tops()) {
+                List<LandId> lands = ix.lands(top).stream().filter(settled::contains).toList();
+                if (lands.size() < 2 || lands.stream().anyMatch(l -> geo.roadHops(lands.get(0), l) == Geo.FAR)) continue;
+                Set<LandId> reached = new HashSet<>(List.of(lands.get(0)));
+                ArrayDeque<LandId> q = new ArrayDeque<>(reached);
+                while (!q.isEmpty()) {
+                    for (LandId nb : roads.getOrDefault(q.poll(), Set.of())) if (reached.add(nb)) q.add(nb);
+                }
+                for (LandId l : lands) assertTrue(reached.contains(l), "seed " + seed + ": " + l + " is off the roads of " + top.id());
+                realms++;
+            }
+        }
+        assertTrue(realms > 0, "some realm had two settled lands on one landmass");
+    }
+
     @Test
     void foundingsSiegesAndDeathsLeaveTheirSites() {
         Run r = run(1);

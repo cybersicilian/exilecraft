@@ -6276,8 +6276,10 @@ Ian: "Settlements in the same realm should be generally connected to each other,
    the seat, else its most-peopled town or vassal capital. A town is in the barony whose land it stands on.
 5. **Roads follow the lieges.** The tree is read each day from the records; a realm road the realm stops wanting is
    dropped only if nothing was ever done on it (no road begun, no tab) and reach can't keep it.
-6. **Left:** the history's road sites along the liege chain ([#1949](https://github.com/cybersicilian/exilecraft/issues/1949));
-   no paved road over open sea ([#1950](https://github.com/cybersicilian/exilecraft/issues/1950)).
+6. **The history lays them too** ([#1949](https://github.com/cybersicilian/exilecraft/issues/1949)): step 14 runs the same
+   tree over lands (hops on land, no sea lanes), a road or bridge site at every crossing on the way, built by the
+   crossing's barony's people, else the realm's; old roads stay when lieges change. Left: no paved road over open sea in
+   play ([#1950](https://github.com/cybersicilian/exilecraft/issues/1950)).
 
 ## Commanding: the Command Post's skill ([#1951](https://github.com/cybersicilian/exilecraft/issues/1951), 2026-12-03)
 

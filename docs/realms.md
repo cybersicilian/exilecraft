@@ -196,9 +196,10 @@ length, the town nearer the capital builds it as it builds any road (a hamlet's 
 and once it is a road it carries trade and travellers the whole way. Legends `realm/RealmRoads` reads the groups from the
 records (a town is in the barony whose land it stands on; a holding's capital is its most-peopled town on its seat's
 land, else its seat-holding vassal's capital), so the roads follow each season's lieges. Towns on unheld land, and
-roads between towns of two realms, still open by reach, and toll posts stand where those cross. Left: the history's
-own road sites along the liege chain ([#1949](https://github.com/cybersicilian/exilecraft/issues/1949)), and no paved
-road over open sea ([#1950](https://github.com/cybersicilian/exilecraft/issues/1950)).
+roads between towns of two realms, still open by reach, and toll posts stand where those cross. The history lays the
+same roads as sites (step 14, `Places`, Java and Rust, [#1949](https://github.com/cybersicilian/exilecraft/issues/1949)):
+a barony's settled lands feed its seat and the seats their liege's, a road or bridge at every land crossing on the way.
+Left: no paved road over open sea in play ([#1950](https://github.com/cybersicilian/exilecraft/issues/1950)).
 
 ### R4. The world turn (L): *(the stage)*
 
