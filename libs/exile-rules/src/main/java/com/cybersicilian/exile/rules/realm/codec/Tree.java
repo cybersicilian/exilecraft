@@ -4,13 +4,15 @@ import java.lang.reflect.Constructor;
 import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.RecordComponent;
 import java.lang.reflect.Type;
+import java.lang.reflect.TypeVariable;
 import java.util.*;
 
 /**
  * Records to and from a plain tree of maps, lists, strings, numbers and booleans (what NBT, JSON or a socket can
  * carry). Optional is a value or null; enums are names; maps are lists of [key, value] pairs; a record that
  * implements a sealed interface carries an {@code "@type"} with its simple name. Decoding is driven by the declared
- * generic types, so it needs no schema of its own.
+ * generic types, so it needs no schema of its own; a generic record ({@code Pick<Want>}) takes its components' types
+ * from the declared arguments.
  */
 public final class Tree {
     static final String TYPE = "@type";
@@ -72,6 +74,12 @@ public final class Tree {
                 }
                 return out;
             }
+            if (raw.isRecord() && v instanceof Map<?, ?> m) {
+                Map<String, Type> bind = new HashMap<>();
+                TypeVariable<?>[] vars = raw.getTypeParameters();
+                for (int i = 0; i < vars.length; i++) bind.put(vars[i].getName(), args[i]);
+                return record((Map<String, Object>) m, raw, bind);
+            }
             throw new IllegalArgumentException("cannot decode " + type);
         }
         Class<?> c = (Class<?>) type;
@@ -84,6 +92,11 @@ public final class Tree {
         Map<String, Object> m = (Map<String, Object>) v;
         if (c.isSealed()) c = subtype(c, (String) m.get(TYPE));
         if (!c.isRecord()) throw new IllegalArgumentException("cannot decode " + c);
+        return record(m, c, Map.of());
+    }
+
+    /** A record from its map, a component typed by one of the record's own type variables decoded as {@code bind} says. */
+    private static Object record(Map<String, Object> m, Class<?> c, Map<String, Type> bind) {
         RecordComponent[] rc = c.getRecordComponents();
         Object[] args = new Object[rc.length];
         Class<?>[] types = new Class<?>[rc.length];
@@ -92,7 +105,9 @@ public final class Tree {
             if (!m.containsKey(rc[i].getName()) && rc[i].getType().isPrimitive()) {
                 throw new IllegalArgumentException(c.getSimpleName() + " lacks " + rc[i].getName());
             }
-            args[i] = decode(m.get(rc[i].getName()), rc[i].getGenericType());
+            Type t = rc[i].getGenericType();
+            if (t instanceof TypeVariable<?> tv && bind.containsKey(tv.getName())) t = bind.get(tv.getName());
+            args[i] = decode(m.get(rc[i].getName()), t);
         }
         try {
             Constructor<?> ctor = c.getDeclaredConstructor(types);
