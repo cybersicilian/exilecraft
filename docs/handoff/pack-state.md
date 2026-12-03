@@ -254,3 +254,6 @@ Inspiration waves waiting on Ian: #274, #451, #473, the Acts 5-11 plot, mechanic
 - [95-current-state-2026-12-02](pack-state/95-current-state-2026-12-02.md)
 - [94-moved-from-handoffmd-current-state-2026-12-02-thirty-eighth-pass](pack-state/94-moved-from-handoffmd-current-state-2026-12-02-thirty-eighth-pass.md)
 - [96-moved-from-handoffmd-current-state-2026-12-02-fortieth-pass](pack-state/96-moved-from-handoffmd-current-state-2026-12-02-fortieth-pass.md)
+
+- [97-moved-from-handoffmd-current-state-2026-12-02-forty-first-pass](pack-state/97-moved-from-handoffmd-current-state-2026-12-02-forty-first-pass.md)
+- [98-capitals-loot-2026-12-02](pack-state/98-capitals-loot-2026-12-02.md)
