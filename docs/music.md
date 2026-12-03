@@ -43,6 +43,8 @@ carry the energy.
 - Make two or more takes, keep the best, and extend it if it ends early. Pick takes that **end cleanly**, without a
   fade, so loops can be cut.
 - **Append the group's house tail** (next section) to every Style, word for word.
+- **On Suno v6** (the score's model, rule 6): use Advanced mode. It has no Instrumental switch, so every Style starts
+  `instrumental` and Lyrics holds only the bracketed Shape; Exclude Styles is under More Options. Download WAV.
 - Default Shape for an ambient track: `[Intro] [Theme] [Breakdown] [Theme] [Outro]`. For a boss:
   `[Intro: tell] [Phase 1] [Build] [Phase 2] [Break] [Phase 3] [End: hard stop]`. For an ambient bed:
   `[Intro] [Drift] [Drift] [Outro]`.
@@ -117,7 +119,8 @@ take.
 
 **10. Mastering, the same for all.** Download the lossless file where the plan allows. `tools/music/cut.py` does the
 rest identically for every track:
-- integrated loudness matched to vanilla's music (measured once, written in the script); beds 10 LU below it; stings
+- integrated loudness matched to vanilla's music (-18 LUFS, the median of its 1.21.1 tracks, measured once and written
+  in the script); beds 10 LU below it; stings
   at music level; true peak at most -1 dBTP;
 - 48 kHz stereo OGG Vorbis, quality 5;
 - loops closed with a two-beat crossfade at the loop point, ends cut on the beat with no fade.
@@ -215,7 +218,9 @@ One general track per ring for vanilla and Terralith biomes in it, and one for e
 | S08 | Where the Note Was Kept | The labyrinth's deep layer (Act 5) | 2 | 3:00 | Draw; the Foundry's note |
 | S09 | The Descent | The Descent's room and the drop to the Nether | 2 | 1:30 | Toll, all four notes; the Foundry's note |
 
-**The Foundry suite** (F02, S03, S05 to S09, B06; Ian, 2026-12-02: "a specific soundtrack" for the Sunken Foundry). The order tuned every bell to the Foundry's note, so every track in the Foundry holds it: a low D under the music, like the hum a great bell keeps after it is struck. Each level has its own piece, and the instruments climb as you go down, from Act 0's dulcimer in the Wake Hall to Act 4's anvils and choir on the pouring floors and Act 5's orchestra in the deep. The note wavers in the deep, where the Resonance was let in, and at the Descent it sinks a step to C, the Nether's key (D01). Each level's piece loops while you are on it (a Place layer, "Wiring" below); the Keeper's fight is B06.
+**The Foundry suite** (F02, S03, S05 to S09, B06; Ian, 2026-12-02: "a specific soundtrack" for the Sunken Foundry). The order tuned every bell to the Foundry's note, so every track in the Foundry holds it: a low D under the music, like the hum a great bell keeps after it is struck. Each level has its own piece, and the instruments climb as you go down, from Act 0's dulcimer in the Wake Hall to Act 4's anvils and choir on the pouring floors and Act 5's orchestra in the deep. The note wavers in the deep, where the Resonance was let in, and at the Descent it sinks a step to C, the Nether's key (D01). Each level's piece loops while you are on it (a Place layer, "Wiring" below); the Keeper's fight is B06. The suite is
+made ahead of the anchors (rule 4), because Ian asked for it first: S03 is its anchor until F01 is approved, and then
+its Toll tracks (F02, S03, S09) are remade by cover from F01 (rule 5) and the rest judged against it.
 
 ### D: Dimensions and the Reaches
 
@@ -301,7 +306,7 @@ the music. The story's silences (the first night, the night after the Warden, th
 - Shape: `[Intro: one distant bell, three notes] [Theme: dulcimer takes the motif] [Swell: strings] [Bridge: a bell swell played backwards, cut short] [Outro: lone bell]`
 
 **F02 The Wake Hall**
-- Style: `instrumental, ambient, 60 bpm, D minor, cold glass pads, soft hum of old machinery, felt piano playing a three-note falling bell motif slowly that never resolves, low whistle answers, sense of waking alone in a sealed hall, hopeful at the end`
+- Style: `instrumental, ambient, 60 bpm, D minor, cold glass pads, a low D held under it like the hum of a great bell, felt piano playing a three-note falling bell motif slowly that never resolves, low whistle answers, sense of waking alone in a sealed hall, hopeful at the end`
 - Exclude: `vocals, drums, EDM`
 
 **F03 Iteration** (sting)
@@ -645,7 +650,7 @@ the music. The story's silences (the first night, the night after the Warden, th
 - Exclude: `vocals, EDM drops`
 
 **B06 The Foundry Keeper**
-- Style: `instrumental, industrial boss battle, 140 bpm, C minor, anvil percussion, low brass, male choir chanting without words, rising heat in the strings, sudden hiss of steam, a cast-iron furnace walking on legs`
+- Style: `instrumental, industrial boss battle, 140 bpm, C minor, anvil percussion, low brass, male choir chanting without words, rising heat in the strings, sudden muted brass blasts like venting steam, a cast-iron furnace walking on legs`
 - Exclude: `vocals with words, EDM`
 
 **B07 The Slag Regent**
@@ -770,8 +775,11 @@ Shape. Extend a take until it passes four minutes; the cutter closes the loop.
 
 ## Wiring
 
-Nothing plays custom music yet, and no music mod is in the pack. Exile Core's music director plays all of it
-([score-and-scenes.md](score-and-scenes.md) "The music director"); the issues are linked from `HANDOFF.md`.
+No music mod is in the pack. Exile Core's music director plays all of it ([score-and-scenes.md](score-and-scenes.md)
+"The music director"); the issues are linked from `HANDOFF.md`. Its first slice is in (#1256): server code pushes a
+track onto a player's layer and pops it (`ExileMusic.push`/`pop`), and the client plays the top layer's track, looped,
+with the layers' hand-overs and the breath after (`music/client/MusicDirector`). A track with no sound file yet plays
+nothing and leaves vanilla's music alone. Gaps, beds, sections from cue sheets and ducking are still to come.
 
 - **Files.** Each track as cut by `tools/music/cut.py` (rules 9 to 11 above), under the owning mod's
   `assets/<mod>/sounds/music/`, with `"stream": true` in `sounds.json`, and its cue sheet in
