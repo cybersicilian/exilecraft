@@ -7,7 +7,8 @@ The line under a boss's name on its bar and on its reveal card (`BossBars`, the 
 say what the boss is or does in a way its name doesn't (his *Molten Tyrant* for the Slag Regent, *Shimmering Brood* for
 the Splinter Matriarch, *Ravenous Slime* for the Ooze Regent). A named person takes their title instead, and the bar's
 name is the bare name: *Kaplan* over *Lieutenant of Einhar*, *Vohr Ym Terat* over *Harlequin of Charon's Court*. One
-word will do when it is the whole of them: the Archon is *Eternal*. No "of the Order", no lore clauses, no keeper or
+word will do when it is the whole of them: the Archon is *Eternal*. A thing can carry a title too: the Mossback Engine
+is *The First Heresy*. No "of the Order", no lore clauses, no keeper or
 overseer job titles; the lore lives in the bestiary. No word repeats across the roster (the *Molten Tyrant* beside the
 *Arc Tyrant*'s name is Ian's own pick, so no other epithet takes Tyrant). A new boss takes its epithet from this table,
 or adds a row in the same shape.
@@ -18,7 +19,7 @@ or adds a row in the same shape.
 | 1b *side* | The Ooze Regent | **Ravenous Slime** (Ian) | none | A pool that drank for a hundred years and learned to want |
 | 2 | The Splinter Matriarch | **Shimmering Brood** (Ian) | Keeper of the Tuning Lines | Crystal spider and her splinterlings |
 | 2 *side* | The Thrummother | **Honeyed Horde** | none | Comb-crusted queen who sends the swarm |
-| 3 | The Mossback Engine | **Burrowing Juggernaut** | none | Curls into a drill wheel and tunnels |
+| 3 | The Mossback Engine | **The First Heresy** (Ian) | none | Ian's title; its plan's lore doesn't yet say what the heresy was |
 | 4 | The Foundry Keeper | **Cast-Iron Jailer** | Keeper of the Sunken Floor | Cast iron; holds the Archivist and the keys |
 | 5 | The Slag Regent | **Molten Tyrant** (Ian) | Overseer Banked in Its Own Furnace | A walking blast furnace |
 | 5 | The Gale Orrery | **Howling Heavens** | Star-Clock of the Order, Wound by Storms | An armillary of the sky, full of wind |
