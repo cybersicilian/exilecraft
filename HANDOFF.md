@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 17:35 MST, by local-agent-mode-eng-journal: Floating islands redrawn (9e772382, #1635), from Ian's "Welkin structure generation is pretty shit". Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 17:40 MST, by local-agent-mode-eng-journal: Characters at the door (#1844, 449afc94): the world and server lists show three character slots under each save or server (face, name, level, or "New character"); a click joins as that character. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -267,7 +267,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 17:35 MST** · local-agent-mode-eng-journal · `h-ea2333` — Floating islands redrawn (9e772382, #1635), from Ian's "Welkin structure generation is pretty shit". **Next:** #1635's client look in a new world: locate major_sky_island and sky_lake in the Welkin and a minor island in the overworld.
+- **2026-12-02 17:40 MST** · local-agent-mode-eng-journal · `h-824760` — Characters at the door (#1844, 449afc94): the world and server lists show three character slots under each save or server (face, name, level, or "New character"); a click joins as that character. **Next:** Client check on #1844 (one game slot): faces and levels on a save, joining as a second character, New character through the sheet to the pod, a server after one visit, an old save without looks. **Issues:** opened #1844.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
