@@ -5984,3 +5984,19 @@ reconfigured to the decorative blocks." Calls made with defaults (detail: `docs/
 4. **Ambiguous uses stay** (panelling, awnings, ceiling trapdoors, armless stair chairs, piece-edge railings) until
    each gets its own call: #1865.
 5. **A config off switch per motif** (`exile_wilderness-motifs.toml`), since no boot has looked at them yet.
+
+## Sneak-use verbs win over Carry On ([#1867](https://github.com/cybersicilian/exilecraft/issues/1867), 2026-12-02)
+
+Ian, 2 Dec: "I can't cycle through knapping options because it picks it up to move. I assume this will be the case
+with pottery etc." Carry On lifts any block entity on sneak + use with both hands empty, and it saw the click first.
+Calls made with defaults:
+
+1. **A block's own sneak-use wins.** A block whose sneak-use is a verb of its own goes in the block tag
+   `exile:sneak_use`, and Carry On never lifts it. Each mod lists its own blocks there. Core adds the tag to Carry
+   On's own `carryon:block_blacklist`, so this needs no code and no config edit.
+2. **In the tag now:** the knapping surface, carving, forge workpiece, assembly and gunsmith's vise (Tinkers); clay
+   being formed, the crucible, both cauldrons and the chemist's bench (Core). The crucible and the workpiece lose
+   nothing, since their own sneak-use is already a lift (the crucible's keeps the metal, to pour). The cauldrons were
+   `exile:carry/medium` and can't be carried now: tipping out a brew matters more.
+3. **Storage stays carryable for now.** Jars, crocks and weapon and armour racks have a sneak verb too (a peek, the
+   rack's row), but carrying full storage is what Carry On is for. Ian picks: [#1871](https://github.com/cybersicilian/exilecraft/issues/1871).
