@@ -5,8 +5,8 @@ This folder holds one plan per boss on Exilecraft's ladder, from the Tolling Rin
 piece, fair from the player's side, no cheese, Resonance modes, box models, server-driven animation, the pack's drop
 rules, four players scaled, planning only), and the section order. This README is the index and the cross-boss
 review: the ladder at a glance, the collisions found and who fixes them, the primitives worth building once, a build
-order, and every open question for Ian. Reviewed 2026-11-29, first planning pass. Every boss's bar epithet (two words:
-the *Molten Tyrant*) is in [epithets.md](epithets.md).
+order, and every open question for Ian. Reviewed 2026-11-29, first planning pass. Every boss's bar epithet (the *Molten
+Tyrant*) is in [epithets.md](epithets.md).
 
 ## The ladder
 

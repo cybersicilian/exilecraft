@@ -86,8 +86,8 @@ planning pass (one agent per boss); `README.md` is the index and the cross-boss 
 11. **Planning only.** Write only your own plan file. Do not edit code, data or other docs, do not commit, and do
     not start Minecraft (one game per machine, `tools/game-slot`). Reading code and git history is fine.
 
-**The epithet** under a boss's name on its bar is two hard-hitting words, adjective and noun (the *Molten Tyrant*, the
-*Shimmering Brood*), never a lore clause. Take it from [epithets.md](epithets.md), or add a row there in the same shape.
+**The epithet** under a boss's name on its bar is short and hard-hitting: mostly adjective and noun (the *Molten
+Tyrant*, the *Shimmering Brood*), a named person's title (*Lieutenant of Einhar*), never a lore clause. Take it from [epithets.md](epithets.md), or add a row there in the same shape.
 
 ## A plan's sections
 

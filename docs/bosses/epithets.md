@@ -3,9 +3,11 @@
 The line under a boss's name on its bar and on its reveal card (`BossBars`, the scene's `under`). It is the lang key
 `<entity name key>.epithet`, in any mod's lang file, so vanilla bosses take one too.
 
-**The rule (Ian, 2026-12-03, "many of them are LAME"; his two: the Slag Regent is the *Molten Tyrant*, the Splinter
-Matriarch the *Shimmering Brood*):** two words, an adjective and a noun, that hit hard. It says what the boss is or does
-in a way its name doesn't: its heat, its sound, its hunger, its verb. No "of the Order", no lore clauses, no keeper or
+**The rule (Ian, 2026-12-03, "many of them are LAME"):** short and hard-hitting. Most are an adjective and a noun that
+say what the boss is or does in a way its name doesn't (his *Molten Tyrant* for the Slag Regent, *Shimmering Brood* for
+the Splinter Matriarch, *Ravenous Slime* for the Ooze Regent). A named person takes their title instead, and the bar's
+name is the bare name: *Kaplan* over *Lieutenant of Einhar*, *Vohr Ym Terat* over *Harlequin of Charon's Court*. One
+word will do when it is the whole of them: the Archon is *Eternal*. No "of the Order", no lore clauses, no keeper or
 overseer job titles; the lore lives in the bestiary. No word repeats across the roster (the *Molten Tyrant* beside the
 *Arc Tyrant*'s name is Ian's own pick, so no other epithet takes Tyrant). A new boss takes its epithet from this table,
 or adds a row in the same shape.
@@ -13,7 +15,7 @@ or adds a row in the same shape.
 | Rung | Boss | Epithet | Was | Plays on |
 | --- | --- | --- | --- | --- |
 | 1 | The Tolling Ring | **Brazen Herald** | Last Tuning Crown of the Order | Bronze, loud, and it heralds the Starfall |
-| 1b *side* | The Ooze Regent | **Bottomless Gullet** | none | You dive inside it |
+| 1b *side* | The Ooze Regent | **Ravenous Slime** (Ian) | none | A pool that drank for a hundred years and learned to want |
 | 2 | The Splinter Matriarch | **Shimmering Brood** (Ian) | Keeper of the Tuning Lines | Crystal spider and her splinterlings |
 | 2 *side* | The Thrummother | **Honeyed Horde** | none | Comb-crusted queen who sends the swarm |
 | 3 | The Mossback Engine | **Burrowing Juggernaut** | none | Curls into a drill wheel and tunnels |
@@ -27,17 +29,17 @@ or adds a row in the same shape.
 | 9 | The Siege Loom | **Woven Doom** | none | Weaves its attacks off a punched card |
 | 9 | The Cannon Walker | **Striding Battery** | none | A gun deck on heron legs |
 | 9 | The Drill Abbot | **Penitent Auger** | none | A monk with a drill (auger, augur) |
-| 9 *side* | Vohr Ym Terat, Harlequin of Charon | **Capering Death** | none | Death in a harlequin's stretching, unnatural dance |
+| 9 *side* | Vohr Ym Terat | **Harlequin of Charon's Court** (Ian) | none | Her title; the bar's name is the bare name |
 | 10 Reach | The Escapement | **Stolen Hour** | none | Locks time and keeps the moment |
 | 10 Reach | The Crucible Wyrm | **Incandescent Leviathan** | none | 44 blocks of white-hot kiln glass |
 | 10 Reach | The Arc Tyrant | **Crowned Thunder** | none | Crowned conductor of the strike |
 | 10 Reach | The Prism Choir | **Blinding Hymn** | none | Sings beams of light |
 | 10 | The Hollow Star | **Starving Sun** | none | A dark star that pulls the stars in |
-| 10 Core | Kaplan, Lieutenant of Einhar | **Smouldering Headsman** | none | Hooded collier, charcoal clamp, felling axe |
+| 10 Core | Kaplan | **Lieutenant of Einhar** (Ian) | none | His title: Einhar's under-woodward, of the Grove of Einhar |
 | Afterlight | The Remembered Fall | **Foretold Ruin** | none | Its ghost shows every blow three seconds early |
 | Afterlight | The Broken Chord | **Sundered Harmony** | none | Sorts the group together and apart |
 | Afterlight | The First Voice | **Mocking Chorus** | none | Its answers repeat it a beat late |
-| Afterlight | The Archon | **Undying Maker** | none | He made your pattern and has never died |
+| Afterlight | The Archon | **Eternal** (Ian) | none | He made your pattern and has never died |
 
 **In game now:** the five built Frontier bosses, and the vanilla Warden, Wither and Ender Dragon (all in
 `mods/exile-frontier/.../lang/en_us.json`; the Warden has no bar until its rework gives it one). The rest go in with
