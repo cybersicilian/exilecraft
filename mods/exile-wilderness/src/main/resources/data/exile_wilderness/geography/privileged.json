@@ -8,7 +8,7 @@
       "label": "Old coppice round the Sunken Foundry",
       "x": 0,
       "z": 0,
-      "radius": 192,
+      "radius": 64,
       "biome": "exile_wilderness:grove_of_einhar"
     }
   ]

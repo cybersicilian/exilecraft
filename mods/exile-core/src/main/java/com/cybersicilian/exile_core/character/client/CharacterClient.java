@@ -57,6 +57,10 @@ public final class CharacterClient {
         Minecraft.getInstance().setScreen(new CreationScreen(view));
     }
 
+    public static void open(CharacterNet.LookView view) {
+        Minecraft.getInstance().setScreen(new LookScreen(view));
+    }
+
     public static void open(CharacterNet.RegisterView view) {
         Minecraft.getInstance().setScreen(new RegisterScreen(view));
     }

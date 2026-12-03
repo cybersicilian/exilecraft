@@ -5991,6 +5991,19 @@ reconfigured to the decorative blocks." Calls made with defaults (detail: `docs/
    each gets its own call: #1865.
 5. **A config off switch per motif** (`exile_wilderness-motifs.toml`), since no boot has looked at them yet.
 
+## Trapdoor floors become slabs of their wood (#1987, 2026-12-03)
+
+Ian, 3 Dec, of a spruce walkway of shut trapdoors over a mossy hall: "you're also using trapdoors as a motif here
+that's not appropriate". Calls made with defaults (detail: `docs/worldgen.md`, "Structure motifs"):
+
+1. **A sixth motif, `floor`**: shut trapdoors laid as a floor become slabs of their wood (Every Compat's for a modded
+   wood), not planks throughout, so the walking surface keeps its height: a top slab for a top-half trapdoor; a
+   bottom-half one sinks into the block below (a top slab over air, planks in a floor it covered).
+2. **A floor is two-dimensional or a free bridge**: a group with a 2×2 square and more than four trapdoors, or a
+   straight row of 3+ over a drop with nothing solid beside it. Hatches (four or fewer, or over a ladder or stair) stay
+   trapdoors; lone rows beside a wall (shelves, awnings) and ceilings stay with #1865.
+3. **Motifs run in turn over the whole piece**, so seats and tables claim their trapdoors before floors look.
+
 ## Removed blocks out of structures (#1866, 2026-12-02)
 
 Ian, 2 Dec, after the trapdoor railings (#1864): "Furnaces and crafting benches as well (and other blocks we've removed
@@ -6139,8 +6152,10 @@ Defaults taken (README rule 10). Ian kept both of his (1 and 7) on 2 Dec: "Keep 
    character wakes there), its own biome over its land. General data (`geography/privileged.json`), so the Rising or a
    capital can be listed the same way. It doesn't (yet) keep realms' baronies or the history's houses out: the
    generated region still exists under it.
-3. **Radius 192 blocks**, inside the 300 the globe lifts to land round the Foundry, so it is land nearly everywhere; the
-   Wake ring goes on round it to 1,200.
+3. **Radius 64 blocks** (*Ian's*, 2026-12-03: "The Grove of Einhar should only really be a 64 block radius"; it was
+   192). It holds the hall, the library, the Wake Grove's pad and all five pieces (the colliers' hearth moved in from
+   58 to 52 blocks south so its ring ends inside); the Wake Road runs on out of it. Well inside the 300 the globe lifts
+   to land round the Foundry, so it is land nearly everywhere; the Wake ring goes on round it to 1,200.
 4. **Its own biome, palette-only** (`exile_wilderness:grove_of_einhar`), the Hazel Coppice's kin: stools thicker,
    standards of oak, chestnut and birch, apple oaks. Mountains, rivers, beaches and caves inside keep their own. Ferns
    were left out: vanilla's fern patch would close a feature-order cycle with the taigas.
@@ -6285,6 +6300,11 @@ Ian: "Settlements in the same realm should be generally connected to each other,
    stop, nothing is paved, and boats (`Kind.RIVER`) carry it from the day both towns could lay a road. A sea lane needs
    no dock, since no town reports one yet and a boat puts in at any shore; rivers still need docks. The feeder tree
    still counts the lane, so an island town stays joined. A road a player charts across the water is a road.
+8. **Travellers row across** ([#1968](https://github.com/cybersicilian/exilecraft/issues/1968); the numbers are
+   defaults). A walker shown near a player that reaches water with water 8 blocks on along its route puts a plain
+   spruce boat in, rows the route at about a walker's pace and a half, and steps ashore where land is 3 blocks ahead.
+   The boat goes when it lands or when the walker goes; one saved with a chunk is refused on load. Water narrower
+   than about 8 blocks is still waded; wider rivers and lakes are rowed too. No new item or model.
 
 ## Commanding: the Command Post's skill ([#1951](https://github.com/cybersicilian/exilecraft/issues/1951), 2026-12-03)
 
@@ -6397,3 +6417,25 @@ Defaults applied:
   untold.
 - e. **The reveal plays for every summoned boss:** the Regent, the Orrery and the Ring reveal when summoned, the
   Keeper on its first target (B06), each to its own scene.
+
+## The Gale Orrery's parts, and hitboxes on the drawn pose (#1953, 2026-12-03)
+
+Follows the Slag Regent's parts (#890) once the Orrery's GeckoLib bones settled (fb05f8b2).
+
+1. **The gale ring's slabs are hitboxes and break,** replacing the plan's "the ring never has a hitbox" (08 § Model):
+   the built model keeps the ring on the body, and a slab is the clearest thing to shoot off an armillary. Brass, 0.6;
+   each breaks at 2.5% of its health taken and is gone.
+2. **A break is a verb:** each slab broken takes its share of every gust, down to 40% with the ring bare (aimed
+   Hollow gusts too), so stripping the ring calms the fight's main threat. A planet broken off its arm before half
+   health is never released, so the planets' shield (a fifth of the damage) is shorter or skipped. The storm glass is
+   a weak spot (1.5); the plumb bob is the plan's low, plain target.
+3. **Loops run on the world clock:** a boss's idle and walk start at game time modulo their length, on the server's
+   hitboxes (`BossParts`) and on every client (`WorldClockController`). A ring turning 30° a second, or a swinging
+   maul, would otherwise stand somewhere other than where it is drawn, and clients aim at the server's hitboxes. A
+   flying boss with no walk clip idles on the wing.
+4. **A blow on the body box lands on the part its line meets:** the striker's aim for a blow in hand, a projectile's
+   flight. Body boxes hold parts inside them (the Regent's star coal, the Orrery's glass), which no crosshair or arrow
+   could otherwise reach. It lands after the boss's own rules, so they apply once.
+5. **Drawn:** a broken slab or planet is no longer drawn (`BossWear`, a slab's glowing lip with it), and both bosses'
+   walk and idle controllers run on the world clock. **Left:** a GameTest that hitboxes follow the bones (#890); seen
+   in a client (#1966).

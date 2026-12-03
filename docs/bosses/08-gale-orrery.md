@@ -59,8 +59,8 @@ lightning. The only test it has left for whoever calls it is whether they can st
 
 **As built (2026-12-03):** a GeckoLib armillary from the pipeline in the [README](README.md)
 (`boss_drafts/gale_orrery_rig.py` and `gale_orrery_choreo.py`, `GaleOrreryGeoModel`, `BossGeoRenderer`), on the one
-entity the fight has today; the multipart body, the plumb bob's hitbox and the detachable gale ring below are still
-the plan (#1953). From the outside in:
+entity the fight has today, with part hitboxes on its bones (below); the detachable gale ring of the plan is not built.
+From the outside in:
 
 - **Gale ring:** eight cracked brass slabs with engraved filigree, verdigris, finials and a Resonance jewel each,
   turning once every 12 s about the upright, pinned on the stem above and the bob's axle below (the outer gimbal).
@@ -81,7 +81,24 @@ shut and it lunges as the shove lands), lightning_call (the storm gathers for 1.
 release, summon (B08's 24 beats at 150 bpm, as the reveal scene cuts them) and death (3 s, the slabs torn off and
 falling).
 
-**Planned:**
+**Multipart, on Monster Expansion's parts (#1953, as the Regent's, #890).** The Orrery is a `boss/parts/PartedBoss`:
+Monster Expansion's part hitboxes ride the model's bones, posed on the server from the same geo and animation files
+the client draws. Its idle runs on the world clock on both sides (`BossParts` on the server, `WorldClockController` on
+the client), so the spinning ring's and the orbiting planets' hitboxes stand where they are drawn, and each move's clip
+plays on the hitboxes on the same cue as on the clients.
+
+| Hitbox (bone) | Zone | Hitzone | Breaks at (share of max health, whole hits) | Once broken |
+| --- | --- | --- | --- | --- |
+| `glass` | the storm glass | 1.5 (a weak spot) | never | |
+| `bob` | the plumb bob | 1.0, the low target | never | |
+| `segment_0` to `segment_7` | each slab of the gale ring | 0.6 (brass) | 2.5% each | it tears off and its hitbox goes; every gust loses its share, down to 40% with the ring bare |
+| `planet_a`, `planet_b` | the arm planets | 0.8 | 5% each | it snaps off; at half health only the planets left fly loose, so a planet broken first shortens the planets' shield or skips it |
+
+At the release both planets' hitboxes leave the arms. A blow on its own box whose line (your aim, an arrow's flight)
+runs through a hitbox lands on that part, so the glass inside the body box can be hit. Other hits on the box count as
+plain. Lightning never hurts it, and the planets' shield (a fifth of the damage) applies to part hits too.
+
+**Planned (before the GeckoLib model; the parts above replace the `PartEntity` bob and the ring's "no hitbox"):**
 
 **Silhouette:** a brass armillary sphere almost 6 blocks across. A spinning outer ring with eight canvas sails turns it
 into a sky windmill. A wind vane rides on top and a plumb bob hangs underneath, and both point the way the next gust

@@ -661,6 +661,7 @@
   "exile_core.cmd.background_taken": "Your background is already chosen, or there is no such background",
   "exile_core.cmd.background_chosen": "You arrive at Landfall as a %s",
   "exile_core.sleepers.button": "Sleepers",
+  "exile_core.sleepers.edit_look": "Change look",
   "exile_core.sleepers.title": "The Wake Hall register",
   "exile_core.sleepers.slots": "%s of %s pods",
   "exile_core.sleepers.col.name": "Name",

@@ -11,9 +11,14 @@ import software.bernie.geckolib.model.DefaultedEntityGeoModel;
  * The Gale Orrery's GeckoLib model ({@code geo/entity/gale_orrery.geo.json}, built by {@code tools/textures/bosses.py}).
  * The weathervane turns to point the way the next gust will shove ({@link GaleOrreryEntity#vaneYaw}, on top of its
  * clips' flutter, which key the vane every frame), the gale ring's lips glow through a gust's tell, the planets leave
- * their arms once the release has thrown them, and lightning shows in the storm glass as a strike lands.
+ * their arms once the release has thrown them, and lightning shows in the storm glass as a strike lands. A slab or
+ * planet broken off its part hitbox ({@link BossWear}) is no longer drawn.
  */
 public class GaleOrreryGeoModel extends DefaultedEntityGeoModel<GaleOrreryEntity> {
+    private static final int SLABS = 8;
+    /** Its breakable zones (boss/parts, #1953): the gale ring's eight slabs and the two planets. */
+    private static final String[] ZONES = {"segment_0", "segment_1", "segment_2", "segment_3", "segment_4",
+            "segment_5", "segment_6", "segment_7", "planet_a", "planet_b"};
     public GaleOrreryGeoModel() {
         super(ResourceLocation.fromNamespaceAndPath(ExileFrontier.MOD_ID, "gale_orrery"));
     }
@@ -27,9 +32,17 @@ public class GaleOrreryGeoModel extends DefaultedEntityGeoModel<GaleOrreryEntity
         float turn = Mth.wrapDegrees(body - orrery.vaneYaw(partial)) * Mth.DEG_TO_RAD;
         getBone("vane").ifPresent(b -> b.setRotY(b.getRotY() + turn));
         getBone("gale_edges").ifPresent(b -> b.setHidden(!orrery.gustTold()));
-        boolean loose = orrery.planetsLoose();
-        getBone("planet_a").ifPresent(b -> b.setHidden(loose));
-        getBone("planet_b").ifPresent(b -> b.setHidden(loose));
+        // A slab or planet broken off is simply gone (no stump); a slab's glowing lip goes with it.
+        BossWear.apply(this, orrery.parts(), ZONES);
+        for (int i = 0; i < SLABS; i++) {
+            // Set both ways every frame: the model's bones are shared by every Orrery drawn.
+            boolean gone = orrery.parts().wear("segment_" + i) >= 3;
+            getBone("edge_" + i).ifPresent(b -> b.setHidden(gone));
+        }
+        if (orrery.planetsLoose()) {
+            getBone("planet_a").ifPresent(b -> b.setHidden(true));
+            getBone("planet_b").ifPresent(b -> b.setHidden(true));
+        }
         getBone("lightning").ifPresent(b -> b.setHidden(!orrery.flashing()));
     }
 }
