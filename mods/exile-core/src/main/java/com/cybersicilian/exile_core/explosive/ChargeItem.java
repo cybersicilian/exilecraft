@@ -10,6 +10,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
@@ -17,6 +18,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ProjectileItem;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 
 /**
@@ -44,12 +46,31 @@ public final class ChargeItem extends Item implements ProjectileItem {
         if (!level.isClientSide) {
             ThrownCharge charge = new ThrownCharge(level, player, held);
             charge.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0F, ChargeTable.speed(kind), 1.0F);
+            if (player.isShiftKeyDown() && Defusing.has(player, Defusing.FUSE_LORE)) charge.setFuse(charge.fuse() / 2);   // a short fuse
             level.addFreshEntity(charge);
         }
         player.getCooldowns().addCooldown(this, COOLDOWN);
         player.awardStat(Stats.ITEM_USED.get(this));
         held.consume(1, player);
         return InteractionResultHolder.sidedSuccess(held, level.isClientSide());
+    }
+
+    /**
+     * Siegecraft's Mines: sneak-used on a block's top, the charge is buried there, lit, waiting for a hostile. Only the
+     * server knows the perk, so the client passes on to a throw; the cooldown set here turns that throw away.
+     */
+    @Override
+    public InteractionResult useOn(UseOnContext ctx) {
+        Player player = ctx.getPlayer();
+        if (ctx.getLevel().isClientSide || player == null || !player.isShiftKeyDown() || ctx.getClickedFace() != Direction.UP
+                || !Defusing.has(player, Defusing.MINES)) return InteractionResult.PASS;
+        player.getCooldowns().addCooldown(this, COOLDOWN);
+        ThrownCharge mine = new ThrownCharge(ctx.getLevel(), player, ctx.getItemInHand());
+        mine.bury(ctx.getClickedPos());
+        ctx.getLevel().addFreshEntity(mine);
+        ctx.getLevel().playSound(null, ctx.getClickedPos(), SoundEvents.ROOTED_DIRT_PLACE, SoundSource.PLAYERS, 1.0F, 0.8F);
+        ctx.getItemInHand().consume(1, player);
+        return InteractionResult.CONSUME;
     }
 
     @Override

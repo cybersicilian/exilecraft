@@ -199,7 +199,9 @@ land, else its seat-holding vassal's capital), so the roads follow each season's
 roads between towns of two realms, still open by reach, and toll posts stand where those cross. The history lays the
 same roads as sites (step 14, `Places`, Java and Rust, [#1949](https://github.com/cybersicilian/exilecraft/issues/1949)):
 a barony's settled lands feed its seat and the seats their liege's, a road or bridge at every land crossing on the way.
-Left: no paved road over open sea in play ([#1950](https://github.com/cybersicilian/exilecraft/issues/1950)).
+No road is paved over open sea ([#1950](https://github.com/cybersicilian/exilecraft/issues/1950)): a route that
+crosses more than 48 blocks of water at a stretch is a sea lane, which boats carry once both towns could lay a road
+(no dock needed), so an island town stays joined to its realm; a road a player charts across counts as a road.
 
 ### R4. The world turn (L): *(the stage)*
 

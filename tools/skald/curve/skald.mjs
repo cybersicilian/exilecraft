@@ -273,6 +273,61 @@ function* $gen_ir_patch_ask(_o_0, _base_0, _k_0) {
   }
 }
 
+function $ir_ends($0) {
+  if (run_depth > 1023) {
+    return run_deep($gen_ir_ends($0));
+  }
+  run_depth++;
+  try {
+    for (;;) {
+      {
+        const _f_0 = $0;
+        if (_f_0.$ === "Ending") {
+          return 1;
+        } else if (_f_0.$ === "Lapse") {
+          return 0;
+        } else if (_f_0.$ === "Beat") {
+          const _next_0 = _f_0["next"];
+          $0 = _next_0;
+          continue;
+        } else {
+          const _left_0 = _f_0["left"];
+          const _right_0 = _f_0["right"];
+          const _x_0 = $$ir_ends(_left_0);
+          const _x_1 = $$ir_ends(_right_0);
+          return nat_chk(_x_0 + _x_1);
+        }
+      }
+    }
+  }
+  finally {
+    run_depth--;
+  }
+}
+
+function* $gen_ir_ends($0) {
+  for (;;) {
+    {
+      const _f_0 = $0;
+      if (_f_0.$ === "Ending") {
+        return 1;
+      } else if (_f_0.$ === "Lapse") {
+        return 0;
+      } else if (_f_0.$ === "Beat") {
+        const _next_0 = _f_0["next"];
+        $0 = _next_0;
+        continue;
+      } else {
+        const _left_0 = _f_0["left"];
+        const _right_0 = _f_0["right"];
+        const _x_0 = (yield $gen_ir_ends(_left_0));
+        const _x_1 = (yield $gen_ir_ends(_right_0));
+        return nat_chk(_x_0 + _x_1);
+      }
+    }
+  }
+}
+
 function $ir_ask(_f_0, _id_0) {
   if (run_depth > 1023) {
     return run_deep($gen_ir_ask(_f_0,_id_0));
@@ -373,6 +428,7 @@ function $Cmp_is_eq(_c_0) {
 const $$ir_eval = $ir_eval;
 const $$Nat_is_eq = $Nat_is_eq;
 const $$ir_patch_ask = $ir_patch_ask;
+const $$ir_ends = $ir_ends;
 const $$ir_ask = $ir_ask;
 
 // ABI
@@ -517,9 +573,10 @@ function abi_data(abi, t0, v0, at) {
   }
 }
 
-const ABI = {"families":[{"k":"ir:Cond","ts":"CurveCond","params":[],"ctrs":[{"tag":"Fact","fields":[["id",{"$":"nat"}]]},{"tag":"Not","fields":[["c",{"$":"ref","fam":0,"args":[]}]]},{"tag":"All","fields":[["a",{"$":"ref","fam":0,"args":[]}],["b",{"$":"ref","fam":0,"args":[]}]]},{"tag":"Any","fields":[["a",{"$":"ref","fam":0,"args":[]}],["b",{"$":"ref","fam":0,"args":[]}]]}]},{"k":"ir:Facts","ts":"CurveFacts","params":[],"ctrs":[{"tag":"Known","fields":[["id",{"$":"nat"}],["v",{"$":"ref","fam":2,"args":[]}],["rest",{"$":"ref","fam":1,"args":[]}]]},{"tag":"End","fields":[]}]},{"k":"ir:Tri","ts":"CurveTri","params":[],"ctrs":[{"tag":"Yes","fields":[]},{"tag":"No","fields":[]},{"tag":"Dunno","fields":[]}]},{"k":"ir:Over","ts":"CurveOver","params":[],"ctrs":[{"tag":"Base0","fields":[]},{"tag":"Set","fields":[["k",{"$":"nat"}],["v",{"$":"u32"}],["rest",{"$":"ref","fam":3,"args":[]}]]}]}],"exports":[{"key":"ir:eval","params":[["c",{"$":"ref","fam":0,"args":[]}],["f",{"$":"ref","fam":1,"args":[]}]],"ret":{"$":"ref","fam":2,"args":[]}},{"key":"ir:patch_ask","params":[["o",{"$":"ref","fam":3,"args":[]}],["base",{"$":"u32"}],["k",{"$":"nat"}]],"ret":{"$":"u32"}}]};
+const ABI = {"families":[{"k":"ir:Cond","ts":"CurveCond","params":[],"ctrs":[{"tag":"Fact","fields":[["id",{"$":"nat"}]]},{"tag":"Not","fields":[["c",{"$":"ref","fam":0,"args":[]}]]},{"tag":"All","fields":[["a",{"$":"ref","fam":0,"args":[]}],["b",{"$":"ref","fam":0,"args":[]}]]},{"tag":"Any","fields":[["a",{"$":"ref","fam":0,"args":[]}],["b",{"$":"ref","fam":0,"args":[]}]]}]},{"k":"ir:Facts","ts":"CurveFacts","params":[],"ctrs":[{"tag":"Known","fields":[["id",{"$":"nat"}],["v",{"$":"ref","fam":2,"args":[]}],["rest",{"$":"ref","fam":1,"args":[]}]]},{"tag":"End","fields":[]}]},{"k":"ir:Tri","ts":"CurveTri","params":[],"ctrs":[{"tag":"Yes","fields":[]},{"tag":"No","fields":[]},{"tag":"Dunno","fields":[]}]},{"k":"ir:Over","ts":"CurveOver","params":[],"ctrs":[{"tag":"Base0","fields":[]},{"tag":"Set","fields":[["k",{"$":"nat"}],["v",{"$":"u32"}],["rest",{"$":"ref","fam":3,"args":[]}]]}]},{"k":"ir:Flow","ts":"CurveFlow","params":[],"ctrs":[{"tag":"Ending","fields":[["id",{"$":"nat"}]]},{"tag":"Lapse","fields":[]},{"tag":"Beat","fields":[["id",{"$":"nat"}],["next",{"$":"ref","fam":4,"args":[]}]]},{"tag":"Choice","fields":[["left",{"$":"ref","fam":4,"args":[]}],["right",{"$":"ref","fam":4,"args":[]}]]}]}],"exports":[{"key":"ir:eval","params":[["c",{"$":"ref","fam":0,"args":[]}],["f",{"$":"ref","fam":1,"args":[]}]],"ret":{"$":"ref","fam":2,"args":[]}},{"key":"ir:patch_ask","params":[["o",{"$":"ref","fam":3,"args":[]}],["base",{"$":"u32"}],["k",{"$":"nat"}]],"ret":{"$":"u32"}},{"key":"ir:ends","params":[["f",{"$":"ref","fam":4,"args":[]}]],"ret":{"$":"nat"}}]};
 
 export default abi_bind(ABI, {
   "ir:eval": (...a) => run_loop($ir_eval(...a)),
   "ir:patch_ask": (...a) => run_loop($ir_patch_ask(...a)),
+  "ir:ends": (...a) => run_loop($ir_ends(...a)),
 });

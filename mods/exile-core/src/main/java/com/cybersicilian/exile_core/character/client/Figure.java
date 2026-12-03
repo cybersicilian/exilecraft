@@ -131,9 +131,9 @@ final class Figure {
         cell(g, PORTRAITS.computeIfAbsent(species, Draft.kit()::portrait), Draft.kit().form(species).build(), View.PORTRAIT, x, y, 16, 16);
     }
 
-    /** A character's own face, {@code size} pixels square: the world and server lists' slots ({@link SlotStrip}). */
-    static void face(GuiGraphics g, Appearance look, String species, int x, int y, int size) {
-        cell(g, look, Draft.kit().form(species).build(), View.PORTRAIT, x, y, size, size);
+    /** A character standing whole in a cell {@code h} pixels tall: the world and server lists' cards ({@link SlotStrip}). */
+    static void standing(GuiGraphics g, Appearance look, String species, int x, int y, int w, int h) {
+        cell(g, look, Draft.kit().form(species).build(), View.BODY, x, y, w, h);
     }
 
     /** The portraits are the kit's: forgotten when it reloads. */

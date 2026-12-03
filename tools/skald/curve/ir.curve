@@ -53,13 +53,55 @@ def eval(c: Cond, +f: Facts) -> Tri:
     case All{a, b}: and3(eval(a, f), eval(b, f))
     case Any{a, b}: or3(eval(a, f), eval(b, f))
 
+# Learning facts (L2): a step keeps a value or learns one; only Dunno moves.
+type Step is Data:
+  Keep{}
+  Learn{v: Tri}
+
+def refine(x: Tri, s: Step) -> Tri:
+  match x:
+    case Yes{}: Yes{}
+    case No{}: No{}
+    case Dunno{}:
+      match s:
+        case Keep{}: Dunno{}
+        case Learn{v}: v
+
+type Steps is Data:
+  Stop{}
+  Next{s: Step, rest: Steps}
+
+# Refines each known value by the step beside it; past the last step, keeps the rest.
+def learn(+f: Facts, +ss: Steps) -> Facts:
+  match f ss:
+    case End{} _: End{}
+    case Known{+i, +v, +rest} Stop{}: Known{i, v, rest}
+    case Known{+i, +v, +rest} Next{+s, +more}: Known{i, refine(v, s), learn(rest, more)}
+
+# Information order: Dunno is below everything; Yes and No only below themselves.
+def le(x: Tri, y: Tri) -> Bool:
+  match x y:
+    case Dunno{} _: True{}
+    case Yes{} Yes{}: True{}
+    case Yes{} _: False{}
+    case No{} No{}: True{}
+    case No{} _: False{}
+
 # A bounded flow vocabulary: a beat continues, a choice holds roads, an ending
-# or lapse terminates. P0 does not yet prove reachability or evaluate flow.
+# or lapse terminates. P0 counts endings (`ends`); reachability laws come in P2.
 type Flow is Data:
   Ending{id: Nat}
   Lapse{}
   Beat{id: Nat, next: Flow}
   Choice{left: Flow, right: Flow}
+
+# The endings a flow can reach; a quest that offers a choice needs two.
+def ends(f: Flow) -> Nat:
+  match f:
+    case Ending{id}: 1n
+    case Lapse{}: 0n
+    case Beat{id, next}: ends(next)
+    case Choice{left, right}: Nat.add(ends(left), ends(right))
 
 # Overlay lookup: first replacement for a key wins; Base0 keeps base value.
 type Over is Data:

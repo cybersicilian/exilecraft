@@ -205,16 +205,21 @@ public final class CharacterNet {
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
-    /** The door's answer: whoever was awake, a kept sleeper by id, or a new character. */
-    public record Arrival(SleeperArrival.Choice choice) implements CustomPacketPayload {
+    /**
+     * The door's answer: whoever was awake, a kept sleeper by id, or a new character; and the characters deleted from
+     * the lists since the last join ({@code retire}).
+     */
+    public record Arrival(SleeperArrival.Choice choice, List<UUID> retire) implements CustomPacketPayload {
         public static final Type<Arrival> TYPE = payloadType("arrival");
         public static final StreamCodec<FriendlyByteBuf, Arrival> CODEC = StreamCodec.of((b, a) -> {
             b.writeEnum(a.choice.kind());
             b.writeBoolean(a.choice.sleeper() != null);
             if (a.choice.sleeper() != null) b.writeUUID(a.choice.sleeper());
+            b.writeCollection(a.retire, (buf, id) -> buf.writeUUID(id));
         }, b -> {
             SleeperArrival.Kind kind = b.readEnum(SleeperArrival.Kind.class);
-            return new Arrival(new SleeperArrival.Choice(kind, b.readBoolean() ? b.readUUID() : null));
+            SleeperArrival.Choice choice = new SleeperArrival.Choice(kind, b.readBoolean() ? b.readUUID() : null);
+            return new Arrival(choice, b.readList(buf -> buf.readUUID()));
         });
 
         @Override
@@ -246,7 +251,7 @@ public final class CharacterNet {
                 r.playToClient(RegisterView.TYPE, RegisterView.CODEC, (msg, ctx) -> {});
             }
             r.configurationToServer(Arrival.TYPE, Arrival.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
-                if (ctx.listener() instanceof ServerCommonPacketListenerImpl door) SleeperArrival.answered(door.getOwner().getId(), msg.choice);
+                if (ctx.listener() instanceof ServerCommonPacketListenerImpl door) SleeperArrival.answered(door.getOwner().getId(), msg.choice, msg.retire);
                 ctx.finishCurrentTask(SleeperArrival.Task.TYPE);
             }));
             r.playToServer(Ask.TYPE, Ask.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
