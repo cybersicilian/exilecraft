@@ -187,7 +187,9 @@ public final class WorkshopTableBlockEntity extends BlockEntity implements RackH
         if (!be.held.tick()) return;
         Batch b = be.held;
         be.held = null;
-        for (ItemStack s : b.finish(sl)) Block.popResourceFromFace(level, pos, Direction.UP, s);
+        List<ItemStack> made = b.finish(sl);
+        Cue.made(sl, pos, made);   // what the batch made pops up over the table, then drops out on top
+        for (ItemStack s : made) Block.popResourceFromFace(level, pos, Direction.UP, s);
         level.playSound(null, pos, SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS, 0.4f, 1.4f);
         Cue.done(sl, pos);
         be.setChanged();

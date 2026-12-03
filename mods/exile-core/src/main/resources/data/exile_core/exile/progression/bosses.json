@@ -153,6 +153,16 @@
       "change": "keep"
     },
     {
+      "id": "exile_frontier:depleted_resonance_cluster",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:depleted_resonance_crystal",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_frontier:descent_gate",
       "act": 4,
       "change": "hide"

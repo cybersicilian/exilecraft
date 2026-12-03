@@ -38,6 +38,8 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
  *       share given, tinted for what it measures (heat, fill, fuel, progress), with the thing it holds in its face.
  *       No numbers: exact figures live in the Ledger and in tooltips.</li>
  *   <li>{@link #done} and {@link #took}: it worked. Sounds and particles every nearby player shares.</li>
+ *   <li>{@link #made}: a station made something. The pieces lift and gather over it and what they made pops up
+ *       there ({@link Made}); everyone near sees it.</li>
  *   <li>{@link #spent}: you are too tired (out of calories). A stomach growl and the calorie bar shudders.</li>
  * </ul>
  * Refusals and glances go only to the player who acted; successes are heard by everyone near. The client side is
@@ -97,6 +99,7 @@ public final class Cue {
             Words.register(r);
             Talk.register(r);
             Marks.init(r);
+            Made.register(r);
         });
         CueCommand.init();
         Marks.listen();
@@ -185,6 +188,22 @@ public final class Cue {
         level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.7f, 1.3f);
         motes(level, Vec3.atCenterOf(pos).add(0, 0.4, 0), ParticleTypes.WAX_OFF, 6, 0.3);
     }
+
+    /**
+     * Something was made on this block: each piece lifts from where it lay and they gather over the block, then what
+     * they made pops up there and is gone (several burst outward). The station still plays its own sound.
+     */
+    public static void made(ServerLevel level, BlockPos pos, List<Made.Piece> from, List<ItemStack> made) {
+        Made.show(level, over(pos), from, made);
+    }
+
+    /** Something was made from things out of sight (crates, storage): only the popup of what it made. */
+    public static void made(ServerLevel level, BlockPos pos, List<ItemStack> made) {
+        Made.show(level, over(pos), List.of(), made);
+    }
+
+    /** Where a station's pieces meet and its made things pop up: a little over the block's top. */
+    static Vec3 over(BlockPos pos) { return Vec3.atBottomCenterOf(pos).add(0, 1.4, 0); }
 
     /** Something was taken in (a piece set down, a log stacked, a coin paid): a light set-down knock. */
     public static void took(ServerLevel level, BlockPos pos) {

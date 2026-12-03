@@ -1,0 +1,77 @@
+import Base
+
+# Three-valued facts: absent information is unknown, and only Yes opens a gate.
+type Tri is Data:
+  Yes{}
+  No{}
+  Dunno{}
+
+type Cond is Data:
+  Fact{id: Nat}
+  Not{c: Cond}
+  All{a: Cond, b: Cond}
+  Any{a: Cond, b: Cond}
+
+type Facts is Data:
+  Known{id: Nat, v: Tri, rest: Facts}
+  End{}
+
+def not3(x: Tri) -> Tri:
+  match x:
+    case Yes{}: No{}
+    case No{}: Yes{}
+    case Dunno{}: Dunno{}
+
+def and3(x: Tri, y: Tri) -> Tri:
+  match x y:
+    case Yes{} y: y
+    case No{} _: No{}
+    case Dunno{} No{}: No{}
+    case Dunno{} _: Dunno{}
+
+def or3(x: Tri, y: Tri) -> Tri:
+  match x y:
+    case No{} y: y
+    case Yes{} _: Yes{}
+    case Dunno{} Yes{}: Yes{}
+    case Dunno{} _: Dunno{}
+
+def same(b: Bool, v: Tri, rest: Tri) -> Tri:
+  match b:
+    case True{}: v
+    case False{}: rest
+
+def ask(+f: Facts, +id: Nat) -> Tri:
+  match f:
+    case End{}: Dunno{}
+    case Known{+i, +v, +rest}: same(Nat.is_eq(i, id), v, ask(rest, id))
+
+def eval(c: Cond, +f: Facts) -> Tri:
+  match c:
+    case Fact{id}: ask(f, id)
+    case Not{c}: not3(eval(c, f))
+    case All{a, b}: and3(eval(a, f), eval(b, f))
+    case Any{a, b}: or3(eval(a, f), eval(b, f))
+
+# A bounded flow vocabulary: a beat continues, a choice holds roads, an ending
+# or lapse terminates. P0 does not yet prove reachability or evaluate flow.
+type Flow is Data:
+  Ending{id: Nat}
+  Lapse{}
+  Beat{id: Nat, next: Flow}
+  Choice{left: Flow, right: Flow}
+
+# Overlay lookup: first replacement for a key wins; Base0 keeps base value.
+type Over is Data:
+  Base0{}
+  Set{k: Nat, v: U32, rest: Over}
+
+def pick(b: Bool, v: U32, rest: U32) -> U32:
+  match b:
+    case True{}: v
+    case False{}: rest
+
+def patch_ask(+o: Over, +base: U32, +k: Nat) -> U32:
+  match o:
+    case Base0{}: base
+    case Set{+i, +v, +rest}: pick(Nat.is_eq(i, k), v, patch_ask(rest, base, k))

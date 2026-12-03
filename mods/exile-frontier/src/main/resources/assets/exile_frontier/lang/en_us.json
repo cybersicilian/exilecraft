@@ -303,8 +303,11 @@
   "ziggurat_theme.exile_frontier.ember_court": "the Ember Court",
   "ziggurat_theme.exile_frontier.storm_court": "the Storm Court",
   "command.exile_frontier.ziggurat.raise": "Raising ziggurat %s at %s, %s",
-  "command.exile_frontier.ziggurat.info": "Ziggurat %s at %s %s %s: %s, reached floor %s, cleared %s, party of %s",
+  "command.exile_frontier.ziggurat.info": "Ziggurat %s at %s %s %s: %s, reached floor %s, cleared %s, party of %s; %s monsters and %s wards on the floor in play",
   "command.exile_frontier.ziggurat.none": "No ziggurat has been found yet",
+  "command.exile_frontier.ziggurat.visit": "Floor %s, at %s %s %s",
+  "command.exile_frontier.ziggurat.not_in_play": "No floor of this ziggurat is in play: seal its gate first",
+  "command.exile_frontier.ziggurat.cleared": "Floor %s cleared",
   "block.exile_frontier.glyph_tile": "Glyph Tile",
   "block.exile_frontier.sinking_sand": "Sinking Sand",
   "block.exile_frontier.trial_plate": "Trial Plate",
@@ -761,5 +764,7 @@
   "exile_frontier.adv.wither.radiance": "Light, refined",
   "exile_frontier.adv.wither.radiance.desc": "A compound that can't decide what colour it is, charged in a mixer until it chooses. What comes out glows by itself, and a wall cased in it needs no lamp.",
   "exile_frontier.adv.wither.wither_falls": "The Wither",
-  "exile_frontier.adv.wither.wither_falls.desc": "Three heads on a body of sand that screams. It breaks stone, it rots what it touches, and it doesn't stop."
+  "exile_frontier.adv.wither.wither_falls.desc": "Three heads on a body of sand that screams. It breaks stone, it rots what it touches, and it doesn't stop.",
+  "block.exile_frontier.depleted_resonance_crystal": "Depleted Resonance Crystal",
+  "block.exile_frontier.depleted_resonance_cluster": "Depleted Resonance Cluster"
 }

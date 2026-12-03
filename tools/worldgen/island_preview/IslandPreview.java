@@ -11,7 +11,8 @@ import java.util.Random;
  * changes how it uses the shape.
  *
  * <p>Arguments: seed, radius, depth (share of the radius), kind (island, lake or minor), output file. Codes: 0 air,
- * 1 top, 2 soil, 3 stone, 4 water, 5 bed, 6 brick, 7 copper, 8 andesite, 9 tuff, 10 roots, 11 vine, 18 glow berries.
+ * 1 top, 2 soil, 3 stone, 4 water, 5 bed, 6 brick, 7 copper, 8 andesite, 9 tuff, 10 roots, 11 vine, 12 oxidized copper,
+ * 13 grate, 14 wood, 18 glow berries.
  */
 public final class IslandPreview {
     private static final int[] STRATA = {3, 3, 8, 3, 3, 9};
@@ -178,28 +179,73 @@ public final class IslandPreview {
         return in ? g[x][y][z] : -1;
     }
 
-    /** The aerie's mass as Aerie builds it: brick walls, a copper ceiling and a hipped roof, the rod on top. */
+    /**
+     * The aerie's mass as Aerie builds it, door to +z: the brick hall with copper corners and grate windows under its
+     * hipped roof, the lookout tower behind it with its deck, railing and own little roof, the rod on top.
+     */
     private static void aerie(byte[][][] g, int hx, int fy, int hz) {
+        int tz = -4;
         for (int x = -4; x <= 4; x++) {
-            for (int z = -4; z <= 4; z++) {
-                int ring = Math.max(Math.abs(x), Math.abs(z));
-                for (int y = 1; y <= 10; y++) {
+            for (int z = -6; z <= 5; z++) {
+                for (int y = 1; y <= 16; y++) {
                     set(g, hx + x, fy + y, hz + z, 0);
                 }
-                if (ring <= 3) {
+                boolean tower = Math.abs(x) <= 1 && z >= tz - 1 && z <= tz + 1;
+                int ring = Math.max(Math.abs(x), Math.abs(z));
+                if (ring <= 3 || tower) {
                     set(g, hx + x, fy, hz + z, 6);
+                }
+                if (ring <= 3) {
                     set(g, hx + x, fy + 5, hz + z, 7);
                 }
                 if (ring == 3) {
                     for (int y = 1; y <= 4; y++) {
-                        boolean door = z == 3 && x == 0 && y <= 2;
-                        set(g, hx + x, fy + y, hz + z, door ? 0 : Math.abs(x) == 3 && Math.abs(z) == 3 ? 7 : 6);
+                        boolean corner = Math.abs(x) == 3 && Math.abs(z) == 3;
+                        boolean window = (y == 2 || y == 3) && (Math.abs(x) == 3 ? Math.abs(z) == 1 : Math.abs(x) == 2);
+                        set(g, hx + x, fy + y, hz + z, x == 0 && y <= 2 ? (z > 0 ? 14 : 0) : corner ? 7 : window ? 13 : 6);
                     }
                 }
-                set(g, hx + x, fy + (ring == 4 ? 5 : 9 - ring), hz + z, 7);
+                if (ring <= 4 && !tower) {
+                    boolean outer = ring >= 3;
+                    set(g, hx + x, fy + (ring == 4 ? 5 : 9 - ring), hz + z, outer ? 7 : 12);
+                }
             }
         }
-        set(g, hx, fy + 10, hz, 7);
+        set(g, hx, fy + 9, hz, 12);
+        for (int x = -1; x <= 1; x++) {
+            for (int z = tz - 1; z <= tz + 1; z++) {
+                for (int y = 1; y <= 9; y++) {
+                    int c;
+                    if (x == 0 && z == tz) {
+                        c = 14;
+                    } else if (x == 0 && z == tz + 1 && y <= 2) {
+                        c = 0;
+                    } else if (Math.abs(x) == 1 && z != tz) {
+                        c = 7;
+                    } else {
+                        c = (y == 4 || y == 7) && !(x == 0 && z == tz + 1) ? 13 : 6;
+                    }
+                    set(g, hx + x, fy + y, hz + z, c);
+                }
+            }
+        }
+        for (int x = -2; x <= 2; x++) {
+            for (int z = tz - 2; z <= tz + 2; z++) {
+                int ring = Math.max(Math.abs(x), Math.abs(z - tz));
+                set(g, hx + x, fy + 10, hz + z, ring == 0 ? 14 : ring == 1 ? 7 : 6);
+                if (ring == 2) {
+                    set(g, hx + x, fy + 11, hz + z, 13);
+                    if (Math.abs(x) == 2 && Math.abs(z - tz) == 2) {
+                        set(g, hx + x, fy + 12, hz + z, 13);
+                    }
+                    set(g, hx + x, fy + 13, hz + z, 7);
+                } else if (ring == 1) {
+                    set(g, hx + x, fy + 14, hz + z, 12);
+                }
+            }
+        }
+        set(g, hx, fy + 15, hz + tz, 12);
+        set(g, hx, fy + 16, hz + tz, 7);
     }
 
     private static void set(byte[][][] g, int x, int y, int z, int c) {

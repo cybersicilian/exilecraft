@@ -4635,7 +4635,7 @@ strap on logs, a strap block takes its place so rails turn up only where the pla
 - **Log Strap** (`exile_wilderness:log_strap`, Act 0, two cordage by hand, three straps). Two cords lashed flat over a
   sturdy top, along a horizontal axis. Every structure piece, from any mod, that lays a flat straight rail on a log
   (`#minecraft:logs`) gets a strap there instead (`LogStraps`, applied after the piece's processors by
-  `LogStrapTemplateMixin`). A scan of the pack's structure NBT found 87 templates holding both rails and logs: Trek (43, its pillager-outpost log piles among
+  `StructureMotifsMixin`; since #1864 one of the structure motifs). A scan of the pack's structure NBT found 87 templates holding both rails and logs: Trek (43, its pillager-outpost log piles among
   them), Moog's Voyager Structures, Create: LTAB, Goety, Abridged, Alex's Caves, Explorify, Additional Structures,
   Integrated Aether, TLC, Incendium. Rails on anything else (planks, stone, gravel: real track) stay rails. Rails in
   loot tables are left alone: they are mining loot with a use.
@@ -5194,10 +5194,16 @@ etc." Calls made with defaults (design: `docs/welkin.md`, "Floating islands"):
    (`IslandShape`): an outline stretched up to 1.3 along a heading and bent into bays, one piece with no stray columns;
    a top that rolls on a dome off the centre and falls to the rim; an underside of a rounded mass and a few hanging
    lobes, rough in blobs, never spikes; rock in warped bands (stone, andesite, tuff; terracotta bands in badlands); a
-   lake in a basin whose stream meanders down a valley to one lip; the aerie on a level pad under a hipped roof of
-   copper stairs; islets set just off the rim, a little lower. Grassy islands are *overgrown*: vine curtains down the
+   lake in a basin whose stream meanders down a valley to one lip; the aerie on a level pad: a hall under a hipped roof
+   of copper stairs and a lookout tower climbed by ladder to a railed deck (2026-12-02); islets set just off the rim, a little lower. Grassy islands are *overgrown*: vine curtains down the
    rim, hanging roots under the soil, now and then glow berries under the rock (palette data, `overgrown`). Major
    islands float from level 350 (sky lakes 340), as the deeper undersides still clear 304.
+10. **Waterfalls end in the air** (2026-12-02). Ian: "Waterfalls off of welkins should disappear after a set height so
+    they don't fall infinitely into the cloud layer." A fall in the Welkin runs 48 blocks and never below 320 (where
+    the sea's fog thins), then stops and breathes mist at its foot. Its foot spreads nowhere, so the column ends
+    clean, not in a sheet. Any flowing fluid stops so; only water mists. Numbers in `sky/welkin.json` (`falls`).
+    Options: end at a fixed height only (short falls off low islands, long ones off high); fade the column (blocks
+    can't fade). Applied: the drop and a floor together.
 
 ## Characters: sleepers and the creation sheet (#1643; 2026-12-01)
 
@@ -5283,10 +5289,11 @@ what the geography holds):
    peak's name from the overworld's geography (the region's named peak, else a peak name in the region's voice), and
    recorded on discovery like any landmark. A landmark structure's `summit` field does the siting, so any kind can
    stand on summits.
-2. **Summit cairn: verb *summit*.** Dry stone, a flag, a sign with the name and height, and the Summit Register (a
+2. **Summit cairn: verb *summit*.** Dry stone heaped in a cone (2026-12-02: stepped courses, not a box), a flag, a sign with the name and height, and the Summit Register (a
    writable book a party signs: the pack is played multiplayer). No loot beyond it: reaching the top is the reward.
 3. **Storm-watch: verb *call*.** The Artificers' sky-reading post, only on summits broad enough for the Gale Orrery,
-   with its rod up: the world shows where to hold the Storm Lens. No loot, no lore text. The Orrery's own rules are
+   with its rod up: the world shows where to hold the Storm Lens. Its pin footings, a fallen armillary ring and
+   wind-breaks lay out the Orrery's arena (2026-12-02). No loot, no lore text. The Orrery's own rules are
    unchanged.
 4. **Life from mobs we already have.** Goats, snow leopards and bald eagles on the peaks, pegasi and eagles on the
    Sky Isles: their mountain spawns carried up, no new mobs or materials.
@@ -5332,8 +5339,16 @@ sea"):
    here (the biome never rains). Flashes are light and sound; the hazard is the pack's existing lightning-seeks-metal
    rule, which a player sees coming (the flashes) and answers as below. Options: WS&T in the Welkin (its storms are
    overworld-shaped and cost particles); real strikes on peaks (fires, unfair hits). Applied: our own light cells.
-4. **Not done here:** the cloud sea darkening under a thunderhead in the client (#1679); the feel and rates in a
-   client (#1672). A climbers' refuge structure stays out: any built room is the refuge.
+4. **Not done here:** the feel and rates in a client (#1672). A climbers' refuge structure stays out: any built room
+   is the refuge.
+5. **The storms show on the sea, both ways** (#1679; 2026-12-02). Ian: "I would also like to be able to see rain and
+   thunderstorms from the other side of the welkin." The server sends each Welkin player the weather within 1,024
+   blocks every two seconds; the client's cloud sea darkens and swells under it. A Welkin thunderhead is a dark swell
+   up to 16 blocks tall. The overworld's storms below (WS&T, same x and z) darken the sea's top: rain grey, thunder
+   darker with lightning glowing inside the cloud and low thunder late by its distance, hail and funnels darkest.
+   Sandstorms and dry fronts show nothing. No particles, no rain drawn above the clouds (rain falls under them).
+   Options: lightning bolts drawn up out of the sea (bolts strike down, not up); real rain in the Welkin (it never
+   rains above the clouds). Applied: the sea's own top, shaded point by point.
 
 ## More of what the history leaves: names, roads, vaults, shrines, camps (#1678; 2026-12-01)
 
@@ -5865,3 +5880,172 @@ Carries out Ian's call of 29 Nov ("great and elder redwoods ... pay their own pe
    the grove's deadfalls too.
 4. **General mechanism:** `exile_core.event.GiantTrees.grown(level, base, footRadius, width, height)` records any giant
    tree a mod grows, from world generation or a sapling. Default call; tune the rate in playtest.
+
+## More to find in the Welkin: sixteen structures (#1635, #1672; 2026-12-02)
+
+Ian, 2 Dec: "We need more structure options please", then "We need at least a dozen options". Calls made with
+defaults (design: `docs/welkin.md`, "What stands on the islands" and "Summits"):
+
+1. **Thirteen new, sixteen in all.** Major islands draw one of six buildings: lookout aerie, fallen aerie, pegasus
+   mews, glasshouse, airship wreck, Aether gate. Sky lakes get a boathouse or a drowned dome. Islets level enough get
+   a plank bridge. Three minor islands in ten get a climbers' scaffold. Summits draw one of six: cairn, storm-watch,
+   signal beacon, eyrie, trig station, last camp.
+2. **One verb each, from systems we have:** keep watch, search, tame (Mythology's pegasi), gather, salvage (Create and
+   Aeronautics parts), mend (the Aether's portal, which lights only in the Welkin), fish (Tide's tackle), dive, cross,
+   climb, summit, call, signal (vanilla's signal fire), rob (Alex's Mobs' eagles), chart (Charting, as the survey
+   note), recover. No new items, blocks or mechanics; six small loot tables.
+3. **The sky chest on every building**, so Terraria's rule holds whatever stands on a major island. Sky lakes, bare
+   until now, hold one too.
+4. **The storm-watch keeps first claim** on summits (weight 6 of 17); a kind whose summit test fails passes the summit
+   to the next, so the Orrery's posts stay common on broad summits and no summit is left bare.
+5. **The last camp stands only at 600 and up**, in the thin air that is its story.
+6. **The trig station charts as the survey post does**: the same verb on the summits, accepted rather than merged.
+7. **Not taken:** a mooring mast (no mechanic to moor), a summit shrine (the wayside shrine's job), placing Create's
+   kinetic blocks in world generation (the wreck's propeller is a casing and fences). A climbers' refuge stays out (1
+   Dec: any built room is the refuge).
+8. **Old islands keep their aerie** (the plan is saved whole); the new kinds appear in chunks generated from now on.
+   Not yet seen in a client: #1635 (islands) and #1672 (summits).
+
+## Wheelbarrows and carts in towns (2026-12-02)
+
+Ian, 2 Dec: "add basic vehicles like carts and wheelbarrows please, especially in towns". Calls made with defaults
+(`families/vehicles.md` § Wheelbarrows and town yards):
+
+1. **The wheelbarrow is a vehicle, not a block**, on AstikorCarts' drawn-vehicle physics (one mod per job: Astikor
+   already draws the carts), pushed ahead rather than pulled. Act 0, Construction 1, one wheel; eleven woods on one item.
+2. **Its one verb is the tip**: it takes blocks, which chests refuse, and sneak-use at a stockpile shelves the load onto
+   the piles and into their chests. The hand cart hauls more; only the barrow unloads itself.
+3. **Nearby storage is an entity tag** (`#exile_core:mobile_storage`), so new carts join by data.
+4. **Towns park a yard per tier, once**: 1 barrow and 1 hand cart in a hamlet up to 4, 2, 2 supply carts and an animal
+   cart in a city, in the local wood, out of players' sight. Finite (rule 5): never refilled, a taken cart is gone.
+5. **Six trades wheel barrows to work** (farmer, gardener, mason, miner, builder, woodcutter), from data
+   (`workplaces` `"vehicle"`). The barrows carry nothing, so a yard is never a free load of goods.
+6. **Not taken now:** townsfolk drawing hand and supply carts (#1859), a taken yard cart counting as theft (#1860),
+   and cutting Meadow's static wheelbarrow block (#1861; its generated files were open in another session). Not yet
+   seen in a client: #1858.
+
+## Bench shelves (#1862, 2026-12-02)
+
+Ian, 2 Dec: "Things like the workbench should have storage space underneath and show items on their shelves". Calls
+made with defaults:
+
+1. **Every grid bench has one**: the workbench, engineering bench, grand assembly table and Arcana bench share one
+   model (`grid_bench`) and so one shelf. The crafting stump and the prep table have no room under a top: none.
+2. **Six places, a crate's worth** (storage is a premium): three at the front of the bottom board and three on a new
+   step behind it, so the back row shows over the front. Each place holds one stack, standing upright where it lies,
+   with a copy or two behind it as it fills.
+3. **The chest rule holds** (Ian, 2 Dec, asked whether a bench's shelf should take planks and logs: "Keep items
+   only"): items only, blocks go to stockpiles. The benches join `#exile_core:items_only`, so nearby storage and
+   stockpile counts read the shelf.
+4. **Used by pointing, no screen** (#1838): under the top, on any side, is the shelf: what you hold goes on the place
+   you point at, an empty hand takes the nearest stack. The top and its edge stay the grid's (work the recipe, open
+   the rack); the outline shows which part you point at.
+5. **The rack reads the bench's own shelf first**, after your inventory; hoppers and funnels reach it as any container.
+6. **Reusable**: `storage/Shelf` and `storage/Places` (hand put and take, now shared with the ammo stores). Other
+   tables with room underneath can take one: #1863. Not yet seen in a client: #1862.
+
+## The Wake Road, its ruins and a spent geode (#1846, 2026-12-02)
+
+Ian, 2 Dec: "orient a variety of ruins on cart friendly arrangements on the descent from the sunken foundry too, and
+ideally an open facing geode of depleted resonance crystal", on the surface route from the Wake Hall. Calls made with
+defaults:
+
+1. **Cart friendly means AstikorCarts can take it.** The road runs 50 blocks straight on south from the library's apron:
+   paving 3 wide with a verge each side, never more than a slab's step a block (`exile-rules` `CartWay`), cut into the
+   land and built up over it half and half, so it neither tunnels nor stands on a causeway. Headroom under the arch is
+   4.5 blocks.
+2. **Ruins stand beside the road, never on it**, on pads level with it and open to it: four, dealt by the world's seed
+   from a waystation, a cart shed, a wayside shrine and a colonnade, with an arch over the road. They are dressing:
+   one barrel each in the waystation and the shed, no loot tables, no work stations (the Wake Hall hands out no step
+   of the progression).
+3. **Depleted Resonance crystal is scenery.** `exile_frontier:depleted_resonance_crystal` and
+   `depleted_resonance_cluster` mine to themselves and do nothing else: Resonance is the pack's one blue-white glow,
+   and this crystal has given all of it up (slate `spent_resonance` ramp, no glow). The geode is open on the side
+   facing the road: basalt, calcite, crystal, with clusters on the lining.
+4. **Earthworks are shared.** Banks and cuts beside the road and round the pads follow the land on a slope of a block
+   a block (`Earthworks`, used by the Wake Hall's ground too).
+5. New worlds only, as for the Wake Hall: a Foundry that stands isn't rebuilt.
+
+## Structure motifs become real decor (#1864, 2026-12-02)
+
+Ian, 2 Dec, of a tavern loft railed with open spruce trapdoors: "Motifs like this in all structures should use actual
+decorative blocks. Trapdoors, rails, etc. which are frequently used for alternate aesthetic purposes - should be
+reconfigured to the decorative blocks." Calls made with defaults (detail: `docs/worldgen.md`, "Structure motifs"):
+
+1. **Every structure, as placed, no template edited**: one hook after each piece's own processors (the log strap's,
+   now general), so other mods' jars stay as shipped (#602's "swap by processor").
+2. **Five motifs, the clear ones**, picked from a scan of 3,064 templates: open trapdoor over a drop becomes Macaw's
+   balcony rail, flat beside a window Macaw's shutter, a capped fence post Handcrafted's table, stairs with arms
+   Handcrafted's chair or couch, a rail on a log the log strap. Targets are what the decor dedup kept (Handcrafted
+   over Macaw's for seats and tables; Macaw's shutter as its group's base; the balcony, not the stair railing, since
+   it rails a floor's edge).
+3. **Same wood or nothing**: the piece is the source's own wood (Every Compat's copy for a modded wood); a block with
+   no wooden piece (iron and copper trapdoors, stone stairs) keeps its look.
+4. **Ambiguous uses stay** (panelling, awnings, ceiling trapdoors, armless stair chairs, piece-edge railings) until
+   each gets its own call: #1865.
+5. **A config off switch per motif** (`exile_wilderness-motifs.toml`), since no boot has looked at them yet.
+
+## Removed blocks out of structures (#1866, 2026-12-02)
+
+Ian, 2 Dec, after the trapdoor railings (#1864): "Furnaces and crafting benches as well (and other blocks we've removed
+as well) should not appear in structures either and be more finetuned." Calls made with defaults (detail:
+`docs/structure-rewrites.md`):
+
+1. **Every structure, as placed, no template edited**: one more hook after each piece's processors, run before the
+   decor motifs so they read the pack's blocks. This overrides vanilla-rework s1's "furnaces already placed in villages
+   and ruins stay as job-site decor" and the merge notes that let Goety's buildings keep their pine.
+2. **Cut and merged blocks become the ledger's replacement**, one for one, generated from the ledger (1,543 swaps, 61
+   seen in templates). Kept out: blocks that work where they stand (temple-trap pistons, dispensers, observers;
+   spawners; jigsaws; infested stone) and replacements that would break the spot (a sack's or knapsack's loot, a
+   cannon as its mount). The traps stay working until traps of pack parts exist: swapped for Create parts they
+   stopped firing, and Ian had them restored (2 Dec: "Restore working traps"; #1870, #1878).
+3. **"Fine-tuned" means the building picks the station.** A crafting table is the stump of the building's own wood; a
+   furnace in a smithy (anvil, grindstone, smithing table or lava within 4) is the Blast Furnace hearth, in any other
+   room a Candlelight stove of the stone around it, or Farmer's Delight's stove in a plank house; a blast furnace is
+   the hearth; a brewing stand the alchemy bench; cauldrons the Exile cauldron.
+4. **Found stations are found loot** (soft gates): a village kitchen's stove (Act 1) or a smithy's hearth (Act 1) may
+   come early, as vanilla villages' smithing tables did. Not seen in a game yet; code-built pieces wait: #1868.
+
+## Sneak-use verbs win over Carry On ([#1867](https://github.com/cybersicilian/exilecraft/issues/1867), 2026-12-02)
+
+Ian, 2 Dec: "I can't cycle through knapping options because it picks it up to move. I assume this will be the case
+with pottery etc." Carry On lifts any block entity on sneak + use with both hands empty, and it saw the click first.
+Calls made with defaults:
+
+1. **A block's own sneak-use wins.** A block whose sneak-use is a verb of its own goes in the block tag
+   `exile:sneak_use`, and Carry On never lifts it. Each mod lists its own blocks there. Core adds the tag to Carry
+   On's own `carryon:block_blacklist`, so this needs no code and no config edit.
+2. **In the tag now:** the knapping surface, carving, forge workpiece, assembly and gunsmith's vise (Tinkers); clay
+   being formed, the crucible, both cauldrons and the chemist's bench (Core). The crucible and the workpiece lose
+   nothing, since their own sneak-use is already a lift (the crucible's keeps the metal, to pour). The cauldrons were
+   `exile:carry/medium` and can't be carried now: tipping out a brew matters more.
+3. **Storage stays carryable** (Ian, 2 Dec, [#1871](https://github.com/cybersicilian/exilecraft/issues/1871): "Keep carrying"). Jars, crocks and racks had a
+   sneak verb too, so each moved to a gesture Carry On doesn't use. A jar shows its fill dial (what it holds) on
+   every put and take, so it needs no peek. A rack's row opens from an empty place, as before. A brew shelf takes
+   one bottle a use, and a second take of the same place within 10 ticks (a double use, or use held down) takes the
+   rest of it.
+
+## The Welkin's cloud layer replaces the banks; the seam is see-through ([#1887](https://github.com/cybersicilian/exilecraft/issues/1887), 2026-12-02)
+
+Ian, 2 Dec, on seeing the Welkin: "The top of tall mountains have a cloud skybox around them - I would ideally
+actually like it to be the immersive portals type dimension". Offered a card (one tall overworld, recommended; or a
+see-through seam drawing the Welkin over the overworld), he answered Other: "Just have a robust cloud layer, with a
+see-through seam occluded by clouds". Read as: the Welkin stays a dimension (call 1 of "The Welkin" holds); the cloud
+banks give way to one layer over the whole world; inside it you see through the crossing, and the cloud hides only
+where each world stops. This supersedes call 4 of "The Welkin" (banks, whiteout, cross at 280 and 272). Calls made
+with defaults (`docs/welkin.md` § The cloud layer):
+
+1. **One layer over the whole sky.** The underside at 256, broken over the lowlands (about two thirds cloud, a quarter
+   open, drifting east) so the sun and the local sky still show; closed over and round every mountain that reaches it,
+   far enough that no line of sight from under it reaches the overworld's top (0.8 of the render distance plus a
+   chunk). Options were a solid layer everywhere (the lowlands always overcast, the sun never seen) and a layer only
+   over the ranges (the banks' look again, with softer edges).
+2. **Inside the cloud you see 18 blocks**, never a whiteout, and the fog always ends short of where either world
+   stops. No far-side rendering: Exile Portals' window renderer (#1572) is not needed for this seam.
+3. **The crossing moves to the middle of the shared band**: up at 293, down below 290, both inside the cloud and under
+   the sea's top, so the same slope is around you on both sides. The Welkin's floor stays at 272, so no world needs
+   regenerating for it.
+4. **Each face is seen only from its side.** The layer is broken from below and closed from above (the sea at 296), and
+   each sheet fades over 6 blocks as you rise into or out of the cloud.
+5. **Follow-up:** the two copies of the band (272 to 320) may differ in surface and decoration, now visible at the
+   crossing (#1888).

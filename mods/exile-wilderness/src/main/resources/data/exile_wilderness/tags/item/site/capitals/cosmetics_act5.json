@@ -1,0 +1,384 @@
+{
+  "values": [
+    {
+      "id": "botania:cosmetic_alien_antenna",
+      "required": false
+    },
+    {
+      "id": "botania:cosmetic_anaglyph_glasses",
+      "required": false
+    },
+    {
+      "id": "botania:cosmetic_ancient_mask",
+      "required": false
+    },
+    {
+      "id": "botania:cosmetic_black_bowtie",
+      "required": false
+    },
+    {
+      "id": "botania:cosmetic_black_tie",
+      "required": false
+    },
+    {
+      "id": "botania:cosmetic_blue_butterfly",
+      "required": false
+    },
+    {
+      "id": "botania:cosmetic_botanist_emblem",
+      "required": false
+    },
+    {
+      "id": "botania:cosmetic_cat_ears",
+      "required": false
+    },
+    {
+      "id": "botania:cosmetic_clock_eye",
+      "required": false
+    },
+    {
+      "id": "botania:cosmetic_devil_horns",
+      "required": false
+    },
+    {
+      "id": "botania:cosmetic_devil_tail",
+      "required": false
+    },
+    {
+      "id": "botania:cosmetic_eerie_mask",
+      "required": false
+    },
+    {
+      "id": "botania:cosmetic_engineer_goggles",
+      "required": false
+    },
+    {
+      "id": "botania:cosmetic_eyepatch",
+      "required": false
+    },
+    {
+      "id": "botania:cosmetic_four_leaf_clover",
+      "required": false
+    },
+    {
+      "id": "botania:cosmetic_googly_eyes",
+      "required": false
+    },
+    {
+      "id": "botania:cosmetic_groucho_glasses",
+      "required": false
+    },
+    {
+      "id": "botania:cosmetic_hyper_plus",
+      "required": false
+    },
+    {
+      "id": "botania:cosmetic_kamui_eye",
+      "required": false
+    },
+    {
+      "id": "botania:cosmetic_lusitanic_shield",
+      "required": false
+    },
+    {
+      "id": "botania:cosmetic_orange_shades",
+      "required": false
+    },
+    {
+      "id": "botania:cosmetic_pink_flower_bud",
+      "required": false
+    },
+    {
+      "id": "botania:cosmetic_polka_dotted_bows",
+      "required": false
+    },
+    {
+      "id": "botania:cosmetic_puffy_scarf",
+      "required": false
+    },
+    {
+      "id": "botania:cosmetic_questgiver_mark",
+      "required": false
+    },
+    {
+      "id": "botania:cosmetic_red_glasses",
+      "required": false
+    },
+    {
+      "id": "botania:cosmetic_red_ribbons",
+      "required": false
+    },
+    {
+      "id": "botania:cosmetic_thick_eyebrows",
+      "required": false
+    },
+    {
+      "id": "botania:cosmetic_thinking_hand",
+      "required": false
+    },
+    {
+      "id": "botania:cosmetic_tiny_potato_mask",
+      "required": false
+    },
+    {
+      "id": "botania:cosmetic_unicorn_horn",
+      "required": false
+    },
+    {
+      "id": "botania:cosmetic_wicked_eyepatch",
+      "required": false
+    },
+    {
+      "id": "botania:cosmetic_witch_pin",
+      "required": false
+    },
+    {
+      "id": "exile_core:gilt",
+      "required": false
+    },
+    {
+      "id": "fairylights:candle_lantern",
+      "required": false
+    },
+    {
+      "id": "fairylights:candle_lantern_light",
+      "required": false
+    },
+    {
+      "id": "fairylights:fairy_light",
+      "required": false
+    },
+    {
+      "id": "fairylights:flower_light",
+      "required": false
+    },
+    {
+      "id": "fairylights:garland",
+      "required": false
+    },
+    {
+      "id": "fairylights:ghost_light",
+      "required": false
+    },
+    {
+      "id": "fairylights:hanging_lights",
+      "required": false
+    },
+    {
+      "id": "fairylights:heart_light",
+      "required": false
+    },
+    {
+      "id": "fairylights:icicle_lights",
+      "required": false
+    },
+    {
+      "id": "fairylights:incandescent_light",
+      "required": false
+    },
+    {
+      "id": "fairylights:jack_o_lantern",
+      "required": false
+    },
+    {
+      "id": "fairylights:letter_bunting",
+      "required": false
+    },
+    {
+      "id": "fairylights:meteor_light",
+      "required": false
+    },
+    {
+      "id": "fairylights:moon_light",
+      "required": false
+    },
+    {
+      "id": "fairylights:oil_lantern",
+      "required": false
+    },
+    {
+      "id": "fairylights:oil_lantern_light",
+      "required": false
+    },
+    {
+      "id": "fairylights:orb_lantern",
+      "required": false
+    },
+    {
+      "id": "fairylights:paper_lantern",
+      "required": false
+    },
+    {
+      "id": "fairylights:pennant_bunting",
+      "required": false
+    },
+    {
+      "id": "fairylights:skull_light",
+      "required": false
+    },
+    {
+      "id": "fairylights:snowflake_light",
+      "required": false
+    },
+    {
+      "id": "fairylights:spearhead_pennant",
+      "required": false
+    },
+    {
+      "id": "fairylights:spider_light",
+      "required": false
+    },
+    {
+      "id": "fairylights:square_pennant",
+      "required": false
+    },
+    {
+      "id": "fairylights:star_light",
+      "required": false
+    },
+    {
+      "id": "fairylights:swallowtail_pennant",
+      "required": false
+    },
+    {
+      "id": "fairylights:tinsel",
+      "required": false
+    },
+    {
+      "id": "fairylights:triangle_pennant",
+      "required": false
+    },
+    {
+      "id": "fairylights:witch_light",
+      "required": false
+    },
+    {
+      "id": "handcrafted:black_sheet",
+      "required": false
+    },
+    {
+      "id": "handcrafted:blue_sheet",
+      "required": false
+    },
+    {
+      "id": "handcrafted:brown_sheet",
+      "required": false
+    },
+    {
+      "id": "handcrafted:cyan_sheet",
+      "required": false
+    },
+    {
+      "id": "handcrafted:gray_sheet",
+      "required": false
+    },
+    {
+      "id": "handcrafted:green_sheet",
+      "required": false
+    },
+    {
+      "id": "handcrafted:light_blue_sheet",
+      "required": false
+    },
+    {
+      "id": "handcrafted:light_gray_sheet",
+      "required": false
+    },
+    {
+      "id": "handcrafted:lime_sheet",
+      "required": false
+    },
+    {
+      "id": "handcrafted:magenta_sheet",
+      "required": false
+    },
+    {
+      "id": "handcrafted:orange_sheet",
+      "required": false
+    },
+    {
+      "id": "handcrafted:pink_sheet",
+      "required": false
+    },
+    {
+      "id": "handcrafted:purple_sheet",
+      "required": false
+    },
+    {
+      "id": "handcrafted:red_sheet",
+      "required": false
+    },
+    {
+      "id": "handcrafted:white_sheet",
+      "required": false
+    },
+    {
+      "id": "handcrafted:yellow_sheet",
+      "required": false
+    },
+    {
+      "id": "minecraft:black_dye",
+      "required": false
+    },
+    {
+      "id": "minecraft:blue_dye",
+      "required": false
+    },
+    {
+      "id": "minecraft:brown_dye",
+      "required": false
+    },
+    {
+      "id": "minecraft:cyan_dye",
+      "required": false
+    },
+    {
+      "id": "minecraft:gray_dye",
+      "required": false
+    },
+    {
+      "id": "minecraft:green_dye",
+      "required": false
+    },
+    {
+      "id": "minecraft:light_blue_dye",
+      "required": false
+    },
+    {
+      "id": "minecraft:light_gray_dye",
+      "required": false
+    },
+    {
+      "id": "minecraft:lime_dye",
+      "required": false
+    },
+    {
+      "id": "minecraft:magenta_dye",
+      "required": false
+    },
+    {
+      "id": "minecraft:orange_dye",
+      "required": false
+    },
+    {
+      "id": "minecraft:pink_dye",
+      "required": false
+    },
+    {
+      "id": "minecraft:purple_dye",
+      "required": false
+    },
+    {
+      "id": "minecraft:red_dye",
+      "required": false
+    },
+    {
+      "id": "minecraft:white_dye",
+      "required": false
+    },
+    {
+      "id": "minecraft:yellow_dye",
+      "required": false
+    }
+  ]
+}

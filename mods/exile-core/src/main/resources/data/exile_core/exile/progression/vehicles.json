@@ -4274,6 +4274,14 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:wheelbarrow",
+      "act": 0,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:carpentry_bench"
+    },
+    {
       "id": "horseman:copper_horn",
       "act": 0,
       "change": "gate",

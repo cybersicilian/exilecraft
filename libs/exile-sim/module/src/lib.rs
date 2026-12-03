@@ -143,9 +143,8 @@ pub fn turn(ctx: &ReducerContext, world: u64, turn: i32, report: String) -> Resu
     for l in ctx.db.ledger().by_turn().filter((w.id, i32::MIN..(w.turn - KEPT))).collect::<Vec<_>>() {
         ctx.db.ledger().id().delete(l.id);
     }
-    for d in ctx.db.deed().by_turn().filter((w.id, i32::MIN..(w.turn - KEPT))).collect::<Vec<_>>() {
-        ctx.db.deed().id().delete(d.id);
-    }
+    // Deeds also serve as durable idempotency receipts. Keep them beyond the ledger's rewind window;
+    // otherwise a delayed retry can be applied again after the corresponding snapshot is pruned.
     w.show(turn, turn);
     ctx.db.world().id().update(w);
     Ok(())
