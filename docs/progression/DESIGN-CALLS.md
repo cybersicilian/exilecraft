@@ -5934,8 +5934,9 @@ made with defaults:
 2. **Six places, a crate's worth** (storage is a premium): three at the front of the bottom board and three on a new
    step behind it, so the back row shows over the front. Each place holds one stack, standing upright where it lies,
    with a copy or two behind it as it fills.
-3. **The chest rule holds**: items only, blocks go to stockpiles. The benches join `#exile_core:items_only`, so
-   nearby storage and stockpile counts read the shelf.
+3. **The chest rule holds** (Ian, 2 Dec, asked whether a bench's shelf should take planks and logs: "Keep items
+   only"): items only, blocks go to stockpiles. The benches join `#exile_core:items_only`, so nearby storage and
+   stockpile counts read the shelf.
 4. **Used by pointing, no screen** (#1838): under the top, on any side, is the shelf: what you hold goes on the place
    you point at, an empty hand takes the nearest stack. The top and its edge stay the grid's (work the recipe, open
    the rack); the outline shows which part you point at.
