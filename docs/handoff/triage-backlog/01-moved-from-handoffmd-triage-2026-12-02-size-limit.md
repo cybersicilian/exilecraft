@@ -1,5 +1,10 @@
 [← Triage backlog (index)](../triage-backlog.md)
 
+## Moved from HANDOFF.md Triage (2026-12-03, sea lanes)
+
+- Human (Ian): [#242](https://github.com/cybersicilian/exilecraft/issues/242) small: open the Bestiary in the playtest (no tours); done when the page, notes, filters, traits and folds look right.
+- Human (Ian): [#1703](https://github.com/cybersicilian/exilecraft/issues/1703) small: make a new singleplayer world and look at the loading screen; agents fix what he reports. Agents (one game slot, quiet Mac): why the spawn area took 87 s; done when one boot at low load says load or the Foundry spawn.
+
 ## Moved from HANDOFF.md Triage (2026-12-03, history realm roads)
 
 - Human (Ian): [#1354](https://github.com/cybersicilian/exilecraft/issues/1354) small: play "Exilecraft · everything (test)" (installed at 10:14 on 2 Dec; join `localhost:25565`); agents fix what he reports first; look at a TNT blast ([#1738](https://github.com/cybersicilian/exilecraft/issues/1738)).

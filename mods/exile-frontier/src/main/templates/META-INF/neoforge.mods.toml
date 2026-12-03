@@ -54,6 +54,14 @@ Frontier biomes, and the Sunken Foundry at the world's center.
     ordering="AFTER"
     side="BOTH"
 
+# The bosses' animated models.
+[[dependencies.${mod_id}]]
+    modId="geckolib"
+    type="required"
+    versionRange="[4.9,)"
+    ordering="AFTER"
+    side="BOTH"
+
 # The bosses' part hitboxes and server poses (boss/parts, #890).
 [[dependencies.${mod_id}]]
     modId="monsterexpansion"

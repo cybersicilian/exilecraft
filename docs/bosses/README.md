@@ -29,7 +29,7 @@ Status: **built** = a fight exists in `mods/exile-frontier/.../boss/` (models on
 | 2 *side* | The Thrummother | drafted (#53) | Read her dance: spoke and buzz count say where the swarm lands | Comb-crusted queen bee, 5.4 blocks long | [04](04-thrummother.md) |
 | 3 | The Mossback Engine | drafted (#13) | Lead its roll: mow the cogvines and break it on the piers | Brass pill-bug machine that curls into a wheel | [05](05-mossback-engine.md) |
 | 4 | The Foundry Keeper | built | Quench it: lure it white-hot under a sluice | Cast-iron furnace on legs, 3.6 blocks | [06](06-foundry-keeper.md) |
-| 5 | The Slag Regent | built (stand-in) | Choke its draught: crank the four flue dampers shut | Walking blast furnace, 4.4 blocks | [07](07-slag-regent.md) |
+| 5 | The Slag Regent | built | Choke its draught: crank the four flue dampers shut | Walking blast furnace, 4.4 blocks | [07](07-slag-regent.md) |
 | 5 | The Gale Orrery | built | Find the lee: put something solid between you and the gust | Brass armillary sphere, 6.5 blocks, detachable ring | [08](08-gale-orrery.md) |
 | 6 | The Warden | new (vanilla rework) | Pass the noise: choose who is loud and who is silent | Vanilla Warden rig at 1.25, bone plates, Echo Heart | [09](09-warden.md) |
 | 7 | The Wither | new (vanilla rework) | Settle the tithe: clear each player's timed brand by touch, or bank it at a Tithe Post | Three skulls on an obsidian yoke, star in a cage | [10](10-wither.md) |
@@ -115,6 +115,36 @@ Keep these in their boss until a second consumer arrives: NoiseField (Warden), P
 Reflector (Choir; the Prism Reach doors are the second), SegmentChain (Wyrm), Carryable (Hollow Star), DelayedReplay
 (Echoes; the Archon may share), PlayerPattern (Archon, in Exile Core), RailGraph/PerchGraph (Matriarch and Tyrant:
 merge when the second is built), SplitPool (Matriarch), Toll (Ring, plus the Choir's bronze rhyme).
+
+## Building a boss's look (GeckoLib, 2026-12-03)
+
+The Slag Regent and the Gale Orrery are the first two bosses on this pipeline; the rest follow it as they are built.
+Ian's bar: "animated, high fidelity, dynamic, and imposing", every blow with a wind-up, weight and follow-through you
+can read, and still Minecraftesque (box models, pixel art from palette ramps, two texels a model pixel).
+
+1. **Concept and draft.** A concept sheet and a brief go to ChatGPT, which drafts the model as a Bedrock
+   `.geo.json` plus a first animation file. Both live in `tools/textures/boss_drafts/` with the prompt they came from
+   (`<boss>_model_prompt.txt`).
+2. **Rig script** (optional, `boss_drafts/<boss>_rig.py`): rebuilds parts the draft stepped badly, in place, with
+   `tools/textures/geo_build.py` (rings, arcs and rods out of rotated cubes, sizes on the 0.5-pixel grid). The Orrery's
+   gale ring, gimbal, arms, moon and weathervane come from `gale_orrery_rig.py`.
+3. **Materials** (`<boss>.materials.json`): each bone's palette ramp and finishes (verdigris, filigree, ticks, rivets,
+   rust, glow), painted by `geo_paint.py` / `skin.py` into a 2× HD skin and its `_glowmask`.
+4. **Choreography** (`<model>.choreo.json`, or a script that writes it such as `gale_orrery_choreo.py`): key poses
+   with easing, springs for what hangs or trails, beats for a summon cut to its theme. `anim.py` bakes them at 20 fps
+   into GeckoLib clips that replace the draft's of the same name.
+5. **Check** with `geo_preview.py` (the game's view in a mirror; `--anim`, `--at`, `--frames` for a strip of a clip),
+   then **write** everything into the mod with `python3 tools/textures/bosses.py`, and **play** the clips in
+   `tools/textures/geo_viewer/` (the `geo-viewer` server in `.claude/launch.json`, then
+   `/tools/textures/geo_viewer/?model=slag_regent`): the game's own files, in the game's view, each move laid over
+   the idle as the two controllers lay it, with the action controller's transition blend, the crown's dampers and
+   broken zones. A clip's `"marks"` in the choreography (the server's timings: when a blow lands, a hit ring on the
+   ground, when the body is removed) show on its timeline, so you can see whether the picture and the hit agree.
+   `?clip=`, `?t=` and `?view=` link to one frame.
+6. **Code:** the entity is a `GeoEntity` with a "move" controller (idle, walk) and an "action" controller whose clips
+   are triggered by entity events (`*_CUE`); a blow lands on its clip's impact frame through `FrontierBoss.windup`, so
+   what you see is when it hits. `BossGeoRenderer` draws any of them; each boss brings its `GeoModel` (bones its
+   state shows or hides, a vane's yaw) and, if it is parted, `BossWear` for its broken zones.
 
 ## Build order
 

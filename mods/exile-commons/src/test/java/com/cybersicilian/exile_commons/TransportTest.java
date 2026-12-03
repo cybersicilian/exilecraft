@@ -137,5 +137,52 @@ class TransportTest {
         assertFalse(Transport.idle(near, villages), "near enough to keep by reach");
     }
 
+    /**
+     * #1950: a realm road whose route crosses open sea is a sea lane. Its builders stop, no stone is laid over the
+     * water, and boats carry it once both towns could lay a road, with no dock at either end, so an island town stays
+     * joined to its realm.
+     */
+    @Test
+    void aRealmRoadToAnIslandIsASeaLaneThatBoatsCarry() {
+        UUID seat = UUID.randomUUID(), island = UUID.randomUUID();
+        Transport.Ends villages = ends(Tier.VILLAGE, 0, false);
+        Transport.Link link = Transport.trunk(seat, island, 900);
+        Transport.plan(link, villages);
+        assertEquals(Kind.ROAD, link.building, "planned as a road until its route is read");
+        link.sea = true; // RoadWorks read the route: it crosses the sea
+        link.surveyed = true;
+        Market market = new Market(0);
+        market.addStock("stone", 10_000);
+        for (int day = 0; day < 60; day++) {
+            assertEquals(0, Transport.day(link, villages, 2, market), 1e-9, "nothing is laid over the sea");
+        }
+        assertNull(link.building);
+        assertEquals(Kind.RIVER, link.built, "boats, docks or no");
+        assertEquals(10_000, market.stock("stone"), 1e-9);
+        assertTrue(link.inRange(), "the island stays joined to its realm");
+        assertTrue(Transport.deliver(link, 10) > 0);
+    }
+
+    /** A sea lane never takes a road or rails; hamlets row it within a trail's reach; a player's charted road counts. */
+    @Test
+    void aSeaLaneTakesNoRoadOrRailsButAChartedRoadCounts() {
+        Transport.Link lane = new Transport.Link(UUID.randomUUID(), UUID.randomUUID(), 300);
+        lane.sea = true;
+        assertEquals(Kind.TRAIL, Transport.best(lane, ends(Tier.HAMLET, 0, false)), "too small for boats");
+        assertTrue(lane.inRange(), "rowed across within a trail's reach");
+        assertEquals(Kind.RIVER, Transport.best(lane, ends(Tier.CITY, 5, false, "train_station")), "no rails over water");
+
+        Transport.Link finished = new Transport.Link(UUID.randomUUID(), UUID.randomUUID(), 600);
+        finished.built = Kind.ROAD; // finished before its route was read for the sea
+        finished.sea = true;
+        Transport.plan(finished, ends(Tier.VILLAGE, 0, false));
+        assertEquals(Kind.RIVER, finished.built, "a sea lane from then on");
+
+        Transport.charted(lane, com.cybersicilian.exile_commons.town.Route.straight(0, 0, 250, 0));
+        assertFalse(lane.sea, "the player's road is on the ground");
+        assertEquals(Kind.ROAD, lane.built);
+        assertEquals(Kind.ROAD, Transport.best(lane, ends(Tier.VILLAGE, 0, false)));
+    }
+
     // Trade along links (cargo shared, losses, prices, tolls) is tested in TownTradeTest (#1422).
 }

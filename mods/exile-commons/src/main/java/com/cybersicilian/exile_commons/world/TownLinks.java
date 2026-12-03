@@ -128,6 +128,8 @@ public final class TownLinks {
             if (!l.paved.isEmpty()) c.putLongArray("paved", l.paved.toLongArray());
             if (l.charted) c.putBoolean("charted", true);
             if (l.trunk) c.putBoolean("trunk", true);
+            if (l.sea) c.putBoolean("sea", true);
+            if (l.surveyed) c.putBoolean("surveyed", true);
             if (l.owed != 0) c.putLong("owed", l.owed);
             list.add(c);
         }
@@ -149,6 +151,8 @@ public final class TownLinks {
             }
             l.owed = c.getLong("owed");
             l.trunk = c.getBoolean("trunk");
+            l.sea = c.getBoolean("sea");
+            l.surveyed = c.getBoolean("surveyed"); // links saved before #1950 are read for open sea again
             into.put(key(l.a, l.b), l);
         }
     }
