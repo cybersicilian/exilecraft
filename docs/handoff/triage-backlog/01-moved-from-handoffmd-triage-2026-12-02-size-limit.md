@@ -1,5 +1,10 @@
 [← Triage backlog (index)](../triage-backlog.md)
 
+## Moved from HANDOFF.md Triage (2026-12-03, history realm roads)
+
+- Human (Ian): [#1354](https://github.com/cybersicilian/exilecraft/issues/1354) small: play "Exilecraft · everything (test)" (installed at 10:14 on 2 Dec; join `localhost:25565`); agents fix what he reports first; look at a TNT blast ([#1738](https://github.com/cybersicilian/exilecraft/issues/1738)).
+- Human (Ian): [#1251](https://github.com/cybersicilian/exilecraft/issues/1251) small: once the playtest runs 5992a4e5 or later, a new character: Landfall shows Awake and Stockpile, an unearned node lists its +/x steps, the Wayfinder names a useful next step; agents fix what he reports.
+
 ## Moved from HANDOFF.md Triage (2026-12-03, Commanding)
 
 - Human (Ian): [#1684](https://github.com/cybersicilian/exilecraft/issues/1684) small: `/place structure exile_wilderness:capital_settler` (`_starwatch`, `_hollowed`) and walk it; agents fix what he reports.

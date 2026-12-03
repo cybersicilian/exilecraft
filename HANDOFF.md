@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-03 08:30 MST, by local-agent-mode-eng-journal: Explosives after Terraria's spread (#1956): Exile Core's explosive package adds thirteen thrown charges (clay grenade, powder bomb, fill, wet, smoke, confetti, bomb fish at Act 1; bore charge, honey, dry, beenade at 2;… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-03 09:00 MST, by local-agent-mode-eng-journal: Realm roads in the history (#1949, e017c403): the Places step (step 14) runs world/FeederTree over each independent realm's settled lands (a barony's lands under its seat, vassal groups under the liege's seat) and lays… Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,23 +64,11 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-2026-12-03: **Explosives after Terraria's spread: thirteen thrown charges, each plain, sticky or bouncy, and the bomb rabbit ([#1956](https://github.com/cybersicilian/exilecraft/issues/1956)); compiled, not seen.** Ian took every charge on three cards. Exile Core `explosive/`: clay grenade (the one grenade; CGS's frag grenade cut), powder bomb, fill, wet, smoke, confetti, bomb fish (Tide catch) at Act 1; bore charge, honey, dry, beenade at 2; dynamite at 3 (nitric acid is the retort's new aqua fortis); magma at 4. Siegecraft gates Acts 2 to 4; the Sapper sells them. Data by `tools/explosives/gen.py`, icons drawn by rule in `sprites.py` (ChatGPT refused the sheet: [#1960](https://github.com/cybersicilian/exilecraft/issues/1960)); [docs/explosives.md](docs/explosives.md). Left: GameTests [#1957](https://github.com/cybersicilian/exilecraft/issues/1957), skill verbs [#1958](https://github.com/cybersicilian/exilecraft/issues/1958), client look [#1959](https://github.com/cybersicilian/exilecraft/issues/1959).
-
-2026-12-03: **Alchemy's multiblock station: the Alchemy bench is the apothecary's hub, like the Cook's Table; test kits build it and a kitchen ([#1955](https://github.com/cybersicilian/exilecraft/issues/1955), 9af41dff); compiled, not seen.** Ian, by card: "Bench is the hub". Empty hand: remembered brews for the room's fresh cauldrons, a pick brews one off the room's chests; a held brew picks its finish off them. `/function diegetics:apothecary` and `diegetics:cooks_kitchen` build the rooms; [docs/workshops.md](docs/workshops.md) § The apothecary.
-
-2026-12-03: **Bosses take part damage on Monster Expansion's parts, the Slag Regent first ([#890](https://github.com/cybersicilian/exilecraft/issues/890)); compiled, not seen.** `boss/parts` (`PartedBoss`, `BossParts`, `BedrockRig`) puts Monster Expansion's part hitboxes on a GeckoLib boss's bones: zones, hitzones, breaks, a synced wear the model draws. The Regent's hitboxes appear once its geo ships; left: [#1953](https://github.com/cybersicilian/exilecraft/issues/1953), [#1954](https://github.com/cybersicilian/exilecraft/issues/1954). [07-slag-regent.md](docs/bosses/07-slag-regent.md) § Multipart.
-
-2026-12-03: **The hive: the Outlands' burrows lead down into the biter world, now the globe's layer at 1:2; the dimension gate is cut ([#1952](https://github.com/cybersicilian/exilecraft/issues/1952)); compiled, not seen.** Ian: biter nests scattered round the world are the doors to the biter world, which lies between the crust and the Undergarden and opens onto it. By card, burrows only in the Outlands (Act 7) and the gate cut. Exile Wilderness `world/globe`: `GlobeLayers.HIVE` (1:2, its floor opens one way onto the Undergarden), `Burrows` (a mud-and-bone mound, three MineTorio spawners, a 3x3 shaft with an unseen mouth; the hive's burrow is dug on first arrival), `DeliberateTravel` (past MineTorio's own travel guard), world update `hive_burrows` (epoch 3). Gate, gate frame and Biter Frame cut; nest horn, worm resin and carapace are alchemy ingredients. [docs/globe.md](docs/globe.md) § Burrows.
-
-2026-12-03: **Command Post: the town's alarm, rally point and alarm bell, the weak points layer and the prep list ([#1922](https://github.com/cybersicilian/exilecraft/issues/1922), [#1908](https://github.com/cybersicilian/exilecraft/issues/1908)); compiled, not seen.** How each works: [command-post-rts.md](docs/plans/command-post-rts.md) §1, C2, C5.
-
-2026-12-03: **The raider roles' answers are built: barbed coping, the listening drum, the bound chest ([#1907](https://github.com/cybersicilian/exilecraft/issues/1907), [#556](https://github.com/cybersicilian/exilecraft/issues/556)); compiled, GameTests written, not run.** docs/invasions-and-defense.md § New pieces says what each does.
-
-2026-12-03: **Commanding, the Command Post's skill ([#1951](https://github.com/cybersicilian/exilecraft/issues/1951)); compiled, not seen.** A niche skill under Combat's Warfare group, trained by foes felled by units under your orders. Its unlocks, perks and bonuses act through Command's `skill/Commanding`; design in [skills-niche-10.md](docs/progression/skills-niche-10.md). Ian kept every piece by card and added plans raised and battles seen out to what trains it. Left: running `CommandingGameTest`.
+2026-12-03: **Realm roads in the history: each seat's lands feed its liege's seat by road sites over land ([#1949](https://github.com/cybersicilian/exilecraft/issues/1949)); Java and Rust in parity.** Step 14 (`Places`) runs `world/FeederTree` over each realm's settled lands with `Geo.way` (hops on land, no sea lane), a ROAD or BRIDGE site at every crossing; goldens rewritten (38 to 49 realm roads a 1,200-turn world). [realms.md](docs/realms.md) R3, [lore-generation.md](docs/lore-generation.md). Left: no paved road over open sea in play ([#1950](https://github.com/cybersicilian/exilecraft/issues/1950)).
 
 Still true from the entries moved below: cut-id pruning is off (`unload.json` `enabled: []`) until [#1297](https://github.com/cybersicilian/exilecraft/issues/1297)'s keep list is booted, and 103 issues whose code is on `main` wait on a boot ([#1506](https://github.com/cybersicilian/exilecraft/issues/1506)).
 
-**Older entries of 1 to 3 Dec, a file per pass:** parts 21 to 107 of [docs/handoff/pack-state/](docs/handoff/pack-state/), newest last; `grep -rn <word> docs/handoff/pack-state/` finds one.
+**Older entries of 1 to 3 Dec, a file per pass:** parts 21 to 108 of [docs/handoff/pack-state/](docs/handoff/pack-state/), newest last; `grep -rn <word> docs/handoff/pack-state/` finds one.
 
 **Systems built earlier, waiting on a client look:** skills, meals, coins and shops, townsfolk, invasions, the Resonant Art, turrets, weather, irrigation, wires and the aesthetic pass; the list with its issues is in [docs/handoff/systems-awaiting-client-look.md](docs/handoff/systems-awaiting-client-look.md).
 
@@ -120,8 +108,6 @@ Earlier current-state details are in [the 2 December archive](docs/handoff/pack-
 - Human (Ian): [#1769](https://github.com/cybersicilian/exilecraft/issues/1769) small: play with the dusk look (Alt on a card, a trade, a talk; level up, #1816); agents fix what he reports.
 - Human (Ian): [#242](https://github.com/cybersicilian/exilecraft/issues/242) small: open the Bestiary in the playtest (no tours); done when the page, notes, filters, traits and folds look right.
 - Human (Ian): [#1703](https://github.com/cybersicilian/exilecraft/issues/1703) small: make a new singleplayer world and look at the loading screen; agents fix what he reports. Agents (one game slot, quiet Mac): why the spawn area took 87 s; done when one boot at low load says load or the Foundry spawn.
-- Human (Ian): [#1354](https://github.com/cybersicilian/exilecraft/issues/1354) small: play "Exilecraft · everything (test)" (installed at 10:14 on 2 Dec; join `localhost:25565`); agents fix what he reports first; look at a TNT blast ([#1738](https://github.com/cybersicilian/exilecraft/issues/1738)).
-- Human (Ian): [#1251](https://github.com/cybersicilian/exilecraft/issues/1251) small: once the playtest runs 5992a4e5 or later, a new character: Landfall shows Awake and Stockpile, an unearned node lists its +/x steps, the Wayfinder names a useful next step; agents fix what he reports.
 
 The rest of the ranked list, with each item's done-criteria: [docs/handoff/triage-backlog.md](docs/handoff/triage-backlog.md). Every open item is a line in Open work.
 
@@ -268,9 +254,11 @@ Older backlog (8 GB and performance, Lantern, pruning, Wake Hall, factory and po
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-03 09:00 MST** · local-agent-mode-eng-journal · `h-8bfa27` — Realm roads in the history (#1949, e017c403): the Places step (step 14) runs world/FeederTree over each independent realm's settled lands (a barony's lands under its seat, vassal groups under the liege's seat) and lays a ROAD or BRIDGE site at every crossing… **Next:** #1950 (no paved road over open sea in play) is the one realm-roads follow-up left. **Issues:** closed #1949.
 - **2026-12-03 08:30 MST** · local-agent-mode-eng-journal · `h-12d6f3` — Explosives after Terraria's spread (#1956): Exile Core's explosive package adds thirteen thrown charges (clay grenade, powder bomb, fill, wet, smoke, confetti, bomb fish at Act 1; bore charge, honey, dry, beenade at 2; dynamite at 3; magma at 4), each plain,… **Next:** Agents: #1957 ExplosivesGameTest in the GameTest slot; #1958 Bomb Squad snuff/catch/smother and Siegecraft charge strength on thrown charges; #1960 icons from a fitted PixelLab or ChatGPT draft. **Issues:** opened #1956, #1957, #1958, #1959, #1960; closed #1956.
 - **2026-12-03 08:26 MST** · local-agent-mode-eng-journal · `h-6d3d77` — Commanding (#1951) round 2, ded9c875: Ian kept every unlock, perk and the bonus by card and added two training sources. **Next:** #1951: run CommandingGameTest (five tests) in the GameTest slot.
 - **2026-12-03 08:19 MST** · me · `h-092a31` — Recovered the BC2027 live-wiring sphere survey and recorded its ring and height drift on #1673; no terrain changes. **Next:** #1673 remains open: reconcile per-ring and height targets with 35% sea, calibrate surface detection, then survey and export a fresh world.
+- **2026-12-03 08:17 MST** · local-agent-mode-eng-journal · `h-b11c61` — Alchemy's multiblock station (9af41dff): the Alchemy bench is the apothecary's hub, like the Cook's Table. **Next:** Ian: on a server running 9af41dff or later, run the two kit functions and the five checks on #1955. **Issues:** opened #1955.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
