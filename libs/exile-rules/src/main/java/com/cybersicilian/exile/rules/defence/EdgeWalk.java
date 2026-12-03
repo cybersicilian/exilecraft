@@ -6,8 +6,9 @@ package com.cybersicilian.exile.rules.defence;
  * it walks on where its feet and head are clear (dropping down to the ground, or floating on water), steps up onto a
  * block no taller than one, and stops at the first thing it can't pass. That thing is the stretch's {@link Front}: how
  * high it stands above the walker's feet, whether every block of it is too tough for a breacher, whether its outer face
- * has a lip at the top, how deep a footing a sapper meets under it, and the guns covering its top. A bearing that
- * reaches the town's middle with nothing in the way reads as open. No Minecraft types: the world answers through
+ * has a lip at the top (an overhang beside it, or a block whose own lip hangs out), how deep a footing a sapper meets
+ * under it, and the guns covering its top. A bearing that reaches the town's middle with nothing in the way reads as
+ * open. No Minecraft types: the world answers through
  * {@link Bearing} (Legends' {@code WallSurvey}).
  */
 public final class EdgeWalk {
@@ -47,6 +48,14 @@ public final class EdgeWalk {
 
         /** Turrets whose reach covers this spot. */
         int guns(int r, int y);
+
+        /**
+         * The block's own lip hangs out over its outer face, toward column {@code r + 1} (barbed coping, #1907): a lip
+         * whatever stands beside it.
+         */
+        default boolean overhangs(int r, int y) {
+            return false;
+        }
     }
 
     /** One stretch as read, and the column its barrier stands in: -1 when nothing stops a walker on the bearing. */
@@ -94,8 +103,9 @@ public final class EdgeWalk {
             top = y++;
         }
         double wall = top - foot + b.rise(r, top);
-        // An overhang on the outer face, level with the top and over the walker's head, with open air under it.
-        boolean lip = top >= foot + 2 && b.solid(r + 1, top) && !b.solid(r + 1, top - 1);
+        // An overhang on the outer face, level with the top and over the walker's head, with open air under it; or a
+        // top block whose own lip hangs out (barbed coping).
+        boolean lip = top >= foot + 2 && b.solid(r + 1, top) && !b.solid(r + 1, top - 1) || b.overhangs(r, top);
         int footing = 0;
         while (footing < Front.DEEP && b.deep(r, foot - 1 - footing)) footing++;
         return new Front(wall, hard, lip, footing, b.guns(r, top));

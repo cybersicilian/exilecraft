@@ -2,6 +2,7 @@ package com.cybersicilian.exile_wilderness.client;
 
 import com.cybersicilian.exile.rules.survey.Readings.Instrument;
 import com.cybersicilian.exile.rules.world.Geo;
+import com.cybersicilian.exile_core.api.WantedStars;
 import com.cybersicilian.exile_core.geo.GeoFrames;
 import com.cybersicilian.exile_core.geo.GeoText;
 import com.cybersicilian.exile_core.survey.Survey;
@@ -48,6 +49,8 @@ public final class CompassBar {
     private static final int GILT = 0xC9A45A;
     private static final int GOLD = 0xFFF0D58E;
     private static final int TAG = 0xFFEADFB8;
+    /** The wanted stars' red. */
+    private static final int WANTED = 0xD8503C;
     /** How long the tag shows on arriving somewhere, and how long it takes to fade. */
     private static final long BRIEF_MS = 4000;
     private static final long FADE_MS = 1500;
@@ -139,7 +142,7 @@ public final class CompassBar {
 
     /** How much of the tag shows (1 full, 0 none): a few seconds after arriving somewhere, then fading. */
     private static float brief() {
-        long since = System.currentTimeMillis() - PlaceSync.arrivedAt();
+        long since = System.currentTimeMillis() - Math.max(PlaceSync.arrivedAt(), WantedStars.changedAt());   // new stars show it again
         return since < BRIEF_MS ? 1f : Math.max(0f, 1f - (since - BRIEF_MS) / (float) FADE_MS);
     }
 
@@ -168,6 +171,10 @@ public final class CompassBar {
         lines.add(new DuskBanner.Line(Component.literal(under), Dusk.TEXT, true));
         if (!here.by().isEmpty() && since < 9000) { // who found it first, while the name is fresh
             lines.add(new DuskBanner.Line(Component.translatable("exile_wilderness.discovered_by", here.by()), Dusk.MUTED, true));
+        }
+        int stars = WantedStars.stars();
+        if (stars > 0) { // how wanted you are here, GTA style (docs/crime/realm.md): red stars, the rest hollow
+            lines.add(new DuskBanner.Line(Component.literal("\u2605".repeat(stars) + "\u2606".repeat(WantedStars.MOST - stars)), WANTED, false));
         }
         String kind = !in.none() ? "village" : here.place().isEmpty() ? "region" : nearest(here, player);
         DuskBanner.Banner banner = new DuskBanner.Banner(emblem(kind), Component.literal(top), lines, false);

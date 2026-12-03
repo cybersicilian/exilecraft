@@ -1,0 +1,3323 @@
+{
+ "_doc": "The Slag Regent's clips as key poses (tools/textures/anim.py). Impact frames match the server's tells (SlagRegentEntity): the maul lands at 0.95 s (SLAM_IMPACT 19 ticks), the stamp's foot at 1.0 s as the ring leaves (WAVE_TELEGRAPH 20), the ladle lets go at 0.6 s (FLING_RELEASE 12), the stoke at 1.0 s (Draught.STOKE_TELL 20), the backdraft at 2.0 s (Draught.BACKDRAFT_TELL 40); the gutter lasts Draught.GUTTER_TICKS (5 s); the summon is 16 beats of B07 (136 bpm) and hits on beats 4 and 14 with the reveal scene. Rotations are GeckoLib's, as tools/textures/geo_preview.py draws them: +X tips a bone's top forward (an arm hanging down swings back), -Y turns its front toward the model file's +x side, -Z rolls toward +x. A clip's \"marks\" are the server's timings, in seconds (beats with bpm) from the cue, for tools/textures/geo_viewer to draw on its timeline (\"ring\": a hit area on the ground, [blocks forward, radius]; \"end\": the body is gone); anim.py ignores them.",
+ "model": "slag_regent",
+ "fps": 20,
+ "springs": {
+  "flue_centre": {
+   "driver": "torso",
+   "stiffness": 70,
+   "damping": 5,
+   "gain": 0.12,
+   "limit": 16,
+   "axes": [
+    1,
+    0,
+    1
+   ]
+  },
+  "flue_1": {
+   "driver": "torso",
+   "stiffness": 80,
+   "damping": 5,
+   "gain": 0.12,
+   "limit": 16,
+   "axes": [
+    1,
+    0,
+    1
+   ]
+  },
+  "flue_2": {
+   "driver": "torso",
+   "stiffness": 80,
+   "damping": 5,
+   "gain": 0.12,
+   "limit": 16,
+   "axes": [
+    1,
+    0,
+    1
+   ]
+  },
+  "flue_3": {
+   "driver": "torso",
+   "stiffness": 95,
+   "damping": 6,
+   "gain": 0.1,
+   "limit": 14,
+   "axes": [
+    1,
+    0,
+    1
+   ]
+  },
+  "flue_4": {
+   "driver": "torso",
+   "stiffness": 95,
+   "damping": 6,
+   "gain": 0.1,
+   "limit": 14,
+   "axes": [
+    1,
+    0,
+    1
+   ]
+  },
+  "plate_left": {
+   "driver": "left_arm",
+   "stiffness": 220,
+   "damping": 14,
+   "gain": 0.04,
+   "limit": 8,
+   "axes": [
+    1,
+    0,
+    1
+   ]
+  },
+  "plate_right": {
+   "driver": "right_arm",
+   "stiffness": 220,
+   "damping": 14,
+   "gain": 0.04,
+   "limit": 8,
+   "axes": [
+    1,
+    0,
+    1
+   ]
+  },
+  "maul": {
+   "driver": "right_forearm",
+   "stiffness": 140,
+   "damping": 11,
+   "gain": 0.06,
+   "limit": 22,
+   "axes": [
+    1,
+    0,
+    1
+   ]
+  },
+  "ladle": {
+   "driver": "left_forearm",
+   "stiffness": 70,
+   "damping": 4,
+   "gain": 0.14,
+   "limit": 30,
+   "axes": [
+    1,
+    0,
+    1
+   ]
+  },
+  "head": {
+   "driver": "torso",
+   "stiffness": 200,
+   "damping": 16,
+   "gain": 0.03,
+   "limit": 10,
+   "axes": [
+    1,
+    1,
+    1
+   ]
+  },
+  "bellows_left": {
+   "driver": "torso",
+   "stiffness": 120,
+   "damping": 7,
+   "gain": 0.05,
+   "limit": 10,
+   "axes": [
+    0,
+    0,
+    1
+   ]
+  },
+  "bellows_right": {
+   "driver": "torso",
+   "stiffness": 120,
+   "damping": 7,
+   "gain": 0.05,
+   "limit": 10,
+   "axes": [
+    0,
+    0,
+    1
+   ]
+  }
+ },
+ "clips": {
+  "idle": {
+   "length": 4.0,
+   "loop": true,
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {}
+    },
+    {
+     "t": 1.0,
+     "pose": {
+      "head": [
+       0,
+       -6,
+       0
+      ]
+     }
+    },
+    {
+     "t": 2.0,
+     "pose": {
+      "torso": [
+       -2.5,
+       0,
+       0
+      ],
+      "body": {
+       "position": [
+        0,
+        0.6,
+        0
+       ]
+      },
+      "right_arm": [
+       2,
+       0,
+       2
+      ],
+      "left_arm": [
+       -2,
+       0,
+       -2
+      ],
+      "head": [
+       -3,
+       0,
+       0
+      ],
+      "bellows_left": [
+       0,
+       0,
+       -6
+      ],
+      "bellows_right": [
+       0,
+       0,
+       6
+      ]
+     }
+    },
+    {
+     "t": 3.0,
+     "pose": {
+      "head": [
+       0,
+       6,
+       0
+      ],
+      "torso": [
+       -1,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "t": 4.0,
+     "pose": {}
+    }
+   ]
+  },
+  "walk": {
+   "length": 1.5,
+   "loop": true,
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {
+      "left_leg": [
+       -24,
+       0,
+       0
+      ],
+      "left_shin": [
+       6,
+       0,
+       0
+      ],
+      "left_foot": [
+       16,
+       0,
+       0
+      ],
+      "right_leg": [
+       18,
+       0,
+       0
+      ],
+      "right_shin": [
+       22,
+       0,
+       0
+      ],
+      "right_foot": [
+       -12,
+       0,
+       0
+      ],
+      "body": {
+       "rotation": [
+        0,
+        -7,
+        3
+       ],
+       "position": [
+        0,
+        -1.6,
+        0
+       ]
+      },
+      "torso": [
+       3,
+       9,
+       -2
+      ],
+      "right_arm": [
+       -12,
+       0,
+       3
+      ],
+      "left_arm": [
+       10,
+       0,
+       -3
+      ],
+      "head": [
+       -3,
+       -4,
+       0
+      ]
+     }
+    },
+    {
+     "t": 0.15,
+     "ease": "out_quad",
+     "pose": {
+      "left_leg": [
+       -18,
+       0,
+       0
+      ],
+      "left_shin": [
+       10,
+       0,
+       0
+      ],
+      "left_foot": [
+       8,
+       0,
+       0
+      ],
+      "right_leg": [
+       10,
+       0,
+       0
+      ],
+      "right_shin": [
+       30,
+       0,
+       0
+      ],
+      "right_foot": [
+       -8,
+       0,
+       0
+      ],
+      "body": {
+       "rotation": [
+        0,
+        -6,
+        4
+       ],
+       "position": [
+        0,
+        -2.4,
+        0
+       ]
+      },
+      "torso": [
+       5,
+       8,
+       -2
+      ],
+      "right_arm": [
+       -10,
+       0,
+       3
+      ],
+      "left_arm": [
+       8,
+       0,
+       -3
+      ],
+      "head": [
+       -1,
+       -4,
+       0
+      ]
+     }
+    },
+    {
+     "t": 0.375,
+     "pose": {
+      "left_leg": [
+       -2,
+       0,
+       0
+      ],
+      "left_shin": [
+       4,
+       0,
+       0
+      ],
+      "right_leg": [
+       -12,
+       0,
+       0
+      ],
+      "right_shin": [
+       42,
+       0,
+       0
+      ],
+      "right_foot": [
+       -14,
+       0,
+       0
+      ],
+      "body": {
+       "rotation": [
+        0,
+        0,
+        2
+       ],
+       "position": [
+        0,
+        1.0,
+        0
+       ]
+      },
+      "torso": [
+       2,
+       0,
+       -1
+      ],
+      "head": [
+       -3,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "t": 0.75,
+     "pose": {
+      "right_leg": [
+       -24,
+       0,
+       0
+      ],
+      "right_shin": [
+       6,
+       0,
+       0
+      ],
+      "right_foot": [
+       16,
+       0,
+       0
+      ],
+      "left_leg": [
+       18,
+       0,
+       0
+      ],
+      "left_shin": [
+       22,
+       0,
+       0
+      ],
+      "left_foot": [
+       -12,
+       0,
+       0
+      ],
+      "body": {
+       "rotation": [
+        0,
+        7,
+        -3
+       ],
+       "position": [
+        0,
+        -1.6,
+        0
+       ]
+      },
+      "torso": [
+       3,
+       -9,
+       2
+      ],
+      "left_arm": [
+       -12,
+       0,
+       -3
+      ],
+      "right_arm": [
+       10,
+       0,
+       3
+      ],
+      "head": [
+       -3,
+       4,
+       0
+      ]
+     }
+    },
+    {
+     "t": 0.9,
+     "ease": "out_quad",
+     "pose": {
+      "right_leg": [
+       -18,
+       0,
+       0
+      ],
+      "right_shin": [
+       10,
+       0,
+       0
+      ],
+      "right_foot": [
+       8,
+       0,
+       0
+      ],
+      "left_leg": [
+       10,
+       0,
+       0
+      ],
+      "left_shin": [
+       30,
+       0,
+       0
+      ],
+      "left_foot": [
+       -8,
+       0,
+       0
+      ],
+      "body": {
+       "rotation": [
+        0,
+        6,
+        -4
+       ],
+       "position": [
+        0,
+        -2.4,
+        0
+       ]
+      },
+      "torso": [
+       5,
+       -8,
+       2
+      ],
+      "left_arm": [
+       -10,
+       0,
+       -3
+      ],
+      "right_arm": [
+       8,
+       0,
+       3
+      ],
+      "head": [
+       -1,
+       4,
+       0
+      ]
+     }
+    },
+    {
+     "t": 1.125,
+     "pose": {
+      "right_leg": [
+       -2,
+       0,
+       0
+      ],
+      "right_shin": [
+       4,
+       0,
+       0
+      ],
+      "left_leg": [
+       -12,
+       0,
+       0
+      ],
+      "left_shin": [
+       42,
+       0,
+       0
+      ],
+      "left_foot": [
+       -14,
+       0,
+       0
+      ],
+      "body": {
+       "rotation": [
+        0,
+        0,
+        -2
+       ],
+       "position": [
+        0,
+        1.0,
+        0
+       ]
+      },
+      "torso": [
+       2,
+       0,
+       1
+      ],
+      "head": [
+       -3,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "t": 1.5,
+     "pose": {
+      "left_leg": [
+       -24,
+       0,
+       0
+      ],
+      "left_shin": [
+       6,
+       0,
+       0
+      ],
+      "left_foot": [
+       16,
+       0,
+       0
+      ],
+      "right_leg": [
+       18,
+       0,
+       0
+      ],
+      "right_shin": [
+       22,
+       0,
+       0
+      ],
+      "right_foot": [
+       -12,
+       0,
+       0
+      ],
+      "body": {
+       "rotation": [
+        0,
+        -7,
+        3
+       ],
+       "position": [
+        0,
+        -1.6,
+        0
+       ]
+      },
+      "torso": [
+       3,
+       9,
+       -2
+      ],
+      "right_arm": [
+       -12,
+       0,
+       3
+      ],
+      "left_arm": [
+       10,
+       0,
+       -3
+      ],
+      "head": [
+       -3,
+       -4,
+       0
+      ]
+     }
+    }
+   ]
+  },
+  "maul_slam": {
+   "length": 1.6,
+   "loop": false,
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {}
+    },
+    {
+     "t": 0.5,
+     "ease": "out",
+     "pose": {
+      "torso": [
+       -14,
+       26,
+       -4
+      ],
+      "body": {
+       "rotation": [
+        0,
+        10,
+        0
+       ],
+       "position": [
+        0,
+        -1,
+        0
+       ]
+      },
+      "right_arm": [
+       -165,
+       -12,
+       18
+      ],
+      "right_forearm": [
+       -38,
+       0,
+       0
+      ],
+      "maul": [
+       -20,
+       0,
+       0
+      ],
+      "left_arm": [
+       -8,
+       0,
+       -6
+      ],
+      "head": [
+       -12,
+       -16,
+       0
+      ],
+      "left_leg": [
+       -18,
+       0,
+       0
+      ],
+      "left_shin": [
+       20,
+       0,
+       0
+      ],
+      "right_leg": [
+       10,
+       0,
+       0
+      ],
+      "right_shin": [
+       8,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "t": 0.8,
+     "ease": "in_out",
+     "pose": {
+      "torso": [
+       -18,
+       30,
+       -5
+      ],
+      "body": {
+       "rotation": [
+        0,
+        12,
+        0
+       ],
+       "position": [
+        0,
+        -0.5,
+        0
+       ]
+      },
+      "right_arm": [
+       -176,
+       -14,
+       18
+      ],
+      "right_forearm": [
+       -44,
+       0,
+       0
+      ],
+      "maul": [
+       -26,
+       0,
+       0
+      ],
+      "left_arm": [
+       -10,
+       0,
+       -7
+      ],
+      "head": [
+       -14,
+       -18,
+       0
+      ],
+      "left_leg": [
+       -20,
+       0,
+       0
+      ],
+      "left_shin": [
+       22,
+       0,
+       0
+      ],
+      "right_leg": [
+       12,
+       0,
+       0
+      ],
+      "right_shin": [
+       8,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "t": 0.95,
+     "ease": "in_cubic",
+     "pose": {
+      "torso": [
+       30,
+       -12,
+       4
+      ],
+      "body": {
+       "rotation": [
+        0,
+        -8,
+        0
+       ],
+       "position": [
+        0,
+        -4,
+        0
+       ]
+      },
+      "right_arm": [
+       -34,
+       0,
+       6
+      ],
+      "right_forearm": [
+       -8,
+       0,
+       0
+      ],
+      "maul": [
+       14,
+       0,
+       0
+      ],
+      "left_arm": [
+       12,
+       0,
+       4
+      ],
+      "head": [
+       14,
+       8,
+       0
+      ],
+      "left_leg": [
+       -30,
+       0,
+       0
+      ],
+      "left_shin": [
+       36,
+       0,
+       0
+      ],
+      "left_foot": [
+       -8,
+       0,
+       0
+      ],
+      "right_leg": [
+       16,
+       0,
+       0
+      ],
+      "right_shin": [
+       26,
+       0,
+       0
+      ],
+      "right_foot": [
+       -10,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "t": 1.08,
+     "ease": "out_quad",
+     "pose": {
+      "torso": [
+       25,
+       -10,
+       3
+      ],
+      "body": {
+       "rotation": [
+        0,
+        -7,
+        0
+       ],
+       "position": [
+        0,
+        -3.2,
+        0
+       ]
+      },
+      "right_arm": [
+       -42,
+       0,
+       6
+      ],
+      "right_forearm": [
+       -12,
+       0,
+       0
+      ],
+      "maul": [
+       6,
+       0,
+       0
+      ],
+      "left_arm": [
+       8,
+       0,
+       3
+      ],
+      "head": [
+       10,
+       6,
+       0
+      ],
+      "left_leg": [
+       -26,
+       0,
+       0
+      ],
+      "left_shin": [
+       30,
+       0,
+       0
+      ],
+      "left_foot": [
+       -6,
+       0,
+       0
+      ],
+      "right_leg": [
+       14,
+       0,
+       0
+      ],
+      "right_shin": [
+       22,
+       0,
+       0
+      ],
+      "right_foot": [
+       -8,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "t": 1.6,
+     "ease": "in_out",
+     "pose": {}
+    }
+   ],
+   "marks": [
+    {
+     "t": 0.95,
+     "label": "The maul lands: everyone in the ring is hit (SLAM_IMPACT 19; SLAM_REACH 3.2, SLAM_RADIUS 2.6)",
+     "ring": [
+      3.2,
+      2.6
+     ]
+    }
+   ]
+  },
+  "stamp": {
+   "length": 1.6,
+   "loop": false,
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {}
+    },
+    {
+     "t": 0.7,
+     "ease": "out",
+     "pose": {
+      "right_leg": [
+       -56,
+       0,
+       0
+      ],
+      "right_shin": [
+       62,
+       0,
+       0
+      ],
+      "right_foot": [
+       -12,
+       0,
+       0
+      ],
+      "body": {
+       "rotation": [
+        0,
+        0,
+        -8
+       ],
+       "position": [
+        0,
+        1.6,
+        0
+       ]
+      },
+      "torso": [
+       -8,
+       0,
+       -6
+      ],
+      "right_arm": [
+       -6,
+       0,
+       28
+      ],
+      "left_arm": [
+       -6,
+       0,
+       -26
+      ],
+      "head": [
+       -10,
+       0,
+       0
+      ],
+      "left_shin": [
+       8,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "t": 0.86,
+     "ease": "in_out",
+     "pose": {
+      "right_leg": [
+       -64,
+       0,
+       0
+      ],
+      "right_shin": [
+       66,
+       0,
+       0
+      ],
+      "right_foot": [
+       -14,
+       0,
+       0
+      ],
+      "body": {
+       "rotation": [
+        0,
+        0,
+        -9
+       ],
+       "position": [
+        0,
+        2.2,
+        0
+       ]
+      },
+      "torso": [
+       -11,
+       0,
+       -7
+      ],
+      "right_arm": [
+       -8,
+       0,
+       32
+      ],
+      "left_arm": [
+       -8,
+       0,
+       -30
+      ],
+      "head": [
+       -13,
+       0,
+       0
+      ],
+      "left_shin": [
+       8,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "t": 1.0,
+     "ease": "in_cubic",
+     "pose": {
+      "right_leg": [
+       -12,
+       0,
+       0
+      ],
+      "right_shin": [
+       12,
+       0,
+       0
+      ],
+      "right_foot": [
+       0,
+       0,
+       0
+      ],
+      "body": {
+       "rotation": [
+        0,
+        0,
+        4
+       ],
+       "position": [
+        0,
+        -3.6,
+        0
+       ]
+      },
+      "torso": [
+       16,
+       0,
+       3
+      ],
+      "right_arm": [
+       6,
+       0,
+       10
+      ],
+      "left_arm": [
+       6,
+       0,
+       -10
+      ],
+      "head": [
+       10,
+       0,
+       0
+      ],
+      "left_leg": [
+       -10,
+       0,
+       0
+      ],
+      "left_shin": [
+       24,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "t": 1.12,
+     "ease": "out_quad",
+     "pose": {
+      "right_leg": [
+       -10,
+       0,
+       0
+      ],
+      "right_shin": [
+       10,
+       0,
+       0
+      ],
+      "body": {
+       "rotation": [
+        0,
+        0,
+        3
+       ],
+       "position": [
+        0,
+        -2.6,
+        0
+       ]
+      },
+      "torso": [
+       12,
+       0,
+       2
+      ],
+      "right_arm": [
+       3,
+       0,
+       8
+      ],
+      "left_arm": [
+       3,
+       0,
+       -8
+      ],
+      "head": [
+       7,
+       0,
+       0
+      ],
+      "left_leg": [
+       -8,
+       0,
+       0
+      ],
+      "left_shin": [
+       18,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "t": 1.6,
+     "ease": "in_out",
+     "pose": {}
+    }
+   ],
+   "marks": [
+    {
+     "t": 1.0,
+     "label": "The foot lands and the slag wave leaves (STAMP_LANDS 20)"
+    }
+   ]
+  },
+  "ladle_fling": {
+   "length": 1.3,
+   "loop": false,
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {}
+    },
+    {
+     "t": 0.42,
+     "ease": "out",
+     "pose": {
+      "left_arm": [
+       38,
+       0,
+       -10
+      ],
+      "left_forearm": [
+       22,
+       0,
+       0
+      ],
+      "torso": [
+       -6,
+       -22,
+       0
+      ],
+      "body": {
+       "rotation": [
+        0,
+        -10,
+        0
+       ],
+       "position": [
+        0,
+        -1,
+        0
+       ]
+      },
+      "head": [
+       0,
+       14,
+       0
+      ],
+      "right_arm": [
+       -10,
+       0,
+       10
+      ],
+      "left_leg": [
+       10,
+       0,
+       0
+      ],
+      "right_leg": [
+       -12,
+       0,
+       0
+      ],
+      "right_shin": [
+       14,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "t": 0.6,
+     "ease": "in_quad",
+     "pose": {
+      "left_arm": [
+       -96,
+       0,
+       -4
+      ],
+      "left_forearm": [
+       -8,
+       0,
+       0
+      ],
+      "ladle": [
+       -46,
+       0,
+       0
+      ],
+      "torso": [
+       12,
+       16,
+       0
+      ],
+      "body": {
+       "rotation": [
+        0,
+        9,
+        0
+       ],
+       "position": [
+        0,
+        -1.8,
+        0
+       ]
+      },
+      "head": [
+       4,
+       6,
+       0
+      ],
+      "right_arm": [
+       8,
+       0,
+       6
+      ],
+      "left_leg": [
+       -16,
+       0,
+       0
+      ],
+      "left_shin": [
+       14,
+       0,
+       0
+      ],
+      "right_leg": [
+       8,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "t": 0.76,
+     "ease": "out",
+     "pose": {
+      "left_arm": [
+       -112,
+       0,
+       -4
+      ],
+      "left_forearm": [
+       -14,
+       0,
+       0
+      ],
+      "ladle": [
+       -62,
+       0,
+       0
+      ],
+      "torso": [
+       16,
+       20,
+       0
+      ],
+      "body": {
+       "rotation": [
+        0,
+        11,
+        0
+       ],
+       "position": [
+        0,
+        -2,
+        0
+       ]
+      },
+      "head": [
+       6,
+       8,
+       0
+      ],
+      "right_arm": [
+       10,
+       0,
+       6
+      ],
+      "left_leg": [
+       -16,
+       0,
+       0
+      ],
+      "left_shin": [
+       14,
+       0,
+       0
+      ],
+      "right_leg": [
+       8,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "t": 1.3,
+     "ease": "in_out",
+     "pose": {}
+    }
+   ],
+   "marks": [
+    {
+     "t": 0.6,
+     "label": "The ladle lets go of the globs (FLING_RELEASE 12)"
+    }
+   ]
+  },
+  "stoke_call": {
+   "length": 1.5,
+   "loop": false,
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {}
+    },
+    {
+     "t": 0.8,
+     "ease": "in_out",
+     "pose": {
+      "torso": [
+       -12,
+       0,
+       0
+      ],
+      "body": {
+       "position": [
+        0,
+        1.2,
+        0
+       ]
+      },
+      "head": [
+       -22,
+       0,
+       0
+      ],
+      "right_arm": [
+       -10,
+       0,
+       22
+      ],
+      "left_arm": [
+       -10,
+       0,
+       -22
+      ],
+      "door": [
+       0,
+       -40,
+       0
+      ],
+      "bellows_left": [
+       0,
+       0,
+       -14
+      ],
+      "bellows_right": [
+       0,
+       0,
+       14
+      ]
+     }
+    },
+    {
+     "t": 1.0,
+     "ease": "in_cubic",
+     "pose": {
+      "torso": [
+       12,
+       0,
+       0
+      ],
+      "body": {
+       "position": [
+        0,
+        -1.8,
+        0
+       ]
+      },
+      "head": [
+       10,
+       0,
+       0
+      ],
+      "right_arm": [
+       6,
+       0,
+       8
+      ],
+      "left_arm": [
+       6,
+       0,
+       -8
+      ],
+      "door": [
+       0,
+       -70,
+       0
+      ],
+      "bellows_left": [
+       0,
+       0,
+       6
+      ],
+      "bellows_right": [
+       0,
+       0,
+       -6
+      ]
+     }
+    },
+    {
+     "t": 1.5,
+     "ease": "in_out",
+     "pose": {}
+    }
+   ],
+   "marks": [
+    {
+     "t": 1.0,
+     "label": "The stoke (Draught.STOKE_TELL 20)"
+    }
+   ]
+  },
+  "gutter": {
+   "length": 5.0,
+   "loop": false,
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {}
+    },
+    {
+     "t": 0.35,
+     "ease": "out_back",
+     "pose": {
+      "torso": [
+       24,
+       0,
+       -10
+      ],
+      "body": {
+       "position": [
+        0,
+        -2,
+        0
+       ]
+      },
+      "head": [
+       24,
+       0,
+       0
+      ],
+      "right_arm": [
+       14,
+       0,
+       6
+      ],
+      "left_arm": [
+       14,
+       0,
+       -6
+      ],
+      "right_leg": [
+       -10,
+       0,
+       0
+      ],
+      "left_shin": [
+       20,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "t": 1.2,
+     "ease": "in_out",
+     "pose": {
+      "body": {
+       "rotation": [
+        8,
+        0,
+        0
+       ],
+       "position": [
+        0,
+        -7,
+        0
+       ]
+      },
+      "torso": [
+       28,
+       0,
+       -4
+      ],
+      "head": [
+       22,
+       0,
+       0
+      ],
+      "left_leg": [
+       -62,
+       0,
+       0
+      ],
+      "left_shin": [
+       68,
+       0,
+       0
+      ],
+      "left_foot": [
+       -6,
+       0,
+       0
+      ],
+      "right_leg": [
+       6,
+       0,
+       0
+      ],
+      "right_shin": [
+       84,
+       0,
+       0
+      ],
+      "right_foot": [
+       -34,
+       0,
+       0
+      ],
+      "right_arm": [
+       -14,
+       0,
+       12
+      ],
+      "left_arm": [
+       4,
+       0,
+       -12
+      ]
+     }
+    },
+    {
+     "t": 2.0,
+     "ease": "out",
+     "pose": {
+      "body": {
+       "rotation": [
+        10,
+        0,
+        0
+       ],
+       "position": [
+        0,
+        -7.4,
+        0
+       ]
+      },
+      "torso": [
+       38,
+       0,
+       -4
+      ],
+      "head": [
+       30,
+       0,
+       0
+      ],
+      "left_leg": [
+       -62,
+       0,
+       0
+      ],
+      "left_shin": [
+       68,
+       0,
+       0
+      ],
+      "left_foot": [
+       -6,
+       0,
+       0
+      ],
+      "right_leg": [
+       6,
+       0,
+       0
+      ],
+      "right_shin": [
+       84,
+       0,
+       0
+      ],
+      "right_foot": [
+       -34,
+       0,
+       0
+      ],
+      "right_arm": [
+       -10,
+       0,
+       12
+      ],
+      "left_arm": [
+       8,
+       0,
+       -12
+      ]
+     }
+    },
+    {
+     "t": 2.4,
+     "ease": "in_out",
+     "pose": {
+      "body": {
+       "rotation": [
+        8,
+        0,
+        0
+       ],
+       "position": [
+        0,
+        -7,
+        0
+       ]
+      },
+      "torso": [
+       29,
+       0,
+       -4
+      ],
+      "head": [
+       22,
+       0,
+       0
+      ],
+      "left_leg": [
+       -62,
+       0,
+       0
+      ],
+      "left_shin": [
+       68,
+       0,
+       0
+      ],
+      "left_foot": [
+       -6,
+       0,
+       0
+      ],
+      "right_leg": [
+       6,
+       0,
+       0
+      ],
+      "right_shin": [
+       84,
+       0,
+       0
+      ],
+      "right_foot": [
+       -34,
+       0,
+       0
+      ],
+      "right_arm": [
+       -14,
+       0,
+       12
+      ],
+      "left_arm": [
+       4,
+       0,
+       -12
+      ]
+     }
+    },
+    {
+     "t": 3.0,
+     "ease": "out",
+     "pose": {
+      "body": {
+       "rotation": [
+        10,
+        0,
+        0
+       ],
+       "position": [
+        0,
+        -7.4,
+        0
+       ]
+      },
+      "torso": [
+       36,
+       0,
+       -2
+      ],
+      "head": [
+       28,
+       0,
+       0
+      ],
+      "left_leg": [
+       -62,
+       0,
+       0
+      ],
+      "left_shin": [
+       68,
+       0,
+       0
+      ],
+      "left_foot": [
+       -6,
+       0,
+       0
+      ],
+      "right_leg": [
+       6,
+       0,
+       0
+      ],
+      "right_shin": [
+       84,
+       0,
+       0
+      ],
+      "right_foot": [
+       -34,
+       0,
+       0
+      ],
+      "right_arm": [
+       -10,
+       0,
+       12
+      ],
+      "left_arm": [
+       8,
+       0,
+       -12
+      ]
+     }
+    },
+    {
+     "t": 3.6,
+     "ease": "in_out",
+     "pose": {
+      "body": {
+       "rotation": [
+        8,
+        0,
+        0
+       ],
+       "position": [
+        0,
+        -7,
+        0
+       ]
+      },
+      "torso": [
+       28,
+       0,
+       -4
+      ],
+      "head": [
+       20,
+       0,
+       0
+      ],
+      "left_leg": [
+       -62,
+       0,
+       0
+      ],
+      "left_shin": [
+       68,
+       0,
+       0
+      ],
+      "left_foot": [
+       -6,
+       0,
+       0
+      ],
+      "right_leg": [
+       6,
+       0,
+       0
+      ],
+      "right_shin": [
+       84,
+       0,
+       0
+      ],
+      "right_foot": [
+       -34,
+       0,
+       0
+      ],
+      "right_arm": [
+       -14,
+       0,
+       12
+      ],
+      "left_arm": [
+       4,
+       0,
+       -12
+      ]
+     }
+    },
+    {
+     "t": 4.4,
+     "ease": "in_out",
+     "pose": {
+      "body": {
+       "rotation": [
+        4,
+        0,
+        0
+       ],
+       "position": [
+        0,
+        -3,
+        0
+       ]
+      },
+      "torso": [
+       16,
+       0,
+       -2
+      ],
+      "head": [
+       8,
+       0,
+       0
+      ],
+      "left_leg": [
+       -34,
+       0,
+       0
+      ],
+      "left_shin": [
+       40,
+       0,
+       0
+      ],
+      "right_leg": [
+       2,
+       0,
+       0
+      ],
+      "right_shin": [
+       40,
+       0,
+       0
+      ],
+      "right_foot": [
+       -14,
+       0,
+       0
+      ],
+      "right_arm": [
+       -4,
+       0,
+       6
+      ],
+      "left_arm": [
+       2,
+       0,
+       -6
+      ]
+     }
+    },
+    {
+     "t": 5.0,
+     "ease": "in_out",
+     "pose": {}
+    }
+   ],
+   "marks": [
+    {
+     "t": 5.0,
+     "label": "It draws again: the flues open (Draught.GUTTER_TICKS 100)"
+    }
+   ]
+  },
+  "backdraft": {
+   "length": 3.0,
+   "loop": false,
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {}
+    },
+    {
+     "t": 1.7,
+     "ease": "in_out",
+     "pose": {
+      "torso": [
+       -22,
+       0,
+       0
+      ],
+      "body": {
+       "position": [
+        0,
+        1.6,
+        0
+       ]
+      },
+      "head": [
+       -26,
+       0,
+       0
+      ],
+      "right_arm": [
+       -40,
+       0,
+       44
+      ],
+      "left_arm": [
+       -40,
+       0,
+       -44
+      ],
+      "right_forearm": [
+       -18,
+       0,
+       0
+      ],
+      "left_leg": [
+       -10,
+       0,
+       -8
+      ],
+      "right_leg": [
+       -10,
+       0,
+       8
+      ],
+      "bellows_left": [
+       0,
+       0,
+       -18
+      ],
+      "bellows_right": [
+       0,
+       0,
+       18
+      ],
+      "door": [
+       0,
+       -20,
+       0
+      ]
+     }
+    },
+    {
+     "t": 1.95,
+     "ease": "in_out",
+     "pose": {
+      "torso": [
+       -26,
+       0,
+       0
+      ],
+      "body": {
+       "position": [
+        0,
+        2.0,
+        0
+       ]
+      },
+      "head": [
+       -30,
+       0,
+       0
+      ],
+      "right_arm": [
+       -50,
+       0,
+       54
+      ],
+      "left_arm": [
+       -50,
+       0,
+       -54
+      ],
+      "right_forearm": [
+       -22,
+       0,
+       0
+      ],
+      "left_leg": [
+       -10,
+       0,
+       -8
+      ],
+      "right_leg": [
+       -10,
+       0,
+       8
+      ],
+      "bellows_left": [
+       0,
+       0,
+       -22
+      ],
+      "bellows_right": [
+       0,
+       0,
+       22
+      ],
+      "door": [
+       0,
+       -24,
+       0
+      ]
+     }
+    },
+    {
+     "t": 2.05,
+     "ease": "in_cubic",
+     "pose": {
+      "torso": [
+       24,
+       0,
+       0
+      ],
+      "body": {
+       "position": [
+        0,
+        -3,
+        0
+       ]
+      },
+      "head": [
+       16,
+       0,
+       0
+      ],
+      "right_arm": [
+       28,
+       0,
+       58
+      ],
+      "left_arm": [
+       28,
+       0,
+       -58
+      ],
+      "right_forearm": [
+       0,
+       0,
+       0
+      ],
+      "left_leg": [
+       -16,
+       0,
+       -8
+      ],
+      "left_shin": [
+       20,
+       0,
+       0
+      ],
+      "right_leg": [
+       -16,
+       0,
+       8
+      ],
+      "right_shin": [
+       20,
+       0,
+       0
+      ],
+      "bellows_left": [
+       0,
+       0,
+       8
+      ],
+      "bellows_right": [
+       0,
+       0,
+       -8
+      ],
+      "door": [
+       0,
+       -80,
+       0
+      ]
+     }
+    },
+    {
+     "t": 2.3,
+     "ease": "out",
+     "pose": {
+      "torso": [
+       18,
+       0,
+       0
+      ],
+      "body": {
+       "position": [
+        0,
+        -2.2,
+        0
+       ]
+      },
+      "head": [
+       12,
+       0,
+       0
+      ],
+      "right_arm": [
+       20,
+       0,
+       44
+      ],
+      "left_arm": [
+       20,
+       0,
+       -44
+      ],
+      "left_leg": [
+       -12,
+       0,
+       -6
+      ],
+      "left_shin": [
+       14,
+       0,
+       0
+      ],
+      "right_leg": [
+       -12,
+       0,
+       6
+      ],
+      "right_shin": [
+       14,
+       0,
+       0
+      ],
+      "door": [
+       0,
+       -60,
+       0
+      ]
+     }
+    },
+    {
+     "t": 3.0,
+     "ease": "in_out",
+     "pose": {}
+    }
+   ],
+   "marks": [
+    {
+     "t": 2.0,
+     "label": "The backdraft bursts round it (Draught.BACKDRAFT_TELL 40; BACKDRAFT_RADIUS 8)",
+     "ring": [
+      0.0,
+      8.0
+     ]
+    }
+   ]
+  },
+  "shed": {
+   "length": 0.9,
+   "loop": false,
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {}
+    },
+    {
+     "t": 0.1,
+     "ease": "out_back",
+     "pose": {
+      "torso": [
+       -16,
+       0,
+       0
+      ],
+      "body": {
+       "position": [
+        0,
+        2,
+        0
+       ]
+      },
+      "head": [
+       -22,
+       0,
+       0
+      ],
+      "right_arm": [
+       0,
+       0,
+       52
+      ],
+      "left_arm": [
+       0,
+       0,
+       -52
+      ],
+      "right_forearm": [
+       -20,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "t": 0.35,
+     "ease": "out",
+     "pose": {
+      "torso": [
+       8,
+       0,
+       0
+      ],
+      "body": {
+       "position": [
+        0,
+        -1,
+        0
+       ]
+      },
+      "head": [
+       4,
+       0,
+       0
+      ],
+      "right_arm": [
+       10,
+       0,
+       20
+      ],
+      "left_arm": [
+       10,
+       0,
+       -20
+      ]
+     }
+    },
+    {
+     "t": 0.9,
+     "ease": "in_out",
+     "pose": {}
+    }
+   ]
+  },
+  "summon": {
+   "bpm": 136,
+   "beats": 16,
+   "loop": false,
+   "keys": [
+    {
+     "t": 0,
+     "pose": {
+      "body": {
+       "rotation": [
+        10,
+        0,
+        0
+       ],
+       "position": [
+        0,
+        -7.4,
+        0
+       ]
+      },
+      "torso": [
+       40,
+       0,
+       0
+      ],
+      "head": [
+       34,
+       0,
+       0
+      ],
+      "left_leg": [
+       -62,
+       0,
+       0
+      ],
+      "left_shin": [
+       68,
+       0,
+       0
+      ],
+      "left_foot": [
+       -6,
+       0,
+       0
+      ],
+      "right_leg": [
+       6,
+       0,
+       0
+      ],
+      "right_shin": [
+       84,
+       0,
+       0
+      ],
+      "right_foot": [
+       -34,
+       0,
+       0
+      ],
+      "right_arm": [
+       -6,
+       0,
+       12
+      ],
+      "left_arm": [
+       10,
+       0,
+       -12
+      ],
+      "door": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "t": 3.75,
+     "ease": "in_out",
+     "pose": {
+      "body": {
+       "rotation": [
+        10,
+        0,
+        0
+       ],
+       "position": [
+        0,
+        -7.6,
+        0
+       ]
+      },
+      "torso": [
+       42,
+       0,
+       0
+      ],
+      "head": [
+       36,
+       0,
+       0
+      ],
+      "left_leg": [
+       -62,
+       0,
+       0
+      ],
+      "left_shin": [
+       68,
+       0,
+       0
+      ],
+      "left_foot": [
+       -6,
+       0,
+       0
+      ],
+      "right_leg": [
+       6,
+       0,
+       0
+      ],
+      "right_shin": [
+       84,
+       0,
+       0
+      ],
+      "right_foot": [
+       -34,
+       0,
+       0
+      ],
+      "right_arm": [
+       -6,
+       0,
+       12
+      ],
+      "left_arm": [
+       10,
+       0,
+       -12
+      ]
+     }
+    },
+    {
+     "t": 4.0,
+     "ease": "out_back",
+     "pose": {
+      "body": {
+       "rotation": [
+        8,
+        0,
+        0
+       ],
+       "position": [
+        0,
+        -7,
+        0
+       ]
+      },
+      "torso": [
+       18,
+       0,
+       0
+      ],
+      "head": [
+       -16,
+       0,
+       0
+      ],
+      "left_leg": [
+       -62,
+       0,
+       0
+      ],
+      "left_shin": [
+       68,
+       0,
+       0
+      ],
+      "left_foot": [
+       -6,
+       0,
+       0
+      ],
+      "right_leg": [
+       6,
+       0,
+       0
+      ],
+      "right_shin": [
+       84,
+       0,
+       0
+      ],
+      "right_foot": [
+       -34,
+       0,
+       0
+      ],
+      "right_arm": [
+       -10,
+       0,
+       16
+      ],
+      "left_arm": [
+       6,
+       0,
+       -16
+      ],
+      "door": [
+       0,
+       -50,
+       0
+      ]
+     }
+    },
+    {
+     "t": 7.5,
+     "ease": "in_out",
+     "pose": {
+      "body": {
+       "position": [
+        0,
+        0.5,
+        0
+       ]
+      },
+      "torso": [
+       0,
+       0,
+       0
+      ],
+      "head": [
+       -6,
+       0,
+       0
+      ],
+      "right_arm": [
+       0,
+       0,
+       6
+      ],
+      "left_arm": [
+       0,
+       0,
+       -6
+      ],
+      "door": [
+       0,
+       -20,
+       0
+      ]
+     }
+    },
+    {
+     "t": 8.0,
+     "ease": "out_back",
+     "pose": {
+      "torso": [
+       -14,
+       0,
+       0
+      ],
+      "body": {
+       "position": [
+        0,
+        1.4,
+        0
+       ]
+      },
+      "head": [
+       -20,
+       0,
+       0
+      ],
+      "right_arm": [
+       -26,
+       0,
+       40
+      ],
+      "left_arm": [
+       -26,
+       0,
+       -40
+      ],
+      "right_forearm": [
+       -20,
+       0,
+       0
+      ],
+      "door": [
+       0,
+       -60,
+       0
+      ],
+      "bellows_left": [
+       0,
+       0,
+       -16
+      ],
+      "bellows_right": [
+       0,
+       0,
+       16
+      ]
+     }
+    },
+    {
+     "t": 11.5,
+     "ease": "in_out",
+     "pose": {
+      "torso": [
+       -10,
+       0,
+       0
+      ],
+      "body": {
+       "position": [
+        0,
+        1.0,
+        0
+       ]
+      },
+      "head": [
+       -14,
+       0,
+       0
+      ],
+      "right_arm": [
+       -22,
+       0,
+       34
+      ],
+      "left_arm": [
+       -22,
+       0,
+       -34
+      ],
+      "right_forearm": [
+       -16,
+       0,
+       0
+      ],
+      "door": [
+       0,
+       -40,
+       0
+      ],
+      "bellows_left": [
+       0,
+       0,
+       -10
+      ],
+      "bellows_right": [
+       0,
+       0,
+       10
+      ]
+     }
+    },
+    {
+     "t": 13.5,
+     "ease": "out",
+     "pose": {
+      "torso": [
+       -18,
+       30,
+       -5
+      ],
+      "body": {
+       "rotation": [
+        0,
+        12,
+        0
+       ],
+       "position": [
+        0,
+        -0.5,
+        0
+       ]
+      },
+      "right_arm": [
+       -176,
+       -14,
+       18
+      ],
+      "right_forearm": [
+       -44,
+       0,
+       0
+      ],
+      "maul": [
+       -26,
+       0,
+       0
+      ],
+      "left_arm": [
+       -10,
+       0,
+       -7
+      ],
+      "head": [
+       -14,
+       -18,
+       0
+      ],
+      "left_leg": [
+       -20,
+       0,
+       0
+      ],
+      "left_shin": [
+       22,
+       0,
+       0
+      ],
+      "right_leg": [
+       12,
+       0,
+       0
+      ],
+      "right_shin": [
+       8,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "t": 14.0,
+     "ease": "in_cubic",
+     "pose": {
+      "torso": [
+       30,
+       -12,
+       4
+      ],
+      "body": {
+       "rotation": [
+        0,
+        -8,
+        0
+       ],
+       "position": [
+        0,
+        -4,
+        0
+       ]
+      },
+      "right_arm": [
+       -34,
+       0,
+       6
+      ],
+      "right_forearm": [
+       -8,
+       0,
+       0
+      ],
+      "maul": [
+       14,
+       0,
+       0
+      ],
+      "left_arm": [
+       12,
+       0,
+       4
+      ],
+      "head": [
+       14,
+       8,
+       0
+      ],
+      "left_leg": [
+       -30,
+       0,
+       0
+      ],
+      "left_shin": [
+       36,
+       0,
+       0
+      ],
+      "left_foot": [
+       -8,
+       0,
+       0
+      ],
+      "right_leg": [
+       16,
+       0,
+       0
+      ],
+      "right_shin": [
+       26,
+       0,
+       0
+      ],
+      "right_foot": [
+       -10,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "t": 14.4,
+     "ease": "out_quad",
+     "pose": {
+      "torso": [
+       24,
+       -10,
+       3
+      ],
+      "body": {
+       "rotation": [
+        0,
+        -7,
+        0
+       ],
+       "position": [
+        0,
+        -3,
+        0
+       ]
+      },
+      "right_arm": [
+       -42,
+       0,
+       6
+      ],
+      "right_forearm": [
+       -12,
+       0,
+       0
+      ],
+      "maul": [
+       6,
+       0,
+       0
+      ],
+      "left_arm": [
+       8,
+       0,
+       3
+      ],
+      "head": [
+       4,
+       6,
+       0
+      ],
+      "left_leg": [
+       -26,
+       0,
+       0
+      ],
+      "left_shin": [
+       30,
+       0,
+       0
+      ],
+      "right_leg": [
+       14,
+       0,
+       0
+      ],
+      "right_shin": [
+       22,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "t": 16.0,
+     "ease": "in_out",
+     "pose": {}
+    }
+   ],
+   "marks": [
+    {
+     "t": 4,
+     "label": "Hit with the reveal scene (beat 4 of B07)"
+    },
+    {
+     "t": 14,
+     "label": "Hit with the reveal scene (beat 14 of B07)"
+    }
+   ]
+  },
+  "death": {
+   "length": 2.2,
+   "loop": "hold",
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {}
+    },
+    {
+     "t": 0.3,
+     "ease": "out_back",
+     "pose": {
+      "torso": [
+       -18,
+       0,
+       -8
+      ],
+      "body": {
+       "position": [
+        0,
+        1,
+        0
+       ]
+      },
+      "head": [
+       -26,
+       0,
+       0
+      ],
+      "right_arm": [
+       -20,
+       0,
+       30
+      ],
+      "left_arm": [
+       -20,
+       0,
+       -30
+      ]
+     }
+    },
+    {
+     "t": 0.9,
+     "ease": "in_out",
+     "pose": {
+      "body": {
+       "position": [
+        0,
+        -7.4,
+        0
+       ]
+      },
+      "torso": [
+       20,
+       0,
+       -4
+      ],
+      "head": [
+       26,
+       0,
+       0
+      ],
+      "left_leg": [
+       -4,
+       0,
+       0
+      ],
+      "left_shin": [
+       86,
+       0,
+       0
+      ],
+      "left_foot": [
+       -30,
+       0,
+       0
+      ],
+      "right_leg": [
+       -4,
+       0,
+       0
+      ],
+      "right_shin": [
+       86,
+       0,
+       0
+      ],
+      "right_foot": [
+       -30,
+       0,
+       0
+      ],
+      "right_arm": [
+       18,
+       0,
+       10
+      ],
+      "left_arm": [
+       18,
+       0,
+       -10
+      ]
+     }
+    },
+    {
+     "t": 1.5,
+     "ease": "in_quad",
+     "pose": {
+      "body": {
+       "rotation": [
+        50,
+        0,
+        0
+       ],
+       "position": [
+        0,
+        -9,
+        0
+       ]
+      },
+      "torso": [
+       32,
+       0,
+       -6
+      ],
+      "head": [
+       24,
+       0,
+       0
+      ],
+      "left_leg": [
+       -50,
+       0,
+       0
+      ],
+      "left_shin": [
+       86,
+       0,
+       0
+      ],
+      "left_foot": [
+       -30,
+       0,
+       0
+      ],
+      "right_leg": [
+       -50,
+       0,
+       0
+      ],
+      "right_shin": [
+       86,
+       0,
+       0
+      ],
+      "right_foot": [
+       -30,
+       0,
+       0
+      ],
+      "right_arm": [
+       -70,
+       0,
+       24
+      ],
+      "left_arm": [
+       -70,
+       0,
+       -24
+      ]
+     }
+    },
+    {
+     "t": 1.65,
+     "ease": "out_quad",
+     "pose": {
+      "body": {
+       "rotation": [
+        57,
+        0,
+        0
+       ],
+       "position": [
+        0,
+        -10,
+        0
+       ]
+      },
+      "torso": [
+       36,
+       0,
+       -6
+      ],
+      "head": [
+       28,
+       0,
+       0
+      ],
+      "left_leg": [
+       -56,
+       0,
+       0
+      ],
+      "left_shin": [
+       86,
+       0,
+       0
+      ],
+      "left_foot": [
+       -30,
+       0,
+       0
+      ],
+      "right_leg": [
+       -56,
+       0,
+       0
+      ],
+      "right_shin": [
+       86,
+       0,
+       0
+      ],
+      "right_foot": [
+       -30,
+       0,
+       0
+      ],
+      "right_arm": [
+       -80,
+       0,
+       28
+      ],
+      "left_arm": [
+       -80,
+       0,
+       -28
+      ]
+     }
+    },
+    {
+     "t": 2.2,
+     "ease": "in_out",
+     "pose": {
+      "body": {
+       "rotation": [
+        55,
+        0,
+        0
+       ],
+       "position": [
+        0,
+        -10,
+        0
+       ]
+      },
+      "torso": [
+       34,
+       0,
+       -6
+      ],
+      "head": [
+       30,
+       0,
+       0
+      ],
+      "left_leg": [
+       -55,
+       0,
+       0
+      ],
+      "left_shin": [
+       86,
+       0,
+       0
+      ],
+      "left_foot": [
+       -30,
+       0,
+       0
+      ],
+      "right_leg": [
+       -55,
+       0,
+       0
+      ],
+      "right_shin": [
+       86,
+       0,
+       0
+      ],
+      "right_foot": [
+       -30,
+       0,
+       0
+      ],
+      "right_arm": [
+       -78,
+       0,
+       26
+      ],
+      "left_arm": [
+       -78,
+       0,
+       -26
+      ]
+     }
+    }
+   ],
+   "marks": [
+    {
+     "t": 2.2,
+     "label": "The body is removed (deathTicks 44)",
+     "end": true
+    }
+   ]
+  }
+ }
+}

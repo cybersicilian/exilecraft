@@ -1,0 +1,4 @@
+patch exile.heirlooms 1.0 for culture frostmarch
+  set lost_heirloom/setup/letter/key story.recovery.setup_frost
+  set lost_heirloom/lapse/after 30d
+  disable bad_harvest

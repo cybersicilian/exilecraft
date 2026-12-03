@@ -14,6 +14,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.MerchantMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.trading.ItemCost;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.item.trading.MerchantOffers;
 import net.neoforged.bus.api.IEventBus;
@@ -31,7 +32,7 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 public final class Shop {
     /** The most trades one shift-click makes. */
     public static final int BATCH = 64;
-    static final int PAY_A = 0, PAY_B = 1, RESULT = 2;
+    static final int PAY_A = 0, PAY_B = 1, RESULT = 2, FIRST_INV = 3, INV_SLOTS = 36;
 
     private Shop() {}
 
@@ -88,7 +89,7 @@ public final class Shop {
         int made = 0;
         while (made < (batch ? BATCH : 1) && !offer.isOutOfStock()) {
             returnPayment(player, m);
-            m.tryMoveItems(index);
+            fill(m, offer);
             topUp(player, m, PAY_A, offer.getCostA());
             topUp(player, m, PAY_B, offer.getCostB());
             ItemStack ready = out.getItem();
@@ -115,6 +116,30 @@ public final class Shop {
         int[] uses = new int[offers.size()];
         for (int i = 0; i < uses.length; i++) uses[i] = offers.get(i).getUses();
         ToClient.send(player, new Uses(m.containerId, uses, m.getTraderXp()));
+    }
+
+    /**
+     * Fills the payment slots from the inventory as vanilla's {@link MerchantMenu#tryMoveItems} does, but never with
+     * marked goods ({@link ShopPrice#marked}): stolen goods don't pay an honest merchant, as sales or as barter.
+     */
+    static void fill(MerchantMenu m, MerchantOffer offer) {
+        fill(m, PAY_A, offer.getItemCostA());
+        offer.getItemCostB().ifPresent(cost -> fill(m, PAY_B, cost));
+    }
+
+    private static void fill(MerchantMenu m, int slot, ItemCost cost) {
+        Slot pay = m.getSlot(slot);
+        for (int i = FIRST_INV; i < FIRST_INV + INV_SLOTS; i++) {
+            ItemStack s = m.getSlot(i).getItem();
+            if (s.isEmpty() || !cost.test(s) || ShopPrice.marked(s)) continue;
+            ItemStack in = pay.getItem();
+            if (!in.isEmpty() && !ItemStack.isSameItemSameComponents(s, in)) continue;
+            int max = s.getMaxStackSize(), moved = Math.min(max - in.getCount(), s.getCount());
+            ItemStack next = s.copyWithCount(in.getCount() + moved);
+            s.shrink(moved);
+            pay.set(next);
+            if (next.getCount() >= max) break;
+        }
     }
 
     /**

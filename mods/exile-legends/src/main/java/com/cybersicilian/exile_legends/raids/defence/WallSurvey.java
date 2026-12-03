@@ -19,6 +19,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -28,8 +29,10 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * bearings from a side, exile-rules' {@link EdgeWalk} walks in from the muster ring and reads the first barrier it meets
  * as a {@link Front}. A block is solid by its collision (plants and fluids aren't; logs and leaves are walked round, since
  * a tree is no wall), too hard for a breacher by {@link InvasionPlan#breakable}, too deep for a sapper at
- * {@link InvasionPlan#SAP_RESISTANCE} or as water or lava. Guns are the {@code #exile_legends:defence_turrets} block
- * entities in reach. Loaded chunks only: nothing is generated, kept or scanned block by block.
+ * {@link InvasionPlan#SAP_RESISTANCE} or as water or lava. A block in {@code #exile_legends:overhangs} (Exile Core's
+ * barbed coping) whose lip leans out along the bearing is a lip in itself. Guns are the
+ * {@code #exile_legends:defence_turrets} block entities in reach. Loaded chunks only: nothing is generated, kept or
+ * scanned block by block.
  */
 public final class WallSurvey {
     /** Where the walk starts: the muster ring, where waves gather. */
@@ -41,6 +44,9 @@ public final class WallSurvey {
     /** The turrets a survey counts as guns: the pack's, MineTorio's and Guardian Beam Defense's. */
     public static final TagKey<Block> TURRETS = TagKey.create(Registries.BLOCK,
             ResourceLocation.fromNamespaceAndPath("exile_legends", "defence_turrets"));
+    /** Blocks whose own lip hangs out the way they face, so a climber can't get past them (#1907). */
+    public static final TagKey<Block> OVERHANGS = TagKey.create(Registries.BLOCK,
+            ResourceLocation.fromNamespaceAndPath("exile_legends", "overhangs"));
 
     private WallSurvey() {
     }
@@ -68,6 +74,11 @@ public final class WallSurvey {
             out.add(EdgeWalk.meet(new Ray(level, center, Assault.bearing(side, i), guns), OUTER, INNER));
         }
         return List.copyOf(out);
+    }
+
+    /** One bearing read with where its barrier stands: the Command Post draws the stretch there (#1908). */
+    public static EdgeWalk.Reach reach(ServerLevel level, BlockPos center, double angle, List<BlockPos> guns) {
+        return EdgeWalk.meet(new Ray(level, center, angle, guns), OUTER, INNER);
     }
 
     /** The ground spot {@code r} blocks out from {@code center} along {@code angle}. */
@@ -122,6 +133,15 @@ public final class WallSurvey {
             BlockPos p = at(r, y);
             VoxelShape shape = level.getBlockState(p).getCollisionShape(level, p);
             return shape.isEmpty() ? 0 : shape.max(Direction.Axis.Y);
+        }
+
+        @Override
+        public boolean overhangs(int r, int y) {
+            BlockState s = level.getBlockState(at(r, y));
+            if (!s.is(OVERHANGS)) return false;
+            if (!s.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) return true;
+            Direction lip = s.getValue(BlockStateProperties.HORIZONTAL_FACING);
+            return lip.getStepX() * Math.cos(angle) + lip.getStepZ() * Math.sin(angle) > 0;
         }
 
         @Override

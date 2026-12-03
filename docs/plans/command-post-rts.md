@@ -37,7 +37,8 @@ on 2026-12-02.
 | The town's stores: Core stockpiles and item containers | `compat/CoreStores` (wraps `ExileServices.stockpiles()`) | Reachable | Without Core there are no stores. Menders and medics then wait |
 | **The plan table** (this plan, phase 0) | `client/PlanTool`, `post/Planning`, `role/PlanBook` and `GapBook`; rules `command/WallPlan` | Compiled. Reachable after the next build | JUnit passes outside Gradle. `PlanGameTest` hasn't been run |
 | The building tab: the town's stockpiles and rooms in the post | #753 | Doc | Folded into phase 6 |
-| The weak-points layer: what raiders read, shown in the post | [tower-defence-deepening.md](tower-defence-deepening.md) phase 3 | Doc | Folded into phase 5 here |
+| **Alarm and rally** (phase 2, #1922): the town's alarm (peace, alert, battle) and rally point, the lamps and banner peg in the view, the alarm bell | rules `command/Alarm`; `post/Alarms`, `AlarmBook`, `AlarmBellBlock`; `role/RoleGoal`, `work/*`; Legends `raids/defence/CommandDefence` and `InvasionManager` hooks | Compiled. Reachable after the next build | JUnit `AlarmTest` passes outside Gradle. `AlarmGameTest` hasn't been run |
+| **Prep list and weak points** (phase 5, #1908): what the raiders read, shown as arcs and icons over the town, and the ranked list of what the town lacks | rules `defence/Readiness`; `post/Defences` (the hook Legends fills), `post/Readout`, `net/DefenceView`; `client/DefenceLayer`, `PrepList`, `DefenceIcons` | Compiled. Reachable after the next build | JUnit `ReadinessTest` passes outside Gradle. Legends `PostSurveyGameTest` hasn't been run |
 
 ## 2. What Commons offers the post
 
@@ -79,8 +80,8 @@ How roles behave in each alarm state (the default, recorded in §6, call 4):
 | Civilian | Own day | Own day, staying near home | Shelters at the rally point or at home |
 | Worker | At the station | At the station | Shelters |
 | Mender | Repairs, then plans | Wall plans and wall repairs first | Holds until no hostile is within 12 blocks of the gap |
-| Hauler | Loose items, crates | Turret crates first | Turret crates within the walls only |
-| Guard | Home to centre | Walks to the guard posts | Holds the posts and fights |
+| Hauler | Loose items, crates | Crates first (turret crates once #1924 marks them) | Crates only, nothing loose |
+| Guard | Home to centre | Rally point to centre (guard posts once #1923 lands) | Holds the bell that rang, else the rally point, and fights |
 | Medic | Tends the hurt | Tends the hurt | Tends the hurt behind the walls |
 
 ## 4. The Anno side: building up the town from the post
@@ -230,6 +231,10 @@ Decided by sensible default and recorded here, not asked:
   wave. Each role reads it (the table in §3). One rally flag per town.
 - Where: `post/Alarm` (new), `role/RoleGoal`, `work/*`; a hook in Legends `raids/invasion/InvasionManager`.
 - Done when: the three GameTests in §8 phase 2 pass. Call 4 is answered or its default is kept.
+- Built 2026-12-03: the default of call 4 is kept. The view's head-right lamps set the alarm (battle rings the bell
+  nearest the post); the banner peg plants the rally point (a roof clicked from above puts it on the room's floor).
+  Dawn steps a battle down to alert while a herald's word stands, else to peace; a battle with no hostile in the town
+  for a minute ends. A guard who sees an invader runs to the nearest bell. Bands don't move the alarm yet.
 
 **C3. Guard posts and patrol routes saved with the town** [#1923](https://github.com/cybersicilian/exilecraft/issues/1923)
 - What: posts and routes the commander sets from the view, stood by as many guards as `Duties` wants on watch.
@@ -246,6 +251,9 @@ Decided by sensible default and recorded here, not asked:
 - What: after a herald, a ranked list in the post and a layer on the map, both from the fronts the muster reads.
 - Where: rules `defence/Readiness`; Command `client/WeakPointsLayer`, `client/PrepList`; one packet.
 - Done when: JUnit and the GameTest in §8 phase 5 pass.
+- Built 2026-12-03: the list shows before a herald too (every wall answer, ticked where met) and adds dry turrets
+  (Core turrets whose touching containers hold no rounds), gaps, guards against the town's books and the rally point.
+  L toggles the layer. Sea walls, floors and sorties show as "?" until something reads them.
 
 **C6. The town page in the post, with the chain readout** [#753](https://github.com/cybersicilian/exilecraft/issues/753) (absorbs #753)
 - What: a drawn town page with the treasury, people, mood, safety, tier and next tier, rooms and stores. A goods
@@ -272,5 +280,5 @@ Nothing this round needs another session's file. For later phases:
   reports them today.
 - **Commons `economy/trade/`** (the CK3 lane): a read API for a town's links, flows and keep levels, and a setter for
   keep levels (C8).
-- **Legends `raids/invasion/InvasionManager`** (this lane): call `Alarm.set` at the herald, the first wave and the
-  end (C2). This is this lane's file, but it is listed here so the hook isn't forgotten.
+- **Legends `raids/invasion/InvasionManager`**: done 2026-12-03 (the herald sets alert, each wave battle, the end and a
+  lapsed herald peace). The nightly bands (`RaidManager`) don't move the alarm yet.

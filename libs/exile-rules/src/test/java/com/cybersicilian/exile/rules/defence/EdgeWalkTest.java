@@ -6,7 +6,9 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 import org.junit.jupiter.api.Test;
 
 class EdgeWalkTest {
@@ -37,6 +39,8 @@ class EdgeWalkTest {
     /** One bearing: flat dirt ground whose top block is y -1 (a walker stands at 0), changed per test. */
     static final class Grid implements EdgeWalk.Bearing {
         final Map<Long, Cell> cells = new HashMap<>();
+        /** Blocks with their own lip over the outer face (barbed coping). */
+        final Set<Long> coping = new HashSet<>();
         int guns;
         int unloadedFrom = Integer.MAX_VALUE;
 
@@ -70,6 +74,13 @@ class EdgeWalkTest {
         @Override public boolean hard(int r, int y) { return at(r, y).hard; }
         @Override public boolean deep(int r, int y) { return at(r, y).deep; }
         @Override public int guns(int r, int y) { return guns; }
+        @Override public boolean overhangs(int r, int y) { return coping.contains(((long) r << 32) | (y & 0xffffffffL)); }
+
+        Grid coping(int r, int y) {
+            set(r, y, Cell.STONE);
+            coping.add(((long) r << 32) | (y & 0xffffffffL));
+            return this;
+        }
     }
 
     static Front walk(Grid g) {
@@ -147,6 +158,17 @@ class EdgeWalkTest {
         Front f = walk(new Grid().column(10, 0, 1, Cell.STONE).set(11, 1, Cell.STONE));
         assertTrue(f.walled());
         assertFalse(f.lip(), "a block at head height is a lintel the walker meets first, not an overhang");
+    }
+
+    @Test
+    void barbedCopingOnTopIsALipWhereverItStands() {
+        Front f = walk(new Grid().column(10, 0, 2, Cell.STONE).coping(10, 3));
+        assertEquals(4, f.wall(), 1e-9, "the coping is the wall's top course");
+        assertTrue(f.lip(), "its own lip hangs over the outer face, with nothing beside it");
+        Front low = walk(new Grid().column(10, 0, 0, Cell.STONE).coping(10, 1));
+        assertTrue(low.walled() && low.lip(), "even a two-high wall a climber can't get over");
+        Front under = walk(new Grid().column(10, 0, 3, Cell.STONE).coping(10, 1));
+        assertFalse(under.lip(), "coping laid lower down the wall is no lip at its top");
     }
 
     @Test

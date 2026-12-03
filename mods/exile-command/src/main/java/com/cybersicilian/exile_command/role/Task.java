@@ -17,7 +17,13 @@ public enum Task {
     /** A worker whose wage wasn't paid today (Exile Commons, #690). */
     UNPAID,
     /** A mender raising what a commander planned from the post (the plan table). */
-    BUILDING;
+    BUILDING,
+    /** A guard holding the muster point in battle: the bell that rang, else the rally point (#1922). */
+    MUSTERING,
+    /** A guard running to the nearest alarm bell to ring it: it saw an invader. */
+    RINGING,
+    /** A townsperson walking back toward home under an alert. */
+    HOMEWARD;
 
     public static final StreamCodec<ByteBuf, Task> STREAM_CODEC = ByteBufCodecs.idMapper(i -> values()[i], Task::ordinal);
 

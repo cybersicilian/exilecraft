@@ -23,6 +23,7 @@ final class RegentDraught {
     private final Draught draught = new Draught();
     private final RegentFlues flues = new RegentFlues();
     private BlockPos stokeTarget;
+    private int openMask = RegentFlues.ALL_OPEN;
 
     Draught rule() {
         return draught;
@@ -40,9 +41,16 @@ final class RegentDraught {
         return draught.stands();
     }
 
-    void tick(SlagRegentEntity regent, ServerLevel level) {
+    /** Which flues drew at the last tick (bit per vent), for the crown the Regent wears. */
+    int openMask() {
+        return openMask;
+    }
+
+    /** One tick of the draught; returns what happened, so the Regent can show it. */
+    Draught.Event tick(SlagRegentEntity regent, ServerLevel level) {
         long now = level.getGameTime();
-        Draught.Event event = draught.tick(flues.open(level), flues.vents().size());
+        openMask = flues.openMask(level);
+        Draught.Event event = draught.tick(flues.vents().isEmpty() ? 0 : Integer.bitCount(openMask), flues.vents().size());
         if (now % 5 == 0) {
             flues.show(level, now);
         }
@@ -69,6 +77,7 @@ final class RegentDraught {
             }
         }
         showState(regent, level, now);
+        return event;
     }
 
     private void showState(SlagRegentEntity regent, ServerLevel level, long now) {

@@ -19,7 +19,8 @@ import net.neoforged.neoforge.client.event.SelectMusicEvent;
  * Plays the tracks the server pushes ({@link ExileMusic}): the highest layer's latest track loops, and a change hands
  * over as the layers say ({@link MusicLayer}: a crossfade into a place, a one-second cut under a boss, a fade out). While
  * it plays, and for the breath after a place, event or boss ends, vanilla's music is held off through
- * {@link SelectMusicEvent}. A story scene plays its own cue, so the director steps aside while one runs.
+ * {@link SelectMusicEvent}. A scene with its own music cue plays it, so the director steps aside while one runs; a
+ * scene without one (a boss's reveal, on the boss's track) leaves the director playing.
  *
  * <p>This is the first slice of #1256: layers and hand-overs. Gaps, beds, sections from cue sheets and ducking follow.
  */
@@ -50,7 +51,7 @@ public final class MusicDirector {
         if (retry > 0) {
             retry--;
         }
-        ExileMusic.Wanted want = SceneClient.active() ? null : ExileMusic.clientWanted();
+        ExileMusic.Wanted want = SceneClient.scored() ? null : ExileMusic.clientWanted();
         if (want != null && sounds.getSoundEvent(want.track()) == null) {
             want = null; // no sound for it yet: leave vanilla's music be
         }
@@ -85,7 +86,7 @@ public final class MusicDirector {
 
     /** How fast the track now playing goes when {@code want} replaces it (null: nothing does). */
     private static int outgoing(ExileMusic.Wanted want, int asked) {
-        if (SceneClient.active()) {
+        if (SceneClient.scored()) {
             return MusicLayer.SCENE.cutIn;
         }
         if (want != null && (want.layer().above(now.layer()) || want.layer() == now.layer())) {

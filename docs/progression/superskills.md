@@ -32,7 +32,7 @@ sees them.
 |---|---|---|
 | **Combat** | Weapons | Warrior, Archery, Gunnery, Throwing, Improvised Weapons, Snowball Fights |
 |  | Defence | Sentinel, Dodging, Improvised Armour, Bravery |
-|  | Warfare | Siegecraft, Watchkeeping, Bomb Squad, Bounty Hunting, Pest Control, Coaching |
+|  | Warfare | Siegecraft, Watchkeeping, Bomb Squad, Bounty Hunting, Pest Control, Coaching, Commanding |
 | **Magic** | Casting | Channeling, Warding, Summoning |
 |  | Resonance | Arcana, Enchanting |
 |  | Laboratory | Alchemy, Chemistry |

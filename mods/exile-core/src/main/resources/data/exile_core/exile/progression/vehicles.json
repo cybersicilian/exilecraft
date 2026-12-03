@@ -4264,12 +4264,32 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:barbed_coping",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:bound_chest",
+      "act": 4,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:coin_turret",
       "act": 3,
       "change": "keep"
     },
     {
       "id": "exile_core:fire_control",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:listening_drum",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:rumble_sac",
       "act": 3,
       "change": "keep"
     },

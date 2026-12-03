@@ -1227,7 +1227,14 @@ Defaults taken for docs/mob-uses-and-factions.md § 4's allied tier; Ian to conf
 ## The apothecary (#1184)
 Alchemy's room around the cauldron (docs/workshops.md § Workshops today). Defaults taken without a card:
 
-1. **The cauldron is the hub; there is no apothecary table.** The workshop scan runs from any block (`Apothecary.room`),
+**Changed by Ian, 2026-12-03 (card "How should alchemy's multiblock station come together?": "Bench is the hub").**
+The Alchemy bench is the apothecary's hub, like the Cook's Table: its recipe rack lists the remembered brews the room's
+fresh cauldrons can follow and a pick brews one there; a held brew picks its finish off the shelves; every help of the
+room (shelves, rack XP) needs the bench in it; with nothing to list it shows the parts it has or still wants. Calls 1
+and 3 below are replaced by this (docs/workshops.md § The apothecary); the rest stand. The finishing-slot bonus the
+card named as an example was not taken: each part adds a verb, not a number (README rule 2).
+
+1. **(Replaced 2026-12-03, above.) The cauldron is the hub; there is no apothecary table.** The workshop scan runs from any block (`Apothecary.room`),
    so the room needs no new block. A table would add a block, a ledger row and recipes to claim, and the guard forbids
    folding the cauldron (a hands-on station) into one. The domain file `exile/workshops/apothecary.json` holds only the
    skill (Alchemy) and the 48-block cap; there are no workshop recipes and no `heat` kind (the cauldron keeps its own fire).

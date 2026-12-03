@@ -120,7 +120,7 @@ superbwarfare,superbwarfare:grenade_40mm,40mm Grenade,item,4,its recipe,superbwa
 superbwarfare,superbwarfare:gs_head,Grapeshot Warhead,item,4,its recipe,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,
 superbwarfare,superbwarfare:gutshot_straight,Gutshot Straight,item,-,cut,,,,cut,datapack,"gun modifiers seated at the gunsmith's vise (docs/warfare.md, Perks)",perk
 superbwarfare,superbwarfare:hammer,Hammer,item,-,cut,,,,cut,datapack,Tinkers tools and weapons,gear rule
-superbwarfare,superbwarfare:hand_grenade,Hand Grenade,item,-,cut,,,,cut,datapack,cgs:frag_grenade,"one grenade (CGS, Act 3)"
+superbwarfare,superbwarfare:hand_grenade,Hand Grenade,item,-,cut,,,,cut,datapack,exile_core:clay_grenade,"one grenade (Exile Core's clay grenade, Act 1)"
 superbwarfare,superbwarfare:handgun_ammo,Handgun Ammo,item,-,cut,,,,cut,datapack,Iron's Arms and CGS rounds,ammunition for cut guns
 superbwarfare,superbwarfare:handgun_ammo_box,Handgun Ammo Box,item,-,cut,,,,cut,datapack,Iron's Arms and CGS rounds,ammunition for cut guns
 superbwarfare,superbwarfare:handsome_goggles,Superb Handsome Goggles,item,-,cut,,,,cut,datapack,Tinkers armor and the accessory pool,gear rule
@@ -179,7 +179,7 @@ superbwarfare,superbwarfare:legendary_material_pack,Legendary Material Pack,item
 superbwarfare,superbwarfare:light_armament_module,Light Armament Module,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
 superbwarfare,superbwarfare:longer_wire,Longer Wire,item,-,cut,,,,cut,datapack,"gun modifiers seated at the gunsmith's vise (docs/warfare.md, Perks)",perk
 superbwarfare,superbwarfare:lucky_container,Lucky Container,block,-,cut,,,,cut,datapack,"nothing (test, joke or creative items)",
-superbwarfare,superbwarfare:lunge_mine,Lunge Mine,item,-,cut,,,,cut,datapack,cgs:frag_grenade,"one grenade (CGS, Act 3)"
+superbwarfare,superbwarfare:lunge_mine,Lunge Mine,item,-,cut,,,,cut,datapack,exile_core:clay_grenade,"one grenade (Exile Core's clay grenade, Act 1)"
 superbwarfare,superbwarfare:m18_smoke_grenade,M18 Smoke Grenade,item,4,its recipe,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,smoke screen; hides a sortie from turrets and mobs
 superbwarfare,superbwarfare:m_1911,M1911A1,item,-,cut,,,,cut,datapack,Iron's Arms and Create: Gunsmithing guns (docs/guns-and-brewing.md),hand guns are Iron's Arms' and CGS's
 superbwarfare,superbwarfare:m_1911_blueprint,M1911 Blueprint,item,-,cut,,,,cut,datapack,Exile Tinkers gun plans and the act ladder,"blueprint research and loot packs: plans, not drops, set what can be built"
@@ -271,7 +271,7 @@ superbwarfare,superbwarfare:reforging,Reforging,item,-,cut,,,,cut,datapack,"gun 
 superbwarfare,superbwarfare:reforging_table,Gun Reforge Table,block,-,cut,,,,cut,datapack,"gun modifiers seated at the gunsmith's vise (docs/warfare.md, Perks)",perks go to the vise
 superbwarfare,superbwarfare:regeneration,Regeneration,item,-,cut,,,,cut,datapack,"gun modifiers seated at the gunsmith's vise (docs/warfare.md, Perks)",perk
 superbwarfare,superbwarfare:repair_tool,Repair Tool,item,-,cut,,,,cut,datapack,Iron's Arms and Create: Gunsmithing guns (docs/guns-and-brewing.md),hand guns are Iron's Arms' and CGS's
-superbwarfare,superbwarfare:rgo_grenade,RGO Grenade,item,-,cut,,,,cut,datapack,cgs:frag_grenade,"one grenade (CGS, Act 3)"
+superbwarfare,superbwarfare:rgo_grenade,RGO Grenade,item,-,cut,,,,cut,datapack,exile_core:clay_grenade,"one grenade (Exile Core's clay grenade, Act 1)"
 superbwarfare,superbwarfare:rifle_ammo,Rifle Ammo,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,"verb: rifle-calibre rounds for the vehicles' machine guns (LAV-25, Bradley, BMP-2, T-90A and others; #1134); vehicles are Act 9 and 10"
 superbwarfare,superbwarfare:rifle_ammo_box,Rifle Ammo Box,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
 superbwarfare,superbwarfare:riot_bullet,Riot Bullet,item,-,cut,,,,cut,datapack,"gun modifiers seated at the gunsmith's vise (docs/warfare.md, Perks)",perk
@@ -417,4 +417,5 @@ superbwarfare,mob:superbwarfare:senpai,Beast Senpai,mob,-,cut,,,,cut,datapack,no
 superbwarfare,mob:superbwarfare:steel_coil,Steel Coil,mob,-,cut,,,,cut,datapack,nothing,joke mob; biome modifier off
 superbwarfare,mechanic:mobs_with_guns,Mobs spawn with guns,mechanic,-,cut,,,,cut,datapack,Legends raid roles (gunners),sbw/mob_guns/skeleton.json probability 0
 superbwarfare,loot:superbwarfare:chest_loot,Blueprints and material packs in chests,loot,0,-,,,,loot,datapack,Exile Tinkers gun plans,its four loot modifiers at chance 0
+exile_command,exile_command:alarm_bell,Alarm Bell,block,1,"Planks, a chain and iron on the stump",,,,keep,none,,"verb: calls the town to arms: rung by hand, arrow, wire or a guard who sees an invader, its toll sends the townsfolk to shelter and the guards to muster at it (#1922)"
 exile_command,exile_command:command_post,Command Post,block,1,"Paper, a map and planks on the stump",,,,keep,none,,"verb: commands a town's defence: from a post high in a town, a tactical view directs the townspeople anywhere in its line of sight"

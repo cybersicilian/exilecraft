@@ -29,8 +29,8 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
  * the {@link Talker}s near each player are asked about, and what changed is sent.
  */
 public final class Marks {
-    /** In rising order: a person shows the highest of what their sources say. */
-    public enum Mark { NONE, SHOP, OFFER, READY }
+    /** In rising order: a person shows the highest of what their sources say. ALARM: a red "!", they saw your crime (docs/crime/law.md). */
+    public enum Mark { NONE, SHOP, OFFER, READY, ALARM }
 
     /** Says how {@code who} is marked for {@code player}; server side, about once a second for each person in range. */
     @FunctionalInterface

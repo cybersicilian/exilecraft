@@ -3276,8 +3276,11 @@
     },
     {
       "id": "chemlib:nitric_acid",
-      "act": 0,
-      "change": "hide"
+      "act": 2,
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 1,
+      "station": "exile_core:retort"
     },
     {
       "id": "chemlib:nitric_acid_bucket",

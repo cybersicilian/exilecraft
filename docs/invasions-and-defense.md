@@ -89,7 +89,7 @@ read as fighter and shield), so a leader's Trick and an invasion's role are one 
 - **Breachers** break doors, planks and glass in front of them, as before.
 - **Thieves** go for the nearest store with anything in it (any block with an item handler, not a strongbox), lift its
   biggest stack into their hand and walk out; killed, they drop it whole, and past 48 blocks out they are gone with it.
-  The strongbox is the `#exile_legends:strongboxes` block tag, empty until the strongbox is built.
+  The strongbox is the `#exile_legends:strongboxes` block tag: Exile Core's bound chest (#556).
 - **Fire-throwers** throw a fire charge every four seconds at something that burns, once near the town.
 - **Archers** of any kind keep 6 to 14 blocks off and shoot, unless the mob shoots its own way (skeletons, and the
   `#exile_legends:own_ranged` entity tag: the biters' spitters).
@@ -348,9 +348,9 @@ bands from that force (below).
 | Invasion | Drop | What it makes | Resident after the first win |
 | --- | --- | --- | --- |
 | Hollowed Muster | Its mobs' drops (as now) | Nothing new: stone holds | **The Wallwright**, a captive freed from the muster's cage: sells portcullises and coping, and later each act's defence pieces |
-| Shard Brood | Brood barbs | **Barbed coping** (a wall-top block with a lip) | |
-| Undermining | Rumble sacs | The **listening drum**: placed under a wall, it marks digging within 24 blocks in the Command Post and rings the alarm | |
-| Gleaning | The stolen stacks back; the elder's own Enderman Overhaul drops | The answer is the **strongbox** (iron-banded), which thieves pass by | |
+| Shard Brood | Brood barbs | **Barbed coping** (a wall-top block with a lip; built, of iron barbs, #1907) | |
+| Undermining | Rumble sacs | The **listening drum**: set near a wall, it hears digging within 24 blocks, points at it and gives a signal to ring the alarm (built, #1907) | |
+| Gleaning | The stolen stacks back; the elder's own Enderman Overhaul drops | The answer is the **strongbox**, the iron-banded bound chest, which thieves pass by (built, #556) | |
 | Cinder Host | Cinder pitch (waits on #556); the Wildfire's crown (a vanity trophy, per the fauna ledger) | **Pitch arrows**: the arrow turret's fire round | |
 | Storm Night | Storm glass (canon) | **Storm lens**: a turret fitting that picks fliers first | |
 | The Hush | Hush husks | **Damper** (machines within 4 are silent to listeners) | |
@@ -417,7 +417,7 @@ The defence system is this table: one answer per threat, each something built in
 | Breachers | Stone walls; Macaw's portcullis for the gate, wired to the alarm bell | Act 1 |
 | Climbers | A one-block lip; **barbed coping** | Act 2 |
 | Sappers | Three blocks of foundation, or water or lava under the wall; the **listening drum** warns | Act 3 |
-| Thieves | **Strongboxes**; guards posted at the stores; haulers bring back what thieves drop | Act 4 |
+| Thieves | **Strongboxes** (the bound chest); guards posted at the stores; haulers bring back what thieves drop | Act 4 |
 | From the water | A sea wall on the shore; Macaw's iron portcullis across the water gate | Act 4 |
 | Landers | A sea wall along the shore; a **harbour boom** (chains or buoys across the water) closes the shore behind it; coast guns on the open beaches | Act 4 |
 | Arsonists | Stone and tile roofs, water, menders; from Act 7 the CIWS shoots their fire down (Superb Warfare) | Act 5 |
@@ -436,7 +436,7 @@ What a town can field, from the existing docs plus the pieces above (new ones in
 | 1 | Stone walls, Macaw's portcullis, **alarm bell**, barbed wire | Arrow turret, gun turret (#478) | The watch, the Command Post, **the Wallwright** |
 | 2 | **Barbed coping** | | |
 | 3 | **Listening drum**, sandbags, dragon teeth, claymores, C4 | CBC fire control, Guardian Beam, Ars turrets (#384), Spark post | Menders and haulers |
-| 4 | **Strongbox**, **harbour boom** | Frost spire, mortar, Type-63 rocket battery | |
+| 4 | **Bound chest** (the strongbox), **harbour boom** | Frost spire, mortar, Type-63 rocket battery | |
 | 5 | Stone roofs | **Pitch arrows**, **storm lens**, Grave bell, TOW | |
 | 6 | **Damper** | Lure arrow (Trapper) | |
 | 7 | Scrubbers | Storm coil, wireless resupply, H/PJ-11 CIWS | **The Hollowed defector** |
@@ -447,16 +447,33 @@ What a town can field, from the existing docs plus the pieces above (new ones in
 Eight, each small, each on something that exists (the content-rules pass of 2026-11-29 cut the Core portcullis,
 the lure bell and the gleaner's cowl; see `docs/progression/DESIGN-CALLS.md`, invasions):
 
-- **Alarm bell** (Act 1). The vanilla bell, inside a town. Ringing it, by hand, by a guard who sees an invader or by
-  a wired switch, sends every role but the guards home, gathers the guards at the bell and alerts anyone in a
-  Command Post. The herald rings it at dusk. (Bells call stars down in this world, and the Hush comes to them.)
+- **Alarm bell** (Act 1, built 2026-12-03, #1922). A cast-iron bell hung from an oak arm, Exile Command's
+  `exile_command:alarm_bell` (planks, a chain and three iron), not the village bell (gold, Act 2). Rung by hand, by an
+  arrow, by a redstone pulse, by a guard who sees an invader (it runs to the nearest bell within 48 blocks) or by the
+  battle peg in a Command Post, it tolls across the town (its own sound, heard 96 blocks off, so it never counts
+  toward the Long Toll) and sets the town's alarm to battle: townsfolk and workers shelter, the guards muster at the
+  bell, and invaders within 48 blocks glow a moment. A herald sets the alarm to alert; it doesn't ring the bell.
+  (Bells call stars down in this world, and the Hush comes to them.)
 - **The gate is Macaw's wooden portcullis** (Act 1, already gated, #570), not a new block. The alarm bell's wired
   switch drops it shut; guards hold it, since breachers can break wood.
-- **Barbed coping** (Act 2). A wall-top block with a lip: climbers can't pass it, and one that touches it falls.
-- **Listening drum** (Act 3, from the Undermining's rumble sacs). Placed under a wall, it marks digging within 24 blocks in the post's view
-  and rings the alarm.
-- **Strongbox** (Act 4, Core). One more storage box on `StorageBoxBlock`: iron-banded (iron is the infrastructure metal), opened only by players and
-  townsfolk, ignored by thieves. Nearby storage reads it like the rest.
+- **Barbed coping** (Act 2, built 2026-12-03, #1907). Exile Core's `exile_core:barbed_coping`, three from three iron
+  nuggets over three stone bricks: a stone top course whose cap hangs a barbed lip a quarter block out, the way you
+  face as you set it. A climber can't climb past the lip, and one whose head meets it is cut (4, `exile_core:barbs`)
+  and thrown down and out. The wall survey reads it as a lip where the lip leans out (`#exile_legends:overhangs`).
+- **Listening drum** (Act 3, built 2026-12-03, #1907). `exile_core:listening_drum`: a rumble sac stretched over a
+  banded drum on iron feet, dried peas on the skin and a brass needle over it (a rumble sac, planks, a brass nugget
+  and iron nuggets). Until the Undermining is built, rumble sacs come from cave and dripstone creepers (Creeper
+  Overhaul) killed by a player. Each block a sapper digs within 24 blocks makes the skin shiver and the peas jump, the
+  drum booms, and the needle swings to point at the dig; while it hears, and 5 seconds after, it gives a redstone
+  signal, stronger the nearer the dig, so a wire from it rings the alarm bell. `ListeningDrums.watched` tells the
+  weak points layer which footings a drum covers.
+- **Strongbox: the bound chest** (Act 4, built 2026-12-03, #556). `exile_core:bound_chest`, one more storage box on
+  `StorageBoxBlock`: a timber chest banded in iron (the infrastructure metal) with a brass lock, one row of nine, from
+  planks and four iron ingots. It is in `#exile_legends:strongboxes`, so raiding thieves pass it by and rob the other
+  stores; it opens as any store does, and nearby storage reads it like the rest. Named so, not "strongbox", since the
+  Plundering perk has that name (docs/plans/tower-defence-deepening.md, call 4).
+
+Each of the three shows its how-to card, standing by it, the first time you look at it (#1885).
 - **Pitch arrows** and the **storm lens** (Act 5). An arrow that sets targets alight, and a turret fitting that picks
   fliers first. Both go through the existing arrow launcher and `Turrets` rules.
 - **Damper** (Act 6, from hush husks). Machines within 4 blocks are silent to listeners.
@@ -492,8 +509,8 @@ medic tends the hurt, and a lost invasion goes to relief, where friends who brin
 | Piece | Owner | Issue |
 | --- | --- | --- |
 | Shared `RaidRole` with a goal per role; `when`, `target`, standard-bearer, `sacked` into relief, world spacing; heralds name roles | Exile Legends | #555 |
-| Alarm bell, barbed coping, strongbox, pitch arrows, storm lens, damper, listening drum | Exile Core | #556 |
-| Spotter's glass and the weak points layer | Exile Command | #556 |
+| Barbed coping, strongbox, pitch arrows, storm lens, damper, listening drum | Exile Core | #556 |
+| The alarm bell (built, #1922), spotter's glass and the weak points layer (built, #1908) | Exile Command | #556 |
 | Rosters 2 to 13 as data, war banners, the Wallwright and the defector (Frontier `residents/`) | Legends, Frontier | #557 (each roster waits on its mobs) |
 | Leaders as barred minibosses: the `leader` block, the Wildfire and the Stackfed built; the elder and the Eclipse elite with their invasions | Legends | #1166 |
 | Ian's calls below | Ian | #554 |

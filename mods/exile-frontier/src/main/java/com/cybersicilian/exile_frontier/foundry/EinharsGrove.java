@@ -41,8 +41,11 @@ final class EinharsGrove {
     static final int OAK_X = -24, OAK_Z = 30;
     /** The woodward's lodge: its north-west corner, east of the road, past the Wake Grove's pad. */
     static final int LODGE_X = 24, LODGE_Z = 40, LODGE = 7;
-    /** The colliers' hearth: its middle, west of the road, past the ruins. */
-    static final int HEARTH_X = -26, HEARTH_Z = 58, HEARTH_R = 4;
+    /**
+     * The colliers' hearth: its middle, west of the road, past the ruins. Its levelled ground (HEARTH_R + 1) ends about
+     * 63 blocks out, inside the Grove's 64-block radius (exile_wilderness geography/privileged.json).
+     */
+    static final int HEARTH_X = -26, HEARTH_Z = 52, HEARTH_R = 4;
     /** The name stone: on the road's west verge, where it leaves the library's apron. */
     static final int STONE_X = -4, STONE_Z = 24;
     /** Einhar's Tally, the lore book in the lodge (exile_core/exile/books/einhar_tally.json). */

@@ -154,6 +154,8 @@ dependencies {
     // root build; Frontier needs Exile Core and Exile Commons at runtime.
     compileOnly project(':exile-frontier')
     localRuntime project(':exile-frontier')
+    // Frontier requires Monster Expansion at run time, and its localRuntime does not carry over (#1994).
+    localRuntime project(':monster-expansion')
     // Frontier requires Exile Commons at runtime (its townsfolk), and localRuntime is not transitive. Compiled
     // against only for ToolsmithShopGameTest (#754), which reuses Commons' shop fixture; nothing in the jar names it.
     compileOnly project(':exile-commons')
