@@ -5,6 +5,7 @@ import com.cybersicilian.exile.rules.CraftGrid;
 import com.cybersicilian.exile_core.net.ToClient;
 import com.cybersicilian.exile_core.storage.PackAnimals;
 import com.cybersicilian.exile_core.storage.StockpileCells;
+import com.cybersicilian.exile_core.ui.board.BoardSide;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -77,22 +78,27 @@ public final class RecipeRack {
             CraftingRecipe r = h.value();
             List<int[]> cells = layout(r, grid);
             if (cells == null || !StationAssignments.INSTANCE.allows(stump.station(), h, reg)) continue;
+            List<Ingredient> ings = ingredients(r);
             if (checked(r)) {
-                List<Ingredient> ings = ingredients(r);
                 for (Item kind : kinds(pool, ings.get(0))) {
                     Plan plan = plan(pool, ings, 1, kind);
                     ItemStack out = plan.sets() == 0 ? ItemStack.EMPTY : assembled(r, grid, cells, plan.kinds(), level);
-                    if (!out.isEmpty()) ready.add(new RackPayloads.Card(h.id(), out, true, kind));
+                    if (!out.isEmpty()) ready.add(new RackPayloads.Card(h.id(), out, true, kind, side(r, 0, kind, out, present)));
                 }
                 continue;
             }
             if (r.isSpecial()) continue;
             ItemStack out = r.getResultItem(reg);
             if (out.isEmpty()) continue;
+            long absent = 0;   // bit k: ingredient k is nowhere in reach
             int missing = 0;
-            for (Ingredient ing : ingredients(r)) if (!anyPresent(ing, present) && ++missing > 1) break;
-            if (missing == 0 && have.canCraft(r, null)) ready.add(new RackPayloads.Card(h.id(), out.copy(), true, Items.AIR));
-            else if (missing <= 1) shortOne.add(new RackPayloads.Card(h.id(), out.copy(), false, Items.AIR));
+            for (int k = 0; k < ings.size() && missing <= 1; k++) {
+                if (!anyPresent(ings.get(k), present)) { absent |= bit(k); missing++; }
+            }
+            boolean can = missing == 0 && have.canCraft(r, null);
+            if (missing == 0 && !can) absent |= bit(firstShort(pool, ings));   // there in kind, not in number
+            if (can) ready.add(new RackPayloads.Card(h.id(), out.copy(), true, Items.AIR, side(r, 0, null, out, present)));
+            else if (missing <= 1) shortOne.add(new RackPayloads.Card(h.id(), out.copy(), false, Items.AIR, side(r, absent, null, out, present)));
         }
         List<RackPayloads.Card> cards = new ArrayList<>(ready);
         cards.addAll(shortOne);
@@ -120,16 +126,41 @@ public final class RecipeRack {
         Level level = player.level();
         RecipeHolder<?> any = level.getRecipeManager().byKey(id).orElse(null);
         if (any == null || !(any.value() instanceof CraftingRecipe recipe)) return new ItemStack[0];
-        List<Source> pool = pool(player, level, stump.getBlockPos());
+        List<Ingredient> ings = ingredients(recipe);
+        int k = firstShort(pool(player, level, stump.getBlockPos()), ings);
+        return k < 0 ? new ItemStack[0] : ings.get(k).getItems();
+    }
+
+    /** The first ingredient one set can't find in the pool, each taking one from it in turn; -1 when none is short. */
+    private static int firstShort(List<Source> pool, List<Ingredient> ings) {
         int[] left = new int[pool.size()];
         for (int j = 0; j < left.length; j++) left[j] = pool.get(j).stack().getCount();
-        for (Ingredient ing : ingredients(recipe)) {
+        for (int k = 0; k < ings.size(); k++) {
             int found = -1;
-            for (int j = 0; j < left.length && found < 0; j++) if (left[j] > 0 && ing.test(pool.get(j).stack())) found = j;
-            if (found < 0) return ing.getItems();
+            for (int j = 0; j < left.length && found < 0; j++) if (left[j] > 0 && ings.get(k).test(pool.get(j).stack())) found = j;
+            if (found < 0) return k;
             left[found]--;
         }
-        return new ItemStack[0];
+        return -1;
+    }
+
+    private static long bit(int k) { return k < 0 || k >= Long.SIZE ? 0 : 1L << k; }
+
+    /**
+     * A card's slip: a shaped recipe in its own shape, any other in rows of three, the {@code absent} ingredients in
+     * shade, each cell showing the kinds in reach that it takes (a checked recipe's {@code kind} alone).
+     */
+    private static BoardSide side(CraftingRecipe r, long absent, @Nullable Item kind, ItemStack out, Set<Item> present) {
+        boolean shaped = r instanceof ShapedRecipe;
+        List<BoardSide.Cell> cells = new ArrayList<>();
+        int k = 0;
+        for (Ingredient ing : shaped ? r.getIngredients() : ingredients(r)) {
+            if (ing.isEmpty()) { cells.add(BoardSide.Cell.GAP); continue; }
+            ItemStack[] kinds = kind != null && ing.test(new ItemStack(kind)) ? new ItemStack[]{new ItemStack(kind)} : ing.getItems();
+            cells.add(BoardSide.cell(kinds, 1, present::contains, (absent & bit(k++)) == 0));
+        }
+        List<ItemStack> results = List.of(out.copy());
+        return shaped ? new BoardSide(((ShapedRecipe) r).getWidth(), cells, results) : BoardSide.listed(cells, results);
     }
 
     /** {@link #layOut(ServerPlayer, CraftingStumpBlockEntity, ResourceLocation, int, Item)} of any kind. */
@@ -282,7 +313,7 @@ public final class RecipeRack {
     }
 
     /**
-     * The player's own inventory, then every container within the station's reach (grown by the storage ladder,
+     * The player's own inventory, then the station's own shelf, then every container within the station's reach (grown by the storage ladder,
      * {@code NearbyReach}) and, at a stump or workbench in a carpenter's shop, every shelf of the shop
      * ({@link StationRooms}: the carpenter's shop, #1187; the Arcana study, #1185), each once (a double chest once), then the
      * packs of pack animals within it, then the stockpiles there, top layer first (#270): the same storage
@@ -296,6 +327,8 @@ public final class RecipeRack {
                 com.cybersicilian.exile_core.storage.nearby.NearbyReach.INSTANCE.at(level, pos));
         List<IItemHandler> out = new ArrayList<>();
         out.add(new PlayerMainInvWrapper(player.getInventory()));
+        IItemHandler own = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, null);   // a bench's shelf
+        if (own != null) out.add(own);
         Set<BlockPos> places = new LinkedHashSet<>();
         for (BlockPos q : BlockPos.betweenClosed(pos.offset(-reach, -reach, -reach), pos.offset(reach, reach, reach))) {
             if (!q.equals(pos) && level.getBlockEntity(q) != null) places.add(q.immutable());

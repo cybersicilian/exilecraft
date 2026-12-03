@@ -35,6 +35,7 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
  */
 final class WakeHall {
     static final int R = 8; // the walls stand this far out from the shaft
+    static final int CLEARED = 24; // the plot is cleared this high over the floor; WakeGround opens what stands over it
     private static final Direction[] SIDES = {Direction.NORTH, Direction.EAST, Direction.WEST, Direction.SOUTH};
 
     private final FoundryBuilder b;
@@ -68,7 +69,7 @@ final class WakeHall {
     private void plot(int y) {
         for (int x = -R - 3; x <= R + 3; x++) {
             for (int z = -R - 3; z <= R + 3; z++) {
-                for (int dy = 1; dy <= 24; dy++) {
+                for (int dy = 1; dy <= CLEARED; dy++) {
                     b.set(x, y + dy, z, Blocks.AIR);
                 }
                 for (int fy = y - 1; fy > level.getMinBuildHeight()

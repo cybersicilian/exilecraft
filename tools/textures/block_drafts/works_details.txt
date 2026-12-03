@@ -1,0 +1,23 @@
+Use your built-in image generation tool (image_gen) once to make ONE square PNG, then copy the generated file to ./details.png in this folder. Do not write code to draw it.
+
+The picture: a 4 by 4 sheet of sixteen square Minecraft-style block face textures on a flat pure magenta (#FF00FF) background, each a filled square of the same size, evenly spaced with a wide magenta gap between them, nothing overlapping, no labels, no letters, no numbers, no borders round the sheet.
+
+Style: vanilla Minecraft 16x16 block textures, drawn as large crisp flat square pixels (each texture exactly 16 pixels across and 16 down), 5 to 7 flat shades per material, light from the top left, no gradients, no dithering, no blur, every texture runs to all four edges of its square. Warm, slightly muted colours. Seen straight on, flat. Original designs.
+
+In reading order:
+1 a round pressure gauge face filling the square: brass ring, cream dial, small dark tick marks round the rim, no needle
+2 an open book seen from straight above: two cream pages with rows of brown ink marks, a dark gutter down the middle, red-brown leather cover edge all round
+3 a parchment charter: rows of brown ink marks, a round red wax seal at the bottom right with a short red ribbon
+4 a wooden drawer front, dark brown, with a brass pull in the middle and an iron frame
+5 a dark iron fuse panel: three upright white ceramic fuses with copper caps side by side
+6 a dark iron grille with five horizontal slots, black behind
+7 a dark copper heating coil laid in concentric square turns on cream ceramic
+8 a brown plank with a white chalk arrow pointing down onto a chalk bar
+9 a brown plank with a white chalk arrow pointing up away from a chalk bar
+10 a brown board with two brass keys hanging on iron hooks
+11 the inside of a shallow woven wicker tray seen from above, with a thicker rim
+12 a dark leather quiver side with an iron band across the top and stitching
+13 a dark steel artillery shell casing laid level: a brass band round it near the right end, darker toward the bottom
+14 a wooden box divided into three by three square compartments seen from above, dark inside
+15 a slate in a wooden frame with three rows of chalk tally marks
+16 a wooden abacus frame: brown frame, three thin iron rods level across, black behind, no beads

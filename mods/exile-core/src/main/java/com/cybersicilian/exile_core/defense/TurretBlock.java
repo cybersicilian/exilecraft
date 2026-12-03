@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.defense;
 
+import net.minecraft.world.phys.shapes.Shapes;
+import com.cybersicilian.exile_core.part.FacingEntityBlock;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
@@ -20,7 +22,6 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -33,9 +34,10 @@ import net.minecraft.world.phys.BlockHitResult;
 /**
  * A base-defence turret ({@code docs/ammo-and-turrets.md}): the arrow turret (Act 1) and CBC fire control (Act 3).
  * Which it is is its {@link Kind}; the brain is {@link TurretBlockEntity}. {@link #POWERED} is fire control's signal to
- * the cannon mount it sits against; the arrow turret never powers. Using it says how many rounds it can reach.
+ * the cannon mount it sits against; the arrow turret never powers. The head turns to its target, the string stands drawn
+ * while there is a round to loose, and fire control's dials and lever say the rest; using it says how many rounds it reaches.
  */
-public final class TurretBlock extends BaseEntityBlock {
+public final class TurretBlock extends FacingEntityBlock {
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
 
     /** What a turret fires. */
@@ -57,10 +59,11 @@ public final class TurretBlock extends BaseEntityBlock {
     private final Launcher launcher;
 
     public TurretBlock(Kind kind, Properties props) {
-        super(props);
+        super(kind == Kind.CANNON ? Shapes.or(box(0, 0, 1, 16, 8, 16), box(0, 8, 8, 16, 16, 16))
+                : Shapes.or(box(1, 0, 1, 15, 8, 15), box(4, 8, 4, 12, 14, 12)), props);
         this.kind = kind;
         this.launcher = kind.make.get();
-        registerDefaultState(stateDefinition.any().setValue(POWERED, false));
+        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(POWERED, false));
     }
 
     public Kind kind() { return kind; }
@@ -71,10 +74,10 @@ public final class TurretBlock extends BaseEntityBlock {
     protected MapCodec<? extends BaseEntityBlock> codec() { return CODEC; }
 
     @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(POWERED); }
-
-    @Override
-    protected RenderShape getRenderShape(BlockState state) { return RenderShape.MODEL; }
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
+        super.createBlockStateDefinition(b);
+        b.add(POWERED);
+    }
 
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new TurretBlockEntity(pos, state); }
@@ -96,7 +99,7 @@ public final class TurretBlock extends BaseEntityBlock {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level instanceof ServerLevel server && player instanceof net.minecraft.server.level.ServerPlayer sp) {
             if (launcher.muzzle(server, pos) == null) Cue.no(sp, pos);
-            else Cue.glance(sp, pos, Cue.Gauge.FILL, Math.min(1.0, TurretBlockEntity.rounds(server, pos, launcher) / 64.0));
+            else Cue.glance(sp, pos, Cue.Gauge.FILL, Math.min(1.0, TurretBlockEntity.rounds(server, pos, launcher) / (double) TurretBlockEntity.FULL));
         }
         return InteractionResult.sidedSuccess(level.isClientSide());
     }

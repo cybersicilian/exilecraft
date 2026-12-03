@@ -140,6 +140,9 @@ public final class StockpileWatcher {
         BlockPos owner = StockpileData.block(now.stakeA());
         if (level.isLoaded(owner) && level.getBlockEntity(owner) instanceof StickPostBlockEntity be) {
             be.sync(now, used, now.capacity() * data.perCell(now), counts.size(), lines);
+        } else if (level.isLoaded(owner) && level.getBlockEntity(owner)
+                instanceof com.cybersicilian.exile_core.multiblock.storehouse.StorehouseControllerBlockEntity store) {
+            store.tally(used, now.capacity() * data.perCell(now));   // a storehouse's stockpile is owned by its controller
         }
         return now;
     }

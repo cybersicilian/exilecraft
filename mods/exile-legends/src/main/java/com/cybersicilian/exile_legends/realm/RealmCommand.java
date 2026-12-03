@@ -18,13 +18,24 @@ import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 
-/** {@code /legends realm} (ops): how the history stands, what it left, and whose land this is. */
+/** {@code /legends realm} (ops): how the history stands, what it left, and whose land this is; {@code turn} forces a season. */
 final class RealmCommand {
     private RealmCommand() {}
 
     static void register(CommandDispatcher<CommandSourceStack> d) {
         d.register(Commands.literal("legends").then(Commands.literal("realm").requires(s -> s.hasPermission(2))
-                .executes(c -> show(c.getSource()))));
+                .executes(c -> show(c.getSource()))
+                .then(Commands.literal("turn").executes(c -> turn(c.getSource())))));
+    }
+
+    /** Forces the next season (docs/realms.md R4): it comes back as the calendar's would, told and with its hamlets. */
+    private static int turn(CommandSourceStack src) {
+        if (!RealmSeasons.force(src.getServer())) {
+            src.sendFailure(Component.literal("No world to turn: it has no history, or its records are out of reach"));
+            return 0;
+        }
+        src.sendSuccess(() -> Component.literal("Season " + ExileServices.sim().turn() + " sent to the simulation"), true);
+        return 1;
     }
 
     private static int show(CommandSourceStack src) {
@@ -34,6 +45,7 @@ final class RealmCommand {
         lines.add("Simulation: " + s.state() + (s.why().isEmpty() ? "" : " (" + s.why() + ")") + ", season " + ExileServices.sim().turn());
         lines.add(data.made().map(m -> "History: " + m.survey().lands().size() + " lands, " + m.sites().size() + " sites")
                 .orElse(data.owed() ? "History: owed, asked for at the next start" : "History: none"));
+        if (!data.hamlets().isEmpty()) lines.add(data.hamlets().size() + " hamlets founded, waiting for their ground to load");
         ExileServices.sim().records().ifPresent(r -> lines.add(r.houses().stream().filter(House::living).count() + " houses, "
                 + r.holdings().size() + " holdings, " + r.wars().size() + " wars"));
         here(src, data).ifPresent(lines::add);

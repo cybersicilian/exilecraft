@@ -78,7 +78,7 @@ TOOLS: dict[str, dict] = {
         "name": "Whip", "desc": "Long reach. Its crack marks a foe for your constructs and tamed beasts. Trains Summoning.",
     },
     "brass_horn": {
-        "parts": [("round_plate", "bell"), ("tool_binding", "reed")],
+        "parts": [("adze_head", "bell"), ("tool_binding", "reed")],
         "stats": {}, "traits": ["exile_tinkers:call"], "act": 1, "skill": "performance", "melee": False,
         "name": "Brass Horn", "desc": "Strength for all in earshot for ten seconds, then it rests. Trains Performance.",
     },

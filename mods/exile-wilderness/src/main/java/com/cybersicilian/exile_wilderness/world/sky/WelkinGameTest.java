@@ -1,6 +1,10 @@
 package com.cybersicilian.exile_wilderness.world.sky;
 
 import com.cybersicilian.exile_wilderness.ExileWilderness;
+import com.cybersicilian.exile_wilderness.world.island.PaintedBiomeSource;
+import java.util.List;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.MinecraftServer;
@@ -10,15 +14,22 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.chunk.ProtoChunk;
+import net.minecraft.world.level.chunk.UpgradeData;
 import net.minecraft.world.level.levelgen.DensityFunction;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
  * The Welkin (docs/welkin.md): it loads with its floor at 272 and the overworld's own router; the two agree on the
  * terrain where they meet; an item rising past 280 in the overworld comes out in the Welkin at the same place, and one
- * falling below the Welkin's floor comes back, keeping its speed.
+ * falling below the Welkin's floor comes back, keeping its speed. An island's biome is painted during a chunk's biome
+ * step, before the chunk counts as having biomes.
  */
 @GameTestHolder(ExileWilderness.MODID)
 @PrefixGameTestTemplate(false)
@@ -84,6 +95,30 @@ public final class WelkinGameTest {
             return;
         }
         down.discard();
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void anIslandsBiomeIsPaintedInsideTheBiomeStep(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        var biomes = level.registryAccess().registryOrThrow(Registries.BIOME);
+        Holder<Biome> paint = biomes.getHolderOrThrow(Biomes.DESERT);
+        ChunkPos at = new ChunkPos(82, -9);
+        ProtoChunk chunk = new ProtoChunk(at, UpgradeData.EMPTY, level, biomes, null);
+        Holder<Biome> before = chunk.getSection(0).getNoiseBiome(3, 3, 3);
+        int floor = level.getMinBuildHeight();
+        int x = at.getMinBlockX();
+        int z = at.getMinBlockZ();
+        PaintedBiomeSource.fill(chunk, List.of(new BoundingBox(x, floor, z, x + 7, floor + 7, z + 7)),
+                List.of(paint), level.getChunkSource().randomState().sampler());
+        if (!chunk.getSection(0).getNoiseBiome(0, 0, 0).is(Biomes.DESERT)) {
+            helper.fail("The island's box should have its biome");
+            return;
+        }
+        if (!chunk.getSection(0).getNoiseBiome(3, 3, 3).equals(before)) {
+            helper.fail("Outside the island's box the biome should stay");
+            return;
+        }
         helper.succeed();
     }
 }

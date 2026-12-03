@@ -116,14 +116,14 @@ Built in #693:
 ### 2. The Work Crate (Exile Core)
 
 Built in #688 (`exile_core` `work/WorkCrateBlock`, `WorkCrateBlockEntity`, `WorkCrates`, `WorkRegistry`; art from
-`tools/textures/work_crate.py`).
+`tools/textures/working_blocks.py`, #1838).
 
 - **The block:** one row of nine, made at the crafting stump from two planks, charcoal and cordage. It is Act 1
   (ledger `automata.csv`).
-- **The lid:** marked in charcoal, drawn in the block's texture. *In* is an arrow pointing down onto a bar; *out* is an
-  arrow rising off it. Sneak-use with an empty hand turns the mark over. A new crate is *in*.
-- **Lid sample:** sneak-use while holding an item sets one of it on the lid (a `Worktop` slot); sneak-use with an
-  empty hand takes it back first. On an *in* crate the sample means "keep me stocked with this". On an *out* crate
+- **The mark:** a board on each side marked in charcoal. *In* is an arrow pointing down onto a bar; *out* is the same
+  board turned over, the arrow rising. Using the board turns it over (it swings round). A new crate is *in*.
+- **Lid sample:** using the small board on the lid while holding an item sets one of it there (a `Worktop` slot); using
+  it empty-handed takes it back. Using the rest of the crate opens it, and the lid lifts while it is open. On an *in* crate the sample means "keep me stocked with this". On an *out* crate
   beside a crafting station it means "make this". `WorkCrates.sample` reads it.
 - **Which station:** a crate serves the station it touches. For multiblocks that is the kiln hatch or the
   blast-furnace hearth. `WorkCrates.supply(level, station)` and `output(level, station)` join all its *in* crates or

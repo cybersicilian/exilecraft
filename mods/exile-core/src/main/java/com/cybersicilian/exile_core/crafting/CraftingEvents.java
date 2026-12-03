@@ -5,6 +5,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -25,7 +26,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
  * The hands-on side of crafting: vanilla's 2x2 hand grid is shut, the crafting stump is worked
- * by using it (top face: the grid; sides: craft, or the recipe-card rack), and the vanilla crafting table no longer
+ * by using it (top face: the grid; sides: craft, or the recipe-card rack; under a bench's top: its shelf), and the vanilla crafting table no longer
  * opens (it is still made on a stump, as a part other recipes ask for). Interactions are claimed here, before
  * item use, so sneak-using a cell with coins in hand reaches the stump.
  */
@@ -70,6 +71,15 @@ public final class CraftingEvents {
         if (sneak && !held.isEmpty()) return; // placing a block against the stump's side
         claim(event);
         if (!(player instanceof ServerPlayer sp) || !(level.getBlockEntity(pos) instanceof CraftingStumpBlockEntity stump)) return;
+        if (stump.shelf() != null && CraftingStumpBlock.onShelf(state, pos, hit.getLocation())) {
+            // under a bench's top: what you hold goes on the shelf, an empty hand takes the stack nearest where you point
+            net.minecraft.world.phys.Vec3 at = com.cybersicilian.exile_core.part.Turned.toNorth(
+                    hit.getLocation().subtract(net.minecraft.world.phys.Vec3.atLowerCornerOf(pos)), state.getValue(CraftingStumpBlock.FACING)).scale(16);
+            boolean putting = !held.isEmpty();
+            if (stump.shelf().use(sp, held, at)) stump.sound(putting ? SoundEvents.BUNDLE_INSERT : SoundEvents.BUNDLE_REMOVE_ONE, 0.6f, 1.0f);
+            else Cue.no(sp, pos);
+            return;
+        }
         if (StumpWork.gather(sp, stump)) return;   // a worker's finished craft, waiting for its out crate
         if (!stump.result().isEmpty()) stump.craft(sp, sneak);
         else if (sneak && stump.gridEmpty() && stump.last() != null) stump.craft(sp, true); // another batch of the last recipe
