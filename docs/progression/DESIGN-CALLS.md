@@ -6370,6 +6370,11 @@ oddities). The calls made under that (`docs/explosives.md`):
    train it (the `exile_core:charge` act).
 6. **Placing is building:** a charge's dirt, lava or quenched rock is a block place by its thrower, cancelled in
    claims they can't build in; its blast is an explosion every protection hook sees.
+7. **The skills on charges** ([#1958](https://github.com/cybersicilian/exilecraft/issues/1958)): anyone snuffs a lit
+   charge with an empty hand or a water bucket and gets it back (it trains Bomb Squad); Return to Sender throws it
+   back instead, sneak to snuff. Fuse Lore is the sneak-throw's half fuse (its wired trigger waits); Mines is a
+   sneak-use on a block's top, tripping at 1.5 blocks. Siegecraft's charge strength scales every charge but the bees
+   and the confetti.
 
 ## Boss looks on GeckoLib: the Slag Regent and the Gale Orrery ([#561](https://github.com/cybersicilian/exilecraft/issues/561), [#181](https://github.com/cybersicilian/exilecraft/issues/181), 2026-12-03)
 

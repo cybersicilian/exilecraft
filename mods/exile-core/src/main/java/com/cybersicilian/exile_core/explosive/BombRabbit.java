@@ -71,6 +71,12 @@ public final class BombRabbit extends Rabbit {
         blow();
     }
 
+    /** Its bomb taken off unlit (Bomb Squad's snuff): gone without a blast; {@link Defusing} puts a rabbit back. */
+    void defuse() {
+        spent = true;
+        discard();
+    }
+
     private void blow() {
         if (spent || !(level() instanceof ServerLevel level)) return;
         spent = true;

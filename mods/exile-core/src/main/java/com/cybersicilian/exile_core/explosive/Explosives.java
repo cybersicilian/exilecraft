@@ -9,6 +9,8 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -73,6 +75,7 @@ public final class Explosives {
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(ChargeTable.LISTENER));
         NeoForge.EVENT_BUS.addListener(Explosives::strap);
         Lingering.init();
+        Defusing.init();
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.explosive.client.ExplosivesClient.init(modBus);
     }
 
@@ -90,8 +93,17 @@ public final class Explosives {
         }
     }
 
-    /** A powder bomb used on a grown rabbit straps it on, lit: the rabbit becomes a {@link BombRabbit}. */
+    /**
+     * A powder bomb used on a grown rabbit straps it on, lit: the rabbit becomes a {@link BombRabbit}. An empty hand on
+     * a bomb rabbit takes the bomb off again ({@link Defusing#unstrap}).
+     */
     private static void strap(PlayerInteractEvent.EntityInteract e) {
+        if (e.getTarget() instanceof BombRabbit lit && e.getItemStack().isEmpty() && e.getHand() == InteractionHand.MAIN_HAND) {
+            e.setCanceled(true);
+            e.setCancellationResult(InteractionResult.sidedSuccess(e.getLevel().isClientSide()));
+            if (e.getEntity() instanceof ServerPlayer p) Defusing.unstrap(lit, p);
+            return;
+        }
         if (!(e.getTarget() instanceof Rabbit rabbit) || rabbit instanceof BombRabbit || rabbit.isBaby()) return;
         ItemStack held = e.getItemStack();
         if (!held.is(CHARGES.get(ChargeKind.POWDER_BOMB).get())) return;
