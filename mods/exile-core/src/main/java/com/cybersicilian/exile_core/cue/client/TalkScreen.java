@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.cue.client;
 
 import com.cybersicilian.exile_core.cue.Talk;
+import com.cybersicilian.exile_core.tongue.client.TongueText;
 import com.cybersicilian.exile_core.ui.client.dusk.TalkBox;
 import java.util.ArrayList;
 import java.util.List;
@@ -50,7 +51,7 @@ public final class TalkScreen extends Screen {
         options = new ArrayList<>(talk.options());
         options.add(new Talk.Option(Talk.CLOSE, Component.translatable("exile_core.talk.close")));
         box = new TalkBox(font, width, height, minecraft.level == null ? null : minecraft.level.getEntity(talk.speaker()),
-                talk.name(), talk.line(), options.stream().map(o -> new TalkBox.Answer(o.label(), o.icons())).toList());
+                talk.name(), TongueText.of(talk.line(), talk.heard()), options.stream().map(o -> new TalkBox.Answer(o.label(), o.icons())).toList());
     }
 
     @Override

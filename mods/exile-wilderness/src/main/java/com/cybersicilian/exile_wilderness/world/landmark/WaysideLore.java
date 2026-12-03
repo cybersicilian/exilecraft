@@ -32,6 +32,6 @@ final class WaysideLore {
             pages.add(pool.remove(rnd.nextInt(pool.size())));
         }
         pages.add("Recalled to the Foundry. Leaving the charts. Follow the pylons.\n\n- " + p.keeper);
-        return Charting.mark(LandmarkLore.book("Survey Note, " + p.name, p.keeper, pages), p, 3); // the survey left its charts
+        return Charting.mark(LandmarkLore.foreignBook("Survey Note, " + p.name, p.keeper, pages, "cant", toward), p, 3); // the survey left its charts
     }
 }

@@ -2,6 +2,8 @@ package com.cybersicilian.exile_core.cue;
 
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.net.ToClient;
+import com.cybersicilian.exile_core.tongue.Heard;
+import com.cybersicilian.exile_core.tongue.Hearing;
 import java.util.List;
 import java.util.function.Consumer;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -43,11 +45,11 @@ public final class Talk {
     }
 
     /** Server to client: open the box for {@code speaker}, or replace what it shows. */
-    public record Open(int speaker, Component name, Component line, List<Option> options) implements CustomPacketPayload {
+    public record Open(int speaker, Component name, Component line, Heard heard, List<Option> options) implements CustomPacketPayload {
         public static final Type<Open> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "talk"));
         public static final StreamCodec<RegistryFriendlyByteBuf, Open> CODEC = StreamCodec.composite(
                 ByteBufCodecs.VAR_INT, Open::speaker, ComponentSerialization.TRUSTED_STREAM_CODEC, Open::name,
-                ComponentSerialization.TRUSTED_STREAM_CODEC, Open::line,
+                ComponentSerialization.TRUSTED_STREAM_CODEC, Open::line, Heard.CODEC, Open::heard,
                 Option.CODEC.apply(ByteBufCodecs.list(MAX_OPTIONS)), Open::options, Open::new);
 
         @Override
@@ -90,6 +92,6 @@ public final class Talk {
         }
         player.playNotifySound(SoundEvents.VILLAGER_AMBIENT, SoundSource.NEUTRAL, 0.3f,
                 1.25f + player.getRandom().nextFloat() * 0.2f);
-        ToClient.send(player, new Open(speaker.getId(), speaker.getDisplayName(), line, List.copyOf(shown)));
+        ToClient.send(player, new Open(speaker.getId(), speaker.getDisplayName(), line, Hearing.speech(player, speaker), List.copyOf(shown)));
     }
 }

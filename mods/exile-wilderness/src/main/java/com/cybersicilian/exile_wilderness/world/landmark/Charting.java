@@ -45,15 +45,17 @@ public final class Charting {
         CompoundTag tag = new CompoundTag();
         tag.putInt("charts", count);
         tag.putLong("from", from.origin().asLong());
-        CompoundTag data = new CompoundTag();
-        data.put(TAG, tag);
-        book.set(DataComponents.CUSTOM_DATA, CustomData.of(data));
+        CustomData.update(DataComponents.CUSTOM_DATA, book, data -> data.put(TAG, tag));
         return book;
     }
 
     public static void onRightClickItem(PlayerInteractEvent.RightClickItem event) {
         if (event.getEntity() instanceof ServerPlayer player) {
             read(player, event.getItemStack());
+            if (ForeignBook.open(player, event.getItemStack())) {
+                event.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
+                event.setCanceled(true);
+            }
         }
     }
 
@@ -61,6 +63,10 @@ public final class Charting {
         if (event.getEntity() instanceof ServerPlayer player
                 && player.level().getBlockEntity(event.getPos()) instanceof LecternBlockEntity lectern && lectern.hasBook()) {
             read(player, lectern.getBook());
+            if (ForeignBook.open(player, lectern.getBook())) {
+                event.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
+                event.setCanceled(true);
+            }
         }
     }
 

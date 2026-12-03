@@ -39,7 +39,7 @@ public final class LandmarkLore {
         }
         pages.add("It is not falling toward us. It is falling toward the Foundry, to the " + toward
                 + ". We are leaving the instruments as they are. Someone should know where it went.\n\n- " + p.keeper + ", last keeper");
-        return Charting.mark(book("Night Log of " + p.name, p.keeper, pages), p, 2);
+        return Charting.mark(foreignBook("Night Log of " + p.name, p.keeper, pages, "starwatch", toward), p, 2);
     }
 
     /** The hedge hut: a swamp alchemist's notes. Alchemy's first steps, and why the Foundry's water tastes of copper. */
@@ -77,7 +77,7 @@ public final class LandmarkLore {
             pages.add(pool.remove(rnd.nextInt(pool.size())));
         }
         pages.add("Recommendation: abandon the outer gates. Seal this one. Return to the " + toward + " and dig.\n\n- " + p.keeper + ", for the Order");
-        return Charting.mark(book("Gate " + attempt + ": " + p.name, p.keeper, pages), p, 2);
+        return Charting.mark(foreignBook("Gate " + attempt + ": " + p.name, p.keeper, pages, "cant", toward), p, 2);
     }
 
     /** The sealed gate: the order's record of the one gate that opened, and why its eyes were taken. */
@@ -95,7 +95,7 @@ public final class LandmarkLore {
             pages.add(pool.remove(rnd.nextInt(pool.size())));
         }
         pages.add("If you have come this far, the Foundry lies " + toward + ". Finish what is there before you open this.\n\n- " + p.keeper + ", for the Order");
-        return Charting.mark(book("The Sealed Gate: " + p.name, p.keeper, pages), p, 2);
+        return Charting.mark(foreignBook("The Sealed Gate: " + p.name, p.keeper, pages, "cant", toward), p, 2);
     }
 
     /** The Hollowed watch: a scrap of the raiders' creed. The first the player hears of the Hollow Star. */
@@ -112,7 +112,7 @@ public final class LandmarkLore {
             pages.add(pool.remove(rnd.nextInt(pool.size())));
         }
         pages.add("Watch well. Light nothing.\n\n- " + p.keeper);
-        return Charting.mark(book("Creed of the Unlit", p.keeper, pages), p, 2);
+        return Charting.mark(foreignBook("Creed of the Unlit", p.keeper, pages, "hollowed", ""), p, 2);
     }
 
     /** The reliquary: the funeral rite of an Artificer buried with a tuning fork in each hand. */
@@ -129,7 +129,7 @@ public final class LandmarkLore {
             pages.add(pool.remove(rnd.nextInt(pool.size())));
         }
         pages.add("Sealed by " + p.keeper + ". May the note leave you.");
-        return Charting.mark(book("Rite of " + p.founder.split(" ")[0], p.keeper, pages), p, 2);
+        return Charting.mark(foreignBook("Rite of " + p.founder.split(" ")[0], p.keeper, pages, "cant", toward), p, 2);
     }
 
     /** The trapper's lodge: a winter journal. The cold comes from the Outlands, and something walks in it. */
@@ -148,6 +148,20 @@ public final class LandmarkLore {
         }
         pages.add("Going south with the foxes. The furs are yours.\n\n- " + p.keeper);
         return Charting.mark(book("Journal of " + p.keeper.split(" ")[0], p.keeper, pages), p, 2);
+    }
+
+    /** Bearings are a common-language marginal note; keep these pages before the foreign text. */
+    static ItemStack foreignBook(String title, String author, List<String> pages, String tongue, String bearing) {
+        List<String> ordered = new ArrayList<>();
+        if (!bearing.isEmpty()) for (String page : pages) if (page.contains(bearing)) ordered.add(page);
+        int plain = ordered.size();
+        for (String page : pages) if (bearing.isEmpty() || !page.contains(bearing)) ordered.add(page);
+        ItemStack stack = book(title, author, ordered);
+        net.minecraft.world.item.component.CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> {
+            tag.putString("exile_wilderness:tongue", tongue);
+            tag.putInt("exile_wilderness:plain_pages", plain);
+        });
+        return stack;
     }
 
     static ItemStack book(String title, String author, List<String> pages) {
