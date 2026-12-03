@@ -5,6 +5,7 @@
 ## Contents
 
 1. [Moved from HANDOFF.md Triage (2026-12-02, size limit)](triage-backlog/01-moved-from-handoffmd-triage-2026-12-02-size-limit.md)
+   - [Moved from HANDOFF.md Triage (2026-12-03, toll posts)](triage-backlog/01-moved-from-handoffmd-triage-2026-12-02-size-limit.md#moved-from-handoffmd-triage-2026-12-03-toll-posts)
    - [Found 2026-12-02 (sprite style guide)](triage-backlog/01-moved-from-handoffmd-triage-2026-12-02-size-limit.md#found-2026-12-02-sprite-style-guide)
    - [Moved from HANDOFF.md Triage (2026-12-02, dusk pass; Ian stopped tours)](triage-backlog/01-moved-from-handoffmd-triage-2026-12-02-size-limit.md#moved-from-handoffmd-triage-2026-12-02-dusk-pass-ian-stopped-tours)
    - [Moved from HANDOFF.md Triage (2026-12-02, library pass)](triage-backlog/01-moved-from-handoffmd-triage-2026-12-02-size-limit.md#moved-from-handoffmd-triage-2026-12-02-library-pass)

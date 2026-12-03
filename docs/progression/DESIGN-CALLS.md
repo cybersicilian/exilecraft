@@ -6161,3 +6161,23 @@ Defaults taken (README rule 10). Ian kept both of his (1 and 7) on 2 Dec: "Keep 
    stays as a second road for whoever has it. A vacuum tube is glass round a metal filament, so the new road reads true.
 4. **Not changed:** the deployer and the mechanical crafter keep their ledger acts, so Act 1's crushing and concrete stay
    optional (the rest of #1896).
+
+## Toll posts: the realms' law on the roads, in play ([#1914](https://github.com/cybersicilian/exilecraft/issues/1914), 2026-12-03)
+
+1. **The realms raise the posts; players don't craft them.** A post stands where a town road (a Commons link's route)
+   crosses from one realm into another, at the crossing nearest the route's middle, on the road surface. It has no recipe
+   and no drop; a broken one is raised again a day later. A post is the realm's, as a town's market is the town's.
+2. **One post serves both ways.** Its board shows, on each face, the arms of the realm you enter going that way and the
+   share; the boom's side you stand on says which way you go (`TollPost.heading`).
+3. **The toll is the law's share of what you carry, priced in the realm ahead,** and kept by the nearest town of that
+   realm: the same share and the same keeper as the towns' own trade, so a player hauling across a border meets the same
+   price gap merchants do. Only commodities count; empty-handed travellers pass free. A paid pass lasts 30 seconds.
+4. **Walking up pays; using the post pays from beside it.** One rule each, no menu. Short of coin, the post asks for a
+   coin (`Cue.want`) and the boom stays down.
+5. **Going round is allowed and costs nothing yet.** Being caught smuggling (heat and standing in the entered realm) is the
+   crime work's, by its witness rule: [#1939](https://github.com/cybersicilian/exilecraft/issues/1939).
+6. **Goods in closed packs, carts and contraptions aren't counted yet** ([#1940](https://github.com/cybersicilian/exilecraft/issues/1940)).
+7. **A shut road shows itself:** the boom chained with crossed planks under it, the coin on the board struck through. It
+   never lifts and townsfolk path round it. Walkers and townsfolk lift an open boom; beasts don't.
+8. **Merchants obey the same law:** never a shut road, a toll weighed against the gain, paid to the buyer town's market
+   on selling.

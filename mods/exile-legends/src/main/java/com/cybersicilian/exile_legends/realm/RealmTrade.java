@@ -98,7 +98,7 @@ final class RealmTrade {
     }
 
     /** The land a Commons town stands on, if it is in the overworld the history surveyed. */
-    private static Optional<LandId> land(MinecraftServer server, UUID town) {
+    static Optional<LandId> land(MinecraftServer server, UUID town) {
         LandId known = LANDS.get(town);
         if (known != null) return Optional.of(known);
         String overworld = Level.OVERWORLD.location().toString();

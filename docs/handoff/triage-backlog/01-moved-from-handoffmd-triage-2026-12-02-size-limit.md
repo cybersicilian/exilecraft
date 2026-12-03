@@ -1,5 +1,9 @@
 [← Triage backlog (index)](../triage-backlog.md)
 
+## Moved from HANDOFF.md Triage (2026-12-03, toll posts)
+
+- Agents (one game slot): [#1941](https://github.com/cybersicilian/exilecraft/issues/1941) small: toll posts in a world by the issue's list (on the road at crossings, paying, going round, shut roads), and `TollGameTest` in the GameTest slot; done when all five hold.
+
 ## Moved from HANDOFF.md Triage (2026-12-02, size limit)
 
 - Agents (one game slot): [#1653](https://github.com/cybersicilian/exilecraft/issues/1653) small: boot a fresh world, `/exile_wilderness worldmap`, `tools/worldgen/biome_audit.py --check`, tune `slot_sharing`; done when before/after numbers are in docs/biome-expansion.md (best after #1673).
