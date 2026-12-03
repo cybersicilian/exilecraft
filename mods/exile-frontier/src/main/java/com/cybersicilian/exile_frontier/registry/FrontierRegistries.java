@@ -247,8 +247,8 @@ public final class FrontierRegistries {
 
     /**
      * The Foundry's working pieces, modelled (FoundryWorks): a bell mould on the pouring floor, a casting ladle hung on a
-     * chain, a bronze spout that pours when filled. Scenery: each mines to itself for building (DESIGN-CALLS § The
-     * Foundry, vibrant at every level).
+     * chain that pours into a pit of molten metal, a bronze spout that pours when filled, and a bell jack that strikes
+     * the hours. Scenery: each mines to itself for building (DESIGN-CALLS § The Foundry, vibrant at every level).
      */
     public static final DeferredBlock<Block> BELL_MOULD = BLOCKS.registerBlock("bell_mould",
             com.cybersicilian.exile_frontier.foundry.FoundryWorks.BellMould::new,
@@ -262,9 +262,17 @@ public final class FrontierRegistries {
             com.cybersicilian.exile_frontier.foundry.FoundryWorks.BellSpout::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(3.0F, 6.0F).sound(SoundType.COPPER)
                     .requiresCorrectToolForDrops().noOcclusion());
+    public static final DeferredBlock<Block> BELL_JACK = BLOCKS.registerBlock("bell_jack",
+            com.cybersicilian.exile_frontier.foundry.FoundryWorks.BellJack::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(3.0F, 6.0F).sound(SoundType.COPPER)
+                    .requiresCorrectToolForDrops().noOcclusion());
 
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
             DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ExileFrontier.MOD_ID);
+    /** The Foundry's automata: the casting ladle and the bell jack, whose parts run on the clock. */
+    public static final Supplier<BlockEntityType<com.cybersicilian.exile_frontier.foundry.FoundryWorksEntity>> WORKS_ENTITY =
+            BLOCK_ENTITIES.register("foundry_works", () -> BlockEntityType.Builder.of(
+                    com.cybersicilian.exile_frontier.foundry.FoundryWorksEntity::new, CASTING_LADLE.get(), BELL_JACK.get()).build(null));
     public static final Supplier<BlockEntityType<CryopodBlockEntity>> CRYOPOD_ENTITY =
             BLOCK_ENTITIES.register("cryopod",
                     () -> BlockEntityType.Builder.of(CryopodBlockEntity::new, CRYOPOD.get()).build(null));
@@ -297,7 +305,7 @@ public final class FrontierRegistries {
             List.of(ITEMS.registerSimpleBlockItem(DEPLETED_RESONANCE_CRYSTAL), ITEMS.registerSimpleBlockItem(DEPLETED_RESONANCE_CLUSTER));
     public static final List<DeferredItem<net.minecraft.world.item.BlockItem>> WORKS_ITEMS = List.of(
             ITEMS.registerSimpleBlockItem(BELL_MOULD), ITEMS.registerSimpleBlockItem(CASTING_LADLE),
-            ITEMS.registerSimpleBlockItem(BELL_SPOUT));
+            ITEMS.registerSimpleBlockItem(BELL_SPOUT), ITEMS.registerSimpleBlockItem(BELL_JACK));
     public static final DeferredItem<Item> CRACKED_TUNING_FORK = ITEMS.registerItem("cracked_tuning_fork",
             CrackedTuningForkItem::new, new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON));
     /** The Tolling Ring's boss core. It gates the Create brass tier and starts Starfall craters. */

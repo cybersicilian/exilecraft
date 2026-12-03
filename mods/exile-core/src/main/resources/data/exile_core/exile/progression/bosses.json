@@ -37,6 +37,11 @@
       "change": "hide"
     },
     {
+      "id": "exile_frontier:bell_jack",
+      "act": 1,
+      "change": "keep"
+    },
+    {
       "id": "exile_frontier:bell_mould",
       "act": 1,
       "change": "keep"

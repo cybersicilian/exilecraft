@@ -1,5 +1,7 @@
 """The Sunken Foundry's working pieces (#1838 kit; DESIGN-CALLS § The Foundry, vibrant at every level), drawn facing
-north (front at z = 0): a bell mould on the pouring floor, a casting ladle hung on a chain, a bronze spout in a wall.
+north (front at z = 0): a bell mould on the pouring floor, a casting ladle hung on a chain, a bronze spout in a wall, and
+a bell jack, the order's clock figure that strikes the hours. The ladle and the jack are the Foundry's automata: their
+bowl, stream, arm and bell are moving parts (Exile Frontier's FoundryWorksClient drives them).
 
 The faces are drawn here from palette.json ramps, not fitted: bell-bronze, the mould's fired loam and molten metal (the
 ember ramp, so the glow means heat). Molten boxes carry NeoForge's full-bright element data, as the kiln hatch's glow
@@ -49,15 +51,19 @@ def bell_mould() -> Works:
 
 
 def casting_ladle() -> Works:
-    """An iron ladle on a bail, full of molten bell-metal, its lip to the front and its shank to the back."""
+    """An iron ladle on a bail, full of molten bell-metal, its lip to the front and its shank to the back. The bail hangs
+    still; the bowl tips forward on the bail's pins (y 7.5) to pour, and the stream runs from its tipped lip (8, 4, 3.5)
+    down into the pit below, stretched there by its mover."""
     return Works(still=[
-        box(4, 2, 4, 12, 3, 12, "plate"), *ring(3, 3, 3, 13, 9, 13, 1, "plate"),
-        molten(4, 3, 4, 12, 8, 12),
-        box(6, 7, 1.5, 10, 8.5, 3, "plate"),  # the pouring lip
         box(2, 6, 7, 3, 14, 9, "bar"), box(13, 6, 7, 14, 14, 9, "bar"), box(2, 14, 7, 14, 15, 9, "bar"),  # the bail
         box(7.5, 15, 7.5, 8.5, 16, 8.5, "bar"),  # the eye the chain takes
-        box(7, 6, 13, 9, 7, 16, "bar"),  # the shank, for the men who tipped it
-    ], particle="plate")
+    ], parts={
+        "bowl": [box(4, 2, 4, 12, 3, 12, "plate"), *ring(3, 3, 3, 13, 9, 13, 1, "plate"),
+                 box(6, 7, 1.5, 10, 8.5, 3, "plate"),  # the pouring lip
+                 box(7, 6, 13, 9, 7, 16, "bar")],  # the shank, for the men who tipped it
+        "metal": [box(4, 3, 4, 12, 8, 12, "molten")],
+        "stream": [box(7.25, -12, 2.75, 8.75, 4, 4.25, "molten")],
+    }, particle="plate", unshown=("stream",))
 
 
 def bell_spout() -> Works:
@@ -70,8 +76,31 @@ def bell_spout() -> Works:
     ], particle="bronze")
 
 
+def bell_jack() -> Works:
+    """A jack, as on the old church clocks: a cast-bronze founder in a hood on an iron bracket, who swings his hammer
+    against the bell beside him once for each hour. His hammer arm turns at the shoulder (7.5, 10.5, 12); the bell
+    swings on its hanger (12.75, 11.5, 12.75)."""
+    return Works(still=[
+        box(2, 2, 15, 14, 14, 16, "plate"),  # the bracket's plate on the wall
+        box(2, 2, 9.5, 9, 3.5, 15, "plate"),  # the ledge he stands on
+        box(9, 13, 11.75, 14, 14, 15, "bar"), box(12.25, 11.5, 12.25, 13.25, 13, 13.25, "bar"),  # the bell's arm, its hanger
+        box(3.5, 3.5, 10.5, 7.5, 6, 13.5, "bronze"), box(4, 6, 11, 7, 10, 13, "bronze"),  # robe
+        box(3.5, 10, 10.75, 7.5, 11.5, 13.25, "bronze"),  # shoulders
+        box(4.5, 11.5, 11, 6.5, 13.5, 13, "throat"),  # the face, in the hood's shadow
+        box(4.25, 12.5, 11.5, 6.75, 14, 13.25, "bronze"),  # hood
+        box(3, 7, 11.5, 4, 10.5, 12.5, "bronze"),  # the other arm, at his side
+    ], parts={
+        "arm": [box(7, 9, 11.5, 9.5, 10.25, 12.5, "bronze"), box(9.5, 9.25, 12, 10, 9.75, 12.5, "bar"),
+                box(9.75, 8, 11.75, 10.75, 10.75, 13.25, "plate")],  # arm, haft, the hammer's head on the bell
+        "bell": [box(11.75, 10.5, 11.75, 13.75, 11.5, 13.75, "bronze"),
+                 box(11.25, 8.5, 11.25, 14.25, 10.5, 14.25, "bronze"),
+                 box(10.75, 7.75, 10.75, 14.75, 8.5, 14.75, "bronze", down="throat")],
+    }, particle="bronze")
+
+
 def models() -> dict[str, Works]:
-    return {"bell_mould": bell_mould(), "casting_ladle": casting_ladle(), "bell_spout": bell_spout()}
+    return {"bell_mould": bell_mould(), "casting_ladle": casting_ladle(), "bell_spout": bell_spout(),
+            "bell_jack": bell_jack()}
 
 
 # ---------------------------------------------------------------- faces

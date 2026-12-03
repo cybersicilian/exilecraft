@@ -17,7 +17,7 @@ import org.jetbrains.annotations.Nullable;
 /**
  * What makes each labyrinth layer its own place once a room is furnished (DESIGN-CALLS § The Foundry, vibrant at every
  * level): light in its walls, what grows on its floor and what runs through it. The prison keeps its pools of candle
- * light and its dark; the pouring floor glows from vents and lava runnels, a bell mould cooling in each room; the
+ * light and its dark; the pouring floor glows from vents and molten runnels, a bell mould cooling in each room; the
  * cistern runs with water from bronze spouts, and moss; the deep has one Resonance vent a room and the deep's growth
  * creeping up. Nothing it places can close a way: it only
  * fills air that furnishing left clear, and the walls behind it.
@@ -27,7 +27,7 @@ final class FoundryAccents {
     enum Layer {
         /** The Keeper's prison: a tallow candle pool in a corner of each room the warders kept no lamp in. */
         PRISON(0, 0, null, null, false, 0),
-        /** The pouring floor: ember vents along every wall, lava runnels under grates, a bell mould in each room. */
+        /** The pouring floor: ember vents along every wall, molten runnels under grates, a bell mould in each room. */
         POURING(4, 0, null, null, true, 0),
         /** The cistern: water pouring from bronze spouts into drains (the Keeper's sluices' feed), moss, sparser vents. */
         CISTERN(8, 14, FoundrySuite.Palette.FORGE, "damp", false, 2),
@@ -42,7 +42,7 @@ final class FoundryAccents {
         final String growthPalette;
         @Nullable
         final String growthRole;
-        /** Whether the layer's corridors run with lava under grates. */
+        /** Whether the layer's corridors run with molten metal under grates. */
         final boolean runnels;
         /** How many tries at water spilling from a wall, a room. */
         final int falls;
@@ -192,7 +192,7 @@ final class FoundryAccents {
     // ---- corridors -----------------------------------------------------------------------------------------
 
     /**
-     * A lava runnel under a grate in a corridor's floor at (x, y, z), laid once the whole maze is cut: only where the
+     * A runnel of molten bell-metal under a grate in a corridor's floor at (x, y, z), laid once the whole maze is cut: only where the
      * corridor is still there (its copper trim with air over it) and the stone round the lava is whole on every side and
      * below, so no later cut can let it out. False where it isn't, and the trim stays.
      */
@@ -208,7 +208,7 @@ final class FoundryAccents {
                 return false;
             }
         }
-        b.set(x, y - 1, z, Blocks.LAVA);
+        b.set(x, y - 1, z, FoundryWorks.molten());
         b.set(x, y, z, FoundryPalette.copperGrate(style.depth()));
         return true;
     }

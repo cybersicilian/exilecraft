@@ -340,6 +340,15 @@ public final class FoundryBuilder {
         set(x, top, z, stair(style.stairs(), wallSide.getOpposite(), true));
     }
 
+    /** A bell jack on the wall behind (x, y, z), facing out from it; only into open air with whole wall behind. */
+    void jack(int x, int y, int z, Direction facing) {
+        BlockPos at = new BlockPos(x, y, z);
+        BlockPos wall = at.relative(facing.getOpposite());
+        if (level.getBlockState(at).isAir() && level.getBlockState(wall).isSolidRender(level, wall)) {
+            set(x, y, z, FrontierRegistries.BELL_JACK.get().defaultBlockState().setValue(FoundryWorks.BellJack.FACING, facing));
+        }
+    }
+
     /** A copper grate set into the inner wall face with a light block behind it, glowing through. */
     private void vent(int x, int y, int z, int dx, int dz, Block grate, Block light) {
         set(x, y, z, grate);
@@ -348,31 +357,40 @@ public final class FoundryBuilder {
 
     // ---- the Keeper's Hall -----------------------------------------------------------------------------
 
-    /** The Keeper's Hall: a working foundry floor with lava channels under grates, casting basins, the bench. */
+    /**
+     * The Keeper's Hall: a working foundry floor with channels of molten bell-metal under grates, casting pits that
+     * ladles pour into, the bench, and bell jacks striking the hours over the shops.
+     */
     private void dressForge(int f) {
         Block grate = FoundryPalette.copperGrate(0.55);
+        BlockState molten = FoundryWorks.molten();
         int c = 11; // the channel runs just inside the pilasters
         for (int t = -c; t <= c; t++) {
             for (int[] p : new int[][]{{t, -c}, {t, c}, {-c, t}, {c, t}}) {
                 set(p[0], f - 2, p[1], Blocks.BLACKSTONE);
-                set(p[0], f - 1, p[1], Blocks.LAVA);
+                set(p[0], f - 1, p[1], molten);
                 set(p[0], f, p[1], grate);
             }
         }
-        // Casting basins along the south side, each under a ladle on its chain, and quench basins of water opposite,
-        // steaming where a fire under a grate beside each keeps the water hot.
+        // Casting pits of molten metal along the south side, each under a ladle on its chain that pours into it now and
+        // then (FoundryWorksEntity.DROP above it), and quench basins of water opposite, steaming where a fire under a
+        // grate beside each keeps the water hot.
         Block steam = FoundryPalette.copperGrate(0.55);
         for (int x = -8; x <= 8; x += 4) {
-            set(x, f + 1, 9, Blocks.LAVA_CAULDRON);
-            set(x, f + 4, 9, FrontierRegistries.CASTING_LADLE.get().defaultBlockState()
+            set(x, f - 1, 9, Blocks.BLACKSTONE);
+            set(x, f, 9, molten);
+            set(x, f + FoundryWorksEntity.DROP, 9, FrontierRegistries.CASTING_LADLE.get().defaultBlockState()
                     .setValue(FoundryWorks.CastingLadle.FACING, Direction.NORTH));
-            for (int y = f + 5; y < f + 12; y++) {
+            for (int y = f + FoundryWorksEntity.DROP + 1; y < f + 12; y++) {
                 set(x, y, 9, Blocks.CHAIN);
             }
             set(x, f + 1, -9, Blocks.WATER_CAULDRON);
             set(x, f - 1, -10, Blocks.CAMPFIRE);
             set(x, f, -10, steam);
         }
+        // Two bell jacks over the shops on the north wall, striking the hours into the hall.
+        jack(-6, f + 5, -13, Direction.SOUTH);
+        jack(6, f + 5, -13, Direction.SOUTH);
         // Bell moulds cooling by the ingot stacks.
         for (int[] p : new int[][]{{-9, -7}, {9, 7}, {-9, 7}, {9, -7}}) {
             set(p[0], f + 1, p[1], FrontierRegistries.BELL_MOULD.get());

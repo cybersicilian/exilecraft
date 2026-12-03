@@ -12,7 +12,7 @@ every box. Every model shares the textures in exile_core's textures/block/works/
 
 Blocks drawn here: charter, town_ledger, market_stall, trade_post (Exile Commons); cooks_table, work_crate,
 storehouse_controller, arrow_turret, coin_turret, fire_control, arrow_rack, ammo_crate, munitions_rack, breaker,
-electric_heater, vent_cap (Exile Core); bell_mould, casting_ladle, bell_spout (Exile Frontier, the Sunken Foundry).
+electric_heater, vent_cap (Exile Core); bell_mould, casting_ladle, bell_spout, bell_jack (Exile Frontier, the Sunken Foundry).
 """
 from __future__ import annotations
 
@@ -36,7 +36,7 @@ from works_kit import Element, Works, culled, model, used  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent.parent
 TEXTURE = "exile_core:block/works/{}"
 COMMONS = ("charter", "town_ledger", "market_stall", "trade_post")
-FRONTIER = ("bell_mould", "casting_ladle", "bell_spout")
+FRONTIER = ("bell_mould", "casting_ladle", "bell_spout", "bell_jack")
 STILL = ("work_crate", "electric_heater", "vent_cap", "bell_mould")  # no facing
 TURNS = {"north": 0, "east": 90, "south": 180, "west": 270}
 # an item's face where the block's own is tinted by its renderer
@@ -67,7 +67,7 @@ def states(block: str, w: Works) -> dict[str, object]:
 
 
 def item(block: str, w: Works) -> dict[str, object]:
-    boxes = copy.deepcopy([*w.still, *(el for part in w.parts.values() for el in part)])
+    boxes = copy.deepcopy([*w.still, *(el for name, part in w.parts.items() if name not in w.unshown for el in part)])
     for el in boxes:
         for face in el["faces"].values():
             face["texture"] = "#" + ITEM_FACE.get(block, {}).get(face["texture"][1:], face["texture"][1:])

@@ -277,6 +277,7 @@ final class FoundryArchive {
             furnish.put(STYLE, "banner_wall", sx * 3, f + 3, R, Direction.NORTH);
         }
         furnish.put(STYLE, "banner_wall", 0, f + 3, R, Direction.NORTH);
+        b.jack(0, f + 5, R, Direction.NORTH); // the order's clock over the south door's banner
     }
 
     /**

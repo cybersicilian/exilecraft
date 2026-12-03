@@ -32,6 +32,7 @@ public final class FrontierClient {
         event.registerBlockEntityRenderer(FrontierRegistries.CRYOPOD_ENTITY.get(), CryopodRenderer::new);
         event.registerBlockEntityRenderer(FrontierRegistries.SPECIMEN_GLASS_ENTITY.get(), SpecimenGlassRenderer::new);
         event.registerBlockEntityRenderer(FrontierRegistries.RECKONING_BOARD_ENTITY.get(), ReckoningBoardRenderer::new);
+        event.registerBlockEntityRenderer(FrontierRegistries.WORKS_ENTITY.get(), FoundryWorksClient::renderer);
     }
 
     @SubscribeEvent
@@ -57,5 +58,6 @@ public final class FrontierClient {
     @SubscribeEvent
     public static void registerModels(ModelEvent.RegisterAdditional event) {
         event.register(CryopodRenderer.DOOR);
+        FoundryWorksClient.models(event::register);
     }
 }

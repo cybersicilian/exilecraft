@@ -6106,3 +6106,13 @@ Calls made with defaults; the look (2) and the light (1) went to Ian on one card
    Foundry found on the way ([#1892](https://github.com/cybersicilian/exilecraft/issues/1892)). Not yet seen in a
    client: [#1891](https://github.com/cybersicilian/exilecraft/issues/1891).
 7. New worlds only, as for the dungeon itself: a Foundry that stands isn't rebuilt. The new textures show in old worlds.
+8. **Molten metal and the automata.** Ian, after the pass: "Can we add some of the molten fluid and create
+   animatronics?" Molten bell-bronze (Exile Tinkers' `molten_bellbronze`; lava where Exile Tinkers isn't installed)
+   replaces lava as the Foundry's metal: the Keeper's Hall's channels, open casting pits along its south side, the
+   pouring floor's runnels. Two automata on Exile Core's moving-part kit (#1838), run by the clock so every client sees
+   the same motion and the server sends none (`FoundryWorksEntity`, `FoundryWorksClient`):
+   - the **casting ladle**, over a pit of molten metal three blocks below it, tips on its bail every half minute, each
+     on its own time, and pours a glowing stream into the pit; elsewhere it only hangs;
+   - the **bell jack**, a bronze founder on a wall bracket after the jacks of old church clocks, swings his hammer and
+     strikes his bell once for each hour of the day (a vanilla bell, heard; a stopped clock stays quiet). Jacks hang over
+     the Wake Hall's door, the Archive's south door and the Keeper's Hall's shops, so the Foundry tells the time.

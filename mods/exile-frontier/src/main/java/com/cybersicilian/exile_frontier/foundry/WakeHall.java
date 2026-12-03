@@ -273,6 +273,7 @@ final class WakeHall {
             RandomizableContainer.setBlockEntityLootTable(level, level.random, at, FoundryBuilder.WAKE_SUPPLIES);
         }
         wakeLog(new BlockPos(-2, y + 1, R - 2));
+        b.jack(0, y + 4, R - 1, Direction.NORTH); // over the door, inside: the hall's clock strikes the hours
         // The Resonance panel beside the door, facing in: the group sets the world's mode here (#183).
         b.set(-2, y + 2, R, FrontierRegistries.RESONANCE_PANEL.get().defaultBlockState()
                 .setValue(ResonancePanelBlock.FACING, Direction.NORTH));
