@@ -46,11 +46,14 @@ def check_match(where, kind, match, act, known, problems, warnings):
         warnings.append(f"{where}: {'; '.join(later)}, tab is Act {act}")
 
 
-def check_icon(where, icon, known, problems, warnings):
+def check_icon(where, icon, known, problems, warnings, exists=()):
     check_match(where, "item", icon, None, known, problems, warnings)
     if icon and known.block_only(icon):
         problems.append(f"{where}: {icon} is a block with no item; NeoForge would load the node with no display, "
                         "hidden from the tree and the Wayfinder")
+    elif icon and known.tree_seed(icon) and icon not in exists:
+        problems.append(f"{where}: {icon} is a Dynamic Trees seed; give the node `exists` on it, or it loads with no "
+                        "display where Dynamic Trees is missing")
 
 
 def check_criteria(where, criteria, act, known, problems, warnings):
@@ -77,7 +80,7 @@ def main():
         for nid, n in t.get("nodes", {}).items():
             nodes += 1
             where = f"{tab}/{nid}"
-            check_icon(f"{where} icon", n.get("icon"), known, problems, warnings)
+            check_icon(f"{where} icon", n.get("icon"), known, problems, warnings, n.get("exists", ()))
             for g in n.get("give", []):
                 check_match(f"{where} give", "item", g.split("*")[0].strip(), None, known, problems, warnings)
             check_criteria(where, n.get("criteria", []), act, known, problems, warnings)

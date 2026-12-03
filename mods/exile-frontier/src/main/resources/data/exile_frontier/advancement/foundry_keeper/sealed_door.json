@@ -2,7 +2,7 @@
   "parent": "exile_frontier:foundry_keeper/root",
   "display": {
     "icon": {
-      "id": "exile_frontier:descent_gate"
+      "id": "exile_frontier:chiseled_foundry_stone"
     },
     "title": {
       "translate": "exile_frontier.adv.foundry_keeper.sealed_door"

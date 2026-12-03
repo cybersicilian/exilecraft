@@ -8,7 +8,7 @@ its kind and match (a stopgap, never as plain as a written one). Act tabs up to 
 criterion; raise it as later tabs are written.
 """
 
-LABELLED_THROUGH_ACT = 3   # Acts 0-3 written 2026-12-02; later acts and the trades still use the stopgap (#1895)
+LABELLED_THROUGH_ACT = 3   # Acts 0-3 written 2026-12-02; later acts and the trades still use the stopgap (#1895). Raise WayfinderGameTest.WRITTEN_THROUGH_ACT with it
 SAY_MAX = 40               # one cell of the checklist grid
 DESCRIPTION_MAX = 220      # a written tab's descriptions: what to do and how, not a paragraph
 # An `after` naming more steps than this becomes one criterion (and one line) per step, so the player sees which are

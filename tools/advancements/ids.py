@@ -63,17 +63,31 @@ class Ids:
         return cls(rows, ours)
 
     def block_only(self, ident):
-        """True for a block the ledger names, from a mod whose assets live in this repo, that has no item model: it has
-        no item, so it can't be an icon or held (NeoForge loads an advancement with such an icon with no display)."""
-        if ident not in self.blocks or ":" not in ident:
+        """True for a block from a mod whose assets live in this repo (the ledger names it, or it has a blockstate) that
+        has no item model: it has no item, so it can't be an icon or held (NeoForge loads an advancement with such an
+        icon with no display)."""
+        if ":" not in ident:
             return False
         ns, path = ident.split(":", 1)
         module = own_modules().get(ns)
         if module is None:
             return False   # another mod's block: its item model is in its jar
+        dirs = [d for d in glob.glob(f"{module}/**/src/*/*/assets/{ns}", recursive=True)
+                if "/build/" not in d]   # resources/ and generated/, in a module or its subprojects
+        if ident not in self.blocks and not any(os.path.exists(f"{d}/blockstates/{path}.json") for d in dirs):
+            return False
         return not any(os.path.exists(f"{d}/models/item/{path}.json") or os.path.exists(f"{d}/items/{path}.json")
-                       for d in glob.glob(f"{module}/**/src/*/*/assets/{ns}", recursive=True)
-                       if "/build/" not in d)   # resources/ and generated/, in a module or its subprojects
+                       for d in dirs)
+
+    @staticmethod
+    def tree_seed(ident):
+        """True for a seed a Dynamic Trees species of ours registers (trees/<ns>/species/<name>.json makes <ns>:<name>_seed):
+        it exists only when Dynamic Trees is loaded, though it carries our namespace."""
+        ns, _, path = ident.partition(":")
+        module = own_modules().get(ns)
+        if module is None or not path.endswith("_seed"):
+            return False
+        return bool(glob.glob(f"{module}/src/*/resources/trees/{ns}/species/{path[:-5]}.json"))
 
     def look(self, kind, ident):
         """The ledger row for an id (exact, then the most specific glob), a bare Row if only our lang names it."""

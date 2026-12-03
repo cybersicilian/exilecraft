@@ -170,11 +170,16 @@ tab's missing `say` or long description), and
 `python3 tools/advancements/check_ids.py` (every item, mob and dimension a criterion names has a live ledger row or is
 one of our mods', not cut or merged; an icon is an item, never one of our blocks with no item: NeoForge reads
 advancements leniently and drops a display it can't read without a word, so the node loads unseen in the tree and
-unnamed by the Wayfinder, as Landfall's Awake and Stockpile did until 2 Dec; a criterion whose every alternative
+unnamed by the Wayfinder, as Landfall's Awake and Stockpile did until 2 Dec (a block with an item model but no
+registered item, as the Foundry's descent gate, gets past it: the GameTest below catches those); an icon that is one
+of our Dynamic Trees seeds needs `exists` on it, since it is registered only with Dynamic Trees; a criterion whose every alternative
 belongs to a later act than its tab warns), and
 `python3 tools/advancements/walk.py` (a new player who only does what the Wayfinder names, over the generated tabs:
 it must finish every required node of the written acts, never be named a hidden node, and never be named one node over
 and over; later acts' findings print as notes, #1895).
 GameTests: `ProgressGameTest` (triggers, act from roots, filter), `WayfinderGameTest` (the same walk in game over
-Exile Core's tabs; every loaded node has a display; a lit charcoal pit counts as placing it), `ToastClientCheck` in the
-dev client.
+Exile Core's tabs; every loaded node has a display; a lit charcoal pit counts as placing it),
+`FrontierWayfinderGameTest` (the walk and the display check again on Frontier's server, which adds Acts 1-3; nodes
+needing mods that server lacks are dropped, as in a pack without them: a node whose icon comes from another mod's
+content, such as the Fruit Graft's Dynamic Trees seed, carries `exists` on that icon), `ToastClientCheck` in the dev
+client.

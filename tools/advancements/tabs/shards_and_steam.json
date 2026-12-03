@@ -328,6 +328,9 @@
       "pillar": "settle",
       "required": false,
       "icon": "exile_core:peach_seed",
+      "exists": [
+        "exile_core:peach_seed"
+      ],
       "title": "Fruit Graft",
       "description": "Shear a wild fruit tree's leaves and pick up the stone it drops. At the Workbench, the leaves, the stone and straw make a graft that grows true to its parent.",
       "criteria": [

@@ -18,8 +18,9 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
  * The tree guides (docs/progression/advancements.md § What the player sees): a player who only ever does what the
- * Wayfinder names ({@link Progress#next}) finishes every required node of every act tab loaded, the Wayfinder never
- * names a node it can't finish or a hidden one, and steps set by code (a lit charcoal pit) count for their nodes.
+ * Wayfinder names ({@link Progress#next}) finishes every required node of every written act tab loaded, the Wayfinder
+ * never names a node it can't finish or a hidden one, and steps set by code (a lit charcoal pit) count for their nodes.
+ * The tests are public so another mod's GameTests can run them over the tabs its server loads (Frontier: Acts 1-3).
  */
 @GameTestHolder(ExileCore.MODID)
 @PrefixGameTestTemplate(false)
@@ -28,6 +29,11 @@ public final class WayfinderGameTest {
 
     /** More steps than every act tab has nodes: a walk this long is going round in circles. */
     private static final int MAX_STEPS = 2000;
+    /**
+     * The acts whose tabs are written (tools/advancements/labels.py LABELLED_THROUGH_ACT; later acts #1895): the walk
+     * fails on what it finds in these and stops past them, as walk.py does. Raise both together.
+     */
+    public static final int WRITTEN_THROUGH_ACT = 3;
 
     @GameTest(template = "empty", timeoutTicks = 200)
     public static void followingTheWayfinderFinishesEveryAct(GameTestHelper h) {
@@ -40,7 +46,7 @@ public final class WayfinderGameTest {
         List<String> walked = new ArrayList<>();
         ResourceLocation last = null;
         int stuck = 0;
-        for (int step = 0; step < MAX_STEPS; step++) {
+        for (int step = 0; step < MAX_STEPS && Acts.of(p) <= WRITTEN_THROUGH_ACT; step++) {
             var next = Progress.next(p);
             if (next.isEmpty()) break;
             ResourceLocation id = next.get().id();
@@ -62,12 +68,13 @@ public final class WayfinderGameTest {
         List<String> missed = new ArrayList<>();
         int reached = Acts.of(p);
         for (ProgressTabs.Tab t : ProgressTabs.INSTANCE.tabs()) {
-            if (!t.isAct() || t.act() > reached) continue;
+            if (!t.isAct() || t.act() > Math.min(reached, WRITTEN_THROUGH_ACT)) continue;
             for (ResourceLocation r : t.required()) {
                 if (h.getLevel().getServer().getAdvancements().get(r) != null && !Progress.has(p, r)) missed.add(r.toString());
             }
         }
-        int top = ProgressTabs.INSTANCE.tabs().stream().filter(ProgressTabs.Tab::isAct).mapToInt(ProgressTabs.Tab::act).max().orElse(0);
+        int top = Math.min(WRITTEN_THROUGH_ACT,
+                ProgressTabs.INSTANCE.tabs().stream().filter(ProgressTabs.Tab::isAct).mapToInt(ProgressTabs.Tab::act).max().orElse(0));
         if (!missed.isEmpty()) h.fail("Following the Wayfinder left required nodes unearned: " + missed);
         else if (reached < top) h.fail("Following the Wayfinder stopped in act " + reached + " of " + top + " after " + walked);
         else if (walked.isEmpty()) h.fail("The Wayfinder named nothing for a new player");
