@@ -104,6 +104,8 @@ public final class RecipeRack {
         cards.addAll(shortOne);
         if (cards.size() > MAX_CARDS) cards = new ArrayList<>(cards.subList(0, MAX_CARDS));
         ToClient.send(player, new RackPayloads.Cards(stump.getBlockPos(), cards));
+        // the first board stood up: how a world board is worked, on a card by it
+        com.cybersicilian.exile_core.hints.ExileHints.fire(player, "exile_core:board", "rack", com.cybersicilian.exile_core.hints.HintTip.Where.of(stump.getBlockState(), stump.getBlockPos()));
     }
 
     /** Lays a card's ingredients out on the stump, after handing back whatever was there. */

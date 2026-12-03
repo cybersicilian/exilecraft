@@ -45,6 +45,7 @@ public final class WorkshopRack {
     /** Opens the rack on the table at {@code pos} for this player. */
     public static void open(ServerPlayer player, BlockPos pos, List<WorkshopRecipes.Recipe> options, List<IItemHandler> sources) {
         ToClient.send(player, new RackPayloads.Cards(pos, cards(options, sources)));
+        com.cybersicilian.exile_core.hints.ExileHints.fire(player, "exile_core:board", "rack", com.cybersicilian.exile_core.hints.HintTip.Where.of(player.level().getBlockState(pos), pos));
     }
 
     /** What goes in, in rows of three, each with its count and the short ones in shade; then what comes out. */
