@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-03 10:28 MST, by local-agent-mode-eng-journal: Travellers row across wide water (#1968, dfd51c9c): Legends roads/Ferry puts a spruce boat under a walker that is in water with water 8 blocks on along its route, rows the route, and steps it ashore where land is 3 bloc… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-03 11:26 MST, by local-agent-mode-eng-journal: Trapdoor floors in structures become slabs of their wood (#1987, 09ce57c8): a sixth structure motif, `floor` (Exile Wilderness world/motif/Floors.java). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -244,6 +244,7 @@ Older backlog (8 GB and performance, Lantern, pruning, Wake Hall, factory and po
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-03 11:26 MST** · local-agent-mode-eng-journal · `h-09fb80` — Trapdoor floors in structures become slabs of their wood (#1987, 09ce57c8): a sixth structure motif, `floor` (Exile Wilderness world/motif/Floors.java). **Next:** Ian's playtest: see a trapdoor-floored structure (Terralith old refinery, Trek villager castle, Nova jungle tavern) in a fresh chunk; off switch is off = ["floor"] in exile_wilderness-motifs.toml. **Issues:** opened #1987; closed #1987.
 - **2026-12-03 10:28 MST** · local-agent-mode-eng-journal · `h-66bb9a` — Travellers row across wide water (#1968, dfd51c9c): Legends roads/Ferry puts a spruce boat under a walker that is in water with water 8 blocks on along its route, rows the route, and steps it ashore where land is 3 blocks ahead; the boat goes with it, and one… **Next:** #1985 (GameTest slot): run FerryGameTest via :exile-legends:runGameTestServer; done when it passes or its fix landed. **Issues:** opened #1985; closed #1968.
 - **2026-12-03 10:00 MST** · local-agent-mode-eng-journal · `h-2a6d3f` — Boss parts on Monster Expansion. **Next:** #1966: see the Regent's and the Orrery's parts in a client (hits land where drawn, slabs and planets break off). **Issues:** opened #1966; closed #1953.
 - **2026-12-03 10:00 MST** · codex-mcp-client · `h-4504eb` — #1645 closed under its issue-per-check criterion; seven client checks remain unobserved and individually tracked. **Next:** Run the seven follow-up issues together in one client through the shared game slot with access to the required locks. **Issues:** opened #1978, #1979, #1980, #1981, #1982, #1983, #1984; closed #1645.
