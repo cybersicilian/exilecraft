@@ -6125,7 +6125,8 @@ Defaults taken (README rule 10). Ian kept both of his (1 and 7) on 2 Dec: "Keep 
 
 1. **Who Einhar is** (*Ian's*, kept): the order's last woodward, who kept the coppice that fed the bell furnaces charcoal and
    planted oaks for bell frames not yet cast; buried under his first oak in the autumn of year 59, the wood named for
-   him. Chosen because a bell foundry runs on charcoal, the Wake Road already reads as a cart road, and it gives the
+   him. *Changed 2026-12-03 (Ian, by card): the grave is empty. He went below, and Kaplan serves him (the Kaplan
+   section below).* Chosen because a bell foundry runs on charcoal, the Wake Road already reads as a cart road, and it gives the
    Wake Hall's grass-and-trees door (#213) an in-world reason: he left the near cant uncut for whoever came out.
 2. **"Privileged" means a fixed, authored place that outranks the generated geography**: name held in the register,
    shown where the region would be on the location tag, recorded and credited like a region, no Exploration XP (every
@@ -6184,8 +6185,8 @@ Defaults taken (README rule 10). Ian kept both of his (1 and 7) on 2 Dec: "Keep 
 
 ## Kaplan, Lieutenant of Einhar, and his keep in the Core ([#1942](https://github.com/cybersicilian/exilecraft/issues/1942), 2026-12-03)
 
-Ian: "The final boss that you fight in the Core is Kaplan, Lieutenant of Einhar. There should be a massive, imposing, Bowser-esque arena in the core." Plan: [docs/bosses/23-kaplan.md](../bosses/23-kaplan.md). Defaults taken (README rule 10); Ian's three
-calls (5 to 7) were asked by card.
+Ian: "The final boss that you fight in the Core is Kaplan, Lieutenant of Einhar. There should be a massive, imposing, Bowser-esque arena in the core." Plan: [docs/bosses/23-kaplan.md](../bosses/23-kaplan.md). Defaults taken (README rule 10); Ian settled
+calls 5 to 7 by card the same day.
 
 1. **Kaplan is the Core's final boss** (*Ian's*).
 2. **His keep stands at the Core's centre** (0, 0), the world's heart under the Foundry's axis, facing south toward the
@@ -6197,10 +6198,13 @@ calls (5 to 7) were asked by card.
    mechanics: the bridge is oak bays held by keys, and the group breaks the keys.
 4. **Verb: drop the floor under him.** A bay with no key falls, and any lens can break a key. Checked against the Drill
    Abbot, the Keeper and the arena-device count (bosses README, "Checked and left alone").
-5. **Who Kaplan is** (*Ian's*, asked). Default: Einhar's under-woodward and collier-master, who took the colliers below
-   and keeps the order's last fire in Einhar's name. This keeps the Grove's canon (Einhar buried in year 59).
-6. **His place on the ladder** (*Ian's*, asked). Default: a fifth Act 10 front beside the Reaches, optional to the
-   Hollow Star, level 95.
-7. **Repeat fights** (asked). Default: the fire relights seven days after a kill.
+5. **Einhar's grave is empty** (*Ian's*, by card, over the recommended "Einhar stays buried"). The woodward went below
+   after his colliers, and Kaplan, his under-woodward and collier-master, serves him still. The order's burial line
+   stands as what the order wrote. The grave was never given remains, so nothing in Act 0 contradicts it, and Act 10
+   shows it. The throne in the keep is Einhar's: Kaplan stands before it and never sits. Where Einhar is now stays
+   open. This changes the Grove's call 1 below.
+6. **His place on the ladder** (*Ian's*, by card): a fifth Act 10 front beside the Reaches, optional to the Hollow
+   Star, level 95.
+7. **Repeat fights** (*Ian's*, by card): the fire relights seven days after a kill.
 8. **Vanilla blocks only** for the keep: blackstone, basalt, magma and firelight, with oak for the Span and the throne
    (bell-frame oak from the Grove).

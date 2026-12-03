@@ -18,18 +18,19 @@ contraption, and servants all meet it (#1130). No held use, so it is not a seven
 
 ## Who it is
 
-*Default, for Ian to confirm (Open questions 1).* Kaplan was Einhar's under-woodward. In a woodward's old sense he was
-his lieutenant, the one who held the wood in his stead. He was also master of the colliers who burned the coppice's
-rods to charcoal. When the order cut the furnaces down to a heat that isn't wood's, the colliers left the coppice. They
-did not go home: Kaplan took them down after the heat, under the Foundry, under the Nether, to the Core, where a fire
-never needs a tree. He hauled the Grove's bell-frame oaks down to build his Span and his throne. He has kept the order's
-last fire burning there ever since, and he still signs himself Lieutenant of Einhar, holding a place for a master who
-stayed above and died under his oak. He fights because the keep is his charge, and nobody comes down to keep it with
-him.
+Kaplan was Einhar's under-woodward: his lieutenant, in a woodward's old sense, the one who held the wood in his stead.
+He was also master of the colliers who burned the coppice's rods to charcoal. When the order cut the furnaces down to
+a heat that isn't wood's, the colliers left the coppice. They did not go home: Kaplan took them down after the heat,
+under the Foundry, under the Nether, to the Core, where a fire never needs a tree. In the autumn of year 59 the order
+wrote that it buried Einhar under his first oak. **The grave is empty** (Ian, 2026-12-03): the woodward went below
+after his colliers, and Kaplan serves him still. They hauled the Grove's bell-frame oaks down for the Span and for the
+throne on the dais. That throne is Einhar's. Kaplan stands before it and never sits. He fights because nobody passes
+to his master.
 
 The voice rule holds: nothing says this. The keep shows it. The Span and the throne are oak, which nothing in the Core
-grows. The colliers' clamps still smoke in the Bailey. His colossi carry a felling axe, not a sword. In the donjon,
-a woodward's tally is kept in a second hand (a lore book, at build time). Whether Einhar sent him stays open.
+grows. The colliers' clamps still smoke in the Bailey. His colossi carry a felling axe, not a sword. The throne is
+too big for him and has never been sat in. In the donjon, Einhar's tally goes on past year 59 in his own hand (a lore
+book, #1944). Where Einhar is now, and what he has become, stays open.
 
 ## Summon and arena
 
@@ -51,8 +52,8 @@ every position is in `KeepPlan`). New Core chunks only: Core ground generated be
 | The dais and throne | z -72 to -92 | Four steps up to a throne for a giant: the seat at 9 blocks, its back of bell-frame oak bound in iron to y 30, crowned with oak spikes |
 | The donjon | x ±30, z -93 to -114, 84 high | Behind the throne, with corner turrets to 94, rows of lit windows and two great hangings of his axe |
 
-**The call.** None. He sits his throne. The fight starts when a player steps onto the first bay. He rises (80 ticks,
-untargetable) and walks down the dais.
+**The call.** None. He stands guard before the empty throne. The fight starts when a player steps onto the first bay.
+He takes up his axe (80 ticks, untargetable) and walks down the dais.
 
 **Keys.** Each bay is held by four keys: iron pins through its bearers' ends at the bay's corners, at deck level by
 the edges. They are fight entities on the bearer ends, shown as iron wedges. A key's health is 6% of Kaplan's
@@ -117,7 +118,7 @@ while he stoops and swings.
 | --- | --- | --- | --- |
 | idle | state IDLE | loop 80 | Breath in the shoulders; the vents puff on the out-breath |
 | walk | state WALK | loop 40 | Heavy, the clamp swaying; 1.5 / 2.2 / 2.6 blocks a second by phase |
-| rise | event 70 | 80 | Stands from the throne, takes up the axe |
+| rise | event 70 | 80 | Turns from the throne and takes up the axe |
 | fell_windup, fell_bite | events 71, 72 | 30, 6 | Axe back over the hood, edge glowing; down into the deck |
 | axe_stuck, axe_wrench | state STUCK, event 73 | 50, 20 | Hauling at the haft, one foot on the deck; it comes free |
 | stamp | event 74 | 20 | One foot up, down |
@@ -186,7 +187,7 @@ axe and stands. He won't step off it. He throws everything from there: Charcoal 
 the Span, the Hook for anyone close. Its four keys have doubled health. The group must cut them out under fire, two
 by the dais and two by the pier. When the last one goes, he roars, the bay drops, and he catches the dais lip with his
 axe and hangs (40 ticks). Any hit to his hands lets him go. He falls into the Core's heart. The lava climbs the Pit in
-a column and falls back. The throne cracks and topples after him. The lavafalls stop, the cages gutter out, and the
+a column and falls back. Einhar's empty throne cracks and topples after him. The lavafalls stop, the cages gutter out, and the
 Hall goes dark but for the lava.
 
 Built from ArenaScene (the hang and the fall), FightBlocks (the throne's blocks as falling blocks, which stay fallen
@@ -234,8 +235,8 @@ hits and don't attack. They are the reason to keep someone on the landing. In Ho
 | Gems | Apotheosis gems at Act 10 rarity | As the Reaches |
 | Coins | Platinum | Platinum |
 
-**He comes back.** Seven days after a kill the lavafalls run again, the colliers have re-laid the Span, and he sits
-his throne. The throne stays fallen after the first kill, and he sits on its stump.
+**He comes back** (Ian, by card). Seven days after a kill the lavafalls run again, the colliers have re-laid the Span,
+and he stands guard again. The throne stays fallen after the first kill, and he guards its stump.
 
 ## Sound
 
@@ -274,12 +275,14 @@ plinth is the keep's). Not yet seen in a client ([#1943](https://github.com/cybe
 
 ## Open questions
 
-1. **Who is Einhar to Kaplan?** (a) Default: Einhar is dead under his oak, and Kaplan was his under-woodward and
-   collier-master. He took the colliers below and still holds the fire in Einhar's name. Keeps the Grove's canon.
-   (b) Einhar's grave is empty: the woodward went below too, and Kaplan serves him still. Changes the kept Grove call.
-   (c) Another Einhar.
-2. **Kaplan's place on the ladder.** (a) Default: a fifth Act 10 front beside the Reaches, optional to the Hollow Star.
-   (b) The game's last fight, after the Hollow Star: the Core is where the story ends. (c) Required before the Hollow
-   Star: his fall gives a fifth key.
-3. **Repeat fights.** Default: the fire relights seven days after a kill. Or once per world, with repeats only in the
-   Recurrence.
+Settled by Ian's card, 2026-12-03 (docs/progression/DESIGN-CALLS.md, the Kaplan section):
+
+- **Einhar's grave is empty.** He went below, and Kaplan serves him still. This changes the Grove's canon: the burial
+  line stays as what the order wrote.
+- **Ladder:** a fifth Act 10 front beside the Reaches, optional to the Hollow Star.
+- **Repeats:** the fire relights seven days after a kill.
+
+Still open:
+
+1. **Where Einhar is now**, and whether the group ever meets him. Kaplan is the Core's last fight, so Einhar is not
+   fought there. He could stay unseen (the tally and the empty throne are all of him), or appear in a later plan.

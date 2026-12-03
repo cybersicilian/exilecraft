@@ -33,6 +33,10 @@ who was there. What Act 4 reveals about the Foundry and the Wake Hall is never s
   his first oak, the one he planted the year he took the wood, beside the road. The order named the wood for him, and
   cut the name on a stone by the road. His tally's last page says he left the near cant uncut and the hazel long,
   for whoever comes up out of the hall. That is why the Wake Hall's door opens onto grass and young wood: it was kept so.
+- **The grave is empty** (Ian, 2026-12-03, [bosses/23-kaplan.md](bosses/23-kaplan.md)). Einhar went below after his
+  colliers, and his under-woodward Kaplan, Lieutenant of Einhar, serves him still in the Core. The order's burial line
+  stands as what the order wrote. Nothing in the Grove says otherwise: the grave was never given remains, and only Act
+  10 shows it. Where he is now stays open.
 - **Left open.** Whether Einhar knew what the hall held stays open. His tally only says the masters told him the hall
   would open one spring. It says nothing about the cold camps by the south door ([#533](https://github.com/cybersicilian/exilecraft/issues/533) call 2).
 
