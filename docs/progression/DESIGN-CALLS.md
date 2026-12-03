@@ -6018,5 +6018,8 @@ Calls made with defaults:
    being formed, the crucible, both cauldrons and the chemist's bench (Core). The crucible and the workpiece lose
    nothing, since their own sneak-use is already a lift (the crucible's keeps the metal, to pour). The cauldrons were
    `exile:carry/medium` and can't be carried now: tipping out a brew matters more.
-3. **Storage stays carryable for now.** Jars, crocks and weapon and armour racks have a sneak verb too (a peek, the
-   rack's row), but carrying full storage is what Carry On is for. Ian picks: [#1871](https://github.com/cybersicilian/exilecraft/issues/1871).
+3. **Storage stays carryable** (Ian, 2 Dec, [#1871](https://github.com/cybersicilian/exilecraft/issues/1871): "Keep carrying"). Jars, crocks and racks had a
+   sneak verb too, so each moved to a gesture Carry On doesn't use. A jar shows its fill dial (what it holds) on
+   every put and take, so it needs no peek. A rack's row opens from an empty place, as before. A brew shelf takes
+   one bottle a use, and a second take of the same place within 10 ticks (a double use, or use held down) takes the
+   rest of it.

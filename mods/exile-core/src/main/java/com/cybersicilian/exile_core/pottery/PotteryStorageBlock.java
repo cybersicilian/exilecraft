@@ -26,8 +26,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * A crock or a storage jar: fired clay that holds loose goods, never placeable blocks (Design tab: Storage).
- * No screen: use it with a stack to put the stack in, with an empty hand to take the last stack out, and sneak with
- * an empty hand to see what it holds. Food inside ages slower (a crock more than a jar).
+ * No screen: use it with a stack to put the stack in, with an empty hand to take the last stack out; either shows its
+ * fill dial with what it holds. Sneaking with both hands empty is Carry On's, which lifts it full (#1871). Food inside
+ * ages slower (a crock more than a jar).
  */
 public class PotteryStorageBlock extends BaseEntityBlock {
     private static final VoxelShape SHAPE = box(3, 0, 3, 13, 13, 13);
@@ -79,12 +80,11 @@ public class PotteryStorageBlock extends BaseEntityBlock {
         ItemStack rest = stack.copy();
         for (int i = 0; i < be.handler().getSlots() && !rest.isEmpty(); i++) rest = be.handler().insertItem(i, rest, false);
         int moved = stack.getCount() - rest.getCount();
-        if (moved == 0) {
-            if (player instanceof ServerPlayer sp) Cue.glance(sp, pos, Cue.Gauge.FILL, 1.0, contents(be));
-        } else {
+        if (moved > 0) {
             player.setItemInHand(hand, rest);
             level.playSound(null, pos, SoundEvents.DECORATED_POT_INSERT, SoundSource.BLOCKS, 0.7f, 1f);
         }
+        if (player instanceof ServerPlayer sp) peek(sp, pos, be);   // full or not, what it holds now
         return ItemInteractionResult.SUCCESS;
     }
 
@@ -93,22 +93,24 @@ public class PotteryStorageBlock extends BaseEntityBlock {
         if (level.isClientSide()) return InteractionResult.SUCCESS;
         if (!(level.getBlockEntity(pos) instanceof PotteryStorageBlockEntity be) || !(player instanceof ServerPlayer sp)) return InteractionResult.PASS;
         var h = be.handler();
-        if (sp.isShiftKeyDown()) {
-            // a peek inside: the fill dial, with what it holds turning in its face
-            int used = 0;
-            for (int i = 0; i < h.getSlots(); i++) if (!h.getStackInSlot(i).isEmpty()) used++;
-            Cue.glance(sp, pos, Cue.Gauge.FILL, used / (double) Math.max(1, h.getSlots()), contents(be));
-            return InteractionResult.CONSUME;
-        }
         for (int i = h.getSlots() - 1; i >= 0; i--) {
             if (h.getStackInSlot(i).isEmpty()) continue;
             ItemStack out = h.extractItem(i, h.getStackInSlot(i).getCount(), false);
             if (!sp.getInventory().add(out)) sp.drop(out, false);
             level.playSound(null, pos, SoundEvents.DECORATED_POT_INSERT, SoundSource.BLOCKS, 0.5f, 0.8f);
+            peek(sp, pos, be);   // what's left
             return InteractionResult.CONSUME;
         }
         Cue.no(sp, pos);   // empty: the lid knocks hollow
         return InteractionResult.CONSUME;
+    }
+
+    /** The fill dial over the jar, with what it holds turning in its face. */
+    private static void peek(ServerPlayer sp, BlockPos pos, PotteryStorageBlockEntity be) {
+        var h = be.handler();
+        int used = 0;
+        for (int i = 0; i < h.getSlots(); i++) if (!h.getStackInSlot(i).isEmpty()) used++;
+        Cue.glance(sp, pos, Cue.Gauge.FILL, used / (double) Math.max(1, h.getSlots()), contents(be));
     }
 
     private static ItemStack[] contents(PotteryStorageBlockEntity be) {
