@@ -72,12 +72,12 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 2026-12-03: **Realm roads: a realm's towns are joined, feeding the capital above them ([#1948](https://github.com/cybersicilian/exilecraft/issues/1948), 17ac6d88); compiled, not seen.** `world/FeederTree` in `libs/exile-rules`, Commons `TownLinks` realm roads, Legends `realm/RealmRoads`; [realms.md](docs/realms.md) R3. Left: [#1949](https://github.com/cybersicilian/exilecraft/issues/1949), [#1950](https://github.com/cybersicilian/exilecraft/issues/1950).
 
-2026-12-03: **Commanding built, compiled, not seen** ([#1951](https://github.com/cybersicilian/exilecraft/issues/1951)); [details and checks](docs/handoff/pack-state/107-crime-realm-2026-12-03.md).
 2026-12-03: **Command Post: the town's alarm, rally point and alarm bell, the weak points layer and the prep list ([#1922](https://github.com/cybersicilian/exilecraft/issues/1922), [#1908](https://github.com/cybersicilian/exilecraft/issues/1908)); compiled, not seen.** How each works: [command-post-rts.md](docs/plans/command-post-rts.md) §1, C2, C5.
 
 2026-12-03: **Raider defenses built, compiled, GameTests not run** ([#1907](https://github.com/cybersicilian/exilecraft/issues/1907), [#556](https://github.com/cybersicilian/exilecraft/issues/556)); details in [the archive](docs/handoff/pack-state/107-crime-realm-2026-12-03.md).
 
 2026-12-03: **Realm crime is built, compiled, not seen** ([#1427](https://github.com/cybersicilian/exilecraft/issues/1427)); details in [realm crime](docs/handoff/pack-state/107-crime-realm-2026-12-03.md), checks in [#1947](https://github.com/cybersicilian/exilecraft/issues/1947).
+
 2026-12-03: **Commanding, the Command Post's skill ([#1951](https://github.com/cybersicilian/exilecraft/issues/1951)); compiled, not seen.** A niche skill under Combat's Warfare group, trained by foes felled by units under your orders. Its unlocks, perks and bonuses act through Command's `skill/Commanding`; design in [skills-niche-10.md](docs/progression/skills-niche-10.md). Ian kept every piece by card and added plans raised and battles seen out to what trains it. Left: running `CommandingGameTest`.
 
 Still true from the entries moved below: cut-id pruning is off (`unload.json` `enabled: []`) until [#1297](https://github.com/cybersicilian/exilecraft/issues/1297)'s keep list is booted, and 103 issues whose code is on `main` wait on a boot ([#1506](https://github.com/cybersicilian/exilecraft/issues/1506)).
