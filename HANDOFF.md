@@ -96,7 +96,7 @@ Earlier current-state details are in [the 2 December archive](docs/handoff/pack-
 - Agents: [#1811](https://github.com/cybersicilian/exilecraft/issues/1811) small (boots as HANDOFF allows): see the marks (Angler, Builder, reeve, shops) change in a client, and the two-column talk box ([#1810](https://github.com/cybersicilian/exilecraft/issues/1810)); done when both are seen right.
 - Agents (one game slot): [#1891](https://github.com/cybersicilian/exilecraft/issues/1891) small: a new world's Foundry, every level and the three modelled blocks, by the issue's list; done when each is seen and the four Foundry GameTests pass.
 - Agents (one game slot): [#1897](https://github.com/cybersicilian/exilecraft/issues/1897) small: walk the Grove of Einhar on a new world (best in #1891's boot) and run `EinharsGroveGameTest`; done when the issue's boxes are ticked.
-- Human (Ian): [#1890](https://github.com/cybersicilian/exilecraft/issues/1890) small: Safari with Suno on the current desktop, nothing full screen, so ChatGPT can make the Foundry takes; then pick them, S03 first.
+- Human (Ian): [#1890](https://github.com/cybersicilian/exilecraft/issues/1890) small: leave the Mac alone while ChatGPT, in Safari, remakes S03 (ambient) and downloads B06 take 2 as WAV; six of eight tracks are in.
 - Human (Ian): [#1877](https://github.com/cybersicilian/exilecraft/issues/1877) small: look at a wild bee nest in game; done when its four checks hold.
 - Human (Ian): [#79](https://github.com/cybersicilian/exilecraft/issues/79) small: on the server host with `TYPESAFE_API_KEY`, run `java -cp exile_core-<version>.jar com.cybersicilian.exile.rules.judge.JevLiveCheck --probe-rejection` (mods/exile-core/README.md); done when it prints PASS. Blocked until a server host is chosen.
 - Human (Ian): [#1769](https://github.com/cybersicilian/exilecraft/issues/1769) small: play with the dusk look (Alt on a card, a trade, a talk; level up, #1816); agents fix what he reports.
@@ -139,7 +139,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [#1892](https://github.com/cybersicilian/exilecraft/issues/1892) The Foundry's lore contradicts itself (the Descent's destination, how it sank, how long sealed, the Keeper's colour).
 - [#1893](https://github.com/cybersicilian/exilecraft/issues/1893) The Keeper's Hall should go cold when the Keeper falls.
 - [#1894](https://github.com/cybersicilian/exilecraft/issues/1894) A Create water wheel turning under a cistern fall.
-- [#1890](https://github.com/cybersicilian/exilecraft/issues/1890) The Foundry suite's eight Suno takes: make, pick, cut (the code that plays them is in).
+- [#1890](https://github.com/cybersicilian/exilecraft/issues/1890) The Foundry suite: six of eight takes cut into the pack; S03 (remade ambient) and B06's WAV wait.
 - [#1256](https://github.com/cybersicilian/exilecraft/issues/1256) Music director: layers and hand-overs are in; gaps, beds, cue-sheet sections, ducking and the story's silences remain.
 - [#1879](https://github.com/cybersicilian/exilecraft/issues/1879) `regen.sh --check` fails on main: `check_foods.py --species` finds 128 flora species feeding fewer than two systems.
 - [#1877](https://github.com/cybersicilian/exilecraft/issues/1877) The redrawn bee nests are not yet seen in a client.

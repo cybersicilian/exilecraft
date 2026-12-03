@@ -1,0 +1,19 @@
+{
+  "id": "s07",
+  "title": "The Pouring Floors",
+  "suno": "https://suno.com/song/06bab32d-2f4e-4e59-a682-7981bf6fc484",
+  "model": "v6",
+  "take": 1,
+  "date": "2026-12-02",
+  "style_sha": "3eeefa14",
+  "bpm": 96,
+  "beats_per_bar": 4,
+  "bed": false,
+  "sections": [
+    {
+      "name": "loop",
+      "start": 0.0,
+      "end": 187.5
+    }
+  ]
+}

@@ -105,6 +105,8 @@ that work. Phases 3 and 4 can run beside phase 2. Phase 5 needs the CK3 lane's t
 
 ## 5. Calls for Ian
 
+**Decided by Ian, 2026-12-02 (card):** an on-screen siege is won by breaking the attackers' bar or holding to the second dawn, and lost if the town's standard falls (#1910). The other calls stand at their defaults.
+
 Only choices that are his. Every one has a default already in effect or planned.
 
 | # | Call | Options | Default (recommended) |

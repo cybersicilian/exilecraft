@@ -160,6 +160,8 @@ any two that are ready at once. 8 waits on #1849.
 
 ## Calls for Ian
 
+**Decided by Ian, 2026-12-02 (card):** players' carts and packs pay at toll posts on the road and may go round them, losing standing if caught (#1914); a realm's purse hires levies and walls, so trade can swing wars (#1915). Tribute in coin stands at its default.
+
 | # | Call | Options | Default |
 | --- | --- | --- | --- |
 | 1 | Do players' own carts and packs pay realm tolls? | (a) no, only towns and merchants pay; (b) yes, at a toll post on the road, which players may go round (smuggling: standing lost if caught) | **(b)**: smuggling is a road (many roads), and the toll is visible |

@@ -543,10 +543,10 @@ the music. The story's silences (the first night, the night after the Warden, th
 - Style: `instrumental, eerie mechanical ambient, 66 bpm, F minor, clockwork ticking that slows and stops, analogue synth pad, music box that winds down, abandoned workshop, tools left on the bench`
 - Exclude: `vocals, EDM`
 
-**S03 The Sunken Foundry** (the stair and the Archive)
-- Style: `instrumental, chamber orchestral, 72 bpm, D minor, a low D held under everything like the hum of a great bell, hammered dulcimer and euphonium trading a warm figure, tubular bells answering from far below, pizzicato strings like a quill at work, candlelit and curious, an archive kept in perfect order, the four-note falling bell motif once on a tower bell`
-- Exclude: `vocals, drum kit`
-- Shape: `[Intro: the low hum alone] [Theme: dulcimer and euphonium] [Bridge: a tower bell, four falling notes] [Theme] [Outro: the hum alone]`
+**S03 The Sunken Foundry** (the stair and the Archive; remade ambient, Ian 2026-12-02: "I want more ambient music")
+- Style: `instrumental, dark ambient, 60 bpm, D minor, a low D drone held throughout like the hum of a great bell, slow swelling string pads, tubular bells ringing out far below and fading, sparse hammered dulcimer notes with long silences between them, soft euphonium breaths, candlelit stillness, an archive kept in perfect order, the four-note falling bell motif once on a distant tower bell`
+- Exclude: `vocals, drums, drum kit, percussion, upbeat`
+- Shape: `[Intro: the low hum alone] [Drift: strings and far bells] [Bell: four falling notes, far away] [Drift: a few dulcimer notes] [Outro: the hum alone]`
 
 **S04 Starwatch** (observatories)
 - Style: `instrumental, astronomical ambient, 64 bpm, E lydian, celesta and harp arpeggios, slow strings, a brass gear turning, the four-note bell motif on glass chimes, mapping the sky`

@@ -7,15 +7,17 @@
     uv run tools/music/cut.py new <ID> <take audio> --mod <mod> --suno <song link> --take <n> [--model v6]
     uv run tools/music/cut.py cut <sheet.json> <take audio>
     uv run tools/music/cut.py stale
+    uv run tools/music/cut.py screen <take audio>...
 
 `new` writes the cue sheet (`assets/<mod>/exile_music/<id>.json`) from docs/music.md: the title, the Style's bpm and
-style_sha, and one `loop` section from the start to the last whole bar before the take goes quiet; edit its sections
+style_sha, and one `loop` section from the start to the last whole bar before its outro falls away; edit its sections
 by ear before cutting. `cut` does the same to every track: each section is cut from the take, a looping one closed
 with a two-beat crossfade at its loop point, the rest cut on the beat with no fade (5 ms against a click); then one
 gain for the whole track brings it to vanilla's music loudness (beds 10 LU under), held to -1 dBTP; then 48 kHz stereo
 Ogg Vorbis at quality 5, as `<id>_<slug>[_<section>].ogg` in the mod's `sounds/music/`, and the sound event
 `exile_core:music.<id>[.<section>]` with `"stream": true` in Exile Core's sounds.json. `stale` names every sheet whose
-Style in docs/music.md has changed since its take.
+Style in docs/music.md has changed since its take. `screen` measures takes against rule 8's measurable rejects: each
+one's length, loudness and true peak, and whether it ends or fades out (a looping track must end, not fade).
 
 Needs ffmpeg (decoding and loudness) and soundfile (Homebrew's ffmpeg has no libvorbis).
 """
@@ -74,13 +76,17 @@ def measure(audio: np.ndarray) -> tuple[float, float]:
     return float(loud[-1]), float(peak[-1])
 
 
-def quiet_end(audio: np.ndarray, floor_db: float = -45.0) -> float:
-    """Seconds to the end of the last tenth of a second louder than floor_db (a fade-out's tail is not music)."""
+def levels(audio: np.ndarray) -> np.ndarray:
+    """The level of each tenth of a second, in dB."""
     hop = RATE // 10
     blocks = audio[: len(audio) // hop * hop].reshape(-1, hop, 2)
-    rms = 20 * np.log10(np.sqrt((blocks ** 2).mean((1, 2))) + 1e-9)
-    loud = np.flatnonzero(rms > floor_db)
-    return (loud[-1] + 1) * hop / RATE if len(loud) else len(audio) / RATE
+    return 20 * np.log10(np.sqrt((blocks ** 2).mean((1, 2))) + 1e-9)
+
+
+def full_end(rms: np.ndarray) -> float:
+    """Seconds to the end of the last tenth within 6 dB of the track's median level: where its outro starts to fall."""
+    full = np.flatnonzero(rms > np.median(rms) - 6)
+    return (full[-1] + 1) / 10 if len(full) else len(rms) / 10
 
 
 def section(audio: np.ndarray, start: float, end: float, beat: float, loop: bool) -> np.ndarray:
@@ -94,6 +100,24 @@ def section(audio: np.ndarray, start: float, end: float, beat: float, loop: bool
     n = RATE // 200
     part[-n:] *= np.linspace(1.0, 0.0, n, dtype=np.float32)[:, None]
     return part
+
+
+def ending(rms: np.ndarray) -> tuple[float, float]:
+    """How the music ends: the seconds it takes to fall from 6 dB to 30 dB under the track's median level (a hard stop
+    is under a second, a fade several), and the seconds after that."""
+    heard = np.flatnonzero(rms > np.median(rms) - 30)
+    last = len(heard) and heard[-1] + 1
+    return max(0.0, last / 10 - full_end(rms)), (len(rms) - last) / 10
+
+
+def screen(args: argparse.Namespace) -> None:
+    print(f"{'take':40} {'length':>7} {'LUFS':>6} {'dBTP':>6} {'fall s':>6} {'tail s':>6}  verdict")
+    for path in map(Path, args.audio):
+        audio = decode(path)
+        loud, peak = measure(audio)
+        fall, tail = ending(levels(audio))
+        verdict = "fades out" if fall >= 1.5 else "ends"  # a room's reverb falls 24 dB in about a second
+        print(f"{path.name[:40]:40} {len(audio) / RATE:7.1f} {loud:6.1f} {peak:6.1f} {fall:6.1f} {tail:6.1f}  {verdict}")
 
 
 def vorbis(path: Path, audio: np.ndarray) -> None:
@@ -116,7 +140,7 @@ def new(args: argparse.Namespace) -> None:
         sys.exit(f"{args.track}: its Style names no bpm")
     beats_per_bar = 4
     bar = 60 / int(bpm.group(1)) * beats_per_bar
-    end = int(quiet_end(decode(Path(args.audio))) // bar) * bar
+    end = int(full_end(levels(decode(Path(args.audio)))) // bar) * bar  # the loop closes before the outro falls
     sheet = {"id": args.track.lower(), "title": title, "suno": args.suno, "model": args.model, "take": args.take,
              "date": datetime.date.today().isoformat(), "style_sha": sha(style), "bpm": int(bpm.group(1)),
              "beats_per_bar": beats_per_bar, "bed": args.track.upper().startswith("A"),
@@ -181,6 +205,9 @@ def main() -> None:
     c.add_argument("sheet"), c.add_argument("audio")
     c.set_defaults(run=cut)
     sub.add_parser("stale").set_defaults(run=stale)
+    s = sub.add_parser("screen")
+    s.add_argument("audio", nargs="+")
+    s.set_defaults(run=screen)
     args = p.parse_args()
     args.run(args)
 
