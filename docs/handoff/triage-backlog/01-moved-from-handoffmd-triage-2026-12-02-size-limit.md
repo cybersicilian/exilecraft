@@ -1,5 +1,10 @@
 [← Triage backlog (index)](../triage-backlog.md)
 
+## Moved from HANDOFF.md Triage (2026-12-03, Commanding)
+
+- Human (Ian): [#1684](https://github.com/cybersicilian/exilecraft/issues/1684) small: `/place structure exile_wilderness:capital_settler` (`_starwatch`, `_hollowed`) and walk it; agents fix what he reports.
+- Human (Ian): [#1802](https://github.com/cybersicilian/exilecraft/issues/1802) small: look at the species in a client; agents fix what he reports.
+
 ## Moved from HANDOFF.md Triage (2026-12-03, Command Post alarm)
 
 - Human (Ian): [#1734](https://github.com/cybersicilian/exilecraft/issues/1734) small: judge the new Exploration pace (52f30e34) on the server.

@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-03 08:17 MST, by local-agent-mode-eng-journal: Alchemy's multiblock station (9af41dff): the Alchemy bench is the apothecary's hub, like the Cook's Table. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-03 08:26 MST, by local-agent-mode-eng-journal: Commanding (#1951) round 2, ded9c875: Ian kept every unlock, perk and the bonus by card and added two training sources. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -117,8 +117,6 @@ Earlier current-state details are in [the 2 December archive](docs/handoff/pack-
 - Human (Ian): [#1703](https://github.com/cybersicilian/exilecraft/issues/1703) small: make a new singleplayer world and look at the loading screen; agents fix what he reports. Agents (one game slot, quiet Mac): why the spawn area took 87 s; done when one boot at low load says load or the Foundry spawn.
 - Human (Ian): [#1354](https://github.com/cybersicilian/exilecraft/issues/1354) small: play "Exilecraft · everything (test)" (installed at 10:14 on 2 Dec; join `localhost:25565`); agents fix what he reports first; look at a TNT blast ([#1738](https://github.com/cybersicilian/exilecraft/issues/1738)).
 - Human (Ian): [#1251](https://github.com/cybersicilian/exilecraft/issues/1251) small: once the playtest runs 5992a4e5 or later, a new character: Landfall shows Awake and Stockpile, an unearned node lists its +/x steps, the Wayfinder names a useful next step; agents fix what he reports.
-- Human (Ian): [#1684](https://github.com/cybersicilian/exilecraft/issues/1684) small: `/place structure exile_wilderness:capital_settler` (`_starwatch`, `_hollowed`) and walk it; agents fix what he reports.
-- Human (Ian): [#1802](https://github.com/cybersicilian/exilecraft/issues/1802) small: look at the species in a client; agents fix what he reports.
 
 The rest of the ranked list, with each item's done-criteria: [docs/handoff/triage-backlog.md](docs/handoff/triage-backlog.md). Every open item is a line in Open work.
 
@@ -264,11 +262,9 @@ Older backlog (8 GB and performance, Lantern, pruning, Wake Hall, factory and po
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-03 08:26 MST** · local-agent-mode-eng-journal · `h-6d3d77` — Commanding (#1951) round 2, ded9c875: Ian kept every unlock, perk and the bonus by card and added two training sources. **Next:** #1951: run CommandingGameTest (five tests) in the GameTest slot.
+- **2026-12-03 08:19 MST** · me · `h-092a31` — Recovered the BC2027 live-wiring sphere survey and recorded its ring and height drift on #1673; no terrain changes. **Next:** #1673 remains open: reconcile per-ring and height targets with 35% sea, calibrate surface detection, then survey and export a fresh world.
 - **2026-12-03 08:17 MST** · local-agent-mode-eng-journal · `h-b11c61` — Alchemy's multiblock station (9af41dff): the Alchemy bench is the apothecary's hub, like the Cook's Table. **Next:** Ian: on a server running 9af41dff or later, run the two kit functions and the five checks on #1955. **Issues:** opened #1955.
-- **2026-12-03 08:15 MST** · local-agent-mode-eng-journal · `h-594cd0` — Bosses take part damage on Monster Expansion's parts. **Next:** The fork (local_5f4f5594) ships the Regent's GeckoLib model and animations, with a NoopRenderer for exile_frontier:boss_part in FrontierClient in the same change (without it clients crash on the part… **Issues:** opened #1953, #1954.
-- **2026-12-03 08:13 MST** · local-agent-mode-eng-journal · `h-ad32b4` — Command Post (4766d98c): the town's alarm (peace, alert, battle) and rally point with townsfolk and guards responding; the alarm bell block (craftable, textured, its own toll); the weak points layer (L) and the ranked prep list on the tactical view, fed by Le… **Next:** #1945: run AlarmGameTest and PostSurveyGameTest (GameTest slot), then try the bell, lamps, rally banner and prep list in a client. **Issues:** opened #1945, #1946; closed #1908, #1922.
-- **2026-12-03 08:07 MST** · local-agent-mode-eng-journal · `h-ade539` — The hive (#1952, 4b889935): MineTorio's biter world is now the globe's layer at 1:2, between the crust and the Undergarden. **Next:** Ian, #1952: in an Outlands chunk, `/place feature exile_wilderness:burrow`, drop in, come back up, and fall through the hive's floor into the Undergarden; done when the issue's five checks hold. **Issues:** opened #1952.
-- **2026-12-03 08:06 MST** · local-agent-mode-eng-journal · `h-d4eab0` — Realm roads (17ac6d88, #1948): a realm's towns are joined by roads that feed the capital above them. **Next:** #1949: the history's Places step (Java and Rust) lays road sites from each seat to its liege's. **Issues:** opened #1948, #1949, #1950; closed #1948.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
