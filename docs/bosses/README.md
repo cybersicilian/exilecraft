@@ -148,6 +148,19 @@ can read, and still Minecraftesque (box models, pixel art from palette ramps, tw
    Regent, the Tolling Ring and its bells, the Gale Orrery and its planets have theirs; later bosses as their models
    land (#1992). Read the entity's own `playSound`/`sendParticles` first so nothing doubles, and throw from a closed
    part's surface (`ring`) or an opening, since the part hides what is inside it.
+   **Bespoke particles** (Ian, 2026-12-03: "particle effects should be bespoke for bosses too"): a boss throws its
+   own particles, in its clips and from the server alike, never vanilla's stand-ins; vanilla's stay only for the
+   world's own matter (the ground it digs, the rain). Its set is `assets/exile_frontier/boss_particles/<boss>.json`
+   (each particle's frames, pick by age, at random or flickering, life, size, `scale`/`alpha`/`tint` stops over its
+   life, gravity, friction, jitter, spin, glow, collide, `flat` on the ground, `far`; the `models` that throw it; the
+   vanilla particle each `replaces`), its sprites are pixeled by hand in `boss_drafts/<boss>.particles.txt` from
+   `palette.json` ramps, 8 px a frame as vanilla's are (too small for a ChatGPT draft to survive the fit), and
+   `tools/textures/boss_particles.py draw` writes them. Each is `exile_frontier:<boss>/<name>`: the effects file names
+   it like any particle, a server sends it with `BossParticles.of("<boss>").get("<name>")`, and `boss/fx/BossParticles`
+   registers every set at startup, so a new one needs no Java. `boss_particles.py swap <boss>` turns the set's models'
+   stand-ins into its own (effects file and baked clips, no re-bake), `check` lists every model still on vanilla's,
+   and `preview OUT.png` draws the sheets; the geo viewer plays them in their sprites' colour. The Gale Orrery and the
+   Tolling Ring have theirs; the rest follow (#2061).
 5. **Check** with `geo_preview.py` (the game's view in a mirror; `--anim`, `--at`, `--frames` for a strip of a clip),
    then **write** everything into the mod with `python3 tools/textures/bosses.py`, and **play** the clips in
    `tools/textures/geo_viewer/` (the `geo-viewer` server in `.claude/launch.json`, then

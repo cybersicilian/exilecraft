@@ -1248,32 +1248,32 @@
    },
    "particle_effects": {
     "0.2000": {
-     "effect": "minecraft:end_rod",
+     "effect": "exile_frontier:gale_orrery/mote",
      "locator": "planet",
      "pre_effect_script": "v.count = 2; v.spread = 0.45; v.speed = 0.02;"
     },
     "0.4000": {
-     "effect": "minecraft:end_rod",
+     "effect": "exile_frontier:gale_orrery/mote",
      "locator": "planet",
      "pre_effect_script": "v.count = 2; v.spread = 0.45; v.speed = 0.02;"
     },
     "0.6000": {
-     "effect": "minecraft:end_rod",
+     "effect": "exile_frontier:gale_orrery/mote",
      "locator": "planet",
      "pre_effect_script": "v.count = 2; v.spread = 0.45; v.speed = 0.02;"
     },
     "0.8000": {
-     "effect": "minecraft:end_rod",
+     "effect": "exile_frontier:gale_orrery/mote",
      "locator": "planet",
      "pre_effect_script": "v.count = 2; v.spread = 0.45; v.speed = 0.02;"
     },
     "1.0000": {
-     "effect": "minecraft:end_rod",
+     "effect": "exile_frontier:gale_orrery/mote",
      "locator": "planet",
      "pre_effect_script": "v.count = 2; v.spread = 0.45; v.speed = 0.02;"
     },
     "1.1500": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:gale_orrery/stormcloud",
      "locator": "planet",
      "pre_effect_script": "v.count = 8; v.spread = 0.3; v.speed = 0.12;"
     }
@@ -1619,32 +1619,32 @@
    },
    "particle_effects": {
     "0.0000": {
-     "effect": "minecraft:electric_spark",
+     "effect": "exile_frontier:gale_orrery/static",
      "locator": "planet",
      "pre_effect_script": "v.count = 2; v.spread = 0.4; v.speed = 0.08;"
     },
     "0.1500": {
-     "effect": "minecraft:electric_spark",
+     "effect": "exile_frontier:gale_orrery/static",
      "locator": "planet",
      "pre_effect_script": "v.count = 2; v.spread = 0.4; v.speed = 0.08;"
     },
     "0.3000": {
-     "effect": "minecraft:electric_spark",
+     "effect": "exile_frontier:gale_orrery/static",
      "locator": "planet",
      "pre_effect_script": "v.count = 2; v.spread = 0.4; v.speed = 0.08;"
     },
     "0.4500": {
-     "effect": "minecraft:electric_spark",
+     "effect": "exile_frontier:gale_orrery/static",
      "locator": "planet",
      "pre_effect_script": "v.count = 2; v.spread = 0.4; v.speed = 0.08;"
     },
     "0.6000": {
-     "effect": "minecraft:electric_spark",
+     "effect": "exile_frontier:gale_orrery/static",
      "locator": "planet",
      "pre_effect_script": "v.count = 2; v.spread = 0.4; v.speed = 0.08;"
     },
     "1.0000": {
-     "effect": "minecraft:poof",
+     "effect": "exile_frontier:gale_orrery/stormcloud",
      "locator": "planet",
      "pre_effect_script": "v.count = 8; v.speed = 0.06; v.ring = 0.7; v.ground = 1;"
     }
