@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_frontier.foundry;
 
 import com.cybersicilian.exile_frontier.ExileFrontier;
+import com.cybersicilian.exile_frontier.boss.omen.BossOmenBlock;
+import com.cybersicilian.exile_frontier.boss.omen.BossOmenBlockEntity;
 import com.cybersicilian.exile_frontier.mixin.ChunkAccessAccessor;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import com.cybersicilian.exile_core.world.DropFreeBuild;
@@ -8,6 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Vec3i;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
@@ -463,6 +466,14 @@ public final class FoundryBuilder {
         for (int[] p : new int[][]{{2, 2}, {-2, -2}, {2, -2}, {-2, 2}}) {
             below.setBlock(at.offset(p[0], 4, p[1]), Blocks.CHAIN.defaultBlockState(), Block.UPDATE_CLIENTS);
             below.setBlock(at.offset(p[0], 3, p[1]), hanging(Blocks.SOUL_LANTERN), Block.UPDATE_CLIENTS);
+        }
+        // The Slag Regent's omen by the south wall, facing the arrival: the boss called in the Nether below, on the
+        // column this landing stands over (docs/bosses/README.md § Boss omens, #2041).
+        BlockPos omen = at.offset(0, 0, 2);
+        below.setBlock(omen, FrontierRegistries.BOSS_OMEN.get().defaultBlockState()
+                .setValue(BossOmenBlock.FACING, Direction.NORTH), Block.UPDATE_CLIENTS);
+        if (below.getBlockEntity(omen) instanceof BossOmenBlockEntity shown) {
+            shown.show(FrontierRegistries.SLAG_REGENT.get(), Vec3i.ZERO);
         }
     }
 

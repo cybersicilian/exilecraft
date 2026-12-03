@@ -226,8 +226,18 @@ the clip's particles and sounds). Nothing exists on the server: no AI, hitbox, m
   omen list in `FrontierRegistries`; the item (named "<Boss> Omen", hidden from the Ledger) draws the boss at rest.
 - **Now**: the Tolling Ring, the Foundry Keeper (its summon clip came with its move to GeckoLib, #1967), the Slag
   Regent and the Gale Orrery.
-- **Placing them** in the bosses' places and the world's ruins is its own piece of work (#2041); place one in a
-  structure with its block entity data, or from the creative tab. Not yet seen in a client: #2040.
+- **Where they stand** (#2041): the Slag Regent's in the Undergarden landing, by the south wall facing the arrival
+  (`FoundryBuilder.carveLanding`), over the Nether column where the Kindled Crucible calls it; the Gale Orrery's at
+  every storm-watch in the Welkin (`SummitBuilders.stormWatch`, exile-wilderness), drawn 14 blocks over the rod where
+  the Storm Lens raises it (the Lens doesn't work in the Welkin yet: #2044). The Tolling Ring's waits for the tuning
+  towers (#43); the Foundry Keeper needs none, sitting at its bench. Landings and storm-watches built before keep none.
+- **Stand**: `{stand: [x, y, z]}` draws the boss that many blocks from the omen's block, for a boss that rises where
+  no block can be. The Orrery's omen sits on the dais beside the socket, since a block in the rod's column would keep
+  the lightning off it. A builder in exile-frontier calls `BossOmenBlockEntity.show(type, stand)`; another mod sets
+  the block by id and loads `{boss, stand}` into it (`Placer.data` in exile-wilderness).
+- **Steps aside**: while a real boss of its kind is within 64 blocks the omen isn't drawn; back, it stays asleep until
+  the player has been out of its sight, so it doesn't rise again over the real one's death.
+- Not yet seen in a client: #2040.
 
 ## Build order
 
