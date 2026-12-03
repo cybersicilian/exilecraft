@@ -393,5 +393,11 @@
   "plate_left_heat": {
     "material": "ember",
     "finish": []
+  },
+  "tongs": {
+    "material": "rusted_iron",
+    "finish": [
+      "rust"
+    ]
   }
 }

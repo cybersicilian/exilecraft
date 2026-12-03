@@ -66,7 +66,9 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * <p>Phase one: it walks you down slowly and hits very hard, and every few seconds it stamps out a slag wave.
  * The wave is warned for a second (a ring of flame at its feet, with two gaps in it), then a ring of magma rolls
  * outward along the floor. Anyone still on the ground when it reaches them is burned; jump it, or step through
- * a gap. Phase two (half health): it sheds its slag crust (much less armour, much faster) and starts lobbing
+ * a gap. Keep just past its maul and it punches the maul out on the lazy tongs in its forearm: two jabs and a
+ * bonk down a marked lane, about 8 blocks ({@link RegentPummel}). Phase two (half health): it sheds its slag crust
+ * (much less armour, much faster) and starts lobbing
  * molten globs that leave fire for a few seconds. It won't leave its forge; drag it more than 32 blocks and it
  * walks back and cools, healing a little. Its death sets {@code boss/slag_regent}.
  *
@@ -98,6 +100,8 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
     public static final byte SHED_CUE = 75;
     public static final byte BACKDRAFT_CUE = 76;
     public static final byte SUMMON_CUE = 77;
+    /** The accordion fist's two jabs and bonk ({@link RegentPummel}). */
+    public static final byte PUMMEL_CUE = 78;
     /**
      * Ticks from a blow's cue to its landing, each its clip's impact frame (tools/textures/boss_drafts/
      * slag_regent.choreo.json): the maul strikes at 0.95 s, the ladle lets go at 0.6 s.
@@ -113,7 +117,7 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
     private static final double SLAM_REACH = 2.9;
     /** Each cue's clip ({@code animation.slag_regent.<clip>}), by cue id less {@link #SLAM_CUE}. */
     private static final String[] CLIPS = {"maul_slam", "stamp", "ladle_fling", "stoke_call", "gutter", "shed",
-            "backdraft", "summon"};
+            "backdraft", "summon", RegentPummel.CLIP};
     /** The summon clip's length in ticks (16 beats of B07 at 136 bpm); a shorter reveal plays the stoke call. */
     private static final int SUMMON_TICKS = 141;
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("animation.slag_regent.idle");
@@ -155,6 +159,7 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
 
     private final BossArena arena = new BossArena(LEASH);
     private final RegentDraught draught = new RegentDraught();
+    private final RegentPummel pummel = new RegentPummel(this);
     private int waveTimer;
     private final List<Wave> waves = new ArrayList<>();
     private int globTimer;
@@ -289,14 +294,14 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
     }
 
     /** Server: plays a move's clip on every client, and on its part hitboxes. */
-    private void cue(byte cue) {
+    void cue(byte cue) {
         level().broadcastEntityEvent(this, cue);
         parts().play(CLIPS[cue - SLAM_CUE]);
     }
 
     @Override
     public void handleEntityEvent(byte id) {
-        if (id >= SLAM_CUE && id <= SUMMON_CUE) {
+        if (id >= SLAM_CUE && id <= PUMMEL_CUE) {
             triggerAnim("action", CLIPS[id - SLAM_CUE]);
             if (id <= BACKDRAFT_CUE) {
                 cueTicks[id - SLAM_CUE] = tickCount;
@@ -408,6 +413,16 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
         return draught.flues();
     }
 
+    /** Whether it stands guttering or drawing breath, when it swings at nobody. */
+    boolean stands() {
+        return draught.stands();
+    }
+
+    /** The accordion fist, for tests. */
+    RegentPummel pummel() {
+        return pummel;
+    }
+
     /** The draught rule, for tests. */
     Draught draught() {
         return draught.rule();
@@ -515,15 +530,18 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
             level.sendParticles(ParticleTypes.LAVA, getX(), getY() + 2, getZ(), 50, 1.5, 1, 1.5, 0.15);
         }
 
-        waveTimer++;
+        // The accordion fist answers anyone just past the slam; while it plays, the waves and globs wait their turn.
+        pummel.tick(level, target);
+        boolean pummelling = pummel.busy(level.getGameTime());
+        if (!pummelling) waveTimer++;
         int period = phase() == 1 ? WAVE_PERIOD : WAVE_PERIOD_SHED;
-        if (waveTimer >= period - WAVE_TELEGRAPH && waves.isEmpty()) {
+        if (!pummelling && waveTimer >= period - WAVE_TELEGRAPH && waves.isEmpty()) {
             planWaves(target);
             waveTimer = 0;
         }
         tickWaves(level);
 
-        if (phase() >= 2 && ++globTimer >= GLOB_PERIOD) {
+        if (phase() >= 2 && !pummelling && ++globTimer >= GLOB_PERIOD) {
             globTimer = 0;
             fling(level, target);
         }

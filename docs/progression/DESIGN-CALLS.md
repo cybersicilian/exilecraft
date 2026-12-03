@@ -6477,6 +6477,25 @@ Ian: "The orrery's glass middle should be destructible as should the planets". D
   storm when the glass shatters; it replaces the old now-and-then flash of the big fork, which now shows only on a
   strike and the summon. No sound or sparks of its own yet: the strikes' thunder carries the storm.
 
+## The Slag Regent's accordion fist ([#2042](https://github.com/cybersicilian/exilecraft/issues/2042), 2026-12-03)
+
+Ian: "The slag regent should be able to "accordion pummel" its fist and extend it to do a ranged bonk". Defaults
+applied (`RegentPummel`, `boss_drafts/slag_regent_arm.py`, `docs/bosses/07-slag-regent.md`):
+
+- a. **Accordion means lazy tongs:** twelve pairs of crossed iron bars folded flat inside the right forearm, which
+  open like a scissor gate and carry the maul out on their far end, 84 px (5.2 blocks) past the folded arm.
+- b. **The pummel is two jabs and a bonk:** the maul shoots half way out and back twice (at 1.0 and 1.4 s), then all
+  the way out at 2.0 s, the bonk, about 8 blocks from the Regent and dropping to body height. The jabs are 0.35× the
+  slam's damage, the bonk 0.85× with a 1.6-block shove; no hit is bigger than the slam.
+- c. **It answers the gap the slam leaves:** every 6 s, only when a player stands between 4.5 blocks and the bonk's
+  reach with a clear line. Nearer, it slams.
+- d. **Read and dodged like the slam:** it turns so the fist's line runs through its target and holds that facing.
+  A flame lane marks the ground from the cue, and the lane's bar meets the far end as the bonk lands
+  (`GroundLane`, a second kind of `GroundTell` beside `GroundMark`). Step out of the lane, close in, or put a block
+  in it: the fist stops at the first wall.
+- e. **The fist is the maul:** the extended fist is the maul's hitbox, so it can be struck while it is out, and a
+  broken maul means no pummel. The waves and globs wait while it plays, so no other clip cuts it short.
+
 ## Boss damage cracks (#1986, 2026-12-03)
 
 Ian: "I would also like damage cracks to spider across the models as well (shader effect perhaps?)"

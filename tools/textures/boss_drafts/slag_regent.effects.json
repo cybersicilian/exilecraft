@@ -105,6 +105,19 @@
    {"t": 1.65, "sound": "minecraft:entity.generic.extinguish_fire", "volume": 3.0, "pitch": 0.4},
    {"t": [1.7, 2.1], "every": 0.2, "particle": "minecraft:falling_lava", "from": "core", "count": 2, "spread": 0.3}
   ],
+  "pummel": [
+   {"t": 0.05, "sound": "minecraft:block.chain.place", "volume": 1.6, "pitch": 0.5, "note": "the tongs rattle in their housing as it cocks the fist"},
+   {"t": [0.2, 0.85], "every": 0.1, "particle": "minecraft:smoke", "from": "maul", "count": 2, "spread": 0.3, "up": 0.02},
+   {"t": 0.6, "sound": "minecraft:block.blastfurnace.fire_crackle", "volume": 2.0, "pitch": 0.6},
+   {"t": 0.95, "sound": "minecraft:block.piston.extend", "volume": 1.8, "pitch": 0.7, "note": "a jab fires"},
+   {"t": 1.2, "sound": "minecraft:block.piston.contract", "volume": 1.4, "pitch": 0.9},
+   {"t": 1.35, "sound": "minecraft:block.piston.extend", "volume": 1.8, "pitch": 0.75, "note": "a jab fires"},
+   {"t": 1.6, "sound": "minecraft:block.piston.contract", "volume": 1.4, "pitch": 0.9},
+   {"t": 1.8, "sound": "minecraft:block.grindstone.use", "volume": 1.6, "pitch": 0.6, "note": "it winds the bonk"},
+   {"t": 1.95, "sound": "minecraft:block.piston.extend", "volume": 2.4, "pitch": 0.5, "note": "the bonk fires"},
+   {"t": [1.95, 2.3], "every": 0.05, "particle": "minecraft:small_flame", "from": "maul", "count": 2, "spread": 0.3},
+   {"t": 2.35, "sound": "minecraft:block.piston.contract", "volume": 1.8, "pitch": 0.5, "note": "it reels the fist in"}
+  ],
   "slag": [
    {"t": [0.74, 5.24], "every": 1.5, "particle": "minecraft:lava", "bone": "slag_bubble_1", "at": [0, 0.5, 0], "count": 1, "note": "each bubble spits a glob as it bursts (the loop's pops, 0.02 s early while the bubble is still drawn)"},
    {"t": [1.44, 5.44], "every": 2.0, "particle": "minecraft:lava", "bone": "slag_bubble_2", "at": [0, 0.5, 0], "count": 1},
