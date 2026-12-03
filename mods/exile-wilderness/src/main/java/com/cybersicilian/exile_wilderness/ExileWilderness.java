@@ -72,6 +72,9 @@ public final class ExileWilderness {
         Landmarks.register(modBus);
         com.cybersicilian.exile_wilderness.world.capital.Capitals.register(modBus);
         com.cybersicilian.exile_wilderness.world.capital.CapitalBuildings.init(); // its buildings, for the location tag
+        // The Core's heart: the Hearth cavern carved by the hollow density function, and Kaplan's Keep in it (#1943).
+        com.cybersicilian.exile_wilderness.world.noise.Hollow.register(modBus);
+        com.cybersicilian.exile_wilderness.world.keep.KaplansKeep.register(modBus);
         // Floating islands: minor ones in the overworld's sky, major ones in the Welkin (docs/welkin.md).
         com.cybersicilian.exile_wilderness.world.island.SkyIslands.register(modBus);
         com.cybersicilian.exile_wilderness.world.globe.Globes.register(modBus); // placing on the ball: globe_density, globe_spread, the ground metric (#1617)

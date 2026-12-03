@@ -6181,3 +6181,26 @@ Defaults taken (README rule 10). Ian kept both of his (1 and 7) on 2 Dec: "Keep 
    never lifts and townsfolk path round it. Walkers and townsfolk lift an open boom; beasts don't.
 8. **Merchants obey the same law:** never a shut road, a toll weighed against the gain, paid to the buyer town's market
    on selling.
+
+## Kaplan, Lieutenant of Einhar, and his keep in the Core ([#1942](https://github.com/cybersicilian/exilecraft/issues/1942), 2026-12-03)
+
+Ian: "The final boss that you fight in the Core is Kaplan, Lieutenant of Einhar. There should be a massive, imposing, Bowser-esque arena in the core." Plan: [docs/bosses/23-kaplan.md](../bosses/23-kaplan.md). Defaults taken (README rule 10); Ian's three
+calls (5 to 7) were asked by card.
+
+1. **Kaplan is the Core's final boss** (*Ian's*).
+2. **His keep stands at the Core's centre** (0, 0), the world's heart under the Foundry's axis, facing south toward the
+   Rising. It is one structure (`exile_wilderness:kaplans_keep`), cut into a piece per chunk, on a plinth in a cavern
+   that the terrain itself carves and raises (`exile_wilderness:hollow`), so the cavern costs no block writes. New Core
+   chunks only.
+3. **Bowser-esque, in the pack's own terms:** a keep over lava at the end of a long causeway, colossi of its lord,
+   spiked battlements, lavafalls and fire cages, and a bridge he can be dropped through. No Mario names, shapes or
+   mechanics: the bridge is oak bays held by keys, and the group breaks the keys.
+4. **Verb: drop the floor under him.** A bay with no key falls, and any lens can break a key. Checked against the Drill
+   Abbot, the Keeper and the arena-device count (bosses README, "Checked and left alone").
+5. **Who Kaplan is** (*Ian's*, asked). Default: Einhar's under-woodward and collier-master, who took the colliers below
+   and keeps the order's last fire in Einhar's name. This keeps the Grove's canon (Einhar buried in year 59).
+6. **His place on the ladder** (*Ian's*, asked). Default: a fifth Act 10 front beside the Reaches, optional to the
+   Hollow Star, level 95.
+7. **Repeat fights** (asked). Default: the fire relights seven days after a kill.
+8. **Vanilla blocks only** for the keep: blackstone, basalt, magma and firelight, with oak for the Span and the throne
+   (bell-frame oak from the Grove).

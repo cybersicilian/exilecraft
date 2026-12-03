@@ -227,6 +227,14 @@ has one fixed biome, `exile_wilderness:core`, which is empty until the endgame p
 cave settings with deepslate for stone and a lava sea at -40. Its world border is 1:16 (`rings/dimensions.json`).
 Nothing but the Nether's floor leads in.
 
+**Its heart: the Hearth and Kaplan's Keep** (Ian, 2026-12-03: "The final boss that you fight in the Core is Kaplan,
+Lieutenant of Einhar. There should be a massive, imposing, Bowser-esque arena in the core."; [#1942](https://github.com/cybersicilian/exilecraft/issues/1942)). At the centre a
+cavern 300 blocks across and 150 high is carved into the Core's terrain over its lava sea (the density function
+`exile_wilderness:hollow` wraps the noise's final density). A rock plinth stands in it with the Pit open through it,
+and on the plinth is Kaplan's Keep (`exile_wilderness:kaplans_keep`): a Causeway over the lava, two colossi, a
+curtain and towers, the colliers' Bailey, and the Pit Hall, where the Great Span crosses the Pit to his throne. The
+fight and every position are in [bosses/23-kaplan.md](bosses/23-kaplan.md). New Core chunks only; seen in a client: [#1943](https://github.com/cybersicilian/exilecraft/issues/1943).
+
 ## Exile Portals
 
 Immersive Portals left the pack for its cost (#1228): it reroutes every block raycast, overwrites entity tracking,
