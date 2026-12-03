@@ -133,8 +133,11 @@ the client draws (`BedrockRig`), so a hitbox swings with the maul through every 
 A hit counts against the Regent's health times the hitzone (then armour and the draught as before), and the whole hit
 against the zone's own health. A zone shows its wear as it goes: cracked at a third, shattering at two thirds, broken
 (synced, two bits a zone; the renderer hides the bone and shows `<zone>_crack1`, `_crack2`, `_stump`). The half-health
-shed breaks every plate still on. Hits on its own box (legs, belly) count as plain. Every hit shows Monster
-Expansion's damage number, bigger and brighter on a weak spot. Fire, lava and its own globs never land on a part.
+shed breaks every plate still on. A blow on its own box whose line (your aim, an arrow's flight) runs through a hitbox
+lands on that part, so the star coal inside the body box can be hit; other hits on the box (legs, belly) count as
+plain. Its walk and idle run on the world clock on both sides (`BossParts` on the server, `WorldClockController` on
+the client), so the maul's hitbox swings where the maul is drawn. Every hit shows Monster Expansion's damage number, bigger and brighter on a weak spot. Fire,
+lava and its own globs never land on a part.
 
 ```
          ▐▌ ▐█▌ ▐▌          crown flues, each lit while its court damper is open

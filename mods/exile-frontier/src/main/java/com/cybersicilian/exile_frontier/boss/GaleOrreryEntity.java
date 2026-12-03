@@ -2,6 +2,10 @@ package com.cybersicilian.exile_frontier.boss;
 
 import com.cybersicilian.exile.rules.boss.Lee;
 import com.cybersicilian.exile_core.world.weather.Sky;
+import com.cybersicilian.exile_frontier.ExileFrontier;
+import com.cybersicilian.exile_frontier.boss.parts.BossParts;
+import com.cybersicilian.exile_frontier.boss.parts.PartedBoss;
+import com.cybersicilian.exile_frontier.boss.parts.WorldClockController;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import com.cybersicilian.exile_frontier.foundry.FoundryData;
 import java.util.ArrayList;
@@ -12,10 +16,12 @@ import java.util.Map;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -38,6 +44,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.level.Level;
@@ -76,8 +83,13 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * the ring opens through the gust's one-second tell and claps shut as it lands, the storm gathers through a strike's
  * call and cracks as the bolt falls, and at half health the orbit whips its planets loose ({@link #RELEASE_TICKS}).
  * Its reveal plays the summon clip on B08's beat (docs/score-and-scenes.md).
+ *
+ * <p>Its body is Monster Expansion's part hitboxes on that model's bones ({@link #PARTS}, #1953): the storm glass a
+ * weak spot, eight gale-ring slabs that break off and weaken every gust, the two arm planets, which never fly loose
+ * if broken off first, and the plumb bob, the low target. The idle runs on the world clock
+ * ({@link WorldClockController}), so the spinning ring's hitboxes stand where it is drawn.
  */
-public class GaleOrreryEntity extends FrontierBoss implements GeoEntity {
+public class GaleOrreryEntity extends PartedBoss implements GeoEntity {
     public static final String FLAG = "boss/gale_orrery";
     /** The world yaw (degrees) the next or last gust blows toward; the vane points it. */
     private static final EntityDataAccessor<Float> VANE =
@@ -118,6 +130,71 @@ public class GaleOrreryEntity extends FrontierBoss implements GeoEntity {
     /** Client: the vane's yaw, this tick and last, eased toward {@link #VANE}. */
     private float vane = -90.0F;
     private float vaneBefore = -90.0F;
+
+    // Parts (BossParts): Monster Expansion's part hitboxes on the model's bones (#1953, after the Regent's, #890).
+    /** The gale ring's slabs, which carry the gusts; each broken one takes its share of every gust's strength. */
+    private static final List<String> SLABS = List.of("segment_0", "segment_1", "segment_2", "segment_3", "segment_4",
+            "segment_5", "segment_6", "segment_7");
+    /** The arm planets, in their look order (0 the green, 1 the blue with its moon, as {@link OrreryPlanetEntity}). */
+    private static final List<String> PLANETS = List.of("planet_a", "planet_b");
+    /** What's left of a gust with every slab gone. */
+    private static final double BARE_GUST = 0.4;
+    /**
+     * Its body as hitboxes: the storm glass a weak spot; the gale ring's eight brass slabs, hard (0.6), each breaking off
+     * at 2.5% of its health taken; the two arm planets (0.8), knocked off at 5% each, before half health, so they
+     * never fly loose; the plumb bob, plain, the target low enough for a blade.
+     */
+    private static final BossParts.Spec PARTS = new BossParts.Spec(
+            ResourceLocation.fromNamespaceAndPath(ExileFrontier.MOD_ID, "gale_orrery"), 1.0F,
+            hitboxes(), zones(), Blocks.RAW_GOLD_BLOCK.defaultBlockState(), SoundEvents.ANVIL_LAND, SoundEvents.ANVIL_DESTROY);
+
+    private static List<BossParts.Hitbox> hitboxes() {
+        List<BossParts.Hitbox> out = new ArrayList<>(List.of(BossParts.Hitbox.of("glass"), BossParts.Hitbox.of("bob")));
+        for (String bone : SLABS) out.add(BossParts.Hitbox.of(bone));
+        for (String bone : PLANETS) out.add(BossParts.Hitbox.of(bone));
+        return out;
+    }
+
+    private static List<BossParts.Zone> zones() {
+        List<BossParts.Zone> out = new ArrayList<>(List.of(BossParts.Zone.weak("glass", 1.5F), BossParts.Zone.weak("bob", 1.0F)));
+        for (String bone : SLABS) out.add(BossParts.Zone.breaks(bone, 0.6F, 0.025F, 0.0F));
+        for (String bone : PLANETS) out.add(BossParts.Zone.breaks(bone, 0.8F, 0.05F, 0.0F));
+        return out;
+    }
+
+    @Override
+    protected BossParts.Spec partSpec() {
+        return PARTS;
+    }
+
+    /** A slab tears off on a gasp of wind; a planet snaps off its arm. */
+    @Override
+    protected void onPartBroken(String zone, Vec3 at, @Nullable DamageSource source) {
+        if (!(level() instanceof ServerLevel level)) return;
+        if (SLABS.contains(zone)) {
+            level.sendParticles(ParticleTypes.CLOUD, at.x, at.y, at.z, 24, 0.6, 0.6, 0.6, 0.15);
+            level.playSound(null, at.x, at.y, at.z, SoundEvents.PHANTOM_SWOOP, SoundSource.HOSTILE, 2.0F, 1.5F);
+        } else if (PLANETS.contains(zone)) {
+            level.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, 30, 0.5, 0.5, 0.5, 0.2);
+            level.playSound(null, at.x, at.y, at.z, SoundEvents.BEACON_DEACTIVATE, SoundSource.HOSTILE, 2.0F, 1.4F);
+        }
+    }
+
+    /** Each gust's strength left: all of it with the ring whole, {@link #BARE_GUST} with every slab broken. */
+    double gustShare() {
+        long whole = SLABS.stream().filter(s -> !parts().broken(s)).count();
+        return BARE_GUST + (1.0 - BARE_GUST) * whole / SLABS.size();
+    }
+
+    /** A save from before parts (or mid-fight) past the release has its planets loose, so their hitboxes don't return. */
+    @Override
+    public void readAdditionalSaveData(CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        if (phase() >= 2) {
+            for (String planet : PLANETS) parts().shatter(planet, true);
+        }
+    }
+    // End of Parts.
 
     /** A telegraphed lightning strike: where it lands and how long until it does. */
     private static final class Strike {
@@ -200,9 +277,10 @@ public class GaleOrreryEntity extends FrontierBoss implements GeoEntity {
         return sinceCue(SUMMON_CUE) < SUMMON_TICKS;
     }
 
-    /** Server: plays a move's clip on every client. */
+    /** Server: plays a move's clip on every client, and on its part hitboxes. */
     private void cue(byte cue) {
         level().broadcastEntityEvent(this, cue);
+        parts().play(CLIPS[cue - GUST_WINDUP_CUE]);
     }
 
     @Override
@@ -237,7 +315,7 @@ public class GaleOrreryEntity extends FrontierBoss implements GeoEntity {
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<>(this, "move", 6,
+        controllers.add(new WorldClockController<>(this, "move", 6,
                 state -> summoning() ? PlayState.STOP : state.setAndContinue(IDLE)));
         AnimationController<GaleOrreryEntity> action = new AnimationController<>(this, "action", 2, state -> PlayState.STOP);
         for (String clip : CLIPS) {
@@ -295,7 +373,7 @@ public class GaleOrreryEntity extends FrontierBoss implements GeoEntity {
             setPhase(2);
             playSound(SoundEvents.BEACON_ACTIVATE, 4.0F, 0.6F);
             cue(RELEASE_CUE);
-            windup(RELEASE_TICKS, () -> spawnPlanets(level, getTarget(), 2));
+            windup(RELEASE_TICKS, () -> spawnPlanets(level, getTarget()));
         }
         if (phase() == 2 && getHealth() <= getMaxHealth() / 4.0F && Resonance.dissonant(level.getServer())) {
             setPhase(3);
@@ -356,7 +434,7 @@ public class GaleOrreryEntity extends FrontierBoss implements GeoEntity {
     /** The sweeping gust: shoves everyone in reach along {@link #gustDir}. */
     private void gust(ServerLevel level) {
         playSound(SoundEvents.PHANTOM_SWOOP, 5.0F, 0.5F);
-        double strength = phase() == 1 ? 1.4 : 1.8;
+        double strength = (phase() == 1 ? 1.4 : 1.8) * gustShare();
         for (Player p : playersInReach()) {
             shove(level, p, gustDir, strength, false);
         }
@@ -472,7 +550,7 @@ public class GaleOrreryEntity extends FrontierBoss implements GeoEntity {
             if (left <= 0) {
                 it.remove();
                 // Aimed gusts ignore the brace, that is the point of them; lee still shelters.
-                shove(level, p, dir, 2.0, true);
+                shove(level, p, dir, 2.0 * gustShare(), true);
                 playSound(SoundEvents.PHANTOM_SWOOP, 5.0F, 0.7F);
             } else {
                 e.setValue(left);
@@ -490,15 +568,21 @@ public class GaleOrreryEntity extends FrontierBoss implements GeoEntity {
         }
     }
 
-    private void spawnPlanets(ServerLevel level, @Nullable LivingEntity target, int count) {
-        for (int i = 0; i < count; i++) {
+    /** The release: the planets still on their arms fly loose (one broken off earlier stays gone), arms and hitboxes bare. */
+    private void spawnPlanets(ServerLevel level, @Nullable LivingEntity target) {
+        List<Integer> loose = new ArrayList<>();
+        for (int look = 0; look < PLANETS.size(); look++) {
+            if (!parts().broken(PLANETS.get(look))) loose.add(look);
+            parts().shatter(PLANETS.get(look), true);
+        }
+        for (int i = 0; i < loose.size(); i++) {
             OrreryPlanetEntity planet = FrontierRegistries.ORRERY_PLANET.get().create(level);
             if (planet == null) {
                 continue;
             }
-            double a = i * Math.PI * 2.0 / count;
+            double a = i * Math.PI * 2.0 / loose.size();
             planet.moveTo(getX() + Math.cos(a) * 4.5, getY(), getZ() + Math.sin(a) * 4.5, 0.0F, 0.0F);
-            planet.setOrbit(this, a, i % 2);
+            planet.setOrbit(this, a, loose.get(i));
             planet.setTarget(target);
             level.addFreshEntity(planet);
         }

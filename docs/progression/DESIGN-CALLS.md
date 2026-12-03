@@ -6397,3 +6397,25 @@ Defaults applied:
   untold.
 - e. **The reveal plays for every summoned boss:** the Regent, the Orrery and the Ring reveal when summoned, the
   Keeper on its first target (B06), each to its own scene.
+
+## The Gale Orrery's parts, and hitboxes on the drawn pose (#1953, 2026-12-03)
+
+Follows the Slag Regent's parts (#890) once the Orrery's GeckoLib bones settled (fb05f8b2).
+
+1. **The gale ring's slabs are hitboxes and break,** replacing the plan's "the ring never has a hitbox" (08 § Model):
+   the built model keeps the ring on the body, and a slab is the clearest thing to shoot off an armillary. Brass, 0.6;
+   each breaks at 2.5% of its health taken and is gone.
+2. **A break is a verb:** each slab broken takes its share of every gust, down to 40% with the ring bare (aimed
+   Hollow gusts too), so stripping the ring calms the fight's main threat. A planet broken off its arm before half
+   health is never released, so the planets' shield (a fifth of the damage) is shorter or skipped. The storm glass is
+   a weak spot (1.5); the plumb bob is the plan's low, plain target.
+3. **Loops run on the world clock:** a boss's idle and walk start at game time modulo their length, on the server's
+   hitboxes (`BossParts`) and on every client (`WorldClockController`). A ring turning 30° a second, or a swinging
+   maul, would otherwise stand somewhere other than where it is drawn, and clients aim at the server's hitboxes. A
+   flying boss with no walk clip idles on the wing.
+4. **A blow on the body box lands on the part its line meets:** the striker's aim for a blow in hand, a projectile's
+   flight. Body boxes hold parts inside them (the Regent's star coal, the Orrery's glass), which no crosshair or arrow
+   could otherwise reach. It lands after the boss's own rules, so they apply once.
+5. **Drawn:** a broken slab or planet is no longer drawn (`BossWear`, a slab's glowing lip with it), and both bosses'
+   walk and idle controllers run on the world clock. **Left:** a GameTest that hitboxes follow the bones (#890); seen
+   in a client (#1966).
