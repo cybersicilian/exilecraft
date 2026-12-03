@@ -118,9 +118,6 @@ Earlier current-state details are in [the 2 December archive](docs/handoff/pack-
 - Human (Ian): [#1952](https://github.com/cybersicilian/exilecraft/issues/1952) small: in an Outlands chunk, `/place feature exile_wilderness:burrow`, drop in and come back; done when the issue's five checks hold (burrow and spawners, the hive at half the coordinates, no MineTorio refusal, the floor into the Undergarden, no gate in the Ledger).
 - Human (Ian): [#1897](https://github.com/cybersicilian/exilecraft/issues/1897) small: walk the Grove of Einhar on a new world (all mods built 3 Dec; `SKIP_BUILD=1` install, since the untracked law work's test fails); agents run `EinharsGroveGameTest` in the GameTest slot; done when the issue's boxes are ticked.
 - Human (Ian): [#1890](https://github.com/cybersicilian/exilecraft/issues/1890) small: walk the Foundry from the Wake Hall to the Descent and wake the Keeper, listening; all eight tracks are in. Agents fix what he reports.
-- Human (Ian): [#1877](https://github.com/cybersicilian/exilecraft/issues/1877) small: look at a wild bee nest in game; done when its four checks hold.
-- Human (Ian): [#79](https://github.com/cybersicilian/exilecraft/issues/79) small: on the server host with `TYPESAFE_API_KEY`, run `java -cp exile_core-<version>.jar com.cybersicilian.exile.rules.judge.JevLiveCheck --probe-rejection` (mods/exile-core/README.md); done when it prints PASS. Blocked until a server host is chosen.
-- Human (Ian): [#1769](https://github.com/cybersicilian/exilecraft/issues/1769) small: play with the dusk look (Alt on a card, a trade, a talk; level up, #1816); agents fix what he reports.
 
 The rest of the ranked list, with each item's done-criteria: [docs/handoff/triage-backlog.md](docs/handoff/triage-backlog.md). Every open item is a line in Open work.
 
