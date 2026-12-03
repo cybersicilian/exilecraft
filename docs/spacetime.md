@@ -4,7 +4,7 @@ Ian, 2026-12-02: "the lore and simulation server shouldn't be a separate server,
 what goes there: "We can divvy it up with the core sandbox engine? I'm thinking for things like automation, politics,
 etc." This replaces `exile-realm-sim`, the separate Java process of realms R4, which was never built.
 
-Status: **the realm rules in Rust, the module and the game's link are done (2026-12-02), on a local server; nothing is on Maincloud. A new world asks it for its history when the link has an address (#1421); no season turns in game until #1423.** Epic [#1442](https://github.com/cybersicilian/exilecraft/issues/1442).
+Status: **the realm rules in Rust, the module and the game's link are done (2026-12-02), on a local server; nothing is on Maincloud. A new world asks it for its history when the link has an address (#1421), and each season the calendar passes turns it (#1423).** Epic [#1442](https://github.com/cybersicilian/exilecraft/issues/1442).
 
 ## Ian's calls (2026-12-02, question cards)
 
@@ -64,7 +64,7 @@ factory's goods, a town's market and a kingdom's war are the same rows, and a ga
 - **Deeds and turns go through an outbox** saved with the world, each deed with its own id, and stay there until their
   season has come back. The module ignores an id or a turn it has had, so a call whose outcome is unknown is simply sent
   again. A deed it refuses is dropped with a line in the log.
-- **The game's calendar is the clock.** The module advances a world only by the season the game reports (#1423). Nothing happens
+- **The game's calendar is the clock.** The module advances a world only by the season the game reports (#1423, Legends `RealmSeasons`). Nothing happens
   while the server is off, and nothing ticks, which is also what keeps Maincloud cheap.
 - **Unreachable is a mode.** The off-screen world stands still, deeds wait in the outbox, lines near players and the
   measured clock run as they do now, and text falls back to templates. A new world needs the link once, for its history.
