@@ -1,5 +1,8 @@
 package com.cybersicilian.exile_core.storage.client;
 
+import com.cybersicilian.exile_core.storage.AmmoStoreBlock;
+import com.cybersicilian.exile_core.part.client.PartRenderer;
+import com.cybersicilian.exile_core.part.client.CoreWorks;
 import com.cybersicilian.exile_core.alchemy.client.BrewBottles;
 import com.cybersicilian.exile_core.storage.GearRackBlock;
 import com.cybersicilian.exile_core.storage.StorageBoxBlockEntity;
@@ -12,20 +15,37 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * What a rack holds, drawn where it is kept (#389): a weapon rack's four pieces upright side by side, blade or head
  * up, against its board; an armour rack's set down its post, head to feet, facing out; a brew shelf's places as rows of
- * bottles on its two boards, more as they fill; set-down brews one bottle to a corner ({@link BrewBottles}). Other storage
- * boxes draw nothing here.
+ * bottles on its two boards, more as they fill; set-down brews one bottle to a corner ({@link BrewBottles}). The ammo
+ * stores draw their contents and the crate's lid through {@link CoreWorks#stores}; other storage boxes draw nothing here.
  */
 public final class GearRackRenderer implements BlockEntityRenderer<StorageBoxBlockEntity> {
+    private final PartRenderer<StorageBoxBlockEntity> stores = CoreWorks.stores();
+
     public GearRackRenderer(BlockEntityRendererProvider.Context ctx) {}
+
+    /**
+     * Only racks and ammo stores draw here. Crates, baskets and sacks share the block entity type, and without this
+     * every one in view still had its light read and its draw set up every frame, to draw nothing (Exilecraft FPS pass,
+     * 2 Dec).
+     */
+    @Override
+    public boolean shouldRender(StorageBoxBlockEntity box, Vec3 camera) {
+        Block block = box.getBlockState().getBlock();
+        return (block instanceof GearRackBlock || block instanceof AmmoStoreBlock)
+                && BlockEntityRenderer.super.shouldRender(box, camera);
+    }
 
     @Override
     public void render(StorageBoxBlockEntity box, float partial, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
         BlockState state = box.getBlockState();
+        if (state.getBlock() instanceof AmmoStoreBlock) stores.render(box, partial, pose, buffers, light, overlay);
         if (!(state.getBlock() instanceof GearRackBlock rack)) return;
         pose.pushPose();
         pose.translate(0.5, 0, 0.5);

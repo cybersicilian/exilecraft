@@ -33,6 +33,13 @@
 3. [Decisions (continued): 2026-11-29 (ammo stores and turrets, Ian: "dedicated storage…](decisions/02-decisions-continued-2026-11-29-ammo-stores-and-turrets-ian.md)
 4. [Decisions (continued): 2026-11-28: redundancy audit (#49): one room scanner, RoomSummary,…](decisions/03-decisions-continued-2026-11-28-redundancy-audit-49-one-room.md)
 
+## Moved from HANDOFF.md Decisions (2026-12-02, working blocks pass)
+
+- 2026-12-02 (Ian: "better organized, and to look more... journally", "the body should change depending on what species you are"; agents' defaults in [DESIGN-CALLS](progression/DESIGN-CALLS.md) § The Ledger as a journal, [#1503](https://github.com/cybersicilian/exilecraft/issues/1503)): the Ledger stays full screen and is drawn as a book; a new page joins a chapter, never a ninth tab; every species has its own body plate.
+- 2026-12-02 (Ian, by card, [#1442](https://github.com/cybersicilian/exilecraft/issues/1442)): the simulation runs in SpacetimeDB on Maincloud, divided with the sandbox ("automation, politics, etc."), rules in Rust. Agents' defaults: spacetime.md § Defaults to overrule.
+- 2026-12-02 (Ian's asks under More looks above; agents' defaults in [characters.md](characters.md) § Boxes, The Clothes page, [#1742](https://github.com/cybersicilian/exilecraft/issues/1742)): clothes are vanity items in plain dyes, given once at the first wake and starting on the background's own; a lost one is remade and restyled. A slot's choices are pictures of the sleeper wearing each. Parts and clothes are our own mesh (`WornMesh`), so nothing depends on 3D Skin Layers.
+- 2026-12-02 (Ian: "There are still trees generating that aren't dynamic"; agents' defaults in DESIGN-CALLS § Every #minecraft:logs wood, 7 and 8): Exile Core's tree canceller names every decoration stage (not in lush caves); a tree in a patch or a structure pool is removed or grown by `exile_core:species`. Kept static: trees hanging from a ceiling, Alex's Caves' floor trees, shapes of stone, trees built into templates.
+
 ## Moved from HANDOFF.md Decisions (2026-12-01, Exile AI pass)
 
 - 2026-12-01 (Ian: "start the Descent and Core work on plain teleports"; agents' defaults, docs/globe.md): a crossing lands in a walled 3x3x3 hollow marked by a lantern and reused, not in a fall to the first open air (under the Nether's roof that is often 100+ blocks over lava). Seams are soft gates through tool-tier tags, never a flag. Until #1594 settles the Slag Regent's Forge, the Kindled Crucible works within 48 blocks of the Nether's centre column, the polar axis under the Descent.

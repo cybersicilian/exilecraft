@@ -2,6 +2,8 @@ package com.cybersicilian.exile_core.crafting;
 
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.keep.KeepsState;
+import com.cybersicilian.exile_core.part.Shows;
+import com.cybersicilian.exile_core.storage.Shelf;
 import com.cybersicilian.exile.rules.CraftGrid;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.skills.SkillPassives;
@@ -38,11 +40,12 @@ import net.minecraft.world.level.block.state.BlockState;
  * A crafting stump's state: the cells it owns (a {@link CraftGrid} capped at ring 3, kept on the item when the stump is
  * broken), the items laid on its 3x3 grid, and what that layout makes now (worked out on the server, sent to the
  * client so the renderer can float it over the grid). A recipe matches only through items on owned cells, so its
- * shape fits the cells the stump owns by construction.
+ * shape fits the cells the stump owns by construction. A bench also keeps the {@link Shelf} under its top, drawn
+ * where its things stand ({@link Shows}).
  */
-public final class CraftingStumpBlockEntity extends BlockEntity implements KeepsState, com.cybersicilian.exile_core.work.Workable.Station {
+public final class CraftingStumpBlockEntity extends BlockEntity implements KeepsState, Shows, com.cybersicilian.exile_core.work.Workable.Station {
     @Override
-    public java.util.Set<String> spilledKeys() { return java.util.Set.of("Items", "result"); }
+    public java.util.Set<String> spilledKeys() { return java.util.Set.of("Items", "result", Shelf.KEY); }
 
     /** The station's kind sets the cap (design: The grid): a stump tops out at 3x3, a grand assembly table at 6x6. */
     private final StationKind kind;
@@ -51,6 +54,9 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
 
     private long cells;
     private final NonNullList<ItemStack> items;
+    /** The shelf under a bench's top, or null for a stump or the prep table. */
+    @Nullable
+    private final Shelf shelf;
     private ItemStack result = ItemStack.EMPTY;
     /** The last recipe worked here, so a sneak-use on a bare grid can work another batch of it. */
     @Nullable
@@ -73,7 +79,15 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
         start = CraftGrid.startBits(size);
         cells = start;
         items = NonNullList.withSize(size * size, ItemStack.EMPTY);
+        shelf = kind.shelf() == null ? null : new Shelf(kind.shelf(), this::synced);
     }
+
+    /** The shelf under a bench's top, or null. */
+    @Nullable
+    public Shelf shelf() { return shelf; }
+
+    @Override
+    public List<Shown> shown() { return shelf == null ? List.of() : shelf.shown(); }
 
     public StationKind kind() { return kind; }
 
@@ -442,6 +456,12 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
         }
     }
 
+    /** Saved and sent, the grid untouched (the shelf changed): clients draw what stands on it. */
+    private void synced() {
+        setChanged();
+        if (level != null && !level.isClientSide) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+    }
+
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
@@ -449,6 +469,7 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
         ContainerHelper.saveAllItems(tag, items, registries);
         if (!result.isEmpty()) tag.put("result", result.save(registries));
         if (last != null) tag.putString("last", last.toString());
+        if (shelf != null) shelf.save(tag, registries);
     }
 
     @Override
@@ -460,6 +481,7 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
         result = tag.contains("result") ? ItemStack.parseOptional(registries, tag.getCompound("result")) : ItemStack.EMPTY;
         last = tag.contains("last") ? net.minecraft.resources.ResourceLocation.tryParse(tag.getString("last")) : null;
         if (tag.contains("crafts")) crafts = tag.getInt("crafts");
+        if (shelf != null) shelf.load(tag, registries);
     }
 
     @Override

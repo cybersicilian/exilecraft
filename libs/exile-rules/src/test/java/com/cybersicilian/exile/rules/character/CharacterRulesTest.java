@@ -108,10 +108,11 @@ class CharacterRulesTest {
     void rosterKeepsOneAwake() {
         Roster r = new Roster();
         UUID first = UUID.randomUUID(), second = UUID.randomUUID();
-        r.put(new Roster.Sleeper(first, "A", "human", "fisher", 1, "minecraft:overworld", 0, 64, 0, 0, true));
+        r.put(new Roster.Sleeper(first, "A", "human", "fisher", 1, "minecraft:overworld", 0, 64, 0, 0, true, null));
         assertEquals(first, r.awake());
+        assertTrue(r.find(first).orElseThrow().look().own());   // no look kept: the account's own skin
         assertTrue(r.canAdd(2));
-        r.put(new Roster.Sleeper(second, "B", "wrought", "fisher", 1, "", 0, 0, 0, 0, false));
+        r.put(new Roster.Sleeper(second, "B", "wrought", "fisher", 1, "", 0, 0, 0, 0, false, null));
         assertFalse(r.canAdd(2));
         assertFalse(r.canWake(second));   // not made yet
         r.put(r.find(second).orElseThrow().named("B", "wrought", "fisher"));

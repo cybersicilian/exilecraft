@@ -66,6 +66,8 @@
 55. [Moved from HANDOFF.md Current state, 2 Dec 2026 (seventeenth pass)](pack-state/70-moved-from-handoffmd-current-state-2026-12-02-seventeenth-pass.md)
 56. [Moved from HANDOFF.md Current state, 2 Dec 2026 (thirty-third pass)](pack-state/86-moved-from-handoffmd-current-state-2026-12-02-thirty-third-pass.md)
 57. [Moved from HANDOFF.md Current state, 2 Dec 2026 (thirty-fifth pass)](pack-state/88-moved-from-handoffmd-current-state-2026-12-02-thirty-fifth-pass.md)
+58. [Moved from HANDOFF.md Current state, 2 Dec 2026 (thirty-sixth pass)](pack-state/89-moved-from-handoffmd-current-state-2026-12-02-thirty-sixth-pass.md)
+59. [Moved from HANDOFF.md Open work, 2 Dec 2026 (the world, the globe and characters)](pack-state/92-moved-from-handoffmd-open-work-2026-12-02-world-globe-and-characters.md)
 
 
 ## Current state detail, 2026-11-29
@@ -210,7 +212,7 @@ Aesthetic cohesion pass (2026-11-29, `f490c11d`, `dc097c94`): one palette (`tool
 
 Inspiration waves waiting on Ian: #274, #451, #473, the Acts 5-11 plot, mechanics and story #533 ([plot](docs/inspiration/2026-11-29-acts-5-onward.md), [mechanics](docs/inspiration/2026-11-29-acts-5-onward-mechanics.md), [story](docs/inspiration/2026-11-29-story-acts-0-11.md)), the Abiotic Factor notes ([docs/inspiration/](docs/inspiration/)). Compatibility matrix: 125 mods, `check_matrix.py` clean. Memory budget #443; energy wires #406; Oritech fork #8; Leads #259, #260, #470; Living world #153.
 
-## Additional state parts
+## Additional archived parts
 
 - [43-moved-from-handoffmd-current-state-2026-12-01-twenty-first-pass](pack-state/43-moved-from-handoffmd-current-state-2026-12-01-twenty-first-pass.md)
 - [44-moved-from-handoffmd-current-state-2026-12-01-twenty-second-pass](pack-state/44-moved-from-handoffmd-current-state-2026-12-01-twenty-second-pass.md)
@@ -245,3 +247,9 @@ Inspiration waves waiting on Ian: #274, #451, #473, the Acts 5-11 plot, mechanic
 - [84-moved-from-handoffmd-current-state-2026-12-02-thirty-first-pass](pack-state/84-moved-from-handoffmd-current-state-2026-12-02-thirty-first-pass.md)
 - [85-moved-from-handoffmd-current-state-2026-12-02-thirty-second-pass](pack-state/85-moved-from-handoffmd-current-state-2026-12-02-thirty-second-pass.md)
 - [87-moved-from-handoffmd-current-state-2026-12-02-thirty-fourth-pass](pack-state/87-moved-from-handoffmd-current-state-2026-12-02-thirty-fourth-pass.md)
+- [90-welkin-and-banner-2026-12-02](pack-state/90-welkin-and-banner-2026-12-02.md)
+- [91-globe-live-bc2027-2026-12-02](pack-state/91-globe-live-bc2027-2026-12-02.md)
+- [93-moved-from-handoffmd-current-state-2026-12-02-thirty-seventh-pass](pack-state/93-moved-from-handoffmd-current-state-2026-12-02-thirty-seventh-pass.md)
+- [94-handoff-deltas-2026-12-02](pack-state/94-handoff-deltas-2026-12-02.md)
+- [95-current-state-2026-12-02](pack-state/95-current-state-2026-12-02.md)
+- [94-moved-from-handoffmd-current-state-2026-12-02-thirty-eighth-pass](pack-state/94-moved-from-handoffmd-current-state-2026-12-02-thirty-eighth-pass.md)

@@ -34,9 +34,10 @@ The vanilla furnace is cut. A kiln does what it did that is not ore or food.
   and the hatch glows while it burns. An empty hand takes out what has been fired. Create funnels can feed the hatch
   and pull from it (an item handler).
 - **Old furnaces.** `minecraft:furnace` (and every block in `#exile_core:retired_furnaces`, Quark's variant furnaces
-  among them) is uncraftable and hidden. Furnaces already placed in villages and ruins stay as job-site decor, but
-  they never cook, and using one says to fire in a kiln. Recipes that used a furnace as an ingredient now take the
-  kiln hatch.
+  among them) is uncraftable and hidden. Structures no longer place one (#1866, `docs/structure-rewrites.md`): a
+  smithy's furnace becomes the Blast Furnace hearth and any other a stove of the building's stone. A furnace that is
+  in the world anyway never cooks, and using one says to fire in a kiln. Recipes that used a furnace as an
+  ingredient now take the kiln hatch.
 - **Heat.** A lit built kiln is Fire heat (`HeatLevel.FIRE`), and the shared query `exile_core` `heat/Heat.at(level,
   pos)` reports it. Forging (#141) reads heat through that query or the block tags `#exile_core:heat/fire`
   and `#exile_core:heat/hot`.

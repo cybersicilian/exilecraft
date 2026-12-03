@@ -256,6 +256,8 @@ def salvage(tag, chance, relic):
         ],
         "entry": {"type": "minecraft:item", "name": f"{NS}:gun_barrel"},
         "functions": [{"function": f"{NS}:salvage", "materials": SALVAGE_MATERIALS, "relic": relic}],
+        # Mantle's add_entry codec needs the key even when empty (#1840).
+        "post_conditions": [],
     }
 
 

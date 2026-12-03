@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.wiring;
 
+import com.cybersicilian.exile_core.part.PartState;
+import com.cybersicilian.exile_core.part.Moves;
 import com.cybersicilian.exile.rules.power.Breaker;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.keep.KeepsState;
@@ -25,8 +27,9 @@ import org.jetbrains.annotations.Nullable;
  * nothing passes either way until it is thrown back.
  */
 @KeepsState.Exempt("It holds one tick of current in passing; whether it is tripped is its block state, reset by placing.")
-public class BreakerBlockEntity extends BlockEntity {
+public class BreakerBlockEntity extends BlockEntity implements Moves {
     private static final int WARN_EVERY = 20;
+    private final PartState parts = new PartState(1);
     private int held;
     /** FE a pulling carrier drew from the load face since the last tick; it counts as passed. */
     private int drawn;
@@ -43,6 +46,13 @@ public class BreakerBlockEntity extends BlockEntity {
     }
 
     public boolean tripped() { return getBlockState().getValue(BreakerBlock.TRIPPED); }
+
+    @Override
+    public PartState parts() { return parts; }
+
+    /** The handle: dropped when tripped. */
+    @Override
+    public float want(int part) { return tripped() ? 1 : 0; }
 
     public int strain() { return strain; }
 

@@ -1,34 +1,12 @@
 {
   "variants": {
-    "facing=north,formed=false": {
-      "model": "exile_core:block/storehouse_controller"
-    },
-    "facing=east,formed=false": {
-      "model": "exile_core:block/storehouse_controller",
-      "y": 90
-    },
-    "facing=south,formed=false": {
-      "model": "exile_core:block/storehouse_controller",
-      "y": 180
-    },
-    "facing=west,formed=false": {
-      "model": "exile_core:block/storehouse_controller",
-      "y": 270
-    },
-    "facing=north,formed=true": {
-      "model": "exile_core:block/storehouse_controller_formed"
-    },
-    "facing=east,formed=true": {
-      "model": "exile_core:block/storehouse_controller_formed",
-      "y": 90
-    },
-    "facing=south,formed=true": {
-      "model": "exile_core:block/storehouse_controller_formed",
-      "y": 180
-    },
-    "facing=west,formed=true": {
-      "model": "exile_core:block/storehouse_controller_formed",
-      "y": 270
-    }
+    "facing=north,formed=false": {"model": "exile_core:block/storehouse_controller"},
+    "facing=east,formed=false": {"model": "exile_core:block/storehouse_controller", "y": 90},
+    "facing=south,formed=false": {"model": "exile_core:block/storehouse_controller", "y": 180},
+    "facing=west,formed=false": {"model": "exile_core:block/storehouse_controller", "y": 270},
+    "facing=north,formed=true": {"model": "exile_core:block/storehouse_controller_formed"},
+    "facing=east,formed=true": {"model": "exile_core:block/storehouse_controller_formed", "y": 90},
+    "facing=south,formed=true": {"model": "exile_core:block/storehouse_controller_formed", "y": 180},
+    "facing=west,formed=true": {"model": "exile_core:block/storehouse_controller_formed", "y": 270}
   }
 }

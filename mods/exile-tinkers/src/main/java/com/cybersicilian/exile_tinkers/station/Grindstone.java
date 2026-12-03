@@ -3,6 +3,7 @@ package com.cybersicilian.exile_tinkers.station;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Made;
 import com.cybersicilian.exile_core.work.Step;
 import com.cybersicilian.exile_core.work.Workable;
 import com.cybersicilian.exile_core.work.Worker;
@@ -162,7 +163,10 @@ public final class Grindstone {
             return true;
         }
         ItemStack taken = Worktop.take(level, pos, WHEEL);
-        Bench.deliver(level, pos, who, salvage(taken));
+        List<ItemStack> parts = salvage(taken);
+        // the piece lifts off the wheel and bursts into its parts (Cue.made)
+        Cue.made(level, pos, List.of(new Made.Piece(taken, Worktop.spot(pos, new Vector3f()))), parts);
+        Bench.deliver(level, pos, who, parts);
         level.playSound(null, pos, SoundEvents.ITEM_BREAK, SoundSource.BLOCKS, 0.8F, 0.9F);
         Cue.done(level, pos);
         who.asPlayer().ifPresent(p -> ExileXp.award(p, Skill.SMITHING, XP_PER_SALVAGE));

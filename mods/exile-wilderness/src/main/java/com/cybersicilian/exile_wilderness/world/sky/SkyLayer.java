@@ -27,6 +27,9 @@ public final class SkyLayer {
         // Rain starting and stopping over a player, for the client's rainbow and wet ground (#1784).
         RainSync.init();
         modBus.addListener(RainSync::register);
+        // The weather the cloud sea shows from above: the Welkin's thunderheads and the overworld's storms underneath.
+        SeaStorms.init();
+        modBus.addListener(SeaStorms::register);
         NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> {
             SkyCrossing.onServerStopped();
             SkyWiring.onServerStopped();
