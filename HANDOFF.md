@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-03 08:26 MST, by local-agent-mode-eng-journal: Commanding (#1951) round 2, ded9c875: Ian kept every unlock, perk and the bonus by card and added two training sources. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-03 08:30 MST, by local-agent-mode-eng-journal: Explosives after Terraria's spread (#1956): Exile Core's explosive package adds thirteen thrown charges (clay grenade, powder bomb, fill, wet, smoke, confetti, bomb fish at Act 1; bore charge, honey, dry, beenade at 2;… Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2026-12-03: **Explosives after Terraria's spread: thirteen thrown charges, each plain, sticky or bouncy, and the bomb rabbit ([#1956](https://github.com/cybersicilian/exilecraft/issues/1956)); compiled, not seen.** Ian took every charge on three cards. Exile Core `explosive/`: clay grenade (the one grenade; CGS's frag grenade cut), powder bomb, fill, wet, smoke, confetti, bomb fish (Tide catch) at Act 1; bore charge, honey, dry, beenade at 2; dynamite at 3 (nitric acid is the retort's new aqua fortis); magma at 4. Siegecraft gates Acts 2 to 4; the Sapper sells them. Data by `tools/explosives/gen.py`, icons drawn by rule in `sprites.py` (ChatGPT refused the sheet: [#1960](https://github.com/cybersicilian/exilecraft/issues/1960)); [docs/explosives.md](docs/explosives.md). Left: GameTests [#1957](https://github.com/cybersicilian/exilecraft/issues/1957), skill verbs [#1958](https://github.com/cybersicilian/exilecraft/issues/1958), client look [#1959](https://github.com/cybersicilian/exilecraft/issues/1959).
+
 2026-12-03: **Alchemy's multiblock station: the Alchemy bench is the apothecary's hub, like the Cook's Table; test kits build it and a kitchen ([#1955](https://github.com/cybersicilian/exilecraft/issues/1955), 9af41dff); compiled, not seen.** Ian, by card: "Bench is the hub". Empty hand: remembered brews for the room's fresh cauldrons, a pick brews one off the room's chests; a held brew picks its finish off them. `/function diegetics:apothecary` and `diegetics:cooks_kitchen` build the rooms; [docs/workshops.md](docs/workshops.md) § The apothecary.
 
 2026-12-03: **Bosses take part damage on Monster Expansion's parts, the Slag Regent first ([#890](https://github.com/cybersicilian/exilecraft/issues/890)); compiled, not seen.** `boss/parts` (`PartedBoss`, `BossParts`, `BedrockRig`) puts Monster Expansion's part hitboxes on a GeckoLib boss's bones: zones, hitzones, breaks, a synced wear the model draws. The Regent's hitboxes appear once its geo ships; left: [#1953](https://github.com/cybersicilian/exilecraft/issues/1953), [#1954](https://github.com/cybersicilian/exilecraft/issues/1954). [07-slag-regent.md](docs/bosses/07-slag-regent.md) § Multipart.
@@ -106,6 +108,9 @@ Earlier current-state details are in [the 2 December archive](docs/handoff/pack-
 - Agents: [#1942](https://github.com/cybersicilian/exilecraft/issues/1942) large: build Kaplan's fight in Exile Frontier per docs/bosses/23-kaplan.md; done when the plan's GameTests pass and he is on the Reckoning Board.
 - Agents (GameTest slot): [#1945](https://github.com/cybersicilian/exilecraft/issues/1945) small: run `AlarmGameTest` and `PostSurveyGameTest`; done when both pass.
 - Agents (one game slot): [#1891](https://github.com/cybersicilian/exilecraft/issues/1891) small: a new world's Foundry, every level and the three modelled blocks, by the issue's list; done when each is seen and the four Foundry GameTests pass.
+- Agents (GameTest slot): [#1957](https://github.com/cybersicilian/exilecraft/issues/1957) small: write and run `ExplosivesGameTest` for the thrown charges' blasts; done when its checks pass.
+- Agents: [#1958](https://github.com/cybersicilian/exilecraft/issues/1958) small: Bomb Squad's snuff, catch and smother and Siegecraft's charge strength on thrown charges; done when compiled and in docs/explosives.md.
+- Human (Ian): [#1959](https://github.com/cybersicilian/exilecraft/issues/1959) small: throw each charge in each casing (creative tab Combat); agents fix what he reports.
 - Human (Ian): [#1955](https://github.com/cybersicilian/exilecraft/issues/1955) small: on a server running 9af41dff or later, `/function diegetics:apothecary` and `diegetics:cooks_kitchen`, then the issue's five checks; agents run `ApothecaryGameTest`.
 - Human (Ian): [#1952](https://github.com/cybersicilian/exilecraft/issues/1952) small: in an Outlands chunk, `/place feature exile_wilderness:burrow`, drop in and come back; done when the issue's five checks hold (burrow and spawners, the hive at half the coordinates, no MineTorio refusal, the floor into the Undergarden, no gate in the Ledger).
 - Human (Ian): [#1897](https://github.com/cybersicilian/exilecraft/issues/1897) small: walk the Grove of Einhar on a new world (all mods built 3 Dec; `SKIP_BUILD=1` install, since the untracked law work's test fails); agents run `EinharsGroveGameTest` in the GameTest slot; done when the issue's boxes are ticked.
@@ -134,6 +139,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Open work
 
+- Explosives ([docs/explosives.md](docs/explosives.md), #1956): [#1957](https://github.com/cybersicilian/exilecraft/issues/1957) GameTests for the blasts, [#1958](https://github.com/cybersicilian/exilecraft/issues/1958) Bomb Squad and Siegecraft act on thrown charges, [#1959](https://github.com/cybersicilian/exilecraft/issues/1959) the client look, [#1960](https://github.com/cybersicilian/exilecraft/issues/1960) icons from a fitted draft.
 - [#1955](https://github.com/cybersicilian/exilecraft/issues/1955) Alchemy and kitchen multiblock stations: in-game test with the kits.
 - [#1928](https://github.com/cybersicilian/exilecraft/issues/1928) [#1929](https://github.com/cybersicilian/exilecraft/issues/1929) [#1930](https://github.com/cybersicilian/exilecraft/issues/1930) The NPC, defence and Command Post slices of 2 Dec (word gets around, the muster reads the walls, the plan table) are not seen in a game; their GameTests are unrun.
 - NPC lane ([plan](docs/plans/npc-deepening.md)): [#1898](https://github.com/cybersicilian/exilecraft/issues/1898) ageing (waits on Ian's call), [#1899](https://github.com/cybersicilian/exilecraft/issues/1899) wants, [#1900](https://github.com/cybersicilian/exilecraft/issues/1900) memories said to the right character, [#1901](https://github.com/cybersicilian/exilecraft/issues/1901) word by road, [#1902](https://github.com/cybersicilian/exilecraft/issues/1902) weddings and funerals, [#1903](https://github.com/cybersicilian/exilecraft/issues/1903) talk you can see, [#1904](https://github.com/cybersicilian/exilecraft/issues/1904) Gossip perks, [#1905](https://github.com/cybersicilian/exilecraft/issues/1905) raid, refusal and crime memories.
@@ -262,9 +268,9 @@ Older backlog (8 GB and performance, Lantern, pruning, Wake Hall, factory and po
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-03 08:30 MST** · local-agent-mode-eng-journal · `h-12d6f3` — Explosives after Terraria's spread (#1956): Exile Core's explosive package adds thirteen thrown charges (clay grenade, powder bomb, fill, wet, smoke, confetti, bomb fish at Act 1; bore charge, honey, dry, beenade at 2; dynamite at 3; magma at 4), each plain,… **Next:** Agents: #1957 ExplosivesGameTest in the GameTest slot; #1958 Bomb Squad snuff/catch/smother and Siegecraft charge strength on thrown charges; #1960 icons from a fitted PixelLab or ChatGPT draft. **Issues:** opened #1956, #1957, #1958, #1959, #1960; closed #1956.
 - **2026-12-03 08:26 MST** · local-agent-mode-eng-journal · `h-6d3d77` — Commanding (#1951) round 2, ded9c875: Ian kept every unlock, perk and the bonus by card and added two training sources. **Next:** #1951: run CommandingGameTest (five tests) in the GameTest slot.
 - **2026-12-03 08:19 MST** · me · `h-092a31` — Recovered the BC2027 live-wiring sphere survey and recorded its ring and height drift on #1673; no terrain changes. **Next:** #1673 remains open: reconcile per-ring and height targets with 35% sea, calibrate surface detection, then survey and export a fresh world.
-- **2026-12-03 08:17 MST** · local-agent-mode-eng-journal · `h-b11c61` — Alchemy's multiblock station (9af41dff): the Alchemy bench is the apothecary's hub, like the Cook's Table. **Next:** Ian: on a server running 9af41dff or later, run the two kit functions and the five checks on #1955. **Issues:** opened #1955.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

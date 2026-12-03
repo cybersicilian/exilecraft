@@ -6344,3 +6344,22 @@ Ian: "I would also like the bosses to show physical damage, and in particular, u
    `_stump` bones ([#1954](https://github.com/cybersicilian/exilecraft/issues/1954)).
 9. **Left:** a GameTest that the hitboxes follow the bones (#890); the Gale Orrery's parts once its redesign settles
    ([#1953](https://github.com/cybersicilian/exilecraft/issues/1953)); seen in play (Ian).
+
+## Thrown charges after Terraria's spread ([#1956](https://github.com/cybersicilian/exilecraft/issues/1956), 2026-12-03)
+
+Ian: "I want a diversity of explosives like Terraria has". He took every charge on three cards (blasts, payloads,
+oddities). The calls made under that (`docs/explosives.md`):
+
+1. **One grenade:** the clay grenade (Act 1, hurts and knocks back, breaks nothing) replaces CGS's frag grenade
+   (cut) and stands for Superb Warfare's grenades, which were already cut to it.
+2. **Rock by charge:** the powder bomb heaves up to stone (hardness 2) with full drops; dynamite (Act 3) takes hard
+   rock and ore up to deepslate (hardness 5) and shatters some; the bore charge (Act 2) cuts a 1x2 tunnel 12 long.
+   Each is its own verb, so none is a stat tier of another (material roles).
+3. **Casings, not more items:** plain, sticky (any binder) and bouncy (rubber) ride on the stack as a component, so
+   thirteen charges make 39 throws without 39 ids.
+4. **Dynamite is real chemistry:** nitric acid enters the pack as the retort's aqua fortis (saltpeter and green
+   vitriol, Chemistry, Act 2); fat gives the glycerol, clay the kieselguhr.
+5. **Siegecraft gates Acts 2 to 4** at the ledger's levels (10, 15, 22); the Act 1 charges have no skill lock and
+   train it (the `exile_core:charge` act).
+6. **Placing is building:** a charge's dirt, lava or quenched rock is a block place by its thrower, cancelled in
+   claims they can't build in; its blast is an explosion every protection hook sees.
