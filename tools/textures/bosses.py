@@ -55,6 +55,9 @@ CRACKS = {
                        "origins": ["torso", "crucible", "right_arm", "left_leg"], "molten": True},
     # The heart gear cracks by its own hits (x2 while flipped); the shell from the middle plate out; moss never does.
     "mossback_engine": {"zones": ["heart"], "origins": ["plate3_shell", "head", "tail", "plate1_shell", "plate5_shell"]},
+    # The Splinter Matriarch's brood (a PartedMob): the back crystal and every leg crack by their own hits, as
+    # SplinterlingParts names them.
+    "splinterling": {"zones": ["crystal"] + [f"leg_{s}{i}" for s in "lr" for i in range(1, 5)], "origins": ["body", "head"]},
 }
 # ``--only BOSS``: write just these bosses, so one boss's session never writes another's half-done drafts.
 ONLY: list[str] = []

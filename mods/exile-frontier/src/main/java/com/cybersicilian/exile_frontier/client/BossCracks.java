@@ -3,7 +3,7 @@ package com.cybersicilian.exile_frontier.client;
 import com.cybersicilian.exile_core.vanity.dye.client.ShaderPacks;
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.boss.parts.Cracks;
-import com.cybersicilian.exile_frontier.boss.parts.PartedBoss;
+import com.cybersicilian.exile_frontier.boss.parts.Parted;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -29,16 +29,18 @@ import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.renderer.layer.GeoRenderLayer;
 
 /**
- * A parted boss's damage cracks, spidering across its model as it is hurt. The model's crack map
- * ({@code <texture>_cracks.png}, cut by {@code tools/textures/geo_cracks.py}) gives every crack texel the damage it
- * shows at, in its alpha; the model is drawn once more through it, each bone carrying its own damage ({@link Cracks}:
- * the body's by health, each zone's by its own hits) in its vertex alpha, and the shader keeps the texels that
- * damage has reached. As a level eases up the cracks grow outward from where they start, their newest texels glinting.
+ * A parted mob's damage, spreading across its model as it is hurt: cracks, and wounds on living tissue. The model's
+ * damage map ({@code <texture>_cracks.png}, cut by {@code tools/textures/geo_cracks.py}) gives every damage texel the
+ * damage it shows at, in its alpha; the model is drawn once more through it, each bone carrying its own damage
+ * ({@link Cracks}: the body's by health, each zone's by its own hits) in its vertex alpha, and the shader keeps the
+ * texels that damage has reached. As a level eases up the damage grows outward from where it starts, its newest
+ * texels glinting.
  *
- * <p>The shader ({@code exile_frontier:rendertype_boss_cracks}) keeps vanilla's entity light, hurt flash and fog, and
- * lets molten fissures glow. Under an Iris shader pack, which replaces core shaders, the cracks draw through vanilla's
- * dragon-dissolve type instead ({@link RenderType#dragonExplosionAlpha}): the same alpha test, lit by the pack.
- * The crack geometry sits a hair proud of the skin, so it wins the depth test whichever pass draws first.
+ * <p>The shader ({@code exile_frontier:rendertype_boss_cracks}) keeps vanilla's entity light, hurt flash and fog, lets
+ * molten fissures glow, and glints fresh blood red. Under an Iris shader pack, which replaces core shaders, the damage
+ * draws through vanilla's dragon-dissolve type instead ({@link RenderType#dragonExplosionAlpha}): the same alpha test,
+ * lit by the pack. The damage geometry sits a hair proud of the skin, so it wins the depth test whichever pass draws
+ * first.
  */
 @EventBusSubscriber(modid = ExileFrontier.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class BossCracks {
@@ -94,7 +96,7 @@ public final class BossCracks {
         return alpha << 24 | 0xFFFFFF;
     }
 
-    /** Draws a {@link PartedBoss}'s cracks over its model; any other animatable draws none. */
+    /** Draws a {@link Parted} mob's damage over its model; any other animatable draws none. */
     static final class Layer<T extends Entity & GeoAnimatable> extends GeoRenderLayer<T> {
         private final BossGeoRenderer<T> boss;
 
@@ -106,7 +108,7 @@ public final class BossCracks {
         @Override
         public void render(PoseStack pose, T animatable, BakedGeoModel model, RenderType type, MultiBufferSource buffers,
                 VertexConsumer buffer, float partial, int light, int overlay) {
-            if (!(animatable instanceof PartedBoss parted) || animatable.isInvisible()) return;
+            if (!(animatable instanceof Parted parted) || animatable.isInvisible()) return;
             Cracks cracks = parted.cracks();
             ResourceLocation map = cracks.any() ? map(getTextureResource(animatable)) : null;
             if (map == null) return;

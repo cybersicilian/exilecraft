@@ -188,6 +188,18 @@ can read, and still Minecraftesque (box models, pixel art from palette ramps, tw
    `geo_cracks.py --preview OUT.gif` draws them growing, and the geo viewer's Damage cracks panel (boss health, each
    part's hits up to 15, destroyed, "Hurt it") draws them on the posed model, hiding a destroyed part as BossWear
    does. Under an Iris shader pack they draw through vanilla's dragon-dissolve type instead, lit by the pack.
+   Damage reads from across the arena (Ian, 2026-12-03: "damage is not showing very well"): every crack is three
+   texels wide (the crack, a lip below and to its right, a dark fringe round both), it shows early (a quarter of the
+   way down the plates are already split), and past half damage whole cells gouge out near where it started.
+   Living tissue is wounded, not cracked (Ian: "For organic parts of enemies; show damage as well"): hide, fur,
+   chitin and flesh (`geo_cracks.ORGANIC`, or a bone's `"cracks": "wound"`) take slashes and claw rakes, a dark gash
+   with a raw rim, bruising round it and blood running down, its fresh edge glinting red (a bone's `"blood"` names
+   another ramp, an insect's ichor). Flags ride in each map colour's lowest bit: blue glows, green is wet, red
+   never glints. Any monster can have all of this, not only bosses (Ian: "it should also have monster parts"):
+   `PartedMob` gives an ordinary mob the same parts, cracks, wear and damage numbers as `PartedBoss` (both are
+   `Parted`; their blows land through `PartBlows`), with its spec and break verbs beside it, as
+   `SplinterlingParts` has the Splinter Matriarch's brood (pop the back crystal and it falls apart; each leg lost
+   slows it).
 8. **No flicker at the joints** (Ian, 2026-12-03): where two cubes overlap with their faces in one plane (a plate on
    an arm, a forearm in an upper arm, blocks round a ring), the depth test can't choose, and a swing about that plane's
    normal keeps it so. `bosses.py` runs `geo_zfight.py` on every model it writes. It gives such cubes different

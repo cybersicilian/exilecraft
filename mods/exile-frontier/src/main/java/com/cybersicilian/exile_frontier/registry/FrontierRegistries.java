@@ -87,9 +87,9 @@ public final class FrontierRegistries {
             () -> EntityType.Builder.<LooseStormEntity>of(LooseStormEntity::new, MobCategory.MISC)
                     .sized(3.5F, 1.75F).fireImmune().noSave().clientTrackingRange(10).updateInterval(2)
                     .build(ExileFrontier.MOD_ID + ":loose_storm"));
-    /** A boss's part hitbox (boss/parts, #890): Monster Expansion's part entity, sized per part, sent every tick, never saved. */
-    public static final DeferredHolder<EntityType<?>, EntityType<com.cybersicilian.exile_frontier.boss.parts.BossPartEntity>> BOSS_PART =
-            ENTITIES.register("boss_part", () -> EntityType.Builder.<com.cybersicilian.exile_frontier.boss.parts.BossPartEntity>of(
+    /** A parted mob's part hitbox (boss/parts, #890): Monster Expansion's part entity, sized per part, sent every tick, never saved. */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.cybersicilian.exile_frontier.boss.parts.BossPartEntity<?>>> BOSS_PART =
+            ENTITIES.register("boss_part", () -> EntityType.Builder.<com.cybersicilian.exile_frontier.boss.parts.BossPartEntity<?>>of(
                             com.cybersicilian.exile_frontier.boss.parts.BossPartEntity::new, MobCategory.MISC)
                     .sized(1.0F, 1.0F).noSave().noSummon().fireImmune().clientTrackingRange(12).updateInterval(1)
                     .build(ExileFrontier.MOD_ID + ":boss_part"));

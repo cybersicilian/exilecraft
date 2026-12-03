@@ -30,12 +30,16 @@ void main() {
   if (uPass == 0 && b.a < 0.996) discard;
   if (uPass == 1 && (b.a >= 0.996 || b.a < 0.004)) discard;
   o = vec4(mix(b.rgb * vShade, g.rgb, g.a * vGlow), b.a);
-  // A crack texel shows once its alpha reaches the bone's threshold; its newest texels glint, molten ones glow.
+  // A damage texel shows once its alpha reaches the bone's threshold; its newest texels glint (blood red where wet,
+  // never on the dark fringe), molten ones glow. Flags: blue's lowest bit glows, green's is wet, red's is quiet.
   vec4 c = texture(uCrack, vUv) * uHasCrack;
   if (c.a > 0.0 && c.a + 0.5 / 255.0 >= vThreshold) {
-    float tip = 1.0 - clamp((c.a - vThreshold) * 255.0 / 12.0, 0.0, 1.0);
     float glow = mod(floor(c.b * 255.0 + 0.5), 2.0);
-    o = vec4(mix(c.rgb, vec3(1.0, 0.96, 0.86), tip * 0.55) * mix(vShade, 1.0, glow), 1.0);
+    float wet = mod(floor(c.g * 255.0 + 0.5), 2.0);
+    float quiet = mod(floor(c.r * 255.0 + 0.5), 2.0);
+    float tip = (1.0 - quiet) * (1.0 - clamp((c.a - vThreshold) * 255.0 / 16.0, 0.0, 1.0));
+    vec3 glint = mix(vec3(1.0, 0.96, 0.86), vec3(0.95, 0.16, 0.12), wet);
+    o = vec4(mix(c.rgb, glint, tip * 0.6) * mix(vShade, 1.0, glow), 1.0);
   }
 }`;
 
