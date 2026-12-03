@@ -298,18 +298,20 @@ public final class HudPlate {
     }
 
     static void figure(GuiGraphics g, int x, int y, BodyClient.Readout b) {
-        for (int i = 0; i < b.health().length; i++) {
-            int[] box = BodyClient.box(i);
-            int px = x + box[0], py = y + box[1], w = box[2], h = box[3];
-            g.fill(px, py, px + w, py + h, DuskArt.argb(Dusk.EDGE, 210));
-            g.fill(px + 1, py + 1, px + w - 1, py + h - 1, Bezel.mix(WHOLE, HURT, 1 - b.health()[i]));
-            if (b.armoured(i)) g.fill(px + 1, py + 1, px + w - 1, py + 2, DuskArt.opaque(Dusk.GILT));
-            if (b.broken(i)) {
-                line(g, px, py, px + w - 1, py + h - 1, DuskArt.opaque(Dusk.EDGE));
-                line(g, px + w - 1, py, px, py + h - 1, DuskArt.opaque(Dusk.EDGE));
-            }
-            if (b.bandaged(i)) g.fill(px, py + h / 2 - 1, px + w, py + h / 2 + 1, CLOTH);
-            if (b.splinted(i)) g.fill(px + w / 2, py - 1, px + w / 2 + 1, py + h + 1, WOOD);
+        // Shadow and colour follow the generated masks, including extra limbs and tails.
+        for (int py = 0; py < CrownLayout.FIG_H; py++) for (int px = 0; px < CrownLayout.FIG_W; px++) {
+            int part = BodyClient.figurePart(b.species(), px, py);
+            if (part >= 0) g.fill(x + px + 1, y + py + 1, x + px + 2, y + py + 2, DuskArt.argb(Dusk.EDGE, 210));
+        }
+        for (int py = 0; py < CrownLayout.FIG_H; py++) for (int px = 0; px < CrownLayout.FIG_W; px++) {
+            int part = BodyClient.figurePart(b.species(), px, py);
+            if (part < 0) continue;
+            int colour = Bezel.mix(WHOLE, HURT, 1 - b.health()[part]);
+            if (b.armoured(part) && py % 7 == 0) colour = DuskArt.opaque(Dusk.GILT);
+            if (b.broken(part) && (px + py) % 4 == 0) colour = DuskArt.opaque(Dusk.EDGE);
+            if (b.bandaged(part) && py % 7 == 3) colour = CLOTH;
+            if (b.splinted(part) && px % 3 == 0) colour = WOOD;
+            g.fill(x + px, y + py, x + px + 1, y + py + 1, colour);
         }
     }
 

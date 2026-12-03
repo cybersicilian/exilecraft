@@ -6,6 +6,7 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.body.BodyClientState;
 import com.cybersicilian.exile_core.body.BodySync;
 import com.cybersicilian.exile_core.client.SprintGate;
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.hud.client.Bezel;
 import java.util.function.Function;
 import net.minecraft.client.DeltaTracker;
@@ -16,6 +17,8 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
+import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 
 /**
  * The body on the HUD (Design tab: The UI kit, HUD; The body). The HUD plate ({@code hud/client/HudPlate}) draws the
@@ -34,6 +37,7 @@ public final class BodyClient {
 
     public static void init(IEventBus modBus) {
         modBus.addListener((RegisterGuiLayersEvent e) -> e.registerAboveAll(LAYER, BodyClient::render));
+        modBus.addListener((RegisterClientReloadListenersEvent e) -> e.registerReloadListener((ResourceManagerReloadListener) HudBodies::load));
         SprintGate.add(p -> BodyClientState.get().noSprint());
     }
 
@@ -76,7 +80,7 @@ public final class BodyClient {
      * What the HUD faces draw the figure from: health per part (0..1, in {@link BodyPart} order) and bit masks, by
      * part ordinal, of the parts covered by worn armour, bandaged and splinted.
      */
-    public record Readout(float[] health, int armoured, int bandaged, int splinted) {
+    public record Readout(float[] health, int armoured, int bandaged, int splinted, String species) {
         public boolean armoured(int part) { return (armoured & 1 << part) != 0; }
 
         public boolean bandaged(int part) { return (bandaged & 1 << part) != 0; }
@@ -98,12 +102,12 @@ public final class BodyClient {
                     || (COVER[i] == EquipmentSlot.LEGS && !player.getItemBySlot(EquipmentSlot.FEET).isEmpty());
             if (worn) armoured |= 1 << i;
         }
-        return new Readout(health, armoured, s.bandaged(), s.splinted());
+        return new Readout(health, armoured, s.bandaged(), s.splinted(), player.getData(Characters.DATA).species());
     }
 
-    /** x, y, width, height of a part in the 16 x 27 figure (seen from behind). */
-    public static int[] box(int part) {
-        return BOXES[part];
+    /** Part index at a HUD pixel, or -1 for empty space. */
+    public static int figurePart(String species, int x, int y) {
+        return HudBodies.of(species)[y].charAt(x) - '1';
     }
 
     /**

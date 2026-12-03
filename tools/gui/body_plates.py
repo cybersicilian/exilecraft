@@ -26,6 +26,8 @@ CORE = ROOT / "mods/exile-core/src/main/resources"
 ASSETS = CORE / "assets/exile_core"
 OUT = ASSETS / "textures/ledger/body"
 TABLE = ASSETS / "body_plates.json"
+HUD = ASSETS / "hud_bodies.json"
+HUD_W, HUD_H = 16, 27
 SPECIES = CORE / "data/exile_core/exile/characters/species.json"
 
 W, H, FEET = 112, 192, 185
@@ -435,6 +437,18 @@ def outputs() -> tuple[dict[Path, Image.Image], str]:
     return images, "{\n" + rows + "\n}\n"
 
 
+def hud_table() -> str:
+    """Rasterize the very same part masks at the crown HUD's native size."""
+    figures = {}
+    for species, plan in PLANS.items():
+        labels = np.zeros((H, W), np.uint8)
+        for i, mask in enumerate(plan().masks().values(), 1):
+            labels[mask] = i
+        small = np.array(Image.fromarray(labels).resize((HUD_W, HUD_H), Image.Resampling.NEAREST))
+        figures[species] = ["".join(str(int(v)) for v in row) for row in small]
+    return json.dumps(figures, indent=2) + "\n"
+
+
 def sheet(path: str) -> None:
     images, _ = outputs()
     cols = 8
@@ -457,12 +471,20 @@ def main() -> int:
         sheet(sys.argv[sys.argv.index("--sheet") + 1])
         return 0
     images, table = outputs()
+    hud = hud_table()
+    figures = json.loads(hud)
     want = {s["id"] for s in json.loads(SPECIES.read_text())["species"]}
     bad = [f"{s}: no plan" for s in sorted(want - set(PLANS))] + [f"{s}: no such species" for s in sorted(set(PLANS) - want)]
     if "--check" in sys.argv:
+        for species, rows in figures.items():
+            missing = set("123456") - set("".join(rows))
+            if missing:
+                bad.append(f"{species}: HUD figure missing parts {sorted(missing)}")
         for p, im in images.items():
             if not p.exists() or ImageChops.difference(Image.open(p).convert("RGBA"), im).getbbox(alpha_only=False):
                 bad.append(f"{p.name}: stale")
+        if not HUD.exists() or HUD.read_text() != hud:
+            bad.append(f"{HUD.name}: stale or missing HUD figure")
         if not TABLE.exists() or TABLE.read_text() != table:
             bad.append(f"{TABLE.name}: stale")
         bad += [f"{p.name}: nothing draws it" for p in sorted(OUT.glob("*.png")) if p not in images]
@@ -471,6 +493,7 @@ def main() -> int:
         for p, im in images.items():
             im.save(p, optimize=True)
         TABLE.write_text(table)
+        HUD.write_text(hud)
     print("\n".join(bad) or f"{len(images)} body plates")
     return 1 if bad else 0
 
