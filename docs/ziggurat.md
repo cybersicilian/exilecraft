@@ -23,6 +23,15 @@ loot), #1559 (biome icon and art).
    and pressing the glyphs to all-lit or standing on the plate passes them.
 3. In a world (`/exile_frontier ziggurat raise` or `/locate biome exile_frontier:scintillant_sands`), the Sands show
    violet glittering dunes and crystals under a dusk sky, and the ziggurat stands at the heart of the patch.
+   Unattended: `cd mods/exile-lens && ../../gradlew runClient -PlensTour=ziggurat -PlensWithFoundry` (after
+   `tools/game-slot/build.py :exile-wilderness:jar`) shoots the Sands, the raised ziggurat, floor 1 gathering, sealed,
+   awake and cleared, and floors 2 to 4 woken, stepped on and cleared (`tours/ziggurat.json`). Keep the client window
+   untouched while it runs: a key press in it (F3, flying up) takes the spectator out through the roof, which abandons
+   the climb, as it should.
+
+Operator commands: `/exile_frontier ziggurat raise` (where you stand), `info` (state, floor in play, its monsters and
+wards), `visit <floor>` (stand in that floor's room beside its Egress Stone) and `clear` (the floor in play is
+cleared as if beaten, for checking a climb without fighting it). The builder logs each raise's ticks and work time.
 
 ## The Scintillant Sands
 

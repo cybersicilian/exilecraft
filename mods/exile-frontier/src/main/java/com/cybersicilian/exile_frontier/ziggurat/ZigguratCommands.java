@@ -48,10 +48,14 @@ public final class ZigguratCommands {
     private static int info(CommandContext<CommandSourceStack> ctx) {
         CommandSourceStack src = ctx.getSource();
         BlockPos p = BlockPos.containing(src.getPosition());
+        ServerLevel level = src.getServer().overworld();
         return ZigguratData.get(src.getServer()).nearest(p.getX(), p.getZ()).map(zg -> {
+            int floor = zg.run.reached();
+            int monsters = zg.built && floor > 0 ? ZigguratMonsters.alive(level, zg, floor) : 0;
+            long wards = zg.wards.stream().filter(w -> ZigguratWards.standing(level, w)).count();
             src.sendSuccess(() -> Component.translatable("command.exile_frontier.ziggurat.info", zg.id, zg.x, zg.baseY, zg.z,
-                    zg.run.state().name().toLowerCase(java.util.Locale.ROOT), zg.run.reached(), zg.run.cleared(),
-                    zg.party.size()), false);
+                    zg.built ? zg.run.state().name().toLowerCase(java.util.Locale.ROOT) : "rising", floor, zg.run.cleared(),
+                    zg.party.size(), monsters, wards), false);
             return 1;
         }).orElseGet(() -> {
             src.sendFailure(Component.translatable("command.exile_frontier.ziggurat.none"));

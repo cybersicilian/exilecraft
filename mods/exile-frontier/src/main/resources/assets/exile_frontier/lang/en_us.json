@@ -303,7 +303,7 @@
   "ziggurat_theme.exile_frontier.ember_court": "the Ember Court",
   "ziggurat_theme.exile_frontier.storm_court": "the Storm Court",
   "command.exile_frontier.ziggurat.raise": "Raising ziggurat %s at %s, %s",
-  "command.exile_frontier.ziggurat.info": "Ziggurat %s at %s %s %s: %s, reached floor %s, cleared %s, party of %s",
+  "command.exile_frontier.ziggurat.info": "Ziggurat %s at %s %s %s: %s, reached floor %s, cleared %s, party of %s; %s monsters and %s wards on the floor in play",
   "command.exile_frontier.ziggurat.none": "No ziggurat has been found yet",
   "command.exile_frontier.ziggurat.visit": "Floor %s, at %s %s %s",
   "command.exile_frontier.ziggurat.not_in_play": "No floor of this ziggurat is in play: seal its gate first",
