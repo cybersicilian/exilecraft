@@ -5943,3 +5943,25 @@ made with defaults:
 5. **The rack reads the bench's own shelf first**, after your inventory; hoppers and funnels reach it as any container.
 6. **Reusable**: `storage/Shelf` and `storage/Places` (hand put and take, now shared with the ammo stores). Other
    tables with room underneath can take one: #1863. Not yet seen in a client: #1862.
+
+## The Wake Road, its ruins and a spent geode (#1846, 2026-12-02)
+
+Ian, 2 Dec: "orient a variety of ruins on cart friendly arrangements on the descent from the sunken foundry too, and
+ideally an open facing geode of depleted resonance crystal", on the surface route from the Wake Hall. Calls made with
+defaults:
+
+1. **Cart friendly means AstikorCarts can take it.** The road runs 50 blocks straight on south from the library's apron:
+   paving 3 wide with a verge each side, never more than a slab's step a block (`exile-rules` `CartWay`), cut into the
+   land and built up over it half and half, so it neither tunnels nor stands on a causeway. Headroom under the arch is
+   4.5 blocks.
+2. **Ruins stand beside the road, never on it**, on pads level with it and open to it: four, dealt by the world's seed
+   from a waystation, a cart shed, a wayside shrine and a colonnade, with an arch over the road. They are dressing:
+   one barrel each in the waystation and the shed, no loot tables, no work stations (the Wake Hall hands out no step
+   of the progression).
+3. **Depleted Resonance crystal is scenery.** `exile_frontier:depleted_resonance_crystal` and
+   `depleted_resonance_cluster` mine to themselves and do nothing else: Resonance is the pack's one blue-white glow,
+   and this crystal has given all of it up (slate `spent_resonance` ramp, no glow). The geode is open on the side
+   facing the road: basalt, calcite, crystal, with clusters on the lining.
+4. **Earthworks are shared.** Banks and cuts beside the road and round the pads follow the land on a slope of a block
+   a block (`Earthworks`, used by the Wake Hall's ground too).
+5. New worlds only, as for the Wake Hall: a Foundry that stands isn't rebuilt.
