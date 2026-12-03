@@ -118,6 +118,11 @@ public final class StorageRegistry {
             p -> new GearRackBlock(GearRackBlock.Kind.SET_DOWN, p), BlockBehaviour.Properties.of().mapColor(MapColor.NONE)
                     .instabreak().sound(SoundType.GLASS).noOcclusion().noLootTable().pushReaction(PushReaction.DESTROY));
 
+    /** The bound chest (#1907): iron-banded, one row of nine, passed by raiding thieves. Act 4, with the Gleaning. */
+    public static final DeferredBlock<BoundChestBlock> BOUND_CHEST = BLOCKS.registerBlock("bound_chest", BoundChestBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(3.5f, 6.0f).sound(SoundType.WOOD).noOcclusion());
+    public static final DeferredItem<BlockItem> BOUND_CHEST_ITEM = ITEMS.registerSimpleBlockItem(BOUND_CHEST);
+
     /** {@code #exile_core:racks/<kind>}: what a gear rack holds. */
     public static TagKey<Item> rackTag(String kind) {
         return TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "racks/" + kind));
@@ -159,6 +164,7 @@ public final class StorageRegistry {
                 valid.add(ARMOUR_RACK.get());
                 valid.add(BREW_SHELF.get());
                 valid.add(SET_DOWN_BREWS.get());
+                valid.add(BOUND_CHEST.get());
                 return BlockEntityType.Builder.of(StorageBoxBlockEntity::new, valid.toArray(Block[]::new)).build(null);
             });
 
@@ -194,6 +200,7 @@ public final class StorageRegistry {
             e.accept(WEAPON_RACK_ITEM);
             e.accept(ARMOUR_RACK_ITEM);
             e.accept(BREW_SHELF_ITEM);
+            e.accept(BOUND_CHEST_ITEM);
         }
     }
 }

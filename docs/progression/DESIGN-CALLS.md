@@ -938,6 +938,12 @@ the doc and #556.
    digging to the Command Post; sculk sensors only signal locally and come at Act 6), pitch arrows (the arrow kind's
    fire round; the Incendiary Tip is the gun's), damper (silences machines to listeners), spotter's glass (marks a spot
    for every fire control), the weak points layer (shows where the wall fails each named role).
+8. **Built 2026-12-03 (#1907, #556), defaults taken.** The strongbox block is the **bound chest**: the Plundering perk
+   keeps the name (docs/plans/tower-defence-deepening.md, call 4 (a)). Barbed coping is barbed with iron nuggets, so it
+   stands from Act 2 before the Shard Brood is built; brood barbs stay that invasion's drop, with no second recipe.
+   Rumble sacs drop from cave and dripstone creepers a player kills until the Undermining brings its own. The drum
+   warns where it stands (shiver, boom, needle, redstone); its mark in the Command Post's view is the weak points
+   layer's (#1908).
 
 ## skills (30-skill perk draft, #547)
 

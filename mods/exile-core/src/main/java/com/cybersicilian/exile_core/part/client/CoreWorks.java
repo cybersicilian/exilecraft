@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.part.client;
 
 import com.cybersicilian.exile_core.defense.DefenseRegistry;
+import com.cybersicilian.exile_core.defense.ListeningDrumBlockEntity;
 import com.cybersicilian.exile_core.food.ExileFood;
 import com.cybersicilian.exile_core.food.kitchen.CooksTableBlockEntity;
 import com.cybersicilian.exile_core.multiblock.storehouse.StorehouseControllerBlockEntity;
@@ -99,6 +100,12 @@ public final class CoreWorks {
         STOREHOUSE = List.copyOf(parts);
     }
 
+    /** The listening drum (#1907): the skin shivers and the peas jump at each dig heard; the needle points at the dig. */
+    static final List<Moving> LISTENING_DRUM = List.of(
+            part("listening_drum", "skin", ListeningDrumBlockEntity.SKIN, Drive.pulse(1, 0, 3), Motion.slide(0, 0.5f, 0)),
+            part("listening_drum", "peas", ListeningDrumBlockEntity.SKIN, Drive.pulse(2, 1, 5), Motion.slide(0, 1.5f, 0)),
+            part("listening_drum", "needle", ListeningDrumBlockEntity.NEEDLE, Drive.round(20), Motion.turn(0, 1, 0, 8, 0, 8, 0, 360)));
+
     static final List<Moving> COOKS_TABLE = List.of(
             part("cooks_table", "knife", CooksTableBlockEntity.KNIFE, Drive.work(10), Motion.turn(1, 0, 0, 1.25f, 15.5f, 12, 0, 30)));
 
@@ -114,6 +121,7 @@ public final class CoreWorks {
         PartRenderer.register(modBus, WorkRegistry.WORK_CRATE_BE, WORK_CRATE);
         PartRenderer.register(modBus, StorehouseRegistry.CONTROLLER_BE, STOREHOUSE);
         PartRenderer.register(modBus, ExileFood.COOKS_TABLE_BE, COOKS_TABLE);
+        PartRenderer.register(modBus, DefenseRegistry.DRUM_BE, LISTENING_DRUM);
         List<Moving> turrets = new ArrayList<>(ARROW_TURRET);
         turrets.addAll(COIN_TURRET);
         turrets.addAll(FIRE_CONTROL);
