@@ -30,9 +30,10 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * Through the cloud deck (docs/welkin.md): anything that rises to {@link Welkin#CROSS_UP} in the overworld comes out in
- * the Welkin at the same x, y and z, and anything that falls below the Welkin's floor comes out in the overworld the same
- * way, keeping its speed, heading, fall distance and riders. A player who crosses upward standing or jumping off
+ * Through the cloud layer (docs/welkin.md): anything that rises to {@link Welkin#CROSS_UP} in the overworld comes out in
+ * the Welkin at the same x, y and z, and anything that falls below {@link Welkin#CROSS_DOWN} in the Welkin comes out in
+ * the overworld the same way, keeping its speed, heading, fall distance and riders. Both lie inside the cloud, where
+ * the two worlds hold the same terrain. A player who crosses upward standing or jumping off
  * something finds its top 3x3 rebuilt in packed snow above, where that side is air, so a tower can go on. Moves wait
  * for the end of the server tick. Entity types tagged {@code exile_wilderness:below_the_clouds} never cross.
  */
@@ -108,7 +109,7 @@ public final class SkyCrossing {
         if (dimension == Level.OVERWORLD && y >= Welkin.CROSS_UP) {
             return Welkin.LEVEL;
         }
-        if (dimension == Welkin.LEVEL && y < Welkin.FLOOR) {
+        if (dimension == Welkin.LEVEL && y < Welkin.CROSS_DOWN) {
             return Level.OVERWORLD;
         }
         return null;

@@ -20,7 +20,7 @@ class FallsTest {
 
     @Test
     void noFallReachesTheCloudSea() {
-        assertTrue(FALLS.floor() > Welkin.WHITE_TO, "falls end above the whiteout");
+        assertTrue(FALLS.floor() >= Welkin.SEA_TOP + DeckRules.FADE, "falls end where the sea shows whole");
         assertTrue(FALLS.ends(FALLS.floor(), 1), "a short fall low over the sea ends at the floor");
         assertFalse(FALLS.ends(FALLS.floor() + 1, 1));
     }

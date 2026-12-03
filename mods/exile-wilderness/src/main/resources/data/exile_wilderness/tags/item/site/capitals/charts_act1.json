@@ -1,0 +1,32 @@
+{
+  "values": [
+    {
+      "id": "exile_core:brass_compass",
+      "required": false
+    },
+    {
+      "id": "exile_core:survey_chain",
+      "required": false
+    },
+    {
+      "id": "minecraft:amethyst_shard",
+      "required": false
+    },
+    {
+      "id": "minecraft:compass",
+      "required": false
+    },
+    {
+      "id": "minecraft:glass_pane",
+      "required": false
+    },
+    {
+      "id": "minecraft:map",
+      "required": false
+    },
+    {
+      "id": "minecraft:paper",
+      "required": false
+    }
+  ]
+}

@@ -50,6 +50,11 @@ public final class WelkinGameTest {
             return;
         }
         ServerLevel overworld = server.overworld();
+        if (overworld.getMaxBuildHeight() != Welkin.OVERWORLD_TOP) {
+            helper.fail("The cloud layer's fog is set for an overworld that stops at " + Welkin.OVERWORLD_TOP
+                    + ", this one stops at " + overworld.getMaxBuildHeight());
+            return;
+        }
         if (welkin.getChunkSource().randomState().router() != overworld.getChunkSource().randomState().router()) {
             helper.fail("The Welkin should run on the overworld's router");
             return;
@@ -87,7 +92,7 @@ public final class WelkinGameTest {
         }
         Entity down = SkyCrossing.cross(up, welkin, Level.OVERWORLD);
         if (down == null || down.level() != overworld || Math.abs(down.getX() - 4000.5) > 1e-6) {
-            helper.fail("Falling back through the Welkin's floor should come out in the overworld at the same place");
+            helper.fail("Falling back below " + Welkin.CROSS_DOWN + " should come out in the overworld at the same place");
             return;
         }
         if (!EntityType.ITEM.equals(down.getType())) {
