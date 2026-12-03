@@ -222,7 +222,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 - [#1813](https://github.com/cybersicilian/exilecraft/issues/1813) Weapon swings: client look; ranged, cast.
 - [#1453](https://github.com/cybersicilian/exilecraft/issues/1453) Celestisynth port: dev-client look; then #1454 Tinkers prefabs, #1455 world features, #1456 Better Combat finishers.
 - [#1466](https://github.com/cybersicilian/exilecraft/issues/1466) Mod wave 1201 in-world checks: #1460, #1466, #1467, #1493, #1495, #1496; molten metals landed (53 metals, 12 alloys gated by act, osmium ingots, cinderslime at Act 5; #1494 and #1519 closed; osmium's verb #1507); Hexalia gear landed as 20 Tinkers prefabs (Ian; #1497, #1504 closed), in-world checks #1505 (armour looks via `ItemModelLooks` first); regen run 2026-12-01 against the installed pack (0 ledger errors); #1498 Systema species.
-- Older backlog (8 GB and performance, Lantern, pruning, Wake Hall, factory and power, chemistry, workshops, skills, weaves and the like, 65 lines): [pack-state/41](docs/handoff/pack-state/41-moved-from-handoffmd-open-work-2026-12-01-second-pass.md).
+Older backlog (8 GB and performance, Lantern, pruning, Wake Hall, factory and power, chemistry, workshops, skills, weaves and the like, 65 lines): [pack-state/41](docs/handoff/pack-state/41-moved-from-handoffmd-open-work-2026-12-01-second-pass.md).
 - Inspiration waves #321, #325, #329: [open-issues.md](docs/handoff/open-issues.md).
 
 ## Known issues and gotchas
@@ -262,7 +262,6 @@ One line per piece of work; the issue holds the detail. The section's full text 
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-02 18:24 MST** · local-agent-mode-eng-journal · `h-7f029a` — Welkin summits and aerie redrawn (58aad86a): the summit cairn is a stepped heap of dry stone with flag, sign and register; the storm-watch a dais (rod still 3 over the top), copper pin footings at 7, a fallen armillary ring and wind-breaks; the aerie a hall w… **Next:** #1672 and #1635 client looks (one game slot): door, ladder, lectern and stair facings on aeries of every turn; the storm-watch's ring and wind-breaks on a real summit; a Storm Lens at the rod still c…
 - **2026-12-02 17:44 MST** · claude-code · `h-954dc2` — #1659: palette-only biomes take their slot places first; like rows and three climates (Saltcrust 0.8, Erg 1.2, Smokewater 0.2) tuned with the new slot_sharing.py --sweep against the 2 Dec globe export. **Next:** Export a fresh world in #1653's boot and run biome_audit.py --check; #1659 closes when all ten appear and none is under 0.25%.
 - **2026-12-02 17:40 MST** · local-agent-mode-eng-journal · `h-824760` — Characters at the door (#1844, 449afc94): the world and server lists show three character slots under each save or server (face, name, level, or "New character"); a click joins as that character. **Next:** Client check on #1844 (one game slot): faces and levels on a save, joining as a second character, New character through the sheet to the pod, a server after one visit, an old save without looks. **Issues:** opened #1844.
