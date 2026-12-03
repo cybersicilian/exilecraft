@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-03 06:58 MST, by local-agent-mode-eng-journal: #1906 built in cdfc3716: raider roles act on any mob, for bands and invasions alike. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-03 07:00 MST, by local-agent-mode-eng-journal: The Acts 0-3 advancements are walked in game: FrontierWayfinderGameTest (595baf5c) runs the Wayfinder walk over Landfall and Acts 1-3 on Frontier's GameTest server; it finishes every required node and opens Act 4, and e… Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2026-12-03: **The Acts 0-3 advancements are walked in game ([#1251](https://github.com/cybersicilian/exilecraft/issues/1251)); not yet seen in a client.** Frontier's GameTest server (`FrontierWayfinderGameTest`, 595baf5c) runs the Wayfinder walk over Landfall and Acts 1-3: a player who only does what it names finishes each act's required nodes and opens Act 4, and every loaded node shows in the tree. It found two nodes loading with no display, now fixed: Act 2's Fruit Graft (a Dynamic Trees seed icon, now `exists`-conditioned; check_ids flags such icons) and Act 4's sealed stair (a gate block with no item, now chiseled Foundry stone). The client look stays Ian's, in the playtest (Ian, 3 Dec: "No running the client").
+
 2026-12-03: #1745 was split into seven client-acceptance issues, [#1931](https://github.com/cybersicilian/exilecraft/issues/1931)–[#1937](https://github.com/cybersicilian/exilecraft/issues/1937). No checks were observed: this session's sandbox denied the Gradle wrapper lock before launch, and no Minecraft window was available.
 
 2026-12-03: **Raider roles act on any mob, and the bands share them ([#1906](https://github.com/cybersicilian/exilecraft/issues/1906)); compiled, not seen.** Each raider marches at its role's weak point on its side (exile-rules `Assault`, `EdgeWalk.meet`), then its role works the wall: climbers climb, sappers tunnel under, breachers break, thieves rob a store and run, fire-throwers throw fire, archers of any kind shoot, shield bearers turn shots from in front. Legends `raids/roles/`; `RaidDirector.Role` retired for `RaidRole`. JUnit passes; `RoleGameTest` is written and waits for the GameTest slot ([#1938](https://github.com/cybersicilian/exilecraft/issues/1938)). See docs/invasions-and-defense.md.
@@ -105,7 +107,7 @@ Earlier current-state details are in [the 2 December archive](docs/handoff/pack-
 - Human (Ian): [#242](https://github.com/cybersicilian/exilecraft/issues/242) small: open the Bestiary in the playtest (no tours); done when the page, notes, filters, traits and folds look right.
 - Human (Ian): [#1703](https://github.com/cybersicilian/exilecraft/issues/1703) small: make a new singleplayer world and look at the loading screen; agents fix what he reports. Agents (one game slot, quiet Mac): why the spawn area took 87 s; done when one boot at low load says load or the Foundry spawn.
 - Human (Ian): [#1354](https://github.com/cybersicilian/exilecraft/issues/1354) small: play "Exilecraft · everything (test)" (installed at 10:14 on 2 Dec; join `localhost:25565`); agents fix what he reports first; look at a TNT blast ([#1738](https://github.com/cybersicilian/exilecraft/issues/1738)).
-- Human (Ian): [#1251](https://github.com/cybersicilian/exilecraft/issues/1251) small: once the playtest runs cc5f3dd8 or later, a new character: Landfall shows Awake and Stockpile, an unearned node lists its +/x steps, the Wayfinder names a useful next step; agents fix what he reports.
+- Human (Ian): [#1251](https://github.com/cybersicilian/exilecraft/issues/1251) small: once the playtest runs 595baf5c or later, a new character: Landfall shows Awake and Stockpile, an unearned node lists its +/x steps, the Wayfinder names a useful next step; agents fix what he reports.
 - Human (Ian): [#1684](https://github.com/cybersicilian/exilecraft/issues/1684) small: `/place structure exile_wilderness:capital_settler` (`_starwatch`, `_hollowed`) and walk it; agents fix what he reports.
 - Human (Ian): [#1802](https://github.com/cybersicilian/exilecraft/issues/1802) small: look at the species in a client; agents fix what he reports.
 - Human (Ian): [#1734](https://github.com/cybersicilian/exilecraft/issues/1734) small: judge the new Exploration pace (52f30e34) on the server.
@@ -266,11 +268,7 @@ Older backlog (8 GB and performance, Lantern, pruning, Wake Hall, factory and po
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-03 06:58 MST** · local-agent-mode-eng-journal · `h-9ba249` — #1906 built in cdfc3716: raider roles act on any mob, for bands and invasions alike.
-- **2026-12-03 06:54 MST** · codex-mcp-client · `h-f84226` — Split #1745's seven unobserved client checks into individual issues; no client could start because the sandbox denied the Gradle wrapper lock. **Next:** Run full-pack client acceptance in #1931 through #1937 with the shared game slot. **Issues:** opened #1931, #1932, #1933, #1934, #1935, #1936, #1937; closed #1745.
-- **2026-12-02 23:41 MST** · local-agent-mode-eng-journal · `h-a5972b` — Fleshed out three lanes with subagents (Ian's ask), in commits 3d425296 and 75713b17. **Next:** Agents: #1906, raider roles act on any mob (code only, JUnit plus GameTests written); then #1922, alarm states and the rally point. **Issues:** opened #1898, #1899, #1900, #1901, #1902, #1903, #1904, #1905, #1906, #1907, #1908, #1909, #1910, #1911, #1912, #1913, #1914, #1915, #1916, #1917, #1918, #1919, #1920, #1921, #1922, #1923, #1924, #1925, #1926, #1927, #1928, #1929, #1930.
-- **2026-12-02 23:30 MST** · local-agent-mode-eng-journal · `h-7e73ad` — The Acts 0-3 advancements are now checked by a run (6c86522b). **Next:** #1251: one client look (checklist, Wayfinder step, Awake/Stockpile visible, Act 1 opens, Bellbronze drops).
-- **2026-12-02 23:22 MST** · local-agent-mode-eng-journal · `h-aba1bf` — The Sunken Foundry's surroundings are now the Grove of Einhar, the first "privileged place" (c894ee06). **Next:** #1897: walk the Grove on a new world (best together with #1891's Foundry boot), run EinharsGroveGameTest and FoundingRecordTest once Commons compiles again. **Issues:** opened #1897.
+- **2026-12-03 07:00 MST** · local-agent-mode-eng-journal · `h-24c22d` — The Acts 0-3 advancements are walked in game: FrontierWayfinderGameTest (595baf5c) runs the Wayfinder walk over Landfall and Acts 1-3 on Frontier's GameTest server; it finishes every required node and opens Act 4, and every node shows. **Next:** #1251: Ian's client look in the playtest once it runs 595baf5c or later (checklist, Wayfinder step, Awake/Stockpile visible, Act 1 opens).
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
