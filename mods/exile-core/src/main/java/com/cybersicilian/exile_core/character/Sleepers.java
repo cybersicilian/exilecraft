@@ -36,6 +36,18 @@ public final class Sleepers {
     /** Whether this player's body waits for its creation screen (Exile Frontier holds the first wake until it's done). */
     public static boolean awaitingCreation(Player p) { return AWAITING.contains(p.getUUID()); }
 
+    /**
+     * Wakes a body still in the pod as the default character, with no sheet: for a GameTest's player, who has no
+     * creation screen to fill in (until then the body takes no harm, so every test of a hit fails).
+     */
+    public static void wakeUnmade(ServerPlayer p) {
+        CharacterData d = p.getData(Characters.DATA);
+        d.created = true;
+        if (d.species.isEmpty()) d.species = CharacterTable.defaultSpecies();
+        AWAITING.remove(p.getUUID());
+        Characters.reapply(p);
+    }
+
     static int slots(MinecraftServer server) { return server.getGameRules().getInt(Characters.SLOTS); }
 
     static void onLogin(ServerPlayer p) {

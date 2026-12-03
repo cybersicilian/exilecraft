@@ -6,6 +6,8 @@ import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.data.ExileXp;
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -19,9 +21,10 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.animal.Wolf;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -31,7 +34,6 @@ import net.minecraft.world.inventory.CraftingMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.Vec3;
@@ -39,6 +41,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.VanillaGameEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.level.BlockDropsEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -190,10 +193,14 @@ public final class SuperPerksGameTest {
         with(helper, "su_bin", "industrialist.straight_in_the_bin", (p, data) -> {
             BlockPos bin = new BlockPos(3, 2, 3);
             helper.setBlock(bin, Blocks.CHEST);
-            Vec3 top = Vec3.atBottomCenterOf(helper.absolutePos(bin)).add(0, 0.875, 0);
+            Vec3 top = Vec3.atBottomCenterOf(helper.absolutePos(bin)).add(0, 0.95, 0);
             p.moveTo(top.x, top.y, top.z);
-            Block.dropResources(Blocks.DIRT.defaultBlockState(), helper.getLevel(), helper.absolutePos(new BlockPos(5, 2, 5)), null, p, ItemStack.EMPTY);
-            return ((Container) helper.getBlockEntity(bin)).countItem(Items.DIRT) == 1 ? null : "the dirt didn't go in the bin";
+            p.move(MoverType.SELF, new Vec3(0, -0.2, 0));   // steps onto the lid, as in play: it stands on the chest
+            BlockPos broken = helper.absolutePos(new BlockPos(5, 2, 5));
+            List<ItemEntity> drops = new ArrayList<>(List.of(new ItemEntity(helper.getLevel(), broken.getX(), broken.getY(), broken.getZ(), new ItemStack(Items.DIRT, 3))));
+            NeoForge.EVENT_BUS.post(new BlockDropsEvent(helper.getLevel(), broken, Blocks.DIRT.defaultBlockState(), null, drops, p, ItemStack.EMPTY));
+            int in = ((Container) helper.getBlockEntity(bin)).countItem(Items.DIRT);
+            return in == 3 && drops.isEmpty() ? null : in + " dirt in the bin, " + drops.size() + " drops left, standing on " + p.getOnPos().subtract(helper.absolutePos(BlockPos.ZERO));
         });
     }
 
@@ -267,10 +274,8 @@ public final class SuperPerksGameTest {
         with(helper, "su_weak", "scholar.weak_point", (p, data) -> {
             stand(helper, p, 2, 2);
             Zombie z = mob(helper, EntityType.ZOMBIE, 2, 8);
-            z.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.DIAMOND_HELMET));
-            z.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.DIAMOND_CHESTPLATE));
-            z.setItemSlot(EquipmentSlot.LEGS, new ItemStack(Items.DIAMOND_LEGGINGS));
-            z.setItemSlot(EquipmentSlot.FEET, new ItemStack(Items.DIAMOND_BOOTS));
+            z.getAttribute(Attributes.ARMOR).setBaseValue(20);   // diamond's, counted at once (worn armour waits a tick)
+            z.getAttribute(Attributes.ARMOR_TOUGHNESS).setBaseValue(8);
             sight(p, z);
             float through = blow(p, z), turned = blow(p, z);
             return turned > 0 && through > 3 * turned ? null : "through the armour " + through + ", then " + turned;
@@ -298,6 +303,7 @@ public final class SuperPerksGameTest {
     public static void peaceThenCeasefire(GameTestHelper helper) {
         with(helper, "su_peace", "socialite.make_peace", (p, data) -> {
             stand(helper, p, 2, 2);
+            p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
             Wolf one = mob(helper, EntityType.WOLF, 4, 2), two = mob(helper, EntityType.WOLF, 4, 5);
             anger(one, p);
             anger(two, p);
@@ -343,7 +349,7 @@ public final class SuperPerksGameTest {
     }
 
     private static ServerPlayer companion(GameTestHelper helper, String name, int x, int z) {
-        ServerPlayer p = MockPlayers.vulnerable(MockPlayers.join(helper, name));
+        ServerPlayer p = MockPlayers.join(helper, name);
         stand(helper, p, x, z);
         return p;
     }

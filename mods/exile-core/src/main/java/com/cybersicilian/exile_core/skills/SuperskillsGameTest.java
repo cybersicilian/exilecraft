@@ -209,7 +209,7 @@ public final class SuperskillsGameTest {
 
     /** A player with {@code perk} standing in the test; {@code act} returns what went wrong, or null. */
     static void with(GameTestHelper helper, String name, String perk, BiFunction<ServerPlayer, PlayerData, String> act) {
-        ServerPlayer p = MockPlayers.vulnerable(MockPlayers.join(helper, name));
+        ServerPlayer p = MockPlayers.join(helper, name);
         helper.runAfterDelay(1, () -> {
             p.moveTo(helper.absoluteVec(new net.minecraft.world.phys.Vec3(1.5, 2, 1.5)));
             PlayerData data = ExileXp.of(p);
