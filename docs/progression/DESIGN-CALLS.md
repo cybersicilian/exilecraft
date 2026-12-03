@@ -5985,6 +5985,27 @@ reconfigured to the decorative blocks." Calls made with defaults (detail: `docs/
    each gets its own call: #1865.
 5. **A config off switch per motif** (`exile_wilderness-motifs.toml`), since no boot has looked at them yet.
 
+## Removed blocks out of structures (#1866, 2026-12-02)
+
+Ian, 2 Dec, after the trapdoor railings (#1864): "Furnaces and crafting benches as well (and other blocks we've removed
+as well) should not appear in structures either and be more finetuned." Calls made with defaults (detail:
+`docs/structure-rewrites.md`):
+
+1. **Every structure, as placed, no template edited**: one more hook after each piece's processors, run before the
+   decor motifs so they read the pack's blocks. This overrides vanilla-rework s1's "furnaces already placed in villages
+   and ruins stay as job-site decor" and the merge notes that let Goety's buildings keep their pine.
+2. **Cut and merged blocks become the ledger's replacement**, one for one, generated from the ledger (1,550 swaps, 68
+   seen in templates). Kept out: blocks that work where they stand (spawners, jigsaws, infested stone) and
+   replacements that would break the spot (a sack's or knapsack's loot, a cannon as its mount). Temple traps' redstone
+   parts are replaced too (Ian, 2 Dec: "replace them", #1870): they become the ledger's Create parts and stop firing;
+   traps that fire again with pack parts are #1878.
+3. **"Fine-tuned" means the building picks the station.** A crafting table is the stump of the building's own wood; a
+   furnace in a smithy (anvil, grindstone, smithing table or lava within 4) is the Blast Furnace hearth, in any other
+   room a Candlelight stove of the stone around it, or Farmer's Delight's stove in a plank house; a blast furnace is
+   the hearth; a brewing stand the alchemy bench; cauldrons the Exile cauldron.
+4. **Found stations are found loot** (soft gates): a village kitchen's stove (Act 1) or a smithy's hearth (Act 1) may
+   come early, as vanilla villages' smithing tables did. Not seen in a game yet; code-built pieces wait: #1868.
+
 ## Sneak-use verbs win over Carry On ([#1867](https://github.com/cybersicilian/exilecraft/issues/1867), 2026-12-02)
 
 Ian, 2 Dec: "I can't cycle through knapping options because it picks it up to move. I assume this will be the case
@@ -5998,5 +6019,8 @@ Calls made with defaults:
    being formed, the crucible, both cauldrons and the chemist's bench (Core). The crucible and the workpiece lose
    nothing, since their own sneak-use is already a lift (the crucible's keeps the metal, to pour). The cauldrons were
    `exile:carry/medium` and can't be carried now: tipping out a brew matters more.
-3. **Storage stays carryable for now.** Jars, crocks and weapon and armour racks have a sneak verb too (a peek, the
-   rack's row), but carrying full storage is what Carry On is for. Ian picks: [#1871](https://github.com/cybersicilian/exilecraft/issues/1871).
+3. **Storage stays carryable** (Ian, 2 Dec, [#1871](https://github.com/cybersicilian/exilecraft/issues/1871): "Keep carrying"). Jars, crocks and racks had a
+   sneak verb too, so each moved to a gesture Carry On doesn't use. A jar shows its fill dial (what it holds) on
+   every put and take, so it needs no peek. A rack's row opens from an empty place, as before. A brew shelf takes
+   one bottle a use, and a second take of the same place within 10 ticks (a double use, or use held down) takes the
+   rest of it.
