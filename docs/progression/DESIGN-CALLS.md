@@ -6293,19 +6293,3 @@ Ian: "we should have a Commanding skill that affects Command Post, etc." The des
    The unlocks add things: the raiders' aims on the layer (20), orders to units out of sight (45), the Rally Cry (70)
    and veterans (99).
 4. **Under Combat's Warfare group,** with Siegecraft, Watchkeeping and Coaching.
-
-## Commanding: the Command Post's skill ([#1951](https://github.com/cybersicilian/exilecraft/issues/1951), 2026-12-03)
-
-Ian: "we should have a Commanding skill that affects Command Post, etc." The design is in
-[skills-niche-10.md](skills-niche-10.md).
-
-1. **One verb: directing units from the post.** The skill follows a unit's standing order to the player who gave it
-   (`Order.by`), so it applies after they step off the post. Watchkeeping keeps the watch and the bell line, Coaching
-   covers allies fighting beside you, and Middle Management covers paid station hands.
-2. **It trains only on hostile kills,** more for a raider. Hired work, plans and ringing the bell train nothing, so it
-   can't be farmed in peacetime. Building plans could train it later; plans don't record who planned them yet.
-3. **Hard locks come only from its unlocks** (soft-gates rule). Everything the post did before stays open at level 0.
-   The unlocks add things: the raiders' aims on the layer (20), orders to units out of sight (45), the Rally Cry (70)
-   and veterans (99).
-4. **Under Combat's Warfare group,** with Siegecraft, Watchkeeping and Coaching.
-
