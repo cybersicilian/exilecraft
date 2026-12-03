@@ -55,9 +55,12 @@ public final class SkyIslandPiece extends StructurePiece {
         draw(level, chunkBox, shape, plan.origin());
         for (IslandPlan.Islet islet : plan.islets()) {
             draw(level, chunkBox, plan.isletShape(islet), plan.origin().offset(islet.dx(), islet.dy(), islet.dz()));
+            if (islet.bridge()) {
+                IsletBridge.draw(level, chunkBox, plan, shape, islet);
+            }
         }
         if (plan.hut() != null) {
-            Aerie.build(level, generator, chunkBox, plan, shape, RandomSource.create(plan.seed() ^ 0xAE21EL));
+            IslandBuilding.place(level, generator, chunkBox, plan, shape);
         }
     }
 

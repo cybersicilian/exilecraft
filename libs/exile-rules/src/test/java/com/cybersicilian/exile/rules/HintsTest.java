@@ -83,4 +83,16 @@ class HintsTest {
         assertThrows(IllegalArgumentException.class, () -> new Hint("x", "t", null, "", 0, 0, null));
         assertThrows(IllegalArgumentException.class, () -> new Hint("x", "t", null, "k", -1, 0, null));
     }
+
+    @Test
+    void processHintsAreTooltipsAndReadAtAboutThreeWordsASecond() {
+        assertFalse(hint("c:a", "pickup", null, 0, 0, null).tooltip());
+        assertTrue(new Hint("c:b", "look", "*:*_crafting_stump", "k", 0, 0, null, true).tooltip());
+        assertEquals(0, Hint.words(null));
+        assertEquals(0, Hint.words("   "));
+        assertEquals(4, Hint.words("  Hold use  on it "));
+        assertEquals(5_000L, Hint.readingMillis(3));
+        assertEquals(2_500L + 330L * 30, Hint.readingMillis(30));
+        assertEquals(22_000L, Hint.readingMillis(500));
+    }
 }

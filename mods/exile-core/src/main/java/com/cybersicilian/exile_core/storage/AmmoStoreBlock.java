@@ -147,37 +147,11 @@ public final class AmmoStoreBlock extends StorageBoxBlock {
         if (!held.is(holds())) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (!(level.getBlockEntity(pos) instanceof StorageBoxBlockEntity box)) return ItemInteractionResult.FAIL;
         if (level.isClientSide()) return ItemInteractionResult.SUCCESS;
-        int n = put(box, aimed(state, pos, hit.getLocation()), held, player);
+        int n = Places.put(box, aimed(state, pos, hit.getLocation()), held, player);
         if (n > 0) level.playSound(null, pos, kind == Kind.SHELLS ? SoundEvents.NETHERITE_BLOCK_PLACE : SoundEvents.BUNDLE_INSERT,
                 SoundSource.BLOCKS, 0.6f, 1.1f);
         else if (player instanceof ServerPlayer sp) Cue.no(sp, pos);
         return ItemInteractionResult.CONSUME;
-    }
-
-    /** Puts as much of {@code held} as fits into place {@code at}, then the places holding the same, then empty ones. */
-    private static int put(StorageBoxBlockEntity box, int at, ItemStack held, Player player) {
-        int before = held.getCount();
-        ItemStack left = held.copy();
-        List<Integer> order = new ArrayList<>(List.of(at));
-        for (int i = 0; i < PLACES; i++) if (i != at && ItemStack.isSameItemSameComponents(box.getItem(i), held)) order.add(i);
-        for (int i = 0; i < PLACES; i++) if (box.getItem(i).isEmpty()) order.add(i);
-        for (int i : order) {
-            if (left.isEmpty()) break;
-            ItemStack there = box.getItem(i);
-            if (!box.canPlaceItem(i, left) || !there.isEmpty() && !ItemStack.isSameItemSameComponents(there, left)) continue;
-            int room = Math.min(box.getMaxStackSize(), left.getMaxStackSize()) - there.getCount();
-            int n = Math.min(room, left.getCount());
-            if (n <= 0) continue;
-            if (there.isEmpty()) box.setItem(i, left.copyWithCount(n));
-            else {
-                there.grow(n);
-                box.setChanged();
-            }
-            left.shrink(n);
-        }
-        int moved = before - left.getCount();
-        if (!player.getAbilities().instabuild) held.shrink(moved);
-        return moved;
     }
 
     @Override
@@ -185,11 +159,7 @@ public final class AmmoStoreBlock extends StorageBoxBlock {
         if (level.isClientSide()) return InteractionResult.SUCCESS;
         if (!(level.getBlockEntity(pos) instanceof StorageBoxBlockEntity box)) return InteractionResult.PASS;
         if (kind.refills != null && AmmoRefills.fromStore(player, kind.refills, box) > 0) return InteractionResult.CONSUME;
-        int at = aimed(state, pos, hit.getLocation());
-        if (box.getItem(at).isEmpty()) {
-            for (int i = 0; i < PLACES && box.getItem(at).isEmpty(); i++) if (!box.getItem(i).isEmpty()) at = i;
-        }
-        ItemStack got = box.removeItem(at, box.getItem(at).getCount());
+        ItemStack got = Places.take(box, aimed(state, pos, hit.getLocation()));
         if (got.isEmpty()) {
             if (player instanceof ServerPlayer sp) Cue.no(sp, pos);
             return InteractionResult.CONSUME;

@@ -1,0 +1,209 @@
+package com.cybersicilian.exile_core.hints.client;
+
+import com.cybersicilian.exile.rules.hints.Hint;
+import com.cybersicilian.exile_core.hints.ExileHints;
+import com.cybersicilian.exile_core.hints.HintTip;
+import com.cybersicilian.exile_core.scene.client.Cinematics;
+import com.cybersicilian.exile_core.ui.client.dusk.Dusk;
+import com.cybersicilian.exile_core.ui.client.dusk.DuskArt;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Deque;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import net.minecraft.client.Camera;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.network.chat.Component;
+import net.minecraft.util.FormattedCharSequence;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.neoforged.neoforge.common.NeoForge;
+import org.joml.Matrix4f;
+
+/**
+ * The cards a diegetic process is taught on (Ian, 2026-12-02: "show in game tooltips for the first time the player
+ * encounters them", "I'd like them to appear in space", "visible to everyone"). A card is a dusk tooltip standing in
+ * the world: over the block it tells of, over a creature's head, or, for your own lesson with no thing of its own,
+ * floating before you a little right of the crosshair (others see that one over your head). It turns to face you and
+ * keeps one size on screen however far it is, like a tooltip. It counts its reading time only while it is in view and
+ * no screen is open, then fades; the Ledger's Diary keeps the line. One card per thing at a time; the next waits.
+ */
+public final class HintCards {
+    static final int WRAP = 150, PAD = 5, ROW = 10, TITLE_GAP = 4;
+    static final long FADE_MS = 300, GIVE_UP_MS = 120_000;
+    /** Seen when the thing is within this angle of the view's centre and this many blocks. */
+    static final double IN_VIEW_COS = Math.cos(Math.toRadians(38)), IN_VIEW_FAR = 20;
+    /** Pixels-to-blocks per block of distance, so a row stays about the same height on screen at any range. */
+    static final float SCALE_PER_BLOCK = 0.0024f;
+    /** Your own lesson floats this far before your eyes and this far to the right, in blocks. */
+    static final double FLOAT_AHEAD = 2.2, FLOAT_RIGHT = 0.85, FLOAT_DOWN = 0.15;
+
+    /** One card: its words laid out, how long it wants to be read, and how long it has been. */
+    static final class Card {
+        final HintTip.Anchor at;
+        final FormattedCharSequence title;
+        final List<FormattedCharSequence> rows;
+        final int width;
+        final long readMs, born;
+        long shownMs, doneAt = -1;
+        Vec3 pos;
+
+        Card(HintTip tip, Font font, long now) {
+            at = tip.where().at();
+            Component name = tip.where().title();
+            title = name.getString().isBlank() ? null : name.getVisualOrderText();
+            Component line = Component.translatable(tip.text());
+            rows = font.split(line, WRAP);
+            width = Math.max(title == null ? 0 : font.width(title), rows.stream().mapToInt(font::width).max().orElse(0));
+            readMs = Hint.readingMillis(Hint.words(line.getString()));
+            born = now;
+        }
+
+        int height() { return rows.size() * ROW + (title == null ? 0 : ROW + TITLE_GAP); }
+
+        float alpha(long now) {
+            float in = Mth.clamp(shownMs / (float) FADE_MS, 0f, 1f);
+            return doneAt < 0 ? in : in * Mth.clamp(1f - (now - doneAt) / (float) FADE_MS, 0f, 1f);
+        }
+    }
+
+    /** The cards per thing, the first showing and the rest waiting their turn. */
+    static final Map<HintTip.Anchor, Deque<Card>> CARDS = new LinkedHashMap<>();
+    private static ClientLevel lastLevel;
+    private static long lastFrame;
+
+    private HintCards() {}
+
+    public static void init() {
+        ExileHints.onTip = HintCards::arrive;
+        NeoForge.EVENT_BUS.addListener(HintCards::render);
+    }
+
+    static void arrive(HintTip tip) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null) return;
+        CARDS.computeIfAbsent(tip.where().at(), k -> new ArrayDeque<>()).add(new Card(tip, mc.font, System.currentTimeMillis()));
+    }
+
+    static void render(RenderLevelStageEvent e) {
+        if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_WEATHER) return;
+        Minecraft mc = Minecraft.getInstance();
+        long now = System.currentTimeMillis(), dt = Mth.clamp(now - lastFrame, 0, 250);
+        lastFrame = now;
+        if (mc.level != lastLevel || mc.player == null) {
+            CARDS.clear();
+            lastLevel = mc.level;
+        }
+        if (CARDS.isEmpty() || mc.player == null || mc.options.hideGui || Cinematics.guiHidden()) return;
+        Camera cam = e.getCamera();
+        Vec3 eye = cam.getPosition(), look = new Vec3(cam.getLookVector());
+        float pt = e.getPartialTick().getGameTimeDeltaPartialTick(false);
+        List<Card> draw = new ArrayList<>();
+        for (Iterator<Deque<Card>> it = CARDS.values().iterator(); it.hasNext(); ) {
+            Deque<Card> queue = it.next();
+            Card c = queue.peekFirst();
+            if (c == null || now - c.born > GIVE_UP_MS || (c.doneAt >= 0 && now - c.doneAt > FADE_MS)) {
+                queue.pollFirst();
+                if (queue.isEmpty()) it.remove();
+                continue;
+            }
+            boolean mine = place(c, mc, pt, dt);
+            Vec3 to = c.pos.subtract(eye);
+            boolean seen = mine || (to.length() <= IN_VIEW_FAR && to.normalize().dot(look) >= IN_VIEW_COS);
+            if (!seen && c.doneAt < 0) continue;
+            if (mc.screen == null && c.doneAt < 0) {
+                c.shownMs += dt;
+                if (c.shownMs >= c.readMs) c.doneAt = now;
+            }
+            draw.add(c);
+        }
+        if (draw.isEmpty()) return;
+        PoseStack pose = e.getPoseStack();
+        MultiBufferSource.BufferSource buffers = mc.renderBuffers().bufferSource();
+        for (Card c : draw) {
+            float s = Mth.clamp((float) c.pos.distanceTo(eye) * SCALE_PER_BLOCK, 0.004f, 0.06f);
+            boolean centred = c.at.kind() == HintTip.Kind.ENTITY && c.at.entity() == mc.player.getId();
+            pose.pushPose();
+            pose.translate(c.pos.x - eye.x, c.pos.y - eye.y, c.pos.z - eye.z);
+            pose.mulPose(cam.rotation());
+            pose.scale(s, -s, s);
+            card(pose.last().pose(), buffers, mc.font, c, centred ? -c.height() / 2f : -c.height(), c.alpha(now));
+            pose.popPose();
+        }
+    }
+
+    /** Moves the card to where its thing is now; true when it is your own lesson, floating before you. */
+    private static boolean place(Card c, Minecraft mc, float pt, long dt) {
+        switch (c.at.kind()) {
+            case BLOCK -> c.pos = Vec3.atBottomCenterOf(c.at.pos()).add(0, 1.25, 0);
+            case ENTITY -> {
+                Entity who = mc.level.getEntity(c.at.entity());
+                if (who == mc.player && mc.options.getCameraType().isFirstPerson()) {
+                    Vec3 view = mc.player.getViewVector(pt), right = view.cross(new Vec3(0, 1, 0));
+                    right = right.lengthSqr() < 1e-4 ? Vec3.ZERO : right.normalize();
+                    Vec3 target = mc.player.getEyePosition(pt).add(view.scale(FLOAT_AHEAD)).add(right.scale(FLOAT_RIGHT)).add(0, -FLOAT_DOWN, 0);
+                    double k = 1 - Math.exp(-dt / 220.0);
+                    c.pos = c.pos == null ? target : c.pos.add(target.subtract(c.pos).scale(k));
+                    return true;
+                }
+                if (who != null && !who.isRemoved()) c.pos = who.getPosition(pt).add(0, who.getBbHeight() + (who.isCustomNameVisible() ? 0.9 : 0.6), 0);
+                else if (c.pos == null) c.pos = Vec3.atBottomCenterOf(c.at.pos()).add(0, 2.2, 0);
+            }
+            case FREE -> {
+                if (c.pos == null) c.pos = mc.player.getEyePosition(pt).add(mc.player.getViewVector(pt).scale(FLOAT_AHEAD));
+            }
+        }
+        return false;
+    }
+
+    /**
+     * A tooltip card in the world: the dusk ground, a gilt frame with a diamond at each corner, the thing's name over a
+     * rule and the line under it. Drawn through walls, the ground first and the words on it after.
+     */
+    static void card(Matrix4f m, MultiBufferSource.BufferSource buffers, Font font, Card c, float top, float fade) {
+        float half = c.width / 2f + PAD, y0 = top - PAD, y1 = top + c.height() + PAD - 2;
+        int ground = DuskArt.argb(Dusk.PANEL, (int) (fade * 0xF0)), gilt = DuskArt.argb(Dusk.GILT, (int) (fade * 255));
+        VertexConsumer back = buffers.getBuffer(RenderType.textBackgroundSeeThrough());
+        quad(back, m, -half, y0, half, y1, ground);
+        quad(back, m, -half, y0, half, y0 + 1, gilt);
+        quad(back, m, -half, y1 - 1, half, y1, gilt);
+        quad(back, m, -half, y0, -half + 1, y1, gilt);
+        quad(back, m, half - 1, y0, half, y1, gilt);
+        for (float cx : new float[]{-half, half}) for (float cy : new float[]{y0, y1}) quad(back, m, cx - 1.5f, cy - 1.5f, cx + 1.5f, cy + 1.5f, gilt);
+        float y = top;
+        if (c.title != null) quad(back, m, -half + PAD, y + ROW + TITLE_GAP / 2f - 1, half - PAD, y + ROW + TITLE_GAP / 2f, DuskArt.argb(Dusk.LINE, (int) (fade * 255)));
+        buffers.endBatch(RenderType.textBackgroundSeeThrough());
+        int alpha = Math.max(8, (int) (fade * 255));
+        if (c.title != null) {
+            text(font, buffers, m, c.title, -font.width(c.title) / 2f, y, DuskArt.argb(Dusk.HEADING, alpha));
+            y += ROW + TITLE_GAP;
+        }
+        for (FormattedCharSequence row : c.rows) {
+            text(font, buffers, m, row, -c.width / 2f, y, DuskArt.argb(Dusk.TEXT, alpha));
+            y += ROW;
+        }
+        buffers.endBatch();
+    }
+
+    private static void text(Font font, MultiBufferSource buffers, Matrix4f m, FormattedCharSequence row, float x, float y, int argb) {
+        font.drawInBatch(row, x, y, argb, false, m, buffers, Font.DisplayMode.SEE_THROUGH, 0, LightTexture.FULL_BRIGHT);
+    }
+
+    private static void quad(VertexConsumer out, Matrix4f m, float x0, float y0, float x1, float y1, int argb) {
+        out.addVertex(m, x0, y0, 0).setColor(argb).setLight(LightTexture.FULL_BRIGHT);
+        out.addVertex(m, x0, y1, 0).setColor(argb).setLight(LightTexture.FULL_BRIGHT);
+        out.addVertex(m, x1, y1, 0).setColor(argb).setLight(LightTexture.FULL_BRIGHT);
+        out.addVertex(m, x1, y0, 0).setColor(argb).setLight(LightTexture.FULL_BRIGHT);
+    }
+}

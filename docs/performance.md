@@ -131,3 +131,26 @@ a latency-critical activity; Dynamic FPS is off in tours), a client with no disp
 NeoForge's dialog, and Auto graphics no longer applies before models are baked (it crashed fresh first launches).
 Left as issues: MineTorio resource patches 8-13% of worldgen (#1392), Ars Nouveau's second sky pass (#1393), allocation
 leftovers (#1394), `processUnloads` chains (#1395), mods to try (#1396), Ian's content calls (#1397), G1 flags (#1450).
+
+**2 Dec 2026, third FPS pass (3823b55e; compiled, not measured: no boots that day).** Ian: "your primary objective is
+to improve FPS across all performance bands". The costs below hit every graphics profile, because they sit on the
+render thread or feed the GC whatever the settings. In the 30 Nov and 1 Dec JFRs the stutter was long G1 young pauses
+(20-30 ms median, up to 300 ms) with the old generation near full (5.5-6.4 GB live of 8 GB), so leaks and per-frame
+garbage count as well as CPU.
+
+| Change | Cost it removes | Where |
+|---|---|---|
+| Star plasma drawn off the render thread (pixel-exact port; the render thread only uploads) | 22.5% render thread on 30 Nov; the 4-tick throttle left a spike every fourth tick | Exile Compat `COSMONAUTICS_STAR_PLASMA` |
+| Ars' second sky pass only while a Sky Weave block drew in the last second | a whole second sky render per frame (#1393) | Exile Compat `ARS_SKY_PASS_ON_DEMAND` |
+| Monster Expansion's two full-screen scene copies only while a distortion drew in the last second | two framebuffer blits per frame | `DistortionFboManager` |
+| A cloaked mob's shadow hidden per renderer | a reflective write to every renderer's shadow on every living render | `CloakedEffectInvisibilityEvents` |
+| Cloud deck mesh kept on the GPU, rebuilt only on change; bank cover counted per chunk | the whole deck rebuilt and uploaded every frame; the bank set rebuilt per chunk load | exile-wilderness `DeckBuffer`, `DeckFootprint` |
+| Celestisynth's animation layers on each player, not in static maps | every player seen, and their worlds, kept for the session | `CSAnimator` |
+| Townsfolk body drawn as cutout with its overlays | one draw and a translucent sort per person | exile-commons `FolkRenderer` |
+| Baked looks kept five minutes and their ids reused | a town re-baked in one frame when you turn round; render-type caches growing per bake | exile-core `LookBaker` |
+| Zombie townsfolk's wearer worked out once a tick | 6-8 registry lookups per zombie per frame | `ZombieFolkRenderer` |
+| Bench shelf and grid items only within 24 blocks; crates skip the rack renderer | up to 35 item draws per bench in view; a light read per crate per frame | `StumpRenderer`, `GearRackRenderer` |
+
+Left as issues: townsfolk, bench and HUD costs from the review (#1880), the ~370 exceptions a second (#1881),
+Cosmonautics' second overworld sky (#1882, Ian's call), a night stop for perf.json (#1883), and CelesTech's sky
+sprites (#1362, plan on the issue). Measure with #1332.

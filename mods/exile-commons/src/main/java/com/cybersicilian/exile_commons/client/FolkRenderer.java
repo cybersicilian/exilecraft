@@ -125,6 +125,18 @@ public class FolkRenderer<T extends Mob> extends HumanoidMobRenderer<T, PlayerMo
         return RenderType.entityCutoutNoCull(texture);
     }
 
+    /**
+     * A visible body is drawn as what stands off it is ({@link #wornType}), so the body and its thick overlays are one
+     * render type and one draw, not two, and the body isn't sorted as translucent every frame (Exilecraft FPS pass,
+     * 2 Dec). The baked look is opaque ({@link LookBaker}), so the cutout draws it as vanilla's translucent type did.
+     * Invisible, see-through and glowing bodies keep vanilla's types.
+     */
+    @Override
+    protected RenderType getRenderType(T entity, boolean bodyVisible, boolean translucent, boolean glowing) {
+        if (bodyVisible && !translucent) return wornType(entity, getTextureLocation(entity));
+        return super.getRenderType(entity, bodyVisible, translucent, glowing);
+    }
+
     /** A pack, barrel or bundle carried between the shoulders. */
     static final class BackLayer<T extends Mob> extends RenderLayer<T, PlayerModel<T>> {
         private final ItemRenderer items;

@@ -26,6 +26,7 @@ import com.cybersicilian.exile_legends.folk.FolkRules;
 import com.cybersicilian.exile_legends.folk.Memory;
 import com.cybersicilian.exile_legends.folk.Tie;
 import com.cybersicilian.exile_legends.folk.Towns;
+import com.cybersicilian.exile_legends.realm.RealmRumours;
 import com.cybersicilian.exile_legends.reeve.Ask;
 import com.cybersicilian.exile_legends.reeve.ReeveData;
 import com.cybersicilian.exile_legends.reeve.ReeveHooks;
@@ -184,6 +185,12 @@ public final class TalkActions {
     /** Word of the nearest other town in this dimension, by how its people feel. */
     private static void news(Ctx c) {
         if (tale(c)) return;
+        Optional<Component> rumour = RealmRumours.tell(c.player(), c.found().town().center,
+                c.target().getUUID().getLeastSignificantBits());   // the world turn's news, pinned once heard (#1423)
+        if (rumour.isPresent()) {
+            c.voice().accept(rumour.get());
+            return;
+        }
         SettlementData.Town here = c.found().town();
         List<SettlementData.Town> others = new ArrayList<>();
         SettlementData.get(c.server()).towns().forEach(t -> {

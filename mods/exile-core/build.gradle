@@ -153,6 +153,8 @@ dependencies {
     }
     // Pack-pinned AstikorCarts, optional for the cart integration GameTest.
     if (project.hasProperty('withAstikor')) localRuntime 'maven.modrinth:mnLFouB0:JtPCk233'
+    // AstikorCarts' drawn-vehicle API for the wheelbarrow and the vehicle backend (compat/astikor), loaded only with the mod.
+    compileOnly 'maven.modrinth:mnLFouB0:JtPCk233'
     // Match the pack's pinned Neo Tinkers and Neo Mantle for the crucible integration GameTest.
     if (project.hasProperty('withTinkers')) {
         localRuntime 'curse.maven:neotinkers-1809650:9674115'

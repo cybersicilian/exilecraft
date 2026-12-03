@@ -1502,6 +1502,38 @@
       "required": false
     },
     {
+      "id": "exile_wilderness:chanterelle",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:death_cap",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:ink_cap",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:oyster",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:puffball",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:sulphur_shelf",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:truffle",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:urchin_roe",
+      "required": false
+    },
+    {
       "id": "expandeddelight:apple_juice",
       "required": false
     },
