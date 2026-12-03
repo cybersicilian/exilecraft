@@ -5194,8 +5194,8 @@ etc." Calls made with defaults (design: `docs/welkin.md`, "Floating islands"):
    (`IslandShape`): an outline stretched up to 1.3 along a heading and bent into bays, one piece with no stray columns;
    a top that rolls on a dome off the centre and falls to the rim; an underside of a rounded mass and a few hanging
    lobes, rough in blobs, never spikes; rock in warped bands (stone, andesite, tuff; terracotta bands in badlands); a
-   lake in a basin whose stream meanders down a valley to one lip; the aerie on a level pad under a hipped roof of
-   copper stairs; islets set just off the rim, a little lower. Grassy islands are *overgrown*: vine curtains down the
+   lake in a basin whose stream meanders down a valley to one lip; the aerie on a level pad: a hall under a hipped roof
+   of copper stairs and a lookout tower climbed by ladder to a railed deck (2026-12-02); islets set just off the rim, a little lower. Grassy islands are *overgrown*: vine curtains down the
    rim, hanging roots under the soil, now and then glow berries under the rock (palette data, `overgrown`). Major
    islands float from level 350 (sky lakes 340), as the deeper undersides still clear 304.
 
@@ -5283,10 +5283,11 @@ what the geography holds):
    peak's name from the overworld's geography (the region's named peak, else a peak name in the region's voice), and
    recorded on discovery like any landmark. A landmark structure's `summit` field does the siting, so any kind can
    stand on summits.
-2. **Summit cairn: verb *summit*.** Dry stone, a flag, a sign with the name and height, and the Summit Register (a
+2. **Summit cairn: verb *summit*.** Dry stone heaped in a cone (2026-12-02: stepped courses, not a box), a flag, a sign with the name and height, and the Summit Register (a
    writable book a party signs: the pack is played multiplayer). No loot beyond it: reaching the top is the reward.
 3. **Storm-watch: verb *call*.** The Artificers' sky-reading post, only on summits broad enough for the Gale Orrery,
-   with its rod up: the world shows where to hold the Storm Lens. No loot, no lore text. The Orrery's own rules are
+   with its rod up: the world shows where to hold the Storm Lens. Its pin footings, a fallen armillary ring and
+   wind-breaks lay out the Orrery's arena (2026-12-02). No loot, no lore text. The Orrery's own rules are
    unchanged.
 4. **Life from mobs we already have.** Goats, snow leopards and bald eagles on the peaks, pegasi and eagles on the
    Sky Isles: their mountain spawns carried up, no new mobs or materials.

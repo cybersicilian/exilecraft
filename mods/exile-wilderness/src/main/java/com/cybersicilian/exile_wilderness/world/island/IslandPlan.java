@@ -32,7 +32,7 @@ public record IslandPlan(BlockPos origin, int radius, int depth, long seed, Isla
         /** Half the aerie's width with its eaves. */
         static final int HALF = 4;
         /** Its height over its floor, finial included. */
-        static final int HEIGHT = 10;
+        static final int HEIGHT = 16;
 
         /** The level ground it stands on: its eaves and a block round them. */
         IslandShape.Pad pad() {

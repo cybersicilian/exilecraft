@@ -98,7 +98,7 @@ differ only in numbers (`worldgen/structure/minor_sky_island.json`, `major_sky_i
 | Height | Level 150 to 226: at least 24 blocks clear of the ground, never into the fog at 240 | Level 350 to 620 (sky lakes 340), underside never below 304 (the cloud sea is at 296), 16 clear of any peak |
 | Size | Radius 5 to 12 | Radius 20 to 36 (sky lakes 18 to 30), with up to three islets round it |
 | Made of | The land below it: grass and dirt over banded stone, andesite and tuff, overgrown; sand over sandstone in deserts and on beaches; red sand over banded terracotta in badlands. The biome's own plants, trees and ores dress it | Grass and dirt over banded stone, andesite and tuff, overgrown, in a biome of its own, the **Sky Isle** (temperate, no rain, the Welkin's sky): birch and oak, meadow flowers, grass |
-| On it | Nothing more: a place to get up to | **An aerie** on every major island, the old artificer order's lookout (weathered copper, cracked stone brick, grates, an unlit bulb), holding the sky chest; a pond on 2 in 5. **Sky lakes** have no aerie: a lake about half the island across, 4 to 6 deep on clay |
+| On it | Nothing more: a place to get up to | **An aerie** on every major island, the old artificer order's lookout: a brick hall under a hipped copper roof, and behind it a tower you climb by ladder to a railed deck under its own roof (weathered copper, cracked stone brick, grates, an unlit bulb). The hall holds the sky chest, the keeper's lectern, a chart table and a barrel; a pond on 2 in 5. **Sky lakes** have no aerie: a lake about half the island across, 4 to 6 deep on clay |
 | Water | None: overworld water belongs to the drainage plan | Every lake sits in a basin and spills over the rim by a stream that meanders down a valley; the waterfall drops through the cloud sea |
 | How often | A try every 24 chunks (about 384 blocks); water and mountains rule some out | A try every 16 chunks (256 blocks) |
 
@@ -144,11 +144,14 @@ from the overworld's geography under it (the Welkin is 1:1 with the overworld's 
 peak's own climb ends on this summit, else a peak name of its own in the region's voice ("Greywether Pike", "Mount
 Aelor"). Walking onto the top records it like any landmark: the arrival bell, the map and the Ledger.
 
-- **Summit cairn** (most peaks). Verb: *summit*. Dry stone heaped on the top block, a pole with a white flag, a sign
-  with the peak's name and height, and a barrel holding the **Summit Register**, a writable book: a party takes it,
+- **Summit cairn** (most peaks). Verb: *summit*. Dry stone heaped in a tapering cone on the top block (steps round
+  each course, loose stones about it), a pole with a white flag, a sign on its face with the peak's name and height,
+  and a barrel at its foot holding the **Summit Register**, a writable book: a party takes it,
   signs it and puts it back for the next climbers. No other loot: the summit is the prize.
-- **Storm-watch** (broad summits). Verb: *call*. The Artificers read the sky from here: a plinth with a copper post
-  and a lightning rod, three pin footings 7 blocks out at 120 degrees and a fallen arc of one of its rings. It stands
+- **Storm-watch** (broad summits). Verb: *call*. The Artificers read the sky from here: a stepped dais with a copper
+  post and a lightning rod (3 over the top, as the siting assumes), paving out to three pin footings 7 blocks off at
+  120 degrees (oxidized copper under a grate, where the Orrery's storm pins strike), one ring of the old armillary
+  standing broken and half buried between two pins, and two stretches of wind-break wall 13 out, lee in the fight. It stands
   only on a summit that passes the Gale Orrery's test (most columns within 12 blocks no more than 3 below the top), so
   its rod is a ready place to hold up a Storm Lens in a thunderstorm (`docs/bosses/08-gale-orrery.md`). Thunderheads
   build readiest over summits (below), so a storm comes to it in a few minutes. Tried first on three summits in four;
