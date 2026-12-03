@@ -48,6 +48,21 @@ public final class MockPlayers {
         return player;
     }
 
+    /**
+     * Ends the 60 ticks of safety every joining player has, so a test can hurt them at once. Until then
+     * {@code ServerPlayer.hurt} returns before any damage event fires, and a test of what a hit does passes on nothing.
+     */
+    public static ServerPlayer vulnerable(ServerPlayer player) {
+        try {
+            java.lang.reflect.Field field = ServerPlayer.class.getDeclaredField("spawnInvulnerableTime");
+            field.setAccessible(true);
+            field.setInt(player, 0);
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException("ServerPlayer has no spawnInvulnerableTime field", e);
+        }
+        return player;
+    }
+
     /** Logs the player out again (logout events fire, the player list drops them). */
     public static void leave(ServerPlayer player) {
         player.getServer().getPlayerList().remove(player);
