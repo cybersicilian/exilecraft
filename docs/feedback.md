@@ -112,6 +112,8 @@ the creation sheet and in the Ledger (skills, Diary, bestiary, page labels). How
 | `Cue.glance(player, pos, Gauge, share, holds...)` | how far along | a brass dial over the block, filled to `share`, tinted by `Gauge` (HEAT, FILL, FUEL, WATER, PROGRESS...), the held item in its face |
 | `Cue.mark(player, pos)` | point at a spot | a silent dust puff (a kiln's unlined side, the cold hearth under a crucible) |
 | `Cue.done(level, pos)` / `Cue.took` / `Cue.burst` | it worked | shared sounds and motes for everyone near |
+| `Cue.made(level, pos, pieces, made)` / `Cue.made(level, pos, made)` | a station made something | the pieces lift from where they lay and gather over the block, then what they made pops up there, turns once and is gone (several burst outward), for everyone near. With no pieces (inputs from crates or storage) only the popup shows. Fletching table, grindstone, workshop table, appliances, Cook's Table; the stump has its own (`StumpRenderer`) |
+| `Worktop.preview(level, pos, stack)` | what a worktop would make | it floats over the block, turned to whoever looks, until the set changes (the fletching table's arrow) |
 | `Cue.stirred(level, pos)` | a vessel was stirred | a paddle-through-water slosh and splashes over it, for everyone near |
 | `Cue.spent(player)` | out of calories | the calorie bar shudders |
 | `Cue.of(tag)` | a ghost of "anything in this tag" | up to eight tag members, cycling |
