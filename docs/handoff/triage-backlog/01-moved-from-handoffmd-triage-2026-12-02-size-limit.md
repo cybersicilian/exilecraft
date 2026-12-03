@@ -2,6 +2,8 @@
 
 ## Moved from HANDOFF.md Triage (2026-12-02, size limit)
 
+- Agents (one game slot): [#1653](https://github.com/cybersicilian/exilecraft/issues/1653) small: boot a fresh world, `/exile_wilderness worldmap`, `tools/worldgen/biome_audit.py --check`, tune `slot_sharing`; done when before/after numbers are in docs/biome-expansion.md (best after #1673).
+- Agents (one game slot): [#1673](https://github.com/cybersicilian/exilecraft/issues/1673) small: test more heights up the column in `SeaShare.share`, then boot and export; done when an export reads 63 to 67% land by ball area, the Wake mostly land, the Foundry on land. Lever 1 (orientation per seed) is uncommitted in `.claude/worktrees/sphere-1673`, owner unknown.
 - Agents (one game slot): [#1637](https://github.com/cybersicilian/exilecraft/issues/1637) small: both geometry levers landed (77526e23, f3d2d163); lever 3 needs none. Two loaded benches disagree (numbers on the issue): rerun on a quiet machine, or Ian accepts about +9%.
 - Agents (one game slot): [#1659](https://github.com/cybersicilian/exilecraft/issues/1659) small: export a fresh world (`/exile_wilderness worldmap`, `tools/worldgen/biome_audit.py`); done when the ten ring biomes stand only on their `like` ground and none is a ghost. Best in #1653's boot.
 - Human (Ian): [#1391](https://github.com/cybersicilian/exilecraft/issues/1391) medium: the 2026-12-01 audit's calls (HV wires, machine upgrades, emeralds in treasure, chicken boxes, magnets, source gem, rose gold, duratium).
