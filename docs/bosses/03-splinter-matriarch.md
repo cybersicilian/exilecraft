@@ -1,7 +1,8 @@
 # The Splinter Matriarch
 
 **Rung / act / level band:** rung 2 / Act 2 (fought with Act 1 gear; boss level 12, drops item level 12 to 20).
-**Fight:** about 2.5 min, 2 phases (3 in Dissonant). **Status:** drafted (First wave, #13; nothing built).
+**Fight:** about 2.5 min, 2 phases (3 in Dissonant). **Status:** slice 1 built, not yet seen in a game (#2046):
+her look, the web, phase one's volley and drop-bite, snapping and Dropped; the rest is #2047 to #2050, the arena #13.
 **Signature verb:** unstring her: snap the pegs that hold her web, choosing which lanes she keeps, and snap the one
 she is riding to bring her down.
 
@@ -85,6 +86,51 @@ side view, standing                        hanging from a strand
   /  /  \   /   \  \    \                        \______/          core window down
 ```
 
+## As built (slice 1, 2026-12-03)
+
+- **Look:** `tools/textures/boss_drafts/splinter_matriarch_rig.py` writes her GeckoLib model, materials and choreography;
+  `bosses.py --only splinter_matriarch` paints her (`violet_chitin`, `shardglass` and Resonance ramps), bakes 18 clips
+  with their effects and cuts her crack map (her chitin splits along glowing Resonance lines, `geo_cracks.py`'s
+  `resonant` style). `pounce`/`land`, `spit` and `web_shot` are for the wall, jump, venom and web abilities. The
+  splinterling's model is built too, and her egg sac (`egg_sac`: a see-through gel sac, a glowing clutch, a cut silk
+  tether; `pulse` and `hatch`, bursting at 0.7 s). See her in the geo viewer:
+  `tools/textures/geo_viewer/?model=splinter_matriarch`.
+- **Hanging:** she hangs inverted, legs up to the strand, spires pointing down at the floor, her Splinter Core facing
+  the strand. The `hang` clip (the root turned over and lifted 3 blocks) plays on its own controller under every other
+  clip, and on her server hitboxes, so they hang with her. Dropped, she lies on her back and the core faces the sky.
+  (The sketch above draws the core under her; as built it is bared by dropping her, or from a high terrace.)
+- **Parts:** head, thorax and abdomen are one plain zone (`carapace`, cracking with her health); the core is a weak spot
+  (×2); each spire breaks at 4% of her health taken on it, and a spire lost is a shard fewer in every volley.
+- **Web:** `MatriarchWeb` lays six strands from rays at 6 and 10 blocks over her feet; a wall nearer than 5 blocks or
+  none within 16 gets a crystal post 3 blocks tall at 11 or 13 blocks out. Pegs are `StrandPegEntity` (6% of her
+  health, three crack stages, drawn as an amethyst cluster chipping down to a small bud); the low peg draws the strand.
+- **Classes:** `boss/matriarch/` `SplinterMatriarchEntity` (modes ARRIVE, RIDE, DROP, FLOOR, DROPPED, CLIMB),
+  `MatriarchRider` (crawl, knot, climb), `MatriarchAttacks`, `MatriarchWeb`, `StrandPegEntity`, `MatriarchShard`;
+  client `SplinterMatriarchGeoModel`, `StrandPegRenderer`. GameTests in `MatriarchGameTest`.
+
+Walls and strikes (2026-12-03, Ian's abilities: climbing, a jump, venom, web, eggs):
+
+- **Walls and ceiling:** with no strand standing she scrambles to a wall or the ceiling near her target (`SurfaceCrawl`,
+  `MatriarchWalls`), clings 4 to 7 s, then pounces or drops. Her model and hitboxes turn to the surface (`BodyTurn`,
+  applied by the renderer and `BossParts`); her legs plant by IK (`client/legs/LegIk`, `Gait`: a tetrapod gait, feet
+  found by raycast, stride 0.9). 8% of her health taken within 3 s knocks her off, and she falls onto her back.
+- **Pounce:** from a wall or the floor. A 22-tick tell (the crouch, and a 1.5-block ring where she will land), a leap
+  of 4 to 14 blocks; anyone in the ring takes 7 and a 1-block shove. She then stays on the floor for 2 s.
+- **Venom spit:** a 21-tick tell, then a glob from her head: 3 and 3 s of Poison on a hit, and a 2-block puddle for
+  6 s (Poison 2 s).
+- **Web shot:** a 21-tick tell, then a glob from her spinnerets that leaves a 2.5-block web patch for 8 s: Slowness II
+  while you stand in it. It slows and never roots.
+- **Brood** (the brood half of #2048): a 20-tick lay tell and an egg sac on the floor, at most 2 at once. Each hatches 3
+  splinterlings at 5 s, at most 6 alive, and 2 hits pop one. A splinterling has 10 health, bites for 1.5 and climbs
+  walls; its crystal is a weak spot, and each leg knocked off slows it.
+- **Classes:** `Surface`, `SurfaceCrawl`, `Leap`, `MatriarchWalls`, `MatriarchStrikes`, `MatriarchGlob`,
+  `MatriarchBody`, `EggSac`, `SplinterlingEntity`; client `MatriarchLegs`, `SplinterlingGeoModel`, `client/legs`.
+  Modes add WALL and LEAP; acts add LAY, POUNCE, LAND, SPIT and WEB_SHOT (events 75 to 79, 70 + the act's ordinal).
+
+- **Not yet:** phase two and the shatter (#2047); pluck, restring and ridges (#2048); arena rules, reset and
+  Resonance modes (#2049); drops, reveal scene and the peg's own model (#2050). Until #13 she is called by her egg or
+  `/summon` and strings her web where she stands.
+
 ## Animations
 
 Server-sent entity events (Frontier's numbers from 70) or synced data; every client sees the same tell on the same
@@ -103,7 +149,7 @@ tick.
 | lay | event 75 | 20 | abdomen dips, a sac on a silk drop |
 | crack | synced `CRACKING` | 20 | crack glow fades in over the body |
 | shatter | event 76 | 120 | at the knot: legs splay, cracks spread, burst at 120 |
-| reform | event 77 | 30 | parts scale 0 to 1 in order: legs, thorax, head, abdomen, spires |
+| reform | event 77 | 30 | the shatter run backwards: thorax, head and abdomen fly in tumbling along the burst's lines and lock low on the ground (by tick 9); the legs grow out folded, unfold front pair first and push her up, feet kept on the ground (ticks 9 to 21); the spires grow from their roots, she settles once and flicks her fangs; at rest by tick 29 |
 | restring | event 78 | 40 | spinnerets aim at a wall point, line fires at 40 |
 | death | vanilla 3 | 60 | legs curl in, spires snap off one at a time, core window dims |
 
@@ -179,7 +225,7 @@ walls, and they catch it there. The second story players tell is the first time 
 riding and she crashes into the middle of the group.
 
 Built from the shared split-pool primitive (her health shared with the fragments), the rail graph (routes home and
-their speeds) and the reform animation (scale keyframes, no new geometry).
+their speeds) and the reform animation (keyframes only, no new geometry).
 
 ## Difficulty and fairness
 

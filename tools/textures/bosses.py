@@ -36,6 +36,7 @@ ASSETS = os.path.join(HERE, "..", "..", "mods", "exile-frontier", "src", "main",
 # boss: the models its draft holds (the boss's own first), sharing its materials and animation file.
 BOSSES = {"slag_regent": ["slag_regent"], "gale_orrery": ["gale_orrery", "orrery_planet", "loose_storm"],
           "tolling_ring": ["tolling_ring", "tolling_bell"], "foundry_keeper": ["foundry_keeper"],
+          "splinter_matriarch": ["splinter_matriarch", "splinterling", "egg_sac"],
           "mossback_engine": ["mossback_engine"]}
 # (model, clip): factor every keyframe time is scaled by, for a drafted clip whose music was not the brief's. Clips
 # authored in a choreography (below) are written on their own beat and need none.
@@ -58,6 +59,9 @@ CRACKS = {
     # The Splinter Matriarch's brood (a PartedMob): the back crystal and every leg crack by their own hits, as
     # SplinterlingParts names them.
     "splinterling": {"zones": ["crystal"] + [f"leg_{s}{i}" for s in "lr" for i in range(1, 5)], "origins": ["body", "head"]},
+    # The Splinter Core and the five spires crack by their own hits; her chitin splits along glowing Resonance lines.
+    "splinter_matriarch": {"zones": ["core", "spire_a", "spire_b1", "spire_b2", "spire_c1", "spire_c2"],
+                           "origins": ["thorax", "abdomen", "head", "leg_l2_femur", "leg_r3_femur"]},
 }
 # ``--only BOSS``: write just these bosses, so one boss's session never writes another's half-done drafts.
 ONLY: list[str] = []

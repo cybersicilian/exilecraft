@@ -26,7 +26,7 @@ Status: **built** = a fight exists in `mods/exile-frontier/.../boss/` (models on
 | --- | --- | --- | --- | --- | --- |
 | 1 | The Tolling Ring | built | Be off the ground on the beat: jump the toll, stay down for the Hush | Bronze bell chandelier, 6 blocks, multipart bells | [01](01-tolling-ring.md) |
 | 1b *side* | The Ooze Regent | drafted (#55) | Go inside: dive into the gel to strike its regulator, out before it clenches | Stepped sky-blue gel mound, brass heart, 4 blocks | [02](02-ooze-regent.md) |
-| 2 | The Splinter Matriarch | drafted (#13) | Unstring her: snap web pegs to choose her lanes, snap her strand to drop her | Ink-violet crystal spider, 5 blocks, multipart | [03](03-splinter-matriarch.md) |
+| 2 | The Splinter Matriarch | slice 1 built (#2046; arena #13) | Unstring her: snap web pegs to choose her lanes, snap her strand to drop her | Ink-violet crystal spider, 5 blocks, multipart | [03](03-splinter-matriarch.md) |
 | 2 *side* | The Thrummother | drafted (#53) | Read her dance: spoke and buzz count say where the swarm lands | Comb-crusted queen bee, 5.4 blocks long | [04](04-thrummother.md) |
 | 3 | The Mossback Engine | drafted (#13); model built | Lead its burrow: plough out the cogvines and break it on the piers' footings | Create-cased brass pill bug, 6.1 blocks, that curls into a drill wheel and tunnels | [05](05-mossback-engine.md) |
 | 4 | The Foundry Keeper | built | Quench it: lure it white-hot under a sluice | Tall grey cast-iron caster carrying a fireclay crucible, 4.1 blocks | [06](06-foundry-keeper.md) |

@@ -458,7 +458,7 @@ public final class BossParts {
             return;
         }
         Vec3 local = player.getAbsolutePartPosition(part.bone() + BedrockRig.CENTRE).scale(spec.scale());
-        Vec3 off = new Vec3(-local.x, local.y, -local.z).yRot(-yaw);
+        Vec3 off = BodyTurn.apply(boss, new Vec3(-local.x, local.y, -local.z).yRot(-yaw), 1.0F); // on a wall: turned
         part.setPos(boss.getX() + off.x, boss.getY() + off.y - part.getBbHeight() / 2, boss.getZ() + off.z);
         part.setYRot(boss.getYRot());
     }
@@ -482,7 +482,7 @@ public final class BossParts {
         probe.tick(); // clears the last pose
         Vec3 local = probe.getAbsolutePartPosition(bone + BedrockRig.CENTRE).scale(spec.scale());
         probe.stopAnimation(clip);
-        Vec3 off = new Vec3(-local.x, local.y, -local.z).yRot(-boss.yBodyRot * Mth.DEG_TO_RAD); // as place() puts it
+        Vec3 off = BodyTurn.apply(boss, new Vec3(-local.x, local.y, -local.z).yRot(-boss.yBodyRot * Mth.DEG_TO_RAD), 1.0F); // as place()
         return boss.position().add(off);
     }
 

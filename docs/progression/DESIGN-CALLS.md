@@ -6604,3 +6604,23 @@ Ian: "let's do the tolling bell." The Ring follows the Slag Regent and the Gale 
 4. **Sizes follow the plan:** the Ring's box 1.4 × 2.8 (hub and tenor), the loose bell's 0.9 × 1.5.
 5. **Known mismatch:** during a toll the server's bell hitboxes carry the idle sway (±6°) on top of the swing, since
    the server sums clips and GeckoLib lets the later controller win. Under a block at the bell's lip; left as is.
+
+## The Splinter Matriarch, slice 1 ([#2046](https://github.com/cybersicilian/exilecraft/issues/2046), 2026-12-03)
+
+Ian: "let's start working on the splinter matriarch as well". Her plan (docs/bosses/03-splinter-matriarch.md) leaves
+these open; defaults taken, change what doesn't fit:
+
+1. **She hangs inverted**, as a spider under a line does: legs up to the strand, spires pointing at the floor, the
+   Splinter Core facing the strand. The sketch drew the core under her; as built it is bared by dropping her (she lands
+   on her back) or seen from a high terrace, which makes snapping her strand the way to her weak spot.
+2. **Her spires are her volley's shards**: five spires, five shards, and each spire breaks at 4% of her health taken
+   on it (the Ring's bell share, a little under), so breaking spires is a second, slower way to blunt the volley.
+3. **Her chitin is one plain zone**; only the core (×2) and the spires are parts of their own. Her chitin cracks with
+   her health along glowing Resonance lines (a `resonant` crack style beside the molten and glass ones).
+4. **She works anywhere until #13**: her egg or `/summon` calls her, and she strings her web where she stands, pegs into
+   whatever walls rays from her find and onto crystal posts where none are near (the plan's "if the walls are gone").
+   Posts are part of the peg (drawn, not placed blocks), so she never leaves blocks behind.
+5. **Health 360** before party and level scaling (the Ring is 320, rung 1); her shards 3.5, her drop-bite 8.5, her
+   bite 6, by the plan's shares of an on-band player's health. Tuning is data later (#2049).
+6. **Slice 1 is phase one without pluck, brood or restring**, and no phase change at half health: the rest is #2047
+   and #2048. Her loot table is empty until her drops exist (#2050).

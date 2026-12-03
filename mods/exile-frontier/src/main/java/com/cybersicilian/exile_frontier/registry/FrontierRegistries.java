@@ -11,6 +11,12 @@ import com.cybersicilian.exile_frontier.boss.GaleOrreryEntity;
 import com.cybersicilian.exile_frontier.boss.LooseStormEntity;
 import com.cybersicilian.exile_frontier.boss.OrreryPlanetEntity;
 import com.cybersicilian.exile_frontier.boss.StormLensItem;
+import com.cybersicilian.exile_frontier.boss.matriarch.EggSac;
+import com.cybersicilian.exile_frontier.boss.matriarch.MatriarchGlob;
+import com.cybersicilian.exile_frontier.boss.matriarch.MatriarchShard;
+import com.cybersicilian.exile_frontier.boss.matriarch.SplinterMatriarchEntity;
+import com.cybersicilian.exile_frontier.boss.matriarch.SplinterlingEntity;
+import com.cybersicilian.exile_frontier.boss.matriarch.StrandPegEntity;
 import com.cybersicilian.exile_frontier.boss.TollingBellEntity;
 import com.cybersicilian.exile_frontier.boss.TollingRingEntity;
 import com.cybersicilian.exile_frontier.boss.omen.BossOmenBlock;
@@ -87,6 +93,27 @@ public final class FrontierRegistries {
             () -> EntityType.Builder.<LooseStormEntity>of(LooseStormEntity::new, MobCategory.MISC)
                     .sized(3.5F, 1.75F).fireImmune().noSave().clientTrackingRange(10).updateInterval(2)
                     .build(ExileFrontier.MOD_ID + ":loose_storm"));
+    // The Splinter Matriarch (rung 2, docs/bosses/03-splinter-matriarch.md), the pegs of her web and her spires' shards.
+    public static final DeferredHolder<EntityType<?>, EntityType<SplinterMatriarchEntity>> SPLINTER_MATRIARCH = ENTITIES.register("splinter_matriarch",
+            () -> EntityType.Builder.<SplinterMatriarchEntity>of(SplinterMatriarchEntity::new, MobCategory.MONSTER)
+                    .sized(2.0F, 1.5F).clientTrackingRange(12).build(ExileFrontier.MOD_ID + ":splinter_matriarch"));
+    public static final DeferredHolder<EntityType<?>, EntityType<StrandPegEntity>> STRAND_PEG = ENTITIES.register("strand_peg",
+            () -> EntityType.Builder.<StrandPegEntity>of(StrandPegEntity::new, MobCategory.MISC)
+                    .sized(StrandPegEntity.SIZE, StrandPegEntity.SIZE).fireImmune().noSummon().clientTrackingRange(12)
+                    .updateInterval(20).build(ExileFrontier.MOD_ID + ":strand_peg"));
+    public static final DeferredHolder<EntityType<?>, EntityType<MatriarchShard>> MATRIARCH_SHARD = ENTITIES.register("matriarch_shard",
+            () -> EntityType.Builder.<MatriarchShard>of(MatriarchShard::new, MobCategory.MISC)
+                    .sized(0.3F, 0.3F).fireImmune().clientTrackingRange(8).updateInterval(5).build(ExileFrontier.MOD_ID + ":matriarch_shard"));
+    // Her venom and web globs, her egg sacs and the splinterlings that hatch from them.
+    public static final DeferredHolder<EntityType<?>, EntityType<MatriarchGlob>> MATRIARCH_GLOB = ENTITIES.register("matriarch_glob",
+            () -> EntityType.Builder.<MatriarchGlob>of(MatriarchGlob::new, MobCategory.MISC)
+                    .sized(0.4F, 0.4F).clientTrackingRange(8).updateInterval(5).build(ExileFrontier.MOD_ID + ":matriarch_glob"));
+    public static final DeferredHolder<EntityType<?>, EntityType<EggSac>> EGG_SAC = ENTITIES.register("egg_sac",
+            () -> EntityType.Builder.<EggSac>of(EggSac::new, MobCategory.MISC)
+                    .sized(0.5F, 0.65F).noSummon().clientTrackingRange(10).build(ExileFrontier.MOD_ID + ":egg_sac"));
+    public static final DeferredHolder<EntityType<?>, EntityType<SplinterlingEntity>> SPLINTERLING = ENTITIES.register("splinterling",
+            () -> EntityType.Builder.<SplinterlingEntity>of(SplinterlingEntity::new, MobCategory.MONSTER)
+                    .sized(0.7F, 0.45F).clientTrackingRange(8).build(ExileFrontier.MOD_ID + ":splinterling"));
     /** A parted mob's part hitbox (boss/parts, #890): Monster Expansion's part entity, sized per part, sent every tick, never saved. */
     public static final DeferredHolder<EntityType<?>, EntityType<com.cybersicilian.exile_frontier.boss.parts.BossPartEntity<?>>> BOSS_PART =
             ENTITIES.register("boss_part", () -> EntityType.Builder.<com.cybersicilian.exile_frontier.boss.parts.BossPartEntity<?>>of(
@@ -392,6 +419,9 @@ public final class FrontierRegistries {
     public static final DeferredItem<Item> FOUNDRY_KEEPER_SPAWN_EGG = ITEMS.registerItem("foundry_keeper_spawn_egg",
             p -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(FOUNDRY_KEEPER, 0x5d6066, 0xb87333, p),
             new Item.Properties());
+    public static final DeferredItem<Item> SPLINTER_MATRIARCH_SPAWN_EGG = ITEMS.registerItem("splinter_matriarch_spawn_egg",
+            p -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(SPLINTER_MATRIARCH, 0x241b36, 0xb9a9e6, p),
+            new Item.Properties());
     public static final DeferredItem<Item> SLAG_REGENT_SPAWN_EGG = ITEMS.registerItem("slag_regent_spawn_egg",
             p -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(SLAG_REGENT, 0x3a2a24, 0xff7a1a, p),
             new Item.Properties());
@@ -405,6 +435,7 @@ public final class FrontierRegistries {
                 List.of(KINDLED_CRUCIBLE, REGENTS_EMBER, CINDERITE_INGOT, SLAG_REGENT_SPAWN_EGG)
                         .forEach(i -> out.accept(i.get()));
                 List.of(STORM_LENS, ORRERY_GIMBAL, GALE_ORRERY_SPAWN_EGG).forEach(i -> out.accept(i.get()));
+                out.accept(SPLINTER_MATRIARCH_SPAWN_EGG.get());
                 // An omen for each boss with a summon clip (docs/bosses/README.md § Boss omens).
                 List.of(TOLLING_RING, FOUNDRY_KEEPER, SLAG_REGENT, GALE_ORRERY)
                         .forEach(b -> out.accept(BossOmenBlock.stack(b.get())));
