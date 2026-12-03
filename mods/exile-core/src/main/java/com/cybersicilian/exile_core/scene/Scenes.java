@@ -143,8 +143,13 @@ public final class Scenes {
             boolean shortForm = len < entry.spec().length();
             if (!ToClient.send(p, new Play(id, entry.json(), anchor, shortForm))) continue;
             markSeen(p, id);
-            HELD.merge(p.getUUID(), now + len, Math::max);
             longest = Math.max(longest, len);
+        }
+        // The fight resumes as a group, not when an individual short form ends or their view is skipped.
+        // This also protects audience members whose seen form has no camera view.
+        if (longest > 0) {
+            long until = now + longest;
+            for (ServerPlayer p : audience) HELD.merge(p.getUUID(), until, Math::max);
         }
         if (onEnd != null) ENDINGS.add(Map.entry(Math.max(now, 0) + longest, onEnd));
         return longest;
@@ -215,12 +220,15 @@ public final class Scenes {
     private static void tick(MinecraftServer server) {
         long now = server.getTickCount();
         HELD.values().removeIf(until -> until <= now);
+        List<Runnable> due = new ArrayList<>();
         for (Iterator<Map.Entry<Long, Runnable>> it = ENDINGS.iterator(); it.hasNext(); ) {
             Map.Entry<Long, Runnable> end = it.next();
             if (end.getKey() > now) continue;
             it.remove();
-            end.getValue().run();
+            due.add(end.getValue());
         }
+        // A callback may start another scene and append its own ending.
+        due.forEach(Runnable::run);
         if (now % 10 != 0 || WAITING.isEmpty()) return;
         for (Iterator<Map.Entry<UUID, List<Waiting>>> it = WAITING.entrySet().iterator(); it.hasNext(); ) {
             Map.Entry<UUID, List<Waiting>> e = it.next();
@@ -231,13 +239,13 @@ public final class Scenes {
             }
             Waiting w = e.getValue().get(0);
             SceneTable.Entry entry = SceneTable.INSTANCE.get(w.id());
-            if (entry != null && safe(p, entry.spec().needsSky())) {
+            if (entry == null || now >= w.until()) {
+                e.getValue().remove(0);
+                w.started().accept(p, false);
+            } else if (safe(p, entry.spec().needsSky())) {
                 e.getValue().remove(0);
                 boolean played = play(w.id(), w.anchor().apply(p), List.of(p), null) > 0;
                 w.started().accept(p, played);
-            } else if (entry == null || now >= w.until()) {
-                e.getValue().remove(0);
-                w.started().accept(p, false);
             }
         }
     }

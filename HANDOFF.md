@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2026-12-03: **Scene player [#1255](https://github.com/cybersicilian/exilecraft/issues/1255) remains incomplete.** Existing camera math and playback predate this pass. Group audiences now remain held through the longest view, end callbacks can schedule another scene safely, and safe waits expire before starting. These edits have not compiled or run: the sandbox denied the shared build queue and Gradle wrapper lock. The missing contract, replay and acceptance steps are in [the scene-player plan](docs/scene-player-1255-acceptance.md); do not treat source inspection as playback or GameTest acceptance.
+
 2026-12-03: **The Acts 0-3 advancements are walked in game ([#1251](https://github.com/cybersicilian/exilecraft/issues/1251)); not yet seen in a client.** Frontier's GameTest server (`FrontierWayfinderGameTest`, 595baf5c) runs the Wayfinder walk over Landfall and Acts 1-3: a player who only does what it names finishes each act's required nodes and opens Act 4, and every loaded node shows in the tree. It found two nodes loading with no display, now fixed: Act 2's Fruit Graft (a Dynamic Trees seed icon, now `exists`-conditioned; check_ids flags such icons) and Act 4's sealed stair (a gate block with no item, now chiseled Foundry stone). The client look stays Ian's, in the playtest (Ian, 3 Dec: "No running the client").
 
 2026-12-03: #1745 was split into seven client-acceptance issues, [#1931](https://github.com/cybersicilian/exilecraft/issues/1931)–[#1937](https://github.com/cybersicilian/exilecraft/issues/1937). No checks were observed: this session's sandbox denied the Gradle wrapper lock before launch, and no Minecraft window was available.
