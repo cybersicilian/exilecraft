@@ -57,10 +57,13 @@ public enum LandmarkKind {
 
     // The Welkin's summits (docs/welkin.md, "Summits"): sited on a great peak's top by their structure's "summit"
     // field and titled with the peak's own name from the overworld's geography.
-    /** A climbers' cairn with its flag, its register and a sign: the peak's name and height. */
-    SUMMIT_CAIRN("summit_cairn", LandmarkNames.Culture.SETTLER, List.of("%s Cairn"), 3, 8, 6, 0, SummitBuilders::cairn),
-    /** The Artificers' storm-watch on a summit broad enough to hold the Gale Orrery: its rod and the pins' footings. */
-    STORM_WATCH("storm_watch", LandmarkNames.Culture.ARTIFICER, List.of("Storm-Watch of %s", "%s Storm-Watch"), 8, 12, 4, 0,
+    /** A climbers' cairn, a tapering heap with its flag, its register and a sign: the peak's name and height. */
+    SUMMIT_CAIRN("summit_cairn", LandmarkNames.Culture.SETTLER, List.of("%s Cairn"), 6, 10, 9, 0, SummitBuilders::cairn),
+    /**
+     * The Artificers' storm-watch on a summit broad enough to hold the Gale Orrery: its rod on a dais, the pins'
+     * footings, a fallen armillary ring and wind-breaks.
+     */
+    STORM_WATCH("storm_watch", LandmarkNames.Culture.ARTIFICER, List.of("Storm-Watch of %s", "%s Storm-Watch"), 16, 16, 8, 0,
             SummitBuilders::stormWatch);
 
     /**
