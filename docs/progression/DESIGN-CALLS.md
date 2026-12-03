@@ -6121,9 +6121,9 @@ Calls made with defaults; the look (2) and the light (1) went to Ian on one card
 
 Ian: "The area around the Sunken Foundry should have some lore and world design to really build it up, and it should
 be it's own privileged location - "Grove of Einhar"". Design and lore: [docs/grove-of-einhar.md](../grove-of-einhar.md).
-Defaults taken (README rule 10); the ones marked *Ian's* are his to change.
+Defaults taken (README rule 10). Ian kept both of his (1 and 7) on 2 Dec: "Keep both".
 
-1. **Who Einhar is** (*Ian's*): the order's last woodward, who kept the coppice that fed the bell furnaces charcoal and
+1. **Who Einhar is** (*Ian's*, kept): the order's last woodward, who kept the coppice that fed the bell furnaces charcoal and
    planted oaks for bell frames not yet cast; buried under his first oak in the autumn of year 59, the wood named for
    him. Chosen because a bell foundry runs on charcoal, the Wake Road already reads as a cart road, and it gives the
    Wake Hall's grass-and-trees door (#213) an in-world reason: he left the near cant uncut for whoever came out.
@@ -6143,7 +6143,7 @@ Defaults taken (README rule 10); the ones marked *Ian's* are his to change.
    block, mechanic or menu.
 6. **The Chronicle carries the burial** as a canon line on a fixed day (`record_einhar_buried`), drawn from no dice, so
    every seed's generated history is unchanged.
-7. **No sanctuary** (*Ian's*): hostile mobs spawn in the Grove as anywhere in the Wake; the first nights stay as they
+7. **No sanctuary** (*Ian's*, kept): hostile mobs spawn in the Grove as anywhere in the Wake; the first nights stay as they
    were.
 8. New worlds only, as for the Foundry: an existing world keeps its centre (the name and tag work there at once, the
    biome only in chunks not yet generated).
