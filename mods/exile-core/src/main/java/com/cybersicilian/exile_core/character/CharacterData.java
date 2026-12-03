@@ -105,7 +105,7 @@ public final class CharacterData implements INBTSerializable<CompoundTag> {
         look = face.look();
     }
 
-    private static CompoundTag lookTag(Appearance a) {
+    static CompoundTag lookTag(Appearance a) {
         CompoundTag t = new CompoundTag();
         t.putBoolean("slender", a.slender());
         t.putString("tone", a.tone());
