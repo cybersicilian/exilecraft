@@ -5125,5 +5125,20 @@
   "exile_core.adv.spellcraft.tome": "A tome",
   "exile_core.adv.spellcraft.tome.desc": "Scrolls burn up when read. Bound into a book, a spell would stay with me.",
   "exile_core.adv.spellcraft.ward_ring": "A ward ring",
-  "exile_core.adv.spellcraft.ward_ring.desc": "A band of metal etched with a ward. Worn, it would turn the cold, or the poison, before it reaches me."
+  "exile_core.adv.spellcraft.ward_ring.desc": "A band of metal etched with a ward. Worn, it would turn the cold, or the poison, before it reaches me.",
+  "entity.exile_core.wheelbarrow": "Wheelbarrow",
+  "item.exile_core.wheelbarrow": "Wheelbarrow",
+  "item.exile_core.wheelbarrow.of": "%s Wheelbarrow",
+  "item_text.exile_core.wheelbarrow.does": "Carries blocks, which chests won't. Push it with the cart key; sneak-use it at a stockpile to tip the load onto the piles and into the chests.",
+  "exile_core.wood.oak": "Oak",
+  "exile_core.wood.spruce": "Spruce",
+  "exile_core.wood.birch": "Birch",
+  "exile_core.wood.jungle": "Jungle",
+  "exile_core.wood.acacia": "Acacia",
+  "exile_core.wood.cherry": "Cherry",
+  "exile_core.wood.dark_oak": "Dark Oak",
+  "exile_core.wood.mangrove": "Mangrove",
+  "exile_core.wood.bamboo": "Bamboo",
+  "exile_core.wood.crimson": "Crimson",
+  "exile_core.wood.warped": "Warped"
 }

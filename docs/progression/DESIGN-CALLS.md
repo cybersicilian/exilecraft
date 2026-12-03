@@ -5905,3 +5905,21 @@ defaults (design: `docs/welkin.md`, "What stands on the islands" and "Summits"):
    Dec: any built room is the refuge).
 8. **Old islands keep their aerie** (the plan is saved whole); the new kinds appear in chunks generated from now on.
    Not yet seen in a client: #1635 (islands) and #1672 (summits).
+
+## Wheelbarrows and carts in towns (2026-12-02)
+
+Ian, 2 Dec: "add basic vehicles like carts and wheelbarrows please, especially in towns". Calls made with defaults
+(`families/vehicles.md` § Wheelbarrows and town yards):
+
+1. **The wheelbarrow is a vehicle, not a block**, on AstikorCarts' drawn-vehicle physics (one mod per job: Astikor
+   already draws the carts), pushed ahead rather than pulled. Act 0, Construction 1, one wheel; eleven woods on one item.
+2. **Its one verb is the tip**: it takes blocks, which chests refuse, and sneak-use at a stockpile shelves the load onto
+   the piles and into their chests. The hand cart hauls more; only the barrow unloads itself.
+3. **Nearby storage is an entity tag** (`#exile_core:mobile_storage`), so new carts join by data.
+4. **Towns park a yard per tier, once**: 1 barrow and 1 hand cart in a hamlet up to 4, 2, 2 supply carts and an animal
+   cart in a city, in the local wood, out of players' sight. Finite (rule 5): never refilled, a taken cart is gone.
+5. **Six trades wheel barrows to work** (farmer, gardener, mason, miner, builder, woodcutter), from data
+   (`workplaces` `"vehicle"`). The barrows carry nothing, so a yard is never a free load of goods.
+6. **Not taken now:** townsfolk drawing hand and supply carts (#1859), a taken yard cart counting as theft (#1860),
+   and cutting Meadow's static wheelbarrow block (#1861; its generated files were open in another session). Not yet
+   seen in a client: #1858.
