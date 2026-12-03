@@ -133,8 +133,15 @@ The client gets only the creatures the player has studied by name; the rest of t
   creature is `studies_per_kill` studies (default 1); the sketching kit (use on a creature in sight, within
   `sketch_reach`) is one study without killing, then `sketch_cooldown_ticks`, and wears out (64 uses).
 - **Catching** a critter whole is one study too (#414): an item in `#exile_core:critter_catchers` (Supplementaries'
-  jar and cage, the water bucket for fish, axolotls and tadpoles) used on a creature that is then taken, not killed
-  (`bestiary/CritterCatch`). A mod's net or trap joins by the tag.
+  jar and cage, the water bucket for fish, axolotls and tadpoles, Bok's butterfly nets) used on a creature that is
+  then taken, not killed (`bestiary/CritterCatch`). A mod's net or trap joins by the tag.
+- **The butterfly net catches every critter** (Ian, 2026-12-02; `critters/CritterNet`): an empty net in
+  `#exile_core:critter_nets` swung at any creature whose page is `kind: critter` takes it whole. Bok's own
+  butterflies still go into Bok's per-species nets (the net's own catch goes first); anything else becomes
+  `exile_core:netted_critter`, Bok's full net holding the creature as it was saved. Using it lets the critter go
+  ahead of you and gives the empty net back; with a jar, cage or water bucket in the other hand the critter goes
+  straight into it (one study, not two). A plain net burns on a creature that doesn't burn (Bok's burnt net); a net
+  in `#exile_core:fireproof_critter_nets` holds it. Someone else's tamed critter can't be netted.
 - **Foods are found by offering them** (`bestiary/Diet`): a creature's foods are the items it breeds on
   or follows (read with its traits). A player learns one by using it on the creature or when the creature comes to it
   in hand; each new one is a study, so a page can be filled by husbandry. The page shows the known foods and a `?` for

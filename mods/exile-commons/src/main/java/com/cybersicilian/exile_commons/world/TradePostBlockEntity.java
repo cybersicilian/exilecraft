@@ -1,5 +1,12 @@
 package com.cybersicilian.exile_commons.world;
 
+import net.minecraft.world.level.block.Block;
+import net.minecraft.util.Mth;
+import java.util.List;
+import java.util.ArrayList;
+import com.cybersicilian.exile_core.part.Shows;
+import com.cybersicilian.exile_core.part.PartState;
+import com.cybersicilian.exile_core.part.Moves;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_commons.economy.Coins;
 import com.cybersicilian.exile_commons.economy.Commodity;
@@ -17,8 +24,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
-/** A physical buffer for factory goods and their coin proceeds. */
-public final class TradePostBlockEntity extends BlockEntity implements KeepsState {
+/** A physical buffer for factory goods and their coin proceeds, shown in its tray and dish and weighed on its beam. */
+public final class TradePostBlockEntity extends BlockEntity implements KeepsState, Moves, Shows {
     @Override
     public java.util.Set<String> spilledKeys() { return java.util.Set.of("inventory"); }
 
@@ -33,11 +40,60 @@ public final class TradePostBlockEntity extends BlockEntity implements KeepsStat
         }
     };
 
+    private final PartState parts = new PartState(1);
+
     public TradePostBlockEntity(BlockPos pos, BlockState state) {
         super(CommonsRegistries.TRADE_POST_ENTITY.get(), pos, state);
     }
 
     public IItemHandler items() { return inventory; }
+
+    /** Everything in one slot, by hand. */
+    ItemStack take(int slot) {
+        ItemStack got = inventory.getStackInSlot(slot).copy();
+        inventory.setStackInSlot(slot, ItemStack.EMPTY);
+        return got;
+    }
+
+    @Override
+    public PartState parts() { return parts; }
+
+    /** The beam: level at 0.5, down on the goods' side toward 0, on the dish's toward 1. */
+    @Override
+    public float want(int part) {
+        int coins = 0;
+        for (int i = 1; i < inventory.getSlots(); i++) coins += inventory.getStackInSlot(i).getCount();
+        return Mth.clamp(0.5f + 0.5f * (coins / 100f - inventory.getStackInSlot(0).getCount() / 64f), 0, 1);
+    }
+
+    @Override
+    public List<Shown> shown() {
+        List<Shown> out = new ArrayList<>();
+        out.add(new Shown(inventory.getStackInSlot(0), 5.5f, 9.8f, 4.5f, 90, 0, 0, 0.4f));
+        for (int i = 1; i < inventory.getSlots(); i++) {
+            out.add(new Shown(inventory.getStackInSlot(i), 11 + (i - 1) % 2 * 2, 9.7f + 0.3f * ((i - 1) / 2), 6.2f + (i - 1) % 2 * 1.2f,
+                    90, 40 * i, 0, 0.3f));
+        }
+        return out;
+    }
+
+    @Override
+    public void setChanged() {
+        super.setChanged();
+        if (level != null && !level.isClientSide()) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        CompoundTag tag = new CompoundTag();
+        saveAdditional(tag, registries);
+        return tag;
+    }
+
+    @Override
+    public net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> getUpdatePacket() {
+        return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);
+    }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, TradePostBlockEntity post) {
         if (!(level instanceof ServerLevel server) || level.getGameTime() % 20 != 0) return;

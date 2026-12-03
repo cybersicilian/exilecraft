@@ -128,7 +128,7 @@ public final class Shop {
         ItemStack in = pay.getItem();
         if (!in.isEmpty() && !ItemStack.isSameItemSameComponents(in, price)) return;
         int short_ = Math.min(price.getCount(), price.getMaxStackSize()) - in.getCount();
-        if (short_ <= 0 || Purse.balance(player) < short_ * each || !Purse.take(player, short_ * each)) return;
+        if (short_ <= 0 || Purse.spendable(player) < short_ * each || !Purse.take(player, short_ * each)) return;
         pay.set(in.isEmpty() ? price.copyWithCount(short_) : in.copyWithCount(in.getCount() + short_));
     }
 

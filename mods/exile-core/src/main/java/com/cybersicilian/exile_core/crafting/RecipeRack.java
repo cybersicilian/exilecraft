@@ -282,7 +282,7 @@ public final class RecipeRack {
     }
 
     /**
-     * The player's own inventory, then every container within the station's reach (grown by the storage ladder,
+     * The player's own inventory, then the station's own shelf, then every container within the station's reach (grown by the storage ladder,
      * {@code NearbyReach}) and, at a stump or workbench in a carpenter's shop, every shelf of the shop
      * ({@link StationRooms}: the carpenter's shop, #1187; the Arcana study, #1185), each once (a double chest once), then the
      * packs of pack animals within it, then the stockpiles there, top layer first (#270): the same storage
@@ -296,6 +296,8 @@ public final class RecipeRack {
                 com.cybersicilian.exile_core.storage.nearby.NearbyReach.INSTANCE.at(level, pos));
         List<IItemHandler> out = new ArrayList<>();
         out.add(new PlayerMainInvWrapper(player.getInventory()));
+        IItemHandler own = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, null);   // a bench's shelf
+        if (own != null) out.add(own);
         Set<BlockPos> places = new LinkedHashSet<>();
         for (BlockPos q : BlockPos.betweenClosed(pos.offset(-reach, -reach, -reach), pos.offset(reach, reach, reach))) {
             if (!q.equals(pos) && level.getBlockEntity(q) != null) places.add(q.immutable());

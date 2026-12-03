@@ -149,10 +149,16 @@ final class LensClient {
                 createWorld(mc);
                 return;
             }
-            if (autoWorldRequested && !autoTourStarted && mc.player != null && mc.level != null && mc.screen == null) {
-                autoTourStarted = true;
-                start(autoTour);
-                waitTicks = 400; // the first chunks around spawn take longest
+            if (autoWorldRequested && !autoTourStarted && mc.player != null && mc.level != null) {
+                if (mc.screen != null && !(mc.screen instanceof PauseScreen)) {
+                    ExileLens.LOGGER.info("Exile Lens: closing {} before the tour", mc.screen.getClass().getName());
+                    mc.setScreen(null);
+                }
+                if (mc.screen == null) {
+                    autoTourStarted = true;
+                    start(autoTour);
+                    waitTicks = 400; // the first chunks around spawn take longest
+                }
             }
         }
         if (tourName == null || mc.player == null) {

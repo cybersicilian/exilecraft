@@ -1,7 +1,8 @@
 {
   "variants": {
-    "": {
-      "model": "exile_commons:block/charter"
-    }
+    "facing=north": {"model": "exile_commons:block/charter"},
+    "facing=east": {"model": "exile_commons:block/charter", "y": 90},
+    "facing=south": {"model": "exile_commons:block/charter", "y": 180},
+    "facing=west": {"model": "exile_commons:block/charter", "y": 270}
   }
 }

@@ -34,7 +34,7 @@ public final class DefenseRegistry {
     public static final DeferredItem<BlockItem> ARROW_TURRET_ITEM = ITEMS.registerSimpleBlockItem(ARROW_TURRET);
     public static final DeferredBlock<TurretBlock> FIRE_CONTROL = BLOCKS.registerBlock("fire_control",
             p -> new TurretBlock(TurretBlock.Kind.CANNON, p), BlockBehaviour.Properties.of().mapColor(MapColor.METAL)
-                    .strength(3.5f).sound(SoundType.METAL).requiresCorrectToolForDrops());
+                    .strength(3.5f).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion());
     public static final DeferredItem<BlockItem> FIRE_CONTROL_ITEM = ITEMS.registerSimpleBlockItem(FIRE_CONTROL);
     /** Fires coins from the containers touching it (#505); its shot comes from Exile Commons ({@link CoinLauncher#install}). */
     public static final DeferredBlock<TurretBlock> COIN_TURRET = BLOCKS.registerBlock("coin_turret",

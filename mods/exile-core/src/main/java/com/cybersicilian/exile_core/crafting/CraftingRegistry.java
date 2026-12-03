@@ -129,6 +129,10 @@ public final class CraftingRegistry {
         ITEMS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
         COMPONENTS.register(modBus);
+        // a bench's shelf is a container like any other: the rack, hoppers, funnels and nearby storage reach it
+        modBus.addListener((net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent e) -> e.registerBlockEntity(
+                net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK, STUMP_BE.get(),
+                (be, side) -> be.shelf() == null ? null : new net.neoforged.neoforge.items.wrapper.InvWrapper(be.shelf())));
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() != CreativeModeTabs.FUNCTIONAL_BLOCKS) return;
             for (DeferredItem<BlockItem> item : STUMP_ITEMS.values()) e.accept(item.get());
@@ -142,7 +146,7 @@ public final class CraftingRegistry {
                         (msg, ctx) -> ctx.enqueueWork(() -> {
                             if (ctx.player() instanceof ServerPlayer sp) RecipeRack.pick(sp, msg);
                         })));
-        modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> { e.register(RecipeRackGameTest.class); e.register(BigGridGameTest.class); e.register(StationCoverageGameTest.class); e.register(com.cybersicilian.exile_core.crafting.rules.RecipeRulesGameTest.class); });
+        modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> { e.register(RecipeRackGameTest.class); e.register(BigGridGameTest.class); e.register(StationCoverageGameTest.class); e.register(BenchShelfGameTest.class); e.register(com.cybersicilian.exile_core.crafting.rules.RecipeRulesGameTest.class); });
         NeoForge.EVENT_BUS.register(new CraftingEvents());
         IngredientSwaps.register(NeoForge.EVENT_BUS);
         RoleMaterials.init(modBus);

@@ -29,6 +29,36 @@ Ian, 1 Dec 2026: claims and standing are per character, like the body.
 Every such key is `Characters.id(player)`, resolved back with `Characters.awake(server, id)`. The first character's id
 is the account UUID, so everything keyed by UUID before characters existed stays with the first sleeper.
 
+## The door (choosing at the world and server lists)
+
+Ian, 2 Dec 2026 (#1844): "On each save or server, I should have 3 character slots - so instead of clicking on the world
+or server, I click on a character (or create a new one!)".
+
+The world list and the server list show, under each save's or server's own lines, the account's slots there: one card
+per slot (`exileSleepers`, default 3) with the character's face, name and level, and an empty slot as **New character**.
+A click on a card joins as that character, so the save or server needs no click of its own. The one awake last has a
+gold frame; the play arrow, a double click and the screen's join button still join as them. A card's tooltip names
+the species and background and when it was last awake.
+
+- A **save** is read from its own register file (`<save>/data/exile_core_sleepers.dat`), which keeps each line's look,
+  its species' and background's names and the slot count for this. A save from before keeps no looks: its faces are the
+  own skin until each character has been awake once.
+- A **server** can't be read before joining, so the roster it sends at every login and change (`CharacterNet.Slots`) is
+  kept in `<game dir>/exile_core/sleeper_slots.dat` under the server's address. A server never visited shows one
+  **First visit** card (the first login makes a character anyway). Levels gained since the last change show next time.
+
+At the door (`SleeperArrival`): while the client connects, a configuration task asks it who arrives
+(`CharacterNet.Door`, answered by `Arrival`). When the player's file is read (`PlayerListArrivalMixin` on
+`PlayerList#load`), the awake body is written to its sleeper file and the chosen sleeper's file is read in its place, so
+the player arrives as that character where it lay down, before entering the world: no respawn. A new character arrives
+in a newborn body and gets the creation sheet as a first login does, then wakes in its pod (Frontier). The account's game
+mode and the attachments kept with the account carry over, as in a swap. A choice the register no longer allows (a full
+roster, a sleeper retired since) joins as whoever was awake. A character whose sheet was never finished is dropped when
+another is chosen.
+
+Inside the world, sleepers still hand over only at the pods (below): the door is the choice of who comes in while no one
+of the account is awake.
+
 ## The register (switching)
 
 Sleepers hand over only at the Wake Hall's pods (Ian, 1 Dec 2026). Using a pod that isn't mid-wake opens the
@@ -523,6 +553,7 @@ are asked for by feat id where they act.
 - The Look and Clothes pages, the boxes and the clothes are built and unit tested but have not been seen in the game
   (#1645).
 - A look can't be changed after creation, and the first-person arm shows the look but not a sleeve.
-- The register lists sleepers by name; it doesn't show their figures.
+- The register lists sleepers by name; it doesn't show their figures (the world and server lists do, #1844).
+- The door's slots (#1844) are built but not yet seen in a client; the checks are on the issue.
 - Third-party mods that key data by account UUID share it across sleepers; ours key ownership, standing and skill
   credit by `Characters.id`.

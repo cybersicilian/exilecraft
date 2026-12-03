@@ -276,6 +276,35 @@ GameTest never ran. This pass finishes the recipes and the ladder:
 2. **Carts in pack woods.** Options: write the entity types for the pack's woods (Exile code); vanilla woods only.
    Applied: vanilla woods only until asked.
 
+## Wheelbarrows and town yards (2026-12-02)
+
+Ian: "add basic vehicles like carts and wheelbarrows please, especially in towns". Carts were in (AstikorCarts, above);
+what was missing was the smallest one and any vehicle in a town.
+
+- **The wheelbarrow** (`exile_core:wheelbarrow`, Act 0, Construction 1 at the carpentry bench: planks, sticks, one
+  Astikor wheel; eleven woods on one item, the wood a data component). Built on Astikor's drawn-vehicle physics
+  (`compat/astikor`, loaded only with the mod), turned round: it stands ahead of whoever pushes it, faces their way,
+  and is solid only when parked. Hitch and let go with Astikor's cart key. **Its verb is the tip**: nine slots that take
+  blocks (chests refuse them), and sneak-use with its nose at a stockpile shelves the whole load onto the piles and
+  into their chests (`StockpileService.putNear`), the rest into any container at the nose. The hand cart pulls more
+  behind you; the barrow is the one that unloads itself. Its sprite is drafted per `docs/sprite-style.md`
+  (`tools/textures/item_drafts/vehicles_01_*`), its model and per-wood texture painted from the planks and logs like
+  Astikor's carts.
+- **Nearby storage is a tag** now, `#exile_core:mobile_storage` (supply cart, hand cart, wheelbarrow), which
+  `PackAnimals` reads: hook 1's hand-cart half is done (#912).
+- **Town yards** (Commons `world/TownVehicles`): each town parks its tier's vehicles once, on open ground on one side
+  of its centre, in the wood of the trees that grow there: a hamlet 1 barrow and 1 hand cart, a village 2, 1 and a
+  supply cart, a town 3, 2, 1 and an animal cart, a city 4, 2, 2, 1. Parked only in loaded ground no player is within
+  24 blocks of, so none appears in view; never refilled (a cart taken is gone until the town grows a tier).
+- **Townsfolk wheel barrows to work.** Workplaces' `"vehicle"` names the trade's vehicle (farmer, gardener, mason,
+  miner, builder and woodcutter: the wheelbarrow). At the work hour they fetch the nearest free yard barrow, push it to
+  work and wheel it home after, and a yard barrow left out near them is wheeled home too. They only take yard
+  vehicles, never a player's. Townsfolk lose Astikor's goals that freeze a mob while it pulls and make it shy from
+  carts (`Vehicles.accustom`). Core's `vehicle/Vehicles` is the mod-neutral API both use.
+- **Not done** (issues): not yet seen in a client (#1858), townsfolk drawing hand carts and supply carts (#1859), taking
+  a yard cart counting as theft (#1860), the calorie cost of a loaded cart (#912), Meadow's static wheelbarrow block
+  beside the real one (#1861).
+
 ## Paragliders (2026-11-29)
 
 Ian: "Paraglider early, cut glider". Paragliders replaces the Ornithopter Glider as the one glider.

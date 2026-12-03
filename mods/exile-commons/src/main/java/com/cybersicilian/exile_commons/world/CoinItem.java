@@ -73,7 +73,10 @@ public class CoinItem extends Item {
         BlockPos pos = ctx.getClickedPos();
         BlockState at = level.getBlockState(pos);
         if (at.getBlock() instanceof TownLedgerBlock) {
-            if (level instanceof ServerLevel server && player != null) deposit(server, player, pos, stack);
+            if (level instanceof ServerLevel server && player != null) {
+                deposit(server, player, pos, stack);
+                TownLedgerBlock.move(level, pos, TownLedgerBlock.DRAWER);
+            }
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
         boolean all = player != null && player.isShiftKeyDown();

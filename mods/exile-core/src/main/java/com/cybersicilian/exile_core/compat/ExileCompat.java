@@ -80,6 +80,9 @@ public final class ExileCompat {
         }
         if (mods.isLoaded(SOPHISTICATED_BACKPACKS)) SophisticatedPacks.init(modBus);
         if (mods.isLoaded(CARRY_ON)) CarryOnCompat.init(game);
+        if (mods.isLoaded(com.cybersicilian.exile_core.compat.astikor.Wheelbarrows.MODID)) {
+            com.cybersicilian.exile_core.compat.astikor.Wheelbarrows.init(modBus);   // the wheelbarrow and the vehicle backend (vehicle/Vehicles)
+        }
         if (mods.isLoaded(SUPPLEMENTARIES)) com.cybersicilian.exile_core.compat.books.SneakPlacedBooks.init(game);   // every book a pile, guides on a sneak
         if (mods.isLoaded(WEATHER2)) com.cybersicilian.exile_core.compat.weather2.Weather2Compat.init(modBus, game);
         if (mods.isLoaded(com.cybersicilian.exile_core.compat.weathering.WeatheringCompat.MODID)) com.cybersicilian.exile_core.compat.weathering.WeatheringCompat.init(game);
