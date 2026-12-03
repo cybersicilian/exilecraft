@@ -103,7 +103,7 @@ public final class FrontierRegistries {
             p -> new FoundryBarrierBlock(FoundryBarrierBlock.Mode.KEEPER_SEAL, p), gateProperties());
 
     // Foundry stone: the Sunken Foundry's walls. Blast-proof, never a vanilla spawn floor, and next to unbreakable
-    // without a tool from #exile_frontier:foundry_breakers (see FoundryStone). Textures are the vanilla ones for now.
+    // without a tool from #exile_frontier:foundry_breakers (see FoundryStone). Textures: tools/textures/designs_foundry.py.
     private static BlockBehaviour.Properties foundryStone(MapColor color, SoundType sound) {
         return BlockBehaviour.Properties.of().mapColor(color).strength(50.0F, 1200.0F).sound(sound)
                 .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)
@@ -245,6 +245,24 @@ public final class FrontierRegistries {
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).forceSolidOn().noOcclusion().strength(1.5F)
                     .sound(SoundType.AMETHYST_CLUSTER).pushReaction(PushReaction.DESTROY));
 
+    /**
+     * The Foundry's working pieces, modelled (FoundryWorks): a bell mould on the pouring floor, a casting ladle hung on a
+     * chain, a bronze spout that pours when filled. Scenery: each mines to itself for building (DESIGN-CALLS § The
+     * Foundry, vibrant at every level).
+     */
+    public static final DeferredBlock<Block> BELL_MOULD = BLOCKS.registerBlock("bell_mould",
+            com.cybersicilian.exile_frontier.foundry.FoundryWorks.BellMould::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_ORANGE).strength(1.5F, 6.0F)
+                    .sound(SoundType.DECORATED_POT).requiresCorrectToolForDrops().noOcclusion().lightLevel(s -> 6));
+    public static final DeferredBlock<Block> CASTING_LADLE = BLOCKS.registerBlock("casting_ladle",
+            com.cybersicilian.exile_frontier.foundry.FoundryWorks.CastingLadle::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5F, 6.0F).sound(SoundType.LANTERN)
+                    .requiresCorrectToolForDrops().noOcclusion().lightLevel(s -> 10).pushReaction(PushReaction.DESTROY));
+    public static final DeferredBlock<Block> BELL_SPOUT = BLOCKS.registerBlock("bell_spout",
+            com.cybersicilian.exile_frontier.foundry.FoundryWorks.BellSpout::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(3.0F, 6.0F).sound(SoundType.COPPER)
+                    .requiresCorrectToolForDrops().noOcclusion());
+
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
             DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ExileFrontier.MOD_ID);
     public static final Supplier<BlockEntityType<CryopodBlockEntity>> CRYOPOD_ENTITY =
@@ -277,6 +295,9 @@ public final class FrontierRegistries {
             FOUNDRY_STONE.stream().map(ITEMS::registerSimpleBlockItem).toList();
     public static final List<DeferredItem<net.minecraft.world.item.BlockItem>> GEODE_ITEMS =
             List.of(ITEMS.registerSimpleBlockItem(DEPLETED_RESONANCE_CRYSTAL), ITEMS.registerSimpleBlockItem(DEPLETED_RESONANCE_CLUSTER));
+    public static final List<DeferredItem<net.minecraft.world.item.BlockItem>> WORKS_ITEMS = List.of(
+            ITEMS.registerSimpleBlockItem(BELL_MOULD), ITEMS.registerSimpleBlockItem(CASTING_LADLE),
+            ITEMS.registerSimpleBlockItem(BELL_SPOUT));
     public static final DeferredItem<Item> CRACKED_TUNING_FORK = ITEMS.registerItem("cracked_tuning_fork",
             CrackedTuningForkItem::new, new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON));
     /** The Tolling Ring's boss core. It gates the Create brass tier and starts Starfall craters. */
@@ -354,6 +375,7 @@ public final class FrontierRegistries {
                 List.of(STORM_LENS, ORRERY_GIMBAL, GALE_ORRERY_SPAWN_EGG).forEach(i -> out.accept(i.get()));
                 FOUNDRY_STONE_ITEMS.forEach(i -> out.accept(i.get()));
                 GEODE_ITEMS.forEach(i -> out.accept(i.get()));
+                WORKS_ITEMS.forEach(i -> out.accept(i.get()));
             })
             .build());
 

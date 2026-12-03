@@ -59,9 +59,12 @@ public final class FoundryBuilder {
         }
     }
 
-    /** How one hall is dressed: wall mix and its stairs, floor pair, vent light, depth for copper aging. */
+    /**
+     * How one hall is dressed: wall mix and its stairs, floor pair, vent light, depth for copper aging, and the
+     * accents that make a labyrinth layer its own place ({@link FoundryAccents}).
+     */
     record Style(FoundryPalette.Mix wall, Block stairs, Block floorA, Block floorB, Block base, Block ventLight,
-                 Block hangingLight, double depth) {
+                 Block hangingLight, double depth, FoundryAccents.Layer layer) {
     }
 
     /** What the builder made, for FoundryData, the wake and placing the captives. */
@@ -96,20 +99,25 @@ public final class FoundryBuilder {
         spawn = new BlockPos(0, surface + 1, 5);
         Style forge = new Style(FoundryPalette.BLACKSTONE_WALL, Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS,
                 FrontierRegistries.FORGE_STONE.get(), FrontierRegistries.POLISHED_FOUNDRY_STONE.get(),
-                FrontierRegistries.CHISELED_FORGE_STONE.get(), Blocks.SHROOMLIGHT, Blocks.LANTERN, 0.45);
+                FrontierRegistries.CHISELED_FORGE_STONE.get(), Blocks.SHROOMLIGHT, Blocks.LANTERN, 0.45,
+                FoundryAccents.Layer.POURING);
         Style[] mazeStyles = {
             new Style(FoundryPalette.CRYPT_WALL, FoundryPalette.shape("foundry_tile_stairs"),
                     FrontierRegistries.FOUNDRY_TILES.get(), FrontierRegistries.POLISHED_FOUNDRY_STONE.get(),
-                    FrontierRegistries.CHISELED_FOUNDRY_STONE.get(), Blocks.SHROOMLIGHT, Blocks.LANTERN, 0.6),
+                    FrontierRegistries.CHISELED_FOUNDRY_STONE.get(), Blocks.SHROOMLIGHT, Blocks.LANTERN, 0.6,
+                    FoundryAccents.Layer.PRISON),
             new Style(FoundryPalette.BLACKSTONE_WALL, Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS,
                     FrontierRegistries.FORGE_STONE.get(), FrontierRegistries.FORGE_BRICKS.get(),
-                    FrontierRegistries.CHISELED_FORGE_STONE.get(), Blocks.SHROOMLIGHT, Blocks.LANTERN, 0.7),
+                    FrontierRegistries.CHISELED_FORGE_STONE.get(), Blocks.SHROOMLIGHT, Blocks.LANTERN, 0.7,
+                    FoundryAccents.Layer.POURING),
             new Style(FoundryPalette.BLACKSTONE_WALL, Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS,
                     FrontierRegistries.FORGE_BRICKS.get(), FrontierRegistries.FORGE_STONE.get(),
-                    FrontierRegistries.CHISELED_FORGE_STONE.get(), Blocks.SHROOMLIGHT, Blocks.SOUL_LANTERN, 0.8),
+                    FrontierRegistries.CHISELED_FORGE_STONE.get(), Blocks.SHROOMLIGHT, Blocks.SOUL_LANTERN, 0.8,
+                    FoundryAccents.Layer.CISTERN),
             new Style(FoundryPalette.BLACKSTONE_WALL, Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS,
                     FrontierRegistries.FORGE_BRICKS.get(), FrontierRegistries.POLISHED_FOUNDRY_STONE.get(),
-                    FrontierRegistries.CHISELED_FORGE_STONE.get(), Blocks.SEA_LANTERN, Blocks.SOUL_LANTERN, 0.95),
+                    FrontierRegistries.CHISELED_FORGE_STONE.get(), Blocks.SEA_LANTERN, Blocks.SOUL_LANTERN, 0.95,
+                    FoundryAccents.Layer.DEEP),
         };
 
         Hall upper = FoundryArchive.build(this, upperFloor);
@@ -351,13 +359,33 @@ public final class FoundryBuilder {
                 set(p[0], f, p[1], grate);
             }
         }
-        // Casting basins along the south side, under chains, and quench basins of water opposite.
+        // Casting basins along the south side, each under a ladle on its chain, and quench basins of water opposite,
+        // steaming where a fire under a grate beside each keeps the water hot.
+        Block steam = FoundryPalette.copperGrate(0.55);
         for (int x = -8; x <= 8; x += 4) {
             set(x, f + 1, 9, Blocks.LAVA_CAULDRON);
-            for (int y = f + 2; y < f + 12; y++) {
+            set(x, f + 4, 9, FrontierRegistries.CASTING_LADLE.get().defaultBlockState()
+                    .setValue(FoundryWorks.CastingLadle.FACING, Direction.NORTH));
+            for (int y = f + 5; y < f + 12; y++) {
                 set(x, y, 9, Blocks.CHAIN);
             }
             set(x, f + 1, -9, Blocks.WATER_CAULDRON);
+            set(x, f - 1, -10, Blocks.CAMPFIRE);
+            set(x, f, -10, steam);
+        }
+        // Bell moulds cooling by the ingot stacks.
+        for (int[] p : new int[][]{{-9, -7}, {9, 7}, {-9, 7}, {9, -7}}) {
+            set(p[0], f + 1, p[1], FrontierRegistries.BELL_MOULD.get());
+        }
+        // A band of cobalt glazed tile round the walls, above the shops, and three cracked bells under the beams: the
+        // order's colour and its bells in its own hall.
+        for (int t = -13; t <= 13; t++) {
+            for (int[] p : new int[][]{{t, -14}, {t, 14}, {-14, t}, {14, t}}) {
+                BlockPos at = new BlockPos(p[0], f + 4, p[1]);
+                if (level.getBlockState(at).isSolidRender(level, at)) {
+                    set(p[0], f + 4, p[1], FrontierRegistries.FOUNDRY_TILES.get());
+                }
+            }
         }
         // The Keeper's casting bench.
         set(0, f + 1, -12, Blocks.ANVIL);
@@ -373,6 +401,9 @@ public final class FoundryBuilder {
         // The smiths' benches, boilers and tools, in the bays between the pilasters, clear of the fight. The hall is
         // reached before the Keeper falls, so its stores are the Archive's.
         FoundryFurnish furnish = new FoundryFurnish(this);
+        for (int[] p : new int[][]{{-9, 3}, {-5, -5}, {7, 7}}) {
+            furnish.put(FoundrySuite.SMITHY.palette, "bell", p[0], f + 11, p[1], Direction.NORTH);
+        }
         FoundrySuite[] shops = {FoundrySuite.SMITHY, FoundrySuite.BOILERS, FoundrySuite.PATTERNS, FoundrySuite.SCRAPHEAP};
         for (int t = -12; t <= 12; t++) {
             if (Math.floorMod(t + 13, 4) != 0) {

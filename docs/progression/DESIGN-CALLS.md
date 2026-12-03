@@ -6049,3 +6049,60 @@ with defaults (`docs/welkin.md` § The cloud layer):
    each sheet fades over 6 blocks as you rise into or out of the cloud.
 5. **Follow-up:** the two copies of the band (272 to 320) may differ in surface and decoration, now visible at the
    crossing (#1888).
+
+## The Foundry, vibrant at every level (#1198; 2026-12-02)
+
+Ian, 2 Dec: "I would also like the sunken foundry to feel more vibrant at every level". On 1 Dec he had said the top
+should read as a dungeon, lit in pools by candles and cold flame with dark between (`FoundryBuilder`). Four research
+lanes read each level as built, the pack's kept blocks and critters, the lore per level and the texture pipeline.
+Calls made with defaults; the look (2) and the light (1) went to Ian on one card:
+
+1. **Pools stay, and each pool gets a colour and a reason.** The dark between them stays on the top levels (the Wake
+   Hall, the stair, the Archive, the prison). Vibrancy comes from what the light falls on (glazed tile, bronze, copper,
+   growth), from what lives and moves there, and, below the Keeper, from the working Foundry being lit as it worked.
+2. **The bell foundry is the Foundry's look.** The order cast the survey bells "tuned to the Foundry's note"
+   (`docs/lore/history.md`), and Acts 4-5 are "blackened iron, cobalt blue, molten orange; foundry soot". Foundry stone
+   is soot-black bellstone with cobalt-glazed tiles, bronze bands on its pillars and a bell carved on its chiseled face;
+   forge stone is rust firebrick with ember seams, its chiseled face a bell being cast. Drawn from ChatGPT drafts
+   (`tools/textures/foundry_drafts/`, concept art in `docs/art/foundry-theme/`) and fitted to 16 px by
+   `tools/textures/designs_foundry.py`; the shingles and the chiseled bell are hand-drawn, since the fit lost their
+   shapes. Bell metal is the pack's one `bellbronze` ramp (the Tolling Ring's), not a second. The glow set is
+   unchanged (nine forge members, no Foundry stone), so no model changes.
+3. **One identity a level**: a colour pair, a light, a living thing, a motion.
+   - **Wake Hall, frost and fern.** Cold pod light on verdigris and moss; spore blossoms drift where the barrow's roots
+     came through the roof, and the tended pod's azalea is in flower.
+   - **The stair, wet to dry.** Vines hang down the damp top of the well; below it, soot. Light stays in pools.
+   - **The Archive, cobalt and candle.** A cobalt-glazed runner down the nave between cut-stone kerbs, under the candle
+     pools; the floors' tiles are cobalt too.
+   - **The Keeper's Hall, the forge heart.** A course of cobalt tile round the walls at eye height (the Keeper's maker's
+     band); three cracked bells on the beams, the score's three-note bell motif; a casting ladle of molten metal on
+     each casting basin's chain; bell moulds cooling by the ingot stacks; steam from fires under grates beside the
+     quench basins.
+   - **The prison, iron and tallow.** Cobalt tile floors; a tallow candle pool in a corner of each room that has no lamp
+     (the warders kept lamps only where they worked).
+   - **The first forge layer, the pouring floor.** Ember vents behind copper grates along every room's walls, lava
+     runnels under grates down its corridors' middles, a bell mould cooling in a corner of each room, and ladles hung
+     in its smithies.
+   - **The second forge layer, the cistern.** Water pours from bronze spouts in the walls into floor drains (the feed
+     for the Keeper's sluices), moss creeps over the wet floor, vents are sparser; soul lanterns stay.
+   - **The deep, let in.** One Resonance vent (sea light behind an oxidized grate) a room, where the Resonance was let
+     in, and the deep's growth (Undergarden fungus and mogmoss) creeping up the floors.
+   - **The Descent and the landing** are unchanged: already the one full blue-white room and the warm copper beacon.
+4. **Glow means something holds.** Blue-white only where Resonance is (the pods, the deep's vents, the Descent); heat is
+   ember; soul fire is the order's cold flame ("a different blue", `docs/worldgen.md`). Nothing new glows otherwise.
+5. **Life is placed, since nothing spawns on Foundry stone.** Plants are set by the builder. A few harmless dwellers are
+   topped up near players beside the guardians, out of sight: `foundry_spawns/<level>.json` takes an optional
+   `dwellers` list, at most three about a player. Above the Keeper bats and cockroaches; below it bats, fire salamanders
+   and newts. Every one has a bestiary page.
+6. **Lean: no new mechanic or menu, and three modelled pieces.** Ian, mid-work: "feel free to add 3D models and such to
+   flesh it out". Three blocks, each the thing it stands for, drawn with the working-block kit (#1838;
+   `tools/textures/works_foundry.py`, Java in `FoundryWorks`): a **bell mould** (a loam cope bound in iron, its pouring
+   cup still glowing), a **casting ladle** (iron, full of molten metal, hung on a chain as a lantern hangs) and a
+   **bell spout** (bronze, set in a wall; fill it with water and it pours, as any waterlogged block spills where its
+   shape is open). Scenery: each mines to itself for building, like the depleted Resonance crystal; the molten metal
+   glows because it is hot. Left for later: the Keeper's Hall going cold when the Keeper falls ("the Foundry's heart
+   is cold", [#1893](https://github.com/cybersicilian/exilecraft/issues/1893)), a Create water wheel turning in the
+   cistern ([#1894](https://github.com/cybersicilian/exilecraft/issues/1894)), and the lore's contradictions about the
+   Foundry found on the way ([#1892](https://github.com/cybersicilian/exilecraft/issues/1892)). Not yet seen in a
+   client: [#1891](https://github.com/cybersicilian/exilecraft/issues/1891).
+7. New worlds only, as for the dungeon itself: a Foundry that stands isn't rebuilt. The new textures show in old worlds.

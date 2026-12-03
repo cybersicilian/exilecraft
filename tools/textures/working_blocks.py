@@ -5,14 +5,14 @@
     python3 tools/textures/working_blocks.py --check         # exit 1 if a file is stale
     python3 tools/textures/working_blocks.py --sheet <png> [block ...]   # also draw a review sheet
 
-Boxes are in works_models.py and works_models_arms.py, faces in works_faces.py (fitted from ChatGPT drafts in
+Boxes are in works_models.py, works_models_arms.py and works_foundry.py, faces in works_faces.py (fitted from ChatGPT drafts in
 block_drafts/) and works_stamps.py (drawn by hand). A block's still boxes are its block model; each moving part is a
 model of its own at models/block/works/<block>_<part>.json, moved by Exile Core's part/client package; the item shows
 every box. Every model shares the textures in exile_core's textures/block/works/.
 
 Blocks drawn here: charter, town_ledger, market_stall, trade_post (Exile Commons); cooks_table, work_crate,
 storehouse_controller, arrow_turret, coin_turret, fire_control, arrow_rack, ammo_crate, munitions_rack, breaker,
-electric_heater, vent_cap (Exile Core).
+electric_heater, vent_cap (Exile Core); bell_mould, casting_ladle, bell_spout (Exile Frontier, the Sunken Foundry).
 """
 from __future__ import annotations
 
@@ -28,6 +28,7 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import works_faces  # noqa: E402
+import works_foundry  # noqa: E402
 import works_models  # noqa: E402
 import works_models_arms  # noqa: E402
 from works_kit import Element, Works, culled, model, used  # noqa: E402
@@ -35,14 +36,15 @@ from works_kit import Element, Works, culled, model, used  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent.parent
 TEXTURE = "exile_core:block/works/{}"
 COMMONS = ("charter", "town_ledger", "market_stall", "trade_post")
-STILL = ("work_crate", "electric_heater", "vent_cap")  # no facing
+FRONTIER = ("bell_mould", "casting_ladle", "bell_spout")
+STILL = ("work_crate", "electric_heater", "vent_cap", "bell_mould")  # no facing
 TURNS = {"north": 0, "east": 90, "south": 180, "west": 270}
 # an item's face where the block's own is tinted by its renderer
 ITEM_FACE = {"electric_heater": {"coil": "coil_cold"}}
 
 
 def works() -> dict[str, Works]:
-    return {**works_models.models(), **works_models_arms.models()}
+    return {**works_models.models(), **works_models_arms.models(), **works_foundry.models()}
 
 
 def assets(namespace: str) -> Path:
@@ -50,7 +52,7 @@ def assets(namespace: str) -> Path:
 
 
 def space(block: str) -> str:
-    return "exile_commons" if block in COMMONS else "exile_core"
+    return "exile_commons" if block in COMMONS else "exile_frontier" if block in FRONTIER else "exile_core"
 
 
 def states(block: str, w: Works) -> dict[str, object]:

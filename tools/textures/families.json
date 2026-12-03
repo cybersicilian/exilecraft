@@ -1,11 +1,15 @@
 {
  "_doc": "Block families built by tools/textures/build_families.py (see README.md). Members with \"draw\" are our own designs in designs.py, drawn by vanilla's construction rules (pixel_style.py); \"compare\" names the vanilla texture shown beside them on review sheets. Members with \"from\" re-colour a vanilla texture; only entity and item textures do that, because their UV layout must match vanilla's. Drawing ramps have exactly the shades used, darkest first; colours keep the hues Ian approved (S2b Foundry anchor, #71 redwood).",
  "ramps": {
-  "foundry": ["2b1716", "3d1f1e", "4f2826", "62312e", "733c38", "874a44", "9c5c55"],
-  "forge": ["140b0a", "1f1110", "2b1716", "381d1b", "462523", "552d2a", "66362f"],
+  "foundry": ["181b21", "232730", "2e333e", "383e4b", "434a58", "505867", "646d7e"],
+  "forge": ["150b0b", "221010", "301614", "3e1c19", "4c231e", "5b2b24", "6e352b"],
   "brick": ["5f3328", "733f31", "7c4536", "8f503f", "9b5643", "b1624d", "c66851"],
   "mortar": ["6f5852", "8b6e67", "a2867d", "a9948d", "b8a49c", "c4b2aa", "d2c2ba"],
   "ember": ["7a220c", "b3380e", "e3631b", "f89d33", "ffd77e", "fff1c4"],
+  "cobalt": ["171a3c", "1f2a56", "29386e", "334784", "405a9a", "5877b6"],
+  "bellbronze": ["42240f", "6b4020", "935c2a", "b47c36", "cd9b46", "e3bb5c", "f3dc98"],
+  "verdigris": ["203c35", "2f5a4e", "3a6b5e", "57937f", "82bba3"],
+  "cast_iron": ["1d1c1e", "2c2a2c", "3e3b3c", "54504f", "6d6866", "8a847f", "aca59d"],
   "bark": ["1c0a08", "2b110c", "3a1710", "4b1e14", "5c2619", "6e301e", "813c25"],
   "wood": ["5a2620", "7a3528", "95432f", "ad5238", "c26343", "d27450", "e08a60"],
   "heart": ["160506", "220909", "300e0d", "3f1511", "4f1d16", "61271b", "733222"],

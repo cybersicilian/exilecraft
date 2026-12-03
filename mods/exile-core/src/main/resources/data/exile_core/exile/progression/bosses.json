@@ -37,8 +37,18 @@
       "change": "hide"
     },
     {
+      "id": "exile_frontier:bell_mould",
+      "act": 1,
+      "change": "keep"
+    },
+    {
       "id": "exile_frontier:bell_shard",
       "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_frontier:bell_spout",
+      "act": 4,
       "change": "keep"
     },
     {
@@ -55,6 +65,11 @@
       "id": "exile_frontier:cast_lock",
       "act": 4,
       "change": "hide"
+    },
+    {
+      "id": "exile_frontier:casting_ladle",
+      "act": 1,
+      "change": "keep"
     },
     {
       "id": "exile_frontier:chiseled_forge_stone",

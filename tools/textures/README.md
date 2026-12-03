@@ -12,9 +12,11 @@ So the textures are our own designs drawn by Mojang's rules, and a family's vari
   - **Faces:** clumpy noise in three shades, with the middle one the most common. No dithering and no gradients.
   - **Shades and tiling:** 6–7 shades per material, and every texture tiles.
   - **Primitives:** running-bond `courses`, `grid` tiles, `bevel`, `clumps` and `streaks` (wood grain), `crack`, ASCII `stamp`s for hand-drawn motifs, `rings` for log ends, and Voronoi `cells` for crusts.
-- `designs.py` holds the pack's own designs:
-  - Foundry: hand-laid firebrick in uneven courses, cast floor plates with an inset groove, a polished slab, and a hand-drawn cog for the chiseled face (the artificers' mark).
-  - Forge: the same masonry, charred, with embers in the joints, cracks and crust seams.
+- `designs_foundry.py` holds the Sunken Foundry's two stones in the order's bell-foundry theme (concept art and drafts in `docs/art/foundry-theme/` and `foundry_drafts/`):
+  - Foundry stone: soot-black bellstone, cobalt-glazed tiles, bell-bronze bands on the pillar and a carved bell on the chiseled face. Fitted from a ChatGPT draft sheet with `block_fit.fit_fine`; the bell-mouthed shingles and the carved bell are drawn by hand, since the fit lost them.
+  - Forge stone: rust firebrick with molten bell-metal (ember) in its joints and cracks, cast-iron bands, and a bell being cast on the chiseled face.
+- `works_foundry.py` holds the Foundry's modelled pieces (bell mould, casting ladle, bell spout): boxes and faces for the working-block kit, written by `working_blocks.py` with the rest of #1838's blocks.
+- `designs.py` holds the pack's other own designs, and the masonry, polished slab and embers the stones share:
   - Redwood: deep wandering bark fissures with cross-checks, square growth rings with a bark rim, long-grain boards with staggered end joints, framed door and trapdoor panes with iron hinges, flat leaf sprays, and a sapling.
 - `designs_wild.py` holds the Wake ring's designs (Exile Wilderness), merged into the same table by `build_families.py`:
   - Chalk: soft lumps with faint bedding and flint grit, the same chalk with flint nodules (white cortex, glint, cast shadow), a polished slab, and small ashlar.

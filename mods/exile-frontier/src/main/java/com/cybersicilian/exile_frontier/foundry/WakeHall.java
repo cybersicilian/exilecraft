@@ -256,7 +256,8 @@ final class WakeHall {
             for (int z = -R + 2; z <= R - 2; z++) {
                 if (Math.abs(x) != 4 && Math.abs(z) != 4 && (Math.abs(x) > 1 || Math.abs(z) > 1)
                         && b.chance(x, y + 6, z, 13)) {
-                    b.set(x, y + 6, z, Blocks.HANGING_ROOTS);
+                    // Roots, and here and there a spore blossom shedding its green dust over the pods.
+                    b.set(x, y + 6, z, b.chance(x, y + 7, z, 3) ? Blocks.SPORE_BLOSSOM : Blocks.HANGING_ROOTS);
                 }
             }
         }

@@ -66,9 +66,10 @@ final class FoundryArchive {
                 if (edge > R) {
                     b.mix(x, f, z, FoundryPalette.CRYPT_WALL);
                 } else if (Math.abs(x) <= 1 && Math.abs(z) >= 4 && z > CELLS) {
-                    // A dressed walk down the nave, from the cells to the stair and on to the south wall.
-                    b.set(x, f, z, x == 0 ? FrontierRegistries.CUT_FOUNDRY_STONE.get()
-                            : FrontierRegistries.POLISHED_FOUNDRY_STONE.get());
+                    // A dressed walk down the nave, from the cells to the stair and on to the south wall: a runner of
+                    // cobalt glazed tile between cut-stone kerbs.
+                    b.set(x, f, z, x == 0 ? FrontierRegistries.FOUNDRY_TILES.get()
+                            : FrontierRegistries.CUT_FOUNDRY_STONE.get());
                 } else if (z <= CELLS) {
                     b.set(x, f, z, b.chance(x, f, z, 3) ? FrontierRegistries.CRACKED_FOUNDRY_TILES.get()
                             : FrontierRegistries.COBBLED_FOUNDRY_STONE.get());
