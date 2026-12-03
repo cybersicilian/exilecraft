@@ -268,7 +268,6 @@ Older backlog (8 GB and performance, Lantern, pruning, Wake Hall, factory and po
 - **2026-12-02 20:52 MST** · local-agent-mode-eng-journal · `h-2d5838` — The Welkin's cloud banks (chunk-wide boxes round tall chunks) are replaced by one cloud layer: its underside at 256 over the whole overworld sky, broken over the lowlands, closed over and round every mountain that reaches it (CloudCover, with a proved reach). **Next:** #1606: one client look at the layer from the lowlands, a climb through the crossing up and down, and the sea from above (Sodium and Iris). **Issues:** opened #1887, #1888; closed #1887.
 - **2026-12-02 20:22 MST** · claude-code · `h-e3e39f` — Ziggurat first boot (#1556, closed): ZigguratGameTest 3/3 pass (the wall check read baseY before the plinth was sited). **Issues:** opened #1886; closed #1556.
 - **2026-12-02 20:16 MST** · local-agent-mode-eng-journal · `h-a47c33` — Diegetic processes teach themselves once on a dusk card standing in the world, seen by everyone within 24 blocks (283a662a, c7323cce): "tooltip": true hints, HintTip packet, HintCards client renderer, new look and exile_core:board triggers; 34 process hints a… **Next:** #1884: one client look (with a second player) at the cards, tune size and height. **Issues:** opened #1884, #1885.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
