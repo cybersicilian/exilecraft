@@ -13,7 +13,8 @@ const DEG = Math.PI / 180;
 /** @typedef {Record<string, BonePose>} Pose */
 /** @typedef {{name: string, parent: string|null, pivot: number[], rotation: number[], cubes: object[]}} Bone */
 /** @typedef {{pos: Float32Array, uv: Float32Array, normal: Float32Array, index: Uint32Array, depthKey: Float32Array,
- *             damage: Float32Array, faces: number}} Mesh  damage: each vertex's crack damage, 0 to 1 */
+ *             damage: Float32Array, glow: Float32Array, faces: number}} Mesh  damage: each vertex's crack damage,
+ *             0 to 1; glow: how strongly its glowmask shows, 0 to 1 (BossGeoRenderer.GlowStrength) */
 
 /** A Bedrock rotation as GeckoLib draws it, in the model file's axes (geo_preview.rot). */
 function rot(rx, ry, rz) {
@@ -141,19 +142,21 @@ export class Geo {
    * @param {Pose} pose
    * @param {Set<string>} hidden
    * @param {((bone: string) => number)|null} [damageOf]
+   * @param {((bone: string) => number)|null} [glowOf]  a bone's glow strength (1 when null)
    * @returns {Mesh}
    */
-  mesh(pose, hidden, damageOf = null) {
+  mesh(pose, hidden, damageOf = null, glowOf = null) {
     const mats = this.matrices(pose);
     const shown = this.shown(hidden);
     const n = this.faceCount;
     const pos = new Float32Array(n * 12), uv = new Float32Array(n * 8), normal = new Float32Array(n * 12);
-    const centre = new Float32Array(n * 3), damage = new Float32Array(n * 4);
+    const centre = new Float32Array(n * 3), damage = new Float32Array(n * 4), glow = new Float32Array(n * 4);
     let f = 0;
     for (const b of this.bones) {
       if (!shown.has(b.name)) continue;
       const m = mats.get(b.name);
       const hurt = damageOf ? damageOf(b.name) : 0;
+      const lit = glowOf ? glowOf(b.name) : 1;
       for (const cube of b.cubes) {
         const cm = cube.rotation ? compose(m, about(cube.pivot || [0, 0, 0], rot(...cube.rotation), null, null)) : m;
         for (const face of faces(cube)) {
@@ -174,6 +177,7 @@ export class Geo {
           uv.set([u0, v0, u1, v0, u1, v1, u0, v1], f * 8);
           centre.set([cx / 4, cy / 4, cz / 4], f * 3);
           damage.fill(hurt, f * 4, f * 4 + 4);
+          glow.fill(lit, f * 4, f * 4 + 4);
           f++;
         }
       }
@@ -181,7 +185,7 @@ export class Geo {
     const index = new Uint32Array(f * 6);
     for (let i = 0; i < f; i++) index.set([i * 4, i * 4 + 1, i * 4 + 2, i * 4, i * 4 + 2, i * 4 + 3], i * 6);
     return { pos: pos.subarray(0, f * 12), uv: uv.subarray(0, f * 8), normal: normal.subarray(0, f * 12), index,
-      depthKey: centre.subarray(0, f * 3), damage: damage.subarray(0, f * 4), faces: f };
+      depthKey: centre.subarray(0, f * 3), damage: damage.subarray(0, f * 4), glow: glow.subarray(0, f * 4), faces: f };
   }
 }
 

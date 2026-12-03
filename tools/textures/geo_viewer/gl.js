@@ -3,14 +3,15 @@
 // (rendertype_boss_cracks.fsh), and a block grid, a player for scale and hit rings.
 
 const MODEL_VS = `#version 300 es
-in vec3 aPos; in vec2 aUv; in vec3 aNormal; in float aDamage;
+in vec3 aPos; in vec2 aUv; in vec3 aNormal; in float aDamage; in float aGlow;
 uniform mat4 uViewProj; uniform float uSky;
-out vec2 vUv; out float vShade; out float vThreshold;
+out vec2 vUv; out float vShade; out float vThreshold; out float vGlow;
 // Minecraft's two entity lights and its 0.4 ambient, 0.6 per light (minecraft_mix_light).
 const vec3 L0 = vec3(0.2, 1.0, -0.7) / 1.2369;
 const vec3 L1 = vec3(-0.2, 1.0, 0.7) / 1.2369;
 void main() {
   vUv = aUv;
+  vGlow = aGlow; // the bone's glow strength: the game's glow layer blends by alpha
   float d = max(0.0, dot(aNormal, L0)) * 0.6 + max(0.0, dot(aNormal, L1)) * 0.6;
   vShade = min(1.0, 0.4 + d) * uSky;
   vThreshold = clamp(floor((1.0 - aDamage) * 255.0 + 0.5), 1.0, 255.0) / 255.0; // BossCracks.colour's alpha
@@ -19,7 +20,7 @@ void main() {
 
 const MODEL_FS = `#version 300 es
 precision highp float;
-in vec2 vUv; in float vShade; in float vThreshold;
+in vec2 vUv; in float vShade; in float vThreshold; in float vGlow;
 uniform sampler2D uTex; uniform sampler2D uGlow; uniform float uHasGlow; uniform int uPass;
 uniform sampler2D uCrack; uniform float uHasCrack;
 out vec4 o;
@@ -28,7 +29,7 @@ void main() {
   vec4 g = texture(uGlow, vUv) * uHasGlow;
   if (uPass == 0 && b.a < 0.996) discard;
   if (uPass == 1 && (b.a >= 0.996 || b.a < 0.004)) discard;
-  o = vec4(mix(b.rgb * vShade, g.rgb, g.a), b.a);
+  o = vec4(mix(b.rgb * vShade, g.rgb, g.a * vGlow), b.a);
   // A crack texel shows once its alpha reaches the bone's threshold; its newest texels glint, molten ones glow.
   vec4 c = texture(uCrack, vUv) * uHasCrack;
   if (c.a > 0.0 && c.a + 0.5 / 255.0 >= vThreshold) {
@@ -101,7 +102,7 @@ export class Renderer {
     this.model = program(gl, MODEL_VS, MODEL_FS);
     this.solid = program(gl, SOLID_VS, SOLID_FS);
     this.buf = { pos: gl.createBuffer(), uv: gl.createBuffer(), normal: gl.createBuffer(), damage: gl.createBuffer(),
-      index: gl.createBuffer(), sorted: gl.createBuffer(), solid: gl.createBuffer() };
+      glow: gl.createBuffer(), index: gl.createBuffer(), sorted: gl.createBuffer(), solid: gl.createBuffer() };
     this.tex = this.texture(null);
     this.glow = this.texture(null);
     this.crack = this.texture(null);
@@ -202,7 +203,7 @@ export class Renderer {
     gl.uniform1i(gl.getUniformLocation(p, 'uCrack'), 2);
     gl.uniform1f(gl.getUniformLocation(p, 'uHasCrack'), this.hasCrack);
     for (const [key, name, data, size] of [['pos', 'aPos', mesh.pos, 3], ['uv', 'aUv', mesh.uv, 2],
-      ['normal', 'aNormal', mesh.normal, 3], ['damage', 'aDamage', mesh.damage, 1]]) {
+      ['normal', 'aNormal', mesh.normal, 3], ['damage', 'aDamage', mesh.damage, 1], ['glow', 'aGlow', mesh.glow, 1]]) {
       const loc = gl.getAttribLocation(p, name);
       if (loc < 0) continue;
       gl.bindBuffer(gl.ARRAY_BUFFER, this.buf[key]);
