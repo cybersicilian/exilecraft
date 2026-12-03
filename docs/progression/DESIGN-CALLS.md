@@ -6024,3 +6024,28 @@ Calls made with defaults:
    every put and take, so it needs no peek. A rack's row opens from an empty place, as before. A brew shelf takes
    one bottle a use, and a second take of the same place within 10 ticks (a double use, or use held down) takes the
    rest of it.
+
+## The Welkin's cloud layer replaces the banks; the seam is see-through ([#1887](https://github.com/cybersicilian/exilecraft/issues/1887), 2026-12-02)
+
+Ian, 2 Dec, on seeing the Welkin: "The top of tall mountains have a cloud skybox around them - I would ideally
+actually like it to be the immersive portals type dimension". Offered a card (one tall overworld, recommended; or a
+see-through seam drawing the Welkin over the overworld), he answered Other: "Just have a robust cloud layer, with a
+see-through seam occluded by clouds". Read as: the Welkin stays a dimension (call 1 of "The Welkin" holds); the cloud
+banks give way to one layer over the whole world; inside it you see through the crossing, and the cloud hides only
+where each world stops. This supersedes call 4 of "The Welkin" (banks, whiteout, cross at 280 and 272). Calls made
+with defaults (`docs/welkin.md` § The cloud layer):
+
+1. **One layer over the whole sky.** The underside at 256, broken over the lowlands (about two thirds cloud, a quarter
+   open, drifting east) so the sun and the local sky still show; closed over and round every mountain that reaches it,
+   far enough that no line of sight from under it reaches the overworld's top (0.8 of the render distance plus a
+   chunk). Options were a solid layer everywhere (the lowlands always overcast, the sun never seen) and a layer only
+   over the ranges (the banks' look again, with softer edges).
+2. **Inside the cloud you see 18 blocks**, never a whiteout, and the fog always ends short of where either world
+   stops. No far-side rendering: Exile Portals' window renderer (#1572) is not needed for this seam.
+3. **The crossing moves to the middle of the shared band**: up at 293, down below 290, both inside the cloud and under
+   the sea's top, so the same slope is around you on both sides. The Welkin's floor stays at 272, so no world needs
+   regenerating for it.
+4. **Each face is seen only from its side.** The layer is broken from below and closed from above (the sea at 296), and
+   each sheet fades over 6 blocks as you rise into or out of the cloud.
+5. **Follow-up:** the two copies of the band (272 to 320) may differ in surface and decoration, now visible at the
+   crossing (#1888).

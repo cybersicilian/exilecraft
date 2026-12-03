@@ -29,7 +29,7 @@ Undergarden and the Nether are exactly the ones nested shells would give.
 
 **Above the crust** the layers stack by altitude, not by scale (`docs/welkin.md`, #1610): the Welkin carries the
 overworld's great mountains on through a cloud deck to y 1,295 at the same x, y and z, and the Aether's portal lights
-only there. Rise to 280 to enter the Welkin; fall below 272 to leave it.
+only there. Rise to 293 to enter the Welkin; fall below 290 to leave it, both inside one cloud layer you see through.
 
 Earth's order fits: a liquid outer core (the Nether's lava seas) round a solid inner core. The acts don't change.
 The Undergarden was already Act 4 and the Nether Acts 4 to 5, so putting the Undergarden first moves no ledger rows.
