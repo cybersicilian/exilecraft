@@ -11,10 +11,14 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MoverType;
+import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.ItemSupplier;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
@@ -47,6 +51,10 @@ public final class ThrownCharge extends Projectile implements ItemSupplier {
     /** Its last real motion, for which way a bore charge cuts. */
     private Vec3 heading = Vec3.ZERO;
     private int bumpCooldown;
+    /** A buried mine (Siegecraft's Mines): the fuse waits until a hostile comes within {@link #TRIP}. */
+    private boolean mine;
+    private static final double TRIP = 1.5;
+    private static final int TRIPPED_FUSE = 10;
 
     public ThrownCharge(EntityType<? extends ThrownCharge> type, Level level) {
         super(type, level);
@@ -95,6 +103,45 @@ public final class ThrownCharge extends Projectile implements ItemSupplier {
         return entityData.get(FUSE);
     }
 
+    boolean stuck() {
+        return entityData.get(STUCK);
+    }
+
+    void setFuse(int ticks) {
+        entityData.set(FUSE, Math.max(1, ticks));
+    }
+
+    /** Laid on a block's top as a mine: still, and its fuse waits for a hostile. */
+    void bury(BlockPos on) {
+        setPos(on.getX() + 0.5, on.getY() + 1.0, on.getZ() + 0.5);
+        stick(Direction.UP);
+        mine = true;
+    }
+
+    /** Return to Sender: off whatever held it and thrown on by {@code by}, its fuse still burning. */
+    void throwBack(LivingEntity by) {
+        stopRiding();
+        face = null;
+        anchor = null;
+        mine = false;
+        entityData.set(STUCK, false);
+        setNoGravity(false);
+        setOwner(by);
+        setPos(by.getX(), by.getEyeY() - 0.1, by.getZ());
+        shootFromRotation(by, by.getXRot(), by.getYRot(), 0.0F, ChargeTable.speed(kind()), 1.0F);
+        knock(SoundEvents.SNOWBALL_THROW);
+    }
+
+    @Override
+    public boolean isPickable() {
+        return true;
+    }
+
+    @Override
+    public InteractionResult interact(Player player, InteractionHand hand) {
+        return Defusing.use(this, player, hand);
+    }
+
     /** Which way a bore cuts: into the face it sticks to, else on along its last flight. */
     public Direction boreDirection() {
         if (face != null) return face.getOpposite();
@@ -111,6 +158,13 @@ public final class ThrownCharge extends Projectile implements ItemSupplier {
         if (level().isClientSide) {
             if (tickCount % 2 == 0) level().addParticle(ParticleTypes.SMOKE, getX(), getY() + getBbHeight(), getZ(), 0, 0.02, 0);
             return;
+        }
+        if (mine) {
+            if (tickCount % 5 != 0 || level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(TRIP),
+                    e -> e instanceof Enemy && e.isAlive()).isEmpty()) return;
+            mine = false;
+            entityData.set(FUSE, TRIPPED_FUSE);
+            knock(SoundEvents.TRIPWIRE_CLICK_ON);
         }
         int left = fuse() - 1;
         entityData.set(FUSE, left);
@@ -208,6 +262,7 @@ public final class ThrownCharge extends Projectile implements ItemSupplier {
         super.addAdditionalSaveData(tag);
         if (!getItem().isEmpty()) tag.put("Item", getItem().save(registryAccess()));
         tag.putInt("Fuse", fuse());
+        if (mine) tag.putBoolean("Mine", true);
         if (face != null && anchor != null) {
             tag.putString("Face", face.getName());
             tag.put("Anchor", NbtUtils.writeBlockPos(anchor));
@@ -219,6 +274,7 @@ public final class ThrownCharge extends Projectile implements ItemSupplier {
         super.readAdditionalSaveData(tag);
         if (tag.contains("Item")) ItemStack.parse(registryAccess(), tag.getCompound("Item")).ifPresent(s -> entityData.set(ITEM, s));
         entityData.set(FUSE, tag.getInt("Fuse"));
+        mine = tag.getBoolean("Mine");
         face = tag.contains("Face") ? Direction.byName(tag.getString("Face")) : null;
         anchor = NbtUtils.readBlockPos(tag, "Anchor").orElse(null);
         boolean stuck = face != null && anchor != null;

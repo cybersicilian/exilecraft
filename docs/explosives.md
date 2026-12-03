@@ -57,11 +57,33 @@ A bore charge cuts into the face it sticks to, so sticky is the tunneller's casi
 - **Sapper:** sells TNT, clay grenades and powder bombs, then dynamite after the Foundry Keeper (`sapper.json`).
 - **Dispensers** throw any charge.
 
+## Skills
+
+Bomb Squad and Siegecraft act on lit charges (`explosive/Defusing.java`, [#1958](https://github.com/cybersicilian/exilecraft/issues/1958)):
+
+- **Snuff** (anyone): use a lit charge with an empty hand (or a water bucket, which stays full) and it goes out and
+  comes back to your hand, casing and all; that trains Bomb Squad (`exile_core:snuff`, 8 XP). Bomb Squad's gunpowder
+  bonus is the chance of a gunpowder with it. An empty hand on a bomb rabbit takes its bomb off, and it is a plain
+  rabbit again. A buried mine is picked up the same way.
+- **Return to Sender** (Bomb Squad 99): an empty hand throws the lit charge back instead, its fuse still burning;
+  sneak to snuff it.
+- **Smother** (Bomb Squad perk): wool placed against a lit charge or primed TNT muffles it to a puff.
+- **Chain Break** (Bomb Squad perk): snuffing one charge snuffs every lit charge within 3 blocks.
+- **Charge strength** (Siegecraft bonus, +30% at 99): every charge you throw is that much bigger: blast power, the
+  bore's length, a payload's reach. The beenade's bees and the popper's colour stay the same.
+- **Fuse Lore** (Siegecraft perk): thrown sneaking, a charge has half its fuse.
+- **Mines** (Siegecraft perk): sneak-use a charge on the top of a block and it is buried there, lit but waiting.
+  When a hostile comes within 1.5 blocks it clicks and goes off half a second later.
+
+Left for later: Fuse Sight (a closing ring on a lit fuse), Snip and Hot Potato (they act on TNT), Fuse Lore's wired
+trigger, and Defuse, Breaching Charge and Undermine (they need raiders' charges and structure checks).
+
 ## Files
 
 - `explosive/ChargeKind.java` (the thirteen, their defaults), `Casing.java`, `ChargeTable.java` (the data's
   numbers), `ChargeItem.java`, `ThrownCharge.java` (flight, bounce, stick, fuse), `Blasts.java` (what each does),
-  `Lingering.java` (smoke clouds, cooling lava, beenade bees), `BombRabbit.java`, `Explosives.java` (registration).
+  `Lingering.java` (smoke clouds, cooling lava, beenade bees), `BombRabbit.java`, `Defusing.java` (the skills),
+  `Explosives.java` (registration); `ExplosivesGameTest.java` (#1957).
 - `tools/explosives/gen.py` writes the recipes, item models, lang (`assets/exile_explosives/lang/en_us.json`),
   `charges.json`, the rubber tag and the bomb fish's Tide catch; `--check` says if any is stale.
 - Sprites: `textures/item/explosive/`, drawn by rule in `tools/explosives/sprites.py` (the icons and the casing

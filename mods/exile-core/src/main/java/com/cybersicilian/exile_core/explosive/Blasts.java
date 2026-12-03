@@ -71,7 +71,8 @@ public final class Blasts {
      * rabbit), {@code owner} who lit it, and {@code heading} which way a bore cuts.
      */
     public static void burst(ServerLevel level, Entity source, @Nullable Entity owner, ChargeKind kind, Vec3 at, Direction heading) {
-        float size = ChargeTable.size(kind);
+        float size = ChargeTable.size(kind) * (kind.burst == ChargeKind.Burst.BEES || kind.burst == ChargeKind.Burst.CONFETTI
+                ? 1.0F : Defusing.strength(owner));   // Siegecraft's charge strength
         switch (kind.burst) {
             case FRAG -> level.explode(source, damage(level, source, owner), null, at.x, at.y, at.z, size, false, Level.ExplosionInteraction.NONE);
             case HEAVE -> level.explode(source, damage(level, source, owner), new Cap(HEAVE_HARDNESS, false), at.x, at.y, at.z, size,
@@ -95,7 +96,7 @@ public final class Blasts {
     }
 
     /** Breaks only blocks no harder than its cap; a shattering cap also lets the blast through them as through stone. */
-    private static final class Cap extends ExplosionDamageCalculator {
+    static final class Cap extends ExplosionDamageCalculator {
         private final float hardness;
         private final boolean shatter;
 
@@ -123,7 +124,7 @@ public final class Blasts {
     }
 
     /** A pop at the mouth, then a 1x2 tunnel (a 1x1 shaft up or down) cut {@code length} blocks on, stopping at what's too hard or wet. */
-    private static void bore(ServerLevel level, Entity source, @Nullable Entity owner, Vec3 at, Direction dir, int length) {
+    static void bore(ServerLevel level, Entity source, @Nullable Entity owner, Vec3 at, Direction dir, int length) {
         level.explode(source, damage(level, source, owner), null, at.x, at.y, at.z, 1.0F, false, Level.ExplosionInteraction.NONE);
         BlockPos start = BlockPos.containing(at);
         List<BlockPos> cut = new ArrayList<>();
@@ -151,7 +152,7 @@ public final class Blasts {
     }
 
     /** Loose earth in every open cell of the ball, except where a creature's head is (feet get buried, nobody smothers). */
-    private static void fill(ServerLevel level, Entity source, @Nullable Entity owner, Vec3 at, float radius) {
+    static void fill(ServerLevel level, Entity source, @Nullable Entity owner, Vec3 at, float radius) {
         Set<BlockPos> heads = new HashSet<>();
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, AABB.ofSize(at, radius * 2 + 2, radius * 2 + 2, radius * 2 + 2))) {
             heads.add(BlockPos.containing(e.getEyePosition()));
@@ -165,7 +166,7 @@ public final class Blasts {
     }
 
     /** Water: fire out, lava quenched (a source to obsidian, a flow to cobblestone), farmland wet, what water hurts scalded. */
-    private static void wet(ServerLevel level, Entity source, @Nullable Entity owner, Vec3 at, float radius) {
+    static void wet(ServerLevel level, Entity source, @Nullable Entity owner, Vec3 at, float radius) {
         Entity who = who(source, owner);
         for (BlockPos p : ball(at, radius, p -> true)) {
             BlockState s = level.getBlockState(p);
@@ -201,7 +202,7 @@ public final class Blasts {
     }
 
     /** Magma: what stands near burns eight seconds; lava splashes on the ground round it and cools to stone in ten. */
-    private static void magma(ServerLevel level, Entity source, @Nullable Entity owner, Vec3 at, float radius) {
+    static void magma(ServerLevel level, Entity source, @Nullable Entity owner, Vec3 at, float radius) {
         double reach = radius + 2;
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, AABB.ofSize(at, reach * 2, reach * 2, reach * 2))) {
             if (e.distanceToSqr(at) <= reach * reach) e.igniteForTicks(FIRE_TICKS);
@@ -218,7 +219,7 @@ public final class Blasts {
     }
 
     /** Quicklime: every liquid in the ball is drunk, waterlogged blocks dried. */
-    private static void dry(ServerLevel level, Entity source, @Nullable Entity owner, Vec3 at, float radius) {
+    static void dry(ServerLevel level, Entity source, @Nullable Entity owner, Vec3 at, float radius) {
         Entity who = who(source, owner);
         for (BlockPos p : ball(at, radius, p -> !level.getFluidState(p).isEmpty())) {
             BlockState s = level.getBlockState(p);
