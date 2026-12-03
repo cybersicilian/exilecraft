@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 17:27 MST, by local-agent-mode-eng-journal: Location banner now matches the level-up banners and both are animated (6659b07d): Core's new ui/client/dusk/DuskBanner draws the dusk band, emblem diamond, spaced heading and lines, playing in (unroll, emblem pop, lett… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 17:35 MST, by local-agent-mode-eng-journal: Floating islands redrawn (9e772382, #1635), from Ian's "Welkin structure generation is pretty shit". Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Ian's local checkout: `~/Documents/Projects/exilecraft`. The old `~/Documents/Projects/friendsgiving-mc-27` path is a symlink to it (moved 2026-11-30), so older worktrees and scripts still resolve. Modlab workspace: `~/Documents/Projects/modlab`.
 
 ## Current state
+
+2026-12-02: **Floating islands redrawn** ([#1635](https://github.com/cybersicilian/exilecraft/issues/1635), 9e772382; Ian: "Welkin structure generation is pretty shit"). Each island was a flat disc on an inverted cone with about a hundred one-block spikes under it. `IslandShape` now draws a stretched outline bent into bays, a rolling top on a dome, an underside of a rounded mass with hanging lobes (no spikes) in warped rock bands, a lake basin with a meandering stream to one lip, the aerie on a level pad under a hipped copper-stair roof, and islets just off the rim. Grassy islands are overgrown (vines, hanging roots, glow berries). Majors start at level 350 (sky lakes 340). Wilderness built with tests. Not seen in a client. `python3 tools/worldgen/island_preview.py out.png` renders islands from the real shape without a game. Islands that were half generated before this commit show a seam; look in a new world.
 
 2026-12-02: **The location banner is the level-up banner, animated** (Ian: "Location banners should look like the level up banners, please. (and maybe we can animate that)"): both are one `ui/client/dusk/DuskBanner` in Core: the dusk band between gilt lines, an emblem in a diamond on the top line, spaced heading, lines under. It plays in (band unrolls, emblem drops in, letters settle from the middle out, a glint runs along the gilt) and narrows as it fades. The location banner's emblem is the place's pip (house, landmark diamond, Foundry star, a compass needle for a region); a level banner glides below a showing location banner (`DuskBanner.standing`/`below`). Wilderness `client/CompassBar`, Core `ledger/client/LevelBanner`. Core and Wilderness built with tests; not yet seen in a client ([#1789](https://github.com/cybersicilian/exilecraft/issues/1789)'s look covers it).
 
@@ -263,9 +265,7 @@ One line per piece of work; the issue holds the detail. The section's full text 
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 17:27 MST** · local-agent-mode-eng-journal · `h-72357d` — Location banner now matches the level-up banners and both are animated (6659b07d): Core's new ui/client/dusk/DuskBanner draws the dusk band, emblem diamond, spaced heading and lines, playing in (unroll, emblem pop, letters from the middle out, gilt glint) and… **Next:** See it in a client with #1789's look: arrive somewhere new, and level a skill while the location banner shows (the level banner should sit below it and glide back up).
-- **2026-12-02 17:20 MST** · local-agent-mode-eng-journal · `h-c95694` — Every plain loading wait in the world-making panel's look (#1703, 54d1ce0b): a shared client/prep/WaitPanel (title, shuttle bar, time waited) now draws the message screens ("Reading world data", "Preparing for world creation", "Saving world"), the connect scr… **Next:** Ian looks at the whole trip in a client (#1703): world list, world making, Loading terrain, Save and Quit, and joining a server should all read as one panel.
-- **2026-12-02 17:04 MST** · local-agent-mode-eng-journal · `h-ac30f4` — "Loading terrain" screen restyled to match the world-making panel (#1703, a09a8445): TerrainPanel draws PrepPanel's shaded brass-rimmed box with a shuttle bar, chunks received and the wait, on every ReceivingLevelScreen (joins and dimension changes); PrepPane… **Next:** Ian looks at a new world's loading screens (#1703): world making, then Loading terrain, should read as one panel.
+- **2026-12-02 17:35 MST** · local-agent-mode-eng-journal · `h-ea2333` — Floating islands redrawn (9e772382, #1635), from Ian's "Welkin structure generation is pretty shit". **Next:** #1635's client look in a new world: locate major_sky_island and sky_lake in the Welkin and a minor island in the overworld.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
