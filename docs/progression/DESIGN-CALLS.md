@@ -4635,7 +4635,7 @@ strap on logs, a strap block takes its place so rails turn up only where the pla
 - **Log Strap** (`exile_wilderness:log_strap`, Act 0, two cordage by hand, three straps). Two cords lashed flat over a
   sturdy top, along a horizontal axis. Every structure piece, from any mod, that lays a flat straight rail on a log
   (`#minecraft:logs`) gets a strap there instead (`LogStraps`, applied after the piece's processors by
-  `LogStrapTemplateMixin`). A scan of the pack's structure NBT found 87 templates holding both rails and logs: Trek (43, its pillager-outpost log piles among
+  `StructureMotifsMixin`; since #1864 one of the structure motifs). A scan of the pack's structure NBT found 87 templates holding both rails and logs: Trek (43, its pillager-outpost log piles among
   them), Moog's Voyager Structures, Create: LTAB, Goety, Abridged, Alex's Caves, Explorify, Additional Structures,
   Integrated Aether, TLC, Incendium. Rails on anything else (planks, stone, gravel: real track) stay rails. Rails in
   loot tables are left alone: they are mining loot with a use.
@@ -5965,3 +5965,62 @@ defaults:
 4. **Earthworks are shared.** Banks and cuts beside the road and round the pads follow the land on a slope of a block
    a block (`Earthworks`, used by the Wake Hall's ground too).
 5. New worlds only, as for the Wake Hall: a Foundry that stands isn't rebuilt.
+
+## Structure motifs become real decor (#1864, 2026-12-02)
+
+Ian, 2 Dec, of a tavern loft railed with open spruce trapdoors: "Motifs like this in all structures should use actual
+decorative blocks. Trapdoors, rails, etc. which are frequently used for alternate aesthetic purposes - should be
+reconfigured to the decorative blocks." Calls made with defaults (detail: `docs/worldgen.md`, "Structure motifs"):
+
+1. **Every structure, as placed, no template edited**: one hook after each piece's own processors (the log strap's,
+   now general), so other mods' jars stay as shipped (#602's "swap by processor").
+2. **Five motifs, the clear ones**, picked from a scan of 3,064 templates: open trapdoor over a drop becomes Macaw's
+   balcony rail, flat beside a window Macaw's shutter, a capped fence post Handcrafted's table, stairs with arms
+   Handcrafted's chair or couch, a rail on a log the log strap. Targets are what the decor dedup kept (Handcrafted
+   over Macaw's for seats and tables; Macaw's shutter as its group's base; the balcony, not the stair railing, since
+   it rails a floor's edge).
+3. **Same wood or nothing**: the piece is the source's own wood (Every Compat's copy for a modded wood); a block with
+   no wooden piece (iron and copper trapdoors, stone stairs) keeps its look.
+4. **Ambiguous uses stay** (panelling, awnings, ceiling trapdoors, armless stair chairs, piece-edge railings) until
+   each gets its own call: #1865.
+5. **A config off switch per motif** (`exile_wilderness-motifs.toml`), since no boot has looked at them yet.
+
+## Removed blocks out of structures (#1866, 2026-12-02)
+
+Ian, 2 Dec, after the trapdoor railings (#1864): "Furnaces and crafting benches as well (and other blocks we've removed
+as well) should not appear in structures either and be more finetuned." Calls made with defaults (detail:
+`docs/structure-rewrites.md`):
+
+1. **Every structure, as placed, no template edited**: one more hook after each piece's processors, run before the
+   decor motifs so they read the pack's blocks. This overrides vanilla-rework s1's "furnaces already placed in villages
+   and ruins stay as job-site decor" and the merge notes that let Goety's buildings keep their pine.
+2. **Cut and merged blocks become the ledger's replacement**, one for one, generated from the ledger (1,543 swaps, 61
+   seen in templates). Kept out: blocks that work where they stand (temple-trap pistons, dispensers, observers;
+   spawners; jigsaws; infested stone) and replacements that would break the spot (a sack's or knapsack's loot, a
+   cannon as its mount). The traps stay working until traps of pack parts exist: swapped for Create parts they
+   stopped firing, and Ian had them restored (2 Dec: "Restore working traps"; #1870, #1878).
+3. **"Fine-tuned" means the building picks the station.** A crafting table is the stump of the building's own wood; a
+   furnace in a smithy (anvil, grindstone, smithing table or lava within 4) is the Blast Furnace hearth, in any other
+   room a Candlelight stove of the stone around it, or Farmer's Delight's stove in a plank house; a blast furnace is
+   the hearth; a brewing stand the alchemy bench; cauldrons the Exile cauldron.
+4. **Found stations are found loot** (soft gates): a village kitchen's stove (Act 1) or a smithy's hearth (Act 1) may
+   come early, as vanilla villages' smithing tables did. Not seen in a game yet; code-built pieces wait: #1868.
+
+## Sneak-use verbs win over Carry On ([#1867](https://github.com/cybersicilian/exilecraft/issues/1867), 2026-12-02)
+
+Ian, 2 Dec: "I can't cycle through knapping options because it picks it up to move. I assume this will be the case
+with pottery etc." Carry On lifts any block entity on sneak + use with both hands empty, and it saw the click first.
+Calls made with defaults:
+
+1. **A block's own sneak-use wins.** A block whose sneak-use is a verb of its own goes in the block tag
+   `exile:sneak_use`, and Carry On never lifts it. Each mod lists its own blocks there. Core adds the tag to Carry
+   On's own `carryon:block_blacklist`, so this needs no code and no config edit.
+2. **In the tag now:** the knapping surface, carving, forge workpiece, assembly and gunsmith's vise (Tinkers); clay
+   being formed, the crucible, both cauldrons and the chemist's bench (Core). The crucible and the workpiece lose
+   nothing, since their own sneak-use is already a lift (the crucible's keeps the metal, to pour). The cauldrons were
+   `exile:carry/medium` and can't be carried now: tipping out a brew matters more.
+3. **Storage stays carryable** (Ian, 2 Dec, [#1871](https://github.com/cybersicilian/exilecraft/issues/1871): "Keep carrying"). Jars, crocks and racks had a
+   sneak verb too, so each moved to a gesture Carry On doesn't use. A jar shows its fill dial (what it holds) on
+   every put and take, so it needs no peek. A rack's row opens from an empty place, as before. A brew shelf takes
+   one bottle a use, and a second take of the same place within 10 ticks (a double use, or use held down) takes the
+   rest of it.

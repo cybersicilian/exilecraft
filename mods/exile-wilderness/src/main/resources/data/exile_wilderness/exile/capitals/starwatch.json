@@ -36,7 +36,7 @@
   "buildings": [
     {"id": "great_glass", "name": "the Great Glass", "zone": "seat", "width": [17, 17], "depth": [17, 17], "floors": [4, 4], "height": 6, "roof": "dome", "shell": "great",
      "floors_rooms": [["star_hall"], ["chart_archive", "orrery_room"], ["lens_room", "provost_quarters"], ["observing_deck"]],
-     "residents": [{"entity": "minecraft:villager", "n": 4}], "loot": "minecraft:chests/village/village_cartographer"},
+     "residents": [{"entity": "minecraft:villager", "n": 4}]},
     {"id": "library", "name": "the Library of the Watch", "zone": "core", "min": 1, "max": 1, "width": [15, 15], "depth": [11, 11], "floors": [2, 2], "height": 5, "roof": "gable", "shell": "stone",
      "floors_rooms": [["reading_room"], ["scriptorium"]], "residents": [{"entity": "minecraft:villager", "n": 2}]},
     {"id": "vigil_chapel", "name": "the Vigil Chapel", "zone": "core", "min": 1, "max": 1, "width": [11, 11], "depth": [15, 15], "floors": [1, 1], "height": 8, "roof": "dome", "shell": "observatory",
@@ -82,6 +82,7 @@
       {"role": "lamp_table", "at": "on_table", "near": "chart_table", "n": 1},
       {"role": "telescope", "at": "wall", "n": 1, "by": "jev pass2 r1"},
       {"role": "shelf", "at": "wall", "n": 1, "by": "jev pass2 r1"},
+      {"role": "chest", "at": "corner", "n": 1, "loot": "exile_wilderness:chests/capital/starwatch_charts"},
       {"role": "books", "at": "on_table", "near": "chart_table", "n": 1, "by": "jev pass2 r2"},
       {"role": "long_table", "at": "center", "n": 1, "by": "jev pass2 r3"},
       {"role": "orrery", "at": "center", "n": 1, "by": "jev pass2 r4"}]},
@@ -107,7 +108,7 @@
       {"role": "desk", "at": "wall", "n": 1},
       {"role": "chair", "at": "around", "near": "desk", "n": 1},
       {"role": "bookshelf", "at": "wall", "n": 2},
-      {"role": "chest", "at": "corner", "n": 1, "loot": "minecraft:chests/village/village_cartographer"},
+      {"role": "chest", "at": "corner", "n": 1, "loot": "exile_wilderness:chests/capital/starwatch_provost"},
       {"role": "rug", "at": "floor", "n": 3},
       {"role": "wardrobe", "at": "wall", "n": 1, "by": "jev pass2 r3"},
       {"role": "banner", "at": "wall_high", "n": 2, "by": "hand, after Jev"}]},
@@ -158,7 +159,7 @@
       {"role": "stove", "at": "wall", "n": 2},
       {"role": "counter", "at": "wall", "n": 2},
       {"role": "sink", "at": "wall", "n": 1},
-      {"role": "barrel", "at": "corner", "n": 2},
+      {"role": "barrel", "at": "corner", "n": 2, "loot": "exile_wilderness:chests/capital/starwatch_kitchen"},
       {"role": "pot", "at": "corner", "n": 1, "by": "jev r1"},
       {"role": "tableware", "at": "on_table", "near": "counter", "n": 1, "by": "jev r2"},
       {"role": "shelf", "at": "wall", "n": 1, "by": "jev r3"},
@@ -191,7 +192,7 @@
       {"role": "chair", "at": "around", "near": "desk", "n": 1},
       {"role": "chart_table", "at": "wall", "n": 1},
       {"role": "bookshelf", "at": "wall", "n": 2},
-      {"role": "chest", "at": "corner", "n": 1, "loot": "minecraft:chests/village/village_cartographer"},
+      {"role": "chest", "at": "corner", "n": 1, "loot": "exile_wilderness:chests/capital/starwatch_astronomer"},
       {"role": "telescope", "at": "wall", "n": 1, "by": "jev r1"},
       {"role": "orrery", "at": "center", "n": 1, "by": "jev r2"},
       {"role": "lens_bench", "at": "wall", "n": 1, "by": "jev pass2 r1"},
@@ -219,7 +220,7 @@
       {"role": "bed", "at": "row", "n": 1},
       {"role": "desk", "at": "wall", "n": 1},
       {"role": "lamp_table", "at": "on_table", "near": "desk", "n": 1},
-      {"role": "chest", "at": "corner", "n": 1},
+      {"role": "chest", "at": "corner", "n": 1, "loot": "exile_wilderness:chests/capital/starwatch_cell"},
       {"role": "telescope", "at": "wall", "n": 1, "by": "jev r1"},
       {"role": "chair", "at": "around", "near": "desk", "n": 2, "by": "jev pass2 r1"},
       {"role": "chart_table", "at": "center", "n": 1, "by": "jev pass2 r2"},
@@ -229,7 +230,7 @@
       {"role": "cot", "at": "row", "n": 3},
       {"role": "flask_shelf", "at": "wall", "n": 2},
       {"role": "basin", "at": "wall", "n": 1},
-      {"role": "chest", "at": "corner", "n": 1},
+      {"role": "chest", "at": "corner", "n": 1, "loot": "exile_wilderness:chests/capital/starwatch_infirmary"},
       {"role": "bed", "at": "row", "n": 1, "by": "jev pass2 r1"}]},
     "herbarium": {"purpose": "a glasshouse herbarium of herbs and specimens", "items": [
       {"role": "planter", "at": "wall", "per": 2, "max": 12},
@@ -245,7 +246,7 @@
     "storeroom": {"purpose": "a storeroom", "items": [
       {"role": "crate", "at": "wall", "per": 3, "max": 8},
       {"role": "barrel", "at": "corner", "n": 3},
-      {"role": "chest", "at": "focal"},
+      {"role": "chest", "at": "focal", "loot": "exile_wilderness:chests/capital/starwatch_store"},
       {"role": "shelf", "at": "wall", "n": 1, "by": "jev r1"}]},
     "gate_post": {"purpose": "a gate warden's post", "items": [
       {"role": "bell", "at": "focal"},
@@ -259,7 +260,7 @@
       {"role": "counter", "at": "beside_focal", "n": 2},
       {"role": "table", "at": "center", "n": 1},
       {"role": "chair", "at": "around", "near": "table", "n": 2},
-      {"role": "barrel", "at": "corner", "n": 1},
+      {"role": "barrel", "at": "corner", "n": 1, "loot": "exile_wilderness:chests/capital/starwatch_kitchen"},
       {"role": "sink", "at": "wall", "n": 1, "by": "jev pass2 r1"},
       {"role": "tableware", "at": "on_table", "near": "table", "n": 1, "by": "jev pass2 r1"},
       {"role": "pot", "at": "corner", "n": 1, "by": "jev pass2 r2"},
@@ -278,7 +279,7 @@
       {"role": "nightstand", "at": "wall", "n": 1},
       {"role": "lamp_table", "at": "on_table", "near": "nightstand", "n": 1},
       {"role": "wardrobe", "at": "wall", "n": 1},
-      {"role": "chest", "at": "corner", "n": 1},
+      {"role": "chest", "at": "corner", "n": 1, "loot": "exile_wilderness:chests/capital/starwatch_home"},
       {"role": "rug", "at": "floor", "n": 2}]}
   }
 }

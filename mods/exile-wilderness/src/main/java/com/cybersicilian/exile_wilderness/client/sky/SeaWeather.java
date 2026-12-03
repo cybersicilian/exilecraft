@@ -87,6 +87,11 @@ final class SeaWeather {
         }
     }
 
+    /** Whether lightning is lit in the sea: its flicker changes within a tick, so the sea is redrawn every frame. */
+    static boolean flashing() {
+        return !FLASHES.isEmpty();
+    }
+
     /** Ready for one frame of the sea: the patches and the flashes' time as of now. */
     static void frame(ClientLevel level, float partialTick) {
         patches = SeaStorms.shown();

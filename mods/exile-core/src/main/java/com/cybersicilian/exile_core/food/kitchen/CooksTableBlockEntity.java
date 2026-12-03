@@ -239,6 +239,7 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
 
     /** A finished dish: a townsperson's waits on the table, stamped; a player's pops out and trains Cooking. */
     private void serve(Level level, BlockPos pos, ItemStack dish, WorkshopRecipes.Recipe r) {
+        if (level instanceof ServerLevel sl) Cue.made(sl, pos, List.of(dish));   // the dish pops up over the table
         if (forTake) {
             ready = FoodStacks.stampCooked(dish, level, grade, cookLevel);
             if (level instanceof ServerLevel sl) Cue.done(sl, pos);

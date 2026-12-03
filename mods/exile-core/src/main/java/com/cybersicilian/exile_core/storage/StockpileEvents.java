@@ -60,7 +60,7 @@ public final class StockpileEvents {
             SoundType s = post.getSoundType(level, at, player);
             level.playSound(null, at, s.getPlaceSound(), SoundSource.BLOCKS, (s.getVolume() + 1f) / 2f, s.getPitch() * 0.8f);
             if (!player.getAbilities().instabuild) stack.shrink(1);
-            if (player instanceof ServerPlayer sp) ExileHints.fire(sp, "place", post);
+            if (player instanceof ServerPlayer sp) ExileHints.fire(sp, "place", post, at);
         }
         return true;
     }

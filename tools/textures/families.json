@@ -126,6 +126,7 @@
   {"glob": "mods/exile-wilderness/*/textures/block/log_strap.png", "by": "hand art, the log strap (ac4918c5, #1451)"},
   {"glob": "mods/exile-core/*/textures/block/head_mug_*.png", "by": "hand art, the head mugs (43c5a9cc)"},
   {"glob": "mods/exile-core/*/assets/mysticalagriculture/textures/block/*", "by": "tools/textures/mystical_agriculture*.py (Mystical Agriculture restyle)"},
+  {"glob": "mods/exile-core/*/assets/complicated_bees/textures/block/bee_nest_*", "by": "tools/textures/bee_nests.py (Complicated Bees' wild nest, a shell and a tinted wax layer)"},
   {"glob": "mods/exile-core/*/textures/block/conduit/*.png", "by": "tools/textures/wire_conduits.py"},
   {"glob": "mods/exile-core/*/textures/block/crate/*.png", "by": "mods/exile-core/tools/gen_crates.py (#1025): the pack's third-party woods, drawn from each wood's planks palette"},
   {"glob": "mods/exile-core/*/textures/block/*_crate_*.png", "by": "hand art, Act 0 art drop 1 (ad87b77d): each crate wears its vanilla wood's look on purpose"},
