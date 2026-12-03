@@ -121,8 +121,8 @@ def screen(args: argparse.Namespace) -> None:
 
 
 def vorbis(path: Path, audio: np.ndarray) -> None:
-    """Writes 48 kHz Ogg Vorbis at quality 5, a second at a time: libsndfile's Vorbis writer crashes on a whole track
-    written in one call."""
+    """Writes 48 kHz Ogg Vorbis at quality 5, a second at a time. One sf.write of a whole track overflows the stack:
+    libvorbis's _preextrapolate_helper allocas a buffer the size of everything written so far (libsndfile 1.2.2)."""
     with sf.SoundFile(path, "w", RATE, audio.shape[1], format="OGG", subtype="VORBIS",
                       compression_level=QUALITY) as f:
         for i in range(0, len(audio), RATE):
