@@ -5,6 +5,9 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 import net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent;
@@ -16,6 +19,8 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 public final class HintEvents {
     /** How often the world-state triggers (night, hunger) are checked, in ticks. */
     private static final int POLL = 100;
+    /** How often the crosshair is read for the {@code look} trigger, in ticks, while a look hint is unseen. */
+    private static final int LOOK = 10;
 
     @SubscribeEvent
     public void onPickup(ItemEntityPickupEvent.Post event) {
@@ -27,7 +32,7 @@ public final class HintEvents {
     @SubscribeEvent
     public void onPlace(BlockEvent.EntityPlaceEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
-            ExileHints.fire(player, "place", event.getPlacedBlock());
+            ExileHints.fire(player, "place", event.getPlacedBlock(), event.getPos());
         }
     }
 
@@ -58,10 +63,20 @@ public final class HintEvents {
         ExileHints.forget(event.getEntity().getUUID());
     }
 
+    /** The first time the crosshair rests on a block within reach: the encounter with a thing found in the world. */
+    private static void look(ServerPlayer player) {
+        if (!ExileHints.wants(player, "look")) return;
+        if (!(player.pick(player.blockInteractionRange(), 1f, false) instanceof BlockHitResult hit)
+                || hit.getType() != HitResult.Type.BLOCK) return;
+        BlockState state = player.level().getBlockState(hit.getBlockPos());
+        if (!state.isAir()) ExileHints.fire(player, "look", state, hit.getBlockPos());
+    }
+
     @SubscribeEvent
     public void onTick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         ExileHints.tick(player);
+        if (player.tickCount % LOOK == 0 && !player.isSpectator()) look(player);
         if (player.tickCount % POLL != 0 || player.isSpectator()) return;
         Level level = player.level();
         if (level.dimension() == Level.OVERWORLD && level.isNight() && (ExileHints.wants(player, "night")

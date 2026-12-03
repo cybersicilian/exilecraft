@@ -3,6 +3,7 @@
 One-mod rule (Ian, 2026-11-29): **no expository on-screen text; feedback is diegetic.** The world tells the player
 what happened: sounds, particles, ghosts of what's needed, a small brass dial, block states, item wear. Detail goes in
 the Ledger (key J) and in tooltips. Remove text, don't restyle it.
+The one way to teach a process in words is a card standing in the world the first time (§ "How a process is taught").
 
 ## Never
 
@@ -160,6 +161,28 @@ designs". A list to pick from stands on its block instead of opening a screen.
 - The two so far: `CardRack` (stump, benches, workshop tables, Cook's Table) and `TallyBoard` (a stockpile's corner
   post; others see its pictures and counts, not its fill box). Art: `tools/gui/world_boards.py`.
 
+## How a process is taught: a card in the world, once
+
+Ian, 2026-12-02: "For diegetic processes, you should show in game tooltips for the first time the player encounters
+them", then "I'd like them to appear in space, actually" and "such spatial popups should be visible to everyone". A
+diegetic process (a thing worked in the world with no screen to explain it: the stump and its cards, knapping, a bow
+drill, a pit kiln, a cauldron's paddle, a stockpile's posts, a world board) teaches itself once, on a card standing by
+the thing. It is the one place how-to words appear outside the Ledger.
+
+- **Data, not code**: a first-steps hint (`exile/hints/*.json`) with `"tooltip": true`. Its line is written into the
+  Diary as always, and that once it also stands in the world (`hints/HintTip`, drawn by `hints/client/HintCards`).
+- **Where it stands**: over the block it tells of, over a creature's head, or (a thing picked up or made, with no block
+  of its own) floating before the learner a little right of the crosshair. It faces the viewer, keeps one size on
+  screen like a tooltip, and shows through walls. Name at its head, the line under it, dusk ground, gilt frame.
+- **Everyone near sees it** (within 24 blocks of the learner); someone else's floating card stands over their head.
+- **How long**: about three words a second (5 to 22 s, `Hint.readingMillis`), counted only while the thing is in view
+  and no screen is open; then it fades. No click to dismiss. One card per thing at a time.
+- **When it fires**: `look` (the crosshair first rests on the block within reach) for things met in the world, which
+  covers ones the player made too; `place` and `pickup` and mods' own triggers otherwise. A trigger fired at a thing
+  says where with `ExileHints.fire(player, trigger, state, pos)` or `fire(player, trigger, subject, HintTip.Where.of(...))`.
+- **Only processes**: news, states and story lines (a form gained, night falling, a law broken) stay Diary-only. The
+  line follows "Plain words": what to do, in order, with which hand and key.
+
 ## Other homes for information
 
 - **Progression is advancements** (`docs/progression/advancements.md`, since 2026-11-30 in place of the Leads): one tab
@@ -177,7 +200,7 @@ designs". A list to pick from stands on its block instead of opening a screen.
   shows nothing of its own.
 - **First-steps hints** are written into the Ledger's **Diary** by the day they were met (`hints/ExileHints`, data in
   `exile/hints/*.json`), beside the places found that day.
-  The HUD shows only a quill mark. Story lines (sealed doors, Recall learned, a form taken or lifted) are hint data too,
+  The HUD shows only a quill mark; a hint about a diegetic process also stands in the world once (above). Story lines (sealed doors, Recall learned, a form taken or lifted) are hint data too,
   and so is the *why* behind a refusal the player meets again and again: fire a hint trigger beside the `Cue.no`
   (a craft below its skill, a Trading Post outside a Market Hall) and the Diary says it once.
 - **The HUD** (`ledger/client/LedgerClient`): skill ticker is icon plus bar; a red bookmark flutters when picks wait;
