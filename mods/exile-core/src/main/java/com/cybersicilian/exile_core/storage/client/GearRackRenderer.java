@@ -15,7 +15,9 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * What a rack holds, drawn where it is kept (#389): a weapon rack's four pieces upright side by side, blade or head
@@ -27,6 +29,18 @@ public final class GearRackRenderer implements BlockEntityRenderer<StorageBoxBlo
     private final PartRenderer<StorageBoxBlockEntity> stores = CoreWorks.stores();
 
     public GearRackRenderer(BlockEntityRendererProvider.Context ctx) {}
+
+    /**
+     * Only racks and ammo stores draw here. Crates, baskets and sacks share the block entity type, and without this
+     * every one in view still had its light read and its draw set up every frame, to draw nothing (Exilecraft FPS pass,
+     * 2 Dec).
+     */
+    @Override
+    public boolean shouldRender(StorageBoxBlockEntity box, Vec3 camera) {
+        Block block = box.getBlockState().getBlock();
+        return (block instanceof GearRackBlock || block instanceof AmmoStoreBlock)
+                && BlockEntityRenderer.super.shouldRender(box, camera);
+    }
 
     @Override
     public void render(StorageBoxBlockEntity box, float partial, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {

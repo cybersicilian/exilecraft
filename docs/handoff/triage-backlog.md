@@ -2,6 +2,8 @@
 
 ## Moved from HANDOFF.md Triage (2026-12-02, size limit)
 
+- Agents (one game slot): [#1800](https://github.com/cybersicilian/exilecraft/issues/1800) small: see the resistances in a client; done when its checks are seen, then balance.
+- Agents (one game slot): [#1688](https://github.com/cybersicilian/exilecraft/issues/1688) small: boot the local sky; done when each check on the issue is seen or has its own issue.
 - Agents: [#1750](https://github.com/cybersicilian/exilecraft/issues/1750) small: the slot wait comes before the GameTest world is wiped; done when a run queued in one checkout leaves the running world alone and starts fresh.
 - Agents: [#1768](https://github.com/cybersicilian/exilecraft/issues/1768) small: done when two queued Lens tours each shoot their own.
 - Agents: [#1689](https://github.com/cybersicilian/exilecraft/issues/1689) medium (no game): our night systems (storm nights, invasions, vermin, raids, forms, town schedules) read the sun over their place, not the world clock; done when each reads `LocalSky` or is listed in docs/sky.md as on the world clock.

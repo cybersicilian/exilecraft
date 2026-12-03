@@ -422,7 +422,17 @@ JUnit before anything touches the world.
 3. **Deep history at worldgen** (R7) and the peoples (R1 table). [#1421](https://github.com/cybersicilian/exilecraft/issues/1421) Built:
    the four peoples are data (`legends/realm/peoples/`), `/legends realm` shows who holds the land you stand on.
 4. **Trade commodities and town trade** (R3), then laws and mandates (R2). [#1422](https://github.com/cybersicilian/exilecraft/issues/1422)
-5. **The live world turn** (R4) and politics (R1b), Chronicle and rumours (R6). [#1423](https://github.com/cybersicilian/exilecraft/issues/1423)
+5. **The live world turn** (R4) and politics (R1b), Chronicle and rumours (R6). [#1423](https://github.com/cybersicilian/exilecraft/issues/1423) Built
+   (2026-12-02, compiled, not yet seen in a world): Legends `realm/RealmSeasons` reports each season the calendar passes
+   (`Prehistory.Ages.turnOn`: the history ends on the Wake's spring) and tells what comes back into the Chronicle at
+   salience 30 and up, from the records it opened on (`Annals` resumes from any records). `RealmHamlets` raises each hamlet
+   the turn founded as a Commons town of three settlers round a campfire once its chunk and the eight round it are loaded.
+   `RealmRumours`: on *news*, a townsperson tells the nearest of the last two seasons' off-screen events within 3 km that
+   the player hasn't heard, and it pins the place in the player's places (Ledger, maps, atlas). `/legends realm turn`
+   forces a season. Heirloom titles are saved with the world (`RealmData` titles) so a resumed teller names them as
+   the history did. The turn runs on the rules' own towns until Commons reports its own
+   ([#1845](https://github.com/cybersicilian/exilecraft/issues/1845)). Left: see it in a world against
+   `libs/exile-sim/module/local.sh` (a few `/legends realm turn`s, then talk *news* in a town).
 6. **War** (R5) through the invasion framework, and titles (R8). [#1424](https://github.com/cybersicilian/exilecraft/issues/1424)
 7. **Artifacts** (R9): the generator, stats by form, the PixelLab parts library and the assembler. [#1425](https://github.com/cybersicilian/exilecraft/issues/1425)
 8. **Player cities** (R8), free or sworn, with their laws and offices. [#1426](https://github.com/cybersicilian/exilecraft/issues/1426)

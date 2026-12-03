@@ -1,0 +1,50 @@
+import Base
+import ./ir.curve as I
+import ./LAWS.curve as Laws
+
+def not_not(x: I.Tri) -> {I.not3(I.not3(x)) == x : I.Tri}:
+  match x:
+    case I.Yes{}: {==}
+    case I.No{}: {==}
+    case I.Dunno{}: {==}
+
+def Laws.neg_neg(c, f):
+  not_not(I.eval(c, f))
+
+def dm(x: I.Tri, y: I.Tri) -> {I.not3(I.and3(x, y)) == I.or3(I.not3(x), I.not3(y)) : I.Tri}:
+  match x y:
+    case I.Yes{} I.Yes{}: {==}
+    case I.Yes{} I.No{}: {==}
+    case I.Yes{} I.Dunno{}: {==}
+    case I.No{} I.Yes{}: {==}
+    case I.No{} I.No{}: {==}
+    case I.No{} I.Dunno{}: {==}
+    case I.Dunno{} I.Yes{}: {==}
+    case I.Dunno{} I.No{}: {==}
+    case I.Dunno{} I.Dunno{}: {==}
+
+def Laws.de_morgan(a, b, f):
+  dm(I.eval(a, f), I.eval(b, f))
+
+def disc2(b: Bool) -> Type:
+  match b:
+    case True{}: Unit
+    case False{}: Empty
+
+def absurd(-A: Type, e: Empty) -> A:
+  match e:
+
+def no(h: {True{} == False{} : Bool}) -> Empty:
+  %h : disc2(_)
+  Unit{}
+
+def swap(p: Bool, q: Bool, -x: U32, -y: U32, -r: U32, h: {Bool.and(p, q) == False{} : Bool}) -> {I.pick(p, x, I.pick(q, y, r)) == I.pick(q, y, I.pick(p, x, r)) : U32}:
+  match p q:
+    case True{} True{}:
+      absurd({I.pick(True{}, x, I.pick(True{}, y, r)) == I.pick(True{}, y, I.pick(True{}, x, r)) : U32}, no(h))
+    case True{} False{}: {==}
+    case False{} True{}: {==}
+    case False{} False{}: {==}
+
+def Laws.commute(a, b, x, y, o, base, k, apart):
+  swap(Nat.is_eq(a, k), Nat.is_eq(b, k), x, y, I.patch_ask(o, base, k), apart)
