@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_wilderness.client;
 
+import com.cybersicilian.exile.rules.survey.Readings.Instrument;
+import com.cybersicilian.exile_core.survey.Survey;
 import com.cybersicilian.exile_wilderness.world.atlas.AtlasContents;
 import com.cybersicilian.exile_wilderness.world.atlas.AtlasItem;
 import com.cybersicilian.exile_wilderness.world.gazetteer.Gazetteer;
@@ -33,6 +35,8 @@ import net.neoforged.neoforge.network.PacketDistributor;
  *
  * Drag to pan, scroll to zoom about the cursor, Space to find yourself; the inventory key or Escape closes it. The
  * server sends every map of a held atlas (see {@code AtlasTicker}), so far sheets fill in a moment after opening.
+ *
+ * The places lettered on the sheets are listed beside the plate ({@link LandmarkList}, #1814), away while an entry is open.
  *
  * Click a charted region and the plate folds onto the left page while the right page shows the region's gazetteer
  * entry ({@link GazetteerPage}, #1452); click another region to turn to its entry, or click the entry to lay the plate back across both.
@@ -69,6 +73,9 @@ public final class AtlasScreen extends Screen {
     private double pressX;
     private double pressY;
     private GazetteerPage page;
+    private LandmarkList landmarks;
+    /** Whether the press now held began on the landmarks, so dragging it doesn't pan the plate. */
+    private boolean onList;
 
     private AtlasScreen(InteractionHand hand, double x, double z) {
         super(Component.translatable("item.exile_wilderness.atlas"));
@@ -100,6 +107,10 @@ public final class AtlasScreen extends Screen {
     @Override
     protected void init() {
         page = new GazetteerPage(font);
+        landmarks = new LandmarkList(font, at -> {
+            cx = at.x() + 0.5;
+            cz = at.z() + 0.5;
+        });
     }
 
     @Override
@@ -127,7 +138,18 @@ public final class AtlasScreen extends Screen {
     /** The plate (the map's frame) inside the pages: both of them, or the left alone while an entry is open. */
     private int[] plate() {
         int[] b = book();
-        return new int[] {b[0] + 14, b[1] + 13, entry ? (b[0] + b[2]) / 2 - 10 : b[2] - 14, b[3] - 15};
+        int right = listing() ? listBox()[0] - 12 : b[2] - 14;
+        return new int[] {b[0] + 14, b[1] + 13, entry ? (b[0] + b[2]) / 2 - 10 : right, b[3] - 15};
+    }
+
+    private boolean listing() {
+        return !entry && !landmarks.isEmpty();
+    }
+
+    /** The landmarks' column, down the right page's outer edge. */
+    private int[] listBox() {
+        int[] b = book();
+        return new int[] {b[2] - 14 - LandmarkList.WIDTH, b[1] + 14, b[2] - 14, b[3] - 14};
     }
 
     /** The right page's writing area, for the gazetteer entry. */
@@ -150,7 +172,6 @@ public final class AtlasScreen extends Screen {
             return;
         }
         int[] b = book();
-        int[] p = plate();
         drawBook(g, b);
         AtlasContents contents = AtlasItem.contents(atlas);
         String dim = minecraft.level.dimension().location().toString();
@@ -160,10 +181,18 @@ public final class AtlasScreen extends Screen {
                 sheets.add(s);
             }
         }
+        landmarks.read(minecraft.level, sheets);
+        int[] p = plate();
+        if (listing()) {
+            landmarks.draw(g, listBox(), mouseX, mouseY);
+        }
         g.enableScissor(p[0], p[1], p[2], p[3]);
         drawSheets(g, p, sheets);
         drawNames(g, p, sheets);
         drawYou(g, p, partialTick);
+        if (listing()) {
+            landmarks.highlight(g, p, cx, cz, ppb());
+        }
         g.disableScissor();
         if (entry) {
             RegionReport r = RegionReport.latest();
@@ -181,8 +210,12 @@ public final class AtlasScreen extends Screen {
         if (sheets.isEmpty()) {
             centred(g, Component.translatable("screen.exile_wilderness.atlas.empty"), (p[0] + p[2]) / 2, (p[1] + p[3]) / 2 - 4, FADED_INK);
         }
-        Component hint = Component.translatable("screen.exile_wilderness.atlas.hint");
-        g.drawString(font, hint, (width - font.width(hint)) / 2, b[3] + 5, 0xFFB8A888, true);
+        if (Math.abs(mouseX - (p[2] - 20)) < 14 && Math.abs(mouseY - (p[1] + 22)) < 14) {   // the keys wait on the rose's hover
+            g.renderTooltip(font, Component.translatable("screen.exile_wilderness.atlas.hint"), mouseX, mouseY);
+        }
+        if (listing()) {
+            landmarks.tooltip(g, mouseX, mouseY);
+        }
     }
 
     /** Leather boards, two pages, the stacked leaves under each page and the stitched spine. */
@@ -274,9 +307,12 @@ public final class AtlasScreen extends Screen {
         return false;
     }
 
-    /** You: the arrow, ringed in red ink so it reads over any ground. */
+    /** You, once you carry a compass: the arrow, ringed in red ink so it reads over any ground. */
     private void drawYou(GuiGraphics g, int[] p, float partialTick) {
         LocalPlayer player = minecraft.player;
+        if (!Survey.carries(player, Instrument.COMPASS)) {
+            return;
+        }
         double px = Mth.lerp(partialTick, player.xo, player.getX());
         double pz = Mth.lerp(partialTick, player.zo, player.getZ());
         float x = (p[0] + p[2]) / 2f + (float) ((px - cx) * ppb());
@@ -424,12 +460,16 @@ public final class AtlasScreen extends Screen {
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
         pressX = mouseX;
         pressY = mouseY;
+        onList = listing() && mouseX >= listBox()[0] - 6;
+        if (listing() && button == 0 && landmarks.clicked(mouseX, mouseY)) { // off the list, only lets the search go
+            return true;
+        }
         return super.mouseClicked(mouseX, mouseY, button);
     }
 
     @Override
     public boolean mouseReleased(double mouseX, double mouseY, int button) {
-        if (button != 0 || Math.abs(mouseX - pressX) > CLICK_SLOP || Math.abs(mouseY - pressY) > CLICK_SLOP) {
+        if (onList || button != 0 || Math.abs(mouseX - pressX) > CLICK_SLOP || Math.abs(mouseY - pressY) > CLICK_SLOP) {
             return super.mouseReleased(mouseX, mouseY, button);
         }
         int[] e = entryBox();
@@ -497,13 +537,18 @@ public final class AtlasScreen extends Screen {
 
     @Override
     public boolean mouseDragged(double mouseX, double mouseY, int button, double dragX, double dragY) {
-        cx -= dragX / ppb();
-        cz -= dragY / ppb();
+        if (!onList) {
+            cx -= dragX / ppb();
+            cz -= dragY / ppb();
+        }
         return true;
     }
 
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+        if (listing() && landmarks.scrolled(mouseX, mouseY, scrollY)) {
+            return true;
+        }
         int next = Mth.clamp(zoom + (scrollY > 0 ? 1 : scrollY < 0 ? -1 : 0), 0, ZOOMS.length - 1);
         if (next != zoom) {
             int[] p = plate();
@@ -519,7 +564,15 @@ public final class AtlasScreen extends Screen {
     }
 
     @Override
+    public boolean charTyped(char ch, int modifiers) {
+        return listing() && landmarks.charTyped(ch, modifiers) || super.charTyped(ch, modifiers);
+    }
+
+    @Override
     public boolean keyPressed(int key, int scan, int modifiers) {
+        if (listing() && landmarks.keyPressed(key, scan, modifiers)) {
+            return true;
+        }
         if (key == InputConstants.KEY_SPACE && minecraft != null && minecraft.player != null) {
             cx = minecraft.player.getX();
             cz = minecraft.player.getZ();

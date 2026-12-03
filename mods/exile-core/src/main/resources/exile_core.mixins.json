@@ -62,6 +62,8 @@
     "power.SignalNeedsPowerMixin",
     "vanity.InventoryMenuVanityMixin",
     "vanity.SlotAccessor",
+    "character.BookAuthorMixin",
+    "PlayerListArrivalMixin",
     "weather.LevelRainMixin",
     "weather.FireRainMixin",
     "weather.WeatherCheckMixin",
@@ -117,11 +119,24 @@
     "nature.TargetingAccess",
     "nature.AvoidGoalAccess",
     "nature.HurtByGoalAccess",
+    "nature.TemptGoalAccess",
+    "nature.TemptGoalMixin",
     "nature.ZombieAccess"
   ],
   "client": [
     "AdvancementToastAccessor",
+    "DebugInstrumentsMixin",
     "character.SleeperSkinMixin",
+    "character.WorldListEntrySlotsMixin",
+    "character.ServerEntrySlotsMixin",
+    "character.DoorWorldsMixin",
+    "character.DoorServersMixin",
+    "character.PlayerInfoSkinMixin",
+    "character.PlayerInfoAccessor",
+    "character.SkinManagerMixin",
+    "character.BookEditAuthorMixin",
+    "character.SpeciesBodyMixin",
+    "character.SpeciesHandMixin",
     "ExileToastMixin",
     "ActionBarMixin",
     "GrimeTintMixin",
@@ -148,6 +163,7 @@
     "vanity.CompositeRenderTypeAccessor",
     "vanity.CompositeStateAccessor",
     "elytra.LocalPlayerBackFlightMixin",
+    "SprintGateMixin",
     "perf.QuietAmbientBiomeMixin",
     "paint.ModelBlockRendererPaintMixin",
     "paint.SectionCompilerPaintMixin",
@@ -156,7 +172,10 @@
     "paint.FallingBlockRendererPaintMixin",
     "sky.LevelRendererSkyMixin",
     "sky.FogRendererSkyMixin",
-    "prep.LevelLoadingScreenPrepMixin"
+    "prep.LevelLoadingScreenPrepMixin",
+    "prep.ReceivingLevelScreenPanelMixin",
+    "prep.GenericMessageScreenPanelMixin",
+    "prep.ConnectScreenPanelMixin"
   ],
   "injectors": {
     "defaultRequire": 1

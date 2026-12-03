@@ -62,6 +62,7 @@ public final class ExileCore {
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.geo.client.GeoClient.init();
         com.cybersicilian.exile_core.cue.Cue.init(modBus);
         com.cybersicilian.exile_core.house.Houses.init();
+        com.cybersicilian.exile_core.house.Buildings.init();   // what building you stand in and whose, for the location tag
         com.cybersicilian.exile_core.house.Sleep.init();
         com.cybersicilian.exile_core.body.Grime.init(modBus);
         com.cybersicilian.exile_core.storage.nearby.NearbyStorage.init(modBus);
@@ -94,6 +95,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.pickpocket.Pickpocket.init(modBus);   // pickpocketing (#1430)
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.pickpocket.client.PocketClient.init();
         com.cybersicilian.exile_core.vanity.Vanity.init(modBus);
+        com.cybersicilian.exile_core.resist.Resistances.init(modBus);   // what clothes and armour resist (docs/resistances.md)
         com.cybersicilian.exile_core.paint.Paints.init(modBus);   // paint on any placed block (#1555)
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.purse.client.PurseClient.init();
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.itemtext.ItemTextClient.init();
@@ -175,6 +177,7 @@ public final class ExileCore {
         game.register(new com.cybersicilian.exile_core.gear.WornPlacement());
         game.register(new VanillaXpRemoval());
         game.register(new WorkEvents());
+        game.register(new com.cybersicilian.exile_core.event.GiantTrees()); // giant trees pay per tree (#71)
         game.register(new com.cybersicilian.exile_core.event.HarvestEvents());
         game.register(new CombatEvents());
         game.register(new com.cybersicilian.exile_core.event.SkillActs());
@@ -186,6 +189,10 @@ public final class ExileCore {
         com.cybersicilian.exile_core.event.CrimeActs.init(game);   // the crime skills that need no law (#1501)
         game.register(new SkillEffects());
         game.register(new com.cybersicilian.exile_core.skills.SkillPassives());
+        game.register(new com.cybersicilian.exile_core.skills.SettlePerks());   // Settle perk verbs (#98)
+        game.register(new com.cybersicilian.exile_core.skills.Affinities());   // docs/progression/skills-niche-9.md
+        game.register(new com.cybersicilian.exile_core.skills.Hardiness());
+        game.register(new com.cybersicilian.exile_core.skills.Footing());
         com.cybersicilian.exile_core.skills.superskill.SuperPerks.init(game);   // docs/progression/superskills.md
         com.cybersicilian.exile_core.world.DimensionLocks.init(game);
         com.cybersicilian.exile_core.event.MobLevels.init(game);

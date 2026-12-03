@@ -121,12 +121,14 @@ public final class RingBiomeSource extends BiomeSource {
      */
     private volatile Map<Holder<Biome>, Holder<Biome>> like = Map.of();
     private final Map<Holder<Biome>, ClimateMatch.Niche> likeNiches = new ConcurrentHashMap<>();
+    private final Map<Holder<Biome>, List<Holder<Biome>>> seaShares = new ConcurrentHashMap<>();
 
     void setLike(Map<Holder<Biome>, Holder<Biome>> like) {
         standIns.clear();
         shares.clear();
         likeNiches.clear();
         this.like = Map.copyOf(like);
+        seaShares.clear();
     }
 
     /** Sampled niches; a biome the sample never met is missing (use RingNiches.own). */
@@ -170,7 +172,8 @@ public final class RingBiomeSource extends BiomeSource {
         }
         Kind kind = kindOf(b);
         if (kind == Kind.PASS) {
-            return b;
+            List<Holder<Biome>> sea = seaShares(b);
+            return sea.size() < 2 ? b : sea.get(l.ecoPick(l.cellAt(qx << 2, qz << 2), sea.size(), 31 + keyHash(b)));
         }
         long cell = l.cellAt(qx << 2, qz << 2);
         RingLayout.Anchor anchor = l.anchors.get(cell);
@@ -216,6 +219,13 @@ public final class RingBiomeSource extends BiomeSource {
             pool.addAll(ClimateMatch.within(nicheOf(b), candidates, this::nicheOf, s.reach(), s.most() - 1));
             return List.copyOf(pool);
         });
+    }
+
+    /** An ocean, and the palette-only seas whose {@code slot_sharing.like} row names it (#1782, #1667): one an ecoregion. */
+    private List<Holder<Biome>> seaShares(Holder<Biome> b) {
+        return seaShares.computeIfAbsent(b, k -> Stream.concat(Stream.of(k), like.entrySet().stream()
+                .filter(e -> e.getValue().equals(k) && kindOf(e.getKey()) == Kind.PASS).map(Map.Entry::getKey)
+                .sorted(Comparator.comparing(RingBiomeSource::keyName))).toList());
     }
 
     private Set<Holder<Biome>> possible() {

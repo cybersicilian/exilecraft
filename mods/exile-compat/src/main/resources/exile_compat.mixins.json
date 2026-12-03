@@ -37,7 +37,10 @@
     "parcoolxsable.MethodLookupCacheMixin",
     "ironsspellbooks.CurioEquippedCacheMixin",
     "minetorio.NoStartingPatchesMixin",
-    "dustydecorations.TextureRollMixin"
+    "dustydecorations.TextureRollMixin",
+    "gravestone.DeathLikenessMixin",
+    "gravestone.GraveNameMixin",
+    "names.ChosenNameMixin"
   ],
   "client": [
     "weather2.LeafColorMixin",
@@ -50,6 +53,9 @@
     "superbwarfare.ParachuteOpenCacheMixin",
     "betterf3.CoordsModuleMixin",
     "gravestone.ObituaryLocationMixin",
+    "gravestone.ObituaryLikenessMixin",
+    "gravestone.GraveSkullMixin",
+    "names.ChosenNameScreensMixin",
     "minetorio.NoHandCraftKeyMixin",
     "minetorio.HiddenTabsMixin",
     "minetorio.KitTabsMixin"

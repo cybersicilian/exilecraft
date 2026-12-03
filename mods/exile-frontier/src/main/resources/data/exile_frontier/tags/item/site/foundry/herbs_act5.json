@@ -59,6 +59,38 @@
     {
       "id": "goety:snap_fungus",
       "required": false
+    },
+    {
+      "id": "hexalia:celestial_crystal",
+      "required": false
+    },
+    {
+      "id": "hexalia:foul_sac",
+      "required": false
+    },
+    {
+      "id": "hexalia:frost_sac",
+      "required": false
+    },
+    {
+      "id": "hexalia:heartseed",
+      "required": false
+    },
+    {
+      "id": "hexalia:lotus_blossom",
+      "required": false
+    },
+    {
+      "id": "hexalia:purifying_sac",
+      "required": false
+    },
+    {
+      "id": "hexalia:searing_sac",
+      "required": false
+    },
+    {
+      "id": "hexalia:witchheart_cluster",
+      "required": false
     }
   ]
 }

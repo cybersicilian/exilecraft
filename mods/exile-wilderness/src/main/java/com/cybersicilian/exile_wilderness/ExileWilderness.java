@@ -39,13 +39,17 @@ public final class ExileWilderness {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public ExileWilderness(IEventBus modBus, ModContainer container) {
+        com.cybersicilian.exile_wilderness.world.weather.BiomeLightning.register(container);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.weather.BiomeLightning::onPlayerTick);
         WakeBlocks.bootstrap();
+        com.cybersicilian.exile_wilderness.block.RingBlocks.bootstrap(); // the ring biomes' blocks: peat (#1708)
         com.cybersicilian.exile_wilderness.block.HollowBlocks.bootstrap();
         com.cybersicilian.exile_wilderness.block.DyePlants.bootstrap(); // the rare dye plants and cochineal (#1536, #1533)
         // Woodland mushrooms: flushes, spore prints and truffle pigs (#1776).
         com.cybersicilian.exile_wilderness.block.mushroom.WildMushrooms.bootstrap();
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.block.mushroom.SporePaperBlock::onUse);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.block.mushroom.TruffleHunters::onTick);
+        com.cybersicilian.exile_wilderness.block.reef.ReefBlocks.bootstrap(); // the barrier reef (#1782)
         WildOres.bootstrap();
         com.cybersicilian.exile_wilderness.block.SeamBlocks.bootstrap(); // the globe's layer seams (#1574)
         WildBlocks.BLOCKS.register(modBus);
@@ -65,6 +69,7 @@ public final class ExileWilderness {
         com.cybersicilian.exile_wilderness.world.rings.InRing.register(modBus);
         Landmarks.register(modBus);
         com.cybersicilian.exile_wilderness.world.capital.Capitals.register(modBus);
+        com.cybersicilian.exile_wilderness.world.capital.CapitalBuildings.init(); // its buildings, for the location tag
         // Floating islands: minor ones in the overworld's sky, major ones in the Welkin (docs/welkin.md).
         com.cybersicilian.exile_wilderness.world.island.SkyIslands.register(modBus);
         com.cybersicilian.exile_wilderness.world.globe.Globes.register(modBus); // placing on the ball: globe_density, globe_spread, the ground metric (#1617)

@@ -4,6 +4,22 @@
   "warp": 96,
   "anchors_per_biome": 2,
   "unlisted_from": 3,
+  "country_rock": {
+    "floor": 32,
+    "since": 2,
+    "rocks": {
+      "minecraft:stone": 2,
+      "minecraft:granite": 3,
+      "minecraft:diorite": 2,
+      "minecraft:andesite": 2,
+      "minecraft:tuff": 2,
+      "minecraft:smooth_basalt": 2,
+      "minecraft:sandstone": 2,
+      "create:limestone": 3,
+      "quark:shale": 2,
+      "bloomingnature:cragstone": 2
+    }
+  },
   "slot_sharing": {
     "ecoregion_size": 640,
     "reach": 0.45,
@@ -22,7 +38,8 @@
       "exile_wilderness:stormglass_erg": "minecraft:desert",
       "exile_wilderness:smokewater_hollows": "minecraft:snowy_taiga",
       "exile_wilderness:tusk_steppe": "minecraft:snowy_plains",
-      "exile_wilderness:stonewood_barrens": "minecraft:wooded_badlands"
+      "exile_wilderness:stonewood_barrens": "minecraft:wooded_badlands",
+      "exile_wilderness:barrier_reef": "minecraft:warm_ocean"
     }
   },
   "world_border": 10000,
@@ -119,7 +136,8 @@
         "minecraft:swamp",
         "minecraft:taiga",
         "minecraft:savanna",
-        "autumnity:maple_forest"
+        "autumnity:maple_forest",
+        "exile_wilderness:blackmoss_fen"
       ]
     },
     {
@@ -177,7 +195,8 @@
         "minecraft:badlands",
         "minecraft:cherry_grove",
         "minecraft:jagged_peaks",
-        "terralith:amethyst_rainforest"
+        "terralith:amethyst_rainforest",
+        "exile_wilderness:saltcrust_flats"
       ]
     },
     {

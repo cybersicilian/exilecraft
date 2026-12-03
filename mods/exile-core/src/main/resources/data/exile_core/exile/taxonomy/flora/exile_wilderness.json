@@ -1,4 +1,5 @@
 {
+  "anemone": "Entacmaea quadricolor",
   "chanterelle": "Cantharellus cibarius",
   "death_cap": "Amanita phalloides",
   "foxfire": "Panellus stipticus",
@@ -14,8 +15,12 @@
   "rimebloom": "Saxifraga pruinosa",
   "rubber_log": "Hevea brasiliensis",
   "rush": "Juncus effusus",
+  "sea_fan": "Gorgonia ventalina",
   "starwort": "Stellaria nocturna",
+  "sulphur_shelf": "Laetiporus conifericola",
   "truffle": "Tuber aestivum",
   "truffle_earth": "Tuber aestivum",
+  "urchin": "Tripneustes gratilla",
+  "urchin_roe": "Tripneustes gratilla",
   "weepwort": "Lythrum lacrimans"
 }

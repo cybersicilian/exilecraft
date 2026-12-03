@@ -334,6 +334,8 @@ public final class WorldMapPage {
         o.addProperty("kind", g.kind().label);
         o.addProperty("voice", g.voice());
         o.addProperty("ring", g.key().ring());
+        var band = layout == null ? null : com.cybersicilian.exile_wilderness.world.places.Places.levels(layout.ringName(g.key().ring()));
+        if (band != null) o.addProperty("levels", band.from() + "-" + band.to());
         o.addProperty("x", g.x());
         o.addProperty("z", g.z());
         if (g.peak() != null) {

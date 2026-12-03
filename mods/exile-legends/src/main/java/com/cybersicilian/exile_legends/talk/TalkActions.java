@@ -5,8 +5,12 @@ import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile_commons.world.DailyTick;
 import com.cybersicilian.exile_commons.world.SettlementData;
+import com.cybersicilian.exile_commons.world.TownShop;
 import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_commons.world.TownTopics;
+import com.cybersicilian.exile_commons.world.TownspersonEntity;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Talk;
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.history.History;
 import com.cybersicilian.exile_core.skills.ExileSkills;
@@ -32,11 +36,13 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Consumer;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /** What each talk option does (#674). Every choice is checked again here: the client only names it. */
@@ -47,17 +53,22 @@ public final class TalkActions {
 
     private TalkActions() {}
 
-    record Ctx(MinecraftServer server, ServerPlayer player, Entity target, Towns.Found found, Folk folk, long day) {
+    record Ctx(MinecraftServer server, ServerPlayer player, Entity target, Towns.Found found, Folk folk, long day,
+               Consumer<Component> voice) {
         Settlement town() { return found.town().settlement; }
         Townsperson person() { return found.person(); }
-        void say(String key, Object... args) { Cue.say(target, Component.translatable("exile_legends.talk." + key, args)); }
+        void say(String key, Object... args) { voice.accept(Component.translatable("exile_legends.talk." + key, args)); }
     }
 
     static Optional<Ctx> ctx(ServerPlayer player, Entity target) {
+        return ctx(player, target, line -> Cue.say(target, line));
+    }
+
+    private static Optional<Ctx> ctx(ServerPlayer player, Entity target, Consumer<Component> voice) {
         MinecraftServer server = player.getServer();
         if (server == null) return Optional.empty();
         return Towns.find(server, target.getUUID()).map(found -> new Ctx(server, player, target, found,
-                FolkHooks.ensure(server, found.town().settlement, found.person()), Towns.day(server)));
+                FolkHooks.ensure(server, found.town().settlement, found.person()), Towns.day(server), voice));
     }
 
     static TalkRules.Facts facts(Ctx c) {
@@ -65,7 +76,9 @@ public final class TalkActions {
         UUID me = Characters.id(c.player());
         boolean taken = tree.married(c.folk().id) || c.folk().ties.values().stream().anyMatch(t -> t.kind() == Tie.Kind.COUPLE);
         return new TalkRules.Facts(c.person().isChild(c.town().day), me.equals(tree.spouse(c.folk().id).orElse(null)),
-                tree.married(me), taken, c.person().relationship(me));
+                tree.married(me), taken,
+                !(c.target() instanceof LivingEntity l && l.isSleeping()) && TownShop.keeps(c.player().serverLevel(), c.person().id),
+                c.person().relationship(me));
     }
 
     /** Sneak-use on a townsperson: offer what can be said to them now. False when they aren't a townsperson. */
@@ -85,15 +98,21 @@ public final class TalkActions {
         Entity target = player.serverLevel().getEntity(msg.entity());
         if (target == null || target.distanceToSqr(player) > 64) return;
         Optional<Ctx> found = ctx(player, target);
-        if (found.isEmpty()) return;
-        Ctx c = found.get();
-        boolean allowed = TalkRules.visible(TalkBook.options(), facts(c)).stream().anyMatch(o -> o.id().equals(msg.option()));
+        found.ifPresent(c -> run(c, msg.option()));
+    }
+
+    /** Runs {@code option} if it may be said now; what they answer goes to the context's voice. */
+    private static void run(Ctx c, String option) {
+        ServerPlayer player = c.player();
+        Entity target = c.target();
+        boolean allowed = TalkRules.visible(TalkBook.options(), facts(c)).stream().anyMatch(o -> o.id().equals(option));
         if (!allowed) return;
-        switch (msg.option()) {
+        switch (option) {
+            case "shop" -> TownShop.serve(player, target).ifPresent(c.voice());
             case "chat" -> {
                 // Talking it over heads off a break (#1720), theirs or the fight they are in; else they say what's on their mind.
                 if (!BreakHooks.talk(c.server(), c.found().town(), c.folk(), player, target, c.day())) {
-                    Cue.say(target, FolkHooks.thought(FolkRules.onMind(c.folk(), c.person().needs, c.day())));
+                    c.voice().accept(FolkHooks.thought(FolkRules.onMind(c.folk(), c.person().needs, c.day())));
                 }
             }
             case "town" -> town(c);
@@ -111,6 +130,28 @@ public final class TalkActions {
         SettlementData.get(c.server()).setDirty();
     }
 
+    /** The same things to say, in a townsperson's own box (#1810): the shop is already a button there. */
+    static final TownTopics.Provider IN_BOX = new TownTopics.Provider() {
+        @Override
+        public List<Talk.Option> options(ServerPlayer player, TownspersonEntity e) {
+            return ctx(player, e).filter(c -> !c.folk().refuses(Characters.id(player), c.day()))
+                    .map(c -> TalkRules.visible(TalkBook.options(), facts(c)).stream().filter(o -> !o.id().equals("shop"))
+                            .map(o -> new Talk.Option(BOX + o.id(), Component.translatable("exile_legends.talk.option." + o.id())))
+                            .toList()).orElse(List.of());
+        }
+
+        @Override
+        public boolean handles(String option) { return option.startsWith(BOX); }
+
+        @Override
+        public Optional<Component> answer(ServerPlayer player, TownspersonEntity e, String option) {
+            List<Component> said = new ArrayList<>();
+            ctx(player, e, said::add).ifPresent(c -> run(c, option.substring(BOX.length())));
+            return said.isEmpty() ? Optional.empty() : Optional.of(said.get(said.size() - 1));
+        }
+    };
+    private static final String BOX = "legends.";
+
     /** The town's worst need, averaged over its people, in the same words as a person's own complaint. */
     private static void town(Ctx c) {
         String[] names = {"food", "home", "work", "safety", "community"};
@@ -122,7 +163,7 @@ public final class TalkActions {
         int worst = 0;
         for (int i = 1; i < 5; i++) if (sum[i] < sum[worst]) worst = i;
         boolean fine = sum[worst] / Math.max(1, c.town().population()) >= 45;
-        Cue.say(c.target(), Component.translatable(fine ? "exile_legends.thought.content" : "exile_legends.thought.need." + names[worst]));
+        c.voice().accept(Component.translatable(fine ? "exile_legends.thought.content" : "exile_legends.thought.need." + names[worst]));
     }
 
     private static void work(Ctx c) {
@@ -136,7 +177,7 @@ public final class TalkActions {
         if (!ExileSkills.has(c.player(), "history.oral_history")
                 || !NicheActs.oncePerDay(c.target(), "tale:" + Characters.id(c.player()))) return false;
         Optional<String> line = History.tale(c.player(), c.found().town().center, Recall.HERE);
-        line.ifPresent(l -> Cue.say(c.target(), Component.literal(l)));
+        line.ifPresent(l -> c.voice().accept(Component.literal(l)));
         return line.isPresent();
     }
 

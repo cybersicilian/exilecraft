@@ -14,7 +14,7 @@ class DraftTest {
 
     static Progress atLevel(int characterLevel) {
         Progress p = new Progress();
-        p.restoreCharacterXp(CharacterLevel.xpForLevel(characterLevel));
+        p.pinCharacterXp(CharacterLevel.xpForLevel(characterLevel));
         return p;
     }
 
@@ -44,6 +44,7 @@ class DraftTest {
     void anOfferIsThreeStatsAndUpToThreeEligibleCards() {
         Progress p = atLevel(2);
         p.restoreXp(Skill.MINING, XpCurve.xpForLevel(15));
+        p.pinCharacterXp(CharacterLevel.xpForLevel(2));
         assertEquals(1, p.draftsPending());
         assertTrue(p.needsDeal());
         List<String> offer = p.deal(List.of(MINING), FEAT_IDS, Set.of(), new SplittableRandom(1));
@@ -64,6 +65,7 @@ class DraftTest {
     void keepingTwoAppliesThemAndClearsTheTable() {
         Progress p = atLevel(3);
         p.restoreXp(Skill.MINING, XpCurve.xpForLevel(15));
+        p.pinCharacterXp(CharacterLevel.xpForLevel(3));
         p.deal(List.of(MINING), FEAT_IDS, Set.of(), new SplittableRandom(1));
         String vit = Draft.Card.of(Attribute.VITALITY).key();
         assertEquals(Draft.ChooseResult.WRONG_COUNT, p.choose(List.of(vit)));
@@ -147,6 +149,7 @@ class DraftTest {
                 List.of(Skill.SMITHING, Skill.MINING), "", "burn_scarred", "");
         assertFalse(p.canBuyOffFlaw(), "no background");
         p.chooseBackground(smith);
+        p.pinCharacterXp(CharacterLevel.xpForLevel(2));
         assertTrue(p.discovered(Skill.SMITHING), "a head start counts as found");
         assertFalse(p.discovered(Skill.COOKING));
         p.deal(List.of(MINING), FEAT_IDS, Set.of(), new SplittableRandom(1));
@@ -169,5 +172,22 @@ class DraftTest {
         assertEquals(3, p.draftsDone(), "six picks spent: three offers");
         assertEquals(8, p.draftsPending());
         assertEquals(new HashSet<>(List.of(perk("mining.p1"), perk("mining.d1"), "feat:night_eyes")), p.seen());
+    }
+
+    @Test
+    void theStatBudgetIsWhatThePerksAndFeatsLeave() {
+        assertEquals(174, Draft.statBudget(1793, 29));
+        assertEquals(240, Draft.statBudget(1019, 29), "the cap");
+        assertEquals(0, Draft.statBudget(5000, 29));
+        Progress p = atLevel(999);
+        p.restoreAttribute(Attribute.VITALITY, 1);
+        p.deal(List.of(MINING), List.of(), Set.of(), new SplittableRandom(1), 2);
+        assertTrue(p.offer().isEmpty(), "one stat left and no perks: the offer waits");
+        assertEquals(998, p.draftsPending());
+        p.restoreXp(Skill.MINING, XpCurve.xpForLevel(30));
+        p.pinCharacterXp(CharacterLevel.xpForLevel(999));
+        List<String> offer = p.deal(List.of(MINING), List.of(), Set.of(), new SplittableRandom(1), 1);
+        assertEquals(3, offer.size(), "the stats are spent, so only perks");
+        assertTrue(offer.stream().noneMatch(k -> k.startsWith("attribute:")));
     }
 }

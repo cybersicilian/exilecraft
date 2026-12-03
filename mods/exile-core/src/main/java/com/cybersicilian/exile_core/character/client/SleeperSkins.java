@@ -66,5 +66,6 @@ public final class SleeperSkins {
     static void clear() {
         LAYERS.clear();
         SHAPES.clear();
+        Figure.forgetPortraits();
     }
 }

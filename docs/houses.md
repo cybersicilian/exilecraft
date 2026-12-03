@@ -34,6 +34,25 @@ room kinds and the judge from Exile Commons (`room/`). Pure rules live in `libs/
 
 - **Claiming** is the vanilla act of setting your spawn at a bed (`PlayerSetSpawnEvent`). The house around that bed
   becomes your home; one home per player, shared houses are fine. Breaking the bed ends the claim.
+- **Whose house** (Ian, 2 Dec 2026: a townsperson's bed or a pre-placed one doesn't make a home, "even if the bed is
+  broken and placed"). Places are judged, not beds (`OthersBeds`, rule in `BedRights`):
+  - A building that held a bed when its chunk was made is never a home, whichever room yours stands in.
+  - Nor is one in a structure of `#exile_core:lived_in` (villages, taverns, capitals, lodges), with a bed of its own or not;
+    this also covers worlds older than the rule. Nor one the law says someone else owns (`CrimeAccess.ownerOf`).
+  - A room a townsperson slept in during the last seven days can't be claimed; the other rooms of a house you built can.
+    Townsfolk leave a claimed home's bed alone.
+  - Sleeping there skips the night and sets your spawn as ever, with a knock on wood instead of the bell, and the home you
+    have stays yours. A claim made before the rule ends at its next rescan.
+- **Renting a room** (Ian, 2 Dec 2026: "I'd like to be able to rent rooms in inns"; #1793). `Leases` in Core, `Lettings` in
+  Commons.
+  - An inn is a building of the world's with a tavern (by `RoomTypeRules`) and a bed outside it. Talk to anyone of the
+    town inside: *Rent a room, 7 days* lets you the free room nearest you, which is traced on its floor for you. Free
+    means no townsperson slept there in the last seven days and nobody rents it. Pressed again it adds a week.
+  - A week costs 3 copper for each point the inn's tavern scores (30 at least), by the price level, their mood and
+    Freeloading's inn prices. It goes to the town's treasury.
+  - Sleep there and it is your home, as any bed: the rented room and the shared rooms count, the other bedrooms don't.
+    Breaking and moving the bed within the room changes nothing. When the lease ends the home does, at the next rescan.
+  - One lease a character; townsfolk leave a rented bed alone.
 - **Rescans** (`Houses`): 3 s after any block is placed or broken in or within 2 blocks of the house; again 65 s
   after the last change (the judge only looks at a room that has sat unchanged for a minute); every 15 s while a
   judge answer is pending (4 times at most); every 10 minutes while the owner is online; on login. Saved in the
@@ -85,7 +104,28 @@ room kinds and the judge from Exile Commons (`room/`). Pure rules live in `libs/
   and its value (for decoration, what it counts for, the Realtor's guide); Alt gives the words. `ViewerTables` carries the furniture table to clients on a server.
 - `/exile scanroom` stays as a debug readout of the room you stand in; it no longer records anything.
 
+## What a building is
+
+The location tag names the building you stand in and its owner (Exile Core `house/Buildings`, asked by Exile
+Wilderness's `PlaceDiscovery`; Ian, 2026-12-02).
+
+- **What**: the house `HouseScan` finds round you, if it has a door and most of its walls are worked (so a cave is not
+  one). `BuildingRules.kind` picks its most telling room: a tavern with bedrooms is a tavern, a house with a storeroom a
+  house. A home is "Home". A capital's buildings come from its plan (`CapitalBuildings`). Rooms are typed by the rules,
+  never the judge.
+- **Whose**, the first that answers: the character whose bed claims it as a home (not
+  one who only lodges there); the holder of a lock on one of its
+  doors; in a town (`exile_commons` `TownBuildings`) the town for civic buildings, then whoever sleeps there, then
+  whoever's trade has its work site there, then the town; a capital for its own; else nobody. Townsfolk without a name
+  are named by trade ("Farmer of Ashford").
+- **Cost**: asked each second, but scanned only under a roof with something on all four sides within 48 blocks; a scan
+  is shared and kept for a minute, an answer for five seconds. It never loads a chunk.
+- **Limits**: a building with an open doorway isn't enclosed, so only the village, landmark or capital plan names it. A
+  player's unlocked building with no claimed bed in a town's ground reads as the town's.
+
 ## For other mods
+
+A mod names who owns a building with `Buildings.landlord`, or whole buildings it knows with `Buildings.known`.
 
 - `Houses.scan(ServerLevel, BlockPos, lastChangeMs)` returns the rooms, their summaries, scores and the house score
   from any start position. Commons can use it for town buildings and townsperson housing (#27).

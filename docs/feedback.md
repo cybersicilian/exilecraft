@@ -10,6 +10,13 @@ the Ledger (key J) and in tooltips. Remove text, don't restyle it.
   fails on it (and on title packets) outside its allow-list, in CI too (#518, #535).
 - `sendSystemMessage` (chat) for game information. Commands answer through their `CommandSourceStack` (`sendSuccess`/`sendFailure`), and Exile Lens, a dev capture tool, is the exception; `action_bar.py` fails on `.sendSystemMessage(` in our mods too (#665). An invasion's herald is a horn and a smoke signal from the quarter it will come from, its end a cheer or a knell; a struck town's plea is a letter from its reeve.
 - Words or numbers on the HUD. One exception, at Ian's request (2026-11-29: "a location tag at the top next to a compass bar"): Exile Wilderness's compass bar and the location tag under it (`client/CompassBar`, `docs/worldgen.md` "On screen"), The bar always shows, no compass needed (Ian, 2026-12-01: "always show it", "we don't need the compass at all"); the tag shows for a few seconds when you arrive somewhere new ("it should show briefly"), then fades.
+- Levels and skill XP are the second exception (Ian, 2026-12-02: "We need banners for level ups, etc., clearer skill xp
+  indicators"). A skill level, a mastered skill and a character level each show a short banner under the compass
+  (`ledger/client/LevelBanner`; `BannerQueue` shows one at a time). The location tag is the same banner (Ian,
+  2026-12-02: "Location banners should look like the level up banners, please. (and maybe we can animate that)"): both
+  are drawn by `ui/client/dusk/DuskBanner`, which plays them in (the band unrolls, the emblem drops in, the letters settle
+  from the middle out, a glint runs along the gilt), and a level banner keeps below a showing location banner. The skills you are training stand at the right
+  edge with their name, level, bar and XP gained (`SkillRows`), gone when they go quiet.
 - Vanilla's tutorial toasts: Exile Core sets the tutorial step to none on every start (`client/ExileClient.noTutorial`).
 - Title cards (`ClientboundSetTitleTextPacket`): the cryopod wake is its fade, hiss and frost, and a landmark rings a low bell; names go to the Ledger (#247, #348).
 - Action-bar text from any mod: Exile Core's client drops every overlay message (`mixin/ActionBarMixin`) and logs each distinct key once as `Dropped action-bar text: <key>` in `logs/latest.log`. Read that after a playthrough to find third-party messages that deserve a cue (#245).
@@ -63,11 +70,15 @@ the boss bar and the name plate; then "nested tooltips, gear comparisons, all of
   `tools/gui/DuskSheet.java`. A screen drawn in code uses `DuskArt` (panel, slot, bar, rule, diamond, spaced heading).
 - **What is paper stays paper**: the Ledger, letters, registers, toasts. So do world boards and the lockpick.
 - **The crown** (`hud/client/HudPlate`): health and mana over the hotbar, stamina and calories as thin lines under them.
-  Anything else (body figure, armour, air, adrenaline, continence, the skill you train) shows only while it matters, and
+  Anything else (body figure, armour, air, adrenaline, continence) shows only while it matters, and
   a reading at its rest is off the screen. A boss has one long thin bar under its spaced name (`BossBars`).
 - **A card** (`DuskCard`, every tooltip): the frame in the colour of the item's rank, a rule under the name, the rank as
   gems. `ItemRank` is the game's rarity or a finer one a mod adds (`ItemRank.add`); the same rank glows in the slot.
   Words keep vanilla's sixteen colours' meaning in muted shades, the name its rank's (`CardInk`); a mod's own colour stays.
+- **A card at rest has no sentences** (`CardFold`; Ian, 2026-12-02: "Tooltips are too verbose"): name, figures and icons
+  show, and any line of prose, whichever mod wrote it, waits for Alt (`Prose` in exile-rules tells them apart; Shift and
+  Control keep it too). Write the line for Alt short: one thing it does, its number, no list of cases. Keys and controls
+  are a hover, not a printed line.
 - **Cards in cards** (`CardStack`): holding Alt shows a card's icons as words and keeps the card still; pointing at an
   underlined word opens its own card, and so on. A word joins by having a description line beside its name in its
   language file (`Glossary`), so a new modifier, effect, enchantment, attribute or spell gets one by being described.
@@ -111,7 +122,7 @@ Refusals and glances go only to the acting player; successes are heard by all ne
 
 | Call | When | What the player sees |
 |---|---|---|
-| `Cue.say(speaker, line)` | someone speaks (townsfolk, captives, pilgrims, a relic read aloud) | a parchment bubble over the speaker's head for everyone within 16 blocks, a murmur (or the sound passed as its voice, for a machine); it follows them and fades |
+| `Cue.say(speaker, line)` | someone speaks (townsfolk, captives, pilgrims, a relic read aloud) | a dusk bubble (cream words on a dark panel) over the speaker's head for everyone within 16 blocks, a murmur (or the sound passed as its voice, for a machine); it follows them and fades |
 | `Cue.read(player, lines)` | the player reads a document (Town Ledger, reeve's board, census, a calling's list) | a parchment page opens (vanilla book view), laid out into pages |
 | `Words.letter(player, title, from, body)` | news from elsewhere (an outpost's upkeep) | a sealed letter in the pack, with a rustle |
 | `Cue.no(player, entity)` | a creature won't (turns away, refuses service) | the knock and dust at its head |

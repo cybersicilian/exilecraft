@@ -1,5 +1,8 @@
 package com.cybersicilian.exile_core.storage.client;
 
+import com.cybersicilian.exile_core.storage.AmmoStoreBlock;
+import com.cybersicilian.exile_core.part.client.PartRenderer;
+import com.cybersicilian.exile_core.part.client.CoreWorks;
 import com.cybersicilian.exile_core.alchemy.client.BrewBottles;
 import com.cybersicilian.exile_core.storage.GearRackBlock;
 import com.cybersicilian.exile_core.storage.StorageBoxBlockEntity;
@@ -17,15 +20,18 @@ import net.minecraft.world.level.block.state.BlockState;
 /**
  * What a rack holds, drawn where it is kept (#389): a weapon rack's four pieces upright side by side, blade or head
  * up, against its board; an armour rack's set down its post, head to feet, facing out; a brew shelf's places as rows of
- * bottles on its two boards, more as they fill; set-down brews one bottle to a corner ({@link BrewBottles}). Other storage
- * boxes draw nothing here.
+ * bottles on its two boards, more as they fill; set-down brews one bottle to a corner ({@link BrewBottles}). The ammo
+ * stores draw their contents and the crate's lid through {@link CoreWorks#stores}; other storage boxes draw nothing here.
  */
 public final class GearRackRenderer implements BlockEntityRenderer<StorageBoxBlockEntity> {
+    private final PartRenderer<StorageBoxBlockEntity> stores = CoreWorks.stores();
+
     public GearRackRenderer(BlockEntityRendererProvider.Context ctx) {}
 
     @Override
     public void render(StorageBoxBlockEntity box, float partial, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
         BlockState state = box.getBlockState();
+        if (state.getBlock() instanceof AmmoStoreBlock) stores.render(box, partial, pose, buffers, light, overlay);
         if (!(state.getBlock() instanceof GearRackBlock rack)) return;
         pose.pushPose();
         pose.translate(0.5, 0, 0.5);

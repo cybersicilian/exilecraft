@@ -77,5 +77,20 @@
   "exile_core:song": { "skill": "musicianship", "xp": 3, "per_level": 6 },
   "exile_core:undertake": { "skill": "undertaking", "xp": 10 },
   "exile_core:hat": { "skill": "hats", "xp": 5 },
-  "exile_core:glaze": { "skill": "pottery", "xp": 4 }
+  "exile_core:glaze": { "skill": "pottery", "xp": 4 },
+  "exile_core:take_harm": { "skill": "resilience", "xp": 1, "per_level": 0.5 },
+  "exile_core:endure_fire": { "skill": "emberskin", "xp": 2, "per_level": 0.5 },
+  "exile_core:endure_cold": { "skill": "shivering", "xp": 2, "per_level": 0.5 },
+  "exile_core:endure_lightning": { "skill": "grounding", "xp": 2, "per_level": 0.5 },
+  "exile_core:endure_poison": { "skill": "antivenom", "xp": 2, "per_level": 0.5 },
+  "exile_core:endure_acid": { "skill": "corrosion", "xp": 2, "per_level": 0.5 },
+  "exile_core:endure_decay": { "skill": "rotproof", "xp": 2, "per_level": 0.5 },
+  "exile_core:endure_arcane": { "skill": "spellshock", "xp": 2, "per_level": 0.5 },
+  "exile_core:endure_air": { "skill": "deep_breaths", "xp": 2, "per_level": 0.5 },
+  "exile_core:endure_radiation": { "skill": "afterglow", "xp": 2, "per_level": 0.5 },
+  "exile_core:endure_pressure": { "skill": "under_pressure", "xp": 2, "per_level": 0.5 },
+  "exile_core:get_better": { "skill": "recovery", "xp": 4 },
+  "exile_core:jump_far": { "skill": "jumping", "xp": 4 },
+  "exile_core:sneak_past": { "skill": "sneaking", "xp": 5 },
+  "exile_core:sprint": { "skill": "sprinting", "xp": 3 }
 }

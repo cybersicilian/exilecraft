@@ -79,13 +79,17 @@ public final class SkillActs {
         ActXpTable.award((ServerPlayer) e.getSource().getEntity(), HUNT, type(animal), 0);
     }
 
-    /** A hostile your minion killed pays you, wherever you are; the subject is the minion's type. */
+    /**
+     * A hostile your minion killed pays you, wherever you are; the subject is the minion's type. The level gap applies
+     * as for a weapon's hit (#99): a foe far below your Summoning pays little.
+     */
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public void onMinionKill(LivingDeathEvent e) {
         if (e.isCanceled() || !(e.getEntity() instanceof Enemy)) return;
         Entity killer = e.getSource().getEntity();
         ServerPlayer owner = minionOwner(killer);
-        if (owner != null) ActXpTable.award(owner, MINION_KILL, type(killer), 0);
+        if (owner != null) ActXpTable.award(owner, MINION_KILL, type(killer), 0, s -> com.cybersicilian.exile.rules.SkillRules
+                .levelGapFactor(MobLevels.of(e.getEntity(), owner, s), com.cybersicilian.exile_core.data.ExileXp.of(owner).level(s)));
     }
 
     /**

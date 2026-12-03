@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""One icon for every skill, and for everything a skill gives: each perk, level unlock and passive bonus, and each boon
-(#740; docs/feedback.md § Icons before words). Every one has a picture of its own.
+"""One icon for every skill, and for everything a skill gives: each perk, level unlock and passive bonus, and for every
+boon, flaw and background of the creation sheet, and each species' gift and price (#740, #1733; docs/feedback.md § Icons before words). Every one has a picture of its own.
 
     python3 tools/skills/skill_icons.py                  # write the sprites
     python3 tools/skills/skill_icons.py --check          # exit 1 if one is missing, shared, unknown or stale
     python3 tools/skills/skill_icons.py --sheet out.png [mining cooking ...]   # every icon (or these skills') at 4x
 
 The pictures are in tools/skills/icons: shapes/*.txt draws the things (one letter per material, ramps from
-tools/textures/palette.json, shaded by modifier_icons.paint), tables/*.txt says which entry wears which. An entry's
+tools/textures/palette.json, shaded by modifier_icons.paint), tables/*.txt says which entry wears which. A shape with a
+ChatGPT draft (tools/textures/icon_drafts.py) takes its form and light from that; its letters give materials and size. An entry's
 icon is a shape, and up to two corner marks that say what is done to it:
 
     [mining] ore_pick                       the skill's own picture
@@ -18,7 +19,7 @@ icon is a shape, and up to two corner marks that say what is done to it:
     haste=@momentum+up                      @name is a Tinkers modifier's drawing (tools/textures/modifier_icons_*.py)
 
 Written into Exile Core's GUI sprites: ledger/skill/<skill>, perk/<skill>/<node>, perk/<boon>,
-unlock/<skill>/<level> and bonus/<skill>/<stat>. The client finds each by its id (ledger/client/LedgerInk).
+unlock/<skill>/<level>, bonus/<skill>/<stat>, flaw/<flaw>, background/<background> and species/<species>/verb and /price. The client finds each by its id (ledger/client/LedgerInk).
 """
 from __future__ import annotations
 
@@ -31,6 +32,7 @@ from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/textures"))
+from icon_drafts import Grid, redrawn  # noqa: E402
 from modifier_icons import N, RAMPS, paint, png  # noqa: E402
 from modifier_icons_art import ICONS, LETTERS  # noqa: E402
 from modifier_icons_traits import TRAITS  # noqa: E402
@@ -38,11 +40,8 @@ from modifier_icons_traits import TRAITS  # noqa: E402
 HERE = Path(__file__).resolve().parent / "icons"
 DATA = ROOT / "mods/exile-core/src/main/resources/data/exile_core/exile"
 SPRITES = ROOT / "mods/exile-core/src/main/resources/assets/exile_core/textures/gui/sprites"
-KINDS = ("ledger/skill", "perk", "unlock", "bonus")
+KINDS = ("ledger/skill", "perk", "unlock", "bonus", "flaw", "background", "species")
 BOONS = "boons"
-
-Grid = dict[tuple[int, int], tuple[str, str, bool]]   # pixel -> (letter, ramp, lit)
-
 
 class Shapes:
     """The shapes drawn in shapes/*.txt (a mark's name starts with +), and what each is painted with."""
@@ -51,6 +50,7 @@ class Shapes:
         self.art: dict[str, list[str]] = {}
         self.ramps: dict[str, dict[str, str]] = {}
         self.file: dict[str, str] = {}
+        self.grids: dict[str, Grid] = {}
         for path in sorted((HERE / "shapes").glob("*.txt")):
             name = None
             for line in path.read_text(encoding="utf-8").splitlines():
@@ -69,21 +69,27 @@ class Shapes:
             name = "@" + name
             self.art[name], self.ramps[name] = art.strip("\n").split("\n"), swaps
 
+    def plain(self, name: str) -> Grid:
+        """A shape in its own materials: its ChatGPT draft if it has one, else its letters."""
+        if name not in self.grids:
+            ramps = self.ramps[name]
+            self.grids[name] = redrawn(name, {
+                (x, y): (ch.lower(), "#" if ch == "#" else ramps.get(ch.lower()) or LETTERS[ch.lower()], ch.isupper())
+                for y, row in enumerate(self.art[name]) for x, ch in enumerate(row) if ch != "."})
+        return dict(self.grids[name])
+
     def grid(self, spec: str) -> Grid:
         """A shape's pixels from (0, 0), by name and repaints (``map~x:gold``)."""
         name, *swaps = spec.split("~")
         if name not in self.art:
             raise KeyError(f"no shape {name!r}")
         paints = self.ramps[name] | dict(s.split(":") for s in swaps)
-        out: Grid = {}
-        for y, row in enumerate(self.art[name]):
-            for x, ch in enumerate(row):
-                if ch == ".":
-                    continue
-                ramp = "#" if ch == "#" else paints.get(ch.lower()) or LETTERS[ch.lower()]
-                if ramp != "#" and ramp not in RAMPS:
-                    raise KeyError(f"no ramp {ramp!r} ({spec})")
-                out[x, y] = (ch.lower(), ramp, ch.isupper())
+        out = self.plain(name)
+        for p, (letter, ramp, light) in out.items():
+            ramp = ramp if ramp == "#" else paints.get(letter, ramp)
+            if ramp != "#" and ramp not in RAMPS:
+                raise KeyError(f"no ramp {ramp!r} ({spec})")
+            out[p] = (letter, ramp, light)
         w, h = size(out)
         if w > 14 or h > 14:
             raise ValueError(f"{name} is {w}x{h}, at most 14x14 so the outline fits")
@@ -151,6 +157,14 @@ def wanted() -> dict[str, str]:
                 need(f"{s} {n['id']}", f"perk/{s}/{n['id']}")
     for f in json.loads((DATA / "feats/feats.json").read_text(encoding="utf-8"))["feats"]:
         need(f"{BOONS} {f['id']}", f"perk/{f['id']}")
+    for f in json.loads((DATA / "characters/flaws.json").read_text(encoding="utf-8"))["flaws"]:
+        need(f"flaws {f['id']}", f"flaw/{f['id']}")
+    for b in json.loads((DATA / "backgrounds/landfall.json").read_text(encoding="utf-8"))["backgrounds"]:
+        need(f"backgrounds {b['id']}", f"background/{b['id']}")
+    for sp in json.loads((DATA / "characters/species.json").read_text(encoding="utf-8"))["species"]:
+        for side in ("verb", "price"):
+            if sp.get(side):
+                need(f"species {sp['id']}.{side}", f"species/{sp['id']}/{side}")
     return out
 
 
@@ -220,7 +234,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--sheet", type=Path)
-    ap.add_argument("skills", nargs="*", help="with --sheet: only these skills (or 'boons', 'skill', 'shapes')")
+    ap.add_argument("skills", nargs="*", help="with --sheet: only these skills (or 'boons', 'flaws', 'backgrounds', 'skill', 'shapes')")
     args = ap.parse_args()
     if args.sheet and args.skills == ["shapes"]:
         shapes = Shapes()
@@ -229,7 +243,9 @@ def main() -> int:
     icons, wrong = draw_all()
     if args.sheet:
         pick = {"boons": lambda p: p.startswith("perk/") and p.count("/") == 1,
-                "skill": lambda p: p.startswith("ledger/skill/")}
+                "skill": lambda p: p.startswith("ledger/skill/"),
+                "flaws": lambda p: p.startswith("flaw/"),
+                "backgrounds": lambda p: p.startswith("background/")}
         keep = [pick.get(s, lambda p, s=s: p.split("/")[-2:][0] == s or p == f"ledger/skill/{s}") for s in args.skills]
         sheet(args.sheet, {k: v for k, v in icons.items() if not keep or any(f(k) for f in keep)})
         return 0

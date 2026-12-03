@@ -29,6 +29,36 @@ Ian, 1 Dec 2026: claims and standing are per character, like the body.
 Every such key is `Characters.id(player)`, resolved back with `Characters.awake(server, id)`. The first character's id
 is the account UUID, so everything keyed by UUID before characters existed stays with the first sleeper.
 
+## The door (choosing at the world and server lists)
+
+Ian, 2 Dec 2026 (#1844): "On each save or server, I should have 3 character slots - so instead of clicking on the world
+or server, I click on a character (or create a new one!)".
+
+The world list and the server list show, under each save's or server's own lines, the account's slots there: one card
+per slot (`exileSleepers`, default 3) with the character's face, name and level, and an empty slot as **New character**.
+A click on a card joins as that character, so the save or server needs no click of its own. The one awake last has a
+gold frame; the play arrow, a double click and the screen's join button still join as them. A card's tooltip names
+the species and background and when it was last awake.
+
+- A **save** is read from its own register file (`<save>/data/exile_core_sleepers.dat`), which keeps each line's look,
+  its species' and background's names and the slot count for this. A save from before keeps no looks: its faces are the
+  own skin until each character has been awake once.
+- A **server** can't be read before joining, so the roster it sends at every login and change (`CharacterNet.Slots`) is
+  kept in `<game dir>/exile_core/sleeper_slots.dat` under the server's address. A server never visited shows one
+  **First visit** card (the first login makes a character anyway). Levels gained since the last change show next time.
+
+At the door (`SleeperArrival`): while the client connects, a configuration task asks it who arrives
+(`CharacterNet.Door`, answered by `Arrival`). When the player's file is read (`PlayerListArrivalMixin` on
+`PlayerList#load`), the awake body is written to its sleeper file and the chosen sleeper's file is read in its place, so
+the player arrives as that character where it lay down, before entering the world: no respawn. A new character arrives
+in a newborn body and gets the creation sheet as a first login does, then wakes in its pod (Frontier). The account's game
+mode and the attachments kept with the account carry over, as in a swap. A choice the register no longer allows (a full
+roster, a sleeper retired since) joins as whoever was awake. A character whose sheet was never finished is dropped when
+another is chosen.
+
+Inside the world, sleepers still hand over only at the pods (below): the door is the choice of who comes in while no one
+of the account is awake.
+
 ## The register (switching)
 
 Sleepers hand over only at the Wake Hall's pods (Ian, 1 Dec 2026). Using a pod that isn't mid-wake opens the
@@ -137,6 +167,32 @@ A look becomes `Layers` and is baked into one texture by `look/client/LookBaker`
 falls back to the own skin. `python3 tools/skins/build.py` draws all of it (`features.py`, `hair_art.py`,
 `body_parts.py`; `--check` in CI) and writes `sleepers.json`.
 
+### Species bodies
+
+Ian, 2 Dec 2026: "player models should differ with species", and "not every species shares human proportions". A species
+is told by its body, not only its colours:
+
+- **Build**: how many times a human's the head, body, arms and legs are across, long and deep (`Build`, pure; every
+  species but the Human has one). `SpeciesBody` scales and moves the posed player model's parts, in the world
+  (`SpeciesBodyMixin`), in the hand (`SpeciesHandMixin`) and on the sheet's figure; armour, clothes, features and held
+  things follow the parts. A build keeps about a human's height, so the hitbox and eyes fit; only `generic.scale`
+  (Smallfolk, Torfolk) changes those. The own skin has the build too.
+- **Features**: the parts it is born with (a Kobold's stubs, long muzzle, belly and tail). Picking the species puts them
+  on and takes the last one's off (`LookKit.become`); a rolled look always has something of its own in those slots. Any of
+  them can be changed or taken off on the Look page.
+- **Bare slots**: scaled, shelled and stony folk have no hair or beard unless picked. What they took off comes back with
+  the next species that has it.
+
+The table is `tools/skins/forms.py`, written as `forms` in `sleepers.json`; it fails on a species without a form.
+`python3 tools/skins/build.py --species out.png` draws every one, front and back.
+
+### Icons on the sheet
+
+Ian, 2 Dec 2026: "Species, backgrounds, traits good and bad, all need icons" (docs/feedback.md § Icons before words). Every
+row of the lists has one, and so do the names on the sheet at the right. A species' is its own head, drawn live from
+`LookKit.portrait` (`Figure.portrait`), so it can't differ from the body. Backgrounds (`background/<id>`), boons
+(`perk/<id>`) and flaws (`flaw/<id>`) are sprites from `tools/skills/skill_icons.py`, whose `--check` fails on one without.
+
 ### Boxes
 
 Ian, 2 Dec 2026: "better assets for this, and consider 3d layers". What stands clear of the body is boxes on the player
@@ -160,7 +216,7 @@ the sleeper wakes wearing in its vanity places (docs/dyes.md, `mods/exile-core/R
 designs that need no pattern item. It starts on the background's clothes (`exile/characters/clothes.json`) and follows
 the background until something is picked; **Roll clothes** draws some at random.
 
-They are looks only: items in the vanity places, drawn over armour, giving nothing. The sheet's are given once, into
+They are items in the vanity places, drawn over armour, and give only their resistances (docs/resistances.md). The sheet's are given once, into
 empty places (`Wardrobe.dress`). A lost one is remade: a cap, a shirt, trousers or shoes on the stump, then any other
 of its place at Chipped's workbench; a dye recolours it (`exile_core:dye_clothes`). Using one puts it on.
 
@@ -417,6 +473,24 @@ Flaws are `exile/characters/flaws.json`; all of them act.
 
 `python3 tools/skills/check_traits.py` checks that species, backgrounds, boons, flaws, icons and code agree.
 
+## Wherever you are shown
+
+A player is shown as their character: the look they built (body, boxes, species build) and the name they chose (Ian,
+2 Dec 2026: "obituary and any other surfaces should show my character as rendered; with the name I chose").
+
+- **Without the entity**: the server tells every client each online account's face (`CharacterNet.Faces`: name, species,
+  look) at login and at every wake, so `KnownFaces` draws the tab list, chat heads, player heads and any skin asked for
+  by account (`PlayerInfo#getSkin`, `SkinManager#getInsecureSkin`) in the character's look. The creation sheet's own
+  skin is still the account's.
+- **Stand-ins**: a client player made for a screen takes its account's face as it is made, so every layer draws it.
+- **The dead**: a GraveStone death keeps the character's `Likeness` (name, species, look, vanity), so its obituary,
+  grave and skull show who died, as they looked then. A death from before that shows the account's character now
+  in the obituary.
+- **Names**: the nameplate, chat and death messages (`NameFormat`); signed books; maker's marks, chronicle lines,
+  memorials, storied items, discoveries and town charters (`Characters.name`); other mods' books, letters, codices,
+  safes and parcels (Exile Compat's `names.ChosenNameMixin`, display uses only). The tab list keeps the account in grey
+  after the name; commands, logs and anything a mod compares by name keep the account's.
+
 ## Levers (data format)
 
 Species, flaws and feats carry the same `effects` object, combined per character (`Characters.effects`):
@@ -479,6 +553,7 @@ are asked for by feat id where they act.
 - The Look and Clothes pages, the boxes and the clothes are built and unit tested but have not been seen in the game
   (#1645).
 - A look can't be changed after creation, and the first-person arm shows the look but not a sleeve.
-- The register lists sleepers by name; it doesn't show their figures.
+- The register lists sleepers by name; it doesn't show their figures (the world and server lists do, #1844).
+- The door's slots (#1844) are built but not yet seen in a client; the checks are on the issue.
 - Third-party mods that key data by account UUID share it across sleepers; ours key ownership, standing and skill
   credit by `Characters.id`.

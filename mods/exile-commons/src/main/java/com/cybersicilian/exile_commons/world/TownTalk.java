@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_commons.world;
 
+import com.cybersicilian.exile_commons.commission.Commissions;
 import com.cybersicilian.exile_commons.resident.ResidentDefinition;
 import com.cybersicilian.exile_commons.resident.ResidentDefinitions;
 import com.cybersicilian.exile_commons.resident.verbs.Verbs;
@@ -20,11 +21,12 @@ import net.minecraft.server.level.ServerPlayer;
 
 /**
  * Talking to a townsperson, as Terraria's NPCs talk (Ian, 2026-11-29): right-click opens a box with their line and
- * buttons. Shop opens their trade window; a specialist's verb is its own button (Heal, Quest, Help); Happiness says
- * how they feel about their neighbours and the land, which is what moves their prices. Close ends it.
+ * buttons. Shop is there for everyone who keeps one ({@link TownShop#keeps}), sold out or not, and opens their trade
+ * window; a specialist's verb is its own button (Heal, Quest, Help); Happiness says how they feel about their
+ * neighbours and the land, and what that does to their prices if they keep a shop. Close ends it.
  */
 final class TownTalk {
-    static final String SHOP = "shop", HAPPINESS = "happiness";
+    static final String SHOP = "shop", HAPPINESS = "happiness", COMMISSIONS = "commissions";
     static final int GREETINGS = 4;
 
     private TownTalk() {
@@ -42,11 +44,18 @@ final class TownTalk {
     /** Shows {@code line} in the box, with the buttons that fit now. */
     static void say(ServerPlayer player, TownspersonEntity e, Component line) {
         List<Talk.Option> options = new ArrayList<>();
-        if (!e.getOffers().isEmpty()) options.add(new Talk.Option(SHOP, Component.translatable("exile_commons.talk.shop")));
+        if (TownShop.keeps(player.serverLevel(), e.getUUID())) {
+            options.add(new Talk.Option(SHOP, Component.translatable("exile_commons.talk.shop")));
+        }
         verb(player, e).ifPresent(v -> options.add(v.verb().button(v.context())));
+        if (e.residentId().filter(id -> !Commissions.by(id).isEmpty()).isPresent()) {
+            options.add(new Talk.Option(COMMISSIONS, Component.translatable("exile_commons.talk.commissions")));
+        }
+        Lettings.option(player, e).ifPresent(options::add);
         if (e.talkPerson(player.serverLevel()).isPresent()) {
             options.add(new Talk.Option(HAPPINESS, Component.translatable("exile_commons.talk.happiness")));
         }
+        options.addAll(TownTopics.options(player, e));
         e.listenTo(player);
         Talk.open(player, e, line, options);
     }
@@ -63,27 +72,25 @@ final class TownTalk {
         }
         switch (option) {
             case SHOP -> {
-                if (e.getTradingPlayer() != null && e.getTradingPlayer() != player) {
-                    say(player, e, Component.translatable("exile_commons.talk.busy"));
-                    return;
-                }
                 e.listenTo(null);
-                e.setTradingPlayer(player);
-                e.openTradingScreen(player, e.getDisplayName(), 1);
+                TownShop.serve(player, e).ifPresent(line -> say(player, e, line));
             }
             case HAPPINESS -> e.talkPerson(level).ifPresent(p -> e.talkTown(level)
-                    .ifPresent(t -> say(player, e, happiness(t, p))));
+                    .ifPresent(t -> say(player, e, happiness(t, p, TownShop.keeps(level, e.getUUID())))));
             case Verbs.BUTTON -> verb(player, e).ifPresent(v -> {
                 Component reply = v.verb().press(v.context());
                 SettlementData.get(level.getServer()).setDirty();
                 if (reply == null) e.listenTo(null);
                 else say(player, e, reply);
             });
-            default -> { }
+            case Lettings.RENT -> say(player, e, Lettings.rent(player, e));
+            case COMMISSIONS -> e.residentId().ifPresent(id -> e.talkTown(level).ifPresent(t ->
+                    Commissions.read(player, t, id).ifPresentOrElse(line -> say(player, e, line), () -> e.listenTo(null))));
+            default -> TownTopics.choose(player, e, option);
         }
     }
 
-    private static Optional<Verbs.Bound> verb(ServerPlayer player, TownspersonEntity e) {
+    static Optional<Verbs.Bound> verb(ServerPlayer player, TownspersonEntity e) {
         ResidentDefinition def = e.residentId().map(ResidentDefinitions::get).orElse(null);
         if (def == null) return Optional.empty();
         ServerLevel level = player.serverLevel();
@@ -93,10 +100,12 @@ final class TownTalk {
         return Verbs.of(player, town.get(), person.get(), e, def);
     }
 
-    /** Their mood in a word, then the neighbour they like and the one they don't, then the land. */
-    static Component happiness(SettlementData.Town town, Townsperson p) {
+    /** Their mood in a word, what it does to their prices if they keep a shop, then the neighbour they like and the one they don't, then the land. */
+    static Component happiness(SettlementData.Town town, Townsperson p, boolean shop) {
         Mood.Band band = Mood.band(p.needs.mood());
-        MutableComponent line = Component.translatable("exile_commons.happiness." + band.name().toLowerCase(Locale.ROOT));
+        String mood = band.name().toLowerCase(Locale.ROOT);
+        MutableComponent line = Component.translatable("exile_commons.happiness." + mood);
+        if (shop && band != Mood.Band.CONTENT) line.append(" ").append(Component.translatable("exile_commons.happiness.prices." + mood));
         Affinities.Feelings f = Affinities.feelings(town.settlement, p);
         if (!f.likedNear().isEmpty()) line.append(" ").append(Component.translatable("exile_commons.happiness.likes_near", name(f.likedNear().get(0))));
         if (!f.dislikedNear().isEmpty()) line.append(" ").append(Component.translatable("exile_commons.happiness.dislikes_near", name(f.dislikedNear().get(0))));

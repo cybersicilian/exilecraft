@@ -35,6 +35,7 @@ public final class ExileClient {
         com.cybersicilian.exile_core.cue.client.CueRenderer.init();
         com.cybersicilian.exile_core.cue.client.SpeechRenderer.init();
         com.cybersicilian.exile_core.ui.client.board.WorldBoards.init();
+        com.cybersicilian.exile_core.part.client.CoreWorks.init(modBus);   // working blocks' moving parts (#1838)
         com.cybersicilian.exile_core.cue.client.TalkScreen.install();
         com.cybersicilian.exile_core.chemistry.client.MakeupTooltips.init(modBus);
         com.cybersicilian.exile_core.bestiary.client.TaxonTooltips.init(modBus);
@@ -44,11 +45,13 @@ public final class ExileClient {
         com.cybersicilian.exile_core.ui.client.ConnectCancel.init();
         com.cybersicilian.exile_core.ui.client.dusk.DuskText.init();
         com.cybersicilian.exile_core.ui.client.dusk.DuskCard.init();
+        com.cybersicilian.exile_core.ui.client.dusk.CardFold.init();
         com.cybersicilian.exile_core.ui.client.dusk.CardInk.init();
         com.cybersicilian.exile_core.ui.client.dusk.CardStack.init();
         com.cybersicilian.exile_core.ui.client.dusk.GearCompare.init();
         com.cybersicilian.exile_core.inventory.client.InventoryPlate.init();
         com.cybersicilian.exile_core.hud.client.HudPlate.init(modBus);
+        com.cybersicilian.exile_core.survey.client.InstrumentRoll.init(modBus);
         com.cybersicilian.exile_core.stamina.client.StaminaClient.init();
         com.cybersicilian.exile_core.inventory.client.InventoryClient.init(modBus);
         if (net.neoforged.fml.ModList.get().isLoaded("irons_spellbooks")) {
@@ -72,7 +75,10 @@ public final class ExileClient {
         if (net.neoforged.fml.ModList.get().isLoaded("immersive_weathering")) {
             com.cybersicilian.exile_core.recipes.RecipeBook.add(com.cybersicilian.exile_core.compat.weathering.WeatheringPages::write);
         }
-        if (net.neoforged.fml.ModList.get().isLoaded("create")) com.cybersicilian.exile_core.compat.client.ClipboardLists.init();
+        if (net.neoforged.fml.ModList.get().isLoaded("create")) {
+            com.cybersicilian.exile_core.compat.client.ClipboardLists.init();
+            com.cybersicilian.exile_core.part.client.CoreWorks.heater(modBus);
+        }
     }
 
     /**

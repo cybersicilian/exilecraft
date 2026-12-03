@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.hooks;
 
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_frontier.foundry.CryoData;
 import com.cybersicilian.exile_legends.chronicle.Chronicle;
 import com.cybersicilian.exile_legends.world.ChronicleData;
@@ -114,6 +115,6 @@ public final class ChronicleHooks {
         if (!chronicle.page(Chronicle.ofKind("first_wake").and(Chronicle.about(id)), 0, 1).isEmpty()) return;
         BlockPos at = player.blockPosition();
         ChronicleData.record(level, "first_wake", at,
-                Map.of("who", player.getName().getString(), "where", PlaceNames.of(level, at)), List.of(id), true);
+                Map.of("who", Characters.name(player), "where", PlaceNames.of(level, at)), List.of(id), true);
     }
 }

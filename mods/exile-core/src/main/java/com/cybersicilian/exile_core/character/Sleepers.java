@@ -56,6 +56,7 @@ public final class Sleepers {
         // The body is the truth: if a crash fell between a swap and the save, the register follows whoever woke.
         roster.put(Characters.summary(p, System.currentTimeMillis()));
         roster.wake(Characters.id(p));
+        reg.slots(slots(p.getServer()));
         reg.setDirty();
         p.syncData(Characters.DATA);
         Characters.reapply(p);
@@ -68,6 +69,8 @@ public final class Sleepers {
             CharacterNet.openCreation(p, true);
         }
         ToClient.send(p, new CharacterNet.Rules(Characters.anywhere(p.getServer())));
+        CharacterNet.showFace(p, true);
+        CharacterNet.sendSlots(p);
     }
 
     static void onLogout(ServerPlayer p) {
@@ -169,6 +172,7 @@ public final class Sleepers {
             SleeperRegister.get(p.getServer()).setDirty();
         }
         CharacterNet.sendRegister(p);
+        CharacterNet.sendSlots(p);
     }
 
     /** Writes the sheet onto a newborn body: who it is, how it looks and dresses, its background's head start and kit, and its boons. */
@@ -197,9 +201,11 @@ public final class Sleepers {
         body.getRecipeBook().sendInitialRecipeBook(body);
         body.refreshDisplayName();
         body.refreshTabListName();
+        CharacterNet.showFace(body, false);
         Characters.reapply(body);
         SleeperRegister.get(body.getServer()).setDirty();
         NeoForge.EVENT_BUS.post(new SleeperWokeEvent(body, id, fresh));
         body.getServer().getPlayerList().saveAll();
+        CharacterNet.sendSlots(body);
     }
 }

@@ -40,7 +40,7 @@ import org.joml.Vector3f;
  * Resonance and the purse at the foot (#1503: tables, not prose; Ian, 2026-12-02: "need some love").
  */
 final class SelfPage {
-    private static final int RES_H = 16, PURSE_H = 18, PHOTO_W = 84, PHOTO_H = 112, ROW = 14, TRAIT = 12, SKILL = 18;
+    private static final int RES_H = 16, PURSE_H = 18, PHOTO_W = 84, PHOTO_H = 112, ROW = 14, TRAIT = 18, SKILL = 18;
     private static final int GREEN = 0xFF3E6A2A;
     private int resSeen = -1, resDelta;
     private long resUntil;
@@ -99,27 +99,39 @@ final class SelfPage {
         return y + 5;
     }
 
-    /** What you are: each gain marked up and each price down, its words on hover; a flaw bought off is struck out. */
+    /**
+     * What you are, each with its icon: a gain marked up and a price down, its words on hover; a flaw bought off is struck
+     * out. More than the column holds runs on in a second.
+     */
     private static void traits(LedgerCtx c, List<Trait> traits, int x, int y) {
         if (traits.isEmpty()) return;
         LedgerInk.header(c.g(), c.font(), tr("self.traits"), x, y);
         y += 20;
-        for (Trait t : traits) {
-            if (y > c.bottom() - TRAIT) break;
-            c.g().blitSprite(LedgerScreen.sprite(t.gain() ? "mark/gain" : "mark/price"), x, y + 1, 7, 6);
-            MutableComponent name = Component.literal(t.name());
-            if (t.off()) name.withStyle(ChatFormatting.STRIKETHROUGH);
-            LedgerInk.text(c.g(), c.font(), name, x + 12, y, t.off() ? FADED : t.gain() ? GREEN : RED_INK);
-            if (t.buyable()) {
-                Component buy = tr("buy_flaw");
-                int bw = c.font().width(buy);
-                LedgerInk.text(c.g(), c.font(), buy, x + w() - bw, y, GOLD);
-                c.hot().add(x + w() - bw, y - 1, bw, 10, () -> c.send().accept(Ledger.Action.FLAW, ""), List.of(tr("buy_flaw_tip")));
-            }
-            if (!t.text().isEmpty()) c.hot().add(x, y - 1, w(), TRAIT - 1, null, List.of(name.copy().withStyle(t.gain() ? ChatFormatting.GREEN : ChatFormatting.RED),
-                    Component.literal(t.text())));
-            y += TRAIT;
+        int rows = Math.max(1, (c.bottom() - y) / TRAIT);
+        boolean two = traits.size() > rows;
+        int width = two ? (w() - 6) / 2 : w();
+        for (int i = 0; i < Math.min(traits.size(), rows * 2); i++) {
+            trait(c, traits.get(i), x + i / rows * (width + 6), y + i % rows * TRAIT, width);
         }
+    }
+
+    private static void trait(LedgerCtx c, Trait t, int x, int y, int width) {
+        LedgerInk.trait(c.g(), t.icon(), x, y);
+        c.g().blitSprite(LedgerScreen.sprite(t.gain() ? "mark/gain" : "mark/price"), x + 20, y + 5, 7, 6);
+        int room = width - 30;
+        if (t.buyable()) {
+            Component buy = tr("buy_flaw");
+            int bw = c.font().width(buy);
+            LedgerInk.text(c.g(), c.font(), buy, x + width - bw, y + 4, GOLD);
+            c.hot().add(x + width - bw, y + 3, bw, 10, () -> c.send().accept(Ledger.Action.FLAW, ""), List.of(tr("buy_flaw_tip")));
+            room -= bw + 4;
+        }
+        MutableComponent name = Component.literal(t.name());
+        MutableComponent shown = Component.literal(c.font().plainSubstrByWidth(t.name(), room));
+        if (t.off()) shown.withStyle(ChatFormatting.STRIKETHROUGH);
+        LedgerInk.text(c.g(), c.font(), shown, x + 30, y + 4, t.off() ? FADED : t.gain() ? GREEN : RED_INK);
+        if (!t.text().isEmpty()) c.hot().add(x, y, width, TRAIT - 1, null, List.of(
+                name.withStyle(t.gain() ? ChatFormatting.GREEN : ChatFormatting.RED), Component.literal(t.text())));
     }
 
     /** No background yet: the list to choose from, each one's head start, kit and flaw on hover. */

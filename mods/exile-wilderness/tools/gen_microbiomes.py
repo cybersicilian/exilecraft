@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes Exile Wilderness's twelve microbiomes (#503, docs/biomes.md "Microbiomes") from one table.
+"""Writes Exile Wilderness's microbiomes (#503, docs/biomes.md "Microbiomes") from one table.
 
 Each is a configured feature of exile_wilderness:landform (LandformConfig), a placed feature (rarity, thinned on the
 ball when it is a named place, surface, not in water, its biome, its ring), a biome tag exile_wilderness:has_microbiome/<name> naming the biome kinds it suits (so new
@@ -91,7 +91,22 @@ MICRO = {
                        None, 0, 0.06, False, 60, "hardlands", "local_modifications",
                        ["#c:is_badlands", "terralith:volcanic_peaks", "terralith:volcanic_crater", "terralith:caldera"],
                        "a scalding hazard and a sulphur source"),
+    # Rock landforms (#1783). The column shape is #1671's too. Terraces run last, like the warm spring, so their pools
+    # stay open; calcite is the pools' bed, which Core reads as warm (#exile_core:warm_spring_bed).
+    "travertine_terraces": ("terraces", (10, 15), (4, 6), 0, mix(calcite=6, dripstone_block=1),
+                            one("minecraft:calcite"), WATER, None, 0, 0, True, 170, "settling", "top_layer_modification",
+                            ["#c:is_hill", "#c:is_mountain_slope", f"{NS}:sinkwater_karst", "terralith:yellowstone"],
+                            "stepped warm pools in a pale rim, built up by a spring"),
+    "basalt_causeway": ("column", (11, 17), (7, 12), 0, one("minecraft:basalt"), one("minecraft:smooth_basalt"), None,
+                        None, 0, 0.2, False, 90, None, "local_modifications",
+                        ["#c:is_beach", "#c:is_stony_shores", "minecraft:stony_shore"],
+                        "a coast of stepped basalt columns, walked out into the sea"),
+    "flowstone": ("flowstone", (5, 7), (8, 10), 0, mix(calcite=5, dripstone_block=2), one("minecraft:dripstone_block"),
+                  WATER, None, 0, 0.06, False, 6, None, "underground_decoration", ["#minecraft:is_overworld"],
+                  "curtains, columns and pearl pools in limestone caves"),
 }
+# In a cave, under a ceiling of this rock, between these heights; tries per chunk that passes the rarity.
+CAVE = {"flowstone": ("limestone_cave", 8, 90, 24)}
 
 # What a player takes from a microbiome besides its blocks (LandformFinds), by plain id so another mod's may be named.
 # Specimens (#788, Core's rockhounding #315): a boulder's stone -> the specimens its top cracks can hold.
@@ -117,6 +132,11 @@ EXTRA = {
 UNNAMED = {"deadfall", "redwood_deadfall"}
 
 
+LIMESTONES = [{"id": b, "required": False} for b in (
+    "create:limestone", "quark:limestone", "alexscaves:limestone", "bloomingnature:travertin",
+    "bloomingnature:marlstone", f"{NS}:chalk")]
+
+
 def tag_value(v):
     return {"id": v, "required": False}
 
@@ -136,11 +156,30 @@ for name, (shape, radius, height, rim, body, inner, fluid, dressing, dchance, ic
         config["inner_chance"] = ichance
     if thaw:
         config["thaw"] = True
+    if name in CAVE:
+        config["host"] = f"#{NS}:{CAVE[name][0]}"
     config.update(EXTRA.get(name, {}))
     if name not in UNNAMED:
         config["site"] = name
     w(f"data/{NS}/worldgen/configured_feature/{name}.json", {"type": f"{NS}:landform", "config": config})
     placement = [{"type": "minecraft:rarity_filter", "chance": rarity}]
+    if name in CAVE:
+        _, lo, hi, tries = CAVE[name]
+        w(f"data/{NS}/tags/block/{CAVE[name][0]}.json", {"values": LIMESTONES})
+        placement += [{"type": "minecraft:count", "count": tries}, {"type": "minecraft:in_square"},
+                      {"type": "minecraft:height_range", "height": {"type": "minecraft:uniform",
+                          "min_inclusive": {"absolute": lo}, "max_inclusive": {"absolute": hi}}},
+                      {"type": "minecraft:environment_scan", "direction_of_search": "down", "max_steps": 12,
+                       "target_condition": {"type": "minecraft:solid"},
+                       "allowed_search_condition": {"type": "minecraft:matching_blocks", "blocks": "minecraft:air"}},
+                      {"type": "minecraft:random_offset", "xz_spread": 0, "y_spread": 1}, {"type": "minecraft:biome"}]
+        w(f"data/{NS}/worldgen/configured_feature/{name}.json", {"type": f"{NS}:landform", "config": config})
+        w(f"data/{NS}/worldgen/placed_feature/{name}.json", {"feature": f"{NS}:{name}", "placement": placement})
+        w(f"data/{NS}/tags/worldgen/biome/has_microbiome/{name}.json", {"values": [tag_value(b) for b in biomes]})
+        w(f"data/{NS}/neoforge/biome_modifier/microbiome_{name}.json", {
+            "type": "neoforge:add_features", "biomes": f"#{NS}:has_microbiome/{name}",
+            "features": f"{NS}:{name}", "step": step})
+        continue
     if name not in UNNAMED:
         # A named place is a counted find: kept with probability k, so it stands as thick per area of ball from the
         # Wake to the Outlands (#1617). A fallen log is decoration, per column like trees.
@@ -177,6 +216,15 @@ w(f"data/{NS}/loot_table/blocks/fumarole.json", {
 stops = []
 for i, name in enumerate(MICRO):
     x, z = 1800 + 160 * i, 1800
+    if name in CAVE:  # a limestone chamber hollowed 60 blocks up, the feature placed in it, looked at from inside
+        stops.append({"name": name.replace("_", "-"), "phases": [
+            {"commands": [f"tp @s {x} 200 {z}"], "wait_ticks": 200},
+            {"commands": [f"fill {x - 12} 180 {z - 12} {x + 12} 194 {z + 12} create:limestone",
+                          f"fill {x - 9} 183 {z - 9} {x + 9} 190 {z + 9} air",
+                          f"execute positioned {x} 184 {z} run place feature {NS}:{name}",
+                          f"setblock {x} 190 {z} minecraft:light[level=15]"], "wait_ticks": 40},
+            {"commands": [f"tp @s {x + 8} 186 {z + 8} 135 5"]}]})
+        continue
     stops.append({"name": name.replace("_", "-"), "phases": [
         {"commands": [f"tp @s {x} 200 {z}"], "wait_ticks": 200},
         {"commands": [f"execute positioned {x} 100 {z} run place feature {NS}:{name}"], "wait_ticks": 40},

@@ -146,8 +146,8 @@ public final class ExileBody {
     }
 
     /**
-     * A healing flask's heal through the body (#80): the most hurt part a flask treats (head or torso, by the table)
-     * takes it; hurt limbs want splints and bandages. Returns false without part health, so the caller heals as usual.
+     * A healing flask's heal through the body (#80): the most hurt part takes it. Returns false without part health,
+     * so the caller heals as usual.
      */
     public static boolean flask(ServerPlayer target, double heal) {
         BodyHealth body = backend.read(target);
@@ -188,6 +188,13 @@ public final class ExileBody {
      * {@link Treatments}), and what a healer cures, cured. Returns the health restored.
      */
     public static double mend(ServerPlayer player) {
+        double restored = mendWounds(player);
+        cure(player, Sickness.Cure.TOWN_HEALER);
+        return restored;
+    }
+
+    /** Every part healed in full, and nothing cured. Returns the health restored. */
+    public static double mendWounds(ServerPlayer player) {
         BodyHealth body = backend.read(player);
         double restored = 0;
         if (unmendable(player)) {
@@ -202,7 +209,6 @@ public final class ExileBody {
             }
             data(player).previous = null; // a heal is not a hit; re-read next second
         }
-        cure(player, Sickness.Cure.TOWN_HEALER);
         return restored;
     }
 

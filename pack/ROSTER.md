@@ -181,7 +181,6 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Create Encased | `create-encased` | 1.21.1-1.10.1-fix1 | MIT |  |
 | Create: Mobile Packages | `create-mobile-packages` | 1.21.1-0.7.8 | MIT |  |
 | Create: Frogport Reworked | `create-frogport-reworked` | 1.0.1 | LicenseRef-All-Rights-Reserved |  |
-| Create Contraption Terminals | `create-contraption-terminals` | 1.21.1-1.4.0 | MIT | Kept; to be retooled so it does not stand up Tom's Simple Storage as a second storage system (Ian, 2026-11-28; #73) |
 | Create: Pattern Schematics | `create-pattern-schematics` | 2.0.10 | MIT |  |
 | Create: SchematicChecker | `createschematicchecker` | 1.21.1-3.30.63-6.0-neoforge | GPL-3.0-only |  |
 | Create Smart Bounds | `create-smart-bounds` | 1.0.0 | MIT |  |
@@ -457,7 +456,7 @@ The look pass (#323). None of these adds a system; each is held to the fps budge
 | Particle Rain | `particle-rain` | 4.0.4 | MIT | Rain, snow, sand and fog particles. Capped at 1000 particles (default 1500) for the budget (`config/particlerain/config.json`) |
 | ItemPhysic Lite | `itemphysic-lite` | 1.6.13 | LGPL-2.1-only | Dropped items lie flat |
 | 3D Skin Layers | `3dskinlayers` | 1.11.4 | tr7zw Protective License | Friends' skins in 3D. Same author and terms as Entity Culling: fine as a download reference |
-| Better Clouds | `better-clouds` | 1.13.11+1.21.1-neoforge | MPL-2.0 | Client only (#884), in place of Simple Clouds (never added: PolyForm Perimeter licence, unproven with Iris). Volumetric clouds in vanilla style, coloured by Serene Seasons. It draws under Iris shaders (its `irisSupport` option) and ships a Complementary Reimagined preset: pick that preset at the playtest (#672) when the pack shader is on. Needs YACL, already in. Its "GPU not fully compatible" chat warning (every Mac: OpenGL 4.1) is off by default: `config/defaultoptions/extra/config/betterclouds-v1.json` sets `gpu_incompatible_message_enabled` false on first launch. |
+| Better Clouds | `better-clouds` | 1.13.11+1.21.1-neoforge | MPL-2.0 | Client only (#884), in place of Simple Clouds (never added: PolyForm Perimeter licence, unproven with Iris). Volumetric clouds in vanilla style, coloured by Serene Seasons. It draws under Iris shaders (its `irisSupport` option) and ships a Complementary Reimagined preset: pick that preset at the playtest (#672) when the pack shader is on. Needs YACL, already in. Its "GPU not fully compatible" chat warning (every Mac: OpenGL 4.1) is off by default: `config/defaultoptions/extra/config/betterclouds-v1.json` sets `gpuIncompatibleMessageEnabled` false on first launch. |
 | [ETF] Entity Texture Features | `entitytexturefeatures` | 7.2.8 | LGPL-3.0-only | Draws gilded critters gold by their name (#457; `assets/<ns>/etf/random/entity/`, drawn by `tools/textures/gild_critters.py`), and is the route for retexturing outlier mobs |
 | Cosy Critters & Creepy Crawlies | `cosy-critters` | 0.3.3+1.21.1-neoforge | MIT | Client only (Ian, 2026-12-01). Ambient particles, not mobs: bird flocks over forests that scatter when something moves near, moths at lights open to the sky, tiny spiders out of cobwebs. Each is a tell; nothing to catch or name (the collectable critters stay the fauna mods'). Birds capped at 32 (default 50), the Hat Man off (`config/cosycritters.json`). Calls `design-calls-mod-wave-1201-b.md`; checks #1460 |
 
@@ -537,7 +536,6 @@ with the hostile and wild mobs above; where this wave and that fauna pass disagr
 | CodxLib | `codxlib` | 1.6.1-neoforge+1.21.1 | CC-BY-NC-ND-4.0 | alexs-mobs-continued, alexs-caves-continued, both Alex's Delight bridges |
 | Ritchie's Projectile Library | `rpl` | 2.1.2 | MIT | create-big-cannons |
 | Strut Your Stuff (Struts) | `strut-your-stuff` | 1.3.1 | MIT | create-bits-n-bobs |
-| Tom's Simple Storage Mod | `toms-storage` | 1.21-2.4.2 | MIT | create-contraption-terminals; FLAG: pulled in by Contraption Terminals; second storage network vs AE2 (#49) |
 | YUNG's API | `yungs-api` | 1.21.1-NeoForge-5.1.9 | LGPL-3.0-only | yungs-better-witch-huts, yungs-better-end-island, yungs-extras, yungs-better-nether-fortresses |
 | Zeta | `zeta` | 1.1-41 | CC-BY-NC-SA-3.0 | quark |
 | Bookshelf | `bookshelf-lib` | 21.1.81 | LGPL-2.1-only | distracting-trims |

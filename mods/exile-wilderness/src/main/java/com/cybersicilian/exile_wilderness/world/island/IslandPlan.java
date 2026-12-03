@@ -31,19 +31,26 @@ public record IslandPlan(BlockPos origin, int radius, int depth, long seed, Isla
     public record Hut(int dx, int dz, Direction facing, ResourceKey<LootTable> loot) {
         /** Half the aerie's width with its eaves. */
         static final int HALF = 4;
-        /** Its height over the level, finial included. */
-        static final int HEIGHT = 8;
+        /** Its height over its floor, finial included. */
+        static final int HEIGHT = 10;
+
+        /** The level ground it stands on: its eaves and a block round them. */
+        IslandShape.Pad pad() {
+            return new IslandShape.Pad(dx, dz, HALF + 1);
+        }
     }
 
     /** A small island floating near the big one: its centre from the island's, radius and seed. */
     public record Islet(int dx, int dy, int dz, int radius, long seed) {
+        /** A chunk of rock, deeper for its size than the island it broke from. */
         IslandShape shape(float depth) {
-            return new IslandShape(seed, radius, Math.max(2, Math.round(radius * depth * 1.2f)));
+            return new IslandShape(seed, radius, Math.max(3, Math.round(radius * Math.max(1.2f, depth * 1.6f))));
         }
     }
 
+    /** The island's form with its lake and the aerie's pad. */
     public IslandShape shape() {
-        return new IslandShape(seed, radius, depth);
+        return new IslandShape(seed, radius, depth).with(lake, hut == null ? null : hut.pad());
     }
 
     IslandShape isletShape(Islet islet) {
@@ -64,15 +71,16 @@ public record IslandPlan(BlockPos origin, int radius, int depth, long seed, Isla
         }
         Hut hut = null;
         if (spec.hut().isPresent() && rnd.nextFloat() < spec.hut().get().chance()) {
-            hut = hut(shape, lake, spec.hut().get(), rnd);
+            hut = hut(shape.with(lake, null), lake, spec.hut().get(), rnd);
         }
+        // Islets hang off the rim, most a little lower, as if broken from it.
         List<Islet> islets = new ArrayList<>();
         int count = spec.satellites().sample(rnd);
         for (int i = 0; i < count; i++) {
-            int r = 3 + rnd.nextInt(Math.max(1, radius / 6));
+            int r = 3 + rnd.nextInt(Math.max(1, radius / 5));
             double a = rnd.nextDouble() * Math.PI * 2;
-            double d = shape.extent() + r + 3 + rnd.nextInt(10);
-            islets.add(new Islet((int) Math.round(Math.cos(a) * d), rnd.nextInt(17) - 10,
+            double d = shape.rim(a) + r + 2 + rnd.nextInt(10);
+            islets.add(new Islet((int) Math.round(Math.cos(a) * d), rnd.nextInt(19) - 14,
                     (int) Math.round(Math.sin(a) * d), r, rnd.nextLong()));
         }
         return new IslandPlan(origin, radius, depth, seed, palette, lake, bed, hut, List.copyOf(islets));
@@ -91,19 +99,19 @@ public record IslandPlan(BlockPos origin, int radius, int depth, long seed, Isla
         if (r < 2) {
             return null;
         }
-        // The spill leaves on the side the lake leans to, along a straight channel (south, west, north, east).
-        int spill = ls.spill() ? Direction.fromYRot(Math.toDegrees(a) - 90).get2DDataValue() : -1;
+        // The stream leaves on the side the lake leans to (degrees, 0 along +x, 90 along +z).
+        int spill = ls.spill() ? Math.floorMod((int) Math.round(Math.toDegrees(a)), 360) : -1;
         return new IslandShape.Lake(cx, cz, r, ls.depth().sample(rnd), spill);
     }
 
-    /** The aerie, away from the lake on flat ground well inside the rim, its door to the lake (or anywhere). */
+    /** The aerie, away from the lake and its stream, well inside the rim, its door to the lake (or anywhere). */
     private static Hut hut(IslandShape shape, IslandShape.Lake lake, IslandSpec.HutSpec hs, RandomSource rnd) {
         double away = lake == null || (lake.cx() == 0 && lake.cz() == 0)
                 ? rnd.nextDouble() * Math.PI * 2 : Math.atan2(-lake.cz(), -lake.cx());
         for (double share : new double[] {0.35, 0.25, 0.15, 0}) {
             int hx = (int) Math.round(Math.cos(away) * shape.radius * share);
             int hz = (int) Math.round(Math.sin(away) * shape.radius * share);
-            if (clear(shape, lake, hx, hz)) {
+            if (clear(shape, hx, hz)) {
                 Direction door = lake == null ? Direction.from2DDataValue(rnd.nextInt(4))
                         : Direction.fromYRot(Math.toDegrees(Math.atan2(lake.cz() - hz, lake.cx() - hx)) - 90);
                 return new Hut(hx, hz, door, hs.loot());
@@ -112,11 +120,12 @@ public record IslandPlan(BlockPos origin, int radius, int depth, long seed, Isla
         return null;
     }
 
-    private static boolean clear(IslandShape shape, IslandShape.Lake lake, int hx, int hz) {
-        int r = Hut.HALF + 1;
+    /** Whether the aerie's pad and the ground blending into it lie inside the rim and clear of water. */
+    private static boolean clear(IslandShape shape, int hx, int hz) {
+        int r = Hut.HALF + 1 + IslandShape.Pad.BLEND;
         for (int x = hx - r; x <= hx + r; x++) {
             for (int z = hz - r; z <= hz + r; z++) {
-                if (shape.reach(x, z) >= 0.82 || lake != null && lake.depthAt(shape, x, z) > 0) {
+                if (shape.reach(x, z) >= 0.85 || shape.water(x, z) > 0) {
                     return false;
                 }
             }
@@ -128,7 +137,7 @@ public record IslandPlan(BlockPos origin, int radius, int depth, long seed, Isla
     public BoundingBox box() {
         IslandShape s = shape();
         int e = s.extent();
-        int above = Math.max(s.maxAbove(), hut == null ? 0 : Hut.HEIGHT);
+        int above = s.maxAbove() + (hut == null ? 0 : Hut.HEIGHT);
         BoundingBox box = new BoundingBox(origin.getX() - e, origin.getY() - s.maxBelow(), origin.getZ() - e,
                 origin.getX() + e, origin.getY() + above, origin.getZ() + e);
         for (Islet i : islets) {
@@ -152,6 +161,12 @@ public record IslandPlan(BlockPos origin, int radius, int depth, long seed, Isla
         t.put("top", NbtUtils.writeBlockState(palette.top()));
         t.put("filler", NbtUtils.writeBlockState(palette.filler()));
         t.put("body", NbtUtils.writeBlockState(palette.body()));
+        ListTag strata = new ListTag();
+        for (BlockState b : palette.strata()) {
+            strata.add(NbtUtils.writeBlockState(b));
+        }
+        t.put("strata", strata);
+        t.putBoolean("overgrown", palette.overgrown());
         if (lake != null) {
             t.putIntArray("lake", new int[] {lake.cx(), lake.cz(), lake.radius(), lake.depth(), lake.spill()});
             t.put("bed", NbtUtils.writeBlockState(bed));
@@ -173,10 +188,14 @@ public record IslandPlan(BlockPos origin, int radius, int depth, long seed, Isla
 
     static IslandPlan load(CompoundTag t) {
         var blocks = BuiltInRegistries.BLOCK.asLookup();
+        List<BlockState> strata = new ArrayList<>();
+        for (Tag b : t.getList("strata", Tag.TAG_COMPOUND)) {
+            strata.add(NbtUtils.readBlockState(blocks, (CompoundTag) b));
+        }
         IslandSpec.Palette palette = new IslandSpec.Palette(java.util.Optional.empty(),
                 NbtUtils.readBlockState(blocks, t.getCompound("top")),
                 NbtUtils.readBlockState(blocks, t.getCompound("filler")),
-                NbtUtils.readBlockState(blocks, t.getCompound("body")));
+                NbtUtils.readBlockState(blocks, t.getCompound("body")), List.copyOf(strata), t.getBoolean("overgrown"));
         IslandShape.Lake lake = null;
         BlockState bed = null;
         if (t.contains("lake", Tag.TAG_INT_ARRAY)) {

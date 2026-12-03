@@ -149,10 +149,16 @@ final class LensClient {
                 createWorld(mc);
                 return;
             }
-            if (autoWorldRequested && !autoTourStarted && mc.player != null && mc.level != null && mc.screen == null) {
-                autoTourStarted = true;
-                start(autoTour);
-                waitTicks = 400; // the first chunks around spawn take longest
+            if (autoWorldRequested && !autoTourStarted && mc.player != null && mc.level != null) {
+                if (mc.screen != null && !(mc.screen instanceof PauseScreen)) {
+                    ExileLens.LOGGER.info("Exile Lens: closing {} before the tour", mc.screen.getClass().getName());
+                    mc.setScreen(null);
+                }
+                if (mc.screen == null) {
+                    autoTourStarted = true;
+                    start(autoTour);
+                    waitTicks = 400; // the first chunks around spawn take longest
+                }
             }
         }
         if (tourName == null || mc.player == null) {
@@ -162,7 +168,7 @@ final class LensClient {
         if (mc.screen instanceof PauseScreen) {
             mc.setScreen(null);
         }
-        if (LensPerf.busy()) return;
+        if (LensPerf.busy() || seeking) return; // a @biome search holds the tour until it lands (#71)
         if (waitTicks > 0) {
             waitTicks--;
             return;
@@ -565,6 +571,9 @@ final class LensClient {
         }
     }
 
+    /** A @biome search is running on the server; the tour's countdown waits for it (a far biome takes a minute). */
+    private static volatile boolean seeking;
+
     /**
      * "@biome <id>": fly to the nearest such biome, high up so its chunks generate. Vanilla /locate can't feed a
      * teleport, so this asks the integrated server directly (single player only).
@@ -577,21 +586,30 @@ final class LensClient {
         }
         UUID uuid = mc.player.getUUID();
         ResourceLocation biome = ResourceLocation.parse(id);
+        seeking = true;
         server.execute(() -> {
-            ServerPlayer p = server.getPlayerList().getPlayer(uuid);
-            if (p == null) {
-                return;
+            try {
+                seek(server, uuid, biome, id);
+            } finally {
+                seeking = false;
             }
-            ServerLevel level = p.serverLevel();
-            Pair<BlockPos, Holder<Biome>> found = level.findClosestBiome3d(h -> h.is(biome), p.blockPosition(), 6400, 32, 64);
-            if (found == null) {
-                ExileLens.LOGGER.warn("Exile Lens: no {} within 6400 blocks", id);
-                return;
-            }
-            BlockPos pos = found.getFirst();
-            ExileLens.LOGGER.info("Exile Lens: {} at {} {}", id, pos.getX(), pos.getZ());
-            p.teleportTo(level, pos.getX() + 0.5, 250, pos.getZ() + 0.5, p.getYRot(), p.getXRot());
         });
+    }
+
+    private static void seek(IntegratedServer server, UUID uuid, ResourceLocation biome, String id) {
+        ServerPlayer p = server.getPlayerList().getPlayer(uuid);
+        if (p == null) {
+            return;
+        }
+        ServerLevel level = p.serverLevel();
+        Pair<BlockPos, Holder<Biome>> found = level.findClosestBiome3d(h -> h.is(biome), p.blockPosition(), 6400, 32, 64);
+        if (found == null) {
+            ExileLens.LOGGER.warn("Exile Lens: no {} within 6400 blocks", id);
+            return;
+        }
+        BlockPos pos = found.getFirst();
+        ExileLens.LOGGER.info("Exile Lens: {} at {} {}", id, pos.getX(), pos.getZ());
+        p.teleportTo(level, pos.getX() + 0.5, 250, pos.getZ() + 0.5, p.getYRot(), p.getXRot());
     }
 
     private static List<String> strings(JsonArray a) {

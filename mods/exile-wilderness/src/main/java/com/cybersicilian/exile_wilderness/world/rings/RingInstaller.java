@@ -5,6 +5,7 @@ import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.world.WildBiomes;
 import com.cybersicilian.exile_wilderness.world.sea.BoundarySea;
 import com.cybersicilian.exile_wilderness.world.sea.SeaWiring;
+import com.cybersicilian.exile_wilderness.world.rock.CountryRock;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -84,6 +85,9 @@ public final class RingInstaller {
         if (generator.getBiomeSource() instanceof RingBiomeSource existing) {
             rings = existing;
         } else {
+            // Sampled once while it is still the level's own source: Alex's Caves learns the seed and dimension of a
+            // climate map by finding the level that holds it, and never places its cave biomes in one it can't find.
+            generator.getBiomeSource().getNoiseBiome(0, 0, 0, level.getChunkSource().randomState().sampler());
             rings = new RingBiomeSource(generator.getBiomeSource(), seed, server.registryAccess()
                     .registryOrThrow(Registries.BIOME).getHolder(WildBiomes.BOUNDARY_SEA).orElse(null));
             generator.biomeSource = rings;
@@ -114,6 +118,9 @@ public final class RingInstaller {
             RingLayout layout = new RingLayout(rings.seed, intOr(json, "cell_size", 320), intOr(json, "warp", 96),
                     RingCells.sphereFor(sea, list.isEmpty() ? 0 : list.get(list.size() - 1).outer()),
                     intOr(json, "unlisted_from", 2), intOr(json, "anchors_per_biome", 2), list, sharing(json));
+            if (json.has("country_rock")) {
+                layout.setRock(CountryRock.parse(json.getAsJsonObject("country_rock")));
+            }
             if (json.has("retired")) {
                 layout.retired.addAll(resolve(biomes, json.getAsJsonArray("retired"), rings));
             }

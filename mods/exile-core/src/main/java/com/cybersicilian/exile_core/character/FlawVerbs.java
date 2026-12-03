@@ -119,11 +119,11 @@ public final class FlawVerbs {
     static void tick(ServerPlayer p) {
         if (p.isCreative() || p.isSpectator()) return;
         if (has(p, KINDLED)) burnOn(p);
-        if (has(p, OLD_WOUND) && Sky.wetFromSky(p.level(), p.blockPosition())) slow(p, 60, 0);
+        if (has(p, OLD_WOUND) && Sky.wetFromSky(p.level(), p.blockPosition())) slow(p, 60, 0, true);
         if (has(p, AFRAID_OF_THE_DARK) && p.level().getMaxLocalRawBrightness(BlockPos.containing(p.getEyePosition())) <= DARK_AT) {
             CharacterVerbs.sap(p, true);
         }
-        if (has(p, VERTIGO) && p.onGround() && atDrop(p)) slow(p, 30, 2);
+        if (has(p, VERTIGO) && p.onGround() && atDrop(p)) slow(p, 30, 2, true);
         if (has(p, JUMPY) && p.getRandom().nextInt(STARTLE_SECONDS) == 0) startle(p);
         if (has(p, CLAUSTROPHOBIC) && narrow(p)) TIGHT.add(p.getUUID());
         else TIGHT.remove(p.getUUID());
@@ -131,8 +131,9 @@ public final class FlawVerbs {
         blisters(p);
     }
 
-    private static void slow(ServerPlayer p, int ticks, int grade) {
-        p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, ticks, grade, true, false, true));
+    /** {@code held}: topped up while its condition lasts (ambient, so no countdown), not a spell that runs out. */
+    private static void slow(ServerPlayer p, int ticks, int grade, boolean held) {
+        p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, ticks, grade, held, false, true));
     }
 
     /** Fire on this body doesn't go out by itself; two seconds at a crouch beat it out. */
@@ -193,7 +194,7 @@ public final class FlawVerbs {
             ILL.add(p.getUUID());
             CharacterVerbs.sap(p, false);
         } else if (ILL.remove(p.getUUID())) {
-            slow(p, SICK_TICKS, 0);
+            slow(p, SICK_TICKS, 0, false);
         }
     }
 
@@ -239,7 +240,7 @@ public final class FlawVerbs {
     @SubscribeEvent
     public void onHurt(LivingDamageEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !p.isAlive() || e.getNewDamage() <= 0) return;
-        if (e.getSource().is(DamageTypeTags.IS_FALL) && has(p, GLASS_BONES)) slow(p, LAME_TICKS, 1);
+        if (e.getSource().is(DamageTypeTags.IS_FALL) && has(p, GLASS_BONES)) slow(p, LAME_TICKS, 1, false);
         if (e.getNewDamage() >= FUMBLE_AT && has(p, BUTTERFINGERS) && !p.getMainHandItem().isEmpty()) {
             ItemEntity dropped = p.drop(p.getMainHandItem(), true, true);
             p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
@@ -251,8 +252,8 @@ public final class FlawVerbs {
     public void onKill(LivingDeathEvent e) {
         if (!(e.getSource().getEntity() instanceof ServerPlayer p) || !has(p, SQUEAMISH)) return;
         if (!(e.getEntity() instanceof Animal) || e.getEntity() instanceof Enemy || e.getEntity().distanceTo(p) > KILL_RANGE) return;
-        p.addEffect(new MobEffectInstance(MobEffects.CONFUSION, SICK_TICKS, 0, true, false, true));
-        p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, SICK_TICKS, 0, true, false, true));
+        p.addEffect(new MobEffectInstance(MobEffects.CONFUSION, SICK_TICKS, 0, false, false, true));
+        p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, SICK_TICKS, 0, false, false, true));
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)

@@ -7911,6 +7911,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:hay_crane_nest",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:hay_crow_nest",
       "act": 0,
       "change": "keep"
@@ -7931,6 +7936,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:hay_finch_nest",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:hay_flaminco_nest",
       "act": 0,
       "change": "keep"
@@ -7942,6 +7952,11 @@
     },
     {
       "id": "exile_core:hay_gull_nest",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:hay_heron_nest",
       "act": 0,
       "change": "keep"
     },
@@ -7972,6 +7987,11 @@
     },
     {
       "id": "exile_core:hay_hybrid_birds_turkey_nest",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:hay_kingfisher_nest",
       "act": 0,
       "change": "keep"
     },
@@ -8012,6 +8032,11 @@
     },
     {
       "id": "exile_core:hay_quackling_nest",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:hay_quail_nest",
       "act": 0,
       "change": "keep"
     },
@@ -8061,12 +8086,27 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:hay_thrush_nest",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:hay_toucan_nest",
       "act": 0,
       "change": "keep"
     },
     {
       "id": "exile_core:hay_vulture_nest",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:hay_woodpecker_nest",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:hay_wren_nest",
       "act": 0,
       "change": "keep"
     },
@@ -8271,6 +8311,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:twig_crane_nest",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:twig_crow_nest",
       "act": 0,
       "change": "keep"
@@ -8291,6 +8336,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:twig_finch_nest",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:twig_flaminco_nest",
       "act": 0,
       "change": "keep"
@@ -8302,6 +8352,11 @@
     },
     {
       "id": "exile_core:twig_gull_nest",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:twig_heron_nest",
       "act": 0,
       "change": "keep"
     },
@@ -8332,6 +8387,11 @@
     },
     {
       "id": "exile_core:twig_hybrid_birds_turkey_nest",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:twig_kingfisher_nest",
       "act": 0,
       "change": "keep"
     },
@@ -8372,6 +8432,11 @@
     },
     {
       "id": "exile_core:twig_quackling_nest",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:twig_quail_nest",
       "act": 0,
       "change": "keep"
     },
@@ -8421,12 +8486,27 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:twig_thrush_nest",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:twig_toucan_nest",
       "act": 0,
       "change": "keep"
     },
     {
       "id": "exile_core:twig_vulture_nest",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:twig_woodpecker_nest",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:twig_wren_nest",
       "act": 0,
       "change": "keep"
     },

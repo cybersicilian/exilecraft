@@ -8,17 +8,17 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.LightningRodBlock;
-import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 
 /**
  * The aerie on a major island: the old artificer order's lookout, in the bible's ruin palette (docs/worldgen.md,
- * "One palette"): cracked and mossy stone brick under a stepped roof of weathered copper, grates for windows, an
- * unlit bulb, a lightning rod for a finial. Its chest is the sky chest: its loot table (data) holds a mobility
- * accessory and glowstone for an Aether portal's frame. 7 by 7 inside its walls, its door towards the lake.
+ * "One palette"): cracked and mossy stone brick under a hipped roof of copper stairs gone green with weather, grates
+ * for windows, an unlit bulb, a lightning rod for a finial. Its chest is the sky chest: its loot table (data) holds a
+ * mobility accessory and glowstone for an Aether portal's frame. 7 by 7 inside its walls, its door towards the lake,
+ * on the level pad the island's shape leaves for it.
  */
 final class Aerie {
     private static final int R = 3;
@@ -26,22 +26,23 @@ final class Aerie {
     private Aerie() {
     }
 
-    static void build(WorldGenLevel level, ChunkGenerator generator, BoundingBox chunkBox, IslandPlan plan, RandomSource rnd) {
+    static void build(WorldGenLevel level, ChunkGenerator generator, BoundingBox chunkBox, IslandPlan plan,
+                      IslandShape shape, RandomSource rnd) {
         IslandPlan.Hut hut = plan.hut();
-        BlockPos origin = plan.origin().offset(hut.dx(), 0, hut.dz());
+        BlockPos origin = plan.origin().offset(hut.dx(), shape.padTop(), hut.dz());
         Placer pl = new Placer(level, generator, chunkBox, origin, hut.facing());
         BlockState[] bricks = {Blocks.STONE_BRICKS.defaultBlockState(), Blocks.STONE_BRICKS.defaultBlockState(),
                 Blocks.CRACKED_STONE_BRICKS.defaultBlockState(), Blocks.MOSSY_STONE_BRICKS.defaultBlockState()};
         int eaves = R + 1;
-        // Clear the site (crown, hills) and lay the floor on the level.
+        // Clear the site and lay the floor on the pad.
         for (int x = -eaves; x <= eaves; x++) {
             for (int z = -eaves; z <= eaves; z++) {
                 for (int y = 1; y <= IslandPlan.Hut.HEIGHT; y++) {
                     pl.set(x, y, z, Placer.air());
                 }
-                BlockState floor = Math.max(Math.abs(x), Math.abs(z)) <= R ? bricks[rnd.nextInt(bricks.length)]
-                        : plan.palette().top();
-                pl.set(x, 0, z, floor);
+                if (Math.max(Math.abs(x), Math.abs(z)) <= R) {
+                    pl.set(x, 0, z, bricks[rnd.nextInt(bricks.length)]);
+                }
             }
         }
         // Walls: copper corners, brick between, a grate in the middle of each side but the door's.
@@ -67,22 +68,31 @@ final class Aerie {
                 }
             }
         }
-        // The roof, stepped: copper over the walls with slab eaves, then two smaller courses and the rod.
-        BlockState eave = Blocks.WEATHERED_CUT_COPPER_SLAB.defaultBlockState().setValue(SlabBlock.TYPE, SlabType.BOTTOM);
-        for (int x = -eaves; x <= eaves; x++) {
-            for (int z = -eaves; z <= eaves; z++) {
-                int ring = Math.max(Math.abs(x), Math.abs(z));
-                pl.set(x, 5, z, ring <= R ? Blocks.WEATHERED_CUT_COPPER.defaultBlockState() : eave);
-                if (ring <= R - 1) {
-                    pl.set(x, 6, z, Blocks.OXIDIZED_CUT_COPPER.defaultBlockState());
-                }
-                if (ring <= R - 2) {
-                    pl.set(x, 7, z, ring == 0 ? Blocks.OXIDIZED_CUT_COPPER.defaultBlockState()
-                            : Blocks.OXIDIZED_CUT_COPPER_SLAB.defaultBlockState().setValue(SlabBlock.TYPE, SlabType.BOTTOM));
+        // The ceiling over the walls, then a hipped roof: a course of stairs per ring, eaves out past the walls, full
+        // blocks along the hips, a cap and the rod.
+        for (int x = -R; x <= R; x++) {
+            for (int z = -R; z <= R; z++) {
+                pl.set(x, 5, z, Blocks.WEATHERED_CUT_COPPER.defaultBlockState());
+            }
+        }
+        for (int ring = eaves; ring >= 1; ring--) {
+            int y = ring == eaves ? 5 : 6 + (R - ring);
+            boolean weathered = ring >= R;
+            BlockState stair = (weathered ? Blocks.WEATHERED_CUT_COPPER_STAIRS : Blocks.OXIDIZED_CUT_COPPER_STAIRS)
+                    .defaultBlockState();
+            BlockState hip = (weathered ? Blocks.WEATHERED_CUT_COPPER : Blocks.OXIDIZED_CUT_COPPER).defaultBlockState();
+            for (int i = -ring; i <= ring; i++) {
+                boolean corner = Math.abs(i) == ring;
+                pl.set(i, y, -ring, corner ? hip : stair.setValue(StairBlock.FACING, pl.turn(Direction.SOUTH)));
+                pl.set(i, y, ring, corner ? hip : stair.setValue(StairBlock.FACING, pl.turn(Direction.NORTH)));
+                if (!corner) {
+                    pl.set(-ring, y, i, stair.setValue(StairBlock.FACING, pl.turn(Direction.EAST)));
+                    pl.set(ring, y, i, stair.setValue(StairBlock.FACING, pl.turn(Direction.WEST)));
                 }
             }
         }
-        pl.set(0, 8, 0, Blocks.LIGHTNING_ROD.defaultBlockState().setValue(LightningRodBlock.FACING, Direction.UP));
+        pl.set(0, 9, 0, Blocks.OXIDIZED_CUT_COPPER.defaultBlockState());
+        pl.set(0, 10, 0, Blocks.LIGHTNING_ROD.defaultBlockState().setValue(LightningRodBlock.FACING, Direction.UP));
         // Inside: the unlit bulb, a little moss, and the sky chest against the back wall, facing the door.
         pl.set(0, 4, 0, Blocks.WEATHERED_COPPER_BULB.defaultBlockState());
         for (int i = 0; i < 3; i++) {

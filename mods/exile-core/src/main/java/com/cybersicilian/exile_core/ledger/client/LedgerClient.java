@@ -49,6 +49,7 @@ public final class LedgerClient {
             while (OPEN.consumeClick()) if (mc.player != null && mc.screen == null) open();
         });
         LedgerButton.init();
+        LevelBanner.init(modBus);
         NearbyPanel.init();
         BodyPlates.init(modBus);
         RecipeKeys.init(modBus);

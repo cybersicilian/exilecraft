@@ -4,7 +4,8 @@ biome modifier. Java: block/mushroom. The species and their prints are exile-rul
     python3 mods/exile-wilderness/tools/gen_mushrooms.py           # write
     python3 mods/exile-wilderness/tools/gen_mushrooms.py --check   # exit 1 if any output is stale
 
-Textures are drawn here from ASCII by vanilla's plant rules: light from the top-left, 3 to 5 shades a part, clear ground.
+The caps and their icons come from a ChatGPT draft fitted by tools/textures/mushroom_fit.py. The spore papers, threads and
+truffle earth are drawn here.
 """
 import io, json, pathlib, sys
 from PIL import Image
@@ -52,26 +53,11 @@ PAL = {
     "death_cap": dict(zip("abcde", ["#878a6c", "#afb193", "#d0d2b6", "#e7e8d4", "#f7f8ec"])),
     "truffle": dict(zip("abcde", ["#1a1210", "#2c201b", "#443329", "#5f4a3a", "#7c6550"])),
 }
-ART = {  # standing caps, drawn bottom up
-    "chanterelle": ["  ee    ddd     ", " eddd  eddddd   ", " cddddccddcccb  ", "  bccccb bcbbb  ", "   bccb   bcb   ", "    cb    cb    ", "    cb    ba    "],
-    "oyster": ["      eeee      ", "   eedddddde    ", "  edddddddccb   ", "  dcccccccbb eed", "   bbbbbbb edddc", "     aab  dcccbb", "      ab   bbaa "],
-    "puffball": ["     eeee       ", "    eedddde     ", "    eddddcc  ee ", "    ddddccb edde", "    dcdccbb dccb", "     cccbb  cbbb", "      aba    aa "],
-    "ink_cap": ["    ee      ee  ", "   edde    edd  ", "   dddc   eddcc ", "   dccc   ddccb ", "   ccbb   cccbb ", "   bbaa   bbaaa ", "    ee     ee   ", "    dc     dc   "],
-    "death_cap": ["     eeee       ", "    eedddde     ", "    eddddcc  ee ", "    cddddcb edde", "      dcbb  ccbb", "     eddcc   dc ", "      dcb    cb "],
-}
-ITEM = {  # inventory icons, centred
-    "chanterelle": ["      eee       ", "   eeeddddde    ", "  eddddddddccb  ", "  bcddddddccba  ", "    bccccbba    ", "     bcccba     ", "      dcba      ", "      dcb       ", "      cba       "],
-    "oyster": ["     eeeee      ", "   eedddddde    ", "  eddddddddcc   ", "  ddddcccccccb  ", "   bcbcbcbcbb   ", "     cbcbcb     ", "      dcba      ", "       ba       "],
-    "puffball": ["                ", "     eeeee      ", "    eeddddde    ", "   eeddddddcc   ", "   edddddccccb  ", "   edddccccbbb  ", "    cccccbbbb   ", "     bbbbbaa    ", "       ba       "],
-    "ink_cap": ["      eee       ", "     eddde      ", "     edddcc     ", "    edddccc     ", "    dddcccb     ", "    ccccbbb     ", "    bbbbbaaa    ", "      dec       ", "      dec       "],
-    "death_cap": ["                ", "     eeeee      ", "    eeddddde    ", "   eeddddddcc   ", "   edddddccccb  ", "   ccdddccccbb  ", "     eddcbb     ", "     edccbb     ", "      dcb       "],
-    "truffle": ["                ", "     dedde      ", "    dcccccded   ", "   dcdccdccccb  ", "   cccbccccbccb ", "   dccccbcccbba ", "    cbccccbbaa  ", "     bbabaaa    "],
-}
+ART = ("chanterelle", "oyster", "puffball", "ink_cap", "death_cap")  # they stand as blocks; the truffle is dug
+ITEM = (*ART, "truffle")
 THREADS = ["                ", "   w    w   w   ", " w  w  w     w  ", "    w w  w w    "]
 
 def texture():
-    for s in ART: img(f"block/mushroom/{s}", pad(ART[s]), PAL[s])
-    for s in ITEM: img(f"item/{s}", pad(ITEM[s]) if len(ITEM[s]) > 12 else [""] * 4 + [r for r in ITEM[s]], PAL[s])
     img("block/mushroom/threads", pad(THREADS), {"w": "#cfc7b4"})
     # truffle earth: dirt drawn as clumps, a hump of cracks when ripe
     import random

@@ -120,7 +120,8 @@ function pin(x, z) {
   drawFlat();
 }
 
-async function open(source) {
+/** Shows an export; `inPlace` takes it without replaying the reveal (a later pass of the same world). */
+async function open(source, inPlace = false) {
   els.progress.hidden = false;
   setPlaying(false);
   try {
@@ -131,7 +132,7 @@ async function open(source) {
     return;
   }
   const { meta } = world;
-  els.exportInfo.innerHTML = `Seed <b class="mono">${P.esc(meta.seed)}</b> · exported ${meta.made ? new Date(meta.made).toLocaleDateString('en-GB', { dateStyle: 'medium' }) : '—'} · version ${meta.version}`;
+  els.exportInfo.innerHTML = `Seed <b class="mono">${P.esc(meta.seed)}</b> · exported ${meta.made ? new Date(meta.made).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }) : '—'} · version ${meta.version}`;
   els.progress.textContent = 'Painting the maps';
   await tick();
   world.palette = biomePalette(world.biomes);
@@ -151,7 +152,7 @@ async function open(source) {
   show(null);
   reveal = await makeReveal(world, view.layers, (m) => (els.progress.textContent = m));
   els.progress.hidden = true;
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const still = inPlace || matchMedia('(prefers-reduced-motion: reduce)').matches;
   showAt(still ? 1 : 0);
   setPlaying(!still);
 }
@@ -239,4 +240,22 @@ els.flat.addEventListener('click', (e) => {
 });
 new ResizeObserver(drawFlat).observe(els.flat);
 
-open(new URL('worldmap.json', document.baseURI).href);
+const EXPORT = new URL('worldmap.json', document.baseURI).href;
+
+/** Watches the export beside the page and takes each new one in place, so a world sharpens as its passes land. */
+async function watch() {
+  let seen = null;
+  for (;;) {
+    const res = await fetch(EXPORT, { method: 'HEAD', cache: 'no-store' }).catch(() => null);
+    const stamp = res && res.ok ? res.headers.get('last-modified') : null;
+    if (stamp && stamp !== seen) {
+      const first = seen === null;
+      seen = stamp;
+      await open(`${EXPORT}?${Date.parse(stamp)}`, !first);
+    }
+    await new Promise((r) => setTimeout(r, 4000));
+  }
+}
+
+if (new URLSearchParams(location.search).has('live')) watch();
+else open(EXPORT);

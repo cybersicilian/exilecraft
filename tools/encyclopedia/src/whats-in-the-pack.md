@@ -111,7 +111,7 @@ Every niche has a lead pick and alternates. Nothing is final until it passes the
 | Tech, early to mid | Create 6 plus Crafts & Additions, Enchantment Industry, Deco, Steam 'n' Rails | Create: New Age | To check |
 | Tech, late | Oritech (private fork, multiblocks) | Immersive Engineering | Decided: Oritech; Mekanism skipped |
 | Storage network | Applied Energistics 2 | Refined Storage 2 (pick one network, not both) | To check |
-| Storage QoL | Sophisticated Backpacks and Storage | Functional Storage, Tom's Simple Storage for early game | To check |
+| Storage QoL | Sophisticated Backpacks and Storage | Functional Storage, Tom's Simple Storage for early game | Tom's cut (#73); stockpiles and drawers early |
 | Tech, endgame (space) | [CelesTech](https://www.curseforge.com/minecraft/mc-mods/celestech) 0.1.8 alpha: star power, asteroid mining rockets, implants, drones | Oritech's top tier, if CelesTech isn't ready | Checked: NeoForge 1.21.1 only, All Rights Reserved, 9 days old |
 | Multiplayer and QoL | e4mc, FTB Teams and Chunks, JEI or EMI, Jade, Xaero's maps |  | To check |
 
@@ -140,7 +140,7 @@ Ian approved these, each checked against the one-mod rule and the no-menus rule 
 | Ponder (from Create) | Conditional | Its scenes open full screen. Use them only if they can play in the world, on a Ledger page or a projector table; otherwise teach through ghost builds |
 | Mekanism, Thermal | Skip, borrow | Redundant with Oritech; borrow Mekanism's tiered ore yields for the chemistry chain |
 | Waystones | Skip, borrow | Instant travel undercuts vehicles; borrow it as coach stops that Exile Commons runs for coins |
-| Sophisticated Backpacks | Skip, borrow | Clashes with inventory growth by frame; borrow upgrade modules for pack frames |
+| Sophisticated Backpacks | In, as the back-slot accessory | Ian, 28 Nov 2026, reversing skip-and-borrow: the worn backpack is how your inventory grows, in four tiers on the act ladder (Design tab, Inventory); its upgrades are kept or cut one by one |
 | Xaero's Minimap | Skip, borrow | Clashes with the paper map; borrow waypoints as pins on the map |
 | Tough As Nails, Cold Sweat | Skip, borrow | They overlap the climate layer; borrow clothing insulation |
 | Botania | Skip, borrow | Borrow functional flora: Arcana plants that run on Resonium |
@@ -158,7 +158,7 @@ A friend asked for Tinkers, AE2, Iron's Spells, Quark, MineColonies, Advent of A
 | Twilight Forest | 4.8 on NeoForge | In, as a dimension on the ladder | Already a candidate in the roster. Its boss chain (Naga to Snow Queen) sits beside the Act 5 Overworld bosses; its metals (ironwood, steeleaf, knightmetal, fiery) become Tinkers materials and its gear is converted, per the gear rule. Takes the Aether's slot |
 | Spice of Life: Onion | 1.5.5 on NeoForge, LGPL-3.0 | Out as a mod; its idea goes into Exile Core | Exile Core's meals already reward variety. Add max health for a varied diet there, so there is one food system; borrow its lunchbox (auto-picks the most varied food) and put its food book on a Ledger page |
 
-A second friend's list added AE2 add-ons, FTB Ultimine, Trash Cans and Colorful Hearts (AE2, CelesTech and Apotheosis are already in; Mekanism is out for Oritech; Sophisticated Backpacks is skipped and borrowed from). Proposed verdicts, waiting on Ian:
+A second friend's list added AE2 add-ons, FTB Ultimine, Trash Cans and Colorful Hearts (AE2, CelesTech and Apotheosis are already in; Mekanism is out for Oritech; Sophisticated Backpacks has since come in as the worn backpack). Proposed verdicts, waiting on Ian:
 
 | Mod | 1.21.1 | Verdict | Why |
 | --- | --- | --- | --- |
@@ -186,7 +186,7 @@ The bridges we write or configure:
 
 - **Material ladder:** one shared ore and alloy ladder across Create, Tinkers, AE2 and Oritech, unified with tags and recipe edits (KubeJS or a data pack).
 - **Boss keys:** each boss drops a core item that unlocks a tech tier (for example, the Wither's Nether Star goes into the AE2 controller recipe).
-- **Storage, early to late:** backpacks, then Sophisticated Storage, then AE2. ME storage cells come from loot-dimension materials.
+- **Storage, early to late:** the worn backpack (what you carry), then Sophisticated Storage, then AE2. ME storage cells come from loot-dimension materials.
 - **Magic:** Iron's Spells scaling reads Exile Core stats, so there's one stat system instead of two.
 - **Rebuilt mods:** where an existing mod fights the spine, we fork it or rebuild it, as Ian allowed. The Neo Tinkers' port is the first candidate to fork if it lags behind what we need.
 
@@ -372,7 +372,7 @@ The pack takes every Create addon that has a NeoForge 1.21.1 build (Ian, 28 Nov 
 | Power and electricity | Crafts & Additions, New Age, Power Grid, Advanced Electricity, Diesel Generators, Better Motors, Stats & Power | Four electricity systems. All stay, but they convert through FE and sit at stated tech tiers |
 | Processing and industry | The Factory Must Grow, Metallurgy, Alloyed, Mechanical Extruder, Diamond & Factory, Biomass, Mad Lab, Broken Bad, Chromatic Return, Dreams & Desires, Ultimate Factory, Cobblestone | Alloys join the shared material ladder. Diamond & Factory and Extruder outputs are gated by tier |
 | Ore and materials | Ore Excavation, Better Material | They undercut map-only exotics, so they're limited to base metals |
-| Kinetics and logistics | Connected, Gears n' Kinetics, Overdrive, Petrol's Parts, Encased, Mixed Casing, Power Loader, Mobile Packages, Frogport Reworked, Contraption Terminals, Pattern Schematics, Schematic Checker, Smart Bounds, Extended Wrenches, Misc & Things | Fine as they are. Contraption Terminals ties into AE2 storage QoL |
+| Kinetics and logistics | Connected, Gears n' Kinetics, Overdrive, Petrol's Parts, Encased, Mixed Casing, Power Loader, Mobile Packages, Frogport Reworked, Pattern Schematics, Schematic Checker, Smart Bounds, Extended Wrenches, Misc & Things | Fine as they are. Contraption Terminals was cut: a contraption's storage counts as nearby storage (#73) |
 | Enchanting and XP | Enchantment Industry | Core of the magic-from-tech bridge |
 | Vehicles and flight | Aeronautics (+ Sable), Ballast, Ornithopter Glider, Jetpack | Gliders and the jetpack fly, which overlaps elytra-as-Tinkers-wings. They stay as vehicles, not gear |
 | Space | Cosmonautics, Creating Space | They overlap CelesTech. Pick one space spine, and the others become routes into it |
@@ -607,7 +607,7 @@ Villages become settlements whose people eat, work, move and set prices from a s
 | Tier | Hamlet, village, town, city | Population plus tech-gated buildings |
 | Standing | The town's standing with each player, built from its townspeople's relationships | Trade, work orders, defense, crimes |
 
-**Stockpiles take space, as in Eco.** Chests, barrels, shulker boxes and backpacks no longer take placeable blocks (Ian, 28 Nov 2026). They hold items that can't be placed, such as ingots, tools, food and coins. Blocks go in a stockpile, a marked floor area where they stack as real blocks you can see, or in a storehouse block that holds one kind per cell. A town's timber, stone and ore is what sits in its stockpiles, so a rich town looks rich and a raid can carry off what's on the ground. Player inventories still carry blocks. Exile Core owns stockpiles and storehouses, so they work without a village, and Commons reads them as a town's stock (see Storage rules on the Design tab).
+**Stockpiles take space, as in Eco.** Chests, barrels, shulker boxes and placed backpacks no longer take placeable blocks (Ian, 28 Nov 2026). They hold items that can't be placed, such as ingots, tools, food and coins. Blocks go in a stockpile, a marked floor area where they stack as real blocks you can see, or in a storehouse block that holds one kind per cell. A town's timber, stone and ore is what sits in its stockpiles, so a rich town looks rich and a raid can carry off what's on the ground. Player inventories, and the backpack you wear, still carry blocks. Exile Core owns stockpiles and storehouses, so they work without a village, and Commons reads them as a town's stock (see Storage rules on the Design tab).
 
 How AE2, Create vaults and other storage hold blocks is being settled with the main plan thread. The proposal: they reach blocks only through a stockpile (an AE2 storage bus or a Create funnel on it), so blocks always take space somewhere.
 

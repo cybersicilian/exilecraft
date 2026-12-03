@@ -119,6 +119,18 @@ public final class TownShopGameTest {
     }
 
     @GameTest(template = "empty")
+    public static void aShopkeeperKeepsTheirShopWhileItIsSoldOut(GameTestHelper helper) {
+        Shop1 s = shop(helper, "butcher");
+        helper.setBlock(STORE, Blocks.AIR);
+        s.market().addTreasury(-s.market().treasury());
+        if (!s.entity().getOffers().isEmpty()) helper.fail("No stock and no coin should leave nothing to trade");
+        if (!TownShop.keeps(helper.getLevel(), s.person().id)) helper.fail("A sold-out butcher still keeps a shop");
+        s.person().profession = null;
+        if (TownShop.keeps(helper.getLevel(), s.person().id)) helper.fail("The jobless keep no shop");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
     public static void aHerderSellsMeatAndBuysGrainAtTheMarketsPrices(GameTestHelper helper) {
         Shop1 s = shop(helper, "butcher");
         Item meat = goods("meat"), grain = goods("grain");

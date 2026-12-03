@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.character;
 
 import com.cybersicilian.exile.rules.Background;
 import com.cybersicilian.exile.rules.Feats;
+import com.cybersicilian.exile.rules.character.Appearance;
 import com.cybersicilian.exile.rules.character.Creation;
 import com.cybersicilian.exile.rules.character.Effects;
 import com.cybersicilian.exile.rules.character.Flaw;
@@ -19,13 +20,18 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.function.BiConsumer;
 import java.util.function.Function;
+import io.netty.buffer.ByteBuf;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.network.ServerCommonPacketListenerImpl;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.loading.FMLEnvironment;
+import net.neoforged.neoforge.network.event.RegisterConfigurationTasksEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 /**
@@ -119,6 +125,48 @@ public final class CharacterNet {
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
+    /** What everyone knows of an account's awake character, in view or not: its name, species and look. */
+    public record Face(UUID account, String name, String species, Appearance look) {
+        static Face of(ServerPlayer p) {
+            CharacterData d = p.getData(Characters.DATA);
+            return new Face(p.getUUID(), Characters.name(p), d.species, d.look);
+        }
+    }
+
+    /** The faces of players online: the tab list, chat heads, maps and player heads show them (docs/characters.md). */
+    public record Faces(List<Face> faces) implements CustomPacketPayload {
+        public static final Type<Faces> TYPE = payloadType("faces");
+        public static final StreamCodec<FriendlyByteBuf, Faces> CODEC = StreamCodec.of(
+                (b, v) -> list(b, v.faces, (o, f) -> {
+                    o.writeUUID(f.account);
+                    CharacterData.writeLook(strings(o, f.name, f.species), f.look);
+                }), b -> new Faces(list(b, i -> new Face(i.readUUID(), s(i), s(i), CharacterData.readLook(i)))));
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    /**
+     * The account's roster as the server list shows it (docs/characters.md § The door): sent at login and after every
+     * change, kept by the client under the server's address. Its shape is {@link SleeperRegister#view}.
+     */
+    public record Slots(CompoundTag roster) implements CustomPacketPayload {
+        public static final Type<Slots> TYPE = payloadType("sleeper_slots");
+        public static final StreamCodec<ByteBuf, Slots> CODEC = ByteBufCodecs.COMPOUND_TAG.map(Slots::new, Slots::roster);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    /** The door's question, while connecting: who arrives? ({@link SleeperArrival}) */
+    public record Door() implements CustomPacketPayload {
+        public static final Type<Door> TYPE = payloadType("door");
+        public static final StreamCodec<ByteBuf, Door> CODEC = StreamCodec.unit(new Door());
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
     // ---- client to server ------------------------------------------------------------------------------------------
 
     /** Opens the register ({@code NEW} asks for the creation screen of a new sleeper). */
@@ -157,21 +205,50 @@ public final class CharacterNet {
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
+    /** The door's answer: whoever was awake, a kept sleeper by id, or a new character. */
+    public record Arrival(SleeperArrival.Choice choice) implements CustomPacketPayload {
+        public static final Type<Arrival> TYPE = payloadType("arrival");
+        public static final StreamCodec<FriendlyByteBuf, Arrival> CODEC = StreamCodec.of((b, a) -> {
+            b.writeEnum(a.choice.kind());
+            b.writeBoolean(a.choice.sleeper() != null);
+            if (a.choice.sleeper() != null) b.writeUUID(a.choice.sleeper());
+        }, b -> {
+            SleeperArrival.Kind kind = b.readEnum(SleeperArrival.Kind.class);
+            return new Arrival(new SleeperArrival.Choice(kind, b.readBoolean() ? b.readUUID() : null));
+        });
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
     static void init(IEventBus modBus) {
         modBus.addListener((RegisterPayloadHandlersEvent e) -> {
             var r = e.registrar("1");
             if (FMLEnvironment.dist.isClient()) {
+                r.configurationToClient(Door.TYPE, Door.CODEC,
+                        (msg, ctx) -> ctx.reply(com.cybersicilian.exile_core.character.client.DoorSlots.answer()));
+                r.playToClient(Slots.TYPE, Slots.CODEC,
+                        (msg, ctx) -> ctx.enqueueWork(() -> com.cybersicilian.exile_core.character.client.DoorSlots.remember(msg.roster())));
                 r.playToClient(CreationView.TYPE, CreationView.CODEC,
                         (msg, ctx) -> ctx.enqueueWork(() -> com.cybersicilian.exile_core.character.client.CharacterClient.open(msg)));
                 r.playToClient(RegisterView.TYPE, RegisterView.CODEC,
                         (msg, ctx) -> ctx.enqueueWork(() -> com.cybersicilian.exile_core.character.client.CharacterClient.open(msg)));
                 r.playToClient(Rules.TYPE, Rules.CODEC,
                         (msg, ctx) -> ctx.enqueueWork(() -> com.cybersicilian.exile_core.character.client.CharacterClient.rules(msg)));
+                r.playToClient(Faces.TYPE, Faces.CODEC,
+                        (msg, ctx) -> ctx.enqueueWork(() -> com.cybersicilian.exile_core.character.client.KnownFaces.learn(msg)));
             } else {
+                r.configurationToClient(Door.TYPE, Door.CODEC, (msg, ctx) -> {});
+                r.playToClient(Slots.TYPE, Slots.CODEC, (msg, ctx) -> {});
+                r.playToClient(Faces.TYPE, Faces.CODEC, (msg, ctx) -> {});
                 r.playToClient(Rules.TYPE, Rules.CODEC, (msg, ctx) -> {});
                 r.playToClient(CreationView.TYPE, CreationView.CODEC, (msg, ctx) -> {});
                 r.playToClient(RegisterView.TYPE, RegisterView.CODEC, (msg, ctx) -> {});
             }
+            r.configurationToServer(Arrival.TYPE, Arrival.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
+                if (ctx.listener() instanceof ServerCommonPacketListenerImpl door) SleeperArrival.answered(door.getOwner().getId(), msg.choice);
+                ctx.finishCurrentTask(SleeperArrival.Task.TYPE);
+            }));
             r.playToServer(Ask.TYPE, Ask.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
                 if (!(ctx.player() instanceof ServerPlayer p)) return;
                 if (msg.newSleeper) Sleepers.newSleeper(p);
@@ -186,6 +263,22 @@ public final class CharacterNet {
                 else Sleepers.wake(p, msg.sleeper);
             }));
         });
+        modBus.addListener((RegisterConfigurationTasksEvent e) -> {
+            if (e.getListener().hasChannel(Door.TYPE)) e.register(new SleeperArrival.Task());
+        });
+    }
+
+    /** Tells the player's client its roster here, for the server list's character slots. */
+    static void sendSlots(ServerPlayer p) {
+        ToClient.send(p, new Slots(SleeperRegister.get(p.getServer()).view(p.getUUID())));
+    }
+
+    /** Shows everyone online the character a player is now, and (when they just came) the player everyone's. */
+    static void showFace(ServerPlayer p, boolean joined) {
+        Faces mine = new Faces(List.of(Face.of(p)));
+        List<ServerPlayer> online = p.getServer().getPlayerList().getPlayers();
+        for (ServerPlayer other : online) if (other != p) ToClient.send(other, mine);
+        ToClient.send(p, joined ? new Faces(online.stream().map(Face::of).toList()) : mine);
     }
 
     // ---- building views --------------------------------------------------------------------------------------------
