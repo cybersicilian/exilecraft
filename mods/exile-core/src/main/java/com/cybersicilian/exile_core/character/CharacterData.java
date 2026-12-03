@@ -54,6 +54,8 @@ public final class CharacterData implements INBTSerializable<CompoundTag> {
     public String name() { return name; }
 
     public String species() { return species; }
+    /** Number of completed turnings, available to client-side appearance rendering. */
+    public int turnings() { return turnings; }
 
     public List<String> flaws() { return List.copyOf(flaws); }
 
@@ -167,6 +169,7 @@ public final class CharacterData implements INBTSerializable<CompoundTag> {
             buf.writeUtf(d.name, Naming.MAX_LENGTH * 4);
             buf.writeUtf(d.species, 64);
             buf.writeBoolean(d.created);
+            buf.writeVarInt(d.turnings);
             writeLook(buf, d.look);
             buf.writeCollection(d.verbs, FriendlyByteBuf::writeUtf);
         }
@@ -177,6 +180,7 @@ public final class CharacterData implements INBTSerializable<CompoundTag> {
             d.name = buf.readUtf(Naming.MAX_LENGTH * 4);
             d.species = buf.readUtf(64);
             d.created = buf.readBoolean();
+            d.turnings = buf.readVarInt();
             d.look = readLook(buf);
             d.verbs = Set.copyOf(buf.readList(FriendlyByteBuf::readUtf));
             if (holder instanceof Player p) {

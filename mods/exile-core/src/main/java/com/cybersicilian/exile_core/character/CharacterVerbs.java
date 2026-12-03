@@ -262,6 +262,8 @@ public final class CharacterVerbs {
                 ParticleTypes.CRIMSON_SPORE, 40);
         ExileHints.fire(p, "exile_core:character", "turning");
         Characters.reapply(p);
+        // A turning can leave the verb set unchanged, so reapply alone may not sync the new count.
+        p.syncData(Characters.DATA);
     }
 
     private static void knit(ServerPlayer p) {
