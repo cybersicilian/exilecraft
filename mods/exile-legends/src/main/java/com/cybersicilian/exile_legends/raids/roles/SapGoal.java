@@ -3,10 +3,16 @@ package com.cybersicilian.exile_legends.raids.roles;
 import com.cybersicilian.exile.rules.defence.Assault;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.BlockParticleOption;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.EventHooks;
 
@@ -14,7 +20,8 @@ import net.neoforged.neoforge.event.EventHooks;
  * A sapper's march (docs/invasions-and-defense.md: it digs under the wall through blocks softer than stone bricks): stuck
  * at a wall, it tunnels by exile-rules' {@link Assault#sap}: straight through what is soft, down beside what is hard, along
  * under it and up past it. A footing of {@code Front.DEEP} hard blocks, or water or lava, stops it. Each block takes
- * {@link Assault#digTicks} and shows its cracks. Obeys mob griefing.
+ * {@link Assault#digTicks}, shows its cracks and sounds; under the ground, dust rises over the tunnel. Each block dug
+ * is told to {@link RaiderRoles#onDig} listeners. Obeys mob griefing.
  */
 final class SapGoal extends MarchGoal {
     private BlockPos digging;
@@ -73,10 +80,29 @@ final class SapGoal extends MarchGoal {
         mob.getLookControl().setLookAt(Vec3.atCenterOf(p));
         if (++dug % 5 == 0) mob.swing(InteractionHand.MAIN_HAND);
         level.destroyBlockProgress(mob.getId(), p, Math.min(9, dug * 10 / need));
+        if (dug % 4 == 0) {
+            SoundType sound = level.getBlockState(p).getSoundType(level, p, mob);
+            level.playSound(null, p, sound.getHitSound(), SoundSource.HOSTILE, 0.6F, 0.7F);
+        }
+        if (dug % 20 == 0) rumble(level, p);
         if (dug < need) return;
         level.destroyBlockProgress(mob.getId(), p, -1);
         level.destroyBlock(p, true, mob);
         digging = null;
+        RaiderRoles.dug(level, p, mob);
+    }
+
+    /**
+     * Under the ground, the dig shows up top: a low rumble and the ground's dust kicked up over the tunnel, so a
+     * defender who looks can see where it runs (the listening drum hears it from further).
+     */
+    private void rumble(ServerLevel level, BlockPos p) {
+        int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, p.getX(), p.getZ());
+        if (top <= p.getY() + 1) return;
+        BlockPos ground = new BlockPos(p.getX(), top - 1, p.getZ());
+        level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, level.getBlockState(ground)),
+                p.getX() + 0.5, top + 0.1, p.getZ() + 0.5, 8, 0.4, 0.05, 0.4, 0.02);
+        level.playSound(null, ground, SoundEvents.GRAVEL_HIT, SoundSource.HOSTILE, 0.5F, 0.5F);
     }
 
     private void quit(ServerLevel level) {

@@ -80,9 +80,12 @@ read as fighter and shield), so a leader's Trick and an invasion's role are one 
 - **Each marches at its weak point.** Five bearings are read across the side the wave or band comes from (exile-rules
   `Assault`, `EdgeWalk.meet`); each role aims two blocks outside the stretch it pulls hardest toward, then marches on
   the target. Stuck at something it can't walk past, its role works it.
-- **Climbers** climb the face they press against, whatever mob they are; a lip is a ceiling they hang under.
+- **Climbers** climb the face they press against, whatever mob they are; a lip is a ceiling they hang under. They
+  are heard and seen climbing: a scrape in the block's own sound and grit falling off the face.
 - **Sappers** tunnel: straight through what is softer than stone bricks, down beside what is harder, along under the
-  wall and up past it. Three courses of hard footing, or water or lava, stop them. Each block takes time and cracks.
+  wall and up past it. Three courses of hard footing, or water or lava, stop them. Each block takes time, cracks and
+  sounds; underground, a low rumble and the ground's dust rise over the tunnel, so a defender who looks can follow
+  it. Every block dug is told to `RaiderRoles.onDig` listeners (the listening drum, #1907).
 - **Breachers** break doors, planks and glass in front of them, as before.
 - **Thieves** go for the nearest store with anything in it (any block with an item handler, not a strongbox), lift its
   biggest stack into their hand and walk out; killed, they drop it whole, and past 48 blocks out they are gone with it.

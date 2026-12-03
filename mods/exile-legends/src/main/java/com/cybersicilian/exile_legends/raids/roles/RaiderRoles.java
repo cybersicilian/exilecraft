@@ -12,6 +12,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.WeakHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -50,6 +51,12 @@ public final class RaiderRoles {
     public static final TagKey<EntityType<?>> OWN_RANGED = TagKey.create(Registries.ENTITY_TYPE, rl("own_ranged"));
     /** Stores a thief passes by: the strongbox's hook (docs, "Gleaning"). */
     public static final TagKey<Block> STRONGBOXES = TagKey.create(Registries.BLOCK, rl("strongboxes"));
+    /** Told of every block a sapper digs (the listening drum hears them, #1907). */
+    public interface DigListener {
+        void dug(ServerLevel level, BlockPos at, Mob sapper);
+    }
+
+    private static final List<DigListener> DIGS = new CopyOnWriteArrayList<>();
     /** Mobs whose goals are on them; a mob loaded from disk is a new one and gets them again. */
     private static final Set<Mob> ARMED = Collections.newSetFromMap(new WeakHashMap<>());
 
@@ -149,6 +156,15 @@ public final class RaiderRoles {
     /** As {@link #aims(ServerLevel, BlockPos, double)}, on the side {@code from} lies on (a band's muster). */
     public static Map<RaidRole, BlockPos> aims(ServerLevel level, BlockPos center, BlockPos from) {
         return aims(level, center, Math.atan2(from.getZ() - center.getZ(), from.getX() - center.getX()));
+    }
+
+    /** Adds a listener told of every block a sapper digs, where it dug and who. */
+    public static void onDig(DigListener listener) {
+        DIGS.add(listener);
+    }
+
+    static void dug(ServerLevel level, BlockPos at, Mob sapper) {
+        for (DigListener l : DIGS) l.dug(level, at, sapper);
     }
 
     public static void register(IEventBus game) {
