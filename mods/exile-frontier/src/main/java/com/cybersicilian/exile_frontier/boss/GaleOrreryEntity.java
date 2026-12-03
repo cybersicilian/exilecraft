@@ -85,7 +85,8 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * Its reveal plays the summon clip on B08's beat (docs/score-and-scenes.md).
  *
  * <p>Its body is Monster Expansion's part hitboxes on that model's bones ({@link #PARTS}, #1953): the storm glass a
- * weak spot, eight gale-ring slabs that break off and weaken every gust, the two arm planets, which never fly loose
+ * weak spot that cracks and shatters, baring the storm (Ian, 2026-12-03: "The orrery's glass middle should be
+ * destructible as should the planets"), eight gale-ring slabs that break off and weaken every gust, the two arm planets, which never fly loose
  * if broken off first, and the plumb bob, the low target. The idle runs on the world clock
  * ({@link WorldClockController}), so the spinning ring's hitboxes stand where it is drawn.
  */
@@ -137,10 +138,13 @@ public class GaleOrreryEntity extends PartedBoss implements GeoEntity {
             "segment_5", "segment_6", "segment_7");
     /** The arm planets, in their look order (0 the green, 1 the blue with its moon, as {@link OrreryPlanetEntity}). */
     private static final List<String> PLANETS = List.of("planet_a", "planet_b");
+    /** The storm glass at its heart: once it shatters the storm runs loose ({@link LooseStormEntity}), striking on its own. */
+    private static final String GLASS = "glass";
     /** What's left of a gust with every slab gone. */
     private static final double BARE_GUST = 0.4;
     /**
-     * Its body as hitboxes: the storm glass a weak spot; the gale ring's eight brass slabs, hard (0.6), each breaking off
+     * Its body as hitboxes: the storm glass a weak spot (1.5) that shatters at 6% of its health taken, letting the storm
+     * loose and leaving the clockwork's heart bare (2.0); the gale ring's eight brass slabs, hard (0.6), each breaking off
      * at 2.5% of its health taken; the two arm planets (0.8), knocked off at 5% each, before half health, so they
      * never fly loose; the plumb bob, plain, the target low enough for a blade.
      */
@@ -149,14 +153,15 @@ public class GaleOrreryEntity extends PartedBoss implements GeoEntity {
             hitboxes(), zones(), Blocks.RAW_GOLD_BLOCK.defaultBlockState(), SoundEvents.ANVIL_LAND, SoundEvents.ANVIL_DESTROY);
 
     private static List<BossParts.Hitbox> hitboxes() {
-        List<BossParts.Hitbox> out = new ArrayList<>(List.of(BossParts.Hitbox.of("glass"), BossParts.Hitbox.of("bob")));
+        List<BossParts.Hitbox> out = new ArrayList<>(List.of(BossParts.Hitbox.of(GLASS), BossParts.Hitbox.of("bob")));
         for (String bone : SLABS) out.add(BossParts.Hitbox.of(bone));
         for (String bone : PLANETS) out.add(BossParts.Hitbox.of(bone));
         return out;
     }
 
     private static List<BossParts.Zone> zones() {
-        List<BossParts.Zone> out = new ArrayList<>(List.of(BossParts.Zone.weak("glass", 1.5F), BossParts.Zone.weak("bob", 1.0F)));
+        List<BossParts.Zone> out = new ArrayList<>(List.of(BossParts.Zone.breaks(GLASS, 1.5F, 0.06F, 2.0F),
+                BossParts.Zone.weak("bob", 1.0F)));
         for (String bone : SLABS) out.add(BossParts.Zone.breaks(bone, 0.6F, 0.025F, 0.0F));
         for (String bone : PLANETS) out.add(BossParts.Zone.breaks(bone, 0.8F, 0.05F, 0.0F));
         return out;
@@ -167,17 +172,40 @@ public class GaleOrreryEntity extends PartedBoss implements GeoEntity {
         return PARTS;
     }
 
-    /** A slab tears off on a gasp of wind; a planet snaps off its arm. */
+    /** A slab tears off on a gasp of wind; a planet snaps off its arm; the glass bursts and the storm spills out. */
     @Override
     protected void onPartBroken(String zone, Vec3 at, @Nullable DamageSource source) {
         if (!(level() instanceof ServerLevel level)) return;
-        if (SLABS.contains(zone)) {
+        if (GLASS.equals(zone)) {
+            strikes.clear(); // a strike being gathered goes with the glass
+            level.sendParticles(ParticleTypes.CLOUD, at.x, at.y, at.z, 60, 1.2, 1.2, 1.2, 0.25);
+            level.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, 50, 1.0, 1.0, 1.0, 0.4);
+            level.playSound(null, at.x, at.y, at.z, SoundEvents.GLASS_BREAK, SoundSource.HOSTILE, 4.0F, 0.6F);
+            level.playSound(null, at.x, at.y, at.z, SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.HOSTILE, 2.0F, 1.6F);
+            letStormLoose(level, at);
+        } else if (SLABS.contains(zone)) {
             level.sendParticles(ParticleTypes.CLOUD, at.x, at.y, at.z, 24, 0.6, 0.6, 0.6, 0.15);
             level.playSound(null, at.x, at.y, at.z, SoundEvents.PHANTOM_SWOOP, SoundSource.HOSTILE, 2.0F, 1.5F);
         } else if (PLANETS.contains(zone)) {
             level.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, 30, 0.5, 0.5, 0.5, 0.2);
             level.playSound(null, at.x, at.y, at.z, SoundEvents.BEACON_DEACTIVATE, SoundSource.HOSTILE, 2.0F, 1.4F);
         }
+    }
+
+    /**
+     * The storm out of the broken glass, drifting over the fight on its own (Ian, 2026-12-03: "The storm should run loose
+     * when the glass is broken"). It is never saved, so an Orrery whose glass is broken lets it out again when it has none.
+     */
+    private void letStormLoose(ServerLevel level, Vec3 at) {
+        LooseStormEntity storm = FrontierRegistries.LOOSE_STORM.get().create(level);
+        if (storm != null) {
+            storm.loose(this, at);
+            level.addFreshEntity(storm);
+        }
+    }
+
+    private boolean stormLoose() {
+        return !level().getEntitiesOfClass(LooseStormEntity.class, getBoundingBox().inflate(96.0), s -> s.from(this)).isEmpty();
     }
 
     /** Each gust's strength left: all of it with the ring whole, {@link #BARE_GUST} with every slab broken. */
@@ -322,7 +350,7 @@ public class GaleOrreryEntity extends PartedBoss implements GeoEntity {
             action.triggerableAnim(clip, RawAnimation.begin().thenPlay("animation.gale_orrery." + clip));
         }
         action.triggerableAnim("death", RawAnimation.begin().thenPlayAndHold("animation.gale_orrery.death"));
-        controllers.add(action);
+        controllers.add(BossFx.on(action)); // the gale's draw and burst: boss_drafts/gale_orrery.effects.json
     }
 
     @Override
@@ -330,10 +358,10 @@ public class GaleOrreryEntity extends PartedBoss implements GeoEntity {
         return geoCache;
     }
 
-    /** The armillary reaches well past its hitbox (5 blocks across, the vane 5.5 up): draw it while any of it shows. */
+    /** The armillary reaches well past its hitbox (5.6 blocks across, the vane 6 up): draw it while any of it shows. */
     @Override
     public AABB getBoundingBoxForCulling() {
-        return getBoundingBox().inflate(1.5, 3.0, 1.5);
+        return getBoundingBox().inflate(1.5, 3.5, 1.5);
     }
 
     @Override
@@ -353,6 +381,9 @@ public class GaleOrreryEntity extends PartedBoss implements GeoEntity {
             return;
         }
         fadeTicks = 0;
+        if (tickCount % 40 == 0 && parts().broken(GLASS) && !stormLoose()) {
+            letStormLoose(level, position().add(0.0, 2.25, 0.0)); // from the glass, after a reload
+        }
 
         LivingEntity target = getTarget();
         if (target == null || !target.isAlive()) {
@@ -412,7 +443,8 @@ public class GaleOrreryEntity extends PartedBoss implements GeoEntity {
         }
     }
 
-    private List<Player> playersInReach() {
+    /** The players in the fight: near enough, and neither creative nor spectating. */
+    List<Player> playersInReach() {
         return level().getEntitiesOfClass(Player.class, getBoundingBox().inflate(24.0, 32.0, 24.0),
                 p -> !p.isCreative() && !p.isSpectator());
     }
@@ -491,6 +523,7 @@ public class GaleOrreryEntity extends PartedBoss implements GeoEntity {
 
     /** Dissonant: every so often, mark a spot under a player and bring lightning down on it a moment later. */
     private void lightning(ServerLevel level) {
+        if (parts().broken(GLASS)) return; // the storm's loose and strikes on its own (LooseStormEntity)
         if (++strikeTimer >= 45) {
             strikeTimer = 0;
             List<Player> players = playersInReach();
@@ -512,11 +545,7 @@ public class GaleOrreryEntity extends PartedBoss implements GeoEntity {
                     level.addFreshEntity(bolt);
                 }
             } else if (s.ticks % 3 == 0) {
-                for (int i = 0; i < 12; i++) {
-                    double a = i * Math.PI / 6.0;
-                    level.sendParticles(ParticleTypes.ELECTRIC_SPARK, s.pos.getX() + 0.5 + Math.cos(a) * 1.5,
-                            s.pos.getY() + 0.1, s.pos.getZ() + 0.5 + Math.sin(a) * 1.5, 1, 0, 0, 0, 0);
-                }
+                LooseStormEntity.ring(level, s.pos);
             }
         }
     }

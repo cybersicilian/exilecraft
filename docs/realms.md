@@ -202,6 +202,9 @@ a barony's settled lands feed its seat and the seats their liege's, a road or br
 No road is paved over open sea ([#1950](https://github.com/cybersicilian/exilecraft/issues/1950)): a route that
 crosses more than 48 blocks of water at a stretch is a sea lane, which boats carry once both towns could lay a road
 (no dock needed), so an island town stays joined to its realm; a road a player charts across counts as a road.
+A traveller shown on such a lane crosses in a boat ([#1968](https://github.com/cybersicilian/exilecraft/issues/1968),
+Legends `roads/Ferry`): a walker in water with water 8 blocks on along its route puts a spruce boat in, rows the route,
+and steps ashore where land is 3 blocks ahead, and the boat goes with it, so nobody is seen swimming open water.
 
 ### R4. The world turn (L): *(the stage)*
 

@@ -167,5 +167,51 @@
  "compass": {
   "material": "gold",
   "finish": []
+ },
+ "planet_a_crack1": {
+  "material": "blackened_iron",
+  "finish": []
+ },
+ "planet_a_crack2": {
+  "material": "blackened_iron",
+  "finish": []
+ },
+ "planet_b_crack1": {
+  "material": "blackened_iron",
+  "finish": []
+ },
+ "planet_b_crack2": {
+  "material": "blackened_iron",
+  "finish": []
+ },
+ "glass_crack1": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "glass_crack2": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "glass_stump": {
+  "material": "glass",
+  "finish": [
+   "clear"
+  ]
+ },
+ "rain_a": {
+  "material": "glass",
+  "finish": [
+   "clear"
+  ]
+ },
+ "rain_b": {
+  "material": "glass",
+  "finish": [
+   "clear"
+  ]
  }
 }

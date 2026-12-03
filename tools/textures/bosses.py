@@ -29,7 +29,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DRAFTS = os.path.join(HERE, "boss_drafts")
 ASSETS = os.path.join(HERE, "..", "..", "mods", "exile-frontier", "src", "main", "resources", "assets", "exile_frontier")
 # boss: the models its draft holds (the boss's own first), sharing its materials and animation file.
-BOSSES = {"slag_regent": ["slag_regent"], "gale_orrery": ["gale_orrery", "orrery_planet"]}
+BOSSES = {"slag_regent": ["slag_regent"], "gale_orrery": ["gale_orrery", "orrery_planet", "loose_storm"]}
 # (model, clip): factor every keyframe time is scaled by, for a drafted clip whose music was not the brief's. Clips
 # authored in a choreography (below) are written on their own beat and need none.
 RETIME: dict[tuple[str, str], float] = {}

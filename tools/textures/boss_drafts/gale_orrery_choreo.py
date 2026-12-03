@@ -186,8 +186,10 @@ def summon() -> dict:
     dead_slab = {}
     for i, seg in enumerate(SEGMENTS):
         th = math.radians(22.5 + 45 * i)
-        tilt = (18 if i % 2 else -18, 0, 12 if i % 3 else -12)
-        pos = r3((-5 * math.cos(th), -5 * math.sin(th) - 3 - (i % 3), 0))
+        # Slack and askew, hanging out from the ring and a little down, never in through the planets' paths (Ian,
+        # 2026-12-03: "The orrery's rotating rings shouldn't cut through the planets").
+        tilt = (18 if i % 2 else -18, 0, 8 if i % 3 else -8)
+        pos = r3((2.5 * math.cos(th), 2.5 * math.sin(th) - 1.5 - 0.5 * (i % 3), 0))
         dead_slab[seg] = {"position": pos, "rotation": list(tilt)}
         dead_slab[EDGES[i]] = {"position": pos, "rotation": list(tilt)}
     dead_rig = {"gimbal": {"rotation": [70, 0, 0]}, "orbit_spin": {"rotation": [0, 30, 0]},
@@ -227,7 +229,10 @@ def death() -> dict:
         out: Pose = {}
         for i, (seg, edge) in enumerate(zip(SEGMENTS, EDGES)):
             th = math.radians(22.5 + 45 * i)
-            pos = r3((6 * math.cos(th), -depth - 4 * (i % 3) - 8 * math.sin(th) ** 2, 3 * ((i % 2) * 2 - 1)))
+            # Torn outward as they fall, the top ones furthest, so none drops through the arms in the middle.
+            out_by = 6 + 20 * max(0.0, math.sin(th)) ** 2 * min(1.0, depth / 12)
+            pos = r3((out_by * math.copysign(1, math.cos(th)) if math.sin(th) > 0 else 6 * math.cos(th),
+                      -depth - 4 * (i % 3) - 8 * math.sin(th) ** 2, 3 * ((i % 2) * 2 - 1)))
             rot = r3((spin_by * (1 if i % 2 else -1), spin_by * 0.5, spin_by * (0.7 if i % 3 else -0.7)))
             out[seg] = {"position": pos, "rotation": rot}
             out[edge] = {"position": pos, "rotation": rot}
@@ -240,7 +245,7 @@ def death() -> dict:
         key(0.6, merge(body((4, 0, 4)), flare(2.5)), "in_out"),
         key(1.5, merge(fallen(12, 70), slump, body((20, 0, -15), (0, -4, 0)), puffs(-0.6)), "in_quad"),
         key(2.2, merge(fallen(24, 140), slump, body((28, 0, -22), (0, -10, 0)), puffs(-0.9)), "in_quad"),
-        key(3.0, merge(fallen(26, 150), slump, body((30, 0, -24), (0, -11, 0)), puffs(-0.9)), "out")]}
+        key(3.0, merge(fallen(30, 150), slump, body((30, 0, -24), (0, -11, 0)), puffs(-0.9)), "out")]}
 
 
 def orrery() -> dict:
@@ -285,8 +290,28 @@ def planet() -> dict:
                   "knockout": {"length": 1.0, "loop": "hold", "keys": knockout}}}
 
 
+def loose_storm() -> dict:
+    """The storm out of the broken glass: it churns once round every 24 s, each puff heaving on its own beat, and two
+    sheets of rain fall 10 px every half second, half a beat apart, each snapping back to the cloud at its bottom (a
+    second controller plays the rain, so the churn never holds it still)."""
+    length = 24.0
+    layers = [spin("storm", 1, length)]
+    for n in range(9):
+        layers.append(wave(f"puff_{n}", 1, 1.2, 4, length, "position", phase=n))
+    churn = layered(length, layers)
+    fall = 10.0
+
+    def rain(t: float, a: float, b: float) -> dict:
+        return key(t, {"rain_a": {"position": [0, -a, 0]}, "rain_b": {"position": [0, -b, 0]}}, "linear")
+    rain_keys = [rain(0.0, 0.0, fall / 2), rain(0.25, fall / 2, fall), rain(0.26, fall * 0.52, 0.0),
+                 rain(0.5, fall, fall / 2)]
+    return {"model": "loose_storm", "fps": 20, "clips": {
+        "idle": {"length": length, "loop": True, "keys": churn},
+        "rain": {"length": 0.5, "loop": True, "keys": rain_keys}}}
+
+
 def main() -> None:
-    for name, data in (("gale_orrery", orrery()), ("orrery_planet", planet())):
+    for name, data in (("gale_orrery", orrery()), ("orrery_planet", planet()), ("loose_storm", loose_storm())):
         path = os.path.join(HERE, name + ".choreo.json")
         with open(path, "w") as f:
             f.write(json.dumps(data, indent=1) + "\n")

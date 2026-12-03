@@ -1,10 +1,10 @@
 """What the pack's structure templates place: stand-in motifs and blocks the pack removed (docs/structure-rewrites.md).
 
 Reads every template in a mods folder (and vanilla's jar), then counts the cut stations the structure rewrite replaces,
-the decor stand-ins Exile Wilderness's motifs replace (#1864: railings, shutters, tables, seats) and the ones nothing
-replaces yet (#1865: wall panels, hung trapdoor shelves, planters, one-armed stairs), with the templates using each
-most. The motif tests here are rough copies of the Java ones, for counting. Reading the jars takes a few minutes:
---save keeps them in a pickle that --load and gen_ledger_swaps.py --report reuse.
+the decor stand-ins Exile Wilderness's motifs replace (#1864: railings, shutters, tables, seats; trapdoor floors) and
+the ones nothing replaces yet (#1865: wall panels, hung trapdoor shelves, planters, one-armed stairs), with the
+templates using each most. The motif tests here are rough copies of the Java ones, for counting. Reading the jars
+takes a few minutes: --save keeps them in a pickle that --load and gen_ledger_swaps.py --report reuse.
 
   python3 -I tools/structures/census.py pack-run/client/mods [--save OUT.pkl | --load OUT.pkl]
 """
@@ -41,9 +41,66 @@ def is_glass(name):
     return name is not None and ('glass' in name or 'window' in name)
 
 
+NOT_FULL = ('_trapdoor', '_slab', '_stairs', '_fence', '_fence_gate', '_wall', '_door', '_pane', '_carpet', '_button',
+            '_pressure_plate', 'torch', 'lantern', 'chain', 'ladder', 'vine', '_sign', '_bars', 'rail', 'candle', 'pot',
+            'chest', '_bed', 'banner', 'cobweb', 'scaffolding', 'flower', 'grass', 'fern', 'sapling', 'snow', 'jigsaw')
+CLIMB = ('ladder', 'vine', 'scaffolding', '_stairs')
+
+
+def trapdoor_floors(at):
+    """Shut trapdoors laid as a floor that the floor motif rewrites: a rough copy of Floors.java's tests."""
+    def name(pos):
+        return (at.get(pos) or (None, {}))[0]
+
+    def placed_air(pos):  # air the template places, not space outside it (Java's PieceView.isAir)
+        return name(pos) is not None and is_air(name(pos))
+
+    def solid(pos):
+        n = name(pos)
+        return n is not None and not is_air(n) and not any(k in n for k in NOT_FULL)
+
+    def shut(pos):
+        n, p = at.get(pos) or (None, {})
+        return n is not None and n.endswith('_trapdoor') and p.get('open') != 'true' and p.get('waterlogged') != 'true'
+
+    out, judged = set(), set()
+    for start in at:
+        if start in judged or not shut(start):
+            continue
+        half = at[start][1].get('half', 'bottom')
+        group, todo = [], [start]
+        judged.add(start)
+        while todo:
+            x, y, z = todo.pop()
+            group.append((x, y, z))
+            for dx, dz in SIDES.values():
+                nxt = (x + dx, y, z + dz)
+                if nxt not in judged and shut(nxt) and at[nxt][1].get('half', 'bottom') == half:
+                    judged.add(nxt)
+                    todo.append(nxt)
+        if 4 * sum(solid((x, y + 1, z)) for x, y, z in group) > len(group):
+            continue
+        cells = set(group)
+        square = any({(x + 1, y, z), (x, y, z + 1), (x + 1, y, z + 1)} <= cells for x, y, z in group)
+        xs, zs = {x for x, _, _ in group}, {z for _, _, z in group}
+        side = (0, 1) if len(zs) == 1 else (1, 0)
+        bridge = len(group) >= 3 and (len(xs) == 1 or len(zs) == 1) and all(
+            placed_air((x, y - 1, z)) and not solid((x + side[0], y, z + side[1]))
+            and not solid((x - side[0], y, z - side[1])) for x, y, z in group)
+        if not (len(group) > 4 and square or bridge):
+            continue
+        for x, y, z in group:
+            below = name((x, y - 1, z)) or ''
+            metal = 'iron' in name((x, y, z)) or 'copper' in name((x, y, z))
+            if not metal and not any(k in below for k in CLIMB):
+                out.add((x, y, z))
+    return out
+
+
 def motifs(blocks):
     """(motif, count) for one template."""
     at = {(x, y, z): (n, p) for x, y, z, n, p in blocks}
+    floors = trapdoor_floors(at)
 
     def name(x, y, z):
         return (at.get((x, y, z)) or (None, {}))[0]
@@ -67,6 +124,8 @@ def motifs(blocks):
                 planter = any('dirt' in (name(x + sx, y + k, z + sz) or '') or 'grass_block' in (name(x + sx, y + k, z + sz) or '')
                               for k in (0, -1))
                 found['shutter (motif, #1864)' if window else 'planter (open, #1865)' if planter else 'wall panel (open, #1865)'] += 1
+        elif (x, y, z) in floors:
+            found['floor (motif, trapdoor floors)'] += 1
         elif n.endswith('_trapdoor') and p.get('half') == 'top' and is_air(name(x, y - 1, z)):
             found['hung trapdoor: shelf or awning (open, #1865)'] += 1
         if (n.endswith('_fence') or n.endswith('_wall')) and not is_air(name(x, y - 1, z)):

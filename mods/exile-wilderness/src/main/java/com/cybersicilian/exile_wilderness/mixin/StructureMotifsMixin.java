@@ -12,8 +12,8 @@ import org.spongepowered.asm.mixin.injection.At;
 
 /**
  * Every structure piece's blocks, after its processors and before they are set: misused blocks become the decor they
- * stand for ({@link StructureMotifs}: railings, shutters, tables, seats, log straps). A return-value modifier, not a
- * cancelling inject, so other hooks on the same return (Exile Core's structure rewrites, priority 900, run first)
+ * stand for ({@link StructureMotifs}: railings, shutters, tables, seats, log straps, floors). A return-value modifier,
+ * not a cancelling inject, so other hooks on the same return (Exile Core's structure rewrites, priority 900, run first)
  * chain with it instead of switching it off.
  */
 @Mixin(StructureTemplate.class)
