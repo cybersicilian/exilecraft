@@ -9,7 +9,7 @@ table owns every page and every bestiary lang key in its namespaces: a species d
 and keys on the next run, so two tables must not share a namespace. A page whose lore is an account
 (exile_bestiary.account.*, docs/bestiary.md) was written by hand: it and its lines are left alone, as is everything
 else in the lang file, in its order. A table gives a new page its first words and leaves the ones already written alone
-(the lang file is where they are edited), as it does a page's `prey` and `flees`.
+(the lang file is where they are edited), as it does a page's `prey`, `flees` and custom `stages`.
 
     python3 tools/progression/bestiary_pages.py [--check]
 
@@ -31,7 +31,7 @@ MAX_LEVEL = 999  # Scaling.MAX_LEVEL (#1835)
 SUFFIXES = ("lore", "behaviour")
 ACCOUNTS = os.path.join(ROOT, "mods/exile-core/src/main/resources/assets/exile_bestiary/lang/en_us.json")
 ACCOUNT = "exile_bestiary.account."  # a page whose lore starts with this is written by hand
-KEPT = ("prey", "flees")  # written by hand on the page, not in a table
+KEPT = ("prey", "flees", "stages")  # written by hand on the page, not in a table
 
 
 @dataclass(frozen=True)

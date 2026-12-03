@@ -10,6 +10,47 @@
   "weaknesses": [
     "fire"
   ],
+  "stages": [
+    {
+      "at": 1,
+      "reveals": [
+        "name",
+        "sketch"
+      ]
+    },
+    {
+      "at": 2,
+      "reveals": [
+        "habitat",
+        "taxon",
+        "size",
+        "level",
+        "health"
+      ]
+    },
+    {
+      "at": 3,
+      "reveals": [
+        "drops",
+        "poses",
+        "traits"
+      ]
+    },
+    {
+      "at": 4,
+      "reveals": [
+        "weaknesses",
+        "behaviour",
+        "ecology"
+      ]
+    },
+    {
+      "at": 5,
+      "reveals": [
+        "lore"
+      ]
+    }
+  ],
   "lore": "exile_core.bestiary.minecraft.zombie.lore",
   "behaviour": "exile_core.bestiary.minecraft.zombie.behaviour"
 }
