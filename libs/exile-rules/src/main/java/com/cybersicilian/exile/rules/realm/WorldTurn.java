@@ -5,6 +5,10 @@ import com.cybersicilian.exile.rules.realm.calc.Index;
 import com.cybersicilian.exile.rules.realm.event.Ledger;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent;
 import com.cybersicilian.exile.rules.realm.model.RealmState;
+import com.cybersicilian.exile.rules.realm.model.Artifact;
+import com.cybersicilian.exile.rules.realm.model.Claim;
+import com.cybersicilian.exile.rules.realm.model.Ids.HouseId;
+import java.util.Optional;
 import com.cybersicilian.exile.rules.realm.step.Ctx;
 import com.cybersicilian.exile.rules.realm.step.Purses;
 import com.cybersicilian.exile.rules.realm.step.Step;
@@ -44,15 +48,38 @@ public final class WorldTurn {
         Purses purses = new Purses();
         // Resolve player deaths before vitals and succession, folding them like every other realm event.
         Ctx deeds = new Ctx(ix, Step.VITALS, all, next, purses);
-        Set<Integer> slain = new HashSet<>();
+        Set<Deed> seen = new HashSet<>();
+        Set<Ref> slain = new HashSet<>();
+        Set<Ref> movedArtifacts = new HashSet<>();
+        Set<String> backedClaims = new HashSet<>();
         for (Deed deed : w.deeds()) {
-            if (deed.kind() != Deed.Kind.FIGURE_SLAIN || !(deed.subject() instanceof Ref.PersonRef ref)
-                    || !slain.add(ref.v())) continue;
-            Person person = ix.person(ref.id());
-            if (person == null || !person.alive()) continue;
-            LandId land = ix.realm(person.house()).map(ix::seat).orElse(LandId.NONE);
-            deeds.emit(new RealmEvent.PersonDied(deeds.head(30, land, person.id().v()), person.id(),
-                    RealmEvent.Death.MURDER));
+            if (!seen.add(deed)) continue;
+            if (deed.kind() == Deed.Kind.FIGURE_SLAIN && deed.subject() instanceof Ref.PersonRef ref) {
+                Person person = ix.person(ref.id());
+                if (person == null || !person.alive() || !slain.add(ref)) continue;
+                LandId land = ix.realm(person.house()).map(ix::seat).orElse(LandId.NONE);
+                deeds.emit(new RealmEvent.PersonDied(deeds.head(30, land, person.id().v()), person.id(),
+                        RealmEvent.Death.MURDER));
+            } else if (deed.kind() == Deed.Kind.ARTIFACT_RETURNED
+                    && deed.subject() instanceof Ref.ArtifactRef ref && deed.object().isPresent()) {
+                Optional<HouseId> recipient = houseOf(ix, deed.object().get());
+                Artifact artifact = cur.artifacts().stream().filter(a -> a.id().equals(ref.id())).findFirst().orElse(null);
+                if (recipient.isEmpty() || artifact == null || artifact.holder().equals(recipient)
+                        || !movedArtifacts.add(ref)) continue;
+                LandId land = ix.realm(recipient.get()).map(ix::seat).orElse(LandId.NONE);
+                deeds.emit(new RealmEvent.ArtifactMoved(deeds.head(30, land, ref.v(), recipient.get().v()),
+                        ref.id(), recipient, Optional.empty(), RealmEvent.Loss.SURRENDERED));
+            } else if ((deed.kind() == Deed.Kind.CLAIM_BACKED || deed.kind() == Deed.Kind.CLAIM_PROVEN)
+                    && deed.object().orElse(null) instanceof Ref.HoldingRef target) {
+                Optional<HouseId> claimant = houseOf(ix, deed.subject());
+                if (claimant.isEmpty() || ix.holding(target.id()) == null
+                        || !backedClaims.add(claimant.get().v() + ":" + target.v())) continue;
+                Claim claim = cur.claims().stream().filter(cl -> cl.house().equals(claimant.get())
+                        && cl.on().equals(target.id())).max(java.util.Comparator.comparingInt(Claim::strength)
+                        .thenComparing(Claim::kind)).orElse(null);
+                if (claim != null && claim.strength() < 3) deeds.claim(claim.house(), claim.on(), claim.kind(),
+                        claim.strength() + 1, claim.cause());
+            }
         }
         next = deeds.nextId();
         for (RealmEvent e : deeds.events()) led.apply(e);
@@ -75,6 +102,15 @@ public final class WorldTurn {
         all = Telling.budget(ix, all);
         led.finish();
         return new TurnResult(s.turn(), c.hash(), led.state(), all);
+    }
+
+    private static Optional<HouseId> houseOf(Index ix, Ref ref) {
+        if (ref instanceof Ref.HouseRef h && ix.house(h.id()) != null) return Optional.of(h.id());
+        if (ref instanceof Ref.PersonRef p) {
+            Person person = ix.person(p.id());
+            if (person != null) return Optional.of(person.house());
+        }
+        return Optional.empty();
     }
 
     /** Whether folding the event changes the state (a step that emits only news reuses the frozen index). */

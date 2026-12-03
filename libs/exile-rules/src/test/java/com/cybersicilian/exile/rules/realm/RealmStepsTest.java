@@ -48,6 +48,34 @@ class RealmStepsTest {
     }
 
     @Test
+    void returnedHeirloomAndBackedClaimBecomeRealmEvents() {
+        Hand h = new Hand(config(1), 3);
+        HouseId claimant = h.house(SETTLER);
+        Person heir = h.adult(claimant);
+        Person holder = h.adult(h.house(GLEANING));
+        Holding title = h.barony(0, holder, null, 0, 0);
+        Artifact artifact = new Artifact(new ArtifactId(h.nextId()), Artifact.Form.RING, "iron", holder.id(),
+                Optional.of(holder.house()), Optional.empty(), Optional.empty(), List.of());
+        Claim claim = new Claim(claimant, title.id(), Claim.Kind.BLOOD, 1, Hand.TURN - 1, Cause.GENESIS);
+        RealmState base = h.state();
+        RealmState state = new RealmState(base.version(), base.turn(), base.nextId(), base.holdings(), base.houses(),
+                base.people(), base.lineages(), List.of(claim), base.grudges(), base.wars(), base.pacts(), base.pending(),
+                List.of(artifact), base.sites(), base.beasts(), base.plots(), base.deJure());
+        WorldView w = h.world();
+        Deed returned = Deed.of(Deed.Kind.ARTIFACT_RETURNED, Ref.of(artifact.id()), Ref.of(heir.id()));
+        Deed backed = Deed.of(Deed.Kind.CLAIM_BACKED, Ref.of(heir.id()), Ref.of(title.id()));
+        WorldView input = new WorldView(w.lands(), w.towns(), w.ties(), w.fought(), w.shocks(), w.orders(),
+                List.of(returned, returned, backed, backed));
+        TurnResult result = WorldTurn.run(state, input, h.config);
+        assertEquals(1, result.events().stream().filter(e -> e instanceof ArtifactMoved m
+                && m.artifact().equals(artifact.id()) && m.to().equals(Optional.of(claimant))).count());
+        assertEquals(1, result.events().stream().filter(e -> e instanceof ClaimGained c
+                && c.claim().house().equals(claimant) && c.claim().on().equals(title.id())
+                && c.claim().strength() == 2).count());
+        assertEquals(result, WorldTurn.run(state, input, h.config));
+    }
+
+    @Test
     void loyaltyReachAndOddsAtSamplePoints() {
         assertEquals(0, Power.loyalty(-50));
         assertEquals(500, Power.loyalty(0));
