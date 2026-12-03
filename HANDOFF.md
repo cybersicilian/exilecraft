@@ -265,7 +265,6 @@ Older backlog (8 GB and performance, Lantern, pruning, Wake Hall, factory and po
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-03 06:54 MST** · codex-mcp-client · `h-f84226` — Split #1745's seven unobserved client checks into individual issues; no client could start because the sandbox denied the Gradle wrapper lock. **Next:** Run full-pack client acceptance in #1931 through #1937 with the shared game slot. **Issues:** opened #1931, #1932, #1933, #1934, #1935, #1936, #1937; closed #1745.
 - **2026-12-02 23:41 MST** · local-agent-mode-eng-journal · `h-a5972b` — Fleshed out three lanes with subagents (Ian's ask), in commits 3d425296 and 75713b17. **Next:** Agents: #1906, raider roles act on any mob (code only, JUnit plus GameTests written); then #1922, alarm states and the rally point. **Issues:** opened #1898, #1899, #1900, #1901, #1902, #1903, #1904, #1905, #1906, #1907, #1908, #1909, #1910, #1911, #1912, #1913, #1914, #1915, #1916, #1917, #1918, #1919, #1920, #1921, #1922, #1923, #1924, #1925, #1926, #1927, #1928, #1929, #1930.
 - **2026-12-02 23:30 MST** · local-agent-mode-eng-journal · `h-7e73ad` — The Acts 0-3 advancements are now checked by a run (6c86522b). **Next:** #1251: one client look (checklist, Wayfinder step, Awake/Stockpile visible, Act 1 opens, Bellbronze drops).
