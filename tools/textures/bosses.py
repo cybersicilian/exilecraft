@@ -35,7 +35,8 @@ DRAFTS = os.path.join(HERE, "boss_drafts")
 ASSETS = os.path.join(HERE, "..", "..", "mods", "exile-frontier", "src", "main", "resources", "assets", "exile_frontier")
 # boss: the models its draft holds (the boss's own first), sharing its materials and animation file.
 BOSSES = {"slag_regent": ["slag_regent"], "gale_orrery": ["gale_orrery", "orrery_planet", "loose_storm"],
-          "tolling_ring": ["tolling_ring", "tolling_bell"], "foundry_keeper": ["foundry_keeper"]}
+          "tolling_ring": ["tolling_ring", "tolling_bell"], "foundry_keeper": ["foundry_keeper"],
+          "mossback_engine": ["mossback_engine"]}
 # (model, clip): factor every keyframe time is scaled by, for a drafted clip whose music was not the brief's. Clips
 # authored in a choreography (below) are written on their own beat and need none.
 RETIME: dict[tuple[str, str], float] = {}
@@ -52,6 +53,8 @@ CRACKS = {
                      "origins": ["hub", "tenor_bell", "hoop_2", "hoop_6"]},
     "foundry_keeper": {"zones": ["head", "door_grate", "left_tongs"],
                        "origins": ["torso", "crucible", "right_arm", "left_leg"], "molten": True},
+    # The heart gear cracks by its own hits (x2 while flipped); the shell from the middle plate out; moss never does.
+    "mossback_engine": {"zones": ["heart"], "origins": ["plate3_shell", "head", "tail", "plate1_shell", "plate5_shell"]},
 }
 # ``--only BOSS``: write just these bosses, so one boss's session never writes another's half-done drafts.
 ONLY: list[str] = []

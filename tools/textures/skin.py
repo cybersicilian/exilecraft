@@ -19,8 +19,9 @@ noise where there is none. Weathering and finishes paint over that.
 Finishes: rust, soot, verdigris (weathering); rivets, seams; filigree (engraved scrollwork, a texel wide); ticks
 (degree marks down a fine hoop); cracks (molten, glowing); lightning (Resonance forks,
 glowing); grille (molten bars on the front); stitching (a tar seam inside the edge); frost (glass sparkle, glowing);
-stripe (a checked enamel band, glowing); glow (the whole box glows); clear (see-through glass: draw with a translucent
-render type); worn (bright worn edges, on by default for metals).
+stripe (a checked enamel band, glowing); casing / dark_casing (Create's casings: a frame a model pixel wide in the
+body's metal round a panel of light or dark planks, on the sides and underside); glow (the whole box glows); clear
+(see-through glass: draw with a translucent render type); worn (bright worn edges, on by default for metals).
 """
 from __future__ import annotations
 
@@ -229,6 +230,8 @@ class Skin:
             for j in range(k, h - k):
                 if (j // k) % 2 == 0:
                     self.put(np.array([y + j, y + j]), np.array([x + k, x + w - k - 1]), ink)
+        if finish & {"casing", "dark_casing"} and side not in ("top",) and w >= 5 * k and h >= 4 * k:
+            self.casing(x, y, w, h, "dark_casing" in finish, side in UPRIGHT, rng)
         if "frost" in finish:
             m = rng.random((h, w)) < 0.035
             jj, ii = np.nonzero(m)
@@ -248,6 +251,20 @@ class Skin:
             for t in range(k, long - k, 2 * k):
                 yy, xx = (y + h // 2, x + t) if w >= h else (y + t, x + w // 2)
                 self.put(yy, xx, self.colour(material, np.array(0.15)))
+
+    def casing(self, x: int, y: int, w: int, h: int, dark: bool, upright: bool, rng: np.random.Generator) -> None:
+        """Create's casing panel inside a one-pixel frame: planks two model pixels wide (across an upright face, along
+        an underside), each its own shade with a little grain, a dark texel round the panel's edge."""
+        k = self.k
+        jj, ii = np.mgrid[k:h - k, k:w - k]
+        across = jj if upright else ii
+        plank = (across - k) // (2 * k)
+        shade = (0.3 if dark else 0.6) + 0.07 * rng.standard_normal(int(plank.max()) + 1)[plank]
+        tone = shade + 0.05 * rng.standard_normal(jj.shape).clip(-1.5, 1.5) * ((ii if upright else jj) % 3 == 0)
+        tone = np.where((across - k) % (2 * k) == 2 * k - 1, shade - 0.18, tone)  # the gap between planks
+        rim = (jj == k) | (jj == h - k - 1) | (ii == k) | (ii == w - k - 1)
+        tone = np.where(rim, 0.06 if dark else 0.15, tone)
+        self.put(jj + y, ii + x, self.colour("wood", tone))
 
     def filigree(self, x: int, y: int, w: int, h: int, material: str) -> None:
         """Engraved scrollwork one texel wide: a wave down the face's long side with a curl at every crest, cut dark
