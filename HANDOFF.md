@@ -265,11 +265,11 @@ Older backlog (8 GB and performance, Lantern, pruning, Wake Hall, factory and po
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-02 19:58 MST** · local-agent-mode-eng-journal · `h-34da19` — FPS pass across every graphics profile (3823b55e). **Next:** #1332: measure with perf.json when boots return, with a night stop (#1883). **Issues:** opened #1880, #1881, #1882, #1883; closed #1840.
 - **2026-12-02 19:46 MST** · local-agent-mode-eng-journal · `h-e7bc37` — World boards get a search on the plate, a recipe slip beside the card rack, and are seen by everyone near (6e1a9d67, #1874). **Next:** #1874 client look with two players (one game slot): search, slip at stump/workshop/Cook's Table, the shared view; fold it into #1737's look. **Issues:** opened #1874.
 - **2026-12-02 19:38 MST** · local-agent-mode-eng-journal · `h-c92334` — Structures stop placing removed blocks (6199c479, #1866): Core world/rewrite/StructureRewrites rewrites every structure piece placed into a world (@ModifyReturnValue on StructureTemplate.processBlockInfos, priority 900, before #1864's motifs). **Next:** Look at a village (crafting stump, stove, smithy hearth) and a Goety or Legendary Monsters structure in a client when boots resume. **Issues:** opened #1866, #1868, #1869, #1870; closed #1866.
 - **2026-12-02 19:36 MST** · local-agent-mode-eng-journal · `h-c1800f` — The butterfly net catches every critter (c3ba5e89, Ian 2026-12-02). **Next:** #1875: run CritterNetGameTest (3 tests, GameTest slot) and look in a client: net a frog, crab, bee and tiny bird; net to jar from the off hand; a plain net burns on a strider. **Issues:** opened #1875.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-02 19:35 MST** · local-agent-mode-eng-journal · `h-c2e9b1` — Stations finish with a popup (ccbafa0e, #1873): Core Cue.made (cue/Made, client cue/client/MadeRenderer) gives every station the crafting stump's finish (pieces lift and gather over the block, the made thing pops up, turns once and goes; several burst outward… **Next:** Compile Tinkers once Commons compiles (build.py :exile-tinkers:build), then #1873's six client steps (one game slot). **Issues:** opened #1873.
 <!-- /composite:deltas -->
 
