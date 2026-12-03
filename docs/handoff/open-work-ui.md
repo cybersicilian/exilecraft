@@ -1,0 +1,17 @@
+# Open work: the UI, the Ledger and their client looks
+
+Moved from HANDOFF.md Open work on 2026-12-03 (the Command Post's alarm pass) to keep it under its 60 KB budget. One line per piece of work; the issue holds the detail. Keep these lines current here.
+
+- [#1503](https://github.com/cybersicilian/exilecraft/issues/1503) The Ledger as a journal: left are the GUI scales 2 to 4 in the full pack and limbs with First Aid. [#1759](https://github.com/cybersicilian/exilecraft/issues/1759) the HUD's body figure per species. [#1796](https://github.com/cybersicilian/exilecraft/issues/1796) First Aid's painkillers, morphine and injectors become Core draughts. [#1412](https://github.com/cybersicilian/exilecraft/issues/1412) Meals and Chart to one line a row.
+- [#1758](https://github.com/cybersicilian/exilecraft/issues/1758) The Ledger as recipe viewer: first client look, full pack and joined server. [#1771](https://github.com/cybersicilian/exilecraft/issues/1771) dim slots that miss the search. [#1263](https://github.com/cybersicilian/exilecraft/issues/1263) heap with one index. [#1261](https://github.com/cybersicilian/exilecraft/issues/1261) biome icons seen.
+- [#740](https://github.com/cybersicilian/exilecraft/issues/740) Skill, perk, unlock, bonus and boon icons: drawn and wired; left is the first client look.
+- [#1740](https://github.com/cybersicilian/exilecraft/issues/1740) Softer fights, lighter pain and medicine effects (First Aid at 30%, bc755d6c), and Bravery: first client look, strengths, GameTests.
+- [#1741](https://github.com/cybersicilian/exilecraft/issues/1741) The Caretaker in the Wake Hall: first client look.
+- [#1746](https://github.com/cybersicilian/exilecraft/issues/1746) A mock player in a GameTest fails on `Characters.onName`.
+- Buff tray, purse and tabs: client checks remain in [#1931](https://github.com/cybersicilian/exilecraft/issues/1931), [#1932](https://github.com/cybersicilian/exilecraft/issues/1932), [#1933](https://github.com/cybersicilian/exilecraft/issues/1933), [#1934](https://github.com/cybersicilian/exilecraft/issues/1934), [#1935](https://github.com/cybersicilian/exilecraft/issues/1935), [#1936](https://github.com/cybersicilian/exilecraft/issues/1936), and [#1937](https://github.com/cybersicilian/exilecraft/issues/1937).
+- [#1795](https://github.com/cybersicilian/exilecraft/issues/1795) The inventory panel at the height of its open rows: first client look.
+- [#1769](https://github.com/cybersicilian/exilecraft/issues/1769) The dusk look: what is left to see. [#1816](https://github.com/cybersicilian/exilecraft/issues/1816) Level-up banners, skill XP rows: client look. [#1768](https://github.com/cybersicilian/exilecraft/issues/1768) Queued Lens tours share one args file.
+- [#1737](https://github.com/cybersicilian/exilecraft/issues/1737) The card rack and tally board in the world: first client look (part of #38).
+- [#1874](https://github.com/cybersicilian/exilecraft/issues/1874) World boards: search on the plate, recipe slip, seen by other players: client look.
+- [#1802](https://github.com/cybersicilian/exilecraft/issues/1802) Species bodies: client look, cloaks, held items, Coilkin's legs.
+- [#1733](https://github.com/cybersicilian/exilecraft/issues/1733) Icons before words: left are 22 Tinkers modifiers without an icon, and one client look at the 61 modifier, 135 trait and 63 species icons, the Self page and the icon tooltips.

@@ -1,5 +1,10 @@
 [← Triage backlog (index)](../triage-backlog.md)
 
+## Moved from HANDOFF.md Triage (2026-12-03, Command Post alarm)
+
+- Human (Ian): [#1734](https://github.com/cybersicilian/exilecraft/issues/1734) small: judge the new Exploration pace (52f30e34) on the server.
+- Human (Ian): [#1600](https://github.com/cybersicilian/exilecraft/issues/1600) small: climate by latitude on the sphere, or per act (default).
+
 ## Moved from HANDOFF.md Triage (2026-12-03, realm roads)
 
 - Agents (one game slot): [#1737](https://github.com/cybersicilian/exilecraft/issues/1737) small: look at the card rack and the tally board in a client, with [#1874](https://github.com/cybersicilian/exilecraft/issues/1874)'s search, slip and shared view (two players); done when each check on both issues is seen or has its own issue.

@@ -5,6 +5,7 @@
 ## Contents
 
 1. [Moved from HANDOFF.md Triage (2026-12-02, size limit)](triage-backlog/01-moved-from-handoffmd-triage-2026-12-02-size-limit.md)
+   - [Moved from HANDOFF.md Triage (2026-12-03, Command Post alarm)](triage-backlog/01-moved-from-handoffmd-triage-2026-12-02-size-limit.md#moved-from-handoffmd-triage-2026-12-03-command-post-alarm)
    - [Moved from HANDOFF.md Triage (2026-12-03, realm roads)](triage-backlog/01-moved-from-handoffmd-triage-2026-12-02-size-limit.md#moved-from-handoffmd-triage-2026-12-03-realm-roads)
    - [Moved from HANDOFF.md Triage (2026-12-03, crime)](triage-backlog/01-moved-from-handoffmd-triage-2026-12-02-size-limit.md#moved-from-handoffmd-triage-2026-12-03-crime)
    - [Moved from HANDOFF.md Triage (2026-12-03, toll posts)](triage-backlog/01-moved-from-handoffmd-triage-2026-12-02-size-limit.md#moved-from-handoffmd-triage-2026-12-03-toll-posts)
