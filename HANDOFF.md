@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-03 08:06 MST, by local-agent-mode-eng-journal: Realm roads (17ac6d88, #1948): a realm's towns are joined by roads that feed the capital above them. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-03 08:07 MST, by local-agent-mode-eng-journal: The hive (#1952, 4b889935): MineTorio's biter world is now the globe's layer at 1:2, between the crust and the Undergarden. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2026-12-03: **The hive: the Outlands' burrows lead down into the biter world, now the globe's layer at 1:2; the dimension gate is cut ([#1952](https://github.com/cybersicilian/exilecraft/issues/1952)); compiled, not seen.** Ian: biter nests scattered round the world are the doors to the biter world, which lies between the crust and the Undergarden and opens onto it. By card, burrows only in the Outlands (Act 7) and the gate cut. Exile Wilderness `world/globe`: `GlobeLayers.HIVE` (1:2, its floor opens one way onto the Undergarden), `Burrows` (a mud-and-bone mound, three MineTorio spawners, a 3x3 shaft with an unseen mouth; the hive's burrow is dug on first arrival), `DeliberateTravel` (past MineTorio's own travel guard), world update `hive_burrows` (epoch 3). Gate, gate frame and Biter Frame cut; nest horn, worm resin and carapace are alchemy ingredients. [docs/globe.md](docs/globe.md) § Burrows.
+
 2026-12-03: **Realm roads: a realm's towns are joined, feeding the capital above them ([#1948](https://github.com/cybersicilian/exilecraft/issues/1948), 17ac6d88); compiled, not seen.** `world/FeederTree` in `libs/exile-rules`, Commons `TownLinks` realm roads, Legends `realm/RealmRoads`; [realms.md](docs/realms.md) R3. Left: [#1949](https://github.com/cybersicilian/exilecraft/issues/1949), [#1950](https://github.com/cybersicilian/exilecraft/issues/1950).
 
 2026-12-03: **Commanding, the Command Post's skill ([#1951](https://github.com/cybersicilian/exilecraft/issues/1951)); compiled, not seen.** A niche skill under Combat's Warfare group, trained by foes felled by units under your orders. Its unlocks, perks and bonuses act through Command's `skill/Commanding`; design in [skills-niche-10.md](docs/progression/skills-niche-10.md). Left: Read the Raid's call in the alarm lane's `post/Readout`, and running `CommandingGameTest`.
@@ -101,6 +103,7 @@ Earlier current-state details are in [the 2 December archive](docs/handoff/pack-
 - Agents (one game slot): [#1943](https://github.com/cybersicilian/exilecraft/issues/1943) small: see the Hearth and Kaplan's Keep in a new world's Core; done when the issue's boxes are ticked.
 - Agents: [#1942](https://github.com/cybersicilian/exilecraft/issues/1942) large: build Kaplan's fight in Exile Frontier per docs/bosses/23-kaplan.md; done when the plan's GameTests pass and he is on the Reckoning Board.
 - Agents (one game slot): [#1891](https://github.com/cybersicilian/exilecraft/issues/1891) small: a new world's Foundry, every level and the three modelled blocks, by the issue's list; done when each is seen and the four Foundry GameTests pass.
+- Human (Ian): [#1952](https://github.com/cybersicilian/exilecraft/issues/1952) small: in an Outlands chunk, `/place feature exile_wilderness:burrow`, drop in and come back; done when the issue's five checks hold (burrow and spawners, the hive at half the coordinates, no MineTorio refusal, the floor into the Undergarden, no gate in the Ledger).
 - Human (Ian): [#1897](https://github.com/cybersicilian/exilecraft/issues/1897) small: walk the Grove of Einhar on a new world (all mods built 3 Dec; `SKIP_BUILD=1` install, since the untracked law work's test fails); agents run `EinharsGroveGameTest` in the GameTest slot; done when the issue's boxes are ticked.
 - Human (Ian): [#1890](https://github.com/cybersicilian/exilecraft/issues/1890) small: leave the Mac alone while ChatGPT, in Safari, remakes S03 (ambient) and downloads B06 take 2 as WAV; six of eight tracks are in.
 - Human (Ian): [#1877](https://github.com/cybersicilian/exilecraft/issues/1877) small: look at a wild bee nest in game; done when its four checks hold.
@@ -269,7 +272,7 @@ Older backlog (8 GB and performance, Lantern, pruning, Wake Hall, factory and po
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-03 08:06 MST** · local-agent-mode-eng-journal · `h-d4eab0` — Realm roads (17ac6d88, #1948): a realm's towns are joined by roads that feed the capital above them. **Next:** #1949: the history's Places step (Java and Rust) lays road sites from each seat to its liege's. **Issues:** opened #1948, #1949, #1950; closed #1948.
+- **2026-12-03 08:07 MST** · local-agent-mode-eng-journal · `h-ade539` — The hive (#1952, 4b889935): MineTorio's biter world is now the globe's layer at 1:2, between the crust and the Undergarden. **Next:** Ian, #1952: in an Outlands chunk, `/place feature exile_wilderness:burrow`, drop in, come back up, and fall through the hive's floor into the Undergarden; done when the issue's five checks hold. **Issues:** opened #1952.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
