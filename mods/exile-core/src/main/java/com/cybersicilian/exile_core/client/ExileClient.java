@@ -35,6 +35,7 @@ public final class ExileClient {
         com.cybersicilian.exile_core.cue.client.CueRenderer.init();
         com.cybersicilian.exile_core.cue.client.MadeRenderer.init();   // a station's pieces gather and what they made pops up
         com.cybersicilian.exile_core.cue.client.SpeechRenderer.init();
+        com.cybersicilian.exile_core.hints.client.HintCards.init();   // a process's how-to, once, as a card in the world
         com.cybersicilian.exile_core.ui.client.board.WorldBoards.init();
         com.cybersicilian.exile_core.part.client.CoreWorks.init(modBus);   // working blocks' moving parts (#1838)
         com.cybersicilian.exile_core.cue.client.TalkScreen.install();
