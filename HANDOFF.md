@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-03 08:03 MST, by local-agent-mode-eng-journal: The raider roles' answers are built in Exile Core (3f450709): barbed coping (Act 2) cuts climbers down and reads as a lip in WallSurvey; the listening drum (Act 3) hears sappers dig within 24 blocks, points at the dig a… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-03 08:04 MST, by local-agent-mode-eng-journal: Commanding, the Command Post's skill (#1951): a niche skill under Combat's Warfare group, trained by hostiles and raiders felled by units under your orders (Order.by). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -272,7 +272,7 @@ Older backlog (8 GB and performance, Lantern, pruning, Wake Hall, factory and po
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-03 08:03 MST** · local-agent-mode-eng-journal · `h-74cf93` — The raider roles' answers are built in Exile Core (3f450709): barbed coping (Act 2) cuts climbers down and reads as a lip in WallSurvey; the listening drum (Act 3) hears sappers dig within 24 blocks, points at the dig and gives redstone to ring the alarm bell… **Next:** #1907: run DefenceAnswersGameTest, ListeningDrumGameTest and WallSurveyGameTest with #1938's RoleGameTest; close #1907 when they pass.
 - **2026-12-03 08:02 MST** · local-agent-mode-eng-journal · `h-52a6ac` — Crime is whole in town and above it (bfac1403, #1427). **Next:** #1947: run DungeonGameTest, HunterGameTest and the crime session's GameTests in the GameTest slot, then the client checks (warrants, the dungeon, hunters, stars). **Issues:** opened #1947; closed #1872.
-- **2026-12-03 07:55 MST** · local-agent-mode-eng-journal · `h-8ec018` — Toll posts (#1914): where a town road crosses a realm border, the realm raises a toll post with a boom across the road and a board showing each way's arms and share. **Next:** #1941: see the posts in a world (on the road at crossings, paying, going round, shut roads) and run TollGameTest in the GameTest slot. **Issues:** opened #1939, #1940, #1941; closed #1914.
+- **2026-12-03 08:04 MST** · local-agent-mode-eng-journal · `h-37251e` — Commanding, the Command Post's skill (#1951): a niche skill under Combat's Warfare group, trained by hostiles and raiders felled by units under your orders (Order.by). **Next:** #1951: the alarm lane adds `Commanding.readsRaid(level, player)` around v.aims() in post/Readout.view; run CommandingGameTest in the GameTest slot; switch Commanding.raider to Defences.invader once p… **Issues:** opened #1951.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
