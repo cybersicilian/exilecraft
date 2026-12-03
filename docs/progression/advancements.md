@@ -154,7 +154,9 @@ condition, so a missing mod drops the node instead of failing the load.
 - The Ledger keeps its other spreads; its Tree entry opens the tree.
 - The Wayfinder's Help (`exile_commons` `Guide`) names the next node of the player's current act (`Progress.next`: a
   required node before an optional one, one whose earlier steps are earned before one still waiting, then the furthest
-  along; hidden nodes never), reads out its description and sketches its icon. Town refusals are spoken by the refusing resident and by the Wayfinder; they no longer sit in the Ledger.
+  along in its own steps (an `after` is readiness, not progress); ties go to tab order; hidden nodes never), reads out
+  its description and sketches its icon. A required node must never wait on a hidden one: the Wayfinder would name it
+  forever (`walk.py` below). Town refusals are spoken by the refusing resident and by the Wayfinder; they no longer sit in the Ledger.
 - Op commands: vanilla's `/advancement grant|revoke`.
 
 ## Checks
@@ -166,5 +168,13 @@ ladder cell built or wired therefore asks its act's tab for a node.
 `python3 tools/advancements/gen.py --check` (stale output, unknown parents or `after`, missing icons, lang, a written
 tab's missing `say` or long description), and
 `python3 tools/advancements/check_ids.py` (every item, mob and dimension a criterion names has a live ledger row or is
-one of our mods', not cut or merged; a criterion whose every alternative belongs to a later act than its tab warns).
-GameTests: `ProgressGameTest` (triggers, act from roots, filter), `ToastClientCheck` in the dev client.
+one of our mods', not cut or merged; an icon is an item, never one of our blocks with no item: NeoForge reads
+advancements leniently and drops a display it can't read without a word, so the node loads unseen in the tree and
+unnamed by the Wayfinder, as Landfall's Awake and Stockpile did until 2 Dec; a criterion whose every alternative
+belongs to a later act than its tab warns), and
+`python3 tools/advancements/walk.py` (a new player who only does what the Wayfinder names, over the generated tabs:
+it must finish every required node of the written acts, never be named a hidden node, and never be named one node over
+and over; later acts' findings print as notes, #1895).
+GameTests: `ProgressGameTest` (triggers, act from roots, filter), `WayfinderGameTest` (the same walk in game over
+Exile Core's tabs; every loaded node has a display; a lit charcoal pit counts as placing it), `ToastClientCheck` in the
+dev client.

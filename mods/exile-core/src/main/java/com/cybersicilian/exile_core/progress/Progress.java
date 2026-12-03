@@ -58,8 +58,10 @@ public final class Progress {
             if (display == null || display.isHidden() || p.isDone()) continue;
             ResourceLocation parent = adv.value().parent().orElse(null);
             if (parent != null && !has(player, parent)) continue;
-            int done = count(p.getCompletedCriteria()), total = done + count(p.getRemainingCriteria());
-            boolean ready = true;   // gen.py names a node's earlier-step criteria `after` or `after:<id>`
+            // gen.py names a node's earlier-step criteria `after` or `after:<id>`: they say whether it is ready, and
+            // aren't progress (every node has one for its parent, so counting them favours nodes with few steps)
+            int done = own(p.getCompletedCriteria()), total = done + own(p.getRemainingCriteria());
+            boolean ready = true;
             for (String c : p.getRemainingCriteria()) if (c.startsWith("after")) ready = false;
             double score = (tab.required().contains(id) ? 4 : 0) + (ready ? 2 : 0)
                     + (total == 0 ? 0 : 0.99 * done / total);
@@ -75,9 +77,10 @@ public final class Progress {
     @Nullable
     public static ProgressTabs.Tab tabOf(ResourceLocation node) { return ProgressTabs.INSTANCE.byNode(node); }
 
-    private static int count(Iterable<String> it) {
+    /** How many of these criteria are the node's own steps, not its {@code after}. */
+    private static int own(Iterable<String> it) {
         int n = 0;
-        for (String ignored : it) n++;
+        for (String c : it) if (!c.startsWith("after")) n++;
         return n;
     }
 }

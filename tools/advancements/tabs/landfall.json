@@ -10,7 +10,7 @@
   "nodes": {
     "awake": {
       "pillar": "survive",
-      "icon": "exile_frontier:cryopod",
+      "icon": "minecraft:barrel",
       "title": "Awake",
       "description": "You wake in a pod in Wake Hall. The barrels by its south door hold food, bandages and 2-4 flint: take the flint.",
       "criteria": [
@@ -337,7 +337,7 @@
       "pillar": "store",
       "parent": "fire",
       "frame": "goal",
-      "icon": "exile_core:stick_post",
+      "icon": "exile_core:basket",
       "title": "A Stockpile",
       "description": "Sneak-use sticks to plant 4 posts at the corners of a patch of ground, then use cordage on each post to rope it off. Place a basket (2 sticks, 2 cordage) or a crate.",
       "criteria": [
