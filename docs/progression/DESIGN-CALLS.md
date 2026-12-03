@@ -5997,7 +5997,7 @@ as well) should not appear in structures either and be more finetuned." Calls ma
 2. **Cut and merged blocks become the ledger's replacement**, one for one, generated from the ledger (1,543 swaps, 61
    seen in templates). Kept out: blocks that work where they stand (temple-trap pistons, dispensers, observers;
    spawners; jigsaws; infested stone) and replacements that would break the spot (a sack's or knapsack's loot, a
-   cannon as its mount). The traps are Ian's call: #1870.
+   cannon as its mount). The traps stay working traps (Ian, 2 Dec: "Keep as traps"; #1870).
 3. **"Fine-tuned" means the building picks the station.** A crafting table is the stump of the building's own wood; a
    furnace in a smithy (anvil, grindstone, smithing table or lava within 4) is the Blast Furnace hearth, in any other
    room a Candlelight stove of the stone around it, or Farmer's Delight's stove in a plank house; a blast furnace is

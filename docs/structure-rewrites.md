@@ -72,7 +72,8 @@ python3 -I tools/structures/gen_ledger_swaps.py "$PWD" /tmp/blocks.json --report
   question in the world frame and hands states back in the template frame, so rotated pieces come out right.
 - Not seen in a game yet (Ian runs the tests). Code-built pieces that don't use templates (vanilla mineshafts,
   strongholds, the old witch hut) are not covered: #1868.
-- The temple traps' pistons, dispensers and observers stay as working traps; whether to rebuild them is Ian's call: #1870.
+- The temple traps' pistons, dispensers and observers stay as working traps (Ian, 2026-12-02: "Keep as traps";
+  #1870).
 - This hook and the decor motifs' each keep a piece view and a wood lookup; one of each once #1864 lands: #1869.
 
 Issue: #1866.
