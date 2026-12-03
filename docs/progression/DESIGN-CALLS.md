@@ -6278,8 +6278,13 @@ Ian: "Settlements in the same realm should be generally connected to each other,
    dropped only if nothing was ever done on it (no road begun, no tab) and reach can't keep it.
 6. **The history lays them too** ([#1949](https://github.com/cybersicilian/exilecraft/issues/1949)): step 14 runs the same
    tree over lands (hops on land, no sea lanes), a road or bridge site at every crossing on the way, built by the
-   crossing's barony's people, else the realm's; old roads stay when lieges change. Left: no paved road over open sea in
-   play ([#1950](https://github.com/cybersicilian/exilecraft/issues/1950)).
+   crossing's barony's people, else the realm's; old roads stay when lieges change.
+7. **No road over open sea; boats carry it** ([#1950](https://github.com/cybersicilian/exilecraft/issues/1950); the
+   numbers are defaults). Each link's route is read for open sea when it is planned (`RoutePlanner.crossesSea`): more
+   than 48 blocks of water at a stretch, wider than a plank bridge spans a river. Such a link is a sea lane: builders
+   stop, nothing is paved, and boats (`Kind.RIVER`) carry it from the day both towns could lay a road. A sea lane needs
+   no dock, since no town reports one yet and a boat puts in at any shore; rivers still need docks. The feeder tree
+   still counts the lane, so an island town stays joined. A road a player charts across the water is a road.
 
 ## Commanding: the Command Post's skill ([#1951](https://github.com/cybersicilian/exilecraft/issues/1951), 2026-12-03)
 
