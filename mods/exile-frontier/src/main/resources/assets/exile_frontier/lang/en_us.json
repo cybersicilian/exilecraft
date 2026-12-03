@@ -55,7 +55,7 @@
   "exile_frontier.bestiary.tolling_bell.lore": "A bell shaken loose from the Tolling Ring.",
   "exile_frontier.bestiary.tolling_bell.behaviour": "Flies straight at you and strikes on contact. While any bell rings, the Ring is shielded, so destroy them first.",
   "exile_frontier.bestiary.foundry_keeper.lore": "The cast-iron caretaker of the Sunken Foundry. It keeps the Archivist chained there.",
-  "exile_frontier.bestiary.foundry_keeper.behaviour": "Walks you down and swings hard. Every few seconds it tips its crucible: a line of floor glows, then floods with molten metal. Later it casts copies of whatever you hold and throws them. It won't leave its hall, and cools if you drag it out.",
+  "exile_frontier.bestiary.foundry_keeper.behaviour": "Walks you down and claps its tongs shut on an arc in front of it: stand close in or behind it. Every few seconds it tips its crucible: a line of floor glows, then floods with molten metal. Keep your distance and its right arm opens into a torch that turns after you: circle it. Later it casts copies of whatever you hold and throws them, and flings whirling rotors that chase you and burst. It won't leave its hall, and cools if you drag it out.",
   "entity.exile_frontier.slag_regent": "The Slag Regent",
   "entity.exile_frontier.slag_regent.epithet": "Molten Tyrant",
   "entity.exile_frontier.molten_glob": "Molten Glob",

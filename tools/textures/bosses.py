@@ -51,8 +51,8 @@ CRACKS = {
                     "origins": ["cap_bottom", "cap_top", "ring_axle", "stem"]},
     "tolling_ring": {"zones": [f"bell_{i}" for i in range(8)],
                      "origins": ["hub", "tenor_bell", "hoop_2", "hoop_6"]},
-    "foundry_keeper": {"zones": ["head", "door_grate", "left_tongs"],
-                       "origins": ["torso", "crucible", "right_arm", "left_leg"], "molten": True},
+    "foundry_keeper": {"zones": ["head", "cradle", "left_tongs"],
+                       "origins": ["shell", "crucible", "right_arm", "left_leg"], "molten": True},
     # The heart gear cracks by its own hits (x2 while flipped); the shell from the middle plate out; moss never does.
     "mossback_engine": {"zones": ["heart"], "origins": ["plate3_shell", "head", "tail", "plate1_shell", "plate5_shell"]},
     # The Splinter Matriarch's brood (a PartedMob): the back crystal and every leg crack by their own hits, as

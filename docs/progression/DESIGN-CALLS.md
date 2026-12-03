@@ -83,6 +83,31 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
    and ends the mark. So the four are Afterring (the Ring: the same target rings again), Brittle Cast (the Keeper:
    water sets up the next hit), Smother (the Regent: fire becomes damage) and Updraft (the Orrery: a crouch-jump
    launch). Options were: (a) Brittle Cast; (b) drop the Keeper's modifier. Default applied: (a).
+12. **The Foundry Keeper apart from the Slag Regent** (#2045; Ian, 2026-12-03: "The Foundry Keeper needs to be a
+   bit more distinct from the Slag Regent"; docs/bosses/06 § Not the Regent). The Regent is the fire, a furnace that
+   walks; the Keeper is the hand, the caster that worked the furnaces, made of the iron it pours. The Regent keeps
+   everything furnace: the shell, flues, door, slag, breath, the molten channel and the trail. Calls made with
+   defaults:
+   - **Look:** a tall, upright, lean figure (4.1 x 2.1 blocks) in grey sand-cast iron with copper fittings, carrying an
+     open fireclay crucible in a copper cradle, a smooth cast mask with a parting line and a snapped sprue. No chimney,
+     door, grate, plates or cobalt bands. Options were: (a) this; (b) keep the furnace body and only recolour it.
+   - **Its heat shows on its whole iron skin**, grey to white, and the five belt lamps go: the body is the meter, where
+     the Regent's crown of lit flues is its own. The mask stays dark, so at white heat it has a dark face with burning
+     eyes. Options were: (a) skin only; (b) skin and lamps.
+   - **Melee is the Tong Clap** (an arc 2 to 3.5 blocks out; hug it or back off), not a slam ahead (the Maul Slam's
+     sidestep). **The Blowout jets along six lines** you stand between, not a disc you run out of (the Backdraft's).
+   - **Cut:** the Great Casting's molten moat (the Tapping owns the channel) and the Dissonant Leaking Trail (the
+     Slag Trail). Kept: the quench verb, sluices, pours and ridges, grab, cast copies, the Great Casting.
+   - **Two new moves** (Ian, 2026-12-03: "The Foundry Keeper should have sort of a helicopter firework attack too, and
+     one arm should be able to turn into a flamethrower"). The flamethrower is the **Mould Torch**, the foundry's tool
+     for drying moulds: its right jaws peel open and a nozzle slides out of the forearm, and it plays one aimed jet
+     that turns after the target slower than a walk, so you circle it. That keeps it a hand's tool, apart from the
+     Regent's fire, which comes off its whole body. The fireworks are **Whirligigs** (phase two on): cast rotors
+     flung from the crucible that chase each player and burst on a fuse, a ring on the floor under each. Both feed
+     on the crucible (heat +15 and +10), so neither runs while it is cold. Options were: (a) a torch that turns after
+     you; (b) a fixed sweep across its front (too close to the clap's arc). Default applied: (a). Rotors are drawn in
+     server particles, no entity or model, and cannot be shot down; a counter is Ian's call ([#2054](https://github.com/cybersicilian/exilecraft/issues/2054)).
+
 
 ## by hand, Act 0 (#168)
 

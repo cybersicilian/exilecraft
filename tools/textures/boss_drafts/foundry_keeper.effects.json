@@ -1,13 +1,6 @@
 {
- "_doc": "What each Foundry Keeper clip throws off, on the clip's own clock (anim_fx.py bakes it in; BossFx plays it). The server keeps what lands: the pour's line of flame and its lava, the slam's blow, the throw's projectile, the quench's steam cloud and the blowout's burst (FoundryKeeperEntity). These are the body's own: smoke from the chimney, the crucible slopping as it moves, sparks off the tongs, steam off the quenched iron, the door's glare. Seconds. Points are model pixels from each bone's pivot.",
+ "_doc": "What each Foundry Keeper clip throws off, on the clip's own clock (anim_fx.py bakes it in; BossFx plays it). The server keeps what lands: the pour's line of flame and its lava, the clap's blow, the throw's projectile, the quench's steam cloud, the blowout's six jets, the Mould Torch's jet and the whirligigs (FoundryKeeperEntity). These are the body's own: the crucible slopping and smoking as it moves, sparks off the tongs, steam off the quenched iron, its parting lines splitting before a blowout. It has no chimney or door: those are the Slag Regent's. Seconds. Points are model pixels from each bone's pivot.",
  "points": {
-  "chimney": {
-   "chimney": [
-    0,
-    5,
-    0
-   ]
-  },
   "mouth": {
    "crucible_molten": [
     0,
@@ -22,11 +15,23 @@
     -1
    ]
   },
-  "door": {
-   "door_grate": [
-    4,
+  "chest": {
+   "shell": [
     0,
-    -1
+    12,
+    -4
+   ]
+  },
+  "shoulders": {
+   "left_arm": [
+    0,
+    3,
+    0
+   ],
+   "right_arm": [
+    0,
+    3,
+    0
    ]
   },
   "tongs": {
@@ -47,22 +52,17 @@
     -8,
     0
    ]
+  },
+  "nozzle": {
+   "right_nozzle": [
+    0,
+    -5,
+    0
+   ]
   }
  },
  "clips": {
   "idle": [
-   {
-    "t": [
-     0.0,
-     3.6
-    ],
-    "every": 0.4,
-    "particle": "minecraft:smoke",
-    "from": "chimney",
-    "count": 1,
-    "spread": 0.05,
-    "up": 0.04
-   },
    {
     "t": 2.0,
     "particle": "minecraft:lava",
@@ -81,27 +81,15 @@
     "sound": "minecraft:entity.iron_golem.step",
     "volume": 1.6,
     "pitch": 0.5
-   },
-   {
-    "t": [
-     0.0,
-     1.0
-    ],
-    "every": 0.5,
-    "particle": "minecraft:smoke",
-    "from": "chimney",
-    "count": 2,
-    "spread": 0.05,
-    "up": 0.05
    }
   ],
-  "tong_slam": [
+  "tong_clap": [
    {
     "t": 0.05,
     "sound": "minecraft:block.chain.place",
     "volume": 1.6,
     "pitch": 0.5,
-    "note": "the tongs heave up"
+    "note": "the arms swing wide, jaws grinding open"
    },
    {
     "t": [
@@ -115,39 +103,38 @@
     "spread": 0.15
    },
    {
-    "t": 0.85,
-    "sound": "minecraft:entity.player.attack.sweep",
-    "volume": 2.4,
-    "pitch": 0.45
-   },
-   {
     "t": [
-     0.86,
-     0.94
+     0.74,
+     0.82
     ],
     "every": 0.04,
     "particle": "minecraft:flame",
     "from": "tongs",
     "count": 3,
     "spread": 0.25,
-    "note": "the trail"
+    "note": "the sweep's trail"
+   },
+   {
+    "t": 0.8,
+    "sound": "minecraft:block.anvil.land",
+    "volume": 1.8,
+    "pitch": 1.6,
+    "note": "the jaws meet with a ringing clang"
+   },
+   {
+    "t": 0.8,
+    "particle": "minecraft:crit",
+    "from": "tongs",
+    "count": 12,
+    "speed": 0.35,
+    "spread": 0.2
    },
    {
     "t": 0.95,
     "particle": "minecraft:lava",
     "from": "mouth",
-    "count": 3,
+    "count": 2,
     "note": "the crucible slops"
-   },
-   {
-    "t": 0.95,
-    "particle": "minecraft:crit",
-    "from": "tongs",
-    "ground": 1,
-    "ring": 0.8,
-    "count": 14,
-    "speed": 0.3,
-    "up": 0.1
    }
   ],
   "pour": [
@@ -244,12 +231,13 @@
      0.0,
      1.0
     ],
-    "every": 0.2,
-    "particle": "minecraft:large_smoke",
-    "from": "chimney",
+    "every": 0.15,
+    "particle": "minecraft:cloud",
+    "from": "shoulders",
     "count": 2,
-    "spread": 0.1,
-    "up": 0.08
+    "spread": 0.3,
+    "up": 0.1,
+    "note": "steam off the iron"
    },
    {
     "t": 0.12,
@@ -276,8 +264,9 @@
     ],
     "every": 0.1,
     "particle": "minecraft:lava",
-    "from": "door",
-    "count": 1
+    "from": "chest",
+    "count": 1,
+    "note": "its parting lines split"
    },
    {
     "t": [
@@ -286,46 +275,42 @@
     ],
     "every": 0.05,
     "particle": "minecraft:flame",
-    "from": "door",
+    "from": "shoulders",
     "count": 2,
     "spread": 0.15,
-    "note": "the open door's glare"
+    "note": "white heat bleeding from the seams"
    },
    {
     "t": 0.75,
-    "sound": "minecraft:block.iron_door.open",
+    "sound": "minecraft:entity.iron_golem.damage",
     "volume": 2.0,
-    "pitch": 0.5
+    "pitch": 0.5,
+    "note": "the iron splitting"
    },
    {
     "t": 2.0,
     "particle": "minecraft:flame",
-    "from": "door",
-    "count": 40,
-    "speed": 0.4,
-    "dir": [
-     0,
-     0,
-     -1
-    ],
-    "note": "the burst out of the door"
+    "from": "chest",
+    "count": 30,
+    "speed": 0.35,
+    "note": "the jets leave its feet along the six lines (the server's)"
    },
    {
     "t": 2.4,
-    "sound": "minecraft:block.iron_door.close",
-    "volume": 2.0,
-    "pitch": 0.5
+    "sound": "minecraft:block.lava.extinguish",
+    "volume": 1.6,
+    "pitch": 0.6
    }
   ],
   "summon": [
    {
     "t": 4.0,
     "particle": "minecraft:large_smoke",
-    "from": "chimney",
-    "count": 12,
-    "spread": 0.1,
-    "up": 0.15,
-    "note": "the chimney coughs as it wakes"
+    "from": "mouth",
+    "count": 8,
+    "spread": 0.15,
+    "up": 0.12,
+    "note": "the crucible flares as it wakes"
    },
    {
     "t": 4.0,
@@ -340,10 +325,10 @@
     ],
     "every": 1.0,
     "particle": "minecraft:smoke",
-    "from": "chimney",
-    "count": 2,
-    "spread": 0.05,
-    "up": 0.05
+    "from": "mouth",
+    "count": 1,
+    "spread": 0.1,
+    "up": 0.04
    },
    {
     "t": 9.5,
@@ -378,6 +363,93 @@
     "sound": "minecraft:block.anvil.land",
     "volume": 2.0,
     "pitch": 0.4
+   }
+  ],
+  "flame_arm": [
+   {
+    "t": 0.1,
+    "sound": "minecraft:block.piston.extend",
+    "volume": 1.6,
+    "pitch": 0.6,
+    "note": "the jaws peel open and the nozzle slides out"
+   },
+   {
+    "t": [
+     0.6,
+     0.95
+    ],
+    "every": 0.1,
+    "particle": "minecraft:small_flame",
+    "from": "nozzle",
+    "count": 1,
+    "spread": 0.05,
+    "note": "the pilot sputters"
+   },
+   {
+    "t": 0.95,
+    "sound": "minecraft:item.firecharge.use",
+    "volume": 1.6,
+    "pitch": 0.8,
+    "note": "the pilot catches"
+   },
+   {
+    "t": [
+     1.0,
+     3.5
+    ],
+    "every": 0.2,
+    "particle": "minecraft:smoke",
+    "from": "nozzle",
+    "count": 1,
+    "spread": 0.1,
+    "up": 0.04,
+    "note": "smoke off the nozzle; the jet itself is the server's"
+   },
+   {
+    "t": 3.55,
+    "sound": "minecraft:block.fire.extinguish",
+    "volume": 1.2,
+    "pitch": 1.2
+   },
+   {
+    "t": 3.8,
+    "sound": "minecraft:block.piston.contract",
+    "volume": 1.4,
+    "pitch": 0.6,
+    "note": "the nozzle withdraws"
+   }
+  ],
+  "whirligig": [
+   {
+    "t": 0.35,
+    "sound": "minecraft:block.lava.pop",
+    "volume": 1.6,
+    "pitch": 0.7,
+    "note": "the right tongs dip into the crucible"
+   },
+   {
+    "t": [
+     0.3,
+     0.6
+    ],
+    "every": 0.1,
+    "particle": "minecraft:lava",
+    "from": "mouth",
+    "count": 1
+   },
+   {
+    "t": 0.8,
+    "sound": "minecraft:entity.player.attack.sweep",
+    "volume": 2.0,
+    "pitch": 0.8,
+    "note": "the whip overhead; the rotors and their whistle are the server's"
+   },
+   {
+    "t": 0.8,
+    "particle": "minecraft:lava",
+    "from": "mouth",
+    "count": 6,
+    "note": "the crucible spits"
    }
   ]
  }

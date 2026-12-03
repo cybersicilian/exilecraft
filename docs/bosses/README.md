@@ -29,7 +29,7 @@ Status: **built** = a fight exists in `mods/exile-frontier/.../boss/` (models on
 | 2 | The Splinter Matriarch | drafted (#13) | Unstring her: snap web pegs to choose her lanes, snap her strand to drop her | Ink-violet crystal spider, 5 blocks, multipart | [03](03-splinter-matriarch.md) |
 | 2 *side* | The Thrummother | drafted (#53) | Read her dance: spoke and buzz count say where the swarm lands | Comb-crusted queen bee, 5.4 blocks long | [04](04-thrummother.md) |
 | 3 | The Mossback Engine | drafted (#13); model built | Lead its burrow: plough out the cogvines and break it on the piers' footings | Create-cased brass pill bug, 6.1 blocks, that curls into a drill wheel and tunnels | [05](05-mossback-engine.md) |
-| 4 | The Foundry Keeper | built | Quench it: lure it white-hot under a sluice | Cast-iron furnace on legs, 3.6 blocks | [06](06-foundry-keeper.md) |
+| 4 | The Foundry Keeper | built | Quench it: lure it white-hot under a sluice | Tall grey cast-iron caster carrying a fireclay crucible, 4.1 blocks | [06](06-foundry-keeper.md) |
 | 5 | The Slag Regent | built | Choke its draught: crank the four flue dampers shut | Walking blast furnace, 4.4 blocks | [07](07-slag-regent.md) |
 | 5 | The Gale Orrery | built | Find the lee: put something solid between you and the gust | Brass armillary sphere, 6.5 blocks, detachable ring | [08](08-gale-orrery.md) |
 | 6 | The Warden | new (vanilla rework) | Pass the noise: choose who is loud and who is silent | Vanilla Warden rig at 1.25, bone plates, Echo Heart | [09](09-warden.md) |
@@ -51,7 +51,7 @@ Status: **built** = a fight exists in `mods/exile-frontier/.../boss/` (models on
 
 ## Cross-boss review
 
-### Collisions and breaks (all thirteen fixes are applied in the plans; this is the record)
+### Collisions and breaks (all fourteen fixes are applied in the plans; this is the record)
 
 | Plan to change | What collides or breaks | Fix |
 | --- | --- | --- |
@@ -67,6 +67,7 @@ Status: **built** = a fight exists in `mods/exile-frontier/.../boss/` (models on
 | [18 Arc Tyrant](18-arc-tyrant.md) | **Set piece.** The Grand Earthing ends with the throne spire toppling along a shadow lane into a wall that reroutes the arena. That is the Dragon's Sky Breaks (pillars fall along drawn lanes into ridges), and it comes just before the Hollow Star's falling face. | Keep the latch run, the six-spire earthing and the 48-block fall. Drop the topple: the throne stands, and its crown and the six spires go dark for the x2 window. |
 | [09 Warden](09-warden.md) | **Names.** "The Hush" is also the Ring's attack, with a different answer (Ring: stay grounded; Warden: stay still). "Echo Marks" and "Echo Step" collide with the Echoes in Afterlight. | Rename them, e.g. the Listen, Sound Marks, Sound Step. Echo Heart stays, because the roster names it. |
 | [12 Gleam Consort](12-gleam-consort.md) | **Names, stale question.** "Starfall dive" is the Echoes' Starfall Dive, and the Echo is literally a star. Q3 assumes the Ooze Regent does not engulf. Its plan does go inside, but voluntarily and with no hold, so the two stand together. | Rename the dive (e.g. Plunge). Rewrite Q3, or drop it. |
+| [06 Foundry Keeper](06-foundry-keeper.md) (Ian, 2026-12-03: "a bit more distinct from the Slag Regent") | **Look and attacks.** Both were hunched blackened-iron furnaces with a glowing chest door, a chimney and cobalt bands. Tong Slam was the Maul Slam (a mark ahead, step aside), the Blowout a disc you ran out of like the Backdraft, the Great Casting's moat the Tapping's run, and the Dissonant Leaking Trail the Slag Trail. | The Regent is the fire, the Keeper the hand. The Keeper becomes a tall, upright grey cast-iron caster with copper fittings, carrying a fireclay crucible, its whole iron skin glowing with heat. Tong Clap (an arc you hug inside) replaces the slam; the Blowout jets along six lines you stand between; the moat and the Leaking Trail are cut. Verb, sluices and the Great Casting stay. |
 | [14 Cannon Walker](14-cannon-walker.md) | **Moot question.** Q3 (Erg or Barrens) is already settled by `docs/inspiration/2026-11-29-acts-5-onward.md`: Loom under the Stonewood Barrens, Walker at the Erg's edge, Abbot under the Tusk Steppe. | Drop Q3. |
 
 ### Checked and left alone
