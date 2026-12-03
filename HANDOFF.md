@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 20:22 MST, by claude-code: Ziggurat first boot (#1556, closed): ZigguratGameTest 3/3 pass (the wall check read baseY before the plinth was sited). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 20:52 MST, by local-agent-mode-eng-journal: The Welkin's cloud banks (chunk-wide boxes round tall chunks) are replaced by one cloud layer: its underside at 256 over the whole overworld sky, broken over the lowlands, closed over and round every mountain that reach… Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -66,6 +66,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 2026-12-02: **Species HUD bodies** ([#1759](https://github.com/cybersicilian/exilecraft/issues/1759)): the crown figure uses six part masks generated from the Ledger species plans, with health and treatment marks per part. Generator checks and missing-figure failure pass. Core build is blocked by sandbox denial of the machine-wide build queue; the client and GUI scales 2–4 remain unverified. Keep #1759 open until compiled and checked in game.
 
+2026-12-02: **The Welkin's cloud layer: one layer, a see-through crossing** ([#1887](https://github.com/cybersicilian/exilecraft/issues/1887); Ian: "The top of tall mountains have a cloud skybox around them", then by card "Just have a robust cloud layer, with a see-through seam occluded by clouds"). The chunk-wide cloud banks round tall chunks are gone. The overworld draws one layer's underside at 256 over the whole sky: broken over the lowlands (about two thirds cloud), closed over and round every mountain that reaches it (`CloudCover`). Inside the cloud you see 18 blocks, not a whiteout, and the fog always ends short of where either world stops (`DeckRules.fog`). The crossing moved to mid-band: up at 293, down below 290 (were 280 and 272). The Welkin's floor is unchanged, so no new world is needed. Compiled; the sky unit tests pass (23, `CloudCoverTest` new). Not seen in a client: [#1606](https://github.com/cybersicilian/exilecraft/issues/1606). Follow-up [#1888](https://github.com/cybersicilian/exilecraft/issues/1888): the two worlds' copies of 272-320 may differ in ground, now visible at the crossing. Design: `docs/welkin.md` § The cloud layer.
+
 2026-12-02: **Process cards**: spatial first-encounter hints compiled; client check [#1884](https://github.com/cybersicilian/exilecraft/issues/1884), remaining hints [#1885](https://github.com/cybersicilian/exilecraft/issues/1885). Details in [pack state](docs/handoff/pack-state/98-capitals-loot-2026-12-02.md).
 
 2026-12-02: **Ziggurat first boot**: GameTests pass and Lens tour complete; hand play [#1886](https://github.com/cybersicilian/exilecraft/issues/1886). Details in [pack state](docs/handoff/pack-state/98-capitals-loot-2026-12-02.md).
@@ -76,16 +78,9 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 2026-12-02: **Monster Expansion hunts remain open** ([#1472](https://github.com/cybersicilian/exilecraft/issues/1472)): five bestiary entries have fighting advice; [the plan](docs/progression/monster-hunts-1472.md) tracks charts, remedies, cooperative bounties and Ledger nodes. Upstream hunts remain available; no client acceptance.
 
-2026-12-02: **World boards: search, recipe slip, seen by others** ([#1874](https://github.com/cybersicilian/exilecraft/issues/1874); Ian: "we need a search bar and the ability to preview recipes in a side panel (and this should up to other players)"). Use a board's plate and type to narrow it; a pointed card holds up its recipe slip beside the rack (its shape, the kinds in reach, the missing one in shade, what comes out), built on the server with each card (Core `ui/board/BoardSide`); everyone within 24 blocks sees the board as its owner does (`ui/board/BoardRelay`, client `BoardMirrors`). Core built with tests; not seen in a client. docs/feedback.md § Choosing from many things.
-
-2026-12-02: **Wild bee nests redrawn** ([#1876](https://github.com/cybersicilian/exilecraft/issues/1876); Ian: "Complicated Bees bees nests need an aesthetic pass"). The mod dyed its one nest cube whole in each species' neon colour. Now Core ships a two-layer model over it: an untinted shell (papery scales, comb top, rooty mud) under a grey wax layer (comb, entrance lip, drips) with `tintindex 1`, so only the wax takes the species colour; the eight wild species get muted nest colours in `exile-progression`'s species overrides. Core now loads after Complicated Bees (`neoforge.mods.toml`; no ordering cycle). `tools/textures/bee_nests.py`, sheet `docs/art/bee-nests.png`. Not seen in a client: [#1877](https://github.com/cybersicilian/exilecraft/issues/1877).
-
-2026-12-02: **Ziggurat legendary loot** ([#1558](https://github.com/cybersicilian/exilecraft/issues/1558)): bands 6–9 and apex roll graded Divine prefabs at 3%, 5%, 8%, 12%, 20%. JSON parses and existing expected direct coin payouts rise by band; compile and runtime loot verification remain open because the sandbox denied the shared build queue cache.
-2026-12-02: **Coins for staff; creative pays no coin costs** (ecb81120; Ian: "We need a command to add coins, and coin costs should be ignored in creative"). `/exile coins add <amount> [garnet|topaz|sapphire|diamond] [<targets>]` (ops, Core `purse/PurseCommand`). In creative `Purse.pay`/`take` take nothing and `Purse.spendable` has no limit, so shops, fees, fines, vendors and tolls are free; `Purse.refund` hands back a payment except in creative (law/ bribes: [#1872](https://github.com/cybersicilian/exilecraft/issues/1872)). Core built with tests; not seen in a client.
-
 Still true from the entries moved below: cut-id pruning is off (`unload.json` `enabled: []`) until [#1297](https://github.com/cybersicilian/exilecraft/issues/1297)'s keep list is booted, and 103 issues whose code is on `main` wait on a boot ([#1506](https://github.com/cybersicilian/exilecraft/issues/1506)).
 
-**Older entries of 1 and 2 Dec, a file per pass:** parts 21 to 97 of [docs/handoff/pack-state/](docs/handoff/pack-state/), newest last; `grep -rn <word> docs/handoff/pack-state/` finds one.
+**Older entries of 1 and 2 Dec, a file per pass:** parts 21 to 98 of [docs/handoff/pack-state/](docs/handoff/pack-state/), newest last; `grep -rn <word> docs/handoff/pack-state/` finds one.
 
 **Systems built earlier, waiting on a client look:** skills, meals, coins and shops, townsfolk, invasions, the Resonant Art, turrets, weather, irrigation, wires and the aesthetic pass; the list with its issues is in [docs/handoff/systems-awaiting-client-look.md](docs/handoff/systems-awaiting-client-look.md).
 
@@ -270,7 +265,9 @@ Older backlog (8 GB and performance, Lantern, pruning, Wake Hall, factory and po
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- **2026-12-02 20:22 MST** · claude-code · `h-e3e39f` — Ziggurat first boot (#1556, closed): GameTests 3/3, Lens tour floors 1-4. **Issues:** opened #1886; closed #1556.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-02 20:52 MST** · local-agent-mode-eng-journal · `h-2d5838` — The Welkin's cloud banks (chunk-wide boxes round tall chunks) are replaced by one cloud layer: its underside at 256 over the whole overworld sky, broken over the lowlands, closed over and round every mountain that reaches it (CloudCover, with a proved reach). **Next:** #1606: one client look at the layer from the lowlands, a climb through the crossing up and down, and the sea from above (Sodium and Iris). **Issues:** opened #1887, #1888; closed #1887.
+- **2026-12-02 20:22 MST** · claude-code · `h-e3e39f` — Ziggurat first boot (#1556, closed): ZigguratGameTest 3/3 pass (the wall check read baseY before the plinth was sited). **Issues:** opened #1886; closed #1556.
 - **2026-12-02 20:16 MST** · local-agent-mode-eng-journal · `h-a47c33` — Diegetic processes teach themselves once on a dusk card standing in the world, seen by everyone within 24 blocks (283a662a, c7323cce): "tooltip": true hints, HintTip packet, HintCards client renderer, new look and exile_core:board triggers; 34 process hints a… **Next:** #1884: one client look (with a second player) at the cards, tune size and height. **Issues:** opened #1884, #1885.
 - **2026-12-02 19:58 MST** · local-agent-mode-eng-journal · `h-34da19` — FPS pass across every graphics profile (3823b55e). **Next:** #1332: measure with perf.json when boots return, with a night stop (#1883). **Issues:** opened #1880, #1881, #1882, #1883; closed #1840.
 - **2026-12-02 19:46 MST** · local-agent-mode-eng-journal · `h-e7bc37` — World boards get a search on the plate, a recipe slip beside the card rack, and are seen by everyone near (6e1a9d67, #1874). **Next:** #1874 client look with two players (one game slot): search, slip at stump/workshop/Cook's Table, the shared view; fold it into #1737's look. **Issues:** opened #1874.

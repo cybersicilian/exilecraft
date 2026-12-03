@@ -1,9 +1,9 @@
 package com.cybersicilian.exile_wilderness.client.sky;
 
 import com.cybersicilian.exile_wilderness.ExileWilderness;
+import com.cybersicilian.exile_wilderness.world.sky.CloudCover;
 import com.cybersicilian.exile_wilderness.world.sky.DeckRules;
 import com.cybersicilian.exile_wilderness.world.sky.Welkin;
-import it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import it.unimi.dsi.fastutil.longs.LongSet;
 import net.minecraft.client.Minecraft;
@@ -19,23 +19,34 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.level.ChunkEvent;
 
 /**
- * Where the overworld's cloud banks stand (docs/welkin.md, "The cloud deck"): over every loaded chunk whose ground
- * reaches the deck, and {@link #MARGIN} chunks round it. Elsewhere the sky stays open. The set is the client's own,
- * kept from chunk loads. Only ground counts: an island, a skyland or a tower that reaches the deck gathers no cloud.
- * Each bank chunk counts the tall chunks it lies round, so a load or unload changes 25 counts, not the whole set.
+ * Where the overworld's mountains reach the cloud layer (docs/welkin.md, "The cloud layer"): every loaded chunk whose
+ * ground stands at the layer's underside or higher. The layer is closed over them and round them
+ * ({@link CloudCover#reach}). The set is the client's own, kept from chunk loads. Only ground counts: an island, a
+ * skyland or a tower that reaches the layer closes no cloud round it.
  */
 @EventBusSubscriber(modid = ExileWilderness.MODID, value = Dist.CLIENT)
 public final class DeckFootprint {
-    /** Chunks of cloud round each chunk that reaches the deck. */
-    static final int MARGIN = 2;
     private static final LongSet TALL = new LongOpenHashSet();
-    /** Bank chunk to the number of tall chunks it lies round; the banks are its keys. */
-    private static final Long2IntOpenHashMap COVER = new Long2IntOpenHashMap();
     private static LevelAccessor level;
-    /** Bumped whenever the banks change, so the deck knows to rebuild its mesh. */
+    /** Bumped whenever the set changes, so the distances are worked out again. */
     private static int version;
+    private static Distances cached;
 
     private DeckFootprint() {
+    }
+
+    /** Blocks from a point to the nearest chunk reaching the layer, worked out on a grid of chunks round a centre. */
+    record Distances(int version, int centreX, int centreZ, int half, float[] chunks) {
+        /** Never more than the true distance from (x, z) to the nearest block of a tall chunk; +inf if none is near. */
+        float blocks(double x, double z) {
+            int i = (int) Math.floor(x / 16) - centreX + half;
+            int j = (int) Math.floor(z / 16) - centreZ + half;
+            int size = 2 * half + 1;
+            if (i < 0 || j < 0 || i >= size || j >= size) {
+                return Float.POSITIVE_INFINITY;
+            }
+            return CloudCover.blocksApart(chunks[i * size + j]);
+        }
     }
 
     @SubscribeEvent
@@ -44,9 +55,8 @@ public final class DeckFootprint {
             return;
         }
         follow(event.getLevel());
-        long key = event.getChunk().getPos().toLong();
-        if (reachesDeck(event.getChunk()) && TALL.add(key)) {
-            cover(key, 1);
+        if (reachesDeck(event.getChunk()) && TALL.add(event.getChunk().getPos().toLong())) {
+            version++;
         }
     }
 
@@ -54,44 +64,43 @@ public final class DeckFootprint {
     static void onUnload(ChunkEvent.Unload event) {
         long key = event.getChunk().getPos().toLong();
         if (event.getLevel().isClientSide() && event.getLevel() == level && TALL.remove(key)) {
-            cover(key, -1);
+            version++;
         }
     }
 
-    /** Chunks under cloud: the tall ones and their margin. */
-    static LongSet banks() {
-        Minecraft mc = Minecraft.getInstance();
-        if (mc.level != level) {
-            follow(mc.level);
-        }
-        return COVER.keySet();
-    }
-
-    /** Changes whenever {@link #banks} does. */
+    /** Changes whenever the tall chunks do. */
     static int version() {
+        follow(Minecraft.getInstance().level);
         return version;
     }
 
-    /** Counts a tall chunk in ({@code by} 1) or out (-1) of every bank chunk round it. */
-    private static void cover(long tall, int by) {
-        int cx = ChunkPos.getX(tall);
-        int cz = ChunkPos.getZ(tall);
-        for (int dx = -MARGIN; dx <= MARGIN; dx++) {
-            for (int dz = -MARGIN; dz <= MARGIN; dz++) {
-                long bank = ChunkPos.asLong(cx + dx, cz + dz);
-                if (COVER.addTo(bank, by) + by <= 0) {
-                    COVER.remove(bank);
-                }
-            }
+    /** The distances on a grid of {@code half} chunks each way round chunk (cx, cz); kept until anything changes. */
+    static Distances distances(int cx, int cz, int half) {
+        int now = version();
+        Distances d = cached;
+        if (d != null && d.version == now && d.centreX == cx && d.centreZ == cz && d.half == half) {
+            return d;
         }
-        version++;
+        int size = 2 * half + 1;
+        boolean[] tall = new boolean[size * size];
+        TALL.forEach((long key) -> {
+            int i = ChunkPos.getX(key) - cx + half;
+            int j = ChunkPos.getZ(key) - cz + half;
+            if (i >= 0 && j >= 0 && i < size && j < size) {
+                tall[i * size + j] = true;
+            }
+        });
+        float[] out = new float[size * size];
+        CloudCover.distances(tall, size, out);
+        cached = new Distances(now, cx, cz, half, out);
+        return cached;
     }
 
     private static void follow(LevelAccessor now) {
         if (now != level) {
             level = now;
             TALL.clear();
-            COVER.clear();
+            cached = null;
             version++;
         }
     }
@@ -100,7 +109,7 @@ public final class DeckFootprint {
         return accessor instanceof Level l && l.dimension() == Level.OVERWORLD;
     }
 
-    /** Whether the chunk's ground stands at the deck's underside or higher: a column in 16 followed down. */
+    /** Whether the chunk's ground stands at the layer's underside or higher: a column in 16 followed down. */
     private static boolean reachesDeck(ChunkAccess chunk) {
         int top = chunk.getHighestFilledSectionIndex();
         if (top < 0 || chunk.getSectionYFromSectionIndex(top) * 16 + 15 < Welkin.DECK_BASE) {

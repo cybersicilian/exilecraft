@@ -4,7 +4,8 @@ Ian, 2026-12-01: "I would like mountains of a certain size to peak through a clo
 much taller than the world would typically allow - able to fly up there, and to get to the aether; you have to build
 your portal up there", then "(so the "cloud layer" would be a separate dimension below the aether)".
 
-Status: **built, not yet seen in a client** (epic #1610; open work in § Open work). Ian's words are the calls; everything else is a
+Status: **built, not yet seen in a client** (epic #1610; open work in § Open work). The cloud layer and see-through
+crossing replaced the cloud banks on 2026-12-02 (#1887). Ian's words are the calls; everything else is a
 default (README rule 10) recorded in `docs/progression/DESIGN-CALLS.md` ("The Welkin").
 
 ## The sky's layers
@@ -14,36 +15,51 @@ The layered globe (`docs/globe.md`) stacks dimensions under the overworld. The W
 | Layer | Dimension | Heights | How you cross |
 |---|---|---|---|
 | Aether | `aether:the_aether` | Aether's own | Up: an Aether portal, lit only in the Welkin. Down: the portal, or fall out of the Aether |
-| Cloud layer | **the Welkin** (`exile_wilderness:welkin`) | 272 to 1,295 | Down: fall below 272 |
-| Crust | overworld | -64 to 320 | Up: rise to 280 by any means |
+| Cloud layer | **the Welkin** (`exile_wilderness:welkin`) | 272 to 1,295 | Down: fall below 290 |
+| Crust | overworld | -64 to 320 | Up: rise to 293 by any means |
 
 The Welkin has the same x, z and y as the overworld (1:1, no offset), so F3 shows true altitude all the way up. The
 world's build limit is still 320. Above it, the Welkin carries the mountains on for another thousand blocks.
 
-## The cloud deck
+## The cloud layer
 
-The two dimensions meet inside a bank of cloud that hides the seam from both sides.
+Ian, 2026-12-02, on the first look: "The top of tall mountains have a cloud skybox around them - I would ideally
+actually like it to be the immersive portals type dimension", then, by card: "Just have a robust cloud layer, with a
+see-through seam occluded by clouds". So the two dimensions meet inside one cloud layer over the whole world, and you
+see through the seam: inside the cloud there is fog, never a whiteout, and the terrain goes on in sight across the
+crossing. The cloud hides only where each world stops.
 
-- **From below** (overworld): cloud banks stand from **256** up past the top of the world, over every chunk whose
-  ground reaches 256 and two chunks round it, so a great mountain runs up into cloud and vanishes. Only ground counts:
-  a column is followed 128 blocks down, and an island, a skyland or a tower that reaches 256 gathers no cloud (the
-  banks are boxes a chunk wide, and stood round floating islands as walls). Elsewhere the sky stays open: there is no
-  global ceiling, and the sun still shines on the lowlands. Climbing or flying into the deck, the fog closes evenly
-  from 240 and is a whiteout by 270.
-- **The crossing**: anything that rises to **280** in the overworld is moved to the Welkin at the same x, y, z, with its
-  speed, heading, fall distance and riders. Anything that falls below **272** in the Welkin is moved back the same way.
-  The 8 blocks between are the hysteresis, so nothing flickers between the two. The terrain screen does not open inside
-  the deck (`client/sky/DeckCrossingScreen`), so held keys stay held, and the far side's chunks round a player are made
-  ready from 240 up and from 320 down (`SkyCrossing.ready`).
-- **From above** (Welkin): the deck's top is a sea of cloud at **296**. It is a whiteout up to 298, past the sheet,
-  and clears by 320, so nobody sees the sheet edge on or the Welkin's floor.
+- **From below** (overworld): the layer's underside stands at **256** over the whole sky, about two thirds cloud over
+  the lowlands, broken by a slow noise that drifts east, so the sun still comes through (`CloudCover.broken`). Over
+  every chunk whose ground reaches 256, and far enough round it, the layer is **closed**: no line of sight from under
+  it passes beside a mountain to where the overworld stops at 320 (`CloudCover.reach`: 0.8 of the render distance
+  plus a chunk, 170 blocks at 12 chunks, thinning into the broken layer over 96 more). Only ground counts: a column is
+  followed 128 blocks down, and an island, a skyland or a tower that reaches 256 closes no cloud. The underside is
+  darker where the cloud is thick and curls up a few blocks where it thins. Climbing toward it the fog closes from 240,
+  and the underside fades out over the last 6 blocks under it, so you rise into the cloud rather than through a sheet.
+- **Inside the cloud** (both dimensions): you see **18 blocks** (`DeckRules.IN_CLOUD`). The overworld stops at 320
+  and the Welkin at its floor, 272; the fog always ends 2 blocks short of either (`DeckRules.fog`), so their edges
+  are never in sight, a fast flyer's overshoot included.
+- **The crossing**: anything that rises to **293** in the overworld is moved to the Welkin at the same x, y, z, with its
+  speed, heading, fall distance and riders. Anything that falls below **290** in the Welkin is moved back the same way.
+  Both lie in the middle of the band where the two worlds hold the same terrain (272 to 320) and under the sea's top,
+  so you cross in cloud on both sides with the same slope around you. The 3 blocks between are the hysteresis, so
+  nothing flickers between the two. The terrain screen does not open in the cloud (`client/sky/DeckCrossingScreen`,
+  240 to 320, so held keys stay held), and the far side's chunks round a player are made ready from 240 up and from
+  320 down (`SkyCrossing.ready`).
+- **From above** (Welkin): the layer's top is a sea of cloud at **296**, closed to the horizon. Rising out of the
+  cloud the sea fades in over the first 6 blocks above it, and the fog clears by 320.
+
+The layer is broken from below and closed from above. Each side sees only its own face, so nobody sees the two
+disagree; from above, a break would look down on the Welkin's empty floor.
 
 **Why the walk is seamless.** The Welkin's terrain is the overworld's own: when the overworld loads, Exile Wilderness
 wires its noise once, and the Welkin adopts the same router and climate sampler. A slope at y 275 is the same slope
 in both dimensions, so you walk up through the cloud and keep walking. Above the overworld's top (320) the same
 function simply carries on.
 
-**Built things don't carry across.** A tower built in the overworld stops at the seam. A player who crosses while
+**Built things don't carry across.** A tower built in the overworld stops at the seam, and with the cloud see-through
+you can see that within 18 blocks of the crossing. A player who crosses while
 standing or jumping off something finds its top 3x3 rebuilt in packed snow on the other side (only where that side is
 air), so a tower or stair can go on from there. Snow is the deck's own block, so the pad duplicates nothing of value.
 
@@ -271,7 +287,7 @@ Many roads, no keys (README rule 13): the only test is altitude.
 
 - **Climb** a piercing mountain. ParCool helps; the last stretch is steep.
 - **Fly**: a jetpack, an elytra, a paraglider on a strong updraft. Crossing keeps your speed.
-- **Build** a tower to 280 and go on from the packed-snow pad.
+- **Build** a tower to 293 and go on from the packed-snow pad.
 
 ## Gotchas
 
@@ -282,7 +298,10 @@ Many roads, no keys (README rule 13): the only test is altitude.
   (#1607).
 - The lift changes overworld terrain above 240 in **new chunks only**. An existing world shows a seam where old high
   ground meets newly generated chunks; start a new world.
-- Blocks placed in the 8-block hysteresis band are not mirrored; only the crossing pad carries anything over.
+- Blocks placed in the band both worlds hold (272 to 320) are not mirrored; only the crossing pad carries anything
+  over. With the cloud see-through, a difference there shows within 18 blocks of the crossing (#1888).
+- The layer is broken from below and closed from above (§ The cloud layer). A flyer who comes down through the sea
+  over the lowlands may find a break overhead once under the layer.
 - A waterfall in the Welkin stops in the air after its drop, so a long fall a player builds there (a water ladder
   down a cliff) stops too. `falls.max_drop` in `sky/welkin.json` lengthens it.
 - WS&T forms storms round players in the overworld only, so with nobody below, few storms show on the sea.
@@ -294,7 +313,9 @@ Many roads, no keys (README rule 13): the only test is altitude.
 
 ## Open work
 
-- #1606: look at the deck, the crossing and the Aether portal in a client (Sodium and Iris), run the survey, tune.
+- #1606: look at the cloud layer, the crossing and the Aether portal in a client (Sodium and Iris), run the survey,
+  tune.
+- #1888: make the two copies of the crossing band look the same, now the cloud is see-through.
 - #1609: cross without the loading screen (with #1572).
 - #1607: airships and contraptions across the deck.
 - #1672: summits, Welkin life and Welkin weather in a client: where cairns and storm-watches stand, their names and
@@ -307,10 +328,11 @@ Many roads, no keys (README rule 13): the only test is altitude.
 Exile Wilderness: `world/sky/` (the Welkin's key and heights, `Lift` and `Uplift`, `SkyWiring` for the noise,
 `WelkinGenerator`, `SkyCrossing`, `WelkinCommands`, `WelkinGameTest`), `world/noise/NoiseRewiring` (wrapping
 registered density functions while a level's noise is built, shared with the Boundary Seas' `SeaWiring`),
-`client/sky/` (`CloudDeck`, `DeckMesh`, `DeckFootprint`, `WelkinEffects`, `SeaWeather`), `world/sky/Falls` and `FallFoot`
+`DeckRules` and `CloudCover` (the layer's fog and cover, pure), `client/sky/` (`CloudDeck`, `DeckMesh`, `DeckFootprint`,
+`DeckCrossingScreen`, `WelkinEffects`, `SeaWeather`), `world/sky/Falls` and `FallFoot`
 with `mixin/FallEndMixin` and `FallMistMixin` (waterfalls end in the air). Data: `data/exile_wilderness/` `dimension`,
 `dimension_type`, `worldgen/noise_settings` and `worldgen/biome` `welkin.json`, `sky/welkin.json`,
-`tags/entity_type/below_the_clouds.json`. Unit test: `LiftTest`.
+`tags/entity_type/below_the_clouds.json`. Unit tests: `LiftTest`, `DeckRulesTest`, `CloudCoverTest`.
 
 Thin air and storms: `exile/exposure/thin_air.json` (Wilderness data; Core's `Area` counts its altitude bands, Core's
 `SicknessSources.shielding` spends a backtank's air, registered in `compat/CreateCompat`, the draught in
