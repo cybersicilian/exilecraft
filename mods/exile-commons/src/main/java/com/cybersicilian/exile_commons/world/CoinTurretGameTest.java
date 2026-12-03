@@ -28,20 +28,22 @@ public final class CoinTurretGameTest {
 
     private CoinTurretGameTest() {}
 
-    @GameTest(template = "empty", batch = "commons_coin_turret", timeoutTicks = 200)
+    @GameTest(template = "empty", batch = "commons_coin_turret", timeoutTicks = 400)
     public static void aCoinTurretShootsAHostileAndSpendsItsCoins(GameTestHelper h) {
-        Arena.claim(h, TURRET, (int) Turrets.COIN.range() + 2);
-        h.setBlock(TURRET, DefenseRegistry.COIN_TURRET.get());
-        h.setBlock(CHEST, Blocks.CHEST);
-        ChestBlockEntity chest = (ChestBlockEntity) h.getBlockEntity(CHEST);
-        chest.setItem(0, new ItemStack(CommonsRegistries.GARNET_BEAD.get(), COINS));
-        Spider spider = h.spawn(EntityType.SPIDER, TARGET);
-        spider.setNoAi(true);
-        h.succeedWhen(() -> {
-            h.assertTrue(chest.getItem(0).getCount() < COINS, "the turret drew no coin from the chest");
-            h.assertTrue(spider.getHealth() < spider.getMaxHealth() || !spider.isAlive(), "the spider was not hit");
-            h.setBlock(CHEST, Blocks.AIR); // disarm: a fed turret would go on shooting later tests' mobs
-            h.setBlock(TURRET, Blocks.AIR);
+        Arena.whenLoaded(h, TURRET, new BlockPos(CHEST.getX(), TURRET.getY(), TARGET.getZ()), () -> {
+            Arena.clear(h, TURRET, (int) Turrets.COIN.range() + 2);
+            h.setBlock(TURRET, DefenseRegistry.COIN_TURRET.get());
+            h.setBlock(CHEST, Blocks.CHEST);
+            ChestBlockEntity chest = (ChestBlockEntity) h.getBlockEntity(CHEST);
+            chest.setItem(0, new ItemStack(CommonsRegistries.GARNET_BEAD.get(), COINS));
+            Spider spider = h.spawn(EntityType.SPIDER, TARGET);
+            spider.setNoAi(true);
+            h.succeedWhen(() -> {
+                h.assertTrue(chest.getItem(0).getCount() < COINS, "the turret drew no coin from the chest");
+                h.assertTrue(spider.getHealth() < spider.getMaxHealth() || !spider.isAlive(), "the spider was not hit");
+                h.setBlock(CHEST, Blocks.AIR); // disarm: a fed turret would go on shooting later tests' mobs
+                h.setBlock(TURRET, Blocks.AIR);
+            });
         });
     }
 }
