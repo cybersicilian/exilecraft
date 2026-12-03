@@ -1,5 +1,5 @@
 {
- "_doc": "The Slag Regent's clips as key poses (tools/textures/anim.py). Impact frames match the server's tells (SlagRegentEntity): the maul lands at 0.95 s (SLAM_IMPACT 19 ticks), the stamp's foot at 1.0 s as the ring leaves (WAVE_TELEGRAPH 20), the ladle lets go at 0.6 s (FLING_RELEASE 12), the stoke at 1.0 s (Draught.STOKE_TELL 20), the backdraft at 2.0 s (Draught.BACKDRAFT_TELL 40); the gutter lasts Draught.GUTTER_TICKS (5 s); the summon is 16 beats of B07 (136 bpm) and hits on beats 4 and 14 with the reveal scene. Rotations are GeckoLib's, as tools/textures/geo_preview.py draws them: +X tips a bone's top forward (an arm hanging down swings back), -Y turns its front toward the model file's +x side, -Z rolls toward +x. A clip's \"marks\" are the server's timings, in seconds (beats with bpm) from the cue, for tools/textures/geo_viewer to draw on its timeline (\"ring\": a hit area on the ground, [blocks forward, radius]; \"end\": the body is gone); anim.py ignores them.",
+ "_doc": "The Slag Regent's clips as key poses (tools/textures/anim.py). Impact frames match the server's tells (SlagRegentEntity): the maul lands at 0.95 s (SLAM_IMPACT 19 ticks), the stamp's foot at 1.0 s as the ring leaves (WAVE_TELEGRAPH 20), the ladle lets go at 0.6 s (FLING_RELEASE 12), the stoke at 1.0 s (Draught.STOKE_TELL 20), the backdraft at 2.0 s (Draught.BACKDRAFT_TELL 40); the gutter lasts Draught.GUTTER_TICKS (5 s); the summon is 16 beats of B07 (136 bpm) and hits on beats 4 and 14 with the reveal scene. Rotations are GeckoLib's, as tools/textures/geo_preview.py draws them: +X tips a bone's top forward (an arm hanging down swings back), -Y turns its front toward the model file's +x side, -Z rolls toward +x. A clip's \"marks\" are the server's timings, in seconds (beats with bpm) from the cue, for tools/textures/geo_viewer to draw on its timeline (\"ring\": a hit area on the ground, [blocks forward, radius]; \"end\": the body is gone); anim.py ignores them. The breathe loop's flue stacks speak in a run on each exhale, written by slag_regent_organ.py; the ladle's hang stays out of the loops, whose controllers run after the clips'.",
  "model": "slag_regent",
  "fps": 20,
  "springs": {
@@ -4191,6 +4191,841 @@
        }
       }
      ]
+    },
+    "flue_3": {
+     "period": 3.0,
+     "offset": 1.25,
+     "keys": [
+      {
+       "t": 0,
+       "pose": {
+        "scale": [
+         1,
+         1,
+         1
+        ]
+       }
+      },
+      {
+       "t": 0.18,
+       "ease": "out",
+       "pose": {
+        "scale": [
+         1.08,
+         1.06,
+         1.08
+        ]
+       }
+      },
+      {
+       "t": 0.6,
+       "ease": "in_out",
+       "pose": {
+        "scale": [
+         1,
+         1,
+         1
+        ]
+       }
+      },
+      {
+       "t": 3.0,
+       "ease": "in_out",
+       "pose": {
+        "scale": [
+         1,
+         1,
+         1
+        ]
+       }
+      }
+     ]
+    },
+    "flue_3_rim": {
+     "period": 3.0,
+     "offset": 1.25,
+     "keys": [
+      {
+       "t": 0,
+       "pose": {
+        "scale": [
+         1,
+         1,
+         1
+        ],
+        "position": [
+         0,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "t": 0.18,
+       "ease": "out",
+       "pose": {
+        "scale": [
+         1.2,
+         1.0,
+         1.2
+        ],
+        "position": [
+         0,
+         1.0,
+         0
+        ]
+       }
+      },
+      {
+       "t": 0.6,
+       "ease": "in_out",
+       "pose": {
+        "scale": [
+         1,
+         1,
+         1
+        ],
+        "position": [
+         0,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "t": 3.0,
+       "ease": "in_out",
+       "pose": {
+        "scale": [
+         1,
+         1,
+         1
+        ],
+        "position": [
+         0,
+         0,
+         0
+        ]
+       }
+      }
+     ]
+    },
+    "flue_3_lit": {
+     "period": 3.0,
+     "offset": 1.25,
+     "keys": [
+      {
+       "t": 0,
+       "pose": {
+        "scale": [
+         1,
+         1,
+         1
+        ]
+       }
+      },
+      {
+       "t": 0.18,
+       "ease": "out",
+       "pose": {
+        "scale": [
+         0.85,
+         3.0,
+         0.85
+        ]
+       }
+      },
+      {
+       "t": 0.6,
+       "ease": "in_out",
+       "pose": {
+        "scale": [
+         1,
+         1,
+         1
+        ]
+       }
+      },
+      {
+       "t": 3.0,
+       "ease": "in_out",
+       "pose": {
+        "scale": [
+         1,
+         1,
+         1
+        ]
+       }
+      }
+     ]
+    },
+    "flue_1": {
+     "period": 3.0,
+     "offset": 1.4,
+     "keys": [
+      {
+       "t": 0,
+       "pose": {
+        "scale": [
+         1,
+         1,
+         1
+        ]
+       }
+      },
+      {
+       "t": 0.18,
+       "ease": "out",
+       "pose": {
+        "scale": [
+         1.08,
+         1.06,
+         1.08
+        ]
+       }
+      },
+      {
+       "t": 0.6,
+       "ease": "in_out",
+       "pose": {
+        "scale": [
+         1,
+         1,
+         1
+        ]
+       }
+      },
+      {
+       "t": 3.0,
+       "ease": "in_out",
+       "pose": {
+        "scale": [
+         1,
+         1,
+         1
+        ]
+       }
+      }
+     ]
+    },
+    "flue_1_rim": {
+     "period": 3.0,
+     "offset": 1.4,
+     "keys": [
+      {
+       "t": 0,
+       "pose": {
+        "scale": [
+         1,
+         1,
+         1
+        ],
+        "position": [
+         0,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "t": 0.18,
+       "ease": "out",
+       "pose": {
+        "scale": [
+         1.2,
+         1.0,
+         1.2
+        ],
+        "position": [
+         0,
+         1.0,
+         0
+        ]
+       }
+      },
+      {
+       "t": 0.6,
+       "ease": "in_out",
+       "pose": {
+        "scale": [
+         1,
+         1,
+         1
+        ],
+        "position": [
+         0,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "t": 3.0,
+       "ease": "in_out",
+       "pose": {
+        "scale": [
+         1,
+         1,
+         1
+        ],
+        "position": [
+         0,
+         0,
+         0
+        ]
+       }
+      }
+     ]
+    },
+    "flue_1_lit": {
+     "period": 3.0,
+     "offset": 1.4,
+     "keys": [
+      {
+       "t": 0,
+       "pose": {
+        "scale": [
+         1,
+         1,
+         1
+        ]
+       }
+      },
+      {
+       "t": 0.18,
+       "ease": "out",
+       "pose": {
+        "scale": [
+         0.85,
+         3.0,
+         0.85
+        ]
+       }
+      },
+      {
+       "t": 0.6,
+       "ease": "in_out",
+       "pose": {
+        "scale": [
+         1,
+         1,
+         1
+        ]
+       }
+      },
+      {
+       "t": 3.0,
+       "ease": "in_out",
+       "pose": {
+        "scale": [
+         1,
+         1,
+         1
+        ]
+       }
+      }
+     ]
+    },
+    "flue_centre": {
+     "period": 3.0,
+     "offset": 1.55,
+     "keys": [
+      {
+       "t": 0,
+       "pose": {
+        "scale": [
+         1,
+         1,
+         1
+        ]
+       }
+      },
+      {
+       "t": 0.18,
+       "ease": "out",
+       "pose": {
+        "scale": [
+         1.08,
+         1.06,
+         1.08
+        ]
+       }
+      },
+      {
+       "t": 0.6,
+       "ease": "in_out",
+       "pose": {
+        "scale": [
+         1,
+         1,
+         1
+        ]
+       }
+      },
+      {
+       "t": 3.0,
+       "ease": "in_out",
+       "pose": {
+        "scale": [
+         1,
+         1,
+         1
+        ]
+       }
+      }
+     ]
+    },
+    "flue_centre_rim": {
+     "period": 3.0,
+     "offset": 1.55,
+     "keys": [
+      {
+       "t": 0,
+       "pose": {
+        "scale": [
+         1,
+         1,
+         1
+        ],
+        "position": [
+         0,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "t": 0.18,
+       "ease": "out",
+       "pose": {
+        "scale": [
+         1.2,
+         1.0,
+         1.2
+        ],
+        "position": [
+         0,
+         1.0,
+         0
+        ]
+       }
+      },
+      {
+       "t": 0.6,
+       "ease": "in_out",
+       "pose": {
+        "scale": [
+         1,
+         1,
+         1
+        ],
+        "position": [
+         0,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "t": 3.0,
+       "ease": "in_out",
+       "pose": {
+        "scale": [
+         1,
+         1,
+         1
+        ],
+        "position": [
+         0,
+         0,
+         0
+        ]
+       }
+      }
+     ]
+    },
+    "flue_centre_lit": {
+     "period": 3.0,
+     "offset": 1.55,
+     "keys": [
+      {
+       "t": 0,
+       "pose": {
+        "scale": [
+         1,
+         1,
+         1
+        ]
+       }
+      },
+      {
+       "t": 0.18,
+       "ease": "out",
+       "pose": {
+        "scale": [
+         0.85,
+         3.0,
+         0.85
+        ]
+       }
+      },
+      {
+       "t": 0.6,
+       "ease": "in_out",
+       "pose": {
+        "scale": [
+         1,
+         1,
+         1
+        ]
+       }
+      },
+      {
+       "t": 3.0,
+       "ease": "in_out",
+       "pose": {
+        "scale": [
+         1,
+         1,
+         1
+        ]
+       }
+      }
+     ]
+    },
+    "flue_2": {
+     "period": 3.0,
+     "offset": 1.7,
+     "keys": [
+      {
+       "t": 0,
+       "pose": {
+        "scale": [
+         1,
+         1,
+         1
+        ]
+       }
+      },
+      {
+       "t": 0.18,
+       "ease": "out",
+       "pose": {
+        "scale": [
+         1.08,
+         1.06,
+         1.08
+        ]
+       }
+      },
+      {
+       "t": 0.6,
+       "ease": "in_out",
+       "pose": {
+        "scale": [
+         1,
+         1,
+         1
+        ]
+       }
+      },
+      {
+       "t": 3.0,
+       "ease": "in_out",
+       "pose": {
+        "scale": [
+         1,
+         1,
+         1
+        ]
+       }
+      }
+     ]
+    },
+    "flue_2_rim": {
+     "period": 3.0,
+     "offset": 1.7,
+     "keys": [
+      {
+       "t": 0,
+       "pose": {
+        "scale": [
+         1,
+         1,
+         1
+        ],
+        "position": [
+         0,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "t": 0.18,
+       "ease": "out",
+       "pose": {
+        "scale": [
+         1.2,
+         1.0,
+         1.2
+        ],
+        "position": [
+         0,
+         1.0,
+         0
+        ]
+       }
+      },
+      {
+       "t": 0.6,
+       "ease": "in_out",
+       "pose": {
+        "scale": [
+         1,
+         1,
+         1
+        ],
+        "position": [
+         0,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "t": 3.0,
+       "ease": "in_out",
+       "pose": {
+        "scale": [
+         1,
+         1,
+         1
+        ],
+        "position": [
+         0,
+         0,
+         0
+        ]
+       }
+      }
+     ]
+    },
+    "flue_2_lit": {
+     "period": 3.0,
+     "offset": 1.7,
+     "keys": [
+      {
+       "t": 0,
+       "pose": {
+        "scale": [
+         1,
+         1,
+         1
+        ]
+       }
+      },
+      {
+       "t": 0.18,
+       "ease": "out",
+       "pose": {
+        "scale": [
+         0.85,
+         3.0,
+         0.85
+        ]
+       }
+      },
+      {
+       "t": 0.6,
+       "ease": "in_out",
+       "pose": {
+        "scale": [
+         1,
+         1,
+         1
+        ]
+       }
+      },
+      {
+       "t": 3.0,
+       "ease": "in_out",
+       "pose": {
+        "scale": [
+         1,
+         1,
+         1
+        ]
+       }
+      }
+     ]
+    },
+    "flue_4": {
+     "period": 3.0,
+     "offset": 1.85,
+     "keys": [
+      {
+       "t": 0,
+       "pose": {
+        "scale": [
+         1,
+         1,
+         1
+        ]
+       }
+      },
+      {
+       "t": 0.18,
+       "ease": "out",
+       "pose": {
+        "scale": [
+         1.08,
+         1.06,
+         1.08
+        ]
+       }
+      },
+      {
+       "t": 0.6,
+       "ease": "in_out",
+       "pose": {
+        "scale": [
+         1,
+         1,
+         1
+        ]
+       }
+      },
+      {
+       "t": 3.0,
+       "ease": "in_out",
+       "pose": {
+        "scale": [
+         1,
+         1,
+         1
+        ]
+       }
+      }
+     ]
+    },
+    "flue_4_rim": {
+     "period": 3.0,
+     "offset": 1.85,
+     "keys": [
+      {
+       "t": 0,
+       "pose": {
+        "scale": [
+         1,
+         1,
+         1
+        ],
+        "position": [
+         0,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "t": 0.18,
+       "ease": "out",
+       "pose": {
+        "scale": [
+         1.2,
+         1.0,
+         1.2
+        ],
+        "position": [
+         0,
+         1.0,
+         0
+        ]
+       }
+      },
+      {
+       "t": 0.6,
+       "ease": "in_out",
+       "pose": {
+        "scale": [
+         1,
+         1,
+         1
+        ],
+        "position": [
+         0,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "t": 3.0,
+       "ease": "in_out",
+       "pose": {
+        "scale": [
+         1,
+         1,
+         1
+        ],
+        "position": [
+         0,
+         0,
+         0
+        ]
+       }
+      }
+     ]
+    },
+    "flue_4_lit": {
+     "period": 3.0,
+     "offset": 1.85,
+     "keys": [
+      {
+       "t": 0,
+       "pose": {
+        "scale": [
+         1,
+         1,
+         1
+        ]
+       }
+      },
+      {
+       "t": 0.18,
+       "ease": "out",
+       "pose": {
+        "scale": [
+         0.85,
+         3.0,
+         0.85
+        ]
+       }
+      },
+      {
+       "t": 0.6,
+       "ease": "in_out",
+       "pose": {
+        "scale": [
+         1,
+         1,
+         1
+        ]
+       }
+      },
+      {
+       "t": 3.0,
+       "ease": "in_out",
+       "pose": {
+        "scale": [
+         1,
+         1,
+         1
+        ]
+       }
+      }
+     ]
     }
    }
   }
@@ -4202,7 +5037,8 @@
    "floor": 0.5,
    "except": [
     "ladle_fling",
-    "slag"
+    "slag",
+    "breathe"
    ],
    "grip": 20,
    "soften": 0.15

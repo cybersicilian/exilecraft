@@ -120,7 +120,14 @@ should breathe and pulse with magma"). On each 3 s breath every plate swells 3% 
 while the magma seam under it (`plate_*_heat`, a frame of ember just past the plate's edge) widens and flares to full
 glow, then cools as the plate settles (`SlagRegentGeoModel.glow`, through `BossGeoRenderer.GlowStrength`). As the
 Regent nears the shed (`strain`, 0 at full health to 1 at half) it breathes up to twice as fast and its seams cool
-less between breaths; a broken plate takes its seam with it, so the shed ends the breathing.
+less between breaths; a broken plate takes its seam with it, so the shed ends the breathing. The crown breathes too, on
+past the shed (Ian, 2026-12-03: "the slag regent's 'organ' at the back should be animated too"; the Ledger's "it
+breathes through the stacks"): on each exhale the breath leaves through the five stacks in a run, from the short stack
+on one side up to the tall centre and down the other, each stretching while its cobalt rim lifts and flares and its
+molten mouth wells up out of it in a tongue. A choked stack's mouth is hidden, so a choked stack only strains against
+its damper. `boss_drafts/slag_regent_organ.py` writes these tracks into `breathe`; they key only scale and position, so
+the stacks' springs still sway under them. The ladle's hang stays out of both loops: a loop's controller runs after the
+clips', and the hang baked into `breathe` had held the ladle still in every clip.
 
 **Multipart, on Monster Expansion's parts (Ian, 2026-12-03: "use the monster parts system"; #890).** The Regent is
 a `boss/parts/PartedBoss`: Monster Expansion's part hitboxes ride the GeckoLib model's bones, posed on the server by
