@@ -172,16 +172,21 @@ can read, and still Minecraftesque (box models, pixel art from palette ramps, tw
    state shows or hides, a vane's yaw) and, if it is parted, `BossWear` for its broken zones.
 7. **Damage cracks** (parted bosses; Ian, 2026-12-03: "damage cracks to spider across the models"): `bosses.py`'s
    `CRACKS` names the model's zones (every zone its `BossParts.Spec` has, weak spots too) and the bones the rest of
-   the body cracks from, and `geo_cracks.py` cuts
-   a crack map beside the skin (`<model>_cracks.png`): a fracture network cut in 3D and read onto every face, so a
-   crack runs on across an edge, with each texel's alpha the damage that shows it. In game `BossCracks` draws the model
-   once more through it with its own shader, each bone carrying its own damage (the body's by health, from 90% down
-   to 10%; each zone's by its own hits alone, Ian: "Parts should have individual cracks and crack effects"), eased so
-   new cracks spider out from the old over a second, their tips glinting. Every hit that deepens a zone's cracks chips
-   its debris (`Zone.chips`, else the boss's) with a tick of its crack sound, louder at a third and two thirds; a boss
-   has up to 32 zones (four bits each, two synced longs). Slag and iron split into glowing fissures (`molten`), brass and other metals into dark splits with a lit
-   lip, glass into pale fractures; light, cloud and cloth don't crack. `geo_cracks.py --preview OUT.gif` draws them
-   growing, and the geo viewer's Damage cracks panel (boss health, each part's hits, "Hurt it") draws them on the posed model. Under an Iris shader pack they draw through vanilla's dragon-dissolve type instead, lit by the pack.
+   the body cracks from, and `geo_cracks.py` cuts a crack map beside the skin (`<model>_cracks.png`): a fracture
+   network cut in 3D and read onto every face, so a crack runs on across an edge, with each texel's alpha the damage
+   that shows it. In game `BossCracks` draws the model once more through it with its own shader, each bone carrying
+   its own damage (the body's by health, from 90% down to 10%; each zone's by its own hits alone, Ian: "Parts should
+   have individual cracks and crack effects"), eased so new cracks spider out from the old over a second, their tips
+   glinting. Every hit that deepens a zone's cracks chips its debris (`Zone.chips`, else the boss's) with a tick of
+   its crack sound, louder at a third and two thirds; a boss has up to 32 zones (four bits each, two synced longs).
+   When a part's cracks are full it is destroyed (Ian, 2026-12-03: "When a piece is at full damage it should be
+   destroyed"): a breakable zone at its share, a weak spot (`Zone.weak`) once a fifth of the boss's health has landed
+   on it (`BossParts.WEAK_SPAN`). Its bone hides, its `_stump` shows where the model has one, its hitbox goes, and the
+   boss's `onPartBroken` throws its break. Slag and iron split into glowing fissures (`molten`), brass and other
+   metals into dark splits with a lit lip, glass into pale fractures; light, cloud and cloth don't crack.
+   `geo_cracks.py --preview OUT.gif` draws them growing, and the geo viewer's Damage cracks panel (boss health, each
+   part's hits up to 15, destroyed, "Hurt it") draws them on the posed model, hiding a destroyed part as BossWear
+   does. Under an Iris shader pack they draw through vanilla's dragon-dissolve type instead, lit by the pack.
 8. **No flicker at the joints** (Ian, 2026-12-03): where two cubes overlap with their faces in one plane (a plate on
    an arm, a forearm in an upper arm, blocks round a ring), the depth test can't choose, and a swing about that plane's
    normal keeps it so. `bosses.py` runs `geo_zfight.py` on every model it writes. It gives such cubes different
@@ -205,8 +210,8 @@ the clip's particles and sounds). Nothing exists on the server: no AI, hitbox, m
   (the boss's own summon cue through `handleEntityEvent`, so the Ring's tolls and the Orrery's flash and held idle
   come with it). A new boss gets its omen by overriding `playSummon()` and adding its type to the creative tab's
   omen list in `FrontierRegistries`; the item (named "<Boss> Omen", hidden from the Ledger) draws the boss at rest.
-- **Now**: the Tolling Ring, the Slag Regent and the Gale Orrery. The Foundry Keeper joins with its summon clip when it
-  moves to GeckoLib (#1967).
+- **Now**: the Tolling Ring, the Foundry Keeper (its summon clip came with its move to GeckoLib, #1967), the Slag
+  Regent and the Gale Orrery.
 - **Placing them** in the bosses' places and the world's ruins is its own piece of work (#2041); place one in a
   structure with its block entity data, or from the creative tab. Not yet seen in a client: #2040.
 

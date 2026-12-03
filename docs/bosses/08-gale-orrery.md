@@ -104,7 +104,7 @@ plays on the hitboxes on the same cue as on the clients.
 | Hitbox (bone) | Zone | Hitzone | Breaks at (share of max health, whole hits) | Once broken |
 | --- | --- | --- | --- | --- |
 | `glass` | the storm glass | 1.5 (a weak spot) | 6% (it cracks, the storm's light leaking through) | it shatters, leaving teeth at its collars and the storm loose (below); the empty cage takes 2.0, and the Orrery calls no lightning of its own |
-| `bob` | the plumb bob | 1.0, the low target | never | |
+| `bob` | the plumb bob | 1.0, the low target | 20% | destroyed: the bob falls away, its hitbox with it |
 | `segment_0` to `segment_7` | each slab of the gale ring | 0.6 (brass) | 2.5% each | it tears off and its hitbox goes; every gust loses its share, down to 40% with the ring bare |
 | `planet_a`, `planet_b` | the arm planets | 0.8 | 5% each | it snaps off; at half health only the planets left fly loose, so a planet broken first shortens the planets' shield or skips it |
 | `gimbal_0` to `gimbal_7` | each segment of the gimbal hoop | 0.6 (gilt) | 2% each | it snaps out and leaves a lane of still air (below) |

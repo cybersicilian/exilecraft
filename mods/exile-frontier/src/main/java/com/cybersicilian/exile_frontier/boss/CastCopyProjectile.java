@@ -3,6 +3,7 @@ package com.cybersicilian.exile_frontier.boss;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
@@ -29,6 +30,13 @@ public class CastCopyProjectile extends ThrowableItemProjectile {
     @Override
     protected Item getDefaultItem() {
         return FrontierRegistries.SCORCHSTEEL_INGOT.get();
+    }
+
+    /** A cast passes through the Keeper that threw it, part hitboxes and all: it leaves from inside its tongs. */
+    @Override
+    protected boolean canHitEntity(Entity target) {
+        Entity owner = getOwner();
+        return super.canHitEntity(target) && (owner == null || !target.is(owner));
     }
 
     @Override

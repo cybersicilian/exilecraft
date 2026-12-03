@@ -129,8 +129,8 @@ the client draws (`BedrockRig`), so a hitbox swings with the maul through every 
 
 | Hitbox (bone) | Zone | Hitzone | Breaks at (share of max health, whole hits) | Once broken |
 | --- | --- | --- | --- | --- |
-| `head` | head | 1.25 (the visor, a weak spot) | never | |
-| `plate_chest` | plate_chest, then core | 0.6 | 6% | the star coal shows: core, 2.0 |
+| `head` | head | 1.25 (the visor, a weak spot) | 20% | destroyed: the head is smashed off, its hitbox with it |
+| `plate_chest` | plate_chest, then core | 0.6 | 6% | the star coal shows: core, 2.0, destroyed at 20%, its hitbox with it |
 | `plate_back` | plate_back | 0.6 | 6% | bare iron, 1.0 |
 | `plate_left`, `plate_right` | the pauldrons | 0.6 | 4% each | bare iron, 1.0 |
 | `maul` | maul | 0.8 | 8% | its clinker head breaks off and spills 2 Cinderite; the stump, 1.0 |

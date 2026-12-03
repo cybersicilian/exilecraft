@@ -91,7 +91,8 @@ root
     (hitzone 1.0).
   - The six cracked bells (0, 1, 2, 4, 5, 6) break off at 7.5% of the Ring's health taken on them. One knocked off
     before its phase never rises as a loose bell (DESIGN-CALLS, "The Tolling Ring on boss parts"); at its phase the
-    bells still on break off as before. Bells 3 and 7 never break.
+    bells still on break off as before. Bells 3 and 7 never come loose, but like every part they are destroyed at
+    full damage, 20% of the Ring's health taken on them (Ian, 2026-12-03).
   - The hoop and spokes (4 px and 3 px bars) can't be hit, and arrows pass through them.
   - Damage cracks spread over the bronze and iron as its health falls, and over each of the eight bells as it
     takes its own hits, the two whole bells too (`BossCracks`, `tolling_ring_cracks.png`).

@@ -1,8 +1,8 @@
 # The Foundry Keeper
 
 **Rung / act / level band:** rung 4, Act 4, levels 28-36 (boss level 34). **Fight:** 2.5 to 3 minutes, 2 phases
-(3 in Dissonant). **Status:** built (`boss/FoundryKeeperEntity.java`, `boss/CastCopyProjectile.java`, `foundry/`;
-real model on `claude/frontier-art-14`).
+(3 in Dissonant). **Status:** built (`boss/FoundryKeeperEntity.java`, `boss/CastCopyProjectile.java`, `foundry/`),
+drawn on GeckoLib since 2026-12-03 (#1967; see "As built" under Model).
 **Signature verb:** quench it: read its heat, and when it glows white, drop cold water on it so thermal shock cracks
 the iron.
 **Lever (a condition, #1130):** the Keeper is quenched when water, or anything cold, reaches it while it glows white.
@@ -54,6 +54,27 @@ all at once. The crew knew that, and they hung the sluices.
   back, and the grates return.
 
 ## Model
+
+**As built (#1967, 2026-12-03).** A GeckoLib model from `tools/textures/boss_drafts/foundry_keeper_rig.py`, painted
+and written by `bosses.py --only foundry_keeper` (docs/bosses/README.md § Building a boss's look), drawn by
+`BossGeoRenderer` with `FoundryKeeperGeoModel`. It is 62 px (3.9 blocks) to the chimney top and 43 px across the
+pauldrons, at scale 1.0; the hitbox is 2.4 x 3.6. The bones follow the part tree below, in model space with y up:
+`body` carries the five belt lamps `heat_1..5`, `torso` (hunched 10°) carries `crucible` (with `crucible_molten`,
+`spout_glow`, `door_glow`, `crucible_seam` and the hinged `door_grate`), `head` (`face_grate`, `eyes`, `chimney`)
+and both arms down to `*_tongs` and their jaws. The lamps light one per 20 heat; the crucible and face glow from 45%
+when cold to full at white heat, and everything cools out over the 2 s death clip.
+- **Clips and cues** (`FoundryKeeperEntity.CLIPS`, entity events 70-76): `tong_slam` (the melee swing starts it;
+  it lands at 0.8 s on a ring 2.5 ahead, radius 1.6, marked on the floor through `FrontierBoss.windup`), `pour`
+  (tips at the telegraph, lands at 1.2 s = `POUR_TELEGRAPH` 24), `cast_throw` (phase 2, every 60 ticks: the left
+  tongs dip and the copy leaves them at 1.0 s, from where the clip draws them, with no spread), `quenched` (the
+  30-tick stagger), `blowout` (cued at the tell, bursting at 2.0 s = `BLOWOUT_TELL` 40), `stamp` (each phase change,
+  and a short reveal), `summon` (16 beats of B06 at 140 bpm with the reveal scene), `death` (held 2 s), and the
+  `idle` and `walk` loops on the world clock. Effects: `boss_drafts/foundry_keeper.effects.json`.
+- **Parts** (`boss/parts`, #890): the grate face is a weak spot (1.25, destroyed after 20% of its health lands
+  there); the crucible's hitbox takes 0.7 of a blow behind its barred door until the door breaks (6%), then 1.5 into
+  the open bowl; the left tongs break away at 5% and end the cast throws. Cracks: `foundry_keeper_cracks.png`.
+- Not yet built from the plan below: the grab, the Great Casting and its cast parts, the crucible-crack scene and
+  the heat tint's colours (the glow brightens with heat but does not change hue).
 
 **Silhouette:** a hunched cast-iron furnace on two stubby legs, its crucible chest glowing through a barred door, a
 chimney-topped grate face, and long tong arms that hang to the floor. **Size:** 3.6 blocks tall to the chimney

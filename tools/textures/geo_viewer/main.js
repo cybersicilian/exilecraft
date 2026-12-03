@@ -37,6 +37,8 @@ const range = (prefix, n) => Array.from({ length: n }, (_, i) => `${prefix}${i}`
 MODELS.gale_orrery = { ...PLAIN, cracks: ['glass', 'bob', ...range('segment_', 8), 'planet_a', 'planet_b',
   ...range('gimbal_', 8), ...range('orbit_a_', 4), ...range('orbit_b_', 4)] };
 MODELS.tolling_ring = { ...PLAIN, cracks: range('bell_', 8) };
+MODELS.foundry_keeper = { ...PLAIN, zones: ['door_grate', 'left_tongs'], hitboxes: ['head', 'crucible', 'left_tongs'],
+  cracks: ['head', 'door_grate', 'left_tongs'] };
 const LIGHT = { day: 1.0, dusk: 0.82, night: 0.45 };
 const VIEWS = { '¾': [-35, 18], Front: [0, 10], Right: [90, 10], Back: [180, 10], Left: [-90, 10], Top: [-20, 70] };
 
@@ -147,7 +149,14 @@ function frame(t) {
     if (a && name !== state.clip) pose = layer(pose, poseAt(a, state.clocks.get(name) || 0), 1);
   }
   const hidden = new Set();
-  for (const zone of state.broken) hidden.add(zone);
+  // BossWear: a destroyed zone's bone hides, and its _crack1, _crack2 and _stump bones show from wear 1, 2 and 3
+  for (const zone of new Set([...state.cfg.zones, ...state.cfg.cracks])) {
+    const wear = state.broken.has(zone) ? 3 : cracks.wear(zone);
+    if (wear >= 3) hidden.add(zone);
+    if (wear < 1 || wear >= 3) hidden.add(`${zone}_crack1`);
+    if (wear < 2 || wear >= 3) hidden.add(`${zone}_crack2`);
+    if (wear < 3) hidden.add(`${zone}_stump`);
+  }
   state.cfg.flues.forEach((flue) => {
     const open = flap(t);
     if (open < 0.35) hidden.add(`${flue}_lit`);

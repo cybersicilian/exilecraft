@@ -63,7 +63,7 @@ public final class FrontierRegistries {
 
     public static final DeferredHolder<EntityType<?>, EntityType<FoundryKeeperEntity>> FOUNDRY_KEEPER = ENTITIES.register("foundry_keeper",
             () -> EntityType.Builder.<FoundryKeeperEntity>of(FoundryKeeperEntity::new, MobCategory.MONSTER)
-                    .sized(1.4F, 3.2F).fireImmune().clientTrackingRange(12).build(ExileFrontier.MOD_ID + ":foundry_keeper"));
+                    .sized(2.4F, 3.6F).fireImmune().clientTrackingRange(12).build(ExileFrontier.MOD_ID + ":foundry_keeper"));
     public static final DeferredHolder<EntityType<?>, EntityType<CastCopyProjectile>> CAST_COPY = ENTITIES.register("cast_copy",
             () -> EntityType.Builder.<CastCopyProjectile>of(CastCopyProjectile::new, MobCategory.MISC)
                     .sized(0.4F, 0.4F).clientTrackingRange(8).updateInterval(10).build(ExileFrontier.MOD_ID + ":cast_copy"));
@@ -406,7 +406,8 @@ public final class FrontierRegistries {
                         .forEach(i -> out.accept(i.get()));
                 List.of(STORM_LENS, ORRERY_GIMBAL, GALE_ORRERY_SPAWN_EGG).forEach(i -> out.accept(i.get()));
                 // An omen for each boss with a summon clip (docs/bosses/README.md § Boss omens).
-                List.of(TOLLING_RING, SLAG_REGENT, GALE_ORRERY).forEach(b -> out.accept(BossOmenBlock.stack(b.get())));
+                List.of(TOLLING_RING, FOUNDRY_KEEPER, SLAG_REGENT, GALE_ORRERY)
+                        .forEach(b -> out.accept(BossOmenBlock.stack(b.get())));
                 FOUNDRY_STONE_ITEMS.forEach(i -> out.accept(i.get()));
                 GEODE_ITEMS.forEach(i -> out.accept(i.get()));
                 WORKS_ITEMS.forEach(i -> out.accept(i.get()));

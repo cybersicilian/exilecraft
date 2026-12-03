@@ -6500,6 +6500,15 @@ Ian: "I would also like damage cracks to spider across the models as well (shade
    with a lit lip, glass into pale fractures; light, cloud and cloth don't crack. Glow is a per-texel flag (blue's lowest
    bit), so no boss code chooses it.
 5. **Left:** seeing it in a client, with and without the shader pack (#1986).
+6. **Full damage destroys the part** (Ian, same day: "When a piece is at full damage it should be destroyed"). Every
+   zone breaks once its cracks are full, weak spots too: before, a weak spot (the Regent's visor and star coal, the
+   Orrery's plumb bob, the Ring's bells 3 and 7) cracked to its last level and stayed. A weak spot's span is a fifth
+   of the boss's health (`BossParts.WEAK_SPAN`), the same fifth its cracks were already counted in, so nothing it shows
+   changes until the last step. Destroyed, it is drawn gone (`BossWear` now covers every zone of the spec, its
+   `_stump` if the model has one), its hitbox goes once every zone on it is broken and none keeps a broken multiplier,
+   and the boss's `onPartBroken` plays the break. Losing a weak spot loses its multiplier, so the group trades a soft
+   target for damage already done, which is the price of the overkill. No fight step needs a weak spot to survive:
+   the Regent's head and core, the Orrery's bob and the Ring's two whole bells only ever multiplied damage.
 
 ## Boss attack effects: on the clip's clock, at the bone ([#1988](https://github.com/cybersicilian/exilecraft/issues/1988), [#1989](https://github.com/cybersicilian/exilecraft/issues/1989), [#1992](https://github.com/cybersicilian/exilecraft/issues/1992), 2026-12-03)
 

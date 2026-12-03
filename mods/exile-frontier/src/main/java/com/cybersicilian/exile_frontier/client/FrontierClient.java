@@ -2,7 +2,7 @@ package com.cybersicilian.exile_frontier.client;
 
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.client.model.CaretakerModel;
-import com.cybersicilian.exile_frontier.client.model.FoundryKeeperModel;
+import com.cybersicilian.exile_frontier.client.model.FoundryKeeperGeoModel;
 import com.cybersicilian.exile_frontier.client.model.LooseStormGeoModel;
 import com.cybersicilian.exile_frontier.client.model.OrreryPlanetGeoModel;
 import com.cybersicilian.exile_frontier.client.model.SlagRegentGeoModel;
@@ -30,7 +30,7 @@ public final class FrontierClient {
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(FrontierRegistries.TOLLING_RING.get(), c -> new BossGeoRenderer<>(c, new TollingRingGeoModel(), 1.6F));
         event.registerEntityRenderer(FrontierRegistries.TOLLING_BELL.get(), c -> new BossGeoRenderer<>(c, new TollingBellGeoModel(), 0.35F));
-        event.registerEntityRenderer(FrontierRegistries.FOUNDRY_KEEPER.get(), FoundryKeeperRenderer::new);
+        event.registerEntityRenderer(FrontierRegistries.FOUNDRY_KEEPER.get(), c -> new BossGeoRenderer<>(c, new FoundryKeeperGeoModel(), 1.3F));
         event.registerEntityRenderer(FrontierRegistries.CAST_COPY.get(), c -> new ThrownItemRenderer<>(c, 1.25F, true));
         event.registerEntityRenderer(FrontierRegistries.SLAG_REGENT.get(), c -> new BossGeoRenderer<>(c, new SlagRegentGeoModel(), 1.2F));
         event.registerEntityRenderer(FrontierRegistries.MOLTEN_GLOB.get(), c -> new ThrownItemRenderer<>(c, 1.5F, true));
@@ -71,7 +71,6 @@ public final class FrontierClient {
 
     @SubscribeEvent
     public static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
-        event.registerLayerDefinition(FoundryKeeperModel.LAYER, FoundryKeeperModel::createBodyLayer);
         event.registerLayerDefinition(CaretakerModel.LAYER, CaretakerModel::createBodyLayer);
     }
 

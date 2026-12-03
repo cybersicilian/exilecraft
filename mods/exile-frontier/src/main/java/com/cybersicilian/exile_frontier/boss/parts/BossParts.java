@@ -32,11 +32,13 @@ import org.jetbrains.annotations.Nullable;
 /**
  * A boss's body as Monster Expansion's monsters have it (Ian, 2026-12-03: "use the monster parts system"): hitboxes
  * that follow the bones of its GeckoLib model through every move, zones with their own hitzone (a weak spot takes
- * more, a crust plate less), and zones that break. Every zone cracks by its own hits, chipping and ticking as it goes
- * ({@link #level}, synced four bits a zone for the renderer's cracks). A breakable zone has its own health, a share of
- * the boss's; it shows its wear as it goes (cracked at a third taken, shattering at two thirds, then broken,
- * {@link #wear}) and, once broken, its second hitzone. The boss answers a break in {@link PartedBoss#onPartBroken}. Hits on a zone count against the boss's health times the hitzone, and the whole
- * hit against the zone's own health, so a plate breaks at its own pace however little it lets through.
+ * more, a crust plate less), and zones that break. Every zone has its own health, a share of the boss's, and cracks
+ * by its own hits, chipping and ticking as it goes ({@link #level}, synced four bits a zone for the renderer's
+ * cracks); at full damage it breaks (Ian, 2026-12-03: "When a piece is at full damage it should be destroyed"). It
+ * shows its wear as it goes (cracked at a third taken, shattering at two thirds, then broken, {@link #wear}) and, once
+ * broken, its second hitzone, or none, its hitbox gone with it. The boss answers a break in
+ * {@link PartedBoss#onPartBroken}. Hits on a zone count against the boss's health times the hitzone, and the whole hit
+ * against the zone's own health, so a plate breaks at its own pace however little it lets through.
  *
  * <p>Damage from nothing living (fire, lava, falls) and the boss's own globs and blasts don't land on parts: the boss
  * takes those on its own box as before. Until the model's files ship ({@link BedrockRig#get}) a boss has no hitboxes,
@@ -45,12 +47,18 @@ import org.jetbrains.annotations.Nullable;
 public final class BossParts {
     /**
      * A zone of the body. {@code hitzone} multiplies hits while whole; {@code share} is its health as a share of the
-     * boss's (0: it never breaks); {@code broken} multiplies hits once it has broken (0: its hitbox goes with it);
-     * {@code debris} what flies off it as it cracks and breaks (null: the boss's own, {@link Spec#debris}).
+     * boss's, the whole blow counting against it, and once it is all taken the zone breaks (0: it never breaks);
+     * {@code broken} multiplies hits once it has broken (0: it is destroyed, its hitbox with it); {@code debris} what
+     * flies off it as it cracks and breaks (null: the boss's own, {@link Spec#debris}).
      */
     public record Zone(String name, float hitzone, float share, float broken, @Nullable BlockState debris) {
+        /**
+         * A weak spot: it takes {@code hitzone} times every blow, and like every part it is destroyed once its cracks
+         * are full (Ian, 2026-12-03: "When a piece is at full damage it should be destroyed"), here after
+         * {@link #WEAK_SPAN} of the boss's health has landed on it, and its hitbox goes with it.
+         */
         public static Zone weak(String name, float hitzone) {
-            return new Zone(name, hitzone, 0, hitzone, null);
+            return new Zone(name, hitzone, WEAK_SPAN, 0, null);
         }
 
         public static Zone breaks(String name, float hitzone, float share, float broken) {
@@ -71,8 +79,8 @@ public final class BossParts {
     public static final int MAX_ZONES = 32;
     /** A zone's crack level once broken; whole is 0, and 14 is about to break. */
     public static final int BROKEN = 15;
-    /** How much a weak zone, which never breaks, must take (as a share of the boss's health) to crack right through. */
-    static final float WEAK_SPAN = 0.2F;
+    /** How much a weak spot must take (as a share of the boss's health) to crack right through and be destroyed. */
+    public static final float WEAK_SPAN = 0.2F;
 
     /** A hitbox on {@code bone}: a hit lands on the first of its {@code zones} not yet broken, else on the last. */
     public record Hitbox(String bone, List<String> zones) {
@@ -127,8 +135,8 @@ public final class BossParts {
     }
 
     /**
-     * A zone's crack level, as last synced: 0 whole, rising with every share of it taken, 14 about to break,
-     * {@link #BROKEN} broken. A weak zone cracks too, by its own hits, but stops at 14.
+     * A zone's crack level, as last synced: 0 whole, rising with every fifteenth of its share taken, 14 about to
+     * break, {@link #BROKEN} broken.
      */
     public int level(String zone) {
         Integer at = slot.get(zone);
@@ -221,8 +229,8 @@ public final class BossParts {
     }
 
     /**
-     * Server, after a blow has landed: the zone takes the whole blow and cracks by it, each part by its own hits; a
-     * breakable zone breaks once it has taken its share.
+     * Server, after a blow has landed: the zone takes the whole blow and cracks by it, each part by its own hits, and
+     * breaks once it has taken its share: a piece at full damage is destroyed.
      */
     void wear(Landing landing, float amount, DamageSource source) {
         Zone zone = landing.zone();
@@ -278,8 +286,8 @@ public final class BossParts {
     /** Server: a zone's crack level (see {@link #level}): fifteenths of its share taken, {@link #BROKEN} once broken. */
     private int levelOf(Zone zone) {
         if (broken.contains(zone.name())) return BROKEN;
-        float span = (zone.breakable() ? zone.share() : WEAK_SPAN) * boss.getMaxHealth();
-        return Math.min(14, (int) (taken.getOrDefault(zone.name(), 0F) / span * 15));
+        if (!zone.breakable()) return 0;
+        return Math.min(14, (int) (taken.getOrDefault(zone.name(), 0F) / (zone.share() * boss.getMaxHealth()) * 15));
     }
 
     private void syncWear() {

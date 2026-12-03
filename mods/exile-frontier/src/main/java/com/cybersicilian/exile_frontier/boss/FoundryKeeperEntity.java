@@ -1,23 +1,30 @@
 package com.cybersicilian.exile_frontier.boss;
 
-import com.cybersicilian.exile_frontier.foundry.BoundCaptives;
-import com.cybersicilian.exile_commons.world.TownspersonEntity;
-import com.cybersicilian.exile_frontier.foundry.FoundryData;
 import com.cybersicilian.exile.rules.boss.ThermalShock;
+import com.cybersicilian.exile_commons.world.TownspersonEntity;
+import com.cybersicilian.exile_frontier.ExileFrontier;
+import com.cybersicilian.exile_frontier.boss.parts.BossPartEntity;
+import com.cybersicilian.exile_frontier.boss.parts.BossParts;
+import com.cybersicilian.exile_frontier.boss.parts.PartedBoss;
+import com.cybersicilian.exile_frontier.boss.parts.WorldClockController;
+import com.cybersicilian.exile_frontier.foundry.BoundCaptives;
+import com.cybersicilian.exile_frontier.foundry.FoundryData;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.Mth;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityEvent;
 import net.minecraft.world.entity.EntityType;
@@ -31,16 +38,27 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.PlayState;
+import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.util.GeckoLibUtil;
 
 /**
  * The Foundry Keeper, the Sunken Foundry's warden: a hulking cast-iron caretaker the Archivist is bound to.
  *
- * <p>Phase one: it walks you down and swings, and every few seconds it tips its crucible and pours a line of
- * molten metal across the floor toward you. The line glows for a second first, so you step off it. Phase two
- * (half health): it starts casting copies of whatever you hold and throwing them. It won't leave its hall; drag
- * it more than 30 blocks and it walks back and cools, healing a little. Its death sets
+ * <p>Phase one: it walks you down and slams its tongs on the floor ahead of it (the ring they will land on burns
+ * for the 0.8 s they take to come down), and every few seconds it tips its crucible and pours a line of molten metal
+ * across the floor toward you. The line glows for a second first, so you step off it. Phase two (half health): it
+ * stamps, then dips its left tongs in the crucible for a copy of whatever you hold and throws it, straight at where
+ * you stand as it lets go. It won't leave its hall; drag it more than 30 blocks and it walks back and cools, healing
+ * a little. Its death sets
  * {@code boss/foundry_keeper}, which frees the Archivist and the Mechanist and unseals the Descent.
  *
  * <p>Its lever is thermal shock ({@link ThermalShock}, #1130): heat climbs as it works and pours, and at white heat
@@ -51,30 +69,52 @@ import net.minecraft.world.phys.Vec3;
  * <p>In a Dissonant world ({@link Resonance}) a third phase starts at a quarter health: every pour is a cross,
  * the line toward you and a second line across it where you stand. In a Hollow world it also learns: stand
  * still and it pours a pool under you, keep away and it leaps at you.
+ *
+ * <p>Its look is a GeckoLib model ({@code geo/entity/foundry_keeper.geo.json}, {@code FoundryKeeperGeoModel}, built by
+ * {@code tools/textures/boss_drafts/foundry_keeper_rig.py}) driven from here so every client sees a move on the same
+ * tick: each attack and heat turn is an entity event (the {@code *_CUE} ids) that triggers its clip on the "action"
+ * controller ({@link #CLIPS}), and the server plays the same clip on its part hitboxes ({@link BossParts#play}). Every
+ * blow lands on its clip's impact frame. {@link #HEAT} lights the lamps on its belt and its molten glow. Its reveal
+ * plays the summon clip on B06's beat (docs/score-and-scenes.md).
  */
-public class FoundryKeeperEntity extends FrontierBoss {
+public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
     public static final String FLAG = "boss/foundry_keeper";
     private static final double LEASH = 30.0;
     private static final int POUR_PERIOD = 110;
+    /** Ticks from the pour's cue to the metal landing: its clip tips the crucible full over at 1.2 s. */
     private static final int POUR_TELEGRAPH = 24;
     private static final int POUR_LENGTH = 14;
-    /** Entity events that start the client animations: vanilla's melee number, then our own. */
-    private static final byte SLAM_EVENT = 4;
-    private static final byte POUR_EVENT = 71;
-    private static final byte THROW_EVENT = 72;
     private static final int WHITE_HOT_POUR_PERIOD = 70;
     private static final double BLOWOUT_RADIUS = 6.0;
-    /** The heat meter, synced for the renderer's glow tint (dull red, orange, white). */
+    /** Ticks between cast copies in phase two. */
+    private static final int THROW_PERIOD = 60;
+    /**
+     * Ticks from a blow's cue to its landing, each its clip's impact frame (tools/textures/boss_drafts/
+     * foundry_keeper_rig.py): the tongs come down at 0.8 s, the cast leaves the left tongs at 1.0 s.
+     */
+    static final int SLAM_IMPACT = 16;
+    static final int THROW_RELEASE = 20;
+    /** The slam's ring: this far ahead of the Keeper, this wide, both tongs' jaws inside it (the clip's mark). */
+    private static final double SLAM_REACH = 2.5;
+    private static final double SLAM_RADIUS = 1.6;
+    public static final byte SLAM_CUE = 70;
+    public static final byte POUR_CUE = 71;
+    public static final byte THROW_CUE = 72;
+    public static final byte QUENCH_CUE = 73;
+    public static final byte BLOWOUT_CUE = 74;
+    public static final byte STAMP_CUE = 75;
+    public static final byte SUMMON_CUE = 76;
+    /** Each cue's clip ({@code animation.foundry_keeper.<clip>}), by cue id less {@link #SLAM_CUE}. */
+    private static final String[] CLIPS = {"tong_slam", "pour", "cast_throw", "quenched", "blowout", "stamp", "summon"};
+    /** The summon clip's length in ticks (16 beats of B06 at 140 bpm); a shorter reveal plays the stamp. */
+    private static final int SUMMON_TICKS = 137;
+    private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("animation.foundry_keeper.idle");
+    private static final RawAnimation WALK = RawAnimation.begin().thenLoop("animation.foundry_keeper.walk");
+    /** The heat meter, synced for the belt's lamps and the molten glow (FoundryKeeperGeoModel). */
     private static final EntityDataAccessor<Integer> HEAT =
             SynchedEntityData.defineId(FoundryKeeperEntity.class, EntityDataSerializers.INT);
 
-    // Client-side animation states, read by the model.
-    public final AnimationState idleAnimation = new AnimationState();
-    public final AnimationState slamAnimation = new AnimationState();
-    public final AnimationState pourAnimation = new AnimationState();
-    public final AnimationState throwAnimation = new AnimationState();
-    public final AnimationState deathAnimation = new AnimationState();
-
+    private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
     private final BossArena arena = new BossArena(LEASH);
     private final ThermalShock heat = new ThermalShock();
     private int pourTimer;
@@ -87,6 +127,41 @@ public class FoundryKeeperEntity extends FrontierBoss {
     public FoundryKeeperEntity(EntityType<? extends FoundryKeeperEntity> type, Level level) {
         super(type, level, BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_10, 32.0);
     }
+
+    // Parts (BossParts): Monster Expansion's part hitboxes on the model's bones (Ian, 2026-12-03; #890).
+    /**
+     * Its body as hitboxes: the grate face a weak spot; the crucible behind its barred door, which takes 0.7 of a blow
+     * until the door is beaten off and then 1.5, the molten bowl open to the blade; the left tongs, which break away
+     * and end the cast throws, since that hand dips and throws them.
+     */
+    private static final BossParts.Spec PARTS = new BossParts.Spec(
+            ResourceLocation.fromNamespaceAndPath(ExileFrontier.MOD_ID, "foundry_keeper"), 1.0F,
+            List.of(BossParts.Hitbox.of("head"), BossParts.Hitbox.of("crucible", "door_grate"),
+                    BossParts.Hitbox.of("left_tongs")),
+            List.of(BossParts.Zone.weak("head", 1.25F),
+                    BossParts.Zone.breaks("door_grate", 0.7F, 0.06F, 1.5F).chips(Blocks.IRON_BARS.defaultBlockState()),
+                    BossParts.Zone.breaks("left_tongs", 1.0F, 0.05F, 0.0F)),
+            Blocks.ANVIL.defaultBlockState(), SoundEvents.IRON_GOLEM_DAMAGE, SoundEvents.ANVIL_DESTROY);
+
+    @Override
+    protected BossParts.Spec partSpec() {
+        return PARTS;
+    }
+
+    /** The open bowl spits molten iron; the tongs fall away in sparks; the grate face goes out in smoke. */
+    @Override
+    protected void onPartBroken(String zone, Vec3 at, @Nullable DamageSource source) {
+        if (!(level() instanceof ServerLevel level)) return;
+        switch (zone) {
+            case "door_grate" -> {
+                level.sendParticles(ParticleTypes.LAVA, at.x, at.y, at.z, 14, 0.4, 0.3, 0.4, 0.0);
+                level.playSound(null, at.x, at.y, at.z, SoundEvents.LAVA_POP, getSoundSource(), 2.0F, 0.6F);
+            }
+            case "left_tongs" -> level.sendParticles(ParticleTypes.FLAME, at.x, at.y, at.z, 12, 0.3, 0.3, 0.3, 0.02);
+            default -> level.sendParticles(ParticleTypes.LARGE_SMOKE, at.x, at.y, at.z, 10, 0.3, 0.3, 0.3, 0.02);
+        }
+    }
+    // End of Parts.
 
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
@@ -130,9 +205,7 @@ public class FoundryKeeperEntity extends FrontierBoss {
     @Override
     public void tick() {
         super.tick();
-        if (level().isClientSide) {
-            idleAnimation.startIfStopped(tickCount);
-        } else if (ColdContact.touching(this)) {
+        if (!level().isClientSide && ColdContact.touching(this)) {
             // Checked every tick, AI or not: whatever brought the cold, it counts.
             douse((ServerLevel) level());
         }
@@ -146,33 +219,100 @@ public class FoundryKeeperEntity extends FrontierBoss {
         return super.hurt(source, (float) (amount * heat.damageTaken()));
     }
 
+    /**
+     * The melee goal's swing starts the tong slam: both tongs go up now and come down {@link #SLAM_IMPACT} ticks later
+     * on the ring ahead of it, the Keeper facing as it did at the swing, so whoever reads the wind-up steps out.
+     */
     @Override
     public boolean doHurtTarget(Entity target) {
-        if (heat.stands()) {
-            return false; // staggered or planted: it swings at nobody
+        if (heat.stands() || windingUp()) {
+            return false; // staggered, planted or mid-blow: it swings at nobody
         }
-        level().broadcastEntityEvent(this, SLAM_EVENT);
-        return super.doHurtTarget(target);
+        Vec3 at = position().add(Vec3.directionFromRotation(0.0F, yBodyRot).scale(SLAM_REACH));
+        cue(SLAM_CUE);
+        windup(SLAM_IMPACT, new GroundMark(at, SLAM_RADIUS, ParticleTypes.FLAME), () -> slamLands(at));
+        return true;
+    }
+
+    /** The tongs strike the floor: everyone in the marked ring is hit and thrown back. Quenched mid-swing, it fizzles. */
+    private void slamLands(Vec3 at) {
+        if (!(level() instanceof ServerLevel level) || heat.stands()) {
+            return;
+        }
+        float damage = (float) getAttributeValue(Attributes.ATTACK_DAMAGE);
+        AABB blow = new AABB(at, at).inflate(SLAM_RADIUS, 2.0, SLAM_RADIUS);
+        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, blow, e -> e != this && e.isAlive()
+                && !(e instanceof BossPartEntity) && !(e instanceof Player p && (p.isCreative() || p.isSpectator()))
+                && Mth.square(e.getX() - at.x) + Mth.square(e.getZ() - at.z) <= SLAM_RADIUS * SLAM_RADIUS)) {
+            if (e.hurt(damageSources().mobAttack(this), damage)) {
+                Vec3 push = new Vec3(e.getX() - getX(), 0.0, e.getZ() - getZ()).normalize().scale(1.2);
+                e.push(push.x, 0.4, push.z);
+                e.hurtMarked = true;
+            }
+        }
+        level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.BLACKSTONE.defaultBlockState()),
+                at.x, at.y + 0.1, at.z, 30, SLAM_RADIUS * 0.6, 0.1, SLAM_RADIUS * 0.6, 0.15);
+        playSound(SoundEvents.ANVIL_LAND, 2.5F, 0.5F);
+    }
+
+    /** Server: plays a move's clip on every client, and on its part hitboxes. */
+    void cue(byte cue) {
+        level().broadcastEntityEvent(this, cue);
+        parts().play(CLIPS[cue - SLAM_CUE]);
     }
 
     @Override
     public void handleEntityEvent(byte id) {
-        switch (id) {
-            case SLAM_EVENT -> slamAnimation.start(tickCount);
-            case POUR_EVENT -> pourAnimation.start(tickCount);
-            case THROW_EVENT -> throwAnimation.start(tickCount);
-            default -> {
-                if (id == EntityEvent.DEATH) {
-                    deathAnimation.start(tickCount);
-                }
-                super.handleEntityEvent(id);
-            }
+        if (id >= SLAM_CUE && id <= SUMMON_CUE) {
+            triggerAnim("action", CLIPS[id - SLAM_CUE]);
+            return;
         }
+        if (id == EntityEvent.DEATH) {
+            triggerAnim("action", "death");
+        }
+        super.handleEntityEvent(id);
+    }
+
+    /** The reveal: the summon clip when the scene plays whole, the stamp when it is short. */
+    @Override
+    protected void onReveal(int ticks) {
+        cue(ticks >= SUMMON_TICKS ? SUMMON_CUE : STAMP_CUE);
+    }
+
+    @Override
+    public boolean playSummon() {
+        handleEntityEvent(SUMMON_CUE);
+        return true;
     }
 
     @Override
     protected String musicTrack() {
         return "B06";
+    }
+
+    /** Its death clip plays out (2 s) before it goes. */
+    @Override
+    protected int deathTicks() {
+        return 40;
+    }
+
+    @Override
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+        // As the Regent's: the action controller has no blend, so each clip's frame t shows t after its cue, when the
+        // server lands the blow, and the world clock keeps the idle and walk in step with the part hitboxes.
+        controllers.add(new WorldClockController<>(this, "move", 6,
+                state -> state.setAndContinue(state.isMoving() && !revealing() ? WALK : IDLE)));
+        AnimationController<FoundryKeeperEntity> action = new AnimationController<>(this, "action", 0, state -> PlayState.STOP);
+        for (String clip : CLIPS) {
+            action.triggerableAnim(clip, RawAnimation.begin().thenPlay("animation.foundry_keeper." + clip));
+        }
+        action.triggerableAnim("death", RawAnimation.begin().thenPlayAndHold("animation.foundry_keeper.death"));
+        controllers.add(BossFx.on(action)); // smoke, slopped iron and foley: boss_drafts/foundry_keeper.effects.json
+    }
+
+    @Override
+    public AnimatableInstanceCache getAnimatableInstanceCache() {
+        return geoCache;
     }
 
     @Override
@@ -202,12 +342,14 @@ public class FoundryKeeperEntity extends FrontierBoss {
 
         if (phase() == 1 && getHealth() <= getMaxHealth() / 2.0F) {
             setPhase(2);
+            cue(STAMP_CUE);
             playSound(SoundEvents.ANVIL_USE, 3.0F, 0.4F);
             level.sendParticles(ParticleTypes.LAVA, getX(), getY() + 2, getZ(), 30, 1, 1, 1, 0.1);
         }
         if (phase() == 2 && getHealth() <= getMaxHealth() / 4.0F && Resonance.dissonant(level.getServer())) {
             // The third phase: the crucible cracks and it pours in crosses.
             setPhase(3);
+            cue(STAMP_CUE);
             playSound(SoundEvents.ANVIL_DESTROY, 3.0F, 0.5F);
             level.sendParticles(ParticleTypes.LAVA, getX(), getY() + 2, getZ(), 50, 1.5, 1, 1.5, 0.15);
         }
@@ -226,7 +368,7 @@ public class FoundryKeeperEntity extends FrontierBoss {
                 planPour(target);
             }
             if (!pourLine.isEmpty()) {
-                level.broadcastEntityEvent(this, POUR_EVENT); // it tips its crucible as the line glows
+                cue(POUR_CUE); // it tips its crucible as the line glows
             }
         }
         if (!pourLine.isEmpty() && pourTimer < period && pourTimer % 4 == 0) {
@@ -239,9 +381,10 @@ public class FoundryKeeperEntity extends FrontierBoss {
             pourTimer = 0;
         }
 
-        if (phase() >= 2 && ++castTimer >= 45) {
+        if (phase() >= 2 && !parts().broken("left_tongs") && ++castTimer >= THROW_PERIOD && !windingUp()) {
             castTimer = 0;
-            throwCast(level, target);
+            cue(THROW_CUE); // the left tongs dip into the crucible for the copy
+            windup(THROW_RELEASE, this::releaseCast);
         }
     }
 
@@ -297,7 +440,8 @@ public class FoundryKeeperEntity extends FrontierBoss {
             }
             case BLOWOUT_TELL -> {
                 pourLine.clear();
-                playSound(SoundEvents.ANVIL_LAND, 3.0F, 0.5F); // it plants
+                cue(BLOWOUT_CUE); // it plants and its door swings open, bursting on the clip's 2.0 s
+                playSound(SoundEvents.ANVIL_LAND, 3.0F, 0.5F);
             }
             case BLOWOUT -> blowout(level);
             case STEAMED -> {
@@ -307,6 +451,7 @@ public class FoundryKeeperEntity extends FrontierBoss {
             case QUENCHED -> {
                 // A crack like a bell: the iron goes from white heat to cold all at once.
                 pourLine.clear();
+                cue(QUENCH_CUE); // it recoils and shudders through the stagger
                 playSound(SoundEvents.FIRE_EXTINGUISH, 4.0F, 0.6F);
                 playSound(SoundEvents.ANVIL_DESTROY, 3.0F, 0.6F);
                 level.sendParticles(ParticleTypes.CLOUD, getX(), getY() + 1.5, getZ(), 80, 1.5, 1.5, 1.5, 0.05);
@@ -405,19 +550,29 @@ public class FoundryKeeperEntity extends FrontierBoss {
         }
     }
 
-    private void throwCast(ServerLevel level, LivingEntity target) {
-        level.broadcastEntityEvent(this, THROW_EVENT);
+    /**
+     * The cast copy leaves the left tongs, where the throw clip draws them on its release frame, a copy of what the
+     * target holds now, thrown with no spread at where they stand: the wind-up was the warning, and a strafe beats it.
+     */
+    private void releaseCast() {
+        LivingEntity target = getTarget();
+        if (!(level() instanceof ServerLevel level) || target == null || !target.isAlive() || heat.stands()
+                || parts().broken("left_tongs")) {
+            return;
+        }
+        Vec3 from = parts().boneAt(CLIPS[THROW_CUE - SLAM_CUE], THROW_RELEASE, "left_tongs");
+        if (from == null) from = new Vec3(getX(), getEyeY() - 0.2, getZ());
         CastCopyProjectile cast = new CastCopyProjectile(level, this);
         ItemStack held = target.getMainHandItem();
         if (!held.isEmpty()) {
             cast.setItem(held.copyWithCount(1));
         }
-        cast.setPos(getX(), getEyeY() - 0.2, getZ());
-        double dx = target.getX() - getX();
-        double dy = target.getY(0.5) - cast.getY();
-        double dz = target.getZ() - getZ();
+        cast.setPos(from.x, from.y, from.z);
+        double dx = target.getX() - from.x;
+        double dy = target.getY(0.5) - from.y;
+        double dz = target.getZ() - from.z;
         double flat = Math.sqrt(dx * dx + dz * dz);
-        cast.shoot(dx, dy + flat * 0.15, dz, 1.3F, 4.0F);
+        cast.shoot(dx, dy + flat * 0.15, dz, 1.3F, 0.0F);
         level.addFreshEntity(cast);
         playSound(SoundEvents.BLAZE_SHOOT, 1.5F, 0.6F);
     }

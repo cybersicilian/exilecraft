@@ -93,7 +93,8 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
 
     /**
      * Its body as hitboxes: every bell on the hoop, plain (1.0), so a hit on one is a hit on the Ring. The six that ever
-     * break off (cracked, their Resonance showing) break at 7.5% of its health taken on them; bells 3 and 7 never do.
+     * break off (cracked, their Resonance showing) break at 7.5% of its health taken on them; bells 3 and 7 never come
+     * loose, but are destroyed at full damage like every part (20%, {@link BossParts#WEAK_SPAN}).
      */
     private static final BossParts.Spec PARTS = new BossParts.Spec(
             ResourceLocation.fromNamespaceAndPath(ExileFrontier.MOD_ID, "tolling_ring"), 1.0F, hitboxes(), zones(),
