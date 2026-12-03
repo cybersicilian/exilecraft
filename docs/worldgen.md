@@ -389,6 +389,42 @@ Its templates' cut blocks are #620, and the Lens tour of its rings is #632.
 Frontier's places (craters, Verdigris Wilds shrines, the Dissonance, the Sunken Foundry) sit on top of all this and
 follow the same palette.
 
+### Structure motifs: misused blocks become real decor
+
+Ian, 2026-12-02, of a tavern loft railed with open spruce trapdoors: "Motifs like this in all structures should use
+actual decorative blocks. Trapdoors, rails, etc. which are frequently used for alternate aesthetic purposes - should be
+reconfigured to the decorative blocks." Every structure piece, from any mod and from ours, is rewritten as it is placed:
+after its own processors, before its blocks are set (#1864; `StructureMotifsMixin` on `StructureTemplate.processBlockInfos`,
+Exile Wilderness `world/motif/`). No template is edited. This is #602's step 3 ("swap by processor") for the motifs; plain
+one-for-one swaps by mod stay with #602.
+
+| Motif (`id`) | What the builder placed | What stands instead | Hits (2026-12-02 scan) |
+|---|---|---|---|
+| Railing (`railing`) | An open trapdoor on a floor, its panel over a drop: loft edges, stairwells, galleries, flat roofs | Macaw's balcony rail of the trapdoor's wood, railed on that side (`mcwstairs:{wood}_balcony`) | 2,217 |
+| Shutter (`shutter`) | An open trapdoor flat against a wall, beside glass, a pane, bars or a Macaw's window | Macaw's shutter of its wood, folded back and hinged on the window's side (`mcwwindows:{wood}_shutter`) | 1,428 |
+| Table (`table`) | A fence post on a floor capped by a shut trapdoor, a pressure plate or a carpet | Handcrafted's table of the cap's wood (else the post's), joined with its neighbours; a carpet becomes its cloth | 1,213 |
+| Seat (`seat`) | Stairs with arms: an open trapdoor or a wall sign hugging the stair's side | Handcrafted chair (one stair) or couch (a straight row of 2 to 4) of the stairs' wood; the arms go | 1,127 arms |
+| Log strap (`log_strap`) | A flat rail lying on a log (#1451) | An Exile Wilderness log strap | 309 |
+
+- **Which blocks.** The decor dedup picked them (`docs/progression/families/decor.md`): Handcrafted's chair, table
+  and couch are kept over Macaw's hidden ones, Macaw's shutter is its group's base, and Macaw's balcony is not
+  hidden. A modded wood uses Every Compat's copy (`everycomp:hc/{ns}/{wood}_table`, `mws` for Macaw's Stairs, `mcw`
+  for Windows). A wood with no such piece (iron and copper trapdoors, a wood Every Compat skips) keeps its trapdoor:
+  `WoodPieces` (Exile Core `world/decor/`) only answers with blocks the registry holds.
+- **How it reads a piece.** `PieceView` holds the piece's blocks in world facing and turns each rewrite back to
+  template facing, so a block that does not rotate itself (a balcony's sides, a table's shape) still stands right in a
+  rotated or mirrored piece. Motifs keep no state, so every chunk of a large piece gets the same answer. Only pieces
+  placed into a world are rewritten (world generation, `/place`, a structure block): a Create schematic or a Ponder
+  scene keeps the player's own blocks.
+- **Left alone, on purpose.** Trapdoors at a piece's edge (what lies past them is another piece's), shutters swung out
+  square to the wall, wall panelling, ceiling and awning trapdoors, single stairs used as chairs with no arms,
+  L-shaped and longer stair rows, and tracks on anything but logs. Planter boxes, trapdoor shelves and the rest of the
+  motifs the scan found are #1865.
+- **Turning one off.** `config/exile_wilderness-motifs.toml`, `off = ["shutter"]` and so on; the piece then keeps its
+  own blocks.
+- **Found decor is the player's.** Breaking a structure's table gives a Handcrafted table before the player could make
+  one: Ian's #602 call, "Any kept decor can appear in any ring, and players can take it."
+
 ## Storytelling through the world
 
 Ian, 2026-11-28: the world itself should tell the story, and lore books scattered through it are logged in the

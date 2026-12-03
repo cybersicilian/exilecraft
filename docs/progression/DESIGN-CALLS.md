@@ -4635,7 +4635,7 @@ strap on logs, a strap block takes its place so rails turn up only where the pla
 - **Log Strap** (`exile_wilderness:log_strap`, Act 0, two cordage by hand, three straps). Two cords lashed flat over a
   sturdy top, along a horizontal axis. Every structure piece, from any mod, that lays a flat straight rail on a log
   (`#minecraft:logs`) gets a strap there instead (`LogStraps`, applied after the piece's processors by
-  `LogStrapTemplateMixin`). A scan of the pack's structure NBT found 87 templates holding both rails and logs: Trek (43, its pillager-outpost log piles among
+  `StructureMotifsMixin`; since #1864 one of the structure motifs). A scan of the pack's structure NBT found 87 templates holding both rails and logs: Trek (43, its pillager-outpost log piles among
   them), Moog's Voyager Structures, Create: LTAB, Goety, Abridged, Alex's Caves, Explorify, Additional Structures,
   Integrated Aether, TLC, Incendium. Rails on anything else (planks, stone, gravel: real track) stay rails. Rails in
   loot tables are left alone: they are mining loot with a use.
@@ -5965,3 +5965,22 @@ defaults:
 4. **Earthworks are shared.** Banks and cuts beside the road and round the pads follow the land on a slope of a block
    a block (`Earthworks`, used by the Wake Hall's ground too).
 5. New worlds only, as for the Wake Hall: a Foundry that stands isn't rebuilt.
+
+## Structure motifs become real decor (#1864, 2026-12-02)
+
+Ian, 2 Dec, of a tavern loft railed with open spruce trapdoors: "Motifs like this in all structures should use actual
+decorative blocks. Trapdoors, rails, etc. which are frequently used for alternate aesthetic purposes - should be
+reconfigured to the decorative blocks." Calls made with defaults (detail: `docs/worldgen.md`, "Structure motifs"):
+
+1. **Every structure, as placed, no template edited**: one hook after each piece's own processors (the log strap's,
+   now general), so other mods' jars stay as shipped (#602's "swap by processor").
+2. **Five motifs, the clear ones**, picked from a scan of 3,064 templates: open trapdoor over a drop becomes Macaw's
+   balcony rail, flat beside a window Macaw's shutter, a capped fence post Handcrafted's table, stairs with arms
+   Handcrafted's chair or couch, a rail on a log the log strap. Targets are what the decor dedup kept (Handcrafted
+   over Macaw's for seats and tables; Macaw's shutter as its group's base; the balcony, not the stair railing, since
+   it rails a floor's edge).
+3. **Same wood or nothing**: the piece is the source's own wood (Every Compat's copy for a modded wood); a block with
+   no wooden piece (iron and copper trapdoors, stone stairs) keeps its look.
+4. **Ambiguous uses stay** (panelling, awnings, ceiling trapdoors, armless stair chairs, piece-edge railings) until
+   each gets its own call: #1865.
+5. **A config off switch per motif** (`exile_wilderness-motifs.toml`), since no boot has looked at them yet.
