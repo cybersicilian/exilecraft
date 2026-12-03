@@ -14,6 +14,9 @@ import com.cybersicilian.exile.rules.realm.people.TraitTag;
 import com.cybersicilian.exile.rules.realm.step.Heirs;
 import com.cybersicilian.exile.rules.realm.world.TieView;
 import com.cybersicilian.exile.rules.realm.world.TownRank;
+import com.cybersicilian.exile.rules.realm.world.WorldView;
+import com.cybersicilian.exile.rules.story.Deed;
+import com.cybersicilian.exile.rules.story.Ref;
 import org.junit.jupiter.api.Test;
 
 import java.util.*;
@@ -25,6 +28,24 @@ import static org.junit.jupiter.api.Assertions.*;
 class RealmStepsTest {
     private static final Person.Sex F = Person.Sex.FEMALE;
     private static final Person.Sex M = Person.Sex.MALE;
+
+    @Test
+    void slainHeirIsPassedOverInNextSuccession() {
+        Hand h = new Hand(config(1), 3);
+        Person[] f = family(h, h.house(SETTLER));
+        Holding title = h.barony(0, f[0], null, 0, 0);
+        h.dies(f[0]);
+        WorldView w = h.world();
+        Deed slain = Deed.of(Deed.Kind.FIGURE_SLAIN, Ref.of(f[3].id()));
+        WorldView withDeed = new WorldView(w.lands(), w.towns(), w.ties(), w.fought(), w.shocks(), w.orders(),
+                List.of(slain, slain));
+        TurnResult result = WorldTurn.run(h.state(), withDeed, h.config);
+        assertEquals(1, result.events().stream().filter(e -> e instanceof PersonDied d
+                && d.person().equals(f[3].id())).count());
+        assertTrue(result.events().stream().anyMatch(e -> e instanceof HeirSucceeded s
+                && s.holding().equals(title.id()) && s.heir().equals(f[4].id())));
+        assertEquals(result, WorldTurn.run(h.state(), withDeed, h.config));
+    }
 
     @Test
     void loyaltyReachAndOddsAtSamplePoints() {

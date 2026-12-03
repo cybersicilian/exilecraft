@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2026-12-03: [#1662](https://github.com/cybersicilian/exilecraft/issues/1662) is in progress: WorldView carries story deeds and slain figures are folded before succession, with a JUnit succession case written. Main rules sources compile with javac; the queued Gradle test was denied access to the build-slot directory, so the test has not run. Artifact moves, claims, other deeds, the seasonal director pass and live integration remain.
+
 2026-12-03: **Acts 0-3 advancements walked in game, read as a player; not yet seen in a client ([#1251](https://github.com/cybersicilian/exilecraft/issues/1251)).** `FrontierWayfinderGameTest` follows the Wayfinder through Acts 0-3 and every node shows; the steps now say where their tools and materials come from (`docs/progression/acts/acts-1-3.md` § Read as a player). The electron tube has an Act 2 recipe (glass pane, copper wire, iron sheet), so Acts 2-3 can be made in order ([#1896](https://github.com/cybersicilian/exilecraft/issues/1896)). The client look is Ian's ("No running the client").
 
 2026-12-03: #1745 was split into seven client-acceptance issues, [#1931](https://github.com/cybersicilian/exilecraft/issues/1931)–[#1937](https://github.com/cybersicilian/exilecraft/issues/1937). No checks were observed: this session's sandbox denied the Gradle wrapper lock before launch, and no Minecraft window was available.

@@ -34,7 +34,9 @@ public final class RealmCodec {
     }
 
     public static WorldView decodeWorld(Map<String, Object> tree) {
-        return (WorldView) Tree.decode(tree, WorldView.class);
+        Map<String, Object> t = new LinkedHashMap<>(tree);
+        t.putIfAbsent("deeds", List.of());
+        return (WorldView) Tree.decode(t, WorldView.class);
     }
 
     @SuppressWarnings("unchecked")

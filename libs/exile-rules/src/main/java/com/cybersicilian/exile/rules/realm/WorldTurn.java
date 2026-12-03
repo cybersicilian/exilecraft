@@ -9,6 +9,12 @@ import com.cybersicilian.exile.rules.realm.step.Ctx;
 import com.cybersicilian.exile.rules.realm.step.Purses;
 import com.cybersicilian.exile.rules.realm.step.Step;
 import com.cybersicilian.exile.rules.realm.step.Telling;
+import com.cybersicilian.exile.rules.story.Deed;
+import com.cybersicilian.exile.rules.story.Ref;
+import com.cybersicilian.exile.rules.realm.model.Person;
+import com.cybersicilian.exile.rules.realm.model.Ids.LandId;
+import java.util.HashSet;
+import java.util.Set;
 import com.cybersicilian.exile.rules.realm.world.WorldView;
 
 import java.util.ArrayList;
@@ -36,6 +42,25 @@ public final class WorldTurn {
         Index ix = new Index(cur, w, geo, c);
         long next = s.nextId();
         Purses purses = new Purses();
+        // Resolve player deaths before vitals and succession, folding them like every other realm event.
+        Ctx deeds = new Ctx(ix, Step.VITALS, all, next, purses);
+        Set<Integer> slain = new HashSet<>();
+        for (Deed deed : w.deeds()) {
+            if (deed.kind() != Deed.Kind.FIGURE_SLAIN || !(deed.subject() instanceof Ref.PersonRef ref)
+                    || !slain.add(ref.v())) continue;
+            Person person = ix.person(ref.id());
+            if (person == null || !person.alive()) continue;
+            LandId land = ix.realm(person.house()).map(ix::seat).orElse(LandId.NONE);
+            deeds.emit(new RealmEvent.PersonDied(deeds.head(30, land, person.id().v()), person.id(),
+                    RealmEvent.Death.MURDER));
+        }
+        next = deeds.nextId();
+        for (RealmEvent e : deeds.events()) led.apply(e);
+        all.addAll(deeds.events());
+        if (!deeds.events().isEmpty()) {
+            cur = led.state();
+            ix = new Index(cur, w, geo, c);
+        }
         for (Step step : Step.values()) {
             Ctx x = new Ctx(ix, step, all, next, purses);
             step.run(x);
