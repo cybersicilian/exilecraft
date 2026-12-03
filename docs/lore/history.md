@@ -33,6 +33,10 @@ Settler houses found baronies on the land's regions; duchies and kingdoms rise, 
 its towers as a landless order. This era is generated per world by the realms' own rules (four world turns a year),
 so its kings, wars and ruins differ in every world. Its lines read "In the autumn, 212 years before the Fall, ...".
 
+Fixed in every world: **the order's coppice** round the Foundry, as old as the Foundry, its hazel and sweet chestnut cut
+on a fourteen-year round to feed the bell furnaces charcoal, its oaks left standing for bell frames, kept by a line of
+woodwards ([../grove-of-einhar.md](../grove-of-einhar.md)). The Wake Road is the road its charcoal went up in carts.
+
 Fixed in every world: **the Wandering Light** crosses the sky for generations. The Starwatch raise observatories to
 chart it (their logs, `LandmarkLore`, date them 40 to 200 winters before the Starfall), and the Artificers pay for the
 watching, wanting to tune its Resonance. The order works through the whole era, raising survey posts, workshops and
@@ -60,6 +64,11 @@ Generated per world by the Founding Record, within these fixed lines:
 - Survivors found villages "done with wandering". Their founders are named in the towns that still stand.
 - The order's machines fail as the Hollow Star drains the Resonance they run on (Act 3 shows it: workshops seized
   mid-task, a log stopping mid-sentence).
+- The furnaces are cut down to a heat that isn't wood's, stop asking for charcoal, and the colliers leave the
+  coppice. **Einhar**, its last woodward, keeps cutting the round anyway.
+- **Autumn of year 59: Einhar is buried under the first oak he planted, beside the Foundry road, and the order names
+  the wood for him: Grove of Einhar** (`record_einhar_buried`, canon on a fixed day). His tally's last page leaves the
+  near cant uncut, since "whoever comes out will want rods and fibre" ([../grove-of-einhar.md](../grove-of-einhar.md)).
 - **Winter of year 60: the last of the order go down into the Foundry and seal the doors behind them**
   (`record_foundry_sealed`, the Record's last line).
 

@@ -46,6 +46,7 @@ guaranteed home for them was the Outlands' amethyst canyon.
 | **Sedgemere** | Wake (0) | Mild, wet river floodplain | Rush beds: rushlights, woven rush | Act 0 cordage and thatch, fishing (#351) | Rush |
 | **Chalk Downs** | Wake (0) | Mild, dry rolling hills | Flint nodules in chalk: the Act 0 knapper's quarry | Knapping, Tinkers' flint parts, whitewash decor | Chalk family |
 | **Hazel Coppice** | Wake (0) | Mild woodland | Coppice stools: withies for wattle, hurdles and baskets | Act 0 building, livestock pens, Construction | Coppice stool |
+| **Grove of Einhar** | Round the Foundry only (0) | Mild woodland | The first gathering where every character wakes: stools thick under oak standards, apple oaks, sheep and pigs | Act 0's first hour; laid by its privileged place, not the climate map ([grove-of-einhar.md](grove-of-einhar.md)) | None |
 | **Blackmoss Fen** | Settling (1 to 2) | Cool, very wet bog | Peat: the slow fuel that cold-smokes food; sphagnum dressings | Smoking and salting (#169), First Aid | Peat, sphagnum |
 | **Heathmoor** | Settling (1 to 2) | Cool, windy upland | Heather honey and granite tors | Bees and genetics, granite masonry | Heather |
 | **Fogwood** | Settling (1 to 2) | Cool, misty coast forest | Wild fungi on fallen trunks | Foraging, alchemy reagents, slugs for terrariums (#314) | Shelf fungus |

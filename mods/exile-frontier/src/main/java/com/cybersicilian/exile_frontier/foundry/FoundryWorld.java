@@ -173,6 +173,7 @@ public final class FoundryWorld {
             WakeGrove.ensure(overworld, new BlockPos(0, layout.spawn().getY(), WakeLibrary.SOUTH));
             WakeRoad.lay(overworld, layout.spawn().getY() - 1); // the cart road down from the door, and its ruins
             WakeStair.ensure(overworld, layout.spawn().getY() - 1, layout.keeper().getY() - 1); // out past the grove
+            EinharsGrove.build(overworld, BlockPos.ZERO); // the oak, the lodge, the hearth and the name stone
         });
         ExileFrontier.LOG.info("Built the Sunken Foundry in {} ms", Util.getMillis() - started);
     }

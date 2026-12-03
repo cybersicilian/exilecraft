@@ -1,0 +1,117 @@
+# Grove of Einhar
+
+Ian, 2026-12-02: "The area around the Sunken Foundry should have some lore and world design to really build it up, and
+it should be it's own privileged location - "Grove of Einhar"".
+
+The Grove of Einhar is the wood round the Sunken Foundry, from the Wake Hall's door out to 192 blocks. It was the
+order's coppice, which fed the bell furnaces their charcoal for as long as the Foundry burned wood, and its last
+woodward was Einhar. Every world has it, in the same place and under the same name. Every character wakes in it, so
+the first hour is taught here: fibre, rods, logs, food, a sample of charcoal and a first book.
+
+Status: built 2026-12-02, compiled, not yet seen in a client ([#1897](https://github.com/cybersicilian/exilecraft/issues/1897)).
+Calls are in `docs/progression/DESIGN-CALLS.md` § "Grove of Einhar".
+
+## The story
+
+The voice rule holds ([history](lore/history.md)): the world shows it, and every detail could be explained by someone
+who was there. What Act 4 reveals about the Foundry and the Wake Hall is never said here.
+
+- **The coppice.** Casting a bell eats charcoal. The loam mould is baked dry over a charcoal fire for days, and the
+  furnace that melts the bronze burns for a day and a night. So the order kept a coppice round the Foundry, as old as
+  the Foundry itself. Hazel and sweet chestnut were cut back to the stool on a fourteen-year round, one cant (panel) a
+  year, so the wood always held every age at once. Oaks were left standing among them as standards, grown for the bell
+  frames' timber. The woodward cut the cants. The colliers burned the rods in earth-covered pits on hearths in the
+  wood, and carts took the charcoal up the road to the furnaces. The Wake Road is that road.
+- **Einhar**, the last woodward. He took the wood as a boy from the woodward before him and kept it through the
+  Starfall and the Sixty Years. He planted oaks for the frames of bells that would not be cast in his lifetime. A frame
+  wants an oak two hundred years old, and someone has to plant it.
+- **When the furnaces went down.** In the Sixty Years the order cut the Foundry's furnaces down to a heat that wasn't
+  wood's (Act 4 says what and why). The furnaces stopped asking for charcoal, the colliers left and the hearths went
+  cold. Einhar kept cutting the round anyway. The hall still wanted rods for its hurdles and baskets, and a coppice
+  left uncut is no coppice.
+- **His last year.** Einhar died in the autumn of year 59, a year before the order went below. They buried him under
+  his first oak, the one he planted the year he took the wood, beside the road. The order named the wood for him, and
+  cut the name on a stone by the road. His tally's last page says he left the near cant uncut and the hazel long,
+  for whoever comes up out of the hall. That is why the Wake Hall's door opens onto grass and young wood: it was kept so.
+- **Left open.** Whether Einhar knew what the hall held stays open. His tally only says the masters told him the hall
+  would open one spring. It says nothing about the cold camps by the south door ([#533](https://github.com/cybersicilian/exilecraft/issues/533) call 2).
+
+The Chronicle carries it as a canon line on a world's first start (`record_einhar_buried`, autumn of year 59): "Einhar,
+the order's last woodward, was buried under the first oak he planted, beside the Foundry road; the order named the
+wood for him: Grove of Einhar."
+
+## A privileged place
+
+A **privileged place** is a fixed, authored place that outranks the generated geography. The seed draws every other
+name. A privileged place is the same in every world. The Grove is the first. The mechanism is general, so the Rising
+at the south pole or a capital could be listed the same way later.
+
+- **Data.** `data/exile_wilderness/geography/privileged.json` in Exile Wilderness's jar: each place's `id`, `name`,
+  `kind`, centre (`x`, `z`), `radius` (true distance on the ball), the `biome` it lays over its land (optional) and
+  its `label` (what the location tag says it is). Read from the jar like `voices.json`, so worldgen threads need no
+  server (`geo/Privileged`, `world/places/PrivilegedPlaces`).
+- **Its name is held.** The name register (`geo/NameBook`) reserves every privileged name under
+  `privileged:<id>` before anything is drawn and again whenever the saved register loads, so no generated place takes
+  it. A generated place that already drew it in an older world draws again.
+- **It stands where the region would.** Inside it, the compass bar's location tag names the privileged place in the
+  region's line ("Wake Hall" / "Grove of Einhar"); a landmark or landform inside it nests under it. The generated
+  region still exists underneath (realms and the history keep their baronies) but isn't shown or credited there.
+- **Found like a region.** Stepping in records `privileged:grove_of_einhar` on the player (kind `privileged/grove`,
+  read by the Ledger's Places page like any place), rings the arrival bell and writes the first finder
+  down. It pays no Exploration XP: every character wakes in it, as with the spawn region (`Geography.holds`).
+- **Lettered on maps** like a region, at its centre, and in place of the region's name on a map drawn inside it
+  (`PlaceMaps`).
+- **Its own ground.** Every land column within the radius takes the place's biome (`RingBiomeSource`, before the
+  ring's anchors and swaps). Oceans, rivers, beaches, caves and mountains keep their own, as the ring layer always
+  lets them. The biome is palette-only, so the climate map places it nowhere else.
+- **No structures.** The Foundry's clearing already keeps every structure start out to 512 blocks (#42).
+
+## The biome: Grove of Einhar
+
+`exile_wilderness:grove_of_einhar`, written by `mods/exile-wilderness/tools/gen_wake.py` beside the Hazel Coppice it
+grew from. It is an old coppice with standards, a shade deeper than the Hazel Coppice:
+
+- coppice stools thick in the cants (`grove_stools`, five patches a chunk; each regrows withies, as in the Hazel
+  Coppice), under oak standards with some sweet chestnut and birch and a few apple oaks gone wild from the woodward's
+  garden (Dynamic Trees: `exile_core/trees/.../world_gen/default.json`);
+- forest grass (plant fibre), cornflower "bluebells" in the clearings, forest flowers;
+- sheep and pigs (the first rawhide), foxes and rabbits, and Naturalist's deer and hedgehogs where it is loaded.
+
+Grass `#5E9E46`, foliage `#4F8F36`. It has its own Ledger icon (`tools/biome-icons`, oaks over stools and bluebells),
+fishes as temperate fresh water (`tools/fishing/frontier_waters.json`), and plays the ground layer's stand-in music
+like every biome until the pack's ground tracks exist.
+
+## What stands in it
+
+Built with the Foundry on a new world's first start (`foundry/EinharsGrove`), beside the Wake Road and inside the
+chunks the Foundry's build already loads (x and z from -64 to 79). A piece whose site is open water is left out.
+
+| Piece | Where | What it is | Its one job |
+| --- | --- | --- | --- |
+| **Einhar's Oak** | West of the road at the arch, 24 blocks out | A great oak: a two-block trunk with a root flare, four limbs and a broad crown of leaves that never fall | Shows where you are from anywhere in the near wood |
+| **Einhar's grave** | At the oak's foot, facing the road | A low mossy mound with a headstone, and a sign: "Einhar / woodward of the order / he planted for bells / not yet cast" | Tells who the wood is named for |
+| **The woodward's lodge** | East of the road, past the Wake Grove's pad | A one-room timber lodge on a stone footing, one wall and half the roof fallen in, a cold hearth, a bunk, empty tool pegs, a chest | Holds **Einhar's Tally**, the first lore book (Landfall's hidden *Lore* step), and a bundle of sticks |
+| **The colliers' hearth** | West of the road, past the ruins | A level ring of black earth where the pits burned, two charcoal piles left from the last burn and a stack of cordwood | Shows what a charcoal pit leaves: two piles of charcoal, finite. Landfall's *Charcoal* step still needs a pit of your own |
+| **The name stone** | East verge, at the arch | A mossy standing stone with a sign: "Grove of Einhar" | Names the place in the world |
+
+**Einhar's Tally** (`exile_core:einhar_tally`, a journal, Act 0) is his own book in the order's voice: the round, the
+oaks for frames not yet cast, the colliers leaving, and the last page about the near cant.
+
+## Rules it keeps
+
+Checked against `docs/progression/README.md` § "Rules every family follows":
+
+- **One job each**, named in the table above. The biome's job is the first gathering: fibre, rods, logs, rawhide.
+- **Finite early:** two charcoal piles and one book; no chest of supplies.
+- **No vanilla gear, no XP, no emeralds:** the lodge chest holds the book and sticks.
+- **Never leave a hole:** the biome takes only land; `WakeGrove` still checks for fibre and trees at the door and
+  plants its pad when the centre is river or beach.
+- **Skeuomorphic first:** the place is named on a stone and a grave, and the location tag only repeats it.
+
+## Checking it
+
+- `python3 mods/exile-wilderness/tools/gen_wake.py` rewrites the biome's data; `git diff` shows it.
+- `./gradlew :exile-wilderness:test` runs `PrivilegedTest` (parsing, the ball distance, the name held).
+- In a client, on a new world ([#1897](https://github.com/cybersicilian/exilecraft/issues/1897)): the tag says
+  "Grove of Einhar" out of the door and the region's name past 192 blocks; F3 names the biome; the oak, grave, lodge,
+  hearth and stone stand by the road; the tally is in the lodge chest; the Chronicle has the burial line.

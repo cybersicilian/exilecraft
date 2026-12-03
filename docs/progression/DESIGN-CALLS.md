@@ -6116,3 +6116,34 @@ Calls made with defaults; the look (2) and the light (1) went to Ian on one card
    - the **bell jack**, a bronze founder on a wall bracket after the jacks of old church clocks, swings his hammer and
      strikes his bell once for each hour of the day (a vanilla bell, heard; a stopped clock stays quiet). Jacks hang over
      the Wake Hall's door, the Archive's south door and the Keeper's Hall's shops, so the Foundry tells the time.
+
+## Grove of Einhar: the Foundry's surroundings as a privileged place (2026-12-02)
+
+Ian: "The area around the Sunken Foundry should have some lore and world design to really build it up, and it should
+be it's own privileged location - "Grove of Einhar"". Design and lore: [docs/grove-of-einhar.md](../grove-of-einhar.md).
+Defaults taken (README rule 10); the ones marked *Ian's* are his to change.
+
+1. **Who Einhar is** (*Ian's*): the order's last woodward, who kept the coppice that fed the bell furnaces charcoal and
+   planted oaks for bell frames not yet cast; buried under his first oak in the autumn of year 59, the wood named for
+   him. Chosen because a bell foundry runs on charcoal, the Wake Road already reads as a cart road, and it gives the
+   Wake Hall's grass-and-trees door (#213) an in-world reason: he left the near cant uncut for whoever came out.
+2. **"Privileged" means a fixed, authored place that outranks the generated geography**: name held in the register,
+   shown where the region would be on the location tag, recorded and credited like a region, no Exploration XP (every
+   character wakes there), its own biome over its land. General data (`geography/privileged.json`), so the Rising or a
+   capital can be listed the same way. It doesn't (yet) keep realms' baronies or the history's houses out: the
+   generated region still exists under it.
+3. **Radius 192 blocks**, inside the 300 the globe lifts to land round the Foundry, so it is land nearly everywhere; the
+   Wake ring goes on round it to 1,200.
+4. **Its own biome, palette-only** (`exile_wilderness:grove_of_einhar`), the Hazel Coppice's kin: stools thicker,
+   standards of oak, chestnut and birch, apple oaks. Mountains, rivers, beaches and caves inside keep their own. Ferns
+   were left out: vanilla's fern patch would close a feature-order cycle with the taigas.
+5. **Lean pieces, each with one job**, by the road in the chunks the Foundry already loads: Einhar's Oak (orients),
+   the grave (says who), the lodge (holds the first lore book, which also earns Landfall's hidden Lore step), the
+   colliers' hearth (two finite charcoal piles; Landfall's Charcoal still needs a pit placed), the name stone. No new
+   block, mechanic or menu.
+6. **The Chronicle carries the burial** as a canon line on a fixed day (`record_einhar_buried`), drawn from no dice, so
+   every seed's generated history is unchanged.
+7. **No sanctuary** (*Ian's*): hostile mobs spawn in the Grove as anywhere in the Wake; the first nights stay as they
+   were.
+8. New worlds only, as for the Foundry: an existing world keeps its centre (the name and tag work there at once, the
+   biome only in chunks not yet generated).

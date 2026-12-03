@@ -68,6 +68,9 @@ blocks (x and z from -57 to 57, y 24 down to the Descent chamber at -28) that Fr
 ores and caves inside that box are simply replaced; the ore pack places nothing special there. The Wake Hall's door
 must open onto grass and trees (the first binding is plant fibre): when fewer than 12 fibre plants or 3 trunks stand
 within 32 blocks, Frontier raises a turf pad with grass, ferns and four young trees in front of it (`WakeGrove`, #213).
+The land round the Foundry out to 192 blocks is the **Grove of Einhar**, a privileged place with a biome of its own,
+the order's old coppice; Frontier builds Einhar's Oak and grave, his lodge, the colliers' hearth and a name stone by
+the Wake Road with the Foundry ([grove-of-einhar.md](grove-of-einhar.md)).
 Where you can't walk from that door to the land, Frontier builds a stair to the surface, up or down (`WakeStair`; Ian,
 2026-12-02).
 The Nether landing under the Foundry is built a few seconds after first start, once its chunks have generated under
@@ -909,6 +912,14 @@ drawn from the seed, and every player sees the same map.
     A region keeps its first stem unless an earlier region (a lower site slot within two, in its ring or either next
     to it) drew the same first; then it draws again (`Regions.stem`). It stays a pure function of the key; names
     far apart can still repeat.
+- **Privileged places** (Ian, 2026-12-02: the Foundry's surroundings "should be it's own privileged location -
+  "Grove of Einhar""). A fixed, authored place that outranks the generated geography, the same in every world:
+  `data/exile_wilderness/geography/privileged.json` (`geo/Privileged`, `world/places/PrivilegedPlaces`). Its name is
+  reserved in the register (`privileged:<id>`) before anything is drawn, so no generated place takes it; inside it the
+  location tag and maps name it where the region would be, it is recorded and credited like a region (kind
+  `privileged/<kind>`, no Exploration XP), and landmarks inside nest under it; its biome, if set, is laid over every
+  land column within its radius by the ring layer. The Grove of Einhar round the Foundry is the first
+  ([grove-of-einhar.md](grove-of-einhar.md)).
 - **Islands and lands** (Ian, 2026-12-01: "landmasses as well need their distinct names too"). A landmass is one
   connected run of dry ground; only the sea parts it, so rivers and shores don't cut an island in two
   (`geo/Landmass`, `geo/LandIndex`). It is traced on a 64-block grid over the biomes, or, for an islet the grid
