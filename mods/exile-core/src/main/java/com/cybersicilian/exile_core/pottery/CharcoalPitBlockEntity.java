@@ -91,7 +91,10 @@ public class CharcoalPitBlockEntity extends BlockEntity {
             if (pile.size() >= 2) Cue.no(player, topLog);   // air gets in: the open faces smoke on the pile itself
             return false;
         }
-        level.setBlock(fire, PotteryRegistry.CHARCOAL_PIT.get().defaultBlockState(), Block.UPDATE_ALL);
+        BlockState lit = PotteryRegistry.CHARCOAL_PIT.get().defaultBlockState();
+        level.setBlock(fire, lit, Block.UPDATE_ALL);
+        // the pit is set by code, so no place event: say it here (Landfall's Charcoal node waits on it)
+        com.cybersicilian.exile_core.hints.ExileHints.fire(player, "place", lit, fire);
         if (level.getBlockEntity(fire) instanceof CharcoalPitBlockEntity pit) {
             pit.logs.addAll(pile);
             pit.left = TICKS;

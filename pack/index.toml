@@ -153,6 +153,10 @@ file = "config/ars_nouveau/glyph_summon_wolves.toml"
 hash = "20c24982df525ccf66ab4a99366f80b0e76b8373ef49bfc558e801768e6150ce"
 
 [[files]]
+file = "config/betteradvancements-client.toml"
+hash = "a3b313d95e7064ac9c9915ec5a22145cf64f24f5bf1ce20132a2cf31acf5a8f9"
+
+[[files]]
 file = "config/betterdeserttemples/neoforge-1_21/armorstands.json"
 hash = "4a655b6e89469481667077322d65c3916342ecf3e7d1ae1b7e13ff741247c602"
 

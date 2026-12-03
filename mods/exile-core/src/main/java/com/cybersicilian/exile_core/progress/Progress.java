@@ -38,8 +38,10 @@ public final class Progress {
     }
 
     /**
-     * The next node the player might work on: in their current act's tab, the unearned node with a display that is
-     * furthest along (ties go to tab order) and whose parent is earned. Empty when the act's tab is done.
+     * The next node the player might work on, in their current act's tab: an unearned, shown node whose parent is
+     * earned. A required node beats an optional one, one whose earlier steps ({@code after}) are all earned beats one
+     * still waiting on them, then the furthest along wins; ties go to tab order. Hidden nodes are stumbled on, never
+     * named. Empty when the act's tab is done.
      */
     public static Optional<Next> next(ServerPlayer player) {
         int act = Acts.of(player);
@@ -47,19 +49,22 @@ public final class Progress {
         for (ProgressTabs.Tab t : ProgressTabs.INSTANCE.tabs()) if (t.act() == act) tab = t;
         if (tab == null) return Optional.empty();
         Next best = null;
-        double bestShare = -1;
+        double bestScore = -1;
         for (ResourceLocation id : tab.nodes()) {
             AdvancementHolder adv = player.server.getAdvancements().get(id);
             if (adv == null) continue;
             DisplayInfo display = adv.value().display().orElse(null);
             AdvancementProgress p = player.getAdvancements().getOrStartProgress(adv);
-            if (display == null || p.isDone()) continue;
+            if (display == null || display.isHidden() || p.isDone()) continue;
             ResourceLocation parent = adv.value().parent().orElse(null);
             if (parent != null && !has(player, parent)) continue;
             int done = count(p.getCompletedCriteria()), total = done + count(p.getRemainingCriteria());
-            double share = total == 0 ? 0 : (double) done / total;
-            if (share > bestShare) {
-                bestShare = share;
+            boolean ready = true;   // gen.py names a node's earlier-step criteria `after` or `after:<id>`
+            for (String c : p.getRemainingCriteria()) if (c.startsWith("after")) ready = false;
+            double score = (tab.required().contains(id) ? 4 : 0) + (ready ? 2 : 0)
+                    + (total == 0 ? 0 : 0.99 * done / total);
+            if (score > bestScore) {
+                bestScore = score;
                 best = new Next(id, display.getTitle(), display.getDescription(), display.getIcon(), done, total);
             }
         }

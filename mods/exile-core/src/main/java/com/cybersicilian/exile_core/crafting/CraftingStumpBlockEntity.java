@@ -208,6 +208,8 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
         cells = g.bits();
         sound(SoundEvents.WOOD_PLACE, 0.8f, 1.2f);
         changed();
+        // the step Landfall's Inlay node waits on: the bed, the paraglider and the water wheel need the outer ring
+        com.cybersicilian.exile_core.hints.ExileHints.fire(player, "exile_core:stump_inlaid", (String) null);
     }
 
     /**

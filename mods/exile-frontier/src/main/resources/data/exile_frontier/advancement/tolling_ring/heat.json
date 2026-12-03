@@ -23,14 +23,6 @@
   },
   "criteria": {
     "c0": {
-      "trigger": "exile_core:hint",
-      "conditions": {
-        "trigger": "place",
-        "match": "tfmg:coke_oven",
-        "count": 1
-      }
-    },
-    "c1": {
       "trigger": "exile_core:holding",
       "conditions": {
         "match": "tfmg:coal_coke",
@@ -50,9 +42,6 @@
   "requirements": [
     [
       "c0"
-    ],
-    [
-      "c1"
     ],
     [
       "after"

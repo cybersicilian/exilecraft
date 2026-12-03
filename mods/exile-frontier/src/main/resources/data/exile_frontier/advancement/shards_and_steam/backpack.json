@@ -2,30 +2,30 @@
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
-      "modid": "create_ltab"
+      "modid": "sophisticatedbackpacks"
     }
   ],
-  "parent": "exile_frontier:tolling_ring/root",
+  "parent": "exile_frontier:shards_and_steam/bellbronze",
   "display": {
     "icon": {
-      "id": "minecraft:filled_map"
+      "id": "sophisticatedbackpacks:backpack"
     },
     "title": {
-      "translate": "exile_frontier.adv.tolling_ring.treasure_map"
+      "translate": "exile_frontier.adv.shards_and_steam.backpack"
     },
     "description": {
-      "translate": "exile_frontier.adv.tolling_ring.treasure_map.desc"
+      "translate": "exile_frontier.adv.shards_and_steam.backpack.desc"
     },
     "frame": "task",
     "show_toast": true,
     "announce_to_chat": false,
-    "hidden": true
+    "hidden": false
   },
   "criteria": {
     "c0": {
       "trigger": "exile_core:holding",
       "conditions": {
-        "match": "create_ltab:*_map",
+        "match": "sophisticatedbackpacks:backpack",
         "count": 1
       }
     }

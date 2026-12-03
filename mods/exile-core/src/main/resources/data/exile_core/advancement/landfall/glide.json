@@ -33,7 +33,8 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_core:landfall/dry"
+          "exile_core:landfall/dry",
+          "exile_core:landfall/inlay"
         ],
         "any": false
       }
