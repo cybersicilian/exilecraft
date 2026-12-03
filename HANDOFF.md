@@ -72,7 +72,6 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 2026-12-02: Welkin structures, storms and the animated location banner: [details](docs/handoff/pack-state/90-welkin-and-banner-2026-12-02.md); client checks remain in #1635, #1672, #1679 and #1789.
 
-
 2026-12-02: Globe exports show live (`tools/globe/preview.html?live`); a fresh world on seed `BC2027` waits on Ian and the game slot: [details](docs/handoff/pack-state/91-globe-live-bc2027-2026-12-02.md).
 
 2026-12-02: **`main` packaged at 486bdc41** (Ian; [#1354](https://github.com/cybersicilian/exilecraft/issues/1354)): sprites #1794, country rock #1775, redwoods #71 and wave 9 in; `buildMods` with tests passed, the playtest server and `fg27-test-all` had byte-equal jars at 16:09, new error line [#1841](https://github.com/cybersicilian/exilecraft/issues/1841); no client joined, no GameTest. Since then: **Welkin crash fixed** (695ba1aa: a floating island that names a biome crashed its chunk's biome step; `WelkinGameTest` passes), in `fg27-test-all` but not yet on the server, which the BC2027 session restarted at 16:30 on `playtest-bc2027` with the 16:07 wilderness jar. No `.mrpack` until #1731 lands.
@@ -264,11 +263,11 @@ Older backlog (8 GB and performance, Lantern, pruning, Wake Hall, factory and po
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-02 18:53 MST** · codex-mcp-client · `h-f787c9` — #1749 client checks each tracked in #1850–#1857; no client check seen because the display was locked. **Next:** With an unlocked display and available game slot, carry out each follow-up client check, recording evidence and fixing defects; compare matched performance baseline for #1852. **Issues:** opened #1850, #1851, #1852, #1853, #1854, #1855, #1856, #1857; closed #1749.
 - **2026-12-02 18:31 MST** · local-agent-mode-eng-journal · `h-46cf97` — Welkin waterfalls now end in the air, and storms show on the cloud sea (d4631693). **Next:** #1679 and #1635 client look (one game slot): a lake's fall ending in mist on a major island; a thunderhead and an overworld thunderstorm seen from an island above the sea, with Sodium and with Iris;…
 - **2026-12-02 18:24 MST** · local-agent-mode-eng-journal · `h-7f029a` — Welkin summits and aerie redrawn (58aad86a): the summit cairn is a stepped heap of dry stone with flag, sign and register; the storm-watch a dais (rod still 3 over the top), copper pin footings at 7, a fallen armillary ring and wind-breaks; the aerie a hall w… **Next:** #1672 and #1635 client looks (one game slot): door, ladder, lectern and stair facings on aeries of every turn; the storm-watch's ring and wind-breaks on a real summit; a Storm Lens at the rod still c…
 - **2026-12-02 17:44 MST** · claude-code · `h-954dc2` — #1659: palette-only biomes take their slot places first; like rows and three climates (Saltcrust 0.8, Erg 1.2, Smokewater 0.2) tuned with the new slot_sharing.py --sweep against the 2 Dec globe export. **Next:** Export a fresh world in #1653's boot and run biome_audit.py --check; #1659 closes when all ten appear and none is under 0.25%.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-02 17:40 MST** · local-agent-mode-eng-journal · `h-824760` — Characters at the door (#1844, 449afc94): the world and server lists show three character slots under each save or server (face, name, level, or "New character"); a click joins as that character. **Next:** Client check on #1844 (one game slot): faces and levels on a save, joining as a second character, New character through the sheet to the pod, a server after one visit, an old save without looks. **Issues:** opened #1844.
 <!-- /composite:deltas -->
 
