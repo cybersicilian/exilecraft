@@ -5,6 +5,7 @@ import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.boss.parts.BossPartEntity;
 import com.cybersicilian.exile_frontier.boss.parts.BossParts;
 import com.cybersicilian.exile_frontier.boss.parts.PartedBoss;
+import com.cybersicilian.exile_frontier.boss.parts.WorldClockController;
 import com.cybersicilian.exile_frontier.foundry.FoundryData;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import java.util.ArrayList;
@@ -312,7 +313,8 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<>(this, "move", 6,
+        // The world clock keeps the idle and walk in step with the part hitboxes the server poses (boss/parts).
+        controllers.add(new WorldClockController<>(this, "move", 6,
                 state -> state.setAndContinue(state.isMoving() && !revealing() ? WALK : IDLE)));
         AnimationController<SlagRegentEntity> action = new AnimationController<>(this, "action", 2, state -> PlayState.STOP);
         for (String clip : CLIPS) {

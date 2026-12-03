@@ -6,6 +6,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -17,9 +18,13 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.saksolm.monsterexpansion.entity.animations.hitbox.AnimationDefinition;
 import net.saksolm.monsterexpansion.entity.animations.hitbox.AnimationPlayer;
 import org.jetbrains.annotations.Nullable;
 
@@ -158,25 +163,76 @@ public final class BossParts {
         return -1;
     }
 
-    /** Server: a hit on one of the boss's hitboxes. */
-    boolean hurt(BossPartEntity part, DamageSource source, float amount) {
+    /** Where a blow on a hitbox lands: the zone it meets, that zone's hitzone now, and the hitbox's middle. */
+    record Landing(Zone zone, float hitzone, Vec3 at) {}
+
+    /** Server: where a blow by {@code source} on {@code part} lands, or null (no striker, the boss's own, a stale box). */
+    @Nullable Landing land(BossPartEntity part, DamageSource source) {
         Entity by = source.getEntity();
         int index = indexOf(part);
-        if (by == null || by == boss || index < 0 || boss.level().isClientSide) return false;
+        if (by == null || by == boss || index < 0 || boss.level().isClientSide) return null;
         Zone zone = zoneOf(index);
-        float hitzone = broken.contains(zone.name()) ? zone.broken() : zone.hitzone();
-        if (!boss.hurtFromPart(source, amount * hitzone, hitzone, part.getBoundingBox().getCenter())) return false;
-        if (zone.breakable() && !broken.contains(zone.name())) {
-            int before = stage(zone);
-            taken.merge(zone.name(), amount, Float::sum);
-            if (taken.get(zone.name()) >= zone.share() * boss.getMaxHealth()) {
-                breakZone(zone, source);
-            } else if (stage(zone) > before) {
-                crack(part.getBoundingBox().getCenter(), zone);
-            }
-            syncWear();
-        }
+        return new Landing(zone, broken.contains(zone.name()) ? zone.broken() : zone.hitzone(), part.getBoundingBox().getCenter());
+    }
+
+    /** Server: a hit on one of the boss's hitboxes. */
+    boolean hurt(BossPartEntity part, DamageSource source, float amount) {
+        Landing landing = land(part, source);
+        if (landing == null || !boss.hurtFromPart(source, amount * landing.hitzone(), landing.hitzone(), landing.at())) return false;
+        wear(landing, amount, source);
         return true;
+    }
+
+    /** Server, after a blow has landed: a breakable zone takes the whole blow, and cracks or breaks. */
+    void wear(Landing landing, float amount, DamageSource source) {
+        Zone zone = landing.zone();
+        if (!zone.breakable() || broken.contains(zone.name())) return;
+        int before = stage(zone);
+        taken.merge(zone.name(), amount, Float::sum);
+        if (taken.get(zone.name()) >= zone.share() * boss.getMaxHealth()) {
+            breakZone(zone, source);
+        } else if (stage(zone) > before) {
+            crack(landing.at(), zone);
+        }
+        syncWear();
+    }
+
+    /**
+     * Server: where a blow that met the boss's own box lands, when its line runs through one of the hitboxes: the
+     * striker's aim for a blow in hand, a projectile's flight. A body box can hold a part inside it (the Regent's star
+     * coal, the Orrery's storm glass), which no crosshair or arrow would otherwise reach. Null when the line meets none.
+     */
+    @Nullable Landing onLine(DamageSource source) {
+        Vec3[] line = line(source);
+        if (line == null) return null;
+        BossPartEntity nearest = null;
+        double best = Double.MAX_VALUE;
+        for (BossPartEntity e : entities) {
+            if (e == null || e.isRemoved()) continue;
+            Optional<Vec3> at = e.getBoundingBox().clip(line[0], line[1]);
+            if (at.isPresent() && at.get().distanceToSqr(line[0]) < best) {
+                best = at.get().distanceToSqr(line[0]);
+                nearest = e;
+            }
+        }
+        return nearest == null ? null : land(nearest, source);
+    }
+
+    /** A blow's line, from and to, or null when it has none (a blast, a fall, the weather). */
+    private static Vec3[] line(DamageSource source) {
+        Entity direct = source.getDirectEntity();
+        if (direct instanceof Projectile p) {
+            Vec3 v = p.getDeltaMovement();
+            if (v.lengthSqr() < 1.0E-6) return null;
+            Vec3 dir = v.normalize();
+            return new Vec3[]{p.position().subtract(dir.scale(2)), p.position().add(dir.scale(Math.max(4, v.length() * 2)))};
+        }
+        if (direct instanceof LivingEntity striker) {
+            double reach = striker instanceof Player player ? player.entityInteractionRange() + 1 : 6;
+            Vec3 eye = striker.getEyePosition();
+            return new Vec3[]{eye, eye.add(striker.getViewVector(1F).scale(reach))};
+        }
+        return null;
     }
 
     /** 0 whole, 1 a third taken, 2 two thirds taken, 3 broken. */
@@ -241,17 +297,19 @@ public final class BossParts {
             }
             build(rig);
         }
-        boolean moving = Mth.lengthSquared(boss.getX() - boss.xo, boss.getZ() - boss.zo) > 1.0E-4;
-        if (player.getAnimation("walk") != null && moving != player.isPlaying("walk")) {
-            if (moving) player.playAnimation("walk");
-            else player.stopAnimation("walk");
-        }
-        if (player.getAnimation("idle") != null && !moving) player.playAnimation("idle");
-        else player.stopAnimation("idle");
+        // The walk while it moves, if the model has one; else the idle (a flying boss with no walk idles on the wing).
+        boolean walking = player.getAnimation("walk") != null
+                && Mth.lengthSquared(boss.getX() - boss.xo, boss.getZ() - boss.zo) > 1.0E-4;
         player.tick();
+        loop("walk", walking);
+        loop("idle", !walking);
         float yaw = boss.yBodyRot * Mth.DEG_TO_RAD;
         for (int i = 0; i < entities.length; i++) {
-            if (gone(i)) continue;
+            if (gone(i)) {
+                if (entities[i] != null) entities[i].discard(); // a zone broken quietly takes its hitbox too
+                entities[i] = null;
+                continue;
+            }
             BossPartEntity part = entities[i];
             if (part == null || part.isRemoved()) {
                 part = entities[i] = make(i);
@@ -261,6 +319,22 @@ public final class BossParts {
                 place(part, yaw);
             }
         }
+    }
+
+    /**
+     * Plays or stops a looping clip, held to the world clock (game time, modulo its length), the same point
+     * {@link WorldClockController} draws it at on every client, so a spinning ring's hitboxes stand where it is drawn.
+     */
+    private void loop(String clip, boolean on) {
+        AnimationDefinition def = player.getAnimation(clip);
+        if (def == null) return;
+        if (!on) {
+            player.stopAnimation(clip);
+            return;
+        }
+        player.playAnimation(clip); // a no-op while it plays
+        double length = Math.max(1.0, def.lengthInSeconds() * 20.0);
+        player.setAnimationTick(clip, (float) (boss.level().getGameTime() % length));
     }
 
     private final Map<String, float[]> sizes = new HashMap<>();

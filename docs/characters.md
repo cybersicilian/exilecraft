@@ -562,7 +562,7 @@ are asked for by feat id where they act.
   #1645.
 - The Look and Clothes pages, the boxes and the clothes are built and unit tested but have not been seen in the game
   (#1645).
-- A look can't be changed after creation, and the first-person arm shows the look but not a sleeve.
+- The awake sleeper can change its look from its row in the pod register (or the pause-menu register where there are no pods); Done saves it, Cancel leaves it unchanged. The first-person arm shows the look but not a sleeve.
 - The register lists sleepers by name; it doesn't show their figures (the world and server lists do, #1844).
 - The door's slots (#1844) are built but not yet seen in a client; the checks are on the issue.
 - Third-party mods that key data by account UUID share it across sleepers; ours key ownership, standing and skill
