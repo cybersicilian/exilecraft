@@ -185,6 +185,21 @@ crafted, no drop, raised again a day after one is broken. Merchants obey the sam
 market when they sell. The rules are `libs/exile-rules` `realm/trade/TollPost` (the share of a load, where a route
 crosses, which side of the boom you are on). The how-to is a process card that stands by the post.
 
+**Built (2026-12-03, compiled, not yet seen in a world): realm roads** ([#1948](https://github.com/cybersicilian/exilecraft/issues/1948)).
+Ian, 2026-12-03: "Settlements in the same realm should be generally connected to each other, feeding in to the capital
+of the parent." Each realm is a tree of groups: a barony's towns under its capital, the baronies' capitals under their
+duchy's, the duchies' under the crown's. In each group every town feeds one nearer the group's capital, the cheapest to
+reach counting half of how far that one still is from the capital (`libs/exile-rules` `world/FeederTree`), so
+neighbours join each other and their road runs on toward the capital, and a town out on its own goes straight there.
+Commons opens a **realm road** along every feed (`world/TownLinks`, `Transport.Link.trunk`): it opens whatever its
+length, the town nearer the capital builds it as it builds any road (a hamlet's stays a trail until it is a village),
+and once it is a road it carries trade and travellers the whole way. Legends `realm/RealmRoads` reads the groups from the
+records (a town is in the barony whose land it stands on; a holding's capital is its most-peopled town on its seat's
+land, else its seat-holding vassal's capital), so the roads follow each season's lieges. Towns on unheld land, and
+roads between towns of two realms, still open by reach, and toll posts stand where those cross. Left: the history's
+own road sites along the liege chain ([#1949](https://github.com/cybersicilian/exilecraft/issues/1949)), and no paved
+road over open sea ([#1950](https://github.com/cybersicilian/exilecraft/issues/1950)).
+
 ### R4. The world turn (L): *(the stage)*
 
 Once a season, every realm and faction takes a turn in a fixed order, resolved by pure rules from its ledger:

@@ -95,5 +95,47 @@ class TransportTest {
         assertTrue(link.inRange());
     }
 
+    /**
+     * Ian, 2026-12-03: a realm's towns are joined on the way to its capital. A realm road opens past any reach, the
+     * town nearer the capital builds it, and once a road it carries trade the whole way.
+     */
+    @Test
+    void aRealmRoadOpensPastReachAndCarriesOnceItIsARoad() {
+        UUID seat = UUID.randomUUID(), village = UUID.randomUUID();
+        assertNull(Transport.open(seat, village, 1500, ends(Tier.VILLAGE, 0, false)), "1,800 blocks is past any road");
+        Transport.Link link = Transport.trunk(seat, village, 1500);
+        assertEquals(seat, link.a, "the town nearer the capital lays it, from its end");
+        assertEquals(1800, link.length);
+        assertTrue(link.trunk);
+        assertFalse(link.inRange(), "a worn trail that long carries nothing");
+        assertEquals(Kind.TRAIL, Transport.best(link, ends(Tier.HAMLET, 0, false)), "a hamlet still can't lay a road");
+        assertEquals(Kind.ROAD, Transport.best(link, ends(Tier.VILLAGE, 0, false)));
+        Market market = new Market(0);
+        market.addStock("stone", 10_000);
+        for (int day = 0; day < 40 && link.built != Kind.ROAD; day++) Transport.day(link, ends(Tier.VILLAGE, 0, false), 2, market);
+        assertEquals(Kind.ROAD, link.built);
+        assertTrue(link.inRange(), "the realm's road carries the whole way");
+        assertTrue(Transport.deliver(link, 10) > 0);
+    }
+
+    /** A realm road the realm stops wanting is dropped only if nothing was done on it and reach can't keep it. */
+    @Test
+    void anUnwantedRealmRoadIsDroppedOnlyIfNothingWasDoneOnIt() {
+        Transport.Ends villages = ends(Tier.VILLAGE, 0, false);
+        Transport.Link far = Transport.trunk(UUID.randomUUID(), UUID.randomUUID(), 1500);
+        assertFalse(Transport.idle(far, villages), "still a realm road");
+        far.trunk = false;
+        assertTrue(Transport.idle(far, villages), "too far to open by reach, and never begun");
+        far.owed = 3;
+        assertFalse(Transport.idle(far, villages), "the towns still have a tab");
+        far.owed = 0;
+        far.building = Kind.ROAD;
+        assertFalse(Transport.idle(far, villages), "a road under way is finished");
+
+        Transport.Link near = Transport.trunk(UUID.randomUUID(), UUID.randomUUID(), 300);
+        near.trunk = false;
+        assertFalse(Transport.idle(near, villages), "near enough to keep by reach");
+    }
+
     // Trade along links (cargo shared, losses, prices, tolls) is tested in TownTradeTest (#1422).
 }
