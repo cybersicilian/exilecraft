@@ -50,7 +50,8 @@
       "conditions": {
         "advancements": [
           "exile_frontier:shards_and_steam/bellbronze",
-          "exile_frontier:shards_and_steam/precision"
+          "exile_frontier:shards_and_steam/precision",
+          "exile_frontier:shards_and_steam/grey_metals"
         ],
         "any": false
       }

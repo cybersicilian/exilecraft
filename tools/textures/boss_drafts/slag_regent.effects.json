@@ -1,0 +1,117 @@
+{
+ "_doc": "What each Slag Regent clip throws off, on the clip's own clock (tools/textures/anim_fx.py bakes it into slag_regent.animation.json; the mod's BossFx plays it). Particles follow the bone through the clip; the server's own impact effects (SlagRegentEntity, RegentDraught) land where the blow is judged, so these are the motion's: embers off the raised maul, the swing's trail, drips from the ladle, the stacks roaring and choking. Seconds, or beats in the summon (136 bpm). Points are model pixels from each bone's pivot.",
+ "points": {
+  "maul": {"maul_fissures": [0, 0, 0]},
+  "ladle": {"slag_surface": [0, 0.5, 0]},
+  "drips": {"slag_drip_1": [-0.5, -4, -5.5], "slag_drip_2": [0.5, -2, 3.5]},
+  "sole": {"right_foot": [0, -4, -2]},
+  "firebox": {"firebox": [0, 0, -1.5]},
+  "flues": {"flue_1": [0, 18, 0], "flue_2": [0, 18, 0], "flue_3": [0, 13, 0], "flue_4": [0, 13, 0],
+            "flue_centre": [0, 24, 0]},
+  "tuyeres": {"tuyere_left_1_heat": [0, 0, -2], "tuyere_left_2_heat": [0, 0, -2], "tuyere_right_1_heat": [0, 0, -2],
+              "tuyere_right_2_heat": [0, 0, -2]},
+  "core": {"core": [0, 0, -1.5]},
+  "body": {"torso": [0, 14, 0]}
+ },
+ "clips": {
+  "maul_slam": [
+   {"t": 0.05, "sound": "minecraft:block.grindstone.use", "volume": 1.2, "pitch": 0.5, "note": "iron grinds as it hefts the maul"},
+   {"t": [0.1, 0.8], "every": 0.1, "particle": "minecraft:small_flame", "from": "maul", "count": 2, "spread": 0.25, "up": 0.02},
+   {"t": 0.5, "sound": "minecraft:block.blastfurnace.fire_crackle", "volume": 2.0, "pitch": 0.6},
+   {"t": [0.5, 0.8], "every": 0.15, "particle": "minecraft:lava", "from": "maul", "count": 1},
+   {"t": 0.8, "sound": "minecraft:entity.player.attack.sweep", "volume": 2.5, "pitch": 0.45, "note": "the swing"},
+   {"t": [0.84, 0.92], "every": 0.04, "particle": "minecraft:flame", "from": "maul", "count": 5, "spread": 0.35, "note": "the trail"},
+   {"t": 0.95, "particle": "minecraft:block{block_state:\"minecraft:magma_block\"}", "from": "maul", "ground": 1, "ring": 1.3, "count": 32, "speed": 0.28, "up": 0.14},
+   {"t": 0.95, "particle": "minecraft:large_smoke", "from": "maul", "ground": 1, "ring": 1.6, "count": 10, "speed": 0.06, "up": 0.03},
+   {"t": 0.95, "particle": "minecraft:explosion", "from": "maul", "ground": 1, "count": 1},
+   {"t": 0.95, "sound": "minecraft:item.mace.smash_ground_heavy", "volume": 2.0, "pitch": 0.6},
+   {"t": [1.05, 1.45], "every": 0.1, "particle": "minecraft:smoke", "from": "maul", "count": 2, "spread": 0.4, "up": 0.03}
+  ],
+  "stamp": [
+   {"t": 0.45, "sound": "minecraft:block.piston.extend", "volume": 1.5, "pitch": 0.5, "note": "the knee comes up"},
+   {"t": [0.6, 0.95], "every": 0.1, "particle": "minecraft:falling_lava", "from": "sole", "count": 2, "spread": 0.3},
+   {"t": 1.0, "particle": "minecraft:block{block_state:\"minecraft:magma_block\"}", "from": "sole", "ground": 1, "ring": 1.0, "count": 24, "speed": 0.22, "up": 0.1},
+   {"t": 1.0, "particle": "minecraft:large_smoke", "from": "sole", "ground": 1, "ring": 1.4, "count": 8, "speed": 0.05},
+   {"t": 1.0, "particle": "minecraft:lava", "from": "sole", "ground": 1, "count": 4, "spread": 0.4},
+   {"t": 1.0, "sound": "minecraft:item.mace.smash_ground", "volume": 2.0, "pitch": 0.5}
+  ],
+  "ladle_fling": [
+   {"t": 0.1, "sound": "minecraft:block.lava.ambient", "volume": 1.5, "pitch": 0.7},
+   {"t": [0.0, 0.5], "every": 0.1, "particle": "minecraft:falling_lava", "from": "drips", "count": 1, "note": "slag drips off the bowl as it swings back"},
+   {"t": 0.5, "sound": "minecraft:entity.player.attack.sweep", "volume": 2.0, "pitch": 0.7},
+   {"t": 0.6, "particle": "minecraft:lava", "from": "ladle", "count": 10, "spread": 0.3, "speed": 0.2, "dir": [0, 1, 0], "note": "the globs leave the bowl"},
+   {"t": 0.6, "particle": "minecraft:flame", "from": "ladle", "count": 12, "spread": 0.35, "speed": 0.15, "dir": [0, 1, 0]},
+   {"t": 0.6, "sound": "minecraft:block.lava.pop", "volume": 2.0, "pitch": 0.5},
+   {"t": [0.7, 1.1], "every": 0.1, "particle": "minecraft:falling_lava", "from": "drips", "count": 1}
+  ],
+  "stoke_call": [
+   {"t": 0.3, "sound": "minecraft:entity.breeze.inhale", "volume": 2.0, "pitch": 0.4, "note": "the bellows draw"},
+   {"t": 0.8, "sound": "minecraft:block.blastfurnace.fire_crackle", "volume": 3.0, "pitch": 0.7},
+   {"t": [0.8, 1.2], "every": 0.1, "particle": "minecraft:flame", "from": "firebox", "count": 6, "spread": 0.4, "speed": 0.08, "dir": [0, 0.3, -1], "note": "fire licks out of the open door"},
+   {"t": 1.0, "particle": "minecraft:flame", "from": "flues", "count": 4, "spread": 0.15, "speed": 0.05, "up": 0.18, "note": "the stoke roars up the stacks"},
+   {"t": 1.0, "particle": "minecraft:flame", "from": "tuyeres", "count": 3, "spread": 0.1, "speed": 0.06},
+   {"t": 1.0, "sound": "minecraft:item.firecharge.use", "volume": 2.5, "pitch": 0.5},
+   {"t": [1.1, 1.4], "every": 0.15, "particle": "minecraft:large_smoke", "from": "flues", "count": 1, "up": 0.08}
+  ],
+  "gutter": [
+   {"t": 0.4, "sound": "minecraft:block.lava.extinguish", "volume": 2.0, "pitch": 0.5, "note": "the fire chokes"},
+   {"t": [0.3, 4.3], "every": 0.4, "particle": "minecraft:smoke", "from": "flues", "count": 2, "spread": 0.1, "up": 0.04},
+   {"t": [0.5, 4.0], "every": 0.5, "particle": "minecraft:smoke", "from": "firebox", "count": 2, "spread": 0.3, "speed": 0.03, "dir": [0, 0.5, -1]},
+   {"t": 4.5, "sound": "minecraft:item.firecharge.use", "volume": 2.0, "pitch": 0.6, "note": "it draws again"},
+   {"t": 4.6, "particle": "minecraft:flame", "from": "flues", "count": 3, "spread": 0.1, "up": 0.12},
+   {"t": 4.6, "particle": "minecraft:flame", "from": "firebox", "count": 6, "spread": 0.4, "speed": 0.08, "dir": [0, 0.3, -1]}
+  ],
+  "backdraft": [
+   {"t": [0.2, 1.7], "every": 0.15, "particle": "minecraft:smoke", "from": "firebox", "ring": 1.6, "count": 6, "speed": -0.08, "note": "air drawn in at the door"},
+   {"t": [1.0, 1.8], "every": 0.2, "particle": "minecraft:small_flame", "from": "firebox", "count": 3, "spread": 0.3},
+   {"t": 1.3, "sound": "minecraft:entity.breeze.inhale", "volume": 3.0, "pitch": 0.35},
+   {"t": 2.0, "particle": "minecraft:flame", "from": "firebox", "count": 30, "spread": 0.3, "speed": 0.35, "dir": [0, 0.15, -1], "note": "the blast out of the door"},
+   {"t": 2.0, "particle": "minecraft:lava", "from": "firebox", "count": 6, "spread": 0.4, "speed": 0.2, "dir": [0, 0.3, -1]},
+   {"t": 2.0, "particle": "minecraft:explosion", "from": "firebox", "count": 1},
+   {"t": 2.0, "particle": "minecraft:flame", "from": "flues", "count": 6, "spread": 0.1, "up": 0.3},
+   {"t": [2.2, 2.8], "every": 0.2, "particle": "minecraft:large_smoke", "from": "flues", "count": 1, "up": 0.08}
+  ],
+  "shed": [
+   {"t": 0.1, "sound": "minecraft:block.deepslate.break", "volume": 2.5, "pitch": 0.5},
+   {"t": 0.35, "particle": "minecraft:lava", "from": "core", "count": 8, "spread": 0.5, "speed": 0.15, "dir": [0, 0.4, -1], "note": "the star coal spits through the broken crust"},
+   {"t": 0.35, "particle": "minecraft:flame", "from": "body", "count": 16, "spread": 1.0, "speed": 0.05},
+   {"t": 0.35, "particle": "minecraft:large_smoke", "from": "body", "count": 8, "spread": 1.0, "up": 0.05},
+   {"t": 0.4, "sound": "minecraft:block.basalt.break", "volume": 2.0, "pitch": 0.5}
+  ],
+  "summon": [
+   {"t": [0, 3.5], "every": 0.5, "particle": "minecraft:large_smoke", "from": "flues", "count": 1, "up": 0.06, "note": "the cold stacks smoke"},
+   {"t": 4, "particle": "minecraft:flame", "from": "firebox", "count": 24, "spread": 0.3, "speed": 0.25, "dir": [0, 0.2, -1], "note": "beat 4: the fire catches"},
+   {"t": 4, "particle": "minecraft:flame", "from": "flues", "count": 5, "spread": 0.1, "up": 0.25},
+   {"t": 4, "sound": "minecraft:item.firecharge.use", "volume": 3.0, "pitch": 0.5},
+   {"t": 4, "sound": "minecraft:block.blastfurnace.fire_crackle", "volume": 3.0, "pitch": 0.6},
+   {"t": 7.5, "sound": "minecraft:entity.breeze.inhale", "volume": 2.0, "pitch": 0.5},
+   {"t": 8, "particle": "minecraft:flame", "from": "tuyeres", "count": 4, "spread": 0.1, "speed": 0.08},
+   {"t": [8, 12], "every": 1, "particle": "minecraft:flame", "from": "flues", "count": 2, "spread": 0.1, "up": 0.15},
+   {"t": 13.5, "sound": "minecraft:block.grindstone.use", "volume": 2.0, "pitch": 0.5},
+   {"t": 14, "particle": "minecraft:block{block_state:\"minecraft:magma_block\"}", "from": "maul", "ground": 1, "ring": 1.4, "count": 36, "speed": 0.3, "up": 0.15, "note": "beat 14: the maul comes down"},
+   {"t": 14, "particle": "minecraft:large_smoke", "from": "maul", "ground": 1, "ring": 1.8, "count": 12, "speed": 0.06},
+   {"t": 14, "particle": "minecraft:explosion", "from": "maul", "ground": 1, "count": 1},
+   {"t": 14, "sound": "minecraft:item.mace.smash_ground_heavy", "volume": 3.0, "pitch": 0.55},
+   {"t": 14, "sound": "minecraft:entity.generic.explode", "volume": 2.0, "pitch": 0.6},
+   {"t": [14.5, 15.5], "every": 0.5, "particle": "minecraft:smoke", "from": "maul", "count": 2, "spread": 0.4, "up": 0.03}
+  ],
+  "death": [
+   {"t": [0.1, 2.1], "every": 0.25, "particle": "minecraft:large_smoke", "from": "flues", "count": 1, "up": 0.07},
+   {"t": [0.2, 1.6], "every": 0.35, "particle": "minecraft:lava", "from": "core", "count": 2, "spread": 0.3},
+   {"t": 0.9, "sound": "minecraft:block.anvil.land", "volume": 2.0, "pitch": 0.4, "note": "the knees hit"},
+   {"t": 1.5, "sound": "minecraft:block.basalt.break", "volume": 2.5, "pitch": 0.4},
+   {"t": 1.65, "particle": "minecraft:large_smoke", "from": "firebox", "count": 10, "spread": 0.5, "speed": 0.05, "dir": [0, 0.6, -1], "note": "the fire goes out"},
+   {"t": 1.65, "particle": "minecraft:white_ash", "from": "body", "count": 30, "spread": 1.4},
+   {"t": 1.65, "sound": "minecraft:entity.generic.extinguish_fire", "volume": 3.0, "pitch": 0.4},
+   {"t": [1.7, 2.1], "every": 0.2, "particle": "minecraft:falling_lava", "from": "core", "count": 2, "spread": 0.3}
+  ],
+  "slag": [
+   {"t": [0.74, 5.24], "every": 1.5, "particle": "minecraft:lava", "bone": "slag_bubble_1", "at": [0, 0.5, 0], "count": 1, "note": "each bubble spits a glob as it bursts (the loop's pops, 0.02 s early while the bubble is still drawn)"},
+   {"t": [1.44, 5.44], "every": 2.0, "particle": "minecraft:lava", "bone": "slag_bubble_2", "at": [0, 0.5, 0], "count": 1},
+   {"t": [2.34, 5.34], "every": 3.0, "particle": "minecraft:lava", "bone": "slag_bubble_3", "at": [0, 0.5, 0], "count": 1},
+   {"t": [2.34, 5.34], "every": 3.0, "sound": "minecraft:block.lava.pop", "volume": 0.4, "pitch": 0.8, "note": "one quiet pop every three seconds, not one a bubble"},
+   {"t": [2.2, 5.2], "every": 3.0, "particle": "minecraft:falling_lava", "bone": "slag_drip_1", "at": [-0.5, -4, -5.5], "count": 1, "note": "the drips let go and keep falling"},
+   {"t": [0.9, 4.9], "every": 2.0, "particle": "minecraft:falling_lava", "bone": "slag_drip_2", "at": [0.5, -2, 3.5], "count": 1}
+  ]
+ }
+}

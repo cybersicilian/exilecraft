@@ -22,6 +22,17 @@ LANG = {"item": ("item", "block"), "mob": ("entity",)}
 VANILLA_DIMENSIONS = {"minecraft:overworld", "minecraft:the_nether", "minecraft:the_end"}
 
 
+def own_modules():
+    """Our mods' ids to their module folders (mods/*/gradle.properties `mod_id`)."""
+    out = {}
+    for p in glob.glob(f"{ROOT}/mods/*/gradle.properties"):
+        for line in open(p, encoding="utf-8"):
+            key, _, value = line.partition("=")
+            if key.strip() == "mod_id":
+                out[value.strip()] = os.path.dirname(p)
+    return out
+
+
 @dataclass(frozen=True)
 class Row:
     act: int | None   # None: our mod registers it but no ledger row places it
@@ -32,6 +43,7 @@ class Row:
 class Ids:
     def __init__(self, rows, ours):
         self.exact, self.globs = {}, []
+        self.blocks = {r["item"] for r in rows if r.get("kind") == "block"}
         for r in rows:
             row = Row(int(r["act"]) if r["act"].isdigit() else None, r["change"], f'{r["_family"]}.csv:{r["_line"]}')
             (self.globs.append((r["item"], row)) if "*" in r["item"] else self.exact.setdefault(r["item"], row))
@@ -49,6 +61,33 @@ class Ids:
                     if len(parts) == 3 and parts[0] in heads:
                         ours[kind].add(f"{parts[1]}:{parts[2]}")
         return cls(rows, ours)
+
+    def block_only(self, ident):
+        """True for a block from a mod whose assets live in this repo (the ledger names it, or it has a blockstate) that
+        has no item model: it has no item, so it can't be an icon or held (NeoForge loads an advancement with such an
+        icon with no display)."""
+        if ":" not in ident:
+            return False
+        ns, path = ident.split(":", 1)
+        module = own_modules().get(ns)
+        if module is None:
+            return False   # another mod's block: its item model is in its jar
+        dirs = [d for d in glob.glob(f"{module}/**/src/*/*/assets/{ns}", recursive=True)
+                if "/build/" not in d]   # resources/ and generated/, in a module or its subprojects
+        if ident not in self.blocks and not any(os.path.exists(f"{d}/blockstates/{path}.json") for d in dirs):
+            return False
+        return not any(os.path.exists(f"{d}/models/item/{path}.json") or os.path.exists(f"{d}/items/{path}.json")
+                       for d in dirs)
+
+    @staticmethod
+    def tree_seed(ident):
+        """True for a seed a Dynamic Trees species of ours registers (trees/<ns>/species/<name>.json makes <ns>:<name>_seed):
+        it exists only when Dynamic Trees is loaded, though it carries our namespace."""
+        ns, _, path = ident.partition(":")
+        module = own_modules().get(ns)
+        if module is None or not path.endswith("_seed"):
+            return False
+        return bool(glob.glob(f"{module}/src/*/resources/trees/{ns}/species/{path[:-5]}.json"))
 
     def look(self, kind, ident):
         """The ledger row for an id (exact, then the most specific glob), a bare Row if only our lang names it."""

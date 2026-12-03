@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "apotheosis"
+    }
+  ],
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "apotheosis:random_gem",
+          "purities": [
+            "cracked",
+            "chipped",
+            "flawed"
+          ]
+        }
+      ]
+    }
+  ]
+}

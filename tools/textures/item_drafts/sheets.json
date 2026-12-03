@@ -1009,5 +1009,11 @@
     {"mysticalagriculture:item/tertium_essence": ["nickel", "sandstone", "plastic"]},
     {"mysticalagriculture:item/wand": ["silver", "sandstone", "naphtha"]},
     {"mysticalagriculture:item/watering_can": ["silver", "steam"]}
+  ]},
+  "vehicles_01": {"grid": [4, 4], "cells": [
+    {"exile_core:item/wheelbarrow": ["wood", "iron"]}
+  ]},
+  "defence_01": {"grid": [2, 2], "cells": [
+    {"exile_core:item/rumble_sac": ["rumble_hide", "tallow", "rope"]}
   ]}
 }

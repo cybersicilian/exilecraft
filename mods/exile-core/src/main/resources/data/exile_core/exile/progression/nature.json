@@ -9674,6 +9674,13 @@
       "skill": "farming"
     },
     {
+      "id": "exile_core:netted_critter",
+      "act": 0,
+      "change": "keep",
+      "skill": "exploration",
+      "level": 1
+    },
+    {
       "id": "exile_core:nightlace",
       "act": 1,
       "change": "keep",

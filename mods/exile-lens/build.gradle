@@ -68,6 +68,8 @@ neoForge {
             systemProperty 'exile.lens.tours', file('tours').absolutePath
             systemProperty 'exile.lens.autotour', (project.findProperty('lensTour') ?: '').toString()
             systemProperty 'exile.lens.seed', (project.findProperty('lensSeed') ?: '2027').toString()
+            // -PlensPreset=minecraft:flat (or minecraft:amplified): the fresh world's preset, minecraft:normal unless named.
+            systemProperty 'exile.lens.preset', (project.findProperty('lensPreset') ?: '').toString()
         }
         server {
             server()
@@ -147,6 +149,8 @@ dependencies {
         localRuntime project(':exile-core')
         localRuntime project(':exile-commons')
         localRuntime project(':exile-frontier')
+    // Frontier requires Monster Expansion at run time, and its localRuntime does not carry over (#1994).
+    localRuntime project(':monster-expansion')
         localRuntime 'maven.modrinth:immersive-portals-neoforge:HbBv6YVB'
         localRuntime 'maven.modrinth:cloth-config:izKINKFg'
     }

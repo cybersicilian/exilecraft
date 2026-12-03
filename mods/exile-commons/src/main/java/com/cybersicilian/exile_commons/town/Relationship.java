@@ -33,6 +33,18 @@ public final class Relationship {
     /** Set by Exile Legends; without it every feeling fades. */
     public static volatile Bond bond = (person, player) -> false;
 
+    /** Hears each deed a townsperson felt ({@link Townsperson#feel}), after their regard moved. */
+    @FunctionalInterface
+    public interface Witness {
+        void felt(Townsperson person, java.util.UUID player, Event event);
+    }
+
+    /**
+     * Set by Exile Legends, which keeps a deed worth telling as word of the player and passes it to the person's kin
+     * and friends (docs/townsfolk-and-merchants.md § Word gets around). Without it nobody tells anyone.
+     */
+    public static volatile Witness witness = (person, player, event) -> { };
+
     /**
      * How much faster a player's good feelings grow: Trade's {@code trade.relationships} skill bonus (#1266), 0.5 at
      * level 99. Set by {@link com.cybersicilian.exile_commons.ExileCommons}; 0 (no player, no skill) until then.

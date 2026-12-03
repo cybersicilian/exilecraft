@@ -1,0 +1,30 @@
+{
+  "_comment": "MineTorio's biter world, the hive, with one change (2026-12-03, docs/globe.md § Burrows): coordinate_scale 2, as the globe's layer between the crust (1) and the Undergarden (4), so maps, waypoints and the border's centre read it at 1:2 (rings/dimensions.json). The Outlands' burrows map 1:2 in Exile Wilderness's Burrows; the dimension gate that kept x and z is cut. Every other key is the jar's (beta.112).",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "minetorio"
+    }
+  ],
+  "ultrawarm": false,
+  "natural": true,
+  "piglin_safe": false,
+  "respawn_anchor_works": true,
+  "bed_works": true,
+  "has_raids": false,
+  "has_skylight": true,
+  "has_ceiling": false,
+  "coordinate_scale": 2.0,
+  "ambient_light": 0.0,
+  "logical_height": 384,
+  "effects": "minetorio:biter_dimension",
+  "infiniburn": "#minecraft:infiniburn_overworld",
+  "min_y": -64,
+  "height": 384,
+  "monster_spawn_light_level": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 0,
+    "max_inclusive": 7
+  },
+  "monster_spawn_block_light_limit": 0
+}

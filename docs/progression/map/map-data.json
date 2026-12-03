@@ -337,6 +337,15 @@
    "model": "24-block Nullium cube, star of rays, 40 blocks"
   },
   {
+   "rung": "10 Core",
+   "act": 10,
+   "side": false,
+   "boss": "Kaplan, Lieutenant of Einhar",
+   "status": "new (arena built; fight #1942)",
+   "verb": "Drop the floor under him: cut out the keys of the bay he stands on, and lose that floor",
+   "model": "Hooded giant collier, a smoking charcoal clamp on his back, a bearded felling axe; 9 blocks"
+  },
+  {
    "rung": "10 Afterlight",
    "act": 10,
    "side": true,
@@ -32154,23 +32163,23 @@
    "mods": 261
   },
   "ledger": {
-   "rows": 23868,
+   "rows": 23900,
    "byChange": {
-    "keep": 11033,
+    "keep": 11056,
     "loot": 529,
-    "cut": 5624,
+    "cut": 5628,
     "hide": 2330,
     "hook": 554,
     "merge": 952,
     "retag": 50,
-    "recipe": 1711,
+    "recipe": 1712,
     "config": 86,
     "gate": 837,
-    "worldgen": 162
+    "worldgen": 166
    },
    "byActChange": {
     "1": {
-     "keep": 2114,
+     "keep": 2125,
      "hook": 74,
      "merge": 243,
      "hide": 410,
@@ -32185,11 +32194,11 @@
     "2": {
      "loot": 67,
      "merge": 87,
-     "keep": 1176,
+     "keep": 1181,
      "hook": 38,
-     "recipe": 118,
+     "recipe": 119,
      "hide": 38,
-     "worldgen": 16,
+     "worldgen": 19,
      "config": 13,
      "gate": 46,
      "retag": 1
@@ -32198,7 +32207,7 @@
      "loot": 140,
      "merge": 98,
      "recipe": 200,
-     "keep": 963,
+     "keep": 966,
      "worldgen": 17,
      "hook": 25,
      "cut": 3,
@@ -32233,30 +32242,30 @@
      "cut": 4
     },
     "cut": {
-     "cut": 5609
+     "cut": 5613
     },
     "0": {
      "hide": 1096,
      "hook": 74,
-     "keep": 3780,
+     "keep": 3784,
      "merge": 227,
      "loot": 52,
      "config": 24,
-     "recipe": 488,
+     "recipe": 489,
      "cut": 4,
      "gate": 9,
      "retag": 14,
      "worldgen": 28
     },
     "3": {
-     "keep": 1034,
+     "keep": 1036,
      "merge": 64,
      "hook": 47,
      "recipe": 152,
      "gate": 114,
      "hide": 211,
      "loot": 43,
-     "worldgen": 19,
+     "worldgen": 20,
      "config": 10,
      "cut": 1,
      "retag": 10
@@ -32274,10 +32283,10 @@
      "config": 1
     },
     "7": {
-     "keep": 386,
+     "keep": 384,
      "loot": 35,
      "hide": 136,
-     "recipe": 100,
+     "recipe": 99,
      "worldgen": 4,
      "gate": 48,
      "config": 1,
@@ -32345,11 +32354,11 @@
     },
     "bosses": {
      "5": 111,
-     "0": 115,
+     "0": 117,
      "3": 102,
-     "1": 101,
+     "1": 104,
      "6": 10,
-     "4": 50,
+     "4": 51,
      "2": 69,
      "8": 34,
      "7": 20,
@@ -32417,8 +32426,14 @@
      "2": 61,
      "8": 42
     },
+    "explosives": {
+     "1": 7,
+     "2": 4,
+     "3": 1,
+     "4": 1
+    },
     "factory-sim": {
-     "7": 55,
+     "7": 52,
      "4": 18,
      "1": 20,
      "6": 34,
@@ -32499,7 +32514,7 @@
     "guns": {
      "2": 29,
      "4": 14,
-     "3": 10,
+     "3": 9,
      "5": 4,
      "0": 10,
      "1": 11
@@ -32565,17 +32580,17 @@
      "8": 35,
      "1": 137,
      "5": 43,
-     "2": 51,
+     "2": 52,
      "4": 42,
      "6": 4
     },
     "nature": {
-     "0": 468,
+     "0": 470,
      "4": 55,
      "1": 110,
      "8": 215,
-     "2": 47,
-     "3": 36,
+     "2": 50,
+     "3": 37,
      "7": 227,
      "5": 15,
      "6": 2,
@@ -32638,13 +32653,14 @@
      "5": 22
     },
     "vehicles": {
-     "0": 42,
-     "3": 89,
-     "4": 73,
+     "0": 43,
+     "3": 91,
+     "4": 74,
      "5": 34,
      "8": 17,
      "1": 26,
      "7": 6,
+     "2": 1,
      "9": 4
     },
     "vitae": {
@@ -32660,7 +32676,7 @@
     "warfare": {
      "9": 70,
      "4": 32,
-     "1": 3,
+     "1": 4,
      "3": 13,
      "5": 9,
      "7": 8,

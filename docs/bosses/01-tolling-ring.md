@@ -1,8 +1,9 @@
 # The Tolling Ring
 
 **Rung / act / level band:** rung 1, Act 1, levels 5 to 12 (bestiary level 10). **Fight:** about 2.5 minutes,
-2 phases (3 in Dissonant). **Status:** built (phases 1 and 2, Dissonant echo, Hollow lateness, fork summon; real
-model on `claude/frontier-art-14`, not merged). This plan is the final fight and lists what changes in that code.
+2 phases (3 in Dissonant). **Status:** built (phases 1 and 2, Dissonant echo, Hollow lateness, fork summon; the
+GeckoLib model, its idle, toll, break, death and summon clips and the bells as part hitboxes, 2026-12-03, below;
+the Hush, the toll line and the Last Hour are not built yet, #561). This plan is the final fight and lists what changes in that code.
 **Signature verb:** be off the ground on the beat. Every toll hits everyone touching the world at once, wherever
 they stand, so you read the Ring's rhythm and jump on it. Its pair, the Hush, hits everyone in the air, so you read
 which note is coming as well as when.
@@ -68,21 +69,34 @@ root
                            waist 16×7×16 (6–13) · lip 20×4×3 ×2 + 3×4×14 ×2 (2–6) · ball 5×4×5 (0–4)
 ```
 
-- **Texture:** 128 × 128. All eight bells share UVs (rows 0 to 31), with a second "cracked" UV set for the six that
-  ever break. The tenor takes rows 32 to 79, and the hoop, spokes, hub and chain take rows 80 to 127.
+- **As built (2026-12-03):** a GeckoLib model with this tree, made by `tools/textures/boss_drafts/tolling_ring_rig.py`
+  and painted and baked by `tools/textures/bosses.py` like the Slag Regent and the Gale Orrery (bones `ring`, `hub`,
+  `hub_window`, `chain_0..2`, `spoke_0..3`, `hoop_0..7`, `bell_N` with `bell_N_yoke`, `bell_N_clapper` and
+  `bell_N_glow`, `tenor`, `tenor_bell`, `tenor_clapper`). Each bell is turned so its yoke lies along the hoop and it
+  swings out and in; the clappers are springs, so they lag the swing. The tenor's links 2 to 5 for the Last Hour
+  wait for that move.
+- **Texture:** the HD skin `geo_paint` paints at two texels a pixel (`bellbronze`, `iron`, `blackened_iron`), not
+  hand-laid UVs: the six bells that ever break carry Resonance crack forks, the rest only verdigris.
 - **Palette (Acts 0 to 3):** bronze #6B4A2B, #9C6B3C and highlight #C99A5B; verdigris streaks #4F8F7A where rain
   ran off the lips; riveted iron #4A4A4F and #6E6E74 for the hoop and chain; warm brown rust at the hoop joints.
-- **Glow layer** (Resonance blue-white #CFE6FF, the shared `GlowLayer`):
+- **Glow layer** (Resonance blue-white #CFE6FF; as built, the skin's glow mask, GeckoLib's glowing layer):
   - The hub's underside window pulses once a beat.
   - The cracks on the six breakable bells always glow, so the group can see which bells will come loose.
   - The inner lips of the bells light while a toll or Hush is drawing.
 - **Multipart:** yes. The ring turns, so one axis-aligned box can't match what is drawn.
-  - The main entity box covers the hub and tenor: 1.4 × 2.8 blocks (the registry's 4.0 × 1.5 changes).
-  - Each bell still on the hoop is a NeoForge `PartEntity` of 0.9 × 1.5 blocks. Bell positions come from the shared
-    geometry class, turned with the ring, so server and client agree. Hits on a bell pass to the Ring.
+  - The main entity box covers the hub and tenor: 1.4 × 2.8 blocks (built).
+  - As built, each bell on the hoop is one of Monster Expansion's part hitboxes on its bone (`boss/parts`, as the
+    Regent's and the Orrery's), not a NeoForge `PartEntity`. The idle that turns the ring runs on the world clock on
+    the server's hitboxes and on every client, so a bell is hit where it is drawn. Hits on a bell pass to the Ring
+    (hitzone 1.0).
+  - The six cracked bells (0, 1, 2, 4, 5, 6) break off at 7.5% of the Ring's health taken on them. One knocked off
+    before its phase never rises as a loose bell (DESIGN-CALLS, "The Tolling Ring on boss parts"); at its phase the
+    bells still on break off as before. Bells 3 and 7 never break.
   - The hoop and spokes (4 px and 3 px bars) can't be hit, and arrows pass through them.
-- **Loose bell:** the same bell cube list with a snapped 2×3×2 yoke stub, using the cracked UVs. Its entity is
-  0.9 × 1.5 (was 0.8 × 0.9). `TollingBellModel` changes to the 14 px lip.
+  - Damage cracks spread over the bronze and iron as its health falls, and over each of the eight bells as it
+    takes its own hits, the two whole bells too (`BossCracks`, `tolling_ring_cracks.png`).
+- **Loose bell:** the same bell cubes with a snapped 2×3×2 yoke stub and the cracked bronze. Its entity is 0.9 × 1.5
+  (built). Its GeckoLib model sways as it hunts and lunges (draw back, ring forward) with its mouth lit.
 
 ```
 side view, low hang (feet 0.5 block above the ground)

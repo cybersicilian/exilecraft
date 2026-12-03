@@ -10,7 +10,7 @@
     "DryLandMixin",
     "SporeCowMixin",
     "SporeCowShearMixin",
-    "LogStrapTemplateMixin",
+    "StructureMotifsMixin",
     "DiscBorderMixin",
     "LandmarkLocateMixin",
     "SeaHolderMixin",

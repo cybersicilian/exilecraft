@@ -95,7 +95,7 @@ pixel is 1/16 block everywhere.
 
 About 40 boxes. **The crown reads the court:** each outer flue is tied to one court damper and its mouth glows only
 while that damper is open, so a glance at the Regent shows its draught. Each `plate_*` part hides when its bit in
-the synced `PLATES` mask clears; the base texture under it shows glowing seams.
+its zone breaks (wear 3 in `BossParts`, below); the base texture under it shows glowing seams.
 
 **Texture sheet:** 256 × 256, Box UV. Four images on one layout: `slag_regent.png` (base), `slag_regent_glow.png`
 (molten mask: door, seams, ladle surface, visor, maul cracks), `slag_regent_flues.png` (the four outer flue mouths,
@@ -109,8 +109,41 @@ place it shows.
 **Glow layers (`GlowLayer`, from `claude/frontier-art-14`):** molten, brightness 0.3 + 0.175 per open damper (1.0
 at four); flues, per flue on or off with its damper; core, 1.0 once `plate_chest` is gone, pulsing while it gutters.
 
-**Not multipart.** The waist hinge leans, kneels and crouches, the arms carry the attacks, and the plates are hidden
-parts; one hierarchy does it all, and hits land on the one box that matches the drawn body.
+**As built (2026-12-03):** a GeckoLib model from the pipeline in the [README](README.md) (`boss_drafts/slag_regent.*`,
+`SlagRegentGeoModel`, `BossGeoRenderer`), one 2× HD skin with a glowmask in place of the four images above. Eleven
+clips (`slag_regent.choreo.json`): idle, walk, the maul slam (it lands 0.95 s after the cue, `SLAM_IMPACT`, on the
+spot 3.2 blocks ahead), the stamp, the ladle fling (the glob leaves at 0.6 s, `FLING_RELEASE`), the stoke call,
+gutter, shed, backdraft, the summon (16 beats of B07 at 136 bpm) and death (2.2 s). The crown's dampers swing open
+and shut with `DRAWING`; broken plates hide through `BossWear`. Two loops run on controllers of their own over all of
+it: `slag` (the ladle's slag bubbles, pops and drips) and `breathe` (Ian, 2026-12-03: "the slag regent's plates
+should breathe and pulse with magma"). On each 3 s breath every plate swells 3% and lifts half a pixel off the body
+while the magma seam under it (`plate_*_heat`, a frame of ember just past the plate's edge) widens and flares to full
+glow, then cools as the plate settles (`SlagRegentGeoModel.glow`, through `BossGeoRenderer.GlowStrength`). As the
+Regent nears the shed (`strain`, 0 at full health to 1 at half) it breathes up to twice as fast and its seams cool
+less between breaths; a broken plate takes its seam with it, so the shed ends the breathing.
+
+**Multipart, on Monster Expansion's parts (Ian, 2026-12-03: "use the monster parts system"; #890).** The Regent is
+a `boss/parts/PartedBoss`: Monster Expansion's part hitboxes ride the GeckoLib model's bones, posed on the server by
+its `AnimationPlayer` from the same `geo/entity/slag_regent.geo.json` and `animations/entity/slag_regent.animation.json`
+the client draws (`BedrockRig`), so a hitbox swings with the maul through every clip. Each hitbox lands on a zone:
+
+| Hitbox (bone) | Zone | Hitzone | Breaks at (share of max health, whole hits) | Once broken |
+| --- | --- | --- | --- | --- |
+| `head` | head | 1.25 (the visor, a weak spot) | never | |
+| `plate_chest` | plate_chest, then core | 0.6 | 6% | the star coal shows: core, 2.0 |
+| `plate_back` | plate_back | 0.6 | 6% | bare iron, 1.0 |
+| `plate_left`, `plate_right` | the pauldrons | 0.6 | 4% each | bare iron, 1.0 |
+| `maul` | maul | 0.8 | 8% | its clinker head breaks off and spills 2 Cinderite; the stump, 1.0 |
+| `ladle` | ladle | 1.0 | 5% | it pours out as three globs, its hitbox goes, and the fling ends |
+
+A hit counts against the Regent's health times the hitzone (then armour and the draught as before), and the whole hit
+against the zone's own health. A zone shows its wear as it goes: cracked at a third, shattering at two thirds, broken
+(synced, two bits a zone; the renderer hides the bone and shows `<zone>_crack1`, `_crack2`, `_stump`). The half-health
+shed breaks every plate still on. A blow on its own box whose line (your aim, an arrow's flight) runs through a hitbox
+lands on that part, so the star coal inside the body box can be hit; other hits on the box (legs, belly) count as
+plain. Its walk and idle run on the world clock on both sides (`BossParts` on the server, `WorldClockController` on
+the client), so the maul's hitbox swings where the maul is drawn. Every hit shows Monster Expansion's damage number, bigger and brighter on a weak spot. Fire,
+lava and its own globs never land on a part.
 
 ```
          ▐▌ ▐█▌ ▐▌          crown flues, each lit while its court damper is open
@@ -342,7 +375,8 @@ Exile Core's per-limb health and Adrenaline.
 4. `ArenaRule`: leash with return and heal, anti-pillar eruption, placed blocks slumping, the Hollow seal, wipe reset.
 5. `TempBlocks`: blocks a boss set, with expiry, saved across reloads, cleared on death or reset (the built `fires`
    map, generalised).
-6. `BreakableParts`: a synced bitmask with a model hook to hide parts (the Mossback Engine's moss would use it).
+6. `BreakableParts`: built as `boss/parts/BossParts` (#890): zones with hitzones, part health, wear synced two bits a
+   zone for the model to hide, crack and stump bones (the Mossback Engine's moss would use it).
 7. `ArenaControl`: a held-use block with shared progress, scaled by group size and paused by damage, that a boss
    can read and undo. The Regent's dampers are the first; any fight over machinery reuses it.
 8. `BossDamage.share(level, fraction)`: turns a health share into damage on the level curve, so every plan's table

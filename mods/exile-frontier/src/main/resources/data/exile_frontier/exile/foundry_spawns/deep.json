@@ -4,5 +4,10 @@
     {"entity": "minecraft:stray", "weight": 30},
     {"entity": "minecraft:cave_spider", "weight": 20},
     {"entity": "minecraft:blaze", "weight": 15}
+  ],
+  "dwellers": [
+    {"entity": "minecraft:bat", "weight": 2},
+    {"entity": "exile_wilderness:fire_salamander", "weight": 2},
+    {"entity": "exile_wilderness:newt", "weight": 1}
   ]
 }

@@ -79,7 +79,7 @@ create,create:rose_quartz_block,,block,4,Rose quartz,exile:masonry_table,constru
 create,create:rose_quartz_tiles,,block,4,Rose quartz,exile:masonry_table,construction,22,keep,none,,paced: rose-quartz-sheet
 create,create:small_rose_quartz_tiles,,block,4,Rose quartz,exile:masonry_table,construction,22,keep,none,,paced: rose-quartz-sheet
 create,create:rose_quartz_lamp,,block,4,"Rose quartz, zinc, redstone",exile:workbench,engineering,22,keep,none,,Furniture (lamp); paced: material-acts
-create,create:electron_tube,,item,2,Polished rose quartz and iron sheet,exile:workbench,engineering,10,keep,none,,paced: material-acts
+create,create:electron_tube,,item,2,"Glass pane, copper wire and iron sheet; or polished rose quartz (Act 4) and iron sheet",exile:workbench,engineering,10,recipe,datapack,,paced: material-acts; the glass tube is the Act 2 road (#1896)
 create,create:transmitter,,item,1,"Copper sheet, lightning rod, redstone",exile:workbench,engineering,5,keep,none,,
 create,create:precision_mechanism,,item,2,Sequenced assembly on gold sheet (gold is Act 2),create:deployer,engineering,10,keep,none,,"Gates arms, steam engines and speed controllers to Act 2: a new verb at the gold act"
 create,create:incomplete_precision_mechanism,,item,2,Sequenced assembly,create:deployer,engineering,10,keep,none,,

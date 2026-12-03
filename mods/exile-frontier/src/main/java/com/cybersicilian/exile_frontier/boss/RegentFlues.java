@@ -36,6 +36,8 @@ public final class RegentFlues {
     /** How far out the stacks stand, on the diagonals, and how tall they are (the damper sits on top, in reach). */
     static final int OFFSET = 7;
     static final int HEIGHT = 3;
+    /** Every flue of the crown lit. */
+    public static final int ALL_OPEN = 0b1111;
 
     private final List<BlockPos> vents = new ArrayList<>();
     /** Whether {@link #build} stamped these stacks, so the Regent's death takes them down again. */
@@ -86,13 +88,24 @@ public final class RegentFlues {
 
     /** How many flues draw now. */
     public int open(ServerLevel level) {
-        int n = 0;
-        for (BlockPos vent : vents) {
-            if (draws(level, vent)) {
-                n++;
+        return Integer.bitCount(openMask(level));
+    }
+
+    /**
+     * Which flues draw now, bit {@code i} for vent {@code i}. The Regent wears the mask on its crown, a flue lit for each
+     * open stack; one with no stacks at all (an egg's) breathes free, so every bit is set.
+     */
+    public int openMask(ServerLevel level) {
+        if (vents.isEmpty()) {
+            return ALL_OPEN;
+        }
+        int mask = 0;
+        for (int i = 0; i < vents.size(); i++) {
+            if (draws(level, vents.get(i))) {
+                mask |= 1 << i;
             }
         }
-        return n;
+        return mask;
     }
 
     /** Whether air rises through this vent: neither it nor the cell above is spanned by something solid. */

@@ -14,6 +14,7 @@ import java.util.HashSet;
 import java.util.Locale;
 import java.util.Set;
 import javax.annotation.Nullable;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -87,6 +88,15 @@ public final class SceneClient {
     }
 
     public static boolean active() { return now != null; }
+
+    /**
+     * True while a scene with its own music cue plays: the music director steps aside for it. A scene without one (a
+     * boss's reveal) plays over whatever the director plays, so the boss's track runs on unbroken into the fight.
+     */
+    public static boolean scored() {
+        Playing p = now;
+        return p != null && p.spec().cues().stream().anyMatch(c -> c instanceof SceneSpec.Sound s && s.music());
+    }
 
     static void tick() {
         clock++;
@@ -240,6 +250,7 @@ public final class SceneClient {
         if (bar <= 0 || c == null) return;
         double in = t - cardAt;
         double fade = Mth.clamp(Math.min(in, c.length() - in) / CARD_FADE, 0.0, 1.0);
-        Letterbox.caption(g, bar, fade, null, Component.translatable(c.key()), null);
+        Letterbox.caption(g, bar, fade, null, Component.translatable(c.key()),
+                c.under() == null ? null : Component.translatable(c.under()).withStyle(ChatFormatting.ITALIC));
     }
 }

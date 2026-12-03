@@ -42,6 +42,9 @@ public final class ZigguratBuilder {
         final boolean raze;
         int dy;
         int waited;
+        /** Ticks the job has been worked, and nanoseconds spent working it (logged when it ends, #1556). */
+        int ticks;
+        long nanos;
         Map<Long, BlockState> layout;
 
         Job(Ziggurat zg, boolean raze) {
@@ -111,7 +114,10 @@ public final class ZigguratBuilder {
         Iterator<Job> it = JOBS.values().iterator();
         while (it.hasNext() && budget > 0) {
             Job job = it.next();
+            long start = System.nanoTime();
             int used = step(level, job, budget);
+            job.ticks++;
+            job.nanos += System.nanoTime() - start;
             if (used < 0) {
                 level.getChunkSource().removeRegionTicket(TICKET, chunk(job.zg), 3, chunk(job.zg));
                 it.remove();
@@ -196,7 +202,8 @@ public final class ZigguratBuilder {
         } else {
             zg.built = true;
             level.playSound(null, zg.foot(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 8.0F, 0.7F);
-            ExileFrontier.LOG.info("Ziggurat {} raised at {} {} {}", zg.id, zg.x, zg.baseY, zg.z);
+            ExileFrontier.LOG.info("Ziggurat {} raised at {} {} {} in {} ticks ({} waiting for chunks), {} ms of work",
+                    zg.id, zg.x, zg.baseY, zg.z, job.ticks, job.waited, job.nanos / 1_000_000);
         }
         ZigguratData.get(level.getServer()).changed();
     }

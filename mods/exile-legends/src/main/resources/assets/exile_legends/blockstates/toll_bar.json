@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "axis=x,open=false,shut=false": {"model": "exile_legends:block/toll_bar", "y": 90},
+    "axis=x,open=false,shut=true": {"model": "exile_legends:block/toll_bar_shut", "y": 90},
+    "axis=x,open=true,shut=false": {"model": "exile_legends:block/toll_bar", "y": 90},
+    "axis=x,open=true,shut=true": {"model": "exile_legends:block/toll_bar_shut", "y": 90},
+    "axis=z,open=false,shut=false": {"model": "exile_legends:block/toll_bar"},
+    "axis=z,open=false,shut=true": {"model": "exile_legends:block/toll_bar_shut"},
+    "axis=z,open=true,shut=false": {"model": "exile_legends:block/toll_bar"},
+    "axis=z,open=true,shut=true": {"model": "exile_legends:block/toll_bar_shut"}
+  }
+}

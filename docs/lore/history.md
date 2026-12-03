@@ -33,6 +33,10 @@ Settler houses found baronies on the land's regions; duchies and kingdoms rise, 
 its towers as a landless order. This era is generated per world by the realms' own rules (four world turns a year),
 so its kings, wars and ruins differ in every world. Its lines read "In the autumn, 212 years before the Fall, ...".
 
+Fixed in every world: **the order's coppice** round the Foundry, as old as the Foundry, its hazel and sweet chestnut cut
+on a fourteen-year round to feed the bell furnaces charcoal, its oaks left standing for bell frames, kept by a line of
+woodwards ([../grove-of-einhar.md](../grove-of-einhar.md)). The Wake Road is the road its charcoal went up in carts.
+
 Fixed in every world: **the Wandering Light** crosses the sky for generations. The Starwatch raise observatories to
 chart it (their logs, `LandmarkLore`, date them 40 to 200 winters before the Starfall), and the Artificers pay for the
 watching, wanting to tune its Resonance. The order works through the whole era, raising survey posts, workshops and
@@ -60,6 +64,11 @@ Generated per world by the Founding Record, within these fixed lines:
 - Survivors found villages "done with wandering". Their founders are named in the towns that still stand.
 - The order's machines fail as the Hollow Star drains the Resonance they run on (Act 3 shows it: workshops seized
   mid-task, a log stopping mid-sentence).
+- The furnaces are cut down to a heat that isn't wood's, stop asking for charcoal, and the colliers leave the
+  coppice. **Einhar**, its last woodward, keeps cutting the round anyway.
+- **Autumn of year 59: Einhar is buried under the first oak he planted, beside the Foundry road, and the order names
+  the wood for him: Grove of Einhar** (`record_einhar_buried`, canon on a fixed day). His tally's last page leaves the
+  near cant uncut, since "whoever comes out will want rods and fibre" ([../grove-of-einhar.md](../grove-of-einhar.md)).
 - **Winter of year 60: the last of the order go down into the Foundry and seal the doors behind them**
   (`record_foundry_sealed`, the Record's last line).
 
@@ -70,6 +79,8 @@ What the world shows from these years without the Chronicle saying it (each reve
 | Years 1 to 60 | The Dissonance: the ground goes sour where the Hollow Star pulls hardest | Act 2 |
 | Years 1 to 60 | The order's three answers: heat that isn't Resonance (the Foundry, cut down to the Nether); silence (the deep city goes deaf and sets the Warden); a seal on the sky (the End, with the Dragon to keep it) | Acts 5, 6, 8 (story proposal, [#533](https://github.com/cybersicilian/exilecraft/issues/533)) |
 | Years 1 to 60 | The Hollowed: settlers who lived through the Starfall and the drought after it. Their creed says the stars were stolen and the Hollow Star is only taking them back. They keep Hearthwatch as **the Taking** | Acts 1 to 7 |
+| Years 1 to 60 | **The colliers go below.** Kaplan, Einhar's lieutenant and their master, takes them down after the heat, under the Nether to the Core ([../bosses/23-kaplan.md](../bosses/23-kaplan.md)) | Act 10 (Kaplan's Keep) |
+| Autumn of year 59 | **Einhar's grave is empty** (Ian, 2026-12-03). The woodward goes below after his colliers, and Kaplan serves him still. The burial line is what the order wrote | Act 10 (Kaplan's Keep) |
 | Late in year 60 (proposed) | **The Archon seals the Wake Hall**: eleven chosen, their memories taken, sealed in pods fed by the relay pylons; himself in a twelfth pod under the floor, to wake when the Hollow Star falls | Act 4 (the Wake Hall ledger), Afterlight (the twelfth pod) |
 | Before the Wake (proposed) | **Early wakers.** Some pods opened before the eleven's time; their wakers made the cold camps by the south door and did not last | Act 0 (the cold camps). Whether they were earlier Iterations waits on [#533](https://github.com/cybersicilian/exilecraft/issues/533) call 2 |
 

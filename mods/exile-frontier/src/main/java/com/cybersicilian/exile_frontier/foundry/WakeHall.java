@@ -256,7 +256,8 @@ final class WakeHall {
             for (int z = -R + 2; z <= R - 2; z++) {
                 if (Math.abs(x) != 4 && Math.abs(z) != 4 && (Math.abs(x) > 1 || Math.abs(z) > 1)
                         && b.chance(x, y + 6, z, 13)) {
-                    b.set(x, y + 6, z, Blocks.HANGING_ROOTS);
+                    // Roots, and here and there a spore blossom shedding its green dust over the pods.
+                    b.set(x, y + 6, z, b.chance(x, y + 7, z, 3) ? Blocks.SPORE_BLOSSOM : Blocks.HANGING_ROOTS);
                 }
             }
         }
@@ -272,6 +273,7 @@ final class WakeHall {
             RandomizableContainer.setBlockEntityLootTable(level, level.random, at, FoundryBuilder.WAKE_SUPPLIES);
         }
         wakeLog(new BlockPos(-2, y + 1, R - 2));
+        b.jack(0, y + 4, R - 1, Direction.NORTH); // over the door, inside: the hall's clock strikes the hours
         // The Resonance panel beside the door, facing in: the group sets the world's mode here (#183).
         b.set(-2, y + 2, R, FrontierRegistries.RESONANCE_PANEL.get().defaultBlockState()
                 .setValue(ResonancePanelBlock.FACING, Direction.NORTH));

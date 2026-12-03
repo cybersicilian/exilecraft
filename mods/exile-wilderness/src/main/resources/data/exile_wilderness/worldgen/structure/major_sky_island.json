@@ -35,12 +35,39 @@
   },
   "hut": {
     "chance": 1.0,
-    "loot": "exile_wilderness:chests/sky_aerie"
+    "loot": "exile_wilderness:chests/sky_aerie",
+    "buildings": [
+      {
+        "kind": "lookout_aerie",
+        "weight": 3
+      },
+      {
+        "kind": "fallen_aerie",
+        "weight": 2
+      },
+      {
+        "kind": "pegasus_mews",
+        "weight": 2
+      },
+      {
+        "kind": "glasshouse",
+        "weight": 2
+      },
+      {
+        "kind": "airship_wreck",
+        "weight": 2
+      },
+      {
+        "kind": "aether_gate",
+        "weight": 2
+      }
+    ]
   },
   "satellites": {
     "type": "minecraft:uniform",
     "min_inclusive": 0,
     "max_inclusive": 3
   },
+  "bridges": 0.5,
   "biome": "exile_wilderness:sky_isle"
 }

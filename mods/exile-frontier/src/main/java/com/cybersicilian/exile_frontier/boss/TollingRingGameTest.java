@@ -53,7 +53,8 @@ public final class TollingRingGameTest {
             helper.assertTrue(rings.size() == 1, "expected one Tolling Ring, found " + rings.size());
             TollingRingEntity ring = rings.get(0);
             ring.startSeenByPlayer(grounded);
-            ServerBossEvent bar = ring.bossBar();
+            // bossBar() is package-private on FrontierBoss, which the Ring now reaches through PartedBoss (boss.parts).
+            ServerBossEvent bar = ((FrontierBoss) ring).bossBar();
             helper.assertTrue(bar.isVisible() && bar.getPlayers().contains(grounded),
                     "the Ring's boss bar is not shown to a player who sees it");
         });

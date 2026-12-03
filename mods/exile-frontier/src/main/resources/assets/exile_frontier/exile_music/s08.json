@@ -1,0 +1,19 @@
+{
+  "id": "s08",
+  "title": "Where the Note Was Kept",
+  "suno": "https://suno.com/song/21a3970b-d98f-4075-b5e1-5a7f0a675bed",
+  "model": "v6",
+  "take": 2,
+  "date": "2026-12-02",
+  "style_sha": "b9abe858",
+  "bpm": 60,
+  "beats_per_bar": 4,
+  "bed": false,
+  "sections": [
+    {
+      "name": "loop",
+      "start": 0.0,
+      "end": 196.0
+    }
+  ]
+}

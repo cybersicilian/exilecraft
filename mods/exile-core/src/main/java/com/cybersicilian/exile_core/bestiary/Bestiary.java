@@ -79,9 +79,27 @@ public final class Bestiary {
     public static boolean study(ServerPlayer player, ResourceLocation entity, int n) {
         BestiaryEntry entry = BestiaryBook.of(entity).orElse(null);
         if (entry == null || n <= 0) return false;
-        entity = ResourceLocation.parse(entry.entity());
         n = dazed(player, n);   // a hurt head learns less from what it sees (#242)
-        if (n <= 0) return true;
+        if (n > 0) record(player, entry, n);
+        return true;
+    }
+
+    /**
+     * Fills an entity's whole page at once, every stage and its first, whatever the player's head or skill: what a boss
+     * felled gives everyone who fought it (Ian, 2026-12-03: "beastiaries fully discovered on one defeat"). Returns false
+     * when it has no page.
+     */
+    public static boolean fill(ServerPlayer player, ResourceLocation entity) {
+        BestiaryEntry entry = BestiaryBook.of(entity).orElse(null);
+        if (entry == null) return false;
+        int full = entry.stages().isEmpty() ? 1 : entry.stages().get(entry.stages().size() - 1).at();
+        int need = full - studies(player).count(ResourceLocation.parse(entry.entity()));
+        if (need > 0) record(player, entry, need);
+        return true;
+    }
+
+    private static void record(ServerPlayer player, BestiaryEntry entry, int n) {
+        ResourceLocation entity = ResourceLocation.parse(entry.entity());
         double fill = fillSpeed(player);
         boolean one = oneStudy(player);
         int before = entry.stageReached(studies(player).count(entity), fill, one);
@@ -92,7 +110,6 @@ public final class Bestiary {
         }
         // A new stage is a page written: the quill's sound, no text (the Ledger shows what was learned).
         if (after > before) player.playNotifySound(SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.5f, 1.1f);
-        return true;
     }
 
     /** Studies that count with a head injury: each one takes with the body's study speed (1 when the head is whole). */

@@ -22,7 +22,8 @@ import net.neoforged.neoforge.network.PacketDistributor;
 /**
  * The counter strip of the shop window: a header ("Counter", the credit its goods are worth, Sell and Return) over
  * nine slots, plus what the window learns from the server's quotes: slot tints (market goods gold, goods the
- * merchant buys green, counter goods nobody buys red) and the slot tooltips that say what a stack sells for here.
+ * merchant buys green, counter goods nobody buys red, and stolen goods red with a red hand wherever they are) and the
+ * slot tooltips that say what a stack sells for here, or why it won't sell.
  * The counter's slots themselves are ordinary menu slots, so clicks, drags and number keys work on them as on any
  * container.
  */
@@ -75,13 +76,22 @@ final class CounterView {
         return c;
     }
 
-    /** A quoted slot's background: gold for a market good, green for goods sold here, red for counter junk. */
+    /** A quoted slot's background: gold for a market good, green for goods sold here, red for stolen goods and junk. */
     int tint(Slot s) {
         if (!s.hasItem()) return ShopDraw.SLOT;
         byte k = quotes().kindAt(s.index);
         if (k == CounterTrade.MARKET) return MARKET;
         if (k == CounterTrade.BUYS) return BUYS;
-        return ShopCounter.isCounter(s.index) ? WONT : ShopDraw.SLOT;
+        return k == CounterTrade.MARKED || ShopCounter.isCounter(s.index) ? WONT : ShopDraw.SLOT;
+    }
+
+    /** The red hand on each slot whose goods this merchant turns away for their owner's mark; drawn over the items. */
+    void marks(GuiGraphics g, int first, int end) {
+        CounterTrade.Quotes q = quotes();
+        for (int i = first; i < end && i < menu.slots.size(); i++) {
+            Slot s = menu.slots.get(i);
+            if (s.hasItem() && q.kindAt(i) == CounterTrade.MARKED) ShopDraw.redHand(g, s.x + 11, s.y - 1);
+        }
     }
 
     /** The header row at (x, y): label and credit on the left, the two buttons on the right. */
@@ -131,6 +141,11 @@ final class CounterView {
         CounterTrade.Quotes q = quotes();
         byte kind = q.kindAt(s.index);
         boolean onCounter = ShopCounter.isCounter(s.index);
+        if (kind == CounterTrade.MARKED) {
+            out.add(Either.left(Component.translatable("exile_core.shop.stolen").withStyle(ChatFormatting.RED)));
+            out.add(Either.left(Component.translatable("exile_core.shop.stolen_fence").withStyle(ChatFormatting.GRAY)));
+            return out;
+        }
         if (kind == CounterTrade.NONE && !onCounter) return out; // an ordinary inventory item: its own tooltip only
         if (kind == CounterTrade.NONE) {
             out.add(Either.left(Component.translatable("exile_core.shop.wont_buy").withStyle(ChatFormatting.RED)));

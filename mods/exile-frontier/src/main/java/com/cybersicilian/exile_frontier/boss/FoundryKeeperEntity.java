@@ -171,6 +171,11 @@ public class FoundryKeeperEntity extends FrontierBoss {
     }
 
     @Override
+    protected String musicTrack() {
+        return "B06";
+    }
+
+    @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
         ServerLevel level = (ServerLevel) level();
@@ -193,6 +198,7 @@ public class FoundryKeeperEntity extends FrontierBoss {
             pourLine.clear();
             return;
         }
+        reveal(); // once: the Keeper wakes to the first player it turns on, to B06
 
         if (phase() == 1 && getHealth() <= getMaxHealth() / 2.0F) {
             setPhase(2);

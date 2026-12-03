@@ -7,6 +7,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
@@ -36,6 +37,13 @@ public class MoltenGlobProjectile extends ThrowableItemProjectile {
     @Override
     protected Item getDefaultItem() {
         return Items.MAGMA_CREAM;
+    }
+
+    /** Globs pass through the boss that threw them, part hitboxes and all. */
+    @Override
+    protected boolean canHitEntity(Entity target) {
+        Entity owner = getOwner();
+        return super.canHitEntity(target) && (owner == null || !target.is(owner));
     }
 
     @Override

@@ -134,9 +134,20 @@ public final class Placer {
             return null;
         }
         T mob = type.create(level.getLevel());
-        if (mob == null) {
+        return mob == null ? null : settle(mob, p, rnd);
+    }
+
+    /** Spawns a mod's creature by its id (a pegasus, an eagle), as {@link #spawn}; nothing when the mod is absent. */
+    public Mob spawn(ResourceLocation id, int x, int y, int z, RandomSource rnd) {
+        BlockPos p = world(x, y, z);
+        if (!chunkBox.isInside(p)) {
             return null;
         }
+        EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.getOptional(id).orElse(null);
+        return type != null && type.create(level.getLevel()) instanceof Mob mob ? settle(mob, p, rnd) : null;
+    }
+
+    private <T extends Mob> T settle(T mob, BlockPos p, RandomSource rnd) {
         mob.moveTo(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, rnd.nextFloat() * 360f, 0f);
         mob.finalizeSpawn(level, level.getCurrentDifficultyAt(p), MobSpawnType.STRUCTURE, null);
         mob.setPersistenceRequired();

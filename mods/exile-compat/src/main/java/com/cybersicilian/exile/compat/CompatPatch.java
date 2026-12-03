@@ -102,10 +102,11 @@ public enum CompatPatch {
      */
     SEAMLESS_LEAVE_SCREENSHOT("LeaveScreenshotMixin", null, Mods.SEAMLESS_LOADING_SCREEN),
     /**
-     * Create Cosmonautics redraws its star plasma texture five times a second instead of every tick, a fifth of the
-     * render thread ({@code cosmonautics.StarPlasmaRateMixin}, FPS pass of 30 Nov).
+     * Create Cosmonautics' sun texture is redrawn five times a second instead of every tick (FPS pass of 30 Nov), on a
+     * background thread instead of the render thread, where it still took 15% at every graphics profile
+     * ({@code cosmonautics.StarPlasma}, FPS pass of 2 Dec).
      */
-    COSMONAUTICS_STAR_PLASMA("StarPlasmaRateMixin", null, Mods.COSMONAUTICS),
+    COSMONAUTICS_STAR_PLASMA("StarPlasmaMixin", null, Mods.COSMONAUTICS),
     /**
      * Resting butterflies search for a perch once a second instead of every tick ({@code butterflies.RestSearchDelayMixin},
      * FPS pass of 30 Nov).
@@ -197,7 +198,13 @@ public enum CompatPatch {
     /** MineTorio's tabs beside the inventory take the UI kit's parchment and ink ({@code minetorio.KitTabsMixin}). */
     MINETORIO_KIT_TABS("KitTabsMixin", null, Mods.MINETORIO),
     /** Dusty Decorations' papers and lures roll only textures they have; one placement in five crashed the server. */
-    DUSTY_TEXTURE_ROLLS("TextureRollMixin", null, Mods.DUSTY_DECORATIONS);
+    DUSTY_TEXTURE_ROLLS("TextureRollMixin", null, Mods.DUSTY_DECORATIONS),
+    /**
+     * Ars Nouveau draws the sky, clouds and rain a second time every frame into a full-screen target that only Sky
+     * Weave reads; it now does so only while a Sky Weave was drawn in the last second ({@code ars.SkyWeaveSky}, FPS
+     * pass of 2 Dec, #1393).
+     */
+    ARS_SKY_PASS_ON_DEMAND(Set.of("SkyPassGateMixin", "SkyWeaveDrawnMixin"), Set.of(), Mods.ARS_NOUVEAU);
 
     private final Set<String> mixins;
     private final Set<String> replaces;
@@ -253,6 +260,7 @@ public enum CompatPatch {
         public static final String MORE_CULLING = "moreculling";
         public static final String SEAMLESS_LOADING_SCREEN = "seamless_loading_screen";
         public static final String COSMONAUTICS = "rocketnautics";
+        public static final String ARS_NOUVEAU = "ars_nouveau";
         public static final String BUTTERFLIES = "butterflies";
         public static final String SUPERB_WARFARE = "superbwarfare";
         public static final String RAILWAYS = "railways";

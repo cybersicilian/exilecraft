@@ -69,7 +69,7 @@ public final class SkyIslandStructure extends Structure {
         IslandShape shape = new IslandShape(0, radius, depth);
         int lowest = Math.max(ground + spec.clearance(), spec.floor()) + shape.maxBelow();
         int level = Math.max(spec.level().sample(rnd), lowest);
-        int top = Math.min(spec.ceiling(), height.getMaxBuildHeight() - IslandPlan.Hut.HEIGHT - 2);
+        int top = Math.min(spec.ceiling(), height.getMaxBuildHeight() - IslandBuilding.tallest() - 2);
         if (level + shape.maxAbove() > top) {
             return Optional.empty();
         }

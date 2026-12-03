@@ -1,0 +1,74 @@
+package com.cybersicilian.exile_frontier.boss.parts;
+
+import java.util.HashMap;
+import java.util.Map;
+import net.minecraft.util.Mth;
+
+/**
+ * How far a parted boss's damage cracks have spread (client side; the renderer's {@code BossCracks} draws them from
+ * the model's crack map): one level for the body and one for each zone, 0 whole to 1 cracked through. The body (every
+ * bone no zone names) cracks as the boss's health falls from {@link #FROM} to {@link #THROUGH}; each zone by its own
+ * hits alone ({@link BossParts#crack}, Ian, 2026-12-03: "Parts should have individual cracks"), so a plate nobody has
+ * struck stays whole on a boss near death, and the one everyone strikes is crazed through. A level eases toward its
+ * mark over about a second, so new cracks spider out from the old instead of appearing at once; a boss first seen
+ * already hurt shows its cracks straight away.
+ */
+public final class Cracks {
+    /** The body's health share where cracks start, and where they have run through it. */
+    static final float FROM = 0.9F, THROUGH = 0.1F;
+    /** The share of the way a level moves each tick, and its least step. */
+    private static final float EASE = 0.12F, STEP = 0.012F;
+
+    private final PartedBoss boss;
+    private final String[] zones;
+    /** Each zone's slot in the levels (0 is the body). */
+    private final Map<String, Integer> slot = new HashMap<>();
+    private final float[] now;
+    private final float[] before;
+    private boolean seen;
+
+    Cracks(PartedBoss boss) {
+        this.boss = boss;
+        zones = boss.parts().spec().zones().stream().map(BossParts.Zone::name).toArray(String[]::new);
+        for (int i = 0; i < zones.length; i++) slot.put(zones[i], i + 1);
+        now = new float[zones.length + 1];
+        before = new float[zones.length + 1];
+    }
+
+    /** Client: moves every level toward its mark. */
+    void tick() {
+        float health = boss.getHealth() / Math.max(1.0F, boss.getMaxHealth());
+        float body = Mth.clamp((FROM - health) / (FROM - THROUGH), 0.0F, 1.0F);
+        for (int i = 0; i < now.length; i++) {
+            float mark = i == 0 ? body : boss.parts().crack(zones[i - 1]);
+            before[i] = seen ? now[i] : mark;
+            now[i] = seen ? ease(now[i], mark) : mark;
+        }
+        seen = true;
+    }
+
+    private static float ease(float at, float mark) {
+        float gap = mark - at;
+        float step = Math.max(Math.abs(gap) * EASE, Math.min(STEP, Math.abs(gap)));
+        return at + Math.copySign(step, gap);
+    }
+
+    /** The body's level at this frame. */
+    public float body(float partial) {
+        return Mth.lerp(partial, before[0], now[0]);
+    }
+
+    /** The level of the zone {@code bone} names, or -1 when it names none (it takes its parent's). */
+    public float zone(String bone, float partial) {
+        Integer i = slot.get(bone);
+        return i == null ? -1.0F : Mth.lerp(partial, before[i], now[i]);
+    }
+
+    /** Whether any crack shows yet. */
+    public boolean any() {
+        for (int i = 0; i < now.length; i++) {
+            if (now[i] > 0 || before[i] > 0) return true;
+        }
+        return false;
+    }
+}

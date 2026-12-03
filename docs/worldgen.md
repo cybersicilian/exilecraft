@@ -68,6 +68,9 @@ blocks (x and z from -57 to 57, y 24 down to the Descent chamber at -28) that Fr
 ores and caves inside that box are simply replaced; the ore pack places nothing special there. The Wake Hall's door
 must open onto grass and trees (the first binding is plant fibre): when fewer than 12 fibre plants or 3 trunks stand
 within 32 blocks, Frontier raises a turf pad with grass, ferns and four young trees in front of it (`WakeGrove`, #213).
+The land round the Foundry out to 192 blocks is the **Grove of Einhar**, a privileged place with a biome of its own,
+the order's old coppice; Frontier builds Einhar's Oak and grave, his lodge, the colliers' hearth and a name stone by
+the Wake Road with the Foundry ([grove-of-einhar.md](grove-of-einhar.md)).
 Where you can't walk from that door to the land, Frontier builds a stair to the surface, up or down (`WakeStair`; Ian,
 2026-12-02).
 The Nether landing under the Foundry is built a few seconds after first start, once its chunks have generated under
@@ -389,6 +392,47 @@ Its templates' cut blocks are #620, and the Lens tour of its rings is #632.
 Frontier's places (craters, Verdigris Wilds shrines, the Dissonance, the Sunken Foundry) sit on top of all this and
 follow the same palette.
 
+### Structure motifs: misused blocks become real decor
+
+Ian, 2026-12-02, of a tavern loft railed with open spruce trapdoors: "Motifs like this in all structures should use
+actual decorative blocks. Trapdoors, rails, etc. which are frequently used for alternate aesthetic purposes - should be
+reconfigured to the decorative blocks." Every structure piece, from any mod and from ours, is rewritten as it is placed:
+after its own processors, before its blocks are set (#1864; `StructureMotifsMixin` on `StructureTemplate.processBlockInfos`,
+Exile Wilderness `world/motif/`). No template is edited. This is #602's step 3 ("swap by processor") for the motifs; plain
+one-for-one swaps by mod stay with #602.
+
+| Motif (`id`) | What the builder placed | What stands instead | Hits (2026-12-02 scan) |
+|---|---|---|---|
+| Railing (`railing`) | An open trapdoor on a floor, its panel over a drop: loft edges, stairwells, galleries, flat roofs | Macaw's balcony rail of the trapdoor's wood, railed on that side (`mcwstairs:{wood}_balcony`) | 2,217 |
+| Shutter (`shutter`) | An open trapdoor flat against a wall, beside glass, a pane, bars or a Macaw's window | Macaw's shutter of its wood, folded back and hinged on the window's side (`mcwwindows:{wood}_shutter`) | 1,428 |
+| Table (`table`) | A fence post on a floor capped by a shut trapdoor, a pressure plate or a carpet | Handcrafted's table of the cap's wood (else the post's), joined with its neighbours; a carpet becomes its cloth | 1,213 |
+| Seat (`seat`) | Stairs with arms: an open trapdoor or a wall sign hugging the stair's side | Handcrafted chair (one stair) or couch (a straight row of 2 to 4) of the stairs' wood; the arms go | 1,127 arms |
+| Log strap (`log_strap`) | A flat rail lying on a log (#1451) | An Exile Wilderness log strap | 309 |
+| Floor (`floor`, #1987) | Shut trapdoors laid side by side as a floor: walkways across halls, galleries, lofts, decks. A group of one half at one height holding a 2×2 square and more than four trapdoors, or a straight bridge of 3+ over a drop with nothing solid beside it | Slabs of the trapdoors' wood at the same walking height: top-half trapdoors become top slabs; bottom-half ones sink into the block below (a top slab over air, planks in the floor they covered), else bottom slabs where the player still stands under what is over them | 2,206 (2026-12-03 scan, 10,644 templates) |
+
+- **Which blocks.** The decor dedup picked them (`docs/progression/families/decor.md`): Handcrafted's chair, table
+  and couch are kept over Macaw's hidden ones, Macaw's shutter is its group's base, and Macaw's balcony is not
+  hidden. A modded wood uses Every Compat's copy (`everycomp:hc/{ns}/{wood}_table`, `mws` for Macaw's Stairs, `mcw`
+  for Windows). A wood with no such piece (iron and copper trapdoors, a wood Every Compat skips) keeps its trapdoor:
+  `WoodPieces` (Exile Core `world/decor/`) only answers with blocks the registry holds.
+- **How it reads a piece.** `PieceView` holds the piece's blocks in world facing and turns each rewrite back to
+  template facing, so a block that does not rotate itself (a balcony's sides, a table's shape) still stands right in a
+  rotated or mirrored piece. Motifs keep no state, so every chunk of a large piece gets the same answer. Only pieces
+  placed into a world are rewritten (world generation, `/place`, a structure block): a Create schematic or a Ponder
+  scene keeps the player's own blocks.
+- **Left alone, on purpose.** Trapdoors at a piece's edge (what lies past them is another piece's), shutters swung out
+  square to the wall, wall panelling, ceiling and awning trapdoors, single stairs used as chairs with no arms,
+  L-shaped and longer stair rows, and tracks on anything but logs. Planter boxes, trapdoor shelves and the rest of the
+  motifs the scan found are #1865. Of trapdoor floors: hatches (four or fewer, or over a ladder, vine, scaffolding or
+  stair), ceilings (solid over more than a quarter of the group), lone rows beside a wall (shelves, awnings), and
+  iron and copper trapdoors (no slab of their own). A floor cut by a piece's edge is judged on the part in each piece.
+- **Order.** Motifs run one after another over the whole piece: seats and tables claim their trapdoors first, then
+  railings and shutters, then log straps, and floors judge only the shut trapdoors no other motif took.
+- **Turning one off.** `config/exile_wilderness-motifs.toml`, `off = ["shutter"]` and so on; the piece then keeps its
+  own blocks.
+- **Found decor is the player's.** Breaking a structure's table gives a Handcrafted table before the player could make
+  one: Ian's #602 call, "Any kept decor can appear in any ring, and players can take it."
+
 ## Storytelling through the world
 
 Ian, 2026-11-28: the world itself should tell the story, and lore books scattered through it are logged in the
@@ -668,8 +712,8 @@ source at server start (`world/rings/`), and the layout is data: `data/exile_wil
   (`DiscBorder`, a mixin on `WorldBorder`: in-bounds checks, the distance to the edge and the portal clamp answer for
   the circle inscribed in vanilla's square). Past a disc's edge a wind blows players back toward the centre
   (`EdgeWind`: a push that grows the farther out, a gust and its sound). A dimension reached through coordinate-mapped portals takes its portal's mapping and
-  follows the overworld's centre: the Nether 1,252, the Undergarden 2,505, the Aether, Otherside and biter dimension
-  10,019, so every exit from inside the overworld's disc lands inside its own. One placed by its content gets what the
+  follows the overworld's centre: the Nether 1,252, the Undergarden 2,505, the biter dimension (the hive, a globe
+  layer reached by the Outlands' burrows, docs/globe.md § Burrows) 5,009, the Aether and Otherside 10,019, so every exit from inside the overworld's disc lands inside its own. One placed by its content gets what the
   content needs, round its own origin: the End 4,000, Twilight Forest 1,500 (exile-world sets its coordinate scale to
   8, as the Nether's; it shipped 0.125, eight times the overworld), the Quiet 1,000, public cyberspace 2,000, the Moon
   2,500 as a square (Cosmonautics maps landings onto the border square). Dimensions that put rooms or plots far out
@@ -873,6 +917,14 @@ drawn from the seed, and every player sees the same map.
     A region keeps its first stem unless an earlier region (a lower site slot within two, in its ring or either next
     to it) drew the same first; then it draws again (`Regions.stem`). It stays a pure function of the key; names
     far apart can still repeat.
+- **Privileged places** (Ian, 2026-12-02: the Foundry's surroundings "should be it's own privileged location -
+  "Grove of Einhar""). A fixed, authored place that outranks the generated geography, the same in every world:
+  `data/exile_wilderness/geography/privileged.json` (`geo/Privileged`, `world/places/PrivilegedPlaces`). Its name is
+  reserved in the register (`privileged:<id>`) before anything is drawn, so no generated place takes it; inside it the
+  location tag and maps name it where the region would be, it is recorded and credited like a region (kind
+  `privileged/<kind>`, no Exploration XP), and landmarks inside nest under it; its biome, if set, is laid over every
+  land column within its radius by the ring layer. The Grove of Einhar round the Foundry is the first
+  ([grove-of-einhar.md](grove-of-einhar.md)).
 - **Islands and lands** (Ian, 2026-12-01: "landmasses as well need their distinct names too"). A landmass is one
   connected run of dry ground; only the sea parts it, so rivers and shores don't cut an island in two
   (`geo/Landmass`, `geo/LandIndex`). It is traced on a 64-block grid over the biomes, or, for an islet the grid

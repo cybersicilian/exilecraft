@@ -66,6 +66,7 @@ public class StormLensItem extends Item {
         orrery.moveTo(rod.getX() + 0.5, rod.getY() + 14.0, rod.getZ() + 0.5, 0.0F, 0.0F);
         orrery.setTarget(player);
         server.addFreshEntity(orrery);
+        orrery.reveal(); // its reveal scene and theme, cut to its summon clip (docs/score-and-scenes.md)
         server.playSound(null, rod, SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.HOSTILE, 4.0F, 0.6F);
         server.playSound(null, rod, SoundEvents.BEACON_ACTIVATE, SoundSource.HOSTILE, 3.0F, 0.5F);
         server.sendParticles(ParticleTypes.ELECTRIC_SPARK, rod.getX() + 0.5, rod.getY() + 1.0, rod.getZ() + 0.5,

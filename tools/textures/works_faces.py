@@ -14,6 +14,7 @@ from PIL import Image
 
 from block_fit import WHOLE, Rect, face, sheet
 from sprite_fit import cells, keyed, ramp
+from works_foundry import faces as foundry_faces
 from works_stamps import KEY, STAMPS
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -63,6 +64,7 @@ def faces() -> dict[str, Image.Image]:
     cold = {"6": "D", "1": "j", "3": "c"}  # the same coil in cold copper, for the item
     rows = ["".join(cold[c] for c in row) for row in STAMPS["coil"]]
     out["coil_cold"] = sheet(np.array([[shade(c) for c in row] for row in rows], np.uint8))
+    out.update(foundry_faces())
     return out
 
 

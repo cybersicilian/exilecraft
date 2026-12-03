@@ -167,6 +167,29 @@ public final class CharacterNet {
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
+    /** The awake character and its current look, for the pod's look editor. */
+    public record LookView(UUID character, String species, float scale, Appearance look) implements CustomPacketPayload {
+        public static final Type<LookView> TYPE = payloadType("look_view");
+        public static final StreamCodec<FriendlyByteBuf, LookView> CODEC = StreamCodec.of((b, v) -> {
+            b.writeUUID(v.character); b.writeUtf(v.species); b.writeFloat(v.scale); CharacterData.writeLook(b, v.look);
+        }, b -> new LookView(b.readUUID(), s(b), b.readFloat(), CharacterData.readLook(b)));
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    public record EditLook(UUID character, Appearance look) implements CustomPacketPayload {
+        public static final Type<EditLook> TYPE = payloadType("edit_look");
+        public static final StreamCodec<FriendlyByteBuf, EditLook> CODEC = StreamCodec.of((b, v) -> {
+            b.writeUUID(v.character); CharacterData.writeLook(b, v.look);
+        }, b -> new EditLook(b.readUUID(), CharacterData.readLook(b)));
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    public record AskLook() implements CustomPacketPayload {
+        public static final Type<AskLook> TYPE = payloadType("ask_look");
+        public static final StreamCodec<ByteBuf, AskLook> CODEC = StreamCodec.unit(new AskLook());
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
     // ---- client to server ------------------------------------------------------------------------------------------
 
     /** Opens the register ({@code NEW} asks for the creation screen of a new sleeper). */
@@ -205,16 +228,21 @@ public final class CharacterNet {
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
-    /** The door's answer: whoever was awake, a kept sleeper by id, or a new character. */
-    public record Arrival(SleeperArrival.Choice choice) implements CustomPacketPayload {
+    /**
+     * The door's answer: whoever was awake, a kept sleeper by id, or a new character; and the characters deleted from
+     * the lists since the last join ({@code retire}).
+     */
+    public record Arrival(SleeperArrival.Choice choice, List<UUID> retire) implements CustomPacketPayload {
         public static final Type<Arrival> TYPE = payloadType("arrival");
         public static final StreamCodec<FriendlyByteBuf, Arrival> CODEC = StreamCodec.of((b, a) -> {
             b.writeEnum(a.choice.kind());
             b.writeBoolean(a.choice.sleeper() != null);
             if (a.choice.sleeper() != null) b.writeUUID(a.choice.sleeper());
+            b.writeCollection(a.retire, (buf, id) -> buf.writeUUID(id));
         }, b -> {
             SleeperArrival.Kind kind = b.readEnum(SleeperArrival.Kind.class);
-            return new Arrival(new SleeperArrival.Choice(kind, b.readBoolean() ? b.readUUID() : null));
+            SleeperArrival.Choice choice = new SleeperArrival.Choice(kind, b.readBoolean() ? b.readUUID() : null);
+            return new Arrival(choice, b.readList(buf -> buf.readUUID()));
         });
 
         @Override
@@ -227,6 +255,8 @@ public final class CharacterNet {
             if (FMLEnvironment.dist.isClient()) {
                 r.configurationToClient(Door.TYPE, Door.CODEC,
                         (msg, ctx) -> ctx.reply(com.cybersicilian.exile_core.character.client.DoorSlots.answer()));
+                r.playToClient(LookView.TYPE, LookView.CODEC,
+                        (msg, ctx) -> ctx.enqueueWork(() -> com.cybersicilian.exile_core.character.client.CharacterClient.open(msg)));
                 r.playToClient(Slots.TYPE, Slots.CODEC,
                         (msg, ctx) -> ctx.enqueueWork(() -> com.cybersicilian.exile_core.character.client.DoorSlots.remember(msg.roster())));
                 r.playToClient(CreationView.TYPE, CreationView.CODEC,
@@ -238,6 +268,7 @@ public final class CharacterNet {
                 r.playToClient(Faces.TYPE, Faces.CODEC,
                         (msg, ctx) -> ctx.enqueueWork(() -> com.cybersicilian.exile_core.character.client.KnownFaces.learn(msg)));
             } else {
+                r.playToClient(LookView.TYPE, LookView.CODEC, (msg, ctx) -> {});
                 r.configurationToClient(Door.TYPE, Door.CODEC, (msg, ctx) -> {});
                 r.playToClient(Slots.TYPE, Slots.CODEC, (msg, ctx) -> {});
                 r.playToClient(Faces.TYPE, Faces.CODEC, (msg, ctx) -> {});
@@ -246,8 +277,25 @@ public final class CharacterNet {
                 r.playToClient(RegisterView.TYPE, RegisterView.CODEC, (msg, ctx) -> {});
             }
             r.configurationToServer(Arrival.TYPE, Arrival.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
-                if (ctx.listener() instanceof ServerCommonPacketListenerImpl door) SleeperArrival.answered(door.getOwner().getId(), msg.choice);
+                if (ctx.listener() instanceof ServerCommonPacketListenerImpl door) SleeperArrival.answered(door.getOwner().getId(), msg.choice, msg.retire);
                 ctx.finishCurrentTask(SleeperArrival.Task.TYPE);
+            }));
+            r.playToServer(AskLook.TYPE, AskLook.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
+                if (!(ctx.player() instanceof ServerPlayer p) || !Characters.created(p) || !Characters.atHandOverPlace(p)) return;
+                CharacterData d = p.getData(Characters.DATA);
+                Species species = Characters.species(p);
+                ToClient.send(p, new LookView(Characters.id(p), d.species, species == null ? 1f : scale(species), d.look));
+            }));
+            r.playToServer(EditLook.TYPE, EditLook.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
+                if (!(ctx.player() instanceof ServerPlayer p) || !Characters.created(p) || !Characters.is(p, msg.character)
+                        || !Characters.atHandOverPlace(p) || !msg.look.wellFormed()) return;
+                p.getData(Characters.DATA).look = msg.look;
+                p.syncData(Characters.DATA);
+                SleeperRegister reg = SleeperRegister.get(p.getServer());
+                reg.of(p.getUUID()).put(Characters.summary(p, System.currentTimeMillis()));
+                reg.setDirty();
+                CharacterNet.showFace(p, false);
+                CharacterNet.sendSlots(p);
             }));
             r.playToServer(Ask.TYPE, Ask.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
                 if (!(ctx.player() instanceof ServerPlayer p)) return;

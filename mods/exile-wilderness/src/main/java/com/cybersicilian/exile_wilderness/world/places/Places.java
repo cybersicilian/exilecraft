@@ -116,6 +116,10 @@ public final class Places {
             levels = com.cybersicilian.exile_wilderness.geo.AreaLevels.parse(cfg.getAsJsonObject("ring_levels"));
             Discoveries.reset();
             NameLedger.attach(level, NAMES);
+            // A privileged place's name is held before anything is drawn, and again over a saved register in which a
+            // generated place had drawn it (that place draws again): docs/grove-of-einhar.md.
+            PrivilegedPlaces.load(server.getResourceManager())
+                    .forEach(p -> NAMES.reserve(p.owner(), p.name()));
             NAMES.takenElsewhere(n -> towns.contains(NameBook.key(n)));
             discoveryXp = cfg.has("discovery_xp") ? DiscoveryXp.parse(cfg.getAsJsonObject("discovery_xp")) : null;
             synchronized (BY_SOURCE) {
