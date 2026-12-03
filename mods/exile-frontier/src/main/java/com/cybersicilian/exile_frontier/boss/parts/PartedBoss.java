@@ -73,8 +73,32 @@ public abstract class PartedBoss extends FrontierBoss implements MonsterPartHost
         }
     }
 
+    /**
+     * Every blow, once the boss's own rules (its subclass's {@code hurt}) have had it. A blow on the boss's own box whose
+     * line runs through one of its hitboxes lands on that part ({@link BossParts#onLine}): a body box can hold a part
+     * inside it, which no crosshair or arrow would reach. It lands here, past the subclass, so its rules apply once.
+     */
     @Override
     public boolean hurt(DamageSource source, float amount) {
+        if (partHitzone < 0 && parts != null && !level().isClientSide) {
+            BossParts.Landing landing = parts.onLine(source);
+            if (landing != null) {
+                partHitzone = landing.hitzone();
+                partAt = landing.at();
+                try {
+                    boolean hit = struck(source, amount * landing.hitzone());
+                    if (hit) parts.wear(landing, amount, source);
+                    return hit;
+                } finally {
+                    partHitzone = -1;
+                }
+            }
+        }
+        return struck(source, amount);
+    }
+
+    /** The blow on the boss itself, and Monster Expansion's damage number for the player who struck it. */
+    private boolean struck(DamageSource source, float amount) {
         boolean hit = super.hurt(source, amount);
         if (hit && source.getEntity() instanceof ServerPlayer player) {
             boolean onPart = partHitzone >= 0;
