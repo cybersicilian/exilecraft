@@ -5923,3 +5923,22 @@ Ian, 2 Dec: "add basic vehicles like carts and wheelbarrows please, especially i
 6. **Not taken now:** townsfolk drawing hand and supply carts (#1859), a taken yard cart counting as theft (#1860),
    and cutting Meadow's static wheelbarrow block (#1861; its generated files were open in another session). Not yet
    seen in a client: #1858.
+
+## Bench shelves (#1862, 2026-12-02)
+
+Ian, 2 Dec: "Things like the workbench should have storage space underneath and show items on their shelves". Calls
+made with defaults:
+
+1. **Every grid bench has one**: the workbench, engineering bench, grand assembly table and Arcana bench share one
+   model (`grid_bench`) and so one shelf. The crafting stump and the prep table have no room under a top: none.
+2. **Six places, a crate's worth** (storage is a premium): three at the front of the bottom board and three on a new
+   step behind it, so the back row shows over the front. Each place holds one stack, standing upright where it lies,
+   with a copy or two behind it as it fills.
+3. **The chest rule holds**: items only, blocks go to stockpiles. The benches join `#exile_core:items_only`, so
+   nearby storage and stockpile counts read the shelf.
+4. **Used by pointing, no screen** (#1838): under the top, on any side, is the shelf: what you hold goes on the place
+   you point at, an empty hand takes the nearest stack. The top and its edge stay the grid's (work the recipe, open
+   the rack); the outline shows which part you point at.
+5. **The rack reads the bench's own shelf first**, after your inventory; hoppers and funnels reach it as any container.
+6. **Reusable**: `storage/Shelf` and `storage/Places` (hand put and take, now shared with the ammo stores). Other
+   tables with room underneath can take one: #1863. Not yet seen in a client: #1862.

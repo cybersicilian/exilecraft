@@ -79,6 +79,10 @@
     "exile_core:weapon_rack",
     "exile_core:armour_rack",
     "exile_core:brew_shelf",
-    "exile_core:set_down_brews"
+    "exile_core:set_down_brews",
+    "exile_core:workbench",
+    "exile_core:engineering_bench",
+    "exile_core:grand_assembly_table",
+    "exile_core:arcana_bench"
   ]
 }

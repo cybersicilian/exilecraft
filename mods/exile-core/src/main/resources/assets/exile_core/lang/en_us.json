@@ -1059,6 +1059,7 @@
   "block.exile_core.engineering_bench.tip": "5x5 grid for machines and their parts.",
   "block.exile_core.grand_assembly_table": "Grand Assembly Table",
   "block.exile_core.grand_assembly_table.tip": "6x6 grid for the largest recipes.",
+  "block.exile_core.grid_bench.shelf": "Shelf underneath holds %s stacks of items.",
   "exile_core.hint.first_tool_head": "A tool head needs a handle and (except for a knife blade) a binding: two cordage, string or vines. To whittle a handle, hold a knife blade, sneak-use a stick on top of a block, then hold use and sweep the blade across it. Two patterns over two planks make a Tinker Station, where you join them.",
   "exile_core.keeps_state.tip": "Keeps what was worked into it.",
   "block.exile_core.hide_sack": "Hide Sack",

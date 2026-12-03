@@ -59,12 +59,28 @@ public class PartRenderer<T extends BlockEntity> implements BlockEntityRenderer<
         if (be.getLevel() == null) return;
         double now = be.getLevel().getGameTime() + (double) partial;
         pose.pushPose();
-        pose.translate(0.5, 0, 0.5);
-        pose.mulPose(Axis.YP.rotationDegrees(180 - Turned.facing(be.getBlockState()).toYRot()));
-        pose.translate(-0.5, 0, -0.5);
+        face(be, pose);
         if (be instanceof Moves moves) for (Moving m : moving.apply(be.getBlockState())) part(moves, m, now, pose, buffers, light);
         if (be instanceof Shows shows) for (Shows.Shown s : shows.shown()) item(be, s, pose, buffers, light);
         pose.popPose();
+    }
+
+    /** What a {@link Shows} block holds, where it is kept: for a block whose renderer is its own (a bench's shelf). */
+    public static void shows(BlockEntity be, PoseStack pose, MultiBufferSource buffers, int light) {
+        if (!(be instanceof Shows shows) || be.getLevel() == null) return;
+        List<Shows.Shown> shown = shows.shown();
+        if (shown.isEmpty()) return;
+        pose.pushPose();
+        face(be, pose);
+        for (Shows.Shown s : shown) item(be, s, pose, buffers, light);
+        pose.popPose();
+    }
+
+    /** Turns the pose so texels as the block faces north land where the block faces. */
+    private static void face(BlockEntity be, PoseStack pose) {
+        pose.translate(0.5, 0, 0.5);
+        pose.mulPose(Axis.YP.rotationDegrees(180 - Turned.facing(be.getBlockState()).toYRot()));
+        pose.translate(-0.5, 0, -0.5);
     }
 
     /** Parts may reach past the block (a sight, an awning's blind, a barrel). */
