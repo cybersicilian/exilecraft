@@ -92,9 +92,8 @@ Earlier current-state details are in [the 2 December archive](docs/handoff/pack-
 
 ## Triage
 
-- Agents (one game slot): [#1966](https://github.com/cybersicilian/exilecraft/issues/1966) small: summon the Regent, Orrery and Tolling Ring and run its checks, with cracks, effects and joints; done when each holds or its fix landed, with screenshots.
+- Agents (one game slot): [#1966](https://github.com/cybersicilian/exilecraft/issues/1966) small: summon the Regent, Orrery, Tolling Ring and Foundry Keeper and run its checks, with cracks, effects and joints; done when each holds or its fix landed, with screenshots.
 - Agents (one game slot, with #1966): [#2040](https://github.com/cybersicilian/exilecraft/issues/2040) small: the three boss omens in a client (wake, summon, reset, redstone, item icons); done when its checklist holds, with screenshots.
-- Agents: [#1967](https://github.com/cybersicilian/exilecraft/issues/1967) small: the Foundry Keeper is on GeckoLib too (2026-12-03: clips, cues, wind-ups, parts; uncommitted); close it once committed and compiled, and add the Keeper to #1966's client checks and its omen (FrontierRegistries' omen list, with #1967's commit) to #2040's.
 - Agents: [#1880](https://github.com/cybersicilian/exilecraft/issues/1880) medium, code only (the client look waits for boots): items 4-7 first (bench caches, the folk draw list, clothes ids, HUD rebuilds), then the `WornMesh` fast path; done when each item is compiled and checked off on the issue.
 - Agents (GameTest slot): [#1995](https://github.com/cybersicilian/exilecraft/issues/1995) medium: Legends' 19 failing GameTests (factions not loaded in the dev run, a shared leader bar, terrain); done when its server reports all required tests passed.
 - Agents (GameTest slot): [#1938](https://github.com/cybersicilian/exilecraft/issues/1938) small: run `RoleGameTest` and tune the raider role goals; done when its six tests pass.
