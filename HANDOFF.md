@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 23:30 MST, by local-agent-mode-eng-journal: The Acts 0-3 advancements are now checked by a run (6c86522b). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 23:41 MST, by local-agent-mode-eng-journal: Fleshed out three lanes with subagents (Ian's ask), in commits 3d425296 and 75713b17. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -264,7 +264,11 @@ Older backlog (8 GB and performance, Lantern, pruning, Wake Hall, factory and po
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-02 23:41 MST** · local-agent-mode-eng-journal · `h-a5972b` — Fleshed out three lanes with subagents (Ian's ask), in commits 3d425296 and 75713b17. **Next:** Agents: #1906, raider roles act on any mob (code only, JUnit plus GameTests written); then #1922, alarm states and the rally point. **Issues:** opened #1898, #1899, #1900, #1901, #1902, #1903, #1904, #1905, #1906, #1907, #1908, #1909, #1910, #1911, #1912, #1913, #1914, #1915, #1916, #1917, #1918, #1919, #1920, #1921, #1922, #1923, #1924, #1925, #1926, #1927, #1928, #1929, #1930.
 - **2026-12-02 23:30 MST** · local-agent-mode-eng-journal · `h-7e73ad` — The Acts 0-3 advancements are now checked by a run (6c86522b). **Next:** #1251: one client look (checklist, Wayfinder step, Awake/Stockpile visible, Act 1 opens, Bellbronze drops).
+- **2026-12-02 23:22 MST** · local-agent-mode-eng-journal · `h-aba1bf` — The Sunken Foundry's surroundings are now the Grove of Einhar, the first "privileged place" (c894ee06). **Next:** #1897: walk the Grove on a new world (best together with #1891's Foundry boot), run EinharsGroveGameTest and FoundingRecordTest once Commons compiles again. **Issues:** opened #1897.
+- **2026-12-02 22:44 MST** · local-agent-mode-eng-journal · `h-bffc55` — Acts 0-3 advancements made useful and guiding (2f48b820). **Next:** #1251: on a fresh world, earn Landfall through Charcoal, Inlay and Clay, see the +/x checklist and the Wayfinder's step, open Act 1 and see the Tolling Ring drop Bellbronze (one game slot). **Issues:** opened #1895, #1896.
+- **2026-12-02 21:40 MST** · local-agent-mode-eng-journal · `h-3862e4` — Molten metal and the Foundry's automata (Ian: "add some of the molten fluid and create animatronics"). **Next:** #1891: look at a new world's Foundry in a client by the issue's list, now including the molten pits, pouring ladles and striking jacks (one game slot).
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
