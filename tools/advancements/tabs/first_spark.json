@@ -93,7 +93,7 @@
       "required": true,
       "icon": "alloyed:bronze_ingot",
       "title": "Bronze",
-      "description": "Mine tin stone and smelt it. In a heated mixer, 3 copper and 1 tin make 4 bronze ingots.",
+      "description": "Mine tin stone at y -16 to 80, in stone but not deepslate, and smelt it. In a heated mixer, 3 copper and 1 tin make 4 bronze ingots.",
       "criteria": [
         {
           "kind": "have",
@@ -177,7 +177,7 @@
       "parent": "wiring",
       "icon": "immersiveengineering:wirecoil_copper",
       "title": "Overhead Lines",
-      "description": "4 copper wire round a stick make 4 LV wire coils. Posts are treated wood, and treated planks soak up creosote from the coke oven. String coils post to post.",
+      "description": "4 copper wire round a stick make 4 LV wire coils. Posts are treated wood: at the Carpentry Bench, planks soak up creosote from the coke oven. String coils post to post.",
       "criteria": [
         {
           "kind": "have",
@@ -346,7 +346,7 @@
       "required": true,
       "icon": "ars_nouveau:novice_spell_book",
       "title": "Novice Spell Book",
-      "description": "At the Arcana Bench (Arcana 15): a book, 2 source gems, leather, a gold ingot and common ink. A source gem is an amethyst shard left in a mana pool holding 5,000 mana.",
+      "description": "At the Arcana Bench (Arcana 15): a book, 2 source gems, leather, a gold ingot and common ink. A source gem is an amethyst shard left in a mana pool at 5,000 mana; an Endoflame burning fuel fills it via a spreader.",
       "criteria": [
         {
           "kind": "have",
@@ -471,7 +471,7 @@
       ],
       "icon": "exile_frontier:gearwork_heart",
       "title": "The Mossback Engine",
-      "description": "In the sunken shrine of the Verdigris Wilds, fit 2 cogwheels, a shaft and a bronze ingot on the plinth, then turn the crank. The boulder uncurls.",
+      "description": "In the sunken shrine of the Verdigris Wilds, jungle 3,000-5,400 blocks out from the Foundry, fit 2 cogwheels, a shaft and a bronze ingot on the plinth, then turn the crank. The boulder uncurls.",
       "criteria": [
         {
           "kind": "kill",

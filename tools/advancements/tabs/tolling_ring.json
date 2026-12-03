@@ -16,7 +16,7 @@
       "required": true,
       "icon": "tfmg:coal_coke",
       "title": "Coal Coke",
-      "description": "Charcoal won't melt iron. Roast coal in a pit kiln or a built kiln and it comes out as coal coke, the fuel a blast furnace burns.",
+      "description": "Charcoal won't melt iron. Load a pit kiln with a clay piece, sneak-use up to 4 coal in beside it and fire it: the coal comes out as coal coke, the fuel a blast furnace burns.",
       "criteria": [
         {
           "kind": "have",
@@ -64,7 +64,7 @@
       "required": true,
       "icon": "tfmg:cast_iron_ingot",
       "title": "Cast Iron",
-      "description": "Pour 90 mB of molten iron onto coal or charcoal on a Casting Table, or press iron and coal in a basin over a lit Blaze Burner. Stoves and coke ovens need it.",
+      "description": "Pour 90 mB of molten iron from the smeltery onto coal or charcoal on a Casting Table. Stoves and coke ovens need cast iron.",
       "criteria": [
         {
           "kind": "have",
@@ -95,7 +95,7 @@
       "required": true,
       "icon": "exile_core:blast_furnace",
       "title": "Blast Furnace",
-      "description": "7 bricks round a copper ingot make the hearth. Wall a shaft 3-8 blocks tall above it, drop in raw iron and coke, and pump bellows on it until it glows white.",
+      "description": "Fire 4 clay balls shaped as bricks in a pit kiln; 4 bricks make a Bricks block. 7 Bricks blocks round a copper ingot make the hearth. Wall a shaft 3-8 tall above it, add raw iron and coke, and pump bellows on it.",
       "criteria": [
         {
           "kind": "hint",
@@ -173,7 +173,7 @@
       "required": true,
       "icon": "create:brass_ingot",
       "title": "Brass",
-      "description": "Set a Mechanical Mixer over a basin on a lit Blaze Burner: 2 copper and 1 zinc ingot make 3 brass. Zinc ore lies at y -16 to 64; smelt it in the blast furnace.",
+      "description": "A Blaze Burner is 4 iron sheets round a campfire at the Workbench, then a coal block; feed it coal. Set a Mechanical Mixer over a basin on it: 2 copper and 1 zinc ingot make 3 brass. Zinc ore lies at y -16 to 64.",
       "criteria": [
         {
           "kind": "hint",
@@ -502,7 +502,7 @@
       "required": true,
       "icon": "exile_commons:garnet_bead",
       "title": "Market Day",
-      "description": "Townsfolk who keep a shop buy and sell. Use one and trade a lot, in your town or anyone's.",
+      "description": "Townsfolk who keep a shop buy and sell. Use one and make a trade, in your town or anyone's.",
       "criteria": [
         {
           "kind": "hint",
