@@ -1,13 +1,16 @@
 package com.cybersicilian.exile_command.skill;
 
+import com.cybersicilian.exile.rules.command.Alarm;
 import com.cybersicilian.exile_command.CommandRegistries;
 import com.cybersicilian.exile_command.ExileCommand;
 import com.cybersicilian.exile_command.compat.CoreSkills;
 import com.cybersicilian.exile_command.order.Lookout;
+import com.cybersicilian.exile_command.post.Alarms;
 import com.cybersicilian.exile_command.post.Sessions;
 import com.cybersicilian.exile_command.role.RoleKind;
 import com.cybersicilian.exile_command.role.Roles;
 import com.cybersicilian.exile_command.squad.SquadTowns;
+import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 import javax.annotation.Nullable;
@@ -50,7 +53,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  */
 @EventBusSubscriber(modid = ExileCommand.MODID)
 public final class Commanding {
-    public static final ResourceLocation ORDER_KILL = id("order_kill");
+    public static final ResourceLocation ORDER_KILL = id("order_kill"), PLAN_RAISED = id("plan_raised"), BATTLE_HELD = id("battle_held");
     static final ResourceLocation ALARM_BELL = id("alarm_bell"), VETERAN = id("veteran");
     public static final int READ_THE_RAID = 20, RUNNERS = 45, RALLY_CRY = 70, VETERANS = 99;
     public static final double DOUBLE_TIME = 1.3, PAY_PARADE = 0.75, RALLY_REACH = 32;
@@ -59,6 +62,10 @@ public final class Commanding {
     static final String RALLIED = "exile_command.rallied", SPARED = "exile_command.spared";
     /** The mark Legends puts on an invasion's army (Core's turrets read it the same way). */
     static final String INVADER = "exile_legends_invasion";
+    /** A battle's training counts this many hostiles felled at most. */
+    static final int BATTLE_MOST = 5;
+    /** Hostiles felled in each town at battle, by anyone; its end turns the count into training. Only towns at battle. */
+    private static final Map<UUID, Integer> FELLED = new HashMap<>();
 
     private Commanding() {
     }
@@ -105,6 +112,33 @@ public final class Commanding {
         return 1;
     }
 
+    /** A planned block raised by a builder trains whoever drew the plan, if they're online. */
+    public static void planRaised(ServerLevel level, UUID drawer) {
+        ServerPlayer p = level.getServer().getPlayerList().getPlayer(drawer);
+        if (p != null) CoreSkills.credit(p, PLAN_RAISED, 1);
+    }
+
+    /**
+     * The town's alarm moved ({@code post/Alarms}). When a battle begins, the hostiles felled in the town start to be
+     * counted. When it ends, every commander at the town's post trains, more for more felled. A battle where nothing
+     * fell (a bell rung for nothing) trains no one.
+     */
+    public static void alarmMoved(ServerLevel level, UUID town, Alarm.State was, Alarm.State next) {
+        if (next == Alarm.State.BATTLE) {
+            FELLED.putIfAbsent(town, 0);
+            return;
+        }
+        if (was != Alarm.State.BATTLE) return;
+        int felled = FELLED.getOrDefault(town, 0);
+        FELLED.remove(town);
+        if (felled == 0) return;
+        for (Map.Entry<UUID, Sessions.Session> e : Sessions.open().entrySet()) {
+            if (e.getValue().dimension() != level.dimension() || !Alarms.town(level, e.getValue().post()).equals(town)) continue;
+            ServerPlayer p = level.getServer().getPlayerList().getPlayer(e.getKey());
+            if (p != null) CoreSkills.credit(p, BATTLE_HELD, Math.min(BATTLE_MOST, felled));
+        }
+    }
+
     /** The bonuses: harm dealt by units under your orders, and harm they take. */
     @SubscribeEvent
     public static void onHurt(LivingIncomingDamageEvent e) {
@@ -121,7 +155,7 @@ public final class Commanding {
         if (p != null && CoreSkills.has(p, "commanding.steady_ranks")) e.setCanceled(true);
     }
 
-    /** Not Today for a falling unit; else training, Second Wind and Veterans for the unit that felled a foe. */
+    /** Not Today for a falling unit; else the battle's count, then training, Second Wind and Veterans for the unit that felled a foe. */
     @SubscribeEvent
     public static void onDeath(LivingDeathEvent e) {
         LivingEntity dead = e.getEntity();
@@ -129,9 +163,12 @@ public final class Commanding {
             e.setCanceled(true);
             return;
         }
+        boolean raider = raider(dead);
+        if (!FELLED.isEmpty() && (raider || dead instanceof Enemy) && dead.level() instanceof ServerLevel level) {
+            FELLED.computeIfPresent(Alarms.town(level, dead.blockPosition()), (town, n) -> n + 1);
+        }
         if (!(e.getSource().getEntity() instanceof PathfinderMob unit) || !unit.isAlive()) return;
         ServerPlayer p = giver(unit);
-        boolean raider = raider(dead);
         if (p == null || !(raider || dead instanceof Enemy)) return;
         CoreSkills.credit(p, ORDER_KILL, raider ? 3 : 1);
         if (CoreSkills.has(p, "commanding.second_wind")) unit.heal(SECOND_WIND);

@@ -1,12 +1,17 @@
 package com.cybersicilian.exile_command.skill;
 
+import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile.rules.command.Alarm;
 import com.cybersicilian.exile_command.CommandRegistries;
 import com.cybersicilian.exile_command.ExileCommand;
 import com.cybersicilian.exile_command.order.Order;
+import com.cybersicilian.exile_command.post.Alarms;
+import com.cybersicilian.exile_command.post.Sessions;
 import com.cybersicilian.exile_command.role.RoleKind;
 import com.cybersicilian.exile_command.role.Roles;
 import com.cybersicilian.exile_commons.world.TownspersonEntity;
 import com.cybersicilian.exile_core.data.ExileXp;
+import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
@@ -113,6 +118,27 @@ public final class CommandingGameTest {
         h.assertTrue(guard.hasEffect(MobEffects.DAMAGE_BOOST), "the guard hits harder");
         h.assertTrue(mine.hasEffect(MobEffects.MOVEMENT_SPEED), "the ringer's unit moves faster");
         h.assertFalse(idle.hasEffect(MobEffects.DAMAGE_BOOST), "a civilian under no one's orders stays as they are");
+        dismiss(h, p);
+        h.succeed();
+    }
+
+    /** A battle in which a hostile fell trains the commander at the town's post when it ends; a bell rung for nothing doesn't. */
+    @GameTest(template = "field")
+    public static void aBattleSeenOutTrainsTheCommanderAtThePost(GameTestHelper h) {
+        floor(h);
+        ServerPlayer p = commander(h);
+        BlockPos post = h.absolutePos(new BlockPos(1, 1, 1));
+        Sessions.track(p.getUUID(), h.getLevel().dimension(), post, 64);
+        UUID town = Alarms.town(h.getLevel(), post);
+        Skill commanding = Skill.require("commanding");
+        Commanding.alarmMoved(h.getLevel(), town, Alarm.State.PEACE, Alarm.State.BATTLE);
+        Commanding.alarmMoved(h.getLevel(), town, Alarm.State.BATTLE, Alarm.State.PEACE);
+        h.assertTrue(ExileXp.of(p).progress().xp(commanding) == 0, "a battle where nothing fell trains no one");
+        Commanding.alarmMoved(h.getLevel(), town, Alarm.State.PEACE, Alarm.State.BATTLE);
+        h.spawn(EntityType.ZOMBIE, new BlockPos(3, 1, 3)).kill();
+        Commanding.alarmMoved(h.getLevel(), town, Alarm.State.BATTLE, Alarm.State.ALERT);
+        h.assertTrue(ExileXp.of(p).progress().xp(commanding) > 0, "the commander who saw it out trains");
+        Sessions.forget(p.getUUID());
         dismiss(h, p);
         h.succeed();
     }

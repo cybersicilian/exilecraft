@@ -6,6 +6,7 @@ import com.cybersicilian.exile_command.role.DamageLedger;
 import com.cybersicilian.exile_command.role.GapBook;
 import com.cybersicilian.exile_command.role.PlanBook;
 import com.cybersicilian.exile_command.role.Task;
+import com.cybersicilian.exile_command.skill.Commanding;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -140,6 +141,7 @@ public final class Mender extends Work {
             SoundType sound = set.getSoundType(level, d.pos(), mob);
             level.playSound(null, d.pos(), sound.getPlaceSound(), SoundSource.BLOCKS, sound.getVolume(), sound.getPitch());
             mob.swing(InteractionHand.MAIN_HAND);
+            if (book instanceof PlanBook plans) plans.drawer(d.pos()).ifPresent(by -> Commanding.planRaised(level, by));
         }
         book.clear(d.pos());
     }

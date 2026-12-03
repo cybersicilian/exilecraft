@@ -70,14 +70,14 @@ public final class Sync {
                 PacketDistributor.sendToPlayer(p, plans.computeIfAbsent(s, k -> new CommandNetwork.PlanSpots(
                         Planning.spots(level, k.post(), k.range()))));
                 PacketDistributor.sendToPlayer(p, squads.computeIfAbsent(s, k -> SquadSync.list(level, SquadTowns.key(level, k.post()))));
-                PacketDistributor.sendToPlayer(p, defence.computeIfAbsent(s, k -> Readout.view(level, k, near)));
+                PacketDistributor.sendToPlayer(p, defence.computeIfAbsent(s, k -> Readout.view(level, k, near)).forCommander(level, p.getUUID()));
             }
         });
     }
 
     /** The readout for one commander who has just opened the view. */
     public static void defence(ServerPlayer p, Sessions.Session s) {
-        PacketDistributor.sendToPlayer(p, Readout.view(p.serverLevel(), s, units(p.serverLevel(), s)));
+        PacketDistributor.sendToPlayer(p, Readout.view(p.serverLevel(), s, units(p.serverLevel(), s)).forCommander(p.serverLevel(), p.getUUID()));
     }
 
     /** The town's alarm or rally moved (#1922): every open view over that town gets its readout now. */
@@ -86,7 +86,9 @@ public final class Sync {
         Sessions.open().forEach((id, s) -> {
             if (s.dimension() != level.dimension() || !SquadTowns.key(level, s.post()).equals(town)) return;
             ServerPlayer p = level.getServer().getPlayerList().getPlayer(id);
-            if (p != null) PacketDistributor.sendToPlayer(p, made.computeIfAbsent(s, k -> Readout.view(level, k, units(level, k))));
+            if (p != null) {
+                PacketDistributor.sendToPlayer(p, made.computeIfAbsent(s, k -> Readout.view(level, k, units(level, k))).forCommander(level, id));
+            }
         });
     }
 

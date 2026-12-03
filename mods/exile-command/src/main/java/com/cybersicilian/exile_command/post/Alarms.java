@@ -5,6 +5,7 @@ import com.cybersicilian.exile_command.CommandRegistries;
 import com.cybersicilian.exile_command.compat.CommonsPosts;
 import com.cybersicilian.exile_command.role.RoleKind;
 import com.cybersicilian.exile_command.role.Roles;
+import com.cybersicilian.exile_command.skill.Commanding;
 import com.cybersicilian.exile_command.squad.SquadTowns;
 import java.util.HashMap;
 import java.util.List;
@@ -129,6 +130,7 @@ public final class Alarms {
         Alarm.State next = Alarm.next(e.state, cause, asked, e.heralded);
         if (next == Alarm.State.BATTLE) e.lastHostile = level.getGameTime();
         if (next == e.state) return false;
+        Commanding.alarmMoved(level, town, e.state, next);
         e.state = next;
         if (next == Alarm.State.PEACE) e.muster = null;
         book.setDirty();

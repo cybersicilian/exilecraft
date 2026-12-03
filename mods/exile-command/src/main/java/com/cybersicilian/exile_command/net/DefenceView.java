@@ -5,6 +5,7 @@ import com.cybersicilian.exile.rules.defence.Front;
 import com.cybersicilian.exile.rules.defence.RaidRole;
 import com.cybersicilian.exile.rules.defence.Readiness;
 import com.cybersicilian.exile_command.ExileCommand;
+import com.cybersicilian.exile_command.skill.Commanding;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.EnumSet;
@@ -12,10 +13,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.server.level.ServerLevel;
 
 /**
  * Server to client (#1908, #1922): the town's alarm and rally point, its edge as the raiders read it (the weak points
@@ -35,6 +38,12 @@ public record DefenceView(Alarm.State state, boolean heralded, Optional<BlockPos
     @Override
     public Type<DefenceView> type() {
         return TYPE;
+    }
+
+    /** This view as {@code commander} reads it: the raiders' aims only from Commanding 20, Read the Raid (#1951). */
+    public DefenceView forCommander(ServerLevel level, UUID commander) {
+        if (aims.isEmpty() || Commanding.readsRaid(level, commander)) return this;
+        return new DefenceView(state, heralded, rally, center, first, fronts, barriers, side, named, Map.of(), dry, lines);
     }
 
     private static void write(FriendlyByteBuf b, DefenceView v) {
