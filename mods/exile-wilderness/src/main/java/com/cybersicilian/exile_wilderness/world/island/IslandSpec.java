@@ -3,6 +3,7 @@ package com.cybersicilian.exile_wilderness.world.island;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.Holder;
@@ -10,6 +11,7 @@ import net.minecraft.core.HolderSet;
 import net.minecraft.core.RegistryCodecs;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.util.RandomSource;
 import net.minecraft.util.valueproviders.FloatProvider;
 import net.minecraft.util.valueproviders.IntProvider;
 import net.minecraft.world.level.biome.Biome;
@@ -32,13 +34,14 @@ import net.minecraft.world.level.storage.loot.LootTable;
  * @param palette    the blocks when no biome palette matches
  * @param palettes   blocks by the biome of the ground under the centre, first match wins
  * @param lake       a lake set into the top, sometimes
- * @param hut        an aerie with a chest, sometimes
+ * @param hut        a building with a chest, sometimes (one of several kinds)
  * @param satellites how many islets float round the island
+ * @param bridges    the chance an islet level enough with the island is joined to it by a plank bridge
  * @param biome      a biome painted over the island where the dimension's generator paints (the Welkin's)
  */
 public record IslandSpec(IntProvider radius, float depth, IntProvider level, int floor, int ceiling, int clearance,
                          boolean dryLand, Palette palette, List<Palette> palettes, Optional<LakeSpec> lake,
-                         Optional<HutSpec> hut, IntProvider satellites, Optional<Holder<Biome>> biome) {
+                         Optional<HutSpec> hut, IntProvider satellites, float bridges, Optional<Holder<Biome>> biome) {
 
     public static final MapCodec<IslandSpec> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
             IntProvider.codec(2, 64).fieldOf("radius").forGetter(IslandSpec::radius),
@@ -54,6 +57,7 @@ public record IslandSpec(IntProvider radius, float depth, IntProvider level, int
             HutSpec.CODEC.optionalFieldOf("hut").forGetter(IslandSpec::hut),
             IntProvider.codec(0, 8).optionalFieldOf("satellites", net.minecraft.util.valueproviders.ConstantInt.ZERO)
                     .forGetter(IslandSpec::satellites),
+            Codec.floatRange(0, 1).optionalFieldOf("bridges", 0f).forGetter(IslandSpec::bridges),
             Biome.CODEC.optionalFieldOf("biome").forGetter(IslandSpec::biome)
     ).apply(i, IslandSpec::new));
 
@@ -109,11 +113,46 @@ public record IslandSpec(IntProvider radius, float depth, IntProvider level, int
         ).apply(i, LakeSpec::new));
     }
 
-    /** An aerie on the island: its chance and the loot table of its chest. */
-    public record HutSpec(float chance, ResourceKey<LootTable> loot) {
+    /**
+     * A building on the island: its chance, the loot table of its chest, and the kinds it may be with their weights
+     * (the lookout aerie when none are listed).
+     */
+    public record HutSpec(float chance, ResourceKey<LootTable> loot, List<Choice> buildings) {
         public static final Codec<HutSpec> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.floatRange(0, 1).fieldOf("chance").forGetter(HutSpec::chance),
-                ResourceKey.codec(Registries.LOOT_TABLE).fieldOf("loot").forGetter(HutSpec::loot)
+                ResourceKey.codec(Registries.LOOT_TABLE).fieldOf("loot").forGetter(HutSpec::loot),
+                Choice.CODEC.listOf().optionalFieldOf("buildings", List.of(new Choice(IslandBuilding.LOOKOUT_AERIE, 1)))
+                        .forGetter(HutSpec::buildings)
         ).apply(i, HutSpec::new));
+
+        /** The kinds in the order to try them: one drawn by weight first, then the rest as listed. */
+        List<IslandBuilding> order(RandomSource rnd) {
+            int total = 0;
+            for (Choice c : buildings) {
+                total += c.weight();
+            }
+            int roll = rnd.nextInt(Math.max(1, total));
+            List<IslandBuilding> out = new ArrayList<>();
+            for (Choice c : buildings) {
+                roll -= c.weight();
+                if (roll < 0 && out.isEmpty()) {
+                    out.add(c.kind());
+                }
+            }
+            for (Choice c : buildings) {
+                if (!out.contains(c.kind())) {
+                    out.add(c.kind());
+                }
+            }
+            return out;
+        }
+    }
+
+    /** One kind of building an island may get, and how often. */
+    public record Choice(IslandBuilding kind, int weight) {
+        public static final Codec<Choice> CODEC = RecordCodecBuilder.create(i -> i.group(
+                IslandBuilding.CODEC.fieldOf("kind").forGetter(Choice::kind),
+                Codec.intRange(1, 100).optionalFieldOf("weight", 1).forGetter(Choice::weight)
+        ).apply(i, Choice::new));
     }
 }

@@ -3,6 +3,7 @@ package com.cybersicilian.exile_tinkers.station;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Made;
 import com.cybersicilian.exile_core.work.Step;
 import com.cybersicilian.exile_core.work.Workable;
 import com.cybersicilian.exile_core.work.Worker;
@@ -39,6 +40,11 @@ import slimeknights.tconstruct.library.tools.part.IToolPart;
  * of the same kind again to swap it. An empty-hand use with every part down fletches a stack of arrows of those
  * materials, which pops out of the table and trains Archery. With a part missing, an empty hand takes back the last
  * part set; sneaking with an empty hand takes back all of them. Other items get the table's vanilla use (none).
+ *
+ * <p>With every part down, the arrow they make floats over the table (a {@link Worktop#preview}), as a stump floats what
+ * its grid makes. Fletching lifts the parts from where they lay and draws them together over the table, and the arrows
+ * pop up there before they drop ({@link Cue#made}; Ian, 2026-12-02: "Crafting tables like fletching tables should show
+ * animations and popups").
  *
  * <p>This is the one way arrows are made: the Tinker Station's arrow recipes are off
  * ({@code datapacks/exile-progression/data/tconstruct/recipe/tools/building/arrow*.json}).
@@ -90,6 +96,7 @@ public final class FletchingTable {
         } else {
             fletchOrTakeLast(level, pos, player, arrow.get(), parts);
         }
+        preview(level, pos, arrow.get(), parts);
     }
 
     /** The table's verbs for a worker: each missing part, then one fletch, then the arrows off the table. */
@@ -117,12 +124,19 @@ public final class FletchingTable {
             List<IToolPart> parts = ToolPartsHook.parts(arrow.get().getToolDefinition());
             int index = indexOf(parts, held);
             if (index < 0 || !Worktop.get(level, pos, slot(parts.get(index))).isEmpty()) return false;
-            return set(level, pos, who, held, parts, index);
+            boolean set = set(level, pos, who, held, parts, index);
+            preview(level, pos, arrow.get(), parts);
+            return set;
         }
 
         @Override
         public boolean stroke(ServerLevel level, BlockPos pos, ItemStack tool, Worker who) {
-            return arrow().map(a -> fletch(level, pos, who, a, ToolPartsHook.parts(a.getToolDefinition()))).orElse(false);
+            return arrow().map(a -> {
+                List<IToolPart> parts = ToolPartsHook.parts(a.getToolDefinition());
+                boolean done = fletch(level, pos, who, a, parts);
+                preview(level, pos, a, parts);
+                return done;
+            }).orElse(false);
         }
 
         @Override
@@ -167,8 +181,7 @@ public final class FletchingTable {
         }
         ItemStack one = held.copyWithCount(1);
         if (who.spends()) held.shrink(1);
-        Vector3f offset = new Vector3f((index - (parts.size() - 1) / 2F) * SPACING, 0F, 0F);
-        Bench.handBack(who, Worktop.place(level, pos, slot(parts.get(index)), one, offset));
+        Bench.handBack(who, Worktop.place(level, pos, slot(parts.get(index)), one, offset(parts, index)));
         level.playSound(null, pos, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 0.6F, 1.4F);
         return true;
     }
@@ -185,19 +198,49 @@ public final class FletchingTable {
         }
     }
 
-    /** Fletches a set of arrows from the parts on the table; false when one is missing. */
-    private static boolean fletch(ServerLevel level, BlockPos pos, Worker who, IModifiable arrow, List<IToolPart> parts) {
+    /** Where part {@code index} lies across the table top. */
+    private static Vector3f offset(List<IToolPart> parts, int index) {
+        return new Vector3f((index - (parts.size() - 1) / 2F) * SPACING, 0F, 0F);
+    }
+
+    /** The materials of the parts on the table, in the arrow's part order; empty while one is missing. */
+    private static List<MaterialVariant> materials(ServerLevel level, BlockPos pos, List<IToolPart> parts) {
         List<MaterialVariant> materials = new ArrayList<>();
         for (IToolPart part : parts) {
             ItemStack placed = Worktop.get(level, pos, slot(part));
             if (placed.isEmpty()) {
-                return false;
+                return List.of();
             }
             materials.add(MaterialVariant.of(IMaterialItem.getMaterialFromStack(placed)));
         }
-        parts.forEach(part -> Worktop.take(level, pos, slot(part)));
+        return materials;
+    }
+
+    private static ItemStack arrows(IModifiable arrow, List<MaterialVariant> materials) {
         ItemStack arrows = ToolBuildHandler.buildItemFromMaterials(arrow, new MaterialNBT(materials));
         arrows.setCount(ARROWS_PER_SET);
+        return arrows;
+    }
+
+    /** Floats the arrow the parts on the table make over it, or takes it down while a part is missing. */
+    static void preview(ServerLevel level, BlockPos pos, IModifiable arrow, List<IToolPart> parts) {
+        List<MaterialVariant> materials = materials(level, pos, parts);
+        Worktop.preview(level, pos, materials.isEmpty() ? ItemStack.EMPTY : arrows(arrow, materials));
+    }
+
+    /** Fletches a set of arrows from the parts on the table; false when one is missing. */
+    private static boolean fletch(ServerLevel level, BlockPos pos, Worker who, IModifiable arrow, List<IToolPart> parts) {
+        List<MaterialVariant> materials = materials(level, pos, parts);
+        if (materials.isEmpty()) {
+            return false;
+        }
+        List<Made.Piece> laid = new ArrayList<>();
+        for (int i = 0; i < parts.size(); i++) {
+            laid.add(new Made.Piece(Worktop.take(level, pos, slot(parts.get(i))), Worktop.spot(pos, offset(parts, i))));
+        }
+        ItemStack arrows = arrows(arrow, materials);
+        Worktop.preview(level, pos, ItemStack.EMPTY);
+        Cue.made(level, pos, laid, List.of(arrows));
         Bench.deliver(level, pos, who, List.of(arrows));
         level.playSound(null, pos, SoundEvents.VILLAGER_WORK_FLETCHER, SoundSource.BLOCKS, 1.0F, 1.0F);
         String first = "fletch:" + materials.getFirst().getVariant();

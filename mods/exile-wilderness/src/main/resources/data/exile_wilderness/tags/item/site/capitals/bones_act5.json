@@ -1,0 +1,32 @@
+{
+  "values": [
+    {
+      "id": "alexscaves:heavy_bone",
+      "required": false
+    },
+    {
+      "id": "exile_core:fossil",
+      "required": false
+    },
+    {
+      "id": "goety:bone_shard",
+      "required": false
+    },
+    {
+      "id": "goety:savage_tooth",
+      "required": false
+    },
+    {
+      "id": "minecraft:bone",
+      "required": false
+    },
+    {
+      "id": "minecraft:skeleton_skull",
+      "required": false
+    },
+    {
+      "id": "minecraft:wither_skeleton_skull",
+      "required": false
+    }
+  ]
+}

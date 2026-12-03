@@ -72,6 +72,21 @@
       "Storm-Watch on {summit}",
       "{summit} Storm-Watch"
     ],
+    "signal_beacon": [
+      "{summit} Beacon",
+      "Beacon on {summit}"
+    ],
+    "eyrie": [
+      "{summit} Eyrie",
+      "Eyrie on {summit}"
+    ],
+    "trig_station": [
+      "{summit} Trig",
+      "Trig on {summit}"
+    ],
+    "lost_expedition": [
+      "Last Camp on {summit}"
+    ],
     "observatory": [
       "Observatory {on} {region}",
       "{peak} Observatory",

@@ -83,9 +83,10 @@ final class RealmHistory {
         int sea = server.overworld().getSeaLevel();
         for (Prehistory.Line l : told) {
             ChronicleData.recordOn(server, l.day(), l.kind(), overworld, new BlockPos(l.at().x(), sea, l.at().z()),
-                    Map.of("line", l.text()), List.of(), l.salience() >= MAJOR);
+                    Map.of("line", l.text(), "place", l.place()), List.of(), l.salience() >= MAJOR);
         }
         data.make(new RealmData.Made(survey, records.sites()));
+        data.titles(teller.titles());
         ExileLegends.LOG.info("The world's history: {} lands, {} seasons, {} lines in the Chronicle, {} sites", survey.lands().size(),
                 spec.turns(), told.size(), records.sites().size());
     }

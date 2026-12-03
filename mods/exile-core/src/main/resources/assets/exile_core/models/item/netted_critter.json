@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:item/handheld_rod",
+  "textures": {
+    "layer0": "butterflies:item/butterfly_net/butterfly_net_full"
+  },
+  "overrides": [
+    {"predicate": {"exile_core:fireproof": 1}, "model": "exile_core:item/netted_critter_fireproof"}
+  ]
+}
