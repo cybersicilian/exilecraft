@@ -65,6 +65,26 @@
      }
     ]
    }
+  },
+  "bounty_hunter": {
+   "outfits": [
+    {
+     "part": "refugee"
+    }
+   ],
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_commons:gear/kettle",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_commons:textures/entity/folk/gear/kettle.png"
+       }
+      ]
+     }
+    ]
+   }
   }
  }
 }

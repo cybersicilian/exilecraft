@@ -6208,3 +6208,82 @@ calls 5 to 7 by card the same day.
 7. **Repeat fights** (*Ian's*, by card): the fire relights seven days after a kill.
 8. **Vanilla blocks only** for the keep: blackstone, basalt, magma and firelight, with oak for the Span and the throne
    (bell-frame oak from the Grove).
+
+## The law above a town: courts, warrants, the dungeon, bounty hunters (#1427, 2026-12-03)
+
+Ian: "do we have a GTA style crime system for settlements and parent settlements? also I suppose that there needs to be
+a jail / dungeon as well". Settled by default, with the rules in [docs/crime/realm.md](../crime/realm.md):
+
+1. **A court is a realm holding over the town:** its barony, the barony's liege, the crown, read from the realms'
+   records through one Commons hook (`law/Courts`). No new map, no separate realm charter.
+2. **Heat reaches the courts by halves** (lord ½, liege ¼, crown ⅛). Only serious crime crosses a barony; the watch acts
+   on the hotter of a town's own heat and its courts' warrants, and settling in any of a court's towns clears its warrant.
+3. **Stars, GTA style, on the location banner:** five, red for how wanted you are where you stand. Icons, no words.
+4. **The dungeon is dug under the court's seat town** the first time it is needed, from vanilla blocks: no structure
+   file, no new block. Outlaws and sentences of four minutes or more go there, for half again the town's time (three to
+   fifteen minutes). Breaking out raises the court's warrant by the whole break-out heat.
+5. **Bounty hunters ride only for a court's outlaw on open land**, one band at a time, one to four hunters by heat. A
+   killing blow from one takes you alive to the dungeon; killing one adds 5 to the warrant; giving up is using one.
+   Creative and spectating players aren't hunted.
+6. **Locks keep people out, not machines** (#1449 item 3): a hopper or pipe under a locked chest still drains it. A lock is
+   the law's answer to a person's hand; automation is the owner's own business.
+
+## Kaplan, Lieutenant of Einhar, and his keep in the Core ([#1942](https://github.com/cybersicilian/exilecraft/issues/1942), 2026-12-03)
+
+Ian: "The final boss that you fight in the Core is Kaplan, Lieutenant of Einhar. There should be a massive, imposing, Bowser-esque arena in the core." Plan: [docs/bosses/23-kaplan.md](../bosses/23-kaplan.md). Defaults taken (README rule 10); Ian settled
+calls 5 to 7 by card the same day.
+
+1. **Kaplan is the Core's final boss** (*Ian's*).
+2. **His keep stands at the Core's centre** (0, 0), the world's heart under the Foundry's axis, facing south toward the
+   Rising. It is one structure (`exile_wilderness:kaplans_keep`), cut into a piece per chunk, on a plinth in a cavern
+   that the terrain itself carves and raises (`exile_wilderness:hollow`), so the cavern costs no block writes. New Core
+   chunks only.
+3. **Bowser-esque, in the pack's own terms:** a keep over lava at the end of a long causeway, colossi of its lord,
+   spiked battlements, lavafalls and fire cages, and a bridge he can be dropped through. No Mario names, shapes or
+   mechanics: the bridge is oak bays held by keys, and the group breaks the keys.
+4. **Verb: drop the floor under him.** A bay with no key falls, and any lens can break a key. Checked against the Drill
+   Abbot, the Keeper and the arena-device count (bosses README, "Checked and left alone").
+5. **Einhar's grave is empty** (*Ian's*, by card, over the recommended "Einhar stays buried"). The woodward went below
+   after his colliers, and Kaplan, his under-woodward and collier-master, serves him still. The order's burial line
+   stands as what the order wrote. The grave was never given remains, so nothing in Act 0 contradicts it, and Act 10
+   shows it. The throne in the keep is Einhar's: Kaplan stands before it and never sits. Where Einhar is now stays
+   open. This changes the Grove's call 1 below.
+6. **His place on the ladder** (*Ian's*, by card): a fifth Act 10 front beside the Reaches, optional to the Hollow
+   Star, level 95.
+7. **Repeat fights** (*Ian's*, by card): the fire relights seven days after a kill.
+8. **Vanilla blocks only** for the keep: blackstone, basalt, magma and firelight, with oak for the Span and the throne
+   (bell-frame oak from the Grove).
+
+## Realm roads: a realm's towns joined, feeding the capital above ([#1948](https://github.com/cybersicilian/exilecraft/issues/1948), 2026-12-03)
+
+Ian: "Settlements in the same realm should be generally connected to each other, feeding in to the capital of the parent."
+
+1. **A tree to the capital, not a web or spokes** (*Ian's* rule; the shape is a default). In each group (a barony's
+   towns, a duchy's baronies, a kingdom's duchies) every member feeds the member nearer the capital that is cheapest
+   to reach, counting half of how far that one still is from the capital (`FeederTree.LEAN` = 0.5). Neighbours join
+   each other and one road runs on; a town out on its own goes straight in. One road fewer than towns, per realm.
+2. **A realm road opens at any length and carries the whole way once it is a road.** Reach still limits trails, and
+   still decides links between towns of two realms and towns on unheld land, so toll posts keep their crossings.
+3. **The town nearer the capital builds it,** from its end, out of its own stone, like any road. The weaker town still
+   limits the kind: a hamlet's realm road stays a trail until it grows to a village.
+4. **The capital in play** is the holding's most-peopled town on its seat's land, else the capital of the vassal holding
+   the seat, else its most-peopled town or vassal capital. A town is in the barony whose land it stands on.
+5. **Roads follow the lieges.** The tree is read each day from the records; a realm road the realm stops wanting is
+   dropped only if nothing was ever done on it (no road begun, no tab) and reach can't keep it.
+6. **Left:** the history's road sites along the liege chain ([#1949](https://github.com/cybersicilian/exilecraft/issues/1949));
+   no paved road over open sea ([#1950](https://github.com/cybersicilian/exilecraft/issues/1950)).
+
+## Commanding: the Command Post's skill ([#1951](https://github.com/cybersicilian/exilecraft/issues/1951), 2026-12-03)
+
+Ian: "we should have a Commanding skill that affects Command Post, etc." The design is in
+[skills-niche-10.md](skills-niche-10.md).
+
+1. **One verb: directing units from the post.** The skill follows a unit's standing order to the player who gave it
+   (`Order.by`), so it applies after they step off the post. Watchkeeping keeps the watch and the bell line, Coaching
+   covers allies fighting beside you, and Middle Management covers paid station hands.
+2. **It trains only on hostile kills,** more for a raider. Hired work, plans and ringing the bell train nothing, so it
+   can't be farmed in peacetime. Building plans could train it later; plans don't record who planned them yet.
+3. **Hard locks come only from its unlocks** (soft-gates rule). Everything the post did before stays open at level 0.
+   The unlocks add things: the raiders' aims on the layer (20), orders to units out of sight (45), the Rally Cry (70)
+   and veterans (99).
+4. **Under Combat's Warfare group,** with Siegecraft, Watchkeeping and Coaching.

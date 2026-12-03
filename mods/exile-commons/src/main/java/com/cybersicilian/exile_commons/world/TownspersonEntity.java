@@ -85,6 +85,8 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
     private boolean bound;
     private final FolkDay day = new FolkDay(this);
     private Showing showing;
+    /** The watch's eye when they are a guard (law/watch); made in {@link #registerGoals}, which runs before field init. */
+    private com.cybersicilian.exile_commons.law.watch.GuardWatch watch;
     @Nullable private Player customer;
     @Nullable private TownShop.Stall stall;
 
@@ -119,6 +121,8 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
         goalSelector.addGoal(0, new FloatGoal(this));
         showing = new Showing(this);
         goalSelector.addGoal(1, showing);
+        watch = new com.cybersicilian.exile_commons.law.watch.GuardWatch(this);
+        goalSelector.addGoal(1, watch.goal());
         goalSelector.addGoal(1, new MeleeAttackGoal(this, 0.8, true) {
             @Override public boolean canUse() { return isGuard() && super.canUse(); }
         });
@@ -130,6 +134,7 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
         });
         targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Mob.class, 5, true, false,
                 e -> isGuard() && e instanceof Enemy && home != null && e.blockPosition().closerThan(home, GUARD_RANGE)));
+        targetSelector.addGoal(2, watch.hunt());
         goalSelector.addGoal(2, new OpenDoorGoal(this, true));
         goalSelector.addGoal(2, new MigrationGoal());
         goalSelector.addGoal(3, new MoveTowardsRestrictionGoal(this, 0.6));
@@ -239,6 +244,10 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
     }
 
     @Override public void choose(net.minecraft.server.level.ServerPlayer player, String option) {
+        if (watch.choose(player, option)) {   // a guard's stop holds the box, its Close included (law/watch)
+            listener = null;
+            return;
+        }
         TownTalk.choose(player, this, option);
     }
 
@@ -261,6 +270,9 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
         if (bound) {
             boundInteraction.accept(this, player);
             return InteractionResult.sidedSuccess(false);
+        }
+        if (player instanceof net.minecraft.server.level.ServerPlayer stopped && watch.interact(stopped)) {
+            return InteractionResult.sidedSuccess(false);   // a guard stopping the wanted (law/watch)
         }
         if (checkRefusal(server, player)) return InteractionResult.sidedSuccess(false);
         Optional<SettlementData.Town> home = town(server);
@@ -447,6 +459,7 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
                 && level().getNearestPlayer(this, 24.0) == null) {
             teleportTo(home.getX() + 0.5, home.getY(), home.getZ() + 0.5);
         }
+        if (level() instanceof ServerLevel server) watch.tick(server);
     }
 
     @Override public boolean removeWhenFarAway(double distance) { return false; }

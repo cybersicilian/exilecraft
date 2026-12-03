@@ -23,7 +23,8 @@ import net.minecraft.server.level.ServerPlayer;
  * Talking to a townsperson, as Terraria's NPCs talk (Ian, 2026-11-29): right-click opens a box with their line and
  * buttons. Shop is there for everyone who keeps one ({@link TownShop#keeps}), sold out or not, and opens their trade
  * window; a specialist's verb is its own button (Heal, Quest, Help); Happiness says how they feel about their
- * neighbours and the land, and what that does to their prices if they keep a shop. Close ends it.
+ * neighbours and the land, and what that does to their prices if they keep a shop. Close ends it. A topic provider may
+ * hold the box ({@link TownTopics.Provider#holds}): a witness opens on what they saw, with only its buttons.
  */
 final class TownTalk {
     static final String SHOP = "shop", HAPPINESS = "happiness", COMMISSIONS = "commissions";
@@ -32,8 +33,13 @@ final class TownTalk {
     private TownTalk() {
     }
 
-    /** Opens the box with a greeting: one of the specialist's own lines, else a townsperson's. */
+    /** Opens the box with a greeting: what holds it (a witness's accusation), else the specialist's own line, else a townsperson's. */
     static void greet(ServerPlayer player, TownspersonEntity e) {
+        Optional<TownTopics.Held> held = TownTopics.held(player, e);
+        if (held.isPresent()) {
+            say(player, e, held.get().line());
+            return;
+        }
         ResidentDefinition def = e.residentId().map(ResidentDefinitions::get).orElse(null);
         List<String> lines = def == null ? List.of() : def.dialogue().greet();
         String key = lines.isEmpty() ? "exile_commons.talk.greet." + (1 + e.getRandom().nextInt(GREETINGS))
@@ -41,8 +47,16 @@ final class TownTalk {
         say(player, e, Component.translatable(key));
     }
 
-    /** Shows {@code line} in the box, with the buttons that fit now. */
+    /** Shows {@code line} in the box, with the buttons that fit now: only the holder's while one holds it. */
     static void say(ServerPlayer player, TownspersonEntity e, Component line) {
+        List<Talk.Option> options = TownTopics.held(player, e).map(h -> h.provider().options(player, e))
+                .orElseGet(() -> everyday(player, e));
+        e.listenTo(player);
+        Talk.open(player, e, line, options);
+    }
+
+    /** Shop, their verb, Commissions, Rent and Happiness where they fit, then every topic. */
+    private static List<Talk.Option> everyday(ServerPlayer player, TownspersonEntity e) {
         List<Talk.Option> options = new ArrayList<>();
         if (TownShop.keeps(player.serverLevel(), e.getUUID())) {
             options.add(new Talk.Option(SHOP, Component.translatable("exile_commons.talk.shop")));
@@ -56,8 +70,7 @@ final class TownTalk {
             options.add(new Talk.Option(HAPPINESS, Component.translatable("exile_commons.talk.happiness")));
         }
         options.addAll(TownTopics.options(player, e));
-        e.listenTo(player);
-        Talk.open(player, e, line, options);
+        return options;
     }
 
     static void choose(ServerPlayer player, TownspersonEntity e, String option) {
@@ -68,6 +81,11 @@ final class TownTalk {
         ServerLevel level = player.serverLevel();
         if (e.refusesTalk(level, player)) {
             e.listenTo(null);
+            return;
+        }
+        Optional<TownTopics.Held> held = TownTopics.held(player, e);
+        if (held.isPresent() && !held.get().provider().handles(option)) {
+            say(player, e, held.get().line());   // a button from before the box was held
             return;
         }
         switch (option) {

@@ -293,5 +293,12 @@
   "epithet.player.sly": "the Sly",
   "epithet.player.kingmaker": "the Kingmaker",
   "epithet.player.kinslayer": "the Kinslayer",
-  "epithet.player.oathbreaker": "the Oathbreaker"
+  "epithet.player.oathbreaker": "the Oathbreaker",
+  "entity.exile_legends.bounty_hunter": "Bounty Hunter",
+  "exile_legends.hunter.found": "By order of %s, you're taken.",
+  "exile_legends.hunter.lost": "They've slipped us. Back to the road.",
+  "exile_legends.hint.hunter": "The court's bounty hunters ride for outlaws outside towns. Right-click one to give yourself up, or beat them in a fight. Killing one raises the court's warrant.",
+  "exile_legends.court.barony": "the Barony of %s",
+  "exile_legends.court.duchy": "the Duchy of %s",
+  "exile_legends.court.kingdom": "the Kingdom of %s"
 }
