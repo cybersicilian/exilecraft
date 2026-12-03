@@ -3823,6 +3823,376 @@
      ]
     }
    }
+  },
+  "breathe": {
+   "length": 3.0,
+   "loop": true,
+   "tracks": {
+    "plate_chest": {
+     "period": 3.0,
+     "offset": 0.0,
+     "keys": [
+      {
+       "t": 0,
+       "pose": {
+        "position": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1,
+         1,
+         1
+        ]
+       }
+      },
+      {
+       "t": 1.2,
+       "ease": "in_out",
+       "pose": {
+        "position": [
+         0,
+         0,
+         -0.5
+        ],
+        "scale": [
+         1.03,
+         1.03,
+         1.03
+        ]
+       }
+      },
+      {
+       "t": 3.0,
+       "ease": "in_out",
+       "pose": {
+        "position": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1,
+         1,
+         1
+        ]
+       }
+      }
+     ]
+    },
+    "plate_chest_heat": {
+     "period": 3.0,
+     "offset": 0.0,
+     "keys": [
+      {
+       "t": 0,
+       "pose": {
+        "scale": [
+         0.94,
+         0.94,
+         0.94
+        ]
+       }
+      },
+      {
+       "t": 1.2,
+       "ease": "in_out",
+       "pose": {
+        "scale": [
+         1.06,
+         1.06,
+         1.06
+        ]
+       }
+      },
+      {
+       "t": 3.0,
+       "ease": "in_out",
+       "pose": {
+        "scale": [
+         0.94,
+         0.94,
+         0.94
+        ]
+       }
+      }
+     ]
+    },
+    "plate_back": {
+     "period": 3.0,
+     "offset": 0.0,
+     "keys": [
+      {
+       "t": 0,
+       "pose": {
+        "position": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1,
+         1,
+         1
+        ]
+       }
+      },
+      {
+       "t": 1.2,
+       "ease": "in_out",
+       "pose": {
+        "position": [
+         0,
+         0,
+         0.5
+        ],
+        "scale": [
+         1.03,
+         1.03,
+         1.03
+        ]
+       }
+      },
+      {
+       "t": 3.0,
+       "ease": "in_out",
+       "pose": {
+        "position": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1,
+         1,
+         1
+        ]
+       }
+      }
+     ]
+    },
+    "plate_back_heat": {
+     "period": 3.0,
+     "offset": 0.0,
+     "keys": [
+      {
+       "t": 0,
+       "pose": {
+        "scale": [
+         0.94,
+         0.94,
+         0.94
+        ]
+       }
+      },
+      {
+       "t": 1.2,
+       "ease": "in_out",
+       "pose": {
+        "scale": [
+         1.06,
+         1.06,
+         1.06
+        ]
+       }
+      },
+      {
+       "t": 3.0,
+       "ease": "in_out",
+       "pose": {
+        "scale": [
+         0.94,
+         0.94,
+         0.94
+        ]
+       }
+      }
+     ]
+    },
+    "plate_right": {
+     "period": 3.0,
+     "offset": 0.15,
+     "keys": [
+      {
+       "t": 0,
+       "pose": {
+        "position": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1,
+         1,
+         1
+        ]
+       }
+      },
+      {
+       "t": 1.2,
+       "ease": "in_out",
+       "pose": {
+        "position": [
+         -0.4,
+         0.3,
+         0
+        ],
+        "scale": [
+         1.03,
+         1.03,
+         1.03
+        ]
+       }
+      },
+      {
+       "t": 3.0,
+       "ease": "in_out",
+       "pose": {
+        "position": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1,
+         1,
+         1
+        ]
+       }
+      }
+     ]
+    },
+    "plate_right_heat": {
+     "period": 3.0,
+     "offset": 0.15,
+     "keys": [
+      {
+       "t": 0,
+       "pose": {
+        "scale": [
+         0.94,
+         0.94,
+         0.94
+        ]
+       }
+      },
+      {
+       "t": 1.2,
+       "ease": "in_out",
+       "pose": {
+        "scale": [
+         1.06,
+         1.06,
+         1.06
+        ]
+       }
+      },
+      {
+       "t": 3.0,
+       "ease": "in_out",
+       "pose": {
+        "scale": [
+         0.94,
+         0.94,
+         0.94
+        ]
+       }
+      }
+     ]
+    },
+    "plate_left": {
+     "period": 3.0,
+     "offset": 0.15,
+     "keys": [
+      {
+       "t": 0,
+       "pose": {
+        "position": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1,
+         1,
+         1
+        ]
+       }
+      },
+      {
+       "t": 1.2,
+       "ease": "in_out",
+       "pose": {
+        "position": [
+         0.4,
+         0.3,
+         0
+        ],
+        "scale": [
+         1.03,
+         1.03,
+         1.03
+        ]
+       }
+      },
+      {
+       "t": 3.0,
+       "ease": "in_out",
+       "pose": {
+        "position": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1,
+         1,
+         1
+        ]
+       }
+      }
+     ]
+    },
+    "plate_left_heat": {
+     "period": 3.0,
+     "offset": 0.15,
+     "keys": [
+      {
+       "t": 0,
+       "pose": {
+        "scale": [
+         0.94,
+         0.94,
+         0.94
+        ]
+       }
+      },
+      {
+       "t": 1.2,
+       "ease": "in_out",
+       "pose": {
+        "scale": [
+         1.06,
+         1.06,
+         1.06
+        ]
+       }
+      },
+      {
+       "t": 3.0,
+       "ease": "in_out",
+       "pose": {
+        "scale": [
+         0.94,
+         0.94,
+         0.94
+        ]
+       }
+      }
+     ]
+    }
+   }
   }
  },
  "hangs": {

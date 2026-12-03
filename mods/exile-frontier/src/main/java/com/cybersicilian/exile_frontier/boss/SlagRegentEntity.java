@@ -120,6 +120,7 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
     private static final RawAnimation WALK = RawAnimation.begin().thenLoop("animation.slag_regent.walk");
     /** The ladle's slag: bubbles swell and pop, drips stretch and fall, on bones no other clip keys. */
     private static final RawAnimation SLAG = RawAnimation.begin().thenLoop("animation.slag_regent.slag");
+    private static final RawAnimation BREATHE = RawAnimation.begin().thenLoop("animation.slag_regent.breathe");
     /** A stamp's slam lands as its wave starts rolling: the tell is the raise. */
     public static final int STAMP_LANDS = 20;
     public static final int OUTER_FLUES = 4;
@@ -274,6 +275,14 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
         return Mth.lerp(partialTick, flapsBefore[index], flaps[index]);
     }
 
+    /**
+     * How near the shed: 0 at full health, 1 at half, when the crust comes off. The plates breathe faster and their
+     * seams run hotter as it rises ({@link #registerControllers}, SlagRegentGeoModel).
+     */
+    public float strain() {
+        return Mth.clamp(2.0F * (1.0F - getHealth() / getMaxHealth()), 0.0F, 1.0F);
+    }
+
     /** Client: ticks since cue {@code cue} last arrived, or a large number. */
     public int sinceCue(byte cue) {
         return tickCount - cueTicks[cue - SLAM_CUE];
@@ -333,6 +342,10 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
         // The slag in the ladle bubbles and drips whatever the Regent does (the ladle itself hangs in every clip),
         // spitting a glob at each burst and letting its drips fall (the slag clip's effects).
         controllers.add(BossFx.on(new WorldClockController<>(this, "slag", 0, state -> state.setAndContinue(SLAG))));
+        // The crust breathes: each plate swells off the body and the magma seam under it flares (Ian, 2026-12-03: "the
+        // slag regent's plates should breathe and pulse with magma"), up to twice as fast as the shed nears.
+        controllers.add(new AnimationController<>(this, "breathe", 0, state -> state.setAndContinue(BREATHE))
+                .setAnimationSpeedHandler(regent -> 1.0 + regent.strain()));
     }
 
     @Override

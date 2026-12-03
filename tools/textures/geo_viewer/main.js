@@ -16,17 +16,23 @@ const DEG = 180 / Math.PI;
  * (SlagRegentEntity.registerControllers; 0, so a clip starts on its cue); hitboxes: the part hitboxes' bones
  * (SlagRegentEntity.PARTS), for rings that follow a bone; zones: BossWear's breakable bones (SlagRegentGeoModel.ZONES);
  * flues: the crown's lit mouths and dampers driven by the draught (SlagRegentGeoModel, SlagRegentEntity.tick);
- * ambient: loops on controllers of their own that always run over the rest (the ladle's bubbling slag); cracks: every
- * zone that cracks on its own, as bosses.py CRACKS lists them (BossParts' zones).
+ * ambient: loops on controllers of their own that always run over the rest (the ladle's bubbling slag, the plates'
+ * breath); cracks: every zone that cracks on its own, as bosses.py CRACKS lists them (BossParts' zones); seams: bones
+ * whose glow follows their swell in a clip, from scale rest (coolest) to full, cooling less with strain
+ * (SlagRegentGeoModel.glow); quicken: ambient loops that run at 1 + strain (the breathe controller's speed). Strain is
+ * SlagRegentEntity.strain, from the crack panel's boss health: 0 at full health, 1 at half.
  */
 const MODELS = {
   slag_regent: { transition: 0, zones: ['plate_chest', 'plate_back', 'plate_left', 'plate_right', 'maul', 'ladle'],
     hitboxes: ['head', 'plate_chest', 'plate_back', 'plate_left', 'plate_right', 'maul', 'ladle'],
     flues: ['flue_1', 'flue_2', 'flue_3', 'flue_4', 'flue_centre'], shutClips: { gutter: 100 }, deathClip: 'death',
-    ambient: ['slag'],
+    ambient: ['slag', 'breathe'], quicken: ['breathe'],
+    seams: { bones: ['plate_chest_heat', 'plate_back_heat', 'plate_left_heat', 'plate_right_heat'],
+      rest: 0.94, full: 1.06 },
     cracks: ['head', 'core', 'plate_chest', 'plate_back', 'plate_left', 'plate_right', 'maul', 'ladle'] },
 };
-const PLAIN = { transition: 0, zones: [], hitboxes: [], flues: [], shutClips: {}, deathClip: 'death', ambient: [], cracks: [] };
+const PLAIN = { transition: 0, zones: [], hitboxes: [], flues: [], shutClips: {}, deathClip: 'death', ambient: [],
+  cracks: [], quicken: [], seams: null };
 const range = (prefix, n) => Array.from({ length: n }, (_, i) => `${prefix}${i}`);
 MODELS.gale_orrery = { ...PLAIN, cracks: ['glass', 'bob', ...range('segment_', 8), 'planet_a', 'planet_b',
   ...range('gimbal_', 8), ...range('orbit_a_', 4), ...range('orbit_b_', 4)] };
@@ -42,7 +48,7 @@ const cracks = new Cracks($('cracks'));
 const state = {
   model: params.get('model') || 'slag_regent', cfg: PLAIN, geo: /** @type {Geo|null} */ (null),
   clips: new Map(), marks: new Map(), bpm: new Map(), clip: params.get('clip') || '',
-  t: 0, playing: true, speed: 1, repeat: true, gameTiming: true, base: 'idle', drawing: true,
+  t: 0, clocks: new Map(), playing: true, speed: 1, repeat: true, gameTiming: true, base: 'idle', drawing: true,
   fx: /** @type {Effects|null} */ (null), showFx: true,
   broken: new Set(), light: 'dusk', showPlayer: true, playerAt: [-60, 40], cam: { yaw: -35, pitch: 18, dist: 300, target: [0, 60, 0] },
 };
@@ -137,7 +143,8 @@ function frame(t) {
   }
   for (const name of state.cfg.ambient) {
     const a = state.clips.get(name);
-    if (a && name !== state.clip) pose = layer(pose, poseAt(a, t), 1); // its own controller: always running
+    // its own controller on its own clock
+    if (a && name !== state.clip) pose = layer(pose, poseAt(a, state.clocks.get(name) || 0), 1);
   }
   const hidden = new Set();
   for (const zone of state.broken) hidden.add(zone);
@@ -164,6 +171,39 @@ function flap(t) {
   return before + (open - before) * (ticks - Math.floor(ticks));
 }
 
+/**
+ * Moves the timeline to t. The ambient loops' clocks (state.clocks) move by as much, so they scrub with it, but they
+ * run on when the clip repeats or another is picked: in game they are controllers of their own.
+ */
+function seek(t) {
+  tickClocks(t - state.t);
+  state.t = t;
+}
+
+/** How near the Regent's shed, from the crack panel's boss health (SlagRegentEntity.strain). */
+const strain = () => Math.min(1, Math.max(0, 2 * (1 - cracks.health)));
+
+/** Runs the ambient loops' clocks on by dt seconds, a quickened loop at 1 + strain. */
+function tickClocks(dt) {
+  for (const name of state.cfg.ambient) {
+    const rate = state.cfg.quicken.includes(name) ? 1 + strain() : 1;
+    state.clocks.set(name, (state.clocks.get(name) || 0) + dt * rate);
+  }
+}
+
+/** A bone's glow strength in this pose: a seam's follows its swell (SlagRegentGeoModel.glow), the rest glow fully. */
+function glowOf(pose) {
+  const seams = state.cfg.seams;
+  if (!seams) return null;
+  const cool = 0.25 + 0.5 * strain();
+  return (bone) => {
+    if (!seams.bones.includes(bone)) return 1;
+    const scale = pose[bone]?.scale?.[0] ?? 1;
+    const swell = Math.min(1, Math.max(0, (scale - seams.rest) / (seams.full - seams.rest)));
+    return cool + (1 - cool) * swell;
+  };
+}
+
 function select(name) {
   state.clip = name;
   state.t = 0;
@@ -175,10 +215,10 @@ function select(name) {
     ? marks.map((m, i) => `<tr data-i="${i}"><td>${m.t.toFixed(2)} s</td><td>${Math.round(m.t / TICK)}</td><td>${m.label}</td></tr>`).join('')
     : '<tr><td colspan="3" class="dim">No server timings recorded for this clip.</td></tr>';
   document.querySelectorAll('#marks tr[data-i]').forEach((row) => row.addEventListener('click', () => {
-    state.t = marks[Number(/** @type {HTMLElement} */ (row).dataset.i)].t;
+    seek(marks[Number(/** @type {HTMLElement} */ (row).dataset.i)].t);
     state.playing = false;
   }));
-  state.fx?.table($('effects'), name, (t) => { state.t = t + clipStart(); state.playing = false; });
+  state.fx?.table($('effects'), name, (t) => { seek(t + clipStart()); state.playing = false; });
 }
 
 function buildPanels() {
@@ -275,6 +315,7 @@ function loop(now) {
   last = now;
   if (state.playing && state.geo) {
     state.t += dt * state.speed;
+    tickClocks(dt * state.speed);
     if (state.t > total()) {
       if (state.repeat) state.t = 0;
       else { state.t = total(); state.playing = false; }
@@ -286,7 +327,8 @@ function loop(now) {
     const removed = !!end && state.t >= end.t;
     const { pose, hidden } = frame(state.t);
     cracks.tick(dt);
-    renderer.draw(removed ? null : state.geo.mesh(pose, hidden, cracks.damageOf(state.geo)), state.cam, scene(removed, hidden));
+    const mesh = removed ? null : state.geo.mesh(pose, hidden, cracks.damageOf(state.geo), glowOf(pose));
+    renderer.draw(mesh, state.cam, scene(removed, hidden));
     $('removed').hidden = !removed;
     drawTimeline();
   }
@@ -295,7 +337,7 @@ function loop(now) {
 
 function step(ticks) {
   state.playing = false;
-  state.t = Math.min(total(), Math.max(0, Math.round(state.t / TICK + ticks) * TICK));
+  seek(Math.min(total(), Math.max(0, Math.round(state.t / TICK + ticks) * TICK)));
 }
 
 function wire() {
@@ -319,7 +361,7 @@ function wire() {
   const tl = $('timeline');
   const scrub = (e) => {
     const r = tl.getBoundingClientRect();
-    state.t = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * total();
+    seek(Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * total());
     state.playing = false;
   };
   tl.addEventListener('pointerdown', (e) => { tl.setPointerCapture(e.pointerId); scrub(e); });
@@ -340,7 +382,7 @@ function wire() {
     else if (e.key === 'ArrowRight') step(1);
     else if (e.key === 'ArrowUp' && i > 0) select(names[i - 1]);
     else if (e.key === 'ArrowDown' && i < names.length - 1) select(names[i + 1]);
-    else if (e.key === 'Home') { state.t = 0; }
+    else if (e.key === 'Home') seek(0);
     else if (e.key === 'r') load(state.model).catch(fail);
     else return;
     e.preventDefault();
@@ -358,7 +400,7 @@ async function start() {
   if (!names.includes(state.model)) state.model = names[0];
   $('model').innerHTML = names.map((n) => `<option ${n === state.model ? 'selected' : ''}>${n}</option>`).join('');
   await load(state.model);
-  if (params.has('t')) Object.assign(state, { t: Number(params.get('t')) || 0, playing: false }); // a link to one frame
+  if (params.has('t')) { seek(Number(params.get('t')) || 0); state.playing = false; } // a link to one frame
   if (params.get('view') in VIEWS) [state.cam.yaw, state.cam.pitch] = VIEWS[params.get('view')];
   requestAnimationFrame(loop);
 }

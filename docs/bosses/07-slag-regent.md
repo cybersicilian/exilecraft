@@ -114,7 +114,13 @@ at four); flues, per flue on or off with its damper; core, 1.0 once `plate_chest
 clips (`slag_regent.choreo.json`): idle, walk, the maul slam (it lands 0.95 s after the cue, `SLAM_IMPACT`, on the
 spot 3.2 blocks ahead), the stamp, the ladle fling (the glob leaves at 0.6 s, `FLING_RELEASE`), the stoke call,
 gutter, shed, backdraft, the summon (16 beats of B07 at 136 bpm) and death (2.2 s). The crown's dampers swing open
-and shut with `DRAWING`; broken plates hide through `BossWear`.
+and shut with `DRAWING`; broken plates hide through `BossWear`. Two loops run on controllers of their own over all of
+it: `slag` (the ladle's slag bubbles, pops and drips) and `breathe` (Ian, 2026-12-03: "the slag regent's plates
+should breathe and pulse with magma"). On each 3 s breath every plate swells 3% and lifts half a pixel off the body
+while the magma seam under it (`plate_*_heat`, a frame of ember just past the plate's edge) widens and flares to full
+glow, then cools as the plate settles (`SlagRegentGeoModel.glow`, through `BossGeoRenderer.GlowStrength`). As the
+Regent nears the shed (`strain`, 0 at full health to 1 at half) it breathes up to twice as fast and its seams cool
+less between breaths; a broken plate takes its seam with it, so the shed ends the breathing.
 
 **Multipart, on Monster Expansion's parts (Ian, 2026-12-03: "use the monster parts system"; #890).** The Regent is
 a `boss/parts/PartedBoss`: Monster Expansion's part hitboxes ride the GeckoLib model's bones, posed on the server by

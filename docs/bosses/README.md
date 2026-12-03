@@ -158,7 +158,9 @@ can read, and still Minecraftesque (box models, pixel art from palette ramps, tw
    The clip's effects play too (seeded, so a scrub shows the same burst), listed in a table that jumps to each.
    `?clip=`, `?t=` and `?view=` link to one frame.
 6. **Code:** the entity is a `GeoEntity` with a "move" controller (idle, walk) and an "action" controller whose clips
-   are triggered by entity events (`*_CUE`), plus a looping controller per ambient clip (bones nothing else keys);
+   are triggered by entity events (`*_CUE`), plus a looping controller per ambient clip (bones nothing else keys;
+   the Regent's breath runs faster as it is hurt, by the controller's speed). A model that is a
+   `BossGeoRenderer.GlowStrength` sets each bone's glow every frame, so a seam can flare and cool with its clip;
    a blow lands on its clip's impact frame through `FrontierBoss.windup`, so what you see is when it hits. The action controller's transition is **0**: GeckoLib blends into a triggered clip
    over the transition before starting it, so any blend puts every frame that much behind the server. The boss keeps
    the facing it had at the cue until its blows land, and a parted boss aims a blow where the model puts it:

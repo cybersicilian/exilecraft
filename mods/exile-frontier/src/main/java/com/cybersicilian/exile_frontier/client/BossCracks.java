@@ -111,7 +111,7 @@ public final class BossCracks {
             ResourceLocation map = cracks.any() ? map(getTextureResource(animatable)) : null;
             if (map == null) return;
             RenderType crackType = type(map);
-            boss.crackPass = (bone, inherited) -> {
+            boss.bonePass = (bone, inherited) -> {
                 float zone = cracks.zone(bone.getName(), partial);
                 return zone < 0 ? inherited : colour(zone);
             };
@@ -119,7 +119,7 @@ public final class BossCracks {
                 getRenderer().reRender(model, pose, buffers, animatable, crackType,
                         new Proud(buffers.getBuffer(crackType)), partial, light, overlay, colour(cracks.body(partial)));
             } finally {
-                boss.crackPass = null;
+                boss.bonePass = null;
             }
         }
     }

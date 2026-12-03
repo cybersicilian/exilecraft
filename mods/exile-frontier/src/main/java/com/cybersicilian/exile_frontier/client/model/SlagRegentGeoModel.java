@@ -2,20 +2,36 @@ package com.cybersicilian.exile_frontier.client.model;
 
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.boss.SlagRegentEntity;
+import com.cybersicilian.exile_frontier.client.BossGeoRenderer;
+import java.util.Set;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 import software.bernie.geckolib.animation.AnimationState;
+import software.bernie.geckolib.cache.object.GeoBone;
 import software.bernie.geckolib.model.DefaultedEntityGeoModel;
 
 /**
  * The Slag Regent's GeckoLib model ({@code geo/entity/slag_regent.geo.json}, built by {@code tools/textures/bosses.py}).
  * Its head follows its gaze. Each crown flue shows its molten mouth while it draws and its damper while it is choked,
  * eased as the entity eases the flaps ({@link SlagRegentEntity#flap}), so a choke reads on the crown the moment the
- * court's dampers shut. Broken parts show through {@link BossWear}.
+ * court's dampers shut. The magma seam under each plate glows as the plate breathes: bright as it swells on the
+ * inhale, cooling as it settles, and never cooling as far as the shed nears ({@link SlagRegentEntity#strain}). Broken
+ * parts show through {@link BossWear}, a broken plate taking its seam with it.
  */
-public class SlagRegentGeoModel extends DefaultedEntityGeoModel<SlagRegentEntity> {
+public class SlagRegentGeoModel extends DefaultedEntityGeoModel<SlagRegentEntity>
+        implements BossGeoRenderer.GlowStrength {
     /** Flap index (outer 0-3, centre 4) to flue bone. */
     private static final String[] FLUES = {"flue_1", "flue_2", "flue_3", "flue_4", "flue_centre"};
     private static final String[] ZONES = {"plate_chest", "plate_back", "plate_left", "plate_right", "maul", "ladle"};
+    /** The magma seam under each plate, which the breathe clip swells. */
+    private static final Set<String> SEAMS = Set.of("plate_chest_heat", "plate_back_heat", "plate_left_heat",
+            "plate_right_heat");
+    /** A seam's scale at rest and at the full inhale in the breathe clip (boss_drafts/slag_regent.choreo.json). */
+    private static final float SEAM_REST = 0.94F;
+    private static final float SEAM_FULL = 1.06F;
+
+    /** The Regent being drawn: its {@link SlagRegentEntity#strain}. */
+    private float strain;
 
     public SlagRegentGeoModel() {
         super(ResourceLocation.fromNamespaceAndPath(ExileFrontier.MOD_ID, "slag_regent"), true);
@@ -34,5 +50,14 @@ public class SlagRegentGeoModel extends DefaultedEntityGeoModel<SlagRegentEntity
             });
         }
         BossWear.apply(this, regent.parts(), ZONES);
+        strain = regent.strain();
+    }
+
+    @Override
+    public float glow(GeoBone bone) {
+        if (!SEAMS.contains(bone.getName())) return -1.0F;
+        float swell = Mth.clamp((bone.getScaleX() - SEAM_REST) / (SEAM_FULL - SEAM_REST), 0.0F, 1.0F);
+        float cool = 0.25F + 0.5F * strain; // how far a seam cools between breaths
+        return cool + (1.0F - cool) * swell;
     }
 }

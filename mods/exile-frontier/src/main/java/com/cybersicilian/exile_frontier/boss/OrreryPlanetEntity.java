@@ -122,7 +122,8 @@ public class OrreryPlanetEntity extends Monster implements GeoEntity {
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
         controllers.add(new AnimationController<>(this, "move", 4, state -> state.setAndContinue(IDLE)));
-        controllers.add(BossFx.on(new AnimationController<>(this, "action", 2, state -> PlayState.STOP)
+        // No transition, so the aim starts on its cue rather than a blend later (#1993).
+        controllers.add(BossFx.on(new AnimationController<>(this, "action", 0, state -> PlayState.STOP)
                 .triggerableAnim("aim", RawAnimation.begin().thenPlay("animation.orrery_planet.aim"))
                 .triggerableAnim("knockout",
                         RawAnimation.begin().thenPlayAndHold("animation.orrery_planet.knockout"))));
