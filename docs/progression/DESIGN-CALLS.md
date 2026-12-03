@@ -6285,6 +6285,11 @@ Ian: "Settlements in the same realm should be generally connected to each other,
    stop, nothing is paved, and boats (`Kind.RIVER`) carry it from the day both towns could lay a road. A sea lane needs
    no dock, since no town reports one yet and a boat puts in at any shore; rivers still need docks. The feeder tree
    still counts the lane, so an island town stays joined. A road a player charts across the water is a road.
+8. **Travellers row across** ([#1968](https://github.com/cybersicilian/exilecraft/issues/1968); the numbers are
+   defaults). A walker shown near a player that reaches water with water 8 blocks on along its route puts a plain
+   spruce boat in, rows the route at about a walker's pace and a half, and steps ashore where land is 3 blocks ahead.
+   The boat goes when it lands or when the walker goes; one saved with a chunk is refused on load. Water narrower
+   than about 8 blocks is still waded; wider rivers and lakes are rowed too. No new item or model.
 
 ## Commanding: the Command Post's skill ([#1951](https://github.com/cybersicilian/exilecraft/issues/1951), 2026-12-03)
 
