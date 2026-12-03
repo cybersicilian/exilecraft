@@ -133,7 +133,7 @@ final class RegisterScreen extends Screen {
         return dim.getPath().replace('_', ' ') + ": " + place;
     }
 
-    private static String ago(long when) {
+    static String ago(long when) {
         if (when <= 0) return "";
         long min = Math.max(0, (System.currentTimeMillis() - when) / 60000);
         if (min < 60) return Component.translatable("exile_core.sleepers.ago_min", min).getString();
