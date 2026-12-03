@@ -43,6 +43,12 @@ public class StumpRenderer implements BlockEntityRenderer<CraftingStumpBlockEnti
     static final ResourceLocation CELL_OWNED = ResourceLocation.fromNamespaceAndPath("exile_core", "block/stump_cell_owned");
     static final ResourceLocation CELL_BARE = ResourceLocation.fromNamespaceAndPath("exile_core", "block/stump_cell_bare");
     private final ItemRenderer items;
+    /**
+     * Blocks within which the shelf and the items laid on the grid are drawn. Past it they are three pixels or less, and
+     * a workshop of benches drew hundreds of them a frame (Exilecraft FPS pass, 2 Dec); what is made, turning above the
+     * grid, shows to the block entity's full range.
+     */
+    private static final double DETAIL = 24;
     /** Length of the lift-and-merge tween, in ticks; the merge takes the first {@link #MERGE} of it, the pop the rest. */
     private static final float CRAFT_TICKS = 12f, MERGE = 0.6f;
 
@@ -67,7 +73,9 @@ public class StumpRenderer implements BlockEntityRenderer<CraftingStumpBlockEnti
         BlockState state = be.getBlockState();
         if (!state.hasProperty(CraftingStumpBlock.FACING)) return;
         Direction front = state.getValue(CraftingStumpBlock.FACING);
-        PartRenderer.shows(be, pose, buffers, light);
+        boolean near = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition()
+                .closerThan(be.getBlockPos().getCenter(), DETAIL);
+        if (near) PartRenderer.shows(be, pose, buffers, light);
         StationKind kind = be.kind();
         int size = be.size();
         float y = kind.top() + 0.002f, half = kind.cell() / 2 - INSET * kind.cell() * 4;
@@ -93,7 +101,7 @@ public class StumpRenderer implements BlockEntityRenderer<CraftingStumpBlockEnti
             }
         }
 
-        for (int r = 0; r < size; r++) {
+        for (int r = 0; near && r < size; r++) {
             for (int c = 0; c < size; c++) {
                 ItemStack stack = be.item(r, c);
                 boolean ghost = stack.isEmpty();
