@@ -144,8 +144,21 @@ designs". A list to pick from stands on its block instead of opening a screen.
   turning away folds it. You can keep working the block meanwhile.
 - No instructions on it. What can be had is lit, the rest is in shade; the name of what you point at is written on the
   board, and nothing is drawn on the HUD.
+- **Search on the plate** (Ian, 2026-12-02: "we need a search bar"): use the board's head plate (the rack shows a lens
+  there) and type; the board keeps only what the words find as each letter goes down, by name or by id (a mod's name
+  finds its things). Enter keeps the search, Escape rubs it out, and so does a hit on the plate. The words are on the
+  board, as on a sign: the pen (`BoardWriting`) opens no visible screen.
+- **A slip beside it** ("preview recipes in a side panel"): while a card is pointed at, its recipe slip stands to the
+  board's right (left when a wall is there): what goes in, in the recipe's own shape, each cell turning through the
+  kinds it takes that are in reach, the missing ingredient in shade, and under the arrow what comes out, byproducts too.
+  The server builds each card's slip with the card (`ui/board/BoardSide`), so stump, workshop and kitchen recipes all
+  get one. A board gives one by overriding `WorldBoard.side`.
+- **Everyone near sees it** ("this should show up to other players"): your client passes your board's face and where
+  you are on it (the card you point at, the search, the slip) to the server, which passes them to every player within
+  24 blocks (`ui/board/BoardRelay`, `ui/client/board/BoardMirrors`). They see it as you do, and it folds for them when
+  you fold it or walk off. Only you can use it. Where you have your own board on the same block, you see yours.
 - The two so far: `CardRack` (stump, benches, workshop tables, Cook's Table) and `TallyBoard` (a stockpile's corner
-  post). Art: `tools/gui/world_boards.py`.
+  post; others see its pictures and counts, not its fill box). Art: `tools/gui/world_boards.py`.
 
 ## Other homes for information
 
