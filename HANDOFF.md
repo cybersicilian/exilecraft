@@ -72,7 +72,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 2026-12-03: **Realm roads: a realm's towns are joined, feeding the capital above them ([#1948](https://github.com/cybersicilian/exilecraft/issues/1948), 17ac6d88); compiled, not seen.** `world/FeederTree` in `libs/exile-rules`, Commons `TownLinks` realm roads, Legends `realm/RealmRoads`; [realms.md](docs/realms.md) R3. Left: [#1949](https://github.com/cybersicilian/exilecraft/issues/1949), [#1950](https://github.com/cybersicilian/exilecraft/issues/1950).
 
-2026-12-03: **Commanding, the Command Post's skill ([#1951](https://github.com/cybersicilian/exilecraft/issues/1951)); compiled, not seen.** A niche skill under Combat's Warfare group, trained by foes felled by units under your orders. Its unlocks, perks and bonuses act through Command's `skill/Commanding`; design in [skills-niche-10.md](docs/progression/skills-niche-10.md). Left: Read the Raid's call in the alarm lane's `post/Readout`, and running `CommandingGameTest`.
+2026-12-03: **Commanding built, compiled, not seen** ([#1951](https://github.com/cybersicilian/exilecraft/issues/1951)); [details and checks](docs/handoff/pack-state/107-crime-realm-2026-12-03.md).
 
 2026-12-03: **Raider defenses built, compiled, GameTests not run** ([#1907](https://github.com/cybersicilian/exilecraft/issues/1907), [#556](https://github.com/cybersicilian/exilecraft/issues/556)); details in [the archive](docs/handoff/pack-state/107-crime-realm-2026-12-03.md).
 
