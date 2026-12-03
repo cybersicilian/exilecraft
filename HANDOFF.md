@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 22:44 MST, by local-agent-mode-eng-journal: Acts 0-3 advancements made useful and guiding (2f48b820). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 23:22 MST, by local-agent-mode-eng-journal: The Sunken Foundry's surroundings are now the Grove of Einhar, the first "privileged place" (c894ee06). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -70,8 +70,6 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 2026-12-02: **The Sunken Foundry, vibrant at every level, with molten metal and automata; compiled, not seen** (a76eacbc and the commit after it; Ian: "more vibrant at every level", bell foundry and richer pools by card, "add 3D models", "add some of the molten fluid and create animatronics"; DESIGN-CALLS § The Foundry, vibrant at every level). Bell-foundry stone, one identity per level, `FoundryAccents`, `dwellers` spawns; modelled `bell_mould`, `bell_spout`, and two automata on the clock (`FoundryWorksEntity`): casting ladles that pour into molten pits and `bell_jack`s that strike the hours (vanilla bell). Exile Tinkers' `molten_bellbronze` replaces lava. New worlds only. Built against Commons' last classes: another session's untracked `exile_commons/law/watch/Cells.java` doesn't compile. Client look: [#1891](https://github.com/cybersicilian/exilecraft/issues/1891).
 
-2026-12-02: **The Sunken Foundry's own soundtrack, wired; the takes wait on Suno** ([#1890](https://github.com/cybersicilian/exilecraft/issues/1890); Ian: "a specific soundtrack using suno", made through ChatGPT in Safari). Eight pieces, one per level on the Foundry's low D, are in [docs/music.md](docs/music.md) § The Foundry suite. `FoundryMusic` pushes each level's piece and the Keeper's B06, and Exile Core's music director plays them ([#1256](https://github.com/cybersicilian/exilecraft/issues/1256)'s first slice: layers and hand-overs). `tools/music/prompts.py` prints the Suno fields, and `tools/music/cut.py` masters a take to -18 LUFS. Compiled, not booted. No take exists yet: ChatGPT lost Safari's window behind a full-screen app.
-
 Still true from the entries moved below: cut-id pruning is off (`unload.json` `enabled: []`) until [#1297](https://github.com/cybersicilian/exilecraft/issues/1297)'s keep list is booted, and 103 issues whose code is on `main` wait on a boot ([#1506](https://github.com/cybersicilian/exilecraft/issues/1506)).
 
 **Older entries of 1 and 2 Dec, a file per pass:** parts 21 to 100 of [docs/handoff/pack-state/](docs/handoff/pack-state/), newest last; `grep -rn <word> docs/handoff/pack-state/` finds one.
@@ -94,8 +92,6 @@ Earlier current-state details are in [the 2 December archive](docs/handoff/pack-
 - Agents (one game slot): [#1858](https://github.com/cybersicilian/exilecraft/issues/1858) small: one client look at the wheelbarrow (push, tip, per-wood paint) and a town yard with townsfolk wheeling barrows; done when its seven steps are seen.
 - Agents (one game slot): [#1653](https://github.com/cybersicilian/exilecraft/issues/1653) small: boot a fresh world, `/exile_wilderness worldmap`, `tools/worldgen/biome_audit.py --check`, tune `slot_sharing`; done when before/after numbers are in docs/biome-expansion.md (best after #1673).
 - Agents (one game slot): [#1673](https://github.com/cybersicilian/exilecraft/issues/1673) small: test more heights up the column in `SeaShare.share`, then boot and export; done when an export reads 63 to 67% land by ball area, the Wake mostly land, the Foundry on land. Lever 1 (orientation per seed) is uncommitted in `.claude/worktrees/sphere-1673`, owner unknown.
-- Agents (one game slot): [#1637](https://github.com/cybersicilian/exilecraft/issues/1637) small: both geometry levers landed (77526e23, f3d2d163); lever 3 needs none. Two loaded benches disagree (numbers on the issue): rerun on a quiet machine, or Ian accepts about +9%.
-- Agents (one game slot): [#1659](https://github.com/cybersicilian/exilecraft/issues/1659) small: export a fresh world (`/exile_wilderness worldmap`, `tools/worldgen/biome_audit.py`); done when the ten ring biomes stand only on their `like` ground and none is a ghost. Best in #1653's boot.
 - Agents (one game slot): [#1751](https://github.com/cybersicilian/exilecraft/issues/1751) small: see the levels and the room sketch on the Home page (home tour stops levels to turned), then a showing from the talk box; done when its boxes are ticked.
 - Agents (one game slot): [#1760](https://github.com/cybersicilian/exilecraft/issues/1760) and #1761 small: look at each in a client; done when their checks are seen.
 - Agents (one game slot): [#1799](https://github.com/cybersicilian/exilecraft/issues/1799) small: die as a built-look character and look at each surface; done when its boxes are ticked.
@@ -273,7 +269,7 @@ Older backlog (8 GB and performance, Lantern, pruning, Wake Hall, factory and po
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 22:44 MST** · local-agent-mode-eng-journal · `h-bffc55` — Acts 0-3 advancements made useful and guiding (2f48b820). **Next:** #1251: on a fresh world, earn Landfall through Charcoal, Inlay and Clay, see the +/x checklist and the Wayfinder's step, open Act 1 and see the Tolling Ring drop Bellbronze (one game slot). **Issues:** opened #1895, #1896.
+- **2026-12-02 23:22 MST** · local-agent-mode-eng-journal · `h-aba1bf` — The Sunken Foundry's surroundings are now the Grove of Einhar, the first "privileged place" (c894ee06). **Next:** #1897: walk the Grove on a new world (best together with #1891's Foundry boot), run EinharsGroveGameTest and FoundingRecordTest once Commons compiles again. **Issues:** opened #1897.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
