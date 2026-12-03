@@ -21,3 +21,5 @@
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
 
+- **2026-12-02 17:20 MST** · local-agent-mode-eng-journal · `h-c95694` — Every plain loading wait in the world-making panel's look (#1703, 54d1ce0b): a shared client/prep/WaitPanel (title, shuttle bar, time waited) now draws the message screens ("Reading world data", "Preparing for world creation", "Saving world"), the connect scr… **Next:** Ian looks at the whole trip in a client (#1703): world list, world making, Loading terrain, Save and Quit, and joining a server should all read as one panel.
+- **2026-12-02 17:04 MST** · local-agent-mode-eng-journal · `h-ac30f4` — "Loading terrain" screen restyled to match the world-making panel (#1703, a09a8445): TerrainPanel draws PrepPanel's shaded brass-rimmed box with a shuttle bar, chunks received and the wait, on every ReceivingLevelScreen (joins and dimension changes); PrepPane… **Next:** Ian looks at a new world's loading screens (#1703): world making, then Loading terrain, should read as one panel.
