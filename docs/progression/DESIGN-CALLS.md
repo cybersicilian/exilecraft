@@ -6439,3 +6439,27 @@ Follows the Slag Regent's parts (#890) once the Orrery's GeckoLib bones settled 
 5. **Drawn:** a broken slab or planet is no longer drawn (`BossWear`, a slab's glowing lip with it), and both bosses'
    walk and idle controllers run on the world clock. **Left:** a GameTest that hitboxes follow the bones (#890); seen
    in a client (#1966).
+
+## The Gale Orrery's glass and planets break, its storm runs loose, its rings clear the planets (2026-12-03)
+
+Ian: "The orrery's glass middle should be destructible as should the planets". Defaults applied:
+
+- a. **The storm glass breaks:** still the weak spot (1.5), it cracks as it wears, the storm's light glowing through
+  the cracks, and shatters at 6% of the Orrery's health taken, leaving jagged teeth at its two collars. Hits on the
+  empty cage count 2.0, and the Orrery calls no lightning of its own after.
+- b. **The planets break:** on the arms they crack and snap off (#1953); loose, a planet cracks under two thirds and a
+  third of its health, and when knocked out it tumbles and bursts apart in its own metal (cobalt enamel, verdigris
+  copper). It still dies at 36 health, as before.
+- c. **The storm runs loose** (Ian, same day: "The storm should run loose when the glass is broken"): out of the glass
+  it is a thundercloud about 4 blocks across (`loose_storm`) that drifts over the fight after one player and then
+  another, at half a walk, and every 3.5 s (2.25 s Dissonant) marks a ring under itself, on a player beneath it if any,
+  and brings real lightning down there 1.5 s later; one strike at a time, through the attack director. It cannot be
+  hurt and blows apart with the Orrery or the thunderstorm. So the glass is a trade: a 2.0 weak spot early, for
+  lightning from the first phase in every Resonance mode. Default: the Orrery's gusts keep their strength (no second
+  cost), and the storm is not a target.
+- d. **The rings clear the planets** (Ian, same day: "The orrery's rotating rings shouldn't cut through the planets"):
+  the gimbal and the gale ring are grown (gimbal 32 px, ring 33 to 42.5; the armillary about 5.6 blocks across, as the
+  first plan had it) rather than the planets shrunk; planet A rides out at 21.75 clear of the glass's waist, B's band is
+  trimmed and its moon sits on a shorter crank, and each orbit's wire runs under its planet as a track. The summon's
+  dead slabs hang slack outward and the dying slabs are thrown clear of the arms, so no clip passes a ring through a
+  planet.

@@ -15,8 +15,12 @@ The armillary, from the outside in:
   arm (A rising from the lower cap, B hanging from the upper, with a ``moon``), inside the gimbal, clear of the glass.
 - ``vane`` points the wind above a fixed ``compass`` cross.
 
-Radii keep every part clear of the next however they turn: the glass reaches 13, the planets 13 to 25 (B's moon,
-on a crank above it, 24), the gimbal 25.5 to 26.5, the gale ring 28.5 to 37.5 and its finials 40.
+It also writes ``loose_storm.geo.json``, the storm let out when the glass breaks (``loose_storm_model``).
+
+Radii keep every part clear of the next however they turn (Ian, 2026-12-03: "The orrery's rotating rings shouldn't
+cut through the planets"): the glass reaches 14.8 at its waist, the planets 15 to 30.4 from the centre (B's band
+and its moon, on a short crank above it, inside that), the gimbal 31 to 33, the gale ring 33 to 42.5 and its finials
+45. Each orbit's wire runs under its planet, a track it rides over.
 """
 from __future__ import annotations
 
@@ -30,9 +34,17 @@ from geo_build import cube, ring, rod  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CY = 36.0
-RING_MID, RING_THICK, RING_DEPTH, HALF = 33.0, 9.0, 9.0, 10.0
-GIMBAL_R = 26.0
-PLANET_A, PLANET_B = (19.0, 29.0), (19.0, 45.0)  # each planet's orbit: radius, height (a planet is 6 round)
+# Ian, 2026-12-03: "The orrery's rotating rings shouldn't cut through the planets". A planet is 14 across corner to
+# corner and the glass's waist reaches 14.8, so the planets ride out to 30.4 from the centre; the gimbal hoop sits at
+# 32 (its beads 31 to 33) and the gale ring's inner lip at 33: neither passes through a planet however they turn.
+RING_MID, RING_THICK, RING_DEPTH, HALF = 38.0, 9.0, 9.0, 10.0
+OUT = RING_MID + RING_THICK / 2   # the gale ring's outer face; its finials and crown wires stand on it
+INNER = RING_MID - RING_THICK / 2
+GIMBAL_R = 32.0
+# Each planet's orbit: radius, height (a planet is 6 round, 7 to its corners). A rides clear of the glass's waist
+# (14.8) and B of its shoulder, and both inside the gimbal (31), through every turn of planet and orbit.
+PLANET_A, PLANET_B = (21.75, 29.0), (19.0, 45.0)
+TRACK_DROP = 7.5  # each orbit's wire runs this far under its planet's middle: a track it rides over, not through
 
 
 def bone(geo: dict, name: str, parent: str, pivot: list[float], cubes: list[dict], rotation=None) -> None:
@@ -60,15 +72,15 @@ def slab_cubes(th: float) -> tuple[list[dict], list[dict], list[dict]]:
         body.append(cube(at(RING_MID + RING_THICK / 2 - 1), (HALF, 2, RING_DEPTH + 2), (0, 0, -turn)))
         body.append(cube(at(RING_MID - RING_THICK / 2 + 0.5), (HALF, 1, RING_DEPTH + 1), (0, 0, -turn)))
         tip = th + math.radians(15.5 * h)
-        base = (37.5 * math.cos(tip), CY + 37.5 * math.sin(tip), 0.0)
-        end = (40.0 * math.cos(tip), CY + 40.0 * math.sin(tip), 0.0)
+        base = (OUT * math.cos(tip), CY + OUT * math.sin(tip), 0.0)
+        end = ((OUT + 2.5) * math.cos(tip), CY + (OUT + 2.5) * math.sin(tip), 0.0)
         body.append(rod(base, end, 0.5))
         lip.append(cube(at(RING_MID - RING_THICK / 2 - 0.25), (HALF - 1, 0.5, RING_DEPTH + 1), (0, 0, -turn)))
     # A small crown of three wires on the slab's crest, the middle one tallest.
     for da, length in ((-3.0, 2.0), (0.0, 3.0), (3.0, 2.0)):
         a = th + math.radians(da)
-        body.append(rod((37.5 * math.cos(a), CY + 37.5 * math.sin(a), 0), ((37.5 + length) * math.cos(a),
-                                                                          CY + (37.5 + length) * math.sin(a), 0), 0.5))
+        body.append(rod((OUT * math.cos(a), CY + OUT * math.sin(a), 0), ((OUT + length) * math.cos(a),
+                                                                      CY + (OUT + length) * math.sin(a), 0), 0.5))
     jewel = cube((RING_MID * math.cos(th), CY + RING_MID * math.sin(th), -RING_DEPTH / 2 - 0.5), (2, 2, 1),
                  (0, 0, -(math.degrees(th) - 90.0)))
     return body, lip, [jewel]
@@ -89,12 +101,15 @@ def build(geo: dict) -> None:
     hoop = ring((0, CY, 0), GIMBAL_R, 1.0, 1.5, "xz", 40)
     beads = [cube((GIMBAL_R * math.cos(math.radians(a)), CY, GIMBAL_R * math.sin(math.radians(a))), (1.5, 2, 1.5))
              for a in range(0, 360, 45)]
-    pins = [rod((s * (GIMBAL_R + 0.5), CY, 0), (s * 28.6, CY, 0), 1.0) for s in (-1, 1)]
+    pins = [rod((s * (GIMBAL_R + 0.5), CY, 0), (s * (INNER + 0.1), CY, 0), 1.0) for s in (-1, 1)]
     bone(geo, "gimbal", "gale_ring", centre, hoop + beads + pins)
     # The gale ring's bearing: two collars on the stem where it passes through the ring's top gap.
-    bone(geo, "ring_axle", "gale_ring", centre, [cube((0, CY + 37.75, 0), (3, 1.5, 3)), cube((0, CY + 29.25, 0), (3, 1.5, 3))])
+    bone(geo, "ring_axle", "gale_ring", centre, [cube((0, CY + OUT + 0.25, 0), (3, 1.5, 3)),
+                                                cube((0, CY + INNER + 0.75, 0), (3, 1.5, 3))])
     orbits(geo)
     vane(geo)
+    planet_cracks(geo)
+    glass_wear(geo)
 
 
 def move_bones(geo: dict, names: tuple[str, ...], to: tuple[float, float, float]) -> None:
@@ -116,8 +131,8 @@ def orbits(geo: dict) -> None:
     geo["bones"] = [b for b in geo["bones"] if not b["name"].startswith("orbit_arc_")]
     orbit = next(b for b in geo["bones"] if b["name"] == "orbit")
     orbit.pop("rotation", None)
-    orbit["cubes"] = (ring((0, PLANET_A[1], 0), PLANET_A[0], 0.5, 0.5, "xz", 36)
-                      + ring((0, PLANET_B[1], 0), PLANET_B[0], 0.5, 0.5, "xz", 40))
+    orbit["cubes"] = (ring((0, PLANET_A[1] - TRACK_DROP, 0), PLANET_A[0], 0.5, 0.5, "xz", 40)
+                      + ring((0, PLANET_B[1] - TRACK_DROP, 0), PLANET_B[0], 0.5, 0.5, "xz", 40))
     for b in geo["bones"]:
         if b["name"] == "planet_a":
             b["parent"] = "orbit_spin"
@@ -133,31 +148,35 @@ def orbits(geo: dict) -> None:
           cube((0, 56.0, 0), (4, 1.5, 4))])
     move_bones(geo, ("planet_a",), (ra, ya, 0.0))
     move_bones(geo, ("planet_b", "planet_b_band"), (-rb, yb, 0.0))
-    moon(geo, (-rb, yb, 0.0), 6.0)
+    band = next(b for b in geo["bones"] if b["name"] == "planet_b_band")
+    band["cubes"] = [cube((-rb, yb, 0.0), (12, 2, 8)), cube((-rb, yb, 0.0), (8, 2, 12))]  # trimmed clear of the gimbal
+    moon(geo, (-rb, yb, 0.0), 6.0, arm=2.0, lift=1.5)  # short and low: it circles clear of the gimbal
 
 
-def moon(geo: dict, at: tuple[float, float, float], radius: float) -> None:
+def moon(geo: dict, at: tuple[float, float, float], radius: float, arm: float = 3.0, lift: float = 3.0) -> None:
     """B's moon on a crank, as an orrery carries one: a post up from the planet's pole and an arm out, so it circles
     above its planet as the planet turns and never swings out into the gimbal."""
     x, y, z = at
-    top = y + radius + 3.0
+    top = y + radius + lift
     bone(geo, "moon", "planet_b", [x, y, z],
-         [rod((x, y + radius - 0.5, z), (x, top + 0.25, z), 0.5), rod((x, top, z), (x, top, z - 3.0), 0.5),
-          cube((x, top, z - 3.5), (2.5, 2.5, 2.5))])
+         [rod((x, y + radius - 0.5, z), (x, top + 0.25, z), 0.5), rod((x, top, z), (x, top, z - arm), 0.5),
+          cube((x, top, z - arm - 0.5), (2.5, 2.5, 2.5))])
 
 
 def vane(geo: dict) -> None:
     """The weathervane, raised clear of the ring: a long arrow built as a cross (a plate upright and a plate level) so
     it reads from every side, a stepped head and a fletched tail, the pearl at its hub; under it a compass cross that
     does not turn, each arm ending in a ball."""
-    top = 86.0
+    rose = CY + OUT + 6.5  # the compass, clear above the ring's finials as they turn past
+    top = rose + 8.0
     stem = next(b for b in geo["bones"] if b["name"] == "stem")
-    stem["cubes"] = [cube((0, 73.0, 0), (2, 26, 2)), cube((0, 66.0, 0), (4, 2, 4)), cube((0, top - 3.5, 0), (3, 1.5, 3))]
+    stem["cubes"] = [cube((0, (60.0 + top - 2.0) / 2, 0), (2, top - 62.0, 2)), cube((0, 66.0, 0), (4, 2, 4)),
+                     cube((0, top - 3.5, 0), (3, 1.5, 3))]
     arms = []
     for ax, az in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-        arms.append(rod((ax * 1.0, 78.0, az * 1.0), (ax * 10.0, 78.0, az * 10.0), 0.5))
-        arms.append(cube((ax * 11.0, 78.0, az * 11.0), (2, 2, 2)))
-    bone(geo, "compass", "core", [0.0, 78.0, 0.0], arms)
+        arms.append(rod((ax * 1.0, rose, az * 1.0), (ax * 10.0, rose, az * 10.0), 0.5))
+        arms.append(cube((ax * 11.0, rose, az * 11.0), (2, 2, 2)))
+    bone(geo, "compass", "core", [0.0, rose, 0.0], arms)
     geo["bones"] = [b for b in geo["bones"] if b["name"] != "vane_fin"]
     cubes = [cube((0, top, 0), (1.5, 1.5, 34))]                     # the shaft, nose to tail
     for i, half in enumerate((0.5, 1.5, 2.5, 3.5, 4.5)):             # the head, stepped wider toward the shaft
@@ -177,10 +196,122 @@ def vane(geo: dict) -> None:
             b["pivot"], b["cubes"] = [0.0, top, 0.0], [cube((0, top, 0), (3, 3, 3))]
 
 
+def profile(b: dict) -> dict[float, float]:
+    """A stacked-slice body's radius about its pivot's upright axis, by slice height (its cubes are level slices)."""
+    px, _, pz = b["pivot"]
+    out: dict[float, float] = {}
+    for c in b["cubes"]:
+        (x, y, z), (w, h, d) = c["origin"], c["size"]
+        r = max(abs(x - px), abs(x + w - px), abs(z - pz), abs(z + d - pz))
+        for yy in (y, y + h):
+            out[yy] = max(out.get(yy, 0.0), r)
+    return out
+
+
+def crack(b: dict, azimuth: float, y0: float, y1: float, step: float = 2.5, jag: float = 14.0) -> list[dict]:
+    """A crack down a stacked-slice body's skin: rods just proud of the surface, zigzagging about one meridian."""
+    px, _, pz = b["pivot"]
+    prof = profile(b)
+    ys = sorted(prof)
+    radius = lambda y: max(prof[k] for k in ys if abs(k - y) <= 1.0) if any(abs(k - y) <= 1.0 for k in ys) else 0.0  # noqa: E731
+    pts, y, i = [], y0, 0
+    while (y <= y1) if y1 > y0 else (y >= y1):
+        a = math.radians(azimuth + (jag if i % 2 else -jag) * (0.5 + 0.5 * ((i * 7) % 3) / 2))
+        r = radius(y) + 0.3
+        pts.append((px + r * math.cos(a), y, pz + r * math.sin(a)))
+        y += step if y1 > y0 else -step
+        i += 1
+    return [rod(p, q, 0.5) for p, q in zip(pts, pts[1:])]
+
+
+def wear_bones(geo: dict, name: str, first: list[tuple], second: list[tuple]) -> None:
+    """``<name>_crack1`` and ``_crack2`` (BossWear shows them as the zone wears), each a few cracks down its skin."""
+    b = next(b for b in geo["bones"] if b["name"] == name)
+    for level, cracks in (("crack1", first), ("crack2", second)):
+        bone(geo, f"{name}_{level}", name, list(b["pivot"]), [r for c in cracks for r in crack(b, *c)])
+
+
+def planet_cracks(geo: dict) -> None:
+    for name in ("planet_a", "planet_b"):
+        b = next(b for b in geo["bones"] if b["name"] == name)
+        ys = sorted(profile(b))
+        lo, hi = ys[0] + 1.0, ys[-1] - 1.0
+        wear_bones(geo, name, [(20, hi, lo), (140, hi - 2, lo + 3)], [(250, hi, lo + 2), (320, lo, hi - 3)])
+
+
+def glass_wear(geo: dict) -> None:
+    """The storm glass cracks as it wears, light from the storm leaking through (glowing), and once it shatters only
+    jagged teeth stand at its two collars (``glass_stump``)."""
+    wear_bones(geo, "glass", [(30, 52, 22), (200, 48, 28)], [(110, 54, 18), (290, 50, 20), (160, 34, 22)])
+    b = next(b for b in geo["bones"] if b["name"] == "glass")
+    prof = profile(b)
+    teeth = []
+    for i in range(14):
+        a = math.radians(i * 360 / 14 + 7)
+        for base, sign, r in ((17.0, 1, prof[18]), (55.0, -1, prof[54])):
+            h = 2.0 + (i * 5) % 4
+            teeth.append(cube((r * math.cos(a), base + sign * h / 2, r * math.sin(a)), (1.5, h, 1.5), (0, -math.degrees(a), 0)))
+    bone(geo, "glass_stump", "core", [0.0, CY, 0.0], teeth)
+
+
 def planet_model(geo: dict) -> None:
-    """The loose planets (``orrery_planet``) match the ones on the arms: B keeps its moon when it breaks free."""
+    """The loose planets (``orrery_planet``) match the ones on the arms: B keeps its moon when it breaks free, and
+    both crack as they are hurt (the model shows the cracks by health)."""
     b = next(b for b in geo["bones"] if b["name"] == "planet_b")
-    moon(geo, tuple(b["pivot"]), 8.0)
+    x, y, z = b["pivot"]
+    moon(geo, (x, y, z), 8.0, arm=2.5, lift=2.0)  # the arm planet's short crank, at the loose planet's size
+    band = next(c for c in geo["bones"] if c["name"] == "planet_b_band")
+    band["cubes"] = [cube((x, y, z), (16, 2, 11)), cube((x, y, z), (11, 2, 16))]  # trimmed as on the arm
+    planet_cracks(geo)
+
+
+# The loose storm's puffs: (centre, base size); each is three crossed boxes, as the storm in the glass is.
+LOOSE_PUFFS = [((0, 27, 0), 18), ((-15, 25, 4), 14), ((15, 26, -3), 14), ((-5, 32, -9), 12), ((6, 33, 8), 12),
+               ((-24, 21, -5), 9), ((24, 22, 6), 9), ((3, 19, -13), 10), ((-4, 19, 12), 10)]
+# Its forks of lightning, stepped: (x, z) and the heights each run drops through, jogging sideways between them.
+LOOSE_FORKS = [((-8, 2), [(-8, 12, 7), (-11, 7, 2), (-7, 2, -4), (-10, -4, -9)]),
+               ((9, -3), [(9, 12, 8), (12, 8, 3), (8, 3, -4)])]
+
+
+def fork_cubes(z: float, runs: list[tuple[float, float, float]]) -> list[dict]:
+    out = []
+    for i, (x, top, bottom) in enumerate(runs):
+        out.append(cube((x, (top + bottom) / 2, z), (1.5, top - bottom + 1.5, 1.5)))
+        if i + 1 < len(runs):
+            nx = runs[i + 1][0]
+            out.append(cube(((x + nx) / 2, bottom, z), (abs(nx - x) + 1.5, 1.5, 1.5)))
+    return out
+
+
+def loose_storm_model() -> dict:
+    """The storm out of the broken glass (``loose_storm``, Ian, 2026-12-03: "The storm should run loose when the glass
+    is broken"): the glass's thundercloud grown wider than a cart, about 4 blocks across, its puffs churning
+    (``storm``), two stepped forks of lightning hanging under it (``lightning``, shown as it strikes) and two sheets of
+    rain streaks (``rain_a``, ``rain_b``) falling half a beat apart. The entity's feet are at y 0; the cloud hangs
+    12 to 40 px up."""
+    import random
+    geo = {"description": {"identifier": "geometry.exile_frontier.loose_storm", "texture_width": 16,
+                           "texture_height": 16, "visible_bounds_width": 5, "visible_bounds_height": 4,
+                           "visible_bounds_offset": [0, 1.5, 0]},
+           "bones": [{"name": "root", "pivot": [0, 0, 0]}]}
+    bone(geo, "storm", "root", [0.0, 26.0, 0.0], [])
+    for i, (c, b) in enumerate(LOOSE_PUFFS):
+        e = max(2, round(b / 4))
+        bone(geo, f"puff_{i}", "storm", list(map(float, c)),
+             [cube(c, (b + e, b, b)), cube(c, (b, b + e, b)), cube(c, (b, b, b + e))])
+    forks = []
+    for (_, z), runs in LOOSE_FORKS:
+        forks += fork_cubes(z, runs)
+    bone(geo, "lightning", "storm", [0.0, 12.0, 0.0], forks)
+    rng = random.Random(8)
+    streaks: list[list[dict]] = [[], []]
+    for n in range(24):
+        a, r = rng.uniform(0, 2 * math.pi), 24 * math.sqrt(rng.random())
+        x, z, top = r * math.cos(a), 0.7 * r * math.sin(a), rng.choice((8, 10, 12))
+        streaks[n % 2].append(cube((x, top - 3, z), (0.5, 6, 0.5)))
+    bone(geo, "rain_a", "root", [0.0, 6.0, 0.0], streaks[0])
+    bone(geo, "rain_b", "root", [0.0, 6.0, 0.0], streaks[1])
+    return {"format_version": "1.12.0", "minecraft:geometry": [geo]}
 
 
 def rebuild(name: str, fn) -> str:
@@ -196,6 +327,8 @@ def rebuild(name: str, fn) -> str:
 def main() -> None:
     path = rebuild("gale_orrery", build)
     rebuild("orrery_planet", planet_model)
+    with open(os.path.join(HERE, "loose_storm.geo.json"), "w") as f:
+        json.dump(loose_storm_model(), f, indent=1)
     mats_path = os.path.join(HERE, "gale_orrery.materials.json")
     with open(mats_path) as f:
         mats = json.load(f)
@@ -208,6 +341,14 @@ def main() -> None:
     mats["orbit_spin"] = {"material": "brass", "finish": []}
     mats["orbit_spin_b"] = {"material": "brass", "finish": []}
     mats["moon"] = {"material": "silver", "finish": []}
+    for name in ("planet_a", "planet_b"):
+        for level in ("crack1", "crack2"):
+            mats[f"{name}_{level}"] = {"material": "blackened_iron", "finish": []}
+    for level in ("crack1", "crack2"):
+        mats[f"glass_{level}"] = {"material": "resonance", "finish": ["glow"]}
+    mats["glass_stump"] = {"material": "glass", "finish": ["clear"]}
+    for name in ("rain_a", "rain_b"):  # the loose storm's rain
+        mats[name] = {"material": "glass", "finish": ["clear"]}
     mats["compass"] = {"material": "gold", "finish": []}
     mats["stem"] = {"material": "brass", "finish": []}
     for name in ("cap_top", "cap_bottom", "vane"):  # the vane is gilt plate now, not a cloth flag

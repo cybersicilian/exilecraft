@@ -1,12 +1,15 @@
 package com.cybersicilian.exile_frontier.boss;
 
 import com.cybersicilian.exile_core.world.weather.Sky;
+import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
@@ -19,6 +22,8 @@ import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
@@ -35,8 +40,8 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  *
  * <p>It is the planet that rode the Orrery's arm ({@code geo/entity/orrery_planet.geo.json}): {@link #LOOK} 0 the green
  * one, 1 the blue one with its moon. It spins on its tilted axis as it goes; for {@link #AIM_TICKS} before each swing
- * it rises and shudders ({@link #AIM_CUE}, the "aim" clip), so the swing is never a surprise; knocked out, it tumbles
- * and drops.
+ * it rises and shudders ({@link #AIM_CUE}, the "aim" clip), so the swing is never a surprise. It cracks as it is hurt;
+ * knocked out, it tumbles and drops, and bursts apart (Ian, 2026-12-03: the planets "should be destructible").
  */
 public class OrreryPlanetEntity extends Monster implements GeoEntity {
     private static final int LIFETIME = 3600;
@@ -117,9 +122,10 @@ public class OrreryPlanetEntity extends Monster implements GeoEntity {
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
         controllers.add(new AnimationController<>(this, "move", 4, state -> state.setAndContinue(IDLE)));
-        controllers.add(new AnimationController<>(this, "action", 2, state -> PlayState.STOP)
+        controllers.add(BossFx.on(new AnimationController<>(this, "action", 2, state -> PlayState.STOP)
                 .triggerableAnim("aim", RawAnimation.begin().thenPlay("animation.orrery_planet.aim"))
-                .triggerableAnim("knockout", RawAnimation.begin().thenPlayAndHold("animation.orrery_planet.knockout")));
+                .triggerableAnim("knockout",
+                        RawAnimation.begin().thenPlayAndHold("animation.orrery_planet.knockout"))));
     }
 
     @Override
@@ -214,6 +220,19 @@ public class OrreryPlanetEntity extends Monster implements GeoEntity {
             // Knocked out of orbit.
             server.sendParticles(ParticleTypes.CLOUD, getX(), getY(), getZ(), 20, 0.5, 0.5, 0.5, 0.1);
         }
+    }
+
+    /** As its knockout tumble ends it bursts apart in its own metal, cobalt enamel or verdigris copper. */
+    @Override
+    protected void tickDeath() {
+        if (deathTime == 18 && level() instanceof ServerLevel server) {
+            BlockState shard = (look() == 1 ? Blocks.LAPIS_BLOCK : Blocks.OXIDIZED_COPPER).defaultBlockState();
+            server.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, shard), getX(), getY() + 0.45, getZ(),
+                    50, 0.35, 0.35, 0.35, 0.15);
+            server.playSound(null, getX(), getY(), getZ(), SoundEvents.ANVIL_DESTROY, SoundSource.HOSTILE, 1.5F, 1.3F);
+            server.playSound(null, getX(), getY(), getZ(), SoundEvents.GLASS_BREAK, SoundSource.HOSTILE, 1.5F, 0.8F);
+        }
+        super.tickDeath();
     }
 
     @Override
