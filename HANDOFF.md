@@ -67,7 +67,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-2026-12-02: **Bestiary level observation** ([#242](https://github.com/cybersicilian/exilecraft/issues/242)): the most recently studied tagged creature supplies its page level for that player; kill, sketch and catch paths record it and the attachment persists it. Added a GameTest, not run: the sandbox denies the shared build queue. The held form, lectern, item art and five-kill client acceptance remain open; see handoff h-1a9c55.
+2026-12-02: **Bestiary level observation** ([#242](https://github.com/cybersicilian/exilecraft/issues/242)): the most recently studied tagged creature supplies its page level for that player; kill, sketch and catch paths record it and the attachment persists it. Added a GameTest, not run: the sandbox denies the shared build queue. Zombie has explicit five-study reveal stages, preserved by the page generator. The held form, lectern, item art and five-kill client acceptance remain open; the shared build queue is sandbox-denied; see handoff h-1a9c55.
 
 2026-12-02: **Sprites to the style guide** ([#1794](https://github.com/cybersicilian/exilecraft/issues/1794)): items, skill and perk icons, Tinkers tools, layered and larger sprites redrawn (to 56c0bdbe); not pushed, built or seen. What stayed and why is on the issue.
 
