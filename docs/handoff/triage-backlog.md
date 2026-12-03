@@ -2,6 +2,7 @@
 
 ## Moved from HANDOFF.md Triage (2026-12-02, size limit)
 
+- Agents: [#1879](https://github.com/cybersicilian/exilecraft/issues/1879) medium, data: give the 128 flora species that feed one system a second use, or exempt them with a reason; done when `check_foods.py --index DIR --species` exits 0 and `regen.sh --check` is clean.
 - Agents (one game slot): [#1800](https://github.com/cybersicilian/exilecraft/issues/1800) small: see the resistances in a client; done when its checks are seen, then balance.
 - Agents (one game slot): [#1688](https://github.com/cybersicilian/exilecraft/issues/1688) small: boot the local sky; done when each check on the issue is seen or has its own issue.
 - Agents: [#1750](https://github.com/cybersicilian/exilecraft/issues/1750) small: the slot wait comes before the GameTest world is wiped; done when a run queued in one checkout leaves the running world alone and starts fresh.

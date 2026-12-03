@@ -91,7 +91,6 @@ Earlier current-state details are in [the 2 December archive](docs/handoff/pack-
 
 ## Triage
 
-- Agents: [#1879](https://github.com/cybersicilian/exilecraft/issues/1879) medium, data: give the 128 flora species that feed one system a second use, or exempt them with a reason; done when `check_foods.py --index DIR --species` exits 0 and `regen.sh --check` is clean.
 - Agents: [#1880](https://github.com/cybersicilian/exilecraft/issues/1880) medium, code only (the client look waits for boots): items 4-7 first (bench caches, the folk draw list, clothes ids, HUD rebuilds), then the `WornMesh` fast path; done when each item is compiled and checked off on the issue.
 - Agents (one game slot, when boots return): [#1332](https://github.com/cybersicilian/exilecraft/issues/1332) small: perf.json before and after the 30 Nov to 2 Dec passes, with the night stop ([#1883](https://github.com/cybersicilian/exilecraft/issues/1883)); done when the table in docs/performance.md has measured rows.
 - Agents: [#1838](https://github.com/cybersicilian/exilecraft/issues/1838) medium: set 2 of the working blocks, then the sweep [#1842](https://github.com/cybersicilian/exilecraft/issues/1842); done when each is built, compiled and its generator passes `--check`.
