@@ -276,7 +276,6 @@ Older backlog (8 GB and performance, Lantern, pruning, Wake Hall, factory and po
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-03 08:07 MST** · local-agent-mode-eng-journal · `h-ade539` — The hive (#1952, 4b889935): MineTorio's biter world is now the globe's layer at 1:2, between the crust and the Undergarden. **Next:** Ian, #1952: in an Outlands chunk, `/place feature exile_wilderness:burrow`, drop in, come back up, and fall through the hive's floor into the Undergarden; done when the issue's five checks hold. **Issues:** opened #1952.
 <!-- /composite:deltas -->
 
