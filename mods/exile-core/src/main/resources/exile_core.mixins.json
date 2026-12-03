@@ -168,7 +168,9 @@
     "sky.LevelRendererSkyMixin",
     "sky.FogRendererSkyMixin",
     "prep.LevelLoadingScreenPrepMixin",
-    "prep.ReceivingLevelScreenPanelMixin"
+    "prep.ReceivingLevelScreenPanelMixin",
+    "prep.GenericMessageScreenPanelMixin",
+    "prep.ConnectScreenPanelMixin"
   ],
   "injectors": {
     "defaultRequire": 1
