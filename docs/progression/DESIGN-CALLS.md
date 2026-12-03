@@ -6293,3 +6293,24 @@ Ian: "we should have a Commanding skill that affects Command Post, etc." The des
    The unlocks add things: the raiders' aims on the layer (20), orders to units out of sight (45), the Rally Cry (70)
    and veterans (99).
 4. **Under Combat's Warfare group,** with Siegecraft, Watchkeeping and Coaching.
+
+## The hive: burrows into the biter world, a globe layer ([#1952](https://github.com/cybersicilian/exilecraft/issues/1952), 2026-12-03)
+
+Ian: "I'd like Biter nests to be scattered around the world that are portals to the biter world rather than other
+normal portals", then "It should be canonically between the undergarden and the underground, and you should be able
+to access the undergarden from it". The design is in [globe.md](../globe.md) § Burrows.
+
+1. **Burrows only in the Outlands** (*Ian's* card, Act 7; recommended was the Frontier ring, Act 3). The biter world
+   stays the Act 7 expedition the ledger had, and no row moves act.
+2. **The dimension gate is cut** (*Ian's* card), with its frame and the Biter Frame that only built it. The nest horn,
+   worm resin and biter carapace keep a use as alchemy ingredients (Thorn, Sapping and Bane Oil), like the other biter
+   parts. The gate also carried belts, pipes and trains across; nothing replaces that: the hive is a place you go to.
+3. **The hive is the layer at 1:2** (default), between the crust (1:1) and the Undergarden (1:4), so every step down the
+   globe halves: burrows lead to half the coordinates, and the hive's floor opens onto the Undergarden at half again.
+   Border 5,009.
+4. **One way down to the Undergarden** (default). The hive's floor is mantle seam (iron pick); the Undergarden's roof
+   stays bedrock. A roof that opened up would let Act 4 players into the Act 7 hive and undo call 1.
+5. **A burrow is a nest** (default): a 3x3 shaft nine deep under a mud-and-bone mound, three of MineTorio's spawners
+   round it, about one per 1,500 chunks of ball on dry land. The far burrow in the hive is dug the first time
+   someone comes through, unguarded. Players only cross.
+6. **Left:** seen in a client (#1952); the Rising's hive mouth (#1576); a see-through shaft (#1572).

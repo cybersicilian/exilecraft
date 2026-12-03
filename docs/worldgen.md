@@ -707,8 +707,8 @@ source at server start (`world/rings/`), and the layout is data: `data/exile_wil
   (`DiscBorder`, a mixin on `WorldBorder`: in-bounds checks, the distance to the edge and the portal clamp answer for
   the circle inscribed in vanilla's square). Past a disc's edge a wind blows players back toward the centre
   (`EdgeWind`: a push that grows the farther out, a gust and its sound). A dimension reached through coordinate-mapped portals takes its portal's mapping and
-  follows the overworld's centre: the Nether 1,252, the Undergarden 2,505, the Aether, Otherside and biter dimension
-  10,019, so every exit from inside the overworld's disc lands inside its own. One placed by its content gets what the
+  follows the overworld's centre: the Nether 1,252, the Undergarden 2,505, the biter dimension (the hive, a globe
+  layer reached by the Outlands' burrows, docs/globe.md § Burrows) 5,009, the Aether and Otherside 10,019, so every exit from inside the overworld's disc lands inside its own. One placed by its content gets what the
   content needs, round its own origin: the End 4,000, Twilight Forest 1,500 (exile-world sets its coordinate scale to
   8, as the Nether's; it shipped 0.125, eight times the overworld), the Quiet 1,000, public cyberspace 2,000, the Moon
   2,500 as a square (Cosmonautics maps landings onto the border square). Dimensions that put rooms or plots far out

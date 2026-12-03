@@ -38558,6 +38558,10 @@
       "required": false
     },
     {
+      "id": "minetorio:biter_frame",
+      "required": false
+    },
+    {
       "id": "minetorio:boiler",
       "required": false
     },
@@ -38647,6 +38651,10 @@
     },
     {
       "id": "minetorio:crude_oil_deposit",
+      "required": false
+    },
+    {
+      "id": "minetorio:dimension_gate",
       "required": false
     },
     {
@@ -38775,6 +38783,10 @@
     },
     {
       "id": "minetorio:fusion_reactor_equipment",
+      "required": false
+    },
+    {
+      "id": "minetorio:gate_frame",
       "required": false
     },
     {
