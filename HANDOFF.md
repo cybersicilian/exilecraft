@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-02 23:22 MST, by local-agent-mode-eng-journal: The Sunken Foundry's surroundings are now the Grove of Einhar, the first "privileged place" (c894ee06). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-02 23:30 MST, by local-agent-mode-eng-journal: The Acts 0-3 advancements are now checked by a run (6c86522b). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -269,7 +269,7 @@ Older backlog (8 GB and performance, Lantern, pruning, Wake Hall, factory and po
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-02 23:22 MST** · local-agent-mode-eng-journal · `h-aba1bf` — The Sunken Foundry's surroundings are now the Grove of Einhar, the first "privileged place" (c894ee06). **Next:** #1897: walk the Grove on a new world (best together with #1891's Foundry boot), run EinharsGroveGameTest and FoundingRecordTest once Commons compiles again. **Issues:** opened #1897.
+- **2026-12-02 23:30 MST** · local-agent-mode-eng-journal · `h-7e73ad` — The Acts 0-3 advancements are now checked by a run (6c86522b). **Next:** #1251: one client look (checklist, Wayfinder step, Awake/Stockpile visible, Act 1 opens, Bellbronze drops).
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
