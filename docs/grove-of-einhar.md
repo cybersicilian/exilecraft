@@ -3,7 +3,8 @@
 Ian, 2026-12-02: "The area around the Sunken Foundry should have some lore and world design to really build it up, and
 it should be it's own privileged location - "Grove of Einhar"".
 
-The Grove of Einhar is the wood round the Sunken Foundry, from the Wake Hall's door out to 192 blocks. It was the
+The Grove of Einhar is the wood round the Sunken Foundry, out to 64 blocks from the hall's centre (Ian, 2026-12-03:
+"The Grove of Einhar should only really be a 64 block radius"; it was 192). It was the
 order's coppice, which fed the bell furnaces their charcoal for as long as the Foundry burned wood, and its last
 woodward was Einhar. Every world has it, in the same place and under the same name. Every character wakes in it, so
 the first hour is taught here: fibre, rods, logs, food, a sample of charcoal and a first book.
@@ -88,7 +89,9 @@ like every biome until the pack's ground tracks exist.
 ## What stands in it
 
 Built with the Foundry on a new world's first start (`foundry/EinharsGrove`), beside the Wake Road and inside the
-chunks the Foundry's build already loads (x and z from -64 to 79). A piece whose site is open water is left out.
+chunks the Foundry's build already loads (x and z from -64 to 79). Every piece lies inside the 64-block radius; the
+hearth, the farthest, ends about 63 out. The Wake Road itself runs on past the edge (it ends 72 rows south of the
+hall), so its last ruin and the road's end stand in the wild. A piece whose site is open water is left out.
 
 | Piece | Where | What it is | Its one job |
 | --- | --- | --- | --- |
@@ -117,5 +120,5 @@ Checked against `docs/progression/README.md` § "Rules every family follows":
 - `python3 mods/exile-wilderness/tools/gen_wake.py` rewrites the biome's data; `git diff` shows it.
 - `./gradlew :exile-wilderness:test` runs `PrivilegedTest` (parsing, the ball distance, the name held).
 - In a client, on a new world ([#1897](https://github.com/cybersicilian/exilecraft/issues/1897)): the tag says
-  "Grove of Einhar" out of the door and the region's name past 192 blocks; F3 names the biome; the oak, grave, lodge,
+  "Grove of Einhar" out of the door and the region's name past 64 blocks; F3 names the biome; the oak, grave, lodge,
   hearth and stone stand by the road; the tally is in the lodge chest; the Chronicle has the burial line.

@@ -6139,8 +6139,10 @@ Defaults taken (README rule 10). Ian kept both of his (1 and 7) on 2 Dec: "Keep 
    character wakes there), its own biome over its land. General data (`geography/privileged.json`), so the Rising or a
    capital can be listed the same way. It doesn't (yet) keep realms' baronies or the history's houses out: the
    generated region still exists under it.
-3. **Radius 192 blocks**, inside the 300 the globe lifts to land round the Foundry, so it is land nearly everywhere; the
-   Wake ring goes on round it to 1,200.
+3. **Radius 64 blocks** (*Ian's*, 2026-12-03: "The Grove of Einhar should only really be a 64 block radius"; it was
+   192). It holds the hall, the library, the Wake Grove's pad and all five pieces (the colliers' hearth moved in from
+   58 to 52 blocks south so its ring ends inside); the Wake Road runs on out of it. Well inside the 300 the globe lifts
+   to land round the Foundry, so it is land nearly everywhere; the Wake ring goes on round it to 1,200.
 4. **Its own biome, palette-only** (`exile_wilderness:grove_of_einhar`), the Hazel Coppice's kin: stools thicker,
    standards of oak, chestnut and birch, apple oaks. Mountains, rivers, beaches and caves inside keep their own. Ferns
    were left out: vanilla's fern patch would close a feature-order cycle with the taigas.
