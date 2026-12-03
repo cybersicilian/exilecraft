@@ -32,7 +32,8 @@ import net.neoforged.neoforge.client.event.ViewportEvent;
  * The cloud deck between the overworld and the Welkin (docs/welkin.md). From the overworld: blocky cloud banks from
  * {@link Welkin#DECK_BASE} up, over the chunks whose ground reaches them ({@link DeckFootprint}), so the great
  * mountains run up into cloud and their cut tops never show. From the Welkin: a sea of cloud at {@link Welkin#SEA_TOP}
- * to the horizon. Flying through the deck, in either dimension, the fog closes to a whiteout.
+ * to the horizon, dark and swollen over storms and lit by their lightning ({@link SeaWeather}). Flying through the
+ * deck, in either dimension, the fog closes to a whiteout.
  */
 @EventBusSubscriber(modid = ExileWilderness.MODID, value = Dist.CLIENT)
 public final class CloudDeck {
@@ -116,7 +117,8 @@ public final class CloudDeck {
         FogShape fogShape = RenderSystem.getShaderFogShape();
         if (welkin) {
             float radius = mc.gameRenderer.getDepthFar() * 0.9f;
-            DeckMesh.sea(b, cam, drift, colour, radius, Welkin.SEA_TOP);
+            SeaWeather.frame(level, partial);
+            DeckMesh.sea(b, cam, drift, colour, radius, Welkin.SEA_TOP, SeaWeather::at);
             // The sea reads to the horizon and closes with the deck; terrain keeps its own fog.
             float end = DeckRules.fogEnd(radius, WHITEOUT, depth(level, cam.y));
             RenderSystem.setShaderFogStart(end * 0.35f);

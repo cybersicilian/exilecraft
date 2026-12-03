@@ -7,14 +7,19 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * The cloud deck's geometry, camera-relative: the overworld's blocky banks (a box per chunk, sides only where the bank
- * ends, shaded like vanilla's clouds) and the Welkin's sea (a grid round the camera, fine enough for per-vertex fog).
+ * ends, shaded like vanilla's clouds) and the Welkin's sea (a grid round the camera, fine enough for per-vertex fog and
+ * for the weather's dark swells and flashes, {@link SeaWeather}).
  */
 final class DeckMesh {
     private static final float BOTTOM = 0.7f;
     private static final float SIDE_X = 0.9f;
     private static final float SIDE_Z = 0.8f;
     /** Cells across the Welkin's sea grid. */
-    private static final int GRID = 48;
+    private static final int GRID = 64;
+    /** The light of a flash inside the cloud. */
+    private static final float GLOW_R = 0.97f, GLOW_G = 0.97f, GLOW_B = 1f;
+    /** The sea's grid points, one frame's: height, then red, green, blue (render thread only). */
+    private static final float[] POINTS = new float[(GRID + 1) * (GRID + 1) * 4];
 
     private DeckMesh() {
     }
@@ -50,17 +55,53 @@ final class DeckMesh {
         });
     }
 
-    /** The Welkin's sea: a square grid of {@code radius} round the camera at {@code y}, seen from above. */
-    static void sea(VertexConsumer b, Vec3 cam, double drift, Vec3 c, float radius, int y) {
+    /** What the weather does to a point of the sea's top, into {@code out}: darkness and flash glow, 0 to 1; rise, blocks. */
+    @FunctionalInterface
+    interface Weather {
+        void at(double x, double z, float[] out);
+    }
+
+    /**
+     * The Welkin's sea: a square grid of {@code radius} round the camera at {@code y}, seen from above, darkened,
+     * swollen and lit by the weather at each point of the grid.
+     */
+    static void sea(VertexConsumer b, Vec3 cam, double drift, Vec3 c, float radius, int y, Weather weather) {
         float yy = (float) (y - cam.y);
         float cell = 2 * radius / GRID;
+        int n = GRID + 1;
+        float[] w = new float[3];
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                weather.at(cam.x - radius + i * cell, cam.z - radius + j * cell, w);
+                int k = (i * n + j) * 4;
+                float lit = 1 - w[0];
+                POINTS[k] = yy + w[2];
+                POINTS[k + 1] = lerp((float) c.x * lit, GLOW_R, w[1]);
+                POINTS[k + 2] = lerp((float) c.y * lit, GLOW_G, w[1]);
+                POINTS[k + 3] = lerp((float) c.z * lit, GLOW_B, w[1]);
+            }
+        }
         for (int i = 0; i < GRID; i++) {
             for (int j = 0; j < GRID; j++) {
                 float x0 = -radius + i * cell;
                 float z0 = -radius + j * cell;
-                quadY(b, x0, z0, x0 + cell, z0 + cell, yy, cam.x + x0, cam.z + z0, drift, c, 1f, 1);
+                float u0 = (float) ((cam.x + x0 + drift) / CloudDeck.TILE % 1024);
+                float v0 = (float) ((cam.z + z0) / CloudDeck.TILE % 1024);
+                float d = cell / CloudDeck.TILE;
+                point(b, x0, z0, u0, v0, (i * n + j) * 4);
+                point(b, x0 + cell, z0, u0 + d, v0, ((i + 1) * n + j) * 4);
+                point(b, x0 + cell, z0 + cell, u0 + d, v0 + d, ((i + 1) * n + j + 1) * 4);
+                point(b, x0, z0 + cell, u0, v0 + d, (i * n + j + 1) * 4);
             }
         }
+    }
+
+    private static void point(VertexConsumer b, float x, float z, float u, float v, int k) {
+        b.addVertex(x, POINTS[k], z).setUv(u, v).setColor(POINTS[k + 1], POINTS[k + 2], POINTS[k + 3], 1f).setNormal(0, 1, 0);
+    }
+
+    private static float lerp(float from, float to, float t) {
+        return from + (to - from) * t;
     }
 
     private static void quadY(VertexConsumer b, float x0, float z0, float x1, float z1, float y, double wx, double wz,

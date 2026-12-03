@@ -5194,10 +5194,16 @@ etc." Calls made with defaults (design: `docs/welkin.md`, "Floating islands"):
    (`IslandShape`): an outline stretched up to 1.3 along a heading and bent into bays, one piece with no stray columns;
    a top that rolls on a dome off the centre and falls to the rim; an underside of a rounded mass and a few hanging
    lobes, rough in blobs, never spikes; rock in warped bands (stone, andesite, tuff; terracotta bands in badlands); a
-   lake in a basin whose stream meanders down a valley to one lip; the aerie on a level pad under a hipped roof of
-   copper stairs; islets set just off the rim, a little lower. Grassy islands are *overgrown*: vine curtains down the
+   lake in a basin whose stream meanders down a valley to one lip; the aerie on a level pad: a hall under a hipped roof
+   of copper stairs and a lookout tower climbed by ladder to a railed deck (2026-12-02); islets set just off the rim, a little lower. Grassy islands are *overgrown*: vine curtains down the
    rim, hanging roots under the soil, now and then glow berries under the rock (palette data, `overgrown`). Major
    islands float from level 350 (sky lakes 340), as the deeper undersides still clear 304.
+10. **Waterfalls end in the air** (2026-12-02). Ian: "Waterfalls off of welkins should disappear after a set height so
+    they don't fall infinitely into the cloud layer." A fall in the Welkin runs 48 blocks and never below 320 (where
+    the sea's fog thins), then stops and breathes mist at its foot. Its foot spreads nowhere, so the column ends
+    clean, not in a sheet. Any flowing fluid stops so; only water mists. Numbers in `sky/welkin.json` (`falls`).
+    Options: end at a fixed height only (short falls off low islands, long ones off high); fade the column (blocks
+    can't fade). Applied: the drop and a floor together.
 
 ## Characters: sleepers and the creation sheet (#1643; 2026-12-01)
 
@@ -5283,10 +5289,11 @@ what the geography holds):
    peak's name from the overworld's geography (the region's named peak, else a peak name in the region's voice), and
    recorded on discovery like any landmark. A landmark structure's `summit` field does the siting, so any kind can
    stand on summits.
-2. **Summit cairn: verb *summit*.** Dry stone, a flag, a sign with the name and height, and the Summit Register (a
+2. **Summit cairn: verb *summit*.** Dry stone heaped in a cone (2026-12-02: stepped courses, not a box), a flag, a sign with the name and height, and the Summit Register (a
    writable book a party signs: the pack is played multiplayer). No loot beyond it: reaching the top is the reward.
 3. **Storm-watch: verb *call*.** The Artificers' sky-reading post, only on summits broad enough for the Gale Orrery,
-   with its rod up: the world shows where to hold the Storm Lens. No loot, no lore text. The Orrery's own rules are
+   with its rod up: the world shows where to hold the Storm Lens. Its pin footings, a fallen armillary ring and
+   wind-breaks lay out the Orrery's arena (2026-12-02). No loot, no lore text. The Orrery's own rules are
    unchanged.
 4. **Life from mobs we already have.** Goats, snow leopards and bald eagles on the peaks, pegasi and eagles on the
    Sky Isles: their mountain spawns carried up, no new mobs or materials.
@@ -5332,8 +5339,16 @@ sea"):
    here (the biome never rains). Flashes are light and sound; the hazard is the pack's existing lightning-seeks-metal
    rule, which a player sees coming (the flashes) and answers as below. Options: WS&T in the Welkin (its storms are
    overworld-shaped and cost particles); real strikes on peaks (fires, unfair hits). Applied: our own light cells.
-4. **Not done here:** the cloud sea darkening under a thunderhead in the client (#1679); the feel and rates in a
-   client (#1672). A climbers' refuge structure stays out: any built room is the refuge.
+4. **Not done here:** the feel and rates in a client (#1672). A climbers' refuge structure stays out: any built room
+   is the refuge.
+5. **The storms show on the sea, both ways** (#1679; 2026-12-02). Ian: "I would also like to be able to see rain and
+   thunderstorms from the other side of the welkin." The server sends each Welkin player the weather within 1,024
+   blocks every two seconds; the client's cloud sea darkens and swells under it. A Welkin thunderhead is a dark swell
+   up to 16 blocks tall. The overworld's storms below (WS&T, same x and z) darken the sea's top: rain grey, thunder
+   darker with lightning glowing inside the cloud and low thunder late by its distance, hail and funnels darkest.
+   Sandstorms and dry fronts show nothing. No particles, no rain drawn above the clouds (rain falls under them).
+   Options: lightning bolts drawn up out of the sea (bolts strike down, not up); real rain in the Welkin (it never
+   rains above the clouds). Applied: the sea's own top, shaded point by point.
 
 ## More of what the history leaves: names, roads, vaults, shrines, camps (#1678; 2026-12-01)
 

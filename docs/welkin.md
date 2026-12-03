@@ -98,8 +98,8 @@ differ only in numbers (`worldgen/structure/minor_sky_island.json`, `major_sky_i
 | Height | Level 150 to 226: at least 24 blocks clear of the ground, never into the fog at 240 | Level 350 to 620 (sky lakes 340), underside never below 304 (the cloud sea is at 296), 16 clear of any peak |
 | Size | Radius 5 to 12 | Radius 20 to 36 (sky lakes 18 to 30), with up to three islets round it |
 | Made of | The land below it: grass and dirt over banded stone, andesite and tuff, overgrown; sand over sandstone in deserts and on beaches; red sand over banded terracotta in badlands. The biome's own plants, trees and ores dress it | Grass and dirt over banded stone, andesite and tuff, overgrown, in a biome of its own, the **Sky Isle** (temperate, no rain, the Welkin's sky): birch and oak, meadow flowers, grass |
-| On it | Nothing more: a place to get up to | **An aerie** on every major island, the old artificer order's lookout (weathered copper, cracked stone brick, grates, an unlit bulb), holding the sky chest; a pond on 2 in 5. **Sky lakes** have no aerie: a lake about half the island across, 4 to 6 deep on clay |
-| Water | None: overworld water belongs to the drainage plan | Every lake sits in a basin and spills over the rim by a stream that meanders down a valley; the waterfall drops through the cloud sea |
+| On it | Nothing more: a place to get up to | **An aerie** on every major island, the old artificer order's lookout: a brick hall under a hipped copper roof, and behind it a tower you climb by ladder to a railed deck under its own roof (weathered copper, cracked stone brick, grates, an unlit bulb). The hall holds the sky chest, the keeper's lectern, a chart table and a barrel; a pond on 2 in 5. **Sky lakes** have no aerie: a lake about half the island across, 4 to 6 deep on clay |
+| Water | None: overworld water belongs to the drainage plan | Every lake sits in a basin and spills over the rim by a stream that meanders down a valley; the waterfall drops 48 blocks and ends in mist |
 | How often | A try every 24 chunks (about 384 blocks); water and mountains rule some out | A try every 16 chunks (256 blocks) |
 
 **The sky chest.** The aerie's chest (`loot_table/chests/sky_aerie.json`) holds one mobility accessory, as Terraria's
@@ -131,6 +131,13 @@ block over it, so water is held everywhere but at its lip:
   soil reaches the underside, and now and then a glow berry vine under the rock.
 - **Islets** are rock chunks set just off the rim, most a little lower, as if broken from it.
 
+**Waterfalls end in the air.** In the Welkin a fall of water (or any flowing fluid) runs 48 blocks, counted from the
+first block of the fluid above its foot, and never comes below 320, where the cloud sea's fog thins out; then it stops
+in the air and breathes mist at its foot, so no fall threads down into the cloud sea. The stopped foot spreads
+nowhere, not even sideways, so the column ends clean rather than fanning into a sheet; a fall that lands on rock
+within its drop spreads as anywhere. Numbers: `falls` in `sky/welkin.json` (`max_drop`, `floor`); rule `Falls`
+(`FallsTest`), applied by `FallFoot` through `FallEndMixin` (server) and `FallMistMixin` (the mist, client).
+
 Everything the start chose is saved with the piece (`IslandPlan`), so every chunk draws the same island. A world
 that generated part of an island before 2026-12-02 draws the rest in the new shape, with a seam: look in a new world.
 `tools/worldgen/island_preview.py` renders islands from the real `IslandShape` without a game (below). In the Welkin, the generator paints each major island's box with
@@ -144,11 +151,14 @@ from the overworld's geography under it (the Welkin is 1:1 with the overworld's 
 peak's own climb ends on this summit, else a peak name of its own in the region's voice ("Greywether Pike", "Mount
 Aelor"). Walking onto the top records it like any landmark: the arrival bell, the map and the Ledger.
 
-- **Summit cairn** (most peaks). Verb: *summit*. Dry stone heaped on the top block, a pole with a white flag, a sign
-  with the peak's name and height, and a barrel holding the **Summit Register**, a writable book: a party takes it,
+- **Summit cairn** (most peaks). Verb: *summit*. Dry stone heaped in a tapering cone on the top block (steps round
+  each course, loose stones about it), a pole with a white flag, a sign on its face with the peak's name and height,
+  and a barrel at its foot holding the **Summit Register**, a writable book: a party takes it,
   signs it and puts it back for the next climbers. No other loot: the summit is the prize.
-- **Storm-watch** (broad summits). Verb: *call*. The Artificers read the sky from here: a plinth with a copper post
-  and a lightning rod, three pin footings 7 blocks out at 120 degrees and a fallen arc of one of its rings. It stands
+- **Storm-watch** (broad summits). Verb: *call*. The Artificers read the sky from here: a stepped dais with a copper
+  post and a lightning rod (3 over the top, as the siting assumes), paving out to three pin footings 7 blocks off at
+  120 degrees (oxidized copper under a grate, where the Orrery's storm pins strike), one ring of the old armillary
+  standing broken and half buried between two pins, and two stretches of wind-break wall 13 out, lee in the fight. It stands
   only on a summit that passes the Gale Orrery's test (most columns within 12 blocks no more than 3 below the top), so
   its rod is a ready place to hold up a Storm Lens in a thunderstorm (`docs/bosses/08-gale-orrery.md`). Thunderheads
   build readiest over summits (below), so a storm comes to it in a few minutes. Tried first on three summits in four;
@@ -197,6 +207,21 @@ A cell is a dry thunderstorm to everything that asks (`Sky.thunderingAt`), so ab
 A summoned storm (a boss's) is a full-strength cell of 96 blocks for five minutes. Cells live in memory: weather, not
 world, gone after a restart. Rules: `CloudSea` (`libs/exile-rules`, `CloudSeaTest`).
 
+**What the sea shows** (#1679). Every two seconds the server sends each player in the Welkin the weather within 1,024
+blocks (`SeaStorms`, each patch a `SeaPatch`), and the client's cloud sea draws it point by point (`SeaWeather`, `DeckMesh.sea`, a 64-cell grid
+round the camera):
+
+| Weather | On the sea's top |
+|---|---|
+| A Welkin thunderhead | A dark swell standing up to 16 blocks out of the sea, as strong as the cell is now; it drifts and fades with it. Its flashes are the server's bolts |
+| Overworld rain or snow below (WS&T, same x and z) | A grey patch, 2 blocks of swell |
+| An overworld thunderstorm or high wind below | Darker, 5 blocks of swell, and lightning inside it: a patch of cloud 72 blocks across lights up (a stroke, a dip, a second stroke), about one in four seconds a storm, and low, muffled thunder follows, late by its distance |
+| Hail; a funnel | Darker still, 7 and 9 blocks of swell, flashing |
+| A sandstorm or a dry front | Nothing: it never reaches the cloud tops |
+
+The overworld's storms are WS&T's, which forms them round players in the overworld: with everyone above the clouds,
+only the storms already about drift under the sea. Under vanilla weather (no engine) rain covers the whole sea.
+
 ## The Aether's portal
 
 The Aether's own code lights a portal only in its *return dimension* or in the Aether itself. The pack sets the return
@@ -226,8 +251,9 @@ Many roads, no keys (README rule 13): the only test is altitude.
 - The lift changes overworld terrain above 240 in **new chunks only**. An existing world shows a seam where old high
   ground meets newly generated chunks; start a new world.
 - Blocks placed in the 8-block hysteresis band are not mirrored; only the crossing pad carries anything over.
-- A waterfall off a major island falls to the Welkin's floor at 272 and spreads a little there, under the cloud sea
-  where nobody sees it.
+- A waterfall in the Welkin stops in the air after its drop, so a long fall a player builds there (a water ladder
+  down a cliff) stops too. `falls.max_drop` in `sky/welkin.json` lengthens it.
+- WS&T forms storms round players in the overworld only, so with nobody below, few storms show on the sea.
 - Under a minor island the ground has no trees or grass: decoration lands on the island's top, which is the
   highest block in those columns.
 - **Previewing islands without a game.** `python3 tools/worldgen/island_preview.py out.png` compiles the real
@@ -242,7 +268,6 @@ Many roads, no keys (README rule 13): the only test is altitude.
 - #1672: summits, Welkin life and Welkin weather in a client: where cairns and storm-watches stand, their names and
   signs, the register, the spawns, what the per-chunk summit check costs, how thin air feels and how often
   thunderheads come and flash.
-- #1679: the cloud sea darkens and billows under a thunderhead (the cells sent to the client).
 - #1635: look at minor and major floating islands in a client and tune their spacing and sizes.
 
 ## Where the code is
@@ -250,14 +275,16 @@ Many roads, no keys (README rule 13): the only test is altitude.
 Exile Wilderness: `world/sky/` (the Welkin's key and heights, `Lift` and `Uplift`, `SkyWiring` for the noise,
 `WelkinGenerator`, `SkyCrossing`, `WelkinCommands`, `WelkinGameTest`), `world/noise/NoiseRewiring` (wrapping
 registered density functions while a level's noise is built, shared with the Boundary Seas' `SeaWiring`),
-`client/sky/` (`CloudDeck`, `DeckMesh`, `DeckFootprint`, `WelkinEffects`). Data: `data/exile_wilderness/` `dimension`,
+`client/sky/` (`CloudDeck`, `DeckMesh`, `DeckFootprint`, `WelkinEffects`, `SeaWeather`), `world/sky/Falls` and `FallFoot`
+with `mixin/FallEndMixin` and `FallMistMixin` (waterfalls end in the air). Data: `data/exile_wilderness/` `dimension`,
 `dimension_type`, `worldgen/noise_settings` and `worldgen/biome` `welkin.json`, `sky/welkin.json`,
 `tags/entity_type/below_the_clouds.json`. Unit test: `LiftTest`.
 
 Thin air and storms: `exile/exposure/thin_air.json` (Wilderness data; Core's `Area` counts its altitude bands, Core's
 `SicknessSources.shielding` spends a backtank's air, registered in `compat/CreateCompat`, the draught in
 `alchemy/DraughtVerbs`, Exile Tinkers' oxygen tank in `modifier/BreathingTank`), `world/sky/WelkinSky` (the Welkin's `Sky.Source`, installed per level with
-`Sky.install(level, source)`), `libs/exile-rules` `weather/CloudSea`. Unit tests: `AreaTest`, `CloudSeaTest`.
+`Sky.install(level, source)`), `world/sky/SeaStorms` and `SeaPatch` (the weather the cloud sea shows, sent to clients),
+`libs/exile-rules` `weather/CloudSea`. Unit tests: `AreaTest`, `CloudSeaTest`, `FallsTest`, `SeaPatchTest`.
 
 Summits: `world/landmark/` (`SummitSearch`, `SummitSite`, `SummitBuilders`, `SignLines`; `LandmarkStructure`'s
 `summit` field), `world/places/Places.under` (the overworld's geography under the Welkin). Data:
