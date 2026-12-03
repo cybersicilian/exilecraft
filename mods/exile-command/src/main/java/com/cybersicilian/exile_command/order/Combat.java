@@ -3,6 +3,7 @@ package com.cybersicilian.exile_command.order;
 import com.cybersicilian.exile.rules.command.Volley;
 import com.cybersicilian.exile_command.logic.Stance;
 import com.cybersicilian.exile_command.role.Roles;
+import com.cybersicilian.exile_command.skill.Commanding;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -133,7 +134,7 @@ final class Combat {
 
     void walk(BlockPos to) {
         if (repath <= 0 || mob.getNavigation().isDone()) {
-            mob.getNavigation().moveTo(to.getX() + 0.5, to.getY(), to.getZ() + 0.5, SPEED);
+            mob.getNavigation().moveTo(to.getX() + 0.5, to.getY(), to.getZ() + 0.5, Commanding.pace(mob, SPEED));
             repath = 20;
         }
     }

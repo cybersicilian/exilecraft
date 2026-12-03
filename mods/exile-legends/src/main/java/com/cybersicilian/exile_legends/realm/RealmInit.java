@@ -7,7 +7,7 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 /**
  * The realms' history at a new world's creation (docs/realms.md R3, #1421), its seasons in play (R4, #1423), and its
- * law on the roads between towns (R3, {@link RealmTrade}).
+ * law on the roads between towns (R3, {@link RealmTrade}) and over them ({@link RealmCourts}).
  */
 public final class RealmInit {
     private RealmInit() {}
@@ -19,5 +19,7 @@ public final class RealmInit {
         RealmSeasons.init();
         RealmHamlets.init();
         RealmTrade.init();
+        RealmRoads.init();    // a realm's towns joined by roads to its capitals (Ian, 2026-12-03)
+        RealmCourts.init();   // the courts over each town, for the law's warrants (docs/crime/realm.md)
     }
 }

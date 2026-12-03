@@ -4,6 +4,7 @@ import com.cybersicilian.exile_command.CommandRegistries;
 import com.cybersicilian.exile_command.order.Lookout;
 import com.cybersicilian.exile_command.order.Sight;
 import com.cybersicilian.exile_command.post.Planning;
+import com.cybersicilian.exile_command.post.Readout;
 import com.cybersicilian.exile_command.post.PostRules;
 import com.cybersicilian.exile_command.post.Sessions;
 import com.cybersicilian.exile_command.role.Repairs;
@@ -28,8 +29,8 @@ import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
- * Keeps each open view current: the units it can see (every 10 ticks), the town line, squads and planned spots (every
- * 40), and an alert when a unit in sight is hurt (at most once per unit every {@link #ALERT_TICKS}). Only open sessions
+ * Keeps each open view current: the units it can see (every 10 ticks), the town line, squads, planned spots and the
+ * defence readout (every 40), and an alert when a unit in sight is hurt (at most once per unit every {@link #ALERT_TICKS}). Only open sessions
  * cost anything.
  */
 public final class Sync {
@@ -48,6 +49,7 @@ public final class Sync {
         Map<Sessions.Session, CommandNetwork.Town> towns = new HashMap<>(); // the town line doesn't depend on who asks
         Map<Sessions.Session, CommandNetwork.SquadList> squads = new HashMap<>(); // nor do the town's squads
         Map<Sessions.Session, CommandNetwork.PlanSpots> plans = new HashMap<>(); // nor what is planned round the post
+        Map<Sessions.Session, DefenceView> defence = new HashMap<>(); // nor the town's alarm and prep list
         open.forEach((id, s) -> {
             ServerPlayer p = server.getPlayerList().getPlayer(id);
             if (p == null || p.level().dimension() != s.dimension()) return;
@@ -68,6 +70,24 @@ public final class Sync {
                 PacketDistributor.sendToPlayer(p, plans.computeIfAbsent(s, k -> new CommandNetwork.PlanSpots(
                         Planning.spots(level, k.post(), k.range()))));
                 PacketDistributor.sendToPlayer(p, squads.computeIfAbsent(s, k -> SquadSync.list(level, SquadTowns.key(level, k.post()))));
+                PacketDistributor.sendToPlayer(p, defence.computeIfAbsent(s, k -> Readout.view(level, k, near)).forCommander(level, p.getUUID()));
+            }
+        });
+    }
+
+    /** The readout for one commander who has just opened the view. */
+    public static void defence(ServerPlayer p, Sessions.Session s) {
+        PacketDistributor.sendToPlayer(p, Readout.view(p.serverLevel(), s, units(p.serverLevel(), s)).forCommander(p.serverLevel(), p.getUUID()));
+    }
+
+    /** The town's alarm or rally moved (#1922): every open view over that town gets its readout now. */
+    public static void defence(ServerLevel level, UUID town) {
+        Map<Sessions.Session, DefenceView> made = new HashMap<>();
+        Sessions.open().forEach((id, s) -> {
+            if (s.dimension() != level.dimension() || !SquadTowns.key(level, s.post()).equals(town)) return;
+            ServerPlayer p = level.getServer().getPlayerList().getPlayer(id);
+            if (p != null) {
+                PacketDistributor.sendToPlayer(p, made.computeIfAbsent(s, k -> Readout.view(level, k, units(level, k))).forCommander(level, id));
             }
         });
     }

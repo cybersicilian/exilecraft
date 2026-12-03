@@ -5,6 +5,9 @@ import com.cybersicilian.exile_core.part.FacingEntityBlock;
 import com.cybersicilian.exile_core.alchemy.SenseVerbs;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.hints.ExileHints;
+import com.cybersicilian.exile_core.shop.ShopValues;
+import com.cybersicilian.exile_commons.law.Law;
 import com.cybersicilian.exile_commons.economy.Commodity;
 import com.cybersicilian.exile_commons.economy.Coins;
 import com.cybersicilian.exile_commons.economy.EconomyData;
@@ -32,7 +35,8 @@ import net.minecraft.world.phys.BlockHitResult;
 /**
  * A market counter (#1838): the merchant's goods stand on its six trays, three to a step, and its blind is down while no
  * merchant keeps it. Point at a tray to ask that good's price; with beads piled on the counter, the same use buys it and
- * hands back the change. Hold a good to it to sell.
+ * hands back the change. Hold a good to it to sell; goods that bear an owner's mark are refused with a knock and a word
+ * from the merchant (docs/crime/stores.md).
  */
 public final class MarketStallBlock extends FacingEntityBlock implements Part.Parted {
     public static final com.mojang.serialization.MapCodec<MarketStallBlock> CODEC = simpleCodec(MarketStallBlock::new);
@@ -104,6 +108,10 @@ public final class MarketStallBlock extends FacingEntityBlock implements Part.Pa
         TownspersonEntity merchant = merchant(server, pos);
         var commodity = EconomyData.commodityFor(stack);
         if (merchant == null || commodity.isEmpty() || merchant.checkRefusal(server, player)) return ItemInteractionResult.SUCCESS;
+        if (Law.stolen(stack)) {
+            refuseStolen(merchant, player, pos, stack);
+            return ItemInteractionResult.SUCCESS;
+        }
         var town = TownShop.townOf(server, merchant.getUUID()).orElse(null);
         if (town == null || commodity.get().minTier().ordinal() > town.settlement.tier.ordinal()) return ItemInteractionResult.SUCCESS;
         Market.Trade trade = town.settlement.market.sellToTown(commodity.get(), stack.getCount(),
@@ -114,6 +122,15 @@ public final class MarketStallBlock extends FacingEntityBlock implements Part.Pa
             traded(server, town, merchant, player);
         }
         return ItemInteractionResult.SUCCESS;
+    }
+
+    /** An honest stall won't buy marked goods: the merchant says so, the counter knocks, and the Diary notes who will. */
+    private static void refuseStolen(TownspersonEntity merchant, Player player, BlockPos pos, ItemStack stack) {
+        Cue.say(merchant, Component.translatable("exile_commons.stall.stolen"));
+        if (!(player instanceof ServerPlayer sp)) return;
+        Cue.no(sp, pos);
+        ExileHints.fire(sp, ShopValues.STOLEN_REFUSED, net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).toString(),
+                com.cybersicilian.exile_core.hints.HintTip.Where.of(merchant));   // the card stands by the merchant
     }
 
     static TownspersonEntity merchant(ServerLevel level, BlockPos pos) {

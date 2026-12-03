@@ -194,6 +194,7 @@ chemlib,chemlib:iodine_dust,,item,2,Retort: kelp ash with green vitriol (Chemist
 chemlib,chemlib:iron_oxide,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:iron_oxide_dust,,item,0,"Roasting hearth: pyrite on a fire, with sulfur (Chemist's lab)",exile_core:roasting_hearth,chemistry,1,keep,none,exile_core Chemist's Chart entry (#34),Byproduct of roasting pyrite (#1120)
 chemlib,chemlib:iron_ii_sulfate_dust,,item,0,Leaching tub: pyrite in water (Chemist's lab),exile_core:leaching_tub,chemistry,1,keep,none,,"Green vitriol (#1120); iron-gall ink (#1124), mordants"
+chemlib,chemlib:nitric_acid,,item,2,"Retort: saltpeter and green vitriol on a fire (Chemist's lab)",exile_core:retort,chemistry,1,keep,none,,"Aqua fortis; dynamite's nitroglycerin (docs/explosives.md), etching"
 chemlib,chemlib:lead_oxide_dust,,item,2,"Cupel hearth: lead on bone ash over a fire, with silver (Chemist's lab)",exile_core:cupel_hearth,chemistry,1,keep,none,,"Litharge, the cupel's byproduct (#1120); lead glass"
 chemlib,chemlib:iron_disulfide,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:iron_disulfide_dust,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)

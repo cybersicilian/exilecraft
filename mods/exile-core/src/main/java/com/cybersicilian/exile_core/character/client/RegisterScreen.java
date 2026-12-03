@@ -58,6 +58,9 @@ final class RegisterScreen extends Screen {
                 addRenderableWidget(wake);
                 addRenderableWidget(Button.builder(Component.translatable("exile_core.sleepers.retire"), b -> retire(b, s))
                         .bounds(bx + 72, y, 68, 18).build());
+            } else if (s.created()) {
+                addRenderableWidget(Button.builder(Component.translatable("exile_core.sleepers.edit_look"),
+                        b -> PacketDistributor.sendToServer(new CharacterNet.AskLook())).bounds(bx, y, 140, 18).build());
             }
             y += ROW;
         }

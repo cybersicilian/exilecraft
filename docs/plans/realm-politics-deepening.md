@@ -111,7 +111,7 @@ A mechanic stays only with one verb a player or a step performs. No currency tha
 
 | # | Gap | Phase |
 | --- | --- | --- |
-| G1 | The law on the roads is built but Commons' daily trade and the merchants don't ask it yet | 1 |
+| G1 | ~~The law on the roads is built but Commons' daily trade and the merchants don't ask it yet~~ Built: towns, merchants and players' toll posts obey it (§ Phase 1) | 1 |
 | G2 | Players' own trade and towns never reach the turn: Commons' towns, ties and treasuries aren't reported | 2 (#1845) |
 | G3 | Coin buys no power, so trade can't change a war | 3 |
 | G4 | No trade pacts; embargo only by standing, never as an act of war or alliance | 4 |
@@ -133,10 +133,24 @@ A mechanic stays only with one verb a player or a step performs. No currency tha
 | Tests | `libs/exile-rules/src/test/.../realm/RealmTradeTest.java`; `mods/exile-commons/src/test/.../TownTradeLawTest.java` | Run with plain `javac` and JUnit, all pass (5 + 5, and the 8 old `TownTradeTest` cases) |
 
 In four 120-year test histories, crossings between neighbours came out mostly tolled (7-14%, a few up to 20%), with
-1-4 alliances and 0-4 embargoes per history. **Limits:** Commons' daily trade still passes free terms until
-`world/TownLinks` asks `TownTrade.law()`, and merchants ignore the law (§ Wiring). Standing is read on the towns the
+1-4 alliances and 0-4 embargoes per history. **Limits:** Standing is read on the towns the
 records were opened with (#1845). A town in no surveyed overworld land trades free. Player towns follow their land's
 realm until free or sworn exists (#1426).
+
+## Built (Phase 1): the law in play (2026-12-03, compiled, not booted)
+
+| Piece | File | What |
+| --- | --- | --- |
+| Towns' daily trade | `exile_commons/world/TownLinks.java` | Hauls under `TownTrade.law()` |
+| Merchants | Legends `roads/MerchantRules`, `MerchantCircuits` | Never take a shut road; rank legs by gain net of toll; pay the toll from the purse to the buyer town's market on selling |
+| Toll post rules | `libs/exile-rules/.../realm/trade/TollPost.java`, `realm/calc/Arms.java` | A load's toll (thousandths, rounded up); where a route crosses a border (nearest the middle); which side of the boom; a house's arms from its banner seed |
+| The post | Legends `realm/toll/` (`TollPostBlock`, `TollBarBlock`, `TollPostEntity`, `TollGate`, `client/TollPostRenderer`) | Post and five-block boom; board shows each way's arms and share; laden players pay on walking up or using the post; empty-handed pass free; shut roads chained and never lift |
+| Raising posts | Legends `realm/toll/RealmTollPosts.java` | Once a minute, for each overworld link's route that crosses a border, a post at the crossing on the road; raised again a day after one is lost |
+| Models | `tools/textures/toll_post.py` | Works-kit boxes on Exile Core's works textures |
+| Tests | `TollPostTest` (7, pass); `MerchantsTest` (+2); `realm/toll/TollGameTest` (5, written, not run) | |
+
+Not built: being caught smuggling (#1939, crime); goods in carts, contraptions and closed packs aren't counted
+(#1940); the boot check in Done when (#1941).
 
 ## Phases (riskiest first)
 
@@ -172,8 +186,6 @@ any two that are ready at once. 8 waits on #1849.
 
 | Step | File (owner) | One line |
 | --- | --- | --- |
-| Commons' daily trade asks the law | `exile_commons/world/TownLinks.java` (crime session) | `TownTrade.haul(link, stall(a), stall(b), DailyTick.goods, TownTrade.law());` in place of `TownTrade.Terms.FREE` |
-| Merchants respect it | Legends `roads/MerchantRules`, `MerchantCircuits` (roads owner) | Skip a leg whose `TownTrade.law().terms(from, to)` is shut; pay its toll to the buyer's market when selling |
 | The players' house in the records | `exile_core/company/**` (companies, #1849) | Create the house as a `House` with `player=true` |
 | Commons' towns into the turn | `exile_commons/**` (#1845) | Report towns, ties and treasuries in place of the opened towns |
 

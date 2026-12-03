@@ -28,7 +28,17 @@
       "copper": 120
     },
     {
-      "item": "cgs:frag_grenade",
+      "item": "exile_core:clay_grenade",
+      "count": 2,
+      "copper": 60
+    },
+    {
+      "item": "exile_core:powder_bomb",
+      "count": 1,
+      "copper": 60
+    },
+    {
+      "item": "exile_core:dynamite",
       "count": 2,
       "copper": 200,
       "after": "boss/foundry_keeper"

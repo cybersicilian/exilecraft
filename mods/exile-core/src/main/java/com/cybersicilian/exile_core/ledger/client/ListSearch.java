@@ -32,12 +32,22 @@ import org.lwjgl.glfw.GLFW;
  * hover with how many rows it keeps. Both act at once. Filters of one group add up (monsters or bosses) and groups narrow
  * each other (bosses still in progress); a filter that would keep every row, or none, is not shown. A list hands over its
  * rows each time it draws and lists what {@link #kept} gives back. Also holds how far each of the list's columns is
- * scrolled, since a new search starts at the top.
+ * scrolled, since a new search starts at the top. It draws in the Ledger's ink unless a screen gives it its own
+ * colours ({@link #inked}: the shop's dusk panel, #1752).
  */
 public class ListSearch<T> {
     /** One filter: its group and id, the icon it shows, its name and the rows it keeps. */
     public record Filter<T>(String group, String id, ItemLike icon, Component name, Predicate<T> keeps) {
         String key() { return group + "/" + id; }
+    }
+
+    /**
+     * The line's colours: typed text; the hint and the clear mark; the focused underline and a lit filter; the edges; a
+     * filter's face.
+     */
+    public record Ink(int text, int faded, int lit, int edge, int shade) {
+        /** Ink on the Ledger's paper. */
+        public static final Ink LEDGER = new Ink(INK, FADED, GOLD, PAPER_EDGE, PAPER_SHADE);
     }
 
     private static final int CHIP = 13, LEAST_FIELD = 80;
@@ -46,6 +56,7 @@ public class ListSearch<T> {
     private final Function<T, String> words;
     private final List<ListScroll> scrolls;
     private final Set<String> on = new HashSet<>();
+    private Ink ink = Ink.LEDGER;
     private EditBox box;
     private String typed = "";
     private List<T> kept = List.of();
@@ -62,6 +73,12 @@ public class ListSearch<T> {
     public ListSearch(Function<T, String> words) { this(Component.translatable("exile_core.ledger.search"), words, 1); }
 
     public ListScroll scroll() { return scrolls.get(0); }
+
+    /** Draws in {@code ink} from now on, for a screen that isn't the Ledger's paper; set it before the first draw. */
+    public ListSearch<T> inked(Ink ink) {
+        this.ink = java.util.Objects.requireNonNull(ink);
+        return this;
+    }
 
     ListScroll scroll(int column) { return scrolls.get(column); }
 
@@ -105,9 +122,9 @@ public class ListSearch<T> {
             box = new EditBox(font, x, y, w - 10, 9, hint);
             box.setBordered(false);
             box.setTextShadow(false);
-            box.setTextColor(INK);
+            box.setTextColor(ink.text());
             box.setMaxLength(40);
-            box.setHint(hint.copy().withStyle(s -> s.withColor(FADED & 0xFFFFFF)));
+            box.setHint(hint.copy().withStyle(s -> s.withColor(ink.faded() & 0xFFFFFF)));
             box.setValue(typed);
             box.setResponder(q -> {
                 if (!q.equals(typed)) changed();
@@ -118,17 +135,17 @@ public class ListSearch<T> {
         box.setY(y);
         box.setWidth(w - 10);
         box.render(g, 0, 0, 0f);
-        g.fill(x, y + 9, x + w, y + 10, box.isFocused() ? GOLD : PAPER_EDGE);
+        g.fill(x, y + 9, x + w, y + 10, box.isFocused() ? ink.lit() : ink.edge());
         hot.add(x, y - 1, w - 10, 11, () -> focus(true), null);
         if (!active()) return;
-        LedgerInk.text(g, font, Component.literal("×"), x + w - 7, y, FADED);
+        LedgerInk.text(g, font, Component.literal("×"), x + w - 7, y, ink.faded());
         hot.add(x + w - 9, y - 1, 9, 11, this::clear, List.of(Component.translatable("exile_core.ledger.search.clear")));
     }
 
     private void chip(GuiGraphics g, Filter<T> f, List<T> all, int x, int y, Hot hot) {
         boolean lit = on.contains(f.key());
-        g.fill(x, y, x + CHIP - 1, y + CHIP - 1, lit ? GOLD : PAPER_EDGE);
-        g.fill(x + 1, y + 1, x + CHIP - 2, y + CHIP - 2, PAPER_SHADE);
+        g.fill(x, y, x + CHIP - 1, y + CHIP - 1, lit ? ink.lit() : ink.edge());
+        g.fill(x + 1, y + 1, x + CHIP - 2, y + CHIP - 2, ink.shade());
         g.pose().pushPose();
         g.pose().translate(x + 1, y + 1, 0);
         g.pose().scale(0.625f, 0.625f, 1f);

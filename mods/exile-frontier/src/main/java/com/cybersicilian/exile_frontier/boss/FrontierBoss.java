@@ -1,22 +1,52 @@
 package com.cybersicilian.exile_frontier.boss;
 
+import com.cybersicilian.exile_core.bestiary.Bestiary;
+import com.cybersicilian.exile_core.music.ExileMusic;
+import com.cybersicilian.exile_core.music.MusicLayer;
+import com.cybersicilian.exile_core.scene.Scenes;
+import com.cybersicilian.exile_frontier.ExileFrontier;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.UUID;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerBossEvent;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.util.Mth;
 import net.minecraft.world.BossEvent;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.EntityEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * The shared core of Frontier's bosses (#560, first slice): the synced phase (saved, at least 1), the boss bar
  * (darkened sky, titled with the Resonance mode, shown to whoever sees the boss, filled by health), Hollow's
  * {@link ArenaSeal}, the {@link AttackDirector} (tell cap, landing spacing, per-player grace, group scaling, #892),
- * and persistence (never despawns, no vanilla XP). Each boss keeps its own attacks, phases, death and drops;
- * BossArena and Telegraph join here as the plan in {@code docs/bosses/README.md} extracts them.
+ * persistence (never despawns, no vanilla XP), and its presentation (Ian, 2026-12-03): the reveal, the music and the
+ * bestiary page a kill fills.
+ * <ul>
+ *   <li><b>Reveal</b> ({@link #reveal}): the summon or first sight plays the boss's reveal scene,
+ *       {@code data/exile_frontier/exile/scenes/<boss>_reveal.json} ({@code docs/score-and-scenes.md}, R), to every
+ *       player near; the boss turns to face them, plays its own wake animation ({@link #onReveal}) and is held for the
+ *       scene: still, unhurt, starting nothing. The fight starts on the scene's last beat.</li>
+ *   <li><b>Music</b> ({@link #musicTrack}): its theme is pushed as a Boss layer from the reveal's first frame, so the
+ *       reveal is cut to it, and while it hunts; a hard stop on its death.</li>
+ *   <li><b>Bestiary</b>: one kill fills its whole page for everyone who fought it ({@link Bestiary#fill}).</li>
+ * </ul>
+ * Each boss keeps its own attacks, phases, death and drops; BossArena and Telegraph join here as the plan in
+ * {@code docs/bosses/README.md} extracts them.
  */
 public abstract class FrontierBoss extends Monster {
     protected static final EntityDataAccessor<Integer> PHASE =
@@ -27,6 +57,27 @@ public abstract class FrontierBoss extends Monster {
     protected final ArenaSeal seal;
     /** The fairness rules its attacks ask first, and its group scaling (#892). */
     protected final AttackDirector director = new AttackDirector();
+
+    /** Who sees the reveal and hears the music: players this near. */
+    static final double PRESENT = 48;
+    /** Ticks between a reveal being asked for and its start: the new boss reaches every watcher's client first. */
+    static final int REVEAL_DELAY = 3;
+    private int revealIn = -1;
+    private int revealing;
+    private boolean revealed;
+    private final Set<UUID> scored = new HashSet<>();
+    /** Blows wound up and not yet landed (see {@link #windup}). */
+    private final List<Windup> windups = new ArrayList<>();
+
+    private static final class Windup {
+        int ticks;
+        final Runnable land;
+
+        Windup(int ticks, Runnable land) {
+            this.ticks = ticks;
+            this.land = land;
+        }
+    }
 
     protected FrontierBoss(EntityType<? extends FrontierBoss> type, Level level, BossEvent.BossBarColor color,
             BossEvent.BossBarOverlay overlay, double sealRadius) {
@@ -66,6 +117,167 @@ public abstract class FrontierBoss extends Monster {
         bossEvent.setProgress(getHealth() / getMaxHealth());
         seal.tick(this, Resonance.hollow(level().getServer()));
         director.tick(this);
+        if (tickCount % 20 == 0) score(getTarget() != null);
+        if (windingUp()) {
+            getNavigation().stop();
+            getMoveControl().setWantedPosition(getX(), getY(), getZ(), 0.0);
+        }
+    }
+
+    /**
+     * A fair blow: its clip starts now and the blow itself lands {@code ticks} later, on the clip's impact frame, so a
+     * player who reads the wind-up can step out of it. The boss holds its ground while it winds up; a blow still
+     * winding when the boss dies never lands.
+     */
+    protected void windup(int ticks, Runnable land) {
+        windups.add(new Windup(ticks, land));
+    }
+
+    public boolean windingUp() {
+        return !windups.isEmpty();
+    }
+
+    /**
+     * Asks for the reveal, once in this boss's life: a summon calls it on spawning the boss, a boss that waits in its
+     * hall on its first target. Starts {@link #REVEAL_DELAY} ticks later.
+     */
+    public void reveal() {
+        if (revealed || level().isClientSide) return;
+        revealed = true;
+        revealIn = REVEAL_DELAY;
+    }
+
+    /** True while the reveal holds the boss: still, unhurt, starting nothing. */
+    public boolean revealing() {
+        return revealIn > 0 || revealing > 0;
+    }
+
+    /**
+     * The boss's own part in its reveal, on the scene's first frame: its wake animation. {@code ticks} is how long the
+     * longest view lasts (shorter than the scene when everyone has seen it: then a short call suits better).
+     */
+    protected void onReveal(int ticks) {}
+
+    /** The boss's theme in {@code docs/music.md} ("B07"), or null when another system plays its music. */
+    protected @Nullable String musicTrack() {
+        return null;
+    }
+
+    /** The reveal scene's id: {@code exile_frontier:<boss>_reveal}. */
+    protected ResourceLocation revealScene() {
+        ResourceLocation type = BuiltInRegistries.ENTITY_TYPE.getKey(getType());
+        return ResourceLocation.fromNamespaceAndPath(ExileFrontier.MOD_ID, type.getPath() + "_reveal");
+    }
+
+    private void startReveal(ServerLevel level) {
+        List<ServerPlayer> near = level.getPlayers(p -> p.isAlive() && !p.isSpectator() && p.distanceToSqr(this) < PRESENT * PRESENT);
+        if (!near.isEmpty()) {
+            Vec3 c = Vec3.ZERO;
+            for (ServerPlayer p : near) c = c.add(p.position());
+            c = c.scale(1.0 / near.size());
+            float yaw = (float) (Mth.atan2(c.z - getZ(), c.x - getX()) * Mth.RAD_TO_DEG) - 90.0F;
+            setYRot(yaw);
+            yRotO = yaw;
+            setYBodyRot(yaw);
+            setYHeadRot(yaw);
+        }
+        score(true);
+        ResourceLocation scene = revealScene();
+        revealing = Scenes.exists(scene) ? Scenes.play(scene, Scenes.Anchor.at(position(), getYRot()), near, null) : 0;
+        onReveal(revealing);
+    }
+
+    @Override
+    public void aiStep() {
+        if (level() instanceof ServerLevel level) {
+            if (revealIn > 0 && --revealIn == 0) {
+                revealIn = -1;
+                startReveal(level);
+            } else if (revealing > 0) {
+                revealing--;
+            }
+            if (!windups.isEmpty() && isAlive()) {
+                List<Runnable> ready = new ArrayList<>();
+                windups.removeIf(w -> --w.ticks <= 0 && ready.add(w.land));
+                ready.forEach(Runnable::run);
+            }
+        }
+        super.aiStep();
+    }
+
+    /** Held for the reveal: no goals, no attacks, no steps (gravity still holds). */
+    @Override
+    protected boolean isImmobile() {
+        return super.isImmobile() || revealing();
+    }
+
+    @Override
+    public boolean isInvulnerableTo(DamageSource source) {
+        return super.isInvulnerableTo(source) || (revealing() && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY));
+    }
+
+    /** Pushes the theme to the players near while {@code on}, and lets it go for anyone it no longer reaches. */
+    private void score(boolean on) {
+        String track = musicTrack();
+        if (track == null || !(level() instanceof ServerLevel level)) return;
+        String key = musicKey();
+        for (ServerPlayer p : level.getPlayers(p -> p.distanceToSqr(this) < PRESENT * PRESENT)) {
+            if (on && scored.add(p.getUUID())) ExileMusic.push(p, MusicLayer.BOSS, key, ExileMusic.track(track));
+        }
+        scored.removeIf(id -> {
+            ServerPlayer p = level.getServer().getPlayerList().getPlayer(id);
+            boolean keep = on && p != null && p.level() == level && p.distanceToSqr(this) < PRESENT * PRESENT;
+            if (!keep && p != null) ExileMusic.pop(p, MusicLayer.BOSS, key);
+            return !keep;
+        });
+    }
+
+    private void unscore(int fade) {
+        if (level() instanceof ServerLevel level) {
+            for (UUID id : scored) {
+                ServerPlayer p = level.getServer().getPlayerList().getPlayer(id);
+                if (p != null) ExileMusic.pop(p, MusicLayer.BOSS, musicKey(), fade);
+            }
+        }
+        scored.clear();
+    }
+
+    private String musicKey() {
+        return ExileFrontier.MOD_ID + ":boss/" + getStringUUID();
+    }
+
+    /** The music stops on the killing blow, and everyone near who fought it has its whole page. */
+    @Override
+    public void die(DamageSource source) {
+        super.die(source);
+        if (level() instanceof ServerLevel level) {
+            unscore(0);
+            ResourceLocation type = BuiltInRegistries.ENTITY_TYPE.getKey(getType());
+            for (ServerPlayer p : level.getPlayers(p -> p.distanceToSqr(this) < PRESENT * PRESENT
+                    && (bossEvent.getPlayers().contains(p) || p == source.getEntity()))) {
+                Bestiary.fill(p, type);
+            }
+        }
+    }
+
+    /** Ticks its body stays after the killing blow, so a death clip plays out; vanilla's is 20. */
+    protected int deathTicks() {
+        return 20;
+    }
+
+    @Override
+    protected void tickDeath() {
+        ++deathTime;
+        if (deathTime >= deathTicks() && !level().isClientSide() && !isRemoved()) {
+            level().broadcastEntityEvent(this, EntityEvent.POOF);
+            remove(RemovalReason.KILLED);
+        }
+    }
+
+    @Override
+    public void remove(RemovalReason reason) {
+        if (!isDeadOrDying()) unscore(-1);
+        super.remove(reason);
     }
 
     @Override
@@ -90,12 +302,14 @@ public abstract class FrontierBoss extends Monster {
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         tag.putInt("Phase", phase());
+        tag.putBoolean("Revealed", revealed);
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         setPhase(Math.max(1, tag.getInt("Phase")));
+        revealed = tag.getBoolean("Revealed");
         if (hasCustomName()) {
             bossEvent.setName(Resonance.barName(this));
         }

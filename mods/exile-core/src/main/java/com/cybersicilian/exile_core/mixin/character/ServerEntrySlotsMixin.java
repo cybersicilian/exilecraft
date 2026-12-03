@@ -14,7 +14,10 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** A server's character slots under its row in the server list, as it last told us; a click joins as that character. */
+/**
+ * A server's character slots under its row in the server list, as it last told us; a click joins as that character, and
+ * its × deletes it after Delete or Keep (carried out by the server at the next join).
+ */
 @Mixin(ServerSelectionList.OnlineServerEntry.class)
 public abstract class ServerEntrySlotsMixin {
     @Shadow @Final private JoinMultiplayerScreen screen;
@@ -29,10 +32,12 @@ public abstract class ServerEntrySlotsMixin {
 
     @Inject(method = "mouseClicked", at = @At("HEAD"), cancellable = true)
     private void exile$clickSlot(double mouseX, double mouseY, int button, CallbackInfoReturnable<Boolean> cir) {
-        if (button == 0 && exile$slots.click(serverData, mouseX, mouseY)) {
+        if (button != 0) return;
+        SlotStrip.Click click = exile$slots.click(serverData, mouseX, mouseY);
+        if (click == SlotStrip.Click.JOIN) {
             screen.setSelected((ServerSelectionList.Entry) (Object) this);
             screen.joinSelectedServer();
-            cir.setReturnValue(true);
         }
+        if (click != SlotStrip.Click.NONE) cir.setReturnValue(true);
     }
 }

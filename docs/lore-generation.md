@@ -99,7 +99,7 @@ sets the style, its years since falling set the decay, and how it fell sets what
 | Lair | A beast or boss takes a cave, ruin or crater | The beast's den, with its victims' gear | The beast, if it still lives, and the towns it razed nearby |
 | Vault, shrine | A house hides treasure; a people keeps a holy place | Sealed rooms in the builder's style | Artifacts placed by `ArtifactMoved` |
 | Camp | War, exile, a wanderer's death | A cold camp (the wayside's survivor camps) | Whose it was and where they were going |
-| Road, bridge | Links between towns that traded | Via Romana stretches (#1462), broken bridges | Old roads that join the live network |
+| Road, bridge | Links between towns that traded, and a realm's towns to its seat | Via Romana stretches (#1462), broken bridges | Old roads that join the live network |
 
 **Built in the rules (#1633, `libs/exile-rules` `realm`):** the site ledger is `RealmState.sites` (`model/Site`:
 id, kind, land (and the land a road runs to), free-site slot, feature, builder people, builder house, the event that
@@ -132,7 +132,10 @@ the settlement. What the history makes today:
   places the same way. Other sites are named for their place in the text (the field at the ford).
 - **Roads and bridges** (#1678): two settlements on neighbouring lands whose towns trade (a tie of 45, kin realms or
   allies) are joined by a road over the crossing between them, a bridge where that crossing is one; a sea lane makes
-  none. These are the old roads Via Romana (#1462) joins.
+  none. A realm's settlements are joined too, as in play (#1949): each season a barony's settled lands feed its
+  seat and the baronies' seats their liege's, by the feeder tree over hops on land (`world/FeederTree`, `Geo.way`),
+  with a road or bridge at every crossing on the way and none over the sea. These are the old roads Via Romana
+  (#1462) joins.
 - **Vaults** (#1678): a house that dies out with no heir seals its heirlooms on the land it last lived on or buried
   its dead in, in a cave there if it has one.
 - **Shrines** (#1678): a founding relic is kept at its people's shrine, at the feature they want most on the land it

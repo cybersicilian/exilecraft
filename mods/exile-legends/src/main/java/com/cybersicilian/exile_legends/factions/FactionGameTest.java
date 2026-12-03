@@ -2,6 +2,7 @@ package com.cybersicilian.exile_legends.factions;
 
 import com.cybersicilian.exile.rules.FactionStanding;
 import com.cybersicilian.exile_commons.world.SettlementData;
+import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_legends.ExileLegends;
 import com.cybersicilian.exile_legends.world.ChronicleData;
 import java.util.Optional;
@@ -46,7 +47,7 @@ public final class FactionGameTest {
         if (member == null) { h.fail(f.id() + " has no member that spawns"); return; }
 
         int before = standings.standing(town.settlement.id, f);
-        ServerPlayer player = h.makeMockServerPlayerInLevel();
+        ServerPlayer player = MockPlayers.join(h, "faction_friend");
         player.setItemInHand(InteractionHand.MAIN_HAND, want.get().copyWithCount(2));
         player.interactOn(member, InteractionHand.MAIN_HAND);
         if (player.getMainHandItem().getCount() != 1) { h.fail("the member should take one gift"); return; }
@@ -64,6 +65,7 @@ public final class FactionGameTest {
         boolean fell = ChronicleData.get(server).chronicle.all().stream()
                 .anyMatch(e -> e.kind().equals("faction_friendly_fell") && "Giftwick".equals(e.args().get("town")));
         if (!fell) { h.fail("the Chronicle should note the fall from allied"); return; }
+        MockPlayers.leave(player);
         h.succeed();
     }
 
@@ -78,12 +80,13 @@ public final class FactionGameTest {
         while (standings.tier(town.settlement.id, f) == FactionStanding.Tier.HOSTILE) standings.lift(town.settlement.id, f, 0);
         Mob member = member(h, f);
         if (member == null) { h.fail(f.id() + " has no member that spawns"); return; }
-        ServerPlayer player = h.makeMockServerPlayerInLevel();
+        ServerPlayer player = MockPlayers.join(h, "faction_friend");
         member.setTarget(player);
         if (member.getTarget() != null) { h.fail("a wary member should not take a townsperson as its target"); return; }
         member.setLastHurtByMob(player);
         member.setTarget(player);
         if (member.getTarget() != player) { h.fail("a struck member should fight back"); return; }
+        MockPlayers.leave(player);
         h.succeed();
     }
 

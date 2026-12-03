@@ -27,6 +27,7 @@ import com.cybersicilian.exile_legends.folk.Memory;
 import com.cybersicilian.exile_legends.folk.Tie;
 import com.cybersicilian.exile_legends.folk.Towns;
 import com.cybersicilian.exile_legends.folk.WordHooks;
+import com.cybersicilian.exile_legends.realm.RealmLore;
 import com.cybersicilian.exile_legends.realm.RealmRumours;
 import com.cybersicilian.exile_legends.reeve.Ask;
 import com.cybersicilian.exile_legends.reeve.ReeveData;
@@ -39,6 +40,7 @@ import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Consumer;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
@@ -188,8 +190,13 @@ public final class TalkActions {
     /** Word of the nearest other town in this dimension, by how its people feel. */
     private static void news(Ctx c) {
         if (tale(c)) return;
-        Optional<Component> rumour = RealmRumours.tell(c.player(), c.found().town().center,
-                c.target().getUUID().getLeastSignificantBits());   // the world turn's news, pinned once heard (#1423)
+        long teller = c.target().getUUID().getLeastSignificantBits();
+        BlockPos at = c.found().town().center;
+        // The world turn's news, pinned once heard (#1423); else the world's old stories (#1658): what folk say of
+        // the lord of these lands, or a story of a place near, by turns from one teller to the next.
+        Optional<Component> rumour = RealmRumours.tell(c.player(), at, teller)
+                .or(() -> (teller & 1) == 0 ? RealmLore.talk(c.player(), at).or(() -> RealmRumours.story(c.player(), at, teller))
+                        : RealmRumours.story(c.player(), at, teller).or(() -> RealmLore.talk(c.player(), at)));
         if (rumour.isPresent()) {
             c.voice().accept(rumour.get());
             return;

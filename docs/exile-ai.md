@@ -321,6 +321,30 @@ After the history, before the first player arrives, and then ahead of the player
 All of it is **story facts**: typed, citing the realm events they rest on, marked as from the director or the
 writer, and saved with the world.
 
+**Built ([#1658](https://github.com/cybersicilian/exilecraft/issues/1658), `story.facts`; in play, not yet seen in a
+world).** `Fleshing.run` makes four kinds of `StoryFact`, each citing the events it rests on and carrying one `Said`
+sentence. `InnerLife` is for every living title-holder or epithet-bearer: want, wound, fear, secret, voice and two
+habits from `Inner`'s closed lists. `FigureFacts` offers only what the figure's events make true (a parent slain, a grudge
+the house holds, a claim on their seat, a plot they hatched and nobody found, an heirloom their house lost), deeds
+before leanings of character. `Picks` picks one question per figure: seeded, or Jev (`Picks.judged`, capped, with the
+seeded pick standing for anything Jev leaves out or answers off the list). `SiteStory` gives who raised a place, how
+it fell and up to three of its dead, with a last page from the latest to die there by more than age. `MinorFigure` is a
+survivor of a place's last sack or raid, or the witness to a figure's murdered kin or a betrayal, named by Peoples.
+`ArtifactEpithet` is the deed of an heirloom's life R9's epithet is drawn from (`Heirlooms.generate` with that one
+deed). A `Said` keeps every name, date and epithet as a slot the ledger fills (`LedgerNames`). `Wording.problems`
+turns down any sentence with a slot it wasn't given, a capitalised word mid-sentence (a name of its own) or a digit,
+and templates pass the same check. `Fleshing.Writer` is the writer's slot (#1656): a sentence that fails the check is
+rejected and the template stands. `FactText` gives how the Chronicle, rumours and talk read each fact. `StoryFactsTest`
+runs three 300-year histories: 49 inner lives, 724 site stories (115 last pages), 172 minor figures and 362 heirloom
+epithets. Every fact cites events in the history, every slot resolves, the same seed gives the same facts, which survive
+a save, an invented name or number is turned down, and Jev's picks stay in the list.
+
+In play (Exile Legends `RealmLore`), right after the history is made, the facts are made off the server thread. They
+go into the Chronicle as `story.*` entries at their places, dated by the latest event they cite: the Chronicle book
+shows them, and the Archive (#1428) will browse them. They are also kept in `LoreData`. When asked for news with none
+fresh, a townsperson tells a story rumour of a place near, or what folk say of the lord of their land (by turns). A
+world made before this has no story facts: the history's events are not kept after it is told.
+
 ## Narrative events each season
 
 After each world turn (R4), the director reads the season's events and the open questlines, and moves the story on:
@@ -547,7 +571,8 @@ wired in.
    writer's invented name is turned down for the template, a live run with keys writes and keeps one questline, and
    a run without keys is clean. [#1656](https://github.com/cybersicilian/exilecraft/issues/1656)
 3. **Fleshing out the world**: figures' inner lives, site stories, minor figures as story facts, artifact epithets.
-   Done when talk, rumours and the Archive read them. [#1658](https://github.com/cybersicilian/exilecraft/issues/1658)
+   Done when talk, rumours and the Archive read them. [#1658](https://github.com/cybersicilian/exilecraft/issues/1658),
+   rules and play wiring landed 2026-12-03 (§ Fleshing out the world, Built); a fresh world's check is left
 4. **Undertakings in play** (Exile Legends): the story ledger, hooks into talk, boards, books and rumours, objectives,
    the Journal spread, atlas pins, party sharing. Done when one undertaking runs start to finish in game by each of
    two endings. [#1660](https://github.com/cybersicilian/exilecraft/issues/1660)

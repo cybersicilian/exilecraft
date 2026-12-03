@@ -63,7 +63,7 @@ public final class Planning {
         }
         if (spots.isEmpty()) return 0;
         PlanBook plans = PlanBook.get(level);
-        return erase ? plans.unplan(spots) : plans.plan(level, spots, block.get());
+        return erase ? plans.unplan(spots) : plans.plan(level, spots, block.get(), player.getUUID());
     }
 
     /** The block an item builds, if it is one the plan table takes ({@link PlanBook#plannable}). */
