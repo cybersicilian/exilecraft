@@ -72,7 +72,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 2026-12-03: **Structure trapdoor floors become wood slabs** ([#1987](https://github.com/cybersicilian/exilecraft/issues/1987)); compiled, not seen. Details in [pack state](docs/handoff/pack-state.md).
 
-2026-12-03: **Travellers row across wide water ([#1968](https://github.com/cybersicilian/exilecraft/issues/1968), [#1985](https://github.com/cybersicilian/exilecraft/issues/1985); both GameTests pass, not seen in a client).** Legends `roads/Ferry`: a walker in water with water 8 blocks on along its route puts a spruce boat in, rows the route and steps ashore where land is 3 blocks ahead; the boat goes with it, and one saved with a chunk is refused on load. So a traveller on a sea lane ([#1950](https://github.com/cybersicilian/exilecraft/issues/1950)) is never seen swimming open water; water under about 8 blocks wide is still waded. `FerryGameTest` rows a peddler across a walled crossing and sets one down on open water (f27836cd).
+2026-12-03: **Travellers row across wide water** ([#1968](https://github.com/cybersicilian/exilecraft/issues/1968), [#1985](https://github.com/cybersicilian/exilecraft/issues/1985)); both GameTests pass, not seen in a client. [Details](docs/handoff/pack-state/114-ferry-2026-12-03.md).
 
 2026-12-03: **Character checks remain unobserved**: #1645 closed with individual follow-ups [#1978](https://github.com/cybersicilian/exilecraft/issues/1978)–[#1984](https://github.com/cybersicilian/exilecraft/issues/1984). Sandbox denied the Gradle wrapper lock; isolated-cache retry produced no client. Run all seven through the shared slot with access to its locks.
 
