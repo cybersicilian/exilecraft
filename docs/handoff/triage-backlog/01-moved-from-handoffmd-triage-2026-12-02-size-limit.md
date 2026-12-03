@@ -1,5 +1,11 @@
 [← Triage backlog (index)](../triage-backlog.md)
 
+## Moved from HANDOFF.md Triage (2026-12-03, realm roads)
+
+- Agents (one game slot): [#1737](https://github.com/cybersicilian/exilecraft/issues/1737) small: look at the card rack and the tally board in a client, with [#1874](https://github.com/cybersicilian/exilecraft/issues/1874)'s search, slip and shared view (two players); done when each check on both issues is seen or has its own issue.
+- Agents (one game slot): [#740](https://github.com/cybersicilian/exilecraft/issues/740) small: run the skills tour (`-PlensTour=skills -PlensMods=exile-core`), look at the icons and fix what is off; done when the Growth page, the skill list, a skill's page and its hovers are seen.
+- Agents (one game slot): [#1799](https://github.com/cybersicilian/exilecraft/issues/1799) small: die as a built-look character and look at each surface; done when its boxes are ticked.
+
 ## Moved from HANDOFF.md Triage (2026-12-03, crime)
 
 - Human (Ian): [#1882](https://github.com/cybersicilian/exilecraft/issues/1882) small: keep or hide Cosmonautics' overworld stars and nebula, drawn over CelesTech's sky.

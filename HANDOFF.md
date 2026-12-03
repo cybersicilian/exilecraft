@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-03 08:04 MST, by local-agent-mode-eng-journal: Commanding, the Command Post's skill (#1951): a niche skill under Combat's Warfare group, trained by hostiles and raiders felled by units under your orders (Order.by). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-03 08:06 MST, by local-agent-mode-eng-journal: Realm roads (17ac6d88, #1948): a realm's towns are joined by roads that feed the capital above them. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2026-12-03: **Realm roads: a realm's towns are joined, feeding the capital above them ([#1948](https://github.com/cybersicilian/exilecraft/issues/1948), 17ac6d88); compiled, not seen.** `world/FeederTree` in `libs/exile-rules`, Commons `TownLinks` realm roads, Legends `realm/RealmRoads`; [realms.md](docs/realms.md) R3. Left: [#1949](https://github.com/cybersicilian/exilecraft/issues/1949), [#1950](https://github.com/cybersicilian/exilecraft/issues/1950).
+
 2026-12-03: **Commanding, the Command Post's skill ([#1951](https://github.com/cybersicilian/exilecraft/issues/1951)); compiled, not seen.** A niche skill under Combat's Warfare group, trained by foes felled by units under your orders. Its unlocks, perks and bonuses act through Command's `skill/Commanding`; design in [skills-niche-10.md](docs/progression/skills-niche-10.md). Left: Read the Raid's call in the alarm lane's `post/Readout`, and running `CommandingGameTest`.
 
 2026-12-03: **The raider roles' answers are built: barbed coping, the listening drum, the bound chest ([#1907](https://github.com/cybersicilian/exilecraft/issues/1907), [#556](https://github.com/cybersicilian/exilecraft/issues/556)); compiled, GameTests written, not run.** docs/invasions-and-defense.md § New pieces says what each does.
@@ -94,10 +96,7 @@ Earlier current-state details are in [the 2 December archive](docs/handoff/pack-
 - Agents (one game slot): [#1858](https://github.com/cybersicilian/exilecraft/issues/1858) small: one client look at the wheelbarrow (push, tip, per-wood paint) and a town yard with townsfolk wheeling barrows; done when its seven steps are seen.
 - Agents (one game slot): [#1751](https://github.com/cybersicilian/exilecraft/issues/1751) small: see the levels and the room sketch on the Home page (home tour stops levels to turned), then a showing from the talk box; done when its boxes are ticked.
 - Agents (one game slot): [#1760](https://github.com/cybersicilian/exilecraft/issues/1760) and #1761 small: look at each in a client; done when their checks are seen.
-- Agents (one game slot): [#1799](https://github.com/cybersicilian/exilecraft/issues/1799) small: die as a built-look character and look at each surface; done when its boxes are ticked.
 - Agents (one game slot): [#1645](https://github.com/cybersicilian/exilecraft/issues/1645) small: boot the sleepers and the BG3-style sheet (#1704); done when its checks are seen. NPC look checks are #1850–#1857 above.
-- Agents (one game slot): [#740](https://github.com/cybersicilian/exilecraft/issues/740) small: run the skills tour (`-PlensTour=skills -PlensMods=exile-core`), look at the icons and fix what is off; done when the Growth page, the skill list, a skill's page and its hovers are seen.
-- Agents (one game slot): [#1737](https://github.com/cybersicilian/exilecraft/issues/1737) small: look at the card rack and the tally board in a client, with [#1874](https://github.com/cybersicilian/exilecraft/issues/1874)'s search, slip and shared view (two players); done when each check on both issues is seen or has its own issue.
 - Agents: [#1811](https://github.com/cybersicilian/exilecraft/issues/1811) small (boots as HANDOFF allows): see the marks (Angler, Builder, reeve, shops) change in a client, and the two-column talk box ([#1810](https://github.com/cybersicilian/exilecraft/issues/1810)); done when both are seen right.
 - Agents (one game slot): [#1943](https://github.com/cybersicilian/exilecraft/issues/1943) small: see the Hearth and Kaplan's Keep in a new world's Core; done when the issue's boxes are ticked.
 - Agents: [#1942](https://github.com/cybersicilian/exilecraft/issues/1942) large: build Kaplan's fight in Exile Frontier per docs/bosses/23-kaplan.md; done when the plan's GameTests pass and he is on the Reckoning Board.
@@ -270,9 +269,7 @@ Older backlog (8 GB and performance, Lantern, pruning, Wake Hall, factory and po
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-03 08:03 MST** · local-agent-mode-eng-journal · `h-74cf93` — The raider roles' answers are built in Exile Core (3f450709): barbed coping (Act 2) cuts climbers down and reads as a lip in WallSurvey; the listening drum (Act 3) hears sappers dig within 24 blocks, points at the dig and gives redstone to ring the alarm bell… **Next:** #1907: run DefenceAnswersGameTest, ListeningDrumGameTest and WallSurveyGameTest with #1938's RoleGameTest; close #1907 when they pass.
-- **2026-12-03 08:02 MST** · local-agent-mode-eng-journal · `h-52a6ac` — Crime is whole in town and above it (bfac1403, #1427). **Next:** #1947: run DungeonGameTest, HunterGameTest and the crime session's GameTests in the GameTest slot, then the client checks (warrants, the dungeon, hunters, stars). **Issues:** opened #1947; closed #1872.
-- **2026-12-03 08:04 MST** · local-agent-mode-eng-journal · `h-37251e` — Commanding, the Command Post's skill (#1951): a niche skill under Combat's Warfare group, trained by hostiles and raiders felled by units under your orders (Order.by). **Next:** #1951: the alarm lane adds `Commanding.readsRaid(level, player)` around v.aims() in post/Readout.view; run CommandingGameTest in the GameTest slot; switch Commanding.raider to Defences.invader once p… **Issues:** opened #1951.
+- **2026-12-03 08:06 MST** · local-agent-mode-eng-journal · `h-d4eab0` — Realm roads (17ac6d88, #1948): a realm's towns are joined by roads that feed the capital above them. **Next:** #1949: the history's Places step (Java and Rust) lays road sites from each seat to its liege's. **Issues:** opened #1948, #1949, #1950; closed #1948.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
