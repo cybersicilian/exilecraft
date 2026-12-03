@@ -47,7 +47,7 @@
       "required": true,
       "icon": "create:precision_mechanism",
       "title": "Precision Mechanism",
-      "description": "Gold ore lies at y 32 and below. Press gold ingots into sheets, then on a depot or belt have deployers add a cogwheel, a large cogwheel and an iron nugget, round and round.",
+      "description": "Gold ore lies at y 32 and below. Press gold ingots into sheets; on a depot, deployers add a cogwheel, a large cogwheel and an iron nugget, round and round. A deployer's tube is glass pane, copper wire, iron sheet.",
       "criteria": [
         {
           "kind": "have",
@@ -97,7 +97,7 @@
       "required": true,
       "icon": "create:mechanical_arm",
       "title": "Mechanical Arm",
-      "description": "Make one at the Workbench from brass sheets and casings, an electron tube (polished rose quartz on an iron sheet) and a precision mechanism. Click its pick-up and drop-off spots before placing it.",
+      "description": "Make one at the Workbench from brass sheets and casings, an electron tube (glass pane, copper wire, iron sheet) and a precision mechanism. Click its pick-up and drop-off spots before placing it.",
       "criteria": [
         {
           "kind": "hint",

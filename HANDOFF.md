@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-03 07:13 MST, by local-agent-mode-eng-journal: Read the Acts 0-3 Wayfinder path as a player against the pack's recipes. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-03 07:20 MST, by local-agent-mode-eng-journal: The electron tube has an Act 2 recipe: glass pane over copper wire over an iron sheet at the Workbench (Engineering 10). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,7 +64,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-2026-12-03: **Acts 0-3 advancements walked in game, read as a player; not yet seen in a client ([#1251](https://github.com/cybersicilian/exilecraft/issues/1251)).** `FrontierWayfinderGameTest` follows the Wayfinder through Acts 0-3 and every node shows; the steps now say where their tools and materials come from (`docs/progression/acts/acts-1-3.md` § Read as a player). Open: the electron tube under Act 2-3 steps ([#1896](https://github.com/cybersicilian/exilecraft/issues/1896)). The client look is Ian's ("No running the client").
+2026-12-03: **Acts 0-3 advancements walked in game, read as a player; not yet seen in a client ([#1251](https://github.com/cybersicilian/exilecraft/issues/1251)).** `FrontierWayfinderGameTest` follows the Wayfinder through Acts 0-3 and every node shows; the steps now say where their tools and materials come from (`docs/progression/acts/acts-1-3.md` § Read as a player). The electron tube has an Act 2 recipe (glass pane, copper wire, iron sheet), so Acts 2-3 can be made in order ([#1896](https://github.com/cybersicilian/exilecraft/issues/1896)). The client look is Ian's ("No running the client").
 
 2026-12-03: #1745 was split into seven client-acceptance issues, [#1931](https://github.com/cybersicilian/exilecraft/issues/1931)–[#1937](https://github.com/cybersicilian/exilecraft/issues/1937). No checks were observed: this session's sandbox denied the Gradle wrapper lock before launch, and no Minecraft window was available.
 
@@ -137,7 +137,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - Command Post as the town's seat ([plan](docs/plans/command-post-rts.md)): [#1921](https://github.com/cybersicilian/exilecraft/issues/1921) plan pieces with states, [#1922](https://github.com/cybersicilian/exilecraft/issues/1922) alarm states and rally point, [#1923](https://github.com/cybersicilian/exilecraft/issues/1923) guard posts and patrols, [#1924](https://github.com/cybersicilian/exilecraft/issues/1924) turret cards, [#1925](https://github.com/cybersicilian/exilecraft/issues/1925) buildings as plans and tier features, [#1926](https://github.com/cybersicilian/exilecraft/issues/1926) trade orders; the town page is on #753.
 - [#1251](https://github.com/cybersicilian/exilecraft/issues/1251) Acts 0-3 made guiding (2 Dec): see the tree's +/x checklist, earn Landfall through Charcoal, Inlay and Clay, and see the Tolling Ring drop Bellbronze in a client.
 - [#1895](https://github.com/cybersicilian/exilecraft/issues/1895) Acts 4-10 and the trade tabs still need plain how-to descriptions and `say` checklist lines.
-- [#1896](https://github.com/cybersicilian/exilecraft/issues/1896) Electron tubes need Act 4 rose quartz: Act 1's crushing and concrete are optional, and Act 2's Precision Mechanism and Arm and Act 3's Computer can't be made in their act until a tube route is decided.
+- [#1896](https://github.com/cybersicilian/exilecraft/issues/1896) Crushing wheels come from the mechanical crafter (Act 2), so Act 1's crushing and concrete are optional; the electron tube's Act 2 road (glass, copper wire, iron sheet) is in.
 - [#1897](https://github.com/cybersicilian/exilecraft/issues/1897) The Grove of Einhar (privileged place round the Foundry, its biome and five pieces) is not yet seen in a client; its GameTest has not run.
 - [#1891](https://github.com/cybersicilian/exilecraft/issues/1891) The Foundry's vibrancy pass and its three modelled blocks are not yet seen in a client.
 - [#1892](https://github.com/cybersicilian/exilecraft/issues/1892) The Foundry's lore contradicts itself (the Descent's destination, how it sank, how long sealed, the Keeper's colour).
@@ -268,7 +268,7 @@ Older backlog (8 GB and performance, Lantern, pruning, Wake Hall, factory and po
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-03 07:13 MST** · local-agent-mode-eng-journal · `h-074ec8` — Read the Acts 0-3 Wayfinder path as a player against the pack's recipes. **Next:** #1896: an Act 1-2 route to the electron tube (or earlier rose quartz); until then Act 2's Precision Mechanism and Arm and Act 3's Computer can't be made in their act.
+- **2026-12-03 07:20 MST** · local-agent-mode-eng-journal · `h-d700b2` — The electron tube has an Act 2 recipe: glass pane over copper wire over an iron sheet at the Workbench (Engineering 10). **Next:** #1251: Ian's client look in the playtest once it runs this commit or later.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.

@@ -32156,14 +32156,14 @@
   "ledger": {
    "rows": 23881,
    "byChange": {
-    "keep": 11041,
+    "keep": 11040,
     "loot": 529,
     "cut": 5624,
     "hide": 2330,
     "hook": 554,
     "merge": 952,
     "retag": 50,
-    "recipe": 1712,
+    "recipe": 1713,
     "config": 86,
     "gate": 837,
     "worldgen": 166
@@ -32185,9 +32185,9 @@
     "2": {
      "loot": 67,
      "merge": 87,
-     "keep": 1176,
+     "keep": 1175,
      "hook": 38,
-     "recipe": 118,
+     "recipe": 119,
      "hide": 38,
      "worldgen": 19,
      "config": 13,

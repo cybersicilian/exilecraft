@@ -3009,7 +3009,7 @@
 ["create-core","create:rose_quartz_tiles","","block",4,"Rose quartz","keep","construction","22","exile:masonry_table",""],
 ["create-core","create:small_rose_quartz_tiles","","block",4,"Rose quartz","keep","construction","22","exile:masonry_table",""],
 ["create-core","create:rose_quartz_lamp","","block",4,"Rose quartz, zinc, redstone","keep","engineering","22","exile:workbench",""],
-["create-core","create:electron_tube","","item",2,"Polished rose quartz and iron sheet","keep","engineering","10","exile:workbench",""],
+["create-core","create:electron_tube","","item",2,"Glass pane, copper wire and iron sheet; or polished rose quartz (Act 4) and iron sheet","recipe","engineering","10","exile:workbench",""],
 ["create-core","create:transmitter","","item",1,"Copper sheet, lightning rod, redstone","keep","engineering","5","exile:workbench",""],
 ["create-core","create:precision_mechanism","","item",2,"Sequenced assembly on gold sheet (gold is Act 2)","keep","engineering","10","create:deployer",""],
 ["create-core","create:incomplete_precision_mechanism","","item",2,"Sequenced assembly","keep","engineering","10","create:deployer",""],

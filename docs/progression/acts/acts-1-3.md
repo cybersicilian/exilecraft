@@ -138,5 +138,6 @@ taught it:
   Blaze Burner (4 iron sheets round a campfire, then a coal block) for brass; the Retort, Arcane Cloth and Arcana Bench
   for Act 2's chemistry and magic; tin's depth, the treated-wood posts, the mana pool's Endoflame and where the Verdigris
   Wilds lie in Act 3. Market Day asks for one trade, not "a lot".
-- **Still open:** the electron tube (polished rose quartz, Act 4 at Engineering 22) sits under Act 2's Precision
-  Mechanism (deployers), Mechanical Arm and Act 3's Computer, as it does under Act 1's crushing wheels (#1896).
+- **The electron tube** took polished rose quartz (Act 4, Engineering 22), which put Act 2's Precision Mechanism
+  (deployers), Mechanical Arm and Act 3's Computer out of reach in their act. It now has an Act 2 road, glass pane over
+  copper wire over an iron sheet (DESIGN-CALLS § The electron tube has an Act 2 road, #1896).

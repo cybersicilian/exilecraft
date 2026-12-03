@@ -6147,3 +6147,17 @@ Defaults taken (README rule 10). Ian kept both of his (1 and 7) on 2 Dec: "Keep 
    were.
 8. New worlds only, as for the Foundry: an existing world keeps its centre (the name and tag work there at once, the
    biome only in chunks not yet generated).
+
+## The electron tube has an Act 2 road: glass, copper wire, an iron sheet ([#1896](https://github.com/cybersicilian/exilecraft/issues/1896), 2026-12-03)
+
+1. **Glass pane over copper wire over an iron sheet** makes an electron tube at the Workbench (Engineering 10, Act 2, as
+   the ledger already paced the tube): `datapacks/exile-progression/data/create/recipe/crafting/materials/electron_tube_from_glass.json`.
+   Every part is made by Act 1 (copper wire from the rolling mill, sheets from the press).
+2. **Why:** the tube's only recipe took polished rose quartz, which the ledger paces to Act 4 at Engineering 22, so three
+   required Wayfinder steps could not be made in their act: Act 2's Precision Mechanism (its deployers), Mechanical Arm
+   and Act 3's Computer. Precision Mechanism roots Act 2's Create strand, so making those nodes optional would have
+   emptied the act.
+3. **Rose quartz keeps its role** (Quick Cast spell gem, Act 4, [gems.md](gems.md)); Create's rose-quartz tube recipe
+   stays as a second road for whoever has it. A vacuum tube is glass round a metal filament, so the new road reads true.
+4. **Not changed:** the deployer and the mechanical crafter keep their ledger acts, so Act 1's crushing and concrete stay
+   optional (the rest of #1896).
