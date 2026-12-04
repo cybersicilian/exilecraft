@@ -1013,6 +1013,8 @@ toward perks this player hasn't seen; perks need icons; skill level passively af
    as seen.
 8. **The Ledger shows only what you know:** found skills, the unlocks reached ("More comes with practice" when one
    is left), perks and feats kept or glimpsed (dealt and passed over), and a ✧ on a card nobody here has kept.
+   Since 2026-12-04 (Ian: "Locked perks should be silhouetted and show what level") a found skill's page shows all its
+   perks, a row per branch; one not yet dealt is a silhouette over the level it needs, its name hidden.
 9. **Icons:** stand-in vanilla items at first; since 2026-12-02 every skill, perk, unlock, bonus and boon has a drawn
    icon of its own (`tools/skills/skill_icons.py`, #740) and there are no stand-ins.
 10. **Passive level effects** (`skills/SkillPassives`): a fractional bonus is a chance of one more, never a

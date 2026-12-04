@@ -117,6 +117,19 @@ public final class LedgerInk {
     /** A perk ({@code <skill>.<node>}) or a boon. */
     public static void perk(GuiGraphics g, String id, int x, int y) { icon(g, "perk/" + id.replace('.', '/'), x, y); }
 
+    /**
+     * A perk not found yet: its icon's shape in flat dark ink, none of its colours. One still without its own sprite
+     * shows its skill's shape instead.
+     */
+    static void silhouette(GuiGraphics g, String id, int x, int y) {
+        String path = "perk/" + id.replace('.', '/');
+        if (!has(ResourceLocation.fromNamespaceAndPath("exile_core", path))) path = "ledger/skill/" + id.substring(0, Math.max(0, id.indexOf('.')));
+        RenderSystem.enableBlend();
+        g.setColor(0.10f, 0.07f, 0.04f, 0.6f);
+        icon(g, path, x, y);
+        g.setColor(1f, 1f, 1f, 1f);
+    }
+
     static void unlock(GuiGraphics g, Skill skill, int level, int x, int y) { icon(g, "unlock/" + skill.id() + "/" + level, x, y); }
 
     /** A skill's bonus, by its stat ({@code <skill>.<stat>}). */

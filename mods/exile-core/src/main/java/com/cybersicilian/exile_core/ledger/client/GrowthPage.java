@@ -197,7 +197,7 @@ final class GrowthPage {
         lines(rows, tr("feats"), null, c.view().feats().stream().map(f -> new Held(f.id(), f.name(), f.text(), f.taken())).toList(), perLine);
         for (LedgerView.SkillPage p : c.view().skills()) {
             lines(rows, SkillPages.skillName(p.skill()), p.skill(),
-                    p.perks().stream().map(l -> new Held(l.id(), l.name(), l.text(), l.taken())).toList(), perLine);
+                    p.perks().stream().filter(LedgerView.PerkLine::known).map(l -> new Held(l.id(), l.name(), l.text(), l.taken())).toList(), perLine);
         }
         return rows;
     }

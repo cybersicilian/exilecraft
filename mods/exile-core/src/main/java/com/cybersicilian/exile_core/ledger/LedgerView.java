@@ -38,8 +38,9 @@ import net.minecraft.server.level.ServerPlayer;
 /**
  * Everything the Ledger's pages show, read on the server and sent whole when the book opens (and again after each
  * choice made in it). Plain records so the client screen never touches server tables. Discovery first (Ian,
- * 2026-11-29): only skills the player has trained are written, only the perks and feats they took or were dealt,
- * and only the unlocks already reached; the perk trees themselves never leave the server.
+ * 2026-11-29): only skills the player has trained are written, only the feats they took or were dealt, and only the
+ * unlocks already reached. A trained skill's perks are all written (Ian, 2026-12-04: "Locked perks should be
+ * silhouetted and show what level"), but a perk's name and text only once it was taken or dealt.
  */
 public record LedgerView(Self character, List<Card> offer, List<SkillPage> skills, List<FeatLine> feats,
                          List<BackgroundLine> backgrounds, Meals meals, List<LedgerNotes.Note> notes,
@@ -65,8 +66,13 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
         public boolean attribute() { return "attribute".equals(kind); }
     }
 
-    /** A perk the player took, or was dealt and passed over (glimpsed). */
-    public record PerkLine(String id, String name, String text, boolean taken) {}
+    /**
+     * One of a skill's perks. known: taken, or dealt and passed over (glimpsed); a perk not known comes without its
+     * name and text and is drawn as a silhouette. branch: the row it sits in. level: the skill level it needs.
+     * open: not known yet, but a level-up may deal it now (its level reached, the perk before it taken).
+     */
+    public record PerkLine(String id, String name, String text, boolean taken, boolean known, String branch, int level,
+                           boolean open) {}
 
     /**
      * over and group: the superskill it nests under (null for none, or a superskill itself) and its group's name there.
@@ -227,9 +233,15 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
                 k.put("unlocks", unlocks);
                 ListTag perks = new ListTag();
                 for (Perks.Node n : def.constellation().nodes()) {
+                    if (n.isRoot()) continue;   // the skill itself, never dealt
                     boolean taken = p.has(n.id());
-                    if (!taken && !p.seen().contains(new Draft.Card(Draft.Kind.PERK, n.id()).key())) continue;
-                    perks.add(line(n.id(), n.name(), n.text(), taken));
+                    boolean known = taken || p.seen().contains(new Draft.Card(Draft.Kind.PERK, n.id()).key());
+                    CompoundTag pt = known ? line(n.id(), n.name(), n.text(), taken) : line(n.id(), "", "", false);
+                    pt.putBoolean("known", known);
+                    pt.putString("branch", n.branch());
+                    pt.putInt("level", n.level());
+                    if (!known) pt.putBoolean("open", Perks.eligible(n, lvl, p.perks()));
+                    perks.add(pt);
                 }
                 k.put("perks", perks);
             });
@@ -426,7 +438,8 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
             ListTag pl = k.getList("perks", Tag.TAG_COMPOUND);
             for (int j = 0; j < pl.size(); j++) {
                 CompoundTag pt = pl.getCompound(j);
-                perks.add(new PerkLine(pt.getString("id"), pt.getString("name"), pt.getString("text"), pt.getBoolean("taken")));
+                perks.add(new PerkLine(pt.getString("id"), pt.getString("name"), pt.getString("text"), pt.getBoolean("taken"),
+                        pt.getBoolean("known"), pt.getString("branch"), pt.getInt("level"), pt.getBoolean("open")));
             }
             skills.add(new SkillPage(s, over, k.getString("group"), k.getInt("level"), k.getLong("xp"), k.getLong("from"), k.getLong("to"),
                     k.getInt("legendary"), k.getBoolean("can_legendary"), k.getString("trained_by"),
