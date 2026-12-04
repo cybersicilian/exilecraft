@@ -1,0 +1,121 @@
+# back: a conlang into English, by a hand-written transformer
+
+Ian, 2026-12-03: "alright, can we write a translator that goes the other way?" and "I should like this to again, be
+general for my conlang construction".
+
+This is the reverse of `conlang.py`'s compiler. Give it any spec the compiler takes (a vocabulary list, a `.csv`,
+a `.json`, or `urun`) and it writes a transformer that reads that language back into English. **Every weight is
+written by the program from the spec's grammar lines.** Nothing is trained or fitted. The spec's grammar decides,
+for example, which way a modifier looks for its noun, where a clause ends, and which case marks an object.
+
+Translate a sentence back into English:
+
+```bash
+python3 tools/conlang/back/reverse.py examples/tazhri.txt "Ta mak rhun ath dovar mor keli."
+```
+
+Round-trip the spec's `[examples]`:
+
+```bash
+python3 tools/conlang/back/reverse.py examples/tazhri.txt --check
+```
+
+Round-trip any English lines (one per line, or a fixtures `.json`):
+
+```bash
+python3 tools/conlang/back/reverse.py urun --check tools/urun/wsp/cases/practice.txt
+```
+
+See what every attention head picked:
+
+```bash
+python3 tools/conlang/back/reverse.py urun --explain "Einhar teru sel ruk marut piraka."
+```
+
+Save the weights and print their SHA-256:
+
+```bash
+python3 tools/conlang/back/reverse.py urun --save /tmp/urun-back.npz
+```
+
+Run these from `tools/conlang/`, or give the spec's full path.
+
+## The check: a round trip
+
+A conlang sentence has many English readings. Urun drops articles, so "the oak" and "an oak" are the same word.
+So the check does not compare against a reference English sentence:
+
+1. Take an English line.
+2. Put it into the language with the forward network.
+3. Read that back into English with this network.
+4. Put the result into the language again.
+
+The line passes when step 4 gives exactly the sentence from step 2. The printed `back:` line shows the English, so
+a reader can judge it too.
+
+## How it works
+
+The analyser (`analyse.py`) and the English speller (`english_out.py`) stay outside the weights. Everything between
+them is in the weights.
+
+- **Analyser.** It reads each word back into its root and endings by asking the language's own speller
+  (`words.inflect`) which root and endings spell the word, so it can never disagree with the forward direction.
+  It also does the following:
+  - folds particles (`ta+`, `+x`) onto their word;
+  - reads number words as figures;
+  - puts fixed names and unknown words into slots;
+  - keeps a word's readings together when the language spells two roots the same way (Urun "marut" is great-ACC
+    or chestnut-ACC), so the network can pick by context.
+- **Speller.** It spells the English: irregular forms, plurals, "does" or "do", "was" or "were".
+
+The network has seven parts:
+
+| Block | Heads (what each attends to) | MLP (what it writes) |
+| --- | --- | --- |
+| A | previous token; next token | readings: is "kur" the noun "fire" or the verb "burn"? An adjective after a noun, or a noun of its own ("in the deep")? The verb group. |
+| B | neighbours' readings; a verb before or after; the nearest noun on each side | clause cuts (a conjunction with a verb on each side; the end of the verb group in a verb-last language, its start in a verb-first one); each modifier's noun, looked for on the side the spec's `np` template puts it; dates ("year 59") |
+| C | the clause opener; on each noun, what its phrase holds (the case on its bearer, an adposition, a determiner, an owner, a count, adjectives, a date) | the phrase's role from its case |
+| D | members read their noun; a bare phrase earlier or later in the clause; the clause's verb, copula, modal and question; the clause opener | subject, object or place (bare phrases in the order the spec says S and O come); a place said before the subject; agreement |
+| E | a member reads its noun's role, a word under "of" its owner's; the clause's subject; whether the clause has a complement | a predicate adjective ("the hall was not empty"); English zones; the word that opens each phrase in English, which takes the case's preposition, "the", a question's auxiliary and a comma; verb forms and auxiliaries ("did not cut", "will plant", "is cut"); the English lemma for the chosen reading; the sort key |
+| F | `keys.block_f` with English as the target spec | rank |
+| decoder | output position t reads the word ranked t | lemma, form, agreement, auxiliary, "not", preposition, article, date |
+
+English is a spec like any other here: order SVOX; noun phrase det owner num adj N of; prepositions; verb group
+mod cop V. So word order comes from the forward compiler's own `keys.key_table`, and only the reading side is new.
+
+**Size.** For Urun, d_model is 3,379 and there are 51.5 million float32 weights. For Tazhri, d_model is 2,658 and
+there are 34.9 million. Almost all of them are zero. The weights are rebuilt from the spec on every run, and none
+are stored in the repository.
+
+## Results (2026-12-04)
+
+Pass means the round trip is exact.
+
+| Set | Round trips | Role |
+| --- | --- | --- |
+| Tazhri `[examples]` | 10/10 | practice |
+| Urun `tools/urun/wsp/cases/practice*.txt` | 32/35 | practice |
+| Urun `tools/urun/tests/fixtures.json` | 20/22 | practice |
+| **Urun `cases/heldout-urun.txt`** | **11/12** | held out: frozen before any weight was written (sha256 `5d06df5a…`), scored once on the frozen weights (`fbd20ebc…`) |
+| **Tazhri `cases/heldout-tazhri.txt`** | **8/8** | held out: frozen the same way (sha256 `04099779…`, weights `eee773b0…`) |
+
+The held-out miss was a bug, not a missing construction. The analyser named the future copula `cop_future` while
+the network reads `cop_fut`, so "The hall will be empty." came back without "will". It was fixed after scoring, and
+the practice sets were rechecked with no regressions. Both held-out sets are now spent: write fresh ones before the
+next round.
+
+## What it doesn't do (yet)
+
+These are tracked in [#2158](https://github.com/cybersicilian/exilecraft/issues/2158).
+
+- **That-clauses and reported speech**, participle phrases ("bells not yet cast", "left the cant uncut"),
+  infinitives, and "Here lies X, …" with apposition.
+- **"There is a grave under the oak"**: a subject after a place in a verbless clause.
+- **A name as an owner without a genitive ending** (Urun "Einhar ruk", Einhar's oak).
+- **Coordinated noun phrases with one shared case.** The words come back right, but only when the round trip
+  doesn't depend on the case.
+- **Word choice where a root has several English words.** It takes the lexicon's first: Urun *teru* comes back as
+  "way" rather than "road", *dalo* as "part" rather than "cant". "Went cold" comes back as "cool went", which still
+  round-trips but reads badly.
+- **Coined words.** They come back as `<word>` unless the spec's `coined` table names them.
+- **Size limits.** Sentences longer than 31 words, or with more than 12 names, figures and unknown words.

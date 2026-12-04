@@ -1,0 +1,301 @@
+"""Conlang text in, tokens out, for the reverse network (the language back into English).
+
+Each word is read back into its root and endings by asking the language's own speller (`words.inflect`) which
+root and endings spell it, so the analysis can never disagree with the forward direction. Particles (`+x`, `x+`)
+fold onto the word they belong to, number words into figures, fixed names into slots, and a word the lexicon lacks
+into a slot whose English is looked up among the coined words. Nothing here decides a reading: a root that is a
+noun and a verb stays both, and the network picks."""
+from __future__ import annotations
+
+import itertools
+import re
+from dataclasses import dataclass, field
+from functools import lru_cache
+
+import words as W
+from english import TIME
+from spec import Spec
+
+TENSES = ["none", "past", "fut", "imp"]
+DERIVS = ["none", "ptcp", "adv", "cmp", "sup", "ger", "ord"]
+SEC = {"nouns": "noun", "verbs": "verb", "adjectives": "adj", "adverbs": "adv", "pronouns": "pron",
+       "determiners": "det", "conjunctions": "conj", "prepositions": "adp"}
+# a pronoun root stands for several English words (Urun "ha": he, him, she, her): read it as the first of these
+NOMINATIVE = ["i", "we", "you", "he", "she", "it", "they", "who", "what", "this", "that", "these", "those"]
+POSSESSIVE = ["my", "our", "your", "his", "her", "its", "their", "whose", "mine", "ours", "yours", "hers", "theirs"]
+DEMONSTRATIVE = {"this", "that", "these", "those"}
+PLURAL_PRON = {"we", "you", "they", "these", "those"}
+WH = {"who", "what"}
+NUMBER_MAX = 2000
+CLOSE = ".!?;:"
+WORD = re.compile(r"\u0001\d+\u0001|[^\W\d_]+(?:'[^\W\d_]+)?|\d+|[^\s\w]", re.UNICODE)
+
+
+@dataclass
+class Src:
+    text: str                                         # as written ("" for the BOS)
+    root: str = ""
+    lemmas: dict[str, str] = field(default_factory=dict)  # reading -> English lemma (noun, verb, adj, ...)
+    neg: bool = False
+    pl: bool = False
+    deriv: str = "none"
+    tense: str = "none"
+    case: str = "none"
+    kind: set[str] = field(default_factory=set)       # bos close comma qmark qword cop cop_past cop_fut mod ...
+    slot: int = -1
+    english: str = ""                                 # a slot's English (a name, a figure, a coined word's lemma)
+    value: int | None = None                          # a figure's value
+
+
+@dataclass
+class Reader:
+    spec: Spec
+    roots: dict[str, dict[str, str]]                  # root -> reading -> English lemma
+    particles: dict[str, str]                         # particle word -> "before" | "after"
+    numbers: dict[str, tuple[int, bool]]              # number text -> (value, ordinal)
+    names: dict[str, str]                             # the language's name -> English
+    coined: dict[str, str]                            # coined word -> English lemma
+
+    @classmethod
+    def build(cls, s: Spec) -> "Reader":
+        roots: dict[str, dict[str, str]] = {}
+        for sec, reading in SEC.items():
+            entries = list(s.lex(sec).items())
+            if sec == "pronouns":  # nominatives first, then possessives, then the rest
+                rank = {w: i for i, w in enumerate(NOMINATIVE + POSSESSIVE)}
+                entries.sort(key=lambda e: rank.get(e[0], len(rank)))
+            for eng, word in entries:
+                if word.startswith("@"):
+                    continue
+                for w in word.lower().split():
+                    r = "poss" if sec == "pronouns" and eng in POSSESSIVE else reading
+                    roots.setdefault(w, {}).setdefault(r, eng)
+                    if sec == "pronouns" and eng in DEMONSTRATIVE:  # "these oaks": a demonstrative is a determiner too
+                        roots[w].setdefault("det", eng)
+        g = s.g
+        for k, w in g["copula"].items():  # the network's names: cop_present, cop_past, cop_fut
+            if w:
+                roots.setdefault(w.lower(), {})["cop_" + {"future": "fut"}.get(k, k)] = "be"
+        for k, w in g["modals"].items():
+            if w:
+                roots.setdefault(w.lower(), {})["mod"] = k
+        particles = {}
+        for a in list(g["affixes"].values()) + list(g["cases"].values()):
+            if a.startswith("+"):
+                particles[a[1:].lower()] = "after"
+            elif a.endswith("+"):
+                particles[a[:-1].lower()] = "before"
+        numbers: dict[str, tuple[int, bool]] = {}
+        if g["numbers"].get("digits"):
+            for n in range(NUMBER_MAX, -1, -1):
+                numbers[W.number(s, n).lower()] = (n, False)
+                if g["affixes"].get("ordinal"):
+                    numbers[W.ordinal(s, n).lower()] = (n, True)
+        names = {}
+        for eng, word in sorted(s.names.items(), key=lambda e: (len(e[0]), e[0])):
+            names.setdefault(word, eng)
+        return cls(s, roots, particles, numbers, names, {v.lower(): k for k, v in s.coined.items()})
+
+    # --- one word ------------------------------------------------------------------------------------------------
+    def analyse(self, low: str, folded: tuple[str, ...] = ()) -> tuple | None:
+        """(root, neg, pl, deriv, tense, case) spelling `low` with exactly the particles in `folded`, fewest
+        endings first, then the longest root; None when no root of the language spells it."""
+        return _analyse(self, low, folded)
+
+    def ending_on_name(self, word: str) -> tuple[str, tuple] | None:
+        """A name the lexicon lacks may still take endings ("Einharut"): strip them only where the sandhi shows a
+        join (the link vowel) or the bare stem is a known name."""
+        best = None
+        for k in range(len(word) - 1, 2, -1):
+            stem = word[:k]
+            for combo in _combos(self.spec):
+                if combo[0] or combo[3] != "none":
+                    continue
+                if _spell(self.spec, stem, combo) == word.lower() and combo != (False, False, "none", "none", "none"):
+                    link = self.spec.g["sandhi"].get("link", "")
+                    joined = bool(link) and word.lower()[k:].startswith(link) and stem[-1].lower() not in "aeiouy"
+                    if joined or stem in self.names or stem in self._known_names:
+                        best = best or (stem, combo)
+        return best
+
+    _known_names: set[str] = field(default_factory=set)
+
+
+def _combos(s: Spec) -> list[tuple]:
+    return _combos_cached(tuple(s.cases()))
+
+
+@lru_cache(maxsize=8)
+def _combos_cached(cases: tuple[str, ...]) -> list[tuple]:
+    out = list(itertools.product((False, True), (False, True), DERIVS, TENSES, cases))
+    out.sort(key=lambda c: (c[0] + c[1] + (c[2] != "none") + (c[3] != "none") + (c[4] != "none")))
+    return out
+
+
+def _spell(s: Spec, root: str, combo: tuple, particles: bool = False):
+    neg, pl, deriv, tense, case = combo
+    out = W.inflect(s, root, neg=neg, pl=pl, deriv=deriv, tense=tense, case=case, gloss="\0")
+    stem = next(i for i, (_, gl) in enumerate(out) if "\0" in gl)
+    word = out[stem][0].lower()
+    if particles:
+        return word, tuple(sorted(w.lower() for i, (w, _) in enumerate(out) if i != stem))
+    return word
+
+
+def _analyse(r: Reader, low: str, folded: tuple[str, ...]) -> tuple | None:
+    s = r.spec
+    prefixes = [a[:-1].lower() for a in s.g["affixes"].values() if a.endswith("-") and not a.endswith("+")]
+    stems = [low] + [low[len(p):] for p in prefixes if low.startswith(p) and len(low) > len(p)]
+    cands = {stem[:k] for stem in stems for k in range(1, len(stem) + 1) if stem[:k] in r.roots}
+    want = tuple(sorted(folded))
+    found: list[tuple] = []
+    for root in sorted(cands, key=len, reverse=True):
+        for combo in _combos(s):
+            if _spell(s, root, combo, True) == (low, want):
+                found.append((root, *combo))
+                break
+    if not found:
+        return None
+    least = min(_cost(f[1:]) for f in found)
+    found = [f for f in found if _cost(f[1:]) == least]
+    # equally cheap readings with the same endings are kept together (Urun "marut": great-ACC or chestnut-ACC)
+    return tuple([[f[0] for f in found if f[1:] == found[0][1:]]] + list(found[0][1:]))
+
+
+def _cost(combo: tuple) -> int:
+    neg, pl, deriv, tense, case = combo
+    return neg + pl + (deriv != "none") + (tense != "none") + (case != "none")
+
+
+# --- sentences -----------------------------------------------------------------------------------------------------
+def sentences(r: Reader, text: str, P: int = 32, slots: int = 12) -> list[list[Src]]:
+    """Conlang text to token rows, a BOS first in each."""
+    s = r.spec
+    held: list[str] = []
+
+    def hold(m: re.Match) -> str:
+        held.append(m.group(0))
+        return f"\u0001{len(held) - 1}\u0001"
+
+    keys = sorted(r.names, key=len, reverse=True)
+    if keys:
+        text = re.sub("|".join(r"\b" + re.escape(k) + r"(?=\b|[a-z])" for k in keys), hold, text)
+    r._known_names = {w for w in re.findall(r"\b[A-Z][a-z]+\b", text)}
+    out = []
+    for sent in re.split(r"(?<=[.!?;:])\s+|\n+", text.strip()):
+        if sent.strip():
+            out.append(_sentence(r, sent.strip(), held, P, slots))
+    return out
+
+
+def _sentence(r: Reader, sent: str, held: list[str], P: int, slots: int) -> list[Src]:
+    s, g = r.spec, r.spec.g
+    raw = WORD.findall(sent)
+    q = g["question"]
+    # numbers first (they may be several words), then particles fold onto their host
+    items: list[tuple[str, str, int]] = []  # (text, kind, value)
+    i = 0
+    while i < len(raw):
+        for n in range(min(5, len(raw) - i), 0, -1):
+            cand = " ".join(raw[i:i + n]).lower() if g["numbers"].get("join", " ") else "".join(raw[i:i + n]).lower()
+            if cand in r.numbers and not (n == 1 and cand in r.roots):
+                v, ordn = r.numbers[cand]
+                items.append((" ".join(raw[i:i + n]), "ord" if ordn else "num", v))
+                i += n
+                break
+        else:
+            items.append((raw[i], "", 0))
+            i += 1
+    words_: list[tuple[str, str, int, list[str]]] = []
+    pending: list[str] = []
+    for text, kind, v in items:
+        low = text.lower()
+        if not kind and low in r.particles and low not in r.roots and low != q.get("word"):
+            if r.particles[low] == "before":
+                pending.append(low)
+            elif words_:
+                words_[-1][3].append(low)
+            continue
+        words_.append((text, kind, v, pending))
+        pending = []
+    toks = [Src("", kind={"bos"})]
+    nslot = 0
+    for k, (text, kind, v, parts) in enumerate(words_):
+        t = Src(text)
+        low = text.lower()
+        if kind:
+            t.kind |= {kind, "slot"} | ({"one"} if v == 1 else set())
+            t.value = v
+            t.english = english_number(v, kind == "ord")
+        elif text.startswith("\u0001"):
+            name = held[int(text.strip("\u0001"))]
+            t.kind |= {"name", "slot"}
+            t.english = r.names.get(name, name)
+        elif text in CLOSE or text in ",?":
+            t.kind.add("close" if text in CLOSE or text == "?" else "comma")
+            if text == "?":
+                t.kind.add("qmark")
+            t.root = text
+        elif q.get("word") and low == q["word"].lower():
+            t.kind.add("qword")
+        else:
+            a = r.analyse(low, tuple(parts))
+            if a:
+                t.root = a[0][0]
+                _, t.neg, t.pl, t.deriv, t.tense, t.case = a
+                for root in a[0]:
+                    for reading, lemma in r.roots[root].items():
+                        t.lemmas.setdefault(reading, lemma)
+                if "poss" in t.lemmas and "pron" in t.lemmas and t.lemmas["poss"] == "her":
+                    del t.lemmas["poss"]  # "her" is an object first; a possessive root of its own reads as one
+                for reading in list(t.lemmas):
+                    if reading.startswith("cop_"):
+                        t.kind |= {"cop", reading}
+                    elif reading == "mod":
+                        t.kind |= {"mod", "mod_" + t.lemmas["mod"]}
+                if any(t.lemmas.get(x) in TIME for x in ("noun",)):
+                    t.kind.add("time")
+                pron = t.lemmas.get("pron", "")
+                if pron in PLURAL_PRON:
+                    t.kind.add("plpron")
+                if pron in ("i", "me"):
+                    t.kind.add("p1s")
+                if pron in WH:
+                    t.kind.add("wh")
+                if t.lemmas.get("noun") and r.spec.known("adjectives", t.lemmas["noun"]):
+                    t.kind.add("adjable")
+            elif text[0].isupper():
+                strip = r.ending_on_name(text)
+                stem = strip[0] if strip else text
+                if strip:
+                    t.neg, t.pl, t.deriv, t.tense, t.case = strip[1]
+                t.kind |= {"name", "slot"}
+                t.english = r.names.get(stem, stem)
+            else:
+                t.kind.add("slot")
+                t.english = r.coined.get(low, f"<{text}>")
+                t.lemmas = {"noun": t.english}
+        if "slot" in t.kind:
+            t.slot = nslot
+            nslot += 1
+        toks.append(t)
+    if not toks[-1].kind & {"close"}:
+        toks.append(Src(".", root=".", kind={"close", "synth"}))
+    if len(toks) > P:
+        raise ValueError(f"sentence longer than {P - 1} words: {sent!r}")
+    if nslot > slots:
+        raise ValueError(f"more than {slots} names, figures and unknown words: {sent!r}")
+    return toks
+
+
+SMALL = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
+         "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"]
+SMALL_ORD = ["zeroth", "first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth",
+             "eleventh", "twelfth", "thirteenth", "fourteenth", "fifteenth", "sixteenth", "seventeenth",
+             "eighteenth", "nineteenth", "twentieth"]
+
+
+def english_number(n: int, ordinal: bool) -> str:
+    if n < len(SMALL):
+        return SMALL_ORD[n] if ordinal else SMALL[n]
+    return str(n)
