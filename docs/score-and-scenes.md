@@ -98,8 +98,10 @@ below); **Music** the cue; **After** what the score does next.
 - **A boss's reveal is a Borderlands-style intro** (Ian, 3 Dec 2026: "cinematic bars kinda like a Borderlands
   intro"). Its bars are thick, 12% each, and its card stamps in: the name in capitals, large and tilted, slams in from
   the left on a band of ink across the lower bar's edge, with a flash as it lands; the epithet follows in the bar under
-  it; both slide off at the end (`scene/client/IntroCard`, `"style": "intro"` in the scene file). Kill cams, act cards
-  and every other scene keep the thin bars.
+  it; both slide off at the end (`scene/client/IntroCard`, `"style": "intro"` in the scene file). The picture freezes
+  as the card comes up and runs again when it starts to leave, or after 3 s (Ian: "Yes, add freeze";
+  `scene/client/FreezeFrame`); sounds and the camera run on beneath, so the shot cuts on at the release. Kill cams, act
+  cards and every other scene keep the thin bars.
 - **No narration text.** The letterbox may carry a name (an act, a boss, a place), as the kill cam and act card
   already do. Anyone who speaks speaks in the world: a `Cue.say` bubble. Nothing else is written on screen.
 - **The world keeps running** for a personal scene (as the kill cam's does). Your body stays where it is and is drawn

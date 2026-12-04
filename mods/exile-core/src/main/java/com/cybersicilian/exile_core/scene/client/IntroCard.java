@@ -12,19 +12,27 @@ import net.minecraft.util.Mth;
 /**
  * A boss's intro card, drawn on the thick intro letterbox ({@link Letterbox#INTRO}): its name stamps in large from the
  * left, tilted, on a band of ink breaking over the lower bar's edge, with a flash as it lands; its epithet follows in
- * the bar under it, and both slide off at the end. Names only, as every letterbox caption ({@code
+ * the bar under it, and both slide off at the end. The world freezes as the card comes up ({@link FreezeFrame}) and
+ * runs again when it starts to leave, or after three seconds. Names only, as every letterbox caption ({@code
  * docs/score-and-scenes.md}).
  */
 public final class IntroCard {
     private static final float NAME_SCALE = 3.0F, EPITHET_SCALE = 1.25F, TILT = -4.0F;
     /** Ticks: the band wipes in, the name slams in, the flash fades, the epithet comes up, everything leaves. */
     private static final double WIPE = 3, SLAM = 5, FLASH_AT = 3, FLASH = 4, EPITHET = 4, LEAVE = 6;
+    /** The longest the world stays frozen under a card, in ticks. */
+    private static final double HOLD = 60;
     /** Share of the screen's width left of the card, and the widest the name may run. */
     private static final double LEFT = 0.07, MAX_WIDTH = 0.8;
     private static final int NAME = 0xFFD27A, UNDER = 0xE8DCC0, BAND = 0x6E2414, FLASH_RGB = 0xFFF4E0;
     private static final int BAND_ALPHA = 0xE0, FLASH_ALPHA = 0x50, PAD = 6, SLIDE_OFF = 24;
 
     private IntroCard() {}
+
+    /** Whether the world is frozen {@code age} ticks into a card {@code length} long. */
+    public static boolean holds(double age, double length) {
+        return age >= 0 && age < Math.min(HOLD, length - LEAVE);
+    }
 
     /**
      * Draws the card {@code age} ticks into its {@code length}, over letterbox bars {@code bar} high. The name is set in

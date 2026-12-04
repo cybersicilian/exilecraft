@@ -6658,7 +6658,9 @@ doesn't fit (`scene/client/IntroCard`, docs/score-and-scenes.md):
    the width), tilted 4°, slams in from the left with a small overshoot on a band of dark rust ink, standing across the
    lower bar's edge; a faint warm flash as it lands; the epithet (docs/bosses/epithets.md) comes up in the bar under
    it; both slide off as the card ends. The pack's own gold on ink, no borrowed lettering or paint splashes.
-4. **No freeze frame.** The world keeps moving under the card; a reveal that wants the held shot holds its camera on
-   two equal keys. A true freeze would stop the client's world render, more than the bars need.
+4. **The picture freezes under the card** (Ian: "Yes, add freeze"): as the card comes up, the frame on screen is held
+   (`scene/client/FreezeFrame` copies it aside and draws it back each frame) while sounds, the camera track and the
+   world run on beneath; it lets go when the card starts to leave, or after 3 s, whichever is first, with a cut to
+   wherever the camera has got to. The bars and card stay live over the held frame.
 5. **No new sound.** The stamp lands silent unless the scene puts a hit on the card's beat, so each reveal's sounds
    stay on its music.
