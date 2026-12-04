@@ -5,7 +5,7 @@ perspective from a scene file's camera track (libs/exile-rules CameraTrack's Cat
 intro bars and the card. The close shots must show nothing that gives his size; the wide shot must hold both him and
 the players. Rerun it whenever his kneel or rise changes, and move the keys if a shot loses its subject.
 
-    python3 kaplan_reveal_preview.py SCENE.json OUT_DIR [--rise BEAT] [--fps 6] [--stills]
+    python3 kaplan_reveal_preview.py SCENE.json OUT_DIR [--rise BEAT] [--phase SECONDS] [--fps 6] [--stills]
     python3 kaplan_reveal_preview.py --measure hood,mask,cage,right_hand,axe_head
 Writes keys.png (a frame at every camera key and just before it) and, without --stills, scene.gif. --measure prints
 where those bones are in the scene's frame (blocks: x his right, y up, z toward the players) while he kneels and rises.
@@ -25,6 +25,9 @@ from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+# The skin and its model as bosses.py baked them into Exile Frontier: each face is shaded by its mean colour.
+ASSETS = os.path.join(ROOT, "..", "..", "mods", "exile-frontier", "src", "main", "resources", "assets",
+                      "exile_frontier")
 sys.path.insert(0, ROOT)
 sys.path.insert(0, HERE)
 from geo_grip import Rig, held, sample  # noqa: E402
@@ -107,8 +110,8 @@ def kaplan_frames():
             c.pop("_grip_miss", None)
             clips[name] = c
         pickle.dump(clips, open(cache_file, "wb"))
-    pv = json.load(open(os.path.join(ROOT, "boss_drafts/_preview/kaplan.geo.json")))["minecraft:geometry"][0]
-    tex = np.array(Image.open(os.path.join(ROOT, "boss_drafts/_preview/kaplan.png")).convert("RGBA")).astype(float)
+    pv = json.load(open(os.path.join(ASSETS, "geo/entity/kaplan.geo.json")))["minecraft:geometry"][0]
+    tex = np.array(Image.open(os.path.join(ASSETS, "textures/entity/kaplan.png")).convert("RGBA")).astype(float)
     k = tex.shape[1] / pv["description"]["texture_width"]
     pvb = {b["name"]: b for b in pv["bones"]}
 
@@ -258,7 +261,9 @@ def draw(boxes, cam, look, fov, card=False):
 def main():
     if sys.argv[1] == "--measure":
         boxes, clips = kaplan_frames()
-        for clip, t in (("kneel", 0.0), ("kneel", 2.0), ("rise", 3.1), ("rise", 3.99)):
+        times = [("kneel", clips["kneel"]["length"] * i / 8) for i in range(8)]
+        times += [("rise", 0.0), ("rise", 3.1), ("rise", clips["rise"]["length"] - 0.001)]
+        for clip, t in times:
             ps = boxes.parts(clip, t, set(sys.argv[2].split(",")))
             for n, pts in ps.items():
                 lo, hi = pts.min(0), pts.max(0)
@@ -267,6 +272,8 @@ def main():
     path, out = sys.argv[1], sys.argv[2]
     rise = float(sys.argv[sys.argv.index("--rise") + 1]) if "--rise" in sys.argv else None
     fps = float(sys.argv[sys.argv.index("--fps") + 1]) if "--fps" in sys.argv else 6
+    # where in his kneel loop the scene starts: it has played since he spawned, so every phase must hold
+    phase = float(sys.argv[sys.argv.index("--phase") + 1]) if "--phase" in sys.argv else 0.0
     os.makedirs(out, exist_ok=True)
     spec, unit, keys, length, cards = load_scene(path)
     rise_s = rise * unit if rise is not None else None
@@ -276,9 +283,9 @@ def main():
 
     def him(t):
         if rise_s is None or t < rise_s:
-            clip, ct = "kneel", (t % 4.0)
+            clip, ct = "kneel", (t + phase) % clips["kneel"]["length"]
         else:
-            clip, ct = "rise", min(t - rise_s, 3.999)
+            clip, ct = "rise", min(t - rise_s, clips["rise"]["length"] - 0.001)
         key = (clip, round(ct * 10) / 10)
         if key not in cache:
             cache[key] = boxes(*key)

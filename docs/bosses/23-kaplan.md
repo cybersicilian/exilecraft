@@ -82,7 +82,9 @@ how big he is compared to the player until the camera zooms out to see him sitti
 `kaplan_reveal` runs 17 beats at 80 bpm (about 13 s, intro bars), anchored at him, facing the players:
 - **Beats 0 to 6, three tight shots of him kneeling,** framed so that nothing in them gives his scale: no player, no
   deck, no doorway, nothing but him against the dark. First his clawed fist closed on the haft, seen from below, then
-  the fire cage swinging on its chain from his hood, then the mask in the shadow of the brim, slowly pushed in.
+  his left hand hanging over his raised knee, seen from below with its claws against his shin, then the mask in the
+  shadow of the brim, slowly pushed in. His kneel loops from the moment he spawns, so these shots must hold at any
+  point of it (the preview's `--phase`).
 - **Beats 6 to 10, the pull-out:** the camera pulls back from the mask the whole length of the Span, with the field
   of view opening from 0.38 to 1.1. It ends low at the landing's corner on his left, with the players small in the foreground
   before a giant on one knee, looming over them. It is set to the side because a camera right behind the players
