@@ -51,6 +51,7 @@ final class KaplanAxe {
     void tick(ServerLevel level, @Nullable Player target) {
         if (stuck > 0) {
             if (--stuck == WRENCH) {
+                KaplanBody.cue(him, KaplanBody.Cue.WRENCH);
                 Vec3 at = him.feetAt();
                 level.playSound(null, at.x, at.y, at.z, SoundEvents.ZOMBIE_ATTACK_WOODEN_DOOR, SoundSource.HOSTILE,
                         4.0F, 0.5F);
@@ -66,6 +67,7 @@ final class KaplanAxe {
         }
         swinging = true;
         him.stride().plant(target.getZ() > feet.z);
+        KaplanBody.cue(him, KaplanBody.Cue.PLANT);
         him.windupFor(KaplanStride.PLANT, null, () -> tell(level, target));
     }
 
@@ -80,6 +82,7 @@ final class KaplanAxe {
         dir = dir.lengthSqr() < 1.0E-4 ? new Vec3(0.0, 0.0, 1.0) : dir.normalize();
         Vec3 aim = dir;
         GroundLane lane = new GroundLane(from, from.add(dir.scale(REACH)), HALF, KaplanEntity.FX.get("ember"));
+        KaplanBody.cue(him, KaplanBody.Cue.FELL);
         level.playSound(null, from.x, from.y + KaplanEntity.HEIGHT, from.z, SoundEvents.RAVAGER_ROAR,
                 SoundSource.HOSTILE, 4.0F, 0.4F);
         him.windupFor(TELL, lane, () -> land(level, from, aim));
@@ -90,6 +93,7 @@ final class KaplanAxe {
         if (!him.canAct()) return; // brought low or fallen while it was up: the blow is lost
         stuck = STUCK + WRENCH;
         rest = REST;
+        KaplanBody.cue(him, KaplanBody.Cue.STUCK);
         float damage = (float) (KaplanEntity.BAND * STROKE);
         for (Player p : level.getEntitiesOfClass(Player.class, him.arena().floor(), p -> p.isAlive() && !p.isSpectator())) {
             if (inLane(p.position(), from, dir)) p.hurt(him.damageSources().mobAttack(him), damage);

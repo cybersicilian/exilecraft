@@ -1,0 +1,420 @@
+{
+ "root": {
+  "material": "deepslate",
+  "finish": [
+   "soot",
+   "stitching"
+  ]
+ },
+ "hips": {
+  "material": "deepslate",
+  "finish": [
+   "soot",
+   "stitching"
+  ]
+ },
+ "belt": {
+  "material": "leather",
+  "finish": [
+   "soot",
+   "stitching"
+  ]
+ },
+ "buckle": {
+  "material": "gold"
+ },
+ "skirt_front": {
+  "material": "deepslate",
+  "finish": [
+   "soot",
+   "stitching"
+  ]
+ },
+ "skirt_back": {
+  "material": "deepslate",
+  "finish": [
+   "soot",
+   "stitching"
+  ]
+ },
+ "torso": {
+  "material": "deepslate",
+  "finish": [
+   "soot",
+   "stitching"
+  ]
+ },
+ "mantle": {
+  "material": "deepslate",
+  "finish": [
+   "soot",
+   "stitching"
+  ]
+ },
+ "strap": {
+  "material": "leather",
+  "finish": [
+   "soot",
+   "stitching"
+  ]
+ },
+ "hood": {
+  "material": "slag",
+  "finish": [
+   "soot"
+  ]
+ },
+ "hood_peak": {
+  "material": "slag",
+  "finish": [
+   "soot"
+  ]
+ },
+ "mask": {
+  "material": "fired_clay",
+  "finish": [
+   "soot"
+  ]
+ },
+ "mask_eyes": {
+  "material": "ember",
+  "finish": [
+   "glow"
+  ]
+ },
+ "face": {
+  "material": "ash",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember"
+ },
+ "face_eyes": {
+  "material": "ember",
+  "finish": [
+   "glow"
+  ]
+ },
+ "clamp": {
+  "material": "peat",
+  "finish": [
+   "cracks"
+  ]
+ },
+ "clamp_base": {
+  "material": "peat",
+  "finish": [
+   "cracks"
+  ]
+ },
+ "clamp_mid": {
+  "material": "peat",
+  "finish": [
+   "cracks"
+  ]
+ },
+ "clamp_cap": {
+  "material": "peat",
+  "finish": [
+   "cracks"
+  ]
+ },
+ "clamp_base_turf": {
+  "material": "foliage"
+ },
+ "clamp_mid_turf": {
+  "material": "foliage"
+ },
+ "clamp_cap_turf": {
+  "material": "foliage"
+ },
+ "veil": {
+  "material": "slag",
+  "finish": [
+   "soot"
+  ]
+ },
+ "fire": {
+  "material": "ember",
+  "finish": [
+   "glow",
+   "hot"
+  ]
+ },
+ "axe": {
+  "material": "wood",
+  "finish": [
+   "soot"
+  ]
+ },
+ "axe_fittings": {
+  "material": "iron",
+  "finish": [
+   "soot",
+   "rivets"
+  ]
+ },
+ "axe_head": {
+  "material": "iron",
+  "finish": [
+   "soot"
+  ]
+ },
+ "axe_edge": {
+  "material": "ember",
+  "finish": [
+   "glow",
+   "hot"
+  ]
+ },
+ "axe_beard": {
+  "material": "iron",
+  "finish": [
+   "soot"
+  ]
+ },
+ "hoop_0": {
+  "material": "iron",
+  "finish": [
+   "soot",
+   "rivets"
+  ]
+ },
+ "vent_0": {
+  "material": "blackened_iron",
+  "finish": [
+   "soot"
+  ]
+ },
+ "vent_0_glow": {
+  "material": "ember",
+  "finish": [
+   "glow"
+  ]
+ },
+ "hoop_1": {
+  "material": "iron",
+  "finish": [
+   "soot",
+   "rivets"
+  ]
+ },
+ "vent_1": {
+  "material": "blackened_iron",
+  "finish": [
+   "soot"
+  ]
+ },
+ "vent_1_glow": {
+  "material": "ember",
+  "finish": [
+   "glow"
+  ]
+ },
+ "hoop_2": {
+  "material": "iron",
+  "finish": [
+   "soot",
+   "rivets"
+  ]
+ },
+ "vent_2": {
+  "material": "blackened_iron",
+  "finish": [
+   "soot"
+  ]
+ },
+ "vent_2_glow": {
+  "material": "ember",
+  "finish": [
+   "glow"
+  ]
+ },
+ "skirt_left": {
+  "material": "deepslate",
+  "finish": [
+   "soot",
+   "stitching"
+  ]
+ },
+ "left_thigh": {
+  "material": "deepslate",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember"
+ },
+ "left_knee_band": {
+  "material": "iron",
+  "finish": [
+   "soot",
+   "rivets"
+  ]
+ },
+ "left_shin": {
+  "material": "deepslate",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember"
+ },
+ "left_shin_band": {
+  "material": "iron",
+  "finish": [
+   "soot",
+   "rivets"
+  ]
+ },
+ "left_foot": {
+  "material": "leather",
+  "finish": [
+   "soot",
+   "stitching"
+  ]
+ },
+ "left_toecap": {
+  "material": "iron",
+  "finish": [
+   "soot",
+   "rivets"
+  ]
+ },
+ "left_upper_arm": {
+  "material": "deepslate",
+  "finish": [
+   "soot",
+   "stitching"
+  ]
+ },
+ "left_pauldron": {
+  "material": "leather",
+  "finish": [
+   "soot",
+   "stitching"
+  ]
+ },
+ "left_forearm": {
+  "material": "deepslate",
+  "finish": [
+   "soot",
+   "stitching"
+  ]
+ },
+ "left_bracer": {
+  "material": "leather",
+  "finish": [
+   "soot",
+   "stitching"
+  ]
+ },
+ "left_hand": {
+  "material": "leather",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember"
+ },
+ "skirt_right": {
+  "material": "deepslate",
+  "finish": [
+   "soot",
+   "stitching"
+  ],
+  "same": "skirt_left"
+ },
+ "right_thigh": {
+  "material": "deepslate",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "same": "left_thigh"
+ },
+ "right_knee_band": {
+  "material": "iron",
+  "finish": [
+   "soot",
+   "rivets"
+  ],
+  "same": "left_knee_band"
+ },
+ "right_shin": {
+  "material": "deepslate",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "same": "left_shin"
+ },
+ "right_shin_band": {
+  "material": "iron",
+  "finish": [
+   "soot",
+   "rivets"
+  ],
+  "same": "left_shin_band"
+ },
+ "right_foot": {
+  "material": "leather",
+  "finish": [
+   "soot",
+   "stitching"
+  ],
+  "same": "left_foot"
+ },
+ "right_toecap": {
+  "material": "iron",
+  "finish": [
+   "soot",
+   "rivets"
+  ],
+  "same": "left_toecap"
+ },
+ "right_upper_arm": {
+  "material": "deepslate",
+  "finish": [
+   "soot",
+   "stitching"
+  ],
+  "same": "left_upper_arm"
+ },
+ "right_pauldron": {
+  "material": "leather",
+  "finish": [
+   "soot",
+   "stitching"
+  ],
+  "same": "left_pauldron"
+ },
+ "right_forearm": {
+  "material": "deepslate",
+  "finish": [
+   "soot",
+   "stitching"
+  ],
+  "same": "left_forearm"
+ },
+ "right_bracer": {
+  "material": "leather",
+  "finish": [
+   "soot",
+   "stitching"
+  ],
+  "same": "left_bracer"
+ },
+ "right_hand": {
+  "material": "leather",
+  "finish": [
+   "soot"
+  ],
+  "cracks": "wound",
+  "blood": "ember",
+  "same": "left_hand"
+ }
+}

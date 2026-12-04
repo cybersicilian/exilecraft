@@ -168,6 +168,9 @@ can read, and still Minecraftesque (box models, pixel art from palette ramps, tw
    A bone whose entry says `"same": "<other bone>"` wears that bone's skin cube for cube (their cubes' sizes must
    match) and takes no room on the sheet: mirrored wings, a worm's repeated rings and a crane's four booms each cost
    one patch, which is how the Leviathan's 531 cubes fit one 2048² sheet.
+   When the patches no longer fit on shelves, `geo_paint.py`'s `pack_tight` nests them into each other's empty
+   corners instead (only then, so other layouts stay as they are): Kaplan at 38 blocks fits one 2048² sheet this way.
+   A band round a big box is four strips, not a ring: a ring as one box spends a whole top face on the sheet.
 4. **Choreography** (`<model>.choreo.json`, or a script that writes it such as `gale_orrery_choreo.py`): key poses
    with easing, springs for what trails, hangs for what dangles, beats for a summon cut to its theme. `anim.py` bakes
    them at 20 fps into GeckoLib clips that replace the draft's of the same name. A clip that stays on the ground

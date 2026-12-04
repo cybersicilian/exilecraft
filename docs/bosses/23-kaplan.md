@@ -28,14 +28,14 @@ seventh arena device.
 
 Drawn with ChatGPT through Codex on 2026-12-03 (Ian asked for it). Each prompt is in a text file beside its image in
 `docs/art/kaplans-keep/`. These set the look, not the measures: the keep's measures are `KeepPlan`'s and the model's
-are the table under Model. **The Kaplan sheet is drawn at his first size (9 blocks)**; redrawing it at 38 blocks, with
-the cages at his hood, is the first step of [#2067](https://github.com/cybersicilian/exilecraft/issues/2067).
+are the table under Model. **The Kaplan sheet is drawn at 38 blocks** ([#2067](https://github.com/cybersicilian/exilecraft/issues/2067)),
+front, side and back, with a 2-block player at his boot for scale.
 
 | | |
 | --- | --- |
 | ![The approach](../art/kaplans-keep/concept_approach.png) | **The approach.** From the Causeway's mouth: the two colossi, the curtain and gatehouse, and the donjon with its axe banners over the Hearth's lava |
 | ![The Great Span](../art/kaplans-keep/concept_span.png) | **The Pit Hall.** The Span's oak bays on their piers, the lavafalls and fire cages, and Kaplan on his feet before Einhar's empty throne |
-| ![Kaplan](../art/kaplans-keep/concept_kaplan.png) | **Kaplan's model sheet (old scale).** Hooded and stooped, with the domed earth clamp in three iron hoops and three smoking vents, and the bearded felling axe |
+| ![Kaplan](../art/kaplans-keep/concept_kaplan.png) | **Kaplan's model sheet, at 38 blocks.** Hooded and stooped, with the domed earth clamp in three iron hoops and three smoking vents, and the bearded felling axe |
 
 ## Who it is
 
@@ -148,17 +148,17 @@ Giant is a scaled rig). Sizes below are in rig pixels (8 to a block on screen).
 | Bone | Box (rig px) | Pivot | Notes |
 | --- | --- | --- | --- |
 | root / hips | 100 x 28 x 56 | 0, 136, 0 | Belt with a gilded buckle |
-| thigh L/R, shin L/R, foot L/R | 34 x 64 x 34, 28 x 60 x 28, 38 x 12 x 50 | hips ±38 | Bound in iron at the knee. Feet 5 x 6 blocks |
-| torso | 164 x 94 x 76 | 0, 164, 0 | Stooped 15° forward. Sling strap across it |
-| clamp_base, clamp_mid, clamp_cap | 140 x 76 x 72, 104 x 32 x 60, 60 x 22 x 48 | torso back | Earth and turf over a burning stack. **Phase 3 sheds the earth, phase 4 all of it**, leaving the fire bone |
-| clamp_hoop ×3 | 146 x 6 x 80 | clamp_base | Iron bands, each a breakable part |
-| vent ×3 | 16 x 22 x 16 | clamp_cap | Smoke and embers come from here; the smoke's colour is the phase |
-| fire (hidden until phase 4) | 120 x 88 x 66 | torso back | Open flame: the glow layer's main part, and phase 4's weak spot |
-| upper arm L/R, forearm L/R, hand L/R | 38 x 82 x 38, 42 x 80 x 42, 44 x 38 x 44 | shoulders ±82 | Hands 5.5 blocks; the left hand works alone from phase 2 |
-| hood, hood_peak | 54 x 54 x 54, 22 x 16 x 28 | 0, 258, 0 | Its peak reaches the cages' height |
+| thigh L/R, shin L/R, foot L/R | 44 x 56 x 44, 38 x 60 x 38, 46 x 12 x 56 | hips ±38 | Bound in iron at the knee and shin; the thigh's top sunk in the hips, clear of his torso in a blow. Feet 6 x 7 blocks |
+| torso | 124 x 40 x 64 under 156 x 54 x 76 | 0, 150, 0 | Stooped 15° forward. Sling strap across it, a ragged mantle over it, cut back where his arms swing |
+| clamp_base, clamp_mid, clamp_cap | a dome 184 wide, 132 high, 128 deep, in 4, 2 and 2 slabs | torso back (z 54), set level | Earth over a burning stack, wider than his shoulders, turf on its ledges. The three slabs at his shoulders are each a cross of two boxes, the ball's outline, so his arms swing clear of it. **Phase 3 sheds the cap and middle** (the fire shows), **phase 4 the base** |
+| hoop_0 to hoop_2 | four strips round a plain slab | their layer | Iron bands, each a breakable part, going with their layer |
+| vent ×3 | 14 x 18 x 14 | clamp_cap | Embers come from here (smoke to come) |
+| fire (shown from phase 3) | 130 x 48 x 80 and three tongues | clamp | Open flame: the glow layer's main part, and phase 4's weak spot |
+| upper arm L/R, forearm L/R, hand L/R | 38 x 60 x 38, 42 x 58 x 42, 44 x 38 x 44 | shoulders ±98 | Hanging to his knees, as the sheet's; hands 5.5 blocks; the left hand works alone from phase 2 |
+| hood, hood_peak | 56 x 52 x 56, 26 x 14 x 34 | 0, 238, -14 | Its peak reaches the cages' height; a ragged veil hangs under the mask |
 | mask | 38 x 28 x 2 | hood front | Eye slits and a breath vent; breakable, showing his face |
 | face (hidden until the mask breaks) | 36 x 26 x 2 | hood front | Soot and ember eyes |
-| axe_haft | 12 x 254 x 12 | right hand | Oak, iron-shod |
+| axe (the haft) | 12 x 256 x 12 | right hand | Oak, iron-shod and banded; its edge glows |
 | axe_head, axe_beard | 82 x 70 x 8, 42 x 32 x 8 | haft foot | The beard hooks, and breaks |
 
 Each wearing zone gets the pipeline's `<zone>_crack1`, `_crack2` and `_stump` bones. **Texture** 1024 x 1024 rig sheet,
@@ -460,7 +460,6 @@ The garrison, the donjon's postern onto the dais, the Causeway's spits, the donj
 - `KaplanArena`: the keep's numbers, copied from `KeepPlan`.
 - The shared `boss/FightBlocks`: a box of blocks noted, cleared and restored, and saved as a palette.
 - His floor particles: `boss_particles/kaplan.json` (ember, sawdust, char flake, iron chip, lava spark).
-- `KaplanStandInRenderer`: a stand-in drawn from stretched blocks, so a fight reads in a client until the GeckoLib model (#2067).
 - `KaplanGameTest`: the six floor rules below.
 
 He is summoned only by command for now. A summoned Kaplan takes the spot he stands on as the middle of the King's Bay. The rest of the build plan below is still to come.
@@ -470,6 +469,17 @@ the concept sheet redrawn at 38 blocks, the draft, a rig script, materials, chor
 action controllers, bespoke particles (`boss_particles/kaplan.json`: ember, coal, cinder, ash, char flake, lava spark,
 and the four smokes, white, yellow, blue and brown-black), cracks and ember wounds. `BossGeoRenderer` draws him at
 scale 2 with a culling box that holds the axe's reach, so he doesn't vanish at the screen's edge.
+
+**Built, the look's first slice (2026-12-03, #2067):** the sheet at 38 blocks; `tools/textures/boss_drafts/kaplan_rig.py`
+(the rig, materials, springs and effects) and `kaplan_clips.py` (idle, walk, plant, fell, axe_stuck, axe_wrench, kneel,
+rise, low and haul each side, fall, climb, death, timed to the server's ticks; the Felling Stroke's edge lands 31
+blocks out, under a block into the deck, and stays there while he hauls, solved with `geo_rig.point`; the blows
+touch nothing of his own, so the clipping pass leaves the bite where it is); his skin, glowmask and cracks in Exile
+Frontier's assets by `bosses.py`. In Exile Frontier: `KaplanGeoModel` (the clamp shed by phase, and on his feet each
+leg solved in two bones to where `KaplanStride` has its foot, the hips lowered for a wide straddle) and `KaplanBody`
+(a "move" controller by mode and an "action" controller cued by entity events 70 to 74 and his death). The stand-in
+renderer is gone. Not yet seen in a client. Still to come: his parts (`KaplanParts`), the hand and clamp clips
+(events 75 to 96) and the smokes.
 
 **The fight (Exile Frontier, `boss/kaplan/`, [#1942](https://github.com/cybersicilian/exilecraft/issues/1942)), split
 in small classes:**

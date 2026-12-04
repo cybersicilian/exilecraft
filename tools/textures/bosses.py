@@ -113,6 +113,11 @@ CRACKS["crane_foreman"] = {"zones": [f"head_{h}" for h in ("bucket", "torch", "h
 BOSSES["iron_harrier"] = ["iron_harrier"]
 CRACKS["iron_harrier"] = {"zones": [f"sail_{w}_{k}" for w in ("fl", "fr", "bl", "br") for k in range(4)] + ["eye"],
                           "origins": ["hull", "prow", "tail", "horn"]}
+# Kaplan (docs/bosses/23-kaplan.md, #2067): the clamp's earth, its three hoops, the mask, the axe's beard and the fire
+# (phase 4) crack by their own hits; his cloth from the torso, hips and legs; his legs and hands wound, weeping embers.
+BOSSES["kaplan"] = ["kaplan"]
+CRACKS["kaplan"] = {"zones": ["clamp", "hoop_0", "hoop_1", "hoop_2", "mask", "axe_beard", "fire"],
+                    "origins": ["torso", "hips", "left_thigh", "right_upper_arm", "hood"]}
 # model: bones its renderer hides at rest (another look, a state drawn in one move), with their children, which the
 # self-collision pass (``geo_unclip.py``) and check (``boss_checks.py``) leave out.
 HIDDEN: dict[str, list[str]] = {}

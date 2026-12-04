@@ -86,7 +86,48 @@ def pack(dims: list[tuple[int, int, int]], k: int = 1, start: int = 256) -> tupl
             shelf = max(shelf, rh)
         if fits and y + shelf <= height:
             return uv, width, height
+    tight = pack_tight(dims, order, k, 1024 * k, 1024 * k)
+    if tight is not None:
+        return tight, 1024 * k, 1024 * k
     raise ValueError("the model's cubes don't fit a 1024 x 1024 sheet")
+
+
+def pack_tight(dims: list[tuple[int, int, int]], order: list[int], k: int, width: int,
+               height: int) -> list[tuple[int, int]] | None:
+    """Where shelves don't fit (a giant: Kaplan): each box, biggest first, at the first spot, row by row, where its
+    faces land on empty sheet. A box-UV region is two rows, the top and bottom faces (2w by d) set in d from its left
+    over the four sides (2d + 2w by h), so the d x d corners beside the top row are empty and smaller boxes nest there.
+    Searched a model pixel at a time (K texels), with a summed-area table of what is taken."""
+    cells = np.zeros((height // k + 1, width // k + 1), dtype=np.int32)  # taken, in model pixels; padded by one
+
+    def free(x: int, y: int, w: int, h: int, table: np.ndarray) -> np.ndarray:
+        """For every corner (y, x) on the sheet, whether the w x h rectangle offset (x, y) from it is all free."""
+        rows, cols = table.shape[0] - h - y, table.shape[1] - w - x
+        if rows <= 0 or cols <= 0:
+            return np.zeros((0, 0), dtype=bool)
+        s = (table[y + h:y + h + rows, x + w:x + w + cols] - table[y:y + rows, x + w:x + w + cols]
+             - table[y + h:y + h + rows, x:x + cols] + table[y:y + rows, x:x + cols])
+        return s == 0
+
+    uv = [(0, 0)] * len(dims)
+    for i in order:
+        w, h, d = (-(-v // k) for v in dims[i])  # model pixels, rounded up
+        table = np.zeros((cells.shape[0] + 1, cells.shape[1] + 1), dtype=np.int64)
+        table[1:, 1:] = cells.cumsum(0).cumsum(1)
+        rows = height // k - (d + h) + 1
+        cols = width // k - (2 * d + 2 * w) + 1
+        if rows <= 0 or cols <= 0:
+            return None
+        top = free(d, 0, 2 * w, d, table)[:rows, :cols]
+        sides = free(0, d, 2 * d + 2 * w, h, table)[:rows, :cols]
+        spots = np.argwhere(top & sides)
+        if len(spots) == 0:
+            return None
+        y, x = (int(v) for v in spots[0])
+        cells[y:y + d, x + d:x + d + 2 * w] = 1
+        cells[y + d:y + d + h, x:x + 2 * d + 2 * w] = 1
+        uv[i] = (x * k, y * k)
+    return uv
 
 
 def shared(found: list[Cube], dims: list[tuple[int, int, int]], materials: dict) -> dict[int, int]:

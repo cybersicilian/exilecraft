@@ -27,6 +27,10 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3f;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.util.GeckoLibUtil;
 
 import java.util.Comparator;
 
@@ -43,9 +47,10 @@ import java.util.Comparator;
  *
  * <p>Slice 1 (#1942): the floor ({@link SpanBays}, {@link SpanKey}), his stride ({@link KaplanStride}), the lines, brought
  * low, the Fall and the Climb, and the Axe's Felling Stroke ({@link KaplanAxe}). The Hand, the Clamp, the trespasser,
- * the ash hoist, the adds and the scenes come in later slices; his look in #2067.
+ * the ash hoist, the adds and the scenes come in later slices. His look (#2067) is a GeckoLib model drawn at scale 2,
+ * its clips cued by {@link KaplanBody}.
  */
-public class KaplanEntity extends FrontierBoss {
+public class KaplanEntity extends FrontierBoss implements GeoEntity {
     public static final float WIDTH = 10.0F;
     public static final float HEIGHT = 38.0F;
     static final BossParticles.Set FX = BossParticles.of("kaplan");
@@ -83,6 +88,7 @@ public class KaplanEntity extends FrontierBoss {
     private final SpanBays bays = new SpanBays(this);
     private final KaplanStride stride = new KaplanStride();
     private final KaplanAxe axe = new KaplanAxe(this);
+    private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
     private int timer;
     /** The foot plunged through a fallen bay while he is brought low, else -1. */
     private int lowFoot = -1;
@@ -258,6 +264,7 @@ public class KaplanEntity extends FrontierBoss {
         strideIn = strideEvery();
         idle = 0;
         reveal();
+        KaplanBody.cue(this, KaplanBody.Cue.RISE);
         level.playSound(null, getX(), getY() + HEIGHT * 0.8, getZ(), SoundEvents.ZOMBIE_BREAK_WOODEN_DOOR,
                 SoundSource.HOSTILE, 5.0F, 0.4F);
     }
@@ -469,10 +476,11 @@ public class KaplanEntity extends FrontierBoss {
         return false;
     }
 
-    /** He is seen whenever any of him is in view: feet a bay either side of his middle. */
+    /** He is seen whenever any of him is in view: his feet a bay either side of his middle, his axe at full reach. */
     @Override
     public AABB getBoundingBoxForCulling() {
-        return super.getBoundingBoxForCulling().inflate(KaplanArena.BAY, 0.0, KaplanArena.BAY);
+        double reach = KaplanAxe.REACH + 8.0;
+        return super.getBoundingBoxForCulling().inflate(reach, 4.0, reach);
     }
 
     @Override
@@ -500,5 +508,37 @@ public class KaplanEntity extends FrontierBoss {
         timer = tag.getInt("ModeTimer");
         lowFoot = tag.getInt("LowFoot");
         fellThrough = tag.getInt("FellThrough");
+    }
+
+    // ---- his look (#2067) ----
+
+    /** His feet's x either side of his middle (blocks), for the model's stride. */
+    public static final float FOOT_X = (float) KaplanStride.FOOT_X;
+
+    /**
+     * Client, for {@code KaplanGeoModel}'s stride: each foot's z at the last tick and at this one, how high each is lifted
+     * (0 to 1), and the tick they were read.
+     */
+    public final float[] drawnFeet = new float[8];
+
+    @Override
+    public void handleEntityEvent(byte id) {
+        if (!KaplanBody.play(this, id)) super.handleEntityEvent(id);
+    }
+
+    @Override
+    public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
+        super.onSyncedDataUpdated(key);
+        if (MODE.equals(key) && level().isClientSide) KaplanBody.moded(this, mode());
+    }
+
+    @Override
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+        KaplanBody.register(this, controllers);
+    }
+
+    @Override
+    public AnimatableInstanceCache getAnimatableInstanceCache() {
+        return geoCache;
     }
 }

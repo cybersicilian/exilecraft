@@ -1,0 +1,137 @@
+{
+ "_doc": "What each Kaplan clip throws off, on the clip's own clock (anim_fx.py bakes it in; BossFx plays it). Written by kaplan_rig.py. Seconds; points are model pixels from each bone's pivot.",
+ "points": {
+  "vents": {
+   "vent_0": [
+    0,
+    18,
+    0
+   ],
+   "vent_1": [
+    0,
+    18,
+    0
+   ],
+   "vent_2": [
+    0,
+    18,
+    0
+   ]
+  },
+  "edge": {
+   "axe_edge": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "clips": {
+  "idle": [
+   {
+    "t": 2.6,
+    "particle": "exile_frontier:kaplan/ember",
+    "from": "vents",
+    "count": 2,
+    "spread": 0.3,
+    "up": 0.08
+   },
+   {
+    "t": 2.9,
+    "particle": "exile_frontier:kaplan/char_flake",
+    "from": "vents",
+    "count": 1,
+    "spread": 0.4,
+    "up": 0.05
+   }
+  ],
+  "walk": [
+   {
+    "t": 0.05,
+    "particle": "exile_frontier:kaplan/ember",
+    "from": "vents",
+    "count": 1,
+    "spread": 0.3,
+    "up": 0.08
+   },
+   {
+    "t": 1.05,
+    "particle": "exile_frontier:kaplan/ember",
+    "from": "vents",
+    "count": 1,
+    "spread": 0.3,
+    "up": 0.08
+   }
+  ],
+  "rise": [
+   {
+    "t": [
+     0.6,
+     3.4
+    ],
+    "every": 0.4,
+    "particle": "exile_frontier:kaplan/char_flake",
+    "from": "vents",
+    "count": 2,
+    "spread": 0.5,
+    "up": 0.06
+   },
+   {
+    "t": 3.5,
+    "particle": "exile_frontier:kaplan/ember",
+    "from": "vents",
+    "count": 4,
+    "spread": 0.3,
+    "up": 0.08
+   }
+  ],
+  "fell": [
+   {
+    "t": [
+     0.5,
+     1.3
+    ],
+    "every": 0.1,
+    "particle": "exile_frontier:kaplan/ember",
+    "from": "edge",
+    "count": 1,
+    "spread": 0.4,
+    "speed": 0.02
+   },
+   {
+    "t": 1.76,
+    "particle": "exile_frontier:kaplan/sawdust",
+    "from": "edge",
+    "count": 18,
+    "spread": 0.6,
+    "speed": 0.25,
+    "up": 0.1
+   }
+  ],
+  "axe_wrench": [
+   {
+    "t": 0.6,
+    "particle": "exile_frontier:kaplan/sawdust",
+    "from": "edge",
+    "count": 12,
+    "spread": 0.5,
+    "speed": 0.2,
+    "up": 0.12
+   }
+  ],
+  "death": [
+   {
+    "t": [
+     0.0,
+     3.5
+    ],
+    "every": 0.25,
+    "particle": "exile_frontier:kaplan/ember",
+    "from": "vents",
+    "count": 3,
+    "spread": 0.6,
+    "up": 0.1
+   }
+  ]
+ }
+}

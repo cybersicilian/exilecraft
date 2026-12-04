@@ -3,6 +3,7 @@ package com.cybersicilian.exile_frontier.client;
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.client.model.CaretakerModel;
 import com.cybersicilian.exile_frontier.client.model.FoundryKeeperGeoModel;
+import com.cybersicilian.exile_frontier.client.model.KaplanGeoModel;
 import com.cybersicilian.exile_frontier.client.model.LooseStormGeoModel;
 import com.cybersicilian.exile_frontier.client.model.OrreryPlanetGeoModel;
 import com.cybersicilian.exile_frontier.client.model.SlagRegentGeoModel;
@@ -52,7 +53,8 @@ public final class FrontierClient {
         event.registerEntityRenderer(FrontierRegistries.SPLINTERLING.get(), c -> new BossGeoRenderer<>(c, new SplinterlingGeoModel(), 0.4F));
         event.registerEntityRenderer(FrontierRegistries.SPLINTER.get(), c -> new BossGeoRenderer<>(c,
                 new com.cybersicilian.exile_frontier.client.model.SplinterGeoModel(), 0.25F));
-        event.registerEntityRenderer(FrontierRegistries.KAPLAN.get(), KaplanStandInRenderer::new);
+        event.registerEntityRenderer(FrontierRegistries.KAPLAN.get(), c -> new BossGeoRenderer<>(c, new KaplanGeoModel(), 0.0F)
+                .withScale(2.0F)); // built at 19 blocks, drawn at his 38 (docs/bosses/README.md § Building a boss's look)
         event.registerEntityRenderer(FrontierRegistries.SPAN_KEY.get(), SpanKeyRenderer::new);
         // A boss's part hitboxes are seen through the boss's own model; they draw nothing themselves.
         event.registerEntityRenderer(FrontierRegistries.BOSS_PART.get(), NoopRenderer::new);
