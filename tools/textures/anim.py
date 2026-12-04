@@ -26,7 +26,8 @@ bone's rotation in degrees, Bedrock's axes, added to the bone's rest rotation as
 is true, false or ``"hold"`` (hold the last frame). Easing names are in ``EASE``.
 
 A clip may also (or instead) give ``"tracks"``: each bone its own keys (``{"t", "ease", "pose": {channel: value}}``),
-repeated every ``period`` seconds from ``offset`` when given, so bubbles and drips run on cycles of their own.
+repeated every ``period`` seconds from ``offset`` when given, so bubbles and drips run on cycles of their own. A track
+takes over only the channels its keys name, so a head can turn on its own clock while the clip's keys still lift it.
 
 A spring drives off the summed rotation of its driver's chain from the root, so a chimney sways with the hips as well
 as the spine; a spring of ``stiffness`` k trails by ``gain`` x the driver's angular acceleration / k degrees (0 none),
@@ -51,6 +52,18 @@ ground on purpose (a hop, a fall, a burrow) is not grounded.
 
 lists each baked clip's lowest point against the rest pose's (below 0 sinks into the ground, above it floats), so a
 pose that misses the floor shows before the game does.
+
+A clip's ``"waves"`` add ripples on top of its keys and tracks: ``{"left_forearm": {"rotation": [8, 0, 0], "period": 4,
+"phase": 0.1}}`` (or a list of such) sways that channel by amp x sin over the period, from ``phase`` (a share of a
+period); ``from`` / ``to`` / ``fade`` keep it to part of a clip. The same wave down a chain with each bone's phase a
+little later (arm, forearm, hand, fingers) is the successive break of a dancer's port de bras; a looping clip wants
+periods that divide its length.
+
+A choreography's ``"steady"`` (``{"head": {"weight": [0.8, 1, 1], "to": "root", "except": ["death"]}}``) holds a bone's
+turn still while the bones it rides on move: its keyed rotation is read in the frame of ``to`` (an ancestor, default the
+model's own frame) and its parents' turns between are undone, by ``weight`` per axis (1 all, 0 none). A bird's head
+level on a bobbing body, a mask that stares on while the torso winds round under it. It is worked out after easing
+and grounding, before hangs and springs.
 """
 from __future__ import annotations
 
@@ -73,6 +86,13 @@ EASE: dict[str, Ease] = {
     "out_cubic": lambda x: 1.0 - (1.0 - x) ** 3,
     "out_back": lambda x: 1.0 + 2.70158 * (x - 1.0) ** 3 + 1.70158 * (x - 1.0) ** 2,
     "in_back": lambda x: 2.70158 * x ** 3 - 1.70158 * x ** 2,
+    # Long, gliding curves: most of the move happens mid-way, the ends linger (a dancer's, or something too smooth).
+    "in_out_cubic": lambda x: np.where(x < 0.5, 4.0 * x ** 3, 1.0 - (2.0 - 2.0 * x) ** 3 / 2.0),
+    "in_out_quint": lambda x: np.where(x < 0.5, 16.0 * x ** 5, 1.0 - (2.0 - 2.0 * x) ** 5 / 2.0),
+    "out_quint": lambda x: 1.0 - (1.0 - x) ** 5,
+    # A snap: all but done in the first fifth of the span (out), or held back to the last fifth (in).
+    "in_expo": lambda x: np.where(x <= 0.0, 0.0, 2.0 ** (10.0 * x - 10.0)),
+    "out_expo": lambda x: np.where(x >= 1.0, 1.0, 1.0 - 2.0 ** (-10.0 * x)),
 }
 
 
@@ -127,6 +147,63 @@ def turn(u: np.ndarray, v: np.ndarray) -> np.ndarray:
         return np.eye(3)  # opposite: no unique turn; hold
     k = np.array([[0, -w[2], w[1]], [w[2], 0, -w[0]], [-w[1], w[0], 0]])
     return np.eye(3) + k + k @ k / (1.0 + c)
+
+
+def wave(waves: list[dict], kind: str, ts: np.ndarray, scale: float, length: float) -> np.ndarray:
+    """A bone's waves on one channel at times ts, summed, (len(ts), 3): each ``amp`` x sin over its ``period`` from
+    ``phase`` (a share of the period), inside its ``from``-``to`` window and faded in and out over ``fade``."""
+    out = np.zeros((len(ts), 3))
+    for w in waves:
+        if kind not in w:
+            continue
+        s = np.sin(2.0 * np.pi * (ts / (w["period"] * scale) + w.get("phase", 0.0)))
+        t0, t1 = w.get("from", 0.0) * scale, w["to"] * scale if "to" in w else length
+        env = ((ts >= t0) & (ts <= t1)).astype(float)
+        fade = w.get("fade", 0.0) * scale
+        if fade > 0:
+            env = 0.5 - 0.5 * np.cos(np.pi * env * np.clip((ts - t0) / fade, 0, 1) * np.clip((t1 - ts) / fade, 0, 1))
+        out += np.array(w[kind], dtype=float) * (s * env)[:, None]
+    return out
+
+
+def euler_near(m: np.ndarray, ref: np.ndarray, follow: bool = False) -> np.ndarray:
+    """(N, 3, 3) matrices as Bedrock rotations, each the one of its two Euler readings (moved by whole turns) nearest
+    ``ref``; with ``follow``, ``ref`` picks the first frame's and each later frame takes the reading nearest the frame
+    before, so a turn past 90 degrees stays one smooth curve instead of flipping between readings."""
+    b = np.degrees(np.arcsin(np.clip(-m[:, 2, 0], -1.0, 1.0)))
+    a = np.degrees(np.arctan2(m[:, 1, 0], m[:, 0, 0]))
+    c = np.degrees(np.arctan2(m[:, 2, 1], m[:, 2, 2]))
+    pair = np.stack([np.stack([-c, b, -a], 1), np.stack([-c - 180.0, 180.0 - b, -a - 180.0], 1)])  # (2, N, 3)
+
+    def nearest(cand: np.ndarray, r: np.ndarray) -> np.ndarray:  # cand (2, ..., 3), r (..., 3)
+        cand = cand + 360.0 * np.round((r - cand) / 360.0)
+        return np.where((np.abs(cand[0] - r).sum(-1) <= np.abs(cand[1] - r).sum(-1))[..., None], cand[0], cand[1])
+
+    if not follow:
+        return nearest(pair, np.broadcast_to(ref, pair.shape[1:]))
+    out = np.empty(pair.shape[1:])
+    prev = np.broadcast_to(ref, out.shape)[0]
+    for i in range(len(out)):
+        out[i] = prev = nearest(pair[:, i], prev)
+    return out
+
+
+def steadied(bone: str, spec: dict, geo: dict, parents: dict[str, str | None], at, ts: np.ndarray) -> np.ndarray:
+    """A steadied bone's rotation at ts: the one that keeps it turned as keyed in the frame of ``to`` (an ancestor;
+    default the model's own) whatever the bones between do, blended per axis by ``weight`` with its plain rotation."""
+    rest = {b["name"]: np.array(b.get("rotation", [0, 0, 0]), dtype=float) for b in geo["bones"]}
+    up = chain(parents, parents[bone])  # its parent, up to the root
+    if spec.get("to") in up:
+        up = up[:up.index(spec["to"])]
+    own = at(bone, "rotation", ts)
+    live, still = np.repeat(np.eye(3)[None], len(ts), 0), np.eye(3)
+    for b in reversed(up):
+        live = live @ rots(rest[b] + at(b, "rotation", ts))
+        still = still @ rots(rest[b][None])[0]
+    local = np.einsum("nji,njk->nik", live, still @ rots(rest[bone] + own))  # live^T . (rest chain . own)
+    guess = own - sum((at(b, "rotation", ts) for b in up), np.zeros_like(own))
+    locked = euler_near(local, rest[bone] + guess, follow=True) - rest[bone]
+    return own + (locked - own) * np.broadcast_to(np.array(spec.get("weight", 1.0), dtype=float), (3,))
 
 
 def keyed(clip: dict, scale: float) -> tuple[list[float], list[str], list[dict]]:
@@ -261,11 +338,14 @@ def grounding(spec: bool | str, geo: dict, parents: dict[str, str | None], at, g
 
 
 def bake_clip(name: str, clip: dict, springs: dict, parents: dict[str, str | None], fps: int,
-              hangs: dict | None = None, geo: dict | None = None) -> dict:
+              hangs: dict | None = None, geo: dict | None = None, steady: dict | None = None) -> dict:
     scale = 60.0 / clip["bpm"] if "bpm" in clip else 1.0
     length = clip["beats"] * scale if "beats" in clip else clip["length"]
     times, eases, poses = keyed(clip, scale) if clip.get("keys") else ([0.0], ["linear"], [{}])
     tracks = tracked(clip, scale, length)
+    waves = {b: w if isinstance(w, list) else [w] for b, w in clip.get("waves", {}).items()}
+    owns = {b: {ch for p in ps for ch in (p[b] if isinstance(p[b], dict) else ("rotation",))}
+            for b, (_, _, ps) in tracks.items()}  # the channels each track drives
     loop = clip.get("loop", False)
     n = int(round(length * fps))
     grid = np.arange(n + 1) / fps
@@ -278,7 +358,12 @@ def bake_clip(name: str, clip: dict, springs: dict, parents: dict[str, str | Non
     def at(bone: str, kind: str, ts: np.ndarray = fine) -> np.ndarray:
         if kind == "rotation" and bone in sim:
             return np.stack([np.interp(ts, fine, sim[bone][:, k]) for k in range(3)], 1)
-        vals = curve(*tracks[bone], bone, kind, ts) if bone in tracks else curve(times, eases, poses, bone, kind, ts)
+        if kind in owns.get(bone, ()):
+            vals = curve(*tracks[bone], bone, kind, ts)
+        else:
+            vals = curve(times, eases, poses, bone, kind, ts)
+        if bone in waves:
+            vals = vals + wave(waves[bone], kind, ts, scale, length)
         if kind == "position" and bone in lifted:
             vals[:, 1] += np.interp(ts, grid, lifted[bone])
         return vals
@@ -287,10 +372,13 @@ def bake_clip(name: str, clip: dict, springs: dict, parents: dict[str, str | Non
     if clip.get("ground") and geo is not None:
         root, lift = grounding(clip["ground"], geo, parents, at, grid, playing)
         lifted[root] = lift
+    for bone, spec in (steady or {}).items():
+        if plays(spec, name) and geo is not None:
+            sim[bone] = steadied(bone, spec, geo, parents, at, fine)
     for bone, spec in (hangs or {}).items():
         if bone in playing and geo is not None:
             sim[bone] = hang(bone, spec, geo, parents, at, fine, loop is True)
-    bones = sorted({b for p in poses for b in p} | set(tracks) | set(sim) | set(lifted))
+    bones = sorted({b for p in poses for b in p} | set(tracks) | set(waves) | set(sim) | set(lifted))
     out: dict[str, dict] = {}
     for bone in bones:
         for kind in KINDS:
@@ -333,14 +421,14 @@ def bake(choreo: dict, geo: dict) -> dict:
     """Every clip of a choreography, as GeckoLib's {"animation.<model>.<clip>": clip}."""
     parents = {b["name"]: b.get("parent") for b in geo["bones"]}
     unknown = {b for c in choreo["clips"].values() for k in c.get("keys", []) for b in k.get("pose", {})}
-    unknown |= {b for c in choreo["clips"].values() for b in c.get("tracks", {})}
-    unknown |= set(choreo.get("springs", {})) | set(choreo.get("hangs", {}))
+    unknown |= {b for c in choreo["clips"].values() for part in ("tracks", "waves") for b in c.get(part, {})}
+    unknown |= set(choreo.get("springs", {})) | set(choreo.get("hangs", {})) | set(choreo.get("steady", {}))
     unknown -= set(parents)
     if unknown:
         raise SystemExit(f"bones not in the model: {sorted(unknown)}")
     fps = choreo.get("fps", 20)
     return {f"animation.{choreo['model']}.{name}": bake_clip(name, clip, choreo.get("springs", {}), parents, fps,
-                                                                 choreo.get("hangs", {}), geo)
+                                                                 choreo.get("hangs", {}), geo, choreo.get("steady"))
             for name, clip in choreo["clips"].items()}
 
 
