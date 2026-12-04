@@ -67,6 +67,7 @@
   "exile_core:cut_stone": { "skill": "masonry", "xp": 2, "per_level": 0.5 },
   "exile_core:dye": { "skill": "dyeing", "xp": 3 },
   "exile_core:read": { "skill": "reading", "xp": 6 },
+  "exile_core:read_sign": { "skill": "reading", "xp": 2 },
   "exile_core:barter": { "skill": "bartering", "xp": 4 },
   "exile_core:ferment": { "skill": "fermentation", "xp": 8 },
   "exile_core:preserve": { "skill": "preserving", "xp": 2, "per_level": 0.5 },

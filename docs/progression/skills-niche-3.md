@@ -105,18 +105,21 @@ is false by default and the pack keeps it.
 
 ### Reading
 
+How well you make out writing in the world: signs and books, never menus, tooltips or the Ledger (Ian, 2026-12-03).
+The unlocks act now (`sense/Legibility`, `reading/`); the branch is drawn and waits for its verbs. See
+[docs/reading.md](../reading.md).
+
 - **Line:** "New skill: Reading. Look at you, all literate."
 - **Trained by:** opening a book you've never read: Scholar books, lore books, written books from structures (book
-  open).
-- **Unlocks:** 20 Speed Reading: use a book without opening it and its contents go straight to the Ledger. 45 Margin
-  Notes: write in a book's margins, and friends who read it see your notes. 70 Between the Lines: a lore book shows
-  you one hidden line that points to a place. 99 Library Card: any bookshelf tells you at a glance which books it
-  holds.
-- **Branch, Bookworm:** 15 Bookmark (mark a page and the book opens there) · 30 Read Aloud (read a book to friends or
-  townsfolk, and they learn from it what you did) · 50 Photographic Memory (a book you've read once can be looked up
-  in the Ledger without carrying it) · 70 Forbidden Text (read a dark tome aloud at a foe and it's stunned for a
-  moment) · 90 First Edition (a book you've read three times sells to a scholar for triple).
-- **Bonus:** +30% lore found in books; −30% ink and paper used writing.
+  open); looking at a sign whose words you've never read, from within 8 blocks.
+- **Unlocks:** 20 Plain Print: every word of a near, well-lit sign or original book reads. 45 Fair Copy: copies and
+  drafts read like originals. 70 Lamplight: dim light no longer smudges writing. 99 Well Read: anything written that
+  you can see reads, tattered books whole and signs at any distance.
+- **Branch, Bookworm:** 15 Bookmark (mark a page and the book opens there) · 30 Read Aloud (players within 8 blocks
+  read the sign or book you're reading as well as you do) · 50 Photographic Memory (a book you've read once can be
+  looked up in the Ledger without carrying it) · 70 Squint (while sneaking, a sign reads as if you stood half as far) ·
+  90 Fine Hand (a book you write and sign reads whole to everyone).
+- **Bonus:** +18 blocks farther a sign reads from.
 
 ### Tidying
 

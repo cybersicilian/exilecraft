@@ -128,6 +128,8 @@
     "measure.IngredientPartMixin"
   ],
   "client": [
+    "reading.SignLegibleMixin",
+    "reading.BookLegibleMixin",
     "AdvancementToastAccessor",
     "DebugInstrumentsMixin",
     "character.SleeperSkinMixin",
