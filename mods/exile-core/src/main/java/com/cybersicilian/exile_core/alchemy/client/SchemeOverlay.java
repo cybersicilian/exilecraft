@@ -25,27 +25,37 @@ import net.minecraft.world.phys.HitResult;
 
 /**
  * The alchemist's scheme (Ian, 28 Nov 2026: "a piece of paper and a scheme much like Potion Craft"). While you look at a
- * filled cauldron, its brew map is held up in the top-right corner on a plain chart (Ian, 2026-12-03, by card; mock-up in
- * {@code docs/media/gui/alchemy-scheme/}): every mark at its art's own size and words at the GUI's, so nothing smears.
+ * filled cauldron, its brew map is held up in the top-right corner on a plain chart (Ian, 2026-12-03, by card), drawn
+ * from art fitted to the pixel grid (mock-up {@code docs/media/gui/alchemy-scheme/scheme-fine.png}): every mark at its
+ * art's own size and words at the GUI's, so nothing smears.
  * The work stays in the world (paddle, ladle, bellows, salts and herbs on the cauldron itself); the scheme is only how
  * you read it, so it never takes the mouse or pauses the game. North on the scheme is north in the world.
  *
- * <p>On the sheet ({@link SchemeChart}): the fog hatched outside what you've learned, with a pin prick for each effect
- * still in it; known effects as their icons, sealed once brewed here and ticked when you've brewed them before; curdles
- * at their true size; the queued path as one ink line, red where it would cross a curdle; and the bottle. Potion Craft's
+ * <p>On the sheet ({@link SchemeSheet}): a bank of cloud outside what you've learned, with a brass pin for each effect
+ * still in it; known effects as their medallions, sealed once brewed here and ticked when you've brewed them before;
+ * curdles as blots near their true size; the queued path as one ink line, red where it would cross a curdle, with a cross
+ * where it ends; and the flask. Potion Craft's
  * conveniences (Ian: "nice to use"): the effect you're steering for shows its field, inked solid once the bellows
  * would brew it; icons nearest the bottle lie on top; what's in your hand shows as a ghost before you use it ({@link SchemeHand}); the effect the bellows would
- * brew hangs on a tab under the sheet with the bellows' pumps; depth slides out on a tab at the left only while it
- * matters ({@link SchemeDepth}, #1219). On a fresh pot your bookmarks for its base sit above the sheet (#1220).
+ * brew hangs on a parchment tag under the sheet with the bellows' pumps; depth is a glass tube at the left, shown only
+ * while it matters ({@link SchemeDepth}, #1219). On a fresh pot your bookmarks for its base hang as tags above (#1220).
  */
 public final class SchemeOverlay {
     public static final ResourceLocation LAYER = id("alchemy_scheme");
     private static final String DIR = "textures/alchemy/";
-    private static final ResourceLocation SEAL = id(DIR + "seal_small.png");
+    private static final ResourceLocation SEAL = id(DIR + "seal_small.png"), TAG = id(DIR + "scheme/tag.png");
+    private static final ResourceLocation PIN = id(DIR + "scheme/pin.png"), CROSS = id(DIR + "scheme/cross.png");
+    /** Curdle blots, drawn at these sizes; each curdle takes the nearest to its true one. */
+    private static final int[] BLOTS = {6, 8, 10, 12, 14, 16, 20, 24, 28, 32};
+    private static final ResourceLocation[] BLOT = new ResourceLocation[BLOTS.length];
+    static {
+        for (int i = 0; i < BLOTS.length; i++) BLOT[i] = id(DIR + "scheme/curdle_" + BLOTS[i] + ".png");
+    }
     /** Brew kinds in ordinal order, then the blank mark for a node still in fog. */
     private static final String[] KINDS = {"flask", "draught", "coating", "unknown"};
-    private static final int ICON = 16, TAB = 19, RIBBON = 0xFF8A2A1A, PRICK = 0xAA3B2414, SLUDGE = 0xFF6A3A1A;
-    private static final int CURDLE_FILL = 0x508A2A1A, CURDLE_FAINT = 0x288A2A1A;
+    private static final int ICON = 16, SLUDGE = 0xFF6A3A1A, ASH = 0xFF9A8A6E, ASH_LIT = 0xFFB8AA8E;
+    /** The tag sprite (tools/gui/alchemy_scheme/fit.py): its size and the deckled end kept whole each side. */
+    private static final int TAG_W = 40, TAG_H = 18, TAG_END = 6, PIN_SIZE = 4, CROSS_SIZE = 7;
     /** Bookmarks shown on the strip; the rest wait in the Ledger. */
     private static final int MAX_MARKS = 4;
     /** Map units (squared) within which the nearest known effect is the one the depth tab lines up with. */
@@ -77,9 +87,8 @@ public final class SchemeOverlay {
         Font font = mc.font;
 
         RenderSystem.enableBlend();
-        SchemeChart.sheet(g, x0, y0, radius, Math.min(radius, Math.round(v.clear() * k)),
+        SchemeSheet.draw(g, x0, y0, radius, Math.min(radius, Math.round(v.clear() * k)),
                 v.outer() > v.inner() + 0.01f ? Math.round(v.inner() * k) : 0);
-        g.drawString(font, "N", p.cx() - font.width("N") / 2, p.cy() - radius - 4, SchemeChart.INK, false);
         if (v.sludge()) {
             Component s = Component.translatable("exile_core.alchemy.scheme.sludge");
             g.drawString(font, s, p.cx() - font.width(s) / 2, p.cy() - 4, SLUDGE, false);
@@ -134,15 +143,18 @@ public final class SchemeOverlay {
         Vec3[] ghost = new Vec3[1];
         SchemeHand.Curdles curdles = new SchemeHand.Curdles(v.curdles(), p);
         int steering = steer;
+        int[] end = new int[2];
+        boolean[] queued = {false};
+        curdles(g, v, p);   // art first: a blit goes out at once, the managed fills after it
+        pins(g, v, p);
         g.drawManaged(() -> {
-            curdles(g, v, p);
             field(g, v, p, steering, brewing != null);
-            pricks(g, v, p);
             if (v.preview()) {
-                path(g, v, p, curdles);
+                queued[0] = path(g, v, p, curdles, end);
                 ghost[0] = SchemeHand.draw(g, v, p, curdles, mc.player);
             }
         });
+        if (queued[0]) g.blit(CROSS, end[0] - CROSS_SIZE / 2, end[1] - CROSS_SIZE / 2, 0f, 0f, CROSS_SIZE, CROSS_SIZE, CROSS_SIZE, CROSS_SIZE);
         // known effects, farthest from the bottle first, so where it is stays on top when icons crowd
         List<Integer> known = new ArrayList<>();
         for (int i = 0, k = 0; i + CauldronView.NODE - 1 < n.length; i += CauldronView.NODE, k++) {
@@ -159,13 +171,17 @@ public final class SchemeOverlay {
         return new Brew(label, labelKind, steerZ, ghost[0]);
     }
 
-    /** Curdle patches at their true size; faint when keyed to a reagent this brew lacks. */
+    /** Curdle blots at the drawn size nearest their true one; faint when keyed to a reagent this brew lacks. */
     private static void curdles(GuiGraphics g, CauldronView v, SchemeChart.Plot p) {
         int[] c = v.curdles();
         for (int i = 0; i + CauldronView.CURDLE - 1 < c.length; i += CauldronView.CURDLE) {
+            int across = Math.round(2 * c[i + 3] / 100f * p.k()), b = 0;
+            for (int j = 1; j < BLOTS.length; j++) if (Math.abs(BLOTS[j] - across) < Math.abs(BLOTS[b] - across)) b = j;
+            int n = BLOTS[b];
             boolean live = c[i + 4] != 0;
-            SchemeChart.disc(g, p.x(c[i] / 100f), p.y(c[i + 1] / 100f), c[i + 3] / 100f * p.k(),
-                    live ? CURDLE_FILL : CURDLE_FAINT, live ? SchemeChart.CURDLE : CURDLE_FILL);
+            if (!live) RenderSystem.setShaderColor(1f, 1f, 1f, 0.35f);
+            g.blit(BLOT[b], p.x(c[i] / 100f) - n / 2, p.y(c[i + 1] / 100f) - n / 2, 0f, 0f, n, n, n, n);
+            if (!live) RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
         }
     }
 
@@ -181,20 +197,19 @@ public final class SchemeOverlay {
                 inside || n[i + 5] == 2 ? 1 : 2);
     }
 
-    /** A pin prick for each effect still in fog: something is there, not what. */
-    private static void pricks(GuiGraphics g, CauldronView v, SchemeChart.Plot p) {
+    /** A brass pin for each effect still in fog: something is there, not what. */
+    private static void pins(GuiGraphics g, CauldronView v, SchemeChart.Plot p) {
         int[] n = v.nodes();
         String[] ids = v.nodeIds();
         for (int i = 0, k = 0; i + CauldronView.NODE - 1 < n.length; i += CauldronView.NODE, k++) {
             if (k < ids.length && !ids[k].isEmpty()) continue;
-            int x = p.x(n[i] / 100f), y = p.y(n[i + 1] / 100f);
-            g.fill(x - 2, y - 2, x + 2, y + 2, SchemeChart.PAPER);
-            g.fill(x - 1, y - 1, x + 1, y + 1, PRICK);
+            g.blit(PIN, p.x(n[i] / 100f) - PIN_SIZE / 2, p.y(n[i + 1] / 100f) - PIN_SIZE / 2, 0f, 0f,
+                    PIN_SIZE, PIN_SIZE, PIN_SIZE, PIN_SIZE);
         }
     }
 
-    /** The queued path from the bottle, one ink line, red where it would cross a curdle, a dot where it ends. */
-    private static void path(GuiGraphics g, CauldronView v, SchemeChart.Plot p, SchemeHand.Curdles curdles) {
+    /** The queued path from the bottle, one ink line, red where it would cross a curdle; {@code end} gets where it ends. */
+    private static boolean path(GuiGraphics g, CauldronView v, SchemeChart.Plot p, SchemeHand.Curdles curdles, int[] end) {
         Vec3 at = new Vec3(v.markerX(), v.markerY(), v.markerZ());
         List<Vec3> pts = SchemeHand.path(v);
         for (Vec3 q : pts) {
@@ -202,8 +217,9 @@ public final class SchemeOverlay {
                     curdles.ink(at, q, SchemeChart.INK), 1);
             at = q;
         }
-        if (!pts.isEmpty()) g.fill(p.x((float) at.x()) - 1, p.y((float) at.y()) - 1, p.x((float) at.x()) + 2,
-                p.y((float) at.y()) + 2, SchemeChart.INK);
+        end[0] = p.x((float) at.x());
+        end[1] = p.y((float) at.y());
+        return !pts.isEmpty();
     }
 
     /** A small inked tick, on a speck of paper so it reads over the icon's frame. */
@@ -216,44 +232,55 @@ public final class SchemeOverlay {
         g.fill(x + 4, y - 3, x + 5, y - 2, SchemeChart.INK);
     }
 
-    /** The tab under the sheet: the effect the bellows would brew (icon and name) and the pumps it has had. */
+    /** A parchment tag w wide: the drawn tag's deckled ends kept whole, its middle tiled. */
+    private static void tag(GuiGraphics g, int x, int y, int w) {
+        int mid = TAG_W - 2 * TAG_END;
+        g.blit(TAG, x, y, 0f, 0f, TAG_END, TAG_H, TAG_W, TAG_H);
+        for (int at = x + TAG_END; at < x + w - TAG_END; at += mid) {
+            g.blit(TAG, at, y, TAG_END, 0f, Math.min(mid, x + w - TAG_END - at), TAG_H, TAG_W, TAG_H);
+        }
+        g.blit(TAG, x + w - TAG_END, y, TAG_W - TAG_END, 0f, TAG_END, TAG_H, TAG_W, TAG_H);
+    }
+
+    /** The tag under the sheet: the effect the bellows would brew (icon and name) and the pumps it has had, as embers. */
     private static void tab(GuiGraphics g, Font font, CauldronView v, int x0, int y0, int size, Brew b) {
         int pips = v.heat() > 0 ? Math.max(1, v.pumps()) : 0;
         if (b.label == null && pips == 0) return;
         Component name = b.label == null ? null : Component.translatable("exile_core.alchemy.effect." + b.label);
-        int w = 6 + (name != null ? ICON + 4 + font.width(name) : 0) + (pips > 0 ? (name != null ? 6 : 0) + pips * 5 - 2 : 0);
-        int tx = x0 + (size - w) / 2, ty = y0 + size - 1, x = tx + 3;
-        g.fill(tx, ty, tx + w, ty + TAB, SchemeChart.INK);
-        g.fill(tx + 1, ty, tx + w - 1, ty + TAB - 1, SchemeChart.PAPER);
+        int w = 16 + (name != null ? ICON + 4 + font.width(name) : 0) + (pips > 0 ? (name != null ? 6 : 0) + pips * 6 - 2 : 0);
+        int tx = x0 + (size - w) / 2, ty = y0 + size - 4, x = tx + 8, mid = ty + TAG_H / 2;
+        tag(g, tx, ty, w);
         if (name != null) {
-            g.blit(iconFor(b.label, b.labelKind), x, ty + 1, 0f, 0f, ICON, ICON, ICON, ICON);
-            g.drawString(font, name, x + ICON + 4, ty + 5, SchemeChart.INK, false);
+            g.blit(iconFor(b.label, b.labelKind), x, mid - ICON / 2, 0f, 0f, ICON, ICON, ICON, ICON);
+            g.drawString(font, name, x + ICON + 4, mid - 4, SchemeChart.INK, false);
             x += ICON + 4 + font.width(name) + 6;
         }
-        for (int i = 0; i < pips; i++) {
-            g.fill(x + i * 5, ty + 7, x + i * 5 + 3, ty + 10, i < v.heat() ? SchemeChart.EMBER : 0x403B2414);
+        for (int i = 0; i < pips; i++) {   // lit embers for the pumps that took, ash for the rest
+            boolean lit = i < v.heat();
+            int px = x + i * 6;
+            g.fill(px, mid - 2, px + 4, mid + 2, lit ? SchemeChart.EMBER_DARK : ASH);
+            g.fill(px + 1, mid - 1, px + 3, mid + 1, lit ? SchemeChart.EMBER : ASH_LIT);
+            if (lit) g.fill(px + 1, mid - 1, px + 2, mid, SchemeChart.GLINT);
         }
     }
 
-    /** The bookmark strip above the sheet: a ribbon, the brew's effects as icons, then their names. Returns its height. */
+    /** The bookmarks above the sheet, a tag each: the brew's effects as icons, then their names. Returns their height. */
     private static int bookmarks(GuiGraphics g, Font font, List<AlchemyMemory.Recipe> marks, int x0, int y, int size) {
-        int n = Math.min(MAX_MARKS, marks.size()), row = ICON + 2, h = n * row + 4;
-        g.fill(x0, y, x0 + size, y + h, SchemeChart.INK);
-        g.fill(x0 + 1, y + 1, x0 + size - 1, y + h - 1, SchemeChart.PAPER);
+        int n = Math.min(MAX_MARKS, marks.size()), row = TAG_H + 1;
         for (int i = 0; i < n; i++) {
-            int ry = y + 2 + i * row, x = x0 + 12;
-            g.fill(x0 + 5, ry, x0 + 8, ry + ICON, RIBBON);
+            int ry = y + i * row, x = x0 + 8, mid = ry + TAG_H / 2;
+            tag(g, x0, ry, size);
             StringBuilder names = new StringBuilder();
             for (String e : marks.get(i).card().effectIds()) {
-                g.blit(iconFor(e, 1), x, ry + 1, 0f, 0f, ICON, ICON, ICON, ICON);
+                g.blit(iconFor(e, 1), x, mid - ICON / 2, 0f, 0f, ICON, ICON, ICON, ICON);
                 x += ICON + 1;
                 if (!names.isEmpty()) names.append(" + ");
                 names.append(Component.translatable("exile_core.alchemy.effect." + e).getString());
             }
-            int room = x0 + size - 5 - (x + 3);
-            if (room > 12) g.drawString(font, font.plainSubstrByWidth(names.toString(), room), x + 3, ry + 5, SchemeChart.INK, false);
+            int room = x0 + size - 8 - (x + 3);
+            if (room > 12) g.drawString(font, font.plainSubstrByWidth(names.toString(), room), x + 3, mid - 4, SchemeChart.INK, false);
         }
-        return h + 3;
+        return n * row + 2;
     }
 
     /** An effect's own icon if the art has one, otherwise its kind's frame. */
@@ -269,6 +296,9 @@ public final class SchemeOverlay {
         });
     }
 
-    /** Drops the cached effect icons, so a resource reload picks up new art. */
-    public static void clearIconCache() { ICONS.clear(); }
+    /** Drops the cached effect icons and the baked sheet, so a resource reload picks up new art. */
+    public static void clearIconCache() {
+        ICONS.clear();
+        SchemeSheet.invalidate();
+    }
 }
