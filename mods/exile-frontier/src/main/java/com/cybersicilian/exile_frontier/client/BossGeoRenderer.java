@@ -1,13 +1,17 @@
 package com.cybersicilian.exile_frontier.client;
 
 import com.cybersicilian.exile_frontier.boss.parts.BodyTurn;
+import com.cybersicilian.exile_frontier.boss.parts.Limbs;
+import com.cybersicilian.exile_frontier.boss.parts.Parted;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.math.Axis;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
@@ -26,7 +30,8 @@ import software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer;
  * out: it tints red only while hurt. A parted boss also shows its damage cracks ({@link BossCracks}), and a model that
  * is a {@link GlowStrength} sets each bone's glow (molten seams that breathe). A {@link BodyTurn} is drawn turned
  * (a climber on a wall or ceiling). A move cut short on its "action" controller eases into the next pose instead of
- * jumping ({@link CutBlendClient}). Each boss brings only its {@link GeoModel} and shadow.
+ * jumping ({@link CutBlendClient}). A parted mob that has lost legs leans toward that side, and rocks back as a part
+ * breaks ({@link Limbs}). Each boss brings only its {@link GeoModel} and shadow.
  */
 public class BossGeoRenderer<T extends Entity & GeoAnimatable> extends GeoEntityRenderer<T> {
     public BossGeoRenderer(EntityRendererProvider.Context context, GeoModel<T> model, float shadow) {
@@ -117,6 +122,27 @@ public class BossGeoRenderer<T extends Entity & GeoAnimatable> extends GeoEntity
             pose.mulPose(turn.bodyTurn(partial));
         }
         super.applyRotations(animatable, pose, age, yaw, partial, scale);
+        if (animatable instanceof Parted parted) applyWounds(parted, pose, partial);
+    }
+
+    /** Degrees a part breaking rocks the drawn body back at most. */
+    private static final float FLINCH = 7.0F;
+
+    /**
+     * A parted mob drawn hurt, about its feet: it leans toward the side it has lost legs on ({@link Limbs#LEAN} a leg),
+     * and rocks back as a part breaks ({@code Cracks.flinch}).
+     */
+    private void applyWounds(Parted parted, PoseStack pose, float partial) {
+        float lean = 0.0F;
+        for (Limbs.Loss loss : parted.limbs().losses()) {
+            if (loss.kind() != Limbs.Kind.LEG || !parted.parts().broken(loss.zone())) continue;
+            float side = getGeoModel().getBone(loss.zone()).map(GeoBone::getPivotX).orElse(0.0F);
+            lean -= Math.signum(side) * Limbs.LEAN; // a turn about +z lifts GeckoLib's +x, so the lost side drops
+        }
+        lean = Mth.clamp(lean, -Limbs.MOST_LEAN, Limbs.MOST_LEAN);
+        float flinch = parted.cracks().flinch(partial) * FLINCH;
+        if (lean != 0) pose.mulPose(Axis.ZP.rotationDegrees(lean));
+        if (flinch != 0) pose.mulPose(Axis.XP.rotationDegrees(flinch)); // the front is -z, so +x tips the top back
     }
 
     @Override

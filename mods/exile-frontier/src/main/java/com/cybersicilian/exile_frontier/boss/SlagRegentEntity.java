@@ -5,6 +5,7 @@ import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
 import com.cybersicilian.exile_frontier.boss.parts.BossPartEntity;
 import com.cybersicilian.exile_frontier.boss.parts.BossParts;
+import com.cybersicilian.exile_frontier.boss.parts.Limbs;
 import com.cybersicilian.exile_frontier.boss.parts.PartedBoss;
 import com.cybersicilian.exile_frontier.boss.parts.WorldClockController;
 import com.cybersicilian.exile_frontier.foundry.FoundryData;
@@ -219,8 +220,8 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
     /**
      * Its body as hitboxes: the visor a weak spot; four slag plates that crack and break, letting only 0.6 of a blow
      * through while whole (the half-health shed breaks any left); the star coal behind the chest plate, a weak spot
-     * once that plate is gone; the maul, whose clinker head breaks off and spills Cinderite; the ladle, which breaks
-     * away, pours its slag and ends the fling.
+     * once that plate is gone; the maul, whose clinker head breaks off and spills Cinderite, leaving the slam a short
+     * blow of its forearm's stump and ending the pummel; the ladle, which breaks away, pours its slag and ends the fling.
      */
     private static final BossParts.Spec PARTS = new BossParts.Spec(
             ResourceLocation.fromNamespaceAndPath(ExileFrontier.MOD_ID, "slag_regent"), 1.0F,
@@ -232,9 +233,20 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
                     BossParts.Zone.breaks("plate_back", 0.6F, 0.06F, 1.0F),
                     BossParts.Zone.breaks("plate_left", 0.6F, 0.04F, 1.0F),
                     BossParts.Zone.breaks("plate_right", 0.6F, 0.04F, 1.0F),
-                    BossParts.Zone.breaks("maul", 0.8F, 0.08F, 1.0F),
+                    BossParts.Zone.breaks("maul", 0.8F, 0.08F, 0.0F),
                     BossParts.Zone.breaks("ladle", 1.0F, 0.05F, 0.0F)),
             Blocks.BLACKSTONE.defaultBlockState(), SoundEvents.STONE_BREAK, SoundEvents.DECORATED_POT_SHATTER);
+    /** What its limbs make (Limbs): the maul is the pummel's fist; the ladle flings. */
+    static final Limbs LIMBS = Limbs.declare(PARTS.model(), Limbs.builder()
+            .held("maul", "pummel")
+            .held("ladle", "ladle_fling")
+            .build());
+    /**
+     * With its maul broken, the slam lands this share of the way out to where the maul would have, in a ring this much
+     * smaller, and this much weaker.
+     */
+    private static final double STUMP_REACH = 0.55, STUMP_RING = 0.6;
+    private static final float STUMP_DAMAGE = 0.6F;
     /** The slag crust, as plates; the shed breaks them all. */
     private static final List<String> PLATES = List.of("plate_chest", "plate_back", "plate_left", "plate_right");
     /** Cinderite the maul's head spills when it breaks off. */
@@ -471,23 +483,29 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
             return false; // guttering or drawing breath, it swings at nobody
         }
         Vec3 head = parts().boneAt(CLIPS[0], SLAM_IMPACT, "maul");
-        Vec3 at = head != null ? new Vec3(head.x, getY(), head.z)
+        Vec3 maul = head != null ? new Vec3(head.x, getY(), head.z)
                 : position().add(Vec3.directionFromRotation(0.0F, yBodyRot).scale(SLAM_REACH));
+        boolean stump = parts().broken("maul"); // no maul: its forearm's stump comes down, short of where the maul fell
+        Vec3 at = stump ? position().add(maul.subtract(position()).scale(STUMP_REACH)) : maul;
+        double radius = stump ? SLAM_RADIUS * STUMP_RING : SLAM_RADIUS;
         cue(SLAM_CUE);
-        windup(SLAM_IMPACT, new GroundMark(at, SLAM_RADIUS, FX.get("slagfire")), () -> slamLands(at));
+        windup(SLAM_IMPACT, new GroundMark(at, radius, FX.get("slagfire")), () -> slamLands(at, radius));
         return true;
     }
 
-    /** The maul strikes the ground: everyone within the marked ring is hit and thrown back from the Regent. */
-    private void slamLands(Vec3 at) {
+    /**
+     * The maul (or, broken, its forearm's stump) strikes the ground: everyone within the marked ring is hit and thrown
+     * back from the Regent; the stump's ring is smaller and its blow weaker.
+     */
+    private void slamLands(Vec3 at, double radius) {
         if (!(level() instanceof ServerLevel level) || draught.stands()) {
             return;
         }
-        float damage = (float) getAttributeValue(Attributes.ATTACK_DAMAGE);
-        AABB blow = new AABB(at, at).inflate(SLAM_RADIUS, 2.0, SLAM_RADIUS);
+        float damage = (float) getAttributeValue(Attributes.ATTACK_DAMAGE) * (radius < SLAM_RADIUS ? STUMP_DAMAGE : 1.0F);
+        AABB blow = new AABB(at, at).inflate(radius, 2.0, radius);
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, blow, e -> e != this && e.isAlive()
                 && !(e instanceof BossPartEntity) && !(e instanceof Player p && (p.isCreative() || p.isSpectator()))
-                && Mth.square(e.getX() - at.x) + Mth.square(e.getZ() - at.z) <= SLAM_RADIUS * SLAM_RADIUS)) {
+                && Mth.square(e.getX() - at.x) + Mth.square(e.getZ() - at.z) <= radius * radius)) {
             if (e.hurt(damageSources().mobAttack(this), damage)) {
                 Vec3 push = new Vec3(e.getX() - getX(), 0.0, e.getZ() - getZ()).normalize().scale(0.9);
                 e.push(push.x, 0.35, push.z);

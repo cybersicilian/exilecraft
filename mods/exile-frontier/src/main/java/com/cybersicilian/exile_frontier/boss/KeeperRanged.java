@@ -79,6 +79,11 @@ final class KeeperRanged {
                 new Whirligigs.Look(fx.get("flare"), fx.get("spark"), fx.get("star"), fx.get("mark"), fx.get("burst")));
     }
 
+    /** Whether the limb that makes {@code move} is still on it (a move begun before it broke lands only if so). */
+    private boolean can(String move) {
+        return FoundryKeeperEntity.LIMBS.can(keeper.parts(), move);
+    }
+
     /** Whether the torch is burning: it stands, swings at nobody and holds its pours. */
     boolean burning() {
         return torch.burning();
@@ -89,7 +94,7 @@ final class KeeperRanged {
         ThermalShock heat = keeper.heat();
         if (torch.burning()) {
             burn(level, target);
-        } else if (++torchTimer >= TORCH_PERIOD && !keeper.windingUp() && heat.canPour()) {
+        } else if (++torchTimer >= TORCH_PERIOD && !keeper.windingUp() && heat.canPour() && can("flame_arm")) {
             double d = keeper.distanceTo(target);
             if (d >= TORCH_NEAR && d <= TORCH_FAR && keeper.hasLineOfSight(target)) {
                 torchTimer = 0;
@@ -97,7 +102,7 @@ final class KeeperRanged {
             }
         }
         if (keeper.phase() >= 2 && ++whirlTimer >= WHIRL_PERIOD && !keeper.windingUp() && !torch.burning()
-                && heat.canPour()) {
+                && heat.canPour() && can("whirligig")) {
             whirlTimer = 0;
             keeper.cue(FoundryKeeperEntity.WHIRL_CUE); // the right tongs dip into the crucible and whip the rotors up
             keeper.windup(WHIRL_RELEASE, this::fling);
@@ -116,7 +121,7 @@ final class KeeperRanged {
         keeper.cue(FoundryKeeperEntity.TORCH_CUE);
         keeper.windup(TORCH_IGNITE, lane, () -> {
             ThermalShock heat = keeper.heat();
-            if (!heat.stands() && heat.canPour() && keeper.level() instanceof ServerLevel level) {
+            if (!heat.stands() && heat.canPour() && can("flame_arm") && keeper.level() instanceof ServerLevel level) {
                 torch.light(yaw, TORCH_JET);
                 keeper.addHeat(level, TORCH_HEAT); // it burns from the crucible
                 keeper.playSound(SoundEvents.FIRECHARGE_USE, 2.5F, 0.7F);
@@ -175,7 +180,7 @@ final class KeeperRanged {
     /** The rotors leave the crucible's mouth whirling, one for each player in turn, the target first. */
     private void fling() {
         ThermalShock heat = keeper.heat();
-        if (!(keeper.level() instanceof ServerLevel level) || heat.stands() || !heat.canPour()) {
+        if (!(keeper.level() instanceof ServerLevel level) || heat.stands() || !heat.canPour() || !can("whirligig")) {
             return;
         }
         Vec3 from = keeper.parts().boneAt(WHIRL_CLIP, WHIRL_RELEASE, "crucible_molten");

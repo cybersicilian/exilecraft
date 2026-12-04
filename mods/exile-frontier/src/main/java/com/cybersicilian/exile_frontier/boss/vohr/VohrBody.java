@@ -3,6 +3,7 @@ package com.cybersicilian.exile_frontier.boss.vohr;
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.boss.BossFx;
 import com.cybersicilian.exile_frontier.boss.parts.BossParts;
+import com.cybersicilian.exile_frontier.boss.parts.Limbs;
 import com.cybersicilian.exile_frontier.boss.parts.WorldClockController;
 import com.cybersicilian.exile_frontier.boss.vohr.VohrYmTeratEntity.Act;
 import java.util.List;
@@ -43,6 +44,11 @@ final class VohrBody {
                     BossParts.Zone.breaks("spike", 1.0F, SPIKE_SHARE, 0.0F).chips(Blocks.GOLD_BLOCK.defaultBlockState()),
                     BossParts.Zone.breaks("blade", 1.0F, BLADE_SHARE, 0.0F).chips(Blocks.IRON_BLOCK.defaultBlockState())),
             Blocks.QUARTZ_BLOCK.defaultBlockState(), SoundEvents.CALCITE_HIT, SoundEvents.AMETHYST_CLUSTER_BREAK);
+    /** Losing the blade or the spike makes her reel (Limbs); the spike takes Pierce with it, the blade only its reach. */
+    static final Limbs LIMBS = Limbs.declare(PARTS.model(), Limbs.builder()
+            .held("blade")
+            .tail("spike", 0.0F, "pierce")
+            .build());
 
     /** A part gone: the mask rings as it cracks through, the spire snaps, the blade shears off its haft. */
     static void broken(ServerLevel level, String zone, Vec3 at) {

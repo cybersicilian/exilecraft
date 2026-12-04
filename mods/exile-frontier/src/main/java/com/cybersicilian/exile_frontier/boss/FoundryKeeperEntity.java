@@ -6,6 +6,7 @@ import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
 import com.cybersicilian.exile_frontier.boss.parts.BossPartEntity;
 import com.cybersicilian.exile_frontier.boss.parts.BossParts;
+import com.cybersicilian.exile_frontier.boss.parts.Limbs;
 import com.cybersicilian.exile_frontier.boss.parts.PartedBoss;
 import com.cybersicilian.exile_frontier.boss.parts.WorldClockController;
 import com.cybersicilian.exile_frontier.foundry.BoundCaptives;
@@ -154,23 +155,33 @@ public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
     /**
      * Its body as hitboxes: the cast mask a weak spot (the {@code head} zone); the crucible behind its copper cradle,
      * which takes 0.7 of a blow until the cradle is beaten off and then 1.5, the bare pot open to the blade; the left
-     * tongs, which break away and end the cast throws, since that hand dips and throws them.
+     * tongs, which break away and end the cast throws, since that hand dips and throws them; the right forearm, the
+     * Mould Torch's arm, which breaks off at the elbow and takes the torch and the Whirligigs with it.
      */
     private static final BossParts.Spec PARTS = new BossParts.Spec(
             ResourceLocation.fromNamespaceAndPath(ExileFrontier.MOD_ID, "foundry_keeper"), 1.0F,
             List.of(BossParts.Hitbox.of("mask", "head"), BossParts.Hitbox.of("crucible", "cradle"),
-                    BossParts.Hitbox.of("left_tongs")),
+                    BossParts.Hitbox.of("left_tongs"), BossParts.Hitbox.of("right_forearm")),
             List.of(BossParts.Zone.weak("head", 1.25F),
                     BossParts.Zone.breaks("cradle", 0.7F, 0.06F, 1.5F).chips(Blocks.CUT_COPPER.defaultBlockState()),
-                    BossParts.Zone.breaks("left_tongs", 1.0F, 0.05F, 0.0F)),
+                    BossParts.Zone.breaks("left_tongs", 1.0F, 0.05F, 0.0F),
+                    BossParts.Zone.breaks("right_forearm", 1.0F, 0.07F, 0.0F)),
             Blocks.ANVIL.defaultBlockState(), SoundEvents.IRON_GOLEM_DAMAGE, SoundEvents.ANVIL_DESTROY);
+    /**
+     * What its limbs make (Limbs): the left tongs dip and throw the casts; the right forearm burns the Mould Torch and
+     * whips up the Whirligigs; the clap needs one tong-arm left to swing.
+     */
+    static final Limbs LIMBS = Limbs.declare(PARTS.model(), Limbs.builder()
+            .held("left_tongs", "cast_throw", "tong_clap")
+            .arm("right_forearm", "flame_arm", "whirligig", "tong_clap")
+            .build());
 
     @Override
     protected BossParts.Spec partSpec() {
         return PARTS;
     }
 
-    /** The bare pot spits molten iron; the tongs fall away in sparks; the mask goes out in smoke. */
+    /** The bare pot spits molten iron; the tongs fall away in sparks; the torch arm goes out; the mask smokes. */
     @Override
     protected void onPartBroken(String zone, Vec3 at, @Nullable DamageSource source) {
         if (!(level() instanceof ServerLevel level)) return;
@@ -180,6 +191,11 @@ public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
                 level.playSound(null, at.x, at.y, at.z, SoundEvents.LAVA_POP, getSoundSource(), 2.0F, 0.6F);
             }
             case "left_tongs" -> level.sendParticles(FX.get("spark"), at.x, at.y, at.z, 16, 0.3, 0.3, 0.3, 0.2);
+            case "right_forearm" -> { // the torch arm sheared at the elbow: its jet dies with it
+                ranged.douse(level);
+                level.sendParticles(FX.get("spark"), at.x, at.y, at.z, 24, 0.4, 0.4, 0.4, 0.25);
+                level.sendParticles(FX.get("soot"), at.x, at.y, at.z, 10, 0.3, 0.3, 0.3, 0.02);
+            }
             default -> level.sendParticles(FX.get("soot"), at.x, at.y, at.z, 10, 0.3, 0.3, 0.3, 0.02);
         }
     }
@@ -254,8 +270,8 @@ public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
      */
     @Override
     public boolean doHurtTarget(Entity target) {
-        if (heat.stands() || windingUp() || ranged.burning()) {
-            return false; // staggered, planted, mid-blow or burning: it swings at nobody
+        if (heat.stands() || windingUp() || ranged.burning() || !LIMBS.can(parts(), "tong_clap")) {
+            return false; // staggered, planted, mid-blow, burning or armless: it swings at nobody
         }
         GroundArc arc = new GroundArc(position(), yBodyRot, CLAP_INNER, CLAP_OUTER, CLAP_HALF_ANGLE, FX.get("mark"));
         cue(CLAP_CUE);
@@ -265,7 +281,7 @@ public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
 
     /** The jaws clap shut: everyone in the marked arc is hit and thrown back. Quenched mid-swing, it fizzles. */
     private void clapLands(GroundArc arc) {
-        if (!(level() instanceof ServerLevel level) || heat.stands()) {
+        if (!(level() instanceof ServerLevel level) || heat.stands() || !LIMBS.can(parts(), "tong_clap")) {
             return;
         }
         float damage = (float) getAttributeValue(Attributes.ATTACK_DAMAGE);
@@ -417,7 +433,7 @@ public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
             pourTimer = 0;
         }
 
-        if (phase() >= 2 && !parts().broken("left_tongs") && ++castTimer >= THROW_PERIOD && !windingUp()
+        if (phase() >= 2 && LIMBS.can(parts(), "cast_throw") && ++castTimer >= THROW_PERIOD && !windingUp()
                 && !ranged.burning()) {
             castTimer = 0;
             cue(THROW_CUE); // the left tongs dip into the crucible for the copy
@@ -631,7 +647,7 @@ public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
     private void releaseCast() {
         LivingEntity target = getTarget();
         if (!(level() instanceof ServerLevel level) || target == null || !target.isAlive() || heat.stands()
-                || parts().broken("left_tongs")) {
+                || !LIMBS.can(parts(), "cast_throw")) {
             return;
         }
         Vec3 from = parts().boneAt(CLIPS[THROW_CUE - CLAP_CUE], THROW_RELEASE, "left_tongs");

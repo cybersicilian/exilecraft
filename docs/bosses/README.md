@@ -287,6 +287,49 @@ can read, and still Minecraftesque (box models, pixel art from palette ramps, tw
    normal keeps it so. `bosses.py` runs `geo_zfight.py` on every model it writes. It gives such cubes different
    `inflate` steps of 0.06 px: the deeper bone stands over its parent, and otherwise the steps alternate like map
    colours. `geo_zfight.py MODEL --check` reports any fights left.
+9. **Limbs break off, and the fight answers** (Ian, 2026-12-03: "make sure all the bosses are destructible, respond
+   to the loss of limbs"). Every limb (a bone named as a leg, arm, claw, tail or wing: `geo_stumps.LIMB`) is a crack
+   zone or sits under one. As it bakes, `bosses.py` gives each limb zone a `<zone>_stump` (`geo_stumps.py`): the root
+   end of the limb's own cubes, two fifths out, with a torn, stepped face. It sits beside the limb, under its parent,
+   so it stays when the limb hides, and it takes the limb's look, chipped where plated. What a loss costs is data
+   beside the spec: `Limbs.declare(model, Limbs.builder().legs(slow, ...).arm(zone, moves...).held(zone,
+   moves...).tail(zone, slow, moves...))`. When a limb breaks (`PartHooks`, before the boss's own `onPartBroken`):
+   - the boss reels (`FrontierBoss.reel`): 24 ticks, or 12 for a dropped tool. It holds its ground and facing and
+     starts nothing; a blow already winding still lands.
+   - a leg or tail slows it. The slows add up, to at most 70%.
+   - the drawn body rocks back (`Cracks.flinch`) and leans 4° toward each lost leg's side, at most 14°
+     (`BossGeoRenderer`).
+   - a move is gone once every limb that makes it is lost. The boss asks `LIMBS.can(parts(), "tong_clap")` before it
+     starts the move.
+
+   What breaks today:
+   - The Keeper's torch arm breaks at the elbow. Its flame arm, whirligig and tong clap end, and the torch goes out.
+     Losing its tongs ends the cast throw.
+   - The Matriarch's eight legs break at the femur and slow her; four gone drop her and keep her off her web and walls till the shatter regrows them (legs are her grip, [03](03-splinter-matriarch.md)). Her brood's legs
+     do the same.
+   - The Regent's maul ends the pummel and its ladle ends the fling. With the maul gone, its slam lands short and
+     weaker, from the haft.
+   - Vohr's blade leaves her the haft's reach, and losing her spike ends Pierce.
+
+   A biped's legs don't break yet (#2093), and neither do Vohr's left arm and claws (#2095).
+10. **No part passes through another** (Ian, 2026-12-03: "don't collide into themselves in animations").
+    `bosses.py` runs `geo_unclip.py` on every clip it bakes:
+    - It poses the model each frame as GeckoLib does, every cube an oriented box, and measures by separating axes how
+      much deeper than at rest each pair of bones sinks in.
+    - A bone and the cube-carrying bone above it share a joint and are never measured. Two bones that meet at a joint
+      may dig in by half the thicker cube; any other pair, by a pixel.
+    - Where a pair sinks in too far, the lighter limb turns at its nearest joints (up to three, at most 40°) by the
+      least that clears it. The heavier one turns only where the lighter can't.
+    - Each frame starts from its neighbour's fix and pays to leave it. The turns are then eased in and out over the
+      frames around them, keeping a dodge one way apart from a dodge the other, and solved again. A pair it can't
+      clear inside those limits stays, and the check reports it (#2161).
+
+    Soft parts (glow, cloud, gel, smoke, liquid, leaves and cloth: `SOFT`) and bones hidden at rest (stumps, crack
+    slivers, and the other looks in `bosses.HIDDEN`) don't collide, and a clip in `bosses.UNCLIP_SKIP` stays as
+    drafted. `python3 tools/textures/boss_checks.py` reports what is left. It also checks that every boss is
+    destructible: it has crack zones, its limbs are zones with stumps, its Java spec's zones match, and each limb
+    zone's loss is declared. It fails a boss whose fight exists (`FIGHTS`) and lists bosses still in drafts, and gaps
+    held under an issue (`LATER`), as todo (#2094).
 
 ## Boss omens (2026-12-03, #2039)
 
