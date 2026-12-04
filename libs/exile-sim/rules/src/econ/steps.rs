@@ -18,12 +18,18 @@ pub enum Action {
     Stir,
     Fire,
     Wait,
+    Cut,
+    Knead,
+    Grind,
+    Quench,
+    Weave,
+    Inscribe,
 }
 
 impl Action {
     /// Hand work, paced by the worker's skill and mood; the rest take their ticks as written.
     pub fn by_hand(self) -> bool {
-        matches!(self, Action::Strike | Action::Pour | Action::Turn | Action::Stir)
+        !matches!(self, Action::Load | Action::Take | Action::Fire | Action::Wait)
     }
 }
 
@@ -40,6 +46,10 @@ pub struct Stack {
 
 fn one() -> f64 {
     1.0
+}
+
+fn first_tier() -> i32 {
+    1
 }
 
 fn once() -> i64 {
@@ -84,6 +94,9 @@ pub struct Process {
     pub family: String,
     pub skill: String,
     pub station: String,
+    /// The lowest tier of the family's ladder that runs the process.
+    #[serde(default = "first_tier")]
+    pub tier: i32,
     pub product: Stack,
     pub steps: Vec<StepDef>,
     #[serde(default)]

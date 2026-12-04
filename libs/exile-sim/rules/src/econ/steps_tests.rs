@@ -6,7 +6,7 @@ const FILE: &str = r##"{"family":"smithy","skill":"exile_core:smithing","station
   {"id":"heat","action":"fire","part":"forge","ticks":100,"inputs":[{"item":"minecraft:iron_ingot","count":1}]},
   {"id":"draw","action":"strike","part":"anvil","ticks":12,"repeat":8,"tool":"#c:tools/hammer"},
   {"id":"take","action":"take","part":"anvil","ticks":20,"outputs":[{"item":"exile_commons:horseshoe","count":4}]}],
- "tiers":{"2":{"ticks":{"heat":60},"add":[{"id":"quench","action":"pour","ticks":20,"after":"draw"}]},
+ "tiers":{"2":{"ticks":{"heat":60},"add":[{"id":"quench","action":"quench","ticks":20,"after":"draw"}]},
           "3":{"drop":["quench"]}}}"##;
 
 fn goods() -> BTreeMap<String, String> {
@@ -42,4 +42,21 @@ fn with_no_outputs_named_the_last_act_makes_the_product() {
     p.steps[2].outputs.clear();
     let acts = p.acts(1, &goods());
     assert_eq!(acts.last().unwrap().outputs.get("horseshoes"), Some(&4.0));
+}
+
+#[test]
+fn the_agreed_example_reads() {
+    let p: Process = serde_json::from_str(r##"{ "family": "smithy", "skill": "exile_core:smithing", "station": "#exile_core:workroom/smithy", "tier": 1,
+  "product": { "item": "exile_commons:horseshoe", "count": 4 },
+  "steps": [
+    { "id": "heat", "action": "fire", "part": "forge", "ticks": 100, "inputs": [ { "item": "minecraft:iron_ingot", "count": 1 } ] },
+    { "id": "draw", "action": "strike", "part": "anvil", "ticks": 12, "repeat": 8, "tool": "#c:tools/hammer",
+      "cue": { "sound": "minecraft:block.anvil.use", "particle": "minecraft:crit" } },
+    { "id": "take", "action": "take", "part": "anvil", "ticks": 20, "outputs": [ { "item": "exile_commons:horseshoe", "count": 4 } ] } ],
+  "tiers": { "3": { "ticks": { "heat": 60 }, "drop": [], "add": [ { "id": "true", "action": "grind", "part": "grindstone", "ticks": 30, "after": "draw" } ] } } }"##).unwrap();
+    assert_eq!(p.tier, 1);
+    let acts = p.acts(3, &goods());
+    assert_eq!(acts.len(), 1 + 8 + 1 + 1);
+    assert!(acts[9].action.by_hand(), "grinding is hand work");
+    assert!(!acts[0].action.by_hand(), "the forge heats on its own");
 }
