@@ -1,6 +1,7 @@
 {
   "skill": "farming",
   "area": "settle",
+  "importance": 2,
   "trained_by": "planting in a crop's climate, harvesting, and breeding crops and trees",
   "stations": "None",
   "root": {

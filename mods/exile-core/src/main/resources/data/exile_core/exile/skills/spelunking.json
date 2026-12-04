@@ -1,6 +1,7 @@
 {
   "skill": "spelunking",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Spelunking. It's dark down here, and frankly that's on you.",
   "trained_by": "moving through pitch-dark caves",
   "stations": "None",

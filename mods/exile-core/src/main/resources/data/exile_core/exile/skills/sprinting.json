@@ -1,6 +1,7 @@
 {
   "skill": "sprinting",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Sprinting. Running, but with commitment.",
   "trained_by": "distance sprinted",
   "stations": "None",

@@ -1,6 +1,7 @@
 {
   "skill": "insomnia",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Insomnia. Sleep is for people with fewer skills.",
   "trained_by": "staying up all night, more for each night in a row",
   "stations": "None",

@@ -125,6 +125,9 @@ def figure(part):
     return int(v) if v == int(v) and not m.group(2) else v
 
 
+RANKS = json.loads((Path(__file__).resolve().parent / "importance.json").read_text(encoding="utf-8"))["ranks"]
+
+
 def main():
     md = MD.read_text(encoding="utf-8")
     title = {s: s.capitalize() for a in AREAS.values() for s in a}
@@ -177,6 +180,7 @@ def main():
             doc = {
                 "skill": sk,
                 "area": area,
+                "importance": RANKS.get(sk, 3),   # tools/skills/importance.json (skill-importance.md)
                 "trained_by": rows[sk]["trained_by"],
                 "stations": rows[sk]["stations"],
                 "root": {"name": name,

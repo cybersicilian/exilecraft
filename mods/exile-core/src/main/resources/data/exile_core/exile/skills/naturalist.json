@@ -1,6 +1,7 @@
 {
   "skill": "naturalist",
   "area": "super",
+  "importance": 2,
   "discovered": "New skill: Naturalist. The outdoors has noticed you.",
   "trained_by": "training any skill under it",
   "stations": "None",

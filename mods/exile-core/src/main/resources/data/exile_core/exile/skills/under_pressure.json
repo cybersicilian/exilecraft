@@ -1,6 +1,7 @@
 {
   "skill": "under_pressure",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Under Pressure. It pushes. You push back. So far, a draw.",
   "trained_by": "pressure you live through",
   "stations": "None",

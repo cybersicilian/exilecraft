@@ -1,6 +1,7 @@
 {
   "skill": "improvised_armour",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Improvised Armour. Is that a bucket? On your head? It is.",
   "trained_by": "taking hits while wearing junk as armour",
   "stations": "None",

@@ -1,6 +1,7 @@
 {
   "skill": "doing_time",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Doing Time. You've learned a lot in here.",
   "trained_by": "serving jail time, and breaking out of jail",
   "stations": "None",

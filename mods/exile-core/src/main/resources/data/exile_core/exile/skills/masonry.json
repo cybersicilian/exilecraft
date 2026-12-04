@@ -1,6 +1,8 @@
 {
   "skill": "masonry",
   "area": "odd",
+  "importance": 3,
+  "foundation": "construction",
   "discovered": "New skill: Masonry. Rock, but more so.",
   "trained_by": "cutting stone at the stonecutter and other masonry stations",
   "stations": "None",

@@ -1,6 +1,7 @@
 {
   "skill": "bushcraft",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Bushcraft. You slept outside on purpose. Again.",
   "trained_by": "sleeping in a camp you pitched more than 64 blocks from any home or town",
   "stations": "None",

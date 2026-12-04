@@ -1,6 +1,7 @@
 {
   "skill": "petting",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Petting. This is the most important skill in the game. We are not joking.",
   "trained_by": "petting animals, once a day each",
   "stations": "None",

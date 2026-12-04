@@ -1,6 +1,7 @@
 {
   "skill": "falling",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Falling. You've been training for this since you learned to climb.",
   "trained_by": "surviving falls, more for longer ones",
   "stations": "None",

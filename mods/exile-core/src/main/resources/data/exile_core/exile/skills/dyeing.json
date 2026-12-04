@@ -1,6 +1,7 @@
 {
   "skill": "dyeing",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Dyeing. Your hands are blue. They will be blue for some time.",
   "trained_by": "dyeing cloth, wool, leather, glass and banners",
   "stations": "None",

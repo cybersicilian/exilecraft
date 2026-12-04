@@ -1,6 +1,7 @@
 {
   "skill": "agility",
   "area": "settle",
+  "importance": 3,
   "trained_by": "rolling, climbing, wall running, and rooftop courses in towns",
   "stations": "None",
   "root": {

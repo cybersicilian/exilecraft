@@ -1,6 +1,7 @@
 {
   "skill": "pottery",
   "area": "odd",
+  "importance": 3,
   "discovered": "New skill: Pottery. Mud, but with ambition.",
   "trained_by": "forming, firing and glazing clay",
   "stations": "None",

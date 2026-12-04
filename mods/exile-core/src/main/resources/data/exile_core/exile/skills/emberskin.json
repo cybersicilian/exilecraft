@@ -1,6 +1,7 @@
 {
   "skill": "emberskin",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Emberskin. You stood in a fire long enough to have an opinion about it.",
   "trained_by": "fire, lava and molten metal harm you live through",
   "stations": "None",

@@ -1,6 +1,7 @@
 {
   "skill": "trade",
   "area": "settle",
+  "importance": 2,
   "trained_by": "buying, selling and haggling with townsfolk, and finishing their requests",
   "stations": "Market counter",
   "root": {

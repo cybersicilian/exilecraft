@@ -1,6 +1,7 @@
 {
   "skill": "stargazing",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Stargazing. The sky is enormous and has no idea who you are.",
   "trained_by": "looking at the night sky through a spyglass",
   "stations": "None",

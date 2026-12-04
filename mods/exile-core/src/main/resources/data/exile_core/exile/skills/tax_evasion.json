@@ -1,6 +1,7 @@
 {
   "skill": "tax_evasion",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Tax Evasion. The crown sends its regards.",
   "trained_by": "carrying taxable cargo around toll posts, and paying short on tithes",
   "stations": "None",

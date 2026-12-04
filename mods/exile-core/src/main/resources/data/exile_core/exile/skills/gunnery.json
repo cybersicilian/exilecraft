@@ -1,6 +1,7 @@
 {
   "skill": "gunnery",
   "area": "fight",
+  "importance": 2,
   "trained_by": "fighting with guns",
   "stations": "None",
   "root": {

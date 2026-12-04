@@ -1,6 +1,7 @@
 {
   "skill": "forgery",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Forgery. Signed, sealed, made up.",
   "trained_by": "forging papers at a writing desk",
   "stations": "None",

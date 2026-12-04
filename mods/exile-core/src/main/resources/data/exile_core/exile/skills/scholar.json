@@ -1,6 +1,7 @@
 {
   "skill": "scholar",
   "area": "super",
+  "importance": 4,
   "discovered": "New skill: Scholar. There will be a test.",
   "trained_by": "training any skill under it",
   "stations": "None",

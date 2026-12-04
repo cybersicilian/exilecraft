@@ -1,6 +1,8 @@
 {
   "skill": "cooking",
   "area": "make",
+  "importance": 2,
+  "foundation": "farming",
   "trained_by": "cooking at any kitchen, by hand or with Create",
   "stations": "kitchen stations",
   "root": {

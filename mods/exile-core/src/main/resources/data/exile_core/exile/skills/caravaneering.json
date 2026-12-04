@@ -1,6 +1,7 @@
 {
   "skill": "caravaneering",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Caravaneering. You walked beside a cart for nine miles. Heroic, in its way.",
   "trained_by": "travelling with a caravan until it arrives",
   "stations": "None",

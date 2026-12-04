@@ -1,6 +1,7 @@
 {
   "skill": "tidying",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Tidying. A place for everything, and you in your place.",
   "trained_by": "sorting containers, and adding items to chests that already hold them",
   "stations": "None",

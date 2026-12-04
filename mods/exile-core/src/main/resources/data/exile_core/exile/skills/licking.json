@@ -1,6 +1,7 @@
 {
   "skill": "licking",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Licking. Please stop.",
   "trained_by": "licking blocks, brews and drops",
   "stations": "None",

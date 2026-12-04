@@ -29,6 +29,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from player_text import apply  # noqa: E402
+from importance import ranked  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 MD = ROOT / "docs/progression/perk-trees-30.md"
@@ -302,6 +303,7 @@ def build():
     for skill, d in files.items():
         d["area"] = area_of[skill]
         apply(d)
+        d = files[skill] = ranked(d)   # its importance (tools/skills/importance.json)
         ids = [n["id"] for b in d["branches"] for n in b["nodes"]]
         if len(ids) != len(set(ids)):
             raise SystemExit(f"{skill}: a node id repeats: {sorted(i for i in ids if ids.count(i) > 1)}")

@@ -1,6 +1,8 @@
 {
   "skill": "fermentation",
   "area": "odd",
+  "importance": 3,
+  "foundation": "farming",
   "discovered": "New skill: Fermentation. You've taught yeast to work for you. It does not know.",
   "trained_by": "finishing batches in kegs and wine barrels",
   "stations": "None",

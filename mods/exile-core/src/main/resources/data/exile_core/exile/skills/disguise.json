@@ -1,6 +1,7 @@
 {
   "skill": "disguise",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Disguise. Nobody has noticed. Somehow.",
   "trained_by": "going unnoticed among hostiles while wearing a mob's head",
   "stations": "None",

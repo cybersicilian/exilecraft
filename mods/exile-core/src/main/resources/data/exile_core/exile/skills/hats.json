@@ -1,6 +1,7 @@
 {
   "skill": "hats",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Hats. Yes. Hats.",
   "trained_by": "wearing hats you've never worn before",
   "stations": "None",

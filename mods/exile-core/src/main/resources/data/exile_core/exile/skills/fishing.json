@@ -1,6 +1,7 @@
 {
   "skill": "fishing",
   "area": "settle",
+  "importance": 3,
   "trained_by": "catching fish and crates, and the Netmender's quest fish",
   "stations": "None",
   "root": {

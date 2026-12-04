@@ -1,6 +1,7 @@
 {
   "skill": "gossip",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Gossip. Did you hear? You have a skill now. Don't tell anyone.",
   "trained_by": "chatting with townsfolk without trading, and overhearing them",
   "stations": "None",

@@ -1,6 +1,7 @@
 {
   "skill": "getting_ambushed",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Getting Ambushed. Surprise! It was a skeleton.",
   "trained_by": "being hit by foes you couldn't see",
   "stations": "None",

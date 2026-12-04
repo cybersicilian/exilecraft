@@ -1,6 +1,7 @@
 {
   "skill": "gliding",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Gliding. Like falling, but you meant it.",
   "trained_by": "distance glided",
   "stations": "None",

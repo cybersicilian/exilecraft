@@ -1,6 +1,7 @@
 {
   "skill": "trapfinding",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Trapfinding. Most people learn this one exactly once.",
   "trained_by": "setting off or disarming traps in structures",
   "stations": "None",

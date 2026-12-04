@@ -1,6 +1,7 @@
 {
   "skill": "eating",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Eating. You've been in training for this your whole life.",
   "trained_by": "eating, especially large dishes and ones new to you",
   "stations": "None",

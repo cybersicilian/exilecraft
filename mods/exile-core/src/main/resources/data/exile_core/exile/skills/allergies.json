@@ -1,6 +1,7 @@
 {
   "skill": "allergies",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Allergies. Bless you. Bless you. Bless you.",
   "trained_by": "sneezing in flower fields and near bees in spring",
   "stations": "None",

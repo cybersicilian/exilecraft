@@ -1,6 +1,7 @@
 {
   "skill": "snowball_fights",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Snowball Fights. War is hell. This is just cold.",
   "trained_by": "hitting other players with snowballs",
   "stations": "None",

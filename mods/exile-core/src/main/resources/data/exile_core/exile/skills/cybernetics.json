@@ -1,6 +1,8 @@
 {
   "skill": "cybernetics",
   "area": "odd",
+  "importance": 3,
+  "foundation": "engineering",
   "discovered": "New skill: Cybernetics. Parts of you are under warranty now.",
   "trained_by": "living with implants and using them",
   "stations": "None",

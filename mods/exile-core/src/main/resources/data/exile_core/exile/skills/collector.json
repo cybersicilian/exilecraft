@@ -1,6 +1,7 @@
 {
   "skill": "collector",
   "area": "super",
+  "importance": 5,
   "discovered": "New skill: Collector. You'll need a bigger shelf.",
   "trained_by": "training any skill under it",
   "stations": "None",

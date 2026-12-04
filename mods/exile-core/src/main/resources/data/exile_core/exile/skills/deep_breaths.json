@@ -1,6 +1,7 @@
 {
   "skill": "deep_breaths",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Deep Breaths. The air here is mostly other things. You are learning which.",
   "trained_by": "sandstorm grit, smoke, dust and choking you live through",
   "stations": "None",

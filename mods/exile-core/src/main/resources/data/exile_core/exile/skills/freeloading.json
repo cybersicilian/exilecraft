@@ -1,6 +1,7 @@
 {
   "skill": "freeloading",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Freeloading. Your friends have noticed. They're talking about it.",
   "trained_by": "eating or sleeping in another player's home",
   "stations": "None",

@@ -1,6 +1,7 @@
 {
   "skill": "pickpocketing",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Pickpocketing. What's theirs is yours. Briefly.",
   "trained_by": "lifting items from townsfolk unseen",
   "stations": "None",

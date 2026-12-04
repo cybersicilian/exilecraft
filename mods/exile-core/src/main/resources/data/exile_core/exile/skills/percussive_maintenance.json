@@ -1,6 +1,7 @@
 {
   "skill": "percussive_maintenance",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Percussive Maintenance. Have you tried hitting it?",
   "trained_by": "hitting broken Create machines back into place",
   "stations": "None",

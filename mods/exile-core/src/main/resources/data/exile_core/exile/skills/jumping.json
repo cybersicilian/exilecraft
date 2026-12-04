@@ -1,6 +1,7 @@
 {
   "skill": "jumping",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Jumping. You left the ground. It was temporary.",
   "trained_by": "jumps that clear three blocks or land you a block higher",
   "stations": "None",

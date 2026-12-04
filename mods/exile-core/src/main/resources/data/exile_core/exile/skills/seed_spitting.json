@@ -1,6 +1,7 @@
 {
   "skill": "seed_spitting",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Seed Spitting. Disgusting. Accurate, but disgusting.",
   "trained_by": "spitting seeds after eating fruit",
   "stations": "None",

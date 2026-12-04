@@ -1,6 +1,7 @@
 {
   "skill": "werewolf",
   "area": "odd",
+  "importance": 3,
   "discovered": "New skill: Werewolf. The moon has your number now.",
   "trained_by": "turning at the full moon, and killing as a werewolf",
   "stations": "None",

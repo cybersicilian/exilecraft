@@ -1,6 +1,8 @@
 {
   "skill": "enchanting",
   "area": "make",
+  "importance": 2,
+  "foundation": "arcana",
   "trained_by": "enchanting, turning enchantments into Tinkers modifiers, writing runes and handling curses",
   "stations": "Enchanting table, Tinkers worktable",
   "root": {

@@ -1,6 +1,7 @@
 {
   "skill": "photography",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Photography. Pics, or it didn't happen.",
   "trained_by": "the first photo of each creature, biome, structure and boss",
   "stations": "None",

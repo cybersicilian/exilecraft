@@ -1,6 +1,7 @@
 {
   "skill": "swimming",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Swimming. Like walking, but wet, and with more drowning.",
   "trained_by": "distance swum",
   "stations": "None",

@@ -1,6 +1,7 @@
 {
   "skill": "history",
   "area": "odd",
+  "importance": 3,
   "discovered": "New skill: History. Those who fail to learn from it are the reason you have so much to read.",
   "trained_by": "visiting the sites of past events, witnessing new ones, and reading chronicles, memorials, journals and letters",
   "stations": "None",

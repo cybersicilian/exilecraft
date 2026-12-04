@@ -1,6 +1,7 @@
 {
   "skill": "combat",
   "area": "super",
+  "importance": 1,
   "discovered": "New skill: Combat. Somebody had to keep score.",
   "trained_by": "training any skill under it",
   "stations": "None",

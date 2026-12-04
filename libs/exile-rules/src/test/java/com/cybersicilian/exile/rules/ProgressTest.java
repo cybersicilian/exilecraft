@@ -44,7 +44,7 @@ class ProgressTest {
     @Test
     void everySkillAt99IsLevel999AndNoneGoesPast99() {
         Skill[] all = java.util.Arrays.stream(Skill.values()).filter(Skill::levelled).toArray(Skill[]::new);
-        CharacterLevel.skills(all.length);
+        CharacterLevel.skills(java.util.Arrays.asList(all));
         Progress p = new Progress();
         Skill last = all[all.length - 1];
         p.chooseBackground(new Background("t", "t", Background.Group.TRADE, List.of(Skill.SMITHING, Skill.MINING), "", "", ""));
@@ -188,6 +188,37 @@ class ProgressTest {
         assertTrue(SkillRules.fellingXp(100, 4) > SkillRules.fellingXp(16, 4));
         assertEquals(SkillRules.fellingXp(400, 4), SkillRules.fellingXp(5000, 4));
         assertTrue(SkillRules.fellingXp(5000, 4) < 4 * 100);
+    }
+
+    @Test
+    void importanceWeighsSkillsOnTheCharacterLevel() {
+        assertEquals(4.0, CharacterLevel.weight(1));
+        assertEquals(1.0, CharacterLevel.weight(Skill.DEFAULT_IMPORTANCE), "the middle rank weighs what every skill once did");
+        assertEquals(0.25, CharacterLevel.weight(5));
+        assertEquals(16.0, CharacterLevel.weight(1) / CharacterLevel.weight(5));
+        assertThrows(IllegalArgumentException.class, () -> Skill.named("test_rank_bad").importance(6));
+        Skill pillar = Skill.of("test_rank_pillar", Skill.Area.ODD).importance(1);
+        Skill flavour = Skill.of("test_rank_flavour", Skill.Area.ODD).importance(5);
+        Skill bonus = Skill.of("test_rank_bonus", Skill.Area.ODD, false).importance(1);
+        assertEquals(0.0, CharacterLevel.weight(bonus), "a bonus skill weighs nothing, whatever its rank");
+
+        Progress p = new Progress();
+        p.addXp(pillar, XpCurve.xpForLevel(10));
+        p.addXp(flavour, XpCurve.xpForLevel(10));
+        assertEquals(4 * 54 + 54 / 4.0, p.characterXp(), 1e-9, "levels 2..10 are 54 character XP, weighed by rank");
+
+        CharacterLevel.skills(List.of(pillar, flavour, bonus));
+        assertEquals(4.25 * CharacterLevel.SKILL_XP, CharacterLevel.total());
+        Progress q = new Progress();
+        q.addXp(pillar, XpCurve.xpForLevel(99));
+        q.addXp(flavour, XpCurve.xpForLevel(99));
+        assertEquals(999, q.characterLevel(), "every skill at 99 is still 999");
+        Progress r = new Progress();
+        r.addXp(pillar, XpCurve.xpForLevel(99));
+        Progress s = new Progress();
+        s.addXp(flavour, XpCurve.xpForLevel(99));
+        assertTrue(r.characterLevel() > s.characterLevel() + 500, r.characterLevel() + " vs " + s.characterLevel());
+        CharacterLevel.skills(142);
     }
 
     @Test

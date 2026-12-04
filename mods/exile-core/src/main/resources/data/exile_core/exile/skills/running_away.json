@@ -1,6 +1,7 @@
 {
   "skill": "running_away",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Running Away! Bravery is a stat for other people.",
   "trained_by": "escaping a hostile while under half health",
   "stations": "None",

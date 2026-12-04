@@ -1,6 +1,7 @@
 {
   "skill": "cursed",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Cursed. On the bright side, you're very good at it.",
   "trained_by": "fighting while wearing or wielding cursed gear",
   "stations": "None",

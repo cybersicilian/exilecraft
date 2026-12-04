@@ -1,6 +1,7 @@
 {
   "skill": "bribery",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Bribery. This conversation never happened.",
   "trained_by": "paying off witnesses, guards, toll keepers and officials",
   "stations": "None",

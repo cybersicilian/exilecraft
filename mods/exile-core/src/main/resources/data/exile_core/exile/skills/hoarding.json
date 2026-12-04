@@ -1,6 +1,7 @@
 {
   "skill": "hoarding",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Hoarding. You're not hoarding. You're collecting. Says you.",
   "trained_by": "stockpiling more of one item than ever before",
   "stations": "None",

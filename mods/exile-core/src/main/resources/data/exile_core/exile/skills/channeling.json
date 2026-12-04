@@ -1,6 +1,8 @@
 {
   "skill": "channeling",
   "area": "fight",
+  "importance": 1,
+  "foundation": "arcana",
   "trained_by": "casting with staves, wands, tomes and spellcraft circles",
   "stations": "None",
   "root": {

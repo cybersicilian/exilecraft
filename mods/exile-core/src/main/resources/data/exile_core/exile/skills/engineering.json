@@ -1,6 +1,7 @@
 {
   "skill": "engineering",
   "area": "make",
+  "importance": 1,
   "trained_by": "building machines, running each recipe for the first time, wiring, driving machines and wrenching broken ones back",
   "stations": "Workbench, engineering bench, grand assembly table",
   "root": {

@@ -1,6 +1,7 @@
 {
   "skill": "burglary",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Burglary. Wipe your feet.",
   "trained_by": "taking owned items from owned rooms unseen",
   "stations": "None",

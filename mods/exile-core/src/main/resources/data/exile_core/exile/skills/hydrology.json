@@ -1,6 +1,7 @@
 {
   "skill": "hydrology",
   "area": "odd",
+  "importance": 3,
   "discovered": "New skill: Hydrology. Water goes downhill. You have been informed.",
   "trained_by": "fields drawing water from channels, wells and cisterns you made",
   "stations": "None",

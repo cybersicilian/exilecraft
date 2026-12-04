@@ -1,6 +1,8 @@
 {
   "skill": "programming",
   "area": "odd",
+  "importance": 3,
+  "foundation": "engineering",
   "discovered": "New skill: Programming. It works on your machine.",
   "trained_by": "running programs you wrote",
   "stations": "None",

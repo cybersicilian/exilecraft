@@ -1,6 +1,7 @@
 {
   "skill": "lich",
   "area": "odd",
+  "importance": 3,
   "discovered": "New skill: Lich. Congratulations on your death.",
   "trained_by": "killing as a lich",
   "stations": "None",

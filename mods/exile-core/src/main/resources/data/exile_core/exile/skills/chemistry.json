@@ -2,6 +2,7 @@
   "_note": "Chemistry (Ian 2026-11-30: 'Alchemy and Chemistry both, depending'; docs/progression/chemistry-early.md §5, #1121). Hand chemistry in the Chemist's lab trains it: XP is paid when a batch is done (exile/workshop_recipes/lab, xp). Read in code today: the recovery bonus (exile/workshops/lab.json yield_stat) and the first node of each branch (quick_leach, clean_cupel, draught_hood), through the recipes' perks (workshop/WorkshopTableBlockEntity). The other nodes and the unlocks at 10, 45, 60 and 99 land with the flame test (#1122), the shard bath (#1123) and black powder (#986).",
   "skill": "chemistry",
   "area": "make",
+  "importance": 2,
   "discovered": "New skill: Chemistry. Everything is made of something.",
   "trained_by": "leaching, roasting, distilling and cupelling at the Chemist's bench",
   "stations": "Chemist's bench",

@@ -1,6 +1,7 @@
 {
   "skill": "salvage",
   "area": "odd",
+  "importance": 3,
   "discovered": "New skill: Salvage. One person's wreck is another person's parts bin.",
   "trained_by": "breaking down worn gear, broken machines and wrecks",
   "stations": "None",

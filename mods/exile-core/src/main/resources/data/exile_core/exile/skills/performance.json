@@ -1,6 +1,7 @@
 {
   "skill": "performance",
   "area": "fight",
+  "importance": 3,
   "trained_by": "playing instruments in a fight",
   "stations": "None",
   "root": {

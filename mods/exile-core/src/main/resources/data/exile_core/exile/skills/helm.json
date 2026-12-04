@@ -1,6 +1,7 @@
 {
   "skill": "helm",
   "area": "odd",
+  "importance": 3,
   "discovered": "New skill: Helm. A ship is a boat that got ideas.",
   "trained_by": "distance steered in boats, ships and airships",
   "stations": "None",

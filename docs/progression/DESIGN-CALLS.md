@@ -6904,3 +6904,26 @@ HUD layer and the tile requests behind it (`minetorio.NoMinimapMixin`) and cuts 
 (`minetorio.CutKeysMixin`). The Wilderness atlas and its minimap are the pack's mapping (docs/worldgen.md § The
 minimap). Default taken: the radar's map screen stays, since it carries the factory's trains, pollution, map tags and
 spidertron orders; folding those into the atlas, or keeping the screen, is [#2105](https://github.com/cybersicilian/exilecraft/issues/2105).
+
+## Skills ranked 1 to 5 by importance (2026-12-03)
+
+Ian: "Not every skill should weight equally towards player progression... ranking from 1 - 5 in terms of importance
+(1 being the highest and most impactful on the player level)." Every levelled skill's table now has an `"importance"`.
+A skill's character XP, and its share of what 999 takes, is multiplied by its rank's weight: 4, 2, 1, 1/2, 1/4 for
+ranks 1 to 5. **Default taken:** doubling per rank, so a pillar counts sixteen times a flavour skill and rank 3 weighs
+what every skill did before; 999 is still every skill at 99. The ranks: pillars (rank 1) are Mining, Logging,
+Smithing, Engineering, Construction, Arcana, Warrior, Sentinel, Channeling and the Combat, Magic, Artisan and
+Industrialist superskills; flavour (rank 5) is the comic just-living skills. Rank 1 carries a third of the road to 999,
+rank 5 about 6%. The full table and the criteria are in [skill-importance.md](skill-importance.md). To retune, change
+`CharacterLevel.weight` or a file's rank.
+
+## Skills built on foundations (2026-12-03)
+
+Ian: "we should also make it so some skills, perhaps, are improved faster based on other skills or require other skills
+to be effective". **By card:** one link, both ways; up to +25%; a soft brake. A skill names one foundation. It learns up
+to 25% faster while the foundation leads (full at a 50-level lead). Once it runs more than 20 levels past the
+foundation it slows 2.5% a level, to half speed 40 past and never below a quarter. The brake never stops the skill or
+caps what it does. Thirteen first pairs, pillars founding the specialties built on them (Gunsmithing
+on Smithing; Enchanting, Channeling and Summoning on Arcana; Siegecraft, Programming and Cybernetics on Engineering;
+Gemcutting on Mining; Alchemy on Chemistry; Masonry on Construction; Cooking and Fermentation on Farming; Tailoring on
+Husbandry). Ian kept all thirteen by card. [skill-importance.md](skill-importance.md) § Foundations; `Foundation.java`.

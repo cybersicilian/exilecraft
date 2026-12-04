@@ -1,6 +1,7 @@
 {
   "skill": "smithing",
   "area": "make",
+  "importance": 1,
   "trained_by": "forging, and casting at the smeltery",
   "stations": "Forge",
   "root": {

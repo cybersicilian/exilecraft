@@ -1,6 +1,7 @@
 {
   "skill": "smuggling",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Smuggling. Nothing to declare.",
   "trained_by": "selling banned goods past a town's guards",
   "stations": "None",

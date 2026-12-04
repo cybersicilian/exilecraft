@@ -1,6 +1,7 @@
 {
   "skill": "getting_lost",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Getting Lost. You have no idea where you are. Neither do we.",
   "trained_by": "travelling where none of your maps reach",
   "stations": "None",

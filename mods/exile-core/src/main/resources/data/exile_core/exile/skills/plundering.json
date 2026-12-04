@@ -1,6 +1,7 @@
 {
   "skill": "plundering",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Plundering. Yo ho, et cetera.",
   "trained_by": "taking goods from the stores of hostile factions and towns at war with yours",
   "stations": "None",

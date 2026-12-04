@@ -1,6 +1,7 @@
 {
   "skill": "warrior",
   "area": "fight",
+  "importance": 1,
   "trained_by": "fighting with melee weapons",
   "stations": "None",
   "root": {

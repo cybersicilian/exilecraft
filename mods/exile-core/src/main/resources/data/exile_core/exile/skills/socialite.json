@@ -1,6 +1,7 @@
 {
   "skill": "socialite",
   "area": "super",
+  "importance": 3,
   "discovered": "New skill: Socialite. People remember your name now.",
   "trained_by": "training any skill under it",
   "stations": "None",

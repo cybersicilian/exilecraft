@@ -1,6 +1,7 @@
 {
   "skill": "gardening",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Gardening. Not farming. Gardening. The difference is mostly attitude.",
   "trained_by": "planting flowers, shrubs and hedges at home, and clipping them with shears",
   "stations": "None",

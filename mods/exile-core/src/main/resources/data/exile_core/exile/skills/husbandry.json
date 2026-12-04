@@ -1,6 +1,7 @@
 {
   "skill": "husbandry",
   "area": "settle",
+  "importance": 2,
   "trained_by": "herding, breeding, milking and shearing livestock, and keeping bees",
   "stations": "None",
   "root": {

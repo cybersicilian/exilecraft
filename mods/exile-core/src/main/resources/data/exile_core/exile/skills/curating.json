@@ -1,6 +1,7 @@
 {
   "skill": "curating",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Curating. A shelf of rocks, but organised. Extremely organised.",
   "trained_by": "displaying new kinds of things in your home",
   "stations": "None",

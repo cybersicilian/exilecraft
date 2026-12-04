@@ -20,6 +20,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from gen_skills_30 import dump, figure, snake  # noqa: E402  (shared helpers)
 from player_text import apply  # noqa: E402
+from importance import ranked  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 DOCS = [ROOT / "docs/progression" / f for f in
@@ -128,7 +129,7 @@ def build():
             sid, d = skill_doc(name, body)
             if sid in files:
                 raise SystemExit(f"{sid} twice")
-            files[sid] = apply(d)
+            files[sid] = ranked(apply(d))   # its importance (tools/skills/importance.json)
     return files
 
 

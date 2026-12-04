@@ -1,6 +1,7 @@
 {
   "skill": "rummaging",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Rummaging. Loot isn't a hobby. It's a lifestyle.",
   "trained_by": "opening loot containers for the first time",
   "stations": "None",

@@ -1,6 +1,7 @@
 {
   "skill": "industrialist",
   "area": "super",
+  "importance": 1,
   "discovered": "New skill: Industrialist. The noise is how you know it works.",
   "trained_by": "training any skill under it",
   "stations": "None",

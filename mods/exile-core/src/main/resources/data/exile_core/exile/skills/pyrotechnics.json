@@ -1,6 +1,7 @@
 {
   "skill": "pyrotechnics",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Pyrotechnics. Ooh. Aah.",
   "trained_by": "launching fireworks, more for new shapes",
   "stations": "None",

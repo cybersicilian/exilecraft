@@ -1,6 +1,7 @@
 {
   "skill": "arcana",
   "area": "make",
+  "importance": 1,
   "trained_by": "running Resonance machines, growing focus crystals, writing spell pages and spellcraft circles",
   "stations": "Arcana bench, inscription table",
   "root": {

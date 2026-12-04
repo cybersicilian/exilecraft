@@ -1,6 +1,7 @@
 {
   "skill": "bounty_hunting",
   "area": "odd",
+  "importance": 3,
   "discovered": "New skill: Bounty Hunting. Dead or alive. Alive pays better.",
   "trained_by": "killing named raid leaders, and claiming their bounties",
   "stations": "None",

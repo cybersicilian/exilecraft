@@ -1,6 +1,7 @@
 {
   "skill": "hunting",
   "area": "settle",
+  "importance": 2,
   "trained_by": "tracking and killing game, field-dressing kills and mounting trophies",
   "stations": "None",
   "root": {

@@ -1,6 +1,7 @@
 {
   "skill": "carousing",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Carousing. Your liver has filed a formal complaint.",
   "trained_by": "drinking alcohol, especially in company at a tavern",
   "stations": "None",

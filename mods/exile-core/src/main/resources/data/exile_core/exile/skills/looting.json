@@ -1,6 +1,7 @@
 {
   "skill": "looting",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Looting. Finders keepers.",
   "trained_by": "searching fallen humanoid foes",
   "stations": "None",

@@ -1,6 +1,7 @@
 {
   "skill": "middle_management",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Middle Management. You don't make anything. You make other people make things.",
   "trained_by": "paying hired workers, and keeping them at their stations",
   "stations": "None",

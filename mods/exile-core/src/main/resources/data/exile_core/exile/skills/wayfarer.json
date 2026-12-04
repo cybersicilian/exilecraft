@@ -1,6 +1,7 @@
 {
   "skill": "wayfarer",
   "area": "super",
+  "importance": 3,
   "discovered": "New skill: Wayfarer. You have left the house.",
   "trained_by": "training any skill under it",
   "stations": "None",

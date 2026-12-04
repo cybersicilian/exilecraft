@@ -1,6 +1,7 @@
 {
   "skill": "riding",
   "area": "odd",
+  "importance": 3,
   "discovered": "New skill: Riding. The horse did most of the work, but sure.",
   "trained_by": "distance ridden on a living mount",
   "stations": "None",

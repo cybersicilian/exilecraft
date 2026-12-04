@@ -1,6 +1,7 @@
 {
   "skill": "napping",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Napping. Finally, something you're naturally gifted at.",
   "trained_by": "sleeping through the night, and sitting down for a while",
   "stations": "None",

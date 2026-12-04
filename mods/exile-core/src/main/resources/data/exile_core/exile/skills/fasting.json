@@ -1,6 +1,7 @@
 {
   "skill": "fasting",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Fasting. Technically this is a skill. Technically.",
   "trained_by": "going hungry",
   "stations": "None",

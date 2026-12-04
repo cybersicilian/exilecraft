@@ -1,6 +1,7 @@
 {
   "skill": "throwing",
   "area": "fight",
+  "importance": 3,
   "trained_by": "fighting with thrown weapons",
   "stations": "None",
   "root": {

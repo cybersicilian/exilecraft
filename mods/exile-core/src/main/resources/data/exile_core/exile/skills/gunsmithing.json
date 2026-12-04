@@ -1,6 +1,8 @@
 {
   "skill": "gunsmithing",
   "area": "make",
+  "importance": 2,
+  "foundation": "smithing",
   "trained_by": "drawing gun plans, fitting parts, casting barrels, making rounds and repairing guns",
   "stations": "Assembly bench, gunsmith's vise",
   "root": {

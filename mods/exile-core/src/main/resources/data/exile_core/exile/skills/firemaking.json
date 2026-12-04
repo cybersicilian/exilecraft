@@ -1,6 +1,7 @@
 {
   "skill": "firemaking",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Firemaking. Welcome to the cutting edge of 400,000 BC.",
   "trained_by": "lighting fires, campfires and torches by hand",
   "stations": "None",

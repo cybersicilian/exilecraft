@@ -1,6 +1,7 @@
 {
   "skill": "hugging",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Hugging. Consent confirmed. Carry on.",
   "trained_by": "hugging other players",
   "stations": "None",

@@ -1,6 +1,7 @@
 {
   "skill": "grounding",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Grounding. Congratulations, you are part of the circuit.",
   "trained_by": "lightning, shocks and live wires you live through",
   "stations": "None",

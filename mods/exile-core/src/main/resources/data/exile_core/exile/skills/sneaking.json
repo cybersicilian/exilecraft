@@ -1,6 +1,7 @@
 {
   "skill": "sneaking",
   "area": "odd",
+  "importance": 3,
   "discovered": "New skill: Sneaking. Nobody saw that. Possibly including you.",
   "trained_by": "moving at a crouch in sight of hostiles that aren't after you",
   "stations": "None",

@@ -1,6 +1,8 @@
 {
   "skill": "alchemy",
   "area": "make",
+  "importance": 2,
+  "foundation": "chemistry",
   "trained_by": "steering new brews at the cauldron, repeating recipe cards by hand, and finishing brews",
   "stations": "Alchemy bench",
   "root": {

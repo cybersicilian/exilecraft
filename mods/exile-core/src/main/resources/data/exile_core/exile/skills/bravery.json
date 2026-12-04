@@ -1,6 +1,7 @@
 {
   "skill": "bravery",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Bravery. You saw how big it was and hit it anyway. Interesting.",
   "trained_by": "hitting bosses and hostiles with at least twice your health, or any hostile while three or more hunt you",
   "stations": "None",

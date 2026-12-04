@@ -1,6 +1,7 @@
 {
   "skill": "arson",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Arson. In fairness, it was very flammable.",
   "trained_by": "setting fire to other people's property or hostile camps",
   "stations": "None",

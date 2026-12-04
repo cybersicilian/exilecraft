@@ -1,6 +1,7 @@
 {
   "skill": "hitchhiking",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Hitchhiking. You've got places to be and no way to get there.",
   "trained_by": "distance ridden as a passenger",
   "stations": "None",

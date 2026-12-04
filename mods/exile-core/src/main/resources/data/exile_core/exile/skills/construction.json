@@ -1,6 +1,7 @@
 {
   "skill": "construction",
   "area": "make",
+  "importance": 1,
   "trained_by": "building and furnishing rooms, repairing breaches, and carrying blocks whole",
   "stations": "Carpentry, masonry",
   "root": {

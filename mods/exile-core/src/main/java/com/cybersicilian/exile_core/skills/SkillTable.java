@@ -27,7 +27,9 @@ import net.minecraft.util.profiling.ProfilerFiller;
  * A file with {@code "groups"} is a superskill's (area {@code super}): the skills that nest under it, group by group
  * ({@link #tree()}, docs/progression/superskills.md); its perks are one branch of three. A file with
  * {@code "character_level": false} is a bonus skill's (Social, Overachiever): it stands under no superskill and is left
- * out of the character level ({@link Skill#levelled}).
+ * out of the character level ({@link Skill#levelled}). Every other file has an {@code "importance"} of 1 (most) to 5
+ * (least): how much its levels weigh on the character level ({@link Skill#importance()}). An optional
+ * {@code "foundation"} names the skill it is built on, which speeds or brakes its learning ({@link Skill#foundation()}).
  * Backgrounds come from {@code data/<ns>/exile/backgrounds/*.json} and feats from {@code data/<ns>/exile/feats/*.json};
  * what each looks like is drawn by tools/skills/skill_icons.py. Players never see the constellations: they
  * decide what the level-up draft may deal ({@link SkillDraft}).
@@ -135,8 +137,11 @@ public final class SkillTable {
             DEFS = java.util.Collections.unmodifiableMap(defs);
             TREE = tree(defs);
             // Level 999 is every levelled skill at 99: bonus skills ("character_level": false) are left out of the count.
-            com.cybersicilian.exile.rules.CharacterLevel.skills((int) defs.keySet().stream().filter(Skill::levelled).count());
+            // Each counts by its "importance" (1 to 5): rank 1 skills weigh most (docs/progression/skill-importance.md).
+            com.cybersicilian.exile.rules.CharacterLevel.skills(defs.keySet());
             for (Skill s : Skill.core()) if (!defs.containsKey(s)) ExileCore.LOGGER.error("Skill {} has no skills table entry", s.id());
+            for (Skill s : defs.keySet()) s.foundation().filter(f -> !defs.containsKey(f) || !f.levelled() || f.isSuper())
+                    .ifPresent(f -> ExileCore.LOGGER.error("Skill {} is founded on {}, which is no levelled skill", s.id(), f.id()));
             ExileCore.LOGGER.info("Exile Core: {} skills ({} core), {} perk nodes", defs.size(),
                     defs.keySet().stream().filter(Skill::isCore).count(), defs.values().stream().mapToInt(d -> d.constellation().nodes().size()).sum());
         }
@@ -164,6 +169,8 @@ public final class SkillTable {
             // A file names its skill, so a new one (a niche skill) is just data: it registers here, in its area.
             Skill skill = Skill.of(o.get("skill").getAsString(), Skill.Area.byId(str(o, "area")),
                     !o.has("character_level") || o.get("character_level").getAsBoolean());
+            skill.importance(o.has("importance") ? o.get("importance").getAsInt() : Skill.DEFAULT_IMPORTANCE);
+            skill.foundation(o.has("foundation") ? Skill.named(o.get("foundation").getAsString()) : null);
             Map<String, Double> bonuses = new LinkedHashMap<>();
             Map<String, String> bonusText = new LinkedHashMap<>();
             for (JsonElement e : o.getAsJsonArray("bonuses")) {

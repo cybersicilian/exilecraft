@@ -1,6 +1,7 @@
 {
   "skill": "spellshock",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Spellshock. Hit by enough spells to tell them apart by smell.",
   "trained_by": "spell, harming potion and Resonance harm you live through",
   "stations": "None",

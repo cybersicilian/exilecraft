@@ -1,6 +1,7 @@
 {
   "skill": "commanding",
   "area": "odd",
+  "importance": 3,
   "discovered": "New skill: Commanding. You pointed at a hill from a tower, and somebody walked up it. Power is strange.",
   "trained_by": "foes that fall to units under your orders, blocks your builders raise from plans you drew, and battles you see out at the town's Command Post",
   "stations": "None",

@@ -1,6 +1,8 @@
 {
   "skill": "tailoring",
   "area": "make",
+  "importance": 2,
+  "foundation": "husbandry",
   "trained_by": "spinning, weaving, tanning and sewing",
   "stations": "Loom, tanning rack, sewing table",
   "root": {

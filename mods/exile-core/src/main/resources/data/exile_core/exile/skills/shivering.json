@@ -1,6 +1,7 @@
 {
   "skill": "shivering",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Shivering. Your body's way of saying 'jacket'.",
   "trained_by": "being cold",
   "stations": "None",

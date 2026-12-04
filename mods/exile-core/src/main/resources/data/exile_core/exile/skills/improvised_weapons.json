@@ -1,6 +1,7 @@
 {
   "skill": "improvised_weapons",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Improvised Weapons. That was a frying pan. We hope you know that.",
   "trained_by": "hitting foes with things that aren't weapons",
   "stations": "None",

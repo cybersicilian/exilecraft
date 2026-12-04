@@ -1,6 +1,7 @@
 {
   "skill": "rustling",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Rustling. The cow came willingly.",
   "trained_by": "leading owned animals off their owner's land",
   "stations": "None",

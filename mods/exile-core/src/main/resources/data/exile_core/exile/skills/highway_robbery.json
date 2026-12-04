@@ -1,6 +1,7 @@
 {
   "skill": "highway_robbery",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Highway Robbery. Stand and deliver. Please.",
   "trained_by": "holding up travellers on the road with a drawn weapon",
   "stations": "None",

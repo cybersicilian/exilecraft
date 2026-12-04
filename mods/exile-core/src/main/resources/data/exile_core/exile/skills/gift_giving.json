@@ -1,6 +1,7 @@
 {
   "skill": "gift_giving",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Gift Giving. It's the thought that counts. We counted.",
   "trained_by": "giving items to townsfolk and other players",
   "stations": "None",

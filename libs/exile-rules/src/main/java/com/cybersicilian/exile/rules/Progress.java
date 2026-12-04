@@ -123,7 +123,8 @@ public final class Progress {
             double sum = 0;
             for (Skill s : xp.keySet()) {
                 if (!s.levelled()) continue;   // a bonus skill (Social, Overachiever) gives no character XP
-                sum += CharacterLevel.xpForSkill(start(s), !s.isSuper() && legendary(s) > 0 ? XpCurve.MAX_LEVEL : level(s));
+                sum += CharacterLevel.weight(s)   // its importance: rank 1 counts most (skill-importance.md)
+                        * CharacterLevel.xpForSkill(start(s), !s.isSuper() && legendary(s) > 0 ? XpCurve.MAX_LEVEL : level(s));
             }
             characterXp = sum;
         }
@@ -135,7 +136,7 @@ public final class Progress {
     /** What level 999 takes of this character: every levelled skill at 99, less the levels its skills began with. */
     public double characterTotal() {
         double left = CharacterLevel.total();
-        for (Map.Entry<Skill, Integer> e : starts.entrySet()) if (e.getKey().levelled()) left -= CharacterLevel.startXp(e.getValue());
+        for (Map.Entry<Skill, Integer> e : starts.entrySet()) if (e.getKey().levelled()) left -= CharacterLevel.weight(e.getKey()) * CharacterLevel.startXp(e.getValue());
         return left;
     }
 

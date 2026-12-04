@@ -1,6 +1,7 @@
 {
   "skill": "teaching",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Teaching. Those who can, do. Those who can also explain, get a skill.",
   "trained_by": "friends nearby training a skill you're at least ten levels ahead in",
   "stations": "None",

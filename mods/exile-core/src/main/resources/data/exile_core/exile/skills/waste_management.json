@@ -1,6 +1,7 @@
 {
   "skill": "waste_management",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Waste Management. Glamorous? No. Essential? Also no. Yet here we are.",
   "trained_by": "burying garbage in landfills",
   "stations": "None",

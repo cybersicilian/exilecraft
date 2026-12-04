@@ -1,6 +1,7 @@
 {
   "skill": "grave_robbing",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Grave Robbing. Respect the dead. Rob them anyway.",
   "trained_by": "taking goods from coffins, tombs and graves",
   "stations": "None",

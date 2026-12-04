@@ -1,6 +1,7 @@
 {
   "skill": "foraging",
   "area": "settle",
+  "importance": 2,
   "trained_by": "picking wild plants, herbs, mushrooms and berries, and netting critters",
   "stations": "None",
   "root": {

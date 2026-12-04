@@ -1,6 +1,7 @@
 {
   "skill": "linguistics",
   "area": "odd",
+  "importance": 3,
   "discovered": "New skill: Linguistics. You understood a word of that. It was the rude one.",
   "trained_by": "overhearing and reading foreign tongues",
   "stations": "None",

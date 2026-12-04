@@ -1,6 +1,7 @@
 {
   "skill": "musicianship",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Musicianship. You've learned three chords. The neighbours have learned to leave.",
   "trained_by": "playing songs outside a fight, more for new ones",
   "stations": "None",

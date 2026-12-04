@@ -1,6 +1,7 @@
 {
   "skill": "intimidation",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Intimidation. Nice shop. Shame if something happened to it.",
   "trained_by": "threatening witnesses, merchants and weak hostiles into backing down",
   "stations": "None",

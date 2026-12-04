@@ -1,6 +1,7 @@
 {
   "skill": "bird_feeding",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Bird Feeding. They're not your friends. They're here for the seeds.",
   "trained_by": "feeding wild birds by hand",
   "stations": "None",

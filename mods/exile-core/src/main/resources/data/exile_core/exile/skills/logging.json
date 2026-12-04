@@ -1,6 +1,7 @@
 {
   "skill": "logging",
   "area": "settle",
+  "importance": 1,
   "trained_by": "felling trees, bucking logs and clearing stumps by hand, and tapping rubber trees",
   "stations": "None",
   "root": {

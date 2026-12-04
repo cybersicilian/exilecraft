@@ -1,6 +1,7 @@
 {
   "skill": "hosting",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Hosting. You made too much food. On purpose.",
   "trained_by": "friends eating or sleeping in your home",
   "stations": "None",

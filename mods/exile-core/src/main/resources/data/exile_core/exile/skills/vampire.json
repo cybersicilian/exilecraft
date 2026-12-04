@@ -1,6 +1,7 @@
 {
   "skill": "vampire",
   "area": "odd",
+  "importance": 3,
   "discovered": "New skill: Vampire. Avoid mirrors, garlic and noon.",
   "trained_by": "feeding and killing as a vampire",
   "stations": "None",

@@ -1,6 +1,7 @@
 {
   "skill": "clumsiness",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Clumsiness. You did that to yourself. Again.",
   "trained_by": "hurting yourself with your own blasts, traps, fires and scaffolding",
   "stations": "None",

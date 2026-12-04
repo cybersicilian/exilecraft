@@ -52,6 +52,7 @@ public final class ExileXp {
         Skill above = SkillTable.tree().over(skill).orElse(null);
         double learning = above == null ? 1 : 1 + ExileSkills.bonus(player, above.id() + ".learning");
         double bonus = com.cybersicilian.exile_core.skills.Overachiever.lift(player, skill);   // the bonus skills' flat bonuses
+        bonus *= com.cybersicilian.exile.rules.Foundation.factor(data.progress(), skill);   // its foundation: faster behind, braked far ahead
         long given = data.xpCarry().take(skill, XpMultiplier.earned(baseXp * boost(player) * learning * bonus, data.multiplier(),
                 !data.calories().empty(), data.needsOff()));
         if (given <= 0) return 0;

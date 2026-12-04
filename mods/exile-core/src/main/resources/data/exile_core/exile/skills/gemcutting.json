@@ -1,6 +1,8 @@
 {
   "skill": "gemcutting",
   "area": "make",
+  "importance": 3,
+  "foundation": "mining",
   "trained_by": "cutting gems, setting and lifting sockets, combining accessories, and collecting geodes and fossils",
   "stations": "Lapidary wheel, gunsmith's vise",
   "root": {

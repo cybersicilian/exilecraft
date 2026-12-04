@@ -1,6 +1,8 @@
 {
   "skill": "siegecraft",
   "area": "fight",
+  "importance": 2,
+  "foundation": "engineering",
   "trained_by": "firing cannons and turrets by hand, loading munitions, setting charges, and repairing defences during a raid",
   "stations": "None",
   "root": {

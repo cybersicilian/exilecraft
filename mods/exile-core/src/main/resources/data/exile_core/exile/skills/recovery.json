@@ -1,6 +1,7 @@
 {
   "skill": "recovery",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Recovery. You sat down and got better. Doctors hate this.",
   "trained_by": "health you get back",
   "stations": "None",

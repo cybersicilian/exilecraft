@@ -1,6 +1,7 @@
 {
   "skill": "fencing",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Fencing. Not the one with swords.",
   "trained_by": "selling stolen goods to a fence",
   "stations": "None",

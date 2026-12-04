@@ -1,6 +1,7 @@
 {
   "skill": "standing_still",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Standing Still. You did nothing, beautifully.",
   "trained_by": "standing and doing nothing for ten seconds or more",
   "stations": "None",

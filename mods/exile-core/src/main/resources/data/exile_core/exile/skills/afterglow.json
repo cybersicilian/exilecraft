@@ -1,6 +1,7 @@
 {
   "skill": "afterglow",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Afterglow. Please stop standing near the glowing rock.",
   "trained_by": "radiation you live through",
   "stations": "None",

@@ -1,6 +1,7 @@
 {
   "skill": "digging",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Digging. You found the floor. Then you kept going.",
   "trained_by": "digging with a shovel, and brushing suspicious blocks",
   "stations": "None",

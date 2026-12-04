@@ -1,6 +1,7 @@
 {
   "skill": "watchkeeping",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Watchkeeping. You stared at the horizon all night. It stared back.",
   "trained_by": "standing watch at night on walls, towers and roofs near a town",
   "stations": "None",

@@ -1,6 +1,7 @@
 {
   "skill": "storm_chasing",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Storm Chasing. Standing in a thunderstorm on purpose. Bold.",
   "trained_by": "standing out in thunderstorms, more for lightning close by",
   "stations": "None",

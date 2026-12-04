@@ -1,6 +1,7 @@
 {
   "skill": "exploration",
   "area": "settle",
+  "importance": 2,
   "trained_by": "surveying, studying creatures, clearing maps and dungeons, and beating bosses",
   "stations": "Survey desk",
   "root": {

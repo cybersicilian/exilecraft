@@ -1,6 +1,7 @@
 {
   "skill": "pest_control",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Pest Control. Somebody has to. Apparently it's you.",
   "trained_by": "killing vermin: silverfish, endermites, ants and cave spiders",
   "stations": "None",

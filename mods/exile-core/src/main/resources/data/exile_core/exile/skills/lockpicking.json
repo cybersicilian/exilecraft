@@ -1,6 +1,7 @@
 {
   "skill": "lockpicking",
   "area": "odd",
+  "importance": 3,
   "discovered": "New skill: Lockpicking. Every door is a suggestion.",
   "trained_by": "picking townsfolk's locks, more for harder ones",
   "stations": "None",

@@ -1,6 +1,7 @@
 {
   "skill": "logistics",
   "area": "odd",
+  "importance": 3,
   "discovered": "New skill: Logistics. Things arrive. You get the credit.",
   "trained_by": "your trains reaching their scheduled stops",
   "stations": "None",

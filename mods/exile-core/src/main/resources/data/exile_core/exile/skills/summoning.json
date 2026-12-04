@@ -1,6 +1,8 @@
 {
   "skill": "summoning",
   "area": "fight",
+  "importance": 2,
+  "foundation": "arcana",
   "trained_by": "fighting with constructs, whips, sentries and clay soldiers",
   "stations": "None",
   "root": {
