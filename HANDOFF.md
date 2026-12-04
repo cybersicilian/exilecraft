@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-03 17:00 MST, by local-agent-mode-eng-journal: Boss reveals get Borderlands-style intro bars and a stamped name card (b6dd1efa): a scene's letterbox takes "style": "intro" (12% bars instead of the shared 5%), and the new Exile Core scene/client/IntroCard stamps the… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-03 17:04 MST, by local-agent-mode-eng-journal: Boss finishers (67f456c4). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -256,6 +256,7 @@ Older backlog (8 GB and performance, Lantern, pruning, Wake Hall, factory and po
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-03 17:04 MST** · local-agent-mode-eng-journal · `h-ad4655` — Boss finishers (67f456c4). **Next:** #2057: wire the Splinter Matriarch's "Spun Up" once the session building her fight releases matriarch/*.java. **Issues:** opened #2056, #2057.
 - **2026-12-03 17:00 MST** · local-agent-mode-eng-journal · `h-d4942c` — Boss reveals get Borderlands-style intro bars and a stamped name card (b6dd1efa): a scene's letterbox takes "style": "intro" (12% bars instead of the shared 5%), and the new Exile Core scene/client/IntroCard stamps the name in large tilted capitals on an ink… **Next:** See it in a client with #1966's boss checks (comment added there): bars, name slam, epithet, slide-off; watch for a long name on a small window.
 - **2026-12-03 16:42 MST** · local-agent-mode-eng-journal · `h-041ec2` — The Splinter Matriarch climbs walls and ceilings, pounces, spits venom, shoots webs and lays egg sacs that hatch splinterlings (ecdd76e5, with the aesthetics session's slice 1). **Next:** #2058: see her on a wall and a ceiling in a client (body flat, feet on the blocks, hitboxes following, every tell, sacs hatching) and tune the numbers at the top of MatriarchStrikes, MatriarchWalls,… **Issues:** opened #2058, #2059, #2060.
 - **2026-12-03 16:41 MST** · local-agent-mode-eng-journal · `h-79c2bc` — Bespoke boss particles (Ian: "particle effects should be bespoke for bosses too"), 1f785bd0: a boss's particle set is data (assets/exile_frontier/boss_particles/<boss>.json) with hand-pixeled 8 px sprites (boss_drafts/<boss>.particles.txt); boss/fx/BossPartic… **Next:** #2061: the Slag Regent's and Foundry Keeper's sets, then the Orrery's and Ring's server hits (GaleOrreryEntity, OrreryLance, LooseStormEntity, TollingRingEntity, TollingRingSorties were held uncommit… **Issues:** opened #2061.
