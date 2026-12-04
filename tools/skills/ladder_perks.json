@@ -33,5 +33,49 @@
       {"id": "pole_vault", "name": "Pole Vault", "text": "sprint and plant a spear to vault a one-block wall or gap"},
       "brace", "mounted", "pin", "charge", "dragoon"
     ]
+  },
+  "artisan": {
+    "mastery": [
+      {"id": "mend_in_passing", "name": "Mend in Passing", "text": "finish a piece at a station and the tool in your hand mends a little"},
+      {"id": "off_the_bench", "name": "Off the Bench", "text": "a townsperson who watches you finish a piece may offer to buy it on the spot"},
+      "absorbed",
+      {"id": "offcuts", "name": "Offcuts", "text": "a piece you make leaves a scrap another Artisan skill can use: rind for the dye vat, slag for the potter's glaze"},
+      "in_the_swing",
+      {"id": "left_to_set", "name": "Left to Set", "text": "a piece you leave half-done at a station finishes itself while you're away"},
+      "full_workshop"
+    ]
+  },
+  "combat": {
+    "mastery": [
+      {"id": "hot_swap", "name": "Hot Swap", "text": "switching weapons in a fight doesn't cost you your swing"},
+      {"id": "shake_it_off", "name": "Shake It Off", "text": "switch weapons and a stagger or daze on you ends at once"},
+      "change_of_hands",
+      {"id": "scrapper", "name": "Scrapper", "text": "a fist, a tool or a thrown thing counts as a kind of weapon for Change of Hands, Rout and Master at Arms"},
+      "rout",
+      {"id": "reprisal", "name": "Reprisal", "text": "block, dodge or parry a blow and your next blow with another kind of weapon can't be blocked or dodged"},
+      "master_at_arms"
+    ]
+  },
+  "magic": {
+    "mastery": [
+      {"id": "prickle", "name": "Prickle", "text": "your skin prickles when a spell is cast within 16 blocks, and you know which way"},
+      {"id": "fine_print", "name": "Fine Print", "text": "you see what a brew, scroll or enchantment does, and its catch, before you use it"},
+      "backlash",
+      {"id": "shed", "name": "Shed", "text": "sneak a moment on bare ground and one bad effect on you drains into it, once a minute"},
+      "unbind",
+      {"id": "counterspell", "name": "Counterspell", "text": "strike a caster while it readies a spell and the spell fizzles"},
+      "steal_blessing"
+    ]
+  },
+  "industrialist": {
+    "mastery": [
+      {"id": "grinding_gears", "name": "Grinding Gears", "text": "you hear a machine within 32 blocks grind to a stop, and which way it is"},
+      {"id": "lockout", "name": "Lockout", "text": "tag a machine and it stops for everyone but you until you take the tag off"},
+      "hard_hat",
+      {"id": "spoil_heap", "name": "Spoil Heap", "text": "stone and dirt you dig never fill your pack; they pile in a heap where you stand"},
+      "straight_in_the_bin",
+      {"id": "tailings", "name": "Tailings", "text": "what you mine, fell or strip leaves a trace dust the Chemist's bench refines into its elements"},
+      "controlled_blast"
+    ]
   }
 }

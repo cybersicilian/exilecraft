@@ -78,16 +78,40 @@
       "name": "Mastery",
       "nodes": [
         {
+          "id": "hot_swap",
+          "name": "Hot Swap",
+          "text": "switching weapons in a fight doesn't cost you your swing",
+          "level": 5
+        },
+        {
+          "id": "shake_it_off",
+          "name": "Shake It Off",
+          "text": "switch weapons and a stagger or daze on you ends at once",
+          "level": 10
+        },
+        {
           "id": "change_of_hands",
           "name": "Change of Hands",
           "text": "the first blow you land on a foe with a second kind of weapon staggers it",
           "level": 15
         },
         {
+          "id": "scrapper",
+          "name": "Scrapper",
+          "text": "a fist, a tool or a thrown thing counts as a kind of weapon for Change of Hands, Rout and Master at Arms",
+          "level": 25
+        },
+        {
           "id": "rout",
           "name": "Rout",
           "text": "kill a foe you hit with two kinds of weapon and every hostile within 8 blocks loses you for 5 seconds, or until you strike",
           "level": 40
+        },
+        {
+          "id": "reprisal",
+          "name": "Reprisal",
+          "text": "block, dodge or parry a blow and your next blow with another kind of weapon can't be blocked or dodged",
+          "level": 65
         },
         {
           "id": "master_at_arms",

@@ -70,16 +70,40 @@
       "name": "Mastery",
       "nodes": [
         {
+          "id": "grinding_gears",
+          "name": "Grinding Gears",
+          "text": "you hear a machine within 32 blocks grind to a stop, and which way it is",
+          "level": 5
+        },
+        {
+          "id": "lockout",
+          "name": "Lockout",
+          "text": "tag a machine and it stops for everyone but you until you take the tag off",
+          "level": 10
+        },
+        {
           "id": "hard_hat",
           "name": "Hard Hat",
           "text": "falling blocks and moving machinery never hurt you",
           "level": 15
         },
         {
+          "id": "spoil_heap",
+          "name": "Spoil Heap",
+          "text": "stone and dirt you dig never fill your pack; they pile in a heap where you stand",
+          "level": 25
+        },
+        {
           "id": "straight_in_the_bin",
           "name": "Straight in the Bin",
           "text": "stand on a container and what you break goes into it",
           "level": 40
+        },
+        {
+          "id": "tailings",
+          "name": "Tailings",
+          "text": "what you mine, fell or strip leaves a trace dust the Chemist's bench refines into its elements",
+          "level": 65
         },
         {
           "id": "controlled_blast",

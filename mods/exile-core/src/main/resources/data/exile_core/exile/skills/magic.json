@@ -78,16 +78,40 @@
       "name": "Mastery",
       "nodes": [
         {
+          "id": "prickle",
+          "name": "Prickle",
+          "text": "your skin prickles when a spell is cast within 16 blocks, and you know which way",
+          "level": 5
+        },
+        {
+          "id": "fine_print",
+          "name": "Fine Print",
+          "text": "you see what a brew, scroll or enchantment does, and its catch, before you use it",
+          "level": 10
+        },
+        {
           "id": "backlash",
           "name": "Backlash",
           "text": "a spell that hurts you hurts its caster a quarter as much",
           "level": 15
         },
         {
+          "id": "shed",
+          "name": "Shed",
+          "text": "sneak a moment on bare ground and one bad effect on you drains into it, once a minute",
+          "level": 25
+        },
+        {
           "id": "unbind",
           "name": "Unbind",
           "text": "your spells strip one good effect from what they hit",
           "level": 40
+        },
+        {
+          "id": "counterspell",
+          "name": "Counterspell",
+          "text": "strike a caster while it readies a spell and the spell fizzles",
+          "level": 65
         },
         {
           "id": "steal_blessing",

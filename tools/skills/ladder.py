@@ -31,6 +31,32 @@ def added():
     return _added
 
 
+def write_added(data):
+    """Writes ladder_perks.json in its house layout: a new node to a line, a branch's old ids together on one line."""
+    def row(items):
+        lines, ids = [], []
+        for n in items:
+            if isinstance(n, str):
+                ids.append(json.dumps(n))
+                continue
+            if ids:
+                lines.append(", ".join(ids))
+                ids = []
+            lines.append(json.dumps(n, ensure_ascii=False))
+        if ids:
+            lines.append(", ".join(ids))
+        return ",\n".join("      " + line for line in lines)
+
+    out = []
+    for key, value in data.items():
+        if key.startswith("_"):
+            out.append(f"  {json.dumps(key)}: {json.dumps(value, ensure_ascii=False)}")
+            continue
+        branches = ",\n".join(f"    {json.dumps(b)}: [\n{row(items)}\n    ]" for b, items in value.items())
+        out.append(f"  {json.dumps(key)}: {{\n{branches}\n  }}")
+    ADDED.write_text("{\n" + ",\n".join(out) + "\n}\n", encoding="utf-8")
+
+
 def lay_out(skill_id, branch):
     """Puts a branch's nodes in ladder_perks.json's order, new nodes included; a branch it doesn't name is left as it is."""
     order = added().get(skill_id, {}).get(branch["id"])
