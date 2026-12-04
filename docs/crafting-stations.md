@@ -1,0 +1,238 @@
+# Crafting stations: tiers, trays and workrooms
+
+Ian, 2026-12-03: knapping and clay forming are fine as they are; the more advanced crafting systems should improve.
+"I don't want any system at that level to use a bland crafting grid; and I want every component to have a handful of
+tiers to create a clear progression of improvement (that require a higher world tier and skill level to use properly,
+and craft superior goods and have perhaps more slots to craft more advanced things). At sufficiently high tiers, we can
+even start having multiblocks." Later the same day: "all diegetic processes need their own dedicated workroom." And
+then, of which systems: "the crafting grid can still be used, it's just for these artisinal processes, I want something
+else."
+
+So general crafting keeps its grid, tiered: the joinery benches of [#700](https://github.com/cybersicilian/exilecraft/issues/700)
+and [#723](https://github.com/cybersicilian/exilecraft/issues/723) (4x4, 5x5, 6x6, coin-bought cells) stand on a ladder,
+and the tier sets the ring each bench works to. The artisan processes (kitchen, Arcana, smithy, lab, apothecary, textile,
+and real carpentry under the carpenter's shop, #1187) get no grid: a parts tray and their own hands-on steps.
+
+## The rule
+
+1. **Grids for general crafting, processes for the artisans.** The crafting stump stays the Act 0 grid (Ian's card,
+   2026-12-03), and the general benches keep their grids, a ring wider per tier. Every artisan process works its own
+   way: a **parts tray** worked with strokes, appliances for the workshops, hands-on tools for the smithy. A pattern's
+   shape doesn't matter at a tray, but its size still sets the tier it needs.
+2. **Every family has three to five tiers**, in a typed ladder. Each tier names its act, its skill and level, its
+   places (how many kinds of ingredient a tray holds) or its ring (the grid side a bench works to), the biggest pattern
+   it takes, the best grade it turns
+   out, how much one stroke works, and the parts and workroom it needs.
+3. **A higher tier is the same station, upgraded in place** where it can be: the next tier's station is made on the one
+   below and replaces it where it stands, keeping what lay on it.
+4. **The top tiers are multiblocks**: parts that must touch the station, found by the workshop scan the Apothecary and
+   the Cook's Table already use.
+5. **Every process has its own dedicated workroom** (Ian). From tier 2 (Ian's card) a station must stand in an
+   enclosed room that holds no other family's stations. Storage, light and furniture belong to no family.
+6. **Every gate is soft** (README rule 12). A missing part or workroom drops the station to the best tier that stands; a
+   crafter below a tier's act works it as the highest tier their act allows; a crafter below its skill level turns out
+   rougher work and may botch that tier's recipes, by the reach rule every skill-gated recipe uses. Nothing refuses.
+
+## How a tier is read
+
+| Input | Where it comes from | What it does |
+| --- | --- | --- |
+| The block | `exile/station_ladders/<family>.json`, each tier's `station` | The highest tier the block can reach |
+| Parts | `WorkshopScanner.room` over the ladder's `domain`; kinds from `exile_core:workshop/<domain>/<kind>` tags | A tier whose `parts` don't all touch the station doesn't stand |
+| Workroom | `crafting/tier/Workrooms`: the house scanner's enclosed room, families from `exile_core:workroom/<family>` tags | A tier with `"workroom": true` needs it |
+| The crafter's act | `progress/Acts.of` | Works no higher than the tier their act allows |
+| The crafter's skill | `ExileXp` level in the tier's skill | Grade: one lower per 10 levels short. Reach: the recipe's tier level (plus 10 per tier past their act) through `ReachRules` |
+
+What a tier buys:
+
+- **Ring or places.** A grid bench works to its tier's ring: cells inlaid past it lie idle until the tier stands
+  again, and a cell past it can't be inlaid yet. A tray holds one stack per place along the back edge; a recipe of more
+  kinds needs more places.
+- **Patterns.** A recipe's pattern size (its ring, as in #700) sets the lowest tier that takes it: ring 3 at tier 1,
+  ring 4 at tier 2, ring 5 at tier 3, ring 6 at tier 4 for the joinery.
+- **Grade.** Plain, Fine, Superior, Masterwork (the forge's `ForgeQuality`). Finer work wastes less: a stackable
+  result has a 10, 20 or 30% chance of one more. Items that carry a grade (Tinkers parts, dishes) are a follow-up.
+- **Strokes (trays).** A set takes one stroke per `units_per_stroke` ingredient units, so a big bill is more work at a
+  low tier and one blow at the top.
+
+## The parts tray (for the artisan families)
+
+Built and kept for the artisan families (#2129-#2135); no station uses it yet, since the joinery benches went back to
+their grids (Ian, 2026-12-03). It is a station's top, with its places along the far edge and the work in front. As first
+written for the benches:
+
+- **Lay out:** use a place while holding an item to set one down; sneak-use sets the whole stack. An empty hand takes
+  the stack back. The recipe-card rack still stands up from the bench's side; picking a card lays the bill out from
+  your inventory, the bench's shelf and the storage in reach, alike ingredients sharing a place. The picked card wins
+  when one bill could make two things (two planks: sticks or a pressure plate).
+- **Read:** the tray matches a recipe as a bill of materials. Every unit must come from a place whose item it takes,
+  and every laid place must be used, so nothing stray lies on the tray. The result floats over the work as before.
+- **Work:** use the bench's side (its front edge) to strike. Chips fly with each stroke, and a gauge glance shows how
+  far the set is. The last stroke makes it; sneaking on the last stroke works the whole batch.
+- **Upgrade in place:** a recipe whose result is the next tier's station and which takes this station as an
+  ingredient (the engineering bench takes a workbench) is made on it. The bench stands in for itself, and the craft
+  turns it into the next tier where it stands, with its tray, shelf and facing kept.
+- **Townsfolk** work the tray as they worked the grid (docs/station-work.md): they lay a unit at a time on its place,
+  then stroke until the set is done. An upgrade in place is left to a player.
+
+Code: `crafting/TrayWork` (tray only), `crafting/TierWork` (a tier's botch, grade and spare piece, grid or tray),
+`CraftingStumpBlockEntity` (`StationKind.tray`, `tierRing`), `RecipeRack.layout(recipe, stump)`, `StumpWork`; rules in
+`libs/exile-rules` `rules/station/` (`StationTier`, `StationLadder`, `Bill`, `Workroom`), tested by `StationLadderTest`;
+the joinery's grid tiers by `crafting/BenchTierGameTest`.
+
+## The ladders
+
+Acts and levels are defaults (rule 10), set to the acts the ledger already gives each station.
+
+### Joinery: benches, tiered grids (built; follow-ups [#2136](https://github.com/cybersicilian/exilecraft/issues/2136))
+
+Skill: Construction, then Engineering. Workroom: the **joinery** (`exile_core:workroom/joinery`). Domain `joinery`.
+General crafting, so a grid (Ian, 2026-12-03): the tier sets the ring the bench works to, and its cells are still
+inlaid with coins, rings 4 to 6 also asking the skill (#723).
+
+| Tier | Station | Act | Skill | Grid it works to | Grade | Parts | Interaction |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | Workbench | 1 | Construction 0 | 3x3 | Plain | none, anywhere | The grid on its top, the card rack at its side |
+| 2 | Workbench in its joinery | 2 | Construction 20 | 4x4 | Fine | a grindstone touching it, the workroom | The same block: build the room, set the grindstone at its side |
+| 3 | Engineering bench | 4 | Engineering 45 | 5x5 | Superior | the workroom | Made by its recipe from the workbench |
+| 4 | Grand assembly table (multiblock) | 7 | Engineering 70 | 6x6 | Masterwork | a Create mechanical press and deployer touching it, the workroom | Made from the engineering bench. Without its press and arm it works as tier 3 (#723's "one ring lower") |
+
+Materials follow the station recipes that exist: wood and cordage (workbench), Create's sturdy sheet, brass and
+andesite casings, precision mechanism and electric motor (engineering bench), steel and Oritech's machine core, motor
+and processing unit (grand table). Each tier's verb: the saw and mallet, the grindstone's true edge, the engineering
+bench's fixtures, the press and arm that strike a whole bill at once.
+
+### Kitchen: prep table to the full kitchen ([#2129](https://github.com/cybersicilian/exilecraft/issues/2129))
+
+Skill: Cooking. Workroom: the **kitchen**. Today the prep table is a 3x3 grid; the Cook's Table room is already a
+multiblock (docs/workshops.md).
+
+| Tier | Station | Act | Skill | Places | Grade | Parts | Interaction |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | Prep table | 0 | Cooking 0 | 4 | Plain | none | Tray; the hand tools (rolling pin, mortar, knife) work a place as they work a cell now |
+| 2 | Prep table in its kitchen | 1 | Cooking 15 | 6 | Fine | a fire or stove touching it, the workroom | The same block |
+| 3 | Cook's Table kitchen | 2 | Cooking 35 | 9 | Superior | the Cook's Table and two appliance kinds | The room is the machine (existing workshop rule) |
+| 4 | The full kitchen | 4 | Cooking 60 | 12 | Masterwork | an oven, a cold store (#84) and a smoker | The grade cap of every dish made in the room rises |
+
+### Arcana: the bench to the observatory ([#2130](https://github.com/cybersicilian/exilecraft/issues/2130))
+
+Skill: Arcana. Workroom: the **study**. Today the Arcana bench is a 3x3 grid; the study is a room (#1185).
+
+| Tier | Station | Act | Skill | Places | Grade | Parts | Interaction |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | Arcana bench | 1 | Arcana 0 | 4 | Plain | none | Tray; a wand laid along it takes cards in slot order (#1518) |
+| 2 | Bench in its study | 3 | Arcana 25 | 6 | Fine | a lectern and candles, the workroom | The same block |
+| 3 | Scribe's desk | 5 | Arcana 45 | 9 | Superior | an inscription table or scribe's table (by tag) | Upgrade in place |
+| 4 | Observatory (multiblock) | 7 | Arcana 70 | 12 | Masterwork | an open window to the sky and a ritual circle | Workings at night or under a moon phase |
+
+### Smithy: anvil to trip hammer ([#2132](https://github.com/cybersicilian/exilecraft/issues/2132), with #1186)
+
+Skill: Smithing. Workroom: the **smithy**, a room of its own (Ian's card, #1186). No grid: the forge's anvil, grindstone, vise and assembly bench are worked
+by hand already (Exile Tinkers). The ladder sets what each tier adds.
+
+| Tier | Station | Act | Skill | Places | Grade | Parts | Interaction |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | Stone anvil at a fire | 1 | Smithing 0 | n/a | Plain | a fire | Strike the workpiece (forge/) |
+| 2 | Steel anvil in its smithy | 3 | Smithing 25 | n/a | Fine | bellows at the forge, the workroom | The same strikes, a finer cap |
+| 3 | With a quench trough | 5 | Smithing 50 | n/a | Superior | a quench trough | Quench as a step; the grade cap rises |
+| 4 | Trip-hammer forge (multiblock) | 7 | Smithing 75 | n/a | Masterwork | a Create trip hammer, a blast-furnace feed | Rotation strikes for you |
+
+### Lab: Chemist's bench ([#2133](https://github.com/cybersicilian/exilecraft/issues/2133))
+
+Skill: Chemistry. Workroom: the **lab**. Already appliance-based (docs/workshops.md); the tiers give the room a grade
+and the appliances an order of arrival.
+
+| Tier | Station | Act | Skill | Grade | Parts |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Chemist's bench | 0 | Chemistry 0 | Plain | a leaching tub, a roasting hearth |
+| 2 | Bench in its lab | 2 | Chemistry 20 | Fine | a retort and a cupel hearth, the workroom |
+| 3 | Vented lab | 4 | Chemistry 45 | Superior | a fume hood or chimney |
+| 4 | The full lab (multiblock) | 6 | Chemistry 70 | Masterwork | an electrolysis cell and glassware rack (ChemLib's by tag) |
+
+### Apothecary: Alchemy bench ([#2134](https://github.com/cybersicilian/exilecraft/issues/2134))
+
+Skill: Alchemy. Workroom: the **apothecary**. Already a room (#1184), hub the Alchemy bench. No still (#762, #1082).
+
+| Tier | Station | Act | Skill | Grade | Parts |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Alchemy bench and a clay cauldron | 0 | Alchemy 0 | Plain | a cauldron |
+| 2 | Bench in its apothecary | 1 | Alchemy 15 | Fine | a drying rack and shelves, the workroom |
+| 3 | With a brazier | 3 | Alchemy 40 | Superior | a metal cauldron over a steady fire |
+| 4 | The great cauldron (multiblock) | 6 | Alchemy 65 | Masterwork | a cauldron ring of three |
+
+### Textile: loom room ([#2135](https://github.com/cybersicilian/exilecraft/issues/2135))
+
+Skill: Tailoring. Workroom: the **textile room**. Vanilla blocks are subsumed into the modded stations wherever a
+modded one does the job (Ian, 2026-12-03: "shit like the Loom from Vanilla should be subsumed into the modded stuff
+where possible"). The ledger's Tailoring loom (`exile:loom`, the station of some eighty recipes) is today vanilla's
+block; it becomes Chipped's loom table, the pack's textile bench, and the vanilla loom's one job, banner patterns,
+moves onto it as a step. Until #2135 lands the vanilla loom stays, so banners keep working.
+
+| Tier | Station | Act | Skill | Grade | Parts |
+| --- | --- | --- | --- | --- | --- |
+| 1 | The loom table (Chipped's; takes in the vanilla loom's banners) | 1 | Tailoring 0 | Plain | none |
+| 2 | Floor loom in its room | 2 | Tailoring 20 | Fine | a dye vat, the workroom |
+| 3 | With a spinning wheel | 4 | Tailoring 45 | Superior | a spinning wheel by crank |
+| 4 | Power loom (multiblock) | 6 | Tailoring 70 | Masterwork | Create rotation |
+
+### Not in a ladder
+
+- **Kilns and furnaces.** The pit kiln, built kiln and blast furnace already climb by heat (`heat/Heat`) and are
+  multiblocks; they are firing, not crafting, and keep their own ladder.
+- **Menus kept by rule 4.** Tinkers' stations and Chipped's benches keep their menus (README rule 4; Ian's card,
+  2026-12-03).
+- **Vanilla blocks go into modded ones.** Where a modded station does a vanilla block's job, the vanilla block's work
+  moves there and the block is hidden (Ian, 2026-12-03); the loom first (#2135), the rest swept by
+  [#2153](https://github.com/cybersicilian/exilecraft/issues/2153). A vanilla block stays only where nothing modded
+  does its job, as the grindstone at the joinery's tier 2 does today.
+
+## Workrooms
+
+Every process has its own room. A room is dedicated when it is enclosed (the house scanner's rule: walls, floor, roof,
+doors) and none of its stations belong to another family. Tags under `exile_core:workroom/` name each family's blocks:
+
+| Family | Room | Blocks (tag) |
+| --- | --- | --- |
+| joinery | Joinery | the three benches, Chipped's carpenter's table |
+| kitchen | Kitchen | the prep table, the Cook's Table |
+| lab | Lab | the Chemist's bench |
+| apothecary | Apothecary | the Alchemy bench, cauldrons |
+| arcana | Study | the Arcana bench |
+| smithy | Smithy | the steel anvil, the gunsmith's vise, the assembly bench |
+| textile | Textile room | the loom, Chipped's loom table |
+
+Only the joinery's ladder reads its workroom so far; the others' tags are in place so a joinery shared with a kitchen
+already counts as not dedicated.
+
+## Steps a player or an NPC drives
+
+Ian, 2026-12-03: an NPC working an artisanal process acts out its steps for a player watching, and watching pays XP by
+the artisan's skill. Every station's process is therefore step data run by one code path, never input hard-wired to a
+player. The format is Exile Core's `work/` contract: `Workable.Station` (`next`, `offer`, `stroke`, `take`, `skill()`,
+`strokeTicks()`) yields a `Step` (Load, Stroke, Wait, Take, Blocked), and `StationWork.step` runs it from a supply into an
+output. A player's clicks and a `Worker.mob` run the same steps, and each non-player stroke pays watchers
+(`work/Watchers`, docs/station-work.md § Watching teaches).
+
+The tray already fits it: a worker lays the bill place by place (`StumpWork`'s Load), and each of its strokes is one tray
+stroke (`TrayWork.workerStroke`), with the tier's strokes per craft. The joinery's grid is worked the same way, a cell
+at a time and one stroke a craft. Each family's process (#2129-#2135) adds
+its own steps the same way: a step names its target part, its action (strike, pour, turn, stir, fire), its duration, its
+tool and its cue. A tier upgrade may add a step or shorten one.
+
+## Content rules held
+
+- **Verbs, not numbers (rule 2).** Each tier adds a verb, a part or a room: the joinery, the grindstone, the engineering
+  bench, the press and arm. A wider ring and grade alone would be a stat tier, so no tier is only those.
+- **Soft gates (rule 12).** Missing parts, workroom, act or skill lower the tier or the grade, never lock.
+- **Consistency (rule 3).** One ladder per family, every wood's stump and every bench on the same grid rule, every
+  artisan station on the same tray and step rule.
+- **Material roles (rule 11).** Tiers use the materials the stations' recipes already name, each in its role.
+- **Early game.** Tier 1 needs nothing new. The workbench is still Act 1, and the stump is untouched.
+
+## Ian's calls
+
+On the card of 2026-12-03 (`docs/progression/DESIGN-CALLS.md` § "Crafting stations: tiers, trays and workrooms"): the
+stump keeps its grid; the workroom counts from tier 2; Chipped's tables and Tinkers' stations keep their menus; the
+smithy is a room of its own. Then: vanilla blocks such as the loom are subsumed into the modded stations where
+possible. Then: "the crafting grid can still be used, it's just for these artisinal processes, I want something else",
+so the joinery benches are tiered grids and the tray waits for the artisan families.
