@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import dataclasses
 import itertools
+import math
 import re
 import sys
 from dataclasses import dataclass
@@ -25,8 +26,11 @@ from spec import Spec  # noqa: E402
 
 ONE, ANY = "_", "*"
 UNKNOWN = "___"            # how a root the mask hides (and the lexicon lacks) is shown
-NONCE = "wug"              # its English inside the networks, a word no lexicon has, so English endings still show
-PLACEHOLDER = "qxqz"       # the root that stands for it inside the language (never a real word: checked)
+NONCE = {"noun": "wug", "verb": "wug", "adj": "dax"}  # its English inside the networks, words no lexicon has, so
+# English endings still show; the adjective's differs, or a noun that is also an adjective reads as a modifier
+BLANKS = {"noun": "qxqz", "verb": "qxqv", "adj": "qxqd"}  # the roots that stand for it inside the language, one
+PLACEHOLDER = BLANKS["noun"]                              # per class so the back network reads it as one (checked
+                                                          # never to be real words); readings are spelled with the noun
 FEATURES = ("neg", "pl", "deriv", "tense", "case", "definite", "gender", "agree", "person")  # analyse.py's combo
 MASKED = re.compile(r"[^\s.,;:!?]*[_*…][^\s.,;:!?]*")
 
@@ -60,6 +64,7 @@ class Reading:
     word: str                     # the word it spells (with no particles)
     english: str                  # the root's English ("king", "build/building"), or ___
     rank: tuple
+    kinds: tuple = ()             # the root's classes (noun, verb, adj, ...)
 
     def gloss(self) -> str:
         f = dict(zip(FEATURES, self.combo))
@@ -108,7 +113,8 @@ def readings(r: Reader, word: str, particles: tuple[str, ...] = ()) -> list[Read
                 if rx.fullmatch(_spell(s, root, combo)):
                     eng = "/".join(dict.fromkeys(r.roots[root].values()))
                     out.append(Reading(root, combo, _spell(s, root, combo), eng,
-                                       (0, _cost(combo) + 2 * _misfit(r.roots[root], combo), -len(root), root)))
+                                       (0, _cost(combo) + 2 * _misfit(r.roots[root], combo), -len(root), root),
+                                       tuple(r.roots[root])))
     if ANY in g:
         for combo, frames in combos:
             vowel = _frame(s, combo)[1]  # its "after" starts with the root's own last letter
@@ -135,11 +141,12 @@ def pinned(rs: list[Reading]) -> dict[str, str]:
 
 def with_placeholder(s: Spec) -> Spec:
     """The spec with the unknown root added as a noun, verb and adjective, so the back network can read it."""
-    if PLACEHOLDER in s.all_words() or any(NONCE in sec for sec in s.lexicon.values()):
-        raise ValueError(f"{PLACEHOLDER!r} or {NONCE!r} is already a word of {s.name}")
+    taken = s.all_words()
+    if any(b in taken for b in BLANKS.values()) or any(n in sec for sec in s.lexicon.values() for n in NONCE.values()):
+        raise ValueError(f"one of {sorted(BLANKS.values())} or {sorted(set(NONCE.values()))} is a word of {s.name}")
     lex = {k: dict(v) for k, v in s.lexicon.items()}
-    for sec in ("nouns", "verbs", "adjectives"):
-        lex.setdefault(sec, {})[NONCE] = PLACEHOLDER
+    for sec, cls in (("nouns", "noun"), ("verbs", "verb"), ("adjectives", "adj")):
+        lex.setdefault(sec, {})[NONCE[cls]] = BLANKS[cls]
     return dataclasses.replace(s, lexicon=lex, coined=dict(s.coined))
 
 
@@ -150,31 +157,97 @@ class Option:
     rank: tuple
 
 
-def usage(r: Reader) -> dict[tuple, int]:
-    """How often each set of endings appears in the language's own example lines: the likeliest endings of a masked
-    word are the ones the language uses most (Varr puts a person on every verb; Osvtest marks most objects)."""
-    out: dict[tuple, int] = {}
-    for ex in r.spec.examples:
-        for w in WORD.findall(ex.get("out", "")):
-            a = r.analyse(w.lower(), ())
-            if a:
-                out[tuple(a[1:])] = out.get(tuple(a[1:]), 0) + 1
-    return out
+class Usage:
+    """Which endings the language puts where, counted from its own example lines: each word's set of endings under
+    its context (first or last in the sentence, the endings of the words either side). A masked word's likeliest
+    endings are those the language uses in the same place: Osvtest's first word is an object (-es), a word between
+    a subject and the copula is a place (-ha); Varr's last word is a verb with a person. `skip` leaves example lines
+    out (a test that masks a line must not learn from that line)."""
+
+    WEIGHTS = {"both": 4.0, "prev": 2.0, "next": 2.0, "edge": 1.0, "all": 1.0}
+
+    def __init__(self, r: Reader, skip: set[int] = frozenset()):
+        self.r = r
+        self.n: dict[tuple, float] = {}
+        for i, ex in enumerate(r.spec.examples):
+            if i in skip:
+                continue
+            ws = [self.kind(w) for w in self.words(ex.get("out", ""))]
+            for k, combo in enumerate(ws):
+                if isinstance(combo, tuple):
+                    for ctx in self.contexts(ws, k):
+                        self.n[ctx] = self.n.get(ctx, 0) + 1
+                        for f in self.features(combo):
+                            self.n[ctx + f] = self.n.get(ctx + f, 0) + 1
+
+    def words(self, text: str) -> list[str]:
+        """The words that carry endings: particles fold onto their host, punctuation is no word."""
+        return [w for w in WORD.findall(text) if w[0].isalnum() and not (w.lower() in self.r.particles and
+                                                                          w.lower() not in self.r.roots)]
+
+    def kind(self, word: str) -> tuple | str:
+        """A word's set of endings, or what it is when no root spells it (a name, a figure); '?' when masked."""
+        if is_masked(word):
+            return "?"
+        if word.lower() in self.r.numbers:
+            return "num"
+        a = self.r.analyse(word.lower(), ())
+        return tuple(a[1:]) if a else "name" if word[:1].isupper() else "other"
+
+    @staticmethod
+    def contexts(ws: list, k: int) -> list[tuple]:
+        prev = ws[k - 1] if k else "^"
+        nxt = ws[k + 1] if k + 1 < len(ws) else "$"
+        return [("all",), ("edge", prev == "^", nxt == "$"), ("prev", prev), ("next", nxt), ("both", prev, nxt)]
+
+    @staticmethod
+    def features(combo: tuple) -> list[tuple]:
+        """Each ending on its own, and whether it is there at all: a few example lines can't show every set of
+        endings, but they show that a last word has a tense and a first word a case."""
+        out = []
+        for name, v in zip(FEATURES, combo):
+            out += [(name, v), (name + "?", v not in (False, "none"))]
+        return out
+
+    def score(self, combo: tuple, ctx: list[tuple]) -> float:
+        """How well these endings fit here: the log-likelihood of each ending in each context (naive Bayes, the
+        nearer contexts weighted more). A context the examples never show adds the same to every set."""
+        return sum(self.WEIGHTS[c[0]] * math.log((self.n.get(c + f, 0) + 0.5) / (self.n.get(c, 0) + 1))
+                   for c in ctx if "?" not in c for f in self.features(combo))
+
+    def line(self, toks: list[str], masks: dict[int, str]) -> tuple[list, dict[int, int]]:
+        """A line's word kinds, masked words whole, and where each masked token's word stands."""
+        ws: list = []
+        at: dict[int, int] = {}
+        for i, tok in enumerate(toks):
+            if i in masks:
+                at[i] = len(ws)
+                ws.append("?")
+            else:
+                ws += [self.kind(w) for w in self.words(tok)]
+        return ws, at
 
 
-def options(s: Spec, rs: list[Reading], few: int = 3, used: dict[tuple, int] | None = None) -> list[Option]:
-    """What to put in the English lines for one masked word: one option per set of endings, the ones the language
-    uses most first, then the fewest endings. A set with a few roots gives each its own line; with more (or a root
-    the lexicon lacks) the root stays ___ and the roots are listed."""
-    used = used or {}
+def blank_classes(combo: tuple, known: list[Reading], most: int = 2) -> list[str]:
+    """Which class a hidden root is read as: those that can carry these endings, the class most of the roots that
+    fit have first (Osvtest Th*-ACC is mostly nouns), then noun, verb, adjective; at most two."""
+    ok = [c for c in BLANKS if not _misfit({c: NONCE[c]}, combo)]
+    share = {c: sum(c in x.kinds for x in known) for c in ok}
+    return sorted(ok, key=lambda c: (-share[c], list(BLANKS).index(c)))[:most]
+
+
+def options(s: Spec, rs: list[Reading], few: int = 3, fit=lambda combo: 0.0) -> list[Option]:
+    """What to put in the English lines for one masked word: one option per set of endings, those that `fit` this
+    place best first (Usage.score), then the fewest endings. A set with a few roots gives each its own line; with
+    more (or a root the lexicon lacks) the root stays ___ and the roots are listed."""
     groups: dict[tuple, list[Reading]] = {}
     for x in rs:
         groups.setdefault(x.combo, []).append(x)
     out = []
     for combo, xs in groups.items():
         known = [x for x in xs if x.root != PLACEHOLDER]
-        fit = min((x.rank[1] for x in known), default=0)
-        known = [x for x in known if x.rank[1] == fit]  # roots that can't carry these endings drop out
+        least = min((x.rank[1] for x in known), default=0)
+        known = [x for x in known if x.rank[1] == least]  # roots that can't carry these endings drop out
         tags = Reading(PLACEHOLDER, combo, "", UNKNOWN, ()).gloss()
         if known and len(known) <= few:
             same: dict[str, list[Reading]] = {}  # roots that spell the same word (Urun marut: great or chestnut)
@@ -182,11 +255,13 @@ def options(s: Spec, rs: list[Reading], few: int = 3, used: dict[tuple, int] | N
                 same.setdefault(x.word, []).append(x)
             for w, xs_ in same.items():
                 label = xs_[0].gloss().replace(xs_[0].english, " or ".join(x.english for x in xs_), 1)
-                out.append(Option(w, label, (-used.get(combo, 0),) + xs_[0].rank))
+                out.append(Option(w, label, (-fit(combo),) + xs_[0].rank))
         else:
             names = ", ".join(x.english for x in known[:6]) + (" ..." if len(known) > 6 else "")
-            label = tags + (f" (one of {len(known)}: {names})" if known else "")
-            out.append(Option(_spell(s, PLACEHOLDER, combo), label, (-used.get(combo, 0),) + min(x.rank for x in xs)))
+            base = (-fit(combo),) + min(x.rank for x in xs)
+            for ci, cls in enumerate(blank_classes(combo, known)):
+                label = tags + f" ({cls}" + (f", one of {len(known)}: {names})" if known else ")")
+                out.append(Option(_spell(s, BLANKS[cls], combo), label, base + (ci,)))
     out.sort(key=lambda o: o.rank)
     return out
 
@@ -221,7 +296,8 @@ def particles_near(r: Reader, raw: list[str], k: int) -> tuple[str, ...]:
     return tuple(out)
 
 
-def partial(english, model, V, text: str, forward=None, top: int = 8, lines: int = 6, tries: int = 12) -> Partial:
+def partial(english, model, V, text: str, forward=None, top: int = 8, lines: int = 6, tries: int = 12,
+            usage: Usage | None = None) -> Partial:
     """Reads a masked line: each masked word's readings, and English for the likeliest few. `english`, `model`, `V`
     are the back network (reverse.english, and compile_reverse on with_placeholder(spec)). `forward` (English to
     the language, the forward network on the same spec) checks each line: one that translates back to the very
@@ -240,8 +316,12 @@ def partial(english, model, V, text: str, forward=None, top: int = 8, lines: int
                 k = len(raw)
             raw += ["\0"] if j == i else WORD.findall(t)
         masked.append((i, m.group(1), m.group(2), readings(r, m.group(1), particles_near(r, raw, k))))
-    used = usage(r)
-    opts = [options(r.spec, rs, used=used)[:top] for _, _, _, rs in masked]
+    use = usage or Usage(r)
+    ws, at = use.line(toks, {i: w for i, w, _, _ in masked})
+    opts = []
+    for i, _, _, rs in masked:
+        ctx = use.contexts(ws, at[i])
+        opts.append(options(r.spec, rs, fit=lambda combo, ctx=ctx: use.score(combo, ctx))[:top])
     picks = [list(range(len(o))) or [-1] for o in opts]
     found: dict[str, tuple[bool, list[str]]] = {}   # English -> (said back, readings); a said-back reading wins
     for choice in sorted(itertools.product(*picks), key=lambda c: (sum(c), c))[:tries]:
@@ -273,7 +353,8 @@ def _same(a: str, b: str) -> bool:
 
 def shown(english: str) -> str:
     """The nonce word as a blank, its English ending kept: "wugged" -> "___-ed", "wugs" -> "___-s"."""
-    return re.sub(rf"\b{NONCE}(?:{NONCE[-1]}(?=[aeiou]))?(\w*)", lambda m: UNKNOWN + ("-" + m.group(1) if m.group(1) else ""),
+    nonce = "|".join(rf"{n}(?:{n[-1]}(?=[aeiou]))?" for n in sorted(set(NONCE.values())))
+    return re.sub(rf"\b(?:{nonce})(\w*)", lambda m: UNKNOWN + ("-" + m.group(1) if m.group(1) else ""),
                   english, flags=re.I)
 
 

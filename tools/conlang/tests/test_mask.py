@@ -1,7 +1,8 @@
 """Masked words: hide part of one word in each golden line and check the unmasked English is still among the
 partial readings, and that it is one the forward network says back (marked "="). Each mask keeps the word's first
 two letters and hides the rest with `*`, then hides one inner letter with `_`. A blank (`___`, `___-ed`) in a
-partial line stands for any one word: "The king ___-ed the hall" keeps "The king built the hall"."""
+partial line stands for any one word: "The king ___-ed the hall" keeps "The king built the hall". Where endings
+go is learned from every example line but the one masked (leave one out); --plain ranks endings fewest first."""
 import os
 import re
 import sys
@@ -15,6 +16,7 @@ from reverse import compile_reverse, english  # noqa: E402
 from translator import compile_spec, translate  # noqa: E402
 import mask  # noqa: E402
 
+PLAIN = "--plain" in sys.argv  # no context: endings by fewest first, to compare
 SPECS = ["examples/osv-test.txt", "examples/tazhri.txt", "examples/lirenna.txt", "examples/vessan.txt", "examples/varr.txt"]
 
 
@@ -38,7 +40,10 @@ def main() -> int:
         s = mask.with_placeholder(load(str(HERE / path)))
         fwd, FV = compile_spec(s)
         rev, RV = compile_reverse(s)
-        for ex in s.examples:
+        for n, ex in enumerate(s.examples):
+            use = mask.Usage(RV.reader, {n})  # learns where endings go from every line but this one
+            if PLAIN:
+                use.WEIGHTS = {k: 0.0 for k in use.WEIGHTS}
             line = translate(fwd, FV, ex["en"])
             want = english(rev, RV, line)
             toks = line.split()
@@ -46,7 +51,7 @@ def main() -> int:
                 w = re.sub(r"[.,;:!?]+$", "", tok)
                 for m in masks(w):
                     hidden = " ".join(toks[:i] + [tok.replace(w, m)] + toks[i + 1:])
-                    p = mask.partial(english, rev, RV, hidden, lambda e: translate(fwd, FV, e))
+                    p = mask.partial(english, rev, RV, hidden, lambda e: translate(fwd, FV, e), usage=use)
                     got = {en[2:]: en.startswith("=") for en, _ in p.lines}
                     hit = [en for en in got if fits(en, want)]
                     total += 1

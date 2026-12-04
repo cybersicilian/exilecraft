@@ -98,8 +98,11 @@ Each masked word is matched against every root and ending the language has, spel
 reading can never disagree with the forward direction (`mask.py`). The report gives, per masked word, how many
 readings fit and what they all share ("always hall; always case acc"), the likeliest few, and then English lines.
 A set of endings that fits many roots (or a root the lexicon lacks) keeps the root blank and keeps the English
-ending: "The king ___-ed the hall" (`hehe*` is some verb in the past, one of 6). Endings are tried in the order the
-language's own `[examples]` use them most, then fewest first. A line marked `=` translates forward to the very
+ending: "The king ___-ed the hall" (`hehe*` is some verb in the past, one of 6). The blank is read as a noun, a
+verb or an adjective, whichever can carry its endings and most of the fitting roots are. Endings are tried in the order they
+fit the word's place, learned from the language's own `[examples]` (`mask.Usage`: each ending by whether the word
+is first or last and by the endings of the words either side, so Osvtest's first word takes an object's -es and
+Varr's last word a person). A line marked `=` translates forward to the very
 words it was read from: a reading the language would actually say. A mask with fewer than two letters reads only
 as an unknown word. `python3 tools/conlang/tests/test_mask.py` hides each word of every golden line (first two
 letters and `*`, then one letter as `_`) and counts how often the true English stays among the lines.
