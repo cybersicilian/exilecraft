@@ -1361,12 +1361,12 @@
    },
    "particle_effects": {
     "0.4500": {
-     "effect": "minecraft:bubble_pop",
+     "effect": "exile_frontier:ooze_regent/bubble",
      "locator": "body",
      "pre_effect_script": "v.count = 6; v.spread = 0.3; v.oy = 4;"
     },
     "0.4501": {
-     "effect": "minecraft:splash",
+     "effect": "exile_frontier:ooze_regent/glob",
      "locator": "body",
      "pre_effect_script": "v.count = 8; v.spread = 0.3; v.oy = 3;"
     }

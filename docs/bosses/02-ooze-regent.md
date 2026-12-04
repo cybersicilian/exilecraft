@@ -151,10 +151,15 @@ out: the middle follows the body, the cap follows the middle, and in Sky Slam th
 | wake (Dissonant) | 40 | a squeeze; the nucleus shudders and flares |
 | death | 70, held (body gone at 56) | a full clench; each tier slumps; the crown slides off; the nucleus slides 50 px out the front and rests there |
 
-Each clip's effects (`ooze_regent.effects.json`, vanilla sounds and particles as stand-ins) are baked on its clock:
+Each clip's effects (`ooze_regent.effects.json`: its own particles, vanilla sounds as stand-ins) are baked on its clock:
 splashes on every landing and clench, drips off a sliding rind, bubbles in the clenched half, the cloud drawn in by
 Undertow, the wave's spray down Surge's lane, the bulb's splash, a heartbeat through Subsume, sparks from the nucleus
-as it wakes. **Gel corks** (`gel_cork`, same materials and variants): `idle`, `walk` (hops), `pop` (the tumble off the
+as it wakes. **Its own particles** (`boss_particles/ooze_regent.json`, sprites hand-pixeled in
+`boss_drafts/ooze_regent.particles.txt`, thrown by the Regent and its corks): `glob` (a gobbet of gel flung off a
+landing), `drip` (off the rinds and strands), `bubble` (popping at the skin), `spray` (a splat's fine spray), `mist`
+(drawn in by Undertow), `spark` and `mote` (Resonance off the waking nucleus, lit) and `clod` (slime-island earth
+where it bursts up). They are drawn in sky slime: the earth variant's recolour (an earth set the entity picks by
+`VARIANT`) is part of the entity (#55). **Gel corks** (`gel_cork`, same materials and variants): `idle`, `walk` (hops), `pop` (the tumble off the
 top, wobbling), `seat` (flattened on a face, held), `bite`, `death` (squashed, the crystal pops out).
 
 ## Attacks

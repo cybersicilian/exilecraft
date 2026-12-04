@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """The Ooze Regent's and its gel corks' clip effects (written by ``ooze_regent_rig.py`` as ``*.effects.json``, baked by
-``anim_fx.py``): vanilla particles and sounds on each clip's clock, at a bone, until the bespoke boss particles land.
-Nothing in it clanks: the Regent is all slime, so its foley is splashes, squelches, a heartbeat and stretching goo.
+``anim_fx.py``): its own particles (``boss_particles/ooze_regent.json``, sprites in ``ooze_regent.particles.txt``) and
+vanilla sounds on each clip's clock, at a bone. Nothing in it clanks: the Regent is all slime, so its foley is
+splashes, squelches, a heartbeat and stretching goo.
 """
 from __future__ import annotations
 
@@ -11,7 +12,8 @@ from ooze_regent_clips import BEADS
 from ooze_regent_rig import RIND_H
 
 SQUISH, SLAP = "minecraft:entity.slime.squish", "minecraft:entity.slime.attack"
-SPLASH, DRIP, POP = "minecraft:splash", "minecraft:falling_water", "minecraft:bubble_pop"
+OWN = "exile_frontier:ooze_regent/"  # its particle set
+SPLASH, DRIP, POP, SPRAY = OWN + "glob", OWN + "drip", OWN + "bubble", OWN + "spray"
 HEART = "minecraft:entity.warden.heartbeat"
 GOO = "minecraft:block.honey_block.slide"  # gel stretching and sucking
 CREAK = "minecraft:block.wooden_door.open"  # the rind's rubbery creak, pitched down
@@ -35,7 +37,7 @@ def splat(t, volume: float = 2.0, ring: float = 2.4, count: int = 40) -> list[di
     """A heavy wet landing round its foot."""
     return [sound(t, SQUISH, volume + 0.5, 0.45), sound(t, "minecraft:block.mud.fall", volume, 0.6),
             fx(t, SPLASH, bone="root", ground=1, ring=ring, count=count, speed=0.35, up=0.1),
-            fx(t, "minecraft:poof", bone="root", ground=1, ring=ring + 0.2, count=14, speed=0.15)]
+            fx(t, SPRAY, bone="root", ground=1, ring=ring + 0.2, count=14, speed=0.15)]
 
 
 def effects() -> dict:
@@ -69,18 +71,18 @@ def effects() -> dict:
                        dir=[round(math.sin(math.radians(a)), 3), 0.25, round(-math.cos(math.radians(a)), 3)])
                     for a in (-24, -12, 0, 12, 24)],
         "corks": [s for t in (0.5, 0.66) for s in (sound(t, "minecraft:entity.item.pickup", 1.5, 0.5),
-                                                   fx(t, "minecraft:poof", **{"from": "top"}, count=4, spread=0.3),
+                                                   fx(t, SPRAY, **{"from": "top"}, count=4, spread=0.3),
                                                    fx(t, SPLASH, **{"from": "top"}, count=6, spread=0.3, up=0.15))],
         "inhale": [sound(0.0, "minecraft:entity.breeze.inhale", 2.0, 0.5)]
                   + [sound(t, "minecraft:block.bubble_column.whirlpool_inside", 1.5, 0.5) for t in (1.0, 2.0, 3.0)]
-                  + [fx([1.0, 4.0], "minecraft:cloud", every=0.25, bone="root", ground=1, ring=5.0, count=10, speed=-0.35),
+                  + [fx([1.0, 4.0], OWN + "mist", every=0.25, bone="root", ground=1, ring=5.0, count=10, speed=-0.35),
                      fx([1.0, 4.0], POP, every=0.5, **{"from": "front"}, count=3, spread=1.0)],
         "buffet": [sound(0.4, SLAP, 2.0, 0.5), face_fx(0.4, -1, 12, 0.3)],
         "drink": [sound(t, "minecraft:entity.generic.drink", 1.5, 0.5) for t in (0.3, 0.9, 1.5, 2.1)]
                  + [sound(0.5, "minecraft:block.bubble_column.whirlpool_inside", 1.5, 0.5),
                     fx([0.3, 2.7], POP, every=0.2, bone="root", ground=1, ring=2.5, count=8, speed=-0.15)],
         "erupt": [sound(0.0, "minecraft:block.rooted_dirt.break", 2.0, 0.5), sound(0.1, "minecraft:entity.generic.explode", 0.6, 1.4),
-                  fx(0.1, 'minecraft:block{block_state:"minecraft:dirt"}', bone="root", ground=1, ring=2.5, count=30,
+                  fx(0.1, OWN + "clod", bone="root", ground=1, ring=2.5, count=30,
                      speed=0.3, up=0.2),
                   fx(0.3, SPLASH, bone="root", ground=1, ring=2.0, count=30, speed=0.3, up=0.2), sound(0.6, SQUISH, 2.0, 0.5)],
         # Surge: the slosh builds (three sloshes, each bigger), the rush, the crash down the lane, the pull back.
@@ -91,7 +93,7 @@ def effects() -> dict:
                     fx([1.5, 1.95], SPLASH, every=0.1, **{"from": "front"}, count=12, spread=1.6, speed=0.3, up=0.1),
                     sound(1.9, SQUISH, 2.5, 0.4), sound(1.9, "minecraft:block.mud.fall", 2.0, 0.5),
                     fx(1.9, SPLASH, **{"from": "front"}, count=40, spread=2.0, speed=0.45, dir=[0, 0.4, -1]),
-                    fx(1.9, "minecraft:poof", **{"from": "front"}, count=12, spread=1.8, speed=0.1),
+                    fx(1.9, SPRAY, **{"from": "front"}, count=12, spread=1.8, speed=0.1),
                     sound(2.2, GOO, 2.0, 0.5), sound(2.4, SQUISH, 1.5, 0.6)],
         # Sky Slam: goo stretching as it rises, drips falling off the column, the slam, the snap back.
         "sky_slam": [sound(0.35, SQUISH, 1.5, 0.5), sound(0.5, GOO, 2.0, 0.45), sound(0.9, GOO, 2.0, 0.55),
@@ -101,7 +103,7 @@ def effects() -> dict:
                      sound(2.0, SQUISH, 3.0, 0.35), sound(2.0, "minecraft:entity.player.splash.high_speed", 2.0, 0.5),
                      sound(2.0, "minecraft:block.mud.fall", 2.5, 0.5),
                      fx(2.0, SPLASH, **{"from": "bulb"}, count=50, spread=1.6, speed=0.4, up=0.2),
-                     fx(2.0, "minecraft:poof", **{"from": "bulb"}, count=16, spread=1.6, speed=0.12),
+                     fx(2.0, SPRAY, **{"from": "bulb"}, count=16, spread=1.6, speed=0.12),
                      sound(2.75, GOO, 2.0, 0.6), sound(3.0, SQUISH, 1.5, 0.6)],
         # Subsume (the finisher): rearing back with a wet suck, the lunge, the gulp as it closes, the swallow.
         "subsume": [sound(0.3, GOO, 2.0, 0.5), sound(0.8, "minecraft:item.bucket.fill", 2.0, 0.4),
@@ -117,8 +119,8 @@ def effects() -> dict:
                   sound(0.4, "minecraft:entity.llama.spit", 2.0, 0.4), face_fx(0.4, -1, 30, 0.55)],
         "wake": [sound(0.0, "minecraft:block.amethyst_block.resonate", 2.0, 0.5), sound(0.3, SQUISH, 2.0, 0.4)]
                 + [sound(t, HEART, 2.0, 1.0 + 0.1 * i) for i, t in enumerate((0.3, 0.6, 0.9, 1.15, 1.45))]
-                + [fx([0.2, 1.7], "minecraft:electric_spark", every=0.15, **{"from": "nucleus"}, count=3, spread=0.4),
-                   fx(1.0, "minecraft:end_rod", **{"from": "nucleus"}, count=12, speed=0.12),
+                + [fx([0.2, 1.7], OWN + "spark", every=0.15, **{"from": "nucleus"}, count=3, spread=0.4),
+                   fx(1.0, OWN + "mote", **{"from": "nucleus"}, count=12, speed=0.12),
                    sound(1.7, "minecraft:block.respawn_anchor.charge", 1.5, 1.2)],
         "death": [sound(0.0, "minecraft:entity.slime.death", 2.0, 0.4), sound(0.5, SQUISH, 2.0, 0.4),
                   sound(0.8, "minecraft:entity.puffer_fish.blow_out", 2.0, 0.5),
