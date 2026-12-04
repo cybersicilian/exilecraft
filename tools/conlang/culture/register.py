@@ -21,6 +21,11 @@ TOKEN = re.compile(r"[\w'’-]+|[^\w\s]")
 PUNCT = set(".!?;:,")
 
 
+def copy(s: Spec) -> Spec:
+    """A spec that shares nothing with `s` (Spec.to_json hands back its own dicts, and coining writes into them)."""
+    return Spec.from_json(json.loads(json.dumps(s.to_json())))
+
+
 def forward_spec(level: Level | None, s: Spec) -> Spec:
     """A copy of the spec with the level's pronoun and word swaps in its lexicon."""
     if level is None or not (level.pronouns or level.words):
@@ -207,7 +212,7 @@ def resolved(s: Spec) -> Culture:
         return hit[1]
     from . import generate, steady
     c = s.extra.get("culture") or Culture()
-    scratch = steady(Spec.from_json(s.to_json()))
+    scratch = steady(copy(s))
     out = generate.resolve(c, s.seed, None, lambda e: W.coin(scratch, e))
     _resolved[id(s)] = (s, out)
     return out

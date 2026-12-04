@@ -15,9 +15,8 @@ def parse(text: str):
 
 
 def _tongue(spec, c):
-    from culture import Tongue, steady
-    from spec import Spec
-    return Tongue(steady(Spec.from_json(spec.to_json())), c)
+    from culture import Tongue, register, steady
+    return Tongue(steady(register.copy(spec)), c)
 
 
 def pack(lang) -> dict[str, bytes]:

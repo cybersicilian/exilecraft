@@ -53,12 +53,12 @@ class Tongue:
     def of(cls, s: Spec) -> "Tongue":
         """A spec that already carries its culture (from_list's hook or a bundle) in spec.extra["culture"]."""
         c = s.extra.get("culture") or Culture()
-        return cls(steady(Spec.from_json(s.to_json())), c)
+        return cls(steady(register.copy(s)), c)
 
     @property
     def culture(self) -> Culture:
         if self._culture is None:
-            scratch = Spec.from_json(self.spec.to_json())  # coining remembers; keep the culture's out of the spec
+            scratch = register.copy(self.spec)  # coining remembers; keep the culture's out of the spec
             self._culture = resolve(self.authored, self.spec.seed, self.plain, lambda e: W.coin(scratch, e))
         return self._culture
 
