@@ -13,9 +13,18 @@ python3 tools/conlang/conlang.py translate mytongue.txt -g "The king built the h
 python3 tools/conlang/conlang.py check examples/tazhri.txt   # the list's [examples] against the network
 python3 tools/conlang/conlang.py back examples/tazhri.txt "Ta mak rh* dovar."   # back into English; _ and * mask letters
 python3 tools/conlang/conlang.py learn mytongue.txt "The blaze took the throne."   # coin what it lacks, write it in (--dry to look)
+python3 tools/conlang/conlang.py edit mytongue.txt "oak = dru (noun)" --drop "elm"   # change a list, keeping its comments
+python3 tools/conlang/conlang.py pack mytongue.txt mytongue.conlang   # the .conlang v2 bundle (sections, hashes, scores)
+python3 tools/conlang/conlang.py verify mytongue.conlang      # hashes, requirements, derived sections rebuilt the same
+python3 tools/conlang/conlang.py info mytongue.conlang        # its sections and scores
+python3 tools/conlang/conlang.py studio mytongue.txt          # Conlang Studio, the builder page (studio/README.md)
 python3 tools/conlang/conlang.py save mytongue.txt out.npz   # the weights, with their sha256
 python3 tools/conlang/conlang.py urun                        # parity with the Urun rule translator
 ```
+
+Every verb takes a list (`.txt`), a `.json` spec or a `.conlang` bundle. A bundle is a zip of sections, one folder
+each, registered in `sections/` (a new section is one module there: `sections/__init__.py` says what it defines);
+`bundle.py` packs, opens (v1 too) and verifies them.
 
 ## The vocabulary list
 

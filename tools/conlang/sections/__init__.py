@@ -17,6 +17,7 @@ A section module (`sections/<kind>.py`) defines:
 and may define:
 
   describe(obj) -> str          a line for the bundle's README
+  render(obj) -> str            its lines of a list again (the inverse of parse), for Spec.to_list
   score(lang, obj, lines) -> dict   figures for the manifest's "scores" (the translator's example checks; lines
                                 are further English sentences to try, from `pack --check`)
 
@@ -76,6 +77,10 @@ class Section:
 
     def describe(self, obj: object) -> str:
         f: Callable[[object], str] | None = getattr(self.module, "describe", None)
+        return f(obj) if f else ""
+
+    def render(self, obj: object) -> str:
+        f: Callable[[object], str] | None = getattr(self.module, "render", None)
         return f(obj) if f else ""
 
     def score(self, lang: Language, obj: object, lines: list[str]) -> dict:

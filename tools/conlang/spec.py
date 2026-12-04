@@ -126,6 +126,8 @@ class Spec:
         examples: list[dict[str, str]] = []
         structure: list[dict[str, str]] = []
         genders: dict[str, str] = {}
+        coined: dict[str, str] = {}
+        seed, sounds = "", None
         section = ""
         import sections  # a [section] or header key this reader doesn't own goes to the section module that does
         claimed: dict[str, list[str]] = {}
@@ -152,6 +154,10 @@ class Spec:
                     claimed.setdefault(by.kind, []).append(raw)
                 elif key == "name":
                     name = val
+                elif key == "seed":  # the coinage seed and sound weights (to_list writes them)
+                    seed = val
+                elif key == "sounds":
+                    sounds = json.loads(m.group(2))
                 else:
                     _header(grammar, key, val)
                 continue
@@ -172,6 +178,9 @@ class Spec:
             if section == "names":
                 names[eng] = rest
                 continue
+            if section == "coined":
+                coined[eng.lower()] = rest
+                continue
             m = re.match(r"(.*?)\s*(?:\(([\w ,]+)\))?\s*$", rest)
             tags = [t for t in re.split(r"[ ,]+", m.group(2) or "") if t]
             pos = next((t for t in tags if t.lower() in POS_SECTION or t.lower() in SECTIONS), section)
@@ -179,13 +188,18 @@ class Spec:
                 if t.lower() not in POS_SECTION and t.lower() not in SECTIONS:
                     genders[eng.lower()] = t
             _add(lex, eng, m.group(1), pos)
-        return cls(name, grammar, lex, names=names, examples=examples, genders=genders, structure=structure,
-                   extra=sections.parse_claimed(claimed))
+        return cls(name, grammar, lex, sounds, names, coined, examples, seed, genders, structure,
+                   sections.parse_claimed(claimed))
 
     def to_json(self) -> dict:
         return {"name": self.name, "seed": self.seed, "grammar": self.grammar, "sounds": self.sounds,
                 "lexicon": self.lexicon, "names": self.names, "coined": self.coined, "examples": self.examples,
                 "genders": self.genders, "structure": self.structure}
+
+    def to_list(self) -> str:
+        """The spec as a vocabulary list from_list reads back to the same spec (grammar written where it differs
+        from the defaults; sections in spec.extra written by their module's `render`, when it has one)."""
+        return to_list(self)
 
     def save(self, path: Path) -> None:
         path.write_text(json.dumps(self.to_json(), indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -409,3 +423,100 @@ def needs(s: Spec, text: str = "", core: bool = True) -> list[tuple[str, list[st
             if missing:
                 out.append((f"core {sec}", missing))
     return out
+
+
+# --- writing a list (the inverse of from_list) ---------------------------------------------------------------------
+_ALIAS = {"cases": "case", "roles": "role", "modals": "modal"}
+
+
+def _grammar_lines(g: dict) -> list[str]:
+    d = DEFAULT_GRAMMAR
+    out: list[str] = []
+
+    def put(key: str, val: str) -> None:
+        out.append(f"# {key}: {val}")
+
+    def words(xs: list[str]) -> str:
+        return " ".join(x or "_" for x in xs)
+    for k in ("order", "adposition", "case_on"):
+        if g[k] != d[k]:
+            put(k, g[k])
+    for k in ("np", "verb_group"):
+        if g[k] != d[k]:
+            put(k, words(g[k]))
+    for k in ("plural_with_count", "pro_drop", "families"):
+        if g.get(k, d.get(k)) != d.get(k):
+            put(k, "yes" if g[k] else "no")
+    for k, v in g["affixes"].items():
+        put(k, v)
+    q = g["question"]
+    if q["word"]:  # (a question with no word has no line: `at` alone means nothing)
+        put("question", f"{q['word']} {q['at']}")
+    cm = g["complement"]
+    if cm["at"] != d["complement"]["at"]:
+        put("complement", cm["at"])
+    if cm["mark"]:
+        put("complementizer", cm["mark"])
+    gd, gd0 = g["gender"], d["gender"]
+    if gd["classes"]:
+        put("genders", " ".join(gd["classes"]))
+    if gd["agree"] != gd0["agree"]:
+        put("agree", " ".join(gd["agree"]))
+    if gd["on_noun"] != gd0["on_noun"]:
+        put("gender_on_noun", "yes" if gd["on_noun"] else "no")
+    if gd["default"]:
+        put("gender.default", gd["default"])
+    for e, c in gd["endings"].items():
+        put(f"gender.ending.{e}", c)
+    for c, v in gd["marks"].items():
+        put(f"gender.{c}", v)
+    for k in ("link", "glide"):
+        if g["sandhi"].get(k):
+            put(k, g["sandhi"][k])
+    nb, nb0 = g["numbers"], d["numbers"]
+    if nb.get("base", 10) != nb0["base"]:
+        put("base", str(nb["base"]))
+    for k in ("digits", "places"):
+        if nb.get(k):
+            put(k, words(nb[k]))
+    for k in ("zero", "join"):
+        if nb.get(k, nb0[k]) != nb0[k]:
+            put(k, nb[k] or "_")
+    done = {"order", "adposition", "case_on", "np", "verb_group", "plural_with_count", "pro_drop", "families",
+            "affixes", "question", "complement", "gender", "sandhi", "numbers"}
+    for k, v in g.items():  # cases, roles, modals, copula, article, person, and any group a line made (script.*)
+        if k in done or not isinstance(v, dict):
+            continue
+        for sub, x in v.items():
+            if x != (d.get(k) or {}).get(sub) and not isinstance(x, dict):
+                put(f"{_ALIAS.get(k, k)}.{sub}", str(x))
+    return out
+
+
+def to_list(s: Spec) -> str:
+    lines = [f"# name: {s.name}"]
+    if s.seed != s.name.lower():
+        lines.append(f"# seed: {s.seed}")
+    if s.sounds is not None:
+        lines.append("# sounds: " + json.dumps(s.sounds, ensure_ascii=False))
+    lines += _grammar_lines(s.grammar)
+    for sec in list(SECTIONS) + [x for x in s.lexicon if x not in SECTIONS]:
+        ws = s.lexicon.get(sec) or {}
+        if ws:
+            lines.append(f"[{sec}]")
+            lines += [f"{en} = {w}" + (f" ({s.genders[en]})" if en in s.genders else "") for en, w in ws.items()]
+    for head, rows in (("names", s.names), ("coined", s.coined)):
+        if rows:
+            lines.append(f"[{head}]")
+            lines += [f"{en} = {w}" for en, w in rows.items()]
+    for head, rows, k in (("examples", s.examples, "out"), ("structure", s.structure, "mock")):
+        if rows:
+            lines.append(f"[{head}]")
+            lines += [f"{r['en']} => {r.get(k, '')}" for r in rows]
+    import sections
+    for kind, obj in s.extra.items():
+        sec = sections.get(kind)
+        text = sec.render(obj) if sec else ""
+        if text:
+            lines += text.rstrip("\n").splitlines()
+    return "\n".join(lines) + "\n"

@@ -54,6 +54,15 @@
         "exec python3 -m http.server \"${PORT:-8776}\" --directory libs/exile-sim"
       ],
       "port": 8776
+    },
+    {
+      "name": "conlang-studio",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "for p in python3 /usr/local/bin/python3 /Library/Frameworks/Python.framework/Versions/3.13/bin/python3; do \"$p\" -c 'import fontTools, numpy' 2>/dev/null && exec \"$p\" tools/conlang/studio/server.py --port \"${PORT:-8765}\" --no-browser; done; echo 'no python3 with fontTools and numpy' >&2; exit 1"
+      ],
+      "port": 8765
     }
   ]
 }

@@ -148,5 +148,30 @@ class Contract(unittest.TestCase):
         self.assertTrue("script" in b.lang.carried or b.part("script") is not None)
 
 
+    def test_running_does_not_change_the_source(self):
+        b = bundle.Bundle.open(self.out)
+        before = dict(b.spec.coined)
+        self.assertEqual(b.verify(), b.verify())
+        self.assertEqual(b.spec.coined, before)
+
+
+class Lists(unittest.TestCase):
+    def test_to_list_reads_back_the_same(self):
+        for p in sorted((HERE / "examples").glob("*.txt")):
+            s = bundle.load_spec(str(p))
+            s.extra.pop("dialect", None)
+            self.assertEqual(Spec.from_list(s.to_list(), "x").to_json(), s.to_json(), p.name)
+
+    def test_edit_keeps_comments_and_places_words(self):
+        import edit
+        text = "# name: T\n# order: SVOX  (a note)\n[nouns]\nking = rhun  \n\n[examples]\nA => b\n"
+        out = edit.edit_text(text, edit.parse_changes(["hall = dovar", "# order: SOVX", "build = mak (verb)",
+                                                         "The king. => Rhun."], ["king"]))
+        self.assertEqual(out, "# name: T\n# order: SOVX\n[nouns]\nhall = dovar\n\n[verbs]\nbuild = mak (verb)\n"
+                              "[examples]\nA => b\nThe king. => Rhun.\n")
+        s = edit.edit_spec(Spec.from_list(LIST, "t"), edit.parse_changes(["oak = dru (noun)", "# order: SOVX"], ["hall"]))
+        self.assertEqual((s.lex("nouns").get("oak"), s.g["order"], "hall" in s.lex("nouns")), ("dru", "SOVX", False))
+
+
 if __name__ == "__main__":
     unittest.main()

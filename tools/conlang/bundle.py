@@ -79,11 +79,17 @@ class Language:
     spec: Spec
     carried: dict[str, Carried] = field(default_factory=dict)
 
-    def without_derived(self) -> "Language":
-        """A copy whose derived sections are dropped, so packing rebuilds them from the source."""
+    def copy(self, derived: bool = True) -> "Language":
+        """A copy safe to run: translating coins words into spec.coined, which must not leak into the source.
+        derived=False drops the derived sections too, so packing rebuilds them from the source."""
         s = copy.copy(self.spec)
-        s.extra = {k: v for k, v in self.spec.extra.items() if not ((sec := sections.get(k)) and sec.derived)}
+        s.coined = dict(self.spec.coined)
+        s.extra = {k: v for k, v in self.spec.extra.items()
+                   if derived or not ((sec := sections.get(k)) and sec.derived)}
         return Language(s, dict(self.carried))
+
+    def without_derived(self) -> "Language":
+        return self.copy(derived=False)
 
 
 # --- writing ---------------------------------------------------------------------------------------------------
@@ -96,7 +102,7 @@ def build(lang: Language, lines: list[str] | None = None, check: bool = True) ->
     for sec in sections.ordered():
         if sec.kind in lang.carried:
             continue
-        part = sec.pack(lang)
+        part = sec.pack(lang.copy())  # a section packs the source alone: what it coins stays in its copy
         if not part:
             continue
         packed[sec.kind] = part
@@ -117,7 +123,7 @@ def build(lang: Language, lines: list[str] | None = None, check: bool = True) ->
             obj = sec.load(packed[sec.kind])
             descs[sec.kind] = sec.describe(obj)
             if check:
-                sc = sec.score(lang, obj, lines or [])
+                sc = sec.score(lang.copy(), obj, lines or [])
                 if sc:
                     scores[sec.kind] = sc
     manifest = {"format": FORMAT, "version": VERSION, "id": slug(lang.spec.name), "name": lang.spec.name,
@@ -260,7 +266,7 @@ class Bundle:
             if sec.derived and self.manifest["version"] == 1:
                 out.append(f"{kind}: packed by the v1 writer; save the bundle again to get v2 hashes to check")
             elif sec.derived:
-                rebuilt = sec.pack(fresh)
+                rebuilt = sec.pack(fresh.copy())
                 same = {p: sha(b) for p, b in rebuilt.items()} == self.manifest["sections"][kind]["files"]
                 out.append(f"{kind}: " + ("rebuilt from the source, the same bytes" if same else
                                           "rebuilt from the source, DIFFERENT (this compiler writes it otherwise; the "
@@ -268,7 +274,7 @@ class Bundle:
             if not sec.spec_keys:
                 obj = self.spec.extra.get(kind)
                 out += [f"{kind}: {p}" for p in sec.check(obj)]
-            sc = sec.score(self.lang, self.spec.extra.get(kind), [])
+            sc = sec.score(self.lang.copy(), self.spec.extra.get(kind), [])
             if sc.get("examples") is not None:
                 out.append(f"{kind}: examples {sc['forward_exact']}/{sc['examples']} exact, "
                            f"{sc['round_trips']}/{sc['examples']} round trips"
@@ -276,9 +282,13 @@ class Bundle:
         out += [f"note: {n}" for n in self.notes]
         return out
 
+    @staticmethod
+    def failures(report: list[str]) -> list[str]:
+        """A verify report's failures only: what makes `verify` exit non-zero."""
+        return [x for x in report if "DIFFERENT" in x or x.startswith("note: ") and "carried" not in x]
+
     def problems(self) -> list[str]:
-        """verify's failures only: what makes `verify` exit non-zero."""
-        return [x for x in self.verify() if "DIFFERENT" in x or x.startswith("note: ") and "carried" not in x]
+        return self.failures(self.verify())
 
 
 def _from_v1(m: dict, raw: Files, path: Path) -> tuple[dict, Files]:
@@ -385,8 +395,9 @@ def main() -> int:
     if a.cmd == "info":
         print(info(b))
     elif a.cmd == "verify":
-        print("\n".join(b.verify()))
-        return 1 if b.problems() else 0
+        report = b.verify()
+        print("\n".join(report))
+        return 1 if b.failures(report) else 0
     return 0
 
 
