@@ -7,6 +7,7 @@ spec is compiled into a transformer whose every weight is written by hand (weigh
   python3 tools/conlang/conlang.py translate brennic.txt "The king built the hall."   [-g gloss, --explain]
   python3 tools/conlang/conlang.py check brennic.txt                     the list's [examples] against the network
   python3 tools/conlang/conlang.py save brennic.txt out.npz              the weights, with their sha256
+  python3 tools/conlang/conlang.py back brennic.txt "Rex struo hall."    back into English (back/reverse.py)
   python3 tools/conlang/conlang.py urun [FILE ...]                       parity with the Urun rule translator
 A spec may be a .txt vocabulary list, a .csv (english,word,pos) or a .json spec; "urun" names Urun's tongue file."""
 from __future__ import annotations
@@ -114,7 +115,7 @@ def cmd_urun(files: list[str]) -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["new", "ask", "translate", "check", "save", "urun", "spec"])
+    ap.add_argument("cmd", choices=["new", "ask", "translate", "back", "check", "save", "urun", "spec"])
     ap.add_argument("args", nargs="*")
     ap.add_argument("-g", "--gloss", action="store_true")
     ap.add_argument("--explain", action="store_true")
@@ -144,6 +145,12 @@ def main() -> int:
         np.savez_compressed(a.args[1], **arrays)
         print(f"saved {a.args[1]} ({sum(x.size for x in arrays.values()):,} weights, d_model {model.L.d}); "
               f"sha256 {weights_hash(model)}")
+    elif a.cmd == "back":  # the other direction, written by the back/ package (imported here: it imports load)
+        sys.path.insert(0, str(HERE / "back"))
+        from reverse import compile_reverse, english
+        model, V = compile_reverse(s)
+        for t in a.args[1:]:
+            print(english(model, V, t))
     elif a.cmd == "translate":
         model, V = compile_spec(s)
         for t in a.args[1:]:
