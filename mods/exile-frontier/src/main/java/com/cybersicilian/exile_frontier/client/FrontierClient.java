@@ -38,7 +38,6 @@ public final class FrontierClient {
         event.registerEntityRenderer(FrontierRegistries.CAST_COPY.get(), CastCopyRenderer::new);
         event.registerEntityRenderer(FrontierRegistries.SLAG_REGENT.get(), c -> new BossGeoRenderer<>(c, new SlagRegentGeoModel(), 1.2F));
         event.registerEntityRenderer(FrontierRegistries.MOLTEN_GLOB.get(), c -> new BossShotRenderer<>(c, "molten_glob"));
-        event.registerEntityRenderer(FrontierRegistries.FLUE_JET.get(), c -> new BossShotRenderer<>(c, "flue_jet"));
         event.registerEntityRenderer(FrontierRegistries.GALE_ORRERY.get(), GaleOrreryRenderer::new);
         event.registerEntityRenderer(FrontierRegistries.ORRERY_PLANET.get(), c -> new BossGeoRenderer<>(c, new OrreryPlanetGeoModel(), 0.3F));
         event.registerEntityRenderer(FrontierRegistries.LOOSE_STORM.get(), c -> new BossGeoRenderer<>(c, new LooseStormGeoModel(), 0.0F));
