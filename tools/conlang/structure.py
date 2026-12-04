@@ -70,24 +70,11 @@ class Result:
 
 # --- reading a list with a [structure] section ----------------------------------------------------------------------
 def read(path: Path) -> tuple[Spec, list[Mock], str]:
-    """The spec, its mock-ups and the list's text. The section is cut out before the spec reader sees it."""
-    text = path.read_text(encoding="utf-8")
-    if path.suffix == ".json":
-        import json
-        d = json.loads(text)
-        return Spec.from_json(d), [Mock(m["en"], m["mock"]) for m in d.get("structure", [])], text
-    keep, mocks, section = [], [], ""
-    for line in text.splitlines():
-        m = re.match(r"\s*\[(\w+)\]\s*$", line)
-        if m:
-            section = m.group(1).lower()
-        if section == "structure":
-            if "=>" in line:
-                en, mk = line.split("=>", 1)
-                mocks.append(Mock(en.strip(), mk.strip()))
-            continue
-        keep.append(line)
-    return Spec.from_list("\n".join(keep), path.stem), mocks, text
+    """The spec, its mock-ups (Spec.structure, from the list's [structure] section) and the list's text."""
+    from conlang import load
+    s = load(str(path))
+    text = path.read_text(encoding="utf-8") if path.exists() else ""
+    return s, [Mock(m["en"], m["mock"]) for m in s.structure], text
 
 
 # --- comparing ----------------------------------------------------------------------------------------------------
@@ -180,18 +167,53 @@ def moves(s: Spec, mocks: list[Mock]) -> list[tuple[str, dict]]:
         for at in ("S", "X", "O", "V", "end"):
             if at != g["complement"]["at"]:
                 out.append((f"complement: {at}", {"complement": {**g["complement"], "at": at}}))
-    shown = {u.strip("-") for m in mocks for u in re.findall(r"[A-Z][A-Z0-9]+", m.mock)}
-    for tag in sorted(shown):  # an ending the mocks show: suffix, prefix or particle
-        key, where = (TAG_AFFIX[tag], "affixes") if tag in TAG_AFFIX else (tag.lower(), "cases")
-        cur = g[where].get(key, "")
-        sound = cur.strip("-+")
-        if not sound:
-            continue
-        for f in FORMS:
-            v = f.format(sound)
-            if v != cur:
-                out.append((f"{key}: {v}", {where: {**g[where], key: v}}))
+    for tag in sorted({p for m in mocks for tok in m.mock.split() for p in tok.strip(".,;:!?").split("-")
+                       if p.isupper()}):  # an ending the mocks show: suffix, prefix or particle
+        for hkey, path in _homes(g, tag):
+            cur = _get(g, path)
+            sound = cur.strip("-+")
+            if not sound or sound == cur:  # none, or a word of its own (an article said as a word)
+                continue
+            for f in FORMS:
+                v = f.format(sound)
+                if v != cur:
+                    out.append((f"{hkey}: {v}", _set(g, path, v)))
     return out
+
+
+def _homes(g: dict, tag: str) -> list[tuple[str, tuple]]:
+    """Where an ending a gloss tags as `tag` is written in the grammar: (header key, path into the grammar)."""
+    low = tag.lower()
+    if tag in TAG_AFFIX:
+        return [(TAG_AFFIX[tag], ("affixes", TAG_AFFIX[tag]))]
+    if tag == "THAT":
+        return [("complementizer", ("complement", "mark"))]
+    if tag in ("DEF", "INDEF"):
+        kind = "definite" if tag == "DEF" else "indefinite"
+        return [(f"article.{k}", ("article", k)) for k in g["article"] if k.split(".")[0] == kind]
+    if low in g["cases"]:
+        return [(f"case.{low}", ("cases", low))]
+    if any(k.split(".")[0] == low for k in g["person"]):  # 3SG: the plain form and every gendered one
+        return [(f"person.{k}", ("person", k)) for k in g["person"] if k.split(".")[0] == low]
+    if low in g["gender"]["marks"]:
+        return [(f"gender.{low}", ("gender", "marks", low))]
+    return []
+
+
+def _get(g: dict, path: tuple):
+    for k in path:
+        g = g.get(k, "") if isinstance(g, dict) else ""
+    return g
+
+
+def _set(g: dict, path: tuple, v) -> dict:
+    """A grammar patch (one top-level key) with the value at `path` replaced."""
+    top = copy.deepcopy(g[path[0]])
+    d = top
+    for k in path[1:-1]:
+        d = d[k]
+    d[path[-1]] = v
+    return {path[0]: top}
 
 
 def patched(s: Spec, patch: dict) -> Spec:
@@ -200,7 +222,7 @@ def patched(s: Spec, patch: dict) -> Spec:
     return Spec.from_json(d)
 
 
-def search(s: Spec, mocks: list[Mock], sweeps: int = 12) -> tuple[Spec, Result, list[str]]:
+def search(s: Spec, mocks: list[Mock], sweeps: int = 30) -> tuple[Spec, Result, list[str]]:
     """Coordinate descent over the switches: each sweep tries every one-switch change and keeps the best, until
     nothing helps or every mock matches."""
     best, res, said = s, evaluate(s, mocks), []
@@ -232,21 +254,30 @@ def search(s: Spec, mocks: list[Mock], sweeps: int = 12) -> tuple[Spec, Result, 
 def header_lines(s: Spec, said: list[str]) -> dict[str, str]:
     """The final value of every switch the search changed, as `# key: value` lines."""
     g, out = s.g, {}
+    paths = {"np": ("np",), "verb_group": ("verb_group",), "order": ("order",), "adposition": ("adposition",),
+             "case_on": ("case_on",), "complement": ("complement", "at"), "complementizer": ("complement", "mark")}
     for label in said:
         key = label.split(":", 1)[0]
-        if key in ("np", "verb_group"):
-            out[key] = " ".join(g[key])
-        elif key == "question":
+        if key == "question":
             out[key] = f"{g['question']['word']} {g['question']['at']}"
-        elif key == "complement":
-            out[key] = g["complement"]["at"]
-        elif key in ("order", "adposition", "case_on"):
-            out[key] = g[key]
-        elif key in g["affixes"]:
-            out[key] = g["affixes"][key]
-        else:
-            out[f"case.{key}"] = g["cases"][key]
+            continue
+        path = paths.get(key) or next((p for tag in _tags_of(key) for k, p in _homes(g, tag) if k == key), None)
+        if path is None:
+            path = ("affixes", key)
+        v = _get(g, path)
+        out[key] = " ".join(v) if isinstance(v, list) else v
     return out
+
+
+def _tags_of(key: str) -> list[str]:
+    """The gloss tags whose home could be the header key `key` (case.acc -> ACC, person.3sg.f -> 3SG)."""
+    if key == "complementizer":
+        return ["THAT"]
+    if "." not in key:
+        return [t for t, k in TAG_AFFIX.items() if k == key]
+    group, sub = key.split(".", 1)
+    return {"case": [sub.upper()], "person": [sub.split(".")[0].upper()], "gender": [sub.upper()],
+            "article": ["DEF" if sub.startswith("definite") else "INDEF"]}.get(group, [])
 
 
 def apply(path: Path, text: str, lines: dict[str, str]) -> None:
@@ -296,15 +327,29 @@ FORGET = {"order": "SVOX", "np": ["det", "owner", "num", "adj", "N", "of"], "adp
 
 
 def selftest(s: Spec) -> int:
-    """Gloss the list's own examples as mocks, reset the word order to English's, and search for it again."""
+    """Gloss the list's own examples as mocks, reset the word order to English's and turn every ending the glosses
+    show into a particle (a particle into a suffix), then search for the list's own grammar again."""
     model, V = compile_spec(s)
     mocks = [Mock(e["en"], translate(model, V, e["en"], True)) for e in s.examples]
+    patch = {k: v for k, v in FORGET.items() if not (k == "np" and "art" in s.g["np"])}
     truth = {k: s.g[k] for k in FORGET}
-    start = patched(s, {k: v for k, v in FORGET.items() if not (k == "np" and "art" in s.g["np"])})
+    g = copy.deepcopy(s.g)
+    for tag in sorted({p for m in mocks for tok in m.mock.split() for p in tok.strip(".,;:!?").split("-")
+                       if p.isupper()}):
+        for hkey, path in _homes(g, tag):
+            cur = _get(g, path)
+            sound = cur.strip("-+")
+            if sound and sound != cur:
+                truth[hkey] = cur
+                g.update(_set(g, path, ("-{}" if cur.startswith("+") else "+{}").format(sound)))
+                patch[path[0]] = g[path[0]]
+    start = patched(s, patch)
     found, res, said = search(start, mocks)
     print(f"{s.name}: {res.exact}/{len(mocks)} mock-ups matched after {len(said)} change(s): {', '.join(said) or '-'}")
     for k, v in truth.items():
-        print(f"  {k:11s} true {v}  found {found.g[k]}" + ("" if found.g[k] == v else "   (differs)"))
+        path = next((p for tag in _tags_of(k) for hk, p in _homes(found.g, tag) if hk == k), (k,))
+        got = _get(found.g, path) if len(path) > 1 or k not in found.g else found.g[k]
+        print(f"  {k:16s} true {v}  found {got}" + ("" if got == v else "   (differs)"))
     return res.exact
 
 
