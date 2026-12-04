@@ -3,7 +3,8 @@
 **Rung / act / level band:** rung 9 (second wave, any order with the Sapper Leviathan and the Iron Harrier) / Act 9 /
 monster level 82 (band 75 to 85). **Fight:** 4 minutes (3 to 5), 2 phases (3 in Dissonant). **Status:** new
 (2026-12-03). It takes the Cannon Walker's place: Ian found the old trio flat and asked for a new one from scratch
-([#563](https://github.com/cybersicilian/exilecraft/issues/563)). No model, no code yet.
+([#563](https://github.com/cybersicilian/exilecraft/issues/563)). Model, skin, clips, effects and its own particles
+are written ([#2079](https://github.com/cybersicilian/exilecraft/issues/2079)); no code yet.
 **Signature verb:** knot its booms. Each of its heads hunts the player it last struck, so swap sides with your partner
 and make two strikes cross: the booms foul, lock together, and bare their hoses.
 
@@ -60,17 +61,20 @@ phase two, 10 to the belly and 20 to the lamp. **GeckoLib**, bones for every boo
 
 | Bone | Size (blocks) | Pivot | Notes |
 | --- | --- | --- | --- |
-| `chassis` | 7 × 4 × 9 | the slewing ring | Riveted nethersteel plate, oil-sheened; a shuttered furnace grate (3 × 1 × 3) under its belly |
-| `slew` | ring 6 across, 1 high | `root` | The turntable; the whole upper works turn on it |
-| `outrigger_fl` / `fr` / `bl` / `br` | beam 1.2 × 1.2 × 6, inner tube 1 × 1 × 6 (telescopes), jack pad 2.5 × 0.6 × 2.5 | chassis corners | Plant like a crab's legs; the inner tubes slide out in phase two |
-| `boom_<head>_0` / `_1` | 1.4 × 1.4 × 6, then 1.1 × 1.1 × 5, with chrome rams 0.4 thick | the shoulder on the chassis | Two sections each, an elbow between them |
-| `hose_<head>` | three 0.3-thick hoses bundled over the elbow | the elbow | The hitzone a knot bares |
-| `head_bucket` | a clamshell grab 3 × 2.5 × 3, two toothed jaws | `boom_bucket_1` tip | Cadmium-yellow enamel; the jaws hinge open and bite shut |
-| `head_torch` | 1.5 × 1.5 × 3.5, a cluster of nozzles | `boom_torch_1` tip | Signal-red enamel; a blue pilot flame (glow) |
-| `head_hook` | a hook block 1.5 × 2 × 1.5 and a 2-block forged hook, on a cable that pays out from the boom tip | `boom_hook_1` tip | Cobalt-blue enamel; the cable is a chain of short bones the code pays out |
-| `head_ball` | a 2.5-block stepped ball on a 4-block chain | `boom_ball_1` tip | Bone-white enamel band; the chain hangs (a pendulum `hang`) |
-| `mast` | 1.2 × 6 lattice | the chassis centre | Brass |
-| `head_foreman` | 2.5 × 2 × 2 brass helm, one 1 × 1 amber lamp lens, a speaking-trumpet whistle | `mast` top | The only face it has; the lamp turns to whatever it chalks |
+| `root` > `chassis` | 7 × 4 × 9, with deck, bumper and counterweight | the slewing ring | Riveted nethersteel plate, oil-sheened; `furnace` under its belly (3 × 1 × 3 grate) behind `furnace_shutter_l/r` |
+| `outrigger_fl` / `fr` / `bl` / `br` | beam 1.2 × 1.2 × 6 > `_jack` (the sleeve, hanging plumb) > `_tube` (8 long, telescopes down) > `_pad` 2.5 × 0.6 × 2.5 | chassis corners | Plant like a crab's legs; the tubes slide out 7 blocks in phase two and the chassis rises as far |
+| `slew` | ring 6 across, 1 high, with the four shoulder housings | `chassis` | The turntable; the upper works (booms and mast) turn on it |
+| `boom_<head>_0` / `_1` | 6 long, then 5, each with its chrome ram `ram_<head>_0` / `_1` | the shoulder on the slew; the elbow | Two sections each; -x on `_0` raises the boom, +x on `_1` folds the forearm |
+| `hose_<head>` | three 0.3-thick hoses looped over the elbow | `boom_<head>_0`, at the elbow | The hitzone a knot bares |
+| `head_bucket` | a clamshell grab 3 × 2.5 × 3, `bucket_jaw_l/r` toothed | `boom_bucket_1` tip | Cadmium-yellow enamel; the jaws hinge open and bite shut |
+| `head_torch` | 1.5 × 1.5 × 3.5, a cluster of nozzles, `torch_flame` | `boom_torch_1` tip | Signal-red enamel; a blue pilot flame (glow) |
+| `head_hook` | `hook_cable_0..3` (the cable, short bones the code pays out) > `hook_block` > `hook` | `boom_hook_1` tip | Cobalt-blue enamel |
+| `head_ball` | `ball_chain` > `ball` (2.5-block stepped) > `ball_band` | `boom_ball_1` tip | Cast iron with a bone-white enamel band; the chain hangs (a pendulum `hang`) |
+| `mast` | 1.2 × 6 brass lattice of rods | `slew` | Brass |
+| `head_foreman` | 2.5 × 2 × 2 brass helm, `foreman_lamp` (the amber lens), `foreman_whistle` (a speaking-trumpet whistle on a spring) | `mast` top | The only face it has; the lamp turns to whatever it chalks |
+
+The l and r outriggers, the four booms, rams and hoses share skins through `geo_paint`'s `"same"` key (62 bones, 210
+cubes). The heads hang plumb from their forearms at rest whatever the booms' angles.
 
 **The chalk.** Whatever a head strikes carries that head's glyph (a bucket, a flame, a hook, a ball) in its colour,
 floating small over the head of the target and seen by everyone: icons, not words. A strike that misses does not
@@ -94,22 +98,26 @@ same). One-shots are entity events from 70, on the action controller with transi
 | Clip | Trigger | Ticks | What moves |
 | --- | --- | --- | --- |
 | `idle` | loop | 60 | Rams breathe, the ball sways on its chain, the lamp sweeps the yard |
-| `crawl` | synced speed | 40 cycle | Outriggers lift and plant in turn, crab-like |
+| `crawl` | synced speed | 40 cycle | Outriggers lift and plant in turn, crab-like, diagonal pairs together |
+| `idle_tall` | loop, phase two | 60 | `idle` on the telescoped legs, the furnace shutters open |
 | `bucket_scoop` / `torch_sweep` / `hook_cast` / `ball_swing` | events 70 to 73 | 20 to 30 wind-up + strike | Each head's own wind-up (below) and strike along its boom |
 | `two_hand` | event 74 | 30 + 10 | The lamp flashes twice, two booms draw back together |
 | `knot` | event 75 | 70 (P1) / 50 (P2) | Two booms locked at the crossing: they shudder, rams strain, hoses swell and bare |
 | `wrench` | event 76 | 16 | The knot tears apart with a shriek and the booms whip back |
-| `limp` | event 77 | 30 | A head's hoses split; its boom drops and drags |
+| `limp_bucket` / `_torch` / `_hook` / `_ball` | event 77 (+ the head) | 30, held | A head's hoses split; its boom drops and drags (one clip a head, since a clip can't choose its bones) |
 | `stand` | event 78 | 160 | The set piece (below) |
-| `ram` | event 79 | 30 + 8 | Phase two: the mast drives the helm down like a pile driver |
+| `ram` | event 79 | 30 + 8, then 22 rising | Phase two: the mast drives the helm down like a pile driver |
 | `stride` | synced speed | 50 cycle | Phase two: long steps on the telescoped legs |
 | `girder_drop` | event 80 | 24 + 10 | Phase two: the hook lifts a girder off a stack, swings it over a target and lets go |
 | `slew` | event 81 | 30 + 40 | Dissonant: the upper works spin a full turn, every boom out |
 | `summon`, `death` | 82 / 83 | 100 / 120 | Unfold from the bay; topple with every boom dropping, the lamp going out last |
 
-Effects (`crane_foreman.effects.json`): hydraulic spray and steam on every strike, sparks on a knot, torch flame and
-scorch, sand pouring from the bucket, the hook's cable rattling out, chain links on the ball, sand from every step. Its own particles
-(`boss_particles/crane_foreman.json`: oil spray, steam, hose spit, torch flame, scorch, sand spill, chalk dust).
+Effects (`crane_foreman.effects.json`): steam from the rams on every strike, sparks on a knot and the hook's landing,
+torch flame and scorch, sand from the bucket's bite and every step, the hook's cable rattling out, chain links on the
+ball, hose spit and oil from a split hose, embers from the open furnace. The move controller plays `idle` and `crawl`
+in phase one and `idle_tall` and `stride` in phase two; the action clips key only the booms, heads, slew and mast, so
+they play over either stance. Its own particles (`boss_particles/crane_foreman.json`: steam, sand, torch flame,
+scorch, welding sparks, hose spit, oil, furnace embers).
 
 ## Attacks
 

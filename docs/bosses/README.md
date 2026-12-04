@@ -156,11 +156,18 @@ can read, and still Minecraftesque (box models, pixel art from palette ramps, tw
    their feet, the Abbot's arm keeps its hand on its drill), clips sampled from a pose function (`sampled`), and
    `point` / `extent` to check where a part lands. `subtree`, `graft` and `renamed` compose one boss from others' rigs:
    the Concord Engine is the Walker, the Abbot and the Loom grafted under prefixes, so their skins and every clip
-   written for them play on the copies.
+   written for them play on the copies. A body that follows its head along a path (a worm, a serpent, a chain) uses
+   `geo_spine.py`: a `Turtle` draws the path from legs of length and turn, and a `Chain` of joints set along it (rest
+   along +z) is posed so each joint sits on the path at its spacing behind the head, as joint rotations GeckoLib can
+   play; `layer` adds poses (a stretch, a swell, a jaw) over it. The Sapper Leviathan's rear, sweep, breach and coil
+   are built this way (#2079).
 3. **Materials** (`<boss>.materials.json`): each bone's palette ramp and finishes (verdigris, filigree, ticks, rivets,
    rust, glow), painted by `geo_paint.py` / `skin.py` into a 2× HD skin and its `_glowmask`. The Act 9 engines brought
    `enamel`, `chrome`, `void_violet` and `engine_bronze`, and `chipped` / `primer` (enamel flaked to engine bronze or
    grey at the edges); polished chrome and enamel mottle less (`skin.py`'s `CALM`) and chrome carries a brighter band.
+   A bone whose entry says `"same": "<other bone>"` wears that bone's skin cube for cube (their cubes' sizes must
+   match) and takes no room on the sheet: mirrored wings, a worm's repeated rings and a crane's four booms each cost
+   one patch, which is how the Leviathan's 531 cubes fit one 2048² sheet.
 4. **Choreography** (`<model>.choreo.json`, or a script that writes it such as `gale_orrery_choreo.py`): key poses
    with easing, springs for what trails, hangs for what dangles, beats for a summon cut to its theme. `anim.py` bakes
    them at 20 fps into GeckoLib clips that replace the draft's of the same name. A clip that stays on the ground
@@ -198,8 +205,8 @@ can read, and still Minecraftesque (box models, pixel art from palette ramps, tw
    registers every set at startup, so a new one needs no Java. `boss_particles.py swap <boss>` turns the set's models'
    stand-ins into its own (effects file and baked clips, no re-bake), `check` lists every model still on vanilla's,
    and `preview OUT.png` draws the sheets; the geo viewer plays them in their sprites' colour. The Gale Orrery, the
-   Tolling Ring, the Slag Regent, the Splinter Matriarch, the Foundry Keeper, the Mossback Engine and the Ooze Regent
-   have theirs; the rest follow (#2061). `check` also reads the baked clips, since a bake from an older effects file brings vanilla's
+   Tolling Ring, the Slag Regent, the Splinter Matriarch, the Foundry Keeper, the Mossback Engine, the Ooze Regent and
+   the Act 9 trio (the Sapper Leviathan, the Crane Foreman, the Iron Harrier) have theirs; the rest follow (#2061). `check` also reads the baked clips, since a bake from an older effects file brings vanilla's
    back.
    **Own projectiles** (Ian, 2026-12-03: "every boss that fires projectiles needs its own projectiles"): whatever a
    boss throws flies as its own body, a model painted from the boss's palette, never a vanilla projectile (arrow,

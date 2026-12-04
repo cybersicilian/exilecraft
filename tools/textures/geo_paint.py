@@ -11,7 +11,9 @@ without an entry takes its parent's:
 
     {"maul": {"material": "slag", "finish": ["cracks"]}, "visor": {"material": "ember"}}
 
-``material`` is a ramp of tools/textures/palette.json; the finishes are listed in skin.py. Writes OUT_GEO (the model
+``material`` is a ramp of tools/textures/palette.json; the finishes are listed in skin.py. ``"same": OTHER`` on a
+bone's own entry makes its cubes wear OTHER's skin (the same UVs, cube by cube, sizes equal), for a part repeated
+many times down one body (``shared``). Writes OUT_GEO (the model
 with its new UVs and texture size) and OUT_TEXTURE plus ``*_glowmask.png`` beside it, the name GeckoLib's glowing layer
 looks for. ``--check`` exits 1 when any output on disk differs.
 """
@@ -87,16 +89,44 @@ def pack(dims: list[tuple[int, int, int]], k: int = 1, start: int = 256) -> tupl
     raise ValueError("the model's cubes don't fit a 1024 x 1024 sheet")
 
 
+def shared(found: list[Cube], dims: list[tuple[int, int, int]], materials: dict) -> dict[int, int]:
+    """Cubes that wear another bone's skin: a bone whose own materials entry says ``"same": OTHER`` takes the UVs of
+    OTHER's cubes in order (each the same size), so a part repeated down a body (the Sapper Leviathan's ring plates)
+    is painted once and the sheet stays small. By cube index: the cube whose region it reuses."""
+    index = {(bone, i): n for n, (bone, i, _) in enumerate(found)}
+    out: dict[int, int] = {}
+    for n, (bone, i, _) in enumerate(found):
+        spec = materials.get(bone)
+        src = spec.get("same") if isinstance(spec, dict) else None
+        if not src:
+            continue
+        m = index.get((src, i))
+        while m is not None and m in out:
+            m = out[m]
+        if m is None or dims[m] != dims[n]:
+            raise ValueError(f"{bone} cube {i} has no cube of the same size on {src} to share a skin with")
+        out[n] = m
+    return out
+
+
 def paint(geo: dict, materials: dict, k: int, start: int = 256) -> tuple[dict, np.ndarray, np.ndarray]:
     found, parents = cubes(geo)
     dims = [size(c, k) for _, _, c in found]
-    uv, width, height = pack(dims, k, start)
+    share = shared(found, dims, materials)
+    own = [n for n in range(len(found)) if n not in share]
+    packed, width, height = pack([dims[n] for n in own], k, start)
+    uv = [(0, 0)] * len(found)
+    for n, at in zip(own, packed):
+        uv[n] = at
+    for n, m in share.items():
+        uv[n] = uv[m]
     desc = geo.setdefault("description", {})
     desc["texture_width"], desc["texture_height"] = width // k, height // k
     skin = Skin(width // k, height // k, k)
-    for (bone, i, cube), (u, v), (w, h, d) in zip(found, uv, dims):
+    for n, ((bone, i, cube), (u, v), (w, h, d)) in enumerate(zip(found, uv, dims)):
         cube["uv"] = [u / k if u % k else u // k, v / k if v % k else v // k]
-        skin.cube(f"{bone}#{i}", (u, v, w, h, d), look(bone, parents, materials))  # in texels
+        if n not in share:
+            skin.cube(f"{bone}#{i}", (u, v, w, h, d), look(bone, parents, materials))  # in texels
     base, glow = skin.images()
     hollow(geo, materials, parents, base, glow, k)
     return geo, base, glow

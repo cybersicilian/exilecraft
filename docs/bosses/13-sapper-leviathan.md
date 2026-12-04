@@ -4,7 +4,8 @@
 monster level 80 (band 75 to 85). **Fight:** 4 minutes (3 for a skilled group, 5 for a scraping win), 2 phases (3 in
 Dissonant). **Status:** new (2026-12-03). It takes the Siege Loom's place by Ian's card ("I would also like a leviathan
 worm boss in there"; the worm replaces the Loom and is an armoured living worm), and the old trio is redone from
-scratch ([#563](https://github.com/cybersicilian/exilecraft/issues/563)). No model, no code yet.
+scratch ([#563](https://github.com/cybersicilian/exilecraft/issues/563)). Model, skin, clips, effects and its own
+particles are written ([#2079](https://github.com/cybersicilian/exilecraft/issues/2079)); no code yet.
 **Signature verb:** make it overreach. Its bronze ring-plates part only when its body is at full stretch, so draw its
 strike to the very end of its reach and cut the raw seams before it recoils.
 
@@ -62,14 +63,17 @@ parts riding the bones (`PartedBoss`).
 
 | Bone | Size (blocks, px at 16 a block) | Pivot | Notes |
 | --- | --- | --- | --- |
-| `head` | 5 × 4.5 × 6 (80 × 72 × 96) | collar joint | Eyeless; a ring of pale scar where the order cut its eyes out |
-| `jaw_top`, `jaw_l`, `jaw_r` | each 3 × 1 × 4.5 | the maw's rim, hinged outward | Three jaws open like a flower; carbide teeth in rows of 2 × 2 px studs, breakable |
-| `collar` | 5.5 × 5.5 × 2.5 | `head` rear | The harness: tarred hide straps, the chain's shackle on the underside |
-| `goad_seat` | 2 × 2.5 × 2 on the collar's back | `collar` | Brass chair with two copper coils and a hooded lamp that turns to its target |
-| `seg_00` … `seg_13` | flesh core 4 × 4 × 2.6, ring plate 4.5 × 4.5 × 2 over it | each at the previous segment's tail | Plates slide 0.6 apart on a stretch (`stretch` clip), baring a band of flesh |
-| `seam_00` … `seam_12` | 4.2 × 4.2 × 0.6 | between segments | The raw seam, a hitzone that opens only when stretched |
-| `tail` | 3 × 3 × 4, tapering | `seg_13` | A sewn mouth under bronze wire (it opens in Dissonant) |
-| `chain_0` … `chain_11` | links 0.6 × 1.4 × 1, two per bone | collar shackle to the anchor | Placed by code along the catenary; taut is straight |
+| `root` > `head` | skull 5 × 4.5 × 2.75 (80 × 72 × 44), with `head_cap`, `scar` and `throat` | the collar's front | Eyeless; `scar` is the pale ring where the order cut its eyes out; `throat` the gullet a `retch` swells |
+| `maw_top`, `maw_l`, `maw_r` | empty mounts turned 0°, 120° and -120° about the snout | the skull's front rim | Each holds `jaw_<n>` (4 × 4 long, four steps narrowing to the tip and a keel; rest x 17° so the three meet in a bud, -x opens it) and `teeth_<n>` (carbide studs, breakable) |
+| `collar` | 5.5 × 5.5 × 2.5, an eight-bar ring over a cross | `root` | `collar_buckles` (tarred hide straps), `shackle` on the underside, `goad_seat` (brass chair) with `goad_coil_l/r` and their `goad_core_l/r`, `goad_lamp` and its `goad_lens` (it turns to its target) |
+| `seg_00` … `seg_13` | empty joints, 2.5 blocks apart, each a child of the one before (`seg_00` of `collar`) | the previous segment's tail | Each carries `flesh_NN` (the core, a cross 60 × 30), `plate_NN` (an eight-bar ring plate 4.25 across, 2 deep, three bolts) and `seam_{NN-1}` (the raw band between two plates); a stretch slides each joint back 10 px |
+| `tail` | 3 × 3 × 4, with `tail_lip_l/r` and `tail_wire` | `seg_13` | The sewn mouth under bronze wire (it opens in Dissonant) |
+| `chain_0` … `chain_11` | two links a bone | from the shackle along the floor to the anchor | Placed by code along the catenary; taut is straight |
+
+From `seg_10` the body tapers (8% a segment) and its pivots drop so the belly stays on the floor. The full-girth
+segments share two skins by parity, and the seams one, through `geo_paint`'s `"same"` key, so the 531 cubes fit one
+2048² sheet. The clips move the rings along a path (`geo_spine.py`: the head draws it, each joint follows at its
+spacing), so a coil, a sweep or a breach trails behind the head as a body does.
 
 **Texture.** 2× HD skin from palette ramps (`geo_paint.py`): engine bronze with verdigris in the plate seams and bright
 wear where plates rub; flesh from deep oxblood to raw rose at the seams, cream scar round every bolt; carbide teeth
@@ -100,6 +104,7 @@ controller with transition 0 and the shared quarter-second cut blend.
 | Clip | Trigger | Ticks | What moves |
 | --- | --- | --- | --- |
 | `idle` | loop | 80 | A slow peristaltic swell runs tail to head; plates clink; the goad lamp sweeps |
+| `slither` | loop (move controller) | 40 | Side to side along its path as it crawls, the head steady |
 | `rear` | event 70 | 24 | The front third draws into an S; the jaws flare; the goad lamp locks on |
 | `lunge` | event 71 | 10 | The head drives along the lane; the jaws snap at the end |
 | `stretch` | event 72 | 50 (P1) / 30 (P2) | Held at full length: every plate slides apart, the seams bulge and glow, the body trembles |
@@ -116,8 +121,8 @@ controller with transition 0 and the shared quarter-second cut blend.
 
 Effects (`sapper_leviathan.effects.json`) on every clip's clock: spoil spray where it breaks the floor, plate grit on
 `recoil`, bile drips on `retch`, Resonance sparks off the goad, sparks along the floor when the chain drags. Its
-particles are its own (`boss_particles/sapper_leviathan.json`: spoil clods, plate grit, bile, blood, goad sparks,
-chain sparks), never vanilla's stand-ins except the yard's own dust.
+particles are its own (`boss_particles/sapper_leviathan.json`: spoil clods and their dust, plate grit, bile, blood,
+goad sparks, chain sparks), never vanilla's stand-ins.
 
 ## Attacks
 

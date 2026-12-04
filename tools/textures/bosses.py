@@ -90,6 +90,23 @@ CRACKS["ooze_regent"] = {"zones": ["nucleus"], "origins": ["crown"]}
 # The heart, the kingpin, the bit and the card crack by their own hits; the deck, torso and jacquard with the body.
 CRACKS["concord_engine"] = {"zones": ["heart", "w_kingpin", "a_bit", "l_card"],
                             "origins": ["w_hull", "a_torso", "l_jacquard", "w_leg_fl_shin", "w_leg_br_shin"]}
+# The new Act 9 trio (#2079). The Sapper Leviathan's fourteen ring plates, three tooth clusters and goad-seat crack by
+# their own hits (a plate that breaks falls away and bares the flesh under it); its flesh is wounded, never cracked.
+BOSSES["sapper_leviathan"] = ["sapper_leviathan"]
+CRACKS["sapper_leviathan"] = {"zones": [f"plate_{i:02d}" for i in range(14)]
+                              + ["teeth_top", "teeth_l", "teeth_r", "goad_seat"],
+                              "origins": ["head", "collar", "flesh_06", "tail"]}
+# The Crane Foreman's four heads, their hoses, the belly furnace and the foreman's helm crack by their own hits (a head
+# whose pool runs out goes limp on its boom rather than falling away); its booms and chassis crack as its body.
+BOSSES["crane_foreman"] = ["crane_foreman"]
+CRACKS["crane_foreman"] = {"zones": [f"head_{h}" for h in ("bucket", "torch", "hook", "ball")]
+                           + [f"hose_{h}" for h in ("bucket", "torch", "hook", "ball")] + ["furnace", "head_foreman"],
+                           "origins": ["chassis", "slew", "boom_bucket_0", "boom_ball_0"]}
+# The Iron Harrier's sixteen sail panels and its glass eye crack by their own hits (a rent panel tears away and bares
+# the ribs; four rent on a wing lower its stall line); its hull cracks as its body.
+BOSSES["iron_harrier"] = ["iron_harrier"]
+CRACKS["iron_harrier"] = {"zones": [f"sail_{w}_{k}" for w in ("fl", "fr", "bl", "br") for k in range(4)] + ["eye"],
+                          "origins": ["hull", "prow", "tail", "horn"]}
 # ``--only BOSS``: write just these bosses, so one boss's session never writes another's half-done drafts.
 ONLY: list[str] = []
 # ``--model NAME``: write just these models (a boss's projectile), leaving the rest of their boss's outputs alone.

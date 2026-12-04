@@ -3,7 +3,8 @@
 **Rung / act / level band:** rung 9 (second wave, any order with the Sapper Leviathan and the Crane Foreman) / Act 9 /
 levels 75 to 85 (monster level 80). **Fight:** 4 minutes (3.5 for a skilled group, 5 for a scraping win), 2 phases
 (3 in Dissonant). **Status:** new (2026-12-03). It takes the Drill Abbot's place: Ian found the old trio flat and
-asked for a new one from scratch ([#563](https://github.com/cybersicilian/exilecraft/issues/563)). No model, no code
+asked for a new one from scratch ([#563](https://github.com/cybersicilian/exilecraft/issues/563)). Model, skin, clips,
+effects and its own particles are written ([#2079](https://github.com/cybersicilian/exilecraft/issues/2079)); no code
 yet.
 **Signature verb:** make it stall. It always climbs after the highest thing it hunts, so get something above its stall
 line: it chases the climb until its wings lose the air, and it tumbles out of the sky onto its back.
@@ -56,25 +57,33 @@ stand back."
 ## Model
 
 **Silhouette in one line:** an iron raptor the size of a barn on four beating sail-wings, a hooked ram for a beak, a
-glass eye glowing blue in its prow, and a brass stall horn on its back. **Size:** 14 blocks long with the tail, 16 of
-wingspan. **GeckoLib**, the wings' beats on their own looping controller under every move, parts on the sails.
+glass eye glowing blue through the slit of its brass visor, and a brass stall horn on its back. **Size:** 18 blocks
+long from beak to tail, 16 of wingspan, the hull 3 × 3 × 8. The hull's axis rides 3.4 blocks over the entity's
+feet, so the folded talons just clear the ground. **GeckoLib**, the wings' beats on their own looping controller
+under every move, parts on the sails.
 
 | Bone | Size (blocks) | Pivot | Notes |
 | --- | --- | --- | --- |
-| `hull` | 3 × 3 × 10 | the centre of lift | Dark riveted iron, soot round the engine vents (blue glow) |
-| `prow` / `beak` | 2.5 × 2.5 × 2; beak 1.5 × 1.5 × 3, hooked | `hull` front | The beak is its ram |
-| `eye` | 2 × 2 × 2 glass dome, see-through texels | `prow` | A Resonance core inside (glow): it turns to what it hunts |
-| `horn` | 1 × 1 × 3 brass reed horn | `hull` back | Its bell flares as it wails |
-| `wing_fl` / `fr` (fore), `wing_bl` / `br` (hind) | spar 0.6 × 0.6 × 7.5 (fore), 6 (hind); four ribs 0.3 thick; sail panels 0.2 thick | the shoulders | Fore and hind pairs beat out of phase like a dragonfly's |
-| `sail_<wing>_0..3` | the panels between ribs | each rib | Breakable parts; crack stages are rents in the canvas |
-| `tail` | five rudder vanes fanned, 4 long | `hull` rear | Splay to brake, close to dive |
-| `talon_l` / `talon_r` | 0.8 × 0.8 × 3 legs, three hooked claws | under the hull | Folded in flight, thrown forward to rake and pin |
-| `bay_l` / `bay_r` | 2 × 0.2 × 4 doors | the belly | Swing open over a bomb run |
+| `root` > `hull` | 3 × 3 × 8 | the centre of lift | Dark riveted iron, soot round the engine `vents` (blue glow); x pitches the nose, z rolls it |
+| `prow` / `beak` | 2.5 × 2.5 × 1.5; beak 1.5 × 1.25 × 3, hooked down | `hull` front | The beak is its ram, polished steel |
+| `eye` / `eye_core` | 1.5-block glass dome, the Resonance core inside (glow) | `prow` | It turns to what it hunts |
+| `eye_shutter` | a brass visor over the eye, slit across | `prow` top | Shut in flight (the core glows through the slit); lifts (-x) when it is floored |
+| `horn` / `horn_bell` | 0.6 × 0.6 × 2.5 brass reed horn on a saddle, the bell aft | `hull` back | The bell flares as it wails |
+| `wing_fl` / `fr` (fore), `wing_bl` / `br` (hind) | spar 6.5 long (fore), 5.25 (hind), tapering to a hooked wrist; five ribs 0.25 thick with points past the cloth | the shoulders | Fore and hind pairs beat out of phase like a dragonfly's; +z lowers the l tip, -z the r |
+| `sail_<wing>_0..3` | the sailcloth between ribs, 0.2 thick, the trailing edge scalloped like a bat's | each panel's inner rib | Breakable parts; +x lifts the trailing edge as the cloth fills |
+| `tail` / `tail_vane_0..4` | five rudder vanes fanned, 4 long | `hull` rear | y spreads them to brake, closes them to dive |
+| `talon_l` / `talon_r` / `_claws` | 0.8 × 0.8 × 3 legs, three hooked claws each | under the hull | Folded back in flight (rest x 58°); -x throws them forward, +x on the claws clenches |
+| `bay_l` / `bay_r` | 1 × 0.1 × 2.5 doors | the belly | Swing open over a bomb run |
+| `afterburner` | the blue nozzle under the tail | `hull` stern | Dissonant only: the renderer hides it until it lights |
+| `grapnel` > `grapnel_line`, `grapnel_hook` | housing, a 4-block line, a four-fluked hook | the belly, fore | Phase two only (hidden until then); the line's y scale pays it out and the hook comes down with it, full-size |
+
+The r wings and sails wear the l ones' skins and the vanes one skin (`geo_paint`'s `"same"`; 46 bones, 196 cubes).
+`bosses.HIDDEN` lists the afterburner and the grapnel, so the self-collision pass leaves them out.
 
 **Texture.** 2× HD skin from palette ramps: dark iron with rivet rows and soot, polished brass ribs and horn, pale
 sailcloth with tarred patches and stitched seams, Resonance glass. **Glow:** the eye's core, the engine vents, and in
 Dissonant the afterburner wake. **Cracks:** the hull in three stages; each sail panel rents through three stages and
-then hangs in rags.
+then tears away, baring its ribs.
 
 **Parts.** Hull ×0.5 in flight, ×1.5 floored; eye ×2 floored only (in flight its brass shutter covers it);
 sail panels ×1 on their own pools (a wing with all four panels rent counts as torn and lowers the stall line one row);
@@ -83,29 +92,32 @@ bomb bay ×1.5 while open; talons ×1.
 ## Animations
 
 Flight path, speed and the stall state are synced; the wing beat is its own loop whose rate follows the synced
-airspeed, so the beat slows visibly as a climb runs out. One-shots are entity events from 70, transition 0, the
-shared cut blend.
+airspeed, so the beat slows visibly as a climb runs out. The action clips key the wings too, beating at cruise or at
+their own pace, so they override the loop while they play and never freeze the wings. The entity moves it through the
+air (a stoop's dive, a stall's fall, death's long fall: it keeps falling through its death clip); the clips pose it.
+One-shots are entity events from 70, transition 0, the shared cut blend.
 
 | Clip | Trigger | Ticks | What moves |
 | --- | --- | --- | --- |
 | `beat` | loop (own controller) | 12 at cruise | Fore and hind wings out of phase; the tail trims |
 | `glide` | synced state | hold | Wings level, a slow rocking |
-| `climb` | event 70 | 40 | A tight spiral, beats quickening, eye locked upward |
+| `climb` | event 70 | 40 | Nose up in a hard bank, beats quickening from 12 ticks to 7, eye locked upward |
 | `stall` | event 71 | 20 | Beats falter, the horn wails, the nose drops, the wings flutter |
-| `tumble` | event 72 | 30 | It falls in a slow spin, wings flailing |
-| `floored` | event 73 | 100 (P1) / 80 (P2) / 60 (P3) | On its back: talons kicking, wings beating at the floor, the horn wheezing |
+| `tumble` | event 72 | 30, held | It falls in a slow spin (the entity turns it), wings flailing, and lands on its back |
+| `floored` | event 73, a 40-tick loop | 100 (P1) / 80 (P2) / 60 (P3) | On its back, rocking on its horn: talons kicking, wings beating at the floor, the horn wheezing, the visor up |
 | `right` | event 74 | 20 | It heaves over and beats down once |
 | `stoop` | event 75 | 24 + 10 | Wings fold back with a rising whistle; a straight dive; a pull-out |
 | `rake` | event 76 | 16 + 8 | Talons thrown forward along a gallery |
-| `bomb_run` | event 77 | 20 + run | Bay doors swing open; bombs drop in sequence |
+| `bomb_run` | event 77 | 20 + 60 + 10 | Bay doors clatter open; six bombs drop 10 ticks apart (the carpet drops two at each); the doors shut |
 | `downbeat` | event 78 | 20 + 6 | Wings raised high, one huge beat down |
-| `iris_ram` | event 79 | 3 × 40 | The set piece (below) |
-| `grapnel` | event 80 | 20 + run | Phase two: a hooked line drops from the belly and drags |
+| `iris_ram` | event 79 | 3 × 40 | The set piece (below): up nose-high, wings folded, the hit, falling back; the third bursts through |
+| `grapnel` / `grapnel_drag` / `grapnel_reel` | event 80, a loop, then out | 20, 12 a loop, 18 | Phase two: a hooked line drops from the belly, trails and drags, and reels back in |
+| `burn` | loop (own controller), Dissonant | 12 | The afterburner flickers |
 | `summon`, `death` | 81 / 82 | 100 / 120 | Drop from the roost and swing round the lure; a last stall, the horn, a long fall |
 
 Effects (`iron_harrier.effects.json`): feathers of soot from the vents, canvas threads off a rent sail, sparks on the
 beak, bomb smoke, sand and dust under every downbeat, the horn's breath. Its own particles
-(`boss_particles/iron_harrier.json`: soot, canvas threads, beak sparks, bomb smoke, flak, the afterburner's blue
+(`boss_particles/iron_harrier.json`: soot, canvas threads, beak sparks, bomb smoke, flak, dust, the afterburner's blue
 flame).
 
 ## Attacks
