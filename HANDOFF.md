@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2026-12-03: **Urun and the Grove of Einhar's lore** (a6ce871e, e4ab6f22; Frontier not yet compiled, Core was broken; not seen in a client, [#2137](https://github.com/cybersicilian/exilecraft/issues/2137)): Urun, a conlang (docs/urun.md), translated by `tools/urun/urun.py`; the Grove's books, posts and stones in plain words and Urun runes (docs/grove-of-einhar.md § Lore). Per-world lore is [#2138](https://github.com/cybersicilian/exilecraft/issues/2138).
+
 2026-12-03: **Boss fights that move, chain and land** (Ian: "more dynamic, fluid, and exciting fights that don't feel flat"; "the foundry keeper also looks like shit"; 8913c68a, compiled, not yet filmed). On the Slag Regent's model:
 - **Shared** (`BossImpact`, `FrontierBoss.phaseBeat`/`deathBeat`/`deathEnd`): shake and hit-stop on heavy blows, a beat at each phase change, and a bespoke end for each boss instead of vanilla's dust ([#2084](https://github.com/cybersicilian/exilecraft/issues/2084)).
 - **Foundry Keeper:** its body shows. Heat was on the glowmask, which GeckoLib cuts out of the skin; it is now a sheet of its own (`client/HeatSheet`; [#2082](https://github.com/cybersicilian/exilecraft/issues/2082) in part).
