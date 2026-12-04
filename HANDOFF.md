@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-03 22:41 MST, by local-agent-mode-eng-journal: Skills rank 1-5 by importance and weigh the character level by rank (CharacterLevel.weight: 4, 2, 1, 1/2, 1/4; 999 still every skill at 99), and skills may stand on a foundation (Foundation.java in ExileXp.award: up to… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-03 22:42 MST, by local-agent-mode-eng-journal: H (How-to key) brings back the how-to cards of the block you're looking at, for everyone nearby (hints/HowTo, hints/client/HowToKey, HintBook.cards). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -236,10 +236,11 @@ Older backlog (8 GB and performance, Lantern, pruning, Wake Hall, factory and po
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-03 22:42 MST** · local-agent-mode-eng-journal · `h-0e06a8` — H (How-to key) brings back the how-to cards of the block you're looking at, for everyone nearby (hints/HowTo, hints/client/HowToKey, HintBook.cards). **Next:** Ian or an agent with the game slot runs the client checks in #2103: H on a clay pot shows its cards again; a pot holding only water shows no effect and brews nothing; the water looks like water, at t… **Issues:** opened #2103.
 - **2026-12-03 22:41 MST** · local-agent-mode-eng-journal · `h-73ad18` — Skills rank 1-5 by importance and weigh the character level by rank (CharacterLevel.weight: 4, 2, 1, 1/2, 1/4; 999 still every skill at 99), and skills may stand on a foundation (Foundation.java in ExileXp.award: up to +25% XP while it leads, soft brake past… **Next:** #2106: show each skill's rank in the Ledger as pips. **Issues:** opened #2106.
+- **2026-12-03 22:16 MST** · local-agent-mode-eng-journal · `h-23da38` — New tools/conlang/: compiles a fantasy language's vocabulary list and grammar switches (word order, noun-phrase template, pre/postpositions, case placement, verb group, affixes as suffix/prefix/particle, cases and roles, copula and modals, question particle,… **Next:** Fill examples/osv-test.txt with Ian's words and endings, write golden lines, check. **Issues:** opened #2154.
 - **2026-12-03 19:29 MST** · local-agent-mode-eng-journal · `h-608612` — The boss trial tool got an in-game screen (b92d6744; compiled, not played): `/exile trial` opens a Dusk screen with the Immortal/Record switches, Heal and Stop and write, and tabs for Skills (level steppers, every skill to a preset, attribute picks), Perks (s… **Next:** Ian plays one boss through the screen (#2077) and hands the fight file over; Curios slots in loadouts (#2076).
 - **2026-12-03 19:23 MST** · local-agent-mode-eng-journal · `h-a38247` — The Slag Regent's Flue Barrage (9d76d095, #2081). **Next:** See it in a client: the run's timing against the clip's stack kicks, the jets' arc and trail, and the rings filling as each jet lands. **Issues:** opened #2081.
-- **2026-12-03 19:18 MST** · local-agent-mode-eng-journal · `h-0d5aa8` — Boss-fight deaths and wipes (663cd72e; compiled, not played): Exile Core bossfight/BossFights holds a dead fighter's respawn 15 s + 10 s per earlier death in that fight (death-screen countdown, server-side RespawnHoldMixin that keeps the press), and despawns… **Next:** Ian plays a group fight to see the countdown and a wipe (the GameTest server that ran meanwhile stopped on another session's missing loot table before any player joined, so the mixin is unexercised a… **Issues:** opened #2078.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
