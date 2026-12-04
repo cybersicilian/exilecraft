@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.bestiary.client;
 
 import com.cybersicilian.exile.rules.bestiary.Systema;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.bestiary.PlantLatin;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.character.HasSpecies;
 import com.cybersicilian.exile_core.itemtext.ItemSubtitles;
@@ -114,7 +115,7 @@ public final class TaxonTooltips {
     public static @Nullable String taxon(ItemStack stack) {
         ResourceLocation id = BuiltInRegistries.ITEM.getKey(stack.getItem());
         String plant = items.get(id.toString());
-        if (plant != null) return plant;
+        if (plant != null) return PlantLatin.shown(plant);   // grass and shrubs only once studied
         if (stack.getItem() instanceof SpawnEggItem egg) {
             String named = entities.get(BuiltInRegistries.ENTITY_TYPE.getKey(egg.getType(stack)).toString());
             if (named != null) return named;
@@ -148,7 +149,7 @@ public final class TaxonTooltips {
      */
     public static @Nullable String taxon(Block block, ItemStack picked) {
         ResourceLocation id = BuiltInRegistries.BLOCK.getKey(block);
-        String named = items.get(id.toString());
+        String named = PlantLatin.shown(items.get(id.toString()));   // grass and shrubs only once studied
         if (named == null && !picked.isEmpty()) named = taxon(picked);
         if (named != null) return named;
         for (String plant : plantIds(id)) {
