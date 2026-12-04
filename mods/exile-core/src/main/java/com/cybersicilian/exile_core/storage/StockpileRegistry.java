@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.storage;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.storage.client.RopeGuide;
 import com.cybersicilian.exile_core.storage.client.StockpileClient;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
@@ -55,6 +56,8 @@ public final class StockpileRegistry {
         modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
                 .playToClient(StockpilePayloads.View.TYPE, StockpilePayloads.View.CODEC,
                         (msg, ctx) -> ctx.enqueueWork(() -> StockpileClient.openView(msg)))
+                .playToClient(StockpilePayloads.HeldRope.TYPE, StockpilePayloads.HeldRope.CODEC,
+                        (msg, ctx) -> ctx.enqueueWork(() -> RopeGuide.held(msg)))
                 .playToServer(StockpilePayloads.Take.TYPE, StockpilePayloads.Take.CODEC,
                         (msg, ctx) -> ctx.enqueueWork(() -> {
                             if (ctx.player() instanceof ServerPlayer sp) StockpileView.take(sp, msg);
@@ -62,5 +65,6 @@ public final class StockpileRegistry {
         modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> e.register(StockpileGameTest.class));
         NeoForge.EVENT_BUS.register(new StockpileWatcher());
         NeoForge.EVENT_BUS.register(new StockpileEvents());
+        Ropes.listen();
     }
 }
