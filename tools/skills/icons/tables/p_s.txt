@@ -119,3 +119,7 @@ pack_up=turret+bag tripline=tripwire+gear relay=antenna+two carried_post=turret+
 b:swim_speed=swimmer+haste b:breath=lungs+up
 20=swimmer+food 45=swimmer+down 70=great_fish+up 99=swimmer+heart
 breaststroke=swimmer+mask undertow=wave+down water_fight=swimmer+sword lungful=lungs+wind gills=lungs+fish
+[social] handshake
+b:party_xp=crowd+up
+20=compass_rose+heart 45=fork_knife+people 70=handshake+bolt 99=handshake+clock
+warm_welcome=handshake+pin watch_your_back=crowd+eye pass_it_over=parcel+right tag_team=crossed_swords+two never_alone=bandaged_heart+people
