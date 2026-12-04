@@ -363,9 +363,7 @@ public final class LedgerScreen extends Screen {
         return switch (s) {
             case SKILLS -> !view.skills().isEmpty();
             case PLACES -> !view.places().isEmpty();
-            case BESTIARY -> !view.bestiary().pages().isEmpty();
-            case HERBARIUM -> !view.specimens().pages(Specimen.Book.HERBARIUM).isEmpty();
-            case LAPIDARY -> !view.specimens().pages(Specimen.Book.LAPIDARY).isEmpty();
+            // the Bestiary, Herbarium and Lapidary always show: empty, they say how to fill them
             case FISHING -> !FishingPage.latest.caught().isEmpty();
             case LIBRARY -> !view.library().isEmpty();
             case HISTORY -> !HistoryPage.latest.rows().isEmpty();
