@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-03 23:26 MST, by local-agent-mode-eng-journal: Bosses break apart, answer lost limbs and never pass through themselves (634cdc98). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-03 23:47 MST, by local-agent-mode-eng-journal: Kaplan's look, first slice (#2067, b4bf5cef). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -235,6 +235,7 @@ Older backlog (8 GB and performance, Lantern, pruning, Wake Hall, factory and po
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-03 23:47 MST** · local-agent-mode-eng-journal · `h-2818d2` — Kaplan's look, first slice (#2067, b4bf5cef): 38-block GeckoLib model, skin, 15 clips, KaplanGeoModel and KaplanBody; compiled, not seen in a client. **Next:** #2067: /summon him through the game slot and check the leg IK signs, review the unclip-turned clips, then KaplanParts, the hand and clamp clips and the smokes.
 - **2026-12-03 23:26 MST** · local-agent-mode-eng-journal · `h-767cc0` — Bosses break apart, answer lost limbs and never pass through themselves (634cdc98). **Next:** The Keeper, Ring and Orrery sessions commit their own rebaked assets: their drafts are mid-rework and the bake already runs both passes. **Issues:** opened #2093, #2094, #2095, #2097, #2161.
 - **2026-12-03 23:15 MST** · local-agent-mode-eng-journal · `h-38b872` — The new Act 9 trio is modelled (#2079): the Sapper Leviathan (95 bones), Crane Foreman (66) and Iron Harrier (46) are rigged, skinned and choreographed, with effects and their own hand-pixeled particle sets, and written into Exile Frontier; each plays in the… **Next:** #2101 the trio's adds and shots; #2160 re-choreograph the Foreman's ball_swing/death so the ball passes outside its legs; #2080 ids; #2074 Concord re-plan, then #2079 retires the old trio's assets; e… **Issues:** opened #2101, #2160.
 - **2026-12-03 22:54 MST** · local-agent-mode-eng-journal · `h-24e9c8` — Skill passives reworked (ee0dee8d): every flat bonus is read by code through a data-read engine (exile_core/skills/passive/, fourteen kinds, cues, ally auras); tools/skills/passives.json is the one source, and passives.py writes the skill files and docs/progr… **Next:** #2159: boot and check the passives (mixins apply, attributes felt on the client, PassiveVerbsGameTest). **Issues:** opened #2159; closed #1485.
@@ -244,7 +245,6 @@ Older backlog (8 GB and performance, Lantern, pruning, Wake Hall, factory and po
 - **2026-12-03 22:51 MST** · local-agent-mode-eng-journal · `h-748817` — Crafting stations get tiers, workrooms and multiblocks (da45d9c3, docs/crafting-stations.md). **Next:** - Run BenchTierGameTest through the game slot (#2136). **Issues:** opened #2129, #2130, #2132, #2133, #2134, #2135, #2136.
 - **2026-12-03 22:50 MST** · local-agent-mode-eng-journal · `h-ef730a` — The alchemy scheme HUD is now drawn art and plays like Potion Craft (7cc5424a; docs/alchemy-scheme.md). **Next:** #2108: give the Ledger's alchemy pages the same drawn look.
 - **2026-12-03 22:46 MST** · local-agent-mode-eng-journal · `h-18af9f` — Grove of Einhar (899e6e11): leaving the Grove the first time plays exile_frontier:grove_leaving when safe (a privileged place's new optional "leaving" scene, PlaceDiscovery; two letterbox lines, the one scene allowed words beyond a name). **Next:** Compile Frontier (`tools/game-slot/build.py :exile-frontier:compileJava`) once Core compiles again; then on a new world (#1897): walk out of the Grove past 64 blocks and see the scene, ride the Wake…
-- **2026-12-03 22:46 MST** · local-agent-mode-eng-journal · `h-46a10f` — Comprehensive vanity (Ian: "comprehensive and extensive vanity options"): face, neck, waist and hand vanity places with dye rows in a second pair of strip columns; 109 more clothes (157) with ChatGPT-drafted icons fitted to 16 px; an eye per place hides its r… **Next:** #2150 first look in a client (strip columns, eyes, new clothes, cuts, an old save); #2151 cloak cut on the creation sheet; #2152 outfit presets (asked of Ian). **Issues:** opened #2150, #2151, #2152.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
