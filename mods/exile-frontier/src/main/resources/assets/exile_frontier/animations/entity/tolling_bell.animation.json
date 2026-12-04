@@ -1379,27 +1379,27 @@
    },
    "particle_effects": {
     "0.0500": {
-     "effect": "minecraft:electric_spark",
+     "effect": "exile_frontier:tolling_ring/spark",
      "locator": "bell_glow",
      "pre_effect_script": "v.count = 2; v.spread = 0.15; v.speed = 0.02;"
     },
     "0.1500": {
-     "effect": "minecraft:electric_spark",
+     "effect": "exile_frontier:tolling_ring/spark",
      "locator": "bell_glow",
      "pre_effect_script": "v.count = 2; v.spread = 0.15; v.speed = 0.02;"
     },
     "0.2500": {
-     "effect": "minecraft:electric_spark",
+     "effect": "exile_frontier:tolling_ring/spark",
      "locator": "bell_glow",
      "pre_effect_script": "v.count = 2; v.spread = 0.15; v.speed = 0.02;"
     },
     "0.4000": {
-     "effect": "minecraft:end_rod",
+     "effect": "exile_frontier:tolling_ring/peal",
      "locator": "bell_glow",
      "pre_effect_script": "v.count = 6; v.spread = 0.1; v.speed = 0.12;"
     },
     "0.4001": {
-     "effect": "minecraft:electric_spark",
+     "effect": "exile_frontier:tolling_ring/spark",
      "locator": "bell_clapper",
      "pre_effect_script": "v.count = 8; v.spread = 0.15; v.speed = 0.2;"
     }

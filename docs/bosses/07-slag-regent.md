@@ -88,6 +88,7 @@ pixel is 1/16 block everywhere.
 | `plate_right` (right_arm) | pauldron 16×10×16, h 50–60 | its centre |
 | `right_forearm` (right_arm) | forearm 12×16×12, h 18–34 | elbow, h 34 |
 | `maul` (right_forearm) | clinker maul 16×14×16, h 4–18 (cracks glow) | wrist, h 18 |
+| `tongs` (right_forearm) | lazy tongs: 12 pairs of crossed rusted-iron bars 1.5×8.5×1.5, pinned at their ends and crossings, folded flat inside the forearm; the maul rides their far end (`boss_drafts/slag_regent_arm.py`) | elbow, h 34 |
 | `left_arm` (torso) | upper arm 12×18×12, h 34–52 | shoulder, x 22, h 52 |
 | `plate_left` (left_arm) | pauldron 16×10×16, h 50–60 | its centre |
 | `left_forearm` (left_arm) | forearm 10×14×10, h 20–34 | elbow, h 34 |
@@ -110,10 +111,10 @@ place it shows.
 at four); flues, per flue on or off with its damper; core, 1.0 once `plate_chest` is gone, pulsing while it gutters.
 
 **As built (2026-12-03):** a GeckoLib model from the pipeline in the [README](README.md) (`boss_drafts/slag_regent.*`,
-`SlagRegentGeoModel`, `BossGeoRenderer`), one 2× HD skin with a glowmask in place of the four images above. Eleven
+`SlagRegentGeoModel`, `BossGeoRenderer`), one 2× HD skin with a glowmask in place of the four images above. Twelve
 clips (`slag_regent.choreo.json`): idle, walk, the maul slam (it lands 0.95 s after the cue, `SLAM_IMPACT`, on the
 spot 3.2 blocks ahead), the stamp, the ladle fling (the glob leaves at 0.6 s, `FLING_RELEASE`), the stoke call,
-gutter, shed, backdraft, the summon (16 beats of B07 at 136 bpm) and death (2.2 s). The crown's dampers swing open
+gutter, shed, backdraft, the summon (16 beats of B07 at 136 bpm), the pummel (the accordion fist, below) and death (2.2 s). The crown's dampers swing open
 and shut with `DRAWING`; broken plates hide through `BossWear`. Two loops run on controllers of their own over all of
 it: `slag` (the ladle's slag bubbles, pops and drips) and `breathe` (Ian, 2026-12-03: "the slag regent's plates
 should breathe and pulse with magma"). On each 3 s breath every plate swells 3% and lifts half a pixel off the body
@@ -187,6 +188,7 @@ backdraft, scene), `PLATES` (4-bit mask), `STOKE_TARGET` (damper index or −1).
 | overpour | event 79 (Dissonant) | 60 | climbs into the furnace mouth, the furnace roars, it steps out |
 | crucible_rain | event 80 (Dissonant) | 60 | ladle raised high overhead, held, flicked |
 | death | vanilla death | 20 | slumps onto the maul; every glow fades to 0 |
+| pummel | `PUMMEL_CUE` (78 in the code) | 64 | arm comes up level over 18; the tongs shoot the maul out half way twice (jabs at 20 and 28) and all the way at 40 (the bonk, 84 px), hold, then fold home by 55 |
 
 ## Attacks
 
@@ -207,6 +209,7 @@ who works the Regent.
 | Attack | Tell (visual + sound, ticks) | Effect | Counterplay | Damage |
 | --- | --- | --- | --- | --- |
 | Maul Slam | right arm rises overhead, maul cracks brighten, iron scrape `maul_raise`; 18 ticks; only when a player is within 5 blocks in front | a 3-wide, 5-long strip straight ahead (the maul's reach) | step sideways out of the strip; its 20-tick recovery is the melee window | 35%, knockback 1.5 blocks |
+| Accordion Pummel (Ian, 2026-12-03: "accordion pummel its fist and extend it to do a ranged bonk") | every 6 s, when a player stands between 4.5 blocks and the bonk's reach with a clear line: it turns so its fist's line runs through them and holds that facing, the right arm comes up level, the tongs grind; a flame lane marks the ground from the cue, its bar meeting the far end as the bonk lands; 40 ticks to the bonk | the lazy tongs in its forearm shoot the maul out half way twice (jabs at 20 and 28 ticks, about 5 blocks), then all the way (about 8 blocks), down a lane 1.2 blocks wide; the fist stops at the first block in its way | step out of the lane, close inside 4.5 blocks or put a block in the lane; the fist is the maul's hitbox, so strike it while it is out, and once the maul breaks it has no fist to throw | jabs 0.35× the slam's damage, the bonk 0.85× and a 1.6-block shove (`RegentPummel`) |
 | Bellows Breath | furnace door swings open, wheeze `bellows_open`; 24 ticks; embers rise from the floor inside the cone | 60° cone, 8 blocks | get beside or behind it | 30% and 3 s burning |
 | Ladle Fling | ladle dips and scrapes, slosh `ladle_scoop`; 24 ticks; it aims at a player on a wheel if there is one (that wheel rattles: `wheel_warn`), else the farthest player | three molten globs in a spread (as built), fire in a plus for 100 ticks where each lands | step off the wheel and sidestep the arc (progress is kept); the globs are visible all flight | 15% each |
 | Stoke | every 300 ticks while any damper is shut: head snaps round and it bellows (`stoke_call`, 20 ticks), the target damper's wheel glows; it walks there (2.5 blocks/s) and wrenches it open over 30 ticks (`stoke_wrench`) | that damper opens; it uses Maul Slam on anyone at the wheel when it arrives | it ignores everyone on the way, so shut the other dampers while it walks, and clear the wheel it wants; it stands still for the 30-tick wrench, a free window to hit it | (Maul Slam's) |
@@ -227,6 +230,7 @@ every 200 ticks.
 | Attack | Tell (visual + sound, ticks) | Effect | Counterplay | Damage |
 | --- | --- | --- | --- | --- |
 | Maul Slam | as P1 | as P1 | as P1 | 35% |
+| Accordion Pummel | as P1 | as P1 | as P1 | as P1 |
 | Ladle Fling | as P1; within 4 blocks of the run it scoops from it (the cup flares brighter) | five globs instead of three | as P1; spread so one arc can't catch two | 15% each |
 | Flue Barrage | shoulders hunch, each lit flue mouth flares in turn with a `flue_thoomp`; 30 ticks; each landing spot shows a 2-block ember ring on the floor from launch to landing, 40 ticks | one mortar per open damper plus one per player (8 at full draught for four); aimed where players stood at launch; each leaves a clinker block for 400 ticks; one in the run leaves a one-block crust raft for 400 ticks | step out of your ring; clinker breaks in half a second with any pickaxe; shut dampers mean fewer mortars | 20% |
 | Tap Surge | the furnace roars, the run brightens and bubbles, `surge_swell`; 40 ticks; the floor 2 blocks either side glows | for 60 ticks slag spills 2 blocks either side of the channel (7 wide); bridges stay dry | get clear of the run or onto a bridge | 20% a second |

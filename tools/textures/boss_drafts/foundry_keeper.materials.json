@@ -1,29 +1,28 @@
 {
- "body": {
-  "material": "cast_iron",
+ "hips": {
+  "material": "iron",
   "finish": [
-   "rivets",
+   "seams",
+   "heat"
+  ]
+ },
+ "belt": {
+  "material": "copper"
+ },
+ "shell": {
+  "material": "iron",
+  "finish": [
+   "seams",
+   "heat",
    "soot"
   ]
  },
- "torso": {
-  "material": "cast_iron",
-  "finish": [
-   "rivets",
-   "soot",
-   "rust"
-  ]
- },
- "rear_hatch": {
-  "material": "blackened_iron",
-  "finish": [
-   "rivets"
-  ]
+ "maker_plate": {
+  "material": "cobalt"
  },
  "crucible": {
-  "material": "blackened_iron",
+  "material": "raw_clay",
   "finish": [
-   "seams",
    "soot"
   ]
  },
@@ -33,165 +32,137 @@
  "spout_glow": {
   "material": "ember"
  },
- "door_glow": {
-  "material": "ember"
- },
  "crucible_seam": {
   "material": "ember"
  },
- "door_grate": {
-  "material": "blackened_iron",
-  "finish": [
-   "grille",
-   "rivets"
-  ]
+ "cradle": {
+  "material": "copper"
  },
- "head": {
-  "material": "cast_iron",
+ "mask": {
+  "material": "iron",
   "finish": [
-   "rivets",
-   "soot"
-  ]
- },
- "face_grate": {
-  "material": "blackened_iron",
-  "finish": [
-   "grille"
+   "seams"
   ]
  },
  "eyes": {
   "material": "ember"
  },
- "chimney": {
-  "material": "blackened_iron",
+ "right_nozzle": {
+  "material": "iron",
   "finish": [
-   "soot",
-   "rust"
+   "heat",
+   "soot"
   ]
  },
- "heat_1": {
-  "material": "ember"
- },
- "heat_2": {
-  "material": "ember"
- },
- "heat_3": {
-  "material": "ember"
- },
- "heat_4": {
-  "material": "ember"
- },
- "heat_5": {
+ "right_pilot": {
   "material": "ember"
  },
  "left_leg": {
-  "material": "blackened_iron",
+  "material": "iron",
   "finish": [
    "seams",
-   "rust"
+   "heat"
   ]
  },
+ "left_knee": {
+  "material": "copper"
+ },
  "left_boot": {
-  "material": "cast_iron",
+  "material": "iron",
   "finish": [
-   "rivets",
+   "heat",
    "soot"
   ]
  },
  "left_arm": {
-  "material": "cast_iron",
+  "material": "iron",
   "finish": [
    "seams",
-   "rust"
+   "heat"
   ]
  },
- "left_pauldron": {
-  "material": "blackened_iron",
-  "finish": [
-   "rivets",
-   "soot"
-  ]
- },
- "left_band": {
-  "material": "cobalt"
+ "left_elbow": {
+  "material": "copper"
  },
  "left_forearm": {
-  "material": "cast_iron",
+  "material": "iron",
   "finish": [
-   "rust"
+   "heat"
   ]
  },
+ "left_cuff": {
+  "material": "copper"
+ },
  "left_tongs": {
-  "material": "blackened_iron",
+  "material": "iron",
   "finish": [
-   "rivets"
+   "heat"
   ]
  },
  "left_jaw_in": {
   "material": "iron",
   "finish": [
-   "rust"
+   "heat"
   ]
  },
  "left_jaw_out": {
   "material": "iron",
   "finish": [
-   "rust"
+   "heat"
   ]
  },
  "right_leg": {
-  "material": "blackened_iron",
+  "material": "iron",
   "finish": [
    "seams",
-   "rust"
+   "heat"
   ]
  },
+ "right_knee": {
+  "material": "copper"
+ },
  "right_boot": {
-  "material": "cast_iron",
+  "material": "iron",
   "finish": [
-   "rivets",
+   "heat",
    "soot"
   ]
  },
  "right_arm": {
-  "material": "cast_iron",
+  "material": "iron",
   "finish": [
    "seams",
-   "rust"
+   "heat"
   ]
  },
- "right_pauldron": {
-  "material": "blackened_iron",
-  "finish": [
-   "rivets",
-   "soot"
-  ]
- },
- "right_band": {
-  "material": "cobalt"
+ "right_elbow": {
+  "material": "copper"
  },
  "right_forearm": {
-  "material": "cast_iron",
+  "material": "iron",
   "finish": [
-   "rust"
+   "heat"
   ]
  },
+ "right_cuff": {
+  "material": "copper"
+ },
  "right_tongs": {
-  "material": "blackened_iron",
+  "material": "iron",
   "finish": [
-   "rivets"
+   "heat"
   ]
  },
  "right_jaw_in": {
   "material": "iron",
   "finish": [
-   "rust"
+   "heat"
   ]
  },
  "right_jaw_out": {
   "material": "iron",
   "finish": [
-   "rust"
+   "heat"
   ]
  }
 }

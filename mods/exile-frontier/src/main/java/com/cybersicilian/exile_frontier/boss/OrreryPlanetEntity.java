@@ -1,8 +1,7 @@
 package com.cybersicilian.exile_frontier.boss;
 
 import com.cybersicilian.exile_core.world.weather.Sky;
-import net.minecraft.core.particles.BlockParticleOption;
-import net.minecraft.core.particles.ParticleTypes;
+import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -22,8 +21,6 @@ import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
@@ -44,6 +41,8 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * knocked out, it tumbles and drops, and bursts apart (Ian, 2026-12-03: the planets "should be destructible").
  */
 public class OrreryPlanetEntity extends Monster implements GeoEntity {
+    /** The Orrery's own particles, which its planets throw too. */
+    private static final BossParticles.Set FX = BossParticles.of("gale_orrery");
     private static final int LIFETIME = 3600;
     private static final double ORBIT_RADIUS = 4.5;
     private static final int SWING_EVERY = 140;
@@ -219,7 +218,7 @@ public class OrreryPlanetEntity extends Monster implements GeoEntity {
         super.die(source);
         if (level() instanceof ServerLevel server) {
             // Knocked out of orbit.
-            server.sendParticles(ParticleTypes.CLOUD, getX(), getY(), getZ(), 20, 0.5, 0.5, 0.5, 0.1);
+            server.sendParticles(FX.get("stormcloud"), getX(), getY(), getZ(), 20, 0.5, 0.5, 0.5, 0.1);
         }
     }
 
@@ -227,8 +226,7 @@ public class OrreryPlanetEntity extends Monster implements GeoEntity {
     @Override
     protected void tickDeath() {
         if (deathTime == 18 && level() instanceof ServerLevel server) {
-            BlockState shard = (look() == 1 ? Blocks.LAPIS_BLOCK : Blocks.OXIDIZED_COPPER).defaultBlockState();
-            server.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, shard), getX(), getY() + 0.45, getZ(),
+            server.sendParticles(FX.get(look() == 1 ? "cobalt_chip" : "copper_chip"), getX(), getY() + 0.45, getZ(),
                     50, 0.35, 0.35, 0.35, 0.15);
             server.playSound(null, getX(), getY(), getZ(), SoundEvents.ANVIL_DESTROY, SoundSource.HOSTILE, 1.5F, 1.3F);
             server.playSound(null, getX(), getY(), getZ(), SoundEvents.GLASS_BREAK, SoundSource.HOSTILE, 1.5F, 0.8F);

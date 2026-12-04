@@ -51,12 +51,17 @@ import org.jetbrains.annotations.Nullable;
 public abstract class FrontierBoss extends Monster {
     protected static final EntityDataAccessor<Integer> PHASE =
             SynchedEntityData.defineId(FrontierBoss.class, EntityDataSerializers.INT);
+    /** Whether it holds a wind-up's facing ({@link #windingUp}), so clients draw its body on that facing at once too. */
+    private static final EntityDataAccessor<Boolean> HOLDING =
+            SynchedEntityData.defineId(FrontierBoss.class, EntityDataSerializers.BOOLEAN);
 
     protected final ServerBossEvent bossEvent;
     /** Hollow seals the fight in (#183). */
     protected final ArenaSeal seal;
     /** The fairness rules its attacks ask first, and its group scaling (#892). */
     protected final AttackDirector director = new AttackDirector();
+    /** Its seize-and-kill on a spent player, if {@link BossFinishers} gives it one (docs/bosses/finishers.md). */
+    private final BossFinisher finisher = new BossFinisher(this);
 
     /** Who sees the reveal and hears the music: players this near. */
     static final double PRESENT = 48;
@@ -98,6 +103,7 @@ public abstract class FrontierBoss extends Monster {
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(PHASE, 1);
+        builder.define(HOLDING, false);
     }
 
     /** The boss bar, for tests. */
@@ -107,6 +113,21 @@ public abstract class FrontierBoss extends Monster {
 
     public AttackDirector director() {
         return director;
+    }
+
+    /** Its finisher: a boss's verb calls {@link BossFinisher#free} where it lands. */
+    public BossFinisher finisher() {
+        return finisher;
+    }
+
+    /** Whether it may start a finisher now; false through a stand-down of its own (guttering, quenched). */
+    protected boolean canFinish() {
+        return true;
+    }
+
+    /** A finisher turned it to its mark: it keeps that facing, as through a wind-up. */
+    void faceFor(float yaw) {
+        if (windups.isEmpty()) windupYaw = yaw;
     }
 
     public int phase() {
@@ -123,16 +144,36 @@ public abstract class FrontierBoss extends Monster {
         bossEvent.setProgress(getHealth() / getMaxHealth());
         seal.tick(this, Resonance.hollow(level().getServer()));
         director.tick(this);
+        if (isAlive()) finisher.tick((ServerLevel) level());
         if (tickCount % 20 == 0) score(getTarget() != null);
-        if (windingUp()) {
-            getNavigation().stop();
-            getMoveControl().setWantedPosition(getX(), getY(), getZ(), 0.0);
-            // Face the way the blow was aimed, not the target: the head (which the body turns after) looks ahead.
-            setYHeadRot(windupYaw);
-            setYBodyRot(windupYaw);
-            Vec3 ahead = position().add(Vec3.directionFromRotation(0.0F, windupYaw).scale(4.0));
-            getLookControl().setLookAt(ahead.x, getEyeY(), ahead.z);
-        }
+        if (windingUp()) hold();
+    }
+
+    /**
+     * Holds a wind-up's ground and facing: no steps, and its yaw, body and head all on the way the blow was aimed, not
+     * at the target. The yaw too: the move control turns the yaw toward its next step, and vanilla's body control sets
+     * the body to the yaw whenever the boss moves (the end of a stride, a shove), so a held body alone swung back off its
+     * mark and the blow, aimed from that body, went wide (the Slag Regent's pummel).
+     */
+    private void hold() {
+        getNavigation().stop();
+        getMoveControl().setWantedPosition(getX(), getY(), getZ(), 0.0);
+        setYRot(windupYaw);
+        setYHeadRot(windupYaw);
+        setYBodyRot(windupYaw);
+        Vec3 ahead = position().add(Vec3.directionFromRotation(0.0F, windupYaw).scale(4.0));
+        getLookControl().setLookAt(ahead.x, getEyeY(), ahead.z);
+    }
+
+    /**
+     * While it holds a wind-up's facing, its body keeps to its yaw, here and on every client ({@link #HOLDING}), rather
+     * than easing after its head over a second as vanilla's body control does, so the model draws the blow where it lands.
+     */
+    @Override
+    protected float tickHeadTurn(float yRot, float animStep) {
+        if (!(level().isClientSide ? entityData.get(HOLDING) : windingUp())) return super.tickHeadTurn(yRot, animStep);
+        yBodyRot = getYRot();
+        return animStep;
     }
 
     /**
@@ -151,10 +192,12 @@ public abstract class FrontierBoss extends Monster {
     protected void windup(int ticks, @Nullable GroundTell mark, Runnable land) {
         if (windups.isEmpty()) windupYaw = yBodyRot;
         windups.add(new Windup(ticks, land, mark));
+        hold(); // at once: a blow started in its own AI step would otherwise take that tick's step and turn after it
     }
 
+    /** True while a blow winds up, or a finisher marks, holds or staggers it: it starts nothing new. */
     public boolean windingUp() {
-        return !windups.isEmpty();
+        return !windups.isEmpty() || finisher.busy();
     }
 
     /**
@@ -235,6 +278,7 @@ public abstract class FrontierBoss extends Monster {
             }
         }
         super.aiStep();
+        if (!level().isClientSide) entityData.set(HOLDING, windingUp());
     }
 
     /** Held for the reveal: no goals, no attacks, no steps (gravity still holds). */
@@ -283,6 +327,7 @@ public abstract class FrontierBoss extends Monster {
     public void die(DamageSource source) {
         super.die(source);
         if (level() instanceof ServerLevel level) {
+            finisher.end(); // a held player drops when it falls
             unscore(0);
             ResourceLocation type = BuiltInRegistries.ENTITY_TYPE.getKey(getType());
             for (ServerPlayer p : level.getPlayers(p -> p.distanceToSqr(this) < PRESENT * PRESENT
@@ -309,7 +354,14 @@ public abstract class FrontierBoss extends Monster {
     @Override
     public void remove(RemovalReason reason) {
         if (!isDeadOrDying()) unscore(-1);
+        if (!level().isClientSide) finisher.end();
         super.remove(reason);
+    }
+
+    /** Client: a finisher's beat plays the boss's clip for it ({@link BossFinisher#MARK} to {@link BossFinisher#BREAK}). */
+    @Override
+    public void handleEntityEvent(byte id) {
+        if (!BossFinisher.onEvent(this, id)) super.handleEntityEvent(id);
     }
 
     @Override

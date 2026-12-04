@@ -95,6 +95,11 @@ below); **Music** the cue; **After** what the score does next.
 - **Nothing else on screen.** Chat, the HUD, toasts, name tags, the hand: all hidden while a scene, kill cam or act
   card plays (Ian, 2 Dec 2026; `scene/client/Cinematics`). The bars are thin, 5% of the screen each, and names stand on
   the lower one (`scene/client/Letterbox`). An act card with no scene behind it ends at a blow.
+- **A boss's reveal is a Borderlands-style intro** (Ian, 3 Dec 2026: "cinematic bars kinda like a Borderlands
+  intro"). Its bars are thick, 12% each, and its card stamps in: the name in capitals, large and tilted, slams in from
+  the left on a band of ink across the lower bar's edge, with a flash as it lands; the epithet follows in the bar under
+  it; both slide off at the end (`scene/client/IntroCard`, `"style": "intro"` in the scene file). Kill cams, act cards
+  and every other scene keep the thin bars.
 - **No narration text.** The letterbox may carry a name (an act, a boss, a place), as the kill cam and act card
   already do. Anyone who speaks speaks in the world: a `Cue.say` bubble. Nothing else is written on screen.
 - **The world keeps running** for a personal scene (as the kill cam's does). Your body stays where it is and is drawn
@@ -111,7 +116,7 @@ Five kinds; three are templates filled with data, so they cost per instance only
 |---|---|---|---|
 | **V** act vista | the player who reached the act | template: rise from the player, tilt to the sky (or a landmark), name in the letterbox | 10 (Acts 1-10) |
 | **A** arrival vista | the player arriving | template: the same rise, anchored at the portal exit | 12 (dimensions and Reaches) |
-| **R** reveal | everyone in the arena | template: low orbit onto the boss as it wakes, its name in the letterbox; the boss's own intro animation plays | 22 (every boss) |
+| **R** reveal | everyone in the arena | template: low orbit onto the boss as it wakes, its intro card stamped on the thick intro bars; the boss's own intro animation plays | 22 (every boss) |
 | **F** fall | everyone in the arena | template: the kill cam's boss shot made longer, plus an optional release beat (a star rising, a seal cracking) | 22 |
 | **G** glance | everyone in the arena | template: a 2-3 s pull-back to show an arena change, only inside an `ArenaScene` step where no attack can land | per boss plan; at most one per fight |
 | **W, S** story | as listed | bespoke | 7 |
@@ -251,9 +256,9 @@ the pod's sounds and blindness are the scene's first beats.
 | t | Camera | Sound | Music |
 |---|---|---|---|
 | -2 to 0 | (the inhale; players still have control, but no attack can start) | world sounds dip 6 dB; the summon's own sound | ground fades out over 1 s |
-| 0 | letterbox closes; a low orbit from behind the group toward the boss | | the boss's intro section on *b* |
+| 0 | the intro bars close in; a low orbit from behind the group toward the boss | | the boss's intro section on *b* |
 | 0-4 | the boss's intro animation (its model's wake event) | the boss's signature sound on the 2nd *b* (the Ring's first toll, the Warden's heartbeat) | |
-| 3rd *b* | | | the boss's name in the letterbox |
+| 3rd *b* | | | the boss's intro card stamps in: name and epithet |
 | end | hard cut back to each player's own view on a *b*; the letterbox opens | world sounds back | phase 1 starts on that *b*; the fight's first tick |
 
 **F fall** (6-12 s, template, everyone in the arena)
@@ -326,14 +331,14 @@ anchor's frame: x right, y up, z forward along the anchor's facing.
 | Field | Meaning |
 |---|---|
 | `length` | ticks |
-| `letterbox` | `{"in": ticks, "out": ticks}`, or `false` for none |
+| `letterbox` | `{"in": ticks, "out": ticks, "style": "thin"}`, or `false` for none; `"style": "intro"` is a boss's reveal (thick bars, the card stamped in) |
 | `skippable` | default true; hold Sneak for 1 s to skip your own view |
 | `clip` | default true: the camera stops short of blocks between it and the anchor's eye |
 | `needs_sky` | wait (up to a minute) until the player can see the sky before playing |
 | `seen` | ticks a player sees once they've seen it whole (0 = nothing; omit = always whole) |
 | `track` | keys `{"t", "pos", "look", "fov"}`; `"eye": true` is the player's own view; `"cut": true` jumps instead of travelling; each run between cuts eases in and out at its ends |
 | `black`, `frost` | ramps `{"t", "from", "to", "length"}`, 0 to 1 |
-| `cues` | `{"t", "sound", "volume", "pitch", "music", "at": "anchor"/"ui", "source"}` or `{"t", "card": "<lang key>", "length"}` |
+| `cues` | `{"t", "sound", "volume", "pitch", "music", "at": "anchor"/"ui", "source"}` or `{"t", "card": "<lang key>", "under": "<lang key>", "length"}` |
 
 Calls: `Scenes.play(id, anchor, players, onEnd)` plays now (the audience can't be hurt or newly targeted while it
 runs); `Scenes.playWhenSafe(player, id, anchorFn, started)` waits for a safe moment (on the ground, nothing open,

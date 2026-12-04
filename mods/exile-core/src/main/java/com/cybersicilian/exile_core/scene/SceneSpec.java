@@ -9,6 +9,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.GsonHelper;
 import org.jetbrains.annotations.Nullable;
@@ -18,7 +19,7 @@ import org.jetbrains.annotations.Nullable;
  * client (both parse the same text). Times are ticks, or beats of {@code bpm} when {@code "clock": "beats"}.
  * <pre>{
  *   "length": 200, "clock": "ticks",
- *   "letterbox": {"in": 15, "out": 15},     // or false
+ *   "letterbox": {"in": 15, "out": 15, "style": "thin"},  // "intro" for a boss's reveal; or false
  *   "skippable": true, "clip": true, "needs_sky": false,
  *   "seen": 60,                              // a seen scene plays only this long; 0 skips it; absent plays it whole
  *   "track": [{"t": 0, "eye": true},
@@ -32,8 +33,14 @@ import org.jetbrains.annotations.Nullable;
  * }</pre>
  * Points are in the scene's frame: x right, y up, z forward from the anchor ({@code docs/score-and-scenes.md}).
  */
-public record SceneSpec(int length, double barIn, double barOut, boolean letterbox, boolean skippable, boolean clip,
-        boolean needsSky, int seenLength, CameraTrack track, Ramp black, Ramp frost, List<Cue> cues) {
+public record SceneSpec(int length, double barIn, double barOut, boolean letterbox, Bars bars, boolean skippable,
+        boolean clip, boolean needsSky, int seenLength, CameraTrack track, Ramp black, Ramp frost, List<Cue> cues) {
+
+    /**
+     * How the letterbox looks: the thin bars every cinematic shares, with names standing on the lower one; or a boss's
+     * intro, thick bars with its name stamped in large across the lower one's edge and its epithet in the bar.
+     */
+    public enum Bars { THIN, INTRO }
 
     /** No short form: a seen scene plays whole. */
     public static final int ALWAYS_WHOLE = -1;
@@ -63,14 +70,16 @@ public record SceneSpec(int length, double barIn, double barOut, boolean letterb
         if (length <= 0) throw new IllegalArgumentException("length must be positive");
         boolean letterbox = true;
         double in = 15, out = 15;
+        Bars bars = Bars.THIN;
         JsonElement lb = o.get("letterbox");
         if (lb != null && lb.isJsonPrimitive()) letterbox = lb.getAsBoolean();
         else if (lb != null && lb.isJsonObject()) {
             in = GsonHelper.getAsDouble(lb.getAsJsonObject(), "in", 15) * unit;
             out = GsonHelper.getAsDouble(lb.getAsJsonObject(), "out", 15) * unit;
+            bars = Bars.valueOf(GsonHelper.getAsString(lb.getAsJsonObject(), "style", "thin").toUpperCase(Locale.ROOT));
         }
         int seen = o.has("seen") ? ticks(GsonHelper.getAsDouble(o, "seen"), unit) : ALWAYS_WHOLE;
-        return new SceneSpec(length, in, out, letterbox, GsonHelper.getAsBoolean(o, "skippable", true),
+        return new SceneSpec(length, in, out, letterbox, bars, GsonHelper.getAsBoolean(o, "skippable", true),
                 GsonHelper.getAsBoolean(o, "clip", true), GsonHelper.getAsBoolean(o, "needs_sky", false),
                 seen, track(GsonHelper.getAsJsonArray(o, "track", new JsonArray()), unit),
                 ramp(GsonHelper.getAsJsonArray(o, "black", new JsonArray()), unit),

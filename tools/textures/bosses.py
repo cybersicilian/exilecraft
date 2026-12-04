@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the bosses' GeckoLib assets from their drafts: paint, retime to the music, and write them into the mod.
 
-    python3 tools/textures/bosses.py [--check] [--only BOSS ...]
+    python3 tools/textures/bosses.py [--check] [--only BOSS ...] [--model MODEL ...]
 
 Each boss's draft lives in ``boss_drafts/`` (ChatGPT models it from a concept sheet and a brief, both kept there:
 ``<boss>_model_prompt.txt``): ``<boss>.geo.json``, ``<boss>.animation.json`` and ``<boss>.materials.json``, and optionally
@@ -35,7 +35,9 @@ DRAFTS = os.path.join(HERE, "boss_drafts")
 ASSETS = os.path.join(HERE, "..", "..", "mods", "exile-frontier", "src", "main", "resources", "assets", "exile_frontier")
 # boss: the models its draft holds (the boss's own first), sharing its materials and animation file.
 BOSSES = {"slag_regent": ["slag_regent"], "gale_orrery": ["gale_orrery", "orrery_planet", "loose_storm"],
-          "tolling_ring": ["tolling_ring", "tolling_bell"], "foundry_keeper": ["foundry_keeper"]}
+          "tolling_ring": ["tolling_ring", "tolling_bell"], "foundry_keeper": ["foundry_keeper"],
+          "splinter_matriarch": ["splinter_matriarch", "splinterling", "egg_sac"],
+          "mossback_engine": ["mossback_engine"]}
 # (model, clip): factor every keyframe time is scaled by, for a drafted clip whose music was not the brief's. Clips
 # authored in a choreography (below) are written on their own beat and need none.
 RETIME: dict[tuple[str, str], float] = {}
@@ -50,11 +52,25 @@ CRACKS = {
                     "origins": ["cap_bottom", "cap_top", "ring_axle", "stem"]},
     "tolling_ring": {"zones": [f"bell_{i}" for i in range(8)],
                      "origins": ["hub", "tenor_bell", "hoop_2", "hoop_6"]},
-    "foundry_keeper": {"zones": ["head", "door_grate", "left_tongs"],
-                       "origins": ["torso", "crucible", "right_arm", "left_leg"], "molten": True},
+    "foundry_keeper": {"zones": ["head", "cradle", "left_tongs"],
+                       "origins": ["shell", "crucible", "right_arm", "left_leg"], "molten": True},
+    # The heart gear cracks by its own hits (x2 while flipped); the shell from the middle plate out; moss never does.
+    "mossback_engine": {"zones": ["heart"], "origins": ["plate3_shell", "head", "tail", "plate1_shell", "plate5_shell"]},
+    # The Splinter Matriarch's brood (a PartedMob): the back crystal and every leg crack by their own hits, as
+    # SplinterlingParts names them.
+    "splinterling": {"zones": ["crystal"] + [f"leg_{s}{i}" for s in "lr" for i in range(1, 5)], "origins": ["body", "head"]},
+    # The Splinter Core and the five spires crack by their own hits; her chitin splits along glowing Resonance lines.
+    "splinter_matriarch": {"zones": ["core", "spire_a", "spire_b1", "spire_b2", "spire_c1", "spire_c2"],
+                           "origins": ["thorax", "abdomen", "head", "leg_l2_femur", "leg_r3_femur"]},
 }
 # ``--only BOSS``: write just these bosses, so one boss's session never writes another's half-done drafts.
 ONLY: list[str] = []
+# ``--model NAME``: write just these models (a boss's projectile), leaving the rest of their boss's outputs alone.
+MODELS: list[str] = []
+# boss: its own projectiles (Ian, 2026-12-03: "every boss that fires projectiles needs its own projectiles"), flown by
+# Exile Frontier's BossShot and drawn by BossShotRenderer. Each is drafted by ``<model>_rig.py`` (``shot_rig.py``),
+# painted from its boss's materials plus its own ``<model>.materials.json``, with one looping ``flight`` clip.
+SHOTS = {"slag_regent": ["molten_glob"], "splinter_matriarch": ["matriarch_glob", "matriarch_shard"]}
 
 
 def retimed(clip: dict, factor: float) -> dict:
@@ -81,10 +97,17 @@ def outputs() -> dict[str, np.ndarray | str]:
         with open(os.path.join(DRAFTS, boss + ".animation.json")) as f:
             anims = json.load(f)
 
-        for model in models:
+        for model in models + SHOTS.get(boss, []):
+            if MODELS and model not in MODELS:
+                continue
+            own = os.path.join(DRAFTS, model + ".materials.json")  # a shot's bones, added to its boss's
+            if os.path.exists(own):
+                with open(own) as f:
+                    materials = {**materials, **json.load(f)}
             with open(os.path.join(DRAFTS, model + ".geo.json")) as f:
                 source = json.load(f)
-            _, base, glow = paint(source["minecraft:geometry"][0], materials, 2)
+            shot = model in SHOTS.get(boss, [])
+            _, base, glow = paint(source["minecraft:geometry"][0], materials, 2, 32 if shot else 256)
             separate(source["minecraft:geometry"][0])  # flush faces at joints stand apart, so they don't flicker
             out[os.path.join(ASSETS, "geo", "entity", model + ".geo.json")] = text(source)
             out[os.path.join(ASSETS, "textures", "entity", model + ".png")] = base
@@ -119,6 +142,10 @@ if __name__ == "__main__":
     while "--only" in sys.argv:
         at = sys.argv.index("--only")
         ONLY.append(sys.argv[at + 1])
+        del sys.argv[at:at + 2]
+    while "--model" in sys.argv:
+        at = sys.argv.index("--model")
+        MODELS.append(sys.argv[at + 1])
         del sys.argv[at:at + 2]
     for sub in ("geo", "animations", "textures"):
         os.makedirs(os.path.join(ASSETS, sub, "entity"), exist_ok=True)

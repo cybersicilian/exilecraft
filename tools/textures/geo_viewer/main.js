@@ -37,8 +37,9 @@ const range = (prefix, n) => Array.from({ length: n }, (_, i) => `${prefix}${i}`
 MODELS.gale_orrery = { ...PLAIN, cracks: ['glass', 'bob', ...range('segment_', 8), 'planet_a', 'planet_b',
   ...range('gimbal_', 8), ...range('orbit_a_', 4), ...range('orbit_b_', 4)] };
 MODELS.tolling_ring = { ...PLAIN, cracks: range('bell_', 8) };
-MODELS.foundry_keeper = { ...PLAIN, zones: ['door_grate', 'left_tongs'], hitboxes: ['head', 'crucible', 'left_tongs'],
-  cracks: ['head', 'door_grate', 'left_tongs'] };
+MODELS.foundry_keeper = { ...PLAIN, zones: ['cradle', 'left_tongs'], hitboxes: ['mask', 'crucible', 'left_tongs'],
+  cracks: ['head', 'cradle', 'left_tongs'] };
+MODELS.mossback_engine = { ...PLAIN, cracks: ['heart'], ambient: ['whirr'] };
 const LIGHT = { day: 1.0, dusk: 0.82, night: 0.45 };
 const VIEWS = { '¾': [-35, 18], Front: [0, 10], Right: [90, 10], Back: [180, 10], Left: [-90, 10], Top: [-20, 70] };
 

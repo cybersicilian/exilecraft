@@ -1,7 +1,8 @@
 // A clip's own effects in the viewer: the particle and sound keyframes tools/textures/anim_fx.py bakes into the
 // animation file, played the way the mod's BossFxClient plays them. A particle keyframe spawns its count at its bone
 // (plus its offset) as the clip poses that bone at the keyframe's time; each particle then flies, falls and fades
-// roughly as its vanilla type does. The run is seeded per keyframe, so scrubbing back and forth shows the same burst.
+// roughly as its vanilla type does, or a boss's own particle as its set says (boss_particles/<boss>.json, coloured as its
+// first sprite). The run is seeded per keyframe, so scrubbing back and forth shows the same burst.
 
 const TICK = 0.05;
 const BLOCK = 16; // model pixels a block
@@ -45,6 +46,55 @@ const BLOCKS = { magma_block: [0.62, 0.22, 0.08], basalt: [0.3, 0.3, 0.33], blac
   deepslate: [0.3, 0.3, 0.34], stone: [0.5, 0.5, 0.5], netherrack: [0.45, 0.16, 0.15],
   raw_copper_block: [0.6, 0.38, 0.27], raw_gold_block: [0.87, 0.66, 0.2] };
 
+const ASSETS = '/mods/exile-frontier/src/main/resources/assets/exile_frontier';
+/** Boss particle sets asked for, by boss; and each boss particle's look once its set and first sprite are read. */
+const SETS = new Set();
+const BESPOKE = /** @type {Map<string, Look>} */ (new Map());
+
+/** A boss's own particle ("boss/name"), as its set says; plain until the set has loaded. */
+function bespoke(name) {
+  const boss = name.split('/')[0];
+  if (!SETS.has(boss)) {
+    SETS.add(boss);
+    fetch(`${ASSETS}/boss_particles/${boss}.json`, { cache: 'no-store' }).then((r) => r.json()).then((set) => {
+      for (const [part, p] of Object.entries(set.particles || {})) {
+        spriteColour(`${ASSETS}/textures/particle/${boss}/${part}_0.png`).then((c) => BESPOKE.set(`${boss}/${part}`, lookOf(p, c)));
+      }
+    }).catch(() => {});
+  }
+  return BESPOKE.get(name) || PLAIN;
+}
+
+/** The viewer's look for a set's particle (sizes from blocks to pixels, its tint's first stop on the sprite). */
+function lookOf(p, colour) {
+  const size = p.size || [0.1, 0.1], scale = p.scale || [1], g = p.gravity || 0;
+  const tint = (p.tint || ['ffffff'])[0].match(/../g).map((h) => parseInt(h, 16) / 255);
+  return { life: p.life || [20, 20], size: (size[0] + size[1]) * BLOCK, color: colour.map((c, i) => c * tint[i]),
+    drag: p.friction ?? 0.96, fall: Math.max(g, 0), rise: Math.max(-g, 0), grow: scale[scale.length - 1] > scale[0],
+    pop: Boolean(p.pop) };
+}
+
+/** The mean colour of a sprite's drawn pixels. */
+function spriteColour(url) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement('canvas');
+      c.width = img.width;
+      c.height = img.height;
+      const g = /** @type {CanvasRenderingContext2D} */ (c.getContext('2d'));
+      g.drawImage(img, 0, 0);
+      const d = g.getImageData(0, 0, img.width, img.height).data;
+      const sum = [0, 0, 0];
+      let n = 0;
+      for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 0) { sum[0] += d[i]; sum[1] += d[i + 1]; sum[2] += d[i + 2]; n++; }
+      resolve(n ? sum.map((s) => s / n / 255) : PLAIN.color);
+    };
+    img.onerror = () => resolve(PLAIN.color);
+    img.src = url;
+  });
+}
+
 function rng(seed) { // mulberry32
   let a = seed >>> 0;
   return () => {
@@ -62,6 +112,7 @@ function gauss(r) { return Math.sqrt(-2 * Math.log(r() || 1e-9)) * Math.cos(2 * 
 function look(effect) {
   const m = effect.match(/^[a-z0-9_.-]+:([a-z0-9_./-]+)(.*)$/);
   const name = m ? m[1] : effect;
+  if (name.includes('/')) return bespoke(name);
   const base = LOOKS[name] || PLAIN;
   const block = name === 'block' && (m?.[2] || '').match(/:([a-z0-9_]+)"/);
   if (block) return { ...base, color: BLOCKS[block[1]] || base.color };
@@ -223,7 +274,7 @@ export class Effects {
 
   rows(clip) {
     const entries = this.authored?.clips?.[clip];
-    const short = (id) => id.replace(/^minecraft:/, '').replace(/\{block_state:"minecraft:([a-z_]+)"\}/, ' ($1)');
+    const short = (id) => id.replace(/^[a-z0-9_.-]+:/, '').replace(/\{block_state:"minecraft:([a-z_]+)"\}/, ' ($1)');
     if (entries) {
       const bpm = this.bpm.get(clip);
       const unit = bpm ? 60 / bpm : 1;

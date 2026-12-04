@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.client;
 
+import com.cybersicilian.exile_frontier.boss.parts.BodyTurn;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -9,6 +10,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.animatable.GeoAnimatable;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
@@ -22,8 +24,9 @@ import software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer;
  * full bright over it (molten seams, star glass), and see-through texels drawn see-through, so a storm glass shows
  * the storm inside. A boss dies by its own death clip, so vanilla's sideways topple and red death tint are left
  * out: it tints red only while hurt. A parted boss also shows its damage cracks ({@link BossCracks}), and a model that
- * is a {@link GlowStrength} sets each bone's glow (molten seams that breathe). Each boss brings
- * only its {@link GeoModel} and shadow.
+ * is a {@link GlowStrength} sets each bone's glow (molten seams that breathe). A {@link BodyTurn} is drawn turned
+ * (a climber on a wall or ceiling). A move cut short on its "action" controller eases into the next pose instead of
+ * jumping ({@link CutBlendClient}). Each boss brings only its {@link GeoModel} and shadow.
  */
 public class BossGeoRenderer<T extends Entity & GeoAnimatable> extends GeoEntityRenderer<T> {
     public BossGeoRenderer(EntityRendererProvider.Context context, GeoModel<T> model, float shadow) {
@@ -72,9 +75,28 @@ public class BossGeoRenderer<T extends Entity & GeoAnimatable> extends GeoEntity
         int colour(GeoBone bone, int inherited);
     }
 
+    /** Set while the model is drawn as posed this frame (not a layer's re-draw), until its first bone eases a cut. */
+    private boolean posed;
+
+    @Override
+    public void actuallyRender(PoseStack pose, T animatable, BakedGeoModel model, @Nullable RenderType type,
+            MultiBufferSource buffers, @Nullable VertexConsumer buffer, boolean isReRender, float partial, int light,
+            int overlay, int colour) {
+        posed = !isReRender;
+        try {
+            super.actuallyRender(pose, animatable, model, type, buffers, buffer, isReRender, partial, light, overlay, colour);
+        } finally {
+            posed = false;
+        }
+    }
+
     @Override
     public void renderRecursively(PoseStack pose, T animatable, GeoBone bone, RenderType type, MultiBufferSource buffers,
             VertexConsumer buffer, boolean isReRender, float partial, int light, int overlay, int colour) {
+        if (posed) { // GeckoLib has just posed the bones: a move cut short eases off before any is drawn
+            posed = false;
+            CutBlendClient.ease(getGeoModel(), animatable, getInstanceId(animatable));
+        }
         BonePass pass = bonePass;
         if (isReRender && pass != null) colour = pass.colour(bone, colour); // its damage or glow rides in its alpha
         super.renderRecursively(pose, animatable, bone, type, buffers, buffer, isReRender, partial, light, overlay, colour);
@@ -84,6 +106,17 @@ public class BossGeoRenderer<T extends Entity & GeoAnimatable> extends GeoEntity
     public RenderType getRenderType(T animatable, ResourceLocation texture, @Nullable MultiBufferSource buffers,
             float partialTick) {
         return RenderType.entityTranslucent(texture);
+    }
+
+    /** A body turned off upright ({@link BodyTurn}: on a wall, a ceiling) is turned about its footing before its yaw. */
+    @Override
+    protected void applyRotations(T animatable, PoseStack pose, float age, float yaw, float partial, float scale) {
+        if (animatable instanceof BodyTurn turn) {
+            Vec3 f = turn.bodyFooting(partial);
+            pose.translate(f.x / scale, f.y / scale, f.z / scale); // the entity's scale is already on the stack
+            pose.mulPose(turn.bodyTurn(partial));
+        }
+        super.applyRotations(animatable, pose, age, yaw, partial, scale);
     }
 
     @Override

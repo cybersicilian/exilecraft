@@ -1,6 +1,5 @@
 package com.cybersicilian.exile_frontier.boss.parts;
 
-import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -20,6 +19,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.block.state.BlockState;
@@ -43,6 +43,10 @@ import org.jetbrains.annotations.Nullable;
  * <p>Damage from nothing living (fire, lava, falls) and the boss's own globs and blasts don't land on parts: the boss
  * takes those on its own box as before. Until the model's files ship ({@link BedrockRig#get}) a boss has no hitboxes,
  * only its box.
+ *
+ * <p>Not only bosses: an ordinary monster with a body worth aiming at has the same parts through {@link PartedMob}
+ * (Ian, 2026-12-03: "it should also have monster parts", of the Splinter Matriarch's brood). Here "the boss" is
+ * whichever mob owns the parts; each base hands over its hooks as {@link PartHooks}.
  */
 public final class BossParts {
     /**
@@ -75,7 +79,7 @@ public final class BossParts {
         }
     }
 
-    /** The most zones a boss may have: each has four bits of {@link PartedBoss#PART_CRACKS}, two longs. */
+    /** The most zones a mob may have: each has four bits of its {@link PartHooks#partCracks}, two longs. */
     public static final int MAX_ZONES = 32;
     /** A zone's crack level once broken; whole is 0, and 14 is about to break. */
     public static final int BROKEN = 15;
@@ -105,29 +109,40 @@ public final class BossParts {
         }
     }
 
-    private final PartedBoss boss;
+    /** The mob's blow on itself past its own rules: the parted base's {@code super.hurt}. */
+    public interface Own {
+        boolean hurt(DamageSource source, float amount);
+    }
+
+    private final Mob boss;
+    private final PartHooks<?> host;
+    private final PartBlows blows;
     private final Spec spec;
     private final Map<String, Zone> zones = new HashMap<>();
     /** Each zone's place in the crack bits, in the order the spec lists them. */
     private final Map<String, Integer> slot = new HashMap<>();
     private final Map<String, Float> taken = new HashMap<>();
     private final Set<String> broken = new HashSet<>();
-    private final BossPartEntity[] entities;
+    private final BossPartEntity<?>[] entities;
     private @Nullable AnimationPlayer player;
+    /** Moves cut short, easing off the hitboxes. */
+    private final CutBlend cuts = new CutBlend();
     /** A second pose player that answers {@link #boneAt} without disturbing the hitboxes' own. */
     private @Nullable AnimationPlayer probe;
     /** Each hitbox bone's box in the model (Bedrock pixels), as the players' centre markers were built from. */
     private Map<String, AABB> centres = Map.of();
     private boolean noRig;
 
-    BossParts(PartedBoss boss, Spec spec) {
+    BossParts(Mob boss, PartHooks<?> host, Spec spec) {
         this.boss = boss;
+        this.host = host;
+        this.blows = new PartBlows(this, boss);
         this.spec = spec;
         for (Zone z : spec.zones()) {
             zones.put(z.name(), z);
             slot.put(z.name(), slot.size());
         }
-        entities = new BossPartEntity[spec.hitboxes().size()];
+        entities = new BossPartEntity<?>[spec.hitboxes().size()];
     }
 
     public Spec spec() {
@@ -141,7 +156,7 @@ public final class BossParts {
     public int level(String zone) {
         Integer at = slot.get(zone);
         if (at == null) return 0;
-        long bits = boss.getEntityData().get(PartedBoss.PART_CRACKS.get(at / 16));
+        long bits = boss.getEntityData().get(host.partCracks().get(at / 16));
         return (int) (bits >>> (at % 16 * 4)) & 15;
     }
 
@@ -163,17 +178,25 @@ public final class BossParts {
         return wear(zone) == 3;
     }
 
-    /** Server: plays a clip of the model on the hitboxes, from its start (a no-op for clips the model hasn't got). */
+    /**
+     * Server: plays a clip of the model on the hitboxes, from its start (a no-op for clips the model hasn't got). A
+     * move cuts the move before it smoothly, as the clients draw it ({@link CutBlend}).
+     */
     public void play(String clip) {
-        if (player != null && player.getAnimation(clip) != null) {
-            player.stopAnimation(clip);
-            player.playAnimation(clip);
-        }
+        if (player != null) cuts.start(player, clip, false);
     }
 
-    /** Server: stops a clip early (a looping one, or a move cut short). */
+    /**
+     * Server: plays a clip on a track of its own under the moves, from its start (the Matriarch's hang, on her client
+     * "orient" controller): no move cuts it, and it cuts none.
+     */
+    public void hold(String clip) {
+        if (player != null) cuts.start(player, clip, true);
+    }
+
+    /** Server: stops a clip early (a looping one, or a move cut short), easing it off the hitboxes. */
     public void stop(String clip) {
-        if (player != null) player.stopAnimation(clip);
+        if (player != null) cuts.cut(player, clip);
     }
 
     /**
@@ -201,7 +224,7 @@ public final class BossParts {
     }
 
     /** Which of the boss's hitboxes {@code part} is, or -1 (a stale one, or another boss's). */
-    private int indexOf(BossPartEntity part) {
+    private int indexOf(BossPartEntity<?> part) {
         for (int i = 0; i < entities.length; i++) {
             if (entities[i] == part) return i;
         }
@@ -212,7 +235,7 @@ public final class BossParts {
     record Landing(Zone zone, float hitzone, Vec3 at) {}
 
     /** Server: where a blow by {@code source} on {@code part} lands, or null (no striker, the boss's own, a stale box). */
-    @Nullable Landing land(BossPartEntity part, DamageSource source) {
+    @Nullable Landing land(BossPartEntity<?> part, DamageSource source) {
         Entity by = source.getEntity();
         int index = indexOf(part);
         if (by == null || by == boss || index < 0 || boss.level().isClientSide) return null;
@@ -221,11 +244,19 @@ public final class BossParts {
     }
 
     /** Server: a hit on one of the boss's hitboxes. */
-    boolean hurt(BossPartEntity part, DamageSource source, float amount) {
+    boolean hurt(BossPartEntity<?> part, DamageSource source, float amount) {
         Landing landing = land(part, source);
-        if (landing == null || !boss.hurtFromPart(source, amount * landing.hitzone(), landing.hitzone(), landing.at())) return false;
+        if (landing == null || !blows.hurtFromPart(source, amount * landing.hitzone(), landing.hitzone(), landing.at())) return false;
         wear(landing, amount, source);
         return true;
+    }
+
+    /**
+     * Every blow on the mob, once its own rules have had it: the parted base's {@code hurt} ends here with its
+     * {@code super.hurt} as {@code own} ({@link PartBlows#struck}).
+     */
+    public boolean struck(DamageSource source, float amount, Own own) {
+        return blows.struck(source, amount, own);
     }
 
     /**
@@ -253,9 +284,9 @@ public final class BossParts {
     @Nullable Landing onLine(DamageSource source) {
         Vec3[] line = line(source);
         if (line == null) return null;
-        BossPartEntity nearest = null;
+        BossPartEntity<?> nearest = null;
         double best = Double.MAX_VALUE;
-        for (BossPartEntity e : entities) {
+        for (BossPartEntity<?> e : entities) {
             if (e == null || e.isRemoved()) continue;
             Optional<Vec3> at = e.getBoundingBox().clip(line[0], line[1]);
             if (at.isPresent() && at.get().distanceToSqr(line[0]) < best) {
@@ -291,13 +322,13 @@ public final class BossParts {
     }
 
     private void syncWear() {
-        long[] bits = new long[PartedBoss.PART_CRACKS.size()];
+        long[] bits = new long[host.partCracks().size()];
         for (Map.Entry<String, Integer> e : slot.entrySet()) {
             int at = e.getValue();
             bits[at / 16] |= (long) levelOf(zones.get(e.getKey())) << (at % 16 * 4);
         }
         for (int i = 0; i < bits.length; i++) {
-            EntityDataAccessor<Long> cracks = PartedBoss.PART_CRACKS.get(i);
+            EntityDataAccessor<Long> cracks = host.partCracks().get(i);
             if (boss.getEntityData().get(cracks) != bits[i]) boss.getEntityData().set(cracks, bits[i]);
         }
     }
@@ -318,7 +349,7 @@ public final class BossParts {
         for (int i = 0; i < entities.length; i++) {
             if (entities[i] != null && gone(i)) entities[i].discard();
         }
-        boss.onPartBroken(zone.name(), at, source);
+        host.onPartBroken(zone.name(), at, source);
     }
 
     /**
@@ -366,6 +397,7 @@ public final class BossParts {
         boolean walking = player.getAnimation("walk") != null
                 && Mth.lengthSquared(boss.getX() - boss.xo, boss.getZ() - boss.zo) > 1.0E-4;
         player.tick();
+        cuts.tick(player);
         loop("walk", walking);
         loop("idle", !walking);
         float yaw = boss.yBodyRot * Mth.DEG_TO_RAD;
@@ -375,7 +407,7 @@ public final class BossParts {
                 entities[i] = null;
                 continue;
             }
-            BossPartEntity part = entities[i];
+            BossPartEntity<?> part = entities[i];
             if (part == null || part.isRemoved()) {
                 part = entities[i] = make(i);
                 place(part, yaw);
@@ -425,19 +457,19 @@ public final class BossParts {
         return out;
     }
 
-    private BossPartEntity make(int i) {
+    private BossPartEntity<?> make(int i) {
         String bone = spec.hitboxes().get(i).bone();
         float[] size = sizes.getOrDefault(bone, new float[]{0.4F, 0.4F});
-        return new BossPartEntity(FrontierRegistries.BOSS_PART.get(), boss, bone, size[0], size[1]);
+        return host.hitbox(bone, size[0], size[1]);
     }
 
-    private void place(BossPartEntity part, float yaw) {
+    private void place(BossPartEntity<?> part, float yaw) {
         if (!sizes.containsKey(part.bone())) {
             part.setPos(boss.getX(), boss.getY(), boss.getZ());
             return;
         }
         Vec3 local = player.getAbsolutePartPosition(part.bone() + BedrockRig.CENTRE).scale(spec.scale());
-        Vec3 off = new Vec3(-local.x, local.y, -local.z).yRot(-yaw);
+        Vec3 off = BodyTurn.apply(boss, new Vec3(-local.x, local.y, -local.z).yRot(-yaw), 1.0F); // on a wall: turned
         part.setPos(boss.getX() + off.x, boss.getY() + off.y - part.getBbHeight() / 2, boss.getZ() + off.z);
         part.setYRot(boss.getYRot());
     }
@@ -461,14 +493,14 @@ public final class BossParts {
         probe.tick(); // clears the last pose
         Vec3 local = probe.getAbsolutePartPosition(bone + BedrockRig.CENTRE).scale(spec.scale());
         probe.stopAnimation(clip);
-        Vec3 off = new Vec3(-local.x, local.y, -local.z).yRot(-boss.yBodyRot * Mth.DEG_TO_RAD); // as place() puts it
+        Vec3 off = BodyTurn.apply(boss, new Vec3(-local.x, local.y, -local.z).yRot(-boss.yBodyRot * Mth.DEG_TO_RAD), 1.0F); // as place()
         return boss.position().add(off);
     }
 
     /** Every hitbox the boss has standing, for tests and tools. */
-    public List<BossPartEntity> hitboxes() {
-        List<BossPartEntity> out = new ArrayList<>();
-        for (BossPartEntity e : entities) {
+    public List<BossPartEntity<?>> hitboxes() {
+        List<BossPartEntity<?>> out = new ArrayList<>();
+        for (BossPartEntity<?> e : entities) {
             if (e != null && !e.isRemoved()) out.add(e);
         }
         return out;

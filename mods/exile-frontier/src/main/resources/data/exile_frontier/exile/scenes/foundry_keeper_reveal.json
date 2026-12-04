@@ -2,7 +2,7 @@
   "_doc": "R reveal of the Foundry Keeper (docs/score-and-scenes.md, R), on B06's clock: 140 bpm, 4/4, 16 beats, its theme starting on the first frame. Anchored at the Keeper as it turns to the players who woke it: a low dolly in from behind them, its crucible's ring on bar 2's downbeat (the signature sound), its name on bar 3's, and a hard cut back on beat 16, where the fight starts.",
   "clock": "beats", "bpm": 140,
   "length": 16,
-  "letterbox": {"in": 1, "out": 0.5},
+  "letterbox": {"in": 1, "out": 0.5, "style": "intro"},
   "seen": 6,
   "track": [
     {"t": 0,  "pos": [2.5, 1.3, 13], "look": [0, 2.0, 0]},

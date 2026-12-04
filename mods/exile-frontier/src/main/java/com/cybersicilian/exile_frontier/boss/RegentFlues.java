@@ -1,12 +1,12 @@
 package com.cybersicilian.exile_frontier.boss;
 
 import com.cybersicilian.exile.rules.boss.Draught;
+import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.LongArrayTag;
 import net.minecraft.nbt.Tag;
@@ -31,6 +31,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * short stacks of forge pillar round the summon spot, on whatever floor it finds; corners with no floor get none.
  */
 public final class RegentFlues {
+    /** The Regent's own particles (boss_particles/slag_regent.json). */
+    private static final BossParticles.Set FX = BossParticles.of("slag_regent");
     private static final String KEY = "Flues";
     private static final String STAMPED_KEY = "FluesStamped";
     /** How far out the stacks stand, on the diagonals, and how tall they are (the damper sits on top, in reach). */
@@ -132,7 +134,7 @@ public final class RegentFlues {
                 level.destroyBlock(pos, true);
             }
         }
-        level.sendParticles(ParticleTypes.FLAME, vent.getX() + 0.5, vent.getY() + 0.5, vent.getZ() + 0.5, 30, 0.3, 1.0, 0.3, 0.08);
+        level.sendParticles(FX.get("slagfire"), vent.getX() + 0.5, vent.getY() + 0.5, vent.getZ() + 0.5, 30, 0.3, 1.0, 0.3, 0.08);
         level.playSound(null, vent, SoundEvents.BLAZE_SHOOT, SoundSource.HOSTILE, 3.0F, 0.5F);
     }
 
@@ -144,12 +146,12 @@ public final class RegentFlues {
             double y = vent.getY() + 1.0;
             double z = vent.getZ() + 0.5;
             if (draws) {
-                level.sendParticles(ParticleTypes.FLAME, x, y, z, 6, 0.2, 0.6, 0.2, 0.03);
+                level.sendParticles(FX.get("slagfire"), x, y, z, 6, 0.2, 0.6, 0.2, 0.03);
                 if (gameTime % 40 == 0) {
                     level.playSound(null, vent, SoundEvents.FIRE_AMBIENT, SoundSource.HOSTILE, 2.0F, 0.6F);
                 }
             } else {
-                level.sendParticles(ParticleTypes.SMOKE, x, y, z, 3, 0.2, 0.3, 0.2, 0.01);
+                level.sendParticles(FX.get("fume"), x, y, z, 3, 0.2, 0.3, 0.2, 0.01);
             }
         }
     }
@@ -179,7 +181,7 @@ public final class RegentFlues {
                     level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
                 }
             }
-            level.sendParticles(ParticleTypes.LARGE_SMOKE, vent.getX() + 0.5, vent.getY() - 1.0, vent.getZ() + 0.5, 20, 0.4, 1.0, 0.4, 0.02);
+            level.sendParticles(FX.get("soot"), vent.getX() + 0.5, vent.getY() - 1.0, vent.getZ() + 0.5, 20, 0.4, 1.0, 0.4, 0.02);
         }
         vents.clear();
     }

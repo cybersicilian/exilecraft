@@ -40,6 +40,17 @@ along, since an arm is no rigid rod. It is never more than ``limit`` degrees fro
 ``floor`` model pixels (it comes to rest on the ground). It starts each clip hanging still. Springs driven by a hanging
 bone see its swing, so the slag in a ladle sloshes. ``only`` / ``except`` list the clips a spring or hang plays in.
 Looping clips run springs and hangs three times round and keep the last.
+
+A clip with ``"ground": true`` stands on the floor in every frame: after easing and before springs and hangs, the
+model's root bone (or the bone ``"ground"`` names) is raised or lowered so the posed model's lowest corner sits where
+the rest pose's does. A kneel, a sit or a rise then meets the ground however its joints are keyed, and a stamp lands on
+it, not in it. Hanging bones and what they carry are left out (their ``floor`` holds them). A clip that leaves the
+ground on purpose (a hop, a fall, a burrow) is not grounded.
+
+    python3 tools/textures/anim.py --ground CLIPS.animation.json MODEL.geo.json
+
+lists each baked clip's lowest point against the rest pose's (below 0 sinks into the ground, above it floats), so a
+pose that misses the floor shows before the game does.
 """
 from __future__ import annotations
 
@@ -230,6 +241,25 @@ def hang(bone: str, spec: dict, geo: dict, parents: dict[str, str | None], at, f
     return euler(local) - rest
 
 
+def grounding(spec: bool | str, geo: dict, parents: dict[str, str | None], at, grid: np.ndarray,
+              hung: set[str]) -> tuple[str, np.ndarray]:
+    """The bone a grounded clip moves, and how far up (model pixels, on grid) each frame's lowest corner goes to sit
+    where the rest pose's does. Hanging bones and what they carry are left out: they find the floor themselves."""
+    from geo_rig import extent
+    roots = [b for b, p in parents.items() if p is None]
+    bone = spec if isinstance(spec, str) else (roots[0] if len(roots) == 1 else "")
+    if bone not in parents:
+        raise SystemExit(f'"ground": name the bone to move (the model\'s roots: {roots})')
+    skip = {b for b in parents if set(chain(parents, b)) & hung}
+    floor = extent(geo, {}, skip)[0]
+    keyed_at = {b: {k: at(b, k, grid) for k in ("rotation", "position")} for b in parents if b not in skip}
+    lift = np.zeros(len(grid))
+    for i in range(len(grid)):
+        pose = {b: {k: v[k][i].tolist() for k in v} for b, v in keyed_at.items()}
+        lift[i] = floor - extent(geo, pose, skip)[0]
+    return bone, lift
+
+
 def bake_clip(name: str, clip: dict, springs: dict, parents: dict[str, str | None], fps: int,
               hangs: dict | None = None, geo: dict | None = None) -> dict:
     scale = 60.0 / clip["bpm"] if "bpm" in clip else 1.0
@@ -243,18 +273,24 @@ def bake_clip(name: str, clip: dict, springs: dict, parents: dict[str, str | Non
     dt = 1.0 / (fps * sub)
     fine = np.minimum(np.arange(n * sub + 1) * dt, length)
     sim: dict[str, np.ndarray] = {}  # rotations a hang worked out, on the fine grid
+    lifted: dict[str, np.ndarray] = {}  # a grounded clip's root, raised or lowered onto the floor, on the output grid
 
     def at(bone: str, kind: str, ts: np.ndarray = fine) -> np.ndarray:
         if kind == "rotation" and bone in sim:
             return np.stack([np.interp(ts, fine, sim[bone][:, k]) for k in range(3)], 1)
-        if bone in tracks:
-            return curve(*tracks[bone], bone, kind, ts)
-        return curve(times, eases, poses, bone, kind, ts)
+        vals = curve(*tracks[bone], bone, kind, ts) if bone in tracks else curve(times, eases, poses, bone, kind, ts)
+        if kind == "position" and bone in lifted:
+            vals[:, 1] += np.interp(ts, grid, lifted[bone])
+        return vals
 
+    playing = {b for b, spec in (hangs or {}).items() if plays(spec, name)}
+    if clip.get("ground") and geo is not None:
+        root, lift = grounding(clip["ground"], geo, parents, at, grid, playing)
+        lifted[root] = lift
     for bone, spec in (hangs or {}).items():
-        if plays(spec, name) and geo is not None:
+        if bone in playing and geo is not None:
             sim[bone] = hang(bone, spec, geo, parents, at, fine, loop is True)
-    bones = sorted({b for p in poses for b in p} | set(tracks) | set(sim))
+    bones = sorted({b for p in poses for b in p} | set(tracks) | set(sim) | set(lifted))
     out: dict[str, dict] = {}
     for bone in bones:
         for kind in KINDS:
@@ -308,16 +344,41 @@ def bake(choreo: dict, geo: dict) -> dict:
             for name, clip in choreo["clips"].items()}
 
 
+def ground_report(geo: dict, anims: dict, tolerance: float = 1.0) -> list[str]:
+    """Each baked clip's lowest point over its frames against the rest pose's, model pixels: below 0 it sinks into the
+    ground, above 0 it floats. Clips past ``tolerance`` either way are marked."""
+    from geo_preview import keyframe
+    from geo_rig import extent
+    floor = extent(geo, {})[0]
+    lines = []
+    for name, clip in anims.items():
+        lows = []
+        for t in np.arange(0.0, float(clip.get("animation_length", 0.0)) + 1e-6, 0.05):
+            pose = {b: {k: keyframe(ch.get(k), t) or REST[k] for k in ("rotation", "position")}
+                    for b, ch in clip.get("bones", {}).items()}
+            lows.append((extent(geo, pose)[0] - floor, float(t)))
+        (lo, t_lo), (hi, t_hi) = min(lows), max(lows)
+        mark = "  <- off the floor" if lo < -tolerance or hi > tolerance else ""
+        lines.append(f"{name.split('.')[-1]:20s} sinks {lo:7.2f} at {t_lo:5.2f} s   floats {hi:7.2f} at {t_hi:5.2f} s{mark}")
+    return lines
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("choreo")
+    ap.add_argument("choreo", help="the choreography (with --ground: the baked .animation.json)")
     ap.add_argument("model")
-    ap.add_argument("out")
+    ap.add_argument("out", nargs="?")
+    ap.add_argument("--ground", action="store_true", help="report each baked clip's lowest point instead of baking")
     args = ap.parse_args()
     with open(args.choreo) as f:
         choreo = json.load(f)
     with open(args.model) as f:
         geo = json.load(f)["minecraft:geometry"][0]
+    if args.ground:
+        print("\n".join(ground_report(geo, choreo["animations"])))
+        return
+    if not args.out:
+        ap.error("the output .animation.json is needed to bake")
     with open(args.out, "w") as f:
         json.dump({"format_version": "1.8.0", "animations": bake(choreo, geo)}, f, indent=1)
     print("wrote", args.out)

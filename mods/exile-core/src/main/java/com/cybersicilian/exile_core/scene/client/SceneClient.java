@@ -245,10 +245,17 @@ public final class SceneClient {
         double black = Mth.clamp(p.spec().black().at(t), 0, 1);
         if (black > 0.004) g.fill(0, 0, w, h, (int) Math.round(black * 255) << 24);
         if (!p.spec().letterbox()) return;
-        int bar = Letterbox.bars(g, SceneTime.letterbox(t, p.length(), p.spec().barIn(), p.spec().barOut()));
+        boolean intro = p.spec().bars() == SceneSpec.Bars.INTRO;
+        int bar = Letterbox.bars(g, SceneTime.letterbox(t, p.length(), p.spec().barIn(), p.spec().barOut()),
+                intro ? Letterbox.INTRO : Letterbox.THIN);
         SceneSpec.Card c = card;
         if (bar <= 0 || c == null) return;
         double in = t - cardAt;
+        if (intro) {
+            IntroCard.draw(g, bar, in, c.length(), Component.translatable(c.key()),
+                    c.under() == null ? null : Component.translatable(c.under()));
+            return;
+        }
         double fade = Mth.clamp(Math.min(in, c.length() - in) / CARD_FADE, 0.0, 1.0);
         Letterbox.caption(g, bar, fade, null, Component.translatable(c.key()),
                 c.under() == null ? null : Component.translatable(c.under()).withStyle(ChatFormatting.ITALIC));

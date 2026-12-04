@@ -83,6 +83,31 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
    and ends the mark. So the four are Afterring (the Ring: the same target rings again), Brittle Cast (the Keeper:
    water sets up the next hit), Smother (the Regent: fire becomes damage) and Updraft (the Orrery: a crouch-jump
    launch). Options were: (a) Brittle Cast; (b) drop the Keeper's modifier. Default applied: (a).
+12. **The Foundry Keeper apart from the Slag Regent** (#2045; Ian, 2026-12-03: "The Foundry Keeper needs to be a
+   bit more distinct from the Slag Regent"; docs/bosses/06 § Not the Regent). The Regent is the fire, a furnace that
+   walks; the Keeper is the hand, the caster that worked the furnaces, made of the iron it pours. The Regent keeps
+   everything furnace: the shell, flues, door, slag, breath, the molten channel and the trail. Calls made with
+   defaults:
+   - **Look:** a tall, upright, lean figure (4.1 x 2.1 blocks) in grey sand-cast iron with copper fittings, carrying an
+     open fireclay crucible in a copper cradle, a smooth cast mask with a parting line and a snapped sprue. No chimney,
+     door, grate, plates or cobalt bands. Options were: (a) this; (b) keep the furnace body and only recolour it.
+   - **Its heat shows on its whole iron skin**, grey to white, and the five belt lamps go: the body is the meter, where
+     the Regent's crown of lit flues is its own. The mask stays dark, so at white heat it has a dark face with burning
+     eyes. Options were: (a) skin only; (b) skin and lamps.
+   - **Melee is the Tong Clap** (an arc 2 to 3.5 blocks out; hug it or back off), not a slam ahead (the Maul Slam's
+     sidestep). **The Blowout jets along six lines** you stand between, not a disc you run out of (the Backdraft's).
+   - **Cut:** the Great Casting's molten moat (the Tapping owns the channel) and the Dissonant Leaking Trail (the
+     Slag Trail). Kept: the quench verb, sluices, pours and ridges, grab, cast copies, the Great Casting.
+   - **Two new moves** (Ian, 2026-12-03: "The Foundry Keeper should have sort of a helicopter firework attack too, and
+     one arm should be able to turn into a flamethrower"). The flamethrower is the **Mould Torch**, the foundry's tool
+     for drying moulds: its right jaws peel open and a nozzle slides out of the forearm, and it plays one aimed jet
+     that turns after the target slower than a walk, so you circle it. That keeps it a hand's tool, apart from the
+     Regent's fire, which comes off its whole body. The fireworks are **Whirligigs** (phase two on): cast rotors
+     flung from the crucible that chase each player and burst on a fuse, a ring on the floor under each. Both feed
+     on the crucible (heat +15 and +10), so neither runs while it is cold. Options were: (a) a torch that turns after
+     you; (b) a fixed sweep across its front (too close to the clap's arc). Default applied: (a). Rotors are drawn in
+     server particles, no entity or model, and cannot be shot down; a counter is Ian's call ([#2054](https://github.com/cybersicilian/exilecraft/issues/2054)).
+
 
 ## by hand, Act 0 (#168)
 
@@ -6477,6 +6502,25 @@ Ian: "The orrery's glass middle should be destructible as should the planets". D
   storm when the glass shatters; it replaces the old now-and-then flash of the big fork, which now shows only on a
   strike and the summon. No sound or sparks of its own yet: the strikes' thunder carries the storm.
 
+## The Slag Regent's accordion fist ([#2042](https://github.com/cybersicilian/exilecraft/issues/2042), 2026-12-03)
+
+Ian: "The slag regent should be able to "accordion pummel" its fist and extend it to do a ranged bonk". Defaults
+applied (`RegentPummel`, `boss_drafts/slag_regent_arm.py`, `docs/bosses/07-slag-regent.md`):
+
+- a. **Accordion means lazy tongs:** twelve pairs of crossed iron bars folded flat inside the right forearm, which
+  open like a scissor gate and carry the maul out on their far end, 84 px (5.2 blocks) past the folded arm.
+- b. **The pummel is two jabs and a bonk:** the maul shoots half way out and back twice (at 1.0 and 1.4 s), then all
+  the way out at 2.0 s, the bonk, about 8 blocks from the Regent and dropping to body height. The jabs are 0.35× the
+  slam's damage, the bonk 0.85× with a 1.6-block shove; no hit is bigger than the slam.
+- c. **It answers the gap the slam leaves:** every 6 s, only when a player stands between 4.5 blocks and the bonk's
+  reach with a clear line. Nearer, it slams.
+- d. **Read and dodged like the slam:** it turns so the fist's line runs through its target and holds that facing.
+  A flame lane marks the ground from the cue, and the lane's bar meets the far end as the bonk lands
+  (`GroundLane`, a second kind of `GroundTell` beside `GroundMark`). Step out of the lane, close in, or put a block
+  in it: the fist stops at the first wall.
+- e. **The fist is the maul:** the extended fist is the maul's hitbox, so it can be struck while it is out, and a
+  broken maul means no pummel. The waves and globs wait while it plays, so no other clip cuts it short.
+
 ## Boss damage cracks (#1986, 2026-12-03)
 
 Ian: "I would also like damage cracks to spider across the models as well (shader effect perhaps?)"
@@ -6560,3 +6604,40 @@ Ian: "let's do the tolling bell." The Ring follows the Slag Regent and the Gale 
 4. **Sizes follow the plan:** the Ring's box 1.4 × 2.8 (hub and tenor), the loose bell's 0.9 × 1.5.
 5. **Known mismatch:** during a toll the server's bell hitboxes carry the idle sway (±6°) on top of the swing, since
    the server sums clips and GeckoLib lets the later controller win. Under a block at the bell's lip; left as is.
+
+## The Splinter Matriarch, slice 1 ([#2046](https://github.com/cybersicilian/exilecraft/issues/2046), 2026-12-03)
+
+Ian: "let's start working on the splinter matriarch as well". Her plan (docs/bosses/03-splinter-matriarch.md) leaves
+these open; defaults taken, change what doesn't fit:
+
+1. **She hangs inverted**, as a spider under a line does: legs up to the strand, spires pointing at the floor, the
+   Splinter Core facing the strand. The sketch drew the core under her; as built it is bared by dropping her (she lands
+   on her back) or seen from a high terrace, which makes snapping her strand the way to her weak spot.
+2. **Her spires are her volley's shards**: five spires, five shards, and each spire breaks at 4% of her health taken
+   on it (the Ring's bell share, a little under), so breaking spires is a second, slower way to blunt the volley.
+3. **Her chitin is one plain zone**; only the core (×2) and the spires are parts of their own. Her chitin cracks with
+   her health along glowing Resonance lines (a `resonant` crack style beside the molten and glass ones).
+4. **She works anywhere until #13**: her egg or `/summon` calls her, and she strings her web where she stands, pegs into
+   whatever walls rays from her find and onto crystal posts where none are near (the plan's "if the walls are gone").
+   Posts are part of the peg (drawn, not placed blocks), so she never leaves blocks behind.
+5. **Health 360** before party and level scaling (the Ring is 320, rung 1); her shards 3.5, her drop-bite 8.5, her
+   bite 6, by the plan's shares of an on-band player's health. Tuning is data later (#2049).
+6. **Slice 1 is phase one without pluck, brood or restring**, and no phase change at half health: the rest is #2047
+   and #2048. Her loot table is empty until her drops exist (#2050).
+
+## Boss intros: Borderlands-style bars and card (2026-12-03)
+
+Ian: "When doing a boss intro, I'd like cinematic bars kinda like a borderlands intro". Defaults taken, change what
+doesn't fit (`scene/client/IntroCard`, docs/score-and-scenes.md):
+
+1. **Only a boss's reveal (R) gets them.** Kill cams, act cards, vistas and story scenes keep the thin 5% bars of
+   2 Dec; a scene opts in with `"style": "intro"` on its letterbox, so a named person's entrance can take them later.
+2. **Bars 12% each**, about a 2.39:1 frame on a 16:9 screen, sliding in on the scene's own `in` time.
+3. **The card stamps in rather than fading**: the name in capitals at three times the text size (shrunk to fit 80% of
+   the width), tilted 4°, slams in from the left with a small overshoot on a band of dark rust ink, standing across the
+   lower bar's edge; a faint warm flash as it lands; the epithet (docs/bosses/epithets.md) comes up in the bar under
+   it; both slide off as the card ends. The pack's own gold on ink, no borrowed lettering or paint splashes.
+4. **No freeze frame.** The world keeps moving under the card; a reveal that wants the held shot holds its camera on
+   two equal keys. A true freeze would stop the client's world render, more than the bars need.
+5. **No new sound.** The stamp lands silent unless the scene puts a hit on the card's beat, so each reveal's sounds
+   stay on its music.
