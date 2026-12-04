@@ -2,8 +2,7 @@
 
 The economy's SpacetimeDB database on Maincloud, `exilecraft-economy` ([docs/economy.md](../../../docs/economy.md)
 § Seeing it outside the game, [#2127](https://github.com/cybersicilian/exilecraft/issues/2127)): tables and reducers
-over the rules crate's `econ` module. Apart from the world-history module (`../module`), which stays off Maincloud
-until [#1773](https://github.com/cybersicilian/exilecraft/issues/1773). Not part of the Gradle build.
+over the rules crate's `econ` module. Apart from the world-history module (`../module`, `exilecraft-history`). Not part of the Gradle build.
 
 The economy's source of truth: every townsperson's day and work steps, wages, buying, eating, stores, treasuries,
 purses and caravans, run by the rules crate's `econ::life` on the game's clock (docs/economy.md § What runs where).

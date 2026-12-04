@@ -22,6 +22,9 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  */
 public final class SimSetup {
     private static final long RETRY_MS = 1_000;
+    /** Where a server with the key goes when no address is set: Ian's servers (#1773, libs/exile-sim/module/README.md). */
+    private static final String MAINCLOUD = "https://maincloud.spacetimedb.com";
+    private static final String MAINCLOUD_DATABASE = "exilecraft-history";
     private static final ModConfigSpec.ConfigValue<String> URL;
     private static final ModConfigSpec.ConfigValue<String> DATABASE;
     private static final ModConfigSpec SPEC;
@@ -29,7 +32,8 @@ public final class SimSetup {
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
         URL = b.comment("The SpacetimeDB server the world's politics and history live on, such as http://127.0.0.1:3198",
-                "(libs/exile-sim/module/local.sh). Blank: no simulation.").define("url", "");
+                "(libs/exile-sim/module/local.sh). Blank: Maincloud's exilecraft-history on a server whose environment holds",
+                "EXILE_SIM_KEY, else no simulation.").define("url", "");
         DATABASE = b.define("database", "exile-sim");
         SPEC = b.build();
     }
@@ -58,9 +62,15 @@ public final class SimSetup {
         stop();
         String url = URL.get().strip();
         String database = DATABASE.get().strip();
-        if (url.isEmpty()) return;
+        if (url.isEmpty()) {
+            String key = System.getenv("EXILE_SIM_KEY");
+            if (key == null || key.isBlank()) return;
+            url = MAINCLOUD;
+            database = MAINCLOUD_DATABASE;
+        }
+        String at = url, db = database;
         SimData data = SimData.get(server);
-        live = new SimClient(token -> new SpacetimeLink(url, database, token), data.last(), ExileCore.LOGGER::warn, RETRY_MS);
+        live = new SimClient(token -> new SpacetimeLink(at, db, token), data.last(), ExileCore.LOGGER::warn, RETRY_MS);
         data.follow(live);
         ExileServices.installSim(live);
     }

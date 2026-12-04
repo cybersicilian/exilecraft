@@ -5,8 +5,8 @@
 mod rows;
 mod sim;
 
-use rows::{Deed, Ground, Ledger, Season, Slice, World};
-use rows::{deed, ground, ledger, ledger__view, season, season__view, slice, world, world__view};
+use rows::{Admitted, Deed, Gate, Ground, Ledger, Season, Slice, World};
+use rows::{admitted, deed, gate, ground, ledger, ledger__view, season, season__view, slice, world, world__view};
 use sim::{Act, Report, Sim, Spec};
 use spacetimedb::{ReducerContext, Table, TimeDuration, ViewContext, reducer, view};
 
@@ -16,6 +16,57 @@ const SLICE: i32 = 8;
 const KEPT: i32 = 8;
 /// Most seasons one look at the chronicle may ask for.
 const LOOK: i32 = 400;
+
+/// Most worlds one identity may make, and the largest spec, so nobody spends the database on one caller (#1773).
+const WORLDS_EACH: usize = 8;
+const SPEC_BYTES: usize = 64 * 1024;
+
+/// Sets the key a server shows to make worlds (#1773). The first caller keeps the gate; only it may change the key
+/// after. Whoever publishes the database sets it straight away; until then the gate stands open, as on a local server.
+#[reducer]
+pub fn set_gate(ctx: &ReducerContext, key: String) -> Result<(), String> {
+    if key.len() < 16 {
+        return Err("a key needs at least 16 characters".into());
+    }
+    match ctx.db.gate().id().find(0) {
+        Some(g) if g.keeper != ctx.sender() => Err("the gate is someone else's".into()),
+        Some(g) => {
+            ctx.db.gate().id().update(Gate { key, ..g });
+            Ok(())
+        }
+        None => {
+            ctx.db.gate().insert(Gate { id: 0, key, keeper: ctx.sender() });
+            Ok(())
+        }
+    }
+}
+
+/// Lets the caller make worlds, when it shows the gate's key (from the server's `EXILE_SIM_KEY`, never the pack).
+#[reducer]
+pub fn admit(ctx: &ReducerContext, key: String) -> Result<(), String> {
+    match ctx.db.gate().id().find(0) {
+        Some(g) if g.key != key => Err("wrong key".into()),
+        _ => {
+            if ctx.db.admitted().who().find(ctx.sender()).is_none() {
+                ctx.db.admitted().insert(Admitted { who: ctx.sender() });
+            }
+            Ok(())
+        }
+    }
+}
+
+fn may_make(ctx: &ReducerContext, spec: &str) -> Result<(), String> {
+    if ctx.db.gate().id().find(0).is_some() && ctx.db.admitted().who().find(ctx.sender()).is_none() {
+        return Err("not admitted: show the server's key with admit".into());
+    }
+    if spec.len() > SPEC_BYTES {
+        return Err(format!("a spec of {} bytes is over {SPEC_BYTES}", spec.len()));
+    }
+    if ctx.db.world().owner().filter(ctx.sender()).count() >= WORLDS_EACH {
+        return Err(format!("{WORLDS_EACH} worlds is the most one identity may make"));
+    }
+    Ok(())
+}
 
 /// Makes a world and starts its history. The same name again goes on with the one there is.
 #[reducer]
@@ -27,6 +78,7 @@ pub fn create_world(ctx: &ReducerContext, name: String, spec: String) -> Result<
         }
         return Ok(());
     }
+    may_make(ctx, &spec)?;
     let spec: Spec = parse("spec", &spec)?;
     let sim = Sim::genesis(&spec)?;
     let w = ctx.db.world().insert(World {

@@ -322,6 +322,7 @@ public final class SimClient implements SimService, AutoCloseable {
         if (row.isEmpty()) {
             if (at >= 0) throw new Refused("the ledger has no such world");
             if (asked == null) return Long.MAX_VALUE;
+            admit();
             done(wire.call("create_world", List.of(NAME, json(asked))));
             return 0;
         }
@@ -333,6 +334,7 @@ public final class SimClient implements SimService, AutoCloseable {
             progress = turn;
             if (unmoved >= STALLED && asked != null) {
                 unmoved = 0;
+                admit();
                 done(wire.call("create_world", List.of(NAME, json(asked))));
             }
             synchronized (this) {
@@ -374,6 +376,15 @@ public final class SimClient implements SimService, AutoCloseable {
         }
         out.sort(Comparator.comparingInt(Past::turn));
         return out;
+    }
+
+    /**
+     * Shows the server's key before making a world (#1773): the database lets in only identities that know it. The key
+     * is {@code EXILE_SIM_KEY} in the server's environment, never in config or the pack; with none, nothing is sent.
+     */
+    private void admit() throws IOException, Refused {
+        String key = System.getenv("EXILE_SIM_KEY");
+        if (key != null && !key.isBlank()) done(wire.call("admit", List.of(key)));
     }
 
     private static void done(SimWire.Answer a) throws Refused {

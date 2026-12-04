@@ -9,7 +9,9 @@ tables, reducers and views over [rules](../rules/README.md). Not part of the Gra
 
 | Reducer | What it does |
 | --- | --- |
-| `create_world(name, spec)` | A world of the caller's, its lands and founders; its history then runs in slices of 8 seasons (`run_slice`, which only the scheduler can call). The same name again changes nothing |
+| `set_gate(key)` | Sets the server key (16 characters or more). The first caller keeps the gate; only it may change the key. Until a gate is set, anyone may make worlds (a local server) |
+| `admit(key)` | Lets the caller make worlds if the key is the gate's ([#1773](https://github.com/cybersicilian/exilecraft/issues/1773)) |
+| `create_world(name, spec)` | Only for an admitted caller once a gate is set; at most 8 worlds an identity and a 64 KB spec. A world of the caller's, its lands and founders; its history then runs in slices of 8 seasons (`run_slice`, which only the scheduler can call). The same name again changes nothing |
 | `open(world, turn)` | Puts the ledger back to a turn a save is at, up to 8 seasons back. Older than that is refused |
 | `do_deed(world, id, act)` | What a player did, for the next season. An id counts once |
 | `turn(world, turn, report)` | Turns the next season, on the towns reported or on the rules' own. A turn already taken counts once |
@@ -25,4 +27,11 @@ The game's half is `rules.sim` in `libs/exile-rules` (`SimClient`, `SpacetimeLin
 Measured 2026-12-02 on the dev Mac, a local server: 1,200 seasons of history 7.8 s, the same events as the Java's golden
 history; a season 32 ms over HTTP; the ledger after it, 224 KB and 298 sites, read in 29 ms.
 
-**Publishing to Maincloud is Ian's word each time**, after [#1773](https://github.com/cybersicilian/exilecraft/issues/1773).
+**On Maincloud** as `exilecraft-history`, behind a gate ([#1773](https://github.com/cybersicilian/exilecraft/issues/1773),
+Ian's card 2026-12-04, "Server key"): the key lives only in the environment of Ian's servers as `EXILE_SIM_KEY`, never
+in config, the pack or this repository. `SimClient` sends `admit` with it before `create_world`; a world made without it
+(singleplayer, a friend's server) stays on a local simulation. Publishing again is Ian's word each time:
+
+    export PATH=/opt/homebrew/opt/rustup/bin:$HOME/.local/bin:$PATH
+    cargo build --release --target wasm32-unknown-unknown
+    spacetime publish --server maincloud --bin-path target/wasm32-unknown-unknown/release/exile_sim_module.wasm exilecraft-history

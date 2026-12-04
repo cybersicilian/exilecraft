@@ -123,3 +123,15 @@ for table in ["world", "ground", "ledger", "season", "deed", "slice"]:
 b.ok("create_world", "wake", json.dumps(spec))  # the same name is another world
 assert b.rows("my_worlds")[0]["id"] != wid and len(a.rows("my_worlds")) == 1
 print("a second identity sees only its own world")
+
+# The gate (#1773): once a key is set, only an identity that shows it may make worlds.
+c, d = Caller(), Caller()
+assert "16 characters" in c.refused("set_gate", "short")
+c.ok("set_gate", "a-test-key-of-some-length")
+assert "someone else" in d.refused("set_gate", "d-wants-the-gate-for-itself")
+assert "not admitted" in d.refused("create_world", "gated", json.dumps(spec))
+assert "wrong key" in d.refused("admit", "not-the-key-at-all")
+d.ok("admit", "a-test-key-of-some-length")
+d.ok("create_world", "gated", json.dumps(spec))
+assert any(w["name"] == "gated" for w in d.rows("my_worlds"))
+print("the gate: refused without the key, let in with it")

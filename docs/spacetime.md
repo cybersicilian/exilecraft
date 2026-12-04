@@ -4,7 +4,7 @@ Ian, 2026-12-02: "the lore and simulation server shouldn't be a separate server,
 what goes there: "We can divvy it up with the core sandbox engine? I'm thinking for things like automation, politics,
 etc." This replaces `exile-realm-sim`, the separate Java process of realms R4, which was never built.
 
-Status: **the Rust rules, module and an HTTP game link exist on a local server; #1755 remains open because its requested JSON WebSocket row transport is not implemented.** A new world asks for history when the link has an address (#1421), and the calendar passes each season to it (#1423). Nothing is on Maincloud. Epic [#1442](https://github.com/cybersicilian/exilecraft/issues/1442).
+Status: **the Rust rules, module and an HTTP game link exist on a local server; #1755 remains open because its requested JSON WebSocket row transport is not implemented.** A new world asks for history when the link has an address (#1421), and the calendar passes each season to it (#1423). **On Maincloud since 2026-12-04** (Ian's cards): the history as `exilecraft-history`, behind a server key (#1773: only a server whose environment holds `EXILE_SIM_KEY` may make worlds there; any other world stays local or off), and the economy as `exilecraft-economy` ([economy.md](economy.md), #2127). Its unloaded factory lines (#1757) run on a local server; Maincloud's copy gets them when Ian says to publish again. Epic [#1442](https://github.com/cybersicilian/exilecraft/issues/1442).
 
 ## Ian's calls (2026-12-02, question cards)
 
@@ -141,11 +141,14 @@ fixtures the Java prints, before any Java is deleted.
    Left in Java on purpose: spelling names, which no event carries. [#1754](https://github.com/cybersicilian/exilecraft/issues/1754)
 3. **The module and the link** (L): in progress, [libs/exile-sim/module](../libs/exile-sim/module/README.md) and
    `rules.sim` in `libs/exile-rules`. #1421 and #1423 build on it. [#1755](https://github.com/cybersicilian/exilecraft/issues/1755)
-   Before Maincloud: who may make worlds, [#1773](https://github.com/cybersicilian/exilecraft/issues/1773).
+   Who may make worlds: a server key, done 2026-12-04 ([#1773](https://github.com/cybersicilian/exilecraft/issues/1773)).
 4. **Story rules in Rust** (L): 3,833 lines of Java `story`, last because sessions are still extending it; then the
    Java of both packages goes. Skald ([quest-script.md](quest-script.md), #1722) compiles scripts to Java today: its IR
    JSON runs in the module, and whether it also needs a Rust target is settled here. [#1756](https://github.com/cybersicilian/exilecraft/issues/1756)
 5. **Automation** (M): line hand-over, rates and stocks as rows, trade reading them. [#1757](https://github.com/cybersicilian/exilecraft/issues/1757)
+   The database half is done (2026-12-04): the rules crate's `factory` (Manifold's `LineReplay` over a whole line) and
+   `factory_hand` / `factory_take` in the economy module, run with each world's clock and shown on the economy page.
+   The game half, Manifold measuring a line and handing it over, is open.
 
 Until phase 4, the Java rules are the truth, and work on them goes on as before.
 
@@ -157,6 +160,6 @@ Until phase 4, the Java rules are the truth, and work on them goes on as before.
 3. Commons' daily step for townsfolk stays in the game; only a town's aggregate goes up.
 4. Singleplayer and dev worlds get their own identity in the same database. GameTests run without the link.
 5. A new world that can't reach Maincloud waits and says so, rather than being made without a past.
-6. Nothing is published to Maincloud until Ian says so.
+6. Nothing is published to Maincloud until Ian says so, each time.
 7. A world's token is kept in its save, not on the machine, so a world moved to another computer keeps its history.
 8. The web view is Ian's: it shows everything, plots included, so players get no access to it.
