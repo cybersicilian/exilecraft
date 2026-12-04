@@ -132,6 +132,20 @@ def test_reading():
     assert ab.read(ab.spell(kings)) == kings, "a word plus endings the abjad writes as consonants"
 
 
+def test_urun_runes_agree_with_the_game():
+    """Urun's hand-made runes: the bound-syllable order in tools/urun/script/glyphs.py and Script.URUN's Binding in
+    exile-rules must be the same, or the game writes the wrong syllable."""
+    import re
+    java = (HERE.parents[1] / "libs/exile-rules/src/main/java/com/cybersicilian/exile/rules/names/Script.java").read_text()
+    m = re.search(r'new Binding\("([^"]+)", "([^"]+)", (0x[0-9A-Fa-f]+)\)', java)
+    assert m, "Script.URUN's Binding not found"
+    import importlib.util   # by path: the conlang font has a glyphs module of its own
+    spec = importlib.util.spec_from_file_location("urun_glyphs", HERE.parents[1] / "tools/urun/script/glyphs.py")
+    urun_glyphs = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(urun_glyphs)
+    assert (m[1], m[2], int(m[3], 16)) == (urun_glyphs.BINDS, urun_glyphs.BOUND_VOWELS, urun_glyphs.BOUND_BASE)
+
+
 if __name__ == "__main__":
     failed = 0
     for name, fn in list(globals().items()):
