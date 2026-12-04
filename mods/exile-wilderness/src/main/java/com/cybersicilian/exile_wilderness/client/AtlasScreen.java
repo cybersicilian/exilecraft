@@ -3,6 +3,7 @@ package com.cybersicilian.exile_wilderness.client;
 import com.cybersicilian.exile.rules.survey.Readings.Instrument;
 import com.cybersicilian.exile_core.survey.Survey;
 import com.cybersicilian.exile_wilderness.world.atlas.AtlasContents;
+import com.cybersicilian.exile_wilderness.world.atlas.AtlasFinder;
 import com.cybersicilian.exile_wilderness.world.atlas.AtlasItem;
 import com.cybersicilian.exile_wilderness.world.gazetteer.Gazetteer;
 import com.cybersicilian.exile_wilderness.world.gazetteer.RegionReport;
@@ -62,6 +63,7 @@ public final class AtlasScreen extends Screen {
     /** How long to wait for an entry before a new click may ask again, in milliseconds. */
     private static final long ASK_TIMEOUT = 5000;
 
+    /** The hand the atlas was used from, or null for the one carried ({@link AtlasFinder}), opened by {@link AtlasKey}. */
     private final InteractionHand hand;
     private int zoom = START_ZOOM;
     /** The block at the centre of the plate. */
@@ -84,7 +86,7 @@ public final class AtlasScreen extends Screen {
         this.cz = z;
     }
 
-    /** Opens the atlas in this hand, centred on you. Called on the client only. */
+    /** Opens the atlas in this hand (null: the one carried), centred on you. Called on the client only. */
     public static void open(InteractionHand hand) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player != null) {
@@ -93,7 +95,8 @@ public final class AtlasScreen extends Screen {
     }
 
     private ItemStack atlas() {
-        ItemStack s = minecraft == null || minecraft.player == null ? ItemStack.EMPTY : minecraft.player.getItemInHand(hand);
+        LocalPlayer p = minecraft == null ? null : minecraft.player;
+        ItemStack s = p == null ? ItemStack.EMPTY : hand == null ? AtlasFinder.find(p) : p.getItemInHand(hand);
         return s.getItem() instanceof AtlasItem ? s : ItemStack.EMPTY;
     }
 

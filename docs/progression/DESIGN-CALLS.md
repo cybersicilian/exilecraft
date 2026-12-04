@@ -6946,7 +6946,9 @@ minimap). The full map screen went the next day: Ian, "The M key still shows a m
 opens it), and it is cut with the others, so M no longer opens a map. The map data stays, since the radar charts nests
 into it for the artillery. The screen's trains, pollution, map tags and spidertron orders have no view now; folding them
 into the atlas as layers is [#2105](https://github.com/cybersicilian/exilecraft/issues/2105). Superb Warfare's tactical
-map also sits on M but opens only with its Tactical Terminal worn, so it stays.
+map also sits on M but opens only with its Tactical Terminal worn, so it stays. M is now the atlas's key (Ian: "Yes,
+atlas on M"): Exile Wilderness's `AtlasKey` opens the atlas you carry. Voice chat's mute moved to Ctrl+M and Goety's
+lich night vision to Shift+M, each keeping its letter (`keybinds.py` REMAP).
 
 ## Skills ranked 1 to 5 by importance (2026-12-03)
 

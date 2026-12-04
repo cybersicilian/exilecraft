@@ -75,6 +75,7 @@
   "biome.exile_wilderness.chalk_downs": "Chalk Downs",
   "biome.exile_wilderness.hazel_coppice": "Hazel Coppice",
   "item.exile_wilderness.atlas": "Atlas",
+  "key.exile_wilderness.atlas": "Open your atlas",
   "item.exile_wilderness.atlas.contents": "%s maps, %s blank sheets",
   "screen.exile_wilderness.atlas.held": "%s maps here · %s blank sheets",
   "screen.exile_wilderness.atlas.blocks": "%s blocks",

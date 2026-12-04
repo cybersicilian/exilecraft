@@ -1086,6 +1086,8 @@ filled map is the survey map (#239). The plan and what's left is #520.
   - Opened, it lists the peaks, villages, landmarks and landforms its maps letter (`client/LandmarkList`, #1814), so the
     list grows as you explore; the villages, landmarks and landforms wait for the sextant, as on the map. Hovering one
     rings it on the plate, or points to it from the edge; clicking brings it to the middle.
+  - M opens the atlas you carry, wherever it is (`client/AtlasKey`, Ian, 2026-12-04); without one M does nothing.
+    Voice chat's mute moved to Ctrl+M and Goety's lich night vision to Shift+M to make room.
   - It sends the maps round you to your client itself (vanilla sends only maps carried loose), as patches of what
     changed.
 - **The minimap** (`client/Minimap`): the atlas's maps laid edge to edge round you, north up, at the bottom right, with

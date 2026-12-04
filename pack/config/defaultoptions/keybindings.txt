@@ -52,11 +52,13 @@ key_key.exile_core.mark:key.keyboard.a:NONE
 key_key.exile_core.recipes:key.keyboard.r:NONE
 key_key.exile_core.uses:key.keyboard.u:NONE
 key_key.exile_core.wiki:key.keyboard.i:NONE
+key_key.exile_wilderness.atlas:key.keyboard.m:NONE
 key_key.extendedae.set_amount:key.mouse.middle:NONE
 key_key.extendedae.viewpattern:key.keyboard.p:NONE
 key_key.forward:key.keyboard.w:NONE
 key_key.ftbultimine:key.keyboard.grave.accent:NONE
 key_key.fullscreen:key.keyboard.f11:NONE
+key_key.goety.lich.nightVision:key.keyboard.m:SHIFT
 key_key.guideme.guide:key.keyboard.g:NONE
 key_key.hotbar.1:key.keyboard.1:NONE
 key_key.hotbar.2:key.keyboard.2:NONE
@@ -83,6 +85,7 @@ key_key.jetpack.toggle_hover.description:key.keyboard.h:ALT
 key_key.jump:key.keyboard.space:NONE
 key_key.left:key.keyboard.a:NONE
 key_key.loadToolbarActivator:key.keyboard.unknown:NONE
+key_key.mute_microphone:key.keyboard.m:CONTROL
 key_key.ntgl.alt:key.keyboard.left.alt:NONE
 key_key.ntgl.ammo_select:key.keyboard.n:NONE
 key_key.ntgl.attachments:key.keyboard.unknown:NONE
