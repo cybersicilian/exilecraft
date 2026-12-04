@@ -22,7 +22,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent), str(HERE.parent / "adapters")]
-from analyse import EVIDS, Reader, Src, add_dropped, sentences  # noqa: E402
+from analyse import EVIDS, PERSONAL, POSSESSIVE, Reader, Src, add_dropped, sentences  # noqa: E402
 from clauses import spans, top  # noqa: E402
 from conlang import load  # noqa: E402
 from decide import FIELDS, block_e, decoder, extend, rank  # noqa: E402
@@ -55,7 +55,8 @@ class RVocab:
     def build(cls, s: Spec) -> "RVocab":
         r = Reader.build(s)
         pairs = sorted({(rd, lemma) for d in r.roots.values() for rd, lemma in d.items() if not rd.startswith("cop_")}
-                       | {("punct", p) for p in PUNCT})
+                       | {("punct", p) for p in PUNCT}
+                       | {("poss" if p in POSSESSIVE else "pron", p) for p in PERSONAL})  # a coined one reads too
         english = sorted({lemma for _, lemma in pairs} | {"be"})
         case_prep: dict[str, str] = {}
         rank = {p: i for i, p in enumerate(PREFERRED)}

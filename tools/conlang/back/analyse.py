@@ -32,6 +32,8 @@ POSSESSIVE = ["my", "our", "your", "his", "her", "its", "their", "whose", "mine"
 DEMONSTRATIVE = {"this", "that", "these", "those"}
 PLURAL_PRON = {"we", "you", "they", "these", "those"}
 WH = {"who", "what"}
+PERSONAL = {"i", "me", "my", "mine", "we", "us", "our", "ours", "you", "your", "yours", "he", "him", "his", "she", "her",
+            "hers", "it", "its", "they", "them", "their", "theirs"}  # coined ones still read as pronouns
 NUMBER_MAX = 2000
 CLOSE = ".!?;:"
 WORD = re.compile(r"\u0001\d+\u0001|[^\W\d_]+(?:'[^\W\d_]+)?|\d+|[^\s\w]", re.UNICODE)
@@ -347,13 +349,7 @@ def _sentence(r: Reader, sent: str, held: list[str], P: int, slots: int) -> list
                         t.kind |= {"mod", "mod_" + t.lemmas["mod"]}
                 if any(t.lemmas.get(x) in TIME for x in ("noun",)):
                     t.kind.add("time")
-                pron = t.lemmas.get("pron", "")
-                if pron in PLURAL_PRON:
-                    t.kind.add("plpron")
-                if pron in ("i", "me"):
-                    t.kind.add("p1s")
-                if pron in WH:
-                    t.kind.add("wh")
+                _pronoun_kinds(t)
                 if "art" in t.lemmas:
                     t.kind.add("artdef" if t.lemmas["art"] == "the" else "artindef")
                 if t.lemmas.get("noun") and r.spec.known("adjectives", t.lemmas["noun"]):
@@ -365,6 +361,10 @@ def _sentence(r: Reader, sent: str, held: list[str], P: int, slots: int) -> list
                     t.neg, t.pl, t.deriv, t.tense, t.case, t.definite = strip[1][:6]
                 t.kind |= {"name", "slot"}
                 t.english = r.names.get(stem, stem)
+            elif r.coined.get(low) in PERSONAL:  # a pronoun the lexicon lacks was coined: it still reads as one
+                lemma = r.coined[low]
+                t.lemmas = {"poss" if lemma in POSSESSIVE else "pron": lemma}
+                _pronoun_kinds(t)
             else:
                 t.kind.add("slot")
                 t.english = r.coined.get(low, f"<{text}>")
@@ -380,6 +380,16 @@ def _sentence(r: Reader, sent: str, held: list[str], P: int, slots: int) -> list
     if nslot > slots:
         raise ValueError(f"more than {slots} names, figures and unknown words: {sent!r}")
     return toks
+
+
+def _pronoun_kinds(t: Src) -> None:
+    pron = t.lemmas.get("pron", "")
+    if pron in PLURAL_PRON:
+        t.kind.add("plpron")
+    if pron in ("i", "me"):
+        t.kind.add("p1s")
+    if pron in WH:
+        t.kind.add("wh")
 
 
 def _after_verb(r: Reader, low: str, parts: list[str]) -> bool:
