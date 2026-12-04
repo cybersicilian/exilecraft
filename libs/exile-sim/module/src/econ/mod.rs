@@ -122,6 +122,7 @@ pub fn econ_forget(ctx: &ReducerContext, name: String) -> Result<(), String> {
     let w = ctx.db.econ_world().key().find(key(ctx, &name)).ok_or("no such world")?;
     ctx.db.econ_good().world().delete(w.id);
     ctx.db.econ_recipe().world().delete(w.id);
+    ctx.db.econ_process().world().delete(w.id);
     ctx.db.econ_town().world().delete(w.id);
     ctx.db.econ_market().world().delete(w.id);
     ctx.db.econ_person().world().delete(w.id);

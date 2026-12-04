@@ -145,3 +145,23 @@ e.ok("admit", "a-test-key-of-some-length")
 e.ok("econ_push", name, sample)
 e.ok("econ_beat", name, 1000)
 print("the economy: a new world refused without the key, pushed and beaten with it")
+
+# A trade with a station-step file works its acts (#2155): the smith's file makes ingots from ore at a forge and anvil.
+doc = json.loads(sample)
+doc["world"] = "steps"
+doc["items"] = {"minecraft:raw_iron": "ore", "minecraft:iron_ingot": "ingots"}
+doc["processes"] = [{
+    "family": "smithy", "skill": "exile_core:smithing", "station": "#exile_core:workroom/smithy", "tier": 1,
+    "product": {"item": "minecraft:iron_ingot", "count": 2},
+    "steps": [
+        {"id": "heat", "action": "fire", "part": "forge", "ticks": 60, "inputs": [{"item": "minecraft:raw_iron", "count": 2}]},
+        {"id": "draw", "action": "strike", "part": "anvil", "ticks": 10, "repeat": 4, "tool": "#c:tools/hammer"},
+        {"id": "take", "action": "take", "part": "anvil", "ticks": 20, "outputs": [{"item": "minecraft:iron_ingot", "count": 2}]}],
+}]
+e.ok("econ_push", "steps", json.dumps(doc))
+procs = [p for p in e.rows("econ_process") if p["trade"] == "smith"]
+assert len(procs) == 1, procs
+acts = json.loads(procs[-1]["acts"])
+assert [a["action"] for a in acts] == ["fire", "strike", "strike", "strike", "strike", "take"], acts
+assert acts[0]["inputs"] == {"ore": 2.0} and acts[-1]["outputs"] == {"ingots": 2.0}, acts
+print("station steps: the smith's step file laid out as acts for the simulation")

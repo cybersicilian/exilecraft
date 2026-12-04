@@ -6,6 +6,7 @@ use crate::econ::seed::road_kind;
 use exile_sim_rules::econ::Kind;
 use exile_sim_rules::econ::life::{self, Caravan, Person, Phase, Place, Portion, Recipe, Report, Route, Step, Task};
 use exile_sim_rules::econ::price_multiplier;
+use exile_sim_rules::econ::steps::Act;
 use exile_sim_rules::econ::trade::{Good, Road, Town};
 use spacetimedb::{ReducerContext, Table};
 use std::collections::BTreeMap;
@@ -38,10 +39,15 @@ pub fn load(ctx: &ReducerContext, w: &EconWorld) -> Loaded {
         kind: kind(need.get(&g.good).copied().unwrap_or(false)), id: g.good, base: g.base, per_head: 0.0,
         spoil: g.spoil, food: g.food,
     }).collect();
-    let recipes: BTreeMap<String, Recipe> = ctx.db.econ_recipe().world().filter(w.id).map(|r| (r.trade, Recipe {
-        product: r.product, output: r.output, inputs: serde_json::from_str(&r.inputs).unwrap_or_default(),
-        stroke_ticks: r.stroke_ticks, acts: Vec::new(),   // no step file in the rows yet: the default acts
-    })).collect();
+    let mut acts: BTreeMap<String, Vec<Act>> = ctx.db.econ_process().world().filter(w.id)
+        .map(|p| (p.trade, serde_json::from_str(&p.acts).unwrap_or_default())).collect();
+    let recipes: BTreeMap<String, Recipe> = ctx.db.econ_recipe().world().filter(w.id).map(|r| {
+        let acts = acts.remove(&r.trade).unwrap_or_default(); // none: the default loads, strokes and take
+        (r.trade, Recipe {
+            product: r.product, output: r.output, inputs: serde_json::from_str(&r.inputs).unwrap_or_default(),
+            stroke_ticks: r.stroke_ticks, acts,
+        })
+    }).collect();
     let mut places: Vec<Place> = towns.iter().enumerate().map(|(i, t)| Place {
         town: Town { id: i as i32, people: t.population, treasury: t.treasury, stock: BTreeMap::new(),
             makes: BTreeMap::new(), uses: BTreeMap::new() },
@@ -92,6 +98,7 @@ fn step(s: &str) -> Step {
         "Wait" => Step::Wait,
         "Stroke" => Step::Stroke,
         "Take" => Step::Take,
+        "Tend" => Step::Tend,
         _ => Step::Idle,
     }
 }

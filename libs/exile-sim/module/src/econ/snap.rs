@@ -18,6 +18,10 @@ pub struct Snapshot {
     pub towns: Vec<Town>,
     pub links: Vec<Link>,
     pub shipments: Vec<Shipment>,
+    /// The game's station-step files (docs/crafting-stations.md § The step file), as the game read them.
+    pub processes: Vec<exile_sim_rules::econ::steps::Process>,
+    /// Item or `#tag` to the good it is in the economy (Commons `CommodityRegistry`), for the step files' stacks.
+    pub items: BTreeMap<String, String>,
 }
 
 #[derive(Deserialize, Default)]
@@ -39,6 +43,8 @@ pub struct Recipe {
     pub output: f64,
     pub inputs: BTreeMap<String, f64>,
     pub stroke_ticks: i64,
+    /// The tier of station the trade works at (1 when not sent).
+    pub tier: i32,
 }
 
 #[derive(Deserialize, Default)]

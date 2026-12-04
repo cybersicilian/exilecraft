@@ -65,6 +65,19 @@ fn shape(ctx: &ReducerContext, w: u64, s: &snap::Snapshot) {
             inputs: serde_json::to_string(&r.inputs).unwrap_or_default(), stroke_ticks: r.stroke_ticks,
         });
     }
+    ctx.db.econ_process().world().delete(w);
+    for r in &s.recipes {
+        let made = |p: &&exile_sim_rules::econ::steps::Process| {
+            let key = p.product.item.clone().or_else(|| p.product.tag.as_ref().map(|t| format!("#{}", t.trim_start_matches('#'))));
+            key.and_then(|k| s.items.get(&k)).is_some_and(|g| *g == r.product)
+        };
+        let tier = r.tier.max(1);
+        let Some(p) = s.processes.iter().filter(made).filter(|p| p.tier <= tier).max_by_key(|p| p.tier) else { continue };
+        let acts = p.acts(tier, &s.items);
+        ctx.db.econ_process().insert(EconProcess {
+            id: 0, world: w, trade: r.trade.clone(), acts: serde_json::to_string(&acts).unwrap_or_default(),
+        });
+    }
     ctx.db.econ_driver().world().delete(w);
     for t in &s.towns {
         for d in &t.demand {

@@ -63,6 +63,18 @@ pub struct EconRecipe {
     pub stroke_ticks: i64,
 }
 
+/// A trade's station steps for one piece (`econ::steps::Act`s as JSON), from the step file that makes its product.
+#[table(accessor = econ_process, public)]
+pub struct EconProcess {
+    #[primary_key]
+    #[auto_inc]
+    pub id: u64,
+    #[index(btree)]
+    pub world: u64,
+    pub trade: String,
+    pub acts: String,
+}
+
 /// A town: who lives there, its treasury and their coin.
 #[table(accessor = econ_town, public)]
 #[derive(Clone, PartialEq)]
