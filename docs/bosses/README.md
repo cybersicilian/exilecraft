@@ -8,6 +8,9 @@ review: the ladder at a glance, the collisions found and who fixes them, the pri
 order, and every open question for Ian. Reviewed 2026-11-29, first planning pass. Every boss's bar epithet (the *Molten
 Tyrant*) is in [epithets.md](epithets.md).
 
+To play a fight in survival with any gear and skills, unable to die, and log how hard it was for balancing, see
+[trials.md](trials.md) (`/exile trial`).
+
 ## The ladder
 
 Rungs are acts. The pack has eleven acts, 0 to 10 (Act 11 folded into Act 10, #568); rung N is Act N's boss, and Act 0

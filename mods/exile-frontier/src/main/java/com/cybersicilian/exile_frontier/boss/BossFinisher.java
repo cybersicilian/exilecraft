@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss;
 
+import com.cybersicilian.exile_core.trial.FightLog;
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.boss.parts.PartedBoss;
 import java.util.EnumSet;
@@ -267,6 +268,7 @@ public final class BossFinisher {
         }
         readyAt = now + COOLDOWN;
         cue(level, MARK);
+        FightLog.note(boss, "finisher.mark", p);
         return true;
     }
 
@@ -313,6 +315,7 @@ public final class BossFinisher {
             }
         }
         pin(p, at);
+        FightLog.note(boss, "finisher.seize", p);
         if (spec.clips().seize() == null) cue(level, SEIZE);
         boss.playSound(SoundEvents.PLAYER_ATTACK_KNOCKBACK, 2.0F, 0.5F);
     }
@@ -381,6 +384,7 @@ public final class BossFinisher {
         state = State.IDLE;
         victim = null;
         spec.landing().accept(level, at);
+        FightLog.note(boss, "finisher.kill", p);
         p.hurt(death(level), Float.MAX_VALUE);
         if (p.isAlive()) { // something cheated death for them: they drop where they hung, spared
             p.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 60, 0, false, false));
@@ -392,6 +396,7 @@ public final class BossFinisher {
     private void broken(ServerLevel level, ServerPlayer p) {
         long now = level.getGameTime();
         boolean held = state == State.HOLD;
+        FightLog.note(boss, held ? "finisher.broken" : "finisher.escaped", p);
         release(p);
         spared.put(p.getUUID(), now + SPARE);
         boss.director().grace(p.getUUID(), now);

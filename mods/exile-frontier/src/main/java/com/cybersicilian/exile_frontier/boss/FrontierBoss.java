@@ -4,6 +4,7 @@ import com.cybersicilian.exile_core.bestiary.Bestiary;
 import com.cybersicilian.exile_core.music.ExileMusic;
 import com.cybersicilian.exile_core.music.MusicLayer;
 import com.cybersicilian.exile_core.scene.Scenes;
+import com.cybersicilian.exile_core.trial.FightLog;
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -81,13 +82,50 @@ public abstract class FrontierBoss extends Monster {
         final int total;
         final Runnable land;
         final @Nullable GroundTell mark;
+        /** Its key in a recorded fight ({@link FightLog#windup}), 0 when nobody records. */
+        final int logged;
 
-        Windup(int ticks, Runnable land, @Nullable GroundTell mark) {
+        Windup(int ticks, Runnable land, @Nullable GroundTell mark, int logged) {
             this.ticks = ticks;
             this.total = ticks;
             this.land = land;
             this.mark = mark;
+            this.logged = logged;
         }
+    }
+
+    // Boss trials (docs/bosses/trials.md): every Frontier boss is a boss to the fight log, with its mode and phase.
+    static {
+        FightLog.recognise(FrontierBoss.class::isInstance);
+        FightLog.describe((e, ctx) -> {
+            if (!(e instanceof FrontierBoss boss)) return;
+            ctx.addProperty("phase", boss.phase());
+            if (e.getServer() != null) ctx.addProperty("resonance", Resonance.mode(e.getServer()).id());
+            ctx.addProperty("tells_cap", AttackDirector.CAP);
+        });
+    }
+
+    /**
+     * A blow's name for the fight log: the method that wound it up ({@code VohrAttacks.greatReap}), past this class,
+     * the bosses' {@code windUp} relays and lambdas (named for the method they are in). Null for a {@code reel} (a stagger, not a blow).
+     */
+    private static @Nullable String blowName() {
+        return StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE).walk(frames -> {
+            for (StackWalker.StackFrame f : (Iterable<StackWalker.StackFrame>) frames::iterator) {
+                String method = f.getMethodName();
+                if (f.getDeclaringClass() == FrontierBoss.class) {
+                    if (method.equals("reel")) return null;
+                    continue;
+                }
+                if (method.equalsIgnoreCase("windup") || method.equalsIgnoreCase("windupFor")) continue;
+                if (method.startsWith("lambda$")) {
+                    int end = method.indexOf('$', 7);
+                    method = end > 7 ? method.substring(7, end) : method;
+                }
+                return f.getDeclaringClass().getSimpleName() + "." + method;
+            }
+            return null;
+        });
     }
 
     protected FrontierBoss(EntityType<? extends FrontierBoss> type, Level level, BossEvent.BossBarColor color,
@@ -135,6 +173,7 @@ public abstract class FrontierBoss extends Monster {
     }
 
     protected void setPhase(int phase) {
+        if (FightLog.watched(this)) FightLog.phase(this, phase);
         entityData.set(PHASE, phase);
     }
 
@@ -191,7 +230,7 @@ public abstract class FrontierBoss extends Monster {
      */
     protected void windup(int ticks, @Nullable GroundTell mark, Runnable land) {
         if (windups.isEmpty()) windupYaw = yBodyRot;
-        windups.add(new Windup(ticks, land, mark));
+        windups.add(new Windup(ticks, land, mark, FightLog.watched(this) ? FightLog.windup(this, blowName(), ticks) : 0));
         hold(); // at once: a blow started in its own AI step would otherwise take that tick's step and turn after it
     }
 
@@ -254,6 +293,8 @@ public abstract class FrontierBoss extends Monster {
             setYHeadRot(yaw);
         }
         score(true);
+        FightLog.engage(this);
+        FightLog.note(this, "reveal", null);
         ResourceLocation scene = revealScene();
         revealing = Scenes.exists(scene) ? Scenes.play(scene, Scenes.Anchor.at(position(), getYRot()), near, null) : 0;
         onReveal(revealing);
@@ -272,9 +313,9 @@ public abstract class FrontierBoss extends Monster {
                 for (Windup w : windups) {
                     if (w.mark != null && w.ticks % 3 == 0) w.mark.draw(level, 1.0 - (double) w.ticks / w.total);
                 }
-                List<Runnable> ready = new ArrayList<>();
-                windups.removeIf(w -> --w.ticks <= 0 && ready.add(w.land));
-                ready.forEach(Runnable::run);
+                List<Windup> ready = new ArrayList<>();
+                windups.removeIf(w -> --w.ticks <= 0 && ready.add(w));
+                for (Windup w : ready) FightLog.land(this, w.logged, w.land);
             }
         }
         super.aiStep();
