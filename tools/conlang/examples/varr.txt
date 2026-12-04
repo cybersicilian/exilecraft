@@ -61,3 +61,7 @@ The kings were old. => Hari grath vasan.
 They saw her. => Onau velekan.
 The king and the queen saw the hall. => Har ta hrein dovu velekan.
 Did he see the stone? => Kethu veleka?
+He and I built the hall. => On ta mi dovu darekum.
+You and he saw the king. => Tu ta on haru velekur.
+The king and I slept. => Har ta mi snorekum.
+She and the queen sleep. => Ona ta hrein snoran.

@@ -93,7 +93,7 @@ def layout(V, P: int, SLOTS: int, K: int, n_slots: int) -> Layout:
         ph_hascase ph_adp ph_det ph_own ph_num ph_one ph_adj ph_adj2 common is_gen bare x_head o_head o_later rcp_io
         h_hascase h_adp h_det h_own h_num h_one h_adj h_adj2 h_common h_gen h_bare h_x h_o ph_hasgen
         prior_bare c_v c_cop c_cop_past c_cop_fut c_cop_neg c_mod c_q c_vneg
-        hz_S hz_O hz_X s_pl s_1s needcop copular cnt_pl comp
+        hz_S hz_O hz_X s_pl s_1s n_and needcop copular cnt_pl comp
         R_art is_def is_indef artish nl_isn nr_isn ph_and prior_left ph_def ph_indef h_def h_indef""".split()
     for f in flags:
         L.add(f)
@@ -339,7 +339,8 @@ def block_d(L: Layout, G: Grammar) -> Block:
         .bilinear("nl_oh", "pos_oh", table("before")).const("bare", B).const("bos", HAS).route("bare", "prior_left")
     opener = HeadBuilder(L, "clause_opener").bilinear("clause_r", "pos_oh", np.eye(P, dtype=DT) * B) \
         .route("imp_open", "c_imp")
-    heads = [read, prior, hasgen, later, obj_later, left, opener,
+    and_next = _step(L, "next_and", "next", [("npand", "n_and")])  # "the king and ...": the first of two joined
+    heads = [read, prior, hasgen, later, obj_later, left, opener, and_next,
              _clause_has(L, "clause_verb", "R_v", [("R_v", "c_v"), ("m_tense", "c_vtense"), ("m_neg", "c_vneg")]),
              _clause_has(L, "clause_copula", "k_cop", [("k_cop", "c_cop"), ("k_cop_past", "c_cop_past"),
                                                        ("k_cop_fut", "c_cop_fut"), ("m_neg", "c_cop_neg")]),
@@ -372,8 +373,9 @@ def block_d(L: Layout, G: Grammar) -> Block:
     s1.term([("!", "c_v"), ("!", "c_mod")], ("copular", 0, 1))  # no main verb: a copula clause, said or not
     s1.term([("ph_num",), ("!", "ph_one")], ("cnt_pl", 0, 1))
     s2 = Logic(L)
-    any_of(s2, [("m_pl",), ("cnt_pl",), ("k_plpron",)], "s_pl", [("hz_S",)])
-    s2.term([("hz_S",), ("k_p1s",)], ("s_1s", 0, 1))
+    # a subject joined by "and" is plural ("the king and the queen sleep", "he and I are")
+    any_of(s2, [("m_pl",), ("cnt_pl",), ("k_plpron",), ("ph_and",), ("n_and",)], "s_pl", [("hz_S",)])
+    s2.term([("hz_S",), ("k_p1s",), ("!", "ph_and"), ("!", "n_and")], ("s_1s", 0, 1))
     any_of(s2, [("hz_O",), ("hz_X",), ("lone",)], "comp")
     s2.term([("hz_S",), ("copular",), ("!", "c_cop"), ("!", "c_mod")], ("needcop", 0, 1))
     return Block("D", [h.build() for h in heads], [s1.build(), s2.build()])

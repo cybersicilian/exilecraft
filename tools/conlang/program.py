@@ -80,7 +80,7 @@ def layout(V: Vocab) -> Layout:
                     ("o_tense", len(TENSES)), ("o_case", C), ("o_def", len(DEFS)),
                     ("gnd", len(V.spec.gender_classes())), ("mgnd", len(V.spec.gender_classes())),
                     ("sgnd", len(V.spec.gender_classes())), ("o_gen", len(V.spec.gender_classes())), ("o_agr", 1),
-                    ("pn", len(PERSONS)), ("spn", len(PERSONS)), ("o_pn", len(PERSONS)), ("key", key_size(V.spec)),
+                    ("pn", len(PERSONS)), ("cpn", len(PERSONS)), ("spn", len(PERSONS)), ("o_pn", len(PERSONS)), ("key", key_size(V.spec)),
                     ("rank_oh", P), ("rank_e", P), ("outpos", P)):
         L.add(name, n)
     return L
@@ -300,10 +300,29 @@ def block_d(L: Layout) -> Block:
     s1.term([("R_n",), ("!", "z_pp"), ("!", "inof")], ("subjc", 0, 1))
     s1.term([("R_n",), ("z_pp",), ("after_n",), ("!", "postv"), ("!", "inof")], ("subjc", 0, 1))  # "in the hall the queen"
     third = [("R_n",), ("!", "pron"), ("!", "demo")]
-    s1.term(third + [("m_pl",)], ("pn", PERSONS.index("3pl"), 1))
-    s1.term(third + [("!", "m_pl"), ("npand",)], ("pn", PERSONS.index("3pl"), 1))
+    s1.term(third + [("m_pl",), ("!", "npand")], ("pn", PERSONS.index("3pl"), 1))
     s1.term(third + [("!", "m_pl"), ("!", "npand")], ("pn", PERSONS.index("3sg"), 1))
-    return Block("D", [head.build(), inof.build()], [s1.build()])
+    coordinated_person(s1)
+    conj = nearest(L, "conjunct", "R_n", "after").route("pn", "cpn")  # the noun or pronoun after "and"
+    return Block("D", [head.build(), inof.build(), conj.build()], [s1.build()])
+
+
+def coordinated_person(s1: Logic) -> None:
+    """"He and I", "the king and I": a phrase joined by "and" takes the plural of the first person either side
+    has, else of the second, else the third (he and I: 1pl; you and he: 2pl; the king and the queen: 3pl). A
+    pronoun's own person (from the embedding) gives way to it."""
+    P = PERSONS.index
+    both = [("R_n",), ("npand",)]
+    for k in range(1, len(PERSONS)):
+        s1.term(both + [("pn", k)], ("pn", k, -1))
+    first = [("pn", P("1sg")), ("pn", P("1pl")), ("cpn", P("1sg")), ("cpn", P("1pl"))]
+    second = [("pn", P("2sg")), ("pn", P("2pl")), ("cpn", P("2sg")), ("cpn", P("2pl"))]
+    no = lambda lits: [("!",) + x for x in lits]  # noqa: E731
+    s1.term(both, ("pn", P("1pl"), 1))
+    s1.term(both + no(first), ("pn", P("1pl"), -1))
+    s1.term(both + no(first), ("pn", P("2pl"), 1))
+    s1.term(both + no(first) + no(second), ("pn", P("2pl"), -1))
+    s1.term(both + no(first) + no(second), ("pn", P("3pl"), 1))
 
 
 def block_e(L: Layout, V: Vocab) -> Block:

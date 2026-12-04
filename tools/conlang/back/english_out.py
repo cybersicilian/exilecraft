@@ -112,7 +112,7 @@ def word(lemma: str, form: str, agr: str = "") -> str:
         return lemma + "ly"
     if form == "obj":
         return OBJ.get(lemma, lemma)
-    return lemma
+    return "I" if lemma == "i" else lemma
 
 
 def _s(w: str) -> str:
