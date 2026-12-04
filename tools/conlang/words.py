@@ -186,13 +186,14 @@ def coin(s: Spec, lemma: str) -> str:
     snd = s.sounds or learned_sounds(s)
     syll = 1 if len(lemma) <= 3 else 2 if len(lemma) <= 7 else 3
     root = family(s, lemma)  # words alike in meaning start alike: "fire = yehes" gives "ember" yeh-...
-    for attempt in range(32):
+    for attempt in range(64):  # stuck (few sounds, a short family root): one more syllable every 16 tries
         rng = Rng(f"{s.seed}/{lemma}/{attempt}")
+        n = syll + attempt // 16
         w = root
-        if root and syll == 1 and rng.chance(snd["final_coda_chance"]):
+        if root and n == 1 and rng.chance(snd["final_coda_chance"]):
             w += rng.pick(snd["codas"])
-        for i in range(1 if root else 0, syll):
-            last = i == syll - 1
+        for i in range(1 if root else 0, n):
+            last = i == n - 1
             if (i == 0 and rng.chance(snd["onset_chance"])) or \
                     (i > 0 and (not w or w[-1] in "aeiou" or rng.chance(snd["onset_chance"]))):
                 w += rng.pick(snd["onsets"])
