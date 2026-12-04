@@ -53,10 +53,29 @@ const backIn = /** @type {HTMLTextAreaElement} */ (el("textarea", {spellcheck: f
 const fwdOut = el("div", {class: "out"}), fwdGloss = el("div", {class: "gloss"}), fwdGlyphs = el("div");
 const fwdNeed = el("div", {class: "need"}), backOut = el("div", {class: "out"}), backNote = el("div", {class: "need"});
 
+// Who speaks to whom: the culture's classes (Culture lane), so a line is said and read in that register.
+const speakerSel = /** @type {HTMLSelectElement} */ (el("select", {title: "Who speaks"}));
+const listenerSel = /** @type {HTMLSelectElement} */ (el("select", {title: "Who is spoken to"}));
+const register = el("div", {class: "register"}), fwdLevel = el("span", {class: "dim"});
+const pair = () => ({speaker: speakerSel.value, listener: listenerSel.value});
+
+async function loadClasses() {
+  /** @type {{classes: string[]}|null} */
+  const r = await ask("classes", {});
+  const ks = r?.classes ?? [];
+  for (const sel of [speakerSel, listenerSel]) {
+    const was = sel.value;
+    sel.replaceChildren(el("option", {value: ""}, ["—"]), ...ks.map((k) => el("option", {value: k}, [k])));
+    sel.value = ks.includes(was) ? was : "";
+  }
+  register.replaceChildren(...(ks.length ? ["🗣 ", speakerSel, " → 👂 ", listenerSel, " ", fwdLevel] : []));
+}
+
 function renderTry() {
   const name = state.doc?.name ?? "the language";
   $("try").replaceChildren(
-    el("div", {class: "box"}, [el("label", {}, [`English → ${name}`]), fwdIn, fwdOut, fwdGloss, fwdGlyphs, fwdNeed]),
+    el("div", {class: "box"}, [el("label", {}, [`English → ${name}`]), register, fwdIn, fwdOut, fwdGloss, fwdGlyphs,
+      fwdNeed]),
     el("div", {class: "box"}, [el("label", {title: "Masks: _ one letter, * any"}, [`${name} → English`]), backIn,
       backOut, backNote]),
   );
@@ -66,10 +85,11 @@ async function runForward() {
   state.tryText = fwdIn.value;
   localStorage.setItem("conlang.try", fwdIn.value);
   if (!fwdIn.value.trim()) { fwdOut.textContent = ""; fwdGloss.textContent = ""; return; }
-  /** @type {{out: string, gloss: string, glyphs: string, coined: import("./api.js").Coined[]}|null} */
-  const r = await ask("forward", {text: fwdIn.value});
+  /** @type {{out: string, gloss: string, glyphs: string, level: string, coined: import("./api.js").Coined[]}|null} */
+  const r = await ask("forward", {text: fwdIn.value, ...pair()});
   if (!r) return;
   fwdOut.textContent = r.out;
+  fwdLevel.textContent = r.level ? `level: ${r.level}` : "";
   fwdGloss.textContent = r.gloss;
   fwdGlyphs.replaceChildren(r.glyphs.startsWith("data:") ? el("img", {class: "glyphs", src: r.glyphs,
     alt: "The line in the language's script", title: "In the language's script"}) : el("span", {class: "dim"}, [r.glyphs]));
@@ -87,15 +107,16 @@ async function runForward() {
 
 async function runBack() {
   if (!backIn.value.trim()) { backOut.textContent = ""; backNote.textContent = ""; return; }
-  /** @type {{out: string, again: string, round_trip: boolean}|null} */
-  const r = await ask("back", {text: backIn.value});
+  /** @type {{out: string, again: string, level: string, round_trip: boolean}|null} */
+  const r = await ask("back", {text: backIn.value, ...pair()});
   if (!r) return;
   backOut.textContent = r.out;
   backNote.replaceChildren("Read back → ", el("span", {class: r.round_trip ? "ok" : "bad"},
-    [`${r.again} ${r.round_trip ? "✓" : "✗"}`]));
+    [`${r.again} ${r.round_trip ? "✓" : "✗"}`]), r.level ? el("span", {class: "dim"}, [`  level: ${r.level}`]) : "");
 }
 
 fwdIn.addEventListener("input", debounce(runForward, 450));
+for (const sel of [speakerSel, listenerSel]) sel.addEventListener("change", () => { backIn.dataset.auto = "1"; runForward(); });
 backIn.addEventListener("input", () => { backIn.dataset.auto = "0"; });
 backIn.addEventListener("input", debounce(runBack, 450));
 
@@ -173,13 +194,14 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "s") { e.preventDefault(); ask("save").then((r) => { if (take(/** @type {{doc: DocSummary}} */ (r))) toast("Saved"); }); }
 });
 
-onChange(() => { renderBar(); renderTry(); renderTabs(); runForward(); refreshScores(); });
+onChange(() => { renderBar(); renderTry(); renderTabs(); loadClasses().then(runForward); refreshScores(); });
 
 (async () => {
   renderTry();
   await loadLanguages();
   fwdIn.value = localStorage.getItem("conlang.try") ?? "The old king did not build the great hall.";
   const last = localStorage.getItem("conlang.last");
-  const first = state.languages.find((l) => l.path === last) ?? state.languages[0];
+  const first = state.languages.find((l) => l.path === last)
+    ?? state.languages.find((l) => l.path.endsWith("/tazhri.txt")) ?? state.languages[0];  // Tazhri has every section
   if (first) await open(first.path); else { renderBar(); renderTabs(); }
 })();

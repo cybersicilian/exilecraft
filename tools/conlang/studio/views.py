@@ -87,26 +87,45 @@ def translate_line(doc: Doc, text: str, gloss: bool = True) -> dict:
     return {"out": out, "gloss": translate(fwd, FV, text, True) if gloss else "", "coined": coined}
 
 
-def forward(doc: Doc, text: str) -> dict:
-    lines = [x for x in re.split(r"(?<=[.!?])\s+|\n+", text.strip()) if x.strip()]
+def classes(doc: Doc) -> list[str]:
+    """The culture's classes, highest rank first, for the try box's speaker and listener; [] with no culture."""
+    import speak
+    t = speak._tongue(doc.nets()[0])
+    return [k.name for k in sorted(t.culture.classes, key=lambda k: -k.rank)] if t is not None else []
+
+
+def _lines(text: str) -> list[str]:
+    return [x for x in re.split(r"(?<=[.!?])\s+|\n+", text.strip()) if x.strip()]
+
+
+def forward(doc: Doc, text: str, speaker: str = "", listener: str = "") -> dict:
+    lines = _lines(text)
     rows = [translate_line(doc, x) for x in lines]
     res = {"out": " ".join(r["out"] for r in rows), "gloss": " ".join(r["gloss"] for r in rows),
-           "coined": [c for r in rows for c in r["coined"]]}
+           "coined": [c for r in rows for c in r["coined"]], "level": ""}
+    if speaker and listener and classes(doc):  # the register the culture picks for this pair (speak.py)
+        import speak
+        s = doc.nets()[0]
+        said = [speak.say(s, x, speaker, listener) for x in lines]
+        res |= {"out": " ".join(o for o, _ in said), "level": ", ".join(sorted({lv for _, lv in said if lv})),
+                "gloss": " ".join(speak.say(s, x, speaker, listener, True)[0] for x in lines)}
     res["glyphs"] = glyphs(doc, res["out"]) if res["out"] else ""
     return res
 
 
-def back(doc: Doc, text: str) -> dict:
-    from reverse import english
+def back(doc: Doc, text: str, speaker: str = "", listener: str = "") -> dict:
+    import speak
     from translator import translate
     s, fwd, FV, rev, RV = doc.nets()
     sec = sections.get("script")
     if sec and getattr(sec.module, "looks_written", None) and sec.module.looks_written(s, text):
         text = sec.module.read(s, text)
-    lines = [x for x in re.split(r"(?<=[.!?])\s+|\n+", text.strip()) if x.strip()]
-    outs = [english(rev, RV, x) for x in lines]
-    again = [translate(fwd, FV, re.sub(r"[<>]", "", e)) for e in outs]  # <word>: one English lacks, as read
-    return {"out": " ".join(outs), "again": " ".join(again),
+    lines = _lines(text)
+    read = [speak.read(s, x) for x in lines]  # (English, level): the plain reverse network with no culture
+    outs = [e for e, _ in read]
+    plain = [re.sub(r"[<>]", "", e) for e in outs]  # <word>: one English lacks, as read
+    again = [speak.say(s, e, speaker, listener)[0] if lv else translate(fwd, FV, e) for e, (_, lv) in zip(plain, read)]
+    return {"out": " ".join(outs), "again": " ".join(again), "level": ", ".join(sorted({lv for _, lv in read if lv})),
             "round_trip": all(a.strip() == x.strip() for a, x in zip(again, lines))}
 
 

@@ -11,6 +11,19 @@ python3 tools/conlang/conlang.py studio examples/tazhri.txt --port 8800
 In the Claude desktop app's Browser pane it is the `conlang-studio` entry of `.claude/launch.json`. It needs a
 `python3` with numpy and fontTools (the script section draws the font).
 
+## Test everything in one pass
+
+Open **Tazhri** (the default: it has every section), then:
+
+1. **English → language → English:** type in the left box; the right box reads it back, with ✓ when the round trip
+   holds. The line in Tazhri's own script is drawn under the gloss. Paste script text in the right box to read it.
+2. **Speech levels (Culture):** pick 🗣 a speaker and 👂 a listener above the left box (beggar → king, king →
+   carter); the line changes level and the right box names the level it reads.
+3. **Word forms:** "The prince's hall", "the children", "mightier", "the mightiest" keep one root with an ending.
+4. **Build:** add or coin words (Words), flip a switch and watch its sample (Switches), take the network's line for an
+   example (Examples), drag a sentence into order (Structure), make a dialect (Dialects).
+5. **Modular file:** Bundle → Pack it writes the `.conlang` (one section per part) and Verify checks every hash.
+
 ## What it does
 
 - **Try box**, always on screen: English into the language (with the gloss, the line in the language's script,

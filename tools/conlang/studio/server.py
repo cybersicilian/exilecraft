@@ -70,11 +70,15 @@ def api_undo(q: dict) -> dict:
 
 
 def api_forward(q: dict) -> dict:
-    return views.forward(_doc(q), q.get("text", ""))
+    return views.forward(_doc(q), q.get("text", ""), q.get("speaker", ""), q.get("listener", ""))
 
 
 def api_back(q: dict) -> dict:
-    return views.back(_doc(q), q.get("text", ""))
+    return views.back(_doc(q), q.get("text", ""), q.get("speaker", ""), q.get("listener", ""))
+
+
+def api_classes(q: dict) -> dict:
+    return {"classes": views.classes(_doc(q))}
 
 
 def api_words(q: dict) -> dict:
