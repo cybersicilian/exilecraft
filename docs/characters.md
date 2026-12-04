@@ -225,6 +225,8 @@ Ian, 2 Dec 2026: "Species, backgrounds, traits good and bad, all need icons" (do
 row of the lists has one, and so do the names on the sheet at the right. A species' is its own head, drawn live from
 `LookKit.portrait` (`Figure.portrait`), so it can't differ from the body. Backgrounds (`background/<id>`), boons
 (`perk/<id>`) and flaws (`flaw/<id>`) are sprites from `tools/skills/skill_icons.py`, whose `--check` fails on one without.
+The Background page's origins (`origin/<id>`; Ian, 4 Dec 2026: "using chatgpt, backgrounds should have icons") are drawn
+whole, one keepsake of that life each, from the ChatGPT sheet `tools/skills/icons/whole_drafts/origins_raw.png`.
 
 Ian, 4 Dec 2026: "better facilitation of boons and flaws and organization, as well as icons (as well as racial
 traits!)". So:

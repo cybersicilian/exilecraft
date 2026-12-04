@@ -1,5 +1,5 @@
 {
- "_doc": "The boons' and flaws' whole icons (docs/sprite-style.md): each sheet's draft is <sheet>_raw.png from <sheet>_prompt.txt (ChatGPT image_gen through codex exec), fitted by tools/textures/whole_icons.py into tools/skills/icons/whole/, which skill_icons.py ships in place of the composed picture.",
+ "_doc": "The boons', flaws' and origins' whole icons (docs/sprite-style.md): each sheet's draft is <sheet>_raw.png from <sheet>_prompt.txt (ChatGPT image_gen through codex exec), fitted by tools/textures/whole_icons.py into tools/skills/icons/whole/, which skill_icons.py ships in place of the composed picture.",
  "boons": {
   "grid": [
    6,
@@ -64,6 +64,29 @@
    "flaw/jumpy",
    "flaw/queasy",
    "flaw/vertigo"
+  ]
+ },
+ "origins": {
+  "grid": [
+   5,
+   3
+  ],
+  "cells": [
+   "origin/urchin",
+   "origin/convict",
+   "origin/gentry",
+   "origin/busker",
+   "origin/novice",
+   "origin/archivist",
+   "origin/veteran",
+   "origin/deserter",
+   "origin/hillborn",
+   "origin/guild_clerk",
+   "origin/haunted",
+   "origin/local_hero",
+   "origin/courier",
+   "origin/deckhand",
+   "origin/stablehand"
   ]
  }
 }
