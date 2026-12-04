@@ -218,11 +218,13 @@ public final class PlaceDiscovery {
     private static List<PlaceSync.Mark> marks(ServerPlayer player, BlockPos pos) {
         CompoundTag all = player.getPersistentData().getCompound(LandmarkDiscovery.KEY);
         List<PlaceSync.Mark> out = new ArrayList<>();
+        // Navigation's flat bonus: up to twice as far (docs/progression/skills-niche-12.md).
+        double range = MARK_RANGE * (1 + com.cybersicilian.exile_core.skills.ExileSkills.bonus(player, "navigation.distance_found_places"));
         for (String key : all.getAllKeys()) {
             CompoundTag e = all.getCompound(key);
             int x = e.getInt("x");
             int z = e.getInt("z");
-            if (Math.abs(x - pos.getX()) <= MARK_RANGE && Math.abs(z - pos.getZ()) <= MARK_RANGE) {
+            if (Math.abs(x - pos.getX()) <= range && Math.abs(z - pos.getZ()) <= range) {
                 out.add(new PlaceSync.Mark("village".equals(e.getString("kind")) ? "village" : "landmark", x, z));
             }
         }

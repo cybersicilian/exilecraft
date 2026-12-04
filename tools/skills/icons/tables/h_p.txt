@@ -91,6 +91,10 @@ catnap=cat+zzz sleep_talk=pillow_z+speech well_rested=bed_thing+sun early_bird=p
 b:skill_needed_read=magnifier+down
 20=wolf_head+magnify 45=kiln+magnify 70=brass_gear+magnify 99=magnifier+star
 field_notes=read_book+pin tells=claw+alert weak_spot=cuirass+target appraiser=frame+coin long_look=spyglass+out
+[navigation] compass_rose
+b:distance_found_places=map+out
+20=compass_rose+pin 45=compass_rose+lock 70=compass_rose+eye 99=compass_rose+gem
+star_bearing=compass_rose+moon waymark=compass_rose+plus back_bearing=compass_rose+skull homeward=compass_rose+bed lead_the_way=compass_rose+people
 [percussive_maintenance] wrench_whack
 b:chance_thump_works=wrench_whack+up b:hurt_hand_thump=wrench_whack+hand
 20=wrench_whack+three 45=wrench_whack+target 70=wrench_whack+haste 99=wrench_whack+lock

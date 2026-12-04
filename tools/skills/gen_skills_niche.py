@@ -25,7 +25,7 @@ from importance import ranked  # noqa: E402
 ROOT = Path(__file__).resolve().parents[2]
 DOCS = [ROOT / "docs/progression" / f for f in
         ("skills-niche.md", "skills-niche-2.md", "skills-niche-3.md", "skills-niche-4.md", "skills-niche-5.md",
-         "skills-niche-6.md", "skills-niche-8.md", "skills-niche-9.md", "skills-niche-10.md", "skills-niche-11.md", "skills-niche-observation.md")]
+         "skills-niche-6.md", "skills-niche-8.md", "skills-niche-9.md", "skills-niche-10.md", "skills-niche-11.md", "skills-niche-12.md", "skills-niche-observation.md")]
 OUT = ROOT / "mods/exile-core/src/main/resources/data/exile_core/exile/skills"
 UNLOCK_LEVELS = [20, 45, 70, 99]
 NODE_LEVELS = [15, 30, 50, 70, 90]

@@ -22,7 +22,8 @@
         "last_legs",
         "running_away",
         "fasting",
-        "clumsiness"
+        "clumsiness",
+        "self_awareness"
       ]
     },
     {

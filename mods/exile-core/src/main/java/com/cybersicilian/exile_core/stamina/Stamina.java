@@ -169,6 +169,9 @@ public final class Stamina {
         boolean enough = value >= cost;
         meter.value = Math.max(0.0F, value - cost);
         meter.lastSpend = now(player);
+        if (value > 0.0F && meter.value == 0.0F && !(player instanceof FakePlayer)) {
+            com.cybersicilian.exile_core.data.ActXpTable.award(player, com.cybersicilian.exile_core.skills.Senses.WINDED, null, 0);   // Self Awareness
+        }
         if (meter.value == 0.0F && !overreaches(player)) player.setSprinting(false);
         sync(player, !enough, false);
         return enough;
@@ -255,7 +258,8 @@ public final class Stamina {
             } else if (!FlawVerbs.tight(player)
                     && now(player) - meter.lastSpend >= REGEN_DELAY_TICKS * (Characters.has(player, FlawVerbs.SHORT_BREATH) ? 2 : 1)) {
                 float food = ExileXp.of(player).calories().fraction() < LOW_CALORIES ? LOW_CALORIE_REGEN_FACTOR : 1.0F;
-                meter.value = Math.min(max, meter.value + REGEN_PER_SECOND / TICKS_PER_SECOND * food);
+                float paced = 1.0F + (float) ExileSkills.bonus(player, "self_awareness.stamina_regained");   // Self Awareness: up to +25%
+                meter.value = Math.min(max, meter.value + REGEN_PER_SECOND / TICKS_PER_SECOND * food * paced);
             }
         }
         sync(player, false, false);

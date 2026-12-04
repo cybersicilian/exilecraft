@@ -5,6 +5,8 @@ import com.cybersicilian.exile_core.body.client.BodyClient;
 import com.cybersicilian.exile_core.ledger.client.LedgerHud;
 import com.cybersicilian.exile_core.ledger.client.LedgerScreen;
 import com.cybersicilian.exile_core.ledger.client.SkillRows;
+import com.cybersicilian.exile_core.skills.Senses;
+import com.cybersicilian.exile.rules.sense.Fidelity;
 import com.cybersicilian.exile_core.ui.client.dusk.Dusk;
 import com.cybersicilian.exile_core.ui.client.dusk.DuskArt;
 import java.util.ArrayList;
@@ -43,7 +45,9 @@ import net.neoforged.neoforge.common.NeoForge;
  * The four vitals ({@link #vital}) always show, at fixed places: health and mana the tall bars, stamina and calories
  * thin lines under them, mirrored about a small diamond that turns red while a level-up draft waits. Everything else
  * shows only while it matters: thin rows ({@link #gauge}), the limb figure and sickness drops, worn gear that is nearly
- * spent ({@link HudStrip}). Readings ease toward their values. No words or numbers: exact values are the Ledger's. The
+ * spent ({@link HudStrip}). Readings ease toward their values. How finely the vitals read is Self Awareness's
+ * ({@link Fidelity}, docs/progression/skills-niche-12.md): quarters untrained, exact from 70, and at 99 a faint mark
+ * where each is heading. No words or numbers: exact values are the Ledger's. The
  * skills you're training are the exception, at the right edge ({@link SkillRows}).
  *
  * <p>Nothing shows in creative or spectator. {@link CrownLayout} holds the places.
@@ -254,9 +258,43 @@ public final class HudPlate {
             return;
         }
         x += shake(r, now);
-        float shown = ease(row.id, r.fraction(), dt), breath = r.low() ? pulse(now, 900) : 0f;
+        int sense = Senses.selfAwareness();
+        float shown = ease(row.id, Fidelity.felt(r.fraction(), sense), dt), breath = r.low() ? pulse(now, 900) : 0f;
         DuskArt.bar(g, x, y, CrownLayout.BAR_W, tall, shown, Bezel.mix(r.colour(), 0xFFE0C8, breath * 0.45f), !left);
         if (r.low()) DuskArt.box(g, x - 1, y - 1, CrownLayout.BAR_W + 2, tall + 2, DuskArt.argb(Dusk.GILT_HI, Math.round(90 + 130 * breath)));
+        float ahead = Fidelity.ahead(r.fraction(), trend(row.id, r.fraction(), now));
+        if (Fidelity.foresees(sense) && !Float.isNaN(ahead)) {
+            int n = Math.round(CrownLayout.BAR_W * ahead), mx = left ? x + n : x + CrownLayout.BAR_W - n;
+            mx = Mth.clamp(mx, x, x + CrownLayout.BAR_W - 1);
+            g.fill(mx, y - 1, mx + 1, y + tall + 1, DuskArt.argb(Dusk.GILT_HI, 150));
+        }
+    }
+
+    /** How fast a vital's true value moves, per millisecond, smoothed over a few readings a second. */
+    static final class Trend {
+        float value, perMs;
+        long at;
+    }
+
+    static final Map<ResourceLocation, Trend> TRENDS = new HashMap<>();
+    static final long TREND_MS = 250;
+
+    /** Self Awareness's Second Nature: the vital's recent change per millisecond, for the mark where it's heading. */
+    static float trend(ResourceLocation id, float f, long now) {
+        Trend t = TRENDS.get(id);
+        if (t == null) {
+            t = new Trend();
+            t.value = f;
+            t.at = now;
+            TRENDS.put(id, t);
+            return 0f;
+        }
+        if (now - t.at >= TREND_MS) {
+            t.perMs = t.perMs * 0.6f + (f - t.value) / (now - t.at) * 0.4f;
+            t.value = f;
+            t.at = now;
+        }
+        return t.perMs;
     }
 
     /** One secondary row: its glyph at the outer end, then a short line toward the middle. */

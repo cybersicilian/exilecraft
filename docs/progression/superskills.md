@@ -41,12 +41,12 @@ sees them.
 |  | Beasts | Husbandry, Hunting, Petting, Bird Feeding |
 |  | Water | Fishing |
 |  | Seasons | Storm Chasing, Allergies |
-| **Wayfarer** | Roads | Exploration, Getting Lost, Caravaneering, Spelunking |
+| **Wayfarer** | Roads | Exploration, Getting Lost, Navigation, Caravaneering, Spelunking |
 |  | Footing | Agility, Swimming, Skating, Falling, Jumping, Sneaking, Sprinting |
 |  | Passage | Riding, Helm, Gliding, Hitchhiking |
 |  | Perils | Trapfinding, Getting Ambushed |
 | **Survivor** | Camp | Bushcraft, Firemaking |
-|  | Endurance | Resilience, Last Legs, Running Away, Fasting, Clumsiness |
+|  | Endurance | Resilience, Last Legs, Running Away, Fasting, Clumsiness, Self Awareness |
 |  | Affinities | Emberskin, Shivering, Grounding, Antivenom, Corrosion, Rotproof, Spellshock, Deep Breaths, Afterglow, Under Pressure |
 |  | Rest | Napping, Insomnia, Standing Still, Recovery |
 |  | Stomach | Eating, Licking |

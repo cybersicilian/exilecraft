@@ -55,6 +55,10 @@ pick_clean=ship+hammer sort_the_scrap=cracked_gear+down jury_rig=cracked_gear+cl
 b:spit_range=melon_slice+right b:chance_spat_seed=seeds+up
 20=seeds+right 45=seeds+leaf 70=cherry+target 99=melon_slice+three
 trick_shot=seeds+loop peashooter=flute+right seed_bomb=seeds+bomb sticky_pit=cherry+slow seedstorm=melon_slice+out
+[self_awareness] inner_mirror
+b:stamina_regained=inner_mirror+wind
+20=inner_mirror+two 45=inner_mirror+three 70=inner_mirror+check 99=inner_mirror+clock
+gut_feeling=bread+alert pins_and_needles=inner_mirror+spark steady_breathing=lungs+loop body_clock=inner_mirror+sun last_reserves=lungs+burst
 [sentinel] tower_shield
 b:armor_efficiency=cuirass+up b:block=tower_shield+up
 20=crossed_swords+shield 45=round_shield+loop 70=tower_shield+haste
