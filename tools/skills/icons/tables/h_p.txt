@@ -87,6 +87,10 @@ campfire_song=campfire_lit+note serenade=window+note encore=lute+loop perfect_pi
 b:limb_healing_asleep=arm+zzz b:calories_burned_overnight=pillow_z+food
 20=chair+zzz 45=pillow_z+question 70=pillow_z+shield 99=pillow_z+target
 catnap=cat+zzz sleep_talk=pillow_z+speech well_rested=bed_thing+sun early_bird=pillow_z+alert dream_walk=ghost+zzz
+[observation] magnifier
+b:skill_needed_read=magnifier+down
+20=wolf_head+magnify 45=kiln+magnify 70=brass_gear+magnify 99=magnifier+star
+field_notes=read_book+pin tells=claw+alert weak_spot=cuirass+target appraiser=frame+coin long_look=spyglass+out
 [percussive_maintenance] wrench_whack
 b:chance_thump_works=wrench_whack+up b:hurt_hand_thump=wrench_whack+hand
 20=wrench_whack+three 45=wrench_whack+target 70=wrench_whack+haste 99=wrench_whack+lock

@@ -497,7 +497,8 @@ The agents' defaults under Ian's direction. Each is applied in `docs/gemcutting-
     missions, atlas, the meteorite impact log the tracking antenna fills, which nothing else shows), crafted with
     platinum and a basic circuit, still not handed out on join; its Wiki and Blueprints apps are guide content the fork
     removes (#707). **Ruled by Ian, 2026-11-29: "Keep Jade on."** Jade's look-at readout stays on at every act, an
-    out-of-character reference like EMI; it is not tied to the Neural Visor.
+    out-of-character reference like EMI; it is not tied to the Neural Visor. *Superseded 2026-12-03:* the panel now reads your skills
+    ("The look-at panel reads your skills", below; docs/look-at-panel.md).
 
 ## magic
 
@@ -6968,3 +6969,20 @@ working their own stations: #2155.
 Defaults: a townsperson teaches their trade's skill in a talk-box lesson when at least 5 levels above you; a lesson
 gives 25 XP at a ten-level gap, scaling to 75 at 30; it costs 2 copper a level of the teacher times the price level,
 paid into the teacher's own purse; one lesson a teacher a day for each player.
+
+## The look-at panel reads your skills (2026-12-03)
+
+docs/look-at-panel.md. Ian: "Let's reflavor Jade to show information with the proper informational skill (or Creative
+mode). Some information should always show, with question marks in place of what's known." Replaces "Keep Jade on"
+(2026-11-29, under UI).
+
+- **Ian's calls (question cards, 2026-12-03):** add Observation "to supplement other skills and to catch everything
+  else"; the name always shows; the mod's name is hidden in Survival and shown in Creative; an unread line shows its
+  icon, a muted ? and the icon of the skill that would read it. The panel takes the Dusk look ("re-aestheticized to
+  match with the rest of the game").
+- **By default:** "supplement" is read as a second road on every line, at a higher level than the trade skills (20
+  plain, 45 workings, 70 machines and magic), not a rough reading of lines the trade skill reads in full; any one listed
+  skill reads a line; Observation reads unclaimed lines from 5 and every skill line at 99, and its bonus takes up to 30%
+  off every level; it trains on the first look at each kind of block or creature (20 XP, 1,024 kinds); the server
+  decides what is read and sends a bit per line, so skill levels stay on the server; the table ships in the jar, not as
+  data a pack could override. Perk verbs and a second XP source are #2143.

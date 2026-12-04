@@ -72,6 +72,7 @@
   "exile_core:preserve": { "skill": "preserving", "xp": 2, "per_level": 0.5 },
   "exile_core:rummage": { "skill": "rummaging", "xp": 4 },
   "exile_core:photo": { "skill": "photography", "xp": 2, "per_level": 4 },
+  "exile_core:look": { "skill": "observation", "xp": 20 },
   "exile_core:train_stop": { "skill": "logistics", "xp": 3 },
   "exile_core:caravan": { "skill": "caravaneering", "xp": 12 },
   "exile_core:program": { "skill": "programming", "xp": 6 },

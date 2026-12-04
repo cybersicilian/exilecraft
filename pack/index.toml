@@ -302,7 +302,7 @@ hash = "1673b1e9ca60de26cb0c6c246e7d9a37819469f3e0e56bbc4137b15d0b50dcb7"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "172dabf19212e8b551158e7e72ca1833c41427c372cf13ec315c10ed1a825d77"
+hash = "c1b3c8a9eabc1756673eea9d77308d19378658ce0ec9caa23bf00576961d78e7"
 
 [[files]]
 file = "config/defaultoptions/options.txt"
@@ -478,7 +478,7 @@ hash = "ad90b5d685d49db989113e2481789e71a1bd0a277ab9cf5f9f86353974bb918d"
 
 [[files]]
 file = "config/jade/jade.json"
-hash = "d950de5d78666abe99201c355915908b4d419d2a1615cf965834e76deab17edb"
+hash = "6a07113fcc2396926c856189a6c414686faf2900966d0d779e2934dd49d4f647"
 
 [[files]]
 file = "config/legendary_monsters-common.toml"
