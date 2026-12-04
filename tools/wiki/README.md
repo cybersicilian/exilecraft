@@ -29,6 +29,13 @@ Every form of one material (ore, deepslate ore, raw, raw block, crushed, dust, s
 
 A page made from data merges with a design-document row of the same name (case, "the" and apostrophes ignored), so a boss that exists in code keeps its design notes.
 
+## Hands-on guides
+
+`guides/*.md` are the "By hand" guides (knapping, clay forming, pit kiln, fire, casting, forging, stockpiles, cauldron). The first line is the title, a `>` line the blurb; the rest is Markdown with placeholders filled from Exile data at build time:
+`{{item:ns:id}}` an item link, `{{recipes:<type>}}` every recipe of that type (knapping and clay forming draw as pattern and voxel galleries), `{{figure:knap|clay|kiln|fire|cast|forge|stockpile|cauldron}}` a drawn figure, `{{fuel}}`, `{{stockpiles}}`, `{{stones}}`, `{{map:<base>}}`, `{{maps}}`, `{{firestages}}`, `{{grades}}`, and the numbers `{{kilnfuel}}`, `{{campfiremax}}`, `{{ropeper}}`, `{{percell}}`. `read_hands_on()` turns `exile/knapping`, `clay_forming`, `kiln_firing`, `crucible_melting` and `mould_casting` into recipes, so every item page shows them too.
+
+Ledger rows reach readers through `ledger_public()`: how to get it (gate), where it is made (station, linked with its icon), the skill and level, and what replaced it. Change, mechanism, family and dev notes stay out; `player_text()` keeps only the note sentences that read as game facts.
+
 ## Build
 
 ```

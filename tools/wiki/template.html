@@ -1,4 +1,7 @@
 <title>Starfall Wiki</title>
+<link rel="icon" type="image/png" sizes="64x64" href="__FAVICON__">
+<link rel="apple-touch-icon" href="__FAVICON__">
+<meta name="theme-color" content="#2a2118">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -231,6 +234,42 @@ details.rg summary { cursor: pointer; color: var(--ink-faint); font-size: .85em;
   .nb-row > b { text-align: left; }
   .hero h1 { font-size: var(--step-3); }
 }
+
+/* ---- hands-on crafting: knapping slabs, clay voxels, figures */
+.knap { display: grid; grid-template-columns: repeat(8, 9px); gap: 1px; padding: 3px; background: var(--slot-edge); border-radius: 2px; }
+.knap.big { grid-template-columns: repeat(8, 17px); gap: 2px; padding: 5px; }
+.knap i { aspect-ratio: 1; display: block; }
+.knap i.k { background: linear-gradient(135deg, #8a8a92, #5e5e66); box-shadow: inset 1px 1px 0 rgba(255,255,255,.25), inset -1px -1px 0 rgba(0,0,0,.3); }
+.knap i.x { background: rgba(0,0,0,.35); }
+.vox { image-rendering: auto; }
+.flame { width: 16px; height: 22px; flex: none; background: linear-gradient(#f8e08a, #f0a040 45%, #e0703a); clip-path: polygon(50% 0, 80% 35%, 100% 70%, 80% 100%, 20% 100%, 0 70%, 20% 35%); }
+.slot .drop { width: 60%; height: 70%; background: var(--fc); clip-path: polygon(50% 0, 85% 50%, 85% 75%, 50% 100%, 15% 75%, 15% 50%); box-shadow: inset -3px -3px 0 rgba(0,0,0,.25); margin: auto; }
+.hgal { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; margin: 12px 0 18px; }
+.htile { margin: 0; padding: 12px; background: var(--slot); border: 2px solid var(--slot-edge); border-radius: 4px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.htile figcaption { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: var(--step--1); text-align: center; color: var(--bar-ink); }
+.htile figcaption a { color: var(--bar-ink); }
+.htile .sub { color: var(--bar-soft); }
+.gfigure { margin: 14px 0 20px; }
+.gf-in { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; padding: 18px; background: var(--slot); border: 2px solid var(--slot-edge); border-radius: 6px; box-shadow: inset 0 2px 0 rgba(255,255,255,.08), inset 0 -2px 0 rgba(0,0,0,.2); }
+.gfigure figcaption { font-size: var(--step--1); color: var(--ink-soft); margin-top: 6px; text-align: center; font-style: italic; }
+.gsvg { max-width: 100%; height: auto; }
+.gfigure.wide .gsvg { width: 640px; }
+.gsvg .gl { font: 500 11px var(--f-body); fill: var(--bar-ink); }
+.gsvg .gline { stroke: var(--bar-soft); stroke-width: 1; fill: none; stroke-dasharray: 2 2; }
+.gsvg .grope { stroke: #d9c48a; stroke-width: 3; fill: none; stroke-dasharray: 6 3; }
+.gsvg .gmap { fill: #2c5a7a; stroke: #a07a32; stroke-width: 4; }
+.gsvg .gring { fill: none; stroke: rgba(248,235,189,.18); stroke-width: 1; }
+.tool { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.tool small { color: var(--bar-ink); font-size: var(--step--1); }
+.gmapw { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.glegend { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; font-size: var(--step--1); color: var(--bar-ink); }
+.glegend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+.grades { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; max-width: 420px; margin: 10px 0 16px; }
+.grades i { height: 14px; border-radius: 2px; background: color-mix(in srgb, var(--brass-hi) calc(var(--g) * 20%), var(--slot-in)); }
+.grades span { grid-column: span 2; font-size: var(--step--1); color: var(--ink-soft); }
+.grades span:last-child { grid-column: 4 / span 2; text-align: right; }
+.ib td .lv { display: inline-block; min-width: 1.6em; padding: 0 .35em; margin-left: 4px; border-radius: 3px; background: var(--brass-lo); color: var(--bar-ink); font: 600 .8em var(--f-mono); text-align: center; }
+.body blockquote { border-left: 3px solid var(--brass); background: var(--panel-2); margin: 14px 0; padding: 8px 14px; color: var(--ink-soft); }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
 
@@ -366,6 +405,14 @@ function glyph(title, k) {
   const ini = String(title || "?").replace(/^the /i, "").split(/\s+/).slice(0, 2).map(w => w[0] || "").join("").toUpperCase();
   return `<span class="glyph k-${esc(k || "item")}">${esc(ini)}</span>`;
 }
+const METAL = { copper: "#d0784a", tin: "#c9ccd1", iron: "#c9a594", gold: "#f2c84b", silver: "#dfe6ea", bronze: "#c88a45", lead: "#7d7f9a", zinc: "#b7c9c2", nickel: "#cfc79a", brass: "#e0b65a" };
+function fluidSlot(fl, n, cls = "") {
+  const sp = (W.fsp || {})[fl];
+  if (sp) return slotHTML(sp, W.fluids[fl] || fl, "potion", n ? n + " mB" : "", cls);
+  const name = (W.fluids[fl] || fl).toLowerCase(), m = Object.keys(METAL).find(k => name.includes(k));
+  const c = m ? METAL[m] : /lava|molten|blaze/.test(name) ? "#e0703a" : "#5b8fc9";
+  return `<span class="slot ${cls}"><span class="drop" style="--fc:${c}"></span>${n ? `<span class="n">${esc(n)}</span>` : ""}</span>`;
+}
 function slotHTML(sp, title, k, n, cls = "") {
   const id = "s" + Math.random().toString(36).slice(2, 9);
   if (sp) queueMicrotask(() => spriteURL(sp).then(u => { const el = document.getElementById(id); if (el && u) { const k = el.querySelector(".n"); el.innerHTML = `<img alt="" src="${u}">` + (k ? k.outerHTML : ""); } }));
@@ -424,21 +471,23 @@ function hydrate(root) {
   });
 }
 function slotFor(s) {
-  if (s.fl) return `<span class="il">${slotHTML(null, W.fluids[s.fl] || s.fl, "potion")}<span>${esc(W.fluids[s.fl] || s.fl)}</span>${s.n ? ` <span class="c">${esc(s.n)} mB</span>` : ""}</span>`;
+  if (s.fl) return `<span class="il">${fluidSlot(s.fl)}<span>${esc(W.fluids[s.fl] || s.fl)}</span>${s.n ? ` <span class="c">${esc(s.n)} mB</span>` : ""}</span>`;
   if (s.tag) return tagLink(s.tag, s.n, s.o);
   if ((s.o || []).length > 1) return tagLink("", s.n, s.o);
   return s.o && s.o[0] ? itemLink(s.o[0], s.n) : "?";
 }
 
 /* ------------------------------------------------ pieces */
+const HAND_ST = { "Knapping": "guide-knapping", "Clay forming": "guide-clay-forming", "Pit kiln": "guide-pit-kiln", "Crucible": "guide-casting", "Clay mould": "guide-casting" };
 function stationLink(name) {
+  if (HAND_ST[name] && BYSLUG.get(HAND_ST[name])) return `<a href="#${HAND_ST[name]}">${esc(name)}</a><div class="sub">By hand</div>`;
   const p = BYTITLE.get(String(name).toLowerCase()) || BYTITLE.get(String(name).replace(/^(Oritech|Create|Core) /, "").toLowerCase());
   return p ? `<a href="#${p.s}">${esc(name)}</a>` : esc(name);
 }
 function uiSlot(s, big) {
   // one slot of a crafting UI: sprite, count, hover name, link, and cycling for tags
   if (!s) return `<span class="slot${big ? " big" : ""}"></span>`;
-  if (s.fl) { const n = W.fluids[s.fl] || s.fl; return `<span class="slot${big ? " big" : ""}" title="${esc(n)}${s.n ? " · " + esc(s.n) + " mB" : ""}">${glyph(n, "potion")}</span>`; }
+  if (s.fl) { const n = W.fluids[s.fl] || s.fl; return `<span title="${esc(n)}${s.n ? " · " + esc(s.n) + " mB" : ""}">${fluidSlot(s.fl, s.n, big ? "big" : "")}</span>`; }
   const mem = s.o || [];
   const inf = mem[0] ? itemInfo(mem[0]) : { t: s.tag || "?", k: "item" };
   const id = "g" + Math.random().toString(36).slice(2, 9);
@@ -447,9 +496,37 @@ function uiSlot(s, big) {
   const inner = slotHTML(inf.sp, inf.t, inf.k, s.n, big ? "big" : "");
   return inf.s && mem.length === 1 ? `<a class="gs" id="${id}" href="#${inf.s}" title="${esc(label)}">${inner}</a>` : `<span class="gs il" id="${id}" title="${esc(label)}">${inner}</span>`;
 }
+function knapGrid(pat, big) {
+  const cells = pat.join("").split("").map(c => `<i class="${c === "#" ? "k" : "x"}"></i>`).join("");
+  return `<div class="knap${big ? " big" : ""}" role="img" aria-label="Knapping pattern">${cells}</div>`;
+}
+function clayCanvas(layers, size = 132) {
+  const id = "v" + Math.random().toString(36).slice(2, 9);
+  queueMicrotask(() => { const c = document.getElementById(id); if (c) drawVoxels(c, layers); });
+  return `<canvas class="vox" id="${id}" width="${size * 2}" height="${size * 2}" style="width:${size}px;height:${size}px" role="img" aria-label="Clay shape, ${layers.length} layers"></canvas>`;
+}
+function drawVoxels(c, layers, col = ["#b9bdcc", "#9095a8", "#767b8f"]) {
+  const x = c.getContext("2d"), H = layers.length, D = layers[0].length, Wd = layers[0][0].length;
+  const filled = (l, z, xx) => l >= 0 && l < H && z >= 0 && z < D && xx >= 0 && xx < Wd && layers[l][z][xx] === "#";
+  const s = Math.min(c.width / (Wd + D), c.height / ((Wd + D) / 2 + H) ) * .98;
+  const ox = c.width / 2, oy = (c.height - ((Wd + D) / 2 + H) * s) / 2 + H * s;
+  const P = (xx, y, z) => [ox + (xx - z) * s, oy + (xx + z) * s / 2 - y * s];
+  const poly = (pts, fill) => { x.beginPath(); pts.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.closePath(); x.fillStyle = fill; x.fill(); x.strokeStyle = "rgba(40,36,50,.35)"; x.lineWidth = 1; x.stroke(); };
+  for (let l = 0; l < H; l++) for (let sum = 0; sum <= Wd + D - 2; sum++) for (let xx = 0; xx < Wd; xx++) {
+    const z = sum - xx; if (z < 0 || z >= D || !filled(l, z, xx)) continue;
+    if (!filled(l + 1, z, xx)) poly([P(xx, l + 1, z), P(xx + 1, l + 1, z), P(xx + 1, l + 1, z + 1), P(xx, l + 1, z + 1)], col[0]);
+    if (!filled(l, z + 1, xx)) poly([P(xx, l + 1, z + 1), P(xx + 1, l + 1, z + 1), P(xx + 1, l, z + 1), P(xx, l, z + 1)], col[1]);
+    if (!filled(l, z, xx + 1)) poly([P(xx + 1, l + 1, z), P(xx + 1, l + 1, z + 1), P(xx + 1, l, z + 1), P(xx + 1, l, z)], col[2]);
+  }
+}
 function craftUI(r) {
   const outs = r.out.map(o => uiSlot(o, true)).join("");
   const arrow = `<span class="arrow" aria-hidden="true"></span>`;
+  const mat = r.out[0] && r.out[0].mat ? `<div class="sub">${esc(r.out[0].mat)}</div>` : "";
+  if (r.kn) return `<div class="cui">${uiSlot(r.in[0])}${knapGrid(r.kn)}${arrow}<div class="couts">${outs}</div></div>`;
+  if (r.cl) return `<div class="cui">${uiSlot(r.in[0])}${clayCanvas(r.cl, 96)}${arrow}<div class="couts">${outs}</div></div><div class="sub">${r.cl.length} layers, built bottom first</div>`;
+  if (r.fuel) return `<div class="cui"><div class="cins">${r.in.map(x => uiSlot(x)).join("")}</div><span class="flame" aria-hidden="true"></span>${arrow}<div class="couts">${outs}</div></div><div class="sub">Needs ${Number(r.fuel).toLocaleString()} fuel energy</div>`;
+  if (mat) return `<div class="cui"><div class="cins">${r.in.map(x => uiSlot(x)).join("")}</div>${arrow}<div class="couts">${outs}</div></div>${mat}`;
   if (r.g) {
     const h = r.g.length, w = Math.max(...r.g.map(row => row.length));
     const isTable = /crafting grid/i.test(r.st);
@@ -468,7 +545,7 @@ function recipeTable(ids, title) {
     const r = W.recipes[i];
     const outs = r.out.map(slotFor).join("<br>");
     const names = `<div class="ings">${r.in.map(slotFor).join("")}</div>`;
-    return `<tr><td>${outs}</td><td>${craftUI(r)}<details class="rg"><summary>Ingredients</summary>${names}</details></td><td class="st">${stationLink(r.st)}${r.time ? `<div class="sub">${esc(r.time)}${/s$/.test(r.time) ? "" : " ticks"}</div>` : ""}</td></tr>`;
+    return `<tr><td>${outs}</td><td>${craftUI(r)}<details class="rg"><summary>Ingredients</summary>${names}</details></td><td class="st">${stationLink(r.st)}${r.time ? `<div class="sub">${esc(r.time)}${/[a-z]$/.test(r.time) ? "" : " ticks"}</div>` : ""}</td></tr>`;
   }).join("");
   const more = ids.length > 120 ? `<p class="note">Showing 120 of ${ids.length} recipes.</p>` : "";
   return `<h2>${esc(title)}</h2><div class="tw"><table class="wt recipes"><thead><tr><th>Result</th><th>Recipe</th><th>Station</th></tr></thead><tbody>${rows}</tbody></table></div>${more}`;
@@ -490,7 +567,6 @@ function infobox(p) {
   row("Type", esc(p.sub ? `${ONE[p.k] || p.k} · ${p.sub}` : (ONE[p.k] || p.k)));
   if (p.m && W.mods[p.m]) row("Mod", modLink(p.m));
   if (p.a !== undefined && p.a !== null && p.k !== "act") row("Act", actLink(p.a));
-  if (p.led && p.led.gate) row("Gate", esc(p.led.gate));
   for (const [k, v] of p.ib || []) if (!(k === "Act" && p.a !== undefined)) row(k, v);
   if (p.food) {
     grp("Nutrition");
@@ -518,14 +594,12 @@ function infobox(p) {
   }
   if (p.mxp) { grp("Exile Core"); for (const [k, v] of Object.entries(p.mxp)) row(cap(k) + " XP", esc(v)); }
   if (p.led) {
-    grp("Progression ledger");
-    const L = p.led, lab = { change: "Change", mechanism: "How", station: "Made at", skill: "Skill", level: "Skill level", replaced_by: "Replaced by", notes: "Notes", family: "Ledger family" };
-    for (const k of ["change", "mechanism", "station", "skill", "level", "replaced_by", "notes", "family"]) if (L[k]) {
-      let v = esc(L[k]);
-      if (k === "replaced_by" && /^[a-z0-9_]+:[a-z0-9_/]+$/.test(L[k])) v = itemLink(L[k]);
-      if (k === "skill") { const sp = BYTITLE.get(L[k].toLowerCase()); if (sp) v = `<a href="#${sp.s}">${esc(sp.t)}</a>`; }
-      row(lab[k], v);
-    }
+    const L = p.led;
+    grp("Progression");
+    if (L.gate) row("How to get", esc(L.gate));
+    if (L.station) row("Made at", L.station);
+    if (L.skill) { const sp = BYTITLE.get(L.skill.toLowerCase()); row("Requires", `${sp ? `<a href="#${sp.s}">${esc(sp.t)}</a>` : esc(L.skill)}${L.level ? ` <span class="lv">${esc(L.level)}</span>` : ""}`); }
+    if (L.replaced_by) row("Replaced by", itemLink(L.replaced_by));
   }
   const id = p.id ? `<div class="id">${esc(p.id)}</div>` : "";
   return `<aside class="ib"><div class="ib-h">${esc(p.t)}</div><div class="ib-img">${img}</div><table>${rows.join("")}</table>${id}</aside>`;
@@ -653,7 +727,7 @@ function viewGuide(g) {
   let h = `<div class="crumbs"><a href="#main">Starfall Wiki</a> › Guides</div><h1>${esc(g.t)}</h1><div class="body">`;
   if (g.gen === "progression" || g.gen === "start") h += progressionTable(g.gen === "start");
   h += g.html + `</div>`;
-  h += `<details class="navbox" open><summary>Guides</summary><div class="nb-row"><b>${g.grp ? "Ledger notes" : "Guides"}</b><div>${W.guides.filter(x => (x.grp || "") === (g.grp || "")).map(x => `<a href="#${x.s}"${x.s === g.s ? ' class="cur"' : ""}>${esc(x.t)}</a>`).join("")}</div></div></details>`;
+  h += `<details class="navbox" open><summary>Guides</summary><div class="nb-row"><b>${g.grp === "hands" ? "By hand" : g.grp ? "Ledger notes" : "Guides"}</b><div>${W.guides.filter(x => (x.grp || "") === (g.grp || "")).map(x => `<a href="#${x.s}"${x.s === g.s ? ' class="cur"' : ""}>${esc(x.t)}</a>`).join("")}</div></div></details>`;
   return h;
 }
 function progressionTable(startOnly) {
@@ -687,6 +761,7 @@ function viewMain() {
   h += `<section class="box"><h2>Browse</h2><div class="in"><div class="tiles">${BROWSE.filter(k => cnt(k)).map(k => `<a class="tile" href="#${catSlug(TYPE[k])}">${esc(TYPE[k])}<span>${cnt(k)}</span></a>`).join("")}</div></div></section>`;
   h += `<section class="box"><h2>Bosses</h2><div class="in">${cards(bosses, p => p.a !== undefined ? "Act " + p.a : "")}</div></section>`;
   h += `</div><div style="display:grid;gap:18px;align-content:start;min-width:0">`;
+  if (W.guides.some(g => g.grp === "hands")) h += `<section class="box"><h2>By hand: Act 0 crafts</h2><div class="in guides">${W.guides.filter(g => g.grp === "hands").map(g => `<a href="#${g.s}">${esc(g.t)}<small>${esc(g.blurb)}</small></a>`).join("")}</div></section>`;
   h += `<section class="box"><h2>Guides</h2><div class="in guides">${W.guides.filter(g => !g.grp).map(g => `<a href="#${g.s}">${esc(g.t)}<small>${esc(g.blurb)}</small></a>`).join("")}</div></section>`;
   if (qp) h += `<section class="box"><h2>Overheard</h2><div class="in"><p class="quote">“${esc(qt)}”</p><div>The <a href="#${qp.s}">${esc(qp.t)}</a></div></div></section>`;
   h += `<section class="box"><h2>About this wiki</h2><div class="in meta"><p>Pages regenerate from the repository whenever content changes, so they never drift from the game. Planned content comes from the <a href="${esc(m.design_doc)}" target="_blank" rel="noopener">design document</a>; the long-form version is <a href="${esc(m.compendium)}" target="_blank" rel="noopener">The Artificer's Compendium</a>; art is reviewed in the <a href="${esc(m.gallery)}" target="_blank" rel="noopener">Art Gallery</a>.</p>
@@ -743,9 +818,164 @@ function rail(cur) {
   const a = (href, t, n) => `<a href="#${href}"${href === cur ? ' class="on"' : ""}>${esc(t)}${n !== undefined ? `<span>${n}</span>` : ""}</a>`;
   $("#rail").innerHTML = `<h4>Wiki</h4>${a("main", "Main page")}${W.guides.slice(0, 4).map(g => a(g.s, g.t)).join("")}
   <h4>Browse</h4>${BROWSE.filter(k => cnt(k)).map(k => a(catSlug(TYPE[k]), TYPE[k], cnt(k))).join("")}
+  ${W.guides.some(g => g.grp === "hands") ? `<h4>By hand</h4>${W.guides.filter(g => g.grp === "hands").map(g => a(g.s, g.t)).join("")}` : ""}
   <h4>More guides</h4>${W.guides.filter(g => !g.grp).slice(4).map(g => a(g.s, g.t)).join("")}
   ${W.guides.some(g => g.grp === "ledger") ? `<h4>Progression ledger</h4>${W.guides.filter(g => g.grp === "ledger").map(g => a(g.s, g.t)).join("")}` : ""}
   <h4>Tools</h4>${a("random", "Random page")}${a("all", "All categories")}`;
+}
+
+/* ------------------------------------------------ hands-on guides: galleries, figures and widgets */
+function guideWidgets(root) {
+  root.querySelectorAll(".grec").forEach(el => {
+    const ty = el.dataset.ty, ids = W.recipes.map((r, i) => r.ty === ty ? i : -1).filter(i => i >= 0);
+    if (ty === "exile_tinkers:knapping" || ty === "exile_core:clay_forming") el.outerHTML = handGallery(ids);
+    else el.outerHTML = recipeTable(ids, "").replace(/^<h2><\/h2>/, "");
+  });
+  root.querySelectorAll(".gfig").forEach(el => { el.outerHTML = figure(el.dataset.fig); });
+  root.querySelectorAll(".gw").forEach(el => { el.outerHTML = widget(el.dataset.w, el.dataset.a); });
+}
+function handGallery(ids) {
+  return `<div class="hgal">${ids.map(i => {
+    const r = W.recipes[i], o = r.out[0], id = (o.o || [])[0], inf = itemInfo(id);
+    const art = r.kn ? knapGrid(r.kn, true) : clayCanvas(r.cl, 150);
+    const need = r.cl ? `<span class="sub">${r.in[0].n} clay ball${r.in[0].n > 1 ? "s" : ""} · ${r.cl.length} layer${r.cl.length > 1 ? "s" : ""}</span>` : "";
+    const nm = r.nm && r.nm.toLowerCase() !== inf.t.toLowerCase() ? `<b>${esc(r.nm)}</b>` : "";
+    return `<figure class="htile">${art}<figcaption>${nm}${itemLink(id, o.n)}${need}</figcaption></figure>`;
+  }).join("")}</div>`;
+}
+const recOf = ty => W.recipes.find(r => r.ty === ty);
+function figBox(inner, cap, cls = "") { return `<figure class="gfigure ${cls}"><div class="gf-in">${inner}</div>${cap ? `<figcaption>${cap}</figcaption>` : ""}</figure>`; }
+function figure(k) {
+  const arrow = `<span class="arrow" aria-hidden="true"></span>`;
+  if (k === "knap") {
+    const r = W.recipes.find(r => r.kn && /axe/.test((r.out[0].o || [""])[0])) || recOf("exile_tinkers:knapping");
+    if (!r) return "";
+    return figBox(`${uiSlot({ o: ["minecraft:flint"] }, true)}${knapGrid(r.kn, true)}${arrow}${uiSlot(r.out[0], true)}`, "An axe head struck from flint. The light cells are the head; strike every dark cell away.");
+  }
+  if (k === "clay") {
+    const r = W.recipes.find(r => r.cl && /crock/.test((r.out[0].o || [""])[0])) || recOf("exile_core:clay_forming");
+    if (!r) return "";
+    return figBox(`${uiSlot(r.in[0], true)}${clayCanvas(r.cl, 190)}${arrow}${uiSlot(r.out[0], true)}`, `An unfired crock: ${r.cl.length} layers of clay, built from the bottom up.`);
+  }
+  if (k === "kiln") return figBox(kilnSVG(), "A pit kiln in section: pieces set on the floor, kindling and fuel packed over them, lined on every side.", "wide");
+  if (k === "fire") return figBox(fireSVG(), "A campfire burns down through its stages. Feed it before it dies.", "wide");
+  if (k === "cast") {
+    const pour = W.recipes.find(r => r.ty === "exile_core:mould_casting" && /pick/.test((r.out[0].o || [""])[0])) || recOf("exile_core:mould_casting");
+    if (!pour) return "";
+    const fl = pour.in.find(x => x.fl);
+    return figBox(`${uiSlot((W.recipes.find(r => r.ty === "exile_core:crucible" && (r.in[0].o || []).length) || {in: [{o: ["minecraft:raw_copper"]}]}).in[0], true)}${arrow}${uiSlot({ o: ["exile_core:crucible"] }, true)}${arrow}${uiSlot(fl, true)}${arrow}${uiSlot(pour.in[0], true)}${arrow}${uiSlot(pour.out[0], true)}`, `Copper melted in a crucible over a fire, then ${fl.n} mB poured into a pick head mould.`);
+  }
+  if (k === "forge") return figBox(forgeSVG(), "Hammer moves push the work bar toward the target. Land on it cleanly and the part grades higher.", "wide");
+  if (k === "stockpile") return figBox(stockSVG(), "Four stick posts roped into a rectangle. Everything set down inside is stored and counted.", "wide");
+  if (k === "cauldron") return figBox(["exile_core:clay_cauldron", "exile_core:mortar_and_pestle", "exile_core:paddle", "exile_core:ladle", "exile_core:bellows"].map(i => `<span class="tool">${uiSlot({ o: [i] }, true)}<small>${esc(itemInfo(i).t)}</small></span>`).join(""), "The alchemist's rig: a cauldron over a fire, and the tools that steer the brew.");
+  return "";
+}
+function widget(k, a) {
+  if (k === "map") return figBox(mapSVG(a, 420), "", "wide");
+  if (k === "maps") {
+    const M = (W.hands || {}).maps || {};
+    const rows = Object.entries(M).sort((x, y) => (x[1].act || 0) - (y[1].act || 0)).map(([b, m]) => {
+      const kinds = {}; for (const n of m.nodes) kinds[n.kind] = (kinds[n.kind] || 0) + 1;
+      return `<tr><td><b>${esc(cap(b))}</b></td><td>${actLink(m.act)}</td><td class="num">${m.nodes.length}</td><td>${Object.entries(kinds).map(([k, v]) => `${v} ${esc(k)}${v > 1 ? "s" : ""}`).join(", ")}</td></tr>`;
+    }).join("");
+    return `<div class="tw"><table class="wt"><thead><tr><th>Base</th><th>From</th><th>Effects</th><th>Kinds</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  }
+  if (k === "firestages") return `<div class="tw"><table class="wt"><thead><tr><th>Stage</th><th>What it means</th></tr></thead><tbody>${[
+    ["Cold", "Laid but not lit. Draw a bow drill on it."], ["Roaring", "Well fed. It can't take more for now."], ["Steady", "Burning well."],
+    ["Low embers", "Running low. Lay on more fuel soon."], ["Dying", "Feed it now or it goes out."], ["Burnt out", "Out. Lay fuel and light it again."], ["Doused", "Put out by rain or water."]
+  ].map(([a, b]) => `<tr><td><b>${a}</b></td><td>${b}</td></tr>`).join("")}</tbody></table></div>`;
+  if (k === "grades") return `<div class="grades" role="img" aria-label="Five quality grades from Rough to Masterwork">${[1, 2, 3, 4, 5].map(i => `<i style="--g:${i}"></i>`).join("")}<span>Rough</span><span>Masterwork</span></div>`;
+  return "";
+}
+function svgWrap(w, h, body, label) { return `<svg class="gsvg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${esc(label)}" shape-rendering="crispEdges">${body}</svg>`; }
+const R = (x, y, w, h, c, extra = "") => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" ${extra}/>`;
+const T = (x, y, t, anchor = "start") => `<text x="${x}" y="${y}" text-anchor="${anchor}" class="gl">${esc(t)}</text>`;
+function flame(cx, base, size) {
+  if (size <= 0) return "";
+  const s = size;
+  return R(cx - 3 * s, base - 4 * s, 6 * s, 4 * s, "#e0703a") + R(cx - 2 * s, base - 7 * s, 4 * s, 3 * s, "#f0a040") + R(cx - 1 * s, base - 9 * s, 2 * s, 2 * s, "#f8e08a");
+}
+function kilnSVG() {
+  let b = "";
+  const u = 12, X = 40, Y = 40;
+  for (let i = 0; i < 26; i++) for (let j = 0; j < 9; j++) { // ground
+    const top = j === 0, pit = i >= 7 && i <= 18 && j <= 5, lining = (i === 6 || i === 19) && j <= 6 || (j === 6 && i >= 6 && i <= 19);
+    if (pit) continue;
+    b += R(X + i * u - 40, Y + 40 + j * u, u, u, lining ? (j % 2 ? "#8f8f96" : "#7d7d85") : top ? "#6f9a4a" : ((i + j) % 3 ? "#7a5a3c" : "#6d5034"));
+  }
+  const fx = X + 7 * u - 40, fy = Y + 40;
+  // pieces on the floor
+  [[1, "#b5795a"], [4, "#a86c4f"], [7, "#b5795a"], [9.5, "#9e6448"]].forEach(([i, c], n) => { b += R(fx + i * u, fy + 3.5 * u, 2 * u, 2.5 * u, c) + R(fx + i * u + 3, fy + 3.5 * u - 4, 2 * u - 6, 4, c); });
+  // kindling, sticks, fuel
+  b += R(fx, fy + 2.5 * u, 12 * u, u, "#c9b45a") + R(fx, fy + 3 * u, 12 * u, 4, "#a89442");
+  for (let i = 0; i < 12; i++) b += R(fx + i * u + 2, fy + 1.5 * u + (i % 2) * 4, u - 4, 4, "#8a5a30");
+  b += R(fx, fy + .5 * u, 12 * u, u, "#3a2e2a");
+  for (let i = 0; i < 12; i += 2) b += R(fx + i * u + 3, fy + .5 * u + 3, 6, 6, "#c2563a");
+  for (let i = 0; i < 6; i++) b += flame(fx + 12 + i * 2 * u, fy + .5 * u, 2 + (i % 3 === 1 ? 1 : 0));
+  // labels
+  const lx = X + 26 * u - 30;
+  b += `<path d="M${fx + 12 * u} ${fy + u} H${lx - 6}M${fx + 12 * u} ${fy + 2 * u + 4} H${lx - 6}M${fx + 11.5 * u} ${fy + 5 * u} H${lx - 6}M${X + 19 * u - 34} ${fy + 7 * u} H${lx - 6}" class="gline"/>`;
+  b += T(lx, fy + u + 4, "Fuel: logs, charcoal") + T(lx, fy + 2 * u + 8, "Kindling: dry grass, fibre") + T(lx, fy + 5 * u + 4, "Up to four unfired pieces") + T(lx, fy + 7 * u + 4, "Lining: stone or earth");
+  return svgWrap(520, 160, b, "Pit kiln cross-section");
+}
+function fireSVG() {
+  const st = [["Cold", 0, 0], ["Roaring", 4, 1], ["Steady", 3, .75], ["Low embers", 2, .45], ["Dying", 1, .15], ["Burnt out", 0, 0]];
+  let b = "";
+  st.forEach(([n, f, fuel], i) => {
+    const cx = 44 + i * 84, base = 92;
+    b += R(cx - 22, base, 44, 6, i === 5 ? "#555" : "#6d4a2b") + R(cx - 16, base - 6, 32, 6, i === 5 ? "#666" : "#8a5a30");
+    b += R(cx - 10, base - 2, 20, 4, i === 5 ? "#888" : f ? "#c2563a" : "#4a3a30");
+    b += flame(cx, base - 6, f);
+    b += R(cx - 24, 112, 48, 6, "var(--slot-in)") + R(cx - 24, 112, 48 * fuel, 6, "#e0a040");
+    b += T(cx, 136, n, "middle");
+  });
+  return svgWrap(510, 146, b, "Campfire stages from cold to burnt out");
+}
+function forgeSVG() {
+  let b = "";
+  // anvil
+  b += R(20, 60, 90, 14, "#4a4a52") + R(10, 54, 110, 8, "#5a5a64") + R(45, 74, 40, 18, "#3e3e46") + R(30, 92, 70, 10, "#4a4a52");
+  b += R(50, 46, 34, 8, "#f08a3a") + R(54, 48, 26, 4, "#f8c060");
+  b += R(96, 14, 8, 34, "#8a5a30", 'transform="rotate(30 100 30)"') + R(84, 8, 26, 12, "#6a6a74", 'transform="rotate(30 100 30)"');
+  // work bar
+  const bx = 150, by = 40, bw = 330;
+  b += R(bx, by, bw, 14, "var(--slot-in)") + R(bx + 205, by - 6, 4, 26, "#46a06a") + R(bx + 130, by + 2, 10, 10, "#f0a040");
+  b += T(bx + 207, by - 10, "target", "middle") + T(bx + 135, by + 32, "work", "middle");
+  ["Draw", "Bend", "Upset", "Punch", "Fold"].forEach((m, i) => { b += R(bx + i * 68, 84, 60, 22, "#5e4c36", 'rx="3"') + T(bx + 30 + i * 68, 99, m, "middle"); });
+  return svgWrap(500, 118, b, "Anvil and work bar");
+}
+function stockSVG() {
+  let b = "";
+  const u = 18, X = 30, Y = 14, cw = 10, ch = 6;
+  for (let i = -1; i <= cw; i++) for (let j = -1; j <= ch; j++) b += R(X + i * u + u, Y + j * u + u, u, u, (i + j) % 2 ? "#6f9a4a" : "#679244");
+  const piles = [[1, 1, "#8f8f96", 8], [2, 1, "#8f8f96", 8], [3, 1, "#8f8f96", 5], [1, 2, "#b07a4a", 8], [2, 2, "#b07a4a", 3], [6, 3, "#c9b45a", 8], [7, 3, "#c9b45a", 8], [6, 4, "#3a2e2a", 2], [4, 4, "#a8562f", 6]];
+  for (const [i, j, c, n] of piles) { b += R(X + (i + 1) * u + 2, Y + (j + 1) * u + 2, u - 4, u - 4, c) + T(X + (i + 1) * u + u / 2, Y + (j + 1) * u + u - 5, String(n), "middle"); }
+  const x0 = X + u, y0 = Y + u, x1 = X + (cw + 1) * u, y1 = Y + (ch + 1) * u;
+  b += `<path d="M${x0} ${y0} H${x1} V${y1} H${x0} Z" class="grope"/>`;
+  for (const [px, py] of [[x0, y0], [x1, y0], [x0, y1], [x1, y1]]) b += R(px - 5, py - 5, 10, 10, "#8a5a30") + R(px - 3, py - 3, 6, 6, "#a87a46");
+  const lx = x1 + u * 2;
+  b += `<path d="M${x1 + 6} ${y0} H${lx - 6}M${(x0 + x1) / 2} ${y1} V${y1 + 10} H${lx - 6}M${X + 3 * u + 10} ${Y + 2 * u + 10} L${lx - 6} ${Y + 3.5 * u}" class="gline"/>`;
+  b += T(lx, y0 + 4, "Stick post") + T(lx, y1 + 14, "Cordage rope") + T(lx, Y + 3.5 * u + 4, "Piles of one block, up to 8");
+  return svgWrap(470, (ch + 3) * u + Y, b, "Stockpile seen from above");
+}
+function mapSVG(base, size) {
+  const M = ((W.hands || {}).maps || {})[base]; if (!M) return "";
+  const r = M.r || 10, S = size, c = S / 2, k = (S / 2 - 70) / r;
+  const col = { flask: "#c2563a", draught: "#3d6f9c", coating: "#a07a32" };
+  let b = `<circle cx="${c}" cy="${c}" r="${r * k}" class="gmap"/>`;
+  for (let ring = 1; ring <= 3; ring++) b += `<circle cx="${c}" cy="${c}" r="${r * k * ring / 4}" class="gring"/>`;
+  b += `<path d="M${c} ${c - r * k}V${c + r * k}M${c - r * k} ${c}H${c + r * k}" class="gring"/>`;
+  for (const q of M.curdle || []) b += `<circle cx="${c + q.x * k}" cy="${c - q.y * k}" r="${(q.radius || 1) * k}" fill="#2a2118" opacity=".55"/>`;
+  for (const n of M.nodes) {
+    const t = n.id.replace(/_\d+$/, "").replace(/_/g, " "), p = BYTITLE.get(t.toLowerCase().replace(/s draught/, "'s draught")) || BYTITLE.get(t.toLowerCase());
+    const dot = `<circle cx="${c + n.x * k}" cy="${c - n.y * k}" r="${Math.max(5, (n.radius || 1) * k * .8)}" fill="${col[n.kind] || "#46644a"}" stroke="#f8ebbd" stroke-width="1.2"><title>${esc(cap(t))}</title></circle>`;
+    b += p ? `<a href="#${p.s}">${dot}</a>` : dot;
+  }
+  b += `<circle cx="${c}" cy="${c}" r="5" fill="#f2faff" stroke="#3d6f9c" stroke-width="2"/>`;
+  b += `<text x="${c}" y="44" text-anchor="middle" class="gl">Restorative</text><text x="${c}" y="${S - 34}" text-anchor="middle" class="gl">Toxic</text>`;
+  b += `<text x="${S - 4}" y="${c + 4}" text-anchor="end" class="gl">Stimulant</text><text x="4" y="${c + 4}" class="gl">Volatile</text>`;
+  const legend = Object.entries(col).filter(([kk]) => M.nodes.some(n => n.kind === kk)).map(([kk, v]) => `<span><i style="background:${v}"></i>${esc(cap(kk))}</span>`).join("") + `<span><i style="background:#2a2118;opacity:.6"></i>Curdle</span>`;
+  return `<div class="gmapw"><svg class="gsvg" viewBox="0 0 ${S} ${S}" width="${S}" height="${S}" role="img" aria-label="${esc(cap(base))} brew map">${b}</svg><div class="glegend">${legend}</div></div>`;
 }
 
 /* ------------------------------------------------ router */
@@ -763,6 +993,7 @@ function route() {
   else if (pg) { h = viewPage(pg); title = pg.t + " · Starfall Wiki"; }
   else { const r = search(s.replace(/-/g, " "), 30); h = `<h1>No page called “${esc(s)}”</h1><p>It may have been renamed when the data changed. Closest matches:</p>${cards(r, pageSub)}`; }
   v.innerHTML = s === "main" ? h : `<article class="page">${h}</article>`;
+  if (pg && pg.k === "guide") guideWidgets(v);
   hydrate(v);
   document.title = title;
   rail(s);
