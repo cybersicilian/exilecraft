@@ -23,9 +23,31 @@ from .generate import lint, resolve  # noqa: E402
 from . import register  # noqa: E402
 
 
+PERSONAL = ("i", "you", "we", "me", "my", "your", "us", "our")  # speaker and listener, most used first
+OTHERS = ("he", "she", "it", "they", "him", "her", "them", "his", "its", "their")
+
+
 def steady(s: Spec) -> Spec:
-    """Kept for callers: words.learned_sounds is deterministic since 2eeaa7cf, so the culture coins from the very
-    sounds the translator does and nothing needs pinning."""
+    """Pins a word for each first- and second-person pronoun the lexicon lacks (each coined on its own, as a line that
+    uses only it would coin it; a clash coins again), so every level's forward and reverse networks share it and a
+    level's "I" reads back as I. A pin that would leave a third-person pronoun nothing to coin is left out (the
+    translator coins that one in the line, as without a culture). Changes `s` in place: pass a copy (Tongue does)."""
+    pron = s.lexicon.setdefault("pronouns", {})
+    for lemma in PERSONAL:
+        if lemma in pron:
+            continue
+        try:
+            word = W.coin(register.copy(s), lemma)
+            if word in pron.values():
+                word = W.coin(register.copy(s), lemma + " " + lemma)
+            trial = register.copy(s)
+            trial.lexicon["pronouns"][lemma] = word
+            for other in OTHERS:
+                if other not in pron:
+                    W.coin(trial, other)
+        except ValueError:
+            continue
+        pron[lemma] = word
     return s
 
 
@@ -44,7 +66,7 @@ class Tongue:
             from bundle import load_spec
             return cls.of(load_spec(str(path)))
         rest, _ = split(path.read_text(encoding="utf-8"))
-        return cls(steady(Spec.from_list(rest, path.stem)), parse(path.read_text(encoding="utf-8")))
+        return cls(steady(register.copy(Spec.from_list(rest, path.stem))), parse(path.read_text(encoding="utf-8")))
 
     @classmethod
     def of(cls, s: Spec) -> "Tongue":
