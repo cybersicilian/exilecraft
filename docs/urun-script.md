@@ -45,7 +45,7 @@ onto Urun ones: c and q become k, w becomes v, j becomes y, and x becomes ks.
   character the font lacks falls back to `minecraft:default`. It maps our letters (upper and lower case), `ʃ` for
   sh, `ŋ`, the digits with `↊` and `↋`, and the punctuation.
 - `Script.URUN` in `libs/exile-rules` (`names/Script.java`) turns Urun in our letters into the font's characters:
-  - `spell("Dunla Hosash")` gives `dunla hoʃaʃ`;
+  - `spell("Dunla Hosash")` gives `dunla hosaʃ`;
   - `figure(59)` gives `4↋`.
 
   Show the result in a component styled with the font:

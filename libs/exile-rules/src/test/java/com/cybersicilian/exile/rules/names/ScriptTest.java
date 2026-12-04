@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test;
 class ScriptTest {
     @Test
     void shIsOneLetterAndCaseIsDropped() {
-        assertEquals("dunla hoʃaʃ", Script.URUN.spell("Dunla Hosash"));
+        assertEquals("dunla hosaʃ", Script.URUN.spell("Dunla Hosash"));
         assertEquals("iʃbara", Script.URUN.spell("Ishbara"));
     }
 
