@@ -6836,3 +6836,23 @@ questions):
 9. **Vanilla stand-in particles for now.** The four new models (the three engines and the Concord) use the pipeline's
    shared stand-ins until each gets its own set (#2061); their shuttle, shells and spoil need their own projectiles
    (#2065). The adds' models (the shuttle, the darning mite, the spotter kite) are #2075.
+
+## Respawn waits and wipes in boss fights ([#2078](https://github.com/cybersicilian/exilecraft/issues/2078), 2026-12-03)
+
+Ian: "When the player dies during a boss-fight, they have a 15 + (10 * how many times a player has died previously in
+this fight) second timer to respawn. If all players are dead, then the boss despawns." Built in Exile Core
+(`bossfight/BossFights`, docs/bosses/README.md § Deaths and wipes). Defaults taken where the ask left room:
+
+1. **In the fight** means targeted by the boss, hurt by it or hurting it, or within 32 blocks of it while the fight is
+   on. Spectators and creative players never count. Once in, a death counts wherever it happens.
+2. **The count starts over** when the fight ends: the boss dies or unloads, a wipe, or two minutes with nobody of the
+   roster within 32 blocks of it.
+3. **"All dead"** means nobody of the roster standing: dead, logged out, spectating or in creative. A player who has
+   respawned and is walking back from their pod stands, wherever they are.
+4. **A wipe despawns the boss outright.** A summoned boss's item is spent; a hall boss is called as before (the
+   Archivist wakes the Keeper again). Fighting alone, a death is a wipe, so the wait only matters in a group.
+5. **The waits lift at once** when the fight ends, by a kill or a wipe, and a Respawn press during a wait is kept: the
+   player respawns as it ends.
+6. **Which bosses**: Frontier's six built ones, by the tag `#exile_core:boss_fights`. Not yet Kaplan (nothing calls him
+   back after a despawn) or the vanilla Wither and Ender Dragon (their reworks decide; the Dragon's mid-fight respawn
+   is its own open call): #2078.

@@ -122,7 +122,8 @@
     "nature.HurtByGoalAccess",
     "nature.TemptGoalAccess",
     "nature.TemptGoalMixin",
-    "nature.ZombieAccess"
+    "nature.ZombieAccess",
+    "RespawnHoldMixin"
   ],
   "client": [
     "AdvancementToastAccessor",

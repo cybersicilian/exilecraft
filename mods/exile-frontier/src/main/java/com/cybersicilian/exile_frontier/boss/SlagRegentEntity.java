@@ -813,6 +813,19 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
         }
     }
 
+    /**
+     * Sent away without falling (a wipe, Exile Core's {@code BossFights}, or any discard): its fires go out and its flues
+     * crumble, as on its death, so the next summon finds the ground clear.
+     */
+    @Override
+    public void remove(RemovalReason reason) {
+        if (reason.shouldDestroy() && !isDeadOrDying() && level() instanceof ServerLevel server) {
+            putOutFires(server, true);
+            draught.flues().crumble(server);
+        }
+        super.remove(reason);
+    }
+
     @Override
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);

@@ -322,6 +322,27 @@ and every boss's finisher; `boss/BossFinisher` runs it for every `FrontierBoss`,
 built five's (Rung Out, Spun Up, Cast in Place, Hammered, Apogee), and `BossFinisherGameTest` proves the grip, the kill
 and the ways out. A boss's fight lands with its finisher row and a `finisher().free()` where its verb lands.
 
+## Deaths and wipes (2026-12-03)
+
+Ian: "When the player dies during a boss-fight, they have a 15 + (10 * how many times a player has died previously in
+this fight) second timer to respawn. If all players are dead, then the boss despawns." Exile Core's
+`bossfight/BossFights` runs it for every mob in `#exile_core:boss_fights`; Frontier lists its six built bosses there
+(`data/exile_core/tags/entity_type/boss_fights.json`). The calls taken are in DESIGN-CALLS.md.
+
+- **Who is in the fight**: anyone the boss targets, anyone it hurts or who hurts it, and every player within 32 blocks
+  while it goes on (never spectators or creative players). It ends with the boss's death or unloading, a wipe, or two
+  minutes with nobody of its roster within 32 blocks; the next fight counts deaths from nothing.
+- **The wait**: a death in the fight holds that player's respawn 15 s, then 25, 35 and on (15 + 10 x their earlier
+  deaths in this fight). The death screen's Respawn button is off and counts down ("Respawn in 25 s"); the server
+  refuses an early respawn (`mixin/RespawnHoldMixin`) and keeps the press, so the player respawns as the wait ends.
+  Every wait of a fight lifts at once when the fight ends.
+- **The wipe**: nobody on the roster standing (online, alive, fighting). The boss despawns with a puff and the roster
+  reads "Everyone fell. <boss> is gone." Its summon is spent; it is called again as it was first (a new summon item,
+  the Archivist, an egg). Each boss clears what it built in its own `remove` (the Regent's fires and flues, the
+  Matriarch's web). Fighting alone, a death is a wipe.
+- **A boss joins the tag** once a wipe can't strand it: its call must bring it back after a despawn. Kaplan waits on
+  his kneeling spawn, the Wither and the Ender Dragon on their reworks ([#2078](https://github.com/cybersicilian/exilecraft/issues/2078)).
+
 ## Build order
 
 1. **Merge `claude/frontier-art-14`** so the model kit (`Keys`, typed models, glow layers) is on main before any new
