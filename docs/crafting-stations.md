@@ -237,6 +237,45 @@ A tier may add a step, drop one or shorten its `ticks`, and the ladder JSON (`ex
 data. The Java side runs the steps through the `work/` contract above. The npc-economy session reads the same files on
 the Spacetime side and agrees the schema there (#2155). The joinery grid's craft is one stroke and needs no step file.
 
+### The step file (agreed with npc-economy, #2155, 2026-12-04)
+
+`data/<ns>/exile/station_steps/<family>/<process>.json`, one process per file. The game parses it, and pushes it with
+each town to Spacetime (Maincloud can't read the jar), where the Rust rules crate (`econ::steps`) deserializes the same
+schema. The npc-economy lane writes both readers: Rust `econ::steps`, and Java in Exile Core `work/`.
+
+```json
+{ "family": "smithy", "skill": "exile_core:smithing", "station": "#exile_core:workroom/smithy", "tier": 1,
+  "product": { "item": "exile_commons:horseshoe", "count": 4 },
+  "steps": [
+    { "id": "heat", "action": "fire",   "part": "forge", "ticks": 100, "inputs": [ { "item": "minecraft:iron_ingot", "count": 1 } ] },
+    { "id": "draw", "action": "strike", "part": "anvil", "ticks": 12, "repeat": 8, "tool": "#c:tools/hammer",
+      "cue": { "sound": "minecraft:block.anvil.use", "particle": "minecraft:crit" } },
+    { "id": "take", "action": "take",   "part": "anvil", "ticks": 20, "outputs": [ { "item": "exile_commons:horseshoe", "count": 4 } ] } ],
+  "tiers": { "3": { "ticks": { "heat": 60 }, "drop": [], "add": [ { "id": "true", "action": "grind", "part": "grindstone", "ticks": 30, "after": "draw" } ] } } }
+```
+
+- **Top level:**
+  - `family`.
+  - `skill`: the simulation picks a process for a trade by it.
+  - `station`: a block or tag.
+  - `tier`: the lowest tier of the family's ladder that runs the process.
+  - `product`: what the process makes.
+- **`action`** is a closed list:
+  - `load` becomes `Step.Load`.
+  - `take` becomes `Step.Take`.
+  - `fire` and `wait` become `Step.Wait`: the station works by itself, with fixed ticks.
+  - The hand verbs become `Step.Stroke`, whose ticks are at skill level 1, paced by the worker's level (`StationPace`) and mood, the same on both sides. The hand verbs are `strike`, `pour`, `turn`, `stir`, `cut`, `knead`, `grind`, `quench`, `weave` and `inscribe`.
+- **`repeat`** (default 1): one entry for "strike ×12".
+- **Inventory changes happen only at steps:**
+  - `inputs` and `outputs` are `[{"item" or "tag", "count"}]` on the step that consumes or makes them.
+  - `tool` is an item, a tag or null.
+  - Item ids become commodities through the game's `CommodityRegistry`.
+- **Tier deltas** live in the step file, keyed by tier: changed `ticks` by step id, `drop`ped ids, and `add`ed steps placed `after` an id.
+- **Grade and botch** come from the ladder (`exile/station_ladders`), which both sides read:
+  - the grade is the tier's grade, one lower per 10 skill levels short;
+  - the botch chance is `ReachRules`: 6% per level short, capped at 60%.
+- **No branching.** Several stations are `part`s of one workroom.
+
 ## Content rules held
 
 - **Verbs, not numbers (rule 2).** Each tier adds a verb, a part or a room: the joinery, the grindstone, the engineering
