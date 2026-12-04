@@ -135,7 +135,12 @@ can read, and still Minecraftesque (box models, pixel art from palette ramps, tw
    rust, glow), painted by `geo_paint.py` / `skin.py` into a 2× HD skin and its `_glowmask`.
 4. **Choreography** (`<model>.choreo.json`, or a script that writes it such as `gale_orrery_choreo.py`): key poses
    with easing, springs for what trails, hangs for what dangles, beats for a summon cut to its theme. `anim.py` bakes
-   them at 20 fps into GeckoLib clips that replace the draft's of the same name. A hang is a pendulum under gravity
+   them at 20 fps into GeckoLib clips that replace the draft's of the same name. A clip that stays on the ground
+   (a summon's kneel and rise, a slump, a stamp) sets `"ground": true`: every frame, the root comes down or up until
+   the posed model's lowest corner sits where its rest pose's does, so the pose meets the floor however its joints
+   are keyed (a boss whose legs hang from `root` sinks nothing by lowering `body`; the Keeper's seated slump hung a
+   block up until it was grounded). `anim.py --ground CLIPS MODEL` lists every clip's lowest point against the rest
+   pose's, so a clip that floats or sinks shows before the game. A hang is a pendulum under gravity
    carried by its parent's real motion, with a loose grip, a floor it comes to rest on and a cone it stays in (the
    Regent's ladle); springs driven by a hanging bone see its swing (the slag sloshes). A clip's `"tracks"` give bones
    keys of their own on cycles (`period`, `offset`), for a loop that runs on its own controller over everything else

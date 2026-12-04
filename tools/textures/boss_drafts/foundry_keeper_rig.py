@@ -313,16 +313,16 @@ def clips() -> dict:
         key(1.0, "out", arms(4, 4), torso=[6, 0, 0], head=[-12, 0, 0]),
         key(1.5, "in_out")],
         "marks": [{"t": 0.7, "label": "The foot comes down: the next phase starts"}]}
-    seated = pose(legs(-80, -80), arms(25, 5), jaws(8), torso=[35, 0, 0], head=[30, 0, 0],
-                  body={"position": [0, -7, 0]})
-    summon = {"bpm": SUMMON_BPM, "beats": 16, "loop": False, "keys": [
+    # Seated on the floor, legs out: the legs hang from the root, not the body, so the whole figure comes down onto
+    # the floor ("ground") rather than the body dropping off its hips (anim.py).
+    seated = pose(legs(-80, -80), arms(25, 5), jaws(8), torso=[35, 0, 0], head=[30, 0, 0])
+    summon = {"bpm": SUMMON_BPM, "beats": 16, "loop": False, "ground": True, "keys": [
         key(0, None, seated),
         key(3.0, "in_out", seated, torso=[33, 0, 2], head=[28, 0, 0]),
         key(3.6, "in_out", seated, right_arm=[-95, 0, -10], right_forearm=[-60, 0, 0], head=[20, 0, 0]),
         key(4, "in_cubic", seated, right_arm=[-60, 0, -25], right_forearm=[-75, 0, 0], head=[12, 0, 0],
             torso=[30, 0, 0]),
-        key(6, "in_out", legs(-60, -60), arms(10, 10), torso=[20, 0, 0], head=[0, 0, 0],
-            body={"position": [0, -4.5, 0]}),
+        key(6, "in_out", legs(-60, -60), arms(10, 10), torso=[20, 0, 0], head=[0, 0, 0]),
         key(8, "in_out", arms(-30, 35), jaws(30), torso=[-10, 0, 0], head=[-15, 0, 0]),
         key(10, "in_out", arms(-25, 30), jaws(15), torso=[-8, 0, 0], head=[-10, 0, 0]),
         key(11.5, "out", legs(-30, 4), arms(-20, 15), torso=[-6, 0, 0]),
@@ -332,15 +332,14 @@ def clips() -> dict:
         "marks": [{"t": 4, "label": "The crucible rings with the reveal scene (beat 4 of B06)"},
                   {"t": 8, "label": "It stands for its name card (beat 8)"},
                   {"t": 12, "label": "Its foot comes down with the scene's step (beat 12)"}]}
-    death = {"length": 2.0, "loop": "hold", "keys": [
+    death = {"length": 2.0, "loop": "hold", "ground": True, "keys": [
         key(0.0, None),
         key(0.3, "out", torso=[-12, 0, 0], head=[-18, 0, 0], **arms(-20, 15)),
-        key(0.9, "in_out", legs(-50, -45), arms(20, 10), torso=[30, 0, 0], head=[10, 0, 0],
-            body={"position": [0, -5, 0]}),
+        key(0.9, "in_out", legs(-50, -45), arms(20, 10), torso=[30, 0, 0], head=[10, 0, 0]),
         key(1.4, "in_cubic", legs(-70, -65), arms(35, 20), jaws(25), torso=[48, 0, 0], head=[40, 0, 0],
-            crucible=[12, 0, 0], body={"position": [0, -8, 0]}),
+            crucible=[12, 0, 0]),
         key(2.0, "out", legs(-70, -65), arms(38, 22), jaws(28), torso=[46, 0, 0], head=[42, 0, 0],
-            crucible=[16, 0, 0], body={"position": [0, -8, 0]})],
+            crucible=[16, 0, 0])],
         "marks": [{"t": 2.0, "label": "The body is removed (deathTicks 40)", "end": True}]}
     return {"idle": idle, "walk": walk, "tong_clap": tong_clap, "pour": pour, "cast_throw": cast_throw,
             "flame_arm": flame_arm, "whirligig": whirligig, "quenched": quenched, "blowout": blowout, "stamp": stamp, "summon": summon, "death": death}
