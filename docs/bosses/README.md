@@ -167,7 +167,9 @@ can read, and still Minecraftesque (box models, pixel art from palette ramps, tw
    registers every set at startup, so a new one needs no Java. `boss_particles.py swap <boss>` turns the set's models'
    stand-ins into its own (effects file and baked clips, no re-bake), `check` lists every model still on vanilla's,
    and `preview OUT.png` draws the sheets; the geo viewer plays them in their sprites' colour. The Gale Orrery, the
-   Tolling Ring, the Slag Regent and the Splinter Matriarch have theirs; the rest follow (#2061).
+   Tolling Ring, the Slag Regent, the Splinter Matriarch, the Foundry Keeper and the Mossback Engine have theirs; the
+   rest follow (#2061). `check` also reads the baked clips, since a bake from an older effects file brings vanilla's
+   back.
    **Own projectiles** (Ian, 2026-12-03: "every boss that fires projectiles needs its own projectiles"): whatever a
    boss throws flies as its own body, a model painted from the boss's palette, never a vanilla projectile (arrow,
    fireball, wither skull, shulker bullet, wind charge, snowball), a vanilla item drawn flying (magma cream, slime

@@ -141,6 +141,19 @@ def vanilla(model: str) -> dict[str, int]:
     return counts
 
 
+def baked(model: str) -> dict[str, int]:
+    """The vanilla particles a model's baked clips still throw (a bake from an older effects file), by count."""
+    path = ASSETS / "animations/entity" / f"{model}.animation.json"
+    counts: dict[str, int] = {}
+    if path.exists():
+        for clip in json.loads(path.read_text()).get("animations", {}).values():
+            for keys in (clip.get("particle_effects") or {}).values():
+                for key in keys if isinstance(keys, list) else [keys]:
+                    if (pid := key.get("effect", "")).startswith("minecraft:"):
+                        counts[pid] = counts.get(pid, 0) + 1
+    return counts
+
+
 def check() -> int:
     errors = []
     covered = set()
@@ -151,6 +164,9 @@ def check() -> int:
             if left := vanilla(model):
                 errors.append(f"{boss}: {model} still throws {', '.join(f'{n}× {k}' for k, n in left.items())}"
                               f" (boss_particles.py swap {boss}, or add a particle that replaces it)")
+            if left := baked(model):
+                errors.append(f"{boss}: {model}'s baked clips still throw {sum(left.values())} vanilla keys"
+                              f" ({', '.join(sorted(left))}; boss_particles.py swap {boss} after a bake)")
     for e in errors:
         print("error:", e)
     todo = {p.name.removesuffix(".effects.json"): vanilla(p.name.removesuffix(".effects.json"))
