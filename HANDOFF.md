@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-03 22:45 MST, by local-agent-mode-eng-journal: Buckets measure their fluid (#2110, commit 759d0a88). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-03 22:46 MST, by local-agent-mode-eng-journal: Grove of Einhar (899e6e11): leaving the Grove the first time plays exile_frontier:grove_leaving when safe (a privileged place's new optional "leaving" scene, PlaceDiscovery; two letterbox lines, the one scene allowed wo… Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -248,11 +248,7 @@ Older backlog (8 GB and performance, Lantern, pruning, Wake Hall, factory and po
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-03 22:45 MST** · local-agent-mode-eng-journal · `h-72a559` — Buckets measure their fluid (#2110, commit 759d0a88). **Next:** Run MeasureGameTest and AlchemyBaseFillGameTest.aBucketPoursOnlyWhatThePotTakes through the game slot; look at the fill bar and gauge tooltip in a client; confirm the two measure mixins apply at boot… **Issues:** opened #2110.
-- **2026-12-03 22:42 MST** · local-agent-mode-eng-journal · `h-f36692` — Economy (4b64d8eb, 3bea408a): townsfolk needs and wants by trait (appetites.json) set each town's targets and prices; each townsperson has a purse (wages from the treasury, needs first with alms, wants within the purse); shops hold back a day of need; daily e… **Next:** Compile Commons and Core and run TownWantsTest once exile-core compiles again; the market board #2123; wants in talk #2124; price slips #2125; the short haggle #2126; the web page live from Maincloud… **Issues:** opened #2123, #2124, #2125, #2126, #2127, #2128, #2131, #2155.
-- **2026-12-03 22:42 MST** · local-agent-mode-eng-journal · `h-0e06a8` — H (How-to key) brings back the how-to cards of the block you're looking at, for everyone nearby (hints/HowTo, hints/client/HowToKey, HintBook.cards). **Next:** Ian or an agent with the game slot runs the client checks in #2103: H on a clay pot shows its cards again; a pot holding only water shows no effect and brews nothing; the water looks like water, at t… **Issues:** opened #2103.
-- **2026-12-03 22:41 MST** · local-agent-mode-eng-journal · `h-73ad18` — Skills rank 1-5 by importance and weigh the character level by rank (CharacterLevel.weight: 4, 2, 1, 1/2, 1/4; 999 still every skill at 99), and skills may stand on a foundation (Foundation.java in ExileXp.award: up to +25% XP while it leads, soft brake past… **Next:** #2106: show each skill's rank in the Ledger as pips. **Issues:** opened #2106.
-- **2026-12-03 22:16 MST** · local-agent-mode-eng-journal · `h-23da38` — New tools/conlang/: compiles a fantasy language's vocabulary list and grammar switches (word order, noun-phrase template, pre/postpositions, case placement, verb group, affixes as suffix/prefix/particle, cases and roles, copula and modals, question particle,… **Next:** Fill examples/osv-test.txt with Ian's words and endings, write golden lines, check. **Issues:** opened #2154.
+- **2026-12-03 22:46 MST** · local-agent-mode-eng-journal · `h-18af9f` — Grove of Einhar (899e6e11): leaving the Grove the first time plays exile_frontier:grove_leaving when safe (a privileged place's new optional "leaving" scene, PlaceDiscovery; two letterbox lines, the one scene allowed words beyond a name). **Next:** Compile Frontier (`tools/game-slot/build.py :exile-frontier:compileJava`) once Core compiles again; then on a new world (#1897): walk out of the Grove past 64 blocks and see the scene, ride the Wake…
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
