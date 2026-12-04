@@ -10,7 +10,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * MineTorio's minimap is gone (Ian, 2026-12-03): the Wilderness atlas and its minimap do the pack's mapping. Its HUD
  * layer draws nothing and its client tick, which did nothing but ask the server for the minimap's tiles round the
  * player, stops, so a saved "on" in MineTorio's minimap file can't bring it back. Its keys are cut
- * ({@link CutKeysMixin}). The radar's full map screen ({@code MapScreen}) is untouched: it asks for its own tiles.
+ * ({@link CutKeysMixin}), and so is M, the only way into its full map screen ({@code MapScreen}, Ian, 2026-12-04).
+ * The map data behind it stays: the radar charts nests into it for the artillery.
  */
 @Pseudo
 @Mixin(targets = "com.projectreddog.minetorio.client.MapView", remap = false)

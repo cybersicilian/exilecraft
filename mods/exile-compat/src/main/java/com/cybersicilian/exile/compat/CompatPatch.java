@@ -187,12 +187,13 @@ public enum CompatPatch {
     MINETORIO_NO_STARTING_PATCHES("NoStartingPatchesMixin", null, Mods.MINETORIO),
     /**
      * MineTorio's keys for what the pack cut are gone ({@code minetorio.CutKeysMixin}): hand crafting (Ian,
-     * 2026-12-02; its tab is hidden too, {@link #MINETORIO_HIDDEN_TABS}) and the minimap ({@link #MINETORIO_NO_MINIMAP}).
+     * 2026-12-02; its tab is hidden too, {@link #MINETORIO_HIDDEN_TABS}), the minimap ({@link #MINETORIO_NO_MINIMAP})
+     * and M, the full map screen's only key (Ian, 2026-12-04).
      */
     MINETORIO_CUT_KEYS("CutKeysMixin", null, Mods.MINETORIO),
     /**
      * MineTorio's minimap is gone (Ian, 2026-12-03): the Wilderness atlas does the pack's mapping. Its HUD layer and
-     * tile requests stop ({@code minetorio.NoMinimapMixin}); the radar's map screen stays.
+     * tile requests stop ({@code minetorio.NoMinimapMixin}); its full map screen lost its key ({@link #MINETORIO_CUT_KEYS}).
      */
     MINETORIO_NO_MINIMAP("NoMinimapMixin", null, Mods.MINETORIO),
     /**

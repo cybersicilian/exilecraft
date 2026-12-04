@@ -177,8 +177,10 @@ technologies stay as data, unused with research off.
 **Its minimap is gone too** (Ian, 2026-12-03: "We need to rely on our atlas system to provide mapping"). Exile
 Compat stops its HUD layer and the tile requests that fed it (`minetorio.NoMinimapMixin`), and cuts its three keys
 (on/off, bigger, smaller) with the hand-craft key (`minetorio.CutKeysMixin`). The Wilderness atlas and its minimap
-(docs/worldgen.md § The minimap) are the pack's mapping. The radar's map screen stays for now ([#2105](https://github.com/cybersicilian/exilecraft/issues/2105)): it carries the
-factory's trains, pollution, map tags and spidertron orders.
+(docs/worldgen.md § The minimap) are the pack's mapping. Its full map screen lost its key, M, on 2026-12-04 (Ian: "The
+M key still shows a map"), and nothing else opens it. Its trains, pollution, map tags and spidertron orders wait to
+become atlas layers ([#2105](https://github.com/cybersicilian/exilecraft/issues/2105)); the map data stays for the
+radar's nest charting and the artillery.
 
 **Config** (`pack/config/minetorio-server.toml`, a server config with no sections; `minetorio-client.toml`; keys read
 from the jar's `ModConfigSpec`): `enablePollution=false` (its own pollution-drawn attacks stop with it, so waves must

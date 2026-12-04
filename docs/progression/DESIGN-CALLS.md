@@ -6940,8 +6940,11 @@ night watch and its cells meet in the Watch's chapels. Build: #2111 (beats), #21
 Ian: "The Minetorio minimap has to go. We need to rely on our atlas system to provide mapping." Exile Compat stops its
 HUD layer and the tile requests behind it (`minetorio.NoMinimapMixin`) and cuts its three keys with the hand-craft key
 (`minetorio.CutKeysMixin`). The Wilderness atlas and its minimap are the pack's mapping (docs/worldgen.md § The
-minimap). Default taken: the radar's map screen stays, since it carries the factory's trains, pollution, map tags and
-spidertron orders; folding those into the atlas, or keeping the screen, is [#2105](https://github.com/cybersicilian/exilecraft/issues/2105).
+minimap). The full map screen went the next day: Ian, "The M key still shows a map." M was its only way in (no block
+opens it), and it is cut with the others, so M no longer opens a map. The map data stays, since the radar charts nests
+into it for the artillery. The screen's trains, pollution, map tags and spidertron orders have no view now; folding them
+into the atlas as layers is [#2105](https://github.com/cybersicilian/exilecraft/issues/2105). Superb Warfare's tactical
+map also sits on M but opens only with its Tactical Terminal worn, so it stays.
 
 ## Skills ranked 1 to 5 by importance (2026-12-03)
 
