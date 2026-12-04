@@ -52,10 +52,22 @@
       "name": "Feller",
       "nodes": [
         {
+          "id": "timber",
+          "name": "Timber!",
+          "text": "shout as a tree goes and animals, townsfolk and friends step out of its way",
+          "level": 5
+        },
+        {
+          "id": "limbing",
+          "name": "Limbing",
+          "text": "a tree you fell sheds its branches as sticks and kindling as it lands",
+          "level": 10
+        },
+        {
           "id": "notch",
           "name": "Notch",
           "text": "cut a notch and the tree lands exactly on your mark",
-          "level": 5
+          "level": 15
         },
         {
           "id": "crown_drop",
@@ -88,10 +100,22 @@
       "name": "Sawyer",
       "nodes": [
         {
+          "id": "sawdust",
+          "name": "Sawdust",
+          "text": "the sawdust from your bucking packs into tinder and fuel bricks",
+          "level": 5
+        },
+        {
+          "id": "froe_work",
+          "name": "Froe Work",
+          "text": "split a log into shingles and fence rails with a froe, no saw needed",
+          "level": 10
+        },
+        {
           "id": "quarter_sawing",
           "name": "Quarter-Sawing",
           "text": "choose the grain as you buck; quarter-sawn planks build a new furniture style",
-          "level": 5
+          "level": 15
         },
         {
           "id": "bark_stripper",
@@ -124,10 +148,22 @@
       "name": "Forester",
       "nodes": [
         {
+          "id": "thinning",
+          "name": "Thinning",
+          "text": "fell the weakest trees of a grove and the rest grow faster",
+          "level": 5
+        },
+        {
+          "id": "windbreak",
+          "name": "Windbreak",
+          "text": "a row of trees you plant shelters the crops and houses behind it from wind and storm",
+          "level": 10
+        },
+        {
           "id": "seed_pocket",
           "name": "Seed Pocket",
           "text": "gather cones and nuts to raise trees from other climates in a nursery bed",
-          "level": 5
+          "level": 15
         },
         {
           "id": "grove_sense",

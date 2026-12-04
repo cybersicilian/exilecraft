@@ -66,6 +66,18 @@
           "level": 5
         },
         {
+          "id": "palimpsest",
+          "name": "Palimpsest",
+          "text": "scrape a spell page you wrote back to a blank and write it again",
+          "level": 10
+        },
+        {
+          "id": "illumination",
+          "name": "Illumination",
+          "text": "a gilded page set on a lectern counts as decor and lights the room",
+          "level": 15
+        },
+        {
           "id": "copyist",
           "name": "Copyist",
           "text": "copy a page you own onto a blank",
@@ -102,6 +114,18 @@
           "level": 5
         },
         {
+          "id": "tingle",
+          "name": "Tingle",
+          "text": "you feel Resonance sickness coming while there's still time to step away",
+          "level": 10
+        },
+        {
+          "id": "hand_tuning",
+          "name": "Hand Tuning",
+          "text": "tap a Resonance machine with an empty hand to nudge its charge up or down a step",
+          "level": 15
+        },
+        {
           "id": "grounding",
           "name": "Grounding",
           "text": "discharge Resonance sickness into a grounding rod",
@@ -132,10 +156,22 @@
       "name": "Crystalwright",
       "nodes": [
         {
+          "id": "pick_early",
+          "name": "Pick Early",
+          "text": "harvest a crystal before it's grown and it keeps what it has, not just a shard",
+          "level": 5
+        },
+        {
+          "id": "shard_shot",
+          "name": "Shard Shot",
+          "text": "throw a chip of crystal and it bursts with a pinch of its school's spell",
+          "level": 10
+        },
+        {
           "id": "seed_shard",
           "name": "Seed Shard",
           "text": "grow a new crystal from a chip of one you own",
-          "level": 5
+          "level": 15
         },
         {
           "id": "second_fusion",

@@ -58,10 +58,22 @@
       "name": "Mechanic",
       "nodes": [
         {
+          "id": "shear_pin",
+          "name": "Shear Pin",
+          "text": "a machine you fit with a shear pin stops when overloaded instead of breaking",
+          "level": 5
+        },
+        {
+          "id": "freewheel",
+          "name": "Freewheel",
+          "text": "a machine you fit with a freewheel coasts on after its power stops and finishes the piece in hand",
+          "level": 10
+        },
+        {
           "id": "hand_crank",
           "name": "Hand Crank",
           "text": "run a small Create machine by hand when power fails",
-          "level": 5
+          "level": 15
         },
         {
           "id": "field_repair",
@@ -94,10 +106,22 @@
       "name": "Electrician",
       "nodes": [
         {
+          "id": "test_lamp",
+          "name": "Test Lamp",
+          "text": "touch a test lamp to a line and its glow shows whether it's live, and how strongly",
+          "level": 5
+        },
+        {
+          "id": "fuse_box",
+          "name": "Fuse Box",
+          "text": "a fuse you set blows before a fault can burn the machines behind it",
+          "level": 10
+        },
+        {
           "id": "hot_work",
           "name": "Hot Work",
           "text": "rewire live lines without shutting them down",
-          "level": 5
+          "level": 15
         },
         {
           "id": "logic",
@@ -134,6 +158,18 @@
           "name": "Plumb Line",
           "text": "ghost preview for multiblocks",
           "level": 5
+        },
+        {
+          "id": "stencils",
+          "name": "Stencils",
+          "text": "stencil a pipe or belt with what it carries, and everyone sees the label",
+          "level": 10
+        },
+        {
+          "id": "colour_code",
+          "name": "Colour Code",
+          "text": "dye a belt or pipe and it joins only others of its colour",
+          "level": 15
         },
         {
           "id": "belt_sense",

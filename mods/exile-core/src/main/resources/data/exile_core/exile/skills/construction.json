@@ -75,6 +75,18 @@
           }
         },
         {
+          "id": "creaky_boards",
+          "name": "Creaky Boards",
+          "text": "boards you lay creak under any foot but yours, so you hear who walks your floors",
+          "level": 10
+        },
+        {
+          "id": "built_ins",
+          "name": "Built-ins",
+          "text": "a cupboard or shelf you build into a wall holds things like a chest and counts as furniture",
+          "level": 15
+        },
+        {
           "id": "mouldings",
           "name": "Mouldings",
           "text": "carve profiles into wood for new block shapes",
@@ -108,10 +120,22 @@
       "name": "Mason",
       "nodes": [
         {
+          "id": "rubble_fill",
+          "name": "Rubble Fill",
+          "text": "a wall with a core of rubble and gravel stands as well as solid stone",
+          "level": 5
+        },
+        {
+          "id": "good_draw",
+          "name": "Good Draw",
+          "text": "a fireplace you build carries its smoke up and out, so it never fills the room",
+          "level": 10
+        },
+        {
           "id": "dry_stone",
           "name": "Dry Stone",
           "text": "mortarless walls that drain and never crack",
-          "level": 5
+          "level": 15
         },
         {
           "id": "arches",
@@ -144,10 +168,22 @@
       "name": "Glazier",
       "nodes": [
         {
+          "id": "cullet",
+          "name": "Cullet",
+          "text": "broken glass you sweep up melts back into glass",
+          "level": 5
+        },
+        {
+          "id": "one_way_pane",
+          "name": "One-Way Pane",
+          "text": "a pane you silver lets you see out while nobody sees in",
+          "level": 10
+        },
+        {
           "id": "leaded_lights",
           "name": "Leaded Lights",
           "text": "glazed windows count as windows for room light",
-          "level": 5
+          "level": 15
         },
         {
           "id": "stained_glass",

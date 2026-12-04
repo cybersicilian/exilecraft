@@ -77,5 +77,128 @@
       {"id": "tailings", "name": "Tailings", "text": "what you mine, fell or strip leaves a trace dust the Chemist's bench refines into its elements"},
       "controlled_blast"
     ]
+  },
+  "arcana": {
+    "scribe": [
+      "ink_charging",
+      {"id": "palimpsest", "name": "Palimpsest", "text": "scrape a spell page you wrote back to a blank and write it again"},
+      {"id": "illumination", "name": "Illumination", "text": "a gilded page set on a lectern counts as decor and lights the room"},
+      "copyist", "scrolls", "focus_cutting", "living_tome"
+    ],
+    "attuner": [
+      "hum",
+      {"id": "tingle", "name": "Tingle", "text": "you feel Resonance sickness coming while there's still time to step away"},
+      {"id": "hand_tuning", "name": "Hand Tuning", "text": "tap a Resonance machine with an empty hand to nudge its charge up or down a step"},
+      "grounding", "resonant_coupling", "charged_strike", "resonant_soul"
+    ],
+    "crystalwright": [
+      {"id": "pick_early", "name": "Pick Early", "text": "harvest a crystal before it's grown and it keeps what it has, not just a shard"},
+      {"id": "shard_shot", "name": "Shard Shot", "text": "throw a chip of crystal and it bursts with a pinch of its school's spell"},
+      "seed_shard", "second_fusion", "twinned_growth", "flaw_reading", "bichrome"
+    ]
+  },
+  "channeling": {
+    "evoker": [
+      {"id": "spillover", "name": "Spillover", "text": "your spells leave their element on the blocks they hit: fire burns, frost glazes, water pools"},
+      {"id": "quiet_casting", "name": "Quiet Casting", "text": "your spells make no sound, so foes can't hear where they came from"},
+      "overtone", "echo", "bank_shot", "spell_fusion", "beam"
+    ],
+    "battlemage": [
+      {"id": "close_quarters", "name": "Close Quarters", "text": "a spell cast at a foe within 3 blocks can't miss"},
+      {"id": "mana_skin", "name": "Mana Skin", "text": "while your mana is full, the first blow on you in a fight takes mana, not health"},
+      "spellblade", "staff_parry", "plated_casting", "rune_strike", "storm_within"
+    ],
+    "spellwright": [
+      {"id": "cut_the_deck", "name": "Cut the Deck", "text": "sneak-use a wand to cut its deck back to the first card"},
+      {"id": "trade_cards", "name": "Trade Cards", "text": "hand a card from your wand into a friend's wand within reach"},
+      "palm", "next_card", "field_shuffle", "reprise", "grand_deck"
+    ]
+  },
+  "construction": {
+    "carpenter": [
+      "joinery",
+      {"id": "creaky_boards", "name": "Creaky Boards", "text": "boards you lay creak under any foot but yours, so you hear who walks your floors"},
+      {"id": "built_ins", "name": "Built-ins", "text": "a cupboard or shelf you build into a wall holds things like a chest and counts as furniture"},
+      "mouldings", "heirloom", "fine_work", "master_builder"
+    ],
+    "mason": [
+      {"id": "rubble_fill", "name": "Rubble Fill", "text": "a wall with a core of rubble and gravel stands as well as solid stone"},
+      {"id": "good_draw", "name": "Good Draw", "text": "a fireplace you build carries its smoke up and out, so it never fills the room"},
+      "dry_stone", "arches", "murder_holes", "breach_mender", "bastion"
+    ],
+    "glazier": [
+      {"id": "cullet", "name": "Cullet", "text": "broken glass you sweep up melts back into glass"},
+      {"id": "one_way_pane", "name": "One-Way Pane", "text": "a pane you silver lets you see out while nobody sees in"},
+      "leaded_lights", "stained_glass", "skylights", "lamplighter", "grand_hall"
+    ]
+  },
+  "engineering": {
+    "mechanic": [
+      {"id": "shear_pin", "name": "Shear Pin", "text": "a machine you fit with a shear pin stops when overloaded instead of breaking"},
+      {"id": "freewheel", "name": "Freewheel", "text": "a machine you fit with a freewheel coasts on after its power stops and finishes the piece in hand"},
+      "hand_crank", "field_repair", "overclock", "tolerances", "clockmaker"
+    ],
+    "electrician": [
+      {"id": "test_lamp", "name": "Test Lamp", "text": "touch a test lamp to a line and its glow shows whether it's live, and how strongly"},
+      {"id": "fuse_box", "name": "Fuse Box", "text": "a fuse you set blows before a fault can burn the machines behind it"},
+      "hot_work", "logic", "substations", "insulation", "lightning_tamer"
+    ],
+    "architect": [
+      "plumb_line",
+      {"id": "stencils", "name": "Stencils", "text": "stencil a pipe or belt with what it carries, and everyone sees the label"},
+      {"id": "colour_code", "name": "Colour Code", "text": "dye a belt or pipe and it joins only others of its colour"},
+      "belt_sense", "dual_patterns", "blueprints", "factory_mind"
+    ]
+  },
+  "logging": {
+    "feller": [
+      {"id": "timber", "name": "Timber!", "text": "shout as a tree goes and animals, townsfolk and friends step out of its way"},
+      {"id": "limbing", "name": "Limbing", "text": "a tree you fell sheds its branches as sticks and kindling as it lands"},
+      "notch", "crown_drop", "domino", "stump_puller", "lumberlord"
+    ],
+    "sawyer": [
+      {"id": "sawdust", "name": "Sawdust", "text": "the sawdust from your bucking packs into tinder and fuel bricks"},
+      {"id": "froe_work", "name": "Froe Work", "text": "split a log into shingles and fence rails with a froe, no saw needed"},
+      "quarter_sawing", "bark_stripper", "fine_grain", "pitch_kiln", "curved_timber"
+    ],
+    "forester": [
+      {"id": "thinning", "name": "Thinning", "text": "fell the weakest trees of a grove and the rest grow faster"},
+      {"id": "windbreak", "name": "Windbreak", "text": "a row of trees you plant shelters the crops and houses behind it from wind and storm"},
+      "seed_pocket", "grove_sense", "coppicing", "old_growth", "living_timber"
+    ]
+  },
+  "sentinel": {
+    "shieldwall": [
+      {"id": "shield_rest", "name": "Shield Rest", "text": "lean on your raised shield and your stamina comes back while you block"},
+      {"id": "lock_shields", "name": "Lock Shields", "text": "block beside an ally who blocks and neither of you can be struck from the side"},
+      "shield_up", "bash", "bulwark_stance", "rebuff", "aegis"
+    ],
+    "plate": [
+      {"id": "glancing_blow", "name": "Glancing Blow", "text": "arrows that hit your plate at a slant glance off"},
+      {"id": "dead_weight", "name": "Dead Weight", "text": "in heavy armour no creature can grab, lift or carry you off"},
+      "heavy_frame", "anchor", "field_maintenance", "iron_grip", "iron_will"
+    ],
+    "vanguard": [
+      {"id": "eyes_behind", "name": "Eyes Behind", "text": "a foe creeping up behind an ally within 8 blocks shows to you through walls"},
+      {"id": "drag_to_safety", "name": "Drag to Safety", "text": "grab an ally under a quarter health and drag them along as you walk"},
+      "cover", "interpose", "war_cry", "hold_fast", "thin_line"
+    ]
+  },
+  "smithing": {
+    "bladesmith": [
+      {"id": "spark_test", "name": "Spark Test", "text": "grind a scrap of metal and its sparks tell you what it is"},
+      {"id": "draw_out", "name": "Draw Out", "text": "hammer a bar out long and a blade or part takes less metal"},
+      "forge_welding", "edge_sense", "damascus", "differential_hardening", "maker_s_mark"
+    ],
+    "armourer": [
+      {"id": "ringmaker", "name": "Ringmaker", "text": "coil scrap wire into rings and knit mail from them"},
+      {"id": "padding", "name": "Padding", "text": "line armour with wool or felt and it keeps the cold out"},
+      "field_rivets", "articulation", "layering", "tempered_shell", "bulwark"
+    ],
+    "founder": [
+      {"id": "hand_crucible", "name": "Hand Crucible", "text": "melt a nugget's worth of metal over a campfire for small castings: rings, pins, buttons"},
+      {"id": "remelt", "name": "Remelt", "text": "a flawed casting melts back down with nothing lost"},
+      "lost_wax_casting", "alloy_lore", "twin_cast", "slag_glass", "bell_founding"
+    ]
   }
 }

@@ -42,10 +42,22 @@
       "name": "Shieldwall",
       "nodes": [
         {
+          "id": "shield_rest",
+          "name": "Shield Rest",
+          "text": "lean on your raised shield and your stamina comes back while you block",
+          "level": 5
+        },
+        {
+          "id": "lock_shields",
+          "name": "Lock Shields",
+          "text": "block beside an ally who blocks and neither of you can be struck from the side",
+          "level": 10
+        },
+        {
           "id": "shield_up",
           "name": "Shield Up",
           "text": "raise a shield mid-roll",
-          "level": 5
+          "level": 15
         },
         {
           "id": "bash",
@@ -78,10 +90,22 @@
       "name": "Plate",
       "nodes": [
         {
+          "id": "glancing_blow",
+          "name": "Glancing Blow",
+          "text": "arrows that hit your plate at a slant glance off",
+          "level": 5
+        },
+        {
+          "id": "dead_weight",
+          "name": "Dead Weight",
+          "text": "in heavy armour no creature can grab, lift or carry you off",
+          "level": 10
+        },
+        {
           "id": "heavy_frame",
           "name": "Heavy Frame",
           "text": "heavy armour doesn't stop you sprinting",
-          "level": 5
+          "level": 15
         },
         {
           "id": "anchor",
@@ -114,10 +138,22 @@
       "name": "Vanguard",
       "nodes": [
         {
+          "id": "eyes_behind",
+          "name": "Eyes Behind",
+          "text": "a foe creeping up behind an ally within 8 blocks shows to you through walls",
+          "level": 5
+        },
+        {
+          "id": "drag_to_safety",
+          "name": "Drag to Safety",
+          "text": "grab an ally under a quarter health and drag them along as you walk",
+          "level": 10
+        },
+        {
           "id": "cover",
           "name": "Cover",
           "text": "block for an ally beside you",
-          "level": 5
+          "level": 15
         },
         {
           "id": "interpose",
