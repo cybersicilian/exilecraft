@@ -17,8 +17,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
  * The Slag Regent's accordion fist ({@link RegentPummel}): the bonk lands on a player standing well past the slam, after
- * the jabs and not before its wind-up is over; a wall in its lane stops it short; and a Regent whose maul is broken has
- * no fist to throw.
+ * the jabs and not before its wind-up is over; it keeps its aim when it throws one mid-stride and is shoved about; a wall
+ * in its lane stops it short; and a Regent whose maul is broken has no fist to throw.
  *
  * <p>Each test is a batch of its own: a test that passes discards every entity within a block of its small "empty"
  * structure, and the Regent's lane runs far past it. Each waits for the Regent's first tick, which builds its hitboxes
@@ -64,6 +64,33 @@ public final class RegentPummelGameTest {
                     + " blocks off in its lane (reach " + regent.pummel().reach() + ")");
             helper.assertTrue(player[0].hits.get(0).getEntity() == regent, "hit by " + player[0].hits.get(0));
         }).thenSucceed();
+    }
+
+    /**
+     * The Regent's own tick throws the pummel while it strides at the player, and it is shoved one way and the other all
+     * through the wind-up: neither its stride nor the shoves may turn it off its aim, so the bonk still lands. (Its
+     * stride once turned it straight back at the player the tick it aimed, and a body that moved kept that facing, so
+     * the fist, which runs off to its side, went past.)
+     */
+    @GameTest(template = "empty", timeoutTicks = 200, batch = "regent_pummel_stride")
+    public static void bonkHoldsItsAimOnTheMove(GameTestHelper helper) {
+        SlagRegentEntity regent = regent(helper);
+        TestPlayer[] player = new TestPlayer[1];
+        boolean[] shove = new boolean[1];
+        helper.onEachTick(() -> {
+            if (player[0] == null || !regent.pummel().busy(helper.getLevel().getGameTime())) return;
+            shove[0] = !shove[0]; // moving every tick, going nowhere
+            regent.setDeltaMovement(shove[0] ? 0.03 : -0.03, regent.getDeltaMovement().y, 0.0);
+        });
+        helper.startSequence().thenWaitUntil(() -> ready(helper, regent)).thenExecute(() -> {
+            player[0] = mark(helper, regent, "pummel_stride");
+            regent.setTarget(player[0]);
+        }).thenWaitUntil(() -> helper.assertTrue(regent.getDeltaMovement().horizontalDistanceSqr() > 1.0E-4,
+                "the Regent never strode at its target")).thenExecute(() -> regent.pummel().due()).thenWaitUntil(() ->
+                helper.assertTrue(regent.pummel().busy(helper.getLevel().getGameTime()), "the Regent never pummelled"))
+                .thenWaitUntil(() -> helper.assertFalse(player[0].hits.isEmpty(), "the bonk went wide of a player "
+                        + regent.distanceTo(player[0]) + " blocks off (reach " + regent.pummel().reach() + ")"))
+                .thenSucceed();
     }
 
     @GameTest(template = "empty", timeoutTicks = 120, batch = "regent_pummel_wall")

@@ -68,6 +68,11 @@ final class RegentPummel {
         if (inReach(target) && start(level, target)) timer = 0;
     }
 
+    /** Makes the next pummel due now, for its GameTest: the Regent's own tick throws it once the target is in reach. */
+    void due() {
+        timer = PERIOD;
+    }
+
     /** How far from the Regent the bonk carries the fist, seen from above; 0 before its hitboxes are built. */
     double reach() {
         Vec3 out = regent.parts().boneAt(CLIP, BONK, "maul");

@@ -51,6 +51,9 @@ import org.jetbrains.annotations.Nullable;
 public abstract class FrontierBoss extends Monster {
     protected static final EntityDataAccessor<Integer> PHASE =
             SynchedEntityData.defineId(FrontierBoss.class, EntityDataSerializers.INT);
+    /** Whether it holds a wind-up's facing ({@link #windingUp}), so clients draw its body on that facing at once too. */
+    private static final EntityDataAccessor<Boolean> HOLDING =
+            SynchedEntityData.defineId(FrontierBoss.class, EntityDataSerializers.BOOLEAN);
 
     protected final ServerBossEvent bossEvent;
     /** Hollow seals the fight in (#183). */
@@ -100,6 +103,7 @@ public abstract class FrontierBoss extends Monster {
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(PHASE, 1);
+        builder.define(HOLDING, false);
     }
 
     /** The boss bar, for tests. */
@@ -142,15 +146,34 @@ public abstract class FrontierBoss extends Monster {
         director.tick(this);
         if (isAlive()) finisher.tick((ServerLevel) level());
         if (tickCount % 20 == 0) score(getTarget() != null);
-        if (windingUp()) {
-            getNavigation().stop();
-            getMoveControl().setWantedPosition(getX(), getY(), getZ(), 0.0);
-            // Face the way the blow was aimed, not the target: the head (which the body turns after) looks ahead.
-            setYHeadRot(windupYaw);
-            setYBodyRot(windupYaw);
-            Vec3 ahead = position().add(Vec3.directionFromRotation(0.0F, windupYaw).scale(4.0));
-            getLookControl().setLookAt(ahead.x, getEyeY(), ahead.z);
-        }
+        if (windingUp()) hold();
+    }
+
+    /**
+     * Holds a wind-up's ground and facing: no steps, and its yaw, body and head all on the way the blow was aimed, not
+     * at the target. The yaw too: the move control turns the yaw toward its next step, and vanilla's body control sets
+     * the body to the yaw whenever the boss moves (the end of a stride, a shove), so a held body alone swung back off its
+     * mark and the blow, aimed from that body, went wide (the Slag Regent's pummel).
+     */
+    private void hold() {
+        getNavigation().stop();
+        getMoveControl().setWantedPosition(getX(), getY(), getZ(), 0.0);
+        setYRot(windupYaw);
+        setYHeadRot(windupYaw);
+        setYBodyRot(windupYaw);
+        Vec3 ahead = position().add(Vec3.directionFromRotation(0.0F, windupYaw).scale(4.0));
+        getLookControl().setLookAt(ahead.x, getEyeY(), ahead.z);
+    }
+
+    /**
+     * While it holds a wind-up's facing, its body keeps to its yaw, here and on every client ({@link #HOLDING}), rather
+     * than easing after its head over a second as vanilla's body control does, so the model draws the blow where it lands.
+     */
+    @Override
+    protected float tickHeadTurn(float yRot, float animStep) {
+        if (!(level().isClientSide ? entityData.get(HOLDING) : windingUp())) return super.tickHeadTurn(yRot, animStep);
+        yBodyRot = getYRot();
+        return animStep;
     }
 
     /**
@@ -169,6 +192,7 @@ public abstract class FrontierBoss extends Monster {
     protected void windup(int ticks, @Nullable GroundTell mark, Runnable land) {
         if (windups.isEmpty()) windupYaw = yBodyRot;
         windups.add(new Windup(ticks, land, mark));
+        hold(); // at once: a blow started in its own AI step would otherwise take that tick's step and turn after it
     }
 
     /** True while a blow winds up, or a finisher marks, holds or staggers it: it starts nothing new. */
@@ -254,6 +278,7 @@ public abstract class FrontierBoss extends Monster {
             }
         }
         super.aiStep();
+        if (!level().isClientSide) entityData.set(HOLDING, windingUp());
     }
 
     /** Held for the reveal: no goals, no attacks, no steps (gravity still holds). */
