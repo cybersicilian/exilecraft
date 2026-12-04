@@ -6709,3 +6709,32 @@ take each boss's particles or keep one pack-wide look. Settled by what each tell
    edge. It is set `far`, so it shows at every particle setting and nobody meets the wall unseen. It replaced vanilla's
    end rod. The set lives with the bosses' (`boss_particles/hollow.json`, `boss_drafts/hollow.particles.txt`) and no
    model throws it.
+
+## Vohr Ym Terat's combos (2026-12-03)
+
+Ian: "Vohr Ym Terat as a boss should really feel like she's executing detailed, dynamic, combos". Defaults taken,
+change what doesn't fit (docs/bosses/24-vohr-ym-terat.md § Combos, `boss/BossCombo`, `boss/vohr/VohrCombos`):
+
+1. **Strings branch on the dodge.** After each blow she reads where her partner went (behind, in front, in her shadow,
+   backed off) and answers it, rather than playing a fixed string. The choreography is data, so it tunes without code.
+2. **Three links in the first act, five in the second.** The reap always ends a string.
+3. **No partner is struck twice in one string.** A hit turns the dance to the nearest other player not in grace, or
+   ends it: solo, a string lands at most one blow. Each link keeps its own marked tell (12 ticks at the least).
+4. **The feint lands nothing and has no floor mark**: the floor never lies.
+5. **A string dodged clean ends in her bow**, her mask (the weak spot) at sword height for 36 ticks: reading her dance
+   is how the group reaches her face. A string that drew blood ends with no opening.
+6. **Five new link clips** (backhand, held sweep, pirouette, feint, bow); a link whose clip isn't baked is never danced.
+7. **The runner is shared** (`boss/BossCombo`), so the next melee boss with strings uses it rather than a timer of its own.
+
+Then: "she should feel like a lethal ballerina".
+
+8. **She keeps count.** Two counts to each beat of her 90 bpm waltz (6⅔ ticks): after a string's first blow, every gap
+   stretches (never shortens) until the next blow lands on a count. The count is the runner's, so any boss can dance
+   to its own music.
+9. **She glides between links**, on pointe at up to 0.4 blocks a tick: in to 3.5 blocks before a cut (at most 2 blocks,
+   since cuts answer a partner in reach), back to 7 before the spike. The glide never strikes, and every mark is drawn
+   where she stands when the move starts.
+10. **The fouettés** (P2): three whipped turns on the spot, the pirouette's ring cut on each, two counts apart; one hit
+    per player at most. A sixth link clip (event 85).
+11. **Ballet names** for what a player reads: grand jeté (the long step), arabesque (the held sweep), port de bras (the
+    feint), révérence (the bow). The code keeps its plain move names.
