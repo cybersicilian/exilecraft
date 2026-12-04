@@ -38,7 +38,8 @@ Save the weights and print their SHA-256:
 python3 tools/conlang/back/reverse.py urun --save /tmp/urun-back.npz
 ```
 
-Run these from `tools/conlang/`, or give the spec's full path.
+Run these from `tools/conlang/`, or give the spec's full path. `conlang.py back SPEC "text"` does the same.
+Writing the weights and checking draw a progress bar on stderr (`CONLANG_QUIET=1` silences it).
 
 ## The check: a round trip
 
@@ -94,6 +95,7 @@ Pass means the round trip is exact.
 | Set | Round trips | Role |
 | --- | --- | --- |
 | Tazhri `[examples]` | 10/10 | practice |
+| Osvtest `[examples]` (OSXV, head-final, tense and negation prefixes, base-8 numbers joined with "-") | 18/18 | practice: four misses fixed on 2026-12-04: stacked prefixes; hyphen-joined numbers; a pronoun recipient said as "gave her the gold"; and "hezesha", which spells both he-zesha (planted) and hezes-ha (build-LOC), now reads as the one whose endings fit the root (case on a noun, tense on a verb), the same on every run |
 | Urun `tools/urun/wsp/cases/practice*.txt` | 32/35 | practice |
 | Urun `tools/urun/tests/fixtures.json` | 20/22 | practice |
 | **Urun `cases/heldout-urun.txt`** | **11/12** | held out: frozen before any weight was written (sha256 `5d06df5a…`), scored once on the frozen weights (`fbd20ebc…`) |

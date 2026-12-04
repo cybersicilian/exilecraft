@@ -145,21 +145,39 @@ def _spell(s: Spec, root: str, combo: tuple, particles: bool = False):
 def _analyse(r: Reader, low: str, folded: tuple[str, ...]) -> tuple | None:
     s = r.spec
     prefixes = [a[:-1].lower() for a in s.g["affixes"].values() if a.endswith("-") and not a.endswith("+")]
-    stems = [low] + [low[len(p):] for p in prefixes if low.startswith(p) and len(low) > len(p)]
+    stems, todo = {low}, [low]
+    while todo:  # prefixes stack ("shi-zu-sassaish": future, then negative): strip them in any number
+        w = todo.pop()
+        for p in prefixes:
+            if p and w.startswith(p) and len(w) > len(p) and w[len(p):] not in stems:
+                stems.add(w[len(p):])
+                todo.append(w[len(p):])
     cands = {stem[:k] for stem in stems for k in range(1, len(stem) + 1) if stem[:k] in r.roots}
     want = tuple(sorted(folded))
     found: list[tuple] = []
-    for root in sorted(cands, key=len, reverse=True):
+    for root in sorted(cands, key=lambda c: (-len(c), c)):
         for combo in _combos(s):
             if _spell(s, root, combo, True) == (low, want):
                 found.append((root, *combo))
                 break
     if not found:
         return None
-    least = min(_cost(f[1:]) for f in found)
-    found = [f for f in found if _cost(f[1:]) == least]
+    cost = {f: _cost(f[1:]) + 2 * _misfit(r.roots[f[0]], f[1:]) for f in found}
+    least = min(cost.values())
+    found = [f for f in found if cost[f] == least]
     # equally cheap readings with the same endings are kept together (Urun "marut": great-ACC or chestnut-ACC)
     return tuple([[f[0] for f in found if f[1:] == found[0][1:]]] + list(found[0][1:]))
+
+
+NOMINAL = {"noun", "pron", "poss", "adj", "det"}
+
+
+def _misfit(readings: dict[str, str], combo: tuple) -> int:
+    """Endings the root's readings can't carry: a case on a root that is only a verb, a tense on one that is never a
+    verb (Osvtest "hezesha" is he-zesha, planted, not hezes-ha, build-LOC)."""
+    _, _, _, tense, case = combo
+    verbal = any(k == "verb" or k.startswith("cop_") or k == "mod" for k in readings)
+    return (case != "none" and not readings.keys() & NOMINAL) + (tense != "none" and not verbal)
 
 
 def _cost(combo: tuple) -> int:
@@ -196,11 +214,13 @@ def _sentence(r: Reader, sent: str, held: list[str], P: int, slots: int) -> list
     items: list[tuple[str, str, int]] = []  # (text, kind, value)
     i = 0
     while i < len(raw):
-        for n in range(min(5, len(raw) - i), 0, -1):
-            cand = " ".join(raw[i:i + n]).lower() if g["numbers"].get("join", " ") else "".join(raw[i:i + n]).lower()
-            if cand in r.numbers and not (n == 1 and cand in r.roots):
-                v, ordn = r.numbers[cand]
-                items.append((" ".join(raw[i:i + n]), "ord" if ordn else "num", v))
+        for n in range(min(9, len(raw) - i), 0, -1):
+            # a number is several words ("thi sath") or one with joins the tokens split ("sau-sath-fis")
+            hit = next(((c, sep) for sep in (" ", "") for c in [sep.join(raw[i:i + n]).lower()] if c in r.numbers
+                        and not (n == 1 and c in r.roots)), None)
+            if hit:
+                v, ordn = r.numbers[hit[0]]
+                items.append((hit[1].join(raw[i:i + n]), "ord" if ordn else "num", v))
                 i += n
                 break
         else:

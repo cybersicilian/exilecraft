@@ -28,6 +28,7 @@ from decide import FIELDS, block_e, decoder, extend, rank  # noqa: E402
 from english_out import AGR, AUX, FORMS, Out, render, spell  # noqa: E402
 from net import Grammar, block_a, block_b, block_c, block_d, embed, layout  # noqa: E402
 from nn import DT, Model  # noqa: E402
+from progress import Bar  # noqa: E402
 from spec import Spec  # noqa: E402
 from translator import compile_spec, translate, weight_arrays, weights_hash  # noqa: E402
 
@@ -71,12 +72,23 @@ class RVocab:
 
 
 def compile_reverse(s: Spec) -> tuple[Model, RVocab]:
-    V = RVocab.build(s)
-    G = Grammar(s)
-    L = layout(V, P, SLOTS, 0, 0)
-    extend(L, V)
-    blocks = [block_a(L, G), block_b(L, G), block_c(L, G), block_d(L, G), block_e(L, V, G), rank(L)]
-    return Model(L, blocks, decoder(L), {}, P), V
+    """Writes every weight from the spec, stage by stage (no training: this is the whole build)."""
+    with Bar(f"writing {s.name} -> English", 9) as bar:
+        V = RVocab.build(s)
+        G = Grammar(s)
+        bar.step("readings")
+        L = layout(V, P, SLOTS, 0, 0)
+        extend(L, V)
+        bar.step(f"layout, d_model {L.d}")
+        blocks = []
+        for name, make in (("A readings", lambda: block_a(L, G)), ("B clauses", lambda: block_b(L, G)),
+                           ("C phrases", lambda: block_c(L, G)), ("D roles", lambda: block_d(L, G)),
+                           ("E decisions", lambda: block_e(L, V, G)), ("F ranking", lambda: rank(L))):
+            blocks.append(make())
+            bar.step("block " + name)
+        dec = decoder(L)
+        bar.step("decoder")
+    return Model(L, blocks, dec, {}, P), V
 
 
 def run(model: Model, V: RVocab, text: str, trace: dict | None = None) -> list[tuple[str, str]]:
@@ -133,15 +145,17 @@ def check(s: Spec, lines: list[str], show: bool = True) -> int:
     fwd, FV = compile_spec(s)
     rev, RV = compile_reverse(s)
     same = 0
-    for line in lines:
-        x = translate(fwd, FV, line)
-        back = english(rev, RV, x)
-        again = translate(fwd, FV, back)
-        ok = again == x
-        same += ok
-        if show:
-            print(("ok   " if ok else "DIFF ") + line + f"\n     {s.name}: {x}\n     back: {back}" +
-                  ("" if ok else f"\n     again: {again}"))
+    with Bar("round trips", len(lines)) as bar:
+        for line in lines:
+            x = translate(fwd, FV, line)
+            back = english(rev, RV, x)
+            again = translate(fwd, FV, back)
+            ok = again == x
+            same += ok
+            if show:
+                bar.say(("ok   " if ok else "DIFF ") + line + f"\n     {s.name}: {x}\n     back: {back}" +
+                        ("" if ok else f"\n     again: {again}"))
+            bar.step(f"{same} exact")
     print(f"{same}/{len(lines)} round trips")
     return same
 

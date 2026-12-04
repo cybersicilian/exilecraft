@@ -26,12 +26,26 @@ from program import block_a, block_b, block_c, block_d, block_e, embed, layout  
 from urun import render  # noqa: E402
 from vocab import CASES, DERIVS, P, TENSES, Vocab, join, sentences  # noqa: E402
 
+sys.path.append(str(HERE.parent.parent / "conlang"))  # last, so its nn.py and program.py never shadow these
+from progress import Bar  # noqa: E402
+
 
 def build(tr: Translator) -> tuple[Model, Vocab]:
-    V = Vocab.build(tr.u)
-    L = layout(V)
-    blocks = [block_a(L), block_b(L), block_c(L), block_d(L), block_e(L, V), block_f(L)]
-    return Model(L, blocks, decoder(L), {}, P), V
+    """Writes every weight, stage by stage (no training: this is the whole build)."""
+    with Bar("writing Urun", 9) as bar:
+        V = Vocab.build(tr.u)
+        bar.step("vocabulary")
+        L = layout(V)
+        bar.step(f"layout, d_model {L.d}")
+        blocks = []
+        for name, make in (("A neighbours", lambda: block_a(L)), ("B clauses", lambda: block_b(L)),
+                           ("C places", lambda: block_c(L)), ("D phrase heads", lambda: block_d(L)),
+                           ("E decisions", lambda: block_e(L, V)), ("F ranking", lambda: block_f(L))):
+            blocks.append(make())
+            bar.step("block " + name)
+        dec = decoder(L)
+        bar.step("decoder")
+    return Model(L, blocks, dec, {}, P), V
 
 
 def run(model: Model, V: Vocab, tr: Translator, text: str, trace: dict | None = None) -> list[tuple[str, str]]:
@@ -93,14 +107,14 @@ def weights_hash(model: Model) -> str:
 
 def compare(model, V, tr, lines: list[str]) -> int:
     same = 0
-    for line in lines:
-        ref = render(tr.translate(line))
-        got = text_of(run(model, V, tr, line))
-        ok = ref == got
-        same += ok
-        print(("ok   " if ok else "DIFF ") + line)
-        if not ok:
-            print("     rule: " + ref + "\n     net:  " + got)
+    with Bar("comparing", len(lines)) as bar:
+        for line in lines:
+            ref = render(tr.translate(line))
+            got = text_of(run(model, V, tr, line))
+            ok = ref == got
+            same += ok
+            bar.say(("ok   " if ok else "DIFF ") + line + ("" if ok else "\n     rule: " + ref + "\n     net:  " + got))
+            bar.step(f"{same} identical")
     print(f"{same}/{len(lines)} sentences identical to the rule translator")
     return same
 
@@ -149,11 +163,13 @@ def main() -> int:
         import json
         cases = json.loads((HERE.parent / "tests" / "fixtures.json").read_text())
         same = 0
-        for c in cases:
-            got = text_of(run(model, V, tr, c["en"]))
-            same += got == c["urun"]
-            if got != c["urun"]:
-                print(f"DIFF {c['en']}\n     gold: {c['urun']}\n     net:  {got}")
+        with Bar("fixtures", len(cases)) as bar:
+            for c in cases:
+                got = text_of(run(model, V, tr, c["en"]))
+                same += got == c["urun"]
+                if got != c["urun"]:
+                    bar.say(f"DIFF {c['en']}\n     gold: {c['urun']}\n     net:  {got}")
+                bar.step(f"{same} identical")
         print(f"{same}/{len(cases)} golden cases")
     for t in a.text:
         if a.explain:

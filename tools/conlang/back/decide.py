@@ -34,7 +34,7 @@ ZONES = ("conj", "S", "V", "O", "X", "end")
 
 def extend(L: Layout, V) -> None:
     P = L.n("pos_oh")
-    for f in """zh_S zh_O zh_X h_needcop zo_S zo_O zo_X o_needcop a_pl a_1s a_wh a_has c_comp pred pa q_inv inv
+    for f in """zh_S zh_O zh_X h_iobj h_needcop zo_S zo_O zo_X o_needcop a_pl a_1s a_wh a_has c_comp pred pa q_inv inv
             gen d1 d2 d3 first o_comma o_not o_art o_negafter o_copafter emitted x_same x_prev rank_sc o_end""".split():
         L.add(f)
     for z in ZONES:
@@ -49,7 +49,8 @@ def block_e(L: Layout, V, G: Grammar) -> Block:
     P = L.n("pos_oh")
     eye = np.eye(P, dtype=DT) * B
     noun = HeadBuilder(L, "noun_role").bilinear("head_oh", "pos_oh", eye)
-    for src, dst in (("hz_S", "zh_S"), ("hz_O", "zh_O"), ("hz_X", "zh_X"), ("needcop", "h_needcop"), ("lead", "h_lead")):
+    for src, dst in (("hz_S", "zh_S"), ("hz_O", "zh_O"), ("hz_X", "zh_X"), ("needcop", "h_needcop"), ("lead", "h_lead"),
+                     ("rcp_io", "h_iobj")):
         noun.route(src, dst)
     owner = HeadBuilder(L, "owner_role").bilinear("h_gown", "pos_oh", eye)
     for src, dst in (("hz_S", "zo_S"), ("hz_O", "zo_O"), ("hz_X", "zo_X"), ("needcop", "o_needcop"), ("lead", "zo_lead")):
@@ -115,7 +116,7 @@ def _words(L: Layout, V, G: Grammar):
     for c in G.cases[1:]:
         p = V.case_prep.get(c)
         if p and c != G.obj:
-            s.term([("first",), ("h_case", G.cases.index(c)), ("!", "h_adp")], ("o_prep", X(p), 1))
+            s.term([("first",), ("h_case", G.cases.index(c)), ("!", "h_adp"), ("!", "h_iobj")], ("o_prep", X(p), 1))
     s.term([("first",), ("h_common",), ("!", "h_det"), ("!", "h_own"), ("!", "h_num"), ("!", "h_date")],
            ("o_art", 0, 1))
     for k in range(L.n("slot")):  # the noun says its date after itself

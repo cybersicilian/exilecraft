@@ -58,6 +58,8 @@ class Grammar:
         self.phrase_end = g["case_on"] == "phrase_end"
         self.v_last, self.v_first = g["order"][-1] == "V", g["order"][0] == "V"
         self.obj, self.poss = s.role("object"), s.role("possessor")
+        rcp = s.role("recipient")  # "gave her the gold": a recipient case English says bare, before the object
+        self.rcp = rcp if rcp not in ("none", self.obj) else None
         self.s_first = self.obj != "none" or g["order"].index("S") < g["order"].index("O")
         self.q_end = g["question"].get("at", "end") == "end"
         self.x_after_s = g["order"].index("S") < g["order"].index("X")
@@ -86,7 +88,7 @@ def layout(V, P: int, SLOTS: int, K: int, n_slots: int) -> Layout:
         n_nom n_hascase
         nounish edge verbmark has_other R_v R_ger R_adj R_n R_det R_own R_num R_adp R_adv R_conj vg adj_ctx det_ctx
         p_vg p_Radj n_Radj n2_Radj lv rv lvrv cl_conj npand open imp_open modh lone adjn
-        ph_hascase ph_adp ph_det ph_own ph_num ph_one ph_adj ph_adj2 common is_gen bare x_head o_head
+        ph_hascase ph_adp ph_det ph_own ph_num ph_one ph_adj ph_adj2 common is_gen bare x_head o_head o_later rcp_io
         h_hascase h_adp h_det h_own h_num h_one h_adj h_adj2 h_common h_gen h_bare h_x h_o ph_hasgen
         prior_bare c_v c_cop c_cop_past c_cop_fut c_cop_neg c_mod c_q c_vneg
         hz_S hz_O hz_X s_pl s_1s needcop copular cnt_pl comp""".split()
@@ -312,9 +314,11 @@ def block_d(L: Layout, G: Grammar) -> Block:
         .const("is_gen", B).const("bos", HAS).route("is_gen", "ph_hasgen")
     later = HeadBuilder(L, "bare_after").bilinear("clause_r", "clause_r", np.eye(P, dtype=DT) * 2 * B) \
         .bilinear("pos_oh", "pos_oh", table("after")).const("bare", B).const("bos", HAS).route("bare", "bare_later")
+    obj_later = HeadBuilder(L, "object_after").bilinear("clause_r", "clause_r", np.eye(P, dtype=DT) * 2 * B) \
+        .bilinear("pos_oh", "pos_oh", table("after")).const("o_head", B).const("bos", HAS).route("o_head", "o_later")
     opener = HeadBuilder(L, "clause_opener").bilinear("clause_r", "pos_oh", np.eye(P, dtype=DT) * B) \
         .route("imp_open", "c_imp")
-    heads = [read, prior, hasgen, later, opener,
+    heads = [read, prior, hasgen, later, obj_later, opener,
              _clause_has(L, "clause_verb", "R_v", [("R_v", "c_v"), ("m_tense", "c_vtense"), ("m_neg", "c_vneg")]),
              _clause_has(L, "clause_copula", "k_cop", [("k_cop", "c_cop"), ("k_cop_past", "c_cop_past"),
                                                        ("k_cop_fut", "c_cop_fut"), ("m_neg", "c_cop_neg")]),
@@ -326,9 +330,21 @@ def block_d(L: Layout, G: Grammar) -> Block:
     s1.term(base + [("bare",), ("!", "prior_bare")], (first, 0, 1))
     s1.term(base + [("bare",), ("prior_bare",)], (second, 0, 1))
     s1.term(base + [("o_head",)], ("hz_O", 0, 1))
-    s1.term(base + [("x_head",)], ("hz_X", 0, 1))
-    if G.x_after_s:  # a place said before the subject was put first on purpose ("In the spring, the woodward ...")
-        s1.term(base + [("x_head",), ("bare_later",)], ("lead", 0, 1))
+    # a pronoun or name in the recipient case ahead of an object is English's bare indirect object ("gave her the
+    # gold"), the reading the forward compiler gives such a word; any other case phrase is a place (X)
+    x_ways = [[("x_head",)]]
+    if G.rcp:
+        rc = ("ph_case", G.cases.index(G.rcp))
+        x_ways = [[("x_head",), ("!",) + rc], [("x_head",), rc, ("ph_adp",)],
+                  [("x_head",), rc, ("!", "ph_adp"), ("!", "o_later")],
+                  [("x_head",), rc, ("!", "ph_adp"), ("o_later",), ("!", "r_pron"), ("!", "k_name")]]
+        io = base + [("x_head",), rc, ("!", "ph_adp"), ("o_later",)]
+        for who in ([("r_pron",)], [("k_name",), ("!", "r_pron")]):
+            s1.term(io + who, [("rcp_io", 0, 1), ("hz_O", 0, 1)])
+    for way in x_ways:
+        s1.term(base + way, ("hz_X", 0, 1))
+        if G.x_after_s:  # a place said before the subject was put first on purpose ("In the spring, the woodward")
+            s1.term(base + way + [("bare_later",)], ("lead", 0, 1))
     s1.term([("!", "c_v"), ("!", "c_mod")], ("copular", 0, 1))  # no main verb: a copula clause, said or not
     s1.term([("ph_num",), ("!", "ph_one")], ("cnt_pl", 0, 1))
     s2 = Logic(L)
