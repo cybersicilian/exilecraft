@@ -563,8 +563,9 @@ term the character carries.
 
 **For other talk** (Exile Core `CharacterTags`): `of(player)`, `has(player, tag)`, `test(player, line)`;
 `fact(player, "tag:<line>")` answers a talk fact, for dialogue trees' `if`/`unless`; `label(player, line, text)` and
-`labelByFacts(player, facts, text)` put the tag in front of a reply. Dialogue trees will ask `tag:` facts once they land (#2118); Skald quests and the Exile AI
-writer are #2121. Tags are read fresh each time, so a flaw bought off
+`labelByFacts(player, facts, text)` put the tag in front of a reply. Dialogue trees (`exile/dialogue/*.json`, #2118) take `tag:<test>` as
+a fact in `if` and `unless`, and label the answer it opens: the Caretaker offers a Tradesfolk "[Tradesfolk] Hold still. I
+can mend that." and a Wrought "[Wrought] The artificers made my people too." Skald quests and the Exile AI writer are #2121. Tags are read fresh each time, so a flaw bought off
 or a boon woken later shows at once.
 
 `python3 tools/skills/check_traits.py` checks the table against the species, groups, backgrounds, boons and flaws, that

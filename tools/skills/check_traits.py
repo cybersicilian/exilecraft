@@ -70,6 +70,12 @@ def dialogue_tags(need, species, backgrounds, feats, flaws):
             need(set(e.get("who", [])) <= trades, f"{what}: unknown trade {sorted(set(e.get('who', [])) - trades)}")
             for k in ("line", "label"):
                 need(k not in e or e[k] in lang, f"{what}: no lang line {e.get(k)}")
+
+    for tree in sorted(ROOT.glob("mods/*/src/main/resources/data/*/exile/dialogue/*.json")):
+        facts = re.findall(r'"tag:([^"]*)"', tree.read_text("utf-8"))
+        for f in facts:
+            named = gate_tags(f)
+            need(named is not None and set(named) <= set(tags), f"dialogue {tree.name}: unknown tag in 'tag:{f}'")
     return tags
 
 

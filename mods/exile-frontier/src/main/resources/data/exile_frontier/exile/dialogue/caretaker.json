@@ -1,5 +1,5 @@
 {
-  "_doc": "The Caretaker's talk (CaretakerEntity, Ian 2026-12-03). Few words; it hints and never explains (docs/lore/history.md voice rule). Facts: returned (Iteration past the first), many (Iteration 5 or more). Every answer node offers the root's questions again (answers_from), so nobody presses Back.",
+  "_doc": "The Caretaker's talk (CaretakerEntity, Ian 2026-12-03). Few words; it hints and never explains (docs/lore/history.md voice rule). Facts: returned (Iteration past the first), many (Iteration 5 or more), tag:<test> (the character's dialogue tags, docs/characters.md; such an answer shows as [Tag] ...). Every answer node offers the root's questions again (answers_from), so nobody presses Back.",
   "keys": "exile_frontier.caretaker.talk.",
   "start": "hello",
   "farewell": [
@@ -34,11 +34,20 @@
     },
     "arm": {
       "line": ".arm",
-      "answers": [{"label": ".ask.mend", "to": "mend", "once": true}],
+      "answers": [
+        {"label": ".ask.mend", "to": "mend", "once": true},
+        {"label": ".ask.mend.hands", "to": "mended", "if": ["tag:tradesfolk"], "once": true}
+      ],
       "answers_from": "hello"
     },
     "mend": {"line": ".mend", "do": ["steam"], "answers_from": "hello"},
-    "made": {"line": ".made", "answers_from": "hello"},
+    "mended": {"line": ".mended", "do": ["creak"], "answers_from": "hello"},
+    "made": {
+      "line": ".made",
+      "answers": [{"label": ".ask.kin", "to": "kin", "if": ["tag:wrought"], "once": true}],
+      "answers_from": "hello"
+    },
+    "kin": {"line": ".kin", "do": ["steam"], "answers_from": "hello"},
     "where": {
       "line": ".where",
       "do": ["pods"],

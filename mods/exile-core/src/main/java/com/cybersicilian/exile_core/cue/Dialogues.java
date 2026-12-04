@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.cue;
 
 import com.cybersicilian.exile.rules.dialogue.DialogueTree;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.character.CharacterTags;
 import com.cybersicilian.exile_core.character.Characters;
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
@@ -34,7 +35,9 @@ import org.jetbrains.annotations.Nullable;
  * {@code <ns>:<id>}. Any {@link Talker} can hold one: open it with {@link #open} when the player talks to it, and pass
  * every button press to {@link #choose}. The speaker answers through a {@link Host}: which facts hold, the values filled
  * into lines, the actions its nodes ask for. What each character has heard ({@code seen:<node>}) is kept on the player
- * across deaths, per character, so a speaker can tell a first meeting from a return.
+ * across deaths, per character, so a speaker can tell a first meeting from a return. A {@code tag:<test>} fact asks the
+ * character's dialogue tags ({@link CharacterTags}, docs/characters.md § Dialogue tags): an answer gated
+ * {@code "if": ["tag:soldier"]} is offered to soldiers only and shows as {@code [Soldier] ...}.
  * <pre>{
  *   "keys": "exile_frontier.caretaker.talk.",      // prefixed to every key that starts with "."
  *   "start": "hello",
@@ -117,7 +120,8 @@ public final class Dialogues {
         heard(player, id, node);
         s.actions().forEach(a -> host.act(player, a));
         List<Talk.Option> options = s.offers().stream()
-                .map(o -> new Talk.Option(node + SEP + o.index(), Component.translatable(o.choice().key()))).toList();
+                .map(o -> new Talk.Option(node + SEP + o.index(), CharacterTags.labelByFacts(player,   // [Soldier] ...
+                        o.choice().gate().all(), Component.translatable(o.choice().key())))).toList();
         Talk.open(player, speaker, line(player, s.line(), host), options, host.voice());
         return true;
     }
@@ -132,7 +136,7 @@ public final class Dialogues {
         CompoundTag heard = memory(player, tree, false);
         return name -> name.startsWith(DialogueTree.SEEN)
                 ? heard.getBoolean(name.substring(DialogueTree.SEEN.length()))
-                : host.fact(player, name);
+                : CharacterTags.fact(player, name).orElseGet(() -> host.fact(player, name));
     }
 
     private static void heard(ServerPlayer player, ResourceLocation tree, String node) {
