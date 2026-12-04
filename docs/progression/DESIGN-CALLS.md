@@ -6694,3 +6694,18 @@ Defaults taken, change what doesn't fit:
    checks every clip for parts passing through each other; the clips' remaining crossings are #2072.
 8. **Her own particles and stand-in sounds.** Nine particles of her own (#2061); vanilla sounds until her set and
    theme B23 (#2070); the obol borrows the gold nugget's sprite (#2071).
+
+## Shared boss tells draw in whose particles ([#2061](https://github.com/cybersicilian/exilecraft/issues/2061), 2026-12-04)
+
+Ian: "also particle effects should be bespoke for bosses too". #2061 left open whether the tells every boss shares
+take each boss's particles or keep one pack-wide look. Settled by what each tell is about:
+
+1. **A blow's tell is the boss's.** `GroundMark`, `GroundArc` and `GroundLane` already take the particle from the boss
+   that winds up (the Regent's `slagfire`, the Matriarch's `glitter`, the Keeper's far-seen `mark`), and every new boss
+   passes its own. Where a blow lands is part of that boss's body language.
+2. **The arena seal is Hollow's, the same in every fight.** The seal is a Resonance wall and belongs to the mode, not
+   to the boss. A player should know it at a glance whoever they are fighting. So it draws in one particle of its own,
+   `exile_frontier:hollow/wall`: a pale note from the `resonance` ramp that hums up and fades, three high along the
+   edge. It is set `far`, so it shows at every particle setting and nobody meets the wall unseen. It replaced vanilla's
+   end rod. The set lives with the bosses' (`boss_particles/hollow.json`, `boss_drafts/hollow.particles.txt`) and no
+   model throws it.
