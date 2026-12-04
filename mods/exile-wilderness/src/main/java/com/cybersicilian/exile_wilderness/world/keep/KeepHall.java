@@ -120,7 +120,10 @@ final class KeepHall {
         }
     }
 
-    /** A seat for a giant nine blocks tall, its back of bell-frame oak bound in iron and crowned with oak spikes. */
+    /**
+     * A seat nine blocks high, too big even for 24-block Kaplan, its back of bell-frame oak bound in iron and crowned
+     * with oak spikes.
+     */
     private static void throne(KeepCanvas c) {
         int z0 = THRONE_Z;
         int back = DAIS.minZ();

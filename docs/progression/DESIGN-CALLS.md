@@ -6299,6 +6299,25 @@ calls 5 to 7 by card the same day.
 7. **Repeat fights** (*Ian's*, by card): the fire relights seven days after a kill.
 8. **Vanilla blocks only** for the keep: blackstone, basalt, magma and firelight, with oak for the Span and the throne
    (bell-frame oak from the Grove).
+9. **Massive, in four phases, many things at once** (Ian, the same day: "Kaplan should be a multi-phase, complex,
+   detailed, intricate boss to fight. He should be massive and challenge many things at once"). Defaults taken in the
+   plan's redraw, the exception to lean that boss fights are:
+   - **24 blocks tall** (13 across the shoulders, a 20-block axe). It fits the keep as built: a 3-block gap between his
+     feet and 5 blocks of deck beside each on the 21-wide Span, his hood among the fire cages, and the throne (seat 9,
+     back 30) still too big for him. Colossus size (about 38) would need a wider Span and taller hall: the plan's
+     open question 1.
+   - **Four phases and the Last Fall**, lines at 75, 50, 25 and 0, 12 to 14 minutes. Only a Fall crosses a line.
+   - **Three actors at once:** the Axe (and his stance), the Hand (free from phase 2) and the Clamp each hold one tell
+     slot, with its own colour, sound and shape, and the AttackDirector caps any one player at two landings in 30
+     ticks. The smoke's colour is the phase.
+   - **The verb per foot:** a bay falling under one foot brings him low (a damage window, head on the deck); under both
+     feet (planted, or the second bay while he is low) he Falls.
+   - **The Bailey is a second front:** stokers carry charcoal from its four clamps and Flare him; a runner can break
+     the clamps' hearts (open question 2). Peggers re-peg keys from the Pit Gate, and from the donjon from phase 3.
+   - **Einhar's throne works on him:** a player on the dais is a trespasser and turns him; in phase 4 he kneels to it
+     (the Summons), and nothing answers but the keep's chains.
+   - **His rig is built at 12 blocks and drawn at scale 2** with the pipeline's 2x skin, so texels stay 1/16 block.
+   Model: [#2067](https://github.com/cybersicilian/exilecraft/issues/2067).
 
 ## Realm roads: a realm's towns joined, feeding the capital above ([#1948](https://github.com/cybersicilian/exilecraft/issues/1948), 2026-12-03)
 

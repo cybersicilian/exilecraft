@@ -115,7 +115,7 @@ public final class KeepPlan {
         return -1;
     }
 
-    /** The throne dais north of the Pit, and the throne on it (a seat for a giant nine blocks tall). */
+    /** The throne dais north of the Pit, and the throne on it (seat nine blocks high, too big even for Kaplan). */
     public static final Rect DAIS = new Rect(-24, 24, -92, -72);
     public static final int THRONE_Z = -84;
     public static final int THRONE_BACK_TOP = 30;

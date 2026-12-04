@@ -81,7 +81,7 @@ with their fight, from this table.
 | 18 The Arc Tyrant | **Earthed** | It lifts the player as its lightning rod; the stroke comes down through them to earth. | Its verb: throw the target spire's breaker and the stroke takes the spire. |
 | 19 The Prism Choir | **Held Note** | It sings one held note at the player until they ring like glass and shatter. | Its verb: turn a mirror to return the note to its bell. |
 | 20 The Hollow Star | **Drawn In** | Its Draw pulls the player into the cube's face, where they are unmade. | Its verb: carry a star home during the draw, which breaks it. |
-| 23 Kaplan, Lieutenant of Einhar | **Felled** | He throws the player over his charcoal clamp and swings his bearded felling axe. | Its verb: drop the floor under him (cut out a key of his bay) and he falls, letting go. |
+| 23 Kaplan, Lieutenant of Einhar | **Felled** | He pins the player to the deck under his boot like a log on the block, and raises his bearded felling axe over them. | Its verb: drop the floor under that foot (cut out the last key of its bay) and he is brought low, letting go. |
 | 21 The Echoes: the Fall | **Foreseen** | It shows the player their own death three seconds ahead, a ghost of them falling where they stand. | Its verb: be somewhere else when it lands. The ring is the ghost's. |
 | 21 The Echoes: the Chord | **Unison** | It sings the player's note with its own until the two cancel. | Its verb: the group stands together on the call, and the chord breaks. |
 | 21 The Echoes: the Voice | **Last Word** | It speaks the player's name, and the word lands. | Its verb: strike the first voice before it finishes speaking. |

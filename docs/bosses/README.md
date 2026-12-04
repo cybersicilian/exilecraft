@@ -44,7 +44,7 @@ Status: **built** = a fight exists in `mods/exile-frontier/.../boss/` (models on
 | 10 Reach | The Arc Tyrant | new | Earth its landing: throw the target spire's breaker before the stroke | Crowned coil-chested conductor, 7.5 blocks | [18](18-arc-tyrant.md) |
 | 10 Reach | The Prism Choir | new | Return the song: turn mirrors home so each beam cracks its bell | The Tolling Ring turned over, in crystal | [19](19-prism-choir.md) |
 | 10 | The Hollow Star | new | Carry the stars home against its pull while the group covers | 24-block Nullium cube, star of rays, 40 blocks | [20](20-hollow-star.md) |
-| 10 Core | Kaplan, Lieutenant of Einhar | new (arena built; fight #1942) | Drop the floor under him: cut out the keys of the bay he stands on, and lose that floor | Hooded giant collier, a smoking charcoal clamp on his back, a bearded felling axe; 9 blocks | [23](23-kaplan.md) |
+| 10 Core | Kaplan, Lieutenant of Einhar | new (arena built; fight #1942, look #2067) | Drop the floor under him: cut out the keys of the bays under his feet (one brings him low, both drop him), and lose that floor | Hooded giant collier, a smoking charcoal clamp on his back, a bearded felling axe; 24 blocks, axe, hand and clamp attacking at once | [23](23-kaplan.md) |
 | 10 Afterlight | The Echoes (three) | new (#182) | Fall: live 3 s ahead. Chord: stand together or apart on call. Voice: strike the first voice | Caged star / cracked cube with notes / robed light figure | [21](21-echoes.md) |
 | 10 Afterlight | The Archon | new (#182) | Choose where you'll be put back on his Count | Thin artificer wearing the twelfth pod's shell | [22](22-archon.md) |
 | 10 Recurrence | The Recurrence | built (rush) | Every boss in ladder order | None (boss rush) | none |
@@ -86,7 +86,12 @@ Status: **built** = a fight exists in `mods/exile-frontier/.../boss/` (models on
 - **Kaplan (drop the floor under him) against the Drill Abbot, the Keeper and the arena devices** (2026-12-03). The
   Abbot's floor is dug for cover and nothing falls. The Keeper is lured under a sluice the arena works. Kaplan's keys
   are weak points any lens can break, with no held use, so he is not a seventh arena device. His verb spends the
-  group's own floor, which no other boss does.
+  group's own floor, which no other boss does. Redrawn the same day as a 24-block giant in four phases (Ian: "massive
+  and challenge many things at once"), and checked again: his **Grab** is not the Gleam Consort's swallow (it ends on
+  its own in 60 ticks with a throw, the held player fights on at his mask, and freeing them is a shortcut, not the
+  lesson); **the trespasser** is a place, not a token passed round as the Warden's noise is, and it only serves his
+  verb (it walks him over a cut bay); **the Summons** breaks first to his verb, so it is not the First Voice's
+  strike-before-it-speaks.
 - **Fairness.** Every plan gives tells with tick counts, a grace window after knockdown, a largest single hit at or
   under 50%, and a stated way out of the hardest combination. Nothing scanned reads as off-screen or random.
 - **Length.** Most plans run 350 to 480 lines against the brief's 200 to 350. Trim when revising.
