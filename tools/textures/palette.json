@@ -110,6 +110,8 @@
     "cinderbloom": ["4a120a", "7a1e0e", "a83214", "d0521c", "e8803a", "f4ac6a"],
     "scintillant": ["4a3d5c", "655376", "826d91", "a08cac", "bdacc6", "d9cddf"],
     "glimmer": ["3b1d4a", "5d2d6d", "864790", "b06bb2", "d498cf", "eec4e8", "fcecf9"],
-    "rusted_iron": ["1a1616", "2c2120", "3f2e2c", "553c37", "6c4c42", "89675c", "ac8b7d"]
+    "rusted_iron": ["1a1616", "2c2120", "3f2e2c", "553c37", "6c4c42", "89675c", "ac8b7d"],
+    "wraith_white": ["4e5468", "7c8399", "a7aec1", "cdd2de", "e8ebf2", "f8f9fc", "ffffff"],
+    "umbra": ["040307", "09070f", "100c19", "181225", "221a33", "2f2445"]
   }
 }

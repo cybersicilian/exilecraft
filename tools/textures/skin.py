@@ -46,6 +46,8 @@ METALS = {"brass", "gold", "bellbronze", "copper", "iron", "steel", "blackened_i
 BASE = {"brass": 0.55, "gold": 0.55, "bellbronze": 0.5, "copper": 0.42, "blackened_iron": 0.42, "cast_iron": 0.45,
         "iron": 0.45, "slag": 0.5, "cobalt": 0.55, "linen": 0.62, "glass": 0.6, "resonance": 0.6, "ember": 0.6,
         "verdigris": 0.5, "storm_cloud": 0.45, "ink": 0.4, "raw_clay": 0.72}
+# Vohr Ym Terat (docs/bosses/24): her blazing white sits high on its ramp; her shadow mass on the middle of its own.
+BASE.update({"wraith_white": 0.82, "umbra": 0.5})
 # The swatch each material paints its detail from, when the sheet has one.
 SWATCH = {"brass": "gilt_brass", "gold": "gilt_brass", "bellbronze": "bell_bronze", "copper": "hammered_copper",
           "blackened_iron": "blackened_iron", "iron": "riveted_iron", "cast_iron": "cast_iron", "slag": "slag_crust",
@@ -307,6 +309,41 @@ class Skin:
             for t in range(k, long - k, 2 * k):
                 yy, xx = (y + h // 2, x + t) if w >= h else (y + t, x + w // 2)
                 self.put(yy, xx, self.colour(material, np.array(0.15)))
+        if "harlequin" in finish and side in UPRIGHT and w >= 3 * k and h >= 4 * k:
+            self.harlequin(x, y, w, h, material, material in GLOWING or "glow" in finish)
+        if "gilt" in finish and side in UPRIGHT and w >= 3 * k and h >= 3 * k:
+            self.gilt(x, y, w, h, material in GLOWING or "glow" in finish)
+
+    def gilt(self, x: int, y: int, w: int, h: int, glows: bool) -> None:
+        """A gilt edge (Vohr Ym Terat's coat, plates and cuffs): a gold line a texel wide one texel in from the face's
+        border, bright along its top and left and darker along its bottom and right, so it reads as a raised rim."""
+        jj, ii = np.mgrid[0:h, 0:w]
+        ring = np.minimum(np.minimum(ii, w - 1 - ii), np.minimum(jj, h - 1 - jj)) == 1
+        lit = ring & ((jj == 1) | (ii == 1))
+        for mask, tone in ((lit, 0.86), (ring & ~lit, 0.5)):
+            ys, xs = jj[mask] + y, ii[mask] + x
+            self.put(ys, xs, self.colour("gold", np.full(len(ys), tone)), glow=glows)
+
+    def harlequin(self, x: int, y: int, w: int, h: int, material: str, glows: bool) -> None:
+        """Harlequin lozenges (Vohr Ym Terat's motley): diamonds four model pixels wide and six tall, every other one a
+        shade down its own ramp and their edges a shade further, so the white still blazes and the face's light and
+        bevel read through; a gold pip where four diamonds meet."""
+        k = self.k
+        jj, ii = np.mgrid[0:h, 0:w]
+        a = (ii + 0.5) / (4 * k) + (jj + 0.5) / (6 * k)
+        b = (ii + 0.5) / (4 * k) - (jj + 0.5) / (6 * k)
+        da, db = np.abs(a - np.round(a)), np.abs(b - np.round(b))
+        seam = (da < 0.5 / (4 * k)) | (db < 0.5 / (4 * k))
+        pip = (da < 0.9 / (4 * k)) & (db < 0.9 / (4 * k))
+        dark = ((np.floor(a) + np.floor(b)) % 2 == 1) & ~seam
+        ramp = self.ramps[material]
+        for mask, step in ((dark, 1), (seam & ~pip, 2)):
+            ys, xs = jj[mask] + y, ii[mask] + x
+            here = self.base[ys, xs, :3]
+            idx = np.argmin(((here[:, None, :] - ramp[None, :, :]) ** 2).sum(-1), axis=1)
+            self.put(ys, xs, ramp[np.maximum(idx - step, 0)], glow=glows)
+        ys, xs = jj[pip] + y, ii[pip] + x
+        self.put(ys, xs, self.colour("gold", np.full(len(ys), 0.7)), glow=glows)
 
     def casing(self, x: int, y: int, w: int, h: int, dark: bool, upright: bool, rng: np.random.Generator) -> None:
         """Create's casing panel inside a one-pixel frame: planks two model pixels wide (across an upright face, along

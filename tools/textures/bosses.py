@@ -38,6 +38,7 @@ BOSSES = {"slag_regent": ["slag_regent"], "gale_orrery": ["gale_orrery", "orrery
           "tolling_ring": ["tolling_ring", "tolling_bell"], "foundry_keeper": ["foundry_keeper"],
           "splinter_matriarch": ["splinter_matriarch", "splinterling", "egg_sac"],
           "mossback_engine": ["mossback_engine"]}
+BOSSES["vohr_ym_terat"] = ["vohr_ym_terat"]
 BOSSES["ooze_regent"] = ["ooze_regent", "gel_cork"]
 # model: its other skins, the same UVs painted with materials swapped (``<model>_<variant>.png`` and its glowmask), for a
 # boss whose look follows where it rose: the Ooze Regent and its corks in earth slime on an earth slime island.
@@ -68,6 +69,8 @@ CRACKS = {
     "splinter_matriarch": {"zones": ["core", "spire_a", "spire_b1", "spire_b2", "spire_c1", "spire_c2"],
                            "origins": ["thorax", "abdomen", "head", "leg_l2_femur", "leg_r3_femur"]},
 }
+# The mask (her weak spot), the spike and the blade crack by their own hits; her motley from the chest down.
+CRACKS["vohr_ym_terat"] = {"zones": ["mask", "spike", "blade"], "origins": ["bodice", "waist", "right_arm", "left_leg"]}
 # The nucleus (the weak point) cracks by its own hits, the crown's crystals as the body is hurt; gel never cracks.
 CRACKS["ooze_regent"] = {"zones": ["nucleus"], "origins": ["crown"]}
 # ``--only BOSS``: write just these bosses, so one boss's session never writes another's half-done drafts.

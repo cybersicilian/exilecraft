@@ -21,6 +21,8 @@ import com.cybersicilian.exile_frontier.boss.TollingBellEntity;
 import com.cybersicilian.exile_frontier.boss.TollingRingEntity;
 import com.cybersicilian.exile_frontier.boss.omen.BossOmenBlock;
 import com.cybersicilian.exile_frontier.boss.omen.BossOmenBlockEntity;
+import com.cybersicilian.exile_frontier.boss.vohr.CharonsObolItem;
+import com.cybersicilian.exile_frontier.boss.vohr.VohrYmTeratEntity;
 import com.cybersicilian.exile_frontier.foundry.CaretakerEntity;
 import com.cybersicilian.exile_frontier.foundry.CryopodBlockEntity;
 import com.cybersicilian.exile_frontier.foundry.DescentGateBlock;
@@ -93,6 +95,10 @@ public final class FrontierRegistries {
             () -> EntityType.Builder.<LooseStormEntity>of(LooseStormEntity::new, MobCategory.MISC)
                     .sized(3.5F, 1.75F).fireImmune().noSave().clientTrackingRange(10).updateInterval(2)
                     .build(ExileFrontier.MOD_ID + ":loose_storm"));
+    // Vohr Ym Terat, Harlequin of Charon (Act 9 side, docs/bosses/24-vohr-ym-terat.md): six blocks tall and slim.
+    public static final DeferredHolder<EntityType<?>, EntityType<VohrYmTeratEntity>> VOHR_YM_TERAT = ENTITIES.register("vohr_ym_terat",
+            () -> EntityType.Builder.<VohrYmTeratEntity>of(VohrYmTeratEntity::new, MobCategory.MONSTER)
+                    .sized(1.6F, 6.0F).fireImmune().clientTrackingRange(16).build(ExileFrontier.MOD_ID + ":vohr_ym_terat"));
     // The Splinter Matriarch (rung 2, docs/bosses/03-splinter-matriarch.md), the pegs of her web and her spires' shards.
     public static final DeferredHolder<EntityType<?>, EntityType<SplinterMatriarchEntity>> SPLINTER_MATRIARCH = ENTITIES.register("splinter_matriarch",
             () -> EntityType.Builder.<SplinterMatriarchEntity>of(SplinterMatriarchEntity::new, MobCategory.MONSTER)
@@ -425,6 +431,12 @@ public final class FrontierRegistries {
     public static final DeferredItem<Item> SLAG_REGENT_SPAWN_EGG = ITEMS.registerItem("slag_regent_spawn_egg",
             p -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(SLAG_REGENT, 0x3a2a24, 0xff7a1a, p),
             new Item.Properties());
+    /** Vohr Ym Terat's summon, the fare for the crossing (docs/bosses/24-vohr-ym-terat.md § Summon). */
+    public static final DeferredItem<Item> CHARONS_OBOL = ITEMS.registerItem("charons_obol", CharonsObolItem::new,
+            new Item.Properties().stacksTo(16).rarity(Rarity.RARE));
+    public static final DeferredItem<Item> VOHR_YM_TERAT_SPAWN_EGG = ITEMS.registerItem("vohr_ym_terat_spawn_egg",
+            p -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(VOHR_YM_TERAT, 0xf4f4fa, 0xd4a637, p),
+            new Item.Properties());
     public static final Supplier<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.exile_frontier"))
             .icon(() -> new ItemStack(TUNED_CORE.get()))
@@ -436,8 +448,9 @@ public final class FrontierRegistries {
                         .forEach(i -> out.accept(i.get()));
                 List.of(STORM_LENS, ORRERY_GIMBAL, GALE_ORRERY_SPAWN_EGG).forEach(i -> out.accept(i.get()));
                 out.accept(SPLINTER_MATRIARCH_SPAWN_EGG.get());
+                List.of(CHARONS_OBOL, VOHR_YM_TERAT_SPAWN_EGG).forEach(i -> out.accept(i.get()));
                 // An omen for each boss with a summon clip (docs/bosses/README.md § Boss omens).
-                List.of(TOLLING_RING, FOUNDRY_KEEPER, SLAG_REGENT, GALE_ORRERY)
+                List.of(TOLLING_RING, FOUNDRY_KEEPER, SLAG_REGENT, GALE_ORRERY, VOHR_YM_TERAT)
                         .forEach(b -> out.accept(BossOmenBlock.stack(b.get())));
                 FOUNDRY_STONE_ITEMS.forEach(i -> out.accept(i.get()));
                 GEODE_ITEMS.forEach(i -> out.accept(i.get()));

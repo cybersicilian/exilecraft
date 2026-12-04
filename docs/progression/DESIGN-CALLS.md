@@ -6664,3 +6664,33 @@ doesn't fit (`scene/client/IntroCard`, docs/score-and-scenes.md):
    wherever the camera has got to. The bars and card stay live over the held frame.
 5. **No new sound.** The stamp lands silent unless the scene puts a hit on the card's beat, so each reveal's sounds
    stay on its music.
+
+## Vohr Ym Terat, slice 1 ([#2069](https://github.com/cybersicilian/exilecraft/issues/2069), 2026-12-03)
+
+Ian: "Let's add and animate another boss, Vohr Ym Terat, Harlequin of Charon" (docs/bosses/24-vohr-ym-terat.md).
+Defaults taken, change what doesn't fit:
+
+1. **Her shadow is the lever.** It falls straight away from the brightest light near her (light over distance squared):
+   any block giving 12 or more within 16 blocks, or a light held at 10 or more. Each reap lands in that lane, 3 blocks
+   wide and 12 long, shorter under a high light; in the dark she aims it at whoever she likes. The light's source is
+   never asked (a torch, a campfire, a Create lamp, a spell's block).
+2. **The fare.** A reap that takes someone heals her 2% of her health a head; one that takes no one leaves her
+   **Unpaid** for 3 seconds, taking half again from every blow. Moving the light pays twice.
+3. **Lights out at half health.** She puts out the lights within 14 blocks: lamps are switched off, other light
+   blocks without a block entity are broken and dropped (so they can be picked up and set again); block entities and
+   fluids are spared. Five seconds on, the **Great Reap** takes everyone within 12 blocks who is not in light or
+   holding one, at 1.5 times a reap.
+4. **Called by Charon's Obol** at night under the open sky anywhere in the overworld until her Masque Stage exists
+   (#2068); she drops one again with 6-12 gold nuggets until her materials land. Her placement (an Act 9 side boss at
+   level 84, the Gleam Consort's band) is Ian's to confirm (#2068).
+5. **The spike is a spire, not a nail.** Ian of the first pass: "that nail driving the mask into her face just ain't
+   right". The spike is driven down through the shadow from above, the mask hangs from it on a gold clasp, and the
+   spire rises over her with a gold nimbus behind. Breaking it ends Pierce and leaves the mask crooked.
+6. **Polished and ornate** (Ian: "Doesn't look polished, threatening, or ornate enough"): spiked pauldrons, gold
+   claws, a gorget, a stomacher, dagged hems, larger harlequin lozenges with gold pips, a `gilt` rim finish on the
+   ornament.
+7. **Limbs apart** (Ian: "her limbs collide with each other"): her arms are set out past the ruff and rest 8° out from
+   her sides, and the arms carry no hitbox so the six-block scythe never swells her box. `tools/textures/geo_collide.py`
+   checks every clip for parts passing through each other; the clips' remaining crossings are #2072.
+8. **Her own particles and stand-in sounds.** Nine particles of her own (#2061); vanilla sounds until her set and
+   theme B23 (#2070); the obol borrows the gold nugget's sprite (#2071).

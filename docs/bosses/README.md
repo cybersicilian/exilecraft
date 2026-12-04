@@ -36,6 +36,7 @@ Status: **built** = a fight exists in `mods/exile-frontier/.../boss/` (models on
 | 7 | The Wither | new (vanilla rework) | Settle the tithe: clear each player's timed brand by touch, or bank it at a Tithe Post | Three skulls on an obsidian yoke, star in a cage | [10](10-wither.md) |
 | 8 | The Ender Dragon | new (vanilla rework) | Haul it out of the sky: harpoon and winch it down together | Vanilla dragon plus an enamel Seal harness | [11](11-ender-dragon.md) |
 | 9 *side* | The Gleam Consort | drafted (#55) | Cut your friend out: free the swallowed player before it digests them | Violet gel cube under an enamel veil | [12](12-gleam-consort.md) |
+| 9 *side* | Vohr Ym Terat | slice 1 built (#2069); placement Ian's (#2068) | Move the light: her reap falls along her shadow, so set the light that throws it off your friends | Six-block white harlequin, a gold mask clasped to a spike through a shadow head, a scythe | [24](24-vohr-ym-terat.md) |
 | 9 | The Siege Loom | new | Edit its pattern: plug the punched card's holes before it is read | Bridge-crane loom, 25-block beam | [13](13-siege-loom.md) |
 | 9 | The Cannon Walker | new | Get under the guns: cover to cover into its dead zone | Heron-legged gun deck, 8 blocks tall | [14](14-cannon-walker.md) |
 | 9 | The Drill Abbot | new | Dig in: trench the spoil deck so its Undercut stalls in the floor | Hooded monk on treads with a cone drill | [15](15-drill-abbot.md) |

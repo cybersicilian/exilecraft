@@ -269,6 +269,7 @@ needs nothing new.
 | B20 | The Hollow Star | Finale | 3 | 5:00 | Toll against Draw; four phases |
 | B21 | The Echoes | Afterlight | 3 | 3:30 | The Toll remembered, out of order |
 | B22 | The Archon | Afterlight | 3 | 4:00 | The title theme as a march, sung |
+| B23 | Vohr Ym Terat | 9 side | 3 | 3:00 | A danse macabre on a music box that winds down |
 
 ### A: Ambient beds
 
@@ -719,6 +720,11 @@ the music. The story's silences (the first night, the night after the Warden, th
 - Style: `epic final boss, 132 bpm, D minor, the title melody as a grand march, full orchestra and choir, tower bells, pulse synths, a scholar who wants to ring every star down, majestic and terrifying, ends on a single bell`
 - Exclude: `EDM, rock, pop`
 - Lyrics: `[Intro: bell] [March: choir "ah"] [Build] [Choir: "oh"] [Climax: full] [Outro: single bell]`
+
+**B23 Vohr Ym Terat**
+- Style: `instrumental, gothic boss battle, 90 bpm, B minor, a danse macabre waltz led by a music box and harpsichord, pizzicato strings, theatre organ, low brass swells, a lone wordless soprano, the music holds its breath before every strike, stretched and uncanny, a masked white dancer of death with a scythe`
+- Exclude: `vocals with words, EDM, rock`
+- Shape: `[Intro: music box, four bars] [Act 1: waltz] [Lights out: silence, one clap] [Act 2: full waltz, faster] [Outro: the music box winds down and stops]`
 
 ### A: Ambient beds
 
