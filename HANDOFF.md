@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-04 12:20 MST, by local-agent-mode-eng-journal: How-to cards stay put in the world and come back with H (4259de13). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-04 12:26 MST, by local-agent-mode-eng-journal: Grass and shrubs show no Latin line until studied (c038fa77). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -233,11 +233,9 @@ Older backlog (8 GB and performance, Lantern, pruning, Wake Hall, factory and po
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-04 12:26 MST** · local-agent-mode-eng-journal · `h-d28cca` — Grass and shrubs show no Latin line until studied (c038fa77). **Next:** Ian to try in game: look at grass and a dead bush with Jade, no Latin line; sketch or pick it up twice (lineage stage), and the line appears in Jade and on the item's tooltip.
 - **2026-12-04 12:20 MST** · local-agent-mode-eng-journal · `h-313c3c` — How-to cards stay put in the world and come back with H (4259de13). **Next:** Ian to try in game: cards stay put when turning; H on a block and on open air; the key cap at each card's foot.
 - **2026-12-04 12:20 MST** · local-agent-mode-eng-journal · `h-32167a` — More level-up choices before perks (0a4438fe): the first feat opens at character level 2 (then one per ten levels), and knacks (small feats in exile/feats/knacks.json, levers exile/characters/knacks.json, code character/KnackVerbs) fill the offer's perk and f… **Next:** #2220: grow the knack list to 15+ (each a verb no perk or feat already has). **Issues:** opened #2220.
-- **2026-12-04 12:20 MST** · local-agent-mode-eng-journal · `h-897e43` — Ledger skill page (d06a24d5, cb2e72c6): every perk of a found skill shows, a row per branch in level order; taken in colour, glimpsed faded, not yet dealt as a dark silhouette with the skill level it needs under it, name hidden until dealt; tooltip says the l… **Next:** Ian looks at a skill page in a client (Ledger > Skills > a skill): rows of five, silhouettes readable on the paper, level figures centred, tooltips right.
-- **2026-12-03 23:47 MST** · local-agent-mode-eng-journal · `h-915bdc` — Boss fights rework on the Slag Regent's model (8913c68a). **Next:** Reshoot the boss trailer with the display on: run caffeinate -d -u tools/lens/boss-trailer.sh through the game slot. **Issues:** opened #2162, #2163, #2164, #2165, #2166, #2167, #2168; closed #2083, #2084, #2087.
-- **2026-12-03 23:47 MST** · local-agent-mode-eng-journal · `h-2818d2` — Kaplan's look, first slice (#2067, b4bf5cef). **Next:** 1.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
