@@ -1,0 +1,316 @@
+{
+ "name": "Varr",
+ "kind": "alphabet",
+ "kind_why": "24% of syllables have clusters",
+ "style": "round",
+ "style_why": "36% of consonants are hisses (typical 25%): brushed",
+ "cell": 12,
+ "weight": 1,
+ "base": 10,
+ "direction": "ltr",
+ "font": "exile_core:script/varr",
+ "digraphs": [
+  "th"
+ ],
+ "inherent_vowel": "o",
+ "affixes": {
+  "-ek": "U+E400",
+  "-os": "U+E401",
+  "-im": "U+E402",
+  "-ir": "U+E403",
+  "-um": "U+E404",
+  "-ur": "U+E405",
+  "-an": "U+E406"
+ },
+ "bands": {
+  "lab": 0,
+  "tip": 2,
+  "back": 4
+ },
+ "marks": {
+  "stop": "tick",
+  "nasal": "fall",
+  "fric": "pocket",
+  "sib": "bar",
+  "liquid": "hook"
+ },
+ "vowel_form": "ring",
+ "units": [
+  {
+   "key": "o",
+   "char": "U+006F",
+   "group": "vowels",
+   "label": "o"
+  },
+  {
+   "key": "a",
+   "char": "U+0061",
+   "group": "vowels",
+   "label": "a"
+  },
+  {
+   "key": "n",
+   "char": "U+006E",
+   "group": "consonants",
+   "label": "n"
+  },
+  {
+   "key": "r",
+   "char": "U+0072",
+   "group": "consonants",
+   "label": "r"
+  },
+  {
+   "key": "e",
+   "char": "U+0065",
+   "group": "vowels",
+   "label": "e"
+  },
+  {
+   "key": "h",
+   "char": "U+0068",
+   "group": "consonants",
+   "label": "h"
+  },
+  {
+   "key": "d",
+   "char": "U+0064",
+   "group": "consonants",
+   "label": "d"
+  },
+  {
+   "key": "i",
+   "char": "U+0069",
+   "group": "vowels",
+   "label": "i"
+  },
+  {
+   "key": "s",
+   "char": "U+0073",
+   "group": "consonants",
+   "label": "s"
+  },
+  {
+   "key": "t",
+   "char": "U+0074",
+   "group": "consonants",
+   "label": "t"
+  },
+  {
+   "key": "th",
+   "char": "U+E000",
+   "group": "consonants",
+   "label": "th"
+  },
+  {
+   "key": "v",
+   "char": "U+0076",
+   "group": "consonants",
+   "label": "v"
+  },
+  {
+   "key": "g",
+   "char": "U+0067",
+   "group": "consonants",
+   "label": "g"
+  },
+  {
+   "key": "k",
+   "char": "U+006B",
+   "group": "consonants",
+   "label": "k"
+  },
+  {
+   "key": "l",
+   "char": "U+006C",
+   "group": "consonants",
+   "label": "l"
+  },
+  {
+   "key": "m",
+   "char": "U+006D",
+   "group": "consonants",
+   "label": "m"
+  },
+  {
+   "key": "u",
+   "char": "U+0075",
+   "group": "vowels",
+   "label": "u"
+  },
+  {
+   "key": "z",
+   "char": "U+007A",
+   "group": "consonants",
+   "label": "z"
+  },
+  {
+   "key": "0",
+   "char": "U+0030",
+   "group": "figures",
+   "label": "0"
+  },
+  {
+   "key": "1",
+   "char": "U+0031",
+   "group": "figures",
+   "label": "1"
+  },
+  {
+   "key": "2",
+   "char": "U+0032",
+   "group": "figures",
+   "label": "2"
+  },
+  {
+   "key": "3",
+   "char": "U+0033",
+   "group": "figures",
+   "label": "3"
+  },
+  {
+   "key": "4",
+   "char": "U+0034",
+   "group": "figures",
+   "label": "4"
+  },
+  {
+   "key": "5",
+   "char": "U+0035",
+   "group": "figures",
+   "label": "5"
+  },
+  {
+   "key": "6",
+   "char": "U+0036",
+   "group": "figures",
+   "label": "6"
+  },
+  {
+   "key": "7",
+   "char": "U+0037",
+   "group": "figures",
+   "label": "7"
+  },
+  {
+   "key": "8",
+   "char": "U+0038",
+   "group": "figures",
+   "label": "8"
+  },
+  {
+   "key": "9",
+   "char": "U+0039",
+   "group": "figures",
+   "label": "9"
+  },
+  {
+   "key": ".",
+   "char": "U+002E",
+   "group": "marks",
+   "label": "."
+  },
+  {
+   "key": ",",
+   "char": "U+002C",
+   "group": "marks",
+   "label": ","
+  },
+  {
+   "key": ":",
+   "char": "U+003A",
+   "group": "marks",
+   "label": ":"
+  },
+  {
+   "key": ";",
+   "char": "U+003B",
+   "group": "marks",
+   "label": ";"
+  },
+  {
+   "key": "!",
+   "char": "U+0021",
+   "group": "marks",
+   "label": "!"
+  },
+  {
+   "key": "?",
+   "char": "U+003F",
+   "group": "marks",
+   "label": "?"
+  },
+  {
+   "key": "-",
+   "char": "U+002D",
+   "group": "marks",
+   "label": "-"
+  },
+  {
+   "key": "'",
+   "char": "U+0027",
+   "group": "marks",
+   "label": "'"
+  },
+  {
+   "key": "\"",
+   "char": "U+0022",
+   "group": "marks",
+   "label": "\""
+  },
+  {
+   "key": "(",
+   "char": "U+0028",
+   "group": "marks",
+   "label": "("
+  },
+  {
+   "key": ")",
+   "char": "U+0029",
+   "group": "marks",
+   "label": ")"
+  },
+  {
+   "key": "-ek",
+   "char": "U+E400",
+   "group": "signs",
+   "label": "-ek past"
+  },
+  {
+   "key": "-os",
+   "char": "U+E401",
+   "group": "signs",
+   "label": "-os future"
+  },
+  {
+   "key": "-im",
+   "char": "U+E402",
+   "group": "signs",
+   "label": "-im 1sg"
+  },
+  {
+   "key": "-ir",
+   "char": "U+E403",
+   "group": "signs",
+   "label": "-ir 2sg"
+  },
+  {
+   "key": "-um",
+   "char": "U+E404",
+   "group": "signs",
+   "label": "-um 1pl"
+  },
+  {
+   "key": "-ur",
+   "char": "U+E405",
+   "group": "signs",
+   "label": "-ur 2pl"
+  },
+  {
+   "key": "-an",
+   "char": "U+E406",
+   "group": "signs",
+   "label": "-an 3pl"
+  }
+ ]
+}

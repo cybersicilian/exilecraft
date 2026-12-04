@@ -1,0 +1,293 @@
+{
+ "name": "Tazhri",
+ "kind": "alphabet",
+ "kind_why": "15% of syllables have clusters",
+ "style": "square",
+ "style_why": "45% of consonants are flowing sounds (typical 40%): stamped",
+ "cell": 8,
+ "weight": 1,
+ "base": 10,
+ "direction": "ltr",
+ "font": "exile_core:script/tazhri",
+ "digraphs": [],
+ "inherent_vowel": "a",
+ "affixes": {
+  "-en": "U+E400",
+  "ta+": "U+E401",
+  "sa+": "U+E402",
+  "na+": "U+E403"
+ },
+ "bands": {
+  "tip": 0,
+  "back": 2,
+  "lab": 4
+ },
+ "marks": {
+  "stop": "tick",
+  "nasal": "fall",
+  "fric": "hook",
+  "sib": "bar",
+  "liquid": "pocket"
+ },
+ "vowel_form": "box",
+ "units": [
+  {
+   "key": "a",
+   "char": "U+0061",
+   "group": "vowels",
+   "label": "a"
+  },
+  {
+   "key": "r",
+   "char": "U+0072",
+   "group": "consonants",
+   "label": "r"
+  },
+  {
+   "key": "o",
+   "char": "U+006F",
+   "group": "vowels",
+   "label": "o"
+  },
+  {
+   "key": "n",
+   "char": "U+006E",
+   "group": "consonants",
+   "label": "n"
+  },
+  {
+   "key": "s",
+   "char": "U+0073",
+   "group": "consonants",
+   "label": "s"
+  },
+  {
+   "key": "u",
+   "char": "U+0075",
+   "group": "vowels",
+   "label": "u"
+  },
+  {
+   "key": "b",
+   "char": "U+0062",
+   "group": "consonants",
+   "label": "b"
+  },
+  {
+   "key": "d",
+   "char": "U+0064",
+   "group": "consonants",
+   "label": "d"
+  },
+  {
+   "key": "e",
+   "char": "U+0065",
+   "group": "vowels",
+   "label": "e"
+  },
+  {
+   "key": "h",
+   "char": "U+0068",
+   "group": "consonants",
+   "label": "h"
+  },
+  {
+   "key": "i",
+   "char": "U+0069",
+   "group": "vowels",
+   "label": "i"
+  },
+  {
+   "key": "k",
+   "char": "U+006B",
+   "group": "consonants",
+   "label": "k"
+  },
+  {
+   "key": "l",
+   "char": "U+006C",
+   "group": "consonants",
+   "label": "l"
+  },
+  {
+   "key": "m",
+   "char": "U+006D",
+   "group": "consonants",
+   "label": "m"
+  },
+  {
+   "key": "t",
+   "char": "U+0074",
+   "group": "consonants",
+   "label": "t"
+  },
+  {
+   "key": "v",
+   "char": "U+0076",
+   "group": "consonants",
+   "label": "v"
+  },
+  {
+   "key": "p",
+   "char": "U+0070",
+   "group": "consonants",
+   "label": "p"
+  },
+  {
+   "key": "z",
+   "char": "U+007A",
+   "group": "consonants",
+   "label": "z"
+  },
+  {
+   "key": "0",
+   "char": "U+0030",
+   "group": "figures",
+   "label": "0"
+  },
+  {
+   "key": "1",
+   "char": "U+0031",
+   "group": "figures",
+   "label": "1"
+  },
+  {
+   "key": "2",
+   "char": "U+0032",
+   "group": "figures",
+   "label": "2"
+  },
+  {
+   "key": "3",
+   "char": "U+0033",
+   "group": "figures",
+   "label": "3"
+  },
+  {
+   "key": "4",
+   "char": "U+0034",
+   "group": "figures",
+   "label": "4"
+  },
+  {
+   "key": "5",
+   "char": "U+0035",
+   "group": "figures",
+   "label": "5"
+  },
+  {
+   "key": "6",
+   "char": "U+0036",
+   "group": "figures",
+   "label": "6"
+  },
+  {
+   "key": "7",
+   "char": "U+0037",
+   "group": "figures",
+   "label": "7"
+  },
+  {
+   "key": "8",
+   "char": "U+0038",
+   "group": "figures",
+   "label": "8"
+  },
+  {
+   "key": "9",
+   "char": "U+0039",
+   "group": "figures",
+   "label": "9"
+  },
+  {
+   "key": ".",
+   "char": "U+002E",
+   "group": "marks",
+   "label": "."
+  },
+  {
+   "key": ",",
+   "char": "U+002C",
+   "group": "marks",
+   "label": ","
+  },
+  {
+   "key": ":",
+   "char": "U+003A",
+   "group": "marks",
+   "label": ":"
+  },
+  {
+   "key": ";",
+   "char": "U+003B",
+   "group": "marks",
+   "label": ";"
+  },
+  {
+   "key": "!",
+   "char": "U+0021",
+   "group": "marks",
+   "label": "!"
+  },
+  {
+   "key": "?",
+   "char": "U+003F",
+   "group": "marks",
+   "label": "?"
+  },
+  {
+   "key": "-",
+   "char": "U+002D",
+   "group": "marks",
+   "label": "-"
+  },
+  {
+   "key": "'",
+   "char": "U+0027",
+   "group": "marks",
+   "label": "'"
+  },
+  {
+   "key": "\"",
+   "char": "U+0022",
+   "group": "marks",
+   "label": "\""
+  },
+  {
+   "key": "(",
+   "char": "U+0028",
+   "group": "marks",
+   "label": "("
+  },
+  {
+   "key": ")",
+   "char": "U+0029",
+   "group": "marks",
+   "label": ")"
+  },
+  {
+   "key": "-en",
+   "char": "U+E400",
+   "group": "signs",
+   "label": "-en plural"
+  },
+  {
+   "key": "ta+",
+   "char": "U+E401",
+   "group": "signs",
+   "label": "ta+ past"
+  },
+  {
+   "key": "sa+",
+   "char": "U+E402",
+   "group": "signs",
+   "label": "sa+ future"
+  },
+  {
+   "key": "na+",
+   "char": "U+E403",
+   "group": "signs",
+   "label": "na+ negative"
+  }
+ ]
+}

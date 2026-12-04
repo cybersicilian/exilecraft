@@ -1,0 +1,212 @@
+"""A script's files: the Minecraft bitmap font (an atlas PNG and its provider JSON), a TrueType copy, the script's
+own description (script.json: every character, what it writes, how to spell) and a specimen sheet."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFont
+
+from structures import Script, Unit
+
+INK, FAINT, PAPER, SLOT = (60, 46, 30, 255), (110, 90, 60), (236, 226, 200, 255), (139, 139, 139, 255)
+KIND_NAMES = {"alphabet": "an alphabet", "abjad": "an abjad (consonants; a first vowel on a carrier)",
+              "abugida": "an abugida (consonants carry a vowel; others as marks)",
+              "syllabary": "a syllabary (a figure per consonant, turned per vowel)",
+              "block": "syllable blocks (each syllable one square)"}
+GROUPS = [("consonants", "Consonants"), ("vowels", "Vowels"), ("syllables", "Syllables"), ("finals", "Finals"),
+          ("blocks", "Blocks (commonest first)"), ("signs", "Grammar signs"), ("figures", "Figures"),
+          ("marks", "Marks")]
+
+
+def glyphs(s: Script) -> dict[str, frozenset]:
+    """Every character of the font and its pixels, upper-case aliases included."""
+    out = {}
+    for u in s.units:
+        out[u.char] = u.px
+        for a in u.aliases:
+            out[a] = u.px
+    return out
+
+
+def bounds(s: Script) -> tuple[int, int, int, int]:
+    """(top row, baseline row, cell width, cell height) over every glyph."""
+    ys = [y for u in s.units for _, y in u.px]
+    top = min(0, min(ys))
+    base = s.grid.body - 1
+    wmax = max(x for u in s.units for x, _ in u.px) + 1
+    return top, base, wmax, max(max(ys), base) - top + 2
+
+
+def advance(px: frozenset) -> int:
+    return max(x for x, _ in px) + 2
+
+
+# ---------------------------------------------------------------- Minecraft
+
+def minecraft(s: Script, root: Path, namespace: str) -> str:
+    top, base, cw, ch = bounds(s)
+    table = glyphs(s)
+    chars = list(table)
+    cols = 16
+    rows = [chars[i:i + cols] for i in range(0, len(chars), cols)]
+    img = Image.new("RGBA", (cols * cw, len(rows) * ch), (0, 0, 0, 0))
+    for r, row in enumerate(rows):
+        for c, k in enumerate(row):
+            for x, y in table[k]:
+                img.putpixel((c * cw + x, r * ch + y - top), (255, 255, 255, 255))
+    tex = root / f"assets/{namespace}/textures/font/script/{s.slug}.png"
+    tex.parent.mkdir(parents=True, exist_ok=True)
+    img.save(tex)
+    font = {"providers": [
+        {"type": "space", "advances": {" ": max(3, cw // 2)}},
+        {"type": "bitmap", "file": f"{namespace}:font/script/{s.slug}.png", "ascent": base - top + 1, "height": ch,
+         "chars": ["".join(row).ljust(cols, "\u0000") for row in rows]},
+        {"type": "reference", "id": "minecraft:default"},
+    ]}
+    out = root / f"assets/{namespace}/font/script/{s.slug}.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(font, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return f"{namespace}:script/{s.slug}"
+
+
+# ---------------------------------------------------------------- TrueType
+
+def truetype(s: Script, path: Path) -> None:
+    from fontTools.fontBuilder import FontBuilder
+    from fontTools.pens.ttGlyphPen import TTGlyphPen
+
+    top, base, cw, ch = bounds(s)
+    u = max(40, round(1000 / ch))
+    table = glyphs(s)
+    names = {k: f"uni{ord(k):04X}" for k in table}
+    glyf, metrics = {".notdef": TTGlyphPen(None).glyph(), "space": TTGlyphPen(None).glyph()}, \
+        {".notdef": (cw * u, 0), "space": (max(3, cw // 2) * u, 0)}
+    for k, name in names.items():
+        p = TTGlyphPen(None)
+        for x, y in sorted(table[k]):
+            x0, y0 = x * u, (base - y) * u
+            p.moveTo((x0, y0)); p.lineTo((x0, y0 + u)); p.lineTo((x0 + u, y0 + u)); p.lineTo((x0 + u, y0))
+            p.closePath()
+        glyf[name], metrics[name] = p.glyph(), (advance(table[k]) * u, 0)
+    fb = FontBuilder(ch * u, isTTF=True)
+    fb.setupGlyphOrder([".notdef", "space"] + list(names.values()))
+    cmap = {ord(k): n for k, n in names.items()}
+    cmap[ord(" ")] = "space"
+    fb.setupCharacterMap(cmap)
+    fb.setupGlyf(glyf)
+    fb.setupHorizontalMetrics(metrics)
+    asc = (base - top + 1) * u
+    fb.setupHorizontalHeader(ascent=asc, descent=-u)
+    fb.setupNameTable({"familyName": f"{s.name} Script", "styleName": "Regular"})
+    fb.setupOS2(sTypoAscender=asc, sTypoDescender=-u, usWinAscent=asc, usWinDescent=u)
+    fb.setupPost()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fb.save(str(path))
+
+
+# ---------------------------------------------------------------- the script's own file
+
+def describe(s: Script, font_id: str) -> dict:
+    return {
+        "name": s.name, "kind": s.kind, "kind_why": s.why, "style": s.grid.style, "style_why": s.style_why,
+        "cell": s.grid.cell, "weight": s.grid.weight, "base": s.inv.base, "direction": s.direction,
+        "font": font_id, "digraphs": s.inv.digraphs, "inherent_vowel": s.inherent,
+        "affixes": {a: f"U+{ord(c):04X}" for a, c in s.affixes.items()},
+        "bands": s.design.bands, "marks": s.design.marks, "vowel_form": s.design.vowel,
+        "units": [{"key": u.key, "char": f"U+{ord(u.char):04X}", "group": u.group, "label": u.label}
+                  for u in s.units],
+    }
+
+
+# ---------------------------------------------------------------- the specimen
+
+def render(s: Script, text: str, scale: int, colour=INK, spelled: bool = False) -> Image.Image:
+    top, base, cw, ch = bounds(s)
+    table = glyphs(s)
+    chars = text if spelled else s.spell(text)
+    gap = max(3, cw // 2)
+    w = sum(advance(table[c]) if c in table else gap for c in chars) + 2
+    img = Image.new("RGBA", (max(1, w * scale), ch * scale), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    x = 1
+    for c in chars:
+        if c not in table:
+            x += gap
+            continue
+        for gx, gy in table[c]:
+            yy = gy - top
+            d.rectangle([(x + gx) * scale, yy * scale, (x + gx + 1) * scale - 1, (yy + 1) * scale - 1], fill=colour)
+        x += advance(table[c])
+    return img
+
+
+def _font(size: int):
+    for f in ("/System/Library/Fonts/Supplemental/Georgia.ttf", "/System/Library/Fonts/Supplemental/Arial Unicode.ttf"):
+        try:
+            return ImageFont.truetype(f, size)
+        except OSError:
+            pass
+    return ImageFont.load_default()
+
+
+def specimen(s: Script, path: Path, lines: list[str]) -> None:
+    top, base, cw, ch = bounds(s)
+    sc = max(2, round(48 / ch))
+    tile_w, tile_h = max(cw * sc + 18, 62), ch * sc + 30
+    label, small = _font(16), _font(12)
+    per_row = max(8, 1100 // tile_w)
+    groups = [(g, t, [u for u in s.units if u.group == g]) for g, t in GROUPS]
+    groups = [(g, t, us[:per_row * 3] if g == "blocks" else us) for g, t, us in groups if us]
+    height = 140 + sum(34 + -(-len(us) // per_row) * tile_h for _, _, us in groups) + len(lines) * (ch * 3 + 44) + 80
+    img = Image.new("RGBA", (max(1180, per_row * tile_w + 60), height), PAPER)
+    d = ImageDraw.Draw(img)
+    d.text((24, 18), f"{s.name}: {KIND_NAMES[s.kind]}", fill=INK[:3], font=_font(24))
+    d.text((24, 52), f"Kind: {s.why}.   Look: {s.grid.style} ({s.style_why}).", fill=FAINT, font=label)
+    d.text((24, 74), f"Cell {s.grid.cell} px, stroke {s.grid.weight}, base {s.inv.base}"
+                     + (f", inherent vowel {s.inherent}" if s.kind == "abugida" else "")
+                     + f", {len(s.units)} glyphs.", fill=FAINT, font=label)
+    y = 110
+    for _, title, us in groups:
+        d.text((24, y), title, fill=INK[:3], font=label)
+        y += 26
+        for i, u in enumerate(us):
+            x0, y0 = 24 + (i % per_row) * tile_w, y + (i // per_row) * tile_h
+            img.alpha_composite(render(s, u.char, sc, spelled=True), (x0, y0))
+            text = u.label
+            while d.textlength(text, font=small) > tile_w - 6 and len(text) > 1:
+                text = text[:-1]
+            d.text((x0 + 2, y0 + ch * sc + 2), text, fill=FAINT, font=small)
+        y += -(-len(us) // per_row) * tile_h + 8
+    y += 10
+    for line in lines:
+        img.alpha_composite(render(s, line, 3), (24, y))
+        d.text((24, y + ch * 3 + 2), line, fill=FAINT, font=small)
+        slot = render(s, line, 1, (255, 255, 255, 255))
+        sx = img.width - slot.width - 40
+        d.rectangle([sx - 6, y - 4, sx + slot.width + 6, y + slot.height + 4], fill=SLOT)
+        img.alpha_composite(slot, (sx, y))
+        y += ch * 3 + 44
+    d.text((24, y), "Right: each line at 1x on a grey slot, as in game.", fill=FAINT, font=small)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    img.save(path)
+
+
+def gallery(rows: list[tuple[str, Script]], line: str, path: Path) -> None:
+    """One line of one language written in many scripts: every kind and look the generator makes."""
+    label = _font(15)
+    parts = []
+    for title, s in rows:
+        ch = bounds(s)[3]
+        parts.append((title, render(s, line, max(2, round(36 / ch)))))
+    width = max(1100, max(p.width for _, p in parts) + 300)
+    img = Image.new("RGBA", (width, 70 + sum(p.height + 24 for _, p in parts)), PAPER)
+    d = ImageDraw.Draw(img)
+    d.text((24, 18), f"“{line}” in every kind and look", fill=INK[:3], font=_font(22))
+    y = 64
+    for title, p in parts:
+        d.text((24, y + p.height // 2 - 9), title, fill=FAINT, font=label)
+        img.alpha_composite(p, (280, y))
+        y += p.height + 24
+    path.parent.mkdir(parents=True, exist_ok=True)
+    img.save(path)
