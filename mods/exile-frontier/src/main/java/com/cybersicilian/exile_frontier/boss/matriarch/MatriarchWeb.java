@@ -9,7 +9,10 @@ import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
@@ -183,12 +186,29 @@ final class MatriarchWeb {
     }
 
     /** The top of the ground under {@code spot}: the first solid block below a little over the floor. */
-    private static double ground(ServerLevel level, Vec3 spot) {
+    static double ground(ServerLevel level, Vec3 spot) {
         BlockPos.MutableBlockPos p = BlockPos.containing(spot.x, spot.y + 4, spot.z).mutable();
         for (int i = 0; i < 16; i++, p.move(Direction.DOWN)) {
             if (!level.getBlockState(p).getCollisionShape(level, p).isEmpty()) return p.getY() + 1.0;
         }
         return spot.y;
+    }
+
+    /** Her arrival clip's length, and when it strings each line (3.8 s, then every 0.35 s). */
+    static final int ARRIVE_TICKS = 120, STRING_AT = 76, STRING_EVERY = 7;
+
+    /**
+     * Her arrival, {@code tick} ticks into its clip: strings the next strand on the clip's beat, with a twang and a line
+     * of {@code glint} down it. True once the clip is over and she should climb to her web.
+     */
+    boolean stringOnBeat(ServerLevel level, int tick, SplinterMatriarchEntity her, ParticleOptions glint) {
+        int i = (tick - STRING_AT) / STRING_EVERY;
+        if (tick >= STRING_AT && (tick - STRING_AT) % STRING_EVERY == 0 && string(level, i, her)) {
+            Strand s = strand(i);
+            level.playSound(null, s.low.x, s.low.y, s.low.z, SoundEvents.TRIPWIRE_ATTACH, SoundSource.HOSTILE, 3.0F, 0.7F);
+            MatriarchRider.dust(level, s, glint, 1);
+        }
+        return tick >= ARRIVE_TICKS;
     }
 
     /** Strings strand {@code i}: drives its two pegs and it stands. Returns false once every laid strand is strung. */

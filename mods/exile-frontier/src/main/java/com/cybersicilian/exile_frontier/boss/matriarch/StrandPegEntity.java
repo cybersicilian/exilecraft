@@ -154,6 +154,19 @@ public class StrandPegEntity extends Entity {
                 || isInvulnerableTo(source)) {
             return false;
         }
+        take(level, amount);
+        return true;
+    }
+
+    /** One of her shatter-runs went along its strand: it cracks by {@code share} of its health (§ Phase two). */
+    void fray(float share) {
+        if (!(level() instanceof ServerLevel level) || isRemoved()) return;
+        SplinterMatriarchEntity her = owner(level);
+        take(level, share * (her == null ? ALONE : her.getMaxHealth() * SHARE));
+    }
+
+    /** Takes {@code amount}: cracks it by stages, and at its whole health snaps its strand. */
+    private void take(ServerLevel level, float amount) {
         SplinterMatriarchEntity her = owner(level);
         float health = her == null ? ALONE : her.getMaxHealth() * SHARE;
         taken += amount;
@@ -173,7 +186,6 @@ public class StrandPegEntity extends Entity {
                 pull();
             }
         }
-        return true;
     }
 
     /** Comes out of the wall: its strand is down (or the web is), and it shatters where it was. */

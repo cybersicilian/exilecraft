@@ -7072,46 +7072,43 @@ character still wakes at the Wake Hall (Act 0 stays whole, and a group starts to
 5. **Own kind starts friendly** (+25), whatever the townsfolk's prejudice, since towns now hold Kobolds and Illagers
    among others.
 
-## Crafting stations: tiers, trays and workrooms ([#2136](https://github.com/cybersicilian/exilecraft/issues/2136), 2026-12-03)
+## The Splinter Matriarch's shatter and phase two ([#2047](https://github.com/cybersicilian/exilecraft/issues/2047), 2026-12-03)
 
-Ian: "I don't want any system at that level to use a bland crafting grid; and I want every component to have a
-handful of tiers to create a clear progression of improvement (that require a higher world tier and skill level to use
-properly, and craft superior goods and have perhaps more slots to craft more advanced things). At sufficiently high
-tiers, we can even start having multiblocks." Then: "all diegetic processes need their own dedicated workroom."
-Knapping and clay forming stay as they are. Design and every family's ladder: [crafting-stations.md](../crafting-stations.md).
-Built: the station-tier mechanism (`libs/exile-rules` `rules/station/`, `crafting/tier/`); the joinery's four tiers in
-`exile/station_ladders/joinery.json` with the grand table a **multiblock** (a Create press and deployer touching it) and a
-**dedicated workroom** from tier 2; and a **parts tray** read as a bill of materials and worked with strokes, kept for
-the artisan families. Each of them has an issue: kitchen #2129, Arcana #2130, smithy #2132, lab #2133, apothecary
-#2134, textile #2135.
+Ian: "continue" (after slice 1). The plan's § The shatter and § Phase two, built; these are the defaults it left open:
 
-Defaults taken (rule 10; Ian can overrule any):
+1. **Routes home are two speeds, chosen by distance to a peg**: a splinter within 8 blocks of a standing strand's low
+   peg runs up its line and home along it (0.6 block/tick); the rest crawl straight home over floor and walls (0.15).
+   No full rail graph yet: this keeps the plan's point (a web cut down sends the swarm crawling, so more break and more
+   of her comes off) without one.
+2. **With no strand standing she shatters and reforms on the floor at the centre**, not at the knot (there is nothing
+   to hang from); a strand snapped under her mid-shatter does the same.
+3. **Only a blow breaks a splinter**, or her calling the stragglers in: walls, water and falls never do, so no splinter
+   takes her health without someone's doing.
+4. **Her exposure (×1.25 for 30 ticks) follows every reform**, the converge's too, not only a shatter-run's: wait where
+   she is going is the one lesson for both.
+5. **A shatter-run goes to another strand, or to the floor 4 blocks short of her target** (30% of runs, or when no
+   other strand stands); walls are not run destinations: she reaches them by her own scramble when no strand stands,
+   and in phase two leaves them only by a run.
+6. **Converge splinters can't be hit** (only a ridge on a line stops one, #2048), and the converge comes at most every
+   15 s.
+7. **Phase two keeps her floor bite and her phase-one strikes** (pounce, venom, web, brood): the plan's table lists
+   brood; the abilities Ian asked for apply in every phase.
+8. **The splinter is its own entity** (`exile_frontier:splinter`), drawn from the splinterling's model as the plan
+   says, rather than a flag on the splinterling: it shares nothing of the splinterling's behaviour. No bestiary page:
+   it is a piece of her.
 
-1. **The stump keeps its grid.** It is Act 0, beside knapping and clay forming, which Ian left as they are.
-2. **The workroom counts from tier 2.** Tier 1 works anywhere, so the early game needs nothing new; without its room a
-   station works as tier 1.
-3. **Every gate is soft.** A tier past the crafter's act counts as ten skill levels short per tier, and below a tier's
-   level the grade drops one step per ten levels and its recipes may botch (`ReachRules`). Nothing is refused.
-4. **Grade means less waste** for goods that carry no grade of their own: Fine, Superior and Masterwork give a 10, 20
-   or 30% chance of one more of a stackable result. Grades on Tinkers parts and dishes come with the smithy and kitchen
-   ladders.
-5. **Tier 2 of the workbench is a grindstone at its side** in the joinery: a vanilla block every act has, the edge
-   tools' whetstone. The grand table's parts are Create's press and deployer, the "Create-driven" parts #723 named.
-6. **Chipped's carpenter's and mason's tables and Tinkers' stations keep their menus** (rule 4) until Ian says otherwise.
+## The Splinter Matriarch refined: stances, grip, a swarm of her own (2026-12-03)
 
-**Ian's card (2026-12-03):** the stump keeps its grid; the workroom counts from tier 2; Chipped's tables and Tinkers'
-stations keep their menus (rule 4); the smithy is a room of its own (#1186), with the anvil, forge, quench trough and
-grindstone as its parts (#2132).
+Ian: "Let's start refining the Splinter Matriarch boss fight". Once her wall abilities were in, she could use all nine
+of her phase-one moves from her web, a wall or the floor, so snapping her strands only took two moves away. Ian's cards:
 
-**Then Ian:** "shit like the Loom from Vanilla should be subsumed into the modded stuff where possible." A vanilla
-block's job moves onto the modded station that does it, and the vanilla block is hidden. The Tailoring loom
-(`exile:loom`) becomes Chipped's loom table, with banner patterns as a step there (#2135); the other vanilla utility
-blocks are swept by #2153. A vanilla block stays only where nothing modded does its job (the joinery's grindstone).
+- **Split by stance.** On her web: volley, drop-bite, brood (pluck with #2048). Off it: pounce, venom spit, web shot,
+  brood, and her bite on the floor. Which strands a group leaves standing decides which of her moves it faces.
+- **Legs are her grip.** Four legs gone and she can't hold a strand or a wall: she falls Dropped and fights from the
+  floor. Melee gets its own road to her drop windows beside the pegs (rule 13, many roads). The shatter's reform
+  regrows them. This replaces #2096's "no pounce on four".
+- **Phase two is the swarm's own:** shatter-run, volley II, converge, pluck, brood, plus her bite.
+- **Defaults confirmed:** the fixed heart-hollow arena, broken splinters costing her health (12% at most), and
+  Shardglass's Unbinding.
 
-**Grids stay for general crafting (Ian, 2026-12-03):** "the crafting grid can still be used, it's just for these
-artisinal processes, I want something else." The joinery benches (workbench, engineering bench, grand assembly table)
-are general crafting, so they keep their grids, tiered: a tier sets the ring the bench works to (3x3, 4x4 with its
-grindstone and joinery, 5x5, 6x6 with the press and arm), cells past it lie idle, coins and the ring skills of #723
-still inlay them, and grade and the soft botch come from the tier (`crafting/TierWork`). This revives #700 and #723 on
-the tier mechanism. Trays and hands-on steps are for the artisan families (#2129-#2135); real carpentry (furniture,
-joinery as a craft) counts as one, under the carpenter's shop (#1187). The tray's upgrade in place goes with it.
+The shared piece: `BossParts.mend` and `Limbs.regrow`, so any parted boss can heal a broken zone or regrow its limbs.

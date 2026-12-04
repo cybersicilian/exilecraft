@@ -343,16 +343,26 @@ def dropped(t: float) -> dict:
 
 def shatter(t: float) -> dict:
     """At the knot: legs splay, the web's chord swells and she trembles harder, then bursts at 6 s."""
-    splay = smooth(t / 1.5)
-    tremble = 0.4 + 2.6 * smooth((t - 1.0) / 4.5)
-    burst = smooth((t - 5.55) / 0.45)
+    return shattering(t, smooth(t / 1.5), 0.4 + 2.6 * smooth((t - 1.0) / 4.5), smooth((t - 5.55) / 0.45),
+                      smooth((t - 3) / 2))
+
+
+def burst(t: float) -> dict:
+    """Phase two's shatter-run and converge (1 s, the run's 20-tick tell): the shatter in short. She tenses, her
+    cracks shiver hard from the first frame, and she bursts from 0.8 s; gone on the last frame, and held so."""
+    return shattering(t, smooth(t / 0.35), 1.2 + 1.8 * smooth(t / 0.8), smooth((t - 0.8) / 0.2), 0.6 * smooth(t / 0.8))
+
+
+def shattering(t: float, splay: float, tremble: float, burst: float, swell: float) -> dict:
+    """Her shattering pose: legs splayed by ``splay``, shaking by ``tremble``, spires swollen by ``swell``, and blown
+    apart by ``burst`` (head forward, thorax up, abdomen back, gone at 1)."""
     gone = burst >= 1.0
     pose = {"body": {"rotation": shudder(t, tremble), "position": r3([0, 2 * splay + 1.5 * burst, 0])},
             "abdomen": {"rotation": r3([-8 * splay, 0, 0]), "scale": r3([1 + 0.06 * splay + 0.15 * burst] * 3)},
             "head": r3([-12 * splay, 0, 0])}
     pose.update(legs_pose(lambda name, sign, n: (10 * splay - 30 * burst, 0.0, -30 * splay, -20 * splay)))
     for i, name in enumerate(SPIRES):
-        pose[name] = {"rotation": shudder(t + i, tremble * 1.5), "scale": r3([1 + 0.25 * smooth((t - 3) / 2)] * 3)}
+        pose[name] = {"rotation": shudder(t + i, tremble * 1.5), "scale": r3([1 + 0.25 * swell] * 3)}
     for part, out in (("head", (0, 0, -1)), ("thorax", (0, 1, 0)), ("abdomen", (0, 0.4, 1))):
         entry = pose.get(part, {})
         entry = entry if isinstance(entry, dict) else {"rotation": entry}
@@ -588,11 +598,12 @@ def matriarch_choreo() -> dict:
                "palp_r": {"driver": "head", "stiffness": 70, "damping": 7, "gain": 0.1, "limit": 14}}
     for i, name in enumerate(SPIRES):  # the spires trail the abdomen's turns a little, each its own pace
         springs[name] = {"driver": "abdomen", "stiffness": 90 + 20 * i, "damping": 6, "gain": 0.08, "limit": 10,
-                         "except": ["shatter", "reform", "death"]}
+                         "except": ["shatter", "burst", "reform", "death"]}
     clips = {"idle": sampled(4.0, 0.1, idle, True), "walk": sampled(0.8, 0.05, walk, True),
              "volley": volley(), "pluck": pluck(), "drop_bite": drop_bite(), "bite": bite(),
              "dropped": sampled(4.0, 0.05, dropped, False), "lay": lay(),
              "shatter": sampled(6.0, 0.05, shatter, "hold"), "reform": sampled(1.5, 0.05, reform, False),
+             "burst": sampled(1.0, 0.05, burst, "hold"),
              "restring": restring(), "arrive": sampled(6.0, 0.05, arrive, False),
              "death": sampled(3.0, 0.05, death, "hold"), "pounce": pounce(), "land": land(), "spit": spit(),
              "web_shot": web_shot(),

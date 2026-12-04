@@ -439,4 +439,12 @@ public abstract class FrontierBoss extends Monster {
             bossEvent.setName(Resonance.barName(this));
         }
     }
+
+    /**
+     * It reels {@code ticks} (a limb just lost, {@code Limbs}): it holds its ground and facing and starts nothing, as
+     * through a wind-up with no blow at its end. A blow already winding still lands.
+     */
+    public void reel(int ticks) {
+        if (ticks > 0 && isAlive()) windup(ticks, () -> {});
+    }
 }

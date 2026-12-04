@@ -137,6 +137,12 @@ public final class FrontierRegistries {
     public static final DeferredHolder<EntityType<?>, EntityType<SplinterlingEntity>> SPLINTERLING = ENTITIES.register("splinterling",
             () -> EntityType.Builder.<SplinterlingEntity>of(SplinterlingEntity::new, MobCategory.MONSTER)
                     .sized(0.7F, 0.45F).clientTrackingRange(8).build(ExileFrontier.MOD_ID + ":splinterling"));
+    // Her splinters (#2047): the pieces she shatters into at half health and in her converge; never saved.
+    public static final DeferredHolder<EntityType<?>, EntityType<com.cybersicilian.exile_frontier.boss.matriarch.SplinterEntity>> SPLINTER =
+            ENTITIES.register("splinter", () -> EntityType.Builder.<com.cybersicilian.exile_frontier.boss.matriarch.SplinterEntity>of(
+                            com.cybersicilian.exile_frontier.boss.matriarch.SplinterEntity::new, MobCategory.MISC)
+                    .sized(0.45F, 0.6F).noSave().noSummon().fireImmune().clientTrackingRange(10).updateInterval(1)
+                    .build(ExileFrontier.MOD_ID + ":splinter"));
     /** A parted mob's part hitbox (boss/parts, #890): Monster Expansion's part entity, sized per part, sent every tick, never saved. */
     public static final DeferredHolder<EntityType<?>, EntityType<com.cybersicilian.exile_frontier.boss.parts.BossPartEntity<?>>> BOSS_PART =
             ENTITIES.register("boss_part", () -> EntityType.Builder.<com.cybersicilian.exile_frontier.boss.parts.BossPartEntity<?>>of(

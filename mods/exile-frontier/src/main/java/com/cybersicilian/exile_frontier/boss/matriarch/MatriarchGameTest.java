@@ -97,6 +97,38 @@ public final class MatriarchGameTest {
     }
 
     /**
+     * Legs are her grip (Ian, 2026-12-03): with four gone she can't hold her strand and is Dropped, stays off her web,
+     * and the shatter's regrowth makes her whole again.
+     */
+    @GameTest(template = "empty", timeoutTicks = 900, batch = "splinter_matriarch_grip")
+    public static void fourLegsGoneDropHer(GameTestHelper helper) {
+        Hollow hollow = Hollow.open(helper, "grip");
+        helper.startSequence()
+                .thenWaitUntil(() -> hollow.riding())
+                .thenExecute(() -> {
+                    SplinterMatriarchEntity her = hollow.her();
+                    for (String leg : List.of("leg_l1_femur", "leg_l2_femur", "leg_l3_femur")) her.parts().shatter(leg, false);
+                    helper.assertFalse(MatriarchBody.gripless(her), "three legs gone and she already can't hold on");
+                    her.parts().shatter("leg_l4_femur", false);
+                    helper.assertTrue(MatriarchBody.gripless(her), "four legs gone and she still holds on");
+                })
+                .thenWaitUntil(() -> helper.assertTrue(hollow.her().mode() == Mode.DROPPED,
+                        "four legs gone, she is " + hollow.her().mode() + ", not Dropped"))
+                .thenWaitUntil(() -> helper.assertTrue(hollow.her().mode() != Mode.DROPPED, "she is still on her back"))
+                .thenIdle(60)
+                .thenExecute(() -> {
+                    SplinterMatriarchEntity her = hollow.her();
+                    Mode now = her.mode(); // the floor, or a pounce from it: never back up on a strand or a wall
+                    helper.assertTrue(now != Mode.RIDE && now != Mode.CLIMB && now != Mode.WALL,
+                            "with four legs gone she got back to " + now);
+                    MatriarchBody.LIMBS.regrow(her, her.parts());
+                    helper.assertFalse(MatriarchBody.gripless(her) || her.parts().broken("leg_l1_femur"),
+                            "her legs did not grow back");
+                })
+                .thenSucceed();
+    }
+
+    /**
      * Her finisher, Spun Up (docs/bosses/finishers.md): a spent player under her web is marked and gripped, and a peg
      * of any other strand snapping lets go of them (her verb) without dropping her.
      */
@@ -129,6 +161,43 @@ public final class MatriarchGameTest {
                 .thenSucceed();
     }
 
+    /**
+     * The shatter (§ The shatter, #2047): at half health she bursts into 24 splinters; each one broken takes 0.5% of her
+     * max health, never more than 12% in all; and she reforms whole, in phase two.
+     */
+    @GameTest(template = "empty", timeoutTicks = 1600, batch = "splinter_matriarch_shatter")
+    public static void brokenSplintersTakeHerHealth(GameTestHelper helper) {
+        Hollow hollow = Hollow.open(helper, "shatter");
+        float[] before = new float[1];
+        helper.startSequence()
+                .thenWaitUntil(() -> hollow.riding())
+                .thenExecute(() -> hollow.her().setHealth(hollow.her().getMaxHealth() * 0.49F))
+                .thenWaitUntil(() -> helper.assertTrue(hollow.her().shatter().stage() == MatriarchShatter.Stage.SCATTER,
+                        "she is " + hollow.her().mode() + ", not scattered"))
+                .thenExecute(() -> {
+                    SplinterMatriarchEntity her = hollow.her();
+                    List<SplinterEntity> splinters = List.copyOf(her.shatter().splinters());
+                    helper.assertTrue(splinters.size() == MatriarchShatter.SPLINTERS, "she burst into " + splinters.size());
+                    helper.assertTrue(her.phase() == 2 && her.isInvisible(), "scattered, she is phase " + her.phase());
+                    before[0] = her.getHealth();
+                    DamageSource blow = hollow.player.damageSources().playerAttack(hollow.player);
+                    for (int i = 0; i < 5; i++) splinters.get(i).hurt(blow, 5.0F);
+                    float took = before[0] - her.getHealth(), share = 5 * MatriarchShatter.SHARE * her.getMaxHealth();
+                    helper.assertTrue(Math.abs(took - share) < 0.01F, "five splinters took " + took + ", not " + share);
+                    for (int i = 5; i < splinters.size(); i++) splinters.get(i).hurt(blow, 5.0F);
+                    for (int i = 0; i < 5; i++) her.splinterLost(); // past the cap: nothing more
+                    float all = before[0] - her.getHealth(), cap = MatriarchShatter.CAP * her.getMaxHealth();
+                    helper.assertTrue(all <= cap + 0.01F, "the splinters took " + all + ", past the cap of " + cap);
+                    helper.assertTrue(all >= cap - 0.01F, "all 24 broken took " + all + ", not the cap of " + cap);
+                })
+                .thenWaitUntil(() -> {
+                    SplinterMatriarchEntity her = hollow.her();
+                    helper.assertTrue(her.mode() != Mode.SHATTER && !her.isInvisible(), "she has not reformed");
+                })
+                .thenExecute(() -> helper.assertTrue(hollow.her().phase() == 2, "reformed, she is not in phase two"))
+                .thenSucceed();
+    }
+
     private record Hollow(GameTestHelper helper, ServerLevel level, TestPlayer player, AABB around) {
         static Hollow open(GameTestHelper helper, String name) {
             ServerLevel level = helper.getLevel();
@@ -146,6 +215,7 @@ public final class MatriarchGameTest {
                 level.getEntitiesOfClass(SplinterMatriarchEntity.class, around).forEach(Entity::discard);
                 level.getEntitiesOfClass(StrandPegEntity.class, around).forEach(Entity::discard);
                 level.getEntitiesOfClass(MatriarchShard.class, around).forEach(Entity::discard);
+                level.getEntitiesOfClass(SplinterEntity.class, around).forEach(Entity::discard);
                 TestPlayers.remove(player);
                 force(level, centre, false);
             });

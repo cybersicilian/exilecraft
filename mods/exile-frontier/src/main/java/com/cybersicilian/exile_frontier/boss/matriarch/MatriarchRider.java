@@ -91,8 +91,18 @@ final class MatriarchRider {
         her.pose(true, false);
         LivingEntity target = her.getTarget();
         if (target != null) her.face(target.position());
-        if (--dwell <= 0) plan();
+        if (--dwell <= 0 && her.phase() < 2) plan(); // in phase two she moves only by shattering (MatriarchSwarm)
         return true;
+    }
+
+    /** She takes hold of strand {@code i} at {@code s} (a shatter-run or her reform ends there) and dwells. */
+    void mount(int i, double s) {
+        path.clear();
+        climbTo = null;
+        strand = i;
+        along = s;
+        dwell = DWELL_MIN;
+        her.setGrip(web.strand(i).at(s));
     }
 
     /** Picks another strand (or this one when it's the last) and a point on it, and sets out there by the knot. */

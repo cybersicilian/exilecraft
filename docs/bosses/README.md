@@ -407,7 +407,7 @@ planning pass left them follow.
 - Row: optional side rung 1b (recommended), or a required rung between the Ring and the Matriarch.
 - Name collides with the Slag Regent: rename to The Sounding Pool (recommended) or The Ooze Sovereign, or keep it.
 
-**03 Splinter Matriarch**
+**03 Splinter Matriarch** (settled 2026-12-03: Ian confirmed the fixed hollow, kills cost her, and Unbinding)
 - Arena: a fixed terraced heart-hollow at every Discord Heart (needs #13 worldgen; plan), or whatever chasm the third heart is in.
 - Shatter payoff: killed fragments take her health (up to 12%; plan), they only delay the reform, or survivors heal her.
 - Shardglass role: Unbinding (x2 vs tethers and shields, holds halved; plan), or a 30% burst cap on armor.

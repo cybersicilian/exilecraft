@@ -13,4 +13,9 @@ public interface Parted extends MonsterPartHost {
 
     /** How far its drawn damage has spread, for the renderer (client side). */
     Cracks cracks();
+
+    /** What losing each of its limbs costs it: those declared for its model ({@link Limbs#declare}), or none. */
+    default Limbs limbs() {
+        return Limbs.of(parts().spec().model());
+    }
 }

@@ -27,9 +27,9 @@ import org.jetbrains.annotations.Nullable;
  *   <li><b>Pounce</b> (wall or floor, her target 4 to 14 blocks off and in sight): she crouches 22 ticks while a ring
  *   3 blocks across marks the ground under her target; then she springs, lands in it and bites everyone in it, and
  *   stays down 40 ticks, the melee window.</li>
- *   <li><b>Spit</b> (anywhere): her head rears and her fangs flare for 21 ticks, then a glob of venom arcs at her
+ *   <li><b>Spit</b> (wall or floor): her head rears and her fangs flare for 21 ticks, then a glob of venom arcs at her
  *   target. Sidestep it; it stings and leaves a poison puddle ({@link MatriarchGlob}).</li>
- *   <li><b>Web</b> (anywhere): her abdomen curls under for 21 ticks, then a wad of web arcs at her target and lies in
+ *   <li><b>Web</b> (wall or floor): her abdomen curls under for 21 ticks, then a wad of web arcs at her target and lies in
  *   a patch that slows (Slowness II, never a root).</li>
  *   <li><b>Lay</b> (anywhere): her abdomen dips for 20 ticks and drops an {@link EggSac}; it hatches three
  *   splinterlings 100 ticks later unless popped first. Two sacs at most, six splinterlings alive at most.</li>
@@ -75,9 +75,18 @@ final class MatriarchStrikes {
         return first(now, () -> pounce(target, now), () -> spit(target, now), () -> web(target, now), () -> lay(now));
     }
 
-    /** Hanging under her web: spit, web or lay (she drops on players from there instead of pouncing). */
+    /**
+     * Hanging under her web: only lay. Her stances have their own moves (Ian, 2026-12-03, "split by stance"): on the
+     * web she volleys, plucks and drop-bites ({@link MatriarchAttacks}); pounce, spit and web are for the walls and
+     * floor, so which strands a group leaves standing decides which of her moves it faces.
+     */
     boolean fromWeb(LivingEntity target, long now) {
-        return first(now, () -> spit(target, now), () -> web(target, now), () -> lay(now));
+        return brood(now);
+    }
+
+    /** Lays an egg sac when one is due: her one strike on the web, and in phase two. */
+    boolean brood(long now) {
+        return lay(now);
     }
 
     /** Tries the strikes in a random order and starts the first that is due. */

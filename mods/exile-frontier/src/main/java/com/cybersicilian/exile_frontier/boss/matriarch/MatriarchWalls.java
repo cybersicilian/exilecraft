@@ -130,7 +130,7 @@ final class MatriarchWalls implements SurfaceCrawl.Climber {
         boolean there = crawl.arrived() || crawl.stuck();
         her.pose(false, !hold && !there);
         if (!there || hold || --dwell > 0) return Mode.WALL;
-        if (her.web().anyWhole()) {
+        if (her.web().anyWhole() && her.phase() < 2) { // in phase two she leaves a wall only by shattering
             letGo(); // up a silk line from here to the nearest strand
             return Mode.CLIMB;
         }

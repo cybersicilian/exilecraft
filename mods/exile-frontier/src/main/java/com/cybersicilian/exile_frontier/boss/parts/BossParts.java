@@ -214,6 +214,16 @@ public final class BossParts {
         }
     }
 
+    /**
+     * Server: makes a zone whole again, its cracks gone (a boss that regrows a limb, reforms or sheds a crust anew). Its
+     * hitbox comes back on the next tick; its drawn bone shows again with the synced wear.
+     */
+    public void mend(String zone) {
+        if (!zones.containsKey(zone)) return;
+        boolean was = broken.remove(zone);
+        if (taken.remove(zone) != null || was) syncWear();
+    }
+
     /** The zone a hit on hitbox {@code i} lands on now. */
     private Zone zoneOf(int i) {
         Hitbox box = spec.hitboxes().get(i);

@@ -1,6 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    { "id": "exile_core:chemists_bench", "required": false }
-  ]
-}

@@ -20,7 +20,7 @@ import net.minecraft.world.phys.Vec3;
  * {@link #PERIOD} ticks, and every one asks the shared {@code AttackDirector} first.
  *
  * <ul>
- *   <li><b>Shard volley</b> (hanging or on the floor): she rears and her spires light for 20 ticks, then each spire still
+ *   <li><b>Shard volley</b> (hanging; a web move, Ian 2026-12-03 "split by stance"): she rears and her spires light for 20 ticks, then each spire still
  *   standing throws one shard, in a 10° fan at one player. A spire broken off is a shard fewer.</li>
  *   <li><b>Drop-bite</b> (hanging, her target under her): a ring 2.5 blocks across marks the floor under the target for
  *   25 ticks while she tucks her legs; then she lets go, lands in it and bites everyone in it, and stays down on the
@@ -49,6 +49,9 @@ final class MatriarchAttacks {
 
     private final SplinterMatriarchEntity her;
     private int cooldown = 40;
+    /** The drop-bite's fall: from where she let go, onto the ring, and ticks into it. */
+    private Vec3 dropFrom = Vec3.ZERO, dropTo = Vec3.ZERO;
+    private int falling;
 
     MatriarchAttacks(SplinterMatriarchEntity her) {
         this.her = her;
@@ -63,6 +66,10 @@ final class MatriarchAttacks {
         LivingEntity target = her.getTarget();
         if (target == null || !target.isAlive() || her.windingUp()) return;
         long now = level.getGameTime();
+        if (her.phase() >= 2) { // the swarm (MatriarchSwarm): she moves by shattering now
+            cooldown = her.swarm().start(target, now) ? MatriarchSwarm.PERIOD : 10;
+            return;
+        }
         boolean started = switch (her.mode()) {
             case RIDE -> !her.crawling() && (fromWeb(target, now) || her.strikes().fromWeb(target, now));
             case FLOOR -> her.floorReady() && (fromFloor(target, now) || her.strikes().fromFloor(target, now));
@@ -93,11 +100,7 @@ final class MatriarchAttacks {
             bite(target);
             return true;
         }
-        if (d > 5.0 && admit(target, now, VOLLEY_TELL)) {
-            volley(target);
-            return true;
-        }
-        return false;
+        return false; // off the web her ranged moves are the strikes' pounce, spit and web
     }
 
     private boolean admit(LivingEntity target, long now, int tell) {
@@ -109,21 +112,25 @@ final class MatriarchAttacks {
         her.act(SplinterMatriarchEntity.Act.VOLLEY);
         Mode from = her.mode();
         her.windUp(VOLLEY_TELL, null, () -> {
-            if (her.mode() == from && her.level() instanceof ServerLevel level) fire(level, target);
+            if (her.mode() == from && her.level() instanceof ServerLevel level) fire(level, target, 0);
         });
     }
 
-    /** Each standing spire throws a shard along its place in the fan, at the target's chest. */
-    private void fire(ServerLevel level, LivingEntity target) {
+    /**
+     * Each standing spire throws a shard along its place in the fan, at the target's chest, and {@code extra} more
+     * come from them in turn (phase two's volley throws two more).
+     */
+    void fire(ServerLevel level, LivingEntity target, int extra) {
         List<Vec3> spires = new ArrayList<>();
         for (BossPartEntity part : her.parts().hitboxes()) {
             if (part.bone().startsWith("spire_")) spires.add(part.getBoundingBox().getCenter());
         }
         if (spires.isEmpty()) return;
         Vec3 aim = target.position().add(0, target.getBbHeight() * 0.6, 0);
-        for (int i = 0; i < spires.size(); i++) {
-            Vec3 from = spires.get(i);
-            Vec3 dir = aim.subtract(from).normalize().yRot((float) Math.toRadians((i - (spires.size() - 1) / 2.0) * FAN));
+        int shards = spires.size() + extra;
+        for (int i = 0; i < shards; i++) {
+            Vec3 from = spires.get(i % spires.size());
+            Vec3 dir = aim.subtract(from).normalize().yRot((float) Math.toRadians((i - (shards - 1) / 2.0) * FAN));
             MatriarchShard shard = new MatriarchShard(level, her);
             shard.setPos(from.x, from.y, from.z);
             shard.shoot(dir.x, dir.y, dir.z, SPEED, 0.0F);
@@ -140,7 +147,10 @@ final class MatriarchAttacks {
         her.act(SplinterMatriarchEntity.Act.DROP_BITE);
         her.windUp(DROP_TELL, new GroundMark(ring, DROP_RING, FX.get("glitter")), () -> {
             if (her.mode() != Mode.RIDE) return; // her strand went out from under her first: she's Dropped instead
-            her.letGo(ring);
+            dropFrom = her.position();
+            dropTo = ring;
+            falling = 0;
+            her.loose(Mode.DROP);
             her.windUp(DROP_BITE, null, () -> {
                 if (her.level() instanceof ServerLevel level && her.mode() == Mode.FLOOR) {
                     strike(level, ring, DROP_RING, DROP_DAMAGE, 1.5);
@@ -149,8 +159,21 @@ final class MatriarchAttacks {
         });
     }
 
+    /** A tick of the drop-bite's fall onto its ring; landed, she is on the floor for the melee window. */
+    void fall() {
+        her.onWeb(true);
+        her.pose(false, false);
+        double t = Math.min(1.0, (double) ++falling / DROP_FALL);
+        Vec3 at = dropFrom.lerp(dropTo, t * t);
+        her.setPos(at.x, at.y, at.z);
+        if (falling < DROP_FALL) return;
+        her.enter(Mode.FLOOR);
+        her.stayDown(SplinterMatriarchEntity.FLOOR_AFTER_BITE);
+        her.onWeb(false);
+    }
+
     /** A lunge at what stands before her fangs. */
-    private void bite(LivingEntity target) {
+    void bite(LivingEntity target) {
         her.face(target.position());
         Vec3 ahead = her.position().add(Vec3.directionFromRotation(0.0F, her.getYRot()).scale(BITE_REACH));
         her.windUp(BITE_TELL - BITE_CLIP, new GroundMark(ahead, BITE_RING, FX.get("glitter")), () -> {

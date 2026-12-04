@@ -61,6 +61,7 @@
   "exile_frontier.bestiary.gale_orrery.behaviour": "Orbits high over a stormy peak and sweeps gusts across it. A stream of wind shows which way each gust blows: crouch to brace, or be thrown off. At half strength two planets spin up around it and shield it until they are knocked out. Leaves when the storm ends.",
   "exile_frontier.bestiary.orrery_planet.lore": "A weighted sphere from the Orrery's arms.",
   "exile_frontier.bestiary.orrery_planet.behaviour": "Circles the Orrery and swings out through you every few seconds. While any planet orbits, the Orrery is shielded, so knock them out first.",
+  "entity.exile_frontier.splinter": "Splinter of the Matriarch",
   "entity.exile_frontier.splinter_matriarch": "The Splinter Matriarch",
   "entity.exile_frontier.splinter_matriarch.epithet": "Shimmering Brood",
   "entity.exile_frontier.strand_peg": "Strand Peg",

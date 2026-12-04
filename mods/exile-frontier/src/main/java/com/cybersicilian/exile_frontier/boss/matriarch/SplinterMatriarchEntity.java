@@ -14,8 +14,6 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
@@ -41,11 +39,9 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 
 /**
  * The Splinter Matriarch, rung 2 (docs/bosses/03-splinter-matriarch.md): a long-legged crystal spider who strings six
- * glass lines across a heart hollow and hangs under them. Her verb is the player's: <b>unstring her</b>. Each strand
- * hangs between two {@link StrandPegEntity pegs}; snap a peg and its strand falls, so the group chooses which lanes she
- * keeps, and snap the one she is riding and she is <b>Dropped</b>: she falls on her back, takes 5% of her health, and
- * for most of the next 80 ticks takes half again from every blow, her Splinter Core bared to the sky. She can't be
- * dropped again for 300 ticks; a strand cut under her meanwhile, she clings and crawls on to another.
+ * glass lines across a heart hollow and hangs under them. Her verb is the player's: <b>unstring her</b>
+ * ({@link MatriarchUnstring}): snap a peg and its strand falls, so the group chooses which lanes she keeps; snap the
+ * one she rides and she is Dropped, on her back with her Splinter Core bared to the sky.
  *
  * <p>She arrives on a silk line from the sky and strings her web ({@link MatriarchWeb}), invulnerable for its 120 ticks,
  * then climbs to it. On the web she dwells 80 to 140 ticks, then crawls by the knot to another strand; from it she
@@ -58,9 +54,10 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * Dropped, and a spire broken off is a shard fewer in every volley. She hangs upside down by the {@code hang} clip on
  * its own controller (her hitboxes follow it on the server). Her death sets {@code boss/splinter_matriarch}.
  *
- * <p>Built so far: phase one (slice 1) and her walls, pounce, venom, web and brood. Until the Dissonance's heart
- * hollows (#13) she is called by her egg or {@code /summon}, and strings her web wherever she stands: pegs go into
- * whatever walls rays from her find, and onto crystal posts where none are near.
+ * <p>At half health she {@link MatriarchShatter shatters} into two dozen splinters, each broken a little of her
+ * health; in phase two she moves only by shattering ({@link MatriarchSwarm}: shatter-runs, volley II, converge).
+ * Until the Dissonance's heart hollows (#13) she is called by her egg or {@code /summon}, and strings her web wherever
+ * she stands: pegs go into whatever walls rays from her find, and onto crystal posts where none are near.
  */
 public class SplinterMatriarchEntity extends PartedBoss implements GeoEntity, BodyTurn {
     /** Her own particles (boss_particles/splinter_matriarch.json). */
@@ -68,23 +65,19 @@ public class SplinterMatriarchEntity extends PartedBoss implements GeoEntity, Bo
     public static final String FLAG = "boss/splinter_matriarch";
     /** Her entity hangs this far under the point she grips (the hang clip lifts her feet up to it). */
     static final double HANG = 3.0;
-    /** The arrival clip's length, and when it strings each line (3.8 s, then every 0.35 s). */
-    private static final int ARRIVE_TICKS = 120, STRING_AT = 76, STRING_EVERY = 7;
-    /** Dropped: how long she lies, when she rolls back over (no longer bared), and what it costs her. */
-    private static final int DROPPED_TICKS = 80, ROLL_AT = 63, DROP_LOCK = 300;
-    private static final float DROPPED_HURT = 1.5F, DROP_COST = 0.05F;
     /** Ticks she stays on the floor after a drop-bite (the melee window), and after rolling over from Dropped. */
     static final int FLOOR_AFTER_BITE = 60, FLOOR_AFTER_DROP = 20;
     /** On the floor with no web, she won't chase anyone farther than this from her hollow's centre. */
     private static final double LEASH = 18.0;
 
-    /** Where she is: arriving, riding her web, dropping on a bite, on the floor, Dropped, climbing up, on a wall, pouncing. */
-    enum Mode { ARRIVE, RIDE, DROP, FLOOR, DROPPED, CLIMB, WALL, LEAP }
+    /** Where she is: arriving, riding, dropping, on the floor, Dropped, climbing, on a wall, pouncing; shattering, a stream. */
+    enum Mode { ARRIVE, RIDE, DROP, FLOOR, DROPPED, CLIMB, WALL, LEAP, SHATTER, STREAM }
 
     /** What the clients play, each by an entity event: a clip of the same name on her "action" controller. */
     enum Act {
         ARRIVE("arrive"), VOLLEY("volley"), DROP_BITE("drop_bite"), BITE("bite"), DROPPED("dropped"), LAY("lay"),
-        POUNCE("pounce"), LAND("land"), SPIT("spit"), WEB_SHOT("web_shot");
+        POUNCE("pounce"), LAND("land"), SPIT("spit"), WEB_SHOT("web_shot"), SHATTER("shatter"), REFORM("reform"),
+        BURST("burst");
 
         final String clip;
 
@@ -108,13 +101,14 @@ public class SplinterMatriarchEntity extends PartedBoss implements GeoEntity, Bo
     private final MatriarchRider rider = new MatriarchRider(this, web);
     private final MatriarchWalls walls = new MatriarchWalls(this);
     private final MatriarchStrikes strikes = new MatriarchStrikes(this, walls);
+    private final MatriarchUnstring unstring = new MatriarchUnstring(this, web, rider);
+    private final MatriarchShatter shatter = new MatriarchShatter(this, web);
+    private final MatriarchSwarm swarm = new MatriarchSwarm(this, web, attacks);
     private Mode mode = Mode.ARRIVE;
     private boolean started;
     /** Ticks in the current mode; for the arrival, ticks since its clip began (-1 before the reveal starts it). */
     private int timer = -1;
-    private int dropLock;
     private int floorFor;
-    private Vec3 dropFrom = Vec3.ZERO, dropTo = Vec3.ZERO;
     /** Server: whether her hitboxes are playing the hang. Client: when her last volley's tell began. */
     private boolean hangOn;
     int volleyAt = -100;
@@ -246,13 +240,11 @@ public class SplinterMatriarchEntity extends PartedBoss implements GeoEntity, Bo
         parts().play(act.clip);
     }
 
-    /** The drop-bite lets go: she falls from her strand onto {@code ring}. */
-    void letGo(Vec3 ring) {
-        mode = Mode.DROP;
-        timer = 0;
-        dropFrom = position();
-        dropTo = ring;
+    /** She lets go of her web and walls, into {@code next}: a drop-bite's fall, her shatter, a stream. */
+    void loose(Mode next) {
+        walls.letGo();
         rider.off();
+        enter(next);
     }
 
     /** Into {@code next}: from her walls, or in and out of a pounce. */
@@ -268,6 +260,34 @@ public class SplinterMatriarchEntity extends PartedBoss implements GeoEntity, Bo
 
     MatriarchStrikes strikes() {
         return strikes;
+    }
+
+    MatriarchSwarm swarm() {
+        return swarm;
+    }
+
+    MatriarchShatter shatter() {
+        return shatter;
+    }
+
+    int strandHeld() {
+        return rider.strand();
+    }
+
+    void splinterLost() {
+        shatter.lost();
+    }
+
+    /** Whole again: hanging on strand {@code i} at {@code s} while it stands, else standing where she is. */
+    void reform(int i, double s) {
+        setInvisible(false);
+        if (web.whole(i)) {
+            rider.mount(i, s);
+            enter(Mode.RIDE);
+            return;
+        }
+        enter(Mode.FLOOR);
+        pose(false, false);
     }
 
     // ---- her life ----
@@ -292,14 +312,7 @@ public class SplinterMatriarchEntity extends PartedBoss implements GeoEntity, Bo
     }
 
     private void arrive(ServerLevel level) {
-        timer++;
-        int i = (timer - STRING_AT) / STRING_EVERY;
-        if (timer >= STRING_AT && (timer - STRING_AT) % STRING_EVERY == 0 && web.string(level, i, this)) {
-            MatriarchWeb.Strand s = web.strand(i);
-            level.playSound(null, s.low.x, s.low.y, s.low.z, SoundEvents.TRIPWIRE_ATTACH, SoundSource.HOSTILE, 3.0F, 0.7F);
-            MatriarchRider.dust(level, s, FX.get("glint"), 1);
-        }
-        if (timer >= ARRIVE_TICKS) climb(level, position().add(0, MatriarchWeb.KNOT_HEIGHT, 0));
+        if (web.stringOnBeat(level, ++timer, this, FX.get("glint"))) climb(level, position().add(0, MatriarchWeb.KNOT_HEIGHT, 0));
     }
 
     @Override
@@ -309,19 +322,23 @@ public class SplinterMatriarchEntity extends PartedBoss implements GeoEntity, Bo
 
     @Override
     public boolean isInvulnerableTo(DamageSource source) {
-        return super.isInvulnerableTo(source)
-                || (mode == Mode.ARRIVE && !source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY));
+        return super.isInvulnerableTo(source) || ((mode == Mode.ARRIVE || mode == Mode.SHATTER || mode == Mode.STREAM)
+                && !source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY));
     }
 
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
         ServerLevel level = (ServerLevel) level();
-        if (dropLock > 0) dropLock--;
         timer++;
+        if (shatter.due()) { // half her health gone: she shatters, and phase two begins
+            setPhase(2);
+            loose(Mode.SHATTER);
+            shatter.begin(level);
+        }
         switch (mode) {
             case RIDE -> ride(level);
-            case DROP -> drop();
+            case DROP -> attacks.fall();
             case FLOOR -> floor(level);
             case DROPPED -> dropped();
             case CLIMB -> climbing(level);
@@ -330,14 +347,23 @@ public class SplinterMatriarchEntity extends PartedBoss implements GeoEntity, Bo
                 Mode next = strikes.leaping(level);
                 if (next != mode) enter(next);
             }
+            case SHATTER -> {
+                onWeb(true);
+                int i = shatter.strand();
+                if (shatter.tick(level)) reform(i, web.whole(i) ? web.strand(i).lowLength() : 0.0);
+            }
+            case STREAM -> {
+                onWeb(true);
+                swarm.tick(level);
+            }
             default -> { }
         }
         attacks.tick(level);
-        if (tickCount % 40 == 0) checkPegs(level);
+        unstring.tick(level);
     }
 
     /** On the web: no weight on the ground, no walls in her way; off it, an ordinary body. */
-    private void onWeb(boolean on) {
+    void onWeb(boolean on) {
         noPhysics = on;
         setNoGravity(on);
         if (on) setDeltaMovement(Vec3.ZERO);
@@ -345,21 +371,8 @@ public class SplinterMatriarchEntity extends PartedBoss implements GeoEntity, Bo
 
     private void ride(ServerLevel level) {
         onWeb(true);
-        if (!rider.ride()) strandGone(level);
-    }
-
-    private void drop() {
-        onWeb(true);
-        pose(false, false);
-        double t = Math.min(1.0, (double) timer / MatriarchAttacks.DROP_FALL);
-        Vec3 at = dropFrom.lerp(dropTo, t * t);
-        setPos(at.x, at.y, at.z);
-        if (timer >= MatriarchAttacks.DROP_FALL) {
-            mode = Mode.FLOOR;
-            timer = 0;
-            floorFor = FLOOR_AFTER_BITE;
-            onWeb(false);
-        }
+        if (MatriarchBody.gripless(this)) unstring.gripLost(level); // four legs gone: she can't hold the strand
+        else if (!rider.ride()) unstring.strandGone(level);
     }
 
     private void floor(ServerLevel level) {
@@ -369,11 +382,14 @@ public class SplinterMatriarchEntity extends PartedBoss implements GeoEntity, Bo
             pose(false, false);
             return;
         }
-        if (web.anyWhole() && !windingUp()) {
-            climb(level, position());
-            return;
-        }
-        if (!windingUp() && walls.scramble()) { // no strand left: she lives on the walls and ceiling
+        if (MatriarchBody.gripless(this)) {
+            // four legs gone: no strand or wall holds her, so she fights from the floor till the shatter regrows them
+        } else if (web.anyWhole()) {
+            if (!windingUp() && phase() < 2) { // in phase two she goes back up only by shattering
+                climb(level, position());
+                return;
+            }
+        } else if (!windingUp() && walls.scramble()) { // no strand left: she lives on the walls and ceiling
             enter(Mode.WALL);
             return;
         }
@@ -392,20 +408,24 @@ public class SplinterMatriarchEntity extends PartedBoss implements GeoEntity, Bo
     private void dropped() {
         onWeb(false);
         pose(false, false);
-        if (timer >= DROPPED_TICKS) {
-            mode = walls.scramble() ? Mode.WALL : Mode.FLOOR; // she rolls over and scrambles for a wall
+        if (timer >= MatriarchUnstring.DROPPED_TICKS) {
+            mode = !MatriarchBody.gripless(this) && walls.scramble() ? Mode.WALL : Mode.FLOOR; // rolls over, scrambles for a wall
             timer = 0;
             floorFor = FLOOR_AFTER_DROP;
         }
     }
 
     /** Sets out up a silk line to the strand nearest {@code from}; with none standing she stays on the floor. */
-    private void climb(ServerLevel level, Vec3 from) {
+    void climb(ServerLevel level, Vec3 from) {
         mode = rider.climbFrom(level, from) ? Mode.CLIMB : Mode.FLOOR;
         timer = 0;
     }
 
     private void climbing(ServerLevel level) {
+        if (MatriarchBody.gripless(this)) {
+            unstring.gripLost(level);
+            return;
+        }
         onWeb(true);
         Mode next = rider.climb(level);
         if (next != mode) {
@@ -417,6 +437,11 @@ public class SplinterMatriarchEntity extends PartedBoss implements GeoEntity, Bo
 
     /** On a wall or ceiling, or making for one; back up to her web from it, or down to the floor. */
     private void wall(ServerLevel level) {
+        if (MatriarchBody.gripless(this)) {
+            walls.letGo();
+            unstring.gripLost(level);
+            return;
+        }
         Mode next = walls.tick(level, windingUp());
         if (next == Mode.CLIMB) climb(level, position());
         else if (next != mode) enter(next);
@@ -430,52 +455,22 @@ public class SplinterMatriarchEntity extends PartedBoss implements GeoEntity, Bo
         return web.anyWhole() && (mode == Mode.RIDE || mode == Mode.FLOOR || mode == Mode.WALL);
     }
 
-    /** A peg of strand {@code i} snapped: the strand falls, and her with it if she is on it. */
+    /** A peg of strand {@code i} snapped (its peg calls this). */
     void strandSnapped(int i) {
-        if (!(level() instanceof ServerLevel level) || !web.snap(level, i)) return;
-        MatriarchRider.dust(level, web.strand(i), FX.get("shard"), 3);
-        finisher().free(); // Spun Up lets go when any strand of hers snaps (docs/bosses/finishers.md)
-        boolean onIt = rider.strand() == i;
-        if (mode == Mode.CLIMB && onIt) {
-            climb(level, position());
-        } else if (mode == Mode.RIDE && onIt) {
-            strandGone(level);
-        } else if (mode == Mode.RIDE) {
-            rider.cut(i); // a strand ahead of her on her crawl: she stops short of it and thinks again
-        }
-    }
-
-    /**
-     * Her strand is gone from under her. Within {@link #DROP_LOCK} of her last drop she clings, and crawls by the knot to
-     * another; otherwise (or with nothing to cling to) she is Dropped.
-     */
-    private void strandGone(ServerLevel level) {
-        if (dropLock > 0 && rider.cling()) return;
-        rider.off();
-        boolean fair = dropLock <= 0;
-        if (fair) hurt(damageSources().fall(), getMaxHealth() * DROP_COST);
-        mode = fair ? Mode.DROPPED : Mode.FLOOR;
-        timer = 0;
-        floorFor = FLOOR_AFTER_DROP;
-        dropLock = DROP_LOCK;
-        onWeb(false);
-        pose(false, false);
-        if (fair) {
-            act(Act.DROPPED);
-            level.playSound(null, getX(), getY(), getZ(), SoundEvents.RAVAGER_STUNNED, SoundSource.HOSTILE, 3.0F, 1.3F);
-        }
+        if (level() instanceof ServerLevel level) unstring.strandSnapped(level, i);
     }
 
     /** Bared on her back until she rolls over, she takes half again from every blow. */
     @Override
     public boolean hurt(DamageSource source, float amount) {
-        if (mode == Mode.DROPPED && timer < ROLL_AT && !level().isClientSide && source.getEntity() != null) {
-            amount *= DROPPED_HURT;
+        if (mode == Mode.DROPPED && timer < MatriarchUnstring.ROLL_AT && !level().isClientSide && source.getEntity() != null) {
+            amount *= MatriarchUnstring.DROPPED_HURT;
         }
+        if (swarm.exposed() && !level().isClientSide) amount *= MatriarchSwarm.EXPOSED_HURT; // just reformed
         boolean hit = super.hurt(source, amount);
-        if (hit && dropLock <= 0 && walls.gripBroken(amount) && level() instanceof ServerLevel level) {
+        if (hit && !unstring.locked() && walls.gripBroken(amount) && level() instanceof ServerLevel level) {
             walls.letGo(); // 8% of her health in three seconds on a wall: her grip breaks, as a strand snapped under her
-            strandGone(level);
+            unstring.strandGone(level);
         }
         return hit;
     }
@@ -500,22 +495,14 @@ public class SplinterMatriarchEntity extends PartedBoss implements GeoEntity, Bo
         if (level() instanceof ServerLevel level) MatriarchBody.broken(level, zone, at);
     }
 
-    /** A peg gone without snapping (killed, its chunk lost): its strand is down. */
-    private void checkPegs(ServerLevel level) {
-        for (int i = 0; i < web.size(); i++) {
-            MatriarchWeb.Strand s = web.strand(i);
-            if (s.whole && (MatriarchRider.missing(level, s.lowPeg, s.low) || MatriarchRider.missing(level, s.highPeg, s.high))) {
-                strandSnapped(i);
-            }
-        }
-    }
-
     // ---- death and the rest ----
 
     @Override
     public void die(DamageSource source) {
         super.die(source);
         walls.letGo();
+        shatter.clear();
+        swarm.clear();
         pose(false, false);
         onWeb(false);
         if (level() instanceof ServerLevel server) {
@@ -535,7 +522,11 @@ public class SplinterMatriarchEntity extends PartedBoss implements GeoEntity, Bo
 
     @Override
     public void remove(RemovalReason reason) {
-        if (reason.shouldDestroy() && level() instanceof ServerLevel server) web.clear(server);
+        if (reason.shouldDestroy() && level() instanceof ServerLevel server) {
+            web.clear(server);
+            shatter.clear();
+            swarm.clear();
+        }
         super.remove(reason);
     }
 
@@ -570,7 +561,7 @@ public class SplinterMatriarchEntity extends PartedBoss implements GeoEntity, Bo
         tag.putString("Mode", mode.name());
         tag.putInt("Timer", timer);
         rider.save(tag);
-        tag.putInt("DropLock", dropLock);
+        unstring.save(tag);
         tag.putInt("FloorFor", floorFor);
     }
 
@@ -579,6 +570,7 @@ public class SplinterMatriarchEntity extends PartedBoss implements GeoEntity, Bo
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         started = true;
+        setInvisible(false); // loaded mid-shatter or mid-run, she stands up whole (her pieces are never saved)
         web.load(tag.getCompound("Web"));
         try {
             mode = Mode.valueOf(tag.getString("Mode"));
@@ -587,7 +579,7 @@ public class SplinterMatriarchEntity extends PartedBoss implements GeoEntity, Bo
         }
         if (mode != Mode.RIDE && mode != Mode.DROPPED) mode = Mode.FLOOR; // she takes up her web or walls from the floor
         timer = tag.getInt("Timer");
-        dropLock = tag.getInt("DropLock");
+        unstring.load(tag);
         floorFor = tag.getInt("FloorFor");
         rider.load(tag, mode == Mode.RIDE);
     }

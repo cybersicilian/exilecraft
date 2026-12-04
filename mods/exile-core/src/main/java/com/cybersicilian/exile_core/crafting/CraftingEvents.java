@@ -55,13 +55,8 @@ public final class CraftingEvents {
             claim(event);
             if (!(player instanceof ServerPlayer sp) || !(level.getBlockEntity(pos) instanceof CraftingStumpBlockEntity stump)) return;
             if (stump.justCut()) return;
-            stump.refreshTier();   // the tier its room carries now: a tray's places, a grid's ring
             int r = cell[0], c = cell[1];
-            if (stump.kind().tray() && !stump.owns(r, c)) {
-                // past the tray's places: the bare work surface (what a lower tier left there can be taken back)
-                if (!stump.item(r, c).isEmpty()) stump.take(sp, r, c);
-                else Cue.no(sp, pos);
-            } else if (!stump.owns(r, c)) {
+            if (!stump.owns(r, c)) {
                 if (sneak) stump.buy(sp, r, c);
                 else stump.showCost(sp, r, c);
             } else if (held.isEmpty()) {
@@ -86,7 +81,6 @@ public final class CraftingEvents {
             return;
         }
         if (StumpWork.gather(sp, stump)) return;   // a worker's finished craft, waiting for its out crate
-        stump.refreshTier();
         if (!stump.result().isEmpty()) stump.craft(sp, sneak);
         else if (sneak && stump.gridEmpty() && stump.last() != null) stump.craft(sp, true); // another batch of the last recipe
         else RecipeRack.open(sp, stump);

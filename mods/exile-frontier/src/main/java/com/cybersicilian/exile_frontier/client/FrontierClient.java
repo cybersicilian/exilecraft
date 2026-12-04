@@ -50,6 +50,8 @@ public final class FrontierClient {
         event.registerEntityRenderer(FrontierRegistries.EGG_SAC.get(), c -> new BossGeoRenderer<>(c,
                 new DefaultedEntityGeoModel<>(ResourceLocation.fromNamespaceAndPath(ExileFrontier.MOD_ID, "egg_sac")), 0.2F));
         event.registerEntityRenderer(FrontierRegistries.SPLINTERLING.get(), c -> new BossGeoRenderer<>(c, new SplinterlingGeoModel(), 0.4F));
+        event.registerEntityRenderer(FrontierRegistries.SPLINTER.get(), c -> new BossGeoRenderer<>(c,
+                new com.cybersicilian.exile_frontier.client.model.SplinterGeoModel(), 0.25F));
         event.registerEntityRenderer(FrontierRegistries.KAPLAN.get(), KaplanStandInRenderer::new);
         event.registerEntityRenderer(FrontierRegistries.SPAN_KEY.get(), SpanKeyRenderer::new);
         // A boss's part hitboxes are seen through the boss's own model; they draw nothing themselves.

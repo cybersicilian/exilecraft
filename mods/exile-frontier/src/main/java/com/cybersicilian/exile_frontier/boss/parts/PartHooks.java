@@ -30,7 +30,9 @@ record PartHooks<T extends Mob & MonsterPartHost>(T owner, List<EntityDataAccess
         return away.apply(bone);
     }
 
+    /** A zone broke: a limb's loss lands first ({@link Limbs#lose}: it slows, reels), then the owner's own answer. */
     void onPartBroken(String zone, Vec3 at, @Nullable DamageSource source) {
+        if (owner instanceof Parted parted) parted.limbs().lose(owner, parted.parts(), zone);
         broken.at(zone, at, source);
     }
 }
