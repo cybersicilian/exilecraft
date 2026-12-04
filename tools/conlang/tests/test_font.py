@@ -1,5 +1,6 @@
 """The pixel-script generator's invariants on every example language, and on one language in every kind and style:
-no two glyphs alike, none fused, every word of the language writable, every figure of its base drawn.
+no two glyphs alike, none fused, every word of the language writable, every figure of its base drawn; and reading
+(glyphs back to words) the exact inverse of spelling.
 
   python3 tools/conlang/tests/test_font.py      (or pytest)"""
 import sys
@@ -12,6 +13,7 @@ from glyphs import STYLES  # noqa: E402
 from phonotactics import KINDS  # noqa: E402
 from script import load, options  # noqa: E402
 from structures import build  # noqa: E402
+import unicodedata  # noqa: E402
 
 SPECS = ["urun"] + sorted(str(p) for p in (HERE / "examples").glob("*.txt"))
 
@@ -54,6 +56,60 @@ def test_spelling():
     assert s.spell("15") == "17", "figures are written in the language's base (eight)"
     syl = build(load(str(HERE / "examples/sarn.txt")), {"kind": "syllabary"})
     assert len(syl.spell("kisa")) == 2, "a syllabary writes kisa in two characters"
+
+
+def round_trip(s, spec, lossless: bool = True) -> list[str]:
+    """Words, inflected words, the example lines and numbers, spelled and read back. `lossless` False (an abjad)
+    holds only spell(read(x)) == x, and read(spell(w)) == w for a word of the language no other is written like."""
+    texts = list(s.inv.words)
+    texts += [a[:-1] + w if a.endswith("-") else w + a[1:]
+              for w in s.inv.words[:40] for a in s.affixes if a[0] == "-" or a[-1] == "-"]
+    texts += [unicodedata.normalize("NFC", e["out"].lower()) for e in spec.examples if e.get("out")]
+    texts += [str(n) for n in (0, 1, 7, 11, 12, 13, 100, 144, 1999)] + ["the 3 kings, 12 stones."]
+    bad = []
+    for x in texts:
+        g = s.spell(x)
+        r = s.read(g)
+        if s.spell(r) != g:
+            bad.append(f"spell(read(spell({x!r}))) changed")
+        if r != x and (lossless or x in s.inv.words and len(s.readings(g)[0]) == 1):
+            bad.append(f"{x!r} reads back as {r!r}")
+    return bad
+
+
+def test_read_examples():
+    bad = {}
+    for a in SPECS:
+        spec = load(a)
+        s = build(spec, options(spec, []))
+        if p := round_trip(s, spec, s.kind != "abjad"):
+            bad[s.name] = p[:5]
+    assert not bad, bad
+
+
+def test_read_every_kind():
+    bad = {}
+    for name in ("tazhri", "osv-test", "sarn"):
+        spec = load(str(HERE / f"examples/{name}.txt"))
+        for kind in KINDS:
+            for extra in ({}, {"direction": "rtl"}):
+                s = build(spec, {**options(spec, []), "kind": kind, **extra})
+                if p := round_trip(s, spec, kind != "abjad"):
+                    bad[f"{name} {kind} {extra}"] = p[:5]
+    assert not bad, bad
+
+
+def test_reading():
+    spec = load(str(HERE / "examples/osv-test.txt"))
+    s = build(spec, {"kind": "abugida"})
+    t = s.table()
+    assert s.read(t["s"]) == "sa" and s.read(t["s|i"]) == "si" and s.read(t["s|"]) == "s"
+    assert s.read("17") == "15", "figures are read in the language's base (eight)"
+    assert s.read("qa") == "qa" and s.spell("qa") == "qa", "a letter outside the language keeps the vowel after it"
+    ab = build(load(str(HERE / "examples/vessan.txt")), {})
+    assert ab.kind == "abjad"
+    assert ab.read(ab.spell("ena kung byggde salen.")) == "ena kung byggde salen.", "an abjad is read by its words"
+    assert ab.read(ab.spell("kungaren")) == "kungaren", "a word plus endings the abjad writes as consonants"
 
 
 if __name__ == "__main__":

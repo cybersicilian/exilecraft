@@ -62,6 +62,7 @@ class Script:
     inherent: str = ""
     direction: str = "ltr"
     signs: bool = True
+    grammar: dict = field(default_factory=dict)   # the spec's grammar, for reading an abjad's endings
 
     @property
     def slug(self) -> str:
@@ -86,12 +87,33 @@ class Script:
         return "\n".join(line[::-1] for line in s.split("\n")) if self.direction == "rtl" else s
 
     def figure(self, n: int) -> str:
-        b, digits = self.inv.base, ""
+        b, digits, figs = self.inv.base, "", self.figure_chars()
         while True:
             n, d = divmod(n, b)
-            digits = FIGURE_CHARS[d] + digits
+            digits = figs[d] + digits
             if not n:
                 return digits
+
+    def figure_chars(self) -> str:
+        return FIGURE_CHARS[:self.inv.base]
+
+    # --- reading -------------------------------------------------------------------------------------------------
+    def read(self, glyphs: str) -> str:
+        """The font's characters back to the language's romanisation: the inverse of spell (reader.py)."""
+        return self.reader().read(glyphs)
+
+    def readings(self, glyphs: str) -> list[list[str]]:
+        """Each token with every reading it could have; more than one only for an abjad's homographs."""
+        return self.reader().readings(glyphs)
+
+    def reader(self, words=()):
+        """A Reader for this script; `words` adds words an abjad may be read as (coined ones, say)."""
+        from reader import Reader
+        if words:
+            return Reader(self, words)
+        if getattr(self, "_reader", None) is None:
+            self._reader = Reader(self)
+        return self._reader
 
     def _cuts(self, w: str) -> set[int]:
         out, i = {0}, 0
@@ -144,14 +166,14 @@ class Script:
             if self.kind == "alphabet":
                 out.append(letter(s))
             elif self.kind == "abjad":
-                if isv(s):
-                    out += [t["·"]] if i == 0 else []
+                if isv(s):   # a vowel is unwritten, but a word's first and last stand on the carrier
+                    out += [t["·"]] if i == 0 or i == len(segs) - 1 else []
                 else:
                     out.append(letter(s))
             elif isv(s):
                 out.append(t.get(f"|{s}") if self.kind == "syllabary" else letter(s))
-            elif nxt and isv(nxt):
-                out.append(letter(s) if nxt == self.inherent and self.kind == "abugida" else t.get(f"{s}|{nxt}", s))
+            elif nxt and isv(nxt) and (s in t if self.kind == "abugida" else f"{s}|{nxt}" in t):
+                out.append(letter(s) if nxt == self.inherent and self.kind == "abugida" else t[f"{s}|{nxt}"])
                 i += 1
             else:
                 out.append(t.get(f"{s}|", s))
@@ -217,7 +239,7 @@ def build(spec, opts: dict | None = None) -> Script:
     for c in range(cell, 17, 2 if cell % 2 == 0 else 1):
         grid = Grid(c, int(opts.get("weight", 1)), style, float(opts.get("slant", 0)))
         s = Script(spec.name, shape.kind, shape.why, style_why, grid, design, inv, shape,
-                   direction=opts.get("direction", "ltr"),
+                   direction=opts.get("direction", "ltr"), grammar=spec.g,
                    signs=str(opts.get("signs", "yes")).lower() not in ("no", "false", "0"))
         try:
             _fill(s, spec, sylls)
@@ -249,8 +271,8 @@ def _fill(s: Script, spec, sylls) -> None:
             s.units.append(Unit(l.grapheme, l.char, "vowels" if l.kind == "vowel" else "consonants", l.grapheme,
                                 sk, px, up))
     if kind == "abjad":
-        sk, px = atlas.accept("·", [[(2, 0), (2, 6)], [(1, 0), (3, 0)]])   # the carrier of a first vowel
-        s.units.append(Unit("·", chars.next(), "vowels", "first vowel", sk, px))
+        sk, px = atlas.accept("·", [[(2, 0), (2, 6)], [(1, 0), (3, 0)]])   # the carrier of a first or last vowel
+        s.units.append(Unit("·", chars.next(), "vowels", "first or last vowel", sk, px))
     for n in range(s.inv.base):
         sk, px = atlas.accept(str(n), tally(n))
         s.units.append(Unit(FIGURE_CHARS[n], FIGURE_CHARS[n], "figures", str(n), sk, px))

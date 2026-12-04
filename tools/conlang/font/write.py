@@ -10,7 +10,7 @@ from PIL import Image, ImageDraw, ImageFont
 from structures import Script, Unit
 
 INK, FAINT, PAPER, SLOT = (60, 46, 30, 255), (110, 90, 60), (236, 226, 200, 255), (139, 139, 139, 255)
-KIND_NAMES = {"alphabet": "an alphabet", "abjad": "an abjad (consonants; a first vowel on a carrier)",
+KIND_NAMES = {"alphabet": "an alphabet", "abjad": "an abjad (consonants; a first or last vowel on a carrier)",
               "abugida": "an abugida (consonants carry a vowel; others as marks)",
               "syllabary": "a syllabary (a figure per consonant, turned per vowel)",
               "block": "syllable blocks (each syllable one square)"}

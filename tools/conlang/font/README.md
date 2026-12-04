@@ -47,7 +47,7 @@ Output goes to `docs/art/scripts/<name>/`. The Minecraft font is `exile_core:scr
 | Kind | A character writes | How it is drawn |
 |---|---|---|
 | alphabet | one sound | the featural letter |
-| abjad | a consonant | vowels go unwritten, except a word's first, on a carrier stroke |
+| abjad | a consonant | vowels go unwritten, except a word's first and last, on a carrier stroke (as matres lectionis) |
 | abugida | a consonant with the commonest vowel | another vowel is a mark over it (left front, right back, a dot close, a bar mid, the full width open); two dots kill the vowel |
 | syllabary | consonant + vowel | as Canadian syllabics: a figure per consonant (wedge, cup, hook, angle, zigzag by place; an inner mark by manner), turned or mirrored per vowel; a final is the figure small and raised |
 | block | a whole syllable | as Hangul: the first consonant top left, the vowel beside it, the last consonant lying along the foot, each at its own 8 px size inside a 16 px square |
@@ -64,6 +64,20 @@ Put these in a vocabulary list's header (they land in the spec's grammar as `scr
 # script.places: lab tip back        # script.marks: stop=tick nasal=pocket fric=hook sib=bar liquid=fall
 # script.digraphs: sh th | none      # script.signs: yes | no        # script.direction: ltr | rtl
 ```
+
+## Reading it back
+
+`Script.read(glyphs)` is the exact inverse of `spell` (`reader.py`): each character's key turned back into letters
+(an abugida's bare consonant with its inherent vowel, `k|` alone, a syllable block whole, a sign as its affix), and a
+run of figures read in the language's base. An abjad leaves vowels out, so it is read as abjads are, by the words:
+each written stem is looked up among the language's words and grammar words, or as a word plus the grammar's
+endings; `readings()` gives every candidate when two words are written alike. A word no entry fits reads as its
+consonants with the commonest vowel between them. `tests/test_font.py` holds `read(spell(w)) == w` for every word
+and example line of every example language in its own script, every kind but the abjad on three of them (and
+right to left), and `spell(read(x)) == x` everywhere.
+
+In a `.conlang` the script is the derived section `script/` (`tools/conlang/sections/script.py`), which also gives
+translation its hook: `spell(spec, text)`, `read(spec, glyphs)`, `readings`, `looks_written` and `png`.
 
 ## The invariants
 
