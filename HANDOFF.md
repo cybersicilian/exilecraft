@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-03 16:42 MST, by local-agent-mode-eng-journal: The Splinter Matriarch climbs walls and ceilings, pounces, spits venom, shoots webs and lays egg sacs that hatch splinterlings (ecdd76e5, with the aesthetics session's slice 1). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-03 17:00 MST, by local-agent-mode-eng-journal: Boss reveals get Borderlands-style intro bars and a stamped name card (b6dd1efa): a scene's letterbox takes "style": "intro" (12% bars instead of the shared 5%), and the new Exile Core scene/client/IntroCard stamps the… Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Ian's local checkout: `~/Documents/Projects/exilecraft`. The old `~/Documents/Projects/friendsgiving-mc-27` path is a symlink to it (moved 2026-11-30), so older worktrees and scripts still resolve. Modlab workspace: `~/Documents/Projects/modlab`.
 
 ## Current state
+
+2026-12-03: **Boss reveals are Borderlands-style intros** (Ian: "cinematic bars kinda like a borderlands intro"; b6dd1efa, compiled, not seen): `"style": "intro"` on a scene's letterbox gives 12% bars and `scene/client/IntroCard`, the name stamped in large tilted capitals on an ink band with the epithet under it; the four built reveals use it, other cinematics keep the thin bars. See it with #1966; [score-and-scenes.md](docs/score-and-scenes.md).
 
 2026-12-03: **The Foundry Keeper apart from the Slag Regent** ([#2045](https://github.com/cybersicilian/exilecraft/issues/2045); compiled, not seen): a tall grey cast-iron caster carrying a fireclay crucible, its heat on its whole iron skin; the Tong Clap (`GroundArc`), a six-line Blowout, and Ian's two adds, the Mould Torch (a flame arm, `FlameJet`) and from phase two the Whirligigs (helicopter fireworks, `Whirligigs`), both in `KeeperRanged`. Design in docs/bosses/06 § Not the Regent; `KeeperShapesGameTest` not run; see it with #1966.
 
@@ -251,9 +253,9 @@ Older backlog (8 GB and performance, Lantern, pruning, Wake Hall, factory and po
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-03 17:00 MST** · local-agent-mode-eng-journal · `h-d4942c` — Boss reveals get Borderlands-style intro bars and a stamped name card (b6dd1efa): a scene's letterbox takes "style": "intro" (12% bars instead of the shared 5%), and the new Exile Core scene/client/IntroCard stamps the name in large tilted capitals on an ink… **Next:** See it in a client with #1966's boss checks (comment added there): bars, name slam, epithet, slide-off; watch for a long name on a small window.
 - **2026-12-03 16:42 MST** · local-agent-mode-eng-journal · `h-041ec2` — The Splinter Matriarch climbs walls and ceilings, pounces, spits venom, shoots webs and lays egg sacs that hatch splinterlings (ecdd76e5, with the aesthetics session's slice 1). **Next:** #2058: see her on a wall and a ceiling in a client (body flat, feet on the blocks, hitboxes following, every tell, sacs hatching) and tune the numbers at the top of MatriarchStrikes, MatriarchWalls,… **Issues:** opened #2058, #2059, #2060.
 - **2026-12-03 16:41 MST** · local-agent-mode-eng-journal · `h-79c2bc` — Bespoke boss particles (Ian: "particle effects should be bespoke for bosses too"), 1f785bd0: a boss's particle set is data (assets/exile_frontier/boss_particles/<boss>.json) with hand-pixeled 8 px sprites (boss_drafts/<boss>.particles.txt); boss/fx/BossPartic… **Next:** #2061: the Slag Regent's and Foundry Keeper's sets, then the Orrery's and Ring's server hits (GaleOrreryEntity, OrreryLance, LooseStormEntity, TollingRingEntity, TollingRingSorties were held uncommit… **Issues:** opened #2061.
-- **2026-12-03 16:30 MST** · local-agent-mode-eng-journal · `h-a63164` — Damage reads from afar, living parts wound, and any mob can have monster parts (4bcc9efc, #2051). **Next:** #2051: in a client, with #1966's boss checks, hurt a splinterling (crystal, legs) and a boss with hide or chitin, and confirm cracks and wounds read from 10 blocks; screenshots on the issue. **Issues:** opened #2051.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
