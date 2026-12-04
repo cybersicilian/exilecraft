@@ -235,7 +235,9 @@ can read, and still Minecraftesque (box models, pixel art from palette ramps, tw
    its timeline, so you can see whether the picture and the hit agree. A ring is `[forward, radius]` in blocks, or
    `{"bone": "maul", "radius": 2.6}` round that part hitbox's middle on the mark's frame, where the server aims it.
    The clip's effects play too (seeded, so a scrub shows the same burst), listed in a table that jumps to each.
-   `?clip=`, `?t=` and `?view=` link to one frame.
+   `?clip=`, `?t=` and `?view=` link to one frame. A mark's `note` (or `label`) names it in the timings table. Each
+   boss's entry in the viewer's `MODELS` (`main.js`) lists its crack zones and ambient loops, and under `reveal` the
+   bones its GeoModel hides outside the clips that use them (the Iron Harrier's afterburner and grapnel).
 6. **Code:** the entity is a `GeoEntity` with a "move" controller (idle, walk) and an "action" controller whose clips
    are triggered by entity events (`*_CUE`), plus a looping controller per ambient clip (bones nothing else keys;
    the Regent's breath runs faster as it is hurt, by the controller's speed). A model that is a

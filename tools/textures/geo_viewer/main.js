@@ -32,7 +32,7 @@ const MODELS = {
     cracks: ['head', 'core', 'plate_chest', 'plate_back', 'plate_left', 'plate_right', 'maul', 'ladle'] },
 };
 const PLAIN = { transition: 0, zones: [], hitboxes: [], flues: [], shutClips: {}, deathClip: 'death', ambient: [],
-  cracks: [], quicken: [], seams: null };
+  cracks: [], quicken: [], seams: null, reveal: {} };
 const range = (prefix, n) => Array.from({ length: n }, (_, i) => `${prefix}${i}`);
 MODELS.gale_orrery = { ...PLAIN, cracks: ['glass', 'bob', 'vane', ...range('segment_', 8), 'planet_a', 'planet_b',
   ...range('gimbal_', 8), ...range('orbit_a_', 4), ...range('orbit_b_', 4)] };
@@ -43,6 +43,16 @@ MODELS.mossback_engine = { ...PLAIN, cracks: ['heart'], ambient: ['whirr'] };
 // under: ambient loops whose controllers the entity registers before the action's (the Ooze Regent's gel), so a
 // clip's keys win over theirs, as a later GeckoLib controller's do; the rest run over everything.
 MODELS.ooze_regent = { ...PLAIN, cracks: ['nucleus'], ambient: ['gel'], under: ['gel'] };
+// The Act 9 trio (#2079). reveal: bones the GeoModel hides (bosses.py HIDDEN), shown only while a listed clip plays.
+const PLATES = Array.from({ length: 14 }, (_, i) => `plate_${String(i).padStart(2, '0')}`);
+MODELS.sapper_leviathan = { ...PLAIN, cracks: [...PLATES, 'teeth_top', 'teeth_l', 'teeth_r', 'goad_seat'] };
+const HEADS = ['bucket', 'torch', 'hook', 'ball'];
+MODELS.crane_foreman = { ...PLAIN,
+  cracks: [...HEADS.map((h) => `head_${h}`), ...HEADS.map((h) => `hose_${h}`), 'furnace', 'head_foreman'] };
+// The Harrier's wings beat on a controller of their own, under the action clips, which key the wings themselves.
+MODELS.iron_harrier = { ...PLAIN, ambient: ['beat'], under: ['beat'],
+  cracks: [...['fl', 'fr', 'bl', 'br'].flatMap((w) => range(`sail_${w}_`, 4)), 'eye'],
+  reveal: { afterburner: ['burn'], grapnel: ['grapnel', 'grapnel_drag', 'grapnel_reel'] } };
 const LIGHT = { day: 1.0, dusk: 0.82, night: 0.45 };
 const VIEWS = { '¾': [-35, 18], Front: [0, 10], Right: [90, 10], Back: [180, 10], Left: [-90, 10], Top: [-20, 70] };
 
@@ -165,6 +175,7 @@ function frame(t) {
     if (wear < 2 || wear >= 3) hidden.add(`${zone}_crack2`);
     if (wear < 3) hidden.add(`${zone}_stump`);
   }
+  for (const [bone, clips] of Object.entries(state.cfg.reveal)) if (!clips.includes(state.clip)) hidden.add(bone);
   state.cfg.flues.forEach((flue) => {
     const open = flap(t);
     if (open < 0.35) hidden.add(`${flue}_lit`);
@@ -229,7 +240,7 @@ function select(name) {
   for (const row of document.querySelectorAll('#clips tbody tr')) row.classList.toggle('on', row.dataset.clip === name);
   const marks = state.marks.get(name) || [];
   $('marks').innerHTML = marks.length
-    ? marks.map((m, i) => `<tr data-i="${i}"><td>${m.t.toFixed(2)} s</td><td>${Math.round(m.t / TICK)}</td><td>${m.label}</td></tr>`).join('')
+    ? marks.map((m, i) => `<tr data-i="${i}"><td>${m.t.toFixed(2)} s</td><td>${Math.round(m.t / TICK)}</td><td>${m.label ?? m.note ?? ''}</td></tr>`).join('')
     : '<tr><td colspan="3" class="dim">No server timings recorded for this clip.</td></tr>';
   document.querySelectorAll('#marks tr[data-i]').forEach((row) => row.addEventListener('click', () => {
     seek(marks[Number(/** @type {HTMLElement} */ (row).dataset.i)].t);
