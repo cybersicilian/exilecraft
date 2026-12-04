@@ -4,6 +4,7 @@
 //! price alike. [`trade`] runs a season of trade between towns nobody is near.
 
 pub mod life;
+pub mod steps;
 pub mod trade;
 
 /// Exponent, floor and ceiling of the price curve, and the days of use a town wants in store.

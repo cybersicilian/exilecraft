@@ -21,9 +21,10 @@ fn town(id: i32, treasury: i64, stock: &[(&str, f64)]) -> Town {
 
 fn world(places: Vec<Place>) -> World {
     let mut recipes = BTreeMap::new();
-    recipes.insert("farmer".into(), Recipe { product: "grain".into(), output: 3.0, inputs: BTreeMap::new(), stroke_ticks: 20 });
+    recipes.insert("farmer".into(), Recipe { product: "grain".into(), output: 3.0, inputs: BTreeMap::new(), stroke_ticks: 20, acts: vec![] });
     recipes.insert("cook".into(), Recipe {
         product: "meals".into(), output: 3.0, inputs: [("grain".to_string(), 0.5)].into_iter().collect(), stroke_ticks: 20,
+        acts: vec![],
     });
     World {
         time: 0, price_level: 1.0, recipes, places, routes: vec![], caravans: vec![],
@@ -75,7 +76,7 @@ fn a_cook_waits_for_grain_and_finishes_the_piece_tomorrow() {
 
 #[test]
 fn an_unfinished_piece_carries_over_the_night() {
-    let slow = Recipe { product: "furniture".into(), output: 0.5, inputs: BTreeMap::new(), stroke_ticks: 20 };
+    let slow = Recipe { product: "furniture".into(), output: 0.5, inputs: BTreeMap::new(), stroke_ticks: 20, acts: vec![] };
     let mut w = world(vec![place(town(0, 0, &[]), vec![Person { phase: Some(Phase::Wake), ..person("b", "builder", 0) }])]);
     w.recipes.insert("builder".into(), slow);
     w.goods.push(good("furniture", 40, Kind::Want, false));
@@ -158,4 +159,21 @@ fn coin_only_moves_between_purses_and_treasuries() {
     let before = total(&w);
     advance(&mut w, 5 * DAY_TICKS);
     assert_eq!(total(&w), before);
+}
+
+#[test]
+fn a_smith_works_a_step_file() {
+    use super::super::steps::{Action, Act};
+    let act = |action, ticks| Act { action, ticks, inputs: BTreeMap::new(), outputs: BTreeMap::new() };
+    let mut acts = vec![Act { inputs: [("iron".to_string(), 1.0)].into(), ..act(Action::Fire, 300) }];
+    acts.extend((0..8).map(|_| act(Action::Strike, 12)));
+    acts.push(Act { outputs: [("horseshoes".to_string(), 4.0)].into(), ..act(Action::Take, 20) });
+    let mut w = world(vec![place(town(0, 0, &[("iron", 3.0)]), vec![Person { phase: Some(Phase::Wake), ..person("s", "smith", 0) }])]);
+    w.recipes.insert("smith".into(), Recipe { product: "horseshoes".into(), output: 1.0, inputs: BTreeMap::new(), stroke_ticks: 12, acts });
+    advance(&mut w, 1_200);
+    assert_eq!(w.places[0].people[0].task.step, Step::Tend, "the forge heats on its own");
+    assert_eq!(w.places[0].town.stock("iron"), 2.0, "the ingot went in as the heat began");
+    advance(&mut w, DAY_TICKS);
+    assert_eq!(w.places[0].town.stock("horseshoes"), 12.0, "three ingots, three takes of four");
+    assert_eq!(w.places[0].people[0].task.step, Step::Wait, "out of iron: waiting at the forge");
 }

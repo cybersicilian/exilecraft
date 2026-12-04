@@ -12,6 +12,7 @@
 //! the land's staples come in, and each open road sends caravans, which arrive after the road's length at its pace.
 //! Pure and deterministic: [`advance`] runs whole slices, so the same world advanced in one call or many ends the same.
 
+use super::steps::{Act, Action};
 use super::trade::{Good, Road, Town, dispatch};
 use super::{Kind, demand_share, price_multiplier};
 use serde::{Deserialize, Serialize};
@@ -81,9 +82,25 @@ pub struct Recipe {
     pub output: f64,
     pub inputs: BTreeMap<String, f64>,
     pub stroke_ticks: i64,
+    /// The trade's station steps (`econ::steps`), when it has a step file; else `acts()` lays out loads, strokes, take.
+    #[serde(default)]
+    pub acts: Vec<Act>,
 }
 
 impl Recipe {
+    /// The acts of one piece: the step file's, or a load per input, `strokes()` strokes and a take of the product.
+    pub fn acts(&self) -> Vec<Act> {
+        if !self.acts.is_empty() {
+            return self.acts.clone();
+        }
+        let act = |action, ticks| Act { action, ticks, inputs: BTreeMap::new(), outputs: BTreeMap::new() };
+        let mut acts: Vec<Act> = self.inputs.iter()
+            .map(|(g, &u)| Act { inputs: BTreeMap::from([(g.clone(), u)]), ..act(Action::Load, LOAD_TICKS) }).collect();
+        acts.extend((0..self.strokes()).map(|_| act(Action::Strike, self.stroke_ticks)));
+        acts.push(Act { outputs: BTreeMap::from([(self.product.clone(), 1.0)]), ..act(Action::Take, TAKE_TICKS) });
+        acts
+    }
+
     /// Strokes to a piece, so a level-1 worker at an even mood makes `output` pieces in a shift.
     pub fn strokes(&self) -> i64 {
         let per_piece = SHIFT_TICKS as f64 / self.output.max(1e-6);
@@ -107,6 +124,19 @@ pub enum Step {
     Wait,
     Stroke,
     Take,
+    /// The station working on its own (a firing): the act's ticks as written.
+    Tend,
+}
+
+impl Step {
+    fn of(action: Action) -> Step {
+        match action {
+            Action::Load => Step::Load,
+            Action::Take => Step::Take,
+            Action::Fire | Action::Wait => Step::Tend,
+            _ => Step::Stroke,
+        }
+    }
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -339,21 +369,24 @@ fn enter(w: &mut World, pi: usize, i: usize, was: Phase, now: Phase) {
     }
 }
 
-/// `budget` ticks at their trade's work.
+/// `budget` ticks at their trade's work: through the acts of a piece in order, each using its inputs from the town's
+/// stores as it begins (waiting at the station while they are short) and putting its outputs in as it ends.
 fn work(w: &mut World, pi: usize, i: usize, mut budget: i64) {
     let p = &w.places[pi].people[i];
-    let Some(recipe) = w.recipes.get(&p.trade).cloned() else { return };
+    let Some(recipe) = w.recipes.get(&p.trade) else { return };
     if p.child || output_factor(p.mood) <= 0.0 {
         return;
     }
-    let stroke = recipe.stroke(p.level, p.mood);
+    let acts = recipe.acts();
+    let product = recipe.product.clone();
+    let pace = level_factor(p.level) * output_factor(p.mood);
     let place = &mut w.places[pi];
     let mut task = place.people[i].task;
     let mut guard = 0;
-    while budget > 0 && guard < 10_000 {
+    while budget > 0 && guard < 10_000 && !acts.is_empty() {
         guard += 1;
         if task.step == Step::Idle {
-            task = begin_load(&mut place.town, &recipe, 0, stroke);
+            task = begin(&mut place.town, &acts, 0, pace);
             continue;
         }
         let used = budget.min(task.left);
@@ -362,31 +395,36 @@ fn work(w: &mut World, pi: usize, i: usize, mut budget: i64) {
         if task.left > 0 {
             break;
         }
-        task = match task.step {
-            Step::Load => begin_load(&mut place.town, &recipe, task.index + 1, stroke),
-            Step::Wait => begin_load(&mut place.town, &recipe, task.index, stroke),
-            Step::Stroke if task.index + 1 < recipe.strokes() => Task { step: Step::Stroke, left: stroke, index: task.index + 1 },
-            Step::Stroke => Task { step: Step::Take, left: TAKE_TICKS, index: 0 },
-            Step::Take | Step::Idle => {
-                place.town.add(&recipe.product, 1.0);
-                place.people[i].made += 1.0;
-                Task::default()
-            }
+        if task.step == Step::Wait {
+            task = begin(&mut place.town, &acts, task.index, pace);
+            continue;
+        }
+        let Some(done) = acts.get(task.index as usize) else {
+            task = Task::default();
+            continue;
         };
+        for (g, &u) in &done.outputs {
+            place.town.add(g, u);
+            if *g == product {
+                place.people[i].made += u;
+            }
+        }
+        task = if (task.index + 1) as usize >= acts.len() { Task::default() } else { begin(&mut place.town, &acts, task.index + 1, pace) };
     }
     place.people[i].task = task;
 }
 
-/// Loads input `index` when the stores have it (or starts striking once all are in), else waits at the station.
-fn begin_load(town: &mut Town, recipe: &Recipe, index: i64, stroke: i64) -> Task {
-    let Some((good, &units)) = recipe.inputs.iter().nth(index as usize) else {
-        return Task { step: Step::Stroke, left: stroke, index: 0 };
-    };
-    if town.stock(good) + 1e-9 < units {
+/// Begins act `index` when the stores hold its inputs (using them), else waits at the station to look again.
+fn begin(town: &mut Town, acts: &[Act], index: i64, pace: f64) -> Task {
+    let act = &acts[index as usize];
+    if act.inputs.iter().any(|(g, &u)| town.stock(g) + 1e-9 < u) {
         return Task { step: Step::Wait, left: RECHECK_TICKS, index };
     }
-    town.add(good, -units);
-    Task { step: Step::Load, left: LOAD_TICKS, index }
+    for (g, &u) in &act.inputs {
+        town.add(g, -u);
+    }
+    let ticks = if act.action.by_hand() { ((act.ticks as f64 / pace.max(1e-6)).round() as i64).max(1) } else { act.ticks.max(1) };
+    Task { step: Step::of(act.action), left: ticks, index }
 }
 
 /// Clocking out: their share of the shift's value, from the treasury as far as it reaches.

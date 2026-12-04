@@ -56,12 +56,14 @@ export function doing(p: EconPerson, recipe: EconRecipe | undefined): string {
   if (!recipe || p.child) return 'Off work';
   const inputs = Object.keys(JSON.parse(recipe.inputs || '{}') as Record<string, number>).sort();
   const input = words(inputs[n(p.stepIndex)] ?? '');
+  // the step index counts acts: a load per input, then the strokes, then the take (rules crate `Recipe::acts`)
   const fixed = inputs.length * STEP_TICKS + STEP_TICKS;
   const strokes = Math.max(1, Math.round((SHIFT_TICKS / Math.max(recipe.output, 1e-6) - fixed) / Math.max(1, n(recipe.strokeTicks))));
   switch (p.step) {
     case 'Load': return `Loading ${input}`;
     case 'Wait': return `Waiting for ${input}`;
-    case 'Stroke': return `Making ${words(recipe.product)}, stroke ${n(p.stepIndex) + 1} of ${strokes}`;
+    case 'Stroke': return `Making ${words(recipe.product)}, stroke ${n(p.stepIndex) - inputs.length + 1} of ${strokes}`;
+    case 'Tend': return `Tending the ${words(recipe.product)} as it works`;
     case 'Take': return `Taking a finished ${words(recipe.product)}`;
     default: return 'At work';
   }
