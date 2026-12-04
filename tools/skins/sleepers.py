@@ -44,7 +44,7 @@ SLOTS = [
 ]
 # How firm each slot's boxes are: a box is cut round the boxes of a firmer part worn with it (carve.py). Hair yields to
 # everything, horns to nothing; a slot not named here is never cut and cuts nothing.
-FIRM = {"hair": 1, "beard": 2, "tail": 3, "back": 4, "face": 5, "ears": 6, "horns": 7}
+FIRM = {"hair": 1, "beard": 2, "tail": 4, "back": 5, "face": 6, "ears": 7, "horns": 8}  # worn clothes are 3 (carve.CLOTHES)
 NAMES = {"makeup": "Make-up", "hide": "Markings", "scar": "Scars", "tattoo": "Tattoos", "paint": "Face paint", "odd_eye": "Odd eye"}
 VIEWS = {"hide": "body", "scar": "body", "tattoo": "body", "outfit": "body", "tail": "back", "back": "back",
          "physique": "body"}  # the rest: the head

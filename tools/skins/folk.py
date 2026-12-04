@@ -57,8 +57,8 @@ SLOTS: dict[str, tuple[tuple[int, int], dict, dict]] = {
     "outfit": ((0, 0), {}, {}),  # their role gives them one
 }
 # what children don't have: a slot, a part of one (slot/part) or a colour of one (slot#colour)
-GROWN = ["beard", "makeup", "scar", "tattoo", "hair/receding", "hair/tonsure", "hide/weathered", "hair#grey", "hair#white",
-         "hair#silver"]
+GROWN = ["physique", "beard", "makeup", "scar", "tattoo", "hair/receding", "hair/tonsure", "hide/weathered", "hair#grey",
+         "hair#white", "hair#silver"]
 
 # ---------------------------------------------------------------- what is worn over an outfit
 

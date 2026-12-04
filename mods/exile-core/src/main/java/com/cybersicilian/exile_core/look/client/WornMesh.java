@@ -44,6 +44,14 @@ public final class WornMesh {
             half = new float[] {hx, hy, hz};
         }
 
+        /**
+         * Whether boxes on this bone and {@code o} are cut round each other: the same bone, or the head and body, which
+         * share the neck as their pivot and so one frame at rest (long hair parts round a collar, a wing or a cloak).
+         */
+        boolean meets(Bone o) {
+            return this == o || (this == HEAD || this == BODY) && (o == HEAD || o == BODY);
+        }
+
         ModelPart of(HumanoidModel<?> m) {
             return switch (this) {
                 case HEAD -> m.head;
@@ -110,7 +118,12 @@ public final class WornMesh {
 
     /** A garment: its shell and overlay as {@code image} paints them, and its boxes. */
     public static WornMesh garment(Fit fit, NativeImage image, boolean slim, List<Cube> cubes) {
-        WornMesh m = cubes(cubes);
+        return garment(fit, image, slim, cubes, List.of());
+    }
+
+    /** The same, its boxes cut round {@code around} (the firmer parts of the look it is worn on). */
+    public static WornMesh garment(Fit fit, NativeImage image, boolean slim, List<Cube> cubes, List<Cube> around) {
+        WornMesh m = cubes(cubes, around);
         for (Bone b : Bone.values()) {
             float off = fit.off + (b == Bone.LEFT_LEG ? 0.01f : 0);   // the legs overlap: keep their faces in two planes
             List<Quad> quads = new ArrayList<>();
@@ -182,7 +195,7 @@ public final class WornMesh {
     private void add(Cube c, List<Cube> around) {
         List<float[]> holes = new ArrayList<>();
         for (Cube a : around) {
-            float[] h = a.bone == c.bone ? hole(c, a) : null;
+            float[] h = c.bone.meets(a.bone) ? hole(c, a) : null;
             if (h != null) holes.add(h);
         }
         if (holes.isEmpty()) {
@@ -224,21 +237,22 @@ public final class WornMesh {
 
     /**
      * Where firmer box {@code a}'s parting lies in box {@code c}'s own frame, within it; null when they don't meet. The
-     * parting is {@code a}'s bounds run out away from the bone's middle along the side it stands from, so a firmer part
-     * is never buried in a softer one: an ear stands in a parting of the hair, a horn rises out of a gap.
+     * parting is {@code a}'s bounds run out away from the middle of {@code c}'s bone along the side it stands from, so a
+     * firmer part is never buried in a softer one: an ear stands in a parting of the hair, a horn rises out of a gap, and
+     * hair hanging past a collar is cut below its top.
      */
     private static float[] hole(Cube c, Cube a) {
         float[] of = bounds(a), in = whole(c);
         int k0 = 0;
         float most = -1;
         for (int k = 0; k < 3; k++) {
-            float off = Math.abs(((of[k] + of[k + 3]) / 2 - a.bone.mid[k]) / a.bone.half[k]);
+            float off = Math.abs(((of[k] + of[k + 3]) / 2 - c.bone.mid[k]) / c.bone.half[k]);
             if (off > most) {
                 most = off;
                 k0 = k;
             }
         }
-        if ((of[k0] + of[k0 + 3]) / 2 > a.bone.mid[k0]) of[k0 + 3] = OUT;
+        if ((of[k0] + of[k0 + 3]) / 2 > c.bone.mid[k0]) of[k0 + 3] = OUT;
         else of[k0] = -OUT;
         float[] h = {Float.MAX_VALUE, Float.MAX_VALUE, Float.MAX_VALUE, -Float.MAX_VALUE, -Float.MAX_VALUE, -Float.MAX_VALUE};
         for (int i = 0; i < 8; i++) {

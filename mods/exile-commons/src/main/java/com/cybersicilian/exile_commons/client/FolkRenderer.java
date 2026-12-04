@@ -1,10 +1,12 @@
 package com.cybersicilian.exile_commons.client;
 
+import com.cybersicilian.exile.rules.look.Build;
 import com.cybersicilian.exile.rules.look.Layers;
 import com.cybersicilian.exile.rules.look.LookKit;
 import com.cybersicilian.exile_commons.look.Looks;
 import com.cybersicilian.exile_commons.look.Wearer;
 import com.cybersicilian.exile_core.character.client.LookKitLoader;
+import com.cybersicilian.exile_core.character.client.SpeciesBody;
 import com.cybersicilian.exile_core.look.client.LookBaker;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -13,6 +15,7 @@ import java.util.Map;
 import java.util.WeakHashMap;
 import java.util.function.BiFunction;
 import java.util.function.Function;
+import java.util.stream.Stream;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.model.geom.ModelPart;
@@ -68,8 +71,12 @@ public class FolkRenderer<T extends Mob> extends HumanoidMobRenderer<T, PlayerMo
         addLayer(new BackLayer<>(this, context.getItemRenderer()));
     }
 
-    /** A person dressed: what they were dressed from, and what is drawn. */
-    record Dressed(LookKit kit, Looks looks, Looks.Who who, Looks.Look look, Layers layers, List<LookKit.Worn> shapes) {}
+    /**
+     * A person's look as drawn: its texture layers, its parts' shapes, those and its garments' as one list to cut each
+     * other by (LookKit.around), and its build: the species' own times its physique.
+     */
+    record Dressed(LookKit kit, Looks looks, Looks.Who who, Looks.Look look, Layers layers, List<LookKit.Worn> shapes,
+                   List<LookKit.Worn> worn, Build build) {}
 
     /**
      * The person's look. Asked every frame and the same until their trade or town changes, so the last answer is kept
@@ -83,8 +90,10 @@ public class FolkRenderer<T extends Mob> extends HumanoidMobRenderer<T, PlayerMo
         Dressed last = dressed.get(e);
         if (last != null && last.kit == kit && last.looks == looks && last.who.equals(who)) return last;
         Looks.Look look = look(looks.pick(kit, who));
+        List<LookKit.Worn> shapes = kit.shapes(look.body());
+        List<LookKit.Worn> worn = Stream.concat(shapes.stream(), look.wears().stream().map(g -> LookKit.garment(g.shape()))).toList();
         Dressed now = new Dressed(kit, looks, who, look, kit.layers(look.body()).orElseGet(() -> new Layers("", List.of())),
-                kit.shapes(look.body()));
+                shapes, worn, kit.build(w.species(), look.body()));
         dressed.put(e, now);
         return now;
     }
@@ -98,7 +107,8 @@ public class FolkRenderer<T extends Mob> extends HumanoidMobRenderer<T, PlayerMo
         boolean flat = !near(entity);
         for (ModelPart p : new ModelPart[] {model.hat, model.jacket, model.rightSleeve, model.leftSleeve, model.rightPants,
                 model.leftPants}) p.visible = flat;
-        super.render(entity, yaw, partialTicks, pose, buffers, light);
+        // the body mixin shapes the model to this build while it is drawn (SpeciesBody.drawing)
+        SpeciesBody.drawing(entity, dressed(entity).build(), () -> super.render(entity, yaw, partialTicks, pose, buffers, light));
     }
 
     /** Whether someone is near enough that their overlays are drawn thick. */

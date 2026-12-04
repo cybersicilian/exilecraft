@@ -74,12 +74,13 @@ final class FolkLayer<T extends Mob> extends RenderLayer<T, PlayerModel<T>> {
             for (Layers.Layer l : d.layers().over()) overlays(l.texture(), slim).draw(pose, out, model, age, walk, false, light, overlay);
         }
         for (LookKit.Worn w : d.shapes()) {
-            Shapes.mesh(w.shape(), slim, LookKit.around(w, d.shapes())).ifPresent(mesh -> mesh.draw(pose, out(buffers, e, w.layers()), model, age, walk,
+            Shapes.mesh(w.shape(), slim, LookKit.around(w, d.worn())).ifPresent(mesh -> mesh.draw(pose, out(buffers, e, w.layers()), model, age, walk,
                     hatted && w.slot().equals(HAIR), light, overlay));
         }
         for (Looks.Garb g : d.look().wears()) {
             Layers look = g.layers(slim);
-            Shapes.garment(g.shape(), WornMesh.Fit.valueOf(g.place().toUpperCase(Locale.ROOT)), look, slim)
+            Shapes.garment(g.shape(), WornMesh.Fit.valueOf(g.place().toUpperCase(Locale.ROOT)), look, slim,
+                            LookKit.around(LookKit.garment(g.shape()), d.shapes()))
                     .ifPresent(mesh -> mesh.draw(pose, out(buffers, e, look), model, age, walk, false, light, overlay));
         }
     }

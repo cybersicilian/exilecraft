@@ -1,6 +1,9 @@
 package com.cybersicilian.exile_core.vanity.client;
 
 import com.cybersicilian.exile.rules.look.Layers;
+import com.cybersicilian.exile.rules.look.LookKit;
+import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.character.client.SleeperSkins;
 import com.cybersicilian.exile_core.look.client.LookBaker;
 import com.cybersicilian.exile_core.look.client.Shapes;
 import com.cybersicilian.exile_core.look.client.WornMesh;
@@ -11,6 +14,7 @@ import com.cybersicilian.exile_core.vanity.VanityItems.Place;
 import com.cybersicilian.exile_core.vanity.dye.client.DyedBuffers;
 import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.PlayerModel;
@@ -35,24 +39,48 @@ public final class ClothesLayer extends RenderLayer<AbstractClientPlayer, Player
                        float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
         if (p.isInvisible()) return;
         boolean slim = p.getSkin().model() == PlayerSkin.Model.SLIM;
+        List<LookKit.Worn> look = p.hasData(Characters.DATA.get()) ? SleeperSkins.shapes(p.getData(Characters.DATA).look()) : List.of();
         for (Place row : ROWS) {
-            ItemStack s = row.over != null ? Vanity.shown(p, row.over, ItemStack.EMPTY) : Vanity.worn(p, row);
+            ItemStack s = shown(p, row);
             if (!(s.getItem() instanceof ClothesItem)) continue;
             MultiBufferSource dyed = DyedBuffers.begin(buffer, pose, p, row);
             try {
-                draw(pose, dyed, getParentModel(), s, slim, ageInTicks, limbSwingAmount, light);
+                draw(pose, dyed, getParentModel(), s, slim, ageInTicks, limbSwingAmount, light, look);
             } finally {
                 DyedBuffers.end();
             }
         }
     }
 
+    private static ItemStack shown(AbstractClientPlayer p, Place row) {
+        return row.over != null ? Vanity.shown(p, row.over, ItemStack.EMPTY) : Vanity.worn(p, row);
+    }
+
+    /** The shapes of the garments this player shows, for the look's parts to part round (FeatureLayer). */
+    public static List<String> shapes(AbstractClientPlayer p) {
+        List<ItemStack> out = new ArrayList<>();
+        for (Place row : ROWS) out.add(shown(p, row));
+        return shapes(out);
+    }
+
+    /** The shapes of the garments among these stacks. */
+    public static List<String> shapes(Collection<ItemStack> stacks) {
+        return stacks.stream().filter(s -> s.getItem() instanceof ClothesItem).map(s -> ((ClothesItem) s.getItem()).piece().shape()).toList();
+    }
+
     /** Draws a garment on a model as it is posed; nothing when the stack is not one. */
     public static void draw(PoseStack pose, MultiBufferSource buffer, HumanoidModel<?> model, ItemStack stack, boolean slim,
                             float age, float walk, int light) {
+        draw(pose, buffer, model, stack, slim, age, walk, light, List.of());
+    }
+
+    /** The same, its boxes cut round the firmer parts of the look it is worn on: a brim parts round ears and horns. */
+    public static void draw(PoseStack pose, MultiBufferSource buffer, HumanoidModel<?> model, ItemStack stack, boolean slim,
+                            float age, float walk, int light, List<LookKit.Worn> on) {
         if (!(stack.getItem() instanceof ClothesItem item)) return;
         Layers look = layers(item, stack, slim);
-        Shapes.garment(item.piece().shape(), WornMesh.Fit.valueOf(item.piece().place().name()), look, slim)
+        String shape = item.piece().shape();
+        Shapes.garment(shape, WornMesh.Fit.valueOf(item.piece().place().name()), look, slim, LookKit.around(LookKit.garment(shape), on))
                 .ifPresent(mesh -> mesh.draw(pose, buffer.getBuffer(RenderType.entityCutoutNoCull(LookBaker.texture(look, null))),
                         model, age, Math.min(walk, 1), false, light, OverlayTexture.NO_OVERLAY));
     }

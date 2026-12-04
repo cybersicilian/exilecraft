@@ -154,7 +154,9 @@ one part in each of the kit's **slots** (Ian, 2 Dec 2026: "we need more characte
 long-backed, athletic, stocky, burly, heavy and big-headed, or average. A physique is a build the species' own is
 multiplied by (`LookKit.build`), so a stocky Kobold is still a Kobold. It trades length between body and legs, so the
 height, the hitbox and the eyes stay the species' (`tools/skins/physiques.py` checks it). The own skin keeps the
-species' build. The second twenty hairstyles are in `tools/skins/hair_more.py`.
+species' build. Townsfolk roll a physique too (the kit slot's chance, an even pick) and are drawn in it
+(`FolkRenderer` passes it to `SpeciesBody.drawing`); their hitbox doesn't change, and children don't have one (`GROWN`
+in `tools/skins/folk.py`). The second twenty hairstyles are in `tools/skins/hair_more.py`.
 
 A slot is a word at the top of the page; its parts are pictures of this sleeper wearing each, then their colours. Eyes
 are 22: a tone's own, and the common ones any tone may have. Every change shows on the figure at once. Changing
@@ -257,14 +259,18 @@ and draws it in the wearer's pose. The skin's own overlays are thick in the worl
 on the creation figure by `WornMesh.overlays`. `tools/skins/preview.py` draws the same mesh for review.
 
 **Nothing passes through anything** (Ian, 4 Dec 2026: "work better so it doesn't clip through other parts"). Each
-slot has a firmness (`firm` in the kit; `FIRM` in `tools/skins/sleepers.py`): hair 1, beard 2, tail 3, back 4, face
-5, ears 6, horns 7. A firmer part is never buried in a softer one on the same bone. The softer box is split round the
-firmer box's bounds and on out to its own surface, away from the bone's middle, so an ear stands in a parting of the
-hair instead of vanishing into an afro, a horn rises out of a gap, and a beard parts round a snout. The pieces keep
-their texels, and the walls of the cut take those of the face looking the same way. `LookKit.around` names the shapes
-a part is cut round, `Shapes.mesh(shape, slim, around)` builds and keeps that mesh, and `WornMesh.cubes(cubes,
-around)` cuts it; `tools/skins/carve.py` does the same for the previews and sheets. A part hidden by a cloak or
-helmet cuts nothing.
+slot has a firmness (`firm` in the kit; `FIRM` in `tools/skins/sleepers.py`): hair 1, beard 2, worn clothes 3
+(`LookKit.CLOTHES_FIRM`), tail 4, back 5, face 6, ears 7, horns 8. A firmer part is never buried in a softer one on the
+same bone, or on the head and body, which share the neck as their pivot. The softer box is split round the firmer box's
+bounds and on out to its own surface, away from the middle of its own bone, so an ear stands in a parting of the hair
+or a hat's brim instead of vanishing into it, a horn rises out of a gap, a beard parts round a snout, and long hair
+stops at a collar, ruff or hood. The pieces keep their texels, and the walls of the cut take those of the face looking
+the same way. `LookKit.around` names the shapes a part is cut round, `Shapes.mesh(shape, slim, around)` and
+`Shapes.garment(shape, fit, look, slim, around)` build and keep the meshes, and `WornMesh.cubes(cubes, around)` cuts
+them. The player's `FeatureLayer` cuts the look round the clothes they show (`ClothesLayer.shapes`), `ClothesLayer`
+cuts each garment round the look, and townsfolk do the same in `FolkLayer`. `tools/skins/carve.py` does the same for
+the previews and sheets. Only a garment's boxes are cut, not its skin-tight shell. A part hidden by a cloak or helmet
+cuts nothing.
 
 ### The Clothes page
 

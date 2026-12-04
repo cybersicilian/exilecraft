@@ -98,6 +98,12 @@ public record LookKit(List<Tone> tones, Map<String, List<Swatch>> palettes, List
      * The shapes {@code w} is cut round among those drawn with it: those of firmer slots, so that hair parts round a horn
      * and a beard round a snout instead of passing through them (docs/characters.md, Boxes).
      */
+    /** A worn garment's firmness: hair and beards part round its boxes, and they part round tails, backs, faces, ears, horns. */
+    public static final int CLOTHES_FIRM = 3;
+
+    /** A garment's shape as something worn among a look's parts, to cut and be cut by them. */
+    public static Worn garment(String shape) { return new Worn("clothes", shape, new Layers("", List.of()), CLOTHES_FIRM); }
+
     public static List<String> around(Worn w, List<Worn> drawn) {
         if (w.firm() <= 0) return List.of();
         return drawn.stream().filter(o -> o.firm() > w.firm()).map(Worn::shape).toList();

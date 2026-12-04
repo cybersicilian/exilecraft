@@ -1908,7 +1908,7 @@
    "broad": 60,
    "z": 11,
    "view": "head",
-   "firm": 6
+   "firm": 7
   },
   {
    "id": "horns",
@@ -1919,7 +1919,7 @@
    "broad": 60,
    "z": 12,
    "view": "head",
-   "firm": 7
+   "firm": 8
   },
   {
    "id": "face",
@@ -1930,7 +1930,7 @@
    "broad": 60,
    "z": 3,
    "view": "head",
-   "firm": 5
+   "firm": 6
   },
   {
    "id": "makeup",
@@ -1986,7 +1986,7 @@
    "broad": 70,
    "z": 13,
    "view": "back",
-   "firm": 3
+   "firm": 4
   },
   {
    "id": "back",
@@ -1997,7 +1997,7 @@
    "broad": 50,
    "z": 14,
    "view": "back",
-   "firm": 4
+   "firm": 5
   },
   {
    "id": "odd_eye",

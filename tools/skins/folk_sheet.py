@@ -9,6 +9,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
+import carve
 from bake import COMMONS, CORE, FRONTIER, LEGENDS, png
 from folk import WIKI_FACES
 from preview import Scene
@@ -95,15 +96,18 @@ class Files:
         scene.skin(self.skin(look, slim), slim)
         crowned = any(g.get("covers") for _, g in wears)
         firm = {s["id"]: s.get("firm", 0) for s in self.kit["slots"]}
-        drawn = [(slot, img, self.cubes(part["shape"]["id"], slim)) for slot, part, _, img in self.picked(look, slim) if img]
-        for slot, img, cubes in drawn:
+        drawn = [(firm.get(slot, 0), img, self.cubes(part["shape"]["id"], slim), slot)
+                 for slot, part, _, img in self.picked(look, slim) if img]
+        worn = [(carve.CLOTHES, g, self.cubes(g["shape"], slim), place) for place, g in wears]
+        # each is cut round the firmer parts and garments worn with it (carve.py, WornMesh.java)
+        def around(f: int) -> list[dict]:
+            return [c for f2, _, cs, _ in drawn + worn if 0 < f < f2 for c in cs]
+        for f, img, cubes, slot in drawn:
             if crowned and slot == "hair":
                 cubes = [c for c in cubes if c["bone"] != "head" or c["at"][1] >= CROWN_Y]
-            # cut round the firmer parts worn with it (carve.py, WornMesh.java)
-            around = [c for s, _, cs in drawn if 0 < firm.get(slot, 0) < firm.get(s, 0) for c in cs]
-            scene.worn(img, cubes, slim, around=around)
-        for place, g in wears:
-            scene.worn(self.layers(g["layers"], slim, None, "ffffff"), self.cubes(g["shape"], slim), slim, place)
+            scene.worn(img, cubes, slim, around=around(f))
+        for f, g, cubes, place in worn:
+            scene.worn(self.layers(g["layers"], slim, None, "ffffff"), cubes, slim, place, around=around(f))
         return scene.image()
 
     def species(self) -> dict[str, Image.Image]:

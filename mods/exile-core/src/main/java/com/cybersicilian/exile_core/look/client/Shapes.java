@@ -50,20 +50,29 @@ public final class Shapes extends SimplePreparableReloadListener<Map<ResourceLoc
         ResourceLocation id = LookBaker.id(shape);
         Shape s = shapes.get(id);
         return s == null ? Optional.empty() : Optional.of(MESHES.computeIfAbsent(new MeshKey(id, null, slim, around),
-                k -> WornMesh.cubes(s.on(slim), around.stream().map(a -> shapes.get(LookBaker.id(a))).filter(Objects::nonNull)
-                        .flatMap(a -> a.on(slim).stream()).toList())));
+                k -> WornMesh.cubes(s.on(slim), cubes(around, slim))));
+    }
+
+    /** Every box of these shapes. */
+    private static List<WornMesh.Cube> cubes(List<String> of, boolean slim) {
+        return of.stream().map(a -> shapes.get(LookBaker.id(a))).filter(Objects::nonNull).flatMap(a -> a.on(slim).stream()).toList();
     }
 
     /** A garment as a mesh: its boxes, and the shell and overlay its texture paints; empty when it can't be read. */
     public static Optional<WornMesh> garment(String shape, WornMesh.Fit fit, Layers look, boolean slim) {
+        return garment(shape, fit, look, slim, List.of());
+    }
+
+    /** The same, its boxes cut round the shapes {@code around} it (the wearer's firmer parts: LookKit.around). */
+    public static Optional<WornMesh> garment(String shape, WornMesh.Fit fit, Layers look, boolean slim, List<String> around) {
         ResourceLocation id = LookBaker.id(shape);
-        MeshKey key = new MeshKey(id, fit, slim, List.of());
+        MeshKey key = new MeshKey(id, fit, slim, around);
         WornMesh known = MESHES.get(key);
         if (known != null) return Optional.of(known);
         Optional<NativeImage> image = LookBaker.image(look, null);
         Shape s = shapes.get(id);
         return image.map(i -> {
-            WornMesh made = WornMesh.garment(fit, i, slim, s == null ? List.of() : s.on(slim));
+            WornMesh made = WornMesh.garment(fit, i, slim, s == null ? List.of() : s.on(slim), cubes(around, slim));
             MESHES.put(key, made);
             return made;
         });

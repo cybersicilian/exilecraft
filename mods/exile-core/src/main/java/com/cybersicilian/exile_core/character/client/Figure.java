@@ -181,8 +181,9 @@ final class Figure {
                 age, 0, false, light, overlay);
         ItemStack cloak = clothes.getOrDefault(Place.CAPE, ItemStack.EMPTY);
         FeatureLayer.draw(pose, buffer, model, b.shapes(), b.slim(), new FeatureLayer.Hidden(
-                ClothesLayer.coversCrown(clothes.getOrDefault(Place.HEAD, ItemStack.EMPTY)), !cloak.isEmpty()), age, 0, light, overlay);
-        clothes.values().forEach(s -> ClothesLayer.draw(pose, buffer, model, s, b.slim(), age, 0, light));
+                ClothesLayer.coversCrown(clothes.getOrDefault(Place.HEAD, ItemStack.EMPTY)), !cloak.isEmpty()), age, 0, light, overlay,
+                ClothesLayer.shapes(clothes.values()));
+        clothes.values().forEach(s -> ClothesLayer.draw(pose, buffer, model, s, b.slim(), age, 0, light, b.shapes()));
         if (!cloak.isEmpty()) CloakLayer.still(pose, buffer, light, cloak);
     }
 

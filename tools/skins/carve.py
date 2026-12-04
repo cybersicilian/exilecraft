@@ -1,9 +1,10 @@
 """A softer part is cut round a firmer one worn with it, so nothing passes through anything (docs/characters.md, Boxes).
 
-Each slot of the look kit has a firmness (`FIRM` in sleepers.py): hair, then beards, tails, backs, faces, ears and horns.
-A firmer part is never buried in a softer one on the same bone: the softer box is split round the firmer box's bounds and
-on out to its own surface, away from the bone's middle, so an ear stands in a parting of the hair instead of vanishing
-into an afro, and a horn rises out of a gap. The pieces keep their texels where they were, and the walls the cut leaves
+Each slot of the look kit has a firmness (`FIRM` in sleepers.py): hair, then beards, worn clothes (`CLOTHES`), tails,
+backs, faces, ears and horns. A firmer part is never buried in a softer one on the same bone (or on the head and body,
+which share the neck as their pivot): the softer box is split round the firmer box's bounds and on out to its own
+surface, away from the middle of its own bone, so an ear stands in a parting of the hair or a brim instead of vanishing
+into an afro, a horn rises out of a gap, and long hair stops at a collar. The pieces keep their texels where they were, and the walls the cut leaves
 take the texels of the box's face that looks the same way.
 WornMesh.java carves the same: keep the two alike.
 """
@@ -12,6 +13,7 @@ from __future__ import annotations
 import math
 
 MIN_CUT = 0.1  # a box that passes less than this far into another is left whole
+CLOTHES = 3  # a worn garment's firmness: over hair and beards, under tails, backs, faces, ears and horns (LookKit.CLOTHES_FIRM)
 OUT = 64  # how far a parting runs out: past any box
 # each bone's middle and half size, in its own pixels (the vanilla model's)
 BONES = {"head": ((0, -4, 0), (4, 4, 4)), "body": ((0, 6, 0), (4, 6, 2)), "right_arm": ((-1, 4, 0), (2, 6, 2)),
@@ -49,14 +51,19 @@ def faces(w: int, h: int, d: int, u: int, v: int):
             ((u + d + w, v, w, d), (0, h, d), (1, 0, 0), (0, 0, -1), (0, 1, 0)))
 
 
-def parting(a: dict):
-    """Firmer box `a`'s bounds on its bone, run out away from the bone's middle along the side it stands from."""
+def meets(b: str, o: str) -> bool:
+    """Whether boxes on bones `b` and `o` are cut round each other: the same bone, or the head and body (WornMesh.Bone.meets)."""
+    return b == o or {b, o} <= {"head", "body"}
+
+
+def parting(a: dict, bone: str):
+    """Firmer box `a`'s bounds, run out away from the middle of `bone` (the softer box's) along the side it stands from."""
     asize, ag, aat, apivot, aturn = _cube(a)
     pts = [turned((x + aat[0], y + aat[1], z + aat[2]), apivot, aturn)
            for x in (-ag[0], asize[0] + ag[0]) for y in (-ag[1], asize[1] + ag[1]) for z in (-ag[2], asize[2] + ag[2])]
     lo = [min(p[k] for p in pts) for k in range(3)]
     hi = [max(p[k] for p in pts) for k in range(3)]
-    mid, half = BONES[a["bone"]]
+    mid, half = BONES[bone]
     off = [((lo[k] + hi[k]) / 2 - mid[k]) / half[k] for k in range(3)]
     k = max(range(3), key=lambda i: abs(off[i]))
     if off[k] > 0:
@@ -69,7 +76,7 @@ def parting(a: dict):
 def hole(c: dict, a: dict):
     """Where firmer box `a`'s parting lies in box `c`'s own frame (grown, before its turn), as [lo, hi], or None."""
     size, g, at, pivot, turn = _cube(c)
-    plo, phi = parting(a)
+    plo, phi = parting(a, c["bone"])
     pts = []
     for x in (plo[0], phi[0]):
         for y in (plo[1], phi[1]):
@@ -100,8 +107,8 @@ def cut(piece, h):
 
 
 def pieces(c: dict, around: list[dict]):
-    """Box `c` cut round every firmer box on its bone; None when nothing touches it."""
-    holes = [h for a in around if a["bone"] == c["bone"] and (h := hole(c, a))]
+    """Box `c` cut round every firmer box its bone meets; None when nothing touches it."""
+    holes = [h for a in around if meets(c["bone"], a["bone"]) and (h := hole(c, a))]
     if not holes:
         return None
     size, g, *_ = _cube(c)
