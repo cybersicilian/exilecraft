@@ -79,6 +79,7 @@ class Spec:
     examples: list[dict[str, str]] = field(default_factory=list)
     seed: str = ""
     genders: dict[str, str] = field(default_factory=dict)   # english lemma -> gender class, where the list says
+    structure: list[dict[str, str]] = field(default_factory=list)  # [structure]: {"en", "mock"} (structure.py)
 
     def __post_init__(self):
         g = json.loads(json.dumps(DEFAULT_GRAMMAR))
@@ -103,7 +104,8 @@ class Spec:
     @classmethod
     def from_json(cls, d: dict) -> "Spec":
         return cls(d["name"], d.get("grammar", {}), d.get("lexicon", {}), d.get("sounds"), d.get("names", {}),
-                   d.get("coined", {}), d.get("examples", []), d.get("seed", ""), d.get("genders", {}))
+                   d.get("coined", {}), d.get("examples", []), d.get("seed", ""), d.get("genders", {}),
+                   d.get("structure", []))
 
     @classmethod
     def from_csv(cls, text: str, name: str) -> "Spec":
@@ -119,6 +121,7 @@ class Spec:
         lex: dict[str, dict[str, str]] = {}
         names: dict[str, str] = {}
         examples: list[dict[str, str]] = []
+        structure: list[dict[str, str]] = []
         genders: dict[str, str] = {}
         section = ""
         for raw in text.splitlines():
@@ -143,6 +146,11 @@ class Spec:
                 en, out = line.split("=>", 1)
                 examples.append({"en": en.strip(), "out": out.strip()})
                 continue
+            if section == "structure":  # an English sentence and its mock-up in the language's order
+                if "=>" in line:
+                    en, mock = line.split("=>", 1)
+                    structure.append({"en": en.strip(), "mock": mock.strip()})
+                continue
             if "=" not in line:
                 continue
             eng, rest = (x.strip() for x in line.split("=", 1))
@@ -156,12 +164,12 @@ class Spec:
                 if t.lower() not in POS_SECTION and t.lower() not in SECTIONS:
                     genders[eng.lower()] = t
             _add(lex, eng, m.group(1), pos)
-        return cls(name, grammar, lex, names=names, examples=examples, genders=genders)
+        return cls(name, grammar, lex, names=names, examples=examples, genders=genders, structure=structure)
 
     def to_json(self) -> dict:
         return {"name": self.name, "seed": self.seed, "grammar": self.grammar, "sounds": self.sounds,
                 "lexicon": self.lexicon, "names": self.names, "coined": self.coined, "examples": self.examples,
-                "genders": self.genders}
+                "genders": self.genders, "structure": self.structure}
 
     def save(self, path: Path) -> None:
         path.write_text(json.dumps(self.to_json(), indent=1, ensure_ascii=False) + "\n", encoding="utf-8")

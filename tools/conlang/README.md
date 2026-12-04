@@ -104,6 +104,28 @@ words it was read from: a reading the language would actually say. A mask with f
 as an unknown word. `python3 tools/conlang/tests/test_mask.py` hides each word of every golden line (first two
 letters and `*`, then one letter as `_`) and counts how often the true English stays among the lines.
 
+## Sentence structure by example
+
+Say how a sentence moves with English words in the language's order, and let the grammar be found
+(`structure.py`). A list's `[structure]` section holds an English sentence and its mock-up:
+
+```text
+[structure]
+The old king built a great hall.  =>  king old hall-ACC great PAST build
+The king did not see the stone.   =>  king stone-ACC NEG-see-PAST
+```
+
+Endings are tags in capitals, as the gloss writes them: `hall-ACC` a suffix, `NEG-see` a prefix, a capital word
+alone (`PAST`) a particle. A mock with no tags compares word order only. The search compiles and checks whole
+candidates over the switches (order, np, adposition, case_on, verb_group, question, complement, and suffix, prefix or
+particle for each ending a mock shows) until every gloss matches its mock; what no switch can say is listed, word
+by word, as an oddity a new rule would have to cover.
+
+```bash
+python3 tools/conlang/conlang.py structure examples/kesh.txt            # the switches found, and the oddities
+python3 tools/conlang/conlang.py structure examples/kesh.txt --apply    # and write them into the list
+```
+
 ## Not yet expressible (the switches to add next)
 
 Aspect and evidentials, relative-clause placement, question-word fronting, dual number, person for coordinated

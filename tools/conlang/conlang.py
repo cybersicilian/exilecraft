@@ -9,6 +9,7 @@ spec is compiled into a transformer whose every weight is written by hand (weigh
   python3 tools/conlang/conlang.py save brennic.txt out.npz              the weights, with their sha256
   python3 tools/conlang/conlang.py back brennic.txt "Rex struo hall."    back into English (back/reverse.py)
   python3 tools/conlang/conlang.py back brennic.txt "Rex str* h_ll."     masked: _ one letter, * any (mask.py)
+  python3 tools/conlang/conlang.py structure brennic.txt [--apply]      the grammar from [structure] mock-ups
   python3 tools/conlang/conlang.py urun [FILE ...]                       parity with the Urun rule translator
   python3 tools/conlang/conlang.py pack brennic.txt brennic.conlang [--font F]   the language in one file (bundle.py)
 A spec may be a .txt vocabulary list, a .csv (english,word,pos), a .json spec or a .conlang bundle (whose stored
@@ -133,12 +134,13 @@ def cmd_urun(files: list[str]) -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["new", "ask", "translate", "back", "check", "save", "urun", "spec", "pack"])
+    ap.add_argument("cmd", choices=["new", "ask", "translate", "back", "check", "save", "urun", "spec", "pack", "structure"])
     ap.add_argument("args", nargs="*")
     ap.add_argument("-g", "--gloss", action="store_true")
     ap.add_argument("--explain", action="store_true")
     ap.add_argument("--text", default="", help="for ask: list the words this text needs")
     ap.add_argument("--font", type=Path, action="append", default=[], help="for pack: a font file or folder")
+    ap.add_argument("--apply", action="store_true", help="for structure: write the switches found into the list")
     a = ap.parse_intermixed_args()
     if a.cmd == "urun":
         return cmd_urun(a.args)
@@ -151,6 +153,10 @@ def main() -> int:
         p.write_text(STARTER.format(name=p.stem.capitalize()), encoding="utf-8")
         print(f"wrote {p}; fill it in, then: conlang.py ask {p}")
         return 0
+    if a.cmd == "structure":  # the grammar from the list's [structure] mock-ups (structure.py)
+        import structure
+        sys.argv = ["structure.py", *a.args] + (["--apply"] if a.apply else [])
+        return structure.main()
     s = load(a.args[0])
     if a.cmd == "ask":
         cmd_ask(s, a.text or " ".join(a.args[1:]))
