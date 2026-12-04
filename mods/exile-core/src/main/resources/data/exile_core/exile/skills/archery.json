@@ -45,7 +45,7 @@
           "id": "hold_breath",
           "name": "Hold Breath",
           "text": "hold steady while fully drawn",
-          "level": 15
+          "level": 5
         },
         {
           "id": "weak_spot",
@@ -81,7 +81,7 @@
           "id": "quick_draw",
           "name": "Quick Draw",
           "text": "fire while sprinting",
-          "level": 15
+          "level": 5
         },
         {
           "id": "split_shot",
@@ -117,7 +117,7 @@
           "id": "snare_arrows",
           "name": "Snare Arrows",
           "text": "slow on hit",
-          "level": 15
+          "level": 5
         },
         {
           "id": "tripwire",

@@ -44,7 +44,7 @@
           "id": "scent_trail",
           "name": "Scent Trail",
           "text": "the last creature you hit leaves a trail of tracks you can follow",
-          "level": 15
+          "level": 5
         },
         {
           "id": "pounce",
@@ -80,7 +80,7 @@
           "id": "wolf_kin",
           "name": "Wolf Kin",
           "text": "wild wolves never turn on you, and follow you a while",
-          "level": 15
+          "level": 5
         },
         {
           "id": "alphas_call",
@@ -116,7 +116,7 @@
           "id": "claws",
           "name": "Claws",
           "text": "in beast shape, your bare hands cut like a blade",
-          "level": 15
+          "level": 5
         },
         {
           "id": "shrug_off",

@@ -50,7 +50,7 @@
           "id": "quiet_pick",
           "name": "Quiet Pick",
           "text": "only those half as near notice you picking",
-          "level": 15
+          "level": 5
         },
         {
           "id": "deft_wrench",

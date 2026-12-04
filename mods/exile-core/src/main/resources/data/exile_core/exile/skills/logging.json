@@ -55,7 +55,7 @@
           "id": "notch",
           "name": "Notch",
           "text": "cut a notch and the tree lands exactly on your mark",
-          "level": 15
+          "level": 5
         },
         {
           "id": "crown_drop",
@@ -91,7 +91,7 @@
           "id": "quarter_sawing",
           "name": "Quarter-Sawing",
           "text": "choose the grain as you buck; quarter-sawn planks build a new furniture style",
-          "level": 15
+          "level": 5
         },
         {
           "id": "bark_stripper",
@@ -127,7 +127,7 @@
           "id": "seed_pocket",
           "name": "Seed Pocket",
           "text": "gather cones and nuts to raise trees from other climates in a nursery bed",
-          "level": 15
+          "level": 5
         },
         {
           "id": "grove_sense",

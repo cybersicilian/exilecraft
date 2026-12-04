@@ -83,7 +83,7 @@
           "id": "catch",
           "name": "Catch!",
           "text": "throw a thing to someone you are looking at within 16 blocks and they catch it",
-          "level": 15
+          "level": 5
         },
         {
           "id": "make_peace",

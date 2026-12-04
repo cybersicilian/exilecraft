@@ -49,7 +49,7 @@
           "id": "quick_leach",
           "name": "Quick Leach",
           "text": "your leaching tub batches take half as long",
-          "level": 15
+          "level": 5
         },
         {
           "id": "streak_reader",
@@ -73,7 +73,7 @@
           "id": "clean_cupel",
           "name": "Clean Cupel",
           "text": "your cupel hearth batches give one more silver nugget",
-          "level": 15
+          "level": 5
         },
         {
           "id": "double_distil",
@@ -97,7 +97,7 @@
           "id": "draught_hood",
           "name": "Draught Hood",
           "text": "your roasting and distilling give off half the smoke",
-          "level": 15
+          "level": 5
         },
         {
           "id": "true_ratio",

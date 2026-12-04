@@ -55,7 +55,7 @@
           "id": "companion_planting",
           "name": "Companion Planting",
           "text": "neighbouring crop pairs keep pests off each other",
-          "level": 15
+          "level": 5
         },
         {
           "id": "cover_crops",
@@ -91,7 +91,7 @@
           "id": "backcross",
           "name": "Backcross",
           "text": "return a hybrid to a parent line in one generation",
-          "level": 15
+          "level": 5
         },
         {
           "id": "hand_pollination",
@@ -127,7 +127,7 @@
           "id": "tree_sense",
           "name": "Tree Sense",
           "text": "see when a fruit tree next flowers and fruits, and its season",
-          "level": 15
+          "level": 5
         },
         {
           "id": "shake_the_tree",

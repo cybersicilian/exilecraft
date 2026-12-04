@@ -81,7 +81,7 @@
           "id": "vault",
           "name": "Vault",
           "text": "hop low walls and fences mid-sprint",
-          "level": 15
+          "level": 5
         },
         {
           "id": "pace_setter",
@@ -117,7 +117,7 @@
           "id": "rope_climb",
           "name": "Rope Climb",
           "text": "climb ropes and chains",
-          "level": 15
+          "level": 5
         },
         {
           "id": "chimney",
@@ -153,7 +153,7 @@
           "id": "combat_roll",
           "name": "Combat Roll",
           "text": "roll through an attack",
-          "level": 15
+          "level": 5
         },
         {
           "id": "wall_kick",

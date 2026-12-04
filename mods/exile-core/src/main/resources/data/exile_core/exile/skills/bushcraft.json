@@ -48,7 +48,7 @@
           "id": "bear_bag",
           "name": "Bear Bag",
           "text": "food hung from a tree at camp can't be raided by animals",
-          "level": 15
+          "level": 5
         },
         {
           "id": "trench_the_tent",

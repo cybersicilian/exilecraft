@@ -43,7 +43,7 @@
           "id": "rule_of_thumb",
           "name": "Rule of Thumb",
           "text": "sneak and look at a block to read how many blocks away it is",
-          "level": 15
+          "level": 5
         },
         {
           "id": "exact_change",

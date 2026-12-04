@@ -46,7 +46,7 @@
           "id": "snap_shot",
           "name": "Snap Shot",
           "text": "fire the instant you draw a pistol from the hotbar",
-          "level": 15
+          "level": 5
         },
         {
           "id": "fan_the_hammer",
@@ -82,7 +82,7 @@
           "id": "rest",
           "name": "Rest",
           "text": "rest the barrel on a block for no sway and no recoil",
-          "level": 15
+          "level": 5
         },
         {
           "id": "windage",
@@ -118,7 +118,7 @@
           "id": "hip_brace",
           "name": "Hip Brace",
           "text": "fire heavy guns while walking",
-          "level": 15
+          "level": 5
         },
         {
           "id": "spin_up",

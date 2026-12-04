@@ -50,7 +50,7 @@
           "id": "double_time",
           "name": "Double Time",
           "text": "units you send to a spot run there",
-          "level": 15
+          "level": 5
         },
         {
           "id": "steady_ranks",

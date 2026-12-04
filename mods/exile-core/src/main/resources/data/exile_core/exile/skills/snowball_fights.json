@@ -45,7 +45,7 @@
           "id": "ice_core",
           "name": "Ice Core",
           "text": "a snowball with ice in it slows the friend it hits",
-          "level": 15
+          "level": 5
         },
         {
           "id": "down_the_collar",

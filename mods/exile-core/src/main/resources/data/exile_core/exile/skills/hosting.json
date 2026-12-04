@@ -45,7 +45,7 @@
           "id": "welcome_mat",
           "name": "Welcome Mat",
           "text": "townsfolk who visit your home leave liking you more",
-          "level": 15
+          "level": 5
         },
         {
           "id": "doorbell",

@@ -45,7 +45,7 @@
           "id": "wash_out",
           "name": "Wash Out",
           "text": "wash anything dyed back to its base colour in a cauldron",
-          "level": 15
+          "level": 5
         },
         {
           "id": "dip",

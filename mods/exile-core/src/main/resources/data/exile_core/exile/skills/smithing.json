@@ -61,7 +61,7 @@
           "id": "forge_welding",
           "name": "Forge Welding",
           "text": "weld two metals into one part, such as a steel edge on an iron body",
-          "level": 15
+          "level": 5
         },
         {
           "id": "edge_sense",
@@ -97,7 +97,7 @@
           "id": "field_rivets",
           "name": "Field Rivets",
           "text": "repair armour in the field with rivets",
-          "level": 15
+          "level": 5
         },
         {
           "id": "articulation",
@@ -133,7 +133,7 @@
           "id": "lost_wax_casting",
           "name": "Lost-Wax Casting",
           "text": "cast intricate parts like gears and filigree in one pour",
-          "level": 15
+          "level": 5
         },
         {
           "id": "alloy_lore",

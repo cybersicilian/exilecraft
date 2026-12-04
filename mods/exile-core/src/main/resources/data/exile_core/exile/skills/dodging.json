@@ -50,7 +50,7 @@
           "id": "taunt",
           "name": "Taunt",
           "text": "a foe that misses you twice running staggers itself",
-          "level": 15
+          "level": 5
         },
         {
           "id": "matador",

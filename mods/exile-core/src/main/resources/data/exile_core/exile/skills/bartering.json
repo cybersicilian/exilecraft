@@ -52,7 +52,7 @@
           "id": "shiny",
           "name": "Shiny",
           "text": "drop a gold nugget and piglins gather round it",
-          "level": 15
+          "level": 5
         },
         {
           "id": "bulk_deal",

@@ -36,7 +36,7 @@ MD = ROOT / "docs/progression/perk-trees-30.md"
 # The 21-skill files as they stood before #548, frozen so reruns read the same carried nodes.
 LEGACY = Path(__file__).resolve().parent / "legacy21"
 OUT = ROOT / "mods/exile-core/src/main/resources/data/exile_core/exile"
-LEVELS = [15, 30, 50, 70, 90]
+LEVELS = [5, 30, 50, 70, 90]
 RETIRED = ["blades", "blunt", "polearms", "defense"]
 
 AREAS = {

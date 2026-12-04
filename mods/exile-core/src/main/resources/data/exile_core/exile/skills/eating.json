@@ -45,7 +45,7 @@
           "id": "sniff",
           "name": "Sniff",
           "text": "smell whether food has turned before you eat it",
-          "level": 15
+          "level": 5
         },
         {
           "id": "leftovers",

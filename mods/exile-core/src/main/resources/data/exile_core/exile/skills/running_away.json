@@ -60,7 +60,7 @@
           "id": "distraction",
           "name": "Distraction",
           "text": "throw any item and a mob chasing you stops to sniff it",
-          "level": 15
+          "level": 5
         },
         {
           "id": "play_dead",

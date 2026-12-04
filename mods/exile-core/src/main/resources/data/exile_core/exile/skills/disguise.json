@@ -57,7 +57,7 @@
           "id": "in_character",
           "name": "In Character",
           "text": "crouch and the head makes its mob's sound",
-          "level": 15
+          "level": 5
         },
         {
           "id": "siren_call",

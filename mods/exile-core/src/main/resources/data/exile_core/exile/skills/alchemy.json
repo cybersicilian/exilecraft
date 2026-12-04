@@ -70,7 +70,7 @@
           "id": "steady_paddle",
           "name": "Steady Paddle",
           "text": "stirring moves the marker in finer steps",
-          "level": 15
+          "level": 5
         },
         {
           "id": "counter_stir",
@@ -106,7 +106,7 @@
           "id": "mother_liquor",
           "name": "Mother Liquor",
           "text": "keep a brew's dregs to start the next batch of the same brew",
-          "level": 15
+          "level": 5
         },
         {
           "id": "compound_lore",
@@ -142,7 +142,7 @@
           "id": "infusion",
           "name": "Infusion",
           "text": "finish a brew into a dish or a coating instead of a vial",
-          "level": 15
+          "level": 5
         },
         {
           "id": "bottle_traps",

@@ -55,7 +55,7 @@
           "id": "season_sense",
           "name": "Season Sense",
           "text": "the Ledger shows which wild plants are in season, and where",
-          "level": 15
+          "level": 5
         },
         {
           "id": "forage_patch",
@@ -91,7 +91,7 @@
           "id": "net_sweep",
           "name": "Net Sweep",
           "text": "one swing of the net catches every critter in a small arc",
-          "level": 15
+          "level": 5
         },
         {
           "id": "critter_lure",
@@ -127,7 +127,7 @@
           "id": "bark_tan",
           "name": "Bark Tan",
           "text": "strip bark from wild trees to tan hides at the tanning rack, without alum",
-          "level": 15
+          "level": 5
         },
         {
           "id": "wild_fibre",

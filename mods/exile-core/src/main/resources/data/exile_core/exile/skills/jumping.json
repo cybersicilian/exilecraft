@@ -44,7 +44,7 @@
           "id": "hop_to_it",
           "name": "Hop To It",
           "text": "jumping costs no stamina",
-          "level": 15
+          "level": 5
         },
         {
           "id": "ledge_vault",

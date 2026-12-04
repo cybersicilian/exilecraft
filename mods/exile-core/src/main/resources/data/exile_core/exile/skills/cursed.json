@@ -58,7 +58,7 @@
           "id": "bad_luck_charm",
           "name": "Bad Luck Charm",
           "text": "a foe that hits you may drop its weapon",
-          "level": 15
+          "level": 5
         },
         {
           "id": "pass_it_on",

@@ -50,7 +50,7 @@
           "id": "quiet_spade",
           "name": "Quiet Spade",
           "text": "digging or brushing in a crypt makes no vibration",
-          "level": 15
+          "level": 5
         },
         {
           "id": "witching_hour",

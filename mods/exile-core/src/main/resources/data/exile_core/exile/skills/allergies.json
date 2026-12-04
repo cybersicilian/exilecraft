@@ -50,7 +50,7 @@
           "id": "clear_the_air",
           "name": "Clear the Air",
           "text": "a sneeze clears smoke, dust and spores in front of you",
-          "level": 15
+          "level": 5
         },
         {
           "id": "pollen_cloud",

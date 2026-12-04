@@ -61,7 +61,7 @@
           "id": "fly_casting",
           "name": "Fly Casting",
           "text": "cast to a spot you can see and choose which fish to target",
-          "level": 15
+          "level": 5
         },
         {
           "id": "lure_making",
@@ -97,7 +97,7 @@
           "id": "cast_net",
           "name": "Cast Net",
           "text": "throw a net over a school of small fish",
-          "level": 15
+          "level": 5
         },
         {
           "id": "salvage_hook",
@@ -127,7 +127,7 @@
           "id": "sea_legs",
           "name": "Sea Legs",
           "text": "fish from a moving boat",
-          "level": 15
+          "level": 5
         },
         {
           "id": "tide_reader",

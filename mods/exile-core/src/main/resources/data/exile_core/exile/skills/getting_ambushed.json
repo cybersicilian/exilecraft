@@ -47,7 +47,7 @@
           "id": "check_corners",
           "name": "Check Corners",
           "text": "peek round a corner and see what's behind it for a moment",
-          "level": 15
+          "level": 5
         },
         {
           "id": "back_to_the_wall",

@@ -88,7 +88,7 @@
           "id": "soft_latch",
           "name": "Soft Latch",
           "text": "doors, gates and containers you open or shut make no vibration",
-          "level": 15
+          "level": 5
         },
         {
           "id": "cut_and_run",

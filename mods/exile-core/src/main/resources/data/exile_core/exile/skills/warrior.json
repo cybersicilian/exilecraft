@@ -45,7 +45,7 @@
           "id": "riposte",
           "name": "Riposte",
           "text": "a parry opens a free strike",
-          "level": 15
+          "level": 5
         },
         {
           "id": "bleed",
@@ -81,7 +81,7 @@
           "id": "heavy_hand",
           "name": "Heavy Hand",
           "text": "charged swings stagger",
-          "level": 15
+          "level": 5
         },
         {
           "id": "drop_strike",
@@ -117,7 +117,7 @@
           "id": "brace",
           "name": "Brace",
           "text": "set a spear against a charge",
-          "level": 15
+          "level": 5
         },
         {
           "id": "mounted",

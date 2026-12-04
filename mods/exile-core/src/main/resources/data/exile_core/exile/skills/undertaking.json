@@ -45,7 +45,7 @@
           "id": "headstone",
           "name": "Headstone",
           "text": "carve a message on a friend's grave",
-          "level": 15
+          "level": 5
         },
         {
           "id": "grave_robber",

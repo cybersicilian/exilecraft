@@ -62,7 +62,7 @@
           "id": "patterns",
           "name": "Patterns",
           "text": "patterned cloth that counts as a new decor style",
-          "level": 15
+          "level": 5
         },
         {
           "id": "upholstery",
@@ -98,7 +98,7 @@
           "id": "tanning_pits",
           "name": "Tanning Pits",
           "text": "tan hides with bark tannin into leather grades",
-          "level": 15
+          "level": 5
         },
         {
           "id": "tooling",
@@ -134,7 +134,7 @@
           "id": "bedroll",
           "name": "Bedroll",
           "text": "sleep in the field and wake where you lay",
-          "level": 15
+          "level": 5
         },
         {
           "id": "tents",

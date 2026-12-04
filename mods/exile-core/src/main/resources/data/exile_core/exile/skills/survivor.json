@@ -100,7 +100,7 @@
           "id": "camp_cure",
           "name": "Camp Cure",
           "text": "a meal eaten beside a lit campfire clears one harmful effect",
-          "level": 15
+          "level": 5
         },
         {
           "id": "too_stubborn",

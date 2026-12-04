@@ -45,7 +45,7 @@
           "id": "small_change",
           "name": "Small Change",
           "text": "a toll keeper lets you through at half if you look poor: no armour",
-          "level": 15
+          "level": 5
         },
         {
           "id": "cash_only",

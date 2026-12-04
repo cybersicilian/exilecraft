@@ -46,7 +46,7 @@
           "id": "rubber_duck",
           "name": "Rubber Duck",
           "text": "talk a program through to an Animatronic and it points at the wrong line",
-          "level": 15
+          "level": 5
         },
         {
           "id": "watchdog",

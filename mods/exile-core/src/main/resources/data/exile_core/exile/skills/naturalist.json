@@ -80,7 +80,7 @@
           "id": "soft_hooves",
           "name": "Soft Hooves",
           "text": "an animal you ride or lead takes no harm from falls",
-          "level": 15
+          "level": 5
         },
         {
           "id": "mend_beast",

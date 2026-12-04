@@ -63,7 +63,7 @@
           "id": "ink_charging",
           "name": "Ink Charging",
           "text": "charge ink in a Resonance machine to write spell pages",
-          "level": 15
+          "level": 5
         },
         {
           "id": "copyist",
@@ -99,7 +99,7 @@
           "id": "hum",
           "name": "Hum",
           "text": "Resonance machines show their output",
-          "level": 15
+          "level": 5
         },
         {
           "id": "grounding",
@@ -135,7 +135,7 @@
           "id": "seed_shard",
           "name": "Seed Shard",
           "text": "grow a new crystal from a chip of one you own",
-          "level": 15
+          "level": 5
         },
         {
           "id": "second_fusion",

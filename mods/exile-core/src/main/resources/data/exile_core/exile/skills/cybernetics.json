@@ -46,7 +46,7 @@
           "id": "phantom_feel",
           "name": "Phantom Feel",
           "text": "feel when an implant is about to fail",
-          "level": 15
+          "level": 5
         },
         {
           "id": "interface",

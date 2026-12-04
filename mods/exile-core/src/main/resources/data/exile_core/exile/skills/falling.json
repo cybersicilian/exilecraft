@@ -54,7 +54,7 @@
           "id": "soft_target",
           "name": "Soft Target",
           "text": "land on a mob and it takes the fall",
-          "level": 15
+          "level": 5
         },
         {
           "id": "spring_heels",

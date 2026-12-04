@@ -44,7 +44,7 @@
           "id": "hold_the_thought",
           "name": "Hold the Thought",
           "text": "a spell that hits you can't break yours",
-          "level": 15
+          "level": 5
         },
         {
           "id": "read_it",

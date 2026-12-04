@@ -43,7 +43,7 @@
           "id": "warm_welcome",
           "name": "Warm Welcome",
           "text": "someone who joins your party gets your map markers",
-          "level": 15
+          "level": 5
         },
         {
           "id": "watch_your_back",

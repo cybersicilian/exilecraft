@@ -45,7 +45,7 @@
           "id": "litter_pick",
           "name": "Litter Pick",
           "text": "walk over dropped garbage and it goes straight into your bag",
-          "level": 15
+          "level": 5
         },
         {
           "id": "garbage_day",

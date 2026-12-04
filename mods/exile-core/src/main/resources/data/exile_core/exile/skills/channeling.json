@@ -46,7 +46,7 @@
           "id": "overtone",
           "name": "Overtone",
           "text": "spell hits wound a chosen limb",
-          "level": 15
+          "level": 5
         },
         {
           "id": "echo",
@@ -82,7 +82,7 @@
           "id": "spellblade",
           "name": "Spellblade",
           "text": "melee hits charge the wand in your off hand",
-          "level": 15
+          "level": 5
         },
         {
           "id": "staff_parry",
@@ -118,7 +118,7 @@
           "id": "palm",
           "name": "Palm",
           "text": "tap to skip a wand's next card and hold it for a later cast",
-          "level": 15
+          "level": 5
         },
         {
           "id": "next_card",

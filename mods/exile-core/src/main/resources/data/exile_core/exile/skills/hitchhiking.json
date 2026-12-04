@@ -57,7 +57,7 @@
           "id": "backseat",
           "name": "Backseat",
           "text": "as a passenger, nudge the steering once",
-          "level": 15
+          "level": 5
         },
         {
           "id": "nap_in_transit",

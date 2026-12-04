@@ -64,7 +64,7 @@
           "id": "known_quantity",
           "name": "Known Quantity",
           "text": "sight a foe through a spyglass and its next blow at you misses, once per foe",
-          "level": 15
+          "level": 5
         },
         {
           "id": "weak_point",

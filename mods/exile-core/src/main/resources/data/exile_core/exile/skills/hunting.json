@@ -55,7 +55,7 @@
           "id": "spoor",
           "name": "Spoor",
           "text": "game leaves tracks you can follow on any ground",
-          "level": 15
+          "level": 5
         },
         {
           "id": "blood_trail",
@@ -91,7 +91,7 @@
           "id": "wind_sense",
           "name": "Wind Sense",
           "text": "see the wind; game downwind can't smell you",
-          "level": 15
+          "level": 5
         },
         {
           "id": "hide",
@@ -127,7 +127,7 @@
           "id": "field_dressing",
           "name": "Field Dressing",
           "text": "dress a kill on the spot for a better hide",
-          "level": 15
+          "level": 5
         },
         {
           "id": "mount",

@@ -48,7 +48,7 @@
           "id": "night_shift",
           "name": "Night Shift",
           "text": "a night on watch counts as rest at dawn",
-          "level": 15
+          "level": 5
         },
         {
           "id": "alarm_line",

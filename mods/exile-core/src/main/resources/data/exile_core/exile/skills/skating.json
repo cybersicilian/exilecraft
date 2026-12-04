@@ -48,7 +48,7 @@
           "id": "slapshot",
           "name": "Slapshot",
           "text": "hit a block or item on ice and it slides far",
-          "level": 15
+          "level": 5
         },
         {
           "id": "sled",

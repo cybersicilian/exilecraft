@@ -50,7 +50,7 @@
           "id": "rattle_test",
           "name": "Rattle Test",
           "text": "hit a machine to hear how near Create's speed limit it runs",
-          "level": 15
+          "level": 5
         },
         {
           "id": "jiggle_the_handle",

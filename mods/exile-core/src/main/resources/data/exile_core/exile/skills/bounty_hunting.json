@@ -51,7 +51,7 @@
           "id": "description",
           "name": "Description",
           "text": "you know a named foe on sight in a crowd or warband",
-          "level": 15
+          "level": 5
         },
         {
           "id": "manacles",

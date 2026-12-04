@@ -80,7 +80,7 @@
           "id": "tap_test",
           "name": "Tap Test",
           "text": "knock on stone to hear ore or a cave behind it",
-          "level": 15
+          "level": 5
         },
         {
           "id": "assayer",
@@ -116,7 +116,7 @@
           "id": "lamp_hook",
           "name": "Lamp Hook",
           "text": "a helmet lamp slot",
-          "level": 15
+          "level": 5
         },
         {
           "id": "cave_sense",
@@ -152,7 +152,7 @@
           "id": "tunneler",
           "name": "Tunneler",
           "text": "one swing cuts a 1x2 passage through soft stone",
-          "level": 15
+          "level": 5
         },
         {
           "id": "clean_break",

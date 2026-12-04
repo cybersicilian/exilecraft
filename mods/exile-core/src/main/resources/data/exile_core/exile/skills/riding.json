@@ -46,7 +46,7 @@
           "id": "read_the_horse",
           "name": "Read the Horse",
           "text": "see a horse's speed, jump and temper before taming it",
-          "level": 15
+          "level": 5
         },
         {
           "id": "string",

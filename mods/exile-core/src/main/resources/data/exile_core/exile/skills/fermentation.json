@@ -46,7 +46,7 @@
           "id": "skim",
           "name": "Skim",
           "text": "lift a spoiling batch out before it sours the keg",
-          "level": 15
+          "level": 5
         },
         {
           "id": "cellar_sense",

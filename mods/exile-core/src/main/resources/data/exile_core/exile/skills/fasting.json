@@ -47,7 +47,7 @@
           "id": "grumbling",
           "name": "Grumbling",
           "text": "your stomach growls, and nearby townsfolk feed you",
-          "level": 15
+          "level": 5
         },
         {
           "id": "break_fast",

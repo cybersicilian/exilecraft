@@ -81,7 +81,7 @@
           "id": "backlash",
           "name": "Backlash",
           "text": "a spell that hurts you hurts its caster a quarter as much",
-          "level": 15
+          "level": 5
         },
         {
           "id": "unbind",

@@ -46,7 +46,7 @@
           "id": "slab_split",
           "name": "Slab Split",
           "text": "strike a stone block along its grain and it splits into two slabs",
-          "level": 15
+          "level": 5
         },
         {
           "id": "seam_read",

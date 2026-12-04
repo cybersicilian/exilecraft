@@ -57,7 +57,7 @@
           "id": "steady",
           "name": "Steady",
           "text": "standing still, sway and aim wobble stop",
-          "level": 15
+          "level": 5
         },
         {
           "id": "moss",

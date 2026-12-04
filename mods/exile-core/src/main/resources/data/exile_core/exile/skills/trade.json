@@ -61,7 +61,7 @@
           "id": "sharp_eye",
           "name": "Sharp Eye",
           "text": "see a fair price on every tooltip",
-          "level": 15
+          "level": 5
         },
         {
           "id": "barter",
@@ -97,7 +97,7 @@
           "id": "warm_greeting",
           "name": "Warm Greeting",
           "text": "first meetings start a step warmer",
-          "level": 15
+          "level": 5
         },
         {
           "id": "persuade",
@@ -133,7 +133,7 @@
           "id": "ledger_keeping",
           "name": "Ledger Keeping",
           "text": "the Ledger tracks prices you've seen",
-          "level": 15
+          "level": 5
         },
         {
           "id": "caravans",

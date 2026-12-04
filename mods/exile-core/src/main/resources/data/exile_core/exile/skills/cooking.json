@@ -62,7 +62,7 @@
           "id": "butchery",
           "name": "Butchery",
           "text": "break a carcass into cuts, each its own ingredient",
-          "level": 15
+          "level": 5
         },
         {
           "id": "seasoning",
@@ -98,7 +98,7 @@
           "id": "curing_chamber",
           "name": "Curing Chamber",
           "text": "cure hams and cheeses into aged goods that improve with time",
-          "level": 15
+          "level": 5
         },
         {
           "id": "clamp_storage",
@@ -134,7 +134,7 @@
           "id": "trail_rations",
           "name": "Trail Rations",
           "text": "pack meals into rations that keep in any bag",
-          "level": 15
+          "level": 5
         },
         {
           "id": "big_pot",

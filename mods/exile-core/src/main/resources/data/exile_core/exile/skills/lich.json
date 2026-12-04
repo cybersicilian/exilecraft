@@ -44,7 +44,7 @@
           "id": "grave_calling",
           "name": "Grave Calling",
           "text": "a creature you kill rises once as your servant for a minute",
-          "level": 15
+          "level": 5
         },
         {
           "id": "bone_armour",
@@ -80,7 +80,7 @@
           "id": "reap",
           "name": "Reap",
           "text": "every kill feeds your soul energy",
-          "level": 15
+          "level": 5
         },
         {
           "id": "soul_lantern",
@@ -116,7 +116,7 @@
           "id": "frightful_presence",
           "name": "Frightful Presence",
           "text": "weaker creatures flee when you come near",
-          "level": 15
+          "level": 5
         },
         {
           "id": "chill_touch",

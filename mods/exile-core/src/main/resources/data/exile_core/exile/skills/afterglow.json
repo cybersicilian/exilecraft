@@ -44,7 +44,7 @@
           "id": "hear_it_tick",
           "name": "Hear It Tick",
           "text": "you hear a hot spot before you reach it",
-          "level": 15
+          "level": 5
         },
         {
           "id": "glow",

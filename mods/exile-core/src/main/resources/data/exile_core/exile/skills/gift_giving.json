@@ -45,7 +45,7 @@
           "id": "gift_horse",
           "name": "Gift Horse",
           "text": "a tamed animal given to a friend stays tame for them",
-          "level": 15
+          "level": 5
         },
         {
           "id": "care_package",

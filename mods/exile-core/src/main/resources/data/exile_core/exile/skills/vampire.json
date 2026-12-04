@@ -44,7 +44,7 @@
           "id": "mesmerize",
           "name": "Mesmerize",
           "text": "a creature you hold in your gaze stops and stares",
-          "level": 15
+          "level": 5
         },
         {
           "id": "enthrall",
@@ -80,7 +80,7 @@
           "id": "blood_sense",
           "name": "Blood Sense",
           "text": "see how wounded every creature with blood is",
-          "level": 15
+          "level": 5
         },
         {
           "id": "crimson_lash",
@@ -116,7 +116,7 @@
           "id": "shadow_walk",
           "name": "Shadow Walk",
           "text": "in darkness, creatures don't see you until you're close",
-          "level": 15
+          "level": 5
         },
         {
           "id": "wall_crawl",

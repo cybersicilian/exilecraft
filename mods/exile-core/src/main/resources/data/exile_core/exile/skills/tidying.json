@@ -45,7 +45,7 @@
           "id": "dust_off",
           "name": "Dust Off",
           "text": "an item you pick up in your home flies to the chest that holds its kind",
-          "level": 15
+          "level": 5
         },
         {
           "id": "stocktake",

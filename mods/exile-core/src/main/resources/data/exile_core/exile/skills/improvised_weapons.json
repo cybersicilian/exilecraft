@@ -47,7 +47,7 @@
           "id": "broken_bottle",
           "name": "Broken Bottle",
           "text": "smash a glass bottle on a foe and it becomes a dagger that lasts a few hits",
-          "level": 15
+          "level": 5
         },
         {
           "id": "pan_block",

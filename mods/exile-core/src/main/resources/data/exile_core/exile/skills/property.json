@@ -45,7 +45,7 @@
           "id": "show_round",
           "name": "Show Round",
           "text": "walk a newcomer through a house and they know whether it suits them",
-          "level": 15
+          "level": 5
         },
         {
           "id": "fix_it",

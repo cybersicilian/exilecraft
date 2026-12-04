@@ -69,7 +69,7 @@
           "id": "joinery",
           "name": "Joinery",
           "text": "furniture without nails, which can be lifted and moved whole; opens your own crafting grid, 2x2",
-          "level": 15,
+          "level": 5,
           "grants": {
             "hand_grid.ring": 2
           }
@@ -111,7 +111,7 @@
           "id": "dry_stone",
           "name": "Dry Stone",
           "text": "mortarless walls that drain and never crack",
-          "level": 15
+          "level": 5
         },
         {
           "id": "arches",
@@ -147,7 +147,7 @@
           "id": "leaded_lights",
           "name": "Leaded Lights",
           "text": "glazed windows count as windows for room light",
-          "level": 15
+          "level": 5
         },
         {
           "id": "stained_glass",

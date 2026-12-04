@@ -51,7 +51,7 @@
           "id": "charge_call",
           "name": "Charge Call",
           "text": "allies who hear it sprint without stamina for a few seconds",
-          "level": 15
+          "level": 5
         },
         {
           "id": "warning_note",
@@ -87,7 +87,7 @@
           "id": "lullaby",
           "name": "Lullaby",
           "text": "a song that puts animals and unalert mobs to sleep",
-          "level": 15
+          "level": 5
         },
         {
           "id": "work_song",
@@ -123,7 +123,7 @@
           "id": "harmony",
           "name": "Harmony",
           "text": "players in earshot fill each other's Inspiration",
-          "level": 15
+          "level": 5
         },
         {
           "id": "duet",

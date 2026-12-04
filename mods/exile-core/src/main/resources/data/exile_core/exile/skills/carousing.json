@@ -53,7 +53,7 @@
           "id": "toast",
           "name": "Toast",
           "text": "raise a mug and everyone drinking within 8 blocks gets your drink's effect too",
-          "level": 15
+          "level": 5
         },
         {
           "id": "on_the_house",

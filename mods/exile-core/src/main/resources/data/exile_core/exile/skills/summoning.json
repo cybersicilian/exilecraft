@@ -54,7 +54,7 @@
           "id": "whistle",
           "name": "Whistle",
           "text": "send, hold or recall your constructs",
-          "level": 15
+          "level": 5
         },
         {
           "id": "formation",
@@ -90,7 +90,7 @@
           "id": "rewind",
           "name": "Rewind",
           "text": "a broken construct rewinds into your hand instead of being lost",
-          "level": 15
+          "level": 5
         },
         {
           "id": "custom_chassis",
@@ -126,7 +126,7 @@
           "id": "pack_up",
           "name": "Pack Up",
           "text": "pick a placed sentry up whole, deck and all",
-          "level": 15
+          "level": 5
         },
         {
           "id": "tripline",

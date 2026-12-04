@@ -53,7 +53,7 @@
           "id": "first_in",
           "name": "First In",
           "text": "your first blow on an unhurt foe with twice your health draws it to you and staggers it",
-          "level": 15
+          "level": 5
         },
         {
           "id": "step_in",

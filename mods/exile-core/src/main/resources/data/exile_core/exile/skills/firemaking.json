@@ -45,7 +45,7 @@
           "id": "bank_the_fire",
           "name": "Bank the Fire",
           "text": "a banked campfire keeps its embers overnight and relights at a touch",
-          "level": 15
+          "level": 5
         },
         {
           "id": "fire_walk",

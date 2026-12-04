@@ -43,7 +43,7 @@
           "id": "gut_feeling",
           "name": "Gut Feeling",
           "text": "the calories bar pulses a minute before it runs low",
-          "level": 15
+          "level": 5
         },
         {
           "id": "pins_and_needles",

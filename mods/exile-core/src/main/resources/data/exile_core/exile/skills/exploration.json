@@ -66,7 +66,7 @@
           "id": "triangulate",
           "name": "Triangulate",
           "text": "sight a far landmark and pin it on the map without walking there",
-          "level": 15
+          "level": 5
         },
         {
           "id": "contour",
@@ -102,7 +102,7 @@
           "id": "field_sketch",
           "name": "Field Sketch",
           "text": "sketch a creature from a distance without it noticing",
-          "level": 15
+          "level": 5
         },
         {
           "id": "field_notes",
@@ -138,7 +138,7 @@
           "id": "blaze_trail",
           "name": "Blaze Trail",
           "text": "mark trees and stones into a trail that shows on everyone's map",
-          "level": 15
+          "level": 5
         },
         {
           "id": "map_sense",

@@ -45,7 +45,7 @@
           "id": "brick_through_the_window",
           "name": "Brick Through the Window",
           "text": "a thrown rock or egg shatters glass loudly and draws mobs there",
-          "level": 15
+          "level": 5
         },
         {
           "id": "tip_over",

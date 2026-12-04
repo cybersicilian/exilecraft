@@ -52,7 +52,7 @@
           "id": "told_you_so",
           "name": "Told You So",
           "text": "when a foe you called out hits an ally, you both gain adrenaline",
-          "level": 15
+          "level": 5
         },
         {
           "id": "hype",

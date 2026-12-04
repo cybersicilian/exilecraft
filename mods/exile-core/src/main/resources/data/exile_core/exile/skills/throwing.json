@@ -46,7 +46,7 @@
           "id": "throwing_edge",
           "name": "Throwing Edge",
           "text": "knives and chakrams come back to your hand",
-          "level": 15
+          "level": 5
         },
         {
           "id": "stealth",
@@ -82,7 +82,7 @@
           "id": "ricochet",
           "name": "Ricochet",
           "text": "a thrown spear bounces to a second target",
-          "level": 15
+          "level": 5
         },
         {
           "id": "impale",
@@ -118,7 +118,7 @@
           "id": "hobble",
           "name": "Hobble",
           "text": "a thrown hit to the legs slows a foe",
-          "level": 15
+          "level": 5
         },
         {
           "id": "quick_catch",

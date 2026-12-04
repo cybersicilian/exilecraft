@@ -51,7 +51,7 @@
           "id": "radiance",
           "name": "Radiance",
           "text": "bolts that hit a foe mend allies near it",
-          "level": 15
+          "level": 5
         },
         {
           "id": "soothe",
@@ -87,7 +87,7 @@
           "id": "aegis_ward",
           "name": "Aegis Ward",
           "text": "shield an ally's limb against its next hit",
-          "level": 15
+          "level": 5
         },
         {
           "id": "threshold",
@@ -123,7 +123,7 @@
           "id": "tourniquet",
           "name": "Tourniquet",
           "text": "stop a limb's bleeding yourself",
-          "level": 15
+          "level": 5
         },
         {
           "id": "splint_self",
