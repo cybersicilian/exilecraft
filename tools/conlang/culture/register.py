@@ -152,7 +152,7 @@ def _strip(lv: Level, toks: list[str], titles: set[str], s: Spec) -> tuple[list[
         if affix and not affix.startswith("+") and not affix.endswith("+"):
             for i, t in enumerate(toks):
                 stem = _unaffix(s, t, affix)
-                if stem and t.lower() not in known:
+                if stem and t.lower() not in known and _finite_root(s, stem, lv):
                     notes.append(f"{t} for {stem} ({affix})")
                     toks[i] = stem
                     break
@@ -164,6 +164,27 @@ def _strip(lv: Level, toks: list[str], titles: set[str], s: Spec) -> tuple[list[
     if toks:
         toks[0] = toks[0][:1].upper() + toks[0][1:]
     return toks, notes
+
+
+def _finite_root(s: Spec, stem: str, lv: Level) -> bool:
+    """Whether a stem could be the finite word: it comes down to a verb, modal or copula root (the lexicon's or the
+    level's own swaps) once the language's tense, person and other endings are taken off. Keeps a level's ending from
+    being read off a noun that merely ends the same way (Tazhri busor-i, "of the prince", is not busor + -ri)."""
+    g = s.g
+    roots = {w.lower() for w in s.lex("verbs").values()} | {str(w).lower() for w in g["modals"].values() if w}
+    roots |= {str(w).lower() for w in g["copula"].values() if w} | {w.lower() for w in lv.words.values()}
+    marks = [a for a in [*g["affixes"].values(), *g["person"].values(), lv.verb, lv.honorific, lv.humble]
+             if isinstance(a, str) and a and not a.startswith("+") and not a.endswith("+")]
+    seen, todo = set(), [stem]
+    while todo:
+        w = todo.pop()
+        if w.lower() in roots:
+            return True
+        if w in seen or len(seen) > 64:
+            continue
+        seen.add(w)
+        todo += [x for x in (_unaffix(s, w, a) for a in marks) if x]
+    return False
 
 
 def _unaffix(s: Spec, word: str, affix: str) -> str:
