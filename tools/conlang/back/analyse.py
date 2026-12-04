@@ -20,6 +20,8 @@ TENSES = ["none", "past", "fut", "imp"]
 DERIVS = ["none", "ptcp", "adv", "cmp", "sup", "ger", "ord"]
 DEFS = ["none", "def", "indef"]                        # an article said as an ending (words.inflect's definite=)
 ARTICLE = {"definite": ("def", "the"), "indefinite": ("indef", "a")}
+# a subject a pro-drop language leaves out, read off the finite word's person ending
+DROPPED = {"1sg": "i", "2sg": "you", "3sg": "he", "3sg.f": "she", "1pl": "we", "2pl": "you", "3pl": "they"}
 SEC = {"nouns": "noun", "verbs": "verb", "adjectives": "adj", "adverbs": "adv", "pronouns": "pron",
        "determiners": "det", "conjunctions": "conj", "prepositions": "adp"}
 # a pronoun root stands for several English words (Urun "ha": he, him, she, her): read it as the first of these
@@ -44,6 +46,7 @@ class Src:
     tense: str = "none"
     case: str = "none"
     definite: str = "none"
+    person: str = "none"                              # the subject's person on a finite word (Varr dar-ek-im)
     kind: set[str] = field(default_factory=set)       # bos close comma qmark qword cop cop_past cop_fut mod ...
     slot: int = -1
     english: str = ""                                 # a slot's English (a name, a figure, a coined word's lemma)
@@ -83,6 +86,9 @@ class Reader:
                 if how == "word":
                     for x in w.lower().split():
                         roots.setdefault(x, {})["art"] = lemma
+        if g.get("pro_drop"):
+            for p, lemma in DROPPED.items():
+                roots["\u0002" + p] = {"pron": lemma}
         for k, w in g["copula"].items():  # the network's names: cop_present, cop_past, cop_fut
             if w:
                 roots.setdefault(w.lower(), {})["cop_" + {"future": "fut"}.get(k, k)] = "be"
@@ -119,7 +125,7 @@ class Reader:
         for k in range(len(word) - 1, 2, -1):
             stem = word[:k]
             for combo in _combos(self.spec):
-                if combo[0] or combo[3] != "none" or combo[5] != "none" or combo[7]:
+                if combo[0] or combo[3] != "none" or combo[5] != "none" or combo[7] or combo[8] != "none":
                     continue
                 if _spell(self.spec, stem, combo) == word.lower() and _cost(combo):
                     link = self.spec.g["sandhi"].get("link", "")
@@ -132,31 +138,36 @@ class Reader:
 
 
 def _combos(s: Spec) -> list[tuple]:
-    """(neg, pl, deriv, tense, case, definite, gender, agree), fewest endings first. An article joins the search
-    only when the language says one as an ending; a gender only when it has a mark (agree) or picks an article
-    ending of its own."""
+    """(neg, pl, deriv, tense, case, definite, gender, agree, person), fewest endings first. An article joins the
+    search only when the language says one as an ending; a gender only when it has a mark (agree) or picks an
+    article or person ending of its own; a person only when the language marks it."""
     art = (lambda k, g="": s.article(k, g)) if hasattr(s, "article") else (lambda k, g="": ("", ""))
     kind_of = {v[0]: k for k, v in ARTICLE.items()}
     defs = tuple(d for d in DEFS if d == "none" or art(kind_of[d])[0] == "affix")
     classes = s.gender_classes()[1:] if hasattr(s, "gender_classes") else []
     marks = s.g.get("gender", {}).get("marks", {})
     genders = [("none", False)] + [(c, True) for c in classes if marks.get(c)] + \
-        [(c, False) for c in classes if any(art(k, c) != art(k) and art(k, c)[0] == "affix" for k in ARTICLE)]
-    return _combos_cached(tuple(s.cases()), defs, tuple(genders))
+        [(c, False) for c in classes if any(art(k, c) != art(k) and art(k, c)[0] == "affix" for k in ARTICLE)
+         or any(k.endswith("." + c) for k in s.g.get("person", {}))]
+    persons = ("none",) + tuple(sorted({k.split(".")[0] for k in s.g.get("person", {})}))
+    return _combos_cached(tuple(s.cases()), defs, tuple(genders), persons)
 
 
 @lru_cache(maxsize=8)
-def _combos_cached(cases: tuple[str, ...], defs: tuple[str, ...], genders: tuple) -> list[tuple]:
-    out = [c[:6] + c[6] for c in itertools.product((False, True), (False, True), DERIVS, TENSES, cases, defs, genders)]
+def _combos_cached(cases: tuple[str, ...], defs: tuple[str, ...], genders: tuple, persons: tuple) -> list[tuple]:
+    out = [c[:6] + c[6] + c[7:] for c in itertools.product((False, True), (False, True), DERIVS, TENSES, cases, defs,
+                                                            genders, persons)]
     out.sort(key=_cost)
     return out
 
 
 def _spell(s: Spec, root: str, combo: tuple, particles: bool = False):
-    neg, pl, deriv, tense, case, definite, gender, agree = combo
+    neg, pl, deriv, tense, case, definite, gender, agree, person = combo
     extra = {"definite": definite} if definite != "none" else {}
     if gender != "none":
         extra |= {"gender": gender, "agree": agree}
+    if person != "none":
+        extra["person"] = person
     out = W.inflect(s, root, neg=neg, pl=pl, deriv=deriv, tense=tense, case=case, gloss="\0", **extra)
     stem = next(i for i, (_, gl) in enumerate(out) if "\0" in gl)
     word = out[stem][0].lower()
@@ -198,15 +209,16 @@ NOMINAL = {"noun", "pron", "poss", "adj", "det", "art"}
 def _misfit(readings: dict[str, str], combo: tuple) -> int:
     """Endings the root's readings can't carry: a case on a root that is only a verb, a tense on one that is never a
     verb (Osvtest "hezesha" is he-zesha, planted, not hezes-ha, build-LOC)."""
-    _, _, _, tense, case, definite, _, agree = combo
+    _, _, _, tense, case, definite, _, agree, person = combo
     verbal = any(k == "verb" or k.startswith("cop_") or k == "mod" for k in readings)
     nominal_only = case != "none" or definite != "none" or agree
-    return (nominal_only and not readings.keys() & NOMINAL) + (tense != "none" and not verbal)
+    return (nominal_only and not readings.keys() & NOMINAL) + ((tense != "none" or person != "none") and not verbal)
 
 
 def _cost(combo: tuple) -> int:
-    neg, pl, deriv, tense, case, definite, _, agree = combo
-    return neg + pl + (deriv != "none") + (tense != "none") + (case != "none") + (definite != "none") + agree
+    neg, pl, deriv, tense, case, definite, gender, agree, person = combo
+    return (neg + pl + (deriv != "none") + (tense != "none") + (case != "none") + (definite != "none") + agree
+            + (person != "none") + (gender != "none" and not agree) * 0.5)
 
 
 # --- sentences -----------------------------------------------------------------------------------------------------
@@ -287,6 +299,7 @@ def _sentence(r: Reader, sent: str, held: list[str], P: int, slots: int) -> list
             if a:
                 t.root = a[0][0]
                 t.neg, t.pl, t.deriv, t.tense, t.case, t.definite = a[1:7]
+                t.person = a[9] if a[9] == "none" or a[9] != "3sg" or a[7] == "none" else "3sg." + a[7]
                 for root in a[0]:
                     for reading, lemma in r.roots[root].items():
                         t.lemmas.setdefault(reading, lemma)
@@ -327,6 +340,13 @@ def _sentence(r: Reader, sent: str, held: list[str], P: int, slots: int) -> list
         toks.append(t)
     if not toks[-1].kind & {"close"}:
         toks.append(Src(".", root=".", kind={"close", "synth"}))
+    finite = next((x for x in toks if x.person != "none"), None)
+    if g.get("pro_drop") and finite:  # the subject the ending names; the network says it only if none is said
+        lemma = DROPPED.get(finite.person, DROPPED.get(finite.person.split(".")[0], "they"))
+        drop = Src("\u2205", root="\u0002" + finite.person, lemmas={"pron": lemma}, kind={"psubj"})
+        drop.kind |= {"plpron"} if lemma in PLURAL_PRON else {"p1s"} if lemma == "i" else set()
+        at = 2 if len(toks) > 1 and "qword" in toks[1].kind else 1
+        toks.insert(at, drop)
     if len(toks) > P:
         raise ValueError(f"sentence longer than {P - 1} words: {sent!r}")
     if nslot > slots:

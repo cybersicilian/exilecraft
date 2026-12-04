@@ -68,6 +68,9 @@ them is in the weights.
     phrase, as a determiner does;
   - reads a gender mark on an agreeing word (Lirenna *grand-a*, *vell-o*) as part of the word. English has no
     gender, so the mark only has to be recognised, not translated;
+  - reads a person ending on the finite word (Varr *dar-ek-im*, I built). In a language that drops subject
+    pronouns, it puts a silent subject at the front of the sentence holding the pronoun the ending names ("I",
+    "she" for a feminine third singular). The network says it only when the clause has no subject of its own;
   - reads number words as figures;
   - puts fixed names and unknown words into slots;
   - keeps a word's readings together when the language spells two roots the same way (Urun "marut" is great-ACC
@@ -103,6 +106,7 @@ Pass means the round trip is exact.
 | Vessan `[examples]` ("the" an ending, "a" a word; SVOX) | 8/8 | practice |
 | Ostrak `[examples]` ("the" a word last in its phrase, carrying the case; no "a") | 3/3 | practice |
 | Lirenna `[examples]` (two genders; adjectives, determiners and articles agree) | 9/9 | practice |
+| Varr `[examples]` (verb agreement, dropped subject pronouns, SXOV) | 12/12 | practice |
 | Osvtest `[examples]` (OSXV, head-final, tense and negation prefixes, base-8 numbers joined with "-") | 18/18 | practice: four misses fixed on 2026-12-04: stacked prefixes; hyphen-joined numbers; a pronoun recipient said as "gave her the gold"; and "hezesha", which spells both he-zesha (planted) and hezes-ha (build-LOC), now reads as the one whose endings fit the root (case on a noun, tense on a verb), the same on every run |
 | Urun `tools/urun/wsp/cases/practice*.txt` | 32/35 | practice |
 | Urun `tools/urun/tests/fixtures.json` | 20/22 | practice |
@@ -127,8 +131,9 @@ These are tracked in [#2158](https://github.com/cybersicilian/exilecraft/issues/
   infinitives, and "Here lies X, …" with apposition.
 - **"There is a grave under the oak"**: a subject after a place in a verbless clause.
 - **A name as an owner without a genitive ending** (Urun "Einhar ruk", Einhar's oak).
-- **Coordinated noun phrases with one shared case.** The words come back right, but only when the round trip
-  doesn't depend on the case.
+- **Coordinated noun phrases with one shared case.** A bare "X and Y" takes one role (Varr "Har ta hrein", the
+  king and the queen), but with a case only on the last conjunct, the words come back right only when the round
+  trip doesn't depend on the case. A coordinated subject in the present doesn't yet take plural agreement.
 - **Word choice where a root has several English words.** It takes the lexicon's first: Urun *teru* comes back as
   "way" rather than "road", *dalo* as "part" rather than "cant". "Went cold" comes back as "cool went", which still
   round-trips but reads badly.

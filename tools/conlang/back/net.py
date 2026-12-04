@@ -28,7 +28,7 @@ from analyse import DEFS, DERIVS, TENSES  # noqa: E402
 
 READINGS = ["noun", "verb", "adj", "adv", "pron", "poss", "det", "conj", "adp", "mod", "punct", "art"]
 KIND = ["name", "num", "ord", "one", "slot", "nounslot", "close", "comma", "qmark", "qword", "cop", "cop_past",
-        "cop_fut", "cop_present", "mod", "time", "plpron", "p1s", "wh", "adjable", "synth", "artdef", "artindef"]
+        "cop_fut", "cop_present", "mod", "time", "plpron", "p1s", "wh", "adjable", "synth", "artdef", "artindef", "psubj"]
 MODS = ("R_adj", "R_det", "R_own", "R_num", "R_adp", "R_art")
 # "Has a member": a match on the group (noun, clause) scores 2B and on the member B, so the BOS at 2.5B wins over
 # the group's other words and loses only to a member of the group itself.
@@ -94,7 +94,7 @@ def layout(V, P: int, SLOTS: int, K: int, n_slots: int) -> Layout:
         h_hascase h_adp h_det h_own h_num h_one h_adj h_adj2 h_common h_gen h_bare h_x h_o ph_hasgen
         prior_bare c_v c_cop c_cop_past c_cop_fut c_cop_neg c_mod c_q c_vneg
         hz_S hz_O hz_X s_pl s_1s needcop copular cnt_pl comp
-        R_art is_def is_indef artish nl_isn nr_isn ph_def ph_indef h_def h_indef""".split()
+        R_art is_def is_indef artish nl_isn nr_isn ph_and prior_left ph_def ph_indef h_def h_indef""".split()
     for f in flags:
         L.add(f)
     for name, n in (("nl_oh", P), ("nr_oh", P), ("head_oh", P), ("clause_r", P), ("ph_case", C), ("ph_gown", P),
@@ -290,14 +290,15 @@ def block_c(L: Layout, G: Grammar) -> Block:
              _gather(L, "phrase_adj", "R_adj", [("R_adj", "ph_adj")]),
              _gather(L, "phrase_adj2", "adjn", [("adjn", "ph_adj2")]),
              _gather(L, "phrase_date", "date", [("date", "ph_date"), ("slot", "ph_dslot")]),
-             _gather(L, "phrase_article", "artish", [("is_def", "ph_def"), ("is_indef", "ph_indef")])]
+             _gather(L, "phrase_article", "artish", [("is_def", "ph_def"), ("is_indef", "ph_indef")]),
+             _gather(L, "phrase_and", "npand", [("npand", "ph_and")])]
     s = Logic(L)
     s.term([("bos",)], ("clause_r", 0, -1))  # the BOS opens the first clause but is no word of it
     s.term([("R_n",), ("!", "r_pron"), ("!", "k_name")], ("common", 0, 1))
     C = G.cases.index
     if G.poss != "none":
         s.term([("R_n",), ("ph_case", C(G.poss))], ("is_gen", 0, 1))
-    s.term([("R_n",), ("!", "ph_hascase"), ("!", "ph_adp")], ("bare", 0, 1))
+    s.term([("R_n",), ("!", "ph_hascase"), ("!", "ph_adp"), ("!", "k_psubj")], ("bare", 0, 1))
     s.term([("R_n",), ("ph_adp",)], ("x_head", 0, 1))
     for c in G.cases[1:]:
         if c not in (G.obj, G.poss):
@@ -333,9 +334,12 @@ def block_d(L: Layout, G: Grammar) -> Block:
         .bilinear("pos_oh", "pos_oh", table("after")).const("bare", B).const("bos", HAS).route("bare", "bare_later")
     obj_later = HeadBuilder(L, "object_after").bilinear("clause_r", "clause_r", np.eye(P, dtype=DT) * 2 * B) \
         .bilinear("pos_oh", "pos_oh", table("after")).const("o_head", B).const("bos", HAS).route("o_head", "o_later")
+    # "the king and the queen": a noun joined by "and" counts bare phrases only before the noun ahead of its "and"
+    left = HeadBuilder(L, "bare_before_left").bilinear("clause_r", "clause_r", np.eye(P, dtype=DT) * 2 * B) \
+        .bilinear("nl_oh", "pos_oh", table("before")).const("bare", B).const("bos", HAS).route("bare", "prior_left")
     opener = HeadBuilder(L, "clause_opener").bilinear("clause_r", "pos_oh", np.eye(P, dtype=DT) * B) \
         .route("imp_open", "c_imp")
-    heads = [read, prior, hasgen, later, obj_later, opener,
+    heads = [read, prior, hasgen, later, obj_later, left, opener,
              _clause_has(L, "clause_verb", "R_v", [("R_v", "c_v"), ("m_tense", "c_vtense"), ("m_neg", "c_vneg")]),
              _clause_has(L, "clause_copula", "k_cop", [("k_cop", "c_cop"), ("k_cop_past", "c_cop_past"),
                                                        ("k_cop_fut", "c_cop_fut"), ("m_neg", "c_cop_neg")]),
@@ -344,9 +348,12 @@ def block_d(L: Layout, G: Grammar) -> Block:
     s1 = Logic(L)  # roles, on nouns: by case first; bare phrases in the order the spec says S and O come
     first, second = ("hz_S", "hz_O") if G.s_first else ("hz_O", "hz_S")
     base = [("R_n",), ("!", "is_gen")]
-    s1.term(base + [("bare",), ("!", "prior_bare")], (first, 0, 1))
-    s1.term(base + [("bare",), ("prior_bare",)], (second, 0, 1))
+    s1.term(base + [("bare",), ("!", "ph_and"), ("!", "prior_bare")], (first, 0, 1))
+    s1.term(base + [("bare",), ("!", "ph_and"), ("prior_bare",)], (second, 0, 1))
+    s1.term(base + [("bare",), ("ph_and",), ("!", "prior_left")], (first, 0, 1))  # the same role as the noun before
+    s1.term(base + [("bare",), ("ph_and",), ("prior_left",)], (second, 0, 1))
     s1.term(base + [("o_head",)], ("hz_O", 0, 1))
+    s1.term([("k_psubj",), ("!", "bare_later")], ("hz_S", 0, 1))  # a dropped subject, when no subject is said
     # a pronoun or name in the recipient case ahead of an object is English's bare indirect object ("gave her the
     # gold"), the reading the forward compiler gives such a word; any other case phrase is a place (X)
     x_ways = [[("x_head",)]]

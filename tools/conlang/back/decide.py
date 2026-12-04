@@ -199,6 +199,7 @@ def _words(L: Layout, V, G: Grammar):
     s.term([], ("emitted", 0, 1))
     for f in ("bos", "k_qword", "k_comma", "k_synth", "date", "R_art"):
         s.term([(f,)], ("emitted", 0, -1))
+    s.term([("k_psubj",), ("bare_later",)], ("emitted", 0, -1))
     return s.build()
 
 
