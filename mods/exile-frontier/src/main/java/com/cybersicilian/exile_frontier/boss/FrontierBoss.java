@@ -361,6 +361,10 @@ public abstract class FrontierBoss extends Monster {
 
     @Override
     public void aiStep() {
+        if (stopped > 0 && !level().isClientSide) {
+            stopped--; // a hit-stop: no step, no AI, its wind-ups wait (the clients hold its clips as long)
+            return;
+        }
         if (level() instanceof ServerLevel level) {
             if (revealIn > 0 && --revealIn == 0) {
                 revealIn = -1;
@@ -369,10 +373,6 @@ public abstract class FrontierBoss extends Monster {
                 revealing--;
             }
             if (!windups.isEmpty() && isAlive()) {
-        if (stopped > 0 && !level().isClientSide) {
-            stopped--; // a hit-stop: no step, no AI, its wind-ups wait (the clients hold its clips as long)
-            return;
-        }
                 for (Windup w : windups) {
                     if (w.mark != null && w.ticks % 3 == 0) w.mark.draw(level, 1.0 - (double) w.ticks / w.total);
                 }

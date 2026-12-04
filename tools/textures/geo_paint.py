@@ -132,6 +132,8 @@ def paint(geo: dict, materials: dict, k: int, start: int = 256,
             skin.cube(f"{bone}#{i}", (u, v, w, h, d), look(bone, parents, materials))  # in texels
     base, glow = skin.images()
     hollow(geo, materials, parents, base, glow, k)
+    if sheets is not None:
+        sheets["heat"] = skin.heat_image()
     return geo, base, glow
 
 
@@ -173,8 +175,6 @@ def hollow(geo: dict, materials: dict, parents: dict[str, str | None], base: np.
         if name not in own:
             continue
         spec = specs[name]
-    if sheets is not None:
-        sheets["heat"] = skin.heat_image()
         inset = float(spec.get("inset", 3.0))
         layered = "layered" in spec.get("finish", [])
         whole = not turned[name]

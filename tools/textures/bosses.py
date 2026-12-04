@@ -170,12 +170,12 @@ def outputs() -> dict[str, np.ndarray | str]:
             out[os.path.join(ASSETS, "geo", "entity", model + ".geo.json")] = text(source)
             out[os.path.join(ASSETS, "textures", "entity", model + ".png")] = base
             out[os.path.join(ASSETS, "textures", "entity", model + "_glowmask.png")] = glow
+            if sheets["heat"][..., 3].any():  # iron that heats: drawn over the skin by client/HeatSheet (#2082)
+                out[os.path.join(ASSETS, "textures", "entity", model + "_heat.png")] = sheets["heat"]
             for variant, swap in VARIANTS.get(model, {}).items():
                 looks = {b: {**spec, "material": swap.get(spec.get("material", ""), spec.get("material"))}
                          for b, spec in materials.items()}
                 _, vbase, vglow = paint(copy.deepcopy(source["minecraft:geometry"][0]), looks, 2)
-            if sheets["heat"][..., 3].any():  # iron that heats: drawn over the skin by client/HeatSheet (#2082)
-                out[os.path.join(ASSETS, "textures", "entity", model + "_heat.png")] = sheets["heat"]
                 out[os.path.join(ASSETS, "textures", "entity", f"{model}_{variant}.png")] = vbase
                 out[os.path.join(ASSETS, "textures", "entity", f"{model}_{variant}_glowmask.png")] = vglow
             if model in CRACKS:
