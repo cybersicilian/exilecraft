@@ -56,7 +56,20 @@
         "fumarole_field": ["%s Reeks", "%s Smoke", "%s Steams"],
         "travertine_terraces": ["%s Terraces", "%s Steps", "%s Basins"],
         "basalt_causeway": ["%s Causeway", "%s Pillars", "%s Staves"],
-        "flowstone": ["%s Curtains", "%s Grotto", "%s Organ"]
+        "flowstone": ["%s Curtains", "%s Grotto", "%s Organ"],
+        "cave_grotto": ["%s Grotto", "%s Bower", "%s Greenhole"],
+        "cave_dripstone_cave": ["%s Teeth", "%s Pipes", "%s Drips", "%s Needles"],
+        "cave_deep_cave": ["%s Hush", "%s Deeps", "%s Underhall"],
+        "cave_ice_cave": ["%s Icehouse", "%s Rimehole", "%s Glaze"],
+        "cave_crystal_cave": ["%s Geode", "%s Glisters", "%s Sparhole"],
+        "cave_mushroom_cave": ["%s Hollows", "%s Glimmers", "%s Spore Holes"],
+        "cave_hot_cave": ["%s Oven", "%s Hotholes", "%s Kiln"],
+        "cave_magnetic_cave": ["%s Lodestones", "%s Pull", "%s Ironholes"],
+        "cave_primordial_cave": ["%s Fernhole", "%s Elderdeep", "%s Lost Vale"],
+        "cave_toxic_cave": ["%s Reek", "%s Sumps", "%s Foulhole"],
+        "cave_chasm": ["%s Chasm", "%s Drown", "%s Gulf"],
+        "cave_forlorn_hollow": ["%s Gloom", "%s Sorrows", "%s Murk"],
+        "cave_cavern": ["%s Caverns", "%s Undercroft", "%s Great Cave", "%s Halls"]
       }
     },
     "starwatch": {
@@ -94,7 +107,12 @@
         "crater_lake": ["Eye of %s", "Lake %s"],
         "warm_spring": ["Baths of %s", "%s Spring"],
         "tor": ["Stones of %s", "%s Tor"],
-        "fumarole_field": ["Breath of %s", "%s Vents"]
+        "fumarole_field": ["Breath of %s", "%s Vents"],
+        "cave_grotto": ["Grotto of %s", "%s Bower"],
+        "cave_deep_cave": ["Silence of %s", "%s Deep"],
+        "cave_crystal_cave": ["Lanterns of %s", "%s Geode"],
+        "cave_chasm": ["Chasm of %s"],
+        "cave_cavern": ["Halls of %s", "%s Caverns"]
       }
     },
     "artificer": {
@@ -132,7 +150,12 @@
         "crater_lake": ["%s Caldera", "Lake %s"],
         "dry_basin": ["%s Playa", "%s Pan"],
         "sinkhole": ["%s Shaft", "%s Sink"],
-        "fumarole_field": ["%s Vents", "%s Fumaroles"]
+        "fumarole_field": ["%s Vents", "%s Fumaroles"],
+        "cave_deep_cave": ["Abyssus %s", "%s Depths"],
+        "cave_hot_cave": ["Fornax %s", "%s Furnace"],
+        "cave_magnetic_cave": ["Magnes %s", "%s Lodes"],
+        "cave_chasm": ["Barathrum %s", "%s Chasm"],
+        "cave_cavern": ["Spelunca %s", "%s Cavern"]
       }
     },
     "hollowed": {

@@ -54,6 +54,8 @@ Ian (2026-12-01): "improve the namer to do more fantasy and unique names that al
 - The deny list also keeps out metal names used as whole words (cuprum, ferrum) and names from well-known fiction.
 - A glued form longer than 12 letters is set apart in two words ("Witchridge Bourne"); one longer than 10 whose ending
   has fewer than four letters leaves it off ("Silverhallow", not Silverhallowton). Both in `Voice.apply`.
+- Caves and caverns take a name per kind under each region (`cave_<kind>` forms in `voices.json`: "%s Grotto",
+  "%s Caverns", "Halls of %s"); docs/worldgen.md "Named geography".
 - Exile Wilderness asks the engine through `world/places/PeopleWords` ("stem" to `land`, "place" to `place`, by the
   voice's id). `voices.json` keeps its own small tables only for tests and tools that run without Core, and the forms
   ("%s Fen", "Mount %s") that turn a word into a feature's name. One register (`geo/NameBook`) keeps names unique.

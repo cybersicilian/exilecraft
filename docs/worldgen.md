@@ -984,6 +984,17 @@ drawn from the seed, and every player sees the same map.
     on its chunk as it generates (`world/landform/LandformSite`); `Geography.siteName` names it in its region's voice
     from `voices.json` (a form per kind). On the location tag it is the innermost place unless a landmark or village is
     nearer in. `docs/biomes.md` "Names".
+  - **Caves** (Ian, 2026-12-04: "caves, caverns, etc., to have names when relevant"). Underground (8 blocks or more
+    under the ground over you), a cave biome or a great chamber is a named place; a plain tunnel is not. The kind comes
+    from the biome (lush caves and the underground jungle a grotto, dripstone, the deep dark, ice, crystal, mushroom
+    and the Foxfire Hollows, hot, and Alex's Caves' magnetic, primordial, toxic, chasm and forlorn hollow), or in any
+    biome a cavern: 10 or more blocks from floor to roof and 28 or more across both ways. One name per kind under each
+    region, so the caves of a kind under a region are one system, found again wherever it is entered: "Hazelwynd
+    Grotto", "Bramley Caverns", "Halls of Ysolde". The location tag names the cave under any landmark or landform, and
+    keeps it until you surface, so a tunnel between chambers rings no second bell. Caves pay Exploration as kind `cave`
+    and file under land in the Ledger. Data: `geography/caves.json` (biome to kind, the cavern's sizes), forms
+    `cave_<kind>` in `voices.json`, labels `exile_wilderness.cave.<kind>`; code `world/places/CaveDiscovery`. Not yet:
+    the Undergarden and the Core (no geography of their own) and the atlas (caves are not lettered on maps).
   - **Discovered by.** The first player on the server to find a place is written down
     (`world/places/Discoveries`, saved data `exile_wilderness_discoveries`). For a few seconds after you step into
     it, the location tag says "Discovered by" them under the place's name.
@@ -1087,6 +1098,11 @@ filled map is the survey map (#239). The plan and what's left is #520.
     list grows as you explore; the villages, landmarks and landforms wait for the sextant, as on the map. Hovering one
     rings it on the plate, or points to it from the edge; clicking brings it to the middle.
   - M opens the atlas you carry, wherever it is (`client/AtlasKey`, Ian, 2026-12-04); without one M does nothing.
+  - Other systems' layers lie over its maps and the minimap (`client/AtlasLayers`, Exile Core's `map/MapLayers`;
+    Ian, 2026-12-04: MineTorio's map screen "Fold into atlas", #2105): air pollution as a sooty wash per chunk,
+    the biter nests a radar has charted (`pollution/NestChart`, shared by everyone in the dimension), MineTorio's
+    map tags and display panels, and the scanner's richness. Each mark is its icon in a coloured ring, named on
+    hover. Right-click with a connected spidertron remote in hand sends the spidertron there (Shift adds a stop).
     Voice chat's mute moved to Ctrl+M and Goety's lich night vision to Shift+M to make room.
   - It sends the maps round you to your client itself (vanilla sends only maps carried loose), as patches of what
     changed.

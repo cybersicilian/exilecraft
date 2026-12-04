@@ -36,7 +36,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
  * Stepping into a region, river or lake, onto an island or land of its own (an islet or bigger), climbing a peak or
- * walking onto a named landform (a tor, a crater lake: #1038) rings an arrival bell and records its name on the player ("exile_wilderness:places": key -> {name, kind, x, y, z,
+ * walking onto a named landform (a tor, a crater lake: #1038) or into a named cave ({@link CaveDiscovery}) rings an arrival bell and records its name on the player ("exile_wilderness:places": key -> {name, kind, x, y, z,
  * day, in}, the same shape as the landmark record, for the map, the survey and the Ledger). Returning rings the same
  * bell (#518); the compass bar's location tag (a {@link PlaceSync} sent whenever the place or the nearby marks change)
  * always says where you are, the building and its owner first ({@link Buildings}), then a landmark or village, then a landform, then the region, or
@@ -47,7 +47,8 @@ public final class PlaceDiscovery {
     public static final String KEY = "exile_wilderness:places";
 
     /** Where each player last was, so a name shows when it changes and not every check, and what they were last sent. */
-    private record Here(Region.Key region, String held, long water, String land, String peak, String site, PlaceSync sent) {
+    private record Here(Region.Key region, String held, long water, String land, String peak, String site, String cave,
+                        PlaceSync sent) {
     }
 
     /** How far the compass bar marks discovered places, and how many at most. */
@@ -72,13 +73,13 @@ public final class PlaceDiscovery {
             return;
         }
         Geography g = Places.of(player.serverLevel());
-        Here was = HERE.getOrDefault(player.getUUID(), new Here(null, null, 0, null, null, null, PlaceSync.EMPTY));
+        Here was = HERE.getOrDefault(player.getUUID(), new Here(null, null, 0, null, null, null, null, PlaceSync.EMPTY));
         if (g == null) {
             PlaceSync.Building building = building(player); // out of the overworld the rest of the tag and the marks go
             PlaceSync sync = building.none() ? PlaceSync.EMPTY : new PlaceSync(building, "", "", "", "", List.of());
             if (!sync.equals(was.sent())) {
                 PacketDistributor.sendToPlayer(player, sync);
-                HERE.put(player.getUUID(), new Here(null, null, 0, null, null, null, sync));
+                HERE.put(player.getUUID(), new Here(null, null, 0, null, null, null, null, sync));
             }
             return;
         }
@@ -155,12 +156,24 @@ public final class PlaceDiscovery {
             arrive(player, siteKey, siteName, "site/" + site.kind(), new BlockPos(site.x(), site.y(), site.z()),
                     Component.translatable("exile_wilderness.site." + site.kind()));
         }
+        // A named cave (CaveDiscovery): kept while underground, so stepping out to a tunnel and back rings no bell.
+        boolean under = CaveDiscovery.underground(player.serverLevel(), pos);
+        CaveDiscovery.Cave cave = under && siteKey == null ? CaveDiscovery.at(player.serverLevel(), g, pos) : null;
+        String caveName = cave == null ? null : CaveDiscovery.name(player, g, cave);
+        String caveKey = caveName != null ? cave.key() : under ? was.cave() : null;
+        if (caveName != null && !caveKey.equals(was.cave())) {
+            arrive(player, caveKey, caveName, "cave/" + cave.kind(), pos,
+                    Component.translatable("exile_wilderness.cave." + cave.kind()));
+        }
         village(player, g, pos);
         String innerKey = LandmarkDiscovery.keyHere(player);
         String inner = LandmarkDiscovery.nameHere(player, innerKey);
         if (inner == null && siteKey != null) { // a building stands nearer in than the land it is built on
             innerKey = siteKey;
             inner = siteName;
+        } else if (inner == null && caveName != null) {
+            innerKey = caveKey;
+            inner = caveName;
         }
         String byKey = innerKey != null ? innerKey : heldKey != null ? heldKey
                 : regionKey == null ? null : "region:" + regionKey.id();
@@ -170,7 +183,7 @@ public final class PlaceDiscovery {
         if (!sync.equals(was.sent())) {
             PacketDistributor.sendToPlayer(player, sync);
         }
-        Here now = new Here(regionKey, heldKey, waterId, landKey, peakKey, siteKey, sync);
+        Here now = new Here(regionKey, heldKey, waterId, landKey, peakKey, siteKey, caveKey, sync);
         if (!now.equals(was)) {
             HERE.put(player.getUUID(), now);
         }
