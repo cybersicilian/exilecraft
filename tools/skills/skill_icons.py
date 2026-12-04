@@ -40,6 +40,8 @@ from modifier_icons_traits import TRAITS  # noqa: E402
 HERE = Path(__file__).resolve().parent / "icons"
 DATA = ROOT / "mods/exile-core/src/main/resources/data/exile_core/exile"
 SPRITES = ROOT / "mods/exile-core/src/main/resources/assets/exile_core/textures/gui/sprites"
+# Pictures drawn whole, by sprite path: they replace the composed one (a boon's or flaw's own drawing, no shared shape).
+WHOLE = Path(__file__).resolve().parent / "icons" / "whole"
 KINDS = ("ledger/skill", "perk", "unlock", "bonus", "flaw", "background", "species")
 BOONS = "boons"
 
@@ -203,8 +205,9 @@ def draw_all() -> tuple[dict[str, Image.Image], list[str]]:
     for key, sprite in want.items():
         if key not in table:
             continue
+        whole = WHOLE / f"{sprite}.png"   # drawn whole from a ChatGPT draft (tools/textures/whole_icons.py)
         try:
-            im = compose(shapes, table[key])
+            im = Image.open(whole).convert("RGBA") if whole.exists() else compose(shapes, table[key])
         except (KeyError, ValueError) as ex:
             wrong.append(f"{key}: {ex.args[0]} in {table[key]!r}")
             continue
