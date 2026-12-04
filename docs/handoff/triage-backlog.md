@@ -36,3 +36,4 @@
 4. [Moved from HANDOFF.md Triage (2026-11-29, third pass)](triage-backlog/04-moved-from-handoffmd-triage-2026-11-29-third-pass.md)
    - [Moved from HANDOFF.md Triage (2026-11-30 night)](triage-backlog/04-moved-from-handoffmd-triage-2026-11-29-third-pass.md#moved-from-handoffmd-triage-2026-11-30-night)
    - [Moved from HANDOFF.md Triage (2026-12-02)](triage-backlog/04-moved-from-handoffmd-triage-2026-11-29-third-pass.md#moved-from-handoffmd-triage-2026-12-02)
+   - [Moved from HANDOFF.md Triage (2026-12-04, size limit)](triage-backlog/04-moved-from-handoffmd-triage-2026-11-29-third-pass.md#moved-from-handoffmd-triage-2026-12-04-size-limit)

@@ -52,3 +52,14 @@ Human (Ian), older:
 - Human (Ian): [#1308](https://github.com/cybersicilian/exilecraft/issues/1308) small: playtest look at the Twilight Forest with Dynamic Trees (structures, dark forest canopy).
 - Agents (one game slot): [#1736](https://github.com/cybersicilian/exilecraft/issues/1736) small: `StaticTreesGameTest` in the full pack and one look at the biomes whose static trees went; done when each line on the issue is seen or fixed.
 - Blocked: [#1685](https://github.com/cybersicilian/exilecraft/issues/1685) medium: each capital at its faction's seat in the site ledger, after #1421.
+
+## Moved from HANDOFF.md Triage (2026-12-04, size limit)
+
+- Agents (GameTest slot): [#1945](https://github.com/cybersicilian/exilecraft/issues/1945) small: run `AlarmGameTest` and `PostSurveyGameTest`; done when both pass.
+- Agents (one game slot): [#1891](https://github.com/cybersicilian/exilecraft/issues/1891) small: a new world's Foundry, every level and the three modelled blocks, by the issue's list; done when each is seen and the four Foundry GameTests pass.
+- Agents: [#1970](https://github.com/cybersicilian/exilecraft/issues/1970) medium: Skald P1, vocabulary `exile.realm` from the Java enums and the `Tree` codec for IR; done when the parity test fails on a missing entry and the sample's IR round-trips through Java.
+- Agents: [#2076](https://github.com/cybersicilian/exilecraft/issues/2076) small: Curios slots in trial loadouts, backups and the fight log (a `compat/curios` helper); done when a ring and ammo round-trip.
+- Agents: [#2111](https://github.com/cybersicilian/exilecraft/issues/2111) medium: order lines carry authored beats (`story/OrderBeats`), then [#2112](https://github.com/cybersicilian/exilecraft/issues/2112) the core factions as data; done when seed 2027 prints each core faction's line, five beats round a cast crisis, `Checks` passing (docs/factions.md).
+- Agents: [#2097](https://github.com/cybersicilian/exilecraft/issues/2097) small: rebake the Slag Regent through the stump and self-collision passes once its drafts land; done when `boss_checks.py --only slag_regent` reports no problems.
+- Human (Ian): [#1897](https://github.com/cybersicilian/exilecraft/issues/1897) small: walk the Grove of Einhar on a new world (all mods built 3 Dec; `SKIP_BUILD=1` install, since the untracked law work's test fails); agents run `EinharsGroveGameTest` in the GameTest slot; done when the issue's boxes are ticked.
+- Human (Ian): [#1890](https://github.com/cybersicilian/exilecraft/issues/1890) small: walk the Foundry from the Wake Hall to the Descent and wake the Keeper, listening; all eight tracks are in. Agents fix what he reports.
