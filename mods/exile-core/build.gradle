@@ -421,6 +421,31 @@ var generateModMetadata = tasks.register('generateModMetadata', ProcessResources
 sourceSets.main.resources.srcDir generateModMetadata
 neoForge.ideSyncTask generateModMetadata
 
+// The simulation's database module (libs/exile-sim/module), built to Wasm and carried in the jar as
+// exile_core/sim/exile_sim_module.wasm, so /exile sim setup can publish it from inside the game. Needs rustup's cargo
+// (Homebrew's own Rust has no Wasm target); without it the jar goes without, and setup says so.
+var simModule = rootProject.file('libs/exile-sim/module')
+var simWasm = new File(simModule, 'target/wasm32-unknown-unknown/release/exile_sim_module.wasm')
+var cargo = ['/opt/homebrew/opt/rustup/bin', "${System.getProperty('user.home')}/.cargo/bin"]
+        .collect { new File(it, 'cargo') }.find { it.canExecute() }
+var simModuleWasm = tasks.register('simModuleWasm', Exec) {
+    onlyIf { cargo != null }
+    inputs.dir(new File(simModule, 'src'))
+    inputs.dir(rootProject.file('libs/exile-sim/rules/src'))
+    inputs.files(new File(simModule, 'Cargo.toml'), new File(simModule, 'Cargo.lock'))
+    outputs.file(simWasm)
+    workingDir simModule
+    environment 'PATH', "${cargo?.parent}:${System.getenv('PATH')}"
+    commandLine(cargo?.path ?: 'cargo', 'build', '--release', '--target', 'wasm32-unknown-unknown')
+}
+var simModuleResource = tasks.register('simModuleResource', Sync) {
+    dependsOn simModuleWasm
+    from(simWasm.parentFile) { include simWasm.name }
+    into layout.buildDirectory.dir('generated/simModule/exile_core/sim')
+}
+sourceSets.main.resources.srcDir(layout.buildDirectory.dir('generated/simModule'))
+tasks.named('processResources') { dependsOn simModuleResource }
+
 // Modlab installs dist/<mod_id>.jar (a stable name) into the instance's mods folder.
 // Captured at configuration time: the configuration cache can't reach project properties when the task runs.
 var distName = "${mod_id}.jar"

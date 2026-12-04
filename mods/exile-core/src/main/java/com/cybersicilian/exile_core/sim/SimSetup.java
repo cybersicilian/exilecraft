@@ -16,6 +16,7 @@ import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.common.ModConfigSpec;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
@@ -28,6 +29,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  * server's {@code config/exile_core-sim.toml} names it, as {@code libs/exile-sim/new-server.sh} wrote it. With no
  * address or database there, the link is off. The server's key for that database's gate is {@code EXILE_SIM_KEY} in
  * its environment, else the first line of {@code exile-sim.key} in its game directory (also written by the script).
+ * {@code /exile sim setup} does the script's work from inside the game ({@link SimCommand}).
  */
 public final class SimSetup {
     private static final long RETRY_MS = 1_000;
@@ -59,6 +61,7 @@ public final class SimSetup {
         });
         NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post e) -> poll(e.getServer()));
         NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> stop());
+        NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> SimCommand.register(e.getDispatcher()));
     }
 
     /** Takes in what has come back; a tick does it, and whoever waits for the history before the first tick. */
@@ -87,6 +90,19 @@ public final class SimSetup {
             ExileCore.LOGGER.warn("Can't read {}: {}", file, e.toString());
             return "";
         }
+    }
+
+    /** Names this server's world database in its config, saves it, and links the running server to it now. */
+    static void configure(MinecraftServer server, Target t) {
+        URL.set(t.url());
+        DATABASE.set(t.database());
+        SPEC.save();
+        start(server);
+    }
+
+    /** Whether the history link is running on this server. */
+    static boolean linked() {
+        return live != null;
     }
 
     private static void start(MinecraftServer server) {

@@ -8,6 +8,7 @@
 #   GAME_DIR/exile-sim.key                 the key, owner-only, never printed; outside config/ and the pack
 #   GAME_DIR/config/exile_core-sim.toml    url and database (the pack does not ship this file, so reinstalls keep it)
 # Run it again on the same GAME_DIR to update the module in place: the same database and the same key.
+# In game, /exile sim setup does the same with the module carried in Exile Core's jar (SimCommand).
 #
 #   EXILE_SIM_OWNER   identity the CLI must be logged in as (default tpd-ian's)
 #   EXILE_SIM_SERVER  spacetime server nickname (default maincloud); EXILE_SIM_URL its address for the game
