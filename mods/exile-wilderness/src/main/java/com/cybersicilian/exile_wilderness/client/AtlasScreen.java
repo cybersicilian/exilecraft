@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_wilderness.client;
 
 import com.cybersicilian.exile.rules.survey.Readings.Instrument;
+import com.cybersicilian.exile_core.map.MapLayers;
 import com.cybersicilian.exile_core.survey.Survey;
 import com.cybersicilian.exile_wilderness.world.atlas.AtlasContents;
 import com.cybersicilian.exile_wilderness.world.atlas.AtlasFinder;
@@ -38,6 +39,8 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * server sends every map of a held atlas (see {@code AtlasTicker}), so far sheets fill in a moment after opening.
  *
  * The places lettered on the sheets are listed beside the plate ({@link LandmarkList}, #1814), away while an entry is open.
+ * Other systems' layers lie over the sheets ({@link AtlasLayers}: air, charted nests, MineTorio's tags and panels), and
+ * a right-click is theirs to take as an order (a spidertron sent there, #2105).
  *
  * Click a charted region and the plate folds onto the left page while the right page shows the region's gazetteer
  * entry ({@link GazetteerPage}, #1452); click another region to turn to its entry, or click the entry to lay the plate back across both.
@@ -53,11 +56,11 @@ public final class AtlasScreen extends Screen {
 
     private static final int LEATHER = 0xFF5A3420;
     private static final int LEATHER_DARK = 0xFF2E1A0E;
-    private static final int PAGE = 0xFFE9DDBA;
+    static final int PAGE = 0xFFE9DDBA;
     private static final int PAGE_EDGE = 0xFFCDBD94;
-    private static final int INK = 0xFF2A1A0C;
-    private static final int RED_INK = 0xFFA8322A;
-    private static final int FADED_INK = 0xFF6A5638;
+    static final int INK = 0xFF2A1A0C;
+    static final int RED_INK = 0xFFA8322A;
+    static final int FADED_INK = 0xFF6A5638;
     /** A press that moves less than this many pixels before release is a click, not a drag. */
     private static final double CLICK_SLOP = 3;
     /** How long to wait for an entry before a new click may ask again, in milliseconds. */
@@ -191,6 +194,7 @@ public final class AtlasScreen extends Screen {
         }
         g.enableScissor(p[0], p[1], p[2], p[3]);
         drawSheets(g, p, sheets);
+        MapLayers.Mark mark = AtlasLayers.plate(g, view(p), p, cx, cz, ppb(), mouseX, mouseY); // air, nests, tags (#2105)
         drawNames(g, p, sheets);
         drawYou(g, p, partialTick);
         if (listing()) {
@@ -207,8 +211,8 @@ public final class AtlasScreen extends Screen {
             drawGutter(g, b, p);
         }
         drawNeatline(g, p);
-        drawRose(g, p[2] - 20, p[1] + 22);
-        drawScaleBar(g, p);
+        AtlasFurniture.rose(g, font, p[2] - 20, p[1] + 22);
+        AtlasFurniture.scaleBar(g, font, p, ppb());
         drawCartouche(g, p, atlas, contents, sheets.size());
         if (sheets.isEmpty()) {
             centred(g, Component.translatable("screen.exile_wilderness.atlas.empty"), (p[0] + p[2]) / 2, (p[1] + p[3]) / 2 - 4, FADED_INK);
@@ -219,6 +223,14 @@ public final class AtlasScreen extends Screen {
         if (listing()) {
             landmarks.tooltip(g, mouseX, mouseY);
         }
+        if (mark != null) {
+            g.renderTooltip(font, mark.label(), mouseX, mouseY);
+        }
+    }
+
+    /** The ground the plate shows, for the layers. */
+    private MapLayers.View view(int[] p) {
+        return AtlasLayers.view(minecraft.level.dimension(), cx, cz, p[2] - p[0], p[3] - p[1], ppb(), true);
     }
 
     /** Leather boards, two pages, the stacked leaves under each page and the stitched spine. */
@@ -369,47 +381,6 @@ public final class AtlasScreen extends Screen {
         g.renderOutline(x0 - 2, y0 - 2, x1 - x0 + 4, y1 - y0 + 4, FADED_INK);
     }
 
-    /** An eight-point compass rose with north in red. */
-    private void drawRose(GuiGraphics g, int x, int y) {
-        for (int i = 1; i <= 9; i++) { // the long points taper from the centre
-            int w = i < 4 ? 1 : 0;
-            g.fill(x - w, y - i - 1, x + 1 + w, y - i, RED_INK);
-            g.fill(x - w, y + i, x + 1 + w, y + i + 1, INK);
-            g.fill(x + i, y - w, x + i + 1, y + 1 + w, INK);
-            g.fill(x - i - 1, y - w, x - i, y + 1 + w, INK);
-        }
-        for (int i = 1; i <= 4; i++) { // the short diagonals
-            g.fill(x + i, y + i, x + i + 1, y + i + 1, FADED_INK);
-            g.fill(x - i, y + i, x - i + 1, y + i + 1, FADED_INK);
-            g.fill(x + i, y - i, x + i + 1, y - i + 1, FADED_INK);
-            g.fill(x - i, y - i, x - i + 1, y - i + 1, FADED_INK);
-        }
-        g.fill(x - 1, y - 1, x + 2, y + 2, PAGE);
-        g.fill(x, y, x + 1, y + 1, INK);
-        g.drawString(font, "N", x - font.width("N") / 2 + 1, y - 20, RED_INK, false);
-    }
-
-    /** Four alternate segments of a round number of blocks, about 24 pixels each. */
-    private void drawScaleBar(GuiGraphics g, int[] p) {
-        float ppb = ppb();
-        int blocks = 16;
-        while (blocks * ppb < 22) {
-            blocks *= 2;
-        }
-        int seg = Math.round(blocks * ppb);
-        int x1 = p[2] - 8;
-        int x0 = x1 - seg * 4;
-        int y = p[3] - 12;
-        g.fill(x0 - 3, y - 11, x1 + 4, y + 7, 0xD8E9DDBA);
-        for (int i = 0; i < 4; i++) {
-            g.fill(x0 + i * seg, y, x0 + (i + 1) * seg, y + 3, i % 2 == 0 ? INK : PAGE);
-        }
-        g.renderOutline(x0 - 1, y - 1, seg * 4 + 2, 5, INK);
-        small(g, "0", x0 - 1, y - 8, INK);
-        String total = Component.translatable("screen.exile_wilderness.atlas.blocks", blocks * 4).getString();
-        small(g, total, x1 - Math.round(font.width(total) * 0.6f) + 1, y - 8, INK);
-    }
-
     /** The title cartouche: the atlas's name, where you are, and what it holds. */
     private void drawCartouche(GuiGraphics g, int[] p, ItemStack atlas, AtlasContents contents, int here) {
         Component name = atlas.getHoverName();
@@ -429,15 +400,6 @@ public final class AtlasScreen extends Screen {
             y += 7;
         }
         scaled(g, held.getString(), x0 + w / 2, y, FADED_INK, 0.75f, false);
-    }
-
-    private void small(GuiGraphics g, String s, int x, int y, int colour) {
-        PoseStack pose = g.pose();
-        pose.pushPose();
-        pose.translate(x, y, 0);
-        pose.scale(0.6f, 0.6f, 1);
-        g.drawString(font, s, 0, 0, colour, false);
-        pose.popPose();
     }
 
     private void scaled(GuiGraphics g, String s, int centreX, int y, int colour, float scale, boolean italic) {
@@ -472,6 +434,11 @@ public final class AtlasScreen extends Screen {
 
     @Override
     public boolean mouseReleased(double mouseX, double mouseY, int button) {
+        int[] at = plate();
+        if (button == 1 && !onList && minecraft != null && minecraft.level != null && mouseX >= at[0] && mouseX <= at[2] && mouseY >= at[1] && mouseY <= at[3]
+                && MapLayers.order(view(at), Mth.floor(cx + (mouseX - (at[0] + at[2]) / 2.0) / ppb()), Mth.floor(cz + (mouseY - (at[1] + at[3]) / 2.0) / ppb()), hasShiftDown())) {
+            return true; // a spidertron sent, say (#2105)
+        }
         if (onList || button != 0 || Math.abs(mouseX - pressX) > CLICK_SLOP || Math.abs(mouseY - pressY) > CLICK_SLOP) {
             return super.mouseReleased(mouseX, mouseY, button);
         }

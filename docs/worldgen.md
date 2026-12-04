@@ -1103,6 +1103,11 @@ filled map is the survey map (#239). The plan and what's left is #520.
     the biter nests a radar has charted (`pollution/NestChart`, shared by everyone in the dimension), MineTorio's
     map tags and display panels, and the scanner's richness. Each mark is its icon in a coloured ring, named on
     hover. Right-click with a connected spidertron remote in hand sends the spidertron there (Shift adds a stop).
+  - Other systems' layers lie over its maps and the minimap (`client/AtlasLayers`, Exile Core's `map/MapLayers`;
+    Ian, 2026-12-04: MineTorio's map screen "Fold into atlas", #2105): air pollution as a sooty wash per chunk,
+    the biter nests a radar has charted (`pollution/NestChart`, shared by everyone in the dimension), MineTorio's
+    map tags and display panels, and the scanner's richness. Each mark is its icon in a coloured ring, named on
+    hover. Right-click with a connected spidertron remote in hand sends the spidertron there (Shift adds a stop).
     Voice chat's mute moved to Ctrl+M and Goety's lich night vision to Shift+M to make room.
   - It sends the maps round you to your client itself (vanilla sends only maps carried loose), as patches of what
     changed.

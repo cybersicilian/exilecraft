@@ -7291,3 +7291,19 @@ falls to applied) and finds the clashes. By default:
 5. The clashes left between two mods' recipes (furniture pouffes and Handcrafted sheets, Hearth & Timber boards and
    Macaw's plank paths, Create Casing shafts and Hearth & Timber beams, ...) are listed in `known_conflicts` against
    their issue (#2231); `regen.sh --check` fails on any new one.
+
+## MineTorio's map screen folds into the atlas (2026-12-04)
+
+Asked whether MineTorio's radar map screen should go too, with its layers moved into the atlas, or stay as the
+factory's own instrument, Ian answered "Fold into atlas" (#2105). What it did, and where it went:
+
+- **Layers in general:** Exile Core's `map/MapLayers` takes marks, chunk washes and right-click orders from any system;
+  the atlas and its minimap draw them (Wilderness `client/AtlasLayers`).
+- **Charted nests:** the radar's pulse now charts every nest in its reach for the atlas (`pollution/NestChart`, one
+  chart per dimension shared by all, as a Factorio force's map), drawn as the nest's block in a red ring.
+- **Pollution:** Exile Core's air, as a sooty wash per chunk (MineTorio's own pollution is off). The client asks for
+  the ground in view once a second, 16 chunks each way at most (`pollution/AirMap`).
+- **Map tags and display panels:** read from MineTorio's map while the atlas is open (`compat/client/MineTorioMapLayer`).
+  New tags are not made any more; the atlas's banners and landmarks are its pins.
+- **Spidertron orders:** right-click on the atlas with a connected remote in hand; Shift adds a stop.
+- **Trains:** nothing to fold; MineTorio's trains are cut (Create's run the rails).
