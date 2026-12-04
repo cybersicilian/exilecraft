@@ -2,25 +2,37 @@
 
 An operator tool (Ian, 2026-12-03): set a character up with any gear, skills and perks, make it unable to die, fight
 a boss in survival, and get a JSON record of the fight to hand to an assistant for balancing. The code is
-`mods/exile-core/.../trial/` (mod-neutral) plus a few hooks in Frontier's `FrontierBoss` and `BossFinisher`.
+`mods/exile-core/.../trial/` (mod-neutral; the screen in `trial/client/`, its wire in `TrialNet`) plus a few hooks in
+Frontier's `FrontierBoss` and `BossFinisher`.
 
 ## The loop
 
-1. `/exile trial on`: immortal and recording. (Your character's skills, perks and inventory are kept on disk the
-   first time a trial command changes them; `/exile trial restore` puts them back.)
-2. Set the character up, any mix of:
-   - `/exile trial loadout load <name>`: a whole loadout from `exile-trials/loadouts/<name>.json`.
-   - `/exile trial skill <skill|all> <level>`, `/exile trial perk <id>`, `/exile trial perks <skill|all>` (every perk
-     of the skill up to its level), `/exile trial attribute <vitality|stamina|focus> <points>`.
-   - Gear from `/give`, the creative inventory (then `/gamemode survival`), or a loadout.
-   - `/exile trial loadout save <name>` keeps what you built for next time.
+`/exile trial` opens the **trial screen** (operators). Everything is a click there; the same switches stay as commands
+for scripts (below).
+
+1. Turn on **Immortal** and **Record** (the switches at the top of every tab). The first change to your character keeps
+   its skills, perks and inventory on disk; **Restore my character** (Loadouts) puts them back.
+2. Set the character up:
+   - **Skills**: every skill with a level stepper (shift: ten at a time), its perks taken of those its level allows, and
+     **all** to take them; "Every skill to" 1/10/25/50/75/99; the attribute picks.
+   - **Perks**: every perk, searchable, filtered by taken, within level or capstone; a click takes or drops one.
+   - **Gear**: your inventory beside every item in the game (searchable, filtered by weapons, armour, tools, food and
+     potions). Click an item, then the slots it goes in (shift: a full stack); shift-click an item to put it straight
+     in (armour on); click a filled slot to copy it; right-click a slot to empty it.
+   - **Loadouts**: name the build and save it; click a saved one to load it; save over or delete (each asks twice).
 3. Summon or walk to the boss and fight it. The record opens on its reveal, or on the first blow traded with it
    (`/exile trial watch <entity>` records anything, a Warden or a mini-boss, from now).
-4. When the boss dies (or you leave it for a minute, or type `/exile trial stop`) the fight is written and chat shows
-   your numbers with **[Copy summary]** (the summary JSON) and **[Copy path]**. `/exile trial heal` makes you whole
-   between attempts.
-5. Hand the file (or the summary, or several lines of `index.jsonl`) to the assistant with what you felt.
-6. `/exile trial off`, then `/exile trial restore` to get your own character back.
+4. When the boss dies (or you leave it for a minute, or press **Stop and write**) the fight is written and chat shows
+   your numbers with **[Copy summary]** and **[Copy path]**. **Heal** makes you whole between attempts.
+5. **Fights** lists the recorded fights, newest first (when, boss, outcome, time, boss DPS, damage taken, deaths averted,
+   closest call); pick one to see each blow's landed, hit rate, damage per hit, lethal and tell. **Copy summary**,
+   **Copy path**, or **Copy all shown** (every fight the search keeps, as JSON lines) to hand to an assistant with what
+   you felt.
+6. Turn the switches off and restore your character.
+
+The commands, for scripts or a client without the screen: `/exile trial status`, `on`, `off`, `immortal <bool>`,
+`record <bool>`, `heal`, `watch <entity>`, `stop`, `skill <skill|all> <level>`, `perk <id>`, `perks <skill|all>`,
+`attribute <vitality|stamina|focus> <points>`, `loadout [save|load <name>]`, `restore`.
 
 Immortality changes only death: a hit that would kill you is cancelled, counted as a **death averted**, and you stand
 up whole (every part healed, fire and harmful effects gone; out of the world puts you back by the boss). Limb damage,
@@ -100,6 +112,7 @@ the game to see its form. Perk ids autocomplete in `/exile trial perk`.
 
 - Curios slots (rings, ammo) are not in loadouts, backups or the fight log yet
   ([#2076](https://github.com/cybersicilian/exilecraft/issues/2076)).
+- The screen's words are plain English literals (an operator tool), not lang keys.
 - Not yet played: [#2077](https://github.com/cybersicilian/exilecraft/issues/2077) is the first recorded fight.
 - Blow names come from the code (`FoundryKeeperEntity.startClap`): readable to an assistant with the repo, terse
   without it.
