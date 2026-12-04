@@ -3,8 +3,8 @@
   "name": "Tazhri",
   "kind": "abugida",
   "kind_why": "set by # script.kind",
-  "style": "square",
-  "style_why": "45% of consonants are flowing sounds (typical 40%): stamped",
+  "style": "angular",
+  "style_why": "35% of consonants are stops (typical 30%): cut",
   "cell": 8,
   "weight": 1,
   "base": 10,
@@ -41,10 +41,12 @@
    }
   ],
   "affixes": {
+   "-ulan": "U+E443",
    "-en": "U+E441",
-   "ta+": "U+E442",
-   "sa+": "U+E443",
-   "na+": "U+E444"
+   "-ul": "U+E442",
+   "ta+": "U+E444",
+   "sa+": "U+E445",
+   "na+": "U+E446"
   },
   "bands": {
    "tip": 0,
@@ -58,7 +60,7 @@
    "sib": "bar",
    "liquid": "pocket"
   },
-  "vowel_form": "box",
+  "vowel_form": "stem",
   "glyph": {
    "cell": [
     5,
@@ -73,24 +75,16 @@
   },
   "units": [
    {
-    "key": "a",
-    "char": "U+0061"
-   },
-   {
     "key": "r",
     "char": "U+0072"
    },
    {
+    "key": "a",
+    "char": "U+0061"
+   },
+   {
     "key": "o",
     "char": "U+006F"
-   },
-   {
-    "key": "n",
-    "char": "U+006E"
-   },
-   {
-    "key": "s",
-    "char": "U+0073"
    },
    {
     "key": "u",
@@ -101,24 +95,36 @@
     "char": "U+0062"
    },
    {
-    "key": "d",
-    "char": "U+0064"
-   },
-   {
     "key": "e",
     "char": "U+0065"
+   },
+   {
+    "key": "k",
+    "char": "U+006B"
+   },
+   {
+    "key": "n",
+    "char": "U+006E"
+   },
+   {
+    "key": "d",
+    "char": "U+0064"
    },
    {
     "key": "h",
     "char": "U+0068"
    },
    {
+    "key": "s",
+    "char": "U+0073"
+   },
+   {
     "key": "i",
     "char": "U+0069"
    },
    {
-    "key": "k",
-    "char": "U+006B"
+    "key": "v",
+    "char": "U+0076"
    },
    {
     "key": "l",
@@ -131,10 +137,6 @@
    {
     "key": "t",
     "char": "U+0074"
-   },
-   {
-    "key": "v",
-    "char": "U+0076"
    },
    {
     "key": "p",
@@ -249,63 +251,63 @@
     "char": "U+E404"
    },
    {
-    "key": "n|i",
+    "key": "b|i",
     "char": "U+E405"
    },
    {
-    "key": "n|e",
+    "key": "b|e",
     "char": "U+E406"
    },
    {
-    "key": "n|u",
+    "key": "b|u",
     "char": "U+E407"
    },
    {
-    "key": "n|o",
+    "key": "b|o",
     "char": "U+E408"
    },
    {
-    "key": "n|",
+    "key": "b|",
     "char": "U+E409"
    },
    {
-    "key": "s|i",
+    "key": "k|i",
     "char": "U+E40A"
    },
    {
-    "key": "s|e",
+    "key": "k|e",
     "char": "U+E40B"
    },
    {
-    "key": "s|u",
+    "key": "k|u",
     "char": "U+E40C"
    },
    {
-    "key": "s|o",
+    "key": "k|o",
     "char": "U+E40D"
    },
    {
-    "key": "s|",
+    "key": "k|",
     "char": "U+E40E"
    },
    {
-    "key": "b|i",
+    "key": "n|i",
     "char": "U+E40F"
    },
    {
-    "key": "b|e",
+    "key": "n|e",
     "char": "U+E410"
    },
    {
-    "key": "b|u",
+    "key": "n|u",
     "char": "U+E411"
    },
    {
-    "key": "b|o",
+    "key": "n|o",
     "char": "U+E412"
    },
    {
-    "key": "b|",
+    "key": "n|",
     "char": "U+E413"
    },
    {
@@ -349,103 +351,103 @@
     "char": "U+E41D"
    },
    {
-    "key": "k|i",
+    "key": "s|i",
     "char": "U+E41E"
    },
    {
-    "key": "k|e",
+    "key": "s|e",
     "char": "U+E41F"
    },
    {
-    "key": "k|u",
+    "key": "s|u",
     "char": "U+E420"
    },
    {
-    "key": "k|o",
+    "key": "s|o",
     "char": "U+E421"
    },
    {
-    "key": "k|",
+    "key": "s|",
     "char": "U+E422"
    },
    {
-    "key": "l|i",
+    "key": "v|i",
     "char": "U+E423"
    },
    {
-    "key": "l|e",
+    "key": "v|e",
     "char": "U+E424"
    },
    {
-    "key": "l|u",
+    "key": "v|u",
     "char": "U+E425"
    },
    {
-    "key": "l|o",
+    "key": "v|o",
     "char": "U+E426"
    },
    {
-    "key": "l|",
+    "key": "v|",
     "char": "U+E427"
    },
    {
-    "key": "m|i",
+    "key": "l|i",
     "char": "U+E428"
    },
    {
-    "key": "m|e",
+    "key": "l|e",
     "char": "U+E429"
    },
    {
-    "key": "m|u",
+    "key": "l|u",
     "char": "U+E42A"
    },
    {
-    "key": "m|o",
+    "key": "l|o",
     "char": "U+E42B"
    },
    {
-    "key": "m|",
+    "key": "l|",
     "char": "U+E42C"
    },
    {
-    "key": "t|i",
+    "key": "m|i",
     "char": "U+E42D"
    },
    {
-    "key": "t|e",
+    "key": "m|e",
     "char": "U+E42E"
    },
    {
-    "key": "t|u",
+    "key": "m|u",
     "char": "U+E42F"
    },
    {
-    "key": "t|o",
+    "key": "m|o",
     "char": "U+E430"
    },
    {
-    "key": "t|",
+    "key": "m|",
     "char": "U+E431"
    },
    {
-    "key": "v|i",
+    "key": "t|i",
     "char": "U+E432"
    },
    {
-    "key": "v|e",
+    "key": "t|e",
     "char": "U+E433"
    },
    {
-    "key": "v|u",
+    "key": "t|u",
     "char": "U+E434"
    },
    {
-    "key": "v|o",
+    "key": "t|o",
     "char": "U+E435"
    },
    {
-    "key": "v|",
+    "key": "t|",
     "char": "U+E436"
    },
    {
@@ -493,16 +495,24 @@
     "char": "U+E441"
    },
    {
-    "key": "ta+",
+    "key": "-ul",
     "char": "U+E442"
    },
    {
-    "key": "sa+",
+    "key": "-ulan",
     "char": "U+E443"
    },
    {
-    "key": "na+",
+    "key": "ta+",
     "char": "U+E444"
+   },
+   {
+    "key": "sa+",
+    "char": "U+E445"
+   },
+   {
+    "key": "na+",
+    "char": "U+E446"
    }
   ]
  },
@@ -513,7 +523,7 @@
   ],
   [
    "ath",
-   "a"
+   "a"
   ],
   [
    "ba",
@@ -521,7 +531,19 @@
   ],
   [
    "bor",
-   ""
+   ""
+  ],
+  [
+   "bubud",
+   ""
+  ],
+  [
+   "bunaher",
+   "n"
+  ],
+  [
+   "busor",
+   ""
   ],
   [
    "dovar",
@@ -532,6 +554,10 @@
    "e"
   ],
   [
+   "eked",
+   "e"
+  ],
+  [
    "haz",
    "h"
   ],
@@ -540,12 +566,20 @@
    "i"
   ],
   [
+   "kaker",
+   "k"
+  ],
+  [
    "kel",
-   ""
+   ""
+  ],
+  [
+   "kivan",
+   "v"
   ],
   [
    "kul",
-   ""
+   ""
   ],
   [
    "ma",
@@ -553,31 +587,35 @@
   ],
   [
    "mak",
-   "m"
+   "m"
   ],
   [
    "mor",
-   ""
+   ""
   ],
   [
    "ni",
-   ""
+   ""
   ],
   [
    "nuv",
-   ""
+   ""
   ],
   [
    "on",
-   "o"
+   "o"
   ],
   [
    "ona",
    "on"
   ],
   [
+   "orhor",
+   "o"
+  ],
+  [
    "ost",
-   "o"
+   "o"
   ],
   [
    "par",
@@ -585,7 +623,7 @@
   ],
   [
    "rhun",
-   ""
+   ""
   ],
   [
    "sar",
@@ -593,171 +631,455 @@
   ],
   [
    "sol",
-   ""
+   ""
   ],
   [
    "sub",
-   ""
+   ""
   ],
   [
    "tirr",
-   ""
+   ""
   ],
   [
    "ved",
-   ""
+   ""
+  ],
+  [
+   "adulan",
+   "a"
   ],
   [
    "aden",
    "a"
   ],
   [
+   "adul",
+   "a"
+  ],
+  [
    "ta",
-   ""
-  ],
-  [
-   "sa",
-   ""
-  ],
-  [
-   "na",
    ""
   ],
   [
+   "sa",
+   ""
+  ],
+  [
+   "na",
+   ""
+  ],
+  [
+   "athulan",
+   "a"
+  ],
+  [
    "athen",
-   "a"
+   "a"
+  ],
+  [
+   "athul",
+   "a"
+  ],
+  [
+   "baulan",
+   "b"
   ],
   [
    "baen",
    "b"
   ],
   [
+   "baul",
+   "b"
+  ],
+  [
+   "borulan",
+   ""
+  ],
+  [
    "boren",
-   ""
+   ""
+  ],
+  [
+   "borul",
+   ""
+  ],
+  [
+   "bubudulan",
+   ""
+  ],
+  [
+   "bubuden",
+   ""
+  ],
+  [
+   "bubudul",
+   ""
+  ],
+  [
+   "bunaherulan",
+   "n"
+  ],
+  [
+   "bunaheren",
+   "n"
+  ],
+  [
+   "bunaherul",
+   "n"
+  ],
+  [
+   "busorulan",
+   ""
+  ],
+  [
+   "busoren",
+   ""
+  ],
+  [
+   "busorul",
+   ""
+  ],
+  [
+   "dovarulan",
+   "v"
   ],
   [
    "dovaren",
    "v"
   ],
   [
+   "dovarul",
+   "v"
+  ],
+  [
+   "eulan",
+   "eul"
+  ],
+  [
    "een",
-   "ee"
+   "ee"
+  ],
+  [
+   "eul",
+   "eu"
+  ],
+  [
+   "ekedulan",
+   "e"
+  ],
+  [
+   "ekeden",
+   "e"
+  ],
+  [
+   "ekedul",
+   "e"
+  ],
+  [
+   "hazulan",
+   "h"
   ],
   [
    "hazen",
    "h"
   ],
   [
+   "hazul",
+   "h"
+  ],
+  [
+   "irulan",
+   "i"
+  ],
+  [
    "iren",
    "i"
   ],
   [
+   "irul",
+   "i"
+  ],
+  [
+   "kakerulan",
+   "k"
+  ],
+  [
+   "kakeren",
+   "k"
+  ],
+  [
+   "kakerul",
+   "k"
+  ],
+  [
+   "kelulan",
+   ""
+  ],
+  [
    "kelen",
-   ""
+   ""
+  ],
+  [
+   "kelul",
+   ""
+  ],
+  [
+   "kivanulan",
+   "v"
+  ],
+  [
+   "kivanen",
+   "v"
+  ],
+  [
+   "kivanul",
+   "v"
+  ],
+  [
+   "kululan",
+   ""
   ],
   [
    "kulen",
-   ""
+   ""
+  ],
+  [
+   "kulul",
+   ""
+  ],
+  [
+   "maulan",
+   "m"
   ],
   [
    "maen",
    "m"
   ],
   [
+   "maul",
+   "m"
+  ],
+  [
+   "makulan",
+   "m"
+  ],
+  [
    "maken",
-   "m"
+   "m"
+  ],
+  [
+   "makul",
+   "m"
+  ],
+  [
+   "morulan",
+   ""
   ],
   [
    "moren",
-   ""
+   ""
+  ],
+  [
+   "morul",
+   ""
+  ],
+  [
+   "niulan",
+   ""
   ],
   [
    "nien",
-   ""
+   ""
+  ],
+  [
+   "niul",
+   ""
+  ],
+  [
+   "nuvulan",
+   ""
   ],
   [
    "nuven",
-   ""
+   ""
+  ],
+  [
+   "nuvul",
+   ""
+  ],
+  [
+   "onulan",
+   "o"
   ],
   [
    "onen",
-   "o"
+   "o"
+  ],
+  [
+   "onul",
+   "o"
+  ],
+  [
+   "onaulan",
+   "on"
   ],
   [
    "onaen",
    "on"
   ],
   [
+   "onaul",
+   "on"
+  ],
+  [
+   "orhorulan",
+   "o"
+  ],
+  [
+   "orhoren",
+   "o"
+  ],
+  [
+   "orhorul",
+   "o"
+  ],
+  [
+   "ostulan",
+   "o"
+  ],
+  [
    "osten",
-   "o"
+   "o"
+  ],
+  [
+   "ostul",
+   "o"
+  ],
+  [
+   "parulan",
+   "p"
   ],
   [
    "paren",
    "p"
   ],
   [
+   "parul",
+   "p"
+  ],
+  [
+   "rhunulan",
+   ""
+  ],
+  [
    "rhunen",
-   ""
+   ""
+  ],
+  [
+   "rhunul",
+   ""
+  ],
+  [
+   "sarulan",
+   "s"
   ],
   [
    "saren",
    "s"
   ],
   [
+   "sarul",
+   "s"
+  ],
+  [
+   "solulan",
+   ""
+  ],
+  [
    "solen",
-   ""
+   ""
+  ],
+  [
+   "solul",
+   ""
+  ],
+  [
+   "subulan",
+   ""
   ],
   [
    "suben",
-   ""
+   ""
   ],
   [
-   "tirren",
-   ""
-  ],
-  [
-   "veden",
-   ""
+   "subul",
+   ""
   ],
   [
    "Ta mak rhun dovar.",
-   " m  v."
+   " m  v."
   ],
   [
    "Ta mak rhun ath dovar mor keli.",
-   " m  a v  ."
+   " m  a v  ."
   ],
   [
    "Ta sol on tirr par sar.",
-   "  o  p s."
+   "  o  p s."
   ],
   [
    "Sa na haz ir dovar.",
-   "  h i v."
+   "  h i v."
   ],
   [
    "Ta ved bor rhunen dovar.",
-   "    v."
+   "    v."
   ],
   [
    "Ku ta ved rhun kel?",
-   "    ?"
+   "    ?"
   ],
   [
    "Vai rhun ni dovar.",
-   "vi   v."
+   "vi   v."
   ],
   [
    "Ta mak du rhunen dovar.",
-   " m   v."
+   " m   v."
   ],
   [
    "Ost dovar rhuni par sar.",
-   "o v  p s."
+   "o v  p s."
   ],
   [
    "Ta haz ma tirr ona.",
-   " h m  on."
+   " h m  on."
+  ],
+  [
+   "Ta ved rhun dovar busori.",
+   "   v ."
+  ],
+  [
+   "Ta ved busor dovaren rhuneni.",
+   "   v ."
+  ],
+  [
+   "Ta ved orhor orhoren.",
+   "  o o."
+  ],
+  [
+   "Vai rhun morul.",
+   "vi  ."
+  ],
+  [
+   "Ta mak rhun dovar morul.",
+   " m  v ."
+  ],
+  [
+   "Ta mak rhun dovar morulan.",
+   " m  v ."
   ],
   [
    "0",
@@ -793,7 +1115,7 @@
   ],
   [
    "Year 59, the 3rd!",
-   "yea 59,  3!"
+   "yea 59,  3!"
   ],
   [
    "(q x) - 'zz'",

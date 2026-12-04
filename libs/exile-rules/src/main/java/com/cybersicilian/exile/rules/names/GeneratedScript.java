@@ -13,8 +13,8 @@ import java.util.Set;
 /**
  * A script the conlang tool generated (tools/conlang/font), read from its {@code script.json}: each unit's
  * {@code key} (what it writes) and {@code char}, the digraphs, affix signs, vowels, inherent vowel, kind, base,
- * figures and direction. {@link #spell} is a line-for-line port of {@code structures.Script.spell}; the parity test
- * holds the two to the same output on every example language.
+ * figures and direction, and for a logographic kind its {@link Logo}. {@link #spell} is a line-for-line port of
+ * {@code structures.Script.spell}; the parity test holds the two to the same output on every example language.
  */
 final class GeneratedScript implements Script {
     private final String font;
@@ -27,9 +27,11 @@ final class GeneratedScript implements Script {
     private final String inherent;
     private final String figures;
     private final boolean rtl;
+    private final Logo logo;   // null for the phonetic kinds
 
     private GeneratedScript(String font, String lineFont, String kind, List<String> digraphs, Map<String, String> table,
-                            List<String> affixes, Set<String> vowels, String inherent, String figures, boolean rtl) {
+                            List<String> affixes, Set<String> vowels, String inherent, String figures, boolean rtl,
+                            Logo logo) {
         this.font = font;
         this.lineFont = lineFont;
         this.kind = kind;
@@ -40,6 +42,7 @@ final class GeneratedScript implements Script {
         this.inherent = inherent;
         this.figures = figures;
         this.rtl = rtl;
+        this.logo = logo;
     }
 
     static GeneratedScript parse(String text) {
@@ -63,9 +66,10 @@ final class GeneratedScript implements Script {
         List<String> digraphs = list(o.getOrDefault("digraphs", List.of()), "digraphs").stream()
                 .map(d -> str(d, "a digraph")).toList();
         Set<String> vowels = Set.copyOf(list(o.get("vowels"), "vowels").stream().map(v -> str(v, "a vowel")).toList());
+        Logo logo = o.containsKey("logo") ? Logo.parse(map(o.get("logo"), "logo")) : null;
         return new GeneratedScript(font, lineFont, str(o.get("kind"), "kind"), digraphs, Map.copyOf(table),
                 List.copyOf(affixes), vowels, o.get("inherent_vowel") instanceof String s ? s : "", figures.toString(),
-                "rtl".equals(o.get("direction")));
+                "rtl".equals(o.get("direction")), logo);
     }
 
     @Override
@@ -126,6 +130,25 @@ final class GeneratedScript implements Script {
     private String word(String w) {
         String whole = table.containsKey("+" + w) ? table.get("+" + w) : table.get(w + "+");
         if (whole != null) return whole;
+        return logo != null ? logo.write(this, w) : spelled(w);
+    }
+
+    String kind() {
+        return kind;
+    }
+
+    /** The character of a unit, by what it writes ({@code =word}, {@code ~open}); null if the script has none. */
+    String unit(String key) {
+        return table.get(key);
+    }
+
+    /** An affix's sign ({@code -en}, {@code ma-}); null if it has none. */
+    String sign(String affix) {
+        return affixes.contains(affix) ? table.get(affix) : null;
+    }
+
+    /** A word by sound: its affixes' signs around its stem's letters (structures.Script._spelled). */
+    String spelled(String w) {
         StringBuilder pre = new StringBuilder();
         List<String> post = new ArrayList<>();
         for (int n = 0; n < 3; n++) {
@@ -158,7 +181,7 @@ final class GeneratedScript implements Script {
         return pre + stem(w) + String.join("", post);
     }
 
-    private Set<Integer> cuts(String w) {
+    Set<Integer> cuts(String w) {
         Set<Integer> out = new HashSet<>();
         out.add(0);
         int i = 0;
@@ -195,9 +218,11 @@ final class GeneratedScript implements Script {
         return vowels.contains(s);
     }
 
-    private String stem(String w) {
+    /** A stem's letters, in the kind its letters spell sounds in: a logographic script's phonetic kind. */
+    String stem(String w) {
         List<String> segs = segments(w);
         StringBuilder out = new StringBuilder();
+        String kind = logo != null ? logo.phonetic() : this.kind;
         if (kind.equals("block")) {
             Syllables sy = syllabify(segs);
             for (Syllable x : sy.syllables) {
@@ -270,24 +295,24 @@ final class GeneratedScript implements Script {
     }
 
     // --- reading script.json ------------------------------------------------------------------------------------
-    private static String chr(Object o) {
+    static String chr(Object o) {
         String s = str(o, "a character");
         if (!s.startsWith("U+")) throw new IllegalArgumentException("script.json: " + s + " is not U+XXXX");
         return new String(Character.toChars(Integer.parseInt(s.substring(2), 16)));
     }
 
-    private static String str(Object o, String what) {
+    static String str(Object o, String what) {
         if (o instanceof String s) return s;
         throw new IllegalArgumentException("script.json: " + what + " is not a string");
     }
 
     @SuppressWarnings("unchecked")
-    private static Map<String, Object> map(Object o, String what) {
+    static Map<String, Object> map(Object o, String what) {
         if (o instanceof Map<?, ?> m) return (Map<String, Object>) m;
         throw new IllegalArgumentException("script.json: " + what + " is not an object");
     }
 
-    private static List<?> list(Object o, String what) {
+    static List<?> list(Object o, String what) {
         if (o instanceof List<?> l) return l;
         throw new IllegalArgumentException("script.json: " + what + " is not a list");
     }

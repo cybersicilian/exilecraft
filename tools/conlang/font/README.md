@@ -166,5 +166,7 @@ Scripts 9 to 13 px tall keep the one 1:1 font: at most a line and a half, and ha
   `data/exile_core/scripts/<name>.json`. Generated Urun is installed; no sign or book uses it yet (#2156). The
   game does not read glyphs back; only Python does.
 - Bases above twenty have no figures; `build` refuses them.
-- The game's speller writes only the phonetic kinds; `--install` refuses a logographic script until #2217 ports
-  `logograms.write`. Logograms are 16 px squares, so their half-size line font loses detail.
+- The game's speller writes every kind. A logographic script's `script.json` also carries `logo`: its phonetic
+  kind, the names, the grammar's affix bodies in the order they are tried, and each word that a determinative
+  follows; exile-rules `names/Logo.java` ports `logograms.write` (#2217). Logograms are 16 px squares, so their
+  half-size line font loses detail.

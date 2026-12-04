@@ -147,7 +147,18 @@ def describe(s: Script, font_id: str) -> dict:
         "units": [{"key": u.key, "char": f"U+{ord(u.char):04X}", "group": u.group, "label": u.label,
                    "aliases": [f"U+{ord(a):04X}" for a in u.aliases], "advance": advance(u.px),
                    "bitmap": _rows(u.px, top, cw, ch)} for u in s.units],
+        **({"logo": logo(s)} if s.logo else {}),
     }
+
+
+def logo(s: Script) -> dict:
+    """What spelling a logographic kind needs beyond its units (logograms "=word", determinatives "^picture", name
+    marks "~open", "~close", "~name"): the kind its letters spell sounds in, the names (spelled, in a cartouche or
+    with the name mark), the grammar's affix bodies in the order they are tried, and each word spelled by sound that
+    is followed by a determinative, with that determinative's character (logograms.write)."""
+    lg = s.logo
+    return {"phonetic": lg.phon, "logograms": lg.mode, "names": sorted(lg.names), "prefixes": list(lg.prefixes),
+            "suffixes": list(lg.suffixes), "determined": {w: f"U+{ord(c):04X}" for w, c in sorted(lg.det.items())}}
 
 
 def _rows(px: frozenset, top: int, cw: int, ch: int) -> list[str]:

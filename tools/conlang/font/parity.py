@@ -6,8 +6,9 @@
 
 Each fixture is a slim script.json (script.slim: as the game ships it, bitmaps left out) and "cases": text and what
 structures.Script.spell makes of it, over the language's words, its words with each affix, its example lines (as
-written, capitals and all), numbers, and punctuation. Every example language in its own script, Tazhri in every
-kind, and Osvtest right to left and at base twenty, so every branch of the speller is covered."""
+written, capitals and all), numbers, and punctuation; a logographic script's also over its names and its words with
+the grammar's unsigned endings. Every example language in its own script, Tazhri in every kind, Urun and Osvtest in
+both logographic kinds, and Osvtest right to left and at base twenty, so every branch of the speller is covered."""
 from __future__ import annotations
 
 import json
@@ -23,6 +24,11 @@ from structures import build  # noqa: E402
 ROOT = HERE.parents[2]
 OUT = ROOT / "libs/exile-rules/src/test/resources/names/scripts"
 EXAMPLES = HERE.parent / "examples"
+# Beyond Tazhri's two (which have no names, prefixes or determinatives): Urun's names in a cartouche or with the
+# name mark, its prefix and determinatives, letters as blocks; Osvtest's three prefixes, letters as an abugida.
+LOGO = [("urun", "logographic", {}), ("urun", "logosyllabic", {}),
+        (str(EXAMPLES / "osv-test.txt"), "logographic", {}),
+        (str(EXAMPLES / "osv-test.txt"), "logosyllabic", {"logograms": "2"})]
 
 
 def cases(spec, s) -> list[list[str]]:
@@ -30,6 +36,12 @@ def cases(spec, s) -> list[list[str]]:
     texts += [a[:-1] + w if a.endswith("-") else w + a[1:] if a.startswith("-") else a.strip("+")
               for w in s.inv.words[:30] for a in s.affixes]
     texts += [e["out"] for e in spec.examples if e.get("out")]
+    if s.logo:   # names, and words with the grammar's unsigned endings: runs spelled beside a logogram
+        lg = s.logo
+        texts += sorted(lg.names)
+        texts += [p + w for w in s.inv.words[:30] for p in lg.prefixes]
+        texts += [w + a + b for w in s.inv.words[:30] for a in lg.suffixes for b in ("",) + lg.suffixes[-2:]]
+        texts += [p + w + a for w in s.inv.words[:10] for p in lg.prefixes for a in lg.suffixes[:2]]
     texts += ["0", "7", "12", "19", "20", "144", "399", "2026", "Year 59, the 3rd!", "(q x) - 'zz'"]
     return [[t, s.spell(t)] for t in dict.fromkeys(texts)]
 
@@ -49,6 +61,10 @@ def all_fixtures() -> dict[str, dict]:
         out[f"tazhri_{kind}"] = fixture(spec, build(spec, {**options(spec, []), "kind": kind}))
     spec = load(str(EXAMPLES / "osv-test.txt"))
     out["osvtest_rtl"] = fixture(spec, build(spec, {**options(spec, []), "direction": "rtl"}))
+    for arg, kind, extra in LOGO:
+        spec = load(arg)
+        s = build(spec, {**options(spec, []), "kind": kind, **extra})
+        out[f"{s.slug}_{kind}" + "".join(f"_{k}{v}" for k, v in extra.items())] = fixture(spec, s)
     spec = load(str(EXAMPLES / "osv-test.txt"))
     spec.g["numbers"]["base"] = 20
     out["osvtest_base20"] = fixture(spec, build(spec, options(spec, [])))

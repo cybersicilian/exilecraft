@@ -3,8 +3,8 @@
   "name": "Tazhri",
   "kind": "abjad",
   "kind_why": "set by # script.kind",
-  "style": "square",
-  "style_why": "45% of consonants are flowing sounds (typical 40%): stamped",
+  "style": "angular",
+  "style_why": "35% of consonants are stops (typical 30%): cut",
   "cell": 8,
   "weight": 1,
   "base": 10,
@@ -41,10 +41,12 @@
    }
   ],
   "affixes": {
+   "-ulan": "U+E403",
    "-en": "U+E401",
-   "ta+": "U+E402",
-   "sa+": "U+E403",
-   "na+": "U+E404"
+   "-ul": "U+E402",
+   "ta+": "U+E404",
+   "sa+": "U+E405",
+   "na+": "U+E406"
   },
   "bands": {
    "tip": 0,
@@ -58,7 +60,7 @@
    "sib": "bar",
    "liquid": "pocket"
   },
-  "vowel_form": "box",
+  "vowel_form": "stem",
   "glyph": {
    "cell": [
     5,
@@ -77,16 +79,16 @@
     "char": "U+0072"
    },
    {
-    "key": "n",
-    "char": "U+006E"
-   },
-   {
-    "key": "s",
-    "char": "U+0073"
-   },
-   {
     "key": "b",
     "char": "U+0062"
+   },
+   {
+    "key": "k",
+    "char": "U+006B"
+   },
+   {
+    "key": "n",
+    "char": "U+006E"
    },
    {
     "key": "d",
@@ -97,8 +99,12 @@
     "char": "U+0068"
    },
    {
-    "key": "k",
-    "char": "U+006B"
+    "key": "s",
+    "char": "U+0073"
+   },
+   {
+    "key": "v",
+    "char": "U+0076"
    },
    {
     "key": "l",
@@ -111,10 +117,6 @@
    {
     "key": "t",
     "char": "U+0074"
-   },
-   {
-    "key": "v",
-    "char": "U+0076"
    },
    {
     "key": "p",
@@ -217,16 +219,24 @@
     "char": "U+E401"
    },
    {
-    "key": "ta+",
+    "key": "-ul",
     "char": "U+E402"
    },
    {
-    "key": "sa+",
+    "key": "-ulan",
     "char": "U+E403"
    },
    {
-    "key": "na+",
+    "key": "ta+",
     "char": "U+E404"
+   },
+   {
+    "key": "sa+",
+    "char": "U+E405"
+   },
+   {
+    "key": "na+",
+    "char": "U+E406"
    }
   ]
  },
@@ -248,12 +258,28 @@
    "br"
   ],
   [
+   "bubud",
+   "bbd"
+  ],
+  [
+   "bunaher",
+   "bnhr"
+  ],
+  [
+   "busor",
+   "bsr"
+  ],
+  [
    "dovar",
    "dvr"
   ],
   [
    "e",
    ""
+  ],
+  [
+   "eked",
+   "kd"
   ],
   [
    "haz",
@@ -264,8 +290,16 @@
    "r"
   ],
   [
+   "kaker",
+   "kkr"
+  ],
+  [
    "kel",
    "kl"
+  ],
+  [
+   "kivan",
+   "kvn"
   ],
   [
    "kul",
@@ -300,6 +334,10 @@
    "n"
   ],
   [
+   "orhor",
+   "rhr"
+  ],
+  [
    "ost",
    "st"
   ],
@@ -332,140 +370,400 @@
    "vd"
   ],
   [
+   "adulan",
+   "d"
+  ],
+  [
    "aden",
    "d"
   ],
   [
+   "adul",
+   "d"
+  ],
+  [
    "ta",
-   ""
+   ""
   ],
   [
    "sa",
-   ""
+   ""
   ],
   [
    "na",
-   ""
+   ""
+  ],
+  [
+   "athulan",
+   "th"
   ],
   [
    "athen",
    "th"
   ],
   [
+   "athul",
+   "th"
+  ],
+  [
+   "baulan",
+   "b"
+  ],
+  [
    "baen",
    "b"
+  ],
+  [
+   "baul",
+   "b"
+  ],
+  [
+   "borulan",
+   "br"
   ],
   [
    "boren",
    "br"
   ],
   [
+   "borul",
+   "br"
+  ],
+  [
+   "bubudulan",
+   "bbd"
+  ],
+  [
+   "bubuden",
+   "bbd"
+  ],
+  [
+   "bubudul",
+   "bbd"
+  ],
+  [
+   "bunaherulan",
+   "bnhr"
+  ],
+  [
+   "bunaheren",
+   "bnhr"
+  ],
+  [
+   "bunaherul",
+   "bnhr"
+  ],
+  [
+   "busorulan",
+   "bsr"
+  ],
+  [
+   "busoren",
+   "bsr"
+  ],
+  [
+   "busorul",
+   "bsr"
+  ],
+  [
+   "dovarulan",
+   "dvr"
+  ],
+  [
    "dovaren",
    "dvr"
+  ],
+  [
+   "dovarul",
+   "dvr"
+  ],
+  [
+   "eulan",
+   "ln"
   ],
   [
    "een",
    "n"
   ],
   [
+   "eul",
+   "l"
+  ],
+  [
+   "ekedulan",
+   "kd"
+  ],
+  [
+   "ekeden",
+   "kd"
+  ],
+  [
+   "ekedul",
+   "kd"
+  ],
+  [
+   "hazulan",
+   "hz"
+  ],
+  [
    "hazen",
    "hz"
+  ],
+  [
+   "hazul",
+   "hz"
+  ],
+  [
+   "irulan",
+   "r"
   ],
   [
    "iren",
    "r"
   ],
   [
+   "irul",
+   "r"
+  ],
+  [
+   "kakerulan",
+   "kkr"
+  ],
+  [
+   "kakeren",
+   "kkr"
+  ],
+  [
+   "kakerul",
+   "kkr"
+  ],
+  [
+   "kelulan",
+   "kl"
+  ],
+  [
    "kelen",
    "kl"
+  ],
+  [
+   "kelul",
+   "kl"
+  ],
+  [
+   "kivanulan",
+   "kvn"
+  ],
+  [
+   "kivanen",
+   "kvn"
+  ],
+  [
+   "kivanul",
+   "kvn"
+  ],
+  [
+   "kululan",
+   "kl"
   ],
   [
    "kulen",
    "kl"
   ],
   [
+   "kulul",
+   "kl"
+  ],
+  [
+   "maulan",
+   "m"
+  ],
+  [
    "maen",
    "m"
+  ],
+  [
+   "maul",
+   "m"
+  ],
+  [
+   "makulan",
+   "mk"
   ],
   [
    "maken",
    "mk"
   ],
   [
+   "makul",
+   "mk"
+  ],
+  [
+   "morulan",
+   "mr"
+  ],
+  [
    "moren",
    "mr"
+  ],
+  [
+   "morul",
+   "mr"
+  ],
+  [
+   "niulan",
+   "n"
   ],
   [
    "nien",
    "n"
   ],
   [
+   "niul",
+   "n"
+  ],
+  [
+   "nuvulan",
+   "nv"
+  ],
+  [
    "nuven",
    "nv"
+  ],
+  [
+   "nuvul",
+   "nv"
+  ],
+  [
+   "onulan",
+   "n"
   ],
   [
    "onen",
    "n"
   ],
   [
+   "onul",
+   "n"
+  ],
+  [
+   "onaulan",
+   "n"
+  ],
+  [
    "onaen",
    "n"
+  ],
+  [
+   "onaul",
+   "n"
+  ],
+  [
+   "orhorulan",
+   "rhr"
+  ],
+  [
+   "orhoren",
+   "rhr"
+  ],
+  [
+   "orhorul",
+   "rhr"
+  ],
+  [
+   "ostulan",
+   "st"
   ],
   [
    "osten",
    "st"
   ],
   [
+   "ostul",
+   "st"
+  ],
+  [
+   "parulan",
+   "pr"
+  ],
+  [
    "paren",
    "pr"
+  ],
+  [
+   "parul",
+   "pr"
+  ],
+  [
+   "rhunulan",
+   "rhn"
   ],
   [
    "rhunen",
    "rhn"
   ],
   [
+   "rhunul",
+   "rhn"
+  ],
+  [
+   "sarulan",
+   "sr"
+  ],
+  [
    "saren",
    "sr"
+  ],
+  [
+   "sarul",
+   "sr"
+  ],
+  [
+   "solulan",
+   "sl"
   ],
   [
    "solen",
    "sl"
   ],
   [
+   "solul",
+   "sl"
+  ],
+  [
+   "subulan",
+   "sb"
+  ],
+  [
    "suben",
    "sb"
   ],
   [
-   "tirren",
-   "trr"
-  ],
-  [
-   "veden",
-   "vd"
+   "subul",
+   "sb"
   ],
   [
    "Ta mak rhun dovar.",
-   " mk rhn dvr."
+   " mk rhn dvr."
   ],
   [
    "Ta mak rhun ath dovar mor keli.",
-   " mk rhn th dvr mr kl."
+   " mk rhn th dvr mr kl."
   ],
   [
    "Ta sol on tirr par sar.",
-   " sl n trr pr sr."
+   " sl n trr pr sr."
   ],
   [
    "Sa na haz ir dovar.",
-   "  hz r dvr."
+   "  hz r dvr."
   ],
   [
    "Ta ved bor rhunen dovar.",
-   " vd br rhn dvr."
+   " vd br rhn dvr."
   ],
   [
    "Ku ta ved rhun kel?",
-   "k  vd rhn kl?"
+   "k  vd rhn kl?"
   ],
   [
    "Vai rhun ni dovar.",
@@ -473,7 +771,7 @@
   ],
   [
    "Ta mak du rhunen dovar.",
-   " mk d rhn dvr."
+   " mk d rhn dvr."
   ],
   [
    "Ost dovar rhuni par sar.",
@@ -481,7 +779,31 @@
   ],
   [
    "Ta haz ma tirr ona.",
-   " hz m trr n."
+   " hz m trr n."
+  ],
+  [
+   "Ta ved rhun dovar busori.",
+   " vd rhn dvr bsr."
+  ],
+  [
+   "Ta ved busor dovaren rhuneni.",
+   " vd bsr dvr rhnn."
+  ],
+  [
+   "Ta ved orhor orhoren.",
+   " vd rhr rhr."
+  ],
+  [
+   "Vai rhun morul.",
+   "v rhn mr."
+  ],
+  [
+   "Ta mak rhun dovar morul.",
+   " mk rhn dvr mr."
+  ],
+  [
+   "Ta mak rhun dovar morulan.",
+   " mk rhn dvr mr."
   ],
   [
    "0",

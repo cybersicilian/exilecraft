@@ -2,10 +2,10 @@
  "script": {
   "name": "Sarn",
   "kind": "syllabary",
-  "kind_why": "97% open syllables, 23 CV pairs",
-  "style": "angular",
-  "style_why": "35% of consonants are stops (typical 30%): cut",
-  "cell": 10,
+  "kind_why": "89% open syllables, 26 CV pairs",
+  "style": "round",
+  "style_why": "33% of consonants are hisses (typical 25%): brushed",
+  "cell": 12,
   "weight": 1,
   "base": 10,
   "direction": "ltr",
@@ -13,7 +13,7 @@
   "digraphs": [
    "sh"
   ],
-  "inherent_vowel": "a",
+  "inherent_vowel": "i",
   "vowels": [
    "a",
    "e",
@@ -37,8 +37,8 @@
   "minecraft": [
    {
     "font": "exile_core:script/sarn",
-    "height": 10,
-    "ascent": 9,
+    "height": 12,
+    "ascent": 11,
     "use": "inscriptions: signs, banners, stones (1:1 pixels)"
    }
   ],
@@ -60,15 +60,15 @@
    "sib": "pocket",
    "liquid": "tick"
   },
-  "vowel_form": "stem",
+  "vowel_form": "ring",
   "glyph": {
    "cell": [
     7,
-    10
+    12
    ],
    "top": 0,
-   "baseline": 8,
-   "ascent": 9,
+   "baseline": 10,
+   "ascent": 11,
    "space": 3,
    "advance": "rightmost ink column + 2",
    "bitmap": "rows from the cell's top, '#' ink, '.' none"
@@ -203,123 +203,123 @@
     "char": "U+E40A"
    },
    {
-    "key": "k|i",
+    "key": "t|i",
     "char": "U+E40B"
    },
    {
-    "key": "k|e",
+    "key": "t|e",
     "char": "U+E40C"
    },
    {
-    "key": "k|a",
+    "key": "t|a",
     "char": "U+E40D"
    },
    {
-    "key": "k|u",
+    "key": "t|u",
     "char": "U+E40E"
    },
    {
-    "key": "k|o",
+    "key": "t|o",
     "char": "U+E40F"
    },
    {
-    "key": "k|",
+    "key": "t|",
     "char": "U+E410"
    },
    {
-    "key": "t|i",
+    "key": "k|i",
     "char": "U+E411"
    },
    {
-    "key": "t|e",
+    "key": "k|e",
     "char": "U+E412"
    },
    {
-    "key": "t|a",
+    "key": "k|a",
     "char": "U+E413"
    },
    {
-    "key": "t|u",
+    "key": "k|u",
     "char": "U+E414"
    },
    {
-    "key": "t|o",
+    "key": "k|o",
     "char": "U+E415"
    },
    {
-    "key": "t|",
+    "key": "k|",
     "char": "U+E416"
    },
    {
-    "key": "h|i",
+    "key": "s|i",
     "char": "U+E417"
    },
    {
-    "key": "h|e",
+    "key": "s|e",
     "char": "U+E418"
    },
    {
-    "key": "h|a",
+    "key": "s|a",
     "char": "U+E419"
    },
    {
-    "key": "h|u",
+    "key": "s|u",
     "char": "U+E41A"
    },
    {
-    "key": "h|o",
+    "key": "s|o",
     "char": "U+E41B"
    },
    {
-    "key": "h|",
+    "key": "s|",
     "char": "U+E41C"
    },
    {
-    "key": "n|i",
+    "key": "h|i",
     "char": "U+E41D"
    },
    {
-    "key": "n|e",
+    "key": "h|e",
     "char": "U+E41E"
    },
    {
-    "key": "n|a",
+    "key": "h|a",
     "char": "U+E41F"
    },
    {
-    "key": "n|u",
+    "key": "h|u",
     "char": "U+E420"
    },
    {
-    "key": "n|o",
+    "key": "h|o",
     "char": "U+E421"
    },
    {
-    "key": "n|",
+    "key": "h|",
     "char": "U+E422"
    },
    {
-    "key": "s|i",
+    "key": "n|i",
     "char": "U+E423"
    },
    {
-    "key": "s|e",
+    "key": "n|e",
     "char": "U+E424"
    },
    {
-    "key": "s|a",
+    "key": "n|a",
     "char": "U+E425"
    },
    {
-    "key": "s|u",
+    "key": "n|u",
     "char": "U+E426"
    },
    {
-    "key": "s|o",
+    "key": "n|o",
     "char": "U+E427"
    },
    {
-    "key": "s|",
+    "key": "n|",
     "char": "U+E428"
    },
    {
@@ -491,11 +491,11 @@
   ],
   [
    "haru",
-   ""
+   ""
   ],
   [
    "hira",
-   ""
+   ""
   ],
   [
    "ii",
@@ -506,16 +506,24 @@
    ""
   ],
   [
+   "itsi",
+   ""
+  ],
+  [
    "kano",
-   ""
+   ""
   ],
   [
    "kare",
-   ""
+   ""
+  ],
+  [
+   "karus",
+   ""
   ],
   [
    "kisa",
-   ""
+   ""
   ],
   [
    "mi",
@@ -523,11 +531,15 @@
   ],
   [
    "ne",
-   ""
+   ""
   ],
   [
    "ou",
    ""
+  ],
+  [
+   "rohis",
+   ""
   ],
   [
    "shir",
@@ -535,15 +547,19 @@
   ],
   [
    "tate",
-   ""
+   ""
   ],
   [
    "to",
-   ""
+   ""
+  ],
+  [
+   "toho",
+   ""
   ],
   [
    "tsuge",
-   ""
+   ""
   ],
   [
    "wa",
@@ -551,7 +567,7 @@
   ],
   [
    "yaka",
-   ""
+   ""
   ],
   [
    "furude",
@@ -571,35 +587,35 @@
   ],
   [
    "harude",
-   ""
+   ""
   ],
   [
    "harura",
-   ""
+   ""
   ],
   [
    "haruta",
-   ""
+   ""
   ],
   [
    "harusu",
-   ""
+   ""
   ],
   [
    "hirade",
-   ""
+   ""
   ],
   [
    "hirara",
-   ""
+   ""
   ],
   [
    "hirata",
-   ""
+   ""
   ],
   [
    "hirasu",
-   ""
+   ""
   ],
   [
    "iide",
@@ -634,52 +650,84 @@
    ""
   ],
   [
+   "itside",
+   ""
+  ],
+  [
+   "itsira",
+   ""
+  ],
+  [
+   "itsita",
+   ""
+  ],
+  [
+   "itsisu",
+   ""
+  ],
+  [
    "kanode",
-   ""
+   ""
   ],
   [
    "kanora",
-   ""
+   ""
   ],
   [
    "kanota",
-   ""
+   ""
   ],
   [
    "kanosu",
-   ""
+   ""
   ],
   [
    "karede",
-   ""
+   ""
   ],
   [
    "karera",
-   ""
+   ""
   ],
   [
    "kareta",
-   ""
+   ""
   ],
   [
    "karesu",
-   ""
+   ""
+  ],
+  [
+   "karusde",
+   ""
+  ],
+  [
+   "karusra",
+   ""
+  ],
+  [
+   "karusta",
+   ""
+  ],
+  [
+   "karussu",
+   ""
   ],
   [
    "kisade",
-   ""
+   ""
   ],
   [
    "kisara",
-   ""
+   ""
   ],
   [
    "kisata",
-   ""
+   ""
   ],
   [
    "kisasu",
-   ""
+   ""
   ],
   [
    "mide",
@@ -699,19 +747,19 @@
   ],
   [
    "nede",
-   ""
+   ""
   ],
   [
    "nera",
-   ""
+   ""
   ],
   [
    "neta",
-   ""
+   ""
   ],
   [
    "nesu",
-   ""
+   ""
   ],
   [
    "oude",
@@ -728,6 +776,22 @@
   [
    "ousu",
    ""
+  ],
+  [
+   "rohisde",
+   ""
+  ],
+  [
+   "rohisra",
+   ""
+  ],
+  [
+   "rohista",
+   ""
+  ],
+  [
+   "rohissu",
+   ""
   ],
   [
    "shirde",
@@ -747,51 +811,67 @@
   ],
   [
    "tatede",
-   ""
+   ""
   ],
   [
    "tatera",
-   ""
+   ""
   ],
   [
    "tateta",
-   ""
+   ""
   ],
   [
    "tatesu",
-   ""
+   ""
   ],
   [
    "tode",
-   ""
+   ""
   ],
   [
    "tora",
-   ""
+   ""
   ],
   [
    "tota",
-   ""
+   ""
   ],
   [
    "tosu",
-   ""
+   ""
+  ],
+  [
+   "tohode",
+   ""
+  ],
+  [
+   "tohora",
+   ""
+  ],
+  [
+   "tohota",
+   ""
+  ],
+  [
+   "tohosu",
+   ""
   ],
   [
    "tsugede",
-   ""
+   ""
   ],
   [
    "tsugera",
-   ""
+   ""
   ],
   [
    "tsugeta",
-   ""
+   ""
   ],
   [
    "tsugesu",
-   ""
+   ""
   ],
   [
    "wade",
@@ -811,51 +891,51 @@
   ],
   [
    "yakade",
-   ""
+   ""
   ],
   [
    "yakara",
-   ""
+   ""
   ],
   [
    "yakata",
-   ""
+   ""
   ],
   [
    "yakasu",
-   ""
+   ""
   ],
   [
    "Kano ishio mita.",
-   "  ."
+   "  ."
   ],
   [
    "Ou kisa neta ke iita.",
-   "    ."
+   "    ."
   ],
   [
    "Ou kareo yaka hirasu ke tsugeta.",
-   "     ."
+   "     ."
   ],
   [
    "Wa kare neta ke shir.",
-   "    ."
+   "    ."
   ],
   [
    "Kisa ou yakao mi yoru ke iita.",
-   "      ."
+   "      ."
   ],
   [
    "Ou kisao kare harude yakao tateta ke tsugeta.",
-   "       ."
+   "       ."
   ],
   [
    "Ou kisa kare neta ke shirta ke iita.",
-   "       ."
+   "       ."
   ],
   [
    "Ou yaka furu deshi ke iita to kisa neta.",
-   "   d     ."
+   "   d     ."
   ],
   [
    "0",
@@ -891,7 +971,7 @@
   ],
   [
    "Year 59, the 3rd!",
-   " 59,  3d!"
+   " 59,  3d!"
   ],
   [
    "(q x) - 'zz'",

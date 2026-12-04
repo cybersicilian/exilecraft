@@ -159,10 +159,6 @@ def main() -> int:
         return 0
     out = a.out or ROOT / "docs/art/scripts" / s.slug
     font_id = write_all(spec, s, out, a.namespace)
-    if a.install and s.logo:
-        print("  ! not installed: the game's speller (exile-rules GeneratedScript) writes phonetic kinds only, "
-              "not logograms yet (#2217)")
-        return 1
     if a.install:
         for p in install(s, a.install, a.namespace):
             print(f"  installed {p.relative_to(ROOT) if p.is_relative_to(ROOT) else p}")

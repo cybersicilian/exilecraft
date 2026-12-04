@@ -2,9 +2,9 @@
  "script": {
   "name": "Vessan",
   "kind": "abjad",
-  "kind_why": "5 vowels, 31% of letters vowels",
+  "kind_why": "5 vowels, 32% of letters vowels",
   "style": "angular",
-  "style_why": "37% of consonants are stops (typical 30%): cut",
+  "style_why": "36% of consonants are stops (typical 30%): cut",
   "cell": 8,
   "weight": 1,
   "base": 10,
@@ -41,7 +41,7 @@
    }
   ],
   "affixes": {
-   "-ar": "U+E401",
+   "-ari": "U+E401",
    "-de": "U+E402"
   },
   "bands": {
@@ -87,10 +87,6 @@
     "char": "U+006D"
    },
    {
-    "key": "t",
-    "char": "U+0074"
-   },
-   {
     "key": "h",
     "char": "U+0068"
    },
@@ -101,6 +97,10 @@
    {
     "key": "l",
     "char": "U+006C"
+   },
+   {
+    "key": "t",
+    "char": "U+0074"
    },
    {
     "key": "v",
@@ -211,7 +211,7 @@
     "char": "U+0029"
    },
    {
-    "key": "-ar",
+    "key": "-ari",
     "char": "U+E401"
    },
    {
@@ -232,6 +232,10 @@
   [
    "gammal",
    "gmml"
+  ],
+  [
+   "halmak",
+   "hlmk"
   ],
   [
    "han",
@@ -282,7 +286,7 @@
    "vd"
   ],
   [
-   "byggar",
+   "byggari",
    "bygg"
   ],
   [
@@ -290,7 +294,7 @@
    "bygg"
   ],
   [
-   "ekar",
+   "ekari",
    "k"
   ],
   [
@@ -298,7 +302,7 @@
    "k"
   ],
   [
-   "gammalar",
+   "gammalari",
    "gmml"
   ],
   [
@@ -306,7 +310,15 @@
    "gmml"
   ],
   [
-   "hanar",
+   "halmakari",
+   "hlmk"
+  ],
+  [
+   "halmakde",
+   "hlmk"
+  ],
+  [
+   "hanari",
    "hn"
   ],
   [
@@ -314,7 +326,7 @@
    "hn"
   ],
   [
-   "hansar",
+   "hansari",
    "hns"
   ],
   [
@@ -322,15 +334,15 @@
    "hns"
   ],
   [
-   "iar",
-   "r"
+   "iari",
+   "r"
   ],
   [
    "ide",
    "d"
   ],
   [
-   "kungar",
+   "kungari",
    "kng"
   ],
   [
@@ -338,7 +350,7 @@
    "kng"
   ],
   [
-   "mangaar",
+   "mangaari",
    "mng"
   ],
   [
@@ -346,7 +358,7 @@
    "mng"
   ],
   [
-   "salar",
+   "salari",
    "sl"
   ],
   [
@@ -354,7 +366,7 @@
    "sl"
   ],
   [
-   "sear",
+   "seari",
    "s"
   ],
   [
@@ -362,7 +374,7 @@
    "s"
   ],
   [
-   "staar",
+   "staari",
    "st"
   ],
   [
@@ -370,7 +382,7 @@
    "st"
   ],
   [
-   "stenar",
+   "stenari",
    "stn"
   ],
   [
@@ -378,7 +390,7 @@
    "stn"
   ],
   [
-   "storar",
+   "storari",
    "str"
   ],
   [
@@ -386,7 +398,7 @@
    "str"
   ],
   [
-   "vagar",
+   "vagari",
    "vg"
   ],
   [
@@ -394,7 +406,7 @@
    "vg"
   ],
   [
-   "vidar",
+   "vidari",
    "vd"
   ],
   [
@@ -419,7 +431,7 @@
   ],
   [
    "Manga kungar sede stenen.",
-   "mng kng s stnn."
+   "mng kngr s stnn."
   ],
   [
    "Hans ek gammal.",
@@ -467,7 +479,7 @@
   ],
   [
    "Year 59, the 3rd!",
-   "y 59, th 3rd!"
+   "yr 59, th 3rd!"
   ],
   [
    "(q x) - 'zz'",
