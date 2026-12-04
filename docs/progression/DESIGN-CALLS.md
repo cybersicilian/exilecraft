@@ -6874,3 +6874,25 @@ Defaults taken:
    fills as its jet comes down (36 to 60 ticks), and goes if its stack never fires or cover stops its jet.
 5. **It stands braced through the barrage**, which is the window to hit it, and the waves and globs wait their turn.
 6. **About a fifth of on-band health** (0.55 of the slam) and 3 s of burning, as the plan's 20%.
+
+## The core factions (2026-12-03)
+
+Ian: "Let's talk who the core factions are in this world, perhaps, and perhaps they can inform questlines in addition
+to other content." Proposed four, each an answer to the Hollow Star; his cards (docs/factions.md):
+
+1. **The Artificers stay a dead order.** Ruins, logs, "A Measure of Bells" and the sealed Foundry; no living guild, no
+   capital. Nobody living owns the tech ladder: the Woken rebuild what the order left.
+2. **A living Vigil cult** is the fourth core faction, and a secret one: Maserrinth's successors hidden among
+   townsfolk, working toward the Stellar Cannon firing, which they hold is the end of the world. Found by letter and
+   rumour, never by a sign on the road.
+3. **Join all freely.** One character may join, climb and lead every core faction; a line costs only standing
+   elsewhere, by its own deeds.
+4. **Order lines: one authored beat per act band, the rest from the world.** Five bands; the Director's crisis sits in
+   the middle, cast from that world's ledger.
+
+Defaults taken (README rule 10; Ian can overrule any): the core three are the Crown (Settlers, Ashford: *hold*), the
+Starwatch (Aelaris: *chart*) and the Hollowed (Vrakgath: *take*), with the Vigil (*hide*); the draft beats and rank
+names in docs/factions.md; standing per character beside the town standing; the Hollowed stay locked to towns, while a
+character may swear to them by Illager kinship, the defector or a bargain; the cult took its name from the Starwatch's
+night watch and its cells meet in the Watch's chapels. Build: #2111 (beats), #2112 (factions as data), #2113, #2115,
+#2117 (the three lines), #2119 (the Vigil).
