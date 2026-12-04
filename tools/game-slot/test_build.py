@@ -16,6 +16,7 @@ SOON = 60  # seconds; a loaded Mac is slow
 
 GRADLEW = '''#!/bin/sh
 echo "$@" >> runs
+while [ -f hold ]; do sleep 0.05; done
 echo "owner $EXILE_BUILD_SLOT_OWNER"
 [ -f "$XDG_CACHE_HOME/exile-build-slots/held/$EXILE_BUILD_SLOT_OWNER" ] && echo "holds the slot"
 echo BUILD FAILED
@@ -63,9 +64,24 @@ class BuildTest(unittest.TestCase):
         (self.root / 'gradlew').write_text(GRADLEW)
         (self.root / 'gradlew').chmod(0o755)
         kept = {k: v for k, v in os.environ.items() if not k.startswith('EXILE_')}
-        self.env = {**kept, 'XDG_CACHE_HOME': str(self.tmp)}
+        self.env = {**kept, 'XDG_CACHE_HOME': str(self.tmp), 'EXILE_BUILD_GATHER': '0'}
         self.blocker = subprocess.Popen(['sleep', '600'])
         self.addCleanup(lambda: (self.blocker.kill(), self.blocker.wait()))
+        self.addCleanup(self.stop_runner)
+
+    def build_dir(self):
+        return next((self.tmp / 'exile-build-slots/rolling').iterdir())
+
+    def runner(self):
+        f = self.build_dir() / 'runner'
+        return int(f.read_text()) if f.exists() else None
+
+    def stop_runner(self):
+        (self.root / 'hold').unlink(missing_ok=True)
+        try:
+            os.kill(self.runner(), signal.SIGTERM)
+        except (StopIteration, FileNotFoundError, TypeError, ProcessLookupError):
+            pass
 
     def slot(self, *args):
         subprocess.run(['bash', HERE / 'build-slot.sh', *map(str, args)], cwd=self.root, env=self.env, check=True,
@@ -86,44 +102,74 @@ class BuildTest(unittest.TestCase):
             self.assertLess(time.time(), end, p.log.read_text())
             time.sleep(0.05)
 
+    def until(self, check):
+        end = time.time() + SOON
+        while not check():
+            self.assertLess(time.time(), end)
+            time.sleep(0.05)
+
     def runs(self):
         return (self.root / 'runs').read_text().splitlines()
 
-    def test_all_that_waits_is_one_build(self):
+    def test_all_that_waits_is_one_pass_of_one_build(self):
         self.slot('acquire', 'running', self.blocker.pid)
         a = self.ask('a', ':m:build')
-        self.says(a, 'waiting for another build in its checkout')
         b = self.ask('b', 'test', '--tests', 'X', below='mods/m')
         c = self.ask('c', ':n:build')
-        for p in (b, c):
-            self.says(p, f'folded into the next build here (pid {a.pid} leads it)')
+        for p in (a, b, c):
+            self.says(p, 'asked of the rolling build here')
+        runner = self.runner()
+        self.assertTrue(all(f'runner pid {runner})' in p.log.read_text() for p in (a, b, c)))
         self.assertFalse((self.root / 'runs').exists())
         self.slot('release', self.blocker.pid)
         for p in (a, b, c):
             self.assertEqual(p.wait(SOON), 3, p.log.read_text())
-            self.assertIn(f'owner {a.pid}\nholds the slot\nBUILD FAILED', p.log.read_text())
+            self.assertIn(f'owner {runner}\nholds the slot\nBUILD FAILED', p.log.read_text())
         self.assertEqual(len(self.runs()), 1)
         self.assertEqual(set(self.runs()[0].split()),
                          {'--console=plain', '--continue', ':m:build', ':m:test', ':n:build'})
+        self.until(lambda: self.runner() is None)
         self.assertEqual(list((self.tmp / 'exile-build-slots/held').iterdir()), [])
 
-    def test_a_request_after_the_start_gets_the_build_after(self):
-        for _ in range(2):
-            self.assertEqual(self.ask('a', ':m:build').wait(SOON), 3)
-        self.assertEqual(len(self.runs()), 2)
+    def test_what_comes_in_during_a_pass_rolls_into_the_next(self):
+        (self.root / 'hold').touch()
+        a = self.ask('a', ':m:build')
+        self.until(lambda: (self.root / 'runs').exists())
+        runner = self.runner()
+        b = self.ask('b', ':n:build')
+        c = self.ask('c', ':m:build')
+        for p in (b, c):
+            self.says(p, f'runner pid {runner})')
+        (self.root / 'hold').unlink()
+        for p in (a, b, c):
+            self.assertEqual(p.wait(SOON), 3, p.log.read_text())
+        self.assertEqual(self.runs(), ['--console=plain --continue :m:build',
+                                       '--console=plain --continue :n:build :m:build'])
+        self.until(lambda: self.runner() is None)
 
-    def test_when_the_leader_dies_another_leads_without_it(self):
+    def test_a_caller_that_goes_does_not_stop_the_build(self):
         self.slot('acquire', 'running', self.blocker.pid)
         a = self.ask('a', ':m:build')
-        self.says(a, 'waiting for another build in its checkout')
         b = self.ask('b', ':n:build')
-        self.says(b, 'folded into')
-        a.send_signal(signal.SIGTERM)
-        self.assertEqual(a.wait(SOON), 143)
-        self.says(b, 'waiting for another build in its checkout')
+        for p in (a, b):
+            self.says(p, 'asked of the rolling build here')
+        a.terminate()
+        a.wait(SOON)
         self.slot('release', self.blocker.pid)
         self.assertEqual(b.wait(SOON), 3)
         self.assertEqual(self.runs(), ['--console=plain --continue :n:build'])
+
+    def test_when_the_runner_dies_a_caller_starts_another(self):
+        self.slot('acquire', 'running', self.blocker.pid)
+        a = self.ask('a', ':m:build')
+        self.says(a, 'asked of the rolling build here')
+        first = self.runner()
+        os.kill(first, signal.SIGTERM)
+        self.says(a, 'the runner stopped before running this; asked again')
+        self.assertNotEqual(self.runner(), first)
+        self.slot('release', self.blocker.pid)
+        self.assertEqual(a.wait(SOON), 3, a.log.read_text())
+        self.assertEqual(self.runs(), ['--console=plain --continue :m:build'])
 
 
 if __name__ == '__main__':
