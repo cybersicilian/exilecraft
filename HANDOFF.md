@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-03 17:08 MST, by local-agent-mode-eng-journal: Own boss projectiles (Ian, 2026-12-03: "every boss that fires projectiles needs its own projectiles"), 66770212 + ccaf4716: boss/BossShot (ThrowableProjectile + GeckoLib entity, model named for its entity type, looping… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-03 17:11 MST, by local-agent-mode-eng-journal: The Slag Regent and the Splinter Matriarch throw their own particles (#2061), 864be882. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
