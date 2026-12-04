@@ -7236,3 +7236,20 @@ Defaults:
   still while the game is off.
 - 60 days of prices are kept.
 - The market and wages are first come, first served, person by person.
+
+## Knapping forgives as whittling does (2026-12-04, Ian's call)
+
+Ian: "Knapping should be as forgiving as whittling". A strike into the head used to ruin the stone on the first
+wrong chip; a knife cut into a whittled piece only nicks it. Knapping now takes whittling's rule as it stands:
+
+1. **A strike inside the head nicks it.** The chip is gone and the head stays on its way. The stone breaks at the
+   third nick (`KnapGrid.BREAK_AT`), which is `CarveGrid.SPLIT_AT`, so the two can't drift apart.
+2. **The finished head is graded by its nicks**, by whittling's own table (`CarveGrid.grade`): clean is Superior (a
+   masterwork chance at high Smithing), one nick Plain, two Rough. Without the grade a careless knap would cost
+   nothing and knapping would forgive more than whittling. The head reads "Plain, knapped by …" (`Craft.KNAPPED`);
+   one stamp (`Medium.stamp`) grades knapped, whittled and carved parts alike.
+3. **Cycling heads** offers any head with fewer than three of its chips knocked off, so a nicked stone can still
+   turn to another head.
+
+By default: a knapped head records no missing pixels the way a whittled one does (`Carved`), because the 8x8 chip
+grid is not the item's sprite. The grade is its record.

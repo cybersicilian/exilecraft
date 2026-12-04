@@ -5,7 +5,7 @@ import java.util.Optional;
 
 /** How a hand-made part was made, for its tooltip ("Fine, whittled by Ian") and the skill it trains. */
 public enum Craft {
-    FORGED, WHITTLED, CARVED;
+    FORGED, WHITTLED, CARVED, KNAPPED;
 
     public String id() {
         return name().toLowerCase(Locale.ROOT);
