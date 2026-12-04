@@ -3,7 +3,7 @@ package com.cybersicilian.exile_frontier.boss;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
-import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -18,8 +18,8 @@ import org.jetbrains.annotations.Nullable;
  * Helicopter fireworks a boss flings: small rotors that leap up whirling, each chase a player at a hover, and burst on a
  * fuse. While one flies, a ring on the floor under it shows what its burst will hit; for the last {@code hold} ticks it
  * stops and the ring fills, so a player who keeps moving and then walks out of a full ring is never hit. The Foundry
- * Keeper's Whirligigs are these (docs/bosses/06 § Attacks); they are drawn in server particles, with no entity or
- * model, so they cost nothing to the client and nothing can hit them. The boss calls {@link #fling}, then
+ * Keeper's Whirligigs are these (docs/bosses/06 § Attacks); they are drawn in the boss's own server particles
+ * ({@link Look}), with no entity or model, so they cost nothing to the client and nothing can hit them. The boss calls {@link #fling}, then
  * {@link #tick} every server tick, and hurts whoever {@link #covers} each burst point it gets back.
  */
 public final class Whirligigs {
@@ -30,6 +30,14 @@ public final class Whirligigs {
     private static final float SPIN = 0.7F;
     /** How far above and below the floor a body counts as under a burst. */
     private static final double BURST_HEIGHT = 3.5;
+
+    /**
+     * The boss's own particles a rotor is drawn in: its blades' fire, its hub, the sparks it sheds and bursts into, the
+     * ring on the floor under it, and its burst's flash.
+     */
+    public record Look(ParticleOptions blade, ParticleOptions hub, ParticleOptions sparks, ParticleOptions ring,
+            ParticleOptions flash) {
+    }
 
     private static final class Rotor {
         Vec3 at;
@@ -50,6 +58,7 @@ public final class Whirligigs {
     private final int fuse;
     private final int hold;
     private final double radius;
+    private final Look look;
 
     /**
      * @param hover the height above the floor a rotor flies at, in blocks
@@ -57,13 +66,15 @@ public final class Whirligigs {
      * @param fuse ticks from its fling to its burst
      * @param hold the last ticks of its fuse, when it stops and its ring fills
      * @param radius how far from the point under it its burst hits, in blocks
+     * @param look the particles it is drawn in
      */
-    public Whirligigs(double hover, double speed, int fuse, int hold, double radius) {
+    public Whirligigs(double hover, double speed, int fuse, int hold, double radius, Look look) {
         this.hover = hover;
         this.speed = speed;
         this.fuse = fuse;
         this.hold = hold;
         this.radius = radius;
+        this.look = look;
     }
 
     /**
@@ -147,16 +158,16 @@ public final class Whirligigs {
         double spin = r.age * SPIN;
         for (int blade = 0; blade < 2; blade++) {
             double a = spin + blade * Math.PI;
-            level.sendParticles(ParticleTypes.FLAME, r.at.x + Math.cos(a) * BLADE, r.at.y, r.at.z + Math.sin(a) * BLADE,
+            level.sendParticles(look.blade(), r.at.x + Math.cos(a) * BLADE, r.at.y, r.at.z + Math.sin(a) * BLADE,
                     1, 0.0, 0.0, 0.0, 0.0);
         }
-        level.sendParticles(ParticleTypes.ELECTRIC_SPARK, r.at.x, r.at.y, r.at.z, 1, 0.05, 0.05, 0.05, 0.0);
+        level.sendParticles(look.hub(), r.at.x, r.at.y, r.at.z, 1, 0.05, 0.05, 0.05, 0.0);
         if (r.age % 2 == 0) {
-            level.sendParticles(ParticleTypes.FIREWORK, r.at.x, r.at.y - 0.1, r.at.z, 0, 0.0, -1.0, 0.0, 0.15);
+            level.sendParticles(look.sparks(), r.at.x, r.at.y - 0.1, r.at.z, 0, 0.0, -1.0, 0.0, 0.15);
         }
         if (r.age > CLIMB && r.age % 3 == 0) {
             double filling = Math.max(0.0, (r.age - (fuse - hold)) / (double) hold);
-            new GroundMark(ground, radius, ParticleTypes.SMALL_FLAME).draw(level, filling);
+            new GroundMark(ground, radius, look.ring()).draw(level, filling);
         }
         if (r.age == 1) {
             level.playSound(null, r.at.x, r.at.y, r.at.z, SoundEvents.FIREWORK_ROCKET_LAUNCH, SoundSource.HOSTILE,
@@ -170,9 +181,9 @@ public final class Whirligigs {
     }
 
     private void burst(ServerLevel level, Vec3 at) {
-        level.sendParticles(ParticleTypes.FIREWORK, at.x, at.y, at.z, 40, 0.2, 0.2, 0.2, 0.25);
-        level.sendParticles(ParticleTypes.FLAME, at.x, at.y, at.z, 16, 0.6, 0.4, 0.6, 0.06);
-        level.sendParticles(ParticleTypes.EXPLOSION, at.x, at.y, at.z, 1, 0.0, 0.0, 0.0, 0.0);
+        level.sendParticles(look.sparks(), at.x, at.y, at.z, 40, 0.2, 0.2, 0.2, 0.25);
+        level.sendParticles(look.blade(), at.x, at.y, at.z, 16, 0.6, 0.4, 0.6, 0.06);
+        level.sendParticles(look.flash(), at.x, at.y, at.z, 1, 0.0, 0.0, 0.0, 0.0);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.FIREWORK_ROCKET_LARGE_BLAST, SoundSource.HOSTILE, 2.5F, 0.9F);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.FIREWORK_ROCKET_TWINKLE, SoundSource.HOSTILE, 1.5F, 1.0F);
     }

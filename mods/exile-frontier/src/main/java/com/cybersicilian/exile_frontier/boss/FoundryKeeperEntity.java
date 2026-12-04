@@ -3,6 +3,7 @@ package com.cybersicilian.exile_frontier.boss;
 import com.cybersicilian.exile.rules.boss.ThermalShock;
 import com.cybersicilian.exile_commons.world.TownspersonEntity;
 import com.cybersicilian.exile_frontier.ExileFrontier;
+import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
 import com.cybersicilian.exile_frontier.boss.parts.BossPartEntity;
 import com.cybersicilian.exile_frontier.boss.parts.BossParts;
 import com.cybersicilian.exile_frontier.boss.parts.PartedBoss;
@@ -125,6 +126,8 @@ public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
     private static final int SUMMON_TICKS = 137;
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("animation.foundry_keeper.idle");
     private static final RawAnimation WALK = RawAnimation.begin().thenLoop("animation.foundry_keeper.walk");
+    /** Its own particles, the caster's matter (boss_particles/foundry_keeper.json; #2061). */
+    static final BossParticles.Set FX = BossParticles.of("foundry_keeper");
     /** The heat meter, synced for its iron's glow and the molten glow (FoundryKeeperGeoModel). */
     private static final EntityDataAccessor<Integer> HEAT =
             SynchedEntityData.defineId(FoundryKeeperEntity.class, EntityDataSerializers.INT);
@@ -173,11 +176,11 @@ public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
         if (!(level() instanceof ServerLevel level)) return;
         switch (zone) {
             case "cradle" -> {
-                level.sendParticles(ParticleTypes.LAVA, at.x, at.y, at.z, 14, 0.4, 0.3, 0.4, 0.0);
+                level.sendParticles(FX.get("spatter"), at.x, at.y, at.z, 14, 0.4, 0.3, 0.4, 0.15);
                 level.playSound(null, at.x, at.y, at.z, SoundEvents.LAVA_POP, getSoundSource(), 2.0F, 0.6F);
             }
-            case "left_tongs" -> level.sendParticles(ParticleTypes.FLAME, at.x, at.y, at.z, 12, 0.3, 0.3, 0.3, 0.02);
-            default -> level.sendParticles(ParticleTypes.LARGE_SMOKE, at.x, at.y, at.z, 10, 0.3, 0.3, 0.3, 0.02);
+            case "left_tongs" -> level.sendParticles(FX.get("spark"), at.x, at.y, at.z, 16, 0.3, 0.3, 0.3, 0.2);
+            default -> level.sendParticles(FX.get("soot"), at.x, at.y, at.z, 10, 0.3, 0.3, 0.3, 0.02);
         }
     }
     // End of Parts.
@@ -254,7 +257,7 @@ public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
         if (heat.stands() || windingUp() || ranged.burning()) {
             return false; // staggered, planted, mid-blow or burning: it swings at nobody
         }
-        GroundArc arc = new GroundArc(position(), yBodyRot, CLAP_INNER, CLAP_OUTER, CLAP_HALF_ANGLE, ParticleTypes.FLAME);
+        GroundArc arc = new GroundArc(position(), yBodyRot, CLAP_INNER, CLAP_OUTER, CLAP_HALF_ANGLE, FX.get("mark"));
         cue(CLAP_CUE);
         windup(CLAP_IMPACT, arc, () -> clapLands(arc));
         return true;
@@ -277,7 +280,7 @@ public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
             }
         }
         Vec3 meet = arc.centre().add(Vec3.directionFromRotation(0.0F, arc.yaw()).scale((CLAP_INNER + CLAP_OUTER) / 2.0));
-        level.sendParticles(ParticleTypes.CRIT, meet.x, meet.y + 1.2, meet.z, 20, 0.4, 0.3, 0.4, 0.3);
+        level.sendParticles(FX.get("spark"), meet.x, meet.y + 1.2, meet.z, 20, 0.4, 0.3, 0.4, 0.3);
         playSound(SoundEvents.ANVIL_LAND, 2.5F, 1.6F); // the jaws meet with a ringing clang
     }
 
@@ -373,14 +376,14 @@ public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
             setPhase(2);
             cue(STAMP_CUE);
             playSound(SoundEvents.ANVIL_USE, 3.0F, 0.4F);
-            level.sendParticles(ParticleTypes.LAVA, getX(), getY() + 2, getZ(), 30, 1, 1, 1, 0.1);
+            level.sendParticles(FX.get("spatter"), getX(), getY() + 2, getZ(), 30, 1, 1, 1, 0.15);
         }
         if (phase() == 2 && getHealth() <= getMaxHealth() / 4.0F && Resonance.dissonant(level.getServer())) {
             // The third phase: the crucible cracks and it pours in crosses.
             setPhase(3);
             cue(STAMP_CUE);
             playSound(SoundEvents.ANVIL_DESTROY, 3.0F, 0.5F);
-            level.sendParticles(ParticleTypes.LAVA, getX(), getY() + 2, getZ(), 50, 1.5, 1, 1.5, 0.15);
+            level.sendParticles(FX.get("spatter"), getX(), getY() + 2, getZ(), 50, 1.5, 1, 1.5, 0.2);
         }
         if (Resonance.hollow(level.getServer())) {
             learn(level, target);
@@ -406,7 +409,7 @@ public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
         }
         if (!pourLine.isEmpty() && pourTimer < period && pourTimer % 4 == 0) {
             for (Vec3 p : pourLine) {
-                level.sendParticles(ParticleTypes.FLAME, p.x, p.y + 0.1, p.z, 1, 0.2, 0.0, 0.2, 0.0);
+                level.sendParticles(FX.get("mark"), p.x, p.y + 0.05, p.z, 1, 0.2, 0.0, 0.2, 0.0);
             }
         }
         if (pourTimer >= period) {
@@ -436,7 +439,7 @@ public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
                 double progress = heat.stateTicks() / (double) ThermalShock.BLOWOUT_TELL;
                 for (int i = 0; i < BLOWOUT_LINES; i++) {
                     new GroundLane(position(), position().add(blowoutLine(i).scale(BLOWOUT_LENGTH)), BLOWOUT_HALF_WIDTH,
-                            ParticleTypes.ELECTRIC_SPARK).draw(level, progress);
+                            FX.get("mark")).draw(level, progress);
                 }
             }
             if (heat.stateTicks() % 10 == 0) {
@@ -444,15 +447,15 @@ public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
             }
         } else if (heat.whiteHot()) {
             if (tickCount % 3 == 0) {
-                level.sendParticles(ParticleTypes.END_ROD, getX(), getY() + 2.5, getZ(), 2, 0.6, 0.6, 0.6, 0.02);
+                level.sendParticles(FX.get("glint"), getX(), getY() + 2.5, getZ(), 2, 0.6, 0.6, 0.6, 0.02);
             }
             if (tickCount % 40 == 0) {
                 playSound(SoundEvents.NOTE_BLOCK_FLUTE.value(), 2.0F, 1.8F); // the kettle whistle
             }
         } else if (heat.quenchable() && tickCount % 6 == 0) {
-            level.sendParticles(ParticleTypes.FLAME, getX(), getY() + 2.0, getZ(), 3, 0.5, 0.8, 0.5, 0.01);
+            level.sendParticles(FX.get("flare"), getX(), getY() + 2.0, getZ(), 3, 0.5, 0.8, 0.5, 0.01);
         } else if (heat.state() == ThermalShock.State.BRITTLE && tickCount % 10 == 0) {
-            level.sendParticles(ParticleTypes.SMOKE, getX(), getY() + 2.0, getZ(), 4, 0.5, 0.8, 0.5, 0.01);
+            level.sendParticles(FX.get("soot"), getX(), getY() + 2.0, getZ(), 4, 0.5, 0.8, 0.5, 0.01);
         }
     }
 
@@ -475,7 +478,7 @@ public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
         switch (event) {
             case WHITE_HOT -> {
                 playSound(SoundEvents.FIRECHARGE_USE, 3.0F, 0.6F);
-                level.sendParticles(ParticleTypes.END_ROD, getX(), getY() + 2, getZ(), 30, 1, 1, 1, 0.05);
+                level.sendParticles(FX.get("glint"), getX(), getY() + 2, getZ(), 30, 1, 1, 1, 0.05);
             }
             case BLOWOUT_TELL -> {
                 pourLine.clear();
@@ -486,7 +489,7 @@ public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
             case BLOWOUT -> blowout(level);
             case STEAMED -> {
                 playSound(SoundEvents.FIRE_EXTINGUISH, 2.0F, 1.0F);
-                level.sendParticles(ParticleTypes.CLOUD, getX(), getY() + 1.5, getZ(), 15, 0.6, 1.0, 0.6, 0.02);
+                level.sendParticles(FX.get("steam"), getX(), getY() + 1.5, getZ(), 15, 0.6, 1.0, 0.6, 0.02);
             }
             case QUENCHED -> {
                 // A crack like a bell: the iron goes from white heat to cold all at once.
@@ -495,7 +498,7 @@ public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
                 finisher().free(); // its verb lets go of anyone in its tongs (docs/bosses/finishers.md)
                 playSound(SoundEvents.FIRE_EXTINGUISH, 4.0F, 0.6F);
                 playSound(SoundEvents.ANVIL_DESTROY, 3.0F, 0.6F);
-                level.sendParticles(ParticleTypes.CLOUD, getX(), getY() + 1.5, getZ(), 80, 1.5, 1.5, 1.5, 0.05);
+                level.sendParticles(FX.get("steam"), getX(), getY() + 1.5, getZ(), 80, 1.5, 1.5, 1.5, 0.05);
             }
             case BRITTLE -> playSound(SoundEvents.IRON_GOLEM_DAMAGE, 2.0F, 0.5F);
             default -> {
@@ -513,9 +516,9 @@ public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
         for (int i = 0; i < BLOWOUT_LINES; i++) {
             Vec3 along = blowoutLine(i);
             for (double d = 0.5; d <= BLOWOUT_LENGTH; d += 0.75) {
-                level.sendParticles(ParticleTypes.LAVA, from.x + along.x * d, from.y + 0.2, from.z + along.z * d,
-                        2, 0.15, 0.1, 0.15, 0.0);
-                level.sendParticles(ParticleTypes.FLAME, from.x + along.x * d, from.y + 0.3, from.z + along.z * d,
+                level.sendParticles(FX.get("spatter"), from.x + along.x * d, from.y + 0.2, from.z + along.z * d,
+                        2, 0.15, 0.1, 0.15, 0.1);
+                level.sendParticles(FX.get("flare"), from.x + along.x * d, from.y + 0.3, from.z + along.z * d,
                         2, 0.2, 0.3, 0.2, 0.02);
             }
         }
@@ -576,7 +579,7 @@ public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
         onHeat(level, heat.pour(ThermalShock.POUR_HEAT));
         float damage = phase() == 1 ? 9.0F : 12.0F; // the third phase adds lines, not damage
         for (Vec3 p : pourLine) {
-            level.sendParticles(ParticleTypes.LAVA, p.x, p.y + 0.2, p.z, 2, 0.2, 0.0, 0.2, 0.0);
+            level.sendParticles(FX.get("spatter"), p.x, p.y + 0.2, p.z, 3, 0.2, 0.0, 0.2, 0.12);
             for (Player player : level.getEntitiesOfClass(Player.class, new AABB(p, p).inflate(0.9, 1.0, 0.9),
                     pl -> !pl.isCreative() && !pl.isSpectator())) {
                 if (player.invulnerableTime == 0) {
@@ -672,6 +675,7 @@ public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
             server.getEntitiesOfClass(TownspersonEntity.class, getBoundingBox().inflate(64.0),
                     r -> r.isBound() && r.residentId().map(id -> id.toString().equals(BoundCaptives.ARCHIVIST)).orElse(false))
                     .forEach(r -> {
+                        // The captive's own going, not the Keeper's matter: vanilla's poof.
                         server.sendParticles(ParticleTypes.CLOUD, r.getX(), r.getY() + 1, r.getZ(), 20, 0.3, 0.5, 0.3, 0.02);
                         r.discard();
                     });

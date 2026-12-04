@@ -1,6 +1,6 @@
 package com.cybersicilian.exile_frontier.boss;
 
-import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
@@ -14,10 +14,15 @@ import org.jetbrains.annotations.Nullable;
  * An aimed jet of flame from a boss's limb, as a flamethrower plays: it burns for a set time down a lane along its
  * facing, turns after its target at most {@code turnRate} degrees a tick (so a player who circles faster than that
  * outruns it), and stops at the first block in its way, so a block between you and it is cover. The Foundry Keeper's
- * Mould Torch is one (docs/bosses/06 § Attacks); any boss with a nozzle can hold one. Server side: the boss lights it
- * after its wind-up, ticks it, turns itself to {@link #yaw()} and hurts whoever {@link #covers} says.
+ * Mould Torch is one (docs/bosses/06 § Attacks); any boss with a nozzle can hold one, drawn in its own particles
+ * ({@link Look}). Server side: the boss lights it after its wind-up, ticks it, turns itself to {@link #yaw()} and hurts
+ * whoever {@link #covers} says.
  */
 public final class FlameJet {
+    /** The boss's own particles a jet is drawn in: its flame, the smoke where it stops, and the spatter it throws. */
+    public record Look(ParticleOptions flame, ParticleOptions smoke, ParticleOptions spatter) {
+    }
+
     /** How far either side of its line, above its floor and below it, a body counts as in the jet. */
     private static final double ABOVE = 2.5;
     private static final double BELOW = 1.0;
@@ -29,6 +34,7 @@ public final class FlameJet {
     private final double length;
     private final double halfWidth;
     private final float turnRate;
+    private final Look look;
     private float yaw;
     private int left;
 
@@ -36,11 +42,13 @@ public final class FlameJet {
      * @param length its longest reach, in blocks
      * @param halfWidth how far either side of its line it burns, in blocks
      * @param turnRate the most it turns after its target in a tick, in degrees
+     * @param look the particles it is drawn in
      */
-    public FlameJet(double length, double halfWidth, float turnRate) {
+    public FlameJet(double length, double halfWidth, float turnRate, Look look) {
         this.length = length;
         this.halfWidth = halfWidth;
         this.turnRate = turnRate;
+        this.look = look;
     }
 
     /** Lights it facing {@code yaw} (Minecraft's yRot, degrees) for {@code ticks}. */
@@ -113,20 +121,20 @@ public final class FlameJet {
         for (double d = 0.3; d <= reach; d += SPACING) {
             double spread = 0.05 + d * 0.05;
             double y = nozzle.y - drop * d / length;
-            level.sendParticles(ParticleTypes.FLAME, nozzle.x + along.x * d, y, nozzle.z + along.z * d,
+            level.sendParticles(look.flame(), nozzle.x + along.x * d, y, nozzle.z + along.z * d,
                     2, spread, spread * 0.6, spread, 0.01);
         }
         // A few fast tongues near the nozzle, thrown down the jet, so it reads as a stream and not a row.
         for (int i = 0; i < 3; i++) {
-            level.sendParticles(ParticleTypes.FLAME, nozzle.x, nozzle.y, nozzle.z, 0,
+            level.sendParticles(look.flame(), nozzle.x, nozzle.y, nozzle.z, 0,
                     along.x, -drop / length, along.z, 0.45 + 0.1 * i);
         }
         if (level.getGameTime() % 4 == 0) {
             double y = nozzle.y - drop * reach / length;
-            level.sendParticles(ParticleTypes.LARGE_SMOKE, nozzle.x + along.x * reach, y, nozzle.z + along.z * reach,
+            level.sendParticles(look.smoke(), nozzle.x + along.x * reach, y, nozzle.z + along.z * reach,
                     2, 0.3, 0.2, 0.3, 0.01);
-            level.sendParticles(ParticleTypes.LAVA, nozzle.x + along.x * reach, y, nozzle.z + along.z * reach,
-                    1, 0.3, 0.1, 0.3, 0.0);
+            level.sendParticles(look.spatter(), nozzle.x + along.x * reach, y, nozzle.z + along.z * reach,
+                    2, 0.3, 0.1, 0.3, 0.12);
         }
     }
 }

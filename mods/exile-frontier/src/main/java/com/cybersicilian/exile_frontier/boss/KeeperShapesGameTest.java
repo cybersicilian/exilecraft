@@ -4,7 +4,6 @@ import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import net.minecraft.core.BlockPos;
 import java.util.List;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.phys.Vec3;
@@ -27,7 +26,7 @@ public final class KeeperShapesGameTest {
     public static void keeperClapSparesTheHug(GameTestHelper helper) {
         // Facing yaw 0, ahead is +z.
         GroundArc arc = new GroundArc(Vec3.ZERO, 0.0F, FoundryKeeperEntity.CLAP_INNER, FoundryKeeperEntity.CLAP_OUTER,
-                FoundryKeeperEntity.CLAP_HALF_ANGLE, ParticleTypes.FLAME);
+                FoundryKeeperEntity.CLAP_HALF_ANGLE, FoundryKeeperEntity.FX.get("mark"));
         helper.assertTrue(arc.contains(new Vec3(0.0, 0.0, 3.0)), "a player 3 ahead was not in the clap");
         helper.assertTrue(arc.contains(new Vec3(2.4, 0.0, 1.4)), "a player 60 degrees off its facing was not in the clap");
         helper.assertFalse(arc.contains(new Vec3(0.0, 0.0, 1.5)), "a player hugging it was in the clap");
@@ -56,7 +55,7 @@ public final class KeeperShapesGameTest {
 
     @GameTest(template = "empty", timeoutTicks = 20, batch = "boss_keeper_shapes")
     public static void keeperTorchTurnsSlowerThanAWalk(GameTestHelper helper) {
-        FlameJet jet = new FlameJet(KeeperRanged.TORCH_LENGTH, KeeperRanged.TORCH_HALF_WIDTH, KeeperRanged.TORCH_TURN);
+        FlameJet jet = KeeperRanged.mouldTorch();
         jet.light(0.0F, 50); // facing +z
         double reach = KeeperRanged.TORCH_LENGTH;
         helper.assertTrue(jet.covers(Vec3.ZERO, reach, new Vec3(0.0, 0.0, 5.0)), "a player on the jet's line was spared");
@@ -75,8 +74,7 @@ public final class KeeperShapesGameTest {
 
     @GameTest(template = "empty", timeoutTicks = 120, batch = "boss_keeper_shapes")
     public static void keeperWhirligigBurstRing(GameTestHelper helper) {
-        Whirligigs rotors = new Whirligigs(KeeperRanged.WHIRL_HOVER, KeeperRanged.WHIRL_SPEED, KeeperRanged.WHIRL_FUSE,
-                KeeperRanged.WHIRL_HOLD, KeeperRanged.WHIRL_RADIUS);
+        Whirligigs rotors = KeeperRanged.whirligigs();
         Vec3 ground = Vec3.ZERO;
         helper.assertTrue(rotors.covers(ground, new Vec3(1.9, 0.0, 0.0)), "a player in the ring was spared");
         helper.assertFalse(rotors.covers(ground, new Vec3(2.5, 0.0, 0.0)), "a player outside the ring was hit");

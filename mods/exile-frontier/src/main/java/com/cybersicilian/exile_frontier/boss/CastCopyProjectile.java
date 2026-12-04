@@ -1,7 +1,6 @@
 package com.cybersicilian.exile_frontier.boss;
 
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -52,7 +51,7 @@ public class CastCopyProjectile extends ThrowableItemProjectile {
     protected void onHit(HitResult hit) {
         super.onHit(hit);
         if (level() instanceof ServerLevel server) {
-            server.sendParticles(ParticleTypes.LAVA, getX(), getY(), getZ(), 6, 0.2, 0.2, 0.2, 0.0);
+            server.sendParticles(FoundryKeeperEntity.FX.get("spatter"), getX(), getY(), getZ(), 8, 0.2, 0.2, 0.2, 0.15);
             discard();
         }
     }

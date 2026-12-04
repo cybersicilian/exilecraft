@@ -99,6 +99,15 @@ the Dissonant third phase; everything cools out over the 2 s death clip.
 - **Mould Torch and Whirligigs** (`KeeperRanged`, on the shared `FlameJet` and `Whirligigs`): numbers as in Attacks.
   The rotors are server particles; the nozzle (`right_nozzle`) sits inside the right forearm until the clip slides it
   out.
+- **Its own particles** (#2061; README § Building a boss's look, step 4): the caster's matter, never vanilla's
+  stand-ins and never the Regent's slag. `boss_particles/foundry_keeper.json`, sprites hand-pixeled in
+  `boss_drafts/foundry_keeper.particles.txt`: `spatter` (clean molten iron beads that pop off the crucible and cool from
+  white to dull red; they took lava's and falling lava's places), `flare` (the crucible's pale-gold flame), `torch` (the
+  Mould Torch's jet: a blue-white core that billows yellow and tears orange), `spark` (forked iron sparks: the clap,
+  the tongs breaking), `glint` (white heat off its skin), `soot` (black foundry smoke), `steam` (the quench), `star` and
+  `burst` (the Whirligigs' gold stars and their burst), and `mark`, the floor's heat under every ground tell, flat, lit
+  and seen far off and at the fewest particles. `FlameJet` and `Whirligigs` take their particles as a `Look`, so another
+  boss draws them in its own. Only the freed Archivist's poof stays vanilla: that is his going, not the Keeper's matter.
 - **Parts** (`boss/parts`, #890): the mask (`head` zone, weak 1.25); the crucible behind its copper cradle (0.7 until
   the `cradle` zone breaks at 6%, chipping copper, then 1.5 into the bare pot); the left tongs (5%, ending the cast
   throws). Cracks: `foundry_keeper_cracks.png`.

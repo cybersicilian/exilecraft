@@ -1,9 +1,9 @@
 package com.cybersicilian.exile_frontier.boss;
 
 import com.cybersicilian.exile.rules.boss.ThermalShock;
+import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
@@ -56,13 +56,27 @@ final class KeeperRanged {
     private static final String WHIRL_CLIP = "whirligig";
 
     private final FoundryKeeperEntity keeper;
-    private final FlameJet torch = new FlameJet(TORCH_LENGTH, TORCH_HALF_WIDTH, TORCH_TURN);
-    private final Whirligigs whirligigs = new Whirligigs(WHIRL_HOVER, WHIRL_SPEED, WHIRL_FUSE, WHIRL_HOLD, WHIRL_RADIUS);
+    private final FlameJet torch = mouldTorch();
+    private final Whirligigs whirligigs = whirligigs();
     private int torchTimer;
     private int whirlTimer;
 
     KeeperRanged(FoundryKeeperEntity keeper) {
         this.keeper = keeper;
+    }
+
+    /** The Mould Torch's jet, in the Keeper's own particles: a blue-white torch flame, soot and molten spatter. */
+    static FlameJet mouldTorch() {
+        BossParticles.Set fx = FoundryKeeperEntity.FX;
+        return new FlameJet(TORCH_LENGTH, TORCH_HALF_WIDTH, TORCH_TURN,
+                new FlameJet.Look(fx.get("torch"), fx.get("soot"), fx.get("spatter")));
+    }
+
+    /** The Whirligigs, in the Keeper's own particles: flame blades, an iron-spark hub, gold stars and a gold burst. */
+    static Whirligigs whirligigs() {
+        BossParticles.Set fx = FoundryKeeperEntity.FX;
+        return new Whirligigs(WHIRL_HOVER, WHIRL_SPEED, WHIRL_FUSE, WHIRL_HOLD, WHIRL_RADIUS,
+                new Whirligigs.Look(fx.get("flare"), fx.get("spark"), fx.get("star"), fx.get("mark"), fx.get("burst")));
     }
 
     /** Whether the torch is burning: it stands, swings at nobody and holds its pours. */
@@ -98,7 +112,7 @@ final class KeeperRanged {
         face(yaw);
         Vec3 from = floorUnderNozzle(yaw);
         GroundLane lane = new GroundLane(from, from.add(Vec3.directionFromRotation(0.0F, yaw).scale(TORCH_LENGTH)),
-                TORCH_HALF_WIDTH, ParticleTypes.FLAME);
+                TORCH_HALF_WIDTH, FoundryKeeperEntity.FX.get("mark"));
         keeper.cue(FoundryKeeperEntity.TORCH_CUE);
         keeper.windup(TORCH_IGNITE, lane, () -> {
             ThermalShock heat = keeper.heat();
@@ -141,7 +155,7 @@ final class KeeperRanged {
         torch.douse();
         keeper.playSound(SoundEvents.FIRE_EXTINGUISH, 2.0F, 1.2F);
         Vec3 at = floorUnderNozzle(torch.yaw()).add(0.0, TORCH_NOZZLE_HEIGHT, 0.0);
-        level.sendParticles(ParticleTypes.CLOUD, at.x, at.y, at.z, 8, 0.2, 0.2, 0.2, 0.02);
+        level.sendParticles(FoundryKeeperEntity.FX.get("steam"), at.x, at.y, at.z, 8, 0.2, 0.2, 0.2, 0.02);
     }
 
     private void face(float yaw) {
