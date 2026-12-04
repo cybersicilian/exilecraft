@@ -111,7 +111,9 @@ def tong_tracks() -> dict:
 # The arm and body, as key poses (rotations as tools/textures/geo_preview.py draws them: -X swings a hanging arm
 # forward). The arm aims level with the torso, which leans in 14 degrees all through the strikes, so the fist runs
 # down a line falling about 14 degrees: a jab meets a head at 5 blocks, the bonk a chest at 8.
-BRACED = {"left_leg": [-20, 0, 0], "left_shin": [22, 0, 0], "right_leg": [12, 0, 0], "right_shin": [8, 0, 0]}
+# The back (right) foot is turned so its toe stands level with the front sole: both feet bear the weight.
+BRACED = {"left_leg": [-20, 0, 0], "left_shin": [22, 0, 0], "right_leg": [12, 0, 0], "right_shin": [8, 0, 0],
+          "right_foot": [-17.6, 0, 0]}
 AIM = {"torso": [6, -8, 2], "body": {"rotation": [0, -4, 0], "position": [0, -1.5, 0]}, "right_arm": [-90, -6, 4],
        "right_forearm": [6, 0, 0], "left_arm": [10, 0, -10], "head": [4, 6, 0], **BRACED}
 
@@ -130,10 +132,12 @@ def pummel() -> dict:
     jab = pose(AIM, torso=[6, -12, 2], body={"rotation": [0, -6, 0], "position": [0, -2, 0]})
     coil = pose(AIM, torso=[6, 6, 0], body={"rotation": [0, 4, 0], "position": [0, -1, 0]}, right_arm=[-90, -2, 6])
     bonk = pose(AIM, torso=[6, -16, 3], body={"rotation": [0, -8, 0], "position": [0, -2.5, 0]}, head=[8, 8, 0],
-                left_leg=[-30, 0, 0], left_shin=[34, 0, 0], right_leg=[18, 0, 0], right_shin=[20, 0, 0])
+                left_leg=[-30, 0, 0], left_shin=[34, 0, 0], right_leg=[18, 0, 0], right_shin=[20, 0, 0],
+                right_foot=[-29.7, 0, 0])
     wind = {"torso": [-8, 24, -3], "body": {"rotation": [0, 8, 0], "position": [0, -1, 0]}, "right_arm": [-40, 8, 24],
             "right_forearm": [-60, 0, 0], "left_arm": [-6, 0, -8], "head": [-6, -14, 0],
-            "left_leg": [-16, 0, 0], "left_shin": [18, 0, 0], "right_leg": [10, 0, 0], "right_shin": [6, 0, 0]}
+            "left_leg": [-16, 0, 0], "left_shin": [18, 0, 0], "right_leg": [10, 0, 0], "right_shin": [6, 0, 0],
+            "right_foot": [-13.7, 0, 0]}
     keys = [key(0.0, {}), key(0.45, wind, "out"), key(0.75, AIM),
             key(1.0, jab, "out"), key(1.25, AIM), key(1.4, jab, "out"), key(1.65, AIM),
             key(1.9, coil), key(BONK_TIME, bonk, "out_cubic"), key(2.3, pose(bonk, torso=[6, -13, 3]), "out_quad"),
@@ -142,7 +146,7 @@ def pummel() -> dict:
              for t in JAB_TIMES]
     marks.append({"t": BONK_TIME, "label": "The bonk lands: the fist's lane, fully out, cut at the first wall "
                                            f"(RegentPummel, tick {round(BONK_TIME * 20)})"})
-    return {"length": LENGTH, "loop": False, "keys": keys, "tracks": tong_tracks(), "marks": marks}
+    return {"length": LENGTH, "loop": False, "ground": True, "keys": keys, "tracks": tong_tracks(), "marks": marks}
 
 
 EFFECTS = [

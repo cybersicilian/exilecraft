@@ -154,8 +154,11 @@ can read, and still Minecraftesque (box models, pixel art from palette ramps, tw
    (a summon's kneel and rise, a slump, a stamp) sets `"ground": true`: every frame, the root comes down or up until
    the posed model's lowest corner sits where its rest pose's does, so the pose meets the floor however its joints
    are keyed (a boss whose legs hang from `root` sinks nothing by lowering `body`; the Keeper's seated slump hung a
-   block up until it was grounded). `anim.py --ground CLIPS MODEL` lists every clip's lowest point against the rest
-   pose's, so a clip that floats or sinks shows before the game. A hang is a pendulum under gravity
+   block up until it was grounded). `"ground": {"on": ["left_leg", "right_leg"]}` keeps the floor to the parts that
+   bear the weight, so a maul swung low grazes the ground instead of lifting the feet off it. Grounding moves the whole
+   model, so each key pose must still put its weight-bearing parts level: a toe keyed down into the floor leaves the
+   other foot hanging (the Regent's feet, #2066). `anim.py --ground CLIPS MODEL` lists every clip's lowest point
+   against the rest pose's, so a clip that floats or sinks shows before the game. A hang is a pendulum under gravity
    carried by its parent's real motion, with a loose grip, a floor it comes to rest on and a cone it stays in (the
    Regent's ladle); springs driven by a hanging bone see its swing (the slag sloshes). A clip's `"tracks"` give bones
    keys of their own on cycles (`period`, `offset`), for a loop that runs on its own controller over everything else

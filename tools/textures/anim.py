@@ -45,8 +45,10 @@ Looping clips run springs and hangs three times round and keep the last.
 A clip with ``"ground": true`` stands on the floor in every frame: after easing and before springs and hangs, the
 model's root bone (or the bone ``"ground"`` names) is raised or lowered so the posed model's lowest corner sits where
 the rest pose's does. A kneel, a sit or a rise then meets the ground however its joints are keyed, and a stamp lands on
-it, not in it. Hanging bones and what they carry are left out (their ``floor`` holds them). A clip that leaves the
-ground on purpose (a hop, a fall, a burrow) is not grounded.
+it, not in it. Hanging bones and what they carry are left out (their ``floor`` holds them). ``"ground": {"on":
+["left_foot", "right_foot"]}`` names the parts that bear the weight (each with what it carries): only they meet the
+floor, so a maul swung low in a walk grazes the ground instead of lifting the feet off it (``"bone"`` names the bone to
+move). A clip that leaves the ground on purpose (a hop, a fall, a burrow) is not grounded.
 
     python3 tools/textures/anim.py --ground CLIPS.animation.json MODEL.geo.json
 
@@ -318,18 +320,24 @@ def hang(bone: str, spec: dict, geo: dict, parents: dict[str, str | None], at, f
     return euler(local) - rest
 
 
-def grounding(spec: bool | str, geo: dict, parents: dict[str, str | None], at, grid: np.ndarray,
+def grounding(spec: bool | str | dict, geo: dict, parents: dict[str, str | None], at, grid: np.ndarray,
               hung: set[str]) -> tuple[str, np.ndarray]:
     """The bone a grounded clip moves, and how far up (model pixels, on grid) each frame's lowest corner goes to sit
-    where the rest pose's does. Hanging bones and what they carry are left out: they find the floor themselves."""
-    from geo_rig import extent
+    where the rest pose's does. Hanging bones and what they carry are left out: they find the floor themselves. A dict
+    spec's ``on`` keeps to the parts that bear the weight, its ``bone`` names the bone to move."""
+    from geo_preview import extent
     roots = [b for b, p in parents.items() if p is None]
-    bone = spec if isinstance(spec, str) else (roots[0] if len(roots) == 1 else "")
+    named = spec.get("bone") if isinstance(spec, dict) else spec if isinstance(spec, str) else None
+    bone = named or (roots[0] if len(roots) == 1 else "")
     if bone not in parents:
         raise SystemExit(f'"ground": name the bone to move (the model\'s roots: {roots})')
-    skip = {b for b in parents if set(chain(parents, b)) & hung}
+    hanging = {b for b in parents if set(chain(parents, b)) & hung}
+    bearing = set(spec.get("on", [])) if isinstance(spec, dict) else set()
+    if bearing - set(parents):
+        raise SystemExit(f'"ground": no such bones to stand on: {sorted(bearing - set(parents))}')
+    skip = hanging | ({b for b in parents if not set(chain(parents, b)) & bearing} if bearing else set())
     floor = extent(geo, {}, skip)[0]
-    keyed_at = {b: {k: at(b, k, grid) for k in ("rotation", "position")} for b in parents if b not in skip}
+    keyed_at = {b: {k: at(b, k, grid) for k in ("rotation", "position")} for b in parents if b not in hanging}
     lift = np.zeros(len(grid))
     for i in range(len(grid)):
         pose = {b: {k: v[k][i].tolist() for k in v} for b, v in keyed_at.items()}
@@ -435,8 +443,7 @@ def bake(choreo: dict, geo: dict) -> dict:
 def ground_report(geo: dict, anims: dict, tolerance: float = 1.0) -> list[str]:
     """Each baked clip's lowest point over its frames against the rest pose's, model pixels: below 0 it sinks into the
     ground, above 0 it floats. Clips past ``tolerance`` either way are marked."""
-    from geo_preview import keyframe
-    from geo_rig import extent
+    from geo_preview import extent, keyframe
     floor = extent(geo, {})[0]
     lines = []
     for name, clip in anims.items():
