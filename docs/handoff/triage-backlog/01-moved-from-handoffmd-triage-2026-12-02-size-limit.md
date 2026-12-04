@@ -1,5 +1,15 @@
 [← Triage backlog (index)](../triage-backlog.md)
 
+## Moved from HANDOFF.md Triage (2026-12-03, boss limbs)
+
+- Agents (one game slot): #1711 small: Barrens petrified trunks in the `ring-biomes` Lens tour, screenshots.
+- Agents (one game slot): [#1423](https://github.com/cybersicilian/exilecraft/issues/1423) small: the world check in its last comment; done when a succession is told, a hamlet raised and a rumour pins a place.
+- Agents (one game slot): [#1789](https://github.com/cybersicilian/exilecraft/issues/1789) small: one client look at the F3 roll, compass bar and outline atlas; done when its list is seen.
+- Agents (one game slot): [#1858](https://github.com/cybersicilian/exilecraft/issues/1858) small: one client look at the wheelbarrow (push, tip, per-wood paint) and a town yard with townsfolk wheeling barrows; done when its seven steps are seen.
+- Agents (one game slot): [#1751](https://github.com/cybersicilian/exilecraft/issues/1751) small: see the levels and the room sketch on the Home page (home tour stops levels to turned), then a showing from the talk box; done when its boxes are ticked.
+- Agents (one game slot): [#1760](https://github.com/cybersicilian/exilecraft/issues/1760) small: look at it in a client; done when its checks are seen.
+- Agents: [#2161](https://github.com/cybersicilian/exilecraft/issues/2161) medium: Vohr's and the Orrery's death clips still clip (up to 1.2 px) and jerk (up to 39°); done when `boss_checks.py` is clean for both and no added turn jerks past about 10°.
+
 ## Moved from HANDOFF.md Triage (2026-12-03, boss deaths)
 
 - Agents (one game slot): [#71](https://github.com/cybersicilian/exilecraft/issues/71) small: `(cd mods/exile-lens && ../../gradlew runClient -PlensTour=redwoods)` after `build.py :exile-wilderness:jar`; done when the tour finds a grove (no "isn't in the overworld's climate map" for the grove and the three other swap biomes), the shots show great and elder trees, and a 7x7 sapling square grows an elder.

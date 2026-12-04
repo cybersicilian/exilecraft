@@ -5,6 +5,7 @@
 ## Contents
 
 1. [Moved from HANDOFF.md Triage (2026-12-02, size limit)](triage-backlog/01-moved-from-handoffmd-triage-2026-12-02-size-limit.md)
+   - [Moved from HANDOFF.md Triage (2026-12-03, boss limbs)](triage-backlog/01-moved-from-handoffmd-triage-2026-12-02-size-limit.md#moved-from-handoffmd-triage-2026-12-03-boss-limbs)
    - [Moved from HANDOFF.md Triage (2026-12-03, boss deaths)](triage-backlog/01-moved-from-handoffmd-triage-2026-12-02-size-limit.md#moved-from-handoffmd-triage-2026-12-03-boss-deaths)
    - [Moved from HANDOFF.md Triage (2026-12-03, Skald P0)](triage-backlog/01-moved-from-handoffmd-triage-2026-12-02-size-limit.md#moved-from-handoffmd-triage-2026-12-03-skald-p0)
    - [Moved from HANDOFF.md Triage (2026-12-03, Commanding)](triage-backlog/01-moved-from-handoffmd-triage-2026-12-02-size-limit.md#moved-from-handoffmd-triage-2026-12-03-commanding)
