@@ -447,6 +447,24 @@ plinth is the keep's). Not yet seen in a client ([#1943](https://github.com/cybe
 The garrison, the donjon's postern onto the dais, the Causeway's spits, the donjon's lore and the keep's name:
 [#1944](https://github.com/cybersicilian/exilecraft/issues/1944).
 
+**Built, the fight's slice 1 (Exile Frontier `boss/kaplan/`, 2026-12-03, #1942):** the floor and the verb.
+- `KaplanEntity` (`exile_frontier:kaplan`): he kneels on the King's Bay until a player steps onto the Span or strikes
+  him. He has four phases, and weapons stop at each line (Unbowed).
+  - **Brought low:** 100 ticks, 8%, ×1.5 taken, then 40 ticks to haul out onto the standing bay.
+  - **The Fall:** at the line it ends the phase, and at the last line the fight. Above the line it costs 15% down to the line. He spends 60 ticks in the lava, then a 100-tick Climb back onto the northmost standing bays.
+  - **The leash reset:** after 600 ticks with nobody on the floor, he kneels again, healed to his phase's top, and the Span is made whole. A win restores the Span too.
+- `KaplanStride`: footfalls down the Span's middle, straddling or planted. A foot never comes down on a gap.
+- `KaplanAxe`: the Felling Stroke, through the AttackDirector. Keys in its lane take 40%, and the axe sticks for 80 ticks.
+- `SpanKey` (`exile_frontier:span_key`): 20 keys, each worth 6% of his health, cracking in 3 stages. Any source hurts them while the fight is on.
+- `SpanBays`: the creak (50 ticks), the fall, the Climb's re-lay of all gaps but the one he fell through, never fewer than two bays, and the reset.
+- `KaplanArena`: the keep's numbers, copied from `KeepPlan`.
+- The shared `boss/FightBlocks`: a box of blocks noted, cleared and restored, and saved as a palette.
+- His floor particles: `boss_particles/kaplan.json` (ember, sawdust, char flake, iron chip, lava spark).
+- `KaplanStandInRenderer`: a stand-in drawn from stretched blocks, so a fight reads in a client until the GeckoLib model (#2067).
+- `KaplanGameTest`: the six floor rules below.
+
+He is summoned only by command for now. A summoned Kaplan takes the spot he stands on as the middle of the King's Bay. The rest of the build plan below is still to come.
+
 **His look ([#2067](https://github.com/cybersicilian/exilecraft/issues/2067))** follows the README's GeckoLib pipeline:
 the concept sheet redrawn at 38 blocks, the draft, a rig script, materials, choreography and effects for the three
 action controllers, bespoke particles (`boss_particles/kaplan.json`: ember, coal, cinder, ash, char flake, lava spark,

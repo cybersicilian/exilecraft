@@ -5,12 +5,15 @@ import com.cybersicilian.exile_frontier.boss.CastCopyProjectile;
 import com.cybersicilian.exile_frontier.boss.CrackedTuningForkItem;
 import com.cybersicilian.exile_frontier.boss.FoundryKeeperEntity;
 import com.cybersicilian.exile_frontier.boss.KindledCrucibleItem;
+import com.cybersicilian.exile_frontier.boss.FlueJetProjectile;
 import com.cybersicilian.exile_frontier.boss.MoltenGlobProjectile;
 import com.cybersicilian.exile_frontier.boss.SlagRegentEntity;
 import com.cybersicilian.exile_frontier.boss.GaleOrreryEntity;
 import com.cybersicilian.exile_frontier.boss.LooseStormEntity;
 import com.cybersicilian.exile_frontier.boss.OrreryPlanetEntity;
 import com.cybersicilian.exile_frontier.boss.StormLensItem;
+import com.cybersicilian.exile_frontier.boss.kaplan.KaplanEntity;
+import com.cybersicilian.exile_frontier.boss.kaplan.SpanKey;
 import com.cybersicilian.exile_frontier.boss.matriarch.EggSac;
 import com.cybersicilian.exile_frontier.boss.matriarch.MatriarchGlob;
 import com.cybersicilian.exile_frontier.boss.matriarch.MatriarchShard;
@@ -83,6 +86,10 @@ public final class FrontierRegistries {
     public static final DeferredHolder<EntityType<?>, EntityType<MoltenGlobProjectile>> MOLTEN_GLOB = ENTITIES.register("molten_glob",
             () -> EntityType.Builder.<MoltenGlobProjectile>of(MoltenGlobProjectile::new, MobCategory.MISC)
                     .sized(0.5F, 0.5F).fireImmune().clientTrackingRange(8).updateInterval(10).build(ExileFrontier.MOD_ID + ":molten_glob"));
+    // The jets of fire the Regent's organ of flue stacks lobs (RegentOrgan): each flies its arc on both sides, on the world clock.
+    public static final DeferredHolder<EntityType<?>, EntityType<FlueJetProjectile>> FLUE_JET = ENTITIES.register("flue_jet",
+            () -> EntityType.Builder.<FlueJetProjectile>of(FlueJetProjectile::new, MobCategory.MISC)
+                    .sized(0.6F, 0.6F).fireImmune().clientTrackingRange(8).updateInterval(5).build(ExileFrontier.MOD_ID + ":flue_jet"));
     // The Gale Orrery (#181), rung 5 sky boss, and the planets it sets spinning in its second phase.
     public static final DeferredHolder<EntityType<?>, EntityType<GaleOrreryEntity>> GALE_ORRERY = ENTITIES.register("gale_orrery",
             () -> EntityType.Builder.<GaleOrreryEntity>of(GaleOrreryEntity::new, MobCategory.MONSTER)
@@ -99,6 +106,16 @@ public final class FrontierRegistries {
     public static final DeferredHolder<EntityType<?>, EntityType<VohrYmTeratEntity>> VOHR_YM_TERAT = ENTITIES.register("vohr_ym_terat",
             () -> EntityType.Builder.<VohrYmTeratEntity>of(VohrYmTeratEntity::new, MobCategory.MONSTER)
                     .sized(1.6F, 6.0F).fireImmune().clientTrackingRange(16).build(ExileFrontier.MOD_ID + ":vohr_ym_terat"));
+    // Kaplan, Lieutenant of Einhar (Act 10, the Core's keep, docs/bosses/23-kaplan.md): 38 blocks tall, and the keys
+    // pinning the bays of the Span under him.
+    public static final DeferredHolder<EntityType<?>, EntityType<KaplanEntity>> KAPLAN = ENTITIES.register("kaplan",
+            () -> EntityType.Builder.<KaplanEntity>of(KaplanEntity::new, MobCategory.MONSTER)
+                    .sized(KaplanEntity.WIDTH, KaplanEntity.HEIGHT).fireImmune().clientTrackingRange(16)
+                    .build(ExileFrontier.MOD_ID + ":kaplan"));
+    public static final DeferredHolder<EntityType<?>, EntityType<SpanKey>> SPAN_KEY = ENTITIES.register("span_key",
+            () -> EntityType.Builder.<SpanKey>of(SpanKey::new, MobCategory.MISC)
+                    .sized(SpanKey.SIZE, SpanKey.HEIGHT).noSummon().clientTrackingRange(12).updateInterval(20)
+                    .build(ExileFrontier.MOD_ID + ":span_key"));
     // The Splinter Matriarch (rung 2, docs/bosses/03-splinter-matriarch.md), the pegs of her web and her spires' shards.
     public static final DeferredHolder<EntityType<?>, EntityType<SplinterMatriarchEntity>> SPLINTER_MATRIARCH = ENTITIES.register("splinter_matriarch",
             () -> EntityType.Builder.<SplinterMatriarchEntity>of(SplinterMatriarchEntity::new, MobCategory.MONSTER)

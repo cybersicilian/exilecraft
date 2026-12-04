@@ -1,0 +1,504 @@
+package com.cybersicilian.exile_frontier.boss.kaplan;
+
+import com.cybersicilian.exile_frontier.boss.FrontierBoss;
+import com.cybersicilian.exile_frontier.boss.GroundTell;
+import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.util.Mth;
+import net.minecraft.world.BossEvent;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
+import org.joml.Vector3f;
+
+import java.util.Comparator;
+
+/**
+ * Kaplan, Lieutenant of Einhar (docs/bosses/23-kaplan.md): a giant 38 blocks tall on the Great Span of his keep in
+ * the Core, and the verb that beats him is dropping the floor under him. He kneels on the King's Bay until a player
+ * steps onto the Span. Weapons wear him down to his phase's line (75%, 50%, 25%, then a hair above nothing) and no
+ * further: there he is Unbowed, and only a Fall crosses it. A bay falling under one foot brings him low ({@link
+ * #LOW_TICKS} ticks on his hand, {@link #LOW_COST} of his health, half again from every blow); under both feet, he
+ * Falls into the lava: at his line that ends the phase (at the last line, the fight), above it it costs {@link
+ * #FALL_COST} down to the line, and either way he climbs back onto the Span while the chains re-lay every gap but the
+ * one he fell through. With nobody on the fight floor for {@link #IDLE_RESET} ticks he kneels again, healed to his
+ * phase's top, and the Span is made whole.
+ *
+ * <p>Slice 1 (#1942): the floor ({@link SpanBays}, {@link SpanKey}), his stride ({@link KaplanStride}), the lines, brought
+ * low, the Fall and the Climb, and the Axe's Felling Stroke ({@link KaplanAxe}). The Hand, the Clamp, the trespasser,
+ * the ash hoist, the adds and the scenes come in later slices; his look in #2067.
+ */
+public class KaplanEntity extends FrontierBoss {
+    public static final float WIDTH = 10.0F;
+    public static final float HEIGHT = 38.0F;
+    static final BossParticles.Set FX = BossParticles.of("kaplan");
+
+    public enum Mode { KNEEL, STAND, LOW, HAUL, FALLEN, CLIMB }
+
+    static final int PHASES = 4;
+    /** Ticks between strides, by phase. */
+    static final int[] STRIDE_EVERY = {60, 50, 40, 30};
+    static final int LOW_TICKS = 100;
+    static final int HAUL_TICKS = 40;
+    /** Ticks in the lava before he climbs, and the Climb up a pier on his axe. */
+    static final int PIT_TICKS = 60;
+    static final int CLIMB_TICKS = 100;
+    static final float LOW_COST = 0.08F;
+    static final float FALL_COST = 0.15F;
+    static final float LOW_TAKEN = 1.5F;
+    static final int IDLE_RESET = 600;
+    /**
+     * An on-band player's health at Act 10, what his blows are shares of (docs/bosses/README.md, AttackDirector: damage
+     * as a share of band health is still to come there; this stands in until it does).
+     */
+    static final double BAND = 40.0;
+    /** How far he turns a tick: he is slow to come round. */
+    private static final float TURN = 4.0F;
+
+    private static final EntityDataAccessor<Integer> MODE = SynchedEntityData.defineId(KaplanEntity.class,
+            EntityDataSerializers.INT);
+    /** His feet for the renderer: the left's and the right's z from his own, and which is plunged (0 none, 1, 2). */
+    private static final EntityDataAccessor<Vector3f> FEET = SynchedEntityData.defineId(KaplanEntity.class,
+            EntityDataSerializers.VECTOR3);
+
+    private @Nullable KaplanArena arena;
+    private boolean settled;
+    private final SpanBays bays = new SpanBays(this);
+    private final KaplanStride stride = new KaplanStride();
+    private final KaplanAxe axe = new KaplanAxe(this);
+    private int timer;
+    /** The foot plunged through a fallen bay while he is brought low, else -1. */
+    private int lowFoot = -1;
+    /** The bay he last went down with, left a gap at the Climb. */
+    private int fellThrough = -1;
+    private int strideIn = STRIDE_EVERY[0];
+    private int idle;
+    /** True only while one of his own hits is landing: his health may not then go under his line. */
+    private boolean clamping;
+    /** Held still by a GameTest: no strides, no blows. */
+    boolean still;
+
+    public KaplanEntity(EntityType<? extends KaplanEntity> type, Level level) {
+        super(type, level, BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_10, 72.0);
+        noPhysics = true;
+        setNoGravity(true);
+    }
+
+    public static AttributeSupplier.Builder createAttributes() {
+        return Monster.createMonsterAttributes()
+                .add(Attributes.MAX_HEALTH, 4800.0)
+                .add(Attributes.ARMOR, 12.0)
+                .add(Attributes.ARMOR_TOUGHNESS, 6.0)
+                .add(Attributes.FOLLOW_RANGE, 96.0)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
+                .add(Attributes.MOVEMENT_SPEED, 0.0)
+                .add(Attributes.ATTACK_DAMAGE, BAND);
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(MODE, Mode.KNEEL.ordinal());
+        builder.define(FEET, new Vector3f());
+    }
+
+    public Mode mode() {
+        return Mode.values()[Math.floorMod(entityData.get(MODE), Mode.values().length)];
+    }
+
+    private void setMode(Mode mode) {
+        entityData.set(MODE, mode.ordinal());
+    }
+
+    /** His left and right feet's z from his own, and which foot (1 left, 2 right) is plunged; for the renderer. */
+    public Vector3f feet() {
+        return entityData.get(FEET);
+    }
+
+    // ---- what his parts ask ----
+
+    KaplanArena arena() {
+        if (arena == null) throw new IllegalStateException("Kaplan has no arena yet");
+        return arena;
+    }
+
+    SpanBays bays() {
+        return bays;
+    }
+
+    KaplanStride stride() {
+        return stride;
+    }
+
+    /** Whether the fight is on: keys may be cut. */
+    boolean fighting() {
+        return mode() != Mode.KNEEL;
+    }
+
+    /** Whether he may start or land a blow: on his feet, not held by a reveal. */
+    boolean canAct() {
+        return mode() == Mode.STAND && !revealing() && isAlive();
+    }
+
+    /** Where his feet are: on the deck, between them. */
+    Vec3 feetAt() {
+        return new Vec3(arena().x(), arena().walkY(), stride.z());
+    }
+
+    void windupFor(int ticks, @Nullable GroundTell mark, Runnable land) {
+        windup(ticks, mark, land);
+    }
+
+    /** His line in this phase: weapons take him no lower. */
+    float line() {
+        return Math.max(1.0F, getMaxHealth() * (1.0F - 0.25F * phase()));
+    }
+
+    /** The top of this phase, healed back to at a reset. */
+    float top() {
+        return getMaxHealth() * (1.0F - 0.25F * (phase() - 1));
+    }
+
+    /** At his line: hits only spark. */
+    public boolean unbowed() {
+        return getHealth() <= line() + 0.01F;
+    }
+
+    /** Lays him out kneeling on the King's Bay of {@code at}, its bays' timber noted as it stands. */
+    void settle(ServerLevel level, KaplanArena at) {
+        arena = at;
+        bays.settle(level, at);
+        stride.kneel(at);
+        settled = true;
+        bays.pinAll(level);
+        place();
+    }
+
+    // ---- the fight ----
+
+    @Override
+    protected void customServerAiStep() {
+        super.customServerAiStep();
+        if (!(level() instanceof ServerLevel level) || !isAlive()) return;
+        if (!settled) {
+            if (arena == null) {
+                settle(level, KaplanArena.kneelingAt(position()));
+            } else {
+                bays.settle(level, arena);
+                settled = true;
+            }
+        }
+        KaplanArena at = arena();
+        bays.tick(level);
+        if (tickCount % 40 == 0) bays.pinAll(level);
+        int down = stride.tick(at);
+        if (down >= 0) footfall(level, down);
+        switch (mode()) {
+            case KNEEL -> {
+                if (tickCount % 10 == 0 && !level.getEntitiesOfClass(Player.class, at.overSpan(),
+                        p -> p.isAlive() && !p.isSpectator()).isEmpty()) {
+                    wake();
+                }
+            }
+            case STAND -> fight(level);
+            case LOW -> {
+                if (--timer <= 0) {
+                    setMode(Mode.HAUL);
+                    timer = HAUL_TICKS;
+                    level.playSound(null, getX(), getY(), getZ(), SoundEvents.ZOMBIE_ATTACK_WOODEN_DOOR,
+                            SoundSource.HOSTILE, 4.0F, 0.4F);
+                }
+            }
+            case HAUL -> {
+                if (--timer <= 0) {
+                    stride.plantOn(standingBay());
+                    lowFoot = -1;
+                    setMode(Mode.STAND);
+                    strideIn = strideEvery();
+                }
+            }
+            case FALLEN -> {
+                if (--timer <= 0) {
+                    setMode(Mode.CLIMB);
+                    timer = CLIMB_TICKS;
+                    bays.relayAllBut(level, fellThrough);
+                }
+            }
+            case CLIMB -> {
+                if (--timer <= 0) climbed(level);
+            }
+        }
+        place();
+        if (mode() != Mode.KNEEL && tickCount % 20 == 0) watchFloor(level);
+        entityData.set(FEET, new Vector3f((float) (stride.footZ(0) - stride.z()), (float) (stride.footZ(1) - stride.z()),
+                lowFoot + 1));
+    }
+
+    /** The fight starts: a player stepped onto the Span, or struck him where he knelt. */
+    void wake() {
+        if (mode() != Mode.KNEEL || !(level() instanceof ServerLevel level)) return;
+        setMode(Mode.STAND);
+        strideIn = strideEvery();
+        idle = 0;
+        reveal();
+        level.playSound(null, getX(), getY() + HEIGHT * 0.8, getZ(), SoundEvents.ZOMBIE_BREAK_WOODEN_DOOR,
+                SoundSource.HOSTILE, 5.0F, 0.4F);
+    }
+
+    private void fight(ServerLevel level) {
+        Player target = pickTarget(level);
+        face(target);
+        if (still || revealing()) return;
+        axe.tick(level, target);
+        if (axe.busy() || windingUp() || stride.stepping() || --strideIn > 0) return;
+        strideIn = strideEvery();
+        if (target != null) stride.stride(bays, arena().nearestBay(target.getZ()));
+    }
+
+    private int strideEvery() {
+        return STRIDE_EVERY[Math.max(0, Math.min(PHASES, phase()) - 1)];
+    }
+
+    /** The nearest player on the fight floor he can hurt, looked for twice a second. */
+    private @Nullable Player pickTarget(ServerLevel level) {
+        LivingEntity held = getTarget();
+        if (tickCount % 10 == 0 || held == null || !held.isAlive()) {
+            setTarget(level.getEntitiesOfClass(Player.class, arena().floor(),
+                            p -> p.isAlive() && !p.isSpectator() && !p.isCreative()).stream()
+                    .min(Comparator.comparingDouble(p -> p.distanceToSqr(this))).orElse(null));
+        }
+        return getTarget() instanceof Player p ? p : null;
+    }
+
+    /** Comes round toward the target, slowly; a wind-up holds its own facing. */
+    private void face(@Nullable LivingEntity target) {
+        if (target == null || windingUp()) return;
+        float want = (float) (Mth.atan2(target.getZ() - getZ(), target.getX() - getX()) * Mth.RAD_TO_DEG) - 90.0F;
+        float yaw = Mth.approachDegrees(getYRot(), want, TURN);
+        setYRot(yaw);
+        setYHeadRot(yaw);
+        setYBodyRot(yaw);
+    }
+
+    /** Stands him where his feet say: on the deck, or down in the lava and climbing out. */
+    private void place() {
+        if (arena == null) return;
+        double y = arena.walkY();
+        if (mode() == Mode.FALLEN) {
+            y = arena.wadeY();
+        } else if (mode() == Mode.CLIMB) {
+            y = arena.wadeY() + (arena.walkY() - arena.wadeY()) * (1.0 - (double) timer / CLIMB_TICKS);
+        }
+        setPos(arena.x(), y, stride.z());
+        setDeltaMovement(Vec3.ZERO);
+    }
+
+    private void footfall(ServerLevel level, int foot) {
+        KaplanArena at = arena();
+        double x = at.x() + (foot == 0 ? -KaplanStride.FOOT_X : KaplanStride.FOOT_X);
+        double z = stride.footZ(foot);
+        level.playSound(null, x, at.walkY(), z, SoundEvents.RAVAGER_STEP, SoundSource.HOSTILE, 4.0F, 0.4F);
+        level.sendParticles(FX.get("sawdust"), x, at.walkY() - 1.5, z, 20, 2.5, 0.1, 3.0, 0.02);
+    }
+
+    // ---- the floor under him ----
+
+    /** A bay of the Span fell (its last key out, or a re-lay undone): him with it if he stood on it. */
+    void bayFell(ServerLevel level, int bay) {
+        switch (mode()) {
+            case STAND -> {
+                int feet = stride.feetOn(bay);
+                if (feet == 2) {
+                    fall(level, bay);
+                } else if (feet == 1) {
+                    bringLow(level, bay);
+                }
+            }
+            case LOW, HAUL -> {
+                if (bay == standingBay()) fall(level, bay);
+            }
+            default -> {
+            }
+        }
+    }
+
+    /** The bay under the foot he still stands on while brought low. */
+    private int standingBay() {
+        return lowFoot == 0 ? stride.right() : stride.left();
+    }
+
+    private void bringLow(ServerLevel level, int bay) {
+        lowFoot = stride.left() == bay ? 0 : 1;
+        setMode(Mode.LOW);
+        timer = LOW_TICKS;
+        cost(LOW_COST);
+        director.clear();
+        axe.reset();
+        level.playSound(null, getX(), getY() + 8, getZ(), SoundEvents.IRON_GOLEM_DAMAGE, SoundSource.HOSTILE, 5.0F, 0.3F);
+    }
+
+    /** Down into the lava with bay {@code bay}: at his line the phase ends (the last, the fight), above it a price. */
+    private void fall(ServerLevel level, int bay) {
+        boolean atLine = unbowed();
+        fellThrough = bay;
+        lowFoot = -1;
+        director.clear();
+        axe.reset();
+        KaplanArena at = arena();
+        double lava = at.walkY() + KaplanArena.WADE + 8;
+        level.sendParticles(FX.get("lava_spark"), at.x(), lava, stride.z(), 240, 6.0, 4.0, 6.0, 0.6);
+        level.playSound(null, at.x(), at.walkY(), stride.z(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE,
+                6.0F, 0.5F);
+        level.playSound(null, at.x(), at.walkY(), stride.z(), SoundEvents.LAVA_POP, SoundSource.HOSTILE, 6.0F, 0.6F);
+        if (atLine) {
+            if (phase() >= PHASES) {
+                hurt(damageSources().genericKill(), Float.MAX_VALUE); // the Last Fall
+                return;
+            }
+            setPhase(phase() + 1);
+        } else {
+            cost(FALL_COST);
+        }
+        setMode(Mode.FALLEN);
+        timer = PIT_TICKS;
+    }
+
+    /** Out of the Pit and onto the Span: the northmost standing bays, from the dais. */
+    private void climbed(ServerLevel level) {
+        if (!stride.enter(arena(), bays)) {
+            bays.restoreAll(level, true);
+            stride.kneel(arena());
+        }
+        fellThrough = -1;
+        setMode(Mode.STAND);
+        strideIn = strideEvery();
+    }
+
+    /** A share of his whole health, never past his line. */
+    private void cost(float share) {
+        setHealth(Math.max(line(), getHealth() - getMaxHealth() * share));
+    }
+
+    /** Nobody on the fight floor for long: he kneels again, healed to his phase's top, and the Span is whole. */
+    private void watchFloor(ServerLevel level) {
+        boolean anyone = !level.getEntitiesOfClass(Player.class, arena().floor(), p -> p.isAlive() && !p.isSpectator())
+                .isEmpty();
+        idle = anyone ? 0 : idle + 20;
+        if (idle >= IDLE_RESET && mode() != Mode.FALLEN && mode() != Mode.CLIMB) reset(level);
+    }
+
+    void reset(ServerLevel level) {
+        bays.restoreAll(level, true);
+        stride.kneel(arena());
+        setMode(Mode.KNEEL);
+        setHealth(top());
+        director.clear();
+        axe.reset();
+        idle = 0;
+        lowFoot = -1;
+        fellThrough = -1;
+        setTarget(null);
+    }
+
+    // ---- taking hits ----
+
+    @Override
+    public boolean hurt(DamageSource source, float amount) {
+        if (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return super.hurt(source, amount);
+        if (!(level() instanceof ServerLevel level)) return false;
+        Mode mode = mode();
+        if (mode == Mode.KNEEL) {
+            if (source.getEntity() instanceof Player) wake();
+            return false;
+        }
+        if (mode == Mode.FALLEN || mode == Mode.CLIMB) return false;
+        if (unbowed()) {
+            spark(level, source);
+            return false;
+        }
+        clamping = true;
+        try {
+            return super.hurt(source, mode == Mode.LOW ? amount * LOW_TAKEN : amount);
+        } finally {
+            clamping = false;
+        }
+    }
+
+    @Override
+    public void setHealth(float health) {
+        super.setHealth(clamping ? Math.max(health, line()) : health);
+    }
+
+    /** Unbowed: a hit only strikes sparks off him. */
+    private void spark(ServerLevel level, DamageSource source) {
+        Vec3 at = source.getSourcePosition() != null ? source.getSourcePosition() : position().add(0, HEIGHT / 2, 0);
+        level.sendParticles(FX.get("ember"), at.x, at.y + 1, at.z, 8, 0.3, 0.3, 0.3, 0.1);
+        level.playSound(null, at.x, at.y, at.z, SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 0.6F, 1.6F);
+    }
+
+    @Override
+    public void die(DamageSource source) {
+        super.die(source);
+        if (level() instanceof ServerLevel level && arena != null) bays.restoreAll(level, false);
+    }
+
+    @Override
+    public boolean isPushable() {
+        return false;
+    }
+
+    @Override
+    public boolean isPushedByFluid() {
+        return false;
+    }
+
+    /** He is seen whenever any of him is in view: feet a bay either side of his middle. */
+    @Override
+    public AABB getBoundingBoxForCulling() {
+        return super.getBoundingBoxForCulling().inflate(KaplanArena.BAY, 0.0, KaplanArena.BAY);
+    }
+
+    @Override
+    public void addAdditionalSaveData(CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        if (arena == null) return;
+        tag.putLong("KaplanOrigin", arena.origin().asLong());
+        tag.put("Span", bays.save());
+        tag.put("Stride", stride.save());
+        tag.putInt("Mode", mode().ordinal());
+        tag.putInt("ModeTimer", timer);
+        tag.putInt("LowFoot", lowFoot);
+        tag.putInt("FellThrough", fellThrough);
+    }
+
+    @Override
+    public void readAdditionalSaveData(CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        if (!tag.contains("KaplanOrigin")) return;
+        arena = new KaplanArena(BlockPos.of(tag.getLong("KaplanOrigin")));
+        settled = false;
+        bays.load(tag.getCompound("Span"), arena, BuiltInRegistries.BLOCK.asLookup());
+        stride.load(tag.getCompound("Stride"), arena);
+        setMode(Mode.values()[Math.floorMod(tag.getInt("Mode"), Mode.values().length)]);
+        timer = tag.getInt("ModeTimer");
+        lowFoot = tag.getInt("LowFoot");
+        fellThrough = tag.getInt("FellThrough");
+    }
+}

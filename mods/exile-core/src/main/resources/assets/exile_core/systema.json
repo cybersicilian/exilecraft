@@ -2881,6 +2881,12 @@
       "Primates",
       "Vicanidae"
     ],
+    "Vitraranea": [
+      "Animalia",
+      "Arachnida",
+      "Araneae",
+      "Vitraraneidae"
+    ],
     "Volucer": [
       "Animalia",
       "Agminata",
@@ -3540,9 +3546,12 @@
     "exile_frontier:caretaker": "Golemus aedituus",
     "exile_frontier:foundry_keeper": "Fusor custos",
     "exile_frontier:gale_orrery": "Orrerium procellarum",
+    "exile_frontier:kaplan": "Homo carbonarius",
     "exile_frontier:orrery_planet": "Planetula errans",
     "exile_frontier:resident": "Homo sapiens",
     "exile_frontier:slag_regent": "Fusor regens",
+    "exile_frontier:splinter_matriarch": "Vitraranea dissona",
+    "exile_frontier:splinterling": "Vitraranea minuta",
     "exile_frontier:tolling_bell": "Campana fugitiva",
     "exile_frontier:tolling_ring": "Campana coronata",
     "exile_legends:peddler": "Homo sapiens",

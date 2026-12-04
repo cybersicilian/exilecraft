@@ -38,6 +38,7 @@ public final class FrontierClient {
         event.registerEntityRenderer(FrontierRegistries.CAST_COPY.get(), CastCopyRenderer::new);
         event.registerEntityRenderer(FrontierRegistries.SLAG_REGENT.get(), c -> new BossGeoRenderer<>(c, new SlagRegentGeoModel(), 1.2F));
         event.registerEntityRenderer(FrontierRegistries.MOLTEN_GLOB.get(), c -> new BossShotRenderer<>(c, "molten_glob"));
+        event.registerEntityRenderer(FrontierRegistries.FLUE_JET.get(), c -> new BossShotRenderer<>(c, "flue_jet"));
         event.registerEntityRenderer(FrontierRegistries.GALE_ORRERY.get(), GaleOrreryRenderer::new);
         event.registerEntityRenderer(FrontierRegistries.ORRERY_PLANET.get(), c -> new BossGeoRenderer<>(c, new OrreryPlanetGeoModel(), 0.3F));
         event.registerEntityRenderer(FrontierRegistries.LOOSE_STORM.get(), c -> new BossGeoRenderer<>(c, new LooseStormGeoModel(), 0.0F));
@@ -49,6 +50,8 @@ public final class FrontierClient {
         event.registerEntityRenderer(FrontierRegistries.EGG_SAC.get(), c -> new BossGeoRenderer<>(c,
                 new DefaultedEntityGeoModel<>(ResourceLocation.fromNamespaceAndPath(ExileFrontier.MOD_ID, "egg_sac")), 0.2F));
         event.registerEntityRenderer(FrontierRegistries.SPLINTERLING.get(), c -> new BossGeoRenderer<>(c, new SplinterlingGeoModel(), 0.4F));
+        event.registerEntityRenderer(FrontierRegistries.KAPLAN.get(), KaplanStandInRenderer::new);
+        event.registerEntityRenderer(FrontierRegistries.SPAN_KEY.get(), SpanKeyRenderer::new);
         // A boss's part hitboxes are seen through the boss's own model; they draw nothing themselves.
         event.registerEntityRenderer(FrontierRegistries.BOSS_PART.get(), NoopRenderer::new);
         event.registerEntityRenderer(FrontierRegistries.CARETAKER.get(), CaretakerRenderer::new);
