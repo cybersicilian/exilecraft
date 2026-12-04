@@ -387,23 +387,41 @@ def axe_wrench(rig: Rig) -> Clip:
 KNEEL_AXE = stand_at((-60.0, 0.0, -122.0), 170.0, -6.0, 0.0, 0.0)
 
 
+# His left arm with the hand over his raised knee, its fingers curled down the front of it (solved so the wrist sits on
+# the kneecap's top edge): breathed out, breathed in (he sinks onto it), and pressing on it to push himself up.
+KNEE_OUT = (-33.0, -37.0, 46.0, 24.0, -4.0)
+KNEE_IN = (-33.5, -38.5, 46.0, 24.0, -4.5)
+KNEE_PUSH = (-30.0, -80.0, 70.0, 30.0, 14.0)
+
+
+def kneeling(rig: Rig, torso: float, hood: list[float], left: tuple[float, ...]) -> dict:
+    """On his knees leaning on the axe, his left hand over his raised knee."""
+    return on_knees(rig, kneeling_legs(), {"torso": [torso, 0, 0], "hood": hood}, GRIPPED, arm("left", *left),
+                    fist("left", 20, 10))
+
+
 def kneel(rig: Rig) -> Clip:
-    """Kneeling on the King's Bay until the fight wakes him, leaning on his axe; he breathes, slow."""
-    hand = {**arm("left", -30, -40, 10, 4), **fist("left", 20, 10), **GRIPPED}
-    k = on_knees(rig, kneeling_legs(), {"torso": [6, 0, 0], "hood": [10, 0, 0]}, hand)
-    breath = on_knees(rig, kneeling_legs(), {"torso": [10, 0, 0], "hood": [16, 0, 0]}, hand)
-    return {"length": 4.0, "loop": True, "keys": [
-        key(0.0, None, k), key(2.0, "in_out", breath), key(4.0, "in_out", k)],
-        "hold": hold([(0.0, None, KNEEL_AXE)], right=[(0.0, 170.0)])}
+    """Kneeling on the King's Bay until the fight wakes him, leaning on his axe, his left hand over his raised knee: a
+    slow breath, then his hood turning a little to look, which sets the fire cage swinging on its chain, and the claws
+    on his knee flexing one after another. The reveal holds it close up before the rise, which starts from its first
+    key."""
+    rest = kneeling(rig, 6, [10, 0, 0], KNEE_OUT)
+    breath = kneeling(rig, 10, [16, 0, 0], KNEE_IN)
+    look = kneeling(rig, 6, [7, -11, 3], KNEE_OUT)
+    claws = {f"left_{part}_{i}": {"rotation": [amp, 0, 0], "period": 1.2, "phase": 0.14 * i - lag, "from": 3.0,
+                                  "to": 5.4, "fade": 0.5}
+             for i in range(4) for part, amp, lag in (("finger", 5, 0.05), ("claw", 16, 0.0))}
+    return {"length": 6.0, "loop": True, "keys": [
+        key(0.0, None, rest), key(2.6, "in_out", breath), key(3.6, "in_out", rest), key(4.6, "in_out", look),
+        key(6.0, "in_out", rest)],
+        "waves": claws, "hold": hold([(0.0, None, KNEEL_AXE)], right=[(0.0, 170.0)])}
 
 
 def rise(rig: Rig) -> Clip:
     """The reveal: a hand on his knee, up off it leaning on the axe, the hood lifted, the axe swung up and set down
     beside him."""
-    k = on_knees(rig, kneeling_legs(), {"torso": [6, 0, 0], "hood": [10, 0, 0]}, GRIPPED, fist("left", 20, 10),
-                 arm("left", -30, -40, 10, 4))
-    push = on_knees(rig, kneeling_legs(), {"torso": [26, 0, 0], "hood": [4, 0, 0]}, GRIPPED,
-                    arm("left", -34, -8, 12, 6), fist("left", -10))
+    k = kneeling(rig, 6, [10, 0, 0], KNEE_OUT)  # the kneel loop's first key, exactly
+    push = {**kneeling(rig, 26, [4, 0, 0], KNEE_PUSH), **fist("left", 4, 24)}  # leaning onto the hand, claws in
     half = on_knees(rig, {"left_thigh": [-40, 0, 0], "left_shin": [40, 0, 0], "left_foot": [0, 0, 0],
                           "right_thigh": [-20, 0, 0], "right_shin": [40, 0, 0], "right_foot": [-20, 0, 0]},
                     {"torso": [18, 0, 0], "hood": [-4, 0, 0]}, GRIPPED, arm("left", -10, -10))

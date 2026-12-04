@@ -228,6 +228,7 @@ solved (`bosses.UNCLIP_SKIP`).
 | idle | state IDLE | loop 80 | Breath in the shoulders; the vents puff on the out-breath |
 | walk | state WALK | loop, one stride | Heavy, the clamp swaying, each footfall shaking the cages |
 | plant | event 70 | 15 | Back foot drawn up beside the front, dust from the sills |
+| kneel | mode KNEEL | loop 120 | On his knees leaning on the axe, his left hand over his raised knee: a slow breath, his hood turning to look and the fire cage swinging from it, his claws flexing on the knee. The reveal holds it close up; rise starts from its first frame |
 | rise | event 71 | 80 | Reveal: up from his knee before the throne, turns, draws the axe from the King's Bay |
 | fell_windup, fell_bite | events 72, 73 | 35, 6 | Axe up over the hood, edge glowing; down into the deck |
 | axe_stuck, axe_wrench | state STUCK, event 74 | 60, 20 | Hauling at the haft, one foot braced; it comes free |
