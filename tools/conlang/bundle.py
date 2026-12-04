@@ -14,6 +14,7 @@ Inside (every part's sha256 is in the manifest):
   translator/forward.npz    English -> the language, every weight (numpy savez; names as translator.weight_arrays)
   translator/back.npz       the language -> English, every weight
   font/...                  the language's font, as its generator wrote it (font/font.json describes it, if given)
+  provenance.json           for a dialect: its base bundle and what it changed (dialect.py), when there is one
   README.md                 the same, for a person who unzips it
 
 The weights are written from the spec with no training, so the compiler can rebuild them: `verify` does, and says
@@ -126,7 +127,7 @@ def read_lines(paths: list[Path]) -> list[str]:
 
 
 def pack(s: Spec, out: Path, fonts: list[Path] | None = None, check: bool = True,
-         lines: list[str] | None = None) -> dict:
+         lines: list[str] | None = None, provenance: dict | None = None) -> dict:
     compile_reverse, _ = _builders()
     fwd, FV = compile_spec(s)
     rev, RV = compile_reverse(s)
@@ -134,6 +135,8 @@ def pack(s: Spec, out: Path, fonts: list[Path] | None = None, check: bool = True
     fa, ba = weight_arrays(fwd), weight_arrays(rev)
     parts = {"spec.json": spec_b, "translator/forward.npz": _npz(fa), "translator/back.npz": _npz(ba)}
     parts |= _font_files(fonts or [])
+    if provenance:
+        parts["provenance.json"] = (json.dumps(provenance, indent=1, ensure_ascii=False) + "\n").encode()
     font_desc = None
     if "font/font.json" in parts:
         font_desc = json.loads(parts["font/font.json"])
@@ -150,6 +153,7 @@ def pack(s: Spec, out: Path, fonts: list[Path] | None = None, check: bool = True
         "font": {"files": sorted(k for k in parts if k.startswith("font/")), "description": font_desc}
         if any(k.startswith("font/") for k in parts) else None,
         "checks": _scores(s, fwd, FV, rev, RV, lines) if check else None,
+        "provenance": provenance,
     }
     parts["README.md"] = _readme(manifest).encode()
     manifest["parts"] = {k: {"sha256": _sha(v), "bytes": len(v)} for k, v in sorted(parts.items())}
@@ -242,12 +246,25 @@ class Bundle:
 
 
 def load_spec(arg: str) -> Spec:
+    """A spec from a .conlang bundle, a list (.txt), a .csv, a .json, or "urun"."""
+    return load_with_provenance(arg)[0]
+
+
+def load_with_provenance(arg: str) -> tuple[Spec, dict | None]:
+    """The spec, and for a dialect (a list whose header says `# dialect_of: X.conlang`) what dialect.resolve
+    recorded of its base and its changes; None for anything else."""
     if arg.endswith(SUFFIX):
-        return Bundle.open(Path(arg)).spec
+        b = Bundle.open(Path(arg))
+        return b.spec, b.manifest.get("provenance")
     if arg == "urun":
         from urun_adapter import urun_spec
-        return urun_spec()
-    return Spec.load(Path(arg))
+        return urun_spec(), None
+    p = Path(arg)
+    if p.suffix == ".txt":
+        import dialect  # dialects are built by dialect.py
+        if dialect.read(p).base:
+            return dialect.resolve(p)
+    return Spec.load(p), None
 
 
 def main() -> int:
@@ -263,7 +280,8 @@ def main() -> int:
         out = Path(a.args[1])
         if out.suffix != SUFFIX:
             out = out.with_suffix(SUFFIX)
-        m = pack(load_spec(a.args[0]), out, a.font, not a.no_check, read_lines(a.check))
+        s, prov = load_with_provenance(a.args[0])
+        m = pack(s, out, a.font, not a.no_check, read_lines(a.check), prov)
         print(f"wrote {out} ({out.stat().st_size:,} bytes): {len(m['parts'])} parts")
         if m["checks"]:
             c = m["checks"]
