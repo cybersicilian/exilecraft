@@ -59,6 +59,7 @@ b:damage=crossed_swords+up b:attack_speed=crossed_swords+haste
 riposte=crossed_swords+loop bleed=blade+blood cleave=blade+two execution=blade+skull swordsaint=blade+arrow
 heavy_hand=mace+slow drop_strike=maul+down sunder=cuirass+half shatter=round_shield+half earthsplitter=maul+out
 brace=spear+shield mounted=halberd+paw pin=halberd+pin charge=spear+haste dragoon=spear+up
+whet=blade+up flourish=blade+swirl knock_loose=mace+hand ring_the_helm=helm+bell keep_back=spear+left pole_vault=spear+wing
 [waste_management] trash_can
 b:coin_garbage_requests=trash_can+coin
 20=trash_can+bag 45=trash_can+magnify 70=trash_can+flame 99=trash_can+gem

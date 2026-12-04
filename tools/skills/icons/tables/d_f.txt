@@ -35,6 +35,7 @@ b:machine_speed=brass_gear+haste b:spare_parts=brass_gear+plus
 hand_crank=lever_arm+hand field_repair=wrench+check overclock=dial+haste tolerances=brass_gear+target clockmaker=robot+clock
 hot_work=wire+flame logic=chip+plus substations=@inlay_loose+bolt insulation=wire+shield lightning_tamer=battery+bolt
 plumb_line=page+gear belt_sense=belt+eye dual_patterns=page~q:resonance+two blueprints=scroll~p:sapphire+house factory_mind=brain+gear
+shear_pin=piston+shield freewheel=wheel+loop test_lamp=lamp+bolt fuse_box=wire+burst stencils=belt+quill colour_code=belt+link
 [exploration] compass
 b:bestiary=book+paw b:boss_spoils=loot_chest+crown
 1=map+quill 15=compass+chain 20=map+two 30=sextant+pin 45=map+three 50=spyglass+gem 70=star_big+pin 99=book+check

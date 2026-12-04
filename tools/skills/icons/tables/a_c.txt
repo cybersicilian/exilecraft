@@ -21,6 +21,7 @@ b:resonance_output=@lightning_rod+up b:crystal_yield=crystal+plus
 ink_charging=ink_pot+bolt copyist=page+two scrolls=scroll+spark focus_cutting=gem~j:resonance+axe living_tome=runed_tome+alert
 hum=@manaborne+eye grounding=@lightning_rod+no resonant_coupling=crystal+link charged_strike=@tide_lunge+bolt resonant_soul=soul+mana
 seed_shard=crystal+leaf second_fusion=cards+two twinned_growth=crystal~r:fluxite+two flaw_reading=magnifier+gem bichrome=crystal~r:glimmer+half
+palimpsest=page+loop illumination=lectern+sun tingle=crystal_cluster+alert hand_tuning=crystal_cluster+hand pick_early=crystal_cluster+pick shard_shot=crystal+burst
 [archery] bow_drawn
 b:damage=arrow+up b:draw_speed=bow+haste
 20=croucher+arrow 45=arrow+link 70=climber+arrow
@@ -77,6 +78,7 @@ b:spell_damage=spell_staff+up b:cast_speed=spell_staff+haste
 overtone=leg+spark echo=bolt_big+two bank_shot=@rebound+spark spell_fusion=cards+plus beam=sun~g:resonance+right
 spellblade=@tide_lunge+spark staff_parry=spell_staff+shield plated_casting=cuirass+spark rune_strike=rune+sword storm_within=tornado~r:fluxite+loop
 palm=cards+hand next_card=cards+eye field_shuffle=campfire_lit+spark reprise=cards+loop grand_deck=cards+star
+spillover=spell_staff+drop quiet_casting=spell_staff+mask close_quarters=spell_staff+target mana_skin=arm+mana cut_the_deck=cards+left trade_cards=cards+swap
 [chemistry] retort
 b:recovery=test_tube+plus
 1=table+drop 10=candle+eye 45=ore+flame 60=gem~j:resonance+two 99=@solid+book
@@ -97,6 +99,7 @@ b:furniture_value=chair+coin b:material=plank+down b:reach=framed_house+out
 joinery=chair+hand mouldings=plank+spark heirloom=chair+crown fine_work=@gold_guard+house master_builder=page+house
 dry_stone=wall+no arches=arch+up murder_holes=wall+arrow breach_mender=wall+hammer bastion=tower+moon
 leaded_lights=window+sun stained_glass=stained+spark skylights=window+up lamplighter=lamp+clock grand_hall=column+people
+creaky_boards=plank+ear built_ins=bookshelf+house rubble_fill=wall+half good_draw=hearth+up cullet=broken_bottle+loop one_way_pane=window+eye
 [cooking] chef_hat
 b:quality=chef_hat+up b:waste=compost+down
 1=campfire_lit+food 10=lips+food 20=cook_pot+two 45=cook_pot+three 60=stew+spark 70=cook_pot+star 99=roast+star

@@ -53,6 +53,7 @@ b:fell_speed=axe+haste b:logs=log+plus
 notch=tree+target crown_drop=tree+leaf domino=tree+right stump_puller=stump+haste lumberlord=axe_in_log+crown
 quarter_sawing=plank+axe bark_stripper=log+drop fine_grain=chair+star pitch_kiln=kiln+drop curved_timber=plank+swirl
 seed_pocket=acorn+bag grove_sense=tree+loop coppicing=stump+leaf old_growth=tree+star living_timber=bridge+leaf
+timber=tree+alert limbing=log+leaf sawdust=dust+flame froe_work=log+half thinning=tree+haste windbreak=tree+wind
 [logistics] parcel
 b:speed_trains_schedules=train+haste
 20=parcel+eye 45=board+haste 70=parcel+alert 99=train+eye
@@ -79,6 +80,7 @@ b:dig_speed=ore_pick+haste b:hand_ore=ore+plus b:underwater=ore_pick+wave
 tap_test=ore_pick+ear assayer=ore+scroll dowsing=pump_valve+eye vein_map=map+pick lodestar=star_big+pick
 lamp_hook=helm+spark cave_sense=cave_mouth+out gas_nose=nose+alert dust_mask=mask+fume stoneheart=eye+moon
 tunneler=ore_pick+right clean_break=brick_pair+check vein_chaser=ore+link blast_charges=dynamite+pick survey_stakes=banner+pick
+float=ore+down gossan=ore+leaf chalk_marks=brick_pair+left pebble_drop=pit+ear stone_stairs=platform_stairs+pick shoring=log+shield
 [musicianship] lute
 b:coin_busking=lute+coin
 20=ear+note 45=lute+people 70=ship+note 99=quill+note

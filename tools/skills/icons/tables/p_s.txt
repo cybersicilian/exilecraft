@@ -30,7 +30,8 @@ crowd_pleaser=firework+heart scatter=firework+out fuse_timing=firework+clock hom
 [reading] read_book
 b:reach=read_book+out
 20=read_book+haste 45=read_book+quill 70=read_book+eye 99=bookshelf+eye
-bookmark=book+pin read_aloud=read_book+people photographic_memory=brain+book forbidden_text=grimoire+alert first_edition=read_book+coin
+bookmark=book+pin read_aloud=read_book+people photographic_memory=brain+book
+squint=sign+eye fine_hand=ledger_book+quill
 [riding] horse_head
 b:mount_speed=horse+haste
 20=saddle+no 45=horse_head+note 70=horse+up 99=horse+arrow
@@ -65,6 +66,7 @@ b:armor_efficiency=cuirass+up b:block=tower_shield+up
 shield_up=tower_shield+person bash=tower_shield+burst bulwark_stance=tower_shield+arrow rebuff=round_shield+bolt aegis=@aegis+star
 heavy_frame=greaves+haste anchor=anchor+person field_maintenance=cuirass+hammer iron_grip=mace+shield iron_will=cuirass+lock
 cover=tower_shield+right interpose=tower_shield+heart war_cry=war_horn+alert hold_fast=tower_shield+people thin_line=tower_shield+no
+shield_rest=tower_shield+wind lock_shields=tower_shield+link glancing_blow=cuirass+arrow dead_weight=cuirass+chain eyes_behind=eye+left drag_to_safety=hand+person
 [shivering] thermometer_cold
 b:chill_gained=thermometer_cold+down
 20=thermometer_cold+clock 45=sheep+heart 70=ice+drop 99=thermometer_cold+heart
@@ -85,6 +87,7 @@ b:quality=anvil+up b:heat_retention=anvil+flame
 forge_welding=ingot~g:iron+link edge_sense=blade+target damascus=blade+loop differential_hardening=blade+drop maker_s_mark=blade+scroll
 field_rivets=cuirass+pin articulation=cuirass+boot layering=cuirass+two tempered_shell=cuirass+flame bulwark=cuirass+plus
 lost_wax_casting=candle+gear alloy_lore=crucible+swap twin_cast=crucible+two slag_glass=window+flame bell_founding=crucible+bell
+spark_test=ingot+spark draw_out=ingot+right ringmaker=ring_band+chain padding=cloth+snow hand_crucible=crucible+hand remelt=crucible+loop
 [smuggling] false_crate
 b:chance_guard_searches=guard+down
 20=map+no 45=false_crate+lock 70=stall+moon 99=road+star
@@ -123,3 +126,11 @@ breaststroke=swimmer+mask undertow=wave+down water_fight=swimmer+sword lungful=l
 b:party_xp=crowd+up
 20=compass_rose+heart 45=fork_knife+people 70=handshake+bolt 99=handshake+clock
 warm_welcome=handshake+pin watch_your_back=crowd+eye pass_it_over=parcel+right tag_team=crossed_swords+two never_alone=bandaged_heart+people
+[overachiever] trophy
+b:legendary_xp=trophy+up
+20=trophy+eye 45=trophy+book 70=trophy+loop 99=trophy+crown
+humblebrag=trophy+heart study_group=book+people muscle_memory=wrench+slow no_days_off=bread+slow encore=trophy+lock
+[precision] dial
+b:critical_hit_damage=dial+up
+20=dial+half 45=dial+check 70=dial+magnify 99=dial+swap
+rule_of_thumb=thumb_up+target exact_change=purse_hand+check measure_twice=test_tube+two dead_reckoning=sextant+clock hairline=target_ring+skull
