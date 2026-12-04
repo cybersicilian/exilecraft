@@ -407,7 +407,7 @@ one-for-one swaps by mod stay with #602.
 | Shutter (`shutter`) | An open trapdoor flat against a wall, beside glass, a pane, bars or a Macaw's window | Macaw's shutter of its wood, folded back and hinged on the window's side (`mcwwindows:{wood}_shutter`) | 1,428 |
 | Table (`table`) | A fence post on a floor capped by a shut trapdoor, a pressure plate or a carpet | Handcrafted's table of the cap's wood (else the post's), joined with its neighbours; a carpet becomes its cloth | 1,213 |
 | Seat (`seat`) | Stairs with arms: an open trapdoor or a wall sign hugging the stair's side | Handcrafted chair (one stair) or couch (a straight row of 2 to 4) of the stairs' wood; the arms go | 1,127 arms |
-| Log strap (`log_strap`) | A flat rail lying on a log (#1451) | An Exile Wilderness log strap | 309 |
+| Log strap (`log_strap`) | A flat, straight rail lying on a log (#1451); curved and sloped rails stay rails | An Exile Wilderness log strap | 309 |
 | Floor (`floor`, #1987) | Shut trapdoors laid side by side as a floor: walkways across halls, galleries, lofts, decks. A group of one half at one height holding a 2×2 square and more than four trapdoors, or a straight bridge of 3+ over a drop with nothing solid beside it | Slabs of the trapdoors' wood at the same walking height: top-half trapdoors become top slabs; bottom-half ones sink into the block below (a top slab over air, planks in the floor they covered), else bottom slabs where the player still stands under what is over them | 2,206 (2026-12-03 scan, 10,644 templates) |
 
 - **Which blocks.** The decor dedup picked them (`docs/progression/families/decor.md`): Handcrafted's chair, table
@@ -420,6 +420,10 @@ one-for-one swaps by mod stay with #602.
   rotated or mirrored piece. Motifs keep no state, so every chunk of a large piece gets the same answer. Only pieces
   placed into a world are rewritten (world generation, `/place`, a structure block): a Create schematic or a Ponder
   scene keeps the player's own blocks.
+- **A motif can't crash world generation.** If one throws, the piece keeps its own mod's blocks and the error is
+  logged once per motif (`exile_wilderness/motifs`). A null replacement is ignored (`PieceView.put`). Before this, a
+  curved rail on a log handed the piece a null block and crashed the integrated server on the opening cutscene
+  (2026-12-03).
 - **Left alone, on purpose.** Trapdoors at a piece's edge (what lies past them is another piece's), shutters swung out
   square to the wall, wall panelling, ceiling and awning trapdoors, single stairs used as chairs with no arms,
   L-shaped and longer stair rows, and tracks on anything but logs. Planter boxes, trapdoor shelves and the rest of the

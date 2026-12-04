@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_wilderness.block;
 
 import com.mojang.serialization.MapCodec;
+import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -76,6 +77,7 @@ public final class LogStrapBlock extends Block {
     }
 
     /** The strap standing in for a flat, straight rail (in the same frame, so the template's rotation still applies); null for any other shape. */
+    @Nullable
     public BlockState fromRail(RailShape shape) {
         return switch (shape) {
             case NORTH_SOUTH -> defaultBlockState().setValue(AXIS, Direction.Axis.Z);

@@ -109,9 +109,12 @@ public final class PieceView {
         judged.add(pos.asLong());
     }
 
-    /** Stand {@code state} (in world facing) at {@code pos}; ignored where the piece places nothing. */
-    public void put(BlockPos pos, BlockState state) {
-        if (index.get(pos.asLong()) >= 0) {
+    /**
+     * Stand {@code state} (in world facing) at {@code pos}; ignored where the piece places nothing, and for a null
+     * state (a lookup that found no replacement), which would otherwise crash the piece's placement.
+     */
+    public void put(BlockPos pos, @Nullable BlockState state) {
+        if (state != null && index.get(pos.asLong()) >= 0) {
             writes.put(pos.asLong(), state);
         }
     }
