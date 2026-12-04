@@ -20,6 +20,7 @@ import com.cybersicilian.exile_core.bestiary.BestiaryView;
 import com.cybersicilian.exile_core.bestiary.SpecimenView;
 import com.cybersicilian.exile_core.bestiary.Specimens;
 import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.crafting.RecipeSkills;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.data.PlayerData;
 import com.cybersicilian.exile_core.house.HouseData;
@@ -32,7 +33,9 @@ import java.util.Locale;
 import javax.annotation.Nullable;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 
 /**
@@ -54,7 +57,18 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
     /** stat is {@code <skill>.<stat>}, its icon's name. */
     public record Bonus(String stat, String text, String value) {}
 
-    public record Unlock(int level, String text) {}
+    /**
+     * Something a skill gives at a level that is neither perk nor feat. A plain one (items empty) is a passive gain,
+     * always shown; a recipe one is a set of recipes that craft cleanly from that level (hard: not at all below it),
+     * items the first few things they make by id, count how many in all. Its icon is items' first, a silhouette until
+     * reached (Ian, 2026-12-04).
+     */
+    public record Unlock(int level, String text, List<ResourceLocation> items, int count, boolean hard) {
+        public boolean recipes() { return !items.isEmpty(); }
+    }
+
+    /** How many of a recipe unlock's items travel, for its icon and the names on hover. */
+    private static final int ITEMS_SHOWN = 8;
 
     /**
      * One card of the level-up offer. kind is a {@link com.cybersicilian.exile.rules.Draft.Kind} id; an attribute
@@ -76,7 +90,8 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
 
     /**
      * over and group: the superskill it nests under (null for none, or a superskill itself) and its group's name there.
-     * unlocks: only the ones reached. nextUnlock: the level of the next one, or 0 when none is left.
+     * unlocks: all of them in level order, reached or not, the recipe ones among them. nextUnlock: the level of the
+     * next plain one, or 0 when none is left.
      */
     public record SkillPage(Skill skill, @Nullable Skill over, String group, int level, long xp, long from, long to,
                             int legendary, boolean canLegendary,
@@ -219,18 +234,29 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
                     bonuses.add(b);
                 });
                 k.put("bonuses", bonuses);
-                ListTag unlocks = new ListTag();
+                // Every unlock, reached or not (passives always shown), then the recipes that steady at a level.
+                List<CompoundTag> unlocks = new ArrayList<>();
                 for (SkillTable.Unlock u : def.unlocks()) {
-                    if (u.level() > lvl) {
-                        k.putInt("next_unlock", u.level());
-                        break;
-                    }
+                    if (u.level() > lvl && !k.contains("next_unlock")) k.putInt("next_unlock", u.level());
                     CompoundTag ut = new CompoundTag();
                     ut.putInt("level", u.level());
                     ut.putString("text", u.text());
                     unlocks.add(ut);
                 }
-                k.put("unlocks", unlocks);
+                for (RecipeSkills.Shown r : RecipeSkills.INSTANCE.shown(s, player.server.getRecipeManager(), player.registryAccess())) {
+                    CompoundTag ut = new CompoundTag();
+                    ut.putInt("level", r.level());
+                    ListTag items = new ListTag();
+                    r.items().stream().limit(ITEMS_SHOWN).forEach(i -> items.add(StringTag.valueOf(i.toString())));
+                    ut.put("items", items);
+                    ut.putInt("count", r.items().size());
+                    ut.putBoolean("hard", r.hard());
+                    unlocks.add(ut);
+                }
+                unlocks.sort((a, b) -> Integer.compare(a.getInt("level"), b.getInt("level")));
+                ListTag ul = new ListTag();
+                ul.addAll(unlocks);
+                k.put("unlocks", ul);
                 ListTag perks = new ListTag();
                 for (Perks.Node n : def.constellation().nodes()) {
                     if (n.isRoot()) continue;   // the skill itself, never dealt
@@ -433,7 +459,16 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
             }
             List<Unlock> unlocks = new ArrayList<>();
             ListTag ul = k.getList("unlocks", Tag.TAG_COMPOUND);
-            for (int j = 0; j < ul.size(); j++) unlocks.add(new Unlock(ul.getCompound(j).getInt("level"), ul.getCompound(j).getString("text")));
+            for (int j = 0; j < ul.size(); j++) {
+                CompoundTag ut = ul.getCompound(j);
+                List<ResourceLocation> items = new ArrayList<>();
+                ListTag il = ut.getList("items", Tag.TAG_STRING);
+                for (int m = 0; m < il.size(); m++) {
+                    ResourceLocation id = ResourceLocation.tryParse(il.getString(m));
+                    if (id != null) items.add(id);
+                }
+                unlocks.add(new Unlock(ut.getInt("level"), ut.getString("text"), List.copyOf(items), ut.getInt("count"), ut.getBoolean("hard")));
+            }
             List<PerkLine> perks = new ArrayList<>();
             ListTag pl = k.getList("perks", Tag.TAG_COMPOUND);
             for (int j = 0; j < pl.size(); j++) {

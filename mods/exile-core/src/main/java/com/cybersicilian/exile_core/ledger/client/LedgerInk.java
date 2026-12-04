@@ -16,6 +16,7 @@ import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FormattedCharSequence;
+import net.minecraft.world.item.ItemStack;
 
 /** The Ledger's pen: how its pages write text, headers and bars, and draw a perk's icon. Shared by its page classes. */
 public final class LedgerInk {
@@ -127,6 +128,13 @@ public final class LedgerInk {
         RenderSystem.enableBlend();
         g.setColor(0.10f, 0.07f, 0.04f, 0.6f);
         icon(g, path, x, y);
+        g.setColor(1f, 1f, 1f, 1f);
+    }
+
+    /** An item not reached yet: its shape in the same flat dark ink as a locked perk. */
+    static void silhouette(GuiGraphics g, ItemStack item, int x, int y) {
+        g.setColor(0.12f, 0.09f, 0.06f, 1f);
+        g.renderFakeItem(item, x, y);
         g.setColor(1f, 1f, 1f, 1f);
     }
 
