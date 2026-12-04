@@ -3456,6 +3456,10 @@
     "layers": [
      {
       "texture": "exile_core:textures/entity/sleeper/shape/ears/bat.png",
+      "tint": "none"
+     },
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/ears/bat_colour.png",
       "tint": "colour"
      }
     ]
@@ -3483,10 +3487,7 @@
    },
    "species": [
     "tidekin",
-    "deep_one",
-    "marshling",
-    "coilkin",
-    "mantlefolk"
+    "deep_one"
    ]
   },
   {

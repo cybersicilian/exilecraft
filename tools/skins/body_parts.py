@@ -81,11 +81,16 @@ def _membrane(L: Layer, box: Box):
 
 # ---------------------------------------------------------------- ears
 
-def ears_pointed(S, s): S.pair(HEADS, (-5, -6.2, -1.2), (1, 3, 2), seed=s, pivot=(-4, -4, 0), turn=(-14, 0, -24), **SKIN); S.pair(HEADS, (-4.9, -7.6, -0.4), (1, 2, 1), seed=s + 1, pivot=(-4, -4, 0), turn=(-14, 0, -24), **SKIN)
+# Every ear's root is sunk half a pixel or more into the side or top of the head (x -4..4, y -8..0), so it grows from
+# the head instead of hanging beside it; a pair shares one texture, so a painted shape is symmetric.
+
+def ears_pointed(S, s): S.pair(HEADS, (-4.6, -6.2, -1.2), (1, 3, 2), seed=s, pivot=(-4, -4, 0), turn=(-14, 0, -24), **SKIN); S.pair(HEADS, (-4.5, -7.6, -0.4), (1, 2, 1), seed=s + 1, pivot=(-4, -4, 0), turn=(-14, 0, -24), **SKIN)
 
 
 def ears_long(S, s):
-    S.pair(HEADS, (-9, -6, -0.6), (5, 2, 1), seed=s, pivot=(-4, -5, 0), turn=(0, 18, 16), **SKIN)
+    """An elf's ear: a root two pixels tall from the side of the head, narrowing to a one-pixel tip."""
+    S.pair(HEADS, (-7.4, -6, -0.6), (4, 2, 1), seed=s, pivot=(-4, -5, 0), turn=(0, 18, 16), **SKIN)
+    S.pair(HEADS, (-9.4, -6.2, -0.5), (2, 1, 1), seed=s + 1, pivot=(-4, -5, 0), turn=(0, 18, 16), **SKIN)
 
 
 def ears_cat(S, s):
@@ -99,13 +104,37 @@ def ears_jackal(S, s):
 
 
 def ears_round(S, s): S.pair(HEADS, (-5.2, -9.8, -0.5), (3, 3, 1), seed=s, paint=_inner, **SKIN)
-def ears_floppy(S, s): S.pair(HEADS, (-5.4, -7, -2), (1, 5, 3), seed=s, pivot=(-4, -7, 0), turn=(0, 0, 14), **SKIN)
+def ears_floppy(S, s): S.pair(HEADS, (-4.6, -7, -2), (1, 5, 3), seed=s, pivot=(-4, -7, 0), turn=(0, 0, 14), **SKIN)
 def ears_cow(S, s): S.pair(HEADS, (-7.6, -6.4, -0.5), (4, 2, 1), seed=s, paint=_inner, pivot=(-4, -5.5, 0), turn=(0, 14, -10), **SKIN)
-def ears_pig(S, s): S.pair(HEADS, (-5.4, -6.6, -1), (1, 5, 4), seed=s, pivot=(-4, -6.6, 1), turn=(0, 0, 24), **SKIN)
+def ears_pig(S, s): S.pair(HEADS, (-4.6, -6.6, -1), (1, 5, 4), seed=s, pivot=(-4, -6.6, 1), turn=(0, 0, 24), **SKIN)
 
 
 def ears_bat(S, s):
-    S.pair(HEADS, (-8, -11, -0.5), (5, 6, 1), seed=s, paint=_membrane, pivot=(-4, -6, 0), turn=(0, 16, -6), **SKIN)
+    """Tall and pointed, standing from the top corners of the head and leaning out."""
+    S.pair(HEADS, (-5.6, -13, -0.5), (4, 6, 1), seed=s, paint=_pointed_ear, pivot=(-3.6, -7.5, 0), turn=(0, 12, -20), **SKIN)
+
+
+def _pointed_ear(L: Layer, box: Box):
+    """A tall ear narrowing to a tip at the top middle, pink inside; symmetric, since a pair shares the texture."""
+    for side in ("front", "back"):
+        x0, y0, w, h = box.face(side)
+        for y in range(h):
+            half = (y + 1) * w / (2 * h) + 0.25
+            for x in range(w):
+                if abs(x + 0.5 - w / 2) > half:
+                    L.erase(x0 + x, y0 + y)
+                elif side == "front" and y >= 2 and 0 < x < w - 1:
+                    L.put(x0 + x, y0 + y, "pinkskin", 1)
+    for side in ("left", "right"):
+        x0, y0, w, h = box.face(side)
+        for x in range(w):
+            for y in range(h - 2):
+                L.erase(x0 + x, y0 + y)
+    tx, ty, w, d = box.top()
+    for x in range(w):
+        for y in range(d):
+            if abs(x + 0.5 - w / 2) > 0.75:
+                L.erase(tx + x, ty + y)
 
 
 def ears_fin(S, s):
@@ -375,7 +404,7 @@ SPECIES: dict[str, dict[str, tuple[str, ...]]] = {
         "pointed": (), "long": ("starborn", "duskfolk", "illager", "kobold", "fellborn", "endling"),
         "cat": ("grimalkin",), "jackal": ("scentfolk", "kobold", "grimalkin"), "round": ("grimalkin", "scentfolk", "duskfolk", "aurochs", "ursan", "gnawling", "possumkin", "ringtail"),
         "floppy": ("scentfolk", "aurochs", "fenhulk", "torfolk", "capran"), "cow": ("aurochs", "torfolk"), "pig": ("piglin", "fenhulk"),
-        "bat": ("fellborn", "kobold", "duskfolk", "gravewoken"), "fin": ("tidekin", "deep_one", "marshling", "coilkin", "mantlefolk"),
+        "bat": ("fellborn", "kobold", "duskfolk", "gravewoken"), "fin": ("tidekin", "deep_one"),
         "tufted": ("aerieborn", "mosskin", "umvuthana"),
     },
     "horns": {

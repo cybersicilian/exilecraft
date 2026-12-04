@@ -3,7 +3,9 @@ tinted in game, any other ramp a trim drawn as it is. Head coordinates: x -4..4,
 """
 from __future__ import annotations
 
-from clothes_art import METAL, SOFT, _hem, _piped, brim, crown_of, shaggy
+import math
+
+from clothes_art import METAL, SOFT, _hem, brim, crown_of, shaggy
 from garments import hat
 from hair_art import _tuft
 from shapes import HEADS, drape
@@ -173,17 +175,42 @@ def bicorne(L, S, s):
     S.cube("head", (-3.5, -9.6, -3.5), (7, 3, 7), "cloth", s, grow=(0.4, 0, 0.4), **SOFT)
     for z, turn in ((-5, -14), (4, 14)):
         S.cube("head", (-8, -12.6, z), (16, 5, 1), "cloth", s + 1, grow=(0, 0, -0.2), pivot=(0, -7.6, z + 0.5), turn=(turn, 0, 0),
-               **SOFT, paint=lambda l, b: (_piped(l, b), _crescent(l, b)))
+               **SOFT, paint=_half_moon)
 
 
-def _crescent(L: Layer, box: Box):
-    """Round off a flap's upper corners."""
+def _arc(w: int, h: int) -> list[int]:
+    """The top row of each column of a half-moon w wide and h tall: an ellipse's upper half, at least a pixel tall."""
+    return [min(h - 1, h - round(h * math.sqrt(max(0.0, 1 - ((x + 0.5 - w / 2) / (w / 2)) ** 2)))) for x in range(w)]
+
+
+def _half_moon(L: Layer, box: Box):
+    """A bicorne's flap: cloth cut to a half-moon, braided along its curved edge (front and back), its ends and top
+    trimmed to the curve so no piping stands off the cloth."""
+    tops = _arc(box.w, box.h)
     for side in ("front", "back"):
+        x0, y0, w, h = box.face(side)
+        col = tops if side == "front" else tops[::-1]
+        for x in range(w):
+            for y in range(h):
+                if y < col[x]:
+                    L.erase(x0 + x, y0 + y)
+                elif y == col[x]:
+                    L.put(x0 + x, y0 + y, "brass", 3 if x % 3 else 5)
+    for side, top in (("right", tops[0]), ("left", tops[-1])):
         x0, y0, w, h = box.face(side)
         for x in range(w):
             for y in range(h):
-                if y < h - 1 - (w / 2 - abs(x - (w - 1) / 2)) * h / (w / 2) + 1:
+                if y < top:
                     L.erase(x0 + x, y0 + y)
+                elif y == top:
+                    L.put(x0 + x, y0 + y, "brass", 3)
+    tx, ty, w, d = box.top()
+    for x in range(w):
+        for y in range(d):
+            if tops[x] == 0:
+                L.put(tx + x, ty + y, "brass", 3)
+            else:
+                L.erase(tx + x, ty + y)
 
 
 def feathered_cap(L, S, s):
