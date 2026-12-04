@@ -917,6 +917,13 @@ drawn from the seed, and every player sees the same map.
     (Moor, Heights, Tops, Uplands, High ..., Rigg, Heath). A voice keeps each kind word to one form. Existing worlds
     keep the names their register holds; a region the terrain now reads as another kind is named afresh.
     `RegionsTest.reliefAloneIsHillsNotFells`; the globe tool mirrors it (`tools/globe/js/geography.js`).
+  - *Wide voices* (Ian, 2026-12-04: "continue to expand diversity"). Every kind, water, peak and town has six to ten
+    forms in the Settler voice (160 forms to 258), which names nearly all of the Wake and the Settling; Starwatch (68
+    to 116) and Artificer (63 to 107) got more forms too, and name their own towns now ("Seleth Rest", "Castra Velium",
+    "Pons Aurex") where they borrowed Settler's. A form is mostly one voice's own, so a shared ending isn't drawn twice
+    as often. On the globe tool's seed 20261201, distinct endings went from 71 to 97 of 141 regions, 33 to 50 of 77
+    peaks and 22 to 36 of 58 towns, and no region ending is used more than 6 times. Neighbouring regions are not
+    steered apart: with this many forms a repeat next door is about one in nine.
   - *Seas by shape* (Ian, 2026-12-01: "bodies of water need more variety"). A sea region's shape is read by
     `geo/SeaShape`: sixteen rays from its middle out to one and a half region spacings, each to the first land.
     Land close on two opposite bearings (the crossing under two thirds of a spacing) with open water two ways is a
