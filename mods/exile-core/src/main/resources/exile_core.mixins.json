@@ -6,6 +6,8 @@
   "mixins": [
     "AdvancementFilterMixin",
     "ItemStackBrokenMixin",
+    "ItemStackWearMixin",
+    "MobEffectInstanceAccess",
     "EnchantActMixin",
     "CraftedByActMixin",
     "RecipeCraftedActMixin",

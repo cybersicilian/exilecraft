@@ -13,12 +13,22 @@
     {
       "stat": "cursed.curse_effects",
       "at99": 0.5,
-      "text": "less curse effects on you"
+      "text": "less time under harmful effects while you wear or wield cursed gear",
+      "kind": "effect_time",
+      "effects": "harmful",
+      "per": -1,
+      "when": [
+        "cursed"
+      ]
     },
     {
-      "stat": "cursed.duration_curses_pass",
-      "at99": 0.3,
-      "text": "duration of curses you pass on"
+      "stat": "cursed.spite",
+      "at99": 0.45,
+      "text": "damage while you wear or wield cursed gear",
+      "kind": "damage",
+      "when": [
+        "cursed"
+      ]
     }
   ],
   "unlocks": [

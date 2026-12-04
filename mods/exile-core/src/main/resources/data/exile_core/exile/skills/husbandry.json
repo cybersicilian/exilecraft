@@ -11,13 +11,16 @@
   "bonuses": [
     {
       "stat": "husbandry.yield",
-      "at99": 0.25,
-      "text": "animal yield"
+      "at99": 0.5,
+      "text": "chance of one more drop from livestock",
+      "kind": "drops",
+      "mobs": "#exile_core:livestock"
     },
     {
       "stat": "husbandry.breeding",
-      "at99": 0.2,
-      "text": "breeding success"
+      "at99": 0.3,
+      "text": "chance a breeding brings twins",
+      "kind": "custom"
     }
   ],
   "unlocks": [

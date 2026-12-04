@@ -12,13 +12,10 @@
   "bonuses": [
     {
       "stat": "gardening.flowers_shears_harvest",
-      "at99": 0.3,
-      "text": "flowers from shears and harvest"
-    },
-    {
-      "stat": "gardening.bees_visit_garden",
-      "at99": 0.3,
-      "text": "bees visit your garden more often"
+      "at99": 0.75,
+      "text": "chance of one more flower you pick",
+      "kind": "drops",
+      "blocks": "#minecraft:flowers"
     }
   ],
   "unlocks": [

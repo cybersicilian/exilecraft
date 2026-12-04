@@ -13,12 +13,12 @@
     {
       "stat": "skating.speed_ice",
       "at99": 0.3,
-      "text": "speed on ice"
-    },
-    {
-      "stat": "skating.fall_damage_onto",
-      "at99": 0.5,
-      "text": "less fall damage onto ice"
+      "text": "speed on ice",
+      "kind": "attribute",
+      "attribute": "minecraft:generic.movement_speed",
+      "when": [
+        "on_ice"
+      ]
     }
   ],
   "unlocks": [

@@ -14,12 +14,9 @@
     {
       "stat": "fermentation.keg_speed",
       "at99": 0.3,
-      "text": "keg speed"
-    },
-    {
-      "stat": "fermentation.batches_spoiled",
-      "at99": 0.3,
-      "text": "fewer batches spoiled"
+      "text": "keg speed",
+      "kind": "custom",
+      "pending": "#1001"
     }
   ],
   "unlocks": [

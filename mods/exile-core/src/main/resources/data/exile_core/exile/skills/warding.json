@@ -12,12 +12,16 @@
     {
       "stat": "warding.healing",
       "at99": 0.5,
-      "text": "healing"
+      "text": "power of healing and holy spells",
+      "kind": "attribute",
+      "attribute": "irons_spellbooks:holy_spell_power"
     },
     {
       "stat": "warding.ward_strength",
-      "at99": 0.3,
-      "text": "ward strength"
+      "at99": 0.2,
+      "text": "less harm to allies within 8 blocks of you",
+      "kind": "harm",
+      "to": "allies"
     }
   ],
   "unlocks": [

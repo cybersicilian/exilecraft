@@ -13,12 +13,9 @@
     {
       "stat": "teaching.teaching_range",
       "at99": 0.3,
-      "text": "teaching range"
-    },
-    {
-      "stat": "teaching.friends_near_waste",
-      "at99": 0.3,
-      "text": "friends near you waste less when they fail"
+      "text": "teaching range",
+      "kind": "custom",
+      "pending": "#1001"
     }
   ],
   "unlocks": [

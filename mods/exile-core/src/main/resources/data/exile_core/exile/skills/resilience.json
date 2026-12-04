@@ -12,8 +12,9 @@
   "bonuses": [
     {
       "stat": "resilience.harm",
-      "at99": 0.1,
-      "text": "less harm"
+      "at99": 0.15,
+      "text": "less harm",
+      "kind": "custom"
     }
   ],
   "unlocks": [

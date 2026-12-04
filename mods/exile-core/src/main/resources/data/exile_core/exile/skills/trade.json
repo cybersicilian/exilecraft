@@ -11,13 +11,15 @@
   "bonuses": [
     {
       "stat": "trade.prices",
-      "at99": 0.2,
-      "text": "better prices"
+      "at99": 0.25,
+      "text": "better prices",
+      "kind": "custom"
     },
     {
       "stat": "trade.relationships",
       "at99": 0.5,
-      "text": "faster relationships with townsfolk"
+      "text": "faster relationships with townsfolk",
+      "kind": "custom"
     }
   ],
   "unlocks": [

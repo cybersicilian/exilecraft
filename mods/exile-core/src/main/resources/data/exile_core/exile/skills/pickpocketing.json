@@ -13,12 +13,14 @@
     {
       "stat": "pickpocketing.grudge_caught",
       "at99": 0.5,
-      "text": "less grudge when caught"
+      "text": "less grudge when caught",
+      "kind": "custom"
     },
     {
       "stat": "pickpocketing.lifted_items_sell",
       "at99": 0.2,
-      "text": "lifted items sell for more"
+      "text": "lifted items sell for more",
+      "kind": "custom"
     }
   ],
   "unlocks": [

@@ -14,12 +14,9 @@
     {
       "stat": "masonry.stonecutter_output",
       "at99": 0.3,
-      "text": "stonecutter output"
-    },
-    {
-      "stat": "masonry.stone_walls_cut",
-      "at99": 0.3,
-      "text": "stone walls you cut take Breachers longer"
+      "text": "stonecutter output",
+      "kind": "custom",
+      "pending": "#1001"
     }
   ],
   "unlocks": [

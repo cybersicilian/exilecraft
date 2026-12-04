@@ -13,12 +13,8 @@
     {
       "stat": "freeloading.inn_tavern_prices",
       "at99": 0.5,
-      "text": "lower inn and tavern prices"
-    },
-    {
-      "stat": "freeloading.borrowed_tools_wear",
-      "at99": 0.3,
-      "text": "borrowed tools wear slower"
+      "text": "lower inn and tavern prices",
+      "kind": "custom"
     }
   ],
   "unlocks": [

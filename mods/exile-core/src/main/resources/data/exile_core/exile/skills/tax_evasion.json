@@ -13,12 +13,9 @@
     {
       "stat": "tax_evasion.tolls_tithes_pay",
       "at99": 0.3,
-      "text": "less tolls and tithes you pay"
-    },
-    {
-      "stat": "tax_evasion.chance_toll_dodge",
-      "at99": 0.3,
-      "text": "less chance a toll dodge is seen"
+      "text": "less tolls and tithes you pay",
+      "kind": "custom",
+      "pending": "#1001"
     }
   ],
   "unlocks": [

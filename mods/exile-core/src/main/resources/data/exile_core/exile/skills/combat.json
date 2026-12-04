@@ -50,7 +50,8 @@
     {
       "stat": "combat.learning",
       "at99": 0.25,
-      "text": "Combat skills train faster"
+      "text": "Combat skills train faster",
+      "kind": "custom"
     }
   ],
   "unlocks": [

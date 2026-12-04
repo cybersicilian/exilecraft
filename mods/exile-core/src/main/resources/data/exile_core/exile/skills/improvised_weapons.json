@@ -12,13 +12,12 @@
   "bonuses": [
     {
       "stat": "improvised_weapons.damage_non_weapons",
-      "at99": 0.5,
-      "text": "damage with non-weapons"
-    },
-    {
-      "stat": "improvised_weapons.tools_used_as",
-      "at99": 0.3,
-      "text": "tools used as weapons wear slower"
+      "at99": 0.6,
+      "text": "damage with things that aren't weapons",
+      "kind": "damage",
+      "when": [
+        "improvised"
+      ]
     }
   ],
   "unlocks": [

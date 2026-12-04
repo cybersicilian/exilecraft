@@ -13,12 +13,9 @@
     {
       "stat": "middle_management.wages",
       "at99": 0.2,
-      "text": "lower wages"
-    },
-    {
-      "stat": "middle_management.workers_quit",
-      "at99": 0.5,
-      "text": "workers quit less"
+      "text": "lower wages",
+      "kind": "custom",
+      "pending": "#1001"
     }
   ],
   "unlocks": [

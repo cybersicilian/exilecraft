@@ -12,13 +12,16 @@
   "bonuses": [
     {
       "stat": "arson.fire_damage",
-      "at99": 0.5,
-      "text": "less fire damage to you"
+      "at99": 0.75,
+      "text": "less fire damage to you",
+      "kind": "custom"
     },
     {
       "stat": "arson.firebomb_radius",
       "at99": 0.3,
-      "text": "firebomb radius"
+      "text": "firebomb radius",
+      "kind": "custom",
+      "pending": "#1001"
     }
   ],
   "unlocks": [

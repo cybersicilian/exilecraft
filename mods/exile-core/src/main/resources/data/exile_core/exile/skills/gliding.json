@@ -13,12 +13,20 @@
     {
       "stat": "gliding.glide_distance",
       "at99": 0.3,
-      "text": "glide distance"
+      "text": "slower drop while gliding",
+      "kind": "attribute",
+      "attribute": "minecraft:generic.gravity",
+      "per": -1,
+      "when": [
+        "gliding"
+      ]
     },
     {
       "stat": "gliding.elytra_wear",
-      "at99": 0.3,
-      "text": "less elytra wear"
+      "at99": 0.6,
+      "text": "chance gliding wings take no wear",
+      "kind": "wear",
+      "items": "minecraft:elytra"
     }
   ],
   "unlocks": [

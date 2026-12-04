@@ -11,13 +11,17 @@
   "bonuses": [
     {
       "stat": "farming.yield",
-      "at99": 0.25,
-      "text": "crop and animal yield"
+      "at99": 0.5,
+      "text": "chance of one more of a ripe harvest",
+      "kind": "drops",
+      "blocks": "trains",
+      "ripe": true
     },
     {
-      "stat": "farming.breeding",
-      "at99": 0.2,
-      "text": "crop breeding success"
+      "stat": "farming.replant",
+      "at99": 0.5,
+      "text": "chance a ripe crop you harvest replants itself",
+      "kind": "custom"
     }
   ],
   "unlocks": [

@@ -13,12 +13,9 @@
     {
       "stat": "photography.shots_film_roll",
       "at99": 0.3,
-      "text": "shots per film roll"
-    },
-    {
-      "stat": "photography.flash_range",
-      "at99": 0.5,
-      "text": "flash range"
+      "text": "shots per film roll",
+      "kind": "custom",
+      "pending": "#1001"
     }
   ],
   "unlocks": [

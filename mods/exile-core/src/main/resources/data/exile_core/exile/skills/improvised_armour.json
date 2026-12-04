@@ -12,13 +12,12 @@
   "bonuses": [
     {
       "stat": "improvised_armour.protection_junk_armour",
-      "at99": 0.3,
-      "text": "protection from junk armour"
-    },
-    {
-      "stat": "improvised_armour.weight_junk_armour",
-      "at99": 0.5,
-      "text": "less weight of junk armour"
+      "at99": 0.6,
+      "text": "less harm while you wear junk as armour",
+      "kind": "harm",
+      "when": [
+        "wearing:#exile_core:improvised_armour"
+      ]
     }
   ],
   "unlocks": [

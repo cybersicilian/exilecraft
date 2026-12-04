@@ -13,12 +13,9 @@
     {
       "stat": "musicianship.coin_busking",
       "at99": 0.3,
-      "text": "coin from busking"
-    },
-    {
-      "stat": "musicianship.instrument_wear",
-      "at99": 0.3,
-      "text": "less instrument wear"
+      "text": "coin from busking",
+      "kind": "custom",
+      "pending": "#1001"
     }
   ],
   "unlocks": [

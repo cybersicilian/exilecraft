@@ -42,7 +42,8 @@
     {
       "stat": "industrialist.learning",
       "at99": 0.25,
-      "text": "Industrialist skills train faster"
+      "text": "Industrialist skills train faster",
+      "kind": "custom"
     }
   ],
   "unlocks": [

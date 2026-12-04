@@ -13,12 +13,9 @@
     {
       "stat": "seed_spitting.spit_range",
       "at99": 0.5,
-      "text": "spit range"
-    },
-    {
-      "stat": "seed_spitting.chance_spat_seed",
-      "at99": 0.3,
-      "text": "chance a spat seed takes root"
+      "text": "spit range",
+      "kind": "custom",
+      "pending": "#1001"
     }
   ],
   "unlocks": [

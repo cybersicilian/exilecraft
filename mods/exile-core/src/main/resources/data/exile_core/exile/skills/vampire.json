@@ -13,7 +13,8 @@
     {
       "stat": "vampire.feed_heal",
       "at99": 1.0,
-      "text": "health from each feed"
+      "text": "health from each feed",
+      "kind": "custom"
     }
   ],
   "unlocks": [

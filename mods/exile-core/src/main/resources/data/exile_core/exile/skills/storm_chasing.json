@@ -11,14 +11,14 @@
   },
   "bonuses": [
     {
-      "stat": "storm_chasing.lightning_damage",
-      "at99": 0.5,
-      "text": "less lightning damage"
-    },
-    {
       "stat": "storm_chasing.movement_speed_storms",
       "at99": 0.3,
-      "text": "movement speed in storms"
+      "text": "movement speed in rain and storms",
+      "kind": "attribute",
+      "attribute": "minecraft:generic.movement_speed",
+      "when": [
+        "storm"
+      ]
     }
   ],
   "unlocks": [

@@ -12,8 +12,9 @@
   "bonuses": [
     {
       "stat": "rotproof.decay_harm",
-      "at99": 0.4,
-      "text": "less decay harm"
+      "at99": 0.45,
+      "text": "less decay harm",
+      "kind": "custom"
     }
   ],
   "unlocks": [

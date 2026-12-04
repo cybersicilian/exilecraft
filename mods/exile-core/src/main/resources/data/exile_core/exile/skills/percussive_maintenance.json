@@ -13,12 +13,14 @@
     {
       "stat": "percussive_maintenance.chance_thump_works",
       "at99": 0.3,
-      "text": "chance a thump works"
+      "text": "chance a thump works",
+      "kind": "custom"
     },
     {
       "stat": "percussive_maintenance.hurt_hand_thump",
       "at99": 0.5,
-      "text": "less hurt to your hand when a thump misses"
+      "text": "less hurt to your hand when a thump misses",
+      "kind": "custom"
     }
   ],
   "unlocks": [

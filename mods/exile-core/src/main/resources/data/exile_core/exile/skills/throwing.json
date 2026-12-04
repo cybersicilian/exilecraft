@@ -12,12 +12,15 @@
     {
       "stat": "throwing.damage",
       "at99": 0.5,
-      "text": "thrown damage"
+      "text": "thrown damage",
+      "kind": "custom"
     },
     {
       "stat": "throwing.range",
       "at99": 0.3,
-      "text": "throw range"
+      "text": "throw speed and range",
+      "kind": "launch",
+      "shots": "#exile_core:projectiles/thrown"
     }
   ],
   "unlocks": [

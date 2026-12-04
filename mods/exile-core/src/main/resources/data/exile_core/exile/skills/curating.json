@@ -13,12 +13,9 @@
     {
       "stat": "curating.home_score_displays",
       "at99": 0.3,
-      "text": "home score from displays"
-    },
-    {
-      "stat": "curating.things_display_never",
-      "at99": 1,
-      "text": "things on display never decay or despawn"
+      "text": "home score from displays",
+      "kind": "custom",
+      "pending": "#1001"
     }
   ],
   "unlocks": [

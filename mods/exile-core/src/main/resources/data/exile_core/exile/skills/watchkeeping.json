@@ -11,14 +11,14 @@
   },
   "bonuses": [
     {
-      "stat": "watchkeeping.night_sight_high",
-      "at99": 0.3,
-      "text": "night sight from high ground"
-    },
-    {
-      "stat": "watchkeeping.guards_rota_tire",
-      "at99": 0.3,
-      "text": "guards on your rota tire slower"
+      "stat": "watchkeeping.night_watch",
+      "at99": 0.45,
+      "text": "damage to hostiles at night",
+      "kind": "damage",
+      "when": [
+        "night",
+        "hostile"
+      ]
     }
   ],
   "unlocks": [

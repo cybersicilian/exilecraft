@@ -12,12 +12,14 @@
     {
       "stat": "sentinel.armor_efficiency",
       "at99": 0.3,
-      "text": "armour efficiency"
+      "text": "less harm through your armour",
+      "kind": "custom"
     },
     {
       "stat": "sentinel.block",
       "at99": 0.3,
-      "text": "block strength"
+      "text": "block strength",
+      "kind": "custom"
     }
   ],
   "unlocks": [

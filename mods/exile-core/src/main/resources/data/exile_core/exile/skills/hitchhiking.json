@@ -12,13 +12,22 @@
   "bonuses": [
     {
       "stat": "hitchhiking.passenger_damage_crashes",
-      "at99": 0.5,
-      "text": "less passenger damage in crashes"
+      "at99": 0.6,
+      "text": "less harm while you ride as a passenger",
+      "kind": "harm",
+      "when": [
+        "passenger"
+      ]
     },
     {
       "stat": "hitchhiking.stamina_regained_as",
-      "at99": 0.3,
-      "text": "stamina regained as a passenger"
+      "at99": 0.8,
+      "text": "stamina back faster while you ride as a passenger",
+      "kind": "stamina",
+      "regen": true,
+      "when": [
+        "passenger"
+      ]
     }
   ],
   "unlocks": [

@@ -13,12 +13,14 @@
     {
       "stat": "looting.pocket_rolls",
       "at99": 0.3,
-      "text": "pocket rolls"
+      "text": "pocket rolls",
+      "kind": "custom"
     },
     {
       "stat": "looting.search_time",
       "at99": 0.5,
-      "text": "less search time"
+      "text": "less search time",
+      "kind": "custom"
     }
   ],
   "unlocks": [

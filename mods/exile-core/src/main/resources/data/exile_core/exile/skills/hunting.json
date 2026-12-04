@@ -11,13 +11,17 @@
   "bonuses": [
     {
       "stat": "hunting.yield",
-      "at99": 0.3,
-      "text": "hide and meat from game"
+      "at99": 0.5,
+      "text": "chance of one more hide or cut from a beast you kill",
+      "kind": "drops",
+      "mobs": "#exile_core:pelted"
     },
     {
       "stat": "hunting.notice",
-      "at99": 0.3,
-      "text": "game notices you later"
+      "at99": 0.4,
+      "text": "less distance wild beasts notice you from",
+      "kind": "unseen",
+      "by": "#exile_core:pelted"
     }
   ],
   "unlocks": [

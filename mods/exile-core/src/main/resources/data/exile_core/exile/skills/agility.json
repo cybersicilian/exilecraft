@@ -12,12 +12,30 @@
     {
       "stat": "agility.move_speed",
       "at99": 0.2,
-      "text": "movement speed"
+      "text": "movement speed",
+      "kind": "attribute",
+      "attribute": "minecraft:generic.movement_speed"
     },
     {
       "stat": "agility.stamina_cost",
-      "at99": 0.3,
-      "text": "less stamina per move"
+      "at99": 0.4,
+      "text": "less stamina per move",
+      "kind": "custom"
+    },
+    {
+      "stat": "agility.safe_fall",
+      "at99": 2,
+      "text": "blocks you can fall without harm",
+      "kind": "attribute",
+      "attribute": "minecraft:generic.safe_fall_distance",
+      "op": "add"
+    },
+    {
+      "stat": "agility.step_height",
+      "at99": 0.7,
+      "text": "step height: a full block at 99",
+      "kind": "attribute",
+      "attribute": "minecraft:generic.step_height"
     }
   ],
   "unlocks": [

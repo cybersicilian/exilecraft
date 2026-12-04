@@ -12,12 +12,15 @@
     {
       "stat": "gunnery.damage",
       "at99": 0.5,
-      "text": "gun damage"
+      "text": "gun damage",
+      "kind": "custom"
     },
     {
-      "stat": "gunnery.reload_speed",
+      "stat": "gunnery.velocity",
       "at99": 0.3,
-      "text": "reload speed"
+      "text": "muzzle speed: your rounds drop less and reach farther",
+      "kind": "launch",
+      "shots": "#exile_core:projectiles/guns"
     }
   ],
   "unlocks": [

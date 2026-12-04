@@ -11,14 +11,11 @@
   },
   "bonuses": [
     {
-      "stat": "petting.taming_chance",
-      "at99": 0.3,
-      "text": "taming chance"
-    },
-    {
       "stat": "petting.tamed_animals_pet",
-      "at99": 0.3,
-      "text": "tamed animals you pet take less damage"
+      "at99": 0.6,
+      "text": "less harm to your tamed animals",
+      "kind": "harm",
+      "to": "pets"
     }
   ],
   "unlocks": [

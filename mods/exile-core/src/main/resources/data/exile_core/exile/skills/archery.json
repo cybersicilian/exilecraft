@@ -12,12 +12,14 @@
     {
       "stat": "archery.damage",
       "at99": 0.5,
-      "text": "bow damage"
+      "text": "bow damage",
+      "kind": "custom"
     },
     {
       "stat": "archery.draw_speed",
       "at99": 0.3,
-      "text": "draw speed"
+      "text": "draw speed",
+      "kind": "custom"
     }
   ],
   "unlocks": [

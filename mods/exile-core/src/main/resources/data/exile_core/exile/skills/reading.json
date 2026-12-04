@@ -11,14 +11,10 @@
   },
   "bonuses": [
     {
-      "stat": "reading.lore_found_books",
-      "at99": 0.3,
-      "text": "lore found in books"
-    },
-    {
-      "stat": "reading.ink_paper_used",
-      "at99": 0.3,
-      "text": "less ink and paper used writing"
+      "stat": "reading.reach",
+      "at99": 18,
+      "text": "blocks farther a sign reads from",
+      "kind": "custom"
     }
   ],
   "unlocks": [

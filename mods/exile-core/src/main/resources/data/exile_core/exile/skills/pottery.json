@@ -13,12 +13,9 @@
     {
       "stat": "pottery.kiln_speed",
       "at99": 0.3,
-      "text": "kiln speed"
-    },
-    {
-      "stat": "pottery.fired_pieces_sell",
-      "at99": 0.3,
-      "text": "fired pieces sell for more"
+      "text": "kiln speed",
+      "kind": "custom",
+      "pending": "#1001"
     }
   ],
   "unlocks": [

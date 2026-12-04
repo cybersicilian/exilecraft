@@ -12,13 +12,19 @@
   "bonuses": [
     {
       "stat": "clumsiness.self_inflicted_damage",
-      "at99": 0.5,
-      "text": "less self-inflicted damage"
+      "at99": 0.6,
+      "text": "less harm from your own blasts, fires and traps",
+      "kind": "harm",
+      "when": [
+        "own"
+      ]
     },
     {
       "stat": "clumsiness.damage_foes_caught",
-      "at99": 0.3,
-      "text": "damage to foes caught in your mishaps"
+      "at99": 1.0,
+      "text": "harm your explosions do to foes caught in them",
+      "kind": "damage",
+      "damage": "#minecraft:is_explosion"
     }
   ],
   "unlocks": [

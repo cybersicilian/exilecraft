@@ -12,8 +12,9 @@
   "bonuses": [
     {
       "stat": "afterglow.radiation_harm",
-      "at99": 0.4,
-      "text": "less radiation harm"
+      "at99": 0.45,
+      "text": "less radiation harm",
+      "kind": "custom"
     }
   ],
   "unlocks": [

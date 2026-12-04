@@ -13,12 +13,17 @@
     {
       "stat": "swimming.swim_speed",
       "at99": 0.3,
-      "text": "swim speed"
+      "text": "swim speed",
+      "kind": "attribute",
+      "attribute": "neoforge:swim_speed"
     },
     {
       "stat": "swimming.breath",
-      "at99": 0.5,
-      "text": "breath"
+      "at99": 2,
+      "text": "breath: each point is a level of Respiration",
+      "kind": "attribute",
+      "attribute": "minecraft:generic.oxygen_bonus",
+      "op": "add"
     }
   ],
   "unlocks": [

@@ -11,14 +11,11 @@
   },
   "bonuses": [
     {
-      "stat": "caravaneering.damage_carts_guard",
-      "at99": 0.3,
-      "text": "less damage to carts you guard"
-    },
-    {
       "stat": "caravaneering.caravan_speed_travel",
       "at99": 0.2,
-      "text": "caravan speed while you travel with it"
+      "text": "caravan speed while you travel with it",
+      "kind": "custom",
+      "pending": "#1001"
     }
   ],
   "unlocks": [

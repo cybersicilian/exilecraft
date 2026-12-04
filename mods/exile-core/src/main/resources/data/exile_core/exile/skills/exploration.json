@@ -12,12 +12,15 @@
     {
       "stat": "exploration.bestiary",
       "at99": 0.5,
-      "text": "bestiary fill speed"
+      "text": "bestiary fill speed",
+      "kind": "custom"
     },
     {
-      "stat": "exploration.finds",
+      "stat": "exploration.boss_spoils",
       "at99": 0.5,
-      "text": "chance a chest you open first holds one more of a find"
+      "text": "chance a boss you fell drops one more of its spoils",
+      "kind": "drops",
+      "mobs": "#c:bosses"
     }
   ],
   "unlocks": [

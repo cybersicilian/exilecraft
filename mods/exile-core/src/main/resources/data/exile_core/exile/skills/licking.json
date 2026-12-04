@@ -11,14 +11,10 @@
   },
   "bonuses": [
     {
-      "stat": "licking.harm_licking_something",
-      "at99": 0.5,
-      "text": "less harm from licking something bad"
-    },
-    {
       "stat": "licking.salt_licks",
-      "at99": 0.3,
-      "text": "benefit from salt licks"
+      "at99": 0.5,
+      "text": "of your stamina back from a lick of salt",
+      "kind": "custom"
     }
   ],
   "unlocks": [

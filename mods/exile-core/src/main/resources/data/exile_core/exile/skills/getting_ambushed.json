@@ -12,13 +12,12 @@
   "bonuses": [
     {
       "stat": "getting_ambushed.damage_attackers_can",
-      "at99": 0.3,
-      "text": "less damage from attackers you can't see"
-    },
-    {
-      "stat": "getting_ambushed.speed_turning_face",
-      "at99": 0.3,
-      "text": "speed turning to face a threat"
+      "at99": 0.6,
+      "text": "less harm from attackers behind you",
+      "kind": "harm",
+      "when": [
+        "unseen"
+      ]
     }
   ],
   "unlocks": [

@@ -49,7 +49,8 @@
     {
       "stat": "naturalist.learning",
       "at99": 0.25,
-      "text": "Naturalist skills train faster"
+      "text": "Naturalist skills train faster",
+      "kind": "custom"
     }
   ],
   "unlocks": [

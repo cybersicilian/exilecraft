@@ -13,12 +13,9 @@
     {
       "stat": "highway_robbery.cargo_handed_over",
       "at99": 0.3,
-      "text": "cargo handed over"
-    },
-    {
-      "stat": "highway_robbery.grudge_standing_lost",
-      "at99": 0.3,
-      "text": "less grudge and standing lost for a robbery without blood"
+      "text": "cargo handed over",
+      "kind": "custom",
+      "pending": "#1001"
     }
   ],
   "unlocks": [

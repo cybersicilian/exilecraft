@@ -13,12 +13,16 @@
     {
       "stat": "enchanting.cost",
       "at99": 0.3,
-      "text": "less Resonance per enchantment"
+      "text": "less Resonance per enchantment",
+      "kind": "custom",
+      "pending": "#916"
     },
     {
       "stat": "enchanting.shelf_power",
       "at99": 0.3,
-      "text": "shelf power"
+      "text": "shelf power",
+      "kind": "custom",
+      "pending": "#916"
     }
   ],
   "unlocks": [

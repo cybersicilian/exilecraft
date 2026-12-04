@@ -13,12 +13,14 @@
     {
       "stat": "lying.chance_lie_believed",
       "at99": 0.3,
-      "text": "chance a lie is believed"
+      "text": "chance a lie is believed",
+      "kind": "custom"
     },
     {
       "stat": "lying.mark_lie_fails",
       "at99": 0.3,
-      "text": "less mark when a lie fails"
+      "text": "less mark when a lie fails",
+      "kind": "custom"
     }
   ],
   "unlocks": [

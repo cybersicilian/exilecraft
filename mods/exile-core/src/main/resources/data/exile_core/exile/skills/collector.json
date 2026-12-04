@@ -34,7 +34,8 @@
     {
       "stat": "collector.learning",
       "at99": 0.25,
-      "text": "Collector skills train faster"
+      "text": "Collector skills train faster",
+      "kind": "custom"
     }
   ],
   "unlocks": [

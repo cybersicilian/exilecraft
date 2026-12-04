@@ -11,14 +11,11 @@
   },
   "bonuses": [
     {
-      "stat": "firemaking.fuel_burned_fires",
-      "at99": 0.3,
-      "text": "less fuel burned by fires you lit"
-    },
-    {
-      "stat": "firemaking.healing_campfire_radius",
-      "at99": 0.5,
-      "text": "Healing Campfire radius around them"
+      "stat": "firemaking.igniter_wear",
+      "at99": 0.6,
+      "text": "chance a fire starter takes no wear",
+      "kind": "wear",
+      "items": "#exile_core:igniters"
     }
   ],
   "unlocks": [

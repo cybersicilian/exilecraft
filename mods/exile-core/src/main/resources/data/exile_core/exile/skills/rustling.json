@@ -13,12 +13,9 @@
     {
       "stat": "rustling.speed_leading_animals",
       "at99": 0.3,
-      "text": "speed leading animals"
-    },
-    {
-      "stat": "rustling.noise_them",
-      "at99": 0.3,
-      "text": "less noise from them"
+      "text": "speed leading animals",
+      "kind": "custom",
+      "pending": "#1001"
     }
   ],
   "unlocks": [

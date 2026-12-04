@@ -13,12 +13,14 @@
     {
       "stat": "alchemy.brew_strength",
       "at99": 0.4,
-      "text": "brew strength and duration"
+      "text": "brew strength and duration",
+      "kind": "custom"
     },
     {
       "stat": "alchemy.catch_radius",
       "at99": 0.5,
-      "text": "node catch distance"
+      "text": "node catch distance",
+      "kind": "custom"
     }
   ],
   "unlocks": [

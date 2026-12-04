@@ -12,13 +12,10 @@
   "bonuses": [
     {
       "stat": "vandalism.loot_smashed_pots",
-      "at99": 0.3,
-      "text": "loot from smashed pots and crates"
-    },
-    {
-      "stat": "vandalism.tools_wear_slower",
-      "at99": 0.3,
-      "text": "tools wear slower on structure blocks"
+      "at99": 1.0,
+      "text": "chance of one more drop from pots, crates and windows you smash",
+      "kind": "drops",
+      "blocks": "#exile_core:niche/breakables"
     }
   ],
   "unlocks": [

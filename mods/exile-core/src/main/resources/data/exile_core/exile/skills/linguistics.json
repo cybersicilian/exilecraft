@@ -13,12 +13,14 @@
     {
       "stat": "linguistics.ear",
       "at99": 0.5,
-      "text": "of any tongue understood without study"
+      "text": "of any tongue understood without study",
+      "kind": "custom"
     },
     {
       "stat": "linguistics.study",
       "at99": 1.0,
-      "text": "more learned from each line"
+      "text": "more learned from each line",
+      "kind": "custom"
     }
   ],
   "unlocks": [

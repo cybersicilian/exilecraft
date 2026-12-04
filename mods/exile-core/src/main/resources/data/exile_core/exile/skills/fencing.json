@@ -13,12 +13,14 @@
     {
       "stat": "fencing.fence_s_cut",
       "at99": 0.3,
-      "text": "less fence's cut"
+      "text": "less fence's cut",
+      "kind": "custom"
     },
     {
       "stat": "fencing.price_marked_goods",
       "at99": 0.2,
-      "text": "price for marked goods"
+      "text": "price for marked goods",
+      "kind": "custom"
     }
   ],
   "unlocks": [

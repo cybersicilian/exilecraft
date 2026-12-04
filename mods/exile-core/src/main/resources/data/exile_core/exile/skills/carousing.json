@@ -11,14 +11,19 @@
   },
   "bonuses": [
     {
-      "stat": "carousing.drink_effect_duration",
-      "at99": 0.4,
-      "text": "drink effect duration"
+      "stat": "carousing.drink_speed",
+      "at99": 0.6,
+      "text": "drinking speed for strong drink",
+      "kind": "use_speed",
+      "items": "#exile_core:drinks/alcoholic"
     },
     {
       "stat": "carousing.hangover_length",
-      "at99": 0.4,
-      "text": "less hangover length"
+      "at99": 0.6,
+      "text": "less time drunk and hung over",
+      "kind": "effect_time",
+      "effects": "#exile_core:drunk",
+      "per": -1
     }
   ],
   "unlocks": [

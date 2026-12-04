@@ -12,12 +12,25 @@
     {
       "stat": "mining.dig_speed",
       "at99": 0.5,
-      "text": "digging speed"
+      "text": "digging speed with a pickaxe",
+      "kind": "break_speed",
+      "tool": "#minecraft:pickaxes"
     },
     {
       "stat": "mining.hand_ore",
-      "at99": 0.2,
-      "text": "ore from hand mining"
+      "at99": 0.5,
+      "text": "chance of one more ore from a block you break",
+      "kind": "drops",
+      "blocks": "#c:ores",
+      "no_silk": true
+    },
+    {
+      "stat": "mining.underwater",
+      "at99": 1.0,
+      "text": "digging speed underwater",
+      "kind": "attribute",
+      "attribute": "minecraft:player.submerged_mining_speed",
+      "per": 4
     }
   ],
   "unlocks": [

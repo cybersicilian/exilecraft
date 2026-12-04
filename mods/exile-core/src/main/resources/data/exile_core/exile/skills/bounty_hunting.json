@@ -11,14 +11,17 @@
   },
   "bonuses": [
     {
-      "stat": "bounty_hunting.bounty_coin",
-      "at99": 0.3,
-      "text": "bounty coin"
+      "stat": "bounty_hunting.damage_named_foes",
+      "at99": 0.5,
+      "text": "less damage from named foes",
+      "kind": "custom"
     },
     {
-      "stat": "bounty_hunting.damage_named_foes",
+      "stat": "bounty_hunting.bounty_coin",
       "at99": 0.3,
-      "text": "less damage from named foes"
+      "text": "bounty coin",
+      "kind": "custom",
+      "pending": "#1001"
     }
   ],
   "unlocks": [

@@ -13,12 +13,15 @@
     {
       "stat": "siegecraft.reload",
       "at99": 0.3,
-      "text": "crewed-weapon reload"
+      "text": "crewed-weapon reload",
+      "kind": "custom",
+      "pending": "#916"
     },
     {
       "stat": "siegecraft.charge_strength",
       "at99": 0.3,
-      "text": "charge strength"
+      "text": "charge strength",
+      "kind": "custom"
     }
   ],
   "unlocks": [

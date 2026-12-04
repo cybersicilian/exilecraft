@@ -13,12 +13,14 @@
     {
       "stat": "bribery.coin_bribe_needs",
       "at99": 0.3,
-      "text": "less coin a bribe needs"
+      "text": "less coin a bribe needs",
+      "kind": "custom"
     },
     {
       "stat": "bribery.chance_bribe_taken",
       "at99": 0.3,
-      "text": "chance a bribe is taken"
+      "text": "chance a bribe is taken",
+      "kind": "custom"
     }
   ],
   "unlocks": [

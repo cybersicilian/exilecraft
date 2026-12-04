@@ -13,12 +13,14 @@
     {
       "stat": "commanding.harm_dealt_units",
       "at99": 0.3,
-      "text": "harm dealt by units under your orders"
+      "text": "harm dealt by units under your orders",
+      "kind": "custom"
     },
     {
       "stat": "commanding.harm_taken_units",
       "at99": 0.2,
-      "text": "less harm taken by units under your orders"
+      "text": "less harm taken by units under your orders",
+      "kind": "custom"
     }
   ],
   "unlocks": [

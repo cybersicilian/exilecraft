@@ -13,12 +13,9 @@
     {
       "stat": "property.rent",
       "at99": 0.3,
-      "text": "rent"
-    },
-    {
-      "stat": "property.tenants_moods_rise",
-      "at99": 0.3,
-      "text": "tenants' moods rise faster in homes you built"
+      "text": "rent",
+      "kind": "custom",
+      "pending": "#1001"
     }
   ],
   "unlocks": [

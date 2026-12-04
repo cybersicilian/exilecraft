@@ -12,13 +12,21 @@
   "bonuses": [
     {
       "stat": "last_legs.natural_healing_under",
-      "at99": 0.3,
-      "text": "natural healing under half health"
+      "at99": 0.4,
+      "text": "healing while you're under half health",
+      "kind": "heal",
+      "when": [
+        "hurt"
+      ]
     },
     {
       "stat": "last_legs.damage_resistance_under",
-      "at99": 0.2,
-      "text": "damage resistance under a tenth"
+      "at99": 0.45,
+      "text": "less harm while you're under a tenth of your health",
+      "kind": "harm",
+      "when": [
+        "dying"
+      ]
     }
   ],
   "unlocks": [

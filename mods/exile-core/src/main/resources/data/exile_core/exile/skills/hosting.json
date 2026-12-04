@@ -13,12 +13,9 @@
     {
       "stat": "hosting.calories_guests_eating",
       "at99": 0.3,
-      "text": "calories for guests eating your food"
-    },
-    {
-      "stat": "hosting.food_home_turns",
-      "at99": 0.3,
-      "text": "food in your home turns slower"
+      "text": "calories for guests eating your food",
+      "kind": "custom",
+      "pending": "#1001"
     }
   ],
   "unlocks": [

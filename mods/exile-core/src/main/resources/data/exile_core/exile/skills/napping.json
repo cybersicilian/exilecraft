@@ -11,14 +11,10 @@
   },
   "bonuses": [
     {
-      "stat": "napping.limb_healing_asleep",
-      "at99": 0.3,
-      "text": "limb healing while asleep"
-    },
-    {
-      "stat": "napping.calories_burned_overnight",
-      "at99": 0.2,
-      "text": "less calories burned overnight"
+      "stat": "napping.rested",
+      "at99": 0.5,
+      "text": "of your missing health back after a night's sleep",
+      "kind": "custom"
     }
   ],
   "unlocks": [

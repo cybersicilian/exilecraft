@@ -13,7 +13,8 @@
     {
       "stat": "lich.spell_damage",
       "at99": 0.5,
-      "text": "spell damage"
+      "text": "spell damage",
+      "kind": "custom"
     }
   ],
   "unlocks": [

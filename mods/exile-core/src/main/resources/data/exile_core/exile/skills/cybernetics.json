@@ -14,12 +14,9 @@
     {
       "stat": "cybernetics.implant_strength_floor",
       "at99": 0.2,
-      "text": "implant strength at the floor"
-    },
-    {
-      "stat": "cybernetics.part_wear_implants",
-      "at99": 0.3,
-      "text": "less part wear from implants"
+      "text": "implant strength at the floor",
+      "kind": "custom",
+      "pending": "#1001"
     }
   ],
   "unlocks": [

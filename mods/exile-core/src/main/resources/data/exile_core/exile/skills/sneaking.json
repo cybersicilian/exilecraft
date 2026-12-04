@@ -12,8 +12,9 @@
   "bonuses": [
     {
       "stat": "sneaking.sight_range_hostiles",
-      "at99": 0.3,
-      "text": "less sight range of hostiles while sneaking"
+      "at99": 0.4,
+      "text": "less sight range of hostiles while sneaking",
+      "kind": "custom"
     }
   ],
   "unlocks": [

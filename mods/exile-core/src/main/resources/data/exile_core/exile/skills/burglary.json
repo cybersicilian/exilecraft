@@ -12,13 +12,9 @@
   "bonuses": [
     {
       "stat": "burglary.detection_range_inside",
-      "at99": 0.3,
-      "text": "less detection range inside owned rooms"
-    },
-    {
-      "stat": "burglary.noise_doors_containers",
-      "at99": 0.3,
-      "text": "less noise from doors and containers you open"
+      "at99": 0.5,
+      "text": "less detection range inside owned rooms",
+      "kind": "custom"
     }
   ],
   "unlocks": [

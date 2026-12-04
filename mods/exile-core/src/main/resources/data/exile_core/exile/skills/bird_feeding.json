@@ -11,14 +11,10 @@
   },
   "bonuses": [
     {
-      "stat": "bird_feeding.drops_birds",
+      "stat": "bird_feeding.feathers",
       "at99": 0.5,
-      "text": "drops from birds"
-    },
-    {
-      "stat": "bird_feeding.birds_flee",
-      "at99": 0.5,
-      "text": "birds flee you less"
+      "text": "chance a bird you feed drops a feather",
+      "kind": "custom"
     }
   ],
   "unlocks": [

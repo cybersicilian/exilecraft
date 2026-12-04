@@ -13,12 +13,9 @@
     {
       "stat": "undertaking.speed_opening_graves",
       "at99": 0.5,
-      "text": "speed opening graves"
-    },
-    {
-      "stat": "undertaking.items_recovered_graves",
-      "at99": 0.3,
-      "text": "items recovered from graves lose less durability"
+      "text": "speed opening graves",
+      "kind": "custom",
+      "pending": "#1001"
     }
   ],
   "unlocks": [

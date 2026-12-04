@@ -50,7 +50,8 @@
     {
       "stat": "magic.learning",
       "at99": 0.25,
-      "text": "Magic skills train faster"
+      "text": "Magic skills train faster",
+      "kind": "custom"
     }
   ],
   "unlocks": [

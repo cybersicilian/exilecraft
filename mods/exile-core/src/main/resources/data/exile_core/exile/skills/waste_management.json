@@ -13,12 +13,9 @@
     {
       "stat": "waste_management.coin_garbage_requests",
       "at99": 0.5,
-      "text": "coin from garbage requests"
-    },
-    {
-      "stat": "waste_management.garbage_weighs",
-      "at99": 0.5,
-      "text": "garbage weighs less"
+      "text": "coin from garbage requests",
+      "kind": "custom",
+      "pending": "#1001"
     }
   ],
   "unlocks": [

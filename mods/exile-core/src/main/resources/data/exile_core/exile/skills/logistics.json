@@ -13,12 +13,9 @@
     {
       "stat": "logistics.speed_trains_schedules",
       "at99": 0.2,
-      "text": "speed for trains on schedules you wrote"
-    },
-    {
-      "stat": "logistics.package_handling_time",
-      "at99": 0.3,
-      "text": "less package handling time"
+      "text": "speed for trains on schedules you wrote",
+      "kind": "custom",
+      "pending": "#1001"
     }
   ],
   "unlocks": [

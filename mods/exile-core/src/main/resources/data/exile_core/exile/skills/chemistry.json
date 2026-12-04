@@ -14,7 +14,8 @@
     {
       "stat": "chemistry.recovery",
       "at99": 0.4,
-      "text": "chance of one more of a batch's first product"
+      "text": "chance of one more of a batch's first product",
+      "kind": "custom"
     }
   ],
   "unlocks": [

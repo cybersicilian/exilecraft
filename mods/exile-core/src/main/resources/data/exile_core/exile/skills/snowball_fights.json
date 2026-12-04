@@ -12,13 +12,10 @@
   "bonuses": [
     {
       "stat": "snowball_fights.snowball_range",
-      "at99": 0.3,
-      "text": "snowball range"
-    },
-    {
-      "stat": "snowball_fights.chill_being_hit",
       "at99": 0.5,
-      "text": "less chill from being hit"
+      "text": "snowball speed and range",
+      "kind": "launch",
+      "shots": "minecraft:snowball"
     }
   ],
   "unlocks": [

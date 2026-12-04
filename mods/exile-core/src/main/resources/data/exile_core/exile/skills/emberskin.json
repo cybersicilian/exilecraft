@@ -12,8 +12,9 @@
   "bonuses": [
     {
       "stat": "emberskin.fire_harm",
-      "at99": 0.4,
-      "text": "less fire harm"
+      "at99": 0.45,
+      "text": "less fire harm",
+      "kind": "custom"
     }
   ],
   "unlocks": [

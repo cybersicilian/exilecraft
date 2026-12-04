@@ -13,12 +13,14 @@
     {
       "stat": "cooking.quality",
       "at99": 2,
-      "text": "quality grades on dishes"
+      "text": "quality grades on dishes",
+      "kind": "custom"
     },
     {
       "stat": "cooking.waste",
       "at99": 0.3,
-      "text": "less waste"
+      "text": "less waste",
+      "kind": "custom"
     }
   ],
   "unlocks": [

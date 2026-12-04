@@ -13,7 +13,17 @@
     {
       "stat": "bravery.shake_pale_edge",
       "at99": 0.7,
-      "text": "less shake and pale edge in a fight"
+      "text": "less shake and pale edge in a fight",
+      "kind": "custom"
+    },
+    {
+      "stat": "bravery.underdog",
+      "at99": 0.45,
+      "text": "damage to foes with twice your health or more",
+      "kind": "damage",
+      "when": [
+        "bigger"
+      ]
     }
   ],
   "unlocks": [

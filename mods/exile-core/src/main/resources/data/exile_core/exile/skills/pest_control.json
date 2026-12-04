@@ -12,13 +12,17 @@
   "bonuses": [
     {
       "stat": "pest_control.damage_vermin",
-      "at99": 0.5,
-      "text": "damage to vermin"
+      "at99": 1.0,
+      "text": "damage to vermin",
+      "kind": "damage",
+      "to": "#exile_core:vermin"
     },
     {
       "stat": "pest_control.poison_bite_damage",
-      "at99": 0.5,
-      "text": "less poison and bite damage from them"
+      "at99": 0.6,
+      "text": "less harm from vermin",
+      "kind": "harm",
+      "from": "#exile_core:vermin"
     }
   ],
   "unlocks": [

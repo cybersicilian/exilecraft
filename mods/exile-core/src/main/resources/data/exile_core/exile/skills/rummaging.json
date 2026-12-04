@@ -11,14 +11,10 @@
   },
   "bonuses": [
     {
-      "stat": "rummaging.loot_rolls_structure",
-      "at99": 0.2,
-      "text": "loot rolls in structure containers"
-    },
-    {
-      "stat": "rummaging.coin_found_them",
-      "at99": 0.3,
-      "text": "coin found in them"
+      "stat": "rummaging.finds",
+      "at99": 0.75,
+      "text": "chance a chest you open first holds one more of a find",
+      "kind": "custom"
     }
   ],
   "unlocks": [

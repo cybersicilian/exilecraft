@@ -12,12 +12,14 @@
     {
       "stat": "warrior.damage",
       "at99": 0.5,
-      "text": "melee damage"
+      "text": "melee damage",
+      "kind": "custom"
     },
     {
       "stat": "warrior.attack_speed",
       "at99": 0.2,
-      "text": "attack speed"
+      "text": "attack speed",
+      "kind": "custom"
     }
   ],
   "unlocks": [

@@ -11,14 +11,18 @@
   },
   "bonuses": [
     {
-      "stat": "coaching.callout_range",
+      "stat": "coaching.rally",
       "at99": 0.3,
-      "text": "callout range"
+      "text": "damage dealt by allies within 8 blocks of you",
+      "kind": "damage",
+      "by": "allies"
     },
     {
-      "stat": "coaching.allies_near_gain",
-      "at99": 0.2,
-      "text": "allies near you gain adrenaline faster"
+      "stat": "coaching.second_wind",
+      "at99": 0.3,
+      "text": "less stamina spent by allies within 8 blocks of you",
+      "kind": "stamina",
+      "by": "allies"
     }
   ],
   "unlocks": [

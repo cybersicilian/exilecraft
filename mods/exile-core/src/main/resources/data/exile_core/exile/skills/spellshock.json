@@ -12,8 +12,9 @@
   "bonuses": [
     {
       "stat": "spellshock.arcane_harm",
-      "at99": 0.4,
-      "text": "less arcane harm"
+      "at99": 0.45,
+      "text": "less arcane harm",
+      "kind": "custom"
     }
   ],
   "unlocks": [

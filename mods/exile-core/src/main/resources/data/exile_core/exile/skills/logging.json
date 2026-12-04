@@ -12,12 +12,16 @@
     {
       "stat": "logging.fell_speed",
       "at99": 0.5,
-      "text": "felling and bucking speed"
+      "text": "digging speed with an axe",
+      "kind": "break_speed",
+      "tool": "#minecraft:axes"
     },
     {
       "stat": "logging.logs",
-      "at99": 0.2,
-      "text": "logs"
+      "at99": 0.5,
+      "text": "chance of one more log",
+      "kind": "drops",
+      "blocks": "#minecraft:logs"
     }
   ],
   "unlocks": [

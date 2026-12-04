@@ -12,13 +12,10 @@
   "bonuses": [
     {
       "stat": "dyeing.dye_used",
-      "at99": 0.3,
-      "text": "less dye used"
-    },
-    {
-      "stat": "dyeing.dyed_cloth_sells",
-      "at99": 0.3,
-      "text": "dyed cloth sells for more"
+      "at99": 0.4,
+      "text": "chance a dyeing craft hands back one ingredient",
+      "kind": "save",
+      "outputs": "#c:dyed"
     }
   ],
   "unlocks": [

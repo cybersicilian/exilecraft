@@ -13,12 +13,9 @@
     {
       "stat": "preserving.spoilage_food_preserved",
       "at99": 0.3,
-      "text": "less spoilage on food you preserved"
-    },
-    {
-      "stat": "preserving.smoker_drying_rack",
-      "at99": 0.3,
-      "text": "smoker and drying-rack speed"
+      "text": "less spoilage on food you preserved",
+      "kind": "custom",
+      "pending": "#1001"
     }
   ],
   "unlocks": [

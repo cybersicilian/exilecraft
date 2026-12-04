@@ -12,13 +12,14 @@
   "bonuses": [
     {
       "stat": "getting_lost.walking_speed_off",
-      "at99": 0.2,
-      "text": "walking speed off roads"
-    },
-    {
-      "stat": "getting_lost.calories_spent_travelling",
       "at99": 0.3,
-      "text": "less calories spent travelling wild"
+      "text": "movement speed off the roads in the dark",
+      "kind": "attribute",
+      "attribute": "minecraft:generic.movement_speed",
+      "when": [
+        "offroad",
+        "dark"
+      ]
     }
   ],
   "unlocks": [

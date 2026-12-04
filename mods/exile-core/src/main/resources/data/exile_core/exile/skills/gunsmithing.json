@@ -13,12 +13,9 @@
     {
       "stat": "gunsmithing.quality",
       "at99": 2,
-      "text": "quality grades on gun parts"
-    },
-    {
-      "stat": "gunsmithing.wear",
-      "at99": 0.3,
-      "text": "less wear per shot"
+      "text": "quality grades on gun parts",
+      "kind": "custom",
+      "pending": "#916"
     }
   ],
   "unlocks": [

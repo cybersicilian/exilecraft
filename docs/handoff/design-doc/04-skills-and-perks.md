@@ -92,6 +92,10 @@ Implants and augments write stats, never skill levels.
 
 Separate from perks, every skill's raw level gives a flat bonus to its own work, as Ian asked. Everyone at the same level gets the same bonus. These grow a little each level and reach the figures below at 99. They are the only numbers a skill raises:
 
+> **Superseded, 3 Dec 2026:** the bonuses were reworked; their rules, figures by importance rank and every row are in
+> [docs/progression/passives.md](../../progression/passives.md), and `tools/skills/passives.json` is the source. The
+> table below is the second draft's, kept for its history.
+
 | Skill | Bonus at 99 (grows evenly from level 1) |
 | --- | --- |
 | Mining | +50% digging speed; +20% ore from hand mining |

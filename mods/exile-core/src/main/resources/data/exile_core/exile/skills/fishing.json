@@ -12,12 +12,14 @@
     {
       "stat": "fishing.power",
       "at99": 30,
-      "text": "fishing power"
+      "text": "fishing power",
+      "kind": "custom"
     },
     {
       "stat": "fishing.bite_speed",
       "at99": 0.3,
-      "text": "faster bites"
+      "text": "faster bites",
+      "kind": "custom"
     }
   ],
   "unlocks": [

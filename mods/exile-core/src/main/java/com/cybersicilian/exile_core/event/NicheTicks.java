@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.event;
 
+import com.cybersicilian.exile_core.skills.passive.OddJobs;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.data.ActXpTable;
 import com.cybersicilian.exile_core.data.ExileXp;
@@ -136,7 +137,7 @@ public final class NicheTicks {
         if (p.getTicksFrozen() > 0 || p.isInPowderSnow) t.add(p, SHIVER, 1, SECONDS);
         night(p, t);
         if (p.tickCount % (20 * DISGUISE_EVERY) == 0 && disguised(p)) t.add(p, DISGUISE, DISGUISE_EVERY, SECONDS);
-        if (pollen(p) && p.getRandom().nextInt(SNEEZE_ODDS) == 0) sneeze(p);
+        if (pollen(p) && p.getRandom().nextInt(SNEEZE_ODDS) == 0 && OddJobs.sneezes(p)) sneeze(p);
     }
 
     /** Insomnia: awake at midnight and no night slept, counted at dawn; level is the nights in a row. */
@@ -187,6 +188,7 @@ public final class NicheTicks {
                 net.minecraft.sounds.SoundSource.PLAYERS, 1F, 1.4F);
         p.push(-p.getLookAngle().x * SNEEZE_NUDGE, 0, -p.getLookAngle().z * SNEEZE_NUDGE);
         p.hurtMarked = true;
+        OddJobs.sneezed(p);
         ActXpTable.award(p, SNEEZE, null, 0);
     }
 }

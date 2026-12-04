@@ -11,13 +11,23 @@
   "bonuses": [
     {
       "stat": "construction.furniture_value",
-      "at99": 0.2,
-      "text": "furniture value"
+      "at99": 0.25,
+      "text": "furniture value",
+      "kind": "custom"
     },
     {
       "stat": "construction.material",
       "at99": 0.3,
-      "text": "less material per piece"
+      "text": "less material per piece",
+      "kind": "custom"
+    },
+    {
+      "stat": "construction.reach",
+      "at99": 2,
+      "text": "blocks more reach",
+      "kind": "attribute",
+      "attribute": "minecraft:player.block_interaction_range",
+      "op": "add"
     }
   ],
   "unlocks": [

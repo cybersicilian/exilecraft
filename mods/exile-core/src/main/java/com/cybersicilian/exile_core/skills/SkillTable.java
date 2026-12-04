@@ -136,6 +136,7 @@ public final class SkillTable {
             });
             DEFS = java.util.Collections.unmodifiableMap(defs);
             TREE = tree(defs);
+            com.cybersicilian.exile_core.skills.passive.Passives.load(files);   // the data-read passives (docs/progression/passives.md)
             // Level 999 is every levelled skill at 99: bonus skills ("character_level": false) are left out of the count.
             // Each counts by its "importance" (1 to 5): rank 1 skills weigh most (docs/progression/skill-importance.md).
             com.cybersicilian.exile.rules.CharacterLevel.skills(defs.keySet());

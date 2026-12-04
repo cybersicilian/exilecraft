@@ -13,12 +13,9 @@
     {
       "stat": "salvage.parts_salvage",
       "at99": 0.3,
-      "text": "parts from salvage"
-    },
-    {
-      "stat": "salvage.time_strip_wreck",
-      "at99": 0.3,
-      "text": "less time to strip a wreck"
+      "text": "parts from salvage",
+      "kind": "custom",
+      "pending": "#1001"
     }
   ],
   "unlocks": [

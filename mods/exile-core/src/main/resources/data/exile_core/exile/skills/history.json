@@ -13,7 +13,8 @@
     {
       "stat": "history.reach",
       "at99": 1.0,
-      "text": "distance you learn a place's past from"
+      "text": "distance you learn a place's past from",
+      "kind": "custom"
     }
   ],
   "unlocks": [

@@ -13,12 +13,9 @@
     {
       "stat": "gossip.rumour_range",
       "at99": 0.5,
-      "text": "rumour range"
-    },
-    {
-      "stat": "gossip.chance_townsfolk_has",
-      "at99": 0.3,
-      "text": "chance a townsfolk has news"
+      "text": "rumour range",
+      "kind": "custom",
+      "pending": "#1001"
     }
   ],
   "unlocks": [

@@ -12,13 +12,16 @@
   "bonuses": [
     {
       "stat": "bomb_squad.explosion_damage",
-      "at99": 0.4,
-      "text": "less explosion damage"
+      "at99": 0.45,
+      "text": "less harm from explosions",
+      "kind": "harm",
+      "damage": "#minecraft:is_explosion"
     },
     {
       "stat": "bomb_squad.gunpowder_creepers_charges",
       "at99": 0.3,
-      "text": "gunpowder from creepers and charges you snuff"
+      "text": "gunpowder from creepers and charges you snuff",
+      "kind": "custom"
     }
   ],
   "unlocks": [

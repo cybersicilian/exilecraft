@@ -12,13 +12,19 @@
   "bonuses": [
     {
       "stat": "falling.fall_damage",
-      "at99": 0.5,
-      "text": "less fall damage"
+      "at99": 0.6,
+      "text": "less fall damage",
+      "kind": "attribute",
+      "attribute": "minecraft:generic.fall_damage_multiplier",
+      "per": -1
     },
     {
-      "stat": "falling.limb_injury_falls",
-      "at99": 0.3,
-      "text": "less limb injury from falls"
+      "stat": "falling.safe_fall",
+      "at99": 4,
+      "text": "blocks you can fall without harm",
+      "kind": "attribute",
+      "attribute": "minecraft:generic.safe_fall_distance",
+      "op": "add"
     }
   ],
   "unlocks": [

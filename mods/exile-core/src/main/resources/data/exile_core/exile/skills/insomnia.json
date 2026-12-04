@@ -11,14 +11,14 @@
   },
   "bonuses": [
     {
-      "stat": "insomnia.tiredness_lost_sleep",
-      "at99": 0.5,
-      "text": "less tiredness from lost sleep"
-    },
-    {
       "stat": "insomnia.movement_speed_night",
       "at99": 0.3,
-      "text": "movement speed at night"
+      "text": "movement speed at night",
+      "kind": "attribute",
+      "attribute": "minecraft:generic.movement_speed",
+      "when": [
+        "night"
+      ]
     }
   ],
   "unlocks": [

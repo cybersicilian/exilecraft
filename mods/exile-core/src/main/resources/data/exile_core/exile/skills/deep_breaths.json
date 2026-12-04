@@ -12,8 +12,9 @@
   "bonuses": [
     {
       "stat": "deep_breaths.foul_air_harm",
-      "at99": 0.4,
-      "text": "less foul air harm"
+      "at99": 0.45,
+      "text": "less foul air harm",
+      "kind": "custom"
     }
   ],
   "unlocks": [

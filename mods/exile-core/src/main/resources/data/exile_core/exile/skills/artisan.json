@@ -42,7 +42,8 @@
     {
       "stat": "artisan.learning",
       "at99": 0.25,
-      "text": "Artisan skills train faster"
+      "text": "Artisan skills train faster",
+      "kind": "custom"
     }
   ],
   "unlocks": [

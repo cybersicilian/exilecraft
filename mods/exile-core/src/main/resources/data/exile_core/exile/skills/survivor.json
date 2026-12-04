@@ -69,7 +69,8 @@
     {
       "stat": "survivor.learning",
       "at99": 0.25,
-      "text": "Survivor skills train faster"
+      "text": "Survivor skills train faster",
+      "kind": "custom"
     }
   ],
   "unlocks": [

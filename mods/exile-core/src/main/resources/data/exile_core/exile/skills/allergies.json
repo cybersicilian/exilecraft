@@ -13,12 +13,14 @@
     {
       "stat": "allergies.sneezes",
       "at99": 0.5,
-      "text": "fewer sneezes"
+      "text": "fewer sneezes",
+      "kind": "custom"
     },
     {
       "stat": "allergies.sneeze_knockback",
-      "at99": 0.5,
-      "text": "sneeze knockback"
+      "at99": 1.0,
+      "text": "shove your sneezes give anything in front of you",
+      "kind": "custom"
     }
   ],
   "unlocks": [

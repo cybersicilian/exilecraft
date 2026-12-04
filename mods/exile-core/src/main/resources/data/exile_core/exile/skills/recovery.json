@@ -12,8 +12,9 @@
   "bonuses": [
     {
       "stat": "recovery.healing",
-      "at99": 0.25,
-      "text": "healing"
+      "at99": 0.4,
+      "text": "healing",
+      "kind": "custom"
     }
   ],
   "unlocks": [

@@ -11,14 +11,11 @@
   },
   "bonuses": [
     {
-      "stat": "hats.liking_townsfolk_wear",
-      "at99": 0.3,
-      "text": "liking from townsfolk while you wear a hat"
-    },
-    {
       "stat": "hats.hats_wear_slower",
-      "at99": 0.5,
-      "text": "hats wear slower"
+      "at99": 0.75,
+      "text": "chance a hat takes no wear",
+      "kind": "wear",
+      "items": "#exile_core:hats"
     }
   ],
   "unlocks": [

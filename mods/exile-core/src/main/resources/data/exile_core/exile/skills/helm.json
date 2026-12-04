@@ -13,12 +13,9 @@
     {
       "stat": "helm.boat_ship_speed",
       "at99": 0.2,
-      "text": "boat and ship speed"
-    },
-    {
-      "stat": "helm.fuel_burned_helm",
-      "at99": 0.3,
-      "text": "less fuel burned at your helm"
+      "text": "boat and ship speed",
+      "kind": "custom",
+      "pending": "#1001"
     }
   ],
   "unlocks": [

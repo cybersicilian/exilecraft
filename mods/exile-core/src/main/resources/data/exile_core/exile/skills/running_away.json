@@ -12,13 +12,25 @@
   "bonuses": [
     {
       "stat": "running_away.sprint_speed_hurt",
-      "at99": 0.2,
-      "text": "sprint speed while hurt and hunted"
+      "at99": 0.3,
+      "text": "sprint speed while you're hurt and hunted",
+      "kind": "attribute",
+      "attribute": "minecraft:generic.movement_speed",
+      "when": [
+        "sprinting",
+        "hurt",
+        "hunted"
+      ]
     },
     {
       "stat": "running_away.stamina_spent_fleeing",
-      "at99": 0.3,
-      "text": "less stamina spent fleeing"
+      "at99": 0.8,
+      "text": "less stamina spent while you're hurt and hunted",
+      "kind": "stamina",
+      "when": [
+        "hurt",
+        "hunted"
+      ]
     }
   ],
   "unlocks": [

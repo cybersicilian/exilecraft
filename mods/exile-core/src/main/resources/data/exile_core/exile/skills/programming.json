@@ -14,12 +14,9 @@
     {
       "stat": "programming.fuel_item_turtles",
       "at99": 0.3,
-      "text": "fuel per item for your turtles"
-    },
-    {
-      "stat": "programming.computers_built_boot",
-      "at99": 0.5,
-      "text": "computers you built boot faster"
+      "text": "fuel per item for your turtles",
+      "kind": "custom",
+      "pending": "#1001"
     }
   ],
   "unlocks": [

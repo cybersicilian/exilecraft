@@ -13,12 +13,21 @@
     {
       "stat": "disguise.detection_range_wearing",
       "at99": 0.5,
-      "text": "less detection range while wearing a head"
+      "text": "less distance hostiles notice you from while you wear a mob's head",
+      "kind": "unseen",
+      "when": [
+        "head"
+      ]
     },
     {
       "stat": "disguise.damage_first_strike",
-      "at99": 0.3,
-      "text": "damage on your first strike from disguise"
+      "at99": 0.45,
+      "text": "damage to a foe that isn't after you, while you wear a mob's head",
+      "kind": "damage",
+      "when": [
+        "head",
+        "unaware"
+      ]
     }
   ],
   "unlocks": [

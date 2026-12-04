@@ -13,12 +13,14 @@
     {
       "stat": "channeling.spell_damage",
       "at99": 0.5,
-      "text": "spell damage"
+      "text": "spell damage",
+      "kind": "custom"
     },
     {
       "stat": "channeling.cast_speed",
       "at99": 0.3,
-      "text": "cast speed"
+      "text": "cast speed",
+      "kind": "custom"
     }
   ],
   "unlocks": [

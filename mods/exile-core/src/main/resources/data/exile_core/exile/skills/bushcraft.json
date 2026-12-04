@@ -11,14 +11,14 @@
   },
   "bonuses": [
     {
-      "stat": "bushcraft.rest_nights_camp",
-      "at99": 0.3,
-      "text": "rest from nights at camp"
-    },
-    {
-      "stat": "bushcraft.camp_gear_weighs",
-      "at99": 0.5,
-      "text": "camp gear weighs less"
+      "stat": "bushcraft.wild_rest",
+      "at99": 0.6,
+      "text": "stamina back faster off the roads",
+      "kind": "stamina",
+      "regen": true,
+      "when": [
+        "offroad"
+      ]
     }
   ],
   "unlocks": [

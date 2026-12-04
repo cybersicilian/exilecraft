@@ -13,12 +13,9 @@
     {
       "stat": "gift_giving.liking_gifts",
       "at99": 0.5,
-      "text": "liking from gifts"
-    },
-    {
-      "stat": "gift_giving.wrapping_paper_used",
-      "at99": 0.5,
-      "text": "less wrapping paper used"
+      "text": "liking from gifts",
+      "kind": "custom",
+      "pending": "#1001"
     }
   ],
   "unlocks": [

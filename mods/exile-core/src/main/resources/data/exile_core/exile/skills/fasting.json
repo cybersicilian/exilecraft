@@ -11,14 +11,13 @@
   },
   "bonuses": [
     {
-      "stat": "fasting.calorie_drain_hungry",
-      "at99": 0.3,
-      "text": "less calorie drain while hungry"
-    },
-    {
-      "stat": "fasting.healing_first_meal",
-      "at99": 0.3,
-      "text": "healing from the first meal after hunger"
+      "stat": "fasting.hungry_stamina",
+      "at99": 0.8,
+      "text": "less stamina spent while you're hungry",
+      "kind": "stamina",
+      "when": [
+        "hungry"
+      ]
     }
   ],
   "unlocks": [

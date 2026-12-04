@@ -13,12 +13,14 @@
     {
       "stat": "lockpicking.steady_hand",
       "at99": 0.6,
-      "text": "more lifts before the tension wrench slips"
+      "text": "more lifts before the tension wrench slips",
+      "kind": "custom"
     },
     {
       "stat": "lockpicking.light_touch",
       "at99": 0.8,
-      "text": "pins overset less often"
+      "text": "pins overset less often",
+      "kind": "custom"
     }
   ],
   "unlocks": [

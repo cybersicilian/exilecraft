@@ -11,14 +11,18 @@
   },
   "bonuses": [
     {
-      "stat": "bartering.barter_returns",
-      "at99": 0.3,
-      "text": "barter returns"
+      "stat": "bartering.piglin_calm",
+      "at99": 0.5,
+      "text": "less distance piglins notice you from",
+      "kind": "unseen",
+      "by": "#exile_core:piglins"
     },
     {
       "stat": "bartering.gold_armour_wears",
-      "at99": 0.3,
-      "text": "gold armour wears slower"
+      "at99": 0.6,
+      "text": "chance gold gear takes no wear",
+      "kind": "wear",
+      "items": "#minecraft:piglin_loved"
     }
   ],
   "unlocks": [

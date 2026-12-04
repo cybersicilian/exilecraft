@@ -13,7 +13,8 @@
     {
       "stat": "jumping.jump_height",
       "at99": 0.15,
-      "text": "jump height"
+      "text": "jump height",
+      "kind": "custom"
     }
   ],
   "unlocks": [

@@ -12,12 +12,14 @@
     {
       "stat": "engineering.machine_speed",
       "at99": 0.2,
-      "text": "speed of factory machines you build or open"
+      "text": "speed of factory machines you build or open",
+      "kind": "custom"
     },
     {
       "stat": "engineering.spare_parts",
       "at99": 0.3,
-      "text": "chance a craft at an engineering station returns one part"
+      "text": "chance a craft at an engineering station returns one part",
+      "kind": "custom"
     }
   ],
   "unlocks": [

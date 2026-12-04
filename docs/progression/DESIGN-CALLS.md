@@ -7156,3 +7156,26 @@ of her phase-one moves from her web, a wall or the floor, so snapping her strand
   Shardglass's Unbinding.
 
 The shared piece: `BossParts.mend` and `Limbs.regrow`, so any parted boss can heal a broken zone or regrow its limbs.
+
+## Skill passives reworked (2026-12-03)
+
+Ian: "each skills passive bonuses needs reworked and rebalanced to be better", then: "there may be overlap between
+skills, and higher priority skills get more general passive bonuses, while lower priority skills get more specific
+(but often times, more specialized and higher value) bonuses". docs/progression/passives.md, `tools/skills/passives.json`.
+
+- **By default:** every bonus a skill's level raises is read by code. Most were text only (177 of 282); a data-read
+  engine (`skills/passive/`, fourteen kinds: attribute, harm, damage, drops, dig speed, use speed, healing, noticed
+  later, shot speed, stamina, wear, effect time, ingredient back, or a system's own) makes a new one data only. 42 rows
+  still wait on their system (#1001, #916).
+- **By default:** the figure follows the skill's importance rank: ranks 1 to 3 take the standard figure and reach
+  widely (Mining every pick break, Hunting every beast, Construction's reach always on); rank 4 takes 1.5 times it and
+  rank 5 about twice, each on one source or situation (Digging's shovel 75%, Doing Time bare-handed 100%, Pest
+  Control 100% on vermin). `passives.py --check` holds every row to the ladder.
+- **By default:** overlap is allowed and adds up; accidental copies were moved to their own skill (the chest find is
+  Rummaging's, not Exploration's).
+- **By default:** digging speed is an attribute now, so the client digs at the speed the server decides (the old
+  server-only bonus was never felt); one or two bonuses per skill; #1485's attributes went where the verb is
+  (Mining underwater, Construction reach, Swimming breath and speed, Agility safe fall and step height; Falling
+  raises safe fall twice as far).
+- **By default:** new small readers: Farming replants a ripe crop for a seed, Hugging heals the one you hug, a lick
+  of salt gives stamina back, a night's sleep heals, a fed bird may drop a feather, a sneeze shoves what's in front.

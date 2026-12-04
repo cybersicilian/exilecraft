@@ -13,12 +13,8 @@
     {
       "stat": "hugging.healing_hugs",
       "at99": 0.5,
-      "text": "healing from hugs"
-    },
-    {
-      "stat": "hugging.hugged_friend_regains",
-      "at99": 0.3,
-      "text": "a hugged friend regains stamina faster for a minute"
+      "text": "of their missing health back to the one you hug",
+      "kind": "custom"
     }
   ],
   "unlocks": [

@@ -11,14 +11,11 @@
   },
   "bonuses": [
     {
-      "stat": "hoarding.carry_weight_heading",
-      "at99": 0.3,
-      "text": "carry weight while heading home"
-    },
-    {
       "stat": "hoarding.coin_sell_hoard",
       "at99": 0.2,
-      "text": "coin when you sell from a hoard"
+      "text": "coin when you sell from a hoard",
+      "kind": "custom",
+      "pending": "#1001"
     }
   ],
   "unlocks": [

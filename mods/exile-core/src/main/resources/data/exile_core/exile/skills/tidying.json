@@ -12,13 +12,10 @@
   "bonuses": [
     {
       "stat": "tidying.quick_stack_range",
-      "at99": 0.3,
-      "text": "Quick Stack range"
-    },
-    {
-      "stat": "tidying.sorting_instant",
-      "at99": 1,
-      "text": "sorting is instant"
+      "at99": 0.5,
+      "text": "Quick Stack range",
+      "kind": "custom",
+      "pending": "#1001"
     }
   ],
   "unlocks": [

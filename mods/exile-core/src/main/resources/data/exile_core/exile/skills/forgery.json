@@ -13,12 +13,9 @@
     {
       "stat": "forgery.chance_forgery_passes",
       "at99": 0.3,
-      "text": "chance a forgery passes a check"
-    },
-    {
-      "stat": "forgery.ink_paper_forgery",
-      "at99": 0.5,
-      "text": "less ink and paper per forgery"
+      "text": "chance a forgery passes a check",
+      "kind": "custom",
+      "pending": "#1001"
     }
   ],
   "unlocks": [

@@ -33,7 +33,8 @@
     {
       "stat": "scholar.learning",
       "at99": 0.25,
-      "text": "Scholar skills train faster"
+      "text": "Scholar skills train faster",
+      "kind": "custom"
     }
   ],
   "unlocks": [

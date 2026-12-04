@@ -11,14 +11,11 @@
   },
   "bonuses": [
     {
-      "stat": "hydrology.water_drawn_fields",
-      "at99": 0.3,
-      "text": "less water drawn by fields on your channels"
-    },
-    {
       "stat": "hydrology.well_yield",
       "at99": 0.5,
-      "text": "well yield"
+      "text": "well yield",
+      "kind": "custom",
+      "pending": "#1001"
     }
   ],
   "unlocks": [

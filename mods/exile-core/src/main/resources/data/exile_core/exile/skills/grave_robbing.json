@@ -13,12 +13,14 @@
     {
       "stat": "grave_robbing.grave_goods",
       "at99": 0.3,
-      "text": "grave goods"
+      "text": "grave goods",
+      "kind": "custom"
     },
     {
       "stat": "grave_robbing.chance_robbed_grave",
       "at99": 0.5,
-      "text": "less chance a robbed grave wakes its dead"
+      "text": "less chance a robbed grave wakes its dead",
+      "kind": "custom"
     }
   ],
   "unlocks": [

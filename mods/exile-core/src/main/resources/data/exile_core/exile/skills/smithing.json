@@ -12,12 +12,14 @@
     {
       "stat": "smithing.quality",
       "at99": 2,
-      "text": "quality grades on forged parts"
+      "text": "quality grades on forged parts",
+      "kind": "custom"
     },
     {
       "stat": "smithing.heat_retention",
-      "at99": 0.25,
-      "text": "forge heat retention"
+      "at99": 0.3,
+      "text": "forge heat retention",
+      "kind": "custom"
     }
   ],
   "unlocks": [

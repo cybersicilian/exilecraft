@@ -12,8 +12,9 @@
   "bonuses": [
     {
       "stat": "grounding.lightning_harm",
-      "at99": 0.4,
-      "text": "less lightning harm"
+      "at99": 0.45,
+      "text": "less lightning harm",
+      "kind": "custom"
     }
   ],
   "unlocks": [

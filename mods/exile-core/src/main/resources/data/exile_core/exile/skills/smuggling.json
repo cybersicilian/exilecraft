@@ -13,12 +13,9 @@
     {
       "stat": "smuggling.chance_guard_searches",
       "at99": 0.3,
-      "text": "less chance a guard searches you"
-    },
-    {
-      "stat": "smuggling.price_contraband",
-      "at99": 0.3,
-      "text": "price for contraband"
+      "text": "less chance a guard searches you",
+      "kind": "custom",
+      "pending": "#1001"
     }
   ],
   "unlocks": [

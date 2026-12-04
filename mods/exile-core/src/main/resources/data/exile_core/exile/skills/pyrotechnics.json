@@ -12,13 +12,17 @@
   "bonuses": [
     {
       "stat": "pyrotechnics.firework_damage",
-      "at99": 0.3,
-      "text": "firework damage"
+      "at99": 1.0,
+      "text": "firework damage",
+      "kind": "damage",
+      "damage": "minecraft:fireworks"
     },
     {
       "stat": "pyrotechnics.gunpowder_rocket",
-      "at99": 0.3,
-      "text": "less gunpowder per rocket"
+      "at99": 0.5,
+      "text": "chance a rocket craft hands back one ingredient",
+      "kind": "save",
+      "outputs": "minecraft:firework_rocket"
     }
   ],
   "unlocks": [

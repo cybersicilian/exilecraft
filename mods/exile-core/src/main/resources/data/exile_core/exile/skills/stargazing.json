@@ -11,14 +11,11 @@
   },
   "bonuses": [
     {
-      "stat": "stargazing.spyglass_zoom",
-      "at99": 0.3,
-      "text": "spyglass zoom"
-    },
-    {
       "stat": "stargazing.falling_star_chance",
       "at99": 0.5,
-      "text": "falling star chance"
+      "text": "falling star chance",
+      "kind": "custom",
+      "pending": "#1001"
     }
   ],
   "unlocks": [

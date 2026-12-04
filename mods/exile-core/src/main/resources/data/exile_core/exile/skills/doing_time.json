@@ -13,12 +13,17 @@
     {
       "stat": "doing_time.sentence_length",
       "at99": 0.3,
-      "text": "less sentence length"
+      "text": "less sentence length",
+      "kind": "custom"
     },
     {
       "stat": "doing_time.dig_speed_improvised",
-      "at99": 0.3,
-      "text": "dig speed with improvised tools"
+      "at99": 1.0,
+      "text": "digging speed without a proper tool",
+      "kind": "break_speed",
+      "when": [
+        "toolless"
+      ]
     }
   ],
   "unlocks": [

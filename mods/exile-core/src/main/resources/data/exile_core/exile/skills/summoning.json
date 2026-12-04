@@ -13,12 +13,14 @@
     {
       "stat": "summoning.construct_damage",
       "at99": 0.5,
-      "text": "construct damage"
+      "text": "construct damage",
+      "kind": "custom"
     },
     {
       "stat": "summoning.construct_hold",
       "at99": 0.3,
-      "text": "constructs hold together longer"
+      "text": "constructs hold together longer",
+      "kind": "custom"
     }
   ],
   "unlocks": [

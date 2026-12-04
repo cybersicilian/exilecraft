@@ -13,12 +13,16 @@
     {
       "stat": "gemcutting.quality",
       "at99": 2,
-      "text": "quality grades on cut gems"
+      "text": "quality grades on cut gems",
+      "kind": "custom",
+      "pending": "#916"
     },
     {
       "stat": "gemcutting.dust",
       "at99": 0.3,
-      "text": "less gem dust lost"
+      "text": "less gem dust lost",
+      "kind": "custom",
+      "pending": "#916"
     }
   ],
   "unlocks": [

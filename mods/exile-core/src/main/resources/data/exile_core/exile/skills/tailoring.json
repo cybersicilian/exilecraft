@@ -13,12 +13,14 @@
     {
       "stat": "tailoring.dye",
       "at99": 0.5,
-      "text": "chance a pattern woven at the loom leaves its dye"
+      "text": "chance a pattern woven at the loom leaves its dye",
+      "kind": "custom"
     },
     {
       "stat": "tailoring.thread",
       "at99": 0.3,
-      "text": "less thread and hide"
+      "text": "less thread and hide",
+      "kind": "custom"
     }
   ],
   "unlocks": [

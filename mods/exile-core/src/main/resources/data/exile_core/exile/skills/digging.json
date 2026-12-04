@@ -12,13 +12,17 @@
   "bonuses": [
     {
       "stat": "digging.shovel_speed",
-      "at99": 0.5,
-      "text": "shovel speed"
+      "at99": 0.75,
+      "text": "digging speed with a shovel",
+      "kind": "break_speed",
+      "tool": "#minecraft:shovels"
     },
     {
-      "stat": "digging.finds_brushing",
-      "at99": 0.3,
-      "text": "finds from brushing"
+      "stat": "digging.finds",
+      "at99": 0.75,
+      "text": "chance of one more find from gravel and clay",
+      "kind": "drops",
+      "blocks": "#exile_core:dig_finds"
     }
   ],
   "unlocks": [

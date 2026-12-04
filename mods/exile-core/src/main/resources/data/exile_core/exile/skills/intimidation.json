@@ -13,12 +13,14 @@
     {
       "stat": "intimidation.chance_threat_works",
       "at99": 0.3,
-      "text": "chance a threat works"
+      "text": "chance a threat works",
+      "kind": "custom"
     },
     {
       "stat": "intimidation.standing_lost_threats",
       "at99": 0.3,
-      "text": "less standing lost to threats"
+      "text": "less standing lost to threats",
+      "kind": "custom"
     }
   ],
   "unlocks": [

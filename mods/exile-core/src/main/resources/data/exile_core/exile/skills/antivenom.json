@@ -12,8 +12,9 @@
   "bonuses": [
     {
       "stat": "antivenom.poison_harm",
-      "at99": 0.4,
-      "text": "less poison harm"
+      "at99": 0.45,
+      "text": "less poison harm",
+      "kind": "custom"
     }
   ],
   "unlocks": [

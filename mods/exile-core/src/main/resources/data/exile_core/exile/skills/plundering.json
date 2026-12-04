@@ -13,12 +13,8 @@
     {
       "stat": "plundering.plunder_store",
       "at99": 0.3,
-      "text": "plunder in a store"
-    },
-    {
-      "stat": "plundering.slow_full_sack",
-      "at99": 0.3,
-      "text": "less slow from a full sack"
+      "text": "plunder in a store",
+      "kind": "custom"
     }
   ],
   "unlocks": [

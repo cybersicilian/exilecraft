@@ -39,7 +39,8 @@
     {
       "stat": "architect.learning",
       "at99": 0.25,
-      "text": "Architect skills train faster"
+      "text": "Architect skills train faster",
+      "kind": "custom"
     }
   ],
   "unlocks": [

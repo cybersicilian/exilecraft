@@ -12,12 +12,16 @@
     {
       "stat": "arcana.resonance_output",
       "at99": 0.3,
-      "text": "output of Resonance Coils you build"
+      "text": "output of Resonance Coils you build",
+      "kind": "custom"
     },
     {
       "stat": "arcana.crystal_yield",
-      "at99": 0.3,
-      "text": "chance of one more shard from a crystal cluster you break"
+      "at99": 0.5,
+      "text": "chance of one more shard from a crystal cluster",
+      "kind": "drops",
+      "blocks": "#c:clusters",
+      "no_silk": true
     }
   ],
   "unlocks": [

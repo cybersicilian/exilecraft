@@ -11,14 +11,11 @@
   },
   "bonuses": [
     {
-      "stat": "eating.calories_food",
-      "at99": 0.3,
-      "text": "calories from food"
-    },
-    {
-      "stat": "eating.table_effect_duration",
-      "at99": 0.2,
-      "text": "table effect duration"
+      "stat": "eating.eat_speed",
+      "at99": 0.5,
+      "text": "eating speed",
+      "kind": "use_speed",
+      "items": "food"
     }
   ],
   "unlocks": [

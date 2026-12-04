@@ -12,13 +12,9 @@
   "bonuses": [
     {
       "stat": "shivering.chill_gained",
-      "at99": 0.5,
-      "text": "less chill gained"
-    },
-    {
-      "stat": "shivering.warmth_fires",
-      "at99": 0.3,
-      "text": "warmth from fires"
+      "at99": 0.6,
+      "text": "less chill gained",
+      "kind": "custom"
     }
   ],
   "unlocks": [

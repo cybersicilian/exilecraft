@@ -11,13 +11,17 @@
   "bonuses": [
     {
       "stat": "foraging.yield",
-      "at99": 0.3,
-      "text": "forage"
+      "at99": 0.5,
+      "text": "chance of one more of what you forage",
+      "kind": "drops",
+      "blocks": "trains"
     },
     {
       "stat": "foraging.net_catch",
       "at99": 0.3,
-      "text": "net catch chance"
+      "text": "net catch chance",
+      "kind": "custom",
+      "pending": "#916"
     }
   ],
   "unlocks": [

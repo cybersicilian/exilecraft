@@ -13,12 +13,21 @@
     {
       "stat": "standing_still.mana_regained_still",
       "at99": 0.5,
-      "text": "mana regained while still"
+      "text": "mana regained while you stand still",
+      "kind": "attribute",
+      "attribute": "irons_spellbooks:mana_regen",
+      "when": [
+        "still"
+      ]
     },
     {
       "stat": "standing_still.detection_range_still",
-      "at99": 0.3,
-      "text": "less detection range while still"
+      "at99": 0.6,
+      "text": "less distance hostiles notice you from while you stand still",
+      "kind": "unseen",
+      "when": [
+        "still"
+      ]
     }
   ],
   "unlocks": [

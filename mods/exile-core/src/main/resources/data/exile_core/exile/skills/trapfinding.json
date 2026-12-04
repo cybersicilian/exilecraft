@@ -12,13 +12,12 @@
   "bonuses": [
     {
       "stat": "trapfinding.trap_damage",
-      "at99": 0.5,
-      "text": "less trap damage"
-    },
-    {
-      "stat": "trapfinding.loot_trapped_chests",
-      "at99": 0.3,
-      "text": "loot from trapped chests"
+      "at99": 0.45,
+      "text": "less harm from traps",
+      "kind": "harm",
+      "when": [
+        "trap"
+      ]
     }
   ],
   "unlocks": [

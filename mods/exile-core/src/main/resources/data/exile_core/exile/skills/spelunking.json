@@ -12,13 +12,23 @@
   "bonuses": [
     {
       "stat": "spelunking.movement_speed_dark",
-      "at99": 0.3,
-      "text": "movement speed in the dark"
+      "at99": 0.25,
+      "text": "movement speed in dark places underground",
+      "kind": "attribute",
+      "attribute": "minecraft:generic.movement_speed",
+      "when": [
+        "dark",
+        "underground"
+      ]
     },
     {
       "stat": "spelunking.stamina_spent_crawling",
-      "at99": 0.3,
-      "text": "less stamina spent crawling"
+      "at99": 0.6,
+      "text": "less stamina spent while you crawl",
+      "kind": "stamina",
+      "when": [
+        "crawling"
+      ]
     }
   ],
   "unlocks": [
