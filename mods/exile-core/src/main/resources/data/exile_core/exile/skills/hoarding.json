@@ -51,19 +51,19 @@
           "id": "bulk_lot",
           "name": "Bulk Lot",
           "text": "a pile of a thousand of one thing sells to a merchant as one lot",
-          "level": 30
+          "level": 25
         },
         {
           "id": "guard_dog",
           "name": "Guard Dog",
           "text": "a tamed animal that sleeps by your hoard bites whoever takes from it",
-          "level": 50
+          "level": 40
         },
         {
           "id": "jealous",
           "name": "Jealous",
           "text": "you know when anyone takes from your hoard, and who",
-          "level": 70
+          "level": 65
         },
         {
           "id": "hoard_glare",

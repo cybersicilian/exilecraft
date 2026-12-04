@@ -54,19 +54,19 @@
           "id": "sled",
           "name": "Sled",
           "text": "a boat on snow rides like one on ice",
-          "level": 30
+          "level": 25
         },
         {
           "id": "packed_snow",
           "name": "Packed Snow",
           "text": "snow you skate over packs into ice",
-          "level": 50
+          "level": 40
         },
         {
           "id": "blade_kick",
           "name": "Blade Kick",
           "text": "a kick while skating throws ice shards",
-          "level": 70
+          "level": 65
         },
         {
           "id": "figure_eight",

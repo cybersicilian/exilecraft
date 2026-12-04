@@ -51,19 +51,19 @@
           "id": "peashooter",
           "name": "Peashooter",
           "text": "a reed or bamboo in hand doubles your spit's range",
-          "level": 30
+          "level": 25
         },
         {
           "id": "seed_bomb",
           "name": "Seed Bomb",
           "text": "spit a mouthful on bare dirt and it all sprouts as grass and flowers",
-          "level": 50
+          "level": 40
         },
         {
           "id": "sticky_pit",
           "name": "Sticky Pit",
           "text": "a pit that hits a foe slows it",
-          "level": 70
+          "level": 65
         },
         {
           "id": "seedstorm",

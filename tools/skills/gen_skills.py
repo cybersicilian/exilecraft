@@ -32,7 +32,7 @@ AREAS = {
     "make": ["smithing", "engineering", "arcana", "alchemy", "cooking", "construction", "tailoring"],
     "fight": ["blades", "blunt", "polearms", "archery", "channeling", "summoning", "defense"],
 }
-BRANCH_LEVELS = [5, 30, 50, 70, 90]
+BRANCH_LEVELS = [15, 30, 50, 70, 90]  # the tab's levels; the files take ladder.py's
 
 # (stat id, tooltip text) per skill, in the order the tab lists the bonuses. Ids are what code reads.
 STATS = {

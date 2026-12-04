@@ -58,19 +58,19 @@
           "id": "clay_nose",
           "name": "Clay Nose",
           "text": "clay beds and dig sites glint within 16 blocks",
-          "level": 30
+          "level": 25
         },
         {
           "id": "backfill",
           "name": "Backfill",
           "text": "one swing refills a hole you dug",
-          "level": 50
+          "level": 40
         },
         {
           "id": "mole",
           "name": "Mole",
           "text": "dig through dirt and sand at a sprint without stopping",
-          "level": 70
+          "level": 65
         },
         {
           "id": "sinkhole",

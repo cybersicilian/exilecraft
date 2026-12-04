@@ -51,19 +51,19 @@
           "id": "garbage_day",
           "name": "Garbage Day",
           "text": "once a week, townsfolk bring their garbage to your landfill and leave a coin",
-          "level": 30
+          "level": 25
         },
         {
           "id": "stink_bomb",
           "name": "Stink Bomb",
           "text": "throw a stack of garbage and mobs flee from where it lands",
-          "level": 50
+          "level": 40
         },
         {
           "id": "hold_your_nose",
           "name": "Hold Your Nose",
           "text": "stink and foul gases don't sicken you",
-          "level": 70
+          "level": 65
         },
         {
           "id": "landlord",

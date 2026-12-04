@@ -51,19 +51,19 @@
           "id": "stocktake",
           "name": "Stocktake",
           "text": "the Ledger lists everything in your home's chests",
-          "level": 30
+          "level": 25
         },
         {
           "id": "matching_set",
           "name": "Matching Set",
           "text": "chests of a kind standing together sort as one",
-          "level": 50
+          "level": 40
         },
         {
           "id": "found_it",
           "name": "Found It",
           "text": "crafting in your home takes what it needs straight from nearby chests",
-          "level": 70
+          "level": 65
         },
         {
           "id": "assigned_seating",

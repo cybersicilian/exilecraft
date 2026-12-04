@@ -51,19 +51,19 @@
           "id": "kintsugi",
           "name": "Kintsugi",
           "text": "mend a broken decorated pot with gold, and it's worth more mended",
-          "level": 30
+          "level": 25
         },
         {
           "id": "cool_pot",
           "name": "Cool Pot",
           "text": "a clay pot of water cools the room it stands in a little",
-          "level": 50
+          "level": 40
         },
         {
           "id": "sherd_reader",
           "name": "Sherd Reader",
           "text": "read a pottery sherd to learn where the rest of its pot lies buried",
-          "level": 70
+          "level": 65
         },
         {
           "id": "terracotta_guard",

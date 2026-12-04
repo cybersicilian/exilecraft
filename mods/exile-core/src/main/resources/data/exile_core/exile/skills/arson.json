@@ -57,19 +57,19 @@
           "id": "fuse_trail",
           "name": "Fuse Trail",
           "text": "pour ethanol in a line; light one end and the flame runs along it",
-          "level": 30
+          "level": 25
         },
         {
           "id": "backdraft",
           "name": "Backdraft",
           "text": "open a door on a burning room and a gout of flame hits whatever stands before it, never a player",
-          "level": 50
+          "level": 40
         },
         {
           "id": "not_me",
           "name": "Not Me",
           "text": "only the room you lit counts against you, not what it spreads to",
-          "level": 70
+          "level": 65
         },
         {
           "id": "burn_it_down",

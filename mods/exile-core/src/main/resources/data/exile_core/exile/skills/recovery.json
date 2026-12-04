@@ -50,19 +50,19 @@
           "id": "scab_over",
           "name": "Scab Over",
           "text": "bleeding stops sooner when you stand still",
-          "level": 30
+          "level": 25
         },
         {
           "id": "walk_it_off",
           "name": "Walk It Off",
           "text": "a hurt leg mends as you walk",
-          "level": 50
+          "level": 40
         },
         {
           "id": "warm_blood",
           "name": "Warm Blood",
           "text": "you mend in the cold",
-          "level": 70
+          "level": 65
         },
         {
           "id": "back_for_more",

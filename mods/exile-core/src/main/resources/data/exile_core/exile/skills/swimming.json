@@ -59,19 +59,19 @@
           "id": "undertow",
           "name": "Undertow",
           "text": "pull a foe under and it can't surface for 3 seconds",
-          "level": 30
+          "level": 25
         },
         {
           "id": "water_fight",
           "name": "Water Fight",
           "text": "swing any weapon at full speed in water",
-          "level": 50
+          "level": 40
         },
         {
           "id": "lungful",
           "name": "Lungful",
           "text": "one breath at the surface refills all your air",
-          "level": 70
+          "level": 65
         },
         {
           "id": "gills",

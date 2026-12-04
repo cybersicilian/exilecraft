@@ -79,13 +79,13 @@
           "id": "straight_in_the_bin",
           "name": "Straight in the Bin",
           "text": "stand on a container and what you break goes into it",
-          "level": 50
+          "level": 25
         },
         {
           "id": "controlled_blast",
           "name": "Controlled Blast",
           "text": "blasts within 16 blocks of you never break machines or containers, or the goods lying about",
-          "level": 90
+          "level": 40
         }
       ]
     }

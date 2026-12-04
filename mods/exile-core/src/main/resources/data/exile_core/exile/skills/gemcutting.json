@@ -62,19 +62,19 @@
           "id": "facet_choice",
           "name": "Facet Choice",
           "text": "choose which affix a cut favours",
-          "level": 30
+          "level": 25
         },
         {
           "id": "recut",
           "name": "Recut",
           "text": "recut a socketed gem in place",
-          "level": 50
+          "level": 40
         },
         {
           "id": "matched_set",
           "name": "Matched Set",
           "text": "gems cut from one stone, worn together, each gain a second effect",
-          "level": 70
+          "level": 65
         },
         {
           "id": "resonant_cut",
@@ -98,19 +98,19 @@
           "id": "swap_setting",
           "name": "Swap Setting",
           "text": "move a gem between items, keeping both",
-          "level": 30
+          "level": 25
         },
         {
           "id": "bezel",
           "name": "Bezel",
           "text": "a socketed gem is never lost on death",
-          "level": 50
+          "level": 40
         },
         {
           "id": "unmake",
           "name": "Unmake",
           "text": "split a combined accessory back into its parts",
-          "level": 70
+          "level": 65
         },
         {
           "id": "inlay",
@@ -134,19 +134,19 @@
           "id": "crack_geode",
           "name": "Crack Geode",
           "text": "open a geode with a hammer for its crystals whole",
-          "level": 30
+          "level": 25
         },
         {
           "id": "fossil_hunter",
           "name": "Fossil Hunter",
           "text": "dig sites show on your vein sense, and brushing never cracks a find",
-          "level": 50
+          "level": 40
         },
         {
           "id": "specimen_case",
           "name": "Specimen Case",
           "text": "a cut stone in a display case counts for the museum and room value",
-          "level": 70
+          "level": 65
         },
         {
           "id": "heartstone",

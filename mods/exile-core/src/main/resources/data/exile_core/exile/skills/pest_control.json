@@ -58,19 +58,19 @@
           "id": "smoke_out",
           "name": "Smoke Out",
           "text": "a campfire at a tunnel mouth drives vermin out of it",
-          "level": 30
+          "level": 25
         },
         {
           "id": "fumigate",
           "name": "Fumigate",
           "text": "a splash brew thrown into a nest clears it",
-          "level": 50
+          "level": 40
         },
         {
           "id": "squeaky_clean",
           "name": "Squeaky Clean",
           "text": "a house you've cleared spawns no vermin",
-          "level": 70
+          "level": 65
         },
         {
           "id": "pied_piper",

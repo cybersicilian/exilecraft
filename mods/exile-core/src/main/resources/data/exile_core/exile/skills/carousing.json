@@ -59,19 +59,19 @@
           "id": "on_the_house",
           "name": "On the House",
           "text": "each tavern pours you one free drink a day",
-          "level": 30
+          "level": 25
         },
         {
           "id": "belch",
           "name": "Belch",
           "text": "clears your nausea and sends chickens running",
-          "level": 50
+          "level": 40
         },
         {
           "id": "drinking_contest",
           "name": "Drinking Contest",
           "text": "challenge a townsfolk: win their purse or a rumour; lose and wake up somewhere odd",
-          "level": 70
+          "level": 65
         },
         {
           "id": "last_one_standing",

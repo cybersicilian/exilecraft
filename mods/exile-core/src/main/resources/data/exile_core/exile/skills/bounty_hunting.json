@@ -57,19 +57,19 @@
           "id": "manacles",
           "name": "Manacles",
           "text": "smithed cuffs hold a bound foe; it can't slip away",
-          "level": 30
+          "level": 25
         },
         {
           "id": "stakeout",
           "name": "Stakeout",
           "text": "wait by a camp's road at dusk and its captain rides out",
-          "level": 50
+          "level": 40
         },
         {
           "id": "no_escape",
           "name": "No Escape",
           "text": "a named foe you've hit can't flee the fight",
-          "level": 70
+          "level": 65
         },
         {
           "id": "retainer",

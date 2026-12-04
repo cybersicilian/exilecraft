@@ -51,19 +51,19 @@
           "id": "sluice",
           "name": "Sluice",
           "text": "open and shut a channel by hand at a gate you set",
-          "level": 30
+          "level": 25
         },
         {
           "id": "both_banks",
           "name": "Both Banks",
           "text": "one channel waters the fields on either side of it",
-          "level": 50
+          "level": 40
         },
         {
           "id": "dew_trap",
           "name": "Dew Trap",
           "text": "a cauldron in the open gathers dew overnight, even in a dry place",
-          "level": 70
+          "level": 65
         },
         {
           "id": "oasis",

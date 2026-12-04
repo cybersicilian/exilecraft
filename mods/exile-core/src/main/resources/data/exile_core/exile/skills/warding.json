@@ -57,19 +57,19 @@
           "id": "soothe",
           "name": "Soothe",
           "text": "a heal calms an ally's Resonance-sickness hallucinations for a while",
-          "level": 30
+          "level": 25
         },
         {
           "id": "triage",
           "name": "Triage",
           "text": "see allies' limb health through walls",
-          "level": 50
+          "level": 40
         },
         {
           "id": "lifeline",
           "name": "Lifeline",
           "text": "link to one ally, and damage past half their health splits with you",
-          "level": 70
+          "level": 65
         },
         {
           "id": "rekindle",
@@ -93,19 +93,19 @@
           "id": "threshold",
           "name": "Threshold",
           "text": "ward a doorway so hostiles can't pass while you hold it",
-          "level": 30
+          "level": 25
         },
         {
           "id": "spell_ward",
           "name": "Spell Ward",
           "text": "a ward on an ally takes the next spell that hits them",
-          "level": 50
+          "level": 40
         },
         {
           "id": "warded_rest",
           "name": "Warded Rest",
           "text": "allies who sleep in a room you warded wake with one injury healed",
-          "level": 70
+          "level": 65
         },
         {
           "id": "sanctuary",
@@ -129,19 +129,19 @@
           "id": "splint_self",
           "name": "Splint Self",
           "text": "splint your own broken limb",
-          "level": 30
+          "level": 25
         },
         {
           "id": "second_breath",
           "name": "Second Breath",
           "text": "you can't be killed outright from above half health",
-          "level": 50
+          "level": 40
         },
         {
           "id": "field_surgeon",
           "name": "Field Surgeon",
           "text": "treat allies' limbs",
-          "level": 70
+          "level": 65
         },
         {
           "id": "last_stand",

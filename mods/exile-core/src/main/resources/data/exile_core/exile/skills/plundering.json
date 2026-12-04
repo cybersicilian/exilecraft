@@ -50,19 +50,19 @@
           "id": "load_up",
           "name": "Load Up",
           "text": "plunder taken beside your chest boat, chest minecart or pack animal goes straight into it",
-          "level": 30
+          "level": 25
         },
         {
           "id": "divide_the_spoils",
           "name": "Divide the Spoils",
           "text": "plunder you carry off splits evenly with groupmates within 16 blocks",
-          "level": 50
+          "level": 40
         },
         {
           "id": "trophy",
           "name": "Trophy",
           "text": "take a camp's or ship's banner; while it hangs in your hall, that faction raids your town less",
-          "level": 70
+          "level": 65
         },
         {
           "id": "dread_name",

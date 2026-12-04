@@ -56,19 +56,19 @@
           "id": "good_cop",
           "name": "Good Cop",
           "text": "a groupmate who talks kindly after your threat gets twice the result",
-          "level": 30
+          "level": 25
         },
         {
           "id": "warning_shot",
           "name": "Warning Shot",
           "text": "a shot past a foe makes it back down instead of charging",
-          "level": 50
+          "level": 40
         },
         {
           "id": "leave_town",
           "name": "Leave Town",
           "text": "a threatened witness leaves town for a week",
-          "level": 70
+          "level": 65
         },
         {
           "id": "bogeyman",

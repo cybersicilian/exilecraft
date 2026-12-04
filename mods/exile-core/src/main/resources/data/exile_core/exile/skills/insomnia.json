@@ -54,19 +54,19 @@
           "id": "phantom_bait",
           "name": "Phantom Bait",
           "text": "phantoms come for you on purpose, and drop more membrane",
-          "level": 30
+          "level": 25
         },
         {
           "id": "zombie_walk",
           "name": "Zombie Walk",
           "text": "after two sleepless nights, zombies take you for one of their own",
-          "level": 50
+          "level": 40
         },
         {
           "id": "witching_hour",
           "name": "Witching Hour",
           "text": "at three in the morning, your hits are criticals for a minute",
-          "level": 70
+          "level": 65
         },
         {
           "id": "up_all_night",

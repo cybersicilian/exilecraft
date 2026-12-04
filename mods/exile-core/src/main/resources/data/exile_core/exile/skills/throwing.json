@@ -52,19 +52,19 @@
           "id": "stealth",
           "name": "Stealth",
           "text": "staying unseen or unhit fills Stealth, and you sneak quieter",
-          "level": 30
+          "level": 25
         },
         {
           "id": "stealth_strike",
           "name": "Stealth Strike",
           "text": "a throw at full Stealth spends it, and its head material adds its own effect",
-          "level": 50
+          "level": 40
         },
         {
           "id": "poisoner",
           "name": "Poisoner",
           "text": "thrown blades take two coatings",
-          "level": 70
+          "level": 65
         },
         {
           "id": "vanish",
@@ -88,19 +88,19 @@
           "id": "impale",
           "name": "Impale",
           "text": "a thrown spear pins",
-          "level": 30
+          "level": 25
         },
         {
           "id": "tether",
           "name": "Tether",
           "text": "your thrown spear pulls you to it",
-          "level": 50
+          "level": 40
         },
         {
           "id": "volley_throw",
           "name": "Volley Throw",
           "text": "throw two",
-          "level": 70
+          "level": 65
         },
         {
           "id": "thunderspear",
@@ -124,19 +124,19 @@
           "id": "quick_catch",
           "name": "Quick Catch",
           "text": "catching a returning blade resets your attack",
-          "level": 30
+          "level": 25
         },
         {
           "id": "dirty_fighting",
           "name": "Dirty Fighting",
           "text": "a thrown handful of sand or ash blinds",
-          "level": 50
+          "level": 40
         },
         {
           "id": "twin_throw",
           "name": "Twin Throw",
           "text": "a knife from each hand at once",
-          "level": 70
+          "level": 65
         },
         {
           "id": "storm_of_blades",

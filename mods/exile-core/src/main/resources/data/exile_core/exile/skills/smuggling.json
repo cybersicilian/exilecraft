@@ -51,19 +51,19 @@
           "id": "rum_run",
           "name": "Rum Run",
           "text": "by boat at night, no port guard stops you",
-          "level": 30
+          "level": 25
         },
         {
           "id": "mule",
           "name": "Mule",
           "text": "a pack animal's load is never searched",
-          "level": 50
+          "level": 40
         },
         {
           "id": "dead_drop",
           "name": "Dead Drop",
           "text": "leave contraband at a marked spot and the fence's runner pays you by morning",
-          "level": 70
+          "level": 65
         },
         {
           "id": "smuggler_s_cove",

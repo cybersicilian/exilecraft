@@ -55,13 +55,13 @@
           "id": "streak_reader",
           "name": "Streak Reader",
           "text": "a streak plate names a mineral without the acid test",
-          "level": 35
+          "level": 25
         },
         {
           "id": "nose_for_it",
           "name": "Nose for It",
           "text": "the flame test names everything in a mixed dust, not only its main element",
-          "level": 60
+          "level": 40
         }
       ]
     },
@@ -79,13 +79,13 @@
           "id": "double_distil",
           "name": "Double Distil",
           "text": "the retort gives a second product from strong inputs",
-          "level": 40
+          "level": 25
         },
         {
           "id": "assay_grade",
           "name": "Assay Grade",
           "text": "metals you refine by hand count as the next purity grade",
-          "level": 70
+          "level": 40
         }
       ]
     },
@@ -103,13 +103,13 @@
           "id": "true_ratio",
           "name": "True Ratio",
           "text": "black powder you mix comes out one grade better",
-          "level": 40
+          "level": 25
         },
         {
           "id": "flash_test",
           "name": "Flash Test",
           "text": "a pinch of powder in the flame tells its grade",
-          "level": 65
+          "level": 40
         }
       ]
     }

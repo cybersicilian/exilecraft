@@ -56,19 +56,19 @@
           "id": "matador",
           "name": "Matador",
           "text": "step aside from a charging mob and it slams into whatever is behind you",
-          "level": 30
+          "level": 25
         },
         {
           "id": "friendly_fire",
           "name": "Friendly Fire",
           "text": "a shot that misses you can hit the foe behind you",
-          "level": 50
+          "level": 40
         },
         {
           "id": "dance_partner",
           "name": "Dance Partner",
           "text": "dodge a swing and you end up behind the foe",
-          "level": 70
+          "level": 65
         },
         {
           "id": "bullet_time",

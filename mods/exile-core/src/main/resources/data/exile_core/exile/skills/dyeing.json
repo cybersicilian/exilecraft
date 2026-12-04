@@ -51,19 +51,19 @@
           "id": "dip",
           "name": "Dip",
           "text": "dye a whole stack at once",
-          "level": 30
+          "level": 25
         },
         {
           "id": "banner_mark",
           "name": "Banner Mark",
           "text": "a banner you design flies as your group's mark, and allies see it on their maps",
-          "level": 50
+          "level": 40
         },
         {
           "id": "camouflage",
           "name": "Camouflage",
           "text": "cloth dyed to a biome's colours hides you a little there",
-          "level": 70
+          "level": 65
         },
         {
           "id": "colourfast",

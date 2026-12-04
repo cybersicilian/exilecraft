@@ -50,19 +50,19 @@
           "id": "distraction",
           "name": "Distraction",
           "text": "throw a stone and heads turn to it",
-          "level": 30
+          "level": 25
         },
         {
           "id": "cling",
           "name": "Cling",
           "text": "sneak against a wall and patrols walk past",
-          "level": 50
+          "level": 40
         },
         {
           "id": "tail",
           "name": "Tail",
           "text": "a foe you follow unseen for ten seconds is marked",
-          "level": 70
+          "level": 65
         },
         {
           "id": "vanish",

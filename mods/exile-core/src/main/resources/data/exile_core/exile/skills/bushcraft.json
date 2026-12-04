@@ -54,19 +54,19 @@
           "id": "trench_the_tent",
           "name": "Trench the Tent",
           "text": "rain doesn't soak a tent you pitched",
-          "level": 30
+          "level": 25
         },
         {
           "id": "camp_kitchen",
           "name": "Camp Kitchen",
           "text": "cook any campfire dish at camp without a pan",
-          "level": 50
+          "level": 40
         },
         {
           "id": "leave_no_trace",
           "name": "Leave No Trace",
           "text": "strike camp and nothing can track you from it",
-          "level": 70
+          "level": 65
         },
         {
           "id": "old_haunt",

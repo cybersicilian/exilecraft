@@ -51,19 +51,19 @@
           "id": "fix_it",
           "name": "Fix It",
           "text": "mend a tenant's broken bed, door or light and their mood lifts",
-          "level": 30
+          "level": 25
         },
         {
           "id": "rent_holiday",
           "name": "Rent Holiday",
           "text": "waive a week's rent and the tenant's liking jumps",
-          "level": 50
+          "level": 40
         },
         {
           "id": "notice",
           "name": "Notice",
           "text": "ask a tenant to leave without the town holding a grudge",
-          "level": 70
+          "level": 65
         },
         {
           "id": "boarding_house",

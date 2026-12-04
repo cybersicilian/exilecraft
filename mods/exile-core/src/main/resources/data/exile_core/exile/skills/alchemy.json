@@ -76,19 +76,19 @@
           "id": "counter_stir",
           "name": "Counter-stir",
           "text": "stir an ingredient's path backwards",
-          "level": 30
+          "level": 25
         },
         {
           "id": "salt_sense",
           "name": "Salt Sense",
           "text": "the cauldron previews where a pinch of salt will turn the marker",
-          "level": 50
+          "level": 40
         },
         {
           "id": "curdle_ward",
           "name": "Curdle Ward",
           "text": "the first curdle patch crossed in a brew doesn't spoil it",
-          "level": 70
+          "level": 65
         },
         {
           "id": "dead_centre",
@@ -112,19 +112,19 @@
           "id": "compound_lore",
           "name": "Compound Lore",
           "text": "four effects per brew instead of three",
-          "level": 30
+          "level": 25
         },
         {
           "id": "cask_ageing",
           "name": "Cask Ageing",
           "text": "age a draught in a cask; it gains a minor side effect you choose",
-          "level": 50
+          "level": 40
         },
         {
           "id": "essences",
           "name": "Essences",
           "text": "distil one ingredient into an essence that moves the marker without side drift",
-          "level": 70
+          "level": 65
         },
         {
           "id": "grand_alchemist",
@@ -148,19 +148,19 @@
           "id": "bottle_traps",
           "name": "Bottle Traps",
           "text": "rig splash brews on tripwires",
-          "level": 30
+          "level": 25
         },
         {
           "id": "fumigation",
           "name": "Fumigation",
           "text": "lingering clouds drift on air currents and fill rooms",
-          "level": 50
+          "level": 40
         },
         {
           "id": "volatile_mastery",
           "name": "Volatile Mastery",
           "text": "splash and lingering forms keep full strength",
-          "level": 70
+          "level": 65
         },
         {
           "id": "fourth_finish",

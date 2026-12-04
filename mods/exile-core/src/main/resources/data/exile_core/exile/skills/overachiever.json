@@ -49,19 +49,19 @@
           "id": "study_group",
           "name": "Study Group",
           "text": "a party member near you trains your skills at 99 10% faster",
-          "level": 30
+          "level": 25
         },
         {
           "id": "muscle_memory",
           "name": "Muscle Memory",
           "text": "tools used for a skill at 99 wear 15% slower",
-          "level": 50
+          "level": 40
         },
         {
           "id": "no_days_off",
           "name": "No Days Off",
           "text": "hunger and thirst drop 10% slower while you train a skill at 99",
-          "level": 70
+          "level": 65
         },
         {
           "id": "encore",

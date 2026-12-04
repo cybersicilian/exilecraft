@@ -50,19 +50,19 @@
           "id": "oral_history",
           "name": "Oral History",
           "text": "once a day, a townsperson you ask for news tells you one thing that happened round their town",
-          "level": 30
+          "level": 25
         },
         {
           "id": "annalist",
           "name": "Annalist",
           "text": "a day's reading of the Chronicle takes in twice as many lines",
-          "level": 50
+          "level": 40
         },
         {
           "id": "cold_trail",
           "name": "Cold Trail",
           "text": "the timeline shows how far off, and which way, what you have only glimpsed lies",
-          "level": 70
+          "level": 65
         },
         {
           "id": "lecture",

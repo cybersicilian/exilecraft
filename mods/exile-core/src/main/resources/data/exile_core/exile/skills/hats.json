@@ -51,19 +51,19 @@
           "id": "thinking_cap",
           "name": "Thinking Cap",
           "text": "in a hat you've never crafted in, your first craft of the day spares one ingredient",
-          "level": 30
+          "level": 25
         },
         {
           "id": "boomerang_brim",
           "name": "Boomerang Brim",
           "text": "throw your hat and it comes back",
-          "level": 50
+          "level": 40
         },
         {
           "id": "hats_off",
           "name": "Hats Off",
           "text": "townsfolk wearing hats you gave them like you more",
-          "level": 70
+          "level": 65
         },
         {
           "id": "mad_hatter",

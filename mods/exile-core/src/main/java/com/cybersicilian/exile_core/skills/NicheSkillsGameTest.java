@@ -80,7 +80,7 @@ public final class NicheSkillsGameTest {
         if (odd.size() != NICHE) { helper.fail("niche skills with tables: " + odd.size()); return; }
         for (Skill s : odd) {
             var def = SkillTable.def(s).orElseThrow();
-            if (def.constellation().nodes().size() != NODES) { helper.fail(s.id() + ": " + def.constellation().nodes().size() + " nodes"); return; }
+            if (def.constellation().nodes().size() != NODES && def.constellation().nodes().size() != NODES + 2) { // five perks, or seven (ladder.py) helper.fail(s.id() + ": " + def.constellation().nodes().size() + " nodes"); return; }
             if (def.unlocks().size() != UNLOCKS) { helper.fail(s.id() + ": " + def.unlocks().size() + " unlocks"); return; }
             if (def.discovered().isEmpty() || def.bonuses().isEmpty()) { helper.fail(s.id() + ": no line or bonus"); return; }
         }

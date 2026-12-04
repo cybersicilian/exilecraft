@@ -58,19 +58,19 @@
           "id": "bulk_deal",
           "name": "Bulk Deal",
           "text": "trade a stack of gold at once",
-          "level": 30
+          "level": 25
         },
         {
           "id": "hoglin_calm",
           "name": "Hoglin Calm",
           "text": "piglins you've traded with keep their hoglins off you",
-          "level": 50
+          "level": 40
         },
         {
           "id": "brute_respect",
           "name": "Brute Respect",
           "text": "piglin brutes let you pass if you've traded with their bastion",
-          "level": 70
+          "level": 65
         },
         {
           "id": "gold_standard",

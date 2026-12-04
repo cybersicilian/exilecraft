@@ -49,19 +49,19 @@
           "id": "pins_and_needles",
           "name": "Pins and Needles",
           "text": "a status effect's badge flickers a few seconds before it ends",
-          "level": 30
+          "level": 25
         },
         {
           "id": "steady_breathing",
           "name": "Steady Breathing",
           "text": "stamina starts coming back half a second sooner",
-          "level": 50
+          "level": 40
         },
         {
           "id": "body_clock",
           "name": "Body Clock",
           "text": "the crown's diamond tints with the time of day",
-          "level": 70
+          "level": 65
         },
         {
           "id": "last_reserves",

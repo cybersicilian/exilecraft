@@ -66,19 +66,19 @@
           "id": "play_dead",
           "name": "Play Dead",
           "text": "lie still and animals and undead lose interest",
-          "level": 30
+          "level": 25
         },
         {
           "id": "scream",
           "name": "Scream",
           "text": "a shriek that calls guards, golems and allies to you",
-          "level": 50
+          "level": 40
         },
         {
           "id": "not_the_fastest",
           "name": "Not the Fastest",
           "text": "pass an ally and whatever chases you picks them instead",
-          "level": 70
+          "level": 65
         },
         {
           "id": "live_to_run_again",

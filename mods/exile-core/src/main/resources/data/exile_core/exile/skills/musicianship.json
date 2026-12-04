@@ -51,19 +51,19 @@
           "id": "serenade",
           "name": "Serenade",
           "text": "play under a townsfolk's window and they like you more",
-          "level": 30
+          "level": 25
         },
         {
           "id": "encore",
           "name": "Encore",
           "text": "a crowd that heard you once comes back, bringing friends",
-          "level": 50
+          "level": 40
         },
         {
           "id": "perfect_pitch",
           "name": "Perfect Pitch",
           "text": "hear which note a note block plays, and tune one by ear",
-          "level": 70
+          "level": 65
         },
         {
           "id": "town_song",

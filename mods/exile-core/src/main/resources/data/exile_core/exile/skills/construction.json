@@ -78,19 +78,19 @@
           "id": "mouldings",
           "name": "Mouldings",
           "text": "carve profiles into wood for new block shapes",
-          "level": 30
+          "level": 25
         },
         {
           "id": "heirloom",
           "name": "Heirloom",
           "text": "one piece per room counts double",
-          "level": 50
+          "level": 40
         },
         {
           "id": "fine_work",
           "name": "Fine Work",
           "text": "furniture keeps its value when moved; your own crafting grid grows to 3x3",
-          "level": 70,
+          "level": 65,
           "grants": {
             "hand_grid.ring": 1
           }
@@ -117,19 +117,19 @@
           "id": "arches",
           "name": "Arches",
           "text": "arches and vaults that span gaps without supports",
-          "level": 30
+          "level": 25
         },
         {
           "id": "murder_holes",
           "name": "Murder Holes",
           "text": "defensive features that raiders have to deal with",
-          "level": 50
+          "level": 40
         },
         {
           "id": "breach_mender",
           "name": "Breach Mender",
           "text": "repairs in your town are free",
-          "level": 70
+          "level": 65
         },
         {
           "id": "bastion",
@@ -153,19 +153,19 @@
           "id": "stained_glass",
           "name": "Stained Glass",
           "text": "glass in a decor style of its own",
-          "level": 30
+          "level": 25
         },
         {
           "id": "skylights",
           "name": "Skylights",
           "text": "rooms lit by day need no lamps",
-          "level": 50
+          "level": 40
         },
         {
           "id": "lamplighter",
           "name": "Lamplighter",
           "text": "lamps on a wire timer that light themselves at dusk",
-          "level": 70
+          "level": 65
         },
         {
           "id": "grand_hall",

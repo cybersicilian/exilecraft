@@ -51,19 +51,19 @@
           "id": "diorama",
           "name": "Diorama",
           "text": "a terrarium dressed with its critter's own blocks shows it moving and calling in its habitat",
-          "level": 30
+          "level": 25
         },
         {
           "id": "loan",
           "name": "Loan",
           "text": "lend a piece to a friend's collection and it counts for you both",
-          "level": 50
+          "level": 40
         },
         {
           "id": "provenance",
           "name": "Provenance",
           "text": "a piece remembers who found it, where and when",
-          "level": 70
+          "level": 65
         },
         {
           "id": "museum",

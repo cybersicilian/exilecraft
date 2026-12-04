@@ -63,19 +63,19 @@
           "id": "nap_in_transit",
           "name": "Nap in Transit",
           "text": "a ride counts as rest",
-          "level": 30
+          "level": 25
         },
         {
           "id": "lookout",
           "name": "Lookout",
           "text": "from a passenger seat, see hostiles ahead on the route",
-          "level": 50
+          "level": 40
         },
         {
           "id": "are_we_there_yet",
           "name": "Are We There Yet",
           "text": "ask and the vehicle's destination marks your map",
-          "level": 70
+          "level": 65
         },
         {
           "id": "roof_rider",

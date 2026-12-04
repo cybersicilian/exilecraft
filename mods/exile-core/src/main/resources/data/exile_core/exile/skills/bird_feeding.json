@@ -50,19 +50,19 @@
           "id": "molt",
           "name": "Molt",
           "text": "fed birds drop feathers where you stand",
-          "level": 30
+          "level": 25
         },
         {
           "id": "scout_bird",
           "name": "Scout Bird",
           "text": "send a bird ahead and see what it sees for a few seconds",
-          "level": 50
+          "level": 40
         },
         {
           "id": "trinket",
           "name": "Trinket",
           "text": "a fed bird sometimes brings you a nugget or a seed you've never seen",
-          "level": 70
+          "level": 65
         },
         {
           "id": "murmuration",

@@ -51,19 +51,19 @@
           "id": "leftovers",
           "name": "Leftovers",
           "text": "a dish you stop halfway goes back in its bowl as a half portion",
-          "level": 30
+          "level": 25
         },
         {
           "id": "spread",
           "name": "Spread",
           "text": "set a dish on a table and everyone who eats from it gets its table effect",
-          "level": 50
+          "level": 40
         },
         {
           "id": "eating_contest",
           "name": "Eating Contest",
           "text": "beat a townsfolk at an eating contest and they cook for you once a day",
-          "level": 70
+          "level": 65
         },
         {
           "id": "pie_face",

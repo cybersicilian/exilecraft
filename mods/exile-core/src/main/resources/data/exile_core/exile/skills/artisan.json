@@ -79,13 +79,13 @@
           "id": "in_the_swing",
           "name": "In the Swing",
           "text": "train Artisan skills five times without walking off and you have Haste for a minute",
-          "level": 50
+          "level": 25
         },
         {
           "id": "full_workshop",
           "name": "Full Workshop",
           "text": "In the Swing gives Haste to everyone within 8 blocks",
-          "level": 90
+          "level": 40
         }
       ]
     }

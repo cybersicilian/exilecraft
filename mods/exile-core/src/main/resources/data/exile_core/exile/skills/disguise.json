@@ -63,19 +63,19 @@
           "id": "siren_call",
           "name": "Siren Call",
           "text": "call the head's mobs to a spot you look at",
-          "level": 30
+          "level": 25
         },
         {
           "id": "turncoat",
           "name": "Turncoat",
           "text": "your first strike from disguise is blamed on the nearest mob, and they turn on each other",
-          "level": 50
+          "level": 40
         },
         {
           "id": "costume_change",
           "name": "Costume Change",
           "text": "swap heads mid-fight",
-          "level": 70
+          "level": 65
         },
         {
           "id": "identity_crisis",

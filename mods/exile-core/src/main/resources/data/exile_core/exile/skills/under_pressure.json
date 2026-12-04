@@ -50,19 +50,19 @@
           "id": "trench_legs",
           "name": "Trench Legs",
           "text": "you walk the deep floor at a land pace",
-          "level": 30
+          "level": 25
         },
         {
           "id": "pass_the_air",
           "name": "Pass the Air",
           "text": "use an empty hand on an ally underwater to share your breath",
-          "level": 50
+          "level": 40
         },
         {
           "id": "tremor",
           "name": "Tremor",
           "text": "you feel big creatures move in the water",
-          "level": 70
+          "level": 65
         },
         {
           "id": "pop_the_cork",

@@ -53,19 +53,19 @@
           "id": "stepping_stones",
           "name": "Stepping Stones",
           "text": "you know which blocks of a trapped floor are safe",
-          "level": 30
+          "level": 25
         },
         {
           "id": "light_fingers",
           "name": "Light Fingers",
           "text": "open a trapped chest without setting it off",
-          "level": 50
+          "level": 40
         },
         {
           "id": "cut_loose",
           "name": "Cut Loose",
           "text": "break out of webs, nets and snares in one swing",
-          "level": 70
+          "level": 65
         },
         {
           "id": "dungeon_sense",

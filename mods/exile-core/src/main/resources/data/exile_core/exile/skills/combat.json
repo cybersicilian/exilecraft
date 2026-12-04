@@ -87,13 +87,13 @@
           "id": "rout",
           "name": "Rout",
           "text": "kill a foe you hit with two kinds of weapon and every hostile within 8 blocks loses you for 5 seconds, or until you strike",
-          "level": 50
+          "level": 25
         },
         {
           "id": "master_at_arms",
           "name": "Master at Arms",
           "text": "a third kind of weapon on the same foe goes through its armour",
-          "level": 90
+          "level": 40
         }
       ]
     }

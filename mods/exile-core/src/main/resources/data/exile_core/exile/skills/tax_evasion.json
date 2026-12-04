@@ -51,19 +51,19 @@
           "id": "cash_only",
           "name": "Cash Only",
           "text": "a trade paid coin in hand skips a market's fee",
-          "level": 30
+          "level": 25
         },
         {
           "id": "charitable_foundation",
           "name": "Charitable Foundation",
           "text": "gifts to a Starwatch chapterhouse come off your tithe",
-          "level": 50
+          "level": 40
         },
         {
           "id": "cooked_books",
           "name": "Cooked Books",
           "text": "the steward's books never show your shortfall",
-          "level": 70
+          "level": 65
         },
         {
           "id": "bankruptcy",

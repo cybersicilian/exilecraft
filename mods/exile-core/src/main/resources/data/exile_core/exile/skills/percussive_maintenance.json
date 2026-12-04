@@ -56,19 +56,19 @@
           "id": "jiggle_the_handle",
           "name": "Jiggle the Handle",
           "text": "a thump settles a machine whose speed keeps flicking, so Create won't pop it for that",
-          "level": 30
+          "level": 25
         },
         {
           "id": "sympathetic_tap",
           "name": "Sympathetic Tap",
           "text": "a thump puts back every machine that broke around the spot you hit",
-          "level": 50
+          "level": 40
         },
         {
           "id": "spite_fix",
           "name": "Spite Fix",
           "text": "a machine that broke twice in a day always takes a thump",
-          "level": 70
+          "level": 65
         },
         {
           "id": "hammer_time",

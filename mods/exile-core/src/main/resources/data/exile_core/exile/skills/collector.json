@@ -71,13 +71,13 @@
           "id": "clear_the_shelves",
           "name": "Clear the Shelves",
           "text": "break a chest or barrel and what is in it comes to you first",
-          "level": 50
+          "level": 25
         },
         {
           "id": "handle_with_care",
           "name": "Handle with Care",
           "text": "what you drop lies for an hour, and fire, lava and blasts can't touch it",
-          "level": 90
+          "level": 40
         }
       ]
     }

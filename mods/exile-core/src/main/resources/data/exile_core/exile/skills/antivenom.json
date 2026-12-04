@@ -50,19 +50,19 @@
           "id": "spit_it_out",
           "name": "Spit It Out",
           "text": "sneak and use an empty hand to spit your poison at a foe",
-          "level": 30
+          "level": 25
         },
         {
           "id": "milking",
           "name": "Milking",
           "text": "a venomous beast you kill gives its venom",
-          "level": 50
+          "level": 40
         },
         {
           "id": "suck_it_out",
           "name": "Suck It Out",
           "text": "use an empty hand on a poisoned ally to take the poison yourself",
-          "level": 70
+          "level": 65
         },
         {
           "id": "venomous",

@@ -60,19 +60,19 @@
           "id": "fumble",
           "name": "Fumble",
           "text": "a tool you fumble flies at whatever is in front of you",
-          "level": 30
+          "level": 25
         },
         {
           "id": "stop_drop_and_roll",
           "name": "Stop, Drop and Roll",
           "text": "roll on the ground and the fire on you goes out at once",
-          "level": 50
+          "level": 40
         },
         {
           "id": "chain_of_events",
           "name": "Chain of Events",
           "text": "a mishap of yours sets off your other traps and charges in a line",
-          "level": 70
+          "level": 65
         },
         {
           "id": "disaster_magnet",

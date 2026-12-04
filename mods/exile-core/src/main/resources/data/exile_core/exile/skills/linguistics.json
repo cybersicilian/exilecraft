@@ -56,19 +56,19 @@
           "id": "interpreter",
           "name": "Interpreter",
           "text": "players within 8 blocks understand what you understand",
-          "level": 30
+          "level": 25
         },
         {
           "id": "marginalia",
           "name": "Marginalia",
           "text": "a page in another tongue teaches you three times as much",
-          "level": 50
+          "level": 40
         },
         {
           "id": "cognates",
           "name": "Cognates",
           "text": "studying a tongue teaches you half as much of its kin",
-          "level": 70
+          "level": 65
         },
         {
           "id": "fair_speech",

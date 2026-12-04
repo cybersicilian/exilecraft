@@ -51,19 +51,19 @@
           "id": "trick",
           "name": "Trick",
           "text": "a pet you pet often learns sit, fetch or heel",
-          "level": 30
+          "level": 25
         },
         {
           "id": "pack_leader",
           "name": "Pack Leader",
           "text": "wolves you've petted join your fights",
-          "level": 50
+          "level": 40
         },
         {
           "id": "emotional_support",
           "name": "Emotional Support",
           "text": "a petted animal beside you clears fear and tiredness",
-          "level": 70
+          "level": 65
         },
         {
           "id": "beast_talk",

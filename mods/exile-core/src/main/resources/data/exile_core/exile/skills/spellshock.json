@@ -50,19 +50,19 @@
           "id": "read_it",
           "name": "Read It",
           "text": "you see the name of a spell that hits you",
-          "level": 30
+          "level": 25
         },
         {
           "id": "drink_it_in",
           "name": "Drink It In",
           "text": "a spell you survive gives back a little mana",
-          "level": 50
+          "level": 40
         },
         {
           "id": "return_to_sender",
           "name": "Return to Sender",
           "text": "a spell that just misses you turns on its caster",
-          "level": 70
+          "level": 65
         },
         {
           "id": "dead_air",

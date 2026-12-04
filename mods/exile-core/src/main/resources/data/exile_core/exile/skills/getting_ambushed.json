@@ -53,19 +53,19 @@
           "id": "back_to_the_wall",
           "name": "Back to the Wall",
           "text": "with your back to a wall, nothing can strike your back",
-          "level": 30
+          "level": 25
         },
         {
           "id": "counter_ambush",
           "name": "Counter-Ambush",
           "text": "strike within a second of being ambushed and it's a critical",
-          "level": 50
+          "level": 40
         },
         {
           "id": "jumpy",
           "name": "Jumpy",
           "text": "any hostile within 6 blocks that you can't see makes a sound you can hear",
-          "level": 70
+          "level": 65
         },
         {
           "id": "i_knew_it",

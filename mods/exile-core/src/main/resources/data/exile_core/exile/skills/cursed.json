@@ -64,19 +64,19 @@
           "id": "pass_it_on",
           "name": "Pass It On",
           "text": "hand a cursed item to a friend and its binding lets go of you",
-          "level": 30
+          "level": 25
         },
         {
           "id": "hexed_ground",
           "name": "Hexed Ground",
           "text": "stand still a moment and the block under you is cursed: foes that step on it stumble",
-          "level": 50
+          "level": 40
         },
         {
           "id": "mirror_curse",
           "name": "Mirror Curse",
           "text": "a curse cast on you rebounds on its caster",
-          "level": 70
+          "level": 65
         },
         {
           "id": "thirteen",

@@ -67,19 +67,19 @@
           "id": "lure_making",
           "name": "Lure Making",
           "text": "tie lures that need no bait",
-          "level": 30
+          "level": 25
         },
         {
           "id": "trophy_mounts",
           "name": "Trophy Mounts",
           "text": "mount a catch as furniture that counts for room value",
-          "level": 50
+          "level": 40
         },
         {
           "id": "night_lines",
           "name": "Night Lines",
           "text": "set lines overnight and check them in the morning",
-          "level": 70
+          "level": 65
         },
         {
           "id": "legend_seeker",
@@ -103,19 +103,19 @@
           "id": "salvage_hook",
           "name": "Salvage Hook",
           "text": "fish up anything dropped or lost in water, your own things included",
-          "level": 30
+          "level": 25
         },
         {
           "id": "fish_traps",
           "name": "Fish Traps",
           "text": "passive traps, which slowly thin the local stock",
-          "level": 50
+          "level": 40
         },
         {
           "id": "clean_gut",
           "name": "Clean Gut",
           "text": "every fish also gives fish meal and oil",
-          "level": 70
+          "level": 65
         }
       ]
     },
@@ -133,19 +133,19 @@
           "id": "tide_reader",
           "name": "Tide Reader",
           "text": "the Ledger shows the best hours to fish",
-          "level": 30
+          "level": 25
         },
         {
           "id": "cold_water",
           "name": "Cold Water",
           "text": "fish through ice",
-          "level": 50
+          "level": 40
         },
         {
           "id": "wreck_diver",
           "name": "Wreck Diver",
           "text": "crates from shipwreck tables",
-          "level": 70
+          "level": 65
         },
         {
           "id": "abyssal",

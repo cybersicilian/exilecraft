@@ -52,19 +52,19 @@
           "id": "interface",
           "name": "Interface",
           "text": "work a terminal or computer by touch, without a keyboard",
-          "level": 30
+          "level": 25
         },
         {
           "id": "hardened",
           "name": "Hardened",
           "text": "lightning and electric shocks can't knock your implants out",
-          "level": 50
+          "level": 40
         },
         {
           "id": "signal_boost",
           "name": "Signal Boost",
           "text": "an optic implant picks out hostiles through walls within 8 blocks",
-          "level": 70
+          "level": 65
         },
         {
           "id": "uplink",

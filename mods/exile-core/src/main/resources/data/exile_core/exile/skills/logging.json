@@ -61,19 +61,19 @@
           "id": "crown_drop",
           "name": "Crown Drop",
           "text": "drop a tree's crown first for leaves, fruit and nests",
-          "level": 30
+          "level": 25
         },
         {
           "id": "domino",
           "name": "Domino",
           "text": "a falling tree fells the next one it hits",
-          "level": 50
+          "level": 40
         },
         {
           "id": "stump_puller",
           "name": "Stump Puller",
           "text": "pull a stump whole, roots and all, for root wood",
-          "level": 70
+          "level": 65
         },
         {
           "id": "lumberlord",
@@ -97,19 +97,19 @@
           "id": "bark_stripper",
           "name": "Bark Stripper",
           "text": "bark for tannin and cork",
-          "level": 30
+          "level": 25
         },
         {
           "id": "fine_grain",
           "name": "Fine Grain",
           "text": "hand-sawn planks count as finer furniture material",
-          "level": 50
+          "level": 40
         },
         {
           "id": "pitch_kiln",
           "name": "Pitch Kiln",
           "text": "turn resin and stumps into pitch and tar for boats and roofs",
-          "level": 70
+          "level": 65
         },
         {
           "id": "curved_timber",
@@ -133,19 +133,19 @@
           "id": "grove_sense",
           "name": "Grove Sense",
           "text": "shows when a felled grove regrows",
-          "level": 30
+          "level": 25
         },
         {
           "id": "coppicing",
           "name": "Coppicing",
           "text": "stumps you leave regrow a trunk",
-          "level": 50
+          "level": 40
         },
         {
           "id": "old_growth",
           "name": "Old Growth",
           "text": "protect a grove and it grows giant trees over the years",
-          "level": 70
+          "level": 65
         },
         {
           "id": "living_timber",

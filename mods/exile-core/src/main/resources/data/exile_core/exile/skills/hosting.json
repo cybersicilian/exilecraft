@@ -51,19 +51,19 @@
           "id": "doorbell",
           "name": "Doorbell",
           "text": "you know when anyone walks into your home, wherever you are",
-          "level": 30
+          "level": 25
         },
         {
           "id": "dinner_party",
           "name": "Dinner Party",
           "text": "invite up to four townsfolk by name and they walk over at dusk",
-          "level": 50
+          "level": 40
         },
         {
           "id": "next_day_stew",
           "name": "Next-Day Stew",
           "text": "food left after a meal at your table becomes a pot of stew by morning",
-          "level": 70
+          "level": 65
         },
         {
           "id": "regulars",

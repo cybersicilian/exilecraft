@@ -67,19 +67,19 @@
           "id": "field_repair",
           "name": "Field Repair",
           "text": "wrench a machine that over-speed or a gear conflict broke back onto its spot, no new part needed",
-          "level": 30
+          "level": 25
         },
         {
           "id": "overclock",
           "name": "Overclock",
           "text": "one machine you wrench off-handed runs past Create's speed limit without breaking, for twice its stress",
-          "level": 50
+          "level": 40
         },
         {
           "id": "tolerances",
           "name": "Tolerances",
           "text": "mechanical crafters can make Smithing-grade parts",
-          "level": 70
+          "level": 65
         },
         {
           "id": "clockmaker",
@@ -103,19 +103,19 @@
           "id": "logic",
           "name": "Logic",
           "text": "more gates per wiring block",
-          "level": 30
+          "level": 25
         },
         {
           "id": "substations",
           "name": "Substations",
           "text": "link distant grids through one transformer",
-          "level": 50
+          "level": 40
         },
         {
           "id": "insulation",
           "name": "Insulation",
           "text": "no shocks from live lines",
-          "level": 70
+          "level": 65
         },
         {
           "id": "lightning_tamer",
@@ -139,19 +139,19 @@
           "id": "belt_sense",
           "name": "Belt Sense",
           "text": "see throughput on belts and pipes",
-          "level": 30
+          "level": 25
         },
         {
           "id": "dual_patterns",
           "name": "Dual Patterns",
           "text": "assemblers hold two recipes",
-          "level": 50
+          "level": 40
         },
         {
           "id": "blueprints",
           "name": "Blueprints",
           "text": "copy a built machine room into a blueprint others can build from",
-          "level": 70
+          "level": 65
         },
         {
           "id": "factory_mind",

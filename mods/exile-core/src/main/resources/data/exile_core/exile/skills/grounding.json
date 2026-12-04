@@ -50,19 +50,19 @@
           "id": "jump_start",
           "name": "Jump Start",
           "text": "touch a stopped machine after a shock and it runs for a minute",
-          "level": 30
+          "level": 25
         },
         {
           "id": "arc",
           "name": "Arc",
           "text": "half of a shock you take jumps to the nearest foe",
-          "level": 50
+          "level": 40
         },
         {
           "id": "lightning_rod",
           "name": "Lightning Rod",
           "text": "hold up a metal blade in a storm and the next strike comes to you",
-          "level": 70
+          "level": 65
         },
         {
           "id": "overload",

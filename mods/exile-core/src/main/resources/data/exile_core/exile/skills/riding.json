@@ -52,19 +52,19 @@
           "id": "string",
           "name": "String",
           "text": "lead three mounts in a line",
-          "level": 30
+          "level": 25
         },
         {
           "id": "gallop",
           "name": "Gallop",
           "text": "double-tap forward for a burst that tires your mount",
-          "level": 50
+          "level": 40
         },
         {
           "id": "ride_down",
           "name": "Ride Down",
           "text": "a galloping mount tramples small foes",
-          "level": 70
+          "level": 65
         },
         {
           "id": "bond",

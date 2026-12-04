@@ -54,19 +54,19 @@
           "id": "charged_up",
           "name": "Charged Up",
           "text": "a creeper near a strike you called turns charged",
-          "level": 30
+          "level": 25
         },
         {
           "id": "static",
           "name": "Static",
           "text": "in a storm, your touch staggers a foe",
-          "level": 50
+          "level": 40
         },
         {
           "id": "eye_of_the_storm",
           "name": "Eye of the Storm",
           "text": "lightning never lands within 8 blocks of you unless you call it",
-          "level": 70
+          "level": 65
         },
         {
           "id": "thunderclap",

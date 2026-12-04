@@ -56,19 +56,19 @@
           "id": "deft_wrench",
           "name": "Deft Wrench",
           "text": "three more lifts before the tension wrench slips, on every lock",
-          "level": 30
+          "level": 25
         },
         {
           "id": "second_wind",
           "name": "Second Wind",
           "text": "the first time the pins drop on a lock, your pick doesn't wear",
-          "level": 50
+          "level": 40
         },
         {
           "id": "feather_touch",
           "name": "Feather Touch",
           "text": "a pin that doesn't bind costs no tension",
-          "level": 70
+          "level": 65
         },
         {
           "id": "slip_through",

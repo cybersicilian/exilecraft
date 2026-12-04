@@ -63,19 +63,19 @@
           "id": "moss",
           "name": "Moss",
           "text": "stand still for a minute and moss grows on you, hiding you in caves and forests",
-          "level": 30
+          "level": 25
         },
         {
           "id": "waiting_game",
           "name": "Waiting Game",
           "text": "a mob searching for you gives up sooner while you stand still",
-          "level": 50
+          "level": 40
         },
         {
           "id": "coiled",
           "name": "Coiled",
           "text": "after a minute standing still, your first hit staggers",
-          "level": 70
+          "level": 65
         },
         {
           "id": "immovable_object",

@@ -70,13 +70,13 @@
           "id": "weak_point",
           "name": "Weak Point",
           "text": "your first blow on a foe you sighted goes through its armour",
-          "level": 50
+          "level": 25
         },
         {
           "id": "word_of_warning",
           "name": "Word of Warning",
           "text": "what you learn through the spyglass serves everyone within 16 blocks of you",
-          "level": 90
+          "level": 40
         }
       ]
     }

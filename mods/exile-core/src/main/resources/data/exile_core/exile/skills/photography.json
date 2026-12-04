@@ -51,19 +51,19 @@
           "id": "long_lens",
           "name": "Long Lens",
           "text": "read a far structure's name through the lens",
-          "level": 30
+          "level": 25
         },
         {
           "id": "spirit_photography",
           "name": "Spirit Photography",
           "text": "a photo shows ghosts and invisible things nearby",
-          "level": 50
+          "level": 40
         },
         {
           "id": "postcard",
           "name": "Postcard",
           "text": "send a photo to an ally and its place marks their map",
-          "level": 70
+          "level": 65
         },
         {
           "id": "photo_finish",

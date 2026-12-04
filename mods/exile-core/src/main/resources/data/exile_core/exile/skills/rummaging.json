@@ -50,19 +50,19 @@
           "id": "grab_bag",
           "name": "Grab Bag",
           "text": "shift-click takes everything worth having and leaves the junk",
-          "level": 30
+          "level": 25
         },
         {
           "id": "junk_sense",
           "name": "Junk Sense",
           "text": "junk in a container shows grey",
-          "level": 50
+          "level": 40
         },
         {
           "id": "pawn",
           "name": "Pawn",
           "text": "any tavern keeper buys loot, no questions asked",
-          "level": 70
+          "level": 65
         },
         {
           "id": "jackpot",

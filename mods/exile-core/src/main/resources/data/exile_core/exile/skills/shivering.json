@@ -50,19 +50,19 @@
           "id": "pity",
           "name": "Pity",
           "text": "a townsfolk who sees you cold gives you a hot drink",
-          "level": 30
+          "level": 25
         },
         {
           "id": "frosted_breath",
           "name": "Frosted Breath",
           "text": "in a blizzard, foes lose sight of you sooner",
-          "level": 50
+          "level": 40
         },
         {
           "id": "brain_freeze",
           "name": "Brain Freeze",
           "text": "a cold drink clears confusion and Drunk",
-          "level": 70
+          "level": 65
         },
         {
           "id": "frostbite",

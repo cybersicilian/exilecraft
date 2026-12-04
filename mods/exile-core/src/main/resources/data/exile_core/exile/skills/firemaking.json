@@ -51,19 +51,19 @@
           "id": "fire_walk",
           "name": "Fire Walk",
           "text": "cross fire and campfires without burning",
-          "level": 30
+          "level": 25
         },
         {
           "id": "firebreak",
           "name": "Firebreak",
           "text": "a fire you put out spreads no further, and its burnt blocks drop charcoal",
-          "level": 50
+          "level": 40
         },
         {
           "id": "ember_eyes",
           "name": "Ember Eyes",
           "text": "fires, furnaces and lava glow through walls within 16 blocks",
-          "level": 70
+          "level": 65
         },
         {
           "id": "tame_the_blaze",

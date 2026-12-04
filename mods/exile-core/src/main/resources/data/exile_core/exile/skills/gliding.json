@@ -62,19 +62,19 @@
           "id": "strafe",
           "name": "Strafe",
           "text": "shoot or throw while gliding, at full aim",
-          "level": 30
+          "level": 25
         },
         {
           "id": "dive_bomb",
           "name": "Dive Bomb",
           "text": "in a steep dive, what you let go of lands where you aim",
-          "level": 50
+          "level": 40
         },
         {
           "id": "slipstream",
           "name": "Slipstream",
           "text": "glide behind an ally and spend nothing",
-          "level": 70
+          "level": 65
         },
         {
           "id": "flying_v",

@@ -50,19 +50,19 @@
           "id": "read_aloud",
           "name": "Read Aloud",
           "text": "players within 8 blocks read the sign or book you're reading as well as you do",
-          "level": 30
+          "level": 25
         },
         {
           "id": "photographic_memory",
           "name": "Photographic Memory",
           "text": "a book you've read once can be looked up in the Ledger without carrying it",
-          "level": 50
+          "level": 40
         },
         {
           "id": "squint",
           "name": "Squint",
           "text": "while sneaking, a sign reads as if you stood half as far",
-          "level": 70
+          "level": 65
         },
         {
           "id": "fine_hand",

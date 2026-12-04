@@ -76,13 +76,13 @@
           "id": "taken_down_whole",
           "name": "Taken Down Whole",
           "text": "blocks you break in your own home come away whole, glass and all, ores aside",
-          "level": 50
+          "level": 25
         },
         {
           "id": "built_to_last",
           "name": "Built to Last",
           "text": "while you are within 64 blocks, no blast breaks your home",
-          "level": 90
+          "level": 40
         }
       ]
     }

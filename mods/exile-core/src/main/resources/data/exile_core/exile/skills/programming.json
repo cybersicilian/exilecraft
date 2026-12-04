@@ -52,19 +52,19 @@
           "id": "watchdog",
           "name": "Watchdog",
           "text": "a program of yours that crashes restarts itself once",
-          "level": 30
+          "level": 25
         },
         {
           "id": "turtle_recall",
           "name": "Turtle Recall",
           "text": "call your turtles home from wherever they are, with what they carry",
-          "level": 50
+          "level": 40
         },
         {
           "id": "puppet_show",
           "name": "Puppet Show",
           "text": "an Animatronic running your program performs, and townsfolk gather to watch and like you for it",
-          "level": 70
+          "level": 65
         },
         {
           "id": "remote_hands",

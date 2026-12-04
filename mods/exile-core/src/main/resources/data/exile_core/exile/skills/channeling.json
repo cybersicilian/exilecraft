@@ -52,19 +52,19 @@
           "id": "echo",
           "name": "Echo",
           "text": "a bolt jumps to a second target",
-          "level": 30
+          "level": 25
         },
         {
           "id": "bank_shot",
           "name": "Bank Shot",
           "text": "bolts bounce off walls",
-          "level": 50
+          "level": 40
         },
         {
           "id": "spell_fusion",
           "name": "Spell Fusion",
           "text": "cast two spells together as one",
-          "level": 70
+          "level": 65
         },
         {
           "id": "beam",
@@ -88,19 +88,19 @@
           "id": "staff_parry",
           "name": "Staff Parry",
           "text": "block with a staff",
-          "level": 30
+          "level": 25
         },
         {
           "id": "plated_casting",
           "name": "Plated Casting",
           "text": "heavy armour doesn't slow your casts",
-          "level": 50
+          "level": 40
         },
         {
           "id": "rune_strike",
           "name": "Rune Strike",
           "text": "a melee hit releases the spell you hold ready",
-          "level": 70
+          "level": 65
         },
         {
           "id": "storm_within",
@@ -124,19 +124,19 @@
           "id": "next_card",
           "name": "Next Card",
           "text": "see the cards left in a wand's deck and the one coming up",
-          "level": 30
+          "level": 25
         },
         {
           "id": "field_shuffle",
           "name": "Field Shuffle",
           "text": "reorder a wand's deck at any campfire or bed, without the Arcana bench",
-          "level": 50
+          "level": 40
         },
         {
           "id": "reprise",
           "name": "Reprise",
           "text": "when a deck runs out, its last card casts once more for free",
-          "level": 70
+          "level": 65
         },
         {
           "id": "grand_deck",

@@ -1,0 +1,37 @@
+{
+  "_doc": "The seven-perk branches (Ian, 2026-12-04: perks at 5, 10, 15, 25, 40, 65, 90; tools/skills/ladder.py). One list per branch in ladder order: an existing node's id, or a new node {id, name, text}. Highest-importance skills first (tools/skills/importance.json rank 1); the rest are #2223. A new perk is a verb no other perk or feat already has.",
+  "mining": {
+    "prospector": [
+      {"id": "float", "name": "Float", "text": "pick up a loose stone on the surface and you know which ores lie under that ground"},
+      {"id": "gossan", "name": "Gossan", "text": "rust-stained ground over a buried vein shows to you as a stain on the grass"},
+      "tap_test", "assayer", "dowsing", "vein_map", "lodestar"
+    ],
+    "delver": [
+      {"id": "chalk_marks", "name": "Chalk Marks", "text": "sneak and touch stone with an empty hand to leave a chalk arrow pointing the way you came"},
+      {"id": "pebble_drop", "name": "Pebble Drop", "text": "throw a stone down a shaft and its clatter tells you how far down the floor is"},
+      "lamp_hook", "cave_sense", "gas_nose", "dust_mask", "stoneheart"
+    ],
+    "hewer": [
+      {"id": "stone_stairs", "name": "Stone Stairs", "text": "sneak as you dig downward and you cut a stair as you go"},
+      {"id": "shoring", "name": "Shoring", "text": "a log you set under a cut ceiling stops the loose stone above it from falling"},
+      "tunneler", "clean_break", "vein_chaser", "blast_charges", "survey_stakes"
+    ]
+  },
+  "warrior": {
+    "sharp": [
+      {"id": "whet", "name": "Whet", "text": "sneak and draw a blade along any stone block to give back a little of its edge"},
+      {"id": "flourish", "name": "Flourish", "text": "a kill with a blade makes the foes near you falter for a moment"},
+      "riposte", "bleed", "cleave", "execution", "swordsaint"
+    ],
+    "blunt": [
+      {"id": "knock_loose", "name": "Knock Loose", "text": "a blunt blow can knock what a foe holds out of its hands"},
+      {"id": "ring_the_helm", "name": "Ring the Helm", "text": "a blunt blow to a helmeted foe dazes it, and its aim wanders for a moment"},
+      "heavy_hand", "drop_strike", "sunder", "shatter", "earthsplitter"
+    ],
+    "polearm": [
+      {"id": "keep_back", "name": "Keep Back", "text": "a spear's hit pushes a foe back to the spear's length"},
+      {"id": "pole_vault", "name": "Pole Vault", "text": "sprint and plant a spear to vault a one-block wall or gap"},
+      "brace", "mounted", "pin", "charge", "dragoon"
+    ]
+  }
+}

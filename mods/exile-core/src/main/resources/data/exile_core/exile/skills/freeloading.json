@@ -50,19 +50,19 @@
           "id": "doggy_bag",
           "name": "Doggy Bag",
           "text": "take a portion of a friend's dish to go",
-          "level": 30
+          "level": 25
         },
         {
           "id": "dine_and_dash",
           "name": "Dine and Dash",
           "text": "once a day, walk out on a tavern tab",
-          "level": 50
+          "level": 40
         },
         {
           "id": "sob_story",
           "name": "Sob Story",
           "text": "a townsfolk who likes you lends you coin you never repay",
-          "level": 70
+          "level": 65
         },
         {
           "id": "guilt_trip",

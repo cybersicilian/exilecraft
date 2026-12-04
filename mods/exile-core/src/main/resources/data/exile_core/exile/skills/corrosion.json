@@ -50,19 +50,19 @@
           "id": "splash_back",
           "name": "Splash Back",
           "text": "acid you take spatters the foe beside you",
-          "level": 30
+          "level": 25
         },
         {
           "id": "etch",
           "name": "Etch",
           "text": "a vial of acid opens a lock",
-          "level": 50
+          "level": 40
         },
         {
           "id": "good_catch",
           "name": "Good Catch",
           "text": "catch a thrown vial in an empty hand",
-          "level": 70
+          "level": 65
         },
         {
           "id": "pitted",

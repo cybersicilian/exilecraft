@@ -52,19 +52,19 @@
           "id": "seam_read",
           "name": "Seam Read",
           "text": "see the size of a stone seam before you quarry it",
-          "level": 30
+          "level": 25
         },
         {
           "id": "mortar",
           "name": "Mortar",
           "text": "pistons can't push a wall you've mortared",
-          "level": 50
+          "level": 40
         },
         {
           "id": "hollow_knock",
           "name": "Hollow Knock",
           "text": "knock on a stone wall and hear the hidden rooms and passages behind it",
-          "level": 70
+          "level": 65
         },
         {
           "id": "living_rock",

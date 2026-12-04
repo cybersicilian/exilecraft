@@ -50,19 +50,19 @@
           "id": "bone_armour",
           "name": "Bone Armour",
           "text": "a servant's death shields you from the next hit",
-          "level": 30
+          "level": 25
         },
         {
           "id": "corpse_burst",
           "name": "Corpse Burst",
           "text": "burst a fallen servant into a blast of bone",
-          "level": 50
+          "level": 40
         },
         {
           "id": "legion",
           "name": "Legion",
           "text": "each kill raises two servants instead of one",
-          "level": 70
+          "level": 65
         },
         {
           "id": "lord_of_bones",
@@ -86,19 +86,19 @@
           "id": "soul_lantern",
           "name": "Soul Lantern",
           "text": "the souls you carry light the dark around you",
-          "level": 30
+          "level": 25
         },
         {
           "id": "drain",
           "name": "Drain",
           "text": "a spell that hurts a living foe mends you",
-          "level": 50
+          "level": 40
         },
         {
           "id": "soul_shield",
           "name": "Soul Shield",
           "text": "spend souls to turn aside a hit",
-          "level": 70
+          "level": 65
         },
         {
           "id": "soul_storm",
@@ -122,19 +122,19 @@
           "id": "chill_touch",
           "name": "Chill Touch",
           "text": "your hits frost a foe, slowing it",
-          "level": 30
+          "level": 25
         },
         {
           "id": "withering_gaze",
           "name": "Withering Gaze",
           "text": "a foe you stare down withers",
-          "level": 50
+          "level": 40
         },
         {
           "id": "deaths_door",
           "name": "Death's Door",
           "text": "brought to the edge, you turn to a wraith for a moment and nothing can touch you",
-          "level": 70
+          "level": 65
         },
         {
           "id": "undead_dominion",

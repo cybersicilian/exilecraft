@@ -51,19 +51,19 @@
           "id": "spare_wheel",
           "name": "Spare Wheel",
           "text": "a cart broken down on the road rolls again when you reach it",
-          "level": 30
+          "level": 25
         },
         {
           "id": "fair_share",
           "name": "Fair Share",
           "text": "the town a caravan of yours arrives at sells to you at the caravan's prices",
-          "level": 50
+          "level": 40
         },
         {
           "id": "ambush_sense",
           "name": "Ambush Sense",
           "text": "you know a raider camp lies ahead on the road a minute before you reach it",
-          "level": 70
+          "level": 65
         },
         {
           "id": "partner",

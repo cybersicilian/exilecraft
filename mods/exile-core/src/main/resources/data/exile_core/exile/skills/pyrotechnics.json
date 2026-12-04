@@ -58,19 +58,19 @@
           "id": "scatter",
           "name": "Scatter",
           "text": "a firework into a crowd of mobs scatters them",
-          "level": 30
+          "level": 25
         },
         {
           "id": "fuse_timing",
           "name": "Fuse Timing",
           "text": "choose exactly how high a rocket bursts",
-          "level": 50
+          "level": 40
         },
         {
           "id": "homing_rocket",
           "name": "Homing Rocket",
           "text": "a crossbow firework curves after the foe you looked at",
-          "level": 70
+          "level": 65
         },
         {
           "id": "finale",

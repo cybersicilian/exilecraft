@@ -56,19 +56,19 @@
           "id": "clean_hands",
           "name": "Clean Hands",
           "text": "a lifted item loses its owner's mark, so nobody can tell it was theirs",
-          "level": 30
+          "level": 25
         },
         {
           "id": "pocket_a_mob",
           "name": "Pocket a Mob",
           "text": "lift what a living hostile carries: a skeleton's arrows, a zombie's held item",
-          "level": 50
+          "level": 40
         },
         {
           "id": "innocent_face",
           "name": "Innocent Face",
           "text": "once a day, caught, you talk your way out with no grudge",
-          "level": 70
+          "level": 65
         },
         {
           "id": "reverse_pickpocket",

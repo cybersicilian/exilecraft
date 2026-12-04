@@ -51,19 +51,19 @@
           "id": "hush",
           "name": "Hush",
           "text": "an animal on your lead makes no noise",
-          "level": 30
+          "level": 25
         },
         {
           "id": "hide_in_the_herd",
           "name": "Hide in the Herd",
           "text": "crouched among animals, you're unseen",
-          "level": 50
+          "level": 40
         },
         {
           "id": "horse_thief",
           "name": "Horse Thief",
           "text": "pull a raider off its horse and ride away on it",
-          "level": 70
+          "level": 65
         },
         {
           "id": "long_rope",

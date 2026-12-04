@@ -51,19 +51,19 @@
           "id": "spook_the_horses",
           "name": "Spook the Horses",
           "text": "a shot over a caravan scatters its pack animals and their loads",
-          "level": 30
+          "level": 25
         },
         {
           "id": "toll_collector",
           "name": "Toll Collector",
           "text": "put up your own toll sign on a road; caravans pay a little rather than risk it",
-          "level": 50
+          "level": 40
         },
         {
           "id": "over_the_hedge",
           "name": "Over the Hedge",
           "text": "a pursuing escort loses your trail once you leave the road",
-          "level": 70
+          "level": 65
         },
         {
           "id": "legend_of_the_road",

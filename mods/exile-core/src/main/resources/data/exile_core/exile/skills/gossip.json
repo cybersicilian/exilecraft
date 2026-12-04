@@ -51,19 +51,19 @@
           "id": "name_drop",
           "name": "Name Drop",
           "text": "mention a townsfolk who likes you and the listener warms to you",
-          "level": 30
+          "level": 25
         },
         {
           "id": "tall_tales",
           "name": "Tall Tales",
           "text": "tell a quest-giver about a boss you beat and they offer more",
-          "level": 50
+          "level": 40
         },
         {
           "id": "snitch",
           "name": "Snitch",
           "text": "report a raider camp to a town guard and the guards march on it",
-          "level": 70
+          "level": 65
         },
         {
           "id": "spin_doctor",

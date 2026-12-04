@@ -53,19 +53,19 @@
           "id": "crew_call",
           "name": "Crew Call",
           "text": "another player at your cannon loads while you aim",
-          "level": 30
+          "level": 25
         },
         {
           "id": "clear_squib",
           "name": "Clear Squib",
           "text": "knock a stuck shell out of a barrel without taking the cannon apart",
-          "level": 50
+          "level": 40
         },
         {
           "id": "counter_battery",
           "name": "Counter-Battery",
           "text": "an enemy shell that lands near you marks where it came from",
-          "level": 70
+          "level": 65
         },
         {
           "id": "broadside",
@@ -89,19 +89,19 @@
           "id": "fuse_lore",
           "name": "Fuse Lore",
           "text": "set a charge's delay, or wire it to a trigger",
-          "level": 30
+          "level": 25
         },
         {
           "id": "mines",
           "name": "Mines",
           "text": "bury a charge that goes off under a hostile",
-          "level": 50
+          "level": 40
         },
         {
           "id": "defuse",
           "name": "Defuse",
           "text": "disarm raiders' charges and bombs",
-          "level": 70
+          "level": 65
         },
         {
           "id": "undermine",
@@ -125,19 +125,19 @@
           "id": "ammo_chain",
           "name": "Ammo Chain",
           "text": "turrets that touch share their ammo stores",
-          "level": 30
+          "level": 25
         },
         {
           "id": "priority",
           "name": "Priority",
           "text": "choose what a turret shoots first (raiders, flyers, the largest)",
-          "level": 50
+          "level": 40
         },
         {
           "id": "patch",
           "name": "Patch",
           "text": "repair a turret mid-raid with scrap of the metal its frame was built from",
-          "level": 70
+          "level": 65
         },
         {
           "id": "killzone",

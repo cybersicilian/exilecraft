@@ -50,19 +50,19 @@
           "id": "sleep_talk",
           "name": "Sleep Talk",
           "text": "wake knowing what a townsfolk under the same roof dreamed: a want or a rumour",
-          "level": 30
+          "level": 25
         },
         {
           "id": "well_rested",
           "name": "Well Rested",
           "text": "waking at home gives a morning buff for work",
-          "level": 50
+          "level": 40
         },
         {
           "id": "early_bird",
           "name": "Early Bird",
           "text": "you wake on your own just before a raid or invasion",
-          "level": 70
+          "level": 65
         },
         {
           "id": "dream_walk",

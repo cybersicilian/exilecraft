@@ -87,19 +87,19 @@
           "id": "pace_setter",
           "name": "Pace Setter",
           "text": "a steady jog that spends no stamina",
-          "level": 30
+          "level": 25
         },
         {
           "id": "kick_off",
           "name": "Kick Off",
           "text": "kick off a wall or a foe to change direction in the air",
-          "level": 50
+          "level": 40
         },
         {
           "id": "ledge_catch",
           "name": "Ledge Catch",
           "text": "grab a ledge as you fall past it",
-          "level": 70
+          "level": 65
         },
         {
           "id": "windrunner",
@@ -123,19 +123,19 @@
           "id": "chimney",
           "name": "Chimney",
           "text": "climb between two walls",
-          "level": 30
+          "level": 25
         },
         {
           "id": "ledge_hang",
           "name": "Ledge Hang",
           "text": "hang without stamina",
-          "level": 50
+          "level": 40
         },
         {
           "id": "shimmy",
           "name": "Shimmy",
           "text": "move sideways along any edge while hanging",
-          "level": 70
+          "level": 65
         },
         {
           "id": "mountaineer",
@@ -159,19 +159,19 @@
           "id": "wall_kick",
           "name": "Wall Kick",
           "text": "kick off a wall into a foe to stagger it",
-          "level": 30
+          "level": 25
         },
         {
           "id": "air_turn",
           "name": "Air Turn",
           "text": "change direction mid-dash",
-          "level": 50
+          "level": 40
         },
         {
           "id": "flip",
           "name": "Flip",
           "text": "a dodge with a brief window of no damage",
-          "level": 70
+          "level": 65
         },
         {
           "id": "ghost_step",

@@ -59,19 +59,19 @@
           "id": "step_in",
           "name": "Step In",
           "text": "a hostile that turns on an ally under half health within 6 blocks turns on you instead",
-          "level": 30
+          "level": 25
         },
         {
           "id": "outnumbered",
           "name": "Outnumbered",
           "text": "with three or more hostiles on you, Weakness and Slowness can't take hold",
-          "level": 50
+          "level": 40
         },
         {
           "id": "lead_by_example",
           "name": "Lead by Example",
           "text": "hit a foe with twice your health and allies within 8 blocks see as steadily as you do for 10 seconds",
-          "level": 70
+          "level": 65
         },
         {
           "id": "don_t_look_away",

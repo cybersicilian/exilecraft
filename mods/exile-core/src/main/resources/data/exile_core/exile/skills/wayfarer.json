@@ -94,13 +94,13 @@
           "id": "safe_passage",
           "name": "Safe Passage",
           "text": "while you ride, sail or glide, hostiles more than 16 blocks off take no notice of you",
-          "level": 50
+          "level": 25
         },
         {
           "id": "fellow_travellers",
           "name": "Fellow Travellers",
           "text": "Safe Passage covers everyone within 16 blocks of you, on foot or not",
-          "level": 90
+          "level": 40
         }
       ]
     }

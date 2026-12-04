@@ -50,19 +50,19 @@
           "id": "enthrall",
           "name": "Enthrall",
           "text": "a creature you've fed from follows you as a thrall until dawn",
-          "level": 30
+          "level": 25
         },
         {
           "id": "blood_bond",
           "name": "Blood Bond",
           "text": "a thrall you feed from stays bound through the day",
-          "level": 50
+          "level": 40
         },
         {
           "id": "command",
           "name": "Command",
           "text": "your thralls attack whatever you strike",
-          "level": 70
+          "level": 65
         },
         {
           "id": "master_of_the_house",
@@ -86,19 +86,19 @@
           "id": "crimson_lash",
           "name": "Crimson Lash",
           "text": "feed from a few steps away, through a lash of blood",
-          "level": 30
+          "level": 25
         },
         {
           "id": "blood_ward",
           "name": "Blood Ward",
           "text": "spend health to raise a shield of blood",
-          "level": 50
+          "level": 40
         },
         {
           "id": "hemorrhage",
           "name": "Hemorrhage",
           "text": "a creature you've fed from bleeds when you strike it",
-          "level": 70
+          "level": 65
         },
         {
           "id": "sanguine_tide",
@@ -122,19 +122,19 @@
           "id": "wall_crawl",
           "name": "Wall Crawl",
           "text": "at night, cling to walls and climb them",
-          "level": 30
+          "level": 25
         },
         {
           "id": "shroud",
           "name": "Shroud",
           "text": "under a hat or hood the sun only weakens you",
-          "level": 50
+          "level": 40
         },
         {
           "id": "fade",
           "name": "Fade",
           "text": "stand still in shadow and you can't be seen",
-          "level": 70
+          "level": 65
         },
         {
           "id": "lord_of_night",

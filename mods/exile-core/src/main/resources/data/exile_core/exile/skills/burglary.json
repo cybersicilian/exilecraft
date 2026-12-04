@@ -50,19 +50,19 @@
           "id": "make_yourself_at_home",
           "name": "Make Yourself at Home",
           "text": "eat from a stranger's larder and nap in their bed, unnoticed",
-          "level": 30
+          "level": 25
         },
         {
           "id": "swap",
           "name": "Swap",
           "text": "leave a worthless copy where the item was; the owner notices a day late",
-          "level": 50
+          "level": 40
         },
         {
           "id": "window_work",
           "name": "Window Work",
           "text": "lift a pane out and set it back without a trace",
-          "level": 70
+          "level": 65
         },
         {
           "id": "ghost",

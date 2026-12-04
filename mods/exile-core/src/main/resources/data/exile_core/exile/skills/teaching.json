@@ -51,19 +51,19 @@
           "id": "pop_quiz",
           "name": "Pop Quiz",
           "text": "quiz a friend on a skill, and you each glimpse one of its perk cards",
-          "level": 30
+          "level": 25
         },
         {
           "id": "hands_on",
           "name": "Hands-On",
           "text": "guide a friend's hand, and for one action your level sets the result instead of theirs",
-          "level": 50
+          "level": 40
         },
         {
           "id": "field_trip",
           "name": "Field Trip",
           "text": "lead friends to a place tied to a skill, a forge or a reef, and each learns what it's good for",
-          "level": 70
+          "level": 65
         },
         {
           "id": "legacy",

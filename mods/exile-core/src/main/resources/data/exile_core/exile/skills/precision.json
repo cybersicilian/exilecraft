@@ -49,19 +49,19 @@
           "id": "exact_change",
           "name": "Exact Change",
           "text": "a merchant's price is never rounded in their favour",
-          "level": 30
+          "level": 25
         },
         {
           "id": "measure_twice",
           "name": "Measure Twice",
           "text": "a brew or a chemist's batch wastes 10% less",
-          "level": 50
+          "level": 40
         },
         {
           "id": "dead_reckoning",
           "name": "Dead Reckoning",
           "text": "the instrument roll keeps your last fix for a minute after the sky closes",
-          "level": 70
+          "level": 65
         },
         {
           "id": "hairline",

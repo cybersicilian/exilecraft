@@ -49,19 +49,19 @@
           "id": "watch_your_back",
           "name": "Watch Your Back",
           "text": "a foe that hits a party member near you glows for you for five seconds",
-          "level": 30
+          "level": 25
         },
         {
           "id": "pass_it_over",
           "name": "Pass It Over",
           "text": "an item you throw toward a party member within 16 blocks lands in their hands",
-          "level": 50
+          "level": 40
         },
         {
           "id": "tag_team",
           "name": "Tag Team",
           "text": "a foe a party member hit in the last two seconds takes 10% more from you",
-          "level": 70
+          "level": 65
         },
         {
           "id": "never_alone",

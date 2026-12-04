@@ -51,19 +51,19 @@
           "id": "weak_spot",
           "name": "Weak Spot",
           "text": "headshots crit",
-          "level": 30
+          "level": 25
         },
         {
           "id": "arc_shot",
           "name": "Arc Shot",
           "text": "the arrow's path shows while you draw",
-          "level": 50
+          "level": 40
         },
         {
           "id": "piercing",
           "name": "Piercing",
           "text": "arrows pierce one",
-          "level": 70
+          "level": 65
         },
         {
           "id": "deadeye",
@@ -87,19 +87,19 @@
           "id": "split_shot",
           "name": "Split Shot",
           "text": "loose at two marked targets at once",
-          "level": 30
+          "level": 25
         },
         {
           "id": "rain",
           "name": "Rain",
           "text": "arrows fired upward fall as a volley",
-          "level": 50
+          "level": 40
         },
         {
           "id": "barrage",
           "name": "Barrage",
           "text": "hold to fire repeatedly",
-          "level": 70
+          "level": 65
         },
         {
           "id": "stormfront",
@@ -123,19 +123,19 @@
           "id": "tripwire",
           "name": "Tripwire",
           "text": "craft tripwire traps",
-          "level": 30
+          "level": 25
         },
         {
           "id": "smoke_arrows",
           "name": "Smoke Arrows",
           "text": "a cloud that blocks sight",
-          "level": 50
+          "level": 40
         },
         {
           "id": "net_arrows",
           "name": "Net Arrows",
           "text": "ground flyers",
-          "level": 70
+          "level": 65
         },
         {
           "id": "hunter_s_mark",

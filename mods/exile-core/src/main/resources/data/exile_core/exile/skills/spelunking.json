@@ -64,19 +64,19 @@
           "id": "cave_ears",
           "name": "Cave Ears",
           "text": "hear water and lava moving behind the walls, and where",
-          "level": 30
+          "level": 25
         },
         {
           "id": "stalactite_drop",
           "name": "Stalactite Drop",
           "text": "strike pointed dripstone and it falls where you look",
-          "level": 50
+          "level": 40
         },
         {
           "id": "cave_in",
           "name": "Cave-In",
           "text": "strike a gravel or sand ceiling and all of it comes down on whatever is below",
-          "level": 70
+          "level": 65
         },
         {
           "id": "deep_dweller",

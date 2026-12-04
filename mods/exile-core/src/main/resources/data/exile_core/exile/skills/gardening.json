@@ -51,19 +51,19 @@
           "id": "trellis",
           "name": "Trellis",
           "text": "climbing flowers you plant grow up walls and fences",
-          "level": 30
+          "level": 25
         },
         {
           "id": "cutting",
           "name": "Cutting",
           "text": "take a cutting from any flower or bush and plant it elsewhere",
-          "level": 50
+          "level": 40
         },
         {
           "id": "hedge_maze",
           "name": "Hedge Maze",
           "text": "mobs that wander into a maze you planted lose their way",
-          "level": 70
+          "level": 65
         },
         {
           "id": "evergreen",

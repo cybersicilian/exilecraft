@@ -69,19 +69,19 @@
           "id": "copyist",
           "name": "Copyist",
           "text": "copy a page you own onto a blank",
-          "level": 30
+          "level": 25
         },
         {
           "id": "scrolls",
           "name": "Scrolls",
           "text": "write a page as a one-use scroll anyone can read",
-          "level": 50
+          "level": 40
         },
         {
           "id": "focus_cutting",
           "name": "Focus Cutting",
           "text": "recut a focus crystal to change its spell's shape (bolt, cone or ring)",
-          "level": 70
+          "level": 65
         },
         {
           "id": "living_tome",
@@ -105,19 +105,19 @@
           "id": "grounding",
           "name": "Grounding",
           "text": "discharge Resonance sickness into a grounding rod",
-          "level": 30
+          "level": 25
         },
         {
           "id": "resonant_coupling",
           "name": "Resonant Coupling",
           "text": "link two Resonance machines to share a charge",
-          "level": 50
+          "level": 40
         },
         {
           "id": "charged_strike",
           "name": "Charged Strike",
           "text": "charge a Tinkers tool so its next blow releases stored Resonance",
-          "level": 70
+          "level": 65
         },
         {
           "id": "resonant_soul",
@@ -141,19 +141,19 @@
           "id": "second_fusion",
           "name": "Second Fusion",
           "text": "a crystal you grow takes two fused cards",
-          "level": 30
+          "level": 25
         },
         {
           "id": "twinned_growth",
           "name": "Twinned Growth",
           "text": "grow two crystals in one Resonance cycle",
-          "level": 50
+          "level": 40
         },
         {
           "id": "flaw_reading",
           "name": "Flaw Reading",
           "text": "see a crystal's slots, draw and flaws before it finishes growing",
-          "level": 70
+          "level": 65
         },
         {
           "id": "bichrome",

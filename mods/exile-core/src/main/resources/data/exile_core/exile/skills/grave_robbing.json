@@ -56,19 +56,19 @@
           "id": "witching_hour",
           "name": "Witching Hour",
           "text": "grave goods roll better after midnight",
-          "level": 30
+          "level": 25
         },
         {
           "id": "fill_it_in",
           "name": "Fill It In",
           "text": "a grave you fill back in looks untouched: no grudge, no report",
-          "level": 50
+          "level": 40
         },
         {
           "id": "restless_help",
           "name": "Restless Help",
           "text": "a grave you rob at night raises its occupant to fight beside you for a minute",
-          "level": 70
+          "level": 65
         },
         {
           "id": "let_them_lie",

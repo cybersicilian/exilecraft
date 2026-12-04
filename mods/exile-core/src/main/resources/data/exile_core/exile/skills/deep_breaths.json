@@ -50,19 +50,19 @@
           "id": "smoke_sight",
           "name": "Smoke Sight",
           "text": "you see through smoke",
-          "level": 30
+          "level": 25
         },
         {
           "id": "fan_it_out",
           "name": "Fan It Out",
           "text": "swing to blow smoke or gas out of the way",
-          "level": 50
+          "level": 40
         },
         {
           "id": "share_a_breath",
           "name": "Share a Breath",
           "text": "use an empty hand on a choking ally to clear their lungs",
-          "level": 70
+          "level": 65
         },
         {
           "id": "blow_it_back",

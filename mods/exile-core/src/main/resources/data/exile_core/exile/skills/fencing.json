@@ -56,19 +56,19 @@
           "id": "far_from_home",
           "name": "Far from Home",
           "text": "marked goods sell for more the farther from where they were taken",
-          "level": 30
+          "level": 25
         },
         {
           "id": "no_questions",
           "name": "No Questions",
           "text": "fences buy stolen artifacts and boss trophies",
-          "level": 50
+          "level": 40
         },
         {
           "id": "back_room",
           "name": "Back Room",
           "text": "a fence hides you in its back room; guards hunting you walk past",
-          "level": 70
+          "level": 65
         },
         {
           "id": "made",

@@ -60,19 +60,19 @@
           "id": "spring_heels",
           "name": "Spring Heels",
           "text": "beds, hay, wool and slime bounce you most of the way back up",
-          "level": 30
+          "level": 25
         },
         {
           "id": "cannonball",
           "name": "Cannonball",
           "text": "landing in water throws it out, putting out fires and soaking foes within 3 blocks",
-          "level": 50
+          "level": 40
         },
         {
           "id": "walk_it_off",
           "name": "Walk It Off",
           "text": "a limb hurt in a fall heals while you keep walking",
-          "level": 70
+          "level": 65
         },
         {
           "id": "comet",

@@ -106,13 +106,13 @@
           "id": "too_stubborn",
           "name": "Too Stubborn",
           "text": "under a quarter health, poison and wither can't take hold of you",
-          "level": 50
+          "level": 25
         },
         {
           "id": "left_for_dead",
           "name": "Left for Dead",
           "text": "hurt under a quarter health while you sneak, and every hostile within 16 blocks loses you for 5 seconds, or until you strike, once a minute",
-          "level": 90
+          "level": 40
         }
       ]
     }

@@ -87,13 +87,13 @@
           "id": "unbind",
           "name": "Unbind",
           "text": "your spells strip one good effect from what they hit",
-          "level": 50
+          "level": 25
         },
         {
           "id": "steal_blessing",
           "name": "Steal Blessing",
           "text": "the effect your spell strips becomes yours, for up to 30 seconds",
-          "level": 90
+          "level": 40
         }
       ]
     }

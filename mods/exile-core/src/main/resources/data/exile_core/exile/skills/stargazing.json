@@ -51,19 +51,19 @@
           "id": "make_a_wish",
           "name": "Make a Wish",
           "text": "wish on a falling star and your next catch, harvest or chest gives its best",
-          "level": 30
+          "level": 25
         },
         {
           "id": "meteor_watch",
           "name": "Meteor Watch",
           "text": "a night of watching can bring one more falling star",
-          "level": 50
+          "level": 40
         },
         {
           "id": "lunar_calendar",
           "name": "Lunar Calendar",
           "text": "see the moon's phase for the next seven nights",
-          "level": 70
+          "level": 65
         },
         {
           "id": "star_crossed",

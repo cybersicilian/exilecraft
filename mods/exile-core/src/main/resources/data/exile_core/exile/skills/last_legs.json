@@ -62,19 +62,19 @@
           "id": "bad_omen",
           "name": "Bad Omen",
           "text": "a mob that saw you survive at low health backs off a moment before it comes again",
-          "level": 30
+          "level": 25
         },
         {
           "id": "bite_the_bullet",
           "name": "Bite the Bullet",
           "text": "under a quarter health, wound slowness and fatigue don't apply",
-          "level": 50
+          "level": 40
         },
         {
           "id": "death_grip",
           "name": "Death Grip",
           "text": "under half health you can't be disarmed or knocked off a mount",
-          "level": 70
+          "level": 65
         },
         {
           "id": "not_today",

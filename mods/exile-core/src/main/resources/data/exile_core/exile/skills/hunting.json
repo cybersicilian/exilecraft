@@ -61,19 +61,19 @@
           "id": "blood_trail",
           "name": "Blood Trail",
           "text": "a wounded animal leaves a trail",
-          "level": 30
+          "level": 25
         },
         {
           "id": "bedding_grounds",
           "name": "Bedding Grounds",
           "text": "see where a species sleeps, and when",
-          "level": 50
+          "level": 40
         },
         {
           "id": "quarry_sign",
           "name": "Quarry Sign",
           "text": "once you've found one print of a bestiary creature, its tracks show on your map",
-          "level": 70
+          "level": 65
         },
         {
           "id": "legendary_game",
@@ -97,19 +97,19 @@
           "id": "hide",
           "name": "Hide",
           "text": "a placed blind hides you from game",
-          "level": 30
+          "level": 25
         },
         {
           "id": "still_hunt",
           "name": "Still Hunt",
           "text": "standing still, you vanish from game",
-          "level": 50
+          "level": 40
         },
         {
           "id": "clean_kill",
           "name": "Clean Kill",
           "text": "a kill on an unaware animal is instant and spoils nothing",
-          "level": 70
+          "level": 65
         },
         {
           "id": "apex",
@@ -133,19 +133,19 @@
           "id": "mount",
           "name": "Mount",
           "text": "dress any game animal for the drop its trophy needs at the carpentry bench",
-          "level": 30
+          "level": 25
         },
         {
           "id": "trophy_score",
           "name": "Trophy Score",
           "text": "the Ledger scores each trophy, and the mount shows it",
-          "level": 50
+          "level": 40
         },
         {
           "id": "hunting_lodge",
           "name": "Hunting Lodge",
           "text": "a room of mounted trophies is a room type for the home score",
-          "level": 70
+          "level": 65
         },
         {
           "id": "bounty",

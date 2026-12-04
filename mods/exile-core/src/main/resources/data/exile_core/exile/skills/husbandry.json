@@ -64,19 +64,19 @@
           "id": "milking_parlour",
           "name": "Milking Parlour",
           "text": "dairy animals line up for a Create milking machine",
-          "level": 30
+          "level": 25
         },
         {
           "id": "rotational_grazing",
           "name": "Rotational Grazing",
           "text": "animals graze a field and fertilise it as they go",
-          "level": 50
+          "level": 40
         },
         {
           "id": "training",
           "name": "Training",
           "text": "teach a dog to herd or guard, and a horse to come when whistled",
-          "level": 70
+          "level": 65
         },
         {
           "id": "drover",
@@ -100,19 +100,19 @@
           "id": "swarm_calling",
           "name": "Swarm Calling",
           "text": "split a hive into a new colony when you choose",
-          "level": 30
+          "level": 25
         },
         {
           "id": "hive_reading",
           "name": "Hive Reading",
           "text": "hear what a hive lacks: an old queen, the wrong climate, missing flowers",
-          "level": 50
+          "level": 40
         },
         {
           "id": "pollination_routes",
           "name": "Pollination Routes",
           "text": "bees you keep pollinate crops in range",
-          "level": 70
+          "level": 65
         },
         {
           "id": "true_queen",
@@ -136,19 +136,19 @@
           "id": "crossbreed",
           "name": "Crossbreed",
           "text": "cross two breeds into a new line",
-          "level": 30
+          "level": 25
         },
         {
           "id": "draft_line",
           "name": "Draft Line",
           "text": "breed horses and oxen strong enough to pull carts and contraptions",
-          "level": 50
+          "level": 40
         },
         {
           "id": "hardy_line",
           "name": "Hardy Line",
           "text": "a line bred in one climate lives there through winter without a barn",
-          "level": 70
+          "level": 65
         },
         {
           "id": "wild_blood",

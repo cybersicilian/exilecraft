@@ -50,19 +50,19 @@
           "id": "long_embrace",
           "name": "Long Embrace",
           "text": "a long hug heals a limb",
-          "level": 30
+          "level": 25
         },
         {
           "id": "pep_talk",
           "name": "Pep Talk",
           "text": "a hug refills a friend's stamina",
-          "level": 50
+          "level": 40
         },
         {
           "id": "shoulder_to_cry_on",
           "name": "Shoulder to Cry On",
           "text": "a hug clears fear and quiets a friend's wound pain for a minute",
-          "level": 70
+          "level": 65
         },
         {
           "id": "don_t_let_go",

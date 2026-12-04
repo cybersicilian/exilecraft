@@ -49,19 +49,19 @@
           "id": "tells",
           "name": "Tells",
           "text": "a creature about to strike at you shows a red mark on the panel",
-          "level": 30
+          "level": 25
         },
         {
           "id": "weak_spot",
           "name": "Weak Spot",
           "text": "the panel names the part of a creature that breaks first",
-          "level": 50
+          "level": 40
         },
         {
           "id": "appraiser",
           "name": "Appraiser",
           "text": "the panel shows what an item on display or in a frame would fetch in coin",
-          "level": 70
+          "level": 65
         },
         {
           "id": "long_look",

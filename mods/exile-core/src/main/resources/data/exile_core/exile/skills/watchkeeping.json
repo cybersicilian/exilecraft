@@ -54,19 +54,19 @@
           "id": "alarm_line",
           "name": "Alarm Line",
           "text": "string a line at the town's edge that rings a bell when crossed",
-          "level": 30
+          "level": 25
         },
         {
           "id": "wake_the_town",
           "name": "Wake the Town",
           "text": "when you spot a raid first, every townsfolk gets indoors before it arrives",
-          "level": 50
+          "level": 40
         },
         {
           "id": "tracks_at_dawn",
           "name": "Tracks at Dawn",
           "text": "after a night on watch, you see where each hostile came from, back to its source",
-          "level": 70
+          "level": 65
         },
         {
           "id": "never_surprised",

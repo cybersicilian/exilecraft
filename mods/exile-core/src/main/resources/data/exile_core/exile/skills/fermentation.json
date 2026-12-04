@@ -52,19 +52,19 @@
           "id": "cellar_sense",
           "name": "Cellar Sense",
           "text": "see which room in your home suits each kind of ferment",
-          "level": 30
+          "level": 25
         },
         {
           "id": "blend",
           "name": "Blend",
           "text": "mix two finished batches of one kind into one that carries both effects",
-          "level": 50
+          "level": 40
         },
         {
           "id": "bottle_conditioning",
           "name": "Bottle Conditioning",
           "text": "bottles you fill keep improving on the shelf for a week",
-          "level": 70
+          "level": 65
         },
         {
           "id": "house_style",

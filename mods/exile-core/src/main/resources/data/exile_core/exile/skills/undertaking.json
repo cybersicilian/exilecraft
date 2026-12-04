@@ -51,19 +51,19 @@
           "id": "grave_robber",
           "name": "Grave Robber",
           "text": "an old grave in a structure gives up its goods",
-          "level": 30
+          "level": 25
         },
         {
           "id": "ghost_whisper",
           "name": "Ghost Whisper",
           "text": "hear the last thing that hit the dead friend, and which way it went",
-          "level": 50
+          "level": 40
         },
         {
           "id": "wake",
           "name": "Wake",
           "text": "a wake for a fallen friend at your home, with drink, gives everyone there a short buff",
-          "level": 70
+          "level": 65
         },
         {
           "id": "rest_in_peace",

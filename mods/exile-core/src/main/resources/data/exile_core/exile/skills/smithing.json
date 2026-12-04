@@ -67,19 +67,19 @@
           "id": "edge_sense",
           "name": "Edge Sense",
           "text": "the shaping game shows its sweet spot",
-          "level": 30
+          "level": 25
         },
         {
           "id": "damascus",
           "name": "Damascus",
           "text": "folding can add a trait",
-          "level": 50
+          "level": 40
         },
         {
           "id": "differential_hardening",
           "name": "Differential Hardening",
           "text": "harden only the edge, and the part gains a second trait",
-          "level": 70
+          "level": 65
         },
         {
           "id": "maker_s_mark",
@@ -103,19 +103,19 @@
           "id": "articulation",
           "name": "Articulation",
           "text": "armour joints that never block parkour moves",
-          "level": 30
+          "level": 25
         },
         {
           "id": "layering",
           "name": "Layering",
           "text": "mail under plate stacks protection",
-          "level": 50
+          "level": 40
         },
         {
           "id": "tempered_shell",
           "name": "Tempered Shell",
           "text": "tempered armour resists armour break",
-          "level": 70
+          "level": 65
         },
         {
           "id": "bulwark",
@@ -139,19 +139,19 @@
           "id": "alloy_lore",
           "name": "Alloy Lore",
           "text": "wider tolerance on alloy ratios",
-          "level": 30
+          "level": 25
         },
         {
           "id": "twin_cast",
           "name": "Twin Cast",
           "text": "cast two parts at once",
-          "level": 50
+          "level": 40
         },
         {
           "id": "slag_glass",
           "name": "Slag Glass",
           "text": "turn slag into glass and building blocks",
-          "level": 70
+          "level": 65
         },
         {
           "id": "bell_founding",

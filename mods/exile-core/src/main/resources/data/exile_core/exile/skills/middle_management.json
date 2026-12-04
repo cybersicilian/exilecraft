@@ -51,19 +51,19 @@
           "id": "team_building",
           "name": "Team Building",
           "text": "two workers at neighbouring stations share one crate",
-          "level": 30
+          "level": 25
         },
         {
           "id": "casual_friday",
           "name": "Casual Friday",
           "text": "once a week, workers take half pay and are happier for it",
-          "level": 50
+          "level": 40
         },
         {
           "id": "restructuring",
           "name": "Restructuring",
           "text": "move a worker to another station without them quitting",
-          "level": 70
+          "level": 65
         },
         {
           "id": "hostile_takeover",

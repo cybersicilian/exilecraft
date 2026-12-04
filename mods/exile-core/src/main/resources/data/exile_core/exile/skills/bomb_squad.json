@@ -57,19 +57,19 @@
           "id": "hot_potato",
           "name": "Hot Potato",
           "text": "pick up a primed TNT and throw it",
-          "level": 30
+          "level": 25
         },
         {
           "id": "smother",
           "name": "Smother",
           "text": "a wool block set on a lit charge muffles it to a puff",
-          "level": 50
+          "level": 40
         },
         {
           "id": "chain_break",
           "name": "Chain Break",
           "text": "snuffing one charge stops the chain beside it",
-          "level": 70
+          "level": 65
         },
         {
           "id": "shaped_charge",

@@ -56,19 +56,19 @@
           "id": "steady_ranks",
           "name": "Steady Ranks",
           "text": "units under your orders can't be knocked back",
-          "level": 30
+          "level": 25
         },
         {
           "id": "pay_parade",
           "name": "Pay Parade",
           "text": "on a payday you spend at their town's post, squads take a quarter less pay",
-          "level": 50
+          "level": 40
         },
         {
           "id": "second_wind",
           "name": "Second Wind",
           "text": "a unit under your orders that kills a foe heals two hearts",
-          "level": 70
+          "level": 65
         },
         {
           "id": "not_today",

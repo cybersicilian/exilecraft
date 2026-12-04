@@ -53,19 +53,19 @@
           "id": "just_a_barrel",
           "name": "Just a Barrel",
           "text": "crouch in a worn barrel and you are, to everyone, a barrel",
-          "level": 30
+          "level": 25
         },
         {
           "id": "full_bucket",
           "name": "Full Bucket",
           "text": "a water bucket on your head puts you out when you catch fire",
-          "level": 50
+          "level": 40
         },
         {
           "id": "spare_parts",
           "name": "Spare Parts",
           "text": "junk armour that breaks drops something useful: iron, planks",
-          "level": 70
+          "level": 65
         },
         {
           "id": "dented",

@@ -67,19 +67,19 @@
           "id": "barter",
           "name": "Barter",
           "text": "trade goods for goods without coin",
-          "level": 30
+          "level": 25
         },
         {
           "id": "hard_bargain",
           "name": "Hard Bargain",
           "text": "a second haggle per deal",
-          "level": 50
+          "level": 40
         },
         {
           "id": "fence",
           "name": "Fence",
           "text": "sell broken and salvaged goods",
-          "level": 70
+          "level": 65
         },
         {
           "id": "master_trader",
@@ -103,19 +103,19 @@
           "id": "persuade",
           "name": "Persuade",
           "text": "talk a refusal of service into a yes, once a day",
-          "level": 30
+          "level": 25
         },
         {
           "id": "patron",
           "name": "Patron",
           "text": "townsfolk you've helped bring you their requests first",
-          "level": 50
+          "level": 40
         },
         {
           "id": "mediator",
           "name": "Mediator",
           "text": "settle disputes between townsfolk for standing",
-          "level": 70
+          "level": 65
         },
         {
           "id": "beloved",
@@ -139,19 +139,19 @@
           "id": "caravans",
           "name": "Caravans",
           "text": "send a pack carrier on a route between your towns",
-          "level": 30
+          "level": 25
         },
         {
           "id": "investor",
           "name": "Investor",
           "text": "put coin into a shop for a share of its sales",
-          "level": 50
+          "level": 40
         },
         {
           "id": "guild_ties",
           "name": "Guild Ties",
           "text": "one more merchant moves into each town you lead",
-          "level": 70
+          "level": 65
         },
         {
           "id": "guild_founder",

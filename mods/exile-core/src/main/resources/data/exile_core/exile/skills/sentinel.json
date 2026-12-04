@@ -51,19 +51,19 @@
           "id": "bash",
           "name": "Bash",
           "text": "a shield shove",
-          "level": 30
+          "level": 25
         },
         {
           "id": "bulwark_stance",
           "name": "Bulwark Stance",
           "text": "a stance that blocks arrows from every side",
-          "level": 50
+          "level": 40
         },
         {
           "id": "rebuff",
           "name": "Rebuff",
           "text": "blocking a heavy hit staggers the attacker",
-          "level": 70
+          "level": 65
         },
         {
           "id": "aegis",
@@ -87,19 +87,19 @@
           "id": "anchor",
           "name": "Anchor",
           "text": "no knockback while you stand still or swing",
-          "level": 30
+          "level": 25
         },
         {
           "id": "field_maintenance",
           "name": "Field Maintenance",
           "text": "tighten straps to restore broken armour once a fight",
-          "level": 50
+          "level": 40
         },
         {
           "id": "iron_grip",
           "name": "Iron Grip",
           "text": "wield a two-handed hammer in one hand, so a shield goes with it",
-          "level": 70
+          "level": 65
         },
         {
           "id": "iron_will",
@@ -123,19 +123,19 @@
           "id": "interpose",
           "name": "Interpose",
           "text": "dash to an ally within four blocks and take the hit meant for them",
-          "level": 30
+          "level": 25
         },
         {
           "id": "war_cry",
           "name": "War Cry",
           "text": "a shout that turns every foe within eight blocks onto you, once a fight",
-          "level": 50
+          "level": 40
         },
         {
           "id": "hold_fast",
           "name": "Hold Fast",
           "text": "while you block, allies within three blocks can't be knocked down or back",
-          "level": 70
+          "level": 65
         },
         {
           "id": "thin_line",

@@ -51,19 +51,19 @@
           "id": "copyist",
           "name": "Copyist",
           "text": "copy a map or book in one go; lawful",
-          "level": 30
+          "level": 25
         },
         {
           "id": "trade_writ",
           "name": "Trade Writ",
           "text": "a forged toll writ lets a caravan you ride with pass free",
-          "level": 50
+          "level": 40
         },
         {
           "id": "pin_it_on_them",
           "name": "Pin It on Them",
           "text": "a forged confession moves a mark from you to \"a stranger\"",
-          "level": 70
+          "level": 65
         },
         {
           "id": "masterwork",

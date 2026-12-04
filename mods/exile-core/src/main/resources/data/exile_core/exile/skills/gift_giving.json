@@ -51,19 +51,19 @@
           "id": "care_package",
           "name": "Care Package",
           "text": "a wrapped bundle left on a friend's bed keeps its food from turning",
-          "level": 30
+          "level": 25
         },
         {
           "id": "ribbon",
           "name": "Ribbon",
           "text": "a gift left in a friend's chest shows a ribbon on the chest until they find it",
-          "level": 50
+          "level": 40
         },
         {
           "id": "token",
           "name": "Token",
           "text": "while an ally carries a token you gave them, they know which way you are",
-          "level": 70
+          "level": 65
         },
         {
           "id": "keepsake",

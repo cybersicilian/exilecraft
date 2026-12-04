@@ -56,19 +56,19 @@
           "id": "iou",
           "name": "IOU",
           "text": "bribe on credit; pay within a week or the mark doubles",
-          "level": 30
+          "level": 25
         },
         {
           "id": "hush_money",
           "name": "Hush Money",
           "text": "one bribe quiets every witness to the same crime",
-          "level": 50
+          "level": 40
         },
         {
           "id": "wave_through",
           "name": "Wave Through",
           "text": "a gate guard you've paid waves your whole group through, cargo unsearched",
-          "level": 70
+          "level": 65
         },
         {
           "id": "bought",

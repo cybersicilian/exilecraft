@@ -53,19 +53,19 @@
           "id": "break_fast",
           "name": "Break Fast",
           "text": "the first meal after a day's fast heals every limb",
-          "level": 30
+          "level": 25
         },
         {
           "id": "light_on_your_feet",
           "name": "Light on Your Feet",
           "text": "when you're hungry you jump higher and land softer",
-          "level": 50
+          "level": 40
         },
         {
           "id": "hollow",
           "name": "Hollow",
           "text": "when you're hungry, mobs that track by smell lose you",
-          "level": 70
+          "level": 65
         },
         {
           "id": "vision_quest",

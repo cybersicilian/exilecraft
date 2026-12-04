@@ -62,19 +62,19 @@
           "id": "bridgework",
           "name": "Bridgework",
           "text": "choose which modifier an enchantment becomes",
-          "level": 30
+          "level": 25
         },
         {
           "id": "lift",
           "name": "Lift",
           "text": "move an enchantment from one item to another, one level lower",
-          "level": 50
+          "level": 40
         },
         {
           "id": "arcane_mending",
           "name": "Arcane Mending",
           "text": "enchanted gear repairs itself slowly",
-          "level": 70
+          "level": 65
         },
         {
           "id": "runesmith",
@@ -98,19 +98,19 @@
           "id": "break_curse",
           "name": "Break Curse",
           "text": "strip a curse at the table, losing one enchantment",
-          "level": 30
+          "level": 25
         },
         {
           "id": "turn_curse",
           "name": "Turn Curse",
           "text": "a cursed weapon's curse falls on what it hits instead of you",
-          "level": 50
+          "level": 40
         },
         {
           "id": "hex_ward",
           "name": "Hex Ward",
           "text": "a warded item can't be cursed",
-          "level": 70
+          "level": 65
         },
         {
           "id": "curse_forge",
@@ -134,19 +134,19 @@
           "id": "reroll",
           "name": "Reroll",
           "text": "change an enchanting table's offers once per item",
-          "level": 30
+          "level": 25
         },
         {
           "id": "mirror_shelf",
           "name": "Mirror Shelf",
           "text": "a shelf that copies the shelf beside it",
-          "level": 50
+          "level": 40
         },
         {
           "id": "index",
           "name": "Index",
           "text": "a lectern linked to the enchanting library pulls any stored book by name",
-          "level": 70
+          "level": 65
         },
         {
           "id": "grand_library",

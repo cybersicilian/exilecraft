@@ -51,19 +51,19 @@
           "id": "sort_the_scrap",
           "name": "Sort the Scrap",
           "text": "salvage sorts itself by metal as it comes off",
-          "level": 30
+          "level": 25
         },
         {
           "id": "jury_rig",
           "name": "Jury Rig",
           "text": "a broken tool works one more time when you need it",
-          "level": 50
+          "level": 40
         },
         {
           "id": "parts_catalogue",
           "name": "Parts Catalogue",
           "text": "the Ledger lists every part you've salvaged and what it fits",
-          "level": 70
+          "level": 65
         },
         {
           "id": "rebuilt",

@@ -51,19 +51,19 @@
           "id": "tip_over",
           "name": "Tip Over",
           "text": "shove a bookshelf, barrel or crate onto a foe to pin it",
-          "level": 30
+          "level": 25
         },
         {
           "id": "tag",
           "name": "Tag",
           "text": "paint a mark on any wall that only your group sees, as a waypoint",
-          "level": 50
+          "level": 40
         },
         {
           "id": "demolition_derby",
           "name": "Demolition Derby",
           "text": "a mount or cart you drive smashes crates and fences",
-          "level": 70
+          "level": 65
         },
         {
           "id": "bull_in_a_china_shop",

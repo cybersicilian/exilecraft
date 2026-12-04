@@ -60,19 +60,19 @@
           "id": "formation",
           "name": "Formation",
           "text": "constructs guard a point you mark",
-          "level": 30
+          "level": 25
         },
         {
           "id": "baton_mark",
           "name": "Baton Mark",
           "text": "a whip's tag turns every construct on one target",
-          "level": 50
+          "level": 40
         },
         {
           "id": "swap",
           "name": "Swap",
           "text": "trade places with one of your constructs",
-          "level": 70
+          "level": 65
         },
         {
           "id": "orchestra",
@@ -96,19 +96,19 @@
           "id": "custom_chassis",
           "name": "Custom Chassis",
           "text": "choose a construct's head (scout, brawler or carrier)",
-          "level": 30
+          "level": 25
         },
         {
           "id": "spotter",
           "name": "Spotter",
           "text": "constructs pin the foes they see on your map",
-          "level": 50
+          "level": 40
         },
         {
           "id": "salvage",
           "name": "Salvage",
           "text": "constructs gather loot after a fight",
-          "level": 70
+          "level": 65
         },
         {
           "id": "familiar",
@@ -132,19 +132,19 @@
           "id": "tripline",
           "name": "Tripline",
           "text": "wire a sentry to a tripwire so it fires only when the wire is crossed",
-          "level": 30
+          "level": 25
         },
         {
           "id": "relay",
           "name": "Relay",
           "text": "two sentries in sight of each other share targets",
-          "level": 50
+          "level": 40
         },
         {
           "id": "carried_post",
           "name": "Carried Post",
           "text": "mount a sentry on a construct, which carries it",
-          "level": 70
+          "level": 65
         },
         {
           "id": "standing_guard",

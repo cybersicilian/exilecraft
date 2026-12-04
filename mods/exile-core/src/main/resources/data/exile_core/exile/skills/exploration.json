@@ -72,19 +72,19 @@
           "id": "contour",
           "name": "Contour",
           "text": "the map shows heights",
-          "level": 30
+          "level": 25
         },
         {
           "id": "core_samples",
           "name": "Core Samples",
           "text": "drill a sample that shows the rock layers beneath you",
-          "level": 50
+          "level": 40
         },
         {
           "id": "star_reader",
           "name": "Star Reader",
           "text": "the night sky shows nearby structures",
-          "level": 70
+          "level": 65
         },
         {
           "id": "cartographer_royal",
@@ -108,19 +108,19 @@
           "id": "field_notes",
           "name": "Field Notes",
           "text": "weaknesses show at stage 2",
-          "level": 30
+          "level": 25
         },
         {
           "id": "naturalist",
           "name": "Naturalist",
           "text": "species habitats appear on the map",
-          "level": 50
+          "level": 40
         },
         {
           "id": "monster_lore",
           "name": "Monster Lore",
           "text": "a studied creature's next attack is telegraphed",
-          "level": 70
+          "level": 65
         },
         {
           "id": "calls_and_lures",
@@ -144,19 +144,19 @@
           "id": "map_sense",
           "name": "Map Sense",
           "text": "a map's modifiers show before you run it",
-          "level": 30
+          "level": 25
         },
         {
           "id": "echo_runner",
           "name": "Echo Runner",
           "text": "map runs reveal hidden side rooms",
-          "level": 50
+          "level": 40
         },
         {
           "id": "atlas_keeper",
           "name": "Atlas Keeper",
           "text": "copy maps for free",
-          "level": 70
+          "level": 65
         },
         {
           "id": "worldwalker",

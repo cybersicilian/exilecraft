@@ -68,19 +68,19 @@
           "id": "seasoning",
           "name": "Seasoning",
           "text": "season a dish to suit one diner's favourite foods",
-          "level": 30
+          "level": 25
         },
         {
           "id": "signature_dish",
           "name": "Signature Dish",
           "text": "invent a named dish of your own; you choose its table effect",
-          "level": 50
+          "level": 40
         },
         {
           "id": "remedy_cook",
           "name": "Remedy Cook",
           "text": "dishes that splint, settle or warm a hurt limb",
-          "level": 70
+          "level": 65
         },
         {
           "id": "master_chef",
@@ -104,19 +104,19 @@
           "id": "clamp_storage",
           "name": "Clamp Storage",
           "text": "keep roots in field clamps outdoors",
-          "level": 30
+          "level": 25
         },
         {
           "id": "live_cultures",
           "name": "Live Cultures",
           "text": "keep yeast, sourdough and vinegar mothers that make new ferments",
-          "level": 50
+          "level": 40
         },
         {
           "id": "canner",
           "name": "Canner",
           "text": "can whole meals, keeping their table effects",
-          "level": 70
+          "level": 65
         },
         {
           "id": "larder_lord",
@@ -140,19 +140,19 @@
           "id": "big_pot",
           "name": "Big Pot",
           "text": "one pot serves four",
-          "level": 30
+          "level": 25
         },
         {
           "id": "tavern_keeper",
           "name": "Tavern Keeper",
           "text": "run a tavern room where townsfolk eat and trade rumours (requests, prices)",
-          "level": 50
+          "level": 40
         },
         {
           "id": "banquet",
           "name": "Banquet",
           "text": "a shared meal counts as variety for everyone who eats",
-          "level": 70
+          "level": 65
         },
         {
           "id": "feastmaker",

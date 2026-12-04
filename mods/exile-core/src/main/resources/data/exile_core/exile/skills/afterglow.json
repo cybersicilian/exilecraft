@@ -50,19 +50,19 @@
           "id": "glow",
           "name": "Glow",
           "text": "you light the dark while you carry a dose",
-          "level": 30
+          "level": 25
         },
         {
           "id": "wash_it_off",
           "name": "Wash It Off",
           "text": "water takes the dose off your skin",
-          "level": 50
+          "level": 40
         },
         {
           "id": "take_their_dose",
           "name": "Take Their Dose",
           "text": "use an empty hand on an irradiated ally to take half of it",
-          "level": 70
+          "level": 65
         },
         {
           "id": "hot_touch",

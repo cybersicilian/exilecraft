@@ -51,19 +51,19 @@
           "id": "down_the_collar",
           "name": "Down the Collar",
           "text": "a hit leaves a friend shivering for a moment",
-          "level": 30
+          "level": 25
         },
         {
           "id": "snowman_decoy",
           "name": "Snowman Decoy",
           "text": "a snowman you build draws snowballs and mobs",
-          "level": 50
+          "level": 40
         },
         {
           "id": "avalanche",
           "name": "Avalanche",
           "text": "a snowball at a snowy slope brings the snow down on whoever is below",
-          "level": 70
+          "level": 65
         },
         {
           "id": "truce",

@@ -51,19 +51,19 @@
           "id": "jerky",
           "name": "Jerky",
           "text": "meat you smoke weighs almost nothing in your pack",
-          "level": 30
+          "level": 25
         },
         {
           "id": "waxed_rind",
           "name": "Waxed Rind",
           "text": "cheese and sausage you've waxed keep hung in any room",
-          "level": 50
+          "level": 40
         },
         {
           "id": "cut_away",
           "name": "Cut Away",
           "text": "trim the turned part off spoiling food and keep the rest",
-          "level": 70
+          "level": 65
         },
         {
           "id": "siege_stores",

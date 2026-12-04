@@ -50,19 +50,19 @@
           "id": "callus",
           "name": "Callus",
           "text": "two hits of one kind in a row and the second can't poison, burn or slow you",
-          "level": 30
+          "level": 25
         },
         {
           "id": "grit",
           "name": "Grit",
           "text": "a hit can't interrupt eating, drinking or a bandage",
-          "level": 50
+          "level": 40
         },
         {
           "id": "hard_head",
           "name": "Hard Head",
           "text": "a blow to the head can't daze you",
-          "level": 70
+          "level": 65
         },
         {
           "id": "still_standing",

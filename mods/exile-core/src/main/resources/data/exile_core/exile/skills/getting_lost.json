@@ -55,19 +55,19 @@
           "id": "asking_for_directions",
           "name": "Asking for Directions",
           "text": "any townsfolk points you to your nearest town",
-          "level": 30
+          "level": 25
         },
         {
           "id": "lucky_find",
           "name": "Lucky Find",
           "text": "a chest you find while lost is never empty",
-          "level": 50
+          "level": 40
         },
         {
           "id": "feral",
           "name": "Feral",
           "text": "after a day lost, wild animals treat you as one of their own",
-          "level": 70
+          "level": 65
         },
         {
           "id": "trail_gone_cold",

@@ -50,19 +50,19 @@
           "id": "pounce",
           "name": "Pounce",
           "text": "a sprinting jump onto a foe lands as a strike",
-          "level": 30
+          "level": 25
         },
         {
           "id": "hamstring",
           "name": "Hamstring",
           "text": "a bite from behind leaves a foe limping",
-          "level": 50
+          "level": 40
         },
         {
           "id": "run_them_down",
           "name": "Run Them Down",
           "text": "in beast shape, a fleeing creature can't outrun you",
-          "level": 70
+          "level": 65
         },
         {
           "id": "apex",
@@ -86,19 +86,19 @@
           "id": "alphas_call",
           "name": "Alpha's Call",
           "text": "your bite marks a foe, and your tamed wolves all go for it",
-          "level": 30
+          "level": 25
         },
         {
           "id": "moonsworn",
           "name": "Moonsworn",
           "text": "pass the curse to a willing friend: they crouch to accept your bite",
-          "level": 50
+          "level": 40
         },
         {
           "id": "pack_tactics",
           "name": "Pack Tactics",
           "text": "each wolf or werewolf fighting beside you makes your bites land harder",
-          "level": 70
+          "level": 65
         },
         {
           "id": "lord_of_the_hunt",
@@ -122,19 +122,19 @@
           "id": "shrug_off",
           "name": "Shrug Off",
           "text": "in beast shape, poison and bleeding wear off fast",
-          "level": 30
+          "level": 25
         },
         {
           "id": "moonlit_mending",
           "name": "Moonlit Mending",
           "text": "in beast shape, wounds close while you stand in moonlight",
-          "level": 50
+          "level": 40
         },
         {
           "id": "silverscar",
           "name": "Silverscar",
           "text": "a silver wound you survive scars over, and silver stops biting harder",
-          "level": 70
+          "level": 65
         },
         {
           "id": "undying_beast",

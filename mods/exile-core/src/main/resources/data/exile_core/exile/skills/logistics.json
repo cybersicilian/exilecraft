@@ -51,19 +51,19 @@
           "id": "consolidate",
           "name": "Consolidate",
           "text": "merge two half-full packages bound for one place",
-          "level": 30
+          "level": 25
         },
         {
           "id": "milk_run",
           "name": "Milk Run",
           "text": "a schedule you write stops only at stations with something waiting",
-          "level": 50
+          "level": 40
         },
         {
           "id": "cross_dock",
           "name": "Cross-Dock",
           "text": "a package passing a station you mark is readdressed by what it holds",
-          "level": 70
+          "level": 65
         },
         {
           "id": "just_in_time",

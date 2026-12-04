@@ -61,19 +61,19 @@
           "id": "forage_patch",
           "name": "Forage Patch",
           "text": "a patch you mark shows on your map with its regrowth",
-          "level": 30
+          "level": 25
         },
         {
           "id": "wild_cutting",
           "name": "Wild Cutting",
           "text": "take a cutting from a wild plant and grow it at home",
-          "level": 50
+          "level": 40
         },
         {
           "id": "wild_seed",
           "name": "Wild Seed",
           "text": "wild crops you forage drop seed of a fresh line for Farming's Breeder",
-          "level": 70
+          "level": 65
         },
         {
           "id": "rare_find",
@@ -97,19 +97,19 @@
           "id": "critter_lure",
           "name": "Critter Lure",
           "text": "a bait jar that draws a biome's critters at night",
-          "level": 30
+          "level": 25
         },
         {
           "id": "terrarium",
           "name": "Terrarium",
           "text": "a planted terrarium keeps several critters alive together, as decor",
-          "level": 50
+          "level": 40
         },
         {
           "id": "glowkeeper",
           "name": "Glowkeeper",
           "text": "fireflies and glow critters in jars light a room",
-          "level": 70
+          "level": 65
         },
         {
           "id": "collector",
@@ -133,19 +133,19 @@
           "id": "wild_fibre",
           "name": "Wild Fibre",
           "text": "nettle and reed spin into cordage at the loom",
-          "level": 30
+          "level": 25
         },
         {
           "id": "poultice",
           "name": "Poultice",
           "text": "chew herbs into a field poultice that treats a limb",
-          "level": 50
+          "level": 40
         },
         {
           "id": "tinder",
           "name": "Tinder",
           "text": "find tinder anywhere and start a fire in the rain",
-          "level": 70
+          "level": 65
         },
         {
           "id": "off_the_land",

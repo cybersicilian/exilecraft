@@ -52,19 +52,19 @@
           "id": "fan_the_hammer",
           "name": "Fan the Hammer",
           "text": "a revolver empties its cylinder in one wide burst",
-          "level": 30
+          "level": 25
         },
         {
           "id": "two_guns",
           "name": "Two Guns",
           "text": "a pistol in each hand, fired in turn",
-          "level": 50
+          "level": 40
         },
         {
           "id": "point_blank",
           "name": "Point Blank",
           "text": "a shot at arm's length staggers",
-          "level": 70
+          "level": 65
         },
         {
           "id": "last_round",
@@ -88,19 +88,19 @@
           "id": "windage",
           "name": "Windage",
           "text": "the sight shows how the wind will push your round",
-          "level": 30
+          "level": 25
         },
         {
           "id": "crippling_shot",
           "name": "Crippling Shot",
           "text": "a leg hit drops a foe to a crawl",
-          "level": 50
+          "level": 40
         },
         {
           "id": "through_and_through",
           "name": "Through and Through",
           "text": "a round passes through wood, glass and leaves",
-          "level": 70
+          "level": 65
         },
         {
           "id": "one_shot",
@@ -124,19 +124,19 @@
           "id": "spin_up",
           "name": "Spin-Up",
           "text": "a gatling stays spun for a few seconds after you let go",
-          "level": 30
+          "level": 25
         },
         {
           "id": "suppress",
           "name": "Suppress",
           "text": "foes under sustained fire won't advance toward you",
-          "level": 50
+          "level": 40
         },
         {
           "id": "shell_shock",
           "name": "Shell Shock",
           "text": "a launcher's blast deafens foes, and they lose track of you",
-          "level": 70
+          "level": 65
         },
         {
           "id": "backblast",

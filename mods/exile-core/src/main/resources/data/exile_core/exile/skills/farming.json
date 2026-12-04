@@ -61,19 +61,19 @@
           "id": "cover_crops",
           "name": "Cover Crops",
           "text": "sow clover or beans that put nitrogen back as they grow",
-          "level": 30
+          "level": 25
         },
         {
           "id": "cold_frames",
           "name": "Cold Frames",
           "text": "glass frames let one row grow out of season",
-          "level": 50
+          "level": 40
         },
         {
           "id": "hot_compost",
           "name": "Hot Compost",
           "text": "a compost heap that heats a greenhouse",
-          "level": 70
+          "level": 65
         },
         {
           "id": "terracing",
@@ -97,19 +97,19 @@
           "id": "hand_pollination",
           "name": "Hand Pollination",
           "text": "choose which flowers pollinate each other",
-          "level": 30
+          "level": 25
         },
         {
           "id": "mutation_sense",
           "name": "Mutation Sense",
           "text": "the Ledger shows one more mutation condition",
-          "level": 50
+          "level": 40
         },
         {
           "id": "seed_vault",
           "name": "Seed Vault",
           "text": "seeds kept in a seed vault never spoil and keep their line",
-          "level": 70
+          "level": 65
         },
         {
           "id": "geneweaver",
@@ -133,19 +133,19 @@
           "id": "shake_the_tree",
           "name": "Shake the Tree",
           "text": "strike a fruiting trunk and every ripe fruit in its crown drops",
-          "level": 30
+          "level": 25
         },
         {
           "id": "smudge_pots",
           "name": "Smudge Pots",
           "text": "a lit pot keeps the fruit trees around it setting fruit out of season",
-          "level": 50
+          "level": 40
         },
         {
           "id": "topworking",
           "name": "Topworking",
           "text": "graft a scion onto a grown tree of the same wood and its crown turns to that fruit",
-          "level": 70
+          "level": 65
         },
         {
           "id": "twin_graft",

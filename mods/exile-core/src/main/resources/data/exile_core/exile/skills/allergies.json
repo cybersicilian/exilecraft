@@ -56,19 +56,19 @@
           "id": "pollen_cloud",
           "name": "Pollen Cloud",
           "text": "shake a flower and everyone near it sneezes, foes too",
-          "level": 30
+          "level": 25
         },
         {
           "id": "snot_rocket",
           "name": "Snot Rocket",
           "text": "a sneeze blinds the foe in front of you for a moment",
-          "level": 50
+          "level": 40
         },
         {
           "id": "honey_cure",
           "name": "Honey Cure",
           "text": "a honey bottle stops your sneezing for a day",
-          "level": 70
+          "level": 65
         },
         {
           "id": "sneeze_of_doom",

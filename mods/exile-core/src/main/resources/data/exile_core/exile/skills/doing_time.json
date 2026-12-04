@@ -59,19 +59,19 @@
           "id": "cellmate",
           "name": "Cellmate",
           "text": "the prisoner in the next cell tells you a rumour",
-          "level": 30
+          "level": 25
         },
         {
           "id": "yard_rules",
           "name": "Yard Rules",
           "text": "fellow prisoners side with you in a fight",
-          "level": 50
+          "level": 40
         },
         {
           "id": "file_in_a_cake",
           "name": "File in a Cake",
           "text": "a groupmate can bake you a way out",
-          "level": 70
+          "level": 65
         },
         {
           "id": "connections",

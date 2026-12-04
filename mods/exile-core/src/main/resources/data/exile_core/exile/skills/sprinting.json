@@ -50,19 +50,19 @@
           "id": "barge",
           "name": "Barge",
           "text": "sprint into a foe and it's shoved aside",
-          "level": 30
+          "level": 25
         },
         {
           "id": "kick_up_dust",
           "name": "Kick Up Dust",
           "text": "start a sprint and foes behind you lose sight of you for a second",
-          "level": 50
+          "level": 40
         },
         {
           "id": "slide",
           "name": "Slide",
           "text": "crouch at a sprint to slide under a low gap",
-          "level": 70
+          "level": 65
         },
         {
           "id": "relay",

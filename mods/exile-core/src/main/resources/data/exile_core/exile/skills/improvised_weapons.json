@@ -53,19 +53,19 @@
           "id": "pan_block",
           "name": "Pan Block",
           "text": "raise a pan or pot as a shield",
-          "level": 30
+          "level": 25
         },
         {
           "id": "table_flip",
           "name": "Table Flip",
           "text": "flip a table beside you up as a wall that stops arrows for five seconds",
-          "level": 50
+          "level": 40
         },
         {
           "id": "haymaker",
           "name": "Haymaker",
           "text": "a tool's charged swing knocks the foe's held item away",
-          "level": 70
+          "level": 65
         },
         {
           "id": "tavern_legend",

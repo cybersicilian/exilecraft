@@ -56,19 +56,19 @@
           "id": "tall_tale",
           "name": "Tall Tale",
           "text": "a townsperson you spin a story to spreads it, and the guards go looking in the wrong place",
-          "level": 30
+          "level": 25
         },
         {
           "id": "lost_my_way",
           "name": "Lost My Way",
           "text": "a guard who finds you trespassing walks you out instead of in",
-          "level": 50
+          "level": 40
         },
         {
           "id": "seeds_of_doubt",
           "name": "Seeds of Doubt",
           "text": "each witness's report counts for less",
-          "level": 70
+          "level": 65
         },
         {
           "id": "word_of_honour",
