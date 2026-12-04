@@ -3,6 +3,7 @@ package com.cybersicilian.exile_commons.world;
 import com.cybersicilian.exile.rules.sim.SpacetimeLink;
 import com.cybersicilian.exile_commons.ExileCommons;
 import com.cybersicilian.exile_commons.town.Settlement;
+import com.cybersicilian.exile_core.sim.SimSetup;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonObject;
@@ -38,13 +39,14 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  * longer makes, buys, pays or trades on its own here. If the link fails, every town goes back to running here until it
  * works again. Off the server thread; one round at a time. GameTest servers never link.
  *
- * <p>Each world keeps its link in {@code <world>/exile/economy-link.json}: {@code live} (true; false stops it), the
- * address and database, and the identity's token, made on the first push. Whoever has the token writes that world.
+ * <p>The database is the server's own world database, {@code exile-<uuid>}, which also holds its worlds' history: Exile
+ * Core's {@link SimSetup#target()} names it, and with none named the economy runs here. A world new to it needs the
+ * server's key ({@link SimSetup#key()}), shown with {@code admit} once a link is made. Each world keeps
+ * {@code <world>/exile/economy-link.json}: {@code live} (true; false stops it) and the identity's token, made on the
+ * first push. Whoever has the token writes that world.
  */
 @EventBusSubscriber(modid = ExileCommons.MOD_ID)
 public final class EconomyLink {
-    public static final String MAINCLOUD = "https://maincloud.spacetimedb.com";
-    public static final String DATABASE = "exilecraft-economy";
     /** Ticks between rounds: half a minute. */
     static final int EVERY = 600;
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
@@ -69,8 +71,6 @@ public final class EconomyLink {
     /** What {@code economy-link.json} holds. */
     static final class Settings {
         boolean live = true;
-        String url = MAINCLOUD;
-        String database = DATABASE;
         String token = "";
     }
 
@@ -114,11 +114,12 @@ public final class EconomyLink {
         OUT.execute(() -> {
             try {
                 Settings s = settings(file);
-                if (!s.live) {
+                SimSetup.Target at = SimSetup.target().orElse(null);
+                if (!s.live || at == null) {
                     server.execute(EconomyLink::standDown);
                     return;
                 }
-                SpacetimeLink l = link(s, file);
+                SpacetimeLink l = link(at, s, file);
                 if (!deltas.equals("{}")) l.call("econ_sync", List.of(name, deltas));
                 String refused = hash != lastSent ? l.call("econ_push", List.of(name, json)).refusal()
                         : l.call("econ_beat", List.of(name, time)).refusal();
@@ -184,13 +185,18 @@ public final class EconomyLink {
         return s;
     }
 
-    private static SpacetimeLink link(Settings s, Path file) throws IOException {
+    private static SpacetimeLink link(SimSetup.Target at, Settings s, Path file) throws IOException {
         SpacetimeLink l = link;
         if (l != null) return l;
-        l = new SpacetimeLink(s.url, s.database, s.token == null ? "" : s.token);
+        l = new SpacetimeLink(at.url(), at.database(), s.token == null ? "" : s.token);
         if (!l.token().equals(s.token)) {
             s.token = l.token();
             save(file, s);
+        }
+        String key = SimSetup.key();
+        if (!key.isEmpty()) {
+            String refused = l.call("admit", List.of(key)).refusal();
+            if (!refused.isEmpty()) throw new IOException("the database refused the server's key: " + refused);
         }
         link = l;
         return l;

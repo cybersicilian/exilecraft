@@ -20,6 +20,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
+import java.util.function.Supplier;
 
 /**
  * A world's link to its simulation (libs/exile-sim/module): one thread that does the asking, and a game side that never
@@ -79,6 +80,8 @@ public final class SimClient implements SimService, AutoCloseable {
     private final Wires wires;
     private final Consumer<String> log;
     private final long retryMs;
+    /** The server's key for its database's gate (#1773), or blank. */
+    private final Supplier<String> key;
     private final Thread worker;
 
     // Shared, under this.
@@ -102,9 +105,14 @@ public final class SimClient implements SimService, AutoCloseable {
     private int unmoved;
 
     public SimClient(Wires wires, Save save, Consumer<String> log, long retryMs) {
+        this(wires, save, log, retryMs, () -> System.getenv("EXILE_SIM_KEY"));
+    }
+
+    public SimClient(Wires wires, Save save, Consumer<String> log, long retryMs, Supplier<String> key) {
         this.wires = wires;
         this.log = log;
         this.retryMs = retryMs;
+        this.key = key;
         token = save.token();
         taken = save.taken();
         outbox = new ArrayList<>(save.outbox());
@@ -380,11 +388,11 @@ public final class SimClient implements SimService, AutoCloseable {
 
     /**
      * Shows the server's key before making a world (#1773): the database lets in only identities that know it. The key
-     * is {@code EXILE_SIM_KEY} in the server's environment, never in config or the pack; with none, nothing is sent.
+     * comes from the server (its environment or its key file), never from config or the pack; with none, nothing is sent.
      */
     private void admit() throws IOException, Refused {
-        String key = System.getenv("EXILE_SIM_KEY");
-        if (key != null && !key.isBlank()) done(wire.call("admit", List.of(key)));
+        String k = key.get();
+        if (k != null && !k.isBlank()) done(wire.call("admit", List.of(k.strip())));
     }
 
     private static void done(SimWire.Answer a) throws Refused {
