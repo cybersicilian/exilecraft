@@ -18,6 +18,14 @@ python3 tools/urun/wsp/urun_wsp.py -g "Einhar planted the great oak beside the r
 python3 tools/urun/wsp/urun_wsp.py --fixtures
 ```
 
+This network is frozen as the first proof (19/22 golden, no complement clauses). Urun's parity figure is the general
+compiler's, which has complement clauses (21/22 golden, 33/35 practice on 2026-12-04; #2177 was the two figures
+mixed up, not a regression):
+
+```bash
+python3 tools/conlang/conlang.py urun tools/urun/tests/fixtures.json
+```
+
 ```bash
 python3 tools/urun/wsp/urun_wsp.py --compare tools/urun/wsp/cases/practice.txt
 ```
