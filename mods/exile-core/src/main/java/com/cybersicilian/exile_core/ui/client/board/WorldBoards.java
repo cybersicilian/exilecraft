@@ -101,6 +101,7 @@ public final class WorldBoards {
         u.entry = entry;
         u.side = entry < 0 ? null : u.board.side(entry);
         u.board.pointed(entry);
+        if (entry >= 0) play(SoundEvents.BAMBOO_WOOD_BUTTON_CLICK_ON, 0.12f);   // a light tick as the next card lifts
     }
 
     private static void play(SoundEvent sound, float volume) {
