@@ -24,7 +24,8 @@ import net.minecraft.server.level.ServerPlayer;
  * buttons. Shop is there for everyone who keeps one ({@link TownShop#keeps}), sold out or not, and opens their trade
  * window; a specialist's verb is its own button (Heal, Quest, Help); Happiness says how they feel about their
  * neighbours and the land, and what that does to their prices if they keep a shop. Close ends it. A topic provider may
- * hold the box ({@link TownTopics.Provider#holds}): a witness opens on what they saw, with only its buttons.
+ * hold the box ({@link TownTopics.Provider#holds}): a witness opens on what they saw, with only its buttons. Someone may
+ * greet you for your kind or calling first, and offer replies only it can make ({@link TaggedTalk}).
  */
 final class TownTalk {
     static final String SHOP = "shop", HAPPINESS = "happiness", COMMISSIONS = "commissions";
@@ -38,6 +39,11 @@ final class TownTalk {
         Optional<TownTopics.Held> held = TownTopics.held(player, e);
         if (held.isPresent()) {
             say(player, e, held.get().line());
+            return;
+        }
+        Optional<Component> kind = TaggedTalk.greeting(player, e);   // their word for your kind (dialogue tags)
+        if (kind.isPresent()) {
+            say(player, e, kind.get());
             return;
         }
         ResidentDefinition def = e.residentId().map(ResidentDefinitions::get).orElse(null);

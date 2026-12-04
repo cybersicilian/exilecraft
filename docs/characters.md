@@ -483,6 +483,62 @@ Flaws are `exile/characters/flaws.json`; all of them act.
 
 `python3 tools/skills/check_traits.py` checks that species, backgrounds, boons, flaws, icons and code agree.
 
+### Dialogue tags
+
+Ian, 3 Dec 2026: "Players should have a handful of "dialogue" tags based on their race, class, and background traits
+they pick in character creation that can be keyed off of in conversations (a la baldurs gate 3)."
+
+A character carries a handful of tags (four to seven) from its sheet: its species', its class's (the background's group),
+its background's, and a few shared ones. Conversations test them to offer a line or a reply only to some, and a reply a
+tag opened is labelled with it, as in Baldur's Gate 3: **[Soldier] Who drills the watch here?** Nothing on the sheet
+shows them yet (#2116). Ticket: #2114.
+
+The table is `exile/characters/dialogue_tags.json`: each tag has an id, a name (its label) and the picks that give it,
+any one being enough: `species`, `group`, `background`, `boon`, `flaw`. A shared tag lets talk key off an idea, not a list.
+
+| Tag | Given by |
+|---|---|
+| one per species (32) | that species |
+| one per class: Warrior, Zealot, Spellblade, Mage, Adventurer, Tradesfolk | the background's group |
+| one per background (30) | that background |
+| Beastfolk | Grimalkin, Aerieborn, Marshling, Aurochs, Coilkin, Drakekin, Mantlefolk, Myrmid, Scentfolk |
+| Undying | Barrowkin, Gravewoken |
+| Stranger | the six faction races (Deep One, Kobold, Umvuthana, Piglin, Endling, Illager) |
+| Seafolk | Tidekin, Deep One, and the Fisher |
+| Arcane | Mages and Spellblades, Shardborn, Smokeborn |
+| Soldier | Sellsword, Gunhand, Garrison artificer, Spellsword |
+| Faithful | Chorister, Ember acolyte, Blood-oathed, Vigilkeeper, Cloistered |
+| Scholar | Hedge mage, Hedge chemist, Cartographer, Relic hunter |
+| Outlaw | Footpad, Sexton, Skin-changer |
+| Outlander | Woodsman, Fisher, Stockman, Drifter, Potholer |
+| Linguist | the Polyglot boon |
+| Notorious | the Notorious flaw (gone once it is bought off) |
+
+A human Sellsword carries Human, Warrior, Sellsword, Soldier and Notorious; a Kobold Fisher carries Kobold, Stranger,
+Adventurer, Fisher, Seafolk and Outlander.
+
+**A test is one line** (`TagGate`): terms separated by spaces must all hold; `a|b` is any of them; `!a` is none of them.
+`"mage|zealot !notorious"` opens for a mage or a zealot who isn't notorious. The label names the first tag of the first
+term the character carries.
+
+**Townsfolk** (`exile_commons` `exile/talk/tagged.json`, `TaggedTalk`):
+
+- `greet`: a line for your kind or calling, said on first meeting (they hold no feeling toward you yet) and one time in
+  four after. Eight today: Stranger, Undying, Notorious, Beastfolk, Arcane, Soldier, Faithful, Seafolk.
+- `asks`: a reply only your kind can make, labelled with its tag, answered once by each person. A `rapport` ask warms
+  that person to you (+3, `Relationship.Event.RAPPORT`), so a Stranger who names how their people are spoken of can
+  start to win a town over one person at a time. Fifteen today, each for the trades it fits (`who`, none for anyone);
+  a box shows at most two.
+
+**For other talk** (Exile Core `CharacterTags`): `of(player)`, `has(player, tag)`, `test(player, line)`;
+`fact(player, "tag:<line>")` answers a talk fact, for dialogue trees' `if`/`unless`; `label(player, line, text)` and
+`labelByFacts(player, facts, text)` put the tag in front of a reply. Dialogue trees will ask `tag:` facts once they land (#2118); Skald quests and the Exile AI
+writer are #2121. Tags are read fresh each time, so a flaw bought off
+or a boon woken later shows at once.
+
+`python3 tools/skills/check_traits.py` checks the table against the species, groups, backgrounds, boons and flaws, that
+every species and background gives a tag, and that every townsfolk line names known tags, trades and lang keys.
+
 ## Wherever you are shown
 
 A player is shown as their character: the look they built (body, boxes, species build) and the name they chose (Ian,

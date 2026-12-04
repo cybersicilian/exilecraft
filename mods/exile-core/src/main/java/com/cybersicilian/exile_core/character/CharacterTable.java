@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.character;
 
 import com.cybersicilian.exile.rules.body.Sickness;
 import com.cybersicilian.exile.rules.character.Creation;
+import com.cybersicilian.exile.rules.character.DialogueTags;
 import com.cybersicilian.exile.rules.character.Effects;
 import com.cybersicilian.exile.rules.character.Flaw;
 import com.cybersicilian.exile.rules.character.Garment;
@@ -32,7 +33,8 @@ import net.minecraft.util.profiling.ProfilerFiller;
  * can't take it) and {@code feats.json}
  * ({@code {"feats": {"<feat id>": <effects>}}}, the levers of feats from the feats table) and {@code clothes.json}
  * ({@code {"clothes": {"<background>": {"<vanity place>": {"item", "colour", "design"}}}}}, what the sheet starts each
- * background's character in). Exile Core's files load
+ * background's character in) and {@code dialogue_tags.json} ({@code {"tags": [{"id", "name", "species": [...], "group",
+ * "background", "boon", "flaw"}]}}, {@link DialogueTags}). Exile Core's files load
  * first; a data pack's entries join ours or replace them by id. Effects are written as:
  * <pre>{"attributes": [{"attribute": "minecraft:generic.scale", "amount": -0.5, "operation": "add_multiplied_total"}],
  *  "sickness": {"lung_sickness": 2}, "damage": {"#minecraft:is_fire": 1.5, "minecraft:cactus": 0},
@@ -45,6 +47,7 @@ public final class CharacterTable extends SimpleJsonResourceReloadListener {
     private volatile Map<String, Flaw> flaws = Map.of();
     private volatile Map<String, Effects> feats = Map.of();
     private volatile Map<String, Map<String, Garment>> clothes = Map.of();
+    private volatile DialogueTags dialogueTags = DialogueTags.NONE;
 
     private CharacterTable() { super(new Gson(), "exile/characters"); }
 
@@ -57,6 +60,9 @@ public final class CharacterTable extends SimpleJsonResourceReloadListener {
 
     /** What a background's people wear in their vanity places, by place. */
     public static Map<String, Garment> clothes(String background) { return INSTANCE.clothes.getOrDefault(background, Map.of()); }
+
+    /** The dialogue tags a character can carry (docs/characters.md § Dialogue tags). */
+    public static DialogueTags dialogueTags() { return INSTANCE.dialogueTags; }
 
     /** The first species in the table: what a sheet starts on, and what characters from before species are. */
     public static String defaultSpecies() {
@@ -74,6 +80,7 @@ public final class CharacterTable extends SimpleJsonResourceReloadListener {
         Map<String, Flaw> fl = new LinkedHashMap<>();
         Map<String, Effects> ft = new HashMap<>();
         Map<String, Map<String, Garment>> cl = new HashMap<>();
+        Map<String, DialogueTags.Tag> tg = new LinkedHashMap<>();
         files.entrySet().stream()
                 .sorted(Comparator.comparing((Map.Entry<ResourceLocation, JsonElement> e) -> !e.getKey().getNamespace().equals(ExileCore.MODID))
                         .thenComparing(e -> e.getKey().toString()))
@@ -94,6 +101,10 @@ public final class CharacterTable extends SimpleJsonResourceReloadListener {
                                 .forEach(f -> ft.put(f.getKey(), effects(f.getValue().getAsJsonObject())));
                         if (root.has("clothes")) root.getAsJsonObject("clothes").entrySet()
                                 .forEach(b -> cl.put(b.getKey(), garments(b.getValue().getAsJsonObject())));
+                        if (root.has("tags")) for (JsonElement j : root.getAsJsonArray("tags")) {
+                            DialogueTags.Tag t = tag(j.getAsJsonObject());
+                            tg.put(t.id(), t);
+                        }
                     } catch (RuntimeException ex) {
                         ExileCore.LOGGER.error("Bad character table {}: {}", e.getKey(), ex.getMessage());
                     }
@@ -102,7 +113,9 @@ public final class CharacterTable extends SimpleJsonResourceReloadListener {
         flaws = java.util.Collections.unmodifiableMap(fl);
         feats = Map.copyOf(ft);
         clothes = Map.copyOf(cl);
-        ExileCore.LOGGER.info("Exile Core: {} species, {} flaws, {} feats with levers", sp.size(), fl.size(), ft.size());
+        dialogueTags = new DialogueTags(List.copyOf(tg.values()));
+        ExileCore.LOGGER.info("Exile Core: {} species, {} flaws, {} feats with levers, {} dialogue tags", sp.size(), fl.size(),
+                ft.size(), tg.size());
     }
 
     private static Species species(JsonObject o) {
@@ -111,6 +124,13 @@ public final class CharacterTable extends SimpleJsonResourceReloadListener {
         return new Species(str(o, "id"), str(o, "name"), str(o, "text"), str(o, "verb"), str(o, "verb_text"),
                 str(o, "price"), str(o, "price_text"), str(o, "culture"), effects(o.getAsJsonObject("effects")),
                 str(o, "kin"), regard, strings(o, "recommended"));
+    }
+
+    /** A dialogue tag: its id and name, and under each source's id the picks that give it. */
+    private static DialogueTags.Tag tag(JsonObject o) {
+        Map<DialogueTags.Source, Set<String>> from = new EnumMap<>(DialogueTags.Source.class);
+        for (DialogueTags.Source s : DialogueTags.Source.values()) from.put(s, new LinkedHashSet<>(strings(o, s.id())));
+        return new DialogueTags.Tag(str(o, "id"), str(o, "name"), from);
     }
 
     private static Map<String, Garment> garments(JsonObject o) {

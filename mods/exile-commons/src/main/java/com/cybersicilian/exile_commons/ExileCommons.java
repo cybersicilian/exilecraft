@@ -51,6 +51,7 @@ public final class ExileCommons {
 
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent event) -> event.addListener(EconomyData.INSTANCE));
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent event) -> event.addListener(Workplaces.INSTANCE));
+        NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent event) -> event.addListener(com.cybersicilian.exile_commons.world.TaggedTalk.Table.INSTANCE));
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent event) ->
                 event.addListener(new com.cybersicilian.exile_commons.commission.Commissions()));
         if (net.neoforged.fml.ModList.get().isLoaded("exposure")) com.cybersicilian.exile_commons.compat.ExposureSurveys.init();

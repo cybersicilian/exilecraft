@@ -5,6 +5,7 @@ Run from anywhere: python3 tools/skills/check_traits.py. Prints what is wrong an
 """
 
 import json
+import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -24,6 +25,52 @@ def load(path):
 
 def verbs(entry):
     return (entry.get("effects") or entry).get("verbs", [])
+
+
+TAG = re.compile(r"[a-z0-9_]+")
+
+
+def gate_tags(line):
+    """The tags a TagGate line names ("mage|zealot !notorious"), or None when it is malformed (rules TagGate.parse)."""
+    out = []
+    for term in line.split():
+        for t in (term[1:] if term.startswith("!") else term).split("|"):
+            if not TAG.fullmatch(t):
+                return None
+            out.append(t)
+    return out
+
+
+def dialogue_tags(need, species, backgrounds, feats, flaws):
+    """Dialogue tags (docs/characters.md § Dialogue tags) and the townsfolk lines keyed off them."""
+    tags = {}
+    for t in load("characters/dialogue_tags.json")["tags"]:
+        need(TAG.fullmatch(t["id"]) and t["id"] not in tags, f"dialogue tag {t['id']}: bad or repeated id")
+        need(t.get("name"), f"dialogue tag {t['id']}: no name")
+        tags[t["id"]] = t
+    known = {"species": set(species), "group": {b["group"] for b in backgrounds.values()},
+             "background": set(backgrounds), "boon": set(feats), "flaw": set(flaws)}
+    for tid, t in tags.items():
+        need(any(t.get(k) for k in known), f"dialogue tag {tid}: nothing gives it")
+        for k, ids in known.items():
+            need(set(t.get(k, [])) <= ids, f"dialogue tag {tid}: unknown {k} {sorted(set(t.get(k, [])) - ids)}")
+    for kind, table in (("species", species), ("background", backgrounds)):
+        for eid in table:
+            need(any(eid in t.get(kind, []) for t in tags.values()), f"{kind} {eid}: no dialogue tag")
+
+    talk = json.loads((ROOT / "mods/exile-commons/src/main/resources/data/exile_commons/exile/talk/tagged.json").read_text("utf-8"))
+    lang = json.loads((ROOT / "mods/exile-commons/src/main/resources/assets/exile_commons/lang/en_us.json").read_text("utf-8"))
+    lines = (ROOT / "mods/exile-commons/src/main/java/com/cybersicilian/exile_commons/town/TopicLines.java").read_text("utf-8")
+    trades = set(re.findall(r'"([a-z_]+)"', lines[lines.index("TRADES"):]))
+    for kind in ("greet", "asks"):
+        for e in talk.get(kind, []):
+            what = f"tagged {kind} {e.get('id') or e['if']}"
+            named = gate_tags(e.get("if", ""))
+            need(named is not None and set(named) <= set(tags), f"{what}: unknown tag in {e.get('if')!r}")
+            need(set(e.get("who", [])) <= trades, f"{what}: unknown trade {sorted(set(e.get('who', [])) - trades)}")
+            for k in ("line", "label"):
+                need(k not in e or e[k] in lang, f"{what}: no lang line {e.get(k)}")
+    return tags
 
 
 def main():
@@ -72,10 +119,13 @@ def main():
             for k in keys:
                 need(not NOT_FOR_PLAYERS.search(e.get(k, "")), f"{kind} {eid}: a design note in {k}: {e.get(k)!r}")
 
+    tags = dialogue_tags(need, species, backgrounds, feats, flaws)
+
     for w in wrong:
         print(w)
     if not wrong:
-        print(f"{len(feats)} boons, {len(flaws)} flaws, {len(species)} species and {len(backgrounds)} backgrounds agree.")
+        print(f"{len(feats)} boons, {len(flaws)} flaws, {len(species)} species, {len(backgrounds)} backgrounds "
+              f"and {len(tags)} dialogue tags agree.")
     return 1 if wrong else 0
 
 

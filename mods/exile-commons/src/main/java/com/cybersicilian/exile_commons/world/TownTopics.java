@@ -47,7 +47,8 @@ public final class TownTopics {
 
     static final String PREFIX = "topic.";
     static final List<String> TOPICS = List.of("trade", "neighbours", "weather", "advice");
-    private static final List<Provider> PROVIDERS = new CopyOnWriteArrayList<>();
+    /** Replies only some characters can make come first ({@link TaggedTalk}); other mods' providers follow. */
+    private static final List<Provider> PROVIDERS = new CopyOnWriteArrayList<>(List.of(TaggedTalk.PROVIDER));
 
     private TownTopics() {}
 
