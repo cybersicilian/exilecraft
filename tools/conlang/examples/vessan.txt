@@ -6,19 +6,24 @@
 # case_on: phrase_end
 # verb_group: mod cop V
 # plural_with_count: yes
-# plural: -ar
+# plural: -ari
 # past: -de
 # case.gen: -s
 # role.possessor: gen
 # article.definite: -en
 # article.indefinite: ena
 # copula.past: var
+# genders: 
+# gender.default: 
+# zero: ze
+# glide: iil
 [nouns]
 king = kung
 hall = sal
 stone = sten
 oak = ek
 road = vag
+mighty = halmak
 [verbs]
 build = bygg
 see = se

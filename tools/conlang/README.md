@@ -147,6 +147,43 @@ python3 tools/conlang/conlang.py structure examples/kesh.txt            # the sw
 python3 tools/conlang/conlang.py structure examples/kesh.txt --apply    # and write them into the list
 ```
 
+## A seed in, a .conlang out (`seed.py`)
+
+Every grammar switch comes from the seed list: stated as a `# key:` line, or inferred from what the list holds
+(Ian, 2026-12-04; [#2199](https://github.com/cybersicilian/exilecraft/issues/2199), docs/conlang.md principle 5).
+`seed.py` infers what the seed leaves out, compiles the result (the WSP build: weights written, not trained) and
+packs it, with an `inference/` section recording each switch's source and the seed itself.
+
+```bash
+python3 tools/conlang/seed.py mytongue.txt                 # infer, compile, write mytongue.conlang
+python3 tools/conlang/seed.py mytongue.txt --dry           # infer and report only
+python3 tools/conlang/seed.py mytongue.txt --codify        # write the inferred switches into the seed as lines
+python3 tools/conlang/seed.py mytongue.txt --watch         # build again each time the seed is saved
+python3 tools/conlang/tests/test_infer.py [--full]         # the rule, the speed premise, recovery
+```
+
+Three sources, in order of trust:
+
+- **stated:** a header line; never overridden.
+- **word list:** `of = @gen` names a case, `queen = reine (f)` a gender, `the = lo` / `a = ena` the articles,
+  `was = vai` the past copula, `can = pot` a modal, `one = un` ... `ten = dek` the digits, base and place words
+  (`infer/lexical.py`).
+- **examples:** the probe network marks, with a stand-in ending each, which switches go on which word; each
+  `[examples]` translation is matched against it by root, and what is left on a word (`rhun-en`) or alone beside
+  it (`ta mak`) proposes values. A greedy, consistent split picks endings that share a word (`dar-ek-a`,
+  `dar-ek-an`: past `-ek`). The search then tries the proposals and each switch's small domain (word orders,
+  pre/post, the flags) with the compiler and keeps a value only when the examples read better (`infer/search.py`).
+  `[structure]` mock-ups count too.
+
+What nothing shows keeps its default and is listed ("not shown by the seed: copula.future, modal.can"), so a line
+or an example can be added. Values the examples can't tell apart (two noun-phrase orders that say every example
+the same) are settled by whichever the search met first; add an example that separates them if it matters.
+
+A switch is found only if a Route in `infer/routes.py` says how: adding a switch to `spec.DEFAULT_GRAMMAR` means
+adding its Route too (an ending needs only `ending=True`), and `tests/test_infer.py` fails until it is there.
+The search is fast because the network never reads an ending's sound or form, only whether it is there: grammars
+that differ only in endings share one compiled network and are just re-spelled (the test checks this premise).
+
 ## Not yet expressible (the switches to add next)
 
 Relative-clause placement (#2204) and question-word fronting (#2203: in situ today, but a wh word before the verb is said in the subject's place), and a "that"-less clause whose subject is two nouns joined ("said the stone and the hall were old" reads as two clauses). Each is a new spec switch plus the units that read it; [#2154](https://github.com/cybersicilian/exilecraft/issues/2154). Landed from that list on 2026-12-04: dual, aspect, evidentials, object complements, coordinated pronouns ("he and I" = 1pl) and a long fronted place phrase, all with golden lines (examples/hesk.txt, varr.txt, lirenna.txt).

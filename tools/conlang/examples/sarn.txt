@@ -23,6 +23,7 @@ queen = kisa
 hall = yaka
 stone = ishi
 spring = haru
+land = itsi
 [verbs]
 build = tate
 see = mi
@@ -40,8 +41,11 @@ he = kare
 him = kare
 she = kano
 her = kano
+this = rohis
+that = karus
 [prepositions]
 in = @loc
+of = toho
 [conjunctions]
 and = to
 [examples]

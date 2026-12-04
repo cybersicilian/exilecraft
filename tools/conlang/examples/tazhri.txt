@@ -33,6 +33,10 @@ hall = dovar
 stone = kel
 oak = tirr
 road = sar
+princess = bunaher
+brother = kivan
+sister = kaker
+queen = bubud
 [verbs]
 build = mak
 see = ved
@@ -53,6 +57,7 @@ we = ma
 [determiners]
 many = bor
 all = kul
+both = eked
 [conjunctions]
 and = e
 but = ba

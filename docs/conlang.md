@@ -15,6 +15,13 @@ The tool itself is documented in [tools/conlang/README.md](../tools/conlang/READ
 3. **Translation from English into the language's script and back.**
 4. **Sociolinguistics tied to the language's culture:** class-based figures of speech, terms of respect, aphorisms
    and the like.
+5. **Everything from the seed** (Ian, 2026-12-04): "All the specific linguistic features we're adding should
+   ideally be inferred from the seed file that provides the initial vocabulary, etc. - either it is explicitly
+   codified, or it is inferred from what is put there. Either way, it should kick off a WSP process to train a
+   .conlang file." Every switch is *stated* (a `# key:` line), implied by the *word list* or found from the
+   *examples*; `tools/conlang/seed.py SEED.txt` infers and then compiles the `.conlang`
+   ([#2199](https://github.com/cybersicilian/exilecraft/issues/2199)). So a lane that adds a switch to
+   `DEFAULT_GRAMMAR` also adds its Route in `infer/routes.py`; `tests/test_infer.py` fails until it does.
 
 ## Lanes
 
@@ -24,6 +31,11 @@ The tool itself is documented in [tools/conlang/README.md](../tools/conlang/READ
 | Translation engine | "Conlang: translation engine" | [#2174](https://github.com/cybersicilian/exilecraft/issues/2174), [#2154](https://github.com/cybersicilian/exilecraft/issues/2154), [#2158](https://github.com/cybersicilian/exilecraft/issues/2158), [#2177](https://github.com/cybersicilian/exilecraft/issues/2177), [#2195](https://github.com/cybersicilian/exilecraft/issues/2195) | 3 (text) | `program.py`, `keys.py`, `nn.py`, `translator.py`, `english.py` (English morphology: lemma + features), `embed/` (embedding on lemmas), `agree.py`, `tokens.py`, `words.py`, `mask.py`, `back/`, `adapters/`, `tests/`, `tools/urun/wsp/`, the grammar-key half of `spec.py`, grammar lines in `examples/*.txt` |
 | Scripts & fonts | "Conlang: scripts and fonts" | [#2175](https://github.com/cybersicilian/exilecraft/issues/2175), [#2169](https://github.com/cybersicilian/exilecraft/issues/2169), [#2170](https://github.com/cybersicilian/exilecraft/issues/2170), [#2171](https://github.com/cybersicilian/exilecraft/issues/2171) | 3 (glyphs) | `font/`, `sections/script.py`, `docs/art/scripts/`, exile-rules `names/Script.java` and its test |
 | Culture | "Conlang: culture and registers" | [#2176](https://github.com/cybersicilian/exilecraft/issues/2176) | 4 | `culture/`, `sections/culture.py`, `[culture]`-family sections in `examples/*.txt`, `docs/conlang-culture.md` |
+
+Seed inference ([#2199](https://github.com/cybersicilian/exilecraft/issues/2199), principle 5) owns `infer/`,
+`seed.py`, `sections/inference.py` and `tests/test_infer.py`; it reads `spec.py`, `structure.py` and `bundle.py`
+and edits none of them. A lane adding a switch adds the switch's Route to `infer/routes.py` itself (an ending
+switch needs only `ending=True`: the probe reads it without new code).
 
 Paths are under `tools/conlang/` unless they say otherwise. A lane edits only what it owns. `spec.py` is the one
 shared file: Format owns parsing and serialising, Translation owns grammar keys and their validation; each stages
