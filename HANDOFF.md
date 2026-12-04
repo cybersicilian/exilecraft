@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-03 19:18 MST, by local-agent-mode-eng-journal: Boss-fight deaths and wipes (663cd72e; compiled, not played): Exile Core bossfight/BossFights holds a dead fighter's respawn 15 s + 10 s per earlier death in that fight (death-screen countdown, server-side RespawnHoldMi… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-03 19:23 MST, by local-agent-mode-eng-journal: The Slag Regent's Flue Barrage (9d76d095, #2081). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -256,6 +256,7 @@ Older backlog (8 GB and performance, Lantern, pruning, Wake Hall, factory and po
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-03 19:23 MST** · local-agent-mode-eng-journal · `h-a38247` — The Slag Regent's Flue Barrage (9d76d095, #2081). **Next:** See it in a client: the run's timing against the clip's stack kicks, the jets' arc and trail, and the rings filling as each jet lands. **Issues:** opened #2081.
 - **2026-12-03 19:18 MST** · local-agent-mode-eng-journal · `h-0d5aa8` — Boss-fight deaths and wipes (663cd72e; compiled, not played): Exile Core bossfight/BossFights holds a dead fighter's respawn 15 s + 10 s per earlier death in that fight (death-screen countdown, server-side RespawnHoldMixin that keeps the press), and despawns… **Next:** Ian plays a group fight to see the countdown and a wipe (the GameTest server that ran meanwhile stopped on another session's missing loot table before any player joined, so the mixin is unexercised a… **Issues:** opened #2078.
 - **2026-12-03 19:18 MST** · local-agent-mode-eng-journal · `h-3829c5` — The Slag Regent has a jump smash (6cec5d61). **Next:** Run RegentLeapGameTest's three batches (#2092) with no other Frontier GameTest run in the checkout; #2091 may stall the suite first. **Issues:** opened #2092.
 - **2026-12-03 19:15 MST** · local-agent-mode-eng-journal · `h-a39b72` — Kaplan's fight, slice 1 landed in Exile Frontier boss/kaplan/ (28fb65be). **Next:** Run KaplanGameTest's six kaplan_* batches (and see #2091 if the suite stalls again). **Issues:** opened #2091.
