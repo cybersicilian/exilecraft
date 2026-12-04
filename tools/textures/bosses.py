@@ -56,7 +56,7 @@ RETIME: dict[tuple[str, str], float] = {}
 CRACKS = {
     "slag_regent": {"zones": ["head", "core", "plate_chest", "plate_back", "plate_left", "plate_right", "maul", "ladle"],
                     "origins": ["torso", "left_leg", "right_arm", "left_arm"], "molten": True},
-    "gale_orrery": {"zones": ["glass", "bob"] + [f"segment_{i}" for i in range(8)] + ["planet_a", "planet_b"]
+    "gale_orrery": {"zones": ["glass", "bob", "vane"] + [f"segment_{i}" for i in range(8)] + ["planet_a", "planet_b"]
                     + [f"gimbal_{i}" for i in range(8)] + [f"orbit_{t}_{j}" for t in "ab" for j in range(4)],
                     "origins": ["cap_bottom", "cap_top", "ring_axle", "stem"]},
     "tolling_ring": {"zones": [f"bell_{i}" for i in range(8)],

@@ -6542,6 +6542,40 @@ applied (`RegentPummel`, `boss_drafts/slag_regent_arm.py`, `docs/bosses/07-slag-
 - e. **The fist is the maul:** the extended fist is the maul's hitbox, so it can be struck while it is out, and a
   broken maul means no pummel. The waves and globs wait while it plays, so no other clip cuts it short.
 
+## The Gale Orrery's turning hoop, loose storm and vane lance ([#2043](https://github.com/cybersicilian/exilecraft/issues/2043), 2026-12-03)
+
+Ian: "I would like the outer gimbal of segments on the orrery to rotate as well, and the loose storm needs more rain
+and lightning fluidity, and the compass pointer at the top should also freely move and have an attack". Defaults
+applied (`gale_orrery_rig.py`, `gale_orrery_choreo.py`, `boss_drafts/loose_storm.py`, `OrreryLance`,
+`docs/bosses/08-gale-orrery.md`):
+
+- a. **The hoop turns in its own plane:** `gimbal_spin`, inside the rocking `gimbal`, carries the eight segments round
+  through a collar on each pin, once every 24 s backwards. A tumble about the pins would sweep the hoop through the
+  stem and the bob's axle; the in-plane turn keeps its 31–33 px shell. The idle clip went from 12 to 24 s so the
+  hoop's period differs from the ring's (two sweeps a turn); every other spin keeps its speed. Hitboxes and the
+  still-air lane of a broken segment (`OrreryRings`) follow the clip, so the lane now turns with ring and hoop.
+- b. **More rain, finer lightning:** the loose storm has its own draft (`loose_storm.py`). Rain is 40 fixed 144 px
+  streaks under the cloud's thick middle, scrolling down as a clip, so it never pokes out of the top; real rain and
+  splash particles land on the ground under it (heightmap, within 9 blocks). Four anvil crawlers run along its belly
+  a segment every 2 frames, and six short flicks snap from its flanks, all on step tracks; half play at rest, all of
+  them twice as fast while a strike gathers. Its random whole-cloud flicker is gone: the crawlers are the flicker.
+  The puffs roil on a 24 s churn. The strike itself is unchanged.
+- c. **The vane swings free:** a damped spring on the client (stiffness 0.15, damping 0.3; locked on 0.3 and 0.7),
+  swaying ±13° in the wind between gusts, a quarter of that in a gust's tell, still while aiming; each gust kicks it
+  round 25° a tick as it lands. It still settles on the gust's bearing inside the 1 s tell, so the tell reads as
+  before. Its dip is a second spring.
+- d. **The vane lance:** every 200 ticks (150 in phase two) it locks on a random player in reach with a clear line,
+  dips at them, lights its head (`vane_glow`) and whistles up for 25 ticks while a dotted wind line and a ring at
+  their feet mark the line; then a 1-block bolt flies the line up to 40 blocks or the first block, ¾ of the
+  Orrery's attack and a 1.6-block shove (times its gust share). The line is fixed at the lock, so a sidestep
+  dodges. Through the attack director like every tell.
+- e. **Never two bearings at once:** the lance only starts in the quiet after a gust lands with room for its whole
+  tell, and a gust's tell waits while a lance aims.
+- f. **The vane is a part:** 0.8 damage taken, worth 3% of the bar, and it breaks: the vane falls off and there is no
+  more lance, and a gust's tell is the wind streams alone. A cheap, readable way to switch an attack off, like the
+  Regent's maul.
+- g. **No cups:** the plan's anemometer cups were not built; Ian didn't ask for them and the arrow carries the read.
+
 ## Boss damage cracks (#1986, 2026-12-03)
 
 Ian: "I would also like damage cracks to spider across the models as well (shader effect perhaps?)"
