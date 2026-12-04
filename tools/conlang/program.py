@@ -66,11 +66,14 @@ def layout(V: Vocab) -> Layout:
         rd_noun rd_pron rd_verb rd_adj rd_adv rd_det rd_conj rd_postp rd_punct
         passive imp bemark copneg timehead bearer modh
         z_conj z_S z_X z_O z_V z_end plain ofb_word emitted o_neg o_pl x_same x_prev rank_sc o_end
-        subjc c_bpast c_bpres c_bbase cBPAST cBPRES cBBASE cBM fin""".split()
+        subjc c_bpast c_bpres c_bbase cBPAST cBPRES cBBASE cBM fin
+        p_that p_conj p_comma n_pron n_aux n_verb n_past n_3s n_fin npish npst lrep nn_isn nn_fin copen cmpw iopen incomp hosts
+        late early x_next x_after cfirst clast o_cfirst o_clast""".split()
     for f in flags:
         L.add(f)
     C = len(V.cases)
-    for name, n in (("gcase", C), ("gc", C), ("clause_oh", P), ("clause_r", P), ("ofh_oh", P),
+    for name, n in (("gcase", C), ("gc", C), ("clause_oh", P), ("clause_r", P), ("ofh_oh", P), ("root_oh", P),
+                    ("root_r", P), ("root_q", P), ("root_late", P),
                     ("head_oh", P), ("ofb_oh", P), ("prevpos", P), ("p_ofb", P), ("hm_oh", P), ("hd_oh", P), ("hA_oh", P), ("hN_oh", P), ("hR_oh", P),
                     ("anchor", P),
                     ("sub", len(slots_of(V.spec))), ("root", len(V.roots)), ("o_deriv", len(DERIVS)),
@@ -111,7 +114,7 @@ def embed(L: Layout, V: Vocab, toks: list[Token]) -> np.ndarray:
     return x
 
 
-BOS_MEMBERS = {"open", "vgopen", "gin", "gout", "hf", "ginn"}  # sets that hold BOS already (it opens the first clause)
+BOS_MEMBERS = {"open", "iopen", "vgopen", "gin", "gout", "hf", "ginn"}  # sets that hold BOS already (it opens the first clause)
 
 
 def nearest(L: Layout, name: str, member: str, where: str) -> HeadBuilder:
@@ -132,10 +135,12 @@ def routes(h: HeadBuilder, pairs: str) -> HeadBuilder:
 def block_a(L: Layout) -> Block:
     prev = routes(HeadBuilder(L, "prev").bilinear("pos_oh", "pos_oh", table("prev", B)),
                   "bos>p_bos art>p_art det>p_det can_adj>p_adj num>p_num m_gen>p_gen posspron>p_poss pron>p_pron "
-                  "name>p_name casep>p_casep postp>p_postp to>p_to time>p_time pos_oh>prevpos")
+                  "name>p_name casep>p_casep postp>p_postp to>p_to time>p_time pos_oh>prevpos that_w>p_that conj>p_conj "
+                  "comma>p_comma")
     nxt = routes(HeadBuilder(L, "next").bilinear("pos_oh", "pos_oh", table("next", B)),
                  "be_pres>n_be be_past>n_be be_base>n_be and>n_and can_noun>n_noun can_adj>n_adj slotword>n_slot "
-                 "name>n_name num>n_num close>n_close art>n_art det>n_det posspron>n_poss")
+                 "name>n_name num>n_num close>n_close art>n_art det>n_det posspron>n_poss pron>n_pron "
+                 "have>n_aux do>n_aux fut>n_aux can>n_aux must>n_aux can_verb>n_verb m_past>n_past m_3s>n_3s")
     s1 = Logic(L)
     blockers = [("!", f) for f in ("p_art", "p_det", "p_adj", "p_num", "p_gen", "p_poss")]
     s1.term(blockers + [("!", "p_casep"), ("!", "p_postp")], ("vfree", 0, 1))
@@ -152,7 +157,16 @@ def block_a(L: Layout) -> Block:
     s1.term([("!", f) for f in ("n_art", "n_det", "n_poss", "n_noun", "n_adj", "n_num", "n_name", "n_slot")],
             ("n_npstart", 0, -1))
     s1.term([("conj",), ("p_bos",)], ("leadc", 0, 1))
+    # a finite verb next ("the hall would open", "he slept"): what makes a noun the subject of a clause of its own
+    s1.term([("n_be",)], ("n_fin", 0, 1))
+    s1.term([("n_aux",), ("!", "n_be")], ("n_fin", 0, 1))
+    s1.term([("n_verb",), ("n_past",), ("!", "n_be"), ("!", "n_aux")], ("n_fin", 0, 1))
+    s1.term([("n_verb",), ("n_3s",), ("!", "n_past"), ("!", "n_be"), ("!", "n_aux")], ("n_fin", 0, 1))
+    starts = ("art", "det", "posspron", "pron", "name", "can_noun", "num", "can_adj", "slotword")
+    s1.term([], ("npish", 0, 1))
+    s1.term([("!", f) for f in starts], ("npish", 0, -1))
     s2 = Logic(L)
+    s2.term([("npish",)] + blockers, ("npst", 0, 1))  # the first word of a noun phrase
     for ing, out in ((("!", "m_ing"), "R_v"), (("m_ing",), "R_ger")):  # an -ing form after the verb: a gerund
         s2.term([("can_verb",), ("vfree",), ("!", "can_noun"), ("!", "ingstart"), ing], (out, 0, 1))
         s2.term([("can_verb",), ("vfree",), ("can_noun",), ("vok",), ("!", "ingstart"), ing], (out, 0, 1))
@@ -186,12 +200,19 @@ def block_a(L: Layout) -> Block:
 
 
 def block_b(L: Layout, V: Vocab) -> Block:
-    left = nearest(L, "verb_left", "vg", "before").const("bos", B - BOSD).route("vg", "lv")
+    left = nearest(L, "verb_left", "vg", "before").const("bos", B - BOSD).route("vg", "lv").route("report", "lrep")
     right = nearest(L, "verb_right", "vg", "after").const("close", B).route("vg", "rv")
+    # the phrase's noun: the first noun, verb, conjunction, preposition or end at or after this word; is it a noun,
+    # and does a finite verb follow it
+    ahead = HeadBuilder(L, "noun_ahead").bilinear("pos_oh", "pos_oh", table("lt"))
+    for f in ("R_n", "vg", "conj", "close", "R_p"):
+        ahead.const(f, B)
+    ahead.slope(-SLOPE).route("R_n", "nn_isn").route("n_fin", "nn_fin")
     s1 = Logic(L)
     s1.term([("bos",)], ("open", 0, 1))
     s1.term([("joinconj",), ("lv",), ("rv",)], ("open", 0, 1))
     s1.term([("comma",), ("lv",), ("rv",)], ("open", 0, 1))
+    complement_cuts(s1)
     s2 = Logic(L)
     s2.term([("R_p",), ("!", "open"), ("!", "leadc")], ("R_pf", 0, 1))
     s2.term([("conj",), ("!", "R_p"), ("!", "demo"), ("!", "pron")], ("conjw", 0, 1))
@@ -224,11 +245,31 @@ def block_b(L: Layout, V: Vocab) -> Block:
     for c in V.cases[1:]:  # "of" gives its case (the possessor's) like any case-preposition
         s3.term([("of",), ("case_of", C(c))], ("gc", C(c), 1))
         s3.term([("R_pf",), ("case_of", C(c))], ("gc", C(c), 1))
-    return Block("B", [left.build(), right.build()], [s1.build(), s2.build(), s3.build()])
+    s2.term([("open",), ("!", "copen")], ("iopen", 0, 1))  # a clause of its own, not one said or known
+    return Block("B", [left.build(), right.build(), ahead.build()], [s1.build(), s2.build(), s3.build()])
+
+
+def complement_cuts(s1: Logic) -> None:
+    """Where a complement clause (what was said, known, told) starts. After "that" with a verb on each side and a
+    new phrase next: "said that the queen slept" ("that" then stands for nothing: the language's complementizer is
+    added to the clause's first or last word). Or with no "that", after a verb of saying or knowing, at a phrase
+    whose noun has a finite verb next: "told him the hall would open", "knew he slept"."""
+    nxt = ["n_art", "n_det", "n_poss", "n_pron", "n_name"]
+    for i, f in enumerate(nxt):  # one term per next word's kind, each excluding those before it
+        lits = [("that_w",), ("lv",), ("rv",), (f,)] + [("!", g) for g in nxt[:i]]
+        outs = [("open", 0, 1), ("copen", 0, 1), ("cmpw", 0, 1)]
+        # "that" read as a pronoun ("that the") or a determiner ("that John") is neither
+        outs += [("m_det", 0, -1)] if f == "n_name" else [("R_n", 0, -1)]
+        s1.term(lits, outs)
+    s1.term([("npst",), ("lrep",), ("nn_isn",), ("nn_fin",), ("!", "p_that"), ("!", "p_conj"), ("!", "p_comma"),
+             ("!", "bos")],
+            [("open", 0, 1), ("copen", 0, 1)])
 
 
 def block_c(L: Layout) -> Block:
-    clause = nearest(L, "clause", "open", "upto").route("pos_oh", "clause_oh")
+    clause = nearest(L, "clause", "open", "upto").route("pos_oh", "clause_oh").route("copen", "incomp")
+    root = nearest(L, "root_clause", "iopen", "upto").route("pos_oh", "root_oh")  # the clause a complement is in
+    hosts = nearest(L, "next_clause", "open", "after").route("copen", "hosts")    # a complement follows this clause
     postv = nearest(L, "verb_seen", "vgopen", "before").route("vmark", "postv")
     outer = routes(nearest(L, "outer_governor", "gout", "before"), "R_pf>z_pp vg>z_obj")
     inner = nearest(L, "inner_governor", "gin", "before").route("gc", "gcase")
@@ -239,7 +280,8 @@ def block_c(L: Layout) -> Block:
     s1.term([("nx_and",), ("!", "nx_open")], ("npand", 0, 1))
     for a in range(P):
         s1.term([("clause_oh", a), ("!", "bos")], ("clause_r", a, 1))
-    return Block("C", [h.build() for h in (clause, postv, outer, inner, ofh, after_n, nxt)], [s1.build()])
+        s1.term([("root_oh", a), ("!", "bos")], ("root_r", a, 1))
+    return Block("C", [h.build() for h in (clause, postv, outer, inner, ofh, after_n, nxt, root, hosts)], [s1.build()])
 
 
 def block_d(L: Layout) -> Block:
@@ -354,7 +396,7 @@ def decide(L: Layout, V: Vocab) -> list:
     s2.term([("R_adj",), ("!", "h_isn")], ("lone_adj", 0, 1))  # "went cold": no case as an object
     s2.term([("after_n",), ("!", "postv")], ("leadstop", 0, 1))  # "in the spring the woodward": a new phrase
     for f in ("pron", "name"):  # "told him the tale": a pronoun or name before a second object is the one it goes to
-        s2.term([("R_n",), (f,), ("n_npstart",)], ("iobj", 0, 1))
+        s2.term([("R_n",), (f,), ("n_npstart",), ("!", "nx_open")], ("iobj", 0, 1))  # not before a clause
     for f in ("R_adj", "m_det", "m_num", "own", "postp_tok", "m_art"):
         s2.term([(f,), ("h_isn",)], ("modh", 0, 1))
     s2.term([("R_v",), ("cNEG",)], ("o_neg", 0, 1))

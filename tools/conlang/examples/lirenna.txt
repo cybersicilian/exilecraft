@@ -20,6 +20,7 @@
 # article.indefinite.f: nia
 # copula.present: es
 # copula.past: era
+# complementizer: ke+
 # base: 10
 # digits: _ un du tri kat pen ses set ot nov
 [nouns]
@@ -32,6 +33,9 @@ tower = torr (f)
 [verbs]
 build = fac
 see = vid
+say = dic
+know = sab
+sleep = dorm
 [adjectives]
 old = vell
 great = grand
@@ -53,3 +57,5 @@ She was great. => Ela era granda.
 The king saw the sword of the queen. => Lo rev vidit lo gladd de sa reine.
 Two queens saw the old tower. => Du reines vidit sa torr vella.
 A great queen built the old house. => Nia reine granda facit lo dom vello.
+The king said that the queen slept. => Lo rev dicit ke sa reine dormit.
+The king knew the hall was old. => Lo rev sabit ke sa sal era vella.

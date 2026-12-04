@@ -85,7 +85,8 @@ def build_order(L: Layout, V: Vocab) -> list[MLP]:
     for f in Z_V:
         s3.term([(f,)], ("z_V", 0, 1))
     s3.term([("close",)], ("z_end", 0, 1))
-    s3.term([("open",)] + notv, ("z_conj", 0, 1))
+    s3.term([("iopen",)] + notv, ("z_conj", 0, 1))
+    s3.term([("copen",)] + notv, ("z_S", 0, 1))  # a complement's first word ("told him the hall"): its subject
     s3.term([("!", "open"), ("!", "postv")] + notv, ("z_S", 0, 1))
     late = [("!", "open"), ("postv",)] + notv
     s3.term(late + [("z_pp",), ("!", "R_adv"), ("!", "R_ger")], ("z_X", 0, 1))
@@ -108,7 +109,7 @@ def build_order(L: Layout, V: Vocab) -> list[MLP]:
     s3.term(base + [("!", "cPAST"), ("cFUT",), ("!", "cHAVE")], ("o_tense", T("fut"), 1))
     s3.term(base + [("!", "cPAST"), ("cFUT",), ("cHAVE",), ("!", "m_part")], ("o_tense", T("fut"), 1))
     s3.term([("passive",)], ("o_deriv", DERIVS.index("ptcp"), 1))
-    bear = [("bearer",), ("!", "leadstop")]
+    bear = [("bearer",), ("!", "leadstop"), ("!", "copen")]  # a complement's first word: no case from before it
     obj, time, rcp, poss = s.role("object"), s.role("time"), s.role("recipient"), s.role("possessor")
     for c in V.cases[1:]:
         if c != obj:
@@ -159,6 +160,10 @@ def build_order(L: Layout, V: Vocab) -> list[MLP]:
     for f in ("can", "must"):
         s4.term([(f,)], ("anchor", P - 1 if after_v[1] else 0, 1))
     s4.term([("close",)], ("anchor", P - 1, 1))
+    at = g["complement"]["at"]
+    if at != "end":  # a clause a complement follows: its words from the complement's place on go after it
+        for z in g["order"][g["order"].index(at):]:
+            s4.term([("hosts",), (f"z_{z}",), ("!", "close")], ("late", 0, 1))
 
     def sub(name: str) -> tuple:
         return ("sub", S(name), 1)
@@ -186,20 +191,45 @@ def build_order(L: Layout, V: Vocab) -> list[MLP]:
     s5 = Logic(L)  # the key: zone x anchor x slot
     for (z, a, name), k in key_table(s).items():
         s5.term([(f"z_{z}",), ("anchor", a), ("sub", S(name)), ("!", "bos")], ("key", k, 1))
+    if at != "end":
+        for a in range(P):
+            s5.term([("root_r", a), ("late",)], ("root_late", a, 1))
+            s5.term([("root_r", a), ("!", "close")], ("root_q", a, 1))
+        s5.term([("!", "late")], ("early", 0, 1))
     return [s3.build(), s4.build(), s5.build()]
 
 
 def block_f(L: Layout, s: Spec) -> Block:
+    """Each word's place: the words said before it in its clause, plus those of earlier clauses. A complement
+    clause sits inside the clause it follows (complement: S/X/O/V): there an earlier clause's words from the
+    complement's place on ("late") wait for it, and a late word also counts the complements after it."""
     K = key_size(s)
     less_k = np.tril(np.full((K, K), B, DT), -1)   # key b < key a
     less_p = np.tril(np.full((P, P), B, DT), -1)
+    more_p = np.triu(np.full((P, P), B, DT), 1)
+    nest, mark = s.g["complement"]["at"] != "end", bool(s.g["complement"]["mark"])
     same = HeadBuilder(L, "rank_in_clause").bilinear("clause_r", "clause_r", np.eye(P) * B) \
         .bilinear("key", "key", less_k).const("emitted", B).const("bos", 3 * B).route("bos", "x_same")
     prev = HeadBuilder(L, "rank_before_clause").bilinear("clause_r", "clause_r", less_p).const("emitted", B) \
         .const("bos", 2 * B).route("bos", "x_prev")
+    heads = [same, prev]
+    if nest:  # not the late words of a clause this one sits inside (the end mark waits for nothing)
+        prev.bilinear("root_q", "root_late", -np.eye(P) * B)
+        heads.append(HeadBuilder(L, "rank_after_clause").bilinear("clause_r", "clause_r", more_p)
+                     .bilinear("root_r", "root_r", np.eye(P) * B).const("emitted", B).const("close", -B)
+                     .const("bos", 3 * B).const("bos", 10 * B, qs="early").route("bos", "x_next"))
+    if mark:  # the words after it in its clause, to find a complement's last word
+        heads.append(HeadBuilder(L, "after_in_clause").bilinear("clause_r", "clause_r", np.eye(P) * B)
+                     .bilinear("key", "key", np.triu(np.full((K, K), B, DT), 1)).const("emitted", B)
+                     .const("close", -B).const("bos", 3 * B).route("bos", "x_after"))
     # 1/(n+1) to n: a step below each midpoint between 1/(k+1) and 1/(k+2), summed
     s1, G = Logic(L), 1e4
-    for src in ("x_same", "x_prev"):
+    for flag, src in (("cfirst", "x_same"), ("clast", "x_after")) if mark else ():
+        w = np.zeros(L.d, DT)  # none before (after) it: 1/(0+1) = 1, against 1/2 for one
+        w[L.i(src)] = G
+        s1.raw(w, -0.7 * G, [(L.i(flag), 1.0)])
+        s1.raw(w.copy(), -0.7 * G - 1, [(L.i(flag), -1.0)])
+    for src in ("x_same", "x_prev") + (("x_next",) if nest else ()):
         for k in range(P - 1):
             m = (1 / (k + 1) + 1 / (k + 2)) / 2
             w = np.zeros(L.d, DT)
@@ -215,18 +245,22 @@ def block_f(L: Layout, s: Spec) -> Block:
     s3 = Logic(L)
     for k in range(P):
         s3.term([("rank_oh", k), ("emitted",)], ("rank_e", k, 1))
-    return Block("F", [same.build(), prev.build()], [s1.build(), s2.build(), s3.build()])
+    if mark:
+        s3.term([("cfirst",), ("incomp",), ("emitted",), ("!", "close")], ("o_cfirst", 0, 1))
+        s3.term([("clast",), ("incomp",), ("emitted",), ("!", "close")], ("o_clast", 0, 1))
+    return Block("F", [h.build() for h in heads], [s1.build(), s2.build(), s3.build()])
 
 
 def decoder(L: Layout) -> Head:
     h = HeadBuilder(L, "read_out").bilinear("outpos", "rank_e", np.eye(P) * B).const("emitted", B).const("bos", 1.5 * B)
     for f in ("root", "slot", "o_neg", "o_pl", "o_deriv", "o_tense", "o_case", "o_def", "o_gen", "o_agr", "o_pn",
-              "lemma"):
+              "o_cfirst", "o_clast", "lemma"):
         h.route(f, f)
     h.route("bos", "o_end")
     return h.build()
 
 
 FIELDS = {"root": "root", "slot": "slot", "neg": "o_neg", "pl": "o_pl", "deriv": "o_deriv", "tense": "o_tense",
-          "case": "o_case", "def": "o_def", "gen": "o_gen", "agr": "o_agr", "pn": "o_pn", "lemma": "lemma",
+          "case": "o_case", "def": "o_def", "gen": "o_gen", "agr": "o_agr", "pn": "o_pn", "cfirst": "o_cfirst",
+          "clast": "o_clast", "lemma": "lemma",
           "end": "o_end"}

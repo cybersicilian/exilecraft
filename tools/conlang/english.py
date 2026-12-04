@@ -34,6 +34,8 @@ PLURAL_DET = {"these", "those", "many", "all", "few", "some", "both"}
 CONJUNCTIONS = ["and", "but", "or", "if", "when", "while", "because", "so", "then", "until", "though", "although",
                 "nor", "before", "after", "since", "where", "which", "who", "that"]
 JOIN_EXCEPT = {"that", "who", "which", "where"}
+REPORT = {"say", "tell", "know", "think", "hope", "fear", "remember", "forget", "hear", "learn", "write", "dream",
+          "believe", "swear", "promise", "warn", "find", "feel"}  # verbs whose object may be a clause without "that"
 PREPOSITIONS = ["of", "in", "at", "on", "into", "to", "toward", "towards", "onto", "from", "out", "with", "by",
                 "under", "beneath", "below", "over", "above", "beside", "before", "after", "behind", "among",
                 "between", "through", "around", "round", "across", "without", "about", "against", "until", "since",

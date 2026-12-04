@@ -43,12 +43,14 @@ TENSE_AFFIX = {"past": "past", "fut": "future", "imp": "imperative"}
 
 def inflect(s: Spec, root: str, *, neg: bool, pl: bool, deriv: str, tense: str, case: str,
             gloss: str, definite: str = "none", gender: str = "none", agree: bool = False,
-            person: str = "none") -> list[tuple[str, str]]:
+            person: str = "none", cfirst: bool = False, clast: bool = False) -> list[tuple[str, str]]:
     """A root and its endings, in a fixed order: (not) stem, plural, derivation, tense, article, case. Particles
     become words of their own; the gloss rides on the stem's word. definite: none, def or indef (an article that is
     an ending; an article that is a word comes as its own root). gender: the phrase's gender class, which picks a
     gendered article ending; agree: also add that gender's mark (gender.f), right after the stem. person: the
-    subject's person on the finite word (person.3sg, or person.3sg.f for a gendered form), right after the tense."""
+    subject's person on the finite word (person.3sg, or person.3sg.f for a gendered form), right after the tense.
+    cfirst, clast: the word is the first or last said in a complement clause, which takes the complementizer
+    (complementizer: x+ or x- on the first, +x or -x on the last), outside every other ending."""
     a = s.g["affixes"]
     before: list[tuple[str, str]] = []
     after: list[tuple[str, str]] = []
@@ -62,6 +64,9 @@ def inflect(s: Spec, root: str, *, neg: bool, pl: bool, deriv: str, tense: str, 
              (person != "none", s.g["person"].get(f"{person}.{gender}", s.g["person"].get(person, "")), person.upper()),
              (definite != "none" and art[0] == "affix", art[1], definite.upper()),
              (case != "none", s.g["cases"].get(case, ""), case.upper())]
+    cm = s.g["complement"]["mark"]
+    if cm and ((clast and cm[0] in "+-") or (cfirst and cm[-1] in "+-" and cm[0] not in "+-")):
+        steps.append((True, cm, "THAT"))
     for on, affix, tag in steps:
         if not on or not affix:
             continue

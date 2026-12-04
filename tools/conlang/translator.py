@@ -70,7 +70,8 @@ def run(model: Model, V: Vocab, text: str, trace: dict | None = None) -> list[tu
             ws += W.inflect(s, root, neg=f["neg"][0] > 0.5, pl=f["pl"][0] > 0.5, deriv=pick(f["deriv"], DERIVS),
                             tense=pick(f["tense"], TENSES), case=pick(f["case"], V.cases), gloss=gloss,
                             definite=pick(f["def"], DEFS), gender=pick(f["gen"], s.gender_classes()),
-                            agree=f["agr"][0] > 0.5, person=pick(f["pn"], PERSONS))
+                            agree=f["agr"][0] > 0.5, person=pick(f["pn"], PERSONS), cfirst=f["cfirst"][0] > 0.5,
+                            clast=f["clast"][0] > 0.5)
         if ws and ws[0][0]:
             ws[0] = (ws[0][0][0].upper() + ws[0][0][1:], ws[0][1])
         out += ws

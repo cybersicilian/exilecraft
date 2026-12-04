@@ -38,6 +38,7 @@ also loads. Grammar is `# key: value` lines:
 | `article.definite`, `article.indefinite` | a word (placed at `art` in `np`, or beside det) or an ending (on the word that bears the case, before the case) | none | none (`vessan.txt`: -en and ena; `ostrak.txt`: ta, last) |
 | `genders`, `gender.default`, `gender.ending.X`, `gender.CLASS`, `agree`, `gender_on_noun` | the classes; a noun's class from the list (`queen = reine (f)`), an ending rule or the default; the mark agreeing words take; which kinds agree (adj det art num); whether nouns show their own mark. `article.definite.f` gives an article a form per gender | none | none (`lirenna.txt`: m f, -o -a, lo/sa) |
 | `person.1sg` ... `person.3pl`, `person.3sg.f`, `pro_drop` | the subject's person and number on the finite word (the modal word, else the copula word, else the main verb; never an infinitive, imperative or participle), after the tense; a form per gender; `pro_drop: yes` leaves out a subject pronoun when a word agrees. A noun subject is 3sg, or 3pl when plural or joined by "and"; English "you" is read as singular | none | none (`varr.txt`: -im -ir -a/-e -um -ur -an, pro-drop) |
+| `complement`, `complementizer` | where a clause of saying or knowing goes: `S`, `X`, `O` or `V` puts it inside the main clause just before that part, `end` after it; the complementizer in affix notation, on the clause's last word (`+x`, `-x`) or first (`x+`, `x-`), whether the English says "that" or not | O, +ya | end, none (`sarn.txt`: V, +ke; `lirenna.txt`: ke+) |
 | `link`, `glide` | sandhi vowels | u, y | none |
 | `base`, `digits`, `places`, `zero`, `join` | numbers in any base | 12, gur mog | 10, dek |
 
@@ -71,6 +72,11 @@ reads words out by rank. A language's grammar is only which weights are written:
 - Verb agreement (2026-12-04): Varr (six person endings, a feminine 3sg, pro-drop; the person lands on the modal,
   the copula or the verb; "the king and the queen" is plural; a subject after a fronted place phrase or after a
   leading auxiliary or modal still counts) 12/12 hand-written lines.
+- Complement clauses (2026-12-04): Sarn (verb-final, the clause inside the main one before its verb, closed by
+  +ke; with and without "that", nested two deep, followed by an "and" clause) 8/8, and Lirenna (ke+ before an
+  after-placed clause) 2 more lines. A clause starts at "that" with a verb on each side and a new phrase next, or,
+  after a verb of saying or knowing (english.REPORT), at a phrase whose noun has a finite verb next ("told him the
+  hall would open"). Ranking nests: a clause's words from the complement's place on wait for it.
 - Spelled-out numbers equal their digits ("one hundred and forty-four" = 144, "two dozen" = 24) for 0-9999 in four
   spellings each: `python3 tools/conlang/tests/test_numbers.py`.
 
@@ -80,5 +86,5 @@ A progress bar on stderr shows compiling (each block) and checking (each line): 
 ## Not yet expressible (the switches to add next)
 
 Aspect and evidentials, relative-clause placement, question-word fronting, dual number, person for coordinated
-pronouns ("he and I" as 1pl), and complement clauses ("told him the
-hall would open"). Each is a new spec switch plus the units that read it; [#2154](https://github.com/cybersicilian/exilecraft/issues/2154).
+pronouns ("he and I" as 1pl), and a "that"-less clause whose subject is two nouns joined ("said the stone and
+the hall were old" reads as two clauses). Each is a new spec switch plus the units that read it; [#2154](https://github.com/cybersicilian/exilecraft/issues/2154).

@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 
 import words as W
 from english import (BE, CLOSED, DEMONSTRATIVE, DO, FUTURE, HAVE, JOIN_EXCEPT, MODAL, NEG, PERSON, PLURAL_DET, POSSESSIVE,
-                     TIME, TOKEN, Word, classify, join_numbers)
+                     REPORT, TIME, TOKEN, Word, classify, join_numbers)
 from spec import SECTIONS, Spec
 
 P = 32       # positions per sentence, the BOS included
@@ -23,7 +23,8 @@ DEFS = ["none", "def", "indef"]   # an article said as an ending
 MORPH = ["past", "part", "3s", "pl", "gen", "ing", "cmp", "sup", "ly", "ord", "base"]
 LEX = ["can_noun", "can_verb", "can_adj", "can_adv", "pron", "posspron", "det", "pldet", "demo", "conj", "joinconj",
        "casep", "postp", "of", "ofword", "to", "art", "art_def", "art_indef", "num", "name", "there", "time", "and", "comma", "close", "q",
-       "be_pres", "be_past", "be_base", "have", "do", "fut", "can", "must", "neg", "aux_past", "slotword"]
+       "be_pres", "be_past", "be_base", "have", "do", "fut", "can", "must", "neg", "aux_past", "slotword", "that_w",
+       "report"]
 OPEN = ("nouns", "verbs", "adjectives", "adverbs")
 
 
@@ -139,7 +140,8 @@ def _sentence(V: Vocab, sent: str, names: list[str]) -> list[Token]:
                                 ("be_past", low in {"was", "were"}), ("be_base", low in {"be", "been", "being"}),
                                 ("have", low in HAVE), ("do", low in DO), ("fut", low in FUTURE),
                                 ("can", MODAL.get(low) == "can"), ("must", MODAL.get(low) == "must"),
-                                ("neg", low in NEG), ("aux_past", low in {"was", "were", "had", "did"})) if ok}
+                                ("neg", low in NEG), ("aux_past", low in {"was", "were", "had", "did"}),
+                                ("that_w", low == "that"), ("report", w.lemma in REPORT and "verb" in pos)) if ok}
         if lx & {"be_pres", "be_past", "be_base", "have", "do", "fut", "can", "must", "neg"}:
             lx -= {"can_noun", "can_verb", "can_adj", "can_adv"}
         t.lex = lx

@@ -47,7 +47,7 @@ DEFAULT_GRAMMAR = {
     "roles": {"object": "acc", "possessor": "gen", "time": "loc", "recipient": "all"},
     "copula": {"present": "", "past": "", "future": ""}, "modals": {}, "question": {"word": "", "at": "end"},
     "article": {"definite": "", "indefinite": ""},
-    "person": {}, "pro_drop": False,
+    "person": {}, "pro_drop": False, "complement": {"at": "end", "mark": ""},
     "gender": {"classes": [], "default": "", "marks": {}, "endings": {}, "agree": ["adj", "det", "art"],
                "on_noun": False},
     "sandhi": {"link": "", "glide": ""}, "numbers": {"base": 10, "digits": [], "places": [], "zero": "", "join": " "},
@@ -287,6 +287,8 @@ def _header(g: dict, key: str, val: str) -> None:
         g.setdefault("numbers", {})[key] = int(val) if key == "base" else ("" if val == "_" else val)
     elif key in ("link", "glide"):
         g.setdefault("sandhi", {})[key] = val
+    elif key in ("complement", "complementizer"):
+        g.setdefault("complement", {"at": "end", "mark": ""})["at" if key == "complement" else "mark"] = val
     elif key == "question":
         g["question"] = {"word": val.split()[0], "at": val.split()[1] if len(val.split()) > 1 else "end"}
     elif "." in key:
@@ -316,6 +318,11 @@ def validate(s: Spec) -> None:
     for cls, v in gd["marks"].items():
         if cls not in classes or (v and not re.fullmatch(r"-\S+|\S+-|\+\S+|\S+\+", v)):
             raise ValueError(f"gender.{cls}: {v!r} (a declared gender, marked as -x, x-, +x or x+)")
+    cm = g["complement"]
+    if cm["at"] not in ("S", "X", "O", "V", "end") or \
+            (cm["mark"] and not re.fullmatch(r"-\S+|\S+-|\+\S+|\S+\+", cm["mark"])):
+        raise ValueError(f"complement: S, X, O, V (just before that part of the main clause) or end, not "
+                         f"{cm['at']!r}; complementizer marked as -x, x-, +x or x+, not {cm['mark']!r}")
     for k, v in g["person"].items():
         pn, _, cls = k.partition(".")
         if pn not in PERSONS[1:] or (cls and cls not in classes) or (v and not re.fullmatch(r"-\S+|\S+-|\+\S+|\S+\+", v)):
