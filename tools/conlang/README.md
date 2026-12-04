@@ -57,6 +57,15 @@ reads words out by rank. A language's grammar is only which weights are written:
 - Urun held-out (12 lines, frozen, sha256 3d4efa98...), evaluated once: 10/12. Misses: "the dark wood" (the network
   uses the adjective *mok*, the reference the noun *mokan*) and "left the hazel long" (read as a state adjective).
 - Tazhri, a second language with hand-written expected lines (verb-first, prepositions, particles): 10/10.
+- Osvtest (`examples/osv-test.txt`, Ian's test language): object first (OSXV), head-final, hissing sounds, eight
+  cases, base 8, tense prefixes: 18/18 hand-written expected lines. It found one bug the Urun order hid: a leading
+  auxiliary ("Did the king see") counted as the verb, so the subject joined the objects; now only the verb that
+  ends a verb group (`vmark`) starts what comes after the verb.
+- Spelled-out numbers equal their digits ("one hundred and forty-four" = 144, "two dozen" = 24) for 0-9999 in four
+  spellings each: `python3 tools/conlang/tests/test_numbers.py`.
+
+A progress bar on stderr shows compiling (each block) and checking (each line): `CONLANG_QUIET=1` silences it,
+`CONLANG_PROGRESS=1` forces it in a pipe. There is no training to wait for; compiling is the whole build.
 
 ## Not yet expressible (the switches to add next)
 

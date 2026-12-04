@@ -57,7 +57,7 @@ def layout(V: Vocab) -> Layout:
         p_bos p_art p_det p_adj p_num p_gen p_poss p_pron p_name p_casep p_postp p_to
         n_be n_and n_noun n_adj n_slot n_name n_num n_close n_art n_det n_poss n_npstart iobj
         vfree vok ingstart auxany n_nn drop_there leadc R_v R_p demo_det demo_pron own R_adj R_n m_det m_num R_adv vg
-        lv rv open R_pf conjw postp_tok gin gout hf modany vgopen be_any gc_acc
+        lv rv vmark open R_pf conjw postp_tok gin gout hf modany vgopen be_any gc_acc
         postv z_pp z_obj nx_open nx_and npand h_isn h_npand h_time inof
         hm_adj hm_det hm_num hm_pldet nd_det nd_adj nd_num c_neg c_fut c_past c_be c_have c_do c_main c_can c_must c_subj c_q
         hmA hmD hmN hmPL ndD ndA ndN cNEG cFUT cPAST cBE cHAVE cDO cMAIN cCAN cMUST cSUBJ cQ d1 d2 d3 d4
@@ -189,13 +189,17 @@ def block_b(L: Layout, V: Vocab) -> Block:
     s2.term([("R_p",), ("postp",), ("!", "casep"), ("!", "open"), ("!", "leadc")], ("postp_tok", 0, 1))
     for f in ("be_pres", "be_past", "be_base"):
         s2.term([(f,)], ("be_any", 0, 1))
-    s2.term([("R_v",)], ("gc_acc", 0, 1))  # only a main verb takes an object; "did he" leaves "he" alone
+    s2.term([("R_v",)], ("gc_acc", 0, 1))
+    # the verb that ends a verb group: a main verb, or an auxiliary with no verb after it ("was" in "was in the
+    # hall"). Only it puts what follows after the verb: in "Did the king see", "the king" is still the subject.
+    s2.term([("R_v",)], ("vmark", 0, 1))
+    s2.term([("vg",), ("!", "R_v"), ("!", "rv")], ("vmark", 0, 1))  # only a main verb takes an object; "did he" leaves "he" alone
     s2.term([("R_adj",)], ("modany", 0, 1))
     s2.term([("m_det",)], ("modany", 0, 1))
     s2.term([("m_num",)], ("modany", 0, 1))
     s3 = Logic(L)
     for out, members in (("gin", ("vg", "R_pf", "of", "open")), ("gout", ("vg", "R_pf", "open")),
-                         ("vgopen", ("vg", "open")), ("ginn", ("vg", "R_pf", "of", "open", "R_n")),
+                         ("vgopen", ("vmark", "open")), ("ginn", ("vg", "R_pf", "of", "open", "R_n")),
                          ("hf", ("R_n", "vg", "open", "close", "R_pf", "of", "conjw"))):
         s3.term([], (out, 0, 1))
         s3.term([("!", m) for m in members], (out, 0, -1))
@@ -210,7 +214,7 @@ def block_b(L: Layout, V: Vocab) -> Block:
 
 def block_c(L: Layout) -> Block:
     clause = nearest(L, "clause", "open", "upto").route("pos_oh", "clause_oh")
-    postv = nearest(L, "verb_seen", "vgopen", "before").route("vg", "postv")
+    postv = nearest(L, "verb_seen", "vgopen", "before").route("vmark", "postv")
     outer = routes(nearest(L, "outer_governor", "gout", "before"), "R_pf>z_pp vg>z_obj")
     inner = nearest(L, "inner_governor", "gin", "before").route("gc", "gcase")
     ofh = nearest(L, "of_noun", "R_n", "before").route("pos_oh", "ofh_oh")

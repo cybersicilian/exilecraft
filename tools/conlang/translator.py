@@ -7,6 +7,7 @@ import hashlib
 import numpy as np
 
 import words as W
+from progress import Bar
 from keys import FIELDS, block_f, decoder
 from nn import DT, Model
 from program import block_a, block_b, block_c, block_d, block_e, embed, layout
@@ -15,10 +16,21 @@ from tokens import DERIVS, P, TENSES, Vocab, sentences
 
 
 def compile_spec(s: Spec) -> tuple[Model, Vocab]:
-    V = Vocab.build(s)
-    L = layout(V)
-    blocks = [block_a(L), block_b(L, V), block_c(L), block_d(L), block_e(L, V), block_f(L, s)]
-    return Model(L, blocks, decoder(L), {}, P), V
+    """Writes every weight; a progress bar shows each stage (there is no training: this is the whole build)."""
+    with Bar(f"writing {s.name}", 9) as bar:
+        V = Vocab.build(s)
+        bar.step("vocabulary")
+        L = layout(V)
+        bar.step(f"layout, d_model {L.d}")
+        blocks = []
+        for name, make in (("A neighbours", lambda: block_a(L)), ("B clauses", lambda: block_b(L, V)),
+                           ("C places", lambda: block_c(L)), ("D phrase heads", lambda: block_d(L)),
+                           ("E decisions", lambda: block_e(L, V)), ("F ranking", lambda: block_f(L, s))):
+            blocks.append(make())
+            bar.step("block " + name)
+        dec = decoder(L)
+        bar.step("decoder")
+    return Model(L, blocks, dec, {}, P), V
 
 
 def run(model: Model, V: Vocab, text: str, trace: dict | None = None) -> list[tuple[str, str]]:

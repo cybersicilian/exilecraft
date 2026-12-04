@@ -22,6 +22,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE / "adapters"))
 from spec import Spec, needs  # noqa: E402
+from progress import Bar  # noqa: E402
 from translator import compile_spec, explain, translate, weight_arrays, weights_hash  # noqa: E402
 
 STARTER = """# name: {name}
@@ -75,12 +76,14 @@ def cmd_ask(s: Spec, text: str) -> None:
 
 def cmd_check(s: Spec) -> int:
     model, V = compile_spec(s)
-    same = 0
+    same, bar = 0, Bar("checking", len(s.examples))
     for ex in s.examples:
         got = translate(model, V, ex["en"])
+        bar.step(ex["en"][:40])
         same += got == ex["out"]
-        print(("ok   " if got == ex["out"] else "DIFF ") + ex["en"] + ("" if got == ex["out"] else
+        bar.say(("ok   " if got == ex["out"] else "DIFF ") + ex["en"] + ("" if got == ex["out"] else
               f"\n     want: {ex['out']}\n     net:  {got}\n     gloss: {translate(model, V, ex['en'], True)}"))
+    bar.close()
     print(f"{same}/{len(s.examples)} examples")
     return 0 if same == len(s.examples) else 1
 
@@ -98,11 +101,13 @@ def cmd_urun(files: list[str]) -> int:
             lines += [c["en"] for c in json.loads(Path(f).read_text())]
         else:
             lines += [x.strip() for x in Path(f).read_text().splitlines() if x.strip()]
-    same = 0
+    same, bar = 0, Bar("comparing", len(lines))
     for line in lines:
         ref, got = render(tr.translate(line)), translate(model, V, line)
+        bar.step(line[:40])
         same += ref == got
-        print(("ok   " if ref == got else "DIFF ") + line + ("" if ref == got else f"\n     rule: {ref}\n     net:  {got}"))
+        bar.say(("ok   " if ref == got else "DIFF ") + line + ("" if ref == got else f"\n     rule: {ref}\n     net:  {got}"))
+    bar.close()
     print(f"{same}/{len(lines)} identical to the Urun rule translator")
     return 0
 

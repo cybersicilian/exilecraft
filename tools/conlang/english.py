@@ -183,41 +183,68 @@ def _strip(low: str, n: int) -> str:
     return base[:-1] if len(base) > 2 and base[-1] == base[-2] else base
 
 
+MULTIPLIERS = {"hundred", "thousand", "dozen", "score"}
+
+
 def english_number(words: list[str]) -> int | None:
-    """'two hundred', 'fifty nine', '59' to a figure; None if they aren't a number."""
+    """'two hundred', 'fifty nine', 'two dozen', '59' to a figure; None if they aren't a number."""
     if len(words) == 1 and words[0].isdigit():
         return int(words[0])
     total, cur = 0, 0
     for w in words:
         w = w.lower()
-        if w in ("and", "a"):
+        if w in ("and", "a", "-"):
             continue
         if w not in NUMBER_WORDS:
             return None
         v = NUMBER_WORDS[w]
-        if v in (100, 1000):
+        if w in MULTIPLIERS:
             cur = max(cur, 1) * v
-            if v == 1000:
+            if w == "thousand":
                 total, cur = total + cur, 0
         else:
             cur += v
     return total + cur
 
 
+def _continues(prev: str, w: str) -> bool:
+    """Does number word `w` carry on the number `prev` ended, as English says them? 'forty' then 'four', 'four'
+    then 'hundred', 'hundred' then anything, 'hundred' then 'thousand'; never 'two' then 'three'."""
+    pv, v = NUMBER_WORDS[prev], NUMBER_WORDS[w]
+    if w in MULTIPLIERS:
+        return prev not in MULTIPLIERS or (prev == "hundred" and w == "thousand")
+    if prev in MULTIPLIERS:
+        return True
+    return 20 <= pv <= 90 and pv % 10 == 0 and 1 <= v <= 9
+
+
 def join_numbers(words: list[Word]) -> list[Word]:
-    """'fifty nine' and 'two hundred' into one figure."""
+    """A run of number words into one figure: 'one hundred and forty-four' is 144, as '144' is."""
     out: list[Word] = []
-    for w in words:
-        if "num" in w.pos and out and "num" in out[-1].pos and w.low != "one":
-            prev = out[-1]
-            v = english_number([prev.low, w.low]) if not prev.low.isdigit() else None
-            if v is not None and prev.value is not None and w.value is not None:
-                prev.value = v if w.low in ("hundred", "thousand") else prev.value + w.value
-                prev.low += " " + w.low
-                continue
-        if w.low == "and" and out and "num" in out[-1].pos and out[-1].value and out[-1].value >= 100:
+    i = 0
+    while i < len(words):
+        w = words[i]
+        if "num" not in w.pos or w.low.isdigit() or w.low not in NUMBER_WORDS:
+            out.append(w)
+            i += 1
             continue
+        run, last, j = [w.low], w.low, i + 1
+        while j < len(words):
+            nxt = words[j]
+            if nxt.low in ("and", "-") and j + 1 < len(words) and words[j + 1].low in NUMBER_WORDS \
+                    and _continues(last, words[j + 1].low) and (nxt.low == "-" or last in MULTIPLIERS):
+                j += 1
+                continue
+            if nxt.low in NUMBER_WORDS and "num" in nxt.pos and _continues(last, nxt.low):
+                run.append(nxt.low)
+                last = nxt.low
+                j += 1
+                continue
+            break
+        w.value = english_number(run)
+        w.low = " ".join(run)
         out.append(w)
+        i = j
     return out
 
 

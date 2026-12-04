@@ -27,6 +27,9 @@ def urun_spec(path: Path = TONGUE) -> Spec:
     lexicon = {s: dict(lx.get(s, {})) for s in ("nouns", "verbs", "adjectives", "adverbs", "pronouns", "determiners",
                                                  "conjunctions")}
     lexicon["prepositions"] = preps
+    for lemma, root in lexicon["nouns"].items():  # Urun's reference: a word that is also a noun keeps its noun
+        if lemma in lexicon["adjectives"]:          # root as an adjective ("the dark wood": mokan)
+            lexicon["adjectives"][lemma] = root
     grammar = {
         "order": "SXOV", "np": ["of", "owner", "num", "N", "adj", "det"], "adposition": "post",
         "case_on": "phrase_end", "verb_group": ["V", "cop", "mod"], "plural_with_count": False,
