@@ -1,5 +1,9 @@
 [← Triage backlog (index)](../triage-backlog.md)
 
+## Moved from HANDOFF.md Triage (2026-12-03, boss deaths)
+
+- Agents (one game slot): [#71](https://github.com/cybersicilian/exilecraft/issues/71) small: `(cd mods/exile-lens && ../../gradlew runClient -PlensTour=redwoods)` after `build.py :exile-wilderness:jar`; done when the tour finds a grove (no "isn't in the overworld's climate map" for the grove and the three other swap biomes), the shots show great and elder trees, and a 7x7 sapling square grows an elder.
+
 ## Moved from HANDOFF.md Triage (2026-12-03, Skald P0)
 
 - Human (Ian): [#1877](https://github.com/cybersicilian/exilecraft/issues/1877) small: look at a wild bee nest in game; done when its four checks hold.
