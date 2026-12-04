@@ -677,6 +677,12 @@
     "Crocodylia",
     "Alligatoridae"
   ],
+  "Calamus": [
+    "Plantae",
+    "Liliopsida",
+    "Arecales",
+    "Arecaceae"
+  ],
   "Callophrys": [
     "Animalia",
     "Insecta",
@@ -4180,6 +4186,12 @@
     "Mammalia",
     "Artiodactyla",
     "Suidae"
+  ],
+  "Swietenia": [
+    "Plantae",
+    "Magnoliopsida",
+    "Sapindales",
+    "Meliaceae"
   ],
   "Syringa": [
     "Plantae",

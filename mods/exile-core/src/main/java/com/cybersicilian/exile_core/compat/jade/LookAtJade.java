@@ -25,6 +25,7 @@ import snownee.jade.api.EntityAccessor;
 import snownee.jade.api.IWailaClientRegistration;
 import snownee.jade.api.IWailaCommonRegistration;
 import snownee.jade.api.IWailaPlugin;
+import snownee.jade.api.JadeIds;
 import snownee.jade.api.StreamServerDataProvider;
 import snownee.jade.api.WailaPlugin;
 
@@ -59,6 +60,8 @@ public final class LookAtJade implements IWailaPlugin {
         registration.registerBlockComponent(LookAtMask.ForBlock.INSTANCE, Block.class);
         registration.registerEntityComponent(LookAtMask.ForEntity.INSTANCE, Entity.class);
         registration.addBeforeRenderCallback(LookAtFit.INSTANCE);
+        // The pack never names its mods to the player (Ian, 2026-12-04): Jade's mod-name line goes, whatever its config says.
+        registration.addTooltipCollectedCallback((box, accessor) -> box.getTooltip().remove(JadeIds.CORE_MOD_NAME));
     }
 
     /** The table lines the looker reads, as bits by line index. */

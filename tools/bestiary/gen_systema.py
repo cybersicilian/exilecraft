@@ -22,6 +22,10 @@ lineage, for the bestiary's tree. Usage:
                                                      entity with a spawn egg, plus (with --log, a pack boot's
                                                      log) every non-MISC entity type the game registered,
                                                      which catches creatures that have no spawn egg
+  python3 tools/bestiary/plant_names.py pack-run/server/mods
+                                                     the same for trees: every sapling, log, leaves and Dynamic Trees
+                                                     branch or seed that would show no Latin name (Ian, 2026-12-04:
+                                                     "Trees need their systema names")
 """
 import csv
 import json
