@@ -8,6 +8,8 @@
 # verb_group: mod cop V
 # plural_with_count: yes
 # plural: -en
+# comparative: -ul
+# superlative: -ulan
 # past: ta+
 # future: sa+
 # negative: na+
@@ -25,6 +27,8 @@
 # join: _
 [nouns]
 king = rhun
+prince = busor
+child = orhor
 hall = dovar
 stone = kel
 oak = tirr
@@ -69,6 +73,12 @@ The king was in the hall. => Vai rhun ni dovar.
 Two kings built the hall. => Ta mak du rhunen dovar.
 The hall of the king stands beside the road. => Ost dovar rhuni par sar.
 We kept his oak. => Ta haz ma tirr ona.
+The king saw the prince's hall. => Ta ved rhun dovar busori.
+The prince saw the kings' halls. => Ta ved busor dovaren rhuneni.
+The child saw the children. => Ta ved orhor orhoren.
+The king was greater. => Vai rhun morul.
+The king built a greater hall. => Ta mak rhun dovar morul.
+The king built the greatest hall. => Ta mak rhun dovar morulan.
 [culture]
 # Authored (#2176): a people of road-builders and carters under a high king. generate = no keeps only these lines.
 environment = forest

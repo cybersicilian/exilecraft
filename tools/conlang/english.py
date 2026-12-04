@@ -85,7 +85,31 @@ ORDINAL_WORDS = {"second": 2, "third": 3, "fourth": 4, "fifth": 5, "sixth": 6, "
                  "ninth": 9, "tenth": 10, "eleventh": 11, "twelfth": 12, "thirteenth": 13, "fourteenth": 14,
                  "fifteenth": 15, "sixteenth": 16, "seventeenth": 17, "eighteenth": 18, "nineteenth": 19,
                  "twentieth": 20, "thirtieth": 30, "fortieth": 40, "fiftieth": 50, "sixtieth": 60, "hundredth": 100}
-TOKEN = re.compile(r"\u0001\d+\u0001|[A-Za-z]+(?:'[A-Za-z]+)?|\d+|[^\sA-Za-z\d]")
+TOKEN = re.compile(r"\u0001\d+\u0001|[A-Za-z]+(?:'[A-Za-z]+|(?<=s)'(?![A-Za-z]))?|\d+|[^\sA-Za-z\d]")  # kings'
+# word forms that are no rule's: a plural, a comparative or superlative is its lemma plus a mark, never a new word
+IRREGULAR_PLURAL = {"children": "child", "men": "man", "women": "woman", "mice": "mouse", "lice": "louse",
+                    "feet": "foot", "teeth": "tooth", "geese": "goose", "oxen": "ox", "dice": "die",
+                    "brethren": "brother", "kine": "cow"}
+IRREGULAR_DEGREE = {"better": ("good", "cmp"), "best": ("good", "sup"), "worse": ("bad", "cmp"),
+                    "worst": ("bad", "sup"), "farther": ("far", "cmp"), "farthest": ("far", "sup"),
+                    "further": ("far", "cmp"), "furthest": ("far", "sup"), "elder": ("old", "cmp"),
+                    "eldest": ("old", "sup"), "lesser": ("little", "cmp"), "least": ("little", "sup")}
+_LEXEMES: set[str] | None = None
+
+
+def lexeme(word: str) -> bool:
+    """Is this an English word (the embedding's vocabulary, embed/nano.npz)? Says which stem an unknown form has:
+    "mightier" is not a word of its own but "mighty" is, while "tower" is one ("tow" + -er is no reading of it)."""
+    global _LEXEMES
+    if _LEXEMES is None:
+        from pathlib import Path
+        f = Path(__file__).resolve().parent / "embed" / "nano.npz"
+        try:
+            import numpy as np
+            _LEXEMES = set(np.load(f)["words"].tolist())
+        except (OSError, KeyError):
+            _LEXEMES = set()
+    return word in _LEXEMES
 
 
 @dataclass
@@ -125,29 +149,81 @@ def classify(text: str, first: bool, known: Known) -> Word:
         w.pos.add("verb"); w.lemma = IRREGULAR_PAST[low]; w.feats |= {"past", "part"}
     if low in IRREGULAR_PART:
         w.pos.add("verb"); w.lemma = IRREGULAR_PART[low]; w.feats.add("part")
+    base = low[:-2] if low.endswith(("'s", "s'")) else low  # the children's, the men's
+    if base in IRREGULAR_PLURAL:
+        w.pos.add("noun"); w.lemma = IRREGULAR_PLURAL[base]; w.feats |= {"pl"} | ({"gen"} if base != low else set())
+        return w
+    if low in IRREGULAR_DEGREE:
+        w.pos.add("adj"); w.lemma, deg = IRREGULAR_DEGREE[low]; w.feats.add(deg)
+        return w
     for sec, tag in (("nouns", "noun"), ("verbs", "verb"), ("adjectives", "adj")):
         if known(sec, low):
             w.pos.add(tag)
     if not (w.pos - {"aux"}) or (w.pos <= {"noun", "verb", "adj"} and "verb" not in w.pos):
         _inflected(w, known)
     if not w.pos:
-        if text[0].isupper():  # a capitalised word nobody knows is a name, even first
+        if text[0].isupper() and not (first and lexeme(low)):  # a capitalised word nobody knows is a name, even
+            # first, unless it opens the sentence and is an English word ("Nothing was old.")
             w.pos.add("name")
             return w
-        if low.endswith("ly"):
-            w.pos.add("adv"); w.lemma = low[:-2]
-        elif low.endswith("ed"):
-            w.pos.add("verb"); w.feats |= {"past", "part"}; w.lemma = _strip(low, 2)
-        elif low.endswith("ing"):
-            w.pos.add("verb"); w.feats.add("ing"); w.lemma = _strip(low, 3)
-        else:
-            w.pos.add("noun")
-            if low.endswith("s") and not low.endswith("ss") and len(low) > 3:
-                w.lemma = low[:-1]; w.feats.add("pl")
+        _unknown(w)
     if text[0].isupper() and not first and "name" not in w.pos and "pron" not in w.pos and low != "i":
         if not any(known(s, low) for s in ("nouns", "verbs", "adjectives")) and w.lemma == low:
             w.pos, w.feats = {"name"}, set()
     return w
+
+
+def _near(a: str, b: str) -> float:
+    """How close two English words are in the embedding (embed/semantics.py), 0 when it is missing."""
+    try:
+        import sys
+        from pathlib import Path
+        sys.path.insert(0, str(Path(__file__).resolve().parent / "embed"))
+        import semantics
+        return semantics.similarity(a, b) if semantics.available() else 0.0
+    except ImportError:
+        return 0.0
+
+
+def _stem(low: str, n: int, *extra: str) -> str:
+    """The English word a form most likely comes from, among its possible stems (-n letters, a doubled consonant
+    undone, an e put back, the extras): the one nearest the form in the embedding ("latest": late, not lat)."""
+    base = low[:-n]
+    cands = [c for c in dict.fromkeys((base, base[:-1] if len(base) > 2 and base[-1] == base[-2] else "",
+                                       base + "e", *extra)) if c and lexeme(c)]
+    return max(cands, key=lambda c: _near(low, c)) if len(cands) > 1 else (cands[0] if cands else "")
+
+
+def _unknown(w: Word) -> None:
+    """A word the language lacks: its lemma and marks from English alone, so it is coined once per lemma
+    ("prince's" is the prince's, "mightier" is mighty's comparative, "nothing" stays a word). A form that is a
+    word of its own ("hunter", "water") is a comparative only when its stem is no verb ("hunting") and the
+    embedding puts the two close ("greater", "older")."""
+    low = w.low
+    if low.endswith("'s") or low.endswith("s'"):
+        w.pos.add("noun"); w.lemma = low[:-2]
+        w.feats |= {"gen"} | ({"pl"} if low.endswith("s'") else set())
+        return
+    if low.endswith("ly") and len(low) > 4:
+        w.pos.add("adv"); w.lemma = _stem(low, 2, low[:-3] + "y") or low[:-2]
+        return
+    for end, feats, tag in (("ied", {"past", "part"}, "verb"), ("ed", {"past", "part"}, "verb"), ("ing", {"ing"}, "verb"),
+                            ("ier", {"cmp"}, "adj"), ("er", {"cmp"}, "adj"), ("iest", {"sup"}, "adj"),
+                            ("est", {"sup"}, "adj")):
+        if not low.endswith(end) or len(low) <= len(end) + 1:
+            continue
+        y = low[:-len(end)] + "y"  # mightier: mighty, before "might"
+        stem = (y if lexeme(y) else _stem(low, len(end))) if end.startswith("i") else _stem(low, len(end))
+        if stem and tag == "adj" and (lexeme(stem + "ing") or (lexeme(low) and _near(low, stem) < 0.5)):
+            continue
+        if stem:
+            w.pos.add(tag); w.lemma = stem; w.feats |= feats
+            return
+    w.pos.add("noun")
+    if low.endswith("s") and not low.endswith("ss") and len(low) > 3:
+        stem = _stem(low, 1) if not low.endswith("es") else (_stem(low, 2) or _stem(low, 1))
+        if stem or not lexeme(low):
+            w.lemma = stem or low[:-1]; w.feats.add("pl")
 
 
 def _inflected(w: Word, known: Known) -> None:
@@ -155,6 +231,8 @@ def _inflected(w: Word, known: Known) -> None:
     tries: list[tuple[str, set[str], str]] = []
     if low.endswith("'s"):
         tries.append((low[:-2], {"gen"}, "noun"))
+    if low.endswith("s'"):
+        tries.append((low[:-2], {"pl", "gen"}, "noun"))
     if low.endswith("ies"):
         tries += [(low[:-3] + "y", {"pl"}, "noun"), (low[:-3] + "y", {"3s"}, "verb")]
     if low.endswith("es"):
@@ -224,6 +302,18 @@ def _continues(prev: str, w: str) -> bool:
     if prev in MULTIPLIERS:
         return True
     return 20 <= pv <= 90 and pv % 10 == 0 and 1 <= v <= 9
+
+
+def join_degree(words: list[Word]) -> list[Word]:
+    """"more mighty", "most mighty": the adjective's comparative or superlative; "more" itself is not said."""
+    out: list[Word] = []
+    for i, w in enumerate(words):
+        nxt = words[i + 1] if i + 1 < len(words) else None
+        if w.low in ("more", "most") and nxt and "adj" in nxt.pos and not nxt.feats & {"cmp", "sup"}:
+            nxt.feats.add("cmp" if w.low == "more" else "sup")
+            continue
+        out.append(w)
+    return out
 
 
 def join_numbers(words: list[Word]) -> list[Word]:

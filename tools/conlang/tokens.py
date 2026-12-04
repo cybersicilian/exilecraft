@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 
 import words as W
 from english import (BE, CLOSED, DEMONSTRATIVE, DO, EVIDENCE, FUTURE, HAVE, JOIN_EXCEPT, MODAL, NEG, PERSON, PLURAL_DET,
-                     POSSESSIVE, REPORT, TIME, TOKEN, Word, classify, join_numbers)
+                     POSSESSIVE, REPORT, TIME, TOKEN, Word, classify, join_degree, join_numbers)
 from spec import SECTIONS, Spec
 
 P = 32       # positions per sentence, the BOS included
@@ -104,10 +104,12 @@ def _sentence(V: Vocab, sent: str, names: list[str]) -> list[Token]:
             ws.append(classify(t, i == 0 or prev in '"“(—-', known))
         else:
             ws.append(Word(t, t, "", {"punct"}))
-    ws = join_numbers(ws)
+    ws = join_degree(join_numbers(ws))
     english = set(V.english)
     toks = [Token(None)]
     for w in ws:
+        if w.pos == {"punct"} and w.low not in ".,!?;:":  # quotes, brackets, "<word>" marks: nothing to say
+            continue
         t = Token(w, w.lemma or w.low)
         low, pos, lx = w.low, w.pos, set()
         t.morph = {f for f in w.feats if f in MORPH} | ({"base"} if low == w.lemma else set())

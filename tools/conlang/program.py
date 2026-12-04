@@ -406,6 +406,7 @@ def decide(L: Layout, V: Vocab) -> list:
     s1.term([("R_n",), ("pron",)], ("rd_pron", 0, 1))
     s1.term([("R_n",), ("demo",), ("!", "pron")], ("rd_pron", 0, 1))
     s1.term([("own",), ("posspron",)], ("rd_pron", 0, 1))
+    s1.term([("own",), ("m_gen",), ("!", "posspron"), ("!", "slotword")], ("rd_noun", 0, 1))  # "the king's hall"
     s1.term([("m_det",), ("demo",)], ("rd_pron", 0, 1))
     for f, dst in (("R_v", "rd_verb"), ("R_ger", "rd_verb"), ("R_adj", "rd_adj"), ("R_adv", "rd_adv")):
         s1.term([(f,), ("!", "slotword")], (dst, 0, 1))
@@ -449,6 +450,7 @@ def decide(L: Layout, V: Vocab) -> list:
         s2.term([("R_n",), ("pron",), ("n_two",)], ("o_du", 0, 1))
     s2.term([("R_n",), ("m_pl",)] + count, ("o_pl", 0, 1))
     s2.term([("R_n",), ("hmPL",), ("!", "m_pl")] + count, ("o_pl", 0, 1))
+    s2.term([("own",), ("m_gen",), ("m_pl",), ("!", "posspron")], ("o_pl", 0, 1))  # "the kings' hall"
     s2.term([("R_n",), ("time",)], ("timehead", 0, 1))
     for f in ("R_adj", "m_det"):
         s2.term([(f,), ("h_isn",), ("h_time",)], ("timehead", 0, 1))
