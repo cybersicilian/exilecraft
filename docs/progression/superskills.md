@@ -62,7 +62,7 @@ sees them.
 | **Collector** | Finds | Rummaging, Looting, Digging |
 |  | Keeping | Hoarding, Curating, Hats, Photography |
 | **Scholar** | Letters | Reading, Linguistics, History |
-|  | Study | Stargazing, Teaching |
+|  | Study | Stargazing, Teaching, Precision |
 | **Socialite** | Market | Trade, Bartering, Middle Management |
 |  | Company | Hosting, Gossip, Carousing, Freeloading |
 |  | Kindness | Gift Giving, Hugging, Undertaking |

@@ -78,6 +78,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.adrenaline.Adrenaline.init(modBus);
         com.cybersicilian.exile_core.skills.Bravery.init(modBus);   // steadies the view in a fight
         com.cybersicilian.exile_core.skills.Senses.init(modBus);   // Navigation and Self Awareness sharpen the HUD
+        com.cybersicilian.exile_core.skills.Precision.init(modBus);   // Precision: how exactly figures read
         com.cybersicilian.exile_core.naming.NameTags.init(modBus);
         com.cybersicilian.exile_core.character.Characters.init(modBus);   // sleepers and character creation (docs/characters.md)
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.character.client.CharacterClient.init(modBus);

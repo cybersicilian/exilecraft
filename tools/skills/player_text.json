@@ -143,7 +143,8 @@
     "social": "any skill XP you earn with a party member near; a tenth of it trains Social",
     "overachiever": "skill XP you earn past level 99 in any other skill",
     "navigation": "travelling with a compass carried or worn",
-    "self_awareness": "being hurt, and running your stamina dry"
+    "self_awareness": "being hurt, and running your stamina dry",
+    "precision": "reading the figures on a card for an item you carry, once a kind a day"
   },
   "stations": {
     "cooking": "kitchen stations",
@@ -206,6 +207,7 @@
   "bonuses": {
     "navigation.distance_found_places": "distance at which found places show on the compass bar",
     "self_awareness.stamina_regained": "stamina regained",
+    "precision.critical_hit_damage": "critical hit damage",
     "social.party_xp": "more skill XP for party members near you",
     "overachiever.legendary_xp": "more XP in Legendary skills",
     "alchemy.brew_strength": "brew strength and duration",

@@ -13,7 +13,6 @@ import com.cybersicilian.exile_core.ledger.LedgerView;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Locale;
 import java.util.Set;
 import java.util.function.Consumer;
 import javax.annotation.Nullable;
@@ -195,7 +194,10 @@ final class SkillPages {
         return Component.literal(text + ": " + b.value());
     }
 
-    private static String num(double v) { return String.format(Locale.ROOT, "%,.0f", v); }
+    /** An XP figure, read at your Precision ("1,200ish" untrained; skills-niche-13.md). */
+    private static String num(double v) {
+        return com.cybersicilian.exile.rules.sense.Figures.read(v, 0, true, com.cybersicilian.exile_core.skills.Senses.precision());
+    }
 
     // ---- One skill: what you know of it -----------------------------------------------------------------------
 
