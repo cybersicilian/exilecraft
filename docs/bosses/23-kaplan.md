@@ -147,8 +147,8 @@ the oldest gap as it goes (60 ticks, plainly). The Last Fall always has its King
 ## Model
 
 **Silhouette:** a hooded giant, stooped, a domed charcoal clamp on his back smoking from three vents, and a bearded
-felling axe nearly as long as he is tall. **38 blocks tall upright, as his colossi are, 33 stooped, 20 across the
-shoulders, 16 deep with the clamp**; the axe is 32 blocks. More than twice the Ender Dragon's length, and grown past his
+felling axe nearly as long as he is tall. **38 blocks tall upright, as his colossi are, 33 stooped, 25 across his
+arms, 18 deep with the clamp**; the axe is 33 blocks. More than twice the Ender Dragon's length, and grown past his
 master's throne.
 
 **GeckoLib** (Ian allows it for bosses, 2026-11-29), because the fight needs what keyframes do badly: three limbs
@@ -157,25 +157,36 @@ the fall, climb, kneel and hang chaining into each other. Boxes only, Box UV. **
 at scale 2**, with the pipeline's 2× skin, so every texel on screen is 1/16 block, as the world's are (vanilla's own
 Giant is a scaled rig). Sizes below are in rig pixels (8 to a block on screen).
 
+**How it is made** (2026-12-04, after Ian rejected the first hand-built rig as plain and blocky): ChatGPT drafted the
+body from the sheet (`tools/textures/boss_drafts/kaplan_chatgpt_build.py`, briefed by `kaplan_model_prompt.txt`, then
+reshaped from a critique of its renders, `kaplan_model_refine_prompt.txt`: sloping hunched shoulders, a peaked hood, a
+long veil, elbows, a narrowed waist, heavier fists), 425
+layered boxes on the bone names, joints and rest turns the game code and the clips key, with its own checks;
+`kaplan_clamp.py` builds the dome and `kaplan_rig.py` the axe and puts the three together. 711 boxes in all.
+
 | Bone | Box (rig px) | Pivot | Notes |
 | --- | --- | --- | --- |
-| root / hips | 100 x 28 x 56 | 0, 136, 0 | Belt with a gilded buckle |
-| thigh L/R, shin L/R, foot L/R | 44 x 56 x 44, 38 x 60 x 38, 46 x 12 x 56 | hips ±38 | Bound in iron at the knee and shin; the thigh's top sunk in the hips, clear of his torso in a blow. Feet 6 x 7 blocks |
-| torso | 124 x 40 x 64 under 156 x 54 x 76 | 0, 150, 0 | Stooped 15° forward. Sling strap across it, a ragged mantle over it, cut back where his arms swing |
-| clamp_base, clamp_mid, clamp_cap | a dome 184 wide, 132 high, 128 deep, in 4, 2 and 2 slabs | torso back (z 54), set level | Earth over a burning stack, wider than his shoulders, turf on its ledges. The three slabs at his shoulders are each a cross of two boxes, the ball's outline, so his arms swing clear of it. **Phase 3 sheds the cap and middle** (the fire shows), **phase 4 the base** |
-| hoop_0 to hoop_2 | four strips round a plain slab | their layer | Iron bands, each a breakable part, going with their layer |
-| vent ×3 | 14 x 18 x 14 | clamp_cap | Embers come from here (smoke to come) |
-| fire (shown from phase 3) | 130 x 48 x 80 and three tongues | clamp | Open flame: the glow layer's main part, and phase 4's weak spot |
-| upper arm L/R, forearm L/R, hand L/R | 38 x 60 x 38, 42 x 58 x 42, 44 x 38 x 44 | shoulders ±98 | Hanging to his knees, as the sheet's; hands 5.5 blocks; the left hand works alone from phase 2 |
-| hood, hood_peak | 56 x 52 x 56, 26 x 14 x 34 | 0, 238, -14 | Its peak reaches the cages' height; a ragged veil hangs under the mask |
-| mask | 38 x 28 x 2 | hood front | Eye slits and a breath vent; breakable, showing his face |
-| face (hidden until the mask breaks) | 36 x 26 x 2 | hood front | Soot and ember eyes |
-| axe (the haft) | 12 x 256 x 12 | right hand | Oak, iron-shod and banded; its edge glows |
-| axe_head, axe_beard | 82 x 70 x 8, 42 x 32 x 8 | haft foot | The beard hooks, and breaks |
+| root / hips | 100 x 17 x 50, belt 108 x 14 | 0, 136, 0 | Riveted leather belt, a gilded buckle; a tunic skirt of 14 ragged panels and hem rags (a spring) |
+| thigh L/R, shin L/R, foot L/R | 50 x 60 x 46, 46 x 59 x 46, 48 x 13 x 52 | hips ±38 | Iron bands at the knee and shin, leather wraps at the ankle. Bare charred feet, three toes each with a talon tapering in four steps to the floor |
+| torso | 104 x 33 x 52 under 120 x 41 x 72 | 0, 150, 0 | Stooped 15° forward. A sling strap from his left shoulder to his right hip, a grey rag mantle and cowl over it |
+| clamp_base, clamp_mid, clamp_cap | the back of a ball 212 across, 152 high, 72 deep, in 12 stepped slabs | torso pivot, set level, its face at z 14 | Packed earth over the burning stack, turf on its ledges, glowing seams, soot clods; each slab's right half wears the left's skin. **Phase 3 sheds the cap and middle** (the fire shows), **phase 4 the base** |
+| hoop_0 to hoop_2 | 8 high, 4 proud, round every face of a slab, rivets every 14 | their layer | Iron bands, each a breakable part, going with their layer |
+| vent ×3 | 14 x 18 x 14 | clamp_cap | Smoke and cinders come from here, the smoke his phase's colour |
+| fire (shown from phase 3) | 84 x 40 x 54, three tongues, six billets | clamp | Open flame: the glow layer's main part, and phase 4's weak spot |
+| upper arm L/R, forearm L/R, hand L/R | 40 x 50 x 40, 44 x 52 x 44, 46 x 24 x 40 | shoulders ±80, 222 | Pauldrons and rag capes (springs), leather wrist wraps. Bare charred hands, four fingers and a thumb, each with a claw tapering in four steps and hooking back to the palm; the right fist curled on the haft |
+| hood | 64 x 60 x 60 with brim and peak | 0, 204, -16 | Sunk between his shoulders; the cowl's rags round it, the fire cage on its chain at the brim's left corner |
+| mask | 44 x 34 x 2 | hood | Two ember eye slits and a three-bar vent; breakable, showing his face; a ragged veil hangs under it |
+| face (hidden until the mask breaks) | 44 x 34 x 2 | hood | Ash, with ember eyes |
+| axe (the haft) | 12 x 264 x 12 | root (held, not hung: see Animations) | Oak, iron-shod and banded, a leather wrap where his left fist holds its foot; its edge glows |
+| axe_head, axe_beard | eye 18 x 32 x 20, bit to 54 tall, beard 7 x 22 x 24 | haft | The beard hooks, and breaks. The Felling Stroke's edge bites 33 blocks ahead, at the lane's far end (`kaplan_clips.STRIKE`) |
 
 Each wearing zone gets the pipeline's `<zone>_crack1`, `_crack2` and `_stump` bones. **Texture** 1024 x 1024 rig sheet,
-painted as a 2048 x 2048 HD skin, with its `_glowmask` and `_cracks`. **Palette**, the Core's look: soot black,
-charcoal grey, clay red-brown (#7A3E22), iron (#5A5F66), oak (#8B6A3E), ember (#FF7A1A). **Glow**
+painted as a 2048 x 2048 HD skin, with its `_glowmask` and `_cracks`. **Built of blocks**, as the sheet draws him (Ian,
+2026-12-04: "the textures don't look very minecraft"): every face is cut into one-block squares on the model's own
+grid, each its own shade of the ramp, the swatch's pattern calm inside them (`skin.blocks`, a look's `"cells": 8`), and
+kept plain: no rust specks or stitched outlines. Cloth, rags, leather, hide, claws, clay and earth come from
+ChatGPT's second swatch sheet (`tools/textures/boss_drafts/material_swatches_2_raw.png`).
+**Palette**, the Core's look: soot black, charcoal grey, clay red-brown (#7A3E22), iron (#5A5F66), oak (#8B6A3E), ember (#FF7A1A). **Glow**
 (`AutoGlowingGeoLayer`): the clamp's seams, the mask's eyes and vent, the vents, the axe's edge when raised, wounds,
 and the whole fire bone in phase 4. He is flesh under the soot, so his legs and hands wound rather than crack, and
 **his wounds weep embers**, not blood.
@@ -199,6 +210,18 @@ and the whole fire bone in phase 4. He is flesh under the soot, so his legs and 
 The action controllers are three, one per actor (axe, hand, clamp), over a move controller (idle, walk, plant), so the
 hand can close on a player while the axe draws back. Their transitions are 0 and cuts are smoothed by `CutBlend`
 (README, step 6).
+
+**The axe is held, not hung** (Ian, 2026-12-04: "It should hold the ax properly, and be dynamic and fluid"). The axe
+is a child of his root, not of a hand, and every clip animates it as itself: its path is keyed in sweeping arcs about
+the point between his shoulders, or it stands where it was planted or bitten, and each hand on it is solved every frame
+(`tools/textures/geo_grip.py`, damped least squares over shoulder, elbow and wrist) so the fist closes round the haft,
+the haft running through the hollow of its curled fingers, then baked to one key a frame for the springs to play over.
+He chops right-handed: his left fist holds the haft's foot and his right slides along above it, high at the ready, down
+to his left as the axe comes over. A one-handed carry (the Fall, the Climb, his death) goes the other way: the arm is
+keyed and the axe rides in the fist. His arms are 134 px from shoulder to fist with 160 between the shoulders, so both
+fists meet the haft only near his middle: the stroke is raised high before his face (behind his head is the clamp) and
+lands with his fists at his chest, lunged in, the haft 26 degrees below level. The clipping pass leaves these clips as
+solved (`bosses.UNCLIP_SKIP`).
 
 | Name | Trigger | Ticks | What moves |
 | --- | --- | --- | --- |
@@ -484,14 +507,16 @@ scale 2 with a culling box that holds the axe's reach, so he doesn't vanish at t
 
 **Built, the look's first slice (2026-12-03, #2067):** the sheet at 38 blocks; `tools/textures/boss_drafts/kaplan_rig.py`
 (the rig, materials, springs and effects) and `kaplan_clips.py` (idle, walk, plant, fell, axe_stuck, axe_wrench, kneel,
-rise, low and haul each side, fall, climb, death, timed to the server's ticks; the Felling Stroke's edge lands 31
-blocks out, under a block into the deck, and stays there while he hauls, solved with `geo_rig.point`; the blows
-touch nothing of his own, so the clipping pass leaves the bite where it is); his skin, glowmask and cracks in Exile
+rise, low and haul each side, fall, climb, death, timed to the server's ticks, the axe held as above since 2026-12-04;
+the Felling Stroke's edge lands 33 blocks out, under a block into the deck, and stays there while he hauls and wrenches
+it free); his skin, glowmask and cracks in Exile
 Frontier's assets by `bosses.py`. In Exile Frontier: `KaplanGeoModel` (the clamp shed by phase, and on his feet each
 leg solved in two bones to where `KaplanStride` has its foot, the hips lowered for a wide straddle) and `KaplanBody`
 (a "move" controller by mode and an "action" controller cued by entity events 70 to 74 and his death). The stand-in
-renderer is gone. Not yet seen in a client. Still to come: his parts (`KaplanParts`), the hand and clamp clips
-(events 75 to 96) and the smokes.
+renderer is gone. Not yet seen in a client. His smokes, coal, cinders and ash (2026-12-04): the vents breathe smoke
+on his out-breaths and steps, white in the clips and his phase's colour as it is thrown (`KaplanEntity.fxSwap`, through
+Exile Frontier's `FxSwap`); cinders stream off the edge as it comes down. Still to come: his parts (`KaplanParts`), the
+hand and clamp clips (events 75 to 96) and Flared's brown-black smoke.
 
 **The fight (Exile Frontier, `boss/kaplan/`, [#1942](https://github.com/cybersicilian/exilecraft/issues/1942)), split
 in small classes:**

@@ -18,7 +18,8 @@ import software.bernie.geckolib.model.DefaultedEntityGeoModel;
  *
  * <p>On his feet his clips key no legs: each foot stands where the server's stride has it ({@link KaplanEntity#feet()},
  * along the Span whichever way he faces). A leg is solved in two bones to its foot, splayed out to it sideways, and a
- * foot moving between bays is lifted. A straddle wider than his legs reach lowers his hips until they do.
+ * foot moving between bays is lifted. A straddle wider than his legs reach lowers his hips until they do. The legs reach
+ * from wherever the clip has put his hips (a gathering dip, the lunge after a blow), so his feet stay on the deck.
  */
 public class KaplanGeoModel extends DefaultedEntityGeoModel<KaplanEntity> {
     /** Rig pixels a block on screen. */
@@ -74,6 +75,11 @@ public class KaplanGeoModel extends DefaultedEntityGeoModel<KaplanEntity> {
             left[f] = (dx * cos + dz * sin) * PX;
             ahead[f] = (-dx * sin + dz * cos) * PX;
         }
+        // The clip's own move of his hips (file axes: y up, -z ahead), which the legs reach from.
+        float hipsUp = getBone("hips").map(b -> b.getPosY()).orElse(0.0F);
+        float hipsAhead = -getBone("hips").map(b -> b.getPosZ()).orElse(0.0F);
+        for (int f = 0; f < 2; f++) ahead[f] -= hipsAhead;
+        float hip = HIP + hipsUp;
         int leftFoot = left[0] >= left[1] ? 0 : 1;
         float drop = 0.0F;
         float[] lift = {s[4 + leftFoot] * LIFT, s[5 - leftFoot] * LIFT};
@@ -83,9 +89,9 @@ public class KaplanGeoModel extends DefaultedEntityGeoModel<KaplanEntity> {
             float most = (THIGH + SHIN) * STRETCH;
             float reachable = most * most - ahead[f] * ahead[f] - side * side;
             float high = reachable > 0 ? Mth.sqrt(reachable) : 0.0F;
-            drop = Math.max(drop, HIP - ANKLE - lift[leg] - high);
+            drop = Math.max(drop, hip - ANKLE - lift[leg] - high);
         }
-        float hipY = HIP - Math.max(0.0F, drop);
+        float hipY = hip - Math.max(0.0F, drop);
         float lower = Math.max(0.0F, drop);
         getBone("root").ifPresent(b -> b.setPosY(-lower));
         for (int leg = 0; leg < 2; leg++) {

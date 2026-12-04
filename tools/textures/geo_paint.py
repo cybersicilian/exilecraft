@@ -170,7 +170,10 @@ def paint(geo: dict, materials: dict, k: int, start: int = 256,
     for n, ((bone, i, cube), (u, v), (w, h, d)) in enumerate(zip(found, uv, dims)):
         cube["uv"] = [u / k if u % k else u // k, v / k if v % k else v // k]
         if n not in share:
-            skin.cube(f"{bone}#{i}", (u, v, w, h, d), look(bone, parents, materials))  # in texels
+            spec = look(bone, parents, materials)
+            if spec.get("cells"):  # built of blocks: the painter lines its squares up on the model's grid
+                spec = {**spec, "origin": cube["origin"], "size": cube["size"]}
+            skin.cube(f"{bone}#{i}", (u, v, w, h, d), spec)  # in texels
     base, glow = skin.images()
     hollow(geo, materials, parents, base, glow, k)
     if sheets is not None:

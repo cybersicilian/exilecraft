@@ -2,6 +2,7 @@ package com.cybersicilian.exile_frontier.client;
 
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.boss.BossFx;
+import com.cybersicilian.exile_frontier.boss.fx.FxSwap;
 import com.mojang.brigadier.StringReader;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import java.util.HashMap;
@@ -77,7 +78,9 @@ public final class BossFxClient {
         ParticleKeyframeData data = event.getKeyframeData();
         ClientLevel level = Minecraft.getInstance().level;
         if (level == null || !(event.getAnimatable() instanceof Entity entity) || late(event)) return;
-        ParticleOptions particle = PARTICLES.computeIfAbsent(data.getEffect(), e -> read(e, level)).orElse(null);
+        String effect = entity instanceof FxSwap swap ? swap.fxSwap(data.getEffect()) : data.getEffect();
+        if (effect == null) return;
+        ParticleOptions particle = PARTICLES.computeIfAbsent(effect, e -> read(e, level)).orElse(null);
         Spec spec = SPECS.computeIfAbsent(data.script(), Spec::parse);
         Matrix4f bone = particle == null ? null : drawn(entity, data.getLocator());
         if (bone == null) return;

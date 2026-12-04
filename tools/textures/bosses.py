@@ -123,6 +123,9 @@ CRACKS["kaplan"] = {"zones": ["clamp", "hoop_0", "hoop_1", "hoop_2", "mask", "ax
 HIDDEN: dict[str, list[str]] = {}
 # model: clips the self-collision pass leaves as drafted, where parts are meant to pass through (say why on the line).
 UNCLIP_SKIP: dict[str, set[str]] = {}
+# Kaplan's fists are solved onto his axe each frame (geo_grip): turning an arm clear would pull a fist off the haft.
+UNCLIP_SKIP["kaplan"] = {"idle", "walk", "plant", "fell", "axe_stuck", "axe_wrench", "kneel", "rise", "low_left",
+                         "low_right", "haul_left", "haul_right", "fall", "climb", "death"}
 # ``--only BOSS``: write just these bosses, so one boss's session never writes another's half-done drafts.
 ONLY: list[str] = []
 # ``--model NAME``: write just these models (a boss's projectile), leaving the rest of their boss's outputs alone.

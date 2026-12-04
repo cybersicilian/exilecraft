@@ -3,6 +3,7 @@ package com.cybersicilian.exile_frontier.boss.kaplan;
 import com.cybersicilian.exile_frontier.boss.FrontierBoss;
 import com.cybersicilian.exile_frontier.boss.GroundTell;
 import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
+import com.cybersicilian.exile_frontier.boss.fx.FxSwap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -50,10 +51,12 @@ import java.util.Comparator;
  * the ash hoist, the adds and the scenes come in later slices. His look (#2067) is a GeckoLib model drawn at scale 2,
  * its clips cued by {@link KaplanBody}.
  */
-public class KaplanEntity extends FrontierBoss implements GeoEntity {
+public class KaplanEntity extends FrontierBoss implements GeoEntity, FxSwap {
     public static final float WIDTH = 10.0F;
     public static final float HEIGHT = 38.0F;
     static final BossParticles.Set FX = BossParticles.of("kaplan");
+    /** The smoke his clips puff from the clamp's vents, recoloured by phase as it is thrown ({@link #fxSwap}). */
+    private static final String SMOKE = "exile_frontier:kaplan/smoke_white";
 
     public enum Mode { KNEEL, STAND, LOW, HAUL, FALLEN, CLIMB }
 
@@ -553,6 +556,21 @@ public class KaplanEntity extends FrontierBoss implements GeoEntity {
     public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
         super.onSyncedDataUpdated(key);
         if (MODE.equals(key) && level().isClientSide) KaplanBody.moded(this, mode());
+    }
+
+    /**
+     * Smoke is the phase (docs/bosses/23-kaplan.md): white while the stack still steams, yellow as the burn draws hot,
+     * thin blue when it is nearly done, none once the clamp is gone and the fire open.
+     */
+    @Override
+    public @Nullable String fxSwap(String effect) {
+        if (!effect.equals(SMOKE)) return effect;
+        return switch (phase()) {
+            case 1 -> effect;
+            case 2 -> "exile_frontier:kaplan/smoke_yellow";
+            case 3 -> "exile_frontier:kaplan/smoke_blue";
+            default -> null;
+        };
     }
 
     @Override

@@ -20,8 +20,8 @@ Finishes: rust, soot, verdigris, chipped / primer (enamel flaked to engine bronz
 (degree marks down a fine hoop); cracks (molten, glowing); lightning (Resonance forks,
 glowing); grille (molten bars on the front); stitching (a tar seam inside the edge); frost (glass sparkle, glowing);
 stripe (a checked enamel band, glowing); casing / dark_casing (Create's casings: a frame a model pixel wide in the
-body's metal round a panel of light or dark planks, on the sides and underside); glow (the whole box glows); clear
-(see-through glass: draw with a translucent render type); gel / dense (see-through slime and its darker,
+body's metal round a panel of light or dark planks, on the sides and underside); glow (the whole box glows); hot (the ramp's top shades: white heat on ember);
+clear (see-through glass: draw with a translucent render type); gel / dense (see-through slime and its darker,
 near-opaque rind, likewise translucent; with layered, one calm shade a face, for a body of stepped layers); worn (bright
 worn edges, on by default for metals).
 And heat: the metal's own glow as it heats, painted on a heat sheet of its own (``heat_image``, ``<model>_heat.png``)
@@ -57,8 +57,37 @@ SWATCH = {"brass": "gilt_brass", "gold": "gilt_brass", "bellbronze": "bell_bronz
           "blackened_iron": "blackened_iron", "iron": "riveted_iron", "cast_iron": "cast_iron", "slag": "slag_crust",
           "cobalt": "cobalt_enamel", "linen": "canvas", "glass": "storm_glass", "storm_cloud": "thundercloud",
           "ember": "ember", "resonance": "star_light", "verdigris": "verdigris"}
+# Kaplan's cloth, rags, leather, earth, skin, claws, mask and hood (the second swatch sheet, #2067).
+SWATCH.update({"soot_cloth": "soot_wool", "soot_rag": "frayed_rag", "collier_leather": "worn_leather",
+               "peat": "packed_earth", "char_hide": "charred_skin", "horn": "claw_horn", "fired_clay": "fired_clay",
+               "deepslate": "felted_wool"})
 LIFT = {"top": 0.10, "bottom": -0.24, "north": 0.0, "east": -0.03, "west": -0.07, "south": -0.10}
 UPRIGHT = ("north", "east", "west", "south")
+
+
+# A look with "cells": N is built of blocks, as the world is (Ian, 2026-12-04, of Kaplan: "the textures don't look very
+# minecraft"): every face is cut into N x N model-pixel squares on the model's own grid, so the squares line up from
+# box to box, and each square takes its own shade of the ramp, like a wall of blocks; the swatch's pattern goes calm
+# inside them. N = 8 is one block on screen for a model drawn at scale 2.
+BLOCK_SHADES = np.array([-0.14, -0.07, 0.0, 0.0, 0.07, 0.14])
+BLOCK_CALM = 0.35
+
+
+def blocks(side: str, origin, size, cell: float, hm: int, wm: int) -> np.ndarray:
+    """Each model pixel's block shade on one face of a cube at ``origin`` of ``size`` (model pixels): the face's
+    columns and rows mapped to the model's axes the way box UV lays them out, cut into ``cell`` squares, each square's
+    shade picked by a hash of where it is (and which plane it lies in), so a block keeps its shade on every box."""
+    (ox, oy, oz), (sx, sy, sz) = origin, size
+    i, j = np.arange(wm) + 0.5, np.arange(hm) + 0.5
+    a, b, n = {"north": (ox + i, oy + sy - j, oz), "south": (-(ox + sx) + i, oy + sy - j, oz + sz),
+               "east": (-(oz + sz) + i, oy + sy - j, ox), "west": (oz + i, oy + sy - j, ox + sx),
+               "top": (ox + i, oz + j, oy + sy), "bottom": (ox + i, oz + j, oy)}[side]
+    ca = np.floor(a / cell).astype(np.int64)[None, :]
+    cb = np.floor(b / cell).astype(np.int64)[:, None]
+    cn = int(np.floor(n / cell)) + {"north": 1, "south": 2, "east": 3, "west": 4, "top": 5, "bottom": 6}[side] * 7919
+    hsh = (ca * 73856093) ^ (cb * 19349663) ^ (cn * 83492791)
+    hsh = (hsh ^ (hsh >> 13)) * 1274126177
+    return BLOCK_SHADES[(hsh ^ (hsh >> 16)) % len(BLOCK_SHADES)]
 
 
 def smoothstep(a: float, b: float, x: np.ndarray) -> np.ndarray:
@@ -139,14 +168,16 @@ class Skin:
         if material in METALS and "matte" not in finish:
             finish.add("worn")
         glows = material in GLOWING or "glow" in finish
+        cell = spec.get("cells")
         for side, (x, y, w, h) in regions(box).items():
             if w <= 0 or h <= 0:
                 continue
             rng = np.random.default_rng(seed(key + side))
-            self.face(side, x, y, w, h, material, finish, glows, rng)
+            grid = blocks(side, spec["origin"], spec["size"], cell, -(-h // self.k), -(-w // self.k)) if cell else None
+            self.face(side, x, y, w, h, material, finish, glows, rng, grid)
 
     def face(self, side: str, x: int, y: int, w: int, h: int, material: str, finish: set[str], glows: bool,
-             rng: np.random.Generator) -> None:
+             rng: np.random.Generator, grid: np.ndarray | None = None) -> None:
         """One face, w x h texels at (x, y). Its body is shaded a model pixel at a time (K x K texels share a shade),
         so a face reads as a few calm clusters; only its rims, rivets, cracks and seams use single texels."""
         k = self.k
@@ -154,9 +185,11 @@ class Skin:
         mj, mi = np.mgrid[0:hm, 0:wm]
         u, v = (mi + 0.5) / wm, (mj + 0.5) / hm
         upright = side in UPRIGHT
-        tone = np.full((hm, wm), BASE.get(material, 0.5) + LIFT[side])
+        tone = np.full((hm, wm), BASE.get(material, 0.5) + LIFT[side] + (0.32 if "hot" in finish else 0.0))
         tone += (0.12 if upright else 0.04) * (0.5 - v) + 0.04 * (0.5 - u)
-        tone += self.detail(material, hm, wm, rng) * CALM.get(material, 1.0)
+        tone += self.detail(material, hm, wm, rng) * CALM.get(material, 1.0) * (1.0 if grid is None else BLOCK_CALM)
+        if grid is not None:
+            tone += grid
         if "dense" in finish:
             tone -= 0.15  # gel's rind: a deeper shade of the same slime
         if upright:
