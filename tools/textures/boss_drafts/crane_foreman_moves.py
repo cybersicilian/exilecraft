@@ -4,7 +4,7 @@
 Ticks are the plan's (a clip is ticks / 20 seconds); ``marks`` are the server's timings on the clip's frames.
 Signs (``geo_preview.rot``): a boom section's -x raises it (its front up), +x lowers it; +y swings a boom's front
 toward -x; the slew's +y turns the upper works the same way; an outrigger's tube moves -y to telescope out (the
-chassis then rises by as much); a bucket jaw opens with z +40 on the l (+x) side and -40 on the r.
+chassis then rises by as much; ``legs`` splits that reach between the ram and the tube); a bucket jaw opens with z +40 on the l (+x) side and -40 on the r.
 
 The move controller's loops are ``idle`` and ``crawl`` (phase one), ``idle_tall`` and ``stride`` (phase two, standing
 on the telescoped outriggers: the root up ``STAND``, every tube out as far); the action clips key only the booms,
@@ -21,6 +21,8 @@ from geo_spine import layer
 
 STEP = 0.05
 STAND = 112.0  # how far phase two's tubes telescope out, and the chassis rises
+RAM_OUT = 56.0  # how far an outrigger's ram runs out before its tube follows (crane_foreman_rig.RAM)
+RAM_UP = 6.0  # how far it draws up past rest before its pad meets the tube
 PAIRS = (("fl", "br"), ("fr", "bl"))
 
 
@@ -60,8 +62,9 @@ def breathe(t: float, period: float) -> dict:
     return out
 
 
-def gait(t: float, period: float, lift: float, swing: float) -> dict:
-    """Outriggers lifted and set down in diagonal pairs, crab-like: each pair steps in its half of the cycle."""
+def gait(t: float, period: float, lift: float, swing: float, raise_: float = 8.0) -> dict:
+    """Outriggers lifted and set down in diagonal pairs, crab-like: each pair steps in its half of the cycle. A step
+    raises the beam ``raise_`` degrees and draws the leg up ``lift`` px (only standing: squat, the ram has no room)."""
     out = {}
     for k, pair in enumerate(PAIRS):
         u = ((t / period) - 0.5 * k) % 1.0
@@ -69,8 +72,8 @@ def gait(t: float, period: float, lift: float, swing: float) -> dict:
         fwd = math.cos(2 * math.pi * u)
         for c in pair:
             sx, sz = CORNERS[c]
-            out[f"outrigger_{c}"] = turn(-8 * up, swing * fwd * sx * sz)
-            out[f"outrigger_{c}_jack"] = turn(8 * up)
+            out[f"outrigger_{c}"] = turn(-raise_ * up, swing * fwd * sx * sz)
+            out[f"outrigger_{c}_jack"] = turn(raise_ * up)
             out[f"outrigger_{c}_tube"] = turn(move=(0, lift * up, 0))
     out["chassis"] = turn(1.2 * wave(t, period / 2), 0, 1.5 * wave(t, period, 0.5))
     return out
@@ -84,7 +87,7 @@ def idle(t):
 
 
 def crawl(t):
-    return layer(gait(t, 2.0, 18, 9), breathe(t, 2.0), lamp(14 * wave(t, 2.0), -4), flame(1 + 0.25 * wave(t, 0.3)))
+    return layer(gait(t, 2.0, 0, 9, 19), breathe(t, 2.0), lamp(14 * wave(t, 2.0), -4), flame(1 + 0.25 * wave(t, 0.3)))
 
 
 def idle_tall(t):
@@ -129,8 +132,8 @@ def ball_swing(t):
 def two_hand(t):
     """The lamp flashes twice and the bucket and torch draw back together, then cross in front (30 + 10 ticks)."""
     wind, strike = ramp(t, 0.1, 1.4), ramp(t, 1.5, 1.85)
-    return layer(boom("bucket", 24 * wind - 50 * strike, 20 * wind - 60 * strike, -30 * wind + 60 * strike),
-                 boom("torch", 24 * wind - 50 * strike, 20 * wind - 60 * strike, 30 * wind - 60 * strike),
+    return layer(boom("bucket", 24 * wind - 50 * strike, 20 * wind - 60 * strike, -30 * wind + 48 * strike),
+                 boom("torch", 24 * wind - 50 * strike, 20 * wind - 60 * strike, 30 * wind - 48 * strike),
                  jaws(wind * (1 - ramp(t, 1.8, 1.9))), flame(1 + 2 * wind),
                  lamp(0, -14 * wind, 1 + 0.6 * (blip(t, 0.3, 0.06) + blip(t, 0.7, 0.06))))
 
@@ -138,7 +141,7 @@ def two_hand(t):
 def knot_pose(t: float, u: float) -> dict:
     """Bucket and torch booms locked across each other in front, straining; the hoses swell bare."""
     shake = u * (2.0 * math.sin(47 * t) + 1.2 * math.sin(31 * t + 1))
-    out = layer(boom("bucket", -26 * u, -60 * u, 34 * u + shake), boom("torch", -26 * u, -60 * u, -34 * u - shake),
+    out = layer(boom("bucket", -26 * u, -60 * u, 2 * u + shake), boom("torch", -26 * u, -60 * u, -2 * u - shake),
                 {"slew": turn(0, 0.8 * shake)}, {"chassis": turn(0.5 * shake, 0, 0.6 * shake)})
     for name in ("bucket", "torch"):
         out = layer(out, {f"hose_{name}": turn(move=(0, 3 * u, 0), scale=[1 + 0.35 * u] * 3),
@@ -213,7 +216,7 @@ def summon(t):
         u = unfold[k]
         out[f"outrigger_{c}"] = turn(30 * (1 - u), -45 * (1 - u) * sx * sz)
         out[f"outrigger_{c}_jack"] = turn(-30 * (1 - u))
-        out[f"outrigger_{c}_tube"] = turn(move=(0, 40 * (1 - u), 0))
+        out[f"outrigger_{c}_tube"] = turn(move=(0, RAM_UP * (1 - u), 0))
     out = layer(out, {"root": turn(move=(0, -30 * (1 - ramp(t, 0.6, 2.0)), 0))})
     for k, name in enumerate(HEADS):
         u = ramp(t, 2.0 + 0.4 * k, 2.6 + 0.4 * k)
@@ -254,10 +257,26 @@ MARKS = {"bucket_scoop": [(1.2, "the bucket bites: a hole and a heap")], "torch_
          "slew": [(1.5, "the turn begins"), (3.4, "a full turn")], "summon": [(5.0, "awake")]}
 
 
+def legs(pose: dict) -> dict:
+    """The clips key each outrigger's whole reach on its ``_tube`` (-y out); this splits it between its two stages,
+    the ram running out (or drawn up into the tube, ``RAM_UP`` at most) first and the tube following past ``RAM_OUT``,
+    so neither leaves the one above it."""
+    pose = dict(pose)
+    for c in CORNERS:
+        v = pose.get(f"outrigger_{c}_tube")
+        if not v or "position" not in v:
+            continue
+        x, y, z = v["position"]
+        ram = min(max(y, -RAM_OUT), RAM_UP)
+        pose[f"outrigger_{c}_tube"] = {**v, "position": [x, round(y - ram, 3), z]}
+        pose[f"outrigger_{c}_ram"] = {"rotation": [0, 0, 0], "position": [0, round(ram, 3), 0]}
+    return pose
+
+
 def clips(geo: dict) -> dict:
     out = {}
     for name, (length, loop, pose) in CLIPS.items():
-        clip = sampled(length, STEP, pose, loop=loop)
+        clip = sampled(length, STEP, lambda t, p=pose: legs(p(t)), loop=loop)
         if name in MARKS:
             clip["marks"] = [{"t": t, "note": note} for t, note in MARKS[name]]
         if name in ("idle", "crawl", "summon"):
@@ -269,7 +288,7 @@ def clips(geo: dict) -> dict:
 def choreo(geo: dict) -> dict:
     return {"model": "crane_foreman", "fps": 20,
             "hangs": {"ball_chain": {"damping": 0.7, "limit": 75, "floor": 1.0, "soften": 0.1},
-                      "hook_cable_0": {"damping": 1.0, "limit": 60, "floor": 1.0}},
+                      "hook_cable_0": {"damping": 1.0, "limit": 40, "floor": 1.0, "grip": 40}},
             "steady": {"head_bucket": {"weight": [1, 0, 1], "to": "slew"}},
             "springs": {"foreman_whistle": {"driver": "mast", "stiffness": 90, "damping": 6, "gain": 0.12, "limit": 14,
                                             "axes": [1, 0, 1]}},

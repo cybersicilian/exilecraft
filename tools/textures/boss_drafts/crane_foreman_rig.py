@@ -12,8 +12,9 @@ beast, each ending in its own tool in its own enamel, and a brass mast in the mi
 
 - ``root`` > ``chassis`` (the hull, rivet strips, the rear counterweight), ``furnace`` (the belly grate, glowing once
   ``furnace_shutter_l`` / ``_r`` swing open) and the four outriggers ``outrigger_<c>`` (fl, fr, bl, br): the beam,
-  set out on the diagonal and up from the hull's corner; ``_jack`` the sleeve at its knee, hanging plumb;
-  ``_tube`` the inner tube that telescopes out of it (-y; phase two stands on it) and ``_pad`` its foot.
+  set out on the diagonal and up from the hull's corner; ``_jack`` the jack's cylinder at its knee, hanging plumb;
+  ``_tube`` the tube that telescopes out of it and ``_ram`` the ram out of that (-y, two stages; phase two stands on
+  them) and ``_pad`` its foot.
 - ``slew`` (turns about y on the deck): the ring, the shoulder housings and ``mast`` (the brass lattice) with
   ``head_foreman`` on top: the helm, ``foreman_lamp`` (amber, glowing) and ``foreman_whistle``.
 - four booms, ``boom_<h>_0`` from its shoulder (rest-turned up and out) and ``boom_<h>_1`` from the elbow (folded
@@ -45,15 +46,17 @@ CORNERS = {"fl": (1, -1), "fr": (-1, -1), "bl": (1, 1), "br": (-1, 1)}
 HIP = (56.0, 64.0, 64.0)
 BEAM = 96.0
 BEAM_UP = 25.0  # degrees the outrigger beams rise from the hull
-TUBE = 128.0
+JACK = (-30.0, 34.0)  # the jack's cylinder, below and above the knee
+RAM = 80.0  # the inner ram's length: it runs out first, then the tube (crane_foreman_moves.RAM_OUT)
 # head: shoulder (x, z) on the slew and the boom's rest yaw (+y turns its front toward -x).
-HEADS = {"bucket": ((34.0, -30.0), -32.0), "torch": ((-34.0, -30.0), 32.0),
-         "hook": ((34.0, 30.0), -128.0), "ball": ((-34.0, 30.0), 128.0)}
+# Fore and aft, so a hanging head clears the diagonal outriggers by its own half-width (the ball 26, the bucket 31).
+HEADS = {"bucket": ((34.0, -30.0), 0.0), "torch": ((-34.0, -30.0), 0.0),
+         "hook": ((34.0, 30.0), -165.0), "ball": ((-34.0, 30.0), 165.0)}
 L0, L1 = 96.0, 80.0  # the boom sections
 RAISE, FOLD = -58.0, 112.0  # boom_0's rest pitch (up) and boom_1's against it (folding forward and down)
 HANG = RAISE + FOLD  # the forearm's pitch at rest: what a hanging head undoes
 CABLE = 4
-CABLE_LINK = 16.0
+CABLE_LINK = 12.0  # the hook hangs a block clear of the ground, so the floor never kicks its swing
 SIDES = {"l": 1, "r": -1}
 
 
@@ -82,14 +85,19 @@ def chassis() -> list[dict]:
                 cube((hip[0], hip[1], hip[2] - 4), (26, 26, 12))]  # the hip's housing
         out.append(bone(f"outrigger_{c}", "chassis", hip, beam, rotation=(-BEAM_UP, yaw, 0)))
         k = (hip[0], hip[1], hip[2] - BEAM)  # the knee, in the beam's own (unturned) frame
-        sleeve = [cube((k[0], k[1] - 6, k[2]), (24, 40, 24)), cube((k[0], k[1] + 16, k[2]), (28, 4, 28))]
+        lo, hi = JACK
+        sleeve = [cube((k[0], k[1] + (lo + hi) / 2, k[2]), (24, hi - lo, 24)), cube((k[0], k[1] + hi + 2, k[2]), (28, 4, 28))]
         out.append(bone(f"outrigger_{c}_jack", f"outrigger_{c}", k, sleeve, rotation=(BEAM_UP, 0, 0)))
         drop = knee(c)[1] - 10.0  # the knee's height over the pad's top at rest
-        tube = [cube((k[0], k[1] - drop + TUBE / 2, k[2]), (16, TUBE, 16))]
+        # The tube fills the cylinder at rest and reaches to just over the pad; the ram sits inside it. Each stays
+        # 8 px inside the one above at full reach (the moves' RAM_OUT and STAND - RAM_OUT).
+        tube = [cube((k[0], k[1] + (hi - drop + 6) / 2, k[2]), (18, hi + drop - 6, 18))]
         out.append(bone(f"outrigger_{c}_tube", f"outrigger_{c}_jack", k, tube))
+        ram = [cube((k[0], k[1] - drop + RAM / 2, k[2]), (12, RAM, 12))]
+        out.append(bone(f"outrigger_{c}_ram", f"outrigger_{c}_tube", k, ram))
         foot = (k[0], k[1] - drop, k[2])
         pad = [cube((foot[0], foot[1] - 5, foot[2]), (40, 10, 40)), cube((foot[0], foot[1] + 1, foot[2]), (20, 4, 20))]
-        out.append(bone(f"outrigger_{c}_pad", f"outrigger_{c}_tube", foot, pad))
+        out.append(bone(f"outrigger_{c}_pad", f"outrigger_{c}_ram", foot, pad))
     return out
 
 
@@ -231,7 +239,7 @@ def materials() -> dict:
         return look if name == first else {**look, "same": first}
 
     for c in CORNERS:
-        for part, look in (("", steel), ("_jack", steel), ("_tube", chrome), ("_pad", {"material": "cast_iron"})):
+        for part, look in (("", steel), ("_jack", steel), ("_tube", chrome), ("_ram", chrome), ("_pad", {"material": "cast_iron"})):
             out[f"outrigger_{c}{part}"] = alike(f"outrigger_{c}{part}", look, f"outrigger_fl{part}")
     for name in HEADS:
         for part, look in (("boom", steel), ("ram", chrome)):

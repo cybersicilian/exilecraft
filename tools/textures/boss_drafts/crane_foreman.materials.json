@@ -160,6 +160,9 @@
  "outrigger_fl_tube": {
   "material": "chrome"
  },
+ "outrigger_fl_ram": {
+  "material": "chrome"
+ },
  "outrigger_fl_pad": {
   "material": "cast_iron"
  },
@@ -182,6 +185,10 @@
  "outrigger_fr_tube": {
   "material": "chrome",
   "same": "outrigger_fl_tube"
+ },
+ "outrigger_fr_ram": {
+  "material": "chrome",
+  "same": "outrigger_fl_ram"
  },
  "outrigger_fr_pad": {
   "material": "cast_iron",
@@ -207,6 +214,10 @@
   "material": "chrome",
   "same": "outrigger_fl_tube"
  },
+ "outrigger_bl_ram": {
+  "material": "chrome",
+  "same": "outrigger_fl_ram"
+ },
  "outrigger_bl_pad": {
   "material": "cast_iron",
   "same": "outrigger_fl_pad"
@@ -230,6 +241,10 @@
  "outrigger_br_tube": {
   "material": "chrome",
   "same": "outrigger_fl_tube"
+ },
+ "outrigger_br_ram": {
+  "material": "chrome",
+  "same": "outrigger_fl_ram"
  },
  "outrigger_br_pad": {
   "material": "cast_iron",

@@ -62,13 +62,13 @@ phase two, 10 to the belly and 20 to the lamp. **GeckoLib**, bones for every boo
 | Bone | Size (blocks) | Pivot | Notes |
 | --- | --- | --- | --- |
 | `root` > `chassis` | 7 × 4 × 9, with deck, bumper and counterweight | the slewing ring | Riveted nethersteel plate, oil-sheened; `furnace` under its belly (3 × 1 × 3 grate) behind `furnace_shutter_l/r` |
-| `outrigger_fl` / `fr` / `bl` / `br` | beam 1.2 × 1.2 × 6 > `_jack` (the sleeve, hanging plumb) > `_tube` (8 long, telescopes down) > `_pad` 2.5 × 0.6 × 2.5 | chassis corners | Plant like a crab's legs; the tubes slide out 7 blocks in phase two and the chassis rises as far |
+| `outrigger_fl` / `fr` / `bl` / `br` | beam 1.2 × 1.2 × 6 > `_jack` (the jack's cylinder, 4 tall, hanging plumb) > `_tube` (7.7 long) > `_ram` (5 long) > `_pad` 2.5 × 0.6 × 2.5 | chassis corners | Plant like a crab's legs; in phase two each ram runs out 3.5 blocks and then its tube as far, and the chassis rises the 7 blocks; neither stage leaves the one above it |
 | `slew` | ring 6 across, 1 high, with the four shoulder housings | `chassis` | The turntable; the upper works (booms and mast) turn on it |
-| `boom_<head>_0` / `_1` | 6 long, then 5, each with its chrome ram `ram_<head>_0` / `_1` | the shoulder on the slew; the elbow | Two sections each; -x on `_0` raises the boom, +x on `_1` folds the forearm |
+| `boom_<head>_0` / `_1` | 6 long, then 5, each with its chrome ram `ram_<head>_0` / `_1` | the shoulder on the slew; the elbow | Two sections each; -x on `_0` raises the boom, +x on `_1` folds the forearm. Bucket and torch reach straight ahead, hook and ball 15° off straight back, so a hanging head clears the diagonal outriggers |
 | `hose_<head>` | three 0.3-thick hoses looped over the elbow | `boom_<head>_0`, at the elbow | The hitzone a knot bares |
 | `head_bucket` | a clamshell grab 3 × 2.5 × 3, `bucket_jaw_l/r` toothed | `boom_bucket_1` tip | Cadmium-yellow enamel; the jaws hinge open and bite shut |
 | `head_torch` | 1.5 × 1.5 × 3.5, a cluster of nozzles, `torch_flame` | `boom_torch_1` tip | Signal-red enamel; a blue pilot flame (glow) |
-| `head_hook` | `hook_cable_0..3` (the cable, short bones the code pays out) > `hook_block` > `hook` | `boom_hook_1` tip | Cobalt-blue enamel |
+| `head_hook` | `hook_cable_0..3` (the cable, short bones the code pays out) > `hook_block` > `hook` | `boom_hook_1` tip | Cobalt-blue enamel; hangs a block clear of the ground, on a gripped pendulum so a sway never throws it into a leg |
 | `head_ball` | `ball_chain` > `ball` (2.5-block stepped) > `ball_band` | `boom_ball_1` tip | Cast iron with a bone-white enamel band; the chain hangs (a pendulum `hang`) |
 | `mast` | 1.2 × 6 brass lattice of rods | `slew` | Brass |
 | `head_foreman` | 2.5 × 2 × 2 brass helm, `foreman_lamp` (the amber lens), `foreman_whistle` (a speaking-trumpet whistle on a spring) | `mast` top | The only face it has; the lamp turns to whatever it chalks |
