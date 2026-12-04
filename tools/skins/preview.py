@@ -7,6 +7,7 @@ import math
 import numpy as np
 from PIL import Image
 
+import carve
 from shapes import OVER, SHELL
 from skin_kit import BODY, HAT, HEAD, JACKET, L_LEG, L_PANTS, R_LEG, R_PANTS, Box, arms, build, sleeves
 
@@ -151,8 +152,9 @@ class Scene:
             for q in thick_quads(tex, over, at, 0.0, SKIN_THICK.get(bone, 0.28)) if thick else box_quads(over, at, (0.25,) * 3):
                 self._bone(bone, q, tex)
 
-    def worn(self, worn: Image.Image, cubes: list[dict], slim=False, place=None):
-        """A worn piece: for a garment its shell and thick overlays, and for anything its boxes."""
+    def worn(self, worn: Image.Image, cubes: list[dict], slim=False, place=None, around=()):
+        """A worn piece: for a garment its shell and thick overlays, and for anything its boxes, cut round the boxes of
+        the firmer parts worn with it (`around`, carve.py)."""
         tex = np.array(worn.convert("RGBA"))
         if place:
             for bone, (base, over, at) in bones(slim).items():
@@ -164,10 +166,8 @@ class Scene:
                     for q in thick_quads(tex, over, at, inflate, inflate + 0.55):
                         self._bone(bone, q, tex)
         for c in cubes:
-            box = Box(*c["uv"], *c["size"])
-            for pts, uvs, n in box_quads(box, c["at"], c.get("grow", (0, 0, 0))):
-                pivot, turn = c.get("pivot", (0, 0, 0)), c.get("turn", (0, 0, 0))
-                self._bone(c["bone"], ([_turned(p, pivot, turn) for p in pts], uvs, _turned(n, (0, 0, 0), turn)), tex)
+            for q in carve.quads(c, list(around)):
+                self._bone(c["bone"], q, tex)
 
     def _bone(self, bone, quad, tex):
         pts, uvs, n = quad

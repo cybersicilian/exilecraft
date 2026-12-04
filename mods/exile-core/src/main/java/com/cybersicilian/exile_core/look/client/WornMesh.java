@@ -29,9 +29,20 @@ public final class WornMesh {
     private static final float TEXTURE = 64f;
     /** A hair box that starts above this rises over the crown of the head. */
     private static final float CROWN_Y = -7.5f;
+    /** A box that passes less than this far into a firmer one is left whole; a parting runs out this far. */
+    private static final float MIN_CUT = 0.1f, OUT = 64;
 
     public enum Bone {
-        HEAD, BODY, RIGHT_ARM, LEFT_ARM, RIGHT_LEG, LEFT_LEG;
+        HEAD(0, -4, 0, 4, 4, 4), BODY(0, 6, 0, 4, 6, 2), RIGHT_ARM(-1, 4, 0, 2, 6, 2), LEFT_ARM(1, 4, 0, 2, 6, 2),
+        RIGHT_LEG(0, 6, 0, 2, 6, 2), LEFT_LEG(0, 6, 0, 2, 6, 2);
+
+        /** Its middle and half size, in its own pixels (the vanilla model's): what a parting runs out from. */
+        private final float[] mid, half;
+
+        Bone(float x, float y, float z, float hx, float hy, float hz) {
+            mid = new float[] {x, y, z};
+            half = new float[] {hx, hy, hz};
+        }
 
         ModelPart of(HumanoidModel<?> m) {
             return switch (this) {
@@ -85,9 +96,15 @@ public final class WornMesh {
     private WornMesh() {}
 
     /** Boxes alone. */
-    public static WornMesh cubes(List<Cube> cubes) {
+    public static WornMesh cubes(List<Cube> cubes) { return cubes(cubes, List.of()); }
+
+    /**
+     * Boxes, each cut round the boxes {@code around} it on its bone: those of firmer parts worn with it, so that hair
+     * parts round a horn instead of passing through it (docs/characters.md, Boxes). tools/skins/carve.py cuts the same.
+     */
+    public static WornMesh cubes(List<Cube> cubes, List<Cube> around) {
         WornMesh m = new WornMesh();
-        cubes.forEach(m::add);
+        for (Cube c : cubes) m.add(c, around);
         return m;
     }
 
@@ -160,6 +177,146 @@ public final class WornMesh {
         }
         boolean crown = c.bone == Bone.HEAD && c.at.y < CROWN_Y;
         parts.add(new Part(c.bone, c.pivot, c.sway, crown, quads));
+    }
+
+    private void add(Cube c, List<Cube> around) {
+        List<float[]> holes = new ArrayList<>();
+        for (Cube a : around) {
+            float[] h = a.bone == c.bone ? hole(c, a) : null;
+            if (h != null) holes.add(h);
+        }
+        if (holes.isEmpty()) {
+            add(c);
+            return;
+        }
+        List<float[]> pieces = List.of(whole(c));
+        for (float[] h : holes) {
+            List<float[]> next = new ArrayList<>();
+            for (float[] p : pieces) cut(p, h, next);
+            pieces = next;
+        }
+        Box box = new Box(c.u, c.v, c.w, c.h, c.d, c.at);
+        List<Quad> quads = new ArrayList<>();
+        for (float[] p : pieces) for (Face f : box.faces()) quads.add(piece(c, f, p));
+        parts.add(new Part(c.bone, c.pivot, c.sway, c.bone == Bone.HEAD && c.at.y < CROWN_Y, quads));
+    }
+
+    /** A box in its own frame, grown, before its turn: least corner, then greatest. */
+    private static float[] whole(Cube c) {
+        return new float[] {-c.grow.x, -c.grow.y, -c.grow.z, c.w + c.grow.x, c.h + c.grow.y, c.d + c.grow.z};
+    }
+
+    /** A box's corners on its bone. */
+    private static float[] bounds(Cube a) {
+        float[] b = {Float.MAX_VALUE, Float.MAX_VALUE, Float.MAX_VALUE, -Float.MAX_VALUE, -Float.MAX_VALUE, -Float.MAX_VALUE};
+        float[] of = whole(a);
+        for (int i = 0; i < 8; i++) {
+            Vector3f p = turned(new Vector3f(of[(i & 1) == 0 ? 0 : 3], of[(i & 2) == 0 ? 1 : 4], of[(i & 4) == 0 ? 2 : 5])
+                    .add(a.at), a.pivot, a.turn);
+            float[] xyz = {p.x, p.y, p.z};
+            for (int k = 0; k < 3; k++) {
+                b[k] = Math.min(b[k], xyz[k]);
+                b[k + 3] = Math.max(b[k + 3], xyz[k]);
+            }
+        }
+        return b;
+    }
+
+    /**
+     * Where firmer box {@code a}'s parting lies in box {@code c}'s own frame, within it; null when they don't meet. The
+     * parting is {@code a}'s bounds run out away from the bone's middle along the side it stands from, so a firmer part
+     * is never buried in a softer one: an ear stands in a parting of the hair, a horn rises out of a gap.
+     */
+    private static float[] hole(Cube c, Cube a) {
+        float[] of = bounds(a), in = whole(c);
+        int k0 = 0;
+        float most = -1;
+        for (int k = 0; k < 3; k++) {
+            float off = Math.abs(((of[k] + of[k + 3]) / 2 - a.bone.mid[k]) / a.bone.half[k]);
+            if (off > most) {
+                most = off;
+                k0 = k;
+            }
+        }
+        if ((of[k0] + of[k0 + 3]) / 2 > a.bone.mid[k0]) of[k0 + 3] = OUT;
+        else of[k0] = -OUT;
+        float[] h = {Float.MAX_VALUE, Float.MAX_VALUE, Float.MAX_VALUE, -Float.MAX_VALUE, -Float.MAX_VALUE, -Float.MAX_VALUE};
+        for (int i = 0; i < 8; i++) {
+            Vector3f p = new Vector3f(of[(i & 1) == 0 ? 0 : 3], of[(i & 2) == 0 ? 1 : 4], of[(i & 4) == 0 ? 2 : 5]);
+            Vector3f q = unturned(p, c.pivot, c.turn).sub(c.at);
+            float[] xyz = {q.x, q.y, q.z};
+            for (int k = 0; k < 3; k++) {
+                h[k] = Math.min(h[k], xyz[k]);
+                h[k + 3] = Math.max(h[k + 3], xyz[k]);
+            }
+        }
+        for (int k = 0; k < 3; k++) {
+            h[k] = Math.max(h[k], in[k]);
+            h[k + 3] = Math.min(h[k + 3], in[k + 3]);
+            if (h[k + 3] - h[k] < MIN_CUT) return null;
+        }
+        return h;
+    }
+
+    /** A box less a hole: up to six boxes, slabs along x, then y, then z. */
+    private static void cut(float[] p, float[] h, List<float[]> out) {
+        float[] lo = new float[3], hi = new float[3];
+        for (int k = 0; k < 3; k++) {
+            lo[k] = Math.max(p[k], h[k]);
+            hi[k] = Math.min(p[k + 3], h[k + 3]);
+            if (hi[k] - lo[k] < MIN_CUT) {
+                out.add(p);
+                return;
+            }
+        }
+        float[] rest = p.clone();
+        for (int k = 0; k < 3; k++) {
+            if (lo[k] > rest[k]) {
+                float[] s = rest.clone();
+                s[k + 3] = lo[k];
+                out.add(s);
+                rest[k] = lo[k];
+            }
+            if (hi[k] < rest[k + 3]) {
+                float[] s = rest.clone();
+                s[k] = hi[k];
+                out.add(s);
+                rest[k + 3] = hi[k];
+            }
+        }
+    }
+
+    /** Face {@code f} of piece {@code p} of box {@code c}, on its bone, painted with the texels of the box's own face. */
+    private static Quad piece(Cube c, Face f, float[] p) {
+        float[] at = new float[12], uv = new float[8];
+        float[] n = {f.normal.x, f.normal.y, f.normal.z}, du = {f.du.x, f.du.y, f.du.z}, dv = {f.dv.x, f.dv.y, f.dv.z};
+        float[] size = {c.w, c.h, c.d}, g = {c.grow.x, c.grow.y, c.grow.z}, o = {f.origin.x, f.origin.y, f.origin.z};
+        for (int i = 0; i < 4; i++) {
+            float a = i == 1 || i == 2 ? 1 : 0, b = i >= 2 ? 1 : 0, tu = 0, tv = 0;
+            float[] q = new float[3];
+            for (int k = 0; k < 3; k++) {
+                float lo = p[k], hi = p[k + 3];
+                if (n[k] != 0) q[k] = n[k] > 0 ? hi : lo;
+                else if (du[k] != 0) q[k] = (du[k] > 0 ? lo : hi) + du[k] * a * (hi - lo);
+                else q[k] = (dv[k] > 0 ? lo : hi) + dv[k] * b * (hi - lo);
+                float own = (q[k] + g[k]) / (1 + 2 * g[k] / size[k]);   // back from grown to the box's own pixels
+                tu += (own - o[k]) * du[k];
+                tv += (own - o[k]) * dv[k];
+            }
+            Vector3f on = turned(new Vector3f(q[0], q[1], q[2]).add(c.at), c.pivot, c.turn);
+            at[i * 3] = on.x;
+            at[i * 3 + 1] = on.y;
+            at[i * 3 + 2] = on.z;
+            uv[i * 2] = f.u + tu;
+            uv[i * 2 + 1] = f.v + tv;
+        }
+        Vector3f normal = turned(new Vector3f(f.normal), new Vector3f(), c.turn);
+        return new Quad(at, uv, normal.x, normal.y, normal.z);
+    }
+
+    private static Vector3f unturned(Vector3f p, Vector3f pivot, Vector3f degrees) {
+        return p.sub(pivot).rotateZ(-degrees.z * Mth.DEG_TO_RAD).rotateY(-degrees.y * Mth.DEG_TO_RAD)
+                .rotateX(-degrees.x * Mth.DEG_TO_RAD).add(pivot);
     }
 
     private static Vector3f turned(Vector3f p, Vector3f pivot, Vector3f degrees) {

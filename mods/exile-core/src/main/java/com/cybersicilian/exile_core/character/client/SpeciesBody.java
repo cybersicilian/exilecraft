@@ -19,7 +19,8 @@ public final class SpeciesBody {
     /** The build an entity is drawn in; a human's for anything but a player's character. */
     public static Build of(LivingEntity e) {
         if (!(e instanceof AbstractClientPlayer p) || !p.hasData(Characters.DATA.get())) return Build.HUMAN;
-        return LookKitLoader.current().form(p.getData(Characters.DATA).species()).build();
+        var d = p.getData(Characters.DATA);
+        return LookKitLoader.current().build(d.species(), d.look());
     }
 
     /** Puts a model posed as a human's in a build: after the pose, before the overlays copy their parts. */

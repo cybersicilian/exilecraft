@@ -134,7 +134,7 @@ one part in each of the kit's **slots** (Ian, 2 Dec 2026: "we need more characte
 
 | Slot | Parts | Colours | Who |
 |---|---|---|---|
-| Hair | 34 and none | 27 | anyone |
+| Hair | 54 and none | 27 | anyone |
 | Beard | 14 and none | the hair's, or any of them | anyone |
 | Ears, Horns, Tail, Back | 11, 12, 10, 11 and none | the skin's, or 14 inks | the species they suit |
 | Face | 23 and none (muzzles, beaks, tusks, freckles, scales) | the skin's, or 14 inks | by part |
@@ -142,6 +142,13 @@ one part in each of the kit's **slots** (Ian, 2 Dec 2026: "we need more characte
 | Scars, Tattoos, Make-up, Face paint | 13, 12, 8, 13 and none | inks (scars have none) | anyone |
 | Odd eye | left or right | the eye colours | anyone |
 | Outfit | 32 (Exile Legends adds 3) | its own | anyone |
+| Physique | 10 and average | none | anyone |
+
+**Physique** (Ian, 4 Dec 2026: "I want more hairstyles and body options"): slight, wiry, lanky, long-legged,
+long-backed, athletic, stocky, burly, heavy and big-headed, or average. A physique is a build the species' own is
+multiplied by (`LookKit.build`), so a stocky Kobold is still a Kobold. It trades length between body and legs, so the
+height, the hitbox and the eyes stay the species' (`tools/skins/physiques.py` checks it). The own skin keeps the
+species' build. The second twenty hairstyles are in `tools/skins/hair_more.py`.
 
 A slot is a word at the top of the page; its parts are pictures of this sleeper wearing each, then their colours. Eyes
 are 22: a tone's own, and the common ones any tone may have. Every change shows on the figure at once. Changing
@@ -234,6 +241,16 @@ model's bones, with a texture of their own, in the part's colours:
 "slim": [...]}`, in the model's pixels. `look/client/Shapes` reads it, `look/client/WornMesh` builds one mesh per shape
 and draws it in the wearer's pose. The skin's own overlays are thick in the world by 3D Skin Layers (in the pack) and
 on the creation figure by `WornMesh.overlays`. `tools/skins/preview.py` draws the same mesh for review.
+
+**Nothing passes through anything** (Ian, 4 Dec 2026: "work better so it doesn't clip through other parts"). Each
+slot has a firmness (`firm` in the kit; `FIRM` in `tools/skins/sleepers.py`): hair 1, beard 2, tail 3, back 4, face
+5, ears 6, horns 7. A firmer part is never buried in a softer one on the same bone. The softer box is split round the
+firmer box's bounds and on out to its own surface, away from the bone's middle, so an ear stands in a parting of the
+hair instead of vanishing into an afro, a horn rises out of a gap, and a beard parts round a snout. The pieces keep
+their texels, and the walls of the cut take those of the face looking the same way. `LookKit.around` names the shapes
+a part is cut round, `Shapes.mesh(shape, slim, around)` builds and keeps that mesh, and `WornMesh.cubes(cubes,
+around)` cuts it; `tools/skins/carve.py` does the same for the previews and sheets. A part hidden by a cloak or
+helmet cuts nothing.
 
 ### The Clothes page
 

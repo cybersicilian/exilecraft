@@ -15,6 +15,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -37,22 +38,26 @@ public final class Shapes extends SimplePreparableReloadListener<Map<ResourceLoc
         List<Cube> on(boolean slimArms) { return slimArms ? slim : wide; }
     }
 
-    private record MeshKey(ResourceLocation shape, WornMesh.Fit fit, boolean slim) {}
+    private record MeshKey(ResourceLocation shape, WornMesh.Fit fit, boolean slim, List<String> around) {}
 
     private Shapes() {}
 
     /** A shape's boxes as a mesh; empty when no table has it. */
-    public static Optional<WornMesh> mesh(String shape, boolean slim) {
+    public static Optional<WornMesh> mesh(String shape, boolean slim) { return mesh(shape, slim, List.of()); }
+
+    /** The same, cut round the boxes of the shapes {@code around} it (firmer parts worn with it: LookKit.around). */
+    public static Optional<WornMesh> mesh(String shape, boolean slim, List<String> around) {
         ResourceLocation id = LookBaker.id(shape);
         Shape s = shapes.get(id);
-        return s == null ? Optional.empty()
-                : Optional.of(MESHES.computeIfAbsent(new MeshKey(id, null, slim), k -> WornMesh.cubes(s.on(slim))));
+        return s == null ? Optional.empty() : Optional.of(MESHES.computeIfAbsent(new MeshKey(id, null, slim, around),
+                k -> WornMesh.cubes(s.on(slim), around.stream().map(a -> shapes.get(LookBaker.id(a))).filter(Objects::nonNull)
+                        .flatMap(a -> a.on(slim).stream()).toList())));
     }
 
     /** A garment as a mesh: its boxes, and the shell and overlay its texture paints; empty when it can't be read. */
     public static Optional<WornMesh> garment(String shape, WornMesh.Fit fit, Layers look, boolean slim) {
         ResourceLocation id = LookBaker.id(shape);
-        MeshKey key = new MeshKey(id, fit, slim);
+        MeshKey key = new MeshKey(id, fit, slim, List.of());
         WornMesh known = MESHES.get(key);
         if (known != null) return Optional.of(known);
         Optional<NativeImage> image = LookBaker.image(look, null);

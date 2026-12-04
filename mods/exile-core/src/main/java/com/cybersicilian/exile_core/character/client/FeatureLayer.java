@@ -48,9 +48,10 @@ final class FeatureLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<A
 
     static void draw(PoseStack pose, MultiBufferSource buffer, HumanoidModel<?> model, List<LookKit.Worn> shapes, boolean slim,
                      Hidden hidden, float age, float walk, int light, int overlay) {
-        for (LookKit.Worn w : shapes) {
-            if (hidden.back && w.slot().equals(BACK)) continue;
-            Shapes.mesh(w.shape(), slim).ifPresent(mesh -> mesh.draw(pose,
+        List<LookKit.Worn> drawn = hidden.back ? shapes.stream().filter(w -> !w.slot().equals(BACK)).toList() : shapes;
+        for (LookKit.Worn w : drawn) {
+            // each is cut round the firmer parts drawn with it: hair round horns, a beard round a snout
+            Shapes.mesh(w.shape(), slim, LookKit.around(w, drawn)).ifPresent(mesh -> mesh.draw(pose,
                     buffer.getBuffer(RenderType.entityCutoutNoCull(LookBaker.texture(w.layers(), null))), model, age, walk,
                     hidden.crown && w.slot().equals(HAIR), light, overlay));
         }

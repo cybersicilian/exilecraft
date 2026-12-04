@@ -133,7 +133,7 @@ final class Figure {
 
     /** A character standing whole in a cell {@code h} pixels tall: the world and server lists' cards ({@link SlotStrip}). */
     static void standing(GuiGraphics g, Appearance look, String species, int x, int y, int w, int h) {
-        cell(g, look, Draft.kit().form(species).build(), View.BODY, x, y, w, h);
+        cell(g, look, Draft.kit().build(species, look), View.BODY, x, y, w, h);
     }
 
     /** The portraits are the kit's: forgotten when it reloads. */
@@ -151,6 +151,7 @@ final class Figure {
                              float headYaw, float headPitch, float age) {
         PlayerModel<LivingEntity> model = model(b.slim());
         pose(model, build, age, headYaw, headPitch);
+        if (Legless.of(b.shapes())) Legless.hide(model);
         PoseStack pose = g.pose();
         pose.pushPose();
         pose.translate(cx, feetY, 150);

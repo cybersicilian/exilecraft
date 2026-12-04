@@ -47,7 +47,7 @@ final class LookScreen extends Screen {
         look.render(g, font, mx, my);
         int cx = (20 + leftW + width - 20) / 2, feet = height - 65;
         int tall = Math.max(20, Math.min((feet - 50) * 7 / 10, (width - leftW - 60) * 3 / 2));
-        figure.render(g, draft.look, Draft.kit().form(draft.speciesId()).build(), Map.of(), cx, feet, tall,
+        figure.render(g, draft.look, Draft.kit().build(draft.speciesId(), draft.look), Map.of(), cx, feet, tall,
                 view.scale(), mx, my, (Util.getMillis() % 3_600_000L) / 50f);
         String hint = Component.translatable("exile_core.creation.turn").getString();
         g.drawString(font, hint, cx - font.width(hint) / 2, feet + 5, FADED, false);

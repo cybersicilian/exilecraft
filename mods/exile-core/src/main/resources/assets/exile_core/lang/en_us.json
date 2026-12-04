@@ -776,6 +776,7 @@
   "exile_core.creation.look.tone": "Skin",
   "exile_core.creation.look.eyes": "Eyes",
   "exile_core.creation.look.none": "None",
+  "exile_core.creation.look.none.physique": "Average",
   "exile_core.creation.look.colour": "Colour",
   "exile_core.creation.look.follows.tone": "Same as the skin",
   "exile_core.creation.look.follows.hair": "Same as the hair",

@@ -220,7 +220,7 @@ final class CreationScreen extends Screen {
         int footH = 52, feetY = bottom - footH - 16, cx = (midX0 + midX1) / 2;
         int tall = Math.min((feetY - top - 8) * 7 / 10, (midX1 - midX0) * 3 / 2);   // room over a Human for horns, hats and Torfolk
         float scale = draft.species == null ? 1f : draft.species.scale();
-        figure.render(g, draft.look, Draft.kit().form(draft.speciesId()).build(), draft.worn(), cx, feetY, tall, scale, mx, my, (Util.getMillis() % 3_600_000L) / 50f);
+        figure.render(g, draft.look, Draft.kit().build(draft.speciesId(), draft.look), draft.worn(), cx, feetY, tall, scale, mx, my, (Util.getMillis() % 3_600_000L) / 50f);
         String hint = Component.translatable("exile_core.creation.turn").getString();
         g.drawString(font, hint, cx - font.width(hint) / 2, feetY + 5, FADED, false);
         g.fill(midX0, bottom - footH, midX1, bottom - footH + 1, PAPER_EDGE);

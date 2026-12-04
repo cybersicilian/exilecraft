@@ -94,12 +94,14 @@ class Files:
         scene.top = 16 * scale
         scene.skin(self.skin(look, slim), slim)
         crowned = any(g.get("covers") for _, g in wears)
-        for slot, part, _, img in self.picked(look, slim):
-            if img:
-                cubes = self.cubes(part["shape"]["id"], slim)
-                if crowned and slot == "hair":
-                    cubes = [c for c in cubes if c["bone"] != "head" or c["at"][1] >= CROWN_Y]
-                scene.worn(img, cubes, slim)
+        firm = {s["id"]: s.get("firm", 0) for s in self.kit["slots"]}
+        drawn = [(slot, img, self.cubes(part["shape"]["id"], slim)) for slot, part, _, img in self.picked(look, slim) if img]
+        for slot, img, cubes in drawn:
+            if crowned and slot == "hair":
+                cubes = [c for c in cubes if c["bone"] != "head" or c["at"][1] >= CROWN_Y]
+            # cut round the firmer parts worn with it (carve.py, WornMesh.java)
+            around = [c for s, _, cs in drawn if 0 < firm.get(slot, 0) < firm.get(s, 0) for c in cs]
+            scene.worn(img, cubes, slim, around=around)
         for place, g in wears:
             scene.worn(self.layers(g["layers"], slim, None, "ffffff"), self.cubes(g["shape"], slim), slim, place)
         return scene.image()
