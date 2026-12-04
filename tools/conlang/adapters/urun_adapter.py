@@ -32,7 +32,7 @@ def urun_spec(path: Path = TONGUE) -> Spec:
             lexicon["adjectives"][lemma] = root
     grammar = {
         "order": "SXOV", "np": ["of", "owner", "num", "N", "adj", "det"], "adposition": "post",
-        "case_on": "phrase_end", "verb_group": ["V", "cop", "mod"], "plural_with_count": False,
+        "case_on": "phrase_end", "verb_group": ["V", "cop", "mod"], "plural_with_count": False, "families": False,
         "affixes": affixes, "cases": {c: "-" + e for c, e in g["cases"].items()},
         "roles": {"object": "acc", "possessor": "gen", "time": "loc", "recipient": "all"},
         "copula": {"present": "", "past": g["past_copula"], "future": g["future_copula"]},

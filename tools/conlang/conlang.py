@@ -134,10 +134,11 @@ def cmd_urun(files: list[str]) -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["new", "ask", "translate", "back", "check", "save", "urun", "spec", "pack", "structure"])
+    ap.add_argument("cmd", choices=["new", "ask", "translate", "back", "check", "save", "urun", "spec", "pack", "structure", "learn"])
     ap.add_argument("args", nargs="*")
     ap.add_argument("-g", "--gloss", action="store_true")
     ap.add_argument("--explain", action="store_true")
+    ap.add_argument("--dry", action="store_true", help="for learn: show the words, write nothing")
     ap.add_argument("--text", default="", help="for ask: list the words this text needs")
     ap.add_argument("--font", type=Path, action="append", default=[], help="for pack: a font file or folder")
     ap.add_argument("--apply", action="store_true", help="for structure: write the switches found into the list")
@@ -152,6 +153,17 @@ def main() -> int:
             ap.error(f"{p} exists")
         p.write_text(STARTER.format(name=p.stem.capitalize()), encoding="utf-8")
         print(f"wrote {p}; fill it in, then: conlang.py ask {p}")
+        return 0
+    if a.cmd == "structure":  # the grammar from the list's [structure] mock-ups (structure.py)
+        import structure
+        sys.argv = ["structure.py", *a.args] + (["--apply"] if a.apply else [])
+        return structure.main()
+    if a.cmd == "learn":  # the words a text coins, written into the list under their class
+        from learn import learn
+        found = learn(Path(a.args[0]), a.text or " ".join(a.args[1:]), a.dry)
+        for en, w, sec in found:
+            print(f"[{sec}] {en} = {w}")
+        print(f"{len(found)} word(s) {'would be ' if a.dry else ''}added to {a.args[0]}" if found else "nothing to coin")
         return 0
     if a.cmd == "structure":  # the grammar from the list's [structure] mock-ups (structure.py)
         import structure

@@ -46,7 +46,7 @@ DEFAULT_GRAMMAR = {
     "verb_group": ["mod", "cop", "V"], "plural_with_count": True, "affixes": {}, "cases": {},
     "roles": {"object": "acc", "possessor": "gen", "time": "loc", "recipient": "all"},
     "copula": {"present": "", "past": "", "future": ""}, "modals": {}, "question": {"word": "", "at": "end"},
-    "article": {"definite": "", "indefinite": ""},
+    "article": {"definite": "", "indefinite": ""}, "families": True,
     "person": {}, "pro_drop": False, "complement": {"at": "end", "mark": ""},
     "gender": {"classes": [], "default": "", "marks": {}, "endings": {}, "agree": ["adj", "det", "art"],
                "on_noun": False},
@@ -287,7 +287,7 @@ def _header(g: dict, key: str, val: str) -> None:
         g.setdefault("numbers", {}) if key in ("digits", "places") else None
         target = g["numbers"] if key in ("digits", "places") else g
         target[key] = [("" if x == "_" else x) for x in val.split()]
-    elif key in ("plural_with_count", "pro_drop"):
+    elif key in ("plural_with_count", "pro_drop", "families"):
         g[key] = val.lower() in ("yes", "true", "1")
     elif key in AFFIXES:
         g.setdefault("affixes", {})[key] = val

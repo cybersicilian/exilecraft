@@ -12,6 +12,7 @@ python3 tools/conlang/conlang.py ask mytongue.txt --text "The king built the hal
 python3 tools/conlang/conlang.py translate mytongue.txt -g "The king built the hall."
 python3 tools/conlang/conlang.py check examples/tazhri.txt   # the list's [examples] against the network
 python3 tools/conlang/conlang.py back examples/tazhri.txt "Ta mak rh* dovar."   # back into English; _ and * mask letters
+python3 tools/conlang/conlang.py learn mytongue.txt "The blaze took the throne."   # coin what it lacks, write it in (--dry to look)
 python3 tools/conlang/conlang.py save mytongue.txt out.npz   # the weights, with their sha256
 python3 tools/conlang/conlang.py urun                        # parity with the Urun rule translator
 ```
@@ -44,7 +45,11 @@ also loads. Grammar is `# key: value` lines:
 | `base`, `digits`, `places`, `zero`, `join` | numbers in any base | 12, gur mog | 10, dek |
 
 Words the list lacks are coined from the language's own sounds (counted from its words, or a `sounds` table in
-JSON), the same on every machine.
+JSON), the same on every machine. A coined word starts with the opening syllable of the language's words nearest
+in meaning (`embed/semantics.py`, a 0.7 MB nano embedding distilled from nomic-embed-text by `embed/distill.py`;
+`# families: no` turns it off), so "flame = aver" makes "blaze" a-... `learn` writes coined nouns, verbs,
+adjectives and adverbs into the list under their class, so later coinages hear them; closed-class words (by, upon)
+are left for you to give.
 
 ## How the network works
 

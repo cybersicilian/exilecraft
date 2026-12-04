@@ -164,10 +164,13 @@ def coin(s: Spec, lemma: str) -> str:
     taken = s.all_words()
     snd = s.sounds or learned_sounds(s)
     syll = 1 if len(lemma) <= 3 else 2 if len(lemma) <= 7 else 3
+    root = family(s, lemma)  # words alike in meaning start alike: "fire = yehes" gives "ember" yeh-...
     for attempt in range(32):
         rng = Rng(f"{s.seed}/{lemma}/{attempt}")
-        w = ""
-        for i in range(syll):
+        w = root
+        if root and syll == 1 and rng.chance(snd["final_coda_chance"]):
+            w += rng.pick(snd["codas"])
+        for i in range(1 if root else 0, syll):
             last = i == syll - 1
             if (i == 0 and rng.chance(snd["onset_chance"])) or \
                     (i > 0 and (not w or w[-1] in "aeiou" or rng.chance(snd["onset_chance"]))):
@@ -180,6 +183,21 @@ def coin(s: Spec, lemma: str) -> str:
             s.coined[lemma] = w
             return w
     raise ValueError(f"could not coin a word for {lemma!r}")
+
+
+def family(s: Spec, lemma: str) -> str:
+    """The opening syllable shared by the language's words nearest in meaning to `lemma` (embed/semantics.py, a
+    nano embedding distilled from nomic-embed-text), or "" when none is near, the model is missing, or the spec
+    turns families off."""
+    if not s.g.get("families", True):
+        return ""
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parent / "embed"))
+    import semantics
+    pool = {e: w for sec in s.lexicon.values() for e, w in sec.items() if not w.startswith("@")}
+    pool.update(s.coined)
+    return semantics.family_root(pool, lemma)[0]
 
 
 class Rng:
