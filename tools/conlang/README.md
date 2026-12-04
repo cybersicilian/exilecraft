@@ -49,6 +49,10 @@ also loads. Grammar is `# key: value` lines:
 | `article.definite`, `article.indefinite` | a word (placed at `art` in `np`, or beside det) or an ending (on the word that bears the case, before the case) | none | none (`vessan.txt`: -en and ena; `ostrak.txt`: ta, last) |
 | `genders`, `gender.default`, `gender.ending.X`, `gender.CLASS`, `agree`, `gender_on_noun` | the classes; a noun's class from the list (`queen = reine (f)`), an ending rule or the default; the mark agreeing words take; which kinds agree (adj det art num); whether nouns show their own mark. `article.definite.f` gives an article a form per gender | none | none (`lirenna.txt`: m f, -o -a, lo/sa) |
 | `person.1sg` ... `person.3pl`, `person.3sg.f`, `pro_drop` | the subject's person and number on the finite word (the modal word, else the copula word, else the main verb; never an infinitive, imperative or participle), after the tense; a form per gender; `pro_drop: yes` leaves out a subject pronoun when a word agrees. A noun subject is 3sg, or 3pl when plural or joined by "and"; English "you" is read as singular | none | none (`varr.txt`: -im -ir -a/-e -um -ur -an, pro-drop) |
+| `dual`, `person.1du/2du/3du` | an ending for two ("two kings", "both kings", "we two"); the verb's dual person falls back to the plural | -ad; -wa, -ka (Hesk) | none |
+| `aspect.progressive`, `aspect.perfect` | endings on the main verb ("was building", "has built") | -ir, -an (Hesk) | none |
+| `evidential.direct/inferred/reported` | an ending on the finite word, cued by an adverb (plainly, apparently, reportedly) | -ze, -mos (Hesk) | none |
+| `object.complement`, `role.complement` | "left the hall empty": the adjective `after` the object as its own word, or in the object's `phrase`; and the case it takes | after, ess (Hesk) | phrase (Urun) |
 | `complement`, `complementizer` | where a clause of saying or knowing goes: `S`, `X`, `O` or `V` puts it inside the main clause just before that part, `end` after it; the complementizer in affix notation, on the clause's last word (`+x`, `-x`) or first (`x+`, `x-`), whether the English says "that" or not | O, +ya | end, none (`sarn.txt`: V, +ke; `lirenna.txt`: ke+) |
 | `link`, `glide` | sandhi vowels | u, y | none |
 | `base`, `digits`, `places`, `zero`, `join` | numbers in any base | 12, gur mog | 10, dek |
@@ -145,9 +149,11 @@ python3 tools/conlang/conlang.py structure examples/kesh.txt --apply    # and wr
 
 ## Not yet expressible (the switches to add next)
 
-Aspect and evidentials, relative-clause placement, question-word fronting, dual number, person for coordinated
-pronouns ("he and I" as 1pl), and a "that"-less clause whose subject is two nouns joined ("said the stone and
-the hall were old" reads as two clauses). Each is a new spec switch plus the units that read it; [#2154](https://github.com/cybersicilian/exilecraft/issues/2154).
+Relative-clause placement (#2204) and question-word fronting (#2203: in situ today, but a wh word before the verb is said in the subject's place), and a "that"-less clause whose subject is two nouns joined ("said the stone and the hall were old" reads as two clauses). Each is a new spec switch plus the units that read it; [#2154](https://github.com/cybersicilian/exilecraft/issues/2154). Landed from that list on 2026-12-04: dual, aspect, evidentials, object complements, coordinated pronouns ("he and I" = 1pl) and a long fronted place phrase, all with golden lines (examples/hesk.txt, varr.txt, lirenna.txt).
+
+## Register (speaker and listener)
+
+`speak.say(spec, english, speaker, listener)` and `speak.read(spec, native)` are the register hook: with a culture section they go through its level for the pair (culture/), and with none they are the plain networks. Test: `python3 tools/conlang/tests/test_register.py`.
 
 ## Culture: classes, registers and sayings
 
