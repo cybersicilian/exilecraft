@@ -59,9 +59,18 @@ final class GroveLore {
         return out;
     }
 
-    /** A line cut in Urun's script (docs/urun-script.md): its letters spelled for the font, drawn in it. */
-    static Component urun(String line) {
-        return Component.literal(Script.URUN.spell(line)).withStyle(s -> s.withFont(ResourceLocation.parse(Script.URUN.font())));
+    /**
+     * A line as the inscription file says to cut it (docs/urun-script.md): {@code plain} in our letters, {@code loose}
+     * in Urun's runes one per letter (the key), {@code bound} with each consonant and its vowel in one rune.
+     */
+    static Component cut(String line, String mode) {
+        String runes = switch (mode) {
+            case "loose" -> Script.URUN.loose(line);
+            case "bound" -> Script.URUN.spell(line);
+            default -> null;
+        };
+        return runes == null ? Component.literal(line)
+                : Component.literal(runes).withStyle(s -> s.withFont(ResourceLocation.parse(Script.URUN.font())));
     }
 
     /** Puts the cant posts and the boundary stone; returns how many stood. */
@@ -165,7 +174,7 @@ final class GroveLore {
                     List<Component> l = new ArrayList<>();
                     for (int i = 0; i < text.size(); i++) {
                         String line = text.get(i).getAsString();
-                        l.add(script != null && script.get(i).getAsBoolean() ? urun(line) : Component.literal(line));
+                        l.add(cut(line, script == null ? "plain" : script.get(i).getAsString()));
                     }
                     out.put(e.getKey(), List.copyOf(l));
                 }

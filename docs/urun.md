@@ -70,9 +70,11 @@ sentences come out muddled: write them as two sentences, then check the gloss.
   as cut. Reading teaches Urun like any foreign book, and the Cognates perk carries study between Urun, the Cant and
   Vigil (kin both ways).
 - **Stones and posts** carry Urun on signs, cut in its own letters (the `exile_core:urun` font,
-  [urun-script.md](urun-script.md)), from `exile_frontier/grove/inscriptions.json`, whose `script` marks which lines are
-  Urun. They are for the player's own working out: the name stone pairs a plain name with a cut one, and Hodd's board
-  in the lodge pairs ten letters with ours.
+  [urun-script.md](urun-script.md)), from `exile_frontier/grove/inscriptions.json`, whose `script` says how each line
+  is cut: `plain` in our letters, `loose` one rune per letter, `bound` a consonant and its vowel in one rune (as all
+  Urun text is cut; `grove.py` wraps it at 26 of our letters a line). They are for the player's own working out: the
+  name stone pairs a plain name with a cut one, and Hodd's two boards in the lodge pair ten loose letters with ours
+  and show *ka ke ki ko ku* bound.
 - **The Grove of Einhar** holds the first texts ([grove-of-einhar.md](grove-of-einhar.md) § Lore): a word list,
   plain texts that say what Urun ones say, and fourteen posts whose years count in twelves.
 

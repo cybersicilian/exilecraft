@@ -246,6 +246,7 @@ final class EinharsGrove {
             chest.setItem(4, new ItemStack(Items.STICK, 6));
         }
         sign(x0 + 1, floor + 2, z0 + m - 1, Direction.NORTH, GroveLore.lines("key")); // Hodd's letters, over the chest
+        sign(x0 + 2, floor + 2, z0 + m - 1, Direction.NORTH, GroveLore.lines("key_marks")); // and the marks a vowel leaves
         b.set(x0 - 2, floor + 1, z0 + 2, Blocks.STRIPPED_OAK_LOG); // the chopping block outside the door
         return true;
     }

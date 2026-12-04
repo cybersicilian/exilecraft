@@ -135,7 +135,7 @@ together and works the language out as they go. No one piece tells it all; each 
 | **The name stone** | Road's west verge | Plain and Urun: "Grove of Einhar" over *Einharun Hun* | The first pair of words: a name takes `-un` for "of" |
 | **The grave's second face** | North face of the headstone | Urun: *Einhar Tamun hunur dunim ve rukimut piraka* | The east face's plain epitaph says nearly the same: woodward, bells, plant |
 | **Einhar's Tally** | Lodge chest | Plain | The round, the oaks, the near cant left uncut (as before) |
-| **Hodd's board** | Lodge wall, over the chest | Plain and Urun letters | Ten of Urun's letters (a e i o u, k r n t d sh) cut under ours: the key to the script ([urun-script.md](urun-script.md)) |
+| **Hodd's boards** | Lodge wall, over the chest | Plain and Urun letters | Two boards, the key to the script ([urun-script.md](urun-script.md)): ten of Urun's letters (a e i o u, k r n t d sh) cut one by one under ours, and *ka ke ki ko ku* cut bound, so the mark each vowel leaves on the consonant before it can be read |
 | **Words for the Posts** (Woodward Hodd, to the boy Einhar) | Lodge chest | Plain | A starter word list: *dalo* cant, *kesash* cut, *yen*/*yenul* year/in the year; endings go last; counting in twelves, one to five, *gur* twelve, *gurtai* fourteen, `-ta` for first, second |
 | ***Hunurun Eru*** (the woodward's oath) | Lodge chest | Urun | What each woodward swore: keep the round, cut one cant a year, plant for bells, be buried under the first oak. It echoes the tally's phrases |
 | ***Einharur*** (the masters' last letter) | Lodge chest | Urun | Why the colliers went and why the near cant was left: the hall will open one spring, and its people will want rods and fibre |
@@ -152,7 +152,7 @@ tongue as any foreign book does, and words the character knows show through in U
 Emergent here means assembled by the reader from fragments; the Grove is the same in every world, as a privileged
 place is. Per-world colliers, burns and letters from the Founding Record wait for the Record's lore placement
 ([#2138](https://github.com/cybersicilian/exilecraft/issues/2138), after #45). Urun is cut in its own letters
-([urun-script.md](urun-script.md)); Hodd's board is their key.
+([urun-script.md](urun-script.md)), a consonant and the vowel after it bound in one rune; Hodd's boards are their key.
 
 Built by `foundry/EinharsGrove` (the books, the grave's face, the charm) and `foundry/GroveLore` (the posts and the
 boundary stone, on open natural ground only, so a post with no clear spot near its place is left out). Every Urun line
