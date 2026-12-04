@@ -76,11 +76,13 @@ class Reader:
                     if sec == "pronouns" and eng in DEMONSTRATIVE:  # "these oaks": a demonstrative is a determiner too
                         roots[w].setdefault("det", eng)
         g = s.g
-        for kind, (_, lemma) in ARTICLE.items():  # an article said as its own word reads as "the" or "a"
-            how, w = s.article(kind) if hasattr(s, "article") else ("", "")
-            if how == "word":
-                for x in w.lower().split():
-                    roots.setdefault(x, {})["art"] = lemma
+        genders = s.gender_classes() if hasattr(s, "gender_classes") else ["none"]
+        for kind, (_, lemma) in ARTICLE.items():  # an article said as its own word reads as "the" or "a", in any
+            for gd in genders:                     # gender's form (Lirenna lo, sa)
+                how, w = s.article(kind, "" if gd == "none" else gd) if hasattr(s, "article") else ("", "")
+                if how == "word":
+                    for x in w.lower().split():
+                        roots.setdefault(x, {})["art"] = lemma
         for k, w in g["copula"].items():  # the network's names: cop_present, cop_past, cop_fut
             if w:
                 roots.setdefault(w.lower(), {})["cop_" + {"future": "fut"}.get(k, k)] = "be"
@@ -117,9 +119,9 @@ class Reader:
         for k in range(len(word) - 1, 2, -1):
             stem = word[:k]
             for combo in _combos(self.spec):
-                if combo[0] or combo[3] != "none" or combo[5] != "none":
+                if combo[0] or combo[3] != "none" or combo[5] != "none" or combo[7]:
                     continue
-                if _spell(self.spec, stem, combo) == word.lower() and combo != (False, False, "none", "none", "none", "none"):
+                if _spell(self.spec, stem, combo) == word.lower() and _cost(combo):
                     link = self.spec.g["sandhi"].get("link", "")
                     joined = bool(link) and word.lower()[k:].startswith(link) and stem[-1].lower() not in "aeiouy"
                     if joined or stem in self.names or stem in self._known_names:
@@ -130,23 +132,31 @@ class Reader:
 
 
 def _combos(s: Spec) -> list[tuple]:
-    """(neg, pl, deriv, tense, case, definite), fewest endings first. An article joins the search only when the
-    language says one as an ending."""
-    defs = tuple(d for d in DEFS if d == "none" or (hasattr(s, "article") and s.article(
-        next(k for k, v in ARTICLE.items() if v[0] == d))[0] == "affix"))
-    return _combos_cached(tuple(s.cases()), defs)
+    """(neg, pl, deriv, tense, case, definite, gender, agree), fewest endings first. An article joins the search
+    only when the language says one as an ending; a gender only when it has a mark (agree) or picks an article
+    ending of its own."""
+    art = (lambda k, g="": s.article(k, g)) if hasattr(s, "article") else (lambda k, g="": ("", ""))
+    kind_of = {v[0]: k for k, v in ARTICLE.items()}
+    defs = tuple(d for d in DEFS if d == "none" or art(kind_of[d])[0] == "affix")
+    classes = s.gender_classes()[1:] if hasattr(s, "gender_classes") else []
+    marks = s.g.get("gender", {}).get("marks", {})
+    genders = [("none", False)] + [(c, True) for c in classes if marks.get(c)] + \
+        [(c, False) for c in classes if any(art(k, c) != art(k) and art(k, c)[0] == "affix" for k in ARTICLE)]
+    return _combos_cached(tuple(s.cases()), defs, tuple(genders))
 
 
 @lru_cache(maxsize=8)
-def _combos_cached(cases: tuple[str, ...], defs: tuple[str, ...]) -> list[tuple]:
-    out = list(itertools.product((False, True), (False, True), DERIVS, TENSES, cases, defs))
+def _combos_cached(cases: tuple[str, ...], defs: tuple[str, ...], genders: tuple) -> list[tuple]:
+    out = [c[:6] + c[6] for c in itertools.product((False, True), (False, True), DERIVS, TENSES, cases, defs, genders)]
     out.sort(key=_cost)
     return out
 
 
 def _spell(s: Spec, root: str, combo: tuple, particles: bool = False):
-    neg, pl, deriv, tense, case, definite = combo
+    neg, pl, deriv, tense, case, definite, gender, agree = combo
     extra = {"definite": definite} if definite != "none" else {}
+    if gender != "none":
+        extra |= {"gender": gender, "agree": agree}
     out = W.inflect(s, root, neg=neg, pl=pl, deriv=deriv, tense=tense, case=case, gloss="\0", **extra)
     stem = next(i for i, (_, gl) in enumerate(out) if "\0" in gl)
     word = out[stem][0].lower()
@@ -188,14 +198,15 @@ NOMINAL = {"noun", "pron", "poss", "adj", "det", "art"}
 def _misfit(readings: dict[str, str], combo: tuple) -> int:
     """Endings the root's readings can't carry: a case on a root that is only a verb, a tense on one that is never a
     verb (Osvtest "hezesha" is he-zesha, planted, not hezes-ha, build-LOC)."""
-    _, _, _, tense, case, definite = combo
+    _, _, _, tense, case, definite, _, agree = combo
     verbal = any(k == "verb" or k.startswith("cop_") or k == "mod" for k in readings)
-    return ((case != "none" or definite != "none") and not readings.keys() & NOMINAL) + (tense != "none" and not verbal)
+    nominal_only = case != "none" or definite != "none" or agree
+    return (nominal_only and not readings.keys() & NOMINAL) + (tense != "none" and not verbal)
 
 
 def _cost(combo: tuple) -> int:
-    neg, pl, deriv, tense, case, definite = combo
-    return neg + pl + (deriv != "none") + (tense != "none") + (case != "none") + (definite != "none")
+    neg, pl, deriv, tense, case, definite, _, agree = combo
+    return neg + pl + (deriv != "none") + (tense != "none") + (case != "none") + (definite != "none") + agree
 
 
 # --- sentences -----------------------------------------------------------------------------------------------------
@@ -275,7 +286,7 @@ def _sentence(r: Reader, sent: str, held: list[str], P: int, slots: int) -> list
             a = r.analyse(low, tuple(parts))
             if a:
                 t.root = a[0][0]
-                _, t.neg, t.pl, t.deriv, t.tense, t.case, t.definite = a
+                t.neg, t.pl, t.deriv, t.tense, t.case, t.definite = a[1:7]
                 for root in a[0]:
                     for reading, lemma in r.roots[root].items():
                         t.lemmas.setdefault(reading, lemma)
@@ -303,7 +314,7 @@ def _sentence(r: Reader, sent: str, held: list[str], P: int, slots: int) -> list
                 strip = r.ending_on_name(text)
                 stem = strip[0] if strip else text
                 if strip:
-                    t.neg, t.pl, t.deriv, t.tense, t.case, t.definite = strip[1]
+                    t.neg, t.pl, t.deriv, t.tense, t.case, t.definite = strip[1][:6]
                 t.kind |= {"name", "slot"}
                 t.english = r.names.get(stem, stem)
             else:

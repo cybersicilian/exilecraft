@@ -64,7 +64,10 @@ them is in the weights.
   It also does the following:
   - folds particles (`ta+`, `+x`) onto their word;
   - reads an article said as an ending (Vessan *kung-en*, the king) as part of the word, and an article said as a
-    word (Vessan *ena*, Ostrak *ta*) as a word of its own that joins its noun's phrase, as a determiner does;
+    word (Vessan *ena*, Ostrak *ta*, Lirenna *lo* or *sa* by gender) as a word of its own that joins its noun's
+    phrase, as a determiner does;
+  - reads a gender mark on an agreeing word (Lirenna *grand-a*, *vell-o*) as part of the word. English has no
+    gender, so the mark only has to be recognised, not translated;
   - reads number words as figures;
   - puts fixed names and unknown words into slots;
   - keeps a word's readings together when the language spells two roots the same way (Urun "marut" is great-ACC
@@ -99,6 +102,7 @@ Pass means the round trip is exact.
 | Tazhri `[examples]` | 10/10 | practice |
 | Vessan `[examples]` ("the" an ending, "a" a word; SVOX) | 8/8 | practice |
 | Ostrak `[examples]` ("the" a word last in its phrase, carrying the case; no "a") | 3/3 | practice |
+| Lirenna `[examples]` (two genders; adjectives, determiners and articles agree) | 9/9 | practice |
 | Osvtest `[examples]` (OSXV, head-final, tense and negation prefixes, base-8 numbers joined with "-") | 18/18 | practice: four misses fixed on 2026-12-04: stacked prefixes; hyphen-joined numbers; a pronoun recipient said as "gave her the gold"; and "hezesha", which spells both he-zesha (planted) and hezes-ha (build-LOC), now reads as the one whose endings fit the root (case on a noun, tense on a verb), the same on every run |
 | Urun `tools/urun/wsp/cases/practice*.txt` | 32/35 | practice |
 | Urun `tools/urun/tests/fixtures.json` | 20/22 | practice |
