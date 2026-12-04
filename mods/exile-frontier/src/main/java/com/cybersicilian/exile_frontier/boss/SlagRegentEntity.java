@@ -68,7 +68,9 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * outward along the floor. Anyone still on the ground when it reaches them is burned; jump it, or step through
  * a gap. Keep just past its maul and it punches the maul out on the lazy tongs in its forearm: two jabs and a
  * bonk down a marked lane, about 8 blocks ({@link RegentPummel}); keep further off and it leaps at you, its maul coming
- * down in a ring marked on the floor ({@link RegentLeap}). Phase two (half health): it sheds its slag crust
+ * down in a ring marked on the floor ({@link RegentLeap}). Every ten seconds its organ of flue stacks lobs a jet of fire
+ * from each stack that draws, onto rings marked round everyone in reach ({@link RegentOrgan}): a choked stack has no jet
+ * to throw. Phase two (half health): it sheds its slag crust
  * (much less armour, much faster) and starts lobbing
  * molten globs that leave fire for a few seconds. It won't leave its forge; drag it more than 32 blocks and it
  * walks back and cools, healing a little. Its death sets {@code boss/slag_regent}.
@@ -107,6 +109,8 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
     public static final byte PUMMEL_CUE = 78;
     /** The jump smash's crouch, leap and landing ({@link RegentLeap}). */
     public static final byte LEAP_CUE = 79;
+    /** The Flue Barrage: its organ of stacks lobs jets of fire in a run ({@link RegentOrgan}). */
+    public static final byte ORGAN_CUE = 80;
     /**
      * Ticks from a blow's cue to its landing, each its clip's impact frame (tools/textures/boss_drafts/
      * slag_regent.choreo.json): the maul strikes at 0.95 s, the ladle lets go at 0.6 s.
@@ -122,7 +126,7 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
     private static final double SLAM_REACH = 2.9;
     /** Each cue's clip ({@code animation.slag_regent.<clip>}), by cue id less {@link #SLAM_CUE}. */
     private static final String[] CLIPS = {"maul_slam", "stamp", "ladle_fling", "stoke_call", "gutter", "shed",
-            "backdraft", "summon", RegentPummel.CLIP, RegentLeap.CLIP};
+            "backdraft", "summon", RegentPummel.CLIP, RegentLeap.CLIP, RegentOrgan.CLIP};
     /** The summon clip's length in ticks (16 beats of B07 at 136 bpm); a shorter reveal plays the stoke call. */
     private static final int SUMMON_TICKS = 141;
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("animation.slag_regent.idle");
@@ -166,6 +170,7 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
     private final RegentDraught draught = new RegentDraught();
     private final RegentPummel pummel = new RegentPummel(this);
     private final RegentLeap leap = new RegentLeap(this, arena);
+    private final RegentOrgan organ = new RegentOrgan(this, arena);
     private int waveTimer;
     private final List<Wave> waves = new ArrayList<>();
     private int globTimer;
@@ -308,7 +313,7 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
 
     @Override
     public void handleEntityEvent(byte id) {
-        if (id >= SLAM_CUE && id <= LEAP_CUE) {
+        if (id >= SLAM_CUE && id <= ORGAN_CUE) {
             triggerAnim("action", CLIPS[id - SLAM_CUE]);
             cueTicks[id - SLAM_CUE] = tickCount;
             return;
@@ -434,6 +439,11 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
         return leap;
     }
 
+    /** The Flue Barrage, for tests. */
+    RegentOrgan organ() {
+        return organ;
+    }
+
     /** The draught rule, for tests. */
     Draught draught() {
         return draught.rule();
@@ -551,12 +561,13 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
             level.sendParticles(FX.get("spatter"), getX(), getY() + 2, getZ(), 50, 1.5, 1, 1.5, 0.15);
         }
 
-        // The accordion fist answers anyone just past the slam, the jump smash anyone further off; while either plays,
-        // the waves and globs wait their turn.
+        // The accordion fist answers anyone just past the slam, the jump smash anyone further off, and the organ lobs fire
+        // at everyone in reach; while any of them plays, the waves and globs wait their turn.
         pummel.tick(level, target);
         leap.tick(level, target);
+        organ.tick(level, target);
         long now = level.getGameTime();
-        boolean busy = pummel.busy(now) || leap.busy(now);
+        boolean busy = pummel.busy(now) || leap.busy(now) || organ.busy(now);
         if (!busy) waveTimer++;
         int period = phase() == 1 ? WAVE_PERIOD : WAVE_PERIOD_SHED;
         if (!busy && waveTimer >= period - WAVE_TELEGRAPH && waves.isEmpty()) {

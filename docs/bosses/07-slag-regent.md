@@ -111,12 +111,13 @@ place it shows.
 at four); flues, per flue on or off with its damper; core, 1.0 once `plate_chest` is gone, pulsing while it gutters.
 
 **As built (2026-12-03):** a GeckoLib model from the pipeline in the [README](README.md) (`boss_drafts/slag_regent.*`,
-`SlagRegentGeoModel`, `BossGeoRenderer`), one 2× HD skin with a glowmask in place of the four images above. Thirteen
+`SlagRegentGeoModel`, `BossGeoRenderer`), one 2× HD skin with a glowmask in place of the four images above. Fourteen
 clips (`slag_regent.choreo.json`): idle, walk, the maul slam (it lands 0.95 s after the cue, `SLAM_IMPACT`, on the
 spot 3.2 blocks ahead), the stamp, the ladle fling (the glob leaves at 0.6 s, `FLING_RELEASE`), the stoke call,
 gutter, shed, backdraft, the summon (16 beats of B07 at 136 bpm), the pummel (the accordion fist, below), the jump
 smash (it leaves the floor at 1.0 s and lands at 1.8 s, `RegentLeap`; written by `boss_drafts/slag_regent_leap.py`,
-below) and death (2.2 s). The crown's dampers swing open
+below), the organ barrage (its stacks fire in a run from 0.9 s, 0.15 s apart, `RegentOrgan`; written by
+`boss_drafts/slag_regent_barrage.py`, below) and death (2.2 s). The crown's dampers swing open
 and shut with `DRAWING`; broken plates hide through `BossWear`. Two loops run on controllers of their own over all of
 it: `slag` (the ladle's slag bubbles, pops and drips) and `breathe` (Ian, 2026-12-03: "the slag regent's plates
 should breathe and pulse with magma"). On each 3 s breath every plate swells 3% and lifts half a pixel off the body
@@ -186,11 +187,11 @@ backdraft, scene), `PLATES` (4-bit mask), `STOKE_TARGET` (damper index or −1).
 | plate_shatter | event 75 + `PLATES` | 6 | the plate jumps 2 px out and hides; a crust slab lands beside it |
 | backdraft | event 76 | 50 | 40 drawing in (torso swells 8%, flue particles stream inward), 10 burst upright, arms out |
 | tapping | event 77 | 100 | 20 leap to the furnace, three maul strikes on the plug at 40, 60 and 80, steps back into the pour |
-| flue_barrage | event 78 | 30 | shoulders hunch, lit flue mouths flare in turn |
 | overpour | event 79 (Dissonant) | 60 | climbs into the furnace mouth, the furnace roars, it steps out |
 | crucible_rain | event 80 (Dissonant) | 60 | ladle raised high overhead, held, flicked |
 | death | vanilla death | 20 | slumps onto the maul; every glow fades to 0 |
 | pummel | `PUMMEL_CUE` (78 in the code) | 64 | arm comes up level over 18; the tongs shoot the maul out half way twice (jabs at 20 and 28) and all the way at 40 (the bonk, 84 px), hold, then fold home by 55 |
+| organ_barrage | `ORGAN_CUE` (80 in the code) | 50 | 11 brace (feet planted, the furnace tipped 12° so the crown leans toward the court, shoulders hunched, ladle arm out), 17 draws breath (tipped 18°, fire welling in every open mouth); from 18 the stacks fire in a run from its right to its left, one every 3 ticks (short, tall, centre, tall, short): each whips back on its spring as its jet leaves, the furnace bucks 4° under each shot, and each sounds the next note of a minor chord; the stacks smoke as it straightens by 50. Only rotation is keyed on the stacks, since the `breathe` loop's controller runs after the clips' and keys their scale and position; a choked stack's mouth is hidden, so it throws no fire and only coughs soot off its damper (`boss_drafts/slag_regent_barrage.py`) |
 | jump_smash | `LEAP_CUE` (79 in the code) | 60 | 18 crouch (knees deep, maul hauled overhead, ladle arm out, stacks roaring), push-off at 20 (legs straight, toes down), tucked at the top of the arc with the maul cocked behind its head, the swing from 32, the maul into the floor at 36 (its head bites 3 to 7 px in), bent over it to 49, wrenches it free and stands by 60; the server carries the body along the arc, the clip only poses it (feet grounded in every frame) |
 
 ## Attacks
@@ -214,6 +215,7 @@ who works the Regent.
 | Maul Slam | right arm rises overhead, maul cracks brighten, iron scrape `maul_raise`; 18 ticks; only when a player is within 5 blocks in front | a 3-wide, 5-long strip straight ahead (the maul's reach) | step sideways out of the strip; its 20-tick recovery is the melee window | 35%, knockback 1.5 blocks |
 | Accordion Pummel (Ian, 2026-12-03: "accordion pummel its fist and extend it to do a ranged bonk") | every 6 s, when a player stands between 4.5 blocks and the bonk's reach with a clear line: it turns so its fist's line runs through them and holds that facing, the right arm comes up level, the tongs grind; a flame lane marks the ground from the cue, its bar meeting the far end as the bonk lands; 40 ticks to the bonk | the lazy tongs in its forearm shoot the maul out half way twice (jabs at 20 and 28 ticks, about 5 blocks), then all the way (about 8 blocks), down a lane 1.2 blocks wide; the fist stops at the first block in its way | step out of the lane, close inside 4.5 blocks or put a block in the lane; the fist is the maul's hitbox, so strike it while it is out, and once the maul breaks it has no fist to throw | jabs 0.35× the slam's damage, the bonk 0.85× and a 1.6-block shove (`RegentPummel`) |
 | Jump Smash (Ian, 2026-12-03: "The Slag Regent should have a jump smash too") | every 10 s, when a player stands 9 to 18 blocks off on the floor in sight, and the arc and landing are clear and inside the court: it turns on them and crouches with the maul hauled overhead, the stacks roar, knees grind; a ring of radius 3.5 is marked on the floor round where they stood from the cue, filling out to its edge; 36 ticks to the blow (20 crouching, 16 in the air) | it leaps along a scripted arc 3.5 blocks high (`Leap`) and drives the maul into the floor in the ring, its body coming down inside it; it stays bent over the maul for 24 ticks | walk out of the ring (at a walk, 3.5 blocks takes under a second); it never leaps through a wall or out of its forge, so cover between you is a way out too; its 24 ticks bent over the maul are the melee window; guttered in the crouch it stays down, guttered in the air it lands without swinging | 1.0× the slam's (35%), thrown 1.2 blocks out of the ring (`RegentLeap`) |
+| Flue Barrage (Ian, 2026-12-03: "The slag regent should lob jets of fire from its pipe organ") | every 10 s (7 s once shed), at everyone within 24 blocks: it turns on its target, plants its feet and hunches so its crown of stacks leans toward the court, fire wells in every open mouth; a ring of radius 2 is marked on the floor for each jet from the cue, filling out to its edge as that jet comes down; 36 to 60 ticks to each landing | each stack that draws lobs one jet of fire (`FlueJetProjectile`, its own model) in a run from its right to its left, 3 ticks apart: up to five at full draught, the centre stack firing while any other draws. Jets are dealt round the players in turn, the first on each where they stand, any more on the same player 4.5 blocks off to either side, then behind and before. Each flies a fixed arc onto its ring and bursts there; a flame stands on the spot for 5 s | walk out of your ring, between the others (their gaps run on the diagonals); a block overhead or in the arc stops a jet where it hits; every damper shut is one jet fewer, and shutting one while it draws breath takes that stack's jet out (its ring goes); it stands braced through the whole barrage, the window to hit it | 0.55× the slam's (about 20%) and 3 s burning (`RegentOrgan`) |
 | Bellows Breath | furnace door swings open, wheeze `bellows_open`; 24 ticks; embers rise from the floor inside the cone | 60° cone, 8 blocks | get beside or behind it | 30% and 3 s burning |
 | Ladle Fling | ladle dips and scrapes, slosh `ladle_scoop`; 24 ticks; it aims at a player on a wheel if there is one (that wheel rattles: `wheel_warn`), else the farthest player | three molten globs in a spread (as built), fire in a plus for 100 ticks where each lands | step off the wheel and sidestep the arc (progress is kept); the globs are visible all flight | 15% each |
 | Stoke | every 300 ticks while any damper is shut: head snaps round and it bellows (`stoke_call`, 20 ticks), the target damper's wheel glows; it walks there (2.5 blocks/s) and wrenches it open over 30 ticks (`stoke_wrench`) | that damper opens; it uses Maul Slam on anyone at the wheel when it arrives | it ignores everyone on the way, so shut the other dampers while it walks, and clear the wheel it wants; it stands still for the 30-tick wrench, a free window to hit it | (Maul Slam's) |
@@ -237,7 +239,7 @@ every 200 ticks.
 | Accordion Pummel | as P1 | as P1 | as P1 | as P1 |
 | Jump Smash | as P1; it leaps the tap run where the arc clears | as P1 | as P1; a bridge is no shelter, but the run is no barrier to it either | as P1 |
 | Ladle Fling | as P1; within 4 blocks of the run it scoops from it (the cup flares brighter) | five globs instead of three | as P1; spread so one arc can't catch two | 15% each |
-| Flue Barrage | shoulders hunch, each lit flue mouth flares in turn with a `flue_thoomp`; 30 ticks; each landing spot shows a 2-block ember ring on the floor from launch to landing, 40 ticks | one mortar per open damper plus one per player (8 at full draught for four); aimed where players stood at launch; each leaves a clinker block for 400 ticks; one in the run leaves a one-block crust raft for 400 ticks | step out of your ring; clinker breaks in half a second with any pickaxe; shut dampers mean fewer mortars | 20% |
+| Flue Barrage | as P1, every 7 s (the plan's clinker mortars, one per player besides, are not built: a flame stands where each jet lands instead) | as P1 | as P1 | as P1 |
 | Tap Surge | the furnace roars, the run brightens and bubbles, `surge_swell`; 40 ticks; the floor 2 blocks either side glows | for 60 ticks slag spills 2 blocks either side of the channel (7 wide); bridges stay dry | get clear of the run or onto a bridge | 20% a second |
 | Stoke and Backdraft | as P1, Stoke every 200 ticks, wading the run if it must | as P1 | as P1, now routing round clinker, slabs and the run; a bridge is the fast way across | as P1 |
 
@@ -356,7 +358,7 @@ All under `exile_frontier:entity.slag_regent.*`, subtitled.
 | `backdraft_draw` / `backdraft_blast` | air sucked down four chimneys / a whump and a rush of flame |
 | `tap_strike` / `tap_burst` | a bell-like clang on cast iron / a rushing pour |
 | `surge_swell` | slag bubbling up and over |
-| `flue_thoomp` / `mortar_land` | a mortar cough / a heavy splat and sizzle |
+| `flue_thoomp` / `mortar_land` | a mortar cough / a heavy splat and sizzle (stand-ins: a low firework launch with a didgeridoo note up a minor chord per stack in the clip; a fire charge and lava pop where a jet bursts) |
 | `overpour` / `crucible_rise` | the furnace at full draught / a rising whistle |
 | `block.damper.crank` / `.wheel_warn` / `.open` / `.shut` | a ratcheting wheel / a hard rattle / a bang and a roar / a clank and quiet |
 
@@ -383,6 +385,9 @@ All under `exile_frontier:entity.slag_regent.*`, subtitled.
 **Built beside the plan:** `RegentPummel` (the accordion fist) and `RegentLeap` (the jump smash) are their own classes
 in `boss/`, each with its GameTest (`RegentPummelGameTest`, `RegentLeapGameTest`). The jump smash flies on `boss/Leap`,
 the scripted arc the Splinter Matriarch's pounce brought, moved out of her package as its second user arrived.
+`RegentOrgan` (the Flue Barrage) is one too, with `RegentOrganGameTest`; its jets (`FlueJetProjectile`, drafted by
+`boss_drafts/flue_jet_rig.py`) fly on `Leap` as well, timed on the world clock so the server and every client draw the
+same arc and each comes down as its ring fills.
 
 **Reused:** `MoltenGlobProjectile` as is (Ladle Fling, and the Hollow glob that opens a wheel); the fire bookkeeping
 (generalised below); the leash and boss bar; the built Hollow pillar eruption (now the standing rule); `Resonance`;

@@ -6856,3 +6856,21 @@ this fight) second timer to respawn. If all players are dead, then the boss desp
 6. **Which bosses**: Frontier's six built ones, by the tag `#exile_core:boss_fights`. Not yet Kaplan (nothing calls him
    back after a despawn) or the vanilla Wither and Ender Dragon (their reworks decide; the Dragon's mid-fight respawn
    is its own open call): #2078.
+
+## The Slag Regent's Flue Barrage: jets of fire from its organ ([#2081](https://github.com/cybersicilian/exilecraft/issues/2081), 2026-12-03)
+
+Ian: "The slag regent should lob jets of fire from its pipe organ." The organ is its crown of five flue stacks, which
+already breathes in a run (`slag_regent_organ.py`). The plan's Flue Barrage (docs/bosses/07) becomes that attack.
+Defaults taken:
+
+1. **From phase one, not only phase two.** It ties the fire to the verb you're learning in phase one: every damper
+   shut is one jet fewer, and one shut while it draws breath takes that stack's jet out. Every 10 s, 7 s once shed.
+2. **One jet per stack that draws, up to five.** The centre stack fires while any other draws. The plan's extra jet
+   per player is dropped, so a big group meets the same organ.
+3. **A flame, not clinker.** A jet leaves fire on its spot for 5 s through the Regent's existing fire bookkeeping. The
+   plan's clinker blocks and crust rafts are not built.
+4. **Rings dealt round the players.** The first jet on each player lands where they stand, the next ones 4.5 blocks off
+   to either side, then behind, then in front, so a way out always runs on the diagonals. Each ring has radius 2,
+   fills as its jet comes down (36 to 60 ticks), and goes if its stack never fires or cover stops its jet.
+5. **It stands braced through the barrage**, which is the window to hit it, and the waves and globs wait their turn.
+6. **About a fifth of on-band health** (0.55 of the slam) and 3 s of burning, as the plan's 20%.

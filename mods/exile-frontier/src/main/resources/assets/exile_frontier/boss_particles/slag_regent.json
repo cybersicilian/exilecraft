@@ -1,6 +1,6 @@
 {
  "_doc": "The Slag Regent's own particles (Ian, 2026-12-03: \"particle effects should be bespoke for bosses too\"): its furnace fire and the cinders it sheds, molten slag spat and dripping, black furnace soot and thinner fumes, the blast out of its firebox, clinker knocked off its crust, sparks off its hot iron and the ash it dies in. Each is exile_frontier:slag_regent/<name>, registered at startup by boss/fx/BossParticles and drawn by client/BossParticle; its sprites are textures/particle/slag_regent/<name>_<i>.png, hand-pixeled in tools/textures/boss_drafts/slag_regent.particles.txt and written by tools/textures/boss_particles.py. 'models' throw this set; 'replaces' is the vanilla stand-in each took over (boss_particles.py swap). Fields: docs/bosses/README.md, Building a boss's look, step 4.",
- "models": ["slag_regent", "molten_glob"],
+ "models": ["slag_regent", "molten_glob", "flue_jet"],
  "particles": {
   "slagfire": {
    "_doc": "A tongue of furnace fire, white at the root and sooty at the tip, that shrinks to a red ember.",

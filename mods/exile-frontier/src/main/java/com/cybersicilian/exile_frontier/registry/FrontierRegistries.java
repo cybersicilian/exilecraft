@@ -5,6 +5,7 @@ import com.cybersicilian.exile_frontier.boss.CastCopyProjectile;
 import com.cybersicilian.exile_frontier.boss.CrackedTuningForkItem;
 import com.cybersicilian.exile_frontier.boss.FoundryKeeperEntity;
 import com.cybersicilian.exile_frontier.boss.KindledCrucibleItem;
+import com.cybersicilian.exile_frontier.boss.FlueJetProjectile;
 import com.cybersicilian.exile_frontier.boss.MoltenGlobProjectile;
 import com.cybersicilian.exile_frontier.boss.SlagRegentEntity;
 import com.cybersicilian.exile_frontier.boss.GaleOrreryEntity;
@@ -85,6 +86,10 @@ public final class FrontierRegistries {
     public static final DeferredHolder<EntityType<?>, EntityType<MoltenGlobProjectile>> MOLTEN_GLOB = ENTITIES.register("molten_glob",
             () -> EntityType.Builder.<MoltenGlobProjectile>of(MoltenGlobProjectile::new, MobCategory.MISC)
                     .sized(0.5F, 0.5F).fireImmune().clientTrackingRange(8).updateInterval(10).build(ExileFrontier.MOD_ID + ":molten_glob"));
+    // The jets of fire the Regent's organ of flue stacks lobs (RegentOrgan): each flies its arc on both sides, on the world clock.
+    public static final DeferredHolder<EntityType<?>, EntityType<FlueJetProjectile>> FLUE_JET = ENTITIES.register("flue_jet",
+            () -> EntityType.Builder.<FlueJetProjectile>of(FlueJetProjectile::new, MobCategory.MISC)
+                    .sized(0.6F, 0.6F).fireImmune().clientTrackingRange(8).updateInterval(5).build(ExileFrontier.MOD_ID + ":flue_jet"));
     // The Gale Orrery (#181), rung 5 sky boss, and the planets it sets spinning in its second phase.
     public static final DeferredHolder<EntityType<?>, EntityType<GaleOrreryEntity>> GALE_ORRERY = ENTITIES.register("gale_orrery",
             () -> EntityType.Builder.<GaleOrreryEntity>of(GaleOrreryEntity::new, MobCategory.MONSTER)

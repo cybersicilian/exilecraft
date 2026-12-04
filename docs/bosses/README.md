@@ -131,7 +131,7 @@ Build these once in Exile Frontier (`boss/` and subpackages). "Grows from" names
 | **Hold** | A capped hold with break-out, ally free and a grace window | Mossback (vines), Consort (swallow) | Exile Core's rooted effect |
 | **ForceField + cover ray** | Directional or radial push with crouch, lee and per-entity factors, plus a block ray that tests cover from a source | Orrery (wind), Hollow Star (Draw), Thrummother (Fan), Choir (pane shelter) | The Orrery's built gusts |
 | **FallingStar** | A star projectile with a landing circle, flight time fixed at launch, and a crater | Dragon, Consort, Hollow Star, Echoes, Archon, Starfall craters | New (`StarShardEntity` in the Dragon plan) |
-| **BossShot** | A boss's own projectile (Ian, 2026-12-03: "every boss that fires projectiles needs its own projectiles"): a model of its own from the boss's palette, turned along its flight, a looping `flight` clip, more than one look by `look_<n>` bones | Every boss that throws something (a FallingStar is one too) | Landed 2026-12-03 (#2065): `boss/BossShot`, `client/BossShotRenderer`, `tools/textures/shot_rig.py`; the Regent's `molten_glob`, the Matriarch's `matriarch_glob` and `matriarch_shard` |
+| **BossShot** | A boss's own projectile (Ian, 2026-12-03: "every boss that fires projectiles needs its own projectiles"): a model of its own from the boss's palette, turned along its flight, a looping `flight` clip, more than one look by `look_<n>` bones | Every boss that throws something (a FallingStar is one too) | Landed 2026-12-03 (#2065): `boss/BossShot`, `client/BossShotRenderer`, `tools/textures/shot_rig.py`; the Regent's `molten_glob` and `flue_jet`, the Matriarch's `matriarch_glob` and `matriarch_shard` |
 | **Model kit** | GlowLayer, `Keys` event numbers from 70, a shown-part mask, ring-segment builder | Ring, Orrery, Choir, Escapement, Tyrant, Archon, all models | `TollingRingModel` (`bellShown`, hoop) and `Keys.java` on the art branch |
 
 Keep these in their boss until a second consumer arrives: NoiseField (Warden), PassableMark (Wither), Tether
@@ -212,7 +212,7 @@ can read, and still Minecraftesque (box models, pixel art from palette ramps, tw
    (geo, its bones' materials over the boss's, its `flight` choreography), `bosses.py`'s `SHOTS` lists it under its
    boss, and `bosses.py --only <boss> --model <model>` writes it alone on a sheet from 32 px square. Its trail and
    splash are the boss's own particles as above. A boss may fly one shot for several attacks (the Matriarch's
-   shard rains). The Slag Regent's glob and the Splinter Matriarch's venom, web and shards have theirs, and the
+   shard rains). The Slag Regent's glob and its organ's jets of fire, and the Splinter Matriarch's venom, web and shards, have theirs; the
    Foundry Keeper's cast copy is the copied item in the round, glowing hot and tumbling (`CastCopyRenderer`); the
    rest follow as each boss is built (#2065).
 5. **Check** with `geo_preview.py` (the game's view in a mirror; `--anim`, `--at`, `--frames` for a strip of a clip),
