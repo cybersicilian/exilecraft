@@ -73,10 +73,11 @@ public final class RecipeRack {
         for (Source src : pool) account(src.stack(), have, present);
         for (ItemStack s : stump.items()) account(s, have, present);
         CraftGrid grid = stump.grid();
+        boolean tray = stump.kind().tray();
         List<RackPayloads.Card> ready = new ArrayList<>(), shortOne = new ArrayList<>();
         for (RecipeHolder<CraftingRecipe> h : level.getRecipeManager().getAllRecipesFor(RecipeType.CRAFTING)) {
             CraftingRecipe r = h.value();
-            List<int[]> cells = layout(r, grid);
+            List<int[]> cells = layout(r, stump);
             if (cells == null || !StationAssignments.INSTANCE.allows(stump.station(), h, reg)) continue;
             List<Ingredient> ings = ingredients(r);
             if (checked(r)) {
@@ -93,9 +94,10 @@ public final class RecipeRack {
             long absent = 0;   // bit k: ingredient k is nowhere in reach
             int missing = 0;
             for (int k = 0; k < ings.size() && missing <= 1; k++) {
+                if (cells.get(k)[0] < 0) continue;   // the station itself, on a tray: an upgrade in place
                 if (!anyPresent(ings.get(k), present)) { absent |= bit(k); missing++; }
             }
-            boolean can = missing == 0 && have.canCraft(r, null);
+            boolean can = missing == 0 && (tray ? plan(pool, laid(ings, cells), 1, null).sets() > 0 : have.canCraft(r, null));
             if (missing == 0 && !can) absent |= bit(firstShort(pool, ings));   // there in kind, not in number
             if (can) ready.add(new RackPayloads.Card(h.id(), out.copy(), true, Items.AIR, side(r, 0, null, out, present)));
             else if (missing <= 1) shortOne.add(new RackPayloads.Card(h.id(), out.copy(), false, Items.AIR, side(r, absent, null, out, present)));
@@ -120,6 +122,8 @@ public final class RecipeRack {
         stump.returnAll(player);
         if (layOut(player, stump, pick.recipe(), pick.max() ? MAX_SETS : 1, pick.kind()) == 0) {
             Cue.want(player, pick.pos(), wanted(player, stump, pick.recipe()));   // not enough in reach for one set
+        } else if (stump.kind().tray()) {
+            stump.picked(pick.recipe());   // the tray's bill reads as the picked card first
         }
     }
 
@@ -180,9 +184,14 @@ public final class RecipeRack {
         RecipeHolder<?> any = level.getRecipeManager().byKey(id).orElse(null);
         if (any == null || !(any.value() instanceof CraftingRecipe recipe)) return 0;
         if (!StationAssignments.INSTANCE.allows(stump.station(), any, level.registryAccess())) return 0;
-        List<int[]> cells = layout(recipe, stump.grid());
+        List<int[]> cells = layout(recipe, stump);
         if (cells == null) return 0;
         List<Ingredient> ings = ingredients(recipe);
+        if (stump.kind().tray()) {
+            // the station standing in for itself (an upgrade in place) is laid by nobody
+            ings = laid(ings, cells);
+            cells = cells.stream().filter(c -> c[0] >= 0).toList();
+        }
 
         // Plan against a snapshot of every source slot, one whole set at a time, so a short set takes nothing.
         List<Source> pool = pool(player, level, stump.getBlockPos());
@@ -305,6 +314,19 @@ public final class RecipeRack {
             return recipe instanceof ShapelessRecipe || recipe.canCraftInDimensions(grid.ringCap(), grid.ringCap()) ? owned.subList(0, n) : null;
         }
         return null;
+    }
+
+    /** The station's layout for a recipe: a tray's places ({@link TrayWork#layout}) or the grid's cells. */
+    @Nullable
+    public static List<int[]> layout(CraftingRecipe recipe, CraftingStumpBlockEntity stump) {
+        return stump.kind().tray() ? TrayWork.layout(recipe, stump) : layout(recipe, stump.grid());
+    }
+
+    /** The ingredients someone lays: all but the one a tray station stands in for itself ({-1, -1} in {@code cells}). */
+    static List<Ingredient> laid(List<Ingredient> ings, List<int[]> cells) {
+        List<Ingredient> out = new ArrayList<>();
+        for (int k = 0; k < ings.size(); k++) if (cells.get(k)[0] >= 0) out.add(ings.get(k));
+        return out;
     }
 
     /** The recipe's filled slots, in reading order (empty pattern slots skipped). */

@@ -71,6 +71,20 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
     /** Game time the stump was cut from its log, and the ticks its top then takes nothing ({@link #cutNow}). */
     private long cutAt;
     private static final int CUT_REST = 10;
+    /**
+     * A tray station's places as its tier stands now (docs/crafting-stations.md): worked out on the server
+     * ({@link #refreshTier}) and sent, so the client draws and hits the same places.
+     */
+    private int places;
+    /**
+     * A laddered grid station's ring as its tier stands now (docs/crafting-stations.md; Ian, 2026-12-03: "the crafting
+     * grid can still be used"): cells past it stay inlaid but lie idle until the tier stands again. Sent like places.
+     */
+    private int tierRing;
+    /** Strokes of work on the tray's current set, and the recipe they were for (never saved: a set starts over). */
+    private int strokes;
+    @Nullable
+    private net.minecraft.resources.ResourceLocation stroking;
 
     public CraftingStumpBlockEntity(BlockPos pos, BlockState state) {
         super(CraftingRegistry.STUMP_BE.get(), pos, state);
@@ -80,6 +94,62 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
         cells = start;
         items = NonNullList.withSize(size * size, ItemStack.EMPTY);
         shelf = kind.shelf() == null ? null : new Shelf(kind.shelf(), this::synced);
+        places = kind.tray() ? 4 : 0;
+        tierRing = size;
+    }
+
+    /** A tray station's places now (its tier's), or 0 for a grid station. */
+    public int places() { return kind.tray() ? Math.min(places, items.size()) : 0; }
+
+    /** A grid station's ring as its tier stands now (its full size off a ladder). */
+    public int tierRing() { return kind.tray() ? 0 : Math.min(tierRing, size); }
+
+    /**
+     * Reads the tier the station stands at (its ladder, block, multiblock parts and workroom: crafting/tier) and
+     * sends its places, or a grid's ring, when they changed. A place or cell past the new count keeps what lies on it.
+     */
+    public void refreshTier() {
+        if (level == null || level.isClientSide) return;
+        var standing = com.cybersicilian.exile_core.crafting.tier.StationTiers.at(level, worldPosition, station());
+        if (kind.tray()) {
+            int now = standing.map(s -> s.tier().places()).orElse(places);
+            if (now != places) {
+                places = now;
+                synced();
+            }
+            return;
+        }
+        int ring = standing.map(s -> Math.min(size, s.tier().ring())).orElse(size);
+        if (ring != tierRing) {
+            tierRing = ring;
+            synced();
+        }
+    }
+
+    /** One more stroke on the set for {@code recipe}; a different recipe starts the count over. Returns the count. */
+    int stroked(net.minecraft.resources.ResourceLocation recipe) {
+        if (!recipe.equals(stroking)) {
+            stroking = recipe;
+            strokes = 0;
+        }
+        return ++strokes;
+    }
+
+    /** A card picked on the rack: on a tray, the bill reads as this recipe first when several share it. */
+    void picked(net.minecraft.resources.ResourceLocation recipe) {
+        last = recipe;
+        changed();
+    }
+
+    void resetStrokes() {
+        strokes = 0;
+        stroking = null;
+    }
+
+    /** Empties the tray and shelf before an upgrade in place swaps the block (TrayWork carries them over). */
+    void emptyForUpgrade() {
+        Collections.fill(items, ItemStack.EMPTY);
+        if (shelf != null) shelf.clearContent();
     }
 
     /** The shelf under a bench's top, or null. */
@@ -105,7 +175,10 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
     /** Whether any cell beyond the starting 2x2 has been inlaid. */
     public boolean upgraded() { return cells != start; }
 
-    public boolean owns(int row, int col) { return grid().owns(row, col); }
+    public boolean owns(int row, int col) {
+        if (kind.tray()) return row >= 0 && col >= 0 && col < size && row * size + col < places();
+        return grid().owns(row, col) && CraftGrid.ringOf(row, col) <= tierRing();
+    }
 
     public ItemStack item(int row, int col) { return items.get(row * size + col); }
 
@@ -187,11 +260,20 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
 
     /** Inlays a bare cell, if it touches an owned one and the player can pay its ring's coins. */
     void buy(ServerPlayer player, int row, int col) {
+        if (kind.tray()) {
+            Cue.no(player, worldPosition);   // a tray's places come with its tier, not with coins
+            return;
+        }
         CraftGrid g = grid();
         int ring = CraftGrid.ringOf(row, col);
         if (g.owns(row, col)) return;
         if (ring > size) {
             Cue.no(player, worldPosition);
+            return;
+        }
+        refreshTier();
+        if (ring > tierRing()) {
+            Cue.no(player, worldPosition);   // the ring past its tier waits for the next one (workroom, parts, block)
             return;
         }
         if (!g.canBuy(row, col)) {
@@ -268,15 +350,33 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
 
     // ---- Crafting ------------------------------------------------------------------------------------------
 
-    /** The laid-out items, trimmed to their bounding box, and where that box sits on the grid. */
-    record Layout(CraftingInput input, int top, int left) {}
+    /**
+     * A recipe's input as laid out here, and for each of its slots the index of the cell or tray place it comes from
+     * (-1 for a gap, or for the station standing in for itself on a tray).
+     */
+    record Layout(CraftingInput input, int[] cellOf) {}
+
+    /** What the station makes now: the recipe, its layout, and on a tray how it was read ({@code fit}). */
+    record Match(RecipeHolder<CraftingRecipe> holder, Layout layout, @Nullable TrayWork.Fit fit) {}
+
+    /** The recipe the grid or tray makes now, or null. */
+    @Nullable
+    Match matchNow() {
+        if (kind.tray()) {
+            TrayWork.Fit f = TrayWork.match(this);
+            return f == null ? null : new Match(f.holder(), f.layout(), f);
+        }
+        Layout layout = layout();
+        RecipeHolder<CraftingRecipe> h = match(layout);
+        return h == null ? null : new Match(h, layout, null);
+    }
 
     @Nullable
     Layout layout() {
         int top = size, left = size, bottom = -1, right = -1;
         for (int r = 0; r < size; r++) {
             for (int c = 0; c < size; c++) {
-                if (item(r, c).isEmpty()) continue;
+                if (item(r, c).isEmpty() || !owns(r, c)) continue;   // an idle cell past the tier's ring isn't read
                 top = Math.min(top, r);
                 bottom = Math.max(bottom, r);
                 left = Math.min(left, c);
@@ -286,8 +386,15 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
         if (bottom < 0) return null;
         int w = right - left + 1, h = bottom - top + 1;
         List<ItemStack> list = new ArrayList<>(w * h);
-        for (int r = top; r <= bottom; r++) for (int c = left; c <= right; c++) list.add(item(r, c));
-        return new Layout(CraftingInput.of(w, h, list), top, left);
+        int[] cellOf = new int[w * h];
+        for (int r = top; r <= bottom; r++) {
+            for (int c = left; c <= right; c++) {
+                boolean read = owns(r, c);
+                cellOf[list.size()] = read ? r * size + c : -1;
+                list.add(read ? item(r, c) : ItemStack.EMPTY);
+            }
+        }
+        return new Layout(CraftingInput.of(w, h, list), cellOf);
     }
 
     /** The recipe the layout makes here: the stump's own recipes first, then the ones your own grid could do. */
@@ -313,19 +420,28 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
         if (level == null) return;
         StationAssignments.Station station = StationAssignments.INSTANCE.station(station());
         if (all && gridEmpty() && last != null) RecipeRack.layOut(player, this, last, RecipeRack.MAX_SETS);
+        if (kind.tray()) {
+            // a tray is worked: strokes at the front edge before the set comes off (more for a bigger bill)
+            Match first = matchNow();
+            if (first == null || first.fit() == null) {
+                Cue.no(player, worldPosition);
+                return;
+            }
+            if (!TrayWork.stroke(player, this, first.fit())) return;
+        }
         int made = 0, botched = 0;
         ItemStack shown = ItemStack.EMPTY;
         for (int n = 0; n < (all ? BATCH_CAP : 1); n++) {
-            Layout layout = layout();
-            RecipeHolder<CraftingRecipe> h = match(layout);
-            if (h == null && all && last != null && made > 0) {
+            Match m = matchNow();
+            if (m == null && all && last != null && made > 0) {
                 // the grid ran dry (or only leftovers remain): hand them back and lay the next sets out from reach
                 returnAll(player);
                 if (RecipeRack.layOut(player, this, last, RecipeRack.MAX_SETS) == 0) break;
-                layout = layout();
-                h = match(layout);
+                m = matchNow();
             }
-            if (h == null) break;
+            if (m == null) break;
+            Layout layout = m.layout();
+            RecipeHolder<CraftingRecipe> h = m.holder();
             RecipeSkills.Rule rule = RecipeSkills.INSTANCE.rule(h.id());   // a skill's recipe (grafting): its level, its XP
             if (rule != null && !rule.allows(player)) {
                 if (made == 0) RecipeSkills.refuse(player, worldPosition, rule);
@@ -334,14 +450,27 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
             last = h.id();
             ItemStack out = h.value().assemble(layout.input(), level.registryAccess());
             if (out.isEmpty()) break;
-            if (rule != null && rule.reach(player).botches(level.random.nextDouble())) {
+            boolean reaching = rule != null && rule.reach(player).botches(level.random.nextDouble())
+                    || TierWork.botches(player, this, m.fit() != null ? m.fit().rank() : TierWork.rank(this, h.value()),
+                            level.random.nextDouble());
+            if (reaching) {
                 // reaching above your skill (ReachRules): the set is spent, the lesson is kept
                 int spentSet = spend(layout, h, back -> give(player, back), true).used();
-                ExileXp.award(player, rule.skill(), rule.xp() > 0 ? rule.xp() : spentSet * station.xpPerIngredient());
-                if (botched++ == 0) RecipeSkills.botched(player, worldPosition, rule);
+                com.cybersicilian.exile.rules.Skill learns = rule != null ? rule.skill() : station.skill();
+                if (learns != null) ExileXp.award(player, learns, rule != null && rule.xp() > 0 ? rule.xp() : spentSet * station.xpPerIngredient());
+                if (botched++ == 0) {
+                    if (rule != null) RecipeSkills.botched(player, worldPosition, rule);
+                    else Cue.no(player, worldPosition);
+                }
                 continue;
             }
             Spent spent = spend(layout, h, back -> give(player, back), true);
+            if (m.fit() != null && TrayWork.upgrades(this, m.fit(), out)) {
+                // the next tier's station, made on this one: it becomes it where it stands
+                last = null;
+                TrayWork.upgrade(this);
+                return;
+            }
             int used = spent.used();
             List<ItemStack> consumed = spent.consumed();
             out.onCraftedBy(level, player, out.getCount());
@@ -357,6 +486,7 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
             com.cybersicilian.exile.rules.Skill trains = rule != null ? rule.skill() : station.skill();
             String key = "make:" + BuiltInRegistries.ITEM.getKey(out.getItem());
             if (shown.isEmpty()) shown = out.copy();
+            give(player, TierWork.extra(player, this, out, level.random.nextDouble()));   // finer work wastes less
             give(player, out);
             if (dish) { /* Cooking.dishCooked trained it */ }
             else if (n == 0) ExileXp.awardFirst(player, trains, xp, key);
@@ -382,10 +512,11 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
      */
     Spent spend(Layout layout, RecipeHolder<CraftingRecipe> h, java.util.function.Consumer<ItemStack> back, boolean keep) {
         NonNullList<ItemStack> rest = h.value().getRemainingItems(layout.input());
-        int w = layout.input().width(), used = 0;
+        int used = 0;
         List<ItemStack> consumed = new ArrayList<>();
         for (int i = 0; i < rest.size(); i++) {
-            int idx = (layout.top() + i / w) * size + layout.left() + i % w;
+            int idx = i < layout.cellOf().length ? layout.cellOf()[i] : -1;
+            if (idx < 0) continue;   // a gap, or the station standing in for itself
             ItemStack here = items.get(idx);
             if (!here.isEmpty()) {
                 if (rest.get(i).isEmpty()) consumed.add(here.copyWithCount(1));
@@ -419,9 +550,9 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
 
     private void updateResult() {
         if (level == null || level.isClientSide) return;
-        Layout layout = layout();
-        RecipeHolder<CraftingRecipe> h = match(layout);
-        result = h == null ? ItemStack.EMPTY : h.value().assemble(layout.input(), level.registryAccess());
+        refreshTier();
+        Match m = matchNow();
+        result = m == null ? ItemStack.EMPTY : m.holder().value().assemble(m.layout().input(), level.registryAccess());
     }
 
     // ---- A worker at the station (Workable.Station; the verbs are StumpWork's) ------------------------------
@@ -472,6 +603,8 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
         if (!result.isEmpty()) tag.put("result", result.save(registries));
         if (last != null) tag.putString("last", last.toString());
         if (shelf != null) shelf.save(tag, registries);
+        if (kind.tray()) tag.putInt("places", places);
+        else tag.putInt("tier_ring", tierRing);
     }
 
     @Override
@@ -484,6 +617,8 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
         last = tag.contains("last") ? net.minecraft.resources.ResourceLocation.tryParse(tag.getString("last")) : null;
         if (tag.contains("crafts")) crafts = tag.getInt("crafts");
         if (shelf != null) shelf.load(tag, registries);
+        if (kind.tray() && tag.contains("places")) places = tag.getInt("places");
+        if (!kind.tray() && tag.contains("tier_ring")) tierRing = tag.getInt("tier_ring");
     }
 
     @Override

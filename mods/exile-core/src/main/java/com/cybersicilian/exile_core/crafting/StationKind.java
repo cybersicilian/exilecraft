@@ -26,9 +26,14 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * @param top      the work surface's height, in blocks
  * @param span     how much of the block's width the grid covers, in blocks
  * @param shelf    the shelf under the top, or null (a stump, the prep table's block)
+ * @param tray     whether its top is a parts tray rather than a grid (docs/crafting-stations.md): the makings lie a
+ *                 stack per place, a recipe matches as a bill of materials ({@link TrayWork}), and it is worked with
+ *                 strokes, its places from its family's ladder ({@code crafting/tier/StationLadders}). For the artisan
+ *                 families' stations; general crafting keeps its grid (Ian, 2026-12-03: "the crafting grid can still
+ *                 be used, it's just for these artisinal processes, I want something else"), tiered by its ladder
  */
 public record StationKind(ResourceLocation id, int cap, float top, float span, VoxelShape shape, boolean general,
-                          @Nullable Shelf.Layout shelf) {
+                          @Nullable Shelf.Layout shelf, boolean tray) {
     public StationKind {
         if (cap < 3 || cap > 6) throw new IllegalArgumentException("station cap 3..6");
     }
@@ -46,19 +51,20 @@ public record StationKind(ResourceLocation id, int cap, float top, float span, V
 
     private static final VoxelShape BENCH = Block.box(0, 0, 0, 16, 14, 16);
 
-    public static final StationKind STUMP = add("crafting_stump", 3, 12, 12, Block.box(1, 0, 1, 15, 12, 15), true, null);
-    public static final StationKind WORKBENCH = add("workbench", 4, 14, 14, BENCH, true, BENCH_SHELF);
-    public static final StationKind ENGINEERING_BENCH = add("engineering_bench", 5, 14, 15, BENCH, true, BENCH_SHELF);
-    public static final StationKind GRAND_ASSEMBLY_TABLE = add("grand_assembly_table", 6, 14, 15, BENCH, true, BENCH_SHELF);
+    public static final StationKind STUMP = add("crafting_stump", 3, 12, 12, Block.box(1, 0, 1, 15, 12, 15), true, null, false);
+    /** The joinery's ladder (docs/crafting-stations.md): workbench, engineering bench, grand assembly table, tiered grids. */
+    public static final StationKind WORKBENCH = add("workbench", 4, 14, 14, BENCH, true, BENCH_SHELF, false);
+    public static final StationKind ENGINEERING_BENCH = add("engineering_bench", 5, 14, 15, BENCH, true, BENCH_SHELF, false);
+    public static final StationKind GRAND_ASSEMBLY_TABLE = add("grand_assembly_table", 6, 14, 15, BENCH, true, BENCH_SHELF, false);
     /** The kitchen's prep table: the stump's 3x3 on a butcher's block, for dishes only (not a general station). */
-    public static final StationKind PREP_TABLE = add("prep_table", 3, 12, 12, Block.box(1, 0, 1, 15, 12, 15), false, null);
+    public static final StationKind PREP_TABLE = add("prep_table", 3, 12, 12, Block.box(1, 0, 1, 15, 12, 15), false, null, false);
     /** The Arcana study's table (#1499, #1185): a 3x3 bench for magic's grid recipes only (not a general station). */
-    public static final StationKind ARCANA_BENCH = add("arcana_bench", 3, 14, 12, BENCH, false, BENCH_SHELF);
+    public static final StationKind ARCANA_BENCH = add("arcana_bench", 3, 14, 12, BENCH, false, BENCH_SHELF, false);
 
     private static StationKind add(String path, int cap, float topPx, float spanPx, VoxelShape shape, boolean general,
-                                   @Nullable Shelf.Layout shelf) {
+                                   @Nullable Shelf.Layout shelf, boolean tray) {
         StationKind k = new StationKind(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, path), cap,
-                topPx / 16f, spanPx / 16f, shape, general, shelf);
+                topPx / 16f, spanPx / 16f, shape, general, shelf, tray);
         KINDS.put(k.id(), k);
         return k;
     }
