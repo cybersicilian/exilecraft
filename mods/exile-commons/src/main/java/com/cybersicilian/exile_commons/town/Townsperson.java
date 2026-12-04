@@ -13,6 +13,8 @@ public final class Townsperson {
     public final UUID id;
     /** Specialist definition id such as "exile_frontier:mender", or null for common folk. */
     public final String specialist;
+    /** Their species (Exile Core's species ids, docs/characters.md § Home settlements); "" until their town gives them one. */
+    public String species = "";
     public String profession;
     public final Map<String, Long> skillXp = new HashMap<>();
     public final Map<UUID, Integer> relationships = new HashMap<>();

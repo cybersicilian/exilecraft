@@ -182,6 +182,7 @@ public final class DailyTick {
                 entity.setHome(town.center);
                 entity.setOutfit(person.profession);
                 entity.setChild(person.isChild(town.settlement.day));
+                entity.setSpecies(TownFolk.species(level.getServer(), town, person));
             }
             entity.setUUID(person.id);
             entity.moveTo(town.center.getX() + 0.5, town.center.getY(), town.center.getZ() + 0.5, 0, 0);
@@ -199,6 +200,7 @@ public final class DailyTick {
             if (level.getEntity(person.id) instanceof TownspersonEntity entity) {
                 entity.setOutfit(person.profession);
                 entity.setChild(person.isChild(town.settlement.day)); // comes of age at dawn
+                entity.setSpecies(TownFolk.species(level.getServer(), town, person));
             }
         }
     }

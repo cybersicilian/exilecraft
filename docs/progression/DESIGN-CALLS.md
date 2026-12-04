@@ -7052,3 +7052,22 @@ docs/characters.md § The Clothes page, docs/dyes.md § Dye slots.
 - **By default:** most backgrounds wake with an accessory of their trade (`exile/characters/clothes.json`); Roll
   clothes rolls the new places at lower odds than the body (face 15%, neck and hands 25%, waist 40%).
 - **Left for later:** a first look in a client #2150; whole-outfit presets #2152 (asked of Ian there).
+
+## Home settlements on the creation sheet (2026-12-03)
+
+Ian: "When you choose a race, it should also give you the option of 'home settlements' - 3 random ones in the world
+that have a decent population of your species at random". His card: a home is the character's origin, and every
+character still wakes at the Wake Hall (Act 0 stays whole, and a group starts together). Defaults taken
+(docs/characters.md § Home settlements):
+
+1. **Townsfolk get species.** Towns were all Humans, so "a decent population of your species" needed folk of many
+   kinds: each town keeps a mix led by its builders' people (a faction's race never leads), and newcomers fill it.
+2. **Decent is a fifth** of the folk. A world with too few such places tops the offer up with the places where most of
+   that species live, so a sheet never offers nothing while any town has some of them.
+3. **The history's settlements count.** A fresh world has few Commons towns loaded, so the history's standing seats
+   and hamlets are offered too, and the one taken as a home is raised as a town (the world turn's hamlet raising) under
+   its own name. Raising every history settlement stays #1677.
+4. **What a home does:** its folk start friendly (+25) and it is written into the record of places the map, compass
+   bar and Ledger read. No spawn, respawn or kit from it.
+5. **Own kind starts friendly** (+25), whatever the townsfolk's prejudice, since towns now hold Kobolds and Illagers
+   among others.

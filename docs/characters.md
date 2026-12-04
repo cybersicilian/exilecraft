@@ -330,6 +330,35 @@ Kinship (`species.kin`, an Exile Legends faction id) does more than regard:
   people the whole faction takes them for a foe (`FactionHooks.KIN_GRUDGE`).
 - **Gifts count double.** A wanted gift handed to a member of an open kin faction steps the town's standing twice.
 
+### Home settlements
+
+Ian, 3 Dec 2026: "When you choose a race, it should also give you the option of 'home settlements' - 3 random ones in
+the world that have a decent population of your species at random". By his card, every character still wakes at the
+Wake Hall: the home is where it is from, not where it starts.
+
+- **Towns have folk of many species.** Every town keeps a mix (`Settlement.folk`): one species of its builders' people
+  leads it with 50 to 70 percent, and one to three others of any species share the rest. A faction's race never leads
+  a town. Commons' towns are Settler-built; a settlement of the history is led by the people who built it. Each
+  townsperson takes the kind their town is furthest short of (`Folk.next`), kept on the ledger (`Townsperson.species`)
+  and drawn in that species' tones, ears, horns and tails (`TownspersonEntity` syncs it to `FolkRenderer`).
+  Specialists keep their own looks. Townsfolk from before get theirs at the next dawn.
+- **The offer.** Under the species list, the Species page lists three homes for the species picked: places where it
+  is at least a fifth of the folk (`Folk.DECENT`), drawn at random, the same three each time the sheet opens for that
+  character. Each row shows the head of the species most of its folk are, its name and your species' share; hovering
+  shows how far and which way it lies from the Wake Hall and who lives there. The first is picked to start with, a new
+  species re-picks, and **Roll all** draws one. A world with too few decent places tops up with the ones where most of
+  that species live; a world with no towns and no history offers none ("No town known yet").
+- **Where the places come from** (`Homes.Source`): Exile Commons' towns with people in them, and Exile Legends'
+  seats and hamlets of the history still standing when the world was made, by the name their people gave them
+  (`RealmHomes`). A history settlement taken as a home is planned to be raised when its ground loads (the world turn's
+  hamlets, `RealmHamlets`), under that name and with that mix, so it is a real town when the character gets there.
+- **What a home does.** Its folk start friendly to the character (+25, as a kin faction's envoys do, unless their
+  first impression is warmer), and the home is written into the character's record of places (key
+  `exile_core:home`, a village), so the atlas, the compass bar (within 1,024 blocks) and the Ledger show it from the
+  first day. Kept per character in `<world>/data/exile_core_homes.dat`; characters from before have none.
+- **Own kind.** A townsperson of the character's own species starts friendly to it too (+25), whatever the
+  townsfolk's prejudice: a town's Kobolds are not uneasy about a Kobold.
+
 ### Backgrounds
 
 A background is Crawl's: **a starting kit plus a skill head start**, and one boon and one flaw (#1707; Ian, 1 Dec 2026, by
@@ -603,6 +632,8 @@ are asked for by feat id where they act.
 - `Characters.keepWithAccount(attachmentId)`: an attachment that stays with the account across swaps.
 - `SleeperWokeEvent`: after a wake or a new character (`fresh`).
 - `Characters.sicknessScale(player, sickness)`, `Characters.effects(player)`: the character's levers.
+- `Homes.of(server, id)`: a character's home (key, name, dimension, x, z), awake or asleep; `Homes.register(Source)`
+  adds places to offer (each a `Folk.Place` with its folk).
 - `Characters.species(player)`, `Characters.species(server, id)` (awake or asleep), `Characters.kin(player)`,
   `Characters.regard(server, id, people)`: the character's species, kin faction and first impression on a people.
 - `Sleepers.awaitingCreation(player)`: the body waits for its first sheet; hold first-login scenes until it's done.

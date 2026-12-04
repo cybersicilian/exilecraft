@@ -50,6 +50,8 @@ final class Draft {
     private boolean dressed;
     private Map<Place, ItemStack> worn;
     String name;
+    /** The key of the home picked among the species' offered ones ({@code CharacterNet.HomeLine}); "" when none is offered. */
+    String home = "";
     /** The last rolled name: while the sheet still holds it, a new species or body rolls one to match. */
     private String lastRoll = "";
 
@@ -60,11 +62,12 @@ final class Draft {
         look = kit().roll(speciesId(), rng);
         redress();
         name = rollNameFor();
+        home = homes().isEmpty() ? "" : homes().get(0).key();
     }
 
     Draft(CharacterNet.LookView view) {
         this(new CharacterNet.CreationView(false, List.of(new SpeciesLine(view.species(), "", "", "", "", "", "", "", 0,
-                view.scale(), List.of(), List.of())), List.of(), List.of(), List.of(), 0, 0));
+                view.scale(), List.of(), List.of())), List.of(), List.of(), List.of(), 0, 0, List.of()));
         look = view.look();
     }
 
@@ -83,6 +86,17 @@ final class Draft {
         for (String slot : kit().form(speciesId()).bare()) shed.put(slot, whole.pick(slot));
         look = kit().become(whole, from, speciesId(), rng);
         renameIfRolled();
+        if (!speciesId().equals(from)) home = homes().isEmpty() ? "" : homes().get(0).key();
+    }
+
+    /** The homes offered to the species picked, in the order the sheet lists them. */
+    List<CharacterNet.HomeLine> homes() {
+        return view.homes().stream().filter(h -> h.species().equals(speciesId())).toList();
+    }
+
+    /** The home picked, if any is offered. */
+    Optional<CharacterNet.HomeLine> homeLine() {
+        return homes().stream().filter(h -> h.key().equals(home)).findFirst();
     }
 
     void background(String id) {
@@ -90,6 +104,11 @@ final class Draft {
         flaws.remove(background.flaw());
         boons.remove(background.boon());
         redress();
+    }
+
+    /** A species' name as the sheet shows it; its id when the view has none. */
+    String speciesName(String id) {
+        return view.species().stream().filter(s -> s.id().equals(id)).map(SpeciesLine::name).findFirst().orElse(id);
     }
 
     /** Whether a background suits the species picked. */
@@ -194,6 +213,8 @@ final class Draft {
         dressed = false;
         redress();
         name = rollNameFor();
+        List<CharacterNet.HomeLine> offered = homes();
+        home = offered.isEmpty() ? "" : offered.get(rng.nextInt(offered.size())).key();
     }
 
     /** Trait points: the species' plus one per flaw. */

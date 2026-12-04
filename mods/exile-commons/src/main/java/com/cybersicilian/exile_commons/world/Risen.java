@@ -184,6 +184,7 @@ public final class Risen {
         e.setOutfit(person.profession);
         e.setVillage(town.village);
         e.setChild(person.isChild(s.day));
+        e.setSpecies(TownFolk.species(level.getServer(), town, person));
         e.copyPosition(z);
         if (z.hasCustomName()) e.setCustomName(z.getCustomName());
         z.discard();

@@ -70,6 +70,9 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
             SynchedEntityData.defineId(TownspersonEntity.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<String> VILLAGE =
             SynchedEntityData.defineId(TownspersonEntity.class, EntityDataSerializers.STRING);
+    /** Their species, as their town's ledger gives it ({@code TownFolk}); "" draws a Human. */
+    private static final EntityDataAccessor<String> SPECIES =
+            SynchedEntityData.defineId(TownspersonEntity.class, EntityDataSerializers.STRING);
     /** A body their definition gives them: {@link #SLENDER}, {@link #BROAD}, or 0 for the one their id gives. */
     private static final EntityDataAccessor<Byte> BUILD =
             SynchedEntityData.defineId(TownspersonEntity.class, EntityDataSerializers.BYTE);
@@ -113,6 +116,7 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
         builder.define(SPECIALIST, "");
         builder.define(OUTFIT, "");
         builder.define(VILLAGE, "");
+        builder.define(SPECIES, "");
         builder.define(BUILD, (byte) 0);
         builder.define(CHILD, false);
     }
@@ -194,6 +198,15 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
     @Override public String outfit() { return entityData.get(OUTFIT); }
 
     @Override public String village() { return entityData.get(VILLAGE); }
+
+    @Override public String species() {
+        String s = entityData.get(SPECIES);
+        return s.isEmpty() ? Looks.HUMAN : s;
+    }
+
+    public void setSpecies(@Nullable String species) {
+        entityData.set(SPECIES, species == null ? "" : species);
+    }
 
     /** The village type whose accent this person wears (#453), from their town; null or "" for none. */
     public void setVillage(@Nullable String village) {
@@ -476,6 +489,7 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
         tag.putBoolean("Bound", bound);
         tag.putString("Outfit", outfit());
         if (!village().isEmpty()) tag.putString("Village", village());
+        if (!entityData.get(SPECIES).isEmpty()) tag.putString("Species", entityData.get(SPECIES));
         if (isBaby()) tag.putBoolean("Child", true);
         if (home != null) tag.putLong("Home", home.asLong());
         if (bed != null) tag.putLong("Bed", bed.asLong());
@@ -488,6 +502,7 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
         bound = tag.getBoolean("Bound");
         entityData.set(OUTFIT, tag.getString("Outfit"));
         entityData.set(VILLAGE, tag.getString("Village"));
+        entityData.set(SPECIES, tag.getString("Species"));
         residentId().map(ResidentDefinitions::get).ifPresent(this::build); // theirs to say, so never saved
         entityData.set(CHILD, tag.getBoolean("Child"));
         if (tag.contains("Home")) setHome(BlockPos.of(tag.getLong("Home")));

@@ -6,6 +6,7 @@ import com.cybersicilian.exile.rules.character.Appearance;
 import com.cybersicilian.exile.rules.character.Creation;
 import com.cybersicilian.exile.rules.character.Effects;
 import com.cybersicilian.exile.rules.character.Flaw;
+import com.cybersicilian.exile.rules.character.Folk;
 import com.cybersicilian.exile.rules.character.Garment;
 import com.cybersicilian.exile.rules.character.Roster;
 import com.cybersicilian.exile.rules.character.Sheet;
@@ -61,9 +62,18 @@ public final class CharacterNet {
 
     public record Line(String id, String name, String text) {}
 
-    /** What creation chooses from; {@code first} when this is the account's first character (no way back out). */
+    /**
+     * A home offered to a species ({@link Homes}): the place's key and name, how far and which way it lies from the Wake
+     * Hall ({@code distance} -1 in another dimension) and its folk, largest share first.
+     */
+    public record HomeLine(String species, String key, String name, int distance, String bearing, List<Folk.Share> folk) {}
+
+    /**
+     * What creation chooses from; {@code first} when this is the account's first character (no way back out), and
+     * {@code homes} the homes offered to each species.
+     */
     public record CreationView(boolean first, List<SpeciesLine> species, List<BackgroundLine> backgrounds, List<Line> feats,
-                               List<Line> flaws, int maxBoons, int maxFlaws) implements CustomPacketPayload {
+                               List<Line> flaws, int maxBoons, int maxFlaws, List<HomeLine> homes) implements CustomPacketPayload {
         public static final Type<CreationView> TYPE = payloadType("creation_view");
         public static final StreamCodec<FriendlyByteBuf, CreationView> CODEC = StreamCodec.of((b, v) -> {
             b.writeBoolean(v.first);
@@ -79,13 +89,18 @@ public final class CharacterNet {
             list(b, v.flaws, (o, l) -> strings(o, l.id, l.name, l.text));
             b.writeVarInt(v.maxBoons);
             b.writeVarInt(v.maxFlaws);
+            list(b, v.homes, (o, h) -> {
+                strings(o, h.species, h.key, h.name, h.bearing).writeVarInt(h.distance);
+                list(o, h.folk, (f, share) -> f.writeUtf(share.species()).writeVarInt(share.percent()));
+            });
         }, b -> new CreationView(b.readBoolean(),
                 list(b, i -> new SpeciesLine(s(i), s(i), s(i), s(i), s(i), s(i), s(i), s(i), i.readVarInt(), i.readFloat(),
                         list(i, CharacterNet::s), list(i, CharacterNet::s))),
                 list(b, i -> new BackgroundLine(s(i), s(i), s(i), s(i), s(i), s(i), s(i), s(i), s(i), clothes(i))),
                 list(b, i -> new Line(s(i), s(i), s(i))),
                 list(b, i -> new Line(s(i), s(i), s(i))),
-                b.readVarInt(), b.readVarInt()));
+                b.readVarInt(), b.readVarInt(),
+                list(b, CharacterNet::home)));
 
         @Override
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
@@ -202,8 +217,8 @@ public final class CharacterNet {
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
-    /** A finished creation sheet. */
-    public record Create(Sheet sheet) implements CustomPacketPayload {
+    /** A finished creation sheet, and the key of the home picked with it ("" for none). */
+    public record Create(Sheet sheet, String home) implements CustomPacketPayload {
         public static final Type<Create> TYPE = payloadType("create_character");
         public static final StreamCodec<FriendlyByteBuf, Create> CODEC = StreamCodec.of((b, c) -> {
             strings(b, c.sheet.name(), c.sheet.species(), c.sheet.background());
@@ -211,8 +226,9 @@ public final class CharacterNet {
             list(b, c.sheet.flaws(), FriendlyByteBuf::writeUtf);
             CharacterData.writeLook(b, c.sheet.look());
             clothes(b, c.sheet.clothes());
+            b.writeUtf(c.home);
         }, b -> new Create(new Sheet(s(b), s(b), s(b), list(b, CharacterNet::s), list(b, CharacterNet::s),
-                CharacterData.readLook(b), clothes(b))));
+                CharacterData.readLook(b), clothes(b)), s(b)));
 
         @Override
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
@@ -303,7 +319,9 @@ public final class CharacterNet {
                 else sendRegister(p);
             }));
             r.playToServer(Create.TYPE, Create.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
-                if (ctx.player() instanceof ServerPlayer p) Sleepers.create(p, msg.sheet);
+                if (!(ctx.player() instanceof ServerPlayer p)) return;
+                Homes.ask(p, msg.home);   // taken when the character made wakes
+                Sleepers.create(p, msg.sheet);
             }));
             r.playToServer(Act.TYPE, Act.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
                 if (!(ctx.player() instanceof ServerPlayer p)) return;
@@ -343,7 +361,8 @@ public final class CharacterNet {
         for (Feats.Feat f : SkillTable.feats().values()) feats.add(new Line(f.id(), f.name(), f.text()));
         List<Line> flaws = new ArrayList<>();
         for (Flaw f : CharacterTable.flaws().values()) if (f.pickable()) flaws.add(new Line(f.id(), f.name(), f.text()));
-        ToClient.send(p, new CreationView(first, species, backgrounds, feats, flaws, Creation.MAX_BOONS, Creation.MAX_FLAWS));
+        ToClient.send(p, new CreationView(first, species, backgrounds, feats, flaws, Creation.MAX_BOONS, Creation.MAX_FLAWS,
+                Homes.lines(p)));
     }
 
     /** A species' height against a Human's, from its scale modifiers (added to the base scale of 1). */
@@ -391,6 +410,12 @@ public final class CharacterNet {
     }
 
     private static String s(FriendlyByteBuf b) { return b.readUtf(); }
+
+    private static HomeLine home(FriendlyByteBuf b) {
+        String species = s(b), key = s(b), name = s(b), bearing = s(b);
+        int distance = b.readVarInt();
+        return new HomeLine(species, key, name, distance, bearing, list(b, i -> new Folk.Share(s(i), i.readVarInt())));
+    }
 
     private static FriendlyByteBuf strings(FriendlyByteBuf b, String... values) {
         for (String v : values) b.writeUtf(v == null ? "" : v);

@@ -423,6 +423,14 @@ public final class SettlementData extends SavedData {
         ListTag exhibited = new ListTag();
         s.exhibited.forEach(sp -> exhibited.add(StringTag.valueOf(sp)));
         tag.put("exhibited", exhibited);
+        ListTag folk = new ListTag();
+        s.folk.forEach(f -> {
+            CompoundTag ft = new CompoundTag();
+            ft.putString("species", f.species());
+            ft.putInt("percent", f.percent());
+            folk.add(ft);
+        });
+        tag.put("folk", folk);
         return tag;
     }
 
@@ -467,6 +475,10 @@ public final class SettlementData extends SavedData {
             s.ward.mount(tt.getString("species"), new Pos(at.getX(), at.getY(), at.getZ()));
         }
         for (Tag sp : tag.getList("exhibited", Tag.TAG_STRING)) s.exhibited.add(sp.getAsString());
+        for (Tag f : tag.getList("folk", Tag.TAG_COMPOUND)) {
+            CompoundTag ft = (CompoundTag) f;
+            s.folk.add(new com.cybersicilian.exile.rules.character.Folk.Share(ft.getString("species"), ft.getInt("percent")));
+        }
         return t;
     }
 
@@ -475,6 +487,7 @@ public final class SettlementData extends SavedData {
         CompoundTag pt = new CompoundTag();
         pt.putUUID("id", p.id);
         if (p.specialist != null) pt.putString("specialist", p.specialist);
+        if (!p.species.isEmpty()) pt.putString("species", p.species);
         if (p.profession != null) pt.putString("profession", p.profession);
         pt.putBoolean("spawnPending", p.spawnPending);
         pt.putBoolean("housed", p.housed);
@@ -501,6 +514,7 @@ public final class SettlementData extends SavedData {
 
     public static Townsperson loadPerson(CompoundTag pt) {
         Townsperson p = new Townsperson(pt.getUUID("id"), pt.contains("specialist") ? pt.getString("specialist") : null);
+        p.species = pt.getString("species");
         p.profession = pt.contains("profession") ? com.cybersicilian.exile_commons.town.Profession.renamed(pt.getString("profession")) : null;
         p.spawnPending = pt.getBoolean("spawnPending");
         p.housed = pt.getBoolean("housed");

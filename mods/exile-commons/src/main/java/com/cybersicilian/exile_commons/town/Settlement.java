@@ -62,6 +62,8 @@ public final class Settlement {
      * nothing, and taking an exhibit down does not take the donation back.
      */
     public final Set<String> exhibited = new HashSet<>();
+    /** Who lives here, by species, largest share first; newcomers fill it ({@code Folk.next}). Empty until given one. */
+    public final List<com.cybersicilian.exile.rules.character.Folk.Share> folk = new ArrayList<>();
 
     public Settlement(UUID id, String name, long treasury) {
         this.id = id;

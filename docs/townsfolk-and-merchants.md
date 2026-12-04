@@ -26,6 +26,9 @@ looks the same and nothing is saved for it.
   dressed too.
 - **Village accent** (`accents`, #453): a desert headscarf, a fur mantle in snow and taiga, a straw hat in savanna and
   jungle, worn where the trade leaves that place bare.
+- **Of many species** (3 Dec 2026, docs/characters.md § Home settlements): each town keeps a mix of species led by its
+  builders' people, and each townsperson takes the kind their town is furthest short of (`world/TownFolk`), drawn in
+  that species' tones, ears, horns and tails. Specialists keep their own looks.
 - **Specialists** (`people`, by resident id): each of Frontier's 13 has a look and clothes of their own, in
   `exile_frontier/exile_looks/residents.json`. `slim` on their townsfolk file says which body.
 - **Shades** are the person they were, pale and see-through: the record of the dead keeps their trade and specialist.

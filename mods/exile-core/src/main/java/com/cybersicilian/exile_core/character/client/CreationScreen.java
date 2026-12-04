@@ -9,6 +9,7 @@ import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.PAPER_SHAD
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.RED_INK;
 
 import com.cybersicilian.exile.rules.Naming;
+import com.cybersicilian.exile.rules.character.Folk;
 import com.cybersicilian.exile_core.character.CharacterNet;
 import com.cybersicilian.exile_core.character.CharacterNet.Line;
 import java.util.ArrayList;
@@ -55,6 +56,8 @@ final class CreationScreen extends Screen {
     /** The entry whose text the foot of the figure shows: kind and id ("species:human"), or null. */
     private String focus;
     private boolean turning;
+    /** The species whose homes the Home list shows. */
+    private String homesFor = "";
     // Laid out by init: the tab strip, the three columns, and the top and bottom of the columns.
     private int tabsX, tabsY, top, bottom, leftX, leftW, midX0, midX1, rightX, rightW;
 
@@ -119,8 +122,10 @@ final class CreationScreen extends Screen {
                 draft.boons::contains, draft::canTakeBoon, id -> draft.toggle(draft.boons, id)));
         lists.add(new PaperList(Component.translatable("exile_core.creation.flaws"), rows(draft.view.flaws(), Icon::flaw),
                 draft.flaws::contains, draft::canTakeFlaw, id -> draft.toggle(draft.flaws, id)));
+        lists.add(homeList());
         int h = bottom - top, half = (h - 6) / 2;
-        lists.get(0).place(leftX, top, leftW, h);
+        lists.get(0).place(leftX, top, leftW, h - homeHeight() - 6);
+        lists.get(4).place(leftX, bottom - homeHeight(), leftW, homeHeight());
         lists.get(1).place(leftX, top, leftW, h);
         lists.get(2).place(leftX, top, leftW, half);
         lists.get(3).place(leftX, top + half + 6, leftW, h - half - 6);
@@ -144,6 +149,19 @@ final class CreationScreen extends Screen {
         return lines.stream().map(l -> new PaperList.Row(l.id(), Component.literal(l.name()), icon.apply(l.id()))).toList();
     }
 
+    private static int homeHeight() { return PaperList.HEAD + Folk.OFFERED * PaperList.ROW; }
+
+    /** The homes offered to the species picked, each by its name and the share of that species there. */
+    private PaperList homeList() {
+        homesFor = draft.speciesId();
+        List<PaperList.Row> rows = draft.homes().isEmpty()
+                ? List.of(PaperList.Row.heading(Component.translatable("exile_core.creation.home_none")))
+                : draft.homes().stream().map(hl -> new PaperList.Row(hl.key(),
+                        Component.literal(hl.name() + "  " + Folk.share(hl.folk(), hl.species()) + "%"), SheetPanel.homeIcon(hl))).toList();
+        return new PaperList(Component.translatable("exile_core.creation.home"), rows, key -> key.equals(draft.home), key -> true,
+                key -> draft.home = key);
+    }
+
     private static Page next(Page p) { return Page.values()[Math.min(p.ordinal() + 1, Page.values().length - 1)]; }
 
     private void turnTo(Page p) {
@@ -154,7 +172,7 @@ final class CreationScreen extends Screen {
     /** The lists shown on the current page. */
     private List<PaperList> shown() {
         return switch (page) {
-            case SPECIES -> List.of(lists.get(0));
+            case SPECIES -> List.of(lists.get(0), lists.get(4));
             case BACKGROUND -> List.of(lists.get(1));
             case TRAITS -> List.of(lists.get(2), lists.get(3));
             case LOOK, CLOTHES -> List.of();
@@ -172,7 +190,7 @@ final class CreationScreen extends Screen {
 
     private void send() {
         if (draft.problem() != null) return;
-        PacketDistributor.sendToServer(new CharacterNet.Create(draft.sheet()));
+        PacketDistributor.sendToServer(new CharacterNet.Create(draft.sheet(), draft.home));
         onClose();
     }
 
@@ -180,6 +198,10 @@ final class CreationScreen extends Screen {
     public void render(GuiGraphics g, int mx, int my, float pt) {
         wake.active = draft.problem() == null;
         if (!name.getValue().equals(draft.name)) name.setValue(draft.name);   // a new species or body re-rolled it
+        if (!homesFor.equals(draft.speciesId())) {   // a new species is offered homes of its own
+            lists.set(4, homeList());
+            lists.get(4).place(leftX, bottom - homeHeight(), leftW, homeHeight());
+        }
         g.fill(0, 0, width, height, LEATHER_DARK);
         g.fill(10, 10, width - 10, height - 10, PAPER_EDGE);
         g.fill(11, 11, width - 11, height - 11, PAPER);
@@ -249,7 +271,9 @@ final class CreationScreen extends Screen {
     }
 
     private String kind(PaperList c) {
-        return switch (lists.indexOf(c)) { case 0 -> "species"; case 1 -> "background"; case 2 -> "boon"; default -> "flaw"; };
+        return switch (lists.indexOf(c)) {
+            case 0 -> "species"; case 1 -> "background"; case 2 -> "boon"; case 4 -> "home"; default -> "flaw";
+        };
     }
 
     /** The hovered entry written out. With nothing hovered, a line on the species (the sheet has the rest), or how trait points work. */
@@ -289,6 +313,11 @@ final class CreationScreen extends Screen {
                 lines.add(Component.translatable("exile_core.creation.kit", b.kit()));
                 lines.add(SheetPanel.boon(b));
                 lines.add(Component.translatable("exile_core.creation.flaw", b.flawText()));
+            });
+            case "home" -> draft.homes().stream().filter(hl -> hl.key().equals(id)).findFirst().ifPresent(hl -> {
+                lines.add(heading(hl.name(), SheetPanel.where(hl).getString()));
+                lines.add(SheetPanel.folk(draft, hl));
+                lines.add(Component.translatable("exile_core.creation.home_text").withStyle(st -> st.withColor(FADED)));
             });
             case "boon" -> draft.feat(id).ifPresent(l -> trait(l, lines, "exile_core.creation.boon_cost"));
             default -> draft.flaw(id).ifPresent(l -> trait(l, lines, "exile_core.creation.flaw_gain"));

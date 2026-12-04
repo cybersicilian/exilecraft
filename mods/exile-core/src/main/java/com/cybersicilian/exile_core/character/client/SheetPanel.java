@@ -71,6 +71,24 @@ final class SheetPanel {
                 : Component.translatable("exile_core.creation.boon", b.boonText());
     }
 
+    /** A home's picture: the head of the species most of its folk are. */
+    static Icon homeIcon(CharacterNet.HomeLine h) {
+        return Icon.species(h.folk().isEmpty() ? h.species() : h.folk().get(0).species());
+    }
+
+    /** How far and which way a home lies from the Wake Hall. */
+    static Component where(CharacterNet.HomeLine h) {
+        return h.distance() < 0 ? Component.translatable("exile_core.creation.home_away")
+                : Component.translatable("exile_core.creation.home_where", String.format("%,d", h.distance()),
+                        Component.translatable("exile_core.creation.dir." + h.bearing()));
+    }
+
+    /** Who lives at a home, by species and share. */
+    static Component folk(Draft draft, CharacterNet.HomeLine h) {
+        return Component.translatable("exile_core.creation.home_folk", String.join(", ",
+                h.folk().stream().map(f -> draft.speciesName(f.species()) + " " + f.percent() + "%").toList()));
+    }
+
     private List<Row> rows(Font font) {
         List<Row> out = new ArrayList<>();
         if (draft.species != null) {
@@ -80,6 +98,14 @@ final class SheetPanel {
             add(out, font, Component.translatable("exile_core.creation.verb", s.verb(), s.verbText()), INK);
             if (!s.price().isEmpty()) add(out, font, Component.translatable("exile_core.creation.price", s.price(), s.priceText()), RED_INK);
             if (s.points() > 0) add(out, font, Component.translatable("exile_core.creation.species_points", s.points()), INK);
+            caption(out, font, "home");
+            Optional<CharacterNet.HomeLine> home = draft.homeLine();
+            if (home.isPresent()) {
+                named(out, font, home.get().name(), GOLD, homeIcon(home.get()));
+                add(out, font, where(home.get()), INK);
+            } else {
+                add(out, font, Component.translatable("exile_core.creation.home_none"), FADED);
+            }
             out.add(new Row(null, 0, null));
         }
         if (draft.background != null) {

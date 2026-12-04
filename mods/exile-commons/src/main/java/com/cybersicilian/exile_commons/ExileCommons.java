@@ -70,6 +70,7 @@ public final class ExileCommons {
         com.cybersicilian.exile_commons.town.Relationship.firstImpression = (person, player) -> Characters.regard(   // prejudice
                 net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer(), player,
                 com.cybersicilian.exile_commons.town.Relationship.people.apply(person));
+        com.cybersicilian.exile_commons.world.TownFolk.init();   // townsfolk species, home settlements, own kind
         // Core's coin turret fires our coins as Coin Cannon shots (#505).
         com.cybersicilian.exile_core.defense.CoinLauncher.install((level, muzzle, coin) ->
                 new com.cybersicilian.exile_commons.world.CoinShot(level, muzzle.x, muzzle.y, muzzle.z, coin));
