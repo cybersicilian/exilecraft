@@ -1,7 +1,9 @@
-//! The world simulation's database (docs/spacetime.md). Many worlds share it, each owned by the identity that made it,
-//! and only that identity can read or change it: the tables are private and the views show a caller its own rows. The
-//! rules are `exile-sim-rules`; here are only rows, who may write them, and when.
+//! A server's world database (docs/spacetime.md): one per game server, named `exile-<uuid>`, holding its worlds'
+//! history and politics (here) and their economy (`econ`). Each world is owned by the identity that made it, and only
+//! that identity can read or change its history: those tables are private and the views show a caller its own rows.
+//! The rules are `exile-sim-rules`; here are only rows, who may write them, and when.
 
+mod econ;
 mod rows;
 mod sim;
 
@@ -55,10 +57,16 @@ pub fn admit(ctx: &ReducerContext, key: String) -> Result<(), String> {
     }
 }
 
-fn may_make(ctx: &ReducerContext, spec: &str) -> Result<(), String> {
+/// Whether the caller may make a world here, of either kind: always until the gate is set, then only once admitted.
+pub(crate) fn let_in(ctx: &ReducerContext) -> Result<(), String> {
     if ctx.db.gate().id().find(0).is_some() && ctx.db.admitted().who().find(ctx.sender()).is_none() {
         return Err("not admitted: show the server's key with admit".into());
     }
+    Ok(())
+}
+
+fn may_make(ctx: &ReducerContext, spec: &str) -> Result<(), String> {
+    let_in(ctx)?;
     if spec.len() > SPEC_BYTES {
         return Err(format!("a spec of {} bytes is over {SPEC_BYTES}", spec.len()));
     }

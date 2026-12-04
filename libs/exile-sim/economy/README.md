@@ -1,8 +1,10 @@
-# exile-economy-module
+# The economy in a server's world database
 
-The economy's SpacetimeDB database on Maincloud, `exilecraft-economy` ([docs/economy.md](../../../docs/economy.md)
-§ Seeing it outside the game, [#2127](https://github.com/cybersicilian/exilecraft/issues/2127)): tables and reducers
-over the rules crate's `econ` module. Apart from the world-history module (`../module`, `exilecraft-history`). Not part of the Gradle build.
+The economy's tables and reducers ([docs/economy.md](../../../docs/economy.md) § Seeing it outside the game,
+[#2127](https://github.com/cybersicilian/exilecraft/issues/2127)), over the rules crate's `econ` module. Since
+2026-12-04 they are part of the world module (`../module/src/econ`): each server has one database, `exile-<uuid>`,
+holding its history and its economy (`../new-server.sh`). This folder keeps the local runner and the page's link
+(`web/`). Not part of the Gradle build.
 
 The economy's source of truth: every townsperson's day and work steps, wages, buying, eating, stores, treasuries,
 purses and caravans, run by the rules crate's `econ::life` on the game's clock (docs/economy.md § What runs where).
@@ -19,11 +21,10 @@ purses and caravans, run by the rules crate's `econ::life` on the game's clock (
 
 Every table is public to read; only reducers write. A world belongs to the identity that first pushed it.
 
-    export PATH=/opt/homebrew/opt/rustup/bin:$HOME/.local/bin:$PATH
-    cargo build --release --target wasm32-unknown-unknown
-    spacetime publish --server maincloud --bin-path target/wasm32-unknown-unknown/release/exile_economy_module.wasm exilecraft-economy
+A server's database on Maincloud is made and updated with `../new-server.sh GAME_DIR`. A new world's first `econ_push`
+needs the server's key (`admit`), as a new history does.
 
-To try it without Maincloud, `./local.sh` runs it on a throwaway local SpacetimeDB on port 3199 and pushes the sample
+To try it without Maincloud, `./local.sh` runs the world module on a throwaway local SpacetimeDB on port 3199 and pushes the sample
 world, handing it the made-up iron line in `../view/factory-sample.json`; open the page with `?host=ws://127.0.0.1:3199`.
 
 The page's live link is built from `web/` (the client SDK and bindings generated from this module) into

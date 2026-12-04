@@ -4,7 +4,7 @@ Ian, 2026-12-02: "the lore and simulation server shouldn't be a separate server,
 what goes there: "We can divvy it up with the core sandbox engine? I'm thinking for things like automation, politics,
 etc." This replaces `exile-realm-sim`, the separate Java process of realms R4, which was never built.
 
-Status: **the Rust rules, module and an HTTP game link exist on a local server; #1755 remains open because its requested JSON WebSocket row transport is not implemented.** A new world asks for history when the link has an address (#1421), and the calendar passes each season to it (#1423). **On Maincloud since 2026-12-04** (Ian's cards): the history as `exilecraft-history`, behind a server key (#1773: only a server whose environment holds `EXILE_SIM_KEY` may make worlds there; any other world stays local or off), and the economy as `exilecraft-economy` ([economy.md](economy.md), #2127). Its tables for unloaded factory lines (#1757) went up with it on 2026-12-04, with a made-up sample line; the game's hand-over is #2214-#2216. Epic [#1442](https://github.com/cybersicilian/exilecraft/issues/1442).
+Status: **the Rust rules, module and an HTTP game link exist on a local server; #1755 remains open because its requested JSON WebSocket row transport is not implemented.** A new world asks for history when the link has an address (#1421), and the calendar passes each season to it (#1423). **One database per server** (Ian, 2026-12-04: "*each* server should have its own set of spacetime dbs, and actually ideally be in one spacetime db", "the dbs should have uuids accordingly"): `libs/exile-sim/new-server.sh GAME_DIR` publishes `exile-<uuid>` on Maincloud under Ian's **tpd-ian** account (identity `c200297534…`), holding that server's worlds' history and their economy ([economy.md](economy.md), #2127) in one module, and sets its gate with a key of the server's own (#1773, Ian's card: a key file per server, `GAME_DIR/exile-sim.key`, or `EXILE_SIM_KEY` in its environment). A launcher instance counts as a server. The economy's tables for unloaded factory lines (#1757) are in it; the game's hand-over is #2214-#2216. The shared `exilecraft-history`/`exilecraft-economy` of the morning of 2026-12-04 were deleted; Maincloud keeps a deleted database's name for its old owner. Epic [#1442](https://github.com/cybersicilian/exilecraft/issues/1442).
 
 ## Ian's calls (2026-12-02, question cards)
 
@@ -50,8 +50,8 @@ factory's goods, a town's market and a kingdom's war are the same rows, and a ga
 
 - **The module** is Rust in `libs/exile-sim`: a `rules` crate with no SpacetimeDB types (cargo tests, reusable), and a
   thin `module` crate with tables and reducers.
-- **One database, many worlds.** Every row carries its world's id, and a world belongs to the identity that created it.
-  Reducers check the caller. Tables are private, and views show a caller only its own worlds, so plots stay secret.
+- **One database a server, many worlds in it.** Each server has its own `exile-<uuid>` (history and economy together).
+  Every row carries its world's id, and a world belongs to the identity that created it. Reducers check the caller. Tables are private, and views show a caller only its own worlds, so plots stay secret.
   Reducers in one database run one at a time, so none may run long.
 - **The game's link** is one service in Exile Core, `ExileServices.sim()`, off until `config/exile_core-sim.toml` names a
   server. There is no Java SDK, so it is `java.net.http`: reducer calls (`POST /v1/database/:name/call/:reducer`) and SQL

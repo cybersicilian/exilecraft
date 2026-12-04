@@ -1,12 +1,12 @@
-// The economy page's live link (docs/economy.md § Seeing it outside the game, #2127): subscribes to the economy's
-// SpacetimeDB database on Maincloud with the client SDK and hands the page a snapshot in the same shape the game
+// The economy page's live link (docs/economy.md § Seeing it outside the game, #2127): subscribes to a
+// server's world database (?db=exile-<uuid>, on Maincloud by default) with the client SDK and hands the page a snapshot in the same shape the game
 // writes (Exile Commons `EconomyView`), again each time the reducers change its rows. Built into
 // libs/exile-sim/view/js/economy-live.js by `npm run build` (see ../README.md); the page itself needs no build.
 import { DbConnection, tables } from './module_bindings';
 import { rebuild, type Rows, type Snapshot, type Day, type WorldRow } from './shape';
 
 export const MAINCLOUD = 'wss://maincloud.spacetimedb.com';
-export const DATABASE = 'exilecraft-economy';
+export const DATABASE = 'exile-sim';
 /** Rows that change in one transaction arrive together; redraw at most this often. */
 const SETTLE_MS = 250;
 

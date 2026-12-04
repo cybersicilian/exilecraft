@@ -5,8 +5,8 @@
 //! with the game's figures; one it knows keeps its own. The game's local changes (a player's trade) come as deltas
 //! through `econ_sync`, never as a push.
 
-use crate::rows::*;
-use crate::snap;
+use crate::econ::rows::*;
+use crate::econ::snap;
 use spacetimedb::{ReducerContext, Table};
 use std::collections::BTreeMap;
 

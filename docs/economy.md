@@ -147,9 +147,9 @@ No chat or actionbar text, and no flat menus (docs/feedback.md, the diegetic-men
 
 ## Seeing it outside the game
 
-Ian, 2026-12-03: "it should follow the simulation live using SpacetimeDB". The economy lives in its own SpacetimeDB
-database on Maincloud, **`exilecraft-economy`** (`libs/exile-sim/economy`, apart from the world-history module, which
-stays off Maincloud until #1773). The database runs it (§ What runs where); the page subscribes to its tables and
+Ian, 2026-12-03: "it should follow the simulation live using SpacetimeDB". The economy lives in each server's own SpacetimeDB
+database on Maincloud, **`exile-<uuid>`**, beside its worlds' history (one module, `libs/exile-sim/module`, with the
+economy in `src/econ`; `libs/exile-sim/new-server.sh` makes it, docs/spacetime.md). The page takes it as `?db=exile-<uuid>`. The database runs it (§ What runs where); the page subscribes to its tables and
 redraws as their rows change, every five seconds while the clock runs.
 
 - **The tables** are public to read and written only by reducers:

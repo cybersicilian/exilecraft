@@ -1,7 +1,7 @@
 //! The tables. Public to read, so the economy page (libs/exile-sim/view/economy.html) can subscribe with no login;
 //! written only by the reducers: a world's shape by the identity that pushed it, its life by the clock.
 
-use crate::econ_tick;
+use crate::econ::econ_tick;
 use spacetimedb::{Identity, ScheduleAt, Timestamp, table};
 
 /// A world's economy: whose it is, its price level, and its clock: the simulation's time and the game's.

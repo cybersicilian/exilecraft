@@ -135,3 +135,13 @@ d.ok("admit", "a-test-key-of-some-length")
 d.ok("create_world", "gated", json.dumps(spec))
 assert any(w["name"] == "gated" for w in d.rows("my_worlds"))
 print("the gate: refused without the key, let in with it")
+
+# The economy lives in the same database (one per server) and its new worlds pass the same gate.
+sample = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "view", "economy-sample.json")).read()
+name = json.loads(sample)["world"]
+e = Caller()
+assert "not admitted" in e.refused("econ_push", name, sample)
+e.ok("admit", "a-test-key-of-some-length")
+e.ok("econ_push", name, sample)
+e.ok("econ_beat", name, 1000)
+print("the economy: a new world refused without the key, pushed and beaten with it")

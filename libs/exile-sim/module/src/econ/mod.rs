@@ -59,6 +59,7 @@ pub fn econ_push(ctx: &ReducerContext, name: String, snapshot: String) -> Result
             pushed_at: ctx.timestamp, ..w
         }),
         None => {
+            crate::let_in(ctx)?;   // a new world needs the server's key, as a new history does (#1773)
             let aligned = time.div_euclid(SLICE) * SLICE;
             ctx.db.econ_world().insert(EconWorld {
                 id: 0, key, owner: ctx.sender(), name, sample: s.sample, price_level: s.price_level, time: aligned,

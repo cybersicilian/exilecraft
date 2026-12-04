@@ -1,8 +1,8 @@
 //! The clock: a world's rows become the rules' `econ::life::World`, run forward, and go back as rows, only those that
 //! changed, so the page's subscription sees each person's steps as they happen.
 
-use crate::rows::*;
-use crate::seed::road_kind;
+use crate::econ::rows::*;
+use crate::econ::seed::road_kind;
 use exile_sim_rules::econ::Kind;
 use exile_sim_rules::econ::life::{self, Caravan, Person, Phase, Place, Portion, Recipe, Report, Route, Step, Task};
 use exile_sim_rules::econ::price_multiplier;
@@ -40,7 +40,7 @@ pub fn load(ctx: &ReducerContext, w: &EconWorld) -> Loaded {
     }).collect();
     let recipes: BTreeMap<String, Recipe> = ctx.db.econ_recipe().world().filter(w.id).map(|r| (r.trade, Recipe {
         product: r.product, output: r.output, inputs: serde_json::from_str(&r.inputs).unwrap_or_default(),
-        stroke_ticks: r.stroke_ticks,
+        stroke_ticks: r.stroke_ticks, acts: Vec::new(),   // no step file in the rows yet: the default acts
     })).collect();
     let mut places: Vec<Place> = towns.iter().enumerate().map(|(i, t)| Place {
         town: Town { id: i as i32, people: t.population, treasury: t.treasury, stock: BTreeMap::new(),
@@ -76,7 +76,7 @@ pub fn load(ctx: &ReducerContext, w: &EconWorld) -> Loaded {
 }
 
 fn person(p: &EconPerson) -> Person {
-    let appetite: BTreeMap<String, crate::snap::Portion> = serde_json::from_str(&p.appetite).unwrap_or_default();
+    let appetite: BTreeMap<String, crate::econ::snap::Portion> = serde_json::from_str(&p.appetite).unwrap_or_default();
     Person {
         id: p.person.clone(), trade: p.trade.clone(), level: p.level, child: p.child, offset: p.offset,
         purse: p.purse, mood: p.mood,

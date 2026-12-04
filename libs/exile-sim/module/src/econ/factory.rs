@@ -4,7 +4,7 @@
 //! line), and the game takes it back when any piece loads. Each hand-over carries a number: a line is the database's
 //! only while its number is the newest, and a stale hand or take is refused, so a cut link never runs a line twice.
 
-use crate::rows::{EconWorld, econ_world};
+use crate::econ::rows::{EconWorld, econ_world};
 use exile_sim_rules::factory::{Flow, Line, Stage, Store};
 use serde::Deserialize;
 use spacetimedb::{ReducerContext, Table, reducer, table};
@@ -82,7 +82,7 @@ struct Hand {
 }
 
 fn world(ctx: &ReducerContext, name: &str) -> Result<EconWorld, String> {
-    ctx.db.econ_world().key().find(crate::key(ctx, name)).ok_or_else(|| "no such world: push it first".into())
+    ctx.db.econ_world().key().find(crate::econ::key(ctx, name)).ok_or_else(|| "no such world: push it first".into())
 }
 
 /// The game hands a line over (no piece of it loaded), with a number newer than any it handed or took before.

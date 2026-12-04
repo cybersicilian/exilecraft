@@ -27,11 +27,13 @@ The game's half is `rules.sim` in `libs/exile-rules` (`SimClient`, `SpacetimeLin
 Measured 2026-12-02 on the dev Mac, a local server: 1,200 seasons of history 7.8 s, the same events as the Java's golden
 history; a season 32 ms over HTTP; the ledger after it, 224 KB and 298 sites, read in 29 ms.
 
-**On Maincloud** as `exilecraft-history`, behind a gate ([#1773](https://github.com/cybersicilian/exilecraft/issues/1773),
-Ian's card 2026-12-04, "Server key"): the key lives only in the environment of Ian's servers as `EXILE_SIM_KEY`, never
-in config, the pack or this repository. `SimClient` sends `admit` with it before `create_world`; a world made without it
-(singleplayer, a friend's server) stays on a local simulation. Publishing again is Ian's word each time:
+The economy's tables and reducers are in the same crate (`src/econ`, [../economy/README.md](../economy/README.md)), so
+one database holds a server's history and its economy, and `econ_push` of a new world passes the same gate.
 
-    export PATH=/opt/homebrew/opt/rustup/bin:$HOME/.local/bin:$PATH
-    cargo build --release --target wasm32-unknown-unknown
-    spacetime publish --server maincloud --bin-path target/wasm32-unknown-unknown/release/exile_sim_module.wasm exilecraft-history
+**On Maincloud, one database a server** (Ian, 2026-12-04): `exile-<uuid>`, made by `../new-server.sh GAME_DIR` under the
+**tpd-ian** account (identity `c200297534…`; log the CLI in as it first), behind a gate of its own
+([#1773](https://github.com/cybersicilian/exilecraft/issues/1773)). The script writes the key to `GAME_DIR/exile-sim.key`
+(owner-only, never printed; Ian's card: a key file per server) and the address and database into
+`GAME_DIR/config/exile_core-sim.toml`. The game shows the key with `admit` before `create_world` and before a new
+world's `econ_push`, from `EXILE_SIM_KEY` in its environment if set, else that file. Running the script again updates a
+server's module in place; publishing is Ian's word each time.
