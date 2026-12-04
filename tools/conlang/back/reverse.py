@@ -112,7 +112,7 @@ def run(model: Model, V: RVocab, text: str, trace: dict | None = None) -> list[t
             lemma = src.english if src else pick(f["o_lemma"], V.english) if f["o_lemma"].max() > 0.5 else "?"
             w = Out(lemma, pick(f["o_form"], FORMS), pick(f["o_agr"], AGR), pick(f["o_aux"], AUX),
                     f["o_not"][0] > 0.5, pick(f["o_prep"], V.preps), f["o_art"][0] > 0.5, f["o_negafter"][0] > 0.5,
-                    f["o_copafter"][0] > 0.5, f["o_comma"][0] > 0.5)
+                    f["o_copafter"][0] > 0.5, f["o_comma"][0] > 0.5, indef=f["o_indef"][0] > 0.5)
             if f["o_dslot"].max() > 0.5:
                 d = next((x for x in toks if x.slot == int(np.argmax(f["o_dslot"]))), None)
                 w.after = str(d.value) if d and d.value is not None else (d.english if d else "")

@@ -41,6 +41,7 @@ class Out:
     cop_after: bool = False   # "is" / "are" after the word (a clause whose copula the language leaves out)
     comma: bool = False       # a comma before the word (a clause after a subordinate one)
     after: str = ""           # a word said after it (a time noun's date: "year 59")
+    indef: bool = False       # "a" or "an" in front
 
 
 def spell(o: Out) -> list[str]:
@@ -51,9 +52,12 @@ def spell(o: Out) -> list[str]:
         out.append("not")
     if o.prep:
         out.append(o.prep)
+    w = word(o.lemma, o.form, o.agr)
     if o.art:
         out.append("the")
-    out.append(word(o.lemma, o.form, o.agr))
+    elif o.indef:
+        out.append("an" if w[:1].lower() in "aeiou" else "a")
+    out.append(w)
     if o.after:
         out.append(o.after)
     if o.neg_after:

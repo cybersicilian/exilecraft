@@ -24,12 +24,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from nn import DT, Block, HeadBuilder, Layout, Logic  # noqa: E402
 from program import B, BOSD, nearest, table  # noqa: E402
 
-from analyse import DERIVS, TENSES  # noqa: E402
+from analyse import DEFS, DERIVS, TENSES  # noqa: E402
 
-READINGS = ["noun", "verb", "adj", "adv", "pron", "poss", "det", "conj", "adp", "mod", "punct"]
+READINGS = ["noun", "verb", "adj", "adv", "pron", "poss", "det", "conj", "adp", "mod", "punct", "art"]
 KIND = ["name", "num", "ord", "one", "slot", "nounslot", "close", "comma", "qmark", "qword", "cop", "cop_past",
-        "cop_fut", "cop_present", "mod", "time", "plpron", "p1s", "wh", "adjable", "synth"]
-MODS = ("R_adj", "R_det", "R_own", "R_num", "R_adp")
+        "cop_fut", "cop_present", "mod", "time", "plpron", "p1s", "wh", "adjable", "synth", "artdef", "artindef"]
+MODS = ("R_adj", "R_det", "R_own", "R_num", "R_adp", "R_art")
 # "Has a member": a match on the group (noun, clause) scores 2B and on the member B, so the BOS at 2.5B wins over
 # the group's other words and loses only to a member of the group itself.
 HAS = 2.5 * B
@@ -51,9 +51,11 @@ class Grammar:
 
     def __init__(self, s):
         g = s.g
-        np_ = g["np"]
+        np_ = s.np_template() if hasattr(s, "np_template") else g["np"]  # with an "art" place for an article word
         n = np_.index("N")
-        self.after = {k: np_.index(k) > n for k in ("adj", "det", "num", "owner", "of")}
+        self.after = {k: k in np_ and np_.index(k) > n for k in ("adj", "det", "num", "owner", "of", "art")}
+        art = {k: s.article(k)[0] if hasattr(s, "article") else "" for k in ("definite", "indefinite")}
+        self.has_def, self.has_indef = bool(art["definite"]), bool(art["indefinite"])
         self.adp_post = g["adposition"] == "post"
         self.phrase_end = g["case_on"] == "phrase_end"
         self.v_last, self.v_first = g["order"][-1] == "V", g["order"][0] == "V"
@@ -76,7 +78,7 @@ def layout(V, P: int, SLOTS: int, K: int, n_slots: int) -> Layout:
     L = Layout()
     C = len(V.cases)
     for name, n in (("one", 1), ("bos", 1), ("pos_oh", P), ("pos_sc", 1), ("slot", SLOTS), ("lx", len(V.pairs)),
-                    ("m_deriv", len(DERIVS)), ("m_tense", len(TENSES)), ("m_case", C)):
+                    ("m_deriv", len(DERIVS)), ("m_tense", len(TENSES)), ("m_case", C), ("m_def", len(DEFS))):
         L.add(name, n)
     for r in READINGS:
         L.add("r_" + r)
@@ -91,7 +93,8 @@ def layout(V, P: int, SLOTS: int, K: int, n_slots: int) -> Layout:
         ph_hascase ph_adp ph_det ph_own ph_num ph_one ph_adj ph_adj2 common is_gen bare x_head o_head o_later rcp_io
         h_hascase h_adp h_det h_own h_num h_one h_adj h_adj2 h_common h_gen h_bare h_x h_o ph_hasgen
         prior_bare c_v c_cop c_cop_past c_cop_fut c_cop_neg c_mod c_q c_vneg
-        hz_S hz_O hz_X s_pl s_1s needcop copular cnt_pl comp""".split()
+        hz_S hz_O hz_X s_pl s_1s needcop copular cnt_pl comp
+        R_art is_def is_indef artish nl_isn nr_isn ph_def ph_indef h_def h_indef""".split()
     for f in flags:
         L.add(f)
     for name, n in (("nl_oh", P), ("nr_oh", P), ("head_oh", P), ("clause_r", P), ("ph_case", C), ("ph_gown", P),
@@ -130,6 +133,7 @@ def embed(L: Layout, V, toks: list) -> np.ndarray:
         x[i, L.i("m_deriv", DERIVS.index(t.deriv))] = 1
         x[i, L.i("m_tense", TENSES.index(t.tense))] = 1
         x[i, L.i("m_case", V.cases.index(t.case))] = 1
+        x[i, L.i("m_def", DEFS.index(t.definite))] = 1
         x[i, L.i("m_neg")], x[i, L.i("m_pl")] = t.neg, t.pl
         x[i, L.i("m_hascase")] = t.case != "none"
     return x
@@ -162,6 +166,11 @@ def block_a(L: Layout, G: Grammar) -> Block:
         any_of(s1, edges, "edge")
     any_of(s1, [("m_tense", TENSES.index(t)) for t in ("past", "fut", "imp")] + [("m_deriv", DERIVS.index("ptcp"))],
            "verbmark")
+    # "the" or "a": an article word, or an article ending on the phrase's bearer
+    any_of(s1, [("k_artdef",), ("m_def", DEFS.index("def"))], "is_def")
+    any_of(s1, [("k_artindef",), ("m_def", DEFS.index("indef"))], "is_indef")
+    any_of(s1, [("k_artdef",), ("k_artindef",), ("m_def", DEFS.index("def")), ("m_def", DEFS.index("indef"))],
+           "artish")
     any_of(s1, [("r_noun",), ("r_pron",), ("k_name",), ("k_nounslot",), ("r_adj",), ("r_adv",), ("r_det",),
                 ("r_adp",), ("r_conj",)], "has_other")
     ctx = "p_cn" if G.after["adj"] else "n_cn"
@@ -183,6 +192,7 @@ def block_a(L: Layout, G: Grammar) -> Block:
     s3.term([("r_det",), ("det_ctx",), ("!", "R_v")], ("R_det", 0, 1))
     s3.term([("r_det",), ("!", "det_ctx"), ("!", "nounish"), ("!", "R_v")], ("R_det", 0, 1))
     s3.term([("r_poss",), ("!", "nounish")], ("R_own", 0, 1))
+    s3.term([("r_art",), ("!", "R_v")], ("R_art", 0, 1))
     s3.term([("k_num",)], ("R_num", 0, 1))
     s3.term([("r_adp",), ("!", "R_v"), ("!", "nounish")], ("R_adp", 0, 1))
     s3.term([("r_conj",), ("!", "R_v")], ("R_conj", 0, 1))
@@ -216,8 +226,12 @@ def block_b(L: Layout, G: Grammar) -> Block:
         .const("bos", BOSD).route("R_adj", "n2_Radj")
     lv = nearest(L, "verb_before", "vg", "before").route("vg", "lv")
     rv = nearest(L, "verb_after", "vg", "after").route("vg", "rv")
-    nl = nearest(L, "noun_before", "R_n", "before").route("pos_oh", "nl_oh").route("k_time", "nl_time")
-    nr = nearest(L, "noun_after", "R_n", "after").route("pos_oh", "nr_oh").route("k_time", "nr_time")
+    # each also says whether it found a noun: looking ahead, the BOS is masked, so with no noun ahead the head
+    # lands on whatever is nearest (the full stop), which is no noun
+    nl = nearest(L, "noun_before", "R_n", "before").route("pos_oh", "nl_oh").route("k_time", "nl_time") \
+        .route("R_n", "nl_isn")
+    nr = nearest(L, "noun_after", "R_n", "after").route("pos_oh", "nr_oh").route("k_time", "nr_time") \
+        .route("R_n", "nr_isn")
     s1 = Logic(L)
     # an ordinal on a time noun, on the side a count stands, is its date ("year 59"); any other is an adjective
     beside = "n_time" if G.side("num") == "nr_oh" else "p_time"  # right beside it, where a count would stand
@@ -240,12 +254,13 @@ def block_b(L: Layout, G: Grammar) -> Block:
     P = L.n("pos_oh")
     for a in range(P):
         s3.term([("R_n",), ("pos_oh", a)], ("head_oh", a, 1))
-    for flag, kind in zip(MODS + ("date",), ("adj", "det", "owner", "num", "adp", "num")):
+    for flag, kind in zip(MODS + ("date",), ("adj", "det", "owner", "num", "adp", "art", "num")):
         side = G.side(kind)
+        isn = side.replace("_oh", "_isn")
         for a in range(1, P):
-            s3.term([(flag,), (side, a)], ("head_oh", a, 1))
-        s3.term([(flag,), ("!", side, 0)], ("modh", 0, 1))
-        s3.term([(flag,), (side, 0)], ("lone", 0, 1))
+            s3.term([(flag,), (side, a), (isn,)], ("head_oh", a, 1))
+        s3.term([(flag,), (isn,)], ("modh", 0, 1))
+        s3.term([(flag,), ("!", isn)], ("lone", 0, 1))
     for a in range(1, P):  # "and" between two noun phrases stands at the front of the second
         s3.term([("R_conj",), ("!", "cl_conj"), ("nr_oh", a)], ("head_oh", a, 1))
     return Block("B", [prev.build(), nxt.build(), nxt2.build(), lv.build(), rv.build(), nl.build(), nr.build()],
@@ -274,7 +289,8 @@ def block_c(L: Layout, G: Grammar) -> Block:
              _gather(L, "phrase_count", "R_num", [("R_num", "ph_num"), ("k_one", "ph_one")]),
              _gather(L, "phrase_adj", "R_adj", [("R_adj", "ph_adj")]),
              _gather(L, "phrase_adj2", "adjn", [("adjn", "ph_adj2")]),
-             _gather(L, "phrase_date", "date", [("date", "ph_date"), ("slot", "ph_dslot")])]
+             _gather(L, "phrase_date", "date", [("date", "ph_date"), ("slot", "ph_dslot")]),
+             _gather(L, "phrase_article", "artish", [("is_def", "ph_def"), ("is_indef", "ph_indef")])]
     s = Logic(L)
     s.term([("bos",)], ("clause_r", 0, -1))  # the BOS opens the first clause but is no word of it
     s.term([("R_n",), ("!", "r_pron"), ("!", "k_name")], ("common", 0, 1))
@@ -306,7 +322,8 @@ def block_d(L: Layout, G: Grammar) -> Block:
     for src, dst in (("ph_case", "h_case"), ("ph_hascase", "h_hascase"), ("ph_adp", "h_adp"), ("ph_det", "h_det"),
                      ("ph_own", "h_own"), ("ph_num", "h_num"), ("ph_one", "h_one"), ("ph_adj", "h_adj"),
                      ("ph_adj2", "h_adj2"), ("common", "h_common"), ("is_gen", "h_gen"), ("ph_gown", "h_gown"),
-                     ("bare", "h_bare"), ("x_head", "h_x"), ("o_head", "h_o"), ("m_pl", "h_mpl"), ("ph_date", "h_date")):
+                     ("bare", "h_bare"), ("x_head", "h_x"), ("o_head", "h_o"), ("m_pl", "h_mpl"), ("ph_date", "h_date"),
+                     ("ph_def", "h_def"), ("ph_indef", "h_indef")):
         read.route(src, dst)
     prior = HeadBuilder(L, "bare_before").bilinear("clause_r", "clause_r", np.eye(P, dtype=DT) * 2 * B) \
         .bilinear("pos_oh", "pos_oh", table("before")).const("bare", B).const("bos", HAS).route("bare", "prior_bare")

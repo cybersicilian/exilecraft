@@ -63,6 +63,8 @@ them is in the weights.
   (`words.inflect`) which root and endings spell the word, so it can never disagree with the forward direction.
   It also does the following:
   - folds particles (`ta+`, `+x`) onto their word;
+  - reads an article said as an ending (Vessan *kung-en*, the king) as part of the word, and an article said as a
+    word (Vessan *ena*, Ostrak *ta*) as a word of its own that joins its noun's phrase, as a determiner does;
   - reads number words as figures;
   - puts fixed names and unknown words into slots;
   - keeps a word's readings together when the language spells two roots the same way (Urun "marut" is great-ACC
@@ -73,11 +75,11 @@ The network has seven parts:
 
 | Block | Heads (what each attends to) | MLP (what it writes) |
 | --- | --- | --- |
-| A | previous token; next token | readings: is "kur" the noun "fire" or the verb "burn"? An adjective after a noun, or a noun of its own ("in the deep")? The verb group. |
+| A | previous token; next token | readings: is "kur" the noun "fire" or the verb "burn"? An adjective after a noun, or a noun of its own ("in the deep")? The verb group. Whether the word says "the" or "a". |
 | B | neighbours' readings; a verb before or after; the nearest noun on each side | clause cuts (a conjunction with a verb on each side; the end of the verb group in a verb-last language, its start in a verb-first one); each modifier's noun, looked for on the side the spec's `np` template puts it; dates ("year 59") |
-| C | the clause opener; on each noun, what its phrase holds (the case on its bearer, an adposition, a determiner, an owner, a count, adjectives, a date) | the phrase's role from its case |
+| C | the clause opener; on each noun, what its phrase holds (the case on its bearer, an adposition, a determiner, an owner, a count, adjectives, a date, an article) | the phrase's role from its case |
 | D | members read their noun; a bare phrase earlier or later in the clause; the clause's verb, copula, modal and question; the clause opener | subject, object or place (bare phrases in the order the spec says S and O come); a place said before the subject; agreement |
-| E | a member reads its noun's role, a word under "of" its owner's; the clause's subject; whether the clause has a complement | a predicate adjective ("the hall was not empty"); English zones; the word that opens each phrase in English, which takes the case's preposition, "the", a question's auxiliary and a comma; verb forms and auxiliaries ("did not cut", "will plant", "is cut"); the English lemma for the chosen reading; the sort key |
+| E | a member reads its noun's role, a word under "of" its owner's; the clause's subject; whether the clause has a complement | a predicate adjective ("the hall was not empty"); English zones; the word that opens each phrase in English, which takes the case's preposition, "the" or "a", a question's auxiliary and a comma; verb forms and auxiliaries ("did not cut", "will plant", "is cut"); the English lemma for the chosen reading; the sort key |
 | F | `keys.block_f` with English as the target spec | rank |
 | decoder | output position t reads the word ranked t | lemma, form, agreement, auxiliary, "not", preposition, article, date |
 
@@ -95,6 +97,8 @@ Pass means the round trip is exact.
 | Set | Round trips | Role |
 | --- | --- | --- |
 | Tazhri `[examples]` | 10/10 | practice |
+| Vessan `[examples]` ("the" an ending, "a" a word; SVOX) | 8/8 | practice |
+| Ostrak `[examples]` ("the" a word last in its phrase, carrying the case; no "a") | 3/3 | practice |
 | Osvtest `[examples]` (OSXV, head-final, tense and negation prefixes, base-8 numbers joined with "-") | 18/18 | practice: four misses fixed on 2026-12-04: stacked prefixes; hyphen-joined numbers; a pronoun recipient said as "gave her the gold"; and "hezesha", which spells both he-zesha (planted) and hezes-ha (build-LOC), now reads as the one whose endings fit the root (case on a noun, tense on a verb), the same on every run |
 | Urun `tools/urun/wsp/cases/practice*.txt` | 32/35 | practice |
 | Urun `tools/urun/tests/fixtures.json` | 20/22 | practice |
@@ -105,6 +109,11 @@ The held-out miss was a bug, not a missing construction. The analyser named the 
 the network reads `cop_fut`, so "The hall will be empty." came back without "will". It was fixed after scoring, and
 the practice sets were rechecked with no regressions. Both held-out sets are now spent: write fresh ones before the
 next round.
+
+**Articles.** A language with articles says which one it means, and the English follows it. A language with only
+one article leaves the other bare, so a bare phrase reads as the article it lacks ("a" in Ostrak, which has only
+"the"; no "a" before a plural). A language with neither, like Urun or Tazhri, gets "the" on every common noun, since
+the round trip can't tell "the oak" from "an oak".
 
 ## What it doesn't do (yet)
 
@@ -119,5 +128,7 @@ These are tracked in [#2158](https://github.com/cybersicilian/exilecraft/issues/
 - **Word choice where a root has several English words.** It takes the lexicon's first: Urun *teru* comes back as
   "way" rather than "road", *dalo* as "part" rather than "cant". "Went cold" comes back as "cool went", which still
   round-trips but reads badly.
+- **"a" and none in a language without articles.** Urun and Tazhri phrases always come back with "the" ("of the
+  stone" where the source meant "of stone"). Mass nouns and first mentions would need a rule the spec doesn't give.
 - **Coined words.** They come back as `<word>` unless the spec's `coined` table names them.
 - **Size limits.** Sentences longer than 31 words, or with more than 12 names, figures and unknown words.

@@ -35,7 +35,7 @@ ZONES = ("conj", "S", "V", "O", "X", "end")
 def extend(L: Layout, V) -> None:
     P = L.n("pos_oh")
     for f in """zh_S zh_O zh_X h_iobj h_needcop zo_S zo_O zo_X o_needcop a_pl a_1s a_wh a_has c_comp pred pa q_inv inv
-            gen d1 d2 d3 first o_comma o_not o_art o_negafter o_copafter emitted x_same x_prev rank_sc o_end""".split():
+            gen d1 d2 d3 first o_comma o_not o_art o_indef o_negafter o_copafter emitted x_same x_prev rank_sc o_end""".split():
         L.add(f)
     for z in ZONES:
         L.add("z_" + z)
@@ -117,8 +117,17 @@ def _words(L: Layout, V, G: Grammar):
         p = V.case_prep.get(c)
         if p and c != G.obj:
             s.term([("first",), ("h_case", G.cases.index(c)), ("!", "h_adp"), ("!", "h_iobj")], ("o_prep", X(p), 1))
-    s.term([("first",), ("h_common",), ("!", "h_det"), ("!", "h_own"), ("!", "h_num"), ("!", "h_date")],
-           ("o_art", 0, 1))
+    # "the" or "a": as the source phrase says, where the language has the article; a language without one says
+    # nothing, so a bare phrase takes the article the language lacks ("the" where it has neither)
+    bare_np = [("first",), ("h_common",), ("!", "h_det"), ("!", "h_own"), ("!", "h_num"), ("!", "h_date")]
+    if G.has_def:
+        s.term(bare_np + [("h_def",)], ("o_art", 0, 1))
+    else:
+        s.term(bare_np + ([("!", "h_indef")] if G.has_indef else []), ("o_art", 0, 1))
+    if G.has_indef:
+        s.term(bare_np + [("h_indef",)], ("o_indef", 0, 1))
+    elif G.has_def:
+        s.term(bare_np + [("!", "h_def"), ("!", "h_mpl")], ("o_indef", 0, 1))
     for k in range(L.n("slot")):  # the noun says its date after itself
         s.term([("R_n",), ("ph_date",), ("ph_dslot", k)], ("o_dslot", k, 1))
     # a question asks with its auxiliary in front of the subject ("Did the order plant ...?")
@@ -188,7 +197,7 @@ def _words(L: Layout, V, G: Grammar):
             if r == reading and lemma in V.eng_ix:
                 s.term(cond + [("lx", i)], ("o_lemma", V.eng_ix[lemma], 1))
     s.term([], ("emitted", 0, 1))
-    for f in ("bos", "k_qword", "k_comma", "k_synth", "date"):
+    for f in ("bos", "k_qword", "k_comma", "k_synth", "date", "R_art"):
         s.term([(f,)], ("emitted", 0, -1))
     return s.build()
 
@@ -238,7 +247,8 @@ def rank(L: Layout) -> Block:
     return block_f(L, ENGLISH)
 
 
-FIELDS = ("slot", "o_comma", "o_lemma", "o_form", "o_agr", "o_aux", "o_not", "o_prep", "o_art", "o_negafter", "o_copafter", "o_dslot")
+FIELDS = ("slot", "o_comma", "o_lemma", "o_form", "o_agr", "o_aux", "o_not", "o_prep", "o_art", "o_indef", "o_negafter",
+          "o_copafter", "o_dslot")
 
 
 def decoder(L: Layout):
