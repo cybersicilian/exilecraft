@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss;
 
+import com.cybersicilian.exile_core.gametest.Arena;
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.gametest.TestEnd;
 import com.cybersicilian.exile_frontier.gametest.TestPlayers;
@@ -28,26 +29,40 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class RegentLeapGameTest {
     /** How far south of the Regent the player stands: inside the leap's range. */
     private static final double OFF = 12.0;
+    /** The floor's corners, relative: room for the leap and for the player to walk out of the ring. */
+    private static final BlockPos FROM = new BlockPos(-8, 1, -4);
+    private static final BlockPos TO = new BlockPos(10, 1, 20);
 
     private RegentLeapGameTest() {
     }
 
-    /** A Regent on a stone floor wide enough for its leap, gone when the test ends, passed or failed. */
+    /**
+     * A Regent on a stone floor wide enough for its leap, gone when the test ends, passed or failed. The leap flies far
+     * past the "empty" template, so the test holds the chunks it crosses and opens the runner's barrier wall and roof
+     * round the template over the whole flight ({@link Arena}): the arc check would meet them at its first tick.
+     */
     private static SlagRegentEntity regent(GameTestHelper helper) {
-        for (int x = -8; x <= 10; x++) {
-            for (int z = -4; z <= 20; z++) helper.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
-        }
+        Arena.forceLoad(helper, FROM, TO);
+        Arena.open(helper, FROM.above(), TO.above(10));
+        for (BlockPos p : BlockPos.betweenClosed(FROM, TO)) helper.setBlock(p, Blocks.STONE);
         SlagRegentEntity regent = helper.spawn(FrontierRegistries.SLAG_REGENT.get(), new BlockPos(1, 2, 1));
         TestEnd.then(helper, regent::discard);
         return regent;
     }
 
+    /**
+     * Waits for the Regent's first tick (its hitboxes and poses) and for every chunk under the floor to tick entities: a
+     * player spawned in one that doesn't yet is hidden from the blow's query (Exile Core's {@code Arena}).
+     */
     private static void ready(GameTestHelper helper, SlagRegentEntity regent) {
+        for (BlockPos p : BlockPos.betweenClosed(FROM, TO)) {
+            helper.assertTrue(helper.getLevel().isPositionEntityTicking(helper.absolutePos(p)), "the floor's chunks are loading");
+        }
         helper.assertTrue(regent.onGround() && regent.parts().boneAt(RegentLeap.CLIP, RegentLeap.LANDS, "maul") != null,
                 "the Regent's hitboxes have no jump_smash clip yet");
     }
 
-    @GameTest(template = "empty", timeoutTicks = 120, batch = "regent_leap_lands")
+    @GameTest(template = "empty", timeoutTicks = 600, batch = "regent_leap_lands")
     public static void leapLandsOnTheRing(GameTestHelper helper) {
         SlagRegentEntity regent = regent(helper);
         TestPlayer[] player = new TestPlayer[1];
@@ -55,7 +70,7 @@ public final class RegentLeapGameTest {
         helper.startSequence().thenWaitUntil(() -> ready(helper, regent)).thenExecute(() -> {
             player[0] = TestPlayers.spawn(helper, regent.position().add(0.0, 0.0, OFF), "leap_lands");
             ring[0] = player[0].position();
-            helper.assertTrue(regent.leap().start(helper.getLevel(), player[0]), "the Regent would not leap");
+            helper.assertTrue(regent.leap().start(helper.getLevel(), player[0]), "the Regent would not leap: " + regent.leap().refused());
         }).thenExecuteAfter(RegentLeap.LANDS - 3, () -> helper.assertTrue(player[0].hits.isEmpty(),
                 "hit " + player[0].hits.size() + " times before the maul landed")).thenWaitUntil(() -> {
             helper.assertFalse(player[0].hits.isEmpty(), "the jump smash missed; the Regent came down "
@@ -69,19 +84,19 @@ public final class RegentLeapGameTest {
         }).thenSucceed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 120, batch = "regent_leap_dodge")
+    @GameTest(template = "empty", timeoutTicks = 600, batch = "regent_leap_dodge")
     public static void walkingOutOfTheRingIsSafe(GameTestHelper helper) {
         SlagRegentEntity regent = regent(helper);
         TestPlayer[] player = new TestPlayer[1];
         helper.startSequence().thenWaitUntil(() -> ready(helper, regent)).thenExecute(() -> {
             player[0] = TestPlayers.spawn(helper, regent.position().add(0.0, 0.0, OFF), "leap_dodge");
-            helper.assertTrue(regent.leap().start(helper.getLevel(), player[0]), "the Regent would not leap");
+            helper.assertTrue(regent.leap().start(helper.getLevel(), player[0]), "the Regent would not leap: " + regent.leap().refused());
         }).thenExecuteAfter(15, () -> player[0].teleportTo(player[0].getX() + RegentLeap.RADIUS + 3.0, player[0].getY(),
                 player[0].getZ())).thenExecuteAfter(RegentLeap.LANDS, () -> helper.assertTrue(player[0].hits.isEmpty(),
                 "hit " + player[0].hits.size() + " times after walking out of the ring")).thenSucceed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 60, batch = "regent_leap_wall")
+    @GameTest(template = "empty", timeoutTicks = 600, batch = "regent_leap_wall")
     public static void noLeapThroughAWall(GameTestHelper helper) {
         SlagRegentEntity regent = regent(helper);
         List<BlockPos> wall = new ArrayList<>();
@@ -97,6 +112,8 @@ public final class RegentLeapGameTest {
                 }
             }
             helper.assertFalse(regent.leap().start(helper.getLevel(), player), "leapt through a wall");
+            helper.assertTrue(regent.leap().refused().startsWith("the arc meets"),
+                    "refused for another reason: " + regent.leap().refused());
             helper.assertFalse(regent.leap().busy(helper.getLevel().getGameTime()), "busy after refusing to leap");
         }).thenSucceed();
     }

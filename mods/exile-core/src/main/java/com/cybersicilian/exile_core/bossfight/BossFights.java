@@ -143,9 +143,13 @@ public final class BossFights {
         return true;
     }
 
-    /** A fighter: not a spectator or in creative. */
+    /**
+     * A fighter: a real player, not a spectator or in creative. A mod's {@link FakePlayer} (a deployer, a GameTest's
+     * player) never joins: no player list holds one, so it never counts as standing, and a fight of it alone would wipe
+     * the boss at its first check.
+     */
     static boolean fighter(ServerPlayer p) {
-        return !p.isSpectator() && !p.isCreative();
+        return !(p instanceof FakePlayer) && !p.isSpectator() && !p.isCreative();
     }
 
     /** Standing in a fight: alive and a fighter. */

@@ -61,6 +61,8 @@ final class RegentLeap {
     /** The arc it is flying, and how far along it is. */
     private @Nullable Leap arc;
     private int flown;
+    /** Why the last {@link #start} refused, for its GameTest's message; empty once one goes ahead. */
+    private String refused = "";
 
     RegentLeap(SlagRegentEntity regent, BossArena arena) {
         this.regent = regent;
@@ -70,6 +72,11 @@ final class RegentLeap {
     /** Whether a jump smash is playing (its other moves hold off, so no other clip cuts it short). */
     boolean busy(long now) {
         return now - startedAt < LENGTH;
+    }
+
+    /** Why the last {@link #start} refused (empty if it leapt), for its GameTest. */
+    String refused() {
+        return refused;
     }
 
     /** Whether it is in the air. */
@@ -102,7 +109,9 @@ final class RegentLeap {
      */
     boolean start(ServerLevel level, LivingEntity target) {
         long now = level.getGameTime();
-        if (busy(now) || regent.windingUp() || regent.revealing() || regent.stands() || !regent.onGround()) return false;
+        refused = busy(now) ? "busy" : regent.windingUp() ? "winding up" : regent.revealing() ? "revealing"
+                : regent.stands() ? "guttering" : !regent.onGround() ? "off the floor" : "";
+        if (!refused.isEmpty()) return false;
         Vec3 home = regent.position();
         Vec3 mark = target.position();
         float was = regent.yBodyRot;
@@ -112,8 +121,10 @@ final class RegentLeap {
         Vec3 ahead = maul != null ? new Vec3(maul.x - home.x, 0.0, maul.z - home.z)
                 : Vec3.directionFromRotation(0.0F, yaw).scale(REACH);
         Leap leap = new Leap(home, new Vec3(mark.x - ahead.x, mark.y, mark.z - ahead.z), LANDS - TAKEOFF, RISE);
-        if (!arena.within(leap.to(), LEASH_MARGIN) || !clear(level, leap)
-                || !regent.director.admit(target.getUUID(), now, LANDS)) {
+        refused = !arena.within(leap.to(), LEASH_MARGIN) ? "landing outside the forge at " + leap.to()
+                : blocked(level, leap);
+        if (refused.isEmpty() && !regent.director.admit(target.getUUID(), now, LANDS)) refused = "the director said no";
+        if (!refused.isEmpty()) {
             regent.setYBodyRot(was);
             return false;
         }
@@ -128,14 +139,19 @@ final class RegentLeap {
         return true;
     }
 
-    /** Whether its body passes the whole arc without meeting a block, and has floor to land on at the end. */
-    private boolean clear(ServerLevel level, Leap leap) {
+    /**
+     * Empty if its body passes the whole arc without meeting a block and has floor to land on at the end; otherwise
+     * what stops it.
+     */
+    private String blocked(ServerLevel level, Leap leap) {
         AABB body = regent.getBoundingBox();
         Vec3 home = regent.position();
         for (int t = 1; t <= leap.ticks(); t++) {
-            if (!level.noCollision(regent, body.move(leap.at(t).subtract(home)))) return false;
+            AABB at = body.move(leap.at(t).subtract(home));
+            if (!level.noCollision(regent, at)) return "the arc meets something at tick " + t + " (" + at + ")";
         }
-        return !level.noCollision(regent, body.move(leap.to().subtract(home)).move(0.0, -0.5, 0.0));
+        AABB down = body.move(leap.to().subtract(home)).move(0.0, -0.5, 0.0);
+        return level.noCollision(regent, down) ? "no floor to land on at " + leap.to() : "";
     }
 
     /** Its feet leave the floor, from wherever the crouch left it; guttered in the crouch, it stays down. */
@@ -179,7 +195,9 @@ final class RegentLeap {
         level.sendParticles(FX.get("spatter"), at.x, at.y + 0.2, at.z, 14, 1.2, 0.1, 1.2, 0.0);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 2.5F, 0.4F);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 1.5F, 0.6F);
+        BossImpact.shake(level, at, 24.0, 0.85F, 20); // the heaviest landing it has
         if (regent.stands()) return; // guttered in the air: it comes down, but swings at nobody
+        BossImpact.hitStop(regent, null, 3); // its weight hits the floor, struck or not
         float damage = (float) regent.getAttributeValue(Attributes.ATTACK_DAMAGE);
         AABB blow = new AABB(at, at).inflate(RADIUS, 2.5, RADIUS);
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, blow, e -> e != regent && e.isAlive()
@@ -191,6 +209,7 @@ final class RegentLeap {
                         .scale(SHOVE);
                 e.push(push.x, LIFT, push.z);
                 e.hurtMarked = true;
+                BossImpact.hitStop(regent, e, 5);
             }
         }
     }
