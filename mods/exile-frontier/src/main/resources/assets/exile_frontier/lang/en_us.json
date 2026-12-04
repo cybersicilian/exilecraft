@@ -1,5 +1,9 @@
 {
   "itemGroup.exile_frontier": "Exile Frontier",
+  "death.exile_frontier.finisher.tolling_ring": "%1$s was rung out by %2$s",
+  "death.exile_frontier.finisher.foundry_keeper": "%1$s was cast in place by %2$s",
+  "death.exile_frontier.finisher.slag_regent": "%1$s was hammered flat by %2$s",
+  "death.exile_frontier.finisher.gale_orrery": "%1$s was struck down at the apogee by %2$s",
   "item.exile_frontier.cracked_tuning_fork": "Cracked Tuning Fork",
   "item.exile_frontier.tuned_core": "Tuned Core",
   "item.exile_frontier.bellbronze_ingot": "Bellbronze Ingot",

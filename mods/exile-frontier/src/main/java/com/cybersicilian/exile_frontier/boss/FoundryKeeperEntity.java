@@ -238,6 +238,12 @@ public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
         return super.hurt(source, (float) (amount * heat.damageTaken()));
     }
 
+    /** Staggered or planted, it doesn't reach for anyone. */
+    @Override
+    protected boolean canFinish() {
+        return !heat.stands();
+    }
+
     /**
      * The melee goal's swing starts the tong clap: both arms swing out wide now and clap shut across its front
      * {@link #CLAP_IMPACT} ticks later, through the arc marked on the floor, the Keeper facing as it did at the swing.
@@ -486,6 +492,7 @@ public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
                 // A crack like a bell: the iron goes from white heat to cold all at once.
                 pourLine.clear();
                 cue(QUENCH_CUE); // it recoils and shudders through the stagger
+                finisher().free(); // its verb lets go of anyone in its tongs (docs/bosses/finishers.md)
                 playSound(SoundEvents.FIRE_EXTINGUISH, 4.0F, 0.6F);
                 playSound(SoundEvents.ANVIL_DESTROY, 3.0F, 0.6F);
                 level.sendParticles(ParticleTypes.CLOUD, getX(), getY() + 1.5, getZ(), 80, 1.5, 1.5, 1.5, 0.05);

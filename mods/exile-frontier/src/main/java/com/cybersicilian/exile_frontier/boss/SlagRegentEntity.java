@@ -433,6 +433,12 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
         return super.hurt(source, (float) (amount * draught.damageTaken()));
     }
 
+    /** Guttering or drawing breath, it doesn't reach for anyone. */
+    @Override
+    protected boolean canFinish() {
+        return !draught.stands();
+    }
+
     /**
      * The melee goal's swing starts the slam: the maul goes up now and comes down {@link #SLAM_IMPACT} ticks later where
      * the model's maul head lands, the Regent facing as it did at the swing, so whoever reads the wind-up can step out
@@ -482,7 +488,10 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
             putOutFires(level, false);
         }
         switch (draught.tick(this, level)) {
-            case GUTTER -> cue(GUTTER_CUE);
+            case GUTTER -> {
+                cue(GUTTER_CUE);
+                finisher().free(); // choked, it drops whoever it holds (docs/bosses/finishers.md)
+            }
             case BACKDRAFT_TELL -> cue(BACKDRAFT_CUE);
             case STOKE_TELL -> cue(STOKE_CUE);
             default -> {

@@ -57,6 +57,8 @@ public abstract class FrontierBoss extends Monster {
     protected final ArenaSeal seal;
     /** The fairness rules its attacks ask first, and its group scaling (#892). */
     protected final AttackDirector director = new AttackDirector();
+    /** Its seize-and-kill on a spent player, if {@link BossFinishers} gives it one (docs/bosses/finishers.md). */
+    private final BossFinisher finisher = new BossFinisher(this);
 
     /** Who sees the reveal and hears the music: players this near. */
     static final double PRESENT = 48;
@@ -109,6 +111,21 @@ public abstract class FrontierBoss extends Monster {
         return director;
     }
 
+    /** Its finisher: a boss's verb calls {@link BossFinisher#free} where it lands. */
+    public BossFinisher finisher() {
+        return finisher;
+    }
+
+    /** Whether it may start a finisher now; false through a stand-down of its own (guttering, quenched). */
+    protected boolean canFinish() {
+        return true;
+    }
+
+    /** A finisher turned it to its mark: it keeps that facing, as through a wind-up. */
+    void faceFor(float yaw) {
+        if (windups.isEmpty()) windupYaw = yaw;
+    }
+
     public int phase() {
         return entityData.get(PHASE);
     }
@@ -123,6 +140,7 @@ public abstract class FrontierBoss extends Monster {
         bossEvent.setProgress(getHealth() / getMaxHealth());
         seal.tick(this, Resonance.hollow(level().getServer()));
         director.tick(this);
+        if (isAlive()) finisher.tick((ServerLevel) level());
         if (tickCount % 20 == 0) score(getTarget() != null);
         if (windingUp()) {
             getNavigation().stop();
@@ -153,8 +171,9 @@ public abstract class FrontierBoss extends Monster {
         windups.add(new Windup(ticks, land, mark));
     }
 
+    /** True while a blow winds up, or a finisher marks, holds or staggers it: it starts nothing new. */
     public boolean windingUp() {
-        return !windups.isEmpty();
+        return !windups.isEmpty() || finisher.busy();
     }
 
     /**
@@ -283,6 +302,7 @@ public abstract class FrontierBoss extends Monster {
     public void die(DamageSource source) {
         super.die(source);
         if (level() instanceof ServerLevel level) {
+            finisher.end(); // a held player drops when it falls
             unscore(0);
             ResourceLocation type = BuiltInRegistries.ENTITY_TYPE.getKey(getType());
             for (ServerPlayer p : level.getPlayers(p -> p.distanceToSqr(this) < PRESENT * PRESENT
@@ -309,7 +329,14 @@ public abstract class FrontierBoss extends Monster {
     @Override
     public void remove(RemovalReason reason) {
         if (!isDeadOrDying()) unscore(-1);
+        if (!level().isClientSide) finisher.end();
         super.remove(reason);
+    }
+
+    /** Client: a finisher's beat plays the boss's clip for it ({@link BossFinisher#MARK} to {@link BossFinisher#BREAK}). */
+    @Override
+    public void handleEntityEvent(byte id) {
+        if (!BossFinisher.onEvent(this, id)) super.handleEntityEvent(id);
     }
 
     @Override
