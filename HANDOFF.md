@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-03 23:47 MST, by local-agent-mode-eng-journal: Boss fights rework on the Slag Regent's model (8913c68a). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-04 12:20 MST, by local-agent-mode-eng-journal: Ledger skill page (d06a24d5, cb2e72c6): every perk of a found skill shows, a row per branch in level order; taken in colour, glimpsed faded, not yet dealt as a dark silhouette with the skill level it needs under it, nam… Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Ian's local checkout: `~/Documents/Projects/exilecraft`. The old `~/Documents/Projects/friendsgiving-mc-27` path is a symlink to it (moved 2026-11-30), so older worktrees and scripts still resolve. Modlab workspace: `~/Documents/Projects/modlab`.
 
 ## Current state
+
+2026-12-04: **Locked perks show on the skill page** (Ian: "Locked perks should be silhouetted and show what level"; d06a24d5; compiled, not seen in a client). The Ledger's skill page draws every perk as a row per branch: taken in colour, glimpsed faded, not yet dealt as a dark silhouette over the skill level it needs, its name hidden until dealt (`ledger/client/SkillPages`, `LedgerView.PerkLine`). DESIGN-CALLS item 8.
 
 2026-12-04: **More level-up choices before perks: feats from level 2 and knacks** (Ian: "more level up options as well at lower levels too until players can start choosing perks (and we need more feats too)"). Until a skill reached 15, every offer was the three stat cards alone. Now the first feat opens at character level 2 (then one per ten levels, `Feats.earned`), and knacks, small feats in `exile/feats/knacks.json` (levers `exile/characters/knacks.json`, code `character/KnackVerbs`), fill whichever perk-and-feat slots too few perks and feats leave empty (`Draft.deal` filler, `Progress.knacks`); they never use the feat allowance and are never boons. Seven knacks so far, more in [#2220](https://github.com/cybersicilian/exilecraft/issues/2220); the backgrounds lane's twelve new feats are the "more feats". `DraftTest`/`ProgressTest` pass, Exile Core compiles; not booted. See `docs/handoff/design-doc/04-skills-and-perks.md`.
 
@@ -226,11 +228,11 @@ Older backlog (8 GB and performance, Lantern, pruning, Wake Hall, factory and po
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-04 12:20 MST** · local-agent-mode-eng-journal · `h-897e43` — Ledger skill page (d06a24d5, cb2e72c6): every perk of a found skill shows, a row per branch in level order; taken in colour, glimpsed faded, not yet dealt as a dark silhouette with the skill level it needs under it, name hidden until dealt; tooltip says the l… **Next:** Ian looks at a skill page in a client (Ledger > Skills > a skill): rows of five, silhouettes readable on the paper, level figures centred, tooltips right.
 - **2026-12-03 23:47 MST** · local-agent-mode-eng-journal · `h-915bdc` — Boss fights rework on the Slag Regent's model (8913c68a). **Next:** Reshoot the boss trailer with the display on: run caffeinate -d -u tools/lens/boss-trailer.sh through the game slot. **Issues:** opened #2162, #2163, #2164, #2165, #2166, #2167, #2168; closed #2083, #2084, #2087.
-- **2026-12-03 23:47 MST** · local-agent-mode-eng-journal · `h-2818d2` — Kaplan's look, first slice (#2067, b4bf5cef): 38-block GeckoLib model, skin, 15 clips, KaplanGeoModel and KaplanBody; compiled, not seen in a client. **Next:** #2067: /summon him through the game slot and check the leg IK signs, review the unclip-turned clips, then KaplanParts, the hand and clamp clips and the smokes.
+- **2026-12-03 23:47 MST** · local-agent-mode-eng-journal · `h-2818d2` — Kaplan's look, first slice (#2067, b4bf5cef). **Next:** 1.
 - **2026-12-03 23:26 MST** · local-agent-mode-eng-journal · `h-767cc0` — Bosses break apart, answer lost limbs and never pass through themselves (634cdc98). **Next:** The Keeper, Ring and Orrery sessions commit their own rebaked assets: their drafts are mid-rework and the bake already runs both passes. **Issues:** opened #2093, #2094, #2095, #2097, #2161.
 - **2026-12-03 23:15 MST** · local-agent-mode-eng-journal · `h-38b872` — The new Act 9 trio is modelled (#2079): the Sapper Leviathan (95 bones), Crane Foreman (66) and Iron Harrier (46) are rigged, skinned and choreographed, with effects and their own hand-pixeled particle sets, and written into Exile Frontier; each plays in the… **Next:** #2101 the trio's adds and shots; #2160 re-choreograph the Foreman's ball_swing/death so the ball passes outside its legs; #2080 ids; #2074 Concord re-plan, then #2079 retires the old trio's assets; e… **Issues:** opened #2101, #2160.
-- **2026-12-03 22:54 MST** · local-agent-mode-eng-journal · `h-24e9c8` — Skill passives reworked (ee0dee8d): every flat bonus is read by code through a data-read engine (exile_core/skills/passive/, fourteen kinds, cues, ally auras); tools/skills/passives.json is the one source, and passives.py writes the skill files and docs/progr… **Next:** #2159: boot and check the passives (mixins apply, attributes felt on the client, PassiveVerbsGameTest). **Issues:** opened #2159; closed #1485.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
