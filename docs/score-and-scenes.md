@@ -121,9 +121,9 @@ Five kinds; three are templates filled with data, so they cost per instance only
 | **R** reveal | everyone in the arena | template: low orbit onto the boss as it wakes, its intro card stamped on the thick intro bars; the boss's own intro animation plays | 22 (every boss) |
 | **F** fall | everyone in the arena | template: the kill cam's boss shot made longer, plus an optional release beat (a star rising, a seal cracking) | 22 |
 | **G** glance | everyone in the arena | template: a 2-3 s pull-back to show an arena change, only inside an `ArenaScene` step where no attack can land | per boss plan; at most one per fight |
-| **W, S** story | as listed | bespoke | 7 |
+| **W, S** story | as listed | bespoke | 8 |
 
-The seven bespoke scenes:
+The eight bespoke scenes:
 
 | ID | Scene | Who | Length | What the camera does | Music |
 |---|---|---|---|---|---|
@@ -134,6 +134,7 @@ The seven bespoke scenes:
 | S4 | The Cannon | everyone at the Cannon | 30 s | The four chargers light one at a time, each with its Reach's note; the barrel swings; the beam goes up and the camera rides it into the sky until the Hollow Star fills the frame; white; the Dark Realm. | F08 |
 | S5 | The Sky Fills With Stars | everyone in the Realm | 60 s | The Star's shell breaks; its hoard streams up and out. Cut (by fade) to each player back at their pod in the Wake Hall at night, the roof open; the camera rises through it and the sky fills with stars, one bell at a time. Credits follow. | F05 |
 | S6 | The Twelfth Pod | everyone in the emptied Realm | 20 s | Frost on a pod no one has seen; the Archon's hand on the glass; he stands. He speaks one line (a `Cue.say` bubble). | F09 |
+| S7 | The Archivist | the player, the first time they see him in his cell | 9 s | Over his shoulder, out through the bars at the sleeper; a cut to the nave and a slow push in through the hatch in his door onto his face, his name on the lower bar. He turns to them as it starts and speaks one line as it ends. | the Archive's ground track (none of its own yet) |
 
 **Credits (after S5).** A scrolling page, like vanilla's end credits, in the pack's parchment style. It is the
 group's story before the makers': each player's name with their Iterations (deaths), places they found first,
@@ -301,6 +302,12 @@ the whole sky, F05's last chorus; 60 the credits roll over F05's end.
 **S6 The Twelfth Pod** (20 s, everyone in the emptied Realm): 0 frost forming on a pod no one has seen, F09 in on *b*;
 6 a hand on the inside of the glass; 10 the seal hisses, the door opens; 14 the Archon stands on F09's choir chord;
 17 his one line as a `Cue.say` bubble (voiced, if Ian chooses a voice); 20 letterbox opens; F06 follows.
+
+**S7 The Archivist** (9 s, the player, the first sight of him; built: `data/exile_frontier/exile/scenes/archivist.json`,
+played by `ArchivistSighting` through Exile Core's `FirstSight`): 0 the player's eyes; 0.6 cut over his shoulder out
+through the bars at them, his chain shifting; 2 a page turns on his lectern; 3.8 cut to the nave, a slow push in
+through the hatch onto his face; 4.8 his name and title on the lower bar; 9 back to the player's eyes, and his one
+line (`Cue.say`). Once per player (`"seen": 0`).
 
 **G glance** (at most 3 s): the boss plan names the shot; it starts on the *b* of the section change the set piece
 already makes, and has no sound of its own.
