@@ -21,8 +21,8 @@ import snownee.jade.api.config.IPluginConfig;
 
 /**
  * The Systema's scientific name on Jade's look-at panel, right under the name, in the grey italics the item tooltips
- * use ({@link TaxonTooltips}): a creature's species when you look at it, a plant's when you look at a tree, flower or
- * crop. Client only, reading the same {@code assets/exile_core/systema.json}; players can turn it off in Jade's
+ * use ({@link TaxonTooltips}): a creature's species when you look at it (a townsperson's or player's own species, not
+ * their entity type's), a plant's when you look at a tree, flower or crop. Client only, reading the same {@code assets/exile_core/systema.json}; players can turn it off in Jade's
  * plugin settings. Jade alone loads this class, so the pack runs without Jade.
  */
 @WailaPlugin
@@ -46,7 +46,7 @@ public final class SystemaJade implements IWailaPlugin {
 
         @Override
         public void appendTooltip(ITooltip tooltip, EntityAccessor accessor, IPluginConfig config) {
-            add(tooltip, TaxonTooltips.taxon(accessor.getEntity().getType()));
+            add(tooltip, TaxonTooltips.taxon(accessor.getEntity()));
         }
 
         @Override

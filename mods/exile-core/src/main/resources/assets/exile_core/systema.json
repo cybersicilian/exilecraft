@@ -55,6 +55,12 @@
       "Lepidoptera",
       "Nymphalidae"
     ],
+    "Ailuranthropus": [
+      "Animalia",
+      "Mammalia",
+      "Carnivora",
+      "Felidae"
+    ],
     "Ailuropoda": [
       "Animalia",
       "Mammalia",
@@ -253,6 +259,12 @@
       "Forcipulatida",
       "Asteriidae"
     ],
+    "Astranthropus": [
+      "Sidera",
+      "Astrozoa",
+      "Carbunculiformes",
+      "Astranthropidae"
+    ],
     "Atlatitan": [
       "Animalia",
       "Reptilia",
@@ -319,6 +331,12 @@
       "Aulopiformes",
       "Ipnopidae"
     ],
+    "Batrachanthropus": [
+      "Animalia",
+      "Amphibia",
+      "Anura",
+      "Ranidae"
+    ],
     "Bellatrix": [
       "Sidera",
       "Astrozoa",
@@ -373,6 +391,12 @@
       "Artiodactyla",
       "Bovidae"
     ],
+    "Bovanthropus": [
+      "Animalia",
+      "Mammalia",
+      "Artiodactyla",
+      "Bovidae"
+    ],
     "Brachylagus": [
       "Animalia",
       "Mammalia",
@@ -390,6 +414,12 @@
       "Mammalia",
       "Artiodactyla",
       "Suidae"
+    ],
+    "Bryanthropus": [
+      "Plantae",
+      "Bryopsida",
+      "Hypnales",
+      "Hypnaceae"
     ],
     "Bubalus": [
       "Animalia",
@@ -786,6 +816,12 @@
       "Aves",
       "Anseriformes",
       "Anatidae"
+    ],
+    "Cynanthropus": [
+      "Animalia",
+      "Mammalia",
+      "Carnivora",
+      "Canidae"
     ],
     "Cyprinodon": [
       "Animalia",
@@ -1507,6 +1543,12 @@
       "Blenniiformes",
       "Blenniidae"
     ],
+    "Lithanthropus": [
+      "Elementa",
+      "Lithozoa",
+      "Lapidiformes",
+      "Lithanthropidae"
+    ],
     "Lithodasypus": [
       "Animalia",
       "Mammalia",
@@ -1795,6 +1837,12 @@
       "Chiroptera",
       "Vespertilionidae"
     ],
+    "Myrmecanthropus": [
+      "Animalia",
+      "Insecta",
+      "Hymenoptera",
+      "Formicidae"
+    ],
     "Myrmecophaga": [
       "Animalia",
       "Mammalia",
@@ -1884,6 +1932,12 @@
       "Umbrae",
       "Spectrales",
       "Obsessoridae"
+    ],
+    "Octanthropus": [
+      "Animalia",
+      "Cephalopoda",
+      "Octopoda",
+      "Octopodidae"
     ],
     "Octopus": [
       "Animalia",
@@ -2268,6 +2322,12 @@
       "Actinopterygii",
       "Scorpaeniformes",
       "Psychrolutidae"
+    ],
+    "Pteranthropus": [
+      "Animalia",
+      "Aves",
+      "Accipitriformes",
+      "Accipitridae"
     ],
     "Putridus": [
       "Necrota",
@@ -5470,5 +5530,39 @@
     "vinery:white_vine": "Vitis vinifera",
     "wildernature:hazelnut": "Corylus avellana",
     "wildernature:hazelnut_bush": "Corylus avellana"
+  },
+  "peoples": {
+    "aerieborn": "Pteranthropus rupestris",
+    "aurochs": "Bovanthropus montanus",
+    "barrowkin": "Necrosus fasciatus",
+    "cinderborn": "Homo cinereus",
+    "coilkin": "Ophidrakon civilis",
+    "deep_one": "Bathyanthropus abyssalis",
+    "drakekin": "Drakon flammifer",
+    "duskfolk": "Homo umbratilis",
+    "endling": "Transitor brevipes",
+    "fellborn": "Daemonium mutabile",
+    "fenhulk": "Trollus paludosus",
+    "graven": "Lithanthropus profundus",
+    "gravewoken": "Necrosus redivivus",
+    "grimalkin": "Ailuranthropus erectus",
+    "human": "Homo sapiens",
+    "illager": "Exsulus communis",
+    "kobold": "Koboldus fossor",
+    "mantlefolk": "Octanthropus litoralis",
+    "marshling": "Batrachanthropus palustris",
+    "mosskin": "Bryanthropus viridis",
+    "myrmid": "Myrmecanthropus alvearius",
+    "piglin": "Porcinus aurifer",
+    "runehand": "Homo faber",
+    "scentfolk": "Cynanthropus campestris",
+    "shardborn": "Astranthropus crystallinus",
+    "smallfolk": "Homo pumilio",
+    "smokeborn": "Flammator fumosus",
+    "starborn": "Homo resonans",
+    "tidekin": "Homo branchiatus",
+    "torfolk": "Gigantopithecus minor",
+    "umvuthana": "Larvatus solaris",
+    "wrought": "Golemus cogitans"
   }
 }

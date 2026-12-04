@@ -2,6 +2,8 @@ package com.cybersicilian.exile_core.bestiary.client;
 
 import com.cybersicilian.exile.rules.bestiary.Systema;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.character.HasSpecies;
 import com.cybersicilian.exile_core.itemtext.ItemSubtitles;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -21,7 +23,9 @@ import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.bus.api.IEventBus;
@@ -31,11 +35,14 @@ import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
  * The Systema's scientific name under an item's name, in grey italics as a naturalist writes it: a plant's every item
  * ("Quercus robur" on an oak sapling, log and seed) from the herbarium, and a creature's items from its species: its
  * spawn egg, its bucket ({@code cod_bucket}) and an item that is the creature itself ({@code minecraft:cod}). The same
- * names show on Jade's look-at panel for creatures and plant blocks ({@code compat/jade/SystemaJade}).
+ * names show on Jade's look-at panel for creatures and plant blocks ({@code compat/jade/SystemaJade}); a person of a
+ * playable species (a townsperson, a player) shows their species' name from the table's {@code peoples}, not their
+ * entity type's.
  *
  * <p>The table is {@code assets/exile_core/systema.json}, generated with the server's taxonomy files by
- * {@code tools/bestiary/gen_systema.py} from {@code species.csv} and {@code flora.csv}, so the bestiary, the herbarium
- * and the tooltips say the same thing. A resource pack can replace it; it reloads with resources.
+ * {@code tools/bestiary/gen_systema.py} from {@code species.csv}, {@code flora.csv} and {@code peoples.csv}, so the
+ * bestiary, the herbarium and the tooltips say the same thing. A resource pack can replace it; it reloads with
+ * resources.
  */
 public final class TaxonTooltips {
     static final ResourceLocation TABLE = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "systema.json");
@@ -48,6 +55,8 @@ public final class TaxonTooltips {
     private static Map<String, String> entities = Map.of();
     private static Systema systema = new Systema(Map.of(), Map.of());
     private static Map<String, String> items = Map.of();
+    /** Playable species id ({@code exile/characters/species.json}) to its scientific name. */
+    private static Map<String, String> peoples = Map.of();
 
     private TaxonTooltips() {}
 
@@ -60,7 +69,7 @@ public final class TaxonTooltips {
     static void load(ResourceManager rm) {
         Optional<Resource> res = rm.getResource(TABLE);
         if (res.isEmpty()) {
-            entities = items = Map.of();
+            entities = items = peoples = Map.of();
             systema = new Systema(Map.of(), Map.of());
             return;
         }
@@ -68,10 +77,11 @@ public final class TaxonTooltips {
             JsonObject root = JsonParser.parseReader(r).getAsJsonObject();
             entities = strings(root, "entities");
             items = strings(root, "items");
+            peoples = strings(root, "peoples");
             systema = new Systema(lineages(root), entities);
         } catch (Exception ex) { // a broken table should cost the Latin line, not the game
             ExileCore.LOGGER.warn("Could not read {}: {}", TABLE, ex.getMessage());
-            entities = items = Map.of();
+            entities = items = peoples = Map.of();
             systema = new Systema(Map.of(), Map.of());
         }
     }
@@ -114,6 +124,17 @@ public final class TaxonTooltips {
             if (named != null) return named;
         }
         return null;
+    }
+
+    /**
+     * A creature's scientific name: a person's species' when they are of one (a townsperson whatever their species, a
+     * player by their character), else their entity type's; {@code null} when the Systema has none.
+     */
+    public static @Nullable String taxon(Entity entity) {
+        String species = entity instanceof HasSpecies h ? h.species()
+                : entity instanceof Player p && p.hasData(Characters.DATA) ? p.getData(Characters.DATA).species() : null;
+        String named = species == null ? null : peoples.get(species);
+        return named != null ? named : taxon(entity.getType());
     }
 
     /** A creature's scientific name by its entity type; {@code null} when the Systema has none. */
