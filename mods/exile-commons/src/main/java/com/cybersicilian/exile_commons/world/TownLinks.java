@@ -2,6 +2,7 @@ package com.cybersicilian.exile_commons.world;
 
 import com.cybersicilian.exile_commons.town.Route;
 import com.cybersicilian.exile_commons.economy.trade.TownTrade;
+import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.town.Transport;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile.rules.world.FeederTree;
@@ -81,6 +82,8 @@ public final class TownLinks {
                 SettlementData.Town from = link.a.equals(a.settlement.id) ? a : b;
                 Transport.day(link, ends, builders(from), from.settlement.market);
                 // the realms' law on the roads (docs/realms.md R3): free, tolled or shut each way; free with no history
+                // towns the economy's database runs trade by its caravans (docs/economy.md § What runs where)
+                if (Settlement.SIMULATED.test(a.settlement) && Settlement.SIMULATED.test(b.settlement)) continue;
                 hauled.addAll(TownTrade.haul(link, stall(a), stall(b), DailyTick.goods, TownTrade.law()));
             }
         }

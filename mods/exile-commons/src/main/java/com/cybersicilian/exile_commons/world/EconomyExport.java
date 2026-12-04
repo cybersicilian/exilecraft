@@ -19,8 +19,8 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.storage.LevelResource;
 
 /**
- * Writes the economy's daily snapshot into the world's save, for the web view outside the game (docs/economy.md §
- * Seeing it outside the game): {@code <world>/exile/economy.json}, today's markets, and one line a day in
+ * Writes the economy's daily snapshot into the world's save, the web view's fallback when Maincloud can't be reached
+ * (docs/economy.md § Seeing it outside the game; the live page follows {@link EconomyLink}): {@code <world>/exile/economy.json}, today's markets, and one line a day in
  * {@code economy-history.jsonl}, each town's prices, so the page can draw them over time. Built on the server thread
  * so it is one consistent day; written off it.
  */
@@ -31,14 +31,20 @@ final class EconomyExport {
     private EconomyExport() {
     }
 
-    static void write(MinecraftServer server, SettlementData data, long day) {
+    /** The economy as it stands, on the server thread. */
+    static JsonObject snapshot(MinecraftServer server, SettlementData data, long day) {
         List<EconomyView.Place> places = new ArrayList<>();
         for (SettlementData.Town t : data.towns()) {
             places.add(new EconomyView.Place(t.settlement, t.dimension == null ? "minecraft:overworld" : t.dimension,
                     t.center.getX(), t.center.getZ()));
         }
-        JsonObject snapshot = EconomyView.snapshot(server.getWorldData().getLevelName(), day, Market.priceLevel(),
-                DailyTick.goods, places, data.links(), TownLinks.lastHaul());
+        return EconomyView.snapshot(server.getWorldData().getLevelName(), day, Market.priceLevel(),
+                DailyTick.goods, DailyTick.professions, places, data.links(), TownLinks.lastHaul());
+    }
+
+    static void write(MinecraftServer server, SettlementData data, long day) {
+        JsonObject snapshot = snapshot(server, data, day);
+        EconomyLink.push(server, snapshot);   // the live page on Maincloud (#2127)
         String today = PRETTY.toJson(snapshot);
         String line = LINE.toJson(history(snapshot)) + "\n";
         Path dir = server.getWorldPath(LevelResource.ROOT).resolve("exile");

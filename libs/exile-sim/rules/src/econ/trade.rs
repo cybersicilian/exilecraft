@@ -17,6 +17,12 @@ pub struct Good {
     pub base: i64,
     pub per_head: f64,
     pub kind: Kind,
+    /// Share of the stock that spoils each day (food), none for goods that keep.
+    #[serde(default)]
+    pub spoil: f64,
+    /// Whether people eat it (Commons' food goods): eaten from the stores at the market hour, not bought.
+    #[serde(default)]
+    pub food: bool,
 }
 
 /// One town as a row.
@@ -28,6 +34,10 @@ pub struct Town {
     pub stock: BTreeMap<String, f64>,
     /// Units the town makes a day of each good: its land's staples and its trades.
     pub makes: BTreeMap<String, f64>,
+    /// Units the town goes through a day of each good when that differs from `per_head` × people (its trades,
+    /// climate and kinds, as the game reports them); goods not named use `per_head`.
+    #[serde(default)]
+    pub uses: BTreeMap<String, f64>,
 }
 
 /// A road between two towns: the units it carries a day, the share lost on the way, whether goods may go at all,
@@ -65,14 +75,19 @@ impl Town {
         self.stock.get(good).copied().unwrap_or(0.0)
     }
 
-    fn add(&mut self, good: &str, units: f64) {
+    pub fn add(&mut self, good: &str, units: f64) {
         let s = self.stock.entry(good.to_string()).or_insert(0.0);
         *s = (*s + units).max(0.0);
     }
 
+    /// Units of a good the town goes through a day at base price.
+    pub fn per_day(&self, g: &Good) -> f64 {
+        self.uses.get(&g.id).copied().unwrap_or(g.per_head * f64::from(self.people.max(0)))
+    }
+
     /// The town's target stock of a good.
     pub fn target(&self, g: &Good) -> f64 {
-        target(g.per_head * f64::from(self.people.max(1)))
+        target(self.uses.get(&g.id).copied().unwrap_or(g.per_head * f64::from(self.people.max(1))))
     }
 
     /// Today's unit price of a good in copper, never below one.
@@ -87,7 +102,7 @@ impl Town {
         }
         for g in goods {
             let ratio = price_multiplier(self.stock(&g.id), self.target(g));
-            let wanted = g.per_head * f64::from(self.people.max(0)) * demand_share(g.kind, ratio);
+            let wanted = self.per_day(g) * demand_share(g.kind, ratio);
             let used = wanted.min(self.stock(&g.id));
             self.add(&g.id, -used);
         }
@@ -111,6 +126,23 @@ pub fn season(towns: &mut [Town], roads: &[Road], goods: &[Good], days: u32) -> 
         }
     }
     Season { shipments: tally.into_values().collect(), tolls }
+}
+
+/// A day's orders along one road, sent off rather than delivered: each unit leaves the seller's stores and is paid for
+/// now, as in a season's trade, and what survives the road (`units` after its loss) is the cargo of a caravan that
+/// arrives later. The buyer's stores don't have it until then.
+pub fn dispatch(towns: &mut [Town], a: usize, b: usize, road: &Road, goods: &[Good], owed: &mut [i64; 2]) -> Vec<(Shipment, f64)> {
+    let mut tally = BTreeMap::new();
+    haul(towns, a, b, road, goods, &mut tally, owed);
+    let keep = 1.0 - road.loss.clamp(0.0, 1.0);
+    let ida = towns[a].id;
+    let at = |id: i32| if ida == id { a } else { b };
+    let out: Vec<(Shipment, f64)> = tally.into_values().map(|s| { let cargo = f64::from(s.units) * keep; (s, cargo) }).collect();
+    for (s, cargo) in &out {
+        let to = at(s.to);
+        towns[to].add(&s.good, -cargo); // still on the road
+    }
+    out
 }
 
 /// One unit on offer from one end to the other.
@@ -180,7 +212,7 @@ mod tests {
     use super::*;
 
     fn grain() -> Vec<Good> {
-        vec![Good { id: "grain".into(), base: 4, per_head: 0.5, kind: Kind::Need }]
+        vec![Good { id: "grain".into(), base: 4, per_head: 0.5, kind: Kind::Need, spoil: 0.0, food: false }]
     }
 
     fn town(id: i32, makes: f64) -> Town {
@@ -190,6 +222,7 @@ mod tests {
             treasury: 5_000,
             stock: BTreeMap::from([("grain".to_string(), 20.0)]),
             makes: BTreeMap::from([("grain".to_string(), makes)]),
+            uses: BTreeMap::new(),
         }
     }
 
@@ -238,8 +271,8 @@ mod tests {
 
     #[test]
     fn a_dear_want_is_used_sparingly() {
-        let wine = Good { id: "drink".into(), base: 8, per_head: 0.1, kind: Kind::Want };
-        let mut short = Town { id: 1, people: 10, treasury: 0, stock: BTreeMap::from([("drink".into(), 1.0)]), makes: BTreeMap::new() };
+        let wine = Good { id: "drink".into(), base: 8, per_head: 0.1, kind: Kind::Want, spoil: 0.0, food: false };
+        let mut short = Town { id: 1, people: 10, treasury: 0, stock: BTreeMap::from([("drink".into(), 1.0)]), makes: BTreeMap::new(), uses: BTreeMap::new() };
         short.live(std::slice::from_ref(&wine));
         assert!(short.stock("drink") > 0.5, "four times the price: they drink a quarter of a day's worth");
     }

@@ -22,3 +22,5 @@ header a { color: var(--soft); }
   .pane { max-height: 50vh; }
 }
 td.num, td.heat { white-space: nowrap; }
+.banner { margin: 0; padding: 6px 16px; background: #5a3d12; color: #ffe2a8; font-weight: 600; }
+#worlds { margin-left: 8px; }

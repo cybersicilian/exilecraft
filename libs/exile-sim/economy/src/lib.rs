@@ -1,0 +1,170 @@
+//! The economy's database (docs/economy.md § What runs where, #1920, #2127). It is the economy's source of truth, run
+//! at full fidelity whether or not anyone is near (Ian, 2026-12-03): every townsperson keeps their day on the game's
+//! clock, works their trade in real steps, is paid, eats, and buys from their own purse; caravans carry goods along
+//! the roads and take the road's time. The rules are the rules crate's `econ::life`; this module keeps the rows and
+//! the clock. A running game pushes its world's shape (`econ_push`), beats the clock (`econ_beat`) and sends what its
+//! players changed (`econ_sync`); it reads the rest back. Every table is public to read, so the page subscribes with no
+//! login; only a world's owner shapes it, and only the schedule runs it.
+
+mod clock;
+mod rows;
+mod seed;
+mod snap;
+
+use exile_sim_rules::econ::life::{self, DAY_TICKS, SLICE};
+use rows::*;
+use serde::Deserialize;
+use spacetimedb::{ReducerContext, ScheduleAt, Table, TimeDuration, reducer};
+use std::collections::BTreeMap;
+
+/// Game ticks a second, and how long the clock runs on from the game's last heartbeat before the world stands still.
+const TICKS_PER_SECOND: i64 = 20;
+const HEARTBEAT_SECONDS: i64 = 60;
+/// Most a world catches up in one run of the clock (after the night is slept through, say); the rest follows.
+const CATCH_UP: i64 = 2 * DAY_TICKS;
+/// A step back in the game's time larger than this is a time change (`/time set`), not drift: the clock jumps to it.
+const WARP: i64 = 1_200;
+
+#[reducer(init)]
+pub fn init(ctx: &ReducerContext) {
+    start_clock(ctx);
+}
+
+fn start_clock(ctx: &ReducerContext) {
+    if ctx.db.econ_clock().iter().next().is_none() {
+        let every = TimeDuration::from_micros(SLICE / TICKS_PER_SECOND * 1_000_000);
+        ctx.db.econ_clock().insert(EconClock { id: 0, scheduled_at: ScheduleAt::Interval(every) });
+    }
+}
+
+fn key(ctx: &ReducerContext, name: &str) -> String {
+    format!("{}:{name}", ctx.sender().to_hex())
+}
+
+/// The game's world as it stands (Exile Commons `EconomyView` JSON, version 1): its shape, and its clock. A world new
+/// to the database comes in whole; one it knows keeps what its people have done (see `seed`).
+#[reducer]
+pub fn econ_push(ctx: &ReducerContext, name: String, snapshot: String) -> Result<(), String> {
+    let s: snap::Snapshot = serde_json::from_str(&snapshot).map_err(|e| format!("not an economy: {e}"))?;
+    if s.version != 1 {
+        return Err(format!("economy version {} is not 1", s.version));
+    }
+    let time = if s.time > 0 { s.time } else { s.day * DAY_TICKS };
+    let key = key(ctx, &name);
+    let w = match ctx.db.econ_world().key().find(&key) {
+        Some(w) => ctx.db.econ_world().id().update(EconWorld {
+            sample: s.sample, price_level: s.price_level, game_time: time, heard_at: ctx.timestamp,
+            pushed_at: ctx.timestamp, ..w
+        }),
+        None => {
+            let aligned = time.div_euclid(SLICE) * SLICE;
+            ctx.db.econ_world().insert(EconWorld {
+                id: 0, key, owner: ctx.sender(), name, sample: s.sample, price_level: s.price_level, time: aligned,
+                day: aligned.div_euclid(DAY_TICKS), game_time: time, heard_at: ctx.timestamp, pushed_at: ctx.timestamp,
+            })
+        }
+    };
+    seed::reconcile(ctx, w.id, &s);
+    start_clock(ctx);
+    Ok(())
+}
+
+/// The game's clock: its overworld day time now. Sent every half minute while the game runs.
+#[reducer]
+pub fn econ_beat(ctx: &ReducerContext, name: String, time: i64) -> Result<(), String> {
+    let w = ctx.db.econ_world().key().find(key(ctx, &name)).ok_or("no such world")?;
+    ctx.db.econ_world().id().update(EconWorld { game_time: time, heard_at: ctx.timestamp, ..w });
+    Ok(())
+}
+
+/// What the game's players changed in a town since its last read: units of a good in its stores, coin in its treasury
+/// and in its people's purses (a sale at a stall, a lesson paid for, a gift). Added to the database's figures.
+#[derive(Deserialize, Default)]
+#[serde(default)]
+struct Delta {
+    stock: BTreeMap<String, f64>,
+    treasury: i64,
+    purses: BTreeMap<String, i64>,
+}
+
+#[reducer]
+pub fn econ_sync(ctx: &ReducerContext, name: String, deltas: String) -> Result<(), String> {
+    let w = ctx.db.econ_world().key().find(key(ctx, &name)).ok_or("no such world")?;
+    let deltas: BTreeMap<String, Delta> = serde_json::from_str(&deltas).map_err(|e| format!("not deltas: {e}"))?;
+    for (town, d) in deltas {
+        if let Some(t) = ctx.db.econ_town().world().filter(w.id).find(|t| t.town == town) {
+            if d.treasury != 0 {
+                ctx.db.econ_town().id().update(EconTown { treasury: t.treasury + d.treasury, ..t });
+            }
+        }
+        let markets: Vec<EconMarket> =
+            ctx.db.econ_market().world().filter(w.id).filter(|m| m.town == town && d.stock.contains_key(&m.good)).collect();
+        for m in markets {
+            let stock = (m.stock + d.stock[&m.good]).max(0.0);
+            ctx.db.econ_market().id().update(EconMarket { stock, ..m });
+        }
+        let people: Vec<EconPerson> = ctx.db.econ_person().world().filter(w.id)
+            .filter(|p| p.town == town && d.purses.contains_key(&p.person)).collect();
+        for p in people {
+            let purse = (p.purse + d.purses[&p.person]).max(0);
+            ctx.db.econ_person().id().update(EconPerson { purse, ..p });
+        }
+    }
+    Ok(())
+}
+
+/// Takes the caller's world of that name off the database.
+#[reducer]
+pub fn econ_forget(ctx: &ReducerContext, name: String) -> Result<(), String> {
+    let w = ctx.db.econ_world().key().find(key(ctx, &name)).ok_or("no such world")?;
+    ctx.db.econ_good().world().delete(w.id);
+    ctx.db.econ_recipe().world().delete(w.id);
+    ctx.db.econ_town().world().delete(w.id);
+    ctx.db.econ_market().world().delete(w.id);
+    ctx.db.econ_person().world().delete(w.id);
+    ctx.db.econ_driver().world().delete(w.id);
+    ctx.db.econ_road().world().delete(w.id);
+    ctx.db.econ_caravan().world().delete(w.id);
+    ctx.db.econ_price().world().delete(w.id);
+    ctx.db.econ_world().id().delete(w.id);
+    Ok(())
+}
+
+/// The clock (scheduled every five seconds): each running world up to the game's time now.
+#[reducer]
+pub fn econ_tick(ctx: &ReducerContext, _clock: EconClock) -> Result<(), String> {
+    if ctx.sender() != ctx.database_identity() {
+        return Err("only the schedule runs the economy".into());
+    }
+    let worlds: Vec<EconWorld> = ctx.db.econ_world().iter().collect();
+    for w in worlds {
+        let Some(now) = game_now(ctx, &w) else { continue };
+        if now < w.time - WARP {
+            ctx.db.econ_world().id().update(EconWorld { time: now.div_euclid(SLICE) * SLICE, ..w });
+            continue;
+        }
+        let to = now.min(w.time + CATCH_UP);
+        if to < w.time + SLICE {
+            continue;
+        }
+        let mut loaded = clock::load(ctx, &w);
+        let report = life::advance(&mut loaded.world, to);
+        let time = loaded.world.time;
+        let w = EconWorld { time, day: time.div_euclid(DAY_TICKS), ..w };
+        clock::store(ctx, &w, loaded, &report);
+        ctx.db.econ_world().id().update(w);
+    }
+    Ok(())
+}
+
+/// The game's time now: a sample world's own clock, else the last heartbeat run on at the game's pace, for a minute.
+fn game_now(ctx: &ReducerContext, w: &EconWorld) -> Option<i64> {
+    if w.sample {
+        return Some(w.time + SLICE);
+    }
+    let since = ctx.timestamp.duration_since(w.heard_at).map_or(0, |d| d.as_millis() as i64);
+    if since > HEARTBEAT_SECONDS * 1_000 {
+        return None; // the game is off: its world stands still
+    }
+    Some(w.game_time + since * TICKS_PER_SECOND / 1_000)
+}

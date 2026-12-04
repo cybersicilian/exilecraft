@@ -1,6 +1,7 @@
-// The economy page (docs/economy.md § Seeing it outside the game): the towns' markets from the snapshot the game writes
-// each day into its save (<world>/exile/economy.json, Commons' EconomyView), and their prices over time from
-// economy-history.jsonl. Plain tables; a row picks a town. No copy of the rules: it shows what the game worked out.
+// The economy page (docs/economy.md § Seeing it outside the game): follows the economy live in its SpacetimeDB
+// database on Maincloud (economy-live.js), as the game pushes it and the schedule runs its days. When Maincloud can't
+// be reached it falls back, and says so, to the snapshot the game writes into its save (<world>/exile/economy.json and
+// economy-history.jsonl), then to made-up sample towns under a plain banner. Plain tables; a row picks a town.
 
 import { esc, words } from './names.js';
 
@@ -9,13 +10,13 @@ import { esc, words } from './names.js';
  *            reserve: number, met?: number}} Row
  * @typedef {{trait: string, people: number, adds: Object<string, number>, scale: number}} Driver
  * @typedef {{id: string, trade?: string, specialist?: string, child: boolean, purse: number, wage: number, mood: number,
- *            needsMet?: number, wantsMet?: number}} Person
+ *            needsMet?: number, wantsMet?: number, level?: number, doing?: string, made?: number}} Person
  * @typedef {{id: string, name: string, tier: string, population: number, treasury: number, mood: number,
  *            dimension: string, x: number, z: number, market: Row[], demand: Driver[], people?: Person[],
  *            purses?: number, wages?: number, spent?: number, alms?: number}} Town
  * @typedef {{a: string, b: string, kind: string, length: number, carries: boolean, cargoPerDay: number, owed: number}} Link
  * @typedef {{from: string, to: string, good: string, units: number, received: number, paid: number, owed: number,
- *            toll: number}} Shipment
+ *            toll: number, onRoad?: boolean, arrivesIn?: number}} Shipment
  * @typedef {{version: number, world: string, day: number, priceLevel: number,
  *            goods: {id: string, base: number, kind: string, food: boolean, minTier: string}[],
  *            towns: Town[], links: Link[], shipments: Shipment[]}} Snapshot
@@ -23,13 +24,17 @@ import { esc, words } from './names.js';
  */
 
 const VERSION = 1;
-const SOURCES = ['.world/economy.json', 'economy-sample.json'];
+const SAVE = '.world/economy.json';
+const SAMPLE = 'economy-sample.json';
 const HISTORY = ['.world/economy-history.jsonl'];
 const REFRESH_MS = 60_000;
+/** How long to wait for Maincloud before falling back. */
+const LIVE_WAIT_MS = 12_000;
+const params = new URLSearchParams(location.search);
 const $ = (id) => document.getElementById(id);
 
-/** @type {{snap: Snapshot|null, history: Day[], town: string|null, tab: string, search: string, sort: [number, number]|null, from: string|null}} */
-const view = { snap: null, history: [], town: null, tab: 'Market', search: '', sort: null, from: null };
+/** @type {{snap: Snapshot|null, history: Day[], town: string|null, tab: string, search: string, sort: [number, number]|null, from: string|null, fallback: string}} */
+const view = { snap: null, history: [], town: null, tab: 'Market', search: '', sort: null, from: null, fallback: '' };
 
 const copper = (c) => {
   const n = Math.round(c);
@@ -69,8 +74,11 @@ const TABS = {
     cols: () => [
       col('Who', (r) => r.specialist ?? r.trade ?? (r.child ? 'child' : 'no trade'),
         (r) => esc(words((r.specialist ?? '').split(':').pop() || r.trade || (r.child ? 'child' : 'no trade')))),
+      n('Level', (r) => r.level ?? 0, (r) => (r.level ? String(r.level) : '')),
+      col('Doing', (r) => r.doing ?? '', (r) => esc(r.doing ?? '')),
+      n('Made this shift', (r) => r.made ?? 0, (r) => (r.made ? fixed(r.made, 0) : '')),
       n('Purse', (r) => r.purse, (r) => esc(copper(r.purse))),
-      n('Wage yesterday', (r) => r.wage, (r) => (r.wage ? esc(copper(r.wage)) : '')),
+      n('Last wage', (r) => r.wage, (r) => (r.wage ? esc(copper(r.wage)) : '')),
       n('Needs met', (r) => r.needsMet ?? -1, (r) => (r.needsMet === undefined ? '' : `<span class="${r.needsMet < 0.7 ? 'dear' : ''}">${pct(r.needsMet)}</span>`)),
       n('Wants met', (r) => r.wantsMet ?? -1, (r) => (r.wantsMet === undefined ? '' : pct(r.wantsMet))),
       n('Mood', (r) => r.mood, (r) => fixed(r.mood, 0)),
@@ -180,7 +188,7 @@ function renderRoads() {
     col('Road', (l) => l.kind, (l) => esc(words(l.kind)) + (l.carries ? '' : ' <small>(too far yet)</small>')),
     n('Blocks', (l) => l.length),
     n('Carries a day', (l) => l.cargoPerDay),
-    col('Went along it yesterday', (l) => l.moved.map((m) => m.good).join(' '), (l) => esc(l.moved.map((m) => `${m.units} ${words(m.good)} to ${townName(m.to)} for ${copper(m.paid)}${m.toll ? ` (toll ${copper(m.toll)})` : ''}${m.owed ? ` (${copper(m.owed)} on the tab)` : ''}`).join('; '))),
+    col('Went along it today', (l) => l.moved.map((m) => m.good).join(' '), (l) => esc(l.moved.map((m) => `${m.units} ${words(m.good)} to ${townName(m.to)} for ${copper(m.paid)}${m.toll ? ` (toll ${copper(m.toll)})` : ''}${m.owed ? ` (${copper(m.owed)} on the tab)` : ''}${m.onRoad ? `, on the road (${Math.ceil((m.arrivesIn ?? 0) / 1000)} h to go)` : ''}`).join('; '))),
     n('On the tab', (l) => Math.abs(l.owed), (l) => (l.owed ? esc(`${copper(Math.abs(l.owed))} owed by ${townName(l.owed > 0 ? l.b : l.a)}`) : '')),
   ];
   const count = table($('roads'), cols, rows, {
@@ -220,7 +228,14 @@ function take(snap, from) {
   if (!snap.towns.some((t) => t.id === view.town)) view.town = snap.towns[0]?.id ?? null;
   const newer = snap.version > VERSION ? ' (written by a newer game; some columns may be missing)' : '';
   $('status').textContent = `${snap.world}, day ${snap.day}, price level ×${fixed(snap.priceLevel, 3)} · ${from}${newer}`;
+  banner(snap.sample ? 'Sample data: made-up towns to show the page working, not a played world.' : view.fallback);
   render();
+}
+
+/** The strip under the header: why what is shown is not a live played world. Empty hides it. */
+function banner(text) {
+  $('banner').textContent = text || '';
+  $('banner').hidden = !text;
 }
 
 function takeHistory(text) {
@@ -237,15 +252,16 @@ async function fetchFirst(paths) {
   return null;
 }
 
-/** Loads the world's snapshot if the server shows one (preview.sh with EXILE_WORLD), else the sample; again each minute. */
+/** The fallback: the world's save (preview.sh with EXILE_WORLD), else the sample; again each minute. */
 async function refresh() {
-  const src = new URLSearchParams(location.search).get('src');
-  const got = await fetchFirst(src ? [src] : SOURCES);
+  const src = params.get('src');
+  const got = await fetchFirst(src ? [src] : [SAVE, SAMPLE]);
   if (!got) {
-    $('status').textContent = 'No snapshot found: open a world\'s exile/economy.json.';
+    $('status').textContent = 'Maincloud unreachable and no snapshot found: open a world\'s exile/economy.json.';
     render();
     return;
   }
+  view.fallback = got.path === SAMPLE ? '' : 'Fallback: the save file, a day at a time, because Maincloud could not be reached.';
   try {
     take(JSON.parse(got.text), got.path);
   } catch (e) {
@@ -258,10 +274,48 @@ async function refresh() {
   }
 }
 
+let timer = 0;
+function fallBack() {
+  if (timer) return;
+  refresh();
+  timer = setInterval(refresh, REFRESH_MS);
+}
+
+/** Follows the live database: every change to its rows redraws the page. */
+async function follow() {
+  const { follow: live } = await import('./economy-live.js');
+  let heard = false;
+  const wait = setTimeout(() => { if (!heard) fallBack(); }, LIVE_WAIT_MS);
+  live({
+    host: params.get('host') ?? undefined,
+    database: params.get('db') ?? undefined,
+    world: params.get('world') ?? undefined,
+    onWorlds(worlds, chosen, pick) {
+      const sel = $('worlds');
+      sel.hidden = worlds.length < 2;
+      sel.replaceChildren(...worlds.map((w) => new Option(w.label, w.key, false, w.key === chosen)));
+      sel.onchange = () => pick(sel.value);
+    },
+    onSnapshot(snap, history, from) {
+      heard = true;
+      clearTimeout(wait);
+      if (timer) { clearInterval(timer); timer = 0; }
+      view.fallback = '';
+      view.history = history;
+      take(snap, from);
+    },
+    onLost(reason) {
+      $('status').textContent = `Lost Maincloud (${reason}); showing the fallback.`;
+      fallBack();
+    },
+  });
+}
+
 $('file').addEventListener('change', async (e) => {
   for (const f of e.target.files) {
     const text = await f.text();
     try {
+      view.fallback = 'Opened by hand, not live.';
       if (f.name.endsWith('.jsonl')) { takeHistory(text); render(); } else take(JSON.parse(text), f.name);
     } catch (err) {
       $('status').textContent = `Could not read ${f.name}: ${err.message}`;
@@ -271,5 +325,4 @@ $('file').addEventListener('change', async (e) => {
 });
 $('search').addEventListener('input', (e) => { view.search = e.target.value; renderTab(); });
 
-refresh();
-const timer = setInterval(refresh, REFRESH_MS);
+if (params.get('src')) fallBack(); else follow().catch((e) => { $('status').textContent = `No live link: ${e.message}`; fallBack(); });

@@ -246,6 +246,23 @@ public final class TownWants {
         return st == null ? new long[] {0, 0} : new long[] {st.spent, st.alms};
     }
 
+    /**
+     * What one person goes through a day of the goods they buy (non-food, at the town's tier): what the economy's
+     * database has them buy at their market hour (docs/economy.md § What runs where). None before the town's first day.
+     */
+    public static Appetite appetite(Settlement s, Townsperson p, CommodityRegistry goods) {
+        State st = STATE.get(s);
+        Eater e = st == null ? null : st.each.get(p.id);
+        if (e == null) return Appetite.NONE;
+        Map<String, Appetite.Portion> mine = new TreeMap<>();
+        personal(e, goods, s.tier).forEach((good, portion) -> {
+            if (goods.get(good).filter(c -> !c.food() && c.minTier().ordinal() <= s.tier.ordinal()).isPresent()) {
+                mine.put(good, portion);
+            }
+        });
+        return new Appetite(mine);
+    }
+
     /** One person's whole day of non-food goods: everyday use at their scale, plus their baskets. */
     private static Appetite personal(Eater e, CommodityRegistry goods, Tier tier) {
         Map<String, Appetite.Portion> mine = new TreeMap<>();

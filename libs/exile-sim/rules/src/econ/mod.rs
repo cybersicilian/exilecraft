@@ -3,6 +3,7 @@
 //! `libs/exile-rules/src/test/resources/economy/curves.txt`, so the towns players stand in and the towns nobody visits
 //! price alike. [`trade`] runs a season of trade between towns nobody is near.
 
+pub mod life;
 pub mod trade;
 
 /// Exponent, floor and ceiling of the price curve, and the days of use a town wants in store.

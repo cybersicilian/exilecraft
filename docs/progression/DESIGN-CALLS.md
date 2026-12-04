@@ -7201,3 +7201,31 @@ skills, and higher priority skills get more general passive bonuses, while lower
   raises safe fall twice as far).
 - **By default:** new small readers: Farming replants a ripe crop for a seed, Hugging heals the one you hug, a lick
   of salt gives stamina back, a night's sleep heals, a fed bird may drop a feather, a sneeze shoves what's in front.
+
+## The economy runs live in SpacetimeDB, at full fidelity (2026-12-03, Ian's calls)
+
+1. **Follow the simulation live.** Ian, of the economy page that read only the save file: "That's not what I
+   specified; I specified that it should follow the simulation live using SpacetimeDB." The economy has its own
+   database on Maincloud, `exilecraft-economy` (`libs/exile-sim/economy`). The page subscribes with the SpacetimeDB
+   client SDK and redraws as rows change. The save file is a labelled fallback, and sample towns always sit under a
+   "Sample data" banner.
+2. **The simulation is the truth.** Ian: "When the chunks aren't loaded, the simulation should still continue; and when
+   the chunks are loaded, it syncs to what the player sees, but the point is the simulation should be high fidelity to
+   'reality'."
+   - The database runs every person's day on the game's clock (`econ::life`): work in station steps paced by level and
+     mood, wages, eating, buying from their own purse, caravans that take the road's time.
+   - The game sends its shape, its clock and its players' changes, and reads stores, treasuries and purses back.
+   - A town read back no longer runs its own economy (`Settlement.SIMULATED`).
+   - docs/economy.md § What runs where has the details and the simplifications, each with an issue (#2206-#2208,
+     #2210-#2212).
+3. **Publishing to Maincloud stays Ian's word**, asked in his own session before the first publish (docs/spacetime.md).
+
+Defaults:
+
+- A separate database, so the world-history module stays off Maincloud until #1773.
+- Every table is public to read and written only by reducers; a world is shaped only by its owner and run only by the
+  clock.
+- The clock runs a hundred ticks every five seconds. It runs on from the game's heartbeat for a minute, then stands
+  still while the game is off.
+- 60 days of prices are kept.
+- The market and wages are first come, first served, person by person.

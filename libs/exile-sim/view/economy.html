@@ -13,8 +13,10 @@
   <h1>Economy</h1>
   <a href="index.html">Simulation</a>
   <label class="file">Open economy.json or its history<input id="file" type="file" accept=".json,.jsonl" multiple></label>
+  <select id="worlds" aria-label="World" hidden></select>
   <span id="status" role="status"></span>
 </header>
+<p id="banner" class="banner" role="note" hidden></p>
 <main class="economy">
   <section class="left">
     <div class="filters"><strong>Towns</strong><small id="towncount"></small></div>

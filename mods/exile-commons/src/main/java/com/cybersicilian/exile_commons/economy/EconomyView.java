@@ -3,7 +3,10 @@ package com.cybersicilian.exile_commons.economy;
 import com.cybersicilian.exile.rules.economy.Appetite;
 import com.cybersicilian.exile.rules.economy.PriceCurve;
 import com.cybersicilian.exile.rules.economy.Provisioning;
+import com.cybersicilian.exile.rules.work.StationPace;
 import com.cybersicilian.exile_commons.economy.trade.TownTrade;
+import com.cybersicilian.exile_commons.town.DayPlan;
+import com.cybersicilian.exile_commons.town.Profession;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile_commons.town.Transport;
@@ -32,7 +35,7 @@ public final class EconomyView {
     }
 
     public static JsonObject snapshot(String world, long day, double priceLevel, CommodityRegistry goods,
-                                      Collection<Place> towns, Collection<Transport.Link> links,
+                                      Map<String, Profession> professions, Collection<Place> towns, Collection<Transport.Link> links,
                                       Collection<TownTrade.Shipment> shipments) {
         JsonObject root = new JsonObject();
         root.addProperty("version", VERSION);
@@ -50,8 +53,9 @@ public final class EconomyView {
             g.add(o);
         }
         root.add("goods", g);
+        root.add("recipes", recipes(professions));
         JsonArray t = new JsonArray();
-        for (Place p : towns) t.add(town(p, goods));
+        for (Place p : towns) t.add(town(p, goods, professions));
         root.add("towns", t);
         JsonArray l = new JsonArray();
         for (Transport.Link link : links) {
@@ -83,8 +87,9 @@ public final class EconomyView {
         return root;
     }
 
-    static JsonObject town(Place place, CommodityRegistry goods) {
+    static JsonObject town(Place place, CommodityRegistry goods, Map<String, Profession> professions) {
         Settlement s = place.settlement();
+        Map<String, Double> makes = makes(s, professions);
         JsonObject o = new JsonObject();
         o.addProperty("id", s.id.toString());
         o.addProperty("name", s.name);
@@ -106,6 +111,7 @@ public final class EconomyView {
             m.addProperty("stock", round(stock, 2));
             m.addProperty("target", round(target, 2));
             m.addProperty("perDay", round(p.perDay(), 3));
+            m.addProperty("makes", round(makes.getOrDefault(c.id(), 0.0), 3));
             m.addProperty("need", p.kind() == Appetite.Kind.NEED);
             m.addProperty("ratio", round(PriceCurve.multiplier(stock, target), 3));
             m.addProperty("price", s.market.price(c, target));
@@ -126,6 +132,17 @@ public final class EconomyView {
             if (p.profession != null) f.addProperty("trade", p.profession);
             if (p.specialist != null) f.addProperty("specialist", p.specialist);
             f.addProperty("child", p.isChild(s.day));
+            Profession prof = p.profession == null ? null : professions.get(p.profession);
+            f.addProperty("level", prof == null ? 1 : p.level(prof.skill()));
+            f.addProperty("offset", DayPlan.offset(p.id));
+            JsonObject appetite = new JsonObject();
+            TownWants.appetite(s, p, goods).forEach((good, portion) -> {
+                JsonObject a = new JsonObject();
+                a.addProperty("perDay", round(portion.perDay(), 4));
+                a.addProperty("kind", lower(portion.kind().name()));
+                appetite.add(good, a);
+            });
+            f.add("appetite", appetite);
             f.addProperty("purse", p.purse);
             long wage = TownWants.wage(s, p);
             f.addProperty("wage", wage);
@@ -143,6 +160,38 @@ public final class EconomyView {
         o.addProperty("wages", wages);
         o.add("people", people);
         return o;
+    }
+
+    /**
+     * Each trade's work as the economy's database runs it (rules crate `econ::life::Recipe`): its product, a level-1
+     * worker's pieces a day, inputs per piece, and a level-1 stroke ({@link StationPace#DEFAULT_STROKE_TICKS}).
+     */
+    static JsonArray recipes(Map<String, Profession> professions) {
+        JsonArray out = new JsonArray();
+        for (Profession prof : new TreeMap<>(professions).values()) {
+            if (prof.product() == null || prof.output() <= 0) continue;
+            JsonObject r = new JsonObject();
+            r.addProperty("trade", prof.id());
+            r.addProperty("product", prof.product());
+            r.addProperty("output", prof.output());
+            JsonObject inputs = new JsonObject();
+            prof.inputs().forEach(inputs::addProperty);
+            r.add("inputs", inputs);
+            r.addProperty("strokeTicks", StationPace.DEFAULT_STROKE_TICKS);
+            out.add(r);
+        }
+        return out;
+    }
+
+    /** Units a day the town's working trades make of each good at their level (inputs aside): what the off-screen day makes. */
+    static Map<String, Double> makes(Settlement s, Map<String, Profession> professions) {
+        Map<String, Double> out = new TreeMap<>();
+        for (Townsperson p : s.people) {
+            Profession prof = p.profession == null || p.isChild(s.day) ? null : professions.get(p.profession);
+            if (prof == null || prof.product() == null) continue;
+            out.merge(prof.product(), prof.output() * Profession.levelFactor(p.level(prof.skill())), Double::sum);
+        }
+        return out;
     }
 
     /** Who drives the town's demand: each trait with a basket and how many here carry it. */

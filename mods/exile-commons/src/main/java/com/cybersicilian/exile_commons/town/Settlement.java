@@ -127,6 +127,9 @@ public final class Settlement {
         return people.stream().mapToInt(p -> p.relationship(player)).average().orElse(0);
     }
 
+    /** Whether the economy's database runs a town's making, eating, buying and wages (Commons `EconomyLink`). */
+    public static java.util.function.Predicate<Settlement> SIMULATED = s -> false;
+
     /** Everything that happened in one daily step. */
     public record DayReport(Map<String, Double> produced, double fedFraction, int foodVariety,
                             Optional<UUID> newcomer, Optional<UUID> migrant, Tier tier, boolean tierChanged) {
@@ -144,9 +147,17 @@ public final class Settlement {
     public DayReport step(CommodityRegistry goods, Map<String, Profession> professions, Supplier<UUID> ids,
                           Supplier<Optional<String>> specialistArrival) {
         day++;
-        Map<String, Double> produced = produce(goods, professions);
+        // A town the economy's database runs (docs/economy.md § What runs where) makes, eats, buys and pays there:
+        // here it only reads how fed its people are, for their needs, and leaves its stores to the simulation.
+        boolean simulated = SIMULATED.test(this);
+        Map<String, Double> produced = simulated ? Map.of() : produce(goods, professions);
+        Map<String, Double> stores = simulated ? Map.copyOf(market.stockView()) : Map.of();
         double[] food = eat(goods);
-        useGoods(goods, professions);
+        if (simulated) {
+            stores.forEach(market::setStock);
+        } else {
+            useGoods(goods, professions);
+        }
         updateNeeds(goods, food[0], (int) food[1], food[2]);
         chooseJobs(goods, professions);
         keepWatch();
