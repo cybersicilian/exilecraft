@@ -167,7 +167,13 @@ class Reader:
             return c
         if u.key == "·":        # an abjad's carrier: a vowel, which one unwritten; read as the commonest
             return self.s.inherent
-        if u.group == "consonants" and self.s.kind == "abugida":
+        if u.group == "logograms":          # a word's own character
+            return u.key[1:]
+        if u.group in ("determinatives", "cartouche"):   # unspoken: they say what a spelled word is about
+            return ""
+        if u.group == "signs":              # a sign inside a word (a logogram's ending before a spelled one)
+            return u.key.strip("-+")
+        if u.group == "consonants" and self.s.phon == "abugida":
             return u.key + self.s.inherent
         return u.key.replace("|", "")
 

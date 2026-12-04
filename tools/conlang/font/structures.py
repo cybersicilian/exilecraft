@@ -20,6 +20,7 @@ from collections import Counter
 from dataclasses import dataclass, field
 
 import forms
+import logograms
 from glyphs import (ACCENT_MARKS, Atlas, Design, Grid, PUNCT, STYLES, Skel, consonant, free_letter, hat_mark,
                     sign, vowel, vowel_hat, width)
 from glyphs import figure as figure_skel
@@ -31,7 +32,8 @@ FIGURE_CHARS = "0123456789↊↋"   # ten and eleven are Unicode's dozenal digit
 FIGURE_PUA = 0xE3E0               # twelve to nineteen, which Unicode has no digits for, take private-use ones
 MAX_BASE = 20
 VOWEL_TURNS = [0, 2, 1, 3, 4, 6, 5, 7]
-DEFAULT_CELL = {"alphabet": 8, "abjad": 8, "abugida": 8, "syllabary": 10, "block": 16}
+DEFAULT_CELL = {"alphabet": 8, "abjad": 8, "abugida": 8, "syllabary": 10, "block": 16, "logographic": 16,
+                "logosyllabic": 16}
 ROUND_CELL = 12    # curves need room: a round script starts at 12 px unless the cell is set
 TYPICAL = {"stops": 0.30, "hisses": 0.25, "flowing sounds": 0.40}   # a consonant mix's usual shares
 SIGN_KIND = {"plural": "number", "ordinal": "number", "past": "tense", "future": "tense", "imperative": "tense",
@@ -66,6 +68,12 @@ class Script:
     direction: str = "ltr"
     signs: bool = True
     grammar: dict = field(default_factory=dict)   # the spec's grammar, for reading an abjad's endings
+    logo: logograms.Logo | None = None             # a logographic kind's phonetic letters and word signs
+
+    @property
+    def phon(self) -> str:
+        """The kind its letters spell sounds in: the kind itself, or a logographic script's phonetic kind."""
+        return self.logo.phon if self.logo else self.kind
 
     @property
     def slug(self) -> str:
@@ -129,6 +137,10 @@ class Script:
         whole = t.get(f"+{w}") or t.get(f"{w}+")
         if whole:
             return whole
+        return logograms.write(self, w, t) if self.logo else self._spelled(w, t)
+
+    def _spelled(self, w: str, t: dict[str, str]) -> str:
+        """A word by sound: its affixes' signs around its stem's letters."""
         pre, post = [], []
         for _ in range(3):
             hit = next((a for a in self.affixes if a.endswith("-") and w.startswith(a[:-1])
@@ -151,8 +163,8 @@ class Script:
         isv = self.vowels().__contains__
         letter = lambda s: t.get(s, s)   # noqa: E731
         out: list[str] = []
-        i = 0
-        if self.kind == "block":
+        i, kind = 0, self.phon
+        if kind == "block":
             sylls, rest = syllabify(segs, isv)
             for sy in sylls:
                 on, co = list(sy.onset), list(sy.coda)
@@ -166,17 +178,17 @@ class Script:
             return "".join(out + [letter(c) for c in rest])
         while i < len(segs):
             s, nxt = segs[i], segs[i + 1] if i + 1 < len(segs) else ""
-            if self.kind == "alphabet":
+            if kind == "alphabet":
                 out.append(letter(s))
-            elif self.kind == "abjad":
+            elif kind == "abjad":
                 if isv(s):   # a vowel is unwritten, but a word's first and last stand on the carrier
                     out += [t["·"]] if i == 0 or i == len(segs) - 1 else []
                 else:
                     out.append(letter(s))
             elif isv(s):
-                out.append(t.get(f"|{s}") if self.kind == "syllabary" else letter(s))
-            elif nxt and isv(nxt) and (s in t if self.kind == "abugida" else f"{s}|{nxt}" in t):
-                out.append(letter(s) if nxt == self.inherent and self.kind == "abugida" else t[f"{s}|{nxt}"])
+                out.append(t.get(f"|{s}") if kind == "syllabary" else letter(s))
+            elif nxt and isv(nxt) and (s in t if kind == "abugida" else f"{s}|{nxt}" in t):
+                out.append(letter(s) if nxt == self.inherent and kind == "abugida" else t[f"{s}|{nxt}"])
                 i += 1
             else:
                 out.append(t.get(f"{s}|", s))
@@ -215,6 +227,8 @@ def pick_style(inv: Inventory, said: str) -> tuple[str, str]:
 # ---------------------------------------------------------------- building
 
 def letter_skel(l: Letter, d: Design) -> Skel:
+    if l.grapheme in d.acro:      # acrophonic: the picture of a word that begins with it
+        return d.acro[l.grapheme]
     if d.free or l.kind == "other":
         return free_letter(l.grapheme, l.kind != "vowel", d.seed)
     sk = consonant(*l.features, d) if l.kind == "consonant" else vowel(*l.features[:2], d)
@@ -238,8 +252,12 @@ def build(spec, opts: dict | None = None) -> Script:
     vowels = {l.grapheme for l in inv.letters if l.kind == "vowel"}
     shape, sylls = measure(inv.words, inv.digraphs, vowels)
     choose(shape, opts.get("kind", ""))
+    logo = _logo(spec, shape, opts) if shape.kind in logograms.LOGO_KINDS else None
     style, style_why = pick_style(inv, opts.get("style", ""))
     design = Design.make(spec.seed or spec.name, style, opts)
+    if opts.get("design") == "acrophonic":
+        design.acro = logograms.acrophony(spec, inv)
+        shape.why += f"; {len(design.acro)} letters are pictures of words they begin (acrophonic)"
     if not 2 <= inv.base <= MAX_BASE:
         raise ValueError(f"base {inv.base}: figures are drawn for bases 2 to {MAX_BASE}")
     cell = int(opts.get("cell") or max(DEFAULT_CELL[shape.kind], ROUND_CELL if style == "round" else 0))
@@ -248,7 +266,7 @@ def build(spec, opts: dict | None = None) -> Script:
         grid = Grid(c, int(opts.get("weight", 1)), style, float(opts.get("slant", 0)))
         s = Script(spec.name, shape.kind, shape.why, style_why, grid, design, inv, shape,
                    direction=opts.get("direction", "ltr"), grammar=spec.g,
-                   signs=str(opts.get("signs", "yes")).lower() not in ("no", "false", "0"))
+                   signs=str(opts.get("signs", "yes")).lower() not in ("no", "false", "0"), logo=logo)
         try:
             _fill(s, spec, sylls)
             return s
@@ -257,15 +275,36 @@ def build(spec, opts: dict | None = None) -> Script:
     raise ValueError(f"{spec.name}: no legible {shape.kind} up to 16 px: {last}")
 
 
+def _logo(spec, shape: Shape, opts: dict) -> logograms.Logo:
+    """A logographic kind's phonetic letters (as the sounds would choose, an abjad as an alphabet) and its options."""
+    said = opts.get("phonetic", "")
+    if said in logograms.LOGO_KINDS or said == "abjad":
+        raise ValueError(f"script.phonetic: {said!r} cannot spell every sound; use alphabet, abugida, syllabary "
+                         "or block")
+    phon = said or choose(Shape(*[getattr(shape, f) for f in
+                                  ("syllables", "open", "clusters", "cv_pairs", "vowels", "vowel_share")])).kind
+    phon = "alphabet" if phon == "abjad" else phon
+    mode = str(opts.get("logograms") or ("all" if shape.kind == "logographic" else "pictured"))
+    if mode not in logograms.MODES and not mode.isdigit():
+        raise ValueError(f"script.logograms: {mode!r} is not all, content, pictured or a number")
+    dets = str(opts.get("determinatives", "yes" if shape.kind == "logosyllabic" else "no")).lower()
+    suf, pre = logograms.affix_bodies(spec.g)
+    names = frozenset(w.lower() for n in getattr(spec, "names", {}).values() for w in str(n).split() if w.isalpha())
+    shape.why += f"; sounds spelled as a{'n' if phon[0] in 'aeiou' else ''} {phon}"
+    return logograms.Logo(phon, mode, dets not in ("no", "false", "0"), names, suf, pre)
+
+
 def _fill(s: Script, spec, sylls) -> None:
     g = s.grid
-    if s.kind == "block" and (g.cell < 16 or g.weight > 1):
+    if s.logo and (g.cell < 16 or g.weight > 1):
+        raise ValueError("logograms are drawn in a 16 px cell at stroke 1: their pictures keep their own sizes")
+    if s.phon == "block" and (g.cell < 16 or g.weight > 1):
         raise ValueError("blocks are drawn in a 16 px cell at stroke 1: their letters keep their own 8 px size")
-    if s.kind == "syllabary" and min(g.sx, g.sy) * 0.75 < 1:
+    if s.phon == "syllabary" and min(g.sx, g.sy) * 0.75 < 1:
         raise ValueError(f"cell {g.cell} draws finals under a pixel a stroke step")
     atlas = Atlas(s.grid)
     chars = _Chars(COMPOSED)
-    d, kind = s.design, s.kind
+    d, kind = s.design, s.phon
     cons = [l for l in s.inv.letters if l.kind != "vowel"]
     vows = sorted((l for l in s.inv.letters if l.kind == "vowel"),
                   key=lambda l: ({"front": 0, "central": 1, "back": 2}[l.features[1]],
@@ -294,6 +333,8 @@ def _fill(s: Script, spec, sylls) -> None:
     elif kind == "block":
         _blocks(s, atlas, chars, cons, vows, sylls)
     _signs(s, spec, atlas, chars)
+    if s.logo:
+        logograms.add(s, spec, atlas, chars, {})
 
 
 def _abugida(s, atlas, chars, cons, vows) -> None:

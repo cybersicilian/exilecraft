@@ -70,6 +70,7 @@ class Design:
     vowel: str             # stem | ring | box
     free: bool = False     # letters of arbitrary shape (like Latin's) instead of featural ones
     seed: str = ""
+    acro: dict = field(default_factory=dict)   # acrophonic letters: grapheme -> the picture of a word it begins
 
     @classmethod
     def make(cls, seed: str, style: str, opts: dict) -> "Design":

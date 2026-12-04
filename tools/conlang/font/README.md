@@ -2,7 +2,8 @@
 
 Ian, 2026-12-04: "develop a light pixel font generator model as well that builds out a font", then: "include a vast
 variety of different writing structures as well and base it on the vocabulary, phonemes, and structure of the
-underlying language".
+underlying language", and then: "support pictographic and partial pictographic font / scripts and structures as well
+as part of your generation" (the logographic and logosyllabic kinds and acrophonic letters, below).
 
 From any spec `tools/conlang/conlang.py` loads (a vocabulary list, a CSV, a JSON spec, or `urun`), this makes a
 whole writing system and its font: a Minecraft bitmap font, a TrueType copy, `script.json` (every character, what
@@ -51,18 +52,52 @@ Output goes to `docs/art/scripts/<name>/`. The Minecraft font is `exile_core:scr
 | abugida | a consonant with the commonest vowel | another vowel is a mark over it (left front, right back, a dot close, a bar mid, the full width open); two dots kill the vowel |
 | syllabary | consonant + vowel | as Canadian syllabics: a figure per consonant (wedge, cup, hook, angle, zigzag by place; an inner mark by manner), turned or mirrored per vowel; a final is the figure small and raised |
 | block | a whole syllable | as Hangul: the first consonant top left, the vowel beside it, the last consonant lying along the foot, each at its own 8 px size inside a 16 px square |
+| logographic | a whole word | as Chinese: a picture, or a compound of two in a 16 px square (below); endings with a sign are signs, the rest spelled after the logogram; a word with no logogram (a name, a borrowing) spelled by sound inside a cartouche |
+| logosyllabic | a pictured word, or a sound | as Maya, cuneiform or Egyptian (the partly pictographic kind): pictured words are logograms, everything else is spelled by sound, a content word followed by its determinative (its meaning's picture, small and unspoken) and a name by the name mark |
+
+The phonetic kinds are chosen from the sounds; the two logographic ones only when a seed says so (`# script.kind:`),
+since nearly every example language has the short roots that would otherwise pick them. Their letters for sounds are
+the kind the sounds would choose (an abjad becomes an alphabet: a script that mixes in pictures spells every sound it
+writes), or `# script.phonetic:`.
+
+## Pictures, compounds and rebus (`pictograms.py`, `logograms.py`)
+
+The catalogue holds 43 pictograms (person, child, eye, mouth, hand, foot, heart, sun, moon, star, rain, water, fire,
+mountain, stone, field, tree, plant, grain, beast, bird, fish, serpent, house, gate, wall, road, boat, blade, hammer,
+arrow, shield, vessel, metal, thread, crown, spirit, bone, great, small, up, down, time), each drawn simply enough to
+read at 5 x 7 px, with the English words it pictures and the place it takes as a radical: left, top, under, or around
+(a frame with a room inside: house, gate, wall). A word's meaning is the pictogram its English gloss is nearest
+(the nano embedding in `embed/`), and:
+
+- the plainest word for a pictured thing is the **bare picture** (*rhun* 'king' is the crown, *dovar* 'hall' the
+  house), one word per picture;
+- every other word is a **compound**: its meaning as the radical, in the radical's place, and a second picture. If a
+  pictured word begins like it (the same first consonant and vowel), the second picture is that word's: a **rebus**,
+  the sound half of a phono-semantic compound (*ma* 'we' is mouth + hammer, because hammer is *mak* 'build').
+  Otherwise it is the gloss's next meaning, an **ideograph** (*kivan* 'brother' is child + person). A compound that
+  would look like another takes the next picture;
+- the grammar's own words (copulas, modals, articles, number words, the question word) are words too and get
+  logograms in `all` mode; a logogram's label in `script.json` says how it was built.
+
+**Acrophony** (`# script.design: acrophonic`, any phonetic kind) draws each letter as the picture of a word of the
+language that begins with it, as the first alphabet took its letters from pictures: in Tazhri *r* is the crown
+(*rhun*), *d* the house (*dovar*). A letter no word begins with keeps its featural shape.
 
 ## Header switches
 
 Put these in a vocabulary list's header (they land in the spec's grammar as `script`), or pass `--set key=value`:
 
 ```
-# script.kind: alphabet | abjad | abugida | syllabary | block
+# script.kind: alphabet | abjad | abugida | syllabary | block | logographic | logosyllabic
 # script.style: angular | round | square
 # script.cell: 8 .. 16              # script.weight: 1 | 2          # script.slant: 0 .. 0.4
-# script.vowels: stem | ring | box   # script.design: featural | free  (free: arbitrary Latin-like letters)
+# script.vowels: stem | ring | box   # script.design: featural | free | acrophonic  (free: Latin-like letters)
 # script.places: lab tip back        # script.marks: stop=tick nasal=pocket fric=hook sib=bar liquid=fall
 # script.digraphs: sh th | none      # script.signs: yes | no        # script.direction: ltr | rtl
+# script.phonetic: alphabet | abugida | syllabary | block   (a logographic kind's letters for sounds)
+# script.logograms: all | content | pictured | N            (which words are logograms; default all, or pictured
+#                                                             for logosyllabic: content words near a picture)
+# script.determinatives: yes | no                            (default yes for logosyllabic)
 ```
 
 ## Reading it back
@@ -74,7 +109,9 @@ each written stem is looked up among the language's words and grammar words, or 
 endings; `readings()` gives every candidate when two words are written alike. A word no entry fits reads as its
 consonants with the commonest vowel between them. `tests/test_font.py` holds `read(spell(w)) == w` for every word
 and example line of every example language in its own script, every kind but the abjad on three of them (and
-right to left), and `spell(read(x)) == x` everywhere.
+right to left), and `spell(read(x)) == x` everywhere. A logogram reads as its word, a sign inside a word as its affix,
+and a determinative or cartouche as nothing (they are unspoken); `tests/test_logograms.py` holds the pictures,
+compounds, rebus, cartouches, determinatives and acrophonic letters.
 
 In a `.conlang` the script is the derived section `script/` (`tools/conlang/sections/script.py`), which also gives
 translation its hook: `spell(spec, text)`, `read(spec, glyphs)`, `readings`, `looks_written` and `png`.
@@ -102,6 +139,8 @@ When a cell is too small for that, the next size up is tried. Rounded scripts st
 | `phonotactics.py` | syllables and the choice of kind |
 | `glyphs.py` | the lattice, the featural design, styles, drawing, the ladder, figures, marks, sign frames |
 | `forms.py` | syllabary figures and turns; syllable blocks |
+| `pictograms.py` | the pictogram catalogue: drawings, anchors, radical places; a gloss's meanings |
+| `logograms.py` | logographic and logosyllabic kinds: logograms, compounds, determinatives, cartouches, their spelling; acrophony |
 | `structures.py` | building a script of each kind, and spelling text in it |
 | `write.py` | the Minecraft font, the TTF, `script.json`, the specimen and the gallery |
 | `check.py` | the invariants |
@@ -127,3 +166,5 @@ Scripts 9 to 13 px tall keep the one 1:1 font: at most a line and a half, and ha
   `data/exile_core/scripts/<name>.json`. Generated Urun is installed; no sign or book uses it yet (#2156). The
   game does not read glyphs back; only Python does.
 - Bases above twenty have no figures; `build` refuses them.
+- The game's speller writes only the phonetic kinds; `--install` refuses a logographic script until #2217 ports
+  `logograms.write`. Logograms are 16 px squares, so their half-size line font loses detail.

@@ -17,7 +17,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-KINDS = ("alphabet", "abjad", "abugida", "syllabary", "block")
+KINDS = ("alphabet", "abjad", "abugida", "syllabary", "block", "logographic", "logosyllabic")
+PHONETIC = KINDS[:5]   # the kinds the sounds choose among; the logographic ones are stated (script.kind)
 
 
 @dataclass(frozen=True)

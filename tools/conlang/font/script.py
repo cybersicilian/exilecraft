@@ -10,7 +10,7 @@
 SPEC is anything tools/conlang/conlang.py loads: a .txt vocabulary list, a .csv, a .json spec, or "urun".
 The script's choices come from the language (see README.md) and can be set in the list's header:
 
-  # script.kind: alphabet | abjad | abugida | syllabary | block
+  # script.kind: alphabet | abjad | abugida | syllabary | block | logographic | logosyllabic
   # script.style: angular | round | square
   # script.cell: 8 .. 16            # script.weight: 1 | 2        # script.slant: 0 .. 0.4
   # script.vowels: stem | ring | box   # script.design: featural | free
@@ -159,6 +159,10 @@ def main() -> int:
         return 0
     out = a.out or ROOT / "docs/art/scripts" / s.slug
     font_id = write_all(spec, s, out, a.namespace)
+    if a.install and s.logo:
+        print("  ! not installed: the game's speller (exile-rules GeneratedScript) writes phonetic kinds only, "
+              "not logograms yet (#2217)")
+        return 1
     if a.install:
         for p in install(s, a.install, a.namespace):
             print(f"  installed {p.relative_to(ROOT) if p.is_relative_to(ROOT) else p}")

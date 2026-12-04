@@ -13,10 +13,13 @@ INK, FAINT, PAPER, SLOT = (60, 46, 30, 255), (110, 90, 60), (236, 226, 200, 255)
 KIND_NAMES = {"alphabet": "an alphabet", "abjad": "an abjad (consonants; a first or last vowel on a carrier)",
               "abugida": "an abugida (consonants carry a vowel; others as marks)",
               "syllabary": "a syllabary (a figure per consonant, turned per vowel)",
-              "block": "syllable blocks (each syllable one square)"}
+              "block": "syllable blocks (each syllable one square)",
+              "logographic": "logographic (a character per word, from pictures; names spelled in a cartouche)",
+              "logosyllabic": "logosyllabic (pictured words as characters, the rest spelled, with determinatives)"}
 GROUPS = [("consonants", "Consonants"), ("vowels", "Vowels"), ("syllables", "Syllables"), ("finals", "Finals"),
-          ("blocks", "Blocks (commonest first)"), ("signs", "Grammar signs"), ("figures", "Figures"),
-          ("marks", "Marks")]
+          ("blocks", "Blocks (commonest first)"), ("logograms", "Logograms (first of the list)"),
+          ("determinatives", "Determinatives (unspoken)"), ("cartouche", "Name marks (unspoken)"),
+          ("signs", "Grammar signs"), ("figures", "Figures"), ("marks", "Marks")]
 
 
 def glyphs(s: Script) -> dict[str, frozenset]:
@@ -189,7 +192,7 @@ def specimen(s: Script, path: Path, lines: list[str]) -> None:
     label, small = _font(16), _font(12)
     per_row = max(8, 1100 // tile_w)
     groups = [(g, t, [u for u in s.units if u.group == g]) for g, t in GROUPS]
-    groups = [(g, t, us[:per_row * 3] if g == "blocks" else us) for g, t, us in groups if us]
+    groups = [(g, t, us[:per_row * 3] if g in ("blocks", "logograms") else us) for g, t, us in groups if us]
     height = 140 + sum(34 + -(-len(us) // per_row) * tile_h for _, _, us in groups) + len(lines) * (ch * 3 + 44) + 80
     img = Image.new("RGBA", (max(1180, per_row * tile_w + 60), height), PAPER)
     d = ImageDraw.Draw(img)
