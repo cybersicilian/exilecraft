@@ -36,11 +36,10 @@ public final class SkillDraft {
         if (!p.offer().isEmpty() && p.offer().stream().anyMatch(k -> describe(k)
                 .map(c -> c.skill() != null && !Forms.visible(player, c.skill())).orElse(true))) p.restoreOffer(List.of());
         return p.deal(trees(player), SkillTable.feats().keySet(), SkillTable.knacks().keySet(), PerkCensus.get(player.server).picked(),
-                new SplittableRandom(player.getRandom().nextLong()),
-                Draft.statBudget(SkillTable.perkCount(), SkillTable.feats().size() + SkillTable.knacks().size()));
+                new SplittableRandom(player.getRandom().nextLong()));
     }
 
-    /** Keeps two cards of the offer on the table; the perks and feats among them join the world's census. */
+    /** Keeps two cards of the offer on the table, one a stat raise; the perks and feats among them join the world's census. */
     public static Draft.ChooseResult choose(ServerPlayer player, List<String> keys) {
         dealIfNeeded(player);
         Progress p = ExileXp.of(player).progress();

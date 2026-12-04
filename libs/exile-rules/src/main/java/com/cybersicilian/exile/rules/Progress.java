@@ -195,28 +195,19 @@ public final class Progress {
      */
     public List<String> deal(Collection<Perks.Constellation> trees, Collection<String> featIds, Set<String> worldPicked,
                              RandomGenerator rng) {
-        return deal(trees, featIds, worldPicked, rng, Integer.MAX_VALUE);
+        return deal(trees, featIds, Set.of(), worldPicked, rng);
     }
 
     /**
-     * {@link #deal} with no more stat boosts than {@code statBudget} leaves. With the budget spent, an offer waits
-     * (pending, nothing lost) until there are cards enough to keep two.
+     * {@link #deal} where knacks ({@code knackIds}, {@link Feats}) fill the slots too few perks and feats leave empty.
+     * Every offer holds the stat raises, so there is always a stat to keep (Ian, 2026-12-04: no cap, {@link Attribute#worth}).
      */
-    public List<String> deal(Collection<Perks.Constellation> trees, Collection<String> featIds, Set<String> worldPicked,
-                             RandomGenerator rng, int statBudget) {
-        return deal(trees, featIds, Set.of(), worldPicked, rng, statBudget);
-    }
-
-    /** {@link #deal} where knacks ({@code knackIds}, {@link Feats}) fill the slots too few perks and feats leave empty. */
     public List<String> deal(Collection<Perks.Constellation> trees, Collection<String> featIds, Set<String> knackIds,
-                             Set<String> worldPicked, RandomGenerator rng, int statBudget) {
+                             Set<String> worldPicked, RandomGenerator rng) {
         if (!needsDeal()) return offer();
-        int taken = attributes.values().stream().mapToInt(Integer::intValue).sum();
-        int statCards = Math.max(0, Math.min(Draft.STATS, statBudget - taken));
         List<Draft.Card> eligible = eligible(trees, featIds, knackIds);
         List<Draft.Card> filler = eligible.size() < Draft.PERKS ? knacks(knackIds) : List.of();
-        if (statCards + eligible.size() + filler.size() < Draft.PICKS) return offer();
-        for (Draft.Card c : Draft.deal(List.of(Attribute.values()), statCards, eligible, filler, worldPicked, seen, rng)) {
+        for (Draft.Card c : Draft.deal(List.of(Attribute.values()), Draft.STATS, eligible, filler, worldPicked, seen, rng)) {
             offer.add(c.key());
             if (c.kind() != Draft.Kind.ATTRIBUTE) seen.add(c.key());
         }
@@ -267,7 +258,7 @@ public final class Progress {
 
     private int sum(java.util.function.ToIntFunction<Attribute> f) {
         int total = 0;
-        for (Map.Entry<Attribute, Integer> e : attributes.entrySet()) total += f.applyAsInt(e.getKey()) * e.getValue();
+        for (Map.Entry<Attribute, Integer> e : attributes.entrySet()) total += Attribute.points(e.getValue(), f.applyAsInt(e.getKey()));
         return total;
     }
 

@@ -109,12 +109,12 @@ class DraftTest {
         assertTrue(p.eligible(List.of(), all, knacks).isEmpty(), "the feat allowance is spent; the knack didn't count");
         assertEquals(List.of(new Draft.Card(Draft.Kind.FEAT, "mudlark")), p.knacks(knacks), "untaken knacks");
         Progress q = atLevel(3);
-        List<String> offer = q.deal(List.of(), all, knacks, Set.of(), new SplittableRandom(4), Integer.MAX_VALUE);
+        List<String> offer = q.deal(List.of(), all, knacks, Set.of(), new SplittableRandom(4));
         assertEquals(6, offer.size(), "three stats and three feats; no knack while feats fill the slots");
         assertTrue(offer.stream().noneMatch(k -> k.endsWith("ember_soles") || k.endsWith("mudlark")));
         Progress r = atLevel(3);
         r.restoreFeat("night_eyes");
-        List<String> filled = r.deal(List.of(), all, knacks, Set.of(), new SplittableRandom(4), Integer.MAX_VALUE);
+        List<String> filled = r.deal(List.of(), all, knacks, Set.of(), new SplittableRandom(4));
         assertEquals(5, filled.size(), "three stats and both knacks");
         assertTrue(filled.contains("feat:ember_soles") && filled.contains("feat:mudlark"));
     }
@@ -200,19 +200,33 @@ class DraftTest {
     }
 
     @Test
-    void theStatBudgetIsWhatThePerksAndFeatsLeave() {
-        assertEquals(174, Draft.statBudget(1793, 29));
-        assertEquals(240, Draft.statBudget(1019, 29), "the cap");
-        assertEquals(0, Draft.statBudget(5000, 29));
+    void oneStatThenAnotherStatOrOnePerkOrFeat() {
+        List<String> offer = List.of("attribute:vitality", "attribute:stamina", "attribute:focus", perk("mining.p1"),
+                perk("mining.p2"), "feat:night_eyes");
+        assertEquals(Draft.ChooseResult.OK, Draft.check(offer, List.of("attribute:vitality", "attribute:focus")));
+        assertEquals(Draft.ChooseResult.OK, Draft.check(offer, List.of(perk("mining.p2"), "attribute:stamina")));
+        assertEquals(Draft.ChooseResult.ONE_PERK, Draft.check(offer, List.of(perk("mining.p1"), perk("mining.p2"))));
+        assertEquals(Draft.ChooseResult.ONE_PERK, Draft.check(offer, List.of(perk("mining.p1"), "feat:night_eyes")));
+        assertTrue(Draft.isStat("attribute:focus") && !Draft.isStat("feat:night_eyes") && !Draft.isStat("junk"));
+    }
+
+    @Test
+    void thereIsNoStatCapSoEveryOfferHoldsTheStats() {
         Progress p = atLevel(999);
-        p.restoreAttribute(Attribute.VITALITY, 1);
-        p.deal(List.of(MINING), List.of(), Set.of(), new SplittableRandom(1), 2);
-        assertTrue(p.offer().isEmpty(), "one stat left and no perks: the offer waits");
-        assertEquals(998, p.draftsPending());
-        p.restoreXp(Skill.MINING, XpCurve.xpForLevel(30));
-        p.pinCharacterXp(CharacterLevel.xpForLevel(999));
-        List<String> offer = p.deal(List.of(MINING), List.of(), Set.of(), new SplittableRandom(1), 1);
-        assertEquals(3, offer.size(), "the stats are spent, so only perks");
-        assertTrue(offer.stream().noneMatch(k -> k.startsWith("attribute:")));
+        p.restoreAttribute(Attribute.VITALITY, 900);
+        List<String> offer = p.deal(List.of(MINING), List.of(), Set.of(), new SplittableRandom(1));
+        assertEquals(3, offer.stream().filter(Draft::isStat).count(), "900 raises in and the stats still come");
+    }
+
+    @Test
+    void raisesTellLessAsTheyStackButAlwaysCount() {
+        assertEquals(0, Attribute.worth(0));
+        assertEquals(1, Attribute.worth(1), 0.01);
+        assertEquals(82.8, Attribute.worth(100), 0.1);
+        assertEquals(168.8, Attribute.worth(240), 0.1, "the old cap's 240 raises");
+        assertEquals(0.5, Attribute.worth(301) - Attribute.worth(300), 0.01, "the 300th raise is worth half the first");
+        assertEquals(0.3, Attribute.worth(1001) - Attribute.worth(1000), 0.01, "the 1,000th still counts");
+        assertEquals(3, Attribute.points(3, 1));
+        assertEquals(463, Attribute.points(998, 1));
     }
 }

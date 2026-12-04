@@ -12,7 +12,9 @@ import java.util.random.RandomGenerator;
  * The level-up draft (Ian, 2026-11-29). Nobody sees the skill list or the perk trees: each character level past the
  * first deals one offer of up to {@link #STATS} stat boosts (attributes) and up to {@link #PERKS} perks and feats
  * the character is eligible for (always that many when that many are eligible), and the player keeps
- * {@link #PICKS} of them. The perk and feat cards are drawn by weight, so the draft leans toward discovery: a card no
+ * {@link #PICKS} of them: one stat raise, then another stat raise or a single perk or feat (Ian, 2026-12-04), so
+ * every level raises a stat and none takes two perks. A raise counts for less the more of one stat there are
+ * ({@link Attribute#worth}); there is no cap. The perk and feat cards are drawn by weight, so the draft leans toward discovery: a card no
  * player in the world has ever picked weighs {@link #WORLD_NEW_WEIGHT}x, one this player has never been dealt
  * {@link #UNSEEN_WEIGHT}x, both together multiply. Knacks fill the perk and feat slots too few perks and feats leave
  * empty ({@link Feats}). Pure rules: the caller supplies the eligible cards, the world's
@@ -32,17 +34,14 @@ public final class Draft {
     /** Buying off a background's flaw spends this many whole offers (both picks of each). */
     public static final int FLAW_BUYOFF_DRAFTS = 1;
 
-    /** The most stat boosts a character may take by level 999 (Ian, 2 Dec 2026). */
-    public static final int STAT_CAP = 240;
+    /** Perk and feat cards one offer lets the player keep; the rest of {@link #PICKS} are stat raises. */
+    public static final int PERK_PICKS = 1;
 
     private Draft() {}
 
-    /**
-     * How many stat boosts a character may take: {@link #STAT_CAP}, or fewer when more would leave no picks for every
-     * perk and feat ({@link #PICKS} for each level past the first, #1824).
-     */
-    public static int statBudget(int perks, int feats) {
-        return Math.max(0, Math.min(STAT_CAP, PICKS * (CharacterLevel.MAX_LEVEL - 1) - perks - feats));
+    /** Whether a card key ("attribute:vitality") is a stat raise rather than a perk or feat. */
+    public static boolean isStat(String key) {
+        return Card.parse(key).map(c -> c.kind() == Kind.ATTRIBUTE).orElse(false);
     }
 
     public enum Kind {
@@ -68,7 +67,8 @@ public final class Draft {
         public static Card of(Attribute a) { return new Card(Kind.ATTRIBUTE, a.id()); }
     }
 
-    public enum ChooseResult { OK, NOTHING_PENDING, WRONG_COUNT, NOT_OFFERED, DUPLICATE }
+    /** {@code ONE_PERK}: more than {@link #PERK_PICKS} perks and feats were kept while a stat raise was offered. */
+    public enum ChooseResult { OK, NOTHING_PENDING, WRONG_COUNT, NOT_OFFERED, DUPLICATE, ONE_PERK }
 
     /** The weight a perk or feat card is drawn with. Stat cards are dealt plainly. */
     public static double weight(Card card, Set<String> worldPicked, Set<String> seen) {
@@ -132,12 +132,17 @@ public final class Draft {
         return drawn;
     }
 
-    /** Whether {@code keys} is a valid choice from {@code offer}: {@link #PICKS} distinct offered cards (fewer only when fewer were dealt). */
+    /**
+     * Whether {@code keys} is a valid choice from {@code offer}: {@link #PICKS} distinct offered cards (fewer only when
+     * fewer were dealt), no more than {@link #PERK_PICKS} of them perks or feats while the offer holds a stat raise.
+     */
     public static ChooseResult check(List<String> offer, List<String> keys) {
         if (offer.isEmpty()) return ChooseResult.NOTHING_PENDING;
         if (keys.size() != Math.min(PICKS, offer.size())) return ChooseResult.WRONG_COUNT;
         if (keys.stream().distinct().count() != keys.size()) return ChooseResult.DUPLICATE;
         for (String k : keys) if (!offer.contains(k)) return ChooseResult.NOT_OFFERED;
+        long perks = keys.stream().filter(k -> !isStat(k)).count();
+        if (perks > PERK_PICKS && offer.stream().anyMatch(Draft::isStat)) return ChooseResult.ONE_PERK;
         return ChooseResult.OK;
     }
 }

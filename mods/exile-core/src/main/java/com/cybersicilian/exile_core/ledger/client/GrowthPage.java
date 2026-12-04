@@ -62,11 +62,12 @@ final class GrowthPage {
 
     boolean scrolled(double mx, double my, double dy) { return scroll.scrolled(mx, my, dy); }
 
+    /** Picks or unpicks a card: a perk or feat takes the place of the one picked before it (one stat raise is always kept). */
     private void toggle(String key) {
-        if (!picked.remove(key)) {
-            picked.add(key);
-            if (picked.size() > Draft.PICKS) picked.remove(0);
-        }
+        if (picked.remove(key)) return;
+        if (!Draft.isStat(key)) picked.removeIf(k -> !Draft.isStat(k));
+        picked.add(key);
+        if (picked.size() > Draft.PICKS) picked.remove(0);
     }
 
     // ---- The offer -------------------------------------------------------------------------------------------
