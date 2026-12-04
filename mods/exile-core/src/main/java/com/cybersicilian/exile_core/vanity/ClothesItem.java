@@ -41,8 +41,9 @@ public final class ClothesItem extends Item implements Equipable {
         return c == null ? piece.natural() : c.getTextureDiffuseColor() & 0xFFFFFF;
     }
 
+    /** Its armour slot; a piece for a place armour has no slot for (face, neck, waist, hands) is held, never put on as armour. */
     @Override
-    public EquipmentSlot getEquipmentSlot() { return piece.place().over; }
+    public EquipmentSlot getEquipmentSlot() { return piece.place().over != null ? piece.place().over : EquipmentSlot.MAINHAND; }
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {

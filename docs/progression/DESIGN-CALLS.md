@@ -7032,3 +7032,23 @@ fluid of their own, so they stay whole items a cauldron takes whole; and a mod's
 handler keeps it (it is only ever filled whole, never left part-full under a handler that would read it full).
 **Default taken:** a part bucket doesn't draw from the cauldron (only an empty one does), so clicking a part bucket on
 a pot always pours, as a filled bucket always has.
+
+## Comprehensive vanity (2026-12-03)
+
+Ian: "I want comprehensive and extensive vanity options, please." `mods/exile-core/README.md` § Vanity,
+docs/characters.md § The Clothes page, docs/dyes.md § Dye slots.
+
+- **By default:** four new vanity places, face, neck, waist and hands, each with its dye row, in a second pair of
+  columns of the strip beside the armour rows (armour has no slot for them, so they draw over nothing). Spectacles,
+  the eyepatch and the face scarf move to the face, the scarf to the neck; old saves move them there if that place is
+  free. Vanilla's screen leaves the four out (no room); survival opens Exile's inventory, which shows them.
+- **By default:** 109 more clothes (157 in all) across the eight places, drawn by the same box kit and dyeable like
+  the first 48; a gloves, belt, blindfold and neckerchief recipe on the stump so each new place has a hand-made start;
+  the rest restyle at Chipped's workbench as before. Each gives small resistances like the rest (no new stat).
+- **By default:** every row can be hidden by the eye left of its place, armour included (Terraria's visibility
+  toggle); hiding is looks only, the resistances stay.
+- **By default:** shears recut a cloak through five cuts (cape, short, long, mantle, wide) instead of a cut per
+  recipe; the shears are kept. A cut on the creation sheet is #2151.
+- **By default:** most backgrounds wake with an accessory of their trade (`exile/characters/clothes.json`); Roll
+  clothes rolls the new places at lower odds than the body (face 15%, neck and hands 25%, waist 40%).
+- **Left for later:** a first look in a client #2150; whole-outfit presets #2152 (asked of Ian there).

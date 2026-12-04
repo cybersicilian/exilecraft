@@ -10,23 +10,30 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
-/** Server to client: what a player shows in their vanity places, for everyone who can see them. */
-public record VanityPayload(int entity, List<ItemStack> stacks) implements CustomPacketPayload {
+/**
+ * Server to client: what a player shows in their vanity places and which rows they hide, for everyone who can see them
+ * (the owner takes only the hidden rows from it: their menu syncs the stacks).
+ */
+public record VanityPayload(int entity, List<ItemStack> stacks, int hidden) implements CustomPacketPayload {
     public static final Type<VanityPayload> TYPE = new Type<>(Vanity.id("vanity"));
     public static final StreamCodec<RegistryFriendlyByteBuf, VanityPayload> CODEC = StreamCodec.composite(
             ByteBufCodecs.VAR_INT, VanityPayload::entity,
             ItemStack.OPTIONAL_STREAM_CODEC.apply(ByteBufCodecs.list()), VanityPayload::stacks,
+            ByteBufCodecs.VAR_INT, VanityPayload::hidden,
             VanityPayload::new);
 
     public static VanityPayload of(Player p) {
-        return new VanityPayload(p.getId(), new ArrayList<>(p.getData(Vanity.ITEMS.get()).all()));
+        VanityItems items = p.getData(Vanity.ITEMS.get());
+        return new VanityPayload(p.getId(), new ArrayList<>(items.all()), items.hiddenRows());
     }
 
     /** On the client: store the stacks on that player's entity, where the renderers read them. */
     void apply(Player self) {
         Entity e = self.level().getEntity(entity);
-        if (!(e instanceof Player p) || p == self) return;
+        if (!(e instanceof Player p)) return;
         VanityItems items = p.getData(Vanity.ITEMS.get());
+        items.hiddenRows(hidden);
+        if (p == self) return;
         for (int i = 0; i < Math.min(items.size(), stacks.size()); i++) items.set(i, stacks.get(i));
     }
 

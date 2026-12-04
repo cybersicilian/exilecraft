@@ -27,8 +27,7 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
- * The clothes (docs/characters.md, The Clothes page): cosmetics for the head, chest, legs and feet vanity places, one
- * item each, registered from the table beside them in the jar ({@code exile_core/clothes.json}, written by
+ * The clothes (docs/characters.md, The Clothes page): cosmetics for every vanity place but the cape, one item each, registered from the table beside them in the jar ({@code exile_core/clothes.json}, written by
  * tools/skins/build.py with their art). Each is cloth a dye colours, trim that keeps its colour, or both.
  */
 public final class Clothes {
@@ -47,7 +46,11 @@ public final class Clothes {
 
         /** A texture of it ({@code ""} for the cloth, {@code "_trim"}), on the slim or wide-armed body. */
         public String texture(String kind, boolean slim) {
-            return ExileCore.MODID + ":textures/entity/clothes/" + id + kind + (slim && place == Place.CHEST ? "_slim" : "") + ".png";
+            return ExileCore.MODID + ":textures/entity/clothes/" + id + kind + (slim && armed() ? "_slim" : "") + ".png";
+        }
+
+        /** Whether it is drawn on the arms, so differs with their build (tools/skins/clothes.py SLIM). */
+        public boolean armed() { return place == Place.CHEST || place == Place.HANDS;
         }
     }
 

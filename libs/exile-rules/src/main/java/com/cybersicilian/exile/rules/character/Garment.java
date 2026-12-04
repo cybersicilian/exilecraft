@@ -9,8 +9,8 @@ import java.util.regex.Pattern;
  * patterns may be picked is the game's data.
  */
 public record Garment(String item, String colour, String design) {
-    /** The vanity places, in slot order. */
-    public static final List<String> PLACES = List.of("head", "chest", "legs", "feet", "cape");
+    /** The vanity places, in slot order (Exile Core's {@code VanityItems.Place}). */
+    public static final List<String> PLACES = List.of("head", "chest", "legs", "feet", "cape", "face", "neck", "waist", "hands");
     public static final Garment NONE = new Garment("", "", "");
     public static final int MAX_ID = 96;
     private static final Pattern ID = Pattern.compile("([a-z0-9_.-]+:[a-z0-9_./-]+)?"), COLOUR = Pattern.compile("[a-z_]{0,32}");

@@ -37,7 +37,7 @@ final class ClothesPage {
         rows.begin(g, font, mx, my);
         rows.words(List.of(new Choice(tr("roll"), false, draft::rollClothes)));
         List<Choice> tabs = new ArrayList<>();
-        for (Place p : Place.values()) tabs.add(new Choice(tr(Wardrobe.id(p)), p == open, () -> {
+        for (Place p : Place.TOP_DOWN) tabs.add(new Choice(tr(Wardrobe.id(p)), p == open, () -> {
             open = p;
             rows.top();
         }));

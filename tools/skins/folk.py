@@ -13,7 +13,7 @@ from PIL import Image
 
 import folk_designs as D
 from bake import COMMONS, FRONTIER, LEGENDS, ROOT, SEED, SEXES, body_image, png
-from clothes import BARE_CROWN, CLOTHES, _split, worn
+from clothes import BARE_CROWN, CLOTHES, SLIM, _split, worn
 from folk_gear import GEAR, gear, texture
 from garments import HAIR_COLOURS, RAMPS
 from skin_kit import Layer, build
@@ -62,6 +62,8 @@ GROWN = ["beard", "makeup", "scar", "tattoo", "hair/receding", "hair/tonsure", "
 
 # ---------------------------------------------------------------- what is worn over an outfit
 
+FOLK_SLOT = {"face": "head", "neck": "chest", "hands": "chest", "waist": "legs"}
+
 
 @dataclass(frozen=True)
 class W:
@@ -71,7 +73,9 @@ class W:
     weight: tuple[int, int] = BOTH
 
     def place(self) -> str:
-        return CLOTHES[self.what].place if self.what in CLOTHES else "head"
+        """The townsfolk look slot it is worn in: their kit has the four body slots, so the newer places fold into them."""
+        place = CLOTHES[self.what].place if self.what in CLOTHES else "head"
+        return FOLK_SLOT.get(place, place)
 
 
 def natural(colour: str) -> str:
@@ -95,7 +99,7 @@ def garb(w: W) -> dict:
     for has, suffix in zip(parts_of(w.what), ("", "_trim")):
         if has:
             path = f"exile_core:textures/entity/clothes/{w.what}{suffix}"
-            layers.append({"texture": path + ".png", **({"slim": path + "_slim.png"} if w.place() == "chest" else {}),
+            layers.append({"texture": path + ".png", **({"slim": path + "_slim.png"} if CLOTHES[w.what].place in SLIM else {}),
                            **({"tint": natural(w.colour)} if not suffix and w.colour else {})})
     covers = w.place() == "head" and w.what not in BARE_CROWN
     return {"shape": f"exile_core:clothes/{w.what}", **({"covers": True} if covers else {}), "layers": layers, **weighed(w.weight)}

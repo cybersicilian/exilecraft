@@ -58,7 +58,13 @@ public final class WornMesh {
         HEAD(0.78f, EnumSet.of(Bone.HEAD), EnumSet.of(Bone.HEAD)),
         CHEST(0.50f, EnumSet.of(Bone.BODY, Bone.RIGHT_ARM, Bone.LEFT_ARM), EnumSet.complementOf(EnumSet.of(Bone.HEAD))),
         LEGS(0.36f, EnumSet.of(Bone.BODY, Bone.RIGHT_LEG, Bone.LEFT_LEG), EnumSet.of(Bone.BODY, Bone.RIGHT_LEG, Bone.LEFT_LEG)),
-        FEET(0.44f, EnumSet.of(Bone.RIGHT_LEG, Bone.LEFT_LEG), EnumSet.of(Bone.RIGHT_LEG, Bone.LEFT_LEG));
+        FEET(0.44f, EnumSet.of(Bone.RIGHT_LEG, Bone.LEFT_LEG), EnumSet.of(Bone.RIGHT_LEG, Bone.LEFT_LEG)),
+        // the places beside the armour stand clear of what they are worn over: hands and neck over a coat, waist over
+        // a coat and trousers, the face over a hat
+        HANDS(0.62f, EnumSet.of(Bone.RIGHT_ARM, Bone.LEFT_ARM), EnumSet.of(Bone.RIGHT_ARM, Bone.LEFT_ARM)),
+        NECK(0.64f, EnumSet.of(Bone.BODY), EnumSet.of(Bone.BODY)),
+        WAIST(0.66f, EnumSet.of(Bone.BODY, Bone.RIGHT_LEG, Bone.LEFT_LEG), EnumSet.of(Bone.BODY, Bone.RIGHT_LEG, Bone.LEFT_LEG)),
+        FACE(0.92f, EnumSet.of(Bone.HEAD), EnumSet.of(Bone.HEAD));
 
         private final float off;
         private final Set<Bone> shell, over;

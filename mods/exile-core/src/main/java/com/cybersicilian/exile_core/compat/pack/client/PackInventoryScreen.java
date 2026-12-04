@@ -170,11 +170,12 @@ public final class PackInventoryScreen extends BackpackScreen {
         for (Slot s : m.vanity()) place(s, looks.x(s), looks.y(s));
     }
 
-    /** The vanity: the body places and their dyes in a strip right of the panel, the cape's pair under the arrow and result. */
+    /** The vanity: the body places, those beside them and their dyes in a strip right of the panel, the cape's pair under the arrow and result. */
     private VanityLayout looks() {
         VanityLayout strip = VanityLayout.strip(imageWidth, bandY());
         int cape = bandX() + RESULT_X - SLOT;
-        return new VanityLayout(strip.placeX(), strip.dyeX(), strip.top(), cape, cape + SLOT, bandY() + 3 * SLOT);
+        return new VanityLayout(strip.placeX(), strip.dyeX(), strip.top(), cape, cape + SLOT, bandY() + 3 * SLOT, strip.sideX(),
+                strip.sideDyeX());
     }
 
     /** The vanity strip right of the panel, in screen pixels: the four body rows, the band's height. */

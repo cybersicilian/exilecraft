@@ -132,13 +132,25 @@ final class Draft {
         if (!dressed && background != null) clothes(background.clothes());
     }
 
+    /** How often a roll puts something in a place, in a hundred: most bodies clothed, fewer hats, a cloak or a mask on some. */
+    private static int rollOdds(Place place) {
+        return switch (place) {
+            case CAPE -> 25;
+            case HEAD -> 55;
+            case FACE -> 15;
+            case NECK, HANDS -> 25;
+            case WAIST -> 40;
+            case CHEST, LEGS, FEET -> 85;
+        };
+    }
+
     /** Clothes at random, in any colour: something on most places, a cloak on some. */
     void rollClothes() {
         dressed = true;
         Map<String, Garment> next = new HashMap<>();
         for (Place place : Place.values()) {
             List<Item> from = Wardrobe.choices(place);
-            if (from.isEmpty() || rng.nextInt(100) >= (place == Place.CAPE ? 25 : place == Place.HEAD ? 55 : 85)) continue;
+            if (from.isEmpty() || rng.nextInt(100) >= rollOdds(place)) continue;
             Item item = from.get(rng.nextInt(from.size()));
             String colour = Wardrobe.dyeable(item) && rng.nextBoolean() ? DyeColor.byId(rng.nextInt(16)).getName() : "";
             var designs = place == Place.CAPE ? Wardrobe.designs(registries()) : List.<Holder<BannerPattern>>of();

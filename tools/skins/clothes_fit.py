@@ -28,6 +28,24 @@ SHEETS: dict[str, tuple[int, int, tuple[str, ...]]] = {
     "legfeet": (4, 4, ("trousers", "work_trousers", "striped_trousers", "breeches", "baggy_trousers", "kilt", "long_skirt",
                        "short_skirt", "leg_wraps", "shoes", "boots", "tall_boots", "sandals", "foot_wraps", "fur_boots",
                        "clogs")),
+    # the second set (2026-12-03)
+    "head2": (5, 4, ("straw_hat", "bowler", "fez", "turban", "bonnet", "chaperon", "coif", "pointed_hat", "flat_cap", "bandana",
+                     "deerstalker", "fur_hat", "bicorne", "feathered_cap", "nightcap", "toque", "flower_crown", "laurel", "hair_bow",
+                     "coronet")),
+    "facewaist": (5, 5, ("monocle", "goggles", "round_shades", "half_mask", "porcelain_mask", "fox_mask", "skull_mask",
+                         "plague_mask", "veil", "blindfold", "nose_ring", "earrings", "belt", "sash", "rope_belt", "tool_belt",
+                         "pouch_belt", "coin_purse", "chain_belt", "corset_belt", "obi", "hip_scarf", "key_ring", "powder_horn",
+                         "satchel")),
+    "neckhands": (5, 5, ("cravat", "ruff", "choker", "pendant", "locket", "torc", "bead_necklace", "shell_necklace",
+                         "tooth_necklace", "neckerchief", "bow_tie", "fur_collar", "chain", "gloves", "work_gloves",
+                         "fingerless_gloves", "long_gloves", "mittens", "bracers", "arm_wraps", "hand_wraps", "rings", "bangles",
+                         "lace_cuffs", "archers_glove")),
+    "chest2": (5, 3, ("sweater", "cardigan", "frock_coat", "duster", "greatcoat", "fur_coat", "oilskin_coat", "lab_coat",
+                      "gambeson", "corset", "cassock", "wrap_robe", "dress", "gown", "sleeveless_tunic")),
+    "legfeet2": (6, 4, ("shorts", "overalls", "hose", "loincloth", "sarong", "chaps", "patched_trousers", "leggings", "wrap_skirt",
+                        "layered_skirt", "pleated_skirt", "fur_leggings", "slippers", "moccasins", "riding_boots", "buckled_shoes",
+                        "pointed_shoes", "ankle_boots", "wool_socks", "spats", "pattens", "straw_sandals", "hobnail_boots",
+                        "wading_boots")),
 }
 PIECES = tuple(p for _, _, ids in SHEETS.values() for p in ids)
 CLOTH_SHADES = (0x5A, 0x86, 0xA0, 0xB8, 0xCE, 0xE2, 0xF6)  # the outline, then clothes.CLOTH's ramp

@@ -78,16 +78,20 @@ public final class VanityContainer implements Container {
         return slot < VanityItems.PLACES ? Vanity.fits(Place.values()[slot], stack, player) : Dyes.fits(stack);
     }
 
-    /** One vanity place in the inventory menu. */
+    /** One vanity place in the inventory menu; inactive in a view with no room for it ({@link VanityLayout#has}). */
     public static final class VanitySlot extends Slot {
         private final Place place;
+        private final boolean active;
 
-        public VanitySlot(VanityContainer container, Place place, int x, int y) {
+        public VanitySlot(VanityContainer container, Place place, int x, int y, boolean active) {
             super(container, place.ordinal(), x, y);
             this.place = place;
+            this.active = active;
         }
 
         public Place place() { return place; }
+
+        @Override public boolean isActive() { return active; }
 
         @Override public boolean mayPlace(ItemStack stack) { return container.canPlaceItem(place.ordinal(), stack); }
 
@@ -101,6 +105,7 @@ public final class VanityContainer implements Container {
                 case LEGS -> InventoryMenu.EMPTY_ARMOR_SLOT_LEGGINGS;
                 case FEET -> InventoryMenu.EMPTY_ARMOR_SLOT_BOOTS;
                 case CAPE -> Vanity.EMPTY_CAPE_SLOT;
+                case FACE, NECK, WAIST, HANDS -> Vanity.id("item/empty_slot_" + place.name().toLowerCase(java.util.Locale.ROOT));
             };
             return Pair.of(InventoryMenu.BLOCK_ATLAS, icon);
         }

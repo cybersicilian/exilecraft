@@ -221,9 +221,11 @@ on the creation figure by `WornMesh.overlays`. `tools/skins/preview.py` draws th
 ### The Clothes page
 
 Ian, 2 Dec 2026: "more cosmetic options please which the player starts with in their vanity slots". The page picks what
-the sleeper wakes wearing in its vanity places (docs/dyes.md, `mods/exile-core/README.md` § Vanity): head (15), chest
-(17), legs (9), feet (7) and a cloak, each in its own colour or any of the 16 dyes, the cloak with any of the loom's
-designs that need no pattern item. It starts on the background's clothes (`exile/characters/clothes.json`) and follows
+the sleeper wakes wearing in its vanity places (docs/dyes.md, `mods/exile-core/README.md` § Vanity): head (32), face
+(15), neck (14), chest (31), hands (12), waist (13), legs (21), feet (19) and a cloak, 157 clothes in all, each in its
+own colour or any of the 16 dyes, the cloak with any of the loom's designs that need no pattern item. Ian, 3 Dec 2026:
+"comprehensive and extensive vanity options". Most backgrounds wake with an accessory of their trade too (the jeweller's
+monocle and rings, the field engineer's goggles and tool belt). It starts on the background's clothes (`exile/characters/clothes.json`) and follows
 the background until something is picked; **Roll clothes** draws some at random.
 
 They are items in the vanity places, drawn over armour, and give only their resistances (docs/resistances.md). The sheet's are given once, into

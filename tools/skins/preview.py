@@ -12,7 +12,8 @@ from skin_kit import BODY, HAT, HEAD, JACKET, L_LEG, L_PANTS, R_LEG, R_PANTS, Bo
 
 # Each shell stands clear of the layers under it: a skin's overlays (3D Skin Layers' 0.72 on the head, 0.3 below it), and
 # the shells of the places it is worn over.
-INFLATE = {"legs": 0.36, "feet": 0.44, "chest": 0.5, "head": 0.78}
+INFLATE = {"legs": 0.36, "feet": 0.44, "chest": 0.5, "head": 0.78, "hands": 0.62, "neck": 0.64, "waist": 0.66,
+           "face": 0.92}
 SKIN_THICK = {"head": 0.6}
 PIVOTS = {"head": (0, 0, 0), "body": (0, 0, 0), "right_arm": (-5, 2, 0), "left_arm": (5, 2, 0), "right_leg": (-1.9, 12, 0),
           "left_leg": (1.9, 12, 0)}

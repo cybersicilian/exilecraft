@@ -9,9 +9,15 @@ import com.cybersicilian.exile_core.vanity.Clothes;
 import com.cybersicilian.exile_core.vanity.Vanity;
 import com.cybersicilian.exile_core.vanity.VanityContainer;
 import com.cybersicilian.exile_core.vanity.VanityContainer.VanitySlot;
+import com.cybersicilian.exile_core.vanity.VanityHidePayload;
+import com.cybersicilian.exile_core.vanity.VanityItems.Place;
 import com.cybersicilian.exile_core.vanity.VanityLayout;
 import com.cybersicilian.exile_core.vanity.dye.DyeSlot;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.entity.player.Player;
+import net.neoforged.neoforge.network.PacketDistributor;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
@@ -32,7 +38,7 @@ import net.neoforged.neoforge.common.NeoForge;
  * Client side of vanity: the slot frames in every inventory view ({@link InventoryViews}: vanilla's, Exile's, a worn
  * backpack's) for the vanity places and row dyes, their empty-slot tooltips, the strip they stand in right of Exile's
  * and the backpack's panels, the preview narrowed for the dye column on vanilla's screen, the cloak
- * and clothes layers and their tints.
+ * and clothes layers and their tints, and each place's eye, left of it, that hides its row or shows it again.
  */
 public final class VanityClient {
     private VanityClient() {}
@@ -44,6 +50,8 @@ public final class VanityClient {
     /** The strip's pieces in Exile's inventory texture (tools/gui/dusk_textures.py): top cap, one slot row's band, bottom cap. */
     public static final ResourceLocation KIT = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "textures/gui/container/inventory.png");
     private static final int STRIP_U = 176, STRIP_V = 32, CAP = 7, SLOT = 18, TUCK = 3;
+    /** How wide the strip's pieces are in the texture (tools/gui/dusk_textures.py drew it for one pair of columns). */
+    private static final int TEXTURE_W = 50;
 
     public static void init(IEventBus modBus) {
         modBus.addListener((EntityRenderersEvent.AddLayers e) -> {
@@ -60,6 +68,7 @@ public final class VanityClient {
                 tint == 0 && i.get().piece().cloth() ? 0xFF000000 | i.get().colour(stack) : 0xFFFFFFFF, i.get())));
         NeoForge.EVENT_BUS.addListener(VanityClient::frames);
         NeoForge.EVENT_BUS.addListener(VanityClient::emptyTooltip);
+        NeoForge.EVENT_BUS.addListener(VanityClient::clickEye);
     }
 
     /** Frames for the vanity places and row dyes, which no panel texture has wells for; on vanilla's, the moved offhand. */
@@ -71,7 +80,72 @@ public final class VanityClient {
         for (Slot s : screen.getMenu().slots) {
             if (s.container instanceof VanityContainer && s.isActive()) frame(g, left + s.x, top + s.y, VANITY_INNER);
         }
+        Player me = Minecraft.getInstance().player;
+        if (me == null) return;
+        for (Slot s : screen.getMenu().slots) {
+            if (!(s instanceof VanitySlot v) || !v.isActive()) continue;
+            boolean hidden = Vanity.hidden(me, v.place());
+            if (hidden) {   // the row's wells dimmed: nothing in it is drawn
+                g.fill(left + s.x, top + s.y, left + s.x + 16, top + s.y + 16, 0x90000000);
+                Slot dye = dyeOf(screen, v.place());
+                if (dye != null) g.fill(left + dye.x, top + dye.y, left + dye.x + 16, top + dye.y + 16, 0x90000000);
+            }
+            if (eyeRoom(screen, s)) eye(g, left + s.x - EYE_OFF, top + s.y + 6, hidden);
+        }
         if (screen instanceof InventoryScreen) frame(g, left + Vanity.OFFHAND_X, top + Vanity.BOTTOM_Y, INNER);
+    }
+
+    /** Where a place's eye stands: this far left of its slot, in the strip's inset or gap. */
+    private static final int EYE_OFF = 6, EYE_W = 5, EYE_H = 16;
+
+    /** An eye five pixels wide: open in the light, shut and struck through while the row is hidden. */
+    private static void eye(GuiGraphics g, int x, int y, boolean shut) {
+        int ink = shut ? 0xFF6A5A4C : 0xFFD8C8A4, pupil = 0xFF2A2018;
+        if (shut) {
+            g.fill(x, y + 2, x + 5, y + 3, ink);
+            g.fill(x + 1, y + 3, x + 2, y + 4, ink);
+            g.fill(x + 3, y + 3, x + 4, y + 4, ink);
+            return;
+        }
+        g.fill(x + 1, y, x + 4, y + 1, ink);
+        g.fill(x, y + 1, x + 5, y + 2, ink);
+        g.fill(x + 2, y + 1, x + 3, y + 2, pupil);
+        g.fill(x + 1, y + 2, x + 4, y + 3, ink);
+    }
+
+    /** Whether there is room for a slot's eye left of it: no other slot stands there (vanilla's screen has none). */
+    private static boolean eyeRoom(AbstractContainerScreen<?> screen, Slot s) {
+        int x0 = s.x - EYE_OFF, x1 = s.x - 1;
+        for (Slot o : screen.getMenu().slots) {
+            if (o != s && o.isActive() && o.x - 1 < x1 && o.x + 17 > x0 && o.y - 1 < s.y + 16 && o.y + 17 > s.y) return false;
+        }
+        return true;
+    }
+
+    private static Slot dyeOf(AbstractContainerScreen<?> screen, Place p) {
+        for (Slot s : screen.getMenu().slots) if (s instanceof DyeSlot d && d.row() == p && d.isActive()) return s;
+        return null;
+    }
+
+    /** The vanity place whose eye is under the pointer, or null. */
+    private static VanitySlot eyeAt(AbstractContainerScreen<?> screen, double mx, double my) {
+        int x = (int) Math.floor(mx) - screen.getGuiLeft(), y = (int) Math.floor(my) - screen.getGuiTop();
+        for (Slot s : screen.getMenu().slots) {
+            if (s instanceof VanitySlot v && v.isActive() && x >= s.x - EYE_OFF && x < s.x - EYE_OFF + EYE_W && y >= s.y && y < s.y + EYE_H
+                    && eyeRoom(screen, s)) return v;
+        }
+        return null;
+    }
+
+    /** A click on an eye hides its row or shows it again, for everyone who sees the wearer. */
+    private static void clickEye(ScreenEvent.MouseButtonPressed.Pre e) {
+        AbstractContainerScreen<?> screen = InventoryViews.of(e.getScreen());
+        if (screen == null || e.getButton() != 0 || !screen.getMenu().getCarried().isEmpty()) return;
+        VanitySlot v = eyeAt(screen, e.getMouseX(), e.getMouseY());
+        if (v == null) return;
+        PacketDistributor.sendToServer(VanityHidePayload.of(v.place()));
+        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+        e.setCanceled(true);
     }
 
     private static void frame(GuiGraphics g, int x, int y, int inner) {
@@ -86,9 +160,20 @@ public final class VanityClient {
      */
     public static void strip(GuiGraphics g, int right, int top, int rows) {
         int x = right - TUCK, y = top - 1 - CAP, w = TUCK + VanityLayout.STRIP_WIDTH;
-        g.blit(KIT, x, y, STRIP_U, STRIP_V, w, CAP);
-        for (int k = 0; k < rows; k++) g.blit(KIT, x, y + CAP + k * SLOT, STRIP_U, STRIP_V + CAP, w, SLOT);
-        g.blit(KIT, x, y + CAP + rows * SLOT, STRIP_U, STRIP_V + CAP + SLOT, w, CAP);
+        band(g, x, y, w, STRIP_V, CAP);
+        for (int k = 0; k < rows; k++) band(g, x, y + CAP + k * SLOT, w, STRIP_V + CAP, SLOT);
+        band(g, x, y + CAP + rows * SLOT, w, STRIP_V + CAP + SLOT, CAP);
+    }
+
+    /**
+     * One band of the strip's texture at any width: its left part, its middle column stretched (the texture's band is
+     * {@link #TEXTURE_W} wide, the strip now wider), its right part.
+     */
+    private static void band(GuiGraphics g, int x, int y, int w, int v, int h) {
+        int half = TEXTURE_W / 2;
+        g.blit(KIT, x, y, STRIP_U, v, half, h);
+        for (int i = half; i < w - half; i++) g.blit(KIT, x + i, y, STRIP_U + half, v, 1, h);
+        g.blit(KIT, x + w - half, y, STRIP_U + TEXTURE_W - half, v, half, h);
     }
 
     /** The strip {@link #strip} draws, in screen pixels: a click there is not outside, a recipe viewer keeps clear. */
@@ -111,8 +196,17 @@ public final class VanityClient {
     private static void emptyTooltip(ScreenEvent.Render.Post e) {
         AbstractContainerScreen<?> screen = InventoryViews.of(e.getScreen());
         if (screen == null) return;
+        if (!screen.getMenu().getCarried().isEmpty()) return;
+        VanitySlot eye = eyeAt(screen, e.getMouseX(), e.getMouseY());
+        Player me = Minecraft.getInstance().player;
+        if (eye != null && me != null) {
+            String row = Component.translatable("exile_core.vanity.row." + eye.place().name().toLowerCase(java.util.Locale.ROOT)).getString();
+            Component tip = Component.translatable(Vanity.hidden(me, eye.place()) ? "exile_core.vanity.show" : "exile_core.vanity.hide", row);
+            e.getGuiGraphics().renderTooltip(Minecraft.getInstance().font, tip, e.getMouseX(), e.getMouseY());
+            return;
+        }
         Slot slot = screen.getSlotUnderMouse();
-        if (slot == null || slot.hasItem() || !screen.getMenu().getCarried().isEmpty()) return;
+        if (slot == null || slot.hasItem()) return;
         String key = slot instanceof VanitySlot v ? "exile_core.vanity.slot." + v.place().name()
                 : slot instanceof DyeSlot d ? "exile_core.dye.slot." + d.row().name() : null;
         if (key == null) return;

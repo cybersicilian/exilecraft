@@ -7,6 +7,7 @@ import com.cybersicilian.exile_core.look.client.WornMesh;
 import com.cybersicilian.exile_core.vanity.Clothes;
 import com.cybersicilian.exile_core.vanity.ClothesItem;
 import com.cybersicilian.exile_core.vanity.Vanity;
+import com.cybersicilian.exile_core.vanity.VanityItems.Place;
 import com.cybersicilian.exile_core.vanity.dye.client.DyedBuffers;
 import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.ArrayList;
@@ -20,12 +21,12 @@ import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.PlayerSkin;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 
-/** Draws the clothes in a player's vanity places ({@link ClothesItem}), each row in its dye. */
+/** Draws the clothes in a player's vanity places ({@link ClothesItem}), each row in its dye, a hidden row not at all. */
 public final class ClothesLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
-    private static final EquipmentSlot[] ROWS = {EquipmentSlot.FEET, EquipmentSlot.LEGS, EquipmentSlot.CHEST, EquipmentSlot.HEAD};
+    /** Inside out: what is worn over something is drawn after it. */
+    private static final Place[] ROWS = {Place.FEET, Place.LEGS, Place.WAIST, Place.CHEST, Place.HANDS, Place.NECK, Place.HEAD, Place.FACE};
 
     public ClothesLayer(RenderLayerParent<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> parent) { super(parent); }
 
@@ -34,8 +35,8 @@ public final class ClothesLayer extends RenderLayer<AbstractClientPlayer, Player
                        float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
         if (p.isInvisible()) return;
         boolean slim = p.getSkin().model() == PlayerSkin.Model.SLIM;
-        for (EquipmentSlot row : ROWS) {
-            ItemStack s = Vanity.shown(p, row, ItemStack.EMPTY);
+        for (Place row : ROWS) {
+            ItemStack s = row.over != null ? Vanity.shown(p, row.over, ItemStack.EMPTY) : Vanity.worn(p, row);
             if (!(s.getItem() instanceof ClothesItem)) continue;
             MultiBufferSource dyed = DyedBuffers.begin(buffer, pose, p, row);
             try {
