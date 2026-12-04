@@ -119,6 +119,7 @@ So the bot network and the base defence came back from the cut list (below, and 
 | Hand guns, shotguns, rocket launcher, flamethrower (hand), grenades, uranium and shotgun rounds, cannon shells, tank, car | The gun line, Superb Warfare, Create Big Cannons |
 | Rocket silo and satellite | Cosmonautics; the satellite becomes the orbit kit's source |
 | Chunk loader, plain chests, lamps, pipes, landfill, wrench, copy tool, hand-craft queue | Create, Exile Core, stations (chunk loading is never offered) |
+| Minimap (2026-12-03) | The Wilderness atlas and its minimap |
 | Intermediates (plates, gears, sticks, cable, circuits, engines, battery) | Merged into the pack's `#c:` items by Almost Unified; the rest hidden |
 | Guide book, Factorio art from an installed copy | Hidden; art off (the Ledger explains) |
 
@@ -168,10 +169,16 @@ them and the generator writes the same station and ring note, so the two agree. 
 centrifuging 4, oil_processing 3, advanced_crafting 1), plus two `minecraft:smelting`, three vanilla crafting and one
 `minetorio:researched_shaped` (the dimensional converter, which a crafting table makes only after its research). So
 they reach the RecipeManager and Exile Core's recipe rules remove them like any mod's. Its hand crafting is
-removed (Ian, 2026-12-02): Exile Compat neither registers nor binds its G key (`minetorio.NoHandCraftKeyMixin`) and
+removed (Ian, 2026-12-02): Exile Compat neither registers nor binds its G key (`minetorio.CutKeysMixin`) and
 leaves its tab out of the row beside the inventory (`minetorio.HiddenTabsMixin`), so nothing opens its screen. The
 Power suit and Research tabs are hidden with it (Ian, the same day); their keys (V, Y) are not touched. Its 190
 technologies stay as data, unused with research off.
+
+**Its minimap is gone too** (Ian, 2026-12-03: "We need to rely on our atlas system to provide mapping"). Exile
+Compat stops its HUD layer and the tile requests that fed it (`minetorio.NoMinimapMixin`), and cuts its three keys
+(on/off, bigger, smaller) with the hand-craft key (`minetorio.CutKeysMixin`). The Wilderness atlas and its minimap
+(docs/worldgen.md § The minimap) are the pack's mapping. The radar's map screen stays for now ([#2105](https://github.com/cybersicilian/exilecraft/issues/2105)): it carries the
+factory's trains, pollution, map tags and spidertron orders.
 
 **Config** (`pack/config/minetorio-server.toml`, a server config with no sections; `minetorio-client.toml`; keys read
 from the jar's `ModConfigSpec`): `enablePollution=false` (its own pollution-drawn attacks stop with it, so waves must

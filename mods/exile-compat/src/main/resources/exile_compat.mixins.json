@@ -58,7 +58,8 @@
     "gravestone.ObituaryLikenessMixin",
     "gravestone.GraveSkullMixin",
     "names.ChosenNameScreensMixin",
-    "minetorio.NoHandCraftKeyMixin",
+    "minetorio.CutKeysMixin",
+    "minetorio.NoMinimapMixin",
     "minetorio.HiddenTabsMixin",
     "minetorio.KitTabsMixin"
   ],

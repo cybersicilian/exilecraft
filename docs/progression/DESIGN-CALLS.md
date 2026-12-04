@@ -6896,3 +6896,11 @@ names in docs/factions.md; standing per character beside the town standing; the 
 character may swear to them by Illager kinship, the defector or a bargain; the cult took its name from the Starwatch's
 night watch and its cells meet in the Watch's chapels. Build: #2111 (beats), #2112 (factions as data), #2113, #2115,
 #2117 (the three lines), #2119 (the Vigil).
+
+## MineTorio's minimap cut (2026-12-03)
+
+Ian: "The Minetorio minimap has to go. We need to rely on our atlas system to provide mapping." Exile Compat stops its
+HUD layer and the tile requests behind it (`minetorio.NoMinimapMixin`) and cuts its three keys with the hand-craft key
+(`minetorio.CutKeysMixin`). The Wilderness atlas and its minimap are the pack's mapping (docs/worldgen.md § The
+minimap). Default taken: the radar's map screen stays, since it carries the factory's trains, pollution, map tags and
+spidertron orders; folding those into the atlas, or keeping the screen, is [#2105](https://github.com/cybersicilian/exilecraft/issues/2105).

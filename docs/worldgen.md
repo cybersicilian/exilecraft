@@ -1090,6 +1090,7 @@ filled map is the survey map (#239). The plan and what's left is #520.
     changed.
 - **The minimap** (`client/Minimap`): the atlas's maps laid edge to edge round you, north up, at the bottom right, with
   your arrow. It shows blank parchment where the atlas has no map, nothing without an atlas, and icons but no names.
+  It is the pack's one minimap: MineTorio's is cut (Ian, 2026-12-03; Exile Compat's `minetorio.NoMinimapMixin`).
 - **Checking it:** the Lens tour `atlas`.
 - **Not yet** (#520):
   - Drawing by the drawer's skill: each pixel remembers its detail, and a more skilled drawer redraws it (the layers
