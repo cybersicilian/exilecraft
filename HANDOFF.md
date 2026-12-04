@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-04 12:20 MST, by local-agent-mode-eng-journal: More level-up choices before perks (0a4438fe): the first feat opens at character level 2 (then one per ten levels), and knacks (small feats in exile/feats/knacks.json, levers exile/characters/knacks.json, code character… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-04 12:20 MST, by local-agent-mode-eng-journal: How-to cards stay put in the world and come back with H (4259de13). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -68,7 +68,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 2026-12-04: **More level-up choices before perks: feats from level 2 and knacks** (Ian: "more level up options as well at lower levels too until players can start choosing perks (and we need more feats too)"). Until a skill reached 15, every offer was the three stat cards alone. Now the first feat opens at character level 2 (then one per ten levels, `Feats.earned`), and knacks, small feats in `exile/feats/knacks.json` (levers `exile/characters/knacks.json`, code `character/KnackVerbs`), fill whichever perk-and-feat slots too few perks and feats leave empty (`Draft.deal` filler, `Progress.knacks`); they never use the feat allowance and are never boons. Seven knacks so far, more in [#2220](https://github.com/cybersicilian/exilecraft/issues/2220); the backgrounds lane's twelve new feats are the "more feats". `DraftTest`/`ProgressTest` pass, Exile Core compiles; not booted. See `docs/handoff/design-doc/04-skills-and-perks.md`.
 
-2026-12-04: **Terraria audit, wave 2: the content catalogue** ([#2194](https://github.com/cybersicilian/exilecraft/issues/2194); docs only). Four item-level slices in `docs/progression/terraria/` (enemies, building-and-tools, consumables-and-growing, gear-and-worlds), 355 rows; Ian ruled the calls by card (DESIGN-CALLS § "Terraria, wave 2"); issues #2181 to #2193 and comments on ten more; the README's § Wave 2 holds build items 29 to 49. #2181 done: no Terraria names in the pack's lang (tools/lang/terraria_names.py, --check).
+2026-12-04: **Terraria audit, wave 2: the content catalogue** ([#2194](https://github.com/cybersicilian/exilecraft/issues/2194); docs only). Four item-level slices in `docs/progression/terraria/` (enemies, building-and-tools, consumables-and-growing, gear-and-worlds), 355 rows; Ian ruled the calls by card (DESIGN-CALLS § "Terraria, wave 2"); issues #2181 to #2193 and comments on ten more; the README's § Wave 2 holds build items 29 to 49. First pick for an agent: #2181 (Terraria names out of every lang file, S).
 
 2026-12-04: **Conlang** (Python only; [docs/conlang.md](docs/conlang.md) is the plan, four lanes: [#2173](https://github.com/cybersicilian/exilecraft/issues/2173) format and builder, [#2174](https://github.com/cybersicilian/exilecraft/issues/2174) translation, [#2175](https://github.com/cybersicilian/exilecraft/issues/2175) scripts, [#2176](https://github.com/cybersicilian/exilecraft/issues/2176) culture). A `.conlang` is v2: a zip of sections, one module each in `tools/conlang/sections/`, hash-checked on open, derived ones rebuilt by `verify`; every example packs and verifies. `tools/conlang/conlang.py` is the one CLI; `conlang.py studio` (or `conlang-studio` in `.claude/launch.json`) is Conlang Studio, the page for making and testing a language.
 
@@ -228,11 +228,11 @@ Older backlog (8 GB and performance, Lantern, pruning, Wake Hall, factory and po
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-04 12:20 MST** · local-agent-mode-eng-journal · `h-313c3c` — How-to cards stay put in the world and come back with H (4259de13). **Next:** Ian to try in game: cards stay put when turning; H on a block and on open air; the key cap at each card's foot.
 - **2026-12-04 12:20 MST** · local-agent-mode-eng-journal · `h-32167a` — More level-up choices before perks (0a4438fe): the first feat opens at character level 2 (then one per ten levels), and knacks (small feats in exile/feats/knacks.json, levers exile/characters/knacks.json, code character/KnackVerbs) fill the offer's perk and f… **Next:** #2220: grow the knack list to 15+ (each a verb no perk or feat already has). **Issues:** opened #2220.
 - **2026-12-04 12:20 MST** · local-agent-mode-eng-journal · `h-897e43` — Ledger skill page (d06a24d5, cb2e72c6): every perk of a found skill shows, a row per branch in level order; taken in colour, glimpsed faded, not yet dealt as a dark silhouette with the skill level it needs under it, name hidden until dealt; tooltip says the l… **Next:** Ian looks at a skill page in a client (Ledger > Skills > a skill): rows of five, silhouettes readable on the paper, level figures centred, tooltips right.
 - **2026-12-03 23:47 MST** · local-agent-mode-eng-journal · `h-915bdc` — Boss fights rework on the Slag Regent's model (8913c68a). **Next:** Reshoot the boss trailer with the display on: run caffeinate -d -u tools/lens/boss-trailer.sh through the game slot. **Issues:** opened #2162, #2163, #2164, #2165, #2166, #2167, #2168; closed #2083, #2084, #2087.
 - **2026-12-03 23:47 MST** · local-agent-mode-eng-journal · `h-2818d2` — Kaplan's look, first slice (#2067, b4bf5cef). **Next:** 1.
-- **2026-12-03 23:26 MST** · local-agent-mode-eng-journal · `h-767cc0` — Bosses break apart, answer lost limbs and never pass through themselves (634cdc98). **Next:** The Keeper, Ring and Orrery sessions commit their own rebaked assets: their drafts are mid-rework and the bake already runs both passes. **Issues:** opened #2093, #2094, #2095, #2097, #2161.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
