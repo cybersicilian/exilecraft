@@ -139,3 +139,18 @@ python3 tools/conlang/conlang.py structure examples/kesh.txt --apply    # and wr
 Aspect and evidentials, relative-clause placement, question-word fronting, dual number, person for coordinated
 pronouns ("he and I" as 1pl), and a "that"-less clause whose subject is two nouns joined ("said the stone and
 the hall were old" reads as two clauses). Each is a new spec switch plus the units that read it; [#2154](https://github.com/cybersicilian/exilecraft/issues/2154).
+
+## Culture: classes, registers and sayings
+
+A list may carry a culture: `[culture]` seeds, `[classes]` with ranks, `[registers]` (levels by the rank gap between
+listener and speaker, each changing pronouns, words, endings, a particle or a title), `[address]`, `[idioms]`,
+`[aphorisms]` and `[oaths]`. Whatever the list leaves out is generated from the seeds, the same on every machine,
+each saying translated by the language's own network so it reads back. It packs as the `culture/` section. The schema
+and how to write it: [docs/conlang-culture.md](../../docs/conlang-culture.md) (#2176).
+
+```bash
+python3 tools/conlang/culture/cli.py translate examples/tazhri.txt --register carter:king "You saw the hall."
+python3 tools/conlang/culture/cli.py back examples/tazhri.txt "Rhunar, ta conor vosar palath eth."
+python3 tools/conlang/culture/cli.py show examples/varr.txt      # what Varr's seeds made
+python3 tools/conlang/culture/test_culture.py
+```

@@ -65,3 +65,11 @@ He and I built the hall. => On ta mi dovu darekum.
 You and he saw the king. => Tu ta on haru velekur.
 The king and I slept. => Har ta mi snorekum.
 She and the queen sleep. => Ona ta hrein snoran.
+[culture]
+# Generated (#2176): only the seeds are written; classes, levels, titles and sayings come from them
+# (python3 tools/conlang/culture/cli.py show examples/varr.txt).
+environment = mountain
+livelihood = mining
+values = strength, kin
+faith = ancestors
+hierarchy = caste
