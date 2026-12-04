@@ -318,9 +318,9 @@ the clip's particles and sounds). Nothing exists on the server: no AI, hitbox, m
 Ian: "I'd like each boss to have finisher moves they can execute against the player as well." Every boss has one
 seize-and-kill, used only on a spent player, with one tell on every rung (a crimson ring closing on the ground and the
 marked player's own heartbeat) and its signature verb as a way out. [finishers.md](finishers.md) holds the shared rule
-and every boss's finisher; `boss/BossFinisher` runs it for every `FrontierBoss`, `boss/BossFinishers` holds the built
-four's (Rung Out, Cast in Place, Hammered, Apogee), and `BossFinisherGameTest` proves the grip, the kill and the ways
-out. A boss's fight lands with its finisher row and a `finisher().free()` where its verb lands.
+and every boss's finisher; `boss/BossFinisher` runs it for every `FrontierBoss`, `boss/BossFinishers` holds the
+built five's (Rung Out, Spun Up, Cast in Place, Hammered, Apogee), and `BossFinisherGameTest` proves the grip, the kill
+and the ways out. A boss's fight lands with its finisher row and a `finisher().free()` where its verb lands.
 
 ## Build order
 

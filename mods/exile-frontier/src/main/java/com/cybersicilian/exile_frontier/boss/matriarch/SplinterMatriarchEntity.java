@@ -424,10 +424,17 @@ public class SplinterMatriarchEntity extends PartedBoss implements GeoEntity, Bo
 
     // ---- unstringing her ----
 
+    /** Her finisher only with a strand standing to snap (its way out), and never arriving, falling or Dropped. */
+    @Override
+    protected boolean canFinish() {
+        return web.anyWhole() && (mode == Mode.RIDE || mode == Mode.FLOOR || mode == Mode.WALL);
+    }
+
     /** A peg of strand {@code i} snapped: the strand falls, and her with it if she is on it. */
     void strandSnapped(int i) {
         if (!(level() instanceof ServerLevel level) || !web.snap(level, i)) return;
         MatriarchRider.dust(level, web.strand(i), FX.get("shard"), 3);
+        finisher().free(); // Spun Up lets go when any strand of hers snaps (docs/bosses/finishers.md)
         boolean onIt = rider.strand() == i;
         if (mode == Mode.CLIMB && onIt) {
             climb(level, position());

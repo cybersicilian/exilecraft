@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_frontier.boss.matriarch;
 
 import com.cybersicilian.exile_frontier.ExileFrontier;
+import com.cybersicilian.exile_frontier.boss.BossFinisher;
 import com.cybersicilian.exile_frontier.boss.matriarch.SplinterMatriarchEntity.Mode;
 import com.cybersicilian.exile_frontier.gametest.TestEnd;
 import com.cybersicilian.exile_frontier.gametest.TestPlayers;
@@ -91,6 +92,39 @@ public final class MatriarchGameTest {
                     SplinterMatriarchEntity her = hollow.her();
                     hollow.snapUnder(her);
                     helper.assertTrue(her.mode() == Mode.RIDE, "within the lock she should cling, but is " + her.mode());
+                })
+                .thenSucceed();
+    }
+
+    /**
+     * Her finisher, Spun Up (docs/bosses/finishers.md): a spent player under her web is marked and gripped, and a peg
+     * of any other strand snapping lets go of them (her verb) without dropping her.
+     */
+    @GameTest(template = "empty", timeoutTicks = 900, batch = "splinter_matriarch_finisher")
+    public static void snappingAnyPegFreesHerGrip(GameTestHelper helper) {
+        Hollow hollow = Hollow.open(helper, "spun");
+        helper.startSequence()
+                .thenWaitUntil(() -> hollow.riding())
+                .thenExecute(() -> {
+                    // Test players don't fall: this one waits under her, spent, inside her grip ring.
+                    SplinterMatriarchEntity her = hollow.her();
+                    hollow.player.moveTo(her.getX() + 0.5, her.getY() - 2.5, her.getZ() + 0.5);
+                    hollow.player.setHealth(hollow.player.getMaxHealth() * 0.2F);
+                })
+                .thenWaitUntil(() -> helper.assertTrue(BossFinisher.pinned(hollow.player),
+                        "she never gripped the player"))
+                .thenExecute(() -> {
+                    SplinterMatriarchEntity her = hollow.her();
+                    MatriarchWeb.Spot spot = her.web().nearest(her.grip());
+                    int other = -1;
+                    for (int i = 0; i < her.web().size() && other < 0; i++) {
+                        if (her.web().whole(i) && (spot == null || i != spot.strand())) other = i;
+                    }
+                    helper.assertTrue(other >= 0, "no other strand stands to snap");
+                    hollow.peg(her.web().strand(other).lowPeg).hurt(
+                            hollow.player.damageSources().playerAttack(hollow.player), her.getMaxHealth());
+                    helper.assertFalse(BossFinisher.pinned(hollow.player), "a peg snapped and she still holds them");
+                    helper.assertTrue(hollow.player.isAlive(), "the gripped player died");
                 })
                 .thenSucceed();
     }

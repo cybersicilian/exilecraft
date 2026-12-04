@@ -63,7 +63,7 @@ with their fight, from this table.
 | --- | --- | --- | --- |
 | 01 The Tolling Ring (**built**) | **Rung Out** | The Ring sinks over the spent player and they hang in its hoop under the bells. It tolls once as it takes them and once as it kills, a toll that only they are under. Death: "was rung out by" | Any bell knocked off frees (its bells are what grip). Jumping is no use: the toll they are under isn't on the beat. |
 | 02 The Ooze Regent (clips **built**) | **Subsume** | It rears, its front gaping, flows over the spent player and gulps them back to its middle, where they hang beside the beating nucleus; then it clenches round them. Death: "was subsumed by" | Its verb: the held player is inside, so their own blows on the nucleus count, as do a diver's; 3% of its health from inside and it spits them out. |
-| 03 The Splinter Matriarch | **Spun Up** | She snatches the player into her forelegs, spins them in silk and hangs them from her strand, then bites. | Its verb: snap the strand she hangs from (or any of her pegs) and she drops them. |
+| 03 The Splinter Matriarch (**built**) | **Spun Up** | From her web, the floor or a wall, her web shot binds the player in silk under her forelegs and she bites. Death: "was spun up by" | Its verb: snap any of her pegs (the strand she hangs from drops her too). She never reaches with no strand standing to snap. |
 | 04 The Thrummother | **Heat Ball** | The swarm piles on the player in a ball and buzzes until it cooks them (as real bees ball a hornet). | Its verb in reverse: strike her while she dances the ball's count and the swarm loses it and scatters. |
 | 05 The Mossback Engine | **Rolled** | It curls round the player like a pill bug rolling up and grinds them inside its plates. | Its soft underside shows only while it is curled: hit it there (that is the gripping part), or lead its burrow into a pier. |
 | 06 The Foundry Keeper (**built**) | **Cast in Place** | Its tongs clap shut on the player, lift them before its crucible, and it pours. Death: "was cast in place by" | Its verb: quench it (cold water on white-hot iron). Breaking its left tongs frees too. |
@@ -116,10 +116,12 @@ Fall uses no hold at all, because its verb is being elsewhere in time.
 - `BossFinishers`: every built boss's finisher as data (name, ring, timings, clips, grip, gripping part).
   A new boss gets its finisher with one row there and one `finisher().free()` call where its verb lands; a boss
   with a stand-down of its own overrides `FrontierBoss.canFinish()` (the Keeper while staggered or planted, the
-  Regent while guttering). The Splinter Matriarch's row is next (#2057), once her fight's files are free.
+  Regent while guttering, the Matriarch with no strand standing or off her web, floor and walls).
 - Death lines: `death.exile_frontier.finisher.<boss>` in `en_us.json`.
 - `BossFinisherGameTest`: a spent player in the ring is gripped and killed; a healthy one is never marked;
-  stepping out, healing and a hard hit each free them.
-- The built four use their existing clips (the Ring's toll; the Keeper's tong clap and pour; the Regent's stoke call
-  and maul slam; the Orrery's gust windup and lightning call). Bespoke finisher clips, choreographed and with effects
+  stepping out, healing, a hard hit, the gripping part and the verb each free them. `MatriarchGameTest`: from her
+  web she grips a spent player under her, and a peg of another strand snapping lets go.
+- The built five use their existing clips (the Ring's toll; the Keeper's tong clap and pour; the Regent's stoke call
+  and maul slam; the Orrery's gust windup and lightning call; the Matriarch's web shot and bite), and each lands in
+  its own particles (`boss_particles/<boss>.json`). Bespoke finisher clips, choreographed and with effects
   like every other move, are the next step for each (#2056).

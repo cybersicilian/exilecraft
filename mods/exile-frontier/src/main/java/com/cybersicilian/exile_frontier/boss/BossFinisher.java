@@ -409,7 +409,7 @@ public final class BossFinisher {
     }
 
     /** Whether {@code p} is pinned by a hold, for tests. */
-    static boolean pinned(ServerPlayer p) {
+    public static boolean pinned(ServerPlayer p) {
         AttributeInstance gravity = p.getAttribute(Attributes.GRAVITY);
         return gravity != null && gravity.hasModifier(HELD);
     }
