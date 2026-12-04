@@ -1,8 +1,7 @@
 package com.cybersicilian.exile_frontier.boss.matriarch;
 
+import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
-import net.minecraft.core.particles.BlockParticleOption;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -18,7 +17,6 @@ import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import software.bernie.geckolib.animatable.GeoEntity;
@@ -37,6 +35,8 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * the hatch clip bursts the sac at 0.7 s, so the brood comes out {@link #BURST} ticks into it.
  */
 public class EggSac extends Entity implements GeoEntity {
+    /** Her own particles (boss_particles/splinter_matriarch.json). */
+    private static final BossParticles.Set FX = BossParticles.of("splinter_matriarch");
     /** Ticks from laying to the hatch clip; the brood leaves {@link #BURST} ticks into it, and the sac is gone at 20. */
     static final int HATCH = 100, BURST = 14, GONE = 20;
     /** Hits that pop it. */
@@ -133,9 +133,9 @@ public class EggSac extends Entity implements GeoEntity {
     }
 
     private void burst(ServerLevel level, net.minecraft.sounds.SoundEvent sound) {
-        level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.PURPLE_STAINED_GLASS.defaultBlockState()),
+        level.sendParticles(FX.get("silk"),
                 getX(), getY() + 0.3, getZ(), 16, 0.2, 0.2, 0.2, 0.1);
-        level.sendParticles(ParticleTypes.ITEM_SLIME, getX(), getY() + 0.3, getZ(), 10, 0.2, 0.2, 0.2, 0.05);
+        level.sendParticles(FX.get("gel"), getX(), getY() + 0.3, getZ(), 10, 0.2, 0.2, 0.2, 0.05);
         level.playSound(null, getX(), getY(), getZ(), sound, SoundSource.HOSTILE, 1.5F, 0.8F);
     }
 

@@ -2,13 +2,12 @@ package com.cybersicilian.exile_frontier.boss.matriarch;
 
 import com.cybersicilian.exile_frontier.boss.GroundTell;
 import com.cybersicilian.exile_frontier.boss.Resonance;
+import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
 import com.cybersicilian.exile_frontier.boss.parts.BodyTurn;
 import com.cybersicilian.exile_frontier.boss.parts.BossParts;
 import com.cybersicilian.exile_frontier.boss.parts.PartedBoss;
 import com.cybersicilian.exile_frontier.foundry.FoundryData;
 import net.minecraft.core.Direction;
-import net.minecraft.core.particles.BlockParticleOption;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -31,7 +30,6 @@ import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
@@ -65,6 +63,8 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * whatever walls rays from her find, and onto crystal posts where none are near.
  */
 public class SplinterMatriarchEntity extends PartedBoss implements GeoEntity, BodyTurn {
+    /** Her own particles (boss_particles/splinter_matriarch.json). */
+    private static final BossParticles.Set FX = BossParticles.of("splinter_matriarch");
     public static final String FLAG = "boss/splinter_matriarch";
     /** Her entity hangs this far under the point she grips (the hang clip lifts her feet up to it). */
     static final double HANG = 3.0;
@@ -297,7 +297,7 @@ public class SplinterMatriarchEntity extends PartedBoss implements GeoEntity, Bo
         if (timer >= STRING_AT && (timer - STRING_AT) % STRING_EVERY == 0 && web.string(level, i, this)) {
             MatriarchWeb.Strand s = web.strand(i);
             level.playSound(null, s.low.x, s.low.y, s.low.z, SoundEvents.TRIPWIRE_ATTACH, SoundSource.HOSTILE, 3.0F, 0.7F);
-            MatriarchRider.dust(level, s, ParticleTypes.END_ROD, 1);
+            MatriarchRider.dust(level, s, FX.get("glint"), 1);
         }
         if (timer >= ARRIVE_TICKS) climb(level, position().add(0, MatriarchWeb.KNOT_HEIGHT, 0));
     }
@@ -427,7 +427,7 @@ public class SplinterMatriarchEntity extends PartedBoss implements GeoEntity, Bo
     /** A peg of strand {@code i} snapped: the strand falls, and her with it if she is on it. */
     void strandSnapped(int i) {
         if (!(level() instanceof ServerLevel level) || !web.snap(level, i)) return;
-        MatriarchRider.dust(level, web.strand(i), new BlockParticleOption(ParticleTypes.BLOCK, Blocks.AMETHYST_BLOCK.defaultBlockState()), 3);
+        MatriarchRider.dust(level, web.strand(i), FX.get("shard"), 3);
         boolean onIt = rider.strand() == i;
         if (mode == Mode.CLIMB && onIt) {
             climb(level, position());

@@ -1,8 +1,7 @@
 package com.cybersicilian.exile_frontier.boss;
 
+import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
 import com.cybersicilian.exile_frontier.boss.parts.BossPartEntity;
-import net.minecraft.core.particles.BlockParticleOption;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -11,7 +10,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ClipContext;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -30,6 +28,8 @@ import net.minecraft.world.phys.Vec3;
  * is out, and once the maul is broken the Regent has no fist to throw.
  */
 final class RegentPummel {
+    /** The Regent's own particles (boss_particles/slag_regent.json). */
+    private static final BossParticles.Set FX = BossParticles.of("slag_regent");
     static final String CLIP = "pummel";
     /** Ticks from the cue (the clip's frames at 20 a second): aimed, the jabs and the bonk land, the fist is home. */
     static final int AIMED = 18;
@@ -106,7 +106,7 @@ final class RegentPummel {
         regent.windup(JAB_1, () -> strike(level, JAB_1, JAB_SHARE, 0.5, 0.15));
         regent.windup(JAB_2, () -> strike(level, JAB_2, JAB_SHARE, 0.5, 0.15));
         regent.windup(BONK, new GroundLane(new Vec3(from.x, home.y, from.z), new Vec3(to.x, home.y, to.z), HALF_WIDTH + 0.3,
-                ParticleTypes.FLAME), () -> strike(level, BONK, BONK_SHARE, 1.6, 0.5));
+                FX.get("slagfire")), () -> strike(level, BONK, BONK_SHARE, 1.6, 0.5));
         regent.windup(HOME, () -> {}); // it stays planted until the fist is back in its housing
         return true;
     }
@@ -134,9 +134,9 @@ final class RegentPummel {
             }
         }
         boolean bonk = tick == BONK;
-        level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.MAGMA_BLOCK.defaultBlockState()),
+        level.sendParticles(FX.get("clinker"),
                 to.x, to.y, to.z, bonk ? 24 : 10, 0.4, 0.4, 0.4, 0.15);
-        level.sendParticles(bonk ? ParticleTypes.EXPLOSION : ParticleTypes.CRIT, to.x, to.y, to.z, bonk ? 1 : 8, 0.3, 0.3, 0.3, 0.1);
+        level.sendParticles(FX.get(bonk ? "blast" : "spark"), to.x, to.y, to.z, bonk ? 1 : 8, 0.3, 0.3, 0.3, 0.1);
         level.playSound(null, to.x, to.y, to.z, SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, bonk ? 2.0F : 1.2F,
                 bonk ? 1.3F : 1.7F);
     }

@@ -5,10 +5,10 @@ import com.cybersicilian.exile_frontier.boss.BossFinisher.Clips;
 import com.cybersicilian.exile_frontier.boss.BossFinisher.Grip;
 import com.cybersicilian.exile_frontier.boss.BossFinisher.Rung;
 import com.cybersicilian.exile_frontier.boss.BossFinisher.Spec;
+import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.IntStream;
-import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -18,7 +18,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LightningBolt;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
@@ -55,7 +54,7 @@ final class BossFinishers {
                     new Clips("stoke_call", null, 0, "maul_slam", SlagRegentEntity.SLAM_IMPACT, null),
                     List.of("maul"),
                     (level, at) -> {
-                        level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.MAGMA_BLOCK.defaultBlockState()),
+                        level.sendParticles(BossParticles.of("slag_regent").get("clinker"),
                                 at.x, at.y, at.z, 40, 0.8, 0.4, 0.8, 0.15);
                         sound(level, at, SoundEvents.ANVIL_LAND, 2.0F, 0.5F);
                         sound(level, at, SoundEvents.GENERIC_EXPLODE.value(), 1.2F, 0.7F);

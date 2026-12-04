@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_frontier.boss.matriarch;
 
 import com.cybersicilian.exile_frontier.boss.GroundMark;
+import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
 import com.cybersicilian.exile_frontier.boss.matriarch.SplinterMatriarchEntity.Act;
 import com.cybersicilian.exile_frontier.boss.matriarch.SplinterMatriarchEntity.Mode;
 import com.cybersicilian.exile_frontier.boss.parts.BossPartEntity;
@@ -8,8 +9,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.function.BooleanSupplier;
-import net.minecraft.core.particles.DustParticleOptions;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -18,7 +17,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
-import org.joml.Vector3f;
 
 /**
  * The Splinter Matriarch's strikes from wall, floor and web (Ian, 2026-12-03: "a jump attack, be able to lay eggs …
@@ -37,6 +35,8 @@ import org.joml.Vector3f;
  * </ul>
  */
 final class MatriarchStrikes {
+    /** Her own particles (boss_particles/splinter_matriarch.json). */
+    private static final BossParticles.Set FX = BossParticles.of("splinter_matriarch");
     /** Tells, each to its clip's impact frame: the pounce springs at 1.1 s, the spit and the web leave at 1.05 s. */
     static final int POUNCE_TELL = 22, SPIT_TELL = 21, WEB_TELL = 21, LAY_TELL = 20;
     /** The pounce: its ring's radius, reach, damage (about 25% of an on-band player's health) and shove. */
@@ -51,7 +51,6 @@ final class MatriarchStrikes {
     static final int BROOD = 3, SACS = 2, BROOD_CAP = 6;
     /** Globs cross the ground this fast, blocks a tick. */
     private static final double VENOM_SPEED = 1.0, WEB_SPEED = 0.8;
-    private static final DustParticleOptions TELL = new DustParticleOptions(new Vector3f(0.78F, 0.7F, 1.0F), 1.3F);
 
     private final SplinterMatriarchEntity her;
     private final MatriarchWalls walls;
@@ -107,7 +106,7 @@ final class MatriarchStrikes {
         aim(ring);
         her.act(Act.POUNCE);
         tell(SoundEvents.SPIDER_AMBIENT, 0.5F);
-        her.windUp(POUNCE_TELL, new GroundMark(ring, POUNCE_RING, TELL), () -> {
+        her.windUp(POUNCE_TELL, new GroundMark(ring, POUNCE_RING, FX.get("glitter")), () -> {
             Mode from = her.mode();
             if (from != Mode.WALL && from != Mode.FLOOR) return; // knocked off or Dropped during the crouch
             walls.letGo();
@@ -150,7 +149,7 @@ final class MatriarchStrikes {
                 p.hurtMarked = true;
             }
         }
-        level.sendParticles(ParticleTypes.CRIT, ring.x, ring.y + 0.3, ring.z, 14, POUNCE_RING * 0.5, 0.1, POUNCE_RING * 0.5, 0.1);
+        level.sendParticles(FX.get("sliver"), ring.x, ring.y + 0.3, ring.z, 14, POUNCE_RING * 0.5, 0.1, POUNCE_RING * 0.5, 0.1);
         level.playSound(null, ring.x, ring.y, ring.z, SoundEvents.AMETHYST_BLOCK_BREAK, SoundSource.HOSTILE, 3.0F, 0.6F);
     }
 

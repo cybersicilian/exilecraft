@@ -11420,112 +11420,112 @@
    },
    "particle_effects": {
     "0.1000": {
-     "effect": "minecraft:small_flame",
+     "effect": "exile_frontier:slag_regent/cinder",
      "locator": "maul_fissures",
      "pre_effect_script": "v.count = 2; v.spread = 0.25; v.up = 0.02;"
     },
     "0.2000": {
-     "effect": "minecraft:small_flame",
+     "effect": "exile_frontier:slag_regent/cinder",
      "locator": "maul_fissures",
      "pre_effect_script": "v.count = 2; v.spread = 0.25; v.up = 0.02;"
     },
     "0.3000": {
-     "effect": "minecraft:small_flame",
+     "effect": "exile_frontier:slag_regent/cinder",
      "locator": "maul_fissures",
      "pre_effect_script": "v.count = 2; v.spread = 0.25; v.up = 0.02;"
     },
     "0.4000": {
-     "effect": "minecraft:small_flame",
+     "effect": "exile_frontier:slag_regent/cinder",
      "locator": "maul_fissures",
      "pre_effect_script": "v.count = 2; v.spread = 0.25; v.up = 0.02;"
     },
     "0.5000": {
-     "effect": "minecraft:small_flame",
+     "effect": "exile_frontier:slag_regent/cinder",
      "locator": "maul_fissures",
      "pre_effect_script": "v.count = 2; v.spread = 0.25; v.up = 0.02;"
     },
     "0.5001": {
-     "effect": "minecraft:lava",
+     "effect": "exile_frontier:slag_regent/spatter",
      "locator": "maul_fissures",
      "pre_effect_script": "v.count = 1;"
     },
     "0.6000": {
-     "effect": "minecraft:small_flame",
+     "effect": "exile_frontier:slag_regent/cinder",
      "locator": "maul_fissures",
      "pre_effect_script": "v.count = 2; v.spread = 0.25; v.up = 0.02;"
     },
     "0.6500": {
-     "effect": "minecraft:lava",
+     "effect": "exile_frontier:slag_regent/spatter",
      "locator": "maul_fissures",
      "pre_effect_script": "v.count = 1;"
     },
     "0.7000": {
-     "effect": "minecraft:small_flame",
+     "effect": "exile_frontier:slag_regent/cinder",
      "locator": "maul_fissures",
      "pre_effect_script": "v.count = 2; v.spread = 0.25; v.up = 0.02;"
     },
     "0.8000": {
-     "effect": "minecraft:small_flame",
+     "effect": "exile_frontier:slag_regent/cinder",
      "locator": "maul_fissures",
      "pre_effect_script": "v.count = 2; v.spread = 0.25; v.up = 0.02;"
     },
     "0.8001": {
-     "effect": "minecraft:lava",
+     "effect": "exile_frontier:slag_regent/spatter",
      "locator": "maul_fissures",
      "pre_effect_script": "v.count = 1;"
     },
     "0.8400": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "maul_fissures",
      "pre_effect_script": "v.count = 5; v.spread = 0.35;"
     },
     "0.8800": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "maul_fissures",
      "pre_effect_script": "v.count = 5; v.spread = 0.35;"
     },
     "0.9200": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "maul_fissures",
      "pre_effect_script": "v.count = 5; v.spread = 0.35;"
     },
     "0.9500": {
-     "effect": "minecraft:block{block_state:\"minecraft:magma_block\"}",
+     "effect": "exile_frontier:slag_regent/clinker",
      "locator": "maul_fissures",
      "pre_effect_script": "v.count = 32; v.speed = 0.28; v.up = 0.14; v.ring = 1.3; v.ground = 1;"
     },
     "0.9501": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "maul_fissures",
      "pre_effect_script": "v.count = 10; v.speed = 0.06; v.up = 0.03; v.ring = 1.6; v.ground = 1;"
     },
     "0.9502": {
-     "effect": "minecraft:explosion",
+     "effect": "exile_frontier:slag_regent/blast",
      "locator": "maul_fissures",
      "pre_effect_script": "v.count = 1; v.ground = 1;"
     },
     "1.0500": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "maul_fissures",
      "pre_effect_script": "v.count = 2; v.spread = 0.4; v.up = 0.03;"
     },
     "1.1500": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "maul_fissures",
      "pre_effect_script": "v.count = 2; v.spread = 0.4; v.up = 0.03;"
     },
     "1.2500": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "maul_fissures",
      "pre_effect_script": "v.count = 2; v.spread = 0.4; v.up = 0.03;"
     },
     "1.3500": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "maul_fissures",
      "pre_effect_script": "v.count = 2; v.spread = 0.4; v.up = 0.03;"
     },
     "1.4500": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "maul_fissures",
      "pre_effect_script": "v.count = 2; v.spread = 0.4; v.up = 0.03;"
     }
@@ -15606,37 +15606,37 @@
    },
    "particle_effects": {
     "0.6000": {
-     "effect": "minecraft:falling_lava",
+     "effect": "exile_frontier:slag_regent/drip",
      "locator": "right_foot",
      "pre_effect_script": "v.count = 2; v.spread = 0.3; v.oy = -4; v.oz = -2;"
     },
     "0.7000": {
-     "effect": "minecraft:falling_lava",
+     "effect": "exile_frontier:slag_regent/drip",
      "locator": "right_foot",
      "pre_effect_script": "v.count = 2; v.spread = 0.3; v.oy = -4; v.oz = -2;"
     },
     "0.8000": {
-     "effect": "minecraft:falling_lava",
+     "effect": "exile_frontier:slag_regent/drip",
      "locator": "right_foot",
      "pre_effect_script": "v.count = 2; v.spread = 0.3; v.oy = -4; v.oz = -2;"
     },
     "0.9000": {
-     "effect": "minecraft:falling_lava",
+     "effect": "exile_frontier:slag_regent/drip",
      "locator": "right_foot",
      "pre_effect_script": "v.count = 2; v.spread = 0.3; v.oy = -4; v.oz = -2;"
     },
     "1.0000": {
-     "effect": "minecraft:block{block_state:\"minecraft:magma_block\"}",
+     "effect": "exile_frontier:slag_regent/clinker",
      "locator": "right_foot",
      "pre_effect_script": "v.count = 24; v.speed = 0.22; v.up = 0.1; v.ring = 1; v.ground = 1; v.oy = -4; v.oz = -2;"
     },
     "1.0001": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "right_foot",
      "pre_effect_script": "v.count = 8; v.speed = 0.05; v.ring = 1.4; v.ground = 1; v.oy = -4; v.oz = -2;"
     },
     "1.0002": {
-     "effect": "minecraft:lava",
+     "effect": "exile_frontier:slag_regent/spatter",
      "locator": "right_foot",
      "pre_effect_script": "v.count = 4; v.spread = 0.4; v.ground = 1; v.oy = -4; v.oz = -2;"
     }
@@ -18574,122 +18574,122 @@
    },
    "particle_effects": {
     "0.0000": {
-     "effect": "minecraft:falling_lava",
+     "effect": "exile_frontier:slag_regent/drip",
      "locator": "slag_drip_1",
      "pre_effect_script": "v.count = 1; v.ox = -0.5; v.oy = -4; v.oz = -5.5;"
     },
     "0.0001": {
-     "effect": "minecraft:falling_lava",
+     "effect": "exile_frontier:slag_regent/drip",
      "locator": "slag_drip_2",
      "pre_effect_script": "v.count = 1; v.ox = 0.5; v.oy = -2; v.oz = 3.5;"
     },
     "0.1000": {
-     "effect": "minecraft:falling_lava",
+     "effect": "exile_frontier:slag_regent/drip",
      "locator": "slag_drip_1",
      "pre_effect_script": "v.count = 1; v.ox = -0.5; v.oy = -4; v.oz = -5.5;"
     },
     "0.1001": {
-     "effect": "minecraft:falling_lava",
+     "effect": "exile_frontier:slag_regent/drip",
      "locator": "slag_drip_2",
      "pre_effect_script": "v.count = 1; v.ox = 0.5; v.oy = -2; v.oz = 3.5;"
     },
     "0.2000": {
-     "effect": "minecraft:falling_lava",
+     "effect": "exile_frontier:slag_regent/drip",
      "locator": "slag_drip_1",
      "pre_effect_script": "v.count = 1; v.ox = -0.5; v.oy = -4; v.oz = -5.5;"
     },
     "0.2001": {
-     "effect": "minecraft:falling_lava",
+     "effect": "exile_frontier:slag_regent/drip",
      "locator": "slag_drip_2",
      "pre_effect_script": "v.count = 1; v.ox = 0.5; v.oy = -2; v.oz = 3.5;"
     },
     "0.3000": {
-     "effect": "minecraft:falling_lava",
+     "effect": "exile_frontier:slag_regent/drip",
      "locator": "slag_drip_1",
      "pre_effect_script": "v.count = 1; v.ox = -0.5; v.oy = -4; v.oz = -5.5;"
     },
     "0.3001": {
-     "effect": "minecraft:falling_lava",
+     "effect": "exile_frontier:slag_regent/drip",
      "locator": "slag_drip_2",
      "pre_effect_script": "v.count = 1; v.ox = 0.5; v.oy = -2; v.oz = 3.5;"
     },
     "0.4000": {
-     "effect": "minecraft:falling_lava",
+     "effect": "exile_frontier:slag_regent/drip",
      "locator": "slag_drip_1",
      "pre_effect_script": "v.count = 1; v.ox = -0.5; v.oy = -4; v.oz = -5.5;"
     },
     "0.4001": {
-     "effect": "minecraft:falling_lava",
+     "effect": "exile_frontier:slag_regent/drip",
      "locator": "slag_drip_2",
      "pre_effect_script": "v.count = 1; v.ox = 0.5; v.oy = -2; v.oz = 3.5;"
     },
     "0.5000": {
-     "effect": "minecraft:falling_lava",
+     "effect": "exile_frontier:slag_regent/drip",
      "locator": "slag_drip_1",
      "pre_effect_script": "v.count = 1; v.ox = -0.5; v.oy = -4; v.oz = -5.5;"
     },
     "0.5001": {
-     "effect": "minecraft:falling_lava",
+     "effect": "exile_frontier:slag_regent/drip",
      "locator": "slag_drip_2",
      "pre_effect_script": "v.count = 1; v.ox = 0.5; v.oy = -2; v.oz = 3.5;"
     },
     "0.6000": {
-     "effect": "minecraft:lava",
+     "effect": "exile_frontier:slag_regent/spatter",
      "locator": "slag_surface",
      "pre_effect_script": "v.count = 10; v.spread = 0.3; v.speed = 0.2; v.oy = 0.5; v.dy = 1;"
     },
     "0.6001": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "slag_surface",
      "pre_effect_script": "v.count = 12; v.spread = 0.35; v.speed = 0.15; v.oy = 0.5; v.dy = 1;"
     },
     "0.7000": {
-     "effect": "minecraft:falling_lava",
+     "effect": "exile_frontier:slag_regent/drip",
      "locator": "slag_drip_1",
      "pre_effect_script": "v.count = 1; v.ox = -0.5; v.oy = -4; v.oz = -5.5;"
     },
     "0.7001": {
-     "effect": "minecraft:falling_lava",
+     "effect": "exile_frontier:slag_regent/drip",
      "locator": "slag_drip_2",
      "pre_effect_script": "v.count = 1; v.ox = 0.5; v.oy = -2; v.oz = 3.5;"
     },
     "0.8000": {
-     "effect": "minecraft:falling_lava",
+     "effect": "exile_frontier:slag_regent/drip",
      "locator": "slag_drip_1",
      "pre_effect_script": "v.count = 1; v.ox = -0.5; v.oy = -4; v.oz = -5.5;"
     },
     "0.8001": {
-     "effect": "minecraft:falling_lava",
+     "effect": "exile_frontier:slag_regent/drip",
      "locator": "slag_drip_2",
      "pre_effect_script": "v.count = 1; v.ox = 0.5; v.oy = -2; v.oz = 3.5;"
     },
     "0.9000": {
-     "effect": "minecraft:falling_lava",
+     "effect": "exile_frontier:slag_regent/drip",
      "locator": "slag_drip_1",
      "pre_effect_script": "v.count = 1; v.ox = -0.5; v.oy = -4; v.oz = -5.5;"
     },
     "0.9001": {
-     "effect": "minecraft:falling_lava",
+     "effect": "exile_frontier:slag_regent/drip",
      "locator": "slag_drip_2",
      "pre_effect_script": "v.count = 1; v.ox = 0.5; v.oy = -2; v.oz = 3.5;"
     },
     "1.0000": {
-     "effect": "minecraft:falling_lava",
+     "effect": "exile_frontier:slag_regent/drip",
      "locator": "slag_drip_1",
      "pre_effect_script": "v.count = 1; v.ox = -0.5; v.oy = -4; v.oz = -5.5;"
     },
     "1.0001": {
-     "effect": "minecraft:falling_lava",
+     "effect": "exile_frontier:slag_regent/drip",
      "locator": "slag_drip_2",
      "pre_effect_script": "v.count = 1; v.ox = 0.5; v.oy = -2; v.oz = 3.5;"
     },
     "1.1000": {
-     "effect": "minecraft:falling_lava",
+     "effect": "exile_frontier:slag_regent/drip",
      "locator": "slag_drip_1",
      "pre_effect_script": "v.count = 1; v.ox = -0.5; v.oy = -4; v.oz = -5.5;"
     },
     "1.1001": {
-     "effect": "minecraft:falling_lava",
+     "effect": "exile_frontier:slag_regent/drip",
      "locator": "slag_drip_2",
      "pre_effect_script": "v.count = 1; v.ox = 0.5; v.oy = -2; v.oz = 3.5;"
     }
@@ -21575,147 +21575,147 @@
    },
    "particle_effects": {
     "0.8000": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "firebox",
      "pre_effect_script": "v.count = 6; v.spread = 0.4; v.speed = 0.08; v.oz = -1.5; v.dy = 0.3; v.dz = -1;"
     },
     "0.9000": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "firebox",
      "pre_effect_script": "v.count = 6; v.spread = 0.4; v.speed = 0.08; v.oz = -1.5; v.dy = 0.3; v.dz = -1;"
     },
     "1.0000": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "firebox",
      "pre_effect_script": "v.count = 6; v.spread = 0.4; v.speed = 0.08; v.oz = -1.5; v.dy = 0.3; v.dz = -1;"
     },
     "1.0001": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "flue_1",
      "pre_effect_script": "v.count = 4; v.spread = 0.15; v.speed = 0.05; v.up = 0.18; v.oy = 18;"
     },
     "1.0002": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "flue_2",
      "pre_effect_script": "v.count = 4; v.spread = 0.15; v.speed = 0.05; v.up = 0.18; v.oy = 18;"
     },
     "1.0003": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "flue_3",
      "pre_effect_script": "v.count = 4; v.spread = 0.15; v.speed = 0.05; v.up = 0.18; v.oy = 13;"
     },
     "1.0004": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "flue_4",
      "pre_effect_script": "v.count = 4; v.spread = 0.15; v.speed = 0.05; v.up = 0.18; v.oy = 13;"
     },
     "1.0005": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "flue_centre",
      "pre_effect_script": "v.count = 4; v.spread = 0.15; v.speed = 0.05; v.up = 0.18; v.oy = 24;"
     },
     "1.0006": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "tuyere_left_1_heat",
      "pre_effect_script": "v.count = 3; v.spread = 0.1; v.speed = 0.06; v.oz = -2;"
     },
     "1.0007": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "tuyere_left_2_heat",
      "pre_effect_script": "v.count = 3; v.spread = 0.1; v.speed = 0.06; v.oz = -2;"
     },
     "1.0008": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "tuyere_right_1_heat",
      "pre_effect_script": "v.count = 3; v.spread = 0.1; v.speed = 0.06; v.oz = -2;"
     },
     "1.0009": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "tuyere_right_2_heat",
      "pre_effect_script": "v.count = 3; v.spread = 0.1; v.speed = 0.06; v.oz = -2;"
     },
     "1.1000": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "firebox",
      "pre_effect_script": "v.count = 6; v.spread = 0.4; v.speed = 0.08; v.oz = -1.5; v.dy = 0.3; v.dz = -1;"
     },
     "1.1001": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_1",
      "pre_effect_script": "v.count = 1; v.up = 0.08; v.oy = 18;"
     },
     "1.1002": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_2",
      "pre_effect_script": "v.count = 1; v.up = 0.08; v.oy = 18;"
     },
     "1.1003": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_3",
      "pre_effect_script": "v.count = 1; v.up = 0.08; v.oy = 13;"
     },
     "1.1004": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_4",
      "pre_effect_script": "v.count = 1; v.up = 0.08; v.oy = 13;"
     },
     "1.1005": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_centre",
      "pre_effect_script": "v.count = 1; v.up = 0.08; v.oy = 24;"
     },
     "1.2000": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "firebox",
      "pre_effect_script": "v.count = 6; v.spread = 0.4; v.speed = 0.08; v.oz = -1.5; v.dy = 0.3; v.dz = -1;"
     },
     "1.2500": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_1",
      "pre_effect_script": "v.count = 1; v.up = 0.08; v.oy = 18;"
     },
     "1.2501": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_2",
      "pre_effect_script": "v.count = 1; v.up = 0.08; v.oy = 18;"
     },
     "1.2502": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_3",
      "pre_effect_script": "v.count = 1; v.up = 0.08; v.oy = 13;"
     },
     "1.2503": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_4",
      "pre_effect_script": "v.count = 1; v.up = 0.08; v.oy = 13;"
     },
     "1.2504": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_centre",
      "pre_effect_script": "v.count = 1; v.up = 0.08; v.oy = 24;"
     },
     "1.4000": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_1",
      "pre_effect_script": "v.count = 1; v.up = 0.08; v.oy = 18;"
     },
     "1.4001": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_2",
      "pre_effect_script": "v.count = 1; v.up = 0.08; v.oy = 18;"
     },
     "1.4002": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_3",
      "pre_effect_script": "v.count = 1; v.up = 0.08; v.oy = 13;"
     },
     "1.4003": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_4",
      "pre_effect_script": "v.count = 1; v.up = 0.08; v.oy = 13;"
     },
     "1.4004": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_centre",
      "pre_effect_script": "v.count = 1; v.up = 0.08; v.oy = 24;"
     }
@@ -34971,347 +34971,347 @@
    },
    "particle_effects": {
     "0.3000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "flue_1",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.04; v.oy = 18;"
     },
     "0.3001": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "flue_2",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.04; v.oy = 18;"
     },
     "0.3002": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "flue_3",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.04; v.oy = 13;"
     },
     "0.3003": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "flue_4",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.04; v.oy = 13;"
     },
     "0.3004": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "flue_centre",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.04; v.oy = 24;"
     },
     "0.5000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "firebox",
      "pre_effect_script": "v.count = 2; v.spread = 0.3; v.speed = 0.03; v.oz = -1.5; v.dy = 0.5; v.dz = -1;"
     },
     "0.7000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "flue_1",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.04; v.oy = 18;"
     },
     "0.7001": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "flue_2",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.04; v.oy = 18;"
     },
     "0.7002": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "flue_3",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.04; v.oy = 13;"
     },
     "0.7003": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "flue_4",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.04; v.oy = 13;"
     },
     "0.7004": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "flue_centre",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.04; v.oy = 24;"
     },
     "1.0000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "firebox",
      "pre_effect_script": "v.count = 2; v.spread = 0.3; v.speed = 0.03; v.oz = -1.5; v.dy = 0.5; v.dz = -1;"
     },
     "1.1000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "flue_1",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.04; v.oy = 18;"
     },
     "1.1001": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "flue_2",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.04; v.oy = 18;"
     },
     "1.1002": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "flue_3",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.04; v.oy = 13;"
     },
     "1.1003": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "flue_4",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.04; v.oy = 13;"
     },
     "1.1004": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "flue_centre",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.04; v.oy = 24;"
     },
     "1.5000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "flue_1",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.04; v.oy = 18;"
     },
     "1.5001": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "flue_2",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.04; v.oy = 18;"
     },
     "1.5002": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "flue_3",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.04; v.oy = 13;"
     },
     "1.5003": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "flue_4",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.04; v.oy = 13;"
     },
     "1.5004": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "flue_centre",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.04; v.oy = 24;"
     },
     "1.5005": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "firebox",
      "pre_effect_script": "v.count = 2; v.spread = 0.3; v.speed = 0.03; v.oz = -1.5; v.dy = 0.5; v.dz = -1;"
     },
     "1.9000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "flue_1",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.04; v.oy = 18;"
     },
     "1.9001": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "flue_2",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.04; v.oy = 18;"
     },
     "1.9002": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "flue_3",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.04; v.oy = 13;"
     },
     "1.9003": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "flue_4",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.04; v.oy = 13;"
     },
     "1.9004": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "flue_centre",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.04; v.oy = 24;"
     },
     "2.0000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "firebox",
      "pre_effect_script": "v.count = 2; v.spread = 0.3; v.speed = 0.03; v.oz = -1.5; v.dy = 0.5; v.dz = -1;"
     },
     "2.3000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "flue_1",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.04; v.oy = 18;"
     },
     "2.3001": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "flue_2",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.04; v.oy = 18;"
     },
     "2.3002": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "flue_3",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.04; v.oy = 13;"
     },
     "2.3003": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "flue_4",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.04; v.oy = 13;"
     },
     "2.3004": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "flue_centre",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.04; v.oy = 24;"
     },
     "2.5000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "firebox",
      "pre_effect_script": "v.count = 2; v.spread = 0.3; v.speed = 0.03; v.oz = -1.5; v.dy = 0.5; v.dz = -1;"
     },
     "2.7000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "flue_1",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.04; v.oy = 18;"
     },
     "2.7001": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "flue_2",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.04; v.oy = 18;"
     },
     "2.7002": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "flue_3",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.04; v.oy = 13;"
     },
     "2.7003": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "flue_4",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.04; v.oy = 13;"
     },
     "2.7004": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "flue_centre",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.04; v.oy = 24;"
     },
     "3.0000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "firebox",
      "pre_effect_script": "v.count = 2; v.spread = 0.3; v.speed = 0.03; v.oz = -1.5; v.dy = 0.5; v.dz = -1;"
     },
     "3.1000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "flue_1",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.04; v.oy = 18;"
     },
     "3.1001": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "flue_2",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.04; v.oy = 18;"
     },
     "3.1002": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "flue_3",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.04; v.oy = 13;"
     },
     "3.1003": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "flue_4",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.04; v.oy = 13;"
     },
     "3.1004": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "flue_centre",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.04; v.oy = 24;"
     },
     "3.5000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "flue_1",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.04; v.oy = 18;"
     },
     "3.5001": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "flue_2",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.04; v.oy = 18;"
     },
     "3.5002": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "flue_3",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.04; v.oy = 13;"
     },
     "3.5003": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "flue_4",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.04; v.oy = 13;"
     },
     "3.5004": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "flue_centre",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.04; v.oy = 24;"
     },
     "3.5005": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "firebox",
      "pre_effect_script": "v.count = 2; v.spread = 0.3; v.speed = 0.03; v.oz = -1.5; v.dy = 0.5; v.dz = -1;"
     },
     "3.9000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "flue_1",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.04; v.oy = 18;"
     },
     "3.9001": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "flue_2",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.04; v.oy = 18;"
     },
     "3.9002": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "flue_3",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.04; v.oy = 13;"
     },
     "3.9003": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "flue_4",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.04; v.oy = 13;"
     },
     "3.9004": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "flue_centre",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.04; v.oy = 24;"
     },
     "4.0000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "firebox",
      "pre_effect_script": "v.count = 2; v.spread = 0.3; v.speed = 0.03; v.oz = -1.5; v.dy = 0.5; v.dz = -1;"
     },
     "4.3000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "flue_1",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.04; v.oy = 18;"
     },
     "4.3001": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "flue_2",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.04; v.oy = 18;"
     },
     "4.3002": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "flue_3",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.04; v.oy = 13;"
     },
     "4.3003": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "flue_4",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.04; v.oy = 13;"
     },
     "4.3004": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "flue_centre",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.04; v.oy = 24;"
     },
     "4.6000": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "flue_1",
      "pre_effect_script": "v.count = 3; v.spread = 0.1; v.up = 0.12; v.oy = 18;"
     },
     "4.6001": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "flue_2",
      "pre_effect_script": "v.count = 3; v.spread = 0.1; v.up = 0.12; v.oy = 18;"
     },
     "4.6002": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "flue_3",
      "pre_effect_script": "v.count = 3; v.spread = 0.1; v.up = 0.12; v.oy = 13;"
     },
     "4.6003": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "flue_4",
      "pre_effect_script": "v.count = 3; v.spread = 0.1; v.up = 0.12; v.oy = 13;"
     },
     "4.6004": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "flue_centre",
      "pre_effect_script": "v.count = 3; v.spread = 0.1; v.up = 0.12; v.oy = 24;"
     },
     "4.6005": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "firebox",
      "pre_effect_script": "v.count = 6; v.spread = 0.4; v.speed = 0.08; v.oz = -1.5; v.dy = 0.3; v.dz = -1;"
     }
@@ -42439,222 +42439,222 @@
    },
    "particle_effects": {
     "0.2000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "firebox",
      "pre_effect_script": "v.count = 6; v.speed = -0.08; v.ring = 1.6; v.oz = -1.5;"
     },
     "0.3500": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "firebox",
      "pre_effect_script": "v.count = 6; v.speed = -0.08; v.ring = 1.6; v.oz = -1.5;"
     },
     "0.5000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "firebox",
      "pre_effect_script": "v.count = 6; v.speed = -0.08; v.ring = 1.6; v.oz = -1.5;"
     },
     "0.6500": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "firebox",
      "pre_effect_script": "v.count = 6; v.speed = -0.08; v.ring = 1.6; v.oz = -1.5;"
     },
     "0.8000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "firebox",
      "pre_effect_script": "v.count = 6; v.speed = -0.08; v.ring = 1.6; v.oz = -1.5;"
     },
     "0.9500": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "firebox",
      "pre_effect_script": "v.count = 6; v.speed = -0.08; v.ring = 1.6; v.oz = -1.5;"
     },
     "1.0000": {
-     "effect": "minecraft:small_flame",
+     "effect": "exile_frontier:slag_regent/cinder",
      "locator": "firebox",
      "pre_effect_script": "v.count = 3; v.spread = 0.3; v.oz = -1.5;"
     },
     "1.1000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "firebox",
      "pre_effect_script": "v.count = 6; v.speed = -0.08; v.ring = 1.6; v.oz = -1.5;"
     },
     "1.2000": {
-     "effect": "minecraft:small_flame",
+     "effect": "exile_frontier:slag_regent/cinder",
      "locator": "firebox",
      "pre_effect_script": "v.count = 3; v.spread = 0.3; v.oz = -1.5;"
     },
     "1.2500": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "firebox",
      "pre_effect_script": "v.count = 6; v.speed = -0.08; v.ring = 1.6; v.oz = -1.5;"
     },
     "1.4000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "firebox",
      "pre_effect_script": "v.count = 6; v.speed = -0.08; v.ring = 1.6; v.oz = -1.5;"
     },
     "1.4001": {
-     "effect": "minecraft:small_flame",
+     "effect": "exile_frontier:slag_regent/cinder",
      "locator": "firebox",
      "pre_effect_script": "v.count = 3; v.spread = 0.3; v.oz = -1.5;"
     },
     "1.5500": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "firebox",
      "pre_effect_script": "v.count = 6; v.speed = -0.08; v.ring = 1.6; v.oz = -1.5;"
     },
     "1.6000": {
-     "effect": "minecraft:small_flame",
+     "effect": "exile_frontier:slag_regent/cinder",
      "locator": "firebox",
      "pre_effect_script": "v.count = 3; v.spread = 0.3; v.oz = -1.5;"
     },
     "1.7000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "firebox",
      "pre_effect_script": "v.count = 6; v.speed = -0.08; v.ring = 1.6; v.oz = -1.5;"
     },
     "1.8000": {
-     "effect": "minecraft:small_flame",
+     "effect": "exile_frontier:slag_regent/cinder",
      "locator": "firebox",
      "pre_effect_script": "v.count = 3; v.spread = 0.3; v.oz = -1.5;"
     },
     "2.0000": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "firebox",
      "pre_effect_script": "v.count = 30; v.spread = 0.3; v.speed = 0.35; v.oz = -1.5; v.dy = 0.15; v.dz = -1;"
     },
     "2.0001": {
-     "effect": "minecraft:lava",
+     "effect": "exile_frontier:slag_regent/spatter",
      "locator": "firebox",
      "pre_effect_script": "v.count = 6; v.spread = 0.4; v.speed = 0.2; v.oz = -1.5; v.dy = 0.3; v.dz = -1;"
     },
     "2.0002": {
-     "effect": "minecraft:explosion",
+     "effect": "exile_frontier:slag_regent/blast",
      "locator": "firebox",
      "pre_effect_script": "v.count = 1; v.oz = -1.5;"
     },
     "2.0003": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "flue_1",
      "pre_effect_script": "v.count = 6; v.spread = 0.1; v.up = 0.3; v.oy = 18;"
     },
     "2.0004": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "flue_2",
      "pre_effect_script": "v.count = 6; v.spread = 0.1; v.up = 0.3; v.oy = 18;"
     },
     "2.0005": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "flue_3",
      "pre_effect_script": "v.count = 6; v.spread = 0.1; v.up = 0.3; v.oy = 13;"
     },
     "2.0006": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "flue_4",
      "pre_effect_script": "v.count = 6; v.spread = 0.1; v.up = 0.3; v.oy = 13;"
     },
     "2.0007": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "flue_centre",
      "pre_effect_script": "v.count = 6; v.spread = 0.1; v.up = 0.3; v.oy = 24;"
     },
     "2.2000": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_1",
      "pre_effect_script": "v.count = 1; v.up = 0.08; v.oy = 18;"
     },
     "2.2001": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_2",
      "pre_effect_script": "v.count = 1; v.up = 0.08; v.oy = 18;"
     },
     "2.2002": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_3",
      "pre_effect_script": "v.count = 1; v.up = 0.08; v.oy = 13;"
     },
     "2.2003": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_4",
      "pre_effect_script": "v.count = 1; v.up = 0.08; v.oy = 13;"
     },
     "2.2004": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_centre",
      "pre_effect_script": "v.count = 1; v.up = 0.08; v.oy = 24;"
     },
     "2.4000": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_1",
      "pre_effect_script": "v.count = 1; v.up = 0.08; v.oy = 18;"
     },
     "2.4001": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_2",
      "pre_effect_script": "v.count = 1; v.up = 0.08; v.oy = 18;"
     },
     "2.4002": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_3",
      "pre_effect_script": "v.count = 1; v.up = 0.08; v.oy = 13;"
     },
     "2.4003": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_4",
      "pre_effect_script": "v.count = 1; v.up = 0.08; v.oy = 13;"
     },
     "2.4004": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_centre",
      "pre_effect_script": "v.count = 1; v.up = 0.08; v.oy = 24;"
     },
     "2.6000": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_1",
      "pre_effect_script": "v.count = 1; v.up = 0.08; v.oy = 18;"
     },
     "2.6001": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_2",
      "pre_effect_script": "v.count = 1; v.up = 0.08; v.oy = 18;"
     },
     "2.6002": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_3",
      "pre_effect_script": "v.count = 1; v.up = 0.08; v.oy = 13;"
     },
     "2.6003": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_4",
      "pre_effect_script": "v.count = 1; v.up = 0.08; v.oy = 13;"
     },
     "2.6004": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_centre",
      "pre_effect_script": "v.count = 1; v.up = 0.08; v.oy = 24;"
     },
     "2.8000": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_1",
      "pre_effect_script": "v.count = 1; v.up = 0.08; v.oy = 18;"
     },
     "2.8001": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_2",
      "pre_effect_script": "v.count = 1; v.up = 0.08; v.oy = 18;"
     },
     "2.8002": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_3",
      "pre_effect_script": "v.count = 1; v.up = 0.08; v.oy = 13;"
     },
     "2.8003": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_4",
      "pre_effect_script": "v.count = 1; v.up = 0.08; v.oy = 13;"
     },
     "2.8004": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_centre",
      "pre_effect_script": "v.count = 1; v.up = 0.08; v.oy = 24;"
     }
@@ -44256,17 +44256,17 @@
    },
    "particle_effects": {
     "0.3500": {
-     "effect": "minecraft:lava",
+     "effect": "exile_frontier:slag_regent/spatter",
      "locator": "core",
      "pre_effect_script": "v.count = 8; v.spread = 0.5; v.speed = 0.15; v.oz = -1.5; v.dy = 0.4; v.dz = -1;"
     },
     "0.3501": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "torso",
      "pre_effect_script": "v.count = 16; v.spread = 1; v.speed = 0.05; v.oy = 14;"
     },
     "0.3502": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "torso",
      "pre_effect_script": "v.count = 8; v.spread = 1; v.up = 0.05; v.oy = 14;"
     }
@@ -63563,407 +63563,407 @@
    },
    "particle_effects": {
     "0.0000": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_1",
      "pre_effect_script": "v.count = 1; v.up = 0.06; v.oy = 18;"
     },
     "0.0001": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_2",
      "pre_effect_script": "v.count = 1; v.up = 0.06; v.oy = 18;"
     },
     "0.0002": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_3",
      "pre_effect_script": "v.count = 1; v.up = 0.06; v.oy = 13;"
     },
     "0.0003": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_4",
      "pre_effect_script": "v.count = 1; v.up = 0.06; v.oy = 13;"
     },
     "0.0004": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_centre",
      "pre_effect_script": "v.count = 1; v.up = 0.06; v.oy = 24;"
     },
     "0.2206": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_1",
      "pre_effect_script": "v.count = 1; v.up = 0.06; v.oy = 18;"
     },
     "0.2207": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_2",
      "pre_effect_script": "v.count = 1; v.up = 0.06; v.oy = 18;"
     },
     "0.2208": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_3",
      "pre_effect_script": "v.count = 1; v.up = 0.06; v.oy = 13;"
     },
     "0.2209": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_4",
      "pre_effect_script": "v.count = 1; v.up = 0.06; v.oy = 13;"
     },
     "0.2210": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_centre",
      "pre_effect_script": "v.count = 1; v.up = 0.06; v.oy = 24;"
     },
     "0.4412": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_1",
      "pre_effect_script": "v.count = 1; v.up = 0.06; v.oy = 18;"
     },
     "0.4413": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_2",
      "pre_effect_script": "v.count = 1; v.up = 0.06; v.oy = 18;"
     },
     "0.4414": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_3",
      "pre_effect_script": "v.count = 1; v.up = 0.06; v.oy = 13;"
     },
     "0.4415": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_4",
      "pre_effect_script": "v.count = 1; v.up = 0.06; v.oy = 13;"
     },
     "0.4416": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_centre",
      "pre_effect_script": "v.count = 1; v.up = 0.06; v.oy = 24;"
     },
     "0.6618": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_1",
      "pre_effect_script": "v.count = 1; v.up = 0.06; v.oy = 18;"
     },
     "0.6619": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_2",
      "pre_effect_script": "v.count = 1; v.up = 0.06; v.oy = 18;"
     },
     "0.6620": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_3",
      "pre_effect_script": "v.count = 1; v.up = 0.06; v.oy = 13;"
     },
     "0.6621": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_4",
      "pre_effect_script": "v.count = 1; v.up = 0.06; v.oy = 13;"
     },
     "0.6622": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_centre",
      "pre_effect_script": "v.count = 1; v.up = 0.06; v.oy = 24;"
     },
     "0.8824": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_1",
      "pre_effect_script": "v.count = 1; v.up = 0.06; v.oy = 18;"
     },
     "0.8825": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_2",
      "pre_effect_script": "v.count = 1; v.up = 0.06; v.oy = 18;"
     },
     "0.8826": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_3",
      "pre_effect_script": "v.count = 1; v.up = 0.06; v.oy = 13;"
     },
     "0.8827": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_4",
      "pre_effect_script": "v.count = 1; v.up = 0.06; v.oy = 13;"
     },
     "0.8828": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_centre",
      "pre_effect_script": "v.count = 1; v.up = 0.06; v.oy = 24;"
     },
     "1.1029": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_1",
      "pre_effect_script": "v.count = 1; v.up = 0.06; v.oy = 18;"
     },
     "1.1030": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_2",
      "pre_effect_script": "v.count = 1; v.up = 0.06; v.oy = 18;"
     },
     "1.1031": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_3",
      "pre_effect_script": "v.count = 1; v.up = 0.06; v.oy = 13;"
     },
     "1.1032": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_4",
      "pre_effect_script": "v.count = 1; v.up = 0.06; v.oy = 13;"
     },
     "1.1033": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_centre",
      "pre_effect_script": "v.count = 1; v.up = 0.06; v.oy = 24;"
     },
     "1.3235": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_1",
      "pre_effect_script": "v.count = 1; v.up = 0.06; v.oy = 18;"
     },
     "1.3236": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_2",
      "pre_effect_script": "v.count = 1; v.up = 0.06; v.oy = 18;"
     },
     "1.3237": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_3",
      "pre_effect_script": "v.count = 1; v.up = 0.06; v.oy = 13;"
     },
     "1.3238": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_4",
      "pre_effect_script": "v.count = 1; v.up = 0.06; v.oy = 13;"
     },
     "1.3239": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_centre",
      "pre_effect_script": "v.count = 1; v.up = 0.06; v.oy = 24;"
     },
     "1.5441": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_1",
      "pre_effect_script": "v.count = 1; v.up = 0.06; v.oy = 18;"
     },
     "1.5442": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_2",
      "pre_effect_script": "v.count = 1; v.up = 0.06; v.oy = 18;"
     },
     "1.5443": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_3",
      "pre_effect_script": "v.count = 1; v.up = 0.06; v.oy = 13;"
     },
     "1.5444": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_4",
      "pre_effect_script": "v.count = 1; v.up = 0.06; v.oy = 13;"
     },
     "1.5445": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_centre",
      "pre_effect_script": "v.count = 1; v.up = 0.06; v.oy = 24;"
     },
     "1.7647": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "firebox",
      "pre_effect_script": "v.count = 24; v.spread = 0.3; v.speed = 0.25; v.oz = -1.5; v.dy = 0.2; v.dz = -1;"
     },
     "1.7648": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "flue_1",
      "pre_effect_script": "v.count = 5; v.spread = 0.1; v.up = 0.25; v.oy = 18;"
     },
     "1.7649": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "flue_2",
      "pre_effect_script": "v.count = 5; v.spread = 0.1; v.up = 0.25; v.oy = 18;"
     },
     "1.7650": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "flue_3",
      "pre_effect_script": "v.count = 5; v.spread = 0.1; v.up = 0.25; v.oy = 13;"
     },
     "1.7651": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "flue_4",
      "pre_effect_script": "v.count = 5; v.spread = 0.1; v.up = 0.25; v.oy = 13;"
     },
     "1.7652": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "flue_centre",
      "pre_effect_script": "v.count = 5; v.spread = 0.1; v.up = 0.25; v.oy = 24;"
     },
     "3.5294": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "tuyere_left_1_heat",
      "pre_effect_script": "v.count = 4; v.spread = 0.1; v.speed = 0.08; v.oz = -2;"
     },
     "3.5295": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "tuyere_left_2_heat",
      "pre_effect_script": "v.count = 4; v.spread = 0.1; v.speed = 0.08; v.oz = -2;"
     },
     "3.5296": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "tuyere_right_1_heat",
      "pre_effect_script": "v.count = 4; v.spread = 0.1; v.speed = 0.08; v.oz = -2;"
     },
     "3.5297": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "tuyere_right_2_heat",
      "pre_effect_script": "v.count = 4; v.spread = 0.1; v.speed = 0.08; v.oz = -2;"
     },
     "3.5298": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "flue_1",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.15; v.oy = 18;"
     },
     "3.5299": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "flue_2",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.15; v.oy = 18;"
     },
     "3.5300": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "flue_3",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.15; v.oy = 13;"
     },
     "3.5301": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "flue_4",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.15; v.oy = 13;"
     },
     "3.5302": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "flue_centre",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.15; v.oy = 24;"
     },
     "3.9706": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "flue_1",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.15; v.oy = 18;"
     },
     "3.9707": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "flue_2",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.15; v.oy = 18;"
     },
     "3.9708": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "flue_3",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.15; v.oy = 13;"
     },
     "3.9709": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "flue_4",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.15; v.oy = 13;"
     },
     "3.9710": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "flue_centre",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.15; v.oy = 24;"
     },
     "4.4118": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "flue_1",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.15; v.oy = 18;"
     },
     "4.4119": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "flue_2",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.15; v.oy = 18;"
     },
     "4.4120": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "flue_3",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.15; v.oy = 13;"
     },
     "4.4121": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "flue_4",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.15; v.oy = 13;"
     },
     "4.4122": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "flue_centre",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.15; v.oy = 24;"
     },
     "4.8529": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "flue_1",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.15; v.oy = 18;"
     },
     "4.8530": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "flue_2",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.15; v.oy = 18;"
     },
     "4.8531": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "flue_3",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.15; v.oy = 13;"
     },
     "4.8532": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "flue_4",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.15; v.oy = 13;"
     },
     "4.8533": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "flue_centre",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.15; v.oy = 24;"
     },
     "5.2941": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "flue_1",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.15; v.oy = 18;"
     },
     "5.2942": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "flue_2",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.15; v.oy = 18;"
     },
     "5.2943": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "flue_3",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.15; v.oy = 13;"
     },
     "5.2944": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "flue_4",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.15; v.oy = 13;"
     },
     "5.2945": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:slag_regent/slagfire",
      "locator": "flue_centre",
      "pre_effect_script": "v.count = 2; v.spread = 0.1; v.up = 0.15; v.oy = 24;"
     },
     "6.1765": {
-     "effect": "minecraft:block{block_state:\"minecraft:magma_block\"}",
+     "effect": "exile_frontier:slag_regent/clinker",
      "locator": "maul_fissures",
      "pre_effect_script": "v.count = 36; v.speed = 0.3; v.up = 0.15; v.ring = 1.4; v.ground = 1;"
     },
     "6.1766": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "maul_fissures",
      "pre_effect_script": "v.count = 12; v.speed = 0.06; v.ring = 1.8; v.ground = 1;"
     },
     "6.1767": {
-     "effect": "minecraft:explosion",
+     "effect": "exile_frontier:slag_regent/blast",
      "locator": "maul_fissures",
      "pre_effect_script": "v.count = 1; v.ground = 1;"
     },
     "6.3971": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "maul_fissures",
      "pre_effect_script": "v.count = 2; v.spread = 0.4; v.up = 0.03;"
     },
     "6.6176": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "maul_fissures",
      "pre_effect_script": "v.count = 2; v.spread = 0.4; v.up = 0.03;"
     },
     "6.8382": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "maul_fissures",
      "pre_effect_script": "v.count = 2; v.spread = 0.4; v.up = 0.03;"
     }
@@ -69948,277 +69948,277 @@
    },
    "particle_effects": {
     "0.1000": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_1",
      "pre_effect_script": "v.count = 1; v.up = 0.07; v.oy = 18;"
     },
     "0.1001": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_2",
      "pre_effect_script": "v.count = 1; v.up = 0.07; v.oy = 18;"
     },
     "0.1002": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_3",
      "pre_effect_script": "v.count = 1; v.up = 0.07; v.oy = 13;"
     },
     "0.1003": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_4",
      "pre_effect_script": "v.count = 1; v.up = 0.07; v.oy = 13;"
     },
     "0.1004": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_centre",
      "pre_effect_script": "v.count = 1; v.up = 0.07; v.oy = 24;"
     },
     "0.2000": {
-     "effect": "minecraft:lava",
+     "effect": "exile_frontier:slag_regent/spatter",
      "locator": "core",
      "pre_effect_script": "v.count = 2; v.spread = 0.3; v.oz = -1.5;"
     },
     "0.3500": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_1",
      "pre_effect_script": "v.count = 1; v.up = 0.07; v.oy = 18;"
     },
     "0.3501": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_2",
      "pre_effect_script": "v.count = 1; v.up = 0.07; v.oy = 18;"
     },
     "0.3502": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_3",
      "pre_effect_script": "v.count = 1; v.up = 0.07; v.oy = 13;"
     },
     "0.3503": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_4",
      "pre_effect_script": "v.count = 1; v.up = 0.07; v.oy = 13;"
     },
     "0.3504": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_centre",
      "pre_effect_script": "v.count = 1; v.up = 0.07; v.oy = 24;"
     },
     "0.5500": {
-     "effect": "minecraft:lava",
+     "effect": "exile_frontier:slag_regent/spatter",
      "locator": "core",
      "pre_effect_script": "v.count = 2; v.spread = 0.3; v.oz = -1.5;"
     },
     "0.6000": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_1",
      "pre_effect_script": "v.count = 1; v.up = 0.07; v.oy = 18;"
     },
     "0.6001": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_2",
      "pre_effect_script": "v.count = 1; v.up = 0.07; v.oy = 18;"
     },
     "0.6002": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_3",
      "pre_effect_script": "v.count = 1; v.up = 0.07; v.oy = 13;"
     },
     "0.6003": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_4",
      "pre_effect_script": "v.count = 1; v.up = 0.07; v.oy = 13;"
     },
     "0.6004": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_centre",
      "pre_effect_script": "v.count = 1; v.up = 0.07; v.oy = 24;"
     },
     "0.8500": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_1",
      "pre_effect_script": "v.count = 1; v.up = 0.07; v.oy = 18;"
     },
     "0.8501": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_2",
      "pre_effect_script": "v.count = 1; v.up = 0.07; v.oy = 18;"
     },
     "0.8502": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_3",
      "pre_effect_script": "v.count = 1; v.up = 0.07; v.oy = 13;"
     },
     "0.8503": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_4",
      "pre_effect_script": "v.count = 1; v.up = 0.07; v.oy = 13;"
     },
     "0.8504": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_centre",
      "pre_effect_script": "v.count = 1; v.up = 0.07; v.oy = 24;"
     },
     "0.9000": {
-     "effect": "minecraft:lava",
+     "effect": "exile_frontier:slag_regent/spatter",
      "locator": "core",
      "pre_effect_script": "v.count = 2; v.spread = 0.3; v.oz = -1.5;"
     },
     "1.1000": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_1",
      "pre_effect_script": "v.count = 1; v.up = 0.07; v.oy = 18;"
     },
     "1.1001": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_2",
      "pre_effect_script": "v.count = 1; v.up = 0.07; v.oy = 18;"
     },
     "1.1002": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_3",
      "pre_effect_script": "v.count = 1; v.up = 0.07; v.oy = 13;"
     },
     "1.1003": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_4",
      "pre_effect_script": "v.count = 1; v.up = 0.07; v.oy = 13;"
     },
     "1.1004": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_centre",
      "pre_effect_script": "v.count = 1; v.up = 0.07; v.oy = 24;"
     },
     "1.2500": {
-     "effect": "minecraft:lava",
+     "effect": "exile_frontier:slag_regent/spatter",
      "locator": "core",
      "pre_effect_script": "v.count = 2; v.spread = 0.3; v.oz = -1.5;"
     },
     "1.3500": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_1",
      "pre_effect_script": "v.count = 1; v.up = 0.07; v.oy = 18;"
     },
     "1.3501": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_2",
      "pre_effect_script": "v.count = 1; v.up = 0.07; v.oy = 18;"
     },
     "1.3502": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_3",
      "pre_effect_script": "v.count = 1; v.up = 0.07; v.oy = 13;"
     },
     "1.3503": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_4",
      "pre_effect_script": "v.count = 1; v.up = 0.07; v.oy = 13;"
     },
     "1.3504": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_centre",
      "pre_effect_script": "v.count = 1; v.up = 0.07; v.oy = 24;"
     },
     "1.6000": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_1",
      "pre_effect_script": "v.count = 1; v.up = 0.07; v.oy = 18;"
     },
     "1.6001": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_2",
      "pre_effect_script": "v.count = 1; v.up = 0.07; v.oy = 18;"
     },
     "1.6002": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_3",
      "pre_effect_script": "v.count = 1; v.up = 0.07; v.oy = 13;"
     },
     "1.6003": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_4",
      "pre_effect_script": "v.count = 1; v.up = 0.07; v.oy = 13;"
     },
     "1.6004": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_centre",
      "pre_effect_script": "v.count = 1; v.up = 0.07; v.oy = 24;"
     },
     "1.6005": {
-     "effect": "minecraft:lava",
+     "effect": "exile_frontier:slag_regent/spatter",
      "locator": "core",
      "pre_effect_script": "v.count = 2; v.spread = 0.3; v.oz = -1.5;"
     },
     "1.6500": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "firebox",
      "pre_effect_script": "v.count = 10; v.spread = 0.5; v.speed = 0.05; v.oz = -1.5; v.dy = 0.6; v.dz = -1;"
     },
     "1.6501": {
-     "effect": "minecraft:white_ash",
+     "effect": "exile_frontier:slag_regent/ash",
      "locator": "torso",
      "pre_effect_script": "v.count = 30; v.spread = 1.4; v.oy = 14;"
     },
     "1.7000": {
-     "effect": "minecraft:falling_lava",
+     "effect": "exile_frontier:slag_regent/drip",
      "locator": "core",
      "pre_effect_script": "v.count = 2; v.spread = 0.3; v.oz = -1.5;"
     },
     "1.8500": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_1",
      "pre_effect_script": "v.count = 1; v.up = 0.07; v.oy = 18;"
     },
     "1.8501": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_2",
      "pre_effect_script": "v.count = 1; v.up = 0.07; v.oy = 18;"
     },
     "1.8502": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_3",
      "pre_effect_script": "v.count = 1; v.up = 0.07; v.oy = 13;"
     },
     "1.8503": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_4",
      "pre_effect_script": "v.count = 1; v.up = 0.07; v.oy = 13;"
     },
     "1.8504": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_centre",
      "pre_effect_script": "v.count = 1; v.up = 0.07; v.oy = 24;"
     },
     "1.9000": {
-     "effect": "minecraft:falling_lava",
+     "effect": "exile_frontier:slag_regent/drip",
      "locator": "core",
      "pre_effect_script": "v.count = 2; v.spread = 0.3; v.oz = -1.5;"
     },
     "2.1000": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_1",
      "pre_effect_script": "v.count = 1; v.up = 0.07; v.oy = 18;"
     },
     "2.1001": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_2",
      "pre_effect_script": "v.count = 1; v.up = 0.07; v.oy = 18;"
     },
     "2.1002": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_3",
      "pre_effect_script": "v.count = 1; v.up = 0.07; v.oy = 13;"
     },
     "2.1003": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_4",
      "pre_effect_script": "v.count = 1; v.up = 0.07; v.oy = 13;"
     },
     "2.1004": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:slag_regent/soot",
      "locator": "flue_centre",
      "pre_effect_script": "v.count = 1; v.up = 0.07; v.oy = 24;"
     },
     "2.1005": {
-     "effect": "minecraft:falling_lava",
+     "effect": "exile_frontier:slag_regent/drip",
      "locator": "core",
      "pre_effect_script": "v.count = 2; v.spread = 0.3; v.oz = -1.5;"
     }
@@ -76931,72 +76931,72 @@
    },
    "particle_effects": {
     "0.7400": {
-     "effect": "minecraft:lava",
+     "effect": "exile_frontier:slag_regent/spatter",
      "locator": "slag_bubble_1",
      "pre_effect_script": "v.count = 1; v.oy = 0.5;"
     },
     "0.9000": {
-     "effect": "minecraft:falling_lava",
+     "effect": "exile_frontier:slag_regent/drip",
      "locator": "slag_drip_2",
      "pre_effect_script": "v.count = 1; v.ox = 0.5; v.oy = -2; v.oz = 3.5;"
     },
     "1.4400": {
-     "effect": "minecraft:lava",
+     "effect": "exile_frontier:slag_regent/spatter",
      "locator": "slag_bubble_2",
      "pre_effect_script": "v.count = 1; v.oy = 0.5;"
     },
     "2.2000": {
-     "effect": "minecraft:falling_lava",
+     "effect": "exile_frontier:slag_regent/drip",
      "locator": "slag_drip_1",
      "pre_effect_script": "v.count = 1; v.ox = -0.5; v.oy = -4; v.oz = -5.5;"
     },
     "2.2400": {
-     "effect": "minecraft:lava",
+     "effect": "exile_frontier:slag_regent/spatter",
      "locator": "slag_bubble_1",
      "pre_effect_script": "v.count = 1; v.oy = 0.5;"
     },
     "2.3400": {
-     "effect": "minecraft:lava",
+     "effect": "exile_frontier:slag_regent/spatter",
      "locator": "slag_bubble_3",
      "pre_effect_script": "v.count = 1; v.oy = 0.5;"
     },
     "2.9000": {
-     "effect": "minecraft:falling_lava",
+     "effect": "exile_frontier:slag_regent/drip",
      "locator": "slag_drip_2",
      "pre_effect_script": "v.count = 1; v.ox = 0.5; v.oy = -2; v.oz = 3.5;"
     },
     "3.4400": {
-     "effect": "minecraft:lava",
+     "effect": "exile_frontier:slag_regent/spatter",
      "locator": "slag_bubble_2",
      "pre_effect_script": "v.count = 1; v.oy = 0.5;"
     },
     "3.7400": {
-     "effect": "minecraft:lava",
+     "effect": "exile_frontier:slag_regent/spatter",
      "locator": "slag_bubble_1",
      "pre_effect_script": "v.count = 1; v.oy = 0.5;"
     },
     "4.9000": {
-     "effect": "minecraft:falling_lava",
+     "effect": "exile_frontier:slag_regent/drip",
      "locator": "slag_drip_2",
      "pre_effect_script": "v.count = 1; v.ox = 0.5; v.oy = -2; v.oz = 3.5;"
     },
     "5.2000": {
-     "effect": "minecraft:falling_lava",
+     "effect": "exile_frontier:slag_regent/drip",
      "locator": "slag_drip_1",
      "pre_effect_script": "v.count = 1; v.ox = -0.5; v.oy = -4; v.oz = -5.5;"
     },
     "5.2400": {
-     "effect": "minecraft:lava",
+     "effect": "exile_frontier:slag_regent/spatter",
      "locator": "slag_bubble_1",
      "pre_effect_script": "v.count = 1; v.oy = 0.5;"
     },
     "5.3400": {
-     "effect": "minecraft:lava",
+     "effect": "exile_frontier:slag_regent/spatter",
      "locator": "slag_bubble_3",
      "pre_effect_script": "v.count = 1; v.oy = 0.5;"
     },
     "5.4400": {
-     "effect": "minecraft:lava",
+     "effect": "exile_frontier:slag_regent/spatter",
      "locator": "slag_bubble_2",
      "pre_effect_script": "v.count = 1; v.oy = 0.5;"
     }
@@ -110529,77 +110529,77 @@
    },
    "particle_effects": {
     "0.2000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "maul_fissures",
      "pre_effect_script": "v.count = 2; v.spread = 0.3; v.up = 0.02;"
     },
     "0.3000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "maul_fissures",
      "pre_effect_script": "v.count = 2; v.spread = 0.3; v.up = 0.02;"
     },
     "0.4000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "maul_fissures",
      "pre_effect_script": "v.count = 2; v.spread = 0.3; v.up = 0.02;"
     },
     "0.5000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "maul_fissures",
      "pre_effect_script": "v.count = 2; v.spread = 0.3; v.up = 0.02;"
     },
     "0.6000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "maul_fissures",
      "pre_effect_script": "v.count = 2; v.spread = 0.3; v.up = 0.02;"
     },
     "0.7000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "maul_fissures",
      "pre_effect_script": "v.count = 2; v.spread = 0.3; v.up = 0.02;"
     },
     "0.8000": {
-     "effect": "minecraft:smoke",
+     "effect": "exile_frontier:slag_regent/fume",
      "locator": "maul_fissures",
      "pre_effect_script": "v.count = 2; v.spread = 0.3; v.up = 0.02;"
     },
     "1.9500": {
-     "effect": "minecraft:small_flame",
+     "effect": "exile_frontier:slag_regent/cinder",
      "locator": "maul_fissures",
      "pre_effect_script": "v.count = 2; v.spread = 0.3;"
     },
     "2.0000": {
-     "effect": "minecraft:small_flame",
+     "effect": "exile_frontier:slag_regent/cinder",
      "locator": "maul_fissures",
      "pre_effect_script": "v.count = 2; v.spread = 0.3;"
     },
     "2.0500": {
-     "effect": "minecraft:small_flame",
+     "effect": "exile_frontier:slag_regent/cinder",
      "locator": "maul_fissures",
      "pre_effect_script": "v.count = 2; v.spread = 0.3;"
     },
     "2.1000": {
-     "effect": "minecraft:small_flame",
+     "effect": "exile_frontier:slag_regent/cinder",
      "locator": "maul_fissures",
      "pre_effect_script": "v.count = 2; v.spread = 0.3;"
     },
     "2.1500": {
-     "effect": "minecraft:small_flame",
+     "effect": "exile_frontier:slag_regent/cinder",
      "locator": "maul_fissures",
      "pre_effect_script": "v.count = 2; v.spread = 0.3;"
     },
     "2.2000": {
-     "effect": "minecraft:small_flame",
+     "effect": "exile_frontier:slag_regent/cinder",
      "locator": "maul_fissures",
      "pre_effect_script": "v.count = 2; v.spread = 0.3;"
     },
     "2.2500": {
-     "effect": "minecraft:small_flame",
+     "effect": "exile_frontier:slag_regent/cinder",
      "locator": "maul_fissures",
      "pre_effect_script": "v.count = 2; v.spread = 0.3;"
     },
     "2.3000": {
-     "effect": "minecraft:small_flame",
+     "effect": "exile_frontier:slag_regent/cinder",
      "locator": "maul_fissures",
      "pre_effect_script": "v.count = 2; v.spread = 0.3;"
     }

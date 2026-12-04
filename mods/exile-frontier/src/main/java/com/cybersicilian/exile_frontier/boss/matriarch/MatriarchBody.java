@@ -2,12 +2,12 @@ package com.cybersicilian.exile_frontier.boss.matriarch;
 
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.boss.BossFx;
+import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
 import com.cybersicilian.exile_frontier.boss.matriarch.SplinterMatriarchEntity.Act;
 import com.cybersicilian.exile_frontier.boss.parts.BossParts;
 import com.cybersicilian.exile_frontier.boss.parts.WorldClockController;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -26,6 +26,8 @@ import software.bernie.geckolib.animation.RawAnimation;
  * spot (×2); each of the five spires breaks at 4% of her health taken on it.
  */
 final class MatriarchBody {
+    /** Her own particles (boss_particles/splinter_matriarch.json). */
+    private static final BossParticles.Set FX = BossParticles.of("splinter_matriarch");
     private MatriarchBody() {
     }
 
@@ -57,7 +59,7 @@ final class MatriarchBody {
 
     /** A spire broken off throws no more shards; the core cracked through rings out. */
     static void broken(ServerLevel level, String zone, Vec3 at) {
-        level.sendParticles(ParticleTypes.END_ROD, at.x, at.y, at.z, 20, 0.4, 0.4, 0.4, 0.12);
+        level.sendParticles(FX.get("glint"), at.x, at.y, at.z, 20, 0.4, 0.4, 0.4, 0.12);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.HOSTILE, 3.0F,
                 zone.equals("core") ? 0.5F : 1.4F);
     }

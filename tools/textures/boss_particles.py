@@ -33,7 +33,7 @@ PALETTE = json.loads((ROOT / "tools/textures/palette.json").read_text())["ramps"
 NAMESPACE = "exile_frontier"
 
 FIELDS = {"_doc", "replaces", "frames", "pick", "life", "size", "scale", "alpha", "tint", "gravity", "friction",
-          "jitter", "spin", "glow", "collide", "flat", "far"}
+          "jitter", "pop", "spin", "glow", "collide", "flat", "far"}
 """What a particle may say (boss/fx/ParticleLook reads the same)."""
 PICKS = {"age", "random", "flicker"}
 JSON_STRING = r'"((?:[^"\\]|\\.)*)"'
@@ -201,22 +201,23 @@ def preview(out: Path, bosses: list[str]) -> None:
     rows = [(boss, name, frames) for boss in bosses for name, frames in sprites(boss).items()]
     z, pad, label = 12, 8, 210
     most = max(len(f) for *_, f in rows)
-    width = label + 2 * (most * (8 * z + pad) + pad * 2)
-    height = len(rows) * (8 * z + pad) + pad
+    px = max(len(f[0]) for *_, frames in rows for f in frames)
+    width = label + 2 * (most * (px * z + pad) + pad * 2)
+    height = sum(len(frames[0]) * z + pad for *_, frames in rows) + pad
     sheet = Image.new("RGBA", (width, height), (24, 22, 28, 255))
     g = ImageDraw.Draw(sheet)
     y = pad
     for boss, name, frames in rows:
         g.text((pad, y + 4 * z - 6), f"{boss}/{name}", fill=(230, 226, 214, 255))
         for col, bg in enumerate(((24, 22, 28, 255), (186, 196, 206, 255))):
-            x = label + col * (most * (8 * z + pad) + pad * 2)
+            x = label + col * (most * (px * z + pad) + pad * 2)
             for rows_ in frames:
                 tile = image(rows_)
                 g.rectangle((x, y, x + tile.width * z - 1, y + tile.height * z - 1), fill=bg)
                 big = tile.resize((tile.width * z, tile.height * z), Image.NEAREST)
                 sheet.alpha_composite(big, (x, y))
                 x += tile.width * z + pad
-        y += max(len(f[0]) for f in frames) * z + pad
+        y += len(frames[0]) * z + pad
     sheet.save(out)
     print(f"wrote {out}")
 

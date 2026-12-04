@@ -1,10 +1,9 @@
 package com.cybersicilian.exile_frontier.boss.matriarch;
 
+import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.particles.BlockParticleOption;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -17,7 +16,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
@@ -31,6 +29,8 @@ import org.joml.Vector3f;
  * The low peg of each strand draws it, from itself round the knot to the high peg.
  */
 public class StrandPegEntity extends Entity {
+    /** Her own particles (boss_particles/splinter_matriarch.json). */
+    private static final BossParticles.Set FX = BossParticles.of("splinter_matriarch");
     /** Its box, 0.6 blocks a side. */
     public static final float SIZE = 0.6F;
     /** A peg's health as a share of hers, so pegs scale with her (#13's plan: 6%). */
@@ -161,7 +161,7 @@ public class StrandPegEntity extends Entity {
         Vec3 at = eye();
         boolean wider = stage > crack();
         entityData.set(CRACK, stage);
-        level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.AMETHYST_BLOCK.defaultBlockState()),
+        level.sendParticles(FX.get("shard"),
                 at.x, at.y, at.z, wider ? 16 : 5, 0.2, 0.2, 0.2, 0.1);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.AMETHYST_BLOCK_HIT, SoundSource.HOSTILE, wider ? 1.6F : 0.9F,
                 0.8F + 0.15F * stage);
@@ -180,7 +180,7 @@ public class StrandPegEntity extends Entity {
     void pull() {
         if (level() instanceof ServerLevel level && !isRemoved()) {
             Vec3 at = eye();
-            level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.AMETHYST_CLUSTER.defaultBlockState()),
+            level.sendParticles(FX.get("shard"),
                     at.x, at.y, at.z, 24, 0.25, 0.25, 0.25, 0.15);
             level.playSound(null, at.x, at.y, at.z, SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.HOSTILE, 1.5F, 0.9F);
         }

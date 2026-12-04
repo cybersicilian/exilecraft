@@ -2,6 +2,7 @@ package com.cybersicilian.exile_frontier.boss;
 
 import com.cybersicilian.exile.rules.boss.Draught;
 import com.cybersicilian.exile_frontier.ExileFrontier;
+import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
 import com.cybersicilian.exile_frontier.boss.parts.BossPartEntity;
 import com.cybersicilian.exile_frontier.boss.parts.BossParts;
 import com.cybersicilian.exile_frontier.boss.parts.PartedBoss;
@@ -17,8 +18,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.BlockParticleOption;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -88,6 +87,8 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * stand open or lie shut with the court's. Its reveal plays the summon clip on B07's beat (docs/score-and-scenes.md).
  */
 public class SlagRegentEntity extends PartedBoss implements GeoEntity {
+    /** The Regent's own particles (boss_particles/slag_regent.json). */
+    private static final BossParticles.Set FX = BossParticles.of("slag_regent");
     public static final String FLAG = "boss/slag_regent";
     /** Which of the (up to four) flues draw, a bit each; the crown's outer flaps follow it. */
     private static final EntityDataAccessor<Integer> DRAWING =
@@ -238,7 +239,7 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
     @Override
     protected void onPartBroken(String zone, Vec3 at, @org.jetbrains.annotations.Nullable DamageSource source) {
         if (!(level() instanceof ServerLevel level)) return;
-        level.sendParticles(ParticleTypes.LAVA, at.x, at.y, at.z, 10, 0.4, 0.4, 0.4, 0.0);
+        level.sendParticles(FX.get("spatter"), at.x, at.y, at.z, 10, 0.4, 0.4, 0.4, 0.0);
         if (zone.equals("maul")) {
             ItemEntity spill = new ItemEntity(level, at.x, at.y, at.z, new ItemStack(FrontierRegistries.CINDERITE_INGOT.get(), MAUL_SPILL));
             spill.setDefaultPickUpDelay();
@@ -453,7 +454,7 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
         Vec3 at = head != null ? new Vec3(head.x, getY(), head.z)
                 : position().add(Vec3.directionFromRotation(0.0F, yBodyRot).scale(SLAM_REACH));
         cue(SLAM_CUE);
-        windup(SLAM_IMPACT, new GroundMark(at, SLAM_RADIUS, ParticleTypes.FLAME), () -> slamLands(at));
+        windup(SLAM_IMPACT, new GroundMark(at, SLAM_RADIUS, FX.get("slagfire")), () -> slamLands(at));
         return true;
     }
 
@@ -473,9 +474,9 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
                 e.hurtMarked = true;
             }
         }
-        level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.MAGMA_BLOCK.defaultBlockState()),
+        level.sendParticles(FX.get("clinker"),
                 at.x, at.y + 0.2, at.z, 40, 1.2, 0.1, 1.2, 0.15);
-        level.sendParticles(ParticleTypes.LAVA, at.x, at.y + 0.2, at.z, 8, 0.8, 0.1, 0.8, 0.0);
+        level.sendParticles(FX.get("spatter"), at.x, at.y + 0.2, at.z, 8, 0.8, 0.1, 0.8, 0.0);
         playSound(SoundEvents.ANVIL_LAND, 2.0F, 0.5F);
         playSound(SoundEvents.GENERIC_EXPLODE.value(), 1.2F, 0.7F);
     }
@@ -528,15 +529,15 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
             shedCrust();
             cue(SHED_CUE);
             playSound(SoundEvents.LAVA_EXTINGUISH, 3.0F, 0.4F);
-            level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.MAGMA_BLOCK.defaultBlockState()),
+            level.sendParticles(FX.get("clinker"),
                     getX(), getY() + 2, getZ(), 80, 1, 1.2, 1, 0.2);
-            level.sendParticles(ParticleTypes.LAVA, getX(), getY() + 2, getZ(), 30, 1, 1, 1, 0.1);
+            level.sendParticles(FX.get("spatter"), getX(), getY() + 2, getZ(), 30, 1, 1, 1, 0.1);
         }
         if (phase() == 2 && getHealth() <= getMaxHealth() / 4.0F && Resonance.dissonant(level.getServer())) {
             // The third phase: its core splits and every wave has a twin.
             setPhase(3);
             playSound(SoundEvents.ANVIL_DESTROY, 3.0F, 0.5F);
-            level.sendParticles(ParticleTypes.LAVA, getX(), getY() + 2, getZ(), 50, 1.5, 1, 1.5, 0.15);
+            level.sendParticles(FX.get("spatter"), getX(), getY() + 2, getZ(), 50, 1.5, 1, 1.5, 0.15);
         }
 
         // The accordion fist answers anyone just past the slam; while it plays, the waves and globs wait their turn.
@@ -635,10 +636,10 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
             double x = w.origin.x + Math.cos(rad) * radius;
             double z = w.origin.z + Math.sin(rad) * radius;
             if (warning) {
-                level.sendParticles(ParticleTypes.FLAME, x, w.origin.y + 0.1, z, 1, 0.05, 0.0, 0.05, 0.0);
+                level.sendParticles(FX.get("slagfire"), x, w.origin.y + 0.1, z, 1, 0.05, 0.0, 0.05, 0.0);
             } else {
-                level.sendParticles(ParticleTypes.LAVA, x, w.origin.y + 0.1, z, 1, 0.1, 0.0, 0.1, 0.0);
-                level.sendParticles(ParticleTypes.FLAME, x, w.origin.y + 0.2, z, 1, 0.1, 0.1, 0.1, 0.01);
+                level.sendParticles(FX.get("spatter"), x, w.origin.y + 0.1, z, 1, 0.1, 0.0, 0.1, 0.0);
+                level.sendParticles(FX.get("slagfire"), x, w.origin.y + 0.2, z, 1, 0.1, 0.1, 0.1, 0.01);
             }
         }
     }
@@ -741,16 +742,16 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
             Eruption e = it.next();
             if (e.ticks > 0) {
                 // The warning: the floor under them bubbles.
-                level.sendParticles(ParticleTypes.LAVA, e.x, getY() + 0.2, e.z, 2, 0.4, 0.0, 0.4, 0.0);
-                level.sendParticles(ParticleTypes.SMOKE, e.x, e.top, e.z, 2, 0.3, 0.1, 0.3, 0.01);
+                level.sendParticles(FX.get("spatter"), e.x, getY() + 0.2, e.z, 2, 0.4, 0.0, 0.4, 0.0);
+                level.sendParticles(FX.get("fume"), e.x, e.top, e.z, 2, 0.3, 0.1, 0.3, 0.01);
                 e.ticks--;
                 continue;
             }
             it.remove();
             playSound(SoundEvents.BLAZE_SHOOT, 3.0F, 0.3F);
             for (double y = getY(); y <= e.top + 3.0; y += 0.5) {
-                level.sendParticles(ParticleTypes.FLAME, e.x, y, e.z, 2, 0.3, 0.1, 0.3, 0.02);
-                level.sendParticles(ParticleTypes.LAVA, e.x, y, e.z, 1, 0.3, 0.1, 0.3, 0.0);
+                level.sendParticles(FX.get("slagfire"), e.x, y, e.z, 2, 0.3, 0.1, 0.3, 0.02);
+                level.sendParticles(FX.get("spatter"), e.x, y, e.z, 1, 0.3, 0.1, 0.3, 0.0);
             }
             AABB column = new AABB(e.x - 1.0, getY() - 1.0, e.z - 1.0, e.x + 1.0, e.top + 3.0, e.z + 1.0);
             for (Player p : level.getEntitiesOfClass(Player.class, column, pl -> !pl.isCreative() && !pl.isSpectator())) {
@@ -791,7 +792,7 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
             draught.flues().crumble(server);
             FoundryData.get(server.getServer()).setFlag(FLAG);
             Resonance.bossFell(server.getServer());
-            server.sendParticles(ParticleTypes.LAVA, getX(), getY() + 1.5, getZ(), 60, 1.5, 1.5, 1.5, 0.2);
+            server.sendParticles(FX.get("spatter"), getX(), getY() + 1.5, getZ(), 60, 1.5, 1.5, 1.5, 0.2);
             server.getServer().getPlayerList().broadcastSystemMessage(
                     Component.translatable("exile_frontier.boss.slag_regent.defeated"), false);
         }

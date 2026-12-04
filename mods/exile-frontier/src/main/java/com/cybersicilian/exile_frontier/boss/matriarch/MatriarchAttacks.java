@@ -1,12 +1,11 @@
 package com.cybersicilian.exile_frontier.boss.matriarch;
 
 import com.cybersicilian.exile_frontier.boss.GroundMark;
+import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
 import com.cybersicilian.exile_frontier.boss.matriarch.SplinterMatriarchEntity.Mode;
 import com.cybersicilian.exile_frontier.boss.parts.BossPartEntity;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.core.particles.DustParticleOptions;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -14,7 +13,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
-import org.joml.Vector3f;
 
 /**
  * The Splinter Matriarch's phase-one attacks (docs/bosses/03-splinter-matriarch.md § Attacks), each a fair blow through
@@ -31,6 +29,8 @@ import org.joml.Vector3f;
  * </ul>
  */
 final class MatriarchAttacks {
+    /** Her own particles (boss_particles/splinter_matriarch.json). */
+    private static final BossParticles.Set FX = BossParticles.of("splinter_matriarch");
     /** Ticks from one attack's start to the next's at the soonest. */
     static final int PERIOD = 50;
     static final int VOLLEY_TELL = 20, DROP_TELL = 25, BITE_TELL = 20;
@@ -46,7 +46,6 @@ final class MatriarchAttacks {
     private static final float FAN = 2.5F, SPEED = 1.0F;
     /** She drops on a target this near under her, flat. */
     private static final double DROP_REACH = 6.0;
-    private static final DustParticleOptions TELL = new DustParticleOptions(new Vector3f(0.78F, 0.7F, 1.0F), 1.3F);
 
     private final SplinterMatriarchEntity her;
     private int cooldown = 40;
@@ -139,7 +138,7 @@ final class MatriarchAttacks {
         Vec3 ring = target.position();
         her.face(ring);
         her.act(SplinterMatriarchEntity.Act.DROP_BITE);
-        her.windUp(DROP_TELL, new GroundMark(ring, DROP_RING, TELL), () -> {
+        her.windUp(DROP_TELL, new GroundMark(ring, DROP_RING, FX.get("glitter")), () -> {
             if (her.mode() != Mode.RIDE) return; // her strand went out from under her first: she's Dropped instead
             her.letGo(ring);
             her.windUp(DROP_BITE, null, () -> {
@@ -154,7 +153,7 @@ final class MatriarchAttacks {
     private void bite(LivingEntity target) {
         her.face(target.position());
         Vec3 ahead = her.position().add(Vec3.directionFromRotation(0.0F, her.getYRot()).scale(BITE_REACH));
-        her.windUp(BITE_TELL - BITE_CLIP, new GroundMark(ahead, BITE_RING, TELL), () -> {
+        her.windUp(BITE_TELL - BITE_CLIP, new GroundMark(ahead, BITE_RING, FX.get("glitter")), () -> {
             her.act(SplinterMatriarchEntity.Act.BITE);
             her.windUp(BITE_CLIP, null, () -> {
                 if (her.level() instanceof ServerLevel level && her.mode() == Mode.FLOOR) {
@@ -177,6 +176,6 @@ final class MatriarchAttacks {
                 p.hurtMarked = true;
             }
         }
-        level.sendParticles(ParticleTypes.CRIT, ring.x, ring.y + 0.3, ring.z, 12, radius * 0.5, 0.1, radius * 0.5, 0.1);
+        level.sendParticles(FX.get("sliver"), ring.x, ring.y + 0.3, ring.z, 12, radius * 0.5, 0.1, radius * 0.5, 0.1);
     }
 }

@@ -22,7 +22,8 @@ import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
  * Draws every boss's own particles ({@link BossParticles}), each as its {@link ParticleLook} says: its sprite by age,
  * at random or flickering, its size and alpha eased over its life, tinted, falling or rising, dragged, spun,
  * crackling, lit or flat on the ground. It flies exactly as it was thrown (an effects keyframe's ring and jet, a
- * server's spread), since the bare constructor adds none of vanilla's random push.
+ * server's spread), since the bare constructor adds none of vanilla's random push; only a look's {@code pop} adds
+ * one, for what spits.
  */
 @EventBusSubscriber(modid = ExileFrontier.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class BossParticle extends TextureSheetParticle {
@@ -40,9 +41,9 @@ public final class BossParticle extends TextureSheetParticle {
         super(level, x, y, z);
         this.look = look;
         this.sprites = sprites;
-        this.xd = dx;
-        this.yd = dy;
-        this.zd = dz;
+        this.xd = dx + (random.nextFloat() * 2.0F - 1.0F) * look.popSide();
+        this.yd = dy + random.nextFloat() * look.popUp();
+        this.zd = dz + (random.nextFloat() * 2.0F - 1.0F) * look.popSide();
         this.lifetime = Math.max(1, look.life(random.nextFloat()));
         this.size = look.size(random.nextFloat());
         this.gravity = look.gravity() / VANILLA_GRAVITY;

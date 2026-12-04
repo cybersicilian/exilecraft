@@ -17,6 +17,8 @@ import net.minecraft.util.Mth;
  * @param pick     which frame shows: by age (first to last over its life), one at random, or a new one every tick
  * @param friction what is left of its speed each tick
  * @param jitter   random speed added each tick, a crackle
+ * @param popSide  random sideways speed it is born with, either way ({@code "pop": [side, up]}), as a spat ember
+ * @param popUp    most random upward speed it is born with
  * @param spin     turns a tick, either way at random
  * @param glow     drawn at full brightness, as lit
  * @param collide  stops on blocks
@@ -24,8 +26,8 @@ import net.minecraft.util.Mth;
  * @param far      seen past vanilla's particle distance and at the decreased-particles setting
  */
 public record ParticleLook(int frames, Pick pick, int lifeMin, int lifeMax, float sizeMin, float sizeMax,
-        Stops scale, Stops alpha, Tint tint, float gravity, float friction, float jitter, float spin, boolean glow,
-        boolean collide, boolean flat, boolean far) {
+        Stops scale, Stops alpha, Tint tint, float gravity, float friction, float jitter, float popSide, float popUp,
+        float spin, boolean glow, boolean collide, boolean flat, boolean far) {
 
     /** Which sprite a particle shows. */
     public enum Pick { AGE, RANDOM, FLICKER }
@@ -75,6 +77,7 @@ public record ParticleLook(int frames, Pick pick, int lifeMin, int lifeMax, floa
     static ParticleLook read(JsonObject p) {
         int[] life = pair(p, "life", 20, 20);
         JsonArray size = p.has("size") ? p.getAsJsonArray("size") : null;
+        JsonArray pop = p.has("pop") ? p.getAsJsonArray("pop") : null;
         return new ParticleLook(
                 p.has("frames") ? p.get("frames").getAsInt() : 1,
                 Pick.valueOf((p.has("pick") ? p.get("pick").getAsString() : "age").toUpperCase(Locale.ROOT)),
@@ -82,6 +85,7 @@ public record ParticleLook(int frames, Pick pick, int lifeMin, int lifeMax, floa
                 size == null ? 0.1F : size.get(0).getAsFloat(), size == null ? 0.1F : size.get(1).getAsFloat(),
                 stops(p, "scale"), stops(p, "alpha"), tint(p),
                 number(p, "gravity", 0.0F), number(p, "friction", 0.96F), number(p, "jitter", 0.0F),
+                pop == null ? 0.0F : pop.get(0).getAsFloat(), pop == null ? 0.0F : pop.get(1).getAsFloat(),
                 number(p, "spin", 0.0F), flag(p, "glow"), flag(p, "collide"), flag(p, "flat"), flag(p, "far"));
     }
 

@@ -153,15 +153,16 @@ can read, and still Minecraftesque (box models, pixel art from palette ramps, tw
    own particles, in its clips and from the server alike, never vanilla's stand-ins; vanilla's stay only for the
    world's own matter (the ground it digs, the rain). Its set is `assets/exile_frontier/boss_particles/<boss>.json`
    (each particle's frames, pick by age, at random or flickering, life, size, `scale`/`alpha`/`tint` stops over its
-   life, gravity, friction, jitter, spin, glow, collide, `flat` on the ground, `far`; the `models` that throw it; the
-   vanilla particle each `replaces`), its sprites are pixeled by hand in `boss_drafts/<boss>.particles.txt` from
-   `palette.json` ramps, 8 px a frame as vanilla's are (too small for a ChatGPT draft to survive the fit), and
-   `tools/textures/boss_particles.py draw` writes them. Each is `exile_frontier:<boss>/<name>`: the effects file names
+   life, gravity, friction, jitter, a `pop` at birth for what spits, spin, glow, collide, `flat` on the ground, `far`;
+   the `models` that throw it; the vanilla particle each `replaces`), its sprites are pixeled by hand in
+   `boss_drafts/<boss>.particles.txt` from `palette.json` ramps, 8 px a frame as vanilla's are, 16 for a big one such
+   as a blast (too small for a ChatGPT draft to survive the fit), and `tools/textures/boss_particles.py draw` writes
+   them. Each is `exile_frontier:<boss>/<name>`: the effects file names
    it like any particle, a server sends it with `BossParticles.of("<boss>").get("<name>")`, and `boss/fx/BossParticles`
    registers every set at startup, so a new one needs no Java. `boss_particles.py swap <boss>` turns the set's models'
    stand-ins into its own (effects file and baked clips, no re-bake), `check` lists every model still on vanilla's,
-   and `preview OUT.png` draws the sheets; the geo viewer plays them in their sprites' colour. The Gale Orrery and the
-   Tolling Ring have theirs; the rest follow (#2061).
+   and `preview OUT.png` draws the sheets; the geo viewer plays them in their sprites' colour. The Gale Orrery, the
+   Tolling Ring, the Slag Regent and the Splinter Matriarch have theirs; the rest follow (#2061).
    **Own projectiles** (Ian, 2026-12-03: "every boss that fires projectiles needs its own projectiles"): whatever a
    boss throws flies as its own body, a model painted from the boss's palette, never a vanilla projectile (arrow,
    fireball, wither skull, shulker bullet, wind charge, snowball), a vanilla item drawn flying (magma cream, slime

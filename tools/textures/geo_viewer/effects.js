@@ -70,7 +70,8 @@ function lookOf(p, colour) {
   const size = p.size || [0.1, 0.1], scale = p.scale || [1], g = p.gravity || 0;
   const tint = (p.tint || ['ffffff'])[0].match(/../g).map((h) => parseInt(h, 16) / 255);
   return { life: p.life || [20, 20], size: (size[0] + size[1]) * BLOCK, color: colour.map((c, i) => c * tint[i]),
-    drag: p.friction ?? 0.96, fall: Math.max(g, 0), rise: Math.max(-g, 0), grow: scale[scale.length - 1] > scale[0] };
+    drag: p.friction ?? 0.96, fall: Math.max(g, 0), rise: Math.max(-g, 0), grow: scale[scale.length - 1] > scale[0],
+    pop: Boolean(p.pop) };
 }
 
 /** The mean colour of a sprite's drawn pixels. */
