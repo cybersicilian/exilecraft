@@ -101,6 +101,8 @@ def truetype(s: Script, path: Path) -> None:
     fb.setupNameTable({"familyName": f"{s.name} Script", "styleName": "Regular"})
     fb.setupOS2(sTypoAscender=asc, sTypoDescender=-u, usWinAscent=asc, usWinDescent=u)
     fb.setupPost()
+    fb.font["head"].created = fb.font["head"].modified = 0   # no clock: the same spec gives the same bytes
+    fb.font.recalcTimestamp = False
     path.parent.mkdir(parents=True, exist_ok=True)
     fb.save(str(path))
 
@@ -108,15 +110,24 @@ def truetype(s: Script, path: Path) -> None:
 # ---------------------------------------------------------------- the script's own file
 
 def describe(s: Script, font_id: str) -> dict:
+    top, base, cw, ch = bounds(s)
     return {
         "name": s.name, "kind": s.kind, "kind_why": s.why, "style": s.grid.style, "style_why": s.style_why,
         "cell": s.grid.cell, "weight": s.grid.weight, "base": s.inv.base, "direction": s.direction,
         "font": font_id, "digraphs": s.inv.digraphs, "inherent_vowel": s.inherent,
         "affixes": {a: f"U+{ord(c):04X}" for a, c in s.affixes.items()},
         "bands": s.design.bands, "marks": s.design.marks, "vowel_form": s.design.vowel,
-        "units": [{"key": u.key, "char": f"U+{ord(u.char):04X}", "group": u.group, "label": u.label}
-                  for u in s.units],
+        "glyph": {"cell": [cw, ch], "top": top, "baseline": base - top, "ascent": base - top + 1,
+                  "space": max(3, cw // 2), "advance": "rightmost ink column + 2",
+                  "bitmap": "rows from the cell's top, '#' ink, '.' none"},
+        "units": [{"key": u.key, "char": f"U+{ord(u.char):04X}", "group": u.group, "label": u.label,
+                   "aliases": [f"U+{ord(a):04X}" for a in u.aliases], "advance": advance(u.px),
+                   "bitmap": _rows(u.px, top, cw, ch)} for u in s.units],
     }
+
+
+def _rows(px: frozenset, top: int, cw: int, ch: int) -> list[str]:
+    return ["".join("#" if (x, y + top) in px else "." for x in range(cw)) for y in range(ch)]
 
 
 # ---------------------------------------------------------------- the specimen

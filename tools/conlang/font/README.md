@@ -22,6 +22,11 @@ python3 tools/conlang/font/script.py tools/conlang/examples/tazhri.txt --gallery
 python3 tools/conlang/tests/test_font.py
 ```
 
+From Python, `script.make_font(spec, opts=None, namespace="exile_core")` returns the same files as
+`{relative path: bytes}`; the `.conlang` bundle (`tools/conlang/bundle.py`) puts them under `font/`. The output is
+deterministic (the TTF carries no timestamp), so a sha256 per file is stable. `script.json` alone is enough to draw
+text: each unit's `key` (what it writes), `char`, `advance` and `bitmap` rows, and the cell's size and baseline.
+
 Output goes to `docs/art/scripts/<name>/`. The Minecraft font is `exile_core:script/<name>` under `minecraft/assets/`
 (`--namespace` changes it); copy that tree into a mod's resources to use it.
 

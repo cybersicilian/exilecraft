@@ -62,6 +62,30 @@ def sample_lines(spec, n: int = 4) -> list[str]:
     return lines
 
 
+def write_all(spec, s: Script, out: Path, namespace: str = "exile_core") -> str:
+    font_id = minecraft(s, out / "minecraft", namespace)
+    truetype(s, out / f"{s.name}.ttf")
+    (out / "script.json").write_text(json.dumps(describe(s, font_id), ensure_ascii=False, indent=1) + "\n",
+                                     encoding="utf-8")
+    specimen(s, out / "specimen.png", sample_lines(spec))
+    return font_id
+
+
+def make_font(spec, opts: dict | None = None, namespace: str = "exile_core") -> dict[str, bytes]:
+    """The script's files for a Spec, as {relative path: bytes}: script.json, <Name>.ttf, specimen.png and the
+    Minecraft tree under minecraft/. The same spec gives the same bytes. Raises ValueError when the script fails
+    its checks. For the .conlang bundle (tools/conlang/bundle), which puts these under font/."""
+    import tempfile
+    s = build(spec, {**options(spec, []), **(opts or {})})
+    bad, _ = check(s)
+    if bad:
+        raise ValueError(f"{s.name}: " + "; ".join(bad))
+    with tempfile.TemporaryDirectory() as d:
+        root = Path(d)
+        write_all(spec, s, root, namespace)
+        return {p.relative_to(root).as_posix(): p.read_bytes() for p in sorted(root.rglob("*")) if p.is_file()}
+
+
 def show(s: Script, text: str) -> None:
     top, base, cw, ch = bounds(s)
     table = glyphs(s)
@@ -113,11 +137,7 @@ def main() -> int:
     if a.check:
         return 0
     out = a.out or ROOT / "docs/art/scripts" / s.slug
-    font_id = minecraft(s, out / "minecraft", a.namespace)
-    truetype(s, out / f"{s.name}.ttf")
-    (out / "script.json").write_text(json.dumps(describe(s, font_id), ensure_ascii=False, indent=1) + "\n",
-                                     encoding="utf-8")
-    specimen(s, out / "specimen.png", sample_lines(spec))
+    font_id = write_all(spec, s, out, a.namespace)
     print(f"  wrote {out.relative_to(ROOT) if out.is_relative_to(ROOT) else out}: {s.name}.ttf, specimen.png, "
           f"script.json, minecraft font {font_id}")
     return 0
