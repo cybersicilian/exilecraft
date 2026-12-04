@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_frontier.boss;
 
 import com.cybersicilian.exile_frontier.ExileFrontier;
+import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
 import com.cybersicilian.exile_frontier.boss.parts.BossParts;
 import com.cybersicilian.exile_frontier.boss.parts.PartedBoss;
 import com.cybersicilian.exile_frontier.boss.parts.WorldClockController;
@@ -8,7 +9,6 @@ import com.cybersicilian.exile_frontier.foundry.FoundryData;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -58,6 +58,8 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * its phase comes never rises as a loose bell, as the Gale Orrery's planets never fly once knocked off.
  */
 public class TollingRingEntity extends PartedBoss implements GeoEntity {
+    /** The Ring's own particles (boss_particles/tolling_ring.json). */
+    private static final BossParticles.Set FX = BossParticles.of("tolling_ring");
     public static final String FLAG = "boss/tolling_ring";
     private static final int TELEGRAPH_TICKS = 20;
     /** Dissonant: the echo toll lands this long after the first, about when a jump comes down. */
@@ -214,7 +216,7 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
             // It fades with the dawn: rises and is gone, and has to be called again another night.
             setDeltaMovement(getDeltaMovement().scale(0.9).add(0, 0.06, 0));
             if (++fadeTicks > 100) {
-                level.sendParticles(ParticleTypes.END_ROD, getX(), getY(), getZ(), 60, 2, 1, 2, 0.05);
+                level.sendParticles(FX.get("peal"), getX(), getY(), getZ(), 60, 2, 1, 2, 0.05);
                 discard();
             }
             return;
@@ -283,7 +285,7 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
     @Override
     protected void onPartBroken(String zone, Vec3 at, @Nullable DamageSource source) {
         if (source != null && level() instanceof ServerLevel level) {
-            level.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, 30, 0.5, 0.6, 0.5, 0.2);
+            level.sendParticles(FX.get("spark"), at.x, at.y, at.z, 30, 0.5, 0.6, 0.5, 0.2);
             level.playSound(null, at.x, at.y, at.z, SoundEvents.BELL_RESONATE, getSoundSource(), 2.0F, 0.5F);
         }
     }
@@ -300,7 +302,7 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
         for (Player p : playersInReach()) {
             for (int i = 0; i < 16; i++) {
                 double a = i * Math.PI / 8.0;
-                level.sendParticles(ParticleTypes.ELECTRIC_SPARK, p.getX() + Math.cos(a) * 1.5, p.getY() + 0.1,
+                level.sendParticles(FX.get("mark"), p.getX() + Math.cos(a) * 1.5, p.getY() + 0.1,
                         p.getZ() + Math.sin(a) * 1.5, 1, 0, 0, 0, 0);
             }
         }
@@ -317,7 +319,7 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
             if (p.onGround()) {
                 caught = true;
                 p.hurt(damageSources().mobAttack(this), damage);
-                level.sendParticles(ParticleTypes.SONIC_BOOM, p.getX(), p.getY() + 0.5, p.getZ(), 1, 0, 0, 0, 0);
+                level.sendParticles(FX.get("peal"), p.getX(), p.getY() + 0.5, p.getZ(), 8, 0.5, 0.3, 0.5, 0.05);
             }
         }
         return anyone && !caught;

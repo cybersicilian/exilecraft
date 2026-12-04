@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_frontier.boss;
 
 import com.cybersicilian.exile_core.world.weather.Sky;
+import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
 import java.util.List;
 import java.util.UUID;
 import org.jetbrains.annotations.Nullable;
@@ -38,6 +39,8 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * is never saved: an Orrery whose glass is broken lets it out again ({@link GaleOrreryEntity}).
  */
 public class LooseStormEntity extends Entity implements GeoEntity {
+    /** The Orrery's own particles (boss_particles/gale_orrery.json). */
+    private static final BossParticles.Set FX = BossParticles.of("gale_orrery");
     /** As long as the Orrery's own strike tells: the cloud flickers and the ring stands this long. */
     static final int STRIKE_TELEGRAPH_TICKS = GaleOrreryEntity.STRIKE_TELEGRAPH_TICKS;
     /** Ticks between strikes; quicker once the Orrery is Dissonant (its third phase). */
@@ -267,14 +270,14 @@ public class LooseStormEntity extends Entity implements GeoEntity {
     static void ring(ServerLevel level, BlockPos pos) {
         for (int i = 0; i < 12; i++) {
             double a = i * Math.PI / 6.0;
-            level.sendParticles(ParticleTypes.ELECTRIC_SPARK, pos.getX() + 0.5 + Math.cos(a) * 1.5, pos.getY() + 0.1,
+            level.sendParticles(FX.get("mark"), pos.getX() + 0.5 + Math.cos(a) * 1.5, pos.getY() + 0.1,
                     pos.getZ() + 0.5 + Math.sin(a) * 1.5, 1, 0, 0, 0, 0);
         }
     }
 
     /** The storm is spent: it tears apart into cloud. */
     private void blowOut(ServerLevel level) {
-        level.sendParticles(ParticleTypes.CLOUD, getX(), getY() + getBbHeight() / 2.0, getZ(), 50, 1.5, 0.6, 1.5, 0.05);
+        level.sendParticles(FX.get("stormcloud"), getX(), getY() + getBbHeight() / 2.0, getZ(), 50, 1.5, 0.6, 1.5, 0.05);
         level.playSound(null, getX(), getY(), getZ(), SoundEvents.PHANTOM_FLAP, SoundSource.HOSTILE, 2.0F, 0.5F);
         discard();
     }

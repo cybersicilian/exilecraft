@@ -3,6 +3,7 @@ package com.cybersicilian.exile_frontier.boss;
 import com.cybersicilian.exile.rules.boss.Lee;
 import com.cybersicilian.exile_core.world.weather.Sky;
 import com.cybersicilian.exile_frontier.ExileFrontier;
+import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
 import com.cybersicilian.exile_frontier.boss.parts.BossParts;
 import com.cybersicilian.exile_frontier.boss.parts.PartedBoss;
 import com.cybersicilian.exile_frontier.boss.parts.WorldClockController;
@@ -16,7 +17,6 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.stream.Stream;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -93,6 +93,8 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * ({@link WorldClockController}), so the spinning ring's hitboxes stand where it is drawn.
  */
 public class GaleOrreryEntity extends PartedBoss implements GeoEntity {
+    /** The Orrery's own particles (boss_particles/gale_orrery.json). */
+    private static final BossParticles.Set FX = BossParticles.of("gale_orrery");
     public static final String FLAG = "boss/gale_orrery";
     /** The world yaw (degrees) the next or last gust blows toward; the vane points it. */
     private static final EntityDataAccessor<Float> VANE =
@@ -195,22 +197,22 @@ public class GaleOrreryEntity extends PartedBoss implements GeoEntity {
         if (!(level() instanceof ServerLevel level)) return;
         if (GLASS.equals(zone)) {
             strikes.clear(); // a strike being gathered goes with the glass
-            level.sendParticles(ParticleTypes.CLOUD, at.x, at.y, at.z, 60, 1.2, 1.2, 1.2, 0.25);
-            level.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, 50, 1.0, 1.0, 1.0, 0.4);
+            level.sendParticles(FX.get("stormcloud"), at.x, at.y, at.z, 60, 1.2, 1.2, 1.2, 0.25);
+            level.sendParticles(FX.get("static"), at.x, at.y, at.z, 50, 1.0, 1.0, 1.0, 0.4);
             level.playSound(null, at.x, at.y, at.z, SoundEvents.GLASS_BREAK, SoundSource.HOSTILE, 4.0F, 0.6F);
             level.playSound(null, at.x, at.y, at.z, SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.HOSTILE, 2.0F, 1.6F);
             letStormLoose(level, at);
         } else if (SLABS.contains(zone)) {
-            level.sendParticles(ParticleTypes.CLOUD, at.x, at.y, at.z, 24, 0.6, 0.6, 0.6, 0.15);
+            level.sendParticles(FX.get("gale"), at.x, at.y, at.z, 24, 0.6, 0.6, 0.6, 0.15);
             level.playSound(null, at.x, at.y, at.z, SoundEvents.PHANTOM_SWOOP, SoundSource.HOSTILE, 2.0F, 1.5F);
         } else if (PLANETS.contains(zone)) {
-            level.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, 30, 0.5, 0.5, 0.5, 0.2);
+            level.sendParticles(FX.get("static"), at.x, at.y, at.z, 30, 0.5, 0.5, 0.5, 0.2);
             level.playSound(null, at.x, at.y, at.z, SoundEvents.BEACON_DEACTIVATE, SoundSource.HOSTILE, 2.0F, 1.4F);
         } else if (OrreryRings.GIMBAL.contains(zone)) {
-            level.sendParticles(ParticleTypes.CLOUD, at.x, at.y, at.z, 10, 0.4, 0.2, 0.4, 0.05);
+            level.sendParticles(FX.get("filings"), at.x, at.y, at.z, 10, 0.4, 0.2, 0.4, 0.05);
             level.playSound(null, at.x, at.y, at.z, SoundEvents.CHAIN_BREAK, SoundSource.HOSTILE, 2.0F, 1.6F);
         } else if (OrreryRings.ALL.contains(zone)) {
-            level.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, 8, 0.4, 0.1, 0.4, 0.1);
+            level.sendParticles(FX.get("static"), at.x, at.y, at.z, 8, 0.4, 0.1, 0.4, 0.1);
             level.playSound(null, at.x, at.y, at.z, SoundEvents.TRIPWIRE_DETACH, SoundSource.HOSTILE, 2.0F, 0.8F);
         }
     }
@@ -225,7 +227,7 @@ public class GaleOrreryEntity extends PartedBoss implements GeoEntity {
         Vec3 at = OrreryRings.at(this, PLANETS.get(look), 0);
         if (at == null) return;
         parts().shatter(PLANETS.get(look), true); // off its arm, not broken: it flies on
-        level.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, 30, 0.5, 0.3, 0.5, 0.3);
+        level.sendParticles(FX.get("static"), at.x, at.y, at.z, 30, 0.5, 0.3, 0.5, 0.3);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.GRINDSTONE_USE, SoundSource.HOSTILE, 2.5F, 1.3F);
         loosePlanet(level, look, at, getTarget());
     }
@@ -436,7 +438,7 @@ public class GaleOrreryEntity extends PartedBoss implements GeoEntity {
             // The storm has passed: it climbs away on the last of the wind, to be called again in another storm.
             setDeltaMovement(getDeltaMovement().scale(0.9).add(0, 0.08, 0));
             if (++fadeTicks > 100) {
-                level.sendParticles(ParticleTypes.CLOUD, getX(), getY(), getZ(), 60, 2, 1, 2, 0.05);
+                level.sendParticles(FX.get("stormcloud"), getX(), getY(), getZ(), 60, 2, 1, 2, 0.05);
                 level.getServer().getPlayerList().broadcastSystemMessage(
                         Component.translatable("exile_frontier.boss.gale_orrery.fled"), false);
                 discard();
@@ -526,11 +528,11 @@ public class GaleOrreryEntity extends PartedBoss implements GeoEntity {
                 double x = p.getX() - gustDir.x * 4.0 + gustDir.z * i * 0.6;
                 double z = p.getZ() - gustDir.z * 4.0 - gustDir.x * i * 0.6;
                 // Count 0 makes the offsets a velocity, so the particles stream the way the gust will blow.
-                level.sendParticles(ParticleTypes.CLOUD, x, p.getY() + 0.3 + (i & 1) * 0.6, z, 0,
+                level.sendParticles(FX.get("gale"), x, p.getY() + 0.3 + (i & 1) * 0.6, z, 0,
                         gustDir.x, 0.0, gustDir.z, 0.5);
             }
         }
-        level.sendParticles(ParticleTypes.CLOUD, getX(), getY() + 1.0, getZ(), 6, 1.5, 0.5, 1.5, 0.02);
+        level.sendParticles(FX.get("gale"), getX(), getY() + 1.0, getZ(), 6, 1.5, 0.5, 1.5, 0.02);
     }
 
     /** The sweeping gust: shoves everyone in reach along {@link #gustDir}, but for anyone in a gimbal gap's still air. */
@@ -557,8 +559,8 @@ public class GaleOrreryEntity extends PartedBoss implements GeoEntity {
         if (p instanceof ServerPlayer) {
             p.hurtMarked = true; // makes the server send the new motion to the player's client
         }
-        level.sendParticles(ParticleTypes.SWEEP_ATTACK, p.getX(), p.getY() + 1.0, p.getZ(), 1, 0, 0, 0, 0);
-        level.sendParticles(ParticleTypes.CLOUD, p.getX(), p.getY() + 0.5, p.getZ(), 0, dir.x, 0.1, dir.z, 0.8);
+        level.sendParticles(FX.get("gale"), p.getX(), p.getY() + 1.0, p.getZ(), 1, 0, 0, 0, 0);
+        level.sendParticles(FX.get("gale"), p.getX(), p.getY() + 0.5, p.getZ(), 0, dir.x, 0.1, dir.z, 0.8);
     }
 
     /** The share of a gust along {@code dir} that reaches {@code p}: bracing, lee and weight, by the {@link Lee} rule. */
@@ -657,7 +659,7 @@ public class GaleOrreryEntity extends PartedBoss implements GeoEntity {
                 // A line of wind from the Orrery down to the player it has picked out.
                 for (int i = 0; i < 8; i++) {
                     Vec3 point = position().add(p.position().subtract(position()).scale(i / 8.0));
-                    level.sendParticles(ParticleTypes.CLOUD, point.x, point.y + 1.0, point.z, 1, 0.1, 0.1, 0.1, 0.0);
+                    level.sendParticles(FX.get("gale"), point.x, point.y + 1.0, point.z, 1, 0.1, 0.1, 0.1, 0.0);
                 }
             }
         }

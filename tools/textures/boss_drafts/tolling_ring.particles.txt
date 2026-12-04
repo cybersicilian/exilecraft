@@ -193,3 +193,31 @@ n.......
 ...2....
 ........
 ........
+
+== mark 0
+..WWWW..
+.WY..YW.
+WY....YW
+W..oo..W
+W..oo..W
+WY....YW
+.WY..YW.
+..WWWW..
+== mark 1
+..YYYY..
+.Yo..oY.
+Yo....oY
+Y......Y
+Y......Y
+Yo....oY
+.Yo..oY.
+..YYYY..
+== mark 2
+..o.oo..
+.o....o.
+o.......
+o......o
+.......o
+o......o
+.o....o.
+..oo.o..

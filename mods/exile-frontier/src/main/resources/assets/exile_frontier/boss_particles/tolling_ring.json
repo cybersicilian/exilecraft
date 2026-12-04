@@ -31,6 +31,11 @@
    "replaces": ["minecraft:poof"],
    "frames": 4, "pick": "age", "life": [10, 24], "size": [0.2, 0.3],
    "scale": [0.8, 1.1, 1.3], "alpha": [0.9, 0.8, 0], "friction": 0.9, "gravity": -0.002
+  },
+  "mark": {
+   "_doc": "Its ground tells (the toll's ring round each player: jump): a bronze ripple lying flat on the ground, lit and seen from afar, that cools as the toll nears.",
+   "frames": 3, "pick": "age", "life": [10, 20], "size": [0.14, 0.18],
+   "alpha": [1, 0.9, 0], "friction": 0.5, "glow": true, "flat": true, "far": true
   }
  }
 }
