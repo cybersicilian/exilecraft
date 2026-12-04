@@ -98,7 +98,80 @@ def paint(geo: dict, materials: dict, k: int, start: int = 256) -> tuple[dict, n
         cube["uv"] = [u / k if u % k else u // k, v / k if v % k else v // k]
         skin.cube(f"{bone}#{i}", (u, v, w, h, d), look(bone, parents, materials))  # in texels
     base, glow = skin.images()
+    hollow(geo, materials, parents, base, glow, k)
     return geo, base, glow
+
+
+def hollow(geo: dict, materials: dict, parents: dict[str, str | None], base: np.ndarray, glow: np.ndarray,
+           k: int) -> None:
+    """Clear (alpha 0, which the game's translucent shader discards) every texel of a ``gel`` face that lies inside
+    the body, so a see-through body built of stacked boxes draws as one shell, not a stack of panes. A texel is inside
+    when the space just outside it lies in another unturned cube of its bone, or, in a ``layered`` look (a body of
+    stepped layers of crossed boxes), when a cube of the bone listed earlier has a face in the same plane over it (of
+    two flush faces, one draws). A look's ``shell`` names a body that several bones make up (a tier on a tier that
+    wobbles on it): their cubes cover each other's faces too, shrunk
+    across the face by the look's ``inset`` (3 pixels unless it says), so the seam stays covered while the parts move a
+    little against each other. A look's ``on`` names a shell the bone lies on (a rind on a body): the shell covers its
+    faces (with no inset), but it hides none of the shell's. Cubes of one bone never move apart, so what is covered at
+    rest stays covered. A bone turned at rest, or under a turned bone, still hollows itself but takes no part in a
+    shell, whose cubes are compared where they stand at rest."""
+    from geo_preview import faces
+    turned: dict[str, bool] = {}
+    for bone in geo["bones"]:
+        turned[bone["name"]] = bool(bone.get("rotation") and any(bone["rotation"])) or turned.get(bone.get("parent"), False)
+    Box = tuple[np.ndarray, np.ndarray]
+    own: dict[str, list[Box]] = {}
+    shells: dict[str, list[tuple[str, Box]]] = {}
+    specs: dict[str, dict] = {}
+    for bone in geo["bones"]:
+        flat = [c for c in bone.get("cubes", []) if "rotation" not in c]
+        if not flat:
+            continue
+        spec = look(bone["name"], parents, materials)
+        if "gel" not in spec.get("finish", []):
+            continue
+        specs[bone["name"]] = spec
+        own[bone["name"]] = [(np.array(c["origin"], float), np.array(c["origin"], float) + np.array(c["size"], float))
+                             for c in flat]
+        if spec.get("shell") and not turned[bone["name"]]:
+            shells.setdefault(spec["shell"], []).extend((bone["name"], b) for b in own[bone["name"]])
+    for bone in geo["bones"]:
+        name = bone["name"]
+        if name not in own:
+            continue
+        spec = specs[name]
+        inset = float(spec.get("inset", 3.0))
+        layered = "layered" in spec.get("finish", [])
+        whole = not turned[name]
+        foreign = [b for other, b in shells.get(spec.get("shell"), []) if other != name] \
+            if spec.get("shell") and whole else []
+        lying = [b for _, b in shells.get(spec["on"], [])] if spec.get("on") and whole else []
+        flat = [c for c in bone.get("cubes", []) if "rotation" not in c]
+        for n_cube, c in enumerate(flat):
+            for (fx, fy, fw, fh), o, s, t in faces(c):
+                w, h = int(round(fw * k)), int(round(fh * k))
+                if w <= 0 or h <= 0:
+                    continue
+                normal = np.cross(s, t) / np.linalg.norm(np.cross(s, t))
+                across = 1.0 - np.abs(normal)  # the face's own two axes
+                lo_f, hi_f = np.minimum(o, o + s + t) - 0.02, np.maximum(o, o + s + t) + 0.02
+                ii, jj = np.meshgrid((np.arange(w) + 0.5) / w, (np.arange(h) + 0.5) / h)
+                p = o + s * ii[..., None] + t * jj[..., None]
+                out, inn = p + 0.01 * normal, p - 0.01 * normal
+                cover = np.zeros((h, w), dtype=bool)
+                boxes = [(i, lo, hi) for i, (lo, hi) in enumerate(own[name]) if i != n_cube]
+                boxes += [(-1, lo + inset * across, hi - inset * across) for lo, hi in foreign]
+                boxes += [(-1, lo, hi) for lo, hi in lying]
+                for i, lo, hi in boxes:
+                    if np.any(hi < lo_f) or np.any(lo > hi_f):
+                        continue
+                    outside = np.all((out > lo + 1e-6) & (out < hi - 1e-6), axis=-1)
+                    cover |= outside
+                    if layered and 0 <= i < n_cube:  # an earlier cube's face in the same plane draws instead
+                        cover |= np.all((inn > lo + 1e-6) & (inn < hi - 1e-6), axis=-1) & ~outside
+                ys, xs = np.nonzero(cover)
+                base[int(round(fy * k)) + ys, int(round(fx * k)) + xs, 3] = 0
+                glow[int(round(fy * k)) + ys, int(round(fx * k)) + xs, 3] = 0
 
 
 def main() -> int:

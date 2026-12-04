@@ -25,7 +25,7 @@ Status: **built** = a fight exists in `mods/exile-frontier/.../boss/` (models on
 | Rung | Boss | Status | Signature verb | Model | Plan |
 | --- | --- | --- | --- | --- | --- |
 | 1 | The Tolling Ring | built | Be off the ground on the beat: jump the toll, stay down for the Hush | Bronze bell chandelier, 6 blocks, multipart bells | [01](01-tolling-ring.md) |
-| 1b *side* | The Ooze Regent | drafted (#55) | Go inside: dive into the gel to strike its regulator, out before it clenches | Stepped sky-blue gel mound, brass heart, 4 blocks | [02](02-ooze-regent.md) |
+| 1b *side* | The Ooze Regent | drafted (#55) | Go inside: dive into the gel to strike its nucleus, out before it clenches | A sky-blue drop of gel round a living nucleus, crystal-crowned, 4 blocks | [02](02-ooze-regent.md) |
 | 2 | The Splinter Matriarch | slice 1 built (#2046; arena #13) | Unstring her: snap web pegs to choose her lanes, snap her strand to drop her | Ink-violet crystal spider, 5 blocks, multipart | [03](03-splinter-matriarch.md) |
 | 2 *side* | The Thrummother | drafted (#53) | Read her dance: spoke and buzz count say where the swarm lands | Comb-crusted queen bee, 5.4 blocks long | [04](04-thrummother.md) |
 | 3 | The Mossback Engine | drafted (#13); model built | Lead its burrow: plough out the cogvines and break it on the piers' footings | Create-cased brass pill bug, 6.1 blocks, that curls into a drill wheel and tunnels | [05](05-mossback-engine.md) |
@@ -349,9 +349,9 @@ planning pass left them follow.
 - Model: grow to 6 blocks with tenor and chain (new texture and parts; recommended), or keep 4 blocks and add the tenor.
 
 **02 Ooze Regent**
-- Gel Regulator opens: slimesteel alloying in Act 1-2 (recommended), Tinkers slime gear, or nothing (trophy side boss).
+- Regent's Nucleus opens: slimesteel alloying in Act 1-2 (recommended), Tinkers slime gear, or nothing (trophy side boss).
 - Row: optional side rung 1b (recommended), or a required rung between the Ring and the Matriarch.
-- Name collides with the Slag Regent: rename to The Sounding Pool (recommended), The Ooze Sovereign or The Stuck Regulator, or keep it.
+- Name collides with the Slag Regent: rename to The Sounding Pool (recommended) or The Ooze Sovereign, or keep it.
 
 **03 Splinter Matriarch**
 - Arena: a fixed terraced heart-hollow at every Discord Heart (needs #13 worldgen; plan), or whatever chasm the third heart is in.

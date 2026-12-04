@@ -21,7 +21,9 @@ Finishes: rust, soot, verdigris (weathering); rivets, seams; filigree (engraved 
 glowing); grille (molten bars on the front); stitching (a tar seam inside the edge); frost (glass sparkle, glowing);
 stripe (a checked enamel band, glowing); casing / dark_casing (Create's casings: a frame a model pixel wide in the
 body's metal round a panel of light or dark planks, on the sides and underside); glow (the whole box glows); clear
-(see-through glass: draw with a translucent render type); worn (bright worn edges, on by default for metals).
+(see-through glass: draw with a translucent render type); gel / dense (see-through slime and its darker,
+near-opaque rind, likewise translucent; with layered, one calm shade a face, for a body of stepped layers); worn (bright
+worn edges, on by default for metals).
 And heat: the metal's own glow as it heats, painted on the glow sheet only, so the game can fade it in (the Foundry
 Keeper's iron, FoundryKeeperGeoModel).
 """
@@ -146,6 +148,8 @@ class Skin:
         tone = np.full((hm, wm), BASE.get(material, 0.5) + LIFT[side])
         tone += (0.12 if upright else 0.04) * (0.5 - v) + 0.04 * (0.5 - u)
         tone += self.detail(material, hm, wm, rng)
+        if "dense" in finish:
+            tone -= 0.15  # gel's rind: a deeper shade of the same slime
         if upright:
             tone -= 0.12 * smoothstep(0.7, 1.0, v)
         if material in METALS:
@@ -179,6 +183,46 @@ class Skin:
                 streak = np.abs((uu - vv * 0.8) - 0.18) < 0.035
                 rgb[streak] = self.colour(material, np.full(streak.sum(), 0.98))
                 alpha = np.where(streak, 235.0, alpha)
+        if "gel" in finish and "layered" in finish:
+            # Gel built of stepped layers (the Ooze Regent's drop): a face has no frame and no light band of its own
+            # (either would draw every layer as a box), only one calm shade, its side's light, so the ledges (top
+            # faces) catch the light; a wide ledge takes the glint, and a few bubbles float in it. Light passes
+            # through gel, so an underside is only a little darker than a side.
+            dense = "dense" in finish
+            calm = np.full((h, w), BASE.get(material, 0.5) + max(LIFT[side], -0.1) - (0.08 if dense else 0.0))
+            rgb = np.asarray(self.colour(material, calm), dtype=np.float64)
+            alpha = np.full((h, w), 155.0 if dense else 120.0)
+            if side == "top" and w >= 6 * k and h >= 6 * k:
+                glint = ((ii >= k) & (ii < 3 * k) & (jj >= k) & (jj < 2 * k)) | ((ii >= k) & (ii < 2 * k) & (jj >= 2 * k)
+                                                                              & (jj < 3 * k))
+                rgb[glint] = self.colour(material, np.full(glint.sum(), 0.97))
+                alpha = np.where(glint, 235.0, alpha)
+            bubbles = rng.random((h, w)) < (0.004 if dense else 0.01)
+            rgb[bubbles] = self.colour(material, np.full(bubbles.sum(), 0.88))
+            alpha = np.where(bubbles, 205.0, alpha)
+        elif "gel" in finish:
+            # Slime gel: see-through, but thick enough to read as a body, so whatever it swallowed shows through it.
+            # No glassy frame: a face's sides and foot melt into its body, only an upright face's top edge catches the
+            # light (a meniscus), with a glint at the top left as vanilla's slime has and a few bubbles. "dense" is a
+            # rind, a deeper, firmer skin. Drawn with a translucent render type, as glass is.
+            dense = "dense" in finish
+            # A calm body: light falls down the face in bands; clouds (the body's faint, the rind none) would break
+            # into blotches once the shades snap to the ramp.
+            calm = (BASE.get(material, 0.5) + LIFT[side] + (0.2 if upright else 0.06) * (0.5 - (jj + 0.5) / h)
+                    + (0.0 if dense else 0.03) * (up(noise[2])[:h, :w] - 0.5) - (0.15 if dense else 0.0))
+            rgb = np.asarray(self.colour(material, calm), dtype=np.float64)
+            alpha = np.where(left | right | bottom, 185.0 if dense else 150.0, 165.0 if dense else 118.0)
+            if upright:
+                rgb[top] = self.colour(material, calm[top] + 0.18)
+                alpha = np.where(top, 185.0, alpha)
+            if w >= 5 * k and h >= 4 * k:
+                glint = ((ii >= k) & (ii < 3 * k) & (jj >= k) & (jj < 2 * k)) | ((ii >= k) & (ii < 2 * k) & (jj >= 2 * k)
+                                                                              & (jj < 3 * k))
+                rgb[glint] = self.colour(material, np.full(glint.sum(), 0.97))
+                alpha = np.where(glint, 235.0, alpha)
+            bubbles = (rng.random((h, w)) < (0.004 if dense else 0.01)) & ~top
+            rgb[bubbles] = self.colour(material, np.full(bubbles.sum(), 0.88))
+            alpha = np.where(bubbles, 205.0, alpha)
         self.put(jj + y, ii + x, np.clip(rgb, 0, 255), alpha, glows)
         self.finish(side, x, y, w, h, material, finish, rng)
 

@@ -38,6 +38,11 @@ BOSSES = {"slag_regent": ["slag_regent"], "gale_orrery": ["gale_orrery", "orrery
           "tolling_ring": ["tolling_ring", "tolling_bell"], "foundry_keeper": ["foundry_keeper"],
           "splinter_matriarch": ["splinter_matriarch", "splinterling", "egg_sac"],
           "mossback_engine": ["mossback_engine"]}
+BOSSES["ooze_regent"] = ["ooze_regent", "gel_cork"]
+# model: its other skins, the same UVs painted with materials swapped (``<model>_<variant>.png`` and its glowmask), for a
+# boss whose look follows where it rose: the Ooze Regent and its corks in earth slime on an earth slime island.
+VARIANTS: dict[str, dict[str, dict[str, str]]] = {"ooze_regent": {"earth": {"sky_slime": "earth_slime"}},
+                                                  "gel_cork": {"earth": {"sky_slime": "earth_slime"}}}
 # (model, clip): factor every keyframe time is scaled by, for a drafted clip whose music was not the brief's. Clips
 # authored in a choreography (below) are written on their own beat and need none.
 RETIME: dict[tuple[str, str], float] = {}
@@ -63,6 +68,8 @@ CRACKS = {
     "splinter_matriarch": {"zones": ["core", "spire_a", "spire_b1", "spire_b2", "spire_c1", "spire_c2"],
                            "origins": ["thorax", "abdomen", "head", "leg_l2_femur", "leg_r3_femur"]},
 }
+# The nucleus (the weak point) cracks by its own hits, the crown's crystals as the body is hurt; gel never cracks.
+CRACKS["ooze_regent"] = {"zones": ["nucleus"], "origins": ["crown"]}
 # ``--only BOSS``: write just these bosses, so one boss's session never writes another's half-done drafts.
 ONLY: list[str] = []
 # ``--model NAME``: write just these models (a boss's projectile), leaving the rest of their boss's outputs alone.
@@ -112,6 +119,12 @@ def outputs() -> dict[str, np.ndarray | str]:
             out[os.path.join(ASSETS, "geo", "entity", model + ".geo.json")] = text(source)
             out[os.path.join(ASSETS, "textures", "entity", model + ".png")] = base
             out[os.path.join(ASSETS, "textures", "entity", model + "_glowmask.png")] = glow
+            for variant, swap in VARIANTS.get(model, {}).items():
+                looks = {b: {**spec, "material": swap.get(spec.get("material", ""), spec.get("material"))}
+                         for b, spec in materials.items()}
+                _, vbase, vglow = paint(copy.deepcopy(source["minecraft:geometry"][0]), looks, 2)
+                out[os.path.join(ASSETS, "textures", "entity", f"{model}_{variant}.png")] = vbase
+                out[os.path.join(ASSETS, "textures", "entity", f"{model}_{variant}_glowmask.png")] = vglow
             if model in CRACKS:
                 out[os.path.join(ASSETS, "textures", "entity", model + "_cracks.png")] = cracks(
                     source["minecraft:geometry"][0], materials, 2, **CRACKS[model])

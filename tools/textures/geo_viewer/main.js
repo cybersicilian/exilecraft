@@ -40,6 +40,9 @@ MODELS.tolling_ring = { ...PLAIN, cracks: range('bell_', 8) };
 MODELS.foundry_keeper = { ...PLAIN, zones: ['cradle', 'left_tongs'], hitboxes: ['mask', 'crucible', 'left_tongs'],
   cracks: ['head', 'cradle', 'left_tongs'] };
 MODELS.mossback_engine = { ...PLAIN, cracks: ['heart'], ambient: ['whirr'] };
+// under: ambient loops whose controllers the entity registers before the action's (the Ooze Regent's gel), so a
+// clip's keys win over theirs, as a later GeckoLib controller's do; the rest run over everything.
+MODELS.ooze_regent = { ...PLAIN, cracks: ['nucleus'], ambient: ['gel'], under: ['gel'] };
 const LIGHT = { day: 1.0, dusk: 0.82, night: 0.45 };
 const VIEWS = { '¾': [-35, 18], Front: [0, 10], Right: [90, 10], Back: [180, 10], Left: [-90, 10], Top: [-20, 70] };
 
@@ -133,22 +136,26 @@ function endMark() {
 function frame(t) {
   const c = current();
   let pose = {};
+  const below = state.cfg.under || [];
+  // each ambient loop on its own controller and clock
+  const ambient = (p, over) => state.cfg.ambient.filter((name) => below.includes(name) !== over).reduce((q, name) => {
+    const a = state.clips.get(name);
+    return a && name !== state.clip ? layer(q, poseAt(a, state.clocks.get(name) || 0), 1) : q;
+  }, p);
   if (c && isLoop(c)) {
-    pose = poseAt(c, t);
+    pose = ambient(poseAt(c, t), false);
   } else if (c) {
     const base = state.clips.get(state.base);
-    const under = base ? poseAt(base, t) : {};
+    const under = ambient(base ? poseAt(base, t) : {}, false);
     const blend = blendTime();
     const ta = t - blend;
     if (ta < 0) pose = layer(under, poseAt(c, 0), blend > 0 ? t / blend : 1);
     else if (ta <= c.length || c.loop === 'hold') pose = layer(under, poseAt(c, ta), 1);
     else pose = under;
+  } else {
+    pose = ambient(pose, false);
   }
-  for (const name of state.cfg.ambient) {
-    const a = state.clips.get(name);
-    // its own controller on its own clock
-    if (a && name !== state.clip) pose = layer(pose, poseAt(a, state.clocks.get(name) || 0), 1);
-  }
+  pose = ambient(pose, true);
   const hidden = new Set();
   // BossWear: a destroyed zone's bone hides, and its _crack1, _crack2 and _stump bones show from wear 1, 2 and 3
   for (const zone of new Set([...state.cfg.zones, ...state.cfg.cracks])) {
