@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-03 23:47 MST, by local-agent-mode-eng-journal: Kaplan's look, first slice (#2067, b4bf5cef). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-03 23:47 MST, by local-agent-mode-eng-journal: Boss fights rework on the Slag Regent's model (8913c68a). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
