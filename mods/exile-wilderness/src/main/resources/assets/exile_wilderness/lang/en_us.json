@@ -80,7 +80,7 @@
   "screen.exile_wilderness.atlas.held": "%s maps here · %s blank sheets",
   "screen.exile_wilderness.atlas.blocks": "%s blocks",
   "screen.exile_wilderness.atlas.empty": "No maps of this land yet. Drop a filled map or paper on the atlas in your inventory, and carry it.",
-  "screen.exile_wilderness.atlas.hint": "Drag to pan · Scroll to zoom · Click a region for its entry · Click a landmark to go to it · Space finds you · Right-click sends a spidertron, its remote in hand (Shift adds a stop)",
+  "screen.exile_wilderness.atlas.hint": "Drag to pan · Scroll to zoom · Click a region for its entry · Click a landmark to go to it · Space finds you",
   "screen.exile_wilderness.atlas.landmarks": "Landmarks",
   "screen.exile_wilderness.atlas.kind.peak": "Peak",
   "screen.exile_wilderness.atlas.kind.village": "Village",
