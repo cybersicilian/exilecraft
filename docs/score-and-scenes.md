@@ -130,7 +130,7 @@ The eight bespoke scenes:
 
 | ID | Scene | Who | Length | What the camera does | Music |
 |---|---|---|---|---|---|
-| W1 | The Wake | the player, first login only | 15 s | Black. Hiss. First person through frosted glass as it clears. The door unseals. The camera drifts out of the pod and back along the row: eleven pods, some long open and empty. It turns back to the player standing in their open pod and hands over. | F02 |
+| W1 | The Wake | the player, first wake only | 22 s | Black. Hiss. First person through frosted glass as it clears; the door opens while they are still inside. The camera drifts out of the pod and slowly along the rows: eleven pods, some long open and empty, a lamp failing by one; something old creaks in the hall. It comes back to the player standing in their open pod and hands over; the Caretaker limps up and greets them. | F02 |
 | S1 | Eleven Names | the reader | 15 s | A slow push-in on the Archive's open ledger; the page turns to the eleven names, the reader's own last, with its Iteration count. The page then opens in the player's hands (`Cue.read`). | F10 |
 | S2 | The Seal Breaks | everyone at the fight | 20 s | The Dragon's fall shot, then the Seal Shard cracks in close-up; the camera tilts up as the End's sky splits along the seal's mark and the first meteor drops through. | F07 |
 | S3 | The Engine Wakes | everyone in the hangar | 12 s | Dust falls from the hangar roof; lamps come on in a row; the war engine's eye lights. Leads straight into its reveal. | the boss's intro bars |
@@ -231,21 +231,25 @@ timeline for each scene.
 
 Seconds from the scene's start; *b* means a downbeat of the scene's track.
 
-**W1 The Wake** (15 s, the player, first login; built: `data/exile_frontier/exile/scenes/wake.json`)
+**W1 The Wake** (22 s, the player, a character's first wake; built: `data/exile_frontier/exile/scenes/wake.json`;
+reworked 2026-12-03, Ian: "play the musical cue, and make it more poignant")
 
 It rides the pod's own wake cycle (vent at 1.1 s, door unseals at 2.3 s, done at 3.5 s; `CryopodBlockEntity`), so
-the pod's sounds and blindness are the scene's first beats.
+the pod's sounds and blindness are the scene's first beats. It is slow on purpose: the first thing the pack says is
+that you are alone, and that someone kept the lights on for you anyway.
 
 | t | Camera | Sound | Music |
 |---|---|---|---|
-| 0 | the player's own eyes, inside the pod; black, the frost full; the letterbox closes over 1 s | room tone, then the pod's vent hiss at 1.1 | F02 fades in over 3 s |
-| 0.5-2 | black fades out; the pod's blindness still dims it | | |
-| 1.1-3 | the frost clears from the edges in | ice ticks on the glass | the handbell's three notes on *b* |
-| 2.3 | the door unseals | the latches and the seal's sigh (the pod's) | |
-| 2.8 | cut: just outside the open door at eye height, looking down the hall | | |
-| 2.8-5.5 | dolly forward and up out of the pod's alcove | | |
-| 5.5-11.5 | look left along the wall of pods, then right along the other: eleven pods, the open ones dark and long empty; FOV a touch wider | a lamp buzzes and flickers by an empty pod | F02's theme |
-| 11.5-15 | turn back and settle on the player standing in their open pod; the letterbox opens over 1.25 s; control returns at 15 with a cut to first person | | F02 plays on to its end, then 2 min of silence |
+| 0 | the player's own eyes, inside the pod; black, the frost full; the letterbox closes over 1.5 s | room tone, then the pod's vent hiss at 1.1 | F02 from the first frame (the scene's music cue) |
+| 0.7-3.2 | black fades out slowly; the pod's blindness still dims it | | |
+| 1.2-4 | the frost clears from the edges in | ice ticks on the glass, three times | the handbell's three notes |
+| 2.3-4.2 | still in their eyes: the door unseals and swings open in front of them | the latches and the seal's sigh (the pod's) | |
+| 4.2 | cut: just outside the open door at eye height, looking down the hall | | |
+| 4.2-7.5 | a slow dolly forward and up out of the pod's alcove | | |
+| 7.5-13 | look left along the wall of pods and push in on the empty ones; the place's name stands on the lower bar ("The Wake Hall", under it "above the Sunken Foundry") | a lamp by an empty pod clicks off, on, off | F02's theme |
+| 13-17.6 | look right along the other wall, and hold | far off, something old creaks (the Caretaker) | |
+| 17.6-22 | turn back and settle on the player standing in their open pod; the letterbox opens over 2 s; control returns at 22 with a cut to first person | | F02 plays on to its end (the director lets it finish, then loops the Wake Hall's F02) |
+| 23+ | the Caretaker, sent to their pod as the scene began (`CaretakerEntity.attend`), reaches it and greets them in a bubble: "There you are. Awake. Good." | its creak and a puff of steam | |
 
 **V act vista** (10 s, template; the arrival vista is the same anchored at the portal)
 

@@ -55,6 +55,9 @@ public final class MusicDirector {
         if (want != null && sounds.getSoundEvent(want.track()) == null) {
             want = null; // no sound for it yet: leave vanilla's music be
         }
+        if (want != null && SceneClient.sounding(want.track())) {
+            want = null; // a scene's cue of this very track plays on: let it finish, then loop it from the top
+        }
         int asked = ExileMusic.takeClientFade();
         if (want != null && now != null && want.track().equals(now.track())) {
             now = want; // the same track, perhaps on another layer now: keep it going

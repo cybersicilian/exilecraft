@@ -99,6 +99,15 @@ public final class SceneClient {
         return p != null && p.spec().cues().stream().anyMatch(c -> c instanceof SceneSpec.Sound s && s.music());
     }
 
+    /**
+     * True while a scene's music cue of {@code track} still sounds, in the scene or after it (a cue plays on to its
+     * end). The director leaves it be rather than start the same track over it: the Wake's F02 is also the Wake Hall's.
+     */
+    public static boolean sounding(ResourceLocation track) {
+        SoundInstance m = music;
+        return m != null && m.getLocation().equals(track) && Minecraft.getInstance().getSoundManager().isActive(m);
+    }
+
     static void tick() {
         clock++;
         Minecraft mc = Minecraft.getInstance();
