@@ -104,6 +104,25 @@ for _v, (_h, _s) in VOWELS.items():
 FOLD = {"c": "k", "q": "k", "w": "v", "j": "y", "x": "ks"}
 DOZENAL = "0123456789↊↋"  # ↊ ten, ↋ eleven: Unicode's own dozenal digits
 
+# Bound syllables: a consonant and the vowel after it share one character, the vowel cut as a mark over the
+# consonant (row -2, a free row between). The mark says the vowel by the same features as its own rune: a front
+# vowel's sits at the left, a back one's at the right, a close vowel's is a dot and a mid one's a short bar; "a",
+# the open vowel, is a bar over the whole rune. Syllables live in the Private Use Area from BOUND_BASE, in BINDS
+# order, each consonant's run in BOUND_VOWELS order (Script.URUN in exile-rules counts them the same way).
+BINDS = "pbmfvtdnszʃkgŋhrly"
+BOUND_VOWELS = "aeiou"
+BOUND_BASE = 0xE100
+HAT = -2  # the row a vowel mark sits in
+
+
+def hat(vowel: str, w: int) -> set[Px]:
+    cols = {"i": [0], "e": [0, 1], "u": [w - 1], "o": [w - 2, w - 1], "a": list(range(w))}[vowel]
+    return {(x, HAT) for x in cols}
+
+
+def bound(consonant: str, vowel: str) -> str:
+    return chr(BOUND_BASE + BINDS.index(consonant) * len(BOUND_VOWELS) + BOUND_VOWELS.index(vowel))
+
 
 def figure(n: int) -> set[Px]:
     px = {(x, 6) for x in range(W)}
@@ -140,6 +159,9 @@ def glyph_table() -> dict[str, set[Px]]:
     for d, ch in enumerate(DOZENAL):
         t[ch] = figure(d)
     t.update(PUNCT)
+    for c in BINDS:
+        for v in BOUND_VOWELS:
+            t[bound(c, v)] = t[c] | hat(v, width(t[c]))
     return t
 
 
@@ -149,23 +171,29 @@ def width(px: set[Px]) -> int:
 
 # ---------------------------------------------------------------- outputs
 
-def minecraft(table: dict[str, set[Px]]) -> None:
-    chars = list(table)
+def sheet(table: dict[str, set[Px]], chars: list[str], name: str, top: int, cell_h: int) -> dict:
+    """One bitmap provider: chars in rows of 16 cells, row `top` of a glyph at the top of its cell."""
     cols = 16
     rows = [chars[i:i + cols] for i in range(0, len(chars), cols)]
-    img = Image.new("RGBA", (cols * CELL, len(rows) * CELL), (0, 0, 0, 0))
+    img = Image.new("RGBA", (cols * CELL, len(rows) * cell_h), (0, 0, 0, 0))
     for r, row in enumerate(rows):
         for c, ch in enumerate(row):
             for x, y in table[ch]:
-                img.putpixel((c * CELL + x, r * CELL + y), (255, 255, 255, 255))
-    tex = ASSETS / "textures/font/urun.png"
+                img.putpixel((c * CELL + x, r * cell_h + y - top), (255, 255, 255, 255))
+    tex = ASSETS / f"textures/font/{name}.png"
     tex.parent.mkdir(parents=True, exist_ok=True)
     img.save(tex)
-    pad = "\u0000"
+    return {"type": "bitmap", "file": f"exile_core:font/{name}.png", "ascent": 7 - top, "height": cell_h,
+            "chars": ["".join(row).ljust(cols, "\u0000") for row in rows]}
+
+
+def minecraft(table: dict[str, set[Px]]) -> None:
+    tall = [ch for ch, px in table.items() if min(y for _, y in px) < 0]
+    plain = [ch for ch in table if ch not in tall]
     font = {"providers": [
         {"type": "space", "advances": {" ": 4}},
-        {"type": "bitmap", "file": "exile_core:font/urun.png", "ascent": 7, "height": CELL,
-         "chars": ["".join(row).ljust(cols, pad) for row in rows]},
+        sheet(table, plain, "urun", 0, CELL),
+        sheet(table, tall, "urun_bound", HAT, CELL - HAT),  # nine rows: the mark, a free row, the rune
         {"type": "reference", "id": "minecraft:default"},
     ]}
     out = ASSETS / "font/urun.json"
@@ -199,25 +227,36 @@ def truetype(table: dict[str, set[Px]], path: Path) -> None:
     fb.setupCharacterMap(cmap)
     fb.setupGlyf(glyphs)
     fb.setupHorizontalMetrics(metrics)
-    fb.setupHorizontalHeader(ascent=7 * u, descent=-u)
+    fb.setupHorizontalHeader(ascent=(7 - HAT) * u, descent=-u)
     fb.setupNameTable({"familyName": "Urun", "styleName": "Regular"})
-    fb.setupOS2(sTypoAscender=7 * u, sTypoDescender=-u, usWinAscent=7 * u, usWinDescent=u)
+    fb.setupOS2(sTypoAscender=(7 - HAT) * u, sTypoDescender=-u, usWinAscent=(7 - HAT) * u, usWinDescent=u)
     fb.setupPost()
     path.parent.mkdir(parents=True, exist_ok=True)
     fb.save(str(path))
 
 
-def spell(text: str) -> str:
-    """Latin Urun to the font's characters: sh as one letter, foreign letters folded, figures left as they are."""
-    s = text.replace("sh", "ʃ").replace("Sh", "ʃ").replace("SH", "ʃ")
-    return "".join(FOLD.get(c.lower(), c) for c in s)
+def spell(text: str, bind: bool = True) -> str:
+    """Latin Urun to the font's characters, as Script.spell: lower case, sh as one letter, foreign letters folded,
+    and each consonant with the vowel after it bound into one character."""
+    s = "".join(FOLD.get(c, c) for c in text.lower().replace("sh", "ʃ"))
+    if not bind:
+        return s
+    out, i = [], 0
+    while i < len(s):
+        if s[i] in BINDS and i + 1 < len(s) and s[i + 1] in BOUND_VOWELS:
+            out.append(bound(s[i], s[i + 1]))
+            i += 2
+        else:
+            out.append(s[i])
+            i += 1
+    return "".join(out)
 
 
-def render(text: str, scale: int = 4, colour=(60, 46, 30, 255)) -> Image.Image:
+def render(text: str, scale: int = 4, colour=(60, 46, 30, 255), bind: bool = True) -> Image.Image:
     table = glyph_table()
-    s = spell(text)
+    s = spell(text, bind)
     w = sum((width(table[c]) + 1) if c in table else 4 for c in s) + 2
-    img = Image.new("RGBA", (w * scale, (CELL + 2) * scale), (0, 0, 0, 0))
+    img = Image.new("RGBA", (w * scale, (CELL + 2 - HAT) * scale), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     x = 1
     for c in s:
@@ -225,7 +264,8 @@ def render(text: str, scale: int = 4, colour=(60, 46, 30, 255)) -> Image.Image:
             x += 4
             continue
         for gx, gy in table[c]:
-            d.rectangle([(x + gx) * scale, (1 + gy) * scale, (x + gx + 1) * scale - 1, (2 + gy) * scale - 1], fill=colour)
+            top = 1 - HAT + gy
+            d.rectangle([(x + gx) * scale, top * scale, (x + gx + 1) * scale - 1, (top + 1) * scale - 1], fill=colour)
         x += width(table[c]) + 1
     return img
 
@@ -233,39 +273,51 @@ def render(text: str, scale: int = 4, colour=(60, 46, 30, 255)) -> Image.Image:
 def specimen(path: Path) -> None:
     from PIL import ImageFont
 
-    table = glyph_table()
-    s, pad = 6, 24
+    s, pad, ink, faint = 6, 24, (60, 46, 30, 255), (110, 90, 60)
     try:
         label = ImageFont.truetype("/System/Library/Fonts/Supplemental/Georgia.ttf", 16)
     except OSError:
         label = ImageFont.load_default()
+    named = {"ʃ": "sh", "ŋ": "ng", "↊": "10", "↋": "11"}
     groups = [
         ("Lips", "p b m f v"), ("Tongue tip", "t d n s z ʃ"), ("Back", "k g ŋ h"), ("Flowing", "l r y"),
         ("Vowels", "i e a o u"), ("Figures (twelves)", " ".join(DOZENAL)),
     ]
     lines = ["Einharun Hun", "Einhar Tamun hunur dunim ve rukimut piraka.", "Rukimut makeso.",
              "Dalo unta kavgurnevta yenul kesash eka."]
-    cellw = 9 * s
-    img = Image.new("RGBA", (1100, 120 + len(groups) * 92 + len(lines) * 74), (236, 226, 200, 255))
+    img = Image.new("RGBA", (1100, 164 + len(groups) * 96 + 6 * 52 + 60 + len(lines) * 80), (236, 226, 200, 255))
     d = ImageDraw.Draw(img)
-    d.text((pad, pad), "Urun: the order's carved letters", fill=(60, 46, 30), font=label)
+    d.text((pad, pad), "Urun: the order's carved letters", fill=ink[:3], font=label)
     y = 64
-    ink = (60, 46, 30, 255)
     for title, chars in groups:
-        d.text((pad, y), title, fill=(110, 90, 60), font=label)
+        d.text((pad, y + 18), title, fill=faint, font=label)
         x = 220
         for ch in chars.split():
-            g = render(ch, s, ink)
-            img.alpha_composite(g, (x, y - 10))
-            name = {"ʃ": "sh", "ŋ": "ng", "↊": "10", "↋": "11"}.get(ch, ch)
-            d.text((x + 6, y + 58), name, fill=(110, 90, 60), font=label)
-            x += cellw + 14
-        y += 92
+            img.alpha_composite(render(ch, s, ink, bind=False), (x, y))
+            d.text((x + 6, y + 70), named.get(ch, ch), fill=faint, font=label)
+            x += 68
+        y += 96
+    # the bound syllables: consonants across, vowels down
+    y += 24
+    d.text((pad, y), "Bound: a consonant and its vowel in one rune", fill=ink[:3], font=label)
+    y += 30
+    x0, cw = 70, 56
+    for i, c in enumerate(BINDS):
+        d.text((x0 + i * cw + 8, y), named.get(c, c), fill=faint, font=label)
+    y += 22
+    for v in BOUND_VOWELS:
+        d.text((pad + 12, y + 14), v, fill=faint, font=label)
+        for i, c in enumerate(BINDS):
+            img.alpha_composite(render(c + v, 4, ink), (x0 + i * cw, y))
+        y += 52
+    y += 30
+    table = glyph_table()
     for line in lines:
-        g = render(line, 4, ink)
-        img.alpha_composite(g, (pad, y))
-        d.text((pad, y + 46), line, fill=(110, 90, 60), font=label)
-        y += 74
+        img.alpha_composite(render(line, 4, ink), (pad, y))
+        loose = sum(1 for ch in spell(line, bind=False) if ch in table)
+        tight = sum(1 for ch in spell(line) if ch in table)
+        d.text((pad, y + 52), f"{line}   ({tight} runes; {loose} unbound)", fill=faint, font=label)
+        y += 80
     path.parent.mkdir(parents=True, exist_ok=True)
     img.save(path)
 
@@ -273,7 +325,7 @@ def specimen(path: Path) -> None:
 def show(text: str) -> None:
     table = glyph_table()
     s = spell(text)
-    for row in range(H):
+    for row in range(HAT, H):
         line = ""
         for c in s:
             if c not in table:
@@ -290,7 +342,7 @@ def check(table: dict[str, set[Px]]) -> list[str]:
     for ch, px in table.items():
         if ch.isupper():
             continue
-        if any(not (0 <= x < W and 0 <= y < H) for x, y in px):
+        if any(not (0 <= x < W and HAT <= y < H) for x, y in px):
             bad.append(f"{ch!r} leaves the box")
         k = frozenset(px)
         if k in seen and seen[k] not in (".", ":") and ch not in (".", ":"):
@@ -300,7 +352,7 @@ def check(table: dict[str, set[Px]]) -> list[str]:
                         .read_text())
     snd = tongue["sounds"]
     for s in set(snd["onsets"]) | set(snd["nuclei"]) | set(snd["codas"]):
-        if spell(s) not in table:
+        if spell(s, bind=False) not in table:
             bad.append(f"no letter for the sound {s!r}")
     return bad
 
