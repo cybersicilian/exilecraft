@@ -184,6 +184,21 @@ def tally(n: int) -> Skel:
     return sk
 
 
+def fives_and_ones(n: int) -> Skel:
+    """A figure for bases thirteen to twenty, the tallies doubled: between a top line and a foot line, each one a
+    stroke hanging from the top, each five a stroke standing on the foot (19 is four hanging, three standing);
+    zero the two lines bare. Wider than a letter (x 0..6)."""
+    fives, ones = divmod(n, 5)
+    sk: Skel = [[(0, 0), (6, 0)], [(0, 6), (6, 6)]]
+    sk += [[(2 * i, 1), (2 * i, 2)] for i in range(ones)]
+    return sk + [[(2 * i, 4), (2 * i, 5)] for i in range(fives)]
+
+
+def figure(n: int, base: int) -> Skel:
+    """The figure for n in a base: hanging tallies up to twelve, tallies of fives and ones up to twenty."""
+    return tally(n) if base <= 12 else fives_and_ones(n)
+
+
 PUNCT: dict[str, Skel] = {
     ".": [[(0, 5), (0, 6)]], ",": [[(1, 4), (0, 6)]], ":": [[(0, 1), (0, 2)], [(0, 5), (0, 6)]],
     ";": [[(1, 1), (1, 2)], [(1, 4), (0, 6)]],

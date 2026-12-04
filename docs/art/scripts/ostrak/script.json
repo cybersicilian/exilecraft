@@ -11,6 +11,33 @@
  "font": "exile_core:script/ostrak",
  "digraphs": [],
  "inherent_vowel": "e",
+ "vowels": [
+  "a",
+  "e",
+  "o",
+  "u"
+ ],
+ "signs": true,
+ "figures": [
+  "U+0030",
+  "U+0031",
+  "U+0032",
+  "U+0033",
+  "U+0034",
+  "U+0035",
+  "U+0036",
+  "U+0037",
+  "U+0038",
+  "U+0039"
+ ],
+ "minecraft": [
+  {
+   "font": "exile_core:script/ostrak",
+   "height": 8,
+   "ascent": 7,
+   "use": "inscriptions: signs, banners, stones (1:1 pixels)"
+  }
+ ],
  "affixes": {},
  "bands": {
   "back": 0,
@@ -182,7 +209,7 @@
    "key": "·",
    "char": "U+E400",
    "group": "vowels",
-   "label": "first vowel",
+   "label": "first or last vowel",
    "aliases": [],
    "advance": 4,
    "bitmap": [

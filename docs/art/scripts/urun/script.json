@@ -14,17 +14,53 @@
   "th"
  ],
  "inherent_vowel": "a",
+ "vowels": [
+  "a",
+  "e",
+  "i",
+  "o",
+  "u"
+ ],
+ "signs": true,
+ "figures": [
+  "U+0030",
+  "U+0031",
+  "U+0032",
+  "U+0033",
+  "U+0034",
+  "U+0035",
+  "U+0036",
+  "U+0037",
+  "U+0038",
+  "U+0039",
+  "U+218A",
+  "U+218B"
+ ],
+ "minecraft": [
+  {
+   "font": "exile_core:script/urun",
+   "height": 21,
+   "ascent": 20,
+   "use": "inscriptions: signs, banners, stones (1:1 pixels)"
+  },
+  {
+   "font": "exile_core:script/urun_line",
+   "height": 11,
+   "ascent": 10,
+   "use": "lines of text: chat, books, tooltips"
+  }
+ ],
  "affixes": {
-  "-ash": "U+E51B",
-  "-osh": "U+E51D",
-  "-ast": "U+E51E",
-  "-im": "U+E518",
-  "-ka": "U+E519",
-  "-ri": "U+E51A",
-  "-an": "U+E51C",
-  "-um": "U+E51F",
-  "-ta": "U+E520",
-  "ma-": "U+E521"
+  "-ash": "U+E51A",
+  "-osh": "U+E51C",
+  "-ast": "U+E51D",
+  "-im": "U+E517",
+  "-ka": "U+E518",
+  "-ri": "U+E519",
+  "-an": "U+E51B",
+  "-um": "U+E51E",
+  "-ta": "U+E51F",
+  "ma-": "U+E520"
  },
  "bands": {
   "lab": 0,
@@ -317,39 +353,6 @@
    ]
   },
   {
-   "key": "i",
-   "char": "U+0069",
-   "group": "vowels",
-   "label": "i",
-   "aliases": [
-    "U+0049"
-   ],
-   "advance": 7,
-   "bitmap": [
-    "...........",
-    "...........",
-    "...........",
-    "...........",
-    "...........",
-    "######.....",
-    "#..........",
-    "#..........",
-    "#..........",
-    "#..........",
-    "######.....",
-    "...........",
-    "...........",
-    "...........",
-    "...........",
-    "...........",
-    "...........",
-    "...........",
-    "...........",
-    "...........",
-    "..........."
-   ]
-  },
-  {
    "key": "l",
    "char": "U+006C",
    "group": "consonants",
@@ -379,6 +382,39 @@
     "######.....",
     "#..........",
     "#..........",
+    "..........."
+   ]
+  },
+  {
+   "key": "i",
+   "char": "U+0069",
+   "group": "vowels",
+   "label": "i",
+   "aliases": [
+    "U+0049"
+   ],
+   "advance": 7,
+   "bitmap": [
+    "...........",
+    "...........",
+    "...........",
+    "...........",
+    "...........",
+    "######.....",
+    "#..........",
+    "#..........",
+    "#..........",
+    "#..........",
+    "######.....",
+    "...........",
+    "...........",
+    "...........",
+    "...........",
+    "...........",
+    "...........",
+    "...........",
+    "...........",
+    "...........",
     "..........."
    ]
   },
@@ -3472,8 +3508,39 @@
    ]
   },
   {
-   "key": "r|i|",
+   "key": "r|e|n",
    "char": "U+E440",
+   "group": "blocks",
+   "label": "ren",
+   "aliases": [],
+   "advance": 10,
+   "bitmap": [
+    "...........",
+    "...........",
+    "...........",
+    "...........",
+    "...........",
+    "...........",
+    "...........",
+    "#..........",
+    "###........",
+    "#...###....",
+    "#...#......",
+    "#...###....",
+    "#..........",
+    "#..........",
+    "...........",
+    "...........",
+    "...........",
+    "......##...",
+    ".......##..",
+    "..######...",
+    "..........."
+   ]
+  },
+  {
+   "key": "r|i|",
+   "char": "U+E441",
    "group": "blocks",
    "label": "ri",
    "aliases": [],
@@ -3504,7 +3571,7 @@
   },
   {
    "key": "r|u|n",
-   "char": "U+E441",
+   "char": "U+E442",
    "group": "blocks",
    "label": "run",
    "aliases": [],
@@ -3535,7 +3602,7 @@
   },
   {
    "key": "r|u|r",
-   "char": "U+E442",
+   "char": "U+E443",
    "group": "blocks",
    "label": "rur",
    "aliases": [],
@@ -3566,7 +3633,7 @@
   },
   {
    "key": "r|u|s",
-   "char": "U+E443",
+   "char": "U+E444",
    "group": "blocks",
    "label": "rus",
    "aliases": [],
@@ -3597,7 +3664,7 @@
   },
   {
    "key": "sh|a|",
-   "char": "U+E444",
+   "char": "U+E445",
    "group": "blocks",
    "label": "sha",
    "aliases": [],
@@ -3628,7 +3695,7 @@
   },
   {
    "key": "s|a|sh",
-   "char": "U+E445",
+   "char": "U+E446",
    "group": "blocks",
    "label": "sash",
    "aliases": [],
@@ -3659,7 +3726,7 @@
   },
   {
    "key": "s|e|m",
-   "char": "U+E446",
+   "char": "U+E447",
    "group": "blocks",
    "label": "sem",
    "aliases": [],
@@ -3690,7 +3757,7 @@
   },
   {
    "key": "s|i|l",
-   "char": "U+E447",
+   "char": "U+E448",
    "group": "blocks",
    "label": "sil",
    "aliases": [],
@@ -3721,7 +3788,7 @@
   },
   {
    "key": "s|u|",
-   "char": "U+E448",
+   "char": "U+E449",
    "group": "blocks",
    "label": "su",
    "aliases": [],
@@ -3752,7 +3819,7 @@
   },
   {
    "key": "s|u|m",
-   "char": "U+E449",
+   "char": "U+E44A",
    "group": "blocks",
    "label": "sum",
    "aliases": [],
@@ -3783,7 +3850,7 @@
   },
   {
    "key": "t|a|sh",
-   "char": "U+E44A",
+   "char": "U+E44B",
    "group": "blocks",
    "label": "tash",
    "aliases": [],
@@ -3814,7 +3881,7 @@
   },
   {
    "key": "t|i|",
-   "char": "U+E44B",
+   "char": "U+E44C",
    "group": "blocks",
    "label": "ti",
    "aliases": [],
@@ -3845,7 +3912,7 @@
   },
   {
    "key": "t|i|k",
-   "char": "U+E44C",
+   "char": "U+E44D",
    "group": "blocks",
    "label": "tik",
    "aliases": [],
@@ -3876,7 +3943,7 @@
   },
   {
    "key": "t|i|s",
-   "char": "U+E44D",
+   "char": "U+E44E",
    "group": "blocks",
    "label": "tis",
    "aliases": [],
@@ -3907,7 +3974,7 @@
   },
   {
    "key": "w|a|",
-   "char": "U+E44E",
+   "char": "U+E44F",
    "group": "blocks",
    "label": "wa",
    "aliases": [],
@@ -3937,8 +4004,39 @@
    ]
   },
   {
+   "key": "w|i|k",
+   "char": "U+E450",
+   "group": "blocks",
+   "label": "wik",
+   "aliases": [],
+   "advance": 10,
+   "bitmap": [
+    "...........",
+    "...........",
+    "...........",
+    "...........",
+    "...........",
+    "...........",
+    "...........",
+    "..#...###..",
+    "..#...#....",
+    "..#...###..",
+    "..#........",
+    "..###......",
+    "..#.#......",
+    "###.#......",
+    "...........",
+    "...........",
+    "...........",
+    "....###....",
+    "......#....",
+    "..#######..",
+    "..........."
+   ]
+  },
+  {
    "key": "|i|k",
-   "char": "U+E44F",
+   "char": "U+E451",
    "group": "blocks",
    "label": "ik",
    "aliases": [],
@@ -3969,7 +4067,7 @@
   },
   {
    "key": "|i|r",
-   "char": "U+E450",
+   "char": "U+E452",
    "group": "blocks",
    "label": "ir",
    "aliases": [],
@@ -4000,7 +4098,7 @@
   },
   {
    "key": "|i|s",
-   "char": "U+E451",
+   "char": "U+E453",
    "group": "blocks",
    "label": "is",
    "aliases": [],
@@ -4031,7 +4129,7 @@
   },
   {
    "key": "|o|r",
-   "char": "U+E452",
+   "char": "U+E454",
    "group": "blocks",
    "label": "or",
    "aliases": [],
@@ -4062,7 +4160,7 @@
   },
   {
    "key": "|u|k",
-   "char": "U+E453",
+   "char": "U+E455",
    "group": "blocks",
    "label": "uk",
    "aliases": [],
@@ -4093,7 +4191,7 @@
   },
   {
    "key": "|u|n",
-   "char": "U+E454",
+   "char": "U+E456",
    "group": "blocks",
    "label": "un",
    "aliases": [],
@@ -4124,7 +4222,7 @@
   },
   {
    "key": "|u|r",
-   "char": "U+E455",
+   "char": "U+E457",
    "group": "blocks",
    "label": "ur",
    "aliases": [],
@@ -4155,7 +4253,7 @@
   },
   {
    "key": "b|a|r",
-   "char": "U+E456",
+   "char": "U+E458",
    "group": "blocks",
    "label": "bar",
    "aliases": [],
@@ -4186,7 +4284,7 @@
   },
   {
    "key": "b|e|h",
-   "char": "U+E457",
+   "char": "U+E459",
    "group": "blocks",
    "label": "beh",
    "aliases": [],
@@ -4217,7 +4315,7 @@
   },
   {
    "key": "b|e|l",
-   "char": "U+E458",
+   "char": "U+E45A",
    "group": "blocks",
    "label": "bel",
    "aliases": [],
@@ -4248,7 +4346,7 @@
   },
   {
    "key": "b|o|m",
-   "char": "U+E459",
+   "char": "U+E45B",
    "group": "blocks",
    "label": "bom",
    "aliases": [],
@@ -4279,7 +4377,7 @@
   },
   {
    "key": "b|o|r",
-   "char": "U+E45A",
+   "char": "U+E45C",
    "group": "blocks",
    "label": "bor",
    "aliases": [],
@@ -4310,7 +4408,7 @@
   },
   {
    "key": "b|u|r",
-   "char": "U+E45B",
+   "char": "U+E45D",
    "group": "blocks",
    "label": "bur",
    "aliases": [],
@@ -4341,7 +4439,7 @@
   },
   {
    "key": "d|a|l",
-   "char": "U+E45C",
+   "char": "U+E45E",
    "group": "blocks",
    "label": "dal",
    "aliases": [],
@@ -4372,7 +4470,7 @@
   },
   {
    "key": "d|e|",
-   "char": "U+E45D",
+   "char": "U+E45F",
    "group": "blocks",
    "label": "de",
    "aliases": [],
@@ -4403,7 +4501,7 @@
   },
   {
    "key": "d|e|k",
-   "char": "U+E45E",
+   "char": "U+E460",
    "group": "blocks",
    "label": "dek",
    "aliases": [],
@@ -4434,7 +4532,7 @@
   },
   {
    "key": "d|o|g",
-   "char": "U+E45F",
+   "char": "U+E461",
    "group": "blocks",
    "label": "dog",
    "aliases": [],
@@ -4465,7 +4563,7 @@
   },
   {
    "key": "d|o|k",
-   "char": "U+E460",
+   "char": "U+E462",
    "group": "blocks",
    "label": "dok",
    "aliases": [],
@@ -4496,7 +4594,7 @@
   },
   {
    "key": "d|o|s",
-   "char": "U+E461",
+   "char": "U+E463",
    "group": "blocks",
    "label": "dos",
    "aliases": [],
@@ -4527,7 +4625,7 @@
   },
   {
    "key": "d|o|sh",
-   "char": "U+E462",
+   "char": "U+E464",
    "group": "blocks",
    "label": "dosh",
    "aliases": [],
@@ -4558,7 +4656,7 @@
   },
   {
    "key": "d|u|l",
-   "char": "U+E463",
+   "char": "U+E465",
    "group": "blocks",
    "label": "dul",
    "aliases": [],
@@ -4589,7 +4687,7 @@
   },
   {
    "key": "d|u|r",
-   "char": "U+E464",
+   "char": "U+E466",
    "group": "blocks",
    "label": "dur",
    "aliases": [],
@@ -4620,7 +4718,7 @@
   },
   {
    "key": "g|a|",
-   "char": "U+E465",
+   "char": "U+E467",
    "group": "blocks",
    "label": "ga",
    "aliases": [],
@@ -4651,7 +4749,7 @@
   },
   {
    "key": "g|a|m",
-   "char": "U+E466",
+   "char": "U+E468",
    "group": "blocks",
    "label": "gam",
    "aliases": [],
@@ -4682,7 +4780,7 @@
   },
   {
    "key": "g|a|th",
-   "char": "U+E467",
+   "char": "U+E469",
    "group": "blocks",
    "label": "gath",
    "aliases": [],
@@ -4713,7 +4811,7 @@
   },
   {
    "key": "g|e|",
-   "char": "U+E468",
+   "char": "U+E46A",
    "group": "blocks",
    "label": "ge",
    "aliases": [],
@@ -4744,7 +4842,7 @@
   },
   {
    "key": "g|e|sh",
-   "char": "U+E469",
+   "char": "U+E46B",
    "group": "blocks",
    "label": "gesh",
    "aliases": [],
@@ -4775,7 +4873,7 @@
   },
   {
    "key": "g|i|r",
-   "char": "U+E46A",
+   "char": "U+E46C",
    "group": "blocks",
    "label": "gir",
    "aliases": [],
@@ -4806,7 +4904,7 @@
   },
   {
    "key": "g|o|",
-   "char": "U+E46B",
+   "char": "U+E46D",
    "group": "blocks",
    "label": "go",
    "aliases": [],
@@ -4837,7 +4935,7 @@
   },
   {
    "key": "g|o|l",
-   "char": "U+E46C",
+   "char": "U+E46E",
    "group": "blocks",
    "label": "gol",
    "aliases": [],
@@ -4868,7 +4966,7 @@
   },
   {
    "key": "g|o|n",
-   "char": "U+E46D",
+   "char": "U+E46F",
    "group": "blocks",
    "label": "gon",
    "aliases": [],
@@ -4899,7 +4997,7 @@
   },
   {
    "key": "g|o|r",
-   "char": "U+E46E",
+   "char": "U+E470",
    "group": "blocks",
    "label": "gor",
    "aliases": [],
@@ -4930,7 +5028,7 @@
   },
   {
    "key": "g|u|b",
-   "char": "U+E46F",
+   "char": "U+E471",
    "group": "blocks",
    "label": "gub",
    "aliases": [],
@@ -4961,7 +5059,7 @@
   },
   {
    "key": "g|u|r",
-   "char": "U+E470",
+   "char": "U+E472",
    "group": "blocks",
    "label": "gur",
    "aliases": [],
@@ -4992,7 +5090,7 @@
   },
   {
    "key": "h|a|n",
-   "char": "U+E471",
+   "char": "U+E473",
    "group": "blocks",
    "label": "han",
    "aliases": [],
@@ -5023,7 +5121,7 @@
   },
   {
    "key": "h|a|s",
-   "char": "U+E472",
+   "char": "U+E474",
    "group": "blocks",
    "label": "has",
    "aliases": [],
@@ -5054,7 +5152,7 @@
   },
   {
    "key": "h|e|",
-   "char": "U+E473",
+   "char": "U+E475",
    "group": "blocks",
    "label": "he",
    "aliases": [],
@@ -5085,7 +5183,7 @@
   },
   {
    "key": "h|e|d",
-   "char": "U+E474",
+   "char": "U+E476",
    "group": "blocks",
    "label": "hed",
    "aliases": [],
@@ -5116,7 +5214,7 @@
   },
   {
    "key": "h|e|l",
-   "char": "U+E475",
+   "char": "U+E477",
    "group": "blocks",
    "label": "hel",
    "aliases": [],
@@ -5147,7 +5245,7 @@
   },
   {
    "key": "h|e|n",
-   "char": "U+E476",
+   "char": "U+E478",
    "group": "blocks",
    "label": "hen",
    "aliases": [],
@@ -5178,7 +5276,7 @@
   },
   {
    "key": "h|e|sh",
-   "char": "U+E477",
+   "char": "U+E479",
    "group": "blocks",
    "label": "hesh",
    "aliases": [],
@@ -5209,7 +5307,7 @@
   },
   {
    "key": "h|i|n",
-   "char": "U+E478",
+   "char": "U+E47A",
    "group": "blocks",
    "label": "hin",
    "aliases": [],
@@ -5240,7 +5338,7 @@
   },
   {
    "key": "h|o|b",
-   "char": "U+E479",
+   "char": "U+E47B",
    "group": "blocks",
    "label": "hob",
    "aliases": [],
@@ -5271,7 +5369,7 @@
   },
   {
    "key": "h|o|r",
-   "char": "U+E47A",
+   "char": "U+E47C",
    "group": "blocks",
    "label": "hor",
    "aliases": [],
@@ -5302,7 +5400,7 @@
   },
   {
    "key": "h|u|k",
-   "char": "U+E47B",
+   "char": "U+E47D",
    "group": "blocks",
    "label": "huk",
    "aliases": [],
@@ -5333,7 +5431,7 @@
   },
   {
    "key": "h|u|n",
-   "char": "U+E47C",
+   "char": "U+E47E",
    "group": "blocks",
    "label": "hun",
    "aliases": [],
@@ -5364,7 +5462,7 @@
   },
   {
    "key": "h|u|r",
-   "char": "U+E47D",
+   "char": "U+E47F",
    "group": "blocks",
    "label": "hur",
    "aliases": [],
@@ -5395,7 +5493,7 @@
   },
   {
    "key": "k|a|d",
-   "char": "U+E47E",
+   "char": "U+E480",
    "group": "blocks",
    "label": "kad",
    "aliases": [],
@@ -5426,7 +5524,7 @@
   },
   {
    "key": "k|a|m",
-   "char": "U+E47F",
+   "char": "U+E481",
    "group": "blocks",
    "label": "kam",
    "aliases": [],
@@ -5457,7 +5555,7 @@
   },
   {
    "key": "k|a|n",
-   "char": "U+E480",
+   "char": "U+E482",
    "group": "blocks",
    "label": "kan",
    "aliases": [],
@@ -5488,7 +5586,7 @@
   },
   {
    "key": "k|a|s",
-   "char": "U+E481",
+   "char": "U+E483",
    "group": "blocks",
    "label": "kas",
    "aliases": [],
@@ -5519,7 +5617,7 @@
   },
   {
    "key": "k|e|d",
-   "char": "U+E482",
+   "char": "U+E484",
    "group": "blocks",
    "label": "ked",
    "aliases": [],
@@ -5550,7 +5648,7 @@
   },
   {
    "key": "k|e|n",
-   "char": "U+E483",
+   "char": "U+E485",
    "group": "blocks",
    "label": "ken",
    "aliases": [],
@@ -5581,7 +5679,7 @@
   },
   {
    "key": "k|e|t",
-   "char": "U+E484",
+   "char": "U+E486",
    "group": "blocks",
    "label": "ket",
    "aliases": [],
@@ -5611,39 +5709,8 @@
    ]
   },
   {
-   "key": "k|i|m",
-   "char": "U+E485",
-   "group": "blocks",
-   "label": "kim",
-   "aliases": [],
-   "advance": 10,
-   "bitmap": [
-    "...........",
-    "...........",
-    "...........",
-    "...........",
-    "...........",
-    "...........",
-    "...........",
-    "#...###....",
-    "#...#......",
-    "#.#.###....",
-    "#.#........",
-    "###........",
-    "#..........",
-    "#..........",
-    "...........",
-    "...........",
-    "...........",
-    "..##.......",
-    "...##......",
-    "....#####..",
-    "..........."
-   ]
-  },
-  {
    "key": "k|i|s",
-   "char": "U+E486",
+   "char": "U+E487",
    "group": "blocks",
    "label": "kis",
    "aliases": [],
@@ -5674,7 +5741,7 @@
   },
   {
    "key": "k|o|l",
-   "char": "U+E487",
+   "char": "U+E488",
    "group": "blocks",
    "label": "kol",
    "aliases": [],
@@ -5705,7 +5772,7 @@
   },
   {
    "key": "k|o|r",
-   "char": "U+E488",
+   "char": "U+E489",
    "group": "blocks",
    "label": "kor",
    "aliases": [],
@@ -5736,7 +5803,7 @@
   },
   {
    "key": "k|u|m",
-   "char": "U+E489",
+   "char": "U+E48A",
    "group": "blocks",
    "label": "kum",
    "aliases": [],
@@ -5767,7 +5834,7 @@
   },
   {
    "key": "k|u|n",
-   "char": "U+E48A",
+   "char": "U+E48B",
    "group": "blocks",
    "label": "kun",
    "aliases": [],
@@ -5798,7 +5865,7 @@
   },
   {
    "key": "k|u|p",
-   "char": "U+E48B",
+   "char": "U+E48C",
    "group": "blocks",
    "label": "kup",
    "aliases": [],
@@ -5829,7 +5896,7 @@
   },
   {
    "key": "l|e|g",
-   "char": "U+E48C",
+   "char": "U+E48D",
    "group": "blocks",
    "label": "leg",
    "aliases": [],
@@ -5860,7 +5927,7 @@
   },
   {
    "key": "l|e|k",
-   "char": "U+E48D",
+   "char": "U+E48E",
    "group": "blocks",
    "label": "lek",
    "aliases": [],
@@ -5891,7 +5958,7 @@
   },
   {
    "key": "l|e|m",
-   "char": "U+E48E",
+   "char": "U+E48F",
    "group": "blocks",
    "label": "lem",
    "aliases": [],
@@ -5922,7 +5989,7 @@
   },
   {
    "key": "l|i|v",
-   "char": "U+E48F",
+   "char": "U+E490",
    "group": "blocks",
    "label": "liv",
    "aliases": [],
@@ -5953,7 +6020,7 @@
   },
   {
    "key": "l|o|m",
-   "char": "U+E490",
+   "char": "U+E491",
    "group": "blocks",
    "label": "lom",
    "aliases": [],
@@ -5984,7 +6051,7 @@
   },
   {
    "key": "l|u|m",
-   "char": "U+E491",
+   "char": "U+E492",
    "group": "blocks",
    "label": "lum",
    "aliases": [],
@@ -6015,7 +6082,7 @@
   },
   {
    "key": "m|a|l",
-   "char": "U+E492",
+   "char": "U+E493",
    "group": "blocks",
    "label": "mal",
    "aliases": [],
@@ -6046,7 +6113,7 @@
   },
   {
    "key": "m|a|r",
-   "char": "U+E493",
+   "char": "U+E494",
    "group": "blocks",
    "label": "mar",
    "aliases": [],
@@ -6077,7 +6144,7 @@
   },
   {
    "key": "m|a|s",
-   "char": "U+E494",
+   "char": "U+E495",
    "group": "blocks",
    "label": "mas",
    "aliases": [],
@@ -6108,7 +6175,7 @@
   },
   {
    "key": "m|e|k",
-   "char": "U+E495",
+   "char": "U+E496",
    "group": "blocks",
    "label": "mek",
    "aliases": [],
@@ -6139,7 +6206,7 @@
   },
   {
    "key": "m|e|s",
-   "char": "U+E496",
+   "char": "U+E497",
    "group": "blocks",
    "label": "mes",
    "aliases": [],
@@ -6170,7 +6237,7 @@
   },
   {
    "key": "m|e|sh",
-   "char": "U+E497",
+   "char": "U+E498",
    "group": "blocks",
    "label": "mesh",
    "aliases": [],
@@ -6201,7 +6268,7 @@
   },
   {
    "key": "m|i|",
-   "char": "U+E498",
+   "char": "U+E499",
    "group": "blocks",
    "label": "mi",
    "aliases": [],
@@ -6232,7 +6299,7 @@
   },
   {
    "key": "m|o|k",
-   "char": "U+E499",
+   "char": "U+E49A",
    "group": "blocks",
    "label": "mok",
    "aliases": [],
@@ -6263,7 +6330,7 @@
   },
   {
    "key": "m|o|l",
-   "char": "U+E49A",
+   "char": "U+E49B",
    "group": "blocks",
    "label": "mol",
    "aliases": [],
@@ -6294,7 +6361,7 @@
   },
   {
    "key": "m|u|l",
-   "char": "U+E49B",
+   "char": "U+E49C",
    "group": "blocks",
    "label": "mul",
    "aliases": [],
@@ -6325,7 +6392,7 @@
   },
   {
    "key": "m|u|n",
-   "char": "U+E49C",
+   "char": "U+E49D",
    "group": "blocks",
    "label": "mun",
    "aliases": [],
@@ -6356,7 +6423,7 @@
   },
   {
    "key": "m|u|r",
-   "char": "U+E49D",
+   "char": "U+E49E",
    "group": "blocks",
    "label": "mur",
    "aliases": [],
@@ -6387,7 +6454,7 @@
   },
   {
    "key": "n|a|k",
-   "char": "U+E49E",
+   "char": "U+E49F",
    "group": "blocks",
    "label": "nak",
    "aliases": [],
@@ -6418,7 +6485,7 @@
   },
   {
    "key": "n|a|n",
-   "char": "U+E49F",
+   "char": "U+E4A0",
    "group": "blocks",
    "label": "nan",
    "aliases": [],
@@ -6449,7 +6516,7 @@
   },
   {
    "key": "n|a|r",
-   "char": "U+E4A0",
+   "char": "U+E4A1",
    "group": "blocks",
    "label": "nar",
    "aliases": [],
@@ -6480,7 +6547,7 @@
   },
   {
    "key": "n|e|b",
-   "char": "U+E4A1",
+   "char": "U+E4A2",
    "group": "blocks",
    "label": "neb",
    "aliases": [],
@@ -6511,7 +6578,7 @@
   },
   {
    "key": "n|e|k",
-   "char": "U+E4A2",
+   "char": "U+E4A3",
    "group": "blocks",
    "label": "nek",
    "aliases": [],
@@ -6542,7 +6609,7 @@
   },
   {
    "key": "n|e|s",
-   "char": "U+E4A3",
+   "char": "U+E4A4",
    "group": "blocks",
    "label": "nes",
    "aliases": [],
@@ -6573,7 +6640,7 @@
   },
   {
    "key": "n|i|l",
-   "char": "U+E4A4",
+   "char": "U+E4A5",
    "group": "blocks",
    "label": "nil",
    "aliases": [],
@@ -6604,7 +6671,7 @@
   },
   {
    "key": "n|i|n",
-   "char": "U+E4A5",
+   "char": "U+E4A6",
    "group": "blocks",
    "label": "nin",
    "aliases": [],
@@ -6635,7 +6702,7 @@
   },
   {
    "key": "n|o|n",
-   "char": "U+E4A6",
+   "char": "U+E4A7",
    "group": "blocks",
    "label": "non",
    "aliases": [],
@@ -6666,7 +6733,7 @@
   },
   {
    "key": "n|u|b",
-   "char": "U+E4A7",
+   "char": "U+E4A8",
    "group": "blocks",
    "label": "nub",
    "aliases": [],
@@ -6697,7 +6764,7 @@
   },
   {
    "key": "n|u|k",
-   "char": "U+E4A8",
+   "char": "U+E4A9",
    "group": "blocks",
    "label": "nuk",
    "aliases": [],
@@ -6728,7 +6795,7 @@
   },
   {
    "key": "n|u|m",
-   "char": "U+E4A9",
+   "char": "U+E4AA",
    "group": "blocks",
    "label": "num",
    "aliases": [],
@@ -6759,7 +6826,7 @@
   },
   {
    "key": "p|a|d",
-   "char": "U+E4AA",
+   "char": "U+E4AB",
    "group": "blocks",
    "label": "pad",
    "aliases": [],
@@ -6790,7 +6857,7 @@
   },
   {
    "key": "p|a|g",
-   "char": "U+E4AB",
+   "char": "U+E4AC",
    "group": "blocks",
    "label": "pag",
    "aliases": [],
@@ -6821,7 +6888,7 @@
   },
   {
    "key": "p|e|",
-   "char": "U+E4AC",
+   "char": "U+E4AD",
    "group": "blocks",
    "label": "pe",
    "aliases": [],
@@ -6852,7 +6919,7 @@
   },
   {
    "key": "p|e|k",
-   "char": "U+E4AD",
+   "char": "U+E4AE",
    "group": "blocks",
    "label": "pek",
    "aliases": [],
@@ -6883,7 +6950,7 @@
   },
   {
    "key": "p|e|n",
-   "char": "U+E4AE",
+   "char": "U+E4AF",
    "group": "blocks",
    "label": "pen",
    "aliases": [],
@@ -6914,7 +6981,7 @@
   },
   {
    "key": "p|i|k",
-   "char": "U+E4AF",
+   "char": "U+E4B0",
    "group": "blocks",
    "label": "pik",
    "aliases": [],
@@ -6945,7 +7012,7 @@
   },
   {
    "key": "p|o|s",
-   "char": "U+E4B0",
+   "char": "U+E4B1",
    "group": "blocks",
    "label": "pos",
    "aliases": [],
@@ -6976,7 +7043,7 @@
   },
   {
    "key": "p|u|r",
-   "char": "U+E4B1",
+   "char": "U+E4B2",
    "group": "blocks",
    "label": "pur",
    "aliases": [],
@@ -7007,7 +7074,7 @@
   },
   {
    "key": "r|a|k",
-   "char": "U+E4B2",
+   "char": "U+E4B3",
    "group": "blocks",
    "label": "rak",
    "aliases": [],
@@ -7038,7 +7105,7 @@
   },
   {
    "key": "r|a|n",
-   "char": "U+E4B3",
+   "char": "U+E4B4",
    "group": "blocks",
    "label": "ran",
    "aliases": [],
@@ -7069,7 +7136,7 @@
   },
   {
    "key": "r|a|sh",
-   "char": "U+E4B4",
+   "char": "U+E4B5",
    "group": "blocks",
    "label": "rash",
    "aliases": [],
@@ -7100,7 +7167,7 @@
   },
   {
    "key": "r|a|w",
-   "char": "U+E4B5",
+   "char": "U+E4B6",
    "group": "blocks",
    "label": "raw",
    "aliases": [],
@@ -7131,7 +7198,7 @@
   },
   {
    "key": "r|e|",
-   "char": "U+E4B6",
+   "char": "U+E4B7",
    "group": "blocks",
    "label": "re",
    "aliases": [],
@@ -7162,7 +7229,7 @@
   },
   {
    "key": "r|e|k",
-   "char": "U+E4B7",
+   "char": "U+E4B8",
    "group": "blocks",
    "label": "rek",
    "aliases": [],
@@ -7188,37 +7255,6 @@
     "....###....",
     "......#....",
     "..#######..",
-    "..........."
-   ]
-  },
-  {
-   "key": "r|e|n",
-   "char": "U+E4B8",
-   "group": "blocks",
-   "label": "ren",
-   "aliases": [],
-   "advance": 10,
-   "bitmap": [
-    "...........",
-    "...........",
-    "...........",
-    "...........",
-    "...........",
-    "...........",
-    "...........",
-    "#..........",
-    "###........",
-    "#...###....",
-    "#...#......",
-    "#...###....",
-    "#..........",
-    "#..........",
-    "...........",
-    "...........",
-    "...........",
-    "......##...",
-    ".......##..",
-    "..######...",
     "..........."
    ]
   },
@@ -8711,70 +8747,8 @@
    ]
   },
   {
-   "key": "w|i|",
-   "char": "U+E4E9",
-   "group": "blocks",
-   "label": "wi",
-   "aliases": [],
-   "advance": 10,
-   "bitmap": [
-    "...........",
-    "...........",
-    "...........",
-    "...........",
-    "...........",
-    "...........",
-    "...........",
-    "...........",
-    "...........",
-    "...........",
-    "..#...###..",
-    "..#...#....",
-    "..#...###..",
-    "..#........",
-    "..###......",
-    "..#.#......",
-    "###.#......",
-    "...........",
-    "...........",
-    "...........",
-    "..........."
-   ]
-  },
-  {
-   "key": "w|i|k",
-   "char": "U+E4EA",
-   "group": "blocks",
-   "label": "wik",
-   "aliases": [],
-   "advance": 10,
-   "bitmap": [
-    "...........",
-    "...........",
-    "...........",
-    "...........",
-    "...........",
-    "...........",
-    "...........",
-    "..#...###..",
-    "..#...#....",
-    "..#...###..",
-    "..#........",
-    "..###......",
-    "..#.#......",
-    "###.#......",
-    "...........",
-    "...........",
-    "...........",
-    "....###....",
-    "......#....",
-    "..#######..",
-    "..........."
-   ]
-  },
-  {
    "key": "y|a|n",
-   "char": "U+E4EB",
+   "char": "U+E4E9",
    "group": "blocks",
    "label": "yan",
    "aliases": [],
@@ -8805,7 +8779,7 @@
   },
   {
    "key": "y|e|",
-   "char": "U+E4EC",
+   "char": "U+E4EA",
    "group": "blocks",
    "label": "ye",
    "aliases": [],
@@ -8836,7 +8810,7 @@
   },
   {
    "key": "y|e|m",
-   "char": "U+E4ED",
+   "char": "U+E4EB",
    "group": "blocks",
    "label": "yem",
    "aliases": [],
@@ -8867,7 +8841,7 @@
   },
   {
    "key": "y|e|n",
-   "char": "U+E4EE",
+   "char": "U+E4EC",
    "group": "blocks",
    "label": "yen",
    "aliases": [],
@@ -8898,7 +8872,7 @@
   },
   {
    "key": "y|i|s",
-   "char": "U+E4EF",
+   "char": "U+E4ED",
    "group": "blocks",
    "label": "yis",
    "aliases": [],
@@ -8929,7 +8903,7 @@
   },
   {
    "key": "y|o|",
-   "char": "U+E4F0",
+   "char": "U+E4EE",
    "group": "blocks",
    "label": "yo",
    "aliases": [],
@@ -8960,7 +8934,7 @@
   },
   {
    "key": "|a|n",
-   "char": "U+E4F1",
+   "char": "U+E4EF",
    "group": "blocks",
    "label": "an",
    "aliases": [],
@@ -8991,7 +8965,7 @@
   },
   {
    "key": "|e|l",
-   "char": "U+E4F2",
+   "char": "U+E4F0",
    "group": "blocks",
    "label": "el",
    "aliases": [],
@@ -9022,7 +8996,7 @@
   },
   {
    "key": "|e|s",
-   "char": "U+E4F3",
+   "char": "U+E4F1",
    "group": "blocks",
    "label": "es",
    "aliases": [],
@@ -9053,7 +9027,7 @@
   },
   {
    "key": "|e|sh",
-   "char": "U+E4F4",
+   "char": "U+E4F2",
    "group": "blocks",
    "label": "esh",
    "aliases": [],
@@ -9084,7 +9058,7 @@
   },
   {
    "key": "|i|n",
-   "char": "U+E4F5",
+   "char": "U+E4F3",
    "group": "blocks",
    "label": "in",
    "aliases": [],
@@ -9115,7 +9089,7 @@
   },
   {
    "key": "|i|v",
-   "char": "U+E4F6",
+   "char": "U+E4F4",
    "group": "blocks",
    "label": "iv",
    "aliases": [],
@@ -9146,7 +9120,7 @@
   },
   {
    "key": "|o|s",
-   "char": "U+E4F7",
+   "char": "U+E4F5",
    "group": "blocks",
    "label": "os",
    "aliases": [],
@@ -9177,7 +9151,7 @@
   },
   {
    "key": "|o|sh",
-   "char": "U+E4F8",
+   "char": "U+E4F6",
    "group": "blocks",
    "label": "osh",
    "aliases": [],
@@ -9208,7 +9182,7 @@
   },
   {
    "key": "|u|sh",
-   "char": "U+E4F9",
+   "char": "U+E4F7",
    "group": "blocks",
    "label": "ush",
    "aliases": [],
@@ -9239,7 +9213,7 @@
   },
   {
    "key": "b|e|",
-   "char": "U+E4FA",
+   "char": "U+E4F8",
    "group": "blocks",
    "label": "be",
    "aliases": [],
@@ -9270,7 +9244,7 @@
   },
   {
    "key": "b|i|",
-   "char": "U+E4FB",
+   "char": "U+E4F9",
    "group": "blocks",
    "label": "bi",
    "aliases": [],
@@ -9301,7 +9275,7 @@
   },
   {
    "key": "b|o|",
-   "char": "U+E4FC",
+   "char": "U+E4FA",
    "group": "blocks",
    "label": "bo",
    "aliases": [],
@@ -9332,7 +9306,7 @@
   },
   {
    "key": "b|u|",
-   "char": "U+E4FD",
+   "char": "U+E4FB",
    "group": "blocks",
    "label": "bu",
    "aliases": [],
@@ -9363,7 +9337,7 @@
   },
   {
    "key": "d|i|",
-   "char": "U+E4FE",
+   "char": "U+E4FC",
    "group": "blocks",
    "label": "di",
    "aliases": [],
@@ -9394,7 +9368,7 @@
   },
   {
    "key": "g|i|",
-   "char": "U+E4FF",
+   "char": "U+E4FD",
    "group": "blocks",
    "label": "gi",
    "aliases": [],
@@ -9425,7 +9399,7 @@
   },
   {
    "key": "g|u|",
-   "char": "U+E500",
+   "char": "U+E4FE",
    "group": "blocks",
    "label": "gu",
    "aliases": [],
@@ -9456,7 +9430,7 @@
   },
   {
    "key": "k|i|",
-   "char": "U+E501",
+   "char": "U+E4FF",
    "group": "blocks",
    "label": "ki",
    "aliases": [],
@@ -9487,7 +9461,7 @@
   },
   {
    "key": "l|e|",
-   "char": "U+E502",
+   "char": "U+E500",
    "group": "blocks",
    "label": "le",
    "aliases": [],
@@ -9518,7 +9492,7 @@
   },
   {
    "key": "m|e|",
-   "char": "U+E503",
+   "char": "U+E501",
    "group": "blocks",
    "label": "me",
    "aliases": [],
@@ -9549,7 +9523,7 @@
   },
   {
    "key": "p|a|",
-   "char": "U+E504",
+   "char": "U+E502",
    "group": "blocks",
    "label": "pa",
    "aliases": [],
@@ -9580,7 +9554,7 @@
   },
   {
    "key": "p|o|",
-   "char": "U+E505",
+   "char": "U+E503",
    "group": "blocks",
    "label": "po",
    "aliases": [],
@@ -9611,7 +9585,7 @@
   },
   {
    "key": "p|u|",
-   "char": "U+E506",
+   "char": "U+E504",
    "group": "blocks",
    "label": "pu",
    "aliases": [],
@@ -9642,7 +9616,7 @@
   },
   {
    "key": "r|o|",
-   "char": "U+E507",
+   "char": "U+E505",
    "group": "blocks",
    "label": "ro",
    "aliases": [],
@@ -9673,7 +9647,7 @@
   },
   {
    "key": "sh|i|",
-   "char": "U+E508",
+   "char": "U+E506",
    "group": "blocks",
    "label": "shi",
    "aliases": [],
@@ -9704,7 +9678,7 @@
   },
   {
    "key": "sh|u|",
-   "char": "U+E509",
+   "char": "U+E507",
    "group": "blocks",
    "label": "shu",
    "aliases": [],
@@ -9735,7 +9709,7 @@
   },
   {
    "key": "s|o|",
-   "char": "U+E50A",
+   "char": "U+E508",
    "group": "blocks",
    "label": "so",
    "aliases": [],
@@ -9766,7 +9740,7 @@
   },
   {
    "key": "th|a|",
-   "char": "U+E50B",
+   "char": "U+E509",
    "group": "blocks",
    "label": "tha",
    "aliases": [],
@@ -9797,7 +9771,7 @@
   },
   {
    "key": "th|e|",
-   "char": "U+E50C",
+   "char": "U+E50A",
    "group": "blocks",
    "label": "the",
    "aliases": [],
@@ -9828,7 +9802,7 @@
   },
   {
    "key": "th|i|",
-   "char": "U+E50D",
+   "char": "U+E50B",
    "group": "blocks",
    "label": "thi",
    "aliases": [],
@@ -9859,7 +9833,7 @@
   },
   {
    "key": "th|o|",
-   "char": "U+E50E",
+   "char": "U+E50C",
    "group": "blocks",
    "label": "tho",
    "aliases": [],
@@ -9890,7 +9864,7 @@
   },
   {
    "key": "th|u|",
-   "char": "U+E50F",
+   "char": "U+E50D",
    "group": "blocks",
    "label": "thu",
    "aliases": [],
@@ -9921,7 +9895,7 @@
   },
   {
    "key": "t|o|",
-   "char": "U+E510",
+   "char": "U+E50E",
    "group": "blocks",
    "label": "to",
    "aliases": [],
@@ -9952,7 +9926,7 @@
   },
   {
    "key": "v|i|",
-   "char": "U+E511",
+   "char": "U+E50F",
    "group": "blocks",
    "label": "vi",
    "aliases": [],
@@ -9983,7 +9957,7 @@
   },
   {
    "key": "v|o|",
-   "char": "U+E512",
+   "char": "U+E510",
    "group": "blocks",
    "label": "vo",
    "aliases": [],
@@ -10014,7 +9988,7 @@
   },
   {
    "key": "w|e|",
-   "char": "U+E513",
+   "char": "U+E511",
    "group": "blocks",
    "label": "we",
    "aliases": [],
@@ -10044,8 +10018,39 @@
    ]
   },
   {
+   "key": "w|i|",
+   "char": "U+E512",
+   "group": "blocks",
+   "label": "wi",
+   "aliases": [],
+   "advance": 10,
+   "bitmap": [
+    "...........",
+    "...........",
+    "...........",
+    "...........",
+    "...........",
+    "...........",
+    "...........",
+    "...........",
+    "...........",
+    "...........",
+    "..#...###..",
+    "..#...#....",
+    "..#...###..",
+    "..#........",
+    "..###......",
+    "..#.#......",
+    "###.#......",
+    "...........",
+    "...........",
+    "...........",
+    "..........."
+   ]
+  },
+  {
    "key": "w|o|",
-   "char": "U+E514",
+   "char": "U+E513",
    "group": "blocks",
    "label": "wo",
    "aliases": [],
@@ -10076,7 +10081,7 @@
   },
   {
    "key": "w|u|",
-   "char": "U+E515",
+   "char": "U+E514",
    "group": "blocks",
    "label": "wu",
    "aliases": [],
@@ -10107,7 +10112,7 @@
   },
   {
    "key": "y|i|",
-   "char": "U+E516",
+   "char": "U+E515",
    "group": "blocks",
    "label": "yi",
    "aliases": [],
@@ -10138,7 +10143,7 @@
   },
   {
    "key": "y|u|",
-   "char": "U+E517",
+   "char": "U+E516",
    "group": "blocks",
    "label": "yu",
    "aliases": [],
@@ -10169,7 +10174,7 @@
   },
   {
    "key": "-im",
-   "char": "U+E518",
+   "char": "U+E517",
    "group": "signs",
    "label": "-im plural",
    "aliases": [],
@@ -10200,7 +10205,7 @@
   },
   {
    "key": "-ka",
-   "char": "U+E519",
+   "char": "U+E518",
    "group": "signs",
    "label": "-ka past",
    "aliases": [],
@@ -10231,7 +10236,7 @@
   },
   {
    "key": "-ri",
-   "char": "U+E51A",
+   "char": "U+E519",
    "group": "signs",
    "label": "-ri future",
    "aliases": [],
@@ -10262,7 +10267,7 @@
   },
   {
    "key": "-ash",
-   "char": "U+E51B",
+   "char": "U+E51A",
    "group": "signs",
    "label": "-ash participle",
    "aliases": [],
@@ -10293,7 +10298,7 @@
   },
   {
    "key": "-an",
-   "char": "U+E51C",
+   "char": "U+E51B",
    "group": "signs",
    "label": "-an gerund",
    "aliases": [],
@@ -10324,7 +10329,7 @@
   },
   {
    "key": "-osh",
-   "char": "U+E51D",
+   "char": "U+E51C",
    "group": "signs",
    "label": "-osh comparative",
    "aliases": [],
@@ -10355,7 +10360,7 @@
   },
   {
    "key": "-ast",
-   "char": "U+E51E",
+   "char": "U+E51D",
    "group": "signs",
    "label": "-ast superlative",
    "aliases": [],
@@ -10386,7 +10391,7 @@
   },
   {
    "key": "-um",
-   "char": "U+E51F",
+   "char": "U+E51E",
    "group": "signs",
    "label": "-um adverb",
    "aliases": [],
@@ -10417,7 +10422,7 @@
   },
   {
    "key": "-ta",
-   "char": "U+E520",
+   "char": "U+E51F",
    "group": "signs",
    "label": "-ta ordinal",
    "aliases": [],
@@ -10448,7 +10453,7 @@
   },
   {
    "key": "ma-",
-   "char": "U+E521",
+   "char": "U+E520",
    "group": "signs",
    "label": "ma- negative",
    "aliases": [],

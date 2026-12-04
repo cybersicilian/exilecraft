@@ -43,6 +43,21 @@ def advance(px: frozenset) -> int:
 
 
 # ---------------------------------------------------------------- Minecraft
+LINE_SCALED = 14   # a font this tall or taller also gets a half-size "_line" font for chat and books
+
+
+def _sizes(s: Script) -> list[tuple[str, int, int]]:
+    """(font name, height, ascent) of each Minecraft font the script gets. The main font draws its pixels 1:1, for
+    signs, banners and inscriptions. One 14 px tall or more (syllable blocks, rounded scripts with marks) runs to
+    two lines of vanilla text, so it also gets `<name>_line` at half the height, which sits in a line of chat or a
+    book (each pixel half a GUI pixel: sharp at GUI scale 2 and up). Between 9 and 13 px a script stays 1:1 alone,
+    at most a line and a half; halving it would lose its strokes."""
+    top, base, cw, ch = bounds(s)
+    out = [(s.slug, ch, base - top + 1)]
+    if ch >= LINE_SCALED:
+        h = (ch + 1) // 2
+        out.append((f"{s.slug}_line", h, min(h, (base - top + 2) // 2)))
+    return out
 
 def minecraft(s: Script, root: Path, namespace: str) -> str:
     top, base, cw, ch = bounds(s)
@@ -58,15 +73,16 @@ def minecraft(s: Script, root: Path, namespace: str) -> str:
     tex = root / f"assets/{namespace}/textures/font/script/{s.slug}.png"
     tex.parent.mkdir(parents=True, exist_ok=True)
     img.save(tex)
-    font = {"providers": [
-        {"type": "space", "advances": {" ": max(3, cw // 2)}},
-        {"type": "bitmap", "file": f"{namespace}:font/script/{s.slug}.png", "ascent": base - top + 1, "height": ch,
-         "chars": ["".join(row).ljust(cols, "\u0000") for row in rows]},
-        {"type": "reference", "id": "minecraft:default"},
-    ]}
-    out = root / f"assets/{namespace}/font/script/{s.slug}.json"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(font, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    for name, height, ascent in _sizes(s):
+        font = {"providers": [
+            {"type": "space", "advances": {" ": max(3, cw // 2) * height // ch}},
+            {"type": "bitmap", "file": f"{namespace}:font/script/{s.slug}.png", "ascent": ascent, "height": height,
+             "chars": ["".join(row).ljust(cols, "\u0000") for row in rows]},
+            {"type": "reference", "id": "minecraft:default"},
+        ]}
+        out = root / f"assets/{namespace}/font/script/{name}.json"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(font, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return f"{namespace}:script/{s.slug}"
 
 
@@ -115,6 +131,11 @@ def describe(s: Script, font_id: str) -> dict:
         "name": s.name, "kind": s.kind, "kind_why": s.why, "style": s.grid.style, "style_why": s.style_why,
         "cell": s.grid.cell, "weight": s.grid.weight, "base": s.inv.base, "direction": s.direction,
         "font": font_id, "digraphs": s.inv.digraphs, "inherent_vowel": s.inherent,
+        "vowels": sorted(s.vowels()), "signs": s.signs,
+        "figures": [f"U+{ord(c):04X}" for c in s.figure_chars()],
+        "minecraft": [{"font": f"{font_id.split(':')[0]}:script/{n}", "height": h, "ascent": a,
+                       "use": "lines of text: chat, books, tooltips" if n.endswith("_line") else
+                       "inscriptions: signs, banners, stones (1:1 pixels)"} for n, h, a in _sizes(s)],
         "affixes": {a: f"U+{ord(c):04X}" for a, c in s.affixes.items()},
         "bands": s.design.bands, "marks": s.design.marks, "vowel_form": s.design.vowel,
         "glyph": {"cell": [cw, ch], "top": top, "baseline": base - top, "ascent": base - top + 1,

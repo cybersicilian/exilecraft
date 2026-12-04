@@ -39,7 +39,7 @@ Output goes to `docs/art/scripts/<name>/`. The Minecraft font is `exile_core:scr
 | Look | the consonant mix | whichever of stops, hisses and flowing sounds is furthest above its usual share: stops are cut (**angular**), hisses brushed (**round**), flowing sounds stamped (**square**) |
 | Letter shapes | each sound's features | a consonant is a stem with a mark: the band says where the sound is made, the shape says how, a second mirrored mark says voiced. A vowel's mark says its height and front or back. Palatals stand on a crook; y and w are forks |
 | Grammar signs | the affixes and case endings | each affix of two letters or more is one framed sign: a box for a case, an arch for a tense, a cup for number, a bracket for degree, a lid for person |
-| Figures | the number base | hanging tallies under a top line, a bar per four, a stroke per one (bases up to twelve) |
+| Figures | the number base | to twelve: hanging tallies under a top line, a bar per four, a stroke per one. Thirteen to twenty: between a top line and a foot line, a stroke hanging per one and a stroke standing per five. Ten and eleven are `↊ ↋`, twelve to nineteen private-use characters from U+E3EC |
 | Which band and mark mean what | the spec's seed | so two languages with the same sounds still look different |
 
 ## The kinds
@@ -105,14 +105,25 @@ When a cell is too small for that, the next size up is tried. Rounded scripts st
 | `structures.py` | building a script of each kind, and spelling text in it |
 | `write.py` | the Minecraft font, the TTF, `script.json`, the specimen and the gallery |
 | `check.py` | the invariants |
+| `reader.py` | reading glyph text back into words (`Script.read`) |
+| `parity.py` | fixtures holding the game's speller (exile-rules) to this one |
 
 Urun also has its own hand-built runes (`tools/urun/script/glyphs.py`, `exile_core:urun`), which this generalises;
 the generated Urun script is a separate font and replaces nothing.
 
+## In Minecraft: two sizes
+
+The main font (`<ns>:script/<name>`) draws its pixels 1:1, which suits signs, banners and stones. A script 14 px tall
+or more (syllable blocks, rounded scripts with marks over them) runs to two lines of vanilla text, so it also gets
+`<ns>:script/<name>_line` at half the height, to sit in a line of chat or a book (sharp at GUI scale 2 and up).
+Scripts 9 to 13 px tall keep the one 1:1 font: at most a line and a half, and halving them would lose strokes.
+`script.json`'s `minecraft` lists each font with its height and what it is for.
+
 ## Limits
 
-- The game cannot spell in a generated script yet: `Script.URUN` in exile-rules is Urun's own. A general speller
-  that reads `script.json` is the next step ([#2170](https://github.com/cybersicilian/exilecraft/issues/2170)).
-- Bases above twelve have no figures yet ([#2171](https://github.com/cybersicilian/exilecraft/issues/2171)).
-- Fonts taller than 8 px (blocks at 16, round scripts at 12) draw at their own size in Minecraft, taller than a
-  line of vanilla text: right for inscriptions, not for chat (#2171).
+- The game spells in a generated script with `Script.generated(json)` (exile-rules `names/GeneratedScript.java`),
+  a port of `spell` held to it by `parity.py`'s fixtures (`GeneratedScriptTest`; rerun `parity.py` after changing
+  the speller). `script.py SPEC --install mods/exile-core/src/main/resources` ships a script: its fonts and
+  `data/exile_core/scripts/<name>.json`. Generated Urun is installed; no sign or book uses it yet (#2156). The
+  game does not read glyphs back; only Python does.
+- Bases above twenty have no figures; `build` refuses them.

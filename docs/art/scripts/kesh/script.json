@@ -13,6 +13,34 @@
   "th"
  ],
  "inherent_vowel": "a",
+ "vowels": [
+  "a",
+  "e",
+  "i",
+  "o",
+  "u"
+ ],
+ "signs": true,
+ "figures": [
+  "U+0030",
+  "U+0031",
+  "U+0032",
+  "U+0033",
+  "U+0034",
+  "U+0035",
+  "U+0036",
+  "U+0037",
+  "U+0038",
+  "U+0039"
+ ],
+ "minecraft": [
+  {
+   "font": "exile_core:script/kesh",
+   "height": 10,
+   "ascent": 9,
+   "use": "inscriptions: signs, banners, stones (1:1 pixels)"
+  }
+ ],
  "affixes": {
   "+ek": "U+E400",
   "-na": "U+E401",

@@ -21,12 +21,15 @@ from dataclasses import dataclass, field
 
 import forms
 from glyphs import (ACCENT_MARKS, Atlas, Design, Grid, PUNCT, STYLES, Skel, consonant, free_letter, hat_mark,
-                    sign, tally, vowel, vowel_hat, width)
+                    sign, vowel, vowel_hat, width)
+from glyphs import figure as figure_skel
 from letters import Inventory, Letter, inventory
 from phonotactics import Shape, choose, measure, segments, syllabify
 
 COMPOSED = 0xE400        # syllables, blocks and signs take private-use characters from here
 FIGURE_CHARS = "0123456789↊↋"   # ten and eleven are Unicode's dozenal digits
+FIGURE_PUA = 0xE3E0               # twelve to nineteen, which Unicode has no digits for, take private-use ones
+MAX_BASE = 20
 VOWEL_TURNS = [0, 2, 1, 3, 4, 6, 5, 7]
 DEFAULT_CELL = {"alphabet": 8, "abjad": 8, "abugida": 8, "syllabary": 10, "block": 16}
 ROUND_CELL = 12    # curves need room: a round script starts at 12 px unless the cell is set
@@ -95,7 +98,7 @@ class Script:
                 return digits
 
     def figure_chars(self) -> str:
-        return FIGURE_CHARS[:self.inv.base]
+        return figure_chars(self.inv.base)
 
     # --- reading -------------------------------------------------------------------------------------------------
     def read(self, glyphs: str) -> str:
@@ -184,6 +187,11 @@ class Script:
         return {l.grapheme for l in self.inv.letters if l.kind == "vowel"}
 
 
+def figure_chars(base: int) -> str:
+    """The characters of a base's figures: 0-9, then ↊ ↋, then private-use ones to nineteen."""
+    return (FIGURE_CHARS + "".join(chr(FIGURE_PUA + n) for n in range(12, MAX_BASE)))[:base]
+
+
 # ---------------------------------------------------------------- the look, from the sounds
 
 def pick_style(inv: Inventory, said: str) -> tuple[str, str]:
@@ -232,8 +240,8 @@ def build(spec, opts: dict | None = None) -> Script:
     choose(shape, opts.get("kind", ""))
     style, style_why = pick_style(inv, opts.get("style", ""))
     design = Design.make(spec.seed or spec.name, style, opts)
-    if inv.base > len(FIGURE_CHARS):
-        raise ValueError(f"base {inv.base}: figures are drawn for bases up to {len(FIGURE_CHARS)}")
+    if not 2 <= inv.base <= MAX_BASE:
+        raise ValueError(f"base {inv.base}: figures are drawn for bases 2 to {MAX_BASE}")
     cell = int(opts.get("cell") or max(DEFAULT_CELL[shape.kind], ROUND_CELL if style == "round" else 0))
     last: Exception | None = None
     for c in range(cell, 17, 2 if cell % 2 == 0 else 1):
@@ -273,9 +281,9 @@ def _fill(s: Script, spec, sylls) -> None:
     if kind == "abjad":
         sk, px = atlas.accept("·", [[(2, 0), (2, 6)], [(1, 0), (3, 0)]])   # the carrier of a first or last vowel
         s.units.append(Unit("·", chars.next(), "vowels", "first or last vowel", sk, px))
-    for n in range(s.inv.base):
-        sk, px = atlas.accept(str(n), tally(n))
-        s.units.append(Unit(FIGURE_CHARS[n], FIGURE_CHARS[n], "figures", str(n), sk, px))
+    for n, ch in enumerate(s.figure_chars()):
+        sk, px = atlas.accept(str(n), figure_skel(n, s.inv.base))
+        s.units.append(Unit(ch, ch, "figures", str(n), sk, px))
     for p, psk in PUNCT.items():
         sk, px = atlas.accept(p, psk)
         s.units.append(Unit(p, p, "marks", p, sk, px))

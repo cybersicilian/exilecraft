@@ -58,6 +58,24 @@ def test_spelling():
     assert len(syl.spell("kisa")) == 2, "a syllabary writes kisa in two characters"
 
 
+def test_bases_to_twenty():
+    """Bases thirteen to twenty draw their figures as tallies of fives and ones, under every check."""
+    bad = {}
+    for base in (13, 16, 20):
+        for kind in KINDS:
+            spec = load(str(HERE / "examples/tazhri.txt"))
+            spec.g["numbers"]["base"] = base
+            s = build(spec, {"kind": kind})
+            p = check(s)[0] + [f"{n} reads back as {s.read(s.spell(str(n)))}" for n in (0, 19, base, 8000)
+                               if s.read(s.spell(str(n))) != str(n)]
+            if p:
+                bad[f"{base} {kind}"] = p[:5]
+    assert not bad, bad
+    spec = load(str(HERE / "examples/tazhri.txt"))
+    spec.g["numbers"]["base"] = 20
+    assert len(build(spec, {}).spell("399")) == 2, "399 is two figures in twenties"
+
+
 def round_trip(s, spec, lossless: bool = True) -> list[str]:
     """Words, inflected words, the example lines and numbers, spelled and read back. `lossless` False (an abjad)
     holds only spell(read(x)) == x, and read(spell(w)) == w for a word of the language no other is written like."""
@@ -106,10 +124,12 @@ def test_reading():
     assert s.read(t["s"]) == "sa" and s.read(t["s|i"]) == "si" and s.read(t["s|"]) == "s"
     assert s.read("17") == "15", "figures are read in the language's base (eight)"
     assert s.read("qa") == "qa" and s.spell("qa") == "qa", "a letter outside the language keeps the vowel after it"
-    ab = build(load(str(HERE / "examples/vessan.txt")), {})
+    vessan = load(str(HERE / "examples/vessan.txt"))
+    ab = build(vessan, {})
     assert ab.kind == "abjad"
     assert ab.read(ab.spell("ena kung byggde salen.")) == "ena kung byggde salen.", "an abjad is read by its words"
-    assert ab.read(ab.spell("kungaren")) == "kungaren", "a word plus endings the abjad writes as consonants"
+    kings = "kung" + vessan.g["affixes"]["plural"].lstrip("-") + "en"     # the kings: plural, then the article
+    assert ab.read(ab.spell(kings)) == kings, "a word plus endings the abjad writes as consonants"
 
 
 if __name__ == "__main__":

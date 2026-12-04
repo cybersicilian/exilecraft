@@ -5,6 +5,7 @@
   python3 tools/conlang/font/script.py SPEC --show "text"  print text in the script as pixels
   python3 tools/conlang/font/script.py SPEC --set kind=syllabary --set style=round   try other choices
   python3 tools/conlang/font/script.py SPEC --gallery out.png  one line in every kind and style
+  python3 tools/conlang/font/script.py SPEC --install mods/exile-core/src/main/resources   ship it to the game
 
 SPEC is anything tools/conlang/conlang.py loads: a .txt vocabulary list, a .csv, a .json spec, or "urun".
 The script's choices come from the language (see README.md) and can be set in the list's header:
@@ -71,6 +72,24 @@ def write_all(spec, s: Script, out: Path, namespace: str = "exile_core") -> str:
     return font_id
 
 
+def slim(s: Script, font_id: str) -> dict:
+    """script.json without the bitmaps: what the game's speller (exile-rules Script.generated) reads."""
+    d = describe(s, font_id)
+    d["units"] = [{"key": u["key"], "char": u["char"]} for u in d["units"]]
+    return d
+
+
+def install(s: Script, resources: Path, namespace: str = "exile_core") -> list[Path]:
+    """Put a script into a mod's resources: its Minecraft fonts and atlas under assets/<ns>/, and the slim
+    script.json under data/<ns>/scripts/<name>.json for the speller. Returns the files written."""
+    font_id = minecraft(s, resources, namespace)
+    out = resources / f"data/{namespace}/scripts/{s.slug}.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(slim(s, font_id), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return [out, *sorted((resources / f"assets/{namespace}/font/script").glob(f"{s.slug}*.json")),
+            resources / f"assets/{namespace}/textures/font/script/{s.slug}.png"]
+
+
 def make_font(spec, opts: dict | None = None, namespace: str = "exile_core") -> dict[str, bytes]:
     """The script's files for a Spec, as {relative path: bytes}: script.json, <Name>.ttf, specimen.png and the
     Minecraft tree under minecraft/. The same spec gives the same bytes. Raises ValueError when the script fails
@@ -110,6 +129,8 @@ def main() -> int:
     ap.add_argument("--show")
     ap.add_argument("--check", action="store_true", help="check only; write nothing")
     ap.add_argument("--gallery", type=Path, help="write a PNG of one line in every kind and style instead")
+    ap.add_argument("--install", type=Path, metavar="RESOURCES",
+                    help="also put the fonts and the speller's script.json into a mod's resources folder")
     a = ap.parse_args()
     spec = load(a.spec)
     if a.gallery:
@@ -138,6 +159,9 @@ def main() -> int:
         return 0
     out = a.out or ROOT / "docs/art/scripts" / s.slug
     font_id = write_all(spec, s, out, a.namespace)
+    if a.install:
+        for p in install(s, a.install, a.namespace):
+            print(f"  installed {p.relative_to(ROOT) if p.is_relative_to(ROOT) else p}")
     print(f"  wrote {out.relative_to(ROOT) if out.is_relative_to(ROOT) else out}: {s.name}.ttf, specimen.png, "
           f"script.json, minecraft font {font_id}")
     return 0

@@ -1,9 +1,9 @@
 {
  "name": "Vessan",
  "kind": "abjad",
- "kind_why": "5 vowels, 31% of letters vowels",
+ "kind_why": "5 vowels, 32% of letters vowels",
  "style": "angular",
- "style_why": "37% of consonants are stops (typical 30%): cut",
+ "style_why": "36% of consonants are stops (typical 30%): cut",
  "cell": 8,
  "weight": 1,
  "base": 10,
@@ -11,8 +11,36 @@
  "font": "exile_core:script/vessan",
  "digraphs": [],
  "inherent_vowel": "a",
+ "vowels": [
+  "a",
+  "e",
+  "i",
+  "o",
+  "u"
+ ],
+ "signs": true,
+ "figures": [
+  "U+0030",
+  "U+0031",
+  "U+0032",
+  "U+0033",
+  "U+0034",
+  "U+0035",
+  "U+0036",
+  "U+0037",
+  "U+0038",
+  "U+0039"
+ ],
+ "minecraft": [
+  {
+   "font": "exile_core:script/vessan",
+   "height": 8,
+   "ascent": 7,
+   "use": "inscriptions: signs, banners, stones (1:1 pixels)"
+  }
+ ],
  "affixes": {
-  "-ar": "U+E401",
+  "-ari": "U+E401",
   "-de": "U+E402"
  },
  "bands": {
@@ -122,26 +150,6 @@
    ]
   },
   {
-   "key": "t",
-   "char": "U+0074",
-   "group": "consonants",
-   "label": "t",
-   "aliases": [
-    "U+0054"
-   ],
-   "advance": 4,
-   "bitmap": [
-    "#....",
-    "#....",
-    "###..",
-    "#.#..",
-    "#.#..",
-    "#....",
-    "#....",
-    "....."
-   ]
-  },
-  {
    "key": "h",
    "char": "U+0068",
    "group": "consonants",
@@ -196,6 +204,26 @@
     "##...",
     "#.#..",
     "##...",
+    "#....",
+    "#....",
+    "....."
+   ]
+  },
+  {
+   "key": "t",
+   "char": "U+0074",
+   "group": "consonants",
+   "label": "t",
+   "aliases": [
+    "U+0054"
+   ],
+   "advance": 4,
+   "bitmap": [
+    "#....",
+    "#....",
+    "###..",
+    "#.#..",
+    "#.#..",
     "#....",
     "#....",
     "....."
@@ -305,7 +333,7 @@
    "key": "·",
    "char": "U+E400",
    "group": "vowels",
-   "label": "first vowel",
+   "label": "first or last vowel",
    "aliases": [],
    "advance": 4,
    "bitmap": [
@@ -698,10 +726,10 @@
    ]
   },
   {
-   "key": "-ar",
+   "key": "-ari",
    "char": "U+E401",
    "group": "signs",
-   "label": "-ar plural",
+   "label": "-ari plural",
    "aliases": [],
    "advance": 6,
    "bitmap": [

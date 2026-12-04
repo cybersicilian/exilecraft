@@ -4,7 +4,7 @@ from __future__ import annotations
 from itertools import combinations
 
 from glyphs import distance, fused
-from structures import FIGURE_CHARS, Script
+from structures import Script
 from write import bounds, glyphs
 
 
@@ -38,8 +38,8 @@ def check(s: Script) -> tuple[list[str], dict]:
                 missing.setdefault(c, w)
     for c, w in missing.items():
         bad.append(f"{c!r} (U+{ord(c):04X}) in {w!r} has no glyph")
-    for n in range(s.inv.base):
-        if FIGURE_CHARS[n] not in table:
+    for n, c in enumerate(s.figure_chars()):
+        if c not in table:
             bad.append(f"no figure for {n}")
     stats = {"glyphs": len(units), "characters": len(table), "words": len(s.inv.words),
              "closest": f"{closest[1]!r}/{closest[2]!r}: {closest[0]} px", "cell": f"{cw}x{ch}"}
