@@ -106,6 +106,7 @@ Earlier current-state details are in [the 2 December archive](docs/handoff/pack-
 
 ## Triage
 
+- Agents: [#2178](https://github.com/cybersicilian/exilecraft/issues/2178) and [#2179](https://github.com/cybersicilian/exilecraft/issues/2179) small: `buildMods` is red on two unit tests (the Realtor has no look in `townsfolk.json`; no word lines for the Rapport deed), so Commons and Legends reach `dist/` only by `:<mod>:copyToDist`; done when `:exile-commons:test` and `:exile-legends:test` pass. The 4 Dec test bundle (`fg27-test-all`, `dist/Exilecraft-BC27-0.1.0.mrpack`) shipped both with tests skipped.
 - Agents (one game slot, display on): [#2089](https://github.com/cybersicilian/exilecraft/issues/2089) small: reshoot the boss trailer (`tools/lens/boss-trailer.sh`) with the reworked fights; done when the phone copy is sent and the takes show the new moves, deaths and the Keeper's body.
 - Agents (one game slot): [#1966](https://github.com/cybersicilian/exilecraft/issues/1966) small: summon the Regent, Orrery, Tolling Ring and Foundry Keeper and run its checks, with cracks, effects and joints; done when each holds or its fix landed, with screenshots.
 - Agents (one game slot): [#2051](https://github.com/cybersicilian/exilecraft/issues/2051) small: `SplinterlingEntity` is wired on `PartedMob` with `SplinterlingParts`; hurt a splinterling (crystal, legs) and a hide or chitin boss beside #1966; done when both read from 10 blocks, with screenshots on the issue.
