@@ -77,10 +77,22 @@ every position is in `KeepPlan`). New Core chunks only: Core ground generated be
 | The donjon | x ±30, z -93 to -114, 84 high | Behind the throne. **Its postern lets peggers onto the dais from phase 3**, and its chains re-lay the bays |
 
 **The call.** None. He kneels before the empty throne, head bowed, his axe planted in the King's Bay. The fight starts
-when a player steps onto bay 0. His reveal scene (`kaplan_reveal`, about 8 s, with the letterbox and the intro card)
-plays from the landing, looking up the Span: the cages swing as he rises from his knee to his full height, his hood
-among them; he turns, draws the axe out of the King's Bay with a groan of timber, and the card stamps **KAPLAN** over
-*Lieutenant of Einhar*. On a second sight it shortens to the rise and the card.
+when a player steps onto bay 0. **His reveal hides his size until it pulls out** (Ian, 2026-12-04: it "shouldn't show
+how big he is compared to the player until the camera zooms out to see him sitting / looming over the player").
+`kaplan_reveal` runs 17 beats at 80 bpm (about 13 s, intro bars), anchored at him, facing the players:
+- **Beats 0 to 6, three tight shots of him kneeling,** framed so that nothing in them gives his scale: no player, no
+  deck, no doorway, nothing but him against the dark. First his clawed fist closed on the haft, seen from below, then
+  the fire cage swinging on its chain from his hood, then the mask in the shadow of the brim, slowly pushed in.
+- **Beats 6 to 10, the pull-out:** the camera pulls back from the mask the whole length of the Span, with the field
+  of view opening from 0.38 to 1.1. It ends low at the landing's corner on his left, with the players small in the foreground
+  before a giant on one knee, looming over them. It is set to the side because a camera right behind the players
+  makes them look nearly as big as he is. `tools/textures/boss_drafts/kaplan_reveal_preview.py` draws every shot
+  against his current kneel and rise; rerun it when they change.
+- **Beat 10, the card:** it stamps **KAPLAN** over *Lieutenant of Einhar*, on that frame.
+- **Beat 12, the rise:** when the card's freeze lifts, he rises from his knee to his full height in that shot
+  (`KaplanEntity.RISE_TAIL`), and the view cuts back to the players' own eyes as he stands.
+
+He wakes once in his life, so the scene has no short form. 80 bpm is the clock his theme will have to keep.
 
 **Keys.** Each bay is held by four keys: iron pins through its bearers' ends at the bay's corners, at deck level by the
 edges. They are fight entities on the bearer ends, shown as iron wedges, cracking in stages. A key's health is 6% of

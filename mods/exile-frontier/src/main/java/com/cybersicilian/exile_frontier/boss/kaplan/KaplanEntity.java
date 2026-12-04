@@ -70,6 +70,11 @@ public class KaplanEntity extends FrontierBoss implements GeoEntity {
     static final float LOW_TAKEN = 1.5F;
     static final int IDLE_RESET = 600;
     /**
+     * Ticks from his rise to the end of his reveal ({@code kaplan_reveal}: 80 bpm, he rises on beat 12 of 17). He
+     * kneels through its close shots and the pull-out that shows his size, and rises in its wide shot (Ian, 2026-12-04).
+     */
+    static final int RISE_TAIL = 75;
+    /**
      * An on-band player's health at Act 10, what his blows are shares of (docs/bosses/README.md, AttackDirector: damage
      * as a share of band health is still to come there; this stands in until it does).
      */
@@ -96,6 +101,8 @@ public class KaplanEntity extends FrontierBoss implements GeoEntity {
     private int fellThrough = -1;
     private int strideIn = STRIDE_EVERY[0];
     private int idle;
+    /** Ticks until he rises, while his reveal shows him kneeling; 0 once woken and waiting for it to start; -1 asleep. */
+    private int riseIn = -1;
     /** True only while one of his own hits is landing: his health may not then go under his line. */
     private boolean clamping;
     /** Held still by a GameTest: no strides, no blows. */
@@ -216,6 +223,7 @@ public class KaplanEntity extends FrontierBoss implements GeoEntity {
         if (tickCount % 40 == 0) bays.pinAll(level);
         int down = stride.tick(at);
         if (down >= 0) footfall(level, down);
+        if (riseIn > 0 && --riseIn == 0) rise(level);
         switch (mode()) {
             case KNEEL -> {
                 if (tickCount % 10 == 0 && !level.getEntitiesOfClass(Player.class, at.overSpan(),
@@ -257,13 +265,28 @@ public class KaplanEntity extends FrontierBoss implements GeoEntity {
                 lowFoot + 1));
     }
 
-    /** The fight starts: a player stepped onto the Span, or struck him where he knelt. */
+    /**
+     * The fight starts: a player stepped onto the Span, or struck him where he knelt. The first time, his reveal plays
+     * and he stays on his knee until {@link #onReveal} times his rise; after that he rises at once.
+     */
     void wake() {
-        if (mode() != Mode.KNEEL || !(level() instanceof ServerLevel level)) return;
+        if (mode() != Mode.KNEEL || riseIn >= 0 || !(level() instanceof ServerLevel level)) return;
+        idle = 0;
+        riseIn = 0;
+        reveal();
+        if (!revealing()) rise(level);
+    }
+
+    /** His reveal starts, {@code ticks} long as the longest watcher sees it: he rises {@link #RISE_TAIL} before its end. */
+    @Override
+    protected void onReveal(int ticks) {
+        riseIn = Math.max(1, ticks - RISE_TAIL);
+    }
+
+    private void rise(ServerLevel level) {
+        riseIn = -1;
         setMode(Mode.STAND);
         strideIn = strideEvery();
-        idle = 0;
-        reveal();
         KaplanBody.cue(this, KaplanBody.Cue.RISE);
         level.playSound(null, getX(), getY() + HEIGHT * 0.8, getZ(), SoundEvents.ZOMBIE_BREAK_WOODEN_DOOR,
                 SoundSource.HOSTILE, 5.0F, 0.4F);
