@@ -130,6 +130,7 @@ public final class CharacterVerbs {
         NeoForge.EVENT_BUS.register(new BodyVerbs());
         NeoForge.EVENT_BUS.register(new PeopleVerbs());
         NeoForge.EVENT_BUS.register(new BoonVerbs());
+        NeoForge.EVENT_BUS.register(new KnackVerbs());
         NeoForge.EVENT_BUS.register(new FlawVerbs());
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> {
             if (e.getEntity() instanceof ServerPlayer p) BackgroundPick.grantBoon(p);

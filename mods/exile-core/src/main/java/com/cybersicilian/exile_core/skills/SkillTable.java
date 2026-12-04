@@ -60,6 +60,8 @@ public final class SkillTable {
     /** Each background's kit, as item stacks still in JSON (kit.StarterKits). */
     private static final Map<String, List<JsonElement>> KITS = new LinkedHashMap<>();
     private static final Map<String, Feats.Feat> FEAT_MAP = new LinkedHashMap<>();
+    /** Knacks: small feats that fill early offers ({@link Feats}), kept apart so they are never boons. */
+    private static final Map<String, Feats.Feat> KNACK_MAP = new LinkedHashMap<>();
 
     private SkillTable() {}
 
@@ -119,6 +121,22 @@ public final class SkillTable {
 
     /** The feats list by id, in table order. */
     public static Map<String, Feats.Feat> feats() { return FEAT_MAP; }
+
+    /** The knacks ({@code "knack": true} in any file of {@code exile/feats}). */
+    public static Map<String, Feats.Feat> knacks() { return KNACK_MAP; }
+
+    /** A feat or a knack by id. */
+    public static Optional<Feats.Feat> feat(String id) {
+        Feats.Feat f = FEAT_MAP.get(id);
+        return Optional.ofNullable(f != null ? f : KNACK_MAP.get(id));
+    }
+
+    /** Every feat, then every knack. */
+    public static List<Feats.Feat> allFeats() {
+        List<Feats.Feat> out = new ArrayList<>(FEAT_MAP.values());
+        out.addAll(KNACK_MAP.values());
+        return out;
+    }
 
     public static final class Skills extends SimpleJsonResourceReloadListener {
         private Skills() { super(new Gson(), "exile/skills"); }
@@ -258,18 +276,20 @@ public final class SkillTable {
         @Override
         protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager rm, ProfilerFiller profiler) {
             FEAT_MAP.clear();
+            KNACK_MAP.clear();
             files.forEach((file, json) -> {
                 try {
                     for (JsonElement e : json.getAsJsonObject().getAsJsonArray("feats")) {
                         JsonObject f = e.getAsJsonObject();
                         String id = f.get("id").getAsString();
-                        FEAT_MAP.put(id, new Feats.Feat(id, f.get("name").getAsString(), f.get("text").getAsString()));
+                        boolean knack = f.has("knack") && f.get("knack").getAsBoolean();
+                        (knack ? KNACK_MAP : FEAT_MAP).put(id, new Feats.Feat(id, f.get("name").getAsString(), f.get("text").getAsString(), knack));
                     }
                 } catch (RuntimeException ex) {
                     ExileCore.LOGGER.error("Bad feats file {}: {}", file, ex.getMessage());
                 }
             });
-            ExileCore.LOGGER.info("Exile Core: {} feats", FEAT_MAP.size());
+            ExileCore.LOGGER.info("Exile Core: {} feats, {} knacks", FEAT_MAP.size(), KNACK_MAP.size());
         }
     }
 }

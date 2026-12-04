@@ -38,7 +38,9 @@ class ProgressTest {
         CharacterLevel.skills(200);
         assertEquals(999, CharacterLevel.levelForXp(200 * 4949), "more skills, the same 999");
         CharacterLevel.skills(142);
-        assertEquals(12, Feats.earned(125));
+        assertEquals(13, Feats.earned(125), "one at 2, then one per ten levels");
+        assertEquals(0, Feats.earned(1));
+        assertEquals(1, Feats.earned(2));
     }
 
     @Test

@@ -55,7 +55,11 @@ Implants and augments write stats, never skill levels.
 
 **Each character level deals a draft** (`libs/exile-rules` `Draft`, the Ledger's Growth page, `/exile draft`): the three stat boosts, Vitality (+1 health to every limb), Stamina (+10 stamina and +5 carry weight) and Focus (+10 mana and a little more Resonance capacity), and up to three perks or feats you are eligible for (always three when three are eligible). You keep two, any two. Perk and feat cards are drawn by weight: one nobody in the world has kept yet weighs 4×, one you were never dealt 2×, both 8×, so the draft leans toward what is still undiscovered. An offer stays on the table until chosen, and several levels' offers queue.
 
-**Feats are dealt from level 10.** A feat is a verb that belongs to no one skill. A feat can turn up in a draft while you hold fewer than one per ten character levels, so a whole game still holds about ten, from a list of about twenty:
+**Feats are dealt from level 2.** A feat is a verb that belongs to no one skill. The first feat opens at character level 2 and one more every ten levels after (10, 20, 30...); a feat can turn up in a draft while you hold fewer than that (Ian, 2026-12-04: "more level up options as well at lower levels too until players can start choosing perks").
+
+**Knacks fill the early offers.** Until a skill reaches its first perks (level 15), an offer had only the three stat boosts. Knacks are small feats (`exile/feats/knacks.json`, marked `"knack": true`; levers in `exile/characters/knacks.json`, code in `character/KnackVerbs`) that fill whichever of an offer's three perk-and-feat slots too few perks and feats leave empty, so they show up at early levels and in later dry spells, and a perk or feat is never pushed out by one. They don't use the feat allowance and are never creation boons. Knacks: Ember Soles (magma and hot ground never burn your feet), Soft Tread (crouch-walk nearly as fast as you walk), Pincushion (crouch to pull out the arrows stuck in you, and keep them), Steady Gaze (Endermen don't mind your stare), Gravewarden (your blows set the undead alight), Spider Kin (spiders never attack unless you strike first) and Unwithering (withering never hurts you). Like feats, no knack repeats a perk.
+
+The feats list (each also some background's boon):
 
 | Feat | What you can do |
 | --- | --- |

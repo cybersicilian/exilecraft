@@ -1,0 +1,12 @@
+{
+  "_doc": "Knacks: small feats that fill the level-up offer's perk and feat slots when too few perks and feats are eligible, so every early level has choices (Ian, 2026-12-04). They never use the feat allowance and are never creation boons. Levers in exile/characters/knacks.json, code in character/KnackVerbs.",
+  "feats": [
+    {"id": "ember_soles", "name": "Ember Soles", "text": "Magma and hot ground never burn your feet.", "knack": true},
+    {"id": "soft_tread", "name": "Soft Tread", "text": "Crouch-walk nearly as fast as you walk.", "knack": true},
+    {"id": "pincushion", "name": "Pincushion", "text": "Crouch to pull out the arrows stuck in you, and keep them.", "knack": true},
+    {"id": "steady_gaze", "name": "Steady Gaze", "text": "Look an Enderman in the eye and it doesn't mind.", "knack": true},
+    {"id": "gravewarden", "name": "Gravewarden", "text": "Your blows set the undead alight.", "knack": true},
+    {"id": "spider_kin", "name": "Spider Kin", "text": "Spiders never attack you unless you strike first.", "knack": true},
+    {"id": "unwithering", "name": "Unwithering", "text": "Withering never hurts you.", "knack": true}
+  ]
+}

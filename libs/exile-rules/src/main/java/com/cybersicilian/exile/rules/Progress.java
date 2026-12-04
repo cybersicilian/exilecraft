@@ -165,14 +165,27 @@ public final class Progress {
      * and untaken feats of {@code featIds} while {@link Feats#open} allows another.
      */
     public List<Draft.Card> eligible(Collection<Perks.Constellation> trees, Collection<String> featIds) {
+        return eligible(trees, featIds, Set.of());
+    }
+
+    /** {@link #eligible} where {@code knackIds} are knacks: never dealt here, and not counted against the feat allowance. */
+    public List<Draft.Card> eligible(Collection<Perks.Constellation> trees, Collection<String> featIds, Set<String> knackIds) {
         List<Draft.Card> out = new ArrayList<>();
         for (Perks.Constellation c : trees) {
             int lvl = level(c.skill());
             for (Perks.Node n : c.nodes()) if (Perks.eligible(n, lvl, perks)) out.add(new Draft.Card(Draft.Kind.PERK, n.id()));
         }
-        if (Feats.open(characterLevel(), feats.size())) {
-            for (String f : featIds) if (!hasFeat(f)) out.add(new Draft.Card(Draft.Kind.FEAT, f));
+        if (Feats.open(characterLevel(), Feats.counted(feats, knackIds))) {
+            for (String f : featIds) if (!knackIds.contains(f) && !hasFeat(f)) out.add(new Draft.Card(Draft.Kind.FEAT, f));
         }
+        return out;
+    }
+
+    /** The knacks of {@code knackIds} this character hasn't taken, as feat cards ({@link Feats}). */
+    public List<Draft.Card> knacks(Set<String> knackIds) {
+        List<Draft.Card> out = new ArrayList<>();
+        for (String k : knackIds) if (!hasFeat(k)) out.add(new Draft.Card(Draft.Kind.FEAT, k));
+        out.sort(java.util.Comparator.comparing(Draft.Card::id));
         return out;
     }
 
@@ -191,12 +204,19 @@ public final class Progress {
      */
     public List<String> deal(Collection<Perks.Constellation> trees, Collection<String> featIds, Set<String> worldPicked,
                              RandomGenerator rng, int statBudget) {
+        return deal(trees, featIds, Set.of(), worldPicked, rng, statBudget);
+    }
+
+    /** {@link #deal} where knacks ({@code knackIds}, {@link Feats}) fill the slots too few perks and feats leave empty. */
+    public List<String> deal(Collection<Perks.Constellation> trees, Collection<String> featIds, Set<String> knackIds,
+                             Set<String> worldPicked, RandomGenerator rng, int statBudget) {
         if (!needsDeal()) return offer();
         int taken = attributes.values().stream().mapToInt(Integer::intValue).sum();
         int statCards = Math.max(0, Math.min(Draft.STATS, statBudget - taken));
-        List<Draft.Card> eligible = eligible(trees, featIds);
-        if (statCards + eligible.size() < Draft.PICKS) return offer();
-        for (Draft.Card c : Draft.deal(List.of(Attribute.values()), statCards, eligible, worldPicked, seen, rng)) {
+        List<Draft.Card> eligible = eligible(trees, featIds, knackIds);
+        List<Draft.Card> filler = eligible.size() < Draft.PERKS ? knacks(knackIds) : List.of();
+        if (statCards + eligible.size() + filler.size() < Draft.PICKS) return offer();
+        for (Draft.Card c : Draft.deal(List.of(Attribute.values()), statCards, eligible, filler, worldPicked, seen, rng)) {
             offer.add(c.key());
             if (c.kind() != Draft.Kind.ATTRIBUTE) seen.add(c.key());
         }

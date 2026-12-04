@@ -250,7 +250,7 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
         t.put("skills", skills);
 
         ListTag feats = new ListTag();
-        for (Feats.Feat f : SkillTable.feats().values()) {
+        for (Feats.Feat f : SkillTable.allFeats()) {
             boolean taken = p.hasFeat(f.id());
             if (taken || p.seen().contains(new Draft.Card(Draft.Kind.FEAT, f.id()).key())) {
                 feats.add(line(f.id(), f.name(), f.text(), taken));

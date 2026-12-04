@@ -14,7 +14,8 @@ import java.util.random.RandomGenerator;
  * the character is eligible for (always that many when that many are eligible), and the player keeps
  * {@link #PICKS} of them. The perk and feat cards are drawn by weight, so the draft leans toward discovery: a card no
  * player in the world has ever picked weighs {@link #WORLD_NEW_WEIGHT}x, one this player has never been dealt
- * {@link #UNSEEN_WEIGHT}x, both together multiply. Pure rules: the caller supplies the eligible cards, the world's
+ * {@link #UNSEEN_WEIGHT}x, both together multiply. Knacks fill the perk and feat slots too few perks and feats leave
+ * empty ({@link Feats}). Pure rules: the caller supplies the eligible cards, the world's
  * picked set, the player's seen set and the random source.
  */
 public final class Draft {
@@ -89,6 +90,15 @@ public final class Draft {
     /** {@link #deal} with at most {@code statCards} stat boosts. */
     public static List<Card> deal(Collection<Attribute> stats, int statCards, Collection<Card> eligible,
                                   Set<String> worldPicked, Set<String> seen, RandomGenerator rng) {
+        return deal(stats, statCards, eligible, List.of(), worldPicked, seen, rng);
+    }
+
+    /**
+     * {@link #deal} where {@code filler} (knacks, {@link Feats}) fills the perk and feat slots {@code eligible} leaves
+     * empty, drawn by the same weights: a perk or feat is never pushed out by a filler card.
+     */
+    public static List<Card> deal(Collection<Attribute> stats, int statCards, Collection<Card> eligible,
+                                  Collection<Card> filler, Set<String> worldPicked, Set<String> seen, RandomGenerator rng) {
         List<Card> out = new ArrayList<>();
         List<Attribute> statPool = new ArrayList<>(stats);
         for (int i = 0; i < statCards && !statPool.isEmpty(); i++) {
@@ -96,8 +106,16 @@ public final class Draft {
         }
         out.sort((a, b) -> Integer.compare(Attribute.byId(a.id()).map(Enum::ordinal).orElse(0),
                 Attribute.byId(b.id()).map(Enum::ordinal).orElse(0)));
-        List<Card> pool = new ArrayList<>(eligible);
-        for (int i = 0; i < PERKS && !pool.isEmpty(); i++) {
+        int drawn = draw(new ArrayList<>(eligible), PERKS, out, worldPicked, seen, rng);
+        draw(new ArrayList<>(filler), PERKS - drawn, out, worldPicked, seen, rng);
+        return out;
+    }
+
+    /** Draws up to {@code n} cards of {@code pool} by {@link #weight} without replacement into {@code out}; returns how many. */
+    private static int draw(List<Card> pool, int n, List<Card> out, Set<String> worldPicked, Set<String> seen,
+                            RandomGenerator rng) {
+        int drawn = 0;
+        for (; drawn < n && !pool.isEmpty(); drawn++) {
             double total = 0;
             for (Card c : pool) total += weight(c, worldPicked, seen);
             double roll = rng.nextDouble() * total;
@@ -111,7 +129,7 @@ public final class Draft {
             }
             out.add(pool.remove(pick));
         }
-        return out;
+        return drawn;
     }
 
     /** Whether {@code keys} is a valid choice from {@code offer}: {@link #PICKS} distinct offered cards (fewer only when fewer were dealt). */
