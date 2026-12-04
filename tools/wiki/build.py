@@ -120,6 +120,7 @@ def md_inline(s: str) -> str:
     out = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", out)
     out = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<i>\1</i>", out)
     out = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r'<a href="\2" target="_blank" rel="noopener">\1</a>', out)
+    out = re.sub(r"\[([^\]]+)\]\((#[a-z0-9-]+)\)", r'<a href="\2">\1</a>', out)
     return out
 
 
@@ -1275,12 +1276,92 @@ def read_food():
             for rid, v in (jload(f) or {}).items():
                 if not isinstance(v, dict):
                     continue
-                ins = [slot_from({"item": x["item"], "count": x.get("count", 1)}) for x in v.get("ingredients", [])]
+                ins = [slot_from({k: x[k] for k in ("item", "tag", "count") if k in x}) for x in v.get("ingredients", []) if isinstance(x, dict)]
                 needs = v.get("needs", [])
                 W.recipes.append({"id": f"kitchen:{rid}", "ty": "exile_core:kitchen", "m": "exile_core",
                                   "st": "Kitchen: " + " + ".join(pretty(n) for n in needs) if needs else "Kitchen",
                                   "in": [s for s in ins if s], "out": [{"o": [full(rid)], **({"n": v["count"]} if v.get("count") else {})}],
                                   **({"time": f"{v['seconds']} s"} if v.get("seconds") else {})})
+
+
+HANDS: dict = {}  # data the hands-on guides draw: fuel, stockpile sizes, alchemy maps
+
+
+def molten(fl: str) -> str:
+    """#c:molten_copper -> a concrete fluid id the wiki knows (Tinkers' own)."""
+    if fl.startswith("#"):
+        return "tconstruct:" + fl.split(":", 1)[1].split("/")[-1]
+    return full(fl)
+
+
+def read_hands_on():
+    """Act 0's hand crafts as recipes: knapping, clay forming, the pit kiln, the crucible and clay moulds."""
+    def rec(rid, ty, st, ins, outs, **kw):
+        ins = [x for x in ins if x]
+        if ins and outs:
+            W.recipes.append({"id": rid, "ty": ty, "m": ns_of(ty), "st": st, "in": ins, "out": outs, **kw})
+    stones = []
+    for d in exile_dirs("knapping/stones"):
+        for f in sorted(d.glob("*.json")):
+            j = jload(f) or {}
+            if j.get("knappable", True):
+                stones.append({"id": f.stem, "items": j.get("items", []), "display": j.get("display"), "uses": j.get("hammer_uses")})
+    HANDS["stones"] = stones
+    stone_slot = slot_from("#exile_tinkers:knapping_stones") or {"o": ["minecraft:flint"]}
+    for d in exile_dirs("knapping"):
+        for f in sorted(d.glob("*.json"), key=lambda f: ((jload(f) or {}).get("order", 99), f.stem)):
+            j = jload(f) or {}
+            if j.get("result") and j.get("pattern"):
+                rec(f"knapping:{f.stem}", "exile_tinkers:knapping", "Knapping", [dict(stone_slot)], [{"o": [full(j["result"])]}], kn=j["pattern"], nm=pretty(f.stem))
+    for d in exile_dirs("clay_forming"):
+        for f in sorted(d.glob("*.json")):
+            j = jload(f) or {}
+            if not (j.get("result") and j.get("layers")):
+                continue
+            vox = sum(row.count("#") for layer in j["layers"] for row in layer)
+            balls = max(1, -(-vox // 16))
+            rec(f"clay:{f.stem}", "exile_core:clay_forming", "Clay forming", [{"o": ["minecraft:clay_ball"], "n": balls}],
+                [{"o": [full(j["result"])], **({"n": j["count"]} if j.get("count", 1) != 1 else {})}], cl=j["layers"])
+    fuel = {}
+    for d in exile_dirs("fuel"):
+        for f in d.glob("*.json"):
+            fuel.update(jload(f) or {})
+    HANDS["fuel"] = fuel
+    kiln_default = (fuel.get("kiln") or {}).get("default_energy", 1600)
+    for d in exile_dirs("kiln_firing"):
+        for f in sorted(d.glob("*.json")):
+            for e in (jload(f) or {}).get("entries", []):
+                mins = round(e.get("ticks", 0) / 1200)
+                rec(f"kiln:{e['input']}", "exile_core:pit_kiln", "Pit kiln", [slot_from(e["input"])],
+                    [{"o": [full(e["result"])], **({"n": e["count"]} if e.get("count", 1) != 1 else {})}],
+                    time=f"{mins} min", fuel=e.get("energy", kiln_default))
+    for d in exile_dirs("crucible_melting"):
+        for f in sorted(d.glob("*.json")):
+            for e in (jload(f) or {}).get("entries", []):
+                rec(f"crucible:{e['input']}", "exile_core:crucible", "Crucible", [slot_from(e["input"])],
+                    [{"fl": full(e["fluid"]), "n": e.get("amount")}], time=f"{round(e.get('ticks', 0) / 20)} s")
+    for d in exile_dirs("mould_casting"):
+        for f in sorted(d.glob("*.json")):
+            for i, e in enumerate((jload(f) or {}).get("entries", [])):
+                r = e.get("result") or {}
+                out = slot_from(r.get("item") or ("#" + r["tag"] if r.get("tag") else None))
+                if out and r.get("material"):
+                    out["mat"] = pretty(path_of(r["material"]))
+                rec(f"cast:{f.stem}:{i}", "exile_core:mould_casting", "Clay mould",
+                    [slot_from(e["mould"]), {"fl": molten(e["fluid"]), "n": e.get("amount")}], [out] if out else [],
+                    time=f"{round(e.get('cool_ticks', 0) / 20)} s")
+    for d in exile_dirs("stockpiles"):
+        for f in d.glob("*.json"):
+            HANDS["stockpiles"] = jload(f) or {}
+    maps = {}
+    for d in exile_dirs("alchemy_maps"):
+        for f in sorted(d.glob("*.json")):
+            j = jload(f) or {}
+            maps[j.get("base", f.stem)] = {"act": j.get("act"), "r": j.get("outer_radius") or j.get("inner_radius") or 10,
+                                           "inner": j.get("inner_radius"),
+                                           "nodes": [{k: n.get(k) for k in ("id", "kind", "x", "y", "radius")} for n in j.get("nodes", [])],
+                                           "curdle": j.get("curdle") or j.get("curdles") or []}
+    HANDS["maps"] = maps
 
 
 def read_alchemy():
@@ -1578,6 +1659,68 @@ def ledger_station(st: str) -> str:
     return esc(st)
 
 
+DEV_RE = re.compile(r"\b(rule \d+|catch-?all|fallback|rows?|design audit|PR|TODO|ledger|datapacks?|config|fork|hook|mixin|"
+                    r"json|jar|tags?|ids?|registered|technical|wave \d\w*|family's|ruling|canonical|Almost Unified|"
+                    r"internal|biome modifier|loot tables?|placeholder|unchanged|hidden?|recipe viewers?|EMI|JEI|"
+                    r"Exile Core food table|materials tab|materials request|playable until|turn off|stays on|"
+                    r"Hardmode|vanilla-style|merge[sd]?|owns|our|we|request|design:?)\b|#\d+|[a-z_]+:[a-z_/]+|_", re.I)
+
+
+def player_text(s: str) -> str:
+    """Ledger prose for readers: keep the sentences that read as game facts, drop the ones about how the pack is built."""
+    if not s or s == "-":
+        return ""
+    keep = []
+    for part in re.split(r"(?<=[.;!?])\s+|;\s*", s):
+        part = part.strip().rstrip(";")
+        if part and len(part) > 3 and not DEV_RE.search(part):
+            keep.append(part[0].upper() + part[1:])
+    out = ". ".join(x.rstrip(".") for x in keep)
+    return out + "." if out else ""
+
+
+STATION_PAGES: dict[str, str] = {}
+
+
+def station_html(st: str) -> str:
+    """A ledger station as reader HTML: the block with its icon when the game has it, else a link to its station page."""
+    if not st:
+        return ""
+    ns, _, pth = st.partition(":") if ":" in st else ("", "", st)
+    if ns and ns != "exile" and (f"{ns}:{pth}" in W.by_id or f"block.{ns}.{pth}" in W.lang or f"item.{ns}.{pth}" in W.lang):
+        return resolve_tokens(W.ilink(st))
+    name = pretty(pth).lower()
+    if not STATION_PAGES:
+        for p in W.pages.values():
+            if p["k"] == "station":
+                STATION_PAGES[p["t"].lower()] = p["slug"]
+    for t, slug in sorted(STATION_PAGES.items(), key=lambda kv: len(kv[0])):
+        if t == name or t.startswith(name + " ") or t.startswith(name + ",") or name.startswith(t):
+            return f"<a href='#{slug}'>{esc(pretty(pth))}</a>"
+    return esc(pretty(pth))
+
+
+def ledger_public(led: dict) -> dict:
+    """The ledger fields a reader sees: how to get it, where it is made, what skill it needs, what replaced it."""
+    out = {}
+    g = player_text(led.get("gate", ""))
+    if g:
+        out["gate"] = g
+    if led.get("station"):
+        out["station"] = station_html(led["station"])
+    if led.get("skill") and led["skill"] != "-":
+        out["skill"] = pretty(led["skill"])
+        if led.get("level") and first_int(led["level"]) is not None:
+            out["level"] = first_int(led["level"])
+    rb = led.get("replaced_by", "")
+    if re.fullmatch(r"[a-z0-9_]+:[a-z0-9_/]+", rb or ""):
+        out["replaced_by"] = rb
+    n = player_text(led.get("notes", ""))
+    if n:
+        out["notes"] = n
+    return out
+
+
 def mod_name(ns: str) -> str:
     return MODS.get(ns, {}).get("name") or LEDGER_MODS.get(ns) or pretty(ns)
 
@@ -1678,8 +1821,8 @@ def read_ledger():
         for k in ("gate", "change", "notes", "skill", "level", "mechanism", "replaced_by"):
             if r.get(k) and r[k] != "-":
                 led[k] = r[k]
-        if r.get("station"):
-            led["station"] = ledger_station(r["station"])
+        if r.get("station") and r["station"] != "-":
+            led["station"] = r["station"]
         led["family"] = fam
         p["ledger"] = True
         if not p.get("m") or p.get("m") == "minecraft" and mod != "minecraft":
@@ -1848,7 +1991,7 @@ def drop_removed():
     for k in list(W.by_norm):
         if W.by_norm[k] not in W.pages:
             del W.by_norm[k]
-    keep = [i for i, r in enumerate(W.recipes) if not all(o in gone for s in r["out"] for o in s.get("o", [])[:1])]
+    keep = [i for i, r in enumerate(W.recipes) if not (any(s.get("o") for s in r["out"]) and all(o in gone for s in r["out"] for o in s.get("o", [])[:1]))]
     remap = {old: new for new, old in enumerate(keep)}
     W.recipes = [W.recipes[i] for i in keep]
     for p in W.pages.values():  # recipe links were made before filtering: renumber them
@@ -2313,6 +2456,33 @@ def sprite_texes(sp) -> list[str]:
     return [t for t in out if isinstance(t, str)]
 
 
+def favicon_png(scale: int = 4) -> bytes:
+    """The header's 16x16 logo (a brass gear ring round a falling star), as a PNG at scale x."""
+    px: dict = {}
+    for i in range(16):
+        for j in range(16):
+            d = ((i - 7.5) ** 2 + (j - 7.5) ** 2) ** .5
+            if d <= 5.6:
+                px[(i, j)] = (0x2a, 0x21, 0x18)
+            elif d < 7.6:
+                px[(i, j)] = (0xcf, 0xa9, 0x4e) if i + j < 13 else (0xa0, 0x7a, 0x32)
+    for p in [(7, 0), (8, 0), (0, 7), (0, 8), (15, 7), (15, 8), (7, 15), (8, 15), (2, 2), (13, 2), (2, 13), (13, 13)]:
+        px[p] = (0x6e, 0x50, 0x20)
+    for p in [(7, 7), (8, 7), (7, 8), (8, 8), (7, 5), (8, 10), (5, 8), (10, 7)]:
+        px[p] = (0xf2, 0xfa, 0xff)
+    for p in [(7, 6), (8, 9), (6, 8), (9, 7), (6, 6), (9, 9)]:
+        px[p] = (0x9f, 0xcd, 0xef)
+    n = 16 * scale
+    rows = b""
+    for y in range(n):
+        rows += b"\0" + b"".join(bytes(px[(x // scale, y // scale)] + (255,)) if (x // scale, y // scale) in px else b"\0\0\0\0" for x in range(n))
+
+    def chunk(t, d):
+        return len(d).to_bytes(4, "big") + t + d + zlib.crc32(t + d).to_bytes(4, "big")
+    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", n.to_bytes(4, "big") * 2 + bytes([8, 6, 0, 0, 0]))
+            + chunk(b"IDAT", zlib.compress(rows, 9)) + chunk(b"IEND", b""))
+
+
 def data_uri(path: Path | bytes) -> str:
     raw = path if isinstance(path, bytes) else path.read_bytes()
     mime = "image/jpeg" if not isinstance(path, bytes) and path.suffix.lower() in (".jpg", ".jpeg") else "image/png"
@@ -2389,12 +2559,14 @@ TITLE_MAP: dict[str, str] = {}
 def build_title_re():
     for k, p in W.pages.items():
         t = p["t"]
-        if len(t) < 4 or p["k"] in ("perk", "feat") or t.lower() in ("none", "fire", "water", "stone", "wood", "oven"):
+        if len(t) < 4 or p["k"] in ("perk", "feat") or t.lower() in ("none", "fire", "water", "stone", "wood", "oven", "block", "pile", "item", "deep", "loose", "hammer", "maps", "map"):
             continue
+        if p["k"] == "potion" and " " not in t:
+            continue  # finishing words (Sealed, Deep) read as plain English
         if p["k"] in ("item", "block") and ns_of(p.get("id", "x:y")) == "minecraft" and not p.get("rc") and not p.get("food"):
             continue
         TITLE_MAP.setdefault(t.lower(), k)
-        if t.lower().startswith("the "):
+        if t.lower().startswith("the ") and " " in t[4:]:
             TITLE_MAP.setdefault(t.lower()[4:], k)
     alts = sorted(TITLE_MAP, key=len, reverse=True)
     if not alts:
@@ -2418,7 +2590,33 @@ def summary_for(p: dict) -> str:
     else:
         tail = ""
     actt = f", from Act {p['a']}" if p.get("a") is not None else ""
-    return f"<p><b>{esc(p['t'])}</b> is {kind}{sub}{f' from {esc(src)}' if src else ''}{actt}.{tail}</p>"
+    more = ""
+    led = p.get("led") or {}
+    if led.get("station") or (led.get("skill") and led["skill"] != "-"):
+        bits = []
+        if led.get("station"):
+            bits.append(f"is made at {station_html(led['station'])}")
+        if led.get("skill") and led["skill"] != "-":
+            lv = first_int(led.get("level") or "")
+            bits.append(f"needs {esc(pretty(led['skill']))}{f' level {lv}' if lv else ''}")
+        more = " It " + " and ".join(bits) + "."
+    return f"<p><b>{esc(p['t'])}</b> is {kind}{sub}{f' from {esc(src)}' if src else ''}{actt}.{more}{tail}</p>"
+
+
+EXPORT_ITEMS: dict = {}
+
+
+def need_item(rid):
+    """Name, link and sprite for an item the page data mentions, whether or not it has a page."""
+    items = EXPORT_ITEMS
+    if rid in items or not rid or rid.startswith("#"):
+        return
+    key = W.by_id.get(rid)
+    own = key and W.pages[key].get("id") == rid  # a variant or material form keeps its own name and sprite
+    sp = W.pages[key].get("s") if own else (sprite_for(rid) or (W.pages[key].get("s") if key else None))
+    if sp:
+        W.used_tex.update(sprite_texes(sp))
+    items[rid] = {"t": W.pages[key]["t"] if own else W.name(rid), **({"s": W.pages[key]["slug"]} if key else {}), **({"sp": sp} if sp else {})}
 
 
 def export() -> dict:
@@ -2437,11 +2635,20 @@ def export() -> dict:
                 v = autolink(v[1:], title_re, p["key"], linked)
             ib.append([lab, resolve_tokens(v)])
         sec = [[h, autolink(resolve_tokens(b), title_re, p["key"], linked)] for h, b in p["sec"]]
+        rec_led = None
+        if p.get("led"):
+            pub = ledger_public(p["led"])
+            if pub.get("notes"):
+                d += f"<p>{esc(pub.pop('notes'))}</p>"
+            if pub:
+                rec_led = pub
         rec = {"s": p["slug"], "t": p["t"], "k": p["k"], "d": d}
-        for k in ("id", "m", "a", "sub", "s", "led", "cut", "food", "ore", "biome", "art", "path", "order", "mxp"):
+        for k in ("id", "m", "a", "sub", "s", "cut", "food", "ore", "biome", "art", "path", "order", "mxp"):
             v = p.get(k)
             if v is not None and k != "s":
                 rec[k] = v
+        if rec_led:
+            rec["led"] = rec_led
         if p.get("s"):
             rec["sp"] = p["s"]
             W.used_tex.update(sprite_texes(p["s"]))
@@ -2481,16 +2688,8 @@ def export() -> dict:
             rec["var"] = p["var"]
         out_pages.append(rec)
     # Items referenced by recipes, drops and links need names and sprites even without pages.
-    items = {}
-    def need(rid):
-        if rid in items or not rid or rid.startswith("#"):
-            return
-        key = W.by_id.get(rid)
-        own = key and W.pages[key].get("id") == rid  # a variant or material form keeps its own name and sprite
-        sp = W.pages[key].get("s") if own else (sprite_for(rid) or (W.pages[key].get("s") if key else None))
-        if sp:
-            W.used_tex.update(sprite_texes(sp))
-        items[rid] = {"t": W.pages[key]["t"] if own else W.name(rid), **({"s": W.pages[key]["slug"]} if key else {}), **({"sp": sp} if sp else {})}
+    items = EXPORT_ITEMS
+    need = need_item
     for r in W.recipes:
         for s in r["in"] + r["out"]:
             for o in s.get("o", [])[:16]:
@@ -2528,8 +2727,14 @@ def export() -> dict:
         for s in r["in"] + r["out"]:
             if s.get("fl"):
                 fluids[s["fl"]] = W.name(s["fl"])
+    fsp = {}
+    for fl in fluids:
+        sp = fluid_sprite(fl)
+        if sp:
+            W.used_tex.update(sprite_texes(sp))
+            fsp[fl] = sp
     navs = build_navs()
-    return {"pages": out_pages, "recipes": W.recipes, "items": items, "tags": tags, "fluids": fluids,
+    return {"pages": out_pages, "recipes": W.recipes, "items": items, "tags": tags, "fluids": fluids, "fsp": fsp,
             "acts": {str(k): v for k, v in sorted(ACT_NAMES.items())}, "navs": navs,
             "mods": {k: v["name"] for k, v in MODS.items()}}
 
@@ -2577,6 +2782,74 @@ def nav_for(p) -> list[str]:
     return []
 
 
+BURN = {"minecraft:stick": 100, "minecraft:oak_planks": 300, "minecraft:oak_log": 300, "minecraft:charcoal": 1600,
+        "minecraft:coal": 1600, "minecraft:blaze_rod": 2400, "minecraft:coal_block": 16000}
+
+
+HANDS_TAGS: dict = {}
+
+
+def hands_widgets(h: str) -> str:
+    """{{...}} placeholders in the hands-on guides: item links, recipe tables, figures and data tables."""
+    fuel = HANDS.get("fuel") or {}
+    camp = fuel.get("campfire") or {}
+    sp = HANDS.get("stockpiles") or {}
+    per_tick = fuel.get("energy_per_burn_tick", 1.0)
+    text = {
+        "kilnfuel": f"{(fuel.get('kiln') or {}).get('default_energy', 1600):,}",
+        "campfiremax": f"about {round(camp.get('max_energy', 7200) * camp.get('ticks_per_unit', 5) / 1200)} minutes",
+        "ropeper": str(sp.get("rope_blocks_per_cordage", 4)),
+        "percell": str(sp.get("per_cell", 8)),
+    }
+
+    def rep(m):
+        k, _, arg = m.group(1).partition(":")
+        if k == "item":
+            need_item(arg)
+            return resolve_tokens(W.ilink(arg))
+        if k in text:
+            return text[k]
+        if k == "recipes":
+            return f"<div class='grec' data-ty='{esc(arg)}'></div>"
+        if k == "figure":
+            return f"<div class='gfig' data-fig='{esc(arg)}'></div>"
+        if k == "fuel":
+            kd = (fuel.get("kiln") or {}).get("default_energy", 1600)
+            rows = []
+            for rid, bt in BURN.items():
+                need_item(rid)
+                e = bt * per_tick
+                secs = e * camp.get("ticks_per_unit", 5) / 20
+                t = f"{secs / 60:.1f} min" if secs >= 90 else f"{secs:.0f} s"
+                rows.append(f"<tr><td>{resolve_tokens(W.ilink(rid))}</td><td class='num'>{e:,.0f}</td><td class='num'>{t}</td><td class='num'>{-(-kd // e):.0f}</td></tr>")
+            for tg, e in (fuel.get("items") or {}).items():
+                mem = tag_members(tg[1:]) if tg.startswith("#") else [tg]
+                for o in mem[:16]:
+                    need_item(o)
+                if tg.startswith("#"):
+                    HANDS_TAGS[tg[1:]] = mem[:16]
+                rows.insert(0, f"<tr><td>{resolve_tokens(W.ilink(tg))} <span class='sub'>kindling</span></td><td class='num'>{e:,.0f}</td><td class='num'>{e * camp.get('ticks_per_unit', 5) / 20:.0f} s</td><td class='num'>at least {(fuel.get('kiln') or {}).get('min_kindling', 1)}</td></tr>")
+            return ("<div class='tw'><table class='wt'><thead><tr><th>Fuel</th><th>Energy</th><th>On a campfire</th><th>For one kiln</th></tr></thead><tbody>"
+                    + "".join(rows) + "</tbody></table></div>")
+        if k == "stockpiles":
+            rows = "".join(f"<tr><td class='num'>{x['construction']}</td><td class='num'>{x['max_side']} × {x['max_side']}</td><td class='num'>{x['max_height']}</td>"
+                           f"<td class='num'>{x['max_side'] ** 2 * x['max_height'] * sp.get('per_cell', 8):,}</td></tr>" for x in sp.get("sizes", []))
+            return ("<div class='tw'><table class='wt'><thead><tr><th>Construction level</th><th>Largest inside</th><th>Height</th><th>Most blocks</th></tr></thead><tbody>"
+                    + rows + "</tbody></table></div>")
+        if k == "stones":
+            cells = []
+            for st in HANDS.get("stones", []):
+                for i in st["items"][:1]:
+                    if i.startswith("#"):
+                        continue
+                    need_item(i)
+                    cells.append(f"<tr><td>{resolve_tokens(W.ilink(i))}</td><td class='num'>{st.get('uses') or ''}</td></tr>")
+            return ("<div class='tw'><table class='wt'><thead><tr><th>Stone</th><th>Strikes as a hammer</th></tr></thead><tbody>" + "".join(cells) + "</tbody></table></div>")
+        return f"<div class='gw' data-w='{esc(k)}' data-a='{esc(arg)}'></div>"
+    h = re.sub(r"<p>\s*(\{\{[^}]+\}\})\s*</p>", r"\1", h)
+    return re.sub(r"\{\{([^}]+)\}\}", rep, h)
+
+
 def guides(doc: Doc) -> list[dict]:
     out = []
     for g in CONF["guides"]:
@@ -2589,6 +2862,14 @@ def guides(doc: Doc) -> list[dict]:
             body.append(f"<h2>{esc(heading)}</h2>" + md_block(sec))
         out.append({"s": g["slug"], "t": g["title"], "k": "guide", "blurb": g.get("blurb", ""), "gen": g.get("generated"),
                     "html": "\n".join(body)})
+    gdir = HERE / "guides"
+    for f in sorted(gdir.glob("*.md")) if gdir.is_dir() else []:
+        txt = f.read_text(encoding="utf-8")
+        m = re.match(r"#\s+(.*)\n(?:>\s*(.*)\n)?", txt)
+        title, blurb = (m.group(1).strip(), (m.group(2) or "").strip()) if m else (pretty(f.stem), "")
+        body = txt[m.end():] if m else txt
+        slug = "guide-" + slugify(re.sub(r"^\d+-", "", f.stem))
+        out.append({"s": slug, "t": title, "k": "guide", "grp": "hands", "blurb": blurb, "html": hands_widgets(md_block(body))})
     if W.elements:
         out.append({"s": "periodic-table", "t": "The Chemist's Chart", "k": "guide", "gen": "elements", "html": "",
                     "blurb": "The pack's periodic table as a star chart: every element its items are made of, ring by act"})
@@ -2771,6 +3052,7 @@ def main() -> int:
     read_skills()
     read_food()
     read_alchemy()
+    read_hands_on()
     read_frontier()
     read_ores()
     read_machine_xp()
@@ -2780,6 +3062,8 @@ def main() -> int:
     finalize(doc, bool(a.vanilla))
     data = export()
     data["guides"] = guides(doc)
+    data["tags"].update(HANDS_TAGS)
+    data["hands"] = {k: HANDS[k] for k in ("fuel", "stockpiles", "maps", "stones") if k in HANDS}
     makeups = item_makeups(data["pages"])
     data["elements"] = element_table(data["pages"], doc, makeups)
     for p in data["pages"]:
@@ -2822,6 +3106,9 @@ def main() -> int:
     (dist / "data" / "sprites.json").write_text(json.dumps(tex_part, separators=(",", ":")), encoding="utf-8")
     (dist / "data" / "models.json").write_text(json.dumps({k: v for k, v in sprites.items() if k.startswith("q:")}, separators=(",", ":")), encoding="utf-8")
     shell = page_shell()
+    fav = favicon_png(4)
+    (dist / "favicon.png").write_bytes(fav)
+    shell = shell.replace("__FAVICON__", data_uri(fav))
     (dist / "index.html").write_text(shell.replace("/*__INLINE__*/", ""), encoding="utf-8")
     if a.inline:
         inline = f"window.__WIKI__={wj.replace('</', '<\\/')};window.__SPRITES__={sj};"

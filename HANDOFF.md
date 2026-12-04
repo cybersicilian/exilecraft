@@ -359,6 +359,7 @@ More GameTest gotchas, from #9:
 
 ## Decisions
 
+- 2026-12-04: wiki has a favicon (the header logo), player-facing infoboxes (How to get, Made at with the station icon, Requires skill and level; no ledger internals) and eight "By hand" guides drawn from Exile data with figures (knapping, clay forming, pit kiln, fire, casting, forging, stockpiles, cauldron). Hand crafts show as recipes on item pages.
 - 2026-11-29 (world edge, Ian: "it should just be void beyond that radius"): chunks wholly outside the 10,000-block border generate empty, by two Wilderness mixins asking the ring source (`void_beyond_border`), rather than a density function, because a density function can't see x and z and Tectonic owns the noise settings. Microbiomes (Ian: "volcanoes, calderas, basins") are features inside biomes, not biomes, so they need no climate slot or ring change (#503).
 - 2026-11-29 (weather, Ian chose WS&T as the engine and all four disasters): WS&T owns what the weather is, Core what it does; everything asks `Sky`, never `level.isRaining()`. Full: [docs/decisions.md](docs/decisions.md).
 - 2026-11-29 (named geography, #485): regions are clumps of ring cells, so they end where biomes change and never cross a ring; rivers are traced to their whole run so one river has one name; all from the seed, nothing saved; villages are named at their structure start so title and town agree.

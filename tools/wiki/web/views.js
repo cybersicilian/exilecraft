@@ -1,13 +1,15 @@
 /* Starfall Wiki: page pieces, views, search, rail, router and boot. */
 /* ------------------------------------------------ pieces */
+const HAND_ST = { "Knapping": "guide-knapping", "Clay forming": "guide-clay-forming", "Pit kiln": "guide-pit-kiln", "Crucible": "guide-casting", "Clay mould": "guide-casting" };
 function stationLink(name) {
-  const p = BYTITLE.get(String(name).toLowerCase()) || BYTITLE.get(String(name).replace(/^(Oritech|Create|Core) /, "").toLowerCase());
+  if (HAND_ST[name] && BYSLUG.get(HAND_ST[name])) return `<a href="#${HAND_ST[name]}">${esc(name)}</a><div class="sub">By hand</div>`;
+ BYTITLE.get(String(name).toLowerCase()) || BYTITLE.get(String(name).replace(/^(Oritech|Create|Core) /, "").toLowerCase());
   return p ? `<a href="#${p.s}">${esc(name)}</a>` : esc(name);
 }
 function uiSlot(s, big) {
   // one slot of a crafting UI: sprite, count, hover name, link, and cycling for tags
   if (!s) return `<span class="slot${big ? " big" : ""}"></span>`;
-  if (s.fl) { const n = W.fluids[s.fl] || s.fl; return `<span class="slot${big ? " big" : ""}" title="${esc(n)}${s.n ? " · " + esc(s.n) + " mB" : ""}">${glyph(n, "potion")}</span>`; }
+  if (s.fl) { const n = W.fluids[s.fl] || s.fl; return `<span title="${esc(n)}${s.n ? " · " + esc(s.n) + " mB" : ""}">${fluidSlot(s.fl, s.n, big ? "big" : "")}</span>`; }
   const mem = s.o || [];
   const inf = mem[0] ? itemInfo(mem[0]) : { t: s.tag || "?", k: "item" };
   const id = "g" + Math.random().toString(36).slice(2, 9);
@@ -16,9 +18,38 @@ function uiSlot(s, big) {
   const inner = slotHTML(inf.sp, inf.t, inf.k, s.n, big ? "big" : "");
   return inf.s && mem.length === 1 ? `<a class="gs" id="${id}" href="#${inf.s}" title="${esc(label)}">${inner}</a>` : `<span class="gs il" id="${id}" title="${esc(label)}">${inner}</span>`;
 }
+function knapGrid(pat, big) {
+  const cells = pat.join("").split("").map(c => `<i class="${c === "#" ? "k" : "x"}"></i>`).join("");
+  return `<div class="knap${big ? " big" : ""}" role="img" aria-label="Knapping pattern">${cells}</div>`;
+}
+function clayCanvas(layers, size = 132) {
+  const id = "v" + Math.random().toString(36).slice(2, 9);
+  queueMicrotask(() => { const c = document.getElementById(id); if (c) drawVoxels(c, layers); });
+  return `<canvas class="vox" id="${id}" width="${size * 2}" height="${size * 2}" style="width:${size}px;height:${size}px" role="img" aria-label="Clay shape, ${layers.length} layers"></canvas>`;
+}
+function drawVoxels(c, layers, col = ["#b9bdcc", "#9095a8", "#767b8f"]) {
+  const x = c.getContext("2d"), H = layers.length, D = layers[0].length, Wd = layers[0][0].length;
+  const filled = (l, z, xx) => l >= 0 && l < H && z >= 0 && z < D && xx >= 0 && xx < Wd && layers[l][z][xx] === "#";
+  const s = Math.min(c.width / (Wd + D), c.height / ((Wd + D) / 2 + H) ) * .98;
+  const ox = c.width / 2, oy = (c.height - ((Wd + D) / 2 + H) * s) / 2 + H * s;
+  const P = (xx, y, z) => [ox + (xx - z) * s, oy + (xx + z) * s / 2 - y * s];
+  const poly = (pts, fill) => { x.beginPath(); pts.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.closePath(); x.fillStyle = fill; x.fill(); x.strokeStyle = "rgba(40,36,50,.35)"; x.lineWidth = 1; x.stroke(); };
+  for (let l = 0; l < H; l++) for (let sum = 0; sum <= Wd + D - 2; sum++) for (let xx = 0; xx < Wd; xx++) {
+    const z = sum - xx; if (z < 0 || z >= D || !filled(l, z, xx)) continue;
+    if (!filled(l + 1, z, xx)) poly([P(xx, l + 1, z), P(xx + 1, l + 1, z), P(xx + 1, l + 1, z + 1), P(xx, l + 1, z + 1)], col[0]);
+    if (!filled(l, z + 1, xx)) poly([P(xx, l + 1, z + 1), P(xx + 1, l + 1, z + 1), P(xx + 1, l, z + 1), P(xx, l, z + 1)], col[1]);
+    if (!filled(l, z, xx + 1)) poly([P(xx + 1, l + 1, z), P(xx + 1, l + 1, z + 1), P(xx + 1, l, z + 1), P(xx + 1, l, z)], col[2]);
+  }
+}
 function craftUI(r) {
   const outs = r.out.map(o => uiSlot(o, true)).join("");
   const arrow = `<span class="arrow" aria-hidden="true"></span>`;
+  const mat = r.out[0] && r.out[0].mat ? `<div class="sub">${esc(r.out[0].mat)}</div>` : "";
+  if (r.kn) return `<div class="cui">${uiSlot(r.in[0])}${knapGrid(r.kn)}${arrow}<div class="couts">${outs}</div></div>`;
+  if (r.cl) return `<div class="cui">${uiSlot(r.in[0])}${clayCanvas(r.cl, 96)}${arrow}<div class="couts">${outs}</div></div><div class="sub">${r.cl.length} layers, built bottom first</div>`;
+  if (r.fuel) return `<div class="cui"><div class="cins">${r.in.map(x => uiSlot(x)).join("")}</div><span class="flame" aria-hidden="true"></span>${arrow}<div class="couts">${outs}</div></div><div class="sub">Needs ${Number(r.fuel).toLocaleString()} fuel energy</div>`;
+  if (mat) return `<div class="cui"><div class="cins">${r.in.map(x => uiSlot(x)).join("")}</div>${arrow}<div class="couts">${outs}</div></div>${mat}`;
+
   if (r.g) {
     const h = r.g.length, w = Math.max(...r.g.map(row => row.length));
     const isTable = /crafting grid/i.test(r.st);
@@ -37,7 +68,7 @@ function recipeTable(ids, title) {
     const r = W.recipes[i];
     const outs = r.out.map(slotFor).join("<br>");
     const names = `<div class="ings">${r.in.map(slotFor).join("")}</div>`;
-    return `<tr><td>${outs}</td><td>${craftUI(r)}<details class="rg"><summary>Ingredients</summary>${names}</details></td><td class="st">${stationLink(r.st)}${r.time ? `<div class="sub">${esc(r.time)}${/s$/.test(r.time) ? "" : " ticks"}</div>` : ""}</td></tr>`;
+    return `<tr><td>${outs}</td><td>${craftUI(r)}<details class="rg"><summary>Ingredients</summary>${names}</details></td><td class="st">${stationLink(r.st)}${r.time ? `<div class="sub">${esc(r.time)}${/[a-z]$/.test(r.time) ? "" : " ticks"}</div>` : ""}</td></tr>`;
   }).join("");
   const more = ids.length > 120 ? `<p class="note">Showing 120 of ${ids.length} recipes.</p>` : "";
   return `<h2>${esc(title)}</h2><div class="tw"><table class="wt recipes"><thead><tr><th>Result</th><th>Recipe</th><th>Station</th></tr></thead><tbody>${rows}</tbody></table></div>${more}`;
@@ -60,7 +91,6 @@ function infobox(p) {
   if (p.m && W.mods[p.m]) row("Mod", modLink(p.m));
   if (p.a !== undefined && p.a !== null && p.k !== "act") row("Act", actLink(p.a));
   if (p.mk && W.elements) row("Elements", makeupChips(p.mk));
-  if (p.led && p.led.gate) row("Gate", esc(p.led.gate));
   for (const [k, v] of p.ib || []) if (!(k === "Act" && p.a !== undefined)) row(k, v);
   if (p.food) {
     grp("Nutrition");
@@ -88,14 +118,12 @@ function infobox(p) {
   }
   if (p.mxp) { grp("Exile Core"); for (const [k, v] of Object.entries(p.mxp)) row(cap(k) + " XP", esc(v)); }
   if (p.led) {
-    grp("Progression ledger");
-    const L = p.led, lab = { change: "Change", mechanism: "How", station: "Made at", skill: "Skill", level: "Skill level", replaced_by: "Replaced by", notes: "Notes", family: "Ledger family" };
-    for (const k of ["change", "mechanism", "station", "skill", "level", "replaced_by", "notes", "family"]) if (L[k]) {
-      let v = esc(L[k]);
-      if (k === "replaced_by" && /^[a-z0-9_]+:[a-z0-9_/]+$/.test(L[k])) v = itemLink(L[k]);
-      if (k === "skill") { const sp = BYTITLE.get(L[k].toLowerCase()); if (sp) v = `<a href="#${sp.s}">${esc(sp.t)}</a>`; }
-      row(lab[k], v);
-    }
+    const L = p.led;
+    grp("Progression");
+    if (L.gate) row("How to get", esc(L.gate));
+    if (L.station) row("Made at", L.station);
+    if (L.skill) { const sp = BYTITLE.get(L.skill.toLowerCase()); row("Requires", `${sp ? `<a href="#${sp.s}">${esc(sp.t)}</a>` : esc(L.skill)}${L.level ? ` <span class="lv">${esc(L.level)}</span>` : ""}`); }
+    if (L.replaced_by) row("Replaced by", itemLink(L.replaced_by));
   }
   const id = p.id ? `<div class="id">${esc(p.id)}</div>` : "";
   return `<aside class="ib"><div class="ib-h">${esc(p.t)}</div><div class="ib-img">${img}</div><table>${rows.join("")}</table>${id}</aside>`;
@@ -224,7 +252,7 @@ function viewGuide(g) {
   if (g.gen === "progression" || g.gen === "start") h += progressionTable(g.gen === "start");
   if (g.gen === "elements") h += periodicTable();
   h += g.html + `</div>`;
-  h += `<details class="navbox" open><summary>Guides</summary><div class="nb-row"><b>${g.grp ? "Ledger notes" : "Guides"}</b><div>${W.guides.filter(x => (x.grp || "") === (g.grp || "")).map(x => `<a href="#${x.s}"${x.s === g.s ? ' class="cur"' : ""}>${esc(x.t)}</a>`).join("")}</div></div></details>`;
+  h += `<details class="navbox" open><summary>Guides</summary><div class="nb-row"><b>${g.grp === "hands" ? "By hand" : g.grp ? "Ledger notes" : "Guides"}</b><div>${W.guides.filter(x => (x.grp || "") === (g.grp || "")).map(x => `<a href="#${x.s}"${x.s === g.s ? ' class="cur"' : ""}>${esc(x.t)}</a>`).join("")}</div></div></details>`;
   return h;
 }
 function progressionTable(startOnly) {
@@ -258,6 +286,7 @@ function viewMain() {
   h += `<section class="box"><h2>Browse</h2><div class="in"><div class="tiles">${BROWSE.filter(k => cnt(k)).map(k => `<a class="tile" href="#${catSlug(TYPE[k])}">${esc(TYPE[k])}<span>${cnt(k)}</span></a>`).join("")}</div></div></section>`;
   h += `<section class="box"><h2>Bosses</h2><div class="in">${cards(bosses, p => p.a !== undefined ? "Act " + p.a : "")}</div></section>`;
   h += `</div><div style="display:grid;gap:18px;align-content:start;min-width:0">`;
+  if (W.guides.some(g => g.grp === "hands")) h += `<section class="box"><h2>By hand: Act 0 crafts</h2><div class="in guides">${W.guides.filter(g => g.grp === "hands").map(g => `<a href="#${g.s}">${esc(g.t)}<small>${esc(g.blurb)}</small></a>`).join("")}</div></section>`;
   h += `<section class="box"><h2>Guides</h2><div class="in guides">${W.guides.filter(g => !g.grp).map(g => `<a href="#${g.s}">${esc(g.t)}<small>${esc(g.blurb)}</small></a>`).join("")}</div></section>`;
   if (qp) h += `<section class="box"><h2>Overheard</h2><div class="in"><p class="quote">“${esc(qt)}”</p><div>The <a href="#${qp.s}">${esc(qp.t)}</a></div></div></section>`;
   h += `<section class="box"><h2>About this wiki</h2><div class="in meta"><p>Pages regenerate from the repository whenever content changes, so they never drift from the game. Planned content comes from the <a href="${esc(m.design_doc)}" target="_blank" rel="noopener">design document</a>; the long-form version is <a href="${esc(m.compendium)}" target="_blank" rel="noopener">The Artificer's Compendium</a>; art is reviewed in the <a href="${esc(m.gallery)}" target="_blank" rel="noopener">Art Gallery</a>.</p>
@@ -314,6 +343,7 @@ function rail(cur) {
   const a = (href, t, n) => `<a href="#${href}"${href === cur ? ' class="on"' : ""}>${esc(t)}${n !== undefined ? `<span>${n}</span>` : ""}</a>`;
   $("#rail").innerHTML = `<h4>Wiki</h4>${a("main", "Main page")}${W.guides.slice(0, 4).map(g => a(g.s, g.t)).join("")}
   <h4>Browse</h4>${BROWSE.filter(k => cnt(k)).map(k => a(catSlug(TYPE[k]), TYPE[k], cnt(k))).join("")}
+  ${W.guides.some(g => g.grp === "hands") ? `<h4>By hand</h4>${W.guides.filter(g => g.grp === "hands").map(g => a(g.s, g.t)).join("")}` : ""}
   <h4>More guides</h4>${W.guides.filter(g => !g.grp).slice(4).map(g => a(g.s, g.t)).join("")}
   ${W.guides.some(g => g.grp === "ledger") ? `<h4>Progression ledger</h4>${W.guides.filter(g => g.grp === "ledger").map(g => a(g.s, g.t)).join("")}` : ""}
   <h4>Tools</h4>${a("random", "Random page")}${a("all", "All categories")}`;
@@ -334,6 +364,7 @@ function route() {
   else if (pg) { h = viewPage(pg); title = pg.t + " · Starfall Wiki"; }
   else { const r = search(s.replace(/-/g, " "), 30); h = `<h1>No page called “${esc(s)}”</h1><p>It may have been renamed when the data changed. Closest matches:</p>${cards(r, pageSub)}`; }
   v.innerHTML = s === "main" ? h : `<article class="page">${h}</article>`;
+  if (pg && pg.k === "guide") guideWidgets(v);
   hydrate(v);
   document.title = title;
   rail(s);

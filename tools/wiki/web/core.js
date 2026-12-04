@@ -112,6 +112,14 @@ function glyph(title, k) {
   const ini = String(title || "?").replace(/^the /i, "").split(/\s+/).slice(0, 2).map(w => w[0] || "").join("").toUpperCase();
   return `<span class="glyph k-${esc(k || "item")}">${esc(ini)}</span>`;
 }
+const METAL = { copper: "#d0784a", tin: "#c9ccd1", iron: "#c9a594", gold: "#f2c84b", silver: "#dfe6ea", bronze: "#c88a45", lead: "#7d7f9a", zinc: "#b7c9c2", nickel: "#cfc79a", brass: "#e0b65a" };
+function fluidSlot(fl, n, cls = "") {
+  const sp = (W.fsp || {})[fl];
+  if (sp) return slotHTML(sp, W.fluids[fl] || fl, "potion", n ? n + " mB" : "", cls);
+  const name = (W.fluids[fl] || fl).toLowerCase(), m = Object.keys(METAL).find(k => name.includes(k));
+  const c = m ? METAL[m] : /lava|molten|blaze/.test(name) ? "#e0703a" : "#5b8fc9";
+  return `<span class="slot ${cls}"><span class="drop" style="--fc:${c}"></span>${n ? `<span class="n">${esc(n)}</span>` : ""}</span>`;
+}
 function slotHTML(sp, title, k, n, cls = "") {
   const id = "s" + Math.random().toString(36).slice(2, 9);
   if (sp) queueMicrotask(() => spriteURL(sp).then(u => { const el = document.getElementById(id); if (el && u) { const k = el.querySelector(".n"); el.innerHTML = `<img alt="" src="${u}">` + (k ? k.outerHTML : ""); } }));
@@ -170,7 +178,7 @@ function hydrate(root) {
   });
 }
 function slotFor(s) {
-  if (s.fl) return `<span class="il">${slotHTML(null, W.fluids[s.fl] || s.fl, "potion")}<span>${esc(W.fluids[s.fl] || s.fl)}</span>${s.n ? ` <span class="c">${esc(s.n)} mB</span>` : ""}</span>`;
+  if (s.fl) return `<span class="il">${fluidSlot(s.fl)}<span>${esc(W.fluids[s.fl] || s.fl)}</span>${s.n ? ` <span class="c">${esc(s.n)} mB</span>` : ""}</span>`;
   if (s.tag) return tagLink(s.tag, s.n, s.o);
   if ((s.o || []).length > 1) return tagLink("", s.n, s.o);
   return s.o && s.o[0] ? itemLink(s.o[0], s.n) : "?";

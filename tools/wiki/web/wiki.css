@@ -225,6 +225,41 @@ details.rg summary { cursor: pointer; color: var(--ink-faint); font-size: .85em;
   .nb-row > b { text-align: left; }
   .hero h1 { font-size: var(--step-3); }
 }
+/* ---- hands-on crafting: knapping slabs, clay voxels, figures */
+.knap { display: grid; grid-template-columns: repeat(8, 9px); gap: 1px; padding: 3px; background: var(--slot-edge); border-radius: 2px; }
+.knap.big { grid-template-columns: repeat(8, 17px); gap: 2px; padding: 5px; }
+.knap i { aspect-ratio: 1; display: block; }
+.knap i.k { background: linear-gradient(135deg, #8a8a92, #5e5e66); box-shadow: inset 1px 1px 0 rgba(255,255,255,.25), inset -1px -1px 0 rgba(0,0,0,.3); }
+.knap i.x { background: rgba(0,0,0,.35); }
+.vox { image-rendering: auto; }
+.flame { width: 16px; height: 22px; flex: none; background: linear-gradient(#f8e08a, #f0a040 45%, #e0703a); clip-path: polygon(50% 0, 80% 35%, 100% 70%, 80% 100%, 20% 100%, 0 70%, 20% 35%); }
+.slot .drop { width: 60%; height: 70%; background: var(--fc); clip-path: polygon(50% 0, 85% 50%, 85% 75%, 50% 100%, 15% 75%, 15% 50%); box-shadow: inset -3px -3px 0 rgba(0,0,0,.25); margin: auto; }
+.hgal { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; margin: 12px 0 18px; }
+.htile { margin: 0; padding: 12px; background: var(--slot); border: 2px solid var(--slot-edge); border-radius: 4px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.htile figcaption { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: var(--step--1); text-align: center; color: var(--bar-ink); }
+.htile figcaption a { color: var(--bar-ink); }
+.htile .sub { color: var(--bar-soft); }
+.gfigure { margin: 14px 0 20px; }
+.gf-in { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; padding: 18px; background: var(--slot); border: 2px solid var(--slot-edge); border-radius: 6px; box-shadow: inset 0 2px 0 rgba(255,255,255,.08), inset 0 -2px 0 rgba(0,0,0,.2); }
+.gfigure figcaption { font-size: var(--step--1); color: var(--ink-soft); margin-top: 6px; text-align: center; font-style: italic; }
+.gsvg { max-width: 100%; height: auto; }
+.gfigure.wide .gsvg { width: 640px; }
+.gsvg .gl { font: 500 11px var(--f-body); fill: var(--bar-ink); }
+.gsvg .gline { stroke: var(--bar-soft); stroke-width: 1; fill: none; stroke-dasharray: 2 2; }
+.gsvg .grope { stroke: #d9c48a; stroke-width: 3; fill: none; stroke-dasharray: 6 3; }
+.gsvg .gmap { fill: #2c5a7a; stroke: #a07a32; stroke-width: 4; }
+.gsvg .gring { fill: none; stroke: rgba(248,235,189,.18); stroke-width: 1; }
+.tool { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.tool small { color: var(--bar-ink); font-size: var(--step--1); }
+.gmapw { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.glegend { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; font-size: var(--step--1); color: var(--bar-ink); }
+.glegend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+.grades { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; max-width: 420px; margin: 10px 0 16px; }
+.grades i { height: 14px; border-radius: 2px; background: color-mix(in srgb, var(--brass-hi) calc(var(--g) * 20%), var(--slot-in)); }
+.grades span { grid-column: span 2; font-size: var(--step--1); color: var(--ink-soft); }
+.grades span:last-child { grid-column: 4 / span 2; text-align: right; }
+.ib td .lv { display: inline-block; min-width: 1.6em; padding: 0 .35em; margin-left: 4px; border-radius: 3px; background: var(--brass-lo); color: var(--bar-ink); font: 600 .8em var(--f-mono); text-align: center; }
+.body blockquote { border-left: 3px solid var(--brass); background: var(--panel-2); margin: 14px 0; padding: 8px 14px; color: var(--ink-soft); }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 /* ---- the Chemist's Chart (web/chart.js) */
 .starchart { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 12px 0; }
