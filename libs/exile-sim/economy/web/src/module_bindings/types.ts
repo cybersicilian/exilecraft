@@ -167,3 +167,43 @@ export const EconWorld = __t.object("EconWorld", {
 });
 export type EconWorld = __Infer<typeof EconWorld>;
 
+export const FactoryLine = __t.object("FactoryLine", {
+  id: __t.u64(),
+  world: __t.u64(),
+  line: __t.string(),
+  name: __t.string(),
+  dimension: __t.string(),
+  x: __t.i32(),
+  z: __t.i32(),
+  seq: __t.i64(),
+  held: __t.bool(),
+  time: __t.i64(),
+});
+export type FactoryLine = __Infer<typeof FactoryLine>;
+
+export const FactoryStage = __t.object("FactoryStage", {
+  id: __t.u64(),
+  line: __t.u64(),
+  index: __t.i32(),
+  stage: __t.string(),
+  kind: __t.string(),
+  takes: __t.string(),
+  gives: __t.string(),
+  stock: __t.string(),
+  credit: __t.string(),
+  running: __t.f64(),
+});
+export type FactoryStage = __Infer<typeof FactoryStage>;
+
+export const FactoryStore = __t.object("FactoryStore", {
+  id: __t.u64(),
+  line: __t.u64(),
+  index: __t.i32(),
+  store: __t.string(),
+  good: __t.string(),
+  amount: __t.f64(),
+  capacity: __t.f64(),
+  whole: __t.bool(),
+});
+export type FactoryStore = __Infer<typeof FactoryStore>;
+

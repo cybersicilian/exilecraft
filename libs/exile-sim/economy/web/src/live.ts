@@ -42,6 +42,9 @@ export function follow(f: Follow): void {
       caravans: [...db.econ_caravan.iter()],
       recipes: [...db.econ_recipe.iter()],
       prices: [...db.econ_price.iter()],
+      lines: [...db.factory_line.iter()],
+      stores: [...db.factory_store.iter()],
+      stages: [...db.factory_stage.iter()],
     };
   };
 
@@ -78,6 +81,7 @@ export function follow(f: Follow): void {
         .subscribe([
           tables.econ_world, tables.econ_good, tables.econ_town, tables.econ_market, tables.econ_person,
           tables.econ_driver, tables.econ_road, tables.econ_caravan, tables.econ_recipe, tables.econ_price,
+          tables.factory_line, tables.factory_store, tables.factory_stage,
         ]);
     })
     .onConnectError((_c, e) => f.onLost(String(e?.message ?? e)))
@@ -85,7 +89,7 @@ export function follow(f: Follow): void {
     .build();
   for (const t of [conn.db.econ_world, conn.db.econ_good, conn.db.econ_town, conn.db.econ_market,
     conn.db.econ_person, conn.db.econ_driver, conn.db.econ_road, conn.db.econ_caravan, conn.db.econ_recipe,
-    conn.db.econ_price]) {
+    conn.db.econ_price, conn.db.factory_line, conn.db.factory_store, conn.db.factory_stage]) {
     t.onInsert(soon);
     t.onDelete(soon);
     if ('onUpdate' in t) (t as { onUpdate: (cb: () => void) => void }).onUpdate(soon);

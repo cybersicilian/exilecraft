@@ -10,9 +10,13 @@ import EconBeatReducer from "../econ_beat_reducer";
 import EconForgetReducer from "../econ_forget_reducer";
 import EconPushReducer from "../econ_push_reducer";
 import EconSyncReducer from "../econ_sync_reducer";
+import FactoryHandReducer from "../factory_hand_reducer";
+import FactoryTakeReducer from "../factory_take_reducer";
 
 export type EconBeatParams = __Infer<typeof EconBeatReducer>;
 export type EconForgetParams = __Infer<typeof EconForgetReducer>;
 export type EconPushParams = __Infer<typeof EconPushReducer>;
 export type EconSyncParams = __Infer<typeof EconSyncReducer>;
+export type FactoryHandParams = __Infer<typeof FactoryHandReducer>;
+export type FactoryTakeParams = __Infer<typeof FactoryTakeReducer>;
 

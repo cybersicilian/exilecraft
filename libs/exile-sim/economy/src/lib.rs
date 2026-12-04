@@ -7,11 +7,13 @@
 //! login; only a world's owner shapes it, and only the schedule runs it.
 
 mod clock;
+mod factory;
 mod rows;
 mod seed;
 mod snap;
 
 use exile_sim_rules::econ::life::{self, DAY_TICKS, SLICE};
+use factory::factory_line;
 use rows::*;
 use serde::Deserialize;
 use spacetimedb::{ReducerContext, ScheduleAt, Table, TimeDuration, reducer};
@@ -126,6 +128,8 @@ pub fn econ_forget(ctx: &ReducerContext, name: String) -> Result<(), String> {
     ctx.db.econ_road().world().delete(w.id);
     ctx.db.econ_caravan().world().delete(w.id);
     ctx.db.econ_price().world().delete(w.id);
+    let lines: Vec<u64> = ctx.db.factory_line().world().filter(w.id).map(|l| l.id).collect();
+    lines.into_iter().for_each(|l| factory::forget(ctx, l));
     ctx.db.econ_world().id().delete(w.id);
     Ok(())
 }
@@ -152,6 +156,7 @@ pub fn econ_tick(ctx: &ReducerContext, _clock: EconClock) -> Result<(), String> 
         let time = loaded.world.time;
         let w = EconWorld { time, day: time.div_euclid(DAY_TICKS), ..w };
         clock::store(ctx, &w, loaded, &report);
+        factory::run(ctx, &w);
         ctx.db.econ_world().id().update(w);
     }
     Ok(())

@@ -2,6 +2,7 @@
 // page draws a live world exactly as it draws a save file. 64-bit columns arrive as bigint and leave as numbers.
 import type {
   EconCaravan, EconDriver, EconGood, EconMarket, EconPerson, EconPrice, EconRecipe, EconRoad, EconTown, EconWorld,
+  FactoryLine, FactoryStage, FactoryStore,
 } from './module_bindings/types';
 
 export type WorldRow = EconWorld;
@@ -17,6 +18,9 @@ export interface Rows {
   caravans: EconCaravan[];
   recipes: EconRecipe[];
   prices: EconPrice[];
+  lines: FactoryLine[];
+  stores: FactoryStore[];
+  stages: FactoryStage[];
 }
 
 /** The page's snapshot: the same keys the game's economy.json has. */
@@ -32,6 +36,7 @@ export interface Snapshot {
   towns: Record<string, unknown>[];
   links: Record<string, unknown>[];
   shipments: Record<string, unknown>[];
+  factories: Record<string, unknown>[];
 }
 
 /** One day's prices, for the lines over time. */
@@ -111,6 +116,15 @@ export function rebuild(rows: Rows, w: EconWorld): { snap: Snapshot; history: Da
       arrivesIn: Math.max(0, n(c.arrives) - time),
     })),
   };
+  const ofLine = <T extends { line: bigint; index: number }>(xs: T[], id: bigint): T[] =>
+    xs.filter((x) => x.line === id).sort((a, b) => a.index - b.index);
+  snap.factories = mine(rows.lines).map((l) => ({
+    line: l.line, name: l.name, dimension: l.dimension, x: l.x, z: l.z, held: l.held, seq: n(l.seq),
+    stages: ofLine(rows.stages, l.id).map((s) => ({ stage: s.stage, kind: s.kind, running: s.running })),
+    stores: ofLine(rows.stores, l.id).map((s) => ({
+      store: s.store, good: s.good, amount: s.amount, capacity: s.capacity, whole: s.whole,
+    })),
+  }));
   const days = new Map<number, Day>();
   for (const p of mine(rows.prices)) {
     const d = n(p.day);

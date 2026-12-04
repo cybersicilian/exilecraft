@@ -1,6 +1,6 @@
 #!/bin/bash
 # Runs the economy module on a fresh local SpacetimeDB that never touches your login or Maincloud, pushes the sample
-# world, and waits (Ctrl-C ends it; the server and its data go with it). The page follows it at
+# world and hands it a sample factory line, and waits (Ctrl-C ends it; the server and its data go with it). The page follows it at
 #   http://localhost:8774/view/economy.html?host=ws://127.0.0.1:3199
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -29,5 +29,10 @@ python3 -c 'import json,sys; s=open(sys.argv[1]).read(); print(json.dumps([json.
 code=$(curl -s -o "$dir/push.out" -w '%{http_code}' -X POST "$url/v1/database/$db/call/econ_push" \
   -H "Authorization: Bearer $token" -H 'Content-Type: application/json' --data-binary @"$dir/push.json")
 [ "$code" = 200 ] || { echo "push: HTTP $code $(cat "$dir/push.out")"; tail -20 "$dir/server.log"; exit 1; }
+python3 -c 'import json,sys; print(json.dumps([json.loads(open(sys.argv[1]).read())["world"], 1, open(sys.argv[2]).read()]))' \
+  ../view/economy-sample.json ../view/factory-sample.json > "$dir/hand.json"
+code=$(curl -s -o "$dir/hand.out" -w '%{http_code}' -X POST "$url/v1/database/$db/call/factory_hand" \
+  -H "Authorization: Bearer $token" -H 'Content-Type: application/json' --data-binary @"$dir/hand.json")
+[ "$code" = 200 ] || { echo "hand: HTTP $code $(cat "$dir/hand.out")"; exit 1; }
 echo "economy on $url ($db), sample pushed; server log $dir/server.log"
 wait "$server"

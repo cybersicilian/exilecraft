@@ -19,7 +19,10 @@ import { esc, words } from './names.js';
  *            toll: number, onRoad?: boolean, arrivesIn?: number}} Shipment
  * @typedef {{version: number, world: string, day: number, priceLevel: number,
  *            goods: {id: string, base: number, kind: string, food: boolean, minTier: string}[],
- *            towns: Town[], links: Link[], shipments: Shipment[]}} Snapshot
+ *            towns: Town[], links: Link[], shipments: Shipment[], factories?: Factory[]}} Snapshot
+ * @typedef {{line: string, name: string, x: number, z: number, held: boolean, seq: number,
+ *            stages: {stage: string, kind: string, running: number}[],
+ *            stores: {store: string, good: string, amount: number, capacity: number, whole: boolean}[]}} Factory
  * @typedef {{day: number, priceLevel: number, towns: Object<string, Object<string, number>>}} Day
  */
 
@@ -214,9 +217,23 @@ function renderTab() {
   $('count').textContent = `${count} rows`;
 }
 
+/** Factory lines the database runs while nobody is near (docs/simulation-engine.md, #1757). */
+function renderFactories() {
+  const lines = view.snap?.factories ?? [];
+  const amount = (s) => `${s.whole ? Math.floor(s.amount) : fixed(s.amount / 1000, 0) + 'k'} / ${s.whole ? s.capacity : fixed(s.capacity / 1000, 0) + 'k'} ${words(s.good.split(':').pop())}`;
+  const cols = [
+    col('Line', (l) => l.name, (l) => esc(l.name) + `<br><small>${l.x}, ${l.z}${l.held ? '' : ' · back in the game'}</small>`),
+    col('Running', (l) => l.stages.map((s) => s.stage).join(' '), (l) => l.stages.map((s) => `<span class="${s.running < 0.5 ? 'dear' : ''}">${esc(s.stage)} ${pct(s.running)}</span>`).join('<br>')),
+    col('Holds', (l) => l.stores.map((s) => s.store).join(' '), (l) => l.stores.map((s) => `${esc(s.store)}: ${esc(amount(s))}`).join('<br>')),
+  ];
+  const count = table($('factories'), cols, lines, { empty: 'No factory lines handed over yet.' });
+  $('factorycount').textContent = `${count} lines`;
+}
+
 function render() {
   renderTowns();
   renderRoads();
+  renderFactories();
   renderTab();
 }
 

@@ -192,6 +192,8 @@ The tabs:
 - **Prices across towns**: each good's price in every town, with where to buy and where to sell.
 
 Towns and roads are tables; a row picks a town. Roads list the day's caravans and how long each has left on the road.
+**Factory lines nobody is near** lists the lines the database runs for the game (docs/simulation-engine.md, #1757):
+where each stands, each stage's share of the last step it ran, and what each store holds.
 
 ## What runs where
 

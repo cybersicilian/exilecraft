@@ -5,4 +5,5 @@
 pub mod codec;
 pub mod dice;
 pub mod econ;
+pub mod factory;
 pub mod realm;

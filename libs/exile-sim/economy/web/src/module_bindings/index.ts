@@ -38,6 +38,8 @@ import EconBeatReducer from "./econ_beat_reducer";
 import EconForgetReducer from "./econ_forget_reducer";
 import EconPushReducer from "./econ_push_reducer";
 import EconSyncReducer from "./econ_sync_reducer";
+import FactoryHandReducer from "./factory_hand_reducer";
+import FactoryTakeReducer from "./factory_take_reducer";
 
 // Import all procedure arg schemas
 
@@ -52,6 +54,9 @@ import EconRecipeRow from "./econ_recipe_table";
 import EconRoadRow from "./econ_road_table";
 import EconTownRow from "./econ_town_table";
 import EconWorldRow from "./econ_world_table";
+import FactoryLineRow from "./factory_line_table";
+import FactoryStageRow from "./factory_stage_table";
+import FactoryStoreRow from "./factory_store_table";
 
 /** Type-only namespace exports for generated type groups. */
 
@@ -201,6 +206,48 @@ const tablesSchema = __schema({
       { name: 'econ_world_key_key', constraint: 'unique', columns: ['key'] },
     ],
   }, EconWorldRow),
+  factory_line: __table({
+    name: 'factory_line',
+    indexes: [
+      { accessor: 'id', name: 'factory_line_id_idx_btree', algorithm: 'btree', columns: [
+        'id',
+      ] },
+      { accessor: 'world', name: 'factory_line_world_idx_btree', algorithm: 'btree', columns: [
+        'world',
+      ] },
+    ],
+    constraints: [
+      { name: 'factory_line_id_key', constraint: 'unique', columns: ['id'] },
+    ],
+  }, FactoryLineRow),
+  factory_stage: __table({
+    name: 'factory_stage',
+    indexes: [
+      { accessor: 'id', name: 'factory_stage_id_idx_btree', algorithm: 'btree', columns: [
+        'id',
+      ] },
+      { accessor: 'line', name: 'factory_stage_line_idx_btree', algorithm: 'btree', columns: [
+        'line',
+      ] },
+    ],
+    constraints: [
+      { name: 'factory_stage_id_key', constraint: 'unique', columns: ['id'] },
+    ],
+  }, FactoryStageRow),
+  factory_store: __table({
+    name: 'factory_store',
+    indexes: [
+      { accessor: 'id', name: 'factory_store_id_idx_btree', algorithm: 'btree', columns: [
+        'id',
+      ] },
+      { accessor: 'line', name: 'factory_store_line_idx_btree', algorithm: 'btree', columns: [
+        'line',
+      ] },
+    ],
+    constraints: [
+      { name: 'factory_store_id_key', constraint: 'unique', columns: ['id'] },
+    ],
+  }, FactoryStoreRow),
 });
 
 /** The schema information for all reducers in this module. This is defined the same way as the reducers would have been defined in the server, except the body of the reducer is omitted in code generation. */
@@ -209,6 +256,8 @@ const reducersSchema = __reducers(
   __reducerSchema("econ_forget", EconForgetReducer),
   __reducerSchema("econ_push", EconPushReducer),
   __reducerSchema("econ_sync", EconSyncReducer),
+  __reducerSchema("factory_hand", FactoryHandReducer),
+  __reducerSchema("factory_take", FactoryTakeReducer),
 );
 
 /** The schema information for all procedures in this module. This is defined the same way as the procedures would have been defined in the server. */
