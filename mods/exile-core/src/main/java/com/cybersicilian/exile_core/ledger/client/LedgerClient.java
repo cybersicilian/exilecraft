@@ -46,7 +46,10 @@ public final class LedgerClient {
         Ledger.onHud = LedgerHud::hud;
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post e) -> {
             Minecraft mc = Minecraft.getInstance();
-            while (OPEN.consumeClick()) if (mc.player != null && mc.screen == null) open();
+            // Sneaking at another player, the key reaches out to them instead (docs/companies.md): offer or accept.
+            while (OPEN.consumeClick()) {
+                if (mc.player != null && mc.screen == null && !com.cybersicilian.exile_core.company.client.CompanyClient.reached(mc)) open();
+            }
         });
         LedgerButton.init();
         LevelBanner.init(modBus);

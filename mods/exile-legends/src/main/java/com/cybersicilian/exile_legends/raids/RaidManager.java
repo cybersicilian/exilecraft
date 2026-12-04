@@ -512,7 +512,13 @@ public final class RaidManager {
                         ChronicleData.day(level.getServer())));
                 dead.spawnAtLocation(trophy);
                 // Bounty Hunting (#1501): each escape it made raises the bounty; one run to ground at its lair escaped.
-                com.cybersicilian.exile_core.event.CrimeActs.bountyHunted((Player) killer, l.raidsLed - 1 + (atLair ? 1 : 0));
+                // The killer's party near the body shares the bounty (docs/companies.md § The party).
+                List<net.minecraft.server.level.ServerPlayer> hunters = killer instanceof net.minecraft.server.level.ServerPlayer sp
+                        ? com.cybersicilian.exile_core.company.Fellows.partyNear(sp, dead.position(),
+                                com.cybersicilian.exile_core.company.CompanyConfig.shareRange())
+                        : List.of();
+                if (hunters.isEmpty()) com.cybersicilian.exile_core.event.CrimeActs.bountyHunted((Player) killer, l.raidsLed - 1 + (atLair ? 1 : 0));
+                for (Player hunter : hunters) com.cybersicilian.exile_core.event.CrimeActs.bountyHunted(hunter, l.raidsLed - 1 + (atLair ? 1 : 0));
             }
             ChronicleData.record(level, atLair ? "raid_leader_ended" : "raid_leader_slain", dead.blockPosition(),
                     Map.of("who", l.name, "by", who, "town", l.townName), people, true);

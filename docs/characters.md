@@ -3,7 +3,7 @@
 Ian, 1 Dec 2026 (#1643): "I'd like players to have multiple character slots, please (we will also need a proper character
 creation process: species / background / traits)."
 
-An account keeps up to `exileSleepers` characters (default 3), the **sleepers**. One is awake and played; the others
+An account keeps up to the server's character slots (default 3; see § Settings), the **sleepers**. One is awake and played; the others
 lie asleep in their pods where they lay down. Each is made once, on the **creation sheet**: a name, a species, a
 background, and traits bought with points (boons paid for with flaws).
 
@@ -35,7 +35,7 @@ Ian, 2 Dec 2026 (#1844): "On each save or server, I should have 3 character slot
 or server, I click on a character (or create a new one!)".
 
 The world list and the server list show, under each save's or server's own lines, the account's slots there: one card
-per slot (`exileSleepers`, default 3) with the character standing whole,
+per slot (the server's `slots`, default 3) with the character standing whole,
 its name (in up to two lines, cut short with … past that) and its level, and an empty slot as **+ New**.
 A click on a card joins as that character, so the save or server needs no click of its own. The one awake last has a
 gold frame; the play arrow, a double click and the screen's join button still join as them. A card's tooltip names

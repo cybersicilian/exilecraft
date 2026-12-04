@@ -79,6 +79,12 @@ public final class Minimap {
             }
             g.flush();
             MinimapTints.draw(g, x0, y0, SIZE, px, pz, perBlock); // other mods' layers, e.g. the scanner's richness
+            for (com.cybersicilian.exile_core.company.CompanyNet.Mark m : com.cybersicilian.exile_core.company.client.CompanyClient.marks()) {
+                int mx = Math.round(x0 + SIZE / 2f + (float) ((m.x() - px) * perBlock));
+                int mz = Math.round(y0 + SIZE / 2f + (float) ((m.z() - pz) * perBlock));
+                g.fill(mx - 1, mz - 1, mx + 2, mz + 2, 0xFF1A1008); // a party member, docs/companies.md
+                g.fill(mx, mz, mx + 1, mz + 1, CompassBar.ALLY | 0xFF000000);
+            }
         } finally {
             MapLabels.quiet = false;
             g.disableScissor();

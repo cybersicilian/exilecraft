@@ -59,6 +59,8 @@ public final class CompassBar {
     private static final int TAG = 0xFFEADFB8;
     /** The wanted stars' red. */
     private static final int WANTED = 0xD8503C;
+    /** A party member's blue (RGB), on the bar and the minimap. */
+    static final int ALLY = 0x6FB0E8;
     /** How long the tag shows on arriving somewhere, and how long it takes to fade. */
     private static final long BRIEF_MS = 4000;
     private static final long FADE_MS = 1500;
@@ -145,6 +147,18 @@ public final class CompassBar {
                 pip(g, column(x0, rel), y0 + HEIGHT / 2 - 1, m.kind(), Math.round(fade(rel) * Fidelity.nearness(nav, Math.sqrt(dx * dx + dz * dz), REACH)));
             }
         }
+        // Party members (Exile Core's companies, docs/companies.md): a small blue figure where each stands.
+        for (com.cybersicilian.exile_core.company.CompanyNet.Mark m : com.cybersicilian.exile_core.company.client.CompanyClient.marks()) {
+            double dx = m.x() - player.getX();
+            double dz = m.z() - player.getZ();
+            if (dx * dx + dz * dz < 16) {
+                continue; // beside you
+            }
+            float rel = Mth.wrapDegrees((float) Math.toDegrees(Math.atan2(dx, -dz)) - facing);
+            if (Math.abs(rel) <= SPAN) {
+                pip(g, column(x0, rel), y0 + HEIGHT / 2 - 1, "ally", fade(rel));
+            }
+        }
         // The lubber mark: where you face, a gold diamond on the line.
         int cx = x0 + WIDTH / 2;
         diamond(g, cx, line, 2, 0xFF << 24 | SHADE);
@@ -214,7 +228,8 @@ public final class CompassBar {
     }
 
     /**
-     * A place's pip on the card: a little house for a village, a diamond for a landmark, a gold star for the Foundry, and
+     * A place's pip on the card: a little house for a village, a diamond for a landmark, a gold star for the Foundry, a
+     * blue figure for a party member, and
      * (on the location banner) a compass needle, north in red, for a region.
      */
     private static void pip(GuiGraphics g, int x, int y, String kind, int alpha) {
@@ -234,6 +249,13 @@ public final class CompassBar {
                 g.fill(x - 1, y - 2, x + 2, y - 1, c);
                 g.fill(x - 2, y - 1, x + 3, y, c);
                 g.fill(x - 1, y, x + 2, y + 3, c);
+            }
+            case "ally" -> {
+                int c = a | ALLY;
+                g.fill(x, y - 3, x + 1, y - 2, c);
+                g.fill(x - 1, y - 1, x + 2, y + 2, c);
+                g.fill(x - 1, y + 2, x, y + 4, c);
+                g.fill(x + 1, y + 2, x + 2, y + 4, c);
             }
             case "foundry" -> {
                 int c = a | (GOLD & 0xFFFFFF);

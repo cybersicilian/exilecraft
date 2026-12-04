@@ -115,7 +115,10 @@ public class CoinItem extends Item {
             return;
         }
         long value = kind.value * stack.getCount();
-        data.deposit(town.get(), Characters.id(player), value);
+        // Sneaking, a house member pays into its house's purse here instead (docs/companies.md § The house).
+        java.util.UUID account = player instanceof net.minecraft.server.level.ServerPlayer sp
+                ? com.cybersicilian.exile_core.company.Fellows.purse(sp, false).orElse(Characters.id(player)) : Characters.id(player);
+        data.deposit(town.get(), account, value);
         stack.setCount(0);
         // into the town chest: a clink of glass (the balance is the town ledger's to show)
         server.playSound(null, pos, net.minecraft.sounds.SoundEvents.SMALL_AMETHYST_BUD_PLACE, net.minecraft.sounds.SoundSource.BLOCKS, 0.8f, 1.6f);

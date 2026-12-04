@@ -27,7 +27,7 @@ public final class SleeperRegister extends SavedData {
     public static final String NAME = "exile_core_sleepers";
 
     private final Map<UUID, Roster> rosters = new HashMap<>();
-    /** How many sleepers an account may keep here, as the game rule stood when last seen. */
+    /** How many sleepers an account may keep here, as the server config stood when last seen. */
     private int slots = 3;
 
     public static SleeperRegister get(MinecraftServer server) {
@@ -60,7 +60,7 @@ public final class SleeperRegister extends SavedData {
         return rosters.computeIfAbsent(account, a -> new Roster());
     }
 
-    /** Notes the world's sleeper count (the game rule) for the world list. */
+    /** Notes the sleeper count (the server config) for the world list. */
     void slots(int count) {
         if (count == slots) return;
         slots = count;

@@ -28,7 +28,7 @@ public final class SkillRows {
         long amount, until;
         int level;
         float fraction, shown;
-        boolean levelled;
+        boolean levelled, held;
 
         Row(Skill skill) { this.skill = skill; }
     }
@@ -51,6 +51,7 @@ public final class SkillRows {
         row.level = g.level();
         row.fraction = g.fraction();
         row.levelled |= g.leveled();
+        row.held = g.held();
         row.until = now + (row.levelled ? LEVEL_MS : SHOW_MS);
     }
 
@@ -82,7 +83,7 @@ public final class SkillRows {
         g.drawString(font, font.plainSubstrByWidth(SkillPages.skillName(r.skill).getString(), levelX - 4 - left), left, y + 3,
                 DuskArt.argb(Dusk.TEXT, a), true);
         g.drawString(font, level, levelX, y + 3, DuskArt.argb(r.levelled ? Dusk.GILT_HI : Dusk.HEADING, a), true);
-        g.drawString(font, gained, gainedX, y + 12, DuskArt.argb(Dusk.GILT_HI, a), true);
+        g.drawString(font, gained, gainedX, y + 12, DuskArt.argb(r.held ? Dusk.MUTED : Dusk.GILT_HI, a), true);   // held: in the band's cache
         int barW = gainedX - 4 - left;
         g.fill(left - 1, y + 14, left + barW + 1, y + 19, DuskArt.argb(Dusk.EDGE, a * 190 / 255));
         g.fill(left, y + 15, left + Math.round(barW * Mth.clamp(r.shown, 0f, 1f)), y + 18,

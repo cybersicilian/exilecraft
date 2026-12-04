@@ -400,7 +400,7 @@ public final class CharacterNet {
                     s.level(), s.dimension(), s.x(), s.y(), s.z(), s.lastAwake(), s.created()));
         }
         UUID awake = roster.awake() == null ? Characters.id(p) : roster.awake();
-        ToClient.send(p, new RegisterView(Sleepers.slots(p.getServer()), awake, Sleepers.refusal(p).orElse(""), lines));
+        ToClient.send(p, new RegisterView(Sleepers.slots(), awake, Sleepers.refusal(p).orElse(""), lines));
     }
 
     // ---- codec helpers ---------------------------------------------------------------------------------------------

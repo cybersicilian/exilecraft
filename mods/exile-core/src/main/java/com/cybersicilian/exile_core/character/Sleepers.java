@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.character;
 import com.cybersicilian.exile.rules.Background;
 import com.cybersicilian.exile.rules.Progress;
 import com.cybersicilian.exile.rules.character.Creation;
+import com.cybersicilian.exile.rules.character.Origin;
 import com.cybersicilian.exile.rules.character.Roster;
 import com.cybersicilian.exile.rules.character.Sheet;
 import com.cybersicilian.exile_core.ExileCore;
@@ -16,7 +17,6 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
-import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.common.NeoForge;
@@ -48,7 +48,7 @@ public final class Sleepers {
         Characters.reapply(p);
     }
 
-    static int slots(MinecraftServer server) { return server.getGameRules().getInt(Characters.SLOTS); }
+    static int slots() { return CharacterConfig.slots(); }
 
     static void onLogin(ServerPlayer p) {
         SleeperRegister reg = SleeperRegister.get(p.getServer());
@@ -68,7 +68,7 @@ public final class Sleepers {
         // The body is the truth: if a crash fell between a swap and the save, the register follows whoever woke.
         roster.put(Characters.summary(p, System.currentTimeMillis()));
         roster.wake(Characters.id(p));
-        reg.slots(slots(p.getServer()));
+        reg.slots(slots());
         reg.setDirty();
         p.syncData(Characters.DATA);
         Characters.reapply(p);
@@ -104,7 +104,7 @@ public final class Sleepers {
 
     /** The creation screen for a new sleeper, when there is room for one. */
     static void newSleeper(ServerPlayer p) {
-        if (!roster(p).canAdd(slots(p.getServer())) || refusal(p).isPresent()) Cue.no(p);
+        if (!roster(p).canAdd(slots()) || refusal(p).isPresent()) Cue.no(p);
         else CharacterNet.openCreation(p, false);
     }
 
@@ -124,7 +124,7 @@ public final class Sleepers {
             woke(p, Characters.id(p), true);
             return;
         }
-        if (!roster.canAdd(slots(p.getServer()))) {
+        if (!roster.canAdd(slots())) {
             Cue.no(p);
             return;
         }
@@ -205,6 +205,14 @@ public final class Sleepers {
         for (String boon : sheet.boons()) progress.takeBoon(boon);   // first, so drawn boons are others
         Background bg = SkillTable.backgrounds().get(sheet.background());
         if (bg != null) BackgroundPick.take(p, bg);
+        d.origin = "";
+        Origin origin = CharacterTable.origins().get(sheet.origin());
+        if (origin != null) {
+            d.origin = origin.id();
+            progress.startOrigin(origin.headStart());
+            SkillTable.tree().open(progress);   // the superskills over its head start
+            StarterKits.hand(p, CharacterTable.keepsake(origin.id()), "of origin " + origin.id());
+        }
     }
 
     /** After any change of character: names, levers, the register saved, and the other mods told. */

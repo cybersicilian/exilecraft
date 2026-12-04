@@ -51,11 +51,19 @@ public final class ExileXp {
         data.setNeedsOff(com.cybersicilian.exile_core.body.Needs.off(player));
         Skill above = SkillTable.tree().over(skill).orElse(null);
         double learning = above == null ? 1 : 1 + ExileSkills.bonus(player, above.id() + ".learning");
-        double bonus = com.cybersicilian.exile_core.skills.Overachiever.lift(player, skill);   // the bonus skills' flat bonuses
+        double bonus = com.cybersicilian.exile_core.skills.Social.lift(player)
+                * com.cybersicilian.exile_core.skills.Overachiever.lift(player, skill);   // the bonus skills' flat bonuses
         bonus *= com.cybersicilian.exile.rules.Foundation.factor(data.progress(), skill);   // its foundation: faster behind, braked far ahead
         long given = data.xpCarry().take(skill, XpMultiplier.earned(baseXp * boost(player) * learning * bonus, data.multiplier(),
                 !data.calories().empty(), data.needsOff()));
         if (given <= 0) return 0;
+        // The party's rubber band (company.Band): past the ceiling the XP waits in the skill's cache; with room, it pays back.
+        com.cybersicilian.exile.rules.company.RubberBand.Split band = com.cybersicilian.exile_core.company.Band.pass(player, skill, given);
+        if (band.toSkill() <= 0) {
+            com.cybersicilian.exile_core.ledger.Ledger.held(player, skill, band.cached());
+            return 0;
+        }
+        given = band.toSkill();
         SkillTable.tree().headStart(data.progress(), skill);
         long before = data.progress().xp(skill);
         Progress.Gain gain = data.progress().addXp(skill, given);
@@ -66,6 +74,7 @@ public final class ExileXp {
         feedSuper(player, above);
         com.cybersicilian.exile_core.event.NicheActs.taught(player, skill);
         com.cybersicilian.exile_core.skills.Overachiever.after(player, skill, before, given);   // XP past 99
+        com.cybersicilian.exile_core.skills.Social.after(player, skill, baseXp);                // XP earned in a party
         for (var t : TRAINED) t.accept(player, skill);
         return given;
     }
@@ -118,6 +127,7 @@ public final class ExileXp {
         if (gain.characterLevelsGained() > 0) {
             player.level().playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1f, 1f);
             com.cybersicilian.exile_core.skills.SkillDraft.dealIfNeeded(player);
+            com.cybersicilian.exile_core.company.Fellows.saw(player);   // the party's average and ceilings move
         }
     }
 

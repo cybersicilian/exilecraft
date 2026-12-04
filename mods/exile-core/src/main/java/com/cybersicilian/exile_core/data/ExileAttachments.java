@@ -21,6 +21,10 @@ public final class ExileAttachments {
     public static final Supplier<AttachmentType<PlayerData>> PLAYER =
             TYPES.register("player", () -> AttachmentType.serializable(PlayerData::new).copyOnDeath().build());
 
+    /** Per character: skill XP the party's rubber band holds, by skill id, until there is room ({@code company.Band}). */
+    public static final Supplier<AttachmentType<java.util.Map<String, Long>>> XP_CACHE =
+            TYPES.register("xp_cache", com.cybersicilian.exile_core.company.Band::type);
+
     /** Per chunk: blocks players placed that would pay work XP when broken ({@link PlacedBlocks}, #81). */
     public static final Supplier<AttachmentType<Long2IntOpenHashMap>> PLACED_BLOCKS =
             TYPES.register("placed_blocks", PlacedBlocks::type);

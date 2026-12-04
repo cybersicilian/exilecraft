@@ -84,7 +84,7 @@ public final class LedgerScreen extends Screen {
     /** The pages in the order they turn, each in its chapter. */
     enum Spread {
         DIARY(Chapter.DIARY), TREE(Chapter.DIARY),
-        SELF(Chapter.SELF), DRAFT(Chapter.SELF), BODY(Chapter.SELF),
+        SELF(Chapter.SELF), DRAFT(Chapter.SELF), BODY(Chapter.SELF), COMPANY(Chapter.SELF),
         HOME(Chapter.HOME), MEALS(Chapter.HOME),
         SKILLS(Chapter.SKILLS),
         PLACES(Chapter.WORLD), HISTORY(Chapter.WORLD), TONGUES(Chapter.WORLD), LIBRARY(Chapter.WORLD),
@@ -286,6 +286,7 @@ public final class LedgerScreen extends Screen {
             case MEALS -> MealsPage.draw(c);
             case HOME -> HomePage.draw(c);
             case BODY -> BodyPage.draw(c);
+            case COMPANY -> CompanySpread.draw(c);
             case PLACES -> logPages.places(c);
             case FISHING -> logPages.fishing(c);
             case CATALOGUE, RECIPES, PLAN -> things().draw(c);
