@@ -11,7 +11,9 @@ Writes ``tolling_ring.geo.json``, ``tolling_bell.geo.json``, ``tolling_ring.mate
 - ``ring`` (pivot 0, 41, 0) turns once every 16 s in the idle, on the world clock, carrying everything below.
 - ``hub`` 10 x 6 x 10 at 37 to 43 with four rivets; ``hub_window`` under it, Resonance light, pulses on the beat.
 - ``sky_chain``: three open links rising from the hub to a snapped end, swaying a little.
-- ``spoke_0..3`` out to the hoop at 0, 90, 180 and 270 degrees; ``hoop_0..7`` the octagon (apothem 38.6).
+- ``spoke_0..3`` out to the hoop at 0, 90, 180 and 270 degrees; ``hoop_0..7`` the octagon (apothem 38.6),
+  iron with Resonance forks; ``hoop_N_rim`` and ``spoke_N_rim`` are lit strips under the bars and spokes, so the frame
+  reads against a night sky (#2088).
 - ``bell_0..7`` hang from the hoop's corners (radius 41.8), each turned so its yoke lies along the hoop and it swings
   out and in. The bell is bronze, and the six that ever break carry glowing Resonance cracks; ``bell_N_yoke`` iron;
   ``bell_N_clapper`` hangs free in it, a pendulum (``CLAPPER``), so it lags each swing and knocks the lip;
@@ -20,8 +22,11 @@ Writes ``tolling_ring.geo.json``, ``tolling_bell.geo.json``, ``tolling_ring.mate
 
 The clips: ``idle`` (16 s: the turn, a sway rippling round the hoop a beat apart, the tenor and chain drifting),
 ``toll`` (1.6 s, the impact at 1.0 s as the entity's telegraph times it: every bell draws back, then swings through
-together and the crown dips), ``break_2`` and ``break_3`` (the bells that break in that phase snap and fall) and
-``death`` (3 s: the bells drop one by one round the hoop, the hoop comes apart, the tenor falls last) and ``summon``
+together and the crown dips), ``break_2`` and ``break_3`` (the bells that break in that phase snap and fall),
+``drop`` (the crown drop: bells drawn out over the mark, the fall, the landing at 1.8 s, then a limp low hang),
+``swoop`` (leans back over the lane, dives nose first, flares out at the far end and hangs low), ``death`` (5.5 s:
+each bell rings a last note and hangs still, the hoop cracks, it falls and crashes at 3.2 s, sinking onto its lips with
+the tenor driven into the floor; TollingRingDeath keeps the same clock) and ``summon``
 (its reveal, 16 beats of B01: it wakes out of a dead hang and tolls on beats 4 and 12). The loose bell
 idles in a slow sway and lunges (0.6 s, then 0.4 s while its clapper rings down).
 """
@@ -116,9 +121,19 @@ def ring_model() -> dict:
         bones.append(bone(f"spoke_{i}", "ring", (0, 41.5, 0),
                           [rod((5 * math.cos(a), 41.5, 5 * math.sin(a)), (APOTHEM * math.cos(a), 41.5,
                                                                          APOTHEM * math.sin(a)), 3)]))
+    # The rim light (#2088): a Resonance strip under each bar and spoke, so the frame draws its octagon against a night
+    # sky; short of the corners, where the bells' yokes hang. Each is its bar's child, so it goes when the bar breaks.
+    rims = ring((0, HOOP_Y - 2.25, 0), APOTHEM, 2, 1, plane="xz", count=BELLS, fill=0.62)
     for i, bar in enumerate(ring((0, HOOP_Y, 0), APOTHEM, 4, 4, plane="xz", count=BELLS)):
         a = math.radians(22.5 + 45 * i)
-        bones.append(bone(f"hoop_{i}", "ring", (APOTHEM * math.cos(a), HOOP_Y, APOTHEM * math.sin(a)), [bar]))
+        at = (APOTHEM * math.cos(a), HOOP_Y, APOTHEM * math.sin(a))
+        bones.append(bone(f"hoop_{i}", "ring", at, [bar]))
+        bones.append(bone(f"hoop_{i}_rim", f"hoop_{i}", at, [rims[i]]))
+    for i in range(4):
+        a = math.radians(i * 90)
+        bones.append(bone(f"spoke_{i}_rim", f"spoke_{i}", (0, 40, 0),
+                          [rod((7 * math.cos(a), 40, 7 * math.sin(a)), ((APOTHEM - 4) * math.cos(a), 40,
+                                                                      (APOTHEM - 4) * math.sin(a)), 1)]))
     for i in range(BELLS):
         a = math.radians(45 * i)
         x, z = CORNER * math.cos(a), CORNER * math.sin(a)
@@ -165,8 +180,13 @@ def materials() -> dict:
            "tenor": {"material": "blackened_iron"},
            "tenor_bell": {"material": "bellbronze", "finish": ["verdigris", "filigree"]},
            "tenor_clapper": {"material": "blackened_iron"}}
+    # The frame carries Resonance as the bells do (#2088): glowing forks in the iron, and a lit strip under every bar.
     for i in range(4):
-        out[f"spoke_{i}"] = {"material": "iron", "finish": ["rust"]}
+        out[f"spoke_{i}"] = {"material": "iron", "finish": ["rust", "lightning"]}
+        out[f"spoke_{i}_rim"] = {"material": "resonance", "finish": ["glow"]}
+    for i in range(BELLS):
+        out[f"hoop_{i}"] = {"material": "iron", "finish": ["rivets", "rust", "lightning"]}
+        out[f"hoop_{i}_rim"] = {"material": "resonance", "finish": ["glow"]}
     for i in range(BELLS):
         out[f"bell_{i}"] = {"material": "bellbronze",
                             "finish": ["verdigris", "lightning"] if i in CRACKED else ["verdigris"]}
@@ -201,19 +221,100 @@ def ring_idle(t: float) -> dict:
     return pose
 
 
+def clamp01(x: float) -> float:
+    return min(1.0, max(0.0, x))
+
+
+def smooth(x: float) -> float:
+    x = clamp01(x)
+    return x * x * (3 - 2 * x)
+
+
+def ring_bell(t: float, i: int) -> float:
+    """A bell's sway as the idle has it (a ripple round the hoop, a beat apart), for clips that key the bells."""
+    return 6 * math.sin(2 * math.pi * (t - i * BEAT / 2) / 2.0)
+
+
+# The death (TollingRingDeath, on the same clock): every 4 ticks a bell rings a last note and hangs still; at 1.8 s the
+# hoop cracks and shudders; at 2.5 s the server lets it fall; at 3.2 s it crashes to the floor and the last toll rings out.
+DEATH_SILENT = [0.2 * (i + 1) for i in range(BELLS)]
+DEATH_CRACK, DEATH_DROP, DEATH_CRASH, DEATH_LENGTH = 1.8, 2.5, 3.2, 5.5
+
+
 def ring_death(t: float) -> dict:
     pose: dict = {}
-    for i in range(BELLS):  # silenced one by one round the hoop, every 5 ticks
-        u = min(1.0, max(0.0, (t - 0.2 - 0.25 * i) / 0.6))
-        pose[f"bell_{i}"] = {"rotation": r3([45 * u + 35 * u * u, 0, (12 if i % 2 else -12) * u]),
-                             "position": r3([0, -48 * u * u, 0])}
-    for i in range(BELLS):  # then the hoop comes apart into its eight bars
+    crack = smooth((t - DEATH_CRACK) / 0.7)
+    fall = smooth((t - DEATH_DROP) / (DEATH_CRASH - DEATH_DROP))
+    wreck = smooth((t - DEATH_CRASH) / 0.2)
+    d = max(0.0, t - DEATH_CRASH)
+    bounce = 2.5 * math.exp(-9 * d) * math.sin(2 * math.pi * d / 0.3) if t >= DEATH_CRASH else 0.0
+    shudder = 1.6 * crack * (1 - wreck) * math.sin(70 * t)
+    # The crown sinks onto its lips as it lands, tipped a little: the tenor is driven into the floor under it.
+    pose["root"] = {"rotation": r3([(10 * crack + 8 * fall) * (1 - wreck) + 5 * wreck, 0, shudder]),
+                    "position": r3([0, -18 * wreck + bounce, 0])}
+    for i in range(BELLS):
+        s = DEATH_SILENT[i]
+        rx = ring_bell(t, i) if t < s else 26 * math.exp(-4 * (t - s)) * math.sin(2 * math.pi * (t - s) / 0.5)
+        rx += -30 * fall * (1 - wreck)  # the fall lifts their lips out
+        side = (14 if i % 2 else -10) + 4 * (i % 3)
+        pose[f"bell_{i}"] = {"rotation": r3([rx * (1 - wreck) - (28 + 5 * (i % 3)) * wreck, 0, side * wreck]),
+                             "position": r3([0, -3 * wreck, 0])}
+    for i in range(BELLS):  # the hoop cracks at its joints and sags apart where it lands
         a = math.radians(22.5 + 45 * i)
-        u = min(1.0, max(0.0, (t - 2.0) / 0.8))
-        pose[f"hoop_{i}"] = {"rotation": r3([30 * u, 0, (25 if i % 2 else -25) * u]),
-                             "position": r3([5 * u * math.cos(a), -40 * u * u, 5 * u * math.sin(a)])}
-    u = min(1.0, max(0.0, (t - 2.4) / 0.6))  # the tenor last
-    pose["tenor"] = {"rotation": r3([8 * u, 0, 0]), "position": r3([0, -30 * u * u, 0])}
+        jitter = 2.5 * crack * (1 - wreck) * math.sin(55 * t + i)
+        pose[f"hoop_{i}"] = {"rotation": r3([0, 0, jitter + (12 if i % 2 else -12) * wreck]),
+                             "position": r3([3 * wreck * math.cos(a), -3 * wreck, 3 * wreck * math.sin(a)])}
+    for i in range(4):
+        pose[f"spoke_{i}"] = [(7 if i % 2 else -7) * wreck, 0, 0]
+    pose["tenor"] = {"rotation": r3([8 * fall * (1 - wreck) + 28 * wreck, 0, 6 * wreck]), "position": r3([0, 0, 0])}
+    pose["chain_1"] = [-40 * fall * (1 - wreck) + 75 * wreck, 0, 0]  # whips up in the fall, falls slack after
+    pose["chain_2"] = [-25 * fall * (1 - wreck) - 80 * wreck, 0, 20 * wreck]
+    return pose
+
+
+# The crown drop (TollingRingDrop, ticks): it glides over the marked spot (to 20), holds, falls (30 to 35), lands at 36,
+# then hangs low and limp, the window to hit it, until 81.
+DROP_TELL, DROP_IMPACT, DROP_LENGTH = 1.5, 1.8, 4.05
+
+
+def ring_drop(t: float) -> dict:
+    draw = smooth(t / 0.8) * (1 - smooth((t - 1.5) / 0.25))
+    quiver = 2.0 * math.sin(2 * math.pi * 6 * t) * smooth((t - 0.8) / 0.3) * (1 - smooth((t - DROP_TELL) / 0.1))
+    fall = smooth((t - DROP_TELL) / (DROP_IMPACT - DROP_TELL))
+    d = max(0.0, t - DROP_IMPACT)
+    struck = math.exp(-5 * d) * math.cos(2 * math.pi * d / 0.6) if t >= DROP_IMPACT else 0.0
+    limp = smooth((t - 2.1) / 0.4)
+    pose: dict = {"root": {"rotation": r3([5 * limp, 0, 3 * limp]),
+                           "position": r3([0, -2.5 * math.exp(-12 * d) * math.cos(2 * math.pi * d / 0.35)
+                                           if t >= DROP_IMPACT else 0.0, 0])},
+                  "tenor": {"rotation": r3([10 * struck + 4 * limp * math.sin(2 * math.pi * t / 2.2), 0, 0]),
+                            "position": r3([0, 3 * draw, 0])}}
+    for i in range(BELLS):
+        out = -28 * draw - 12 * fall * (1 - struck) + quiver  # drawn out on the glide, flung out as it falls
+        hang = 7 * limp * math.sin(2 * math.pi * (t - i * 0.15) / 2.4)
+        pose[f"bell_{i}"] = [out * (1 - limp) + 38 * struck + hang, 0, 0]
+    return pose
+
+
+# The swoop (TollingRingSwoop, ticks): it leans back over the lane (to 30), dives down it nose first (30 to 50), flares
+# out at the far end and hangs there low (to 90).
+SWOOP_TELL, SWOOP_END, SWOOP_LENGTH = 1.5, 2.5, 4.5
+
+
+def ring_swoop(t: float) -> dict:
+    lean = smooth(t / 0.6) * (1 - smooth((t - SWOOP_TELL) / 0.3))
+    dive = smooth((t - SWOOP_TELL) / 0.3) * (1 - smooth((t - SWOOP_END + 0.1) / 0.25))
+    d = max(0.0, t - SWOOP_END)
+    flare = math.exp(-4 * d) * math.cos(2 * math.pi * d / 0.7) if t >= SWOOP_END - 0.1 else 0.0
+    limp = smooth((t - 3.0) / 0.5)
+    quiver = 2.5 * math.sin(2 * math.pi * 7 * t) * smooth((t - 0.6) / 0.3) * (1 - smooth((t - SWOOP_TELL) / 0.1))
+    pose: dict = {"root": {"rotation": r3([-14 * lean + 15 * dive - 10 * flare * (1 - limp) + 4 * limp, 0, 0]),
+                           "position": r3([0, 2 * lean, 0])},
+                  "tenor": [-10 * lean + 26 * dive - 28 * flare + 3 * limp * math.sin(2 * math.pi * t / 2.0), 0, 0]}
+    for i in range(BELLS):
+        flutter = 4 * math.sin(2 * math.pi * 5 * t + i) * dive
+        hang = 6 * limp * math.sin(2 * math.pi * (t - i * 0.15) / 2.4)
+        pose[f"bell_{i}"] = [(-20 * lean + quiver - 32 * dive + flutter + 30 * flare) * (1 - limp) + hang, 0, 0]
     return pose
 
 
@@ -264,7 +365,9 @@ def ring_choreo() -> dict:
         {"t": 1.3, "ease": "out", "pose": {**all_bells(-10), "tenor": [-6, 0, 0], "root": {"position": [0, 0.5, 0]}}},
         {"t": 1.6, "ease": "in_out", "pose": {}}]}
     clips = {"idle": sampled(16.0, 0.2, ring_idle, True), "toll": toll,
-             "death": sampled(3.0, 0.05, ring_death, "hold"),
+             "death": sampled(DEATH_LENGTH, 0.05, ring_death, "hold"),
+             "drop": sampled(DROP_LENGTH, 0.05, ring_drop, False),
+             "swoop": sampled(SWOOP_LENGTH, 0.05, ring_swoop, False),
              "summon": sampled(16 * 60.0 / SUMMON_BPM, 0.05, ring_summon, False)}
     for phase, falling in BREAKS.items():
         def snap(rotation, position, shudder):

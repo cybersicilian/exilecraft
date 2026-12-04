@@ -4,7 +4,6 @@ import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
 import com.cybersicilian.exile_frontier.boss.parts.BossPartEntity;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -18,7 +17,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.BaseFireBlock;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -32,8 +30,9 @@ import org.joml.Vector3f;
  *
  * <p>It flies a scripted arc ({@link Leap}) from a stack's mouth to the ring the Regent marked on the floor, timed on
  * the world clock so it comes down on the tick the ring fills, on the server and on every client alike. Anything solid
- * on the way stops it, so cover is cover. Where it stops it bursts: everyone within {@link #RADIUS} is burned, and a
- * flame stands on the spot for a few seconds ({@link SlagRegentEntity#rememberFire}).
+ * on the way stops it, so cover is cover. Where it stops it bursts: everyone within {@link #RADIUS} is burned for a
+ * moment, and the Regent's slag spills on the spot along the way it came ({@link RegentSlag}, #2086: never vanilla
+ * fire), burning whoever stands in it until it cools.
  */
 public class FlueJetProjectile extends BossShot {
     /** The Regent's own particles (boss_particles/slag_regent.json). */
@@ -53,7 +52,8 @@ public class FlueJetProjectile extends BossShot {
     static final double RADIUS = 2.0;
     /** How far under the marked floor its arc ends, so its last step meets the floor rather than stopping on it. */
     static final double SINK = 0.3;
-    private static final float BURN_SECONDS = 3.0F;
+    /** A hit sets its target alight this long: timed to the hit, not a constant (#2086). */
+    private static final float BURN_SECONDS = 1.0F;
     /** Past its landing it keeps falling this long (it found no floor) before it bursts where it is. */
     private static final int OVERRUN = 10;
     private float damage;
@@ -162,8 +162,8 @@ public class FlueJetProjectile extends BossShot {
     }
 
     /**
-     * It bursts at {@code at}: everyone within {@link #RADIUS} of it, a little above or below, is burned and set alight,
-     * and a flame stands at {@code fire} (where it struck a block) for a few seconds.
+     * It bursts at {@code at}: everyone within {@link #RADIUS} of it, a little above or below, is burned and set alight
+     * for a moment, and slag spills at {@code fire} (where it struck a block), the floor shakes a little round it.
      */
     private void burst(ServerLevel level, Vec3 at, @Nullable BlockPos fire) {
         if (isRemoved()) return;
@@ -175,11 +175,14 @@ public class FlueJetProjectile extends BossShot {
                 && e.getY() <= at.y + 1.5 && e.getY() >= at.y - 2.5)) {
             if (e.hurt(damageSources().thrown(this, owner), damage)) e.igniteForSeconds(BURN_SECONDS);
         }
-        if (fire != null && owner instanceof SlagRegentEntity regent && level.getBlockState(fire).isAir()
-                && BaseFireBlock.canBePlacedAt(level, fire, Direction.UP)) {
-            level.setBlockAndUpdate(fire, BaseFireBlock.getState(level, fire));
-            regent.rememberFire(fire);
+        if (fire != null && owner instanceof SlagRegentEntity regent) {
+            Vec3 way = getDeltaMovement();
+            for (BlockPos p : RegentSlag.splash(level, fire, Math.abs(way.x) >= Math.abs(way.z) ? RegentSlag.ALONG_X
+                    : RegentSlag.ALONG_Z)) {
+                regent.rememberFire(p);
+            }
         }
+        BossImpact.shake(level, at, 9.0, 0.18F, 8);
         level.sendParticles(FX.get("blast"), at.x, at.y + 0.3, at.z, 1, 0.0, 0.0, 0.0, 0.0);
         level.sendParticles(FX.get("slagfire"), at.x, at.y + 0.2, at.z, 16, 0.6, 0.15, 0.6, 0.04);
         level.sendParticles(FX.get("spatter"), at.x, at.y + 0.2, at.z, 8, 0.5, 0.1, 0.5, 0.0);

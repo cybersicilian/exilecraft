@@ -103,15 +103,15 @@
  },
  "planet_a": {
   "material": "verdigris",
-  "finish": []
+  "finish": ["lightning"]
  },
  "planet_b": {
   "material": "cobalt",
-  "finish": []
+  "finish": ["lightning"]
  },
  "planet_b_band": {
   "material": "brass",
-  "finish": []
+  "finish": ["stripe"]
  },
  "vane": {
   "material": "brass",
@@ -154,15 +154,15 @@
  },
  "orbit_spin": {
   "material": "brass",
-  "finish": []
+  "finish": ["stripe"]
  },
  "orbit_spin_b": {
   "material": "brass",
-  "finish": []
+  "finish": ["stripe"]
  },
  "moon": {
   "material": "silver",
-  "finish": []
+  "finish": ["frost"]
  },
  "compass": {
   "material": "gold",

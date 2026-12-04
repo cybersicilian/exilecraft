@@ -62,7 +62,7 @@ final class OrreryLance {
      */
     void tick(ServerLevel level, int gustTimer, int tellAt) {
         if (++timer < (orrery.phase() >= 2 ? EVERY_LATER : EVERY)) return;
-        if (gustTimer < 5 || gustTimer + TELL + 5 > tellAt) return;
+        if (gustTimer < 5 || gustTimer + TELL + 5 > tellAt || orrery.engaged(level.getGameTime())) return; // not mid-string
         List<Player> players = orrery.playersInReach();
         if (players.isEmpty()) return;
         Player p = players.get(orrery.getRandom().nextInt(players.size()));

@@ -93,4 +93,17 @@ public final class KeeperShapesGameTest {
         helper.assertTrue(rotors.size() == 0, "a burst rotor stayed in the air");
         helper.succeed();
     }
+
+    /** Its strings (KeeperCombos) read every distance out to the vault's reach, and the slop covers the clap's hole. */
+    @GameTest(template = "empty", timeoutTicks = 20, batch = "boss_keeper_shapes")
+    public static void keeperStringsReadEveryRange(GameTestHelper helper) {
+        helper.assertTrue(KeeperSlop.RADIUS >= FoundryKeeperEntity.CLAP_INNER,
+                "a player hugging it is safe from both the clap and the slop");
+        helper.assertTrue(KeeperVault.MIN_RANGE > FoundryKeeperEntity.CLAP_OUTER, "the vault starts inside the clap's reach");
+        for (int i = 0; i <= KeeperVault.MAX_RANGE * 10; i++) {
+            KeeperCombos.Read r = new KeeperCombos.Read(i / 10.0);
+            helper.assertTrue(r.hugging() || r.inClap() || r.midRange() || r.far(), "a player " + i / 10.0 + " off reads as no band");
+        }
+        helper.succeed();
+    }
 }

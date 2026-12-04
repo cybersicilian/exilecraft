@@ -36,6 +36,11 @@
    "_doc": "Its ground tells (the toll's ring round each player: jump): a bronze ripple lying flat on the ground, lit and seen from afar, that cools as the toll nears.",
    "frames": 3, "pick": "age", "life": [10, 20], "size": [0.14, 0.18],
    "alpha": [1, 0.9, 0], "friction": 0.5, "glow": true, "flat": true, "far": true
+  },
+  "strike": {
+   "_doc": "Where the Ring itself will come down (the crown drop's circle, the swoop's lane): a Resonance-white ripple lying flat on the ground, so its own body's blows read apart from the toll's bronze rings.",
+   "frames": 3, "pick": "age", "life": [10, 20], "size": [0.16, 0.2],
+   "alpha": [1, 0.9, 0], "friction": 0.5, "glow": true, "flat": true, "far": true
   }
  }
 }

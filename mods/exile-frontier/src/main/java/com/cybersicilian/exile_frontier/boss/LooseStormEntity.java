@@ -15,7 +15,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -36,7 +35,7 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * needs more rain and lightning fluidity", #2043). Every few seconds it gathers a strike: it crackles twice as fast
  * with all its bolts, flickers and marks a
  * ring on the ground under itself, on a player if one stands beneath it, and {@link #STRIKE_TELEGRAPH_TICKS} later
- * lightning comes down in the ring. Its tells go through the Orrery's {@link AttackDirector}, so they never pile onto the
+ * lightning comes down in the ring, striking only whoever stands in it ({@link OrreryStorm#bolt}). Its tells go through the Orrery's {@link AttackDirector}, so they never pile onto the
  * Orrery's own.
  *
  * <p>Nothing can hurt it. It blows itself out when its Orrery falls or leaves, or when the thunderstorm passes, and it
@@ -50,6 +49,8 @@ public class LooseStormEntity extends Entity implements GeoEntity {
     /** Ticks between strikes; quicker once the Orrery is Dissonant (its third phase). */
     private static final int STRIKE_EVERY = 70;
     private static final int STRIKE_EVERY_DISSONANT = 45;
+    /** Its bolt's share of the Orrery's attack. */
+    private static final float SHARE = 0.9F;
     /** Blocks a tick at most: about half a walk, so a player who keeps moving is never caught. */
     private static final double SPEED = 0.12;
     /** How high over the player it follows it hangs. */
@@ -252,16 +253,13 @@ public class LooseStormEntity extends Entity implements GeoEntity {
     /** Gathers a strike every few seconds, marks it, and brings the lightning down on the mark. */
     private void strike(ServerLevel level, GaleOrreryEntity orrery) {
         if (strikeAt != null) {
+            Vec3 at = Vec3.atBottomCenterOf(strikeAt);
             if (--strikeTicks <= 0) {
-                LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level);
-                if (bolt != null) {
-                    bolt.moveTo(Vec3.atBottomCenterOf(strikeAt));
-                    level.addFreshEntity(bolt);
-                }
+                OrreryStorm.bolt(orrery, level, at, SHARE); // drawn lightning, struck only in its ring: no fire, no splash
                 level.broadcastEntityEvent(this, STRIKE_CUE);
                 strikeAt = null;
             } else if (strikeTicks % 3 == 0) {
-                ring(level, strikeAt);
+                OrreryStorm.mark(at).draw(level, 1.0 - strikeTicks / (double) STRIKE_TELEGRAPH_TICKS);
             }
             return;
         }
@@ -290,15 +288,6 @@ public class LooseStormEntity extends Entity implements GeoEntity {
         level.broadcastEntityEvent(this, GATHER_CUE);
         level.playSound(null, at, SoundEvents.BEACON_POWER_SELECT, SoundSource.HOSTILE, 2.0F, 1.6F);
         level.playSound(null, getX(), getY(), getZ(), SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.HOSTILE, 1.0F, 0.5F);
-    }
-
-    /** The warning ring, as the Orrery's own strikes draw it. */
-    static void ring(ServerLevel level, BlockPos pos) {
-        for (int i = 0; i < 12; i++) {
-            double a = i * Math.PI / 6.0;
-            level.sendParticles(FX.get("mark"), pos.getX() + 0.5 + Math.cos(a) * 1.5, pos.getY() + 0.1,
-                    pos.getZ() + 0.5 + Math.sin(a) * 1.5, 1, 0, 0, 0, 0);
-        }
     }
 
     /** The storm is spent: it tears apart into cloud. */

@@ -51,11 +51,19 @@ public class SlagRegentGeoModel extends DefaultedEntityGeoModel<SlagRegentEntity
         }
         BossWear.apply(this, regent.parts(), ZONES);
         strain = regent.strain();
+        // Dying, the slag in it sets: every glow goes dark by the time it hangs slumped (SlagRegentEntity.deathBeat).
+        lit = regent.isDeadOrDying() ? 1.0F - Mth.clamp((regent.deathTime + partial) / SET_TICKS, 0.0F, 1.0F) : 1.0F;
     }
+
+    /** Ticks into its death its glow takes to go out. */
+    private static final float SET_TICKS = 50.0F;
+    /** How much of its glow is left: 1 alive, falling to 0 as it dies. */
+    private float lit = 1.0F;
 
     @Override
     public float glow(GeoBone bone) {
-        if (!SEAMS.contains(bone.getName())) return -1.0F;
+        // the roots carry the dying glow down to every bone (a bone's glow scales what it inherits)
+        if (!SEAMS.contains(bone.getName())) return bone.getParent() == null && lit < 1.0F ? lit : -1.0F;
         float swell = Mth.clamp((bone.getScaleX() - SEAM_REST) / (SEAM_FULL - SEAM_REST), 0.0F, 1.0F);
         float cool = 0.25F + 0.5F * strain; // how far a seam cools between breaths
         return cool + (1.0F - cool) * swell;

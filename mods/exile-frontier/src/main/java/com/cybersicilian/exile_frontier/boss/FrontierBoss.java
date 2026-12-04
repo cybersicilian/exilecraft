@@ -20,11 +20,12 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.EntityEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
@@ -45,6 +46,8 @@ import org.jetbrains.annotations.Nullable;
  *   <li><b>Music</b> ({@link #musicTrack}): its theme is pushed as a Boss layer from the reveal's first frame, so the
  *       reveal is cut to it, and while it hunts; a hard stop on its death.</li>
  *   <li><b>Bestiary</b>: one kill fills its whole page for everyone who fought it ({@link Bestiary#fill}).</li>
+ *   <li><b>Beats</b>: a phase change is a moment ({@link #phaseBeat}), its death plays out ({@link #deathBeat}) and ends
+ *       its own way ({@link #deathEnd}); its blows shake the camera and stop on a hit ({@link BossImpact}).</li>
  * </ul>
  * Each boss keeps its own attacks, phases, death and drops; BossArena and Telegraph join here as the plan in
  * {@code docs/bosses/README.md} extracts them.
@@ -76,6 +79,8 @@ public abstract class FrontierBoss extends Monster {
     private final List<Windup> windups = new ArrayList<>();
     /** The way the boss faced when its blows began winding up: it keeps facing so until they land. */
     private float windupYaw;
+    /** Ticks a hit-stop still holds its body, AI and wind-ups ({@link BossImpact#hitStop}). */
+    private int stopped;
 
     private static final class Windup {
         int ticks;
@@ -173,8 +178,62 @@ public abstract class FrontierBoss extends Monster {
     }
 
     protected void setPhase(int phase) {
+        int was = phase();
         if (FightLog.watched(this)) FightLog.phase(this, phase);
         entityData.set(PHASE, phase);
+        // a change in the fight, not a load (tickCount is 0 while a saved boss is read)
+        if (phase != was && tickCount > 0 && isAlive() && !level().isClientSide) phaseBeat(was, phase);
+    }
+
+    // The fight's beats (Ian, 2026-12-03: fights that don't feel flat). Each boss overrides them for its own.
+
+    /** Ticks the default phase beat staggers the boss, and how far its shake reaches. */
+    private static final int PHASE_REEL = 20;
+    private static final double PHASE_SHAKE = 32.0;
+
+    /**
+     * Server, when {@link #setPhase} changes the phase: makes the change a moment. Default: a short stagger
+     * ({@link #reel}), a shake ({@link BossImpact#shake}) and a roar, its own ambient call deepened (a ravager's roar for
+     * a boss with none). Override for the boss's own beat; call {@code super.phaseBeat(from, to)} for the default too.
+     */
+    protected void phaseBeat(int from, int to) {
+        if (!(level() instanceof ServerLevel level)) return;
+        reel(PHASE_REEL);
+        BossImpact.shake(level, position(), PHASE_SHAKE, 0.55F, 24);
+        SoundEvent roar = getAmbientSound();
+        playSound(roar != null ? roar : SoundEvents.RAVAGER_ROAR, 4.0F, 0.6F);
+    }
+
+    /** Server, every tick of its death ({@code deathTime} counts up from 1 to {@link #deathTicks}). Default: none. */
+    protected void deathBeat(int deathTime) {}
+
+    /**
+     * Server, at {@link #deathTicks}, just before it is removed: its end. Default: a heavy collapse (a big shake, a
+     * burst of the boss's own particles through its body, a deep boom) in place of vanilla's puff of dust. Override for
+     * the boss's own end.
+     */
+    protected void deathEnd(ServerLevel level) {
+        BossImpact.shake(level, getBoundingBox().getCenter(), 40.0, 0.8F, 30);
+        BossImpact.burst(level, BuiltInRegistries.ENTITY_TYPE.getKey(getType()).getPath(), getBoundingBox(), 12);
+        level.playSound(null, getX(), getY(), getZ(), SoundEvents.GENERIC_EXPLODE.value(), getSoundSource(), 2.5F, 0.45F);
+    }
+
+    /** A heavy blow connected ({@link BossImpact#hitStop}): its body, AI and wind-ups hold this long (or longer). */
+    void stopFor(int ticks) {
+        stopped = Math.max(stopped, ticks);
+    }
+
+    /** True while a hit-stop holds it. */
+    public boolean stopped() {
+        return stopped > 0;
+    }
+
+    /**
+     * GeckoLib's clock for its clips (a boss model's {@code GeoEntity.getTick}, which this stands in for): its age, held
+     * through a hit-stop on the client ({@link ImpactNet#clock}).
+     */
+    public double getTick(Object entity) {
+        return ImpactNet.clock.applyAsDouble(this);
     }
 
     @Override
@@ -310,6 +369,10 @@ public abstract class FrontierBoss extends Monster {
                 revealing--;
             }
             if (!windups.isEmpty() && isAlive()) {
+        if (stopped > 0 && !level().isClientSide) {
+            stopped--; // a hit-stop: no step, no AI, its wind-ups wait (the clients hold its clips as long)
+            return;
+        }
                 for (Windup w : windups) {
                     if (w.mark != null && w.ticks % 3 == 0) w.mark.draw(level, 1.0 - (double) w.ticks / w.total);
                 }
@@ -386,9 +449,12 @@ public abstract class FrontierBoss extends Monster {
     @Override
     protected void tickDeath() {
         ++deathTime;
-        if (deathTime >= deathTicks() && !level().isClientSide() && !isRemoved()) {
-            level().broadcastEntityEvent(this, EntityEvent.POOF);
-            remove(RemovalReason.KILLED);
+        if (level() instanceof ServerLevel level && !isRemoved()) {
+            deathBeat(deathTime);
+            if (deathTime >= deathTicks()) {
+                deathEnd(level); // its own end, never vanilla's puff of dust
+                remove(RemovalReason.KILLED);
+            }
         }
     }
 

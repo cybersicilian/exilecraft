@@ -63,6 +63,14 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * its sparks drew, rests where it lands and flies home. Its frame is parts too: the eight hoop segments and four
  * spokes crack by their own hits and are destroyed at full damage, and bell N hangs on hoop segment N, so cutting a
  * segment grounds its bell, on the hoop or out on the wing.
+ *
+ * <p>Its phrase (Ian, 2026-12-03: fights that aren't flat): it hovers {@link #HOVER} over its target, out of a sword's
+ * reach, and tolls; the beat after an odd toll it sends a sortie, after an even one a big slow swing, the crown drop
+ * ({@link TollingRingDrop}) and the swoop ({@link TollingRingSwoop}) in turn, strung by {@link TollingRingCombos}: one
+ * move in phase one, two from the Breaking, three Dissonant. Each is told by a low warning toll and a mark on the
+ * ground, and each ends with the Ring hanging low and limp, its bells in reach. Whoever hides under the crown gets the
+ * drop; whoever hangs back gets the swoop. Its loose bells are its own by UUID ({@link TollingBellEntity}) and ask it
+ * before each lunge ({@link #admitLunge}). Its death is {@link TollingRingDeath}.
  */
 public class TollingRingEntity extends PartedBoss implements GeoEntity {
     /** The Ring's own particles (boss_particles/tolling_ring.json). */
@@ -81,6 +89,9 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
     /** Client: when the last toll's tell began, and the last bells began to fall. */
     private int tollAt = -100;
     private int breakAt = -100;
+    /** Client: when the last big swing's tell began, and how long it runs. */
+    private int swingAt = -100;
+    private int swingTell;
 
     /** Entity event: the telegraph, a second before the toll. Starts the swing. */
     private static final byte TOLL_EVENT = 70;
@@ -91,6 +102,30 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
     /** Ticks a beat of B01; the summon tolls on beats 4 and 12. */
     private static final float SUMMON_BEAT = 20.0F * 60.0F / 138.0F;
     private int summonAt = -1000;
+    /** Entity events: a crown drop, a swoop (their clips, here and on every client). */
+    static final byte DROP_EVENT = 72;
+    static final byte SWOOP_EVENT = 73;
+    /** It hovers this high over its target between moves: its bells out of a sword's reach. */
+    static final double HOVER = 4.5;
+    /** A loose bell's lunge lands at least this far from a toll's, and from another bell's lunge. */
+    private static final int LUNGE_CLEAR = 12;
+    /** The phase beat: it reels this long while every bell on the hoop rings out in turn, a note every two ticks. */
+    private static final int PHASE_REEL = 40;
+
+    private final TollingRingDrop drop = new TollingRingDrop(this);
+    private final TollingRingSwoop swoop = new TollingRingSwoop(this);
+    private final TollingRingCombos combos = new TollingRingCombos(this, drop, swoop);
+    private final TollingRingPunish punish = new TollingRingPunish(this, combos);
+    private final TollingRingDeath death = new TollingRingDeath(this);
+    /** Tolls rung, and the next big swing, taking turns. */
+    private int tolls;
+    private TollingRingCombos.Move nextSwing = TollingRingCombos.Move.DROP;
+    private boolean wasBusy;
+    private long nextLungeAt;
+    /** The phase beat's peal round the hoop: notes left. */
+    private int pealLeft;
+    /** Client: the idle's turn of the ring when it died, held through the death clip (the model's). */
+    public float deathTurn = Float.NaN;
 
     /** Bells out on a sortie and the humming bell, for the model ({@link TollingRingSorties#mask}). */
     private static final EntityDataAccessor<Integer> SORTIE = SynchedEntityData.defineId(TollingRingEntity.class,
@@ -213,6 +248,47 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
         entityData.set(SORTIE, sorties.mask());
     }
 
+    /** Server: a big move begins: its clip, here (its hitboxes) and on every client. */
+    void cue(byte event, String clip) {
+        level().broadcastEntityEvent(this, event);
+        parts().play(clip);
+    }
+
+    /** Server: a move carries it to {@code at} this tick, in place of its own flight. */
+    void carryTo(Vec3 at) {
+        setDeltaMovement(Vec3.ZERO);
+        setPos(at.x, at.y, at.z);
+        hasImpulse = true;
+    }
+
+    /** Server: a move's blow struck {@code victim}: the string won't strike them again. */
+    void drewBlood(LivingEntity victim) {
+        combos.drewBlood(victim);
+    }
+
+    /**
+     * Server: whether one of its loose bells may lunge at {@code target}, landing {@code tell} ticks from now. One tell at
+     * a time for a first boss: never while a drop or swoop is told, never landing within {@link #LUNGE_CLEAR} ticks of a
+     * toll (or its echo) or of another bell's lunge, and never past the attack director.
+     */
+    boolean admitLunge(LivingEntity target, int tell) {
+        long now = level().getGameTime();
+        if (now < nextLungeAt || combos.telling() || revealing() || !isAlive()) return false;
+        if (!combos.busy()) {
+            int toToll = tollPeriod() + lateBy - tollTimer;
+            if (Math.abs(toToll - tell) < LUNGE_CLEAR) return false;
+            if (phase() >= 3 && Math.abs(toToll + ECHO_TICKS - tell) < LUNGE_CLEAR) return false;
+        }
+        if (echoIn > 0 && Math.abs(echoIn - tell) < LUNGE_CLEAR) return false;
+        if (!director().admit(target.getUUID(), now, tell)) return false;
+        nextLungeAt = now + LUNGE_CLEAR;
+        return true;
+    }
+
+    private int tollPeriod() {
+        return phase() == 1 ? 70 : 50;
+    }
+
     @Override
     protected void registerGoals() {
         targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, false));
@@ -224,14 +300,17 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
                 && tickCount - breakAt < (int) (TollingRingBells.BREAK_SECONDS * 20.0F);
     }
 
-    /** Client: a toll is being drawn, so the bells' mouths light (the summon's two tolls as well). */
+    /**
+     * Client: a toll is being drawn, so the bells' mouths light and the frame's rims flare (the summon's two tolls as
+     * well, and a drop's or a swoop's tell).
+     */
     public boolean tollDrawing() {
         int since = tickCount - summonAt;
         for (int beat : new int[] {4, 12}) {
             float lands = beat * SUMMON_BEAT;
             if (since >= lands - TELEGRAPH_TICKS && since < lands) return true;
         }
-        return tickCount - tollAt < TELEGRAPH_TICKS;
+        return tickCount - tollAt < TELEGRAPH_TICKS || tickCount - swingAt < swingTell;
     }
 
     /** The reveal: it wakes out of its hang on the scene's beat when the scene plays whole, else it just tolls. */
@@ -276,6 +355,12 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
             triggerAnim("action", "summon");
             return;
         }
+        if (id == DROP_EVENT || id == SWOOP_EVENT) {
+            swingAt = tickCount;
+            swingTell = id == DROP_EVENT ? TollingRingDrop.IMPACT : TollingRingSwoop.TELL;
+            triggerAnim("action", id == DROP_EVENT ? TollingRingDrop.CLIP : TollingRingSwoop.CLIP);
+            return;
+        }
         if (id == EntityEvent.DEATH) {
             triggerAnim("action", "death");
         }
@@ -298,64 +383,112 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
         }
         fadeTicks = 0;
 
+        boolean carried = combos.tick(level); // a drop or swoop carries it, its blows already landed this tick
+        sorties.tick(level);
+        peal(level);
         LivingEntity target = getTarget();
         if (target == null || !target.isAlive()) {
-            setDeltaMovement(getDeltaMovement().scale(0.8));
+            if (!carried) setDeltaMovement(getDeltaMovement().scale(0.8));
             return;
         }
 
-        double angle = tickCount * Math.PI / 90.0; // once around every 180 ticks
-        double radius = phase() == 1 ? 9.0 : 6.0;
-        Vec3 goal = target.position().add(Math.cos(angle) * radius, 7.0, Math.sin(angle) * radius);
-        Vec3 toGoal = goal.subtract(position());
-        setDeltaMovement(getDeltaMovement().scale(0.7)
-                .add(toGoal.normalize().scale(Math.min(0.35, toGoal.length() * 0.1))));
-        getLookControl().setLookAt(target, 30.0F, 30.0F);
+        if (!carried && windingUp()) { // reeling (its phase beat): it sways where it hangs
+            setDeltaMovement(getDeltaMovement().scale(0.6));
+        } else if (!carried) {
+            double angle = tickCount * Math.PI / 90.0; // once around every 180 ticks
+            double radius = phase() == 1 ? 6.0 : 5.0;
+            Vec3 goal = target.position().add(Math.cos(angle) * radius, HOVER, Math.sin(angle) * radius);
+            Vec3 toGoal = goal.subtract(position());
+            setDeltaMovement(getDeltaMovement().scale(0.7)
+                    .add(toGoal.normalize().scale(Math.min(0.35, toGoal.length() * 0.1))));
+            getLookControl().setLookAt(target, 30.0F, 30.0F);
+        }
 
         if (phase() == 1 && getHealth() <= getMaxHealth() / 2.0F) {
+            combos.stop();
             setPhase(2);
-            playSound(SoundEvents.BELL_RESONATE, 4.0F, 0.6F);
             spawnBells(level, target, loosen(2));
         }
         if (phase() == 2 && getHealth() <= getMaxHealth() / 4.0F && Resonance.dissonant(level.getServer())) {
+            combos.stop();
             setPhase(3);
-            playSound(SoundEvents.BELL_RESONATE, 5.0F, 0.4F);
             spawnBells(level, target, loosen(3));
         }
 
-        int period = phase() == 1 ? 70 : 50;
-        tollTimer++;
-        if (tollTimer == period - TELEGRAPH_TICKS) {
-            telegraph(level);
-        }
-        if (tollTimer >= period + lateBy) {
-            sorties.tolled();
-            boolean allCleared = toll(level);
-            lateBy = Resonance.hollow(level.getServer()) && allCleared ? 4 + random.nextInt(8) : 0;
-            tollTimer = 0;
-            if (phase() >= 3) {
-                echoIn = ECHO_TICKS;
+        int period = tollPeriod();
+        boolean busy = combos.busy();
+        if (wasBusy && !busy) tollTimer = Math.max(tollTimer, period - TELEGRAPH_TICKS - 15); // up again: a toll soon
+        wasBusy = busy;
+        // A move or a reel holds the phrase, but a toll already told always lands.
+        if (!(busy || windingUp()) || tollTimer > period - TELEGRAPH_TICKS) {
+            tollTimer++;
+            if (tollTimer == period - TELEGRAPH_TICKS) {
+                telegraph(level);
+            }
+            if (tollTimer >= period + lateBy) {
+                boolean allCleared = toll(level);
+                lateBy = Resonance.hollow(level.getServer()) && allCleared ? 4 + random.nextInt(8) : 0;
+                tollTimer = 0;
+                tolls++;
+                if (phase() >= 3) {
+                    echoIn = ECHO_TICKS;
+                }
+            } else if (tollTimer == 1 && tolls > 0) { // the beat after a toll: a sortie, or a big swing
+                if (tolls % 2 == 1) {
+                    sorties.send(level, phase() >= 2);
+                } else if (combos.open(target, nextSwing)) {
+                    nextSwing = nextSwing == TollingRingCombos.Move.DROP ? TollingRingCombos.Move.SWOOP
+                            : TollingRingCombos.Move.DROP;
+                }
             }
         }
         if (echoIn > 0 && --echoIn == 0) {
             toll(level);
         }
-        sorties.tick(level, tollTimer);
+        // its punishes ({@link TollingRingPunish}), never while a toll is told
+        punish.tick(!windingUp() && echoIn == 0 && tollTimer < period - TELEGRAPH_TICKS - 5);
+    }
+
+    /**
+     * The phase change as a moment: it reels, the ground shakes, the cracked bells break away, and every bell still on
+     * the hoop rings out in turn round it, falling in pitch.
+     */
+    @Override
+    protected void phaseBeat(int from, int to) {
+        if (!(level() instanceof ServerLevel level)) return;
+        reel(PHASE_REEL);
+        BossImpact.shake(level, position(), 32.0, 0.5F, 30);
+        playSound(SoundEvents.BELL_RESONATE, 5.0F, to >= 3 ? 0.4F : 0.6F);
+        pealLeft = TollingRingBells.COUNT * 2;
+    }
+
+    /** The phase beat's peal: a note every two ticks round the hoop, each lower. */
+    private void peal(ServerLevel level) {
+        if (pealLeft <= 0) return;
+        pealLeft--;
+        if (pealLeft % 2 != 0) return;
+        int i = TollingRingBells.COUNT - 1 - pealLeft / 2;
+        Vec3 at = parts().restAt(bell(i));
+        if (at == null || parts().broken(bell(i)) || bellAway(i)) return; // only silence where it hung
+        level.sendParticles(FX.get("spark"), at.x, at.y, at.z, 6, 0.2, 0.25, 0.2, 0.12);
+        level.sendParticles(FX.get("peal"), at.x, at.y - 0.4, at.z, 1, 0.0, 0.0, 0.0, 0.0);
+        playSound(SoundEvents.BELL_BLOCK, 2.5F, 1.4F - i * 0.1F);
     }
 
     /**
      * Breaks off the bells that go at {@code phase} and are still on the hoop (their fall is the break clip), and
-     * returns how many: those are the loose bells that rise. A bell already knocked off by blows never rises.
+     * returns where each hung: those are the loose bells that rise. A bell already knocked off by blows never rises.
      */
-    private int loosen(int phase) {
-        int count = 0;
+    private List<Vec3> loosen(int phase) {
+        List<Vec3> from = new ArrayList<>();
         for (int i = 0; i < TollingRingBells.COUNT; i++) {
             if (TollingRingBells.brokenAt(i) == phase && !parts().broken(bell(i))) {
+                Vec3 at = parts().restAt(bell(i));
                 parts().shatter(bell(i), true);
-                if (!sorties.snap(i)) count++; // one out on a sortie hunts from where it is
+                if (!sorties.snap(i)) from.add(at != null ? at : position()); // one out on a sortie hunts from where it is
             }
         }
-        return count;
+        return from;
     }
 
     /**
@@ -396,10 +529,14 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
         }
     }
 
-    /** Rings a toll. Returns true if anyone was in reach and nobody was caught on the ground. */
+    /**
+     * Rings a toll. Returns true if anyone was in reach and nobody was caught on the ground. Every phase's toll strikes
+     * alike: the phases add verbs, not damage.
+     */
     private boolean toll(ServerLevel level) {
         playSound(SoundEvents.BELL_BLOCK, 5.0F, 0.8F);
-        float damage = phase() == 1 ? 6.0F : 8.0F;
+        BossImpact.shake(level, position(), 24.0, 0.3F, 8);
+        float damage = 6.0F;
         boolean anyone = false;
         boolean caught = false;
         for (Player p : playersInReach()) {
@@ -413,22 +550,24 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
         return anyone && !caught;
     }
 
-    private void spawnBells(ServerLevel level, LivingEntity target, int count) {
-        for (int i = 0; i < count; i++) {
+    /** The loose bells rise from where each hung ({@code from}), this Ring's by its UUID. */
+    private void spawnBells(ServerLevel level, LivingEntity target, List<Vec3> from) {
+        for (Vec3 at : from) {
             TollingBellEntity bell = FrontierRegistries.TOLLING_BELL.get().create(level);
             if (bell == null) {
                 continue;
             }
-            double a = i * Math.PI * 2.0 / count;
-            bell.moveTo(getX() + Math.cos(a) * 3.0, getY(), getZ() + Math.sin(a) * 3.0, 0.0F, 0.0F);
+            bell.moveTo(at.x, at.y - bell.getBbHeight() / 2.0, at.z, 0.0F, 0.0F);
+            bell.tether(this);
             bell.setTarget(target);
             level.addFreshEntity(bell);
         }
     }
 
+    /** Any of its own loose bells still ring: its shield holds. */
     private boolean bellsRinging() {
         return !level().getEntitiesOfClass(TollingBellEntity.class, getBoundingBox().inflate(48.0),
-                TollingBellEntity::ringing).isEmpty();
+                b -> b.ringing() && b.ownedBy(this)).isEmpty();
     }
 
     @Override
@@ -441,6 +580,7 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
 
     @Override
     public void die(DamageSource source) {
+        combos.stop();
         super.die(source);
         if (level() instanceof ServerLevel server) {
             FoundryData.get(server.getServer()).setFlag(FLAG);
@@ -450,10 +590,23 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
         }
     }
 
-    /** Its death clip (3 s: the bells drop one by one, the hoop comes apart, the tenor falls) plays out first. */
+    /**
+     * Its death clip plays out first (#2084, {@link TollingRingDeath}): the bells fall silent one by one, the hoop
+     * cracks, it crashes to the floor with a last toll, and the wreck breaks apart.
+     */
     @Override
     protected int deathTicks() {
-        return 60;
+        return TollingRingDeath.TICKS;
+    }
+
+    @Override
+    protected void deathBeat(int deathTime) {
+        death.beat((ServerLevel) level(), deathTime);
+    }
+
+    @Override
+    protected void deathEnd(ServerLevel level) {
+        death.end(level);
     }
 
     @Override
@@ -481,6 +634,8 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
             action.triggerableAnim("break_" + phase, RawAnimation.begin().thenPlay("animation.tolling_ring.break_" + phase));
         }
         action.triggerableAnim("death", RawAnimation.begin().thenPlayAndHold("animation.tolling_ring.death"));
+        action.triggerableAnim(TollingRingDrop.CLIP, RawAnimation.begin().thenPlay("animation.tolling_ring.drop"));
+        action.triggerableAnim(TollingRingSwoop.CLIP, RawAnimation.begin().thenPlay("animation.tolling_ring.swoop"));
         controllers.add(BossFx.on(action)); // the bells' charge, shock and fall: boss_drafts/tolling_ring.effects.json
     }
 

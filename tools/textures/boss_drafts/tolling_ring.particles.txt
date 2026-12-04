@@ -17,6 +17,10 @@ u verdigris 2
 3 ash 3
 2 ash 2
 1 ash 1
+R resonance 6
+r resonance 5
+q resonance 4
+p resonance 3
 
 == spark 0
 ........
@@ -221,3 +225,31 @@ o......o
 o......o
 .o....o.
 ..oo.o..
+
+== strike 0
+..RRRR..
+.Rr..rR.
+Rr....rR
+R..qq..R
+R..qq..R
+Rr....rR
+.Rr..rR.
+..RRRR..
+== strike 1
+..rrrr..
+.rq..qr.
+rq....qr
+r......r
+r......r
+rq....qr
+.rq..qr.
+..rrrr..
+== strike 2
+..q.qq..
+.p....q.
+q.......
+p......q
+.......p
+q......p
+.q....p.
+..pp.q..

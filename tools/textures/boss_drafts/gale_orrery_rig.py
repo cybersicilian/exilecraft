@@ -390,9 +390,14 @@ def main() -> None:
             mats[f"orbit_{track}_{j}"] = {"material": "brass", "finish": []}
     mats["ring_axle"] = {"material": "brass", "finish": []}
     mats["orbit"] = {"material": "brass", "finish": []}
-    mats["orbit_spin"] = {"material": "brass", "finish": []}
-    mats["orbit_spin_b"] = {"material": "brass", "finish": []}
-    mats["moon"] = {"material": "silver", "finish": []}
+    # Lit to read through its own rain at night: the arms carry a lit band, the planets crackle with the storm's
+    # forks and the blue one's band is lit, the moon glints (lane 3, 2026-12-03: "readable through the rain").
+    mats["orbit_spin"] = {"material": "brass", "finish": ["stripe"]}
+    mats["orbit_spin_b"] = {"material": "brass", "finish": ["stripe"]}
+    mats["moon"] = {"material": "silver", "finish": ["frost"]}
+    mats["planet_a"] = {"material": "verdigris", "finish": ["lightning"]}
+    mats["planet_b"] = {"material": "cobalt", "finish": ["lightning"]}
+    mats["planet_b_band"] = {"material": "brass", "finish": ["stripe"]}
     for name in ("planet_a", "planet_b"):
         for level in ("crack1", "crack2"):
             mats[f"{name}_{level}"] = {"material": "blackened_iron", "finish": []}

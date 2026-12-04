@@ -109,7 +109,10 @@ def shared(found: list[Cube], dims: list[tuple[int, int, int]], materials: dict)
     return out
 
 
-def paint(geo: dict, materials: dict, k: int, start: int = 256) -> tuple[dict, np.ndarray, np.ndarray]:
+def paint(geo: dict, materials: dict, k: int, start: int = 256,
+          sheets: dict[str, np.ndarray] | None = None) -> tuple[dict, np.ndarray, np.ndarray]:
+    """Re-packs the model's UVs and paints its skin and glowmask. ``sheets``, if given, also gets ``"heat"``: the heat
+    sheet (skin.py's ``heat`` finish), drawn over the skin in game rather than cut from it as the glowmask is."""
     found, parents = cubes(geo)
     dims = [size(c, k) for _, _, c in found]
     share = shared(found, dims, materials)
@@ -170,6 +173,8 @@ def hollow(geo: dict, materials: dict, parents: dict[str, str | None], base: np.
         if name not in own:
             continue
         spec = specs[name]
+    if sheets is not None:
+        sheets["heat"] = skin.heat_image()
         inset = float(spec.get("inset", 3.0))
         layered = "layered" in spec.get("finish", [])
         whole = not turned[name]

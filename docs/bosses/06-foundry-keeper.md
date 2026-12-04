@@ -86,16 +86,60 @@ water all at once. The crew knew that, and they hung the sluices.
 `tools/textures/boss_drafts/foundry_keeper_rig.py`, painted and written by `bosses.py --only foundry_keeper`
 (docs/bosses/README.md § Building a boss's look), drawn by `BossGeoRenderer` with `FoundryKeeperGeoModel`, to the
 part tree below at scale 1.0; the hitbox is 2.0 x 4.0. The iron bones (`hips`, `shell`, the legs and arms and all
-under them) carry the `heat` finish on the glow sheet, faded in with HEAT: none below 30, full at white heat. The
-crucible's molten surface and the eyes glow from 45% cold to full; the mask never heats; `crucible_seam` shows only in
-the Dissonant third phase; everything cools out over the 2 s death clip.
-- **Clips and cues** (`FoundryKeeperEntity.CLIPS`, entity events 70-78): `tong_clap` (the melee swing starts it; the
+under them) carry the `heat` finish on their own **heat sheet** (`foundry_keeper_heat.png`, drawn over the intact skin
+by `client/HeatSheet`), faded in with HEAT: none below 30, full at white heat. The crucible's molten surface, the
+eyes and the torch's pilot glow on the glowmask from 45% cold to full; the mask never heats; `crucible_seam` shows only
+in the Dissonant third phase; everything cools out over the 3 s death clip.
+- **Why the body was missing (#2082, fixed 2026-12-03).** GeckoLib's glowmask cuts every texel it covers out of the
+  base skin (`AutoGlowingTexture`: the glow pass draws it instead, with the base's colour and the mask's alpha). The
+  `heat` finish used to paint every iron texel onto the glowmask, so 69% of the Keeper's skin (Regent 7%) lived only
+  in the glow pass, which `FoundryKeeperGeoModel` fades to nothing when cold; the shader pack discards alpha under 0.1,
+  so the iron vanished, and hot it showed only as flat full-bright glow. Now `skin.py` paints `heat` onto a separate
+  sheet (`Skin.heat_image`), `bosses.py` writes it as `<model>_heat.png` when it has any, and `HeatSheet.Layer` (on
+  every `BossGeoRenderer`) draws it emissive and translucent over the skin, per bone by the model's `GlowStrength`.
+  The glowmask keeps only what really glows.
+- **Look (2026-12-03, Ian: "the foundry keeper also looks like shit").** Kept the bones Java names; added a
+  `visor` (a sooted cast plate with a brow and cheek flanges where the flat face plate was; the eyes burn through it),
+  a gate and sprue stub and a parting fin on the crown, copper `*_pauldron` rims and ridges on the shoulder caps, an
+  upper chest and three cast ribs a side on the shell, a belt buckle, shin greave ridges, darker seamed iron at the
+  hips, and a hot `ladle` hung on the back of its shell. Previews: `geo_preview.py` before and after.
+- **Clips and cues** (`FoundryKeeperEntity.CLIPS`, entity events 70-80): `tong_clap` (a string's clap; the
   jaws shut at 0.8 s on the 160° arc 2 to 3.5 blocks out, drawn by a `GroundArc` through `FrontierBoss.windup`),
   `pour` (lands at 1.2 s = `POUR_TELEGRAPH` 24), `cast_throw` (phase 2, every 60 ticks, the copy leaves the left
   tongs at 1.0 s with no spread), `quenched` (the 30-tick stagger), `blowout` (cued at the tell, six jets at 2.0 s =
   `BLOWOUT_TELL` 40), `stamp`, `summon` (16 beats of B06), `flame_arm` (the Mould Torch: lights at 1.0 s, burns to
-  3.5 s), `whirligig` (the rotors leave the crucible at 0.8 s), `death` (held 2 s), and the `idle` and `walk` loops
-  on the world clock. Effects: `boss_drafts/foundry_keeper.effects.json`.
+  3.5 s), `whirligig` (the rotors leave the crucible at 0.8 s), `slop` (79: rocks back, the iron leaves the rim at
+  0.8 s), `vault` (80: crouch on planted tongs, off the floor at 0.6 s, overhead at 1.35 s, the tongs land at 1.5 s,
+  bent over them to 2.2 s), `death` (the quench, held 3 s), and the `idle` and `walk` loops on the world clock.
+  Effects: `boss_drafts/foundry_keeper.effects.json`.
+- **Strings of blows** (`KeeperCombos`, on `BossCombo`; Ian, 2026-12-03: fights that don't feel flat, the Slag Regent
+  the model). The melee swing, or any free moment with a target, opens a string by where they stand: hugging it (under
+  2.1 blocks) the **Crucible Slop**, in the jaws' band the **Tong Clap**, 7 to 16 blocks off the **Tong Vault** (when
+  due). Each blow lands, it reads the dodge and answers: stepped in → slop (3 ticks on), backed out → it strides in
+  and claps again, ran → vault; after the slop → clap; after the vault (once it straightens) → slop or clap. Links per
+  string: 2, 3 in phase two, 4 in the Dissonant third; never the same victim twice; a string with no blood leaves it
+  **spent** 24 ticks, steaming and still (`spent`), the window to punish. The torch, the rotors, the casts, the pours
+  and the boiling channel wait out a string.
+- **Crucible Slop** (`KeeperSlop`, 7 + 2 s burn): a 2.3-block ring round its feet, marked for 16 ticks; needs a hot
+  crucible. The answer to whoever hugs it (the clap spares them).
+- **Tong Vault** (`KeeperVault`, 10, every 160 ticks at most): it turns on whoever keeps 7 to 16 blocks off, plants
+  its tongs, vaults on a scripted arc (`Leap`, 3 blocks high) and drives the tongs into where they stood at the cue;
+  the 3-block ring is marked from the cue and fills as they land (30 ticks), so walking out of it is never hit. Only
+  when the arc and landing are clear and inside its hall. Quenched in the crouch it stays down; quenched in the air it
+  lands harmlessly. In a Hollow world its old untold leap is gone: keeping off makes the vault due at once.
+- **The hall joins in** (`KeeperChannel`, phase two on): every 240 ticks, the player farthest from it who stands by
+  molten metal (the channel under the grates, the casting pits: any non-water fluid within 4 blocks) sees each molten
+  spot near them marked for 30 ticks while it stamps; then iron spits up through the grates, 8 + 3 s burn to whoever
+  stands over one. It reads the floor, so a hall without molten metal never boils.
+- **Weight** (`BossImpact`): shakes on the clap, slop, vault (0.6), pour, blowout (0.7), quench and phase turns;
+  hit-stop on the clap (3) and the vault (4, or 3 on the floor).
+- **Phase turns** (`phaseBeat`): it stamps and reels 30 ticks, its crucible boils over (iron up out of the pot, steam
+  off the floor) and takes a pour's heat toward white, opening the quench; the Dissonant turn cracks the crucible in a
+  ring of sparks.
+- **Its end** (`KeeperDeath`, `deathBeat`/`deathEnd`, 60 ticks): it dies by its own verb, a quench. Its iron flares
+  white one last time as steam bursts off it, then cools out over 2 s; it shudders rigid, sinks to its knees, its
+  crucible tips forward and pours the last of its iron at 1.7 s; the cast cracks with a ping at 2.4 s; at 3 s its shell
+  splits in sparks, soot and steam over the setting pool, with the biggest shake.
 - **Mould Torch and Whirligigs** (`KeeperRanged`, on the shared `FlameJet` and `Whirligigs`): numbers as in Attacks.
   The rotors are server particles; the nozzle (`right_nozzle`) sits inside the right forearm until the clip slides it
   out.
@@ -140,8 +184,11 @@ crucible or the eyes.
 | crucible_molten / spout_glow / crucible_seam | crucible | | molten surface 11x0.5x7 inside the rim; the lip's pour; the Dissonant crack, 1.5x8x0.5 down the pot's front (all glow) |
 | cradle | crucible | (0, 47, -6) | copper hoops 13.5x1.5x9.5 at y 44 and 49.5, two front straps 1.5x7x0.8, two hangers 1x3x1 up to the yoke. The breakable zone: beaten off, the pot is bare |
 | head | torso | (0, 55, 1.5) | none: the neck pivot |
-| mask | head | (0, 55, 1.5) | skull 11x10x10 at (0, 60, 1.5); chin 9x2x6 at (0, 56, -1); face plate 9x7x0.5 at (0, 60, -3.75); sprue stub 3x1.5x3 at (0, 65.75, 1.5) |
-| eyes | head | (0, 61, -4) | two round eye holes 2x2x0.5 at (±2.5, 61, -4.1) (glow) |
+| mask | head | (0, 55, 1.5) | skull 11x10x10 at (0, 60, 1.5); chin 9x2x6 at (0, 56, -1); sprue gate 4x1x4, sprue stub 2.5x2.5x2.5 and parting fin 11.4x0.6x0.8 on the crown |
+| visor | mask | (0, 60, -4) | sooted cast plate 12x10.5x1 at (0, 59.75, -4); brow 12.5x1.5x1.5; cheek flanges 0.5x7x4 either side |
+| eyes | head | (0, 61, -4.6) | two round eye holes 2x2x0.5 at (±2.5, 61, -4.6), burning through the visor (glow) |
+| ladle | shell | (0, 47, 6.5) | a hot ladle hung on its back: bowl 6x5x5, rim, a rod up over the shoulder, a hook |
+| *_pauldron | *_arm | (±11, 52, 1.5) | copper rim 9x1.5x9 and ridge on each shoulder cap |
 | left_arm / right_arm | torso | (±11, 52, 1.5) | shoulder cap 8x5x8 at (±13, 52, 1.5); upper arm 5x13x5 at (±12.5, 45, 1.5) |
 | *_elbow | *_arm | (±12.5, 38.5, 1.5) | copper collar 6x2x6 |
 | *_forearm | *_arm | (±12.5, 38.5, 1.5) | forearm 5x13x5 at (±12.5, 31.5, 1.5) |
@@ -162,8 +209,9 @@ item, drawn at vanilla item scale by an item-in-hand layer; the great cast is dr
   no cobalt bands: those are the Regent's.
 - **Finishes:** smooth cast faces with a parting line (`seams`) on the mask, shell and limbs, never rows of rivets
   (the Regent is riveted and plated). Worn bright edges on the iron and copper.
-- **Heat on its skin.** The iron's glow sheet is painted all over (`heat` finish: molten shades, brightest at the
-  edges, where thin iron heats first), and `FoundryKeeperGeoModel` fades it in with HEAT on the iron bones (hips,
+- **Heat on its skin.** The iron's heat sheet is painted all over (`heat` finish: molten shades, brightest at the
+  edges, where thin iron heats first; its own `_heat.png`, never the glowmask, which would cut the iron out of the
+  skin, #2082), and `FoundryKeeperGeoModel` fades it in with HEAT on the iron bones (hips,
   shell, legs, arms and all below them): nothing below 30 heat, the edges warming red-orange past it, the whole body
   bright at white heat. The crucible's molten surface and the eyes glow from 45% cold to full at white heat. The mask
   never heats, so at white heat it is a dark face with two burning eyes on a glowing body. The five belt lamps go:
@@ -211,7 +259,9 @@ white_hot, brittle, banked), `CAST_KIND` (none, blade, head), `CAST_ITEM` (ItemS
 | blowout | event 79 | 60 | plants wide (0-10), arms flung back, its parting lines split white (10-40), the jets at 40 |
 | crucible_crack | event 80 | 60 | left tongs clamp the rim, the seam opens (Dissonant) |
 | recast | event 81 | 60 | right tongs back into the crucible, a new cast drawn |
-| death | vanilla death, 40 ticks | 40 | slumps at the hip as built; if killed while brittle, the plates part 4 px and the arms drop |
+| death | vanilla death, 60 ticks (built 2026-12-03) | 60 | the quench: rigid recoil (0-4), shudders (6-12), sinks to its knees (22), the crucible tips and pours (34), slumps over its tongs (48), held to 60 |
+| slop | event 79 (built) | 26 | rocks back (0-9), jerks the crucible forward and the iron slops over (14-16), recovers (16-26) |
+| vault | event 80 (built) | 44 | crouches on planted tongs (0-10), pushes off (12), tucks and rises (19), tongs overhead (27), slams down (30), bent over them (30-44) |
 | flame_arm | event 77 (built) | 82 | right arm comes up level, the right jaws peel open sideways and the nozzle slides out between them, the pilot sputters (0-20); the jet, the left hand braced on the crucible (20-70); the nozzle withdraws and the jaws close (70-82) |
 | whirligig | event 78 (built) | 32 | right tongs dip into the crucible (0-10), whip up overhead and fling the rotors (10-16), the crucible jolts and spits; recover (16-32) |
 

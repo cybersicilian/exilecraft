@@ -164,7 +164,8 @@ def outputs() -> dict[str, np.ndarray | str]:
             shot = model in SHOTS.get(boss, [])
             if model in CRACKS:  # every limb that can break off leaves a stump in its place (geo_stumps.py)
                 stumps(source["minecraft:geometry"][0], materials, [z for z in CRACKS[model]["zones"] if LIMB.search(z)])
-            _, base, glow = paint(source["minecraft:geometry"][0], materials, 2, 32 if shot else 256)
+            sheets: dict[str, np.ndarray] = {}
+            _, base, glow = paint(source["minecraft:geometry"][0], materials, 2, 32 if shot else 256, sheets)
             separate(source["minecraft:geometry"][0])  # flush faces at joints stand apart, so they don't flicker
             out[os.path.join(ASSETS, "geo", "entity", model + ".geo.json")] = text(source)
             out[os.path.join(ASSETS, "textures", "entity", model + ".png")] = base
@@ -173,6 +174,8 @@ def outputs() -> dict[str, np.ndarray | str]:
                 looks = {b: {**spec, "material": swap.get(spec.get("material", ""), spec.get("material"))}
                          for b, spec in materials.items()}
                 _, vbase, vglow = paint(copy.deepcopy(source["minecraft:geometry"][0]), looks, 2)
+            if sheets["heat"][..., 3].any():  # iron that heats: drawn over the skin by client/HeatSheet (#2082)
+                out[os.path.join(ASSETS, "textures", "entity", model + "_heat.png")] = sheets["heat"]
                 out[os.path.join(ASSETS, "textures", "entity", f"{model}_{variant}.png")] = vbase
                 out[os.path.join(ASSETS, "textures", "entity", f"{model}_{variant}_glowmask.png")] = vglow
             if model in CRACKS:

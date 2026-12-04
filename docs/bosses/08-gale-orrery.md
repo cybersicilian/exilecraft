@@ -99,8 +99,18 @@ From the outside in:
 
 Clips: idle (24 s loop), gust_windup (the ring opens and the body rears through the 1 s tell), gust (the slabs clap
 shut and it lunges as the shove lands), lightning_call (the storm gathers for 1.5 s and cracks with the bolt),
-release, summon (B08's 24 beats at 150 bpm, as the reveal scene cuts them) and death (3 s, the slabs torn off and
-falling).
+release, summon (B08's 24 beats at 150 bpm, as the reveal scene cuts them), and the moves of the fight in motion
+(below, 2026-12-03): sweep (1.5 s: it coils with the ring spread and at 0.8 s pitches forward and round, the ring
+scything low), downdraft (2.4 s: it hunkers, the bob wound up into the cage, and slams at 1.3 s), pass (2.8 s: it
+rears and draws back through the 1.5 s tell, runs nose down to 2.2 s, flares out to brake), syzygy (3.4 s: it rises,
+the ring opening wider and the storm drawn into the glass, discharges at 2.5 s and sags) and settle (3.5 s: its lull,
+sagging low and askew, slabs drooping, vane lolling, gathering itself in the last half second). Death is 5 s, held:
+the gears jam in six jolts, each harder, it sags, falls from 2.5 s tipping onto its side and crashes at 3.75 s, its
+slabs torn off and thrown about the wreck. The planet and the moon are lit with the storm's light (`lightning`
+finish), the orbit arms and the blue planet's band striped and the moon frosted, so they read through the rain at
+night. Its own particles (`boss_particles/gale_orrery.json`) add `tell`, the gilt ring every ground tell is drawn in
+(warm gold against blue rain and wet ground, lit, seen from afar), and `flash`, the white-blue starburst where a bolt
+lands.
 
 **Multipart, on Monster Expansion's parts (#1953, as the Regent's, #890).** The Orrery is a `boss/parts/PartedBoss`:
 Monster Expansion's part hitboxes ride the model's bones, posed on the server from the same geo and animation files
@@ -214,6 +224,52 @@ only while it throws a jet, so a lit ring always means a jet is coming.
             |
             ▼ plumb bob (part entity, melee target)
 ```
+
+## The fight in motion (as built, 2026-12-03)
+
+Ian, of the trailer: "we generally need more dynamic, fluid, and exciting fights that don't feel flat and monotonous.
+The slag regent is the best by far." The Orrery had hung eleven blocks up, turning like a turret. Now, on the Regent's
+model in its own idiom (`GaleOrreryEntity` and the `Orrery*` classes beside it):
+
+- **It moves** (`OrreryCourse`). It comes down into the fight: its feet 3.25 blocks over the party's ground, the bob in
+  a sword's reach, gliding an epicycle round the party's middle (a 7-block circle, 8.5 from phase two, a 2.5-block
+  loop riding on it), turning to face its target. Between a string's links it glides to the next move's mark. Its big
+  move lifts it out of reach and brings it back down; after a heavy move it settles low and askew, the glass at head
+  height (`settle` clip): the lull, when blows land a quarter harder and the planets don't shield it.
+- **Every blow is marked on the ground first**, in its gilt `tell`, and goes through the attack director; nothing hits
+  from the sky unmarked. Lightning is drawn real but does nothing of vanilla's (no fire, no three-block splash): a bolt
+  strikes only whoever stands in its marked ring (`OrreryStorm.bolt`), the loose storm's too.
+- **Strings that branch on the dodge** (`OrreryCombos`, `BossCombo`), in the gusts' quiet: strings never run through
+  a gust's tell, and gusts and lances wait for a string to end. Phase one strings two links, two three, Dissonant four;
+  a string read clean leaves it sagging, dazed, 3 s. The opener goes by where its partner stands:
+
+| Move | Range | Tell | Blow | Then (the read) |
+| --- | --- | --- | --- | --- |
+| Sweep (quick) | near (under 6) | 0.8 s: it turns on them and coils; a 150° band in front of it marked, 1 to 6.5 blocks out, its bars closing | the ring scythes low through the band: 70% of its attack, thrown round and out; hit-stop | still under it: downdraft; near: sweep back; backed off: a pass or a transit |
+| Downdraft (heavy) | under (2.5) | 1.3 s: it hunkers, a 4.5-block ring marked under it | it slams down two blocks: 90%, everyone blown out of the ring; a big shake | ends the string; it settles 3.5 s (the lull) |
+| Low pass | 6 and out | 1.5 s: a lane marked from under it through them and 5 past (up to 24), 1.75 either side; it rears and draws back up it | it runs the lane nose down, ring and bob through head height: 80%, thrown out of the lane; it brakes and hangs low 1 s | came in at the lane's end: sweep; ran: storm walk, transit or another pass |
+| Storm walk (phase 2) | 7 and out, glass whole | 1.5 s: three rings marked in a line out to them, the glass gathering | the bolts walk down the line 0.3 s apart, the last where they stood: 90% each | near: sweep; far: pass or transit |
+| Transit (phase 2) | far | 1.25 s: the free planet nearest them stops, rises and shudders (`aim`), a lane marked from under it through them | the planet is thrown down the lane low and fast: its full attack, thrown along it; it swings back to orbit | near: sweep; far: pass or storm walk |
+| Perihelion (phase 2) | sometimes | 1.5 s: a band marked all the way round it through where they stand; the ring opens | it holds still while the orbit widens into the band and the planets sweep a lap of it at waist height (70%), the band drawn | ducked inside: downdraft; stepped out: pass |
+
+- **Phase two (half health): the release** (its own beat: the orbit whips the planets loose, a shake, it reels). The
+  planets are actors (`OrreryPlanets`, `OrreryPlanetEntity`): they circle it harmlessly and act only when sent, the
+  transit and the perihelion above. While any circles it, it takes a fifth of the damage, except in its lulls.
+- **Syzygy, its great strike** (`OrrerySyzygy`, phase two on, every 21 s, 16 s Dissonant; the first 12 s after the
+  release). It rises 4.5 blocks out of reach, the ring opening and the glass gathering, and its planets leave orbit
+  and line up in front of it on one bearing: the alignment is the tell, with a 4-block-wide lane marked 22 blocks down
+  that bearing. At 2.5 s the storm runs down the line: bolts all along it, 140% to everyone in it, thrown out
+  sideways, a big shake. Then it comes down spent and sags for about 4 s: the window to punish it.
+- **Dissonant (a quarter health):** the storm breaks open on it (a harmless bolt strikes the Orrery itself, a shake),
+  and from then a ring is marked under one player every 2.25 s and lightning comes down on it 1.5 s later, while the
+  Orrery goes on with its moves.
+- **Pressure at every range:** under it the downdraft; near it the sweep; off a few blocks the pass; far back the
+  storm walk, the transit, the lance and the loose storm; everyone the gusts and the syzygy.
+- **Weight:** heavy blows shake the ground (`BossImpact.shake`) and freeze it a few ticks on a hit (`hitStop`).
+- **Its death** (`OrreryDeath`, 5 s): its gears jam and grind in six jolts, each harder; its planets fall out of orbit
+  one by one and thud into the ground, lie a moment and burst; it drops from 2.5 s and crashes at 3.75 s in a spill of
+  cogs and filings; then a last roll of thunder, the clouds blown up and away, and the storm breaks: the rain stops
+  (`Sky.clearStorms`).
 
 ## Animations
 

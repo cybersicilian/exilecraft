@@ -128,6 +128,7 @@ final class RegentPummel {
         Vec3 to = stop(level, from, out);
         Vec3 shove = new Vec3(to.x - from.x, 0.0, to.z - from.z).normalize().scale(push);
         float damage = (float) regent.getAttributeValue(Attributes.ATTACK_DAMAGE) * share;
+        boolean bonk = tick == BONK;
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(from, to).inflate(HALF_WIDTH + 1.0),
                 e -> e != regent && e.isAlive() && !(e instanceof BossPartEntity)
                         && !(e instanceof Player p && (p.isCreative() || p.isSpectator())))) {
@@ -136,9 +137,10 @@ final class RegentPummel {
             if (e.hurt(regent.damageSources().mobAttack(regent), damage)) {
                 e.push(shove.x, lift, shove.z);
                 e.hurtMarked = true;
+                BossImpact.hitStop(regent, e, bonk ? 4 : 2); // the jabs catch, the bonk lands heavy
             }
         }
-        boolean bonk = tick == BONK;
+        BossImpact.shake(level, to, bonk ? 14.0 : 8.0, bonk ? 0.3F : 0.1F, bonk ? 10 : 5);
         level.sendParticles(FX.get("clinker"),
                 to.x, to.y, to.z, bonk ? 24 : 10, 0.4, 0.4, 0.4, 0.15);
         level.sendParticles(FX.get(bonk ? "blast" : "spark"), to.x, to.y, to.z, bonk ? 1 : 8, 0.3, 0.3, 0.3, 0.1);

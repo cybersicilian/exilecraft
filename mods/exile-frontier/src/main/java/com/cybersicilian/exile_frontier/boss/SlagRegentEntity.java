@@ -73,8 +73,8 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * from each stack that draws, onto rings marked round everyone in reach ({@link RegentOrgan}): a choked stack has no jet
  * to throw. Phase two (half health): it sheds its slag crust
  * (much less armour, much faster) and starts lobbing
- * molten globs that leave fire for a few seconds. It won't leave its forge; drag it more than 32 blocks and it
- * walks back and cools, healing a little. Its death sets {@code boss/slag_regent}.
+ * molten globs that leave its slag on the floor for a few seconds ({@link RegentSlag}). It won't leave its forge;
+ * drag it more than 32 blocks and it walks back and cools, healing a little. Its death sets {@code boss/slag_regent}.
  *
  * <p>Its lever is its draught ({@link RegentDraught}, #1130): it breathes through flue stacks, and takes only a third of
  * each hit while all of them draw. <b>A flue is choked when its top has no open air</b>, so a shut damper, a block or
@@ -161,8 +161,8 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
     private static final double GAP_HALF_DEGREES = 14.0;
 
     private static final int GLOB_PERIOD = 50;
-    /** How long a glob's fire burns, in ticks. */
-    static final int GLOB_FIRE_TICKS = 100;
+    /** How long it keeps track of slag a glob or jet laid (about how long it stays hot), in ticks. */
+    static final int GLOB_FIRE_TICKS = 110;
 
     private static final int HOLLOW_ABOVE_TICKS = 60;
     private static final int ERUPT_WARNING = 10;
@@ -353,10 +353,78 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
         return "B07";
     }
 
-    /** Its death clip plays out (2 s) before it goes. */
+    /**
+     * Its death lasts this long: the death clip (2.2 s) plays out, it hangs slumped while the slag in it sets, then it
+     * cracks apart ({@link #deathEnd}).
+     */
     @Override
     protected int deathTicks() {
-        return 44;
+        return DEATH_TICKS;
+    }
+
+    private static final int DEATH_TICKS = 76;
+    /** When the death clip has it slumped. */
+    static final int SLUMPED = 44;
+    /** The shed clip's length: it stands through it. */
+    private static final int SHED_TICKS = 18;
+
+    /**
+     * Its phase beats. The shed (2): the crust bursts off as it roars, the court shakes and it stands through the shed
+     * clip. Its core splitting (3): it calls (the stoke call's clip) under a sharper, longer jolt.
+     */
+    @Override
+    protected void phaseBeat(int from, int to) {
+        if (!(level() instanceof ServerLevel level)) return;
+        if (to >= 3) cue(STOKE_CUE);
+        reel(to >= 3 ? 30 : SHED_TICKS);
+        BossImpact.shake(level, position(), 36.0, to >= 3 ? 0.85F : 0.7F, to >= 3 ? 30 : 26);
+        playSound(SoundEvents.BLAZE_AMBIENT, 4.0F, to >= 3 ? 0.4F : 0.5F);
+    }
+
+    /**
+     * Its death, beat by beat: the organ wheezes out stack by stack along its run, a puff of soot and a falling hiss
+     * each; the slag in its body sets, fuming, its last cinders going out and its seams going dark
+     * ({@code SlagRegentGeoModel}); slumped, its crust ticks and cracks.
+     */
+    @Override
+    protected void deathBeat(int deathTime) {
+        if (!(level() instanceof ServerLevel level)) return;
+        int stack = (deathTime - 4) / 5;
+        if (deathTime >= 4 && (deathTime - 4) % 5 == 0 && stack < RegentOrgan.RUN.length) {
+            Vec3 m = organ.mouth(stack);
+            level.sendParticles(FX.get("soot"), m.x, m.y, m.z, 6, 0.15, 0.2, 0.15, 0.02);
+            level.sendParticles(FX.get("cinder"), m.x, m.y, m.z, 3, 0.1, 0.1, 0.1, 0.01);
+            level.playSound(null, m.x, m.y, m.z, SoundEvents.FIRE_EXTINGUISH, getSoundSource(), 1.2F, 1.1F - stack * 0.15F);
+        }
+        AABB body = getBoundingBox();
+        if (deathTime > 16 && deathTime % 3 == 0) { // the slag in it sets
+            level.sendParticles(FX.get("fume"), getX(), body.minY + body.getYsize() * 0.6, getZ(), 3, 0.5, 0.6, 0.5, 0.01);
+            if (deathTime < SLUMPED) {
+                level.sendParticles(FX.get("cinder"), getX(), body.minY + body.getYsize() * 0.5, getZ(), 2, 0.5, 0.5, 0.5, 0.01);
+            }
+        }
+        if (deathTime >= SLUMPED && deathTime % 8 == 0) { // its crust ticks and cracks as it cools
+            level.sendParticles(FX.get("clinker"), getX(), body.minY + body.getYsize() * 0.5, getZ(), 6, 0.6, 0.8, 0.6, 0.05);
+            level.playSound(null, getX(), getY(), getZ(), SoundEvents.BASALT_BREAK, getSoundSource(), 1.5F,
+                    0.5F + random.nextFloat() * 0.2F);
+            BossImpact.shake(level, position(), 16.0, 0.12F, 6);
+        }
+    }
+
+    /** It cracks apart: the set crust bursts off in clinker over the last of the molten iron in it, and the forge shakes. */
+    @Override
+    protected void deathEnd(ServerLevel level) {
+        AABB body = getBoundingBox();
+        Vec3 c = body.getCenter();
+        level.sendParticles(FX.get("blast"), c.x, c.y, c.z, 1, 0.0, 0.0, 0.0, 0.0);
+        level.sendParticles(FX.get("clinker"), c.x, c.y, c.z, 60, 0.8, 1.2, 0.8, 0.2);
+        level.sendParticles(FX.get("spatter"), c.x, c.y, c.z, 24, 0.6, 1.0, 0.6, 0.15);
+        level.sendParticles(FX.get("soot"), c.x, c.y, c.z, 16, 0.8, 1.2, 0.8, 0.03);
+        level.sendParticles(FX.get("ash"), c.x, body.maxY, c.z, 40, 1.2, 0.5, 1.2, 0.01);
+        level.playSound(null, c.x, c.y, c.z, SoundEvents.DECORATED_POT_SHATTER, getSoundSource(), 2.5F, 0.5F);
+        level.playSound(null, c.x, c.y, c.z, SoundEvents.ANVIL_DESTROY, getSoundSource(), 2.0F, 0.5F);
+        level.playSound(null, c.x, c.y, c.z, SoundEvents.LAVA_EXTINGUISH, getSoundSource(), 2.0F, 0.5F);
+        BossImpact.shake(level, c, 40.0, 0.9F, 32);
     }
 
     @Override
@@ -510,8 +578,10 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
                 Vec3 push = new Vec3(e.getX() - getX(), 0.0, e.getZ() - getZ()).normalize().scale(0.9);
                 e.push(push.x, 0.35, push.z);
                 e.hurtMarked = true;
+                BossImpact.hitStop(this, e, radius < SLAM_RADIUS ? 2 : 4);
             }
         }
+        BossImpact.shake(level, at, 16.0, radius < SLAM_RADIUS ? 0.25F : 0.45F, 12);
         level.sendParticles(FX.get("clinker"),
                 at.x, at.y + 0.2, at.z, 40, 1.2, 0.1, 1.2, 0.15);
         level.sendParticles(FX.get("spatter"), at.x, at.y + 0.2, at.z, 8, 0.8, 0.1, 0.8, 0.0);
@@ -653,6 +723,7 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
                 if (--w.telegraph == 0) {
                     playSound(SoundEvents.LAVA_POP, 3.0F, 0.4F);
                     playSound(SoundEvents.ANVIL_LAND, 2.0F, 0.4F);
+                    BossImpact.shake(level, w.origin, 20.0, 0.4F, 14); // the stamp lands and the ring rolls
                 }
                 continue;
             }
@@ -705,7 +776,7 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
                 continue; // stepped through a gap
             }
             p.hurt(damageSources().mobAttack(this), damage);
-            p.igniteForSeconds(4.0F);
+            p.igniteForSeconds(1.0F); // burning timed to the hit, not a constant (#2086)
         }
     }
 
@@ -740,12 +811,18 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
         });
     }
 
-    /** Called by a {@link MoltenGlobProjectile} for each fire block it sets. */
+    /**
+     * Called by a {@link MoltenGlobProjectile} or {@link FlueJetProjectile} for each cell of slag it lays
+     * ({@link RegentSlag}), so the Regent can crust it over when it falls; the slag cools away on its own.
+     */
     void rememberFire(BlockPos pos) {
         fires.put(pos.immutable(), level().getGameTime() + GLOB_FIRE_TICKS);
     }
 
-    /** Puts out the globs' fire that has burned long enough, or all of it. */
+    /**
+     * Forgets the slag laid long enough ago (it cools on its own), or, with {@code all}, crusts all of it over at once.
+     * Fire an older Regent set (a world saved before #2086) is put out.
+     */
     private void putOutFires(ServerLevel level, boolean all) {
         long now = level.getGameTime();
         Iterator<Map.Entry<BlockPos, Long>> it = fires.entrySet().iterator();
@@ -754,6 +831,8 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
             if (all || e.getValue() <= now) {
                 if (level.getBlockState(e.getKey()).is(BlockTags.FIRE)) {
                     level.removeBlock(e.getKey(), false);
+                } else if (all) {
+                    RegentSlag.quench(level, e.getKey());
                 }
                 it.remove();
             }
@@ -792,6 +871,7 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
             }
             it.remove();
             playSound(SoundEvents.BLAZE_SHOOT, 3.0F, 0.3F);
+            BossImpact.shake(level, new Vec3(e.x, getY(), e.z), 12.0, 0.35F, 10);
             for (double y = getY(); y <= e.top + 3.0; y += 0.5) {
                 level.sendParticles(FX.get("slagfire"), e.x, y, e.z, 2, 0.3, 0.1, 0.3, 0.02);
                 level.sendParticles(FX.get("spatter"), e.x, y, e.z, 1, 0.3, 0.1, 0.3, 0.0);
@@ -799,7 +879,7 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
             AABB column = new AABB(e.x - 1.0, getY() - 1.0, e.z - 1.0, e.x + 1.0, e.top + 3.0, e.z + 1.0);
             for (Player p : level.getEntitiesOfClass(Player.class, column, pl -> !pl.isCreative() && !pl.isSpectator())) {
                 p.hurt(damageSources().mobAttack(this), 12.0F);
-                p.igniteForSeconds(5.0F);
+                p.igniteForSeconds(1.0F);
                 p.setDeltaMovement(p.getDeltaMovement().add(0, 0.7, 0));
                 p.hurtMarked = true;
             }

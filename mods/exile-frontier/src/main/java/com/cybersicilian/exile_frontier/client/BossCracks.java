@@ -119,20 +119,20 @@ public final class BossCracks {
             };
             try {
                 getRenderer().reRender(model, pose, buffers, animatable, crackType,
-                        new Proud(buffers.getBuffer(crackType)), partial, light, overlay, colour(cracks.body(partial)));
+                        new Proud(buffers.getBuffer(crackType), PROUD), partial, light, overlay, colour(cracks.body(partial)));
             } finally {
                 boss.bonePass = null;
             }
         }
     }
 
-    /** Passes vertices on, each moved {@link #PROUD} along its normal. */
-    private record Proud(VertexConsumer out) implements VertexConsumer {
+    /** Passes vertices on, each moved {@code by} blocks along its normal (the cracks {@link #PROUD}, {@link HeatSheet}). */
+    record Proud(VertexConsumer out, float by) implements VertexConsumer {
         @Override
         public void addVertex(float x, float y, float z, int color, float u, float v, int overlay, int light,
                 float nx, float ny, float nz) {
             float n = Mth.sqrt(nx * nx + ny * ny + nz * nz);
-            float k = n > 1.0E-6F ? PROUD / n : 0.0F;
+            float k = n > 1.0E-6F ? by / n : 0.0F;
             out.addVertex(x + nx * k, y + ny * k, z + nz * k, color, u, v, overlay, light, nx, ny, nz);
         }
 

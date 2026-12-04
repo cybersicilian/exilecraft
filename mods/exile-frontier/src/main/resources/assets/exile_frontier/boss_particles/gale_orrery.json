@@ -52,6 +52,16 @@
    "_doc": "Its ground tells (a strike's ring, a lance's mark where they stood): a little storm-blue orrery ring with a brass pivot, lying flat on the ground, lit and seen from afar.",
    "frames": 3, "pick": "age", "life": [10, 20], "size": [0.14, 0.18],
    "alpha": [1, 0.9, 0], "friction": 0.5, "glow": true, "flat": true, "far": true
+  },
+  "tell": {
+   "_doc": "Its ground tells (where a sweep, a downdraft, a pass, a planet's run, the alignment and every strike will land): a gilt orrery ring with a white pivot, lying flat, lit and seen from afar. Warm gold, so it reads against the blue rain and the wet ground.",
+   "frames": 3, "pick": "age", "life": [10, 18], "size": [0.16, 0.2],
+   "alpha": [1, 1, 0], "friction": 0.5, "glow": true, "flat": true, "far": true
+  },
+  "flash": {
+   "_doc": "Where a bolt lands: a white-blue starburst flat on the ground, gone in a blink, seen from afar.",
+   "frames": 3, "pick": "age", "life": [6, 10], "size": [0.6, 0.8],
+   "alpha": [1, 0.9, 0], "friction": 0.5, "glow": true, "flat": true, "far": true
   }
  }
 }

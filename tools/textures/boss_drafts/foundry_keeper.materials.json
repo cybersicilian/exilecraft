@@ -1,6 +1,6 @@
 {
  "hips": {
-  "material": "iron",
+  "material": "cast_iron",
   "finish": [
    "seams",
    "heat"
@@ -8,6 +8,19 @@
  },
  "belt": {
   "material": "copper"
+ },
+ "ladle": {
+  "material": "iron",
+  "finish": [
+   "heat",
+   "soot"
+  ]
+ },
+ "visor": {
+  "material": "cast_iron",
+  "finish": [
+   "soot"
+  ]
  },
  "shell": {
   "material": "iron",
@@ -81,6 +94,9 @@
    "heat"
   ]
  },
+ "left_pauldron": {
+  "material": "copper"
+ },
  "left_elbow": {
   "material": "copper"
  },
@@ -134,6 +150,9 @@
    "seams",
    "heat"
   ]
+ },
+ "right_pauldron": {
+  "material": "copper"
  },
  "right_elbow": {
   "material": "copper"

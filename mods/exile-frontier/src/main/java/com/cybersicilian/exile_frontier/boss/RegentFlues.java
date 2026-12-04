@@ -18,6 +18,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Half;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
@@ -136,6 +137,7 @@ public final class RegentFlues {
         }
         level.sendParticles(FX.get("slagfire"), vent.getX() + 0.5, vent.getY() + 0.5, vent.getZ() + 0.5, 30, 0.3, 1.0, 0.3, 0.08);
         level.playSound(null, vent, SoundEvents.BLAZE_SHOOT, SoundSource.HOSTILE, 3.0F, 0.5F);
+        BossImpact.shake(level, Vec3.atCenterOf(vent), 12.0, 0.3F, 8); // the damper bangs open
     }
 
     /** The stacks' tell, every few ticks: an open flue roars flame from its top, a choked one only smokes. */

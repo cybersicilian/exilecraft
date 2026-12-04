@@ -225,6 +225,7 @@ final class RegentOrgan {
         float damage = (float) regent.getAttributeValue(Attributes.ATTACK_DAMAGE) * DAMAGE;
         FlueJetProjectile shot = new FlueJetProjectile(level, regent, mouth, jet.mark(), jet.flight(), rise(distance), damage);
         level.addFreshEntity(shot);
+        BossImpact.shake(level, mouth, 10.0, 0.08F, 4); // each stack's thump as it fires: the run rumbles
         return shot;
     }
 

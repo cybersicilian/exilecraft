@@ -28,7 +28,8 @@ import software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer;
  * full bright over it (molten seams, star glass), and see-through texels drawn see-through, so a storm glass shows
  * the storm inside. A boss dies by its own death clip, so vanilla's sideways topple and red death tint are left
  * out: it tints red only while hurt. A parted boss also shows its damage cracks ({@link BossCracks}), and a model that
- * is a {@link GlowStrength} sets each bone's glow (molten seams that breathe). A {@link BodyTurn} is drawn turned
+ * is a {@link GlowStrength} sets each bone's glow (molten seams that breathe), and that of its heat sheet if it has
+ * one ({@link HeatSheet}: iron that heats, drawn over the skin, never cut from it). A {@link BodyTurn} is drawn turned
  * (a climber on a wall or ceiling). A move cut short on its "action" controller eases into the next pose instead of
  * jumping ({@link CutBlendClient}). A parted mob that has lost legs leans toward that side, and rocks back as a part
  * breaks ({@link Limbs}). Each boss brings only its {@link GeoModel} and shadow.
@@ -46,12 +47,7 @@ public class BossGeoRenderer<T extends Entity & GeoAnimatable> extends GeoEntity
                     super.render(pose, animatable, baked, type, buffers, buffer, partial, light, overlay);
                     return;
                 }
-                bonePass = (bone, inherited) -> {
-                    float glow = strength.glow(bone);
-                    if (glow < 0) return inherited;
-                    int alpha = Math.round(Math.min(glow, 1.0F) * (inherited >>> 24)); // the glow blends by alpha
-                    return alpha << 24 | inherited & 0xFFFFFF;
-                };
+                bonePass = glowing(strength);
                 try {
                     super.render(pose, animatable, baked, type, buffers, buffer, partial, light, overlay);
                 } finally {
@@ -59,6 +55,17 @@ public class BossGeoRenderer<T extends Entity & GeoAnimatable> extends GeoEntity
                 }
             }
         });
+        addRenderLayer(new HeatSheet.Layer<>(this)); // metal that heats, over its intact skin (#2082)
+    }
+
+    /** Each bone's glow from {@code strength}, in its alpha, handed down to its children: the glowmask, the heat sheet. */
+    static BonePass glowing(GlowStrength strength) {
+        return (bone, inherited) -> {
+            float glow = strength.glow(bone);
+            if (glow < 0) return inherited;
+            int alpha = Math.round(Math.min(glow, 1.0F) * (inherited >>> 24)); // the glow blends by alpha
+            return alpha << 24 | inherited & 0xFFFFFF;
+        };
     }
 
     /**

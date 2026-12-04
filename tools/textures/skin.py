@@ -24,8 +24,9 @@ body's metal round a panel of light or dark planks, on the sides and underside);
 (see-through glass: draw with a translucent render type); gel / dense (see-through slime and its darker,
 near-opaque rind, likewise translucent; with layered, one calm shade a face, for a body of stepped layers); worn (bright
 worn edges, on by default for metals).
-And heat: the metal's own glow as it heats, painted on the glow sheet only, so the game can fade it in (the Foundry
-Keeper's iron, FoundryKeeperGeoModel).
+And heat: the metal's own glow as it heats, painted on a heat sheet of its own (``heat_image``, ``<model>_heat.png``)
+that the game draws over the intact skin and fades in (the Foundry Keeper's iron: client/HeatSheet,
+FoundryKeeperGeoModel). Never on the glowmask: GeckoLib cuts every glowmask texel out of the skin.
 """
 from __future__ import annotations
 
@@ -86,6 +87,9 @@ class Skin:
         self.k = k
         self.base = np.zeros((height * k, width * k, 4), dtype=np.float64)
         self.glow = np.zeros((height * k, width * k, 4), dtype=np.float64)
+        # The heat sheet (``<model>_heat.png``), drawn over the intact skin; never the glowmask, whose texels GeckoLib
+        # cuts out of the skin and draws from the skin's own colour (its AutoGlowingTexture).
+        self.heat = np.zeros((height * k, width * k, 4), dtype=np.float64)
         self.ramps = {name: np.array([c[:3] for c in r], dtype=np.float64) for name, r in ramps().items()}
         self.swatches: dict[str, np.ndarray | None] = {}
 
@@ -301,17 +305,18 @@ class Skin:
                 bright = 0.95 if (i // k) % 2 == 0 else 0.62
                 self.put(band, np.full(len(band), x + i), self.colour("resonance", np.full(len(band), bright)),
                          glow=True)
+
         if "heat" in finish:
-            # The iron's own glow as it heats, on the glow sheet only (the base stays cold iron): molten shades over
-            # the whole face, a pixel at a time, brightest at its rim and on thin faces, where iron heats first. The
-            # game fades it in with the boss's heat, so cold it does not show at all.
+            # The iron's own glow as it heats, on the heat sheet (the base stays cold iron): molten shades over the
+            # whole face, a pixel at a time, brightest at its rim and on thin faces, where iron heats first. The game
+            # draws it over the skin, faded in with the boss's heat (client/HeatSheet), so cold it does not show at
+            # all. Never on the glowmask: GeckoLib would cut every one of these texels out of the skin (#2082).
             jj, ii = np.mgrid[0:h, 0:w]
             rim = np.minimum(np.minimum(ii, w - 1 - ii), np.minimum(jj, h - 1 - jj)) // k
             thin = max(0.0, 1.0 - min(w, h) / (8.0 * k))
             t = 0.45 + 0.4 * np.exp(-rim / 1.5) + 0.15 * thin
-            self.glow[jj + y, ii + x, :3] = self.colour("ember", np.clip(t, 0.0, 1.0))
-            self.glow[jj + y, ii + x, 3] = 255.0
-
+            self.heat[jj + y, ii + x, :3] = self.colour("ember", np.clip(t, 0.0, 1.0))
+            self.heat[jj + y, ii + x, 3] = 255.0
         if "filigree" in finish and w >= 4 * k and h >= 3 * k:
             self.filigree(x, y, w, h, material)
         if "ticks" in finish:
@@ -433,3 +438,7 @@ class Skin:
     def images(self) -> tuple[np.ndarray, np.ndarray]:
         return (np.clip(np.round(self.base), 0, 255).astype(np.uint8),
                 np.clip(np.round(self.glow), 0, 255).astype(np.uint8))
+
+    def heat_image(self) -> np.ndarray:
+        """The heat sheet: the ``heat`` finish's molten shades, transparent wherever nothing heats."""
+        return np.clip(np.round(self.heat), 0, 255).astype(np.uint8)

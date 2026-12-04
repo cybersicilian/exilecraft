@@ -31,25 +31,165 @@
  "spoke_0": {
   "material": "iron",
   "finish": [
-   "rust"
+   "rust",
+   "lightning"
+  ]
+ },
+ "spoke_0_rim": {
+  "material": "resonance",
+  "finish": [
+   "glow"
   ]
  },
  "spoke_1": {
   "material": "iron",
   "finish": [
-   "rust"
+   "rust",
+   "lightning"
+  ]
+ },
+ "spoke_1_rim": {
+  "material": "resonance",
+  "finish": [
+   "glow"
   ]
  },
  "spoke_2": {
   "material": "iron",
   "finish": [
-   "rust"
+   "rust",
+   "lightning"
+  ]
+ },
+ "spoke_2_rim": {
+  "material": "resonance",
+  "finish": [
+   "glow"
   ]
  },
  "spoke_3": {
   "material": "iron",
   "finish": [
-   "rust"
+   "rust",
+   "lightning"
+  ]
+ },
+ "spoke_3_rim": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "hoop_0": {
+  "material": "iron",
+  "finish": [
+   "rivets",
+   "rust",
+   "lightning"
+  ]
+ },
+ "hoop_0_rim": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "hoop_1": {
+  "material": "iron",
+  "finish": [
+   "rivets",
+   "rust",
+   "lightning"
+  ]
+ },
+ "hoop_1_rim": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "hoop_2": {
+  "material": "iron",
+  "finish": [
+   "rivets",
+   "rust",
+   "lightning"
+  ]
+ },
+ "hoop_2_rim": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "hoop_3": {
+  "material": "iron",
+  "finish": [
+   "rivets",
+   "rust",
+   "lightning"
+  ]
+ },
+ "hoop_3_rim": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "hoop_4": {
+  "material": "iron",
+  "finish": [
+   "rivets",
+   "rust",
+   "lightning"
+  ]
+ },
+ "hoop_4_rim": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "hoop_5": {
+  "material": "iron",
+  "finish": [
+   "rivets",
+   "rust",
+   "lightning"
+  ]
+ },
+ "hoop_5_rim": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "hoop_6": {
+  "material": "iron",
+  "finish": [
+   "rivets",
+   "rust",
+   "lightning"
+  ]
+ },
+ "hoop_6_rim": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "hoop_7": {
+  "material": "iron",
+  "finish": [
+   "rivets",
+   "rust",
+   "lightning"
+  ]
+ },
+ "hoop_7_rim": {
+  "material": "resonance",
+  "finish": [
+   "glow"
   ]
  },
  "bell_0": {

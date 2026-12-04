@@ -18,6 +18,10 @@ crackle (4 s loop, on its own "crackle" controller) keys only the storm's bolts,
 Server timings these clips are cut to (``GaleOrreryEntity``): the gust's tell is 1.0 s (``TELEGRAPH_TICKS``) and the
 gust clip starts from its coiled pose; a strike lands 1.5 s after its call (``STRIKE_TELEGRAPH_TICKS``); the planets
 break loose 0.45 s into the release (``RELEASE_TICKS``); the summon is B08's 24 beats at 150 bpm (``SUMMON_TICKS``).
+The moves that make it travel and strike (Ian, 2026-12-03: fights that don't feel flat) are cut to theirs too: the
+sweep lands at 0.8 s (``OrreryBlows``), the downdraft at 1.3 s, the low pass runs from 1.5 s to 2.2 s (``OrreryPass``),
+the alignment discharges at 2.5 s (``OrrerySyzygy``), the settle is its 3.5 s lull, and the death falls from 2.5 s and
+crashes at 3.75 s (``OrreryDeath``).
 """
 from __future__ import annotations
 
@@ -230,7 +234,9 @@ def summon() -> dict:
 
 
 def death() -> dict:
-    """3 s, held: it shudders, the slabs tear off and fall tumbling, the gimbal drops, the body sags and sinks."""
+    """5 s, held (``OrreryDeath``): its gears jam and grind (it seizes and jolts, the ring stuttering open and shut), it
+    sags still, then falls (the server carries it down from 2.5 s) tipping onto its side, and crashes at 3.75 s: the
+    slabs tear off and lie thrown about the wreck."""
     def fallen(depth: float, spin_by: float) -> Pose:
         out: Pose = {}
         for i, (seg, edge) in enumerate(zip(SEGMENTS, EDGES)):
@@ -244,14 +250,97 @@ def death() -> dict:
             out[edge] = {"position": pos, "rotation": rot}
         return out
     slump = {"gimbal": {"rotation": [80, 0, 0]}, "vane": {"rotation": [0, 0, 60]}, "bob": {"rotation": [0, 0, 40]}}
-    return {"length": 3.0, "loop": "hold", "keys": [
+    sagged = merge(body((14, 0, -12), (0, -4, 0)), flare(2.6, -1.5), {"vane": {"rotation": [0, 0, 30]}},
+                   puffs(-0.5))
+    keys = [key(0.0, {}), key(0.15, merge(body((0, 0, 8), (0, 1, 0)), flare(2.0)), "out")]
+    # The jam: each jolt a little harder, the ring caught half open and slipping.
+    for n, (t, x, z, d) in enumerate([(0.3, -4, -5, 0.4), (0.45, 5, 6, 2.4), (0.6, -3, -7, 0.8), (0.8, 6, 9, 2.8),
+                                      (1.0, -2, -4, 1.2), (1.2, 7, 10, 3.0)]):
+        keys.append(key(t, merge(body((x, 0, z), (0, -0.25 * n, 0)), flare(d), puffs(-0.1 * n)), "in_out"))
+    keys += [key(1.5, merge(body((4, 0, 7), (0, -2, 0)), flare(2.2), puffs(-0.6)), "in_out"),
+             key(2.4, sagged, "in_out"),
+             key(2.5, sagged, "linear"),
+             key(3.6, merge(body((40, 0, -50), (0, -6, 0)), flare(3.0, -2.0), slump, puffs(-0.8)), "in_quad"),
+             key(3.75, merge(fallen(10, 80), slump, body((55, 0, -70), (0, -8, 0)), puffs(-0.9)), "in_cubic"),
+             key(4.1, merge(fallen(14, 140), slump, body((50, 0, -66), (0, -9, 0)), puffs(-0.9)), "out_back"),
+             key(5.0, merge(fallen(16, 150), slump, body((52, 0, -68), (0, -9, 0)), puffs(-0.9)), "out")]
+    return {"length": 5.0, "loop": "hold", "keys": keys}
+
+
+def sweep() -> dict:
+    """1.5 s (``OrreryBlows.SWEEP_*``): it coils, twisting back with the ring spread, and at 0.8 s pitches forward and
+    round so the gale ring scythes low through the arc in front of it; follow-through, then it rights itself."""
+    coiled = merge(body((-20, -28, 6), (0, 3, 0)), flare(3.2), puffs(-0.4), {"vane": {"rotation": [-8, 0, 0]}},
+                   {"bob": {"rotation": [0, 0, -15]}})
+    return {"length": 1.5, "loop": False, "keys": [
         key(0.0, {}),
-        key(0.2, merge(body((0, 0, 8), (0, 1, 0)), flare(2.0)), "out"),
-        key(0.4, merge(body((0, 0, -6)), flare(1.0)), "in_out"),
-        key(0.6, merge(body((4, 0, 4)), flare(2.5)), "in_out"),
-        key(1.5, merge(fallen(12, 70), slump, body((20, 0, -15), (0, -4, 0)), puffs(-0.6)), "in_quad"),
-        key(2.2, merge(fallen(24, 140), slump, body((28, 0, -22), (0, -10, 0)), puffs(-0.9)), "in_quad"),
-        key(3.0, merge(fallen(30, 150), slump, body((30, 0, -24), (0, -11, 0)), puffs(-0.9)), "out")]}
+        key(0.15, merge(body((-6, -10, 0), (0, 1, 0)), flare(1.0)), "out"),
+        key(0.65, coiled, "in_out"),
+        key(0.8, merge(body((34, 26, -8), (0, -5, 0)), flare(-1.2), puffs(0.8)), "in_cubic"),
+        key(0.95, merge(body((38, 30, -10), (0, -6, 0)), flare(-0.8), puffs(0.5)), "out"),
+        key(1.5, {}, "in_out")]}
+
+
+def downdraft() -> dict:
+    """2.4 s (``OrreryBlows.DOWN_*``): it hunkers, the ring spread wide and the bob wound up into the cage, the storm
+    drawn in; at 1.3 s it slams down (the server drops it two blocks) and the ring claps; it hangs low after."""
+    wound = {"bob": {"position": [0, 8, 0]}, "vane": {"rotation": [-10, 0, 0]}}
+    return {"length": 2.4, "loop": False, "keys": [
+        key(0.0, {}),
+        key(0.2, merge(body((-4, 0, 0), (0, 2, 0)), flare(1.0)), "out"),
+        key(1.1, merge(body((-10, 0, 0), (0, 6, 0)), flare(4.0), puffs(-0.8), wound), "in_out"),
+        key(1.25, merge(body((-12, 0, 2), (0, 7, 0)), flare(4.3), puffs(-0.85), wound), "in_out"),
+        key(1.3, merge(body((4, 0, 0), (0, -10, 0)), flare(-1.6), puffs(1.2), {"bob": {"position": [0, -4, 0]}}),
+            "in_cubic"),
+        key(1.5, merge(body((-2, 0, 0), (0, -8, 0)), flare(0.6), puffs(0.4), {"bob": {"position": [0, -1, 0]}}),
+            "out_back"),
+        key(2.4, {}, "in_out")]}
+
+
+def low_pass() -> dict:
+    """2.8 s (``OrreryPass``): through the 1.5 s tell it rears and draws back, the ring spread; then it pitches nose
+    down, slabs streamlined, for the run down its lane (1.5 to 2.2 s), and flares out at the end to brake."""
+    return {"length": 2.8, "loop": False, "keys": [
+        key(0.0, {}),
+        key(0.3, merge(body((-8, 0, 0), (0, 3, 0)), flare(1.5)), "out"),
+        key(1.2, merge(body((-22, 0, 0), (0, 5, 0)), flare(3.0), puffs(-0.6), {"vane": {"rotation": [-12, 0, 0]}}),
+            "in_out"),
+        key(1.45, merge(body((-24, 0, 4), (0, 5.5, 0)), flare(3.3), puffs(-0.7)), "in_out"),
+        key(1.6, merge(body((30, 0, 0), (0, -2, 0)), flare(-1.5), puffs(0.6), {"vane": {"rotation": [10, 0, 0]}}),
+            "in_cubic"),
+        key(2.15, merge(body((26, 0, -4), (0, -2, 0)), flare(-1.2), puffs(0.4)), "linear"),
+        key(2.35, merge(body((-14, 0, 6), (0, 2, 0)), flare(3.0), puffs(0.9)), "out_back"),
+        key(2.8, {}, "in_out")]}
+
+
+def syzygy() -> dict:
+    """3.4 s (``OrrerySyzygy``): it rises with the ring opening wider and wider and the storm drawn into the glass while
+    the planets line up; at 2.5 s it discharges down the line, and it ends sagging into the settle."""
+    return {"length": 3.4, "loop": False, "keys": [
+        key(0.0, {}),
+        key(0.4, merge(body((-6, 0, 0), (0, 4, 0)), flare(1.5), puffs(-0.3)), "out"),
+        key(1.0, merge(body((-10, 0, 0), (0, 6, 0)), flare(3.6), puffs(-0.9), {"vane": {"rotation": [-6, 0, 0]}}),
+            "in_out"),
+        key(1.7, merge(body((-11, 0, 2), (0, 6.5, 0)), flare(3.9), puffs(-0.95)), "in_out"),
+        key(2.2, merge(body((-12, 0, -2), (0, 7, 0)), flare(4.2), puffs(-1.0)), "in_out"),
+        key(2.4, merge(body((-14, 0, 0), (0, 7.5, 0)), flare(4.5), puffs(-1.0)), "in_quad"),
+        key(2.5, merge(body((10, 0, 0), (0, 0, 0)), flare(-1.5), puffs(1.4)), "in_cubic"),
+        key(2.75, merge(body((-4, 0, 3), (0, 2, 0)), flare(1.0), puffs(0.5)), "out_back"),
+        key(3.4, merge(body((8, 0, -4), (0, -3, 0)), flare(1.5, -0.5)), "in_out")]}
+
+
+def settle() -> dict:
+    """3.5 s (``OrreryCourse.settle``): the lull after a heavy move, the window to punish it: it sags low and askew, the
+    slabs slack and drooping and the vane lolling, sways there, and gathers itself at the end."""
+    def sag(x: float, z: float, y: float, d: float, lift: float, lol: float) -> Pose:
+        return merge(body((x, 0, z), (0, y, 0)), flare(d, lift), {"vane": {"rotation": [0, 0, lol]}}, puffs(-0.3))
+    return {"length": 3.5, "loop": False, "keys": [
+        key(0.0, {}),
+        key(0.4, sag(10, -6, -4, 1.8, -0.8, 18), "out"),
+        key(1.4, sag(12, -8, -4.5, 2.0, -1.0, 22), "in_out"),
+        key(2.4, sag(9, -5, -4, 1.7, -0.7, 16), "in_out"),
+        key(3.0, sag(10, -6, -4, 1.8, -0.8, 18), "in_out"),
+        key(3.5, {}, "in_out")]}
 
 
 def crackle(seed: int = 2003) -> dict:
@@ -303,7 +392,8 @@ def orrery() -> dict:
     }
     return {"model": "gale_orrery", "fps": 20, "springs": springs, "clips": {
         "idle": idle(), "gust_windup": gust_windup(), "gust": gust(), "lightning_call": lightning_call(),
-        "release": release(), "summon": summon(), "death": death(), "crackle": crackle()}}
+        "release": release(), "summon": summon(), "death": death(), "crackle": crackle(), "sweep": sweep(),
+        "downdraft": downdraft(), "pass": low_pass(), "syzygy": syzygy(), "settle": settle()}}
 
 
 def planet() -> dict:

@@ -87,6 +87,11 @@ root
   - The hub's underside window pulses once a beat.
   - The cracks on the six breakable bells always glow, so the group can see which bells will come loose.
   - The inner lips of the bells light while a toll or Hush is drawing.
+  - As built (#2088): the frame reads at night. A Resonance rim runs under each hoop segment and along each spoke
+    (`hoop_N_rim`, `spoke_N_rim`), and Resonance forks run through the hoop's and spokes' iron. The model
+    (`TollingRingGeoModel`, a `BossGeoRenderer.GlowStrength`) keeps the rims at 40%, runs a pulse round the hoop once
+    every 2 s, breathes the spokes on the beat, and flares the whole frame through a toll's, a drop's or a swoop's
+    tell. Embers in the joints are not built yet.
 - **Multipart:** yes. The ring turns, so one axis-aligned box can't match what is drawn.
   - The main entity box covers the hub and tenor: 1.4 × 2.8 blocks (built).
   - As built, each bell on the hoop is one of Monster Expansion's part hitboxes on its bone (`boss/parts`, as the
@@ -133,12 +138,14 @@ Ids from 70 up are per entity class, so they don't clash with the Keeper's.
 | toll hold (Hollow) | event 70, then 73 | hold, then 10 | Bells hold at −24°, quivering ±2°; on 73 they swing through, landing 10 ticks later |
 | hush | event 71 | 32, impact at 20 | Bells turn mouths out to 75° and shiver ±3° at 4 Hz; tenor rises 4 px into the hub |
 | hourstrike | event 72 | 40, impact at 30 | Ring leans 12° toward the mark, bells flare out 20°; it drops at 30 and bounces 2 px |
+| drop (built, the Hourstrike) | event 72 | 81, impact at 36 | Bells drawn out −28° and quivering, a −12° flare as it falls, a +38° ring on landing, the tenor drawn up 3 px; it bounces and hangs limp from 42 |
+| swoop (built) | event 73 | 90, dive 30 to 50 | Leans back −14° as it pulls up the lane, dives nose first +15°, bells flared out −32° and fluttering on the run, swing in +30° at the end, then hang limp |
 | low hang | synced `STATE` LOW | 40 / 20 | Ring tilted 6°, bells still, a hum |
 | breaking | `PHASE` 1→2 (built, extended) | 80 | A full peal ripples round the hoop twice (40); then the breakable bells snap and fall (built `breakOff`) |
 | falter | synced `STATE` FALTER | 100 | Hoop tilts 15°, bells hang limp, turning stops, glow dims to 30% |
 | last hour | event 76 | 310 | Tenor drops 24 px as links 2 to 5 show; the ring rises; one stroke swing per stroke (reuses toll and hush) |
-| death | vanilla event 3, extended | 60 | Bells stop one by one round the hoop (every 5 ticks), hoop segments fall apart, tenor drops last |
-| bell hum (loose) | event 70 on the bell | 15 | Bell shivers ±4°, its lip glows |
+| death | vanilla event 3, extended (built, #2084) | 110, holds | Each bell rings a last damped swing and falls still, one every 4 ticks round the hoop; the hoop cracks at 36; the chains whip and it drops from 50, crashes at 64 tilted, bells splayed, hoop sagging; the wreck breaks apart at 110 |
+| bell hum (loose) | synced `LOOK` on the bell (built) | 15 | Bell shivers ±5°, its lip glows (model code, no clip) |
 | bell lunge (loose) | event 4 (built) | 12 | Draws back and rings forward (built, cut from 0.6 s to 12 ticks to match the lunge) |
 
 ## Attacks
@@ -147,6 +154,41 @@ Damage is a share of an on-band Act 1 player's health, about 24 after Act 1 armo
 40%. After any hit from the Ring or its bells, that player has 20 ticks of grace from this fight's damage, so two
 mistakes in a row still leave a window to act. Each attack has its own damage type, so a death message names the
 mistake: "was caught on the ground by the Tolling Ring".
+
+**As built (2026-12-03, Ian: "more dynamic, fluid, and exciting fights", the Slag Regent's model):**
+
+- **Its phrase.** It hovers 4.5 blocks over its target, circling at 6 (5 from the Breaking), its bells out of a
+  sword's reach, and tolls every 70 ticks (50 from the Breaking). The beat after an odd toll it sends a sortie; after
+  an even one, a big slow swing, the drop and the swoop in turn. A move or a reel holds the phrase; when it is back
+  up, the next toll's tell comes 15 ticks later. Every toll shakes the ground a little. The toll strikes alike in every
+  phase (6): the phases add verbs, not damage.
+- **The drop** (`TollingRingDrop`, the Hourstrike): a low warning toll, a circle of radius 3.2 marked round its
+  partner's spot; it glides over it, holds, and drops at 36 ticks. Everyone in the circle takes 30% and is thrown
+  out; shake and hit-stop. It hangs 0.4 blocks off the ground for 45 ticks, its bells at head height, then rises.
+- **The swoop** (`TollingRingSwoop`): a low warning toll and a lane 6 wide marked from a run-up at least 10 behind
+  its partner to 4 past them; it pulls back up the lane, leans back, dives at 30 and runs the lane low until 50,
+  striking everyone it passes for 25% (thrown aside, shake, hit-stop). It hangs at the far end 40 ticks, then rises.
+  Step out of the lane; a jump doesn't clear it.
+- **Strings** (`TollingRingCombos`, `BossCombo`): one move in phase one, two from the Breaking, three Dissonant. At
+  each blow it reads its partner: far (10 or more) gets the swoop next, near the drop. A string read clean leaves it
+  hanging dazed 20 ticks longer.
+- **Punishes** (`TollingRingPunish`): whoever stands under the crown 40 ticks gets the drop; whoever hangs back 13
+  or more for 40 ticks gets the swoop. Never while a toll is told.
+- **The Breaking** (its phase beat): it reels 40 ticks, the ground shakes, the cracked bells break away and the bells
+  still on the hoop ring out in turn round it, each lower. The loose bells rise from where each hung.
+- **Loose bells** (#2083, `TollingBellEntity`): each is its Ring's by UUID, saved with it. A loose bell circles its
+  player 4.5 off and 1.2 over their head, all one way round, keeping 2.5 from the other bells and 3 from every
+  player. When the Ring allows (no drop or swoop being told, landing at least 12 ticks from a toll, its echo or
+  another lunge, and the attack director's word), it hums 15 ticks, lip lit and shivering, while sparks draw its line
+  through the player's chest; then dashes the line in 8 ticks (20%), and rests 30 ticks at the far end, low enough
+  to hit. The Ring's shield counts only its own bells. With the Ring dead, gone at dawn or missing 30 ticks, every
+  bell shivers up to 24 ticks, drops and breaks in its own shards; one struck down bursts at once.
+- **Fairness:** every blow follows a toll (or a bell's hum), the drop's and swoop's tells are 1.8 and 1.5 s with a
+  mark on the ground, and every big move ends low and limp for 2 s or more.
+- **Death** (#2084, `TollingRingDeath`, 110 ticks): the bells fall silent one by one round the hoop, each a last
+  note a step lower, lit for it and then dark; the hoop cracks at 36; it drops from 50 to the floor and crashes at 64
+  (a big shake, the last toll); the toll runs out over the ground in seven widening rings; the wreck breaks apart
+  into shards and dust. The model holds the ring's turn where death found it.
 
 ### Phase 1, the Hours (100% to 50%)
 

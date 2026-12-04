@@ -39,7 +39,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-from geo_build import cube  # noqa: E402
+from geo_build import cube, rod  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SIDES = {"left": 1, "right": -1}
@@ -61,7 +61,8 @@ def leg(name: str, s: int) -> list[dict]:
     x = 5.0 * s
     return [
         bone(f"{name}_leg", "root", (x, 30, 0), [
-            cube((x, 24.5, 0), (7, 11, 7)), cube((x, 12.5, 0.5), (6, 11, 6))]),
+            cube((x, 24.5, 0), (7, 11, 7)), cube((x, 12.5, 0.5), (6, 11, 6)),
+            cube((x, 12.5, -2.75), (2, 9, 0.75))]),                     # the shin's cast greave ridge
         bone(f"{name}_knee", f"{name}_leg", (x, 18.5, 0), [cube((x, 18.5, 0.25), (7.5, 2.5, 7.5))]),
         bone(f"{name}_boot", f"{name}_leg", (x, 7, 0), [
             cube((x, 3.5, -1), (8, 7, 11)), cube((x, 0.5, -1.5), (8.5, 1, 12)), cube((x, 2.5, -6.75), (7, 4, 1.5))]),
@@ -74,6 +75,9 @@ def arm(name: str, s: int) -> list[dict]:
     return [
         bone(f"{name}_arm", "torso", (11.0 * s, 52, 1.5), [
             cube((13.0 * s, 52, 1.5), (8, 5, 8)), cube((x, 45, 1.5), (5, 13, 5))]),
+        bone(f"{name}_pauldron", f"{name}_arm", (11.0 * s, 52, 1.5), [
+            cube((13.5 * s, 49.75, 1.5), (9, 1.5, 9)),                  # a copper rim flaring under the cap
+            cube((13.0 * s, 54.85, 1.5), (2, 0.7, 8.5))]),              # and a ridge along its top
         bone(f"{name}_elbow", f"{name}_arm", (x, 38.5, 1.5), [cube((x, 38.5, 1.5), (6, 2, 6))]),
         bone(f"{name}_forearm", f"{name}_arm", (x, 38.5, 1.5), [cube((x, 31.5, 1.5), (5, 13, 5))]),
         bone(f"{name}_cuff", f"{name}_forearm", (x, 26, 1.5), [cube((x, 26, 1.5), (6, 2.5, 6))]),
@@ -105,13 +109,22 @@ def keeper_model() -> dict:
     bones.append(bone("hips", "body", (0, 30, 0), [
         cube((0, 32.5, 0.5), (14, 5, 9)), cube((0, 31, -4.25), (8, 4, 1))]))
     bones.append(bone("belt", "body", (0, 35, 0), [
-        cube((0, 35.5, 0.5), (15, 1.5, 10)), cube((0, 35.5, -4.75), (3, 2, 0.5))]))
+        cube((0, 35.5, 0.5), (15, 1.5, 10)), cube((0, 35.5, -4.85), (4, 3, 0.75))]))
     bones.append(bone("torso", "body", (0, 35, 0.5), []))
     bones.append(bone("shell", "torso", (0, 35, 0.5), [
         cube((0, 38.5, 1), (12, 6, 8)),                                  # waist
         cube((0, 47, 1.5), (20, 12, 10)),                                # chest
+        cube((0, 51, 1.5), (23, 4, 10.5)),                               # the upper chest, broader: a V to the waist
         cube((0, 53.5, 1.5), (26, 3, 9)),                                # shoulder yoke
-        cube((0, 55.5, 1.5), (6, 2, 6))]))                               # neck
+        cube((0, 55.5, 1.5), (6, 2, 6))]                                 # neck
+        + [cube((s * 8.25, y, -3.75), (3.5, 1, 0.5)) for s in (1, -1) for y in (42.5, 45, 47.5)]))  # cast ribs
+    # The ladle slung on its back, the caster's tool: a bowl at the small of the back, its handle up over the left
+    # shoulder blade, clear of the head and arms (06 § Model, the silhouette's one diagonal).
+    bones.append(bone("ladle", "shell", (0, 47, 6.5), [
+        cube((-4, 41.5, 9), (6, 5, 5)),                                  # the bowl
+        cube((-4, 44.25, 9), (7, 0.75, 6)),                              # its rim
+        rod((-2, 44, 9), (9, 58, 8.75), 1.5),                            # the handle
+        cube((9.25, 58.5, 8.75), (2, 1.5, 1.5))]))                       # its hooked end
     bones.append(bone("maker_plate", "shell", (0, 47, 6.75), [cube((0, 47, 6.75), (4, 3, 0.5))]))
     bones.append(bone("crucible", "torso", (0, 41, -2), [
         cube((0, 46.5, -6), (12, 11, 8)),                                # the fireclay pot
@@ -130,11 +143,17 @@ def keeper_model() -> dict:
     bones.append(bone("mask", "head", (0, 55, 1.5), [
         cube((0, 60, 1.5), (11, 10, 10)),                                # the cast skull
         cube((0, 56.5, -3), (8, 3, 2)),                                  # chin
-        cube((0, 60.5, -3.75), (9, 7, 0.5)),                             # face plate
-        cube((0, 65.75, 1.5), (3, 1.5, 3)),                              # the snapped sprue
-        cube((0, 65.15, 1.5), (11.4, 0.3, 0.6))]))                       # the parting fin over the crown
-    bones.append(bone("eyes", "head", (0, 61, -4), [
-        cube((2.5, 61, -4.1), (2, 2, 0.5)), cube((-2.5, 61, -4.1), (2, 2, 0.5))]))
+        cube((0, 65.5, 1.5), (4, 1, 4)),                                 # the sprue's gate
+        cube((0, 67.25, 1.5), (2.5, 2.5, 2.5)),                          # the snapped sprue, standing up
+        cube((0, 65.3, 1.5), (11.4, 0.6, 0.8))]))                        # the parting fin over the crown
+    # The cast visor: a dark face plate wider than the skull, a heavy brow over the eyes and flanges at the cheeks,
+    # so from across the hall it is a face, two burning eyes under a brow.
+    bones.append(bone("visor", "mask", (0, 60, -4), [
+        cube((0, 59.75, -4), (12, 10.5, 1)),                             # the face plate
+        cube((0, 63.25, -4.85), (12.5, 1.5, 1.5)),                       # the brow
+        cube((6.25, 58.5, -2), (0.5, 7, 4)), cube((-6.25, 58.5, -2), (0.5, 7, 4))]))  # cheek flanges
+    bones.append(bone("eyes", "head", (0, 61, -4.6), [
+        cube((2.5, 61, -4.6), (2, 2, 0.5)), cube((-2.5, 61, -4.6), (2, 2, 0.5))]))
     for name, s in SIDES.items():
         bones += arm(name, s)
     bones += nozzle()
@@ -147,10 +166,14 @@ def keeper_model() -> dict:
 
 IRON = {"material": "iron", "finish": ["seams", "heat"]}
 COPPER = {"material": "copper"}
+# The darker, warmer cast iron where the body recedes (the pelvis, the face frame): the contrast the grey shell needs.
+DARK = {"material": "cast_iron", "finish": ["seams", "heat"]}
 
 
 def materials() -> dict:
-    out = {"hips": IRON, "belt": COPPER,
+    out = {"hips": DARK, "belt": COPPER,
+           "ladle": {"material": "iron", "finish": ["heat", "soot"]},
+           "visor": {"material": "cast_iron", "finish": ["soot"]},
            "shell": {"material": "iron", "finish": ["seams", "heat", "soot"]},
            "maker_plate": {"material": "cobalt"},
            "crucible": {"material": "raw_clay", "finish": ["soot"]},
@@ -164,7 +187,7 @@ def materials() -> dict:
         out.update({
             f"{name}_leg": IRON, f"{name}_knee": COPPER,
             f"{name}_boot": {"material": "iron", "finish": ["heat", "soot"]},
-            f"{name}_arm": IRON, f"{name}_elbow": COPPER,
+            f"{name}_arm": IRON, f"{name}_pauldron": COPPER, f"{name}_elbow": COPPER,
             f"{name}_forearm": {"material": "iron", "finish": ["heat"]}, f"{name}_cuff": COPPER,
             f"{name}_tongs": {"material": "iron", "finish": ["heat"]},
             f"{name}_jaw_in": {"material": "iron", "finish": ["heat"]},
@@ -332,17 +355,57 @@ def clips() -> dict:
         "marks": [{"t": 4, "label": "The crucible rings with the reveal scene (beat 4 of B06)"},
                   {"t": 8, "label": "It stands for its name card (beat 8)"},
                   {"t": 12, "label": "Its foot comes down with the scene's step (beat 12)"}]}
-    death = {"length": 2.0, "loop": "hold", "ground": True, "keys": [
+    # Its death is a quench (06 § Its end): the cold takes it rigid, it shudders, sags to its knees, the crucible tips
+    # forward and pours, and it settles over its tongs as the iron dies; the server's deathBeat keeps the steam, the
+    # pour and the last crack on the same clock (FoundryKeeperEntity, deathTicks 60).
+    rigid = pose(arms(-30, 45), jaws(30), torso=[-20, 0, 0], head=[-26, 0, 0], body={"position": [0, 1, 0]})
+    death = {"length": 3.0, "loop": "hold", "ground": True, "keys": [
         key(0.0, None),
-        key(0.3, "out", torso=[-12, 0, 0], head=[-18, 0, 0], **arms(-20, 15)),
-        key(0.9, "in_out", legs(-50, -45), arms(20, 10), torso=[30, 0, 0], head=[10, 0, 0]),
-        key(1.4, "in_cubic", legs(-70, -65), arms(35, 20), jaws(25), torso=[48, 0, 0], head=[40, 0, 0],
-            crucible=[12, 0, 0]),
-        key(2.0, "out", legs(-70, -65), arms(38, 22), jaws(28), torso=[46, 0, 0], head=[42, 0, 0],
-            crucible=[16, 0, 0])],
-        "marks": [{"t": 2.0, "label": "The body is removed (deathTicks 40)", "end": True}]}
+        key(0.2, "out", rigid),
+        *[key(0.3 + 0.1 * i, "in_out", rigid, torso=[-19 + i, 2 * (-1) ** i, (-1) ** i]) for i in range(4)],
+        key(1.1, "in_out", legs(-60, -55), arms(10, 15), torso=[20, 0, 0], head=[10, 0, 0], crucible=[10, 0, 0]),
+        key(1.7, "in_out", legs(-75, -70), arms(28, 20), jaws(20), torso=[36, 0, 0], head=[28, 0, 0],
+            crucible=[46, 0, 0]),
+        key(2.4, "in_cubic", legs(-80, -75), arms(-38, 10), jaws(26), torso=[48, 0, 0], head=[44, 0, 0],
+            crucible=[52, 0, 0]),
+        key(3.0, "out", legs(-80, -75), arms(-36, 10), jaws(28), torso=[50, 0, 0], head=[48, 0, 0],
+            crucible=[54, 0, 0])],
+        "marks": [{"t": 0.05, "label": "Quenched: its iron flares white and the steam bursts (deathBeat 1)"},
+                  {"t": 1.7, "label": "The crucible tips and pours (deathBeat 34)"},
+                  {"t": 3.0, "label": "The shell splits and falls (deathEnd at deathTicks 60)", "end": True}]}
+    # The Crucible Slop, its answer to whoever hugs it inside the clap's arc: it rocks back and jerks the crucible
+    # forward so the iron slops over the rim round its own feet, quick next to the clap's swing.
+    slop = {"length": 1.3, "loop": False, "keys": [
+        key(0.0, None),
+        key(0.45, "in_out", arms(-12, 22), legs(-6, 6, 4), torso=[-12, 0, 0], head=[-6, 0, 0], crucible=[-16, 0, 0],
+            body={"position": [0, -0.5, 0]}),
+        key(0.7, "in_cubic", arms(-20, 26), legs(-8, 6, 4), torso=[16, 0, 0], head=[6, 0, 0], crucible=[30, 0, 0],
+            body={"position": [0, -1.5, 0]}),
+        key(0.8, "out", arms(-18, 24), legs(-8, 6, 4), torso=[14, 0, 0], head=[4, 0, 0], crucible=[38, 0, 0],
+            body={"position": [0, -1.25, 0]}),
+        key(1.3, "in_out")],
+        "marks": [{"t": 0.8, "label": "Iron slops over the rim round its feet: everyone within 2.3 blocks (SLOP_IMPACT 16)",
+                   "ring": [0.0, 2.3]}]}
+    # The Tong Vault, its answer to whoever keeps off: it plants both tongs ahead, vaults on them, raises them in the
+    # air and drives them into the floor where its mark said. The server flies the arc (KeeperVault).
+    vault = {"length": 2.2, "loop": False, "ground": {"on": ["left_leg", "right_leg"]}, "keys": [
+        key(0.0, None),
+        key(0.5, "out", arms(-62, 6), jaws(18), legs(-30, -24), torso=[26, 0, 0], head=[-22, 0, 0],
+            body={"position": [0, -2, 0]}),
+        key(0.6, "in_cubic", arms(28, 8), jaws(6), legs(12, 16), torso=[12, 0, 0], head=[-10, 0, 0]),
+        key(0.95, "out", arms(-150, 8), jaws(30), legs(-45, -35), torso=[-10, 0, 0], head=[-12, 0, 0]),
+        key(1.35, "in_out", arms(-165, 6), jaws(34), legs(-20, -10), torso=[-14, 0, 0], head=[-14, 0, 0]),
+        key(1.5, "in_cubic", arms(-48, 6), jaws(0), legs(-28, 22, 6), torso=[30, 0, 0], head=[-4, 0, 0],
+            body={"position": [0, -2, 0]}),
+        key(1.75, "out", arms(-44, 6), jaws(0), legs(-26, 20, 6), torso=[27, 0, 0], head=[-4, 0, 0],
+            body={"position": [0, -1.5, 0]}),
+        key(2.2, "in_out")],
+        "marks": [{"t": 0.6, "label": "Its feet leave the floor (VAULT_TAKEOFF 12)"},
+                  {"t": 1.5, "label": "It lands, tongs driven into the floor: everyone within 3 blocks (VAULT_LANDS 30)",
+                   "ring": [1.5, 3.0]}]}
     return {"idle": idle, "walk": walk, "tong_clap": tong_clap, "pour": pour, "cast_throw": cast_throw,
-            "flame_arm": flame_arm, "whirligig": whirligig, "quenched": quenched, "blowout": blowout, "stamp": stamp, "summon": summon, "death": death}
+            "flame_arm": flame_arm, "whirligig": whirligig, "quenched": quenched, "blowout": blowout, "stamp": stamp, "summon": summon, "death": death,
+            "slop": slop, "vault": vault}
 
 
 def choreo() -> dict:

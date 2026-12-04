@@ -28,6 +28,10 @@ e enamel 6
 p copper 5
 q copper 4
 r copper 3
+O gold 6
+o gold 5
+a gold 4
+y gold 3
 
 == static 0
 .....c..
@@ -334,3 +338,59 @@ c..n...c
 b......c
 .c....b.
 ..bc.b..
+
+== tell 0
+..oOOo..
+.O.aa.O.
+o......o
+Oa.ee.aO
+Oa.ee.aO
+o......o
+.O.aa.O.
+..oOOo..
+== tell 1
+..aooa..
+.o....o.
+a......a
+oy.OO.yo
+oy.OO.yo
+a......a
+.o....o.
+..aooa..
+== tell 2
+..y.ay..
+.a....a.
+y.......
+a..o...a
+.......y
+y......a
+.a....y.
+..ya.y..
+
+== flash 0
+W..W..W.
+.W.W.W..
+..WWW...
+WWWeWWWW
+..WWW...
+.W.W.W..
+W..W..W.
+...W....
+== flash 1
+c..w..c.
+.w.W.w..
+..wWw...
+cwWeWwcc
+..wWw...
+.w.W.w..
+c..w..c.
+...c....
+== flash 2
+........
+.b.c.b..
+..cwc...
+.cwWwcb.
+..cwc...
+.b.c.b..
+........
+........
