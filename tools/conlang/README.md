@@ -36,6 +36,7 @@ also loads. Grammar is `# key: value` lines:
 | `copula.present/past/future`, `modal.can/must` | words (present may be left out) | eka, eri; pa, tel | vai, vesa; pot, deb |
 | `question` | word and `start`/`end` | ne end | ku start |
 | `article.definite`, `article.indefinite` | a word (placed at `art` in `np`, or beside det) or an ending (on the word that bears the case, before the case) | none | none (`vessan.txt`: -en and ena; `ostrak.txt`: ta, last) |
+| `genders`, `gender.default`, `gender.ending.X`, `gender.CLASS`, `agree`, `gender_on_noun` | the classes; a noun's class from the list (`queen = reine (f)`), an ending rule or the default; the mark agreeing words take; which kinds agree (adj det art num); whether nouns show their own mark. `article.definite.f` gives an article a form per gender | none | none (`lirenna.txt`: m f, -o -a, lo/sa) |
 | `link`, `glide` | sandhi vowels | u, y | none |
 | `base`, `digits`, `places`, `zero`, `join` | numbers in any base | 12, gur mog | 10, dek |
 
@@ -64,6 +65,8 @@ reads words out by rank. A language's grammar is only which weights are written:
   ends a verb group (`vmark`) starts what comes after the verb.
 - Articles (2026-12-04): Vessan (definite ending, indefinite word) 8/8 and Ostrak (article word last, carrying
   the case) 3/3, hand-written lines.
+- Gender (2026-12-04): Lirenna (two genders by list, ending rule and default; adjective and determiner
+  agreement; gendered article words; a predicate adjective agrees with the subject) 9/9 hand-written lines.
 - Spelled-out numbers equal their digits ("one hundred and forty-four" = 144, "two dozen" = 24) for 0-9999 in four
   spellings each: `python3 tools/conlang/tests/test_numbers.py`.
 
@@ -72,6 +75,6 @@ A progress bar on stderr shows compiling (each block) and checking (each line): 
 
 ## Not yet expressible (the switches to add next)
 
-Gender or noun-class agreement, subject-verb agreement, adjective agreement, aspect and evidentials,
+Subject-verb agreement, adjective agreement, aspect and evidentials,
 relative-clause placement, question-word fronting, pro-drop, dual number, and complement clauses ("told him the
 hall would open"). Each is a new spec switch plus the units that read it; [#2154](https://github.com/cybersicilian/exilecraft/issues/2154).

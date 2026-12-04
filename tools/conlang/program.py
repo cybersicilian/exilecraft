@@ -72,7 +72,9 @@ def layout(V: Vocab) -> Layout:
                     ("head_oh", P), ("ofb_oh", P), ("prevpos", P), ("p_ofb", P), ("hm_oh", P), ("hd_oh", P), ("hA_oh", P), ("hN_oh", P), ("hR_oh", P),
                     ("anchor", P),
                     ("sub", len(slots_of(V.spec))), ("root", len(V.roots)), ("o_deriv", len(DERIVS)),
-                    ("o_tense", len(TENSES)), ("o_case", C), ("o_def", len(DEFS)), ("key", key_size(V.spec)),
+                    ("o_tense", len(TENSES)), ("o_case", C), ("o_def", len(DEFS)),
+                    ("gnd", len(V.spec.gender_classes())), ("mgnd", len(V.spec.gender_classes())),
+                    ("sgnd", len(V.spec.gender_classes())), ("o_gen", len(V.spec.gender_classes())), ("o_agr", 1), ("key", key_size(V.spec)),
                     ("rank_oh", P), ("rank_e", P), ("outpos", P)):
         L.add(name, n)
     return L
@@ -97,6 +99,8 @@ def embed(L: Layout, V: Vocab, toks: list[Token]) -> np.ndarray:
             x[i, L.i(f)] = 1
         for f in t.morph:
             x[i, L.i("m_" + f)] = 1
+        if t.gender != "none":
+            x[i, L.i("gnd", V.spec.gender_classes().index(t.gender))] = 1
         if "synth" in t.lex:
             x[i, L.i("synth")] = 1
     return x
@@ -266,6 +270,11 @@ def block_e(L: Layout, V: Vocab) -> Block:
     heads.append(HeadBuilder(L, "clause_subject").bilinear("clause_r", "clause_r", np.eye(P) * B)
                  .bilinear("pos_oh", "pos_oh", table("before")).const("R_n", B).const("bos", 1.5 * B)
                  .route("R_n", "c_subj").build())
+    heads.append(HeadBuilder(L, "phrase_gender").bilinear("head_oh", "pos_oh", np.eye(P) * B)
+                 .const("bos", 0.5 * B).route("gnd", "mgnd").build())  # each modifier reads its noun's gender
+    heads.append(HeadBuilder(L, "subject_gender").bilinear("clause_r", "clause_r", np.eye(P) * B)
+                 .bilinear("pos_oh", "pos_oh", table("before")).const("R_n", B).const("bos", 1.5 * B)
+                 .slope(-SLOPE).route("gnd", "sgnd").build())  # the clause's earliest noun
     heads.append(HeadBuilder(L, "question").const("q", B).const("bos", 0.5 * B).route("q", "c_q").build())
     return Block("E", heads, decide(L, V))
 

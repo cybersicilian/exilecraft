@@ -54,7 +54,8 @@ class Vocab:
             rr[(p, "punct")] = p
         g = s.g
         extra = {g["copula"].get(k, "") for k in ("present", "past", "future")} | set(g["modals"].values())
-        extra |= {s.article(k)[1] for k in ("definite", "indefinite") if s.article(k)[0] == "word"}
+        extra |= {s.article(k, c)[1] for k in ("definite", "indefinite") for c in [""] + s.g["gender"]["classes"]
+                  if s.article(k, c)[0] == "word"}
         roots = [""] + sorted((set(rr.values()) | extra) - {""})
         return cls(s, sorted(english), roots, rr, s.cases())
 
@@ -68,6 +69,7 @@ class Token:
     case_of: str = "none"      # the case a case-preposition gives
     slot: int = -1
     slot_text: str = ""
+    gender: str = "none"       # a noun's or pronoun's gender class
 
 
 def sentences(V: Vocab, text: str) -> list[list[Token]]:
@@ -155,6 +157,9 @@ def _sentence(V: Vocab, sent: str, names: list[str]) -> list[Token]:
             else:
                 t.slot_text = W.coin(s, w.lemma or w.low)
         toks.append(t)
+        if lx & {"can_noun", "pron", "name", "slotword"}:  # what could head a phrase carries its gender
+            word = t.slot_text or s.lex("nouns").get(t.lemma, "") or s.lex("pronouns").get(low, "")
+            t.gender = s.gender_of(t.lemma if "pron" not in lx else low, word)
     if not toks[-1].lex & {"close"}:  # an unmarked end still closes the clause, but says nothing
         toks.append(Token(Word(".", ".", ".", {"punct"}), ".", {"close", "synth"}))
     if len(toks) > P:

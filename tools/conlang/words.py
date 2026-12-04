@@ -42,19 +42,22 @@ TENSE_AFFIX = {"past": "past", "fut": "future", "imp": "imperative"}
 
 
 def inflect(s: Spec, root: str, *, neg: bool, pl: bool, deriv: str, tense: str, case: str,
-            gloss: str, definite: str = "none") -> list[tuple[str, str]]:
+            gloss: str, definite: str = "none", gender: str = "none", agree: bool = False) -> list[tuple[str, str]]:
     """A root and its endings, in a fixed order: (not) stem, plural, derivation, tense, article, case. Particles
     become words of their own; the gloss rides on the stem's word. definite: none, def or indef (an article that is
-    an ending; an article that is a word comes as its own root)."""
+    an ending; an article that is a word comes as its own root). gender: the phrase's gender class, which picks a
+    gendered article ending; agree: also add that gender's mark (gender.f), right after the stem."""
     a = s.g["affixes"]
     before: list[tuple[str, str]] = []
     after: list[tuple[str, str]] = []
     text, gl = root, gloss
-    steps = [(neg, a.get("negative", ""), "NEG"), (pl, a.get("plural", ""), "PL"),
+    marks = s.g["gender"]["marks"]
+    art = s.article({"def": "definite", "indef": "indefinite"}.get(definite, "definite"), "" if gender == "none" else gender)
+    steps = [(neg, a.get("negative", ""), "NEG"), (agree and gender in marks, marks.get(gender, ""), gender.upper()),
+             (pl, a.get("plural", ""), "PL"),
              (deriv in DERIV_AFFIX, a.get(DERIV_AFFIX.get(deriv, ""), ""), deriv.upper()),
              (tense in TENSE_AFFIX, a.get(TENSE_AFFIX.get(tense, ""), ""), tense.upper()),
-             (definite != "none", s.g["article"].get({"def": "definite", "indef": "indefinite"}.get(definite, ""), ""),
-              definite.upper()),
+             (definite != "none" and art[0] == "affix", art[1], definite.upper()),
              (case != "none", s.g["cases"].get(case, ""), case.upper())]
     for on, affix, tag in steps:
         if not on or not affix:

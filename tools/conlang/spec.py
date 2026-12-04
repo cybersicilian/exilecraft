@@ -46,6 +46,8 @@ DEFAULT_GRAMMAR = {
     "roles": {"object": "acc", "possessor": "gen", "time": "loc", "recipient": "all"},
     "copula": {"present": "", "past": "", "future": ""}, "modals": {}, "question": {"word": "", "at": "end"},
     "article": {"definite": "", "indefinite": ""},
+    "gender": {"classes": [], "default": "", "marks": {}, "endings": {}, "agree": ["adj", "det", "art"],
+               "on_noun": False},
     "sandhi": {"link": "", "glide": ""}, "numbers": {"base": 10, "digits": [], "places": [], "zero": "", "join": " "},
 }
 DEFAULT_SOUNDS = {"onsets": {"k": 3, "t": 3, "r": 3, "n": 3, "m": 2, "s": 2, "l": 2, "d": 2, "v": 1, "th": 1},
@@ -74,6 +76,7 @@ class Spec:
     coined: dict[str, str] = field(default_factory=dict)
     examples: list[dict[str, str]] = field(default_factory=list)
     seed: str = ""
+    genders: dict[str, str] = field(default_factory=dict)   # english lemma -> gender class, where the list says
 
     def __post_init__(self):
         g = json.loads(json.dumps(DEFAULT_GRAMMAR))
@@ -98,7 +101,7 @@ class Spec:
     @classmethod
     def from_json(cls, d: dict) -> "Spec":
         return cls(d["name"], d.get("grammar", {}), d.get("lexicon", {}), d.get("sounds"), d.get("names", {}),
-                   d.get("coined", {}), d.get("examples", []), d.get("seed", ""))
+                   d.get("coined", {}), d.get("examples", []), d.get("seed", ""), d.get("genders", {}))
 
     @classmethod
     def from_csv(cls, text: str, name: str) -> "Spec":
@@ -114,6 +117,7 @@ class Spec:
         lex: dict[str, dict[str, str]] = {}
         names: dict[str, str] = {}
         examples: list[dict[str, str]] = []
+        genders: dict[str, str] = {}
         section = ""
         for raw in text.splitlines():
             line = raw.strip()
@@ -143,13 +147,19 @@ class Spec:
             if section == "names":
                 names[eng] = rest
                 continue
-            m = re.match(r"(.*?)\s*(?:\((\w+)\))?\s*$", rest)
-            _add(lex, eng, m.group(1), m.group(2) or section)
-        return cls(name, grammar, lex, names=names, examples=examples)
+            m = re.match(r"(.*?)\s*(?:\(([\w ,]+)\))?\s*$", rest)
+            tags = [t for t in re.split(r"[ ,]+", m.group(2) or "") if t]
+            pos = next((t for t in tags if t.lower() in POS_SECTION or t.lower() in SECTIONS), section)
+            for t in tags:  # anything else in the brackets is the word's gender: "queen = reine (f)"
+                if t.lower() not in POS_SECTION and t.lower() not in SECTIONS:
+                    genders[eng.lower()] = t
+            _add(lex, eng, m.group(1), pos)
+        return cls(name, grammar, lex, names=names, examples=examples, genders=genders)
 
     def to_json(self) -> dict:
         return {"name": self.name, "seed": self.seed, "grammar": self.grammar, "sounds": self.sounds,
-                "lexicon": self.lexicon, "names": self.names, "coined": self.coined, "examples": self.examples}
+                "lexicon": self.lexicon, "names": self.names, "coined": self.coined, "examples": self.examples,
+                "genders": self.genders}
 
     def save(self, path: Path) -> None:
         path.write_text(json.dumps(self.to_json(), indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -176,10 +186,11 @@ class Spec:
             section = "prepositions"
         return lemma in self.lex(section)
 
-    def article(self, kind: str) -> tuple[str, str]:
+    def article(self, kind: str, gender: str = "") -> tuple[str, str]:
         """("word", w) for an article said as its own word, ("affix", a) for one joined to the phrase, ("", "")
-        for none. kind: definite or indefinite."""
-        v = self.g["article"].get(kind, "")
+        for none. kind: definite or indefinite; a gender picks its own form (article.definite.f) when there is one."""
+        v = self.g["article"].get(f"{kind}.{gender}", "") if gender else ""
+        v = v or self.g["article"].get(kind, "")
         if not v:
             return "", ""
         return ("affix", v) if re.fullmatch(r"-\S+|\S+-|\+\S+|\S+\+", v) else ("word", v)
@@ -193,6 +204,23 @@ class Spec:
         d, n = np_.index("det"), np_.index("N")
         np_.insert(d if d < n else d + 1, "art")
         return np_
+
+    def gender_classes(self) -> list[str]:
+        """Gender one-hot: 'none' first, then the classes."""
+        return ["none"] + list(self.g["gender"]["classes"])
+
+    def gender_of(self, lemma: str, word: str = "") -> str:
+        """A noun's (or pronoun's) gender: the list's, else by the word's ending, else the default; 'none' in a
+        language without genders."""
+        gd = self.g["gender"]
+        if not gd["classes"]:
+            return "none"
+        if lemma in self.genders:
+            return self.genders[lemma]
+        for end, cls in sorted(gd["endings"].items(), key=lambda kv: -len(kv[0])):
+            if word and word.endswith(end):
+                return cls
+        return gd["default"] or "none"
 
     def cases(self) -> list[str]:
         """Case names in a fixed order, 'none' first: the network's case one-hot."""
@@ -224,6 +252,25 @@ def _add(lex: dict[str, dict[str, str]], eng: str, word: str, pos: str) -> None:
 
 def _header(g: dict, key: str, val: str) -> None:
     lists = {"np", "verb_group", "digits", "places"}
+    gd = g.setdefault("gender", {})
+    if key == "genders":
+        gd["classes"] = val.split()
+        return
+    if key == "agree":
+        gd["agree"] = val.split()
+        return
+    if key == "gender_on_noun":
+        gd["on_noun"] = val.lower() in ("yes", "true", "1")
+        return
+    if key.startswith("gender."):
+        sub = key.split(".", 1)[1]
+        if sub == "default":
+            gd["default"] = val
+        elif sub.startswith("ending."):
+            gd.setdefault("endings", {})[sub.split(".", 1)[1]] = val
+        else:
+            gd.setdefault("marks", {})[sub] = val
+        return
     if key in ("order", "adposition", "case_on"):
         g[key] = val.replace(" ", "") if key == "order" else val
     elif key in lists:
@@ -254,8 +301,23 @@ def validate(s: Spec) -> None:
         raise ValueError(f"order must use S, V, O and X once each, not {g['order']!r}")
     if sorted(p for p in g["np"] if p != "art") != sorted(NP_PARTS) or g["np"].count("art") > 1:
         raise ValueError(f"np must order {' '.join(NP_PARTS)} (and art, if you like), each once: {g['np']}")
+    nb = g["numbers"]
+    if nb.get("digits") and len(nb["digits"]) != nb.get("base", 10):
+        raise ValueError(f"digits: base {nb.get('base', 10)} needs {nb.get('base', 10)} digits (zero first, _ for "
+                         f"none), not {len(nb['digits'])}")
+    gd = g["gender"]
+    classes = gd["classes"]
+    for name, cls in [("default", gd["default"])] + [(f"ending.{e}", c) for e, c in gd["endings"].items()] + \
+            [(f"gender of {w}", c) for w, c in s.genders.items()]:
+        if cls and cls not in classes:
+            raise ValueError(f"{name}: {cls!r} is not one of the genders ({' '.join(classes) or 'none declared'})")
+    for cls, v in gd["marks"].items():
+        if cls not in classes or (v and not re.fullmatch(r"-\S+|\S+-|\+\S+|\S+\+", v)):
+            raise ValueError(f"gender.{cls}: {v!r} (a declared gender, marked as -x, x-, +x or x+)")
+    if any(a not in ("adj", "det", "art", "num") for a in gd["agree"]):
+        raise ValueError(f"agree lists adj, det, art, num: {gd['agree']}")
     for k, v in g["article"].items():
-        if k not in ARTICLES or (v and not re.fullmatch(r"[^\s+-]+|-\S+|\S+-|\+\S+|\S+\+", v)):
+        if k.split(".")[0] not in ARTICLES or (k.count(".") and k.split(".", 1)[1] not in classes) or (v and not re.fullmatch(r"[^\s+-]+|-\S+|\S+-|\+\S+|\S+\+", v)):
             raise ValueError(f"article.{k}: {v!r} (a word, or an ending as -x, x-, +x, x+)")
     if g["adposition"] not in ("pre", "post") or g["case_on"] not in ("phrase_end", "head"):
         raise ValueError("adposition is pre or post; case_on is phrase_end or head")
