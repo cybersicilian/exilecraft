@@ -1,0 +1,71 @@
+# name: Tazhri
+# A demo language, as unlike Urun as the switches allow: verb first, prepositions, case on the noun,
+# tense and negation as separate particles before the verb, a question particle up front.
+# order: VSOX
+# np: det num N adj owner of
+# adposition: pre
+# case_on: head
+# verb_group: mod cop V
+# plural_with_count: yes
+# plural: -en
+# past: ta+
+# future: sa+
+# negative: na+
+# case.gen: -i
+# role.possessor: gen
+# copula.past: vai
+# copula.future: vesa
+# modal.can: pot
+# modal.must: deb
+# question: ku start
+# base: 10
+# digits: _ un du tri kar pen sez sep ok nov
+# places: dek
+# zero: nul
+# join: _
+[nouns]
+king = rhun
+hall = dovar
+stone = kel
+oak = tirr
+road = sar
+[verbs]
+build = mak
+see = ved
+plant = sol
+keep = haz
+stand = ost
+[adjectives]
+old = ath
+great = mor
+dark = nuv
+[pronouns]
+he = on
+him = on
+his = ona
+they = ir
+them = ir
+we = ma
+[determiners]
+many = bor
+all = kul
+[conjunctions]
+and = e
+but = ba
+[prepositions]
+of = @gen
+in = ni
+under = sub
+beside = par
+to = ad
+[examples]
+The king built the hall. => Ta mak rhun dovar.
+The old king built a great hall of stone. => Ta mak rhun ath dovar mor keli.
+He planted the oak beside the road. => Ta sol on tirr par sar.
+They will not keep the hall. => Sa na haz ir dovar.
+Many kings saw the hall. => Ta ved bor rhunen dovar.
+Did the king see the stone? => Ku ta ved rhun kel?
+The king was in the hall. => Vai rhun ni dovar.
+Two kings built the hall. => Ta mak du rhunen dovar.
+The hall of the king stands beside the road. => Ost dovar rhuni par sar.
+We kept his oak. => Ta haz ma tirr ona.

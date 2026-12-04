@@ -1,0 +1,289 @@
+"""A language, as data: its grammar choices, endings, numbers, sounds and words. Everything the compiler needs to
+write a translator's weights comes from here; nothing about any one language is in the code.
+
+Two ways in:
+  - JSON (the canonical form; `Spec.save` writes it), and
+  - a vocabulary list, one word a line, which is what a person writes:
+
+        # name: Brennic
+        # order: SVO                 (S subject, V verb, O object, X places and adverbs)
+        # np: det num adj N of       (of owner num N adj det, in the order said)
+        # plural: -en                (-x suffix, x- prefix, +x particle after, x+ particle before)
+        # case.acc: -t
+        oak = dru (noun)
+        [verbs]
+        plant = sev
+        [prepositions]
+        in = @loc                    (@case: the preposition becomes that case's ending)
+        under = sab
+
+Anything left out gets a plain default (no ending, no case) and is listed by `needs()`, so it can be asked for."""
+from __future__ import annotations
+
+import csv
+import io
+import json
+import re
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from english import CLOSED
+
+SECTIONS = ("nouns", "verbs", "adjectives", "adverbs", "pronouns", "determiners", "conjunctions", "prepositions")
+POS_SECTION = {"noun": "nouns", "n": "nouns", "verb": "verbs", "v": "verbs", "adj": "adjectives", "a": "adjectives",
+               "adjective": "adjectives", "adv": "adverbs", "adverb": "adverbs", "pron": "pronouns",
+               "pronoun": "pronouns", "det": "determiners", "determiner": "determiners", "conj": "conjunctions",
+               "conjunction": "conjunctions", "prep": "prepositions", "preposition": "prepositions",
+               "adp": "prepositions", "postposition": "prepositions"}
+AFFIXES = ("plural", "past", "future", "imperative", "participle", "gerund", "comparative", "superlative", "adverb",
+           "ordinal", "negative")
+NP_PARTS = ("of", "owner", "num", "N", "adj", "det")
+ROLES = ("object", "possessor", "time", "recipient")
+DEFAULT_GRAMMAR = {
+    "order": "SVOX", "np": ["det", "owner", "num", "adj", "N", "of"], "adposition": "pre", "case_on": "phrase_end",
+    "verb_group": ["mod", "cop", "V"], "plural_with_count": True, "affixes": {}, "cases": {},
+    "roles": {"object": "acc", "possessor": "gen", "time": "loc", "recipient": "all"},
+    "copula": {"present": "", "past": "", "future": ""}, "modals": {}, "question": {"word": "", "at": "end"},
+    "sandhi": {"link": "", "glide": ""}, "numbers": {"base": 10, "digits": [], "places": [], "zero": "", "join": " "},
+}
+DEFAULT_SOUNDS = {"onsets": {"k": 3, "t": 3, "r": 3, "n": 3, "m": 2, "s": 2, "l": 2, "d": 2, "v": 1, "th": 1},
+                  "nuclei": {"a": 4, "e": 3, "i": 2, "o": 3, "u": 2}, "codas": {"n": 3, "r": 2, "l": 2, "s": 1, "th": 1},
+                  "onset_chance": 0.8, "coda_chance": 0.3, "final_coda_chance": 0.5}
+VOWELS = set("aeiouy")
+# The words a translator leans on most: asked for first. Closed classes come from english.CLOSED.
+CORE = {
+    "nouns": ["person", "man", "woman", "child", "name", "god", "king", "house", "road", "water", "fire", "stone",
+              "tree", "wood", "earth", "sky", "sun", "moon", "star", "day", "night", "year", "hand", "eye", "head",
+              "heart", "blood", "bone", "word", "door", "hall", "city", "war", "death", "life", "gold", "iron"],
+    "verbs": ["be", "have", "go", "come", "see", "know", "say", "make", "give", "take", "build", "die", "live",
+              "fight", "kill", "find", "hold", "keep", "speak", "fall", "rise", "sleep", "eat", "drink", "write"],
+    "adjectives": ["good", "bad", "old", "new", "great", "small", "long", "dark", "bright", "cold", "hot", "deep",
+                   "high", "first", "last", "true", "dead", "holy"],
+}
+
+
+@dataclass
+class Spec:
+    name: str
+    grammar: dict
+    lexicon: dict[str, dict[str, str]]
+    sounds: dict | None = None
+    names: dict[str, str] = field(default_factory=dict)
+    coined: dict[str, str] = field(default_factory=dict)
+    examples: list[dict[str, str]] = field(default_factory=list)
+    seed: str = ""
+
+    def __post_init__(self):
+        g = json.loads(json.dumps(DEFAULT_GRAMMAR))
+        for k, v in self.grammar.items():
+            g[k] = {**g[k], **v} if isinstance(g.get(k), dict) and isinstance(v, dict) else v
+        self.grammar = g
+        for s in SECTIONS:
+            self.lexicon.setdefault(s, {})
+        self.seed = self.seed or self.name.lower()
+        validate(self)
+
+    # --- reading -----------------------------------------------------------------------------------------------
+    @classmethod
+    def load(cls, path: Path) -> "Spec":
+        text = path.read_text(encoding="utf-8")
+        if path.suffix == ".json":
+            return cls.from_json(json.loads(text))
+        if path.suffix == ".csv":
+            return cls.from_csv(text, path.stem)
+        return cls.from_list(text, path.stem)
+
+    @classmethod
+    def from_json(cls, d: dict) -> "Spec":
+        return cls(d["name"], d.get("grammar", {}), d.get("lexicon", {}), d.get("sounds"), d.get("names", {}),
+                   d.get("coined", {}), d.get("examples", []), d.get("seed", ""))
+
+    @classmethod
+    def from_csv(cls, text: str, name: str) -> "Spec":
+        lex: dict[str, dict[str, str]] = {}
+        for row in csv.reader(io.StringIO(text)):
+            if len(row) >= 2 and row[0].strip() and not row[0].startswith("#") and row[0].lower() != "english":
+                _add(lex, row[0], row[1], row[2] if len(row) > 2 else "")
+        return cls(name, {}, lex)
+
+    @classmethod
+    def from_list(cls, text: str, name: str) -> "Spec":
+        grammar: dict = {}
+        lex: dict[str, dict[str, str]] = {}
+        names: dict[str, str] = {}
+        examples: list[dict[str, str]] = []
+        section = ""
+        for raw in text.splitlines():
+            line = raw.strip()
+            if not line:
+                continue
+            m = re.match(r"#\s*([\w.]+)\s*:\s*(.*)$", line)
+            if m:
+                key, val = m.group(1).lower(), m.group(2).split("(")[0].strip()
+                if key == "name":
+                    name = val
+                else:
+                    _header(grammar, key, val)
+                continue
+            if line.startswith("#"):
+                continue
+            m = re.match(r"\[(\w+)\]$", line)
+            if m:
+                section = m.group(1).lower()
+                continue
+            if section == "examples" and "=>" in line:
+                en, out = line.split("=>", 1)
+                examples.append({"en": en.strip(), "out": out.strip()})
+                continue
+            if "=" not in line:
+                continue
+            eng, rest = (x.strip() for x in line.split("=", 1))
+            if section == "names":
+                names[eng] = rest
+                continue
+            m = re.match(r"(.*?)\s*(?:\((\w+)\))?\s*$", rest)
+            _add(lex, eng, m.group(1), m.group(2) or section)
+        return cls(name, grammar, lex, names=names, examples=examples)
+
+    def to_json(self) -> dict:
+        return {"name": self.name, "seed": self.seed, "grammar": self.grammar, "sounds": self.sounds,
+                "lexicon": self.lexicon, "names": self.names, "coined": self.coined, "examples": self.examples}
+
+    def save(self, path: Path) -> None:
+        path.write_text(json.dumps(self.to_json(), indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    # --- lookups -----------------------------------------------------------------------------------------------
+    @property
+    def g(self) -> dict:
+        return self.grammar
+
+    def lex(self, section: str) -> dict[str, str]:
+        return self.lexicon.get(section, {})
+
+    def prep_case(self, prep: str) -> str | None:
+        v = self.lex("prepositions").get(prep, "")
+        return v[1:] if v.startswith("@") else None
+
+    def prep_word(self, prep: str) -> str | None:
+        v = self.lex("prepositions").get(prep, "")
+        return v if v and not v.startswith("@") else None
+
+    def known(self, section: str, lemma: str) -> bool:
+        """For the English analyser: is this lemma a word of that class (the language's own or English's)."""
+        if section == "adpositions":
+            section = "prepositions"
+        return lemma in self.lex(section)
+
+    def cases(self) -> list[str]:
+        """Case names in a fixed order, 'none' first: the network's case one-hot."""
+        return ["none"] + sorted(self.g["cases"])
+
+    def role(self, role: str) -> str:
+        c = self.g["roles"].get(role, "")
+        return c if c in self.g["cases"] else "none"
+
+    def all_words(self) -> set[str]:
+        out = set(self.coined.values())
+        for sec in self.lexicon.values():
+            out.update(v for v in sec.values() if not v.startswith("@"))
+        return out
+
+
+def _add(lex: dict[str, dict[str, str]], eng: str, word: str, pos: str) -> None:
+    from english import guess_pos
+    eng, word, pos = eng.strip().lower(), word.strip(), pos.strip().lower()
+    if not eng or not word:
+        return
+    sec = POS_SECTION.get(pos) or (pos if pos in SECTIONS else "")
+    if not sec:
+        sec = next((s for s, c in (("pronouns", CLOSED["pronouns"]), ("determiners", CLOSED["determiners"]),
+                                   ("prepositions", CLOSED["adpositions"]), ("conjunctions", CLOSED["conjunctions"]),
+                                   ("adverbs", CLOSED["adverbs"])) if eng in c), POS_SECTION[guess_pos(eng)])
+    lex.setdefault(sec, {})[eng] = word
+
+
+def _header(g: dict, key: str, val: str) -> None:
+    lists = {"np", "verb_group", "digits", "places"}
+    if key in ("order", "adposition", "case_on"):
+        g[key] = val.replace(" ", "") if key == "order" else val
+    elif key in lists:
+        g.setdefault("numbers", {}) if key in ("digits", "places") else None
+        target = g["numbers"] if key in ("digits", "places") else g
+        target[key] = [("" if x == "_" else x) for x in val.split()]
+    elif key == "plural_with_count":
+        g[key] = val.lower() in ("yes", "true", "1")
+    elif key in AFFIXES:
+        g.setdefault("affixes", {})[key] = val
+    elif key in ("base", "zero", "join"):
+        g.setdefault("numbers", {})[key] = int(val) if key == "base" else ("" if val == "_" else val)
+    elif key in ("link", "glide"):
+        g.setdefault("sandhi", {})[key] = val
+    elif key == "question":
+        g["question"] = {"word": val.split()[0], "at": val.split()[1] if len(val.split()) > 1 else "end"}
+    elif "." in key:
+        group, sub = key.split(".", 1)
+        group = {"case": "cases", "role": "roles", "modal": "modals"}.get(group, group)
+        g.setdefault(group, {})[sub] = val
+    else:
+        raise ValueError(f"unknown grammar line: # {key}: {val}")
+
+
+def validate(s: Spec) -> None:
+    g = s.g
+    if sorted(g["order"]) != sorted("SVOX"):
+        raise ValueError(f"order must use S, V, O and X once each, not {g['order']!r}")
+    if sorted(g["np"]) != sorted(NP_PARTS):
+        raise ValueError(f"np must order {' '.join(NP_PARTS)}, each once: {g['np']}")
+    if g["adposition"] not in ("pre", "post") or g["case_on"] not in ("phrase_end", "head"):
+        raise ValueError("adposition is pre or post; case_on is phrase_end or head")
+    if sorted(g["verb_group"]) != ["V", "cop", "mod"]:
+        raise ValueError("verb_group orders V, cop and mod")
+    for k, v in list(g["affixes"].items()) + list(g["cases"].items()):
+        if v and not re.fullmatch(r"-\S+|\S+-|\+\S+|\S+\+", v):
+            raise ValueError(f"{k}: write an ending as -x, a prefix as x-, a particle as +x (after) or x+ (before)")
+    for prep, v in s.lex("prepositions").items():
+        if v.startswith("@") and v[1:] not in g["cases"]:
+            raise ValueError(f"{prep} = {v}: no case called {v[1:]!r} (add # case.{v[1:]}: -x)")
+
+
+def needs(s: Spec, text: str = "", core: bool = True) -> list[tuple[str, list[str]]]:
+    """What the language still lacks, most useful first: grammar, the closed classes every sentence uses, then
+    core words and the words of `text`. Each item: (group, [english words or grammar keys])."""
+    from english import TOKEN, classify, join_numbers
+    out: list[tuple[str, list[str]]] = []
+    g = s.g
+    gram = [a for a in ("plural", "past", "future", "negative") if not g["affixes"].get(a)]
+    gram += [f"copula.{k}" for k in ("past", "future") if not g["copula"].get(k)]
+    gram += [f"modal.{k}" for k in ("can", "must") if not g["modals"].get(k)]
+    if not g["numbers"].get("digits"):
+        gram.append("digits")
+    if gram:
+        out.append(("grammar", gram))
+    for sec, words in (("pronouns", ["i", "me", "my", "we", "us", "our", "you", "your", "he", "him", "his", "she",
+                                     "her", "it", "its", "they", "them", "their", "this", "that", "these", "those",
+                                     "who", "what"]),
+                       ("determiners", ["all", "every", "each", "many", "some", "no", "other"]),
+                       ("conjunctions", ["and", "but", "or", "if", "when", "because", "so", "until", "that"]),
+                       ("prepositions", ["of", "in", "at", "on", "to", "into", "from", "with", "by", "for", "under",
+                                         "over", "beside", "before", "after", "through", "near", "beyond"])):
+        missing = [w for w in words if w not in s.lex(sec)]
+        if missing:
+            out.append((sec, missing))
+    if text:
+        seen: list[str] = []
+        for sent in re.split(r"(?<=[.!?;:])\s+|\n+", text):
+            raw = TOKEN.findall(sent)
+            ws = join_numbers([classify(t, i == 0, s.known) for i, t in enumerate(raw) if re.match(r"[A-Za-z]", t)])
+            for w in ws:
+                if w.pos & {"name", "num", "art", "aux"} or w.low in s.names:
+                    continue
+                if not any(w.lemma in s.lex(sec) for sec in SECTIONS) and w.lemma not in seen:
+                    seen.append(w.lemma)
+        if seen:
+            out.append(("words in the text", seen))
+    if core:
+        for sec, words in CORE.items():
+            missing = [w for w in words if w not in s.lex(sec) and w not in ("be", "have")]
+            if missing:
+                out.append((f"core {sec}", missing))
+    return out

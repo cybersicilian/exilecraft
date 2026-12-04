@@ -1,0 +1,218 @@
+"""Word order, written as weights: each said word gets a sort key, block F ranks the keys, and the decoder reads the
+words out by rank. The language's order is entirely in how keys are numbered.
+
+A key is one-hot over (zone, anchor, slot), numbered in sort order:
+  zone    the clause's opening conjunction first, then S, X, O and V in the spec's `order`, then the end mark;
+  anchor  the word's own position, or for a modifier its noun's, or for a word under "of" the owner's noun;
+  slot    its place in the noun phrase, from the spec's `np` template (the of-phrase as a band holding a whole inner
+          phrase, adjectives as four places so they keep their English order, the adposition at the front or back);
+          in the V zone, the verb group's order (`verb_group`): verbs on their own positions, the copula marker and
+          modal before every verb (anchor 0) or after them all (the last anchor).
+Urun (order SXOV, np: of owner num N adj det, post) reads "the two old frames of the bells under the oak" as
+bells-GEN two frames old, oak under."""
+from __future__ import annotations
+
+from functools import lru_cache
+
+import numpy as np
+
+from nn import DT, Block, Head, HeadBuilder, Layout, Logic, MLP
+from spec import Spec
+from tokens import DERIVS, P, TENSES, Vocab
+
+B = 2000.0
+ADJ = ["adj4", "adj3", "adj2", "adj1"]  # farthest from the noun first: English order kept
+Z_V = ("R_v", "bemark", "can", "must")
+
+
+def np_slots(s: Spec) -> list[str]:
+    g = s.g
+    inner: list[str] = []
+    for t in g["np"]:
+        if t != "of":
+            inner += ["in:" + a for a in ADJ] if t == "adj" else ["in:" + t]
+    inner = (["in:adp"] + inner) if g["adposition"] == "pre" else (inner + ["in:adp"])
+    out: list[str] = []
+    for t in g["np"]:
+        if t == "of":
+            out += (["ofw"] + inner) if g["adposition"] == "pre" else (inner + ["ofw"])
+        else:
+            out += ADJ if t == "adj" else [t]
+    return (["adp"] + out) if g["adposition"] == "pre" else (out + ["adp"])
+
+
+def slots_of(s: Spec) -> list[str]:
+    return np_slots(s) + ["V", "cop", "mod"]
+
+
+def zones_of(s: Spec) -> list[str]:
+    return ["conj"] + list(s.g["order"]) + ["end"]
+
+
+@lru_cache(maxsize=8)
+def _keys(order: str, np_: tuple, adp: str, vg: tuple) -> tuple[dict, int]:
+    s = Spec("k", {"order": order, "np": list(np_), "adposition": adp, "verb_group": list(vg)}, {})
+    sl = slots_of(s)
+    npl = np_slots(s)
+    idx: dict[tuple[str, int, str], int] = {}
+    for z in zones_of(s):
+        names = {"conj": ["N"], "end": ["N"], "V": list(vg)}.get(z, npl)
+        anchors = [P - 1] if z == "end" else range(P)
+        for a in anchors:
+            for n in names:
+                assert n in sl
+                idx[(z, a, n)] = len(idx)
+    return idx, len(idx)
+
+
+def key_table(s: Spec) -> dict[tuple[str, int, str], int]:
+    g = s.g
+    return _keys(g["order"], tuple(g["np"]), g["adposition"], tuple(g["verb_group"]))[0]
+
+
+def key_size(s: Spec) -> int:
+    return len(key_table(s))
+
+
+def build_order(L: Layout, V: Vocab) -> list[MLP]:
+    s, g = V.spec, V.spec.g
+    rix = {r: i for i, r in enumerate(V.roots)}
+    C = V.cases.index
+    s3 = Logic(L)  # zones, what is said, tense, case, the copula's and modals' words
+    notv = [("!", f) for f in Z_V + ("close",)]
+    for f in Z_V:
+        s3.term([(f,)], ("z_V", 0, 1))
+    s3.term([("close",)], ("z_end", 0, 1))
+    s3.term([("open",)] + notv, ("z_conj", 0, 1))
+    s3.term([("!", "open"), ("!", "postv")] + notv, ("z_S", 0, 1))
+    late = [("!", "open"), ("postv",)] + notv
+    s3.term(late + [("z_pp",), ("!", "R_adv"), ("!", "R_ger")], ("z_X", 0, 1))
+    s3.term(late + [("R_adv",)], ("z_X", 0, 1))
+    s3.term(late + [("R_ger",)], ("z_X", 0, 1))
+    s3.term(late + [("postp_tok",), ("!", "z_pp"), ("!", "R_adv"), ("!", "R_ger")], ("z_X", 0, 1))
+    s3.term(late + [("!", "z_pp"), ("!", "R_adv"), ("!", "postp_tok"), ("!", "R_ger")], ("z_O", 0, 1))
+    s3.term([("!", "modh"), ("!", "inof"), ("!", "date"), ("!", "ofword")] + notv, ("plain", 0, 1))
+    s3.term([("!", "modh"), ("inof",), ("!", "R_n"), ("!", "date"), ("!", "ofword")] + notv, ("plain", 0, 1))
+    said = ["R_n", "R_ger", "date", "R_adj", "m_det", "m_num", "own", "R_v", "postp_tok", "conjw", "R_adv", "bemark",
+            "rd_punct", "ofword"] + [m for m in ("can", "must") if g["modals"].get(m)]
+    s3.term([], ("emitted", 0, 1))
+    s3.term([("!", f) for f in said], ("emitted", 0, -1))
+    T = TENSES.index
+    base = [("R_v",), ("!", "passive"), ("!", "imp")]
+    s3.term([("imp",)], ("o_tense", T("imp"), 1))
+    s3.term(base + [("cPAST",)], ("o_tense", T("past"), 1))
+    s3.term(base + [("!", "cPAST"), ("m_past",), ("!", "cBE"), ("!", "cHAVE"), ("!", "cFUT")], ("o_tense", T("past"), 1))
+    s3.term(base + [("!", "cPAST"), ("cHAVE",), ("m_part",)], ("o_tense", T("past"), 1))
+    s3.term(base + [("!", "cPAST"), ("cFUT",), ("!", "cHAVE")], ("o_tense", T("fut"), 1))
+    s3.term(base + [("!", "cPAST"), ("cFUT",), ("cHAVE",), ("!", "m_part")], ("o_tense", T("fut"), 1))
+    s3.term([("passive",)], ("o_deriv", DERIVS.index("ptcp"), 1))
+    bear = [("bearer",), ("!", "leadstop")]
+    obj, time, rcp, poss = s.role("object"), s.role("time"), s.role("recipient"), s.role("possessor")
+    for c in V.cases[1:]:
+        if c != obj:
+            s3.term(bear + [("gcase", C(c))], ("o_case", C(c), 1))
+    if obj != "none":  # objects take the object case, but a time its own, a receiver before a second object its
+        # own, a passive's none, and a bare adjective ("went cold") none
+        s3.term(bear + [("gcase", C(obj)), ("!", "timehead"), ("!", "cBE"), ("!", "iobj"), ("!", "lone_adj")],
+                ("o_case", C(obj), 1))
+        if rcp != "none":
+            s3.term(bear + [("gcase", C(obj)), ("!", "timehead"), ("iobj",)], ("o_case", C(rcp), 1))
+        if time != "none":
+            s3.term(bear + [("gcase", C(obj)), ("timehead",)], ("o_case", C(time), 1))
+    if poss != "none":
+        s3.term([("own",), ("m_gen",)], ("o_case", C(poss), 1))
+    cop = g["copula"]
+    s3.term([("bemark",), ("copneg",)], ("o_neg", 0, 1))  # "was not": the copula word takes the negation
+    for flag, extra, word in (("be_past", [], cop.get("past")), ("be_base", [("cFUT",)], cop.get("future")),
+                              ("be_pres", [], cop.get("present"))):
+        if word:
+            s3.term([(flag,)] + extra, ("root", rix[word], 1))
+    for m in ("can", "must"):
+        if g["modals"].get(m):
+            s3.term([(m,)], ("root", rix[g["modals"][m]], 1))
+
+    slots = slots_of(s)
+    S = slots.index
+    vg = g["verb_group"]
+    s4 = Logic(L)  # anchor and slot
+    for a in range(P):
+        s4.term([("plain",), ("pos_oh", a)], ("anchor", a, 1))
+        s4.term([("modh",), ("!", "inof"), ("head_oh", a)], ("anchor", a, 1))
+        s4.term([("inof",), ("R_n",), ("ofb_oh", a)], ("anchor", a, 1))
+        s4.term([("inof",), ("modh",), ("ofb_oh", a)], ("anchor", a, 1))
+        s4.term([("ofword",), ("ofh_oh", a)], ("anchor", a, 1))
+        s4.term([("R_v",), ("pos_oh", a)], ("anchor", a, 1))
+        s4.term([("date",), ("!", "p_inof"), ("prevpos", a)], ("anchor", a, 1))  # "year 59": the ordinal stands
+        s4.term([("date",), ("p_inof",), ("p_ofb", a)], ("anchor", a, 1))         # before its noun, wherever it went
+    after_v = vg.index("cop") > vg.index("V"), vg.index("mod") > vg.index("V")
+    s4.term([("bemark",)], ("anchor", P - 1 if after_v[0] else 0, 1))
+    for f in ("can", "must"):
+        s4.term([(f,)], ("anchor", P - 1 if after_v[1] else 0, 1))
+    s4.term([("close",)], ("anchor", P - 1, 1))
+
+    def sub(name: str) -> tuple:
+        return ("sub", S(name), 1)
+
+    s4.term([("plain",)], sub("N"))
+    s4.term([("close",)], sub("N"))
+    s4.term([("ofword",)], sub("ofw"))
+    s4.term([("date",), ("!", "p_inof")], sub("num"))
+    s4.term([("date",), ("p_inof",)], sub("in:num"))
+    for pre, ofl in (("", ("!", "inof")), ("in:", ("inof",))):
+        mod = [("h_isn",), ofl]
+        for d in range(1, 5):
+            s4.term([("R_adj",), (f"d{d}",)] + mod, sub(pre + f"adj{d}"))
+        s4.term([("R_adj",), ("!", "d1"), ("!", "d2"), ("!", "d3"), ("!", "d4")] + mod, sub(pre + "adj4"))
+        for flag, name in (("m_det", "det"), ("m_num", "num"), ("own", "owner"), ("postp_tok", "adp")):
+            s4.term([(flag,)] + mod, sub(pre + name))
+    s4.term([("inof",), ("R_n",)], sub("in:N"))
+    s4.term([("R_v",)], sub("V"))
+    s4.term([("bemark",)], sub("cop"))
+    s4.term([("can",)], sub("mod"))
+    s4.term([("must",)], sub("mod"))
+
+    s5 = Logic(L)  # the key: zone x anchor x slot
+    for (z, a, name), k in key_table(s).items():
+        s5.term([(f"z_{z}",), ("anchor", a), ("sub", S(name)), ("!", "bos")], ("key", k, 1))
+    return [s3.build(), s4.build(), s5.build()]
+
+
+def block_f(L: Layout, s: Spec) -> Block:
+    K = key_size(s)
+    less_k = np.tril(np.full((K, K), B, DT), -1)   # key b < key a
+    less_p = np.tril(np.full((P, P), B, DT), -1)
+    same = HeadBuilder(L, "rank_in_clause").bilinear("clause_r", "clause_r", np.eye(P) * B) \
+        .bilinear("key", "key", less_k).const("emitted", B).const("bos", 3 * B).route("bos", "x_same")
+    prev = HeadBuilder(L, "rank_before_clause").bilinear("clause_r", "clause_r", less_p).const("emitted", B) \
+        .const("bos", 2 * B).route("bos", "x_prev")
+    # 1/(n+1) to n: a step below each midpoint between 1/(k+1) and 1/(k+2), summed
+    s1, G = Logic(L), 1e4
+    for src in ("x_same", "x_prev"):
+        for k in range(P - 1):
+            m = (1 / (k + 1) + 1 / (k + 2)) / 2
+            w = np.zeros(L.d, DT)
+            w[L.i(src)] = -G
+            s1.raw(w, G * m, [(L.i("rank_sc"), 1.0)])
+            s1.raw(w.copy(), G * m - 1, [(L.i("rank_sc"), -1.0)])
+    s2 = Logic(L)  # the count to one-hot: a hat on each integer
+    for k in range(P):
+        w = np.zeros(L.d, DT)
+        w[L.i("rank_sc")] = 1
+        for b, v in ((1 - k, 1.0), (-k, -2.0), (-1 - k, 1.0)):
+            s2.raw(w.copy(), b, [(L.i("rank_oh", k), v)])
+    s3 = Logic(L)
+    for k in range(P):
+        s3.term([("rank_oh", k), ("emitted",)], ("rank_e", k, 1))
+    return Block("F", [same.build(), prev.build()], [s1.build(), s2.build(), s3.build()])
+
+
+def decoder(L: Layout) -> Head:
+    h = HeadBuilder(L, "read_out").bilinear("outpos", "rank_e", np.eye(P) * B).const("emitted", B).const("bos", 1.5 * B)
+    for f in ("root", "slot", "o_neg", "o_pl", "o_deriv", "o_tense", "o_case", "lemma"):
+        h.route(f, f)
+    h.route("bos", "o_end")
+    return h.build()
+
+
+FIELDS = {"root": "root", "slot": "slot", "neg": "o_neg", "pl": "o_pl", "deriv": "o_deriv", "tense": "o_tense",
+          "case": "o_case", "lemma": "lemma", "end": "o_end"}

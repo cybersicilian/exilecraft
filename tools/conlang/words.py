@@ -1,0 +1,208 @@
+"""The language's surface: joining endings (with sandhi), numbers in the language's base, coined words for what
+the lexicon lacks, and rendering words to text. The network decides which word and which endings; this only
+spells them. Same for every language: all of it reads the Spec."""
+from __future__ import annotations
+
+import re
+
+from spec import DEFAULT_SOUNDS, VOWELS, Spec
+
+
+def attach(s: Spec, stem: str, affix: str) -> list[str]:
+    """One ending on a stem, in the -x / x- / +x / x+ notation. A particle makes a second word."""
+    if not affix:
+        return [stem]
+    if affix.startswith("+"):
+        return [stem, affix[1:]]
+    if affix.endswith("+"):
+        return [affix[:-1], stem]
+    if affix.endswith("-"):
+        return [affix[:-1] + stem]
+    return [suffix(s, stem, affix[1:] if affix.startswith("-") else affix)]
+
+
+def suffix(s: Spec, stem: str, end: str) -> str:
+    """A lone-consonant ending after a consonant takes the link vowel; a vowel ending after a vowel, the glide."""
+    if not end:
+        return stem
+    if not stem:
+        return end
+    sd = s.g["sandhi"]
+    end_v, start_v = stem[-1].lower() in VOWELS - {"y"}, end[0] in VOWELS - {"y"}
+    if sd.get("link") and len(end) == 1 and not start_v and not end_v:
+        return stem + sd["link"] + end
+    if sd.get("glide") and start_v and end_v:
+        return stem + sd["glide"] + end
+    return stem + end
+
+
+DERIV_AFFIX = {"ptcp": "participle", "adv": "adverb", "cmp": "comparative", "sup": "superlative", "ger": "gerund",
+               "ord": "ordinal"}
+TENSE_AFFIX = {"past": "past", "fut": "future", "imp": "imperative"}
+
+
+def inflect(s: Spec, root: str, *, neg: bool, pl: bool, deriv: str, tense: str, case: str,
+            gloss: str) -> list[tuple[str, str]]:
+    """A root and its endings, in a fixed order: (not) stem, plural, derivation, tense, case. Particles become
+    words of their own; the gloss rides on the stem's word."""
+    a = s.g["affixes"]
+    before: list[tuple[str, str]] = []
+    after: list[tuple[str, str]] = []
+    text, gl = root, gloss
+    steps = [(neg, a.get("negative", ""), "NEG"), (pl, a.get("plural", ""), "PL"),
+             (deriv in DERIV_AFFIX, a.get(DERIV_AFFIX.get(deriv, ""), ""), deriv.upper()),
+             (tense in TENSE_AFFIX, a.get(TENSE_AFFIX.get(tense, ""), ""), tense.upper()),
+             (case != "none", s.g["cases"].get(case, ""), case.upper())]
+    for on, affix, tag in steps:
+        if not on or not affix:
+            continue
+        if affix.startswith("+"):
+            after.append((affix[1:], tag))
+        elif affix.endswith("+"):
+            before.insert(0, (affix[:-1], tag))
+        else:
+            text = attach(s, text, affix)[0]
+            gl = f"{tag}-{gl}" if affix.endswith("-") else f"{gl}-{tag}"
+    return before + [(text, gl)] + after
+
+
+def number(s: Spec, n: int) -> str:
+    """A count in the language's base: place words from the largest down (Urun: 59 = kav+gur lom). A count of one
+    of a place is the place word alone."""
+    nb = s.g["numbers"]
+    base, digits, places, join = nb.get("base", 10), nb.get("digits") or [], nb.get("places") or [], nb.get("join", " ")
+    if not digits:
+        return str(n)
+    if n == 0:
+        return nb.get("zero") or "0"
+    out = []
+    m = len(places)
+    if m and n >= base ** (2 * m):
+        big, n = divmod(n, base ** (2 * m))
+        out.append(number(s, big) + join + places[-1] + join + places[-1] if join else
+                   number(s, big) + places[-1] + places[-1])
+    for k in range(m, 0, -1):
+        c, n = divmod(n, base ** k)
+        if c:
+            out.append(("" if c == 1 else number(s, c) + ("" if not join else join)) + places[k - 1])
+    if not m and n >= base:  # no place words: a digit string in the base
+        return join.join(digits[int(d, base)] for d in _in_base(n, base))
+    if n:
+        out.append(digits[n])
+    return join.join(out) if join else "".join(out)
+
+
+def _in_base(n: int, base: int) -> str:
+    chars = "0123456789abcdefghijklmnopqrstuvwxyz"
+    out = ""
+    while n:
+        n, r = divmod(n, base)
+        out = chars[r] + out
+    return out or "0"
+
+
+def ordinal(s: Spec, n: int) -> str:
+    return attach(s, number(s, n), s.g["affixes"].get("ordinal", ""))[0] if s.g["affixes"].get("ordinal", "").startswith("-") \
+        else " ".join(attach(s, number(s, n), s.g["affixes"].get("ordinal", "")))
+
+
+def learned_sounds(s: Spec) -> dict:
+    """Onsets, vowels and codas, counted from the language's own words: a coined word sounds like the rest."""
+    words = [w.lower() for w in s.all_words() if re.fullmatch(r"[a-z]+", w.lower())]
+    if len(words) < 8:
+        return DEFAULT_SOUNDS
+    on: dict[str, float] = {}
+    nu: dict[str, float] = {}
+    co: dict[str, float] = {}
+    starts_c = ends_c = inner_c = inner_n = 0
+    for w in words:
+        parts = re.findall(r"[^aeiou]+|[aeiou]+", w)
+        for i, p in enumerate(parts):
+            if p[0] in "aeiou":
+                nu[p] = nu.get(p, 0) + 1
+            elif i == 0:
+                on[p] = on.get(p, 0) + 1
+                starts_c += 1
+            elif i == len(parts) - 1:
+                co[p] = co.get(p, 0) + 1
+                ends_c += 1
+            else:  # between vowels: the end of one syllable and the start of the next
+                inner_n += 1
+                if len(p) > 1:
+                    co[p[0]] = co.get(p[0], 0) + 1
+                    on[p[1:]] = on.get(p[1:], 0) + 1
+                    inner_c += 1
+                else:
+                    on[p] = on.get(p, 0) + 1
+    return {"onsets": on or DEFAULT_SOUNDS["onsets"], "nuclei": nu or DEFAULT_SOUNDS["nuclei"],
+            "codas": co or DEFAULT_SOUNDS["codas"], "onset_chance": starts_c / len(words),
+            "coda_chance": inner_c / max(inner_n, 1), "final_coda_chance": ends_c / len(words)}
+
+
+def coin(s: Spec, lemma: str) -> str:
+    """A word for one the lexicon lacks, from the language's sounds: the same on every machine, never one already
+    taken. Kept in s.coined (conlang.py learn writes them back)."""
+    lemma = lemma.lower()
+    if lemma in s.coined:
+        return s.coined[lemma]
+    taken = s.all_words()
+    snd = s.sounds or learned_sounds(s)
+    syll = 1 if len(lemma) <= 3 else 2 if len(lemma) <= 7 else 3
+    for attempt in range(32):
+        rng = Rng(f"{s.seed}/{lemma}/{attempt}")
+        w = ""
+        for i in range(syll):
+            last = i == syll - 1
+            if (i == 0 and rng.chance(snd["onset_chance"])) or \
+                    (i > 0 and (not w or w[-1] in "aeiou" or rng.chance(snd["onset_chance"]))):
+                w += rng.pick(snd["onsets"])
+            w += rng.pick(snd["nuclei"])
+            if rng.chance(snd["final_coda_chance"] if last else snd["coda_chance"]):
+                w += rng.pick(snd["codas"])
+        w = re.sub(r"(.)\1\1+", r"\1\1", w)
+        if len(w) >= 2 and w not in taken:
+            s.coined[lemma] = w
+            return w
+    raise ValueError(f"could not coin a word for {lemma!r}")
+
+
+class Rng:
+    """A small seeded generator (FNV-1a then xorshift), so a coined word is the same on every machine."""
+
+    def __init__(self, seed: str):
+        h = 0xcbf29ce484222325
+        for c in seed.encode():
+            h = ((h ^ c) * 0x100000001b3) & 0xFFFFFFFFFFFFFFFF
+        self.s = h or 1
+
+    def next(self) -> float:
+        x = self.s
+        x ^= (x << 13) & 0xFFFFFFFFFFFFFFFF
+        x ^= x >> 7
+        x ^= (x << 17) & 0xFFFFFFFFFFFFFFFF
+        self.s = x
+        return (x >> 11) / float(1 << 53)
+
+    def chance(self, p: float) -> bool:
+        return self.next() < p
+
+    def pick(self, weights: dict[str, float]) -> str:
+        total = sum(weights.values())
+        r = self.next() * total
+        for k, v in weights.items():
+            r -= v
+            if r < 0:
+                return k
+        return next(reversed(weights))
+
+
+def render(words: list[str]) -> str:
+    """Words to a line: spaces between, none before closing punctuation."""
+    out = ""
+    for w in words:
+        if not w:
+            continue
+        if out and not re.fullmatch(r"[.,;:!?)”']", w):
+            out += " "
+        out += w
+    return out

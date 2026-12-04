@@ -1,0 +1,65 @@
+# conlang: fantasy-language translators, compiled by hand
+
+Give it a vocabulary list and a few grammar lines; it writes a transformer that translates English into the
+language. No training: every weight is written by the program from the language's spec (weight-space
+programming), so the same English always reads the same way and every choice can be traced to a head or a unit
+(`translate --explain`). It is the Urun translator (`tools/urun/wsp`) made general: Urun is now one spec among
+others (`adapters/urun_adapter.py`), and compiling it reproduces the hand-built Urun network.
+
+```bash
+python3 tools/conlang/conlang.py new mytongue.txt          # a starter list
+python3 tools/conlang/conlang.py ask mytongue.txt --text "The king built the hall."   # what it still lacks
+python3 tools/conlang/conlang.py translate mytongue.txt -g "The king built the hall."
+python3 tools/conlang/conlang.py check examples/tazhri.txt   # the list's [examples] against the network
+python3 tools/conlang/conlang.py save mytongue.txt out.npz   # the weights, with their sha256
+python3 tools/conlang/conlang.py urun                        # parity with the Urun rule translator
+```
+
+## The vocabulary list
+
+One word a line, `english = word`, under `[nouns]`, `[verbs]`, `[adjectives]`, `[adverbs]`, `[pronouns]`,
+`[determiners]`, `[conjunctions]`, `[prepositions]`, `[names]` (fixed names, `Sunken Foundry = Dunla Hosash`) or
+with the class inline (`oak = dru (noun)`). A preposition can be a word (`under = sab`) or a case (`in = @loc`).
+`[examples]` lines (`English => translation`) are golden checks. A `.csv` (`english,word,pos`) or a `.json` spec
+also loads. Grammar is `# key: value` lines:
+
+| key | values | Urun | example `tazhri.txt` |
+|---|---|---|---|
+| `order` | S, V, O, X (places, adverbs) in any order | SXOV | VSOX |
+| `np` | `of owner num N adj det`, reordered | of owner num N adj det | det num N adj owner of |
+| `adposition` | pre / post | post | pre |
+| `case_on` | phrase_end / head | phrase_end | head |
+| `verb_group` | `mod cop V` reordered | V cop mod | mod cop V |
+| `plural_with_count` | yes / no | no | yes |
+| affixes: `plural past future imperative participle gerund comparative superlative adverb ordinal negative` | `-x` suffix, `x-` prefix, `+x` particle after, `x+` particle before | `-im`, `-ka`, `ma-` ... | `-en`, `ta+`, `na+` |
+| `case.NAME`, `role.object/possessor/time/recipient` | an affix; which case each role takes | acc gen loc all ... | gen only |
+| `copula.present/past/future`, `modal.can/must` | words (present may be left out) | eka, eri; pa, tel | vai, vesa; pot, deb |
+| `question` | word and `start`/`end` | ne end | ku start |
+| `link`, `glide` | sandhi vowels | u, y | none |
+| `base`, `digits`, `places`, `zero`, `join` | numbers in any base | 12, gur mog | 10, dek |
+
+Words the list lacks are coined from the language's own sounds (counted from its words, or a `sounds` table in
+JSON), the same on every machine.
+
+## How the network works
+
+Six encoder blocks and a one-head decoder, described in `program.py`: A reads neighbours and word readings, B
+finds clause cuts and governors, C places each word (clause, after the verb or not, governor, case), D finds
+phrase heads, E decides each word (root, endings, said or not) and its sort key, F ranks the keys; the decoder
+reads words out by rank. A language's grammar is only which weights are written: the zone order comes from
+`order`, the slot order in a noun phrase from `np` (`keys.py`), the case bearer from `case_on` and the template
+(`program.bearers`), roots from the lexicon. `words.py` spells the result (endings, sandhi, numbers, coining).
+
+## Measured (2026-12-03)
+
+- Urun through the general compiler: 32/35 practice lines and 19/22 golden fixtures identical to the rule
+  translator, the same lines the hand-built network misses (complement clauses, "not yet cast", "left ... uncut").
+- Urun held-out (12 lines, frozen, sha256 3d4efa98...), evaluated once: 10/12. Misses: "the dark wood" (the network
+  uses the adjective *mok*, the reference the noun *mokan*) and "left the hazel long" (read as a state adjective).
+- Tazhri, a second language with hand-written expected lines (verb-first, prepositions, particles): 10/10.
+
+## Not yet expressible (the switches to add next)
+
+Articles, gender or noun-class agreement, subject-verb agreement, adjective agreement, aspect and evidentials,
+relative-clause placement, question-word fronting, pro-drop, dual number, and complement clauses ("told him the
+hall would open"). Each is a new spec switch plus the units that read it; [#2154](https://github.com/cybersicilian/exilecraft/issues/2154).
