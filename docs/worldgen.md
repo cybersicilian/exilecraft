@@ -156,6 +156,15 @@ is closed (ARR, obfuscated), so this one is written from its public description,
   out over a rim cell and back in looped, and seed 2027's plan failed outright (#1579; `LakeOutletsTest`).
   Sea-level water shut in by land (an inland pool, a stranded stretch of river) stays at sea level and drains under
   the land at that level.
+- **Shores** (`Channel.lakeAt`, `Shores`). Ian, 2026-12-04, of a lake cut square and walled off above a ravine: "your
+  bodies of water have straight edges and are shit". A lake is no longer its cells' 32-block squares: each column
+  blends its four nearest cells (lake 1, dry 0) at a point the seed wanders up to 0.3 of a cell, and is lake from a
+  blend of 0.35, so corners round, edges meander and the footprint reaches a little past the cells; mostly the shore
+  is where the ground rises over the water. Where the land past the footprint is lower than the water, it rises to
+  meet it as a sloped rim (`Shores`): the column beside the water level with its top, each block out one to two lower
+  (noise picks the slope), out to 6 blocks and at most 40 blocks of fill, with its own surface block on top. A lake's
+  seal now runs down to the ground (64 at most) instead of hanging 8 blocks. Laid when a chunk carves, so lakes
+  already generated keep their squares.
 - **Underground.** Where a stream's planned top is more than `tunnel_cover` blocks below the ground it runs in a
   tunnel with `headroom` of air; less than that, the ground is cut open over it. It comes out where the land falls
   below its level again, as a spring in a hillside.

@@ -33,8 +33,9 @@ import net.neoforged.neoforge.common.Tags;
  *   local ground (a low levee down to the ground under it), so nothing spills when the chunk wakes. Where a stream
  *   steps down to a lower reach, the upper water is set to flow, so the step falls.</li>
  * </ul>
- * A column holding anything not natural ground (a structure) is left alone. Then {@link Banks} slopes the land beside
- * open streams down to them.
+ * A column holding anything not natural ground (a structure) is left alone. First {@link Shores} raises the land
+ * past a lake that is lower than its water into a sloped rim; last {@link Banks} slopes the land beside open streams
+ * down to them.
  */
 final class Carve {
     private static final BlockState WATER = Blocks.WATER.defaultBlockState();
@@ -79,6 +80,7 @@ final class Carve {
 
     static int chunk(WorldGenLevel level, ChunkPos chunk, Channel.Columns cols, DrainageConfig config) {
         int floorY = level.getMinBuildHeight() + 6;
+        int shored = Shores.raise(level, chunk, cols); // first, so the rims are sloped ground rather than seals
         Work work = new Work();
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
         int columns = 0;
@@ -97,7 +99,7 @@ final class Carve {
             }
         }
         if (columns == 0) {
-            return Banks.slope(level, chunk, cols, config); // a stream just past the chunk may still slope its banks
+            return shored + Banks.slope(level, chunk, cols, config); // water just past the chunk still shapes its land
         }
         letForeignWaterIn(level, cols, work, m);
         for (long p : work.water) {
@@ -122,7 +124,7 @@ final class Carve {
         lay(level, work, m);
         fall(level, cols, work, m);
         freeze(level, work, m);
-        return columns + Banks.slope(level, chunk, cols, config);
+        return columns + shored + Banks.slope(level, chunk, cols, config);
     }
 
     private static boolean column(WorldGenLevel level, int x, int z, int lvl, int depth, int lake, byte heading,
@@ -236,7 +238,10 @@ final class Carve {
                 }
                 BlockState bank = bank(level, m, at);
                 level.setBlock(m, bank, 2);
-                for (int y = m.getY() - 1, i = 0; i < 8 && open(level.getBlockState(at.set(m.getX(), y, m.getZ()))); y--, i++) {
+                // A stream's levee is low; a lake's runs down to the ground, so a rim a neighbouring chunk slopes
+                // (Shores) stands on solid ground rather than a hanging pillar.
+                int deepest = work.headings.containsKey(p) ? 8 : 64;
+                for (int y = m.getY() - 1, i = 0; i < deepest && open(level.getBlockState(at.set(m.getX(), y, m.getZ()))); y--, i++) {
                     level.setBlock(at, bank, 2);
                 }
             }
