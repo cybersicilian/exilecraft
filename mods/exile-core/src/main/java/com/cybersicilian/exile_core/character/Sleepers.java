@@ -200,6 +200,7 @@ public final class Sleepers {
         d.livesSpent = 0;
         d.turnings = 0;
         d.look = sheet.look();
+        Characters.reapply(p);   // the new species' verbs, so dress leaves out the places its body is bare in
         Wardrobe.dress(p, sheet.clothes());
         Progress progress = ExileXp.of(p).progress();
         for (String boon : sheet.boons()) progress.takeBoon(boon);   // first, so drawn boons are others

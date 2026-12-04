@@ -64,8 +64,11 @@ public final class VanityClient {
         });
         modBus.addListener((RegisterColorHandlersEvent.Item e) -> e.register(
                 (stack, tint) -> tint == 0 ? CloakItem.color(stack).getTextureDiffuseColor() : 0xFFFFFFFF, Vanity.CLOAK.get()));
-        modBus.addListener((RegisterColorHandlersEvent.Item e) -> Clothes.ALL.forEach(i -> e.register((stack, tint) ->
-                tint == 0 && i.get().piece().cloth() ? 0xFF000000 | i.get().colour(stack) : 0xFFFFFFFF, i.get())));
+        modBus.addListener((RegisterColorHandlersEvent.Item e) -> Clothes.ALL.forEach(i -> e.register((stack, tint) -> {
+            Clothes.Piece p = i.get().piece();
+            if (tint == 0 && p.cloth()) return 0xFF000000 | i.get().colour(stack);
+            return tint == p.secondLayer() ? 0xFF000000 | i.get().second(stack) : 0xFFFFFFFF;
+        }, i.get())));
         NeoForge.EVENT_BUS.addListener(VanityClient::frames);
         NeoForge.EVENT_BUS.addListener(VanityClient::emptyTooltip);
         NeoForge.EVENT_BUS.addListener(VanityClient::clickEye);

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.vanity;
 
+import com.cybersicilian.exile_core.character.BareBody;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.net.ToClient;
@@ -165,6 +166,7 @@ public final class Vanity {
      */
     public static boolean fits(Place p, ItemStack stack, Player player) {
         if (stack.isEmpty()) return true;
+        if (barred(player, p)) return false;
         if (p == Place.CAPE) return stack.is(CAPES);
         if (p.beside()) return stack.is(tag(p));
         return !stack.is(CAPES) && stack.canEquip(p.over, player);
@@ -176,7 +178,7 @@ public final class Vanity {
      */
     public static ItemStack shown(Player player, EquipmentSlot slot, ItemStack worn) {
         Place p = Place.over(slot);
-        if (p == null) return worn;
+        if (p == null || barred(player, p)) return worn;
         VanityItems items = player.getData(ITEMS.get());
         if (items.hidden(p)) return ItemStack.EMPTY;
         ItemStack v = items.get(p);
@@ -186,7 +188,34 @@ public final class Vanity {
     /** What is shown in a vanity place, empty while its row is hidden (for the cape and the places beside the armour). */
     public static ItemStack worn(Player player, Place p) {
         VanityItems items = player.getData(ITEMS.get());
-        return items.hidden(p) ? ItemStack.EMPTY : items.get(p);
+        return items.hidden(p) || barred(player, p) ? ItemStack.EMPTY : items.get(p);
+    }
+
+    /**
+     * Whether {@code player}'s body takes nothing in place {@code p}: a place over an armour slot its species is bare in
+     * (BareBody). Such a place is not offered, takes nothing and draws nothing.
+     */
+    public static boolean barred(Player player, Place p) {
+        return p.over != null && BareBody.refuses(player, p.over);
+    }
+
+    /** Takes what a body can't wear off its barred places, and their row dyes, back to the bag (BareBody's tick). */
+    public static void shed(ServerPlayer player) {
+        VanityItems items = player.getData(ITEMS.get());
+        boolean off = false;
+        for (Place p : Place.values()) {
+            if (!barred(player, p)) continue;
+            for (int i : new int[] {p.ordinal(), VanityItems.dyeIndex(p)}) {
+                ItemStack s = items.all().get(i);
+                if (s.isEmpty()) continue;
+                items.set(i, ItemStack.EMPTY);
+                if (!player.getInventory().add(s) && !s.isEmpty()) player.drop(s, false);
+                off = true;
+            }
+        }
+        if (!off) return;
+        broadcast(player);
+        player.inventoryMenu.broadcastChanges();
     }
 
     /** The cloak on {@code player}'s back, or empty (also while the cape row is hidden). */

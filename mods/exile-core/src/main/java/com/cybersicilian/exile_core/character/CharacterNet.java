@@ -456,12 +456,12 @@ public final class CharacterNet {
     }
 
     private static void clothes(FriendlyByteBuf b, Map<String, Garment> clothes) {
-        b.writeMap(clothes, FriendlyByteBuf::writeUtf, (o, g) -> strings(o, g.item(), g.colour(), g.design()));
+        b.writeMap(clothes, FriendlyByteBuf::writeUtf, (o, g) -> strings(o, g.item(), g.colour(), g.design(), g.second()));
     }
 
     private static Map<String, Garment> clothes(FriendlyByteBuf b) {
         return b.readMap(FriendlyByteBuf.limitValue(HashMap::new, Garment.PLACES.size()), CharacterNet::s,
-                i -> new Garment(s(i), s(i), s(i)));
+                i -> new Garment(s(i), s(i), s(i), s(i)));
     }
 
     private static <T> void list(FriendlyByteBuf b, List<T> items, BiConsumer<FriendlyByteBuf, T> write) {

@@ -94,6 +94,7 @@ public final class ClothesLayer extends RenderLayer<AbstractClientPlayer, Player
         Clothes.Piece p = item.piece();
         List<Layers.Layer> over = new ArrayList<>();
         if (p.cloth()) over.add(new Layers.Layer(p.texture("", slim), item.colour(stack)));
+        if (p.second()) over.add(new Layers.Layer(p.texture("_second", slim), item.second(stack)));
         if (p.trim()) over.add(new Layers.Layer(p.texture("_trim", slim), Layers.NO_TINT));
         return new Layers("", over);
     }

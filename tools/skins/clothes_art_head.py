@@ -63,25 +63,36 @@ def _studs(mat: str, shade: int = 5, every: int = 3):
 
 
 def straw_hat(L, S, s):
-    crown_of(L, "straw", s, 3, band="red")
+    crown_of(L, "straw", s, 3, band="second")
     S.cube("head", (-3.5, -10.6, -3.5), (7, 3, 7), "straw", s, grow=(0.5, 0, 0.5), **SOFT, paint=_woven("straw"))
     brim(S, -6.8, 16, "straw", s + 1, _round(16), edge="straw")
-    S.cube("head", (-3.5, -8.4, -3.5), (7, 1, 7), "red", s + 2, grow=(0.6, 0, 0.6), shades=(2, 3), weights=(1, 1))
+    S.cube("head", (-3.5, -8.4, -3.5), (7, 1, 7), "second", s + 2, grow=(0.6, 0, 0.6), shades=(2, 3), weights=(1, 1))
 
 
 def bowler(L, S, s):
     crown_of(L, "cloth", s, 3)
-    S.cube("head", (-4, -10.4, -4), (8, 3, 8), "cloth", s, grow=(0.4, 0, 0.4), **SOFT, paint=_band("dark_leather", (-1,)))
+    S.cube("head", (-4, -10.4, -4), (8, 3, 8), "cloth", s, grow=(0.4, 0, 0.4), **SOFT, paint=_band("second", (-1,)))
     S.cube("head", (-3, -11.2, -3), (6, 1, 6), "cloth", s + 1, **SOFT)
     brim(S, -7.2, 11, "cloth", s + 2, _round(11))
 
 
 def fez(L, S, s):
-    L.wrap(HAT, "cloth", s, rows=range(2), bottom=False)
-    S.cube("head", (-3.5, -11.4, -3.5), (7, 4, 7), "cloth", s, grow=(0.3, 0, 0.3), **SOFT)
-    S.cube("head", (-0.5, -12, -0.5), (1, 1, 1), "soot", s + 1, shades=(1, 2), weights=(1, 1))
-    S.cube("head", (3.4, -11.8, -0.5), (1, 5, 1), "soot", s + 2, pivot=(3.5, -11.8, 0), turn=(0, 0, -8), sway=7,
-           shades=(1, 2), weights=(1, 1), paint=lambda l, b: _tuft(l, b, 1))
+    """A tall felt cone with its top cut flat, narrower than the head and worn high on the crown, a little back; a cord
+    from a button at the top's middle runs to its edge and the tassel hangs down the side."""
+    tilt = dict(pivot=(0, -8, 0), turn=(-6, 0, 0))
+    S.cube("head", (-3.5, -10.8, -3.5), (7, 3, 7), "cloth", s, grow=(0.25, 0, 0.25), **tilt, **SOFT)
+    S.cube("head", (-3, -13.4, -3), (6, 3, 6), "cloth", s + 1, grow=(0.1, 0, 0.1), **tilt, **SOFT, paint=_fez_top)
+    S.cube("head", (-0.5, -13.8, -0.5), (1, 1, 1), "second", s + 2, **tilt, shades=(1, 2), weights=(1, 1))
+    S.cube("head", (0.5, -14, -0.5), (3, 1, 1), "second", s + 3, grow=(0, -0.3, -0.2), **tilt, shades=(1, 2), weights=(1, 1))
+    S.cube("head", (3.2, -13.7, -0.5), (1, 5, 1), "second", s + 4, pivot=(3.4, -13.7, 0), turn=(-6, 0, -6), sway=7,
+           shades=(1, 2, 3), weights=(1, 2, 1), paint=lambda l, b: _tuft(l, b, 1))
+
+
+def _fez_top(L: Layer, box: Box):
+    """The felt's seam at the top: its top rim a shade darker."""
+    x0, y0, W, _ = box.band()
+    for x in range(W):
+        L.shift(x0 + x, y0, -1)
 
 
 def turban(L, S, s):
@@ -127,9 +138,9 @@ def coif(L, S, s):
 def pointed_hat(L, S, s):
     crown_of(L, "cloth", s, 3)
     brim(S, -7, 15, "cloth", s, _round(15))
-    S.cube("head", (-4, -10.6, -4), (8, 3, 8), "cloth", s + 1, grow=(0.2, 0, 0.2), **SOFT, paint=_studs("brass", 5, 4))
+    S.cube("head", (-4, -10.6, -4), (8, 3, 8), "cloth", s + 1, grow=(0.2, 0, 0.2), **SOFT, paint=_studs("second", 5, 4))
     S.cube("head", (-3, -13.4, -3), (6, 3, 6), "cloth", s + 2, **SOFT)
-    S.cube("head", (-2, -16.2, -2), (4, 3, 4), "cloth", s + 3, pivot=(0, -13.4, 0), turn=(-8, 0, 6), **SOFT, paint=_studs("brass", 4, 3))
+    S.cube("head", (-2, -16.2, -2), (4, 3, 4), "cloth", s + 3, pivot=(0, -13.4, 0), turn=(-8, 0, 6), **SOFT, paint=_studs("second", 4, 3))
     S.cube("head", (-1, -18.4, -1), (2, 3, 2), "cloth", s + 4, pivot=(0, -13.4, 0), turn=(-22, 0, 14), sway=3, **SOFT)
 
 

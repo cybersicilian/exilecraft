@@ -13,7 +13,7 @@ from PIL import Image
 
 import folk_designs as D
 from bake import COMMONS, FRONTIER, LEGENDS, ROOT, SEED, SEXES, body_image, png
-from clothes import BARE_CROWN, CLOTHES, SLIM, _split, worn
+from clothes import BARE_CROWN, CLOTHES, KINDS, SECONDS, SLIM, _split, worn
 from folk_gear import GEAR, gear, texture
 from garments import HAIR_COLOURS, RAMPS
 from skin_kit import Layer, build
@@ -84,8 +84,8 @@ def natural(colour: str) -> str:
 
 
 @cache
-def parts_of(ident: str) -> tuple[bool, bool]:
-    """Whether a garment has cloth and trim."""
+def parts_of(ident: str) -> tuple[bool, bool, bool]:
+    """Whether a garment has cloth, a second cloth and trim (clothes.KINDS)."""
     return tuple(bool(img.getbbox()) for img in _split(worn(ident, "wide")[0]))
 
 
@@ -96,11 +96,12 @@ def garb(w: W) -> dict:
         return {"shape": f"exile_commons:gear/{w.what}", **({"covers": True} if GEAR[w.what].covers else {}),
                 "layers": [{"texture": texture(w.what)}], **weighed(w.weight)}
     layers = []
-    for has, suffix in zip(parts_of(w.what), ("", "_trim")):
+    for has, suffix in zip(parts_of(w.what), KINDS):
         if has:
             path = f"exile_core:textures/entity/clothes/{w.what}{suffix}"
+            tint = natural(w.colour) if not suffix and w.colour else "#" + SECONDS[w.what][0] if suffix == "_second" else None
             layers.append({"texture": path + ".png", **({"slim": path + "_slim.png"} if CLOTHES[w.what].place in SLIM else {}),
-                           **({"tint": natural(w.colour)} if not suffix and w.colour else {})})
+                           **({"tint": tint} if tint else {})})
     covers = w.place() == "head" and w.what not in BARE_CROWN
     return {"shape": f"exile_core:clothes/{w.what}", **({"covers": True} if covers else {}), "layers": layers, **weighed(w.weight)}
 

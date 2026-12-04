@@ -213,6 +213,10 @@ is told by its body, not only its colours:
 - **Armour a body refuses** (`bare_head` to `bare_feet`, `BareBody`) shows where it matters: the species list carries
   the refused places in quarters after the verb and price, the sheet lists each ("No boots fit"), and both inventories
   block those armour slots and strike their outline in red, saying why on hover (`BodySlots.bare`, `BlockedSlot.strike`).
+  The vanity place over a refused slot is barred too (Ian, 4 Dec 2026: "they shouldn't even have that vanity as an option
+  or render"): its vanity and dye slots are not shown, it takes nothing and draws nothing (`Vanity.barred`), what was in it
+  goes back in the pack (`Vanity.shed`, from BareBody's tick), and the Clothes page has no tab for it, rolls nothing
+  there and draws nothing there on the figure (`Draft.barred`).
 - **Bare slots**: scaled, shelled and stony folk have no hair or beard unless picked. What they took off comes back with
   the next species that has it.
 
@@ -288,7 +292,18 @@ They are items in the vanity places, drawn over armour, and give only their resi
 empty places (`Wardrobe.dress`). A lost one is remade: a cap, a shirt, trousers or shoes on the stump, then any other
 of its place at Chipped's workbench; a dye recolours it (`exile_core:dye_clothes`). Using one puts it on.
 
-`Garment` (pure) is an item, a colour and a design per place on the `Sheet`. What may be picked is the item tags
+Some hats have a **second colour** (Ian, 4 Dec 2026: "hats like the wizard hats that have secondary colors should work
+with secondary colors"): the pointed hat's stars, the hatbands of the bowler, top hat and wide brim, the straw hat's band
+and the fez's tassel. They are drawn in a second grey material (`second`, `clothes.SECONDS` with each one's colour undyed)
+that a second dye tints: the item's `exile_core:second_colour`, a third texture `<id>_second.png`, its icon's layer after the
+cloth's. Two dyes with such a garment colour the cloth, then the second, in grid order; the Clothes page has a **Second
+colour** row beside the colour.
+
+Face pieces' straps (eyepatch, goggles, masks, veil, blindfold, spectacle arms) are thin boxes just over the skin
+(`clothes_art.head_strap`), not a row of the face shell: the shell stands clear of a hat, so a strap painted on it floated
+off a bald or narrow head.
+
+`Garment` (pure) is an item, a colour, a design and a second colour per place on the `Sheet`. What may be picked is the item tags
 `exile_core:starting_clothes/<place>` and the banner pattern tag `exile_core:starting_designs`: a pack adds to them.
 The items are read from `exile_core/clothes.json` in the jar (`vanity/Clothes`), drawn and written by
 `tools/skins/clothes.py`.

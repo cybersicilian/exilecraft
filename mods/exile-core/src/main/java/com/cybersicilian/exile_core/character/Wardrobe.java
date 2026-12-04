@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.character;
 import com.cybersicilian.exile.rules.character.Garment;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.vanity.CloakItem;
+import com.cybersicilian.exile_core.vanity.Clothes;
 import com.cybersicilian.exile_core.vanity.ClothesItem;
 import com.cybersicilian.exile_core.vanity.Vanity;
 import com.cybersicilian.exile_core.vanity.VanityItems.Place;
@@ -66,6 +67,8 @@ public final class Wardrobe {
         ItemStack out = new ItemStack(item);
         DyeColor colour = DyeColor.byName(g.colour(), null);
         if (colour != null && dyeable(item)) out.set(DataComponents.BASE_COLOR, colour);
+        DyeColor second = DyeColor.byName(g.second(), null);
+        if (second != null && item instanceof ClothesItem c && c.piece().second()) out.set(Clothes.SECOND_COLOUR.get(), second);
         if (item instanceof CloakItem) design(g, registries).ifPresent(d -> out.set(DataComponents.BANNER_PATTERNS,
                 new BannerPatternLayers.Builder().add(d, contrast(CloakItem.color(out))).build()));
         return Optional.of(out);

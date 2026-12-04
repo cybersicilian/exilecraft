@@ -22,7 +22,7 @@ public final class DyeSlot extends Slot {
 
     public Place row() { return row; }
 
-    @Override public boolean isActive() { return active; }
+    @Override public boolean isActive() { return active && !((VanityContainer) container).barred(row); }
 
     @Override public boolean mayPlace(ItemStack stack) { return container.canPlaceItem(getContainerSlot(), stack); }
 

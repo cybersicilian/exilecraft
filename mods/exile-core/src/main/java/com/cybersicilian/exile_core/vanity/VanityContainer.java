@@ -29,6 +29,9 @@ public final class VanityContainer implements Container {
 
     private VanityItems items() { return player.getData(Vanity.ITEMS.get()); }
 
+    /** Whether the owner's body takes nothing in this place ({@link Vanity#barred}): its slots are not offered. */
+    public boolean barred(Place p) { return Vanity.barred(player, p); }
+
     @Override public int getContainerSize() { return VanityItems.SIZE; }
 
     @Override public boolean isEmpty() { return items().all().stream().allMatch(ItemStack::isEmpty); }
@@ -91,7 +94,7 @@ public final class VanityContainer implements Container {
 
         public Place place() { return place; }
 
-        @Override public boolean isActive() { return active; }
+        @Override public boolean isActive() { return active && !((VanityContainer) container).barred(place); }
 
         @Override public boolean mayPlace(ItemStack stack) { return container.canPlaceItem(place.ordinal(), stack); }
 

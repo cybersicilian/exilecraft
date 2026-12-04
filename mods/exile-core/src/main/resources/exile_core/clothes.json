@@ -15,6 +15,8 @@
       "natural": "#8a6440",
       "cloth": true,
       "trim": true,
+      "second": "#583c30",
+      "second_icon": true,
       "covers": true
     },
     {
@@ -31,6 +33,8 @@
       "natural": "#3e3c42",
       "cloth": true,
       "trim": true,
+      "second": "#583c30",
+      "second_icon": true,
       "covers": true
     },
     {
@@ -348,6 +352,8 @@
       "place": "head",
       "cloth": false,
       "trim": true,
+      "second": "#a43c2c",
+      "second_icon": false,
       "covers": true
     },
     {
@@ -355,7 +361,9 @@
       "place": "head",
       "natural": "#3a3634",
       "cloth": true,
-      "trim": true,
+      "trim": false,
+      "second": "#583c30",
+      "second_icon": true,
       "covers": true
     },
     {
@@ -363,7 +371,9 @@
       "place": "head",
       "natural": "#9a3028",
       "cloth": true,
-      "trim": true,
+      "trim": false,
+      "second": "#403a3a",
+      "second_icon": false,
       "covers": true
     },
     {
@@ -403,7 +413,9 @@
       "place": "head",
       "natural": "#3e4a7a",
       "cloth": true,
-      "trim": true,
+      "trim": false,
+      "second": "#d6b25e",
+      "second_icon": true,
       "covers": true
     },
     {

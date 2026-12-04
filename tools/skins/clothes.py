@@ -1,8 +1,9 @@
 """The clothes worn in vanity slots (docs/characters.md, The Clothes page): for each, its worn texture and boxes, its item
 icon, its model and its row in the table Exile Core registers it from, with the tags and recipes that name them.
 
-A garment is drawn (clothes_art.py) in two kinds of material: 'cloth', grey, which the game tints (by its dye, or its
-natural colour), and any other ramp, its trim, drawn as it is. Its icon is a ChatGPT draft fitted to 16 pixels (clothes_fit.py).
+A garment is drawn (clothes_art.py) in three kinds of material: 'cloth', grey, which the game tints (by its dye, or its
+natural colour); 'second', grey too, a second cloth a second dye tints (a pointed hat's stars: SECONDS); and any other
+ramp, its trim, drawn as it is. Its icon is a ChatGPT draft fitted to 16 pixels (clothes_fit.py).
 """
 from __future__ import annotations
 
@@ -27,6 +28,8 @@ from skin_kit import Layer, build
 from sleepers import shape_json, shapes_file
 
 CLOTH = {"cloth": ["868686", "a0a0a0", "b8b8b8", "cecece", "e2e2e2", "f6f6f6"]}
+CLOTH["second"] = CLOTH["cloth"]
+KINDS = ("", "_second", "_trim")  # the textures a piece's layer splits into: cloth, second cloth, trim
 PAINTS = dict(RAMPS, **CLOTH)
 PLACES = ("head", "face", "neck", "chest", "hands", "waist", "legs", "feet")
 SLIM = ("chest", "hands")  # places drawn on the arms: a texture for each build
@@ -103,6 +106,12 @@ for _place, _table in (("head", HEAD), ("face", FACE), ("neck", NECK), ("chest",
         CLOTHES[_ident] = Piece(_place, _natural, _draw)
 
 
+# The pieces with a second cloth: its colour undyed, what is drawn in 'second' (clothes_art), and the ramp of the icon's
+# trim that is it (clothes_fit.split; "" when the icon doesn't show it), which a second dye tints. Hats whose trim is
+# a band, stars or a tassel, not a buckle.
+SECONDS = {"pointed_hat": ("d6b25e", "brass"), "fez": ("403a3a", ""), "straw_hat": ("a43c2c", ""),
+           "bowler": ("583c30", "leather"), "tall_hat": ("583c30", "leather"), "wide_brim": ("583c30", "leather")}
+
 # ---------------------------------------------------------------- output
 
 def worn(ident: str, build_name: str) -> tuple[Layer, Shape]:
@@ -113,8 +122,9 @@ def worn(ident: str, build_name: str) -> tuple[Layer, Shape]:
     return L, S
 
 
-def _split(L: Layer) -> tuple[Image.Image, Image.Image]:
-    return only(L, lambda m: m == "cloth").render(PAINTS), only(L, lambda m: m != "cloth").render(PAINTS)
+def _split(L: Layer) -> tuple[Image.Image, Image.Image, Image.Image]:
+    return (only(L, lambda m: m == "cloth").render(PAINTS), only(L, lambda m: m == "second").render(PAINTS),
+            only(L, lambda m: m not in ("cloth", "second")).render(PAINTS))
 
 
 def clothes() -> dict[Path, bytes]:
@@ -130,18 +140,19 @@ def clothes() -> dict[Path, bytes]:
         has, drawn = {}, {b: worn(ident, b) for b, _ in suffixes}
         shapes[ident] = shape_json(drawn["wide"][1], drawn.get("slim", drawn["wide"])[1])
         for b, suffix in suffixes:
-            for kind, img in zip(("", "_trim"), _split(drawn[b][0])):
+            for kind, img in zip(KINDS, _split(drawn[b][0])):
                 if img.getbbox():
                     out[tex / f"{ident}{kind}{suffix}.png"] = png(img)
                     has[kind] = True
-        textures = {}
-        for kind, img in zip(("", "_trim"), clothes_fit.split(ident)):
+        textures, icon = {}, set()
+        for kind, img in zip(KINDS, clothes_fit.split(ident, SECONDS.get(ident, ("", ""))[1])):
             if img.getbbox():
                 out[CORE / f"textures/item/clothes/{ident}{kind}.png"] = png(img)
                 textures[f"layer{len(textures)}"] = f"exile_core:item/clothes/{ident}{kind}"
+                icon.add(kind)
         js(CORE / f"models/item/clothes/{ident}.json", {"parent": "minecraft:item/generated", "textures": textures})
         table.append({"id": ident, "place": p.place, **({"natural": "#" + p.natural} if p.natural else {}),
-                      "cloth": "" in has, "trim": "_trim" in has,
+                      "cloth": "" in has, "trim": "_trim" in has, **({"second": "#" + SECONDS[ident][0], "second_icon": "_second" in icon} if "_second" in has else {}),
                       **({"covers": True} if p.place == "head" and ident not in BARE_CROWN else {})})
     js(CORE.parents[1] / "exile_core/clothes.json", {
         "_comment": "Exile Core's clothes, in the order they are offered (tools/skins/clothes.py; vanity/Clothes.java).",

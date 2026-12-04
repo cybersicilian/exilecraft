@@ -192,7 +192,7 @@ public final class CharacterTable extends SimpleJsonResourceReloadListener {
         o.entrySet().forEach(e -> {
             if (!Garment.PLACES.contains(e.getKey())) throw new IllegalArgumentException("no vanity place " + e.getKey());
             JsonObject g = e.getValue().getAsJsonObject();
-            out.put(e.getKey(), new Garment(str(g, "item"), str(g, "colour"), str(g, "design")));
+            out.put(e.getKey(), new Garment(str(g, "item"), str(g, "colour"), str(g, "design"), str(g, "second")));
         });
         return Map.copyOf(out);
     }

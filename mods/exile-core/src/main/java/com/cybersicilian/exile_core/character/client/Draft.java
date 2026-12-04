@@ -13,9 +13,11 @@ import com.cybersicilian.exile_core.character.CharacterNet.OriginLine;
 import com.cybersicilian.exile_core.character.CharacterNet.SpeciesLine;
 import com.cybersicilian.exile_core.character.Wardrobe;
 import com.cybersicilian.exile_core.naming.PeopleNames;
+import com.cybersicilian.exile_core.vanity.ClothesItem;
 import com.cybersicilian.exile_core.vanity.VanityItems.Place;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -141,10 +143,18 @@ final class Draft {
         dressed = true;
     }
 
-    /** The clothes as the items they will be. */
+    /** The clothes as the items they will be, but none in a place the species' body is bare in. */
     Map<Place, ItemStack> worn() {
         if (worn == null) worn = Wardrobe.stacks(clothes, registries());
-        return worn;
+        if (Place.TOP_DOWN.stream().noneMatch(this::barred)) return worn;
+        Map<Place, ItemStack> out = new EnumMap<>(Place.class);
+        worn.forEach((place, stack) -> { if (!barred(place)) out.put(place, stack); });
+        return out;
+    }
+
+    /** Whether the species picked takes nothing in this vanity place (BareBody): the sheet doesn't offer it. */
+    boolean barred(Place place) {
+        return species != null && place.over != null && species.bare().contains(place.over.getName());
     }
 
     static RegistryAccess registries() { return Minecraft.getInstance().getConnection().registryAccess(); }
@@ -177,12 +187,13 @@ final class Draft {
         Map<String, Garment> next = new HashMap<>();
         for (Place place : Place.values()) {
             List<Item> from = Wardrobe.choices(place);
-            if (from.isEmpty() || rng.nextInt(100) >= rollOdds(place)) continue;
+            if (from.isEmpty() || barred(place) || rng.nextInt(100) >= rollOdds(place)) continue;
             Item item = from.get(rng.nextInt(from.size()));
             String colour = Wardrobe.dyeable(item) && rng.nextBoolean() ? DyeColor.byId(rng.nextInt(16)).getName() : "";
+            String second = item instanceof ClothesItem c && c.piece().second() && rng.nextBoolean() ? DyeColor.byId(rng.nextInt(16)).getName() : "";
             var designs = place == Place.CAPE ? Wardrobe.designs(registries()) : List.<Holder<BannerPattern>>of();
             String design = designs.isEmpty() ? "" : designs.get(rng.nextInt(designs.size())).getRegisteredName();
-            next.put(Wardrobe.id(place), new Garment(BuiltInRegistries.ITEM.getKey(item).toString(), colour, design));
+            next.put(Wardrobe.id(place), new Garment(BuiltInRegistries.ITEM.getKey(item).toString(), colour, design, second));
         }
         clothes(next);
     }

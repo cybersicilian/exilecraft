@@ -4,7 +4,7 @@ off a coat's (Fit.NECK). Head x -4..4, y -8..0, z -4..4; body x -4..4, y 0..12, 
 """
 from __future__ import annotations
 
-from clothes_art import METAL, SOFT, _hem, _rim, shaggy
+from clothes_art import METAL, SOFT, _hem, _rim, head_strap, shaggy
 from clothes_art_head import _pleats, _top_inner
 from hair_art import _tuft
 from shapes import BODIES, HEADS
@@ -35,13 +35,6 @@ def _holes(eyes, mouth=None, mat="soot"):
     return go
 
 
-def _strap(L: Layer, row: int, mat: str = "dark_leather"):
-    x0, y0, W, _ = HAT.band()
-    for x in range(W):
-        if HAT.side_of(x) != "front":
-            L.put(x0 + x, y0 + row, mat, 1)
-
-
 def monocle(L, S, s):
     S.cube("head", (-3.6, -5.2, -4.7), (3, 3, 1), "brass", s, grow=(-0.1, -0.1, -0.2), **METAL, paint=_lens("glass", 4))
     S.cube("head", (-3.4, -2.4, -4.6), (1, 4, 1), "brass", s + 1, grow=(-0.3, 0, -0.3), pivot=(-3, -2.4, -4.4), turn=(0, 0, 20),
@@ -49,22 +42,19 @@ def monocle(L, S, s):
 
 
 def goggles(L, S, s):
-    _strap(L, 3)
+    head_strap(S, 3, "dark_leather", s + 7)
     S.pair(HEADS, (-3.8, -5.2, -5.6), (3, 3, 2), mat="brass", seed=s, **METAL, paint=_lens("glass", 3))
     S.cube("head", (-0.8, -4.4, -5), (2, 1, 1), "dark_leather", s + 1, shades=(1, 2), weights=(1, 1))
 
 
 def round_shades(L, S, s):
-    for side in ("right", "left"):
-        x0, y0, w, _ = HAT.face(side)
-        for f in range(6):
-            L.put(x0 + (w - 1 - f if side == "right" else f), y0 + 3, "brass", 2)
+    head_strap(S, 3, "brass", s + 7, temples=True, **METAL)
     S.pair(HEADS, (-3.8, -5, -5.3), (3, 3, 1), mat="brass", seed=s, grow=(-0.1, -0.1, -0.2), **METAL, paint=_lens("soot", 1))
     S.cube("head", (-0.8, -4.4, -5.2), (2, 1, 1), "brass", s + 1, grow=(0, -0.3, -0.3), **METAL)
 
 
 def half_mask(L, S, s):
-    _strap(L, 3, "soot")
+    head_strap(S, 3, "soot", s + 7)
     S.cube("head", (-4.5, -6.2, -5.2), (9, 3, 1), "cloth", s, grow=(0, 0, -0.1), **SOFT,
            paint=lambda l, b: (_edge(l, b, "brass"), _holes(((2, 1), (3, 1), (5, 1), (6, 1)))(l, b)))
     S.cube("head", (3.8, -8.4, -5.1), (1, 3, 1), "cream", s + 1, pivot=(4, -6, -5), turn=(0, 0, -20), shades=(3, 4, 5), weights=(1, 2, 1),
@@ -79,13 +69,13 @@ def _edge(L: Layer, box: Box, mat: str):
 
 
 def porcelain_mask(L, S, s):
-    _strap(L, 2, "soot")
+    head_strap(S, 2, "soot", s + 7)
     S.cube("head", (-4, -8, -5), (8, 8, 1), "white", s, grow=(0.2, 0, -0.1), shades=(3, 4, 5), weights=(1, 4, 2),
            paint=_holes(((2, 3), (5, 3)), ((3, 6), (4, 6))))
 
 
 def fox_mask(L, S, s):
-    _strap(L, 2, "soot")
+    head_strap(S, 2, "soot", s + 7)
     S.cube("head", (-4, -8, -5), (8, 6, 1), "white", s, grow=(0.2, 0, -0.1), shades=(3, 4, 5), weights=(1, 4, 2),
            paint=lambda l, b: (_holes(((2, 3), (5, 3)))(l, b), _marks(l, b)))
     S.cube("head", (-2, -4.4, -7), (4, 3, 2), "white", s + 1, shades=(3, 4, 5), weights=(1, 3, 1),
@@ -101,7 +91,7 @@ def _marks(L: Layer, box: Box):
 
 
 def skull_mask(L, S, s):
-    _strap(L, 2, "soot")
+    head_strap(S, 2, "soot", s + 7)
     S.cube("head", (-4, -8.2, -5), (8, 6, 1), "cream", s, grow=(0.3, 0, -0.1), shades=(3, 4, 5), weights=(1, 4, 2),
            paint=_holes(((1, 2), (2, 2), (5, 2), (6, 2), (1, 3), (2, 3), (5, 3), (6, 3), (3, 4), (4, 4))))
     S.cube("head", (-3, -2.2, -5), (6, 2, 1), "cream", s + 1, grow=(0, 0, -0.1), shades=(3, 4), weights=(2, 1),
@@ -109,7 +99,7 @@ def skull_mask(L, S, s):
 
 
 def plague_mask(L, S, s):
-    _strap(L, 3)
+    head_strap(S, 3, "dark_leather", s + 7)
     L.wrap(HAT, "dark_leather", s, rows=range(4, 8), top=False, bottom=False)
     S.cube("head", (-4, -8, -5), (8, 6, 1), "dark_leather", s, grow=(0.2, 0, -0.1), shades=(1, 2, 3), weights=(1, 3, 1))
     S.pair(HEADS, (-3.6, -6, -5.6), (3, 3, 1), mat="brass", seed=s + 1, **METAL, paint=_lens("glass", 3))
@@ -118,14 +108,13 @@ def plague_mask(L, S, s):
 
 
 def veil(L, S, s):
-    _strap(L, 3, "cloth")
+    head_strap(S, 3, "cloth", s + 7)
     S.cube("head", (-4.4, -4.6, -5), (9, 6, 1), "cloth", s, grow=(0, 0, -0.3), pivot=(0, -4.6, -5), turn=(-6, 0, 0), sway=1.5,
            shades=(4, 5), weights=(2, 1), paint=_hem(None))
 
 
 def blindfold(L, S, s):
-    L.row(HAT, 3, "cloth", 2)
-    L.row(HAT, 4, "cloth", 1)
+    head_strap(S, 3, "cloth", s + 7, front=True, rows=2, **SOFT)
     S.cube("head", (-1, -5, 4.3), (2, 2, 1), "cloth", s, **SOFT)
     S.pair(HEADS, (-1.6, -3.6, 4.6), (1, 5, 1), mat="cloth", seed=s + 1, pivot=(0, -4, 5), turn=(14, 0, 12), sway=6, **SOFT)
 
