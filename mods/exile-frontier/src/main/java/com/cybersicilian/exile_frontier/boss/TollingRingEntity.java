@@ -12,6 +12,8 @@ import java.util.List;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -56,6 +58,11 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * hitbox, turning with the ring (its idle runs on the world clock, {@link WorldClockController}), and a hit on a bell
  * is a hit on the Ring. The six cracked bells break off at 7.5% of its health taken on them; one broken off before
  * its phase comes never rises as a loose bell, as the Gale Orrery's planets never fly once knocked off.
+ *
+ * <p>From the first phase its bells go out on sorties ({@link TollingRingSorties}, #2038): one hums, flies the line
+ * its sparks drew, rests where it lands and flies home. Its frame is parts too: the eight hoop segments and four
+ * spokes crack by their own hits and are destroyed at full damage, and bell N hangs on hoop segment N, so cutting a
+ * segment grounds its bell, on the hoop or out on the wing.
  */
 public class TollingRingEntity extends PartedBoss implements GeoEntity {
     /** The Ring's own particles (boss_particles/tolling_ring.json). */
@@ -85,12 +92,34 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
     private static final float SUMMON_BEAT = 20.0F * 60.0F / 138.0F;
     private int summonAt = -1000;
 
+    /** Bells out on a sortie and the humming bell, for the model ({@link TollingRingSorties#mask}). */
+    private static final EntityDataAccessor<Integer> SORTIE = SynchedEntityData.defineId(TollingRingEntity.class,
+            EntityDataSerializers.INT);
+    private final TollingRingSorties sorties = new TollingRingSorties(this);
+
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("animation.tolling_ring.idle");
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
 
     /** Each bell's bone, and zone: {@code bell_0} to {@code bell_7}. */
     public static String bell(int index) {
         return "bell_" + index;
+    }
+
+    /** Each hoop segment's bone and zone, {@code hoop_0} to {@code hoop_7}; bell N hangs on segment N. */
+    public static String hoop(int index) {
+        return "hoop_" + index;
+    }
+
+    /** The spokes from the hub to the hoop, at 0, 90, 180 and 270 degrees. */
+    private static final int SPOKES = 4;
+    /**
+     * A hoop segment's or spoke's health, as a share of the Ring's: the Slag Regent's plates' 6%, so a group can cut a
+     * segment while its bell is out on one sortie.
+     */
+    private static final float FRAME_SHARE = 0.06F;
+
+    public static String spoke(int index) {
+        return "spoke_" + index;
     }
 
     /**
@@ -105,6 +134,8 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
     private static List<BossParts.Hitbox> hitboxes() {
         List<BossParts.Hitbox> out = new ArrayList<>();
         for (int i = 0; i < TollingRingBells.COUNT; i++) out.add(BossParts.Hitbox.of(bell(i)));
+        for (int i = 0; i < TollingRingBells.COUNT; i++) out.add(BossParts.Hitbox.of(hoop(i)));
+        for (int i = 0; i < SPOKES; i++) out.add(BossParts.Hitbox.of(spoke(i)));
         return out;
     }
 
@@ -114,6 +145,9 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
             boolean breaks = TollingRingBells.brokenAt(i) != Integer.MAX_VALUE;
             out.add(breaks ? BossParts.Zone.breaks(bell(i), 1.0F, 0.075F, 0.0F) : BossParts.Zone.weak(bell(i), 1.0F));
         }
+        // The frame: plain iron (1.0), each bar destroyed once FRAME_SHARE of the Ring's health has landed on it.
+        for (int i = 0; i < TollingRingBells.COUNT; i++) out.add(BossParts.Zone.breaks(hoop(i), 1.0F, FRAME_SHARE, 0.0F));
+        for (int i = 0; i < SPOKES; i++) out.add(BossParts.Zone.breaks(spoke(i), 1.0F, FRAME_SHARE, 0.0F));
         return out;
     }
 
@@ -136,6 +170,47 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
     @Override
     protected BossParts.Spec partSpec() {
         return PARTS;
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(SORTIE, 0);
+    }
+
+    /** Bell {@code i} is out on a sortie, so its hook hangs empty. */
+    public boolean bellAway(int i) {
+        return TollingRingSorties.away(entityData.get(SORTIE), i);
+    }
+
+    /** Bell {@code i} is humming, the tell before it goes out: it shivers and its lip lights. */
+    public boolean bellHumming(int i) {
+        return TollingRingSorties.humming(entityData.get(SORTIE), i);
+    }
+
+    /** Server: a bell out on a sortie is where its entity is, and has no hitbox on the hoop meanwhile. */
+    @Override
+    protected @Nullable Vec3 partAway(String bone) {
+        return sorties.at(bone);
+    }
+
+    /** Server: where bell {@code i}'s hook is now, for a bell flying home (the middle of its hitbox there). */
+    @Nullable Vec3 hookAt(int i) {
+        return parts().restAt(bell(i));
+    }
+
+    /** Server: bell {@code i} is home, hanging from its hook again. */
+    void rehang(int i) {
+        sorties.rehang(i);
+    }
+
+    /** Server: a blow on bell {@code i} while it's out lands as a blow on that bell. */
+    boolean hurtAway(int i, DamageSource source, float amount) {
+        return parts().hurtAway(bell(i), source, amount);
+    }
+
+    void syncSortie() {
+        entityData.set(SORTIE, sorties.mask());
     }
 
     @Override
@@ -254,6 +329,7 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
             telegraph(level);
         }
         if (tollTimer >= period + lateBy) {
+            sorties.tolled();
             boolean allCleared = toll(level);
             lateBy = Resonance.hollow(level.getServer()) && allCleared ? 4 + random.nextInt(8) : 0;
             tollTimer = 0;
@@ -264,6 +340,7 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
         if (echoIn > 0 && --echoIn == 0) {
             toll(level);
         }
+        sorties.tick(level, tollTimer);
     }
 
     /**
@@ -275,22 +352,33 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
         for (int i = 0; i < TollingRingBells.COUNT; i++) {
             if (TollingRingBells.brokenAt(i) == phase && !parts().broken(bell(i))) {
                 parts().shatter(bell(i), true);
-                count++;
+                if (!sorties.snap(i)) count++; // one out on a sortie hunts from where it is
             }
         }
         return count;
     }
 
-    /** A bell knocked off by blows rings out its Resonance and is gone: it won't rise when its phase comes. */
+    /**
+     * A bell knocked off by blows rings out its Resonance and is gone (where it is, if out on a sortie): it won't rise
+     * when its phase comes. A hoop segment cut grounds the bell hung on it.
+     */
     @Override
     protected void onPartBroken(String zone, Vec3 at, @Nullable DamageSource source) {
+        int i = zone.indexOf('_') < 0 ? -1 : Integer.parseInt(zone.substring(zone.indexOf('_') + 1));
+        if (zone.startsWith("hoop_")) {
+            sorties.strand(i);
+            return;
+        }
+        if (!zone.startsWith("bell_")) return;
+        sorties.knockedOff(i);
         if (source != null && level() instanceof ServerLevel level) {
             level.sendParticles(FX.get("spark"), at.x, at.y, at.z, 30, 0.5, 0.6, 0.5, 0.2);
             level.playSound(null, at.x, at.y, at.z, SoundEvents.BELL_RESONATE, getSoundSource(), 2.0F, 0.5F);
         }
     }
 
-    private Iterable<Player> playersInReach() {
+    /** Everyone the Ring's tolls reach, and its sorties aim at. */
+    List<Player> playersInReach() {
         return level().getEntitiesOfClass(Player.class, getBoundingBox().inflate(18.0, 24.0, 18.0),
                 p -> !p.isCreative() && !p.isSpectator());
     }
@@ -339,7 +427,8 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
     }
 
     private boolean bellsRinging() {
-        return !level().getEntitiesOfClass(TollingBellEntity.class, getBoundingBox().inflate(48.0)).isEmpty();
+        return !level().getEntitiesOfClass(TollingBellEntity.class, getBoundingBox().inflate(48.0),
+                TollingBellEntity::ringing).isEmpty();
     }
 
     @Override

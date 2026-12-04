@@ -1,18 +1,11 @@
 {
  "model": "tolling_bell",
  "fps": 20,
- "springs": {
+ "hangs": {
   "bell_clapper": {
-   "driver": "bell",
-   "stiffness": 55,
-   "damping": 5,
-   "gain": 0.14,
-   "limit": 22,
-   "axes": [
-    1,
-    0,
-    1
-   ]
+   "damping": 1.2,
+   "limit": 28,
+   "soften": 0.04
   }
  },
  "clips": {
@@ -843,7 +836,7 @@
    ]
   },
   "lunge": {
-   "length": 0.6,
+   "length": 1.0,
    "loop": false,
    "keys": [
     {
@@ -875,6 +868,10 @@
     {
      "t": 0.6,
      "ease": "out",
+     "pose": {}
+    },
+    {
+     "t": 1.0,
      "pose": {}
     }
    ]

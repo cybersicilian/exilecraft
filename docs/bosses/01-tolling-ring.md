@@ -3,7 +3,8 @@
 **Rung / act / level band:** rung 1, Act 1, levels 5 to 12 (bestiary level 10). **Fight:** about 2.5 minutes,
 2 phases (3 in Dissonant). **Status:** built (phases 1 and 2, Dissonant echo, Hollow lateness, fork summon; the
 GeckoLib model, its idle, toll, break, death and summon clips and the bells as part hitboxes, 2026-12-03, below;
-the Hush, the toll line and the Last Hour are not built yet, #561). This plan is the final fight and lists what changes in that code.
+bell sorties from phase 1 and a breakable frame, #2038, 2026-12-03; the Hush, the toll line and the Last Hour are
+not built yet, #561). This plan is the final fight and lists what changes in that code.
 **Signature verb:** be off the ground on the beat. Every toll hits everyone touching the world at once, wherever
 they stand, so you read the Ring's rhythm and jump on it. Its pair, the Hush, hits everyone in the air, so you read
 which note is coming as well as when.
@@ -73,7 +74,10 @@ root
   and painted and baked by `tools/textures/bosses.py` like the Slag Regent and the Gale Orrery (bones `ring`, `hub`,
   `hub_window`, `chain_0..2`, `spoke_0..3`, `hoop_0..7`, `bell_N` with `bell_N_yoke`, `bell_N_clapper` and
   `bell_N_glow`, `tenor`, `tenor_bell`, `tenor_clapper`). Each bell is turned so its yoke lies along the hoop and it
-  swings out and in; the clappers are springs, so they lag the swing. The tenor's links 2 to 5 for the Last Hour
+  swings out and in. Every clapper (the loose bell's too) hangs free in its bell, a gravity pendulum (anim.py's
+  hangs; Ian, 2026-12-03: "The clapper in the tolling bell should be separate"): it stays plumb as the bell tips, lags
+  each swing and is knocked along by the lip 28° off the bell's axis (24° in the tenor). The loose bell's lunge runs on
+  0.4 s at rest while its clapper rings down. The tenor's links 2 to 5 for the Last Hour
   wait for that move.
 - **Texture:** the HD skin `geo_paint` paints at two texels a pixel (`bellbronze`, `iron`, `blackened_iron`), not
   hand-laid UVs: the six bells that ever break carry Resonance crack forks, the rest only verdigris.
@@ -93,11 +97,19 @@ root
     before its phase never rises as a loose bell (DESIGN-CALLS, "The Tolling Ring on boss parts"); at its phase the
     bells still on break off as before. Bells 3 and 7 never come loose, but like every part they are destroyed at
     full damage, 20% of the Ring's health taken on them (Ian, 2026-12-03).
-  - The hoop and spokes (4 px and 3 px bars) can't be hit, and arrows pass through them.
-  - Damage cracks spread over the bronze and iron as its health falls, and over each of the eight bells as it
-    takes its own hits, the two whole bells too (`BossCracks`, `tolling_ring_cracks.png`).
+  - The frame is parts too (#2038; Ian, 2026-12-03: "the tolling_ring's frame should be damageable"). The eight hoop
+    segments and four spokes are hitboxes on their bones (the 4 px and 3 px bars stand at least 0.4 blocks thick to
+    hit), plain iron (hitzone 1.0), each destroyed at 6% of the Ring's health taken on it (the Slag Regent's plates'
+    share), so a group can cut a segment while its bell is out on one sortie. Bell N hangs on hoop
+    segment N (from its corner to the next): cut that segment and the bell is grounded. On the hoop it falls off;
+    out on a sortie it can't come home and drops silent where it is. Either way it is knocked off and never rises
+    as a loose bell, so the frame's verb is cutting the hoop to ground the bell you fear. The hub and tenor stay the
+    Ring's own box.
+  - Damage cracks spread over the hub, chain and tenor as its health falls, and over each bell, hoop segment and
+    spoke as it takes its own hits (`BossCracks`, `tolling_ring_cracks.png`).
 - **Loose bell:** the same bell cubes with a snapped 2×3×2 yoke stub and the cracked bronze. Its entity is 0.9 × 1.5
-  (built). Its GeckoLib model sways as it hunts and lunges (draw back, ring forward) with its mouth lit.
+  (built). Its GeckoLib model sways as it hunts and lunges (draw back, ring forward) with its mouth lit. A bell out on
+  a sortie flies as the same entity, still the Ring's; while it's out its hook on the Ring's model hangs empty.
 
 ```
 side view, low hang (feet 0.5 block above the ground)
@@ -146,6 +158,7 @@ the hub pulses with it. A bar is 70 ticks (seven beats), and the toll lands on t
 | **Toll** | Bells draw back, inner lips light, a low bronze swell (`toll_draw`), orange sparks in a ring at every player's feet: 20 ticks. The first toll of the fight has 40 ticks. | Everyone in the fight touching the world takes the shockwave | Jump so you're off the ground at impact (feet 0.4 above any surface: from 1 to 11 ticks after a jump) | 25% (the first toll 12%) |
 | **Low hang** | Follows every toll | The Ring sinks until its feet are 0.5 blocks up, bell lips at 1.4, and hangs for 40 ticks | It isn't an attack: it's melee's window, and ranged players get it too | none |
 | **Hourstrike** (every second bar, landing 35 ticks after a toll) | A circle of radius 3 in sparks round one player's spot, fixed once drawn; the Ring leans over it (`hourstrike_draw`, a rising iron creak): 30 ticks | The Ring drops onto its footprint with a crash, then low-hangs there for 40 ticks | Step 3 blocks out; it takes players in turn, skipping anyone hit in the last 40 ticks | 30% |
+| **Bell sortie** (built, #2038; every second bar, from the beat after the toll) | It picks the next player in reach in turn; the hooked bell nearest them shivers, its lip lights and it hums (`BELL_RESONATE`, high), while a line of sparks runs from it to the spot it will strike, their feet as the hum began: 15 ticks | It unhooks and flies the line in 10 ticks, striking anyone it passes within 1.2 blocks once; it rests 30 ticks where it lands, then flies home, harmless | Sidestep the line. Hit it while it rests: the blow lands on the Ring as a blow on that bell, cracking it. Or cut its hoop segment while it's out and it lies silent | 20% |
 | **Hush** (from 75%: every third toll becomes a Hush) | Bells turn their mouths out, a high glassy ping (`hush`), blue-white sparks in a ring at every player's **head** height: 20 ticks | Everyone in the fight who is **in the air** takes it | Stay on the ground; don't jump | 25% |
 
 The order is fixed, so it can be learned: Toll, Toll, Hush. The tells differ in sound (low swell or high ping), in
@@ -156,7 +169,8 @@ where the sparks are (feet or head), in colour (orange or blue-white) and in wha
 2. The toll line grinds in from 20 to 14.
 3. The four cracked bells (0, 2, 4 and 6, as built) snap and fall onto four marks drawn 20 ticks before they land.
    The marks are 1.5-block circles at radius 8 around the anchor; a bell landing on you does 20%.
-4. The bells rise as loose bells.
+4. The bells rise as loose bells. A cracked bell out on a sortie at the Breaking doesn't fall: its chain snaps where
+   it is and it hunts from there (built, #2038).
 
 ### Phase 2, the Peal (50% to 0)
 
@@ -165,6 +179,7 @@ A bar is now 50 ticks; the low hang is 20 ticks and the phrase is the same. Hour
 | Attack | Tell (ticks) | Effect | Counterplay | Damage |
 | --- | --- | --- | --- | --- |
 | **Toll / Hush** | As in phase 1, still 20 ticks | As in phase 1, on the 50-tick bar | As in phase 1 | 30% / 30% |
+| **Bell sortie** (built) | As in phase 1, every bar, by the bells still on the hoop | As in phase 1. A cracked bell out at the Breaking snaps its chain and hunts as a loose bell from where it is | As in phase 1 | 20% |
 | **Loose bells** (four; the Ring takes a fifth of damage while any rings, built) | A bell shivers, its lip glows, and a rising hum comes from where it is (`bell_hum`, positional): 15 ticks | It lunges 6 blocks in a straight line in 8 ticks, then rests 30 ticks where it stopped | Sidestep the line. Hit it while it rests: 51 health for four players | 20% |
 | **Sympathy** | During each toll's 20-tick draw, every loose bell's lip glows blue-white and it rings with the draw | When the toll lands, each loose bell rings too, in a 3-block sphere | Be 3 blocks from any bell at impact. Jumping doesn't save you, distance does | 15% |
 | **Falter** (when the last loose bell falls) | The Ring cries a cracked hum (`falter`) and drops | 100 ticks low and limp: no attacks, no shield | Everyone in, the big damage window | none |

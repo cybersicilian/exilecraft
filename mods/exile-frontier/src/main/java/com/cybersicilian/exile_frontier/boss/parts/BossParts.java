@@ -252,6 +252,20 @@ public final class BossParts {
     }
 
     /**
+     * Server: a blow on a part away from the body ({@link PartedBoss#partAway}: a bell out on the wing). It lands as a
+     * blow on its hitbox would, through the boss's own rules, cracking that zone by its own hits.
+     */
+    public boolean hurtAway(String zone, DamageSource source, float amount) {
+        Zone z = zones.get(zone);
+        Entity by = source.getEntity();
+        if (z == null || by == null || by == boss || boss.level().isClientSide || broken.contains(zone)) return false;
+        Landing landing = new Landing(z, z.hitzone(), centreOf(z));
+        if (!blows.hurtFromPart(source, amount * landing.hitzone(), landing.hitzone(), landing.at())) return false;
+        wear(landing, amount, source);
+        return true;
+    }
+
+    /**
      * Every blow on the mob, once its own rules have had it: the parted base's {@code hurt} ends here with its
      * {@code super.hurt} as {@code own} ({@link PartBlows#struck}).
      */
@@ -366,12 +380,13 @@ public final class BossParts {
                 wider ? 0.55F : 0.8F + after * 0.05F);
     }
 
-    /** Where a zone is now: the middle of the first hitbox that carries it, else the boss's chest. */
+    /** Where a zone is now: where its part is away, else the middle of the first hitbox that carries it, else the boss's chest. */
     private Vec3 centreOf(Zone zone) {
         for (int i = 0; i < entities.length; i++) {
-            if (entities[i] != null && spec.hitboxes().get(i).zones().contains(zone.name())) {
-                return entities[i].getBoundingBox().getCenter();
-            }
+            if (!spec.hitboxes().get(i).zones().contains(zone.name())) continue;
+            Vec3 away = host.partAway(spec.hitboxes().get(i).bone());
+            if (away != null) return away;
+            if (entities[i] != null) return entities[i].getBoundingBox().getCenter();
         }
         return boss.position().add(0, boss.getBbHeight() * 0.6, 0);
     }
@@ -402,8 +417,9 @@ public final class BossParts {
         loop("idle", !walking);
         float yaw = boss.yBodyRot * Mth.DEG_TO_RAD;
         for (int i = 0; i < entities.length; i++) {
-            if (gone(i)) {
-                if (entities[i] != null) entities[i].discard(); // a zone broken quietly takes its hitbox too
+            if (gone(i) || host.partAway(spec.hitboxes().get(i).bone()) != null) {
+                // A zone broken quietly takes its hitbox too, and a part away from the body has none on it till it's back.
+                if (entities[i] != null) entities[i].discard();
                 entities[i] = null;
                 continue;
             }
@@ -495,6 +511,17 @@ public final class BossParts {
         probe.stopAnimation(clip);
         Vec3 off = BodyTurn.apply(boss, new Vec3(-local.x, local.y, -local.z).yRot(-boss.yBodyRot * Mth.DEG_TO_RAD), 1.0F); // as place()
         return boss.position().add(off);
+    }
+
+    /**
+     * Where the middle of {@code bone}'s hitbox stands now in the looping idle, as {@link #tick} poses it on the world
+     * clock: where a part that leaves the body sets off from and comes home to. Null before the boss's first tick.
+     */
+    public @Nullable Vec3 restAt(String bone) {
+        AnimationDefinition idle = player == null ? null : player.getAnimation("idle");
+        if (idle == null) return null;
+        double length = Math.max(1.0, idle.lengthInSeconds() * 20.0);
+        return boneAt("idle", (float) (boss.level().getGameTime() % length), bone);
     }
 
     /** Every hitbox the boss has standing, for tests and tools. */

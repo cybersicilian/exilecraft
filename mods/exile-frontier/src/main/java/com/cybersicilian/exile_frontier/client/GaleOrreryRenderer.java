@@ -19,8 +19,8 @@ import software.bernie.geckolib.cache.object.GeoBone;
  * this belongs in {@link BossGeoRenderer} as a hook its model names the bones for.
  */
 public class GaleOrreryRenderer extends BossGeoRenderer<GaleOrreryEntity> {
-    /** The storm's crackling bolts and a strike's lightning (their children are lit with them). */
-    private static final Set<String> LAMPS = Set.of("bolts", "lightning");
+    /** The storm's crackling bolts, a strike's lightning and the vane's head as it aims a lance (children lit too). */
+    private static final Set<String> LAMPS = Set.of("bolts", "lightning", "vane_glow");
 
     public GaleOrreryRenderer(EntityRendererProvider.Context context) {
         super(context, new GaleOrreryGeoModel(), 0.0F);

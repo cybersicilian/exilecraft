@@ -1,114 +1,51 @@
 {
  "model": "tolling_ring",
  "fps": 20,
- "springs": {
+ "hangs": {
   "bell_0_clapper": {
-   "driver": "bell_0",
-   "stiffness": 55,
-   "damping": 5,
-   "gain": 0.14,
-   "limit": 22,
-   "axes": [
-    1,
-    0,
-    1
-   ]
+   "damping": 1.2,
+   "limit": 28,
+   "soften": 0.04
   },
   "bell_1_clapper": {
-   "driver": "bell_1",
-   "stiffness": 55,
-   "damping": 5,
-   "gain": 0.14,
-   "limit": 22,
-   "axes": [
-    1,
-    0,
-    1
-   ]
+   "damping": 1.2,
+   "limit": 28,
+   "soften": 0.04
   },
   "bell_2_clapper": {
-   "driver": "bell_2",
-   "stiffness": 55,
-   "damping": 5,
-   "gain": 0.14,
-   "limit": 22,
-   "axes": [
-    1,
-    0,
-    1
-   ]
+   "damping": 1.2,
+   "limit": 28,
+   "soften": 0.04
   },
   "bell_3_clapper": {
-   "driver": "bell_3",
-   "stiffness": 55,
-   "damping": 5,
-   "gain": 0.14,
-   "limit": 22,
-   "axes": [
-    1,
-    0,
-    1
-   ]
+   "damping": 1.2,
+   "limit": 28,
+   "soften": 0.04
   },
   "bell_4_clapper": {
-   "driver": "bell_4",
-   "stiffness": 55,
-   "damping": 5,
-   "gain": 0.14,
-   "limit": 22,
-   "axes": [
-    1,
-    0,
-    1
-   ]
+   "damping": 1.2,
+   "limit": 28,
+   "soften": 0.04
   },
   "bell_5_clapper": {
-   "driver": "bell_5",
-   "stiffness": 55,
-   "damping": 5,
-   "gain": 0.14,
-   "limit": 22,
-   "axes": [
-    1,
-    0,
-    1
-   ]
+   "damping": 1.2,
+   "limit": 28,
+   "soften": 0.04
   },
   "bell_6_clapper": {
-   "driver": "bell_6",
-   "stiffness": 55,
-   "damping": 5,
-   "gain": 0.14,
-   "limit": 22,
-   "axes": [
-    1,
-    0,
-    1
-   ]
+   "damping": 1.2,
+   "limit": 28,
+   "soften": 0.04
   },
   "bell_7_clapper": {
-   "driver": "bell_7",
-   "stiffness": 55,
-   "damping": 5,
-   "gain": 0.14,
-   "limit": 22,
-   "axes": [
-    1,
-    0,
-    1
-   ]
+   "damping": 1.2,
+   "limit": 28,
+   "soften": 0.04
   },
   "tenor_clapper": {
-   "driver": "tenor",
-   "stiffness": 40,
-   "damping": 4,
-   "gain": 0.18,
-   "limit": 18,
-   "axes": [
-    1,
-    0,
-    1
-   ]
+   "damping": 1.2,
+   "limit": 24,
+   "soften": 0.04
   }
  },
  "clips": {

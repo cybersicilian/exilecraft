@@ -6542,6 +6542,40 @@ applied (`RegentPummel`, `boss_drafts/slag_regent_arm.py`, `docs/bosses/07-slag-
 - e. **The fist is the maul:** the extended fist is the maul's hitbox, so it can be struck while it is out, and a
   broken maul means no pummel. The waves and globs wait while it plays, so no other clip cuts it short.
 
+## The Gale Orrery's turning hoop, loose storm and vane lance ([#2043](https://github.com/cybersicilian/exilecraft/issues/2043), 2026-12-03)
+
+Ian: "I would like the outer gimbal of segments on the orrery to rotate as well, and the loose storm needs more rain
+and lightning fluidity, and the compass pointer at the top should also freely move and have an attack". Defaults
+applied (`gale_orrery_rig.py`, `gale_orrery_choreo.py`, `boss_drafts/loose_storm.py`, `OrreryLance`,
+`docs/bosses/08-gale-orrery.md`):
+
+- a. **The hoop turns in its own plane:** `gimbal_spin`, inside the rocking `gimbal`, carries the eight segments round
+  through a collar on each pin, once every 24 s backwards. A tumble about the pins would sweep the hoop through the
+  stem and the bob's axle; the in-plane turn keeps its 31–33 px shell. The idle clip went from 12 to 24 s so the
+  hoop's period differs from the ring's (two sweeps a turn); every other spin keeps its speed. Hitboxes and the
+  still-air lane of a broken segment (`OrreryRings`) follow the clip, so the lane now turns with ring and hoop.
+- b. **More rain, finer lightning:** the loose storm has its own draft (`loose_storm.py`). Rain is 40 fixed 144 px
+  streaks under the cloud's thick middle, scrolling down as a clip, so it never pokes out of the top; real rain and
+  splash particles land on the ground under it (heightmap, within 9 blocks). Four anvil crawlers run along its belly
+  a segment every 2 frames, and six short flicks snap from its flanks, all on step tracks; half play at rest, all of
+  them twice as fast while a strike gathers. Its random whole-cloud flicker is gone: the crawlers are the flicker.
+  The puffs roil on a 24 s churn. The strike itself is unchanged.
+- c. **The vane swings free:** a damped spring on the client (stiffness 0.15, damping 0.3; locked on 0.3 and 0.7),
+  swaying ±13° in the wind between gusts, a quarter of that in a gust's tell, still while aiming; each gust kicks it
+  round 25° a tick as it lands. It still settles on the gust's bearing inside the 1 s tell, so the tell reads as
+  before. Its dip is a second spring.
+- d. **The vane lance:** every 200 ticks (150 in phase two) it locks on a random player in reach with a clear line,
+  dips at them, lights its head (`vane_glow`) and whistles up for 25 ticks while a dotted wind line and a ring at
+  their feet mark the line; then a 1-block bolt flies the line up to 40 blocks or the first block, ¾ of the
+  Orrery's attack and a 1.6-block shove (times its gust share). The line is fixed at the lock, so a sidestep
+  dodges. Through the attack director like every tell.
+- e. **Never two bearings at once:** the lance only starts in the quiet after a gust lands with room for its whole
+  tell, and a gust's tell waits while a lance aims.
+- f. **The vane is a part:** 0.8 damage taken, worth 3% of the bar, and it breaks: the vane falls off and there is no
+  more lance, and a gust's tell is the wind streams alone. A cheap, readable way to switch an attack off, like the
+  Regent's maul.
+- g. **No cups:** the plan's anemometer cups were not built; Ian didn't ask for them and the arrow carries the read.
+
 ## Boss damage cracks (#1986, 2026-12-03)
 
 Ian: "I would also like damage cracks to spider across the models as well (shader effect perhaps?)"
@@ -6625,6 +6659,33 @@ Ian: "let's do the tolling bell." The Ring follows the Slag Regent and the Gale 
 4. **Sizes follow the plan:** the Ring's box 1.4 × 2.8 (hub and tenor), the loose bell's 0.9 × 1.5.
 5. **Known mismatch:** during a toll the server's bell hitboxes carry the idle sway (±6°) on top of the swing, since
    the server sums clips and GeckoLib lets the later controller win. Under a block at the bell's lip; left as is.
+
+## The Tolling Ring's bell sorties and breakable frame ([#2038](https://github.com/cybersicilian/exilecraft/issues/2038), 2026-12-03)
+
+Ian, of the Ring: "the tolling_ring's frame should be damageable, but I'm still not sure how it becomes a 'boss'",
+then "Maybe the bells detach and attack the player and then zoom back to the frame?" In phase 1 nothing came at the
+player (the toll lands through the ground), so it read as a metronome. Defaults taken, change what doesn't fit:
+
+1. **Sorties are the planned loose-bell lunge, brought into phase 1**, so phase 1 teaches phase 2. Every second bar
+   in phase 1 and every bar after, it picks the next player in reach in turn, and the hooked bell nearest them hums
+   15 ticks while sparks draw its line to their feet. It flies the line in 10 ticks, striking for 20% of health,
+   rests 30 ticks (the planned phase-2 loose bell's rest; 20 was also suggested) and flies home. The hum
+   starts on the beat after a toll, so the strike lands 25 ticks into the bar, before the next toll's 20-tick tell
+   (the loose-bell rule: never sidestep and jump at once).
+2. **A blow on a bell out on a sortie is a blow on that bell of the Ring.** It cracks that bell's zone and can knock
+   it off, where it shatters. The flying bell is the loose bell's entity and model, so it doesn't show the cracks
+   until it is home. A sortie isn't saved: a Ring loaded again has every bell on its hook.
+3. **At the Breaking, a cracked bell out on a sortie hunts as a loose bell from where it is** instead of a new one
+   rising from the hoop. Bells still on the hoop go on sortieing in phase 2; sortie bells don't count for the Ring's
+   loose-bell shield.
+4. **The frame is the eight hoop segments and four spokes**, plain iron, each destroyed at 6% of the Ring's health
+   taken on it (the Slag Regent's plates' share), so a segment can be cut while its bell is out on one sortie. The
+   hub and tenor are not parts: they are the Ring's own box, and a destroyed hub would leave the frame floating.
+5. **Bell N hangs on hoop segment N**, from its corner to the next. Cutting the segment grounds the bell: on the hoop
+   it falls off; out on a sortie it drops silent where it is. Either way it is knocked off, with no loose bell later.
+   That is the frame's own verb. Spokes have none beyond cracking and falling away.
+6. **Hitboxes stay the parts system's boxes**: square in plan, at least 0.4 blocks thick, so the bars are easy to hit
+   but their boxes overlap the bells' at the corners. A blow there lands on whichever box the crosshair meets first.
 
 ## The Splinter Matriarch, slice 1 ([#2046](https://github.com/cybersicilian/exilecraft/issues/2046), 2026-12-03)
 

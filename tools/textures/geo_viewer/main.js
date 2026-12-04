@@ -34,9 +34,9 @@ const MODELS = {
 const PLAIN = { transition: 0, zones: [], hitboxes: [], flues: [], shutClips: {}, deathClip: 'death', ambient: [],
   cracks: [], quicken: [], seams: null };
 const range = (prefix, n) => Array.from({ length: n }, (_, i) => `${prefix}${i}`);
-MODELS.gale_orrery = { ...PLAIN, cracks: ['glass', 'bob', ...range('segment_', 8), 'planet_a', 'planet_b',
+MODELS.gale_orrery = { ...PLAIN, cracks: ['glass', 'bob', 'vane', ...range('segment_', 8), 'planet_a', 'planet_b',
   ...range('gimbal_', 8), ...range('orbit_a_', 4), ...range('orbit_b_', 4)] };
-MODELS.tolling_ring = { ...PLAIN, cracks: range('bell_', 8) };
+MODELS.tolling_ring = { ...PLAIN, cracks: [...range('bell_', 8), ...range('hoop_', 8), ...range('spoke_', 4)] };
 MODELS.foundry_keeper = { ...PLAIN, zones: ['cradle', 'left_tongs'], hitboxes: ['mask', 'crucible', 'left_tongs'],
   cracks: ['head', 'cradle', 'left_tongs'] };
 MODELS.mossback_engine = { ...PLAIN, cracks: ['heart'], ambient: ['whirr'] };

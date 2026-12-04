@@ -11,7 +11,8 @@ The armillary, from the outside in:
   Its eight cracked slabs (``segment_N``) carry engraved filigree, a rim, finials and a Resonance jewel each
   (``ring_jewels``); ``edge_N`` is the glowing lip a gust shows.
 - ``gimbal``, a fine gilt hoop pinned to the gale ring at its sides, tips about that pin axis: the inner gimbal. Its
-  pins are the ``gimbal`` bone; the hoop is eight segments (``gimbal_N``, a bead in the middle of each).
+  pins and their collars are the ``gimbal`` bone; the hoop is eight segments (``gimbal_N``, a bead in the middle of
+  each) on ``gimbal_spin``, which turns it in its own plane through the collars (#2043).
 - ``orbit`` holds the planets' wire tracks, each in four quarters (``orbit_a_N``, ``orbit_b_N``); ``orbit_spin`` and
   ``orbit_spin_b`` carry each planet round on its own arm (A rising from the lower cap, B hanging from the upper, with
   a ``moon``), inside the gimbal, clear of the glass.
@@ -22,7 +23,7 @@ quarter is its own bone, so each is its own part hitbox in Exile Frontier's ``Ga
 - ``storm``, the thundercloud in the glass, is drawn in to 80% of the draft's, and six stepped bolts (``bolt_N`` under
   ``bolts``) cross the clear glass round it; the crackle clip flicks them on and off (#2003).
 
-It also writes ``loose_storm.geo.json``, the storm let out when the glass breaks (``loose_storm_model``).
+It also writes ``loose_storm.geo.json``, the storm let out when the glass breaks (``loose_storm.py``).
 
 Radii keep every part clear of the next however they turn (Ian, 2026-12-03: "The orrery's rotating rings shouldn't
 cut through the planets"): the glass reaches 14.8 at its waist, the planets 15 to 30.4 from the centre (B's band
@@ -38,6 +39,7 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from geo_build import cube, ring, rod  # noqa: E402
+import loose_storm  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CY = 36.0
@@ -127,14 +129,19 @@ def build(geo: dict) -> None:
     bone(geo, "ring_jewels", "gale_spin", centre, jewels)
     # The inner gimbal: a level gilt hoop pinned to the gale ring's inner face at its sides. The pins stay with the
     # ring; the hoop is eight segments, a bead in the middle of each, that break apart one by one.
+    # Ian, 2026-12-03: "the outer gimbal of segments on the orrery to rotate as well" (#2043). The hoop turns in its
+    # own plane (``gimbal_spin``), running through a collar on each pin, so it sweeps only the shell it sits in; a
+    # tumble about the pins would cut the stem above and the bob's axle below.
     pins = [rod((s * (GIMBAL_R + 0.5), CY, 0), (s * (INNER + 0.1), CY, 0), 1.0) for s in (-1, 1)]
-    bone(geo, "gimbal", "gale_ring", centre, pins)
+    collars = [cube((s * GIMBAL_R, CY, 0), (2.0, 2.5, 2.5)) for s in (-1, 1)]
+    bone(geo, "gimbal", "gale_ring", centre, pins + collars)
+    bone(geo, "gimbal_spin", "gimbal", centre, [])
     span = 360.0 / GIMBAL_SEGMENTS
-    for i in reversed(range(GIMBAL_SEGMENTS)):  # each goes in after the gimbal, so in reverse they read in order
+    for i in reversed(range(GIMBAL_SEGMENTS)):  # each goes in after the spin, so in reverse they read in order
         a = span * i
         arc = ring((0, CY, 0), GIMBAL_R, 1.0, 1.5, "xz", 40 // GIMBAL_SEGMENTS, start=a - span / 2, end=a + span / 2)
         bead = cube((GIMBAL_R * math.cos(math.radians(a)), CY, GIMBAL_R * math.sin(math.radians(a))), (1.5, 2, 1.5))
-        bone(geo, f"gimbal_{i}", "gimbal", centre, arc + [bead])
+        bone(geo, f"gimbal_{i}", "gimbal_spin", centre, arc + [bead])
     # The gale ring's bearing: two collars on the stem where it passes through the ring's top gap.
     bone(geo, "ring_axle", "gale_ring", centre, [cube((0, CY + OUT + 0.25, 0), (3, 1.5, 3)),
                                                 cube((0, CY + INNER + 0.75, 0), (3, 1.5, 3))])
@@ -203,8 +210,8 @@ def moon(geo: dict, at: tuple[float, float, float], radius: float, arm: float = 
 
 def vane(geo: dict) -> None:
     """The weathervane, raised clear of the ring: a long arrow built as a cross (a plate upright and a plate level) so
-    it reads from every side, a stepped head and a fletched tail, the pearl at its hub; under it a compass cross that
-    does not turn, each arm ending in a ball."""
+    it reads from every side, a stepped head and a fletched tail, the pearl at its hub, and a lamp over its head
+    (``vane_glow``) for the lance; under it a compass cross that does not turn, each arm ending in a ball."""
     rose = CY + OUT + 6.5  # the compass, clear above the ring's finials as they turn past
     top = rose + 8.0
     stem = next(b for b in geo["bones"] if b["name"] == "stem")
@@ -232,6 +239,13 @@ def vane(geo: dict) -> None:
             b["pivot"], b["cubes"] = [0.0, top, 0.0], cubes
         if b["name"] == "pearl":
             b["pivot"], b["cubes"] = [0.0, top, 0.0], [cube((0, top, 0), (3, 3, 3))]
+    # The arrowhead's lamp (#2043): a skin a quarter pixel proud of the head, lit while the vane lance aims.
+    glow = []
+    for i, half in enumerate((0.5, 1.5, 2.5, 3.5, 4.5)):
+        z = -23.5 + i * 1.5
+        glow.append(cube((0, top, z), (half * 2 + 0.5, 1.0, 2.0)))
+        glow.append(cube((0, top, z), (1.0, half * 2 + 0.5, 2.0)))
+    bone(geo, "vane_glow", "vane", [0.0, top, 0.0], glow)
 
 
 def profile(b: dict) -> dict[float, float]:
@@ -347,54 +361,6 @@ def planet_model(geo: dict) -> None:
 
 
 # The loose storm's puffs: (centre, base size); each is three crossed boxes, as the storm in the glass is.
-LOOSE_PUFFS = [((0, 27, 0), 18), ((-15, 25, 4), 14), ((15, 26, -3), 14), ((-5, 32, -9), 12), ((6, 33, 8), 12),
-               ((-24, 21, -5), 9), ((24, 22, 6), 9), ((3, 19, -13), 10), ((-4, 19, 12), 10)]
-# Its forks of lightning, stepped: (x, z) and the heights each run drops through, jogging sideways between them.
-LOOSE_FORKS = [((-8, 2), [(-8, 12, 7), (-11, 7, 2), (-7, 2, -4), (-10, -4, -9)]),
-               ((9, -3), [(9, 12, 8), (12, 8, 3), (8, 3, -4)])]
-
-
-def fork_cubes(z: float, runs: list[tuple[float, float, float]]) -> list[dict]:
-    out = []
-    for i, (x, top, bottom) in enumerate(runs):
-        out.append(cube((x, (top + bottom) / 2, z), (1.5, top - bottom + 1.5, 1.5)))
-        if i + 1 < len(runs):
-            nx = runs[i + 1][0]
-            out.append(cube(((x + nx) / 2, bottom, z), (abs(nx - x) + 1.5, 1.5, 1.5)))
-    return out
-
-
-def loose_storm_model() -> dict:
-    """The storm out of the broken glass (``loose_storm``, Ian, 2026-12-03: "The storm should run loose when the glass
-    is broken"): the glass's thundercloud grown wider than a cart, about 4 blocks across, its puffs churning
-    (``storm``), two stepped forks of lightning hanging under it (``lightning``, shown as it strikes) and two sheets of
-    rain streaks (``rain_a``, ``rain_b``) falling half a beat apart. The entity's feet are at y 0; the cloud hangs
-    12 to 40 px up."""
-    import random
-    geo = {"description": {"identifier": "geometry.exile_frontier.loose_storm", "texture_width": 16,
-                           "texture_height": 16, "visible_bounds_width": 5, "visible_bounds_height": 4,
-                           "visible_bounds_offset": [0, 1.5, 0]},
-           "bones": [{"name": "root", "pivot": [0, 0, 0]}]}
-    bone(geo, "storm", "root", [0.0, 26.0, 0.0], [])
-    for i, (c, b) in enumerate(LOOSE_PUFFS):
-        e = max(2, round(b / 4))
-        bone(geo, f"puff_{i}", "storm", list(map(float, c)),
-             [cube(c, (b + e, b, b)), cube(c, (b, b + e, b)), cube(c, (b, b, b + e))])
-    forks = []
-    for (_, z), runs in LOOSE_FORKS:
-        forks += fork_cubes(z, runs)
-    bone(geo, "lightning", "storm", [0.0, 12.0, 0.0], forks)
-    rng = random.Random(8)
-    streaks: list[list[dict]] = [[], []]
-    for n in range(24):
-        a, r = rng.uniform(0, 2 * math.pi), 24 * math.sqrt(rng.random())
-        x, z, top = r * math.cos(a), 0.7 * r * math.sin(a), rng.choice((8, 10, 12))
-        streaks[n % 2].append(cube((x, top - 3, z), (0.5, 6, 0.5)))
-    bone(geo, "rain_a", "root", [0.0, 6.0, 0.0], streaks[0])
-    bone(geo, "rain_b", "root", [0.0, 6.0, 0.0], streaks[1])
-    return {"format_version": "1.12.0", "minecraft:geometry": [geo]}
-
-
 def rebuild(name: str, fn) -> str:
     path = os.path.join(HERE, name + ".geo.json")
     with open(path) as f:
@@ -409,7 +375,7 @@ def main() -> None:
     path = rebuild("gale_orrery", build)
     rebuild("orrery_planet", planet_model)
     with open(os.path.join(HERE, "loose_storm.geo.json"), "w") as f:
-        json.dump(loose_storm_model(), f, indent=1)
+        json.dump(loose_storm.model(), f, indent=1)
     mats_path = os.path.join(HERE, "gale_orrery.materials.json")
     with open(mats_path) as f:
         mats = json.load(f)
@@ -434,8 +400,10 @@ def main() -> None:
         mats[f"glass_{level}"] = {"material": "resonance", "finish": ["glow"]}
     mats["glass_stump"] = {"material": "glass", "finish": ["clear"]}
     mats["bolts"] = {"material": "resonance", "finish": ["glow"]}  # the crackling bolts, as the strike's lightning
-    for name in ("rain_a", "rain_b"):  # the loose storm's rain
-        mats[name] = {"material": "glass", "finish": ["clear"]}
+    for name in ("rain_a", "rain_b"):  # the loose storm's old rain sheets
+        mats.pop(name, None)
+    mats.update(loose_storm.MATERIALS)
+    mats["vane_glow"] = {"material": "resonance", "finish": ["glow"]}  # the arrowhead, lit as the lance aims
     mats["compass"] = {"material": "gold", "finish": []}
     mats["stem"] = {"material": "brass", "finish": []}
     for name in ("cap_top", "cap_bottom", "vane"):  # the vane is gilt plate now, not a cloth flag

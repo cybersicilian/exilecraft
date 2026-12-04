@@ -12,6 +12,7 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LightningBolt;
@@ -30,7 +31,10 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 /**
  * The Gale Orrery's storm, out of its glass (Ian, 2026-12-03: "The storm should run loose when the glass is broken").
  * A thundercloud wider than a cart ({@code geo/entity/loose_storm.geo.json}) drifts over the fight after one player and
- * then another, slower than a walk, raining as it goes. Every few seconds it gathers a strike: it flickers and marks a
+ * then another, slower than a walk, raining to the ground as it goes, the rain splashing where it lands, and crawling
+ * with lightning: bolts run along its belly and snap out of its flanks all the time (Ian, 2026-12-03: "the loose storm
+ * needs more rain and lightning fluidity", #2043). Every few seconds it gathers a strike: it crackles twice as fast
+ * with all its bolts, flickers and marks a
  * ring on the ground under itself, on a player if one stands beneath it, and {@link #STRIKE_TELEGRAPH_TICKS} later
  * lightning comes down in the ring. Its tells go through the Orrery's {@link AttackDirector}, so they never pile onto the
  * Orrery's own.
@@ -58,6 +62,9 @@ public class LooseStormEntity extends Entity implements GeoEntity {
     public static final byte STRIKE_CUE = 76;
     private static final RawAnimation CHURN = RawAnimation.begin().thenLoop("animation.loose_storm.idle");
     private static final RawAnimation RAIN = RawAnimation.begin().thenLoop("animation.loose_storm.rain");
+    private static final RawAnimation CRACKLE = RawAnimation.begin().thenLoop("animation.loose_storm.crackle");
+    /** How far the rain reaches under the cloud's middle, in blocks: past this the ground is too far to splash. */
+    private static final int RAIN_REACH = 9;
 
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
     /** The Orrery it broke out of, by entity id; found again by distance if lost. */
@@ -113,6 +120,10 @@ public class LooseStormEntity extends Entity implements GeoEntity {
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
         controllers.add(new AnimationController<>(this, "churn", 0, state -> state.setAndContinue(CHURN)));
         controllers.add(new AnimationController<>(this, "rain", 0, state -> state.setAndContinue(RAIN)));
+        controllers.add(new AnimationController<>(this, "crackle", 0, state -> {
+            state.getController().setAnimationSpeed(gathering() ? 2.0 : 1.0);
+            return state.setAndContinue(CRACKLE);
+        }));
     }
 
     @Override
@@ -120,10 +131,10 @@ public class LooseStormEntity extends Entity implements GeoEntity {
         return geoCache;
     }
 
-    /** The cloud and its rain reach past the hitbox: draw it while any of it shows. */
+    /** The cloud and its rain reach past the hitbox, the rain down to the ground: draw it while any of it shows. */
     @Override
     public AABB getBoundingBoxForCulling() {
-        return getBoundingBox().inflate(0.5, 1.5, 0.5);
+        return getBoundingBox().inflate(0.5, 1.5, 0.5).expandTowards(0.0, -RAIN_REACH, 0.0);
     }
 
     @Override
@@ -137,12 +148,17 @@ public class LooseStormEntity extends Entity implements GeoEntity {
         }
     }
 
-    /** Client: lightning shows in the cloud as a strike lands, flickers while one gathers, and now and then besides. */
+    /** Client: the strike's forks show as it lands and flicker while it gathers. */
     public boolean flashing() {
         int since = tickCount - struck;
         int gathering = tickCount - gathered;
         boolean flicker = gathering < STRIKE_TELEGRAPH_TICKS && gathering % 6 < 2;
-        return (since >= 0 && since <= 4) || flicker || (tickCount + getId() * 13) % 61 < 2;
+        return (since >= 0 && since <= 4) || flicker;
+    }
+
+    /** Client: a strike is gathering, so all its bolts crawl and flick, twice as fast. */
+    public boolean gathering() {
+        return tickCount - gathered < STRIKE_TELEGRAPH_TICKS;
     }
 
     @Override
@@ -181,12 +197,22 @@ public class LooseStormEntity extends Entity implements GeoEntity {
         setPos(position().add(getDeltaMovement()));
     }
 
-    /** Client: rain falling out of its underside. */
+    /**
+     * Client: the rain splashing where it lands under the cloud (the model draws it falling), and a drip or two out of
+     * its belly. Only where the ground is in its reach.
+     */
     private void rain() {
         double half = getBbWidth() / 2.0;
-        for (int i = 0; i < 3; i++) {
+        for (int i = 0; i < 6; i++) {
+            double x = getX() + (random.nextDouble() * 2.0 - 1.0) * half * 0.85;
+            double z = getZ() + (random.nextDouble() * 2.0 - 1.0) * half * 0.6;
+            int ground = level().getHeight(Heightmap.Types.MOTION_BLOCKING, Mth.floor(x), Mth.floor(z));
+            if (ground > getY() || ground < getY() - RAIN_REACH) continue;
+            level().addParticle(i < 4 ? ParticleTypes.RAIN : ParticleTypes.SPLASH, x, ground + 0.05, z, 0.0, 0.0, 0.0);
+        }
+        if (random.nextInt(3) == 0) {
             level().addParticle(ParticleTypes.FALLING_WATER, getX() + (random.nextDouble() * 2.0 - 1.0) * half,
-                    getY() + 0.3, getZ() + (random.nextDouble() * 2.0 - 1.0) * half, 0.0, 0.0, 0.0);
+                    getY() + 0.8, getZ() + (random.nextDouble() * 2.0 - 1.0) * half * 0.7, 0.0, 0.0, 0.0);
         }
     }
 

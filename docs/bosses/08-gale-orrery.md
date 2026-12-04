@@ -66,7 +66,10 @@ From the outside in:
   turning once every 12 s about the upright, pinned on the stem above and the bob's axle below (the outer gimbal).
   Their inner lips glow only through a gust's tell.
 - **Gimbal:** a fine gilt hoop with tick marks and beads, pinned to the gale ring at its sides, rocking ±35°: eight
-  segments (`gimbal_0` to `gimbal_7`, a bead in each), each one a part of its own.
+  segments (`gimbal_0` to `gimbal_7`, a bead in each), each one a part of its own. The hoop also turns in its own
+  plane (`gimbal_spin`, #2043, Ian, 2026-12-03: "I would like the outer gimbal of segments on the orrery to rotate as
+  well"), back through a collar on each pin once every 24 s, so it creeps round the world once a turn of the clock
+  while the ring sweeps twice; a tumble about the pins would cut the stem and the bob's axle.
 - **Orbits:** each planet rides its own arm at its own height and speed: the green one rising from the lower cap
   (three times round in 12 s), the blue one hanging from the upper (twice, the other way) with a moon on a crank
   above it; each spins on its axis, and a fine wire track runs under each orbit, in quarters (`orbit_a_0` to `_3`,
@@ -87,10 +90,14 @@ From the outside in:
   to 42.5 (finials 45), so no ring, glass or wire passes through a planet in any clip; the summon's dead slabs hang
   slack outward and the dying ones are thrown clear of the arms. The armillary is about 5.6 blocks across.
 - **Weathervane:** a long gilt arrow with a stepped head and fletched tail, built as a cross so it reads from any
-  side, above a compass cross that does not turn. It points the way the next gust will shove you (synced `VANE`, set
-  as the tell starts) and stays on the last one.
+  side, above a compass cross that does not turn. It swings free on a damped spring (#2043, Ian, 2026-12-03: "the
+  compass pointer at the top should also freely move and have an attack"): it sways in the wind between gusts,
+  overshoots and wobbles when it turns, is spun round by each gust as it lands, and settles inside a gust's 1 s tell on
+  the way that gust will shove you (synced `VANE`). It aims the vane lance (below): it locks on, dips its head down the
+  line (synced `VANE_DIP`) and its head lights (`vane_glow`, full bright). It is a part of its own and can be broken
+  off, which ends the lance.
 
-Clips: idle (12 s loop), gust_windup (the ring opens and the body rears through the 1 s tell), gust (the slabs clap
+Clips: idle (24 s loop), gust_windup (the ring opens and the body rears through the 1 s tell), gust (the slabs clap
 shut and it lunges as the shove lands), lightning_call (the storm gathers for 1.5 s and cracks with the bolt),
 release, summon (B08's 24 beats at 150 bpm, as the reveal scene cuts them) and death (3 s, the slabs torn off and
 falling).
@@ -103,6 +110,7 @@ plays on the hitboxes on the same cue as on the clients.
 
 | Hitbox (bone) | Zone | Hitzone | Breaks at (share of max health, whole hits) | Once broken |
 | --- | --- | --- | --- | --- |
+| `vane` | the weathervane | 0.8 | 3% | it snaps off: no more vane lance, and a gust's tell is the wind streams alone |
 | `glass` | the storm glass | 1.5 (a weak spot) | 6% (it cracks, the storm's light leaking through) | it shatters, leaving teeth at its collars and the storm loose (below); the empty cage takes 2.0, and the Orrery calls no lightning of its own |
 | `bob` | the plumb bob | 1.0, the low target | 20% | destroyed: the bob falls away, its hitbox with it |
 | `segment_0` to `segment_7` | each slab of the gale ring | 0.6 (brass) | 2.5% each | it tears off and its hitbox goes; every gust loses its share, down to 40% with the ring bare |
@@ -115,7 +123,8 @@ destructible"; `OrreryRings`). The gale ring's slabs did already; now the gimbal
 quarters do too, each with its own verb:
 
 - **A gap in the gimbal is a lane of still air.** Anyone in line with a broken gimbal segment, seen from above, is
-  spared the sweeping gust. The lane turns with the gale ring (a turn every 12 s), so you step into it as it comes round.
+  spared the sweeping gust. The lane turns with the gale ring and the hoop (a turn every 24 s, the hoop creeping
+  through its pins as the ring sweeps), so you step into it as it comes round.
   The gust's tell shows it: no wind streams through you when you will stand in the lane as the gust lands. Aimed
   gusts (Hollow) still reach you there.
 - **A gap in a track derails its planet.** While the planets ride their arms (phase one), a planet that runs onto a
@@ -130,8 +139,13 @@ runs through a hitbox lands on that part, so the glass inside the body box can b
 plain. Lightning never hurts it, and the planets' shield (a fifth of the damage) applies to part hits too.
 
 **The loose storm** (Ian, 2026-12-03: "The storm should run loose when the glass is broken"). When the glass shatters
-the storm inside escapes as its own entity, `loose_storm` (`LooseStormEntity`, model `loose_storm.geo.json` from
-`gale_orrery_rig.py`): the glass's thundercloud grown about 4 blocks across, churning and raining. It drifts over the
+the storm inside escapes as its own entity, `loose_storm` (`LooseStormEntity`, model and clips from
+`boss_drafts/loose_storm.py`): the glass's thundercloud grown about 4 blocks across, its puffs roiling (each drifts
+round a small ellipse and swells on a beat of its own). Rain falls from its thick middle to the ground in steady
+streaks, 40 columns of them, and splashes where it lands; anvil crawlers run along its belly, a bright worm of a bolt
+crossing it segment by segment, and short bolts snap out of its flanks (#2043, Ian, 2026-12-03: "the loose storm
+needs more rain and lightning fluidity"). Half its crawlers and flicks play at rest; while a strike gathers all of
+them do, twice as fast. It drifts over the
 fight 7 blocks above one player and then another (it turns to someone else every 8 s), at most 0.12 blocks a tick, about
 half a walk. Every 3.5 s (2.25 s once Dissonant) it gathers a strike: the cloud flickers, a thunder rumble, and the
 Orrery's spark ring marks the ground under it, on a player standing within 3 blocks of its middle or else straight down;
@@ -239,8 +253,9 @@ them at half strength. After the rim catch they have 40 ticks. An Adrenaline dod
 ticks of wind immunity.
 
 **Spacing:** only one of Downdraft, Bearing drop, Ring jet, Low pass, Planet swing and Conjunction is in its tell at a
-time per source (each planet is its own source). Crosswind and Ring jet both point the vane, so their tells never
-overlap. A gust's landing is scheduled at least 15 ticks from any other
+time per source (each planet is its own source). Crosswind, Ring jet and Vane lance all point the vane, so their tells
+never overlap: the lance only locks on in the quiet after a gust lands, with room for its whole tell before the next
+gust's, and a gust's tell waits while a lance is aiming (as built, #2043). A gust's landing is scheduled at least 15 ticks from any other
 landing. The tell itself never stretches or shrinks: the same tell always means the same attack on the same count.
 
 ### Phase 1 (100% to 50%, about 110 s)
@@ -253,6 +268,7 @@ ground, so the bob hangs 2.5 blocks up, in reach of a sword.
 | Crosswind (every 80 ticks) | 30 ticks: the vane and bob point downwind, `gust_windup` whistles up in pitch, wind ribbons stream through each player along the bearing | a shove along the bearing | crouch on the ground, or step into lee; best both | 0 (wall slam 15%, rim 20%) |
 | Downdraft (when someone has stood within 4 blocks under it for 20 ticks; at most every 240 ticks) | 25 ticks: a 4-block ring of cloud on the ground spirals inward, the bob winds up, a falling whoosh | everyone in the ring is slammed down and pushed 3 blocks out | step out of the ring | 20% |
 | Bearing drop (every 300 ticks) | 30 ticks: a 2-block ring of sparks under each player (up to 6), ticking clicks; the brass bearings are seen falling for the last 15 | a bearing lands on each ring | leave your ring; don't stack rings | 20% each, 2-block radius |
+| Vane lance (every 200 ticks, in the quiet after a gust lands; as built, #2043) | 25 ticks: the vane stops swinging and locks on one player, dipping its head at them; its arrowhead lights, a breeze inhales and whistles twice, rising; a dotted line of wind runs from the head to them with a mote running down it, and a ring where they stand | a narrow bolt of wind (1 block wide) shoots down the line, up to 40 blocks or the first block: whoever it passes through is hit and thrown along it | sidestep out of the ring; the line is fixed when the vane locks on. Break the vane off and there is no more lance | ¾ of its attack (6 as built), and a shove |
 | Ring jet (from 75%, every 400 ticks) | 30 ticks: the vane snaps to a bearing, the gale ring tips to face down it with a grinding, its sails blur and its inner edge glows, a rising roar; a 4-block-wide lane of wind ribbons streams from the Orrery to the rim along the bearing | a 20-tick jet down the lane that ignores bracing: anyone in it and not in lee is thrown 14 blocks downwind | step sideways out of the lane, or get behind a crag, pin, planet or the boss inside it; crouching does not help | 0 (wall slam 15%, rim 20%) |
 
 **Melee and range both pay.** Downdraft punishes standing under it. Bearing drops spread everyone out. Crosswinds
@@ -276,6 +292,7 @@ with full health.
 | Planet swing (each planet, every 160 ticks, never within 30 ticks of the other) | 25 ticks: the planet stops in its orbit, brightens, whistles; a cloud line marks a straight path through its target's position at that moment. Planet A aims at the player farthest from the boss; B at a random one | it flies the line at 0.8 blocks a tick, 6 blocks past the mark, then returns. The line is locked and the planet does not home | sidestep the 1.5-block line | 25% and a shove along the line |
 | Low pass (every 400 ticks) | 30 ticks: it climbs 4 blocks, the lens flares, a low horn; its shadow streaks a 4-block lane through the rod | it dives across the summit 2 blocks up, through the centre | leave the lane | 30% and thrown out of the lane |
 | Settle (after every Low pass) | it stops at the far rim with its bob 0.5 blocks up and its rings slowed | 60 ticks with no Downdraft: the melee window | run in and hit the bob and body | none |
+| Vane lance | as phase 1, every 150 ticks | as phase 1 | as phase 1 | as phase 1 |
 | Ring jet | as phase 1, every 360 ticks | as phase 1; an orbiting planet crossing the lane is moving lee | as phase 1 | 0 (+15% / 20%) |
 | **The Conjunction** (first at 600 ticks into phase 2, then every 900) | 60 ticks: the rings stop dead and line up, the stripe glows full, the planets swing into line with it on one bearing (embedded planets stay put), a rising organ drone, and it sinks to the summit's centre and sits on the ground | the **Great Gale**: 40 ticks of steady wind along the line that ignores bracing. Then it sits there for 40 more ticks, taking 150% damage | get into its lee (a 4-block-wide shadow behind it, 10 deep) or behind an embedded planet or a pin; then hit its back | 10% per 10 ticks outside lee (up to 40%), plus the rim buffet 20% |
 

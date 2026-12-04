@@ -7,9 +7,11 @@ Ian, 2026-12-03: the Orrery "needs more gimbal, animation", and its orbs "a bett
 here rather than typed, because the gale ring's eight slabs open and close along their own radii and a key must list
 every bone it holds (a bone a key leaves out is at rest there). Run this, then ``bosses.py``.
 
-The idle (12 s loop, on the "move" controller) turns everything at once and at its own rate: the gale ring about the
-upright axis (once), the inner gimbal rocking ±35° on its pins, planet A round its arm three times and B the other
-way twice, each planet on its own axis, B's moon round B, the storm churning, the pearl spinning, the bob swinging.
+The idle (24 s loop, on the "move" controller) turns everything at once and at its own rate: the gale ring about the
+upright axis (once every 12 s), the inner gimbal rocking ±35° on its pins every 12 s while its hoop turns back through
+them once in the loop (#2043: it creeps round once every 24 s, never in step with the ring), planet A round its arm
+three times every 12 s and B the other way twice, each planet on its own axis, B's moon round B, the storm churning,
+the pearl spinning, the bob swinging.
 Action clips (on "action") never key those spinning bones, so a gust or a strike never stops the clockwork. The
 crackle (4 s loop, on its own "crackle" controller) keys only the storm's bolts, flicking them on and off (#2003).
 
@@ -24,6 +26,7 @@ import math
 import os
 import random
 
+import loose_storm
 from gale_orrery_rig import BOLTS, STORM_PUFFS, puff_centre
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -120,12 +123,12 @@ def spin(bone: str, turns: float, length: float, axis: int = 1) -> list[tuple]:
 
 
 def idle() -> dict:
-    length = 12.0
+    length = 24.0
     layers = [
-        spin("gale_ring", 1, length), spin("orbit_spin", 3, length), spin("orbit_spin_b", -2, length),
-        spin("planet_a", -4, length), spin("planet_b", 4, length), spin("pearl", 3, length),
-        spin("storm", -1, length),
-        wave("gimbal", 0, 35, 12, length),
+        spin("gale_ring", 2, length), spin("orbit_spin", 6, length), spin("orbit_spin_b", -4, length),
+        spin("planet_a", -8, length), spin("planet_b", 8, length), spin("pearl", 6, length),
+        spin("storm", -2, length),
+        wave("gimbal", 0, 35, 12, length), spin("gimbal_spin", -1, length),
         wave("core", 1, 1.5, 6, length, "position"), wave("vane", 0, 3, 3, length),
         wave("bob", 2, 6, 4, length),
     ]
@@ -332,28 +335,8 @@ def planet() -> dict:
                   "knockout": {"length": 1.0, "loop": "hold", "keys": knockout}}}
 
 
-def loose_storm() -> dict:
-    """The storm out of the broken glass: it churns once round every 24 s, each puff heaving on its own beat, and two
-    sheets of rain fall 10 px every half second, half a beat apart, each snapping back to the cloud at its bottom (a
-    second controller plays the rain, so the churn never holds it still)."""
-    length = 24.0
-    layers = [spin("storm", 1, length)]
-    for n in range(9):
-        layers.append(wave(f"puff_{n}", 1, 1.2, 4, length, "position", phase=n))
-    churn = layered(length, layers)
-    fall = 10.0
-
-    def rain(t: float, a: float, b: float) -> dict:
-        return key(t, {"rain_a": {"position": [0, -a, 0]}, "rain_b": {"position": [0, -b, 0]}}, "linear")
-    rain_keys = [rain(0.0, 0.0, fall / 2), rain(0.25, fall / 2, fall), rain(0.26, fall * 0.52, 0.0),
-                 rain(0.5, fall, fall / 2)]
-    return {"model": "loose_storm", "fps": 20, "clips": {
-        "idle": {"length": length, "loop": True, "keys": churn},
-        "rain": {"length": 0.5, "loop": True, "keys": rain_keys}}}
-
-
 def main() -> None:
-    for name, data in (("gale_orrery", orrery()), ("orrery_planet", planet()), ("loose_storm", loose_storm())):
+    for name, data in (("gale_orrery", orrery()), ("orrery_planet", planet()), ("loose_storm", loose_storm.choreo())):
         path = os.path.join(HERE, name + ".choreo.json")
         with open(path, "w") as f:
             f.write(json.dumps(data, indent=1) + "\n")

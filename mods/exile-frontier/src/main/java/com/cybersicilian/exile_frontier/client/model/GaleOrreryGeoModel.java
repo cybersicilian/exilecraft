@@ -9,8 +9,9 @@ import software.bernie.geckolib.model.DefaultedEntityGeoModel;
 
 /**
  * The Gale Orrery's GeckoLib model ({@code geo/entity/gale_orrery.geo.json}, built by {@code tools/textures/bosses.py}).
- * The weathervane turns to point the way the next gust will shove ({@link GaleOrreryEntity#vaneYaw}, on top of its
- * clips' flutter, which key the vane every frame), the gale ring's lips glow through a gust's tell, the planets leave
+ * The weathervane swings on its spring to point the way the next gust will shove ({@link GaleOrreryEntity#vaneYaw}, on
+ * top of its clips' flutter, which key the vane every frame), dipping and lighting its head as it aims a lance
+ * ({@link GaleOrreryEntity#lanceLit}), the gale ring's lips glow through a gust's tell, the planets leave
  * their arms once the release has thrown them, and lightning shows in the storm glass as a strike lands, small bolts
  * crackling round the cloud between strikes, more of them as it is hurt. A slab,
  * planet or ring segment broken off its part hitbox ({@link BossWear}) is no longer drawn, and once the glass shatters its storm has
@@ -36,7 +37,13 @@ public class GaleOrreryGeoModel extends DefaultedEntityGeoModel<GaleOrreryEntity
         // The model turns with the body (180 - body yaw); a vane turned by (body - wind) then points along the wind.
         float body = Mth.rotLerp(partial, orrery.yBodyRotO, orrery.yBodyRot);
         float turn = Mth.wrapDegrees(body - orrery.vaneYaw(partial)) * Mth.DEG_TO_RAD;
-        getBone("vane").ifPresent(b -> b.setRotY(b.getRotY() + turn));
+        // It dips its head down a lance's line (GeckoLib's x turns against Bedrock's, whose +x tips the head down).
+        float dip = orrery.vaneDip(partial) * Mth.DEG_TO_RAD;
+        getBone("vane").ifPresent(b -> {
+            b.setRotY(b.getRotY() + turn);
+            b.setRotX(b.getRotX() - dip);
+        });
+        getBone("vane_glow").ifPresent(b -> b.setHidden(!orrery.lanceLit()));
         getBone("gale_edges").ifPresent(b -> b.setHidden(!orrery.gustTold()));
         // A slab or planet broken off is simply gone (no stump); a slab's glowing lip goes with it.
         BossWear.apply(this, orrery.parts(), ZONES);

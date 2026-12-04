@@ -17,7 +17,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
  * The Gale Orrery's ring segments (#1991, {@link OrreryRings}): each gimbal segment and track quarter is a hitbox of its
- * own and breaks alone, a gap in the gimbal is still air in line with it, and a gap in a track derails its planet.
+ * own and breaks alone, a gap in the gimbal is still air in line with it, a gap in a track derails its planet, and
+ * the gimbal's hoop turns in the ring that carries it (#2043).
  *
  * <p>Each test is a batch of its own: a test that passes discards every entity within a block of its small "empty"
  * structure, and the Orrery is big enough to reach into its neighbours'. Each waits for the Orrery's first tick, which
@@ -49,6 +50,29 @@ public final class OrreryRingsGameTest {
             Set<String> bones = hitboxBones(orrery);
             helper.assertFalse(bones.contains("gimbal_3"), "a broken gimbal segment keeps its hitbox");
             helper.assertTrue(bones.contains("gimbal_2") && bones.contains("gimbal_4"), "its neighbours lost theirs");
+            orrery.discard();
+        }).thenSucceed();
+    }
+
+    /** Seen from above, the bearing (degrees) of {@code bone} from the Orrery, {@code ahead} ticks from now. */
+    private static double bearing(GaleOrreryEntity orrery, String bone, int ahead) {
+        Vec3 at = OrreryRings.at(orrery, bone, ahead);
+        return Math.toDegrees(Math.atan2(at.z - orrery.getZ(), at.x - orrery.getX()));
+    }
+
+    /**
+     * The gimbal's hoop turns through its pins (#2043): over six seconds a segment moves round the gale ring that carries
+     * it by about a quarter turn, where a hoop that only rocked would keep within a few degrees of the same slab.
+     */
+    @GameTest(template = "empty", timeoutTicks = 100, batch = "orrery_rings_turn")
+    public static void gimbalHoopTurnsInTheRing(GameTestHelper helper) {
+        GaleOrreryEntity orrery = helper.spawn(FrontierRegistries.GALE_ORRERY.get(), new BlockPos(3, 2, 3));
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(OrreryRings.at(orrery, "gimbal_0", 0) != null,
+                "no pose for the gimbal segment")).thenExecute(() -> {
+            double now = bearing(orrery, "gimbal_0", 0) - bearing(orrery, "segment_0", 0);
+            double later = bearing(orrery, "gimbal_0", 120) - bearing(orrery, "segment_0", 120);
+            double moved = Math.abs(net.minecraft.util.Mth.wrapDegrees(later - now));
+            helper.assertTrue(moved > 45.0 && moved < 135.0, "the hoop moved " + moved + " degrees round its ring in 6 s");
             orrery.discard();
         }).thenSucceed();
     }

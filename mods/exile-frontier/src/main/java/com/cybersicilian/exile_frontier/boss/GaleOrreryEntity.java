@@ -78,8 +78,10 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * brace: anyone who stays still on the ground for three seconds gets a gust aimed straight at them.
  *
  * <p>Its look is a GeckoLib armillary ({@code geo/entity/gale_orrery.geo.json}, {@code GaleOrreryGeoModel}): the gale
- * ring turns about the upright, the gimbal rocks inside it, each planet rides its own arm, and the weathervane on top
- * points the way the next gust will shove you ({@link #VANE}, set as its tell starts). Each move is an entity event
+ * ring turns about the upright, the gimbal rocks inside it while its hoop turns through its pins (#2043), each planet
+ * rides its own arm, and the weathervane on top swings on a spring in the wind and settles on the way the next gust
+ * will shove you ({@link #VANE}, set as its tell starts). Between gusts the vane locks on one player and lances a bolt
+ * of wind down the line it points ({@link OrreryLance}). Each move is an entity event
  * (the {@code *_CUE} ids) that plays its clip on the "action" controller ({@link #CLIPS}), cut to the server's timing:
  * the ring opens through the gust's one-second tell and claps shut as it lands, the storm gathers through a strike's
  * call and cracks as the bolt falls, and at half health the orbit whips its planets loose ({@link #RELEASE_TICKS}).
@@ -88,7 +90,8 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * <p>Its body is Monster Expansion's part hitboxes on that model's bones ({@link #PARTS}, #1953): the storm glass a
  * weak spot that cracks and shatters, baring the storm (Ian, 2026-12-03: "The orrery's glass middle should be
  * destructible as should the planets"), eight gale-ring slabs that break off and weaken every gust, the two arm planets, which never fly loose
- * if broken off first, the plumb bob, the low target, and every segment of its fine rings ({@link OrreryRings}): a gap
+ * if broken off first, the plumb bob, the low target, the weathervane (broken off, no lance), and every segment of its
+ * fine rings ({@link OrreryRings}): a gap
  * in the gimbal leaves a lane of still air, a gap in a planet's track derails it. The idle runs on the world clock
  * ({@link WorldClockController}), so the spinning ring's hitboxes stand where it is drawn.
  */
@@ -99,11 +102,16 @@ public class GaleOrreryEntity extends PartedBoss implements GeoEntity {
     /** The world yaw (degrees) the next or last gust blows toward; the vane points it. */
     private static final EntityDataAccessor<Float> VANE =
             SynchedEntityData.defineId(GaleOrreryEntity.class, EntityDataSerializers.FLOAT);
+    /** How far below level the vane's head dips (degrees): 0 but while the lance aims down at someone. */
+    private static final EntityDataAccessor<Float> VANE_DIP =
+            SynchedEntityData.defineId(GaleOrreryEntity.class, EntityDataSerializers.FLOAT);
     public static final byte GUST_WINDUP_CUE = 70;
     public static final byte GUST_CUE = 71;
     public static final byte LIGHTNING_CUE = 72;
     public static final byte RELEASE_CUE = 73;
     public static final byte SUMMON_CUE = 74;
+    /** The vane locks on for a lance: its head lights (no clip of its own; {@link OrreryLance}). */
+    public static final byte LANCE_CUE = 75;
     /** Each cue's clip ({@code animation.gale_orrery.<clip>}), by cue id less {@link #GUST_WINDUP_CUE}. */
     private static final String[] CLIPS = {"gust_windup", "gust", "lightning_call", "release", "summon"};
     /** The summon clip's length in ticks (24 beats of B08 at 150 bpm); a shorter reveal plays the gust's tell. */
@@ -134,9 +142,19 @@ public class GaleOrreryEntity extends PartedBoss implements GeoEntity {
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
     /** Client: the tick each cue last arrived (by id less {@link #GUST_WINDUP_CUE}). */
     private final int[] cueTicks = {-1000, -1000, -1000, -1000, -1000};
-    /** Client: the vane's yaw, this tick and last, eased toward {@link #VANE}. */
+    /** Server: the vane lance (#2043). */
+    private final OrreryLance lance = new OrreryLance(this);
+    /**
+     * Client: the vane's yaw and dip, this tick and last, and how fast each swings: a damped spring toward
+     * {@link #VANE} and {@link #VANE_DIP}, so it overshoots and wobbles, swaying in the wind between tells (#2043).
+     */
     private float vane = -90.0F;
     private float vaneBefore = -90.0F;
+    private float vaneSpin;
+    private float dip;
+    private float dipBefore;
+    private float dipSpin;
+    private int lancedAt = -1000;
 
     // Parts (BossParts): Monster Expansion's part hitboxes on the model's bones (#1953, after the Regent's, #890).
     /** The gale ring's slabs, which carry the gusts; each broken one takes its share of every gust's strength. */
@@ -144,10 +162,12 @@ public class GaleOrreryEntity extends PartedBoss implements GeoEntity {
             "segment_5", "segment_6", "segment_7");
     /** The arm planets, in their look order (0 the green, 1 the blue with its moon, as {@link OrreryPlanetEntity}). */
     private static final List<String> PLANETS = List.of("planet_a", "planet_b");
+    /** The weathervane: broken off, the Orrery has no lance and its gusts' tell is the wind alone. */
+    static final String VANE_PART = "vane";
     /** The storm glass at its heart: once it shatters the storm runs loose ({@link LooseStormEntity}), striking on its own. */
     private static final String GLASS = "glass";
     /** Every zone that is drawn gone once broken ({@code BossWear}): the glass, slabs, planets and ring segments. */
-    public static final List<String> WORN = Stream.of(List.of(GLASS), SLABS, PLANETS, OrreryRings.ALL)
+    public static final List<String> WORN = Stream.of(List.of(GLASS, VANE_PART), SLABS, PLANETS, OrreryRings.ALL)
             .flatMap(List::stream).toList();
     /** What's left of a gust with every slab gone. */
     private static final double BARE_GUST = 0.4;
@@ -155,7 +175,8 @@ public class GaleOrreryEntity extends PartedBoss implements GeoEntity {
      * Its body as hitboxes: the storm glass a weak spot (1.5) that shatters at 6% of its health taken, letting the storm
      * loose and leaving the clockwork's heart bare (2.0); the gale ring's eight brass slabs, hard (0.6), each breaking off
      * at 2.5% of its health taken; the two arm planets (0.8), knocked off at 5% each, before half health, so they
-     * never fly loose; the plumb bob, plain, the target low enough for a blade; the gimbal's eight gilt segments and the
+     * never fly loose; the plumb bob, plain, the target low enough for a blade; the weathervane (0.8), snapped off at
+     * 3%; the gimbal's eight gilt segments and the
      * tracks' eight wire quarters, hard (0.6) but fine, snapping at 2% and 1.5%.
      */
     private static final BossParts.Spec PARTS = new BossParts.Spec(
@@ -163,7 +184,8 @@ public class GaleOrreryEntity extends PartedBoss implements GeoEntity {
             hitboxes(), zones(), Blocks.RAW_GOLD_BLOCK.defaultBlockState(), SoundEvents.ANVIL_LAND, SoundEvents.ANVIL_DESTROY);
 
     private static List<BossParts.Hitbox> hitboxes() {
-        List<BossParts.Hitbox> out = new ArrayList<>(List.of(BossParts.Hitbox.of(GLASS), BossParts.Hitbox.of("bob")));
+        List<BossParts.Hitbox> out = new ArrayList<>(List.of(BossParts.Hitbox.of(GLASS), BossParts.Hitbox.of("bob"),
+                BossParts.Hitbox.of(VANE_PART)));
         for (String bone : SLABS) out.add(BossParts.Hitbox.of(bone));
         for (String bone : PLANETS) out.add(BossParts.Hitbox.of(bone));
         for (String bone : OrreryRings.ALL) out.add(BossParts.Hitbox.of(bone));
@@ -173,7 +195,7 @@ public class GaleOrreryEntity extends PartedBoss implements GeoEntity {
     private static List<BossParts.Zone> zones() {
         List<BossParts.Zone> out = new ArrayList<>(List.of(
                 BossParts.Zone.breaks(GLASS, 1.5F, 0.06F, 2.0F).chips(Blocks.GLASS.defaultBlockState()),
-                BossParts.Zone.weak("bob", 1.0F)));
+                BossParts.Zone.weak("bob", 1.0F), BossParts.Zone.breaks(VANE_PART, 0.8F, 0.03F, 0.0F)));
         for (String bone : SLABS) out.add(BossParts.Zone.breaks(bone, 0.6F, 0.025F, 0.0F));
         for (String bone : PLANETS) out.add(BossParts.Zone.breaks(bone, 0.8F, 0.05F, 0.0F));
         for (String bone : OrreryRings.GIMBAL) out.add(BossParts.Zone.breaks(bone, 0.6F, 0.02F, 0.0F));
@@ -208,6 +230,10 @@ public class GaleOrreryEntity extends PartedBoss implements GeoEntity {
         } else if (PLANETS.contains(zone)) {
             level.sendParticles(FX.get("static"), at.x, at.y, at.z, 30, 0.5, 0.5, 0.5, 0.2);
             level.playSound(null, at.x, at.y, at.z, SoundEvents.BEACON_DEACTIVATE, SoundSource.HOSTILE, 2.0F, 1.4F);
+        } else if (VANE_PART.equals(zone)) {
+            unlockVane(); // a lance it was aiming goes with it (OrreryLance checks the vane as it would fly)
+            level.sendParticles(FX.get("cog"), at.x, at.y, at.z, 16, 0.6, 0.3, 0.6, 0.1);
+            level.playSound(null, at.x, at.y, at.z, SoundEvents.ANVIL_BREAK, SoundSource.HOSTILE, 2.0F, 1.5F);
         } else if (OrreryRings.GIMBAL.contains(zone)) {
             level.sendParticles(FX.get("filings"), at.x, at.y, at.z, 10, 0.4, 0.2, 0.4, 0.05);
             level.playSound(null, at.x, at.y, at.z, SoundEvents.CHAIN_BREAK, SoundSource.HOSTILE, 2.0F, 1.6F);
@@ -285,6 +311,7 @@ public class GaleOrreryEntity extends PartedBoss implements GeoEntity {
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(VANE, -90.0F); // gustDir's first (1, 0, 0)
+        builder.define(VANE_DIP, 0.0F);
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -306,15 +333,58 @@ public class GaleOrreryEntity extends PartedBoss implements GeoEntity {
     public void tick() {
         noPhysics = true;
         super.tick();
-        if (level().isClientSide) {
-            vaneBefore = vane;
-            vane += Mth.wrapDegrees(entityData.get(VANE) - vane) * 0.2F;
-        }
+        if (level().isClientSide) swingVane();
     }
 
-    /** Client: the weathervane's world yaw, where the next gust will shove (or the last one did). */
+    /**
+     * Client: the vane swings on a damped spring toward its bearing, overshooting and wobbling. Between tells it sways
+     * in the wind; through a gust's tell it settles on the bearing (inside the tell's second); aiming a lance it locks
+     * on, stiff and still.
+     */
+    private void swingVane() {
+        boolean aiming = lanceLit();
+        float sway = aiming ? 0.0F : (gustTold() ? 0.25F : 1.0F) * (7.0F * Mth.sin(tickCount * 0.09F + getId())
+                + 4.0F * Mth.sin(tickCount * 0.23F + getId() * 2.0F) + 2.0F * Mth.sin(tickCount * 0.61F));
+        float stiff = aiming ? 0.3F : 0.15F;
+        float damp = aiming ? 0.7F : 0.3F;
+        vaneSpin += Mth.wrapDegrees(entityData.get(VANE) + sway - vane) * stiff - vaneSpin * damp;
+        vaneBefore = vane;
+        vane += vaneSpin;
+        dipSpin += (entityData.get(VANE_DIP) - dip) * 0.2F - dipSpin * 0.5F;
+        dipBefore = dip;
+        dip += dipSpin;
+    }
+
+    /** Client: the weathervane's world yaw, where the next gust will shove (or the last one did, or the lance aims). */
     public float vaneYaw(float partialTick) {
         return Mth.rotLerp(partialTick, vaneBefore, vane);
+    }
+
+    /** Client: how far below level the vane's head dips, in degrees (it aims down a lance's line). */
+    public float vaneDip(float partialTick) {
+        return Mth.lerp(partialTick, dipBefore, dip);
+    }
+
+    /** Client: the vane's arrowhead is lit, from locking on for a lance until the bolt flies. */
+    public boolean lanceLit() {
+        return tickCount - lancedAt <= OrreryLance.TELL && parts().wear(VANE_PART) < 3;
+    }
+
+    /** Server: the vane locks on along {@code dir} for a lance; every client lights its head. */
+    void lockVane(Vec3 dir) {
+        entityData.set(VANE, OrreryLance.yaw(dir));
+        entityData.set(VANE_DIP, OrreryLance.dip(dir));
+        level().broadcastEntityEvent(this, LANCE_CUE);
+    }
+
+    /** Server: the lance has flown (or the vane is gone): it levels out. */
+    void unlockVane() {
+        entityData.set(VANE_DIP, 0.0F);
+    }
+
+    /** The vane lance, for tests. */
+    OrreryLance lance() {
+        return lance;
     }
 
     /** Client: ticks since cue {@code cue} last arrived, or a large number. */
@@ -367,6 +437,11 @@ public class GaleOrreryEntity extends PartedBoss implements GeoEntity {
         if (id >= GUST_WINDUP_CUE && id <= SUMMON_CUE) {
             triggerAnim("action", CLIPS[id - GUST_WINDUP_CUE]);
             cueTicks[id - GUST_WINDUP_CUE] = tickCount;
+            if (id == GUST_CUE) vaneSpin += 25.0F; // the gust spins it round, and the spring brings it back
+            return;
+        }
+        if (id == LANCE_CUE) {
+            lancedAt = tickCount;
             return;
         }
         if (id == EntityEvent.DEATH) {
@@ -485,7 +560,9 @@ public class GaleOrreryEntity extends PartedBoss implements GeoEntity {
             default -> 60;
         };
         gustTimer++;
-        if (gustTimer == period - TELEGRAPH_TICKS && !director.admit(null, level.getGameTime(), TELEGRAPH_TICKS)) {
+        if (gustTimer == period - TELEGRAPH_TICKS && lance.aiming(level.getGameTime())) {
+            gustTimer -= 5; // the vane is on a lance: never two bearings at once
+        } else if (gustTimer == period - TELEGRAPH_TICKS && !director.admit(null, level.getGameTime(), TELEGRAPH_TICKS)) {
             gustTimer -= 10; // two tells already in the air: try again half a second later
         } else if (gustTimer == period - TELEGRAPH_TICKS) {
             double a = random.nextDouble() * Math.PI * 2.0;
@@ -502,6 +579,7 @@ public class GaleOrreryEntity extends PartedBoss implements GeoEntity {
             gust(level);
             gustTimer = 0;
         }
+        lance.tick(level, gustTimer, period - TELEGRAPH_TICKS);
 
         if (phase() >= 3) {
             lightning(level);

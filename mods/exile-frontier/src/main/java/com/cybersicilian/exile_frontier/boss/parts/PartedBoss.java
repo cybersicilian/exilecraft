@@ -44,10 +44,19 @@ public abstract class PartedBoss extends FrontierBoss implements Parted {
     /** A zone just broke at {@code at}: by a blow ({@code source}), or shattered outright (null). Server only. */
     protected void onPartBroken(String zone, Vec3 at, @Nullable DamageSource source) {}
 
+    /**
+     * Where the part on {@code bone} is while it is away from the body (a bell out on the wing), or null while it is on
+     * it. Server only. Meanwhile its hitbox comes off the body, and its cracks and break land where it is
+     * ({@link BossParts#hurtAway}).
+     */
+    protected @Nullable Vec3 partAway(String bone) {
+        return null;
+    }
+
     @Override
     public BossParts parts() {
         if (parts == null) {
-            parts = new BossParts(this, new PartHooks<>(this, PART_CRACKS, bone -> null, this::onPartBroken), partSpec());
+            parts = new BossParts(this, new PartHooks<>(this, PART_CRACKS, this::partAway, this::onPartBroken), partSpec());
         }
         return parts;
     }

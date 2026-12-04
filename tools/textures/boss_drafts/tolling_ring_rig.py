@@ -14,7 +14,8 @@ Writes ``tolling_ring.geo.json``, ``tolling_bell.geo.json``, ``tolling_ring.mate
 - ``spoke_0..3`` out to the hoop at 0, 90, 180 and 270 degrees; ``hoop_0..7`` the octagon (apothem 38.6).
 - ``bell_0..7`` hang from the hoop's corners (radius 41.8), each turned so its yoke lies along the hoop and it swings
   out and in. The bell is bronze, and the six that ever break carry glowing Resonance cracks; ``bell_N_yoke`` iron;
-  ``bell_N_clapper`` on a spring, so it lags the swing; ``bell_N_glow`` its mouth, lit through a toll's tell.
+  ``bell_N_clapper`` hangs free in it, a pendulum (``CLAPPER``), so it lags each swing and knocks the lip;
+  ``bell_N_glow`` its mouth, lit through a toll's tell.
 - ``tenor`` hangs on two links under the hub: ``tenor_bell``, 20 across at the lip, and its clapper.
 
 The clips: ``idle`` (16 s: the turn, a sway rippling round the hoop a beat apart, the tenor and chain drifting),
@@ -22,7 +23,7 @@ The clips: ``idle`` (16 s: the turn, a sway rippling round the hoop a beat apart
 together and the crown dips), ``break_2`` and ``break_3`` (the bells that break in that phase snap and fall) and
 ``death`` (3 s: the bells drop one by one round the hoop, the hoop comes apart, the tenor falls last) and ``summon``
 (its reveal, 16 beats of B01: it wakes out of a dead hang and tolls on beats 4 and 12). The loose bell
-idles in a slow sway and lunges (0.6 s).
+idles in a slow sway and lunges (0.6 s, then 0.4 s while its clapper rings down).
 """
 from __future__ import annotations
 
@@ -244,6 +245,12 @@ def ring_summon(t: float) -> dict:
     return pose
 
 
+CLAPPER = {"damping": 1.2, "limit": 28, "soften": 0.04}
+"""Every clapper's hang (anim.py): it swings on its own under gravity, bleeding slowly, and the bell's lip stops it
+28 degrees off the bell's axis, so it hangs plumb as the bell tips and is knocked along when the swing outruns it
+(Ian, 2026-12-03: "The clapper in the tolling bell should be separate")."""
+
+
 def ring_choreo() -> dict:
     swing = [f"bell_{i}" for i in range(BELLS)]
 
@@ -268,11 +275,9 @@ def ring_choreo() -> dict:
             {"t": 0.0, "pose": {}},
             {"t": 0.3, "ease": "out", "pose": snap([40, 0, 0], [0, 2, 0], 10)},
             {"t": 1.0, "ease": "in_quad", "pose": snap([70, 0, 25], [0, -14, 0], 0)}]}
-    springs = {f"bell_{i}_clapper": {"driver": f"bell_{i}", "stiffness": 55, "damping": 5, "gain": 0.14,
-                                     "limit": 22, "axes": [1, 0, 1]} for i in range(BELLS)}
-    springs["tenor_clapper"] = {"driver": "tenor", "stiffness": 40, "damping": 4, "gain": 0.18, "limit": 18,
-                                "axes": [1, 0, 1]}
-    return {"model": "tolling_ring", "fps": 20, "springs": springs, "clips": clips}
+    hangs = {f"bell_{i}_clapper": CLAPPER for i in range(BELLS)}
+    hangs["tenor_clapper"] = {**CLAPPER, "limit": 24}
+    return {"model": "tolling_ring", "fps": 20, "hangs": hangs, "clips": clips}
 
 
 def bell_choreo() -> dict:
@@ -280,14 +285,16 @@ def bell_choreo() -> dict:
         w = 2 * math.pi * t / 2.0
         return {"bell": {"rotation": r3([5 * math.sin(w), 0, 3 * math.cos(w)])},
                 "root": {"position": r3([0, 0.75 * math.sin(w * 0.5), 0])}}
-    lunge = {"length": 0.6, "loop": False, "keys": [
+    # The bell is back at rest by 0.6 s; the clip runs on (inside the bite's 20-tick cooldown) while the clapper
+    # rings down, so the idle takes it over nearly plumb.
+    lunge = {"length": 1.0, "loop": False, "keys": [
         {"t": 0.0, "pose": {}},
         {"t": 0.25, "ease": "in_out", "pose": {"bell": [-30, 0, 0]}},
         {"t": 0.4, "ease": "in_cubic", "pose": {"bell": [40, 0, 0]}},
-        {"t": 0.6, "ease": "out", "pose": {}}]}
+        {"t": 0.6, "ease": "out", "pose": {}},
+        {"t": 1.0, "pose": {}}]}
     return {"model": "tolling_bell", "fps": 20,
-            "springs": {"bell_clapper": {"driver": "bell", "stiffness": 55, "damping": 5, "gain": 0.14, "limit": 22,
-                                         "axes": [1, 0, 1]}},
+            "hangs": {"bell_clapper": CLAPPER},
             "clips": {"idle": sampled(4.0, 0.1, idle, True), "lunge": lunge}}
 
 

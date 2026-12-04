@@ -202,18 +202,6 @@
    "clear"
   ]
  },
- "rain_a": {
-  "material": "glass",
-  "finish": [
-   "clear"
-  ]
- },
- "rain_b": {
-  "material": "glass",
-  "finish": [
-   "clear"
-  ]
- },
  "gimbal_0": {
   "material": "gold",
   "finish": [
@@ -295,6 +283,30 @@
   "finish": []
  },
  "bolts": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "crawlers": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "flicks": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "rain": {
+  "material": "glass",
+  "finish": [
+   "clear"
+  ]
+ },
+ "vane_glow": {
   "material": "resonance",
   "finish": [
    "glow"

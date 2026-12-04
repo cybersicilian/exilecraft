@@ -16,15 +16,16 @@ import java.util.stream.Stream;
  * in four quarters ({@code tools/textures/boss_drafts/gale_orrery_rig.py} builds them as bones of their own).
  *
  * <p>Each break does something you can see coming. A gap in the gimbal leaves a lane of still air in line with it, seen
- * from above, that the gale ring's sweeping gust can't reach; the lane turns with the ring. A planet that runs onto a gap
+ * from above, that the gale ring's sweeping gust can't reach; the lane turns with the ring and with the hoop as it
+ * turns through its pins (#2043). A planet that runs onto a gap
  * in its own track derails and flies loose there and then, before the release at half health would throw it, so it can
  * be fought while the Orrery still takes full damage.
  *
  * <p>Where a segment stands comes from the idle on the world clock ({@link BossParts#boneAt}), as every client draws it.
  */
 public final class OrreryRings {
-    /** The idle clip's length in ticks (12 s, {@code gale_orrery_choreo.py}), the world clock's modulus for it. */
-    static final int IDLE_TICKS = 240;
+    /** The idle clip's length in ticks (24 s, {@code gale_orrery_choreo.py}), the world clock's modulus for it. */
+    static final int IDLE_TICKS = 480;
     /** The gimbal hoop's segments, a bead in the middle of each. */
     public static final List<String> GIMBAL = names("gimbal_", 8);
     /** Each planet's track in quarters, in the planets' look order (A's, then B's). */
