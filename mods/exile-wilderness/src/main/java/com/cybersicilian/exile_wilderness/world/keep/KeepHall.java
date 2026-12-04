@@ -121,8 +121,8 @@ final class KeepHall {
     }
 
     /**
-     * A seat nine blocks high, too big even for 24-block Kaplan, its back of bell-frame oak bound in iron and crowned
-     * with oak spikes.
+     * A seat nine blocks high, made for a giant and outgrown by 38-block Kaplan, its back of bell-frame oak bound in
+     * iron and crowned with oak spikes.
      */
     private static void throne(KeepCanvas c) {
         int z0 = THRONE_Z;
@@ -194,7 +194,7 @@ final class KeepHall {
         }
     }
 
-    /** Lava pours from niches high in the hall walls into the Pit's side gaps, fourteen blocks clear of the oak. */
+    /** Lava pours from niches high in the hall walls into the Pit's side gaps, nine blocks clear of the oak. */
     private static void lavafalls(KeepCanvas c) {
         for (int s : new int[] {-1, 1}) {
             for (int z : LAVAFALL_Z) {

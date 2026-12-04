@@ -6302,10 +6302,12 @@ calls 5 to 7 by card the same day.
 9. **Massive, in four phases, many things at once** (Ian, the same day: "Kaplan should be a multi-phase, complex,
    detailed, intricate boss to fight. He should be massive and challenge many things at once"). Defaults taken in the
    plan's redraw, the exception to lean that boss fights are:
-   - **24 blocks tall** (13 across the shoulders, a 20-block axe). It fits the keep as built: a 3-block gap between his
-     feet and 5 blocks of deck beside each on the 21-wide Span, his hood among the fire cages, and the throne (seat 9,
-     back 30) still too big for him. Colossus size (about 38) would need a wider Span and taller hall: the plan's
-     open question 1.
+   - **38 blocks tall, as big as his colossi** (*Ian's*: offered 24, which fit the keep as built, or his statues' size,
+     he kept 24 and then chose the statues'). 20 across the shoulders, a 32-block axe. The keep is widened for him: the
+     Span is 31 wide (`KeepPlan.SPAN_HALF` 15, seven bearers), leaving a 5-block gap between his feet and 8 blocks of
+     deck beside each, and the fire cages hang at his hood (y 34, over the side gaps at x ±20). The hall's walls stay
+     56, above his hood. The throne (seat 9, back 30) is now smaller than he is: he has outgrown his master's seat and
+     still kneels to it.
    - **Four phases and the Last Fall**, lines at 75, 50, 25 and 0, 12 to 14 minutes. Only a Fall crosses a line.
    - **Three actors at once:** the Axe (and his stance), the Hand (free from phase 2) and the Clamp each hold one tell
      slot, with its own colour, sound and shape, and the AttackDirector caps any one player at two landings in 30
@@ -6316,7 +6318,7 @@ calls 5 to 7 by card the same day.
      the clamps' hearts (open question 2). Peggers re-peg keys from the Pit Gate, and from the donjon from phase 3.
    - **Einhar's throne works on him:** a player on the dais is a trespasser and turns him; in phase 4 he kneels to it
      (the Summons), and nothing answers but the keep's chains.
-   - **His rig is built at 12 blocks and drawn at scale 2** with the pipeline's 2x skin, so texels stay 1/16 block.
+   - **His rig is built at 19 blocks and drawn at scale 2** with the pipeline's 2x skin, so texels stay 1/16 block.
    Model: [#2067](https://github.com/cybersicilian/exilecraft/issues/2067).
 
 ## Realm roads: a realm's towns joined, feeding the capital above ([#1948](https://github.com/cybersicilian/exilecraft/issues/1948), 2026-12-03)

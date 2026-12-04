@@ -77,13 +77,13 @@ public final class KeepPlan {
     /** The landing inside the Pit Gate, south of the Pit. */
     public static final Rect LANDING = new Rect(-24, 24, -4, -1);
 
-    /** The Great Span: five timber bays carried on four stone piers across the Pit, 21 wide. */
-    public static final int SPAN_HALF = 10;
+    /** The Great Span: five timber bays carried on four stone piers across the Pit, 31 wide (Kaplan stands 38). */
+    public static final int SPAN_HALF = 15;
     public static final int BAYS = 5;
     public static final int BAY = 11;
     public static final int PIER = 3;
     /** The timber bearers under each bay run north-south at these x. */
-    public static final int[] BEARERS = {-8, -4, 0, 4, 8};
+    public static final int[] BEARERS = {-12, -8, -4, 0, 4, 8, 12};
 
     /** The south (largest) z of bay i, 0 the nearest the gate. */
     public static int baySouth(int i) {
@@ -115,7 +115,7 @@ public final class KeepPlan {
         return -1;
     }
 
-    /** The throne dais north of the Pit, and the throne on it (seat nine blocks high, too big even for Kaplan). */
+    /** The throne dais north of the Pit, and the throne on it (seat nine blocks high: Kaplan has outgrown it). */
     public static final Rect DAIS = new Rect(-24, 24, -92, -72);
     public static final int THRONE_Z = -84;
     public static final int THRONE_BACK_TOP = 30;
@@ -129,10 +129,10 @@ public final class KeepPlan {
     /** Lava falls from niches in the hall walls into the Pit's side gaps, clear of the timber. */
     public static final int[] LAVAFALL_Z = {-26, -50};
     public static final int LAVAFALL_Y = 46;
-    /** Fire cages hung on chains from the cavern roof over the Pit's side gaps. */
-    public static final int CAGE_X = 17;
+    /** Fire cages hung on chains from the cavern roof over the Pit's side gaps, at Kaplan's hood. */
+    public static final int CAGE_X = 20;
     public static final int[] CAGE_Z = {-12, -40, -64};
-    public static final int CAGE_Y = 22;
+    public static final int CAGE_Y = 34;
 
     /** Every column the keep builds in, for its pieces: the plinth and the Causeway's far end. */
     public static final Rect EXTENT = new Rect(PLINTH.minX(), PLINTH.maxX(), PLINTH.minZ(), CAUSEWAY_SOUTH);

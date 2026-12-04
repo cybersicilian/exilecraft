@@ -10,11 +10,12 @@ him, and lose that floor yourself. Under one foot it brings him low; under both,
 
 Ian, 2026-12-03: "The final boss that you fight in the Core is Kaplan, Lieutenant of Einhar. There should be a massive,
 imposing, Bowser-esque arena in the core." Later the same day: "Kaplan should be a multi-phase, complex, detailed,
-intricate boss to fight. He should be massive and challenge many things at once." So he is a giant, 24 blocks tall on
-a timber bridge 21 wide, and the fight runs four phases and a finale. His axe, his free hand and the burning clamp on
-his back each attack on their own, with their own tells, while colliers re-peg the keys behind the group and feed his
-fire from the Bailey. The Bowser beat is the villain's keep over lava with a bridge that drops him into it. Here the
-keep is the arena, and you bring down the floor yourself.
+intricate boss to fight. He should be massive and challenge many things at once." Asked how big, he chose his statues'
+size: so he is a giant 38 blocks tall, as tall as his colossi, on a timber bridge widened to 31, and the fight runs four
+phases and a finale. His axe, his free hand and the burning clamp on his back each attack on their own, with their own
+tells, while colliers re-peg the keys behind the group and feed his fire from the Bailey. The Bowser beat is the
+villain's keep over lava with a bridge that drops him into it. Here the keep is the arena, and you bring down the floor
+yourself.
 
 What the verb is not: the Drill Abbot's floor is dug for cover, and nothing falls. The Foundry Keeper is lured under a
 sluice the arena works for you. Here the group destroys its own arena on purpose. Every bay that drops him is floor
@@ -27,7 +28,7 @@ seventh arena device.
 
 Drawn with ChatGPT through Codex on 2026-12-03 (Ian asked for it). Each prompt is in a text file beside its image in
 `docs/art/kaplans-keep/`. These set the look, not the measures: the keep's measures are `KeepPlan`'s and the model's
-are the table under Model. **The Kaplan sheet is drawn at his first size (9 blocks)**; redrawing it at 24 blocks, with
+are the table under Model. **The Kaplan sheet is drawn at his first size (9 blocks)**; redrawing it at 38 blocks, with
 the cages at his hood, is the first step of [#2067](https://github.com/cybersicilian/exilecraft/issues/2067).
 
 | | |
@@ -50,8 +51,9 @@ master.
 
 The voice rule holds: nothing says this. The keep shows it. The Span and the throne are oak, which nothing in the Core
 grows. The colliers' clamps still smoke in the Bailey. His colossi carry a felling axe, not a sword. The throne's seat
-stands nine blocks high and its back thirty: too big even for Kaplan, and never sat in. In the donjon, Einhar's tally
-goes on past year 59 in his own hand (a lore book, #1944). Where Einhar is now, and what he has become, stays open.
+stands nine blocks high and its back thirty, made for a giant. Kaplan has outgrown it, kneels to it, and has never sat
+in it. In the donjon, Einhar's tally goes on past year 59 in his own hand (a lore book, #1944). Where Einhar is now, and
+what he has become, stays open.
 
 ## Summon and arena
 
@@ -68,9 +70,9 @@ every position is in `KeepPlan`). New Core chunks only: Core ground generated be
 | The curtain and gatehouse | x ±52, z 40 to 50, 36 high | Spiked battlements, an arched gate and two gate towers. **The Hollow seal drops here** |
 | The Bailey | x ±46, z 9 to 39 | The colliers' yard. **Its four charcoal clamps send the stokers** (Adds): the fight's far front |
 | The inner wall and Pit Gate | z 0 to 8, 44 high | The gate into the Pit Hall. The peggers and stokers come through it |
-| The Pit Hall | x ±29, z -1 to -92, walls 56 high | Open to the cavern roof. Lava pours from four niches into the Pit's side gaps, and six fire cages hang on chains at x ±17, y 22, beside his hood |
+| The Pit Hall | x ±29, z -1 to -92, walls 56 high | Open to the cavern roof. Lava pours from four niches into the Pit's side gaps, and six fire cages hang on chains over the side gaps at x ±20, y 34, beside his hood |
 | The landing | x ±24, z -1 to -4 | The back line, inside the Pit Gate. He never sets foot on it |
-| **The Great Span** | x ±10 (21 wide), z -5 to -71, over the Pit (x ±24) | **Five oak bays, 11 deep, on four stone piers, 3 deep**, at walk level. Bay 0 is by the landing, bay 4 (the King's Bay) by the dais. The Pit drops 41 blocks to the lava |
+| **The Great Span** | x ±15 (31 wide, widened for him), z -5 to -71, over the Pit (x ±24) | **Five oak bays, 11 deep, on four stone piers, 3 deep**, at walk level. Bay 0 is by the landing, bay 4 (the King's Bay) by the dais. The Pit drops 41 blocks to the lava |
 | The dais and throne | z -72 to -92 | Four steps up to Einhar's throne. **A player on it is a trespasser** (below) |
 | The donjon | x ±30, z -93 to -114, 84 high | Behind the throne. **Its postern lets peggers onto the dais from phase 3**, and its chains re-lay the bays |
 
@@ -89,9 +91,9 @@ step off.
 **How he stands.** He walks the Span's middle and never leaves the Span, the dais or (falling) the Pit. Each foot comes
 down on a bay's deck, never on a pier. **Striding**, he straddles a pier, one foot on each bay beside it. Before a heavy
 blow he **plants**: he draws his back foot up beside the front one with a thud and dust from that bay's sills (15
-ticks), both feet on one bay. His feet are 3 by 4 blocks, with a 3-block gap between them and 5 blocks of deck beside
-each, so you can run between his legs or past him along the edge. He strides once every 50 ticks in phase 1, 40 in
-phase 2, 30 in phase 3 and 25 in phase 4.
+ticks), both feet on one bay. His feet are 5 by 6 blocks, with a 5-block gap between them and 8 blocks of deck beside
+each, so you can run between his legs or past him along the edge. He strides once every 60 ticks in phase 1, 50 in
+phase 2, 40 in phase 3 and 30 in phase 4.
 
 - **Brought low:** a bay falls under **one foot**. That leg plunges through to the hip, he pitches forward onto his
   hand, and his hooded head comes down to the deck before him for 100 ticks. He takes 8% of his health and ×1.5 from
@@ -118,9 +120,9 @@ has cut, and pays for it with one player under his whole attention.
 - **Falling.** A player who drops into the Pit lands on its slag crust. The colliers' ash hoist hooks them and hauls
   them back to the landing over 100 ticks (they can't act and can't be hit) for 20% of their health and Burning.
   Falling costs time, never a life.
-- **The box and fliers.** The fight's box is the Pit Hall from the lava to y 48. Above it the Core's heat haze sets
-  fliers burning in a way that can't be put out until they come down. Below it his Swat answers fliers. Every attack
-  aims in 3D.
+- **The box and fliers.** The fight's box is the Pit Hall from the lava to the walls' top, y 56. Above it the Core's
+  heat haze sets fliers burning in a way that can't be put out until they come down. Below it his Swat answers fliers.
+  Every attack aims in 3D.
 - **Leash and reset.** If no player is on the fight floor for 600 ticks, he walks back to the throne, kneels, heals to
   his phase's top, and everything is restored by FightBlocks: the bays, the cages, the Bailey's clamps.
 - **Hollow seal.** The gatehouse's portcullis drops when the fight starts, sealing the Bailey and the Pit Hall
@@ -133,34 +135,34 @@ the oldest gap as it goes (60 ticks, plainly). The Last Fall always has its King
 ## Model
 
 **Silhouette:** a hooded giant, stooped, a domed charcoal clamp on his back smoking from three vents, and a bearded
-felling axe nearly as long as he is tall. **24 blocks tall upright, 21 stooped, 13 across the shoulders, 10 deep with
-the clamp**; the axe is 20 blocks. Bigger than the Ender Dragon, smaller than his colossi, and too small for the
-throne.
+felling axe nearly as long as he is tall. **38 blocks tall upright, as his colossi are, 33 stooped, 20 across the
+shoulders, 16 deep with the clamp**; the axe is 32 blocks. More than twice the Ender Dragon's length, and grown past his
+master's throne.
 
 **GeckoLib** (Ian allows it for bosses, 2026-11-29), because the fight needs what keyframes do badly: three limbs
 acting at once on their own controllers, the clamp shedding in stages by bone visibility, long blended wind-ups, and
-the fall, climb, kneel and hang chaining into each other. Boxes only, Box UV. **The rig is built at 12 blocks and drawn
+the fall, climb, kneel and hang chaining into each other. Boxes only, Box UV. **The rig is built at 19 blocks and drawn
 at scale 2**, with the pipeline's 2× skin, so every texel on screen is 1/16 block, as the world's are (vanilla's own
 Giant is a scaled rig). Sizes below are in rig pixels (8 to a block on screen).
 
 | Bone | Box (rig px) | Pivot | Notes |
 | --- | --- | --- | --- |
-| root / hips | 64 x 18 x 36 | 0, 86, 0 | Belt with a gilded buckle |
-| thigh L/R, shin L/R, foot L/R | 22 x 40 x 22, 18 x 38 x 18, 24 x 8 x 32 | hips ±24 | Bound in iron at the knee. Feet 3 x 4 blocks |
-| torso | 104 x 60 x 48 | 0, 104, 0 | Stooped 15° forward. Sling strap across it |
-| clamp_base, clamp_mid, clamp_cap | 88 x 48 x 46, 66 x 20 x 38, 38 x 14 x 30 | torso back | Earth and turf over a burning stack. **Phase 3 sheds the earth, phase 4 all of it**, leaving the fire bone |
-| clamp_hoop ×3 | 92 x 4 x 50 | clamp_base | Iron bands, each a breakable part |
-| vent ×3 | 10 x 14 x 10 | clamp_cap | Smoke and embers come from here; the smoke's colour is the phase |
-| fire (hidden until phase 4) | 76 x 56 x 42 | torso back | Open flame: the glow layer's main part, and phase 4's weak spot |
-| upper arm L/R, forearm L/R, hand L/R | 24 x 52 x 24, 26 x 50 x 26, 28 x 24 x 28 | shoulders ±52 | Hands 3.5 blocks; the left hand works alone from phase 2 |
-| hood, hood_peak | 34 x 34 x 34, 14 x 10 x 18 | 0, 164, 0 | Its peak reaches the cages' height |
-| mask | 24 x 18 x 2 | hood front | Eye slits and a breath vent; breakable, showing his face |
-| face (hidden until the mask breaks) | 22 x 16 x 2 | hood front | Soot and ember eyes |
-| axe_haft | 8 x 160 x 8 | right hand | Oak, iron-shod |
-| axe_head, axe_beard | 52 x 44 x 5, 26 x 20 x 5 | haft foot | The beard hooks, and breaks |
+| root / hips | 100 x 28 x 56 | 0, 136, 0 | Belt with a gilded buckle |
+| thigh L/R, shin L/R, foot L/R | 34 x 64 x 34, 28 x 60 x 28, 38 x 12 x 50 | hips ±38 | Bound in iron at the knee. Feet 5 x 6 blocks |
+| torso | 164 x 94 x 76 | 0, 164, 0 | Stooped 15° forward. Sling strap across it |
+| clamp_base, clamp_mid, clamp_cap | 140 x 76 x 72, 104 x 32 x 60, 60 x 22 x 48 | torso back | Earth and turf over a burning stack. **Phase 3 sheds the earth, phase 4 all of it**, leaving the fire bone |
+| clamp_hoop ×3 | 146 x 6 x 80 | clamp_base | Iron bands, each a breakable part |
+| vent ×3 | 16 x 22 x 16 | clamp_cap | Smoke and embers come from here; the smoke's colour is the phase |
+| fire (hidden until phase 4) | 120 x 88 x 66 | torso back | Open flame: the glow layer's main part, and phase 4's weak spot |
+| upper arm L/R, forearm L/R, hand L/R | 38 x 82 x 38, 42 x 80 x 42, 44 x 38 x 44 | shoulders ±82 | Hands 5.5 blocks; the left hand works alone from phase 2 |
+| hood, hood_peak | 54 x 54 x 54, 22 x 16 x 28 | 0, 258, 0 | Its peak reaches the cages' height |
+| mask | 38 x 28 x 2 | hood front | Eye slits and a breath vent; breakable, showing his face |
+| face (hidden until the mask breaks) | 36 x 26 x 2 | hood front | Soot and ember eyes |
+| axe_haft | 12 x 254 x 12 | right hand | Oak, iron-shod |
+| axe_head, axe_beard | 82 x 70 x 8, 42 x 32 x 8 | haft foot | The beard hooks, and breaks |
 
-Each wearing zone gets the pipeline's `<zone>_crack1`, `_crack2` and `_stump` bones. **Texture** 1024 x 512 rig sheet,
-painted as a 2048 x 1024 HD skin, with its `_glowmask` and `_cracks`. **Palette**, the Core's look: soot black,
+Each wearing zone gets the pipeline's `<zone>_crack1`, `_crack2` and `_stump` bones. **Texture** 1024 x 1024 rig sheet,
+painted as a 2048 x 2048 HD skin, with its `_glowmask` and `_cracks`. **Palette**, the Core's look: soot black,
 charcoal grey, clay red-brown (#7A3E22), iron (#5A5F66), oak (#8B6A3E), ember (#FF7A1A). **Glow**
 (`AutoGlowingGeoLayer`): the clamp's seams, the mask's eyes and vent, the vents, the axe's edge when raised, wounds,
 and the whole fire bone in phase 4. He is flesh under the soot, so his legs and hands wound rather than crack, and
@@ -174,7 +176,7 @@ and the whole fire bone in phase 4. He is flesh under the soot, so his legs and 
 | legs (thighs, shins, feet) | ×1 | none | Melee's reach while he stands. Wounds show from afar |
 | hand (left) | ×1 | none (3% frees a held player) | In the Last Fall both hands are parts: see there |
 | clamp (earth) | ×0.5 while a hoop holds, then ×1 | none | |
-| hoop ×3 | ×1 | 3% each | A slab of burning earth falls from that side onto the deck below: 3 x 3, burning 100 ticks, keys within 2 take 50%. Drops a Bellwood billet |
+| hoop ×3 | ×1 | 3% each | A slab of burning earth falls from that side onto the deck below: 5 x 5, burning 100 ticks, keys within 3 take 50%. Drops a Bellwood billet |
 | mask | ×1.5 | 5% | His face takes ×2 from then on. Reachable by shot, by a held player, or by a blade when he is brought low |
 | axe beard | ×1 | 4% | No more Bearded Hook, and in the Last Fall his axe can't hook the lip. Drops Kaplan's Beard. Reachable while the axe is stuck in the deck |
 | axe head | clang | | Sparks, no damage |
@@ -245,11 +247,11 @@ His clamp is whole, both hands are on the haft, and the axe sticks.
 
 | Actor | Attack | Tell | Effect | Counterplay |
 | --- | --- | --- | --- | --- |
-| Axe | Felling Stroke | He plants (15); the axe up over his hood, edge glowing; an ember lane 5 wide from his feet to 22 blocks ahead (35) | 45% in the lane. Keys in it take 40%. The axe **sticks for 60 ticks**, then needs 20 to wrench free; he can't step while it is in | Step out sideways. The stick is the window to take a prepared bay's last key |
-| Axe | Swath | He plants (15); the axe drawn back low to his right; a half-circle on the deck ahead from 6 to 18 blocks out (30) | 35%, knocked back along the Span, never sideways into a gap | Get under him (inside 6), past 18, or behind him |
-| Axe | Stamp | A foot lifts high; its 3 x 4 shadow darkens on the deck; dust pours from that bay's sills (25) | 50% under the foot; everyone else on that bay thrown up 2 blocks, 10% | Out of the footprint, and off the bay or jump as it lands. Under him is not safe from this |
-| Clamp | Vent | The vents glow white and hiss (25) | White smoke rolls out in a ring 4 to 12 blocks from his feet: Blindness 3 s, 10% | Inside 4 or beyond 12 |
-| Clamp | Coal Lob | A vent coughs (20); a circle of radius 3 under the farthest player; the coal flies 30 | 25%; the spot burns 100 ticks; keys within 2 take 30% | Leave the circle, or let it land by a key you want gone |
+| Axe | Felling Stroke | He plants (15); the axe up over his hood, edge glowing; an ember lane 7 wide from his feet to 34 blocks ahead (35) | 45% in the lane. Keys in it take 40%. The axe **sticks for 60 ticks**, then needs 20 to wrench free; he can't step while it is in | Step out sideways. The stick is the window to take a prepared bay's last key |
+| Axe | Swath | He plants (15); the axe drawn back low to his right; a half-circle on the deck ahead from 9 to 28 blocks out (30) | 35%, knocked back along the Span, never sideways into a gap | Get under him (inside 9), past 28, or behind him |
+| Axe | Stamp | A foot lifts high; its 5 x 6 shadow darkens on the deck; dust pours from that bay's sills (25) | 50% under the foot; everyone else on that bay thrown up 2 blocks, 10% | Out of the footprint, and off the bay or jump as it lands. Under him is not safe from this |
+| Clamp | Vent | The vents glow white and hiss (25) | White smoke rolls out in a ring 6 to 18 blocks from his feet: Blindness 3 s, 10% | Inside 6 or beyond 18 |
+| Clamp | Coal Lob | A vent coughs (20); a circle of radius 4 under the farthest player; the coal flies 30 | 25%; the spot burns 100 ticks; keys within 2 take 30% | Leave the circle, or let it land by a key you want gone |
 
 What phase 1 teaches: under him is safe from the Swath and the Vent, never from the Stamp; his own blows cut keys; and a
 planted Stroke over a bay with one key left is a Fall waiting to happen.
@@ -265,14 +267,14 @@ Three actors. Peggers come through the Pit Gate, and stokers come from the Baile
 | Actor | Attack | Tell | Effect | Counterplay |
 | --- | --- | --- | --- | --- |
 | Axe | Double Fell | As the Stroke, twice: the second lane follows the nearest player, 40 ticks after the first | 45% each. Only the second sticks | Dodge the first, read the second |
-| Axe | Bearded Hook | The axe turned beard-first; a 90° cone 8 long ahead (25) | Hooks the first player in the cone to his feet: 15%, Slowness 1 s, then 40 ticks' grace | Leave the cone, or take it on a shield. Break the beard and it is gone |
+| Axe | Bearded Hook | The axe turned beard-first; a 90° cone 12 long ahead (25) | Hooks the first player in the cone to his feet: 15%, Slowness 1 s, then 40 ticks' grace | Leave the cone, or take it on a shield. Break the beard and it is gone |
 | Axe | Swath, Stamp | As phase 1 | | |
-| Hand | Grab | His hand's shadow, radius 2, settles on one player within 16 and darkens; his fingers creak (30) | He seizes them, lifts them to his mask and holds them 60 ticks, then throws them onto a clear cell of the deck: 30%, then grace. Held, they can strike the mask (×1.5, ×2 on his face) | Leave the shadow before it closes. Free a friend with 3% of his health to the hand: they drop to the deck for 5% |
-| Hand | Palm | The hand rises flat; its 5 x 5 shadow on the deck (25) | 40%. Keys under it take 25% | Leave the shadow, or bait it onto a key you want gone |
-| Hand | Rake | Fingers splayed on the deck 16 out; four lines, 1 wide, drawn toward him, 2 apart (25) | Dragged along a line: 20% and pulled 6 blocks toward him | Stand between the fingers |
+| Hand | Grab | His hand's shadow, radius 3, settles on one player within 24 and darkens; his fingers creak (30) | He seizes them, lifts them to his mask and holds them 60 ticks, then throws them onto a clear cell of the deck: 30%, then grace. Held, they can strike the mask (×1.5, ×2 on his face) | Leave the shadow before it closes. Free a friend with 3% of his health to the hand: they drop to the deck for 5% |
+| Hand | Palm | The hand rises flat; its 7 x 7 shadow on the deck (25) | 40%. Keys under it take 25% | Leave the shadow, or bait it onto a key you want gone |
+| Hand | Rake | Fingers splayed on the deck 24 out; four lines, 1 wide, drawn toward him, 3 apart (25) | Dragged along a line: 20% and pulled 8 blocks toward him | Stand between the fingers |
 | Clamp | Vent | As phase 1, in yellow: also 5% a second while you stand in it | | |
 | Clamp | Coal Lob | Two coals at the two farthest players | | |
-| Clamp | Belch | The vents roar yellow (30); a column of fire goes up from the clamp, and four circles of radius 2 are marked across the Span at once | Cinders land 40 ticks after the column: 25% each | Stand clear of the circles |
+| Clamp | Belch | The vents roar yellow (30); a column of fire goes up from the clamp, and four circles of radius 3 are marked across the Span at once | Cinders land 40 ticks after the column: 25% each | Stand clear of the circles |
 
 **Stoked.** A stoker that reaches his foot is scooped up and tipped into the clamp. The smoke goes brown-black for 300
 ticks (**Flared**): every Clamp attack in that time throws twice as much (four coals, eight Belch circles). Tells keep
@@ -288,13 +290,13 @@ He moves faster, his footsteps burn, the hall's fire becomes his to throw, and p
 
 | Actor | Attack | Tell | Effect | Counterplay |
 | --- | --- | --- | --- | --- |
-| Axe | Felling Run | Crouch and roar (30); his next three footfalls drawn as footprints down the Span, with a lane 5 wide between them | Footprints 50%; the lane 30% and a throw aside onto the deck. **A footfall on a bay with one key left tears it out**: the bay drops at once and he is brought low, or falls if it is the third footfall (he plants on it) | Step out of the lane. Leave one key on a bay in his path |
+| Axe | Felling Run | Crouch and roar (30); his next three footfalls drawn as footprints down the Span, with a lane 7 wide between them | Footprints 50%; the lane 30% and a throw aside onto the deck. **A footfall on a bay with one key left tears it out**: the bay drops at once and he is brought low, or falls if it is the third footfall (he plants on it) | Step out of the lane. Leave one key on a bay in his path |
 | Axe | Double Fell, Bearded Hook | As phase 2 | | |
-| Hand | Cage Throw | He reaches up to the nearest fire cage and its chain snaps; a circle of radius 4 under the farthest player (30) | 35%; the coals burn 100 ticks; keys within 3 take 30%. Six cages in all, and the Hall darkens as they go | Leave the circle, or steer it onto a key |
-| Hand | Swat | Anyone more than 5 above the deck within 16 of him: the hand drawn back (20) | 30% and knocked down to the deck | Come down |
+| Hand | Cage Throw | He reaches up to the nearest fire cage and its chain snaps; a circle of radius 5 under the farthest player (30) | 35%; the coals burn 100 ticks; keys within 3 take 30%. Six cages in all, and the Hall darkens as they go | Leave the circle, or steer it onto a key |
+| Hand | Swat | Anyone more than 8 above the deck within 24 of him: the hand drawn back (20) | 30% and knocked down to the deck | Come down |
 | Hand | Grab, Palm | As phase 2 | | |
 | Clamp | Belch; Coal Lob | As phase 2; three coals | | |
-| Arena | Lava Spout | The lava in an open gap brightens and roars (30) | A sheet of lava up the gap to deck height + 8 for 20 ticks; a strip 2 wide along both of the gap's deck edges: 25% and Burning | Step back from the gap's edge |
+| Arena | Lava Spout | The lava in an open gap brightens and roars (30) | A sheet of lava up the gap to deck height + 12 for 20 ticks; a strip 2 wide along both of the gap's deck edges: 25% and Burning | Step back from the gap's edge |
 | Passive | Ember Wake | His footprints burn for 80 ticks, plainly drawn | 5% a second | Don't follow in his steps |
 
 ### Phase 4, Blaze (25% to 0)
@@ -304,11 +306,11 @@ everything and ×2 on the fire itself, and he is at his fastest.
 
 | Actor | Attack | Tell | Effect | Counterplay |
 | --- | --- | --- | --- | --- |
-| Axe | Cleave | He plants; the axe goes up two-handed; a lane 5 wide down the Span's middle from his feet to its far end (40) | The bite splits the deck's middle planks all the way: 50%. No keys lie on it | Go to the edges. No Lava Spout lands within 20 ticks of it |
+| Axe | Cleave | He plants; the axe goes up two-handed; a lane 7 wide down the Span's middle from his feet to its far end (40) | The bite splits the deck's middle planks all the way: 50%. No keys lie on it | Go to the edges. No Lava Spout lands within 20 ticks of it |
 | Axe | Felling Run, Bearded Hook | As phase 3 | | |
-| Hand | Ember Fan | His hand plunges into the fire on his back (25); a 60° cone 14 long ahead | 30% and Burning | Under him or out of the cone |
+| Hand | Ember Fan | His hand plunges into the fire on his back (25); a 60° cone 20 long ahead | 30% and Burning | Under him or out of the cone |
 | Hand | Grab, Palm, Cage Throw | As before, while cages last | | |
-| Fire | Charcoal Rain | The axe into a pier, the pier glowing; the fire roars up; six circles of radius 2 across the Span (30) | Coals fall in the circles over 40 ticks, 25% each. A pier and the landing are always left clear | Read the circles |
+| Fire | Charcoal Rain | The axe into a pier, the pier glowing; the fire roars up; six circles of radius 3 across the Span (30) | Coals fall in the circles over 40 ticks, 25% each. A pier and the landing are always left clear | Read the circles |
 | Fire | Belch | As before, eight circles when Flared | | |
 | Arena | Lava Spout, Ember Wake | As phase 3 | | |
 
@@ -374,7 +376,7 @@ the colossi's smoking campfires put out).
   gap are always free of all three.
 - **Group size.** Alone: keys and clamp hearts scale down, at most two colliers, and a held player frees themself on
   the mask. In the Last Fall the soloist cuts in front, then trespasses to cut behind. For eight: keys and clamp hearts
-  scale up, at most eight colliers, and the Palm's shadow grows to 6 x 6. He still has one free hand, so the Grab
+  scale up, at most eight colliers, and the Palm's shadow grows to 8 x 8. He still has one free hand, so the Grab
   holds one player at a time.
 
 ## Adds
@@ -446,7 +448,7 @@ The garrison, the donjon's postern onto the dais, the Causeway's spits, the donj
 [#1944](https://github.com/cybersicilian/exilecraft/issues/1944).
 
 **His look ([#2067](https://github.com/cybersicilian/exilecraft/issues/2067))** follows the README's GeckoLib pipeline:
-the concept sheet redrawn at 24 blocks, the draft, a rig script, materials, choreography and effects for the three
+the concept sheet redrawn at 38 blocks, the draft, a rig script, materials, choreography and effects for the three
 action controllers, bespoke particles (`boss_particles/kaplan.json`: ember, coal, cinder, ash, char flake, lava spark,
 and the four smokes, white, yellow, blue and brown-black), cracks and ember wounds. `BossGeoRenderer` draws him at
 scale 2 with a culling box that holds the axe's reach, so he doesn't vanish at the screen's edge.
@@ -488,17 +490,14 @@ the relic row in `gen_gun_forms.py`.
 ## Open questions
 
 Settled by Ian's card, 2026-12-03 (docs/progression/DESIGN-CALLS.md, the Kaplan section): Einhar's grave is empty;
-Kaplan is a fifth Act 10 front, optional to the Hollow Star; the fire relights seven days after a kill. Defaults taken
-for Ian's second word the same day are recorded there too.
+Kaplan is a fifth Act 10 front, optional to the Hollow Star; the fire relights seven days after a kill. **He is as big
+as his colossi** (38 blocks: Ian, asked his size, chose his statues'), so the Span was widened to 31 and the cages hung
+at his hood. Defaults taken for Ian's second word the same day are recorded there too.
 
 Still open:
 
-1. **His size.** Taken: **24 blocks**, which fits the keep as built (a 3-block gap between his feet and 5 blocks of deck
-   beside each, his hood at the cages, the throne still too big for him). Or **as big as his colossi** (about 38): the
-   Span would need to be about 31 wide and the hall's walls taller (a `KeepPlan` rebuild), and nobody could get past
-   him on the bridge.
-2. **The Bailey as a second front.** Taken: the stokers come from the Bailey's four clamps, and a runner can break them.
+1. **The Bailey as a second front.** Taken: the stokers come from the Bailey's four clamps, and a runner can break them.
    Or the fight stays in the Pit Hall, with stokers on a timer from the Pit Gate.
-3. **Where Einhar is now**, and whether the group ever meets him. Kaplan is the Core's last fight, so Einhar is not
+2. **Where Einhar is now**, and whether the group ever meets him. Kaplan is the Core's last fight, so Einhar is not
    fought there. He could stay unseen (the tally, the throne and the Summons that nothing answers are all of him), or
    appear in a later plan.
