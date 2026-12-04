@@ -138,7 +138,9 @@
     "warding": "healing, warding and shielding allies, and treating wounds",
     "warrior": "fighting with melee weapons",
     "waste_management": "burying garbage in landfills",
-    "watchkeeping": "standing watch at night on walls, towers and roofs near a town"
+    "watchkeeping": "standing watch at night on walls, towers and roofs near a town",
+    "social": "any skill XP you earn with a party member near; a tenth of it trains Social",
+    "overachiever": "skill XP you earn past level 99 in any other skill"
   },
   "stations": {
     "cooking": "kitchen stations",
@@ -199,6 +201,8 @@
     "plundering": {"70": "Strongbox: lift a camp's or ship's store whole, however heavy, and open it at home"}
   },
   "bonuses": {
+    "social.party_xp": "more skill XP for party members near you",
+    "overachiever.legendary_xp": "more XP in Legendary skills",
     "alchemy.brew_strength": "brew strength and duration",
     "arcana.resonance_output": "output of Resonance Coils you build",
     "engineering.machine_speed": "speed of factory machines you build or open",

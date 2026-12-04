@@ -32,6 +32,15 @@ public final class XpCurve {
         return level;
     }
 
+    /**
+     * The part of a gain of {@code gained} XP, to a skill that had {@code before}, that lies past level 99: what feeds
+     * Overachiever (Ian, 2026-12-03). 0 for a gain that stays at or under the 99 line.
+     */
+    public static long pastMax(long before, long gained) {
+        long cap = xpForLevel(MAX_LEVEL);
+        return gained <= 0 ? 0 : Math.max(0, before + gained - Math.max(before, cap));
+    }
+
     /** XP still needed from {@code xp} to the next level; 0 at the cap. */
     public static long xpToNext(long xp) {
         int level = levelForXp(xp);

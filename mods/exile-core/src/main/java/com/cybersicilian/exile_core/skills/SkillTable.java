@@ -25,7 +25,9 @@ import net.minecraft.util.profiling.ProfilerFiller;
  * at 99, fixed unlocks and perk constellation (a free root plus three branches of five nodes at 15, 30, 50, 70, 90;
  * a branch's first node needs the root, each later one the node before it). Node ids are {@code <skill>.<node>}.
  * A file with {@code "groups"} is a superskill's (area {@code super}): the skills that nest under it, group by group
- * ({@link #tree()}, docs/progression/superskills.md); its perks are one branch of three.
+ * ({@link #tree()}, docs/progression/superskills.md); its perks are one branch of three. A file with
+ * {@code "character_level": false} is a bonus skill's (Social, Overachiever): it stands under no superskill and is left
+ * out of the character level ({@link Skill#levelled}).
  * Backgrounds come from {@code data/<ns>/exile/backgrounds/*.json} and feats from {@code data/<ns>/exile/feats/*.json};
  * what each looks like is drawn by tools/skills/skill_icons.py. Players never see the constellations: they
  * decide what the level-up draft may deal ({@link SkillDraft}).
@@ -132,7 +134,8 @@ public final class SkillTable {
             });
             DEFS = java.util.Collections.unmodifiableMap(defs);
             TREE = tree(defs);
-            com.cybersicilian.exile.rules.CharacterLevel.skills(defs.size());
+            // Level 999 is every levelled skill at 99: bonus skills ("character_level": false) are left out of the count.
+            com.cybersicilian.exile.rules.CharacterLevel.skills((int) defs.keySet().stream().filter(Skill::levelled).count());
             for (Skill s : Skill.core()) if (!defs.containsKey(s)) ExileCore.LOGGER.error("Skill {} has no skills table entry", s.id());
             ExileCore.LOGGER.info("Exile Core: {} skills ({} core), {} perk nodes", defs.size(),
                     defs.keySet().stream().filter(Skill::isCore).count(), defs.values().stream().mapToInt(d -> d.constellation().nodes().size()).sum());
@@ -149,7 +152,8 @@ public final class SkillTable {
                 ExileCore.LOGGER.error("Bad superskills: {}", ex.getMessage());
                 return SkillTree.EMPTY;
             }
-            for (Skill s : tree.loose(defs.keySet())) ExileCore.LOGGER.error("Skill {} is under no superskill", s.id());
+            // Bonus skills stand apart on purpose: under a superskill they would count toward it, and so toward 999.
+            for (Skill s : tree.loose(defs.keySet())) if (s.levelled()) ExileCore.LOGGER.error("Skill {} is under no superskill", s.id());
             for (SkillTree.Superskill s : tree.superskills()) {
                 for (Skill n : s.skills()) if (!defs.containsKey(n)) ExileCore.LOGGER.error("Superskill {} holds {}, which has no skills table entry", s.skill(), n);
             }
@@ -158,7 +162,8 @@ public final class SkillTable {
 
         static Def parse(JsonObject o) {
             // A file names its skill, so a new one (a niche skill) is just data: it registers here, in its area.
-            Skill skill = Skill.of(o.get("skill").getAsString(), Skill.Area.byId(str(o, "area")));
+            Skill skill = Skill.of(o.get("skill").getAsString(), Skill.Area.byId(str(o, "area")),
+                    !o.has("character_level") || o.get("character_level").getAsBoolean());
             Map<String, Double> bonuses = new LinkedHashMap<>();
             Map<String, String> bonusText = new LinkedHashMap<>();
             for (JsonElement e : o.getAsJsonArray("bonuses")) {

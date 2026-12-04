@@ -94,6 +94,8 @@ public final class Skill implements Comparable<Skill> {
     private final String id;
     /** A data skill's area follows its skill table, the latest {@link #of}; a core skill's never changes. */
     private volatile Area area;
+    /** Whether this skill feeds the character level; false for a bonus skill such as Social or Overachiever. */
+    private volatile boolean levelled = true;
     private final int order;
     private final boolean core;
 
@@ -124,6 +126,17 @@ public final class Skill implements Comparable<Skill> {
     public static Skill of(String id, Area area) {
         Skill s = register(checked(id), area == null ? Area.ODD : area, false);
         if (!s.core && area != null) s.area = area;
+        return s;
+    }
+
+    /**
+     * {@link #of}, also saying whether the skill feeds the character level. A bonus skill ({@code levelled} false: Social,
+     * Overachiever) is left out of what level 999 takes and gives no character XP, so 999 is reached without it
+     * (Ian, 2026-12-03). A core skill always feeds it.
+     */
+    public static Skill of(String id, Area area, boolean levelled) {
+        Skill s = of(id, area);
+        if (!s.core) s.levelled = levelled;
         return s;
     }
 
@@ -193,6 +206,9 @@ public final class Skill implements Comparable<Skill> {
 
     /** The Fight skills (weapons, spells, constructs, armour, songs): the ones monster level gaps scale. */
     public boolean isCombat() { return area == Area.FIGHT; }
+
+    /** Whether this skill counts toward the character level (and what level 999 takes); see {@link #of(String, Area, boolean)}. */
+    public boolean levelled() { return levelled; }
 
     /** Whether other skills nest under this one (a superskill): nothing trains it but their XP. */
     public boolean isSuper() { return area == Area.SUPER; }

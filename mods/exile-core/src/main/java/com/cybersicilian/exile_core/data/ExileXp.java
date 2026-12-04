@@ -18,7 +18,7 @@ import net.minecraft.sounds.SoundSource;
 /**
  * The one door every skill XP award goes through: meals x home multiplier, and no calories, no XP (with bodily needs
  * off, body.Needs, the home alone and no calorie gate). Fractions of a point carry to the skill's next award. Every
- * skill's level feeds the character level (Skills and perks tab). A superskill
+ * skill's level feeds the character level (Skills and perks tab), but for the bonus skills (Social, Overachiever). A superskill
  * follows the average of the skills under it ({@link SkillTree}). The vanilla XP bar shows the skill last trained.
  */
 public final class ExileXp {
@@ -51,10 +51,12 @@ public final class ExileXp {
         data.setNeedsOff(com.cybersicilian.exile_core.body.Needs.off(player));
         Skill above = SkillTable.tree().over(skill).orElse(null);
         double learning = above == null ? 1 : 1 + ExileSkills.bonus(player, above.id() + ".learning");
-        long given = data.xpCarry().take(skill, XpMultiplier.earned(baseXp * boost(player) * learning, data.multiplier(),
+        double bonus = com.cybersicilian.exile_core.skills.Overachiever.lift(player, skill);   // the bonus skills' flat bonuses
+        long given = data.xpCarry().take(skill, XpMultiplier.earned(baseXp * boost(player) * learning * bonus, data.multiplier(),
                 !data.calories().empty(), data.needsOff()));
         if (given <= 0) return 0;
         SkillTable.tree().headStart(data.progress(), skill);
+        long before = data.progress().xp(skill);
         Progress.Gain gain = data.progress().addXp(skill, given);
         report(player, gain);
         data.lastTrained = skill;
@@ -62,8 +64,20 @@ public final class ExileXp {
         com.cybersicilian.exile_core.ledger.Ledger.gained(player, skill, given, gain.leveled());
         feedSuper(player, above);
         com.cybersicilian.exile_core.event.NicheActs.taught(player, skill);
+        com.cybersicilian.exile_core.skills.Overachiever.after(player, skill, before, given);   // XP past 99
         for (var t : TRAINED) t.accept(player, skill);
         return given;
+    }
+
+    /**
+     * Adds XP already earned through {@link #award} to another skill (Overachiever's share of XP past 99): no multiplier,
+     * calories or rubber band a second time.
+     */
+    public static void credit(ServerPlayer player, Skill skill, long xp) {
+        if (xp <= 0 || player instanceof FakePlayer) return;
+        Progress.Gain gain = of(player).progress().addXp(skill, xp);
+        report(player, gain);
+        com.cybersicilian.exile_core.ledger.Ledger.gained(player, skill, xp, gain.leveled());
     }
 
     /** Brings a superskill to the average of the skills under it, one of which just gained. The HUD hears of it only when it levels. */

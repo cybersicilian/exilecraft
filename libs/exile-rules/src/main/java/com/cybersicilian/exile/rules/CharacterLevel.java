@@ -20,7 +20,10 @@ public final class CharacterLevel {
 
     private CharacterLevel() {}
 
-    /** How many skills there are, superskills included; the skills table says so on each load. */
+    /**
+     * How many skills feed the character level, superskills included; the skills table says so on each load. Bonus
+     * skills (Social, Overachiever: {@link Skill#levelled} false) are left out, so 999 never needs them.
+     */
     public static void skills(int count) { if (count > 0) skills = count; }
 
     /** The character XP of every skill at 99: what level {@link #MAX_LEVEL} takes. */

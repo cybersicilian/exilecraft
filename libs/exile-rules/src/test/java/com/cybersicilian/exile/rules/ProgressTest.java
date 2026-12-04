@@ -43,9 +43,9 @@ class ProgressTest {
 
     @Test
     void everySkillAt99IsLevel999AndNoneGoesPast99() {
-        CharacterLevel.skills(Skill.values().length);
+        Skill[] all = java.util.Arrays.stream(Skill.values()).filter(Skill::levelled).toArray(Skill[]::new);
+        CharacterLevel.skills(all.length);
         Progress p = new Progress();
-        Skill[] all = Skill.values();
         Skill last = all[all.length - 1];
         p.chooseBackground(new Background("t", "t", Background.Group.TRADE, List.of(Skill.SMITHING, Skill.MINING), "", "", ""));
         for (Skill s : all) if (s != last) p.addXp(s, 2 * XpCurve.xpForLevel(99));
@@ -55,6 +55,24 @@ class ProgressTest {
         assertEquals(999, p.characterLevel(), "the starting levels are in neither sum");
         assertEquals(CharacterLevel.total() - 28, p.characterTotal());
         CharacterLevel.skills(142);
+    }
+
+    @Test
+    void bonusSkillsGiveNoCharacterXpAndLevel999NeedsThemNot() {
+        Skill social = Skill.of("bonus_skill_test", Skill.Area.ODD, false);
+        assertFalse(social.levelled());
+        assertTrue(Skill.MINING.levelled(), "a core skill always feeds the level");
+        Progress p = new Progress();
+        p.addXp(social, XpCurve.xpForLevel(XpCurve.MAX_LEVEL) * 3);
+        assertEquals(XpCurve.MAX_LEVEL, p.level(social));
+        assertEquals(0, p.characterXp(), "a bonus skill at 99 (and past it) gives no character XP");
+        assertEquals(1, p.characterLevel());
+        Progress fresh = new Progress();
+        fresh.startAt(social, SkillRules.HEAD_START_LEVEL);
+        assertEquals(CharacterLevel.total(), fresh.characterTotal(), "nor does its head start shrink what 999 takes");
+        Skill.of("bonus_skill_test", Skill.Area.ODD, true);
+        assertTrue(social.levelled(), "its table may change its mind on reload");
+        Skill.of("bonus_skill_test", Skill.Area.ODD, false);
     }
 
     @Test
