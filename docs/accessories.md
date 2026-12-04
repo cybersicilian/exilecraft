@@ -94,6 +94,14 @@ its verbs, its duplicates of Artifacts and Tide merged, its stat-only ones cut a
 stump (`accessories.csv`, `docs/progression/design-calls-sweep-1130.md`, #1296, #1298). The pack's other mods add about 120 more (Botania, Ars, Iron's,
 Neo Vitae, Twilight, ParCool, Create).
 
+**Names (#2181).** No accessory carries a Terraria name (Ian, 2026-12-04: verbs and shapes, never names). Our
+combinations and the kept Terra Curio items are renamed for what they do in our world (the GPS is the Dead-Reckoning
+Fob, the PDA the Artificer's Codex, the Paladin's Shield the Crownguard Shield, the Star Cloak the Starfall Mantle),
+and so are the seven names Artifacts borrowed from Terraria (the Cloud in a Bottle is the Bottled Gust). Generic names
+(lucky horseshoe, stopwatch, metal detector) stay. `tools/lang/terraria_names.py` holds the table and writes Core's
+`assets/terra_curio/` and `assets/artifacts/` lang (Core loads after both); `--check` fails on any Terraria name in
+the repository's lang files.
+
 ## Known limits
 
 - Artifacts rolls any artifact in any chest it injects into; loot is not yet split by act (#418).
