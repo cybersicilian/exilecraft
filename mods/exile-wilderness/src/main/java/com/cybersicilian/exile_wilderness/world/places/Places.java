@@ -121,7 +121,6 @@ public final class Places {
             PrivilegedPlaces.load(server.getResourceManager())
                     .forEach(p -> NAMES.reserve(p.owner(), p.name()));
             NAMES.takenElsewhere(n -> towns.contains(NameBook.key(n)));
-            CaveDiscovery.load(read(server, CaveDiscovery.DATA));
             discoveryXp = cfg.has("discovery_xp") ? DiscoveryXp.parse(cfg.getAsJsonObject("discovery_xp")) : null;
             synchronized (BY_SOURCE) {
                 BY_SOURCE.clear();
