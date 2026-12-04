@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-03 18:31 MST, by local-agent-mode-eng-journal: The Slag Regent stands on its feet (ae8db54a, #2066). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-03 18:41 MST, by local-agent-mode-eng-journal: Boss trials (5d57b6c7; compiled, not played): `/exile trial on` makes an operator immortal (deaths cancelled, counted, undone; limb damage, hunger and finishers stay real) and records their boss fights. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -259,11 +259,7 @@ Older backlog (8 GB and performance, Lantern, pruning, Wake Hall, factory and po
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-03 18:31 MST** · local-agent-mode-eng-journal · `h-4105e4` — The Slag Regent stands on its feet (ae8db54a, #2066). **Next:** #1966: see the Regent's walk, blows, kneels and death in a client beside the summons (feet planted, maul at the slam, the death's bow). **Issues:** closed #2066.
-- **2026-12-03 18:31 MST** · local-agent-mode-eng-journal · `h-fd4e23` — Vohr Ym Terat's clips are danced as a lethal ballerina, elegant and uncanny (Ian: "don't feel nearly elegant or eerily uncanny valley enough", then "she should feel like a lethal ballerina"). **Next:** #2072: the last crossings, mainly peplum x left_leg 3.6-4.3 px at the hip in side kicks (likely a peplum geometry change in vohr_ym_terat_rig.py), summon's scythe past the mask (3.3), turning's scyth…
-- **2026-12-03 18:09 MST** · local-agent-mode-eng-journal · `h-59fed8` — Vohr Ym Terat dances in combos as a lethal ballerina (Ian: "detailed, dynamic, combos", "she should feel like a lethal ballerina"). **Next:** #2073: the animation session bakes the six link clips (sweep_back, sweep_held, pirouette, feint, bow, fouette; impact frames as VohrAttacks' tells, FOUETTE_PASSES {15, 28, 41}); a link is never dance… **Issues:** opened #2073.
-- **2026-12-03 18:08 MST** · local-agent-mode-eng-journal · `h-3a7836` — Vohr Ym Terat, Harlequin of Charon, slice 1 (8b3c76dd): a six-block GeckoLib harlequin reshaped by Ian's notes (ornate; the spike a spire through the shadow with the mask clasped to it, not a nail; limbs set apart), her reap along the shadow the brightest lig… **Next:** The animation session commits her new clips, effects, choreo, re-bake, anim.py hunks and particle swap, and works #2072. **Issues:** opened #2068, #2069, #2070, #2071, #2072.
-- **2026-12-03 18:07 MST** · local-agent-mode-eng-journal · `h-140da4` — The Gale Orrery's and the Tolling Ring's server sends are on their own particles (#2061), 558b2c4f. **Next:** #2061: the Siege Loom, Cannon Walker, Drill Abbot, Lay Brother and Vohr Ym Terat sets as their sessions land them; one rule for shared tells (GroundMark, GroundArc, GroundLane, ArenaSeal); see the Or…
+- **2026-12-03 18:41 MST** · local-agent-mode-eng-journal · `h-8d142c` — Boss trials (5d57b6c7; compiled, not played): `/exile trial on` makes an operator immortal (deaths cancelled, counted, undone; limb damage, hunger and finishers stay real) and records their boss fights. **Next:** #2077 (Ian): play one built boss with /exile trial on and hand the fight file to the assistant; file the gaps. **Issues:** opened #2076, #2077.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
