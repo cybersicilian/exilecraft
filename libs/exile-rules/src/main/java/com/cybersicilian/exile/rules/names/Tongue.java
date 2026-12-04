@@ -43,7 +43,7 @@ public record Tongue(String id, String name, String people, Phonetic sounds, Spe
      * that knows the tongue's grammar (tools/urun), so its order and endings are the tongue's own; an underscore is a
      * space inside one name ({@code Dunla_Hosash|Sunken_Foundry}).
      */
-    private static final Pattern GLOSSED = Pattern.compile("([\\p{L}_]+)\\|([^\\s|]+)");
+    private static final Pattern GLOSSED = Pattern.compile("([\\p{L}_]+)\\|([\\p{L}\\p{N}_'’-]+)");
     private static final int TRIES = 8;
     /** The commonest words hold the lowest ranks, below this; any other word's rank lies between it and 1. */
     static final double COMMON = 0.2;
