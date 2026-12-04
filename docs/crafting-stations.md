@@ -219,6 +219,24 @@ at a time and one stroke a craft. Each family's process (#2129-#2135) adds
 its own steps the same way: a step names its target part, its action (strike, pour, turn, stir, fire), its duration, its
 tool and its cue. A tier upgrade may add a step or shorten one.
 
+**Steps are plain data (Ian, 2026-12-03).** The NPC economy runs at full fidelity in SpacetimeDB whether anyone is near
+or not: each NPC's task and step is simulated there in Rust, and a loaded chunk only shows that state
+(docs/spacetime.md). So a family's process lives in a data file that both the Java game and the Rust simulation read,
+and its meaning holds no Java-only logic. Each step gives:
+
+| Field | Meaning |
+| --- | --- |
+| `action` | strike, pour, turn, stir, fire, ... (a closed list both sides know) |
+| `part` | the station part or place it targets |
+| `ticks` | its duration |
+| `tool` | the item or tag held, or none |
+| `inputs` / `outputs` | the items or tags, with counts, that the step consumes and makes |
+| `cue` | the sound and particle the client plays (Java only draws it; the simulation ignores it) |
+
+A tier may add a step, drop one or shorten its `ticks`, and the ladder JSON (`exile/station_ladders`) is already plain
+data. The Java side runs the steps through the `work/` contract above. The npc-economy session reads the same files on
+the Spacetime side and agrees the schema there (#2155). The joinery grid's craft is one stroke and needs no step file.
+
 ## Content rules held
 
 - **Verbs, not numbers (rule 2).** Each tier adds a verb, a part or a room: the joinery, the grindstone, the engineering
