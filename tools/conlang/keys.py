@@ -18,8 +18,8 @@ import numpy as np
 
 from agree import agreement, article_roots, person
 from nn import DT, Block, Head, HeadBuilder, Layout, Logic, MLP
-from spec import Spec
-from tokens import DEFS, DERIVS, P, TENSES, Vocab
+from spec import PERSONS, Spec
+from tokens import ASPECTS, DEFS, DERIVS, EVIDS, P, TENSES, Vocab
 
 B = 2000.0
 ADJ = ["adj4", "adj3", "adj2", "adj1"]  # farthest from the noun first: English order kept
@@ -100,12 +100,23 @@ def build_order(L: Layout, V: Vocab) -> list[MLP]:
             "rd_punct", "ofword", "m_art"] + [m for m in ("can", "must") if g["modals"].get(m)]
     s3.term([], ("emitted", 0, 1))
     s3.term([("!", f) for f in said], ("emitted", 0, -1))
+    for ev in EVIDS[1:]:  # "reportedly": said as the finite word's ending
+        s3.term([("evid_" + ev,)], ("emitted", 0, -1))
+    if g["affixes"].get("dual"):  # "we two": the pronoun's dual says it
+        s3.term([("two",), ("p_pron",)], ("emitted", 0, -1))
     T = TENSES.index
     base = [("R_v",), ("!", "passive"), ("!", "imp")]
     s3.term([("imp",)], ("o_tense", T("imp"), 1))
     s3.term(base + [("cPAST",)], ("o_tense", T("past"), 1))
     s3.term(base + [("!", "cPAST"), ("m_past",), ("!", "cBE"), ("!", "cHAVE"), ("!", "cFUT")], ("o_tense", T("past"), 1))
-    s3.term(base + [("!", "cPAST"), ("cHAVE",), ("m_part",)], ("o_tense", T("past"), 1))
+    perf, prog = g["aspect"].get("perfect"), g["aspect"].get("progressive")
+    if perf:  # "has built": the perfect, present; "had built" past, "will have built" future (below)
+        s3.term(base + [("cHAVE",), ("m_part",)], ("o_asp", ASPECTS.index("perf"), 1))
+        s3.term(base + [("!", "cPAST"), ("cFUT",), ("cHAVE",), ("m_part",)], ("o_tense", T("fut"), 1))
+    else:
+        s3.term(base + [("!", "cPAST"), ("cHAVE",), ("m_part",)], ("o_tense", T("past"), 1))
+    if prog:  # "is building", "was building", "will be building"
+        s3.term(base + [("m_ing",)], ("o_asp", ASPECTS.index("prog"), 1))
     s3.term(base + [("!", "cPAST"), ("cFUT",), ("!", "cHAVE")], ("o_tense", T("fut"), 1))
     s3.term(base + [("!", "cPAST"), ("cFUT",), ("cHAVE",), ("!", "m_part")], ("o_tense", T("fut"), 1))
     s3.term([("passive",)], ("o_deriv", DERIVS.index("ptcp"), 1))
@@ -116,14 +127,17 @@ def build_order(L: Layout, V: Vocab) -> list[MLP]:
             s3.term(bear + [("gcase", C(c))], ("o_case", C(c), 1))
     if obj != "none":  # objects take the object case, but a time its own, a receiver before a second object its
         # own, a passive's none, and a bare adjective ("went cold") none
-        s3.term(bear + [("gcase", C(obj)), ("!", "timehead"), ("!", "cBE"), ("!", "iobj"), ("!", "lone_adj")],
-                ("o_case", C(obj), 1))
+        for voice in ([("!", "cBE")], [("cBE",), ("cPROG",)]):  # "was building the hall" is no passive
+            s3.term(bear + [("gcase", C(obj)), ("!", "timehead"), ("!", "iobj"), ("!", "lone_adj")] + voice,
+                    ("o_case", C(obj), 1))
         if rcp != "none":
             s3.term(bear + [("gcase", C(obj)), ("!", "timehead"), ("iobj",)], ("o_case", C(rcp), 1))
         if time != "none":
             s3.term(bear + [("gcase", C(obj)), ("timehead",)], ("o_case", C(time), 1))
     if poss != "none":
         s3.term([("own",), ("m_gen",)], ("o_case", C(poss), 1))
+    if s.role("complement") != "none":  # "made the hall great-TRANS": an object complement's own case
+        s3.term(bear + [("cadj",), ("!", "h_isn")], ("o_case", C(s.role("complement")), 1))
     cop = g["copula"]
     s3.term([("bemark",), ("copneg",)], ("o_neg", 0, 1))  # "was not": the copula word takes the negation
     for flag, extra, word in (("be_past", [], cop.get("past")), ("be_base", [("cFUT",)], cop.get("future")),
@@ -213,6 +227,10 @@ def block_f(L: Layout, s: Spec) -> Block:
     prev = HeadBuilder(L, "rank_before_clause").bilinear("clause_r", "clause_r", less_p).const("emitted", B) \
         .const("bos", 2 * B).route("bos", "x_prev")
     heads = [same, prev]
+    dual = bool(s.g["affixes"].get("dual"))
+    if dual:  # "two kings slept": the finite word reads its subject's "two" (known only once E gathered it)
+        heads.append(HeadBuilder(L, "subject_two").bilinear("clause_r", "clause_r", np.eye(P) * B)
+                     .const("subjc", B).const("bos", 1.5 * B).const("pos_sc", -20.0).route("hmTWO", "sdu"))
     if nest:  # not the late words of a clause this one sits inside (the end mark waits for nothing)
         prev.bilinear("root_q", "root_late", -np.eye(P) * B)
         heads.append(HeadBuilder(L, "rank_after_clause").bilinear("clause_r", "clause_r", more_p)
@@ -248,13 +266,20 @@ def block_f(L: Layout, s: Spec) -> Block:
     if mark:
         s3.term([("cfirst",), ("incomp",), ("emitted",), ("!", "close")], ("o_cfirst", 0, 1))
         s3.term([("clast",), ("incomp",), ("emitted",), ("!", "close")], ("o_clast", 0, 1))
-    return Block("F", [h.build() for h in heads], [s1.build(), s2.build(), s3.build()])
+    mlps = [s1.build(), s2.build(), s3.build()]
+    if dual:
+        s4 = Logic(L)
+        for pl, du in (("3pl", "3du"),):
+            s4.term([("fin",), ("sdu",), ("o_pn", PERSONS.index(pl))], [("o_pn", PERSONS.index(pl), -1),
+                                                                       ("o_pn", PERSONS.index(du), 1)])
+        mlps.append(s4.build())
+    return Block("F", [h.build() for h in heads], mlps)
 
 
 def decoder(L: Layout) -> Head:
     h = HeadBuilder(L, "read_out").bilinear("outpos", "rank_e", np.eye(P) * B).const("emitted", B).const("bos", 1.5 * B)
     for f in ("root", "slot", "o_neg", "o_pl", "o_deriv", "o_tense", "o_case", "o_def", "o_gen", "o_agr", "o_pn",
-              "o_cfirst", "o_clast", "lemma"):
+              "o_cfirst", "o_clast", "lemma", "o_asp", "o_evid", "o_du"):
         h.route(f, f)
     h.route("bos", "o_end")
     return h.build()
@@ -262,5 +287,5 @@ def decoder(L: Layout) -> Head:
 
 FIELDS = {"root": "root", "slot": "slot", "neg": "o_neg", "pl": "o_pl", "deriv": "o_deriv", "tense": "o_tense",
           "case": "o_case", "def": "o_def", "gen": "o_gen", "agr": "o_agr", "pn": "o_pn", "cfirst": "o_cfirst",
-          "clast": "o_clast", "lemma": "lemma",
+          "clast": "o_clast", "lemma": "lemma", "asp": "o_asp", "evid": "o_evid", "du": "o_du",
           "end": "o_end"}

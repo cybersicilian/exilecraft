@@ -38,6 +38,7 @@ def urun_spec(path: Path = TONGUE) -> Spec:
         "copula": {"present": "", "past": g["past_copula"], "future": g["future_copula"]},
         "modals": {"can": "pa", "must": "tel"}, "question": {"word": g["question"], "at": "end"},
         "complement": {"at": "O", "mark": "+" + lexicon["conjunctions"]["that"]},  # what was said, then ya
+        "object": {"complement": "phrase"},  # "left the hazel long": kola sorut, as the rule translator says
         "sandhi": {"link": g["link"], "glide": g["glide"]},
         "numbers": {"base": g["base"], "digits": g["digits"], "places": [g["dozen"], g["gross"]], "zero": g["zero"],
                     "join": ""},

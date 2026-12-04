@@ -36,9 +36,12 @@ see = vid
 say = dic
 know = sab
 sleep = dorm
+leave = lass
+find = trov
 [adjectives]
 old = vell
 great = grand
+empty = vac
 [determiners]
 many = mult
 [pronouns]
@@ -59,3 +62,5 @@ Two queens saw the old tower. => Du reines vidit sa torr vella.
 A great queen built the old house. => Nia reine granda facit lo dom vello.
 The king said that the queen slept. => Lo rev dicit ke sa reine dormit.
 The king knew the hall was old. => Lo rev sabit ke sa sal era vella.
+The king left the queen old. => Lo rev lassit sa reine vella.
+The queen found the house empty. => Sa reine trovit lo dom vaco.

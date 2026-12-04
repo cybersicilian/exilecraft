@@ -24,7 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from nn import DT, Block, HeadBuilder, Layout, Logic  # noqa: E402
 from program import B, BOSD, nearest, table  # noqa: E402
 
-from analyse import DEFS, DERIVS, TENSES  # noqa: E402
+from analyse import DEFS, DERIVS, EVIDS, TENSES  # noqa: E402
 
 READINGS = ["noun", "verb", "adj", "adv", "pron", "poss", "det", "conj", "adp", "mod", "punct", "art"]
 KIND = ["name", "num", "ord", "one", "slot", "nounslot", "close", "comma", "qmark", "qword", "cop", "cop_past",
@@ -60,6 +60,7 @@ class Grammar:
         self.phrase_end = g["case_on"] == "phrase_end"
         self.v_last, self.v_first = g["order"][-1] == "V", g["order"][0] == "V"
         self.obj, self.poss = s.role("object"), s.role("possessor")
+        self.cpl = s.role("complement")  # "left the hall empty-ESS": an adjective in this case is no noun
         rcp = s.role("recipient")  # "gave her the gold": a recipient case English says bare, before the object
         self.rcp = rcp if rcp not in ("none", self.obj) else None
         self.s_first = self.obj != "none" or g["order"].index("S") < g["order"].index("O")
@@ -94,10 +95,12 @@ def layout(V, P: int, SLOTS: int, K: int, n_slots: int) -> Layout:
         h_hascase h_adp h_det h_own h_num h_one h_adj h_adj2 h_common h_gen h_bare h_x h_o ph_hasgen
         prior_bare c_v c_cop c_cop_past c_cop_fut c_cop_neg c_mod c_q c_vneg
         hz_S hz_O hz_X s_pl s_1s n_and needcop copular cnt_pl comp
-        R_art is_def is_indef artish nl_isn nr_isn ph_and prior_left ph_def ph_indef h_def h_indef""".split()
+        R_art is_def is_indef artish nl_isn nr_isn ph_and prior_left ph_def ph_indef h_def h_indef
+        m_prog m_perf m_du""".split()
     for f in flags:
         L.add(f)
     for name, n in (("nl_oh", P), ("nr_oh", P), ("head_oh", P), ("clause_r", P), ("ph_case", C), ("ph_gown", P),
+                    ("m_evid", len(EVIDS)),
                     ("h_case", C), ("h_gown", P), ("ph_dslot", SLOTS), ("c_vtense", len(TENSES))):
         L.add(name, n)
     return L
@@ -136,6 +139,8 @@ def embed(L: Layout, V, toks: list) -> np.ndarray:
         x[i, L.i("m_def", DEFS.index(t.definite))] = 1
         x[i, L.i("m_neg")], x[i, L.i("m_pl")] = t.neg, t.pl
         x[i, L.i("m_hascase")] = t.case != "none"
+        x[i, L.i("m_prog")], x[i, L.i("m_perf")], x[i, L.i("m_du")] = t.aspect == "prog", t.aspect == "perf", t.dual
+        x[i, L.i("m_evid", EVIDS.index(t.evid))] = 1
     return x
 
 
@@ -187,6 +192,9 @@ def block_a(L: Layout, G: Grammar) -> Block:
     na = [("!", "R_v"), ("!", "m_deriv", DERIVS.index("adv"))]
     s3.term([("r_adj",), ("!", "nounish"), ("adj_ctx",)] + na, ("R_adj", 0, 1))
     s3.term([("r_adj",), ("!", "nounish"), ("!", "adj_ctx"), ("!", "m_hascase")] + na, ("R_adj", 0, 1))
+    cpl = [] if G.cpl == "none" else [("!", "m_case", G.cases.index(G.cpl))]
+    if cpl:
+        s3.term([("r_adj",), ("!", "nounish"), ("!", "adj_ctx"), ("m_case", G.cases.index(G.cpl))] + na, ("R_adj", 0, 1))
     s3.term([("r_adj",), ("nounish",), ("adj_ctx",)] + na, ("R_adj", 0, 1))
     s3.term([("!", "r_adj"), ("k_adjable",), ("adj_ctx",)] + na, ("R_adj", 0, 1))
     s3.term([("r_det",), ("det_ctx",), ("!", "R_v")], ("R_det", 0, 1))
@@ -203,7 +211,7 @@ def block_a(L: Layout, G: Grammar) -> Block:
     s4 = Logic(L)
     s4.term([("nounish",), ("!", "R_v"), ("!", "R_adj"), ("!", "R_det"), ("!", "R_ger")], ("R_n", 0, 1))
     s4.term([("R_ger",)], ("R_n", 0, 1))
-    s4.term([("r_adj",), ("!", "nounish"), ("!", "adj_ctx"), ("m_hascase",)] + na, ("R_n", 0, 1))  # "in the deep"
+    s4.term([("r_adj",), ("!", "nounish"), ("!", "adj_ctx"), ("m_hascase",)] + na + cpl, ("R_n", 0, 1))  # "in the deep"
     return Block("A", [prev.build(), nxt.build()], [_clip(L, ["p_nom", "n_nom", "p_cn", "n_cn"]), s1.build(), s2.build(),
                                                     s3.build(), s4.build()])
 
@@ -374,7 +382,7 @@ def block_d(L: Layout, G: Grammar) -> Block:
     s1.term([("ph_num",), ("!", "ph_one")], ("cnt_pl", 0, 1))
     s2 = Logic(L)
     # a subject joined by "and" is plural ("the king and the queen sleep", "he and I are")
-    any_of(s2, [("m_pl",), ("cnt_pl",), ("k_plpron",), ("ph_and",), ("n_and",)], "s_pl", [("hz_S",)])
+    any_of(s2, [("m_pl",), ("cnt_pl",), ("k_plpron",), ("ph_and",), ("n_and",), ("m_du",)], "s_pl", [("hz_S",)])
     s2.term([("hz_S",), ("k_p1s",), ("!", "ph_and"), ("!", "n_and")], ("s_1s", 0, 1))
     any_of(s2, [("hz_O",), ("hz_X",), ("lone",)], "comp")
     s2.term([("hz_S",), ("copular",), ("!", "c_cop"), ("!", "c_mod")], ("needcop", 0, 1))

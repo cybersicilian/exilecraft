@@ -31,7 +31,8 @@ NONCE = {"noun": "wug", "verb": "wug", "adj": "dax"}  # its English inside the n
 BLANKS = {"noun": "qxqz", "verb": "qxqv", "adj": "qxqd"}  # the roots that stand for it inside the language, one
 PLACEHOLDER = BLANKS["noun"]                              # per class so the back network reads it as one (checked
                                                           # never to be real words); readings are spelled with the noun
-FEATURES = ("neg", "pl", "deriv", "tense", "case", "definite", "gender", "agree", "person")  # analyse.py's combo
+FEATURES = ("neg", "pl", "deriv", "tense", "case", "definite", "gender", "agree", "person", "aspect", "evidence",
+            "dual")  # analyse.py's combo
 MASKED = re.compile(r"[^\s.,;:!?]*[_*…][^\s.,;:!?]*")
 
 
@@ -70,8 +71,12 @@ class Reading:
         f = dict(zip(FEATURES, self.combo))
         person = f.get("person", "none")
         tags = [t for on, t in ((f["neg"], "NEG"), (f["agree"], f["gender"].upper()), (f["pl"], "PL"),
-                                (f["deriv"] != "none", f["deriv"].upper()), (f["tense"] != "none", f["tense"].upper()),
-                                (person != "none", person.upper()), (f["definite"] != "none", f["definite"].upper()),
+                                (f.get("dual"), "DU"), (f["deriv"] != "none", f["deriv"].upper()),
+                                (f.get("aspect", "none") != "none", f.get("aspect", "").upper()),
+                                (f["tense"] != "none", f["tense"].upper()),
+                                (person != "none", person.upper()),
+                                (f.get("evidence", "none") != "none", f.get("evidence", "")[:3].upper()),
+                                (f["definite"] != "none", f["definite"].upper()),
                                 (f["case"] != "none", f["case"].upper())) if on]
         return "-".join([self.english] + tags)
 

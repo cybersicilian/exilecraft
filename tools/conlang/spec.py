@@ -36,11 +36,13 @@ POS_SECTION = {"noun": "nouns", "n": "nouns", "verb": "verbs", "v": "verbs", "ad
                "conjunction": "conjunctions", "prep": "prepositions", "preposition": "prepositions",
                "adp": "prepositions", "postposition": "prepositions"}
 AFFIXES = ("plural", "past", "future", "imperative", "participle", "gerund", "comparative", "superlative", "adverb",
-           "ordinal", "negative")
+           "ordinal", "negative", "dual")
+ASPECTS = ("progressive", "perfect")              # aspect.X: an ending on the main verb ("was building", "has built")
+EVIDENTIALS = ("direct", "inferred", "reported")  # evidential.X: an ending on the finite word, cued by an adverb
 NP_PARTS = ("of", "owner", "num", "N", "adj", "det")   # and "art", optional: where an article word stands
 ARTICLES = ("definite", "indefinite")
-PERSONS = ["none", "1sg", "2sg", "3sg", "1pl", "2pl", "3pl"]
-ROLES = ("object", "possessor", "time", "recipient")
+PERSONS = ["none", "1sg", "2sg", "3sg", "1pl", "2pl", "3pl", "1du", "2du", "3du"]  # a dual falls back to the plural
+ROLES = ("object", "possessor", "time", "recipient", "complement")
 DEFAULT_GRAMMAR = {
     "order": "SVOX", "np": ["det", "owner", "num", "adj", "N", "of"], "adposition": "pre", "case_on": "phrase_end",
     "verb_group": ["mod", "cop", "V"], "plural_with_count": True, "affixes": {}, "cases": {},
@@ -48,6 +50,8 @@ DEFAULT_GRAMMAR = {
     "copula": {"present": "", "past": "", "future": ""}, "modals": {}, "question": {"word": "", "at": "end"},
     "article": {"definite": "", "indefinite": ""}, "families": True,
     "person": {}, "pro_drop": False, "complement": {"at": "end", "mark": ""},
+    "aspect": {"progressive": "", "perfect": ""}, "evidential": {"direct": "", "inferred": "", "reported": ""},
+    "object": {"complement": "after"},  # "left the hazel long": the adjective after the object, or in its phrase
     "gender": {"classes": [], "default": "", "marks": {}, "endings": {}, "agree": ["adj", "det", "art"],
                "on_noun": False},
     "sandhi": {"link": "", "glide": ""}, "numbers": {"base": 10, "digits": [], "places": [], "zero": "", "join": " "},
@@ -365,6 +369,13 @@ def validate(s: Spec) -> None:
         pn, _, cls = k.partition(".")
         if pn not in PERSONS[1:] or (cls and cls not in classes) or (v and not re.fullmatch(r"-\S+|\S+-|\+\S+|\S+\+", v)):
             raise ValueError(f"person.{k}: {v!r} (1sg 2sg 3sg 1pl 2pl 3pl, optionally .gender, marked as -x, x-, +x or x+)")
+    if g["object"].get("complement") not in ("after", "phrase") or set(g["object"]) - {"complement"}:
+        raise ValueError(f"object.complement: after (its own word after the object) or phrase (inside the object's "
+                         f"phrase, like an adjective of its noun), not {g['object'].get('complement')!r}")
+    for group, names in (("aspect", ASPECTS), ("evidential", EVIDENTIALS)):
+        for k, v in g[group].items():
+            if k not in names or (v and not re.fullmatch(r"-\S+|\S+-|\+\S+|\S+\+", v)):
+                raise ValueError(f"{group}.{k}: {v!r} ({' '.join(names)}, marked as -x, x-, +x or x+)")
     if any(a not in ("adj", "det", "art", "num") for a in gd["agree"]):
         raise ValueError(f"agree lists adj, det, art, num: {gd['agree']}")
     for k, v in g["article"].items():

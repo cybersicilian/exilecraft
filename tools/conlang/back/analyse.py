@@ -19,6 +19,8 @@ from spec import Spec
 TENSES = ["none", "past", "fut", "imp"]
 DERIVS = ["none", "ptcp", "adv", "cmp", "sup", "ger", "ord"]
 DEFS = ["none", "def", "indef"]                        # an article said as an ending (words.inflect's definite=)
+ASPECTS = ["none", "prog", "perf"]                     # words.inflect's aspect=
+EVIDS = ["none", "direct", "inferred", "reported"]     # words.inflect's evidence=
 ARTICLE = {"definite": ("def", "the"), "indefinite": ("indef", "a")}
 # a subject a pro-drop language leaves out, read off the finite word's person ending
 DROPPED = {"1sg": "i", "2sg": "you", "3sg": "he", "3sg.f": "she", "1pl": "we", "2pl": "you", "3pl": "they"}
@@ -49,6 +51,9 @@ class Src:
     person: str = "none"                              # the subject's person on a finite word (Varr dar-ek-im)
     cfirst: bool = False                              # first or last word of a complement clause: the language
     clast: bool = False                               # marks it (Sarn "+ke": "neta ke", slept-THAT)
+    aspect: str = "none"                              # prog or perf on the main verb (Hesk mak-ir, mak-an)
+    evid: str = "none"                                # how the speaker knows, on the finite word (Hesk -mos)
+    dual: bool = False                                # the dual ending (Hesk tor-ad, two kings)
     kind: set[str] = field(default_factory=set)       # bos close comma qmark qword cop cop_past cop_fut mod ...
     slot: int = -1
     english: str = ""                                 # a slot's English (a name, a figure, a coined word's lemma)
@@ -127,7 +132,8 @@ class Reader:
         for k in range(len(word) - 1, 2, -1):
             stem = word[:k]
             for combo in _combos(self.spec):
-                if combo[0] or combo[3] != "none" or combo[5] != "none" or combo[7] or combo[8] != "none":
+                if combo[0] or combo[3] != "none" or combo[5] != "none" or combo[7] or combo[8] != "none" or \
+                        combo[9] != "none" or combo[10] != "none":
                     continue
                 if _spell(self.spec, stem, combo) == word.lower() and _cost(combo):
                     link = self.spec.g["sandhi"].get("link", "")
@@ -140,9 +146,10 @@ class Reader:
 
 
 def _combos(s: Spec) -> list[tuple]:
-    """(neg, pl, deriv, tense, case, definite, gender, agree, person), fewest endings first. An article joins the
-    search only when the language says one as an ending; a gender only when it has a mark (agree) or picks an
-    article or person ending of its own; a person only when the language marks it."""
+    """(neg, pl, deriv, tense, case, definite, gender, agree, person, aspect, evidence, dual), fewest endings first.
+    An article joins the search only when the language says one as an ending; a gender only when it has a mark
+    (agree) or picks an article or person ending of its own; a person, aspect, evidential or dual only when the
+    language marks it."""
     art = (lambda k, g="": s.article(k, g)) if hasattr(s, "article") else (lambda k, g="": ("", ""))
     kind_of = {v[0]: k for k, v in ARTICLE.items()}
     defs = tuple(d for d in DEFS if d == "none" or art(kind_of[d])[0] == "affix")
@@ -151,21 +158,31 @@ def _combos(s: Spec) -> list[tuple]:
     genders = [("none", False)] + [(c, True) for c in classes if marks.get(c)] + \
         [(c, False) for c in classes if any(art(k, c) != art(k) and art(k, c)[0] == "affix" for k in ARTICLE)
          or any(k.endswith("." + c) for k in s.g.get("person", {}))]
-    persons = ("none",) + tuple(sorted({k.split(".")[0] for k in s.g.get("person", {})}))
-    return _combos_cached(tuple(s.cases()), defs, tuple(genders), persons)
+    pe = s.g.get("person", {})
+    persons = {k.split(".")[0] for k in pe}
+    if s.g["affixes"].get("dual"):  # a dual person the language has no ending for is spelled as its plural
+        persons |= {p.replace("pl", "du") for p in persons if p.endswith("pl")}
+    aspects = tuple(a for a in ASPECTS if a == "none" or s.g.get("aspect", {}).get({"prog": "progressive",
+                                                                                     "perf": "perfect"}[a]))
+    evids = tuple(e for e in EVIDS if e == "none" or s.g.get("evidential", {}).get(e))
+    return _combos_cached(tuple(s.cases()), defs, tuple(genders), ("none",) + tuple(sorted(persons)), aspects, evids,
+                          bool(s.g["affixes"].get("dual")))
 
 
 @lru_cache(maxsize=8)
-def _combos_cached(cases: tuple[str, ...], defs: tuple[str, ...], genders: tuple, persons: tuple) -> list[tuple]:
+def _combos_cached(cases: tuple[str, ...], defs: tuple[str, ...], genders: tuple, persons: tuple, aspects: tuple,
+                   evids: tuple, dual: bool) -> list[tuple]:
     out = [c[:6] + c[6] + c[7:] for c in itertools.product((False, True), (False, True), DERIVS, TENSES, cases, defs,
-                                                            genders, persons)]
+                                                            genders, persons, aspects, evids, (False, True)[:1 + dual])
+           if not (c[1] and c[-1])]  # plural or dual, never both
     out.sort(key=_cost)
     return out
 
 
 def _spell(s: Spec, root: str, combo: tuple, particles: bool = False):
-    neg, pl, deriv, tense, case, definite, gender, agree, person = combo
+    neg, pl, deriv, tense, case, definite, gender, agree, person, aspect, evid, dual = combo
     extra = {"definite": definite} if definite != "none" else {}
+    extra |= {k: v for k, v in (("aspect", aspect), ("evidence", evid)) if v != "none"} | ({"dual": True} if dual else {})
     if gender != "none":
         extra |= {"gender": gender, "agree": agree}
     if person != "none":
@@ -211,16 +228,18 @@ NOMINAL = {"noun", "pron", "poss", "adj", "det", "art"}
 def _misfit(readings: dict[str, str], combo: tuple) -> int:
     """Endings the root's readings can't carry: a case on a root that is only a verb, a tense on one that is never a
     verb (Osvtest "hezesha" is he-zesha, planted, not hezes-ha, build-LOC)."""
-    _, _, _, tense, case, definite, _, agree, person = combo
+    _, _, _, tense, case, definite, _, agree, person, aspect, evid, dual = combo
     verbal = any(k == "verb" or k.startswith("cop_") or k == "mod" for k in readings)
-    nominal_only = case != "none" or definite != "none" or agree
-    return (nominal_only and not readings.keys() & NOMINAL) + ((tense != "none" or person != "none") and not verbal)
+    nominal_only = case != "none" or definite != "none" or agree or dual
+    return (nominal_only and not readings.keys() & NOMINAL) + \
+        ((tense != "none" or person != "none" or aspect != "none" or evid != "none") and not verbal)
 
 
 def _cost(combo: tuple) -> int:
-    neg, pl, deriv, tense, case, definite, gender, agree, person = combo
+    neg, pl, deriv, tense, case, definite, gender, agree, person, aspect, evid, dual = combo
     return (neg + pl + (deriv != "none") + (tense != "none") + (case != "none") + (definite != "none") + agree
-            + (person != "none") + (gender != "none" and not agree) * 0.5)
+            + (person != "none") + (gender != "none" and not agree) * 0.5 + (aspect != "none") + (evid != "none")
+            + dual)
 
 
 # --- sentences -----------------------------------------------------------------------------------------------------
@@ -315,6 +334,7 @@ def _sentence(r: Reader, sent: str, held: list[str], P: int, slots: int) -> list
                 t.root = a[0][0]
                 t.neg, t.pl, t.deriv, t.tense, t.case, t.definite = a[1:7]
                 t.person = a[9] if a[9] == "none" or a[9] != "3sg" or a[7] == "none" else "3sg." + a[7]
+                t.aspect, t.evid, t.dual = a[10], a[11], a[12]
                 for root in a[0]:
                     for reading, lemma in r.roots[root].items():
                         t.lemmas.setdefault(reading, lemma)
@@ -381,8 +401,9 @@ def _complement_affix(r: Reader, t: Src, low: str, parts: list[str], a: tuple | 
     b = r.analyse(rest, tuple(parts)) if rest else None
     if not b:
         return low, a
-    neg, pl, deriv, tense, case, definite, gender, agree, person = b[1:]
-    kw = {k: v for k, v in (("definite", definite), ("gender", gender), ("person", person)) if v != "none"}
+    neg, pl, deriv, tense, case, definite, gender, agree, person, aspect, evid, dual = b[1:]
+    kw = {k: v for k, v in (("definite", definite), ("gender", gender), ("person", person), ("aspect", aspect),
+                            ("evidence", evid)) if v != "none"} | ({"dual": True} if dual else {})
     spelt = W.inflect(r.spec, b[0][0], neg=neg, pl=pl, deriv=deriv, tense=tense, case=case, gloss="", agree=agree,
                       **kw, **({"clast": True} if last else {"cfirst": True}))
     if any(w.lower() == low for w, _ in spelt) and (a is None or _cost(b[1:]) < _cost(a[1:])):

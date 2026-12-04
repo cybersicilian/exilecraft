@@ -43,9 +43,10 @@ def agreement(s3: Logic, V: Vocab) -> None:
                         s3.term([(flag,), (art_flag,), ("h_isn",), ("mgnd", k)], ("o_agr", 0, 1))
             else:
                 s3.term([(flag,), ("h_isn",), ("mgnd", k)], ("o_agr", 0, 1))
-        s3.term([("R_adj",), ("!", "h_isn"), ("sgnd", k)], ("o_gen", k, 1))
-        if "adj" in agree:
-            s3.term([("R_adj",), ("!", "h_isn"), ("sgnd", k)], ("o_agr", 0, 1))
+        for who, g in ((("!", "cadj"), "sgnd"), (("cadj",), "cgnd")):  # "left the hall old": the object's gender
+            s3.term([("R_adj",), ("!", "h_isn"), who, (g, k)], ("o_gen", k, 1))
+            if "adj" in agree:
+                s3.term([("R_adj",), ("!", "h_isn"), who, (g, k)], ("o_agr", 0, 1))
 
 
 def article_roots(s3: Logic, V: Vocab, rix: dict[str, int]) -> None:
@@ -65,7 +66,8 @@ def article_roots(s3: Logic, V: Vocab, rix: dict[str, int]) -> None:
 def person(s3: Logic, s4: Logic, V: Vocab) -> None:
     """The finite word (s3), its person and gender (s4, which reads s3's flag), and a dropped subject pronoun."""
     g = V.spec.g
-    if not g["person"] and not g["pro_drop"]:
+    evid = [e for e in ("direct", "inferred", "reported") if g["evidential"].get(e)]
+    if not g["person"] and not g["pro_drop"] and not evid:
         return
     modal = [m for m in ("can", "must") if g["modals"].get(m)]
     no_modal = [("!", "c" + m.upper()) for m in modal]
@@ -80,6 +82,10 @@ def person(s3: Logic, s4: Logic, V: Vocab) -> None:
                for i, m in enumerate(modal)]
         for h in has:
             s3.term(subj + h, ("emitted", 0, -1))
+    for e in evid:  # the clause's evidential, cued by "reportedly" and the like, on the finite word
+        s4.term([("fin",), ("cEV" + e[0].upper(),)], ("o_evid", ["none", "direct", "inferred", "reported"].index(e), 1))
+    if not g["person"] and not g["pro_drop"]:
+        return
     for k in range(1, len(PERSONS)):
         s4.term([("fin",), ("spn", k)], ("o_pn", k, 1))
     for k in range(1, len(V.spec.gender_classes())):

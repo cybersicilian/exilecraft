@@ -22,12 +22,16 @@ def attach(s: Spec, stem: str, affix: str) -> list[str]:
 
 
 def suffix(s: Spec, stem: str, end: str) -> str:
-    """A lone-consonant ending after a consonant takes the link vowel; a vowel ending after a vowel, the glide."""
+    """A lone-consonant ending after a consonant takes the link vowel; a vowel ending after a vowel, the glide; a
+    stem that already ends in the ending takes the link vowel before it, so the ending still shows (Urun danim,
+    people, plural danimuim: Ian's card, 2026-12-04)."""
     if not end:
         return stem
     if not stem:
         return end
     sd = s.g["sandhi"]
+    if sd.get("link") and len(stem) > len(end) and stem.lower().endswith(end.lower()):
+        return stem + sd["link"] + end
     end_v, start_v = stem[-1].lower() in VOWELS - {"y"}, end[0] in VOWELS - {"y"}
     if sd.get("link") and len(end) == 1 and not start_v and not end_v:
         return stem + sd["link"] + end
@@ -39,18 +43,32 @@ def suffix(s: Spec, stem: str, end: str) -> str:
 DERIV_AFFIX = {"ptcp": "participle", "adv": "adverb", "cmp": "comparative", "sup": "superlative", "ger": "gerund",
                "ord": "ordinal"}
 TENSE_AFFIX = {"past": "past", "fut": "future", "imp": "imperative"}
+ASPECT_AFFIX = {"prog": "progressive", "perf": "perfect"}
+
+
+def person_ending(s: Spec, person: str, gender: str = "none") -> str:
+    """person.3sg.f, else person.3sg; a dual person with no ending of its own takes the plural's (3du: 3pl)."""
+    pe = s.g["person"]
+    for p in (person, person.replace("du", "pl")):
+        if f"{p}.{gender}" in pe or p in pe:
+            return pe.get(f"{p}.{gender}", pe.get(p, ""))
+    return ""
 
 
 def inflect(s: Spec, root: str, *, neg: bool, pl: bool, deriv: str, tense: str, case: str,
             gloss: str, definite: str = "none", gender: str = "none", agree: bool = False,
-            person: str = "none", cfirst: bool = False, clast: bool = False) -> list[tuple[str, str]]:
+            person: str = "none", cfirst: bool = False, clast: bool = False, aspect: str = "none",
+            evidence: str = "none", dual: bool = False) -> list[tuple[str, str]]:
     """A root and its endings, in a fixed order: (not) stem, plural, derivation, tense, article, case. Particles
     become words of their own; the gloss rides on the stem's word. definite: none, def or indef (an article that is
     an ending; an article that is a word comes as its own root). gender: the phrase's gender class, which picks a
     gendered article ending; agree: also add that gender's mark (gender.f), right after the stem. person: the
     subject's person on the finite word (person.3sg, or person.3sg.f for a gendered form), right after the tense.
     cfirst, clast: the word is the first or last said in a complement clause, which takes the complementizer
-    (complementizer: x+ or x- on the first, +x or -x on the last), outside every other ending."""
+    (complementizer: x+ or x- on the first, +x or -x on the last), outside every other ending. aspect: prog or
+    perf (aspect.progressive, aspect.perfect), before the tense; evidence: direct, inferred or reported
+    (evidential.X), after the person; dual: the dual ending in place of the plural (a dual person ending falls
+    back to the plural's when the language has none of its own)."""
     a = s.g["affixes"]
     before: list[tuple[str, str]] = []
     after: list[tuple[str, str]] = []
@@ -58,10 +76,12 @@ def inflect(s: Spec, root: str, *, neg: bool, pl: bool, deriv: str, tense: str, 
     marks = s.g["gender"]["marks"]
     art = s.article({"def": "definite", "indef": "indefinite"}.get(definite, "definite"), "" if gender == "none" else gender)
     steps = [(neg, a.get("negative", ""), "NEG"), (agree and gender in marks, marks.get(gender, ""), gender.upper()),
-             (pl, a.get("plural", ""), "PL"),
+             (pl and not (dual and a.get("dual")), a.get("plural", ""), "PL"), (dual, a.get("dual", ""), "DU"),
              (deriv in DERIV_AFFIX, a.get(DERIV_AFFIX.get(deriv, ""), ""), deriv.upper()),
+             (aspect in ASPECT_AFFIX, s.g["aspect"].get(ASPECT_AFFIX.get(aspect, ""), ""), aspect.upper()),
              (tense in TENSE_AFFIX, a.get(TENSE_AFFIX.get(tense, ""), ""), tense.upper()),
-             (person != "none", s.g["person"].get(f"{person}.{gender}", s.g["person"].get(person, "")), person.upper()),
+             (person != "none", person_ending(s, person, gender), person.upper()),
+             (evidence != "none", s.g["evidential"].get(evidence, ""), evidence[:3].upper()),
              (definite != "none" and art[0] == "affix", art[1], definite.upper()),
              (case != "none", s.g["cases"].get(case, ""), case.upper())]
     cm = s.g["complement"]["mark"]
@@ -124,7 +144,8 @@ def learned_sounds(s: Spec) -> dict:
     """Onsets, vowels and codas, counted from the lexicon's words: a coined word sounds like the rest. Coined words
     are left out, so a word's coinage does not depend on what was coined before it."""
     lexicon = {v for sec in s.lexicon.values() for v in sec.values() if not v.startswith("@")}
-    words = [w.lower() for w in lexicon if re.fullmatch(r"[a-z]+", w.lower())]  # not the coined: order-free
+    # sorted: the tables' order decides the picks, so a set's order (the hash seed) must not
+    words = sorted(w.lower() for w in lexicon if re.fullmatch(r"[a-z]+", w.lower()))  # not the coined: order-free
     if len(words) < 8:
         return DEFAULT_SOUNDS
     on: dict[str, float] = {}

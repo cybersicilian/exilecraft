@@ -9,11 +9,12 @@ from english import IRREGULAR_PART, IRREGULAR_PAST
 
 FORMS = ["base", "pl", "past", "part", "pres", "ing", "cmp", "sup", "ly", "obj", "dpl"]
 AGR = ["", "1s", "3s", "pl"]
-AUX = ["", "do", "did", "will", "be", "was"]
+AUX = ["", "do", "did", "will", "be", "was", "have", "had", "will be", "will have"]
+EVID_WORD = {"direct": "plainly", "inferred": "apparently", "reported": "reportedly"}  # how the speaker knows
 OBJ = {"i": "me", "we": "us", "he": "him", "she": "her", "they": "them", "who": "whom"}
 PLURAL = {"man": "men", "woman": "women", "child": "children", "foot": "feet", "tooth": "teeth", "mouse": "mice",
           "goose": "geese", "person": "people", "ox": "oxen", "sheep": "sheep", "deer": "deer", "fish": "fish",
-          "people": "people", "wolf": "wolves", "knife": "knives", "leaf": "leaves", "life": "lives",
+          "people": "peoples", "wolf": "wolves", "knife": "knives", "leaf": "leaves", "life": "lives",
           "wife": "wives", "half": "halves", "loaf": "loaves", "thief": "thieves", "shelf": "shelves"}
 PAST = {}
 for _form, _lemma in IRREGULAR_PAST.items():
@@ -42,10 +43,14 @@ class Out:
     comma: bool = False       # a comma before the word (a clause after a subordinate one)
     after: str = ""           # a word said after it (a time noun's date: "year 59")
     indef: bool = False       # "a" or "an" in front
+    evid: str = ""            # "reportedly" and the like, in front of the verb group (an evidential ending)
+    two: str = ""             # a dual with no count of its own: "two" before a noun, after a pronoun ("we two")
 
 
 def spell(o: Out) -> list[str]:
     out: list[str] = [","] if o.comma else []
+    if o.evid:
+        out.append(o.evid)
     if o.aux:
         out.append(_aux(o.aux, o.agr))
     if o.neg:
@@ -57,7 +62,7 @@ def spell(o: Out) -> list[str]:
         out.append("the")
     elif o.indef:
         out.append("an" if w[:1].lower() in "aeiou" else "a")
-    out.append(w)
+    out += ["two", w] if o.two == "before" else [w, "two"] if o.two == "after" else [w]
     if o.after:
         out.append(o.after)
     if o.neg_after:
@@ -74,6 +79,8 @@ def _aux(aux: str, agr: str) -> str:
         return {"1s": "am", "pl": "are"}.get(agr, "is")
     if aux == "was":
         return "were" if agr == "pl" else "was"
+    if aux == "have":
+        return "has" if agr in ("3s", "") else "have"
     return aux
 
 

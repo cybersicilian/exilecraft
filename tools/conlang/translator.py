@@ -12,7 +12,7 @@ from keys import FIELDS, block_f, decoder
 from nn import DT, Model
 from program import block_a, block_b, block_c, block_d, block_e, embed, layout
 from spec import PERSONS, Spec
-from tokens import DEFS, DERIVS, P, TENSES, Vocab, sentences
+from tokens import ASPECTS, DEFS, DERIVS, EVIDS, P, TENSES, Vocab, sentences
 
 
 def compile_spec(s: Spec) -> tuple[Model, Vocab]:
@@ -24,7 +24,7 @@ def compile_spec(s: Spec) -> tuple[Model, Vocab]:
         bar.step(f"layout, d_model {L.d}")
         blocks = []
         for name, make in (("A neighbours", lambda: block_a(L)), ("B clauses", lambda: block_b(L, V)),
-                           ("C places", lambda: block_c(L)), ("D phrase heads", lambda: block_d(L)),
+                           ("C places", lambda: block_c(L)), ("D phrase heads", lambda: block_d(L, V)),
                            ("E decisions", lambda: block_e(L, V)), ("F ranking", lambda: block_f(L, s))):
             blocks.append(make())
             bar.step("block " + name)
@@ -71,7 +71,8 @@ def run(model: Model, V: Vocab, text: str, trace: dict | None = None) -> list[tu
                             tense=pick(f["tense"], TENSES), case=pick(f["case"], V.cases), gloss=gloss,
                             definite=pick(f["def"], DEFS), gender=pick(f["gen"], s.gender_classes()),
                             agree=f["agr"][0] > 0.5, person=pick(f["pn"], PERSONS), cfirst=f["cfirst"][0] > 0.5,
-                            clast=f["clast"][0] > 0.5)
+                            clast=f["clast"][0] > 0.5, aspect=pick(f["asp"], ASPECTS),
+                            evidence=pick(f["evid"], EVIDS), dual=f["du"][0] > 0.5)
         if ws and ws[0][0]:
             ws[0] = (ws[0][0][0].upper() + ws[0][0][1:], ws[0][1])
         out += ws

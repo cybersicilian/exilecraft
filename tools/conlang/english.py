@@ -16,6 +16,9 @@ DO = {"do", "does", "did"}
 FUTURE = {"will", "shall", "would"}
 MODAL = {"can": "can", "could": "can", "may": "can", "might": "can", "must": "must", "should": "must"}
 NEG = {"not", "never"}
+# adverbs that say how the speaker knows: a language with evidential.X says them as the finite word's ending instead
+EVIDENCE = {"plainly": "direct", "visibly": "direct", "apparently": "inferred", "evidently": "inferred",
+            "seemingly": "inferred", "reportedly": "reported", "allegedly": "reported", "supposedly": "reported"}
 ARTICLES = {"the", "a", "an"}
 AUX = BE | HAVE | DO | FUTURE | set(MODAL) | NEG
 TIME = {"year", "day", "night", "spring", "summer", "autumn", "winter", "morning", "evening", "dawn", "dusk",

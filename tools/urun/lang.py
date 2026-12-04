@@ -70,6 +70,8 @@ class Urun:
         if not stem:
             return suffix
         end_v, start_v = stem[-1].lower() in VOWELS, suffix[0] in VOWELS
+        if len(stem) > len(suffix) and stem.lower().endswith(suffix):  # danim, plural danimuim (Ian, 2026-12-04)
+            return stem + self.g["link"] + suffix
         if len(suffix) == 1 and not start_v and not end_v:
             return stem + self.g["link"] + suffix
         if start_v and end_v:

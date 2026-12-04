@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from analyse import DERIVS, TENSES
+from analyse import DERIVS, EVIDS, TENSES
 from english_out import AGR, AUX, FORMS
 from keys import block_f, key_table, slots_of
 from net import HAS, Grammar, any_of
@@ -35,12 +35,13 @@ ZONES = ("conj", "S", "V", "O", "X", "end")
 def extend(L: Layout, V) -> None:
     P = L.n("pos_oh")
     for f in """zh_S zh_O zh_X h_iobj h_needcop zo_S zo_O zo_X o_needcop a_pl a_1s a_wh a_has c_comp pred pa q_inv inv
-            gen d1 d2 d3 first o_comma o_not o_art o_indef o_negafter o_copafter emitted x_same x_prev rank_sc o_end""".split():
+            gen d1 d2 d3 first o_comma o_not o_art o_indef o_negafter o_copafter emitted x_same x_prev rank_sc o_end
+            o_two o_twoafter""".split():
         L.add(f)
     for z in ZONES:
         L.add("z_" + z)
     for name, n in (("o_lemma", len(V.english)), ("o_form", len(FORMS)), ("o_agr", len(AGR)), ("o_aux", len(AUX)),
-                    ("o_prep", len(V.preps)), ("o_dslot", L.n("slot")), ("anchor", P), ("sub", len(SLOTS_EN)), ("key", len(KEYS_EN)),
+                    ("o_prep", len(V.preps)), ("o_dslot", L.n("slot")), ("o_evid", len(EVIDS)), ("anchor", P), ("sub", len(SLOTS_EN)), ("key", len(KEYS_EN)),
                     ("rank_oh", P), ("rank_e", P), ("outpos", P), ("o_src", P)):
         L.add(name, n)
 
@@ -140,7 +141,16 @@ def _words(L: Layout, V, G: Grammar):
     v = [("R_v",)]
     ptcp, nptcp = ("m_deriv", dv("ptcp")), ("!", "m_deriv", dv("ptcp"))
     s.term(v + [ptcp], ("o_form", F("part"), 1))
-    plain = v + [nptcp]
+    plain = v + [nptcp, ("!", "m_prog"), ("!", "m_perf")]
+    # aspect: "is building", "was building", "will be building"; "has built", "had built", "will have built"
+    for asp, auxes, form in (("m_prog", ("be", "was", "will be"), "ing"), ("m_perf", ("have", "had", "will have"), "part")):
+        base = v + [nptcp, (asp,), ("!", "c_mod")]
+        s.term(base, ("o_form", F(form), 1))
+        for tense, a in zip(("none", "past", "fut"), auxes):
+            s.term(base + [("m_tense", T(tense))], ("o_aux", A(a), 1))
+        s.term(base + [("m_neg",)], ("o_not", 0, 1))
+    for k in range(1, len(EVIDS)):  # an evidential ending: "reportedly" before the verb group
+        s.term([("m_evid", k)], ("o_evid", k, 1))
     s.term(plain + [("c_mod",)], ("o_form", F("base"), 1))
     s.term(plain + [("!", "c_mod"), ("m_tense", T("imp"))], ("o_form", F("base"), 1))
     s.term(plain + [("!", "c_mod"), ("m_tense", T("fut"))], ("o_form", F("base"), 1))
@@ -178,6 +188,9 @@ def _words(L: Layout, V, G: Grammar):
     pl = [("R_n",), ("!", "r_pron"), ("!", "k_name"), ("!", "R_ger")]
     s.term(pl + [("m_pl",)], ("o_form", F("pl"), 1))
     s.term(pl + [("!", "m_pl"), ("h_num",), ("!", "h_one")], ("o_form", F("pl"), 1))
+    s.term(pl + [("!", "m_pl"), ("m_du",), ("!", "h_num"), ("!", "h_det")], ("o_two", 0, 1))  # two kings, both kings
+    s.term(pl + [("!", "m_pl"), ("m_du",), ("!", "h_num")], ("o_form", F("pl"), 1))
+    s.term([("R_n",), ("r_pron",), ("m_du",)], ("o_twoafter", 0, 1))  # "we two"
     s.term([("R_ger",)], ("o_form", F("ing"), 1))
     s.term([("R_det",), ("h_mpl",)], ("o_form", F("dpl"), 1))  # "these oaks"
     s.term([("R_det",), ("!", "h_mpl"), ("h_num",), ("!", "h_one")], ("o_form", F("dpl"), 1))
@@ -249,7 +262,7 @@ def rank(L: Layout) -> Block:
 
 
 FIELDS = ("slot", "o_comma", "o_lemma", "o_form", "o_agr", "o_aux", "o_not", "o_prep", "o_art", "o_indef", "o_negafter",
-          "o_copafter", "o_dslot")
+          "o_copafter", "o_dslot", "o_evid", "o_two", "o_twoafter")
 
 
 def decoder(L: Layout):

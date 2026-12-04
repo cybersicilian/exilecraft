@@ -22,11 +22,11 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent), str(HERE.parent / "adapters")]
-from analyse import Reader, Src, add_dropped, sentences  # noqa: E402
+from analyse import EVIDS, Reader, Src, add_dropped, sentences  # noqa: E402
 from clauses import spans, top  # noqa: E402
 from conlang import load  # noqa: E402
 from decide import FIELDS, block_e, decoder, extend, rank  # noqa: E402
-from english_out import AGR, AUX, FORMS, Out, render, spell  # noqa: E402
+from english_out import AGR, AUX, EVID_WORD, FORMS, Out, render, spell  # noqa: E402
 from net import Grammar, block_a, block_b, block_c, block_d, embed, layout  # noqa: E402
 from nn import DT, Model  # noqa: E402
 from progress import Bar  # noqa: E402
@@ -143,7 +143,9 @@ def _decode(model: Model, V: RVocab, toks: list[Src], trace: dict | None) -> lis
         lemma = src.english if src else pick(f["o_lemma"], V.english) if f["o_lemma"].max() > 0.5 else "?"
         w = Out(lemma, pick(f["o_form"], FORMS), pick(f["o_agr"], AGR), pick(f["o_aux"], AUX),
                 f["o_not"][0] > 0.5, pick(f["o_prep"], V.preps), f["o_art"][0] > 0.5, f["o_negafter"][0] > 0.5,
-                f["o_copafter"][0] > 0.5, f["o_comma"][0] > 0.5, indef=f["o_indef"][0] > 0.5)
+                f["o_copafter"][0] > 0.5, f["o_comma"][0] > 0.5, indef=f["o_indef"][0] > 0.5,
+                evid=EVID_WORD.get(pick(f["o_evid"], EVIDS), ""),
+                two="before" if f["o_two"][0] > 0.5 else "after" if f["o_twoafter"][0] > 0.5 else "")
         if f["o_dslot"].max() > 0.5:
             d = next((x for x in toks if x.slot == int(np.argmax(f["o_dslot"]))), None)
             w.after = str(d.value) if d and d.value is not None else (d.english if d else "")

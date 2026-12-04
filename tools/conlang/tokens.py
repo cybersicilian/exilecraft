@@ -11,8 +11,8 @@ import re
 from dataclasses import dataclass, field
 
 import words as W
-from english import (BE, CLOSED, DEMONSTRATIVE, DO, FUTURE, HAVE, JOIN_EXCEPT, MODAL, NEG, PERSON, PLURAL_DET, POSSESSIVE,
-                     REPORT, TIME, TOKEN, Word, classify, join_numbers)
+from english import (BE, CLOSED, DEMONSTRATIVE, DO, EVIDENCE, FUTURE, HAVE, JOIN_EXCEPT, MODAL, NEG, PERSON, PLURAL_DET,
+                     POSSESSIVE, REPORT, TIME, TOKEN, Word, classify, join_numbers)
 from spec import SECTIONS, Spec
 
 P = 32       # positions per sentence, the BOS included
@@ -20,11 +20,13 @@ SLOTS = 12   # names, figures and unknown words per sentence
 TENSES = ["none", "past", "fut", "imp"]
 DERIVS = ["none", "ptcp", "adv", "cmp", "sup", "ger", "ord"]
 DEFS = ["none", "def", "indef"]   # an article said as an ending
+ASPECTS = ["none", "prog", "perf"]
+EVIDS = ["none", "direct", "inferred", "reported"]
 MORPH = ["past", "part", "3s", "pl", "gen", "ing", "cmp", "sup", "ly", "ord", "base"]
 LEX = ["can_noun", "can_verb", "can_adj", "can_adv", "pron", "posspron", "det", "pldet", "demo", "conj", "joinconj",
        "casep", "postp", "of", "ofword", "to", "art", "art_def", "art_indef", "num", "name", "there", "time", "and", "comma", "close", "q",
        "be_pres", "be_past", "be_base", "have", "do", "fut", "can", "must", "neg", "aux_past", "slotword", "that_w",
-       "report"]
+       "report", "two", "both", "evid_direct", "evid_inferred", "evid_reported"]
 OPEN = ("nouns", "verbs", "adjectives", "adverbs")
 
 
@@ -142,12 +144,19 @@ def _sentence(V: Vocab, sent: str, names: list[str]) -> list[Token]:
                                 ("can", MODAL.get(low) == "can"), ("must", MODAL.get(low) == "must"),
                                 ("neg", low in NEG), ("aux_past", low in {"was", "were", "had", "did"}),
                                 ("that_w", low == "that"), ("report", w.lemma in REPORT and "verb" in pos)) if ok}
+        if "num" in pos and w.value == 2:  # "two kings", "we two": a dual where the language has one
+            lx.add("two")
+        if low == "both":
+            lx.add("both")
+        if s.g["evidential"].get(EVIDENCE.get(low, "")):  # "reportedly": said as the finite word's ending instead
+            lx.add("evid_" + EVIDENCE[low])
         if lx & {"be_pres", "be_past", "be_base", "have", "do", "fut", "can", "must", "neg"}:
             lx -= {"can_noun", "can_verb", "can_adj", "can_adv"}
         t.lex = lx
         ofw = "ofword" in lx and not s.prep_word("of")
         if "name" in pos or w.name or "num" in pos or ofw or \
-                (t.lemma not in english and not lx & {"comma", "close", "casep"}):
+                (t.lemma not in english and not lx & {"comma", "close", "casep", "evid_direct", "evid_inferred",
+                                                      "evid_reported"}):
             t.slot = sum(1 for x in toks if x.slot >= 0)
             lx.add("slotword")
             if "name" in pos or w.name:
