@@ -43,6 +43,9 @@ public record HintTip(String text, Where where) implements CustomPacketPayload {
         public static Anchor block(BlockPos pos) { return new Anchor(Kind.BLOCK, pos.immutable(), -1); }
 
         public static Anchor entity(Entity e) { return new Anchor(Kind.ENTITY, e.blockPosition(), e.getId()); }
+
+        /** The thing itself: a creature is the same thing wherever it stood when the card was sent. */
+        public Anchor thing() { return kind == Kind.ENTITY ? new Anchor(Kind.ENTITY, BlockPos.ZERO, entity) : this; }
     }
 
     /** Where a fired hint's card stands and the name written at its head (empty for none). */

@@ -4,7 +4,6 @@ import com.cybersicilian.exile_core.hints.HowTo;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-import net.minecraft.world.phys.HitResult;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
@@ -14,8 +13,9 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;
 
 /**
- * The How-to key: H, looking at a block, stands its how-to cards again ({@link HowTo}). H because it was free in
- * every situation and reads as "how to" (docs/feedback.md, "How a process is taught").
+ * The How-to key: H stands how-to cards again ({@link HowTo}): the looked-at block's, or else the last card you were
+ * shown. H because it was free in every situation and reads as "how to" (docs/feedback.md, "How a process is
+ * taught"). Every card names the key at its foot, so it can be found.
  */
 public final class HowToKey {
     static final KeyMapping KEY = new KeyMapping("key.exile_core.how_to", KeyConflictContext.IN_GAME,
@@ -29,10 +29,7 @@ public final class HowToKey {
             Minecraft mc = Minecraft.getInstance();
             boolean pressed = false;
             while (KEY.consumeClick()) pressed = true;
-            if (pressed && mc.player != null && mc.screen == null && mc.hitResult != null
-                    && mc.hitResult.getType() == HitResult.Type.BLOCK) {
-                PacketDistributor.sendToServer(new HowTo());
-            }
+            if (pressed && mc.player != null && mc.screen == null) PacketDistributor.sendToServer(new HowTo());
         });
     }
 }

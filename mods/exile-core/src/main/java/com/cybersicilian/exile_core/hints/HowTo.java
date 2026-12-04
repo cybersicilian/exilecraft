@@ -18,9 +18,11 @@ import net.minecraft.world.phys.HitResult;
 
 /**
  * Client to server: the How-to key (H) was pressed (Ian, 2026-12-03: "we need some way to bring up tooltips of blocks
- * we're looking at again"). A process's card stands only once on its own; this stands every card the block under the
- * crosshair has again, by the block, for the player and everyone near, as the first time did. The server reads the
- * crosshair itself, so the packet carries nothing. A card not seen yet counts as seen and goes into the Diary.
+ * we're looking at again"; 2026-12-04: "I don't know how to reopen them"). It stands every card the block under the
+ * crosshair has again, by the block, for the player and everyone near, as the first time did. On no block, or a block
+ * with none, it stands the last card the player was shown again, before them, so a card about an item or a craft
+ * comes back too. The server reads the crosshair itself, so the packet carries nothing. A card not seen yet counts as
+ * seen and goes into the Diary.
  */
 public record HowTo() implements CustomPacketPayload {
     public static final Type<HowTo> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "how_to"));
@@ -30,31 +32,49 @@ public record HowTo() implements CustomPacketPayload {
     /** Least gap between two calls by one player, in ticks: holding the key down stands a card once. */
     private static final long GAP = 10;
     private static final Map<UUID, Long> LAST = new ConcurrentHashMap<>();
+    /** The last card each player was shown as its learner, for H with no block to ask. */
+    private static final Map<UUID, HintTip> SHOWN = new ConcurrentHashMap<>();
 
     @Override
     public Type<? extends CustomPacketPayload> type() { return TYPE; }
 
-    /** Stands the looked-at block's cards again. Nothing when hints are off, or the block has none. */
+    /** Stands the looked-at block's cards again, or else the last card shown. Nothing when hints are off. */
     static void recall(ServerPlayer player) {
         if (!ExileHints.enabled() || player.isSpectator()) return;
         long now = player.serverLevel().getGameTime();
         Long last = LAST.get(player.getUUID());
         if (last != null && now - last >= 0 && now - last < GAP) return;
-        if (!(player.pick(player.blockInteractionRange(), 1f, false) instanceof BlockHitResult hit)
-                || hit.getType() != HitResult.Type.BLOCK) return;
-        BlockState state = player.level().getBlockState(hit.getBlockPos());
-        if (state.isAir()) return;
-        List<Hint> cards = HintTable.INSTANCE.book().cards(BLOCK_TRIGGERS, ExileHints.blockMatcher(state));
-        if (cards.isEmpty()) return;
+        if (!standBlockCards(player)) {
+            HintTip shown = SHOWN.get(player.getUUID());
+            if (shown == null) return;
+            ExileHints.showCard(player, new HintTip(shown.text(), HintTip.Where.titled(shown.where().title())));
+        }
         LAST.put(player.getUUID(), now);
+    }
+
+    /** Stands the looked-at block's cards; false when the crosshair rests on no block, or on one with none. */
+    private static boolean standBlockCards(ServerPlayer player) {
+        if (!(player.pick(player.blockInteractionRange(), 1f, false) instanceof BlockHitResult hit)
+                || hit.getType() != HitResult.Type.BLOCK) return false;
+        BlockState state = player.level().getBlockState(hit.getBlockPos());
+        if (state.isAir()) return false;
+        List<Hint> cards = HintTable.INSTANCE.book().cards(BLOCK_TRIGGERS, ExileHints.blockMatcher(state));
+        if (cards.isEmpty()) return false;
         HintTip.Where where = HintTip.Where.of(state, hit.getBlockPos());
         for (Hint h : cards) {
             ExileHints.markSeen(player, h);
             ExileHints.showCard(player, new HintTip(h.text(), where));
         }
+        return true;
+    }
+
+    /** Notes the card a player was just shown as its learner. */
+    static void shown(ServerPlayer learner, HintTip tip) {
+        SHOWN.put(learner.getUUID(), tip);
     }
 
     static void forget(UUID player) {
         LAST.remove(player);
+        SHOWN.remove(player);
     }
 }

@@ -46,7 +46,7 @@ import org.jetbrains.annotations.Nullable;
  * show in game tooltips for the first time the player encounters them", "I'd like them to appear in space") also
  * stands in the world that once, as a card by the thing it tells of ({@link HintTip}; drawn by
  * {@code hints/client/HintCards}). A trigger fired with a {@link HintTip.Where} says which thing that is. The How-to
- * key (H) stands a looked-at block's cards again ({@link HowTo}).
+ * key (H) stands a looked-at block's cards again, or else the last card shown ({@link HowTo}).
  *
  * <p>Core fires these triggers ({@link HintEvents}): {@code pickup} and {@code craft} and {@code eat} (subject: the
  * item), {@code place} and {@code look} (subject: the block; {@code look} when the crosshair first rests on it within
@@ -252,6 +252,7 @@ public final class ExileHints {
     static void showCard(ServerPlayer learner, HintTip tip) {
         HintTip card = tip.where().at().kind() == HintTip.Kind.FREE
                 ? new HintTip(tip.text(), new HintTip.Where(tip.where().title(), HintTip.Anchor.entity(learner))) : tip;
+        HowTo.shown(learner, tip);
         ToClient.send(learner, card);
         for (ServerPlayer other : learner.serverLevel().players()) {
             if (other != learner && other.distanceToSqr(learner) <= SEEN_WITHIN * SEEN_WITHIN) ToClient.send(other, card);
