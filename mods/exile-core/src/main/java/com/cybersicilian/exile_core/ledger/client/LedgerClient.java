@@ -20,7 +20,7 @@ import org.lwjgl.glfw.GLFW;
 
 /**
  * The Ledger on the client: its key (J), the pages the server sends, its button on the inventory ({@link LedgerButton}). The
- * Ledger's part of the HUD plate is {@link LedgerHud}. In a world the pause menu's Options opens the book's back, its settings.
+ * Ledger's part of the HUD plate is {@link LedgerHud}. The pause menu's and title screen's Options open the book's back, its settings.
  */
 public final class LedgerClient {
     public static final KeyMapping OPEN = new KeyMapping("key.exile_core.ledger", InputConstants.Type.KEYSYM,
@@ -60,12 +60,15 @@ public final class LedgerClient {
         NeoForge.EVENT_BUS.addListener(LedgerClient::optionsInBook);
     }
 
-    /** In a world, the pause menu's Options opens the back of the Ledger, where the settings are written. */
+    /**
+     * The pause menu's Options and the title screen's open the back of the Ledger, where the settings are written (from
+     * the title screen the book holds only its Settings chapter). Options opened from anywhere else stay vanilla's.
+     */
     static void optionsInBook(ScreenEvent.Opening e) {
         if (e.getNewScreen() instanceof net.minecraft.client.gui.screens.options.OptionsScreen
-                && e.getCurrentScreen() instanceof net.minecraft.client.gui.screens.PauseScreen pause
-                && Minecraft.getInstance().player != null) {
-            e.setNewScreen(LedgerScreen.settings(pause));
+                && (e.getCurrentScreen() instanceof net.minecraft.client.gui.screens.PauseScreen
+                        || e.getCurrentScreen() instanceof net.minecraft.client.gui.screens.TitleScreen)) {
+            e.setNewScreen(LedgerScreen.settings(e.getCurrentScreen()));
         }
     }
 

@@ -41,7 +41,7 @@ import org.lwjgl.glfw.GLFW;
  * book on 2026-12-01 (#1503: too many bookmarks, text spilling off the pages, too much prose). A page shows only once it
  * has something on it (Skills once you train one, Fish once you land one, and so on), so an early Ledger
  * is short. The Tree opens the advancement tree, where progression is recorded ({@code docs/progression/advancements.md}).
- * The game's settings are the last chapter ({@link SettingsPages}), and the pause menu's Options opens on them. The
+ * The game's settings are the last chapter ({@link SettingsPages}), and the pause menu's and title screen's Options open on them. The
  * scroll wheel, the arrow keys and the pages' lower corners step through the pages.
  *
  * <p>The book is laid out on a canvas of about {@link #CANVAS_W} x {@link #CANVAS_H} at any GUI scale, drawn in whole
@@ -90,7 +90,8 @@ public final class LedgerScreen extends Screen {
         PLACES(Chapter.WORLD), HISTORY(Chapter.WORLD), TONGUES(Chapter.WORLD), LIBRARY(Chapter.WORLD),
         BESTIARY(Chapter.NATURE), HERBARIUM(Chapter.NATURE), LAPIDARY(Chapter.NATURE), FISHING(Chapter.NATURE),
         CATALOGUE(Chapter.CRAFT), RECIPES(Chapter.CRAFT), PLAN(Chapter.CRAFT), BREWS(Chapter.CRAFT), CHART(Chapter.CRAFT),
-        SOUND(Chapter.SETTINGS), SIGHT(Chapter.SETTINGS), KEYS(Chapter.SETTINGS), CHAT(Chapter.SETTINGS), COMFORT(Chapter.SETTINGS);
+        SOUND(Chapter.SETTINGS), SIGHT(Chapter.SETTINGS), VIDEO(Chapter.SETTINGS), PACKS(Chapter.SETTINGS), KEYS(Chapter.SETTINGS),
+        CHAT(Chapter.SETTINGS), COMFORT(Chapter.SETTINGS), EXTRAS(Chapter.SETTINGS), GAME(Chapter.SETTINGS);
 
         final Chapter chapter;
 
@@ -215,14 +216,19 @@ public final class LedgerScreen extends Screen {
     @Override
     public boolean isPauseScreen() { return parent instanceof PauseScreen; }   // from the pause menu the game stays paused
 
-    /** The world dims behind the Ledger; the game keeps running unless it came from the pause menu. */
+    /** The world dims behind the Ledger (the title screen's panorama, opened from there); the game keeps running unless it came from the pause menu. */
     @Override
     public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+        if (minecraft != null && minecraft.level == null) renderPanorama(g, partialTick);
         g.fill(0, 0, width, height, 0xB0100A06);
     }
 
+    /** No world yet (opened from the title screen): only the settings are written in the book. */
+    private boolean settingsOnly() { return minecraft == null || minecraft.player == null; }
+
     @Override
     public void onClose() {
+        settings.closed();
         if (spread.settings()) lastSettings = spread;
         else lastSpread = spread;
         if (parent != null && minecraft != null) minecraft.setScreen(parent);
@@ -298,7 +304,7 @@ public final class LedgerScreen extends Screen {
             case BESTIARY -> bestiaryPage.draw(g, font, view.bestiary(), lx, rx + pageW - 6, top, bottom, this::hot, links());
             case HERBARIUM -> herbarium.draw(g, font, view.specimens(), lx, rx + pageW - 6, top, bottom, this::hot, links());
             case LAPIDARY -> lapidary.draw(g, font, view.specimens(), lx, rx + pageW - 6, top, bottom, this::hot, links());
-            case SOUND, SIGHT, KEYS, CHAT, COMFORT -> settings.draw(c, spread);
+            case SOUND, SIGHT, VIDEO, PACKS, KEYS, CHAT, COMFORT, EXTRAS, GAME -> settings.draw(c, spread);
             case TREE -> { }
         }
         g.disableScissor();
@@ -358,6 +364,7 @@ public final class LedgerScreen extends Screen {
     /** Whether a page shows: the open one always, the rest once there is something on them. */
     boolean shown(Spread s) {
         if (s == spread || s.settings()) return true;
+        if (settingsOnly()) return false;
         if (s.things()) return s != Spread.RECIPES || RecipesPage.any();
         if (view == null) return s.chapter.ordinal() <= Chapter.HOME.ordinal();
         return switch (s) {

@@ -7356,3 +7356,18 @@ Made by default: monthly yields average 1, so a year's output is unchanged and o
 sits on the commodity and applies to production from the land; one preserved good, `stores`, and one preserver trade
 (#2238); the same season-scaled spoilage for players' rooms and towns (#84, #2207); no granary cap at first; no new
 player block.
+
+## Settings wholly in the Ledger (2026-12-04)
+
+Ian: "I want you to skeumorphize fully the settings page as part of my journal." Made by default, closing #1417's
+items 2-5:
+
+1. **Nothing leaves the book but a shader pack's own menus.** Sodium's every video page, shader packs, resource packs,
+   difficulty and its lock, skin layers, online switches and language are drawn on Settings spreads (Video, Packs,
+   Game). Each shader pack draws its own option menus, so "This pack's own settings" still opens Iris's screen.
+2. **The Mods link is cut**, under the no-mod-names rule; the title screen keeps NeoForge's Mods button.
+3. **The pack's client configs get an Extras spread**, read from every Exile client config, so a new one shows up
+   without a page of its own (named by `exile_core.ledger.settings.config.<file>.<path>`).
+4. **The title screen's Options opens the book too**, with only its Settings chapter, over the panorama.
+5. **Resource packs apply on page turn or close** (one reload), or at once from "Put them in now"; sliders that rebuild
+   (Sodium's, the configs') set on release.
