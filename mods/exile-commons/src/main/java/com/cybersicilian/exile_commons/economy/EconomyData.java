@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_commons.economy;
 
+import com.cybersicilian.exile.rules.economy.Appetite;
+import com.cybersicilian.exile.rules.economy.Appetites;
 import com.cybersicilian.exile_commons.ExileCommons;
 import com.cybersicilian.exile_commons.room.RoomType;
 import com.cybersicilian.exile_commons.town.Profession;
@@ -7,10 +9,14 @@ import com.cybersicilian.exile_commons.world.DailyTick;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
+import java.util.TreeSet;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -36,6 +42,8 @@ public final class EconomyData extends SimpleJsonResourceReloadListener {
         Map<String, Profession> jobs = new LinkedHashMap<>();
         Map<String, TagKey<Item>> itemTags = new LinkedHashMap<>();
         PriceLevel.Params[] money = {PriceLevel.Params.DEFAULTS};
+        Set<String> needs = new TreeSet<>(TownWants.DEFAULT_NEEDS);
+        List<Appetites.Basket> baskets = new ArrayList<>();
         files.entrySet().stream().sorted(Map.Entry.comparingByKey()).forEach(file -> {
             try {
                 JsonObject root = file.getValue().getAsJsonObject();
@@ -52,6 +60,7 @@ public final class EconomyData extends SimpleJsonResourceReloadListener {
                     itemTags.put(id, tag);
                 }
                 if (root.has("inflation")) money[0] = inflation(root.getAsJsonObject("inflation"), money[0]);
+                if (root.has("appetites")) appetites(root.getAsJsonObject("appetites"), needs, baskets);
                 if (root.has("professions")) for (var entry : root.getAsJsonObject("professions").entrySet()) {
                     JsonObject row = entry.getValue().getAsJsonObject();
                     RoomType room = RoomType.byId(row.get("work_room").getAsString());
@@ -74,6 +83,12 @@ public final class EconomyData extends SimpleJsonResourceReloadListener {
             if (invalid) ExileCommons.LOG.error("Profession {} references unknown commodities", e.getKey());
             return invalid;
         });
+        baskets.removeIf(b -> {
+            boolean unknown = b.adds().portions().keySet().stream().anyMatch(id -> goods.get(id).isEmpty());
+            if (unknown) ExileCommons.LOG.error("Appetite basket {} names unknown commodities", b.trait());
+            return unknown;
+        });
+        TownWants.setTable(new Appetites(baskets), needs);
         DailyTick.goods = goods;
         DailyTick.professions = Map.copyOf(jobs);
         tags = Map.copyOf(itemTags);
@@ -86,6 +101,32 @@ public final class EconomyData extends SimpleJsonResourceReloadListener {
                 o.has("player_reserve") ? o.get("player_reserve").getAsLong() : d.playerReserve(),
                 num(o, "reserve_exponent", d.reserveExponent()),
                 o.has("active_days") ? o.get("active_days").getAsInt() : d.activeDays());
+    }
+
+    /**
+     * An {@code appetites} block (docs/economy.md § Appetites): {@code needs}, goods whose daily use counts as a need
+     * for everyone, and {@code baskets}, trait to goods ({@code {"fuel": {"need": 0.2}}}) and an optional {@code scale}.
+     */
+    static void appetites(JsonObject o, Set<String> needs,
+                          List<Appetites.Basket> out) {
+        if (o.has("needs")) o.getAsJsonArray("needs").forEach(e -> needs.add(e.getAsString()));
+        if (!o.has("baskets")) return;
+        for (var basket : o.getAsJsonObject("baskets").entrySet()) {
+            JsonObject row = basket.getValue().getAsJsonObject();
+            double scale = num(row, "scale", 1);
+            Map<String, Appetite.Portion> goods = new LinkedHashMap<>();
+            for (var good : row.entrySet()) {
+                if (good.getKey().equals("scale")) continue;
+                JsonObject p = good.getValue().getAsJsonObject();
+                boolean need = p.has("need");
+                double perDay = p.get(need ? "need" : "want").getAsDouble();
+                goods.put(good.getKey(), new Appetite.Portion(perDay, need
+                        ? Appetite.Kind.NEED
+                        : Appetite.Kind.WANT));
+            }
+            out.add(new Appetites.Basket(basket.getKey(),
+                    new Appetite(goods), scale));
+        }
     }
 
     private static double num(JsonObject o, String key, double fallback) {

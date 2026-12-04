@@ -1,0 +1,1428 @@
+{
+ "version": 1,
+ "world": "Sample world (made up)",
+ "day": 214,
+ "priceLevel": 1.042,
+ "goods": [
+  {
+   "id": "grain",
+   "base": 2,
+   "kind": "staple",
+   "food": true,
+   "minTier": "hamlet"
+  },
+  {
+   "id": "produce",
+   "base": 3,
+   "kind": "staple",
+   "food": true,
+   "minTier": "hamlet"
+  },
+  {
+   "id": "meat",
+   "base": 6,
+   "kind": "staple",
+   "food": true,
+   "minTier": "hamlet"
+  },
+  {
+   "id": "fish",
+   "base": 5,
+   "kind": "regional",
+   "food": true,
+   "minTier": "hamlet"
+  },
+  {
+   "id": "meals",
+   "base": 15,
+   "kind": "crafted",
+   "food": true,
+   "minTier": "village"
+  },
+  {
+   "id": "drink",
+   "base": 8,
+   "kind": "crafted",
+   "food": false,
+   "minTier": "village"
+  },
+  {
+   "id": "wool",
+   "base": 4,
+   "kind": "regional",
+   "food": false,
+   "minTier": "hamlet"
+  },
+  {
+   "id": "timber",
+   "base": 3,
+   "kind": "staple",
+   "food": false,
+   "minTier": "hamlet"
+  },
+  {
+   "id": "stone",
+   "base": 2,
+   "kind": "staple",
+   "food": false,
+   "minTier": "hamlet"
+  },
+  {
+   "id": "ore",
+   "base": 8,
+   "kind": "regional",
+   "food": false,
+   "minTier": "village"
+  },
+  {
+   "id": "ingots",
+   "base": 25,
+   "kind": "crafted",
+   "food": false,
+   "minTier": "village"
+  },
+  {
+   "id": "cloth",
+   "base": 12,
+   "kind": "staple",
+   "food": false,
+   "minTier": "village"
+  },
+  {
+   "id": "glass",
+   "base": 6,
+   "kind": "crafted",
+   "food": false,
+   "minTier": "village"
+  },
+  {
+   "id": "fuel",
+   "base": 4,
+   "kind": "staple",
+   "food": false,
+   "minTier": "hamlet"
+  },
+  {
+   "id": "tools",
+   "base": 60,
+   "kind": "crafted",
+   "food": false,
+   "minTier": "hamlet"
+  },
+  {
+   "id": "furniture",
+   "base": 80,
+   "kind": "crafted",
+   "food": false,
+   "minTier": "village"
+  },
+  {
+   "id": "create_parts",
+   "base": 120,
+   "kind": "crafted",
+   "food": false,
+   "minTier": "town"
+  },
+  {
+   "id": "armor_parts",
+   "base": 150,
+   "kind": "crafted",
+   "food": false,
+   "minTier": "town"
+  },
+  {
+   "id": "blade_parts",
+   "base": 150,
+   "kind": "crafted",
+   "food": false,
+   "minTier": "town"
+  },
+  {
+   "id": "arrow_parts",
+   "base": 30,
+   "kind": "crafted",
+   "food": false,
+   "minTier": "hamlet"
+  },
+  {
+   "id": "flasks",
+   "base": 200,
+   "kind": "crafted",
+   "food": false,
+   "minTier": "town"
+  },
+  {
+   "id": "paper",
+   "base": 5,
+   "kind": "crafted",
+   "food": false,
+   "minTier": "village"
+  },
+  {
+   "id": "deeds",
+   "base": 2000,
+   "kind": "crafted",
+   "food": false,
+   "minTier": "village"
+  },
+  {
+   "id": "resonance_goods",
+   "base": 1000,
+   "kind": "crafted",
+   "food": false,
+   "minTier": "city"
+  },
+  {
+   "id": "salt",
+   "base": 3,
+   "kind": "staple",
+   "food": false,
+   "minTier": "hamlet"
+  },
+  {
+   "id": "hides",
+   "base": 5,
+   "kind": "regional",
+   "food": false,
+   "minTier": "hamlet"
+  },
+  {
+   "id": "gems",
+   "base": 40,
+   "kind": "regional",
+   "food": false,
+   "minTier": "town"
+  },
+  {
+   "id": "dyes",
+   "base": 4,
+   "kind": "crafted",
+   "food": false,
+   "minTier": "village"
+  },
+  {
+   "id": "books",
+   "base": 30,
+   "kind": "crafted",
+   "food": false,
+   "minTier": "town"
+  },
+  {
+   "id": "abyssal_goods",
+   "base": 90,
+   "kind": "peoples",
+   "food": false,
+   "minTier": "town"
+  },
+  {
+   "id": "grove_goods",
+   "base": 70,
+   "kind": "peoples",
+   "food": false,
+   "minTier": "town"
+  }
+ ],
+ "towns": [
+  {
+   "people": [
+    {
+     "id": "9e7769b1-0f42-05b4-907a-70c31012f037",
+     "child": false,
+     "purse": 300,
+     "wage": 12,
+     "mood": 43.2,
+     "needsMet": 0.55,
+     "trade": "farmer",
+     "wantsMet": 1
+    },
+    {
+     "id": "7403e430-ec66-a787-95e7-61d17731af10",
+     "child": false,
+     "purse": 15,
+     "wage": 9,
+     "mood": 49.5,
+     "needsMet": 1,
+     "trade": "farmer",
+     "wantsMet": 0.375
+    },
+    {
+     "id": "930d6eaf-14f4-733f-3e7d-1bfbc7a2ea20",
+     "child": false,
+     "purse": 300,
+     "wage": 4,
+     "mood": 47.0,
+     "needsMet": 0.8,
+     "trade": "farmer",
+     "wantsMet": 1
+    },
+    {
+     "id": "faecbd38-9be4-bcfc-49b6-4a0872e6cc3a",
+     "child": false,
+     "purse": 300,
+     "wage": 6,
+     "mood": 37.9,
+     "needsMet": 0.55,
+     "trade": "farmer",
+     "wantsMet": 1
+    },
+    {
+     "id": "eeeacbe2-26e8-7555-5790-f82ec1d3fcff",
+     "child": false,
+     "purse": 2,
+     "wage": 9,
+     "mood": 54.6,
+     "needsMet": 1,
+     "trade": "farmer",
+     "wantsMet": 0.05
+    },
+    {
+     "id": "d17f9aca-e01f-5057-ca02-135e92b1d3f2",
+     "child": false,
+     "purse": 120,
+     "wage": 3,
+     "mood": 47.5,
+     "needsMet": 1,
+     "trade": "miner",
+     "wantsMet": 1
+    },
+    {
+     "id": "119a72d1-74c9-df6a-cc01-1cdd9474031b",
+     "child": false,
+     "purse": 40,
+     "wage": 12,
+     "mood": 68.6,
+     "needsMet": 1,
+     "trade": "miner",
+     "wantsMet": 1
+    },
+    {
+     "id": "bb2d420f-0f88-080b-10a3-d6b2aa05e11a",
+     "child": false,
+     "purse": 300,
+     "wage": 9,
+     "mood": 63.1,
+     "needsMet": 0.55,
+     "trade": "miner",
+     "wantsMet": 1
+    },
+    {
+     "id": "ab2cd31e-e315-1288-62c3-3a4fb774eb52",
+     "child": false,
+     "purse": 15,
+     "wage": 9,
+     "mood": 48.9,
+     "needsMet": 0.8,
+     "trade": "miner",
+     "wantsMet": 0.375
+    },
+    {
+     "id": "0f17a300-7e62-aa0a-1df9-fd789c653938",
+     "child": false,
+     "purse": 2,
+     "wage": 6,
+     "mood": 43.7,
+     "needsMet": 1,
+     "trade": "smith",
+     "wantsMet": 0.05
+    },
+    {
+     "id": "eab477d2-6415-479c-65dc-9f503f63af83",
+     "child": false,
+     "purse": 300,
+     "wage": 4,
+     "mood": 69.9,
+     "needsMet": 1,
+     "trade": "cook",
+     "wantsMet": 1
+    },
+    {
+     "id": "e2257159-4720-771f-8ca8-181166d22876",
+     "child": false,
+     "purse": 40,
+     "wage": 4,
+     "mood": 40.5,
+     "needsMet": 0.8,
+     "trade": "tailor",
+     "wantsMet": 1
+    },
+    {
+     "id": "5bd86d40-fc89-1b4a-6a50-df4db4d66a3a",
+     "child": false,
+     "purse": 15,
+     "wage": 12,
+     "mood": 62.3,
+     "needsMet": 0.8,
+     "trade": "miner",
+     "wantsMet": 0.375
+    },
+    {
+     "id": "153e7c2a-26a2-c0bd-3b12-87fff52ddf5d",
+     "child": true,
+     "purse": 0,
+     "wage": 0,
+     "mood": 42.0,
+     "needsMet": 1
+    },
+    {
+     "id": "43435cc5-2eae-05cf-96d0-cc5fd4c28c2e",
+     "child": false,
+     "purse": 40,
+     "wage": 3,
+     "mood": 46.3,
+     "needsMet": 1,
+     "trade": "brewer",
+     "wantsMet": 1
+    },
+    {
+     "id": "519088f5-90fb-bd11-9c1c-aaf75e8766ed",
+     "child": false,
+     "purse": 120,
+     "wage": 9,
+     "mood": 73.1,
+     "needsMet": 0.55,
+     "trade": "brewer",
+     "wantsMet": 1
+    }
+   ],
+   "purses": 1909,
+   "wages": 111,
+   "spent": 40,
+   "alms": 9,
+   "id": "6513270e-269e-0d37-f2a7-4de452e6b438",
+   "name": "Harrowmere",
+   "tier": "town",
+   "population": 16,
+   "treasury": 18200,
+   "mood": 58.4,
+   "dimension": "minecraft:overworld",
+   "x": 412,
+   "z": -1880,
+   "market": [
+    {
+     "good": "grain",
+     "stock": 60,
+     "target": 31.0,
+     "perDay": 7.75,
+     "need": true,
+     "ratio": 0.673,
+     "price": 1,
+     "reserve": 7.75
+    },
+    {
+     "good": "produce",
+     "stock": 10.78,
+     "target": 18.6,
+     "perDay": 4.65,
+     "need": true,
+     "ratio": 1.387,
+     "price": 4,
+     "reserve": 4.65
+    },
+    {
+     "good": "meat",
+     "stock": 15.69,
+     "target": 14.4,
+     "perDay": 3.6,
+     "need": true,
+     "ratio": 0.95,
+     "price": 6,
+     "reserve": 3.6
+    },
+    {
+     "good": "fish",
+     "stock": 11.19,
+     "target": 12.4,
+     "perDay": 3.1,
+     "need": true,
+     "ratio": 1.064,
+     "price": 5,
+     "reserve": 3.1
+    },
+    {
+     "good": "meals",
+     "stock": 17.48,
+     "target": 31.0,
+     "perDay": 7.75,
+     "need": true,
+     "ratio": 1.41,
+     "price": 21,
+     "reserve": 7.75
+    },
+    {
+     "good": "drink",
+     "stock": 2,
+     "target": 8.4,
+     "perDay": 2.1,
+     "need": false,
+     "ratio": 2.366,
+     "price": 19,
+     "reserve": 0,
+     "met": 0.423
+    },
+    {
+     "good": "wool",
+     "stock": 1.68,
+     "target": 3.1,
+     "perDay": 0.775,
+     "need": false,
+     "ratio": 1.445,
+     "price": 6,
+     "reserve": 0,
+     "met": 0.692
+    },
+    {
+     "good": "timber",
+     "stock": 18.17,
+     "target": 18.6,
+     "perDay": 4.65,
+     "need": true,
+     "ratio": 1.014,
+     "price": 3,
+     "reserve": 4.65,
+     "met": 0.998
+    },
+    {
+     "good": "stone",
+     "stock": 10.73,
+     "target": 18.6,
+     "perDay": 4.65,
+     "need": true,
+     "ratio": 1.391,
+     "price": 3,
+     "reserve": 4.65,
+     "met": 0.952
+    },
+    {
+     "good": "ore",
+     "stock": 3.84,
+     "target": 6.4,
+     "perDay": 1.6,
+     "need": false,
+     "ratio": 1.359,
+     "price": 11,
+     "reserve": 0,
+     "met": 0.736
+    },
+    {
+     "good": "ingots",
+     "stock": 6.0,
+     "target": 6.2,
+     "perDay": 1.55,
+     "need": false,
+     "ratio": 1.02,
+     "price": 26,
+     "reserve": 0,
+     "met": 0.98
+    },
+    {
+     "good": "cloth",
+     "stock": 7.08,
+     "target": 5.02,
+     "perDay": 1.255,
+     "need": true,
+     "ratio": 0.814,
+     "price": 10,
+     "reserve": 1.26,
+     "met": 1
+    },
+    {
+     "good": "glass",
+     "stock": 4.01,
+     "target": 6.3,
+     "perDay": 1.575,
+     "need": false,
+     "ratio": 1.312,
+     "price": 8,
+     "reserve": 0,
+     "met": 0.762
+    },
+    {
+     "good": "fuel",
+     "stock": 3,
+     "target": 25.2,
+     "perDay": 6.3,
+     "need": true,
+     "ratio": 3.586,
+     "price": 14,
+     "reserve": 6.3,
+     "met": 0.476
+    },
+    {
+     "good": "tools",
+     "stock": 1.48,
+     "target": 1.24,
+     "perDay": 0.31,
+     "need": true,
+     "ratio": 0.901,
+     "price": 54,
+     "reserve": 0.31,
+     "met": 1
+    },
+    {
+     "good": "furniture",
+     "stock": 1.94,
+     "target": 1.26,
+     "perDay": 0.315,
+     "need": false,
+     "ratio": 0.771,
+     "price": 62,
+     "reserve": 0,
+     "met": 1
+    },
+    {
+     "good": "create_parts",
+     "stock": 1.41,
+     "target": 1.24,
+     "perDay": 0.31,
+     "need": false,
+     "ratio": 0.927,
+     "price": 111,
+     "reserve": 0,
+     "met": 1
+    },
+    {
+     "good": "armor_parts",
+     "stock": 1.16,
+     "target": 1.24,
+     "perDay": 0.31,
+     "need": false,
+     "ratio": 1.04,
+     "price": 156,
+     "reserve": 0,
+     "met": 0.961
+    },
+    {
+     "good": "blade_parts",
+     "stock": 1.95,
+     "target": 1.24,
+     "perDay": 0.31,
+     "need": false,
+     "ratio": 0.762,
+     "price": 114,
+     "reserve": 0,
+     "met": 1
+    },
+    {
+     "good": "arrow_parts",
+     "stock": 1.71,
+     "target": 3.1,
+     "perDay": 0.775,
+     "need": false,
+     "ratio": 1.43,
+     "price": 43,
+     "reserve": 0,
+     "met": 0.7
+    },
+    {
+     "good": "flasks",
+     "stock": 0.9,
+     "target": 0.62,
+     "perDay": 0.155,
+     "need": false,
+     "ratio": 0.802,
+     "price": 160,
+     "reserve": 0,
+     "met": 1
+    },
+    {
+     "good": "paper",
+     "stock": 1.02,
+     "target": 1.24,
+     "perDay": 0.31,
+     "need": false,
+     "ratio": 1.128,
+     "price": 6,
+     "reserve": 0,
+     "met": 0.887
+    },
+    {
+     "good": "salt",
+     "stock": 2.08,
+     "target": 3.3,
+     "perDay": 0.825,
+     "need": true,
+     "ratio": 1.32,
+     "price": 4,
+     "reserve": 0.83,
+     "met": 0.959
+    },
+    {
+     "good": "hides",
+     "stock": 3.17,
+     "target": 3.78,
+     "perDay": 0.945,
+     "need": true,
+     "ratio": 1.111,
+     "price": 6,
+     "reserve": 0.95,
+     "met": 0.984
+    },
+    {
+     "good": "gems",
+     "stock": 0.49,
+     "target": 0.35,
+     "perDay": 0.087,
+     "need": false,
+     "ratio": 0.818,
+     "price": 33,
+     "reserve": 0,
+     "met": 1
+    },
+    {
+     "good": "dyes",
+     "stock": 0.92,
+     "target": 1.32,
+     "perDay": 0.33,
+     "need": false,
+     "ratio": 1.24,
+     "price": 5,
+     "reserve": 0,
+     "met": 0.807
+    },
+    {
+     "good": "books",
+     "stock": 0.72,
+     "target": 0.63,
+     "perDay": 0.158,
+     "need": false,
+     "ratio": 0.925,
+     "price": 28,
+     "reserve": 0,
+     "met": 1
+    },
+    {
+     "good": "abyssal_goods",
+     "stock": 0.37,
+     "target": 0.31,
+     "perDay": 0.077,
+     "need": false,
+     "ratio": 0.895,
+     "price": 81,
+     "reserve": 0,
+     "met": 1
+    },
+    {
+     "good": "grove_goods",
+     "stock": 0.28,
+     "target": 0.31,
+     "perDay": 0.077,
+     "need": false,
+     "ratio": 1.058,
+     "price": 74,
+     "reserve": 0,
+     "met": 0.945
+    }
+   ],
+   "demand": [
+    {
+     "trait": "child",
+     "people": 1,
+     "adds": {},
+     "scale": 0.5
+    },
+    {
+     "trait": "climate:cold",
+     "people": 16,
+     "adds": {
+      "fuel": 0.2,
+      "hides": 0.03,
+      "cloth": 0.03
+     },
+     "scale": 1
+    },
+    {
+     "trait": "species:kobold",
+     "people": 1,
+     "adds": {
+      "gems": 0.01,
+      "ore": 0.05
+     },
+     "scale": 1
+    },
+    {
+     "trait": "tier:town",
+     "people": 16,
+     "adds": {
+      "glass": 0.05,
+      "furniture": 0.01,
+      "books": 0.005
+     },
+     "scale": 1
+    },
+    {
+     "trait": "trade:cook",
+     "people": 1,
+     "adds": {
+      "salt": 0.05
+     },
+     "scale": 1
+    },
+    {
+     "trait": "trade:miner",
+     "people": 5,
+     "adds": {
+      "drink": 0.1,
+      "meat": 0.1
+     },
+     "scale": 1
+    },
+    {
+     "trait": "trade:smith",
+     "people": 1,
+     "adds": {
+      "drink": 0.05
+     },
+     "scale": 1
+    },
+    {
+     "trait": "trade:tailor",
+     "people": 1,
+     "adds": {
+      "dyes": 0.02
+     },
+     "scale": 1
+    }
+   ]
+  },
+  {
+   "people": [
+    {
+     "id": "1f7296ab-7961-fd92-5d39-d0a89a2ef80f",
+     "child": false,
+     "purse": 15,
+     "wage": 6,
+     "mood": 39.6,
+     "needsMet": 0.8,
+     "trade": "fisher",
+     "wantsMet": 0.375
+    },
+    {
+     "id": "24e4e25a-15fc-899e-4fd5-8dbe7bdc968b",
+     "child": false,
+     "purse": 40,
+     "wage": 9,
+     "mood": 39.1,
+     "needsMet": 1,
+     "trade": "fisher",
+     "wantsMet": 1
+    },
+    {
+     "id": "842e7fc2-2954-0a6e-b12a-a1f6d42fddbb",
+     "child": false,
+     "purse": 40,
+     "wage": 6,
+     "mood": 35.9,
+     "needsMet": 0.55,
+     "trade": "fisher",
+     "wantsMet": 1
+    },
+    {
+     "id": "06ec41ad-ea05-7543-8b0d-590bb0a844e5",
+     "child": false,
+     "purse": 2,
+     "wage": 6,
+     "mood": 65.3,
+     "needsMet": 1,
+     "trade": "salter",
+     "wantsMet": 0.05
+    },
+    {
+     "id": "5de00997-84b5-a818-42d8-7208d86f40f6",
+     "child": false,
+     "purse": 300,
+     "wage": 3,
+     "mood": 71.3,
+     "needsMet": 1,
+     "trade": "fisher",
+     "wantsMet": 1
+    },
+    {
+     "id": "80b0c08b-c770-2420-8aa4-248c8857f9a4",
+     "child": false,
+     "purse": 2,
+     "wage": 0,
+     "mood": 48.2,
+     "needsMet": 1,
+     "wantsMet": 0.05
+    },
+    {
+     "id": "66934036-d17e-4497-3d48-82a5ce5b2a92",
+     "child": false,
+     "purse": 2,
+     "wage": 12,
+     "mood": 64.6,
+     "needsMet": 1,
+     "trade": "cook",
+     "wantsMet": 0.05
+    },
+    {
+     "id": "5b06258e-7e26-f36a-8483-f8b8332dd331",
+     "child": true,
+     "purse": 0,
+     "wage": 0,
+     "mood": 64.2,
+     "needsMet": 1
+    }
+   ],
+   "purses": 401,
+   "wages": 42,
+   "spent": 25,
+   "alms": 4,
+   "id": "0dd27a65-bd62-8881-ad1b-72dba7abe1c2",
+   "name": "Saltreach",
+   "tier": "village",
+   "population": 8,
+   "treasury": 6400,
+   "mood": 63.0,
+   "dimension": "minecraft:overworld",
+   "x": 1604,
+   "z": -950,
+   "market": [
+    {
+     "good": "grain",
+     "stock": 15.03,
+     "target": 15.0,
+     "perDay": 3.75,
+     "need": true,
+     "ratio": 0.999,
+     "price": 2,
+     "reserve": 3.75
+    },
+    {
+     "good": "produce",
+     "stock": 13.12,
+     "target": 9.0,
+     "perDay": 2.25,
+     "need": true,
+     "ratio": 0.798,
+     "price": 2,
+     "reserve": 2.25
+    },
+    {
+     "good": "meat",
+     "stock": 9.28,
+     "target": 6.0,
+     "perDay": 1.5,
+     "need": true,
+     "ratio": 0.77,
+     "price": 5,
+     "reserve": 1.5
+    },
+    {
+     "good": "fish",
+     "stock": 80,
+     "target": 7.4,
+     "perDay": 1.85,
+     "need": true,
+     "ratio": 0.25,
+     "price": 1,
+     "reserve": 1.85
+    },
+    {
+     "good": "meals",
+     "stock": 16.73,
+     "target": 15.0,
+     "perDay": 3.75,
+     "need": true,
+     "ratio": 0.937,
+     "price": 14,
+     "reserve": 3.75
+    },
+    {
+     "good": "drink",
+     "stock": 7.32,
+     "target": 7.8,
+     "perDay": 1.95,
+     "need": false,
+     "ratio": 1.039,
+     "price": 8,
+     "reserve": 0,
+     "met": 0.962
+    },
+    {
+     "good": "wool",
+     "stock": 1.4,
+     "target": 1.5,
+     "perDay": 0.375,
+     "need": false,
+     "ratio": 1.042,
+     "price": 4,
+     "reserve": 0,
+     "met": 0.96
+    },
+    {
+     "good": "timber",
+     "stock": 9.27,
+     "target": 9.0,
+     "perDay": 2.25,
+     "need": true,
+     "ratio": 0.983,
+     "price": 3,
+     "reserve": 2.25,
+     "met": 1
+    },
+    {
+     "good": "stone",
+     "stock": 8.46,
+     "target": 9.0,
+     "perDay": 2.25,
+     "need": true,
+     "ratio": 1.038,
+     "price": 2,
+     "reserve": 2.25,
+     "met": 0.994
+    },
+    {
+     "good": "ore",
+     "stock": 2.13,
+     "target": 3.0,
+     "perDay": 0.75,
+     "need": false,
+     "ratio": 1.228,
+     "price": 10,
+     "reserve": 0,
+     "met": 0.814
+    },
+    {
+     "good": "ingots",
+     "stock": 4.75,
+     "target": 3.0,
+     "perDay": 0.75,
+     "need": false,
+     "ratio": 0.759,
+     "price": 19,
+     "reserve": 0,
+     "met": 1
+    },
+    {
+     "good": "cloth",
+     "stock": 1.48,
+     "target": 1.5,
+     "perDay": 0.375,
+     "need": true,
+     "ratio": 1.009,
+     "price": 12,
+     "reserve": 0.38,
+     "met": 0.999
+    },
+    {
+     "good": "glass",
+     "stock": 0.93,
+     "target": 1.5,
+     "perDay": 0.375,
+     "need": false,
+     "ratio": 1.331,
+     "price": 8,
+     "reserve": 0,
+     "met": 0.751
+    },
+    {
+     "good": "fuel",
+     "stock": 1,
+     "target": 6.0,
+     "perDay": 1.5,
+     "need": true,
+     "ratio": 2.93,
+     "price": 12,
+     "reserve": 1.5,
+     "met": 0.667
+    },
+    {
+     "good": "tools",
+     "stock": 0.37,
+     "target": 0.6,
+     "perDay": 0.15,
+     "need": true,
+     "ratio": 1.342,
+     "price": 81,
+     "reserve": 0.15,
+     "met": 0.957
+    },
+    {
+     "good": "furniture",
+     "stock": 0.34,
+     "target": 0.3,
+     "perDay": 0.075,
+     "need": false,
+     "ratio": 0.933,
+     "price": 75,
+     "reserve": 0,
+     "met": 1
+    },
+    {
+     "good": "arrow_parts",
+     "stock": 1.64,
+     "target": 1.5,
+     "perDay": 0.375,
+     "need": false,
+     "ratio": 0.949,
+     "price": 28,
+     "reserve": 0,
+     "met": 1
+    },
+    {
+     "good": "paper",
+     "stock": 0.93,
+     "target": 0.6,
+     "perDay": 0.15,
+     "need": false,
+     "ratio": 0.771,
+     "price": 4,
+     "reserve": 0,
+     "met": 1
+    },
+    {
+     "good": "salt",
+     "stock": 40,
+     "target": 4.02,
+     "perDay": 1.005,
+     "need": true,
+     "ratio": 0.252,
+     "price": 1,
+     "reserve": 1.01,
+     "met": 1
+    },
+    {
+     "good": "hides",
+     "stock": 0.66,
+     "target": 0.9,
+     "perDay": 0.225,
+     "need": false,
+     "ratio": 1.209,
+     "price": 6,
+     "reserve": 0,
+     "met": 0.827
+    },
+    {
+     "good": "dyes",
+     "stock": 0.55,
+     "target": 0.6,
+     "perDay": 0.15,
+     "need": false,
+     "ratio": 1.056,
+     "price": 4,
+     "reserve": 0,
+     "met": 0.947
+    }
+   ],
+   "demand": [
+    {
+     "trait": "child",
+     "people": 1,
+     "adds": {},
+     "scale": 0.5
+    },
+    {
+     "trait": "climate:hot",
+     "people": 8,
+     "adds": {
+      "drink": 0.1,
+      "salt": 0.05
+     },
+     "scale": 1
+    },
+    {
+     "trait": "species:deep_one",
+     "people": 1,
+     "adds": {
+      "fish": 0.2,
+      "abyssal_goods": 0.02,
+      "salt": 0.03
+     },
+     "scale": 1
+    },
+    {
+     "trait": "species:tidekin",
+     "people": 1,
+     "adds": {
+      "fish": 0.15,
+      "salt": 0.03
+     },
+     "scale": 1
+    },
+    {
+     "trait": "tier:village",
+     "people": 8,
+     "adds": {
+      "drink": 0.05
+     },
+     "scale": 1
+    },
+    {
+     "trait": "trade:cook",
+     "people": 1,
+     "adds": {
+      "salt": 0.05
+     },
+     "scale": 1
+    },
+    {
+     "trait": "trade:fisher",
+     "people": 4,
+     "adds": {
+      "salt": 0.03
+     },
+     "scale": 1
+    }
+   ]
+  },
+  {
+   "people": [
+    {
+     "id": "ccb573d9-5810-d60e-a729-91b9e8c14743",
+     "child": false,
+     "purse": 40,
+     "wage": 3,
+     "mood": 60.7,
+     "needsMet": 1,
+     "trade": "farmer",
+     "wantsMet": 1
+    },
+    {
+     "id": "e39639be-7a60-5a91-3306-98a1c0093492",
+     "child": false,
+     "purse": 300,
+     "wage": 9,
+     "mood": 42.1,
+     "needsMet": 1,
+     "trade": "farmer",
+     "wantsMet": 1
+    },
+    {
+     "id": "be4c5ce6-66c1-494e-7691-b06f6555abfe",
+     "child": false,
+     "purse": 300,
+     "wage": 3,
+     "mood": 72.9,
+     "needsMet": 1,
+     "trade": "woodcutter",
+     "wantsMet": 1
+    },
+    {
+     "id": "e7a46309-973f-7986-26b1-cffc070d7109",
+     "child": false,
+     "purse": 2,
+     "wage": 4,
+     "mood": 53.6,
+     "needsMet": 1,
+     "trade": "shepherd",
+     "wantsMet": 0.05
+    }
+   ],
+   "purses": 642,
+   "wages": 19,
+   "spent": 29,
+   "alms": 9,
+   "id": "f4de2c08-9aea-6429-b149-1e243192b704",
+   "name": "Ashford",
+   "tier": "hamlet",
+   "population": 4,
+   "treasury": 900,
+   "mood": 51.5,
+   "dimension": "minecraft:overworld",
+   "x": 980,
+   "z": -1420,
+   "market": [
+    {
+     "good": "grain",
+     "stock": 25,
+     "target": 8.0,
+     "perDay": 2.0,
+     "need": true,
+     "ratio": 0.505,
+     "price": 1,
+     "reserve": 2.0
+    },
+    {
+     "good": "produce",
+     "stock": 6.67,
+     "target": 4.8,
+     "perDay": 1.2,
+     "need": true,
+     "ratio": 0.821,
+     "price": 2,
+     "reserve": 1.2
+    },
+    {
+     "good": "meat",
+     "stock": 4.15,
+     "target": 3.2,
+     "perDay": 0.8,
+     "need": true,
+     "ratio": 0.856,
+     "price": 5,
+     "reserve": 0.8
+    },
+    {
+     "good": "fish",
+     "stock": 2.83,
+     "target": 3.2,
+     "perDay": 0.8,
+     "need": true,
+     "ratio": 1.076,
+     "price": 5,
+     "reserve": 0.8
+    },
+    {
+     "good": "wool",
+     "stock": 1.26,
+     "target": 0.8,
+     "perDay": 0.2,
+     "need": false,
+     "ratio": 0.762,
+     "price": 3,
+     "reserve": 0,
+     "met": 1
+    },
+    {
+     "good": "timber",
+     "stock": 30,
+     "target": 4.8,
+     "perDay": 1.2,
+     "need": true,
+     "ratio": 0.333,
+     "price": 1,
+     "reserve": 1.2,
+     "met": 1
+    },
+    {
+     "good": "stone",
+     "stock": 2.94,
+     "target": 4.8,
+     "perDay": 1.2,
+     "need": true,
+     "ratio": 1.342,
+     "price": 3,
+     "reserve": 1.2,
+     "met": 0.957
+    },
+    {
+     "good": "fuel",
+     "stock": 3.25,
+     "target": 3.2,
+     "perDay": 0.8,
+     "need": true,
+     "ratio": 0.99,
+     "price": 4,
+     "reserve": 0.8,
+     "met": 1
+    },
+    {
+     "good": "tools",
+     "stock": 0.28,
+     "target": 0.32,
+     "perDay": 0.08,
+     "need": true,
+     "ratio": 1.086,
+     "price": 65,
+     "reserve": 0.08,
+     "met": 0.988
+    },
+    {
+     "good": "arrow_parts",
+     "stock": 0.82,
+     "target": 0.8,
+     "perDay": 0.2,
+     "need": false,
+     "ratio": 0.982,
+     "price": 29,
+     "reserve": 0,
+     "met": 1
+    },
+    {
+     "good": "salt",
+     "stock": 1.27,
+     "target": 0.8,
+     "perDay": 0.2,
+     "need": true,
+     "ratio": 0.759,
+     "price": 2,
+     "reserve": 0.2,
+     "met": 1
+    },
+    {
+     "good": "hides",
+     "stock": 0.56,
+     "target": 0.48,
+     "perDay": 0.12,
+     "need": false,
+     "ratio": 0.909,
+     "price": 5,
+     "reserve": 0,
+     "met": 1
+    }
+   ],
+   "demand": [
+    {
+     "trait": "trade:woodcutter",
+     "people": 1,
+     "adds": {
+      "drink": 0.05
+     },
+     "scale": 1
+    }
+   ]
+  }
+ ],
+ "links": [
+  {
+   "a": "6513270e-269e-0d37-f2a7-4de452e6b438",
+   "b": "f4de2c08-9aea-6429-b149-1e243192b704",
+   "kind": "road",
+   "length": 720,
+   "carries": true,
+   "cargoPerDay": 16,
+   "owed": 0
+  },
+  {
+   "a": "f4de2c08-9aea-6429-b149-1e243192b704",
+   "b": "0dd27a65-bd62-8881-ad1b-72dba7abe1c2",
+   "kind": "trail",
+   "length": 820,
+   "carries": true,
+   "cargoPerDay": 4,
+   "owed": -120
+  },
+  {
+   "a": "6513270e-269e-0d37-f2a7-4de452e6b438",
+   "b": "0dd27a65-bd62-8881-ad1b-72dba7abe1c2",
+   "kind": "trail",
+   "length": 1450,
+   "carries": false,
+   "cargoPerDay": 4,
+   "owed": 0
+  }
+ ],
+ "shipments": [
+  {
+   "from": "f4de2c08-9aea-6429-b149-1e243192b704",
+   "to": "6513270e-269e-0d37-f2a7-4de452e6b438",
+   "good": "timber",
+   "units": 9,
+   "received": 8.55,
+   "paid": 31,
+   "owed": 0,
+   "toll": 0
+  },
+  {
+   "from": "0dd27a65-bd62-8881-ad1b-72dba7abe1c2",
+   "to": "f4de2c08-9aea-6429-b149-1e243192b704",
+   "good": "fish",
+   "units": 4,
+   "received": 3.6,
+   "paid": 26,
+   "owed": 0,
+   "toll": 2
+  },
+  {
+   "from": "f4de2c08-9aea-6429-b149-1e243192b704",
+   "to": "0dd27a65-bd62-8881-ad1b-72dba7abe1c2",
+   "good": "grain",
+   "units": 4,
+   "received": 3.6,
+   "paid": 12,
+   "owed": 12,
+   "toll": 0
+  }
+ ]
+}

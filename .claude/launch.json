@@ -45,6 +45,15 @@
         "exec python3 -m http.server \"${PORT:-8775}\" --bind 127.0.0.1"
       ],
       "port": 8775
+    },
+    {
+      "name": "sim-view",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "exec python3 -m http.server \"${PORT:-8776}\" --directory libs/exile-sim"
+      ],
+      "port": 8776
     }
   ]
 }

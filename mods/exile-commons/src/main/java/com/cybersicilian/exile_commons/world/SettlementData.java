@@ -111,6 +111,7 @@ public final class SettlementData extends SavedData {
         for (Town t : towns.values()) {
             money = Math.addExact(money, t.settlement.market.treasury());
             for (long v : t.accounts.values()) money = Math.addExact(money, v);
+            for (var p : t.settlement.people) money = Math.addExact(money, p.purse); // townsfolk's own coin
             demand += t.settlement.population()
                     * com.cybersicilian.exile_commons.economy.PriceLevel.dailySpend(goods, t.settlement.tier) * holdDays;
         }
@@ -479,6 +480,7 @@ public final class SettlementData extends SavedData {
         pt.putBoolean("housed", p.housed);
         if (p.founder) pt.putBoolean("founder", true);
         pt.putDouble("homeValue", p.homeValue);
+        if (p.purse > 0) pt.putLong("purse", p.purse);
         if (p.grownOn > 0) pt.putLong("grownOn", p.grownOn);
         if (!p.ownsBedroom) pt.putBoolean("sharesRoom", true);
         pt.putDouble("food", p.needs.food);
@@ -504,6 +506,7 @@ public final class SettlementData extends SavedData {
         p.housed = pt.getBoolean("housed");
         p.founder = pt.getBoolean("founder");
         p.homeValue = pt.getDouble("homeValue");
+        p.purse = pt.getLong("purse");
         p.grownOn = pt.getLong("grownOn");
         p.ownsBedroom = !pt.getBoolean("sharesRoom");
         p.needs.food = pt.getDouble("food");

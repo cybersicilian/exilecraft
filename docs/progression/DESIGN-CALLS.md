@@ -6939,3 +6939,32 @@ At low levels, it'll say 'ish'." docs/progression/skills-niche-13.md; rules in `
   rounding (no rolls, no flicker); names' numbers, clocks, ordinals, slot counts and instrument readings stay exact.
   Trained by reading a card with figures for an item you carry, once a kind a day; bonus +10% critical hit damage.
   Perk verbs and icons #2141; other screens' figures #2142.
+
+## The economy's needs and wants (2026-12-03)
+
+docs/economy.md. Townsfolk now want things, and what they want sets prices.
+
+- **Ian's calls (question cards, 2026-12-03):** purses are each their own (wages from the treasury, needs bought first
+  with the town covering the poor as alms, wants only as far as the purse reaches); haggling is a short haggle at the
+  counter that Bartering widens (#2126); the web page reads the world live from Maincloud (#2127), the save file the
+  fallback.
+- **By default:** everyday use stays each good's `daily_use`, and trait baskets (`trade:`, `species:`, `tier:`,
+  `climate:`, `child`) add to it from `exile/economy/appetites.json`; a need is bought at nearly any price, a want halves
+  when its price doubles; target stock stays four days; a shop holds back a day of the town's need and none of a want;
+  mood moves by `-12 × needs short + 6 × wants met`; a day's buy is paid to the whole copper; the off-screen trade is
+  written in Rust (`econ::trade::season`) and shares the curves with Java by one fixture, not a port.
+
+## Watching teaches (2026-12-03)
+
+docs/station-work.md § Watching teaches. Ian: watching an NPC work an artisanal process should show the steps and teach,
+"depending on THEIR skill". Defaults: the watching skill is the existing Observation (no new skill); a stroke pays 1
+craft XP at a ten-level gap, scaling with the gap to 30 levels, times up to 2 from Observation, plus 1 Observation XP;
+nothing until the artisan is 5 levels above the watcher (so never from an equal or worse, and never closer than 5
+levels); the same artisan pays half from the 20th stroke of a day and nothing after 120; the watcher must be within 8
+blocks, looking at the station with a line of sight, and have given some input in the last minute. Unhired townsfolk
+working their own stations: #2155.
+
+**Lessons (same day, Ian: "sufficiently skilled NPCs should also be able to teach you skills (for a price) too").**
+Defaults: a townsperson teaches their trade's skill in a talk-box lesson when at least 5 levels above you; a lesson
+gives 25 XP at a ten-level gap, scaling to 75 at 30; it costs 2 copper a level of the teacher times the price level,
+paid into the teacher's own purse; one lesson a teacher a day for each player.

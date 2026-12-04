@@ -94,15 +94,16 @@ public final class Settlement {
 
     /** Days of a commodity at the town's current use (infinite when nobody uses it). */
     public double daysOfStock(Commodity c) {
-        double use = c.dailyUse() * population();
+        double use = com.cybersicilian.exile_commons.economy.TownWants.perDay(this, c);
         return use <= 0 ? Double.POSITIVE_INFINITY : market.stock(c.id()) / use;
     }
 
+    /**
+     * The stock this town wants of a good: days of what its people go through, by who they are (their trade, kind,
+     * climate; docs/economy.md, {@code economy/TownWants}); 0 above the town's tier.
+     */
     public double target(Commodity c) {
-        if (c.minTier().ordinal() > tier.ordinal()) {
-            return 0; // not wanted here yet
-        }
-        return Market.target(c, Math.max(1, population()), 0);
+        return com.cybersicilian.exile_commons.economy.TownWants.target(this, c);
     }
 
     /**
@@ -143,7 +144,7 @@ public final class Settlement {
         day++;
         Map<String, Double> produced = produce(goods, professions);
         double[] food = eat(goods);
-        useGoods(goods);
+        useGoods(goods, professions);
         updateNeeds(goods, food[0], (int) food[1], food[2]);
         chooseJobs(goods, professions);
         keepWatch();
@@ -228,12 +229,13 @@ public final class Settlement {
         return new double[] {(need - left) / need, variety, meals / need};
     }
 
-    private void useGoods(CommodityRegistry goods) {
-        for (Commodity c : goods.all()) {
-            if (!c.food() && c.dailyUse() > 0 && c.minTier().ordinal() <= tier.ordinal()) {
-                market.addStock(c.id(), -c.dailyUse() * population());
-            }
-        }
+    /**
+     * Wages into townsfolk's purses, then the day's use of non-food goods, bought along each one's demand curve at
+     * today's price, needs first (docs/economy.md).
+     */
+    private void useGoods(CommodityRegistry goods, Map<String, Profession> professions) {
+        com.cybersicilian.exile_commons.economy.TownWants.payWages(this, goods, professions);
+        com.cybersicilian.exile_commons.economy.TownWants.use(this, goods);
     }
 
     private void updateNeeds(CommodityRegistry goods, double fed, int variety, double mealShare) {

@@ -39,8 +39,17 @@ public final class TownLinks {
         return a.compareTo(b) <= 0 ? a + "|" + b : b + "|" + a;
     }
 
+    /** What went along the links on the last daily step, for the economy's web view (docs/economy.md). */
+    static volatile List<TownTrade.Shipment> lastHaul = List.of();
+
+    /** The goods that went along the links on the last daily step. */
+    public static List<TownTrade.Shipment> lastHaul() {
+        return lastHaul;
+    }
+
     /** The daily step: open new links, drop those whose towns are gone, plan and build the rest. */
     static void step(SettlementData data, Map<String, Transport.Link> links) {
+        List<TownTrade.Shipment> hauled = new ArrayList<>();
         List<SettlementData.Town> towns = new ArrayList<>();
         data.towns().forEach(towns::add);
         links.values().removeIf(l -> data.town(l.a).isEmpty() || data.town(l.b).isEmpty());
@@ -72,9 +81,10 @@ public final class TownLinks {
                 SettlementData.Town from = link.a.equals(a.settlement.id) ? a : b;
                 Transport.day(link, ends, builders(from), from.settlement.market);
                 // the realms' law on the roads (docs/realms.md R3): free, tolled or shut each way; free with no history
-                TownTrade.haul(link, stall(a), stall(b), DailyTick.goods, TownTrade.law());
+                hauled.addAll(TownTrade.haul(link, stall(a), stall(b), DailyTick.goods, TownTrade.law()));
             }
         }
+        lastHaul = List.copyOf(hauled);
     }
 
     /**

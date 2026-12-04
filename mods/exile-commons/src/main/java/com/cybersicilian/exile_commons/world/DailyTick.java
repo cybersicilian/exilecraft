@@ -119,6 +119,7 @@ public final class DailyTick {
         for (ServerPlayer p : server.getPlayerList().getPlayers()) see(data, p, day);
         var report = data.economy().day(params, data.census(goods.all(), params.holdDays()), day);
         com.cybersicilian.exile_commons.economy.Market.setPriceLevel(report.level());
+        EconomyExport.write(server, data, day); // the web view's snapshot (docs/economy.md)
         if (Math.abs(report.inflation()) >= 0.005) {
             ExileCommons.LOG.info("Price level {} ({}{}% today; money {}, demand {})",
                     String.format(java.util.Locale.ROOT, "%.3f", report.level()), report.inflation() >= 0 ? "+" : "",

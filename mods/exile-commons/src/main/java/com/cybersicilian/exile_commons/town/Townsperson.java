@@ -26,6 +26,11 @@ public final class Townsperson {
      */
     public boolean founder;
     public double homeValue = 50;
+    /**
+     * Their own coin, in copper (Ian, 2026-12-03: each their own): wages come into it from the town's treasury, and
+     * what they want beyond their needs they buy from the town's stores out of it (docs/economy.md § Purses).
+     */
+    public long purse;
     /** Distinct food commodities eaten recently, for variety. */
     public int foodVariety;
     /** Settlement day they come of age; 0 for anyone who arrived grown. Until then they are a child (no work, no watch). */
