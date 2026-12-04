@@ -193,6 +193,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [#2067](https://github.com/cybersicilian/exilecraft/issues/2067) Kaplan's look: a 38-block giant on the GeckoLib boss pipeline.
 - [#1943](https://github.com/cybersicilian/exilecraft/issues/1943) Kaplan's Keep and the Hearth: a client look in a new world's Core.
 - [#1944](https://github.com/cybersicilian/exilecraft/issues/1944) Kaplan's Keep: garrison, Causeway spits, the donjon's lore and its name.
+- [#2200](https://github.com/cybersicilian/exilecraft/issues/2200) Kaplan: his own sounds and theme, on the reveal's 80 bpm clock.
 - [#1892](https://github.com/cybersicilian/exilecraft/issues/1892) The Foundry's lore contradicts itself (the Descent's destination, how it sank, how long sealed, the Keeper's colour).
 - [#1893](https://github.com/cybersicilian/exilecraft/issues/1893) The Keeper's Hall should go cold when the Keeper falls.
 - [#1894](https://github.com/cybersicilian/exilecraft/issues/1894) A Create water wheel turning under a cistern fall.
