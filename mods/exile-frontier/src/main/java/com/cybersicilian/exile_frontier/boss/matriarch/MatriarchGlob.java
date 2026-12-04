@@ -1,9 +1,11 @@
 package com.cybersicilian.exile_frontier.boss.matriarch;
 
 import com.cybersicilian.exile_frontier.boss.BossShot;
-import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
+import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -13,11 +15,14 @@ import net.minecraft.world.entity.AreaEffectCloud;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import org.joml.Vector3f;
 
 /**
  * A glob the Splinter Matriarch lobs at one player ({@link MatriarchStrikes}): <b>venom</b> from her fangs, or a
@@ -32,14 +37,13 @@ import net.minecraft.world.phys.Vec3;
  * {@link #look()}: a quivering drop of sour venom round a Resonance fleck, or a wad of lilac silk, spun, trailing threads.
  */
 public class MatriarchGlob extends BossShot {
-    /** Her own particles (boss_particles/splinter_matriarch.json). */
-    private static final BossParticles.Set FX = BossParticles.of("splinter_matriarch");
     /** A venom glob's sting, about 11% of an on-band player's health (rung 2, Act 1 gear), and its poison. */
     static final float VENOM_DAMAGE = 3.0F;
     private static final int VENOM_POISON = 60;
     /** The patches: radius in blocks, how long they lie, and each one's effect on whoever stands in it. */
     private static final float VENOM_RADIUS = 2.0F, WEB_RADIUS = 2.5F;
     private static final int VENOM_LIES = 120, WEB_LIES = 160;
+    private static final DustParticleOptions VENOM = new DustParticleOptions(new Vector3f(0.62F, 0.78F, 0.25F), 1.1F);
     private static final int LIFE = 80;
     /** Its looks, the bones {@code look_0} and {@code look_1} of {@code matriarch_glob}. */
     private static final int VENOM_LOOK = 0, WEB_LOOK = 1;
@@ -78,7 +82,7 @@ public class MatriarchGlob extends BossShot {
     public void tick() {
         super.tick();
         if (level().isClientSide && tickCount % 2 == 0) {
-            ParticleOptions trail = FX.get(web() ? "silk" : "venom");
+            ParticleOptions trail = web() ? new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(Items.COBWEB)) : VENOM;
             level().addParticle(trail, getX(), getY(), getZ(), 0.0, -0.02, 0.0);
         }
         if (!level().isClientSide && tickCount > LIFE) discard();
@@ -116,11 +120,11 @@ public class MatriarchGlob extends BossShot {
         patch.setRadiusPerTick(-patch.getRadius() / patch.getDuration() * 0.4F); // it dries in from the edge
         patch.setWaitTime(0);
         patch.setRadiusOnUse(0.0F);
-        patch.setParticle(FX.get(web ? "silk" : "venom"));
+        patch.setParticle(web ? new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(Items.COBWEB)) : VENOM);
         patch.addEffect(web ? new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 30, 1)
                 : new MobEffectInstance(MobEffects.POISON, 40, 0));
         server.addFreshEntity(patch);
-        server.sendParticles(FX.get(web ? "silk" : "venom"),
+        server.sendParticles(web ? new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(Items.COBWEB)) : VENOM,
                 at.x, at.y, at.z, 12, 0.3, 0.2, 0.3, 0.05);
         server.playSound(null, at.x, at.y, at.z, web ? SoundEvents.WOOL_PLACE : SoundEvents.SLIME_SQUISH,
                 SoundSource.HOSTILE, 1.5F, web ? 0.8F : 0.6F);

@@ -1,9 +1,9 @@
 package com.cybersicilian.exile_frontier.boss;
 
-import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -22,8 +22,6 @@ import net.minecraft.world.phys.HitResult;
  * model ({@link BossShot}): a molten core in a cracked slag crust that rolls round it, a white-hot drip trailing.
  */
 public class MoltenGlobProjectile extends BossShot {
-    /** The Regent's own particles (boss_particles/slag_regent.json). */
-    private static final BossParticles.Set FX = BossParticles.of("slag_regent");
     static final float DAMAGE = 8.0F;
 
     public MoltenGlobProjectile(EntityType<? extends MoltenGlobProjectile> type, Level level) {
@@ -60,7 +58,7 @@ public class MoltenGlobProjectile extends BossShot {
             if (getOwner() instanceof SlagRegentEntity regent) {
                 splash(server, regent, at);
             }
-            server.sendParticles(FX.get("spatter"), getX(), getY(), getZ(), 8, 0.3, 0.2, 0.3, 0.0);
+            server.sendParticles(ParticleTypes.LAVA, getX(), getY(), getZ(), 8, 0.3, 0.2, 0.3, 0.0);
             server.playSound(null, at, SoundEvents.LAVA_POP, SoundSource.HOSTILE, 1.5F, 0.7F);
             discard();
         }
