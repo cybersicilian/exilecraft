@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-03 17:28 MST, by local-agent-mode-eng-journal: Kaplan is as big as his colossi (38 blocks): Ian, asked his size, first kept 24, then chose statue size. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-03 17:33 MST, by local-agent-mode-eng-journal: The Ooze Regent is modelled and animated on GeckoLib with no clockwork (def06c12, #55). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -250,6 +250,7 @@ Older backlog (8 GB and performance, Lantern, pruning, Wake Hall, factory and po
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-03 17:33 MST** · local-agent-mode-eng-journal · `h-60bfd1` — The Ooze Regent is modelled and animated on GeckoLib with no clockwork (def06c12, #55). **Next:** #55: build the Ooze Regent entity from docs/bosses/02-ooze-regent.md: - OozeRegentEntity with controllers registered move, gel, gape, action; - RegentInterior, RegentSurge, RegentSkySlam; - the BossF…
 - **2026-12-03 17:28 MST** · local-agent-mode-eng-journal · `h-eb57f7` — Kaplan is as big as his colossi (38 blocks): Ian, asked his size, first kept 24, then chose statue size. **Next:** #1943: see the widened Span, lanterns at x ±15 and the cages at y 34 in a new world's Core.
 - **2026-12-03 17:20 MST** · claude-code · `h-784b78` — Petrified wood for the Stonewood Barrens (#1711): Exile Wilderness RingBlocks registers a full stone family with a wood grain (log as raw pillar, 12 members + heart + 12 shapes; manifest variant petrified_wood; 2x2, stonecutter, Chipped group), art in tools/t… **Next:** #1711: see the trunks in a world (Lens tour ring-biomes, Barrens stops; a heart gives a nodule), screenshots on the issue, then close. **Issues:** opened #2063.
 - **2026-12-03 17:17 MST** · local-agent-mode-eng-journal · `h-611c32` — Kaplan redrawn at Ian's word ("multi-phase, complex, detailed, intricate ... **Next:** #2067: redraw the Kaplan concept sheet at 24 blocks, then the scale-2 GeckoLib rig, three action controllers, kaplan particle set, cracks and ember wounds. **Issues:** opened #2067.
@@ -259,7 +260,6 @@ Older backlog (8 GB and performance, Lantern, pruning, Wake Hall, factory and po
 - **2026-12-03 17:04 MST** · local-agent-mode-eng-journal · `h-ad4655` — Boss finishers (67f456c4). **Next:** #2057: wire the Splinter Matriarch's "Spun Up" once the session building her fight releases matriarch/*.java. **Issues:** opened #2056, #2057.
 - **2026-12-03 17:04 MST** · local-agent-mode-eng-journal · `h-324ee8` — The Foundry Keeper throws its own particles (#2061): boss_particles/foundry_keeper.json with ten hand-pixeled sprites (boss_drafts/foundry_keeper.particles.txt): spatter (clean molten iron beads that pop and cool), flare (pale-gold crucible flame), torch (the… **Next:** See the Keeper's particles in a client with #1966 (tells readable as flat marks at distance and at decreased particles; torch jet colour; whirligig burst).
 - **2026-12-03 17:04 MST** · local-agent-mode-eng-journal · `h-9393cd` — Slag Regent accordion pummel landed (399c9ddd, with the shared ground tells in bfbf2d06): lazy tongs in the right forearm carry the maul out for two half-stretch jabs and a full-stretch bonk about 8 blocks out, down a flame GroundLane; the fist is the maul's… **Next:** Ian: say the word to commit #2043 (the Orrery files, its docs, DESIGN-CALLS § turning hoop / loose storm / vane lance, the HANDOFF clause). **Late for:** `h-594cd0`. **Issues:** opened #2042, #2043; closed #2042.
-- **2026-12-03 17:00 MST** · local-agent-mode-eng-journal · `h-d4942c` — Boss reveals get Borderlands-style intro bars and a stamped name card (b6dd1efa): a scene's letterbox takes "style": "intro" (12% bars instead of the shared 5%), and the new Exile Core scene/client/IntroCard stamps the name in large tilted capitals on an ink… **Next:** See it in a client with #1966's boss checks (comment added there): bars, name slam, epithet, slide-off; watch for a long name on a small window.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
