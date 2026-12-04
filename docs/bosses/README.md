@@ -40,10 +40,10 @@ Status: **built** = a fight exists in `mods/exile-frontier/.../boss/` (models on
 | 8 | The Ender Dragon | new (vanilla rework) | Haul it out of the sky: harpoon and winch it down together | Vanilla dragon plus an enamel Seal harness | [11](11-ender-dragon.md) |
 | 9 *side* | The Gleam Consort | drafted (#55) | Cut your friend out: free the swallowed player before it digests them | Violet gel cube under an enamel veil | [12](12-gleam-consort.md) |
 | 9 *side* | Vohr Ym Terat | slice 1 built (#2069); placement Ian's (#2068) | Move the light: her reap falls along her shadow, so set the light that throws it off your friends | Six-block white harlequin, a gold mask clasped to a spike through a shadow head, a scythe | [24](24-vohr-ym-terat.md) |
-| 9 | The Siege Loom | new; model built | Edit its pattern: plug the punched card's holes before it is read | Bridge-crane loom, 25-block beam | [13](13-siege-loom.md) |
-| 9 | The Cannon Walker | new; model built | Get under the guns: cover to cover into its dead zone | Heron-legged gun deck, 8 blocks tall | [14](14-cannon-walker.md) |
-| 9 | The Drill Abbot | new; model built | Dig in: trench the spoil deck so its Undercut stalls in the floor | Hooded monk on treads with a cone drill | [15](15-drill-abbot.md) |
-| 9 *side* | The Concord Engine | new; model built | Uncouple it: spring each coupling by its own engine's verb (stall the lance, drop the kingpin, misread the card) | The Walker, the Abbot and the Loom coupled, 12.3 blocks | [25](25-concord-engine.md) |
+| 9 | The Sapper Leviathan | new (2026-12-03, replaces the Siege Loom by Ian's card) | Make it overreach: its ring-plates part only at full stretch, so draw its strike to the end of its reach | An armoured living worm, bronze rings over oxblood flesh, chained in its stall, 48 blocks | [13](13-sapper-leviathan.md) |
+| 9 | The Crane Foreman | new (2026-12-03, replaces the Cannon Walker) | Knot its booms: each head hunts whoever it chalked, so swap sides and make two strikes cross | A blued-black crane on four outriggers, five arms each a tool in its own enamel, one amber lamp, 12 blocks | [14](14-crane-foreman.md) |
+| 9 | The Iron Harrier | new (2026-12-03, replaces the Drill Abbot) | Make it stall: get a quarry above its stall line and it climbs until its wings lose the air | A barn-sized iron ornithopter on four sail-wings, 16 of wingspan | [15](15-iron-harrier.md) |
+| 9 *side* | The Concord Engine | to be re-planned for the new trio (Ian's card, 2026-12-03; #2074); plan and model are the old three's | Uncouple it: spring each coupling by its own engine's verb (stall the lance, drop the kingpin, misread the card) | The Walker, the Abbot and the Loom coupled, 12.3 blocks | [25](25-concord-engine.md) |
 | 10 Reach | The Escapement | new | Walk the stopped moment: move to safety while time is locked | Walking longcase clock, 9.9 blocks | [16](16-escapement.md) |
 | 10 Reach | The Crucible Wyrm | new | Ride it: board at a breach, break beads, get off before the dive | 44-block serpent of kiln-glass beads | [17](17-crucible-wyrm.md) |
 | 10 Reach | The Arc Tyrant | new | Earth its landing: throw the target spire's breaker before the stroke | Crowned coil-chested conductor, 7.5 blocks | [18](18-arc-tyrant.md) |
@@ -56,7 +56,7 @@ Status: **built** = a fight exists in `mods/exile-frontier/.../boss/` (models on
 
 ## Cross-boss review
 
-### Collisions and breaks (all fourteen fixes are applied in the plans; this is the record)
+### Collisions and breaks (all fifteen fixes are applied in the plans; this is the record)
 
 | Plan to change | What collides or breaks | Fix |
 | --- | --- | --- |
@@ -74,19 +74,29 @@ Status: **built** = a fight exists in `mods/exile-frontier/.../boss/` (models on
 | [12 Gleam Consort](12-gleam-consort.md) | **Names, stale question.** "Starfall dive" is the Echoes' Starfall Dive, and the Echo is literally a star. Q3 assumes the Ooze Regent does not engulf. Its plan does go inside, but voluntarily and with no hold, so the two stand together. | Rename the dive (e.g. Plunge). Rewrite Q3, or drop it. |
 | [06 Foundry Keeper](06-foundry-keeper.md) (Ian, 2026-12-03: "a bit more distinct from the Slag Regent") | **Look and attacks.** Both were hunched blackened-iron furnaces with a glowing chest door, a chimney and cobalt bands. Tong Slam was the Maul Slam (a mark ahead, step aside), the Blowout a disc you ran out of like the Backdraft, the Great Casting's moat the Tapping's run, and the Dissonant Leaking Trail the Slag Trail. | The Regent is the fire, the Keeper the hand. The Keeper becomes a tall, upright grey cast-iron caster with copper fittings, carrying a fireclay crucible, its whole iron skin glowing with heat. Tong Clap (an arc you hug inside) replaces the slam; the Blowout jets along six lines you stand between; the moat and the Leaking Trail are cut. Verb, sluices and the Great Casting stay. |
 | [14 Cannon Walker](14-cannon-walker.md) | **Moot question.** Q3 (Erg or Barrens) is already settled by `docs/inspiration/2026-11-29-acts-5-onward.md`: Loom under the Stonewood Barrens, Walker at the Erg's edge, Abbot under the Tusk Steppe. | Drop Q3. |
+| [17 Crucible Wyrm](17-crucible-wyrm.md) (2026-12-03) | **Name.** Its epithet *Incandescent Leviathan* collides with the Sapper Leviathan, Act 9's worm. | The Wyrm's epithet becomes *Incandescent Serpent* ([epithets.md](epithets.md)); the worm Ian asked for keeps the word. |
 
 ### Checked and left alone
 
 - **Ooze Regent (go inside) and Gleam Consort (cut your friend out).** Both put a player inside the gel. The Regent's
   dive is voluntary and ends in an expel; the Consort's is a forced hold that the group must break. The verbs are
   distinct.
-- **Cannon Walker (cover to cover) and Gale Orrery (lee).** Both use cover against a directional threat. The Walker's
-  verb is closing distance, and its Hollow counter punishes staying in cover. The ray test is shared; the verbs are not.
+- **The new Act 9 trio** (2026-12-03, Ian: the old three "feel shit"; by his cards a new trio from scratch, the
+  worm in the Loom's place, an armoured living worm). Checked against the ladder: the **Sapper Leviathan** (make it
+  overreach) is not the Mossback's lead burrow (that steers a dig into a pier; this baits a strike to the end of a
+  chain or an arc), nor the Crucible Wyrm's ride, nor the Void Worm (Alex's Mobs, the End), and it swallows no one
+  (Ooze, Consort). Its *Last Heresy* answers the Mossback's *First Heresy* on purpose. The **Crane Foreman** (knot
+  its booms) is the only verb about crossing two of a boss's own blows; Kaplan's many limbs strike at once but are
+  answered by his floor. The **Iron Harrier** (make it stall) brings a flyer down, as the Dragon's winch does, but
+  the lesson differs: the Dragon is hauled down by the group's hands on a rope, the Harrier falls by its own flight
+  when baited past a ceiling. None of the three works an arena device. Their finishers (Taken Under,
+  Clamshelled, Stooped On) are not swallows and not the Dragon's Carried Off.
 - **Ring and Slag Regent slag wave.** Both plans already agree to cut the built slag wave. Answer it once (questions).
 - **Escapement's Striking Hour at 15%** echoes the Ring's Last Hour (twelve strokes). Its answer is wedge positioning
   inside a lock, not jumping, so it can stay; consider a different threshold.
 - **Ladder texture.** Six bosses ask the group to work an arena device: Keeper sluices, Regent dampers, Dragon winches,
-  Tyrant breakers, Choir mirrors and Loom cards. Each verb is distinct, but a seventh would be one too many. Second
+  Tyrant breakers, Choir mirrors and Loom cards (the cards left with the Loom on 2026-12-03, so five remain). Each
+  verb is distinct, but a seventh would be one too many. Second
   Starfall star visuals recur at the Ring (cosmetic), the Dragon and the Consort; that is the story of Act 9 and fine.
 - **Kaplan (drop the floor under him) against the Drill Abbot, the Keeper and the arena devices** (2026-12-03). The
   Abbot's floor is dug for cover and nothing falls. The Keeper is lured under a sluice the arena works. Kaplan's keys
@@ -112,14 +122,14 @@ Build these once in Exile Frontier (`boss/` and subpackages). "Grows from" names
 | **Telegraph + GroundMarks** | Scheduled tell then impact: tell ticks, entity event, sound, and a synced floor shape (circle, ring, lane/strip, cone, line, cross, footprint, wedge, flood fill), with a fill-mark countdown | All 22 | The Regent's `Wave`, the Orrery's `Strike`, the Ring's toll tell. First slice landed (2026-12-03): `FrontierBoss.windup(ticks, GroundMark, land)` and `boss/GroundMark`, a circle with a fill-mark countdown in server particles, on the Regent's slam |
 | **AttackDirector** (fairness) | Data rules: tells in flight (cap 2), minimum landing spacing per player, per-player grace after a big hit or knockdown (`BossHitGrace`), a way-out check (`SafeCell`), damage as a share of on-band health, group scaling ×(1 + 0.75(n − 1)) with count tables | All 22 (merges AttackScheduler, AttackClock, BossSequencer, TelegraphScheduler, AttackBudget, SafeCell/WayOut, BossScaling) | New; the per-boss timers in the built four. First slice landed (#892): `boss/AttackDirector` in FrontierBoss holds the tell cap, landing spacing, per-player grace and group scaling; the Orrery's gusts and strikes and the Regent's waves ask it. Left: the way-out check and damage as a share of band health |
 | **BossCombo** (strings) | A boss's moves chained into strings that branch on the dodge: a graph of links (after, a read of the partner, next, gap, weight), read on each blow's beat; each link a whole move with its own tell, admitted by the AttackDirector; no partner struck twice in a string; optionally danced to a count (every blow after the first lands on it); the boss may travel to the next move's mark in each gap; it hears whether the string ran clean (Ian, 2026-12-03: "detailed, dynamic, combos", "a lethal ballerina") | Any boss with melee strings (Vohr first; Kaplan, the Keeper, the Warden fit) | Landed (2026-12-03): `boss/BossCombo`, `BossComboGameTest`; Vohr's choreography in `boss/vohr/VohrCombos` |
-| **BossParts + PoseTrack** | Multipart hitboxes placed from one common-side pose track that also drives the client's animation, with per-part multipliers, health and clang parts | Regent (first), Ring, Ooze, Matriarch, Thrummother, Mossback, Keeper (tongs), Orrery (bob), Wither, Dragon (resized vanilla parts), Loom, Walker, Abbot, Escapement, Wyrm, Choir, Hollow Star, Echoes | Built on Monster Expansion's parts (Ian, 2026-12-03, #890): `boss/parts` (`PartedBoss`, `BossParts` zones and wear, `BossPartEntity` = its `MonsterPartEntity`), posed by its server `AnimationPlayer` from the boss's GeckoLib files (`BedrockRig`) |
+| **BossParts + PoseTrack** | Multipart hitboxes placed from one common-side pose track that also drives the client's animation, with per-part multipliers, health and clang parts | Regent (first), Ring, Ooze, Matriarch, Thrummother, Mossback, Keeper (tongs), Orrery (bob), Wither, Dragon (resized vanilla parts), Leviathan (plates and seams), Foreman (hoses and heads), Harrier (sails), Escapement, Wyrm, Choir, Hollow Star, Echoes | Built on Monster Expansion's parts (Ian, 2026-12-03, #890): `boss/parts` (`PartedBoss`, `BossParts` zones and wear, `BossPartEntity` = its `MonsterPartEntity`), posed by its server `AnimationPlayer` from the boss's GeckoLib files (`BedrockRig`) |
 | **FightBlocks** | Boss-placed temporary blocks with owner, expiry and NBT save; restore on death, reset or unload; `ArenaStage` scheduled removals and swaps; template snapshot and restore; pose-to-blocks hand-off | Ooze, Thrummother, Mossback, Keeper, Regent, Warden, Wither, Dragon (pillars), Consort, Loom, Walker, Abbot, Wyrm, Tyrant, Choir, Hollow Star | The Regent's saved `fires` map |
 | **ArenaControl** | A player-worked arena device: held-use progress (group-scaled, paused by damage), throw, latch and spring-back, a state the boss can read and undo, and Create drive input | Keeper (sluices), Regent (dampers), Dragon (winches), Tyrant (breakers), Choir (mirrors); Loom cards stay local | New |
 | **Linked adds and weak points** | Owned adds keyed by UUID that shield the boss (takes 1/5 while they live), breakable linked entities with crack stages, orbiting parts | Ring (bells), Orrery (planets), Matriarch (pegs), Choir (bells), Echoes (Chord notes) | `TollingBellEntity`, `OrreryPlanetEntity.setOrbit` |
 | **HollowCounter + DwellTracker** | One per-boss Hollow hook instead of scattered `Resonance.hollow` checks, plus per-player habit tracking (still, above, in cover, near X, dodge side, path) | All 22 | The Regent's `aboveTicks`, the Orrery's `stillFor`, the Keeper's `learn()` |
-| **ArenaScene** | A scripted set-piece step list: boss untargetable, attacks paused, its own tells allowed, and the outcome picks the next phase | Ooze (Drink), Matriarch, Thrummother, Mossback, Keeper, Regent, Warden (Stalk), Wither, Dragon, Consort (Veil), Loom, Walker, Abbot, Echoes, Archon | New; part of FrontierBoss's transitions |
-| **Hold** | A capped hold with break-out, ally free and a grace window | Mossback (vines), Consort (swallow), Loom | Exile Core's rooted effect |
-| **ForceField + cover ray** | Directional or radial push with crouch, lee and per-entity factors, plus a block ray that tests cover from a source | Orrery (wind), Hollow Star (Draw), Thrummother (Fan), Walker (blast cover), Choir (pane shelter) | The Orrery's built gusts |
+| **ArenaScene** | A scripted set-piece step list: boss untargetable, attacks paused, its own tells allowed, and the outcome picks the next phase | Ooze (Drink), Matriarch, Thrummother, Mossback, Keeper, Regent, Warden (Stalk), Wither, Dragon, Consort (Veil), Leviathan (the anchor), Foreman (Standing Order), Harrier (the iris), Echoes, Archon | New; part of FrontierBoss's transitions |
+| **Hold** | A capped hold with break-out, ally free and a grace window | Mossback (vines), Consort (swallow) | Exile Core's rooted effect |
+| **ForceField + cover ray** | Directional or radial push with crouch, lee and per-entity factors, plus a block ray that tests cover from a source | Orrery (wind), Hollow Star (Draw), Thrummother (Fan), Choir (pane shelter) | The Orrery's built gusts |
 | **FallingStar** | A star projectile with a landing circle, flight time fixed at launch, and a crater | Dragon, Consort, Hollow Star, Echoes, Archon, Starfall craters | New (`StarShardEntity` in the Dragon plan) |
 | **BossShot** | A boss's own projectile (Ian, 2026-12-03: "every boss that fires projectiles needs its own projectiles"): a model of its own from the boss's palette, turned along its flight, a looping `flight` clip, more than one look by `look_<n>` bones | Every boss that throws something (a FallingStar is one too) | Landed 2026-12-03 (#2065): `boss/BossShot`, `client/BossShotRenderer`, `tools/textures/shot_rig.py`; the Regent's `molten_glob`, the Matriarch's `matriarch_glob` and `matriarch_shard` |
 | **Model kit** | GlowLayer, `Keys` event numbers from 70, a shown-part mask, ring-segment builder | Ring, Orrery, Choir, Escapement, Tyrant, Archon, all models | `TollingRingModel` (`bellShown`, hoop) and `Keys.java` on the art branch |
@@ -330,7 +340,7 @@ out. A boss's fight lands with its finisher row and a `finisher().free()` where 
    flood-fill telegraph). Add the side bosses (Ooze Regent, Thrummother) once Ian gives them rows.
 6. **The vanilla reworks**, starting with a spike on the Dragon's mixin and access-transformer route, because it
    decides how the Warden and Wither are hooked too. Then the Warden, Wither and Dragon (FallingStar arrives here).
-7. **Act 9:** the Loom, Walker and Abbot, then the Consort if it gets a row.
+7. **Act 9:** the Sapper Leviathan, the Crane Foreman and the Iron Harrier, then the Consort if it gets a row.
 8. **The Reaches, one per release**, as the design doc plans, then the Hollow Star, the
    Echoes and the Archon.
 
@@ -414,19 +424,16 @@ planning pass left them follow.
 - Gleam gel clashes with Deeper and Darker's item: rename ours (star glaze), rename theirs in the pack lang, or drop theirs (not recommended).
 - Core: the Prism is the core (plan), or a separate Act 9 core plus the Prism.
 
-**13 Siege Loom**
-- Material: engine bronze wire binding with Interlaced, settling C8 (recommended), fold it into aluminium with a new loomwire, or loot only.
-- Loom Core opens: suit pressure weave and the airlock (recommended), heat-shield cloth, or the Stellar Cannon's rigging.
-- Walls: real woven-wire blocks (recommended; about 2,000 block changes a fight), or collision entities.
+**13 Sapper Leviathan**
+- The Mossback tie: the First and Last Heresy, named in both bestiary pages (plan), or unrelated.
+- The Pilot: still found in this hangar's crew room (plan), or moved to another hangar.
 
-**14 Cannon Walker**
-- Material: gunmetal armor with Mantlet (plan), merge it into nethersteel (C8) and move Mantlet, or engine bronze carries Mantlet.
-- Counter-battery: players bring their own Create Big Cannons (plan), pits come with a cannon, or none.
+**14 Crane Foreman**
+- The work order needs a titanium alloy sheet (plan), or motes and nethersteel only.
 
-**15 Drill Abbot**
-- Recurrence: stamp a one-floor Delving House, turn the ground around it to spoil, or walk the group to the hangar.
-- Hull damage outside a stall: 25% (stalling is the fight), or 50%.
-- The Descent: the whole deck falls (plan), or a 2-block rim ledge stays.
+**15 Iron Harrier**
+- Its material slot: none, its engine's Resonant motes instead (plan; engine bronze was cut, C8), or aluminium
+  airframe sheet once the ladder gives it a source.
 
 **16 Escapement**
 - Banking in a lock: x1.25 capped at 2% (plan), x1.0, or no damage.
@@ -463,7 +470,7 @@ planning pass left them follow.
 - Length: 8 to 10 minutes, 3 phases (plan), or Hollow Star length with 4 phases.
 - Put-back: position and health both ways (plan), position only, or health only upward.
 
-**25 Concord Engine**
+**25 Concord Engine** (to be re-planned for the new trio, #2074; these questions are the old plan's)
 - Where it sits: an optional Act 9 capstone, open once all three engines have fallen, that gates nothing (plan), the real rung 9 boss with the three as its first wave, or a Recurrence or Afterlight encounter only.
 - What it opens: nothing beyond its drops (plan), or a CelesTech or Act 10 Reach shortcut.
 - The name: *The Concord Engine, Threefold Colossus* (plan), or Ian's own.

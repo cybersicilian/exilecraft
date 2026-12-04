@@ -665,6 +665,13 @@ default on 2026-11-30 (rule 10); the options and the details are in that file's 
     tops. Default applied: (a). Prometheum is non-locality (portal frame, top backpack and drawer upgrade).
 16. **War-engine metals (C8).** Options: (a) fold them; (b) three loot-only Tinkers rows. Default applied: (a). Drill
     carbide is tungsten's form, gunmetal nethersteel, engine bronze cut.
+    **The engines replaced (Ian, 2026-12-03, by cards).** "The three mechanical bosses feel shit" and "I would
+    also like a leviathan worm boss in there": a new trio from scratch; the worm takes the Siege Loom's place and is
+    an armoured living worm; he ticked all three concepts, the **Sapper Leviathan** (make it overreach), the **Crane
+    Foreman** (knot its booms) and the **Iron Harrier** (make it stall); the Concord Engine (his ask that the three
+    combine) is re-planned for them later (#2074). This call still holds for their drops: the Leviathan's carbide
+    teeth are tungsten's form, the Foreman's booms nethersteel, and the Harrier gives Resonant motes, no metal.
+    Plans `docs/bosses/13` to `15`; fights #563.
 17. **Verbs still missing (C9).** Defaults applied: ironwood keeps Deciduous (Rooted would repeat the Heavy prefab's
     Immovable, gear 10); diamond precise cuts; mercury the quick finish (needs a source, #1083); ender slime
     Enderdodging; titanium rocket exhaust, iridium alloy stellar containment, helium star cores. Options for each:

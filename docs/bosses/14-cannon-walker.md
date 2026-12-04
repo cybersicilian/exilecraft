@@ -1,5 +1,7 @@
 # The Cannon Walker
 
+> **Superseded (2026-12-03).** Ian found the old Act 9 trio flat and, by his cards, replaced it with a new one: this rung is now the Crane Foreman, [14-crane-foreman.md](14-crane-foreman.md). This plan and its model stay only until the Concord Engine is re-planned (#2074) and the old assets are retired (see the README roster).
+
 **Rung / act / level band:** rung 9 (second wave), Act 9, monster level 82 (band 75 to 85). **Fight:** 4 minutes
 target (3 to 5), 2 phases (3 in Dissonant). **Status:** new (#563); model, skin and clips built (GeckoLib,
 2026-12-03), no fight code yet.

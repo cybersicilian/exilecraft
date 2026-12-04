@@ -27,13 +27,13 @@ or adds a row in the same shape.
 | 7 | The Wither | **Ashen Collector** | none (vanilla) | Brands a debt on you and collects it |
 | 8 | The Ender Dragon | **Unbridled Sovereign** | none (vanilla) | Slipped the Seal harness you haul it back into |
 | 9 *side* | The Gleam Consort | **Jilted Bride** | none | Veiled; went looking for the Regent and keeps you instead |
-| 9 | The Siege Loom | **Woven Doom** | none | Weaves its attacks off a punched card |
-| 9 | The Cannon Walker | **Striding Battery** | none | A gun deck on heron legs |
-| 9 | The Drill Abbot | **Penitent Auger** | none | A monk with a drill (auger, augur) |
-| 9 *side* | The Concord Engine | **Threefold Colossus** | none | The three hangar engines coupled into one |
+| 9 | The Sapper Leviathan | **Last Heresy** | none | The order's last living engine, answering the Mossback's *First Heresy* |
+| 9 | The Crane Foreman | **Grasping Taskmaster** | none | Five arms, and it drives home whatever it chalks |
+| 9 | The Iron Harrier | **Stooping Terror** | none | A falconer's ornithopter that dives on what it is shown |
+| 9 *side* | The Concord Engine | **Threefold Colossus** | none | The three hangar engines coupled into one (to be re-planned for the new trio, #2074) |
 | 9 *side* | Vohr Ym Terat | **Harlequin of Charon's Court** (Ian) | none | Her title; the bar's name is the bare name |
 | 10 Reach | The Escapement | **Stolen Hour** | none | Locks time and keeps the moment |
-| 10 Reach | The Crucible Wyrm | **Incandescent Leviathan** | none | 44 blocks of white-hot kiln glass |
+| 10 Reach | The Crucible Wyrm | **Incandescent Serpent** | none | 44 blocks of white-hot kiln glass |
 | 10 Reach | The Arc Tyrant | **Crowned Thunder** | none | Crowned conductor of the strike |
 | 10 Reach | The Prism Choir | **Blinding Hymn** | none | Sings beams of light |
 | 10 | The Hollow Star | **Starving Sun** | none | A dark star that pulls the stars in |
