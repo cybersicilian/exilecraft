@@ -7291,6 +7291,14 @@ falls to applied) and finds the clashes. By default:
 5. The clashes left between two mods' recipes (furniture pouffes and Handcrafted sheets, Hearth & Timber boards and
    Macaw's plank paths, Create Casing shafts and Hearth & Timber beams, ...) are listed in `known_conflicts` against
    their issue (#2231); `regen.sh --check` fails on any new one.
+6. **#2231, first pass**: Handcrafted's sheets are three carpets (the thin cloth; three wool stays the pouffe and
+   the sleeping bag); Macaw's plank paths are two slabs side by side (one slab stays the Hearth & Timber board);
+   Create Casing's wooden shafts are stripped log, andesite alloy, stripped log (two stripped logs stay the beam);
+   Macaw's louvered shutters are three slabs with a stick beside the middle one (three slabs stay Quark's vertical
+   slab); the monstrous tire takes a full ring of rubber, the AP shell a steel tip set in lead. Cut: Quark's easy sticks (two
+   logs are the grapevine stem), Farm & Charm's cooked beef from minced beef (it cooks to the patty), vanilla's red
+   dye from a rose bush (it gives Candlelight's roses). Replacements are `exile_core:dedupe/<ns>/<path>` recipes,
+   the originals in `duplicates.json`'s `remove`.
 
 ## MineTorio's map screen folds into the atlas (2026-12-04)
 

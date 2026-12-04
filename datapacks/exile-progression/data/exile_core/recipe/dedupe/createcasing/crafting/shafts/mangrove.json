@@ -1,0 +1,21 @@
+{
+  "_comment": "#2231: replaces createcasing:crafting/shafts/mangrove, which took the same items as another mod's recipe.",
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "L",
+    "A",
+    "L"
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:stripped_mangrove_log"
+    },
+    "A": {
+      "item": "create:andesite_alloy"
+    }
+  },
+  "result": {
+    "count": 8,
+    "id": "createcasing:mangrove_shaft"
+  }
+}
