@@ -41,7 +41,7 @@ def extend(L: Layout, V) -> None:
         L.add("z_" + z)
     for name, n in (("o_lemma", len(V.english)), ("o_form", len(FORMS)), ("o_agr", len(AGR)), ("o_aux", len(AUX)),
                     ("o_prep", len(V.preps)), ("o_dslot", L.n("slot")), ("anchor", P), ("sub", len(SLOTS_EN)), ("key", len(KEYS_EN)),
-                    ("rank_oh", P), ("rank_e", P), ("outpos", P)):
+                    ("rank_oh", P), ("rank_e", P), ("outpos", P), ("o_src", P)):
         L.add(name, n)
 
 
@@ -258,4 +258,5 @@ def decoder(L: Layout):
     for f in FIELDS:
         h.route(f, f)
     h.route("bos", "o_end")
+    h.route("pos_oh", "o_src")  # which source word it says: a complement clause goes in after its main clause's
     return h.build()

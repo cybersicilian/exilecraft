@@ -10,7 +10,9 @@ spec is compiled into a transformer whose every weight is written by hand (weigh
   python3 tools/conlang/conlang.py back brennic.txt "Rex struo hall."    back into English (back/reverse.py)
   python3 tools/conlang/conlang.py back brennic.txt "Rex str* h_ll."     masked: _ one letter, * any (mask.py)
   python3 tools/conlang/conlang.py urun [FILE ...]                       parity with the Urun rule translator
-A spec may be a .txt vocabulary list, a .csv (english,word,pos) or a .json spec; "urun" names Urun's tongue file."""
+  python3 tools/conlang/conlang.py pack brennic.txt brennic.conlang [--font F]   the language in one file (bundle.py)
+A spec may be a .txt vocabulary list, a .csv (english,word,pos), a .json spec or a .conlang bundle (whose stored
+weights translate, back and check then run); "urun" names Urun's tongue file."""
 from __future__ import annotations
 
 import argparse
@@ -60,6 +62,9 @@ The king built the hall. => Rex struo-ed hall.
 
 
 def load(arg: str) -> Spec:
+    if arg.endswith(".conlang") or (arg.endswith(".txt") and "# dialect_of:" in Path(arg).read_text(encoding="utf-8")):
+        from bundle import load_spec  # a bundle's spec, or a dialect resolved against its base bundle
+        return load_spec(arg)
     if arg == "urun":
         from urun_adapter import urun_spec
         return urun_spec()
@@ -76,8 +81,20 @@ def cmd_ask(s: Spec, text: str) -> None:
     print("\nAnswer as list lines (english = word, or # key: value for grammar) and add them to the list.")
 
 
-def cmd_check(s: Spec) -> int:
-    model, V = compile_spec(s)
+def built(arg: str, which: str, s: Spec):
+    """A .conlang bundle runs its stored weights; anything else is compiled from its spec."""
+    if arg.endswith(".conlang"):
+        from bundle import Bundle
+        b = Bundle.open(Path(arg))
+        return b.forward() if which == "forward" else b.back()
+    if which == "forward":
+        return compile_spec(s)
+    from reverse import compile_reverse
+    return compile_reverse(s)
+
+
+def cmd_check(s: Spec, net=None) -> int:
+    model, V = net or compile_spec(s)
     same, bar = 0, Bar("checking", len(s.examples))
     for ex in s.examples:
         got = translate(model, V, ex["en"])
@@ -116,11 +133,12 @@ def cmd_urun(files: list[str]) -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["new", "ask", "translate", "back", "check", "save", "urun", "spec"])
+    ap.add_argument("cmd", choices=["new", "ask", "translate", "back", "check", "save", "urun", "spec", "pack"])
     ap.add_argument("args", nargs="*")
     ap.add_argument("-g", "--gloss", action="store_true")
     ap.add_argument("--explain", action="store_true")
     ap.add_argument("--text", default="", help="for ask: list the words this text needs")
+    ap.add_argument("--font", type=Path, action="append", default=[], help="for pack: a font file or folder")
     a = ap.parse_intermixed_args()
     if a.cmd == "urun":
         return cmd_urun(a.args)
@@ -137,7 +155,15 @@ def main() -> int:
     if a.cmd == "ask":
         cmd_ask(s, a.text or " ".join(a.args[1:]))
     elif a.cmd == "check":
-        return cmd_check(s)
+        return cmd_check(s, built(a.args[0], "forward", s))
+    elif a.cmd == "pack":  # the language in one .conlang file: spec, both translators' weights, font (bundle.py)
+        from bundle import load_with_provenance, pack
+        s, prov = load_with_provenance(a.args[0])
+        out = Path(a.args[1]).with_suffix(".conlang")
+        m = pack(s, out, a.font, True, None, prov)
+        c = m["checks"]
+        print(f"wrote {out} ({out.stat().st_size:,} bytes): examples {c['forward_exact']}/{c['examples']} exact, "
+              f"{c['round_trips']}/{c['examples']} round trips")
     elif a.cmd == "spec":
         print(json.dumps(s.to_json(), indent=1, ensure_ascii=False))
     elif a.cmd == "save":
@@ -148,20 +174,20 @@ def main() -> int:
               f"sha256 {weights_hash(model)}")
     elif a.cmd == "back":  # the other direction, written by the back/ package (imported here: it imports load)
         sys.path.insert(0, str(HERE / "back"))
-        from reverse import compile_reverse, english
+        from reverse import english
         import mask
         masked = any(mask.is_masked(w) for t in a.args[1:] for w in t.split())
         if masked:  # the unknown root joins the language so a hidden root still reads, and the forward net checks
             s = mask.with_placeholder(s)
             fwd, FV = compile_spec(s)
-        model, V = compile_reverse(s)
+        model, V = built("" if masked else a.args[0], "back", s)
         for t in a.args[1:]:
             if any(mask.is_masked(w) for w in t.split()):
                 print(mask.report(mask.partial(english, model, V, t, lambda e: translate(fwd, FV, e))))
             else:
                 print(english(model, V, t))
     elif a.cmd == "translate":
-        model, V = compile_spec(s)
+        model, V = built(a.args[0], "forward", s)
         for t in a.args[1:]:
             if a.explain:
                 print("\n".join(explain(model, V, t)))

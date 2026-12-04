@@ -75,6 +75,12 @@ them is in the weights.
   - puts fixed names and unknown words into slots;
   - keeps a word's readings together when the language spells two roots the same way (Urun "marut" is great-ACC
     or chestnut-ACC), so the network can pick by context.
+- **Complement clauses** ("the king said that the queen slept"). `clauses.py` finds each one from the
+  language's complementizer (Sarn *+ke* on the clause's last word, Lirenna *ke+* on its first) and the spec's
+  `complement` place: a clause marked at its end starts at its subject, the last bare noun phrase before the mark,
+  so "king [queen [he slept ke] knew ke] said" nests. The network reads each clause on its own, and the English
+  says the complement after its main clause's words with "that" in front. The decoder also says which source word
+  each English word comes from, which is how it knows where the main clause ends.
 - **Speller.** It spells the English: irregular forms, plurals, "does" or "do", "was" or "were".
 
 The network has seven parts:
@@ -105,8 +111,9 @@ Pass means the round trip is exact.
 | Tazhri `[examples]` | 10/10 | practice |
 | Vessan `[examples]` ("the" an ending, "a" a word; SVOX) | 8/8 | practice |
 | Ostrak `[examples]` ("the" a word last in its phrase, carrying the case; no "a") | 3/3 | practice |
-| Lirenna `[examples]` (two genders; adjectives, determiners and articles agree) | 9/9 | practice |
+| Lirenna `[examples]` (two genders; adjectives, determiners and articles agree; *ke+* complements) | 11/11 | practice |
 | Varr `[examples]` (verb agreement, dropped subject pronouns, SXOV) | 12/12 | practice |
+| Sarn `[examples]` (complement clauses inside a verb-last main clause, closed by *ke*; two deep) | 8/8 | practice |
 | Osvtest `[examples]` (OSXV, head-final, tense and negation prefixes, base-8 numbers joined with "-") | 18/18 | practice: four misses fixed on 2026-12-04: stacked prefixes; hyphen-joined numbers; a pronoun recipient said as "gave her the gold"; and "hezesha", which spells both he-zesha (planted) and hezes-ha (build-LOC), now reads as the one whose endings fit the root (case on a noun, tense on a verb), the same on every run |
 | Urun `tools/urun/wsp/cases/practice*.txt` | 32/35 | practice |
 | Urun `tools/urun/tests/fixtures.json` | 20/22 | practice |
@@ -127,7 +134,7 @@ the round trip can't tell "the oak" from "an oak".
 
 These are tracked in [#2158](https://github.com/cybersicilian/exilecraft/issues/2158).
 
-- **That-clauses and reported speech**, participle phrases ("bells not yet cast", "left the cant uncut"),
+- **Reported speech without a complementizer**, participle phrases ("bells not yet cast", "left the cant uncut"),
   infinitives, and "Here lies X, …" with apposition.
 - **"There is a grave under the oak"**: a subject after a place in a verbless clause.
 - **A name as an owner without a genitive ending** (Urun "Einhar ruk", Einhar's oak).

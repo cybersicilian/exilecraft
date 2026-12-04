@@ -47,6 +47,8 @@ class Src:
     case: str = "none"
     definite: str = "none"
     person: str = "none"                              # the subject's person on a finite word (Varr dar-ek-im)
+    cfirst: bool = False                              # first or last word of a complement clause: the language
+    clast: bool = False                               # marks it (Sarn "+ke": "neta ke", slept-THAT)
     kind: set[str] = field(default_factory=set)       # bos close comma qmark qword cop cop_past cop_fut mod ...
     slot: int = -1
     english: str = ""                                 # a slot's English (a name, a figure, a coined word's lemma)
@@ -262,22 +264,34 @@ def _sentence(r: Reader, sent: str, held: list[str], P: int, slots: int) -> list
         else:
             items.append((raw[i], "", 0))
             i += 1
-    words_: list[tuple[str, str, int, list[str]]] = []
+    words_: list[tuple[str, str, int, list[str], set[str]]] = []
     pending: list[str] = []
+    cm = g.get("complement", {}).get("mark", "")
+    cword = cm.strip("+").lower() if cm.startswith("+") or cm.endswith("+") else ""
+    cpending: set[str] = set()
     for text, kind, v in items:
         low = text.lower()
+        if not kind and cword and low == cword and (low not in r.roots or (cm.startswith("+") and words_ and
+                                                     _after_verb(r, words_[-1][0].lower(), words_[-1][3]))):
+            # the complementizer as a word of its own; where the lexicon has the word too (Urun "ya"), only right
+            # after a verb, where a clause that ends in its verb ends
+            if cm.endswith("+"):
+                cpending.add("cfirst")
+            elif words_:
+                words_[-1][4].add("clast")
+            continue
         if not kind and low in r.particles and low not in r.roots and low != q.get("word"):
             if r.particles[low] == "before":
                 pending.append(low)
             elif words_:
                 words_[-1][3].append(low)
             continue
-        words_.append((text, kind, v, pending))
-        pending = []
+        words_.append((text, kind, v, pending, cpending))
+        pending, cpending = [], set()
     toks = [Src("", kind={"bos"})]
     nslot = 0
-    for k, (text, kind, v, parts) in enumerate(words_):
-        t = Src(text)
+    for k, (text, kind, v, parts, cflags) in enumerate(words_):
+        t = Src(text, cfirst="cfirst" in cflags, clast="clast" in cflags)
         low = text.lower()
         if kind:
             t.kind |= {kind, "slot"} | ({"one"} if v == 1 else set())
@@ -296,6 +310,7 @@ def _sentence(r: Reader, sent: str, held: list[str], P: int, slots: int) -> list
             t.kind.add("qword")
         else:
             a = r.analyse(low, tuple(parts))
+            low, a = _complement_affix(r, t, low, parts, a)
             if a:
                 t.root = a[0][0]
                 t.neg, t.pl, t.deriv, t.tense, t.case, t.definite = a[1:7]
@@ -340,18 +355,53 @@ def _sentence(r: Reader, sent: str, held: list[str], P: int, slots: int) -> list
         toks.append(t)
     if not toks[-1].kind & {"close"}:
         toks.append(Src(".", root=".", kind={"close", "synth"}))
-    finite = next((x for x in toks if x.person != "none"), None)
-    if g.get("pro_drop") and finite:  # the subject the ending names; the network says it only if none is said
-        lemma = DROPPED.get(finite.person, DROPPED.get(finite.person.split(".")[0], "they"))
-        drop = Src("\u2205", root="\u0002" + finite.person, lemmas={"pron": lemma}, kind={"psubj"})
-        drop.kind |= {"plpron"} if lemma in PLURAL_PRON else {"p1s"} if lemma == "i" else set()
-        at = 2 if len(toks) > 1 and "qword" in toks[1].kind else 1
-        toks.insert(at, drop)
     if len(toks) > P:
         raise ValueError(f"sentence longer than {P - 1} words: {sent!r}")
     if nslot > slots:
         raise ValueError(f"more than {slots} names, figures and unknown words: {sent!r}")
     return toks
+
+
+def _after_verb(r: Reader, low: str, parts: list[str]) -> bool:
+    a = r.analyse(low, tuple(parts))
+    if not a:
+        return False
+    readings = {k for root in a[0] for k in r.roots[root]}
+    return a[4] != "none" or a[9] != "none" or any(k == "verb" or k.startswith("cop_") or k == "mod" for k in readings)
+
+
+def _complement_affix(r: Reader, t: Src, low: str, parts: list[str], a: tuple | None) -> tuple[str, tuple | None]:
+    """A complementizer said as an ending (-x on a clause's last word, x- on its first): strip it when the rest
+    reads as a word and the language's speller, given the mark, spells it back."""
+    cm = r.spec.g.get("complement", {}).get("mark", "")
+    if not cm or cm.startswith("+") or cm.endswith("+"):
+        return low, a
+    last, m = cm.startswith("-"), cm.strip("-").lower()
+    rest = low[:-len(m)] if last and low.endswith(m) else low[len(m):] if not last and low.startswith(m) else ""
+    b = r.analyse(rest, tuple(parts)) if rest else None
+    if not b:
+        return low, a
+    neg, pl, deriv, tense, case, definite, gender, agree, person = b[1:]
+    kw = {k: v for k, v in (("definite", definite), ("gender", gender), ("person", person)) if v != "none"}
+    spelt = W.inflect(r.spec, b[0][0], neg=neg, pl=pl, deriv=deriv, tense=tense, case=case, gloss="", agree=agree,
+                      **kw, **({"clast": True} if last else {"cfirst": True}))
+    if any(w.lower() == low for w, _ in spelt) and (a is None or _cost(b[1:]) < _cost(a[1:])):
+        t.clast, t.cfirst = (True, False) if last else (False, True)
+        return rest, b
+    return low, a
+
+
+def add_dropped(r: Reader, toks: list[Src]) -> list[Src]:
+    """In a pro-drop language, a silent subject holding the pronoun the clause's finite word names; the network
+    says it only when the clause says no subject of its own."""
+    finite = next((x for x in toks if x.person != "none"), None)
+    if not r.spec.g.get("pro_drop") or not finite:
+        return toks
+    lemma = DROPPED.get(finite.person, DROPPED.get(finite.person.split(".")[0], "they"))
+    drop = Src("\u2205", root="\u0002" + finite.person, lemmas={"pron": lemma}, kind={"psubj"})
+    drop.kind |= {"plpron"} if lemma in PLURAL_PRON else {"p1s"} if lemma == "i" else set()
+    at = 2 if len(toks) > 1 and "qword" in toks[1].kind else 1
+    return toks[:at] + [drop] + toks[at:]
 
 
 SMALL = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",

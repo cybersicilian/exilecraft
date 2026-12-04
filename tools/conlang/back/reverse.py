@@ -22,7 +22,8 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent), str(HERE.parent / "adapters")]
-from analyse import Reader, sentences  # noqa: E402
+from analyse import Reader, Src, add_dropped, sentences  # noqa: E402
+from clauses import spans, top  # noqa: E402
 from conlang import load  # noqa: E402
 from decide import FIELDS, block_e, decoder, extend, rank  # noqa: E402
 from english_out import AGR, AUX, FORMS, Out, render, spell  # noqa: E402
@@ -92,35 +93,65 @@ def compile_reverse(s: Spec) -> tuple[Model, RVocab]:
 
 
 def run(model: Model, V: RVocab, text: str, trace: dict | None = None) -> list[tuple[str, str]]:
-    """Conlang text to (English words, the source word they came from) pairs, one per said word."""
-    L, out = model.L, []
+    """Conlang text to English, one (sentence, "") pair per sentence."""
+    out = []
     for toks in sentences(V.reader, text, P, SLOTS):
-        enc = model.encode(embed(L, V, toks), trace)
-        q = np.zeros((P, L.d), DT)
-        q[:, L.i("one")] = 1
-        for t in range(P):
-            q[t, L.i("outpos", t)] = 1
-        o = model.decode(enc, q, trace)
-        words: list[tuple[str, str]] = []
-        for t in range(P):
-            f = {k: o[t, L[k]] for k in FIELDS + ("o_end",)}
-            if f["o_end"][0] > 0.5:
-                break
-            pick = lambda v, names: names[int(np.argmax(v))] if v.max() > 0.5 else names[0]  # noqa: E731
-            slot = int(np.argmax(f["slot"])) if f["slot"].max() > 0.5 else -1
-            src = next((x for x in toks if x.slot == slot), None) if slot >= 0 else None
-            lemma = src.english if src else pick(f["o_lemma"], V.english) if f["o_lemma"].max() > 0.5 else "?"
-            w = Out(lemma, pick(f["o_form"], FORMS), pick(f["o_agr"], AGR), pick(f["o_aux"], AUX),
-                    f["o_not"][0] > 0.5, pick(f["o_prep"], V.preps), f["o_art"][0] > 0.5, f["o_negafter"][0] > 0.5,
-                    f["o_copafter"][0] > 0.5, f["o_comma"][0] > 0.5, indef=f["o_indef"][0] > 0.5)
-            if f["o_dslot"].max() > 0.5:
-                d = next((x for x in toks if x.slot == int(np.argmax(f["o_dslot"]))), None)
-                w.after = str(d.value) if d and d.value is not None else (d.english if d else "")
-            if src and ("name" in src.kind or "num" in src.kind or "ord" in src.kind):
-                w.form = "base"
-            words.append((" ".join(spell(w)), src.text if src else ""))
+        words = _clause(model, V, toks, spans(V.spec, toks), trace)
         out += [(render([w for w, _ in words]), "")] if words else []
     return out
+
+
+def _clause(model: Model, V: RVocab, row: list[Src], found: list[tuple[int, int]], trace: dict | None):
+    """A clause's English with its complement clauses in place: the network reads the clause without them, and
+    each is said after the last of its main clause's words ahead of the next comma, conjunction or full stop, with
+    "that" in front (and a comma after it when a conjunction follows)."""
+    outer = top(found)
+    held = {i for a, b in outer for i in range(a, b + 1)}
+    words = _decode(model, V, add_dropped(V.reader, [t for i, t in enumerate(row) if i not in held]), trace)
+    at = {id(t): i for i, t in enumerate(row)}
+    for a, b in sorted(outer, reverse=True):
+        inner = [(x - a + 1, y - a + 1) for x, y in found if a <= x and y <= b and (x, y) != (a, b)]
+        sub = [Src("", kind={"bos"})] + row[a:b + 1] + [Src(".", root=".", kind={"close", "synth"})]
+        comp = [w for w in _clause(model, V, sub, inner, None) if w[1] is not sub[-1]]
+        stop = next((j for j in range(b + 1, len(row)) if row[j].kind & {"comma", "close"} or
+                     "conj" in row[j].lemmas), len(row))
+        ins = 1 + max((k for k, (_, src) in enumerate(words) if src is not None and at.get(id(src), -1) < stop),
+                      default=-1)
+        tail = [(",", None)] if stop < len(row) and "conj" in row[stop].lemmas and "comma" not in row[stop].kind \
+            else []
+        words[ins:ins] = [("that", None)] + comp + tail
+    return words
+
+
+def _decode(model: Model, V: RVocab, toks: list[Src], trace: dict | None) -> list[tuple[str, Src | None]]:
+    """One clause row through the network: (English words, the source token they say) per said word."""
+    L = model.L
+    enc = model.encode(embed(L, V, toks), trace)
+    q = np.zeros((P, L.d), DT)
+    q[:, L.i("one")] = 1
+    for t in range(P):
+        q[t, L.i("outpos", t)] = 1
+    o = model.decode(enc, q, trace)
+    words: list[tuple[str, Src | None]] = []
+    for t in range(P):
+        f = {k: o[t, L[k]] for k in FIELDS + ("o_end", "o_src")}
+        if f["o_end"][0] > 0.5:
+            break
+        pick = lambda v, names: names[int(np.argmax(v))] if v.max() > 0.5 else names[0]  # noqa: E731
+        slot = int(np.argmax(f["slot"])) if f["slot"].max() > 0.5 else -1
+        src = next((x for x in toks if x.slot == slot), None) if slot >= 0 else None
+        lemma = src.english if src else pick(f["o_lemma"], V.english) if f["o_lemma"].max() > 0.5 else "?"
+        w = Out(lemma, pick(f["o_form"], FORMS), pick(f["o_agr"], AGR), pick(f["o_aux"], AUX),
+                f["o_not"][0] > 0.5, pick(f["o_prep"], V.preps), f["o_art"][0] > 0.5, f["o_negafter"][0] > 0.5,
+                f["o_copafter"][0] > 0.5, f["o_comma"][0] > 0.5, indef=f["o_indef"][0] > 0.5)
+        if f["o_dslot"].max() > 0.5:
+            d = next((x for x in toks if x.slot == int(np.argmax(f["o_dslot"]))), None)
+            w.after = str(d.value) if d and d.value is not None else (d.english if d else "")
+        if src and ("name" in src.kind or "num" in src.kind or "ord" in src.kind):
+            w.form = "base"
+        said = toks[int(np.argmax(f["o_src"]))] if f["o_src"].max() > 0.5 else None
+        words.append((" ".join(spell(w)), said))
+    return words
 
 
 def english(model: Model, V: RVocab, text: str) -> str:
@@ -129,7 +160,7 @@ def english(model: Model, V: RVocab, text: str) -> str:
 
 def explain(model: Model, V: RVocab, text: str) -> list[str]:
     trace: dict = {}
-    toks = sentences(V.reader, text, P, SLOTS)[0]
+    toks = add_dropped(V.reader, sentences(V.reader, text, P, SLOTS)[0])
     run(model, V, text, trace)
     names = ["<s>"] + [t.text for t in toks[1:]]
     lines = []
