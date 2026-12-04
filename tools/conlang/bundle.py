@@ -277,7 +277,8 @@ class Bundle:
             sc = sec.score(self.lang.copy(), self.spec.extra.get(kind), [])
             if sc.get("examples") is not None:
                 out.append(f"{kind}: examples {sc['forward_exact']}/{sc['examples']} exact, "
-                           f"{sc['round_trips']}/{sc['examples']} round trips"
+                           + (f"{sc['back_english']}/{sc['examples']} back to English, " if "back_english" in sc else "")
+                           + f"{sc['round_trips']}/{sc['examples']} round trips"
                            + (f"; structure {sc['structure_exact']}/{sc['structure']}" if sc.get("structure") else ""))
         out += [f"note: {n}" for n in self.notes]
         return out

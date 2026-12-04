@@ -101,17 +101,25 @@ def built(arg: str, which: str, s: Spec):
 
 
 def cmd_check(s: Spec, net=None) -> int:
+    from reverse import english
+    from sections.translator import network, same_english
     model, V = net or compile_spec(s)
-    same, bar = 0, Bar("checking", len(s.examples))
+    rev, RV = network(s, "back")
+    same = back = 0
+    bar = Bar("checking", len(s.examples))
     for ex in s.examples:
         got = translate(model, V, ex["en"])
         bar.step(ex["en"][:40])
         same += got == ex["out"]
+        said = english(rev, RV, got)
+        back += same_english(said, ex["en"])
         bar.say(("ok   " if got == ex["out"] else "DIFF ") + ex["en"] + ("" if got == ex["out"] else
-              f"\n     want: {ex['out']}\n     net:  {got}\n     gloss: {translate(model, V, ex['en'], True)}"))
+              f"\n     want: {ex['out']}\n     net:  {got}\n     gloss: {translate(model, V, ex['en'], True)}")
+                + ("" if same_english(said, ex["en"]) else f"\n     back: {said}"))
     bar.close()
     print(f"{same}/{len(s.examples)} examples")
-    return 0 if same == len(s.examples) else 1
+    print(f"{back}/{len(s.examples)} back to English")
+    return 0 if same == len(s.examples) else 1  # the back count is reported, not (yet) required
 
 
 def cmd_urun(files: list[str]) -> int:
@@ -176,6 +184,8 @@ def main() -> int:
     ap.add_argument("--script", action="store_true",
                     help="translate: also print the line in the language's script; back: the text is in the script")
     ap.add_argument("--png", type=Path, default=None, help="for translate: draw the line in the script to this PNG")
+    ap.add_argument("--speaker", default="", help="for translate: who speaks (a class in the culture), for the register")
+    ap.add_argument("--listener", default="", help="for translate: who is spoken to")
     a = ap.parse_intermixed_args()
     if a.cmd == "urun":
         return cmd_urun(a.args)
@@ -261,6 +271,10 @@ def main() -> int:
                 t = written.module.read(s, t)
             if any(mask.is_masked(w) for w in t.split()):
                 print(mask.report(mask.partial(english, model, V, t, lambda e: translate(fwd, FV, e))))
+            elif "culture" in s.extra:  # the culture reads sayings and says which register the line is in
+                import speak
+                en, level = speak.read(s, t)
+                print(en + (f"   (register: {level})" if level else ""))
             else:
                 print(english(model, V, t))
     elif a.cmd == "translate":
@@ -268,10 +282,17 @@ def main() -> int:
         for t in a.args[1:]:
             if a.explain:
                 print("\n".join(explain(model, V, t)))
-            out = translate(model, V, t)
-            print(out)
-            if a.gloss:
-                print(translate(model, V, t, True))
+            if a.speaker or a.listener:  # the register the culture picks for this pair (speak.py)
+                import speak
+                out, level = speak.say(s, t, a.speaker, a.listener)
+                print(out + (f"   (register: {level})" if level else ""))
+                if a.gloss:
+                    print(speak.say(s, t, a.speaker, a.listener, True)[0])
+            else:
+                out = translate(model, V, t)
+                print(out)
+                if a.gloss:
+                    print(translate(model, V, t, True))
             written = sections.get("script") if a.script or a.png else None
             if written:
                 print(written.module.spell(s, out))

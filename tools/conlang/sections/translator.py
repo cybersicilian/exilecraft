@@ -98,8 +98,16 @@ def describe(obj: Weights) -> str:
                      for w, v in obj.layout.items())
 
 
+def same_english(a: str, b: str) -> bool:
+    """Two English lines the same, case and punctuation aside."""
+    import re
+    norm = lambda x: " ".join(re.sub(r"[^\w\s']", " ", x.lower()).split())  # noqa: E731
+    return norm(a) == norm(b)
+
+
 def score(lang, obj: Weights, lines: list[str]) -> dict:
-    """The spec's examples: forward exact, and the round trip English -> language -> English -> language; the same
+    """The spec's examples: forward exact, the language read back to the same English (back_english), and the
+    round trip English -> language -> English -> language; the same
     round trip on any further English lines; and the [structure] mock-ups as structure.py scores them."""
     from reverse import english
     from translator import translate
@@ -110,12 +118,13 @@ def score(lang, obj: Weights, lines: list[str]) -> dict:
     def trip(en: str) -> tuple[str, bool]:
         x = translate(fwd, FV, en)
         return x, translate(fwd, FV, english(rev, RV, x)) == x
-    exact = trips = 0
+    exact = trips = back = 0
     for ex in s.examples:
         x, ok = trip(ex["en"])
         exact += x == ex.get("out", x)
         trips += ok
-    out = {"examples": len(s.examples), "forward_exact": exact, "round_trips": trips}
+        back += same_english(english(rev, RV, x), ex["en"])
+    out = {"examples": len(s.examples), "forward_exact": exact, "back_english": back, "round_trips": trips}
     if lines:
         out |= {"lines": len(lines), "line_round_trips": sum(trip(en)[1] for en in lines)}
     if s.structure:
