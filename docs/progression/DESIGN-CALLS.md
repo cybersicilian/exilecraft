@@ -7264,3 +7264,30 @@ did both: it laid the stick to whittle only with a knife in the other hand, and 
 2. **Plain use** of a stick on the top of a solid block plants a stick post, once the block itself has had its say,
    so a chest still opens and a stump still takes the stick (Exile Core `storage/StockpileEvents`, phase
    `ITEM_AFTER_BLOCK`).
+
+## Duplicate and clashing grid recipes (2026-12-04)
+
+Ian: "Go through and identify duplicate crafting recipes and remedy", and "Polymorph won't work unfortunately because
+of how we've reworked the crafting system": our stations pick the recipe themselves, so two recipes that take the
+same items leave one item unmakeable. `tools/progression/check_duplicate_recipes.py` reads the live recipe set (jars,
+our data over them, failed conditions and recipe rules dropped, Almost Unified's rewrite and the station each recipe
+falls to applied) and finds the clashes. By default:
+
+1. **The most specific match wins** (`StationAssignments.pick`, both the stations and your own grid). A station's own
+   recipe still beats one it can also do; then the recipe whose ingredients accept the fewest items; then the id.
+   Vanilla took the first match in the recipe manager's order, so a narrow recipe (acacia logs to an acacia beam)
+   lost at random to a broad one (any log). Now the narrow one wins on its own items and the broad one makes from
+   the rest. This alone settled 233 of the 331 clashes.
+2. **A duplicate goes** (the same items make the same item): kept is our own recipe, then the item's own mod's, then
+   vanilla's, then another mod's; our rewrite of a mod's recipe (what a merge left) goes first. **A subsumed recipe
+   goes** when another makes the same item from those items and more. Both are listed, each with the recipe kept, in
+   `exile_core/exile/recipe_rules/duplicates.json` in the progression data pack.
+3. **Our own clashing recipes take a distinct shape**: the rod holder is three sticks and string (the splint keeps
+   two); the coffin has slab ends (a ring of planks is the chest); the Artificer's bestiary adds a bone (book, ink
+   and feather is the book and quill); the betrothal ring is four gold nuggets and an amethyst shard (gold and
+   amethyst is Iron's divine pearl).
+4. **Mod bugs are fixed in place**: Rocketnautics' three regolith slabs used the stairs pattern (now a row of three,
+   six slabs); Mystical Agriculture's mirrored flower-essence pairs are `cucumber:shaped_no_mirror`.
+5. The clashes left between two mods' recipes (furniture pouffes and Handcrafted sheets, Hearth & Timber boards and
+   Macaw's plank paths, Create Casing shafts and Hearth & Timber beams, ...) are listed in `known_conflicts` against
+   their issue (#2231); `regen.sh --check` fails on any new one.

@@ -397,17 +397,13 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
         return new Layout(CraftingInput.of(w, h, list), cellOf);
     }
 
-    /** The recipe the layout makes here: the stump's own recipes first, then the ones your own grid could do. */
+    /** The recipe the layout makes here: the stump's own recipes first, then the ones your own grid could do; of
+     *  those, the most specific (StationAssignments.pick). */
     @Nullable
     RecipeHolder<CraftingRecipe> match(@Nullable Layout layout) {
         if (layout == null || level == null) return null;
-        RecipeHolder<CraftingRecipe> fallback = null;
-        for (RecipeHolder<CraftingRecipe> h : level.getRecipeManager().getRecipesFor(RecipeType.CRAFTING, layout.input(), level)) {
-            if (!StationAssignments.INSTANCE.allows(station(), h, level.registryAccess())) continue;
-            if (StationAssignments.INSTANCE.owns(station(), h, level.registryAccess())) return h;
-            if (fallback == null) fallback = h;
-        }
-        return fallback;
+        return StationAssignments.INSTANCE.pick(station(),
+                level.getRecipeManager().getRecipesFor(RecipeType.CRAFTING, layout.input(), level), level.registryAccess());
     }
 
     /**
