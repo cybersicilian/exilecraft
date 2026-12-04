@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-03 19:04 MST, by local-agent-mode-eng-journal: Ian rejected the Act 9 Siege Loom, Cannon Walker and Drill Abbot as samey arena chores and, by cards, replaced them with a new trio planned in docs/bosses/13-15: the Sapper Leviathan (an armoured living worm; make it ov… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-03 19:07 MST, by local-agent-mode-eng-journal: Late delta: the Splinter Matriarch's finisher, Spun Up, is wired (4c1eccef). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -253,6 +253,7 @@ Older backlog (8 GB and performance, Lantern, pruning, Wake Hall, factory and po
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-03 19:07 MST** · local-agent-mode-eng-journal · `h-fa1a05` — Late delta: the Splinter Matriarch's finisher, Spun Up, is wired (4c1eccef). **Next:** #2090 first: find why bosses never tick in the current frontier GameTest run. **Late for:** `h-ad4655`. **Issues:** opened #2090.
 - **2026-12-03 19:04 MST** · local-agent-mode-eng-journal · `h-c8d80f` — Ian rejected the Act 9 Siege Loom, Cannon Walker and Drill Abbot as samey arena chores and, by cards, replaced them with a new trio planned in docs/bosses/13-15: the Sapper Leviathan (an armoured living worm; make it overreach, its ring-plates part only at fu… **Next:** #2079 model, skin and choreograph the three on GeckoLib (one material, silhouette and movement each; geo_preview --frames before calling done) and retire the old rigs; #2080 rename the data ids (sieg… **Issues:** opened #2079, #2080; closed #2075.
 - **2026-12-03 18:41 MST** · local-agent-mode-eng-journal · `h-8d142c` — Boss trials (5d57b6c7; compiled, not played): `/exile trial on` makes an operator immortal (deaths cancelled, counted, undone; limb damage, hunger and finishers stay real) and records their boss fights. **Next:** #2077 (Ian): play one built boss with /exile trial on and hand the fight file to the assistant; file the gaps. **Issues:** opened #2076, #2077.
 - **2026-12-03 18:31 MST** · local-agent-mode-eng-journal · `h-4105e4` — The Slag Regent stands on its feet (ae8db54a, #2066). **Next:** #1966: see the Regent's walk, blows, kneels and death in a client beside the summons (feet planted, maul at the slam, the death's bow). **Issues:** closed #2066.
