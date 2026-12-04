@@ -4,6 +4,7 @@
 
 Moved out of HANDOFF.md's Triage on 2026-11-29 (size limit); HANDOFF.md keeps the next handful. Each line is also in Open work.
 
+- Agents (one game slot): [#1963](https://github.com/cybersicilian/exilecraft/issues/1963) small: `/locate structure exile_wilderness:stellar_cannon` in a new world and walk the Cannon and the Vigil by the issue's list; done when there are no gaps and the screenshots are on the issue. (moved from HANDOFF.md Triage 2026-12-03, size limit)
 - Agents: [#452](https://github.com/cybersicilian/exilecraft/issues/452) small (client): first look at townsfolk and merchants in a world with a village (conversion, day and beds, guards, merchant circuits and trades); done when every box on the issue is ticked or split off.
 - Agents: [#425](https://github.com/cybersicilian/exilecraft/issues/425) small: the full-manifest client crashes entering any world (Immersive Portals 6.0.7 vs Sodium 0.8.13); blocks every client check below. Done when a full-manifest client enters a singleplayer world and the roster row says which way it went.
 - Agents: [#443](https://github.com/cybersicilian/exilecraft/issues/443) medium (client): finish the 8 GB memory budget (fresh-terrain flight, an e4mc host with friends, a client on a server); done when `docs/memory-budget.md` has all three rows with 2 GB free or a lever applied.
