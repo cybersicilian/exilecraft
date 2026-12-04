@@ -1,0 +1,11 @@
+{
+  "input": {
+    "tag": "c:storage_blocks/steel"
+  },
+  "mana": 27000,
+  "output": {
+    "count": 1,
+    "id": "botania:manasteel_block"
+  },
+  "type": "botania:mana_infusion"
+}

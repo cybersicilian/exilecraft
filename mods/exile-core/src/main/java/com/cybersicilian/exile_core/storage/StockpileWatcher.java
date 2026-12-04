@@ -14,6 +14,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -121,7 +123,7 @@ public final class StockpileWatcher {
             if (!data.replace(area, now)) return area;
             if (h < area.height()) {
                 int left = Stockpiles.orphaned(columns, area.height(), h);
-                if (left > 0) tell(level, now, Component.translatable("exile_core.stockpile.shrunk", h, left));
+                if (left > 0) creak(level, now);   // the piles above the new ceiling tumble off; the tally slate shows the new height
             }
         }
 
@@ -142,10 +144,8 @@ public final class StockpileWatcher {
         return now;
     }
 
-    private static void tell(ServerLevel level, Stockpiles.Area a, Component msg) {
+    private static void creak(ServerLevel level, Stockpiles.Area a) {
         double cx = (a.minX() + a.maxX() + 1) / 2.0, cz = (a.minZ() + a.maxZ() + 1) / 2.0;
-        for (ServerPlayer p : level.players()) {
-            if (p.distanceToSqr(cx, a.y(), cz) <= TELL_RADIUS * TELL_RADIUS) p.displayClientMessage(msg, true);
-        }
+        level.playSound(null, cx, a.y() + 1, cz, SoundEvents.SCAFFOLDING_BREAK, SoundSource.BLOCKS, 0.8f, 0.8f);
     }
 }

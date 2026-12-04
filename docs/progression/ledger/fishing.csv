@@ -1,0 +1,160 @@
+mod,item,name,kind,act,gate,station,skill,level,change,mechanism,replaced_by,notes
+tide,mechanic:tide_fishing,Tide fishing,mechanic,0,"Any rod that casts Tide's hook (Tide's rods until #349), in water, lava or the void",,fishing,1,keep,fork,,"The pack's one fishing engine (Tide 2.1.1 fork, mods/tide, #322): catch tables by biome, depth, weather, time and moon; the minigame. Every catch pays Fishing XP (Exile Core skills/Fishing.java)"
+tide,tide:arapaima,Arapaima,item,0,"Fishing 1, any water Tide's data puts it in",,fishing,1,keep,none,,Tide freshwater fish; river water (no tag); food row in foods/tide.json
+tide,tide:black_crappie,Black Crappie,item,0,"Fishing 1, any water Tide's data puts it in",,fishing,1,keep,none,,Tide freshwater fish; river water (no tag); food row in foods/tide.json
+tide,tide:blossom_bass,Blossom Bass,item,0,"Fishing 1, any water Tide's data puts it in",,fishing,1,keep,none,,Tide freshwater fish; river water (no tag); food row in foods/tide.json
+tide,tide:bluegill,Bluegill,item,0,"Fishing 1, any water Tide's data puts it in",,fishing,1,keep,none,,Tide freshwater fish; river water (no tag); food row in foods/tide.json
+tide,tide:brook_trout,Brook Trout,item,0,"Fishing 1, any water Tide's data puts it in",,fishing,1,keep,none,,Tide freshwater fish; river water (no tag); food row in foods/tide.json
+tide,tide:bull_shark,Bull Shark,item,0,"Fishing 1, any water Tide's data puts it in",,fishing,1,keep,none,,Tide freshwater fish; river water (no tag); food row in foods/tide.json
+tide,tide:carp,Carp,item,0,"Fishing 1, any water Tide's data puts it in",,fishing,1,keep,none,,Tide freshwater fish; river water (no tag); food row in foods/tide.json
+tide,tide:catfish,Catfish,item,10,Fishing 75 (night and storm species),,fishing,75,gate,fork,,Tide freshwater fish; water night_storm (exile_core:fishing/night_storm); food row in foods/tide.json
+tide,tide:frostbite_flounder,Frostbite Flounder,item,0,"Fishing 1, any water Tide's data puts it in",,fishing,1,keep,none,,Tide freshwater fish; river water (no tag); food row in foods/tide.json
+tide,tide:guppy,Guppy,item,0,"Fishing 1, any water Tide's data puts it in",,fishing,1,keep,none,,Tide freshwater fish; river water (no tag); food row in foods/tide.json
+tide,tide:largemouth_bass,Largemouth Bass,item,0,"Fishing 1, any water Tide's data puts it in",,fishing,1,keep,none,,Tide freshwater fish; river water (no tag); food row in foods/tide.json
+tide,tide:mirage_catfish,Mirage Catfish,item,10,Fishing 75 (night and storm species),,fishing,75,gate,fork,,Tide freshwater fish; water night_storm (exile_core:fishing/night_storm); food row in foods/tide.json
+tide,tide:mooneye,Mooneye,item,0,"Fishing 1, any water Tide's data puts it in",,fishing,1,keep,none,,Tide freshwater fish; river water (no tag); food row in foods/tide.json
+tide,tide:pike,Pike,item,0,"Fishing 1, any water Tide's data puts it in",,fishing,1,keep,none,,Tide freshwater fish; river water (no tag); food row in foods/tide.json
+tide,tide:rainbow_trout,Rainbow Trout,item,0,"Fishing 1, any water Tide's data puts it in",,fishing,1,keep,none,,Tide freshwater fish; river water (no tag); food row in foods/tide.json
+tide,tide:sand_tiger_shark,Sand Tiger Shark,item,0,"Fishing 1, any water Tide's data puts it in",,fishing,1,keep,none,,Tide freshwater fish; river water (no tag); food row in foods/tide.json
+tide,tide:slimy_salmon,Slimy Salmon,item,0,"Fishing 1, any water Tide's data puts it in",,fishing,1,keep,none,,Tide freshwater fish; river water (no tag); food row in foods/tide.json
+tide,tide:smallmouth_bass,Smallmouth Bass,item,0,"Fishing 1, any water Tide's data puts it in",,fishing,1,keep,none,,Tide freshwater fish; river water (no tag); food row in foods/tide.json
+tide,tide:sturgeon,Sturgeon,item,0,"Fishing 1, any water Tide's data puts it in",,fishing,1,keep,none,,Tide freshwater fish; river water (no tag); food row in foods/tide.json
+tide,tide:walleye,Walleye,item,0,"Fishing 1, any water Tide's data puts it in",,fishing,1,keep,none,,Tide freshwater fish; river water (no tag); food row in foods/tide.json
+tide,tide:white_crappie,White Crappie,item,0,"Fishing 1, any water Tide's data puts it in",,fishing,1,keep,none,,Tide freshwater fish; river water (no tag); food row in foods/tide.json
+tide,tide:yellow_perch,Yellow Perch,item,0,"Fishing 1, any water Tide's data puts it in",,fishing,1,keep,none,,Tide freshwater fish; river water (no tag); food row in foods/tide.json
+tide,tide:ash_perch,Ash Perch,item,8,"Fishing 60 (lava fishing, with a lavaproof hook)",,fishing,60,gate,fork,,Tide lava fish; water lava (exile_core:fishing/lava); food row in foods/tide.json
+tide,tide:blazing_swordfish,Blazing Swordfish,item,8,"Fishing 60 (lava fishing, with a lavaproof hook)",,fishing,60,gate,fork,,Tide lava fish; water lava (exile_core:fishing/lava); food row in foods/tide.json
+tide,tide:crimson_fangjaw,Crimson Fangjaw,item,8,"Fishing 60 (lava fishing, with a lavaproof hook)",,fishing,60,gate,fork,,Tide lava fish; water lava (exile_core:fishing/lava); food row in foods/tide.json
+tide,tide:ember_koi,Ember Koi,item,8,"Fishing 60 (lava fishing, with a lavaproof hook)",,fishing,60,gate,fork,,Tide lava fish; water lava (exile_core:fishing/lava); food row in foods/tide.json
+tide,tide:inferno_guppy,Inferno Guppy,item,8,"Fishing 60 (lava fishing, with a lavaproof hook)",,fishing,60,gate,fork,,Tide lava fish; water lava (exile_core:fishing/lava); food row in foods/tide.json
+tide,tide:magma_mackerel,Magma Mackerel,item,8,"Fishing 60 (lava fishing, with a lavaproof hook)",,fishing,60,gate,fork,,Tide lava fish; water lava (exile_core:fishing/lava); food row in foods/tide.json
+tide,tide:obsidian_pike,Obsidian Pike,item,8,"Fishing 60 (lava fishing, with a lavaproof hook)",,fishing,60,gate,fork,,Tide lava fish; water lava (exile_core:fishing/lava); food row in foods/tide.json
+tide,tide:soulscale,Soulscale,item,8,"Fishing 60 (lava fishing, with a lavaproof hook)",,fishing,60,gate,fork,,Tide lava fish; water lava (exile_core:fishing/lava); food row in foods/tide.json
+tide,tide:volcano_tuna,Volcano Tuna,item,8,"Fishing 60 (lava fishing, with a lavaproof hook)",,fishing,60,gate,fork,,Tide lava fish; water lava (exile_core:fishing/lava); food row in foods/tide.json
+tide,tide:warped_guppy,Warped Guppy,item,8,"Fishing 60 (lava fishing, with a lavaproof hook)",,fishing,60,gate,fork,,Tide lava fish; water lava (exile_core:fishing/lava); food row in foods/tide.json
+tide,tide:witherfin,Witherfin,item,8,"Fishing 60 (lava fishing, with a lavaproof hook)",,fishing,60,gate,fork,,Tide lava fish; water lava (exile_core:fishing/lava); food row in foods/tide.json
+tide,tide:anchovy,Anchovy,item,5,Fishing 30 (sea and deep-water fish),,fishing,30,gate,fork,,Tide saltwater fish; water sea (exile_core:fishing/sea); food row in foods/tide.json
+tide,tide:angelfish,Angelfish,item,5,Fishing 30 (sea and deep-water fish),,fishing,30,gate,fork,,Tide saltwater fish; water sea (exile_core:fishing/sea); food row in foods/tide.json
+tide,tide:aquathorn,Aquathorn,item,5,Fishing 30 (sea and deep-water fish),,fishing,30,gate,fork,,Tide saltwater fish; water sea (exile_core:fishing/sea); food row in foods/tide.json
+tide,tide:coelacanth,Coelacanth,item,11,Fishing 99 (each biome's legendary fish),,fishing,99,gate,fork,,Tide saltwater fish; water legendary (exile_core:fishing/legendary); food row in foods/tide.json
+tide,tide:flounder,Flounder,item,5,Fishing 30 (sea and deep-water fish),,fishing,30,gate,fork,,Tide saltwater fish; water sea (exile_core:fishing/sea); food row in foods/tide.json
+tide,tide:great_white_shark,Great White Shark,item,5,Fishing 30 (sea and deep-water fish),,fishing,30,gate,fork,,Tide saltwater fish; water sea (exile_core:fishing/sea); food row in foods/tide.json
+tide,tide:mackerel,Mackerel,item,5,Fishing 30 (sea and deep-water fish),,fishing,30,gate,fork,,Tide saltwater fish; water sea (exile_core:fishing/sea); food row in foods/tide.json
+tide,tide:mahi_mahi,Mahi-Mahi,item,5,Fishing 30 (sea and deep-water fish),,fishing,30,gate,fork,,Tide saltwater fish; water sea (exile_core:fishing/sea); food row in foods/tide.json
+tide,tide:manta_ray,Manta Ray,item,5,Fishing 30 (sea and deep-water fish),,fishing,30,gate,fork,,Tide saltwater fish; water sea (exile_core:fishing/sea); food row in foods/tide.json
+tide,tide:marstilus,Marstilus,item,10,Fishing 75 (night and storm species),,fishing,75,gate,fork,,Tide saltwater fish; water night_storm (exile_core:fishing/night_storm); food row in foods/tide.json
+tide,tide:neptune_koi,Neptune Koi,item,10,Fishing 75 (night and storm species),,fishing,75,gate,fork,,Tide saltwater fish; water night_storm (exile_core:fishing/night_storm); food row in foods/tide.json
+tide,tide:ocean_perch,Ocean Perch,item,5,Fishing 30 (sea and deep-water fish),,fishing,30,gate,fork,,Tide saltwater fish; water sea (exile_core:fishing/sea); food row in foods/tide.json
+tide,tide:pluto_snail,Pluto Snail,item,10,Fishing 75 (night and storm species),,fishing,75,gate,fork,,Tide saltwater fish; water night_storm (exile_core:fishing/night_storm); food row in foods/tide.json
+tide,tide:red_snapper,Red Snapper,item,5,Fishing 30 (sea and deep-water fish),,fishing,30,gate,fork,,Tide saltwater fish; water sea (exile_core:fishing/sea); food row in foods/tide.json
+tide,tide:sailfish,Sailfish,item,5,Fishing 30 (sea and deep-water fish),,fishing,30,gate,fork,,Tide saltwater fish; water sea (exile_core:fishing/sea); food row in foods/tide.json
+tide,tide:saturn_cuttlefish,Saturn Cuttlefish,item,10,Fishing 75 (night and storm species),,fishing,75,gate,fork,,Tide saltwater fish; water night_storm (exile_core:fishing/night_storm); food row in foods/tide.json
+tide,tide:shooting_starfish,Shooting Starfish,item,11,Fishing 99 (each biome's legendary fish),,fishing,99,gate,fork,,Tide saltwater fish; water legendary (exile_core:fishing/legendary); food row in foods/tide.json
+tide,tide:snook,Snook,item,5,Fishing 30 (sea and deep-water fish),,fishing,30,gate,fork,,Tide saltwater fish; water sea (exile_core:fishing/sea); food row in foods/tide.json
+tide,tide:spore_stalker,Spore Stalker,item,5,Fishing 30 (sea and deep-water fish),,fishing,30,gate,fork,,Tide saltwater fish; water sea (exile_core:fishing/sea); food row in foods/tide.json
+tide,tide:sun_emblem,Sun Emblem,item,10,Fishing 75 (night and storm species),,fishing,75,gate,fork,,Tide saltwater fish; water night_storm (exile_core:fishing/night_storm); food row in foods/tide.json
+tide,tide:swordfish,Swordfish,item,5,Fishing 30 (sea and deep-water fish),,fishing,30,gate,fork,,Tide saltwater fish; water sea (exile_core:fishing/sea); food row in foods/tide.json
+tide,tide:tuna,Tuna,item,5,Fishing 30 (sea and deep-water fish),,fishing,30,gate,fork,,Tide saltwater fish; water sea (exile_core:fishing/sea); food row in foods/tide.json
+tide,tide:uranias_pisces,Urania's Pisces,item,10,Fishing 75 (night and storm species),,fishing,75,gate,fork,,Tide saltwater fish; water night_storm (exile_core:fishing/night_storm); food row in foods/tide.json
+tide,tide:abyss_angler,Abyss Angler,item,5,Fishing 30 (sea and deep-water fish),,fishing,30,gate,fork,,Tide underground fish; water sea (exile_core:fishing/sea); food row in foods/tide.json
+tide,tide:anglerfish,Angler Fish,item,5,Fishing 30 (sea and deep-water fish),,fishing,30,gate,fork,,Tide underground fish; water sea (exile_core:fishing/sea); food row in foods/tide.json
+tide,tide:bedrock_tetra,Bedrock Tetra,item,5,Fishing 30 (sea and deep-water fish),,fishing,30,gate,fork,,Tide underground fish; water sea (exile_core:fishing/sea); food row in foods/tide.json
+tide,tide:cave_crawler,Cave Crawler,item,5,Fishing 30 (sea and deep-water fish),,fishing,30,gate,fork,,Tide underground fish; water sea (exile_core:fishing/sea); food row in foods/tide.json
+tide,tide:cave_eel,Cave Eel,item,5,Fishing 30 (sea and deep-water fish),,fishing,30,gate,fork,,Tide underground fish; water sea (exile_core:fishing/sea); food row in foods/tide.json
+tide,tide:chasm_eel,Chasm Eel,item,5,Fishing 30 (sea and deep-water fish),,fishing,30,gate,fork,,Tide underground fish; water sea (exile_core:fishing/sea); food row in foods/tide.json
+tide,tide:crystal_shrimp,Crystal Shrimp,item,5,Fishing 30 (sea and deep-water fish),,fishing,30,gate,fork,,Tide underground fish; water sea (exile_core:fishing/sea); food row in foods/tide.json
+tide,tide:crystalline_carp,Crystalline Carp,item,5,Fishing 30 (sea and deep-water fish),,fishing,30,gate,fork,,Tide underground fish; water sea (exile_core:fishing/sea); food row in foods/tide.json
+tide,tide:deep_grouper,Deep Grouper,item,5,Fishing 30 (sea and deep-water fish),,fishing,30,gate,fork,,Tide underground fish; water sea (exile_core:fishing/sea); food row in foods/tide.json
+tide,tide:devils_hole_pupfish,Devils Hole Pupfish,item,11,Fishing 99 (each biome's legendary fish),,fishing,99,gate,fork,,Tide underground fish; water legendary (exile_core:fishing/legendary); food row in foods/tide.json
+tide,tide:dripstone_darter,Dripstone Darter,item,5,Fishing 30 (sea and deep-water fish),,fishing,30,gate,fork,,Tide underground fish; water sea (exile_core:fishing/sea); food row in foods/tide.json
+tide,tide:echo_snapper,Echo Snapper,item,5,Fishing 30 (sea and deep-water fish),,fishing,30,gate,fork,,Tide underground fish; water sea (exile_core:fishing/sea); food row in foods/tide.json
+tide,tide:gilded_minnow,Gilded Minnow,item,5,Fishing 30 (sea and deep-water fish),,fishing,30,gate,fork,,Tide underground fish; water sea (exile_core:fishing/sea); food row in foods/tide.json
+tide,tide:glowfish,Glowfish,item,5,Fishing 30 (sea and deep-water fish),,fishing,30,gate,fork,,Tide underground fish; water sea (exile_core:fishing/sea); food row in foods/tide.json
+tide,tide:iron_tetra,Iron Tetra,item,5,Fishing 30 (sea and deep-water fish),,fishing,30,gate,fork,,Tide underground fish; water sea (exile_core:fishing/sea); food row in foods/tide.json
+tide,tide:lapis_lanternfish,Lapis Lanternfish,item,5,Fishing 30 (sea and deep-water fish),,fishing,30,gate,fork,,Tide underground fish; water sea (exile_core:fishing/sea); food row in foods/tide.json
+tide,tide:luminescent_jellyfish,Luminescent Jellyfish,item,5,Fishing 30 (sea and deep-water fish),,fishing,30,gate,fork,,Tide underground fish; water sea (exile_core:fishing/sea); food row in foods/tide.json
+tide,tide:midas_fish,Midas Fish,item,11,Fishing 99 (each biome's legendary fish),,fishing,99,gate,fork,,Tide underground fish; water legendary (exile_core:fishing/legendary); food row in foods/tide.json
+tide,tide:shadow_snapper,Shadow Snapper,item,5,Fishing 30 (sea and deep-water fish),,fishing,30,gate,fork,,Tide underground fish; water sea (exile_core:fishing/sea); food row in foods/tide.json
+tide,tide:windbass,Windbass,item,5,Fishing 30 (sea and deep-water fish),,fishing,30,gate,fork,,Tide underground fish; water sea (exile_core:fishing/sea); food row in foods/tide.json
+tide,tide:alpha_fish,Alpha Fish,item,11,Fishing 99 (each biome's legendary fish),,fishing,99,gate,fork,,Tide void fish; water legendary (exile_core:fishing/legendary); food row in foods/tide.json
+tide,tide:amber_rockfish,Amber Rockfish,item,11,"Fishing 90 with the Abyssal node, a void hook, the End",,fishing,90,gate,fork,,Tide void fish; water void (exile_core:fishing/void); food row in foods/tide.json
+tide,tide:bedrock_bug,Bedrock Bug,item,11,"Fishing 90 with the Abyssal node, a void hook, the End",,fishing,90,gate,fork,,Tide void fish; water void (exile_core:fishing/void); food row in foods/tide.json
+tide,tide:blue_neonfish,Blue Neonfish,item,11,"Fishing 90 with the Abyssal node, a void hook, the End",,fishing,90,gate,fork,,Tide void fish; water void (exile_core:fishing/void); food row in foods/tide.json
+tide,tide:chorus_cod,Chorus Cod,item,11,"Fishing 90 with the Abyssal node, a void hook, the End",,fishing,90,gate,fork,,Tide void fish; water void (exile_core:fishing/void); food row in foods/tide.json
+tide,tide:darkness_eater,Darkness Eater,item,11,"Fishing 90 with the Abyssal node, a void hook, the End",,fishing,90,gate,fork,,Tide void fish; water void (exile_core:fishing/void); food row in foods/tide.json
+tide,tide:deep_blue,Deep Blue,item,11,"Fishing 90 with the Abyssal node, a void hook, the End",,fishing,90,gate,fork,,Tide void fish; water void (exile_core:fishing/void); food row in foods/tide.json
+tide,tide:dragon_fish,Dragon Fish,item,11,Fishing 99 (each biome's legendary fish),,fishing,99,gate,fork,,Tide void fish; water legendary (exile_core:fishing/legendary); food row in foods/tide.json
+tide,tide:dutchman_sock,Flying Dutchman's Sock,item,11,"Fishing 90 with the Abyssal node, a void hook, the End",,fishing,90,gate,fork,,Tide void fish; water void (exile_core:fishing/void); food row in foods/tide.json
+tide,tide:elytrout,Elytrout,item,11,"Fishing 90 with the Abyssal node, a void hook, the End",,fishing,90,gate,fork,,Tide void fish; water void (exile_core:fishing/void); food row in foods/tide.json
+tide,tide:ender_glider,Ender Glider,item,11,"Fishing 90 with the Abyssal node, a void hook, the End",,fishing,90,gate,fork,,Tide void fish; water void (exile_core:fishing/void); food row in foods/tide.json
+tide,tide:enderfin,Enderfin,item,11,"Fishing 90 with the Abyssal node, a void hook, the End",,fishing,90,gate,fork,,Tide void fish; water void (exile_core:fishing/void); food row in foods/tide.json
+tide,tide:endergazer,Endergazer,item,11,"Fishing 90 with the Abyssal node, a void hook, the End",,fishing,90,gate,fork,,Tide void fish; water void (exile_core:fishing/void); food row in foods/tide.json
+tide,tide:incandescent_larva,Incandescent Larva,item,11,"Fishing 90 with the Abyssal node, a void hook, the End",,fishing,90,gate,fork,,Tide void fish; water void (exile_core:fishing/void); food row in foods/tide.json
+tide,tide:judgment_fish,Judgment Fish,item,11,"Fishing 90 with the Abyssal node, a void hook, the End",,fishing,90,gate,fork,,Tide void fish; water void (exile_core:fishing/void); food row in foods/tide.json
+tide,tide:mantyvern,Mantyvern,item,11,"Fishing 90 with the Abyssal node, a void hook, the End",,fishing,90,gate,fork,,Tide void fish; water void (exile_core:fishing/void); food row in foods/tide.json
+tide,tide:nephrosilu,Nephrosilu,item,11,"Fishing 90 with the Abyssal node, a void hook, the End",,fishing,90,gate,fork,,Tide void fish; water void (exile_core:fishing/void); food row in foods/tide.json
+tide,tide:pale_clubfish,Pale Clubfish,item,11,"Fishing 90 with the Abyssal node, a void hook, the End",,fishing,90,gate,fork,,Tide void fish; water void (exile_core:fishing/void); food row in foods/tide.json
+tide,tide:pentapus,Pentapus,item,11,"Fishing 90 with the Abyssal node, a void hook, the End",,fishing,90,gate,fork,,Tide void fish; water void (exile_core:fishing/void); food row in foods/tide.json
+tide,tide:red_40,Red 40,item,11,"Fishing 90 with the Abyssal node, a void hook, the End",,fishing,90,gate,fork,,Tide void fish; water void (exile_core:fishing/void); food row in foods/tide.json
+tide,tide:shadow_shark,Shadow Shark,item,11,"Fishing 90 with the Abyssal node, a void hook, the End",,fishing,90,gate,fork,,Tide void fish; water void (exile_core:fishing/void); food row in foods/tide.json
+tide,tide:sleepy_carp,Sleepy Carp,item,11,"Fishing 90 with the Abyssal node, a void hook, the End",,fishing,90,gate,fork,,Tide void fish; water void (exile_core:fishing/void); food row in foods/tide.json
+tide,tide:snatcher_squid,Snatcher Squid,item,11,"Fishing 90 with the Abyssal node, a void hook, the End",,fishing,90,gate,fork,,Tide void fish; water void (exile_core:fishing/void); food row in foods/tide.json
+tide,tide:vengeance,Vengeance,item,11,"Fishing 90 with the Abyssal node, a void hook, the End",,fishing,90,gate,fork,,Tide void fish; water void (exile_core:fishing/void); food row in foods/tide.json
+tide,tide:violet_carp,Violet Carp,item,11,"Fishing 90 with the Abyssal node, a void hook, the End",,fishing,90,gate,fork,,Tide void fish; water void (exile_core:fishing/void); food row in foods/tide.json
+tide,tide:voidseeker,Voidseeker,item,11,Fishing 99 (each biome's legendary fish),,fishing,99,gate,fork,,Tide void fish; water legendary (exile_core:fishing/legendary); food row in foods/tide.json
+tide,tide:*_bucket,Fish buckets,item,0,A water bucket and a live fish (Tide's bucketable fish),,,,keep,none,,Act of the fish inside; water and lava sources are finite
+tide,tide:*_spawn_egg,Fish spawn eggs,item,0,Creative only,,,,hide,datapack,,
+tide,mob:tide:*,Tide fish,mob,0,Spawn by biome (Tide's spawn configs),,,,keep,none,,Same waters as the catches; killing one is not a catch and pays no Fishing XP
+tide,tide:*_fishing_rod,Tide fishing rods,item,0,"Tide's recipes and loot (wooden to netherite, crystal, echo, midas, blazing, prismarine, honeycomb, sunflower, village)",,,,keep,none,,"Interim: the only rods that cast Tide's hook until the Tinkers rod does (#349), then cut, replaced by tconstruct:fishing_rod. overrideVanillaRod makes minecraft:fishing_rod Tide's basic rod; its recipe stays cut (gear)"
+tide,tide:angling_table,Angling Table,block,0,Planks and string at the carpentry bench (Tide's recipe),,,,keep,none,,"Interim: fits hooks, lines and bobbers to Tide's rods; cut with them (#349)"
+tide,tide:fishing_hook,Fishing Hook,item,0,Iron nugget,,,,hook,fork,,Hook: changes which fish bite. Becomes a Tinkers rod part (#349)
+tide,tide:permafrost_hook,Permafrost Hook,item,1,Ice (cold water),,,,hook,fork,,Hook: changes which fish bite. Becomes a Tinkers rod part (#349)
+tide,tide:lavaproof_hook,Lavaproof Hook,item,4,Nether materials,,,,hook,fork,,Hook: changes which fish bite. Becomes a Tinkers rod part (#349)
+tide,tide:fiery_hook,Fiery Hook,item,4,Blaze heat,,,,hook,fork,,Hook: changes which fish bite. Becomes a Tinkers rod part (#349)
+tide,tide:twilight_hook,Twilight Hook,item,4,Twilight Forest materials,,,,hook,fork,,Hook: changes which fish bite. Becomes a Tinkers rod part (#349)
+tide,tide:void_hook,Hook of the Depths,item,8,End materials,,,,hook,fork,,Hook: changes which fish bite. Becomes a Tinkers rod part (#349)
+tide,tide:fishing_line,Fishing Line,item,0,Tide's recipe,,,,hook,fork,,Line: changes the minigame. Becomes a Tinkers rod part (#349)
+tide,tide:copper_line,Copper Line,item,0,Tide's recipe,,,,hook,fork,,Line: changes the minigame. Becomes a Tinkers rod part (#349)
+tide,tide:iron_line,Iron Line,item,1,Tide's recipe,,,,hook,fork,,Line: changes the minigame. Becomes a Tinkers rod part (#349)
+tide,tide:golden_line,Golden Line,item,1,Tide's recipe,,,,hook,fork,,Line: changes the minigame. Becomes a Tinkers rod part (#349)
+tide,tide:diamond_line,Diamond Line,item,5,Tide's recipe,,,,hook,fork,,Line: changes the minigame. Becomes a Tinkers rod part (#349)
+tide,tide:*_bobber,Bobbers,item,0,Tide's recipes (dyes and trims),,,,keep,none,,Cosmetic; move onto the Tinkers rod with #349
+tide,tide:bait,Bait,item,0,Tide's recipe,,fishing,1,keep,none,,Fishing 15 moves bait to Create mixers (#353)
+tide,tide:lucky_bait,Lucky Bait,item,1,Tide's recipe,,fishing,,keep,none,,#353
+tide,tide:magnetic_bait,Magnetic Bait,item,1,Tide's recipe,,fishing,,keep,none,,#353
+tide,tide:abyss_bait,Abyss Bait,item,8,Tide's recipe,,fishing,,keep,none,,From the pale clubfish (void)
+tide,tide:incandescent_bait,Incandescent Bait,item,8,Tide's recipe,,fishing,,keep,none,,From the incandescent larva (void)
+tide,tide:wooden_crate,Wooden Crate,block,0,Pulled up in water,,fishing,,keep,none,,A crate pays Fishing XP; its loot is #354
+tide,tide:obsidian_crate,Obsidian Crate,block,4,Pulled up in lava (Fishing 60),,fishing,,keep,none,,A crate pays Fishing XP; its loot is #354
+tide,tide:purpur_crate,Purpur Crate,block,8,Pulled up in the void (Abyssal),,fishing,,keep,none,,A crate pays Fishing XP; its loot is #354
+tide,tide:fishing_journal,Fishing Journal,item,-,"Not given (giveJournal=false, pack/config/tide/tide_server.json)",,,,cut,config,Ledger Fishing page (#350),A screen: no menus
+tide,tide:fishy_note,Fishy Note,item,-,Not offered: reveals journal entries,,,,cut,datapack,Ledger Fishing page (#350),Recipe fishy_note_from_fish off
+tide,tide:climate_gauge,Climate Gauge,item,1,Tide's recipe,,,,keep,none,,Reads the conditions fish bite in; no screen
+tide,tide:depth_meter,Depth Meter,item,1,Tide's recipe,,,,keep,none,,Reads the conditions fish bite in; no screen
+tide,tide:fish_finder,Fish Finder,item,1,Tide's recipe,,,,keep,none,,Reads the conditions fish bite in; no screen
+tide,tide:lunar_calendar,Lunar Calendar,item,1,Tide's recipe,,,,keep,none,,Reads the conditions fish bite in; no screen
+tide,tide:pocket_watch,Pocket Watch,item,1,Tide's recipe,,,,keep,none,,Reads the conditions fish bite in; no screen
+tide,tide:enchanted_pocket_watch,Enchanted Pocket Watch,item,3,Tide's recipe,,,,keep,none,,Reads the conditions fish bite in; no screen
+tide,tide:weather_radio,Weather Radio,item,3,Tide's recipe,,,,keep,none,,Reads the conditions fish bite in; no screen
+tide,tide:small_cooked_fish,Small Cooked Fish,item,0,Any fish of its size over a fire,exile:kitchen,cooking,1,keep,none,,"Food and kitchen rows (foods/tide.json, kitchen_recipes/tide.json)"
+tide,tide:cooked_fish,Cooked Fish,item,0,Any fish of its size over a fire,exile:kitchen,cooking,1,keep,none,,"Food and kitchen rows (foods/tide.json, kitchen_recipes/tide.json)"
+tide,tide:large_cooked_fish,Large Cooked Fish,item,0,Any fish of its size over a fire,exile:kitchen,cooking,1,keep,none,,"Food and kitchen rows (foods/tide.json, kitchen_recipes/tide.json)"
+tide,tide:grilled_tuna,Grilled Tuna,item,0,Any fish of its size over a fire,exile:kitchen,cooking,1,keep,none,,"Food and kitchen rows (foods/tide.json, kitchen_recipes/tide.json)"
+tide,tide:cooked_fish_slice,Cooked Fish Slice,item,0,Any fish of its size over a fire,exile:kitchen,cooking,1,keep,none,,"Food and kitchen rows (foods/tide.json, kitchen_recipes/tide.json)"
+tide,tide:fish_slice,Fish Slice,item,0,Cut from a fish,,,,keep,none,,Food row
+tide,tide:fish_bone,Fish Bone,item,0,Fishing junk,,,,keep,none,,Bone meal
+tide,tide:fish_display,Fish Display,block,0,Tide's recipe,,,,keep,none,,Mounts a catch; the Trophy Mounts node (Fishing 50) makes it count for room value (#353)
+tide,tide:jelly_torch,Jelly Torch,block,0,From a luminescent jellyfish or a sun emblem,,,,keep,none,,Light
+tide,tide:obsidian_fragment,Obsidian Fragment,item,4,Lava fishing junk,,,,keep,none,,Its obsidian recipe is cut (finite early)
+tide,tide:fish_satchel,Fish Satchel,item,-,Not offered,,,,cut,datapack,sophisticatedbackpacks,One portable storage system (backpacks)
+tide,tide:starlight_bow,Starlight Bow,item,-,Not offered,,,,cut,datapack,Tinkers bows (gear family),rule 6: gear is Tinkers
+tide,tide:dragonfin_boots,Dragonfin Boots,item,-,Not offered,,,,cut,datapack,The gear family's armor,rule 6
+tide,recipe:tide:iron_from_tetra,Iron from a fish,recipe,-,Not offered,,,,cut,datapack,The ore chain and mob drops,"Rule 5, finite early: fishing is renewable"
+tide,recipe:tide:gold_from_minnow,Gold from a fish,recipe,-,Not offered,,,,cut,datapack,The ore chain and mob drops,"Rule 5, finite early: fishing is renewable"
+tide,recipe:tide:lapis_from_lanternfish,Lapis from a fish,recipe,-,Not offered,,,,cut,datapack,The ore chain and mob drops,"Rule 5, finite early: fishing is renewable"
+tide,recipe:tide:amethyst_from_shrimp,Amethyst from a fish,recipe,-,Not offered,,,,cut,datapack,The ore chain and mob drops,"Rule 5, finite early: fishing is renewable"
+tide,recipe:tide:eye_from_endergazer,Ender Eye from a fish,recipe,-,Not offered,,,,cut,datapack,The ore chain and mob drops,"Rule 5, finite early: fishing is renewable"
+tide,recipe:tide:pearl_from_enderfin,Ender Pearl from a fish,recipe,-,Not offered,,,,cut,datapack,The ore chain and mob drops,"Rule 5, finite early: fishing is renewable"
+tide,recipe:tide:obsidian_from_fragments,Obsidian from a fish,recipe,-,Not offered,,,,cut,datapack,The ore chain and mob drops,"Rule 5, finite early: fishing is renewable"
+tide,recipe:tide:*_smelting,"Fish smelting, smoking and campfire",recipe,0,"Vanilla cooking, as cod",,,,keep,none,,Also *_smoking and *_campfire_cooking; the kitchen rows are the pack's way
+tide,loot:tide:*,Tide fishing and crate loot,loot,0,Catches,,,,loot,datapack,,Gear and enchanted books to strip (#354)

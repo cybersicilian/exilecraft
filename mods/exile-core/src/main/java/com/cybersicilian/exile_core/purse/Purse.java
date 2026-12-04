@@ -108,6 +108,7 @@ public final class Purse {
 
     public static void init(IEventBus modBus) {
         TYPES.register(modBus);
+        com.cybersicilian.exile_core.shop.Shop.init(modBus); // the shop spends the purse
         modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
                 .playToClient(Sync.TYPE, Sync.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> ClientState.set(msg.copper)))
                 .playToServer(Withdraw.TYPE, Withdraw.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {

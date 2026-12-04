@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.alchemy;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile.rules.alchemy.AlchemyFinish;
 import com.cybersicilian.exile.rules.alchemy.AlchemyPotency;
 import com.cybersicilian.exile.rules.alchemy.AlchemySkill;
@@ -64,7 +65,7 @@ public class BrewItem extends Item {
         switch (kind) {
             case FLASK -> {
                 if (brew.charges() <= 0) {
-                    player.displayClientMessage(Component.translatable("exile_core.alchemy.flask_empty"), true);
+                    if (player instanceof ServerPlayer sp) Cue.no(sp);   // dry: the flask knocks hollow
                     return InteractionResultHolder.fail(stack);
                 }
             }
@@ -78,8 +79,9 @@ public class BrewItem extends Item {
                     int lvl = ExileXp.of(sp).level(Skill.ALCHEMY);
                     int used = AlchemyEffects.data(sp).toleranceUsed(level.getGameTime());
                     if (!AlchemySkill.canDrink(used, lvl, !stats.countsTolerance())) {
-                        sp.displayClientMessage(Component.translatable("exile_core.alchemy.tolerance",
-                                AlchemySkill.tolerance(lvl)), true);
+                        // too much in you already: your stomach turns it away (tolerance lives on the Ledger's Body page)
+                        sp.playNotifySound(SoundEvents.PLAYER_BURP, SoundSource.PLAYERS, 0.5f, 0.6f);
+                        Cue.no(sp);
                         return InteractionResultHolder.fail(stack);
                     }
                 }
@@ -88,7 +90,7 @@ public class BrewItem extends Item {
                 InteractionHand other = hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
                 ItemStack weapon = player.getItemInHand(other);
                 if (!coatable(weapon)) {
-                    player.displayClientMessage(Component.translatable("exile_core.alchemy.coating_needs_weapon"), true);
+                    if (player instanceof ServerPlayer sp) Cue.no(sp);   // a coating goes on a blade held in the other hand
                     return InteractionResultHolder.fail(stack);
                 }
                 if (!level.isClientSide()) {

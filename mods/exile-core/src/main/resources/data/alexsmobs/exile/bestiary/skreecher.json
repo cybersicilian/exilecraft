@@ -1,0 +1,10 @@
+{
+  "entity": "alexsmobs:skreecher",
+  "kind": "monster",
+  "act": 6,
+  "level": 60,
+  "habitat": [
+    "minecraft:deep_dark"
+  ],
+  "drops": "alexsmobs:entities/skreecher"
+}

@@ -78,6 +78,21 @@ dependencies {
     // TerraBlender places the redwood grove. Optional at runtime: the mod checks ModList before touching it.
     compileOnly "com.github.glitchfiend:TerraBlender-neoforge:${terrablender_version}"
     localRuntime "com.github.glitchfiend:TerraBlender-neoforge:${terrablender_version}"
+
+    // Plain JUnit for the logic with no Minecraft types in it (geo/: names, regions, rivers). Gson reads the shipped
+    // voice tables in the tests, as the mod does.
+    testImplementation platform('org.junit:junit-bom:5.11.3')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testImplementation 'com.google.code.gson:gson:2.10.1'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+repositories {
+    mavenCentral()
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
 }
 
 var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {

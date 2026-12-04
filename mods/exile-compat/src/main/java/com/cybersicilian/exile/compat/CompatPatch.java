@@ -18,7 +18,9 @@ public enum CompatPatch {
             Mods.SABLE, Mods.IMMERSIVE_PORTALS),
     /** Sable's stand-up check (no standing up into a ship), re-applied inside Immersive Portals' overwrite (#107). */
     SABLE_PORTAL_STANDUP("SableStandupPortalMixin", "dev.ryanhcode.sable.mixin.player_standup.PlayerMixin",
-            Mods.SABLE, Mods.IMMERSIVE_PORTALS);
+            Mods.SABLE, Mods.IMMERSIVE_PORTALS),
+    /** Sable's physics step skipped in a dimension with nothing to simulate: the idle tick lag of #203. */
+    SABLE_IDLE_PHYSICS("SableIdlePhysicsMixin", null, Mods.SABLE);
 
     private final String mixin;
     private final Optional<String> replaces;

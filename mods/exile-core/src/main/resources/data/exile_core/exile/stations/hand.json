@@ -1,7 +1,8 @@
 {
-  "_note": "Your own grid: the inventory's one cell, and any vanilla crafting menu. It also makes any one-ingredient recipe no station file names. Planks belong to the stump (crafting_stump.json), so a log in your own grid makes a stump.",
+  "_note": "Your own grid: the inventory's grid (1x1, grown to 3x3 by Construction's carpentry perks), and any vanilla crafting menu. It makes the stump's recipes too, the table's (\"also\", Ian 2026-11-29), and any one-ingredient recipe no station file names; later stations (workbench, benches) keep theirs. A recipe named for the hand wins a tie, so a log in your own grid still makes a stump, and planks stay the stump's. Crafting by hand takes time (exile-rules CraftTime).",
   "station": "exile_core:hand",
   "skill": "construction",
   "xp_per_ingredient": 0,
-  "recipes": ["exile_core:crafting_stump/*"]
+  "recipes": ["exile_core:crafting_stump/*"],
+  "also": ["exile_core:crafting_stump"]
 }

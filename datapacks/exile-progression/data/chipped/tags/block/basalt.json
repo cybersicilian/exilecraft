@@ -2,7 +2,6 @@
   "replace": true,
   "values": [
     "basalt",
-    "chipped:basalt_bricks",
     "chipped:basalt_mini_tiles",
     "chipped:basalt_pillar",
     "chipped:basalt_pillar_top",
@@ -11,8 +10,6 @@
     "chipped:blank_basalt_carving",
     "chipped:carved_basalt",
     "chipped:checkered_basalt_tiles",
-    "chipped:cobbled_basalt",
-    "chipped:cracked_basalt_bricks",
     "chipped:cracked_disordered_basalt_bricks",
     "chipped:cracked_flat_basalt_tiles",
     "chipped:creeper_basalt_carving",
@@ -63,6 +60,17 @@
     "chipped:fine_basalt_pillar",
     "chipped:ornate_basalt_pillar",
     "chipped:simple_basalt_pillar",
-    "chipped:massive_basalt_bricks"
+    "chipped:massive_basalt_bricks",
+    "stoneworks:basalt_bricks",
+    "stoneworks:basalt_pavers",
+    "stoneworks:basalt_plates",
+    "stoneworks:basalt_shingles",
+    "stoneworks:basalt_tiles",
+    "stoneworks:chiseled_basalt",
+    "stoneworks:cobbled_basalt",
+    "stoneworks:cracked_basalt_bricks",
+    "stoneworks:cracked_basalt_tiles",
+    "stoneworks:mossy_basalt_bricks",
+    "stoneworks:mossy_cobbled_basalt"
   ]
 }

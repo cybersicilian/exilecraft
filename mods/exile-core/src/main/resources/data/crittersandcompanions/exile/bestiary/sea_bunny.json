@@ -1,0 +1,14 @@
+{
+  "entity": "crittersandcompanions:sea_bunny",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "minecraft:deep_lukewarm_ocean",
+    "minecraft:deep_ocean",
+    "minecraft:lukewarm_ocean",
+    "minecraft:ocean",
+    "minecraft:warm_ocean"
+  ],
+  "lore": "exile_core.bestiary.crittersandcompanions.sea_bunny.lore",
+  "behaviour": "exile_core.bestiary.crittersandcompanions.sea_bunny.behaviour"
+}

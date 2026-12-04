@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.food.kitchen;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile.rules.Kitchen;
 import com.cybersicilian.exile_core.data.ExileXp;
@@ -40,7 +41,7 @@ import net.neoforged.neoforge.items.IItemHandler;
 public final class CooksTableBlockEntity extends BlockEntity implements KeepsState {
     @Nullable private ResourceLocation shown;
     @Nullable private ResourceLocation cooking;
-    private int ticksLeft;
+    private int ticksLeft, ticksTotal;
     private int grade;
     private int cookLevel;
     @Nullable private UUID cook;
@@ -49,13 +50,13 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
 
     // ---- Interaction ---------------------------------------------------------------------------------------
 
-    /** Steps to the next dish this kitchen can make, and shows it on the action bar. */
+    /** Steps to the next dish this kitchen can make, and shows a ghost of it over the table (then what it lacks). */
     void browse(ServerPlayer player) {
         if (busy(player)) return;
         Kitchen.Layout kitchen = KitchenScanner.scan(level, worldPosition);
         List<KitchenRecipes.Recipe> options = makeable(kitchen, Cooking.baseLevel(player));
         if (options.isEmpty()) {
-            player.displayClientMessage(Component.translatable("exile_core.food.kitchen.nothing", kinds(kitchen)), true);
+            Cue.no(player, worldPosition);
             return;
         }
         int at = -1;
@@ -65,10 +66,11 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
         setChanged();
         List<IItemHandler> sources = KitchenScanner.sources(level, kitchen, player);
         boolean ready = take(next, sources, true, rem -> {});
-        double seconds = Kitchen.cookSeconds(next.seconds(), kitchen, ExileFood.CFG);
-        player.displayClientMessage(Component.translatable(ready ? "exile_core.food.kitchen.option_ready" : "exile_core.food.kitchen.option",
-                next.result().getHoverName(), ingredients(next), String.format("%.0f", seconds),
-                (at + 1) % options.size() + 1, options.size()), true);
+        // the dish, and when the larder is short, its ingredients after it in turn
+        List<ItemStack> ghost = new java.util.ArrayList<>();
+        ghost.add(next.result());
+        if (!ready) ghost.addAll(icons(next));
+        Cue.show(player, worldPosition, ghost.toArray(ItemStack[]::new));
     }
 
     /** Cooks the dish shown. */
@@ -82,40 +84,39 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
         Kitchen.Layout kitchen = KitchenScanner.scan(level, worldPosition);
         Kitchen.Verdict v = Kitchen.check(kitchen, r.needs(), r.ring(), Cooking.baseLevel(player));
         if (v == Kitchen.Verdict.MISSING_APPLIANCE) {
-            player.displayClientMessage(Component.translatable("exile_core.food.kitchen.missing",
-                    String.join(", ", Kitchen.missing(kitchen, r.needs()))), true);
+            Cue.no(player, worldPosition);   // this kitchen lacks a station the dish needs
             return;
         }
         if (v == Kitchen.Verdict.RING_TOO_SMALL) {
-            player.displayClientMessage(Component.translatable("exile_core.food.kitchen.ring", r.ring()), true);
+            Cue.no(player, worldPosition);
             return;
         }
         List<IItemHandler> sources = KitchenScanner.sources(level, kitchen, player);
         if (!take(r, sources, true, rem -> {})) {
-            player.displayClientMessage(Component.translatable("exile_core.food.kitchen.short", ingredients(r)), true);
+            Cue.want(player, worldPosition, icons(r).toArray(ItemStack[]::new));
             return;
         }
         if (!ExileXp.of(player).calories().trySpend(r.calories())) {
-            player.displayClientMessage(Component.translatable("exile_core.food.kitchen.hungry"), true);
+            Cue.spent(player);
             return;
         }
         take(r, sources, false, rem -> player.getInventory().placeItemBackInInventory(rem));
         cooking = r.id();
         ticksLeft = (int) Math.ceil(Kitchen.cookSeconds(r.seconds(), kitchen, ExileFood.CFG) * 20);
+        ticksTotal = Math.max(1, ticksLeft);
         grade = Cooking.rollGrade(player);
         cookLevel = Cooking.baseLevel(player);
         cook = player.getUUID();
         setChanged();
         level.playSound(null, worldPosition, SoundEvents.FIRE_AMBIENT, SoundSource.BLOCKS, 0.6f, 1.0f);
-        player.displayClientMessage(Component.translatable("exile_core.food.kitchen.started", r.result().getHoverName(),
-                ticksLeft / 20), true);
     }
 
     private boolean busy(ServerPlayer player) {
         if (cooking == null) return false;
+        // already cooking: the dial runs with the dish in its face
         KitchenRecipes.Recipe r = KitchenRecipes.INSTANCE.get(cooking);
-        Component name = r == null ? Component.literal(cooking.toString()) : r.result().getHoverName();
-        player.displayClientMessage(Component.translatable("exile_core.food.kitchen.cooking", name, Math.max(1, ticksLeft / 20)), true);
+        Cue.glance(player, worldPosition, Cue.Gauge.PROGRESS, 1.0 - ticksLeft / (double) Math.max(1, ticksTotal),
+                r == null ? ItemStack.EMPTY : r.result());
         return true;
     }
 
@@ -133,7 +134,7 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
             ItemStack dish = r.result();
             if (cook != null) {
                 Cooking.dishCooked(cook, dish, level, r.xp(), be.grade, be.cookLevel);
-                cook.displayClientMessage(Component.translatable("exile_core.food.kitchen.done", dish.getHoverName()), true);
+                if (level instanceof ServerLevel sl) Cue.done(sl, pos);
             } else {
                 Cooking.dishCooked(null, dish, level, null);   // the cook left: the dish still comes out, no XP
             }
@@ -190,6 +191,16 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
         return true;
     }
 
+    /** The recipe's ingredients as items, for ghosts. */
+    static List<ItemStack> icons(KitchenRecipes.Recipe r) {
+        List<ItemStack> out = new java.util.ArrayList<>();
+        for (KitchenRecipes.Ingredient ing : r.ingredients()) {
+            ItemStack s = ing.icon().get();
+            if (!s.isEmpty()) out.add(s);
+        }
+        return out;
+    }
+
     static Component ingredients(KitchenRecipes.Recipe r) {
         MutableComponent c = Component.empty();
         for (int i = 0; i < r.ingredients().size(); i++) {
@@ -215,6 +226,7 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
         if (cooking != null) {
             tag.putString("cooking", cooking.toString());
             tag.putInt("ticks", ticksLeft);
+            tag.putInt("total", ticksTotal);
             tag.putInt("grade", grade);
             tag.putInt("cookLevel", cookLevel);
             if (cook != null) tag.putUUID("cook", cook);
@@ -227,6 +239,7 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
         shown = tag.contains("shown") ? ResourceLocation.tryParse(tag.getString("shown")) : null;
         cooking = tag.contains("cooking") ? ResourceLocation.tryParse(tag.getString("cooking")) : null;
         ticksLeft = tag.getInt("ticks");
+        ticksTotal = Math.max(ticksLeft, tag.getInt("total"));
         grade = tag.getInt("grade");
         cookLevel = tag.getInt("cookLevel");
         cook = tag.hasUUID("cook") ? tag.getUUID("cook") : null;

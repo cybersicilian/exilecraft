@@ -1,0 +1,257 @@
+package com.cybersicilian.exile_command.client;
+
+import com.cybersicilian.exile_command.logic.ScreenRect;
+import com.cybersicilian.exile_command.logic.Stance;
+import com.cybersicilian.exile_command.net.CommandNetwork;
+import com.cybersicilian.exile_command.net.UnitState;
+import com.cybersicilian.exile_command.order.OrderKind;
+import com.cybersicilian.exile_command.order.Sight;
+import com.cybersicilian.exile_command.role.Task;
+import java.util.ArrayList;
+import java.util.List;
+import javax.annotation.Nullable;
+import net.minecraft.Util;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.network.PacketDistributor;
+import org.lwjgl.glfw.GLFW;
+
+/**
+ * The view's mouse and keys. Left drag selects (shift adds), double click selects a kind, right click moves or
+ * attacks (shift queues the move), A or P arms attack-move or patrol for the next left click, V steps the
+ * selection's stance, H holds, R releases, period finds the next idle unit, Ctrl-A selects all in sight, Ctrl and
+ * a digit stores a group, the digit recalls it (twice turns to it), Tab shows the roster.
+ */
+final class TacticalInput {
+    static final int MOVE_MARK = 0xFF7FD4FF, ATTACK_MARK = 0xFFFF5555, PATROL_MARK = 0xFFFFD27F;
+    private static final double CLICK_SLOP = 4, TURN_PER_PIXEL = 0.3, GRAB_PER_PIXEL = 0.004;
+    private static final long DOUBLE_CLICK_MS = 300;
+
+    private final TacticalScreen screen;
+    /** ATTACK_MOVE or PATROL while waiting for the click that places it. */
+    @Nullable OrderKind armed;
+    @Nullable double[] dragStart;
+    private double rightTravel;
+    private long lastClickAt;
+    @Nullable private Entity lastClicked;
+    private int idleCursor;
+
+    TacticalInput(TacticalScreen screen) {
+        this.screen = screen;
+    }
+
+    // --- mouse ---
+
+    void clicked(double x, double y, int button) {
+        if (button == 0 && armed == null) dragStart = new double[] {x, y};
+        if (button == 1) rightTravel = 0;
+    }
+
+    /** Right drag turns and tilts; middle drag grabs the ground and pulls it along. */
+    void dragged(int button, double dx, double dy) {
+        if (button == 1) {
+            rightTravel += Math.abs(dx) + Math.abs(dy);
+            TacticalView.turn((float) (dx * TURN_PER_PIXEL), (float) (dy * TURN_PER_PIXEL));
+        } else if (button == 2) {
+            TacticalView.pan(-dx * GRAB_PER_PIXEL, dy * GRAB_PER_PIXEL);
+        }
+    }
+
+    void released(double x, double y, int button) {
+        if (button == 0 && armed != null) {
+            place(armed, x, y);
+            if (!Screen.hasShiftDown()) armed = null;
+        } else if (button == 0 && dragStart != null) {
+            select(ScreenRect.of(dragStart[0], dragStart[1], x, y), x, y);
+            dragStart = null;
+        } else if (button == 1 && rightTravel < CLICK_SLOP) {
+            if (armed != null) armed = null;
+            else order(x, y);
+        }
+    }
+
+    // --- keys ---
+
+    boolean key(int key) {
+        int digit = key - GLFW.GLFW_KEY_0;
+        if (digit >= 1 && digit <= 9) {
+            group(digit);
+            return true;
+        }
+        switch (key) {
+            case GLFW.GLFW_KEY_H -> send(OrderKind.HOLD, BlockPos.ZERO, -1, false, Stance.DEFENSIVE);
+            case GLFW.GLFW_KEY_R -> send(OrderKind.RELEASE, BlockPos.ZERO, -1, false, Stance.DEFENSIVE);
+            case GLFW.GLFW_KEY_A -> {
+                if (Screen.hasControlDown()) selectAll();
+                else arm(OrderKind.ATTACK_MOVE);
+            }
+            case GLFW.GLFW_KEY_P -> arm(OrderKind.PATROL);
+            case GLFW.GLFW_KEY_V -> stance();
+            case GLFW.GLFW_KEY_PERIOD -> nextIdle();
+            case GLFW.GLFW_KEY_TAB -> screen.roster.open = !screen.roster.open;
+            case GLFW.GLFW_KEY_ESCAPE -> {
+                if (armed == null) return false;
+                armed = null;
+            }
+            default -> {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private void arm(OrderKind kind) {
+        if (!screen.selected.isEmpty()) armed = kind;
+    }
+
+    private void group(int digit) {
+        if (Screen.hasControlDown()) {
+            screen.groups.assign(digit, screen.selected);
+            screen.toast(Component.translatable("screen.exile_command.group_set", digit, screen.selected.size()));
+            return;
+        }
+        List<Integer> ids = screen.groups.get(digit, id -> screen.inSight.stream().anyMatch(e -> e.getId() == id));
+        if (ids.isEmpty()) return;
+        if (!Screen.hasShiftDown()) screen.selected.clear();
+        screen.selected.addAll(ids);
+        if (screen.groups.recall(digit, Util.getMillis())) TacticalView.lookAt(centre(ids));
+    }
+
+    private Vec3 centre(List<Integer> ids) {
+        Vec3 sum = Vec3.ZERO;
+        int n = 0;
+        for (PathfinderMob e : screen.inSight) {
+            if (!ids.contains(e.getId())) continue;
+            sum = sum.add(e.position());
+            n++;
+        }
+        return n == 0 ? TacticalView.camera() : sum.scale(1.0 / n).add(0, 1, 0);
+    }
+
+    private void selectAll() {
+        screen.selected.clear();
+        for (PathfinderMob e : screen.inSight) screen.selected.add(e.getId());
+    }
+
+    /** Steps the stance of the selection on from the first selected unit's. */
+    private void stance() {
+        if (screen.selected.isEmpty()) return;
+        Stance now = UnitBook.state(screen.selected.iterator().next()).map(UnitState::stance).orElse(Stance.DEFENSIVE);
+        Stance next = now.next();
+        send(OrderKind.STANCE, BlockPos.ZERO, -1, false, next);
+        screen.toast(Component.translatable("screen.exile_command.stance", Component.translatable("stance.exile_command." + next.id())));
+    }
+
+    /** Selects the next unit in sight with nothing to do and turns to it. */
+    private void nextIdle() {
+        List<PathfinderMob> idle = new ArrayList<>();
+        for (PathfinderMob e : screen.inSight) {
+            if (UnitBook.state(e.getId()).map(s -> s.task() == Task.IDLE && s.order().isEmpty()).orElse(false)) idle.add(e);
+        }
+        if (idle.isEmpty()) {
+            screen.toast(Component.translatable("screen.exile_command.no_idle"));
+            return;
+        }
+        PathfinderMob e = idle.get(Math.floorMod(idleCursor++, idle.size()));
+        screen.selected.clear();
+        screen.selected.add(e.getId());
+        TacticalView.lookAt(e.position().add(0, e.getBbHeight() / 2, 0));
+    }
+
+    // --- selecting and ordering ---
+
+    private void select(ScreenRect r, double x, double y) {
+        if (!Screen.hasShiftDown()) screen.selected.clear();
+        if (!r.isClick(CLICK_SLOP)) {
+            for (PathfinderMob e : screen.inSight) {
+                double[] p = TacticalView.project(e.position().add(0, e.getBbHeight() / 2, 0), screen.width, screen.height);
+                if (p != null && r.contains(p[0], p[1])) screen.selected.add(e.getId());
+            }
+            return;
+        }
+        Entity hit = entityAt(x, y, screen.inSight);
+        long now = Util.getMillis();
+        if (hit != null && lastClicked != null && hit.getType() == lastClicked.getType() && now - lastClickAt < DOUBLE_CLICK_MS) {
+            for (PathfinderMob e : screen.inSight) {
+                double[] p = TacticalView.project(e.position(), screen.width, screen.height);
+                if (e.getType() == hit.getType() && p != null && p[0] >= 0 && p[0] <= screen.width && p[1] >= 0 && p[1] <= screen.height) {
+                    screen.selected.add(e.getId());
+                }
+            }
+        } else if (hit != null && !screen.selected.remove(hit.getId())) {
+            screen.selected.add(hit.getId());
+        }
+        lastClicked = hit;
+        lastClickAt = now;
+    }
+
+    /** Right click: attack the hostile under the cursor, else move to the ground there (shift queues it). */
+    private void order(double x, double y) {
+        Minecraft mc = Minecraft.getInstance();
+        Vec3[] ray = TacticalView.ray(x, y, screen.width, screen.height);
+        if (screen.selected.isEmpty() || ray == null || mc.level == null) return;
+        Vec3 end = ray[0].add(ray[1].scale(screen.range + 16));
+        List<Entity> foes = new ArrayList<>(mc.level.getEntitiesOfClass(LivingEntity.class, new AABB(screen.post).inflate(screen.range),
+                e -> e instanceof Enemy && e.isAlive()));
+        Entity foe = entityAt(x, y, foes);
+        BlockHitResult ground = Sight.hit(mc.level, ray[0], end, true);
+        if (foe != null && (ground == null || foe.distanceToSqr(ray[0]) < ground.getLocation().distanceToSqr(ray[0]))) {
+            send(OrderKind.ATTACK, foe.blockPosition(), foe.getId(), false, Stance.DEFENSIVE);
+            screen.mark(foe.position(), ATTACK_MARK);
+        } else {
+            place(OrderKind.MOVE, x, y);
+        }
+    }
+
+    /** Sends a ground order (move, attack-move, patrol) to the block under the cursor. */
+    private void place(OrderKind kind, double x, double y) {
+        BlockPos at = groundAt(x, y);
+        if (at == null || screen.selected.isEmpty()) return;
+        send(kind, at, -1, Screen.hasShiftDown() && kind != OrderKind.PATROL, Stance.DEFENSIVE);
+        int color = kind == OrderKind.ATTACK_MOVE ? ATTACK_MARK : kind == OrderKind.PATROL ? PATROL_MARK : MOVE_MARK;
+        screen.mark(Vec3.atBottomCenterOf(at).add(0, 0.05, 0), color);
+    }
+
+    @Nullable
+    private BlockPos groundAt(double x, double y) {
+        Minecraft mc = Minecraft.getInstance();
+        Vec3[] ray = TacticalView.ray(x, y, screen.width, screen.height);
+        if (ray == null || mc.level == null) return null;
+        BlockHitResult ground = Sight.hit(mc.level, ray[0], ray[0].add(ray[1].scale(screen.range + 16)), true);
+        if (ground == null) return null;
+        return ground.getDirection() == Direction.UP ? ground.getBlockPos().above() : ground.getBlockPos().relative(ground.getDirection());
+    }
+
+    private void send(OrderKind kind, BlockPos target, int entity, boolean queue, Stance stance) {
+        if (screen.selected.isEmpty() || Minecraft.getInstance().getConnection() == null) return;
+        PacketDistributor.sendToServer(new CommandNetwork.Command(List.copyOf(screen.selected), kind, target, entity, queue, stance));
+    }
+
+    /** The nearest of {@code candidates} under screen point (x, y). */
+    @Nullable
+    Entity entityAt(double x, double y, List<? extends Entity> candidates) {
+        Vec3[] ray = TacticalView.ray(x, y, screen.width, screen.height);
+        if (ray == null) return null;
+        Vec3 end = ray[0].add(ray[1].scale(screen.range + 16));
+        Entity best = null;
+        double bestD = Double.MAX_VALUE;
+        for (Entity e : candidates) {
+            var hit = e.getBoundingBox().inflate(0.25).clip(ray[0], end);
+            if (hit.isPresent() && hit.get().distanceToSqr(ray[0]) < bestD) {
+                bestD = hit.get().distanceToSqr(ray[0]);
+                best = e;
+            }
+        }
+        return best;
+    }
+}

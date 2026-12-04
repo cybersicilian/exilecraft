@@ -1,0 +1,16 @@
+{
+  "entity": "endermanoverhaul:flower_fields_enderman",
+  "kind": "monster",
+  "act": 8,
+  "level": 80,
+  "habitat": [
+    "#endermanoverhaul:flower_fields_spawns"
+  ],
+  "drops": "endermanoverhaul:entities/flower_fields_enderman",
+  "weaknesses": [
+    "blades"
+  ],
+  "resistances": [
+    "ranged"
+  ]
+}

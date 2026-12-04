@@ -32,6 +32,18 @@
     {
       "family": "*",
       "member": "minecraft:*crimson*",
+      "trait": "block_tag:exile_core:pottery/charcoal_pit_logs",
+      "reason": "Nether wood is fireproof: it can't be charred in a charcoal pit (it isn't logs_that_burn, vanilla)"
+    },
+    {
+      "family": "*",
+      "member": "minecraft:*warped*",
+      "trait": "block_tag:exile_core:pottery/charcoal_pit_logs",
+      "reason": "Nether wood is fireproof: it can't be charred in a charcoal pit (it isn't logs_that_burn, vanilla)"
+    },
+    {
+      "family": "*",
+      "member": "minecraft:*crimson*",
       "trait": "fuel",
       "reason": "Nether wood is fireproof: it doesn't burn, smelt to charcoal or count as logs_that_burn (vanilla)"
     },
@@ -268,6 +280,18 @@
       "member": "minecraft:ominous_bottle",
       "trait": "food_table",
       "reason": "The ominous bottle is drunk to start a raid omen, not eaten for calories"
+    },
+    {
+      "family": "*",
+      "member": "minecraft:*crimson*",
+      "trait": "block_tag:exile_core:pottery/charcoal_pit_logs",
+      "reason": "Nether wood is fireproof: it doesn't burn, so a charcoal pit can't char it (vanilla logs_that_burn)"
+    },
+    {
+      "family": "*",
+      "member": "minecraft:*warped*",
+      "trait": "block_tag:exile_core:pottery/charcoal_pit_logs",
+      "reason": "Nether wood is fireproof: it doesn't burn, so a charcoal pit can't char it (vanilla logs_that_burn)"
     }
   ]
 }

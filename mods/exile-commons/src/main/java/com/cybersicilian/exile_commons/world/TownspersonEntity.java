@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_commons.world;
 
+import com.cybersicilian.exile_commons.look.Wearer;
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_commons.resident.ResidentDefinition;
 import com.cybersicilian.exile_commons.resident.ResidentDefinitions;
 import com.cybersicilian.exile_commons.town.Relationship;
@@ -9,6 +11,7 @@ import com.cybersicilian.exile_commons.town.ServiceGate;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 import java.util.function.BiConsumer;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -26,7 +29,13 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
+import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.monster.Enemy;
+import com.cybersicilian.exile_commons.town.Duties;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.MoveTowardsRestrictionGoal;
@@ -38,15 +47,27 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
-/** The world representation of a Commons person. The settlement ledger owns their state. */
-public class TownspersonEntity extends PathfinderMob {
+/**
+ * The world representation of a Commons person. The settlement ledger owns their state; the entity shows it: a look
+ * chosen from their id and trade ({@link Wearer}, drawn by FolkRenderer), and a day spent at work, at the square and
+ * in a bed they claim ({@link FolkDay}).
+ */
+public class TownspersonEntity extends PathfinderMob implements Wearer {
     private static final EntityDataAccessor<String> SPECIALIST =
             SynchedEntityData.defineId(TownspersonEntity.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<String> SKIN =
             SynchedEntityData.defineId(TownspersonEntity.class, EntityDataSerializers.STRING);
+    private static final EntityDataAccessor<String> OUTFIT =
+            SynchedEntityData.defineId(TownspersonEntity.class, EntityDataSerializers.STRING);
+    private static final EntityDataAccessor<Boolean> SLIM =
+            SynchedEntityData.defineId(TownspersonEntity.class, EntityDataSerializers.BOOLEAN);
     private static BiConsumer<TownspersonEntity, Player> boundInteraction = (person, player) -> {};
+    /** Guards take on enemies this close to the town's centre. */
+    public static final int GUARD_RANGE = 40;
     @Nullable private BlockPos home;
+    @Nullable private BlockPos bed;
     private boolean bound;
+    private final FolkDay day = new FolkDay(this);
 
     public TownspersonEntity(EntityType<? extends TownspersonEntity> type, Level level) {
         super(type, level);
@@ -62,18 +83,31 @@ public class TownspersonEntity extends PathfinderMob {
 
     public static AttributeSupplier.Builder createAttributes() {
         return createMobAttributes().add(Attributes.MAX_HEALTH, 40.0)
-                .add(Attributes.MOVEMENT_SPEED, 0.5).add(Attributes.FOLLOW_RANGE, 24.0);
+                .add(Attributes.MOVEMENT_SPEED, 0.5).add(Attributes.FOLLOW_RANGE, 24.0)
+                .add(Attributes.ATTACK_DAMAGE, 2.0); // fists, for when a command post sends them to fight
     }
 
     @Override protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(SPECIALIST, "");
         builder.define(SKIN, "");
+        builder.define(OUTFIT, "");
+        builder.define(SLIM, false);
     }
 
     @Override protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
-        goalSelector.addGoal(1, new AvoidEntityGoal<>(this, Monster.class, 8.0F, 0.6, 0.75));
+        goalSelector.addGoal(1, new MeleeAttackGoal(this, 0.8, true) {
+            @Override public boolean canUse() { return isGuard() && super.canUse(); }
+        });
+        goalSelector.addGoal(1, new AvoidEntityGoal<>(this, Monster.class, 8.0F, 0.6, 0.75) {
+            @Override public boolean canUse() { return !isGuard() && super.canUse(); }
+        });
+        targetSelector.addGoal(1, new HurtByTargetGoal(this) {
+            @Override public boolean canUse() { return isGuard() && super.canUse(); }
+        });
+        targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Mob.class, 5, true, false,
+                e -> isGuard() && e instanceof Enemy && home != null && e.blockPosition().closerThan(home, GUARD_RANGE)));
         goalSelector.addGoal(2, new OpenDoorGoal(this, true));
         goalSelector.addGoal(3, new MoveTowardsRestrictionGoal(this, 0.6));
         goalSelector.addGoal(4, new WaterAvoidingRandomStrollGoal(this, 0.5));
@@ -84,6 +118,8 @@ public class TownspersonEntity extends PathfinderMob {
     private void identify(ResourceLocation id, ResidentDefinition definition) {
         entityData.set(SPECIALIST, id.toString());
         entityData.set(SKIN, definition.skin().map(Object::toString).orElse(""));
+        entityData.set(SLIM, definition.slim());
+        definition.profession().ifPresent(this::setOutfit);
         setCustomName(Component.literal(definition.name()));
         setCustomNameVisible(true);
     }
@@ -111,9 +147,32 @@ public class TownspersonEntity extends PathfinderMob {
         return Optional.ofNullable(ResourceLocation.tryParse(entityData.get(SPECIALIST)));
     }
 
-    public Optional<ResourceLocation> skin() {
+    @Override public Optional<ResourceLocation> skin() {
         String value = entityData.get(SKIN);
         return value.isEmpty() ? Optional.empty() : Optional.ofNullable(ResourceLocation.tryParse(value));
+    }
+
+    @Override public boolean slimSkin() { return entityData.get(SLIM); }
+
+    @Override public UUID lookSeed() { return getUUID(); }
+
+    /** The person's trade as the ledger knows it ("" for none): their outfit, work site and tool. */
+    @Override public String outfit() { return entityData.get(OUTFIT); }
+
+    public void setOutfit(@Nullable String profession) {
+        entityData.set(OUTFIT, profession == null ? "" : profession);
+    }
+
+    @Nullable public BlockPos home() { return home; }
+
+    /** On a duty that fights: the town watch. */
+    public boolean isGuard() { return !bound && Duties.is(outfit()); }
+
+    @Nullable public BlockPos bed() { return bed; }
+
+    void setBed(@Nullable BlockPos pos) {
+        if (bed != null && !bed.equals(pos) && level() instanceof ServerLevel server) server.getPoiManager().release(bed);
+        bed = pos == null ? null : pos.immutable();
     }
 
     private Optional<SettlementData.Town> town(ServerLevel level) {
@@ -166,12 +225,12 @@ public class TownspersonEntity extends PathfinderMob {
             }
         }
         if (ServiceGate.firstUnmet(conditions, context).isPresent()) {
-            player.sendSystemMessage(Component.literal(getDisplayName().getString() + " refuses service."));
+            if (player instanceof net.minecraft.server.level.ServerPlayer sp) Cue.no(sp, this);
             return InteractionResult.sidedSuccess(false);
         }
         if (definition != null && !definition.dialogue().greet().isEmpty()) {
             String line = definition.dialogue().greet().get(random.nextInt(definition.dialogue().greet().size()));
-            player.sendSystemMessage(Component.literal("<" + definition.name() + "> ").append(Component.translatable(line)));
+            Cue.say(this, Component.translatable(line));
         }
         return InteractionResult.sidedSuccess(false);
     }
@@ -189,7 +248,8 @@ public class TownspersonEntity extends PathfinderMob {
 
     @Override protected void customServerAiStep() {
         super.customServerAiStep();
-        if (home != null && tickCount % 100 == 0 && distanceToSqr(home.getX() + 0.5, home.getY(), home.getZ() + 0.5) > 48 * 48
+        if (!bound && level() instanceof ServerLevel server) day.tick(server);
+        if (home != null && !isSleeping() && tickCount % 100 == 0 && distanceToSqr(home.getX() + 0.5, home.getY(), home.getZ() + 0.5) > 48 * 48
                 && level().getNearestPlayer(this, 24.0) == null) {
             teleportTo(home.getX() + 0.5, home.getY(), home.getZ() + 0.5);
         }
@@ -197,12 +257,20 @@ public class TownspersonEntity extends PathfinderMob {
 
     @Override public boolean removeWhenFarAway(double distance) { return false; }
 
+    @Override public void remove(RemovalReason reason) {
+        if (reason.shouldDestroy()) setBed(null); // dead or discarded: the bed is free for someone else
+        super.remove(reason);
+    }
+
     @Override public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         tag.putString("Resident", entityData.get(SPECIALIST));
         tag.putString("Skin", entityData.get(SKIN));
         tag.putBoolean("Bound", bound);
+        tag.putString("Outfit", outfit());
+        tag.putBoolean("Slim", slimSkin());
         if (home != null) tag.putLong("Home", home.asLong());
+        if (bed != null) tag.putLong("Bed", bed.asLong());
     }
 
     @Override public void readAdditionalSaveData(CompoundTag tag) {
@@ -210,6 +278,9 @@ public class TownspersonEntity extends PathfinderMob {
         entityData.set(SPECIALIST, tag.getString("Resident"));
         entityData.set(SKIN, tag.getString("Skin"));
         bound = tag.getBoolean("Bound");
+        entityData.set(OUTFIT, tag.getString("Outfit"));
+        entityData.set(SLIM, tag.getBoolean("Slim"));
         if (tag.contains("Home")) setHome(BlockPos.of(tag.getLong("Home")));
+        if (tag.contains("Bed")) bed = BlockPos.of(tag.getLong("Bed"));
     }
 }

@@ -1,0 +1,16 @@
+{
+  "entity": "alexsmobs:straddler",
+  "kind": "monster",
+  "act": 5,
+  "level": 50,
+  "habitat": [
+    "minecraft:basalt_deltas"
+  ],
+  "drops": "alexsmobs:entities/straddler",
+  "weaknesses": [
+    "cold"
+  ],
+  "resistances": [
+    "fire"
+  ]
+}

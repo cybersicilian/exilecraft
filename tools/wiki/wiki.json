@@ -1,7 +1,7 @@
 {
   "title": "Starfall Wiki",
   "tagline": "The field wiki of the Friendsgiving 2027 pack",
-  "design_doc": "https://claude.ai/artifact/Ujt8iJHEGp1DKJyh1uttep",
+  "design_doc": "https://claude.ai/artifact/JQE1ytuzYsVpaN5YUYSwCm",
   "compendium": "https://claude.ai/artifact/FesyNqMGPSZNGhyqssWj8m",
   "gallery": "https://claude.ai/artifact/AeDEpHVCRMw4ndtsvEsoJ7",
   "design_src": "../encyclopedia/src",
@@ -85,6 +85,157 @@
     "exile_frontier:scorchsteel_ingot": {
       "image": "../encyclopedia/plates/scorchsteel-ingot.jpg",
       "caption": "Approved concept: blackened steel with molten cracks."
+    }
+  },
+  "looks": {
+    "_about": "How code-drawn entities look in game, for their wiki icon when no model or tools/wiki/portraits picture exists: {like: vanilla mob, texture?} or {item: id}. Keep in step with the mod's renderers.",
+    "exile_frontier:slag_regent": {
+      "like": "blaze"
+    },
+    "exile_frontier:gale_orrery": {
+      "item": "minecraft:clock"
+    },
+    "exile_frontier:orrery_planet": {
+      "item": "minecraft:heart_of_the_sea"
+    },
+    "minecraft:polar_bear": {
+      "like": "polar_bear",
+      "texture": "minecraft:entity/bear/polarbear"
+    },
+    "minecraft:mooshroom": {
+      "like": "cow",
+      "texture": "minecraft:entity/cow/red_mooshroom"
+    },
+    "minecraft:giant": {
+      "like": "zombie",
+      "texture": "minecraft:entity/zombie/zombie"
+    },
+    "minecraft:magma_cube": {
+      "like": "magma_cube",
+      "texture": "minecraft:entity/slime/magmacube"
+    },
+    "twilightforest:boar": {
+      "like": "pig",
+      "texture": "twilightforest:entity/wildboar"
+    },
+    "twilightforest:hostile_wolf": {
+      "like": "wolf",
+      "texture": "minecraft:entity/wolf/wolf_angry"
+    },
+    "twilightforest:mist_wolf": {
+      "like": "wolf",
+      "texture": "twilightforest:entity/mistwolf"
+    },
+    "twilightforest:winter_wolf": {
+      "like": "wolf",
+      "texture": "twilightforest:entity/winterwolf"
+    },
+    "twilightforest:skeleton_druid": {
+      "like": "skeleton",
+      "texture": "twilightforest:entity/skeletondruid"
+    },
+    "twilightforest:swarm_spider": {
+      "like": "spider",
+      "texture": "twilightforest:entity/swarmspider"
+    },
+    "twilightforest:hedge_spider": {
+      "like": "spider",
+      "texture": "twilightforest:entity/hedgespider"
+    },
+    "twilightforest:king_spider": {
+      "like": "spider",
+      "texture": "twilightforest:entity/kingspider"
+    },
+    "twilightforest:carminite_broodling": {
+      "like": "spider",
+      "texture": "twilightforest:entity/towerbroodling"
+    },
+    "twilightforest:rising_zombie": {
+      "like": "zombie",
+      "texture": "minecraft:entity/zombie/zombie"
+    },
+    "twilightforest:maze_slime": {
+      "like": "slime",
+      "texture": "twilightforest:entity/mazeslime"
+    },
+    "twilightforest:carminite_ghastguard": {
+      "like": "ghast",
+      "texture": "twilightforest:entity/towerghast"
+    },
+    "twilightforest:carminite_ghastling": {
+      "like": "ghast",
+      "texture": "twilightforest:entity/towerghast"
+    },
+    "twilightforest:giant_miner": {
+      "like": "zombie",
+      "texture": "minecraft:entity/player/wide/steve"
+    },
+    "twilightforest:armored_giant": {
+      "like": "zombie",
+      "texture": "minecraft:entity/player/wide/steve"
+    },
+    "twilightforest:death_tome": {
+      "item": "minecraft:writable_book"
+    },
+    "minecraft:lodestone_compass": {
+      "texture": "minecraft:item/compass_16"
+    },
+    "minecraft:scute": {
+      "item": "minecraft:turtle_scute"
+    },
+    "minecraft:potion_lingering": {
+      "item": "minecraft:lingering_potion"
+    },
+    "minecraft:potion_splash": {
+      "item": "minecraft:splash_potion"
+    },
+    "minecraft:smithing_template": {
+      "item": "minecraft:netherite_upgrade_smithing_template"
+    },
+    "minecraft:set_spawn": {
+      "item": "minecraft:red_bed"
+    },
+    "minecraft:sign": {
+      "item": "minecraft:oak_sign"
+    },
+    "minecraft:harming": {
+      "texture": "minecraft:mob_effect/instant_damage"
+    },
+    "minecraft:strong_harming": {
+      "texture": "minecraft:mob_effect/instant_damage"
+    },
+    "minecraft:strong_healing": {
+      "texture": "minecraft:mob_effect/instant_health"
+    },
+    "exile_frontier:cast_copy": {
+      "item": "exile_frontier:scorchsteel_ingot"
+    },
+    "exile_frontier:molten_glob": {
+      "item": "minecraft:magma_cream"
+    },
+    "exile_commons:townsperson": {
+      "face": "exile_frontier:entity/resident/peddler"
+    },
+    "farmersdelight:rotten_tomato": {
+      "item": "farmersdelight:rotten_tomato"
+    },
+    "create:package": {
+      "item": "create:cardboard_package_12x12"
+    },
+    "irons_spellbooks:catacombs_zombie": {
+      "like": "zombie",
+      "texture": "minecraft:entity/zombie/zombie"
+    },
+    "irons_spellbooks:magehunter_vindicator": {
+      "like": "vindicator",
+      "texture": "minecraft:entity/illager/vindicator"
+    },
+    "irons_spellbooks:cursed_armor_stand": {
+      "item": "minecraft:armor_stand"
+    },
+    "gravestone:player_ghost": {
+      "like": "zombie",
+      "texture": "minecraft:entity/player/wide/steve"
     }
   },
   "tables": [
@@ -535,5 +686,28 @@
       "about_heading": "Getting coins",
       "about": "<p>There is one coin per metal: <b>copper</b>, <b>silver</b>, <b>gold</b> and <b>platinum</b>, each worth more than the last. Coins can't be crafted (no recipe or cast makes them): they come from loot chests, mob drops, trading with townsfolk and bounties. They live in the purse you carry, not in your inventory, and a stack placed in the world becomes a coin pile.</p><p>Create Deco's copper, iron and gold coins were merged into the copper, silver and gold coins; its other coins and coin stacks are cut.</p>"
     }
-  ]
+  ],
+  "chart_sources": {
+    "_about": "Chemist's Chart: for an element with no page of its own, the materials it comes from (design doc, Chemistry and alchemy / Materials). The square links to the first that has a page.",
+    "carbon": [
+      "Coal"
+    ],
+    "calcium": [
+      "Bone ash",
+      "Quicklime"
+    ],
+    "phosphorus": [
+      "Bone ash"
+    ],
+    "potassium": [
+      "Potash and lye"
+    ],
+    "sodium": [
+      "Salt"
+    ],
+    "chlorine": [
+      "Salt",
+      "Hydrogen, oxygen, chlorine"
+    ]
+  }
 }

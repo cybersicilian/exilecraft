@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ars_nouveau:green_archwood_log"
+    },
+    {
+      "item": "minecraft:wheat"
+    },
+    {
+      "item": "minecraft:wheat"
+    },
+    {
+      "item": "minecraft:wheat"
+    },
+    {
+      "item": "minecraft:golden_apple"
+    },
+    {
+      "tag": "c:gems/certus_quartz"
+    }
+  ],
+  "result": {
+    "id": "ars_nouveau:ritual_fertility",
+    "count": 1
+  }
+}

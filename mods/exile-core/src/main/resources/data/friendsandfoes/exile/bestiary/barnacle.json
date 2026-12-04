@@ -1,0 +1,10 @@
+{
+  "entity": "friendsandfoes:barnacle",
+  "kind": "monster",
+  "act": 3,
+  "level": 30,
+  "habitat": [
+    "#c:is_ocean"
+  ],
+  "drops": "friendsandfoes:entities/barnacle"
+}

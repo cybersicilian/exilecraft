@@ -30,8 +30,9 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * First steps: one-line action-bar hints, each shown the first time its trigger happens to a player and never
- * again (Design: Style guide, UI; skeuomorphic, so no popups, menus or quest book). The lines are data
+ * First steps: one-line hints, each written into the Ledger's Notes page the first time its trigger happens to a
+ * player and never again (Design: Style guide, UI; skeuomorphic, so no popups, quest book or on-screen text). The
+ * HUD shows only a small quill mark for a moment when a note is written. The lines are data
  * ({@link HintTable}, {@code exile/hints/*.json}); the seen-set is saved on the player ({@link HintsSeen}); the
  * {@code enabled} switch in {@code config/exile_core-hints.toml} turns them all off.
  *
@@ -39,7 +40,7 @@ import org.jetbrains.annotations.Nullable;
  * item), {@code place} (subject: the block), {@code stockpile} (a stockpile formed; subject {@code exile_core:stockpile}),
  * {@code night}, {@code hungry} and {@code respawn} (no subject). Other
  * mods fire their own with {@link #fire(ServerPlayer, String, String)}, such as Frontier's {@code
- * exile_frontier:wake} (subject: the Iteration). The Ledger (#51) is the planned home for a log of seen hints.
+ * exile_frontier:wake} (subject: the Iteration). The Ledger's Notes page lists every hint seen, newest first.
  */
 public final class ExileHints {
     static final DeferredRegister<AttachmentType<?>> ATTACHMENTS =
@@ -56,7 +57,7 @@ public final class ExileHints {
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
-        b.comment("First steps: one-line hints on the action bar, each shown once per player.").push("hints");
+        b.comment("First steps: one-line hints written into the Ledger's Notes, each once per player.").push("hints");
         ENABLED = b.comment("Show first-steps hints at all.").define("enabled", true);
         GAP_SECONDS = b.comment("Least time between two hints, in seconds.").defineInRange("gap_seconds", 4, 1, 60);
         HUNGRY_BELOW = b.comment("The 'hungry' trigger fires when calories fall below this share of the reserve.")
@@ -65,7 +66,7 @@ public final class ExileHints {
         SPEC = b.build();
     }
 
-    /** Hints fired and waiting for the action bar, per online player. Not saved: a hint is seen when shown. */
+    /** Hints fired and waiting to be written, per online player. Not saved: a hint is seen when shown. */
     private static final Map<UUID, HintQueue> QUEUES = new ConcurrentHashMap<>();
 
     private ExileHints() {}
@@ -113,7 +114,7 @@ public final class ExileHints {
             if (!m.startsWith("#")) return HintBook.glob(m, id);
             ResourceLocation tag = ResourceLocation.tryParse(m.substring(1));
             return tag != null && stack.is(TagKey.create(Registries.ITEM, tag));
-        });
+        }, trigger.equals("pickup") || trigger.equals("craft") ? Math.max(1, stack.getCount()) : 1);
     }
 
     /** Fires a trigger for a block: matches are block ids, globs or {@code #block_tags}. */
@@ -128,6 +129,15 @@ public final class ExileHints {
 
     /** Fires a trigger; {@code matches} answers each hint's match pattern. */
     public static void fire(ServerPlayer player, String trigger, Predicate<String> matches) {
+        fire(player, trigger, matches, 1);
+    }
+
+    /**
+     * Fires a trigger that happened {@code amount} times (a stack of 4 picked up). Leads count every trigger,
+     * whether or not hints are switched on; the hint itself is one line, once.
+     */
+    public static void fire(ServerPlayer player, String trigger, Predicate<String> matches, int amount) {
+        com.cybersicilian.exile_core.leads.ExileLeads.trigger(player, trigger, matches, amount);
         if (!enabled() || player.isSpectator()) return;
         HintBook book = HintTable.INSTANCE.book();
         if (!book.listens(trigger)) return;
@@ -155,7 +165,8 @@ public final class ExileHints {
         if (seen.has(next.id()) || !enabled()) return;
         seen.add(next.id());
         player.setData(SEEN, seen);
-        player.displayClientMessage(Component.translatable(next.text()), true);
+        // written into the Ledger's Notes, never onto the screen (one-mod rule: no expository on-screen text)
+        com.cybersicilian.exile_core.ledger.Ledger.noted(player);
     }
 
     static void forget(UUID player) {

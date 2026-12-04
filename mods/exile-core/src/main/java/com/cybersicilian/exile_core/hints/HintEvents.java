@@ -64,10 +64,12 @@ public final class HintEvents {
         ExileHints.tick(player);
         if (player.tickCount % POLL != 0 || player.isSpectator()) return;
         Level level = player.level();
-        if (level.dimension() == Level.OVERWORLD && level.isNight() && ExileHints.wants(player, "night")) {
+        if (level.dimension() == Level.OVERWORLD && level.isNight() && (ExileHints.wants(player, "night")
+                || com.cybersicilian.exile_core.leads.ExileLeads.listens(player, "night"))) {
             ExileHints.fire(player, "night", (String) null);
         }
-        if (!player.isCreative() && ExileHints.wants(player, "hungry")
+        if (!player.isCreative() && (ExileHints.wants(player, "hungry")
+                || com.cybersicilian.exile_core.leads.ExileLeads.listens(player, "hungry"))
                 && ExileXp.of(player).calories().fraction() < ExileHints.hungryBelow()) {
             ExileHints.fire(player, "hungry", (String) null);
         }

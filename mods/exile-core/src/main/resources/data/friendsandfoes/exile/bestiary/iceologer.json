@@ -1,0 +1,10 @@
+{
+  "entity": "friendsandfoes:iceologer",
+  "kind": "monster",
+  "act": 2,
+  "level": 20,
+  "habitat": [
+    "#c:is_snowy"
+  ],
+  "drops": "friendsandfoes:entities/iceologer"
+}

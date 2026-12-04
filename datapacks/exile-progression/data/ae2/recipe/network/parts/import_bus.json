@@ -1,0 +1,23 @@
+{
+  "category": "misc",
+  "key": {
+    "a": {
+      "item": "ae2:annihilation_core"
+    },
+    "b": {
+      "tag": "c:ingots/iron"
+    },
+    "c": {
+      "item": "create:mechanical_piston"
+    }
+  },
+  "pattern": [
+    " a ",
+    "bcb"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:import_bus"
+  },
+  "type": "minecraft:crafting_shaped"
+}

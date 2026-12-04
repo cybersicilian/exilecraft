@@ -1,5 +1,6 @@
 package rearth.oritech.block.base.block;
 
+import rearth.oritech.util.Cues;
 import com.mojang.serialization.MapCodec;
 import dev.architectury.registry.menu.ExtendedMenuProvider;
 import dev.architectury.registry.menu.MenuRegistry;
@@ -82,7 +83,7 @@ public abstract class FrameInteractionBlock extends HorizontalDirectionalBlock i
                 var handler = (ExtendedMenuProvider) world.getBlockEntity(pos);
                 MenuRegistry.openExtendedMenu((ServerPlayer) player, handler);
             } else {
-                player.sendSystemMessage(Component.translatable("message.oritech.machine_frame.missing_frame"));
+                Cues.want(player, pos, new net.minecraft.world.item.ItemStack(rearth.oritech.init.BlockContent.MACHINE_FRAME_BLOCK));
             }
             
         }

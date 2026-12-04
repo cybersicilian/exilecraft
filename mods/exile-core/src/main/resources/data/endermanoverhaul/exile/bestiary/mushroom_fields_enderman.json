@@ -1,0 +1,16 @@
+{
+  "entity": "endermanoverhaul:mushroom_fields_enderman",
+  "kind": "monster",
+  "act": 8,
+  "level": 80,
+  "habitat": [
+    "#endermanoverhaul:mushroom_fields_spawns"
+  ],
+  "drops": "endermanoverhaul:entities/mushroom_fields_enderman",
+  "weaknesses": [
+    "blades"
+  ],
+  "resistances": [
+    "ranged"
+  ]
+}

@@ -18,6 +18,7 @@ Tables:
 | Mod (id) | Core system | How | Status |
 |---|---|---|---|
 | Create (`create`) | Mining (zinc), Engineering (machines), furniture (seats, toolboxes, schematic table) | data: `skill_xp/create.json`, `machine_xp/create.json`, `furniture/create.json`; event: `MachineBuilding` via `CreateCompat` | Building done. First runs TODO: Create has no recipe-finished event; needs mixins into its processing block entities calling `MachineBuilding.firstRun` |
+| Ender IO (`enderio`) | Engineering (placing a wire bundle), the energy wires | data: `machine_xp/enderio.json`, `data/exile_core/enderio/conduit/*`, `recipe/wiring/*`; code: `compat/enderio` (four conduit types, facade painting) | Wires and facades done (GameTests); see docs/wiring-conduits.md. Client check open |
 | Create deployers, AE2 planes (fake players) | none | `ExileXp.award` returns 0 for a `FakePlayer` | Done |
 | AE2 (`ae2`) | Engineering (network, CPU, spatial, quantum), Mining (certus clusters) | data: `machine_xp/ae2.json`, `skill_xp/ae2.json`; event: `Ae2Compat` | Building done. Inscriber/charger first runs TODO (mixin). Assemblers and autocrafting train nothing, by design |
 | Oritech fork (`oritech`) | Engineering (controllers, cores, addons, reactor, accelerator), Mining (nickel, uranium, platinum) | data: `machine_xp/oritech.json`, `skill_xp/oritech.json`; event: `OritechCompat` | Building done. First runs TODO in mods/oritech: `MachineBlockEntity` calls `MachineBuilding.firstRun` (Core as compileOnly) |
@@ -38,3 +39,4 @@ Tables:
 | ParCool (`parcool`) | Agility | none yet | TODO with the Agility fork |
 | Looms, tanning, sewing (vanilla loom, any cloth or leather mod) | Tailoring (the loom moved from Construction) | none yet | TODO: no Tailoring XP source exists yet |
 | Constructs and sentries (Summoning) | Summoning, only while commanded | none yet | TODO: no construct mod is wired |
+| Carry On (`carryon`) | Construction gates what you can lift and pays a move of 8+ blocks | data: tags `exile:carry/light`, `/medium`, `/heavy` (Construction 1, 20, 40; untagged blocks by hardness, raised by the stacks they hold; rule in `CarryWeight`); event: `CarryOnCompat` cancels Carry On's lift `BreakEvent` when too heavy ("Too heavy: Construction 20") and keeps the pickup point in Carry On's carry data; `Carrying.moving` stops a lift or set-down counting as a break, a creative drop or a machine build; blacklist in `pack/config/carryon-common.toml` | Done (#298); in-game check is the client playtest |

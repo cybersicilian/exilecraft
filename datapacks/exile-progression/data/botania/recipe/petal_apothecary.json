@@ -1,0 +1,24 @@
+{
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "minecraft:cobblestone"
+    },
+    "P": {
+      "tag": "botania:petals"
+    },
+    "R": {
+      "tag": "c:dusts/resonium"
+    }
+  },
+  "pattern": [
+    "CPC",
+    " R ",
+    "CCC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "botania:petal_apothecary"
+  },
+  "type": "minecraft:crafting_shaped"
+}

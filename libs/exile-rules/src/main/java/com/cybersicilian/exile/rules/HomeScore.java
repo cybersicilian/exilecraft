@@ -68,6 +68,19 @@ public final class HomeScore {
     /** Score of one room: diminishing furniture value x size factor x light factor, minus garbage. */
     public static double roomScore(RoomScan.Room room, int garbageItems) {
         if (!valid(room)) return 0;
+        return furnishedScore(room, garbageItems);
+    }
+
+    /**
+     * Score of one room of a house: the same sum, for any room that passes the base rule. A kitchen needs no seat;
+     * the house as a whole needs a bed ({@link #houseScore}).
+     */
+    public static double houseRoomScore(RoomScan.Room room, int garbageItems) {
+        if (!problems(room).isEmpty()) return 0;
+        return furnishedScore(room, garbageItems);
+    }
+
+    private static double furnishedScore(RoomScan.Room room, int garbageItems) {
         Map<String, List<Double>> byCat = new HashMap<>();
         for (RoomScan.Placed p : room.furniture()) {
             byCat.computeIfAbsent(p.spec().category(), k -> new java.util.ArrayList<>()).add(p.spec().value());
@@ -88,6 +101,38 @@ public final class HomeScore {
         double s = 0;
         for (int i = 0; i < Math.min(3, sorted.size()); i++) s += sorted.get(i) * (i == 0 ? 1.0 : 0.5);
         return s;
+    }
+
+    /** One scored room of a house: what it is for ({@link RoomTyper}) and its {@link #houseRoomScore}. */
+    public record HouseRoom(String type, double score, boolean bed) {}
+
+    /** Duplicate rooms of a type already counted add this share; further duplicates add nothing. */
+    public static final double DUPLICATE_SHARE = 0.25;
+    /** Rooms past this many (best first) add nothing. */
+    public static final int HOUSE_ROOMS_COUNTED = 8;
+
+    /**
+     * A house's score (Design tab: home runs to 3.0 for "a large, varied, well-lit home"): the best room of each
+     * kind counts in full, a second room of a kind already counted adds a quarter, more add nothing. A house with
+     * no bed anywhere is not a home and scores 0. Rooms of unknown kind count as one kind.
+     */
+    public static double houseScore(List<HouseRoom> rooms) {
+        if (rooms.stream().noneMatch(HouseRoom::bed)) return 0;
+        List<HouseRoom> sorted = rooms.stream().filter(r -> r.score() > 0)
+                .sorted(Comparator.comparingDouble(HouseRoom::score).reversed()).limit(HOUSE_ROOMS_COUNTED).toList();
+        Map<String, Integer> seen = new HashMap<>();
+        double s = 0;
+        for (HouseRoom r : sorted) {
+            int n = seen.merge(r.type() == null ? "unknown" : r.type(), 1, Integer::sum);
+            s += n == 1 ? r.score() : n == 2 ? r.score() * DUPLICATE_SHARE : 0;
+        }
+        return s;
+    }
+
+    /** A room's tier for the Ledger's hearth marks, 0 to 5. */
+    public static int tier(double roomScore) {
+        if (roomScore <= 0) return 0;
+        return (int) Math.min(5, 1 + Math.floor(roomScore / 12.0));
     }
 
     /** The home multiplier: 1.0 with no valid room, rising toward homeMax with a saturating curve. */

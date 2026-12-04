@@ -1,0 +1,13 @@
+{
+  "entity": "alexsmobs:rattlesnake",
+  "kind": "creature",
+  "act": 1,
+  "level": 10,
+  "habitat": [
+    "#c:is_desert"
+  ],
+  "drops": "alexsmobs:entities/rattlesnake",
+  "weaknesses": [
+    "cold"
+  ]
+}

@@ -1,0 +1,30 @@
+package com.cybersicilian.exile_command.net;
+
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.fml.loading.FMLEnvironment;
+
+/** Keeps client classes out of the common payload handlers: they are only touched on a client. */
+final class ClientBridge {
+    private ClientBridge() {
+    }
+
+    static void open(CommandNetwork.OpenView msg) {
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_command.client.TacticalScreen.open(msg.post(), msg.range());
+    }
+
+    static void units(CommandNetwork.Units msg) {
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_command.client.UnitBook.units(msg);
+    }
+
+    static void town(CommandNetwork.Town msg) {
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_command.client.UnitBook.town(msg);
+    }
+
+    static void alert(CommandNetwork.Alert msg) {
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_command.client.UnitBook.alert(msg);
+    }
+
+    static void close() {
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_command.client.TacticalScreen.closeFromServer();
+    }
+}

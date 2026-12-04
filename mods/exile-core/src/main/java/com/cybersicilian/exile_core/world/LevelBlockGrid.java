@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.world;
 import com.cybersicilian.exile.rules.BlockGrid;
 import com.cybersicilian.exile.rules.FurnitureSpec;
 import com.cybersicilian.exile_core.data.FurnitureTable;
+import com.cybersicilian.exile_core.hunt.HuntTrophies;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.DoorBlock;
@@ -32,5 +33,13 @@ public final class LevelBlockGrid implements BlockGrid {
     }
 
     @Override
-    public FurnitureSpec furniture(int x, int y, int z) { return FurnitureTable.INSTANCE.forBlock(at(x, y, z)); }
+    public FurnitureSpec furniture(int x, int y, int z) {
+        BlockState s = at(x, y, z);
+        // A mounted hunt trophy scores as a trophy, not as the banner or head it is made of (#299).
+        if (s.hasBlockEntity() && HuntTrophies.species(level.getBlockEntity(cursor)).isPresent()) {
+            FurnitureSpec trophy = FurnitureTable.INSTANCE.forKey(HuntTrophies.FURNITURE_ROW);
+            if (trophy != null) return trophy;
+        }
+        return FurnitureTable.INSTANCE.forBlock(s);
+    }
 }

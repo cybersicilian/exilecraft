@@ -83,7 +83,7 @@ tconstruct,tconstruct:pick_head,Pick Head,item,0,"Part builder from a Tinkers ma
 tconstruct,tconstruct:small_axe_head,Small Axe Head,item,0,"Part builder from a Tinkers material of the act (stone, flint, wood at Act 0), or cast in the smeltery from Act 1",tconstruct:part_builder,smithing,1,keep,,,
 tconstruct,tconstruct:small_blade,Small Blade,item,0,"Part builder from a Tinkers material of the act (stone, flint, wood at Act 0), or cast in the smeltery from Act 1",tconstruct:part_builder,smithing,1,keep,,,
 tconstruct,tconstruct:adze_head,Adze Head,item,0,"Part builder from a Tinkers material of the act (stone, flint, wood at Act 0), or cast in the smeltery from Act 1",tconstruct:part_builder,smithing,1,keep,,,
-tconstruct,tconstruct:tool_handle,Tool Handle,item,0,"Part builder from a Tinkers material of the act (stone, flint, wood at Act 0), or cast in the smeltery from Act 1",tconstruct:part_builder,smithing,1,keep,,,
+tconstruct,tconstruct:tool_handle,Tool Handle,item,0,"Whittled from a stick or carved from a bone with a knife at Act 0 (graded, #390); part builder from Act 1, or cast in the smeltery",tconstruct:part_builder,smithing,1,keep,,,
 tconstruct,tconstruct:tool_binding,Tool Binding,item,0,"By hand on the crafting stump at Act 0: two cordage, bark strips, rawhide strips, string or vines (recipe/act0); part builder from Act 1, or cast in the smeltery",exile_core:crafting_stump,,,recipe,datapack,,"Cordage is the always-there binding (grass fibre, any biome); daggers need no binding"
 exile_tinkers,exile_tinkers:plant_fibre,Plant Fibre,item,0,"Short or tall grass and ferns broken by hand (1 in 3), or with a blade (3 in 4, one or two)",,,,keep,datapack,,"Loot modifiers exile_tinkers:plant_fibre and plant_fibre_cut (blades: #exile_tinkers:fibre_cutters); first hour step 1"
 exile_tinkers,exile_tinkers:cordage,Cordage,item,0,Three plant fibre twisted on the crafting stump,exile_core:crafting_stump,construction,1,keep,datapack,,"Two make a cordage binding (material exile_tinkers:cordage, trait retwined); in #exile_core:cordage for the bow drill, stakes and basket; first hour step 2"
@@ -127,7 +127,7 @@ tconstruct,tconstruct:sword,Sword,item,0,"Small blade, handle, binding; Blades",
 tconstruct,tconstruct:fishing_rod,Fishing Rod,item,0,Replaces the vanilla rod; Fishing adds fishing power,tconstruct:tinker_station,smithing,1,keep,,,
 tconstruct,tconstruct:javelin,Javelin,item,0,"The thrown spear that replaces the trident; Polearms (Exile Tinkers adds Loyalty, Riptide, Channeling)",tconstruct:tinker_station,smithing,1,keep,,,
 tconstruct,tconstruct:shuriken,Shuriken,item,0,Flint throwing star,tconstruct:tinker_station,smithing,1,keep,,,
-tconstruct,tconstruct:arrow,Arrow,item,0,Tinkers arrows replace vanilla arrows,tconstruct:tinker_station,smithing,1,keep,,,
+tconstruct,tconstruct:arrow,Arrow,item,0,"Fletched on the fletching table from a head, shaft and fletching (#412); the Tinker Station's arrow recipes are off",minecraft:fletching_table,smithing,1,recipe,datapack,,tconstruct:tools/building/arrow* and the station layout disabled in exile-progression
 tconstruct,tconstruct:longbow,Longbow,item,1,Bow limbs and string; Archery,tconstruct:tinker_station,smithing,5,keep,,,
 tconstruct,tconstruct:crossbow,Crossbow,item,2,Bow parts and a tough binding; Archery,tconstruct:tinker_station,smithing,10,keep,,,
 tconstruct,tconstruct:sledge_hammer,Sledge Hammer,item,1,"Hammer head, tool handle; Blunt; interim mace until Exile Tinkers' hammer (#6)",tconstruct:tinker_station,smithing,5,keep,,,

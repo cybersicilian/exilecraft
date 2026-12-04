@@ -11,7 +11,8 @@ package com.cybersicilian.exile.rules;
  * leaves only a trace.
  *
  * <p>Fire (Design tab, By hand: lighting is a verb): a campfire is placed unlit and lit with a bow drill, whose chance
- * grows with Cooking; rain or snow on an uncovered fire puts it out.
+ * grows with Cooking; the drill lights whatever flint and steel would, at that chance. Rain or snow on an uncovered
+ * fire puts it out.
  */
 public final class CampRules {
     private CampRules() {}
@@ -117,7 +118,7 @@ public final class CampRules {
     /** Damp tinder (rain about, even under cover) lights half as often; open rain never. */
     public static final double DAMP_TINDER = 0.5;
 
-    /** The chance one full draw of a bow drill lights a campfire. */
+    /** The chance one full draw of a bow drill catches (a campfire, a candle, or fire on a face). */
     public static double bowDrillChance(int cookingLevel, boolean raining, boolean skyOpen) {
         if (raining && skyOpen) return 0.0;
         double chance = Math.min(BOW_DRILL_MAX, BOW_DRILL_BASE + BOW_DRILL_PER_LEVEL * Math.max(0, cookingLevel - 1));

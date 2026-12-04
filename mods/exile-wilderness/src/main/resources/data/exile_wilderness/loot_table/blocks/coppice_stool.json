@@ -1,0 +1,49 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_wilderness:coppice_stool"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    },
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_wilderness:withy",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 2.0
+            },
+            {
+              "function": "minecraft:explosion_decay"
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "exile_wilderness:coppice_stool",
+          "properties": {
+            "age": "3"
+          }
+        }
+      ]
+    }
+  ],
+  "random_sequence": "exile_wilderness:blocks/coppice_stool"
+}

@@ -82,7 +82,12 @@ public final class StorageBoxBlockEntity extends BlockEntity implements KeepsSta
     }
 
     @Override
-    public boolean canPlaceItem(int slot, ItemStack stack) { return slot < open && !StorageRules.refuses(this, stack); }
+    public boolean canPlaceItem(int slot, ItemStack stack) {
+        if (slot >= open) return false;
+        // An ammo store takes its tag and nothing else, placeable or not (CBC's shells are blocks).
+        if (getBlockState().getBlock() instanceof StorageBoxBlock b && b.holds() != null) return stack.is(b.holds());
+        return !StorageRules.refuses(this, stack);
+    }
 
     @Override
     public boolean stillValid(Player player) {

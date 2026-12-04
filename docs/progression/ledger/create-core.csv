@@ -53,7 +53,7 @@ create,create:brass_sheet,,item,1,Pressed; brass,create:mechanical_press,enginee
 create,create:brass_ingot,Brass Ingot,item,1,Heated mixing on a coal burner; 2 copper with 1 zinc,create:mechanical_mixer,engineering,5,recipe,datapack,,Cu2Zn 2:1 makes 3 (was 1:1 makes 2)
 create,create:brass_nugget,,item,1,Brass,exile:engineering_bench,engineering,5,keep,none,,
 create,create:brass_block,,block,1,Brass,exile:masonry_table,construction,5,keep,none,,
-create,create:zinc_ingot,,item,1,Smelted zinc ore (Act 1),minecraft:furnace,smithing,5,keep,none,,
+create,create:zinc_ingot,,item,1,Smelted zinc ore (Act 1),exile_core:blast_furnace,smithing,5,keep,none,,
 create,create:zinc_nugget,,item,1,Zinc,,,,keep,none,,
 create,create:zinc_block,,block,1,Zinc,exile:masonry_table,construction,5,keep,none,,
 create,create:zinc_ore,,block,1,Mining 5; placed by datapacks/exile-ores,,mining,5,keep,none,,Ore placement is world generation's (exile-ores); Mining XP in skill_xp/create.json

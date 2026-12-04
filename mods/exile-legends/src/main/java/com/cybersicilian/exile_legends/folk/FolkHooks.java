@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.folk;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_commons.town.Relationship;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.town.TownEvents;
@@ -125,11 +126,24 @@ public final class FolkHooks implements TownEvents.Listener {
                         Map.of("a", data.name(b.who()), "b", data.name(b.target()), "town", s.name),
                         List.of(b.who(), b.target()), false);
             } else if (b.what() == FolkRules.BlackMood.REFUSE) {
-                ServerPlayer refused = server.getPlayerList().getPlayer(b.target());
-                if (refused != null) refused.sendSystemMessage(Component.translatable(
-                        "exile_legends.folk.refuses_you", data.name(b.who()), s.name).withStyle(ChatFormatting.GRAY));
+                // Nothing is said: the player finds out when this one turns away from them (onInteract).
             }
         }
+    }
+
+    // --- names ---
+
+    /** Townsfolk carry their name from the moment they appear (shown when looked at, as vanilla does). */
+    public static void onJoin(net.neoforged.neoforge.event.entity.EntityJoinLevelEvent e) {
+        if (e.getLevel().isClientSide() || e.getEntity().hasCustomName()) return;
+        if (!(e.getEntity() instanceof com.cybersicilian.exile_commons.world.TownspersonEntity person)) return;
+        MinecraftServer server = e.getLevel().getServer();
+        if (server == null) return;
+        Towns.find(server, person.getUUID()).ifPresent(found -> {
+            Folk f = ensure(server, found.town().settlement, found.person());
+            person.setCustomName(Component.literal(f.name));
+            person.setCustomNameVisible(false);
+        });
     }
 
     // --- talking and gifts ---
@@ -148,11 +162,10 @@ public final class FolkHooks implements TownEvents.Listener {
         long day = Towns.day(server);
         if (!target.hasCustomName()) {
             target.setCustomName(Component.literal(f.name));
-            target.setCustomNameVisible(true);
+            target.setCustomNameVisible(false);
         }
         if (f.refuses(player.getUUID(), day)) {
-            player.sendSystemMessage(Component.translatable("exile_legends.folk.turns_away", f.name)
-                    .withStyle(ChatFormatting.GRAY));
+            Cue.no(player, target);
             e.setCancellationResult(InteractionResult.SUCCESS);
             e.setCanceled(true);
             return;
@@ -163,17 +176,19 @@ public final class FolkHooks implements TownEvents.Listener {
             if (FolkRules.gift(f, player.getUUID(), what.getString(), day)) {
                 p.feel(player.getUUID(), Relationship.Event.LIKED_GIFT);
                 if (!player.getAbilities().instabuild) stack.shrink(1);
-                player.sendSystemMessage(say(f, Component.translatable("exile_legends.folk.gift_thanks", what)));
+                Cue.say(target, Component.translatable("exile_legends.folk.gift_thanks", what));
+                player.serverLevel().sendParticles(net.minecraft.core.particles.ParticleTypes.HEART, target.getX(),
+                        target.getEyeY() + 0.4, target.getZ(), 3, 0.3, 0.2, 0.3, 0);
                 SettlementData.get(server).setDirty();
             } else {
-                player.sendSystemMessage(say(f, Component.translatable("exile_legends.folk.gift_enough")));
+                Cue.say(target, Component.translatable("exile_legends.folk.gift_enough"));
             }
             FolkData.get(server).setDirty();
             e.setCancellationResult(InteractionResult.SUCCESS);
             e.setCanceled(true);
             return;
         }
-        player.sendSystemMessage(say(f, thought(FolkRules.onMind(f, p.needs, day))));
+        Cue.say(target, thought(FolkRules.onMind(f, p.needs, day)));
     }
 
     /** Made of their liked material (in its item tag) or their liked food. */
@@ -183,10 +198,6 @@ public final class FolkHooks implements TownEvents.Listener {
         if (f.likes.material().isEmpty()) return false;
         ResourceLocation tag = ResourceLocation.tryParse(f.likes.material());
         return tag != null && stack.is(TagKey.<Item>create(Registries.ITEM, tag));
-    }
-
-    static MutableComponent say(Folk f, Component line) {
-        return Component.literal("<" + f.name + "> ").append(line);
     }
 
     public static MutableComponent thought(FolkRules.Thought t) {
@@ -279,9 +290,9 @@ public final class FolkHooks implements TownEvents.Listener {
     public static void showCensus(Player player, ServerLevel level, BlockPos pos) {
         Optional<SettlementData.Town> town = SettlementData.get(level.getServer()).townAt(level, pos);
         if (town.isEmpty()) {
-            player.sendSystemMessage(Component.translatable("exile_legends.census.no_town").withStyle(ChatFormatting.GRAY));
+            if (player instanceof ServerPlayer sp) Cue.no(sp, pos);
             return;
         }
-        census(level.getServer(), town.get()).forEach(player::sendSystemMessage);
+        if (player instanceof ServerPlayer sp) Cue.read(sp, census(level.getServer(), town.get()));
     }
 }

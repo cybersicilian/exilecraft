@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "naturalist"
+    }
+  ],
+  "type": "neoforge:add_spawns",
+  "biomes": "exile_wilderness:sedgemere",
+  "spawners": [
+    {
+      "type": "naturalist:duck",
+      "maxCount": 4,
+      "minCount": 2,
+      "weight": 8
+    },
+    {
+      "type": "naturalist:dragonfly",
+      "maxCount": 3,
+      "minCount": 1,
+      "weight": 6
+    },
+    {
+      "type": "naturalist:bass",
+      "maxCount": 3,
+      "minCount": 1,
+      "weight": 6
+    },
+    {
+      "type": "naturalist:catfish",
+      "maxCount": 2,
+      "minCount": 1,
+      "weight": 4
+    }
+  ]
+}

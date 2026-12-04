@@ -1,0 +1,16 @@
+{
+  "entity": "alexsmobs:tusklin",
+  "kind": "creature",
+  "act": 2,
+  "level": 20,
+  "habitat": [
+    "#c:is_snowy"
+  ],
+  "drops": "alexsmobs:entities/tusklin",
+  "weaknesses": [
+    "fire"
+  ],
+  "resistances": [
+    "cold"
+  ]
+}

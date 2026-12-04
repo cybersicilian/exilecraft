@@ -1,17 +1,22 @@
 package com.cybersicilian.exile.rules;
 
 /**
- * Inventory slots by the best pack frame owned (design bible: Inventory). Index = frame tier 0..4.
+ * Carried slots (design bible: Inventory; design call 3 in docs/progression/DESIGN-CALLS.md, #16, #95).
  *
- * <p>The player's own inventory is vanilla's 36 slots: the hotbar (0-8) and three main rows (9-35). At Act 0 only the
- * hotbar and one main row are open (18 slots); the other rows are locked until a pack frame opens them. Rows open
- * from the hotbar upward: the first open row is the bottom one on screen (slots 27-35), then 18-26, then 9-17.
- * Slots outside 0-35 (armour 36-39, offhand 40) are never locked. Past 36 slots the growth is the worn backpack,
- * not more rows here.
+ * <p>The player's own inventory is vanilla's 36 slots: the hotbar (0-8) and three main rows (9-35). Only the hotbar and
+ * one main row are open at the start (18 slots); perks open the other two ({@link #openRows}, Tailoring's pockets,
+ * 2026-11-29). Most growth comes from one worn backpack (Sophisticated
+ * Backpacks, in the Curios back slot), whose four tiers add 9, 18, 27 and 36 slots (set in the pack's
+ * {@code sophisticatedbackpacks-server.toml}), so the carried total meets the design's steps: {@link #STEP_SLOTS} at
+ * the acts in {@link #STEP_ACT}. Rows open from the hotbar upward: the first open row is the bottom one on screen
+ * (slots 27-35), then 18-26, then 9-17.
+ * Slots outside 0-35 (armour 36-39, offhand 40) are never locked.
  */
 public final class Inventory {
-    public static final int[] SLOTS_BY_FRAME = {18, 27, 36, 45, 54};
-    public static final int[] FRAME_ACT = {0, 1, 4, 7, 9};
+    /** Carried slots at each inventory step: own 18, then 18 plus the worn pack's 9, 18, 27 and 36. */
+    public static final int[] STEP_SLOTS = {18, 27, 36, 45, 54};
+    /** The act each step arrives at (Act 1 leather pack with the Tuned Core, 4 iron, 7 diamond, 9 netherite). */
+    public static final int[] STEP_ACT = {0, 1, 4, 7, 9};
 
     /** Slots in the hotbar and in each main row. */
     public static final int ROW = 9;
@@ -19,18 +24,26 @@ public final class Inventory {
     public static final int MAIN_START = 9;
     /** Main rows vanilla gives the player. */
     public static final int MAIN_ROWS = 3;
-    /** Main rows open at the start (Act 0: hotbar plus one row). */
+    /** Main rows open for every player (hotbar plus one row, 18 slots); the backpack carries the rest. */
     public static final int START_ROWS = 1;
 
     private Inventory() {}
 
-    public static int slots(int frameTier) {
-        return SLOTS_BY_FRAME[Math.max(0, Math.min(SLOTS_BY_FRAME.length - 1, frameTier))];
+    /** Main rows open with {@code granted} extra rows from perks (operators may set more for testing). */
+    public static int openRows(int granted) {
+        return clampRows(START_ROWS + Math.max(0, granted));
     }
 
-    /** Main rows a frame tier opens in the player's own inventory: 1, 2, then 3 (the rest is the backpack). */
-    public static int mainRows(int frameTier) {
-        return clampRows(slots(frameTier) / ROW - 1);
+    /** Carried slots at the latest inventory step reached by {@code act}. */
+    public static int slotsForAct(int act) {
+        int out = STEP_SLOTS[0];
+        for (int i = 0; i < STEP_ACT.length; i++) if (act >= STEP_ACT[i]) out = STEP_SLOTS[i];
+        return out;
+    }
+
+    /** Carried slots: the open own slots plus whatever the worn pack holds. */
+    public static int carried(int rows, int packSlots) {
+        return openSlots(rows) + Math.max(0, packSlots);
     }
 
     public static int clampRows(int rows) {

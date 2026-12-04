@@ -10,6 +10,11 @@
     "exile_core:pick_head_mould",
     "exile_core:axe_head_mould",
     "exile_core:blade_mould",
-    "exile_core:ingot_mould"
+    "exile_core:ingot_mould",
+    "exile_core:toilet",
+    "exile_core:kiln_hatch",
+    "exile_core:blast_furnace",
+    "exile_core:munitions_rack",
+    "exile_core:fire_control"
   ]
 }

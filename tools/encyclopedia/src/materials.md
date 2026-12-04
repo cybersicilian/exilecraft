@@ -130,7 +130,7 @@ Tinkers' pig iron stays replaced by cast iron, and nahuatl is cut. Every other T
 
 ## Fantasy elements
 
-The six elements on row 8 of the Chemist's Chart, from the Design tab, with the materials each one makes.
+The six Starfall elements at the centre of the Chemist's Chart, from the Design tab, with the materials each one makes. Minecraft's own fantasy substances (redstone, glowstone, blaze, soul, slime, ender) fold into them, as the Design tab's makeup table says.
 
 | Element | Act | Source | Materials it makes | Smithing | Alchemy |
 | --- | --- | --- | --- | --- | --- |

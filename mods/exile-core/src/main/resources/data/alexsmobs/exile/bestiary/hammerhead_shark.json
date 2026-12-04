@@ -1,0 +1,13 @@
+{
+  "entity": "alexsmobs:hammerhead_shark",
+  "kind": "monster",
+  "act": 3,
+  "level": 30,
+  "habitat": [
+    "#c:is_ocean"
+  ],
+  "drops": "alexsmobs:entities/hammerhead_shark",
+  "weaknesses": [
+    "lightning"
+  ]
+}

@@ -1,0 +1,87 @@
+package com.cybersicilian.exile_core.compat;
+
+import com.cybersicilian.exile.rules.Accessories;
+import com.cybersicilian.exile_core.accessory.AccessoryPool;
+import com.cybersicilian.exile_core.inventory.AccessorySlots;
+import com.cybersicilian.exile_core.inventory.BackSlot;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Map;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
+import top.theillusivec4.curios.api.CuriosApi;
+import top.theillusivec4.curios.api.SlotContext;
+import top.theillusivec4.curios.api.type.ISlotType;
+import top.theillusivec4.curios.api.type.inventory.ICurioStacksHandler;
+import top.theillusivec4.curios.api.type.inventory.IDynamicStackHandler;
+import top.theillusivec4.curios.common.inventory.CurioSlot;
+
+/**
+ * Curios (9.6.1) as the pack's accessories: its {@code back} slot is the {@link BackSlot} (where a pack is worn, and
+ * where right-clicking the elytra puts it), and its slots are the inventory's accessory column: the back slot, the
+ * {@code curio} pool shown at its full size ({@link Accessories#POOL_MAX}, the places not open yet blocked), then any
+ * other visible slot types, in Curios' order.
+ * The only common class that names Curios; loaded only with it.
+ */
+public final class CuriosAccessories implements AccessorySlots.Source {
+    static final String BACK = "back", POOL = "curio";
+
+    private CuriosAccessories() {}
+
+    public static void init() {
+        BackSlot.provide(CuriosAccessories::back);
+        BackSlot.provideWear(CuriosAccessories::wear);
+        AccessorySlots.provide(new CuriosAccessories());
+    }
+
+    private static ItemStack back(LivingEntity entity) {
+        return CuriosApi.getCuriosInventory(entity).flatMap(h -> h.getStacksHandler(BACK))
+                .filter(s -> s.getSlots() > 0).map(s -> s.getStacks().getStackInSlot(0)).orElse(ItemStack.EMPTY);
+    }
+
+    /** One of the stack into the empty back slot, if Curios lets it go there (moved on the server only). */
+    private static boolean wear(Player player, ItemStack stack) {
+        return CuriosApi.getCuriosInventory(player).flatMap(h -> h.getStacksHandler(BACK)).map(handler -> {
+            IDynamicStackHandler stacks = handler.getStacks();
+            if (stacks.getSlots() == 0 || !stacks.getStackInSlot(0).isEmpty()) return false;
+            if (!CuriosApi.isStackValid(new SlotContext(BACK, player, 0, false, true), stack)) return false;
+            if (!player.level().isClientSide) stacks.setStackInSlot(0, stack.split(1));
+            return true;
+        }).orElse(false);
+    }
+
+    @Override
+    public List<AccessorySlots.Place> column(Player player) {
+        Map<String, ICurioStacksHandler> curios = CuriosApi.getCuriosInventory(player).map(h -> h.getCurios()).orElse(Map.of());
+        List<AccessorySlots.Place> out = new ArrayList<>();
+        ICurioStacksHandler back = curios.get(BACK);
+        for (int i = 0; back != null && i < back.getSlots(); i++) out.add(new AccessorySlots.Place(BACK, i, true));
+        ICurioStacksHandler pool = curios.get(POOL);
+        int open = pool == null ? 0 : pool.getSlots();
+        for (int i = 0; i < Accessories.poolShown(open); i++) out.add(new AccessorySlots.Place(POOL, i, i < open));
+        curios.values().stream()
+                .filter(s -> s.isVisible() && !s.getIdentifier().equals(BACK) && !s.getIdentifier().equals(POOL)
+                        && !s.getIdentifier().equals(AccessoryPool.FUSED))
+                .sorted(Comparator.comparingInt((ICurioStacksHandler s) -> order(player, s.getIdentifier()))
+                        .thenComparing(ICurioStacksHandler::getIdentifier))
+                .forEach(s -> {
+                    for (int i = 0; i < s.getSlots(); i++) out.add(new AccessorySlots.Place(s.getIdentifier(), i, true));
+                });
+        return out;
+    }
+
+    private static int order(Player player, String type) {
+        return CuriosApi.getSlot(type, player.level()).map(ISlotType::getOrder).orElse(Integer.MAX_VALUE);
+    }
+
+    @Override
+    public Slot slot(Player player, AccessorySlots.Place place, int x, int y) {
+        ICurioStacksHandler stacks = CuriosApi.getCuriosInventory(player).flatMap(h -> h.getStacksHandler(place.type())).orElse(null);
+        if (stacks == null || place.index() >= stacks.getSlots()) return null;
+        return new CurioSlot(player, stacks.getStacks(), place.index(), place.type(), x, y, stacks.getRenders(),
+                stacks.canToggleRendering());
+    }
+}

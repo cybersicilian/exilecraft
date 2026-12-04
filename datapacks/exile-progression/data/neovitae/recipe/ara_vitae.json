@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "s": {
+      "tag": "neovitae:vitae_stone"
+    },
+    "f": {
+      "item": "minecraft:furnace"
+    },
+    "c": {
+      "tag": "c:ingots/cobalt"
+    },
+    "r": {
+      "tag": "c:dusts/resonium"
+    }
+  },
+  "pattern": [
+    "srs",
+    "sfs",
+    "ccc"
+  ],
+  "result": {
+    "count": 1,
+    "id": "neovitae:ara_vitae"
+  }
+}

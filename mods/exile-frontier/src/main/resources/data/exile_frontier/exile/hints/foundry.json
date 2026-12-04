@@ -1,0 +1,22 @@
+{
+  "cast_lock": {
+    "trigger": "exile_frontier:sealed",
+    "match": "cast_lock",
+    "text": "exile_frontier.cast_lock.locked"
+  },
+  "keeper_seal": {
+    "trigger": "exile_frontier:sealed",
+    "match": "keeper_seal",
+    "text": "exile_frontier.keeper_seal.holds"
+  },
+  "descent_sealed": {
+    "trigger": "exile_frontier:sealed",
+    "match": "descent",
+    "text": "exile_frontier.descent.sealed"
+  },
+  "recall": {
+    "trigger": "exile_frontier:recall",
+    "match": "learned",
+    "text": "exile_frontier.recurrence.recall_learned"
+  }
+}

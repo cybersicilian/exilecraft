@@ -1,0 +1,168 @@
+// Exile Lantern: shared uniforms, constants and helpers.
+#ifndef EL_COMMON
+#define EL_COMMON
+
+// Dimensions (each world folder defines DIMENSION before including a program).
+#define DIM_OVERWORLD 0
+#define DIM_NETHER    1
+#define DIM_END       2
+#define DIM_GEARWARD  3
+#define DIM_KILN      4
+#define DIM_STORMWIRE 5
+#define DIM_PRISM     6
+#define DIM_DARK      7
+#ifndef DIMENSION
+#define DIMENSION DIM_OVERWORLD
+#endif
+#if DIMENSION == DIM_OVERWORLD || DIMENSION == DIM_GEARWARD || DIMENSION == DIM_STORMWIRE || DIMENSION == DIM_PRISM
+#define HAS_SKY
+#endif
+#if DIMENSION == DIM_OVERWORLD || DIMENSION == DIM_GEARWARD || DIMENSION == DIM_STORMWIRE || DIMENSION == DIM_PRISM
+#define HAS_SUN
+#endif
+
+// Material ids from block.properties / entity.properties.
+#define MAT_NONE      0
+#define MAT_LEAVES    10001
+#define MAT_PLANT     10002
+#define MAT_PLANT_TALL 10003
+#define MAT_WATER     10010
+#define MAT_FLAME     10020
+#define MAT_GLOW      10021
+#define MAT_LAVA      10022
+#define MAT_RESONANCE 10030
+#define MAT_FOUNDRY   10031
+#define MAT_GLASS     10040
+#define MAT_GLOSSY    10050
+#define MAT_POLISHED  10051
+#define MAT_METAL     10052
+#define MAT_WORN_METAL 10053
+
+// colortex1: r material code (* 255), g sky light, b heat (surfaceHeat, read by the heat haze).
+// colortex1 material codes (r channel * 255).
+#define CODE_NONE   0.0
+#define CODE_WATER  1.0
+#define CODE_GLASS  2.0
+#define CODE_CLOUD  3.0
+#define CODE_HAND   4.0
+
+uniform mat4 gbufferModelView;
+uniform mat4 gbufferModelViewInverse;
+uniform mat4 gbufferProjection;
+uniform mat4 gbufferProjectionInverse;
+uniform mat4 shadowModelView;
+uniform mat4 shadowModelViewInverse;
+uniform mat4 shadowProjection;
+
+uniform vec3 cameraPosition;
+uniform vec3 sunPosition;
+uniform vec3 moonPosition;
+uniform vec3 shadowLightPosition;
+uniform vec3 fogColor;
+uniform vec3 skyColor;
+
+uniform float frameTimeCounter;
+uniform float rainStrength;
+uniform float wetness;
+uniform float viewWidth;
+uniform float viewHeight;
+uniform float near;
+uniform float far;
+uniform float nightVision;
+uniform float blindness;
+uniform float darknessFactor;
+uniform float sunAngle;
+uniform float screenBrightness;
+
+uniform int worldTime;
+uniform int isEyeInWater;
+uniform int frameCounter;
+uniform int heldBlockLightValue;
+uniform int moonPhase;
+uniform ivec2 eyeBrightnessSmooth;
+
+// Custom uniforms (shaders.properties). Smoothed 0..1 weights of the biome you stand in.
+uniform float biomeSwamp;
+uniform float biomeDry;
+uniform float biomeCold;
+uniform float biomeForest;
+uniform float biomeJungle;
+uniform float biomeMushroom;
+
+const float PI = 3.14159265;
+const float TAU = 6.28318531;
+
+float saturate(float x) { return clamp(x, 0.0, 1.0); }
+vec3 saturate(vec3 x) { return clamp(x, 0.0, 1.0); }
+float luma(vec3 c) { return dot(c, vec3(0.2126, 0.7152, 0.0722)); }
+vec3 toLinear(vec3 c) { return pow(c, vec3(2.2)); }
+vec3 toGamma(vec3 c) { return pow(max(c, 0.0), vec3(1.0 / 2.2)); }
+vec3 hex(int h) { return toLinear(vec3((h >> 16) & 255, (h >> 8) & 255, h & 255) / 255.0); }
+
+float hash12(vec2 p) {
+    vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.x + p3.y) * p3.z);
+}
+vec2 hash22(vec2 p) {
+    vec3 p3 = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973));
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.xx + p3.yz) * p3.zy);
+}
+float hash13(vec3 p3) {
+    p3 = fract(p3 * 0.1031);
+    p3 += dot(p3, p3.zyx + 31.32);
+    return fract((p3.x + p3.y) * p3.z);
+}
+float valueNoise(vec2 p) {
+    vec2 i = floor(p), f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    float a = hash12(i), b = hash12(i + vec2(1, 0)), c = hash12(i + vec2(0, 1)), d = hash12(i + vec2(1, 1));
+    return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+}
+float valueNoise3(vec3 p) {
+    vec3 i = floor(p), f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    float n000 = hash13(i), n100 = hash13(i + vec3(1, 0, 0)), n010 = hash13(i + vec3(0, 1, 0)), n110 = hash13(i + vec3(1, 1, 0));
+    float n001 = hash13(i + vec3(0, 0, 1)), n101 = hash13(i + vec3(1, 0, 1)), n011 = hash13(i + vec3(0, 1, 1)), n111 = hash13(i + vec3(1, 1, 1));
+    return mix(mix(mix(n000, n100, f.x), mix(n010, n110, f.x), f.y), mix(mix(n001, n101, f.x), mix(n011, n111, f.x), f.y), f.z);
+}
+
+vec3 projectAndDivide(mat4 m, vec3 p) { vec4 h = m * vec4(p, 1.0); return h.xyz / h.w; }
+vec3 screenToView(vec3 screen) { return projectAndDivide(gbufferProjectionInverse, screen * 2.0 - 1.0); }
+vec3 viewToWorld(vec3 view) { return mat3(gbufferModelViewInverse) * view; } // direction / camera-relative
+float linearDepth(float d) { return (2.0 * near * far) / (far + near - (d * 2.0 - 1.0) * (far - near)); }
+
+vec2 octEncode(vec3 n) {
+    n /= abs(n.x) + abs(n.y) + abs(n.z);
+    vec2 e = n.z >= 0.0 ? n.xy : (1.0 - abs(n.yx)) * vec2(n.x >= 0.0 ? 1.0 : -1.0, n.y >= 0.0 ? 1.0 : -1.0);
+    return e * 0.5 + 0.5;
+}
+vec3 octDecode(vec2 e) {
+    e = e * 2.0 - 1.0;
+    vec3 n = vec3(e, 1.0 - abs(e.x) - abs(e.y));
+    float t = max(-n.z, 0.0);
+    n.xy += vec2(n.x >= 0.0 ? -t : t, n.y >= 0.0 ? -t : t);
+    return normalize(n);
+}
+
+// How hot a surface reads for the heat haze (stored in colortex1.b): lava fully, flames and Foundry
+// mortar a little, anything else only when it sits right against a light-15 source (lava, fire, glowstone).
+float surfaceHeat(int m, float blockLight) {
+    if (m == MAT_LAVA) return 1.0;
+    float h = smoothstep(0.88, 0.97, blockLight) * 0.3;
+    if (m == MAT_FLAME) h = max(h, 0.45);
+    if (m == MAT_FOUNDRY) h = max(h, 0.3);
+    return h;
+}
+
+// The Resonance breath: one slow cycle (about 11 s), shared by every Resonance glow so they pulse together.
+float resonanceBreath() {
+#ifdef RESONANCE_PULSE
+    return 0.78 + 0.22 * sin(frameTimeCounter * (TAU / 11.0));
+#else
+    return 1.0;
+#endif
+}
+
+#endif

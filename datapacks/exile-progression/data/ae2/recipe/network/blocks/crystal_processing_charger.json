@@ -6,11 +6,14 @@
     },
     "b": {
       "tag": "c:ingots/nickel"
+    },
+    "c": {
+      "item": "oritech:magnetic_coil"
     }
   },
   "pattern": [
     "aba",
-    "a  ",
+    "ac ",
     "aba"
   ],
   "result": {

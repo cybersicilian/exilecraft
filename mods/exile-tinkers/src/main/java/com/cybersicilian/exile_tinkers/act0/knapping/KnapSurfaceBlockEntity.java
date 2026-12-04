@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_tinkers.act0.knapping;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.knapping.KnapGrid;
@@ -34,6 +35,7 @@ import org.jetbrains.annotations.Nullable;
  * A knapping surface's work: which chips are left ({@link KnapGrid}), the stone it was laid from, the Tinkers
  * material its heads are made of, and the head being worked. The chips, the display block and the chosen head's
  * mask go to the client for the renderer; the pattern table itself stays on the server.
+ * Wood and bone are cut at the pixel instead, on a carving ({@code act0/carving}).
  */
 @KeepsState.Exempt("A worksite: a stone laid down to knap; breaking it returns the stone.")
 public class KnapSurfaceBlockEntity extends BlockEntity {
@@ -88,19 +90,18 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
 
     /** Sneak-use: turns to the next head this stone can still become, and shows its outline. */
     void cycle(ServerPlayer player) {
-        List<KnapTable.Pattern> patterns = KnapTable.patternsFor(material);
+        List<KnapTable.Pattern> patterns = KnapTable.patternsFor(material, Medium.STONE);
         if (patterns.isEmpty()) {
-            player.displayClientMessage(Component.translatable("exile_tinkers.knapping.no_heads"), true);
+            Cue.no(player, worldPosition);
             return;
         }
         int current = indexOf(patterns, pattern);
         int next = KnapGrid.next(chips, masks(patterns), current);
         if (next < 0) {
-            player.displayClientMessage(Component.translatable("exile_tinkers.knapping.no_fit"), true);
+            Cue.no(player, worldPosition);   // no other head fits the chips left
             return;
         }
-        choose(patterns.get(next));
-        player.displayClientMessage(Component.translatable("exile_tinkers.knapping.head", headName(pattern)), true);
+        choose(patterns.get(next));   // the new head's outline appears on the stone
         level.playSound(null, worldPosition, display.defaultBlockState().getSoundType().getStepSound(),
                 SoundSource.BLOCKS, 0.4F, 1.4F);
     }
@@ -108,21 +109,20 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
     /** Strikes the chip at (x, y) with a stone; true when the stone hit stone (and so wears, {@link HammerWear}). */
     boolean strike(ServerPlayer player, int x, int y) {
         ServerLevel server = (ServerLevel) level;
-        List<KnapTable.Pattern> patterns = KnapTable.patternsFor(material);
+        List<KnapTable.Pattern> patterns = KnapTable.patternsFor(material, Medium.STONE);
         KnapTable.Pattern chosen = pattern == null ? null : KnapTable.pattern(pattern);
-        if (chosen == null || !chosen.accepts(material)) {
+        if (chosen == null || !chosen.accepts(material, Medium.STONE)) {
             // The first chip struck picks the head: the first on the wheel that does not keep it.
             int i = KnapGrid.choose(chips, masks(patterns), x, y);
             if (i < 0) {
-                player.displayClientMessage(Component.translatable("exile_tinkers.knapping.choose"), true);
+                Cue.no(player, worldPosition);
                 return false;
             }
             chosen = patterns.get(i);
-            choose(chosen);
-            player.displayClientMessage(Component.translatable("exile_tinkers.knapping.head", headName(pattern)), true);
+            choose(chosen);   // its outline appears on the stone
         }
-        KnapGrid.Strike strike = KnapGrid.strike(chips, chosen.mask(), x, y);
         BlockState look = display.defaultBlockState();
+        KnapGrid.Strike strike = KnapGrid.strike(chips, chosen.mask(), x, y);
         double cx = worldPosition.getX() + (x + 0.5) / KnapGrid.SIZE;
         double cz = worldPosition.getZ() + (y + 0.5) / KnapGrid.SIZE;
         double cy = worldPosition.getY() + KnapSurfaceBlock.HEIGHT;
@@ -142,7 +142,6 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
                 play(look.getSoundType().getBreakSound(), 1.0F, 0.6F);
                 server.sendParticles(dust, worldPosition.getX() + 0.5, cy, worldPosition.getZ() + 0.5, 30,
                         0.3, 0.05, 0.3, 0.1);
-                player.displayClientMessage(Component.translatable("exile_tinkers.knapping.ruined"), true);
                 server.removeBlock(worldPosition, false);
             }
             case DONE -> {
@@ -177,7 +176,7 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
         }
     }
 
-    private static void train(ServerPlayer player, KnapTable.Pattern pattern) {
+    private void train(ServerPlayer player, KnapTable.Pattern pattern) {
         if (ExileXp.of(player).progress().level(Skill.SMITHING) >= XP_LEVEL_CAP) {
             return;
         }

@@ -1,0 +1,10 @@
+{
+  "entity": "friendsandfoes:tuff_golem",
+  "kind": "creature",
+  "act": 3,
+  "level": 30,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "drops": "friendsandfoes:entities/tuff_golem"
+}

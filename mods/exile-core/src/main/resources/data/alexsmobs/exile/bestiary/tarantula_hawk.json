@@ -1,0 +1,13 @@
+{
+  "entity": "alexsmobs:tarantula_hawk",
+  "kind": "creature",
+  "act": 1,
+  "level": 10,
+  "habitat": [
+    "#c:is_desert"
+  ],
+  "drops": "alexsmobs:entities/tarantula_hawk",
+  "weaknesses": [
+    "blunt"
+  ]
+}

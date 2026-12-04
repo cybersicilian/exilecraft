@@ -57,7 +57,7 @@ public final class Ledger {
     }
 
     /** The choices the book can make. */
-    public enum Action { PERK, ATTRIBUTE, FEAT, BACKGROUND, LEGENDARY, FLAW }
+    public enum Action { PERK, ATTRIBUTE, FEAT, BACKGROUND, LEGENDARY, FLAW, PIN, CONTEST_ROOM }
 
     /** Client to server: a choice made in the book. */
     public record Act(Action action, String arg) implements CustomPacketPayload {
@@ -133,10 +133,34 @@ public final class Ledger {
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
+    /** Server to client: a new note was written in the Ledger (a first-steps hint); the HUD shows the quill. */
+    public record Noted() implements CustomPacketPayload {
+        public static final Type<Noted> TYPE = new Type<>(id("ledger_noted"));
+        public static final StreamCodec<FriendlyByteBuf, Noted> CODEC = StreamCodec.unit(new Noted());
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    /**
+     * Server to client: the Leads changed (a lead written in or a step ticked: {@code small}; a lead or chapter
+     * closed: not). The HUD shows the quill mark and the Leads ribbon keeps a dot until read.
+     */
+    public record Led(boolean small) implements CustomPacketPayload {
+        public static final Type<Led> TYPE = new Type<>(id("ledger_led"));
+        public static final StreamCodec<FriendlyByteBuf, Led> CODEC = StreamCodec.of(
+                (buf, l) -> buf.writeBoolean(l.small), buf -> new Led(buf.readBoolean()));
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
     /** Client-side handlers, set by the client init so this class never loads client code on a server. */
     public static volatile Consumer<Pages> onPages = p -> {};
     public static volatile Consumer<Gain> onGain = g -> {};
     public static volatile Consumer<Hud> onHud = h -> {};
+    public static volatile Runnable onNoted = () -> {};
+    public static volatile Consumer<Led> onLed = l -> {};
 
     private static final Map<UUID, Hud> SENT = new HashMap<>();
 
@@ -150,7 +174,9 @@ public final class Ledger {
                 }))
                 .playToClient(Pages.TYPE, Pages.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onPages.accept(msg)))
                 .playToClient(Gain.TYPE, Gain.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onGain.accept(msg)))
-                .playToClient(Hud.TYPE, Hud.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onHud.accept(msg))));
+                .playToClient(Hud.TYPE, Hud.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onHud.accept(msg)))
+                .playToClient(Noted.TYPE, Noted.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onNoted.run()))
+                .playToClient(Led.TYPE, Led.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onLed.accept(msg))));
         NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post e) -> {
             if (e.getEntity() instanceof ServerPlayer p && p.tickCount % 40 == 0) syncHud(p, false);
         });
@@ -158,6 +184,18 @@ public final class Ledger {
             if (e.getEntity() instanceof ServerPlayer p) syncHud(p, true);
         });
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> SENT.remove(e.getEntity().getUUID()));
+    }
+
+    /** A note was written in the book: a quiet scratch of the quill, and the HUD's quill mark. */
+    public static void noted(ServerPlayer player) {
+        player.playNotifySound(SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.35f, 1.4f);
+        PacketDistributor.sendToPlayer(player, new Noted());
+    }
+
+    /** The Leads changed: a quill scratch for a small change (closing has its own sound), and the HUD's quill. */
+    public static void led(ServerPlayer player, boolean small) {
+        if (small) player.playNotifySound(SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.3f, 1.6f);
+        PacketDistributor.sendToPlayer(player, new Led(small));
     }
 
     public static void sendPages(ServerPlayer player) {
@@ -232,13 +270,25 @@ public final class Ledger {
                 said = Component.translatable(ok ? "exile_core.cmd.legendary" : "exile_core.cmd.not_legendary",
                         Component.translatable("exile_core.skill." + arg));
             }
+            case PIN -> {
+                var lp = com.cybersicilian.exile_core.leads.ExileLeads.of(player);
+                ok = lp.pin(arg.isEmpty() || arg.equals(lp.pinned()) ? null : arg);
+                said = Component.empty();
+            }
+            case CONTEST_ROOM -> {
+                int i;
+                try { i = Integer.parseInt(arg); } catch (NumberFormatException ex) { i = -1; }
+                ok = com.cybersicilian.exile_core.house.Houses.contest(player, i);
+                said = Component.empty(); // the page answers: the room's name fades to "being weighed"
+            }
             case FLAW -> {
                 ok = p.buyOffFlaw();
                 said = Component.translatable(ok ? "exile_core.cmd.flaw_off" : "exile_core.cmd.flaw_kept");
             }
             default -> said = Component.empty();
         }
-        player.displayClientMessage(said, true);
+        // the book answers by itself: the page refreshes with the choice inked in, or a dull tap when it can't be had
+        if (!ok) player.playNotifySound(SoundEvents.BOOK_PUT, SoundSource.PLAYERS, 0.6f, 0.7f);
         if (ok) {
             player.level().playSound(null, player.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.8f, 1.2f);
             syncHud(player, true);

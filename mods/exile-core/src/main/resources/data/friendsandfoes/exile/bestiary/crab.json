@@ -1,0 +1,13 @@
+{
+  "entity": "friendsandfoes:crab",
+  "kind": "creature",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#c:is_beach"
+  ],
+  "drops": "friendsandfoes:entities/crab",
+  "weaknesses": [
+    "blunt"
+  ]
+}

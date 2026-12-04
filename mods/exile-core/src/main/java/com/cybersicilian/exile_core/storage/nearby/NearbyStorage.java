@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.Pos;
 import com.cybersicilian.exile.rules.Stockpiles;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.ExileServices;
+import com.cybersicilian.exile_core.storage.PackAnimals;
 import com.cybersicilian.exile_core.storage.StockpileData;
 import com.cybersicilian.exile_core.storage.StockpileService;
 import com.cybersicilian.exile_core.storage.StorageRules;
@@ -25,6 +26,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.animal.horse.AbstractChestedHorse;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
@@ -168,7 +170,7 @@ public final class NearbyStorage {
     }
 
     static void take(ServerPlayer p, Take t) {
-        int want = Math.max(1, Math.min(64, t.count()));
+        int want = Math.max(1, Math.min(com.cybersicilian.exile.rules.stack.StackSizes.MAX, t.count()));
         ItemStack got = ExileServices.stockpiles().takeNear(p.level(), p.blockPosition(), REACH,
                 s -> BuiltInRegistries.ITEM.getKey(s.getItem()).equals(t.item()), want, false);
         if (!got.isEmpty()) {
@@ -194,8 +196,7 @@ public final class NearbyStorage {
             inv.setChanged();
             p.level().playSound(null, p.blockPosition(), SoundEvents.BUNDLE_INSERT, SoundSource.PLAYERS, 0.7f, 1f);
         }
-        p.displayClientMessage(moved > 0 ? Component.translatable("exile_core.nearby.stacked", moved)
-                : Component.translatable("exile_core.nearby.stacked_none"), true);
+        if (moved == 0) p.playNotifySound(SoundEvents.DECORATED_POT_INSERT_FAIL, SoundSource.PLAYERS, 0.6f, 1f);   // nothing to stack
         sendContents(p);
         return moved;
     }
@@ -228,6 +229,18 @@ public final class NearbyStorage {
                 ItemStack st = h.getStackInSlot(i);
                 if (!st.isEmpty() && items.contains(BuiltInRegistries.ITEM.getKey(st.getItem()))) {
                     if (seen.add(bp.immutable())) out.add(bp.immutable());
+                    break;
+                }
+            }
+        }
+        // Pack animals light up where they stand.
+        for (AbstractChestedHorse animal : PackAnimals.near(level, min, max)) {
+            if (out.size() >= MAX_FOUND) break;
+            IItemHandler h = PackAnimals.packs(animal);
+            for (int i = 0; i < h.getSlots(); i++) {
+                ItemStack st = h.getStackInSlot(i);
+                if (!st.isEmpty() && items.contains(BuiltInRegistries.ITEM.getKey(st.getItem()))) {
+                    if (seen.add(animal.blockPosition())) out.add(animal.blockPosition());
                     break;
                 }
             }

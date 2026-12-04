@@ -1,0 +1,13 @@
+{
+  "entity": "enderzoology:owl",
+  "kind": "creature",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#minecraft:is_forest"
+  ],
+  "drops": "enderzoology:entities/owl",
+  "weaknesses": [
+    "ranged"
+  ]
+}

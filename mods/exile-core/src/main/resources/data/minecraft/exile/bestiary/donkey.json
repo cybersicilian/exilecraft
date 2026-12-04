@@ -1,0 +1,14 @@
+{
+  "entity": "minecraft:donkey",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "#minecraft:is_savanna",
+    "minecraft:meadow",
+    "minecraft:plains",
+    "minecraft:sunflower_plains"
+  ],
+  "drops": "minecraft:entities/donkey",
+  "lore": "exile_core.bestiary.minecraft.donkey.lore",
+  "behaviour": "exile_core.bestiary.minecraft.donkey.behaviour"
+}

@@ -1,0 +1,16 @@
+{
+  "exp": 0,
+  "inputs": [
+    {
+      "tag": "c:leathers"
+    },
+    {
+      "tag": "minecraft:wooden_pressure_plates"
+    }
+  ],
+  "output": {
+    "count": 1,
+    "id": "ars_nouveau:glyph_underfoot"
+  },
+  "type": "ars_nouveau:glyph"
+}

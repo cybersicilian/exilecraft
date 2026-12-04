@@ -1,0 +1,81 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#irons_artifice:ammo",
+      "required": false
+    },
+    {
+      "id": "irons_artifice:bullet_box",
+      "required": false
+    },
+    {
+      "id": "cgs:round_revolver",
+      "required": false
+    },
+    {
+      "id": "cgs:round_revolver_blank",
+      "required": false
+    },
+    {
+      "id": "cgs:round_revolver_piercing",
+      "required": false
+    },
+    {
+      "id": "cgs:round_shotgun",
+      "required": false
+    },
+    {
+      "id": "cgs:round_shotgun_blank",
+      "required": false
+    },
+    {
+      "id": "cgs:round_shotgun_flechette",
+      "required": false
+    },
+    {
+      "id": "cgs:round_shotgun_flechette_steel",
+      "required": false
+    },
+    {
+      "id": "cgs:round_shotgun_incendiary",
+      "required": false
+    },
+    {
+      "id": "cgs:round_gatling",
+      "required": false
+    },
+    {
+      "id": "cgs:round_gatling_blank",
+      "required": false
+    },
+    {
+      "id": "cgs:round_gatling_piercing",
+      "required": false
+    },
+    {
+      "id": "cgs:round_belt",
+      "required": false
+    },
+    {
+      "id": "cgs:nail",
+      "required": false
+    },
+    {
+      "id": "cgs:nail_steel",
+      "required": false
+    },
+    {
+      "id": "cgs:paper_cartridge",
+      "required": false
+    },
+    {
+      "id": "cgs:rocket",
+      "required": false
+    },
+    {
+      "id": "cgs:rocket_small",
+      "required": false
+    }
+  ]
+}

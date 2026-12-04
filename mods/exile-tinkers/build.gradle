@@ -35,6 +35,10 @@ neoForge {
         client {
             client()
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            // Dev only: ./gradlew :exile-tinkers:runClient -PlensTour=emi runs an Exile Lens tour (mods/exile-lens/tours)
+            // in this client, which has Core, Tinkers and EMI: it makes a world, shoots each stop and quits.
+            systemProperty 'exile.lens.tours', file('../exile-lens/tours').absolutePath
+            systemProperty 'exile.lens.autotour', (project.findProperty('lensTour') ?: '').toString()
         }
         server {
             server()
@@ -98,12 +102,21 @@ dependencies {
     localRuntime "maven.modrinth:DGaH8Rh0:${apothic_attributes_version}"
     localRuntime "maven.modrinth:pL8MtgqY:${apothic_enchanting_version}"
 
+    // EMI 1.1.24+1.21.1 (Modrinth fRiHVvU7, version 5sIPA1To: the file pack/mods/emi.pw.toml pins), the pack's recipe
+    // viewer. Optional: only compat/emi names its classes, and EMI finds the plugin by its @EmiEntrypoint.
+    compileOnly 'maven.modrinth:fRiHVvU7:5sIPA1To'
+    localRuntime 'maven.modrinth:fRiHVvU7:5sIPA1To'
+
     // Exile Frontier's Foundry stone breaker hook (FoundryStone.registerBreaker). Optional at runtime: only
     // compat/FrontierCompat names its classes, behind ModList.isLoaded("exile_frontier"). Resolved from the
-    // composite build; Frontier needs Exile Core at runtime.
+    // composite build; Frontier needs Exile Core and Exile Commons at runtime.
     compileOnly "com.cybersicilian.exile_frontier:exile_frontier:0.1.0"
     localRuntime "com.cybersicilian.exile_frontier:exile_frontier:0.1.0"
+    // Frontier requires Exile Commons at runtime (its townsfolk), and localRuntime is not transitive.
+    localRuntime "com.cybersicilian.exile_commons:exile_commons:0.1.0"
     localRuntime "com.cybersicilian.exile_core:exile_core:0.1.0"
+    // Exile Lens (dev only), for unattended tours of this client: only with -PlensTour, never in the jar.
+    if (project.findProperty('lensTour')) localRuntime "com.cybersicilian.exile_lens:exile_lens:0.1.0"
     // Act 0 (act0/): knapping's fit rule (com.cybersicilian.exile.rules.knapping) and Smithing XP (ExileXp) come
     // from Exile Core's jar, as Frontier does (one copy of the rules in the pack).
     compileOnly "com.cybersicilian.exile_core:exile_core:0.1.0"

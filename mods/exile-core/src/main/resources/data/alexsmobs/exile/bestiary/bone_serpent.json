@@ -1,0 +1,17 @@
+{
+  "entity": "alexsmobs:bone_serpent",
+  "kind": "monster",
+  "act": 5,
+  "level": 50,
+  "habitat": [
+    "minecraft:the_nether"
+  ],
+  "drops": "alexsmobs:entities/bone_serpent",
+  "weaknesses": [
+    "blunt",
+    "cold"
+  ],
+  "resistances": [
+    "fire"
+  ]
+}

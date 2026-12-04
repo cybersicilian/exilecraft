@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.pottery;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -53,21 +54,22 @@ public class MouldBlockEntity extends BlockEntity {
         Molten m = crucible.get(PotteryRegistry.MOLTEN.get());
         if (m == null || m.amount() <= 0) return false;
         if (!empty()) {
-            player.displayClientMessage(Component.translatable("exile_core.pottery.mould.full"), true);
+            Cue.no(player, worldPosition);
             return true;
         }
         PotteryTables.Casting c = PotteryTables.casting(getBlockState().getBlock().asItem(), m.fluid());
         if (c == null) {
-            player.displayClientMessage(Component.translatable("exile_core.pottery.mould.wrong_metal", Molten.fluidName(m.fluid())), true);
+            Cue.no(player, worldPosition);
             return true;
         }
         if (m.amount() < c.amount()) {
-            player.displayClientMessage(Component.translatable("exile_core.pottery.mould.not_enough", c.amount(), m.amount()), true);
+            Cue.no(player, worldPosition);   // the dial shows how short the crucible is
+            Cue.glance(player, worldPosition, Cue.Gauge.FILL, m.amount() / (double) c.amount(), crucible);
             return true;
         }
         ItemStack result = c.result().make();
         if (result.isEmpty()) {
-            player.displayClientMessage(Component.translatable("exile_core.pottery.mould.wrong_metal", Molten.fluidName(m.fluid())), true);
+            Cue.no(player, worldPosition);
             return true;
         }
         int left = m.amount() - c.amount();
@@ -86,13 +88,16 @@ public class MouldBlockEntity extends BlockEntity {
     /** An empty hand on a cold casting breaks the mould open and hands over the casting. */
     public void open(ServerPlayer player) {
         if (empty()) {
+            // nothing poured yet: a ghost of a crucible asks for metal (or a plain knock if nothing casts here)
             PotteryTables.Casting any = PotteryTables.anyCasting(getBlockState().getBlock().asItem());
-            player.displayClientMessage(any == null ? Component.translatable("exile_core.pottery.mould.unused")
-                    : Component.translatable("exile_core.pottery.mould.needs", any.amount()), true);
+            if (any == null) Cue.no(player, worldPosition);
+            else Cue.want(player, worldPosition, new ItemStack(PotteryRegistry.CRUCIBLE.get()));
             return;
         }
         if (hot()) {
-            player.displayClientMessage(Component.translatable("exile_core.pottery.mould.hot", Math.round(heat() * 100)), true);
+            // still glowing: the heat dial runs down as it cools, and it hisses at your hand
+            if (level != null) level.playSound(null, worldPosition, SoundEvents.LAVA_EXTINGUISH, SoundSource.BLOCKS, 0.3f, 1.8f);
+            Cue.glance(player, worldPosition, Cue.Gauge.HEAT, heat(), cast);
             return;
         }
         ItemStack out = cast;

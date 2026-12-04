@@ -1,0 +1,15 @@
+{
+  "entity": "deeperdarker:angler_fish",
+  "kind": "monster",
+  "act": 6,
+  "level": 50,
+  "habitat": [
+    "deeperdarker:otherside"
+  ],
+  "drops": "deeperdarker:entities/angler_fish",
+  "weaknesses": [
+    "fire"
+  ],
+  "lore": "exile_frontier.bestiary.deeperdarker.angler_fish.lore",
+  "behaviour": "exile_frontier.bestiary.deeperdarker.angler_fish.behaviour"
+}

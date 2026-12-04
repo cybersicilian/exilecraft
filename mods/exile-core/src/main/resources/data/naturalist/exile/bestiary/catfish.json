@@ -1,0 +1,18 @@
+{
+  "entity": "naturalist:catfish",
+  "kind": "creature",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#c:is_river",
+    "#c:is_swamp",
+    "minecraft:mangrove_swamp",
+    "minecraft:swamp"
+  ],
+  "drops": "naturalist:entities/catfish",
+  "lore": "exile_core.bestiary.naturalist.catfish.lore",
+  "behaviour": "exile_core.bestiary.naturalist.catfish.behaviour",
+  "weaknesses": [
+    "lightning"
+  ]
+}

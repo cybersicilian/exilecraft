@@ -1,0 +1,10 @@
+{
+  "entity": "alexsmobs:rocky_roller",
+  "kind": "monster",
+  "act": 3,
+  "level": 30,
+  "habitat": [
+    "minecraft:dripstone_caves"
+  ],
+  "drops": "alexsmobs:entities/rocky_roller"
+}

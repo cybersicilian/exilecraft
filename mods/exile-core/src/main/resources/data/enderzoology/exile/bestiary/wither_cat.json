@@ -1,0 +1,10 @@
+{
+  "entity": "enderzoology:wither_cat",
+  "kind": "monster",
+  "act": 4,
+  "level": 40,
+  "habitat": [
+    "#c:is_swamp"
+  ],
+  "drops": "enderzoology:entities/wither_cat"
+}

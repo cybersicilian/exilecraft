@@ -9,8 +9,6 @@
     "chipped:blank_granite_carving",
     "chipped:carved_granite",
     "chipped:checkered_granite_tiles",
-    "chipped:cobbled_granite",
-    "chipped:cracked_granite_bricks",
     "chipped:cracked_disordered_granite_bricks",
     "chipped:cracked_flat_granite_tiles",
     "chipped:creeper_granite_carving",
@@ -63,6 +61,15 @@
     "chipped:fine_granite_pillar",
     "chipped:ornate_granite_pillar",
     "chipped:simple_granite_pillar",
-    "chipped:massive_granite_bricks"
+    "chipped:massive_granite_bricks",
+    "stoneworks:chiseled_granite",
+    "stoneworks:cobbled_granite",
+    "stoneworks:cracked_granite_bricks",
+    "stoneworks:cracked_granite_tiles",
+    "stoneworks:granite_pavers",
+    "stoneworks:granite_plates",
+    "stoneworks:granite_shingles",
+    "stoneworks:mossy_cobbled_granite",
+    "stoneworks:mossy_granite_bricks"
   ]
 }

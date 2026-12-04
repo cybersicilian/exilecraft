@@ -9,8 +9,6 @@
     "chipped:blank_calcite_carving",
     "chipped:carved_calcite",
     "chipped:checkered_calcite_tiles",
-    "chipped:cobbled_calcite",
-    "chipped:cracked_calcite_bricks",
     "chipped:cracked_disordered_calcite_bricks",
     "chipped:cracked_flat_calcite_tiles",
     "chipped:creeper_calcite_carving",
@@ -63,6 +61,15 @@
     "chipped:fine_calcite_pillar",
     "chipped:ornate_calcite_pillar",
     "chipped:simple_calcite_pillar",
-    "chipped:massive_calcite_bricks"
+    "chipped:massive_calcite_bricks",
+    "stoneworks:calcite_pavers",
+    "stoneworks:calcite_plates",
+    "stoneworks:calcite_shingles",
+    "stoneworks:chiseled_calcite",
+    "stoneworks:cobbled_calcite",
+    "stoneworks:cracked_calcite_bricks",
+    "stoneworks:cracked_calcite_tiles",
+    "stoneworks:mossy_calcite_bricks",
+    "stoneworks:mossy_cobbled_calcite"
   ]
 }

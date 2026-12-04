@@ -1,0 +1,25 @@
+{
+  "exp": 0,
+  "inputs": [
+    {
+      "item": "ars_nouveau:abjuration_essence"
+    },
+    {
+      "item": "minecraft:milk_bucket"
+    },
+    {
+      "item": "minecraft:milk_bucket"
+    },
+    {
+      "item": "minecraft:milk_bucket"
+    },
+    {
+      "tag": "irons_spellbooks:holy_focus"
+    }
+  ],
+  "output": {
+    "count": 1,
+    "id": "ars_nouveau:glyph_dispel"
+  },
+  "type": "ars_nouveau:glyph"
+}

@@ -9,8 +9,6 @@
     "chipped:blank_andesite_carving",
     "chipped:carved_andesite",
     "chipped:checkered_andesite_tiles",
-    "chipped:cobbled_andesite",
-    "chipped:cracked_andesite_bricks",
     "chipped:cracked_disordered_andesite_bricks",
     "chipped:cracked_flat_andesite_tiles",
     "chipped:creeper_andesite_carving",
@@ -63,6 +61,15 @@
     "chipped:fine_andesite_pillar",
     "chipped:ornate_andesite_pillar",
     "chipped:simple_andesite_pillar",
-    "chipped:massive_andesite_bricks"
+    "chipped:massive_andesite_bricks",
+    "stoneworks:andesite_pavers",
+    "stoneworks:andesite_plates",
+    "stoneworks:andesite_shingles",
+    "stoneworks:chiseled_andesite",
+    "stoneworks:cobbled_andesite",
+    "stoneworks:cracked_andesite_bricks",
+    "stoneworks:cracked_andesite_tiles",
+    "stoneworks:mossy_andesite_bricks",
+    "stoneworks:mossy_cobbled_andesite"
   ]
 }

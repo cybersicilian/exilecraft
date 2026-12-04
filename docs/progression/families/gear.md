@@ -66,7 +66,7 @@ Configs: `pack/config/tconstruct-common.toml` (no starting book, no gravel-to-fl
 tools, no ingotless alloys), `pack/config/apotheosis/apotheosis.cfg` (manual world tiers off),
 `pack/config/apothic_spawners.cfg` (silk level -1), `pack/config/create-stuff-additions.toml` (its enchantments and drone
 modules off), `pack/config/ftbultimine-server.snbt` (3 blocks until the Mining hook, tool required, no log stripping or
-crop harvesting), `pack/defaultconfigs/firstaid-server.toml` (#80: head not fatal, no sleep heal, max health unscaled and
+crop harvesting), `pack/config/firstaid-server.toml` (#80: head not fatal, no sleep heal, max health unscaled and
 uncapped, injury debuffs off).
 
 Core data: `exile/furniture/tconstruct.json` acts follow the ladder (part builder and tinker station Act 0, worktable

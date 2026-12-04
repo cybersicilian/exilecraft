@@ -3,13 +3,11 @@ package com.cybersicilian.exile_legends.roads;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
-import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Random;
-import java.util.Set;
 import java.util.UUID;
 
 /**
@@ -17,15 +15,13 @@ import java.util.UUID;
  * into {@link TownView}s and {@link LinkView}s once a day; this decides departures. No Minecraft types.
  *
  * <ul>
- *   <li><b>Peddlers</b> carry what one town has too much of to a linked town that is short of it and pays more,
- *       at most one per link at a time.</li>
+ *   <li><b>Merchants</b> are not planned here: they are lasting people who run circuits ({@link MerchantRules}),
+ *       using {@link #cargoFor} to choose their loads.</li>
  *   <li><b>Refugees</b> leave a town whose mood has fallen badly, for a linked town with room.</li>
  *   <li><b>Pilgrims</b> walk from a town to a place the Chronicle remembers, and pay a guide.</li>
  * </ul>
  */
 public final class RoadPlanner {
-    /** Daily chance a link without a peddler on it sends one, when there is something worth carrying. */
-    public static final double PEDDLER_CHANCE = 0.35;
     /** A town below this mood sends refugees. */
     public static final double REFUGEE_MOOD = 25;
     public static final double REFUGEE_CHANCE = 0.3;
@@ -119,21 +115,6 @@ public final class RoadPlanner {
         Map<UUID, TownView> byId = new LinkedHashMap<>();
         towns.forEach(t -> byId.put(t.id(), t));
         int room = MAX_ON_ROAD - onRoad.size();
-        Set<String> busy = new HashSet<>();
-        for (Traveler t : onRoad) {
-            if (t.role == Traveler.Role.PEDDLER && t.to != null) busy.add(key(t.from, t.to));
-        }
-        for (LinkView link : links) {
-            if (room - out.size() <= 0) break;
-            if (busy.contains(key(link.a(), link.b()))) continue;
-            TownView a = byId.get(link.a()), b = byId.get(link.b());
-            if (a == null || b == null) continue;
-            if (rng.nextDouble() >= PEDDLER_CHANCE) continue;
-            boolean aFirst = rng.nextBoolean();
-            peddler(day, aFirst ? a : b, aFirst ? b : a, link, rng)
-                    .or(() -> peddler(day, aFirst ? b : a, aFirst ? a : b, link, rng))
-                    .ifPresent(out::add);
-        }
         for (TownView t : towns) {
             if (room - out.size() <= 0) break;
             refugees(day, t, linkedTo(t, links, byId), lastRefugees, rng).ifPresent(out::add);
@@ -143,18 +124,6 @@ public final class RoadPlanner {
             pilgrim(day, t, landmarks, rng).ifPresent(out::add);
         }
         return out;
-    }
-
-    static Optional<Traveler> peddler(long day, TownView from, TownView to, LinkView link, Random rng) {
-        int capacity = (int) Math.max(4, Math.min(64, link.cargoPerDay()));
-        Map<String, Integer> cargo = cargoFor(from, to, capacity);
-        if (cargo.isEmpty()) return Optional.empty();
-        Traveler t = new Traveler(UUID.randomUUID(), Traveler.Role.PEDDLER, from.id(), to.id(), from.name(), to.name(),
-                from.dimension(), from.x(), from.z(), to.x(), to.z(), day + rng.nextDouble() * 0.25,
-                travelDays(link.length(), link.kind()));
-        t.cargo.putAll(cargo);
-        t.people = 1;
-        return Optional.of(t);
     }
 
     /** Linked towns of {@code t}, nearest first. */
@@ -220,9 +189,5 @@ public final class RoadPlanner {
 
     public static long guideFee(double length) {
         return Math.max(5, Math.round(length / 100.0 * GUIDE_FEE_PER_100));
-    }
-
-    private static String key(UUID x, UUID y) {
-        return x.compareTo(y) < 0 ? x + "|" + y : y + "|" + x;
     }
 }

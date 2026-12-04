@@ -3,15 +3,12 @@
   "values": [
     "end_stone",
     "chipped:end_stone_mini_tiles",
-    "chipped:end_stone_pillar",
     "chipped:end_stone_pillar_top",
     "chipped:end_stone_scales",
     "chipped:angry_end_stone",
     "chipped:blank_end_stone_carving",
     "chipped:carved_end_stone",
     "chipped:checkered_end_stone_tiles",
-    "chipped:cobbled_end_stone",
-    "chipped:cracked_end_stone_bricks",
     "chipped:cracked_disordered_end_stone_bricks",
     "chipped:cracked_flat_end_stone_tiles",
     "chipped:creeper_end_stone_carving",
@@ -66,6 +63,17 @@
     "chipped:ornate_end_stone_pillar",
     "chipped:simple_end_stone_pillar",
     "chipped:massive_end_stone_bricks",
-    "chipped:polished_end_stone"
+    "stoneworks:chiseled_end_stone",
+    "stoneworks:cobbled_end_stone",
+    "stoneworks:cracked_end_stone_bricks",
+    "stoneworks:cracked_end_stone_tiles",
+    "stoneworks:end_stone_pavers",
+    "stoneworks:end_stone_pillar",
+    "stoneworks:end_stone_plates",
+    "stoneworks:end_stone_shingles",
+    "stoneworks:end_stone_tiles",
+    "stoneworks:mossy_cobbled_end_stone",
+    "stoneworks:mossy_end_stone_bricks",
+    "stoneworks:polished_end_stone"
   ]
 }

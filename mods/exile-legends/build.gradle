@@ -83,6 +83,8 @@ dependencies {
     // Plain JUnit for the legends logic (chronicle, memories, the record), which has no Minecraft types.
     // The townsfolk, dead and reeve rules build on Commons' pure town and economy types.
     testImplementation "com.cybersicilian.exile_commons:exile_commons:0.1.0"
+    // Invasion files are parsed with Gson, which Minecraft ships (same version as 1.21.1's).
+    testImplementation 'com.google.code.gson:gson:2.11.0'
     testImplementation 'org.junit.jupiter:junit-jupiter:5.11.3'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }

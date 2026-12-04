@@ -57,8 +57,8 @@ Data pack (`datapacks/exile-progression/data/{farmersdelight,garnished,create_co
 
 Configs: `pack/config/farmersdelight-common.toml` (FD villager and wandering trades off, rich soil boost 0, pot recipe
 book off, vanilla soup extra effects off), `pack/config/rightclickharvest.json5` (harvestInRadius off, the hoe warning
-silenced), `pack/defaultconfigs/garnished-server.toml` (conditionalEffectsUponConsumption off),
-`pack/defaultconfigs/createcafe-server.toml` (effectDuration 1).
+silenced), `pack/config/garnished-server.toml` (conditionalEffectsUponConsumption off),
+`pack/config/createcafe-server.toml` (effectDuration 1).
 
 Exile Core: `foods/farmersdelight.json` (11 kept + 77 new), `foods/garnished.json` (225), `foods/create_confectionery.json`
 (44), `foods/createcafe.json` (64): calories, carbs/protein/fat/vitamins, tier, spoilage group, poison, table effect on
@@ -96,7 +96,7 @@ skip on empty tags), Cafe blood orange, mana berries, black coffee, FD debug pie
      components with no config switch.
    - Where: Core's eat handler (`LivingEntityUseItemEvent.Finish`, or `MobEffectEvent.Applicable` while a food finishes).
    - Done when: eating any FD, Garnished, Cafe or Confectionery food applies only calories, nutrients and its table
-     effect; `pack/defaultconfigs/createcafe-server.toml` effectDuration can then go back to default or caffeine becomes a stamina verb.
+     effect; `pack/config/createcafe-server.toml` effectDuration can then go back to default or caffeine becomes a stamina verb.
 2. RightClickHarvest pays Farming XP and draws soil (#101)
    - What: listen to RCH's post-harvest event, pay the crop's `skill_xp` and deplete soil as a break-and-replant would.
    - Why: soil depletion must match a break. (XP is done: RCH 4.7.2 on NeoForge posts `BlockEvent.BreakEvent` before

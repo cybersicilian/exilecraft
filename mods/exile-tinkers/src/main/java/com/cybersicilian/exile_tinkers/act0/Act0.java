@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_tinkers.act0;
 
 import com.cybersicilian.exile_tinkers.ExileTinkers;
+import com.cybersicilian.exile_tinkers.act0.carving.CarvingBlock;
+import com.cybersicilian.exile_tinkers.act0.carving.CarvingBlockEntity;
 import com.cybersicilian.exile_tinkers.act0.knapping.KnapEvents;
 import com.cybersicilian.exile_tinkers.act0.knapping.KnapSurfaceBlock;
 import com.cybersicilian.exile_tinkers.act0.knapping.KnapSurfaceBlockEntity;
@@ -41,7 +43,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 /**
  * Act 0, by hand (design doc "By hand" tab, #156): the first tools come from knapping, with no menu. Loose stones and
  * fallen sticks lie on the ground ({@code world}); a hard stone laid on the ground is knapped chip by chip into a
- * Tinkers head ({@code knapping}); handles and bindings come off the crafting grid (data, {@code recipe/act0}).
+ * Tinkers head ({@code knapping}), and a stick or a bone laid the same way is whittled or carved with a knife into a
+ * handle; bindings come off the crafting grid (data, {@code recipe/act0}).
  *
  * <p>Kept apart from the rest of Exile Tinkers: one call, {@link #register}, from the mod's constructor.
  */
@@ -59,6 +62,10 @@ public final class Act0 {
             TagKey.create(Registries.ITEM, ExileTinkers.id("knapping_stones"));
     /** What strikes the chips off: any stone. */
     public static final TagKey<Item> HAMMERSTONES = TagKey.create(Registries.ITEM, ExileTinkers.id("hammerstones"));
+    /** Stock that can be laid down to whittle (sticks) or carve (bone), with a knife in the other hand. */
+    public static final TagKey<Item> CARVING_STOCK = TagKey.create(Registries.ITEM, ExileTinkers.id("carving_stock"));
+    /** What whittles and carves: any knife or blade. */
+    public static final TagKey<Item> CARVING_KNIVES = TagKey.create(Registries.ITEM, ExileTinkers.id("carving_knives"));
     /** Every loose rock item. */
     public static final TagKey<Item> LOOSE_ROCKS = TagKey.create(Registries.ITEM, ExileTinkers.id("loose_rocks"));
 
@@ -107,6 +114,15 @@ public final class Act0 {
             BLOCK_ENTITIES.register("knapping_surface",
                     () -> BlockEntityType.Builder.of(KnapSurfaceBlockEntity::new, KNAP_SURFACE.get()).build(null));
 
+    /** A stick or bone laid flat to whittle or carve, cut pixel by pixel to its part's sprite. Never an item. */
+    public static final DeferredBlock<CarvingBlock> CARVING = BLOCKS.registerBlock("carving",
+            CarvingBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(0.2F)
+                    .sound(SoundType.WOOD).noOcclusion().noLootTable().pushReaction(PushReaction.DESTROY));
+
+    public static final Supplier<BlockEntityType<CarvingBlockEntity>> CARVING_ENTITY =
+            BLOCK_ENTITIES.register("carving",
+                    () -> BlockEntityType.Builder.of(CarvingBlockEntity::new, CARVING.get()).build(null));
+
     public static final DeferredHolder<Feature<?>, LooseRockFeature> LOOSE_ROCK_FEATURE =
             FEATURES.register("loose_rock", LooseRockFeature::new);
 
@@ -124,8 +140,15 @@ public final class Act0 {
         FEATURES.register(modBus);
         modBus.addListener(Act0::fillTab);
         NeoForge.EVENT_BUS.addListener(Act0::addReloadListeners);
-        NeoForge.EVENT_BUS.addListener(KnapEvents::onRightClickBlock);
+        // High: a stick laid to whittle (knife in the other hand) must win over Core's sneak-use stick post.
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, KnapEvents::onRightClickBlock);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, BarkStrips::onToolModify);
+        if (!net.neoforged.fml.loading.FMLEnvironment.production) {
+            NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_tinkers.act0.carving.CarvingDemo::register);
+            NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_tinkers.forge.ForgingDemo::register);
+        }
+        // Knapping's patterns and stones go to joining clients too, for the recipe viewer (Exile Core's ViewerTables).
+        com.cybersicilian.exile_core.viewer.ViewerTables.share("exile/knapping", files -> new KnapTable().load(files));
     }
 
     /**

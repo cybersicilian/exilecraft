@@ -1,0 +1,16 @@
+{
+  "entity": "endermanoverhaul:savanna_enderman",
+  "kind": "monster",
+  "act": 8,
+  "level": 80,
+  "habitat": [
+    "#endermanoverhaul:savanna_spawns"
+  ],
+  "drops": "endermanoverhaul:entities/savanna_enderman",
+  "weaknesses": [
+    "blades"
+  ],
+  "resistances": [
+    "ranged"
+  ]
+}

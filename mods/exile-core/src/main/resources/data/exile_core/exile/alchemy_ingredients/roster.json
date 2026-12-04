@@ -179,6 +179,7 @@
     },
     "deer_sinew": {
       "items": [
+        "alexsmobs:elastic_tendon",
         "minecraft:leather"
       ],
       "path": [
@@ -343,6 +344,7 @@
     },
     "polar_bear_fat": {
       "items": [
+        "naturalist:fat",
         "minecraft:snowball"
       ],
       "path": [
@@ -365,6 +367,7 @@
     },
     "scorpion_venom": {
       "items": [
+        "naturalist:scorpion_poison_gland",
         "minecraft:spider_eye"
       ],
       "path": [
@@ -595,6 +598,11 @@
     },
     "raw_meat": {
       "items": [
+        "naturalist:venison",
+        "naturalist:bushmeat",
+        "naturalist:mammoth_meat",
+        "alexsmobs:kangaroo_meat",
+        "alexsmobs:moose_ribs",
         "minecraft:beef",
         "minecraft:porkchop",
         "minecraft:mutton"

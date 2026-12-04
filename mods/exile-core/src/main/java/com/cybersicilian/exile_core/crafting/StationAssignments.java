@@ -7,9 +7,12 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
 import javax.annotation.Nullable;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
@@ -20,8 +23,12 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.Level;
 
 /**
  * Which station each crafting recipe belongs to (design: Crafting, "every shaped and shapeless recipe is assigned to a
@@ -31,9 +38,10 @@ import net.minecraft.world.item.crafting.RecipeHolder;
  *   "cell_costs": { "3": { "tag": "exile_core:coins/copper", "count": 3 } }, "default": true,
  *   "recipes": ["minecraft:stick", "exile_core:crafting_stump/*"], "mods": ["minecraft"], "output_tags": ["minecraft:planks"] }</pre>
  * A recipe id wins over an id ending in {@code *}, which wins over an output tag, which wins over a mod; a recipe
- * nothing names goes to the {@code "default": true} station. A recipe crafts only at its station, with two
- * allowances: any station also does what your own grid ({@link #HAND}) does, and your own grid does any one-ingredient
- * recipe no file names.
+ * nothing names goes to the {@code "default": true} station. A recipe crafts only at its station, with three
+ * allowances: any station also does what your own grid ({@link #HAND}) does; your own grid does any one-ingredient
+ * recipe no file names; and a station's {@code "also": [station...]} makes those stations' recipes too (your own grid
+ * makes the stump's, the table's, Ian 2026-11-29; a later workbench or bench keeps its own).
  */
 public final class StationAssignments extends SimpleJsonResourceReloadListener {
     public static final StationAssignments INSTANCE = new StationAssignments();
@@ -58,9 +66,14 @@ public final class StationAssignments extends SimpleJsonResourceReloadListener {
     private final List<Map.Entry<String, ResourceLocation>> byPrefix = new ArrayList<>();
     private final List<Map.Entry<TagKey<Item>, ResourceLocation>> byOutputTag = new ArrayList<>();
     private final Map<String, ResourceLocation> byMod = new HashMap<>();
+    /** Station -> the other stations whose recipes it also makes. */
+    private final Map<ResourceLocation, Set<ResourceLocation>> also = new HashMap<>();
     private ResourceLocation fallback = STUMP;
 
     private StationAssignments() { super(new Gson(), "exile/stations"); }
+
+    /** Loads the files directly (a remote client's copy, from {@code viewer/ViewerTables}). */
+    public void load(Map<ResourceLocation, JsonElement> files) { apply(files, null, null); }
 
     @Override
     protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager rm, ProfilerFiller profiler) {
@@ -69,6 +82,7 @@ public final class StationAssignments extends SimpleJsonResourceReloadListener {
         byPrefix.clear();
         byOutputTag.clear();
         byMod.clear();
+        also.clear();
         fallback = STUMP;
         files.forEach((file, json) -> {
             try {
@@ -96,6 +110,9 @@ public final class StationAssignments extends SimpleJsonResourceReloadListener {
                     byOutputTag.add(Map.entry(TagKey.create(Registries.ITEM, ResourceLocation.parse(e.getAsString())), id));
                 }
                 if (o.has("mods")) for (JsonElement e : o.getAsJsonArray("mods")) byMod.put(e.getAsString(), id);
+                if (o.has("also")) for (JsonElement e : o.getAsJsonArray("also")) {
+                    also.computeIfAbsent(id, k -> new HashSet<>()).add(ResourceLocation.parse(e.getAsString()));
+                }
             } catch (RuntimeException ex) {
                 ExileCore.LOGGER.error("Bad station file {}: {}", file, ex.getMessage());
             }
@@ -103,6 +120,9 @@ public final class StationAssignments extends SimpleJsonResourceReloadListener {
         ExileCore.LOGGER.info("Exile Core: {} stations; {} recipe, {} prefix, {} output tag and {} mod assignments",
                 stations.size(), byRecipe.size(), byPrefix.size(), byOutputTag.size(), byMod.size());
     }
+
+    /** Every station a file defines (for the recipe viewer). */
+    public java.util.Collection<Station> stations() { return java.util.List.copyOf(stations.values()); }
 
     public Station station(ResourceLocation id) {
         Station s = stations.get(id);
@@ -129,12 +149,30 @@ public final class StationAssignments extends SimpleJsonResourceReloadListener {
     public boolean allows(ResourceLocation station, RecipeHolder<?> holder, HolderLookup.Provider registries) {
         Assignment a = assign(holder, registries);
         if (a.station().equals(station) || a.station().equals(HAND)) return true;
+        if (also.getOrDefault(station, Set.of()).contains(a.station())) return true;
         return station.equals(HAND) && !a.named() && ingredients(holder) == 1;
     }
 
     /** Whether the recipe is this station's own (not just one it can also do), so it wins a tie on the same items. */
     public boolean owns(ResourceLocation station, RecipeHolder<?> holder, HolderLookup.Provider registries) {
         return assign(holder, registries).station().equals(station);
+    }
+
+    /**
+     * The recipe your own grid makes from what is in it, given vanilla's first match: a recipe named for
+     * {@link #HAND} wins; otherwise the first match the hand may make. Empty when vanilla found none or none is yours.
+     */
+    public Optional<RecipeHolder<CraftingRecipe>> forOwnGrid(
+            Optional<RecipeHolder<CraftingRecipe>> found,
+            Level level, CraftingInput input) {
+        if (found.isEmpty()) return found;
+        RecipeHolder<CraftingRecipe> allowed = null;
+        for (RecipeHolder<CraftingRecipe> h : level.getRecipeManager()
+                .getRecipesFor(RecipeType.CRAFTING, input, level)) {
+            if (owns(HAND, h, level.registryAccess())) return Optional.of(h); // named for your own grid
+            if (allowed == null && allows(HAND, h, level.registryAccess())) allowed = h;
+        }
+        return Optional.ofNullable(allowed);
     }
 
     public static int ingredients(RecipeHolder<?> holder) {

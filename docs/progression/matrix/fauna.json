@@ -1,0 +1,94 @@
+{
+  "family": "fauna",
+  "mods": {
+    "alexsmobs": {
+      "name": "Alex's Mobs Continued",
+      "subsystems": {
+        "creatures": {"name": "Wild animals and monsters", "pillar": "explore", "act": 0,
+          "role": "The wild's variety, 86 animals and monsters across every biome: the source of scutes, shells, horns and tentacles that Tinkers takes as modifier inputs, wild meats, and critters for jars, plus the straddleboard's lava surfing.",
+          "takes": [
+            {"from": "terralith:biomes", "via": "place", "what": "spawns in its biomes"},
+            {"from": "minecraft:nether", "via": "place", "what": "Nether and End species in their dimensions"}
+          ]},
+        "void_worm": {"name": "The Void Worm", "pillar": "fight", "act": 8,
+          "role": "The End's roaming boss: the Act 8 fight whose drops keep their loot minus cut gear (#426 decides mid-boss or off).",
+          "gap": "#426",
+          "takes": [
+            {"from": "minecraft:end", "via": "place", "what": "in the End"}
+          ]}
+      }
+    },
+    "naturalist": {
+      "name": "Naturalist",
+      "subsystems": {
+        "animals": {"name": "Naturalist animals", "pillar": "explore", "act": 0,
+          "role": "Grounded wildlife, 38 animals: hides and fur for Tailoring, fat and tendon for alchemy, wild meat for the kitchen, and critters for jars and cages.",
+          "takes": [
+            {"from": "terralith:biomes", "via": "place", "what": "spawns in its biomes"}
+          ]}
+      }
+    },
+    "friendsandfoes": {
+      "name": "Friends&Foes",
+      "subsystems": {
+        "mobs": {"name": "Mob-vote creatures and the copper golem", "pillar": "settle", "act": 0,
+          "role": "The mob-vote animals and illagers; the copper golem presses copper buttons and polishes rods, a living redstone helper in a settlement.",
+          "takes": [
+            {"from": "terralith:biomes", "via": "place", "what": "spawns in its biomes"},
+            {"from": "minecraft:mobs", "via": "place", "what": "illagers join raids and mansions"}
+          ]},
+        "wildfire": {"name": "The Wildfire", "pillar": "fight", "act": 5,
+          "role": "A Nether-fortress mid-boss at Act 5 (#426 decides its place).",
+          "gap": "#426",
+          "takes": [
+            {"from": "minecraft:nether", "via": "place", "what": "in Nether fortresses"}
+          ]}
+      }
+    },
+    "enderzoology": {
+      "name": "Ender Zoology",
+      "subsystems": {
+        "mobs": {"name": "Ender Zoology hostiles", "pillar": "fight", "act": 0,
+          "role": "Night threats with a twist (concussion creeper, fallen knight, dire wolf): danger that rises with the act.",
+          "takes": [
+            {"from": "terralith:biomes", "via": "place", "what": "spawns in its biomes"}
+          ]}
+      }
+    },
+    "endermanoverhaul": {
+      "name": "Enderman Overhaul",
+      "subsystems": {
+        "endermen": {"name": "Biome endermen and their pearls", "pillar": "fight", "act": 1,
+          "role": "An enderman per biome, each dropping a pearl with one verb: icy (freeze), bubble (float), summoner (call), soul (bind), corrupted (scatter).",
+          "takes": [
+            {"from": "terralith:biomes", "via": "place", "what": "spawns in its biomes"},
+            {"from": "minecraft:end", "via": "place", "what": "End variants"}
+          ]}
+      }
+    },
+    "creeperoverhaul": {
+      "name": "Creeper Overhaul",
+      "subsystems": {
+        "creepers": {"name": "Biome creepers", "pillar": "fight", "act": 0,
+          "role": "A creeper per biome, so the threat reads the land it is in.",
+          "takes": [
+            {"from": "terralith:biomes", "via": "place", "what": "spawns in its biomes"}
+          ]}
+      }
+    },
+    "variantsandventures": {
+      "name": "Variants&Ventures",
+      "subsystems": {
+        "undead": {"name": "Biome undead", "pillar": "fight", "act": 1,
+          "role": "Gelid, verdant, murk and thicket undead: the night's zombies and skeletons matched to their biomes.",
+          "takes": [
+            {"from": "terralith:biomes", "via": "place", "what": "spawns in its biomes"}
+          ]}
+      }
+    }
+  },
+  "excluded": {
+    "codxlib": "Library for Alex's Mobs.",
+    "resourcefulconfig": "Config library."
+  }
+}

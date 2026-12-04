@@ -1,0 +1,295 @@
+# Material roles
+
+**The rule (Ian, 2026-11-29):** every material has its own job in the pack's mechanics. No other material does that
+job.
+
+A material can appear in many recipes. Still, one thing is its **signature**: a verb only it brings. That verb can sit
+in one of four places:
+
+- **Gear:** a Tinkers trait.
+- **Machine:** a part or job that only it makes.
+- **Magic and alchemy:** a reagent role.
+- **World:** a heat level, a fuel, shielding, or infrastructure.
+
+**Ingredients too (Ian, 2026-11-29: "I also mean as crafting ingredients in non-tools as well for general use").**
+The rule covers every recipe, not only gear. Each material is the ingredient for one kind of part. Copper is in
+whatever carries power, and bronze in whatever faces water. When a recipe needs a metal, its author picks the one whose
+part role matches what the recipe makes, not the one that happens to belong to the right act. If the act is wrong for
+that material, the gate goes somewhere else in the recipe. See [Ingredient roles](#ingredient-roles).
+
+**The swap test.** Suppose you could put B everywhere A is used, in every recipe and every tool. If a player would only
+notice different numbers, the two collide. One of them is merged into the other, as black steel went into steel,
+ancient metal into bronze, and biosteel into steel. Or one of them is given a verb of its own.
+
+This extends two existing rules (README's "Rules every family follows"): rule 1, one mod, and rule 2, verbs not numbers.
+Those two rules cover machines and tiers. This rule covers materials.
+
+Sources: the material tables in `docs/handoff/design-doc/03-materials.txt`, the act ladder and canonical table in
+`families/materials.md`, `families/gear.md`, `families/twilight.md` and `families/late-tech.md`. Tinkers' built-in
+trait names were not checked against the jar, because no jar is installed here. Rows that cite a Tinkers default say
+"to confirm".
+
+## Role table
+
+Status key:
+- **ok:** the material has a unique role.
+- **restated:** the role is unique, but the design doc gave it as a number ("top tier", "backbone").
+- **C*n*:** it collides with another material; see call *n*.
+- **open:** it has no verb yet; see the call named.
+
+| Material | Act | Signature role | Where | Status |
+| --- | --- | --- | --- | --- |
+| Wood, each species | 0 | Handles. A species' density sets its trait | gear | ok |
+| Stone (rock) | 0 | Blunt heads: the first picks and hammers | gear | ok |
+| Flint | 0 | The first edge: knapped blades | gear | ok |
+| Bone | 0 | Phosphorus and bone ash: fertilizer and the cupel for refining silver | alchemy | ok |
+| Clay | 0 | Formed and fired: vessels, the pit kiln, seared bricks | world | ok |
+| Sand and glass | 0 | Holds and shows: flask bodies, lenses | alchemy | ok |
+| Hides and leather | 0 | Light armor that never slows you | gear | ok (and C2) |
+| Cordage, bark, rawhide | 0 | Bindings: Retwined, Stripping, Hydraulic (decided 2026-11-29) | gear | ok |
+| Copper | 0 | Carries power: every wire, spool and cable | machine | ok |
+| Andesite alloy | 0 | Create's first kinetic tier | machine | ok |
+| Charcoal | 0 | Fire heat from wood | world | ok |
+| Iron | 1 | Vanilla's infrastructure metal: buckets, rails, chains, hoppers, anvils. Its tools are the plain baseline | world | restated |
+| Cast iron | 1 | Heavy and brittle; cheap armor | gear | C1, C2 |
+| Coke | 1 | Hot heat, and the reducer that turns ore into iron | world | ok |
+| Fireclay (refractory) | 1 | Holds heat: furnace and kiln linings | world | ok |
+| Concrete | 1 | Poured structure: rebar concrete, cinder block | world | ok |
+| Sulfur, saltpeter | 1 | Gunpowder; sulfur also makes the acids | alchemy | ok |
+| Brass | 1 | Create's precision tier: fittings and mechanisms | machine | ok |
+| Bellbronze | 1 | Its hits ring and strike nearby enemies (Tolling) | gear | ok |
+| Earth and sky slime, slimesteel | 0-1 | Overslime: durability that grows back | gear | C3 |
+| Lead | 2 | Mass: knockback heads, and later radiation shielding | gear, world | C1 |
+| Silver | 2 | Bane of the undead; enchanting shelves | gear | ok (its coin role is gone: coins can't be made) |
+| Gold | 2 | Piglin barter; the noble half of rose gold and electrum | world | ok |
+| Rose gold | 2 | Luck on drops | gear | C4 |
+| Electrum | 2 | Carries Resonance: contacts in Resonance parts | magic | ok, if call C6 gives graphite the electrical contacts |
+| Mercury | 2 | Alchemy reagent | alchemy | open (C9) |
+| Bronze | 3 | Never corrodes: rain, acid and toxins don't wear it | gear | ok (and C2) |
+| Verdigris alloy | 3 | Grows back durability in sunlight | gear | C3 |
+| Amethyst bronze | 3 | "Crystal-edged heads"; the emerald reinforcement cast | gear | open (C9) |
+| Resonium | 3 | The source of Resonance | magic | ok |
+| Acids and lye | 3 | Reagents: leaching, tanning, soap | alchemy | ok |
+| Steel | 4 | The one metal that quenches, tempers and folds (Damascus) | gear | restated |
+| Scorchsteel | 4 | Harder on what burns (Scorching) | gear | C5 |
+| Obsidian | 4 | Blast-proof plates | world | ok |
+| Blaze powder | 4 | Blazing heat | world | ok |
+| Ironwood (Twilight) | 4 | None given | gear | open (C9) |
+| Steeleaf (Twilight) | 4 | None given (Twilight's own steeleaf gives fortune and looting) | gear | C4 |
+| Chromatic compound | 4 | The step into refined radiance and shadow steel | machine | ok |
+| Cobalt | 5 | Light, fast heads | gear | ok |
+| Manyullyn | 5 | Heavy hitters | gear | C1 |
+| Hepatizon | 5 | Defensive heads and armor | gear | C2 |
+| Netherite | 5 | "Top Overworld armor". The gear family has made it the Tinkers netherite modifier | gear | C7 |
+| Queen's slime, cinderslime | 5 | Overslime variants | gear | C3 |
+| Knightmetal (Twilight) | 5 | Extra damage to armored targets (Twilight's own behaviour; to confirm in Tinkers) | gear | ok |
+| Fiery (Twilight) | 5 | Sets its targets alight | gear | C5 |
+| Arsenic | 5 | Poison reagent | alchemy | ok |
+| Ignitium (bosses) | 6 | Fire | gear | C5 |
+| Diamond | 6 | Adamant's ingredient; Diamond & Factory makes it | machine | open (C9) |
+| Emerald | 0-6 | The emerald reinforcement only. Trades and loot are gone | gear | open (C9) |
+| Starsteel | 7 | Spends Resonance: the gear end of the Resonance chain | gear, magic | restated |
+| Certus quartz | 7 | Stores Resonance charge | magic | ok |
+| Nickel | 7 | Magnetic coils, and through them every Oritech motor | machine | ok |
+| Adamant | 7 | "Very hard heads; machine parts" | gear | C7 |
+| Energite | 7 | "Power parts only" | machine | C6 |
+| Fluix | 7 | ME networks, and "Oritech power parts" | machine | C6 |
+| Silicon | 7 | Logic: processors | machine | ok |
+| Plastic | 7 | Rigid housings and insulation | machine | ok |
+| Rubber | 7 | Seals, belts, tires | machine | ok |
+| Graphite | 7 | Pantograph contacts | machine | C6 |
+| Refined radiance, shadow steel | 7, 8 | Create's light and dark casings | machine | ok (decor pair) |
+| Biosteel | 7 | Merged into steel (late-tech, "one steel") | none | resolved |
+| Platinum | 8 | Catalysts | machine, alchemy | ok (its coin role is gone) |
+| Uranium | 8 | Fission fuel | world | ok |
+| Duratium | 8 | Late machine frames; armor plates | machine | C2 |
+| Lithium | 8-9 | Made from brine; no use named | machine | C6 |
+| Aluminium | 9 | Light airframes and rocket hulls. No Tinkers row: this is the one exception to rule 4 | machine | ok |
+| Tungsten | 9 | Carbide: drill bits | machine | C8 |
+| Engine bronze, gunmetal, drill carbide | 9 | The war engines' metals, loot only | gear | C8 |
+| Nethersteel (Big Cannons) | 5+ | Cannon barrels | machine | C8 |
+| Prometheum | 9 | "Oritech's top material" | machine | C7 |
+| Titanium, iridium, helium | 9 | Set with the CelesTech fork | machine | open (C9) |
+| Tensium, Pyrrhium, Fulgurium, Prismium, Nullium | 10-11 | A stored strike; Starfire heat; energy weapons; the Stellar Cannon's lens; unmaking | gear, world | ok |
+| Ender slime, Enderite | 8 | Ender-themed, no verb set for either | gear | open (C9) |
+| Manasteel, terrasteel, elementium (Botania) | 3-6 | Mana's metals, used only inside Botania's chain | magic | ok, to check with the botania family |
+| Invar (CelesTech) | 9 | CelesTech's own Fe-Ni ingot (`c:ingots/invar`), in the security console | machine | open (C10) |
+
+## Ingredient roles
+
+Each material is the ingredient for one kind of part. A recipe uses a material for its role. A housing or frame can
+still be iron, because that is iron's role. What decides the act gate is the part that does the work.
+
+The "today" column comes from a scan of the 1,947 recipes we ship: the data pack plus our mods' own recipes. The base
+mods' recipes were not scanned, because the content index isn't on this machine. Counts are the times a recipe names the
+material's `#c:` tag or canonical item, from `tools/progression/material_uses.py`.
+
+| Material | Ingredient for | Not for | Today |
+| --- | --- | --- | --- |
+| Iron | Frames, housings, containers, doors, hardware: everyday infrastructure | Anything that carries power, or a tier gate | 134, the default filler; includes fuses, breakers and motors (C10a) |
+| Steel | Parts under load or pressure: bearings, pistons, pylons, drill heads, shells, pressure vessels | Housings that iron can do | 54, mostly right |
+| Cast iron | Heavy cast bodies: engine blocks, cannon blanks, big pipes, stoves and cookware | Electrical parts | 2, under-used; the cooking pot is iron (C10h) |
+| Copper | Whatever carries power or heat: wire, coils, switches, lamps, heat pipes, fuses | Structure | 58, right; it should take the fuses (C10a) |
+| Graphite | Contacts and electrodes: pantograph strips, brushes, electrolysis | | 1 |
+| Brass | Precision mechanisms: gears, gauges, instruments, keys, sensors, Create logistics | Electrical ratings | 63, mostly right; it holds fuse_250a and fuse_500a (C10a) |
+| Bronze | Parts that face water and weather: valves, pumps, fermenters, bells, rain shields, ship fittings | Electrical parts, tier gates | 40, often the Act 3 gate (C10b) |
+| Tin | Solder and plating: circuit boards, tin cans | | 1 (bronze only); give it the circuit-board step (C10g) |
+| Zinc | Brass's other half; Create's own decor | | 24, right |
+| Lead | Seals, weights, shielding, lead-acid batteries | | 0 (C10g) |
+| Silver | Mirrors and wards: optics (microscope, scopes), warding rings, undead bane | Tier gates | 14, right (rings, microscope, shelves); the iron spell book is the exception (C10c) |
+| Gold | Gilding and inscription: enchanting, scribing, spell books, sigils | Electrical parts, catalysts | 20; it holds fuse_32a, the transformer and the alchemy catalyst (C10a, C10d) |
+| Electrum | Anything that moves Resonance | Ordinary electrical parts | 12, mostly electrical: fuses, a battery, the processing unit (C10a) |
+| Rose gold | Luck charms | | 0 |
+| Nickel | Magnets, coils and motors; hot-working dies (extruders) | Backpack tiers | 16; the diamond backpack and the iron storage upgrade are tier gates (C10e) |
+| Cobalt | Cobalt blue (inks, glazes) and light heat-proof parts (burners, braziers) | Rails, tier gates | 15; track, railway casing, wrought iron bar and spell books (C10c, C10f) |
+| Platinum | Catalysts and body-safe electrodes: electrolyzers, condensers, plasma arc, implants, neural visor | Tier gates | 23; also the portal frame, keys, antenna, spell books, Gaia pylon and machine frame (C10d) |
+| Resonium | Resonance itself: where magic and machines meet | Plain storage | 98, 73 of them in Storage Drawers (C10i) |
+| Certus quartz | Stored Resonance: rituals, charging | | 15, right |
+| Prometheum | Non-locality: spatial IO, wireless, quantum ring, the top backpack | | 7, consistent; this settles C7 for Prometheum |
+| Diamond | Precise cuts: silk touch, quarry bits, gem cutting, scrying lenses | | 5, right |
+| Plastic | Insulation and housings for electronics and engines | | 7, right |
+| Rubber | Seals, belts, tires | | 3 |
+| Silicon | Logic: processors | | |
+| Fluix | Per C6 | | 9, all power (battery, solar, flux gate); this supports C6 option (b) |
+| Obsidian | Blast-proof parts | | 2 |
+| Netherite | The upgrade on a thing you already have | | 2 (bulk cell, sightshelf) |
+
+## Collisions
+
+Each call gives the options and a recommendation. No default has been applied yet: every fix touches the Exile Tinkers
+material rows (#6 hook 2) or another family's data. Tracked in #404.
+
+**C1. Three heavy metals: lead, cast iron and manyullyn.**
+- Options:
+  - (a) Lead keeps mass (knockback, then shielding). Cast iron becomes the casting metal: the only one the basin pours
+    into large parts (pipes, casings, cannon blanks), and the cheapest per block. Manyullyn becomes momentum: it hits
+    harder each time it strikes the same target.
+  - (b) Merge cast iron's gear row into iron, keeping cast iron only as a machine material.
+- Recommend (a). Each metal keeps its act, and only the trait text changes.
+
+**C2. Five armor metals: bronze, cast iron, hepatizon, duratium and netherite.** Leather is the sixth.
+- Options:
+  - (a) Leather: light, no slowdown. Bronze: never corrodes. Hepatizon: projectiles glance off. Cast iron loses its
+    armor role (C1a). Duratium becomes machine frames only. Netherite: see C7.
+  - (b) Keep the stats ladder.
+- Recommend (a). The stats ladder breaks rule 2.
+
+**C3. Two ways to grow durability back: the slime metals and verdigris.**
+- Options:
+  - (a) The slimes keep regrowth through overslime, Tinkers' own system across four islands. Each slime metal is checked
+    so it brings a different overslime verb. Verdigris becomes sun-fed: it is stronger in daylight, which fits the
+    Mossback Engine's drop.
+  - (b) Verdigris keeps regrowth in sunlight and the slimes are left as they are.
+- Recommend (a).
+
+**C4. Two ways to get more drops: rose gold, steeleaf, and Tinkers' lapis Luck modifier.**
+- Options:
+  - (a) Rose gold owns luck on drops, and the lapis Luck modifier is cut (one way to do each thing). Steeleaf becomes
+    the gardener's metal: it clears leaves, crops and plants in an area and replants the crops.
+  - (b) The Luck modifier stays and rose gold gets a new verb.
+- Recommend (a).
+
+**C5. Three fire metals: fiery, scorchsteel and Ignitium.**
+- Options:
+  - (a) Fiery sets targets alight. Scorchsteel hits harder on burning targets, so the two pair on one tool. Ignitium
+    becomes fire immunity: armor that wades lava.
+  - (b) Merge scorchsteel into fiery.
+- Recommend (a). The three become a set, and none of them has to be cut.
+
+**C6. Who carries power: copper, energite, fluix, graphite, electrum and lithium.**
+- Options:
+  - (a) Copper carries power. Energite makes Oritech's power cores (generators and capacitors). Lithium makes portable
+    batteries (backtanks, vehicles, jetpacks). Fluix is ME and data only, and stays the gem-step catalyst. Graphite makes
+    electrical contacts and electrodes (pantographs, brushes, electrolysis). Electrum carries Resonance only.
+  - (b) Fluix keeps the Oritech power parts and energite is merged into it.
+- Recommend (a). Oritech's power recipes that read fluxite or fluix move to energite.
+
+**C7. Top tiers that are only numbers: netherite, adamant and Prometheum.**
+- Options:
+  - (a) Netherite is only the Tinkers modifier that upgrades a tool you already have. It is no longer a head or armor
+    material, which is what the gear family already ships. Adamant: its speed grows with how hard the block is (fast on
+    obsidian, debris and deepslate). Prometheum gets a machine role with the late-tech fork, or is cut.
+  - (b) Keep them as stat tops.
+- Recommend (a).
+
+**C8. The war-engine metals.** Drill carbide is tungsten's carbide. Gunmetal does nethersteel's job (cannon barrels).
+Engine bronze is an aluminium bronze.
+- Options:
+  - (a) Drill carbide becomes tungsten's form. Gunmetal merges into nethersteel. Engine bronze becomes aluminium's
+    alloy, or is cut.
+  - (b) Keep all three as loot-only Tinkers rows.
+- Recommend (a): one material less, and no new verbs needed.
+
+**C9. Materials that still need a verb.**
+- Ironwood: proposed "rooted", so it can't be knocked back while you hold or wear it.
+- Amethyst bronze: proposed "the socket metal", the one material that takes Apotheosis gem sockets. This plugs into
+  gear hook 1.
+- Diamond: proposed adamant's ingredient plus the gem-cutting abrasive, or narrowed to adamant alone.
+- Emerald: cut it, with the reinforcement cast from amethyst bronze alone, or give it one verb.
+- Mercury: give it one alchemy verb.
+- Ender slime and Enderite: one ender verb each, chosen with the bosses family.
+- Titanium, iridium and helium: set with the CelesTech fork.
+
+**C10. Ingredients picked for their act, not their role.** These are the recipe moves the scan turned up. Each one
+swaps a material for the one whose role fits, and keeps the recipe's act by gating it somewhere else.
+- **a. Electrical parts.**
+  - Problem: the fuses climb a metal ladder (copper 16 A, gold 32 A, electrum 63 and 125 A, iron 125 A, brass 250 and
+    500 A). Breakers, the alternator and the electric motor use iron. The capacitor, conduit and connectors use bronze.
+    The transformer uses gold.
+  - Recommend: copper is the conductor in all of them. A higher rating takes more copper, or a graphite contact.
+    Housings stay iron. Files: `light_bulb_addon_create_crafts_and__addions/recipe/fuse_*`, `breaker_*`, and the
+    Create Crafts & Additions rewrites.
+- **b. Bronze as the Act 3 gate.**
+  - Problem: bronze is in the item vault, the cannon carriage and mounts, the compacting drawers, the obsidian storage
+    upgrade, the novice spell book, the Apothic enchanting table, the golem charm and the physics assembler.
+  - Recommend: bronze keeps the wet parts (bulk fermenter, hydroregulator, rain shield). The others move:
+    - Item vault: iron.
+    - Cannon mounts: cast iron (C10h).
+    - Spell book and enchanting table: gold.
+    - Storage upgrades: see e.
+- **c. Spell-book tiers climb a metal ladder.**
+  - Problem: novice is bronze, apprentice cobalt, iron silver, diamond cobalt, and archmage and netherite are platinum.
+  - Recommend: every spell book is bound in leather and gilded with gold. The tier comes from the inks, which already
+    climb (common, uncommon, epic, legendary).
+- **d. Platinum as the Act 8 gate.**
+  - Problem: platinum is in the portal frame, the mine entrance key, the tracking antenna, the Gaia pylon, the machine
+    frame and the spell books.
+  - Recommend: platinum keeps the catalysts and implants (electrolyzer, condenser, plasma arc furnace, implant table,
+    neural visor). Each of the others gates on the part that does its work: Prometheum for the portal frame, brass for
+    the key, copper for the antenna. Gold's alchemy catalyst (Botania) stays gold, because it is Botania's own.
+- **e. Backpack and storage tiers climb a metal ladder.**
+  - Problem: Sophisticated's iron, diamond and netherite tiers and the storage upgrades use nickel and Prometheum as
+    gates.
+  - Recommend: the ladder is iron hardware, then brass mechanisms, then Prometheum for the top tier (bigger on the
+    inside). Nickel leaves storage. This goes with the storage family's worn-backpack call (#16, #95).
+- **f. Cobalt in rails.**
+  - Problem: cobalt is in the track, the railway casing and the wrought iron bar.
+  - Recommend: the track and the casing take steel. The wrought iron bar takes iron.
+- **g. Lead and tin have no use.**
+  - Problem: lead is in no recipe we ship, and tin only in bronze.
+  - Recommend:
+    - Lead: the basic battery becomes lead-acid (lead with sulfuric acid), seals, and the radiation shielding block.
+    - Tin: solder on the processing unit and circuit boards, in place of electrum.
+- **h. Cast iron is barely used.**
+  - Problem: cast iron is only in two shells.
+  - Recommend: the cooking pot, the stove, engine blocks and the cannon mounts take cast iron.
+- **i. Resonium in every drawer.**
+  - Problem: 73 resonium uses are in Storage Drawers recipes, so drawers sit at Act 3 behind the magic source.
+  - Options:
+    - (a) Drawers take iron hardware at Act 1, and only compacting drawers take resonium.
+    - (b) Drawers keep resonium as "holds more than it should", and Prometheum's spatial role starts at Act 9 from there.
+  - Recommend (a).
+- **j. Strays.**
+  - Invar (CelesTech, security console): merge it into steel, or give it a role (it barely expands with heat, so
+    precision parts that get hot).
+  - Industrial iron is still named in the borehead bearing and the rockcutting wheel. It folds into cast iron by tag,
+    but both are steel's parts.
+
+## Keeping it true
+
+A new material enters the pack with a row in this table. That row names its signature verb, and the swap test is run
+against every row. A family that adds or cuts a material updates this file in the same change.
+
+A recipe we write or rewrite takes each material for its ingredient role. To see what every material goes into
+today, run `python3 tools/progression/material_uses.py`, or add `--material bronze` for one material's full list.
+A material whose list reads like an act's shopping list, and not like a single kind of part, is being used as a gate.

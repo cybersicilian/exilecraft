@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "c": {
+      "type": "neovitae:orb_tier",
+      "tier": 2
+    },
+    "o": {
+      "item": "minecraft:obsidian"
+    },
+    "q": {
+      "tag": "c:gems/certus_quartz"
+    },
+    "s": {
+      "item": "neovitae:ritual_stone"
+    }
+  },
+  "pattern": [
+    "oqo",
+    "scs",
+    "oqo"
+  ],
+  "result": {
+    "count": 1,
+    "id": "neovitae:master_ritual_stone"
+  }
+}

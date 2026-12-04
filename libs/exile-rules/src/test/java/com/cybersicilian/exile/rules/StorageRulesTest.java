@@ -8,7 +8,6 @@ import org.junit.jupiter.api.Test;
 class StorageRulesTest {
     @Test
     void actZeroIsHotbarPlusTheRowAboveIt() {
-        assertEquals(1, Inventory.mainRows(0));
         assertEquals(18, Inventory.openSlots(Inventory.START_ROWS));
         for (int s = 0; s < 9; s++) assertTrue(Inventory.isOpen(s, 1), "hotbar " + s);
         for (int s = 27; s < 36; s++) assertTrue(Inventory.isOpen(s, 1), "row above hotbar " + s);
@@ -23,10 +22,17 @@ class StorageRulesTest {
         assertEquals(0, Inventory.lockedSlots(3).length);
         assertEquals(27, Inventory.lockedSlots(0).length);
         for (int s = 36; s <= 40; s++) assertTrue(Inventory.isOpen(s, 0));
-        assertEquals(3, Inventory.mainRows(4));
-        assertEquals(2, Inventory.mainRows(1));
         assertEquals(3, Inventory.clampRows(9));
         assertEquals(0, Inventory.clampRows(-1));
+    }
+
+    @Test
+    void ownEighteenPlusEachPackTierMeetsTheSteps() {
+        int[] packs = {0, 9, 18, 27, 36};
+        for (int i = 0; i < packs.length; i++)
+            assertEquals(Inventory.STEP_SLOTS[i], Inventory.carried(Inventory.START_ROWS, packs[i]), "step " + i);
+        assertEquals(36, Inventory.slotsForAct(Inventory.STEP_ACT[2]));
+        assertEquals(36, Inventory.slotsForAct(6));
     }
 
     @Test

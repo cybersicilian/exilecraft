@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.folk;
 
+import com.cybersicilian.exile_commons.look.Looks;
 import com.cybersicilian.exile_commons.room.RoomType;
 import com.cybersicilian.exile_commons.town.Mood;
 import com.cybersicilian.exile_commons.town.Needs;
@@ -42,9 +43,12 @@ public final class FolkRules {
 
     // --- who they are ---
 
-    /** A newcomer: a name, two or three traits that don't clash with each other, and likes. */
+    /**
+     * A newcomer: a name, two or three traits that don't clash with each other, and likes. The given name follows the
+     * sex Commons draws them as ({@link Looks#female}).
+     */
     public static Folk create(UUID id, UUID town, TraitBook book, Random r) {
-        String given = pick(book.givenNames, r, "Wren");
+        String given = pick(book.givenFor(Looks.female(id)), r, "Wren");
         String family = pick(book.familyNames, r, "Ashdown");
         Folk f = new Folk(id, town, given + " " + family);
         List<Trait> pool = new ArrayList<>(book.all());

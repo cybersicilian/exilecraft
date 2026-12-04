@@ -1,0 +1,16 @@
+{
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "name": "minecraft:chests/village/village_toolsmith",
+          "type": "neovitae:loot_table"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "neovitae:chests/simple_dungeon/farm_tools",
+  "type": "minecraft:chest"
+}

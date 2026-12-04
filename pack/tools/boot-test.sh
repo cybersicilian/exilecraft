@@ -36,15 +36,33 @@ PORT="${BOOT_PORT:-25599}"
 touch server.properties
 if grep -q '^server-port=' server.properties; then sed -i.bak "s/^server-port=.*/server-port=$PORT/" server.properties; rm -f server.properties.bak
 else echo "server-port=$PORT" >> server.properties; fi
+# Simple Voice Chat's UDP port too (BOOT_VOICE_PORT, default 24599): when another server holds 24454 the bind fails
+# and this JVM exits seconds after Done with no crash report, so BOOT_HOLD never held (found 29 Nov 2026).
+VOICE=config/voicechat/voicechat-server.properties
+[ -f "$VOICE" ] && sed -i.bak "s/^port=.*/port=${BOOT_VOICE_PORT:-24599}/" "$VOICE" && rm -f "$VOICE.bak"
+# Boot inside the pack's memory budget (docs/memory-budget.md): BOOT_XMX, default 8G. Without a cap the JVM takes a
+# quarter of the machine (32 GB on a 128 GB Mac), which hides a pack that no longer fits. GC log in logs/gc.log.
+printf -- '-Xmx%s\n-Xlog:gc*:file=logs/gc.log:time,uptime\n' "${BOOT_XMX:-8G}" > user_jvm_args.txt
+# Our data packs (datapacks/*/pack.mcmeta) go into the world the server loads, mirrored from the repo on every boot.
+# A copy left from an earlier run goes stale (#308: an old exile-progression without its mod_loaded conditions kept
+# Create Aeronautics' engine recipe after the mod was set aside, and Create's parser threw at datapack load).
+LEVEL="$(sed -n 's/^level-name=//p' server.properties)"; LEVEL="${LEVEL:-world}"
+mkdir -p "$LEVEL/datapacks"
+for dp in "$ROOT"/datapacks/*/pack.mcmeta; do
+  name="$(basename "$(dirname "$dp")")"
+  rsync -a --delete "$(dirname "$dp")/" "$LEVEL/datapacks/$name/" && echo "Data pack $name -> $LEVEL/datapacks"
+done
 rm -f boot.log
 mkfifo -m 600 console.fifo 2>/dev/null || true
-( sleep 900; echo stop ) > console.fifo &
+# Hold the console open for the whole run so no writer closing it ends the server's input; every stop goes through fd 3.
+exec 3<>console.fifo
+( sleep 900; echo stop >&3 ) &
 TIMER=$!
 ./run.sh nogui < console.fifo 2>&1 | tee boot.log | while IFS= read -r line; do
   case "$line" in
     # BOOT_HOLD=<seconds> keeps the server ticking that long after Done (lazily loaded classes, such as entity
     # tracking, only apply their mixins once the world runs).
-    *"Done ("*) kill "$TIMER" 2>/dev/null; ( sleep "${BOOT_HOLD:-0}"; echo stop > console.fifo ) & ;;
+    *"Done ("*) kill "$TIMER" 2>/dev/null; ( sleep "${BOOT_HOLD:-0}"; echo stop >&3 ) & ;;
     # A crashed server can hang on non-daemon threads; kill this server's JVM (matched by working directory).
     *"This crash report has been saved to"*)
       ( sleep 20; for pid in $(pgrep -f "unix_args.txt nogui"); do
@@ -54,6 +72,7 @@ TIMER=$!
   esac
 done || echo "Server exited with an error"
 kill "$TIMER" 2>/dev/null || true
+exec 3>&-
 rm -f console.fifo
 grep -E "Done \(|ERROR|Exception|Mixin apply failed|Missing or unsupported mandatory dependencies" boot.log | head -200 > boot-summary.txt || true
 echo "Log: $RUN/server/boot.log  Summary: $RUN/server/boot-summary.txt"

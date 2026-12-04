@@ -460,7 +460,7 @@ tfmg,tfmg:lignite,Lignite,block,-,low-grade coal rock,,,,cut,config,minecraft:co
 tfmg,tfmg:fireclay,Fireclay,block,1,fireclay deposits (TFMG worldgen kept),,,,keep,none,,refractory clay; kept placed by TFMG (not an ore)
 tfmg,tfmg:fireclay_ball,Fireclay Ball,item,1,dug fireclay,,,,keep,none,,
 tfmg,tfmg:fossilstone,Fossilstone,block,0,decor stone,,,,keep,none,,
-tfmg,tfmg:coal_coke,Coal Coke,item,1,coal roasted in a furnace (hand) or the coke oven,minecraft:furnace,smithing,5,recipe,datapack,,"canonical coke (c:coal_coke); 6 MJ, Hot heat; hand tier smelting recipe added"
+tfmg,tfmg:coal_coke,Coal Coke,item,1,coal roasted in a kiln (pit or built) or the coke oven,exile_core:kiln_hatch,smithing,5,recipe,datapack,,"canonical coke (c:coal_coke); 6 MJ, Hot heat; hand tier smelting recipe added"
 tfmg,tfmg:coal_coke_block,Block of Coal Coke,block,1,coke,,,,keep,none,,
 tfmg,tfmg:coal_coke_dust,Coal Coke Dust,item,1,crushed coke,,,,keep,none,,
 tfmg,tfmg:coal_coke_fools,,item,1,unused,,,,hide,datapack,,"no recipe, no name"
@@ -468,10 +468,10 @@ tfmg,tfmg:coke_oven,Coke Oven,block,1,cast iron and industrial iron,exile:engine
 tfmg,tfmg:creosote,Creosote,fluid,1,coke oven byproduct (coal tar),,,,keep,none,,
 tfmg,tfmg:creosote_bucket,Creosote Bucket,item,1,coke oven,,,,keep,none,,
 tfmg,tfmg:hardened_planks,Hardened Planks,block,1,planks filled with creosote,create:spout,,,keep,none,,
-tfmg,tfmg:fireproof_brick,,block,1,fired fireclay,minecraft:furnace,,,keep,none,,the pack's refractory brick (kiln and foundry linings)
-tfmg,tfmg:fireproof_bricks,,block,1,fired fireclay,minecraft:furnace,,,keep,none,,the pack's refractory brick (kiln and foundry linings)
-tfmg,tfmg:fireproof_brick_reinforcement,,block,1,fired fireclay,minecraft:furnace,,,keep,none,,the pack's refractory brick (kiln and foundry linings)
-tfmg,tfmg:reinforced_fireproof_bricks,,block,1,fired fireclay,minecraft:furnace,,,keep,none,,the pack's refractory brick (kiln and foundry linings)
+tfmg,tfmg:fireproof_brick,,block,1,fired fireclay,exile_core:kiln_hatch,,,keep,none,,the pack's refractory brick (kiln and foundry linings)
+tfmg,tfmg:fireproof_bricks,,block,1,fired fireclay,exile_core:kiln_hatch,,,keep,none,,the pack's refractory brick (kiln and foundry linings)
+tfmg,tfmg:fireproof_brick_reinforcement,,block,1,fired fireclay,exile_core:kiln_hatch,,,keep,none,,the pack's refractory brick (kiln and foundry linings)
+tfmg,tfmg:reinforced_fireproof_bricks,,block,1,fired fireclay,exile_core:kiln_hatch,,,keep,none,,the pack's refractory brick (kiln and foundry linings)
 tfmg,tfmg:brick_smokestack,,block,1,industrial pipe,exile:masonry_table,construction,5,keep,none,,
 tfmg,tfmg:metal_smokestack,,block,1,industrial pipe,exile:masonry_table,construction,5,keep,none,,
 tfmg,tfmg:limesand,Limesand,item,1,crushed limestone,create:crushing_wheel,,,keep,none,,
@@ -971,7 +971,7 @@ almostunified,mechanic:almost_unified,Almost Unified: one item per element and a
 tfmg,tfmg:cinderblock,Cinderblock (item),item,-,folded,,,,cut,datapack,tfmg:cinder_block,wave 3 fold: concrete goes straight into the cinder block recipe
 tfmg,tfmg:cinderflourblock,Cinderflourblock (item),item,-,folded,,,,cut,datapack,tfmg:cinderflour_block,wave 3 fold: cinder flour goes straight into the cinderflour block recipe
 chemlib,recipe:chemlib:milling/cassiterite_from_sand,Cassiterite from sand (interim tin),recipe,1,create:millstone,create:millstone,smithing,5,recipe,datapack,,"R9: no tin ore exists; 12% tin oxide per sand, smelted to tin. Remove when world generation places a tin ore (#7)"
-chemlib,recipe:chemlib:smelting/tin_ingot_from_cassiterite,Tin from cassiterite,recipe,1,minecraft:furnace,minecraft:furnace,smithing,5,recipe,datapack,,
+chemlib,recipe:chemlib:smelting/tin_ingot_from_cassiterite,Tin from cassiterite,recipe,1,smelted in a blast furnace,exile_core:blast_furnace,smithing,5,recipe,datapack,,
 chemlib,mechanic:tin_ore,Tin ore (planned),hook,1,world generation (#7),,,,hook,core-hook,,"the real tin source; when it lands, drop the sand milling recipe"
 chemlib,recipe:chemlib:mixing/salt_from_water,Salt by evaporation,recipe,1,create:mixer (heated),create:mechanical_mixer,alchemy,5,recipe,datapack,,the one salt (c:dusts/salt) before Garnished's Act 3 chain
 chemlib,recipe:chemlib:mixing/lye_from_ash,Lye from wood ash,recipe,1,create:mixer,create:mechanical_mixer,alchemy,5,recipe,datapack,,leach ash with water: the one lye recipe

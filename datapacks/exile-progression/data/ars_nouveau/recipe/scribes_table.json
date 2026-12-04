@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xxx",
+    "ysy",
+    "z z"
+  ],
+  "key": {
+    "x": {
+      "item": "ars_nouveau:archwood_slab"
+    },
+    "y": {
+      "tag": "c:nuggets/gold"
+    },
+    "s": {
+      "tag": "c:gems/source"
+    },
+    "z": {
+      "tag": "c:logs/archwood"
+    }
+  },
+  "result": {
+    "id": "ars_nouveau:scribes_table",
+    "count": 1
+  }
+}

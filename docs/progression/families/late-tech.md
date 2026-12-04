@@ -72,7 +72,7 @@ titanium plates (materials, please confirm or move both).
   Cosmonautics' Overworld titanium stays on until exile-ores places it (hook 3).
 
 Configs: `pack/config/oritech-common.toml` (accelerator collisions can no longer light Nether or End portals; chainsaw
-tree cutting off), `pack/defaultconfigs/celestech-server.toml` (the Holotablet guide is not handed out). Core data:
+tree cutting off), `pack/config/celestech-server.toml` (the Holotablet guide is not handed out). Core data:
 `machine_xp/oritech.json` loses the cut machines; new `machine_xp/celestech.json`, `machine_xp/rocketnautics.json`,
 `skill_xp/celestech.json` (ids, since CelesTech's tags are broken).
 

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "exile_wilderness:polished_chalk"
+  },
+  "result": {
+    "count": 1,
+    "id": "exile_wilderness:chalk_brick_stairs"
+  }
+}

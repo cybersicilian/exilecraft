@@ -1,0 +1,16 @@
+{
+  "entity": "endermanoverhaul:coral_enderman",
+  "kind": "monster",
+  "act": 8,
+  "level": 80,
+  "habitat": [
+    "#endermanoverhaul:coral_spawns"
+  ],
+  "drops": "endermanoverhaul:entities/coral_enderman",
+  "weaknesses": [
+    "blades"
+  ],
+  "resistances": [
+    "ranged"
+  ]
+}

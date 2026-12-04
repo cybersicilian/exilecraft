@@ -1,0 +1,30 @@
+{
+  "allow_crystal": true,
+  "check_trait_level": true,
+  "inputs": [
+    {
+      "item": "create:mechanical_piston"
+    },
+    {
+      "item": "minecraft:phantom_membrane"
+    },
+    {
+      "item": "create:mechanical_piston"
+    },
+    {
+      "item": "tconstruct:ichor_slime"
+    },
+    {
+      "item": "tconstruct:ichor_slime"
+    }
+  ],
+  "level": 1,
+  "result": "tconstruct:long_fall",
+  "slots": {
+    "upgrades": 1
+  },
+  "tools": {
+    "tag": "tconstruct:modifiable/armor/boots"
+  },
+  "type": "tconstruct:modifier"
+}

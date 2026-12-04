@@ -1,0 +1,39 @@
+{
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "max": 3.0,
+                "min": 2.0,
+                "type": "minecraft:uniform"
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "neovitae:standard_key",
+          "type": "minecraft:item"
+        }
+      ],
+      "name": "keys",
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "name": "minecraft:chests/simple_dungeon",
+          "type": "neovitae:loot_table"
+        }
+      ],
+      "name": "vanilla_dungeon",
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "neovitae:chests/standard_dungeon/entrance_chest",
+  "type": "minecraft:chest"
+}

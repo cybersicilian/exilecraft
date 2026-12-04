@@ -635,13 +635,13 @@ rch = rch.replace('"harvestInRadius": true', '"harvestInRadius": false')
 rch = rch.replace('"hasUserBeenWarnedForNotUsingHoe": false', '"hasUserBeenWarnedForNotUsingHoe": true')
 rch = "// RightClickHarvest (food family): radius harvest off (the Tinkers kama and scythe harvest areas); no hoe, no hunger or vanilla XP cost (Core calories and Farming XP, #101)\n" + rch
 wt(REPO + "/pack/config/rightclickharvest.json5", rch)
-wt(REPO + "/pack/defaultconfigs/garnished-server.toml", """# Garnished: only the keys the pack changes (food family)
+wt(REPO + "/pack/config/garnished-server.toml", """# Garnished: only the keys the pack changes (food family)
 
 [item]
 \t# Foods give calories, nutrients and table effects, not potion effects (cinder nuts and dishes)
 \tconditionalEffectsUponConsumption = false
 """)
-wt(REPO + "/pack/defaultconfigs/createcafe-server.toml", """# Create Cafe: only the keys the pack changes (food family)
+wt(REPO + "/pack/config/createcafe-server.toml", """# Create Cafe: only the keys the pack changes (food family)
 
 ["Server Config"]
 \t# Drinks give no lasting buff; 1 is the smallest allowed value until Exile Core strips food effects

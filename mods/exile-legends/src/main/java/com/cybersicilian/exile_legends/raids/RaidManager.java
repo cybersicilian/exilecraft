@@ -2,6 +2,7 @@ package com.cybersicilian.exile_legends.raids;
 
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.world.SettlementData;
+import com.cybersicilian.exile_legends.raids.invasion.InvasionData;
 import com.cybersicilian.exile_legends.world.ChronicleData;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.StringArgumentType;
@@ -101,7 +102,8 @@ public final class RaidManager {
             if (level == null || !watched(level, t.center)) continue;
             watched.add(threat(t));
         }
-        RaidDirector.choose(watched, data.lastRaid, day, data.active != null, RNG)
+        boolean busy = data.active != null || InvasionData.get(server).busy(); // never beside an invasion
+        RaidDirector.choose(watched, data.lastRaid, day, busy, RNG)
                 .flatMap(id -> SettlementData.get(server).town(id))
                 .ifPresent(t -> start(server, data, t, day));
     }
@@ -463,7 +465,7 @@ public final class RaidManager {
                 }))));
     }
 
-    private static Optional<SettlementData.Town> find(SettlementData data, String name) {
+    public static Optional<SettlementData.Town> find(SettlementData data, String name) {
         for (SettlementData.Town t : data.towns()) {
             if (t.settlement.name.equalsIgnoreCase(name.trim())) return Optional.of(t);
         }
@@ -491,7 +493,7 @@ public final class RaidManager {
         return dirs[i];
     }
 
-    static ServerLevel level(MinecraftServer server, String dimension) {
+    public static ServerLevel level(MinecraftServer server, String dimension) {
         ResourceLocation id = ResourceLocation.tryParse(dimension);
         if (id == null) return server.overworld();
         return server.getLevel(ResourceKey.create(Registries.DIMENSION, id));

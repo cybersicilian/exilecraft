@@ -6,19 +6,25 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import com.cybersicilian.exile_wilderness.geo.Cells;
 import net.minecraft.core.Holder;
 import net.minecraft.world.level.biome.Biome;
 
 /**
  * The resolved ring layout for one world: rings of land and mountain biomes around the Sunken Foundry, Voronoi cells
- * that carry the ring borders and the replacements, and anchor cells that guarantee every ring's biomes appear.
+ * that carry the ring borders and the replacements, and anchor cells that guarantee each ring's gating biomes appear.
  *
  * <p>All the geometry is pure arithmetic on (seed, x, z), so it is deterministic, thread-safe and never repeats: every
  * cell's jitter, ring offset and pick come from a hash of its own coordinates.
  */
-public final class RingLayout {
-    /** One ring: its outer radius in blocks, and the land and mountain biomes it introduces. */
-    public record Ring(String name, int outer, List<Holder<Biome>> land, List<Holder<Biome>> mountain) {
+public final class RingLayout implements Cells {
+    /**
+     * One ring: its outer radius in blocks, the land and mountain biomes it introduces, and the ones it guarantees
+     * (anchor cells). Only a biome that gates content (a boss, a landmark's site, a material found nowhere else) needs
+     * a guarantee; the rest appear wherever the climate map puts them, and may not appear at all inside the border.
+     */
+    public record Ring(String name, int outer, List<Holder<Biome>> land, List<Holder<Biome>> mountain,
+                       List<Holder<Biome>> guaranteed) {
     }
 
     final long seed;
@@ -45,12 +51,15 @@ public final class RingLayout {
             allowed.add(Set.copyOf(soFar));
         }
         listed.addAll(soFar);
-        // Anchors: each ring's own biomes, spread round the ring's middle at seed-rotated angles.
+        // Anchors: each ring's guaranteed biomes, spread round the ring's middle at seed-rotated angles.
         int inner = 0;
         for (int k = 0; k < rings.size(); k++) {
             Ring r = rings.get(k);
-            List<Holder<Biome>> own = new ArrayList<>(r.land());
-            own.addAll(r.mountain());
+            List<Holder<Biome>> own = r.guaranteed();
+            if (own.isEmpty()) {
+                inner = r.outer();
+                continue;
+            }
             double mid = (inner + r.outer()) / 2.0;
             int n = own.size() * anchorsPerBiome;
             double turn = unit(hash(seed, k, 0x51ED, 7));
@@ -69,7 +78,8 @@ public final class RingLayout {
     }
 
     /** Index of the ring a cell belongs to, or rings.size() beyond the last ring (no limits there). */
-    int ringOf(long cell) {
+    @Override
+    public int ringOf(long cell) {
         int cx = (int) (cell >> 32);
         int cz = (int) cell;
         double[] c = centre(cx, cz);
@@ -84,7 +94,8 @@ public final class RingLayout {
     }
 
     /** The Voronoi cell (packed cx, cz) that owns the column at (x, z), after the border warp. */
-    long cellAt(int x, int z) {
+    @Override
+    public long cellAt(int x, int z) {
         double px = x + warp * smooth(x, z, 11);
         double pz = z + warp * smooth(x, z, 13);
         int bx = Math.floorDiv((int) Math.floor(px), cellSize);
@@ -107,6 +118,22 @@ public final class RingLayout {
     /** A per-cell pick in [0, n). */
     int pick(long cell, int n, int salt) {
         return (int) Math.floorMod(hash(seed, (int) (cell >> 32), (int) cell, salt), (long) n);
+    }
+
+    @Override
+    public double[] centre(long cell) {
+        return centre((int) (cell >> 32), (int) cell);
+    }
+
+    @Override
+    public int ringCount() {
+        return rings.size();
+    }
+
+    /** The ring's name from the ring data ("wake"), or "beyond" past the last ring. */
+    @Override
+    public String ringName(int ring) {
+        return ring >= 0 && ring < rings.size() ? rings.get(ring).name() : "beyond";
     }
 
     double[] centre(int cx, int cz) {

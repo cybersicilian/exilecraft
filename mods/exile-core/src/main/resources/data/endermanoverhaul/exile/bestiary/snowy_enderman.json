@@ -1,0 +1,18 @@
+{
+  "entity": "endermanoverhaul:snowy_enderman",
+  "kind": "monster",
+  "act": 8,
+  "level": 80,
+  "habitat": [
+    "#endermanoverhaul:snowy_spawns"
+  ],
+  "drops": "endermanoverhaul:entities/snowy_enderman",
+  "weaknesses": [
+    "blades",
+    "fire"
+  ],
+  "resistances": [
+    "cold",
+    "ranged"
+  ]
+}

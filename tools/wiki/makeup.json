@@ -1,0 +1,594 @@
+{
+  "_about": "What raw materials are made of, for makeup.py (design doc, Chemistry and alchemy: every item has a makeup). Each rule's 're' is a word pattern, matched from a word's start against an id's path read with '_', '/' and '-' as spaces ('deepslate iron ore'); put \\b at its end to match whole words only. Every matching rule adds its elements, main element first, in this file's order. 'weak' rules are shapes, not materials, used only when no recipe, breakdown or tag says more. 'fixed' sets an id outright. Minecraft's fantasy substances fold into the six Starfall elements, per the design doc's makeup table.",
+  "breakdown": "crush|mill|recycl|salvag|uncraft|disassembl|scrap|shred|grind|separat|centrifug|melting|dissolv|sieve|pulver|sifting|washing|haunting|splashing|smashing|dismantl",
+  "skip_tags": "enchantable|hidden|tools?$|armou?r$|swords?$|axes$|pickaxes$|shovels$|hoes$|beacon|piglin|mineable|needs|incorrect|logs that burn|dampens|occludes|rails$|tooltip|compat|sniffer|chest boats|stews$",
+  "fixed": {
+    "minecraft:air": "N O",
+    "minecraft:water": "H O",
+    "minecraft:lava": "Si O Fe Mg",
+    "minecraft:milk": "H O C N Ca",
+    "minecraft:experience_bottle": "Si O Rs",
+    "minecraft:nether_star": "Rs",
+    "minecraft:dragon_egg": "Nl Ca C O",
+    "minecraft:dragon_breath": "Nl Si O",
+    "minecraft:totem_of_undying": "Au Rs",
+    "minecraft:heart_of_the_sea": "Px Ca C O",
+    "minecraft:trial_key": "Cu Rs",
+    "minecraft:ominous_trial_key": "Cu Rs",
+    "minecraft:breeze_rod": "Rs N O",
+    "minecraft:wind_charge": "Rs N O",
+    "minecraft:armadillo_scute": "C H O N S",
+    "minecraft:turtle_scute": "C H O N S Ca",
+    "minecraft:rabbit_foot": "C H O N S Ca P",
+    "minecraft:ink_sac": "C H O N",
+    "minecraft:spider_eye": "C H O N P S",
+    "minecraft:fermented_spider_eye": "C H O N P S",
+    "minecraft:gunpowder": "K N O C S"
+  },
+  "rules": [
+    {
+      "re": "iron ore|raw iron|hematite|magnetite",
+      "el": "Fe O"
+    },
+    {
+      "re": "copper ore|raw copper|chalcopyrite",
+      "el": "Cu Fe S"
+    },
+    {
+      "re": "zinc ore|raw zinc|sphalerite",
+      "el": "Zn S"
+    },
+    {
+      "re": "tin ore|raw tin|cassiterite",
+      "el": "Sn O"
+    },
+    {
+      "re": "gold ore|raw gold",
+      "el": "Au Ag"
+    },
+    {
+      "re": "lead ore|raw lead|galena",
+      "el": "Pb S Ag"
+    },
+    {
+      "re": "nickel ore|raw nickel|pentlandite",
+      "el": "Ni Fe S"
+    },
+    {
+      "re": "cobalt ore|raw cobalt|cobaltite",
+      "el": "Co As S"
+    },
+    {
+      "re": "uranium ore|raw uranium|uraninite|yellowcake",
+      "el": "U O"
+    },
+    {
+      "re": "platinum ore|raw platinum|sperrylite",
+      "el": "Pt As"
+    },
+    {
+      "re": "coal ore",
+      "el": "C S"
+    },
+    {
+      "re": "bauxite",
+      "el": "Al O H"
+    },
+    {
+      "re": "redstone|cinnabar",
+      "el": "Hg S Fg"
+    },
+    {
+      "re": "froglight",
+      "el": "Ca P Px"
+    },
+    {
+      "re": "glowstone|glow\\b|glow ink|glow berr|glow lichen|glowing|phosphor",
+      "el": "Ca P Px"
+    },
+    {
+      "re": "prismarine|sea lantern|conduit",
+      "el": "Si O Px"
+    },
+    {
+      "re": "blaze|fire charge|magma cream|brimstone dust",
+      "el": "S Py"
+    },
+    {
+      "re": "netherite(?! scrap)",
+      "el": "W Au Py"
+    },
+    {
+      "re": "ancient debris|netherite scrap",
+      "el": "W Py"
+    },
+    {
+      "re": "soul|sculk|echo|wither|resonium|resonan|starfall|starglass|starmoss|star shard|shardglass|nether star",
+      "el": "Rs"
+    },
+    {
+      "re": "ghast|phantom|ectoplasm|spirit\\b|ghost",
+      "el": "Rs"
+    },
+    {
+      "re": "experience|xp\\b",
+      "el": "Rs"
+    },
+    {
+      "re": "spell|scroll|rune|mana\\b|arcan|magic|enchant|ward\\b|tome\\b|essence|aether",
+      "el": "Rs"
+    },
+    {
+      "re": "slime|gel\\b|ooze|jelly|congealed",
+      "el": "C H O N Tn"
+    },
+    {
+      "re": "ender|chorus|purpur|shulker|end stone|end rod|end crystal|dragon|elytra|void",
+      "el": "Nl"
+    },
+    {
+      "re": "dark matter|exotic matter|degenerate matter|neutronium|graviton|gravitational|singularity|black hole|antimatter",
+      "el": "Nl"
+    },
+    {
+      "re": "plasma|stellar|solar\\b|nebula|quasar|stars?\\b|sun\\b|cosmic",
+      "el": "H He"
+    },
+    {
+      "re": "tensium|spring steel",
+      "el": "Tn Fe C"
+    },
+    {
+      "re": "pyrrhium|kiln glass",
+      "el": "Py Si O"
+    },
+    {
+      "re": "fulgurium|charged copper",
+      "el": "Fg Cu"
+    },
+    {
+      "re": "prismium|starlit",
+      "el": "Px Si O"
+    },
+    {
+      "re": "nullium|hollow star",
+      "el": "Nl"
+    },
+    {
+      "re": "certus|fluix|fluxite",
+      "el": "Si O Rs"
+    },
+    {
+      "re": "verdigris",
+      "el": "Cu C O H Rs"
+    },
+    {
+      "re": "steel|cast iron|pig iron",
+      "el": "Fe C"
+    },
+    {
+      "re": "brass",
+      "el": "Cu Zn"
+    },
+    {
+      "re": "bronze|bellbronze|bell metal|gunmetal",
+      "el": "Cu Sn"
+    },
+    {
+      "re": "electrum",
+      "el": "Au Ag"
+    },
+    {
+      "re": "constantan",
+      "el": "Cu Ni"
+    },
+    {
+      "re": "invar",
+      "el": "Fe Ni"
+    },
+    {
+      "re": "rose gold",
+      "el": "Au Cu"
+    },
+    {
+      "re": "solder",
+      "el": "Sn Pb"
+    },
+    {
+      "re": "manyullyn",
+      "el": "Co W Py"
+    },
+    {
+      "re": "hepatizon",
+      "el": "Cu Co Si O"
+    },
+    {
+      "re": "adamant",
+      "el": "Ni C"
+    },
+    {
+      "re": "energite",
+      "el": "Ni Si O Rs"
+    },
+    {
+      "re": "duratium",
+      "el": "Pt W Au Py"
+    },
+    {
+      "re": "prometh",
+      "el": "Pm"
+    },
+    {
+      "re": "andesite alloy",
+      "el": "Si O Al Ca Na Zn"
+    },
+    {
+      "re": "bell\\b|bells\\b",
+      "el": "Cu Sn"
+    },
+    {
+      "re": "iron|ferr|magnet",
+      "el": "Fe"
+    },
+    {
+      "re": "copper|cupr",
+      "el": "Cu"
+    },
+    {
+      "re": "gold|golden|gilded",
+      "el": "Au"
+    },
+    {
+      "re": "silver",
+      "el": "Ag"
+    },
+    {
+      "re": "tin\\b|tinned",
+      "el": "Sn"
+    },
+    {
+      "re": "zinc",
+      "el": "Zn"
+    },
+    {
+      "re": "lead\\b|leaden",
+      "el": "Pb"
+    },
+    {
+      "re": "nickel",
+      "el": "Ni"
+    },
+    {
+      "re": "alumin",
+      "el": "Al"
+    },
+    {
+      "re": "titan",
+      "el": "Ti"
+    },
+    {
+      "re": "tungsten|wolfram",
+      "el": "W"
+    },
+    {
+      "re": "carbide",
+      "el": "W C"
+    },
+    {
+      "re": "platinum",
+      "el": "Pt"
+    },
+    {
+      "re": "uranium",
+      "el": "U"
+    },
+    {
+      "re": "plutonium",
+      "el": "Pu"
+    },
+    {
+      "re": "thorium",
+      "el": "Th"
+    },
+    {
+      "re": "cobalt",
+      "el": "Co"
+    },
+    {
+      "re": "osmium",
+      "el": "Os"
+    },
+    {
+      "re": "iridium",
+      "el": "Ir"
+    },
+    {
+      "re": "lithium",
+      "el": "Li"
+    },
+    {
+      "re": "chromium|chrome\\b|chromite",
+      "el": "Cr"
+    },
+    {
+      "re": "mangan",
+      "el": "Mn"
+    },
+    {
+      "re": "magnes",
+      "el": "Mg"
+    },
+    {
+      "re": "mercury|quicksilver",
+      "el": "Hg"
+    },
+    {
+      "re": "arsenic",
+      "el": "As"
+    },
+    {
+      "re": "silicon",
+      "el": "Si"
+    },
+    {
+      "re": "sulfur|sulphur|brimstone",
+      "el": "S"
+    },
+    {
+      "re": "gunpowder|nitro|saltpet|niter|nitre|tnt\\b|black powder|explosive|dynamite",
+      "el": "K N O C S"
+    },
+    {
+      "re": "salt\\b|salted|brine",
+      "el": "Na Cl"
+    },
+    {
+      "re": "potash|lye\\b",
+      "el": "K C O"
+    },
+    {
+      "re": "ammonia|fertili[sz]",
+      "el": "N H"
+    },
+    {
+      "re": "diamond",
+      "el": "C"
+    },
+    {
+      "re": "emerald|beryl",
+      "el": "Be Al Si O"
+    },
+    {
+      "re": "ruby",
+      "el": "Al O Cr"
+    },
+    {
+      "re": "sapphire",
+      "el": "Al O Fe Ti"
+    },
+    {
+      "re": "peridot|olivine",
+      "el": "Mg Fe Si O"
+    },
+    {
+      "re": "topaz",
+      "el": "Al Si O F"
+    },
+    {
+      "re": "lapis|lazurite|ultramarine",
+      "el": "Na Ca Al Si O S"
+    },
+    {
+      "re": "amethyst",
+      "el": "Si O Fe"
+    },
+    {
+      "re": "quartz|silica|flint|glass|pane\\b|lens",
+      "el": "Si O"
+    },
+    {
+      "re": "red sand",
+      "el": "Si O Fe"
+    },
+    {
+      "re": "sand\\b|sands\\b|sandstone|sandy",
+      "el": "Si O"
+    },
+    {
+      "re": "coal|charcoal|coke\\b|graphite|carbon|soot|ash\\b",
+      "el": "C"
+    },
+    {
+      "re": "obsidian",
+      "el": "Si O Mg Fe"
+    },
+    {
+      "re": "granite",
+      "el": "Si O Al K Na"
+    },
+    {
+      "re": "andesite|diorite",
+      "el": "Si O Al Ca Na"
+    },
+    {
+      "re": "basalt|blackstone|gabbro",
+      "el": "Si O Fe Mg Ca"
+    },
+    {
+      "re": "deepslate|slate",
+      "el": "Si O Al Fe Mg"
+    },
+    {
+      "re": "tuff|pumice",
+      "el": "Si O Al"
+    },
+    {
+      "re": "netherrack|nether brick",
+      "el": "Si O S Fe"
+    },
+    {
+      "re": "slag",
+      "el": "Ca Si O Fe"
+    },
+    {
+      "re": "limesand",
+      "el": "Ca C O Si"
+    },
+    {
+      "re": "fossil",
+      "el": "Ca P O Si"
+    },
+    {
+      "re": "calcite|dripstone|limestone|chalk|marble|travertine|lime\\b|quicklime|mortar|plaster",
+      "el": "Ca C O"
+    },
+    {
+      "re": "concrete|cement",
+      "el": "Ca Si O Al"
+    },
+    {
+      "re": "clay|brick|terracotta|ceramic|porcelain|pottery|glazed|unfired|seared|scorched|adobe",
+      "el": "Al Si O"
+    },
+    {
+      "re": "stone|cobble|gravel|rock\\b|rocks\\b|pebble|boulder|cobbled|mossy|gneiss|schist|shale|rubble",
+      "el": "Si O Al Ca"
+    },
+    {
+      "re": "magma",
+      "el": "Si O Fe Mg"
+    },
+    {
+      "re": "dirt|mud\\b|soil|podzol|mycelium|peat|compost|loam|humus|farmland",
+      "el": "Si O C H N P K"
+    },
+    {
+      "re": "dripleaf|seagrass|stalk\\b|flax|bok choy|trollber|frogspawn|tendril|nest\\b|pollen|barnacle|bee\\b|bees\\b|queen\\b|princess|larva",
+      "el": "C H O N P S"
+    },
+    {
+      "re": "moss|grass|leaf|leaves|fern|kelp|seaweed|lichen|algae|lily pad|vine",
+      "el": "C H O N Mg"
+    },
+    {
+      "re": "wart|crimson|warped|shroomlight|weeping|twisting|nether sprout|fungus|fungi",
+      "el": "C H O N S"
+    },
+    {
+      "re": "bone|skull|tooth|teeth|horn\\b|antler|fang|claw|tusk|ivory|head\\b|skeleton",
+      "el": "Ca P O C"
+    },
+    {
+      "re": "shell|coral|nautilus|pearl|oyster|clam|chitin|carapace",
+      "el": "Ca C O"
+    },
+    {
+      "re": "water|ice\\b|ices\\b|snow|steam|bubble|frost|rain|cloud",
+      "el": "H O"
+    },
+    {
+      "re": "tear\\b|tears\\b",
+      "el": "H O Na Cl"
+    },
+    {
+      "re": "wool|string|cordage|rope|fibre|fiber|thread|twine|silk|cloth|fabric|carpet|banner|leather|hide\\b|fur\\b|pelt|feather|scute|membrane|web|cobweb|hair|sinew|tendon|gut\\b",
+      "el": "C H O N S"
+    },
+    {
+      "re": "rubber|latex|plastic|polymer|polyeth|ethylene|nylon|kerosene|diesel|gasoline|petrol|naphtha|crude|oil\\b|fuel|bitumen|asphalt|tar\\b|paraffin",
+      "el": "C H"
+    },
+    {
+      "re": "creosote",
+      "el": "C H O"
+    },
+    {
+      "re": "resin|pitch\\b|wax|honey|glue|soap|ethanol|alcohol|vinegar|tannin|sap\\b|syrup|sugar|caramel|chocolate|cocoa|candy|candied|toffee|fudge|marshmallow|jam\\b|jelly bean",
+      "el": "C H O"
+    },
+    {
+      "re": "acid|battery|electrolyte",
+      "el": "H S O"
+    },
+    {
+      "re": "meat|beef|pork|porkchop|chicken|mutton|venison|bacon|ham\\b|sausage|fish|cod\\b|salmon|tuna|trout|shrimp|crab|lobster|squid|steak|chop\\b|jerky|egg|flesh|liver|heart\\b|offal|tallow|lard|fat\\b|cheese|butter|milk|cream|yogurt|ice cream",
+      "el": "C H O N P S"
+    },
+    {
+      "re": "bread|dough|flour|wheat|barley|oat|rye|rice|corn|maize|bean|lentil|pea\\b|nut\\b|nuts\\b|seed|grain|cereal|berry|berries|apple|pear\\b|cherry|grape|lemon|orange|banana|mango|peach|plum|fruit|carrot|potato|beet|beetroot|melon|pumpkin|squash|tomato|onion|garlic|cabbage|lettuce|pepper|chili|cucumber|eggplant|herb|spice|tea\\b|coffee|juice|wine|mead|ale\\b|beer|cider|soup|stew|pie\\b|cake|cookie|biscuit|pastry|tart\\b|muffin|donut|doughnut|sandwich|salad|pasta|noodle|pizza|taco|burger|wrap\\b|roll\\b|toast|porridge|food|meal|snack|dish\\b|crop|mushroom|flower|petal|rose\\b|tulip|daisy|poppy|dandelion|orchid|allium|lily|sunflower|lilac|peony|cactus|sugar cane|cane\\b|bamboo|hay|straw|reed|thatch|sapling|bush|shrub|root|tuber|sprout",
+      "el": "C H O N"
+    },
+    {
+      "re": "wood|wooden|log\\b|logs\\b|plank|stick\\b|sticks\\b|bark|branch|twig|stem|timber|lumber|board|paper|book|parchment|charred|oak|spruce|birch|jungle|acacia|mangrove|cherry|bamboo|cedar|maple|willow|pine|redwood|mahogany|ebony|cork|basket",
+      "el": "C H O"
+    },
+    {
+      "re": "disc\\b|record\\b|vinyl",
+      "el": "C H Cl"
+    },
+    {
+      "re": "map\\b|maps\\b|ink\\b|card\\b|cards\\b|label|envelope|letter\\b|ticket|banknote|note\\b",
+      "el": "C H O"
+    },
+    {
+      "re": "door|trapdoor|fence|gate\\b|sign\\b|table|chair|stool|bench|shelf|shelves|ladder|crate|barrel|chest|cabinet|drawer|desk|bed\\b|frame|scaffold|button|pressure plate|beam|post\\b|pillar|panel|bowl|cup\\b|spoon|boat|raft|torch|lantern|candle|bookshelf|lectern|loom|easel|sofa|couch|wardrobe",
+      "el": "C H O",
+      "weak": true
+    },
+    {
+      "re": "circuit|chip\\b|processor|transistor|capacitor|resistor|diode|electronic|computer|monitor|screen|terminal|antenna|radio",
+      "el": "Si Cu Au",
+      "weak": true
+    },
+    {
+      "re": "wire|cable|coil|conduit|cord\\b",
+      "el": "Cu",
+      "weak": true
+    },
+    {
+      "re": "gear|cog|shaft|pipe|casing|machine|motor|engine|drill|saw\\b|press\\b|mixer|controller|sensor|lever|valve|tank|pump|fan\\b|belt|track|rail|cart|wheel|piston|spring|bolt|screw|nail|rivet|plate|sheet|rod\\b|bar\\b|chain|hook|anchor|bucket|anvil|cauldron|hopper|furnace|oven|kiln|smelter|forge|crucible|reactor|generator|turbine|battery|cell\\b|upgrade|module|component|part\\b|tool\\b|hammer|wrench|tongs|blade|knife|sword|axe\\b|pickaxe|shovel|hoe\\b|helmet|chestplate|leggings|boots|armor|armour|shield|lock\\b|key\\b|cage|jar\\b|mold\\b|mould|cast\\b|ingot|nugget|block\\b|dust\\b",
+      "el": "Fe",
+      "weak": true
+    },
+    {
+      "re": "potion|flask|draught|elixir|tonic|brew|vial",
+      "el": "H O C Rs",
+      "weak": true
+    },
+    {
+      "re": "spawn egg|creature|mob\\b|golem",
+      "el": "C H O N P S",
+      "weak": true
+    },
+    {
+      "re": "crystal|shard|gem\\b|gems\\b|geode|cluster|bud\\b",
+      "el": "Si O",
+      "weak": true
+    },
+    {
+      "re": "lamp|light\\b|bulb",
+      "el": "Si O Cu",
+      "weak": true
+    },
+    {
+      "re": "binding|limb|grip|maille|ribcage|mattock|javelin|shuriken|arrow|longbow|crossbow|excavator|battlesign|spear|warhammer|dagger|scythe|cleaver|broadsword|katana|rapier|halberd|mace\\b|tool|repair kit|pan\\b",
+      "el": "Fe C H O",
+      "weak": true
+    },
+    {
+      "re": "bowstring|laces|fletching|strip\\b|swathe|wing\\b|scale\\b|mandible",
+      "el": "C H O N S",
+      "weak": true
+    },
+    {
+      "re": "powder|dust|remnant|residue|crushed",
+      "el": "Si O",
+      "weak": true
+    },
+    {
+      "re": "compass|watch\\b|clock|gauge",
+      "el": "Fe Cu",
+      "weak": true
+    }
+  ]
+}

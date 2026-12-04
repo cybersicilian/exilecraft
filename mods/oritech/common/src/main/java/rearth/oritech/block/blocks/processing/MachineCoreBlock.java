@@ -1,5 +1,6 @@
 package rearth.oritech.block.blocks.processing;
 
+import rearth.oritech.util.Cues;
 import net.minecraft.world.level.LevelAccessor;
 
 import net.minecraft.ChatFormatting;
@@ -131,7 +132,7 @@ public class MachineCoreBlock extends Block implements EntityBlock {
             var controllerBlock = world.getBlockState(controllerPos);
             var controllerEntity = world.getBlockEntity(controllerPos);
             if (controllerEntity instanceof DeepDrillEntity deepDrill && !deepDrill.init(true)) {
-                player.sendSystemMessage(Component.translatable("message.oritech.deep_drill.ore_placement"));
+                Cues.no(player, pos);
                 return InteractionResult.SUCCESS;
             } else {
                 return controllerBlock.useWithoutItem(world, player, new BlockHitResult(hit.getLocation(), hit.getDirection(), controllerPos, hit.isInside()));

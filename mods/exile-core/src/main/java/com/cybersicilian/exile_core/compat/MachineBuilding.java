@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.compat;
 
 import com.cybersicilian.exile.rules.EngineeringLedger;
 import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile_core.carry.Carrying;
 import com.cybersicilian.exile_core.data.ExileXp;
 import java.util.Set;
 import java.util.TreeSet;
@@ -36,6 +37,7 @@ public final class MachineBuilding {
     @SubscribeEvent
     public void onPlace(BlockEvent.EntityPlaceEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player) || player instanceof FakePlayer || player.isCreative()) return;
+        if (Carrying.moving(player)) return; // a carried machine moved, not built (#298)
         if (!(event.getLevel() instanceof ServerLevel level)) return;
         ResourceLocation id = BuiltInRegistries.BLOCK.getKey(event.getPlacedBlock().getBlock());
         if (!WATCHED.contains(id.getNamespace())) return;

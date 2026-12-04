@@ -1,0 +1,8 @@
+{
+  "exile_core:hunt_trophy": {
+    "category": "trophy",
+    "value": 4,
+    "room": "museum",
+    "act": 0
+  }
+}

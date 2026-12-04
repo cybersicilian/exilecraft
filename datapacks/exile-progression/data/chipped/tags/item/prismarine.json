@@ -3,15 +3,12 @@
   "values": [
     "prismarine",
     "chipped:prismarine_mini_tiles",
-    "chipped:prismarine_pillar",
     "chipped:prismarine_pillar_top",
     "chipped:prismarine_scales",
     "chipped:angry_prismarine",
     "chipped:blank_prismarine_carving",
     "chipped:carved_prismarine",
     "chipped:checkered_prismarine_tiles",
-    "chipped:cobbled_prismarine",
-    "chipped:cracked_prismarine_bricks",
     "chipped:cracked_disordered_prismarine_bricks",
     "chipped:cracked_flat_prismarine_tiles",
     "chipped:creeper_prismarine_carving",
@@ -55,7 +52,6 @@
     "chipped:cut_prismarine_column",
     "chipped:edged_prismarine_bricks",
     "chipped:overlapping_prismarine_tiles",
-    "chipped:polished_prismarine",
     "chipped:smooth_prismarine_column",
     "chipped:thick_inlayed_prismarine",
     "chipped:tiled_prismarine_column",
@@ -66,6 +62,17 @@
     "chipped:ornate_prismarine_pillar",
     "chipped:simple_prismarine_pillar",
     "chipped:massive_prismarine_bricks",
-    "chipped:granite_prismarine"
+    "chipped:granite_prismarine",
+    "stoneworks:chiseled_prismarine",
+    "stoneworks:cobbled_prismarine",
+    "stoneworks:cracked_prismarine_bricks",
+    "stoneworks:cracked_prismarine_tiles",
+    "stoneworks:mossy_cobbled_prismarine",
+    "stoneworks:mossy_prismarine_bricks",
+    "stoneworks:polished_prismarine",
+    "stoneworks:prismarine_pavers",
+    "stoneworks:prismarine_pillar",
+    "stoneworks:prismarine_plates",
+    "stoneworks:prismarine_tiles"
   ]
 }

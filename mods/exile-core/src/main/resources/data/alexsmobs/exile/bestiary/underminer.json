@@ -1,0 +1,9 @@
+{
+  "entity": "alexsmobs:underminer",
+  "kind": "monster",
+  "act": 3,
+  "level": 30,
+  "habitat": [
+    "#c:is_cave"
+  ]
+}

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.calling;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.town.Townsperson;
@@ -154,8 +155,6 @@ public final class CallingManager {
         c.needs.addAll(needs);
         c.dimension = p.level().dimension().location().toString();
         data.callings.add(c);
-        p.sendSystemMessage(Component.translatable("message.exile_legends.calling.player", skill, c.deadline())
-                .withStyle(ChatFormatting.LIGHT_PURPLE));
         ItemStack note = book(c);
         if (!p.getInventory().add(note)) p.drop(note, false);
         p.level().playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1.5F, 0.6F);
@@ -236,9 +235,8 @@ public final class CallingManager {
                 int took = c.deliver(i, held.getCount(), player.getUUID());
                 held.shrink(took);
                 data.setDirty();
-                player.sendSystemMessage(Component.translatable("message.exile_legends.calling.delivered", took,
-                        describe(n.what), c.makerName));
                 level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.6F, 0.8F);
+                if (!c.complete()) Cue.glance(player, pos, Cue.Gauge.PROGRESS, share(c), held.copyWithCount(1));
                 if (c.complete()) succeed(level, data, c, pos);
                 return;
             }
@@ -247,13 +245,25 @@ public final class CallingManager {
     }
 
     private static void showList(ServerPlayer player, Calling c) {
-        player.sendSystemMessage(Component.translatable("message.exile_legends.calling.list", c.makerName, c.deadline())
-                .withStyle(ChatFormatting.LIGHT_PURPLE));
+        List<Component> page = new java.util.ArrayList<>();
+        page.add(Component.translatable("message.exile_legends.calling.list", c.makerName, c.deadline())
+                .withStyle(ChatFormatting.DARK_PURPLE));
         for (Calling.Need n : c.needs) {
-            MutableComponent line = Component.literal(" - " + n.delivered + "/" + n.count + " ").append(describe(n.what));
+            MutableComponent line = Component.literal("- " + n.delivered + "/" + n.count + " ").append(describe(n.what));
             if (n.rare) line.append(Component.translatable("message.exile_legends.calling.rare").withStyle(ChatFormatting.GOLD));
-            player.sendSystemMessage(line.withStyle(n.met() ? ChatFormatting.DARK_GRAY : ChatFormatting.GRAY));
+            page.add(n.met() ? line.withStyle(ChatFormatting.STRIKETHROUGH, ChatFormatting.DARK_GRAY) : line);
         }
+        Cue.read(player, page);
+    }
+
+    /** How much of everything asked has been brought, 0..1. */
+    static double share(Calling c) {
+        int got = 0, all = 0;
+        for (Calling.Need n : c.needs) {
+            got += Math.min(n.delivered, n.count);
+            all += n.count;
+        }
+        return all == 0 ? 1 : got / (double) all;
     }
 
     static boolean matches(ItemStack stack, String what) {
@@ -336,7 +346,7 @@ public final class CallingManager {
         if (c.player) {
             ServerPlayer p = server.getPlayerList().getPlayer(c.maker);
             if (p != null) {
-                p.sendSystemMessage(Component.translatable("message.exile_legends.calling.faded").withStyle(ChatFormatting.DARK_PURPLE));
+                p.playNotifySound(SoundEvents.BEACON_DEACTIVATE, SoundSource.PLAYERS, 0.8F, 0.6F);
                 at = p.blockPosition();
             }
             ChronicleData.record(level, "calling_failed_player", at, Map.of("who", c.makerName), List.of(c.maker), false);

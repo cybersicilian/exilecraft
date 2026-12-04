@@ -1,0 +1,10 @@
+{
+  "entity": "crittersandcompanions:red_panda",
+  "kind": "creature",
+  "act": 1,
+  "habitat": [
+    "#c:is_jungle"
+  ],
+  "lore": "exile_core.bestiary.crittersandcompanions.red_panda.lore",
+  "behaviour": "exile_core.bestiary.crittersandcompanions.red_panda.behaviour"
+}

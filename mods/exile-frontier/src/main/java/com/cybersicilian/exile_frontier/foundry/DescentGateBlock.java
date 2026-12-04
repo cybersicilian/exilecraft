@@ -1,7 +1,8 @@
 package com.cybersicilian.exile_frontier.foundry;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_frontier.boss.FoundryKeeperEntity;
-import com.cybersicilian.exile_frontier.foundry.FoundryData;
+import com.cybersicilian.exile_frontier.compat.SeeThroughPortals;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -18,8 +19,10 @@ import net.minecraft.world.phys.BlockHitResult;
 
 /**
  * The Descent and Ascent gates: a cast-iron hatch you open by hand. The Descent gate at the bottom of the
- * Sunken Foundry is the only way into the Nether, and it stays sealed until the Foundry Keeper falls. The
- * Ascent gate in the Nether landing takes you back up to the Descent chamber.
+ * Sunken Foundry is the only way into the Nether, and it stays sealed until the Foundry Keeper falls. Once it
+ * falls, opening the gate breaks the dais floor open into a see-through drop into the Nether ({@link DescentDrop})
+ * when a portal mod is installed; without one the gate takes you straight down to the landing. The Ascent gate in
+ * the Nether landing takes you back up to the Descent chamber.
  */
 public class DescentGateBlock extends Block {
     /** Where the Nether landing goes: under the Foundry, inside the Nether's middle band. */
@@ -41,7 +44,8 @@ public class DescentGateBlock extends Block {
         FoundryData town = FoundryData.get(here.getServer());
         if (down) {
             if (!town.hasFlag(FoundryKeeperEntity.FLAG)) {
-                player.sendSystemMessage(Component.translatable("exile_frontier.descent.sealed"));
+                Cue.no(sp, pos);
+                com.cybersicilian.exile_core.hints.ExileHints.fire(sp, "exile_frontier:sealed", "descent");
                 level.playSound(null, pos, SoundEvents.IRON_TRAPDOOR_CLOSE, SoundSource.BLOCKS, 1.0F, 0.6F);
                 return InteractionResult.CONSUME;
             }
@@ -54,10 +58,17 @@ public class DescentGateBlock extends Block {
                 landing = FoundryBuilder.buildNetherLanding(nether, LANDING);
                 town.recordNetherLanding(landing);
             }
-            travel(sp, nether, landing.offset(1, 0, 0));
+            BlockPos nowLanding = landing;
+            boolean opened = SeeThroughPortals.get()
+                    .map(portals -> DescentDrop.open(here, pos, nether, nowLanding, town, portals))
+                    .orElse(false);
+            if (!opened) {
+                travel(sp, nether, DescentDrop.column(landing));
+            }
         } else {
             ServerLevel overworld = here.getServer().overworld();
-            travel(sp, overworld, town.descentPos().offset(-2, 0, 0));
+            // Beside the dais, clear of the hole when the floor is open.
+            travel(sp, overworld, town.descentPos().offset(-3, 0, 0));
         }
         return InteractionResult.CONSUME;
     }

@@ -1,0 +1,88 @@
+package com.cybersicilian.exile.rules;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assumptions.assumeTrue;
+
+import com.cybersicilian.exile.rules.FishingRules.Water;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
+import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import org.junit.jupiter.api.Test;
+
+class FishingRulesTest {
+    private static final Set<String> NO_PERKS = Set.of();
+
+    @Test
+    void riverFishBiteFromTheStart() {
+        assertTrue(FishingRules.mayFish(Water.RIVER, 1, NO_PERKS::contains));
+        assertFalse(FishingRules.mayFish(Water.SEA, 1, NO_PERKS::contains));
+    }
+
+    @Test
+    void eachWaterOpensAtItsLevel() {
+        for (Water w : List.of(Water.SEA, Water.LAVA, Water.NIGHT_STORM, Water.LEGENDARY)) {
+            assertFalse(FishingRules.mayFish(w, w.level() - 1, NO_PERKS::contains), w.name());
+            assertTrue(FishingRules.mayFish(w, w.level(), NO_PERKS::contains), w.name());
+        }
+    }
+
+    @Test
+    void theVoidNeedsTheAbyssalNodeAsWellAsTheLevel() {
+        assertFalse(FishingRules.mayFish(Water.VOID, 99, NO_PERKS::contains));
+        assertTrue(FishingRules.mayFish(Water.VOID, 90, Set.of("fishing.abyssal")::contains));
+    }
+
+    @Test
+    void aFishTaggedWithSeveralWatersCountsAsTheHardest() {
+        assertEquals(Water.RIVER, FishingRules.hardest(List.of()));
+        assertEquals(Water.NIGHT_STORM, FishingRules.hardest(List.of(Water.SEA, Water.NIGHT_STORM)));
+        assertEquals(Water.LEGENDARY, FishingRules.hardest(List.of(Water.LEGENDARY, Water.LAVA)));
+    }
+
+    @Test
+    void harderWatersPayMore() {
+        Water[] all = Water.values();
+        for (int i = 1; i < all.length; i++) assertTrue(all[i].xp() > all[i - 1].xp(), all[i].name());
+        assertTrue(FishingRules.CRATE_XP > FishingRules.OTHER_XP);
+    }
+
+    @Test
+    void aCatchPaysByWhatItIs() {
+        assertEquals(Water.SEA.xp(), FishingRules.xp(FishingRules.Catch.FISH, Water.SEA));
+        assertEquals(FishingRules.CRATE_XP, FishingRules.xp(FishingRules.Catch.CRATE, Water.LEGENDARY));
+        assertEquals(FishingRules.OTHER_XP, FishingRules.xp(FishingRules.Catch.OTHER, Water.RIVER));
+        assertTrue(FishingRules.isSpecies(FishingRules.Catch.FISH));
+        assertFalse(FishingRules.isSpecies(FishingRules.Catch.CRATE));
+    }
+
+    @Test
+    void mediumsMapToTheirWaters() {
+        assertEquals(Water.LAVA, FishingRules.forMedium("lava"));
+        assertEquals(Water.VOID, FishingRules.forMedium("void"));
+        assertEquals(Water.RIVER, FishingRules.forMedium("water"));
+    }
+
+    /** The levels here are the Fishing table's unlock verbs (Rule 4); the table and the rules must not drift apart. */
+    @Test
+    void levelsMatchTheFishingTable() throws IOException {
+        Path table = Path.of("../../mods/exile-core/src/main/resources/data/exile_core/exile/skills/fishing.json");
+        assumeTrue(Files.exists(table), "fishing.json is read from the repository checkout");
+        String json = Files.readString(table);
+        String unlocks = json.substring(json.indexOf("\"unlocks\""), json.indexOf("\"branches\""));
+        Matcher m = Pattern.compile("\"level\":\\s*(\\d+)").matcher(unlocks);
+        Set<Integer> levels = new java.util.HashSet<>();
+        while (m.find()) levels.add(Integer.parseInt(m.group(1)));
+        for (Water w : Water.values()) {
+            if (w.perk() != null) {
+                assertTrue(json.contains("\"id\": \"" + w.perk().substring("fishing.".length()) + "\""), w.perk());
+                assertTrue(json.contains("\"level\": " + w.level()), w.name());
+            } else {
+                assertTrue(levels.contains(w.level()), w.name() + " opens at " + w.level() + ", not an unlock level");
+            }
+        }
+    }
+}

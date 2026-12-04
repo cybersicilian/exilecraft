@@ -21,7 +21,9 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.border.WorldBorder;
 import net.neoforged.neoforge.event.level.LevelEvent;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
 
 /**
  * Puts the ring layout on the overworld before its levels are made. The layout itself is data:
@@ -29,6 +31,10 @@ import net.neoforged.neoforge.event.level.LevelEvent;
  */
 public final class RingInstaller {
     static final ResourceLocation CONFIG = ExileWilderness.id("rings/overworld.json");
+    /** Anything this big is vanilla's own border (59,999,968 blocks across), not one a player or this mod set. */
+    private static final double VANILLA_BORDER = 5.0E7;
+    /** world_border from the ring data, read at level load and applied once the server has started. */
+    private static volatile int borderRadius;
 
     private RingInstaller() {
     }
@@ -63,8 +69,10 @@ public final class RingInstaller {
             for (JsonElement e : json.getAsJsonArray("rings")) {
                 JsonObject r = e.getAsJsonObject();
                 list.add(new RingLayout.Ring(r.get("name").getAsString(), r.get("outer").getAsInt(),
-                        resolve(biomes, r.getAsJsonArray("land"), rings), resolve(biomes, r.getAsJsonArray("mountain"), rings)));
+                        resolve(biomes, r.getAsJsonArray("land"), rings), resolve(biomes, r.getAsJsonArray("mountain"), rings),
+                        resolve(biomes, r.getAsJsonArray("guaranteed"), rings)));
             }
+            borderRadius = intOr(json, "world_border", 0);
             RingLayout layout = new RingLayout(rings.seed,
                     intOr(json, "cell_size", 320), intOr(json, "warp", 96), intOr(json, "unlisted_from", 2),
                     intOr(json, "anchors_per_biome", 2), list);
@@ -104,6 +112,24 @@ public final class RingInstaller {
             }
         }
         return out;
+    }
+
+    /**
+     * Runs once the server has started, after vanilla has applied the saved border: a world whose border is still
+     * vanilla's (about 30 million blocks out) gets a square border of world_border blocks round the Foundry. A border
+     * someone has already set is left alone, so /worldborder changes stick.
+     */
+    public static void onServerStarted(ServerStartedEvent event) {
+        if (borderRadius <= 0) {
+            return;
+        }
+        WorldBorder border = event.getServer().overworld().getWorldBorder();
+        if (border.getSize() < VANILLA_BORDER) {
+            return;
+        }
+        border.setCenter(0, 0);
+        border.setSize(borderRadius * 2.0);
+        ExileWilderness.LOGGER.info("Overworld rings: world border set to {} blocks round the Foundry.", borderRadius);
     }
 
     private static int intOr(JsonObject o, String key, int def) {

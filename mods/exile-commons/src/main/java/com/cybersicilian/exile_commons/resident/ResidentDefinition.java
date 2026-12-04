@@ -6,8 +6,8 @@ import java.util.List;
 import java.util.Optional;
 import net.minecraft.resources.ResourceLocation;
 
-/** A stateless specialist definition supplied by a datapack. */
-public record ResidentDefinition(String name, int order, Optional<ResourceLocation> skin, Optional<String> profession,
+/** A stateless specialist definition supplied by a datapack. {@code slim}: the skin is drawn for slim (Alex) arms. */
+public record ResidentDefinition(String name, int order, Optional<ResourceLocation> skin, boolean slim, Optional<String> profession,
                                  String room, Optional<ResourceLocation> workBlock, Arrival arrival,
                                  List<Service> service, List<String> goods, Dialogue dialogue,
                                  Optional<Bound> bound) {
@@ -15,6 +15,7 @@ public record ResidentDefinition(String name, int order, Optional<ResourceLocati
             Codec.STRING.fieldOf("name").forGetter(ResidentDefinition::name),
             Codec.INT.optionalFieldOf("order", 100).forGetter(ResidentDefinition::order),
             ResourceLocation.CODEC.optionalFieldOf("skin").forGetter(ResidentDefinition::skin),
+            Codec.BOOL.optionalFieldOf("slim", false).forGetter(ResidentDefinition::slim),
             Codec.STRING.optionalFieldOf("profession").forGetter(ResidentDefinition::profession),
             Codec.STRING.optionalFieldOf("room", "bedroom").forGetter(ResidentDefinition::room),
             ResourceLocation.CODEC.optionalFieldOf("work_block").forGetter(ResidentDefinition::workBlock),

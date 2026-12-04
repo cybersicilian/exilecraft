@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_commons.world;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_commons.economy.Coins;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -29,10 +30,11 @@ public final class TownLedgerBlock extends Block {
         if (level instanceof ServerLevel serverLevel) {
             SettlementData.get(serverLevel.getServer()).townAt(serverLevel, pos).ifPresentOrElse(town -> {
                 var s = town.settlement;
-                player.displayClientMessage(Component.translatable("command.exile_commons.info.head", s.name,
+                if (player instanceof net.minecraft.server.level.ServerPlayer sp) Cue.read(sp, java.util.List.of(
+                        Component.translatable("command.exile_commons.info.head", s.name,
                         s.tier.name().toLowerCase(java.util.Locale.ROOT), s.population(), Math.round(s.averageMood()),
-                        Coins.format(s.market.treasury()), s.freeBedrooms), false);
-            }, () -> player.displayClientMessage(Component.translatable("message.exile_commons.no_town_here"), true));
+                        Coins.format(s.market.treasury()), s.freeBedrooms)));
+            }, () -> { if (player instanceof net.minecraft.server.level.ServerPlayer sp) Cue.no(sp, pos); });
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }

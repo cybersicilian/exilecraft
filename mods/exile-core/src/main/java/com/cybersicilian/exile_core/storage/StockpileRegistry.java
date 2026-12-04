@@ -58,6 +58,7 @@ public final class StockpileRegistry {
                         (msg, ctx) -> ctx.enqueueWork(() -> {
                             if (ctx.player() instanceof ServerPlayer sp) StockpileView.take(sp, msg);
                         })));
+        modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> e.register(StockpileGameTest.class));
         NeoForge.EVENT_BUS.register(new StockpileWatcher());
         NeoForge.EVENT_BUS.register(new StockpileEvents());
     }

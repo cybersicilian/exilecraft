@@ -72,9 +72,9 @@
     "rooms": ["tavern", "kitchen", "shrine", "study", "workshop", "bedroom", "clinic"]
   },
   "names": {
-    "given": ["Mara", "Tobin", "Ilse", "Corwen", "Hesk", "Annet", "Dov", "Perrin", "Sela", "Brannoc", "Yeva", "Oswin",
-      "Tamsin", "Garrick", "Nell", "Faro", "Liesl", "Edda", "Rook", "Halley", "Juno", "Wick", "Marten", "Ottilie"],
-    "family": ["Saltmarsh", "Reed", "Coldwater", "Ashdown", "Tallow", "Brightfell", "Underhill", "Copperwick",
-      "Fenn", "Starling", "Hollin", "Greaves", "Marsh", "Holloway", "Ember", "Kettle", "Thorne", "Wakefield"]
+    "female": ["Mara", "Ilse", "Annet", "Sela", "Yeva", "Tamsin", "Nell", "Liesl", "Edda", "Halley", "Juno", "Ottilie", "Briony", "Corra", "Dagny", "Elsabet", "Fenna", "Greer", "Hesper", "Ione", "Jessamy", "Kestrel", "Linnet", "Maud", "Neve", "Orla", "Petra", "Rosalind", "Saffi", "Thea", "Una", "Verity", "Wenna", "Ysolde", "Agna", "Brisa", "Clem", "Delphine", "Esk", "Fern"],
+    "male": ["Tobin", "Corwen", "Hesk", "Dov", "Perrin", "Brannoc", "Oswin", "Garrick", "Faro", "Rook", "Wick", "Marten", "Aldo", "Bram", "Cade", "Dunstan", "Edric", "Fitch", "Gideon", "Hale", "Ivo", "Jory", "Kell", "Lorne", "Mott", "Ned", "Osric", "Piers", "Quill", "Rafe", "Silas", "Tam", "Ulric", "Vance", "Warin", "Yorick", "Abel", "Bastian", "Colm", "Emrys"],
+    "given": ["Wren", "Ash", "Rowan", "Sky", "Linden", "Sorrel"],
+    "family": ["Saltmarsh", "Reed", "Coldwater", "Ashdown", "Tallow", "Brightfell", "Underhill", "Copperwick", "Fenn", "Starling", "Hollin", "Greaves", "Marsh", "Holloway", "Ember", "Kettle", "Thorne", "Wakefield", "Millward", "Tanner", "Cobb", "Fairweather", "Sedgewick", "Pennywhistle", "Lark", "Holt", "Merriman", "Quarry", "Brook", "Ferrier", "Slate", "Wainwright", "Gale", "Hearth", "Bellamy", "Rushworth", "Stillwater", "Crane", "Tinsley", "Barrow"]
   }
 }

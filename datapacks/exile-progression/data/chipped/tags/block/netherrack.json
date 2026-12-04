@@ -10,8 +10,6 @@
     "chipped:blank_netherrack_carving",
     "chipped:carved_netherrack",
     "chipped:checkered_netherrack_tiles",
-    "chipped:cobbled_netherrack",
-    "chipped:cracked_netherrack_bricks",
     "chipped:cracked_disordered_netherrack_bricks",
     "chipped:cracked_flat_netherrack_tiles",
     "chipped:creeper_netherrack_carving",
@@ -55,7 +53,6 @@
     "chipped:cut_netherrack_column",
     "chipped:edged_netherrack_bricks",
     "chipped:overlapping_netherrack_tiles",
-    "chipped:polished_netherrack",
     "chipped:smooth_netherrack_column",
     "chipped:thick_inlayed_netherrack",
     "chipped:tiled_netherrack_column",
@@ -65,6 +62,11 @@
     "chipped:fine_netherrack_pillar",
     "chipped:ornate_netherrack_pillar",
     "chipped:simple_netherrack_pillar",
-    "chipped:massive_netherrack_bricks"
+    "chipped:massive_netherrack_bricks",
+    "stoneworks:cobbled_netherrack",
+    "stoneworks:cracked_netherrack_bricks",
+    "stoneworks:mossy_cobbled_netherrack",
+    "stoneworks:mossy_netherrack_bricks",
+    "stoneworks:polished_netherrack"
   ]
 }

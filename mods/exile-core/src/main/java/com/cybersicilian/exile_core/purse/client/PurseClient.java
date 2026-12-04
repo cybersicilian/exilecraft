@@ -22,8 +22,8 @@ public final class PurseClient {
     static final int W = 26;
     static final int ROW = 19;
     static final int H = 8 + ROW * 4;
-    static final int LEATHER = 0xFF6B4A2E;
-    static final int LEATHER_DARK = 0xFF3E2A18;
+    public static final int LEATHER = 0xFF6B4A2E;
+    public static final int LEATHER_DARK = 0xFF3E2A18;
     static final int STITCH = 0xFFB08A5A;
 
     private PurseClient() {}
@@ -31,6 +31,7 @@ public final class PurseClient {
     public static void init() {
         NeoForge.EVENT_BUS.addListener(PurseClient::render);
         NeoForge.EVENT_BUS.addListener(PurseClient::click);
+        com.cybersicilian.exile_core.shop.client.ShopClient.init();
     }
 
     static boolean shows(Screen s) {
@@ -41,7 +42,8 @@ public final class PurseClient {
 
     static int top(AbstractContainerScreen<?> s) { return s.getGuiTop() + 4; }
 
-    static long[] counts() {
+    /** How many of each coin the purse holds, copper first. */
+    public static long[] counts() {
         Coins.Purse p = Coins.split(Purse.ClientState.copper());
         return new long[] {p.copper(), p.silver(), p.gold(), p.platinum()};
     }
@@ -116,7 +118,7 @@ public final class PurseClient {
     }
 
     /** "1g 20s 5c", "0c" when empty. */
-    static String format(long copper) {
+    public static String format(long copper) {
         Coins.Purse p = Coins.split(copper);
         StringBuilder sb = new StringBuilder();
         if (p.platinum() > 0) sb.append(p.platinum()).append("p ");

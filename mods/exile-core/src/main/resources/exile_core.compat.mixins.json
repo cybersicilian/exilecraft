@@ -1,0 +1,18 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.cybersicilian.exile_core.mixin.compat",
+  "plugin": "com.cybersicilian.exile_core.mixin.compat.CompatMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "pack.BackpackOpenPayloadMixin",
+    "pack.BackpackContextItemAccess",
+    "pack.TransferLockedRowsMixin"
+  ],
+  "client": [
+    "pack.client.StorageScreenBandMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

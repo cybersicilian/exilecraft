@@ -145,7 +145,7 @@ variants and stonecut or chiselled forms take their colour from the dyed base bl
 ## Requests to families
 
 **create-core** (create, create_connected, create_dragons_plus, create_things_and_misc)
-1. `pack/defaultconfigs/create_dragons_plus-server.toml`: `[recipes] enableBulkColoring = false`. Garnished's dye
+1. `pack/config/create_dragons_plus-server.toml`: `[recipes] enableBulkColoring = false`. Garnished's dye
    blowing already takes Dragons Plus dye fluid (`#c:dyes/<colour>`) as its catalyst. Row
    `mechanic:fan_coloring` becomes `cut`, replaced_by `mechanic:garnished_dye_blowing`.
 2. Cut `create_connected:*_fan_dyeing_catalyst` (16 vanilla colours plus 16 `dye_depot_*`) and the recipes

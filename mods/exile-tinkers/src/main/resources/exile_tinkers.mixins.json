@@ -4,7 +4,8 @@
   "package": "com.cybersicilian.exile_tinkers.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "LootCategoryMixin"
+    "LootCategoryMixin",
+    "ToolBuildingRecipeMixin"
   ],
   "injectors": {
     "defaultRequire": 1

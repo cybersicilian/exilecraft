@@ -1,5 +1,6 @@
 package rearth.oritech.item.other;
 
+import rearth.oritech.util.EnergyUnits;
 import rearth.oritech.init.OritechConfig;
 import rearth.oritech.Oritech;
 import rearth.oritech.api.energy.EnergyApi;
@@ -24,7 +25,7 @@ public class SmallEnergyStorageBlockItem extends BlockItem implements EnergyApi.
         var storedEnergy = stack.getOrDefault(EnergyApi.ITEM.getEnergyComponent(), 0L);
         
         if (storedEnergy != 0) {
-            var text = Component.translatable("tooltip.oritech.energy_stored", TooltipHelper.getEnergyText(storedEnergy));
+            var text = Component.translatable("tooltip.oritech.energy_stored", EnergyUnits.joules(storedEnergy));
             tooltip.add(text.withStyle(ChatFormatting.GOLD));
         }
         

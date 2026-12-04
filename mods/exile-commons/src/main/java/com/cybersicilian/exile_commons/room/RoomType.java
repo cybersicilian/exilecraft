@@ -7,6 +7,8 @@ public enum RoomType {
     GRAVE,
     /** An enclosed stone vault holding two or more coffins. */
     TOMB,
+    /** A high room with a command post (Exile Command), from which a player directs the townspeople they can see. */
+    COMMAND_POST,
     /** Valid room the rules and judge couldn't place. */
     UNKNOWN;
 

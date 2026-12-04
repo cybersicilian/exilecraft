@@ -1,0 +1,92 @@
+package com.cybersicilian.exile_legends.raids.invasion;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import org.junit.jupiter.api.Test;
+
+class InvasionTest {
+    private static final String MUSTER = """
+            {"name": "The Hollowed Muster", "unlock": "boss/tolling_ring", "chance": 0.2, "cooldown_days": 8,
+             "waves": [
+               {"groups": [{"entity": "minecraft:pillager", "count": 4},
+                           {"entity": "minecraft:vindicator", "count": 2, "points": 2, "role": "breacher"}]},
+               {"groups": [{"entity": "minecraft:ravager", "points": 5}]}
+             ]}""";
+
+    private static JsonObject json(String s) {
+        return JsonParser.parseString(s).getAsJsonObject();
+    }
+
+    @Test
+    void parsesWavesPointsAndFlag() {
+        InvasionDefinition d = InvasionDefinition.parse("exile_legends:hollowed_muster", json(MUSTER));
+        assertEquals(2, d.waves().size());
+        assertEquals(8, d.waves().get(0).points());
+        assertEquals(13, d.points());
+        assertEquals(InvasionDefinition.Role.BREACHER, d.waves().get(0).groups().get(1).role());
+        assertEquals("invasion/hollowed_muster", d.victoryFlag());
+        assertEquals("boss/tolling_ring", d.unlock());
+    }
+
+    @Test
+    void refusesBrokenFiles() {
+        assertThrows(IllegalArgumentException.class, () -> InvasionDefinition.parse("a:b", json("{\"waves\": []}")));
+        assertThrows(IllegalArgumentException.class, () -> InvasionDefinition.parse("a:b",
+                json("{\"chance\": 2, \"waves\": [{\"groups\": [{\"entity\": \"x\"}]}]}")));
+        assertThrows(IllegalArgumentException.class, () -> InvasionDefinition.parse("a:b",
+                json("{\"waves\": [{\"groups\": [{\"count\": 3}]}]}")));
+    }
+
+    @Test
+    void beginsTheNightAfterTheHerald() {
+        assertFalse(InvasionPlan.begins(4, 4, true), "not the night it was heralded");
+        assertFalse(InvasionPlan.begins(4, 5, false), "not by day");
+        assertTrue(InvasionPlan.begins(4, 5, true));
+    }
+
+    @Test
+    void wavesComeWhenTheFieldBreaksOrTimeRunsOut() {
+        assertEquals(InvasionPlan.Step.NEXT_WAVE, InvasionPlan.step(0, 3, 0, 0, 0, 0, 0, 0, 5, 5));
+        assertEquals(InvasionPlan.Step.NONE, InvasionPlan.step(1, 3, 8, 10, 100, 8, 2, 10, 5, 5));
+        assertEquals(InvasionPlan.Step.NEXT_WAVE, InvasionPlan.step(1, 3, 3, 10, 100, 3, 7, 10, 5, 5));
+        assertEquals(InvasionPlan.Step.NEXT_WAVE, InvasionPlan.step(1, 3, 9, 10, InvasionPlan.WAVE_TICKS, 9, 1, 10, 5, 5));
+    }
+
+    @Test
+    void endsInVictoryDefeatOrFading() {
+        assertEquals(InvasionPlan.Step.WON, InvasionPlan.step(3, 3, 0, 10, 50, 0, 25, 30, 5, 5));
+        assertEquals(InvasionPlan.Step.FADED, InvasionPlan.step(3, 3, 0, 10, 50, 0, 5, 30, 5, 5));
+        assertEquals(InvasionPlan.Step.FADED, InvasionPlan.step(3, 3, 0, 0, 50, 0, 0, 0, 5, 5), "nothing ever came");
+        assertEquals(InvasionPlan.Step.NONE, InvasionPlan.step(3, 3, 2, 10, 50, 2, 25, 30, 6, 5), "fights on by day");
+        assertEquals(InvasionPlan.Step.LOST, InvasionPlan.step(3, 3, 2, 10, 50, 2, 25, 30, 7, 5), "second dawn");
+        assertEquals(InvasionPlan.Step.LOST, InvasionPlan.step(1, 3, 9, 10, 50, 9, 1, 10, 7, 5), "even mid-waves");
+    }
+
+    @Test
+    void scalesWithPlayersAndComesFromNewSides() {
+        assertEquals(4, InvasionPlan.count(4, 1));
+        assertEquals(6, InvasionPlan.count(4, 2));
+        assertEquals(12, InvasionPlan.count(4, 20), "capped");
+        double first = 1.0;
+        for (int w = 1; w < 4; w++) {
+            double gap = Math.abs(InvasionPlan.side(w, first) - InvasionPlan.side(w - 1, first));
+            gap = Math.min(gap, Math.PI * 2 - gap);
+            assertTrue(gap > Math.PI / 2, "consecutive waves come from different sides");
+        }
+        assertEquals("east", InvasionPlan.compass(0));
+        assertEquals("north", InvasionPlan.compass(Math.PI * 1.5));
+    }
+
+    @Test
+    void breachersBreakWoodButNotStone() {
+        assertTrue(InvasionPlan.breakable(2.0F, 3.0F), "planks and doors");
+        assertTrue(InvasionPlan.breakable(0.3F, 0.3F), "glass");
+        assertFalse(InvasionPlan.breakable(1.5F, 6.0F), "stone");
+        assertFalse(InvasionPlan.breakable(-1F, 3_600_000F), "bedrock");
+    }
+}

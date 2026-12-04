@@ -1,0 +1,13 @@
+{
+  "entity": "alexsmobs:blobfish",
+  "kind": "creature",
+  "act": 3,
+  "level": 30,
+  "habitat": [
+    "#c:is_deep_ocean"
+  ],
+  "drops": "alexsmobs:entities/blobfish",
+  "weaknesses": [
+    "lightning"
+  ]
+}

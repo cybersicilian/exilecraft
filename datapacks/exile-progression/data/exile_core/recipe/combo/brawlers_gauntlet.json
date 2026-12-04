@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "artifacts"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_commons"
+    }
+  ],
+  "type": "exile_core:accessory_combo",
+  "combo": "exile_core:combo/brawlers_gauntlet",
+  "parts": [
+    "artifacts:power_glove",
+    "artifacts:feral_claws"
+  ],
+  "cost": [
+    {
+      "item": "exile_commons:silver_coin"
+    },
+    {
+      "tag": "c:ingots/electrum"
+    }
+  ]
+}

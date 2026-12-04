@@ -1,4 +1,5 @@
 {
+  "entity.exile_commons.townsperson": "Townsperson",
   "item.exile_commons.copper_coin": "Copper Coin",
   "item.exile_commons.silver_coin": "Silver Coin",
   "item.exile_commons.gold_coin": "Gold Coin",
@@ -26,5 +27,21 @@
   "block.exile_commons.copper_coin_pile": "Copper Coin Pile",
   "block.exile_commons.silver_coin_pile": "Silver Coin Pile",
   "block.exile_commons.gold_coin_pile": "Gold Coin Pile",
-  "block.exile_commons.platinum_coin_pile": "Platinum Coin Pile"
+  "block.exile_commons.platinum_coin_pile": "Platinum Coin Pile",
+  "exile_commons.ward.mounted": "Mounted in %s: no %s will spawn in town",
+  "exile_commons.ward.outside": "A %s trophy wards a town only when it hangs inside one",
+  "tag.item.exile_commons.commodities.deeds": "Trade Goods: Deeds",
+  "tag.item.exile_commons.commodities.fish": "Trade Goods: Fish",
+  "tag.item.exile_commons.commodities.fuel": "Trade Goods: Fuel",
+  "tag.item.exile_commons.commodities.glass": "Trade Goods: Glass",
+  "tag.item.exile_commons.commodities.grain": "Trade Goods: Grain",
+  "tag.item.exile_commons.commodities.ingots": "Trade Goods: Ingots",
+  "tag.item.exile_commons.commodities.meals": "Trade Goods: Meals",
+  "tag.item.exile_commons.commodities.meat": "Trade Goods: Meat",
+  "tag.item.exile_commons.commodities.ore": "Trade Goods: Ore",
+  "tag.item.exile_commons.commodities.paper": "Trade Goods: Paper",
+  "tag.item.exile_commons.commodities.produce": "Trade Goods: Produce",
+  "tag.item.exile_commons.commodities.stone": "Trade Goods: Stone",
+  "tag.item.exile_commons.commodities.timber": "Trade Goods: Timber",
+  "tag.item.exile_commons.commodities.wool": "Trade Goods: Wool"
 }

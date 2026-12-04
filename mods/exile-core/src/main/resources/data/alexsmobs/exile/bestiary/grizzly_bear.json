@@ -1,0 +1,10 @@
+{
+  "entity": "alexsmobs:grizzly_bear",
+  "kind": "creature",
+  "act": 1,
+  "level": 10,
+  "habitat": [
+    "#c:is_taiga"
+  ],
+  "drops": "alexsmobs:entities/grizzly_bear"
+}

@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_core.crafting;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile.rules.CraftGrid;
+import com.cybersicilian.exile_core.storage.PackAnimals;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -80,7 +82,7 @@ public final class RecipeRack {
         if (player.distanceToSqr(Vec3.atCenterOf(pick.pos())) > 64) return;
         stump.returnAll(player);
         if (layOut(player, stump, pick.recipe(), pick.max() ? MAX_SETS : 1) == 0) {
-            player.displayClientMessage(Component.translatable("exile_core.crafting.rack.missing"), true);
+            Cue.no(player, pick.pos());   // not enough in reach for one set
         }
     }
 
@@ -181,7 +183,10 @@ public final class RecipeRack {
         return out;
     }
 
-    /** The player's own inventory, then every container within the station's reach (a double chest once). */
+    /**
+     * The player's own inventory, then every container within the station's reach (a double chest once), then the
+     * packs of pack animals within it.
+     */
     static List<IItemHandler> sources(ServerPlayer player, Level level, BlockPos pos) {
         int reach = StationAssignments.INSTANCE.station(StationAssignments.STUMP).reach();
         List<IItemHandler> out = new ArrayList<>();
@@ -197,6 +202,7 @@ public final class RecipeRack {
             IItemHandler h = level.getCapability(Capabilities.ItemHandler.BLOCK, at, null);
             if (h != null) out.add(h);
         }
+        out.addAll(PackAnimals.handlers(level, pos.offset(-reach, -reach, -reach), pos.offset(reach, reach, reach)));
         return out;
     }
 

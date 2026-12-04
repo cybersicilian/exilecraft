@@ -2,7 +2,7 @@
   "category": "redstone",
   "key": {
     "A": {
-      "item": "minecraft:blast_furnace"
+      "item": "exile_core:blast_furnace"
     },
     "H": {
       "tag": "c:ingots/platinum"

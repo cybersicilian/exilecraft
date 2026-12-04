@@ -62,7 +62,7 @@ public final class StorageRules {
     public static boolean slotRefuses(Slot slot, ItemStack stack) {
         Container c = slot.container;
         if (c instanceof Inventory inv) return InventoryLock.isLocked(inv.player, slot.getContainerSlot());
-        if (c instanceof StorageBoxBlockEntity box && slot.getContainerSlot() >= box.openSlots()) return true;
+        if (c instanceof StorageBoxBlockEntity box) return !box.canPlaceItem(slot.getContainerSlot(), stack);
         if (!StorageConfig.itemsOnly() || !isPlaceable(stack)) return false;
         // A double chest delegates canPlaceItem to its halves, which the chest hook answers.
         if (c instanceof CompoundContainer) return !c.canPlaceItem(slot.getContainerSlot(), stack);

@@ -57,6 +57,11 @@
     "chipped:fine_deepslate_pillar",
     "chipped:ornate_deepslate_pillar",
     "chipped:simple_deepslate_pillar",
-    "chipped:massive_deepslate_bricks"
+    "chipped:massive_deepslate_bricks",
+    "stoneworks:deepslate_pavers",
+    "stoneworks:deepslate_plates",
+    "stoneworks:deepslate_shingles",
+    "stoneworks:mossy_cobbled_deepslate",
+    "stoneworks:mossy_deepslate_bricks"
   ]
 }

@@ -1,0 +1,11 @@
+{
+  "entity": "crittersandcompanions:stag_beetle",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "#c:is_forest",
+    "#c:is_lush"
+  ],
+  "lore": "exile_core.bestiary.crittersandcompanions.stag_beetle.lore",
+  "behaviour": "exile_core.bestiary.crittersandcompanions.stag_beetle.behaviour"
+}

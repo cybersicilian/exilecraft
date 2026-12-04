@@ -1,0 +1,46 @@
+# Block textures: our designs, Minecraft's style
+
+Ian (2026-11-29): "Block art should more reasonably match minecraft's style and variants should be rooted in the chiseled / cosmetic block system", then "Don't just fucking do recolors, but keep it in the style."
+
+So the textures are our own designs drawn by Mojang's rules, and a family's variants convert to one another at Chipped's benches.
+
+## The pieces
+
+- `pixel_style.py` is general, with no pack names in it. It holds the rules we measured from vanilla's textures, plus drawing primitives that follow them:
+  - **Light:** from the top-left. A unit's top row and left column are its brightest shades; its bottom row is a shadow.
+  - **Joints:** 1 px, in the darkest one or two shades.
+  - **Faces:** clumpy noise in three shades, with the middle one the most common. No dithering and no gradients.
+  - **Shades and tiling:** 6–7 shades per material, and every texture tiles.
+  - **Primitives:** running-bond `courses`, `grid` tiles, `bevel`, `clumps` and `streaks` (wood grain), `crack`, ASCII `stamp`s for hand-drawn motifs, `rings` for log ends, and Voronoi `cells` for crusts.
+- `designs.py` holds the pack's own designs:
+  - Foundry: hand-laid firebrick in uneven courses, cast floor plates with an inset groove, a polished slab, and a hand-drawn cog for the chiseled face (the artificers' mark).
+  - Forge: the same masonry, charred, with embers in the joints, cracks and crust seams.
+  - Redwood: deep wandering bark fissures with cross-checks, square growth rings with a bark rim, long-grain boards with staggered end joints, framed door and trapdoor panes with iron hinges, flat leaf sprays, and a sapling.
+- `designs_wild.py` holds the Wake ring's designs (Exile Wilderness), merged into the same table by `build_families.py`:
+  - Chalk: soft lumps with faint bedding and flint grit, the same chalk with flint nodules (white cortex, glint, cast shadow), a polished slab, and small ashlar.
+  - Wetland and coppice: a rush tuft with lateral seed heads, smooth hazel bark with lenticels, a stool top ringed with cut stubs, hazel shoots at three heights, woven wattle (withies in front of one stake and behind the next), and the withy item.
+- `families.json` holds the ramps and the members. A member with `"draw"` is a design. A member with `"from"` recolours a vanilla texture; only entity and item textures do that (boats, signs, the door item), because their UV layout must match vanilla's. `compare` names the vanilla texture that sits beside a design on review sheets.
+- `build_families.py` writes everything:
+  - each texture;
+  - LabPBR `_n`/`_s` maps (`pbr.py`);
+  - for glowing designs, a flickering emissive overlay and a two-element model with `neoforge_data` light 15, so the forge glows without shaders;
+  - for families with `"chipped"`, an item tag `<ns>:chipped/<group>` and a `chipped:workbench` recipe, conditional on Chipped being loaded.
+- `vanilla_kit.py` reads the client jar, makes contact sheets and holds the recolour tools used for entity and item textures.
+
+```bash
+python3 tools/textures/build_families.py                          # build everything
+python3 tools/textures/build_families.py --family redwood --sheet /tmp/sheets   # vanilla / before / after sheets
+python3 tools/textures/build_families.py --check                  # exit 1 if any output is stale
+```
+
+The scripts need Pillow and numpy. Output is deterministic: every design has a fixed seed. The client jar is found in the launcher folder or the Gradle cache; pass `--jar` to use a different one.
+
+## How Chipped variants work
+
+Chipped 4.0.2 pools every `chipped:workbench` recipe, and any Chipped bench takes the first recipe whose ingredient list matches the item. So a mod adds its own group with one item tag and one recipe over it, without overriding Chipped's `mason_table.json`. Keep each item in only one group. Chipped's art is All Rights Reserved; we never copy or recolour it. Groups now: `exile_frontier:chipped/foundry_stone` (6 blocks) and `exile_frontier:chipped/forge_stone` (4). Redwood's Chipped variants come from Every Compat (#91).
+
+## Adding or changing a design
+
+1. Write a function in `designs.py` that returns `(Canvas, glow mask or None)`. Lay it out with `courses`, `grid` or a `stamp`, fill faces with `clumps` or `streaks`, light it with `bevel`, and set joints to shades 0–1. Draw motifs by hand as 16x16 ASCII.
+2. Add a ramp to `families.json`: exactly the shades used, darkest first. For stone and wood: 0–1 joints, 2 shadow, 3–5 faces, 6 highlight.
+3. Add the member, then build with `--sheet`. Judge it at 1x and 8x, tiled 3x3 beside its `compare` texture, before calling it done.

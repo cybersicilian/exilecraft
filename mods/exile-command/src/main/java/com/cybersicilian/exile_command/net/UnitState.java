@@ -1,0 +1,62 @@
+package com.cybersicilian.exile_command.net;
+
+import com.cybersicilian.exile_command.logic.Stance;
+import com.cybersicilian.exile_command.order.Order;
+import com.cybersicilian.exile_command.order.OrderKind;
+import com.cybersicilian.exile_command.role.RoleKind;
+import com.cybersicilian.exile_command.role.Task;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+
+/**
+ * One unit as a commander's view sees it, sent by the server: its role and task for the roster, its health, and its
+ * order (kind, stance, the points it walks through, and who gave it) so the view draws paths and marks units
+ * another commander is driving. {@code order} is empty when the unit follows its own routine.
+ */
+public record UnitState(int id, RoleKind role, Task task, float health, float maxHealth, Optional<OrderKind> order,
+                        Stance stance, List<BlockPos> path, Optional<UUID> by) {
+    public static final StreamCodec<FriendlyByteBuf, UnitState> CODEC = StreamCodec.of(UnitState::write, UnitState::read);
+    /** Waypoints sent per unit; the rest of a long queue isn't drawn. */
+    private static final int MAX_PATH = 17;
+
+    public static UnitState of(int id, RoleKind role, Task task, float health, float max, Optional<Order> o) {
+        if (o.isEmpty()) return new UnitState(id, role, task, health, max, Optional.empty(), Stance.DEFENSIVE, List.of(), Optional.empty());
+        Order order = o.get();
+        List<BlockPos> path = new ArrayList<>();
+        path.add(order.post());
+        order.from().ifPresent(path::add);
+        path.addAll(order.queue());
+        return new UnitState(id, role, task, health, max, Optional.of(order.kind()), order.stance(),
+                List.copyOf(path.subList(0, Math.min(MAX_PATH, path.size()))), order.by());
+    }
+
+    private static void write(FriendlyByteBuf buf, UnitState s) {
+        buf.writeVarInt(s.id);
+        buf.writeVarInt(s.role.ordinal());
+        buf.writeVarInt(s.task.ordinal());
+        buf.writeFloat(s.health);
+        buf.writeFloat(s.maxHealth);
+        buf.writeVarInt(s.order.map(k -> k.ordinal() + 1).orElse(0));
+        buf.writeVarInt(s.stance.ordinal());
+        buf.writeCollection(s.path, (b, p) -> b.writeBlockPos(p));
+        buf.writeOptional(s.by, (b, u) -> b.writeUUID(u));
+    }
+
+    private static UnitState read(FriendlyByteBuf buf) {
+        int id = buf.readVarInt();
+        RoleKind role = RoleKind.values()[buf.readVarInt()];
+        Task task = Task.values()[buf.readVarInt()];
+        float health = buf.readFloat(), max = buf.readFloat();
+        int k = buf.readVarInt();
+        Optional<OrderKind> order = k == 0 ? Optional.empty() : Optional.of(OrderKind.values()[k - 1]);
+        Stance stance = Stance.values()[buf.readVarInt()];
+        List<BlockPos> path = buf.readList(b -> b.readBlockPos());
+        Optional<UUID> by = buf.readOptional(b -> b.readUUID());
+        return new UnitState(id, role, task, health, max, order, stance, path, by);
+    }
+}

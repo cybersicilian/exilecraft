@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.pottery;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.data.ExileXp;
@@ -55,17 +56,17 @@ public class CrucibleBlockEntity extends BlockEntity implements KeepsState {
         PotteryTables.Melting m = PotteryTables.melting(stack);
         if (m == null) return;
         if (fluid != null && !fluid.equals(m.fluid())) {
-            player.displayClientMessage(Component.translatable("exile_core.pottery.crucible.other_metal", Molten.fluidName(fluid)), true);
+            Cue.no(player, worldPosition);   // one metal at a time: the molten one in it shows through the top
             return;
         }
         if (!charge.isEmpty() && !ItemStack.isSameItemSameComponents(charge, stack)) {
-            player.displayClientMessage(Component.translatable("exile_core.pottery.crucible.still_melting"), true);
+            Cue.want(player, worldPosition, charge);   // only more of what is already melting
             return;
         }
         int room = (CAPACITY - amount) / m.amount() - charge.getCount();
         int n = Math.min(room, stack.getCount());
         if (n <= 0) {
-            player.displayClientMessage(Component.translatable("exile_core.pottery.crucible.full", amount, CAPACITY), true);
+            Cue.glance(player, worldPosition, Cue.Gauge.FILL, 1.0, charge);
             return;
         }
         if (charge.isEmpty()) charge = stack.copyWithCount(n);
@@ -76,14 +77,10 @@ public class CrucibleBlockEntity extends BlockEntity implements KeepsState {
     }
 
     public void status(ServerPlayer player) {
+        // the fill dial with what is still melting in its face; no fire under it puffs cold ash below
         boolean hot = level != null && CrucibleBlock.heated(level, worldPosition);
-        Component fire = Component.translatable(hot ? "exile_core.pottery.crucible.on_fire" : "exile_core.pottery.crucible.no_fire");
-        if (fluid == null || amount <= 0) {
-            player.displayClientMessage(Component.translatable("exile_core.pottery.crucible.empty", charge.getCount(), fire), true);
-        } else {
-            player.displayClientMessage(Component.translatable("exile_core.pottery.crucible.holds",
-                    Molten.fluidName(fluid), amount, CAPACITY, charge.getCount(), fire), true);
-        }
+        Cue.glance(player, worldPosition, Cue.Gauge.FILL, amount / (double) CAPACITY, charge);
+        if (!hot) Cue.mark(player, worldPosition.below());
     }
 
     /** Takes the unmelted pieces back out (picking the crucible up hands them over). */

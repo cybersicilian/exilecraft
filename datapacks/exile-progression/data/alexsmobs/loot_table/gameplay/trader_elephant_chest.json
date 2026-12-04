@@ -1,0 +1,133 @@
+{
+  "pools": [
+    {
+      "entries": [
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 1,
+                "min": 0
+              },
+              "function": "set_count"
+            }
+          ],
+          "name": "minecraft:emerald",
+          "type": "item",
+          "weight": 1
+        }
+      ],
+      "name": "trader_elephant_chest_emerald",
+      "rolls": {
+        "max": 1,
+        "min": 0
+      }
+    },
+    {
+      "entries": [
+        {
+          "name": "alexsmobs:crocodile_scute",
+          "type": "item",
+          "weight": 1
+        },
+        {
+          "name": "alexsmobs:banana",
+          "type": "item",
+          "weight": 5
+        },
+        {
+          "name": "alexsmobs:acacia_blossom",
+          "type": "item",
+          "weight": 5
+        },
+        {
+          "name": "minecraft:stick",
+          "type": "item",
+          "weight": 3
+        },
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 2,
+                "min": 1
+              },
+              "function": "set_count"
+            }
+          ],
+          "name": "alexsmobs:cockroach_wing_fragment",
+          "type": "item",
+          "weight": 5
+        },
+        {
+          "name": "alexsmobs:shark_tooth",
+          "type": "item",
+          "weight": 5
+        },
+        {
+          "name": "alexsmobs:mosquito_larva",
+          "type": "item",
+          "weight": 11
+        },
+        {
+          "name": "alexsmobs:centipede_leg",
+          "type": "item",
+          "weight": 3
+        },
+        {
+          "name": "alexsmobs:emu_egg",
+          "type": "item",
+          "weight": 4
+        },
+        {
+          "name": "alexsmobs:emu_feather",
+          "type": "item",
+          "weight": 2
+        },
+        {
+          "name": "alexsmobs:tarantula_hawk_wing_fragment",
+          "type": "item",
+          "weight": 5
+        },
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 2,
+                "min": 1
+              },
+              "function": "set_count"
+            }
+          ],
+          "name": "alexsmobs:maggot",
+          "type": "item",
+          "weight": 14
+        },
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 2,
+                "min": 1
+              },
+              "function": "set_count"
+            }
+          ],
+          "name": "minecraft:sand",
+          "type": "item",
+          "weight": 20
+        },
+        {
+          "name": "minecraft:cobweb",
+          "type": "item",
+          "weight": 3
+        }
+      ],
+      "name": "trader_elephant_chest",
+      "rolls": {
+        "max": 13,
+        "min": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "family": "food",
+  "about": "The kitchen mods. One job each: Farmer's Delight is the hand kitchen of Acts 0-2, Garnished is nuts and the only cuisine past the Overworld, Confectionery is chocolate and caramel as Create fluids, Create Cafe is drinks. Every dish has calories and a spoil time in Exile Core's one food table, so they all end in the body.",
+  "mods": {
+    "farmersdelight": {
+      "name": "Farmer's Delight",
+      "subsystems": {
+        "kitchen": {"name": "The kitchen: cutting board, stove, cooking pot, skillet", "pillar": "survive", "act": 0,
+          "role": "The pack's hand kitchen before Create: raw cuts on the cutting board at Act 0, then soups, salads, sandwiches and drinks in the pot and skillet at Act 1; every other food mod builds on its intermediates.",
+          "takes": [
+            {"from": "farmersdelight:crops", "via": "material", "what": "cabbage, tomato, onion, rice"},
+            {"from": "minecraft:farming", "via": "material", "what": "wheat, potatoes, meat, eggs, milk"},
+            {"from": "minecraft:fishing", "via": "material", "what": "cod and salmon for slices and rolls"},
+            {"from": "minecraft:workshop", "via": "gate", "what": "the campfire cooks the Act 0 cuts"},
+            {"from": "tconstruct:tools", "via": "gate", "what": "the Tinkers dagger is the knife on the cutting board"},
+            {"from": "exile_core:stations", "via": "gate", "what": "exile:kitchen (stove, pot, skillet)"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Cooking 1, 5"},
+            {"from": "exile_core:food", "via": "hook", "what": "calories and spoilage for every dish"}
+          ]},
+        "crops": {"name": "Wild crops, cabbage, tomato, onion, rice, straw", "pillar": "settle", "act": 0,
+          "role": "Foraged wild crops planted into fields, plus straw and canvas from cut grass: the vegetables and fibre the kitchen needs that vanilla farming lacks.",
+          "takes": [
+            {"from": "minecraft:farming", "via": "place", "what": "farmland and the wild patches they are found in"},
+            {"from": "sereneseasons:seasons", "via": "hook", "what": "each crop's growing seasons (fertility tags)"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Farming 1; rich soil at Farming 5"}
+          ]},
+        "feasts": {"name": "Complex dishes and feasts", "pillar": "survive", "act": 2,
+          "role": "Pies, pastas, roasts and placed feasts assembled from kitchen intermediates; the only dishes that carry a table effect (steady hands, green thumb, taut line) through Core's food table.",
+          "leaf": "Eaten: the dishes end in the body through the food table.",
+          "takes": [
+            {"from": "farmersdelight:kitchen", "via": "part", "what": "pie crust, tomato sauce, cooked rice, raw pasta"},
+            {"from": "complicated_bees:products", "via": "material", "what": "honey (bottles filled from pressed-comb droplets) for the honey-glazed ham"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Cooking 15"},
+            {"from": "exile_core:food", "via": "hook", "what": "table effects on complex dishes"}
+          ]},
+        "pantry": {"name": "Cabinets, baskets and crop crates", "pillar": "store", "act": 0,
+          "role": "Where food is kept in the kitchen: crates of nine crops, baskets and cabinets that Core's storage aging will read by each food's spoilage group.",
+          "gap": "#84",
+          "takes": [
+            {"from": "minecraft:wood", "via": "material", "what": "planks and bamboo"},
+            {"from": "farmersdelight:crops", "via": "host", "what": "crates hold crops"}
+          ]}
+      }
+    },
+    "garnished": {
+      "name": "Garnished",
+      "subsystems": {
+        "nuts": {"name": "Nut trees, nuts and wild Garnished crops", "pillar": "settle", "act": 0,
+          "role": "Ten nut trees, bok choy, cashew fruit, prickly pear and kelps: nuts are the pack's tree-grown protein and fat, foraged from leaves at Act 0.",
+          "takes": [
+            {"from": "sereneseasons:seasons", "via": "hook", "what": "bok choy and nut saplings in the season tags"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Farming 1"},
+            {"from": "exile_core:food", "via": "hook", "what": "calories for raw nuts; bitter almond is poison"}
+          ]},
+        "kitchen": {"name": "Create nut kitchen: cracking, garnish, glazes, pastries", "pillar": "survive", "act": 3,
+          "role": "Nuts cracked on the millstone, coated in garnish, honey or chocolate and baked into pastries: the Act 3 kitchen that runs on Create machines rather than the pot.",
+          "leaf": "Eaten: the dishes end in the body through the food table.",
+          "takes": [
+            {"from": "garnished:nuts", "via": "material", "what": "nuts"},
+            {"from": "create:processing", "via": "part", "what": "wheat and cinder flour, bar of chocolate, pulp"},
+            {"from": "chemlib:elements", "via": "part", "what": "salt (#c:dusts/sodium_chloride)"},
+            {"from": "farmersdelight:kitchen", "via": "part", "what": "apple cider, cooked rice", "items": ["farmersdelight:cooked_rice", "garnished:glow_ink_roll"]},
+            {"from": "exile_core:stations", "via": "gate", "what": "exile:kitchen"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Cooking 15, complex dishes 20"},
+            {"from": "exile_core:food", "via": "hook", "what": "calories and spoilage; variety groups nut mixes as one flavour"}
+          ]},
+        "far_cuisine": {"name": "Nether and End cuisine", "pillar": "survive", "act": 4,
+          "role": "The only dishes made from Nether and End flora (sepia fungus, crimson tusk, soul roots, chorus, ender jelly), so food keeps a new verb in each later dimension.",
+          "leaf": "Eaten: the dishes end in the body through the food table.",
+          "takes": [
+            {"from": "minecraft:nether", "via": "place", "what": "sepia fungus, soul roots, tusks"},
+            {"from": "minecraft:end", "via": "place", "what": "chorus tufts, void dust"},
+            {"from": "create:processing", "via": "gate", "what": "crushing, mechanical crafting and sequenced assembly"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Cooking 22 (Nether), 38 (tenebrous), 55 (End)"},
+            {"from": "exile_core:food", "via": "hook", "what": "calories and spoilage"}
+          ]},
+        "stones": {"name": "Zultanite, mastic, ritualistic stone and dye blowing", "pillar": "build", "act": 0,
+          "role": "Decor stones (ritualistic stone found at Act 0, zultanite from mastic resin and lava at Act 3) and dye blowing, the pack's one bulk dyer: blocks recoloured by a fan through dye.",
+          "leaf": "Placed decor; the dyer recolours other blocks in place.",
+          "takes": [
+            {"from": "garnished:nuts", "via": "material", "what": "mastic resin from nut sap"},
+            {"from": "create:processing", "via": "gate", "what": "the encased fan blows dye; the extruder sets zultanite"},
+            {"from": "exile_core:stations", "via": "gate", "what": "exile:masonry_table cuts the sets"}
+          ]}
+      }
+    },
+    "create_confectionery": {
+      "name": "Create Confectionery",
+      "subsystems": {
+        "chocolate": {"name": "Chocolate, caramel and sweets", "pillar": "survive", "act": 3,
+          "role": "Cocoa crushed and pressed into chocolate and caramel fluids in a heated mixer, then bars, candies, glazed berries and marshmallows: the pack's one molten-sugar line, which Cafe's drinks also draw on.",
+          "takes": [
+            {"from": "create:processing", "via": "part", "what": "bar of chocolate, wheat and cinder flour"},
+            {"from": "farmersdelight:kitchen", "via": "part", "what": "hot cocoa", "items": ["farmersdelight:hot_cocoa", "create_confectionery:soothing_hot_chocolate"]},
+            {"from": "minecraft:farming", "via": "material", "what": "cocoa beans, sugar, milk"},
+            {"from": "exile_core:stations", "via": "gate", "what": "exile:kitchen"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Cooking 15; ruby chocolate at 55"},
+            {"from": "exile_core:food", "via": "hook", "what": "calories; variety counts every chocolate bar as one flavour"}
+          ]},
+        "decor": {"name": "Gingerbread, chocolate and candy-cane blocks", "pillar": "build", "act": 3,
+          "role": "A building set made of food: gingerbread, chocolate and caramel bricks and candy-cane blocks.",
+          "leaf": "Placed decor.",
+          "takes": [
+            {"from": "create_confectionery:chocolate", "via": "part", "what": "chocolate, caramel, gingerbread"},
+            {"from": "exile_core:stations", "via": "gate", "what": "exile:masonry_table and carpentry bench"}
+          ]}
+      }
+    },
+    "createcafe": {
+      "name": "Create Cafe",
+      "subsystems": {
+        "crops": {"name": "Coffee and cassava", "pillar": "settle", "act": 0,
+          "role": "Two crops no other mod grows: coffee for drinks and cassava for tapioca.",
+          "takes": [
+            {"from": "sereneseasons:seasons", "via": "hook", "what": "coffee and cassava in the season tags"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Farming 1"}
+          ]},
+        "drinks": {"name": "Coffee, boba, milk teas and iced coffees", "pillar": "survive", "act": 3,
+          "role": "The pack's drinks: beans roasted and milled, boba from tapioca, teas and iced coffees filled by the spout; drinks, not meals, in the food table.",
+          "leaf": "Drunk: the drinks end in the body through the food table.",
+          "takes": [
+            {"from": "createcafe:crops", "via": "material", "what": "coffee fruit, cassava root"},
+            {"from": "create:processing", "via": "part", "what": "wheat flour, milling, mixing"},
+            {"from": "create_confectionery:chocolate", "via": "fluid", "what": "caramel (Cafe's melted sugar and syrup are merged into it)"},
+            {"from": "exile_core:stations", "via": "gate", "what": "exile:kitchen"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Cooking 15, milk teas 20"},
+            {"from": "exile_core:food", "via": "hook", "what": "calories; caffeine is stripped by the eat hook"},
+            {"from": "twilightforest:dimension", "via": "material", "what": "blackberry, blueberry and raspberry teas take Twilight's berries (#c:foods/*berry)", "optional": true}
+          ]}
+      }
+    },
+    "rightclickharvest": {
+      "name": "RightClickHarvest",
+      "subsystems": {
+        "harvest": {"name": "Right-click harvest and replant", "pillar": "settle", "act": 0,
+          "role": "The one harvesting verb: right-click a ripe crop to pick it and replant, paying the same Farming XP and soil cost as breaking it.",
+          "leaf": "A verb on crops, not a resource.",
+          "takes": [
+            {"from": "minecraft:farming", "via": "hook", "what": "ripe vanilla and modded crops"},
+            {"from": "exile_core:skills", "via": "hook", "what": "Farming XP through the break event"}
+          ]}
+      }
+    }
+  },
+  "excluded": {
+  }
+}

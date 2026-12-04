@@ -1,0 +1,14 @@
+{
+  "entity": "enderzoology:fallen_knight",
+  "kind": "monster",
+  "act": 2,
+  "level": 20,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "drops": "enderzoology:entities/fallen_knight",
+  "weaknesses": [
+    "blunt",
+    "fire"
+  ]
+}

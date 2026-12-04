@@ -1,0 +1,249 @@
+package com.cybersicilian.exile_tinkers.forge;
+
+import com.cybersicilian.exile.rules.HeatLevel;
+import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile.rules.forging.ForgeHeat;
+import com.cybersicilian.exile.rules.forging.ForgeQuality;
+import com.cybersicilian.exile.rules.forging.Temper;
+import com.cybersicilian.exile_core.data.ExileXp;
+import java.util.Optional;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+
+/**
+ * The forge's verbs, all on use (no menu). Holding use repeats every 4 ticks, so holding an ingot on a fire keeps
+ * heating it. With metal in hand, the block or fluid you look at decides:
+ * <ul>
+ *   <li>a quench bath ({@code exile/forging/quench}): quench a hot piece. Steel takes its temper from how hot it was;
+ *       other metals just cool (they work-harden instead);</li>
+ *   <li>a heat source ({@code heat_sources.json}): heat the piece towards that fire's rung of the heat ladder;</li>
+ *   <li>the top of an anvil ({@code anvils.json}): lay it down to work ({@link WorkpieceBlock}).</li>
+ * </ul>
+ * Sneak-use on a piece turns the part wheel; with an empty hand it lifts the piece. All decisions are server side.
+ */
+public final class ForgeEvents {
+    /** Ticks of heating one held use gives (the client's repeat rate). */
+    static final int HEAT_STEP = 4;
+
+    private ForgeEvents() {
+    }
+
+    @SubscribeEvent
+    static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
+        if (!(event.getEntity() instanceof ServerPlayer player)) {
+            return;
+        }
+        BlockPos pos = event.getPos();
+        BlockState state = event.getLevel().getBlockState(pos);
+        if (state.is(Forge.WORKPIECE.get()) && player.isSecondaryUseActive()) {
+            consume(event);
+            if (event.getHand() == InteractionHand.MAIN_HAND
+                    && event.getLevel().getBlockEntity(pos) instanceof WorkpieceBlockEntity piece) {
+                long now = event.getLevel().getGameTime();
+                if (event.getItemStack().isEmpty()) {
+                    lift(player, pos, piece);
+                } else {
+                    piece.cycle(player, now);
+                }
+            }
+            return;
+        }
+        if (act(player, event.getHand())) {
+            consume(event);
+        }
+    }
+
+    @SubscribeEvent
+    static void onRightClickItem(PlayerInteractEvent.RightClickItem event) {
+        if (event.getEntity() instanceof ServerPlayer player && act(player, event.getHand())) {
+            event.setCanceled(true);
+            event.setCancellationResult(InteractionResult.SUCCESS);
+        }
+    }
+
+    /** Lets cooled metal in a player's inventory shed its heat data, so it stacks again. */
+    @SubscribeEvent
+    static void onPlayerTick(PlayerTickEvent.Post event) {
+        if (event.getEntity() instanceof ServerPlayer player && player.tickCount % 40 == 0) {
+            long now = player.level().getGameTime();
+            for (ItemStack stack : player.getInventory().items) {
+                Heat.settle(stack, now);
+            }
+        }
+    }
+
+    private static void consume(PlayerInteractEvent.RightClickBlock event) {
+        event.setCanceled(true);
+        event.setCancellationResult(InteractionResult.SUCCESS);
+    }
+
+    /** Uses forgeable metal in hand on what the player is looking at; true when something happened. */
+    static boolean act(ServerPlayer player, InteractionHand hand) {
+        ItemStack held = player.getItemInHand(hand);
+        Optional<ForgeTable.Metal> metal = held.isEmpty() ? Optional.empty() : ForgeTable.metalFor(held);
+        if (metal.isEmpty()) {
+            return false;
+        }
+        HitResult hit = player.pick(player.blockInteractionRange(), 1.0F, true);
+        if (!(hit instanceof BlockHitResult block) || hit.getType() != HitResult.Type.BLOCK) {
+            return false;
+        }
+        ServerLevel level = player.serverLevel();
+        BlockPos pos = block.getBlockPos();
+        BlockState state = level.getBlockState(pos);
+        FluidState fluid = level.getFluidState(pos);
+        long now = level.getGameTime();
+        Optional<ForgeTable.Quench> bath = ForgeTable.quenchAt(state, fluid);
+        if (bath.isPresent()) {
+            return quench(player, held, metal.get(), bath.get(), pos, now);
+        }
+        Optional<HeatLevel> fire = ForgeTable.heatAt(state);
+        if (fire.isPresent()) {
+            heatInHand(player, hand, metal.get(), fire.get(), pos, now);
+            return true;
+        }
+        if (block.getDirection() == Direction.UP && ForgeTable.anvilAt(state).isPresent()
+                && level.getBlockState(pos.above()).canBeReplaced() && !held.has(Forge.FORGED.get())) {
+            lay(player, hand, metal.get(), ForgeTable.anvilAt(state).get(), pos.above(), now);
+            return true;
+        }
+        return false;
+    }
+
+    /** One held use on a fire. A cold ingot is split off the stack first, so only that one heats. */
+    private static void heatInHand(ServerPlayer player, InteractionHand hand, ForgeTable.Metal metal, HeatLevel fire,
+                                   BlockPos at, long now) {
+        ItemStack held = player.getItemInHand(hand);
+        ItemStack piece = held;
+        if (held.getCount() > 1 && !held.has(Forge.HEAT.get()) && !held.has(Forge.WORK.get())) {
+            piece = held.split(1);
+            player.setItemInHand(hand, piece);
+            if (!player.getInventory().add(held)) {
+                player.drop(held, false);
+            }
+        }
+        Heat before = piece.get(Forge.HEAT.get());
+        long since = before == null ? Long.MIN_VALUE : now - before.since();
+        double ticks = since > 0 && since <= HEAT_STEP + 1 ? since : HEAT_STEP;
+        double temp = heat(piece, fire.celsius(), ticks, now, Smith.heatRetention(player));
+        ServerLevel level = player.serverLevel();
+        if (player.getRandom().nextInt(4) == 0) {
+            level.sendParticles(ParticleTypes.FLAME, at.getX() + 0.5, at.getY() + 1.0, at.getZ() + 0.5, 2,
+                    0.15, 0.05, 0.15, 0.01);
+        }
+        if (player.getRandom().nextInt(6) == 0) {
+            level.playSound(null, at, SoundEvents.FIRE_AMBIENT, SoundSource.BLOCKS, 0.6F, 1.2F);
+        }
+        String key = temp >= metal.workTemp() ? "exile_tinkers.forging.heat_ready" : "exile_tinkers.forging.heating";
+        player.displayClientMessage(Component.translatable(key, piece.getHoverName(), (int) temp,
+                (int) metal.workTemp()), true);
+    }
+
+    /** Heats a stack for {@code ticks} in a fire of {@code fire} °C; returns its temperature after. */
+    public static double heat(ItemStack stack, double fire, double ticks, long now, double retention) {
+        double temp = ForgeHeat.heated(Heat.of(stack, now), fire, ticks);
+        Heat.set(stack, temp, now, retention);
+        return temp;
+    }
+
+    private static void lay(ServerPlayer player, InteractionHand hand, ForgeTable.Metal metal, ForgeTable.Anvil anvil,
+                            BlockPos at, long now) {
+        ItemStack held = player.getItemInHand(hand);
+        if (anvil.tier() < metal.anvil()) {
+            player.displayClientMessage(Component.translatable("exile_tinkers.forging.anvil_too_soft",
+                    held.getHoverName()), true);
+            return;
+        }
+        // A piece already under way goes down whole; fresh ingots one at a time.
+        ItemStack piece = held.has(Forge.WORK.get()) ? held.split(held.getCount()) : held.split(1);
+        ServerLevel level = player.serverLevel();
+        level.setBlock(at, Forge.WORKPIECE.get().defaultBlockState()
+                .setValue(WorkpieceBlock.FACING, player.getDirection().getClockWise()), Block.UPDATE_ALL);
+        if (level.getBlockEntity(at) instanceof WorkpieceBlockEntity entity) {
+            entity.lay(piece, now);
+            level.playSound(null, at, SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 0.9F, 0.9F);
+            player.displayClientMessage(entity.status(now), true);
+        }
+    }
+
+    private static void lift(ServerPlayer player, BlockPos pos, WorkpieceBlockEntity piece) {
+        ItemStack taken = piece.takePiece();
+        player.serverLevel().removeBlock(pos, false);
+        if (player.getMainHandItem().isEmpty()) {
+            player.setItemInHand(InteractionHand.MAIN_HAND, taken);
+        } else if (!player.getInventory().add(taken)) {
+            player.drop(taken, false);
+        }
+    }
+
+    /**
+     * Quenches a hot piece in a bath. A forged steel part takes its temper from the heat it is quenched at
+     * ({@link Temper#at}); a straw-hard quench may crack it a grade down; forge oil adds grades. Below Smithing 45
+     * the colours can't be read, so the temper comes out bronze whenever it hardens. Other metal just cools.
+     */
+    public static boolean quench(ServerPlayer player, ItemStack held, ForgeTable.Metal metal, ForgeTable.Quench bath,
+                                 BlockPos at, long now) {
+        if (!held.has(Forge.HEAT.get())) {
+            return false;
+        }
+        double temp = Heat.of(held, now);
+        held.remove(Forge.HEAT.get());
+        ServerLevel level = player.serverLevel();
+        level.playSound(null, at, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.9F, 0.8F);
+        level.sendParticles(ParticleTypes.CLOUD, at.getX() + 0.5, at.getY() + 1.0, at.getZ() + 0.5, 8,
+                0.2, 0.1, 0.2, 0.02);
+        Forged forged = held.get(Forge.FORGED.get());
+        if (forged == null || forged.temper().isEmpty()) {
+            player.displayClientMessage(Component.translatable("exile_tinkers.forging.cooled", held.getHoverName()),
+                    true);
+            return true;
+        }
+        if (!metal.quenchIn().contains(bath.id())) {
+            held.set(Forge.FORGED.get(), forged.withTemper(Temper.SOFT));
+            player.displayClientMessage(Component.translatable("exile_tinkers.forging.wrong_bath",
+                    held.getHoverName()), true);
+            return true;
+        }
+        Temper temper = Temper.at(temp, metal.workTemp());
+        String note = "exile_tinkers.forging.quenched";
+        if (temper != Temper.SOFT && !Smith.canTemper(player)) {
+            temper = Temper.BRONZE;
+            note = "exile_tinkers.forging.quenched_unread";
+        }
+        ForgeQuality quality = forged.quality();
+        if (temper == Temper.STRAW && player.getRandom().nextDouble() < bath.crackChance()
+                && quality != ForgeQuality.ROUGH) {
+            quality = ForgeQuality.values()[quality.ordinal() - 1];
+            note = "exile_tinkers.forging.cracked";
+        }
+        if (bath.qualityBonus() > 0 && temper != Temper.SOFT) {
+            int up = Math.min(ForgeQuality.SUPERIOR.ordinal(), quality.ordinal() + bath.qualityBonus());
+            quality = ForgeQuality.values()[Math.max(quality.ordinal(), up)];
+        }
+        held.set(Forge.FORGED.get(), forged.withTemper(temper).withQuality(quality));
+        if (temper != Temper.SOFT) {
+            ExileXp.award(player, Skill.SMITHING, 4.0);
+        }
+        player.displayClientMessage(Component.translatable(note, held.getHoverName(),
+                Component.translatable("exile_tinkers.forging.temper." + temper.id())), true);
+        return true;
+    }
+}

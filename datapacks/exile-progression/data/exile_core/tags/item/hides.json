@@ -1,0 +1,26 @@
+{
+  "_comment": "Fauna family: raw pelts of the wild-animal mods.",
+  "replace": false,
+  "values": [
+    {
+      "id": "naturalist:hide",
+      "required": false
+    },
+    {
+      "id": "naturalist:fur",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:kangaroo_hide",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:bison_fur",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:bear_fur",
+      "required": false
+    }
+  ]
+}

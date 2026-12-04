@@ -1,10 +1,14 @@
 package com.cybersicilian.exile_wilderness;
 
+import com.cybersicilian.exile_wilderness.block.WakeBlocks;
 import com.cybersicilian.exile_wilderness.block.WildBlocks;
 import com.cybersicilian.exile_wilderness.world.WildFeatures;
 import com.cybersicilian.exile_wilderness.world.landmark.LandmarkCommands;
 import com.cybersicilian.exile_wilderness.world.landmark.LandmarkDiscovery;
 import com.cybersicilian.exile_wilderness.world.landmark.Landmarks;
+import com.cybersicilian.exile_wilderness.world.places.PlaceCommands;
+import com.cybersicilian.exile_wilderness.world.places.PlaceDiscovery;
+import com.cybersicilian.exile_wilderness.world.places.Places;
 import com.cybersicilian.exile_wilderness.world.rings.RingInstaller;
 import com.cybersicilian.exile_wilderness.world.rings.WildBiomeSources;
 import net.neoforged.neoforge.common.NeoForge;
@@ -29,6 +33,7 @@ public final class ExileWilderness {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public ExileWilderness(IEventBus modBus, ModContainer container) {
+        WakeBlocks.bootstrap();
         WildBlocks.BLOCKS.register(modBus);
         WildBlocks.ITEMS.register(modBus);
         WildFeatures.FEATURES.register(modBus);
@@ -37,6 +42,14 @@ public final class ExileWilderness {
         NeoForge.EVENT_BUS.addListener(LandmarkDiscovery::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(LandmarkCommands::register);
         NeoForge.EVENT_BUS.addListener(RingInstaller::onLevelLoad);
+        NeoForge.EVENT_BUS.addListener(RingInstaller::onServerStarted);
+        // Named geography (docs/worldgen.md, "Named geography"): regions, rivers, lakes and the places in them.
+        NeoForge.EVENT_BUS.addListener(Places::onLevelLoad);
+        NeoForge.EVENT_BUS.addListener(PlaceDiscovery::onPlayerTick);
+        NeoForge.EVENT_BUS.addListener(PlaceDiscovery::onLogout);
+        NeoForge.EVENT_BUS.addListener(PlaceCommands::register);
+        NeoForge.EVENT_BUS.addListener(PlaceCommands::onServerStarted);
+        modBus.addListener(Places::enqueueImc);
         modBus.addListener(this::commonSetup);
         modBus.addListener(this::creativeTabs);
     }

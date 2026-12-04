@@ -1,0 +1,16 @@
+{
+  "entity": "alexsmobs:spectre",
+  "kind": "creature",
+  "act": 8,
+  "level": 80,
+  "habitat": [
+    "minecraft:the_end"
+  ],
+  "drops": "alexsmobs:entities/spectre",
+  "weaknesses": [
+    "blades"
+  ],
+  "resistances": [
+    "ranged"
+  ]
+}

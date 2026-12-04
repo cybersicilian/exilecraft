@@ -1,0 +1,26 @@
+{
+  "keepNbtOfReagent": false,
+  "pedestalItems": [
+    {
+      "tag": "c:ingots/gold"
+    },
+    {
+      "item": "create:mechanical_piston"
+    },
+    {
+      "item": "minecraft:slime_block"
+    },
+    {
+      "tag": "c:gems/diamond"
+    }
+  ],
+  "reagent": {
+    "item": "ars_nouveau:manipulation_essence"
+  },
+  "result": {
+    "count": 1,
+    "id": "ars_nouveau:shapers_focus"
+  },
+  "sourceCost": 0,
+  "type": "ars_nouveau:enchanting_apparatus"
+}

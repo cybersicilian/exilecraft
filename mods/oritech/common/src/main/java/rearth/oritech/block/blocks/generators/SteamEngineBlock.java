@@ -1,5 +1,6 @@
 package rearth.oritech.block.blocks.generators;
 
+import rearth.oritech.util.Cues;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import rearth.oritech.block.base.block.MultiblockMachine;
@@ -63,7 +64,7 @@ public class SteamEngineBlock extends MultiblockMachine {
             var entity = world.getBlockEntity(pos, BlockEntitiesContent.STEAM_ENGINE_ENTITY);
             if (entity.isPresent() && entity.get().inSlaveMode()) {
                 // working in slave mode. Don't open UI, just highlight controller
-                player.sendSystemMessage(Component.translatable("message.oritech.steamengine.controller_link"));
+                Cues.no(player, pos);
                 ParticleContent.HighlightBlock(world, Vec3.atLowerCornerOf(entity.get().master.getBlockPos()));
                 return InteractionResult.SUCCESS;
             }

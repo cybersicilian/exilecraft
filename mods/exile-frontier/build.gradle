@@ -77,6 +77,10 @@ repositories {
         url = 'https://maven.minecraftforge.net/'
         content { includeGroup 'com.github.glitchfiend' }
     }
+    exclusiveContent {
+        forRepository { maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
+    }
 }
 
 dependencies {
@@ -88,6 +92,13 @@ dependencies {
     localRuntime "com.cybersicilian.exile_core:exile_core:0.1.0"
     compileOnly "com.github.glitchfiend:TerraBlender-neoforge:${terrablender_version}"
     localRuntime "com.github.glitchfiend:TerraBlender-neoforge:${terrablender_version}"
+    // Immersive Portals makes the Descent a see-through drop (compat/SeeThroughPortals). Optional at runtime:
+    // without it the Descent gate is a teleport. Dev runs leave it out unless -PwithImmersivePortals is given.
+    compileOnly "maven.modrinth:immersive-portals-neoforge:${immersive_portals_version}"
+    if (project.hasProperty('withImmersivePortals')) {
+        localRuntime "maven.modrinth:immersive-portals-neoforge:${immersive_portals_version}"
+        localRuntime "maven.modrinth:cloth-config:${cloth_config_version}"
+    }
 
     // Plain JUnit for logic with no Minecraft types in it (the room scan).
 }

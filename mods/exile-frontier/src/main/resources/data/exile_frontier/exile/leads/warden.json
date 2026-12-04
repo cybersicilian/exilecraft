@@ -1,0 +1,72 @@
+{
+  "chapter": {
+    "id": "warden",
+    "act": 6,
+    "title": "exile_frontier.lead.chapter.warden",
+    "closing": "exile_frontier.lead.chapter.warden.closing"
+  },
+  "leads": {
+    "deep_dark": {
+      "order": 1,
+      "title": "exile_frontier.lead.deep_dark",
+      "body": "exile_frontier.lead.deep_dark.body",
+      "closing": "exile_frontier.lead.deep_dark.closing",
+      "steps": [
+        {
+          "kind": "biome",
+          "match": "minecraft:deep_dark",
+          "text": "exile_frontier.lead.deep_dark.step0"
+        },
+        {
+          "kind": "have",
+          "match": "minecraft:echo_shard",
+          "text": "exile_frontier.lead.deep_dark.step1"
+        }
+      ],
+      "after": [
+        "regent"
+      ],
+      "early": {
+        "kind": "biome",
+        "match": "minecraft:deep_dark"
+      }
+    },
+    "warden_falls": {
+      "order": 2,
+      "title": "exile_frontier.lead.warden_falls",
+      "body": "exile_frontier.lead.warden_falls.body",
+      "closing": "exile_frontier.lead.warden_falls.closing",
+      "steps": [
+        {
+          "kind": "kill",
+          "match": "minecraft:warden",
+          "icon": "minecraft:sculk_shrieker",
+          "text": "exile_frontier.lead.warden_falls.step0"
+        }
+      ],
+      "after": [
+        "deep_dark"
+      ]
+    },
+    "terrasteel": {
+      "order": 3,
+      "title": "exile_frontier.lead.terrasteel",
+      "body": "exile_frontier.lead.terrasteel.body",
+      "closing": "exile_frontier.lead.terrasteel.closing",
+      "steps": [
+        {
+          "kind": "have",
+          "match": "botania:terrasteel_ingot",
+          "text": "exile_frontier.lead.terrasteel.step0"
+        }
+      ],
+      "after": [
+        "mana_pool"
+      ],
+      "early": {
+        "kind": "have",
+        "match": "botania:terrasteel_ingot"
+      }
+    }
+  }
+}

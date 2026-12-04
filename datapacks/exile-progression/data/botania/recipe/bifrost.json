@@ -1,0 +1,16 @@
+{
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "botania:alfglass"
+    },
+    {
+      "tag": "c:dusts/pixie"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "botania:bifrost"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

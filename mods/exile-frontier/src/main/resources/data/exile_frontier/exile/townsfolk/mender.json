@@ -10,6 +10,7 @@
     "kind": "holding"
   },
   "skin": "exile_frontier:textures/entity/resident/mender.png",
+  "slim": true,
   "room": "bedroom",
   "dialogue": {
     "greet": [

@@ -1,5 +1,6 @@
 package rearth.oritech.block.blocks.reactor;
 
+import rearth.oritech.util.Cues;
 import org.jetbrains.annotations.Nullable;
 import java.util.Objects;
 import net.minecraft.core.BlockPos;
@@ -47,7 +48,7 @@ public class ReactorRedstonePortBlock extends BaseReactorBlock {
         var lastMode = state.getValue(PORT_MODE);
         var cycledMode = (lastMode + 1) % 3;
         
-        player.sendSystemMessage(Component.translatable("tooltip.oritech.reactor_port_mode." + cycledMode));
+        Cues.stepped(player, cycledMode);
         
         var newState = state.setValue(PORT_MODE, cycledMode);
         world.setBlockAndUpdate(pos, newState);

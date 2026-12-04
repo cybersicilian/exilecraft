@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "exile_wilderness:chalk",
+    "exile_wilderness:polished_chalk",
+    "exile_wilderness:chalk_bricks",
+    "exile_wilderness:flinty_chalk",
+    "exile_wilderness:chalk_stairs",
+    "exile_wilderness:polished_chalk_stairs",
+    "exile_wilderness:chalk_brick_stairs",
+    "exile_wilderness:chalk_slab",
+    "exile_wilderness:polished_chalk_slab",
+    "exile_wilderness:chalk_brick_slab",
+    "exile_wilderness:chalk_wall",
+    "exile_wilderness:polished_chalk_wall",
+    "exile_wilderness:chalk_brick_wall"
+  ]
+}

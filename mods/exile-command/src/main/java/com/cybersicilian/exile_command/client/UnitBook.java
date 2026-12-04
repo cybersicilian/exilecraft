@@ -1,0 +1,81 @@
+package com.cybersicilian.exile_command.client;
+
+import com.cybersicilian.exile_command.net.CommandNetwork;
+import com.cybersicilian.exile_command.net.UnitState;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Optional;
+import net.minecraft.Util;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvents;
+
+/**
+ * What the server last told this client's view: each unit's role, task, health and order, the town line, and the
+ * units under attack. Cleared whenever the view opens or closes, so nothing lingers into first person.
+ */
+public final class UnitBook {
+    /** An alert shows this long. */
+    static final long ALERT_MS = 4000;
+    /** At most one alert sound this often, however many units are hurt. */
+    private static final long SOUND_MS = 1500;
+
+    private static final Map<Integer, UnitState> STATES = new HashMap<>();
+    private static final Map<Integer, Long> ALERTS = new LinkedHashMap<>();
+    private static int repairs;
+    private static Map<ResourceLocation, Integer> lacking = Map.of();
+    private static long lastSound;
+
+    private UnitBook() {
+    }
+
+    public static void units(CommandNetwork.Units msg) {
+        if (!TacticalView.active) return;
+        STATES.clear();
+        for (UnitState s : msg.units()) STATES.put(s.id(), s);
+    }
+
+    public static void town(CommandNetwork.Town msg) {
+        if (!TacticalView.active) return;
+        repairs = msg.repairs();
+        lacking = Map.copyOf(msg.lacking());
+    }
+
+    public static void alert(CommandNetwork.Alert msg) {
+        if (!TacticalView.active) return;
+        long now = Util.getMillis();
+        ALERTS.put(msg.unit(), now + ALERT_MS);
+        if (now - lastSound > SOUND_MS) {
+            lastSound = now;
+            Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_BELL.value(), 0.7F, 0.35F));
+        }
+    }
+
+    static void clear() {
+        STATES.clear();
+        ALERTS.clear();
+        repairs = 0;
+        lacking = Map.of();
+    }
+
+    static Optional<UnitState> state(int id) {
+        return Optional.ofNullable(STATES.get(id));
+    }
+
+    /** Units under attack now, dropping alerts that have run out. */
+    static Iterable<Integer> alerts() {
+        long now = Util.getMillis();
+        ALERTS.values().removeIf(until -> until < now);
+        return ALERTS.keySet();
+    }
+
+    static int repairs() {
+        return repairs;
+    }
+
+    static Map<ResourceLocation, Integer> lacking() {
+        return lacking;
+    }
+}

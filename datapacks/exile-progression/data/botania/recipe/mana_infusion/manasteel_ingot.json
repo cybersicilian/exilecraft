@@ -1,0 +1,11 @@
+{
+  "input": {
+    "tag": "c:ingots/steel"
+  },
+  "mana": 3000,
+  "output": {
+    "count": 1,
+    "id": "botania:manasteel_ingot"
+  },
+  "type": "botania:mana_infusion"
+}

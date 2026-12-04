@@ -1,0 +1,96 @@
+{
+  "chapter": {
+    "id": "shards_and_steam",
+    "act": 2,
+    "title": "exile_frontier.lead.chapter.shards_and_steam",
+    "closing": "exile_frontier.lead.chapter.shards_and_steam.closing"
+  },
+  "leads": {
+    "steam": {
+      "order": 1,
+      "title": "exile_frontier.lead.steam",
+      "body": "exile_frontier.lead.steam.body",
+      "closing": "exile_frontier.lead.steam.closing",
+      "steps": [
+        {
+          "kind": "trigger",
+          "trigger": "place",
+          "match": "create:fluid_tank",
+          "text": "exile_frontier.lead.steam.step0"
+        },
+        {
+          "kind": "have",
+          "match": "create:steam_engine",
+          "text": "exile_frontier.lead.steam.step1"
+        },
+        {
+          "kind": "trigger",
+          "trigger": "place",
+          "match": "create:steam_engine",
+          "text": "exile_frontier.lead.steam.step2"
+        }
+      ],
+      "after": [
+        "bellbronze"
+      ],
+      "early": {
+        "kind": "have",
+        "match": "create:steam_engine"
+      },
+      "learn": [
+        "steam"
+      ]
+    },
+    "grey_metals": {
+      "order": 2,
+      "title": "exile_frontier.lead.grey_metals",
+      "body": "exile_frontier.lead.grey_metals.body",
+      "closing": "exile_frontier.lead.grey_metals.closing",
+      "steps": [
+        {
+          "kind": "have",
+          "match": "chemlib:lead_ingot",
+          "text": "exile_frontier.lead.grey_metals.step0"
+        },
+        {
+          "kind": "have",
+          "match": "chemlib:silver_ingot",
+          "text": "exile_frontier.lead.grey_metals.step1"
+        }
+      ],
+      "after": [
+        "bellbronze"
+      ],
+      "early": {
+        "kind": "have",
+        "match": "chemlib:lead_ingot|chemlib:silver_ingot"
+      }
+    },
+    "heart_of_the_sea": {
+      "order": 3,
+      "title": "exile_frontier.lead.heart_of_the_sea",
+      "body": "exile_frontier.lead.heart_of_the_sea.body",
+      "closing": "exile_frontier.lead.heart_of_the_sea.closing",
+      "steps": [
+        {
+          "kind": "have",
+          "match": "minecraft:heart_of_the_sea",
+          "text": "exile_frontier.lead.heart_of_the_sea.step0"
+        },
+        {
+          "kind": "trigger",
+          "trigger": "place",
+          "match": "minecraft:conduit",
+          "text": "exile_frontier.lead.heart_of_the_sea.step1"
+        }
+      ],
+      "after": [
+        "bellbronze"
+      ],
+      "early": {
+        "kind": "have",
+        "match": "minecraft:heart_of_the_sea"
+      }
+    }
+  }
+}

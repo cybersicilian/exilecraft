@@ -1,0 +1,12 @@
+{
+  "entity": "hybrid_birds:duck",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "minecraft:river",
+    "minecraft:swamp"
+  ],
+  "drops": "hybrid_birds:entities/duck",
+  "lore": "exile_core.bestiary.hybrid_birds.duck.lore",
+  "behaviour": "exile_core.bestiary.hybrid_birds.duck.behaviour"
+}

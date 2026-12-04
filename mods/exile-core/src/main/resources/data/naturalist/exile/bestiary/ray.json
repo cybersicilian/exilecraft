@@ -1,0 +1,16 @@
+{
+  "entity": "naturalist:ray",
+  "kind": "creature",
+  "act": 3,
+  "level": 30,
+  "habitat": [
+    "#c:is_ocean",
+    "#minecraft:is_ocean"
+  ],
+  "drops": "naturalist:entities/ray",
+  "lore": "exile_core.bestiary.naturalist.ray.lore",
+  "behaviour": "exile_core.bestiary.naturalist.ray.behaviour",
+  "weaknesses": [
+    "lightning"
+  ]
+}

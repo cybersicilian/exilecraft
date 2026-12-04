@@ -9,6 +9,8 @@ import com.cybersicilian.exile_core.body.BodySync;
 import com.cybersicilian.exile_core.body.client.BodyClient;
 import com.cybersicilian.exile_core.ledger.Ledger;
 import com.cybersicilian.exile_core.ledger.LedgerView;
+import com.cybersicilian.exile_core.purse.Purse;
+import com.cybersicilian.exile_core.purse.client.PurseClient;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -33,7 +35,7 @@ import org.lwjgl.glfw.GLFW;
  * The Ledger, held open in front of you (#51; Design tab: the Ledger holds every progression surface). A leather
  * book with parchment pages and cloth ribbons, drawn over the world (no dimming, the game keeps running). Ribbons
  * or the scroll wheel turn the spreads: the character, feats, the three skill areas (click a skill for its
- * constellation of stars), meals and home, and the body. Every number you plan with sits on one of these pages.
+ * constellation of stars), meals and home, the body, the Leads (what you mean to do next) and Notes. Every number you plan with sits on one of these pages.
  *
  * <p>Drawn with fills in the UI kit's colours until the art thread's sprites land; each surface checks for its
  * sprite first ({@code textures/gui/sprites/ledger/*.png}: cover, page_left, page_right, ribbon, star_taken,
@@ -48,7 +50,7 @@ public final class LedgerScreen extends Screen {
 
     enum Spread {
         SELF(0xFF8A2A22), FEATS(0xFF5A3A7A), SETTLE(0xFF3E6A2A), MAKE(0xFF9A6A2A), FIGHT(0xFF6A2A3A),
-        MEALS(0xFFB07A2A), BODY(0xFF2A4A6A);
+        MEALS(0xFFB07A2A), HOME(0xFF7A4A2A), BODY(0xFF2A4A6A), LEADS(0xFF3A5A52), NOTES(0xFF5A4A3A);
 
         final int cloth;
 
@@ -90,6 +92,7 @@ public final class LedgerScreen extends Screen {
     LedgerScreen(LedgerView view) {
         super(Component.translatable("exile_core.ledger.title"));
         this.view = view;
+        LedgerSketches.clear();
     }
 
     void update(LedgerView v) { this.view = v; }
@@ -205,7 +208,10 @@ public final class LedgerScreen extends Screen {
                 else area(g, mouseX, mouseY, spread.area());
             }
             case MEALS -> meals(g);
+            case HOME -> home(g, mouseX, mouseY);
             case BODY -> body(g);
+            case LEADS -> leads(g);
+            case NOTES -> notes(g);
         }
         footer(g);
         for (Hotspot h : hotspots) {
@@ -247,7 +253,7 @@ public final class LedgerScreen extends Screen {
         for (Spread s : Spread.values()) {
             boolean on = s == spread;
             Component label = tr("tab." + s.name().toLowerCase(Locale.ROOT));
-            int w = Math.max(30, font.width(label) + 8);
+            int w = Math.max(26, font.width(label) + 6);   // nine ribbons fit the cover's width
             int y = top - (on ? 14 : 11);
             g.fill(x, y, x + w, top + 2, on ? s.cloth : darker(s.cloth));
             g.fill(x, y, x + w, y + 1, 0x30FFFFFF);
@@ -355,6 +361,26 @@ public final class LedgerScreen extends Screen {
         text(g, tr("altogether"), x, y, INK);
         y += 10;
         y = wrap(g, tr("altogether_line", c.limbBonus(), c.stamina(), c.carry(), c.mana()), x + 4, y, PAGE_W - 10, FADED);
+        purse(g, x, Math.max(y + 4, pageBottom() - 18));
+    }
+
+    /** The coin purse along the foot of the Self page, in the purse strip's leather, platinum first (#217). */
+    private void purse(GuiGraphics g, int x, int y) {
+        int w = PAGE_W - 6, cell = (w - 4) / 4;
+        long[] counts = PurseClient.counts();
+        g.fill(x, y, x + w, y + 18, PurseClient.LEATHER_DARK);
+        g.fill(x + 1, y + 1, x + w - 1, y + 17, PurseClient.LEATHER);
+        for (int i = 0; i < 4; i++) {
+            int kind = 3 - i, cx = x + 2 + i * cell;
+            ItemStack coin = Purse.coin(Purse.Kind.values()[kind], 1);
+            if (coin.isEmpty()) continue;
+            boolean none = counts[kind] == 0;
+            g.renderItem(coin, cx, y + 1);
+            if (none) g.fill(cx, y + 1, cx + 16, y + 17, 0x88402A18);
+            String n = counts[kind] > 999 ? "999+" : Long.toString(counts[kind]);
+            g.drawString(font, n, cx + cell - 2 - font.width(n), y + 9, none ? 0xFF8A7560 : 0xFFFFF0D0, true);
+        }
+        hot(x, y, w, 18, null, List.of(Component.translatable("exile_core.purse.title", PurseClient.format(Purse.ClientState.copper()))));
     }
 
     private static Component skillName(String id) { return Component.translatable("exile_core.skill." + id.trim()); }
@@ -567,6 +593,14 @@ public final class LedgerScreen extends Screen {
         factor(g, x, y, "density", m.density(), false);
         factor(g, x, y + 10, "balance", m.balance(), true);
         factor(g, x, y + 20, "variety", m.variety(), true);
+        y += 34;
+        // a good table's effects still on you (the only place they are spelled out)
+        for (LedgerView.TableLine t : view.table()) {
+            if (y > pageBottom() - 10) break;
+            text(g, Component.translatable("exile_core.table_effect." + t.effect()), x, y, GOLD);
+            right(g, t.minutes() + " min", x + PAGE_W - 6, y, FADED);
+            y += 10;
+        }
 
         // Right page: the reckoning, set out as a sum, and the meals behind it.
         x = rp();
@@ -605,10 +639,383 @@ public final class LedgerScreen extends Screen {
         }
     }
 
+    // ---- Leads -----------------------------------------------------------------------------------------------
+
+    /** The chapter shown on the Leads spread (index into the view's chapters), and the lead open on the right page. */
+    static int leadChapter = -1;
+    static String leadOpen;
+
+    /**
+     * The Leads: what you mean to do, in your own hand, one chapter per act. Left page: the chapter's leads, open
+     * ones in ink with the pinned one ribboned, closed ones struck through. Right page: the chosen lead's entry and
+     * its steps, each a small sketch with a tick or a tally. Only leads already written in are here.
+     */
+    private void leads(GuiGraphics g) {
+        LedgerClient.leadsRead();
+        List<LedgerView.ChapterPage> chapters = view.leads();
+        int x = lp(), y = pageTop();
+        if (chapters.isEmpty()) {
+            header(g, tr("leads"), x, y);
+            wrap(g, tr("no_leads"), x, y + 20, PAGE_W - 6, FADED);
+            return;
+        }
+        if (leadChapter < 0 || leadChapter >= chapters.size()) leadChapter = defaultChapter(chapters);
+        LedgerView.ChapterPage ch = chapters.get(leadChapter);
+        header(g, Component.translatable(ch.title()), x, y);
+        if (chapters.size() > 1) {   // turn between chapters with the small arrows beside the heading
+            int ax = x + PAGE_W - 22;
+            if (leadChapter > 0) {
+                text(g, "‹", ax, y + 2, INK);
+                hot(ax - 2, y, 8, 10, () -> pickChapter(leadChapter - 1), List.of(Component.translatable(chapters.get(leadChapter - 1).title())));
+            }
+            if (leadChapter < chapters.size() - 1) {
+                text(g, "›", ax + 10, y + 2, INK);
+                hot(ax + 8, y, 8, 10, () -> pickChapter(leadChapter + 1), List.of(Component.translatable(chapters.get(leadChapter + 1).title())));
+            }
+        }
+        y += 20;
+        LedgerView.LeadPage chosen = null;
+        for (LedgerView.LeadPage l : ch.leads()) if (l.id().equals(leadOpen)) chosen = l;
+        if (chosen == null) {
+            for (LedgerView.LeadPage l : ch.leads()) if (l.id().equals(view.pinned())) chosen = l;
+        }
+        if (chosen == null) chosen = ch.leads().get(0);
+        for (LedgerView.LeadPage l : ch.leads()) {
+            if (y > pageBottom() - (ch.closed() ? 30 : 12)) break;
+            Component title = Component.translatable(l.title());
+            int colour = l.closed() ? FADED : l == chosen ? INK : 0xFF5A4630;
+            boolean pinned = l.id().equals(view.pinned());
+            if (pinned) {   // a ribbon in the margin
+                g.fill(x - 4, y - 1, x - 1, y + 8, RED_INK);
+                g.fill(x - 4, y + 8, x - 3, y + 10, RED_INK);
+            }
+            String s = font.plainSubstrByWidth(title.getString(), PAGE_W - 12);
+            text(g, s, x, y, colour);
+            if (l.closed()) g.fill(x, y + 4, x + font.width(s), y + 5, 0xA03A2A1A);   // struck through
+            else if (l == chosen) g.fill(x, y + 9, x + font.width(s), y + 10, PAPER_EDGE);
+            final LedgerView.LeadPage target = l;
+            hot(x, y - 1, PAGE_W - 6, 11, () -> {
+                leadOpen = target.id();
+                if (minecraft != null) minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN, 1.4f, 0.4f));
+            }, null);
+            y += 12;
+        }
+        if (ch.closed() && ch.closing() != null) {   // the chapter is done: a flourish and a closing line
+            int fy = pageBottom() - 26;
+            g.fill(x + 20, fy, x + PAGE_W - 26, fy + 1, BRASS_DARK);
+            g.fill(x + PAGE_W / 2 - 5, fy - 2, x + PAGE_W / 2 - 1, fy + 3, BRASS);
+            wrap(g, Component.translatable(ch.closing()), x, fy + 5, PAGE_W - 6, FADED);
+        }
+        lead(g, chosen);
+    }
+
+    private int defaultChapter(List<LedgerView.ChapterPage> chapters) {
+        for (int i = 0; i < chapters.size(); i++) {
+            for (LedgerView.LeadPage l : chapters.get(i).leads()) if (l.id().equals(view.pinned())) return i;
+        }
+        for (int i = chapters.size() - 1; i >= 0; i--) if (!chapters.get(i).closed()) return i;
+        return chapters.size() - 1;
+    }
+
+    private void pickChapter(int i) {
+        leadChapter = i;
+        leadOpen = null;
+        if (minecraft != null) minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN, 1f));
+    }
+
+    /** The right page: one lead's entry, its steps, and the ribbon to pin it. */
+    private void lead(GuiGraphics g, LedgerView.LeadPage l) {
+        int x = rp(), y = pageTop();
+        y = wrap(g, Component.translatable(l.title()), x, y, PAGE_W - 18, l.closed() ? FADED : INK);
+        g.fill(x, y + 1, x + PAGE_W - 6, y + 2, PAPER_EDGE);
+        if (!l.closed()) {   // the ribbon: pin this lead (or take the ribbon out)
+            boolean pinned = l.id().equals(view.pinned());
+            int rx = x + PAGE_W - 14, ry = pageTop() - 4;
+            g.fill(rx, ry, rx + 6, ry + 12, pinned ? RED_INK : PAPER_EDGE);
+            g.fill(rx, ry + 12, rx + 2, ry + 14, pinned ? RED_INK : PAPER_EDGE);
+            g.fill(rx + 4, ry + 12, rx + 6, ry + 14, pinned ? RED_INK : PAPER_EDGE);
+            hot(rx - 1, ry, 8, 15, () -> send(Ledger.Action.PIN, pinned ? "" : l.id()), List.of(tr(pinned ? "unpin" : "pin")));
+        }
+        y += 6;
+        if (l.body() != null) y = wrap(g, Component.translatable(l.body()), x, y, PAGE_W - 6, FADED) + 4;
+        for (LedgerView.StepLine s : l.steps()) {
+            if (y > pageBottom() - 16) break;
+            ItemStack sketch = sketch(s);
+            if (!sketch.isEmpty()) {
+                g.renderItem(sketch, x, y - 2);
+                if (s.done()) g.fill(x, y - 2, x + 16, y + 14, 0x70EADCB8);   // done: the sketch fades into the page
+            } else {
+                g.fill(x + 5, y + 3, x + 11, y + 9, s.done() ? FADED : INK);   // a plain ink dot
+            }
+            Component cap = caption(s, sketch);
+            String str = font.plainSubstrByWidth(cap.getString(), PAGE_W - 48);
+            text(g, str, x + 19, y + 2, s.done() ? FADED : INK);
+            if (s.done()) {
+                g.fill(x + 19, y + 6, x + 19 + font.width(str), y + 7, 0x903A2A1A);
+                tick(g, x + PAGE_W - 16, y + 1);
+            } else if (s.need() > 1) {
+                right(g, s.have() + "/" + s.need(), x + PAGE_W - 8, y + 2, FADED);
+            }
+            hot(x, y - 2, PAGE_W - 6, 16, null, List.of(cap));
+            y += 17;
+        }
+        if (l.closed() && l.closing() != null && y < pageBottom() - 10) {
+            wrap(g, Component.translatable(l.closing()), x, y + 2, PAGE_W - 6, RED_INK);
+        }
+    }
+
+    /** An ink tick. */
+    private static void tick(GuiGraphics g, int x, int y) {
+        line(g, x, y + 4, x + 2, y + 7, INK);
+        line(g, x + 2, y + 7, x + 8, y, INK);
+    }
+
+    /** The item drawn beside a step: its sketch, a tag's members in turn, the first item a glob names, an egg. */
+    private static ItemStack sketch(LedgerView.StepLine s) {
+        String id = s.sketch();
+        if (id == null && s.match() != null) {
+            String m = s.match().split("\\|")[0].trim();
+            if (s.kind().equals("kill")) {
+                ResourceLocation rl = ResourceLocation.tryParse(m);
+                if (rl != null) id = rl.getNamespace() + ":" + rl.getPath() + "_spawn_egg";
+            } else if (!s.kind().equals("biome") && !s.kind().equals("dimension") && !s.kind().equals("advancement")) {
+                return LedgerSketches.of(m);
+            }
+        }
+        if (id == null) return ItemStack.EMPTY;
+        ResourceLocation rl = ResourceLocation.tryParse(id);
+        Item item = rl == null ? Items.AIR : BuiltInRegistries.ITEM.get(rl);
+        return item == Items.AIR ? ItemStack.EMPTY : new ItemStack(item);
+    }
+
+    /** The step's caption: its own line if the data gives one, else worded from its kind and subject. */
+    private static Component caption(LedgerView.StepLine s, ItemStack sketch) {
+        if (s.text() != null) return Component.translatable(s.text(), s.need());
+        Component what = sketch.isEmpty() ? Component.literal(s.match() == null ? "" : s.match()) : sketch.getHoverName();
+        return switch (s.kind()) {
+            case "have" -> tr("step.have", what, s.need());
+            case "kill" -> {
+                ResourceLocation rl = s.match() == null ? null : ResourceLocation.tryParse(s.match().split("\\|")[0].trim());
+                Component name = rl == null ? what : BuiltInRegistries.ENTITY_TYPE.getOptional(rl)
+                        .map(t -> (Component) t.getDescription()).orElse(what);
+                yield tr("step.kill", name);
+            }
+            case "skill" -> tr("step.skill", Component.translatable("exile_core.skill." + s.trigger()), s.need());
+            case "biome" -> {
+                ResourceLocation rl = s.match() == null ? null : ResourceLocation.tryParse(s.match().split("\\|")[0].trim());
+                yield tr("step.biome", rl == null ? what : Component.translatable("biome." + rl.getNamespace() + "." + rl.getPath()));
+            }
+            case "dimension" -> tr("step.dimension", what);
+            case "trigger" -> {
+                String t = s.trigger() == null ? "" : s.trigger();
+                String key = switch (t) {
+                    case "pickup", "place", "craft", "eat", "stockpile", "night", "hungry", "respawn" -> "step." + t;
+                    default -> "step.trigger." + t.replace(':', '.');
+                };
+                yield tr(key, what, s.need());
+            }
+            default -> tr("step.other", what);
+        };
+    }
+
+    // ---- Notes -----------------------------------------------------------------------------------------------
+
+    /**
+     * The first-steps hints, written down instead of shown on screen: newest first, left page then right. When a
+     * note arrives the HUD shows only a small quill for a moment, and the bookmark glows until this page is read.
+     */
+    private void notes(GuiGraphics g) {
+        LedgerClient.notesRead();
+        int x = lp(), y = pageTop();
+        header(g, tr("notes"), x, y);
+        y += 20;
+        if (view.notes().isEmpty()) {
+            wrap(g, tr("no_notes"), x, y, PAGE_W - 6, FADED);
+            return;
+        }
+        boolean right = false;
+        boolean first = true;
+        for (String key : view.notes()) {
+            Component line = Component.literal("· ").append(Component.translatable(key));
+            int h = font.split(line, PAGE_W - 6).size() * font.lineHeight;
+            if (y + h > pageBottom()) {
+                if (right) break;
+                right = true;
+                x = rp();
+                y = pageTop() + 4;
+            }
+            y = wrap(g, line, x, y, PAGE_W - 6, first ? INK : FADED) + 3;
+            first = false;
+        }
+    }
+
     private void factor(GuiGraphics g, int x, int y, String key, double v, boolean isMult) {
         text(g, tr(key), x, y, INK);
         right(g, isMult ? mult(v) : String.format(Locale.ROOT, "%.0f%%", v * 100), x + PAGE_W - 6, y, FADED);
         hot(x, y - 1, PAGE_W - 6, 10, null, List.of(tr(key + "_tip")));
+    }
+
+    // ---- Home ------------------------------------------------------------------------------------------------
+
+    /** Ink washes per room kind, muted to sit on parchment. */
+    static final java.util.Map<String, Integer> WASH = java.util.Map.ofEntries(
+            java.util.Map.entry("bedroom", 0xFFCBB7CB), java.util.Map.entry("kitchen", 0xFFE2B98E),
+            java.util.Map.entry("tavern", 0xFFD9A676), java.util.Map.entry("workshop", 0xFFB7B9BB),
+            java.util.Map.entry("farmhouse", 0xFFBFCF92), java.util.Map.entry("storehouse", 0xFFCDB58E),
+            java.util.Map.entry("shop", 0xFFE2CF82), java.util.Map.entry("study", 0xFFA6BBCF),
+            java.util.Map.entry("shrine", 0xFFBFCDE2), java.util.Map.entry("clinic", 0xFFCFE2D3),
+            java.util.Map.entry("guardhouse", 0xFFC79A96), java.util.Map.entry("town_hall", 0xFFDBC596),
+            java.util.Map.entry("grave", 0xFFADADA5), java.util.Map.entry("tomb", 0xFFA3A39B));
+
+    /** What each lack looks like on the plan: a small sketch of the thing, struck through in red ink. */
+    static final java.util.Map<String, Item> LACK = java.util.Map.of(
+            "no_light", Items.TORCH, "no_door", Items.OAK_DOOR, "too_low", Items.LADDER,
+            "too_small", Items.OAK_PLANKS, "too_big", Items.STONE_BRICKS, "not_enclosed", Items.GLASS_PANE);
+
+    private static int pack(int x, int z) { return (x << 16) | (z & 0xffff); }
+
+    private static Component roomName(String type) {
+        return Component.translatableWithFallback("exile_core.room." + type,
+                type.isEmpty() ? "?" : Character.toUpperCase(type.charAt(0)) + type.substring(1).replace('_', ' '));
+    }
+
+    private void sketch(GuiGraphics g, Item item, int x, int y, boolean struck) {
+        g.pose().pushPose();
+        g.pose().translate(x, y, 0);
+        g.pose().scale(0.5f, 0.5f, 1f);
+        g.renderItem(new ItemStack(item), 0, 0);
+        g.pose().popPose();
+        if (struck) {
+            g.pose().pushPose();
+            g.pose().translate(0, 0, 200);   // over the item
+            line(g, x, y + 7, x + 7, y, RED_INK);
+            g.pose().popPose();
+        }
+    }
+
+    private void home(GuiGraphics g, int mouseX, int mouseY) {
+        LedgerView.Home h = view.home();
+        int rowTop = pageTop() + 20, rowH = 11;
+        int hover = -1;
+        if (mouseX >= rp() && mouseX < rp() + PAGE_W - 6 && mouseY >= rowTop) {
+            int i = (mouseY - rowTop) / rowH;
+            if (i >= 0 && i < h.rooms().size()) hover = i;
+        }
+
+        // Left page: the plan, drawn top-down like a surveyor's sketch.
+        int x = lp(), y = pageTop();
+        header(g, tr("home_title"), x, y);
+        y += 20;
+        int areaW = PAGE_W - 6, areaH = pageBottom() - y - 6;
+        if (!h.found() || h.width() <= 0 || h.depth() <= 0) {
+            // An empty plot: a dashed outline, a bed and a door sketched in, and one line in the margin.
+            int bx = x + 24, by = y + 18, bw = areaW - 48, bh = 70;
+            for (int i = 0; i < bw; i += 4) { g.fill(bx + i, by, bx + i + 2, by + 1, FADED); g.fill(bx + i, by + bh, bx + i + 2, by + bh + 1, FADED); }
+            for (int i = 0; i < bh; i += 4) { g.fill(bx, by + i, bx + 1, by + i + 2, FADED); g.fill(bx + bw, by + i, bx + bw + 1, by + i + 2, FADED); }
+            g.renderItem(new ItemStack(Items.RED_BED), bx + 8, by + 8);
+            g.renderItem(new ItemStack(Items.OAK_DOOR), bx + bw / 2 - 8, by + bh - 8);
+            if (h.present()) sketch(g, Items.GLASS_PANE, bx + bw - 14, by + 6, true);
+            wrap(g, tr(h.present() ? "home_draughty" : "home_none"), x, by + bh + 10, areaW, FADED);
+        } else {
+            int cell = Math.max(1, Math.min(8, Math.min(areaW / h.width(), areaH / h.depth())));
+            int ox = x + (areaW - cell * h.width()) / 2, oy = y + (areaH - cell * h.depth()) / 2;
+            java.util.Map<Integer, Integer> owner = new java.util.HashMap<>();
+            for (int i = 0; i < h.rooms().size(); i++) for (int c : h.rooms().get(i).plan()) owner.putIfAbsent(c, i);
+            if (mouseX >= ox && mouseY >= oy) {
+                Integer o = owner.get(pack((mouseX - ox) / cell, (mouseY - oy) / cell));
+                if (o != null && mouseX < ox + cell * h.width() && mouseY < oy + cell * h.depth()) hover = o;
+            }
+            for (java.util.Map.Entry<Integer, Integer> e : owner.entrySet()) {
+                int cx = e.getKey() >> 16, cz = (short) (int) e.getKey();
+                LedgerView.HomeRoom r = h.rooms().get(e.getValue());
+                int wash = WASH.getOrDefault(r.type(), PAPER_SHADE);
+                if (e.getValue() == hover) wash = darker(wash);
+                int px = ox + cx * cell, py = oy + cz * cell;
+                g.fill(px, py, px + cell, py + cell, wash);
+                int[][] sides = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+                for (int[] d : sides) {
+                    Integer n = owner.get(pack(cx + d[0], cz + d[1]));
+                    if (n != null && n.equals(e.getValue())) continue;
+                    int colour = n == null ? INK : FADED;
+                    if (d[0] == 1) g.fill(px + cell - 1, py, px + cell, py + cell, colour);
+                    if (d[0] == -1) g.fill(px, py, px + 1, py + cell, colour);
+                    if (d[1] == 1) g.fill(px, py + cell - 1, px + cell, py + cell, colour);
+                    if (d[1] == -1) g.fill(px, py, px + cell, py + 1, colour);
+                }
+            }
+            for (int c : h.frontDoors()) {   // front doors: a brass gap in the outer wall
+                int px = ox + (c >> 16) * cell, py = oy + ((short) c) * cell;
+                g.fill(px, py, px + cell, py + cell, BRASS);
+            }
+            if (h.bed() >= 0) {
+                int px = ox + (h.bed() >> 16) * cell, py = oy + ((short) h.bed()) * cell;
+                g.fill(px, py, px + cell, py + cell, 0xFFA83030);
+                g.fill(px, py, px + cell, py + Math.max(1, cell / 3), 0xFFF0E8D8);   // the pillow
+            }
+            // What each room lacks, sketched at its middle.
+            for (int i = 0; i < h.rooms().size(); i++) {
+                LedgerView.HomeRoom r = h.rooms().get(i);
+                if (r.problems().isEmpty() || r.plan().length == 0) continue;
+                long sx = 0, sz = 0;
+                for (int c : r.plan()) { sx += c >> 16; sz += (short) c; }
+                int mx = ox + (int) (sx * cell / r.plan().length), mz = oy + (int) (sz * cell / r.plan().length);
+                int gx = mx - 4 * r.problems().size();
+                for (String p : r.problems()) {
+                    Item item = LACK.get(p);
+                    if (item != null) sketch(g, item, gx, mz - 4, true);
+                    gx += 9;
+                }
+            }
+            if (hover >= 0) hot(mouseX, mouseY, 1, 1, null, roomTip(h.rooms().get(hover), hover));
+        }
+
+        // Right page: the rooms, each with its hearth marks, and the reckoning.
+        x = rp();
+        y = pageTop();
+        header(g, tr("rooms_title"), x, y);
+        y = rowTop;
+        for (int i = 0; i < h.rooms().size() && y < pageBottom() - 30; i++) {
+            LedgerView.HomeRoom r = h.rooms().get(i);
+            boolean pending = r.source().equals("pending");
+            int nx = x;
+            if (r.source().equals("judge")) {   // named by the judge: a small blue seal
+                g.fill(x, y + 2, x + 4, y + 6, RESONANT);
+                nx += 6;
+            }
+            MutableComponent name = roomName(r.type()).copy();
+            if (pending) name = name.append("…").withStyle(ChatFormatting.ITALIC);
+            g.drawString(font, font.substrByWidth(name, PAGE_W - 50 - (nx - x)).getString(), nx, y,
+                    i == hover ? RED_INK : pending ? FADED : INK, false);
+            if (r.bed()) g.fill(x + PAGE_W - 46, y + 2, x + PAGE_W - 42, y + 6, 0xFFA83030);
+            for (int k = 0; k < 5; k++) {   // hearth marks, 0 to 5
+                int px = x + PAGE_W - 38 + k * 6;
+                g.fill(px, y + 1, px + 5, y + 6, k < r.tier() ? GOLD : PAPER_EDGE);
+                if (k < r.tier()) g.fill(px + 1, y + 1, px + 4, y + 2, 0xFFE8C860);
+            }
+            if (!r.problems().isEmpty()) g.fill(x + PAGE_W - 52, y + 3, x + PAGE_W - 50, y + 5, RED_INK);
+            final int index = i;
+            hot(x, y - 1, PAGE_W - 6, rowH, pending ? null : () -> {
+                send(Ledger.Action.CONTEST_ROOM, Integer.toString(index));
+                if (minecraft != null) minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.VILLAGER_WORK_CARTOGRAPHER, 1f));
+            }, roomTip(r, i));
+            y += rowH;
+        }
+        y = pageBottom() - 24;
+        g.fill(x, y, x + PAGE_W - 6, y + 1, INK);
+        y += 4;
+        text(g, tr("home", String.format(Locale.ROOT, "%.1f", h.score())), x, y, INK);
+        right(g, mult(h.multiplier()), x + PAGE_W - 8, y, RESONANT);
+        hot(x, y - 1, PAGE_W - 6, 10, null, List.of(tr("home_tip")));
+    }
+
+    private static List<Component> roomTip(LedgerView.HomeRoom r, int index) {
+        List<Component> tip = new ArrayList<>();
+        tip.add(roomName(r.type()));
+        for (String p : r.problems()) tip.add(tr("lack." + p).copy().withStyle(ChatFormatting.RED));
+        if (r.source().equals("judge")) tip.add(tr("room_judged").copy().withStyle(ChatFormatting.BLUE));
+        if (r.source().equals("pending")) tip.add(tr("room_pending").copy().withStyle(ChatFormatting.GRAY));
+        else tip.add(tr("room_dispute").copy().withStyle(ChatFormatting.DARK_GRAY));
+        return tip;
     }
 
     // ---- The body --------------------------------------------------------------------------------------------

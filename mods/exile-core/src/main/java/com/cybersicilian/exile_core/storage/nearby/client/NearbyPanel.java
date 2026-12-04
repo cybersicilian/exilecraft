@@ -12,7 +12,8 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import com.cybersicilian.exile_core.ui.client.InventoryViews;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -34,7 +35,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;
 
 /**
- * Nearby storage beside your inventory: a parchment sheet pinned to the window's right edge listing what the
+ * Nearby storage beside your inventory (any inventory view, {@link InventoryViews}): a parchment sheet pinned right of it listing what the
  * stockpiles and containers within reach hold. Type to search (the containers and stockpile cells holding a match
  * light up in the world, and stay lit a few seconds after you close the inventory, so you can walk to them); click
  * an item to take a stack; the brass button stacks your loose items (not the hotbar) into the storage that already
@@ -76,18 +77,19 @@ public final class NearbyPanel {
         NeoForge.EVENT_BUS.addListener(NearbyPanel::onLevel);
     }
 
-    static int left(InventoryScreen s) { return s.getGuiLeft() + s.getXSize() + 3; }
+    static int left(AbstractContainerScreen<?> s) { return InventoryViews.right(s) + 3; }
 
-    static int top(InventoryScreen s) { return s.getGuiTop() + 2; }
+    static int top(AbstractContainerScreen<?> s) { return InventoryViews.top(s) + 2; }
 
-    static int height(InventoryScreen s) { return s.getYSize() - 4; }
+    static int height(AbstractContainerScreen<?> s) { return s.getGuiTop() + s.getYSize() - InventoryViews.top(s) - 4; }
 
-    static boolean fits(InventoryScreen s) { return left(s) + W <= s.width; }
+    static boolean fits(AbstractContainerScreen<?> s) { return left(s) + W <= s.width; }
 
     // ---- Events ----------------------------------------------------------------------------------------------
 
     static void onInit(ScreenEvent.Init.Post e) {
-        if (!(e.getScreen() instanceof InventoryScreen s)) return;
+        AbstractContainerScreen<?> s = InventoryViews.of(e.getScreen());
+        if (s == null) return;
         Font font = Minecraft.getInstance().font;
         search = new EditBox(font, left(s) + 6, top(s) + 18, W - 12, 10, Component.translatable("exile_core.nearby.search"));
         search.setBordered(false);
@@ -108,14 +110,14 @@ public final class NearbyPanel {
     }
 
     static void onTick(ClientTickEvent.Post e) {
-        if (Minecraft.getInstance().screen instanceof InventoryScreen && ++ticks % REFRESH_TICKS == 0) {
+        if (InventoryViews.of(Minecraft.getInstance().screen) != null && ++ticks % REFRESH_TICKS == 0) {
             PacketDistributor.sendToServer(new NearbyStorage.Look());
             if (!lastQuery.isBlank()) find();
         }
     }
 
     static void onClose(ScreenEvent.Closing e) {
-        if (e.getScreen() instanceof InventoryScreen) {
+        if (InventoryViews.of(e.getScreen()) != null) {
             if (!found.isEmpty()) foundUntil = System.currentTimeMillis() + LINGER_MS;
             search = null;
         }
@@ -123,7 +125,7 @@ public final class NearbyPanel {
 
     /** Typing in the search box must not close the inventory or swap hotbar slots. */
     static void onKey(ScreenEvent.KeyPressed.Pre e) {
-        if (!(e.getScreen() instanceof InventoryScreen) || search == null || !search.isFocused()) return;
+        if (InventoryViews.of(e.getScreen()) == null || search == null || !search.isFocused()) return;
         if (e.getKeyCode() == GLFW.GLFW_KEY_ESCAPE) {
             search.setFocused(false);
             e.getScreen().setFocused(null);
@@ -134,7 +136,8 @@ public final class NearbyPanel {
     }
 
     static void onRender(ScreenEvent.Render.Post e) {
-        if (!(e.getScreen() instanceof InventoryScreen s)) return;
+        AbstractContainerScreen<?> s = InventoryViews.of(e.getScreen());
+        if (s == null) return;
         if (search != null) search.visible = fits(s);
         if (!fits(s)) return;
         GuiGraphics g = e.getGuiGraphics();
@@ -213,7 +216,8 @@ public final class NearbyPanel {
     }
 
     static void onClick(ScreenEvent.MouseButtonPressed.Pre e) {
-        if (!(e.getScreen() instanceof InventoryScreen s) || !fits(s)) return;
+        AbstractContainerScreen<?> s = InventoryViews.of(e.getScreen());
+        if (s == null || !fits(s)) return;
         double mx = e.getMouseX(), my = e.getMouseY();
         int x = left(s), y = top(s), h = height(s);
         if (mx < x || mx >= x + W || my < y || my >= y + h) return;
@@ -236,7 +240,8 @@ public final class NearbyPanel {
     }
 
     static void onScroll(ScreenEvent.MouseScrolled.Pre e) {
-        if (!(e.getScreen() instanceof InventoryScreen s) || !fits(s)) return;
+        AbstractContainerScreen<?> s = InventoryViews.of(e.getScreen());
+        if (s == null || !fits(s)) return;
         int x = left(s), y = top(s);
         if (e.getMouseX() < x || e.getMouseX() >= x + W || e.getMouseY() < y || e.getMouseY() >= y + height(s)) return;
         int rowsTotal = (shown.size() + COLS - 1) / COLS;
@@ -286,7 +291,7 @@ public final class NearbyPanel {
     static void onLevel(RenderLevelStageEvent e) {
         if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS || found.isEmpty()) return;
         Minecraft mc = Minecraft.getInstance();
-        boolean open = mc.screen instanceof InventoryScreen;
+        boolean open = InventoryViews.of(mc.screen) != null;
         if (!open && System.currentTimeMillis() > foundUntil) {
             found = List.of();
             return;

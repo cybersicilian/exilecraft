@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.storage;
 
+import com.cybersicilian.exile.rules.Ammo;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.storage.client.StorageClient;
@@ -10,6 +11,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.level.block.Block;
@@ -71,6 +75,28 @@ public final class StorageRegistry {
                     .sound(SoundType.WOOL).noOcclusion().ignitedByLava());
     public static final DeferredItem<BlockItem> HIDE_SACK_ITEM = ITEMS.registerSimpleBlockItem(HIDE_SACK);
 
+    // --- ammo stores (docs/ammo-and-turrets.md): one row of nine, all open, each holding one tag ---
+    /** Arrows and rockets ({@code #curios:ammo}); opening it refills the worn arrow slots. Act 0. */
+    public static final DeferredBlock<StorageBoxBlock> ARROW_RACK = BLOCKS.registerBlock("arrow_rack",
+            p -> new StorageBoxBlock(1, 9, false, ammoTag("arrows"), Ammo.Kind.ARROWS, p), BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD).strength(1.5f).sound(SoundType.WOOD).ignitedByLava());
+    public static final DeferredItem<BlockItem> ARROW_RACK_ITEM = ITEMS.registerSimpleBlockItem(ARROW_RACK);
+    /** Bullets, rounds, nails and gun rockets ({@code #curios:bullets}); opening it refills the worn bullet slots. Act 1. */
+    public static final DeferredBlock<StorageBoxBlock> AMMO_CRATE = BLOCKS.registerBlock("ammo_crate",
+            p -> new StorageBoxBlock(1, 9, false, ammoTag("bullets"), Ammo.Kind.BULLETS, p), BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_GREEN).strength(2.0f).sound(SoundType.WOOD).ignitedByLava());
+    public static final DeferredItem<BlockItem> AMMO_CRATE_ITEM = ITEMS.registerSimpleBlockItem(AMMO_CRATE);
+    /** Create Big Cannons' shells, charges and cartridges; a cannon's fire control loads from it. Act 3. */
+    public static final DeferredBlock<StorageBoxBlock> MUNITIONS_RACK = BLOCKS.registerBlock("munitions_rack",
+            p -> new StorageBoxBlock(1, 9, false, ammoTag("munitions"), null, p), BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL).strength(3.0f).sound(SoundType.METAL).requiresCorrectToolForDrops());
+    public static final DeferredItem<BlockItem> MUNITIONS_RACK_ITEM = ITEMS.registerSimpleBlockItem(MUNITIONS_RACK);
+
+    /** {@code #exile_core:ammo/<kind>}: what an ammo store holds. */
+    public static TagKey<Item> ammoTag(String kind) {
+        return TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "ammo/" + kind));
+    }
+
     /** {@code <wood>_crate}, by wood. */
     public static final Map<String, DeferredBlock<StorageBoxBlock>> CRATES;
     public static final Map<String, DeferredItem<BlockItem>> CRATE_ITEMS;
@@ -95,6 +121,9 @@ public final class StorageRegistry {
                 valid.add(BASKET.get());
                 valid.add(HIDE_SACK.get());
                 CRATES.values().forEach(c -> valid.add(c.get()));
+                valid.add(ARROW_RACK.get());
+                valid.add(AMMO_CRATE.get());
+                valid.add(MUNITIONS_RACK.get());
                 return BlockEntityType.Builder.of(StorageBoxBlockEntity::new, valid.toArray(Block[]::new)).build(null);
             });
 
@@ -122,6 +151,9 @@ public final class StorageRegistry {
             e.accept(BASKET_ITEM);
             e.accept(HIDE_SACK_ITEM);
             for (DeferredItem<BlockItem> crate : CRATE_ITEMS.values()) e.accept(crate);
+            e.accept(ARROW_RACK_ITEM);
+            e.accept(AMMO_CRATE_ITEM);
+            e.accept(MUNITIONS_RACK_ITEM);
         }
     }
 }

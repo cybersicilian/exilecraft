@@ -5,6 +5,7 @@
     "kind": "always"
   },
   "skin": "exile_frontier:textures/entity/resident/wayfinder.png",
+  "slim": true,
   "room": "bedroom",
   "dialogue": {
     "greet": [

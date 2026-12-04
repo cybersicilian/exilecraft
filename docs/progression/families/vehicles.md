@@ -36,8 +36,8 @@ network, only for trains.
   steel; CBC steel and nethersteel melt only superheated (Blazing); pantograph and tensioning device -> nickel; the
   engine assembly line no longer drops an iron helmet. Tags: `#createornithopterglider:ropes` += `#c:ropes`;
   `#createbigcannons:nitro_acidifiers` = saltpeter (was redstone); `#aeronautics:burner_fire` += coke block.
-- **Configs**: `pack/defaultconfigs/railways-server.toml` (`realisticTrains = true`: trains burn fuel);
-  `pack/defaultconfigs/createbigcannons-server.toml` (shells and smoke don't load chunks);
+- **Configs**: `pack/config/railways-server.toml` (`realisticTrains = true`: trains burn fuel);
+  `pack/config/createbigcannons-server.toml` (shells and smoke don't load chunks);
   `pack/config/create_jetpack-common.toml` (`heightAboveGroundLimit = 8`: hover, not flight);
   `pack/config/railways-untold/config.toml` (no generation, no starting train or station);
   `pack/config/create-track-map.json` (`enable: false`; full file, JSON has no comments).

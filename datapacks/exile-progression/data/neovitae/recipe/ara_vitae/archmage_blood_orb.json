@@ -1,0 +1,14 @@
+{
+  "bloodNeeded": 80000,
+  "craftSpeed": 50,
+  "drainSpeed": 100,
+  "input": {
+    "tag": "c:storage_blocks/platinum"
+  },
+  "minTier": 4,
+  "output": {
+    "count": 1,
+    "id": "neovitae:blood_orb_archmage"
+  },
+  "type": "neovitae:ara_vitae_recipe"
+}

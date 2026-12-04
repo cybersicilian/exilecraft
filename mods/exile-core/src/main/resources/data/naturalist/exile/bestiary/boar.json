@@ -1,0 +1,13 @@
+{
+  "entity": "naturalist:boar",
+  "kind": "creature",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#minecraft:is_forest",
+    "#minecraft:is_savanna"
+  ],
+  "drops": "naturalist:entities/boar",
+  "lore": "exile_core.bestiary.naturalist.boar.lore",
+  "behaviour": "exile_core.bestiary.naturalist.boar.behaviour"
+}

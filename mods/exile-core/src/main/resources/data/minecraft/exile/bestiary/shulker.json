@@ -1,0 +1,14 @@
+{
+  "entity": "minecraft:shulker",
+  "kind": "monster",
+  "act": 8,
+  "habitat": [
+    "minecraft:end_city"
+  ],
+  "drops": "minecraft:entities/shulker",
+  "resistances": [
+    "fire"
+  ],
+  "lore": "exile_core.bestiary.minecraft.shulker.lore",
+  "behaviour": "exile_core.bestiary.minecraft.shulker.behaviour"
+}

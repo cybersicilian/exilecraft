@@ -1,5 +1,6 @@
 package rearth.oritech.client.ui;
 
+import rearth.oritech.util.EnergyUnits;
 import com.mojang.blaze3d.platform.Lighting;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.math.Axis;
@@ -88,7 +89,7 @@ public class ReactorScreen extends OritechWidgetScreen<ReactorScreenHandler> {
         addComponent(panel);
 
         productionLabel = new LabelWidget(189, 22, 129, 10,
-            Component.translatable("text.oritech.reactor.rf_production", TooltipHelper.getEnergyText(0)));
+            Component.translatable("text.oritech.reactor.rf_production", EnergyUnits.watts(0L)));
         productionLabel.withBrightColor();
         addComponent(productionLabel);
 
@@ -179,7 +180,7 @@ public class ReactorScreen extends OritechWidgetScreen<ReactorScreenHandler> {
             .max()
             .orElse(0);
 
-        productionLabel.setText(Component.translatable("text.oritech.reactor.rf_production", TooltipHelper.getEnergyText(sumProducedEnergy)));
+        productionLabel.setText(Component.translatable("text.oritech.reactor.rf_production", EnergyUnits.watts(sumProducedEnergy)));
         hottestLabel.setText(Component.translatable("text.oritech.reactor.hottest_part", hottestComponent));
         sumHeatLabel.setText(Component.translatable("text.oritech.reactor.heat_production", sumProducedHeat));
 
@@ -211,7 +212,7 @@ public class ReactorScreen extends OritechWidgetScreen<ReactorScreenHandler> {
         long amount = menu.reactorEntity.energyStorage.getAmount();
         float fillAmount = capacity <= 0 ? 0f : (float) amount / capacity;
 
-        energyIndicator.withTooltip(Component.translatable("tooltip.oritech.energy_indicator", TooltipHelper.getEnergyText(amount), TooltipHelper.getEnergyText(capacity)));
+        energyIndicator.withTooltip(Component.translatable("tooltip.oritech.energy_indicator", EnergyUnits.joules(amount), EnergyUnits.joules(capacity)));
         energyIndicator.setVisibleArea(0, 108 - (int) (108 * fillAmount), 36, (int) (108 * fillAmount));
     }
 
@@ -260,7 +261,7 @@ public class ReactorScreen extends OritechWidgetScreen<ReactorScreenHandler> {
                 tooltip.add(Component.translatable("text.oritech.reactor.generated_pulses", createdPulses));
                 tooltip.add(Component.translatable("text.oritech.reactor.received_pulses", externalPulses));
                 tooltip.add(Component.translatable("text.oritech.reactor.generated_heat", generatedHeat));
-                tooltip.add(Component.translatable("text.oritech.reactor.generated_energy", generatedEnergy));
+                tooltip.add(Component.translatable("text.oritech.reactor.generated_energy", EnergyUnits.watts(generatedEnergy)));
                 tooltip.add(Component.translatable("text.oritech.reactor.heat", heat));
                 tooltip.add(Component.translatable("text.oritech.reactor.fuel", fuel.available(), fuel.capacity()));
             }

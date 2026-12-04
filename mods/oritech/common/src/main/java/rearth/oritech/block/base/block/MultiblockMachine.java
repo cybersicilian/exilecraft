@@ -1,5 +1,6 @@
 package rearth.oritech.block.base.block;
 
+import rearth.oritech.util.Cues;
 import net.minecraft.world.level.LevelAccessor;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -64,7 +65,7 @@ public abstract class MultiblockMachine extends UpgradableMachineBlock {
             }
             
             if (!isAssembled) {
-                player.sendSystemMessage(Component.translatable("message.oritech.machine.missing_core"));
+                Cues.want(player, pos, new net.minecraft.world.item.ItemStack(rearth.oritech.init.BlockContent.MACHINE_CORE_1));
                 return InteractionResult.SUCCESS;
             }
             

@@ -2,6 +2,8 @@ package com.cybersicilian.exile_commons;
 
 import com.cybersicilian.exile_commons.registry.CommonsRegistries;
 import com.cybersicilian.exile_commons.resident.ResidentDefinitions;
+import com.cybersicilian.exile_commons.world.VillagerConversion;
+import com.cybersicilian.exile_commons.world.Workplaces;
 import com.cybersicilian.exile_commons.world.TownspersonEntity;
 import com.cybersicilian.exile_commons.economy.EconomyData;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
@@ -35,15 +37,24 @@ public final class ExileCommons {
         modBus.addListener(CommonsRegistries::creativeTab);
         modBus.addListener(CommonsRegistries::capabilities);
         modBus.addListener(RoomViewNetwork::register);
+        com.cybersicilian.exile_commons.room.CommonsRoomTyper.install();   // Core names every room through Commons (#27)
+        modBus.addListener(com.cybersicilian.exile_commons.town.PlaceNamer::onImc); // town names from the world's geography
         modBus.addListener((net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent event) ->
                 event.put(CommonsRegistries.TOWNSPERSON.get(), TownspersonEntity.createAttributes().build()));
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.AddReloadListenerEvent event) ->
                 event.addListener(new ResidentDefinitions()));
 
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent event) -> event.addListener(EconomyData.INSTANCE));
+        NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent event) -> event.addListener(Workplaces.INSTANCE));
+        NeoForge.EVENT_BUS.addListener(VillagerConversion::onJoin);
+        NeoForge.EVENT_BUS.addListener(VillagerConversion::onServerTick);
         NeoForge.EVENT_BUS.register(DailyTick.class);
+        com.cybersicilian.exile_commons.world.TrophyWard.init();
+        modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) ->
+                e.register(com.cybersicilian.exile_commons.world.TrophyWardGameTest.class));
         NeoForge.EVENT_BUS.register(CoinDrops.class);
         NeoForge.EVENT_BUS.addListener(CommonsCommands::register);
+        com.cybersicilian.exile_core.shop.ShopValues.register(new com.cybersicilian.exile_commons.economy.MarketBuyer()); // market goods sell at any merchant
 
         if (FMLEnvironment.dist == Dist.CLIENT) {
             NeoForge.EVENT_BUS.register(com.cybersicilian.exile_commons.client.RoomViewCapture.class);

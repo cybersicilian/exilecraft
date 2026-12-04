@@ -28,6 +28,8 @@ public final class ExileTinkers {
     public ExileTinkers(IEventBus modBus, ModContainer container) {
         TinkersItems.register(modBus);
         com.cybersicilian.exile_tinkers.act0.Act0.register(modBus);
+        com.cybersicilian.exile_tinkers.forge.Forge.register(modBus);
+        com.cybersicilian.exile_tinkers.assembly.Assembly.register(modBus);
         modBus.addListener(TinkersModifiers::register);
         modBus.addListener(AccessoryCategory::register);
         modBus.addListener(this::commonSetup);

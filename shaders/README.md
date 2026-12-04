@@ -1,0 +1,83 @@
+# Exile Lantern
+
+The pack's own Iris shader pack, written for Friendsgiving 2027 rather than taken off the shelf. It ships as
+`pack/shaderpacks/ExileLantern.zip` and is switched on at first launch (Default Options copies
+`pack/config/defaultoptions/extra/config/iris.properties`).
+
+## What it does
+
+| Part | What you see | Where |
+|---|---|---|
+| Light | Parchment-warm sun, copper-gold low sun, platinum moonlight; lamplight is molten and starglass, never white. Dark rests on soot, never pure black (the art rule). | `lib/atmosphere.glsl`, `lib/lighting.glsl` |
+| Shadows | Distorted shadow map, rotated-disc soft filter, normal-offset bias; light through stained glass and ice is tinted (Hearth and up). | `lib/shadows.glsl`, `program/shadow.glsl` |
+| Materials | LabPBR 1.3 normal, specular, AO, height and emission maps; GGX sun specular and sky reflections; parallax depth. Textures without maps get a generated relief normal and, from Hearth, generated depth; smoothness and metal come from the block id (`block.properties`: glossy, polished, metal, weathered copper). Rain darkens porous blocks and pools on flat ground. | `lib/pbr.glsl` |
+| Wind | Leaves, plants and crops sway, in the shadow pass too. | `lib/wind.glsl` |
+| Water | Verdigris depth colour by distance through the water, refraction, rippled normals, Fresnel sky reflections, screen-space reflections from Hearth, a sun glint. | `lib/water.glsl`, `program/composite.glsl` |
+| Sky | Our own gradient, the broken starfield with dark gaps where stars fell, and the Hollow Star: a fixed dark disc with an inward-curling starglass corona, visible day and night. Vanilla's sun and moon stay, tinted. | `lib/stars.glsl`, `program/gbuffers_sky.glsl` |
+| Places | Six rings round the Sunken Foundry (Wake, Settling, Frontier, Hardlands, Outlands, Beyond; radii from `docs/worldgen.md`) each with its own fog, sky, grade and sunbeam strength, blended over 180 blocks; biome weights (swamp, dry, cold, forest, jungle, mushroom) on top. Inside the Foundry the air turns soot-red. The Nether is soot above and molten below, with heat haze that comes in gusts over lava and fire (see below); the End and the Dark Realm are near-black void with the Hollow Star; each Reach has its own air. | `lib/atmosphere.glsl`, `dimension.properties` |
+| Resonance and the Foundry | Resonance glows (cryopods, Keeper seal, gates) breathe together on one 11 s cycle, only on their blue-white texels. Foundry stone keeps a banked ember in its mortar. | `lib/lighting.glsl` |
+| Grade | Mip bloom, eye-adapted exposure, filmic curve, umber shadows and parchment highlights per place, warm vignette like a page edge, a fixed paper grain, dither. | `program/final.glsl` |
+
+## Quality tiers
+
+Pick one in Video Settings > Shader Packs > Exile Lantern > Profile.
+
+| Tier | For | Shadows | Materials | Extras |
+|---|---|---|---|---|
+| Candle | weak laptops, busy bases | off | resource maps, specular | no bloom, no wind, no parallax |
+| **Lantern** (default) | most machines | 2048, 96 blocks, 4 taps | maps + generated relief, parallax on mapped blocks | bloom, wind, heat haze, sky reflections |
+| Hearth | strong GPUs | 3072, 128 blocks, 8 taps, tinted | + generated depth everywhere | sunbeams, screen-space water reflections |
+| Starglass | screenshots | 4096, 160 blocks, 16 taps | 32 parallax steps | 24-step sunbeams |
+
+Mac notes: everything is GLSL 4.10 compatibility, which Iris turns into the core profile macOS allows; no compute
+shaders, SSBOs or image writes. The Nether, End, Kiln and Dark Realm have no shadow pass at all.
+
+## Heat haze
+
+In the Nether, the Kiln and the Foundry's deep halls the air shimmers over heat, now and then, never as a steady warp
+of the view (Ian, 2026-11-29: the old always-on haze read as "screen shake... too much and too consistent").
+
+- **Where:** `gbuffers_lit` writes `surfaceHeat()` into `colortex1.b`: lava 1.0, flames 0.45, Foundry stone 0.3,
+  anything right against a light-15 source up to 0.3. Composite gathers it from the pixel and a short column below
+  it on screen, because heat rises. Away from heat there is only an 8% floor.
+- **When:** a slow noise shared by the whole view, mixed with a noise drifting over world position, opens the haze in
+  gusts of a few seconds with calm stretches between. Eyes in lava are always hazed.
+- **How much:** fine ripples, at most about 2 px at 1080p at full heat with the slider at 1.0, and none within 2 blocks of the camera.
+  **Heat Haze Strength** (World screen, 0.25 to 2.0) scales it; the **Heat Haze** toggle turns it off.
+
+## Keys
+
+The pack moves the shader keys off the letters: **F8** toggles shaders, **F7** opens the shader pack picker,
+**Ctrl+F8** reloads. See `pack/tools/keybinds/` for every other default (#205).
+
+## Working on it
+
+```
+python3 shaders/build.py validate   # compile and link every program, every world, every tier (glslangValidator)
+python3 shaders/build.py all        # validate, write the zip, refresh pack/index.toml
+```
+
+Every command first runs a lint for Iris rules glslangValidator can't see: a boolean option must be tested with
+`#ifdef`/`#ifndef` somewhere (Iris ignores `#if defined` when listing toggles), and a custom uniform must read
+`uniform.<type>.<name> = <expression>`. Both mistakes were in the first build and showed up in Iris's log.
+
+The source is `exile-lantern/shaders/`: `lib/` (shared code), `program/` (one file per program kind), the
+properties files and `lang/`. The world folders (`world0/`, `world-1/`, ...) are generated stubs that set
+`DIMENSION` and include a program, so every program exists once. Edit the source, then run `build.py all`; never edit
+the zip.
+
+`preview/` runs the real sky and final programs in headless Chromium for quick looks without the game
+(`python3 shaders/preview/make_glsl.py /tmp/el.json && node shaders/preview/preview.js /tmp/el.json scenes.json out/`).
+It cannot show lighting, shadows, fog, water or materials.
+
+## For texture artists
+
+Ship LabPBR 1.3 maps beside each texture in the mod's own assets: `foo_n.png` (RG normal, DirectX Y-down; B AO; A
+height, 255 = surface, never 0) and `foo_s.png` (R perceptual smoothness; G F0, 230-237 preset metals, 255 = metal
+tinted by the albedo, used for brass, bronze and coins; B porosity 0-64 or subsurface 65-255; A emission 0-254,
+255 = none). Resonance texels need no emission map: the shader finds the blue-white and breathes it.
+
+## Dimension ids
+
+`dimension.properties` maps the Reaches and the Dark Realm to `exile_frontier:gearward`, `kiln`, `stormwire`,
+`prism` and `dark_realm`. Those dimensions are not registered yet; when they are, fix the ids there.

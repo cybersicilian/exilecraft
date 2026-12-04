@@ -1,0 +1,265 @@
+{
+  "values": {
+    "neovitae:armour_evolve": {
+      "activation_cost": 2147483647,
+      "crystal_level": 2,
+      "per_operation": true,
+      "refresh_cost": 25000
+    },
+    "neovitae:butchering": {
+      "activation_cost": 2147483647,
+      "refresh_cost": 25,
+      "refresh_time": 40,
+      "crystal_level": 2
+    },
+    "neovitae:celerity": {
+      "activation_cost": 2147483647,
+      "crystal_level": 2,
+      "refresh_cost": 5
+    },
+    "neovitae:condor": {
+      "activation_cost": 2147483647,
+      "crystal_level": 2,
+      "refresh_cost": 100
+    },
+    "neovitae:containment": {
+      "activation_cost": 2147483647,
+      "refresh_cost": 5,
+      "refresh_time": 5,
+      "crystal_level": 2
+    },
+    "neovitae:crystallum_fractura": {
+      "activation_cost": 2147483647,
+      "crystal_level": 2,
+      "refresh_cost": 160,
+      "refresh_time": 100
+    },
+    "neovitae:deus_armour_evolve": {
+      "activation_cost": 2147483647,
+      "crystal_level": 2,
+      "per_operation": true,
+      "refresh_cost": 250000
+    },
+    "neovitae:deus_celerity": {
+      "activation_cost": 2147483647,
+      "crystal_level": 2,
+      "refresh_cost": 25
+    },
+    "neovitae:deus_crystallum_fractura": {
+      "activation_cost": 2147483647,
+      "crystal_level": 2,
+      "refresh_cost": 160,
+      "refresh_time": 100
+    },
+    "neovitae:deus_enchanted_vitae": {
+      "activation_cost": 2147483647,
+      "consume_books": true,
+      "crystal_level": 2,
+      "refresh_cost": 0,
+      "refresh_time": 4
+    },
+    "neovitae:deus_felling": {
+      "activation_cost": 2147483647,
+      "crystal_level": 2,
+      "refresh_cost": 10
+    },
+    "neovitae:deus_green_grove": {
+      "activation_cost": 2147483647,
+      "ambient_sound": "neovitae:overgrowth",
+      "crystal_level": 2,
+      "refresh_cost": 20
+    },
+    "neovitae:deus_magnetism": {
+      "activation_cost": 2147483647,
+      "crystal_level": 2,
+      "refresh_cost": 50,
+      "refresh_time": 40
+    },
+    "neovitae:deus_meteor": {
+      "activation_cost": 2147483647,
+      "crystal_level": 2,
+      "refresh_cost": 0
+    },
+    "neovitae:deus_placer": {
+      "activation_cost": 2147483647,
+      "crystal_level": 2,
+      "refresh_cost": 10,
+      "refresh_time": 5
+    },
+    "neovitae:deus_torment_nexus": {
+      "activation_cost": 2147483647,
+      "crystal_level": 2,
+      "refresh_cost": 0
+    },
+    "neovitae:deus_well_of_suffering": {
+      "activation_cost": 2147483647,
+      "crystal_level": 2,
+      "refresh_cost": 4
+    },
+    "neovitae:downgrade": {
+      "activation_cost": 2147483647,
+      "crystal_level": 2,
+      "per_operation": true,
+      "refresh_cost": 10000
+    },
+    "neovitae:enchanted_vitae": {
+      "activation_cost": 2147483647,
+      "crystal_level": 2,
+      "refresh_cost": 0,
+      "refresh_time": 4
+    },
+    "neovitae:expulsion": {
+      "activation_cost": 2147483647,
+      "refresh_cost": 5,
+      "refresh_time": 5,
+      "crystal_level": 2
+    },
+    "neovitae:feathered_knife": {
+      "activation_cost": 2147483647,
+      "refresh_cost": 20,
+      "crystal_level": 2
+    },
+    "neovitae:felling": {
+      "activation_cost": 2147483647,
+      "refresh_cost": 10,
+      "crystal_level": 2
+    },
+    "neovitae:forsaken_soul": {
+      "activation_cost": 2147483647,
+      "crystal_level": 2,
+      "refresh_cost": 100
+    },
+    "neovitae:full_stomach": {
+      "activation_cost": 2147483647,
+      "refresh_cost": 100,
+      "refresh_time": 40,
+      "crystal_level": 2
+    },
+    "neovitae:green_grove": {
+      "activation_cost": 2147483647,
+      "ambient_sound": "neovitae:overgrowth",
+      "refresh_cost": 20,
+      "crystal_level": 2
+    },
+    "neovitae:grounding": {
+      "activation_cost": 2147483647,
+      "refresh_cost": 10,
+      "refresh_time": 1,
+      "crystal_level": 2
+    },
+    "neovitae:harvest": {
+      "activation_cost": 2147483647,
+      "refresh_cost": 3,
+      "crystal_level": 2
+    },
+    "neovitae:hellforging": {
+      "activation_cost": 2147483647,
+      "crystal_level": 2,
+      "per_operation": true,
+      "refresh_cost": 500000
+    },
+    "neovitae:lava": {
+      "activation_cost": 2147483647,
+      "refresh_cost": 500,
+      "refresh_time": 10,
+      "crystal_level": 2
+    },
+    "neovitae:magnetism": {
+      "activation_cost": 2147483647,
+      "refresh_cost": 50,
+      "refresh_time": 40,
+      "crystal_level": 2
+    },
+    "neovitae:meteor": {
+      "activation_cost": 2147483647,
+      "crystal_level": 2,
+      "refresh_cost": 0
+    },
+    "neovitae:penance": {
+      "activation_cost": 2147483647,
+      "crystal_level": 2,
+      "per_operation": true,
+      "refresh_cost": 5000
+    },
+    "neovitae:phantom_bridge": {
+      "activation_cost": 2147483647,
+      "refresh_cost": 1,
+      "refresh_time": 1,
+      "crystal_level": 2
+    },
+    "neovitae:placer": {
+      "activation_cost": 2147483647,
+      "refresh_cost": 10,
+      "refresh_time": 5,
+      "crystal_level": 2
+    },
+    "neovitae:pump": {
+      "activation_cost": 2147483647,
+      "refresh_cost": 50,
+      "crystal_level": 2
+    },
+    "neovitae:regeneration": {
+      "activation_cost": 2147483647,
+      "refresh_cost": 50,
+      "refresh_time": 40,
+      "crystal_level": 2
+    },
+    "neovitae:shepherd": {
+      "activation_cost": 2147483647,
+      "refresh_cost": 30,
+      "crystal_level": 2
+    },
+    "neovitae:speed": {
+      "activation_cost": 2147483647,
+      "refresh_cost": 5,
+      "refresh_time": 1,
+      "crystal_level": 2
+    },
+    "neovitae:sphere": {
+      "activation_cost": 2147483647,
+      "refresh_cost": 10,
+      "refresh_time": 1,
+      "crystal_level": 2
+    },
+    "neovitae:suppression": {
+      "activation_cost": 2147483647,
+      "refresh_cost": 5,
+      "refresh_time": 10,
+      "crystal_level": 2
+    },
+    "neovitae:torment_nexus": {
+      "activation_cost": 2147483647,
+      "crystal_level": 2,
+      "refresh_cost": 0
+    },
+    "neovitae:upgrade_remove": {
+      "activation_cost": 2147483647,
+      "crystal_level": 2,
+      "per_operation": true,
+      "refresh_cost": 10000
+    },
+    "neovitae:water": {
+      "activation_cost": 2147483647,
+      "refresh_cost": 25,
+      "refresh_time": 1,
+      "crystal_level": 2
+    },
+    "neovitae:well_of_suffering": {
+      "activation_cost": 2147483647,
+      "refresh_cost": 2,
+      "crystal_level": 2
+    },
+    "neovitae:yawning_void": {
+      "activation_cost": 2147483647,
+      "refresh_cost": 10,
+      "refresh_time": 10,
+      "crystal_level": 2
+    },
+    "neovitae:zephyr": {
+      "activation_cost": 2147483647,
+      "refresh_cost": 2,
+      "refresh_time": 5,
+      "crystal_level": 2
+    }
+  }
+}

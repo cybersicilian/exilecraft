@@ -1,0 +1,10 @@
+{
+  "entity": "alexsmobs:bunfungus",
+  "kind": "creature",
+  "act": 1,
+  "level": 10,
+  "habitat": [
+    "minecraft:mushroom_fields"
+  ],
+  "drops": "alexsmobs:entities/bunfungus"
+}

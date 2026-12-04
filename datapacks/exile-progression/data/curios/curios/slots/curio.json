@@ -2,5 +2,6 @@
   "replace": false,
   "size": 3,
   "operation": "SET",
-  "icon": "curios:slot/empty_curio_slot"
+  "icon": "curios:slot/empty_curio_slot",
+  "validators": ["curios:tag", "exile_core:pool"]
 }

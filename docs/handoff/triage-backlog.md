@@ -1,0 +1,76 @@
+# Triage backlog (agents)
+
+Moved out of HANDOFF.md's Triage on 2026-11-29 (size limit); HANDOFF.md keeps the next handful. Each line is also in Open work.
+
+- Agents: #297 medium — check the new Foundry, forge and redwood art in a client beside vanilla (and Chipped bench conversion), then draw the remaining blocks (Act 0, coin piles, #250) with `tools/textures/designs.py`; done when every block texture is a design and passes in game.
+- Agents: #228 medium — compile and playtest roped stockpiles (posts, rope cost, piles of 8, live height, slate/floor, the view, old stakes converting); done when it passes or each gap has an issue.
+- Agents: #226 medium — ghost icons for third-party filtered slots (Tinkers' stations; Oritech after #8) through `GhostIcons.register`.
+- Agents: [#131](https://github.com/cybersicilian/friendsgiving-mc-27/issues/131) large: settlements rework, now steadings, hamlets and hubs (Ian 2026-11-29: primitive, post-collapse holdouts with a few naturally growing hubs; `docs/worldgen.md` "Settlement pattern"); done when a fresh world has all three sizes per ring, named, pathed to hubs, registered by Commons. Then [#469](https://github.com/cybersicilian/friendsgiving-mc-27/issues/469) medium: hubs grow by the builder repairing derelicts, then building on plots; done when its game test passes.
+- Agents: [#449](https://github.com/cybersicilian/friendsgiving-mc-27/issues/449) medium: start the industrial weave ([#447](https://github.com/cybersicilian/friendsgiving-mc-27/issues/447)) with its shell rule in `libs/exile-rules` (ports by role, heat rung) and port cores on the Oritech foundry; done when an item-out port feeds only products to a Create belt and the rule has tests.
+- #81 large: wiring follow-ups (Create/AE2/Oritech first-run mixins, Resonance bridge, placed-block XP); done when each item is wired or decided.
+- #84 medium: food follow-ups (stack merging in containers, storage aging, body links).
+- #86 large: alchemy follow-ups (effect consumers, chemistry fluids and salts, node tuning).
+- #80 medium: body follow-ups (First Aid pack config, callers).
+- #79 small: Jev follow-ups (one budget, contest re-asks, live endpoint check on the server host).
+- #5 large: Exile Core first slice (compiles and loads at 3694b4f; needs an in-game check); done when skill XP rises with the meal x home multiplier in a dev world.
+- #4 medium: first wave of mods in `pack/`; done when the exported .mrpack launches.
+- #6 large (review and merge, Ian): Exile Tinkers first slice, draft PR from claude/exile-tinkers-slice-1; done when merged and a dev client finds an affixed Tinkers tool with its rarity modifier and a socket.
+- #146 medium: bridge sync hooks and a game test (rarity and sockets); done when the test is green.
+- #145 large: remove vanilla and other mods' gear per the gear rule; done when the pack test finds none.
+- #141 large: the forging step (heat, shape, quench, temper); done when a steel head is forged in a dev world.
+- #7 medium: the ore data pack (claimed by the world generation thread; table and vanilla rows done); done when vanilla and mod ores are placed only by it.
+- World generation, looks first: build exile-wilderness, re-run the Exile Lens `survey` and `redwoods` tours on the Mac and judge them (#71), then #40 (configs), #42 (centre), #44 (villages), #43 (ruins), #45 (lore books), #41 (Nether).
+- #19 large: Exile Core combat skills, Agility, bestiary, map, body, implants.
+- #20 large: Exile Core crafting overhaul (stations, menu, craft from nearby).
+- #8 large: Oritech fork as the multiblock tier. First pass is on `main` (24f62b77): ingredient counts (4 + 4 netherite), J/W units, cables carry any FE, ore chain names. The recipe cuts live in `user/Ian`'s progression data pack. Next: #267 small (bring the fork to `user/Ian` and drop the netherite stub; done when EMI shows 4 + 4 and the foundry crafts it), #266 medium (Roast step, about 2.5 per ore), #268 large (retexture).
+- #54 large: bees and genetics (one genome in exile-rules, Complicated Bees fork); done when two bee species cross with Ledger odds the tests verify.
+- #90 large: logical completion: the `exile/families` manifest, a pack test and gap fill (Design tab rules 5 and 6); done when the test is green.
+- #59 medium: split the Abiotic Factor verdicts into owner-mod work (bench attachments into #20, research into #22, hazards, raids).
+- #52 large: materials as data (one table, one alloy recipe set, heat ladder, processing chain); done when the pack test finds no material without a row and no alloy with two recipes.
+- #24 medium: playtest Exile Commons' first slice in a server (build and 25 tests already green on the Mac); done when the checks in the issue pass.
+- #27 large: wire Commons to Core's room scanner, stockpiles and judge (after #5, #16).
+- #68 small: regenerate the Compendium once the skill-tree rework and cryopod intro are in the doc; done when the published book matches the doc.
+- #69 medium: draw the 5 embedded diagrams as Compendium plates.
+- #13 large, #53 large, #55 large: the rest of Frontier's first wave and the two new boss pairs (Thrummother; Ooze Regent and Gleam Consort); each new mob needs a bestiary page (`docs/bestiary.md`). #14 medium: art for the Ring, Keeper and town folk, plus bestiary sketches. Sequenced after the visual pass.
+
+## Moved from HANDOFF.md triage (2026-11-29)
+
+- Agents: [#321](https://github.com/cybersicilian/friendsgiving-mc-27/issues/321) medium: deep mine (canary cage, Davy lamp, firedamp as a pollution species sampled at mine time, timber props); done when its GameTest passes.
+- Agents: #286 medium — clay forming controls that can't misfire (no accidental form change, backward cycle, layer N of M).
+- Agents: #215 small — compile `claude/act0-animations` on the Mac, confirm the bow drill enum extension loads and tune the Act 0 animations with two clients.
+- Agents: #229 small — compile `claude/campfire-stages`, confirm CampfireStageMixin and CampfireSmokeMixin apply, and walk a fire through all seven stages in a client; done when each stage reads at a glance.
+- Agents: #221 small — compile `claude/fuel-energy` on the Mac and play the kiln fill, campfire burn-down and hammerstone wear once each; done when its boxes are ticked.
+- Agents: #164 medium — playtest Act 0 by hand in a dev world (runtime mixins, the full loose-stone-to-copper-pick path, sounds); done when each check passes or has a fix issue.
+- Agents: #165 medium — ledger rows and station data for the ~80 new Act 0 ids, drop part builder references in Core's gear data, the station-coverage test.
+- Agents: #168 medium — by-hand follow-ups (obsidian shard, chert, grid binding, charcoal heat, native copper and malachite nuggets in the ore table, roof shingles, hint ids).
+- Agents: #167 medium, #169 medium, #166 small, #170 small — Act 0 storage, food, wood completion and stump follow-ups.
+- Agents: [#26](https://github.com/cybersicilian/friendsgiving-mc-27/issues/26) large — integrate the other branch's townsperson with a physical market counter, coin/change, service gates and the single Ledger's refusal objectives; test player trades and factory automation in a world.
+- Agents: [#28](https://github.com/cybersicilian/friendsgiving-mc-27/issues/28) medium — playtest Charter, town hall and datapack reload; replace placeholder assets/recipes and verify the item act/input/output requirements.
+- #57 medium: compile the third-draft skills rework (branch claude/project-thread-t54dpi) on the Mac, then write the hooks it leaves open: table-effect gameplay (steady_hands, green_thumb, taut_line, warm_belly, sure_foot, keen_nose), flask combat verbs (fury, steadfast, fletch, heft), perk verbs, feat verbs, and XP sources for Channeling, Summoning and Tailoring; done when it compiles and each hook has an issue or lands.
+- #16 large: Exile Core world systems. Done: XP HUD hidden, carried inventory on the backpack, mob-loot and breeding limits (GameTests pass). Left: the multiblock framework plus storehouse, and pollution plus garbage (API for Commons); done when each has a passing GameTest and its numbers in data.
+- Agents: #217 small — purse and Resonance on the Ledger's Self page, once #206 merges and a Resonance pool exists.
+- Agents: #209 small — check the one-handle merge in a dev client (slots, EMI, smeltery); Ian decides whether broad axe, sledge hammer, warhammer and spear take 2 handles.
+- Agents: #288 small — in a dev world melt 2 raw copper and pour a pick head; fix the `#c:molten_copper` tag match if it fails (Act 0 can't make copper otherwise).
+- Agents: [#397](https://github.com/cybersicilian/friendsgiving-mc-27/issues/397) small: index the Cosmonautics and Aeronautics jars and add a CelesTech-to-rockets part hand-off; done when `check_weave.py` has no UNINDEXED line.
+- Agents: [#337](https://github.com/cybersicilian/friendsgiving-mc-27/issues/337) small: Horseman, with its whistle gated by Herder's Training perk; done when it boots and the gate is in place.
+- Agents: [#338](https://github.com/cybersicilian/friendsgiving-mc-27/issues/338) small: Create Horse Power; settle its hard JEI dependency (the pack uses EMI) first; done when it boots and ROSTER.md records the JEI call.
+
+
+## Moved from HANDOFF.md Triage (2026-11-29, second pass)
+
+- In flight (fan-out sessions, 2026-11-29, one worktree each): [#308](https://github.com/cybersicilian/friendsgiving-mc-27/issues/308) (the blocker: main fails at datapack load), #298, #299, #320, #322, #323/#324, #332, #327/#328. Review their PRs, #308 first; #298, #299, #320 and #323 stack on `claude/inspiration-mods`.
+- Agents: [#370](https://github.com/cybersicilian/friendsgiving-mc-27/issues/370) small: continence client check and rate tuning; done when each check passes or has a fix.
+- Agents: [#314](https://github.com/cybersicilian/friendsgiving-mc-27/issues/314) small: Bok's Butterflies is pinned and wired; in a dev world catch a butterfly, jar it in a Supplementaries jar (stays animated?) and check the room scanner counts jar and bottle as decor.
+- Agents: [#315](https://github.com/cybersicilian/friendsgiving-mc-27/issues/315) medium: mineral specimens from one data table; done when its GameTest drops one and the scanner counts it.
+- Agents: [#335](https://github.com/cybersicilian/friendsgiving-mc-27/issues/335) medium: AstikorCarts Redux as the Act 1 cart (supply cart as nearby storage, plow trains Farming); done when it boots and the cart's GameTest passes.
+- Agents: [#319](https://github.com/cybersicilian/friendsgiving-mc-27/issues/319) small: put the four accepted mount rows (all yes, Ian 2026-11-29) in the design document.
+- Human (Ian): [#404](https://github.com/cybersicilian/friendsgiving-mc-27/issues/404) small: settle material-role calls C1-C10 in `docs/progression/material-roles.md` (each has a recommendation; C10 is recipe ingredients); then agents put the chosen verbs on the Exile Tinkers rows (#6 hook 2) and move the C10 recipes. Done when every row is ok, restated or resolved.
+- Human (Ian): [#274](https://github.com/cybersicilian/friendsgiving-mc-27/issues/274) small: give a verdict on each row of the inspiration wave (shortlist first); done when the accepted rows are in the design document and each has an issue.
+- Human (Ian): #219 small — play the Ledger (J, or the red ribbon on the inventory), the HUD gain ticker and the nearby-storage sheet once; done when each works or has a fix issue.
+- Agents: [#395](https://github.com/cybersicilian/friendsgiving-mc-27/issues/395) small, after #308 merges: boot-test and craft the industry-weave keystones (core 1, coil, motor, inscriber, structure assembler); done when the boot log is clean, EMI shows one route each and `check_weave.py` passes.
+- Human (Ian): [#396](https://github.com/cybersicilian/friendsgiving-mc-27/issues/396) small: three industry-weave calls (Oritech at Act 7 or 3-4, crushed ore into Oritech, the weave rule in the design document); done when the design document and the ledger agree.
+- Agents: [#508](https://github.com/cybersicilian/friendsgiving-mc-27/issues/508) small: Core's GameTest server crashes at start without Weather 2 (`Weather2GameTest`'s `@GameTestHolder`); done when it runs every test without Weather 2.
+- Agents: [#509](https://github.com/cybersicilian/friendsgiving-mc-27/issues/509) small: restore Ars' Source costs now that pipes fill jars (#384 landed), and check the rituals run on a piped jar; done when the costs are back and the sanctuary ritual runs in a pack run.
+- Agents: [#383](https://github.com/cybersicilian/friendsgiving-mc-27/issues/383) medium: Resonance Bridge body bar (Ars mana, Botania mana items and Neo Vitae sigils on Iron's pool); done when each lowers Iron's bar in a GameTest and the stand-in rows are cut.
+- Human (Ian): [#368](https://github.com/cybersicilian/friendsgiving-mc-27/issues/368) small: rule on the magic pass's design changes (`docs/progression/magic-by-act.md`). Done when the Magic and Design tabs match.
+- Human (Ian): #170 small — two calls: remove the vanilla crafting table outright or keep it as an ingredient; fire bricks and terracotta in the pit kiln instead of the furnace.

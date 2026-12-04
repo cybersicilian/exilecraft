@@ -1,0 +1,27 @@
+{
+  "category": "misc",
+  "key": {
+    "D": {
+      "tag": "c:dusts/pixie"
+    },
+    "E": {
+      "tag": "c:ingots/elementium"
+    },
+    "P": {
+      "item": "botania:mana_pylon"
+    },
+    "L": {
+      "tag": "c:ingots/platinum"
+    }
+  },
+  "pattern": [
+    " D ",
+    "EPE",
+    " L "
+  ],
+  "result": {
+    "count": 1,
+    "id": "botania:gaia_pylon"
+  },
+  "type": "minecraft:crafting_shaped"
+}

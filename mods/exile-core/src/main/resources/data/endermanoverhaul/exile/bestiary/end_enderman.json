@@ -1,0 +1,16 @@
+{
+  "entity": "endermanoverhaul:end_enderman",
+  "kind": "monster",
+  "act": 8,
+  "level": 80,
+  "habitat": [
+    "#endermanoverhaul:end_spawns"
+  ],
+  "drops": "endermanoverhaul:entities/end_enderman",
+  "weaknesses": [
+    "blades"
+  ],
+  "resistances": [
+    "ranged"
+  ]
+}

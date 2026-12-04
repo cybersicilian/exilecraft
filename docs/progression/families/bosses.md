@@ -33,6 +33,7 @@ needs act N-1's material, and its core is what act N's tech (or the next boss's 
 | --- | --- | --- | --- | --- |
 | 3 (20-28) | Naga (mini) | coastal cliffs (any ring) | none | Naga Fang: Venom modifier (gear) |
 | 4 (28-36) | Ferrous Wroughtnaut (mini) | Wrought Chamber under the Frontier and Hardlands rings | enter the chamber | steel, iron blocks, silver coins; core is a hook |
+| 4 | Maze Mother (Aquamirae, mini) | the Ice Maze's deep water, deep frozen and deep cold oceans (any ring) | none | abyssal amethyst: Tinkers material candidate (#347); depths family |
 | 5 (36-45) | Netherite Monstrosity | Soul Black Smith, Nether | Eye of Monstrous (needs Scorchsteel, the Keeper's metal) | Monstrous Horn, Lava Power Cell, netherite scrap: the Act 5 Nether alloys |
 | 5 | Ancient Remnant | Cursed Pyramid, Hardlands deserts | Eye of Desert (steel) | Sandstorm in a Bottle (accessory), cobalt |
 | 5 | Maledictus | Frosted Prison, Hardlands snow | Eye of Curse (steel), Cursed Tombstone | Cursium: gear's Cursed modifier |
@@ -43,9 +44,12 @@ needs act N-1's material, and its core is what act N's tech (or the next boss's 
 | 5 | Umvuthi, the Sunbird | Umvuthana Grove, Hardlands savannas | enter the grove; Sun's Blessing for 7 gold coins | gold, cobalt; core is a hook |
 | 5 | Tongbi, the Sculptor | Monastery, Hardlands peaks | a Bluff Rod, then the climb | cobalt, amethyst; core is a hook |
 | 5 | Kobolediator, Wadjet, Aptrgangr (minis) | around the Pyramid and the Prison | none | bronze (was ancient metal), steel (was black steel), Strange Key |
+| 5 | Ghost of Captain Cornelia (Aquamirae) | the Ice Maze | the Shell Horn (maze captains on frozen pirate ships), blown near maze water | Frozen Key (opens the frozen chest), cobalt, treasure pouches, gold coins; her Tidepiercer is cut (Frontier's CutDrops) |
 | 6 (45-55) | Ignis | Burning Arena, Nether | Eye of Flame; Burning Ashes on the Altar of Fire | Ignitium: the Wither altar's summon (request), Tinkers material |
 | 6 | Scylla | Acropolis, warm ocean | Eye of Storm (cobalt) | Essence of the Storm: Stormcall modifier or lightning focus |
 | 6 | The Hovering Inferno (Incendium, mini) | Forbidden Castle, Nether | none | Act 5 materials (its named vanilla weapons are gone) |
+| 6 | The Warden (rung 6) | Ancient City | the Sculk Tuning Bell (Frontier hook) | the Heart of the Deep, which is the Echo Heart: it lights the Otherside portal (Deeper and Darker, #328) |
+| 6 | Stalker (Deeper and Darker, mini) | the Otherside's ancient temples | none | soul crystal: Tinkers material candidate (#347) |
 | 7 (55-65) | The Harbinger | Ancient Factory under the Outlands ring | Eye of Mech (echo shards, the Warden's act) | Witherite: gear's Withering modifier; the Leviathan's eye and summon (R3: no AE2 change) |
 | 8 (65-75) | The Leviathan | Sunken City, deep ocean | Eye of Abyss (Witherite); Abyssal Sacrifice (Lacrima, platinum, Witherite) | Abyssal Egg, Lacrima |
 | 8 | Ender Guardian, Ender Golem (mini) | Ruined Citadel, outer End | Eye of Void | Enderite: Tinkers material; Void Shards |

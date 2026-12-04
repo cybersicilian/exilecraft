@@ -1,0 +1,11 @@
+{
+  "entity": "minecraft:skeleton_horse",
+  "kind": "creature",
+  "act": 1,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "drops": "minecraft:entities/skeleton_horse",
+  "lore": "exile_core.bestiary.minecraft.skeleton_horse.lore",
+  "behaviour": "exile_core.bestiary.minecraft.skeleton_horse.behaviour"
+}

@@ -1,0 +1,9 @@
+{
+  "values": {
+    "neovitae:rune_blank": {
+      "capacity_mod": 0.2,
+      "sacrifice_mod": 0.1,
+      "self_sacrifice_mod": 0.1
+    }
+  }
+}

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_commons.world;
 
+import com.cybersicilian.exile.rules.Pos;
 import com.cybersicilian.exile_commons.ExileCommons;
 import com.cybersicilian.exile_commons.economy.Tier;
 import com.cybersicilian.exile_commons.keeping.ChunkKeeping;
@@ -288,6 +289,14 @@ public final class SettlementData extends SavedData {
             people.add(pt);
         }
         tag.put("people", people);
+        ListTag trophies = new ListTag();
+        s.ward.all().forEach((pos, species) -> {
+            CompoundTag tt = new CompoundTag();
+            tt.putLong("pos", BlockPos.asLong(pos.x(), pos.y(), pos.z()));
+            tt.putString("species", species);
+            trophies.add(tt);
+        });
+        tag.put("trophies", trophies);
         return tag;
     }
 
@@ -332,6 +341,11 @@ public final class SettlementData extends SavedData {
             CompoundTag rel = pt.getCompound("rel");
             for (String k : rel.getAllKeys()) p.relationships.put(UUID.fromString(k), rel.getInt(k));
             s.people.add(p);
+        }
+        for (Tag raw : tag.getList("trophies", Tag.TAG_COMPOUND)) {
+            CompoundTag tt = (CompoundTag) raw;
+            BlockPos at = BlockPos.of(tt.getLong("pos"));
+            s.ward.mount(tt.getString("species"), new Pos(at.getX(), at.getY(), at.getZ()));
         }
         return t;
     }

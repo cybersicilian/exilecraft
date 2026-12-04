@@ -1,0 +1,13 @@
+{
+  "entity": "friendsandfoes:wildfire",
+  "kind": "boss",
+  "act": 5,
+  "level": 50,
+  "habitat": [
+    "minecraft:the_nether"
+  ],
+  "drops": "friendsandfoes:entities/wildfire",
+  "resistances": [
+    "fire"
+  ]
+}

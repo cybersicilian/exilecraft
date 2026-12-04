@@ -1,0 +1,13 @@
+{
+  "entity": "minecraft:skeleton",
+  "kind": "monster",
+  "act": 0,
+  "habitat": [
+    "minecraft:overworld",
+    "minecraft:soul_sand_valley",
+    "minecraft:fortress"
+  ],
+  "drops": "minecraft:entities/skeleton",
+  "lore": "exile_core.bestiary.minecraft.skeleton.lore",
+  "behaviour": "exile_core.bestiary.minecraft.skeleton.behaviour"
+}

@@ -1,0 +1,120 @@
+package com.cybersicilian.exile_command.role;
+
+import com.cybersicilian.exile_command.CommandRegistries;
+import com.cybersicilian.exile_command.role.work.Guard;
+import com.cybersicilian.exile_command.role.work.Hauler;
+import com.cybersicilian.exile_command.role.work.Medic;
+import com.cybersicilian.exile_command.role.work.Mender;
+import com.cybersicilian.exile_command.role.work.Shelter;
+import com.cybersicilian.exile_command.role.work.Work;
+import java.util.EnumSet;
+import javax.annotation.Nullable;
+import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.entity.ai.goal.WrappedGoal;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+
+/**
+ * A unit's autopilot: while it has no standing order, it does its role's work, and (unless a guard) shelters while
+ * hostiles are near. Same priority as {@code OrderGoal} (0) and never at the same time: an order stops it at once.
+ * With nothing to do it lets the unit's own routine run (a townsperson's wandering, a golem's patrol).
+ */
+public final class RoleGoal extends Goal {
+    private static final int LOOK_EVERY = 20;
+    /** A job that hasn't finished in a minute (its target out of reach) is dropped and looked for again later. */
+    private static final int GIVE_UP = 1200;
+
+    private final PathfinderMob mob;
+    private final Shelter shelter;
+    private RoleKind role;
+    @Nullable
+    private Work work;
+    @Nullable
+    private Work active;
+    private boolean busy;
+    private int look;
+    private int ticks;
+
+    public RoleGoal(PathfinderMob mob) {
+        this.mob = mob;
+        this.shelter = new Shelter(mob);
+        setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
+    }
+
+    public static void onJoin(EntityJoinLevelEvent event) {
+        if (event.getLevel().isClientSide() || !(event.getEntity() instanceof PathfinderMob m)) return;
+        if (!m.getType().is(CommandRegistries.COMMANDABLE)) return;
+        for (WrappedGoal g : m.goalSelector.getAvailableGoals()) if (g.getGoal() instanceof RoleGoal) return;
+        m.goalSelector.addGoal(0, new RoleGoal(m));
+    }
+
+    private static Work workFor(RoleKind role, PathfinderMob mob) {
+        return switch (role) {
+            case MENDER -> new Mender(mob);
+            case HAULER -> new Hauler(mob);
+            case GUARD -> new Guard(mob);
+            case MEDIC -> new Medic(mob);
+            case CIVILIAN -> null;
+        };
+    }
+
+    private boolean free() {
+        return !mob.hasData(CommandRegistries.ORDER) && !mob.isPassenger() && !mob.isSleeping();
+    }
+
+    @Override
+    public boolean canUse() {
+        if (!free() || --look > 0) return false;
+        look = LOOK_EVERY;
+        RoleKind now = Roles.role(mob);
+        if (now != role) {
+            role = now;
+            work = workFor(now, mob);
+        }
+        if (role.shelters() && shelter.find()) {
+            active = shelter;
+            return true;
+        }
+        if (work != null && work.find()) {
+            active = work;
+            return true;
+        }
+        Roles.task(mob, work != null ? work.idleTask() : Task.IDLE);
+        return false;
+    }
+
+    @Override
+    public boolean canContinueToUse() {
+        if (!free() || !busy || Roles.role(mob) != role) return false;
+        // Work gives way to shelter when hostiles come near; shelter ends by itself when they're gone.
+        return active == shelter || !role.shelters() || Work.hostiles(mob, Shelter.NEAR).isEmpty();
+    }
+
+    @Override
+    public void start() {
+        busy = true;
+        ticks = 0;
+        Roles.task(mob, active.task());
+    }
+
+    @Override
+    public void tick() {
+        boolean endless = active == shelter || role == RoleKind.GUARD;
+        busy = active.tick() && (endless || ++ticks < GIVE_UP);
+        Roles.task(mob, active.task());
+    }
+
+    @Override
+    public void stop() {
+        if (active != null) active.stop();
+        active = null;
+        busy = false;
+        look = 0;
+        Roles.task(mob, mob.hasData(CommandRegistries.ORDER) ? Task.ORDERED : Task.IDLE);
+    }
+
+    @Override
+    public boolean requiresUpdateEveryTick() {
+        return true;
+    }
+}

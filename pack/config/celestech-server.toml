@@ -1,0 +1,6 @@
+# CelesTech: only the keys the pack changes (late-tech family, docs/progression/families/late-tech.md).
+# NeoForge fills in every other key. Ledger rows: docs/progression/ledger/late-tech.csv.
+
+[guia]
+	# Not yet: the Holotablet belongs to late tech (rule 4: the Ledger replaces guide books), so it is not handed out on first join.
+	tabletaAlEntrar = false

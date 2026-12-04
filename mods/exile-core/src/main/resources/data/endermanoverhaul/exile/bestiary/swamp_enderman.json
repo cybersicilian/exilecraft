@@ -1,0 +1,16 @@
+{
+  "entity": "endermanoverhaul:swamp_enderman",
+  "kind": "monster",
+  "act": 8,
+  "level": 80,
+  "habitat": [
+    "#endermanoverhaul:swamp_spawns"
+  ],
+  "drops": "endermanoverhaul:entities/swamp_enderman",
+  "weaknesses": [
+    "blades"
+  ],
+  "resistances": [
+    "ranged"
+  ]
+}

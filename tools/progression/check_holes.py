@@ -11,115 +11,18 @@ ones. Reports, per family (by recipe namespace):
   cut-used     an enabled recipe needs an item the ledger cuts (it can never be made)
 Only recipes the data pack touched are checked for empty-tag and missing-item, unless --all.
 """
-import glob, json, os, re, sys
+import os, re, sys
 from collections import defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import build
-
-ROOT = build.ROOT
-DP = os.path.join(ROOT, "datapacks/exile-progression/data")
-
-
-def rid_from(path, base, kind):
-    rel = os.path.relpath(path, base).split(os.sep)
-    ns = rel[0]
-    k = kind.split("/")
-    return ns + ":" + "/".join(rel[1 + len(k):])[:-5]
+import world
 
 
 def main(argv):
     idxdir = argv[argv.index("--index") + 1] if "--index" in argv else "/home/user/content-index"
     fam_only = argv[argv.index("--family") + 1] if "--family" in argv else None
     check_all = "--all" in argv
-    items, tags, recipes = set(), defaultdict(set), {}
-    def walk(d):
-        for i in d.get("items", []) + d.get("blocks", []):
-            items.add(i)
-        for k in d.get("lang", {}):
-            p = k.split(".")
-            if p[0] in ("item", "block") and len(p) == 3:
-                items.add(p[1] + ":" + p[2])
-        for t, v in d.get("tags", {}).items():
-            tags[t] |= set(x if isinstance(x, str) else x.get("id", "") for x in v)
-        for r, j in d.get("recipes", {}).items():
-            recipes[r] = j
-        for sub in d.get("jarjar", {}).values():
-            walk(sub)
-    for f in glob.glob(os.path.join(idxdir, "*.json")):
-        try:
-            walk(json.load(open(f)))
-        except Exception:
-            pass
-    idx = build.load_index(idxdir)
-    for ids in idx["ids"].values():
-        items |= ids
-    # our mods: item models and tags
-    for p in glob.glob(os.path.join(ROOT, "mods/*/src/main/resources/assets/*/models/item/*.json")):
-        ns = p.split(os.sep)[-4]
-        items.add(ns + ":" + os.path.basename(p)[:-5])
-    for p in glob.glob(os.path.join(ROOT, "mods/*/src/main/resources/assets/*/blockstates/*.json")):
-        items.add(p.split(os.sep)[-3] + ":" + os.path.basename(p)[:-5])
-    for java in glob.glob(os.path.join(ROOT, "mods/*/src/main/java/**/*.java"), recursive=True):
-        txt = open(java, errors="replace").read()
-        m = re.search(r'MODID\s*=\s*"([a-z_]+)"', txt)
-        for name in re.findall(r'register(?:Simple)?(?:Item|Block)\("([a-z0-9_]+)"', txt):
-            for ns in ("exile_core", "exile_frontier", "exile_commons", "exile_tinkers", "exile_wilderness"):
-                if ns.replace("_", "-") in java:
-                    items.add(ns + ":" + name)
-    tagroots = [DP] + glob.glob(os.path.join(ROOT, "mods/*/src/main/resources/data"))
-    for base in tagroots:
-        for p in glob.glob(os.path.join(base, "*/tags/item/**/*.json"), recursive=True) + glob.glob(os.path.join(base, "*/tags/items/**/*.json"), recursive=True):
-            rel = os.path.relpath(p, base).split(os.sep)
-            t = rel[0] + ":item/" + "/".join(rel[3:])[:-5]
-            try:
-                j = json.load(open(p))
-            except Exception:
-                continue
-            vals = set(x if isinstance(x, str) else x.get("id", "") for x in j.get("values", []))
-            if j.get("replace"):
-                tags[t] = vals
-            else:
-                tags[t] |= vals
-    # data pack recipes
-    touched, disabled = {}, set()
-    for p in glob.glob(os.path.join(DP, "*/recipe/**/*.json"), recursive=True):
-        r = rid_from(p, DP, "recipe")
-        try:
-            j = json.load(open(p))
-        except Exception:
-            continue
-        conds = j.get("neoforge:conditions", [])
-        if any(c.get("type") == "neoforge:false" for c in conds if isinstance(c, dict)):
-            disabled.add(r)
-            recipes.pop(r, None)
-        else:
-            recipes[r] = j
-            touched[r] = j
-
-    def resolve(tag, seen=None):
-        seen = seen or set()
-        if tag in seen:
-            return set()
-        seen.add(tag)
-        out = set()
-        for v in tags.get(tag, ()):
-            if v.startswith("#"):
-                ns, path = v[1:].split(":", 1)
-                out |= resolve(f"{ns}:item/{path}", seen)
-            elif v in items:
-                out.add(v)
-        return out
-
-    # cut items from the ledger
-    rows, _ = build.read_rows()
-    # later rows win for the same id, as in build.py (a precise keep row after a cut glob keeps the id)
-    last = {}
-    for r in rows:
-        for i in build.expand(r["item"], idx):
-            last[i] = r
-    cut = {i: r["_family"] for i, r in last.items() if r["change"] == "cut"}
-    nsfam = {ns: f for f, nss in build.families_from_readme().items() for ns in nss}
-
+    w = world.load(idxdir)
+    items, recipes, touched, resolve, cut, nsfam = w.items, w.recipes, w.touched, w.resolve, w.cut, w.nsfam
     problems = defaultdict(list)
     def scan(o, rid, out_ids, in_ids, key=None):
         if isinstance(o, dict):
@@ -140,51 +43,10 @@ def main(argv):
         elif isinstance(o, str) and key in ("result", "output") and re.fullmatch(r"[a-z0-9_.-]+:[a-z0-9_/.-]+", o):
             out_ids.append((o, "item"))
 
-    mods = set()
-    for f in glob.glob(os.path.join(idxdir, "*.json")):
-        try:
-            d = json.load(open(f))
-        except Exception:
-            continue
-        def mw(d):
-            for m in d.get("mods", []):
-                if m.get("id"):
-                    mods.add(m["id"])
-            for sub in d.get("jarjar", {}).values():
-                mw(sub)
-        mw(d)
-    mods |= {"minecraft", "neoforge", "exile_core", "exile_frontier", "exile_commons", "exile_tinkers", "exile_wilderness"}
-
-    def cond_ok(c):
-        """True, False, or None (unknown: a mod's own condition, e.g. a Quark module flag)."""
-        if not isinstance(c, dict):
-            return None
-        t = c.get("type", "")
-        if t in ("neoforge:mod_loaded", "forge:mod_loaded"):
-            return c.get("modid") in mods
-        if t in ("neoforge:not", "forge:not"):
-            v = cond_ok(c.get("value"))
-            return None if v is None else not v
-        if t in ("neoforge:and", "forge:and"):
-            vs = [cond_ok(x) for x in c.get("values", [])]
-            return False if False in vs else (None if None in vs else True)
-        if t in ("neoforge:or", "forge:or"):
-            vs = [cond_ok(x) for x in c.get("values", [])]
-            return True if True in vs else (None if None in vs else False)
-        if t in ("neoforge:true",):
-            return True
-        if t in ("neoforge:false",):
-            return False
-        if t in ("neoforge:tag_empty",):
-            return None
-        return None
-
     for rid, j in recipes.items():
         if not isinstance(j, dict):
             continue
-        conds = j.get("neoforge:conditions") or j.get("conditions") or []
-        vs = [cond_ok(c) for c in conds] if isinstance(conds, list) else []
-        if False in vs or None in vs:
+        if not w.enabled(j):
             continue
         ns = rid.split(":")[0]
         fam = nsfam.get(ns, "?")

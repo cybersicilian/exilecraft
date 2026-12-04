@@ -1,0 +1,13 @@
+{
+  "entity": "alexsmobs:devils_hole_pupfish",
+  "kind": "creature",
+  "act": 1,
+  "level": 10,
+  "habitat": [
+    "#c:is_desert"
+  ],
+  "drops": "alexsmobs:entities/devils_hole_pupfish",
+  "weaknesses": [
+    "lightning"
+  ]
+}

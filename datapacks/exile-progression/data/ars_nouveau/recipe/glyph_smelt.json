@@ -1,0 +1,31 @@
+{
+  "exp": 0,
+  "inputs": [
+    {
+      "item": "ars_nouveau:fire_essence"
+    },
+    {
+      "item": "exile_core:blast_furnace"
+    },
+    {
+      "item": "exile_core:blast_furnace"
+    },
+    {
+      "item": "exile_core:blast_furnace"
+    },
+    {
+      "item": "exile_core:blast_furnace"
+    },
+    {
+      "tag": "c:rods/blaze"
+    },
+    {
+      "tag": "irons_spellbooks:fire_focus"
+    }
+  ],
+  "output": {
+    "count": 1,
+    "id": "ars_nouveau:glyph_smelt"
+  },
+  "type": "ars_nouveau:glyph"
+}

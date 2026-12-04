@@ -1,0 +1,10 @@
+{
+  "entity": "alexsmobs:farseer",
+  "kind": "monster",
+  "act": 6,
+  "level": 60,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "drops": "alexsmobs:entities/farseer"
+}

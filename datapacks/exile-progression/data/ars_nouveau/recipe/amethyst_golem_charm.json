@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ABA",
+    "BSB",
+    "ABA"
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:amethyst_block"
+    },
+    "B": {
+      "tag": "c:ingots/bronze"
+    },
+    "S": {
+      "tag": "c:gems/source"
+    }
+  },
+  "result": {
+    "id": "ars_nouveau:amethyst_golem_charm",
+    "count": 1
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "entity": "minecraft:witch",
+  "kind": "monster",
+  "act": 1,
+  "habitat": [
+    "minecraft:overworld",
+    "minecraft:swamp_hut"
+  ],
+  "drops": "minecraft:entities/witch",
+  "lore": "exile_core.bestiary.minecraft.witch.lore",
+  "behaviour": "exile_core.bestiary.minecraft.witch.behaviour"
+}

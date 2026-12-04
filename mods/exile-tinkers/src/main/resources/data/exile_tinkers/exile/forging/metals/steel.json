@@ -1,0 +1,12 @@
+{
+  "tag": "c:ingots/steel",
+  "material": "tconstruct:steel",
+  "work_temp": 950,
+  "anvil": 2,
+  "treatment": "quench",
+  "quench_in": [
+    "exile_tinkers:water",
+    "exile_tinkers:brine",
+    "exile_tinkers:oil"
+  ]
+}

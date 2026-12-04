@@ -1,0 +1,210 @@
+#!/usr/bin/env python3
+"""The pack's effective recipe world, shared by the progression checkers (check_holes.py, check_weave.py).
+
+load(idxdir) reads every jar's content index (index_jars.py), our mods' items and tags, the data pack's tags and
+recipes (disabled ones removed, replaced ones swapped in) and the ledger, and returns a World:
+  items, tags, recipes, touched (recipes the data pack adds or replaces), disabled, mods (loaded mod ids),
+  resolve(tag) -> item ids, last (id -> its winning ledger row), cut (id -> family), nsfam (namespace -> family),
+  enabled(recipe) -> True when every load condition is known to hold; possible(recipe) -> True unless one is known to fail.
+"""
+import glob, json, os, re
+from collections import defaultdict
+from types import SimpleNamespace
+import build
+
+ROOT = build.ROOT
+DP = os.path.join(ROOT, "datapacks/exile-progression/data")
+ID = re.compile(r"[a-z0-9_.-]+:[a-z0-9_/.-]+")
+
+
+def rid_from(path, base, kind):
+    rel = os.path.relpath(path, base).split(os.sep)
+    ns = rel[0]
+    k = kind.split("/")
+    return ns + ":" + "/".join(rel[1 + len(k):])[:-5]
+
+
+def load(idxdir):
+    items, tags, recipes = set(), defaultdict(set), {}
+    def walk(d):
+        for i in d.get("items", []) + d.get("blocks", []):
+            items.add(i)
+        for k in d.get("lang", {}):
+            p = k.split(".")
+            if p[0] in ("item", "block") and len(p) == 3:
+                items.add(p[1] + ":" + p[2])
+        for t, v in d.get("tags", {}).items():
+            tags[t] |= set(x if isinstance(x, str) else x.get("id", "") for x in v)
+        for r, j in d.get("recipes", {}).items():
+            recipes[r] = j
+        for sub in d.get("jarjar", {}).values():
+            walk(sub)
+    for f in glob.glob(os.path.join(idxdir, "*.json")):
+        try:
+            walk(json.load(open(f)))
+        except Exception:
+            pass
+    idx = build.load_index(idxdir)
+    for ids in idx["ids"].values():
+        items |= ids
+    # our mods: item models and tags
+    for p in glob.glob(os.path.join(ROOT, "mods/*/src/main/resources/assets/*/models/item/*.json")):
+        ns = p.split(os.sep)[-4]
+        items.add(ns + ":" + os.path.basename(p)[:-5])
+    for p in glob.glob(os.path.join(ROOT, "mods/*/src/main/resources/assets/*/blockstates/*.json")):
+        items.add(p.split(os.sep)[-3] + ":" + os.path.basename(p)[:-5])
+    for java in glob.glob(os.path.join(ROOT, "mods/*/src/main/java/**/*.java"), recursive=True):
+        txt = open(java, errors="replace").read()
+        m = re.search(r'MODID\s*=\s*"([a-z_]+)"', txt)
+        for name in re.findall(r'register(?:Simple)?(?:Item|Block)\("([a-z0-9_]+)"', txt):
+            for ns in ("exile_core", "exile_frontier", "exile_commons", "exile_tinkers", "exile_wilderness"):
+                if ns.replace("_", "-") in java:
+                    items.add(ns + ":" + name)
+    tagroots = [DP] + glob.glob(os.path.join(ROOT, "mods/*/src/main/resources/data"))
+    for base in tagroots:
+        for p in glob.glob(os.path.join(base, "*/tags/item/**/*.json"), recursive=True) + glob.glob(os.path.join(base, "*/tags/items/**/*.json"), recursive=True):
+            rel = os.path.relpath(p, base).split(os.sep)
+            t = rel[0] + ":item/" + "/".join(rel[3:])[:-5]
+            try:
+                j = json.load(open(p))
+            except Exception:
+                continue
+            vals = set(x if isinstance(x, str) else x.get("id", "") for x in j.get("values", []))
+            if j.get("replace"):
+                tags[t] = vals
+            else:
+                tags[t] |= vals
+    # data pack recipes
+    touched, disabled = {}, set()
+    for p in glob.glob(os.path.join(DP, "*/recipe/**/*.json"), recursive=True):
+        r = rid_from(p, DP, "recipe")
+        try:
+            j = json.load(open(p))
+        except Exception:
+            continue
+        conds = j.get("neoforge:conditions", [])
+        if any(c.get("type") == "neoforge:false" for c in conds if isinstance(c, dict)):
+            disabled.add(r)
+            recipes.pop(r, None)
+        else:
+            recipes[r] = j
+            touched[r] = j
+
+    def resolve(tag, seen=None):
+        seen = seen or set()
+        if tag in seen:
+            return set()
+        seen.add(tag)
+        out = set()
+        for v in tags.get(tag, ()):
+            if v.startswith("#"):
+                ns, path = v[1:].split(":", 1)
+                out |= resolve(f"{ns}:item/{path}", seen)
+            elif v in items:
+                out.add(v)
+        return out
+
+    # cut items from the ledger
+    rows, _ = build.read_rows()
+    # later rows win for the same id, as in build.py (a precise keep row after a cut glob keeps the id)
+    last = {}
+    for r in rows:
+        for i in build.expand(r["item"], idx):
+            last[i] = r
+    cut = {i: r["_family"] for i, r in last.items() if r["change"] == "cut"}
+    nsfam = {ns: f for f, nss in build.families_from_readme().items() for ns in nss}
+
+    mods = set()
+    for f in glob.glob(os.path.join(idxdir, "*.json")):
+        try:
+            d = json.load(open(f))
+        except Exception:
+            continue
+        def mw(d):
+            for m in d.get("mods", []):
+                if m.get("id"):
+                    mods.add(m["id"])
+            for sub in d.get("jarjar", {}).values():
+                mw(sub)
+        mw(d)
+    mods |= {"minecraft", "neoforge", "exile_core", "exile_frontier", "exile_commons", "exile_tinkers", "exile_wilderness"}
+
+    def cond_ok(c):
+        """True, False, or None (unknown: a mod's own condition, e.g. a Quark module flag)."""
+        if not isinstance(c, dict):
+            return None
+        t = c.get("type", "")
+        if t in ("neoforge:mod_loaded", "forge:mod_loaded"):
+            return c.get("modid") in mods
+        if t in ("neoforge:not", "forge:not"):
+            v = cond_ok(c.get("value"))
+            return None if v is None else not v
+        if t in ("neoforge:and", "forge:and"):
+            vs = [cond_ok(x) for x in c.get("values", [])]
+            return False if False in vs else (None if None in vs else True)
+        if t in ("neoforge:or", "forge:or"):
+            vs = [cond_ok(x) for x in c.get("values", [])]
+            return True if True in vs else (None if None in vs else False)
+        if t in ("neoforge:true",):
+            return True
+        if t in ("neoforge:false",):
+            return False
+        if t in ("neoforge:tag_empty",):
+            return None
+        return None
+
+
+    def enabled(j):
+        conds = j.get("neoforge:conditions") or j.get("conditions") or []
+        vs = [cond_ok(c) for c in conds] if isinstance(conds, list) else []
+        return not (False in vs or None in vs)
+
+    def possible(j):
+        """True unless a condition is known to fail: a mod's own feature flag (Copycats+, Supplementaries) counts."""
+        conds = j.get("neoforge:conditions") or j.get("conditions") or []
+        return not (isinstance(conds, list) and False in [cond_ok(c) for c in conds])
+
+    return SimpleNamespace(items=items, tags=tags, recipes=recipes, touched=touched, disabled=disabled, mods=mods,
+                           resolve=resolve, last=last, cut=cut, nsfam=nsfam, idx=idx, enabled=enabled,
+                           possible=possible)
+
+
+# Input and output keys across the pack's recipe types: vanilla, Create and most mods use the first; Ars' apparatus
+# (pedestalItems, reagent), Botania (input, catalysts), Neo Vitae (input, baseinput, addedinput), smithing (base,
+# addition, template), casting (cast) and CelesTech, whose keys are Spanish (entradas, salidas).
+OUT_KEYS = ("result", "results", "output", "outputs", "salidas", "chance_outputs")
+IN_KEYS = ("key", "ingredients", "ingredient", "inputs", "input", "entradas", "pedestalItems", "reagent", "catalysts",
+           "baseinput", "addedinput", "transformInput", "gemInput", "base", "addition", "template", "cast", "material")
+
+
+def tag_key(tag):
+    ns, path = tag.split(":", 1) if ":" in tag else ("minecraft", tag)
+    return f"{ns}:item/{path}"
+
+
+def recipe_io(j, world):
+    """(outputs, inputs) of a recipe. outputs: item ids. inputs: (label, ids), label an id or '#tag'."""
+    outs, ins = [], []
+    def rec(o, key=None):
+        if isinstance(o, dict):
+            if key in OUT_KEYS:
+                for k in ("item", "id"):
+                    if isinstance(o.get(k), str) and ID.fullmatch(o[k]):
+                        outs.append(o[k])
+            elif key is not None:
+                if isinstance(o.get("tag"), str):
+                    ins.append(("#" + o["tag"], world.resolve(tag_key(o["tag"]))))
+                for k in ("item", "id"):
+                    if isinstance(o.get(k), str) and ID.fullmatch(o[k]):
+                        ins.append((o[k], {o[k]}))
+            for k, v in o.items():
+                if k in ("neoforge:conditions", "conditions", "type"):
+                    continue
+                rec(v, k if k in OUT_KEYS + IN_KEYS else key)
+        elif isinstance(o, list):
+            for v in o:
+                rec(v, key)
+        elif isinstance(o, str) and key in ("result", "output") and ID.fullmatch(o):
+            outs.append(o)
+    rec(j)
+    return outs, ins

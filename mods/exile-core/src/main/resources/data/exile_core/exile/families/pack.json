@@ -24,6 +24,7 @@
         "sapling",
         "handcrafted",
         "macaw_furniture",
+        "roof",
         "cabinet",
         "create_window",
         "chisel_variants",
@@ -203,6 +204,7 @@
         "mossy_bricks",
         "tiles",
         "pillar",
+        "shingles",
         "chiseled",
         "stairs",
         "slab",
@@ -212,28 +214,414 @@
       ],
       "variants": {
         "andesite": {
-          "members": {}
+          "members": {
+            "raw": {
+              "item": "minecraft:andesite"
+            },
+            "cobbled": {
+              "item": "stoneworks:cobbled_andesite"
+            },
+            "polished": {
+              "item": "minecraft:polished_andesite"
+            },
+            "bricks": {
+              "item": "quark:andesite_bricks"
+            },
+            "cracked_bricks": {
+              "item": "stoneworks:cracked_andesite_bricks"
+            },
+            "mossy_bricks": {
+              "item": "stoneworks:mossy_andesite_bricks"
+            },
+            "tiles": {
+              "item": "bits_n_bobs:andesite_tiles"
+            },
+            "pillar": {
+              "item": "create:andesite_pillar"
+            },
+            "shingles": {
+              "item": "stoneworks:andesite_shingles"
+            },
+            "chiseled": {
+              "item": "stoneworks:chiseled_andesite"
+            },
+            "stairs": {
+              "item": "minecraft:andesite_stairs"
+            },
+            "slab": {
+              "item": "minecraft:andesite_slab"
+            },
+            "wall": {
+              "item": "minecraft:andesite_wall"
+            },
+            "chisel_variants": {
+              "item": "minecraft:andesite",
+              "tags": [
+                "chipped:andesite"
+              ]
+            },
+            "create_cut": {
+              "item": "create:cut_andesite"
+            }
+          }
         },
         "granite": {
-          "members": {}
+          "members": {
+            "raw": {
+              "item": "minecraft:granite"
+            },
+            "cobbled": {
+              "item": "stoneworks:cobbled_granite"
+            },
+            "polished": {
+              "item": "minecraft:polished_granite"
+            },
+            "bricks": {
+              "item": "quark:granite_bricks"
+            },
+            "cracked_bricks": {
+              "item": "stoneworks:cracked_granite_bricks"
+            },
+            "mossy_bricks": {
+              "item": "stoneworks:mossy_granite_bricks"
+            },
+            "tiles": {
+              "item": "bits_n_bobs:granite_tiles"
+            },
+            "pillar": {
+              "item": "create:granite_pillar"
+            },
+            "shingles": {
+              "item": "stoneworks:granite_shingles"
+            },
+            "chiseled": {
+              "item": "stoneworks:chiseled_granite"
+            },
+            "stairs": {
+              "item": "minecraft:granite_stairs"
+            },
+            "slab": {
+              "item": "minecraft:granite_slab"
+            },
+            "wall": {
+              "item": "minecraft:granite_wall"
+            },
+            "chisel_variants": {
+              "item": "minecraft:granite",
+              "tags": [
+                "chipped:granite"
+              ]
+            },
+            "create_cut": {
+              "item": "create:cut_granite"
+            }
+          }
         },
         "diorite": {
-          "members": {}
+          "members": {
+            "raw": {
+              "item": "minecraft:diorite"
+            },
+            "cobbled": {
+              "item": "stoneworks:cobbled_diorite"
+            },
+            "polished": {
+              "item": "minecraft:polished_diorite"
+            },
+            "bricks": {
+              "item": "quark:diorite_bricks"
+            },
+            "cracked_bricks": {
+              "item": "stoneworks:cracked_diorite_bricks"
+            },
+            "mossy_bricks": {
+              "item": "stoneworks:mossy_diorite_bricks"
+            },
+            "tiles": {
+              "item": "bits_n_bobs:diorite_tiles"
+            },
+            "pillar": {
+              "item": "create:diorite_pillar"
+            },
+            "shingles": {
+              "item": "stoneworks:diorite_shingles"
+            },
+            "chiseled": {
+              "item": "stoneworks:chiseled_diorite"
+            },
+            "stairs": {
+              "item": "minecraft:diorite_stairs"
+            },
+            "slab": {
+              "item": "minecraft:diorite_slab"
+            },
+            "wall": {
+              "item": "minecraft:diorite_wall"
+            },
+            "chisel_variants": {
+              "item": "minecraft:diorite",
+              "tags": [
+                "chipped:diorite"
+              ]
+            },
+            "create_cut": {
+              "item": "create:cut_diorite"
+            }
+          }
         },
         "tuff": {
-          "members": {}
+          "members": {
+            "raw": {
+              "item": "minecraft:tuff"
+            },
+            "cobbled": {
+              "item": "stoneworks:cobbled_tuff"
+            },
+            "polished": {
+              "item": "minecraft:polished_tuff"
+            },
+            "bricks": {
+              "item": "minecraft:tuff_bricks"
+            },
+            "cracked_bricks": {
+              "item": "stoneworks:cracked_tuff_bricks"
+            },
+            "mossy_bricks": {
+              "item": "stoneworks:mossy_tuff_bricks"
+            },
+            "tiles": {
+              "item": "bits_n_bobs:tuff_tiles"
+            },
+            "pillar": {
+              "item": "create:tuff_pillar"
+            },
+            "shingles": {
+              "item": "stoneworks:tuff_shingles"
+            },
+            "chiseled": {
+              "item": "minecraft:chiseled_tuff"
+            },
+            "stairs": {
+              "item": "minecraft:tuff_stairs"
+            },
+            "slab": {
+              "item": "minecraft:tuff_slab"
+            },
+            "wall": {
+              "item": "minecraft:tuff_wall"
+            },
+            "chisel_variants": {
+              "item": "minecraft:tuff",
+              "tags": [
+                "chipped:tuff"
+              ]
+            },
+            "create_cut": {
+              "item": "create:cut_tuff"
+            }
+          }
         },
         "calcite": {
-          "members": {}
+          "members": {
+            "raw": {
+              "item": "minecraft:calcite"
+            },
+            "cobbled": {
+              "item": "stoneworks:cobbled_calcite"
+            },
+            "polished": {
+              "item": "quark:polished_calcite"
+            },
+            "bricks": {
+              "item": "quark:calcite_bricks"
+            },
+            "cracked_bricks": {
+              "item": "stoneworks:cracked_calcite_bricks"
+            },
+            "mossy_bricks": {
+              "item": "stoneworks:mossy_calcite_bricks"
+            },
+            "tiles": {
+              "item": "bits_n_bobs:calcite_tiles"
+            },
+            "pillar": {
+              "item": "create:calcite_pillar"
+            },
+            "shingles": {
+              "item": "stoneworks:calcite_shingles"
+            },
+            "chiseled": {
+              "item": "stoneworks:chiseled_calcite"
+            },
+            "stairs": {
+              "item": "stoneworks:cobbled_calcite_stairs"
+            },
+            "slab": {
+              "item": "stoneworks:cobbled_calcite_slab"
+            },
+            "wall": {
+              "item": "stoneworks:cobbled_calcite_wall"
+            },
+            "chisel_variants": {
+              "item": "minecraft:calcite",
+              "tags": [
+                "chipped:calcite"
+              ]
+            },
+            "create_cut": {
+              "item": "create:cut_calcite"
+            }
+          }
         },
         "deepslate": {
-          "members": {}
+          "members": {
+            "raw": {
+              "item": "minecraft:deepslate"
+            },
+            "cobbled": {
+              "item": "minecraft:cobbled_deepslate"
+            },
+            "polished": {
+              "item": "minecraft:polished_deepslate"
+            },
+            "bricks": {
+              "item": "minecraft:deepslate_bricks"
+            },
+            "cracked_bricks": {
+              "item": "minecraft:cracked_deepslate_bricks"
+            },
+            "mossy_bricks": {
+              "item": "stoneworks:mossy_deepslate_bricks"
+            },
+            "tiles": {
+              "item": "minecraft:deepslate_tiles"
+            },
+            "pillar": {
+              "item": "create:deepslate_pillar"
+            },
+            "shingles": {
+              "item": "stoneworks:deepslate_shingles"
+            },
+            "chiseled": {
+              "item": "minecraft:chiseled_deepslate"
+            },
+            "stairs": {
+              "item": "minecraft:cobbled_deepslate_stairs"
+            },
+            "slab": {
+              "item": "minecraft:cobbled_deepslate_slab"
+            },
+            "wall": {
+              "item": "minecraft:cobbled_deepslate_wall"
+            },
+            "chisel_variants": {
+              "item": "minecraft:deepslate",
+              "tags": [
+                "chipped:deepslate"
+              ]
+            },
+            "create_cut": {
+              "item": "create:cut_deepslate"
+            }
+          }
         },
         "basalt": {
-          "members": {}
+          "members": {
+            "raw": {
+              "item": "minecraft:basalt"
+            },
+            "cobbled": {
+              "item": "stoneworks:cobbled_basalt"
+            },
+            "polished": {
+              "item": "minecraft:polished_basalt"
+            },
+            "bricks": {
+              "item": "stoneworks:basalt_bricks"
+            },
+            "cracked_bricks": {
+              "item": "stoneworks:cracked_basalt_bricks"
+            },
+            "mossy_bricks": {
+              "item": "stoneworks:mossy_basalt_bricks"
+            },
+            "tiles": {
+              "item": "stoneworks:basalt_tiles"
+            },
+            "pillar": {
+              "item": "chipped:basalt_pillar"
+            },
+            "shingles": {
+              "item": "stoneworks:basalt_shingles"
+            },
+            "chiseled": {
+              "item": "stoneworks:chiseled_basalt"
+            },
+            "stairs": {
+              "item": "stoneworks:cobbled_basalt_stairs"
+            },
+            "slab": {
+              "item": "stoneworks:cobbled_basalt_slab"
+            },
+            "wall": {
+              "item": "stoneworks:cobbled_basalt_wall"
+            },
+            "chisel_variants": {
+              "item": "minecraft:basalt",
+              "tags": [
+                "chipped:basalt"
+              ]
+            }
+          }
         },
         "blackstone": {
-          "members": {}
+          "members": {
+            "raw": {
+              "item": "minecraft:blackstone"
+            },
+            "cobbled": {
+              "item": "stoneworks:cobbled_blackstone"
+            },
+            "polished": {
+              "item": "minecraft:polished_blackstone"
+            },
+            "bricks": {
+              "item": "minecraft:polished_blackstone_bricks"
+            },
+            "cracked_bricks": {
+              "item": "minecraft:cracked_polished_blackstone_bricks"
+            },
+            "mossy_bricks": {
+              "item": "stoneworks:mossy_blackstone_bricks"
+            },
+            "tiles": {
+              "item": "supplementaries:blackstone_tile"
+            },
+            "pillar": {
+              "item": "chipped:blackstone_pillar"
+            },
+            "shingles": {
+              "item": "stoneworks:blackstone_shingles"
+            },
+            "chiseled": {
+              "item": "minecraft:chiseled_polished_blackstone"
+            },
+            "stairs": {
+              "item": "minecraft:blackstone_stairs"
+            },
+            "slab": {
+              "item": "minecraft:blackstone_slab"
+            },
+            "wall": {
+              "item": "minecraft:blackstone_wall"
+            },
+            "chisel_variants": {
+              "item": "minecraft:blackstone",
+              "tags": [
+                "chipped:blackstone"
+              ]
+            }
+          }
         }
       }
     },

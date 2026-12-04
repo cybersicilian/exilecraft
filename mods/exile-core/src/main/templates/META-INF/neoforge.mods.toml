@@ -34,5 +34,17 @@ ${mod_name}, made in Modlab.
     ordering="NONE"
     side="BOTH"
 
+# Exile Core carries Mystical Agriculture's retexture, names and item text (assets/mysticalagriculture/, #332).
+# Loading after it puts our resources above its own.
+[[dependencies.${mod_id}]]
+    modId="mysticalagriculture"
+    type="optional"
+    versionRange="[8.0,)"
+    ordering="AFTER"
+    side="BOTH"
+
 [[mixins]]
     config="exile_core.mixins.json"
+
+[[mixins]]
+    config="exile_core.compat.mixins.json"

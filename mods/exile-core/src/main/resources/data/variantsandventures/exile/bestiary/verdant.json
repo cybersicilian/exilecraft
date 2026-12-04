@@ -1,0 +1,14 @@
+{
+  "entity": "variantsandventures:verdant",
+  "kind": "monster",
+  "act": 1,
+  "level": 10,
+  "habitat": [
+    "#c:is_jungle"
+  ],
+  "drops": "variantsandventures:entities/verdant",
+  "weaknesses": [
+    "blunt",
+    "fire"
+  ]
+}

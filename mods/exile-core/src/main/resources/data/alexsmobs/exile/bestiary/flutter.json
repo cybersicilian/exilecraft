@@ -1,0 +1,13 @@
+{
+  "entity": "alexsmobs:flutter",
+  "kind": "creature",
+  "act": 3,
+  "level": 30,
+  "habitat": [
+    "minecraft:lush_caves"
+  ],
+  "drops": "alexsmobs:entities/flutter",
+  "weaknesses": [
+    "blunt"
+  ]
+}

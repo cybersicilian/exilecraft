@@ -6288,7 +6288,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 5,
-      "station": "minecraft:furnace"
+      "station": "exile_core:blast_furnace"
     },
     {
       "id": "create:zinc_nugget",

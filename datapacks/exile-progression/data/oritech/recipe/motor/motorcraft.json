@@ -1,0 +1,24 @@
+{
+  "category": "misc",
+  "key": {
+    "c": {
+      "item": "oritech:magnetic_coil"
+    },
+    "w": {
+      "tag": "c:ingots/steel"
+    },
+    "p": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "pattern": [
+    " p ",
+    "wcw",
+    "wcw"
+  ],
+  "result": {
+    "count": 1,
+    "id": "oritech:motor"
+  },
+  "type": "minecraft:crafting_shaped"
+}

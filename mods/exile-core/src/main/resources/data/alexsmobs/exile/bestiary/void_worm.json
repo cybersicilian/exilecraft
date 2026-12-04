@@ -1,0 +1,16 @@
+{
+  "entity": "alexsmobs:void_worm",
+  "kind": "boss",
+  "act": 8,
+  "level": 80,
+  "habitat": [
+    "minecraft:the_end"
+  ],
+  "drops": "alexsmobs:entities/void_worm",
+  "weaknesses": [
+    "blades"
+  ],
+  "resistances": [
+    "ranged"
+  ]
+}

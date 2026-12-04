@@ -369,3 +369,26 @@ their rows.
 7. **Stronghold loot act.**
    - Options: Act 4, when eyes of ender open; or Act 7, when the End path opens.
    - Applied: Act 4, since strongholds are found by accident early.
+
+## Redstone runs on electricity (Ian, 2026-11-29; #405)
+
+Redstone blocks are removed or run on electricity, and the Block of Redstone is a single-use, decaying battery.
+
+- **Switches pass on only the power they are given** (Exile Core `power/`, `SignalNeedsPowerMixin`). A block in
+  `#exile_core:needs_power` (levers, buttons, plates, tripwire hooks, daylight detectors, sculk sensors, target,
+  torches, observer, trapped chest, lectern, detector rail, lightning rod, jukebox; Create's analog lever, contacts,
+  stockpile switch, smart and track observers) emits nothing unless a charged cell or a block holding FE touches it.
+  Carriers (`#exile_core:carries_power`: dust, repeater, comparator, Create's links, pulse blocks and latches) pass a
+  signal on unchanged. Every actuator downstream therefore runs on electricity without per-block changes. The game
+  writes `logs/exile-power.tsv` (every signal source and its class; `unsorted` ones still emit unpowered: tag them).
+- **The Block of Redstone is a single-use cell** (`PoweredBlockMixin`). Its `power` state (15 down to 0) is its
+  signal; each unit decays on random ticks like an atom, so the charge has a half-life (`exile_core-power.toml`,
+  default 3 game days; a full cell lasts about 4.8 half-lives; `libs/exile-rules` `power/Decay`). It never recharges,
+  `minecraft:redstone` (block to dust) is off, and a mined cell keeps its charge (Core's loot table, `copy_state`).
+  Mildly radioactive: Hunger and Weakness I within 2 blocks of a charged cell.
+- **Cut for the Create (or Advanced Electricity) machine:** piston and sticky piston (mechanical pistons), dispenser
+  (deployer), dropper (andesite funnel), observer (smart observer, whose recipe now takes redstone dust), redstone lamp
+  and the eight copper bulbs (Advanced Electricity lamps on FE). Recipes that used them take the Create part (a lamp
+  becomes glowstone); Tinkers' melting lists drop them. All 78 recipe files come from
+  `tools/progression/generators/vanilla/redstone_electric.py --index DIR` (idempotent; `--check`).
+- Rotation to FE and back stays Crafts & Additions' alternator and electric motor (Ian: no per-machine electric input).

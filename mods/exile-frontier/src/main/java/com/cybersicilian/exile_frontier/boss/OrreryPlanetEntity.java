@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss;
 
+import com.cybersicilian.exile_core.world.weather.Sky;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.DamageTypeTags;
@@ -81,7 +82,7 @@ public class OrreryPlanetEntity extends Monster {
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
-        if (tickCount > LIFETIME || !level().isThundering()) {
+        if (tickCount > LIFETIME || !Sky.thunderingAt(level(), blockPosition())) {
             discard();
             return;
         }

@@ -1,0 +1,8 @@
+{
+  "_comment": "Act 0 thinning (docs/progression/vanilla-rework.md section 6, #415): glass is stained in a Create mixer.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:false"
+    }
+  ]
+}

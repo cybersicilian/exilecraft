@@ -1,0 +1,70 @@
+{
+  "family": "ars",
+  "about": "Ars Nouveau's job in the Resonant Art (magic-roots.md) is composed utility: forms, effects and augments combined in a spell book to shape the world, plus the Source jar, the enchanting apparatus (the one assembly station) and the ritual brazier (the one ritual system). Fighting is Iron's, single-item infusion is Botania's pool.",
+  "mods": {
+    "ars_nouveau": {
+      "name": "Ars Nouveau",
+      "subsystems": {
+        "glyphs": {"name": "Glyph spellcraft: spell books, the scribe's table, turrets and runes", "pillar": "magic", "act": 3,
+          "role": "Composed utility magic: glyphs learned at the scribe's table are combined in a novice, apprentice or archmage book (Acts 3, 5, 8) to break, place, harvest, grow, light, blink and leap; turrets and runes cast the same spells in the world. No damage glyphs: fighting is Iron's.",
+          "leaf": "Spells the player casts: a verb, not a resource.",
+          "takes": [
+            {"from": "ars_nouveau:source", "via": "part", "what": "source gems in the books, the scribe's table, turrets and runes"},
+            {"from": "ars_nouveau:archwood", "via": "part", "what": "archwood in the scribe's table; magebloom fiber in parchment"},
+            {"from": "ars_nouveau:wilden", "via": "drop", "what": "wilden wings, horns and spikes in the Leap and other glyph recipes"},
+            {"from": "irons_spellbooks:spells", "via": "gate", "what": "a glyph with a school takes that school's irons_spellbooks:<school>_focus reagent, so it opens with the school"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Arcana 15 (Act 3) for the novice book and scribe's table"},
+            {"from": "exile_core:stations", "via": "gate", "what": "books at the Arcana bench, the scribe's table at the carpentry bench"},
+            {"from": "create:contraptions", "via": "part", "what": "glyphs are built from Create parts: mechanical piston (Gust), deployer (Place Block), funnel (Toss), content observer (item detector)", "items": ["create:deployer", "ars_nouveau:glyph_place_block"]}
+          ]},
+        "source": {"name": "Source gems, Source jars and sourcestone", "pillar": "magic", "act": 3,
+          "role": "Ars' vessel for Resonance and its charged gem: the source gem (Resonium infused in the mana pool) is the part every Ars block is built on; jars hold Source but nothing fills them until the Resonance Bridge's fluid face (#384).",
+          "takes": [
+            {"from": "botania:infusion", "via": "gate", "what": "the source gem is #c:dusts/resonium infused in the mana pool (5,000 mana)"},
+            {"from": "chemlib:elements", "via": "material", "what": "#c:dusts/resonium (Core salts, amethyst stand-in today)"},
+            {"from": "ars_nouveau:archwood", "via": "part", "what": "archwood slabs in the Source jar"},
+            {"from": "ars_nouveau:workers", "via": "drop", "what": "amethyst the golem harvests, the Resonium stand-in until Core's salts exist"}
+          ]},
+        "apparatus": {"name": "The enchanting apparatus", "pillar": "magic", "act": 4,
+          "role": "The pack's one assembly station: a reagent on the core with up to eight pedestal items around it; Botania's runes, terrasteel and elven materials and Neo Vitae's sigils, keys and altar capstones are built here.",
+          "takes": [
+            {"from": "ars_nouveau:source", "via": "part", "what": "sourcestone and source gems in the apparatus, arcane core and pedestals"},
+            {"from": "tfmg:industry", "via": "material", "what": "a #c:ingots/steel ingot (Act 4) in the apparatus"},
+            {"from": "exile_core:stations", "via": "gate", "what": "made at the Arcana bench (Arcana 22)"}
+          ]},
+        "rituals": {"name": "Ritual brazier and tablets", "pillar": "magic", "act": 5,
+          "role": "The one ritual system: tablets burned at the brazier change the world around it (weather, day and night, flowering, scrying ore, sanctuary, awakening); the infinite rituals wait for Act 7.",
+          "takes": [
+            {"from": "ars_nouveau:source", "via": "part", "what": "a source block and pedestal in the brazier"},
+            {"from": "chemlib:elements", "via": "material", "what": "three #c:ingots/cobalt in the brazier (Act 5)"},
+            {"from": "ars_nouveau:wilden", "via": "drop", "what": "a spike, horn and wing to summon the Wilden Chimera"},
+            {"from": "ae2:network", "via": "gate", "what": "certus quartz holds the six infinite ritual tablets and the containment jar at Act 7"},
+            {"from": "exile_core:stations", "via": "gate", "what": "the brazier is made at the Arcana bench"}
+          ]},
+        "wilden": {"name": "Wilden dens and the Wilden Chimera", "pillar": "fight", "act": 3,
+          "role": "Ars' Act 3 hunting ground: hunters, stalkers and defenders in the wilden dens drop horn, wing and spike, and three of them at the brazier summon the Act 5 Chimera (gold coins, a disc, the wilden tribute for the archmage book).",
+          "takes": [
+            {"from": "terralith:biomes", "via": "place", "what": "wilden dens in Act 3 land"},
+            {"from": "ars_nouveau:rituals", "via": "gate", "what": "the ritual of wilden summon calls the Chimera"}
+          ]},
+        "archwood": {"name": "Archwood forest, sourceberries and magebloom", "pillar": "explore", "act": 0,
+          "role": "Ars' living forest: archwood is a full wood set (Every Compat completes it), its fruit pods are ritual reagents and dyes, sourceberries are food, and a sourceberry infused in the pool becomes magebloom, the fiber of parchment and weaves.",
+          "takes": [
+            {"from": "terralith:biomes", "via": "place", "what": "the archwood forest (TerraBlender region) and archwood in mixed forests"},
+            {"from": "botania:infusion", "via": "gate", "what": "magebloom seeds are a sourceberry infused in the mana pool (2,000 mana)"}
+          ]},
+        "workers": {"name": "Amethyst golem and Drygmy", "pillar": "magic", "act": 3,
+          "role": "The two workers no machine replaces yet: the amethyst golem harvests amethyst clusters from Act 3, and the Drygmy yields mob drops without a kill from Act 7 (an infinite source).",
+          "takes": [
+            {"from": "ars_nouveau:source", "via": "part", "what": "a source gem in the golem charm; source gems in the drygmy charm"},
+            {"from": "ars_nouveau:apparatus", "via": "gate", "what": "the drygmy charm is built on the apparatus"},
+            {"from": "ae2:network", "via": "gate", "what": "certus quartz holds the drygmy charm at Act 7"}
+          ]}
+      }
+    }
+  },
+  "excluded": {
+    "nuggets": "Library bundled in the Ars jar; registers no content.",
+    "infiniverse": "Dimension library bundled in the Ars jar; registers no content (the planarium that used it is cut)."
+  }
+}

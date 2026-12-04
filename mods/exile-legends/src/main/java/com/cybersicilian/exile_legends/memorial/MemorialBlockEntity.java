@@ -22,6 +22,8 @@ public class MemorialBlockEntity extends BlockEntity implements KeepsState {
     private String text = "";
     private String carver = "";
     private long shown;
+    /** The line the chisel is showing, scratched faintly on the face until it is carved (sent to clients, not saved). */
+    private String preview = "";
 
     public MemorialBlockEntity(BlockPos pos, BlockState state) {
         super(MemorialInit.MEMORIAL_ENTITY.get(), pos, state);
@@ -51,6 +53,17 @@ public class MemorialBlockEntity extends BlockEntity implements KeepsState {
         shown = id;
     }
 
+    public String preview() {
+        return preview;
+    }
+
+    /** Shows a line faintly on the face (the chisel's choice), for everyone looking. */
+    public void preview(long id, String line) {
+        shown = id;
+        preview = line == null ? "" : line;
+        if (level != null && !level.isClientSide) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+    }
+
     /** Carves it for good. */
     public void carve(long id, String line, String by) {
         if (carved()) return;
@@ -58,6 +71,7 @@ public class MemorialBlockEntity extends BlockEntity implements KeepsState {
         text = line;
         carver = by;
         shown = 0;
+        preview = "";
         setChanged();
         if (level != null && !level.isClientSide) {
             BlockState state = getBlockState();
@@ -87,6 +101,7 @@ public class MemorialBlockEntity extends BlockEntity implements KeepsState {
         entryId = tag.getLong("Entry");
         text = tag.getString("Text");
         carver = tag.getString("Carver");
+        preview = tag.getString("Preview");
     }
 
     /** A broken carved memorial keeps its carving on the item (the loot table copies it). */
@@ -112,6 +127,7 @@ public class MemorialBlockEntity extends BlockEntity implements KeepsState {
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
         CompoundTag tag = new CompoundTag();
         write(tag);
+        if (!preview.isEmpty()) tag.putString("Preview", preview);
         return tag;
     }
 

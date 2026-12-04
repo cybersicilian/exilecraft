@@ -17,11 +17,39 @@
     "storage.BarrelItemsOnlyMixin",
     "storage.ShulkerBoxItemsOnlyMixin",
     "CraftingMenuStationMixin",
-    "MerchantPurseMixin"
+    "MerchantPurseMixin",
+    "MerchantCounterMixin",
+    "AmmoPickupMixin",
+    "guns.IronsArmsBulletSlotMixin",
+    "guns.NtglBulletSlotMixin",
+    "power.PoweredBlockMixin",
+    "power.SignalNeedsPowerMixin",
+    "vanity.InventoryMenuVanityMixin",
+    "vanity.SlotAccessor",
+    "stack.ItemStackCountMixin",
+    "stack.StackComponentCodecMixin",
+    "stack.ContainerStackMixin",
+    "stack.ItemEntityStackMixin",
+    "stack.ItemHandlerStackMixin",
+    "StaminaSprintMixin",
+    "elytra.LivingEntityBackFlightMixin",
+    "elytra.PlayerBackFlightMixin",
+    "elytra.ArmorSlotElytraMixin",
+    "elytra.ElytraItemBackWearMixin",
+    "SlotPositionAccess",
+    "RetiredFurnaceMixin"
   ],
   "client": [
+    "ActionBarMixin",
     "CampfireFlamesMixin",
-    "CampfireSmokeMixin"
+    "CampfireSmokeMixin",
+    "SwingStartMixin",
+    "KillCamCameraMixin",
+    "vanity.ArmorLayerVanityMixin",
+    "vanity.HeadLayerVanityMixin",
+    "vanity.CapeLayerCloakMixin",
+    "vanity.CreativeVanityMixin",
+    "elytra.LocalPlayerBackFlightMixin"
   ],
   "injectors": {
     "defaultRequire": 1

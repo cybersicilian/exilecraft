@@ -1,6 +1,6 @@
 # Decor family
 
-Mods: Handcrafted, Macaw's Furniture, Chipped, Chisels & Bits, FramedBlocks, Create: Copycats+, Every Compat, Create Deco,
+Mods: Handcrafted, Macaw's Furniture, Macaw's Roofs, Stoneworks, Chipped, Chisels & Bits, FramedBlocks, Create: Copycats+, Every Compat, Create Deco,
 Design n' Decor, Dreams & Desires, Create: Framed, Create: Interiors, Create: Wooden Sails, Create: Harmonics, Bits 'n' Bobs.
 Ledger: `docs/progression/ledger/decor.csv` (548 rows, every id of the 15 mods covered: 10,536 ids). Generator:
 `tools/progression/generators/decor/gen_decor.py` (with its helpers `ix.py`, `ingr.py`) wrote the rows, data pack
@@ -113,6 +113,39 @@ configs, and Exile Core's furniture table against every kept furniture piece.
    can still be crafted if a player knows the shape, though EMI hides them. Why: rule 1. Where: Core's crafting
    hook. It should refuse any result in `#c:hidden_from_recipe_viewers` unless a row allows it. Done when crafting
    `mcwfurnitures:oak_chair` gives nothing and Every Compat still boots without template errors.
+
+## Roofing and stone pass (#320)
+
+Macaw's Roofs and Stoneworks joined on 2026-11-29 (Ian approved the bundle; the Diagonal Fences, Walls and Windows came
+in the same wave). Generator: `tools/progression/generators/decor/gen_roofing_stone.py --index DIR`, which rewrites its
+own ledger rows (notes start `#320`), recipe switch-offs, Chipped groups and the stone family's members, then
+`tools/progression/build.py`. Both mods are fully covered (607 and 572 ids).
+
+- **Roofs.** Every Macaw's roof shape (roof, steep, lower, upper, top, attic) for the vanilla woods (carpentry bench,
+  Act 0; crimson and warped Act 4), 15 stones and bricks (masonry table, by the stone's act), terracotta, concrete and
+  sod; striped awnings from carpets; rain gutters from iron nuggets (Act 1); the roofing hammer (Act 1). Every Compat's
+  Macaw's Roofs module registers 252 roofs (14 shapes for each of 18 modded woods, redwood included), so our woods are
+  covered without new art. Thatch roofs take `#c:thatch` (a new tag holding Quark's thatch) instead of a hay bale: one
+  thatch. Quark's thatch module is on (its default).
+- **Stoneworks.** Cobbled, bricks, cracked and mossy bricks, tiles, pillars, shingles, pavers and plates, with stairs,
+  slabs and walls, for 17 stones, all stonecut from the raw stone (acts: overworld stones 0, prismarine 3, Nether 4,
+  End 8). The rule, as in wave 3, is one block per job, judged by English name:
+  - a block already in the pack stays and Stoneworks' copy is hidden, its recipes off (71 ids): Quark's andesite,
+    calcite, diorite, granite, netherrack, sandstone and red sandstone brick sets and polished calcite; Create's six
+    pillars; Bits 'n' Bobs' andesite, calcite, diorite, granite and tuff tiles; Supplementaries' stone and blackstone
+    tiles; vanilla prismarine bricks; Iron's nether brick pillar; Chipped's stone and blackstone pillars (D&D's merged
+    into them);
+  - Chipped's bench copy of a Stoneworks block is hidden (36 ids: cobbled stones, cracked bricks, some pillars and
+    polished stones) and leaves its group; no block drops were redirected, because a hidden Chipped copy can only come
+    from the bench;
+  - every kept Stoneworks full block joins its stone's Chipped group (18 groups, four of them new overrides:
+    dark prismarine, nether bricks, purpur and quartz).
+- **Families.** The stone family gains a shingles member and the wood family a roof member. All eight stone variants
+  are filled; what is left is Create's cut form for basalt and blackstone (Create makes none). Redwood's roof is left
+  unlisted until the Every Compat id is confirmed in game (expected `everycomp:mcr/exile_wilderness/redwood_roof`).
+- **Shelter (#168).** `CampWeather.openSky` adds vanilla's rain rule (no motion-blocking block overhead) to the sky
+  check, so a campfire, drying rack, salt pan or bow drill under any roof, thatch or shingles is covered. The pit kiln
+  already used `isRainingAt`, which has that rule.
 
 ## Wave 3
 

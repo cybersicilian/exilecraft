@@ -5,10 +5,10 @@
       "tag": "c:ingots/platinum"
     },
     "C": {
-      "item": "minecraft:crafting_table"
+      "item": "ae2:engineering_processor"
     },
     "I": {
-      "item": "minecraft:piston"
+      "item": "oritech:motor"
     },
     "P": {
       "tag": "c:plates/steel"

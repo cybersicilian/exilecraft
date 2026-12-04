@@ -1,0 +1,24 @@
+{
+  "category": "equipment",
+  "key": {
+    "E": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "Y": {
+      "item": "minecraft:ender_eye"
+    }
+  },
+  "pattern": [
+    " I ",
+    "IYI",
+    "IEI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "botania:the_spectator"
+  },
+  "type": "minecraft:crafting_shaped"
+}

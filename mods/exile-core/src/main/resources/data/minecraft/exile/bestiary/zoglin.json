@@ -1,0 +1,14 @@
+{
+  "entity": "minecraft:zoglin",
+  "kind": "monster",
+  "act": 4,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "drops": "minecraft:entities/zoglin",
+  "resistances": [
+    "fire"
+  ],
+  "lore": "exile_core.bestiary.minecraft.zoglin.lore",
+  "behaviour": "exile_core.bestiary.minecraft.zoglin.behaviour"
+}

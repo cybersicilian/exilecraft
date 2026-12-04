@@ -1,0 +1,103 @@
+package com.cybersicilian.exile_core.skills;
+
+import com.cybersicilian.exile.rules.FishingRules;
+import com.cybersicilian.exile.rules.FishingRules.Water;
+import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.data.ExileXp;
+import java.util.ArrayList;
+import java.util.EnumMap;
+import java.util.List;
+import java.util.Map;
+import java.util.function.BiPredicate;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.InterModComms;
+import net.neoforged.fml.ModList;
+import net.neoforged.fml.event.lifecycle.InterModEnqueueEvent;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.player.ItemFishedEvent;
+
+/**
+ * The Fishing skill on the pack's fishing engine, Tide (#322; rules in {@link FishingRules}). Every catch, from any
+ * rod, trains Fishing through {@link ExileXp}: fish pay by the water they come from (a species' first catch pays five
+ * times), crates and other items a flat amount. Which water a fish is from is the item tag
+ * {@code exile_core:fishing/<water>}; untagged fish are river fish.
+ *
+ * <p>When Tide is loaded, its catch gates (the pack's Tide fork, {@code com.li64.tide.compat.CatchGates}) get two
+ * predicates over InterModComms: a fish from a water the angler has not opened never bites, and a hook cast into lava
+ * or the void before then works like a plain hook. Only JDK and Minecraft types cross, so neither mod compiles against
+ * the other.
+ */
+public final class Fishing {
+    public static final String TIDE = "tide";
+    private static final Map<Water, TagKey<Item>> TAGS = new EnumMap<>(Water.class);
+    /** Loot crates pulled up on the line (Tide's crates, by tag). */
+    public static final TagKey<Item> CRATES = tag("crates");
+
+    static {
+        for (Water w : Water.values()) if (w != Water.RIVER) TAGS.put(w, tag(w.id()));
+    }
+
+    private Fishing() {}
+
+    private static TagKey<Item> tag(String path) {
+        return TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "fishing/" + path));
+    }
+
+    /** Called once from Exile Core's constructor. */
+    public static void init(IEventBus modBus) {
+        NeoForge.EVENT_BUS.addListener(Fishing::onFished);
+        if (ModList.get().isLoaded(TIDE)) modBus.addListener(Fishing::sendGates);
+    }
+
+    /** The water a fish comes from: the hardest of its tags. */
+    public static Water waterOf(Holder<Item> fish) {
+        List<Water> tagged = new ArrayList<>(1);
+        TAGS.forEach((water, tag) -> { if (fish.is(tag)) tagged.add(water); });
+        return FishingRules.hardest(tagged);
+    }
+
+    /** Whether this angler's Fishing level (and perks) have opened {@code water}. */
+    public static boolean mayFish(ServerPlayer player, Water water) {
+        return FishingRules.mayFish(water, ExileSkills.level(player, Skill.FISHING), id -> ExileSkills.has(player, id));
+    }
+
+    /** What one item on the hook is: a crate, a fish (tagged with a water, or {@code #minecraft:fishes}), or other. */
+    public static FishingRules.Catch kindOf(ItemStack stack) {
+        if (stack.is(CRATES)) return FishingRules.Catch.CRATE;
+        if (stack.is(ItemTags.FISHES) || waterOf(stack.getItemHolder()) != Water.RIVER) return FishingRules.Catch.FISH;
+        return FishingRules.Catch.OTHER;
+    }
+
+    static void onFished(ItemFishedEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        for (ItemStack stack : event.getDrops()) {
+            if (stack.isEmpty()) continue;
+            FishingRules.Catch kind = kindOf(stack);
+            double xp = FishingRules.xp(kind, waterOf(stack.getItemHolder()));
+            if (FishingRules.isSpecies(kind)) {
+                ExileXp.awardFirst(player, Skill.FISHING, xp, "catch:" + BuiltInRegistries.ITEM.getKey(stack.getItem()));
+            } else {
+                ExileXp.award(player, Skill.FISHING, xp);
+            }
+        }
+    }
+
+    private static void sendGates(InterModEnqueueEvent event) {
+        BiPredicate<Player, Item> fish = (p, item) -> !(p instanceof ServerPlayer sp) || mayFish(sp, waterOf(item.builtInRegistryHolder()));
+        BiPredicate<Player, ResourceLocation> medium = (p, id) -> !(p instanceof ServerPlayer sp) || mayFish(sp, FishingRules.forMedium(id.getPath()));
+        InterModComms.sendTo(TIDE, "fish_gate", () -> fish);
+        InterModComms.sendTo(TIDE, "medium_gate", () -> medium);
+        ExileCore.LOGGER.info("Exile Core: Fishing gates sent to Tide");
+    }
+}

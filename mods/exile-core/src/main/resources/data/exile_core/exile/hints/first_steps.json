@@ -42,6 +42,12 @@
     "text": "exile_core.hint.first_bark_strip",
     "delay": 10
   },
+  "first_raw_hide": {
+    "trigger": "pickup",
+    "match": "exile_core:raw_hide",
+    "text": "exile_core.hint.first_raw_hide",
+    "delay": 10
+  },
   "first_rawhide": {
     "trigger": "pickup",
     "match": "exile_tinkers:rawhide_strip",

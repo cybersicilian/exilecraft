@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/template_anvil",
+  "textures": {
+    "particle": "exile_tinkers:block/steel_anvil",
+    "body": "exile_tinkers:block/steel_anvil",
+    "top": "exile_tinkers:block/steel_anvil_top"
+  }
+}

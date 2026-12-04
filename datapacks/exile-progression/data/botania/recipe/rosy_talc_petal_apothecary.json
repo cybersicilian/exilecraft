@@ -1,0 +1,25 @@
+{
+  "category": "misc",
+  "group": "botania:metamorphic_apothecary",
+  "key": {
+    "C": {
+      "item": "botania:cobbled_rosy_talc"
+    },
+    "P": {
+      "tag": "botania:petals"
+    },
+    "R": {
+      "tag": "c:dusts/resonium"
+    }
+  },
+  "pattern": [
+    "CPC",
+    " R ",
+    "CCC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "botania:rosy_talc_petal_apothecary"
+  },
+  "type": "minecraft:crafting_shaped"
+}

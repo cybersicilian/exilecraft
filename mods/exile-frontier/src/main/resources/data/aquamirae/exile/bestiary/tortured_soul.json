@@ -1,0 +1,17 @@
+{
+  "entity": "aquamirae:tortured_soul",
+  "kind": "monster",
+  "act": 4,
+  "level": 32,
+  "habitat": [
+    "aquamirae:pirate_shelter"
+  ],
+  "weaknesses": [
+    "fire"
+  ],
+  "resistances": [
+    "cold"
+  ],
+  "lore": "exile_frontier.bestiary.aquamirae.tortured_soul.lore",
+  "behaviour": "exile_frontier.bestiary.aquamirae.tortured_soul.behaviour"
+}

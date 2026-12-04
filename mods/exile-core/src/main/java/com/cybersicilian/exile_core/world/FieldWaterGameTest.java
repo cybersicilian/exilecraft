@@ -1,0 +1,112 @@
+package com.cybersicilian.exile_core.world;
+
+import com.cybersicilian.exile.rules.Irrigation;
+import com.cybersicilian.exile_core.ExileCore;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.commands.FillBiomeCommand;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.FarmBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.common.CommonHooks;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/**
+ * Headless checks for dry fields (#475). Each test paints its plot's biome, runs synchronously through the real
+ * crop-growth hooks ({@code CommonHooks.canCropGrow} and {@code fireCropGrowPost}, as vanilla's crops call them),
+ * and paints the old biome back before it ends, so no other test sees the desert.
+ */
+@GameTestHolder(ExileCore.MODID)
+@PrefixGameTestTemplate(false)
+public final class FieldWaterGameTest {
+    private static final BlockPos SOIL = new BlockPos(0, 1, 0), CROP = new BlockPos(0, 2, 0), WATER = new BlockPos(3, 1, 0);
+    private static final int TRIES = 600;
+
+    private FieldWaterGameTest() {}
+
+    /** Stone floor, farmland at the given moisture, young wheat on it. */
+    private static BlockState plot(GameTestHelper h, int moisture) {
+        for (int x = -5; x <= 5; x++) for (int z = -5; z <= 5; z++) h.setBlock(new BlockPos(x, 0, z), Blocks.STONE);
+        h.setBlock(SOIL, Blocks.FARMLAND.defaultBlockState().setValue(FarmBlock.MOISTURE, moisture));
+        BlockState wheat = Blocks.WHEAT.defaultBlockState();
+        h.setBlock(CROP, wheat);
+        return wheat;
+    }
+
+    /** Runs {@code body} with the plot painted {@code biome}, then paints the old biome back. */
+    private static void inBiome(GameTestHelper h, ResourceKey<Biome> biome, Runnable body) {
+        ServerLevel level = h.getLevel();
+        BlockPos from = h.absolutePos(new BlockPos(-5, 0, -5)), to = h.absolutePos(new BlockPos(5, 3, 5));
+        Holder<Biome> before = level.getBiome(h.absolutePos(CROP));
+        Holder<Biome> paint = level.registryAccess().registryOrThrow(Registries.BIOME).getHolderOrThrow(biome);
+        FillBiomeCommand.fill(level, from, to, paint);
+        try {
+            body.run();
+        } finally {
+            FillBiomeCommand.fill(level, from, to, before);
+        }
+    }
+
+    private static int grows(GameTestHelper h, BlockState crop) {
+        int grew = 0;
+        for (int i = 0; i < TRIES; i++) if (CommonHooks.canCropGrow(h.getLevel(), h.absolutePos(CROP), crop, true)) grew++;
+        return grew;
+    }
+
+    /** A dry desert field keeps about a third of its growth. */
+    @GameTest(template = "empty", batch = "field_water")
+    public static void parchedDesertFieldGrowsAtAThird(GameTestHelper h) {
+        BlockState wheat = plot(h, 0);
+        inBiome(h, Biomes.DESERT, () -> {
+            double share = grows(h, wheat) / (double) TRIES;
+            if (share < 0.25 || share > 0.42) h.fail("Parched wheat kept " + share + " of its growth, not about a third");
+        });
+        h.succeed();
+    }
+
+    /** A watered desert field grows every time, and drinks its water block after a bucket's worth of stages. */
+    @GameTest(template = "empty", batch = "field_water")
+    public static void wateredDesertFieldDrinksItsWater(GameTestHelper h) {
+        BlockState wheat = plot(h, 7);
+        h.setBlock(WATER, Blocks.WATER);
+        inBiome(h, Biomes.DESERT, () -> {
+            int grew = grows(h, wheat);
+            if (grew != TRIES) { h.fail("Watered wheat grew " + grew + " of " + TRIES); return; }
+            ServerLevel level = h.getLevel();
+            Irrigation.Tuning t = FiniteWorldTable.INSTANCE.irrigation();
+            int draw = Irrigation.stageDraw(RoomClimates.outdoor(level, h.absolutePos(CROP)), t);
+            int owed = FieldWaterData.get(level).owed(new ChunkPos(h.absolutePos(CROP)));
+            int stages = (t.sourceMb() - owed + draw - 1) / draw;
+            for (int i = 0; i < stages - 1; i++) CommonHooks.fireCropGrowPost(level, h.absolutePos(CROP), wheat);
+            if (!h.getBlockState(WATER).is(Blocks.WATER)) { h.fail("The water went before a bucket's worth of stages"); return; }
+            CommonHooks.fireCropGrowPost(level, h.absolutePos(CROP), wheat);
+            if (h.getBlockState(WATER).is(Blocks.WATER)) h.fail("The water block survived " + stages + " stages at " + draw + " mB");
+        });
+        h.succeed();
+    }
+
+    /** In the plains the same dry farmland is untouched: full growth, nothing owed. */
+    @GameTest(template = "empty", batch = "field_water")
+    public static void plainsFieldIsUntouched(GameTestHelper h) {
+        BlockState wheat = plot(h, 0);
+        inBiome(h, Biomes.PLAINS, () -> {
+            int grew = grows(h, wheat);
+            if (grew != TRIES) { h.fail("Plains wheat grew " + grew + " of " + TRIES); return; }
+            ChunkPos chunk = new ChunkPos(h.absolutePos(CROP));
+            int before = FieldWaterData.get(h.getLevel()).owed(chunk);
+            for (int i = 0; i < 50; i++) CommonHooks.fireCropGrowPost(h.getLevel(), h.absolutePos(CROP), wheat);
+            int after = FieldWaterData.get(h.getLevel()).owed(chunk);
+            if (after != before) h.fail("A plains field ran up a water debt: " + before + " -> " + after);
+        });
+        h.succeed();
+    }
+}

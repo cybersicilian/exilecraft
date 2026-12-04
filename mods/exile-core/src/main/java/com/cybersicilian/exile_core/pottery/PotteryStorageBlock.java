@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.pottery;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile.rules.Spoilage;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
@@ -69,7 +70,7 @@ public class PotteryStorageBlock extends BaseEntityBlock {
                                               InteractionHand hand, BlockHitResult hit) {
         if (!accepts(stack)) {
             if (stack.getItem() instanceof BlockItem && !level.isClientSide()) {
-                player.displayClientMessage(Component.translatable("exile_core.pottery.storage.no_blocks"), true);
+                if (player instanceof ServerPlayer sp) Cue.no(sp, pos);   // blocks go on stockpiles
             }
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
@@ -79,7 +80,7 @@ public class PotteryStorageBlock extends BaseEntityBlock {
         for (int i = 0; i < be.handler().getSlots() && !rest.isEmpty(); i++) rest = be.handler().insertItem(i, rest, false);
         int moved = stack.getCount() - rest.getCount();
         if (moved == 0) {
-            player.displayClientMessage(Component.translatable("exile_core.pottery.storage.full"), true);
+            if (player instanceof ServerPlayer sp) Cue.glance(sp, pos, Cue.Gauge.FILL, 1.0, contents(be));
         } else {
             player.setItemInHand(hand, rest);
             level.playSound(null, pos, SoundEvents.DECORATED_POT_INSERT, SoundSource.BLOCKS, 0.7f, 1f);
@@ -93,14 +94,10 @@ public class PotteryStorageBlock extends BaseEntityBlock {
         if (!(level.getBlockEntity(pos) instanceof PotteryStorageBlockEntity be) || !(player instanceof ServerPlayer sp)) return InteractionResult.PASS;
         var h = be.handler();
         if (sp.isShiftKeyDown()) {
-            int used = 0, count = 0;
-            for (int i = 0; i < h.getSlots(); i++) {
-                if (!h.getStackInSlot(i).isEmpty()) {
-                    used++;
-                    count += h.getStackInSlot(i).getCount();
-                }
-            }
-            sp.displayClientMessage(Component.translatable("exile_core.pottery.storage.holds", count, used, h.getSlots()), true);
+            // a peek inside: the fill dial, with what it holds turning in its face
+            int used = 0;
+            for (int i = 0; i < h.getSlots(); i++) if (!h.getStackInSlot(i).isEmpty()) used++;
+            Cue.glance(sp, pos, Cue.Gauge.FILL, used / (double) Math.max(1, h.getSlots()), contents(be));
             return InteractionResult.CONSUME;
         }
         for (int i = h.getSlots() - 1; i >= 0; i--) {
@@ -110,8 +107,14 @@ public class PotteryStorageBlock extends BaseEntityBlock {
             level.playSound(null, pos, SoundEvents.DECORATED_POT_INSERT, SoundSource.BLOCKS, 0.5f, 0.8f);
             return InteractionResult.CONSUME;
         }
-        sp.displayClientMessage(Component.translatable("exile_core.pottery.storage.empty"), true);
+        Cue.no(sp, pos);   // empty: the lid knocks hollow
         return InteractionResult.CONSUME;
+    }
+
+    private static ItemStack[] contents(PotteryStorageBlockEntity be) {
+        java.util.List<ItemStack> out = new java.util.ArrayList<>();
+        for (int i = 0; i < be.handler().getSlots(); i++) if (!be.handler().getStackInSlot(i).isEmpty()) out.add(be.handler().getStackInSlot(i));
+        return out.toArray(ItemStack[]::new);
     }
 
     @Override

@@ -72,6 +72,7 @@ dependencies {
 
     // Plain JUnit for the economy logic, which has no Minecraft types in it.
     testImplementation 'org.junit.jupiter:junit-jupiter:5.11.3'
+    testImplementation 'com.google.code.gson:gson:2.11.0' // Looks.parse reads JSON
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 

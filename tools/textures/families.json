@@ -1,0 +1,91 @@
+{
+ "_doc": "Block families built by tools/textures/build_families.py (see README.md). Members with \"draw\" are our own designs in designs.py, drawn by vanilla's construction rules (pixel_style.py); \"compare\" names the vanilla texture shown beside them on review sheets. Members with \"from\" re-colour a vanilla texture; only entity and item textures do that, because their UV layout must match vanilla's. Drawing ramps have exactly the shades used, darkest first; colours keep the hues Ian approved (S2b Foundry anchor, #71 redwood).",
+ "ramps": {
+  "foundry": ["2b1716", "3d1f1e", "4f2826", "62312e", "733c38", "874a44", "9c5c55"],
+  "forge": ["140b0a", "1f1110", "2b1716", "381d1b", "462523", "552d2a", "66362f"],
+  "brick": ["5f3328", "733f31", "7c4536", "8f503f", "9b5643", "b1624d", "c66851"],
+  "mortar": ["6f5852", "8b6e67", "a2867d", "a9948d", "b8a49c", "c4b2aa", "d2c2ba"],
+  "ember": ["7a220c", "b3380e", "e3631b", "f89d33", "ffd77e", "fff1c4"],
+  "bark": ["1c0a08", "2b110c", "3a1710", "4b1e14", "5c2619", "6e301e", "813c25"],
+  "wood": ["5a2620", "7a3528", "95432f", "ad5238", "c26343", "d27450", "e08a60"],
+  "heart": ["160506", "220909", "300e0d", "3f1511", "4f1d16", "61271b", "733222"],
+  "iron": ["2f2f34", "46464c", "616168", "85858d", "a9a9b0"],
+  "leaves": ["404040", "4f4f4f", "6a6a6a", "848484", "989898", "a8a8a8"],
+  "needle": ["1d3b22", "2a5030", "3a6840", "4f8550"],
+  "chalk": ["6c6d6e", "8a8a86", "a6a5a0", "bdbcb5", "d0cec6", "e0ded5", "eeece3"],
+  "flint": ["14161b", "20242b", "2e343e", "414a58", "5d6878", "8893a3", "f5f3ea"],
+  "hazel": ["302821", "42382f", "544a3f", "665b4e", "776c5d", "89806f", "9d9584"],
+  "hazel_wood": ["5e4b33", "7a6446", "958060", "ad9876", "c2ae8b", "d3c19f", "e0d1b2"],
+  "rush": ["24331c", "324626", "435b2f", "577139", "6d8746", "869d58"],
+  "rush_seed": ["3a2614", "553a1e", "72502a", "8c6838"],
+  "stake": ["211b17", "302822", "41372e", "554a3e", "6b5f50"],
+  "withy_bark": ["2a1f16", "3c2d1f", "52402a", "685335", "7d6641", "937a50", "a88f62"],
+  "withy": ["2a2616", "3d3720", "524a2b", "676036", "7e7746", "968f5a"],
+  "hazel_leaf": ["1c331a", "27461f", "345a28", "437032", "548540", "699a4f"],
+  "redwood_wood_tone": {"stops": ["4a2420", "5d2e2a", "7c3a2e", "9a4634", "b5553c", "cb6747", "d8794f", "e28d60", "eea073"], "key": "c8674a"}
+ },
+ "families": [
+  {"name": "foundry_stone", "namespace": "exile_frontier", "root": "mods/exile-frontier/src/main/resources", "pbr": "stone", "chipped": "foundry_stone", "members": [
+   {"out": "block/foundry_bricks", "block": "foundry_bricks", "draw": "foundry_bricks", "compare": "block/stone_bricks"},
+   {"out": "block/cracked_foundry_bricks", "block": "cracked_foundry_bricks", "draw": "cracked_foundry_bricks", "compare": "block/cracked_stone_bricks"},
+   {"out": "block/foundry_tiles", "block": "foundry_tiles", "draw": "foundry_tiles", "compare": "block/deepslate_tiles"},
+   {"out": "block/cracked_foundry_tiles", "block": "cracked_foundry_tiles", "draw": "cracked_foundry_tiles", "compare": "block/cracked_deepslate_tiles"},
+   {"out": "block/polished_foundry_stone", "block": "polished_foundry_stone", "draw": "polished_foundry_stone", "compare": "block/polished_andesite"},
+   {"out": "block/chiseled_foundry_stone", "block": "chiseled_foundry_stone", "draw": "chiseled_foundry_stone", "compare": "block/chiseled_stone_bricks"}
+  ]},
+  {"name": "forge_stone", "namespace": "exile_frontier", "root": "mods/exile-frontier/src/main/resources", "pbr": "stone", "chipped": "forge_stone", "members": [
+   {"out": "block/forge_bricks", "block": "forge_bricks", "draw": "forge_bricks", "compare": "block/nether_bricks"},
+   {"out": "block/cracked_forge_bricks", "block": "cracked_forge_bricks", "draw": "cracked_forge_bricks", "compare": "block/cracked_nether_bricks"},
+   {"out": "block/forge_stone", "block": "forge_stone", "draw": "forge_stone", "compare": "block/magma"},
+   {"out": "block/chiseled_forge_stone", "block": "chiseled_forge_stone", "draw": "chiseled_forge_stone", "compare": "block/chiseled_polished_blackstone"}
+  ]},
+  {"name": "kilns", "namespace": "exile_core", "root": "mods/exile-core/src/main/resources", "pbr": "stone", "members": [
+    {"out": "block/kiln_hatch_front", "draw": "kiln_hatch_front", "compare": "block/furnace_front"},
+    {"out": "block/kiln_hatch_front_lit", "draw": "kiln_hatch_front_lit", "compare": "block/furnace_front_on", "glow_model": false},
+    {"out": "block/blast_furnace_front", "draw": "blast_furnace_front", "compare": "block/blast_furnace_front"},
+    {"out": "block/blast_furnace_front_1", "draw": "blast_furnace_front_1", "compare": "block/blast_furnace_front_on", "glow_model": false},
+    {"out": "block/blast_furnace_front_2", "draw": "blast_furnace_front_2", "compare": "block/blast_furnace_front_on", "glow_model": false},
+    {"out": "block/blast_furnace_front_3", "draw": "blast_furnace_front_3", "compare": "block/blast_furnace_front_on", "glow_model": false}
+  ]},
+  {"name": "redwood", "namespace": "exile_wilderness", "root": "mods/exile-wilderness/src/main/resources", "pbr": "wood", "members": [
+   {"out": "block/redwood_log", "draw": "redwood_log", "compare": "block/spruce_log"},
+   {"out": "block/redwood_log_top", "draw": "redwood_log_top", "compare": "block/spruce_log_top"},
+   {"out": "block/stripped_redwood_log", "draw": "stripped_redwood_log", "compare": "block/stripped_spruce_log"},
+   {"out": "block/stripped_redwood_log_top", "draw": "stripped_redwood_log_top", "compare": "block/stripped_spruce_log_top"},
+   {"out": "block/redwood_heartwood", "draw": "redwood_heartwood", "compare": "block/stripped_dark_oak_log"},
+   {"out": "block/redwood_heartwood_top", "draw": "redwood_heartwood_top", "compare": "block/stripped_dark_oak_log_top"},
+   {"out": "block/redwood_planks", "draw": "redwood_planks", "compare": "block/spruce_planks"},
+   {"out": "block/redwood_door_top", "draw": "redwood_door_top", "compare": "block/oak_door_top"},
+   {"out": "block/redwood_door_bottom", "draw": "redwood_door_bottom", "compare": "block/oak_door_bottom"},
+   {"out": "block/redwood_trapdoor", "draw": "redwood_trapdoor", "compare": "block/oak_trapdoor"},
+   {"out": "block/redwood_leaves", "draw": "redwood_leaves", "compare": "block/spruce_leaves", "pbr": "leaves"},
+   {"out": "block/redwood_sapling", "draw": "redwood_sapling", "compare": "block/spruce_sapling", "pbr": "none"},
+   {"out": "item/redwood_door", "from": "item/oak_door", "pbr": "none", "max_dist": 80, "regions": [{"like": "block/oak_planks", "ramp": "redwood_wood_tone"}, {"like": "block/iron_block"}]},
+   {"out": "item/redwood_sign", "from": "item/spruce_sign", "ramp": "redwood_wood_tone", "pbr": "none"},
+   {"out": "item/redwood_hanging_sign", "from": "item/spruce_hanging_sign", "pbr": "none", "regions": [{"like": "block/stripped_spruce_log", "ramp": "redwood_wood_tone"}]},
+   {"out": "item/redwood_boat", "from": "item/spruce_boat", "ramp": "redwood_wood_tone", "pbr": "none"},
+   {"out": "item/redwood_chest_boat", "from": "item/spruce_chest_boat", "pbr": "none", "max_dist": 16, "regions": [{"like": "item/spruce_boat", "ramp": "redwood_wood_tone"}]},
+   {"out": "entity/boat/redwood", "from": "entity/boat/spruce", "ramp": "redwood_wood_tone", "pbr": "none"},
+   {"out": "entity/chest_boat/redwood", "from": "entity/chest_boat/spruce", "pbr": "none", "max_dist": 16, "regions": [{"like": "entity/boat/spruce", "ramp": "redwood_wood_tone"}]},
+   {"out": "entity/signs/redwood", "from": "entity/signs/spruce", "ramp": "redwood_wood_tone", "pbr": "none"},
+   {"out": "entity/signs/hanging/redwood", "from": "entity/signs/hanging/spruce", "pbr": "none", "regions": [{"like": "block/stripped_spruce_log", "ramp": "redwood_wood_tone"}]},
+   {"out": "gui/hanging_signs/redwood", "from": "gui/hanging_signs/spruce", "pbr": "none", "regions": [{"like": "block/stripped_spruce_log", "ramp": "redwood_wood_tone"}]}
+  ]},
+  {"name": "chalk", "namespace": "exile_wilderness", "root": "mods/exile-wilderness/src/main/resources", "pbr": "stone", "members": [
+   {"out": "block/chalk", "draw": "chalk", "compare": "block/calcite"},
+   {"out": "block/flinty_chalk", "draw": "flinty_chalk", "compare": "block/coal_ore"},
+   {"out": "block/polished_chalk", "draw": "polished_chalk", "compare": "block/polished_diorite"},
+   {"out": "block/chalk_bricks", "draw": "chalk_bricks", "compare": "block/stone_bricks"}
+  ]},
+  {"name": "wild_plants", "namespace": "exile_wilderness", "root": "mods/exile-wilderness/src/main/resources", "pbr": "wood", "members": [
+   {"out": "block/rush", "draw": "rush", "compare": "block/short_grass", "pbr": "none"},
+   {"out": "block/coppice_stool_side", "draw": "coppice_stool_side", "compare": "block/oak_log"},
+   {"out": "block/coppice_stool_top", "draw": "coppice_stool_top", "compare": "block/oak_log_top"},
+   {"out": "block/coppice_shoots_1", "draw": "coppice_shoots_1", "compare": "block/sweet_berry_bush_stage1", "pbr": "none"},
+   {"out": "block/coppice_shoots_2", "draw": "coppice_shoots_2", "compare": "block/sweet_berry_bush_stage2", "pbr": "none"},
+   {"out": "block/coppice_shoots_3", "draw": "coppice_shoots_3", "compare": "block/sweet_berry_bush_stage3", "pbr": "none"},
+   {"out": "block/wattle", "draw": "wattle", "compare": "block/oak_planks"},
+   {"out": "item/withy", "draw": "withy", "compare": "item/stick", "pbr": "none"}
+  ]}
+ ]
+}

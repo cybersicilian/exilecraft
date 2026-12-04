@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss;
 
+import com.cybersicilian.exile_core.world.weather.Sky;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import com.cybersicilian.exile_frontier.foundry.FoundryData;
 import java.util.ArrayList;
@@ -130,7 +131,7 @@ public class GaleOrreryEntity extends Monster {
         bossEvent.setProgress(getHealth() / getMaxHealth());
         ServerLevel level = (ServerLevel) level();
 
-        if (!level.isThundering()) {
+        if (!Sky.thunderingAt(level, blockPosition())) {
             // The storm has passed: it climbs away on the last of the wind, to be called again in another storm.
             setDeltaMovement(getDeltaMovement().scale(0.9).add(0, 0.08, 0));
             if (++fadeTicks > 100) {

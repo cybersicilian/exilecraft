@@ -1,0 +1,10 @@
+{
+  "entity": "alexsmobs:tiger",
+  "kind": "monster",
+  "act": 1,
+  "level": 10,
+  "habitat": [
+    "#c:is_jungle"
+  ],
+  "drops": "alexsmobs:entities/tiger"
+}

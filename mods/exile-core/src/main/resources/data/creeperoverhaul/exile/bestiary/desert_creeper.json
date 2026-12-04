@@ -1,0 +1,16 @@
+{
+  "entity": "creeperoverhaul:desert_creeper",
+  "kind": "monster",
+  "act": 1,
+  "level": 10,
+  "habitat": [
+    "#c:is_desert"
+  ],
+  "drops": "creeperoverhaul:entities/desert_creeper",
+  "weaknesses": [
+    "cold"
+  ],
+  "resistances": [
+    "fire"
+  ]
+}

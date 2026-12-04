@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.event;
 
+import com.cybersicilian.exile_core.carry.Carrying;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.data.PlayerData;
 import com.cybersicilian.exile_core.data.SkillXpTable;
@@ -21,6 +22,7 @@ public final class WorkEvents {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public void onBreak(BlockEvent.BreakEvent event) {
         if (!(event.getPlayer() instanceof ServerPlayer player) || player.isCreative()) return;
+        if (Carrying.moving(player)) return; // a lift, not a break (#298)
         SkillXpTable.Award a = SkillXpTable.INSTANCE.forBlock(event.getState());
         PlayerData data = ExileXp.of(player);
         data.calories().drain(a == null ? SkillXpTable.BASE_WORK_CALORIES : a.calories());

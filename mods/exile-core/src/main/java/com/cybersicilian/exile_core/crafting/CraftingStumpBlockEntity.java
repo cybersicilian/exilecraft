@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.crafting;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile.rules.CraftGrid;
 import com.cybersicilian.exile_core.data.ExileXp;
@@ -139,26 +140,25 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
         int ring = CraftGrid.ringOf(row, col);
         if (g.owns(row, col)) return;
         if (ring > SIZE) {
-            player.displayClientMessage(Component.translatable("exile_core.crafting.cell_cap", SIZE, SIZE), true);
+            Cue.no(player, worldPosition);
             return;
         }
         if (!g.canBuy(row, col)) {
-            player.displayClientMessage(Component.translatable("exile_core.crafting.cell_touch"), true);
+            Cue.no(player, worldPosition);   // a new cell must touch an inlaid one
             return;
         }
         StationAssignments.Cost cost = StationAssignments.INSTANCE.station(StationAssignments.STUMP).cellCost(ring);
         if (cost != null && !player.getAbilities().instabuild && !pay(player, cost)) {
-            player.displayClientMessage(Component.translatable("exile_core.crafting.cell_cost", cost.count(), coinName(cost)), true);
+            Cue.want(player, worldPosition, Cue.of(cost.tag()));   // a ghost of the coin it takes
             return;
         }
         g.buy(row, col);
         cells = g.bits();
         sound(SoundEvents.WOOD_PLACE, 0.8f, 1.2f);
-        player.displayClientMessage(Component.translatable("exile_core.crafting.cell_bought", g.size()), true);
         changed();
     }
 
-    /** What a bare cell costs, on the action bar. */
+    /** What a bare cell costs: a ghost of its coin over the stump (use again to pay). */
     void showCost(ServerPlayer player, int row, int col) {
         int ring = CraftGrid.ringOf(row, col);
         StationAssignments.Cost cost = StationAssignments.INSTANCE.station(StationAssignments.STUMP).cellCost(ring);
@@ -166,7 +166,7 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
             buy(player, row, col); // explains why not, or (free cell) inlays it
             return;
         }
-        player.displayClientMessage(Component.translatable("exile_core.crafting.cell_bare", cost.count(), coinName(cost)), true);
+        Cue.show(player, worldPosition, Cue.of(cost.tag()));
     }
 
     private static Component coinName(StationAssignments.Cost cost) {
@@ -275,6 +275,8 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
                 else give(player, back);
             }
             out.onCraftedBy(level, player, out.getCount());
+            // the stump is a crafting grid too: hints and Leads hear what was made here
+            com.cybersicilian.exile_core.hints.ExileHints.fire(player, "craft", out.copy());
             double xp = used * station.xpPerIngredient();
             String key = "make:" + BuiltInRegistries.ITEM.getKey(out.getItem());
             if (shown.isEmpty()) shown = out.copy();
@@ -284,10 +286,9 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
             made++;
         }
         if (made == 0) {
-            if (all && last != null) player.displayClientMessage(Component.translatable("exile_core.crafting.batch_none"), true);
+            if (all && last != null) Cue.no(player, worldPosition);
             return;
         }
-        if (all) player.displayClientMessage(Component.translatable("exile_core.crafting.batch_done", made), true);
         sound(SoundEvents.WOOD_HIT, 0.9f, 0.8f);
         crafted(shown);
         changed();

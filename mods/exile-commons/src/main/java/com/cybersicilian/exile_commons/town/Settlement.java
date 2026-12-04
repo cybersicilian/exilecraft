@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_commons.town;
 
+import com.cybersicilian.exile.rules.hunt.Ward;
 import com.cybersicilian.exile_commons.economy.Commodity;
 import com.cybersicilian.exile_commons.economy.CommodityRegistry;
 import com.cybersicilian.exile_commons.economy.Market;
@@ -45,6 +46,8 @@ public final class Settlement {
     public double community = 50;
     public Tier tier = Tier.HAMLET;
     public long day;
+    /** Hunt trophies mounted in town and the species they keep from spawning here (#299). */
+    public final Ward ward = new Ward();
 
     public Settlement(UUID id, String name, long treasury) {
         this.id = id;
@@ -101,6 +104,7 @@ public final class Settlement {
         useGoods(goods);
         updateNeeds(goods, food[0], (int) food[1], food[2]);
         chooseJobs(goods, professions);
+        keepWatch();
         Optional<UUID> newcomer = grow(goods, ids, specialistArrival);
         Optional<UUID> migrant = pickMigrant();
         Tier before = tier;
@@ -230,7 +234,7 @@ public final class Settlement {
             }
         }
         for (Townsperson p : people) {
-            if (p.isSpecialist()) {
+            if (p.isSpecialist() || Duties.is(p.profession)) {
                 continue;
             }
             Profession current = p.profession == null ? null : professions.get(p.profession);
@@ -255,6 +259,27 @@ public final class Settlement {
                 free.merge(best.workRoom(), -1, Integer::sum);
                 p.profession = best.id();
             }
+        }
+    }
+
+    /**
+     * Keeps {@link Duties#guardsWanted} guards: drafts the jobless first, then the lowest-skilled workers; stands the
+     * newest guards down when there are too many.
+     */
+    public void keepWatch() {
+        int wanted = Duties.guardsWanted(population(), rooms.getOrDefault(RoomType.GUARDHOUSE, 0));
+        List<Townsperson> guards = people.stream().filter(p -> Duties.GUARD.equals(p.profession)).toList();
+        int have = guards.size();
+        for (int i = guards.size() - 1; i >= 0 && have > wanted; i--, have--) guards.get(i).profession = null;
+        if (have >= wanted) return;
+        List<Townsperson> pool = people.stream().filter(p -> !p.isSpecialist() && !Duties.is(p.profession))
+                .sorted(Comparator.comparing((Townsperson p) -> p.profession != null)
+                        .thenComparingLong(p -> p.skillXp.values().stream().mapToLong(Long::longValue).sum()))
+                .toList();
+        for (Townsperson p : pool) {
+            if (have >= wanted) break;
+            p.profession = Duties.GUARD;
+            have++;
         }
     }
 

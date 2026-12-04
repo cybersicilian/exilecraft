@@ -1,0 +1,13 @@
+{
+  "entity": "naturalist:dragonfly",
+  "kind": "creature",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#c:is_swamp"
+  ],
+  "drops": "naturalist:entities/dragonfly",
+  "weaknesses": [
+    "blunt"
+  ]
+}

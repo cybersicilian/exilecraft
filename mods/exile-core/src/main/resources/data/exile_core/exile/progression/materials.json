@@ -7443,7 +7443,7 @@
       "change": "recipe",
       "skill": "smithing",
       "level": 5,
-      "station": "minecraft:furnace"
+      "station": "exile_core:kiln_hatch"
     },
     {
       "id": "tfmg:coal_coke_block",
@@ -8051,19 +8051,19 @@
       "id": "tfmg:fireproof_brick",
       "act": 1,
       "change": "keep",
-      "station": "minecraft:furnace"
+      "station": "exile_core:kiln_hatch"
     },
     {
       "id": "tfmg:fireproof_brick_reinforcement",
       "act": 1,
       "change": "keep",
-      "station": "minecraft:furnace"
+      "station": "exile_core:kiln_hatch"
     },
     {
       "id": "tfmg:fireproof_bricks",
       "act": 1,
       "change": "keep",
-      "station": "minecraft:furnace"
+      "station": "exile_core:kiln_hatch"
     },
     {
       "id": "tfmg:fireproof_chemical_vat",
@@ -9903,7 +9903,7 @@
       "id": "tfmg:reinforced_fireproof_bricks",
       "act": 1,
       "change": "keep",
-      "station": "minecraft:furnace"
+      "station": "exile_core:kiln_hatch"
     },
     {
       "id": "tfmg:resistor",

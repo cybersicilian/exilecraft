@@ -1,0 +1,15 @@
+{
+  "type": "firstaid:static",
+  "damageTypes": [
+    "neovitae:self_sacrifice"
+  ],
+  "algorithm": {
+    "type": "firstaid:standard",
+    "partMap": {
+      "chest": [
+        "left_arm",
+        "right_arm"
+      ]
+    }
+  }
+}

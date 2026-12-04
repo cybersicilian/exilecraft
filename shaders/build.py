@@ -1,0 +1,255 @@
+#!/usr/bin/env python3
+"""Build and check Exile Lantern, the pack's shader pack.
+
+    python3 shaders/build.py validate   # compile every program, every world, every quality tier (glslangValidator)
+    python3 shaders/build.py build      # generate the world stubs and write pack/shaderpacks/ExileLantern.zip
+    python3 shaders/build.py all        # both, then refresh the packwiz index
+    (every command first lints the Iris rules glslangValidator can't see: #ifdef'd options, custom uniform syntax)
+
+Source lives in shaders/exile-lantern/shaders/ (lib/ and program/). The per-world stub files (world0/, world-1/, ...)
+are generated, so the programs exist once. glslangValidator comes from the glslang-tools package (apt or brew).
+"""
+import hashlib, os, re, shutil, subprocess, sys, tempfile, zipfile
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+SRC = os.path.join(ROOT, "exile-lantern")
+SHADERS = os.path.join(SRC, "shaders")
+REPO = os.path.dirname(ROOT)
+PACK = os.path.join(REPO, "pack")
+ZIP_NAME = "ExileLantern.zip"
+
+# folder -> (DIMENSION value, has a sun)
+WORLDS = {
+    "": (0, True),  # root fallback
+    "world0": (0, True),
+    "world-1": (1, False),
+    "world1": (2, False),
+    "gearward": (3, True),
+    "kiln": (4, False),
+    "stormwire": (5, True),
+    "prism": (6, True),
+    "dark_realm": (7, False),
+}
+
+# stub name -> (program file, extra defines)
+PROGRAMS = {
+    "shadow": ("shadow", []),
+    "gbuffers_basic": ("gbuffers_misc", ["PROGRAM_BASIC"]),
+    "gbuffers_textured": ("gbuffers_misc", ["PROGRAM_TEXTURED"]),
+    "gbuffers_textured_lit": ("gbuffers_misc", ["PROGRAM_TEXTURED"]),
+    "gbuffers_clouds": ("gbuffers_misc", ["PROGRAM_CLOUDS"]),
+    "gbuffers_weather": ("gbuffers_misc", ["PROGRAM_WEATHER"]),
+    "gbuffers_spidereyes": ("gbuffers_misc", ["PROGRAM_EMISSIVE"]),
+    "gbuffers_beaconbeam": ("gbuffers_misc", ["PROGRAM_EMISSIVE"]),
+    "gbuffers_armor_glint": ("gbuffers_misc", ["PROGRAM_EMISSIVE"]),
+    "gbuffers_skybasic": ("gbuffers_sky", ["PROGRAM_SKYBASIC"]),
+    "gbuffers_skytextured": ("gbuffers_sky", ["PROGRAM_SKYTEXTURED"]),
+    "gbuffers_terrain": ("gbuffers_lit", ["PROGRAM_TERRAIN"]),
+    "gbuffers_block": ("gbuffers_lit", ["PROGRAM_BLOCK"]),
+    "gbuffers_entities": ("gbuffers_lit", ["PROGRAM_ENTITIES"]),
+    "gbuffers_entities_glowing": ("gbuffers_lit", ["PROGRAM_ENTITIES"]),
+    "gbuffers_hand": ("gbuffers_lit", ["PROGRAM_HAND"]),
+    "gbuffers_water": ("gbuffers_water", []),
+    "gbuffers_hand_water": ("gbuffers_water", ["PROGRAM_HAND"]),
+    "composite": ("composite", []),
+    "final": ("final", []),
+}
+
+VERSION = "#version 410 compatibility"
+
+
+def stub(world, prog, stage):
+    dim, _ = WORLDS[world]
+    file, defines = PROGRAMS[prog]
+    lines = [VERSION, f"#define DIMENSION {dim}", f"#define {stage}"]
+    lines += [f"#define {d}" for d in defines]
+    lines.append(f'#include "/program/{file}.glsl"')
+    return "\n".join(lines) + "\n"
+
+
+def programs_for(world):
+    has_sun = WORLDS[world][1]
+    return [p for p in PROGRAMS if p != "shadow" or has_sun]
+
+
+def generate(out_shaders):
+    for world in WORLDS:
+        d = os.path.join(out_shaders, world) if world else out_shaders
+        os.makedirs(d, exist_ok=True)
+        for prog in programs_for(world):
+            for stage, ext in (("VSH", "vsh"), ("FSH", "fsh")):
+                with open(os.path.join(d, f"{prog}.{ext}"), "w") as f:
+                    f.write(stub(world, prog, stage))
+
+
+# ---- Option handling (mirrors Iris: profiles toggle "#define X" lines and set values) ----------------------
+
+def read_profiles():
+    props = open(os.path.join(SHADERS, "shaders.properties")).read()
+    out = {}
+    for m in re.finditer(r"^profile\.(\w+)\s*=\s*(.+)$", props, re.M):
+        out[m.group(1)] = m.group(2).split()
+    return out
+
+
+def apply_profile(settings, tokens):
+    for t in tokens:
+        if ":" in t:
+            name, val = t.split(":", 1)
+            settings, n = re.subn(rf"^(#define {name}) \S+", rf"\g<1> {val}", settings, flags=re.M)
+            if n == 0:
+                settings, n = re.subn(rf"^(const \w+ {name}) = [^;]+;", rf"\g<1> = {val};", settings, flags=re.M)
+            if n == 0:
+                raise SystemExit(f"profile option {name} not found in settings.glsl")
+        else:
+            off = t.startswith("!")
+            name = t.lstrip("!")
+            pat = rf"^(//)?#define {name}\b"
+            if not re.search(pat, settings, re.M):
+                raise SystemExit(f"profile toggle {name} not found in settings.glsl")
+            settings = re.sub(pat, ("//" if off else "") + f"#define {name}", settings, flags=re.M)
+    return settings
+
+
+INCLUDE = re.compile(r'^\s*#include\s+"([^"]+)"', re.M)
+
+
+def expand(path, base, seen=None):
+    text = open(path).read()
+    def rep(m):
+        inc = m.group(1)
+        p = os.path.join(base, inc.lstrip("/")) if inc.startswith("/") else os.path.join(os.path.dirname(path), inc)
+        return expand(p, base)
+    return INCLUDE.sub(rep, text)
+
+
+def lint():
+    """Iris rules glslangValidator can't see. A boolean option is listed in the menu only if some file tests it with
+    #ifdef/#ifndef (Iris ignores "#if defined"); a custom uniform must read uniform.<type>.<name> = <expression>."""
+    problems = []
+    settings = open(os.path.join(SHADERS, "lib", "settings.glsl")).read()
+    bools = re.findall(r"^\s*(?://)?#define\s+([A-Z_][A-Z0-9_]*)\s*(?://.*)?$", settings, re.M)
+    srcs = ""
+    for dp, _, fns in os.walk(SHADERS):
+        for fn in fns:
+            if fn.endswith(".glsl"):
+                srcs += open(os.path.join(dp, fn)).read()
+    for name in bools:
+        if name == "SHADOW_DISTORT":
+            continue
+        if not re.search(rf"^\s*#\s*ifn?def\s+{name}\b", srcs, re.M):
+            problems.append(f"option {name}: no #ifdef/#ifndef {name} anywhere, so Iris won't list it")
+    for line in open(os.path.join(SHADERS, "shaders.properties")):
+        if line.startswith("uniform.") and not re.match(r"uniform\.(float|int|bool|vec2|vec3|vec4)\.\w+\s*=", line):
+            problems.append(f"custom uniform ignored by Iris (want uniform.<type>.<name> = ...): {line.strip()[:70]}")
+    for p in problems:
+        print("lint:", p)
+    return not problems
+
+
+def validate():
+    glslang = shutil.which("glslangValidator")
+    if not glslang:
+        raise SystemExit("glslangValidator not found (apt install glslang-tools, or brew install glslang)")
+    profiles = read_profiles()
+    # Corners no tier reaches, so every #if branch compiles somewhere.
+    profiles["ALL_OFF"] = ["!SHADOWS", "PBR_MODE:0", "!SPECULAR", "!POM", "WATER_STYLE:0", "!BLOOM", "!STARFIELD", "!HOLLOW_STAR",
+                           "!RING_GRADING", "!RESONANCE_PULSE", "!FOUNDRY_HEAT", "!LAMP_FLICKER", "!HEAT_HAZE", "!WAVING_PLANTS"]
+    profiles["MAPS_ONLY_POM"] = ["PBR_MODE:1", "POM", "COLORED_SHADOWS", "SHADOW_FILTER:0"]
+    base_settings = open(os.path.join(SHADERS, "lib", "settings.glsl")).read()
+    failures = 0
+    runs = 0
+    with tempfile.TemporaryDirectory() as tmp:
+        tree = os.path.join(tmp, "shaders")
+        shutil.copytree(SHADERS, tree)
+        generate(tree)
+        for pname, tokens in profiles.items():
+            with open(os.path.join(tree, "lib", "settings.glsl"), "w") as f:
+                f.write(apply_profile(base_settings, tokens))
+            for world in WORLDS:
+                d = os.path.join(tree, world) if world else tree
+                for prog in programs_for(world):
+                    outs = []
+                    for ext, stage in (("vsh", "vert"), ("fsh", "frag")):
+                        src = expand(os.path.join(d, f"{prog}.{ext}"), tree)
+                        out = os.path.join(tmp, f"check.{stage}")
+                        open(out, "w").write(src)
+                        outs.append(out)
+                    # Compile both stages and link them, so a varying that one side lacks is caught too.
+                    r = subprocess.run([glslang, "-l"] + outs, capture_output=True, text=True)
+                    runs += 1
+                    if r.returncode != 0:
+                        failures += 1
+                        msg = "\n".join(l for l in r.stdout.splitlines() if "ERROR" in l)[:2000]
+                        print(f"FAIL {pname} {world or '(root)'}/{prog}\n{msg}\n")
+    print(f"{runs} linked programs, {failures} failed, {len(profiles)} tiers x {len(WORLDS)} worlds")
+    return failures == 0
+
+
+def build():
+    out_dir = os.path.join(PACK, "shaderpacks")
+    os.makedirs(out_dir, exist_ok=True)
+    zpath = os.path.join(out_dir, ZIP_NAME)
+    with tempfile.TemporaryDirectory() as tmp:
+        tree = os.path.join(tmp, "shaders")
+        shutil.copytree(SHADERS, tree)
+        generate(tree)
+        files = []
+        for dp, _, fns in os.walk(tmp):
+            for fn in fns:
+                full = os.path.join(dp, fn)
+                files.append((os.path.relpath(full, tmp), full))
+        files.sort()
+        # Fixed timestamps so the zip (and its packwiz hash) only changes when the shaders do.
+        with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
+            for rel, full in files:
+                info = zipfile.ZipInfo(rel.replace(os.sep, "/"), date_time=(2026, 1, 1, 0, 0, 0))
+                info.compress_type = zipfile.ZIP_DEFLATED
+                info.external_attr = 0o644 << 16
+                z.writestr(info, open(full, "rb").read())
+        for extra in ("LICENSE.txt", "README.md"):
+            pass
+    print(f"wrote {os.path.relpath(zpath, REPO)} ({os.path.getsize(zpath)} bytes, {len(files)} files)")
+    return zpath
+
+
+def sha256(path):
+    return hashlib.sha256(open(path, "rb").read()).hexdigest()
+
+
+def refresh_index(paths):
+    """Add or update plain files in pack/index.toml and the index hash in pack/pack.toml (what packwiz refresh does)."""
+    idx_path = os.path.join(PACK, "index.toml")
+    text = open(idx_path).read()
+    head, _, body = text.partition("[[files]]")
+    blocks = ["[[files]]" + b for b in ("[[files]]" + body).split("[[files]]") if b.strip()]
+    entries = {}
+    for b in blocks:
+        m = re.search(r'file = "([^"]+)"', b)
+        entries[m.group(1)] = b.strip() + "\n"
+    for rel in paths:
+        full = os.path.join(PACK, rel)
+        meta = "metafile = true\n" if rel.endswith(".pw.toml") else ""
+        entries[rel] = f'[[files]]\nfile = "{rel}"\nhash = "{sha256(full)}"\n{meta}'
+    new = head.rstrip("\n") + "\n\n" + "\n".join(entries[k] for k in sorted(entries))
+    open(idx_path, "w").write(new)
+    pack_path = os.path.join(PACK, "pack.toml")
+    p = open(pack_path).read()
+    p = re.sub(r'(\[index\][^\[]*?hash = ")[0-9a-f]+(")', rf"\g<1>{sha256(idx_path)}\g<2>", p, flags=re.S)
+    open(pack_path, "w").write(p)
+    print(f"index refreshed ({len(paths)} files)")
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "all"
+    ok = lint()
+    if cmd in ("validate", "all") and ok:
+        ok = validate()
+    if cmd in ("build", "all") and ok:
+        build()
+        if cmd == "all":
+            extra = [os.path.relpath(os.path.join(dp, f), PACK) for d in ("shaderpacks",) for dp, _, fs in os.walk(os.path.join(PACK, d)) for f in fs]
+            extra += [p for p in ("config/defaultoptions/keybindings.txt", "config/defaultoptions/extra/config/iris.properties",
+                                  "mods/default-options.pw.toml", "mods/balm.pw.toml") if os.path.exists(os.path.join(PACK, p))]
+            refresh_index(sorted(extra))
+    sys.exit(0 if ok else 1)

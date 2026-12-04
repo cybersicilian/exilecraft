@@ -1,0 +1,12 @@
+{
+  "entity": "alexsmobs:mantis_shrimp",
+  "kind": "creature",
+  "act": 3,
+  "level": 30,
+  "habitat": [
+    "#c:is_ocean"
+  ],
+  "weaknesses": [
+    "blunt"
+  ]
+}

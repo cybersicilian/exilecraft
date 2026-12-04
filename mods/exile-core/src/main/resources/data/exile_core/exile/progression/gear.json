@@ -2255,10 +2255,10 @@
     {
       "id": "tconstruct:arrow",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "smithing",
       "level": 1,
-      "station": "tconstruct:tinker_station"
+      "station": "minecraft:fletching_table"
     },
     {
       "id": "tconstruct:arrow_cast",

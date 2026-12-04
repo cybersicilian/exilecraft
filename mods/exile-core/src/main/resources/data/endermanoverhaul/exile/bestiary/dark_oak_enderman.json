@@ -1,0 +1,16 @@
+{
+  "entity": "endermanoverhaul:dark_oak_enderman",
+  "kind": "monster",
+  "act": 8,
+  "level": 80,
+  "habitat": [
+    "#endermanoverhaul:dark_oak_spawns"
+  ],
+  "drops": "endermanoverhaul:entities/dark_oak_enderman",
+  "weaknesses": [
+    "blades"
+  ],
+  "resistances": [
+    "ranged"
+  ]
+}

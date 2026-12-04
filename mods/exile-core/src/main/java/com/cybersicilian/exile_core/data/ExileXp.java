@@ -52,19 +52,12 @@ public final class ExileXp {
     }
 
     static void report(ServerPlayer player, Progress.Gain gain) {
+        // No text (one-mod rule: feedback is diegetic). A skill level shows as the HUD ticker's gold flash; a
+        // character level rings out, and the Ledger's bookmark glows on the HUD until the new picks are spent.
         if (gain.leveled()) {
-            int lvl = gain.skillLevels().get(gain.skillLevels().size() - 1);
-            player.displayClientMessage(Component.translatable("exile_core.level_up",
-                    Component.translatable("exile_core.skill." + gain.skill().id()), lvl), true);
+            player.playNotifySound(SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.PLAYERS, 0.5f, 1.5f);
         }
         if (gain.characterLevelsGained() > 0) {
-            Progress p = of(player).progress();
-            player.sendSystemMessage(Component.translatable("exile_core.character_level_up", p.characterLevel(),
-                    p.perkPointsFree(), p.attributePicksFree()));
-            int before = p.characterLevel() - gain.characterLevelsGained();
-            if (Feats.earned(p.characterLevel()) > Feats.earned(before)) {
-                player.sendSystemMessage(Component.translatable("exile_core.feat_earned", p.featsFree()));
-            }
             player.level().playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1f, 1f);
         }
     }

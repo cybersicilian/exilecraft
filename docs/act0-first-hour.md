@@ -18,8 +18,9 @@ Ledger: `mechanic:exile_tinkers:act0_first_hour` and the binding rows in `docs/p
 | 9 | First tool: a dagger | knife blade + tool handle (two sticks stacked) | Tinker Station. **A dagger needs no binding**, so there is no knife-needs-a-binding-needs-a-knife loop. With it grass gives fibre 3 in 4, one or two at a time |
 | 10 | First bound tool: a hand axe | knapped axe head + handle + cordage binding (two cordage) | Second flint from the barrels, or a hard loose rock |
 | 11 | Bark strips | an axe (or any bark-bound tool) on a log | Every log stripped sheds one; two make a bark binding |
-| 12 | Hunt | the dagger | Adult cows, pigs, sheep, goats, horses, llamas and camels drop one or two **rawhide strips**; two make a rawhide binding. Three hides and cordage make a **hide sack** |
-| 13 | Fire, clay, storage | bow drill (sticks and cordage); clay from riverbanks | Campfire, then clay forming and a pit kiln: **crocks and jars** for food |
+| 12 | Hunt | the dagger | Adult cows, pigs, sheep, goats, horses, llamas and camels drop one or two **rawhide strips**; two make a rawhide binding. Three hides and cordage make a **hide sack**. Animals that dropped leather drop a **raw hide** instead |
+| 13 | Drying rack, tanning | a stick, a cordage, two planks; a raw hide and two bark strips | Stump, free 2x2: stick and cordage over two planks of a wood make that wood's **drying rack**. A raw hide with two bark strips is a **barked hide**; hung on the rack it dries to **leather** (about 8 minutes; sun, wind and a fire below speed it, rain on an open rack stops it). A raw hide hung bare dries to three rawhide strips. Meat dries to jerky, herbs for tea |
+| 14 | Fire, clay, storage | bow drill (sticks and cordage); clay from riverbanks | Campfire, then clay forming and a pit kiln: **crocks and jars** for food |
 
 ## The three bindings
 

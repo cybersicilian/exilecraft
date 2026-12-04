@@ -1,0 +1,13 @@
+{
+  "entity": "alexsmobs:blue_jay",
+  "kind": "creature",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#minecraft:is_forest"
+  ],
+  "drops": "alexsmobs:entities/blue_jay",
+  "weaknesses": [
+    "ranged"
+  ]
+}

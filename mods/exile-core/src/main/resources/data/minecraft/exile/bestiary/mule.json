@@ -1,0 +1,14 @@
+{
+  "entity": "minecraft:mule",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "#minecraft:is_savanna",
+    "minecraft:meadow",
+    "minecraft:plains",
+    "minecraft:sunflower_plains"
+  ],
+  "drops": "minecraft:entities/mule",
+  "lore": "exile_core.bestiary.minecraft.mule.lore",
+  "behaviour": "exile_core.bestiary.minecraft.mule.behaviour"
+}

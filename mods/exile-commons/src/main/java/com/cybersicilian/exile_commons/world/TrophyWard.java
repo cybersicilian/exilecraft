@@ -1,0 +1,193 @@
+package com.cybersicilian.exile_commons.world;
+
+import com.cybersicilian.exile.rules.Pos;
+import com.cybersicilian.exile.rules.hunt.Ward;
+import com.cybersicilian.exile_commons.town.Settlement;
+import com.cybersicilian.exile_core.api.ExileServices;
+import com.cybersicilian.exile_core.hunt.HuntTrophies;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import javax.annotation.Nullable;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobSpawnType;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.MobSpawnEvent;
+import net.neoforged.neoforge.event.level.BlockEvent;
+import net.neoforged.neoforge.event.level.ExplosionEvent;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+
+/**
+ * The hunt trophy's verb, the ward (#299): a trophy (Exile Core's {@link HuntTrophies}: a head or hunt banner that
+ * carries its species) mounted inside a settlement keeps that species from spawning naturally within the town's
+ * bounds. Raids are untouched: their raiders are sent, not spawned by the world.
+ *
+ * <p>Each {@link Settlement} keeps its {@link Ward}; this keeps an immutable index from species to the towns that
+ * ward it, rebuilt only when a trophy goes up or comes down. The spawn check is one lookup in that index, safe from
+ * world-generation threads, and nothing ticks.
+ */
+public final class TrophyWard {
+    /** A town that wards a species: enough to test a spawn position against its bounds. */
+    record Warded(String dimension, BlockPos center) {
+        boolean contains(String dim, BlockPos pos) {
+            return dimension.equals(dim) && center.distSqr(pos) <= (double) SettlementData.TOWN_RADIUS * SettlementData.TOWN_RADIUS;
+        }
+    }
+
+    private static volatile Map<String, List<Warded>> index = Map.of();
+
+    private TrophyWard() {}
+
+    public static void init() {
+        NeoForge.EVENT_BUS.register(TrophyWard.class);
+        ExileServices.installTrophyWards(TrophyWard::revealsNear);
+    }
+
+    // --- the spawn check ---
+
+    /** True when a natural spawn of {@code type} at {@code pos} falls inside a town that wards it. */
+    public static boolean blocks(EntityType<?> type, String dimension, BlockPos pos) {
+        List<Warded> towns = index.get(BuiltInRegistries.ENTITY_TYPE.getKey(type).toString());
+        if (towns == null) return false;
+        for (Warded w : towns) if (w.contains(dimension, pos)) return true;
+        return false;
+    }
+
+    @SubscribeEvent
+    public static void onSpawnPlacement(MobSpawnEvent.SpawnPlacementCheck e) {
+        MobSpawnType why = e.getSpawnType();
+        if (why != MobSpawnType.NATURAL && why != MobSpawnType.CHUNK_GENERATION) return;
+        if (index.isEmpty()) return;
+        String dim = e.getLevel().getLevel().dimension().location().toString();
+        if (blocks(e.getEntityType(), dim, e.getPos())) e.setResult(MobSpawnEvent.SpawnPlacementCheck.Result.FAIL);
+    }
+
+    // --- mounting and taking down ---
+
+    @SubscribeEvent
+    public static void onPlace(BlockEvent.EntityPlaceEvent e) {
+        if (e.getLevel() instanceof ServerLevel level) mount(level, e.getPos(), e.getEntity() instanceof ServerPlayer p ? p : null);
+    }
+
+    /**
+     * Mounts the trophy just placed at {@code pos} in the town around it, if it is a trophy, and tells the player who
+     * hung it. Returns the town that now wards its species, or empty (not a trophy, or not in a town).
+     */
+    public static Optional<SettlementData.Town> mount(ServerLevel level, BlockPos pos, @Nullable ServerPlayer by) {
+        Optional<ResourceLocation> species = HuntTrophies.mountedAt(level, pos);
+        if (species.isEmpty()) return Optional.empty();
+        SettlementData data = SettlementData.get(level.getServer());
+        Optional<SettlementData.Town> town = data.townAt(level, pos);
+        town.ifPresent(t -> {
+            t.settlement.ward.mount(species.get().toString(), pos(pos));
+            changed(data);
+        });
+        if (by != null) {
+            Component name = BuiltInRegistries.ENTITY_TYPE.getOptional(species.get()).map(EntityType::getDescription)
+                    .orElse(Component.literal(species.get().toString()));
+            by.displayClientMessage(town.isPresent()
+                    ? Component.translatable("exile_commons.ward.mounted", town.get().settlement.name, name)
+                    : Component.translatable("exile_commons.ward.outside", name), true);
+        }
+        return town;
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onBreak(BlockEvent.BreakEvent e) {
+        if (e.getLevel() instanceof ServerLevel level) takeDown(level, List.of(e.getPos()));
+    }
+
+    @SubscribeEvent
+    public static void onExplosion(ExplosionEvent.Detonate e) {
+        if (e.getLevel() instanceof ServerLevel level && !index.isEmpty()) takeDown(level, e.getAffectedBlocks());
+    }
+
+    private static void takeDown(ServerLevel level, List<BlockPos> positions) {
+        if (positions.isEmpty()) return;
+        SettlementData data = SettlementData.get(level.getServer());
+        boolean any = false;
+        String dim = level.dimension().location().toString();
+        for (SettlementData.Town t : data.towns()) {
+            if (t.settlement.ward.isEmpty() || !t.dimension.equals(dim)) continue;
+            for (BlockPos p : positions) any |= t.settlement.ward.unmount(pos(p)).isPresent();
+        }
+        if (any) changed(data);
+    }
+
+    // --- the bestiary's question ---
+
+    /**
+     * True when a trophy of {@code species} hangs within {@link Ward#REVEAL_RADIUS} blocks of the player. A mount
+     * whose block is loaded but no longer that trophy (pushed by a piston, replaced by a command) is taken down here.
+     */
+    public static boolean revealsNear(ServerPlayer player, ResourceLocation species) {
+        String s = species.toString();
+        if (!index.containsKey(s)) return false;
+        ServerLevel level = player.serverLevel();
+        String dim = level.dimension().location().toString();
+        SettlementData data = SettlementData.get(level.getServer());
+        Pos at = pos(player.blockPosition());
+        for (SettlementData.Town t : data.towns()) {
+            Ward ward = t.settlement.ward;
+            if (!t.dimension.equals(dim) || !ward.near(s, at, Ward.REVEAL_RADIUS)) continue;
+            for (Pos m : ward.mounts(s)) {
+                if (!ward.near(s, at, Ward.REVEAL_RADIUS)) break;
+                BlockPos bp = new BlockPos(m.x(), m.y(), m.z());
+                if (bp.distSqr(player.blockPosition()) > (double) Ward.REVEAL_RADIUS * Ward.REVEAL_RADIUS) continue;
+                if (!level.isLoaded(bp) || HuntTrophies.mountedAt(level, bp).map(species::equals).orElse(false)) return true;
+                ward.unmount(m);
+                changed(data);
+            }
+        }
+        return false;
+    }
+
+    // --- the index ---
+
+    /** Marks the settlements dirty and rebuilds the species index. */
+    static void changed(SettlementData data) {
+        data.setDirty();
+        rebuild(data);
+    }
+
+    static void rebuild(SettlementData data) {
+        Map<String, List<Warded>> next = new HashMap<>();
+        for (SettlementData.Town t : data.towns()) {
+            Warded w = new Warded(t.dimension, t.center);
+            for (String species : t.settlement.ward.species()) next.computeIfAbsent(species, k -> new ArrayList<>()).add(w);
+        }
+        next.replaceAll((k, v) -> List.copyOf(v));
+        index = Map.copyOf(next);
+    }
+
+    @SubscribeEvent
+    public static void onServerStarted(ServerStartedEvent e) {
+        rebuild(SettlementData.get(e.getServer()));
+    }
+
+    @SubscribeEvent
+    public static void onServerStopped(ServerStoppedEvent e) {
+        index = Map.of();
+    }
+
+    /** For tests and commands: rebuild from the server's settlements now. */
+    public static void refresh(MinecraftServer server) {
+        rebuild(SettlementData.get(server));
+    }
+
+    private static Pos pos(BlockPos p) {
+        return new Pos(p.getX(), p.getY(), p.getZ());
+    }
+}

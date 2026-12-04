@@ -1,0 +1,13 @@
+{
+  "entity": "creeperoverhaul:birch_creeper",
+  "kind": "monster",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#c:is_birch_forest"
+  ],
+  "drops": "creeperoverhaul:entities/birch_creeper",
+  "weaknesses": [
+    "fire"
+  ]
+}

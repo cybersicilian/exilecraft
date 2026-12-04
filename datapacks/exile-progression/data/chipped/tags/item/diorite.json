@@ -9,8 +9,6 @@
     "chipped:blank_diorite_carving",
     "chipped:carved_diorite",
     "chipped:checkered_diorite_tiles",
-    "chipped:cobbled_diorite",
-    "chipped:cracked_diorite_bricks",
     "chipped:cracked_disordered_diorite_bricks",
     "chipped:cracked_flat_diorite_tiles",
     "chipped:creeper_diorite_carving",
@@ -63,6 +61,15 @@
     "chipped:fine_diorite_pillar",
     "chipped:ornate_diorite_pillar",
     "chipped:simple_diorite_pillar",
-    "chipped:massive_diorite_bricks"
+    "chipped:massive_diorite_bricks",
+    "stoneworks:chiseled_diorite",
+    "stoneworks:cobbled_diorite",
+    "stoneworks:cracked_diorite_bricks",
+    "stoneworks:cracked_diorite_tiles",
+    "stoneworks:diorite_pavers",
+    "stoneworks:diorite_plates",
+    "stoneworks:diorite_shingles",
+    "stoneworks:mossy_cobbled_diorite",
+    "stoneworks:mossy_diorite_bricks"
   ]
 }

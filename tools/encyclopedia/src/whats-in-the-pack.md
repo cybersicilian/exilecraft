@@ -21,7 +21,7 @@ Cohesion tests every mod must pass:
 1. It has a place on the spine: it gates something, or something gates it.
 2. Its materials and power trade with the other pillars, so no pillar is a dead end.
 3. It shows up in the quest book with a reason to engage.
-4. It doesn't duplicate a job another pillar already owns (one storage system, one main ore set, one power currency).
+4. It doesn't duplicate a job another pillar already owns (one storage system, one main ore set, one power currency). Its content can still come in, reworked into that pillar's system (Design tab, one-mod rule 7).
 
 ### Design principle: tech is physical, and it makes things better
 
@@ -177,7 +177,7 @@ A second friend's list added AE2 add-ons, FTB Ultimine, Trash Cans and Colorful 
 
 Exile Core replaces the quest book as the spine. It's a NeoForge 1.21.1 mod we write, scaffolded through Modlab's `neoforge-mod` template. It owns four systems, and each one has a deliberate hook into tech:
 
-1. **Character level and talent tree.** XP comes from kills, bosses and map clears. Talent points unlock nodes, and some nodes are tech keystones: faster Create kinetics near the player, an extra AE2 channel per terminal, Oritech addon slots.
+1. **Skills, character level and perks.** Every skill feeds one character level, as in Skyrim, with no cap (Ian, 29 Nov 2026). Each level gives a perk point for any skill's constellation and an attribute pick, and every tenth level a feat. The tech hooks are perks, such as Engineering's Hand Crank, Overclock and Factory Mind; the separate talent tree is gone. The Skills and perks tab has the detail and wins on skills.
 2. **Gear affixes and rarity, through Apotheosis.** Apotheosis rolls tiered affixes and sockets onto Tinkers gear, and Exile Core ties affix tier to map tier. A Tinkers build you make yourself can be socketed and rerolled until it's as strong as one that dropped. Rerolling and adding affixes uses currency.
 3. **Currency and essences.** These are the ARPG's crafting orbs. They drop in the early game, then can be made by tech: Create mixing and pressing turns essences into currency, and AE2 can autocraft the common ones. That's the main loop that ties combat to factories.
 4. **Map tiers and the map device.** The endgame is tiered instanced maps, like CtE2. Each map device tier is built from tech parts (Create components first, then AE2 processors, then Oritech alloys). Each map tier drops exotic materials that the next tech tier needs.
@@ -194,7 +194,7 @@ The bridges we write or configure:
 
 How you eat and where you live set how fast you learn (Ian, 28 Nov 2026). The idea is lifted from Eco's food and housing and from RuneScape's skilling, built as our own systems in Exile Core. Ian's earlier mceco project brought Eco into Minecraft, and its designs are the first place to reuse from.
 
-**Skills, RuneScape style.** Alongside the combat level, Exile Core tracks gathering and making skills, each levelled by doing it:
+**Skills, RuneScape style.** Alongside the Fight skills, Exile Core tracks gathering and making skills, each levelled by doing it:
 
 | Skill | Levelled by | What its levels unlock |
 | --- | --- | --- |
@@ -431,7 +431,7 @@ This is the detailed roster behind the spine's ladder; the spine diagram stays t
 | 3 | The Mossback Engine (ours) | Verdigris Wilds shrine, by repairing its heart with Create parts | Gearwork Heart | First electricity (Crafts and Additions) |
 | 4 | The Foundry Keeper (ours) | The Sunken Foundry dungeon, called by the bound Archivist | Keeper's Crucible | Tinkers foundry and alloying; opens the Descent, the only way into the Nether |
 | 5 | Mowzie's overworld bosses | Their own structures | Their cores (spine thread) | Per the spine |
-| 6 | The Warden, reworked | Ancient City arena, called with a Sculk Tuning Bell | Echo Heart | Echo resonators: enchanting and Ars tier |
+| 6 | The Warden, reworked | Ancient City arena, called with a Sculk Tuning Bell | Echo Heart (Deeper and Darker's Heart of the Deep, renamed; it also lights the Otherside portal) | Echo resonators: enchanting and Ars tier; the Otherside, the Warden's realm (#328) |
 | 7 | The Wither, reworked | Nether fortress altar | Nether Star | AE2 and Oritech power |
 | 8 | The Ender Dragon, reworked | The End | Seal Shard | Hardmode: the Second Starfall begins |
 | 9 | Second wave (later): three war engines of the old artificer order: the Siege Loom, the Cannon Walker and the Drill Abbot | Woken by the Second Starfall, each called at its buried hangar | One core each: Loom Core, Walker Core, Abbot Core | Late tech, the CelesTech space tier |

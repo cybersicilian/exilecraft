@@ -2713,7 +2713,7 @@
     {
       "id": "celestech:structure_assembler",
       "act": 8,
-      "change": "gate",
+      "change": "recipe",
       "skill": "engineering",
       "level": 55,
       "station": "exile:engineering_bench"
@@ -4846,7 +4846,7 @@
     {
       "id": "oritech:machine_core_1",
       "act": 7,
-      "change": "gate",
+      "change": "recipe",
       "skill": "engineering",
       "level": 46,
       "station": "exile:engineering_bench"
@@ -4854,7 +4854,7 @@
     {
       "id": "oritech:machine_core_2",
       "act": 7,
-      "change": "gate",
+      "change": "recipe",
       "skill": "engineering",
       "level": 46,
       "station": "exile:engineering_bench"
@@ -4862,7 +4862,7 @@
     {
       "id": "oritech:machine_core_3",
       "act": 7,
-      "change": "gate",
+      "change": "recipe",
       "skill": "engineering",
       "level": 46,
       "station": "exile:engineering_bench"
@@ -5039,10 +5039,10 @@
     {
       "id": "oritech:magnetic_coil",
       "act": 7,
-      "change": "gate",
+      "change": "recipe",
       "skill": "engineering",
       "level": 46,
-      "station": "exile:engineering_bench"
+      "station": "oritech:assembler"
     },
     {
       "id": "oritech:metal_beam_block",
@@ -5063,10 +5063,10 @@
     {
       "id": "oritech:motor",
       "act": 7,
-      "change": "gate",
+      "change": "recipe",
       "skill": "engineering",
       "level": 46,
-      "station": "exile:engineering_bench"
+      "station": "oritech:assembler"
     },
     {
       "id": "oritech:netherite_paint",
@@ -5285,10 +5285,10 @@
     {
       "id": "oritech:processing_unit",
       "act": 7,
-      "change": "gate",
+      "change": "recipe",
       "skill": "engineering",
       "level": 46,
-      "station": "exile:engineering_bench"
+      "station": "oritech:assembler"
     },
     {
       "id": "oritech:prometheum_ingot",

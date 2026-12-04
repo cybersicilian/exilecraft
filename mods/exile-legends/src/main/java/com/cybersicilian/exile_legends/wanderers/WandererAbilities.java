@@ -56,7 +56,6 @@ final class WandererAbilities {
                 to.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 140), from);
                 to.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, 140, 1), from);
                 level.playSound(null, to.blockPosition(), SoundEvents.BELL_RESONATE, SoundSource.HOSTILE, 1.2F, 0.5F);
-                if (to instanceof ServerPlayer p) p.displayClientMessage(Component.translatable("exile_legends.wanderer.ringing"), true);
             }
             default -> { }
         }

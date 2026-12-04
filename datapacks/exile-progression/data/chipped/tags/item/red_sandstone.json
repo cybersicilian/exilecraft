@@ -3,15 +3,12 @@
   "values": [
     "red_sandstone",
     "chipped:red_sandstone_mini_tiles",
-    "chipped:red_sandstone_pillar",
     "chipped:red_sandstone_pillar_top",
     "chipped:red_sandstone_scales",
     "chipped:angry_red_sandstone",
     "chipped:blank_red_sandstone_carving",
     "chipped:carved_red_sandstone",
     "chipped:checkered_red_sandstone_tiles",
-    "chipped:cobbled_red_sandstone",
-    "chipped:cracked_red_sandstone_bricks",
     "chipped:cracked_disordered_red_sandstone_bricks",
     "chipped:cracked_flat_red_sandstone_tiles",
     "chipped:creeper_red_sandstone_carving",
@@ -66,6 +63,16 @@
     "chipped:fine_red_sandstone_pillar",
     "chipped:ornate_red_sandstone_pillar",
     "chipped:simple_red_sandstone_pillar",
-    "chipped:massive_red_sandstone_bricks"
+    "chipped:massive_red_sandstone_bricks",
+    "stoneworks:cobbled_red_sandstone",
+    "stoneworks:cracked_red_sandstone_bricks",
+    "stoneworks:cracked_red_sandstone_tiles",
+    "stoneworks:mossy_cobbled_red_sandstone",
+    "stoneworks:mossy_red_sandstone_bricks",
+    "stoneworks:red_sandstone_pavers",
+    "stoneworks:red_sandstone_pillar",
+    "stoneworks:red_sandstone_plates",
+    "stoneworks:red_sandstone_shingles",
+    "stoneworks:red_sandstone_tiles"
   ]
 }

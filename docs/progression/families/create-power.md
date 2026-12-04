@@ -52,7 +52,7 @@ diesel** Oritech (late-tech, Act 7 finite wells; ruling R1); **asphalt** Diesel'
 - **Configs**: `pack/config/createaddition-common.toml` (conversion rates above; amulet effect off),
   `pack/config/light_bulb_addon_create_crafts_and__addions-common.toml` (display in W at 2,000 W per FE/t; grid chunk
   loading off; no Power Grid push target), `pack/config/create_stats-common.toml` (route chunk loading and login nag
-  off), `pack/defaultconfigs/createdieselgenerators-server.toml` (huge engine off; all oil chunks off, including the
+  off), `pack/config/createdieselgenerators-server.toml` (huge engine off; all oil chunks off, including the
   infinite ones: Oritech's wells are the one crude).
 - **Exile Core data**: `skill_xp/create_new_age.json` pays Mining for `create_new_age:thorium_ore` (no longer placed;
   only old worlds hold it). `machine_xp/create_new_age.json` lost its reactor entries in Wave 3. New `machine_xp/` files for createaddition,

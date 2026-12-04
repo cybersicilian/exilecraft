@@ -1,0 +1,25 @@
+{
+  "exp": 0,
+  "inputs": [
+    {
+      "item": "minecraft:flint"
+    },
+    {
+      "tag": "minecraft:coals"
+    },
+    {
+      "tag": "minecraft:coals"
+    },
+    {
+      "tag": "minecraft:coals"
+    },
+    {
+      "tag": "irons_spellbooks:fire_focus"
+    }
+  ],
+  "output": {
+    "count": 1,
+    "id": "ars_nouveau:glyph_ignite"
+  },
+  "type": "ars_nouveau:glyph"
+}

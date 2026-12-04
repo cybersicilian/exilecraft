@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.keep;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.carry.Carrying;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
@@ -88,6 +89,7 @@ public final class KeptState {
 
     private static void onBreak(BlockEvent.BreakEvent event) {
         if (!event.getPlayer().isCreative() || !(event.getLevel() instanceof ServerLevel level)) return;
+        if (Carrying.moving(event.getPlayer())) return; // lifted whole, nothing drops
         BlockPos pos = event.getPos();
         BlockEntity be = level.getBlockEntity(pos);
         if (!(be instanceof KeepsState keeps) || keeps.dropsItselfInCode()) return;

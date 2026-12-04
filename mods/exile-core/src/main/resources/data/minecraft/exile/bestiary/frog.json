@@ -1,0 +1,11 @@
+{
+  "entity": "minecraft:frog",
+  "kind": "creature",
+  "act": 1,
+  "habitat": [
+    "minecraft:mangrove_swamp",
+    "minecraft:swamp"
+  ],
+  "lore": "exile_core.bestiary.minecraft.frog.lore",
+  "behaviour": "exile_core.bestiary.minecraft.frog.behaviour"
+}

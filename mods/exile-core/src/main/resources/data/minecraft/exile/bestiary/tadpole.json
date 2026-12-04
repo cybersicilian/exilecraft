@@ -1,0 +1,11 @@
+{
+  "entity": "minecraft:tadpole",
+  "kind": "creature",
+  "act": 1,
+  "habitat": [
+    "minecraft:mangrove_swamp",
+    "minecraft:swamp"
+  ],
+  "lore": "exile_core.bestiary.minecraft.tadpole.lore",
+  "behaviour": "exile_core.bestiary.minecraft.tadpole.behaviour"
+}

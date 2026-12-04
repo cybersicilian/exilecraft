@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Storage family generator: ledger rows, data pack files, configs and Core data for the storage mods.
 Run: python3 tools/progression/generators/storage/gen.py  (writes the ledger, data pack and Core data; idempotent).
-Configs in pack/config and pack/defaultconfigs are hand-written, not generated."""
+Configs in pack/config are hand-written, not generated."""
 import csv, json, os, re, fnmatch
 
 IDX = "/home/user/content-index"

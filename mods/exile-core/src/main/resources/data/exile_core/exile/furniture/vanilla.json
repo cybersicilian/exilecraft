@@ -29,6 +29,7 @@
   "minecraft:damaged_anvil": {"category": "workbench", "value": 3, "room": "workshop", "act": 1},
   "minecraft:cauldron": {"category": "pot", "value": 2, "room": "any", "act": 1},
   "exile_core:clay_cauldron": {"category": "pot", "value": 1, "room": "any", "act": 0},
+  "exile_core:toilet": {"category": "toilet", "value": 3, "room": "any", "act": 0},
   "exile_core:cauldron": {"category": "pot", "value": 2, "room": "any", "act": 1},
   "minecraft:composter": {"category": "decor", "value": 1, "room": "any", "act": 0},
   "minecraft:jukebox": {"category": "decor", "value": 5, "room": "any", "act": 2},

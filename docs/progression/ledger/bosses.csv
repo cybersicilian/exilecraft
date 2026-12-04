@@ -63,11 +63,11 @@ mowziesmobs,mob:mowziesmobs:foliaath,Foliaath,mob,3,jungle; level band 20-28,,,,
 mowziesmobs,mob:mowziesmobs:grottol,Grottol,mob,1,caves; level band 5-12,,,,loot,datapack,,drops: raw iron (was a diamond)
 mowziesmobs,mob:mowziesmobs:lantern,Lantern,mob,1,dark forest; level band 5-12,,,,keep,datapack,,drops: Luminous Jelly
 mowziesmobs,mob:mowziesmobs:umvuthana,Umvuthana,mob,5,Umvuthana Grove; level band 36-45,,,,loot,datapack,,"drops: feathers, gold coins (masks cut)"
-mowziesmobs,mob:mowziesmobs:umvuthana_raptor,Umvuthana Raptor,mob,5,grove; level band 36-45,,,,keep,datapack,,drops: 
-mowziesmobs,mob:mowziesmobs:umvuthana_crane,Umvuthana Crane,mob,5,grove; level band 36-45,,,,keep,datapack,,drops: 
+mowziesmobs,mob:mowziesmobs:umvuthana_raptor,Umvuthana Raptor,mob,5,grove; level band 36-45,,,,keep,datapack,,drops:
+mowziesmobs,mob:mowziesmobs:umvuthana_crane,Umvuthana Crane,mob,5,grove; level band 36-45,,,,keep,datapack,,drops:
 mowziesmobs,mob:mowziesmobs:bluff,Bluff,mob,5,Monastery; level band 36-45,,,,keep,datapack,,drops: Bluff Rod
 mowziesmobs,mob:mowziesmobs:elokosa,Elokosa,mob,3,jungle; level band 20-28,,,,keep,datapack,,drops: moon paws
-mowziesmobs,mob:mowziesmobs:elokosa_howler,Elokosa Howler,mob,3,jungle; level band 20-28,,,,keep,datapack,,drops: 
+mowziesmobs,mob:mowziesmobs:elokosa_howler,Elokosa Howler,mob,3,jungle; level band 20-28,,,,keep,datapack,,drops:
 mowziesmobs,structure:mowziesmobs:wrought_chamber,Wrought Chamber,structure,4,Frontier and Hardlands rings (config whitelist),,,,worldgen,config,,
 mowziesmobs,structure:mowziesmobs:frostmaw_spawn,Frostmaw Spawn,structure,5,Hardlands snow,,,,worldgen,config,,
 mowziesmobs,structure:mowziesmobs:umvuthana_grove,Umvuthana Grove,structure,5,Hardlands savannas,,,,worldgen,config,,

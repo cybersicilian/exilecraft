@@ -71,10 +71,15 @@ configurations {
 }
 
 repositories {
-    // Modrinth's maven, for First Aid New (the pack's one health mod; Exile Core's body reads its damage model).
+    // Modrinth's maven, for the pack-pinned optional integrations.
     exclusiveContent {
         forRepository { maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' } }
         filter { includeGroup 'maven.modrinth' }
+    }
+    // BlameJared's maven, for Botania: its 1.21.1 port is upstream's beta, published only as snapshots there.
+    exclusiveContent {
+        forRepository { maven { name = 'BlameJared'; url = 'https://maven.blamejared.com' } }
+        filter { includeGroup 'vazkii.botania' }
     }
 }
 
@@ -84,6 +89,70 @@ dependencies {
     // A soft dependency: only body/compat names its classes, behind ModList.isLoaded("firstaid").
     compileOnly 'maven.modrinth:yNbhkSj2:WLe7DUE0'
     localRuntime 'maven.modrinth:yNbhkSj2:WLe7DUE0'
+    // Ender IO 8.2.14-beta (project 49ZofO4f, version dwJgjnxp; Unlicense): the energy conduits, as four wire colours.
+    // Soft: only compat/enderio names its classes, behind ModList.isLoaded("enderio"). Same version as pack/mods/enderio.pw.toml.
+    compileOnly 'maven.modrinth:49ZofO4f:dwJgjnxp'
+    // In the dev run only with -PwithEnderIO (runs EnergyWireGameTest): without the pack's data pack, all of Ender IO's
+    // machines and recipes are live there and skew the congruency audit the other GameTests check.
+    if (project.hasProperty('withEnderIO')) localRuntime 'maven.modrinth:49ZofO4f:dwJgjnxp'
+    // Curios API 9.6.1+1.21.1 (project vvuO3ImH, version 8lywiRts; LGPL-3.0): the ammo slots are its `ammo` slot type.
+    // Soft: only compat/curios names its classes, behind ModList.isLoaded("curios"). Same version as pack/mods/curios.pw.toml.
+    compileOnly 'maven.modrinth:vvuO3ImH:8lywiRts'
+    localRuntime 'maven.modrinth:vvuO3ImH:8lywiRts'
+    // Weather, Storms & Tornadoes 1.21.0-2.8.7 (Weather2, project dv5SFk5T, version yjf2exnB; ARR) and its library
+    // CoroUtil 1.21.0-1.3.8 (project rLLJ1OZM, version H2YXCYUY; ARR): the pack's weather engine. Soft: only
+    // compat/weather2 names its classes, behind ModList.isLoaded("weather2"). Same versions as pack/mods/weather2.pw.toml.
+    compileOnly 'maven.modrinth:dv5SFk5T:yjf2exnB'
+    compileOnly 'maven.modrinth:rLLJ1OZM:H2YXCYUY'
+    // Serene Seasons 10.1.0.9 (project e0bNACJD, version pHEgQQUE; ARR): the season, for wildfire's drying (compat/sereneseasons).
+    compileOnly 'maven.modrinth:e0bNACJD:pHEgQQUE'
+    // In the dev run only with -PwithWeather2 (runs WeatherGameTest), so storms never touch the other GameTests.
+    if (project.hasProperty('withWeather2')) {
+        localRuntime 'maven.modrinth:dv5SFk5T:yjf2exnB'
+        localRuntime 'maven.modrinth:rLLJ1OZM:H2YXCYUY'
+    }
+    // Guns (branch claude/gunsmithing pins them): Iron's Arms 'n Artifice 1.21.1-1.2.0 (project yOy4oSzi, version ulTMIOdu;
+    // ARR) and NTGL 3.2.0 (project 5m2kV8xK, version zd7xJnqO; LGPL-2.1+, Create: Gunsmithing's gun runtime). compileOnly
+    // for the bullet-slot hooks in compat/guns, which are @Pseudo mixins: they apply only when the mod is there.
+    compileOnly 'maven.modrinth:yOy4oSzi:ulTMIOdu'
+    compileOnly 'maven.modrinth:5m2kV8xK:zd7xJnqO'
+
+    // EMI 1.1.24+1.21.1 (Modrinth fRiHVvU7, version 5sIPA1To: the file pack/mods/emi.pw.toml pins), the pack's recipe
+    // viewer. Optional: only compat/emi names its classes, and EMI finds the plugin by its @EmiEntrypoint.
+    compileOnly 'maven.modrinth:fRiHVvU7:5sIPA1To'
+    localRuntime 'maven.modrinth:fRiHVvU7:5sIPA1To'
+    // Iron's Spells 3.16.4 and Iron's Lib 2.4.0, matching pack/mods/*.pw.toml.
+    // Only compat/client/IronsSpellbooksCompat names Iron's API, behind its loaded-mod guard.
+    compileOnly 'maven.modrinth:s4OWxYQQ:Gzh2DpBL'
+    localRuntime 'maven.modrinth:s4OWxYQQ:Gzh2DpBL'
+    localRuntime 'maven.modrinth:9nfaJPtX:26w23ufT'
+    // Iron's development-runtime companions, also pinned to the pack.
+    localRuntime 'maven.modrinth:8BmcQJ2H:fTQxFFMT' // GeckoLib
+    localRuntime 'maven.modrinth:gedNE4y2:HJZB6bmA' // playerAnimator
+    // Curios (declared above, for the ammo slots) also lets the inventory screen show accessory slots.
+    // Sophisticated Backpacks 3.26.23 and Core 1.5.43 (the pack's pins): the worn pack's rows show in the inventory.
+    compileOnly 'maven.modrinth:TyCTlI4b:8YikAvYD'
+    compileOnly 'maven.modrinth:nmoqTijg:h272jVeM'
+    // Carry On 2.2.6.13 (project joEfVgkn, version PV8oLZ1q; LGPL-3.0). A soft dependency: only carry/ names its
+    // classes, behind ModList.isLoaded("carryon"); Construction gates what it can lift (#298).
+    compileOnly 'maven.modrinth:joEfVgkn:PV8oLZ1q'
+    // Just Mob Heads 1.21.1-9.7 (project jzTUm9hE, version B2kIPB5a; ARR, compiled against, never bundled): hunt
+    // trophies for vanilla mobs are its heads. Only hunt/MobHeadsCompat names its classes, behind
+    // ModList.isLoaded("justmobheads").
+    compileOnly 'maven.modrinth:jzTUm9hE:B2kIPB5a'
+    // Botania 1.21.1-457 snapshot 20261116.071116-33 (Botania License), the same jar as pack/mods/botania.pw.toml.
+    // Soft: only compat/botania names its classes, behind ModList.isLoaded("botania") and CEI (Liquid Resonance).
+    compileOnly('vazkii.botania:botania-neoforge-1.21.1:457-20261116.071116-33') { transitive = false } // its POM names JEI, Curios, Patchouli: pinned here instead
+    // In the dev run only with -PwithBotania (runs ResonancePoolGameTest, #384): Botania and its Patchouli, plus Create
+    // 6.0.10, Create Dragons Plus 1.11.9 and Create: Enchantment Industry 2.4.2 for Liquid Resonance and a Create tank.
+    // Opt-in like Ender IO: without the pack's data pack their recipes skew the congruency audit the other tests check.
+    if (project.hasProperty('withBotania')) {
+        localRuntime('vazkii.botania:botania-neoforge-1.21.1:457-20261116.071116-33') { transitive = false }
+        localRuntime 'maven.modrinth:nU0bVIaL:BIogJv2D'   // Patchouli 1.21.1-93
+        localRuntime 'maven.modrinth:LNytGWDc:UjX6dr61'   // Create 6.0.10
+        localRuntime 'maven.modrinth:dzb1a5WV:b0u9vk8C'   // Create Dragons Plus 1.11.9
+        localRuntime 'maven.modrinth:JWGBpFUP:qUpvzZ83'   // Create: Enchantment Industry 2.4.2
+    }
 }
 
 var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {

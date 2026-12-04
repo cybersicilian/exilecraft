@@ -1,0 +1,13 @@
+{
+  "entity": "creeperoverhaul:cave_creeper",
+  "kind": "monster",
+  "act": 3,
+  "level": 30,
+  "habitat": [
+    "#creeperoverhaul:where_creepers_spawn"
+  ],
+  "drops": "creeperoverhaul:entities/cave_creeper",
+  "weaknesses": [
+    "fire"
+  ]
+}

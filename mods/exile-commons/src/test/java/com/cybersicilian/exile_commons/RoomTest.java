@@ -33,6 +33,14 @@ class RoomTest {
     }
 
     @Test
+    void commandPostRoomIsTypedByItsPost() {
+        RoomTypeRules.Verdict post = RoomTypeRules.classify(room(Map.of("command_post", 1, "seat", 1), Set.of()));
+        assertEquals(RoomType.COMMAND_POST, post.best());
+        assertTrue(post.confident());
+        assertNotEquals(RoomType.COMMAND_POST, RoomTypeRules.classify(room(Map.of("desk", 2), Set.of())).best());
+    }
+
+    @Test
     void townHallRequiresLedgerFixture() {
         assertNotEquals(RoomType.TOWN_HALL, RoomTypeRules.classify(
                 room(Map.of("meeting_table", 3, "banner", 4), Set.of())).best());
@@ -89,6 +97,27 @@ class RoomTest {
         assertEquals("The Copper Kettle", judged.name());
         assertEquals(1, calls.get(), "an unchanged room never asks again");
         assertEquals(1, rj.usedToday());
+    }
+
+    @Test
+    void aDisputeReachesTheJudgeEvenForAClearRoomAndSaysSo() {
+        AtomicInteger calls = new AtomicInteger();
+        java.util.List<String> asked = new java.util.ArrayList<>();
+        JudgeService judge = (q, s, schema) -> {
+            calls.incrementAndGet();
+            asked.add(s);
+            return CompletableFuture.completedFuture(Optional.of(Map.of("type", "clinic")));
+        };
+        RoomJudge rj = new RoomJudge(judge, () -> 1_000_000L, Integer.MAX_VALUE);
+        RoomSummary bedroom = room(Map.of("bed", 1, "storage", 1), Set.of());
+        assertEquals(RoomJudge.Source.RULES, rj.type(bedroom, 0).source());
+        assertEquals(0, calls.get(), "a clear room never asks");
+        assertTrue(rj.contest(bedroom));
+        assertTrue(asked.get(0).contains("\"disputed\":true"), "a dispute is a different question, so no cached reply");
+        RoomJudge.Typed after = rj.type(bedroom, 0);
+        assertEquals(RoomJudge.Source.JUDGE, after.source());
+        assertEquals(RoomType.CLINIC, after.type());
+        assertFalse(rj.contest(bedroom), "once per room change");
     }
 
     @Test

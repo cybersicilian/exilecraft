@@ -40,6 +40,7 @@ public final class FolkTraits extends SimplePreparableReloadListener<TraitBook> 
         List<Likes.Food> foods = new ArrayList<>();
         List<String> rooms = new ArrayList<>();
         List<String> given = new ArrayList<>();
+        List<String> female = new ArrayList<>(), male = new ArrayList<>();
         List<String> family = new ArrayList<>();
         for (String ns : rm.getNamespaces()) {
             Optional<Resource> res = rm.getResource(ResourceLocation.fromNamespaceAndPath(ns, "legends/traits.json"));
@@ -64,12 +65,14 @@ public final class FolkTraits extends SimplePreparableReloadListener<TraitBook> 
                 if (likes.has("rooms")) likes.getAsJsonArray("rooms").forEach(j -> rooms.add(j.getAsString()));
                 JsonObject names = root.has("names") ? root.getAsJsonObject("names") : new JsonObject();
                 if (names.has("given")) names.getAsJsonArray("given").forEach(j -> given.add(j.getAsString()));
+                if (names.has("female")) names.getAsJsonArray("female").forEach(j -> female.add(j.getAsString()));
+                if (names.has("male")) names.getAsJsonArray("male").forEach(j -> male.add(j.getAsString()));
                 if (names.has("family")) names.getAsJsonArray("family").forEach(j -> family.add(j.getAsString()));
             } catch (Exception e) {
                 ExileLegends.LOG.error("Bad legends/traits.json in {}", ns, e);
             }
         }
-        return new TraitBook(new ArrayList<>(traits.values()), materials, foods, rooms, given, family);
+        return new TraitBook(new ArrayList<>(traits.values()), materials, foods, rooms, given, female, male, family);
     }
 
     private static Trait trait(String id, JsonObject o) {

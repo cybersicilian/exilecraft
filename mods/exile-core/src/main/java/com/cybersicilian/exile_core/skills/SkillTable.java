@@ -29,8 +29,13 @@ import net.minecraft.util.profiling.ProfilerFiller;
 public final class SkillTable {
     public record Unlock(int level, String text) {}
 
+    /**
+     * One skill's table. {@code grants} are counts some perk nodes add (node id to {grant to amount}), from a node's
+     * optional {@code "grants"} object: e.g. a pockets node grants {@code inventory.rows: 1}.
+     */
     public record Def(Skill skill, String trainedBy, String stations, Map<String, Double> bonuses,
-                      Map<String, String> bonusText, List<Unlock> unlocks, Perks.Constellation constellation) {}
+                      Map<String, String> bonusText, List<Unlock> unlocks, Perks.Constellation constellation,
+                      Map<String, Map<String, Integer>> grants) {}
 
     public static final Skills SKILLS = new Skills();
     public static final Backgrounds BACKGROUNDS = new Backgrounds();
@@ -50,6 +55,14 @@ public final class SkillTable {
         int dot = id.indexOf('.');
         if (dot < 0) return Optional.empty();
         return Skill.byId(id.substring(0, dot)).flatMap(SkillTable::constellation).flatMap(c -> c.node(id));
+    }
+
+    /** What a perk node grants, e.g. {@code inventory.rows -> 1}; empty for most nodes. */
+    public static Map<String, Integer> grants(String nodeId) {
+        int dot = nodeId.indexOf('.');
+        if (dot < 0) return Map.of();
+        return Skill.byId(nodeId.substring(0, dot)).flatMap(SkillTable::def)
+                .map(d -> d.grants().getOrDefault(nodeId, Map.of())).orElse(Map.of());
     }
 
     /** The level-99 figure for a stat such as "mining.dig_speed", or 0 when unknown. */
@@ -99,6 +112,7 @@ public final class SkillTable {
                 unlocks.add(new Unlock(u.get("level").getAsInt(), u.get("text").getAsString()));
             }
             List<Perks.Node> nodes = new ArrayList<>();
+            Map<String, Map<String, Integer>> grants = new LinkedHashMap<>();
             JsonObject root = o.getAsJsonObject("root");
             Perks.Node rootNode = Perks.Constellation.root(skill, root.get("name").getAsString(), root.get("text").getAsString());
             nodes.add(rootNode);
@@ -113,11 +127,18 @@ public final class SkillTable {
                     String requires = n.has("requires") ? skill.id() + "." + n.get("requires").getAsString() : previous;
                     nodes.add(new Perks.Node(id, skill, n.get("name").getAsString(), n.get("text").getAsString(), branch,
                             requires, level, level >= 90));
+                    if (n.has("grants")) {
+                        Map<String, Integer> g = new LinkedHashMap<>();
+                        for (Map.Entry<String, JsonElement> e : n.getAsJsonObject("grants").entrySet()) {
+                            g.put(e.getKey(), e.getValue().getAsInt());
+                        }
+                        grants.put(id, Map.copyOf(g));
+                    }
                     previous = id;
                 }
             }
             return new Def(skill, str(o, "trained_by"), str(o, "stations"), bonuses, bonusText, unlocks,
-                    new Perks.Constellation(skill, nodes));
+                    new Perks.Constellation(skill, nodes), Map.copyOf(grants));
         }
 
         private static String str(JsonObject o, String k) { return o.has(k) ? o.get(k).getAsString() : ""; }

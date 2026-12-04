@@ -1,5 +1,6 @@
 package rearth.oritech.api.screen.data;
 
+import rearth.oritech.util.EnergyUnits;
 import dev.architectury.fluid.FluidStack;
 import dev.architectury.hooks.fluid.FluidStackHooks;
 import net.minecraft.network.chat.Component;
@@ -110,14 +111,14 @@ public abstract class DisplayDataSource {
         float percentage = (float) amount / max;
         
         var res = Component.translatable("tooltip.oritech.energy_usage_base",
-          TooltipHelper.getEnergyText(amount),
-          TooltipHelper.getEnergyText(max),
+          EnergyUnits.joules(amount),
+          EnergyUnits.joules(max),
           String.format("%.1f", percentage * 100));
         
         if (showUsage)
-            res = res.append(Component.translatable("tooltip.oritech.energy_usage_usage", TooltipHelper.getEnergyText(usage)));
+            res = res.append(Component.translatable("tooltip.oritech.energy_usage_usage", EnergyUnits.watts(usage)));
         if (showTransfer)
-            res = res.append(Component.translatable("tooltip.oritech.energy_usage_transfer", TooltipHelper.getEnergyText(transfer)));
+            res = res.append(Component.translatable("tooltip.oritech.energy_usage_transfer", EnergyUnits.watts(transfer)));
         
         
         return res;

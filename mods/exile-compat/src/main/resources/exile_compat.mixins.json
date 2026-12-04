@@ -6,7 +6,8 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "SableCollidePortalMixin",
-    "SableTrackingPortalMixin"
+    "SableTrackingPortalMixin",
+    "SableIdlePhysicsMixin"
   ],
   "client": [
     "SableStandupPortalMixin"

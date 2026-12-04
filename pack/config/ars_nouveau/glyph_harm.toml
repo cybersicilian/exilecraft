@@ -1,0 +1,8 @@
+# Ars glyph glyph_harm: cut (damage glyph: fighting is Iron's Spells' job)
+# Written by tools/progression/generators/ars/ars_gen.py; only the keys the pack changes.
+
+[general]
+	# damage glyph: fighting is Iron's Spells' job
+	enabled = false
+	# not a starter glyph
+	starter = false

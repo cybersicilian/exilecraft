@@ -1,0 +1,172 @@
+{
+  "_comment": "Per Commons profession: the vanilla point-of-interest types that count as its work site (a townsperson spends the work hours by the nearest one), the item held while working, the vanilla villager professions that become it when a villager turns townsperson, and whether it is a duty (kept by the town, not chosen on the job market).",
+  "farmer": {
+    "poi": [
+      "minecraft:farmer"
+    ],
+    "held": "minecraft:wheat",
+    "villagers": [
+      "minecraft:farmer"
+    ]
+  },
+  "herder": {
+    "poi": [
+      "minecraft:shepherd",
+      "minecraft:butcher"
+    ],
+    "held": "minecraft:lead",
+    "villagers": []
+  },
+  "shepherd": {
+    "poi": [
+      "minecraft:shepherd"
+    ],
+    "held": "minecraft:shears",
+    "villagers": [
+      "minecraft:shepherd"
+    ]
+  },
+  "fisher": {
+    "poi": [
+      "minecraft:fisherman"
+    ],
+    "held": "minecraft:fishing_rod",
+    "villagers": [
+      "minecraft:fisherman"
+    ]
+  },
+  "cook": {
+    "poi": [
+      "minecraft:butcher"
+    ],
+    "held": "minecraft:bread",
+    "villagers": []
+  },
+  "butcher": {
+    "poi": [
+      "minecraft:butcher"
+    ],
+    "held": "minecraft:porkchop",
+    "villagers": [
+      "minecraft:butcher"
+    ]
+  },
+  "miner": {
+    "poi": [
+      "minecraft:mason"
+    ],
+    "held": "minecraft:torch",
+    "villagers": []
+  },
+  "mason": {
+    "poi": [
+      "minecraft:mason"
+    ],
+    "held": "minecraft:bricks",
+    "villagers": [
+      "minecraft:mason"
+    ]
+  },
+  "smith": {
+    "poi": [
+      "minecraft:armorer",
+      "minecraft:toolsmith"
+    ],
+    "held": "minecraft:iron_ingot",
+    "villagers": []
+  },
+  "toolsmith": {
+    "poi": [
+      "minecraft:toolsmith"
+    ],
+    "held": "minecraft:iron_ingot",
+    "villagers": [
+      "minecraft:toolsmith"
+    ]
+  },
+  "armorer": {
+    "poi": [
+      "minecraft:armorer"
+    ],
+    "held": "minecraft:chain",
+    "villagers": [
+      "minecraft:armorer"
+    ]
+  },
+  "weaponsmith": {
+    "poi": [
+      "minecraft:weaponsmith"
+    ],
+    "held": "minecraft:iron_ingot",
+    "villagers": [
+      "minecraft:weaponsmith"
+    ]
+  },
+  "mechanic": {
+    "poi": [
+      "minecraft:toolsmith"
+    ],
+    "held": "create:wrench",
+    "villagers": []
+  },
+  "builder": {
+    "poi": [
+      "minecraft:mason"
+    ],
+    "held": "minecraft:bricks",
+    "villagers": []
+  },
+  "tailor": {
+    "poi": [
+      "minecraft:leatherworker"
+    ],
+    "held": "minecraft:leather",
+    "villagers": [
+      "minecraft:leatherworker"
+    ]
+  },
+  "fletcher": {
+    "poi": [
+      "minecraft:fletcher"
+    ],
+    "held": "minecraft:arrow",
+    "villagers": [
+      "minecraft:fletcher"
+    ]
+  },
+  "scribe": {
+    "poi": [
+      "minecraft:librarian"
+    ],
+    "held": "minecraft:book",
+    "villagers": [
+      "minecraft:librarian"
+    ]
+  },
+  "cartographer": {
+    "poi": [
+      "minecraft:cartographer"
+    ],
+    "held": "minecraft:map",
+    "villagers": [
+      "minecraft:cartographer"
+    ]
+  },
+  "cleric": {
+    "poi": [
+      "minecraft:cleric"
+    ],
+    "held": "minecraft:glass_bottle",
+    "villagers": [
+      "minecraft:cleric"
+    ]
+  },
+  "guard": {
+    "poi": [
+      "minecraft:meeting"
+    ],
+    "held": "minecraft:iron_sword",
+    "villagers": [],
+    "duty": true
+  }
+}

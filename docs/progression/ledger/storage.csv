@@ -33,8 +33,8 @@ ae2,ae2:charged_certus_quartz_crystal,Charged Certus Quartz Crystal,,7,"The Act 
 ae2,ae2:certus_quartz_dust,Certus Quartz Dust,,7,Act 7 inscriber,exile:engineering_bench,engineering,46,keep,none,,
 ae2,ae2:silicon,Silicon,,7,"Quartz blend (quartz, carbon, sand) reduced in a furnace (ExtendedAE recipe)",exile:engineering_bench,engineering,46,recipe,datapack,,"AE2's certus-dust smelting removed: one silicon recipe, SiO2 + C (materials family may move it)"
 ae2,mechanic:certus_growth_in_liquid_resonance,,mechanic,7,Item transforms in a Liquid Resonance pool,,,,recipe,datapack,,ae2:transform circumstance changed from water to the fluid tag #c:experience (Liquid Resonance); fluix stays in water
-ae2,ae2:inscriber,Inscriber,,7,Steel (Act 4) and nickel (Act 7) at the engineering bench,exile:engineering_bench,engineering,46,gate,datapack,,The AE2 gate: every processor goes through it
-ae2,ae2:charger,Charger,,7,Steel and nickel (Act 7); FE from the Oritech network,exile:engineering_bench,engineering,46,gate,datapack,,
+ae2,ae2:inscriber,Inscriber,,7,Steel and nickel on a Create mechanical press (weave),exile:engineering_bench,engineering,46,recipe,datapack,,The AE2 gate: every processor goes through it. Industry weave: AE2 starts on a Create press (was a vanilla piston)
+ae2,ae2:charger,Charger,,7,Steel and nickel round an Oritech magnetic coil (weave); FE from the Oritech network,exile:engineering_bench,engineering,46,recipe,datapack,,Industry weave: charges by induction through an Oritech coil
 ae2,ae2:controller,ME Controller,,7,"A Nether Star (the Wither, Act 7)",exile:engineering_bench,engineering,46,gate,datapack,,Boss core gates the controller (whats-in-the-pack)
 ae2,ae2:condenser,Matter Condenser,,8,"Platinum (Act 8, Hardmode)",exile:engineering_bench,engineering,55,gate,datapack,,Matter condensing is Hardmode
 ae2,ae2:matter_ball,Matter Ball,,8,Matter condenser (Act 8),exile:engineering_bench,engineering,55,keep,none,,
@@ -56,7 +56,7 @@ ae2,ae2:vibration_chamber,Vibration Chamber,,-,Cut,,,,cut,datapack,ae2:energy_ac
 ae2,ae2:crystal_resonance_generator,Crystal Resonance Generator,,-,Cut,,,,cut,datapack,ae2:energy_acceptor,Free power; FE comes from Oritech
 ae2,ae2:creative_energy_cell,Creative Energy Cell,,-,Cut,,,,cut,datapack,ae2:energy_cell,Creative only
 ae2,ae2:creative_storage_cell,Creative ME Storage Cell,,-,Cut,,,,cut,datapack,ae2:item_storage_cell_4k,Creative only
-ae2,ae2:energy_acceptor,Energy Acceptor,,7,AE2 parts: certus and fluix (Act 7 growth) and processors from the Act 7 inscriber,exile:engineering_bench,engineering,46,keep,none,,Takes FE from the Oritech cable network
+ae2,ae2:energy_acceptor,Energy Acceptor,,7,Iron and quartz glass round a Crafts & Additions capacitor (weave),exile:engineering_bench,engineering,46,recipe,datapack,,Takes FE from the Oritech cable network. Industry weave: the capacitor replaces a copper ingot
 ae2,ae2:fe_p2p_tunnel,Energy P2P Tunnel,,-,Cut,,,,cut,datapack,oritech energy cables,FE transport is Oritech cables; attunement tag emptied
 ae2,ae2:fluid_p2p_tunnel,Fluid P2P Tunnel,,-,Cut,,,,cut,datapack,create:fluid_pipe,Fluids move in Create pipes; attunement tag emptied
 ae2,recipe:ae2:p2p_attunements,,recipe,7,Attuning an ME P2P tunnel,,,,retag,datapack,,#ae2:p2p_attunements/fe_p2p_tunnel and fluid_p2p_tunnel replaced with empty lists; capability attunement still needs a hook
@@ -300,3 +300,6 @@ megacells,megacells:cell_dock,ME Cell Dock,,7,Merged into its replacement,,,,mer
 megacells,megacells:portable_cell_workbench,Portable Cell Workbench,,8,Merged into its replacement,,,,merge,datapack,ae2:cell_workbench,Wave 3 consolidation: one item per job. The cell workbench is the one place to configure a cell
 megacells,megacells:mega_item_cell_housing,MEGA Item Cell Housing,,8,Merged into its replacement,,,,merge,datapack,ae2:item_cell_housing,Wave 3 consolidation: one item per job. Its only use left was the portable workbench
 megacells,megacells:sky_bronze_*,,,-,Cut,,,,cut,datapack,megacells:sky_steel_ingot,"Wave 3 consolidation: one item per job. Dead end: only MEGA fluid cells and housings used it, and those are merged"
+exile_core,exile_core:arrow_rack,Arrow Rack,block,0,"Sticks and cordage, at the crafting stump",,,,keep,none,,"Ammo store (docs/ammo-and-turrets.md): holds #curios:ammo only; opening it refills the worn arrow slots; nearby storage reads it"
+exile_core,exile_core:ammo_crate,Ammo Crate,block,1,Planks and iron nuggets (guns open in Act 1),,,,keep,none,,"Ammo store: holds #curios:bullets only; opening it refills the worn bullet slots"
+exile_core,exile_core:munitions_rack,Munitions Rack,block,3,Iron sheets and planks (Create Big Cannons opens in Act 3),,,,keep,none,,"Ammo store: holds CBC shells, charges and cartridges, placeable or not (other storage refuses placeable blocks); fire control loads from it"

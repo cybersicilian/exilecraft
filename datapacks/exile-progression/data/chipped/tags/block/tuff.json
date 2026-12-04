@@ -9,8 +9,6 @@
     "chipped:blank_tuff_carving",
     "chipped:carved_tuff",
     "chipped:checkered_tuff_tiles",
-    "chipped:cobbled_tuff",
-    "chipped:cracked_tuff_bricks",
     "chipped:cracked_disordered_tuff_bricks",
     "chipped:cracked_flat_tuff_tiles",
     "chipped:creeper_tuff_carving",
@@ -63,6 +61,14 @@
     "chipped:fine_tuff_pillar",
     "chipped:ornate_tuff_pillar",
     "chipped:simple_tuff_pillar",
-    "chipped:massive_tuff_bricks"
+    "chipped:massive_tuff_bricks",
+    "stoneworks:cobbled_tuff",
+    "stoneworks:cracked_tuff_bricks",
+    "stoneworks:cracked_tuff_tiles",
+    "stoneworks:mossy_cobbled_tuff",
+    "stoneworks:mossy_tuff_bricks",
+    "stoneworks:tuff_pavers",
+    "stoneworks:tuff_plates",
+    "stoneworks:tuff_shingles"
   ]
 }

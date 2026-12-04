@@ -1,0 +1,11 @@
+{
+  "entity": "minecraft:zombie",
+  "kind": "monster",
+  "act": 0,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "drops": "minecraft:entities/zombie",
+  "lore": "exile_core.bestiary.minecraft.zombie.lore",
+  "behaviour": "exile_core.bestiary.minecraft.zombie.behaviour"
+}

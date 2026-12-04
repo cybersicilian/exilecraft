@@ -1,0 +1,17 @@
+{
+  "_comment": "The weather hazards' numbers (docs/weather.md). Every key is optional; these are the rules' defaults. tornado_caps follows the ring radii in docs/worldgen.md: the strongest funnel allowed within each distance of the Foundry.",
+  "tornado_caps": [
+    { "within": 1200, "max_f": 0 },
+    { "within": 3000, "max_f": 1 },
+    { "within": 5400, "max_f": 2 },
+    { "within": 7800, "max_f": 3 },
+    { "within": 10000, "max_f": 5 }
+  ],
+  "wildfire": { "enabled": true, "dry_days": 3, "min_temperature": 0.5, "max_downfall": 0.8, "step_ticks": 40,
+    "life_steps": 90, "ignitions_per_step": 6, "reach": 4, "starved_steps": 4, "max_fronts": 4 },
+  "flood": { "enabled": true, "cell_size": 48, "soak_ticks_per_rise": 2400, "max_rise": 2, "max_blocks": 1500,
+    "recede_ticks": 3000, "dry_rate": 0.25 },
+  "exposure": { "enabled": true, "min_intensity": 0.3, "harm_intensity": 0.8, "scour_ticks": 60, "scour_damage": 1,
+    "armour_wear": 1 },
+  "forecast": { "enabled": true, "horizon_ticks": 24000, "check_ticks": 200 }
+}

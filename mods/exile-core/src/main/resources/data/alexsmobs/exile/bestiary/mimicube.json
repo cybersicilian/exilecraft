@@ -1,0 +1,10 @@
+{
+  "entity": "alexsmobs:mimicube",
+  "kind": "monster",
+  "act": 8,
+  "level": 80,
+  "habitat": [
+    "minecraft:the_end"
+  ],
+  "drops": "alexsmobs:entities/mimicube"
+}

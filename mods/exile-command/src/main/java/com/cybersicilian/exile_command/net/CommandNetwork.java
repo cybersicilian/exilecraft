@@ -1,0 +1,162 @@
+package com.cybersicilian.exile_command.net;
+
+import com.cybersicilian.exile_command.ExileCommand;
+import com.cybersicilian.exile_command.logic.Stance;
+import com.cybersicilian.exile_command.order.OrderKind;
+import com.cybersicilian.exile_command.order.Orders;
+import com.cybersicilian.exile_command.post.Sessions;
+import com.cybersicilian.exile_command.role.RoleKind;
+import io.netty.buffer.ByteBuf;
+import java.util.List;
+import java.util.Map;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+
+/**
+ * The view's messages. Server to client: open and close the view, the units in sight (every 10 ticks), the town line
+ * (every 40), and an under-attack alert. Client to server: leave the view, an order, and a role change.
+ */
+public final class CommandNetwork {
+    private static final StreamCodec<ByteBuf, Stance> STANCE = ByteBufCodecs.idMapper(i -> Stance.values()[i], Stance::ordinal);
+
+    private CommandNetwork() {
+    }
+
+    /** Server to client: open the tactical view at this post, seeing this far. */
+    public record OpenView(BlockPos post, int range) implements CustomPacketPayload {
+        public static final Type<OpenView> TYPE = new Type<>(ExileCommand.id("open_view"));
+        public static final StreamCodec<ByteBuf, OpenView> CODEC = StreamCodec.composite(
+                BlockPos.STREAM_CODEC, OpenView::post, ByteBufCodecs.VAR_INT, OpenView::range, OpenView::new);
+
+        @Override
+        public Type<OpenView> type() {
+            return TYPE;
+        }
+    }
+
+    /** Server to client: the session ended (damage, walked off, post broken). */
+    public record CloseView() implements CustomPacketPayload {
+        public static final CloseView INSTANCE = new CloseView();
+        public static final Type<CloseView> TYPE = new Type<>(ExileCommand.id("close_view"));
+        public static final StreamCodec<ByteBuf, CloseView> CODEC = StreamCodec.unit(INSTANCE);
+
+        @Override
+        public Type<CloseView> type() {
+            return TYPE;
+        }
+    }
+
+    /** Client to server: the player closed the view. */
+    public record LeaveView() implements CustomPacketPayload {
+        public static final LeaveView INSTANCE = new LeaveView();
+        public static final Type<LeaveView> TYPE = new Type<>(ExileCommand.id("leave_view"));
+        public static final StreamCodec<ByteBuf, LeaveView> CODEC = StreamCodec.unit(INSTANCE);
+
+        @Override
+        public Type<LeaveView> type() {
+            return TYPE;
+        }
+    }
+
+    /**
+     * Client to server: an order for these units (entity ids), at a block or on an entity. {@code queue} adds a
+     * move after the units' current waypoints; {@code stance} is the new stance for a STANCE command.
+     */
+    public record Command(List<Integer> units, OrderKind kind, BlockPos target, int targetEntity, boolean queue,
+                          Stance stance) implements CustomPacketPayload {
+        public static final Type<Command> TYPE = new Type<>(ExileCommand.id("command"));
+        public static final StreamCodec<ByteBuf, Command> CODEC = StreamCodec.composite(
+                ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.list(256)), Command::units, OrderKind.STREAM_CODEC, Command::kind,
+                BlockPos.STREAM_CODEC, Command::target, ByteBufCodecs.VAR_INT, Command::targetEntity,
+                ByteBufCodecs.BOOL, Command::queue, STANCE, Command::stance, Command::new);
+
+        @Override
+        public Type<Command> type() {
+            return TYPE;
+        }
+    }
+
+    /** Client to server: give these units this role. */
+    public record SetRole(List<Integer> units, RoleKind role) implements CustomPacketPayload {
+        public static final Type<SetRole> TYPE = new Type<>(ExileCommand.id("set_role"));
+        public static final StreamCodec<ByteBuf, SetRole> CODEC = StreamCodec.composite(
+                ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.list(256)), SetRole::units, RoleKind.STREAM_CODEC, SetRole::role, SetRole::new);
+
+        @Override
+        public Type<SetRole> type() {
+            return TYPE;
+        }
+    }
+
+    /** Server to client: every unit the commander can see, as {@link UnitState}s. */
+    public record Units(List<UnitState> units) implements CustomPacketPayload {
+        public static final Type<Units> TYPE = new Type<>(ExileCommand.id("units"));
+        public static final StreamCodec<FriendlyByteBuf, Units> CODEC =
+                UnitState.CODEC.apply(ByteBufCodecs.list(512)).map(Units::new, Units::units);
+
+        @Override
+        public Type<Units> type() {
+            return TYPE;
+        }
+    }
+
+    /** Server to client: blocks waiting to be put back around the post, and what the stores lack to do it. */
+    public record Town(int repairs, Map<ResourceLocation, Integer> lacking) implements CustomPacketPayload {
+        public static final Type<Town> TYPE = new Type<>(ExileCommand.id("town"));
+        public static final StreamCodec<ByteBuf, Town> CODEC = StreamCodec.composite(
+                ByteBufCodecs.VAR_INT, Town::repairs,
+                ByteBufCodecs.map(java.util.HashMap::new, ResourceLocation.STREAM_CODEC, ByteBufCodecs.VAR_INT, 64), Town::lacking,
+                Town::new);
+
+        @Override
+        public Type<Town> type() {
+            return TYPE;
+        }
+    }
+
+    /** Server to client: this unit is being hurt. */
+    public record Alert(int unit) implements CustomPacketPayload {
+        public static final Type<Alert> TYPE = new Type<>(ExileCommand.id("alert"));
+        public static final StreamCodec<ByteBuf, Alert> CODEC = ByteBufCodecs.VAR_INT.map(Alert::new, Alert::unit);
+
+        @Override
+        public Type<Alert> type() {
+            return TYPE;
+        }
+    }
+
+    public static void register(RegisterPayloadHandlersEvent event) {
+        event.registrar("2")
+                .playToClient(OpenView.TYPE, OpenView.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> ClientBridge.open(msg)))
+                .playToClient(CloseView.TYPE, CloseView.CODEC, (msg, ctx) -> ctx.enqueueWork(ClientBridge::close))
+                .playToClient(Units.TYPE, Units.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> ClientBridge.units(msg)))
+                .playToClient(Town.TYPE, Town.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> ClientBridge.town(msg)))
+                .playToClient(Alert.TYPE, Alert.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> ClientBridge.alert(msg)))
+                .playToServer(LeaveView.TYPE, LeaveView.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
+                    if (ctx.player() instanceof ServerPlayer p) Sessions.left(p);
+                }))
+                .playToServer(Command.TYPE, Command.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
+                    if (ctx.player() instanceof ServerPlayer p) command(p, msg);
+                }))
+                .playToServer(SetRole.TYPE, SetRole.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
+                    if (ctx.player() instanceof ServerPlayer p && Orders.setRole(p.serverLevel(), p, msg.units(), msg.role()) == 0) {
+                        p.displayClientMessage(Component.translatable("message.exile_command.out_of_sight"), true);
+                    }
+                }));
+    }
+
+    private static void command(ServerPlayer player, Command msg) {
+        Sessions.Session s = Sessions.get(player);
+        if (s == null || msg.units().isEmpty()) return;
+        int n = Orders.issue(player.serverLevel(), s.post(), s.range(), player, msg.units(), msg.kind(), msg.target(),
+                msg.targetEntity(), msg.queue(), msg.stance());
+        if (n == 0) player.displayClientMessage(Component.translatable("message.exile_command.out_of_sight"), true);
+    }
+}

@@ -2731,7 +2731,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 22,
-      "station": "minecraft:blast_furnace"
+      "station": "exile_core:blast_furnace"
     },
     {
       "id": "twilightforest:ironwood_leggings",
@@ -3043,7 +3043,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 30,
-      "station": "minecraft:blast_furnace"
+      "station": "exile_core:blast_furnace"
     },
     {
       "id": "twilightforest:knightmetal_leggings",

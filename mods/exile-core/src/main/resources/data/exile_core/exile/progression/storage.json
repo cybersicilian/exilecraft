@@ -407,7 +407,7 @@
     {
       "id": "ae2:charger",
       "act": 7,
-      "change": "gate",
+      "change": "recipe",
       "skill": "engineering",
       "level": 46,
       "station": "exile:engineering_bench"
@@ -745,7 +745,7 @@
     {
       "id": "ae2:energy_acceptor",
       "act": 7,
-      "change": "keep",
+      "change": "recipe",
       "skill": "engineering",
       "level": 46,
       "station": "exile:engineering_bench"
@@ -1177,7 +1177,7 @@
     {
       "id": "ae2:inscriber",
       "act": 7,
-      "change": "gate",
+      "change": "recipe",
       "skill": "engineering",
       "level": 46,
       "station": "exile:engineering_bench"

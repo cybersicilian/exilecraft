@@ -1,0 +1,10 @@
+{
+  "entity": "alexsmobs:gelada_monkey",
+  "kind": "creature",
+  "act": 2,
+  "level": 20,
+  "habitat": [
+    "#c:is_mountain"
+  ],
+  "drops": "alexsmobs:entities/gelada_monkey"
+}

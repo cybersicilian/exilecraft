@@ -1,0 +1,10 @@
+{
+  "entity": "friendsandfoes:glare",
+  "kind": "creature",
+  "act": 3,
+  "level": 30,
+  "habitat": [
+    "minecraft:lush_caves"
+  ],
+  "drops": "friendsandfoes:entities/glare"
+}

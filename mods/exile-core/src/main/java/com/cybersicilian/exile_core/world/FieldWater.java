@@ -1,0 +1,124 @@
+package com.cybersicilian.exile_core.world;
+
+import com.cybersicilian.exile.rules.Irrigation;
+import com.cybersicilian.exile.rules.RoomClimate;
+import com.cybersicilian.exile_core.ExileCore;
+import javax.annotation.Nullable;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.FarmBlock;
+import net.minecraft.world.level.block.LiquidBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.material.FluidState;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.level.block.CropGrowEvent;
+
+/**
+ * In a dry place, watering a field costs water (#475; the rule is {@link Irrigation}, numbers from the finite-world
+ * table's {@code irrigation}). Only crops standing on farmland count; cactus, cane and saplings are untouched.
+ * <ul>
+ *   <li><b>Parched.</b> Where the outdoor band is dry and the farmland is dry (vanilla moisture 0: no water within
+ *   4), a crop keeps a third of vanilla's growth, unless it is in {@code #exile_core:crops/dry}.</li>
+ *   <li><b>Watered.</b> Moist farmland grows at full speed, and each stage grown adds its draw to the chunk's
+ *   ledger ({@link FieldWaterData}). Each whole bucket owed drinks the nearest still water block (a source, or a
+ *   waterlogged block) within vanilla's hydration box of the crop's farmland, then within {@link #WIDE} blocks; with
+ *   none in reach the debt waits for the next stage.</li>
+ * </ul>
+ * Moisture from flowing water fed by a source out of reach still counts as watered; the source is charged once
+ * one is in reach. Ditches, ollas and cisterns (#475 steps 2 and 3) will become further places to draw from.
+ */
+public final class FieldWater {
+    /** Crops of the dry band, which need no watering (millet, sorghum and the like as they join the pack). */
+    public static final TagKey<Block> DRY_CROPS =
+            TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "crops/dry"));
+    /** Vanilla's hydration reach: 4 blocks out, the farmland's level and one above. */
+    static final int REACH = 4;
+    /** How far to look for a water block when none is within {@link #REACH}. */
+    static final int WIDE = 8;
+
+    private FieldWater() {}
+
+    static void init() {
+        NeoForge.EVENT_BUS.addListener(FieldWater::onPre);
+        NeoForge.EVENT_BUS.addListener(FieldWater::onPost);
+    }
+
+    /** What the rule makes of the crop at {@code crop}, or null when it is not standing on farmland. */
+    @Nullable
+    public static Irrigation.Field fieldAt(ServerLevel level, BlockPos crop, BlockState state) {
+        BlockState soil = level.getBlockState(crop.below());
+        if (!(soil.getBlock() instanceof FarmBlock)) return null;
+        boolean watered = soil.hasProperty(FarmBlock.MOISTURE) && soil.getValue(FarmBlock.MOISTURE) > 0;
+        return Irrigation.field(RoomClimates.outdoor(level, crop), state.is(DRY_CROPS), watered);
+    }
+
+    private static void onPre(CropGrowEvent.Pre e) {
+        if (!(e.getLevel() instanceof ServerLevel level) || e.getResult() == CropGrowEvent.Pre.Result.DO_NOT_GROW) return;
+        Irrigation.Field field = fieldAt(level, e.getPos(), e.getState());
+        if (field == null) return;
+        if (Irrigation.holdsBack(field, FiniteWorldTable.INSTANCE.irrigation(), level.random.nextDouble()))
+            e.setResult(CropGrowEvent.Pre.Result.DO_NOT_GROW);
+    }
+
+    private static void onPost(CropGrowEvent.Post e) {
+        if (!(e.getLevel() instanceof ServerLevel level)) return;
+        if (fieldAt(level, e.getPos(), e.getOriginalState()) != Irrigation.Field.WATERED) return;
+        drawStage(level, e.getPos());
+    }
+
+    /** One stage grown at {@code crop}: its draw goes on the chunk's ledger, and whole buckets drink water blocks. */
+    public static void drawStage(ServerLevel level, BlockPos crop) {
+        Irrigation.Tuning t = FiniteWorldTable.INSTANCE.irrigation();
+        RoomClimate.Outdoor outdoor = RoomClimates.outdoor(level, crop);
+        FieldWaterData data = FieldWaterData.get(level);
+        ChunkPos chunk = new ChunkPos(crop);
+        Irrigation.Drink drink = Irrigation.drink(data.owed(chunk), Irrigation.stageDraw(outdoor, t), t);
+        int unpaid = 0;
+        for (int i = 0; i < drink.sourcesDrunk(); i++) if (!drinkNearest(level, crop.below())) unpaid++;
+        data.setOwed(chunk, drink.owedMb() + unpaid * t.sourceMb());
+    }
+
+    /** Drinks the still water block nearest the farmland; false when none is in reach. */
+    static boolean drinkNearest(ServerLevel level, BlockPos farmland) {
+        BlockPos water = nearestWater(level, farmland, REACH);
+        if (water == null) water = nearestWater(level, farmland, WIDE);
+        if (water == null) return false;
+        BlockState s = level.getBlockState(water);
+        if (s.hasProperty(BlockStateProperties.WATERLOGGED)) level.setBlock(water, s.setValue(BlockStateProperties.WATERLOGGED, false), Block.UPDATE_ALL);
+        else level.setBlock(water, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+        level.playSound(null, water, SoundEvents.BUCKET_FILL, SoundSource.BLOCKS, 0.4f, 1.4f);
+        return true;
+    }
+
+    /** The nearest drinkable water block in the box {@code r} out, from the farmland's level to one above. */
+    @Nullable
+    static BlockPos nearestWater(ServerLevel level, BlockPos farmland, int r) {
+        BlockPos best = null;
+        double bestD = Double.MAX_VALUE;
+        for (BlockPos p : BlockPos.betweenClosed(farmland.offset(-r, 0, -r), farmland.offset(r, 1, r))) {
+            if (!drinkable(level, p)) continue;
+            double d = p.distSqr(farmland);
+            if (d < bestD) { bestD = d; best = p.immutable(); }
+        }
+        return best;
+    }
+
+    /** A water source the field can drink: a still water block or a waterlogged block. */
+    static boolean drinkable(ServerLevel level, BlockPos p) {
+        FluidState f = level.getFluidState(p);
+        if (!f.isSource() || !f.is(FluidTags.WATER)) return false;
+        BlockState s = level.getBlockState(p);
+        return s.getBlock() instanceof LiquidBlock
+                || (s.hasProperty(BlockStateProperties.WATERLOGGED) && s.getValue(BlockStateProperties.WATERLOGGED));
+    }
+}

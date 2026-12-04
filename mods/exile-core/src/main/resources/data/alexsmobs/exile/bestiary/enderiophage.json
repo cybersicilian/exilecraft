@@ -1,0 +1,16 @@
+{
+  "entity": "alexsmobs:enderiophage",
+  "kind": "monster",
+  "act": 8,
+  "level": 80,
+  "habitat": [
+    "minecraft:the_end"
+  ],
+  "drops": "alexsmobs:entities/enderiophage",
+  "weaknesses": [
+    "blades"
+  ],
+  "resistances": [
+    "ranged"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "entity": "naturalist:elephant",
+  "kind": "creature",
+  "act": 1,
+  "level": 10,
+  "habitat": [
+    "#c:is_savanna",
+    "#minecraft:is_savanna"
+  ],
+  "drops": "naturalist:entities/elephant",
+  "lore": "exile_core.bestiary.naturalist.elephant.lore",
+  "behaviour": "exile_core.bestiary.naturalist.elephant.behaviour"
+}

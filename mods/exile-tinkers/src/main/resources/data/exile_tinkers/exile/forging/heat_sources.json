@@ -1,0 +1,75 @@
+{
+  "sources": [
+    {
+      "block": "minecraft:campfire",
+      "state": {
+        "lit": "true"
+      },
+      "heat": "fire"
+    },
+    {
+      "block": "minecraft:soul_campfire",
+      "state": {
+        "lit": "true"
+      },
+      "heat": "fire"
+    },
+    {
+      "block": "minecraft:furnace",
+      "state": {
+        "lit": "true"
+      },
+      "heat": "fire"
+    },
+    {
+      "block": "minecraft:smoker",
+      "state": {
+        "lit": "true"
+      },
+      "heat": "fire"
+    },
+    {
+      "block": "minecraft:blast_furnace",
+      "state": {
+        "lit": "true"
+      },
+      "heat": "hot"
+    },
+    {
+      "block": "minecraft:lava",
+      "heat": "hot"
+    },
+    {
+      "block": "minecraft:lava_cauldron",
+      "heat": "hot"
+    },
+    {
+      "block": "create:blaze_burner",
+      "state": {
+        "blaze": "smouldering"
+      },
+      "heat": "fire"
+    },
+    {
+      "block": "create:blaze_burner",
+      "state": {
+        "blaze": "fading"
+      },
+      "heat": "hot"
+    },
+    {
+      "block": "create:blaze_burner",
+      "state": {
+        "blaze": "kindled"
+      },
+      "heat": "hot"
+    },
+    {
+      "block": "create:blaze_burner",
+      "state": {
+        "blaze": "seething"
+      },
+      "heat": "blazing"
+    }
+  ]
+}

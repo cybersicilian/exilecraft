@@ -1,0 +1,15 @@
+{
+  "entity": "minecraft:wolf",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "#minecraft:is_taiga",
+    "minecraft:forest",
+    "minecraft:grove",
+    "minecraft:savanna_plateau",
+    "minecraft:sparse_jungle",
+    "minecraft:wooded_badlands"
+  ],
+  "lore": "exile_core.bestiary.minecraft.wolf.lore",
+  "behaviour": "exile_core.bestiary.minecraft.wolf.behaviour"
+}

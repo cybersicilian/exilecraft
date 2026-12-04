@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_commons.world;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -19,9 +20,7 @@ public final class CharterItem extends BlockItem {
         if (context.getLevel() instanceof ServerLevel level) {
             SettlementData data = SettlementData.get(level.getServer());
             if (data.nearest(level, context.getClickedPos(), SettlementData.TOWN_RADIUS * 2.0).isPresent()) {
-                if (context.getPlayer() != null) {
-                    context.getPlayer().displayClientMessage(Component.translatable("command.exile_commons.already_town"), true);
-                }
+                if (context.getPlayer() instanceof net.minecraft.server.level.ServerPlayer sp) Cue.no(sp, context.getClickedPos());   // a town is already near
                 return InteractionResult.FAIL;
             }
             Component customName = context.getItemInHand().get(DataComponents.CUSTOM_NAME);
@@ -30,9 +29,7 @@ public final class CharterItem extends BlockItem {
                 String name = customName != null ? customName.getString()
                         : context.getPlayer() != null ? context.getPlayer().getName().getString() + "'s Town" : "Town";
                 data.found(level, context.getClickedPos(), name);
-                if (context.getPlayer() != null) {
-                    context.getPlayer().displayClientMessage(Component.translatable("command.exile_commons.founded", name), false);
-                }
+                Cue.done(level, context.getClickedPos());   // founded: the hall's charter stands
             }
             return result;
         }

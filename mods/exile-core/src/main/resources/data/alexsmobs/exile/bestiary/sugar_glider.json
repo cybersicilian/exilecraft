@@ -1,0 +1,10 @@
+{
+  "entity": "alexsmobs:sugar_glider",
+  "kind": "creature",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#minecraft:is_forest"
+  ],
+  "drops": "alexsmobs:entities/sugar_glider"
+}

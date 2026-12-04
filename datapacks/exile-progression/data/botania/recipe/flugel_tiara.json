@@ -1,0 +1,27 @@
+{
+  "category": "equipment",
+  "key": {
+    "E": {
+      "item": "botania:pure_ender_essence"
+    },
+    "F": {
+      "item": "minecraft:feather"
+    },
+    "I": {
+      "tag": "c:ingots/prometheum"
+    },
+    "L": {
+      "item": "botania:gaia_spirit"
+    }
+  },
+  "pattern": [
+    "LLL",
+    "ILI",
+    "FEF"
+  ],
+  "result": {
+    "count": 1,
+    "id": "botania:flugel_tiara"
+  },
+  "type": "minecraft:crafting_shaped"
+}

@@ -161,17 +161,38 @@ public final class StockpileService implements StockpileAccess {
 
     // --- item containers ---------------------------------------------------------------------------------------
 
-    /** Item handlers of the items-only containers in the box; a double chest is read once, from one half. */
+    /**
+     * Item handlers of the items-only containers in the box (a double chest is read once, from one half), then the
+     * packs of any pack animal standing in it ({@link PackAnimals}).
+     */
+    /** Positions of block entities inside the box, from its loaded chunks only, in a stable order. */
+    private static List<BlockPos> blockEntitiesIn(Level level, BlockPos min, BlockPos max) {
+        List<BlockPos> out = new ArrayList<>();
+        for (int cx = min.getX() >> 4; cx <= max.getX() >> 4; cx++) {
+            for (int cz = min.getZ() >> 4; cz <= max.getZ() >> 4; cz++) {
+                if (!level.hasChunk(cx, cz)) continue;
+                for (BlockPos p : level.getChunk(cx, cz).getBlockEntities().keySet()) {
+                    if (p.getX() >= min.getX() && p.getX() <= max.getX() && p.getY() >= min.getY() && p.getY() <= max.getY()
+                            && p.getZ() >= min.getZ() && p.getZ() <= max.getZ()) out.add(p);
+                }
+            }
+        }
+        out.sort(java.util.Comparator.comparingInt((BlockPos p) -> p.getY()).thenComparingInt(p -> p.getZ()).thenComparingInt(p -> p.getX()));
+        return out;
+    }
+
     private static List<IItemHandler> containers(Level level, BlockPos min, BlockPos max) {
         List<IItemHandler> out = new ArrayList<>();
-        for (BlockPos p : BlockPos.betweenClosed(min, max)) {
-            if (!level.isLoaded(p)) continue;
+        // Item containers all have block entities, so look only at the block entities of the loaded chunks the box
+        // touches: a town-sized box is hundreds of thousands of blocks but a few dozen block entities.
+        for (BlockPos p : blockEntitiesIn(level, min, max)) {
             BlockState s = level.getBlockState(p);
             if (!s.is(StorageRules.ITEMS_ONLY)) continue;
             if (s.hasProperty(BlockStateProperties.CHEST_TYPE) && s.getValue(BlockStateProperties.CHEST_TYPE) == ChestType.LEFT) continue;
             IItemHandler h = level.getCapability(Capabilities.ItemHandler.BLOCK, p.immutable(), null);
             if (h != null) out.add(h);
         }
+        out.addAll(PackAnimals.handlers(level, min, max));
         return out;
     }
 

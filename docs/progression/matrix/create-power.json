@@ -1,0 +1,129 @@
+{
+  "family": "create-power",
+  "about": "The one power line on top of Create's rotation: Crafts & Additions' first electricity (Act 3), Advanced Electricity's fittings and high voltage, Diesel Generators' fuels and engines, Biomass's solid fuel and New Age's solar heat. Five other electricity addons were cut to one per job.",
+  "mods": {
+    "createaddition": {
+      "name": "Create Crafts & Additions",
+      "subsystems": {
+        "rolling": {"name": "Rolling mill: rods, wires and spools", "pillar": "make", "act": 1,
+          "role": "The one machine that rolls metal into rods and wire (Act 1); its copper spool is the wire that winds every motor and coil after it.",
+          "takes": [
+            {"from": "create:kinetics", "via": "power", "what": "rotation"},
+            {"from": "create:kinetics", "via": "part", "what": "andesite alloy and a shaft in the rolling mill", "items": ["create:andesite_alloy", "createaddition:rolling_mill"]},
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 5"},
+            {"from": "exile_core:stations", "via": "gate", "what": "the engineering bench"}
+          ]},
+        "power": {"name": "First electricity: alternator, electric motor, connectors and spools, accumulator, capacitor, tesla coil", "pillar": "power", "act": 3,
+          "role": "The pack's first FE (Act 3): the alternator turns rotation into FE and the motor turns it back at a 25% round-trip loss, carried on overhead wire, stored in accumulators and spent by the tesla coil charger.",
+          "takes": [
+            {"from": "create:kinetics", "via": "part", "what": "andesite alloy in the alternator", "items": ["create:andesite_alloy", "createaddition:alternator"]},
+            {"from": "create:steam", "via": "power", "what": "steam engines turn the first alternators"},
+            {"from": "create:processing", "via": "gate", "what": "alternator and tesla coil are built in a mechanical crafter"},
+            {"from": "createaddition:rolling", "via": "part", "what": "the copper spool in the electric motor", "items": ["createaddition:copper_spool", "createaddition:electric_motor"]},
+            {"from": "alloyed", "via": "part", "what": "bronze plates in the alternator, motor and capacitor"},
+            {"from": "enderio:conduits", "via": "carry", "what": "energy wires carry FE inside a base"},
+            {"from": "light_bulb_addon_create_crafts_and__addions:high_voltage", "via": "carry", "what": "pylons carry FE between bases"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 15"}
+          ]},
+        "cakes": {"name": "Honey and chocolate cakes", "pillar": "survive", "act": 1,
+          "role": "Cakes from a Create dough base filled with honey or chocolate by spout.",
+          "leaf": "Eaten.",
+          "takes": [
+            {"from": "create:food", "via": "part", "what": "Create dough in the cake base", "items": ["create:dough", "createaddition:cake_base"]}
+          ]}
+      }
+    },
+    "light_bulb_addon_create_crafts_and__addions": {
+      "name": "Create: Advanced Electricity",
+      "subsystems": {
+        "fittings": {"name": "Fuses, breakers, fuse box, switches, sockets, meters, electric lamps, electric fence", "pillar": "power", "act": 3,
+          "role": "What hangs on the FE line: fuses and breakers that trip when a wire is overloaded, switches, sockets and meters in watts, and the electric lamps and fence that spend the power.",
+          "leaf": "A power sink: fuses burn out and lamps spend FE; nothing is made from them.",
+          "takes": [
+            {"from": "createaddition:power", "via": "power", "what": "FE from the Crafts & Additions network"},
+            {"from": "createaddition:power", "via": "part", "what": "a capacitor in the fuse box", "items": ["createaddition:capacitor", "light_bulb_addon_create_crafts_and__addions:fuse_box"]},
+            {"from": "createaddition:rolling", "via": "part", "what": "gold and electrum wire in fuses and breakers"},
+            {"from": "create:processing", "via": "part", "what": "electron tubes in the meters", "items": ["create:electron_tube", "light_bulb_addon_create_crafts_and__addions:power_meter"]},
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 15"}
+          ]},
+        "high_voltage": {"name": "High voltage: steel pylons, transformers, HV battery", "pillar": "power", "act": 4,
+          "role": "A new place at Act 4: steel pylons carry 128-block spans through transformers (2% loss), so power reaches a second base.",
+          "takes": [
+            {"from": "createaddition:power", "via": "part", "what": "a connector in every pylon arm", "items": ["createaddition:connector", "light_bulb_addon_create_crafts_and__addions:pylon_arm"]},
+            {"from": "tfmg:industry", "via": "material", "what": "steel in pylons and transformers"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 22"}
+          ]},
+        "street": {"name": "Street and site furniture: barriers, bollards, curbs, cones, traffic lights, signs, security doors, vents, raised floor", "pillar": "build", "act": 1,
+          "role": "Industrial and street decor for roads and works: barriers, curbs, cones, signs, traffic lights, vents and security doors.",
+          "leaf": "Decor: placed in the world.",
+          "takes": [
+            {"from": "minecraft:terrain", "via": "material", "what": "stone, iron and concrete"},
+            {"from": "create:processing", "via": "part", "what": "Create brass and sheets"}
+          ]}
+      }
+    },
+    "createdieselgenerators": {
+      "name": "Create: Diesel Generators",
+      "subsystems": {
+        "fuels": {"name": "Fermented fuels: ethanol, plant oil, biodiesel; wood chips; canister", "pillar": "make", "act": 1,
+          "role": "Liquid fuel from the farm: ferment crops to ethanol under a basin lid and press plant oil (Act 1), and carry it in the one portable canister.",
+          "takes": [
+            {"from": "minecraft:farming", "via": "material", "what": "crops to ferment and seeds to press"},
+            {"from": "create:kinetics", "via": "part", "what": "andesite alloy in the basin lid", "items": ["create:andesite_alloy", "createdieselgenerators:basin_lid"]},
+            {"from": "garnished:nuts", "via": "part", "what": "peanuts pressed into plant oil (a second input from Act 3; seeds give it at Act 1)"}
+          ]},
+        "burner": {"name": "Liquid-fuel burner, bulk fermenter", "pillar": "power", "act": 3,
+          "role": "The one liquid-fuel heater (Act 3): it burns ethanol, plant oil or biodiesel to heat a basin or boiler.",
+          "takes": [
+            {"from": "create:burner", "via": "part", "what": "an empty blaze burner in the liquid burner", "items": ["create:empty_blaze_burner", "createdieselgenerators:burner"]},
+            {"from": "createdieselgenerators:fuels", "via": "fluid", "what": "ethanol, plant oil, biodiesel"},
+            {"from": "alloyed", "via": "material", "what": "bronze"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 15"}
+          ]},
+        "engines": {"name": "Diesel engine and modular engine", "pillar": "power", "act": 7,
+          "role": "The one combustion engine (Act 7): liquid fuel to rotation that grows by building the engine longer, so refined fuel still goes through the alternator's loss.",
+          "takes": [
+            {"from": "create:fluids", "via": "part", "what": "a Create fluid tank in the engine", "items": ["create:fluid_tank", "createdieselgenerators:diesel_engine"]},
+            {"from": "createdieselgenerators:fuels", "via": "fluid", "what": "biodiesel and ethanol"},
+            {"from": "oritech:machines", "via": "fluid", "what": "refined diesel from Oritech's refinery (ruling R1)"},
+            {"from": "tfmg:industry", "via": "material", "what": "steel engine pistons"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 46"}
+          ]},
+        "asphalt": {"name": "Asphalt", "pillar": "build", "act": 7,
+          "role": "Road surface bound with Oritech heavy oil (Act 7): the pack's paved roads, with Advanced Electricity's road lines painted on it.",
+          "leaf": "Roads: placed in the world.",
+          "takes": [
+            {"from": "oritech:oil", "via": "part", "what": "heavy oil from the refinery", "items": ["oritech:still_heavy_oil_bucket", "createdieselgenerators:asphalt_block"]},
+            {"from": "minecraft:terrain", "via": "material", "what": "gravel and sand"}
+          ]}
+      }
+    },
+    "createbiomass": {
+      "name": "Create: Biomass",
+      "subsystems": {
+        "biofuel": {"name": "Biomass powder, bio-pellets, mechanical fertilizer", "pillar": "power", "act": 1,
+          "role": "Solid biofuel from plant waste: crush leaves, grass and kelp into biomass and press it into bio-pellets (2.5 MJ) for any furnace or burner; the powder also makes mechanical fertilizer.",
+          "takes": [
+            {"from": "minecraft:farming", "via": "material", "what": "plants, kelp and crop waste"},
+            {"from": "minecraft:wood", "via": "material", "what": "leaves"}
+          ]}
+      }
+    },
+    "create_new_age": {
+      "name": "Create: New Age",
+      "subsystems": {
+        "solar": {"name": "Solar heating plate and heat pipe", "pillar": "power", "act": 7,
+          "role": "Free heat at Act 7: sunlight on the plate heats a Create boiler, so solar power runs through steam engines and the alternator's loss.",
+          "takes": [
+            {"from": "tfmg:industry", "via": "material", "what": "nickel plates"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 46"}
+          ]}
+      }
+    }
+  },
+  "excluded": {
+    "powergrid": "All content cut: a second electricity system; its logic parts are Exile Core wiring's job (design call 1).",
+    "create_better_motors": "All content cut: stat tiers of the Crafts & Additions motor and alternator plus an off-table ore.",
+    "create_stats": "All content cut: a third wire, battery and motor network with readouts in RPM and su."
+  }
+}

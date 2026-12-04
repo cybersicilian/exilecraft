@@ -1,0 +1,96 @@
+package com.cybersicilian.exile_core.world.weather;
+
+import com.cybersicilian.exile.rules.weather.Storm;
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * Where it is raining and how the wind blows, for every system in the pack that cares (campfires, drying racks, salt
+ * pans, pit kilns, room climate, wildfire, floods, whiteouts, forecasts). The pack's weather engine is Weather, Storms
+ * &amp; Tornadoes, whose storms are local: vanilla's {@code level.isRaining()} says nothing about this spot, so ask
+ * here instead. Without the engine (dev runs, tests) the vanilla source answers from vanilla's world-wide weather.
+ * The engine's compat installs its own {@link Source}, as {@code compat/curios} installs the ammo store.
+ */
+public final class Sky {
+    /** One weather engine's answers. Everything here is server-side and cheap enough to ask every second. */
+    public interface Source {
+        /** Rain, snow or hail is falling on this column now (whatever the biome; {@link Sky} checks that). */
+        boolean precipitating(Level level, BlockPos pos);
+
+        /** The wind's push at {@code pos}: a horizontal vector, roughly blocks per tick; zero when still. */
+        Vec3 wind(Level level, BlockPos pos);
+
+        /** The weather systems within {@code radius} blocks of {@code pos}, storms and whiteouts alike. */
+        List<Storm> storms(Level level, BlockPos pos, double radius);
+
+        /** Brings a thunderstorm over {@code pos} (a boss's summons); it lasts about five minutes unless renewed. */
+        void summonThunder(ServerLevel level, BlockPos pos);
+
+        /** Clears the storms over {@code pos} (a boss fight's end). */
+        void clearStorms(ServerLevel level, BlockPos pos);
+    }
+
+    private static Source source = VanillaSky.INSTANCE;
+
+    private Sky() {}
+
+    /** Called once by the weather engine's compat when it is loaded. */
+    public static void install(Source s) { source = s; }
+
+    /** The source in use now (for tests and for compat that wraps it). */
+    public static Source source() { return source; }
+
+    /** Rain or snow is falling on this column now, in a biome that has any. Roofs don't count: see {@link #wetFromSky}. */
+    public static boolean precipitating(Level level, BlockPos pos) {
+        Biome biome = level.getBiome(pos).value();
+        return biome.hasPrecipitation() && source.precipitating(level, pos);
+    }
+
+    /** Rain or snow is falling on this very block: it is precipitating and nothing is overhead. */
+    public static boolean wetFromSky(Level level, BlockPos pos) {
+        return level.canSeeSky(pos.above()) && precipitating(level, pos);
+    }
+
+    /** The wind's push at {@code pos}. */
+    public static Vec3 wind(Level level, BlockPos pos) { return source.wind(level, pos); }
+
+    /** Weather systems within {@code radius} blocks of {@code pos}. */
+    public static List<Storm> storms(Level level, BlockPos pos, double radius) { return source.storms(level, pos, radius); }
+
+    /** A thunderstorm (or worse: hail, a funnel) is over {@code pos} now. */
+    public static boolean thunderingAt(Level level, BlockPos pos) {
+        for (Storm s : storms(level, pos, 256)) {
+            if (s.kind().soaks() && s.covers(pos.getX() + 0.5, pos.getZ() + 0.5)) return true;
+        }
+        return false;
+    }
+
+    /** Brings a thunderstorm over {@code pos}. */
+    public static void summonThunder(ServerLevel level, BlockPos pos) { source.summonThunder(level, pos); }
+
+    /** Clears the storms over {@code pos}. */
+    public static void clearStorms(ServerLevel level, BlockPos pos) { source.clearStorms(level, pos); }
+
+    /** The thickest whiteout (sand or snow storm) over {@code pos}, or null. */
+    public static Storm whiteoutAt(Level level, BlockPos pos) {
+        Storm best = null;
+        for (Storm s : storms(level, pos, 256)) {
+            if (!s.kind().whiteout() || !s.covers(pos.getX() + 0.5, pos.getZ() + 0.5)) continue;
+            if (best == null || s.intensity() > best.intensity()) best = s;
+        }
+        return best;
+    }
+
+    /** Heavy rain (a storm, not a shower) is falling on this column now. */
+    public static boolean pouring(Level level, BlockPos pos) {
+        if (!level.getBiome(pos).value().hasPrecipitation()) return false;
+        for (Storm s : storms(level, pos, 256)) {
+            if (s.soaking() && s.covers(pos.getX() + 0.5, pos.getZ() + 0.5)) return true;
+        }
+        return false;
+    }
+}

@@ -1,0 +1,30 @@
+{
+  "deeperdarker:angler_fish": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "deeperdarker:cooked_angler_fish": {
+    "calories": 450,
+    "carbs": 0,
+    "protein": 13,
+    "fat": 3,
+    "vitamins": 1,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "deeperdarker:bloom_berries": {
+    "calories": 80,
+    "carbs": 4,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "raw",
+    "group": "fruit"
+  }
+}

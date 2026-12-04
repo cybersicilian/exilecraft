@@ -296,8 +296,12 @@ TAGS = {}
 
 
 def tag(kind, path, values):
-    # Several sections add to the same tag (mineable/axe), so values accumulate across calls.
-    values = TAGS.setdefault((kind, path), []) + [x for x in values if x not in TAGS.get((kind, path), [])]
+    # Several sections add to the same tag (mineable/axe), so values accumulate across calls; the first call starts
+    # from the file on disk, because gen_wake.py writes into the same tags.
+    if (kind, path) not in TAGS:
+        f = ROOT / f"data/{path.split(':')[0]}/tags/{kind}/{path.split(':')[1]}.json"
+        TAGS[(kind, path)] = json.loads(f.read_text())["values"] if f.exists() else []
+    values = TAGS[(kind, path)] + [x for x in values if x not in TAGS[(kind, path)]]
     TAGS[(kind, path)] = values
     w(f"data/{path.split(':')[0]}/tags/{kind}/{path.split(':')[1]}.json", {"replace": False, "values": values})
 
@@ -412,8 +416,10 @@ w(f"data/{NS}/recipe/{CBO}.json", {"type": "minecraft:crafting_shapeless", "cate
                                     "ingredients": [{"tag": "c:chests/wooden"}, {"item": f"{NS}:{BO}"}],
                                     "result": {"count": 1, "id": f"{NS}:{CBO}"}})
 
-# Lang
+# Lang (merged into the file on disk: gen_wake.py and hand-written landmark lines share it)
+_lang_file = ROOT / f"assets/{NS}/lang/en_us.json"
 w(f"assets/{NS}/lang/en_us.json", {
+    **(json.loads(_lang_file.read_text()) if _lang_file.exists() else {}),
     **{f"block.{NS}.{k}": val for k, val in LANG.items()},
     **{f"item.{NS}.{k}": val for k, val in ITEM_LANG.items()},
     f"biome.{NS}.redwood_grove": "Redwood grove",
@@ -498,6 +504,6 @@ w(f"data/{NS}/worldgen/biome/redwood_grove.json", {
             {"type": "minecraft:creeper", "maxCount": 4, "minCount": 4, "weight": 100},
             {"type": "minecraft:enderman", "maxCount": 4, "minCount": 1, "weight": 10}]}})
 for t in ("is_overworld", "is_forest", "is_taiga"):
-    w(f"data/minecraft/tags/worldgen/biome/{t}.json", {"replace": False, "values": [f"{NS}:redwood_grove"]})
+    tag("worldgen/biome", f"minecraft:{t}", [f"{NS}:redwood_grove"])
 
 print("ok")

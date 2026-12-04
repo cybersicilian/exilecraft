@@ -1,0 +1,175 @@
+# binding	context	jar  (scan_jars.py; unknown means read as in-game)
+create.keyinfo.alt_modifier	unknown	
+create.keyinfo.ctrl_modifier	unknown	
+create.keyinfo.shift_modifier	unknown	
+create.keyinfo.toolbelt	unknown	
+create.keyinfo.toolmenu	unknown	
+create_mobile_packages.keyinfo.open_player_networks_screen	unknown	
+create_mobile_packages.keyinfo.open_portable_stock_ticker	unknown	
+createcasing.keyinfo.material_selector	unknown	
+dndesires.keyinfo.drill_active	unknown	
+dndesires.keyinfo.saw_active	unknown	
+framedblocks.key.update_cull	unknown	
+ftbultimine.change_shape.next	UNIVERSAL	ftb-ultimine-neoforge-2101.1.15.jar
+ftbultimine.change_shape.prev	UNIVERSAL	ftb-ultimine-neoforge-2101.1.15.jar
+iris.keybind.reload	UNIVERSAL	iris-neoforge-1.8.14-beta.1+mc1.21.1.jar
+iris.keybind.shaderPackSelection	UNIVERSAL	iris-neoforge-1.8.14-beta.1+mc1.21.1.jar
+iris.keybind.toggleShaders	UNIVERSAL	iris-neoforge-1.8.14-beta.1+mc1.21.1.jar
+key.advancements	unknown	
+key.ae2.mouse_wheel_item_modifier	IN_GAME	appliedenergistics2-19.2.20.jar
+key.ae2.part_placement_opposite	IN_GAME	appliedenergistics2-19.2.20.jar
+key.apotheosis.compare_equipment	unknown	
+key.apotheosis.link_item_to_chat	unknown	
+key.apotheosis.open_world_tier_select	unknown	
+key.apotheosis.toggle_attribute_bonuses	unknown	
+key.apotheosis.toggle_radial_mining	unknown	
+key.attack	unknown	
+key.back	unknown	
+key.celestech.ensamblador_bajar	UNIVERSAL	celestech-0.1.10-alpha-1.21.1-neoforge.jar
+key.celestech.ensamblador_biblioteca	UNIVERSAL	celestech-0.1.10-alpha-1.21.1-neoforge.jar
+key.celestech.ensamblador_girar	UNIVERSAL	celestech-0.1.10-alpha-1.21.1-neoforge.jar
+key.celestech.ensamblador_subir	UNIVERSAL	celestech-0.1.10-alpha-1.21.1-neoforge.jar
+key.celestech.implante_bolsillo	UNIVERSAL	celestech-0.1.10-alpha-1.21.1-neoforge.jar
+key.celestech.implante_impulso	UNIVERSAL	celestech-0.1.10-alpha-1.21.1-neoforge.jar
+key.celestech.implante_modo	UNIVERSAL	celestech-0.1.10-alpha-1.21.1-neoforge.jar
+key.celestech.implante_sobremarcha	UNIVERSAL	celestech-0.1.10-alpha-1.21.1-neoforge.jar
+key.celestech.ver	GUI	celestech-0.1.10-alpha-1.21.1-neoforge.jar
+key.celestech.ver_mundo	IN_GAME	celestech-0.1.10-alpha-1.21.1-neoforge.jar
+key.celestech.visor_abrir	UNIVERSAL	celestech-0.1.10-alpha-1.21.1-neoforge.jar
+key.celestech.visor_alternar	UNIVERSAL	celestech-0.1.10-alpha-1.21.1-neoforge.jar
+key.celestech.visor_prospectar	UNIVERSAL	celestech-0.1.10-alpha-1.21.1-neoforge.jar
+key.chat	unknown	
+key.command	unknown	
+key.create_sa.decrease_reach	unknown	
+key.create_sa.flying	unknown	
+key.create_sa.increase_reach	unknown	
+key.create_stats.aviator_helmet_goggles	custom	create_stats-1.16.0.jar
+key.create_stats.aviator_helmet_tone	custom	create_stats-1.16.0.jar
+key.create_stats.cine_camera_record	IN_GAME	create_stats-1.16.0.jar
+key.create_stats.driver_helmet_night_vision	custom	create_stats-1.16.0.jar
+key.create_stats.driver_helmet_theme	custom	create_stats-1.16.0.jar
+key.create_stats.driver_helmet_visor	custom	create_stats-1.16.0.jar
+key.create_stats.helmet_night_vision	IN_GAME	create_stats-1.16.0.jar
+key.create_stats.helmet_visor	IN_GAME	create_stats-1.16.0.jar
+key.create_stats.vcc4_aux1	IN_GAME	create_stats-1.16.0.jar
+key.create_stats.vcc4_aux2	IN_GAME	create_stats-1.16.0.jar
+key.create_stats.vcc4_aux3	IN_GAME	create_stats-1.16.0.jar
+key.createbigcannons.fire_controlled_cannon	unknown	
+key.createbigcannons.pitch_mode	unknown	
+key.creategbd.beam_reactor_toggle	IN_GAME	Create-Guardian-Beam-Defense-1.3.7.1b-1.21.1-neoforge.jar
+key.createornithopterglider.boost_glider	IN_GAME	createornithopterglider-1.2.1-1.21.1.jar
+key.createrailwaysnavigator.route_overlay_options	UNIVERSAL	createrailwaysnavigator-0.10.1-beta+mc1.21.1-neoforge.jar
+key.curios.open.desc	UNIVERSAL	curios-neoforge-9.6.1+1.21.1.jar
+key.disable_voice_chat	UNIVERSAL	voicechat-neoforge-1.21.1-2.6.22.jar
+key.drop	unknown	
+key.exile_core.adrenaline_dodge	unknown	
+key.exile_core.ledger	unknown	
+key.extendedae.set_amount	UNIVERSAL	ExtendedAE-1.21-2.2.43-neoforge.jar
+key.extendedae.viewpattern	UNIVERSAL	ExtendedAE-1.21-2.2.43-neoforge.jar
+key.forward	unknown	
+key.ftbultimine	UNIVERSAL	ftb-ultimine-neoforge-2101.1.15.jar
+key.fullscreen	unknown	
+key.guideme.guide	GUI	guideme-21.1.22.jar
+key.hide_icons	UNIVERSAL	voicechat-neoforge-1.21.1-2.6.22.jar
+key.hotbar.1	unknown	
+key.hotbar.2	unknown	
+key.hotbar.3	unknown	
+key.hotbar.4	unknown	
+key.hotbar.5	unknown	
+key.hotbar.6	unknown	
+key.hotbar.7	unknown	
+key.hotbar.8	unknown	
+key.hotbar.9	unknown	
+key.inventory	unknown	
+key.irons_spellbooks.spell_bar_modifier	unknown	
+key.irons_spellbooks.spell_wheel	unknown	
+key.irons_spellbooks.spellbook_cast	unknown	
+key.jade.config	unknown	
+key.jade.narrate	unknown	
+key.jade.show_details	unknown	
+key.jade.show_overlay	unknown	
+key.jade.toggle_liquid	unknown	
+key.jetpack.toggle_active.description	unknown	
+key.jetpack.toggle_hover.description	unknown	
+key.jump	unknown	
+key.left	unknown	
+key.loadToolbarActivator	unknown	
+key.mute_microphone	UNIVERSAL	voicechat-neoforge-1.21.1-2.6.22.jar
+key.oritech.augment_screen	UNIVERSAL	oritech-neoforge-1.21.1-1.2.14.jar
+key.parcool.breakfall	UNIVERSAL	ParCool-1.21.1-4.0.2.0.jar
+key.parcool.crawl	UNIVERSAL	ParCool-1.21.1-4.0.2.0.jar
+key.parcool.dodge	UNIVERSAL	ParCool-1.21.1-4.0.2.0.jar
+key.parcool.enable	UNIVERSAL	ParCool-1.21.1-4.0.2.0.jar
+key.parcool.fast_move	UNIVERSAL	ParCool-1.21.1-4.0.2.0.jar
+key.parcool.hang	UNIVERSAL	ParCool-1.21.1-4.0.2.0.jar
+key.parcool.hide_in_block	UNIVERSAL	ParCool-1.21.1-4.0.2.0.jar
+key.parcool.horizontal_wall_run	UNIVERSAL	ParCool-1.21.1-4.0.2.0.jar
+key.parcool.open_setting_skilltree	UNIVERSAL	ParCool-1.21.1-4.0.2.0.jar
+key.parcool.slide_down	UNIVERSAL	ParCool-1.21.1-4.0.2.0.jar
+key.pickItem	unknown	
+key.playerlist	unknown	
+key.ponder.ponder	unknown	
+key.right	unknown	
+key.saveToolbarActivator	unknown	
+key.screenshot	unknown	
+key.sneak	unknown	
+key.socialInteractions	unknown	
+key.sophisticatedbackpacks.inventory_interaction	unknown	
+key.sophisticatedbackpacks.open_backpack	unknown	
+key.sophisticatedbackpacks.toggle_upgrade_1	unknown	
+key.sophisticatedbackpacks.toggle_upgrade_2	unknown	
+key.sophisticatedcore.sort	unknown	
+key.sophisticatedcore.transfer_to_inventory	unknown	
+key.sophisticatedcore.transfer_to_storage	unknown	
+key.sprint	unknown	
+key.swapOffhand	unknown	
+key.tconstruct.helmet_interact	unknown	
+key.tconstruct.leggings_interact	unknown	
+key.togglePerspective	unknown	
+key.toms_storage.open_terminal	IN_GAME	toms_storage-1.21-2.4.2.jar
+key.twilightforest.item_display_map_cycle	unknown	
+key.twilightforest.swap_hotbar	unknown	
+key.twilightforest.zoom	unknown	
+key.use	unknown	
+key.voice_chat	UNIVERSAL	voicechat-neoforge-1.21.1-2.6.22.jar
+key.voice_chat_group	UNIVERSAL	voicechat-neoforge-1.21.1-2.6.22.jar
+keybinds.give_up	UNIVERSAL	firstaid-1.3.6+neoforge1.21.1.jar
+keybinds.show_wounds	UNIVERSAL	firstaid-1.3.6+neoforge1.21.1.jar
+keyinfo.copycats.fill_copycat	unknown	
+mod.chiselsandbits.keys.key.measuring-tape.reset	unknown	
+mod.chiselsandbits.keys.key.modded-tool.open	unknown	
+mod.chiselsandbits.keys.key.redo	unknown	
+mod.chiselsandbits.keys.key.undo	unknown	
+mod.chiselsandbits.keys.key.zoom	unknown	
+mod.chiselsandbits.keys.remove-from-clipboard	unknown	
+mod.chiselsandbits.keys.reset-caches	unknown	
+petrolpark.key.deleteItem	unknown	
+petrolpark.key.hotbar.10	unknown	
+petrolpark.key.hotbar.11	unknown	
+petrolpark.key.hotbar.12	unknown	
+petrolpark.key.qEFFWE	unknown	
+petrolpark.key.tube.add_control_point_after	unknown	
+petrolpark.key.tube.add_control_point_before	unknown	
+petrolpark.key.tube.build	unknown	
+petrolpark.key.tube.cancel	unknown	
+petrolpark.key.tube.delete_control_point	unknown	
+placebo.toggleTrails	UNIVERSAL	Placebo-1.21.1-9.9.4.jar
+placebo.toggleWings	UNIVERSAL	Placebo-1.21.1-9.9.4.jar
+powergrid.keyinfo.alternate_wire_placement	unknown	
+powergrid.keyinfo.delete_area	unknown	
+powergrid.keyinfo.pick_component	unknown	
+powergrid.keyinfo.place_trace	unknown	
+powergrid.keyinfo.rotate_component	unknown	
+powergrid.keyinfo.switch_layer	unknown	
+quark.keybind.back	unknown	
+quark.keybind.camera_mode	unknown	
+quark.keybind.change_hotbar	unknown	
+quark.keybind.lock_rotation	unknown	
+quark.keybind.variant_selector	unknown	
+railways.keyinfo.bogey_menu	unknown	
+railways.keyinfo.cycle_menu	unknown	
+supplementaries.keybind.quiver	UNIVERSAL	supplementaries-1.21.1-4.1.4-neoforge.jar
+tfmg.keyinfo.custom_button	unknown	
+tfmg.keyinfo.engine_start	unknown	
+tfmg.keyinfo.transmission_shift_down	unknown	
+tfmg.keyinfo.transmission_shift_up	unknown	

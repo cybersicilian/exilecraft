@@ -1,0 +1,13 @@
+{
+  "exp": 0,
+  "inputs": [
+    {
+      "tag": "minecraft:buttons"
+    }
+  ],
+  "output": {
+    "count": 1,
+    "id": "ars_nouveau:glyph_touch"
+  },
+  "type": "ars_nouveau:glyph"
+}

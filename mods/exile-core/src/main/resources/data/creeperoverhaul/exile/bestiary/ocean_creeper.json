@@ -1,0 +1,15 @@
+{
+  "entity": "creeperoverhaul:ocean_creeper",
+  "kind": "monster",
+  "act": 3,
+  "level": 30,
+  "habitat": [
+    "minecraft:deep_lukewarm_ocean",
+    "minecraft:lukewarm_ocean",
+    "minecraft:warm_ocean"
+  ],
+  "drops": "creeperoverhaul:entities/ocean_creeper",
+  "weaknesses": [
+    "fire"
+  ]
+}

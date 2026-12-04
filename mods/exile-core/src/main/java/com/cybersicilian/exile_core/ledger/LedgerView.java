@@ -28,7 +28,19 @@ import net.minecraft.server.level.ServerPlayer;
  * here with the same {@link Progress#check} the commands use.
  */
 public record LedgerView(Self character, List<SkillPage> skills, List<FeatLine> feats,
-                         List<BackgroundLine> backgrounds, Meals meals) {
+                         List<BackgroundLine> backgrounds, Meals meals, List<String> notes,
+                         List<TableLine> table, List<ChapterPage> leads, String pinned, Home home) {
+
+    /** One step of a lead as the page draws it: a sketch, a tally ({@code have} of {@code need}), a caption. */
+    public record StepLine(String kind, String sketch, String match, String trigger, int have, int need, String text) {
+        public boolean done() { return have >= need; }
+    }
+
+    /** One written-in lead. */
+    public record LeadPage(String id, String title, String body, String closing, boolean closed, List<StepLine> steps) {}
+
+    /** A chapter of the Leads, with only the leads the player knows: open first, then struck through. */
+    public record ChapterPage(String id, String title, String closing, boolean closed, List<LeadPage> leads) {}
 
     public record Self(int level, double xp, double from, double to, int perkFree, int picksFree, int featsFree,
                             int featsEarned, int[] attributes, int limbBonus, int stamina, int carry, int mana,
@@ -54,10 +66,26 @@ public record LedgerView(Self character, List<SkillPage> skills, List<FeatLine> 
 
     public record BackgroundLine(String id, String name, String headStart, String trait, String flaw) {}
 
+    /** A good table's effect still on the player, and the minutes it has left. */
+    public record TableLine(String effect, int minutes) {}
+
     public record MealLine(String food, double calories, String tier) {}
 
     public record Meals(double calories, int max, double[] nutrients, double density, double balance, double variety,
                         double meals, double home, double homeScore, double total, List<MealLine> recent) {}
+
+    /** One room of the home, as the Home spread draws it. plan: floor columns packed x << 16 | z from the house corner. */
+    public record HomeRoom(String type, String source, double score, int tier, List<String> problems, boolean bed,
+                           int[] plan) {}
+
+    /**
+     * The player's home. present is false before a bed is claimed; found is false when the claimed bed's room
+     * isn't enclosed. bed and frontDoors are packed like plan.
+     */
+    public record Home(boolean present, boolean found, int width, int depth, int bed, int[] frontDoors,
+                       List<HomeRoom> rooms, double score, double multiplier) {
+        static final Home NONE = new Home(false, false, 0, 0, -1, new int[0], List.of(), 0, 1);
+    }
 
     // ---- Server: build --------------------------------------------------------------------------------------
 
@@ -206,7 +234,135 @@ public record LedgerView(Self character, List<SkillPage> skills, List<FeatLine> 
         }
         m.put("recent", recent);
         t.put("meals", m);
+
+        // Notes: the first-steps hints this player has met, newest first, as translation keys (they were never
+        // shown on screen; the book is where they are written down)
+        ListTag notes = new ListTag();
+        List<String> seen = new ArrayList<>(player.getData(com.cybersicilian.exile_core.hints.ExileHints.SEEN).ids());
+        for (int i = seen.size() - 1; i >= 0; i--) {
+            com.cybersicilian.exile.rules.hints.Hint h = com.cybersicilian.exile_core.hints.HintTable.INSTANCE.book().byId(seen.get(i));
+            if (h != null) notes.add(net.minecraft.nbt.StringTag.valueOf(h.text()));
+        }
+        t.put("notes", notes);
+
+        ListTag table = new ListTag();
+        long nowTick = player.level().getGameTime();
+        player.getData(com.cybersicilian.exile_core.food.ExileFood.STATE).activeTableEffects(nowTick).forEach((effect, until) -> {
+            CompoundTag te = new CompoundTag();
+            te.putString("effect", effect);
+            te.putInt("min", (int) Math.max(1, (until - nowTick) / 1200));
+            table.add(te);
+        });
+        t.put("table", table);
+        writeLeads(player, t);
+        t.put("home", writeHome(player, data));
         return t;
+    }
+
+    /** The Leads the player knows (never the ones not yet written in), chapter by chapter in act order. */
+    private static void writeLeads(ServerPlayer player, CompoundTag t) {
+        var book = com.cybersicilian.exile_core.leads.ExileLeads.book();
+        var lp = com.cybersicilian.exile_core.leads.ExileLeads.of(player);
+        ListTag chapters = new ListTag();
+        for (var ch : book.chapters()) {
+            ListTag open = new ListTag(), closed = new ListTag();
+            for (var l : book.leads(ch.id())) {
+                if (!lp.isOpen(l.id()) && !lp.isClosed(l.id())) continue;
+                CompoundTag lt = new CompoundTag();
+                lt.putString("id", l.id());
+                lt.putString("title", l.title());
+                if (l.body() != null) lt.putString("body", l.body());
+                if (l.closing() != null) lt.putString("closing", l.closing());
+                boolean isClosed = lp.isClosed(l.id());
+                lt.putBoolean("closed", isClosed);
+                ListTag steps = new ListTag();
+                for (int i = 0; i < l.steps().size(); i++) {
+                    var s = l.steps().get(i);
+                    CompoundTag st = new CompoundTag();
+                    st.putString("kind", s.kind().name().toLowerCase(Locale.ROOT));
+                    if (s.sketch() != null) st.putString("sketch", s.sketch());
+                    if (s.match() != null) st.putString("match", s.match());
+                    if (s.trigger() != null) st.putString("trigger", s.trigger());
+                    st.putInt("have", isClosed ? s.count() : lp.count(l.id(), i));
+                    st.putInt("need", s.count());
+                    if (s.text() != null) st.putString("text", s.text());
+                    steps.add(st);
+                }
+                lt.put("steps", steps);
+                (isClosed ? closed : open).add(lt);
+            }
+            if (open.isEmpty() && closed.isEmpty()) continue;
+            CompoundTag ct = new CompoundTag();
+            ct.putString("id", ch.id());
+            ct.putString("title", ch.title());
+            if (ch.closing() != null) ct.putString("closing", ch.closing());
+            ct.putBoolean("closed", lp.chaptersClosed().contains(ch.id()));
+            ListTag all = new ListTag();
+            all.addAll(open);
+            all.addAll(closed);
+            ct.put("leads", all);
+            chapters.add(ct);
+        }
+        t.put("leads", chapters);
+        if (lp.pinned() != null) t.putString("pinned", lp.pinned());
+    }
+
+    private static List<ChapterPage> readLeads(CompoundTag t) {
+        List<ChapterPage> out = new ArrayList<>();
+        ListTag cl = t.getList("leads", Tag.TAG_COMPOUND);
+        for (int i = 0; i < cl.size(); i++) {
+            CompoundTag c = cl.getCompound(i);
+            List<LeadPage> leads = new ArrayList<>();
+            ListTag ll = c.getList("leads", Tag.TAG_COMPOUND);
+            for (int j = 0; j < ll.size(); j++) {
+                CompoundTag l = ll.getCompound(j);
+                List<StepLine> steps = new ArrayList<>();
+                ListTag sl = l.getList("steps", Tag.TAG_COMPOUND);
+                for (int k = 0; k < sl.size(); k++) {
+                    CompoundTag s = sl.getCompound(k);
+                    steps.add(new StepLine(s.getString("kind"), opt(s, "sketch"), opt(s, "match"), opt(s, "trigger"),
+                            s.getInt("have"), s.getInt("need"), opt(s, "text")));
+                }
+                leads.add(new LeadPage(l.getString("id"), l.getString("title"), opt(l, "body"), opt(l, "closing"),
+                        l.getBoolean("closed"), steps));
+            }
+            out.add(new ChapterPage(c.getString("id"), c.getString("title"), opt(c, "closing"), c.getBoolean("closed"), leads));
+        }
+        return out;
+    }
+
+    private static String opt(CompoundTag t, String key) { return t.contains(key) ? t.getString(key) : null; }
+
+    static CompoundTag writeHome(ServerPlayer player, PlayerData data) {
+        CompoundTag h = new CompoundTag();
+        com.cybersicilian.exile_core.house.HouseData.House house =
+                com.cybersicilian.exile_core.house.HouseData.get(player.server).of(player.getUUID());
+        h.putBoolean("present", house != null);
+        h.putDouble("score", data.homeScore());
+        h.putDouble("mult", data.homeMultiplier());
+        if (house == null) return h;
+        h.putBoolean("found", house.found());
+        int[] b = house.bounds;
+        if (b.length == 6) {
+            h.putInt("w", b[3] - b[0] + 1);
+            h.putInt("d", b[5] - b[2] + 1);
+            h.putInt("bed", ((house.bed.getX() - b[0]) << 16) | ((house.bed.getZ() - b[2]) & 0xffff));
+        }
+        h.putIntArray("front", house.frontDoors);
+        ListTag rooms = new ListTag();
+        for (com.cybersicilian.exile_core.house.HouseData.Room r : house.rooms) {
+            CompoundTag rt = new CompoundTag();
+            rt.putString("type", r.type());
+            rt.putString("source", r.source());
+            rt.putDouble("score", r.score());
+            rt.putInt("tier", com.cybersicilian.exile.rules.HomeScore.tier(r.score()));
+            rt.putString("problems", String.join(",", r.problems()));
+            rt.putBoolean("bed", r.bed());
+            rt.putIntArray("plan", r.plan());
+            rooms.add(rt);
+        }
+        h.put("rooms", rooms);
+        return h;
     }
 
     // ---- Client: read ---------------------------------------------------------------------------------------
@@ -275,7 +431,31 @@ public record LedgerView(Self character, List<SkillPage> skills, List<FeatLine> 
                 new double[] {m.getDouble("c"), m.getDouble("p"), m.getDouble("f"), m.getDouble("v")},
                 m.getDouble("density"), m.getDouble("balance"), m.getDouble("variety"), m.getDouble("meals"),
                 m.getDouble("home"), m.getDouble("home_score"), m.getDouble("total"), recent);
-        return new LedgerView(ch, skills, feats, bgs, meals);
+        List<String> notes = new ArrayList<>();
+        ListTag nl = t.getList("notes", Tag.TAG_STRING);
+        for (int i = 0; i < nl.size(); i++) notes.add(nl.getString(i));
+        List<TableLine> table = new ArrayList<>();
+        ListTag tl = t.getList("table", Tag.TAG_COMPOUND);
+        for (int i = 0; i < tl.size(); i++) table.add(new TableLine(tl.getCompound(i).getString("effect"), tl.getCompound(i).getInt("min")));
+        return new LedgerView(ch, skills, feats, bgs, meals, notes, table, readLeads(t), opt(t, "pinned"),
+                readHome(t.getCompound("home")));
+    }
+
+    static Home readHome(CompoundTag h) {
+        if (!h.getBoolean("present")) {
+            return new Home(false, false, 0, 0, -1, new int[0], List.of(), h.getDouble("score"),
+                    h.contains("mult") ? h.getDouble("mult") : 1);
+        }
+        List<HomeRoom> rooms = new ArrayList<>();
+        ListTag rl = h.getList("rooms", Tag.TAG_COMPOUND);
+        for (int i = 0; i < rl.size(); i++) {
+            CompoundTag r = rl.getCompound(i);
+            String p = r.getString("problems");
+            rooms.add(new HomeRoom(r.getString("type"), r.getString("source"), r.getDouble("score"), r.getInt("tier"),
+                    p.isEmpty() ? List.of() : List.of(p.split(",")), r.getBoolean("bed"), r.getIntArray("plan")));
+        }
+        return new Home(true, h.getBoolean("found"), h.getInt("w"), h.getInt("d"), h.contains("bed") ? h.getInt("bed") : -1,
+                h.getIntArray("front"), rooms, h.getDouble("score"), h.getDouble("mult"));
     }
 
     public SkillPage skill(Skill s) {

@@ -1,0 +1,10 @@
+{
+  "entity": "alexsmobs:capuchin_monkey",
+  "kind": "creature",
+  "act": 1,
+  "level": 10,
+  "habitat": [
+    "#c:is_jungle"
+  ],
+  "drops": "alexsmobs:entities/capuchin_monkey"
+}

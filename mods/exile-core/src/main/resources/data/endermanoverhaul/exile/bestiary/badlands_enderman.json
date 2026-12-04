@@ -1,0 +1,16 @@
+{
+  "entity": "endermanoverhaul:badlands_enderman",
+  "kind": "monster",
+  "act": 8,
+  "level": 80,
+  "habitat": [
+    "#endermanoverhaul:badlands_spawns"
+  ],
+  "drops": "endermanoverhaul:entities/badlands_enderman",
+  "weaknesses": [
+    "blades"
+  ],
+  "resistances": [
+    "ranged"
+  ]
+}

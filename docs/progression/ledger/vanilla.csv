@@ -128,7 +128,7 @@ minecraft,minecraft:twisting_vines*,Twisting Vines,block,4,"The Nether, through 
 minecraft,minecraft:shroomlight,Shroomlight,block,4,"The Nether, through the Descent (Act 4); masonry table for cut forms",exile:masonry_table,construction,22,keep,none,,
 minecraft,minecraft:glowstone,Glowstone,block,4,"The Nether, through the Descent (Act 4); masonry table for cut forms",exile:masonry_table,construction,22,keep,none,,
 minecraft,minecraft:nether_wart_block,Nether Wart Block,block,4,"The Nether, through the Descent (Act 4); masonry table for cut forms",exile:masonry_table,construction,22,keep,none,,
-minecraft,minecraft:nether_brick,Nether Brick,item,4,Netherrack fired in a furnace,minecraft:furnace,construction,22,keep,none,,
+minecraft,minecraft:nether_brick,Nether Brick,item,4,Netherrack fired in a kiln,exile_core:kiln_hatch,construction,22,keep,none,,
 minecraft,minecraft:smooth_basalt,Smooth Basalt,block,2,"Amethyst geode crust (Act 2), or basalt fired",exile:masonry_table,construction,10,keep,none,,
 minecraft,minecraft:quartz,Nether Quartz,item,4,Nether quartz ore,,mining,22,keep,none,,
 minecraft,minecraft:glowstone_dust,Glowstone Dust,item,4,"Glowstone, in the Nether",,mining,22,keep,none,,
@@ -148,13 +148,13 @@ minecraft,minecraft:chiseled_copper,Copper block family,block,0,"Copper ingots a
 minecraft,minecraft:copper_grate,Copper block family,block,0,"Copper ingots at the forge; ages exposed, weathered, oxidized; honeycomb waxes",exile:forge,smithing,1,keep,none,,"Copper bulbs are lamps that toggle on a signal (a wiring actuator, #22)"
 minecraft,minecraft:copper_door,Copper block family,block,0,"Copper ingots at the forge; ages exposed, weathered, oxidized; honeycomb waxes",exile:forge,smithing,1,keep,none,,"Copper bulbs are lamps that toggle on a signal (a wiring actuator, #22)"
 minecraft,minecraft:copper_trapdoor,Copper block family,block,0,"Copper ingots at the forge; ages exposed, weathered, oxidized; honeycomb waxes",exile:forge,smithing,1,keep,none,,"Copper bulbs are lamps that toggle on a signal (a wiring actuator, #22)"
-minecraft,minecraft:copper_bulb,Copper block family,block,0,"Copper ingots at the forge; ages exposed, weathered, oxidized; honeycomb waxes",exile:forge,smithing,1,keep,none,,"Copper bulbs are lamps that toggle on a signal (a wiring actuator, #22)"
+minecraft,minecraft:copper_bulb,Copper block family,block,-,Cut: Advanced Electricity's lamps run on FE,,,,cut,datapack,light_bulb_addon_create_crafts_and__addions:industrial_lamp,"Ian 2026-11-29: redstone runs on electricity; where Create has the machine, the vanilla one goes"
 minecraft,minecraft:exposed_*,Copper block family,block,0,"Copper ingots at the forge; ages exposed, weathered, oxidized; honeycomb waxes",exile:forge,smithing,1,keep,none,,"Copper bulbs are lamps that toggle on a signal (a wiring actuator, #22)"
 minecraft,minecraft:weathered_*,Copper block family,block,0,"Copper ingots at the forge; ages exposed, weathered, oxidized; honeycomb waxes",exile:forge,smithing,1,keep,none,,"Copper bulbs are lamps that toggle on a signal (a wiring actuator, #22)"
 minecraft,minecraft:oxidized_*,Copper block family,block,0,"Copper ingots at the forge; ages exposed, weathered, oxidized; honeycomb waxes",exile:forge,smithing,1,keep,none,,"Copper bulbs are lamps that toggle on a signal (a wiring actuator, #22)"
 minecraft,minecraft:waxed_*,Copper block family,block,0,"Copper ingots at the forge; ages exposed, weathered, oxidized; honeycomb waxes",exile:forge,smithing,1,keep,none,,"Copper bulbs are lamps that toggle on a signal (a wiring actuator, #22)"
 minecraft,minecraft:lightning_rod,Lightning Rod,block,0,Copper ingots at the forge,exile:forge,smithing,1,keep,none,,In-world recipe: a struck copper frame (design: Crafting)
-minecraft,minecraft:glass,Glass,block,0,Sand fired in a furnace,minecraft:furnace,construction,1,keep,none,,
+minecraft,minecraft:glass,Glass,block,0,Sand fired in a kiln,exile_core:kiln_hatch,construction,1,keep,none,,
 minecraft,minecraft:glass_pane,Glass Pane,block,0,Glass at the workbench,exile:workbench,construction,1,keep,none,,
 minecraft,minecraft:*_stained_glass,Stained glass,block,0,Glass and a dye at the workbench,exile:workbench,construction,1,keep,none,,
 minecraft,minecraft:*_stained_glass_pane,Stained glass pane,block,0,Stained glass at the workbench,exile:workbench,construction,1,keep,none,,
@@ -276,42 +276,42 @@ minecraft,minecraft:pearlescent_froglight,Pearlescent Froglight,block,4,"A frog 
 minecraft,minecraft:verdant_froglight,Verdant Froglight,block,4,"A frog eats a magma cube (Nether, Act 4)",,,,keep,none,,
 minecraft,minecraft:coal_ore,Coal Ore,block,0,Placed only by datapacks/exile-ores (its Act 0 row); mined with an Act 0 Tinkers tool,,mining,1,worldgen,datapack,,"Recorded, not redone: world generation owns ore placement"
 minecraft,minecraft:deepslate_coal_ore,Deepslate Coal Ore,block,0,Placed only by datapacks/exile-ores (its Act 0 row); mined with an Act 0 Tinkers tool,,mining,1,worldgen,datapack,,"Recorded, not redone: world generation owns ore placement"
-minecraft,minecraft:coal,Coal,item,0,Coal ore (Act 0); smelted in a furnace,minecraft:furnace,smithing,1,keep,none,,
-minecraft,minecraft:coal_block,Coal Block,item,0,Coal ore (Act 0); smelted in a furnace,minecraft:furnace,smithing,1,keep,none,,
+minecraft,minecraft:coal,Coal,item,0,Coal ore (Act 0),,smithing,1,keep,none,,
+minecraft,minecraft:coal_block,Coal Block,item,0,Coal ore (Act 0),,smithing,1,keep,none,,
 minecraft,minecraft:copper_ore,Copper Ore,block,0,Placed only by datapacks/exile-ores (its Act 0 row); mined with an Act 0 Tinkers tool,,mining,1,worldgen,datapack,,"Recorded, not redone: world generation owns ore placement"
 minecraft,minecraft:deepslate_copper_ore,Deepslate Copper Ore,block,0,Placed only by datapacks/exile-ores (its Act 0 row); mined with an Act 0 Tinkers tool,,mining,1,worldgen,datapack,,"Recorded, not redone: world generation owns ore placement"
-minecraft,minecraft:raw_copper,Raw Copper,item,0,Copper ore (Act 0); smelted in a furnace,minecraft:furnace,smithing,1,keep,none,,
-minecraft,minecraft:raw_copper_block,Raw Copper Block,item,0,Copper ore (Act 0); smelted in a furnace,minecraft:furnace,smithing,1,keep,none,,
-minecraft,minecraft:copper_ingot,Copper Ingot,item,0,Copper ore (Act 0); smelted in a furnace,minecraft:furnace,smithing,1,keep,none,,
+minecraft,minecraft:raw_copper,Raw Copper,item,0,"Copper ore (Act 0); melted in a crucible in the pit kiln and cast, or smelted in a blast furnace",exile_core:pit_kiln,smithing,1,keep,none,,
+minecraft,minecraft:raw_copper_block,Raw Copper Block,item,0,"Copper ore (Act 0); melted in a crucible in the pit kiln and cast, or smelted in a blast furnace",exile_core:pit_kiln,smithing,1,keep,none,,
+minecraft,minecraft:copper_ingot,Copper Ingot,item,0,"Copper ore (Act 0); melted in a crucible in the pit kiln and cast, or smelted in a blast furnace",exile_core:pit_kiln,smithing,1,keep,none,,
 minecraft,minecraft:iron_ore,Iron Ore,block,1,Placed only by datapacks/exile-ores (its Act 1 row); mined with an Act 1 Tinkers tool,,mining,5,worldgen,datapack,,"Recorded, not redone: world generation owns ore placement"
 minecraft,minecraft:deepslate_iron_ore,Deepslate Iron Ore,block,1,Placed only by datapacks/exile-ores (its Act 1 row); mined with an Act 1 Tinkers tool,,mining,5,worldgen,datapack,,"Recorded, not redone: world generation owns ore placement"
-minecraft,minecraft:raw_iron,Raw Iron,item,1,"Iron ore (Act 1); smelted in a furnace (iron needs Hot heat: coke, #52)",minecraft:furnace,smithing,5,keep,none,,
-minecraft,minecraft:raw_iron_block,Raw Iron Block,item,1,"Iron ore (Act 1); smelted in a furnace (iron needs Hot heat: coke, #52)",minecraft:furnace,smithing,5,keep,none,,
-minecraft,minecraft:iron_ingot,Iron Ingot,item,1,"Iron ore (Act 1); smelted in a furnace (iron needs Hot heat: coke, #52)",minecraft:furnace,smithing,5,keep,none,,
-minecraft,minecraft:iron_nugget,Iron Nugget,item,1,"Iron ore (Act 1); smelted in a furnace (iron needs Hot heat: coke, #52)",minecraft:furnace,smithing,5,keep,none,,
-minecraft,minecraft:iron_block,Iron Block,item,1,"Iron ore (Act 1); smelted in a furnace (iron needs Hot heat: coke, #52)",minecraft:furnace,smithing,5,keep,none,,
+minecraft,minecraft:raw_iron,Raw Iron,item,1,"Iron ore (Act 1); smelted in a blast furnace (iron needs Hot heat: coke, #52)",exile_core:blast_furnace,smithing,5,keep,none,,
+minecraft,minecraft:raw_iron_block,Raw Iron Block,item,1,"Iron ore (Act 1); smelted in a blast furnace (iron needs Hot heat: coke, #52)",exile_core:blast_furnace,smithing,5,keep,none,,
+minecraft,minecraft:iron_ingot,Iron Ingot,item,1,"Iron ore (Act 1); smelted in a blast furnace (iron needs Hot heat: coke, #52)",exile_core:blast_furnace,smithing,5,keep,none,,
+minecraft,minecraft:iron_nugget,Iron Nugget,item,1,"Iron ore (Act 1); smelted in a blast furnace (iron needs Hot heat: coke, #52)",exile_core:blast_furnace,smithing,5,keep,none,,
+minecraft,minecraft:iron_block,Iron Block,item,1,"Iron ore (Act 1); smelted in a blast furnace (iron needs Hot heat: coke, #52)",exile_core:blast_furnace,smithing,5,keep,none,,
 minecraft,minecraft:redstone_ore,Redstone Ore,block,1,Placed only by datapacks/exile-ores (its Act 1 row); mined with an Act 1 Tinkers tool,,mining,5,worldgen,datapack,,"Recorded, not redone: world generation owns ore placement"
 minecraft,minecraft:deepslate_redstone_ore,Deepslate Redstone Ore,block,1,Placed only by datapacks/exile-ores (its Act 1 row); mined with an Act 1 Tinkers tool,,mining,5,worldgen,datapack,,"Recorded, not redone: world generation owns ore placement"
 minecraft,minecraft:gold_ore,Gold Ore,block,2,Placed only by datapacks/exile-ores (its Act 2 row); mined with an Act 2 Tinkers tool,,mining,10,worldgen,datapack,,"Recorded, not redone: world generation owns ore placement"
 minecraft,minecraft:deepslate_gold_ore,Deepslate Gold Ore,block,2,Placed only by datapacks/exile-ores (its Act 2 row); mined with an Act 2 Tinkers tool,,mining,10,worldgen,datapack,,"Recorded, not redone: world generation owns ore placement"
-minecraft,minecraft:raw_gold,Raw Gold,item,2,Gold ore (Act 2); smelted in a furnace,minecraft:furnace,smithing,10,keep,none,,
-minecraft,minecraft:raw_gold_block,Raw Gold Block,item,2,Gold ore (Act 2); smelted in a furnace,minecraft:furnace,smithing,10,keep,none,,
-minecraft,minecraft:gold_ingot,Gold Ingot,item,2,Gold ore (Act 2); smelted in a furnace,minecraft:furnace,smithing,10,keep,none,,
-minecraft,minecraft:gold_nugget,Gold Nugget,item,2,Gold ore (Act 2); smelted in a furnace,minecraft:furnace,smithing,10,keep,none,,
-minecraft,minecraft:gold_block,Gold Block,item,2,Gold ore (Act 2); smelted in a furnace,minecraft:furnace,smithing,10,keep,none,,
+minecraft,minecraft:raw_gold,Raw Gold,item,2,Gold ore (Act 2); smelted in a blast furnace,exile_core:blast_furnace,smithing,10,keep,none,,
+minecraft,minecraft:raw_gold_block,Raw Gold Block,item,2,Gold ore (Act 2); smelted in a blast furnace,exile_core:blast_furnace,smithing,10,keep,none,,
+minecraft,minecraft:gold_ingot,Gold Ingot,item,2,Gold ore (Act 2); smelted in a blast furnace,exile_core:blast_furnace,smithing,10,keep,none,,
+minecraft,minecraft:gold_nugget,Gold Nugget,item,2,Gold ore (Act 2); smelted in a blast furnace,exile_core:blast_furnace,smithing,10,keep,none,,
+minecraft,minecraft:gold_block,Gold Block,item,2,Gold ore (Act 2); smelted in a blast furnace,exile_core:blast_furnace,smithing,10,keep,none,,
 minecraft,minecraft:lapis_ore,Lapis Ore,block,3,Placed only by datapacks/exile-ores (its Act 3 row); mined with an Act 3 Tinkers tool,,mining,15,worldgen,datapack,,"Recorded, not redone: world generation owns ore placement"
 minecraft,minecraft:deepslate_lapis_ore,Deepslate Lapis Ore,block,3,Placed only by datapacks/exile-ores (its Act 3 row); mined with an Act 3 Tinkers tool,,mining,15,worldgen,datapack,,"Recorded, not redone: world generation owns ore placement"
-minecraft,minecraft:lapis_lazuli,Lapis Lazuli,item,3,Lapis ore (Act 3); smelted in a furnace,minecraft:furnace,smithing,15,keep,none,,
-minecraft,minecraft:lapis_block,Lapis Block,item,3,Lapis ore (Act 3); smelted in a furnace,minecraft:furnace,smithing,15,keep,none,,
+minecraft,minecraft:lapis_lazuli,Lapis Lazuli,item,3,Lapis ore (Act 3),,smithing,15,keep,none,,
+minecraft,minecraft:lapis_block,Lapis Block,item,3,Lapis ore (Act 3),,smithing,15,keep,none,,
 minecraft,minecraft:deepslate_diamond_ore,Deepslate Diamond Ore,block,6,Placed only by datapacks/exile-ores (its Act 6 row); mined with an Act 6 Tinkers tool,,mining,38,worldgen,datapack,,"Recorded, not redone: world generation owns ore placement"
-minecraft,minecraft:diamond,Diamond,item,6,Diamond ore (Act 6); smelted in a furnace,minecraft:furnace,smithing,38,keep,none,,
-minecraft,minecraft:diamond_block,Diamond Block,item,6,Diamond ore (Act 6); smelted in a furnace,minecraft:furnace,smithing,38,keep,none,,
-minecraft,minecraft:charcoal,Charcoal,item,0,Wood burnt in a furnace (fuel table: Fire),minecraft:furnace,,,keep,none,,
+minecraft,minecraft:diamond,Diamond,item,6,Diamond ore (Act 6),,smithing,38,keep,none,,
+minecraft,minecraft:diamond_block,Diamond Block,item,6,Diamond ore (Act 6),,smithing,38,keep,none,,
+minecraft,minecraft:charcoal,Charcoal,item,0,Wood burnt in a charcoal pit (fuel table: Fire),,,,keep,none,,
 minecraft,minecraft:diamond_ore,Diamond Ore,block,6,Not placed: exile-ores puts diamonds in deepslate only,,mining,38,worldgen,datapack,,
 minecraft,minecraft:nether_gold_ore,Nether Gold Ore,block,4,The Nether (Act 4); Nether ores are the Nether rework's (#41),,mining,22,keep,none,,
 minecraft,minecraft:nether_quartz_ore,Nether Quartz Ore,block,4,The Nether (Act 4),,mining,22,keep,none,,
 minecraft,minecraft:ancient_debris,Ancient Debris,block,5,Deep Nether (Act 5); an Act 5 Tinkers pick,,mining,30,keep,none,,
-minecraft,minecraft:netherite_scrap,Netherite Scrap,item,5,Ancient debris smelted (Blazing heat),minecraft:blast_furnace,smithing,30,keep,none,,
+minecraft,minecraft:netherite_scrap,Netherite Scrap,item,5,Ancient debris smelted (Blazing heat),exile_core:blast_furnace,smithing,30,keep,none,,
 minecraft,minecraft:netherite_ingot,Netherite Ingot,item,5,Four scrap and four gold: the one alloy recipe (Tinkers alloying is its faster tier),exile:forge,smithing,30,keep,none,,
 minecraft,minecraft:netherite_block,Block of Netherite,block,5,Nine ingots,exile:forge,smithing,30,keep,none,,
 minecraft,minecraft:amethyst_*,Amethyst,block,2,Amethyst geodes (Act 2),,mining,10,keep,none,,
@@ -325,11 +325,11 @@ minecraft,minecraft:redstone,Redstone Dust,item,1,Redstone ore (Act 1); stays cr
 minecraft,minecraft:redstone_wire,Redstone Wire,block,1,Redstone ore (Act 1); stays craftable until wiring lands,exile:engineering_bench,engineering,5,hook,core-hook,exile_core wiring (#22),Removed in favour of Terraria-style wiring; the dust stays as the wire and electronics material. Not cut until #22 ships
 minecraft,minecraft:repeater,Redstone Repeater,block,1,Redstone ore (Act 1); stays craftable until wiring lands,exile:engineering_bench,engineering,5,hook,core-hook,exile_core wiring (#22),Removed in favour of Terraria-style wiring; the dust stays as the wire and electronics material. Not cut until #22 ships
 minecraft,minecraft:comparator,Redstone Comparator,block,1,Redstone ore (Act 1); stays craftable until wiring lands,exile:engineering_bench,engineering,5,hook,core-hook,exile_core wiring (#22),Removed in favour of Terraria-style wiring; the dust stays as the wire and electronics material. Not cut until #22 ships
-minecraft,minecraft:observer,Observer,block,1,Redstone ore (Act 1); stays craftable until wiring lands,exile:engineering_bench,engineering,5,hook,core-hook,exile_core wiring (#22),Removed in favour of Terraria-style wiring; the dust stays as the wire and electronics material. Not cut until #22 ships
+minecraft,minecraft:observer,Observer,block,-,Cut: Create does this job,,,,cut,datapack,create:content_observer,"Ian 2026-11-29: redstone runs on electricity; where Create has the machine, the vanilla one goes. The smart observer's recipe takes redstone dust for the observer"
 minecraft,minecraft:redstone_torch,Redstone Torch,block,1,Redstone ore (Act 1); stays craftable until wiring lands,exile:engineering_bench,engineering,5,hook,core-hook,exile_core wiring (#22),Removed in favour of Terraria-style wiring; the dust stays as the wire and electronics material. Not cut until #22 ships
 minecraft,minecraft:redstone_wall_torch,Redstone Wall Torch,block,1,Redstone ore (Act 1); stays craftable until wiring lands,exile:engineering_bench,engineering,5,hook,core-hook,exile_core wiring (#22),Removed in favour of Terraria-style wiring; the dust stays as the wire and electronics material. Not cut until #22 ships
-minecraft,minecraft:redstone_block,Block of Redstone,block,1,Nine dust,exile:forge,smithing,5,keep,none,,
-minecraft,minecraft:redstone_lamp,Redstone Lamp,block,1,Actuator: a lamp wired to a trigger,exile:engineering_bench,engineering,5,keep,none,,
+minecraft,minecraft:redstone_block,Block of Redstone,block,1,Nine dust; a spent cell can't be uncrafted (minecraft:redstone recipe off),exile:forge,smithing,5,hook,core-hook,exile_core power cells (power/),"A decaying cell: charge 15 to 0 is its signal, lost with a half-life on random ticks; mined cells keep their charge (loot copy_state); mildly radioactive (Hunger and Weakness within 2 blocks). Ian 2026-11-29: redstone runs on electricity; where Create has the machine, the vanilla one goes"
+minecraft,minecraft:redstone_lamp,Redstone Lamp,block,-,Cut: Advanced Electricity's lamps run on FE,,,,cut,datapack,light_bulb_addon_create_crafts_and__addions:industrial_lamp,"Ian 2026-11-29: redstone runs on electricity; where Create has the machine, the vanilla one goes. Recipes that took a lamp take glowstone"
 minecraft,minecraft:lever,Lever,block,0,"Trigger (wiring, #22)",exile:workbench,engineering,1,keep,none,,
 minecraft,minecraft:light_weighted_pressure_plate,Light Weighted Pressure Plate,block,2,Gold (Act 2); a trigger,exile:forge,engineering,10,keep,none,,
 minecraft,minecraft:heavy_weighted_pressure_plate,Heavy Weighted Pressure Plate,block,1,Iron (Act 1); a trigger,exile:forge,engineering,5,keep,none,,
@@ -337,13 +337,13 @@ minecraft,minecraft:target,Target,block,1,Hay and redstone; a trigger,exile:work
 minecraft,minecraft:tripwire_hook,Tripwire Hook,block,1,Iron and planks; a trigger,exile:workbench,engineering,5,keep,none,,
 minecraft,minecraft:tripwire,Tripwire,block,1,technical block: string between hooks,,,,keep,none,,
 minecraft,minecraft:daylight_detector,Daylight Detector,block,4,Quartz (Act 4); a sensor trigger,exile:engineering_bench,engineering,22,keep,none,,
-minecraft,minecraft:piston,Piston,block,1,Iron and redstone; an actuator,exile:engineering_bench,engineering,5,keep,none,,
-minecraft,minecraft:sticky_piston,Sticky Piston,block,1,A piston and slime,exile:engineering_bench,engineering,5,keep,none,,
-minecraft,minecraft:piston_head,Piston Head,block,1,technical block,,,,keep,none,,
-minecraft,minecraft:moving_piston,Moving Piston,block,1,technical block,,,,keep,none,,
+minecraft,minecraft:piston,Piston,block,-,Cut: Create does this job,,,,cut,datapack,create:mechanical_piston,"Ian 2026-11-29: redstone runs on electricity; where Create has the machine, the vanilla one goes"
+minecraft,minecraft:sticky_piston,Sticky Piston,block,-,Cut: Create does this job,,,,cut,datapack,create:sticky_mechanical_piston,"Ian 2026-11-29: redstone runs on electricity; where Create has the machine, the vanilla one goes"
+minecraft,minecraft:piston_head,Piston Head,block,-,technical block of the cut piston,,,,cut,datapack,create:mechanical_piston,"Ian 2026-11-29: redstone runs on electricity; where Create has the machine, the vanilla one goes"
+minecraft,minecraft:moving_piston,Moving Piston,block,-,technical block of the cut piston,,,,cut,datapack,create:mechanical_piston,"Ian 2026-11-29: redstone runs on electricity; where Create has the machine, the vanilla one goes"
 minecraft,minecraft:note_block,Note Block,block,1,Planks and redstone,exile:carpentry_bench,construction,5,keep,none,,
-minecraft,minecraft:dispenser,Dispenser,block,1,"Cobblestone, string and redstone (recipe rewritten: the bow is cut)",exile:engineering_bench,engineering,5,recipe,datapack,,Also overrides Incendium's minecraft:dispenser
-minecraft,minecraft:dropper,Dropper,block,1,Cobblestone and redstone,exile:engineering_bench,engineering,5,keep,none,,
+minecraft,minecraft:dispenser,Dispenser,block,-,Cut: Create does this job,,,,cut,datapack,create:deployer,"Ian 2026-11-29: redstone runs on electricity; where Create has the machine, the vanilla one goes"
+minecraft,minecraft:dropper,Dropper,block,-,Cut: Create does this job,,,,cut,datapack,create:andesite_funnel,"Ian 2026-11-29: redstone runs on electricity; where Create has the machine, the vanilla one goes"
 minecraft,minecraft:hopper,Hopper,block,1,Iron and a chest; still an ingredient in 21 recipes,exile:engineering_bench,engineering,5,hook,core-hook,create:chute and create:andesite_funnel,Design removes hoppers for Create's funnels and chutes (#22): the hook switches off its transfer; the item stays an ingredient
 minecraft,minecraft:hopper_minecart,Minecart with Hopper,item,1,A hopper on a minecart,exile:engineering_bench,engineering,5,hook,core-hook,create:chute and create:andesite_funnel,
 minecraft,minecraft:crafter,Crafter,block,1,"Iron, a crafting table and a dropper",exile:engineering_bench,engineering,5,hook,core-hook,create:mechanical_crafter,Automation is one pattern system (Create's crafters); cut once late-tech drops it from oritech:crafting/assembler(alt)
@@ -357,11 +357,11 @@ minecraft,minecraft:detector_rail,Detector Rail,block,1,Iron and a pressure plat
 minecraft,minecraft:activator_rail,Activator Rail,block,1,Iron and a redstone torch,exile:engineering_bench,engineering,5,keep,none,,Rails carry Create's cart contraptions; trains take bulk haulage at Act 5 (design call: rails)
 minecraft,minecraft:minecart,Minecart,item,1,Five iron,exile:engineering_bench,engineering,5,keep,none,,Rails carry Create's cart contraptions; trains take bulk haulage at Act 5 (design call: rails)
 minecraft,minecraft:chest_minecart,Minecart with Chest,item,1,A minecart and a chest,exile:engineering_bench,engineering,5,keep,none,,Rails carry Create's cart contraptions; trains take bulk haulage at Act 5 (design call: rails)
-minecraft,minecraft:furnace_minecart,Minecart with Furnace,item,1,A minecart and a furnace,exile:engineering_bench,engineering,5,keep,none,,Rails carry Create's cart contraptions; trains take bulk haulage at Act 5 (design call: rails)
+minecraft,minecraft:furnace_minecart,Minecart with Furnace,item,1,"Needs a furnace, which is retired",,,,hide,datapack,,docs/progression/vanilla-rework.md s1; Create's cart contraptions carry the job
 minecraft,minecraft:crafting_table,Crafting Table,block,0,Removed: the crafting stump is the first station,,,,cut,datapack,exile_core:oak_crafting_stump,"#170: recipe removed; every recipe that asked for a crafting table takes #exile_core:crafting_stumps instead (CraftingTableIngredients, at load)"
-minecraft,minecraft:furnace,Furnace,block,0,Cobblestone; reads the heat ladder (Fire; Hot with coke),exile:masonry_table,construction,1,keep,none,,
-minecraft,minecraft:blast_furnace,Blast Furnace,block,1,"Iron, a furnace and smooth stone; the same ore recipes, faster",exile:masonry_table,smithing,5,keep,none,,
-minecraft,minecraft:smoker,Smoker,block,0,"Logs and a furnace; the same food recipes, faster",exile:kitchen,cooking,1,keep,none,,
+minecraft,minecraft:furnace,Furnace,block,0,"Retired: kilns fire, the Blast Furnace smelts, campfires cook; a placed one never lights",,,,cut,datapack,exile_core:kiln_hatch,"docs/progression/vanilla-rework.md s1, #410; recipe off, recipes that took it take the hatch (furnace_cut.py)"
+minecraft,minecraft:blast_furnace,Blast Furnace,block,1,Retired: Exile Core's Blast Furnace hearth under a brick shaft,,,,cut,datapack,exile_core:blast_furnace,"docs/progression/vanilla-rework.md s2, #411"
+minecraft,minecraft:smoker,Smoker,block,0,Logs and cobblestone (no furnace in it); the kitchen's oven,exile:kitchen,cooking,1,keep,none,,furnace_cut.py rewrites the recipe
 minecraft,minecraft:campfire,Campfire,block,0,"Sticks, logs and coal; campfire cooking",,cooking,1,keep,none,,
 minecraft,minecraft:soul_campfire,Soul Campfire,block,4,Soul soil (Nether),,cooking,22,keep,none,,
 minecraft,minecraft:torch,Torch,block,0,A stick and coal,,,,keep,none,,
@@ -386,9 +386,9 @@ minecraft,minecraft:chiseled_bookshelf,Chiseled Bookshelf,block,0,Planks and sla
 minecraft,minecraft:lectern,Lectern,block,0,Slabs and a bookshelf,exile:carpentry_bench,construction,1,keep,none,,
 minecraft,minecraft:loom,Loom,block,0,Planks and string; banner patterns,exile:loom,tailoring,1,hook,core-hook,exile:loom (#20),"Wave 3: two looms for one job; banner patterns fold into the exile:loom station, then the vanilla loom is hidden"
 minecraft,minecraft:cartography_table,Cartography Table,block,0,Paper and planks,exile:survey_desk,exploration,1,hook,core-hook,exile:survey_desk and the Ledger map (#51),
-minecraft,minecraft:fletching_table,Fletching Table,block,0,Flint and planks; the fletcher's work block,exile:carpentry_bench,construction,1,keep,none,,
+minecraft,minecraft:fletching_table,Fletching Table,block,0,"Flint and planks; set a Tinkers arrow head, shaft and fletching on it and an empty hand fletches four arrows (no menu)",exile:carpentry_bench,construction,1,keep,none,,"docs/progression/vanilla-rework.md s3, #412 (exile_tinkers station/FletchingTable)"
 minecraft,minecraft:smithing_table,Smithing Table,block,1,Iron and planks; trims only,exile:forge,smithing,5,keep,none,,Netherite upgrades removed by the gear family
-minecraft,minecraft:grindstone,Grindstone,block,0,"Sticks, a slab and planks; pays no XP (orbs never spawn)",exile:workbench,smithing,1,keep,none,,
+minecraft,minecraft:grindstone,Grindstone,block,0,"Sticks, a slab and planks; crank a Tinkers tool on it to salvage its parts (a broken tool loses its head); no menu, no disenchanting",exile:workbench,smithing,1,keep,none,,"docs/progression/vanilla-rework.md s3, #413 (exile_tinkers station/Grindstone)"
 minecraft,minecraft:stonecutter,Stonecutter,block,0,Iron and stone,exile:masonry_table,construction,1,hook,core-hook,exile:masonry_table (#20),The stonecutting recipes become the masonry table's
 minecraft,minecraft:composter,Composter,block,0,Slabs; compost feeds soil nitrogen (#21),exile:carpentry_bench,farming,1,keep,none,,
 minecraft,minecraft:cauldron,Cauldron,block,1,"Iron at the Forge, made as exile_core:cauldron (the pack's only cauldron)",exile:forge,alchemy,5,merge,datapack,exile_core:cauldron,"Vanilla recipe off (Exile Core data/minecraft/recipe/cauldron.json); cauldron_from_vanilla converts the item; placed or used ones become exile_core:cauldron, keeping their water"
@@ -503,8 +503,8 @@ minecraft,minecraft:string,String,item,0,A mob drop or gathered (Act 0),,,,keep,
 minecraft,minecraft:spider_eye,Spider Eye,item,0,A mob drop or gathered (Act 0),,,,keep,none,,
 minecraft,minecraft:gunpowder,Gunpowder,item,0,A mob drop or gathered (Act 0),,,,keep,none,,
 minecraft,minecraft:feather,Feather,item,0,A mob drop or gathered (Act 0),,,,keep,none,,
-minecraft,minecraft:leather,Leather,item,0,A mob drop or gathered (Act 0),,,,keep,none,,
-minecraft,minecraft:rabbit_hide,Rabbit Hide,item,0,A mob drop or gathered (Act 0),,,,keep,none,,
+minecraft,minecraft:leather,Leather,item,0,"Tanned by hand: a raw hide packed with two bark strips on the stump (a barked hide), dried on a drying rack",twilightforest:oak_drying_rack,tailoring,1,recipe,datapack,,"Animals drop exile_core:raw_hide where they dropped leather (Exile Tinkers' mantle:replace_item on entity loot; chest, fishing and trade leather unchanged). The hide-to-leather shortcuts (rabbit hide 2x2, Naturalist hide smelting, Alex's kangaroo hides) are cut; those hides become raw hides. Leather grades wait on Tailoring's Tanning Pits"
+minecraft,minecraft:rabbit_hide,Rabbit Hide,item,0,A mob drop or gathered (Act 0),,,,keep,none,,Four make a raw hide on the stump (exile_core:raw_hide_from_rabbit_hide)
 minecraft,minecraft:rabbit_foot,Rabbit Foot,item,0,A mob drop or gathered (Act 0),,,,keep,none,,
 minecraft,minecraft:ink_sac,Ink Sac,item,0,A mob drop or gathered (Act 0),,,,keep,none,,
 minecraft,minecraft:phantom_membrane,Phantom Membrane,item,0,A mob drop or gathered (Act 0),,,,keep,none,,
@@ -818,7 +818,7 @@ minecraft,mechanic:copper_oxidation,Copper oxidation,mechanic,0,Copper ages and 
 minecraft,mechanic:iron_smelting_heat,Iron smelting heat,mechanic,1,Iron needs Hot heat (coke),,,,hook,core-hook,the heat ladder (#52),
 minecraft,mechanic:ore_generation,Ore generation,mechanic,0,Vanilla ore features off; one ore table,,,,worldgen,datapack,,Done: datapacks/exile-ores
 minecraft,mechanic:cobblestone_generator,Cobblestone generator,mechanic,0,Flowing lava meets water,,,,keep,none,,Allowed like Create's cobblestone generator; lava itself is finite
-minecraft,mechanic:fishing,Fishing,mechanic,0,Fishing loot,,,,loot,datapack,,Treasure act 1; rods are the gear family's (Tinkers rod)
+minecraft,mechanic:fishing,Fishing,mechanic,0,Fishing loot,,,,loot,datapack,,"Treasure act 1; rods are the gear family's (Tinkers rod). Tide is the engine (fishing.csv, #322): vanilla loot only for the Tinkers rod until it casts Tide's hook (#349)"
 minecraft,mechanic:archaeology,Archaeology,mechanic,1,Brushing suspicious blocks,,,,loot,datapack,,
 minecraft,mechanic:piglin_bartering,Piglin bartering,mechanic,5,Gold for Nether goods,,,,loot,datapack,,"No gear, no enchanted books, no brewed potions"
 minecraft,mechanic:elytra_flight,Elytra flight,mechanic,8,Gliding,,,,hook,core-hook,Exile Tinkers wings (gear),
@@ -833,7 +833,7 @@ minecraft,mechanic:tag_logs_that_burn,Darkwood burns,mechanic,4,#minecraft:logs_
 minecraft,mechanic:tag_acquirable_job_site,Job sites,mechanic,0,#minecraft:acquirable_job_site replaced with vanilla's 13,,,,retag,datapack,,Drops AE2's fluix researcher (emerald trades for Act 7 certus and fluix; storage family's request); Commons owns professions
 minecraft,recipe:minecraft:*,Every other vanilla recipe,recipe,0,Unchanged; each output's row gives its station and act,,,,keep,none,,"Tool, weapon, armor, netherite-upgrade and trim recipes are the gear family's"
 minecraft,recipe:minecraft:emerald*,Emerald recipes,recipe,-,Removed (6 files),,,,cut,datapack,exile_commons coins,
-minecraft,recipe:minecraft:dispenser,Dispenser,recipe,1,String for the bow,exile:engineering_bench,engineering,5,recipe,datapack,,
+minecraft,recipe:minecraft:dispenser,Dispenser,recipe,-,Cut: Create does this job,,,,cut,datapack,create:deployer,"Ian 2026-11-29: redstone runs on electricity; where Create has the machine, the vanilla one goes"
 minecraft,recipe:minecraft:ender_chest,Ender chest,recipe,8,Adds a shulker shell,exile:arcana_bench,arcana,55,recipe,datapack,,
 minecraft,recipe:minecraft:jukebox,Jukebox,recipe,2,Amethyst for the diamond,exile:carpentry_bench,construction,10,recipe,datapack,,
 minecraft,recipe:minecraft:gold_nugget_from_smelting,Gold nuggets from smelting,recipe,1,Golden horse armor only (vanilla gear is cut),,,,recipe,datapack,,
@@ -849,3 +849,8 @@ minecraft,recipe:minecraft:gyrofuge_panel,Gyrofuge panel (Complicated Bees),reci
 minecraft,recipe:minecraft:netherite_drill_smithing,Netherite drill (Ore Excavation),recipe,-,Removed: materials cuts the drills,,,,cut,datapack,materials family's row,
 minecraft,mechanic:tag_no_mending,No Mending,mechanic,-,"minecraft:enchantment/{non_treasure,treasure,on_random_loot,tradeable,in_enchanting_table,on_traded_equipment,on_mob_spawn_equipment} replaced without Mending, Life Mending and Capturing",,,,cut,datapack,Tinkers repair and modifiers,Gear family's request
 minecraft,mechanic:tag_world_preset_normal,World presets,mechanic,0,#minecraft:worldgen/world_preset/normal replaced with vanilla's five,,,,retag,datapack,,Drops Create Aeronautics' airship_ready and end_sea test presets and Bits 'n' Bobs' ponderous_planes (vehicles family)
+minecraft,minecraft:*copper_bulb,Copper Bulbs,block,-,Cut: Advanced Electricity's lamps run on FE,,,,cut,datapack,light_bulb_addon_create_crafts_and__addions:industrial_lamp,"Ian 2026-11-29: redstone runs on electricity; where Create has the machine, the vanilla one goes"
+minecraft,mechanic:exile_power,Signals need power,mechanic,1,Switches and sensors pass on only the power they are given: a charged Block of Redstone or a block holding FE,,,,hook,core-hook,exile_core power (power/),"Tag exile_core:needs_power (levers, buttons, plates, tripwire, detectors, sculk sensors, target, comparator, torch, Create's analog lever and contacts); logs/exile-power.tsv lists unsorted signal sources. Ian 2026-11-29: redstone runs on electricity; where Create has the machine, the vanilla one goes"
+exile_core,exile_core:kiln_hatch,Kiln Hatch,block,1,"Bricks and an iron ingot: the iron-hinged door of a built kiln (any closed box of brick, 1 to 5 blocks inside)",,construction,,keep,none,,"docs/progression/vanilla-rework.md s1, #410; replaces the furnace for firing; glazes fire only here"
+exile_core,exile_core:blast_furnace,Blast Furnace Hearth,block,1,"Bricks round a copper ingot, under a walled brick shaft 3 to 8 tall; coke, ore and bellows",,smithing,,keep,none,,"docs/progression/vanilla-rework.md s2, #411; the only ore smelter; Hot at white heat (Heat.at)"
+minecraft,recipe:minecraft:leather,Leather from rabbit hide,recipe,-,Cut: hides are tanned on the drying rack,,,,cut,datapack,recipe:exile_core:raw_hide_from_rabbit_hide,Naturalist's 2x2 at the vanilla id
