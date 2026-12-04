@@ -124,6 +124,10 @@ def undress(c: Culture, text: str, s: Spec) -> tuple[str, str, list[str]]:
         got, notes = _strip(lv, list(toks), titles, s)
         if len(notes) > best[0]:
             best = (len(notes), lv.name, got, notes)
+    if not best[1]:  # no marks: the line is in the level that marks nothing, when there is exactly one
+        bare = [lv.name for lv in c.levels if not (lv.pronouns or lv.words or lv.verb or lv.honorific or lv.humble
+                                                   or lv.particle or lv.vocative)]
+        best = (0, bare[0] if len(bare) == 1 else "", best[2], best[3])
     plain = W.render(best[2]) if best[2] else ""
     return (plain[:1].upper() + plain[1:]), best[1], best[3]
 

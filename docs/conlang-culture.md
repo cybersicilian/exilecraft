@@ -160,7 +160,7 @@ python3 tools/conlang/culture/test_culture.py                             # both
 
 - **Tazhri** (authored, `generate = no`): road-builders and carters under a high king. Five classes (king, priest,
   builder, carter, beggar), four levels (exalted, deferent, plain, curt) using all four kinds of change, titles,
-  greetings, three idioms, four aphorisms and one of each oath kind. "You saw the hall." is *Ta ved or dovar.* between
+  greetings, three idioms, four aphorisms and one of each oath kind. "You saw the hall." is *Ta ved ol dovar.* between
   equals, *Makar, ta vedri vos dovar eth.* from a carter to a builder, *Rhunar, ta conor vosar palath eth.* from a carter
   to the king, and *Ha ta gaz tu dovar.* from the king to anyone below him.
 - **Varr** (generated): only the seeds (mountain, mining, strength and kin, ancestors, caste). The generator gives the

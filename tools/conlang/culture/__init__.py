@@ -24,11 +24,8 @@ from . import register  # noqa: E402
 
 
 def steady(s: Spec) -> Spec:
-    """Pins the sounds coined words are drawn from, in key order: words.learned_sounds fills them from a set, so
-    without this a coined word changes from run to run (reported to the translation lane, 2026-12-04)."""
-    if not s.sounds:
-        snd = W.learned_sounds(s)
-        s.sounds = {k: dict(sorted(v.items())) if isinstance(v, dict) else v for k, v in snd.items()}
+    """Kept for callers: words.learned_sounds is deterministic since 2eeaa7cf, so the culture coins from the very
+    sounds the translator does and nothing needs pinning."""
     return s
 
 

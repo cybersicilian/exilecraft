@@ -95,7 +95,7 @@ def main() -> int:
                 print(f"{line}\n    {r['saying']}: '{r['literal']}', meaning {r['meaning']} (said by "
                       f"{', '.join(r['classes'])})")
             else:
-                print(f"{line}\n    {r['english']}" + (f"   [{r['level']}: {'; '.join(r['marks'])}]"
+                print(f"{line}\n    {r['english']}" + (f"   [{r['level']}" + (f": {'; '.join(r['marks'])}" if r['marks'] else '') + ']'
                                                          if r["level"] else ""))
     return 0
 
