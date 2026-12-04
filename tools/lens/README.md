@@ -2,7 +2,8 @@
 
 Exile Lens (`mods/exile-lens`, dev only) can film what it tours. A tour step `@record <name> [fps]` pipes the rendered
 frames into ffmpeg until `@record stop`. `@mark <name>` notes a moment, `@track <entity type>` turns the view onto it,
-`@cam x y z [x2 y2 z2 seconds]` films from a standing camera, and `@useitem` uses what the player holds. The steps are
+`@cam x y z [x2 y2 z2 seconds]` films from a standing camera (`@cam orbit <distance> <lift> <bearing> [degrees a second]`
+circles what `@track` follows, `@cam shoulder <distance> <lift> <side>` stands behind the player), and `@useitem` uses what the player holds. The steps are
 listed in `LensClient`'s javadoc. Each recording writes three files to `<game>/recordings/`: `<name>.mp4`,
 `<name>.frames.tsv` (each frame's game time) and `<name>.marks.tsv`.
 
@@ -17,6 +18,7 @@ tools/lens/boss-trailer.sh cut    # cut again from the last shoot
 - `make_boss_trailer.py` writes the shoot, `mods/exile-lens/tours/boss-trailer.json`: each built boss summoned in its own arena, pushed through its phases, filmed at a third of game speed (`tick rate 6.6667`).
 - `boss-trailer.sh` gathers the bosses pack's mods, plus Iris and Sodium from a pack install (`TRAILER_INSTALL`), and runs the shoot in `pack-run/trailer`.
 - `cut.py boss-trailer.json` edits the takes into `pack-run/films/boss-trailer.mp4`: frames back at their game times, three times faster, with title cards, phase labels and each boss's music.
+  Beside it, `boss-trailer-review.mp4` (720p, about 60 MB) and `boss-trailer-phone.mp4` (540p, under 30 MB).
 
 ## Gotchas
 

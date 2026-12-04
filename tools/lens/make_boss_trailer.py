@@ -3,7 +3,8 @@
 
 Each built boss is summoned for real (its reveal scene and summon clip play, filmed from the player's view, which the
 scene takes over), then pushed through its phases by health while a standing camera (Exile Lens "@cam") films the
-fight from a new angle each phase, drifting slowly, and the player stands in the arena as the boss's target. One mp4
+fight from a new angle each phase (standing and drifting, circling the boss, or over the player's shoulder, so a boss
+that travels stays large in frame), and the player stands in the arena as the boss's target. One mp4
 per boss lands in <game>/recordings (LensRecorder), with marks for tools/lens/cut.py (tools/lens/boss-trailer.json).
 
 The game runs at a third of its speed ("/tick rate", SLOW) so a loaded machine with shaders on still renders enough
@@ -73,9 +74,25 @@ def cam(a, b=None, seconds=None):
     return f'@cam {s}'
 
 
+def orbit(dist, lift, bearing, spin=0):
+    """A camera circling the tracked boss: dist blocks out, lift above its feet, from that compass bearing (0 south,
+    90 west), turning spin degrees a game second. It trails the boss, so a boss that travels stays in frame."""
+    return f'@cam orbit {dist:g} {lift:g} {bearing:g} {spin:g}'
+
+
+def shoulder(dist, lift, side):
+    """A camera behind the player, away from the boss, side blocks to the right (negative: left): both in frame."""
+    return f'@cam shoulder {dist:g} {lift:g} {side:g}'
+
+
+def shot(s):
+    """A phase's camera: a moving one as written, or a standing one from its points."""
+    return s if isinstance(s, str) else cam(*s)
+
+
 CLEAN = 'kill @e[type=!minecraft:player,distance=..96]'
 UNLOAD = 'forceload remove all'
-WAIT = {'phase1': 230, 'phase2': 290, 'phase3': 260, 'death': 90}
+WAIT = {'phase1': 230, 'phase2': 290, 'phase3': 260, 'death': 140}  # deaths play out: the Ring's is 110 ticks
 
 
 def fight(boss, film, summon, track_h, reveal_wait, moves, shots, after_reveal=None, after=()):
@@ -87,10 +104,10 @@ def fight(boss, film, summon, track_h, reveal_wait, moves, shots, after_reveal=N
     ]
     if after_reveal:
         phases.append(ph(after_reveal, 20))
-    phases.append(ph(['@mark phase1', cam(*shots['phase1'])], WAIT['phase1']))
-    phases.append(ph(['@mark phase2', f'tp @s {moves[0]}', cam(*shots['phase2']), health(boss, 0.49)], WAIT['phase2']))
-    phases.append(ph(['@mark phase3', f'tp @s {moves[1]}', cam(*shots['phase3']), health(boss, 0.24)], WAIT['phase3']))
-    phases.append(ph(['@mark death', cam(*shots['death']), f'kill @e[type=exile_frontier:{boss}]'], WAIT['death']))
+    phases.append(ph(['@mark phase1', shot(shots['phase1'])], WAIT['phase1']))
+    phases.append(ph(['@mark phase2', f'tp @s {moves[0]}', shot(shots['phase2']), health(boss, 0.49)], WAIT['phase2']))
+    phases.append(ph(['@mark phase3', f'tp @s {moves[1]}', shot(shots['phase3']), health(boss, 0.24)], WAIT['phase3']))
+    phases.append(ph(['@mark death', shot(shots['death']), f'kill @e[type=exile_frontier:{boss}]'], WAIT['death']))
     phases.append(ph(['@cam off', '@track off', '@record stop', CLEAN, UNLOAD, *after], 20))
     return {'phases': phases, 'settle': False}
 
@@ -106,10 +123,10 @@ def main():
     stops.append(fight('tolling_ring', 'b1-tolling-ring',
                        ['item replace entity @s weapon.mainhand with exile_frontier:cracked_tuning_fork', '@useitem'],
                        0.5, 175, ['9.5 220 7.5', '-8.5 220 -6.5'], {
-                           'phase1': ((-13, 221, 13), (-9, 222.5, 16), 11),
-                           'phase2': ((17, 223, -5), (15, 226, -10), 14),
-                           'phase3': ((-15, 220.6, -16), (-7, 221.5, -18), 13),
-                           'death': ((6, 222, -14),)},
+                           'phase1': shoulder(5, 2, 1.5),
+                           'phase2': ((12, 220.8, -4), (10, 221.5, -9), 14),
+                           'phase3': shoulder(6, 2.5, -2),
+                           'death': ((5, 220.6, -10),)},
                        after=['effect clear @s minecraft:night_vision']))
     # 2. The Splinter Matriarch: dusk, a calcite and amethyst floor with no walls, so she sets her own strands. No
     #    reveal scene: her arrival is filmed from the standing camera.
@@ -133,10 +150,10 @@ def main():
                        'tp @s 800.5 220 -8.5 0 5'))
     stops.append(fight('foundry_keeper', 'b3-foundry-keeper', ['summon exile_frontier:foundry_keeper 800.5 220 6.5'],
                        0.6, 175, ['810.5 220 -2.5', '791.5 220 4.5'], {
-                           'phase1': ((788, 221, -14), (786, 222, -8), 11),
-                           'phase2': ((816, 222, 12), (812, 223.5, 16), 14),
-                           'phase3': ((790, 221, 18), (784, 222, 13), 13),
-                           'death': ((806, 221.5, -12),)}))
+                           'phase1': orbit(9, 2, 200, 7),
+                           'phase2': shoulder(5, 2, 1.5),
+                           'phase3': orbit(8, 1.5, 20, -8),
+                           'death': orbit(10, 2.5, 140)}))
     # 4. The Slag Regent: the Nether, above its roof by x0 z0; the kindled crucible, used facing open floor.
     stops.append(place('regent-arena', 0, 0, 18,
                        arena(0, 0, 18, 'polished_blackstone', 'magma_block', 'basalt', 'lantern', dim='the_nether'),
@@ -144,10 +161,10 @@ def main():
     stops.append(fight('slag_regent', 'b4-slag-regent',
                        ['item replace entity @s weapon.mainhand with exile_frontier:kindled_crucible', '@useitem'],
                        0.6, 175, ['11.5 220 -9.5', '-10.5 220 8.5'], {
-                           'phase1': ((-16, 222, -18), (-12, 223, -21), 11),
-                           'phase2': ((20, 224, 6), (18, 226, 12), 14),
-                           'phase3': ((-4, 221, 21), (-14, 222, 19), 13),
-                           'death': ((14, 222, -16),)}))
+                           'phase1': orbit(11, 2.5, 200, 7),
+                           'phase2': shoulder(6, 2.5, 2),
+                           'phase3': orbit(10, 2, 30, -8),
+                           'death': orbit(12, 3, 150)}))
     # 5. The Gale Orrery: a daytime thunderstorm over a copper floor at y 220; the storm lens, used beside a lightning
     #    rod. The storm is called before the floor is built: it is thunder only once it has fully come in (~90 ticks).
     stops.append(place('orrery-arena', 1200, 0, 18,
@@ -158,10 +175,10 @@ def main():
     stops.append(fight('gale_orrery', 'b5-gale-orrery',
                        ['item replace entity @s weapon.mainhand with exile_frontier:storm_lens', '@useitem'],
                        0.5, 215, ['1211.5 220 -6.5', '1189.5 220 -9.5'], {
-                           'phase1': ((1186, 221, 6), (1184, 222, 0), 11),
-                           'phase2': ((1214, 228, 10), (1216, 231, 4), 14),
-                           'phase3': ((1196, 220.8, -26), (1204, 221.5, -26), 13),
-                           'death': ((1212, 223, -18),)},
+                           'phase1': orbit(13, 3, 200, 7),
+                           'phase2': shoulder(6, 3, 2),
+                           'phase3': orbit(12, 2, 30, -8),
+                           'death': orbit(14, 4, 150)},
                        after_reveal=['tp @s 1200.5 220 -9.5']))
     stops.append({'commands': ['weather clear', 'tick rate 20'], 'wait_ticks': 20, 'settle': False})
 

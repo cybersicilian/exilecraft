@@ -58,7 +58,8 @@ import java.util.UUID;
  * merges into one of the player's data attachments (LensData). "@record <name> [fps]" films the game to
  * recordings/<name>.mp4 until "@record stop" or the tour's end (LensRecorder); "@hud on|off" shows or hides the HUD;
  * "@mark <label>" notes the video time; "@track <entity type> [height]" keeps the view on an entity, "@cam x y z
- * [x2 y2 z2 seconds]" films from a standing camera and "@useitem" uses the held item (LensCamera).
+ * [x2 y2 z2 seconds]" films from a standing camera ("@cam orbit" and "@cam shoulder" from one that moves with the
+ * fight) and "@useitem" uses the held item (LensCamera).
  *
  * In game: /lens tour <name>. Unattended: -Dexile.lens.autotour=<name> makes a fresh world from the title screen,
  * runs the tour, writes screenshots/lens-<name>.txt (one line per shot: file, position, biome) and quits.

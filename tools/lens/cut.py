@@ -247,6 +247,23 @@ def main():
              '-f', 'concat', '-safe', '0', '-i', str(alist), '-map', '0:v', '-map', '1:a',
              '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', str(out)])
     print(f'cut: {out} ({duration(out):.1f} s)')
+    for name, height, total_mb in COPIES:
+        small = out.with_name(f'{out.stem}-{name}{out.suffix}')
+        copy(out, small, height, total_mb)
+        print(f'cut: {small} ({small.stat().st_size / 1e6:.0f} MB)')
+
+
+# Smaller copies beside the master: one to review on a desktop, one under a phone message's 30 MiB limit.
+COPIES = (('review', 720, 60), ('phone', 540, 24))
+
+
+def copy(src, dst, height, total_mb):
+    """src scaled to that height at a bitrate that lands near total_mb megabytes."""
+    seconds = duration(src)
+    kbps = max(400, int(total_mb * 8000 / seconds) - 128)
+    run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(src), '-vf', f'scale=-2:{height}', '-c:v', 'h264_videotoolbox',
+         '-b:v', f'{kbps}k', '-maxrate', f'{int(kbps * 1.3)}k', '-bufsize', f'{kbps * 2}k', '-c:a', 'aac', '-b:a', '128k',
+         '-movflags', '+faststart', str(dst)])
 
 
 if __name__ == '__main__':
