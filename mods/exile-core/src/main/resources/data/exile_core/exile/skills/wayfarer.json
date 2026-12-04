@@ -88,19 +88,19 @@
           "id": "hit_the_ground_running",
           "name": "Hit the Ground Running",
           "text": "land from more than 4 blocks up and you are off at a run for 4 seconds",
-          "level": 5
+          "level": 15
         },
         {
           "id": "safe_passage",
           "name": "Safe Passage",
           "text": "while you ride, sail or glide, hostiles more than 16 blocks off take no notice of you",
-          "level": 25
+          "level": 40
         },
         {
           "id": "fellow_travellers",
           "name": "Fellow Travellers",
           "text": "Safe Passage covers everyone within 16 blocks of you, on foot or not",
-          "level": 40
+          "level": 90
         }
       ]
     }

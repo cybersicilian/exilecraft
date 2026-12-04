@@ -73,19 +73,19 @@
           "id": "absorbed",
           "name": "Absorbed in the Work",
           "text": "foes more than 4 blocks off take no notice of you while you have a station open",
-          "level": 5
+          "level": 15
         },
         {
           "id": "in_the_swing",
           "name": "In the Swing",
           "text": "train Artisan skills five times without walking off and you have Haste for a minute",
-          "level": 25
+          "level": 40
         },
         {
           "id": "full_workshop",
           "name": "Full Workshop",
           "text": "In the Swing gives Haste to everyone within 8 blocks",
-          "level": 40
+          "level": 90
         }
       ]
     }

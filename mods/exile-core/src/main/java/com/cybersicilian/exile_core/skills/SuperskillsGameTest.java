@@ -56,7 +56,7 @@ public final class SuperskillsGameTest {
         if (!tree.loose(tabled).isEmpty()) { helper.fail("under no superskill: " + tree.loose(tabled)); return; }
         for (SkillTree.Superskill s : tree.superskills()) {
             var def = SkillTable.def(s.skill()).orElseThrow();
-            boolean whole = s.skill().isSuper() && s.groups().size() > 1 && def.constellation().nodes().size() == NODES
+            boolean whole = s.skill().isSuper() && s.groups().size() > 1 && (def.constellation().nodes().size() == NODES || def.constellation().nodes().size() == NODES + 4) // three perks, or seven (ladder.py)
                     && def.unlocks().size() == UNLOCKS && def.bonuses().containsKey(s.skill().id() + ".learning");
             if (!whole) { helper.fail(s.skill() + " isn't whole"); return; }
             for (Skill n : s.skills()) if (SkillTable.def(n).isEmpty()) { helper.fail(n + " under " + s.skill() + " has no table"); return; }

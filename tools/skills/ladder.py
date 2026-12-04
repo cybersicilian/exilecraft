@@ -16,6 +16,8 @@ from pathlib import Path
 
 LADDER = (5, 10, 15, 25, 40, 65, 90)
 FIVE = (5, 25, 40, 65, 90)
+# A superskill's mastery branch of three (once 15, 50, 90) keeps its capstone at 90 until it holds seven too (Ian: "Yes, seven too").
+SUPER_THREE = (15, 40, 90)
 SKILLS = Path(__file__).resolve().parents[2] / "mods/exile-core/src/main/resources/data/exile_core/exile/skills"
 ADDED = Path(__file__).resolve().parent / "ladder_perks.json"
 _added = None
@@ -51,8 +53,10 @@ def lay_out(skill_id, branch):
     branch["nodes"] = nodes
 
 
-def levels_for(n):
+def levels_for(n, superskill=False):
     """The levels of a branch of n nodes, first to last."""
+    if superskill and n == len(SUPER_THREE):
+        return list(SUPER_THREE)
     if not 1 <= n <= len(LADDER):
         raise ValueError(f"a branch holds one to {len(LADDER)} nodes, not {n}")
     return list((FIVE if n <= len(FIVE) else LADDER)[:n])
@@ -62,7 +66,7 @@ def relevel(skill):
     """Lays out a skill table's branches (ladder_perks.json) and sets every node's level by its place; returns the skill."""
     for b in skill.get("branches", []):
         lay_out(skill["skill"], b)
-        for node, level in zip(b["nodes"], levels_for(len(b["nodes"]))):
+        for node, level in zip(b["nodes"], levels_for(len(b["nodes"]), skill.get("area") == "super")):
             node["level"] = level
     return skill
 

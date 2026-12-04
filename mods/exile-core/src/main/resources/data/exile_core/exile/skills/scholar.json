@@ -64,19 +64,19 @@
           "id": "known_quantity",
           "name": "Known Quantity",
           "text": "sight a foe through a spyglass and its next blow at you misses, once per foe",
-          "level": 5
+          "level": 15
         },
         {
           "id": "weak_point",
           "name": "Weak Point",
           "text": "your first blow on a foe you sighted goes through its armour",
-          "level": 25
+          "level": 40
         },
         {
           "id": "word_of_warning",
           "name": "Word of Warning",
           "text": "what you learn through the spyglass serves everyone within 16 blocks of you",
-          "level": 40
+          "level": 90
         }
       ]
     }

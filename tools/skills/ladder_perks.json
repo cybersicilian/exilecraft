@@ -1,5 +1,5 @@
 {
-  "_doc": "The seven-perk branches (Ian, 2026-12-04: perks at 5, 10, 15, 25, 40, 65, 90; tools/skills/ladder.py). One list per branch in ladder order: an existing node's id, or a new node {id, name, text}. Highest-importance skills first (tools/skills/importance.json rank 1); the rest are #2223. A new perk is a verb no other perk or feat already has.",
+  "_doc": "The seven-perk branches (Ian, 2026-12-04: perks at 5, 10, 15, 25, 40, 65, 90; tools/skills/ladder.py). One list per branch in ladder order: an existing node's id, or a new node {id, name, text}. Highest-importance skills first (tools/skills/importance.json rank 1); the rest are #2223. Superskills get seven too (Ian, 2026-12-04): four new perks round each three-perk mastery branch. A new perk is a verb no other perk or feat already has.",
   "mining": {
     "prospector": [
       {"id": "float", "name": "Float", "text": "pick up a loose stone on the surface and you know which ores lie under that ground"},

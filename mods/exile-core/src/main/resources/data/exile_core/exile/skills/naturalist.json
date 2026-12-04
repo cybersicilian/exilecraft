@@ -80,19 +80,19 @@
           "id": "soft_hooves",
           "name": "Soft Hooves",
           "text": "an animal you ride or lead takes no harm from falls",
-          "level": 5
+          "level": 15
         },
         {
           "id": "mend_beast",
           "name": "Mend Beast",
           "text": "feed a hurt animal what it eats and it is whole again",
-          "level": 25
+          "level": 40
         },
         {
           "id": "rise_up",
           "name": "Rise Up",
           "text": "when a foe hurts you, every wolf, bear, bee and other beast that fights within 16 blocks turns on it",
-          "level": 40
+          "level": 90
         }
       ]
     }

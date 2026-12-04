@@ -65,19 +65,19 @@
           "id": "eye_for_it",
           "name": "Eye for It",
           "text": "a kind of thing you have never picked up glows when it falls within 16 blocks",
-          "level": 5
+          "level": 15
         },
         {
           "id": "clear_the_shelves",
           "name": "Clear the Shelves",
           "text": "break a chest or barrel and what is in it comes to you first",
-          "level": 25
+          "level": 40
         },
         {
           "id": "handle_with_care",
           "name": "Handle with Care",
           "text": "what you drop lies for an hour, and fire, lava and blasts can't touch it",
-          "level": 40
+          "level": 90
         }
       ]
     }

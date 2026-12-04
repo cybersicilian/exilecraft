@@ -70,19 +70,19 @@
           "id": "builders_reach",
           "name": "Builder's Reach",
           "text": "reach 2 blocks farther with a block in your hand",
-          "level": 5
+          "level": 15
         },
         {
           "id": "taken_down_whole",
           "name": "Taken Down Whole",
           "text": "blocks you break in your own home come away whole, glass and all, ores aside",
-          "level": 25
+          "level": 40
         },
         {
           "id": "built_to_last",
           "name": "Built to Last",
           "text": "while you are within 64 blocks, no blast breaks your home",
-          "level": 40
+          "level": 90
         }
       ]
     }
