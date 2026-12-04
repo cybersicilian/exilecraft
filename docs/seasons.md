@@ -3,8 +3,9 @@
 Ian, 2026-12-04: "If seasonal gameplay is going to be part of the game, then we need ways to mitigate and support it
 both from the player but from the simulative NPC layer too."
 
-Status: **design** (2026-12-04). Ian answered three cards the same day (§ Ian's calls). The other calls were made by
-default (README rule 10). Each piece has an issue (§ Issues).
+Status: **N1 and N2 built** (2026-12-04, compiled and unit-tested on both sides, not yet seen in a running world);
+the rest is design. Ian answered three cards the same day (§ Ian's calls). The other calls were made by default
+(README rule 10). Each piece has an issue (§ Issues).
 
 ## In short
 
@@ -113,8 +114,9 @@ Draft curves (Thaw to Hunger; balance waits, README rule "don't block on balance
 | timber | 1 | 1 | 1 | 0.8 | 0.8 | 0.8 | 0.8 | 1 | 1 | 1.3 | 1.3 | 1.2 |
 
 **Off-season work.** A land trade whose product yields under 0.5 this month works its `off_season` product instead
-(farmer: timber; fisher keeps fishing). Field hands fell and haul in winter, as they did. No one stands idle, and
-winter timber is part of why timber peaks then.
+(farmer: timber; gardener: fuel, the winter's firewood; fisher keeps fishing). Field hands fell and haul in winter,
+as they did. No one stands idle, and winter timber is part of why timber peaks then. A trade's pay follows the
+month's work too, so in Reaping the farmhouse pays best and spare hands go to the harvest (seats allowing).
 
 ### N2. Stores: spoilage and the preserver ([#2207](https://github.com/cybersicilian/exilecraft/issues/2207), [#2238](https://github.com/cybersicilian/exilecraft/issues/2238))
 
@@ -123,10 +125,11 @@ winter timber is part of why timber peaks then.
   produce 0.04, grain 0.003.
 - **One new good, `stores`**: salted, smoked and dried food, cheese and flour sacks counted as one (spoil 0.005).
   Townsfolk eat fresh food first and stores when it runs out, as the market hour already orders meals first.
-- **One new trade, the preserver** (work room: kitchen; skill: cooking): turns meat, fish and produce into stores. It
-  needs no season of its own: it works whenever there is surplus, so it is busiest in Salting, when the slaughter and
-  the last harvest come in. In the world the preserver works the Smoker's station and the drying rack, so watching them
-  pays as other observed artisans do.
+- **One new trade, the preserver** (work room: kitchen; skill: cooking): salts meat into stores (half a unit of meat
+  and a tenth of salt a unit, two units a day). It takes only the town's **surplus** (`"surplus": true`): an input
+  above the town's target stock of it. It needs no season of its own, so it is busiest in Salting, when the
+  slaughter comes in. Still to come: the preserver standing at the Smoker's station in the world, so watching them
+  pays as other observed artisans do (#2238, with #2211).
 - **No granary cap** in the first pass: spoilage bounds the stores. A cap by storage rooms is a later lever if stores
   pile up.
 
@@ -226,3 +229,16 @@ Asked as question cards on 2026-12-04 and answered the same day:
 | N7 the history's harvests | [#2242](https://github.com/cybersicilian/exilecraft/issues/2242) |
 
 Order: N1 and N2 first (everything else reads stores), then N3, then N4-N7 in any order. P1 rides with #84.
+
+## How N1 and N2 are built
+
+| Part | Where |
+| --- | --- |
+| The rule (yield by month and swing, spoil by season, the off-season line) | `libs/exile-rules` `economy/SeasonYield`; Rust twin `libs/exile-sim/rules/src/econ/season.rs`; shared cases `libs/exile-rules/src/test/resources/economy/seasons.txt` |
+| The data | `mods/exile-commons/.../exile/economy/defaults.json`: `season_yield` and `spoil` on goods, the `stores` good, `off_season` and `surplus` on trades; the `exile_commons:commodities/stores` item tag |
+| Commons' own day (towns the database doesn't run) | `town/Settlement`: `spoil`, `today` (the month's work and yield), surplus inputs, stores eaten last; `world/DailyTick` sets each town's `LocalSeason` before its day |
+| The database's clock | `econ::trade::Town::harvest` (dawn), `econ::life::World::today`, `begin`'s kept stock, `eat`'s order; the module carries `season_yield`, `off_season`, `surplus` and each town's `month` and `swing` (new columns with defaults, so a live database updates in place) |
+| What the game sends | `economy/EconomyView`: goods' `spoil` and `seasonYield`, recipes' `offSeason` and `surplus`, towns' `month` and `swing` |
+
+Checks: `cd libs/exile-sim/rules && cargo test econ`; `tools/game-slot/build.py :exile-rules:test :exile-commons:test`
+(`SeasonYieldTest`, `SeasonsTest`).

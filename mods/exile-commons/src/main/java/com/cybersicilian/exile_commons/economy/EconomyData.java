@@ -50,10 +50,12 @@ public final class EconomyData extends SimpleJsonResourceReloadListener {
                 if (root.has("commodities")) for (var entry : root.getAsJsonObject("commodities").entrySet()) {
                     JsonObject row = entry.getValue().getAsJsonObject();
                     String id = entry.getKey();
+                    List<Double> yields = new ArrayList<>();
+                    if (row.has("season_yield")) row.getAsJsonArray("season_yield").forEach(v -> yields.add(v.getAsDouble()));
                     Commodity c = new Commodity(id, row.get("base_value").getAsLong(), row.get("daily_use").getAsDouble(),
                             row.get("food").getAsBoolean(), Tier.valueOf(row.get("min_tier").getAsString().toUpperCase(Locale.ROOT)),
                             row.has("kind") ? CommodityKind.valueOf(row.get("kind").getAsString().toUpperCase(Locale.ROOT))
-                                    : CommodityKind.STAPLE);
+                                    : CommodityKind.STAPLE, num(row, "spoil", 0), yields);
                     TagKey<Item> tag = TagKey.create(Registries.ITEM, ResourceLocation.parse(row.get("tag").getAsString()));
                     if (c.dailyUse() < 0 || !Double.isFinite(c.dailyUse())) throw new IllegalArgumentException("invalid daily_use " + id);
                     goods.add(c);
@@ -71,7 +73,9 @@ public final class EconomyData extends SimpleJsonResourceReloadListener {
                     if (!Double.isFinite(output) || output <= 0 || inputs.values().stream().anyMatch(v -> !Double.isFinite(v) || v < 0))
                         throw new IllegalArgumentException("invalid output or inputs " + entry.getKey());
                     jobs.put(entry.getKey(), new Profession(entry.getKey(), room, row.get("product").getAsString(), output,
-                            Map.copyOf(inputs), row.get("skill").getAsString()));
+                            Map.copyOf(inputs), row.get("skill").getAsString(),
+                            row.has("off_season") ? row.get("off_season").getAsString() : null,
+                            row.has("surplus") && row.get("surplus").getAsBoolean()));
                 }
             } catch (RuntimeException ex) {
                 ExileCommons.LOG.error("Invalid economy file {}: {}", file.getKey(), ex.getMessage());
@@ -79,7 +83,8 @@ public final class EconomyData extends SimpleJsonResourceReloadListener {
         });
         jobs.entrySet().removeIf(e -> {
             Profession p = e.getValue();
-            boolean invalid = goods.get(p.product()).isEmpty() || p.inputs().keySet().stream().anyMatch(id -> goods.get(id).isEmpty());
+            boolean invalid = goods.get(p.product()).isEmpty() || p.inputs().keySet().stream().anyMatch(id -> goods.get(id).isEmpty())
+                    || (p.offSeason() != null && goods.get(p.offSeason()).isEmpty());
             if (invalid) ExileCommons.LOG.error("Profession {} references unknown commodities", e.getKey());
             return invalid;
         });

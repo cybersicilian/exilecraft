@@ -6,6 +6,7 @@
 //! road's cargo a day. Coins only move between purses and the toll; goods are only made, used or lost on the road.
 //! Pure and deterministic: same rows in, same rows out.
 
+use super::season;
 use super::{Kind, demand_share, price_multiplier, target};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
@@ -23,6 +24,21 @@ pub struct Good {
     /// Whether people eat it (Commons' food goods): eaten from the stores at the market hour, not bought.
     #[serde(default)]
     pub food: bool,
+    /// Twelve monthly yields, Thaw to Hunger, averaging 1, for a good from the land; empty for the same all year.
+    #[serde(default)]
+    pub season_yield: Vec<f64>,
+}
+
+impl Good {
+    /// Its yield from the land at a town this month.
+    pub fn yield_at(&self, town: &Town) -> f64 {
+        season::factor(&self.season_yield, town.month, town.swing)
+    }
+
+    /// Today's spoil share at a town: the good's rate scaled by the town's season.
+    pub fn spoil_at(&self, town: &Town) -> f64 {
+        (self.spoil * season::spoil_scale(season::season_of(town.month), town.swing)).clamp(0.0, 1.0)
+    }
 }
 
 /// One town as a row.
@@ -38,6 +54,16 @@ pub struct Town {
     /// climate and kinds, as the game reports them); goods not named use `per_head`.
     #[serde(default)]
     pub uses: BTreeMap<String, f64>,
+    /// The town's local month (0 Thaw .. 11 Hunger, `LocalSeason.month`), none when not known: the even year.
+    #[serde(default)]
+    pub month: Option<i32>,
+    /// How much of the seasonal swing reaches it (`LocalSeason.swing`).
+    #[serde(default = "full_swing")]
+    pub swing: f64,
+}
+
+fn full_swing() -> f64 {
+    1.0
 }
 
 /// A road between two towns: the units it carries a day, the share lost on the way, whether goods may go at all,
@@ -95,11 +121,24 @@ impl Town {
         ((g.base as f64) * price_multiplier(self.stock(&g.id), self.target(g))).round().max(1.0) as i64
     }
 
-    /// One day of making and using.
-    fn live(&mut self, goods: &[Good]) {
-        for (good, units) in self.makes.clone() {
-            self.add(&good, units);
+    /// The day's spoilage and the land's staples, each at this month's rate: the dawn of the off-screen day and the
+    /// clock's (`life`).
+    pub fn harvest(&mut self, goods: &[Good]) {
+        for g in goods {
+            let share = g.spoil_at(self);
+            if share > 0.0 {
+                self.add(&g.id, -self.stock(&g.id) * share);
+            }
         }
+        for (good, units) in self.makes.clone() {
+            let y = goods.iter().find(|g| g.id == good).map_or(1.0, |g| g.yield_at(self));
+            self.add(&good, units * y);
+        }
+    }
+
+    /// One day of spoiling, making and using.
+    fn live(&mut self, goods: &[Good]) {
+        self.harvest(goods);
         for g in goods {
             let ratio = price_multiplier(self.stock(&g.id), self.target(g));
             let wanted = self.per_day(g) * demand_share(g.kind, ratio);
@@ -116,14 +155,19 @@ pub fn season(towns: &mut [Town], roads: &[Road], goods: &[Good], days: u32) -> 
     let mut tolls = 0;
     // Tolls owed each way along each road, in thousandths of a copper, so a cheap good's toll is not rounded away.
     let mut owed = vec![[0_i64; 2]; roads.len()];
-    for _ in 0..days {
-        for t in towns.iter_mut() {
+    let start: Vec<Option<i32>> = towns.iter().map(|t| t.month).collect();
+    for day in 0..days {
+        for (t, m) in towns.iter_mut().zip(&start) {
+            t.month = season::later(*m, day);
             t.live(goods);
         }
         for (ri, road) in roads.iter().enumerate().filter(|(_, r)| r.open) {
             let (Some(&a), Some(&b)) = (at.get(&road.a), at.get(&road.b)) else { continue };
             tolls += haul(towns, a, b, road, goods, &mut tally, &mut owed[ri]);
         }
+    }
+    for (t, m) in towns.iter_mut().zip(&start) {
+        t.month = season::later(*m, days);
     }
     Season { shipments: tally.into_values().collect(), tolls }
 }
@@ -212,7 +256,7 @@ mod tests {
     use super::*;
 
     fn grain() -> Vec<Good> {
-        vec![Good { id: "grain".into(), base: 4, per_head: 0.5, kind: Kind::Need, spoil: 0.0, food: false }]
+        vec![Good { id: "grain".into(), base: 4, per_head: 0.5, kind: Kind::Need, spoil: 0.0, food: false, season_yield: vec![] }]
     }
 
     fn town(id: i32, makes: f64) -> Town {
@@ -223,6 +267,8 @@ mod tests {
             stock: BTreeMap::from([("grain".to_string(), 20.0)]),
             makes: BTreeMap::from([("grain".to_string(), makes)]),
             uses: BTreeMap::new(),
+            month: None,
+            swing: 1.0,
         }
     }
 
@@ -271,8 +317,8 @@ mod tests {
 
     #[test]
     fn a_dear_want_is_used_sparingly() {
-        let wine = Good { id: "drink".into(), base: 8, per_head: 0.1, kind: Kind::Want, spoil: 0.0, food: false };
-        let mut short = Town { id: 1, people: 10, treasury: 0, stock: BTreeMap::from([("drink".into(), 1.0)]), makes: BTreeMap::new(), uses: BTreeMap::new() };
+        let wine = Good { id: "drink".into(), base: 8, per_head: 0.1, kind: Kind::Want, spoil: 0.0, food: false, season_yield: vec![] };
+        let mut short = Town { id: 1, people: 10, treasury: 0, stock: BTreeMap::from([("drink".into(), 1.0)]), makes: BTreeMap::new(), uses: BTreeMap::new(), month: None, swing: 1.0 };
         short.live(std::slice::from_ref(&wine));
         assert!(short.stock("drink") > 0.5, "four times the price: they drink a quarter of a day's worth");
     }

@@ -33,6 +33,7 @@ pub struct Good {
     pub food: bool,
     pub min_tier: String,
     pub spoil: f64,
+    pub season_yield: Vec<f64>,
 }
 
 #[derive(Deserialize, Default)]
@@ -45,6 +46,8 @@ pub struct Recipe {
     pub stroke_ticks: i64,
     /// The tier of station the trade works at (1 when not sent).
     pub tier: i32,
+    pub off_season: Option<String>,
+    pub surplus: bool,
 }
 
 #[derive(Deserialize, Default)]
@@ -66,6 +69,9 @@ pub struct Town {
     pub people: Vec<Person>,
     pub purses: i64,
     pub wages: i64,
+    /// The town's local month and swing (`LocalSeason`); none from a game that doesn't send them.
+    pub month: Option<i32>,
+    pub swing: Option<f64>,
 }
 
 #[derive(Deserialize, Default)]

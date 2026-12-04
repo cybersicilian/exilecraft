@@ -43,8 +43,11 @@ pub struct EconGood {
     pub kind: String,
     pub food: bool,
     pub min_tier: String,
-    /// Share of the stock that spoils each dawn.
+    /// Share of the stock that spoils each dawn, in summer (the season scales it, docs/seasons.md § N2).
     pub spoil: f64,
+    /// Twelve monthly yields from the land, Thaw to Hunger, as JSON; none for the same all year (§ N1).
+    #[default(None::<String>)]
+    pub season_yield: Option<String>,
 }
 
 /// A trade's work: what it makes, a level-1 worker's pieces a day, inputs per piece (JSON good to units) and a
@@ -61,6 +64,12 @@ pub struct EconRecipe {
     pub output: f64,
     pub inputs: String,
     pub stroke_ticks: i64,
+    /// A trade from the land: what it makes when its own product is out of season.
+    #[default(None::<String>)]
+    pub off_season: Option<String>,
+    /// It works only the town's surplus (the preserver).
+    #[default(false)]
+    pub surplus: bool,
 }
 
 /// A trade's station steps for one piece (`econ::steps::Act`s as JSON), from the step file that makes its product.
@@ -98,7 +107,15 @@ pub struct EconTown {
     pub wages: i64,
     pub spent: i64,
     pub alms: i64,
+    /// Its local month (0 Thaw .. 11 Hunger), -1 when the game didn't say, and how much of the year's swing reaches it.
+    #[default(UNKNOWN_MONTH)]
+    pub month: i32,
+    #[default(1.0)]
+    pub swing: f64,
 }
+
+/// A town's month when the game didn't send one.
+pub const UNKNOWN_MONTH: i32 = -1;
 
 /// One good in one town's market.
 #[table(accessor = econ_market, public)]

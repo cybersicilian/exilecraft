@@ -12,6 +12,7 @@
 //! the land's staples come in, and each open road sends caravans, which arrive after the road's length at its pace.
 //! Pure and deterministic: [`advance`] runs whole slices, so the same world advanced in one call or many ends the same.
 
+use super::season;
 use super::steps::{Act, Action};
 use super::trade::{Good, Road, Town, dispatch};
 use super::{Kind, demand_share, price_multiplier};
@@ -35,6 +36,9 @@ pub const WAGE_SHARE: f64 = 0.5;
 pub const STRIKE_BELOW: f64 = 20.0;
 /// Food a person eats a day.
 pub const FOOD_PER_DAY: f64 = 1.0;
+/// The cooked food eaten first, and the preserved food eaten last (Commons' `meals` and `stores`).
+pub const MEALS: &str = "meals";
+pub const STORES: &str = "stores";
 const MAX_LEVEL: i32 = 99;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -76,7 +80,7 @@ pub fn output_factor(mood: f64) -> f64 {
 }
 
 /// A trade's work: the good it makes, a level-1 worker's daily output, inputs per piece, and a level-1 stroke.
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
 pub struct Recipe {
     pub product: String,
     pub output: f64,
@@ -85,9 +89,22 @@ pub struct Recipe {
     /// The trade's station steps (`econ::steps`), when it has a step file; else `acts()` lays out loads, strokes, take.
     #[serde(default)]
     pub acts: Vec<Act>,
+    /// For a trade from the land: what it makes in the months its own product yields too little (docs/seasons.md
+    /// § N1; a farmer fells timber in winter), at the same pace.
+    #[serde(default)]
+    pub off_season: Option<String>,
+    /// It works only the town's surplus: an input is taken only above the town's target stock of it (the
+    /// preserver salts what the town can spare, docs/seasons.md § N2).
+    #[serde(default)]
+    pub surplus: bool,
 }
 
 impl Recipe {
+    /// Whether it makes from the land: no inputs, in its recipe or its station steps.
+    pub fn from_land(&self) -> bool {
+        self.inputs.is_empty() && self.acts.iter().all(|a| a.inputs.is_empty())
+    }
+
     /// The acts of one piece: the step file's, or a load per input, `strokes()` strokes and a take of the product.
     pub fn acts(&self) -> Vec<Act> {
         if !self.acts.is_empty() {
@@ -261,6 +278,23 @@ impl World {
     pub fn price(&self, town: &Town, g: &Good) -> i64 {
         (g.base as f64 * price_multiplier(town.stock(&g.id), town.target(g)) * self.price_level).round().max(1.0) as i64
     }
+
+    /// The work a trade does at a town this month and the yield on its product: a trade from the land makes its
+    /// good at the month's yield, or its off-season product when that yield is too low; a craft follows its inputs.
+    pub fn today(&self, town: &Town, trade: &str) -> Option<(Recipe, f64)> {
+        let r = self.recipes.get(trade)?;
+        if !r.from_land() {
+            return Some((r.clone(), 1.0));
+        }
+        let at = |good: &str| self.good(good).map_or(1.0, |g| g.yield_at(town));
+        let own = at(&r.product);
+        match &r.off_season {
+            Some(off) if season::off_season(own) && self.good(off).is_some() => {
+                Some((Recipe { product: off.clone(), acts: vec![], off_season: None, ..r.clone() }, at(off)))
+            }
+            _ => Some((r.clone(), own)),
+        }
+    }
 }
 
 /// Runs the world forward to `to` (rounded down to a whole slice).
@@ -288,14 +322,7 @@ pub fn advance(w: &mut World, to: i64) -> Report {
 fn dawn(w: &mut World, t: i64, r: &mut Report) {
     r.dawns.push(t.div_euclid(DAY_TICKS));
     for p in &mut w.places {
-        for g in &w.goods {
-            if g.spoil > 0.0 {
-                p.town.add(&g.id, -p.town.stock(&g.id) * g.spoil.clamp(0.0, 1.0));
-            }
-        }
-        for (good, units) in p.town.makes.clone() {
-            p.town.add(&good, units);
-        }
+        p.town.harvest(&w.goods);
         (p.spent, p.alms, p.wages) = (0, 0, 0);
     }
     let at: BTreeMap<i32, usize> = w.places.iter().enumerate().map(|(i, p)| (p.town.id, i)).collect();
@@ -373,12 +400,19 @@ fn enter(w: &mut World, pi: usize, i: usize, was: Phase, now: Phase) {
 /// stores as it begins (waiting at the station while they are short) and putting its outputs in as it ends.
 fn work(w: &mut World, pi: usize, i: usize, mut budget: i64) {
     let p = &w.places[pi].people[i];
-    let Some(recipe) = w.recipes.get(&p.trade) else { return };
+    let Some((recipe, yields)) = w.today(&w.places[pi].town, &p.trade) else { return };
     if p.child || output_factor(p.mood) <= 0.0 {
         return;
     }
     let acts = recipe.acts();
     let product = recipe.product.clone();
+    // What the town keeps back from a surplus trade: its target stock of each input.
+    let keep: BTreeMap<String, f64> = if recipe.surplus {
+        acts.iter().flat_map(|a| a.inputs.keys()).filter_map(|g| Some((g.clone(), w.places[pi].town.target(w.good(g)?))))
+            .collect()
+    } else {
+        BTreeMap::new()
+    };
     let pace = level_factor(p.level) * output_factor(p.mood);
     let place = &mut w.places[pi];
     let mut task = place.people[i].task;
@@ -386,7 +420,7 @@ fn work(w: &mut World, pi: usize, i: usize, mut budget: i64) {
     while budget > 0 && guard < 10_000 && !acts.is_empty() {
         guard += 1;
         if task.step == Step::Idle {
-            task = begin(&mut place.town, &acts, 0, pace);
+            task = begin(&mut place.town, &acts, 0, pace, &keep);
             continue;
         }
         let used = budget.min(task.left);
@@ -396,7 +430,7 @@ fn work(w: &mut World, pi: usize, i: usize, mut budget: i64) {
             break;
         }
         if task.step == Step::Wait {
-            task = begin(&mut place.town, &acts, task.index, pace);
+            task = begin(&mut place.town, &acts, task.index, pace, &keep);
             continue;
         }
         let Some(done) = acts.get(task.index as usize) else {
@@ -404,20 +438,22 @@ fn work(w: &mut World, pi: usize, i: usize, mut budget: i64) {
             continue;
         };
         for (g, &u) in &done.outputs {
+            let u = if *g == product { u * yields } else { u };
             place.town.add(g, u);
             if *g == product {
                 place.people[i].made += u;
             }
         }
-        task = if (task.index + 1) as usize >= acts.len() { Task::default() } else { begin(&mut place.town, &acts, task.index + 1, pace) };
+        task = if (task.index + 1) as usize >= acts.len() { Task::default() } else { begin(&mut place.town, &acts, task.index + 1, pace, &keep) };
     }
     place.people[i].task = task;
 }
 
-/// Begins act `index` when the stores hold its inputs (using them), else waits at the station to look again.
-fn begin(town: &mut Town, acts: &[Act], index: i64, pace: f64) -> Task {
-    let act = &acts[index as usize];
-    if act.inputs.iter().any(|(g, &u)| town.stock(g) + 1e-9 < u) {
+/// Begins act `index` when the stores hold its inputs over what the town `keep`s back (using them), else waits at the
+/// station to look again.
+fn begin(town: &mut Town, acts: &[Act], index: i64, pace: f64, keep: &BTreeMap<String, f64>) -> Task {
+    let Some(act) = acts.get(index as usize) else { return Task::default() };
+    if act.inputs.iter().any(|(g, &u)| town.stock(g) - keep.get(g).copied().unwrap_or(0.0) + 1e-9 < u) {
         return Task { step: Step::Wait, left: RECHECK_TICKS, index };
     }
     for (g, &u) in &act.inputs {
@@ -430,7 +466,7 @@ fn begin(town: &mut Town, acts: &[Act], index: i64, pace: f64) -> Task {
 /// Clocking out: their share of the shift's value, from the treasury as far as it reaches.
 fn pay(w: &mut World, pi: usize, i: usize) {
     let p = &w.places[pi].people[i];
-    let Some(recipe) = w.recipes.get(&p.trade) else { return };
+    let Some((recipe, _)) = w.today(&w.places[pi].town, &p.trade) else { return };
     let town = &w.places[pi].town;
     let value = |id: &str| w.good(id).map_or(0, |g| w.price(town, g)) as f64;
     let inputs: f64 = recipe.inputs.iter().map(|(g, u)| value(g) * u).sum();
@@ -443,12 +479,15 @@ fn pay(w: &mut World, pi: usize, i: usize) {
     place.people[i].wage = paid;
 }
 
-/// The day's food from the town's stores, meals first: the town's larder, not their purse (as Commons).
+/// The day's food from the town's stores, meals first and the preserved stores last, kept for when the fresh runs out:
+/// the town's larder, not their purse (as Commons).
 fn eat(w: &mut World, pi: usize, i: usize) {
     let foods: Vec<String> = w.goods.iter().filter(|g| g.food).map(|g| g.id.clone()).collect();
     let town = &mut w.places[pi].town;
     let mut left = FOOD_PER_DAY;
-    let order = foods.iter().filter(|f| *f == "meals").chain(foods.iter().filter(|f| *f != "meals"));
+    let rank = |f: &String| match f.as_str() { MEALS => 0, STORES => 2, _ => 1 };
+    let mut order: Vec<&String> = foods.iter().collect();
+    order.sort_by_key(|f| rank(*f));
     for f in order {
         let take = left.min(town.stock(f));
         town.add(f, -take);
@@ -496,3 +535,7 @@ fn shop(w: &mut World, pi: usize, i: usize) {
 #[cfg(test)]
 #[path = "life_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "season_tests.rs"]
+mod season_tests;

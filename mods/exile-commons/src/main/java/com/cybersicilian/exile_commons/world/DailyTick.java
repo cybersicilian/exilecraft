@@ -90,6 +90,7 @@ public final class DailyTick {
         for (SettlementData.Town town : data.towns()) {
             Optional<ServerLevel> world = level(server, town.dimension);
             world.ifPresent(l -> {
+                town.settlement.season = com.cybersicilian.exile_core.sky.LocalSeasons.at(l, town.center);
                 town.settlement.guards = guards(l, town);
                 MarketHalls.check(l, data, town);
                 com.cybersicilian.exile_commons.resident.CoreArrivals.survey(l, town);

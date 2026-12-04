@@ -1,7 +1,7 @@
 use super::*;
 
 fn good(id: &str, base: i64, kind: Kind, food: bool) -> Good {
-    Good { id: id.into(), base, per_head: 0.0, kind, spoil: 0.0, food }
+    Good { id: id.into(), base, per_head: 0.0, kind, spoil: 0.0, food, season_yield: vec![] }
 }
 
 fn person(id: &str, trade: &str, purse: i64) -> Person {
@@ -15,16 +15,16 @@ fn person(id: &str, trade: &str, purse: i64) -> Person {
 fn town(id: i32, treasury: i64, stock: &[(&str, f64)]) -> Town {
     Town {
         id, people: 1, treasury, stock: stock.iter().map(|(g, u)| (g.to_string(), *u)).collect(),
-        makes: BTreeMap::new(), uses: BTreeMap::new(),
+        makes: BTreeMap::new(), uses: BTreeMap::new(), month: None, swing: 1.0,
     }
 }
 
 fn world(places: Vec<Place>) -> World {
     let mut recipes = BTreeMap::new();
-    recipes.insert("farmer".into(), Recipe { product: "grain".into(), output: 3.0, inputs: BTreeMap::new(), stroke_ticks: 20, acts: vec![] });
+    recipes.insert("farmer".into(), Recipe { product: "grain".into(), output: 3.0, inputs: BTreeMap::new(), stroke_ticks: 20, acts: vec![], ..Default::default() });
     recipes.insert("cook".into(), Recipe {
         product: "meals".into(), output: 3.0, inputs: [("grain".to_string(), 0.5)].into_iter().collect(), stroke_ticks: 20,
-        acts: vec![],
+        acts: vec![], ..Default::default()
     });
     World {
         time: 0, price_level: 1.0, recipes, places, routes: vec![], caravans: vec![],
@@ -76,7 +76,7 @@ fn a_cook_waits_for_grain_and_finishes_the_piece_tomorrow() {
 
 #[test]
 fn an_unfinished_piece_carries_over_the_night() {
-    let slow = Recipe { product: "furniture".into(), output: 0.5, inputs: BTreeMap::new(), stroke_ticks: 20, acts: vec![] };
+    let slow = Recipe { product: "furniture".into(), output: 0.5, inputs: BTreeMap::new(), stroke_ticks: 20, acts: vec![], ..Default::default() };
     let mut w = world(vec![place(town(0, 0, &[]), vec![Person { phase: Some(Phase::Wake), ..person("b", "builder", 0) }])]);
     w.recipes.insert("builder".into(), slow);
     w.goods.push(good("furniture", 40, Kind::Want, false));
@@ -169,7 +169,7 @@ fn a_smith_works_a_step_file() {
     acts.extend((0..8).map(|_| act(Action::Strike, 12)));
     acts.push(Act { outputs: [("horseshoes".to_string(), 4.0)].into(), ..act(Action::Take, 20) });
     let mut w = world(vec![place(town(0, 0, &[("iron", 3.0)]), vec![Person { phase: Some(Phase::Wake), ..person("s", "smith", 0) }])]);
-    w.recipes.insert("smith".into(), Recipe { product: "horseshoes".into(), output: 1.0, inputs: BTreeMap::new(), stroke_ticks: 12, acts });
+    w.recipes.insert("smith".into(), Recipe { product: "horseshoes".into(), output: 1.0, inputs: BTreeMap::new(), stroke_ticks: 12, acts, ..Default::default() });
     advance(&mut w, 1_200);
     assert_eq!(w.places[0].people[0].task.step, Step::Tend, "the forge heats on its own");
     assert_eq!(w.places[0].town.stock("iron"), 2.0, "the ingot went in as the heat began");

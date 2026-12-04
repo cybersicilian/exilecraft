@@ -28,7 +28,7 @@ pub fn reconcile(ctx: &ReducerContext, w: u64, s: &snap::Snapshot) {
         let row = EconTown {
             id: 0, world: w, town: t.id.clone(), name: t.name.clone(), tier: t.tier.clone(), population: t.population,
             treasury: t.treasury, mood: t.mood, dimension: t.dimension.clone(), x: t.x, z: t.z, purses: t.purses,
-            wages: t.wages, spent: t.spent, alms: t.alms,
+            wages: t.wages, spent: t.spent, alms: t.alms, month: t.month.unwrap_or(UNKNOWN_MONTH), swing: t.swing.unwrap_or(1.0),
         };
         match old_towns.get(&t.id) {
             Some(o) => {
@@ -56,6 +56,7 @@ fn shape(ctx: &ReducerContext, w: u64, s: &snap::Snapshot) {
         ctx.db.econ_good().insert(EconGood {
             id: 0, world: w, good: g.id.clone(), base: g.base, kind: g.kind.clone(), food: g.food,
             min_tier: g.min_tier.clone(), spoil: g.spoil,
+            season_yield: (!g.season_yield.is_empty()).then(|| serde_json::to_string(&g.season_yield).unwrap_or_default()),
         });
     }
     ctx.db.econ_recipe().world().delete(w);
@@ -63,6 +64,7 @@ fn shape(ctx: &ReducerContext, w: u64, s: &snap::Snapshot) {
         ctx.db.econ_recipe().insert(EconRecipe {
             id: 0, world: w, trade: r.trade.clone(), product: r.product.clone(), output: r.output,
             inputs: serde_json::to_string(&r.inputs).unwrap_or_default(), stroke_ticks: r.stroke_ticks,
+            off_season: r.off_season.clone().filter(|o| !o.is_empty()), surplus: r.surplus,
         });
     }
     ctx.db.econ_process().world().delete(w);

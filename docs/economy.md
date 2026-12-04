@@ -236,7 +236,8 @@ the module keeps the rows and the clock.
 **Simplifications** in this first pass, each with an issue:
 
 - Caravans travel at the road's pace on any terrain (#2206).
-- Goods carry no spoil rates yet, so nothing spoils (#2207).
+- Food spoils at its rate (slower in winter) and the land yields by the month ([seasons.md](seasons.md) § N1, N2), but
+  a town's stores have no cap from its storage rooms, and an empty store only lowers how fed people are (famine is #2239).
 - Moods, levels and XP come from the game; the database doesn't feed its needs-met back into mood (#2208).
 - Room seats, hired hands and people away count as working their trade (#2210).
 - Townsfolk entities don't yet stand at the step the database has them on (#2211, with #2155).

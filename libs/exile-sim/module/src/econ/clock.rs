@@ -37,7 +37,7 @@ pub fn load(ctx: &ReducerContext, w: &EconWorld) -> Loaded {
     }
     let goods: Vec<Good> = ctx.db.econ_good().world().filter(w.id).map(|g| Good {
         kind: kind(need.get(&g.good).copied().unwrap_or(false)), id: g.good, base: g.base, per_head: 0.0,
-        spoil: g.spoil, food: g.food,
+        spoil: g.spoil, food: g.food, season_yield: g.season_yield.and_then(|y| serde_json::from_str(&y).ok()).unwrap_or_default(),
     }).collect();
     let mut acts: BTreeMap<String, Vec<Act>> = ctx.db.econ_process().world().filter(w.id)
         .map(|p| (p.trade, serde_json::from_str(&p.acts).unwrap_or_default())).collect();
@@ -46,11 +46,12 @@ pub fn load(ctx: &ReducerContext, w: &EconWorld) -> Loaded {
         (r.trade, Recipe {
             product: r.product, output: r.output, inputs: serde_json::from_str(&r.inputs).unwrap_or_default(),
             stroke_ticks: r.stroke_ticks, acts,
+            off_season: r.off_season, surplus: r.surplus,
         })
     }).collect();
     let mut places: Vec<Place> = towns.iter().enumerate().map(|(i, t)| Place {
         town: Town { id: i as i32, people: t.population, treasury: t.treasury, stock: BTreeMap::new(),
-            makes: BTreeMap::new(), uses: BTreeMap::new() },
+            makes: BTreeMap::new(), uses: BTreeMap::new(), month: Some(t.month).filter(|m| *m >= 0), swing: t.swing },
         people: vec![], spent: t.spent, alms: t.alms, wages: t.wages,
     }).collect();
     for m in &markets {

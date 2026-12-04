@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_commons.town;
 
+import com.cybersicilian.exile.rules.economy.SeasonYield;
 import com.cybersicilian.exile.rules.hunt.Ward;
+import com.cybersicilian.exile.rules.sky.LocalSeason;
 import com.cybersicilian.exile.rules.work.Wages;
 import com.cybersicilian.exile_commons.economy.Commodity;
 import com.cybersicilian.exile_commons.economy.CommodityRegistry;
@@ -51,6 +53,8 @@ public final class Settlement {
     public static final double SAFETY_PER_GUARD = 5, GUARD_SAFETY_CAP = 25;
     /** Powered guard golems in town today (Exile Core automata, guard duty), counted by the world glue each day. */
     public int guards;
+    /** The season where the town stands, set by the world glue each day; null: the even year (docs/seasons.md). */
+    public LocalSeason season;
     /** 0 to 100, from a market square, bell, taverns, shrines, festivals. */
     public double community = 50;
     public Tier tier = Tier.HAMLET;
@@ -127,6 +131,9 @@ public final class Settlement {
         return people.stream().mapToInt(p -> p.relationship(player)).average().orElse(0);
     }
 
+    /** The preserved food, eaten last (the rules' `econ::life::STORES`). */
+    public static final String STORES = "stores";
+
     /** Whether the economy's database runs a town's making, eating, buying and wages (Commons `EconomyLink`). */
     public static java.util.function.Predicate<Settlement> SIMULATED = s -> false;
 
@@ -150,6 +157,7 @@ public final class Settlement {
         // A town the economy's database runs (docs/economy.md § What runs where) makes, eats, buys and pays there:
         // here it only reads how fed its people are, for their needs, and leaves its stores to the simulation.
         boolean simulated = SIMULATED.test(this);
+        if (!simulated) spoil(goods);
         Map<String, Double> produced = simulated ? Map.of() : produce(goods, professions);
         Map<String, Double> stores = simulated ? Map.copyOf(market.stockView()) : Map.of();
         double[] food = eat(goods);
@@ -173,6 +181,33 @@ public final class Settlement {
         return report;
     }
 
+    /** The day's spoilage, each food at its rate scaled by the town's season (docs/seasons.md § N2). */
+    private void spoil(CommodityRegistry goods) {
+        double scale = SeasonYield.spoilScale(season);
+        for (Commodity c : goods.all()) {
+            double share = Math.min(1, c.spoil() * scale);
+            if (share > 0) market.addStock(c.id(), -market.stock(c.id()) * share);
+        }
+    }
+
+    /** The yield of a good from the land here this month. */
+    public double yieldOf(CommodityRegistry goods, String good) {
+        return goods.get(good).map(c -> SeasonYield.factor(c.seasonYield(), season)).orElse(1.0);
+    }
+
+    /**
+     * What a trade makes here this month and at what yield: a trade from the land makes its good at the month's
+     * yield, or its off-season product when that yield is too low; a craft follows its inputs (docs/seasons.md § N1).
+     */
+    public Map.Entry<String, Double> today(CommodityRegistry goods, Profession job) {
+        if (!job.fromLand()) return Map.entry(job.product(), 1.0);
+        double own = yieldOf(goods, job.product());
+        if (job.offSeason() != null && SeasonYield.offSeason(own) && goods.get(job.offSeason()).isPresent()) {
+            return Map.entry(job.offSeason(), yieldOf(goods, job.offSeason()));
+        }
+        return Map.entry(job.product(), own);
+    }
+
     private Map<String, Double> produce(CommodityRegistry goods, Map<String, Profession> professions) {
         Map<String, Double> made = new HashMap<>();
         Map<String, Integer> seats = new HashMap<>();
@@ -188,10 +223,13 @@ public final class Settlement {
             if (used > rooms.getOrDefault(job.workRoom(), 0) * WORKERS_PER_ROOM) {
                 continue; // no workplace left for them today
             }
+            Map.Entry<String, Double> work = today(goods, job);
             double amount = job.output() * Profession.levelFactor(p.level(job.skill())) * Mood.outputFactor(p.needs.mood());
             for (Map.Entry<String, Double> in : job.inputs().entrySet()) {
                 if (in.getValue() > 0) {
-                    amount = Math.min(amount, market.stock(in.getKey()) / in.getValue());
+                    double spare = market.stock(in.getKey())
+                            - (job.surplus() ? goods.get(in.getKey()).map(this::target).orElse(0.0) : 0);
+                    amount = Math.min(amount, Math.max(0, spare) / in.getValue());
                 }
             }
             if (amount <= 0) {
@@ -200,9 +238,13 @@ public final class Settlement {
             for (Map.Entry<String, Double> in : job.inputs().entrySet()) {
                 market.addStock(in.getKey(), -amount * in.getValue());
             }
-            market.addStock(job.product(), amount);
-            made.merge(job.product(), amount, Double::sum);
             p.addXp(job.skill(), Math.round(amount * 10));
+            amount *= work.getValue(); // the land's yield this month: the work is the same, the harvest is not
+            if (amount <= 0) {
+                continue;
+            }
+            market.addStock(work.getKey(), amount);
+            made.merge(work.getKey(), amount, Double::sum);
         }
         return made;
     }
@@ -225,7 +267,9 @@ public final class Settlement {
                 variety++;
             }
         }
-        List<Commodity> raw = goods.all().stream().filter(c -> c.food() && !c.id().equals("meals")).toList();
+        // Fresh food shared out, then the preserved stores, kept for when the fresh runs out (docs/seasons.md § N2).
+        List<Commodity> raw = goods.all().stream().filter(c -> c.food() && !c.id().equals("meals")
+                && !c.id().equals(STORES)).toList();
         double rawStock = raw.stream().mapToDouble(c -> market.stock(c.id())).sum();
         if (left > 0 && rawStock > 0) {
             double take = Math.min(left, rawStock);
@@ -238,6 +282,12 @@ public final class Settlement {
                 variety++;
             }
             left -= take;
+        }
+        double kept = Math.min(left, market.stock(STORES));
+        if (kept > 0) {
+            market.addStock(STORES, -kept);
+            left -= kept;
+            variety++;
         }
         return new double[] {(need - left) / need, variety, meals / need};
     }
@@ -273,9 +323,10 @@ public final class Settlement {
         return Needs.clamp(old * 0.5 + now * 0.5);
     }
 
-    /** Pay for a person in a job: the value of a day's output minus the inputs it eats. */
+    /** Pay for a person in a job: the value of a day's output (this month's, from the land) minus the inputs it eats. */
     public double pay(Townsperson p, Profession job, CommodityRegistry goods) {
-        Optional<Commodity> product = goods.get(job.product());
+        Map.Entry<String, Double> work = today(goods, job);
+        Optional<Commodity> product = goods.get(work.getKey());
         if (product.isEmpty()) {
             return 0;
         }
@@ -283,7 +334,7 @@ public final class Settlement {
         for (Map.Entry<String, Double> in : job.inputs().entrySet()) {
             inputs += goods.get(in.getKey()).map(c -> (double) market.price(c, target(c))).orElse(0.0) * in.getValue();
         }
-        return Wages.dayValue(job.output(), Profession.levelFactor(p.level(job.skill())),
+        return Wages.dayValue(job.output() * work.getValue(), Profession.levelFactor(p.level(job.skill())),
                 market.price(product.get(), target(product.get())), inputs);
     }
 

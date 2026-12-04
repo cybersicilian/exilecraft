@@ -50,6 +50,12 @@ public final class EconomyView {
             o.addProperty("kind", lower(c.kind().name()));
             o.addProperty("food", c.food());
             o.addProperty("minTier", lower(c.minTier().name()));
+            o.addProperty("spoil", c.spoil());
+            if (!c.seasonYield().isEmpty()) {
+                JsonArray y = new JsonArray();
+                c.seasonYield().forEach(y::add);
+                o.add("seasonYield", y);
+            }
             g.add(o);
         }
         root.add("goods", g);
@@ -100,6 +106,10 @@ public final class EconomyView {
         o.addProperty("dimension", place.dimension());
         o.addProperty("x", place.x());
         o.addProperty("z", place.z());
+        if (s.season != null) { // the town's local month and swing, for the database's yields (docs/seasons.md)
+            o.addProperty("month", s.season.month());
+            o.addProperty("swing", round(s.season.swing(), 3));
+        }
         Provisioning.Day last = TownWants.lastDay(s);
         JsonArray market = new JsonArray();
         for (Commodity c : goods.all()) {
@@ -178,6 +188,8 @@ public final class EconomyView {
             prof.inputs().forEach(inputs::addProperty);
             r.add("inputs", inputs);
             r.addProperty("strokeTicks", StationPace.DEFAULT_STROKE_TICKS);
+            if (prof.offSeason() != null) r.addProperty("offSeason", prof.offSeason());
+            if (prof.surplus()) r.addProperty("surplus", true);
             out.add(r);
         }
         return out;
