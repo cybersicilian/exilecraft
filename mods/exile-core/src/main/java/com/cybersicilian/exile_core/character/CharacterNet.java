@@ -15,6 +15,7 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.net.ToClient;
 import com.cybersicilian.exile_core.skills.SkillTable;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -60,7 +61,8 @@ public final class CharacterNet {
     public record BackgroundLine(String id, String name, String group, String headStart, String kit, String flaw, String flawText,
                                  String boon, String boonText, Map<String, Garment> clothes) {}
 
-    public record Line(String id, String name, String text) {}
+    /** A boon or flaw as the sheet shows it, under its trait group ({@code CharacterTable.traitGroup}; "" when in none). */
+    public record Line(String id, String name, String text, String group) {}
 
     /**
      * A home offered to a species ({@link Homes}): the place's key and name, how far and which way it lies from the Wake
@@ -85,8 +87,8 @@ public final class CharacterNet {
             });
             list(b, v.backgrounds, (o, g) -> clothes(strings(o, g.id, g.name, g.group, g.headStart, g.kit, g.flaw, g.flawText,
                     g.boon, g.boonText), g.clothes));
-            list(b, v.feats, (o, l) -> strings(o, l.id, l.name, l.text));
-            list(b, v.flaws, (o, l) -> strings(o, l.id, l.name, l.text));
+            list(b, v.feats, (o, l) -> strings(o, l.id, l.name, l.text, l.group));
+            list(b, v.flaws, (o, l) -> strings(o, l.id, l.name, l.text, l.group));
             b.writeVarInt(v.maxBoons);
             b.writeVarInt(v.maxFlaws);
             list(b, v.homes, (o, h) -> {
@@ -97,8 +99,8 @@ public final class CharacterNet {
                 list(b, i -> new SpeciesLine(s(i), s(i), s(i), s(i), s(i), s(i), s(i), s(i), i.readVarInt(), i.readFloat(),
                         list(i, CharacterNet::s), list(i, CharacterNet::s))),
                 list(b, i -> new BackgroundLine(s(i), s(i), s(i), s(i), s(i), s(i), s(i), s(i), s(i), clothes(i))),
-                list(b, i -> new Line(s(i), s(i), s(i))),
-                list(b, i -> new Line(s(i), s(i), s(i))),
+                list(b, i -> new Line(s(i), s(i), s(i), s(i))),
+                list(b, i -> new Line(s(i), s(i), s(i), s(i))),
                 b.readVarInt(), b.readVarInt(),
                 list(b, CharacterNet::home)));
 
@@ -358,11 +360,18 @@ public final class CharacterNet {
                 b.group().id(), headStart(b), b.kitText(), b.flaw(), b.flawText(), b.boon(), boonText(b),
                 CharacterTable.clothes(b.id())));
         List<Line> feats = new ArrayList<>();
-        for (Feats.Feat f : SkillTable.feats().values()) feats.add(new Line(f.id(), f.name(), f.text()));
+        for (Feats.Feat f : SkillTable.feats().values()) feats.add(trait(f.id(), f.name(), f.text()));
         List<Line> flaws = new ArrayList<>();
-        for (Flaw f : CharacterTable.flaws().values()) if (f.pickable()) flaws.add(new Line(f.id(), f.name(), f.text()));
+        for (Flaw f : CharacterTable.flaws().values()) if (f.pickable()) flaws.add(trait(f.id(), f.name(), f.text()));
+        Comparator<Line> shown = Comparator.comparingInt(l -> CharacterTable.traitOrder(l.id()));
+        feats.sort(shown);
+        flaws.sort(shown);
         ToClient.send(p, new CreationView(first, species, backgrounds, feats, flaws, Creation.MAX_BOONS, Creation.MAX_FLAWS,
                 Homes.lines(p)));
+    }
+
+    private static Line trait(String id, String name, String text) {
+        return new Line(id, name, text, CharacterTable.traitGroup(id));
     }
 
     /** A species' height against a Human's, from its scale modifiers (added to the base scale of 1). */

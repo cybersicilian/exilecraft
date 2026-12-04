@@ -203,6 +203,23 @@ row of the lists has one, and so do the names on the sheet at the right. A speci
 `LookKit.portrait` (`Figure.portrait`), so it can't differ from the body. Backgrounds (`background/<id>`), boons
 (`perk/<id>`) and flaws (`flaw/<id>`) are sprites from `tools/skills/skill_icons.py`, whose `--check` fails on one without.
 
+Ian, 4 Dec 2026: "better facilitation of boons and flaws and organization, as well as icons (as well as racial
+traits!)". So:
+
+- **Racial traits are icons.** A species' verb and price (`species/<id>/verb`, `/price`) stand at the end of its row in
+  the Species list and as icon rows under its name on the sheet; hovering one writes it out under the figure.
+- **The Traits page is one table** (`client/TraitTable`): a row per trait group, its boons left of the rule and its
+  flaws right of it, each as its icon; the name and what it does wait on hover. Above it the **trait points as coins**
+  (gold free, hollow spent on a boon, red past the budget) and each column's slots taken (Boons 1/2). A trait the
+  background gives is framed with the background's mark at its corner; one that can't be taken now is faded, and the
+  hover says why (the background gives it, the species can't take it, no free slot).
+- **The sheet's Traits block** shows the same coins, then every boon and flaw the sleeper will have: the background's
+  (marked), those taken (click to drop), and a dotted slot for each still free (click to turn to the Traits page).
+
+The groups are `exile/characters/trait_groups.json` (Body, Senses, Moving, Combat, Stealth, Beasts, Daily life), shared by
+boons and flaws so each row sets a group's gains against its costs; `check_traits.py` fails on a boon or acting flaw in no
+group or in two.
+
 ### Boxes
 
 Ian, 2 Dec 2026: "better assets for this, and consider 3d layers". What stands clear of the body is boxes on the player

@@ -223,19 +223,27 @@ final class Draft {
     /** Trait points left after the boons. */
     int pointsLeft() { return budget() - boons.size(); }
 
-    boolean canTakeBoon(String id) {
-        return boons.size() < view.maxBoons() && (background == null || !background.boon().equals(id));
+    /**
+     * Why a boon or flaw can't be taken now, as a lang key suffix ({@code exile_core.creation.why.}): "background" when
+     * the background already gives it, "spared" when the species can't take it, "full" when the slots are; null when
+     * it can, or is taken.
+     */
+    String closed(boolean boon, String id) {
+        if (background != null && id.equals(boon ? background.boon() : background.flaw())) return "background";
+        if (!boon && species != null && species.spared().contains(id)) return "spared";
+        Set<String> set = boon ? boons : flaws;
+        return !set.contains(id) && set.size() >= (boon ? view.maxBoons() : view.maxFlaws()) ? "full" : null;
     }
 
-    boolean canTakeFlaw(String id) { return flaws.size() < view.maxFlaws() && open(id); }
+    /** Takes a boon or flaw, or drops it when it is taken. */
+    void toggle(boolean boon, String id) {
+        Set<String> set = boon ? boons : flaws;
+        if (!set.remove(id) && closed(boon, id) == null) set.add(id);
+    }
 
     /** Whether a flaw is neither the background's own nor one the species is spared. */
     private boolean open(String flaw) {
         return (background == null || !background.flaw().equals(flaw)) && (species == null || !species.spared().contains(flaw));
-    }
-
-    void toggle(Set<String> set, String id) {
-        if (!set.remove(id)) set.add(id);
     }
 
     /** What stops the sheet now, as a lang key suffix, or null when it can be woken. */

@@ -14,7 +14,6 @@ import com.cybersicilian.exile_core.character.CharacterNet;
 import com.cybersicilian.exile_core.character.CharacterNet.Line;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.function.Function;
 import net.minecraft.Util;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -26,7 +25,8 @@ import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
  * The sleeper's file (docs/characters.md, The creation sheet), laid out as a party-RPG character creator: page tabs
- * across the top (Species, Background, Traits, Look, Clothes), the page's choices on the left, the sleeper itself in the middle
+ * across the top (Species, Background, Traits, Look, Clothes), the page's choices on the left (the Traits page's a
+ * {@link TraitTable} of icons), the sleeper itself in the middle
  * on its pod's plinth (drag to turn; the hovered choice written out under it), and its character sheet on the right,
  * with the name. Everything starts filled in, so Wake works from any page; Next walks the pages in order, and Roll all
  * draws a whole sleeper at random.
@@ -47,6 +47,7 @@ final class CreationScreen extends Screen {
     private final Draft draft;
     private final Figure figure = new Figure();
     private final SheetPanel sheet;
+    private final TraitTable traits;
     private final LookPage look;
     private final ClothesPage clothes;
     private Page page = Page.SPECIES;
@@ -64,7 +65,8 @@ final class CreationScreen extends Screen {
     CreationScreen(CharacterNet.CreationView view) {
         super(Component.translatable(view.first() ? "exile_core.creation.title_first" : "exile_core.creation.title"));
         draft = new Draft(view);
-        sheet = new SheetPanel(draft);
+        sheet = new SheetPanel(draft, () -> turnTo(Page.TRAITS));
+        traits = new TraitTable(draft);
         look = new LookPage(draft);
         clothes = new ClothesPage(draft);
     }
@@ -113,22 +115,18 @@ final class CreationScreen extends Screen {
 
         lists.clear();
         lists.add(new PaperList(Component.translatable("exile_core.creation.species"),
-                draft.view.species().stream().map(s -> new PaperList.Row(s.id(), Component.literal(s.name()), Icon.species(s.id()))).toList(),
+                draft.view.species().stream().map(s -> new PaperList.Row(s.id(), Component.literal(s.name()), Icon.species(s.id()),
+                        s.price().isEmpty() ? List.of(Icon.verb(s.id())) : List.of(Icon.verb(s.id()), Icon.price(s.id())))).toList(),
                 id -> draft.species != null && draft.species.id().equals(id), id -> true, draft::species));
         lists.add(new PaperList(Component.translatable("exile_core.creation.background"), backgroundRows(),
                 id -> draft.background != null && draft.background.id().equals(id), id -> true, draft::background)
                 .marking(draft::suits));
-        lists.add(new PaperList(Component.translatable("exile_core.creation.boons"), rows(draft.view.feats(), Icon::boon),
-                draft.boons::contains, draft::canTakeBoon, id -> draft.toggle(draft.boons, id)));
-        lists.add(new PaperList(Component.translatable("exile_core.creation.flaws"), rows(draft.view.flaws(), Icon::flaw),
-                draft.flaws::contains, draft::canTakeFlaw, id -> draft.toggle(draft.flaws, id)));
         lists.add(homeList());
-        int h = bottom - top, half = (h - 6) / 2;
+        int h = bottom - top;
         lists.get(0).place(leftX, top, leftW, h - homeHeight() - 6);
-        lists.get(4).place(leftX, bottom - homeHeight(), leftW, homeHeight());
+        lists.get(2).place(leftX, bottom - homeHeight(), leftW, homeHeight());
         lists.get(1).place(leftX, top, leftW, h);
-        lists.get(2).place(leftX, top, leftW, half);
-        lists.get(3).place(leftX, top + half + 6, leftW, h - half - 6);
+        traits.place(font, leftX, top, leftW, h);
         for (ChoiceRows c : List.of(look.rows, clothes.rows)) c.place(leftX, top, leftW, h);
         turnTo(page);
     }
@@ -143,10 +141,6 @@ final class CreationScreen extends Screen {
             rows.add(new PaperList.Row(b.id(), Component.literal(b.name()), Icon.background(b.id())));
         }
         return rows;
-    }
-
-    private static List<PaperList.Row> rows(List<Line> lines, Function<String, Icon> icon) {
-        return lines.stream().map(l -> new PaperList.Row(l.id(), Component.literal(l.name()), icon.apply(l.id()))).toList();
     }
 
     private static int homeHeight() { return PaperList.HEAD + Folk.OFFERED * PaperList.ROW; }
@@ -172,10 +166,9 @@ final class CreationScreen extends Screen {
     /** The lists shown on the current page. */
     private List<PaperList> shown() {
         return switch (page) {
-            case SPECIES -> List.of(lists.get(0), lists.get(4));
+            case SPECIES -> List.of(lists.get(0), lists.get(2));
             case BACKGROUND -> List.of(lists.get(1));
-            case TRAITS -> List.of(lists.get(2), lists.get(3));
-            case LOOK, CLOTHES -> List.of();
+            case TRAITS, LOOK, CLOTHES -> List.of();
         };
     }
 
@@ -199,8 +192,8 @@ final class CreationScreen extends Screen {
         wake.active = draft.problem() == null;
         if (!name.getValue().equals(draft.name)) name.setValue(draft.name);   // a new species or body re-rolled it
         if (!homesFor.equals(draft.speciesId())) {   // a new species is offered homes of its own
-            lists.set(4, homeList());
-            lists.get(4).place(leftX, bottom - homeHeight(), leftW, homeHeight());
+            lists.set(2, homeList());
+            lists.get(2).place(leftX, bottom - homeHeight(), leftW, homeHeight());
         }
         g.fill(0, 0, width, height, LEATHER_DARK);
         g.fill(10, 10, width - 10, height - 10, PAPER_EDGE);
@@ -217,6 +210,10 @@ final class CreationScreen extends Screen {
             c.render(g, font, mx, my);
             if (c.hovered != null) focus = kind(c) + ":" + c.hovered;
         }
+        if (page == Page.TRAITS) {
+            traits.render(g, font, mx, my);
+            if (traits.hovered != null) focus = traits.hovered;
+        }
         if (page == Page.LOOK) look.render(g, font, mx, my);
         if (page == Page.CLOTHES) clothes.render(g, font, mx, my);
 
@@ -227,11 +224,12 @@ final class CreationScreen extends Screen {
         String hint = Component.translatable("exile_core.creation.turn").getString();
         g.drawString(font, hint, cx - font.width(hint) / 2, feetY + 5, FADED, false);
         g.fill(midX0, bottom - footH, midX1, bottom - footH + 1, PAPER_EDGE);
-        details(g, midX0, bottom - footH + 4, midX1 - midX0);
 
         g.drawString(font, Component.translatable("exile_core.creation.name"), rightX, top, FADED, false);
         g.fill(rightX, top + 30, rightX + rightW, top + 31, PAPER_EDGE);
-        sheet.render(g, font);
+        sheet.render(g, font, mx, my);
+        if (sheet.hovered != null) focus = sheet.hovered;
+        details(g, midX0, bottom - footH + 4, midX1 - midX0);
 
         String problem = draft.problem();
         if (problem != null) {
@@ -272,7 +270,7 @@ final class CreationScreen extends Screen {
 
     private String kind(PaperList c) {
         return switch (lists.indexOf(c)) {
-            case 0 -> "species"; case 1 -> "background"; case 2 -> "boon"; case 4 -> "home"; default -> "flaw";
+            case 0 -> "species"; case 1 -> "background"; default -> "home";
         };
     }
 
@@ -280,13 +278,13 @@ final class CreationScreen extends Screen {
     private void details(GuiGraphics g, int x, int y, int w) {
         List<Component> lines = new ArrayList<>();
         String f = focus;
-        if (choices() != null) {
-            if (choices().hovered != null) lines.add(choices().hovered.copy().withStyle(s -> s.withColor(GOLD)));
-        } else if (f == null) {
+        if (choices() != null && choices().hovered != null) {
+            lines.add(choices().hovered.copy().withStyle(s -> s.withColor(GOLD)));
+        } else if (f != null) {
+            entry(f, lines);
+        } else if (choices() == null) {
             if (page == Page.SPECIES && draft.species != null) lines.add(heading(draft.species.name(), draft.species.text()));
             if (page == Page.TRAITS) lines.add(Component.translatable("exile_core.creation.traits_text").withStyle(s -> s.withColor(FADED)));
-        } else {
-            entry(f, lines);
         }
         for (Component c : lines) {
             for (var seq : font.split(c, w)) {
@@ -319,20 +317,41 @@ final class CreationScreen extends Screen {
                 lines.add(SheetPanel.folk(draft, hl));
                 lines.add(Component.translatable("exile_core.creation.home_text").withStyle(st -> st.withColor(FADED)));
             });
-            case "boon" -> draft.feat(id).ifPresent(l -> trait(l, lines, "exile_core.creation.boon_cost"));
-            default -> draft.flaw(id).ifPresent(l -> trait(l, lines, "exile_core.creation.flaw_gain"));
+            case "verb" -> draft.view.species().stream().filter(s -> s.id().equals(id)).findFirst()
+                    .ifPresent(s -> lines.add(heading(s.verb(), s.verbText())));
+            case "price" -> draft.view.species().stream().filter(s -> s.id().equals(id)).findFirst()
+                    .ifPresent(s -> lines.add(Component.literal(s.price()).withStyle(st -> st.withColor(RED_INK))
+                            .append(Component.literal("  " + s.priceText()).withStyle(st -> st.withColor(INK)))));
+            case "boon" -> draft.feat(id).ifPresent(l -> trait(l, true, lines));
+            default -> draft.flaw(id).ifPresentOrElse(l -> trait(l, false, lines), () -> {
+                if (draft.background != null && draft.background.flaw().equals(id)) lines.add(Component.literal(draft.background.flawText()));
+            });
         }
+    }
+
+    /** A boon or flaw written out: its name and what it costs or gives, what it does, and why it can't be taken if it can't. */
+    private void trait(Line l, boolean boon, List<Component> lines) {
+        String closed = draft.closed(boon, l.id());
+        Component note = "background".equals(closed) ? why(closed)
+                : Component.translatable(boon ? "exile_core.creation.boon_cost" : "exile_core.creation.flaw_gain");
+        lines.add(Component.literal(l.name()).withStyle(st -> st.withColor(boon ? GOLD : RED_INK))
+                .append(Component.literal("  ").append(note.copy().withStyle(st -> st.withColor(FADED)))));
+        lines.add(Component.literal(l.text()));
+        if (closed != null && !"background".equals(closed)) lines.add(why(closed).copy().withStyle(st -> st.withColor(FADED)));
+    }
+
+    /** Why a trait can't be taken ({@link Draft#closed}), in words. */
+    private Component why(String closed) {
+        return switch (closed) {
+            case "background" -> Component.translatable("exile_core.creation.why.background", draft.background.name());
+            case "spared" -> Component.translatable("exile_core.creation.why.spared", draft.species.name());
+            default -> Component.translatable("exile_core.creation.why.full");
+        };
     }
 
     private static Component heading(String name, String text) {
         return Component.literal(name).withStyle(st -> st.withColor(GOLD))
                 .append(Component.literal("  " + text).withStyle(st -> st.withColor(INK)));
-    }
-
-    private static void trait(Line l, List<Component> lines, String costKey) {
-        lines.add(Component.literal(l.name()).withStyle(st -> st.withColor(GOLD))
-                .append(Component.literal("  ").append(Component.translatable(costKey).withStyle(st -> st.withColor(FADED)))));
-        lines.add(Component.literal(l.text()));
     }
 
     @Override
@@ -343,7 +362,9 @@ final class CreationScreen extends Screen {
             return true;
         }
         for (PaperList c : shown()) if (c.mouseClicked(mx, my)) return true;
+        if (page == Page.TRAITS && traits.mouseClicked(mx, my)) return true;
         if (choices() != null && choices().mouseClicked(mx, my)) return true;
+        if (sheet.mouseClicked(mx, my)) return true;
         if (super.mouseClicked(mx, my, button)) return true;
         turning = mx >= midX0 && mx < midX1 && my >= top && my < bottom;
         return turning;
@@ -367,6 +388,7 @@ final class CreationScreen extends Screen {
     @Override
     public boolean mouseScrolled(double mx, double my, double dx, double dy) {
         for (PaperList c : shown()) if (c.mouseScrolled(mx, my, dy)) return true;
+        if (page == Page.TRAITS && traits.mouseScrolled(mx, my, dy)) return true;
         if (choices() != null && choices().mouseScrolled(mx, my, dy)) return true;
         if (sheet.mouseScrolled(mx, my, dy)) return true;
         return super.mouseScrolled(mx, my, dx, dy);

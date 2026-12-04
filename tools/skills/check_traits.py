@@ -79,6 +79,20 @@ def dialogue_tags(need, species, backgrounds, feats, flaws):
     return tags
 
 
+def trait_groups(need, feats, flaws):
+    """The Traits page's groups: every boon and every flaw that acts in exactly one, each group with a lang line."""
+    lang = json.loads((CORE / "resources/assets/exile_core/lang/en_us.json").read_text(encoding="utf-8"))
+    seen = Counter()
+    for g in load("characters/trait_groups.json")["trait_groups"]:
+        need(f"exile_core.creation.trait_group.{g['id']}" in lang, f"trait group {g['id']}: no lang line")
+        need(set(g.get("boons", [])) <= set(feats), f"trait group {g['id']}: unknown boon {sorted(set(g.get('boons', [])) - set(feats))}")
+        need(set(g.get("flaws", [])) <= set(flaws), f"trait group {g['id']}: unknown flaw {sorted(set(g.get('flaws', [])) - set(flaws))}")
+        seen.update(g.get("boons", []) + g.get("flaws", []))
+    shown = set(feats) | {fid for fid, f in flaws.items() if f.get("effects")}
+    need(not shown - set(seen), f"in no trait group: {sorted(shown - set(seen))}")
+    need(all(n == 1 for n in seen.values()), f"in two trait groups: {sorted(k for k, n in seen.items() if n > 1)}")
+
+
 def main():
     wrong = []
 
@@ -125,6 +139,7 @@ def main():
             for k in keys:
                 need(not NOT_FOR_PLAYERS.search(e.get(k, "")), f"{kind} {eid}: a design note in {k}: {e.get(k)!r}")
 
+    trait_groups(need, feats, flaws)
     tags = dialogue_tags(need, species, backgrounds, feats, flaws)
 
     for w in wrong:
