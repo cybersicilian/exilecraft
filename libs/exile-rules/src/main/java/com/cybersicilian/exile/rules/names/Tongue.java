@@ -38,6 +38,12 @@ public record Tongue(String id, String name, String people, Phonetic sounds, Spe
     public record Span(String text, Sense sense) {}
 
     private static final Pattern WORD = Pattern.compile("\\p{L}+(?:['’]\\p{L}+)*");
+    /**
+     * A word already in the tongue, with the word of ours it stands for: {@code rukut|oak}. Written by a translator
+     * that knows the tongue's grammar (tools/urun), so its order and endings are the tongue's own; an underscore is a
+     * space inside one name ({@code Dunla_Hosash|Sunken_Foundry}).
+     */
+    private static final Pattern GLOSSED = Pattern.compile("([\\p{L}_]+)\\|([^\\s|]+)");
     private static final int TRIES = 8;
     /** The commonest words hold the lowest ranks, below this; any other word's rank lies between it and 1. */
     static final double COMMON = 0.2;
@@ -100,6 +106,7 @@ public record Tongue(String id, String name, String people, Phonetic sounds, Spe
      * figures come through whole.
      */
     public List<Span> hear(String line, double known, double guess) {
+        if (line.indexOf('|') >= 0) return read(line, known, guess);
         List<Span> out = new ArrayList<>();
         Matcher m = WORD.matcher(line);
         int at = 0;
@@ -117,6 +124,29 @@ public record Tongue(String id, String name, String people, Phonetic sounds, Spe
             at = m.end();
         }
         if (at < line.length()) add(out, line.substring(at), Sense.PLAIN);
+        return out;
+    }
+
+    /**
+     * A line written in the tongue ({@link #GLOSSED} words): each word known comes through as the word of ours it
+     * stands for, in the tongue's order; the rest stay as written. Words with no gloss (names) are the same in every
+     * tongue.
+     */
+    private List<Span> read(String line, double known, double guess) {
+        List<Span> out = new ArrayList<>();
+        Matcher m = GLOSSED.matcher(line);
+        int at = 0;
+        while (m.find()) {
+            if (m.start() > at) add(out, line.substring(at, m.start()).replace('_', ' '), Sense.PLAIN);
+            String form = m.group(1).replace('_', ' '), ours = m.group(2).replace('_', ' ');
+            double rank = rank(ours);
+            if (rank < known + guess) {
+                String said = Character.isUpperCase(form.charAt(0)) ? Spelling.capitalise(ours) : ours;
+                add(out, said, rank < known ? Sense.PLAIN : Sense.GUESS);
+            } else add(out, form, Sense.FOREIGN);
+            at = m.end();
+        }
+        if (at < line.length()) add(out, line.substring(at).replace('_', ' '), Sense.PLAIN);
         return out;
     }
 

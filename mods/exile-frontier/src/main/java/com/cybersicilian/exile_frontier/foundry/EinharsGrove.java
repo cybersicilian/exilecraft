@@ -14,6 +14,7 @@ import net.minecraft.tags.FluidTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.level.block.BarrelBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CampfireBlock;
@@ -23,6 +24,7 @@ import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.TripWireHookBlock;
 import net.minecraft.world.level.block.WallSignBlock;
+import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.minecraft.world.level.block.entity.SignText;
@@ -32,7 +34,8 @@ import net.minecraft.world.level.block.state.properties.SlabType;
 /**
  * What stands in the Grove of Einhar by the Wake Road (docs/grove-of-einhar.md § What stands in it), built once with
  * the Foundry: Einhar's Oak and his grave, the woodward's lodge with his tally, the colliers' hearth with the last
- * burn's charcoal, and the name stone at the road's start. All of it lies in the chunks the Foundry's build has loaded
+ * burn's charcoal, and the name stone at the road's start; then {@link GroveLore}'s cant posts and boundary stone, and
+ * the Urun and plain books and signs that let a reader work the order's old speech out (docs/urun.md). All of it lies in the chunks the Foundry's build has loaded
  * (x and z from -64 to 79 round the hall), clear of the road, its ruins and the Wake Grove's pad. Each piece stands on
  * its own levelled ground; one whose site is open water is left out. Coordinates are from the hall's centre.
  */
@@ -50,13 +53,22 @@ final class EinharsGrove {
     static final int STONE_X = -4, STONE_Z = 24;
     /** Einhar's Tally, the lore book in the lodge (exile_core/exile/books/einhar_tally.json). */
     static final String TALLY = "exile_core:einhar_tally";
+    /**
+     * The other books in the lodge chest (docs/grove-of-einhar.md § Lore): Hodd's words for reading the posts, and in
+     * Urun the woodward's oath and the masters' last letter; and the colliers' reckoning at the hearth.
+     */
+    static final String[][] LODGE_BOOKS = {
+            {"exile_core:grove_posts_words", "Words for the Posts"},
+            {"exile_core:grove_woodward_oath", "Hunurun Eru"},
+            {"exile_core:grove_masters_letter", "Einharur"}};
+    static final String RECKONING = "exile_core:grove_colliers_reckoning";
 
     private static final BlockState LEAVES = Blocks.OAK_LEAVES.defaultBlockState().setValue(LeavesBlock.PERSISTENT, true);
 
-    private final FoundryBuilder b;
-    private final ServerLevel level;
-    private final int ox;
-    private final int oz;
+    final FoundryBuilder b;
+    final ServerLevel level;
+    final int ox;
+    final int oz;
 
     private EinharsGrove(ServerLevel level, BlockPos origin) {
         this.b = new FoundryBuilder(level);
@@ -70,15 +82,21 @@ final class EinharsGrove {
         EinharsGrove g = new EinharsGrove(level, origin);
         int built = (g.oak() ? 1 : 0) + (g.lodge() ? 1 : 0) + (g.hearth() ? 1 : 0) + (g.nameStone() ? 1 : 0);
         ExileFrontier.LOG.info("Grove of Einhar: built {} of its 4 pieces by the Wake Road", built);
+        GroveLore.build(g); // after the pieces, so the posts keep off them
     }
 
     /** The book itself: Exile Core's lore book naming Einhar's Tally. */
     static ItemStack tally() {
+        return book(TALLY, "Einhar's Tally");
+    }
+
+    /** Exile Core's lore book item for the book {@code id}, named {@code title}. */
+    static ItemStack book(String id, String title) {
         ItemStack book = new ItemStack(LoreBooks.BOOK.get());
         CompoundTag tag = new CompoundTag();
-        tag.putString("book", TALLY);
+        tag.putString("book", id);
         book.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
-        book.set(DataComponents.ITEM_NAME, Component.literal("Einhar's Tally"));
+        book.set(DataComponents.ITEM_NAME, Component.literal(title));
         return book;
     }
 
@@ -167,6 +185,7 @@ final class EinharsGrove {
             b.set(x + dx, floor + 1, z, dx == 1 ? Blocks.AIR : dx == 2 ? Blocks.MOSS_CARPET : Blocks.CORNFLOWER);
         }
         sign(x + 1, floor + 1, z, Direction.EAST, "Einhar", "the woodward", "planted for bells", "not yet cast");
+        sign(x, floor + 1, z - 1, Direction.NORTH, GroveLore.lines("grave")); // the order's words, in Urun
     }
 
     // ---- The woodward's lodge ---------------------------------------------------------------------------------
@@ -221,8 +240,12 @@ final class EinharsGrove {
         b.set(x0 + 1, floor + 1, z0 + m - 1, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, Direction.EAST));
         if (level.getBlockEntity(new BlockPos(x0 + 1, floor + 1, z0 + m - 1)) instanceof ChestBlockEntity chest) {
             chest.setItem(0, tally());
+            for (int i = 0; i < LODGE_BOOKS.length; i++) {
+                chest.setItem(1 + i, book(LODGE_BOOKS[i][0], LODGE_BOOKS[i][1]));
+            }
             chest.setItem(4, new ItemStack(Items.STICK, 6));
         }
+        sign(x0 + 1, floor + 2, z0 + m - 1, Direction.NORTH, GroveLore.lines("key")); // Hodd's letters, over the chest
         b.set(x0 - 2, floor + 1, z0 + 2, Blocks.STRIPPED_OAK_LOG); // the chopping block outside the door
         return true;
     }
@@ -258,6 +281,12 @@ final class EinharsGrove {
                 b.set(cx + dx, floor + 2, cz + 3, cord);
             }
         }
+        // The colliers' charm cut on a board on the stack, and their reckoning in a barrel beside it.
+        sign(cx, floor + 1, cz + 4, Direction.SOUTH, GroveLore.lines("charm"));
+        b.set(cx - 2, floor + 1, cz + 3, Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.UP));
+        if (level.getBlockEntity(new BlockPos(cx - 2, floor + 1, cz + 3)) instanceof BarrelBlockEntity barrel) {
+            barrel.setItem(0, book(RECKONING, "The Colliers' Reckoning"));
+        }
         return true;
     }
 
@@ -275,14 +304,14 @@ final class EinharsGrove {
         b.set(x, floor + 2, z, Blocks.MOSSY_STONE_BRICKS);
         b.set(x, floor + 3, z, Blocks.MOSSY_STONE_BRICK_SLAB);
         b.set(x + 1, floor + 2, z, Blocks.AIR);
-        sign(x + 1, floor + 2, z, Direction.EAST, "", "Grove of Einhar", "", "");
+        sign(x + 1, floor + 2, z, Direction.EAST, GroveLore.lines("name_stone")); // its name, and in Urun under it
         return true;
     }
 
     // ---- helpers ----------------------------------------------------------------------------------------------
 
     /** Whether the column's top is open water (a river or lake at the site): the piece is left out. */
-    private boolean wet(int x, int z) {
+    boolean wet(int x, int z) {
         return level.getFluidState(new BlockPos(x, Earthworks.sky(level, x, z), z)).is(FluidTags.WATER);
     }
 
@@ -302,12 +331,21 @@ final class EinharsGrove {
     }
 
     /** A waxed wall sign on the block behind it, facing {@code facing}: the world wrote it, nobody edits it. */
-    private void sign(int x, int y, int z, Direction facing, String... lines) {
+    void sign(int x, int y, int z, Direction facing, String... lines) {
+        Component[] text = new Component[lines.length];
+        for (int i = 0; i < lines.length; i++) {
+            text[i] = Component.literal(lines[i]);
+        }
+        sign(x, y, z, facing, text);
+    }
+
+    /** The same, with lines already styled (Urun's script, {@link GroveLore#lines}). */
+    void sign(int x, int y, int z, Direction facing, Component... lines) {
         b.set(x, y, z, Blocks.OAK_WALL_SIGN.defaultBlockState().setValue(WallSignBlock.FACING, facing));
         if (level.getBlockEntity(new BlockPos(x, y, z)) instanceof SignBlockEntity sign) {
             SignText text = sign.getFrontText();
             for (int i = 0; i < Math.min(4, lines.length); i++) {
-                text = text.setMessage(i, Component.literal(lines[i]));
+                text = text.setMessage(i, lines[i]);
             }
             sign.setText(text, true);
             sign.setWaxed(true);
