@@ -368,7 +368,7 @@ def decide(L: Layout, V: Vocab) -> list:
     sec_reading = {"nouns": "rd_noun", "pronouns": "rd_pron", "verbs": "rd_verb", "adjectives": "rd_adj",
                    "adverbs": "rd_adv", "determiners": "rd_det", "conjunctions": "rd_conj",
                    "prepositions": "rd_postp", "punct": "rd_punct"}
-    for (lemma, sec), root in V.reading_root.items():
+    for (lemma, sec), root in sorted(V.reading_root.items()):  # sorted: the same columns under every hash seed
         if lemma in eng and sec in sec_reading:
             s2.term([("lemma", eng[lemma]), (sec_reading[sec],)], ("root", rix[root], 1))
     s2.term([("R_v",), ("cBE",), ("m_part",), ("!", "m_ing")], ("passive", 0, 1))

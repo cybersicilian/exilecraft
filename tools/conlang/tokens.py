@@ -45,7 +45,7 @@ class Vocab:
             for lemma, root in s.lex(sec).items():
                 if not root.startswith("@"):
                     rr[(lemma, sec)] = root
-        for lemma in list(english):  # a lemma with no word in the class asked for borrows its other class's word
+        for lemma in sorted(english):  # (sorted: the same weights under every hash seed) a lemma with no word in the class asked for borrows its other class's word
             have = [x for x in OPEN if (lemma, x) in rr]
             for x in OPEN:
                 if (lemma, x) not in rr and have:
