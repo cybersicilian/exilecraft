@@ -3530,6 +3530,28 @@ Defaults with no call: invasion leaders become barred minibosses (#1166), the Th
 the Occultor changes verb rather than the Meridian (#1168), mob statues stay decor, no tax dividend, nothing new in
 Act 5.
 
+## Terraria, wave 2: the content catalogue (4 Dec 2026, #2194)
+
+Ian: "Let's go through all the content in Terraria and start seeing where we can fit it in, replicate it, or otherwise
+adapt it in." Four item-level slices (enemies, building and tools, consumables and growing, gear and world modes),
+355 rows; summary and build list in [terraria/README.md](terraria/README.md) § Wave 2.
+
+**Ruled by Ian, 2026-12-04** (four multi-select cards; ticked took the recommendation):
+
+1. **Enemies.** The Dissonance gets a trait rule plus one native mob, the shardling, sharing its table with Starborn
+   (#2182), not a new roster. The sand-swimmer is the sand boss's young, one model at two sizes (#2183). **Not
+   taken:** Sour Moon rabbits turning hostile (critters stay safe every night) and a gilded hostile (gilding stays a
+   collecting thing).
+2. **Building.** No new themed furniture sets (Chipped and Create Deco carry themes; the 8 GB heap). The first hook
+   stays ParCool's at Agility 60. What burns where: plain flames drown under water and in the Deep (#2187).
+   Effortless Building fitted with a Construction cap (#2186).
+3. **Consumables.** Netted critters are live bait (#2188). Cave fishing opens at Fishing 10 (#2189). All ~13 new
+   brews (#2190). Table effects grow to about twelve, by cuisine (#2191).
+4. **Gear.** Rename every Terraria name, ours and the source mods' (#2181). Kit swap at an armour stand (#2192). A
+   per-character one-life option (#2193). Fairies give light and one sense per colour (#1176).
+
+Defaults with no call: the DPS meter is kept as a gauge row (#1174); the Hollowed outrider (#2185).
+
 ## MineTorio into the pack (factory-sim, #1146, 30 Nov 2026)
 
 Defaults taken without asking (`families/factory-sim.md` § Applied); Ian can overrule any:
