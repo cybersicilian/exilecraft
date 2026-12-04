@@ -6986,3 +6986,34 @@ mode). Some information should always show, with question marks in place of what
   off every level; it trains on the first look at each kind of block or creature (20 XP, 1,024 kinds); the server
   decides what is read and sends a bit per line, so skill levels stay on the server; the table ships in the jar, not as
   data a pack could override. Perk verbs and a second XP source are #2143.
+
+## Buckets measure ([#2110](https://github.com/cybersicilian/exilecraft/issues/2110), 2026-12-03)
+
+Ian, of the clay cauldron filled from a water bucket that came back empty: "that should've reduced the amount of fluid
+in my bucket (buckets should now measure how much fluid is in them)". A bucket now holds what is in it, in mB (a bucket
+is 1000), on the `exile_core:measure` component of a part-full one; a bucket without it is whole, so every old bucket
+reads as before. Exile Core's `measure` package; the rules:
+
+1. **Pour what fits, keep the rest.** Anything that moves fluid through the item capability takes what it has room for
+   (Create's tanks and spouts, the keg, basins), and a vessel counting in parts pours whole parts: the cauldron counts
+   thirds, so a full bucket into a pot two thirds full comes back at 667 mB, and a bucket poured a third at a time reads
+   1000, 667, 333, 0. An empty bucket draws what is there (two thirds of plain water give 667 mB). A vessel that takes a
+   bucket whole (the salt pan, a brew base other than water) takes only a full one and refuses a part.
+2. **A part bucket is its fluid's bucket, never a whole one.** A water bucket at 667 mB is still a water bucket (it
+   pours, drinks and is drawn as one), but it places no source (a source is a whole bucket), fills no recipe that names
+   a bucket of something (or three part milk buckets would bake a cake), catches no fish (a catch is a whole bucket of
+   water with the creature in it), and as fuel burns for its share (half a bucket of lava, half as long).
+3. **Dip it to top it up.** A part bucket used on a source of its own fluid comes up full and takes the source, as an
+   empty one would; the surplus spills (finite fluids: a source is never split). Used on anything else it knocks.
+4. **Shown, not said.** A fill bar in the fluid's colour where a tool's wear bar sits, and a gauge with the figure on
+   the tooltip; Alt gives "Holds 667 of 1000 mB". A whole bucket looks as it always has.
+
+**Every kind measures** (consistency): the iron bucket and every plain bucket item a mod adds for its fluid (lava,
+Core's brine, Create's and Oritech's fluids), milk, and Meadow's wooden bucket (water and milk, Act 0). It also gives
+the wooden bucket the fluid handler it lacked, so it now pours into tanks and fills the cauldron. **Left out, and why:**
+mob buckets (a fish or axolotl lives in a whole bucket of water); the powder snow bucket (snow, not a fluid);
+Meadow's other milks (goat, buffalo, sheep, grain, warped, amethyst) and Expanded Delight's goat milk, which have no
+fluid of their own, so they stay whole items a cauldron takes whole; and a mod's bucket subclass that brings its own
+handler keeps it (it is only ever filled whole, never left part-full under a handler that would read it full).
+**Default taken:** a part bucket doesn't draw from the cauldron (only an empty one does), so clicking a part bucket on
+a pot always pours, as a filled bucket always has.
