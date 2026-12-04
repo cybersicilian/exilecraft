@@ -103,7 +103,10 @@ below); **Music** the cue; **After** what the score does next.
   `scene/client/FreezeFrame`); sounds and the camera run on beneath, so the shot cuts on at the release. Kill cams, act
   cards and every other scene keep the thin bars.
 - **No narration text.** The letterbox may carry a name (an act, a boss, a place), as the kill cam and act card
-  already do. Anyone who speaks speaks in the world: a `Cue.say` bubble. Nothing else is written on screen.
+  already do. Anyone who speaks speaks in the world: a `Cue.say` bubble. Nothing else is written on screen. One
+  exception: leaving the Grove of Einhar for the first time (`exile_frontier:grove_leaving`) sets two short lines in
+  the letterbox as its cards, a reflection on a beginning, because Ian asked for one (2026-12-03;
+  [grove-of-einhar.md](grove-of-einhar.md) § Leaving it).
 - **The world keeps running** for a personal scene (as the kill cam's does). Your body stays where it is and is drawn
   in shot.
 - **Music is part of the scene.** Every scene names its cue, and the music director starts it on the scene's first

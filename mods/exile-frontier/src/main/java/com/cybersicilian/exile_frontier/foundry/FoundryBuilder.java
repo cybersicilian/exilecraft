@@ -200,7 +200,12 @@ public final class FoundryBuilder {
     }
 
     void mix(int x, int y, int z, FoundryPalette.Mix mix) {
-        set(x, y, z, mix.pick(seed, x, y, z));
+        set(x, y, z, pick(mix, x, y, z));
+    }
+
+    /** What {@link #mix} would set at a spot, without setting it. */
+    BlockState pick(FoundryPalette.Mix mix, int x, int y, int z) {
+        return mix.pick(seed, x, y, z);
     }
 
     boolean chance(int x, int y, int z, int inN) {

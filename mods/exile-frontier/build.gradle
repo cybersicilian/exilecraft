@@ -103,6 +103,9 @@ dependencies {
     // player (boss/parts, #890). Required; the pack ships its jar like ours.
     compileOnly project(':monster-expansion')
     localRuntime project(':monster-expansion')
+    // Exile Ramps: the Wake Road climbs and falls on cart ramps, four long to a block (foundry/WakeRoad). Required.
+    compileOnly project(':exile-ramps')
+    localRuntime project(':exile-ramps')
 
     // Plain JUnit for logic with no Minecraft types in it (the room scan).
 }

@@ -25,8 +25,9 @@ import net.minecraft.world.level.block.state.properties.SlabType;
  *   <li>a <b>cart shed</b>: open to the road, timber posts and a beam, its roof half fallen in, hay and a barrel;</li>
  *   <li>a <b>shrine</b>: a stepped plinth, a broken column, two candles long out;</li>
  *   <li>a <b>colonnade</b>: four columns along the road, two still bearing their lintel, one fallen;</li>
- *   <li>the <b>geode</b>: a boulder of smooth basalt split open to the road, calcite inside it and a lining of
- *       depleted Resonance crystal, the Resonance in it long gone, clusters still standing in the hollow.</li>
+ *   <li>the <b>geode</b>: a boulder of smooth basalt sunk half into the ground (Ian, 2026-12-03) and split open to
+ *       the road, calcite inside it and a lining of depleted Resonance crystal, the Resonance in it long gone,
+ *       clusters still standing in the hollow, whose floor dips below the road's.</li>
  * </ul>
  */
 final class WakeRuins {
@@ -41,6 +42,8 @@ final class WakeRuins {
         }
     }
 
+    /** The rows the four ruins' middles stand on, counted from the road's first row; the road is level there. */
+    static final int[] MIDDLES = {18, 27, 37, 45};
     /** The farthest any pad reaches from the road's middle. */
     static final int OUT = WakeRoad.VERGE + Kind.GEODE.out;
     private static final double GEODE_R = 5.5;
@@ -76,8 +79,8 @@ final class WakeRuins {
             pool[j] = t;
         }
         int s = WakeRoad.START;
-        return List.of(site(pool[0], -1, s + 18, 3, base), site(Kind.GEODE, 1, s + 27, 5, base),
-                site(pool[1], -1, s + 37, 3, base), site(pool[2], 1, s + 45, 3, base));
+        return List.of(site(pool[0], -1, s + MIDDLES[0], 3, base), site(Kind.GEODE, 1, s + MIDDLES[1], 5, base),
+                site(pool[1], -1, s + MIDDLES[2], 3, base), site(pool[2], 1, s + MIDDLES[3], 3, base));
     }
 
     private static Site site(Kind kind, int side, int zc, int half, IntUnaryOperator base) {
@@ -257,14 +260,14 @@ final class WakeRuins {
         }
     }
 
-    /** The open geode: a basalt boulder split along the road, its lining depleted Resonance crystal. */
+    /** The open geode: a basalt boulder sunk to its middle and split along the road, lined with depleted Resonance. */
     private static void geode(FoundryBuilder b, Site s) {
         int mid = s.kind().out / 2;
-        int lift = 4; // the hollow's middle, over the pad
+        int lift = 0; // the hollow's middle, at the pad: the lower half is in the ground
         BlockState crystal = FrontierRegistries.DEPLETED_RESONANCE_CRYSTAL.get().defaultBlockState();
         for (int u = mid; u < s.kind().out; u++) { // the half toward the road is gone: it opens to it
             for (int v = -s.half(); v <= s.half(); v++) {
-                for (int dy = -2; dy <= lift + 6; dy++) {
+                for (int dy = lift - 6; dy <= lift + 6; dy++) {
                     double d = Math.sqrt((u - mid) * (u - mid) + (dy - lift) * (dy - lift) + v * v);
                     if (d > GEODE_R) {
                         continue;
@@ -277,7 +280,7 @@ final class WakeRuins {
         }
         for (int u = mid; u < s.kind().out; u++) { // clusters on the lining, standing into the hollow
             for (int v = -s.half(); v <= s.half(); v++) {
-                for (int dy = 0; dy <= lift + 3; dy++) {
+                for (int dy = lift - 3; dy <= lift + 3; dy++) {
                     double d = Math.sqrt((u - mid) * (u - mid) + (dy - lift) * (dy - lift) + v * v);
                     if (d > GEODE_R - 3 || roll(b, s, u, v * 31 + dy, 3) != 0) {
                         continue;

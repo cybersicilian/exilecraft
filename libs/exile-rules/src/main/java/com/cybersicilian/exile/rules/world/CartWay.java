@@ -38,4 +38,94 @@ public final class CartWay {
         }
         return way;
     }
+
+    /**
+     * One cell of a ramped way. {@code floor} is the top of the full block under it. A level cell is walked on that
+     * block; a ramp cell carries piece {@code piece} (1 at the foot, {@code run} against the step) of a ramp sitting on
+     * it, which climbs one block over its {@code run} cells toward later cells ({@code climb} +1) or earlier ones (-1).
+     */
+    public record Cell(int floor, int piece, int climb) {
+        public boolean ramp() {
+            return piece > 0;
+        }
+    }
+
+    /**
+     * The way laid in whole blocks and ramps (Ian, 2026-12-03: "use the cart ramps (4 long x 1 down for gradients
+     * rather than stairs)"): every change of level is one ramp, {@code run} cells long and one block high, and
+     * nothing else. {@code land} is the land's floor in each cell, {@code start} the floor the way is pinned to
+     * before cell 0 (a door's threshold); no ramp may cover a cell {@code level} marks (a ruin's middle row, an
+     * arch). Of all such ways it takes the one nearest the land, cut and fill counted alike, so they balance, with
+     * the fewest ramps among equals.
+     */
+    public static Cell[] ramped(int[] land, int start, int run, boolean[] level) {
+        if (run < 1) {
+            throw new IllegalArgumentException("a run of " + run);
+        }
+        int n = land.length;
+        int lo = start;
+        int hi = start;
+        for (int h : land) {
+            lo = Math.min(lo, h);
+            hi = Math.max(hi, h);
+        }
+        int span = hi - lo + 1;
+        long unit = 2L * run; // costs in 1/(2 run) of a block: a ramp cell is weighed at its middle
+        long weight = n + 1;  // more than the most ramps the way can hold, so a ramp only ever breaks a tie
+        long[][] best = new long[n + 1][span]; // the least cost from cell k on, entering it at floor lo + i
+        int[][] move = new int[n][span];       // 0 level, +1 a ramp up, -1 a ramp down
+        for (int k = n - 1; k >= 0; k--) {
+            for (int i = 0; i < span; i++) {
+                long flat = weight * unit * Math.abs(i + lo - land[k]) + best[k + 1][i];
+                best[k][i] = flat;
+                move[k][i] = 0;
+                if (k + run > n || covers(level, k, run)) {
+                    continue;
+                }
+                for (int climb = -1; climb <= 1; climb += 2) {
+                    int j = i + climb;
+                    if (j < 0 || j >= span) {
+                        continue;
+                    }
+                    long cost = 1 + best[k + run][j]; // one ramp more breaks a tie
+                    for (int c = 0; c < run; c++) {
+                        long mid = unit * (i + lo) + climb * (2L * c + 1); // its surface at the cell's middle
+                        cost += weight * Math.abs(mid - unit * land[k + c]);
+                    }
+                    if (cost < best[k][i]) {
+                        best[k][i] = cost;
+                        move[k][i] = climb;
+                    }
+                }
+            }
+        }
+        Cell[] way = new Cell[n];
+        int i = start - lo;
+        for (int k = 0; k < n; ) {
+            int climb = move[k][i];
+            if (climb == 0) {
+                way[k++] = new Cell(i + lo, 0, 0);
+                continue;
+            }
+            int floor = i + lo + Math.min(climb, 0); // a ramp down sits on the lower floor
+            for (int c = 0; c < run; c++) {
+                way[k + c] = new Cell(floor, climb > 0 ? c + 1 : run - c, climb);
+            }
+            k += run;
+            i += climb;
+        }
+        return way;
+    }
+
+    private static boolean covers(boolean[] level, int k, int run) {
+        if (level == null) {
+            return false;
+        }
+        for (int c = k; c < k + run && c < level.length; c++) {
+            if (level[c]) {
+                return true;
+            }
+        }
+        return false;
+    }
 }

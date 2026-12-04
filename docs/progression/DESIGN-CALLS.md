@@ -5992,7 +5992,11 @@ defaults:
 1. **Cart friendly means AstikorCarts can take it.** The road runs 50 blocks straight on south from the library's apron:
    paving 3 wide with a verge each side, never more than a slab's step a block (`exile-rules` `CartWay`), cut into the
    land and built up over it half and half, so it neither tunnels nor stands on a causeway. Headroom under the arch is
-   4.5 blocks.
+   4.5 blocks. *Changed 2026-12-03 (Ian: "actually use the cart ramps (4 long x 1 down for gradients rather than
+   stairs)"): the road is level between gradients and every gradient is an Exile Ramps cart ramp, four rows to a
+   block, across the paving in the order's cobble stairs (`CartWay.ramped`, which picks the levels nearest the land,
+   cut and fill alike). No ramp lies on the arch's row or beside a ruin's middle, so the pads stay level with it.
+   Frontier now requires Exile Ramps.*
 2. **Ruins stand beside the road, never on it**, on pads level with it and open to it: four, dealt by the world's seed
    from a waystation, a cart shed, a wayside shrine and a colonnade, with an arch over the road. They are dressing:
    one barrel each in the waystation and the shed, no loot tables, no work stations (the Wake Hall hands out no step
@@ -6000,7 +6004,9 @@ defaults:
 3. **Depleted Resonance crystal is scenery.** `exile_frontier:depleted_resonance_crystal` and
    `depleted_resonance_cluster` mine to themselves and do nothing else: Resonance is the pack's one blue-white glow,
    and this crystal has given all of it up (slate `spent_resonance` ramp, no glow). The geode is open on the side
-   facing the road: basalt, calcite, crystal, with clusters on the lining.
+   facing the road: basalt, calcite, crystal, with clusters on the lining. *Changed 2026-12-03 (Ian: "the geode in
+   the grove should be sunk into the ground"): sunk to its middle, so its shell rises about five blocks over the pad
+   and its hollow dips two below it.*
 4. **Earthworks are shared.** Banks and cuts beside the road and round the pads follow the land on a slope of a block
    a block (`Earthworks`, used by the Wake Hall's ground too).
 5. New worlds only, as for the Wake Hall: a Foundry that stands isn't rebuilt.
@@ -6202,6 +6208,15 @@ Defaults taken (README rule 10). Ian kept both of his (1 and 7) on 2 Dec: "Keep 
    were.
 8. New worlds only, as for the Foundry: an existing world keeps its centre (the name and tag work there at once, the
    biome only in chunks not yet generated).
+9. **Leaving it plays a scene, once** (*Ian's*, 2026-12-03: "When a player leaves the Grove of Einhar for the first
+   time, they should get a cutscene as they step into a new world with some sort of reflection on a beginning").
+   `exile_frontier:grove_leaving`, 12.5 s: the camera rises from over the player's shoulder, looking away from the
+   Foundry, until the land ahead opens, the order's bell sounds, and two lines stand in the letterbox: "Every wood
+   begins with one tree." (under it "Beyond the Grove of Einhar"), then Einhar's own "Somebody has to plant it."
+   ("Einhar's Tally"). It waits for a safe moment like every scene and plays once per player (`"seen": 0`). General:
+   any privileged place may name a `leaving` scene. Defaults taken: the lines (Einhar's tally holds the second), and
+   that this is the one scene allowed words beyond a name (Ian asked for a reflection; docs/score-and-scenes.md's
+   "no narration" rule otherwise stands).
 
 ## The electron tube has an Act 2 road: glass, copper wire, an iron sheet ([#1896](https://github.com/cybersicilian/exilecraft/issues/1896), 2026-12-03)
 

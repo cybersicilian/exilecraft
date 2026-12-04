@@ -101,8 +101,27 @@ hall), so its last ruin and the road's end stand in the wild. A piece whose site
 | **The colliers' hearth** | West of the road, past the ruins | A level ring of black earth where the pits burned, two charcoal piles left from the last burn and a stack of cordwood | Shows what a charcoal pit leaves: two piles of charcoal, finite. Landfall's *Charcoal* step still needs a pit of your own |
 | **The name stone** | East verge, at the arch | A mossy standing stone with a sign: "Grove of Einhar" | Names the place in the world |
 
+The Wake Road through it climbs and falls only on cart ramps, four rows to a block, and its spent geode is sunk to its
+middle beside the road (Ian, 2026-12-03; `WakeRoad`, `WakeRuins`).
+
 **Einhar's Tally** (`exile_core:einhar_tally`, a journal, Act 0) is his own book in the order's voice: the round, the
 oaks for frames not yet cast, the colliers leaving, and the last page about the near cant.
+
+## Leaving it
+
+Ian, 2026-12-03: "When a player leaves the Grove of Einhar for the first time, they should get a cutscene as they step
+into a new world with some sort of reflection on a beginning". The first time a player walks out past the 64 blocks,
+`PlaceDiscovery` plays the place's `leaving` scene (`privileged.json`), `exile_frontier:grove_leaving`, as soon as it is
+safe (`Scenes.playWhenSafe`: on the ground, nothing hunting, under the sky). Anchored on the player, looking away from
+the Foundry: the camera rises from over their shoulder and draws back until the land ahead opens under it, the order's
+bell sounds once, and two lines stand in the letterbox:
+
+- "Every wood begins with one tree." (under it: "Beyond the Grove of Einhar")
+- "Somebody has to plant it." (under it: "Einhar's Tally", whose first page ends on it)
+
+Then it comes down behind them and hands back, 12.5 s in all, skippable, never again for that player. It is the one
+scene with words beyond a name ([score-and-scenes.md](score-and-scenes.md) § rules), because Ian asked for a
+reflection.
 
 ## Lore: the plain words and the old speech
 

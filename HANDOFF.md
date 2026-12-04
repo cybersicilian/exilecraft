@@ -64,6 +64,14 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2026-12-03: **Leaving the Grove of Einhar plays a scene; the Wake Road climbs on cart ramps; the geode is sunk** (Ian;
+[grove-of-einhar.md](docs/grove-of-einhar.md) § Leaving it, DESIGN-CALLS § Grove 9 and § Wake Road 1, 3). The first
+time a player walks out of the Grove, `PlaceDiscovery` plays `exile_frontier:grove_leaving` when safe (a privileged
+place's new `leaving` field): a rise over the land ahead with two letterbox lines, the one scene allowed words beyond a
+name. The road is level between gradients and every gradient is an Exile Ramps ramp, four rows to a block
+(`CartWay.ramped`, a cut-and-fill fit; Frontier now requires Exile Ramps). The geode sits half in the ground. Solver
+and `PrivilegedTest` pass; Frontier's compile is noted in the commit; nothing seen in a client yet (#1897).
+
 2026-12-03: **Buckets measure their fluid** ([#2110](https://github.com/cybersicilian/exilecraft/issues/2110); DESIGN-CALLS § Buckets measure; type-checked in a core compile that failed only on other sessions' crafting files, GameTests written not run, not seen in a client). A part-full bucket carries `exile_core:measure` (mB); Exile Core's `measure` package makes every bucket kind (iron, milk, Ceramics' clay, Meadow's wooden) a measuring fluid handler, so a full bucket into a cauldron two thirds full comes back at 667 mB and tops up again. A part bucket places no source, fills no whole-bucket recipe, catches no mob, burns for its share; dipping it in a source fills it. Slot bar and gauge tooltip. Vessels in parts of a bucket use `Measures.pourParts`/`drawParts` (cauldron: `alchemy/CauldronBuckets`).
 
 2026-12-03: **Watching an artisan teaches** ([docs/station-work.md](docs/station-work.md) § Watching teaches; DESIGN-CALLS § Watching teaches; unit-tested, not seen in a client). Every stroke a non-player worker lands at a station (`StationWork` → `work/Watchers`) pays each player within 8 blocks who is looking at it, can see the worker and isn't idle: XP in the station's craft by the artisan's level (from 5 levels above the watcher, scaling with the gap to 30), sharpened up to double by Observation, plus Observation XP (its second source, [#2143](https://github.com/cybersicilian/exilecraft/issues/2143)); one artisan pays less through the day. Hired townsfolk already act the steps out (`StationHand`); unhired artisans at their own trade's station are [#2155](https://github.com/cybersicilian/exilecraft/issues/2155). **Paid lessons** (Ian: skilled NPCs teach for a price): a townsperson 5+ levels above you in their trade sells a lesson in their talk box (`world/TownLessons`, rule `work/Lessons`), 25-75 XP for 2 copper a level of theirs, into their purse, one a teacher a day.
