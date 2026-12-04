@@ -117,6 +117,32 @@ public final class CartWay {
         return way;
     }
 
+    /**
+     * The cell nearest {@code want}, no more than {@code shift} away (the nearer side first, earlier cells on a tie),
+     * where the way lies level from {@code reach} cells before it to {@code reach} after, all inside the way, and
+     * {@code ok} accepts it; -1 if there is none. It seats what stands beside a way (a ruin's pad, a gate) where the
+     * way already runs level, rather than holding the way level where the thing was meant to go.
+     */
+    public static int nearestLevel(Cell[] way, int want, int shift, int reach, java.util.function.IntPredicate ok) {
+        for (int d = 0; d <= shift; d++) {
+            for (int k : d == 0 ? new int[] {want} : new int[] {want - d, want + d}) {
+                if (k - reach >= 0 && k + reach < way.length && level(way, k - reach, k + reach) && ok.test(k)) {
+                    return k;
+                }
+            }
+        }
+        return -1;
+    }
+
+    private static boolean level(Cell[] way, int from, int to) {
+        for (int k = from; k <= to; k++) {
+            if (way[k].ramp()) {
+                return false;
+            }
+        }
+        return true; // cells with no ramp between them share a floor
+    }
+
     private static boolean covers(boolean[] level, int k, int run) {
         if (level == null) {
             return false;

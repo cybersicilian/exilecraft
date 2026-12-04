@@ -42,8 +42,15 @@ final class WakeRuins {
         }
     }
 
-    /** The rows the four ruins' middles stand on, counted from the road's first row; the road is level there. */
+    /**
+     * The rows the four ruins' middles are meant for, counted from the road's first row. The road is laid first, to
+     * the land, and each ruin then takes the row nearest its own where the road runs level ({@link WakeRoad}).
+     */
     static final int[] MIDDLES = {18, 27, 37, 45};
+    /** Which side of the road each site stands on (+1 east), alternating. */
+    static final int[] SIDES = {-1, 1, -1, 1};
+    /** How many rows each site's pad runs either way from its middle; the second is the geode's. */
+    static final int[] HALVES = {3, 5, 3, 3};
     /** The farthest any pad reaches from the road's middle. */
     static final int OUT = WakeRoad.VERGE + Kind.GEODE.out;
     private static final double GEODE_R = 5.5;
@@ -69,8 +76,11 @@ final class WakeRuins {
     private WakeRuins() {
     }
 
-    /** The sites along the road, alternating sides, given the road's full-block level at each row. */
-    static List<Site> sites(FoundryBuilder b, IntUnaryOperator base) {
+    /**
+     * The sites along the road, alternating sides, their middles at the given rows (counted from the road's first),
+     * given the road's full-block level at each row.
+     */
+    static List<Site> sites(FoundryBuilder b, int[] middles, IntUnaryOperator base) {
         Kind[] pool = {Kind.WAYSTATION, Kind.CART_SHED, Kind.SHRINE, Kind.COLONNADE};
         for (int i = pool.length - 1; i > 0; i--) {
             int j = b.roll(i, 0, 1843, i + 1);
@@ -78,13 +88,13 @@ final class WakeRuins {
             pool[i] = pool[j];
             pool[j] = t;
         }
-        int s = WakeRoad.START;
-        return List.of(site(pool[0], -1, s + MIDDLES[0], 3, base), site(Kind.GEODE, 1, s + MIDDLES[1], 5, base),
-                site(pool[1], -1, s + MIDDLES[2], 3, base), site(pool[2], 1, s + MIDDLES[3], 3, base));
-    }
-
-    private static Site site(Kind kind, int side, int zc, int half, IntUnaryOperator base) {
-        return new Site(kind, side, zc, half, base.applyAsInt(zc));
+        Kind[] kinds = {pool[0], Kind.GEODE, pool[1], pool[2]};
+        Site[] sites = new Site[kinds.length];
+        for (int i = 0; i < kinds.length; i++) {
+            int zc = WakeRoad.START + middles[i];
+            sites[i] = new Site(kinds[i], SIDES[i], zc, HALVES[i], base.applyAsInt(zc));
+        }
+        return List.of(sites);
     }
 
     static void build(FoundryBuilder b, Site s) {

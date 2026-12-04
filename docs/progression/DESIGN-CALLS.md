@@ -6038,7 +6038,11 @@ defaults:
    stairs)"): the road is level between gradients and every gradient is an Exile Ramps cart ramp, four rows to a
    block, across the paving in the order's cobble stairs (`CartWay.ramped`, which picks the levels nearest the land,
    cut and fill alike). No ramp lies on the arch's row or beside a ruin's middle, so the pads stay level with it.
-   Frontier now requires Exile Ramps.*
+   Frontier now requires Exile Ramps.* *Changed 2026-12-04 (Ian: "The ramp from the sunken foundry should match up
+   with the terrain; so it's not absurdly low"): holding the road level at each ruin's fixed rows left room for only
+   seven ramps in fifty rows, so on rising land it ran far below it. The road is laid to the land first, with only the
+   arch's row held level (up to twelve ramps), and each ruin then moves up to six rows to the nearest place the road
+   already runs level (`CartWay.nearestLevel`); only a ruin that finds none holds the road level at its own rows.*
 2. **Ruins stand beside the road, never on it**, on pads level with it and open to it: four, dealt by the world's seed
    from a waystation, a cart shed, a wayside shrine and a colonnade, with an arch over the road. They are dressing:
    one barrel each in the waystation and the shed, no loot tables, no work stations (the Wake Hall hands out no step

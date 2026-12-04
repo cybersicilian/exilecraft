@@ -32,6 +32,7 @@ final class WakeRoad {
     static final int VERGE = 2; // half-width with its verges
     static final int ARCH = START + 12; // the row the arch spans, past the Wake Grove's trees
     private static final int REACH = 6; // how far the earthworks beside it run
+    private static final int SHIFT = 6; // how far a ruin may move along the road to stand where it is level
 
     private final FoundryBuilder b;
     private final ServerLevel level;
@@ -60,15 +61,7 @@ final class WakeRoad {
             Arrays.sort(row);
             land[k] = row[VERGE]; // the median column's floor
         }
-        boolean[] flat = new boolean[LENGTH]; // rows no ramp may cover: the arch's, and each ruin's middle and either side
-        flat[ARCH - START] = true;
-        for (int mid : WakeRuins.MIDDLES) {
-            for (int k = mid - 1; k <= mid + 1; k++) {
-                flat[k] = true;
-            }
-        }
-        way = CartWay.ramped(land, floor, RampBlock.LENGTH, flat);
-        sites = WakeRuins.sites(b, this::base);
+        sites = WakeRuins.sites(b, seat(land), this::base);
         for (int z = START; z <= END; z++) {
             for (int x = -VERGE; x <= VERGE; x++) {
                 road(x, z);
@@ -90,6 +83,64 @@ final class WakeRoad {
             WakeRuins.build(b, s);
         }
         WakeRuins.arch(b, ARCH, base(ARCH));
+    }
+
+    /**
+     * Lays the way to the land and seats the ruins on it (Ian, 2026-12-04: "should match up with the terrain; so it's
+     * not absurdly low"). Holding the road level at every ruin's own rows left it room for only seven ramps in its
+     * fifty rows, so on rising land it sank far under it. Now only the arch's row is held level; each ruin takes the
+     * row nearest its own, within {@link #SHIFT}, where the road already runs level a row either way, clear of the
+     * arch's piers and of the pad before it on its side. A ruin that finds none is held level at its own rows, and the
+     * way is laid again. Returns the ruins' middles, counted from the road's first row.
+     */
+    private int[] seat(int[] land) {
+        int n = WakeRuins.MIDDLES.length;
+        boolean[] flat = new boolean[LENGTH]; // rows no ramp may cover
+        flat[ARCH - START] = true;
+        boolean[] held = new boolean[n];
+        int[] mid = new int[n];
+        while (true) {
+            way = CartWay.ramped(land, floor, RampBlock.LENGTH, flat);
+            int missing = -1;
+            for (int i = 0; i < n; i++) {
+                if (!held[i]) {
+                    mid[i] = -1;
+                }
+            }
+            for (int i = 0; i < n && missing < 0; i++) {
+                if (held[i]) {
+                    continue;
+                }
+                int r = i;
+                mid[i] = CartWay.nearestLevel(way, WakeRuins.MIDDLES[i], SHIFT, 1, k -> clear(r, k, mid));
+                if (mid[i] < 0) {
+                    missing = i;
+                }
+            }
+            if (missing < 0) {
+                return mid;
+            }
+            held[missing] = true;
+            mid[missing] = WakeRuins.MIDDLES[missing];
+            for (int k = mid[missing] - 1; k <= mid[missing] + 1; k++) {
+                flat[k] = true;
+            }
+        }
+    }
+
+    /** Whether ruin i's pad may stand at row k: off the arch's row, inside the road, clear of the pads on its side. */
+    private static boolean clear(int i, int k, int[] mid) {
+        int half = WakeRuins.HALVES[i];
+        if (Math.abs(k - (ARCH - START)) <= half || k - half < 0 || k + half >= LENGTH) {
+            return false;
+        }
+        for (int j = 0; j < mid.length; j++) {
+            if (j != i && mid[j] >= 0 && WakeRuins.SIDES[j] == WakeRuins.SIDES[i]
+                    && Math.abs(k - mid[j]) <= half + WakeRuins.HALVES[j]) {
+                return false;
+            }
+        }
+        return true;
     }
 
     private CartWay.Cell cell(int z) {

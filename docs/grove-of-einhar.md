@@ -102,7 +102,8 @@ hall), so its last ruin and the road's end stand in the wild. A piece whose site
 | **The name stone** | East verge, at the arch | A mossy standing stone with a sign: "Grove of Einhar" | Names the place in the world |
 
 The Wake Road through it climbs and falls only on cart ramps, four rows to a block, and its spent geode is sunk to its
-middle beside the road (Ian, 2026-12-03; `WakeRoad`, `WakeRuins`).
+middle beside the road (Ian, 2026-12-03; `WakeRoad`, `WakeRuins`). The road follows the land as closely as the ramps
+allow, and its ruins move along it to where it runs level, so it is not sunk in a cutting below the land (2026-12-04).
 
 **Einhar's Tally** (`exile_core:einhar_tally`, a journal, Act 0) is his own book in the order's voice: the round, the
 oaks for frames not yet cast, the colliers leaving, and the last page about the near cant.

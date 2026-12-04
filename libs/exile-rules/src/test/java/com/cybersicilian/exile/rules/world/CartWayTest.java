@@ -103,6 +103,33 @@ class CartWayTest {
     }
 
     @Test
+    void freeOfLevelRowsALongSlopeClimbsARampEveryFourCells() {
+        int[] land = new int[48];
+        for (int k = 0; k < land.length; k++) {
+            land[k] = k / 3; // 16 blocks over 48 cells, steeper than the ramps
+        }
+        CartWay.Cell[] way = CartWay.ramped(land, 0, 4, null);
+        assertRamped(way, 0, 4);
+        CartWay.Cell last = way[way.length - 1];
+        assertEquals(12, last.floor() + Math.max(last.climb(), 0), "twelve ramps, back to back");
+    }
+
+    @Test
+    void whatStandsBesideTheWayIsSeatedWhereItIsLevel() {
+        int[] land = new int[30];
+        Arrays.fill(land, 15, 30, 1);
+        CartWay.Cell[] way = CartWay.ramped(land, 0, 4, null);
+        int foot = indexOf(way, 1);
+        int k = CartWay.nearestLevel(way, foot + 1, 8, 1, x -> true);
+        assertTrue(k >= 0, "a level seat near the ramp");
+        for (int c = k - 1; c <= k + 1; c++) {
+            assertFalse(way[c].ramp(), "level at " + c);
+        }
+        assertTrue(Math.abs(k - (foot + 1)) <= 4, "the nearest one: " + k);
+        assertEquals(-1, CartWay.nearestLevel(way, 10, 8, 1, x -> false), "none it may take");
+    }
+
+    @Test
     void aRunUnderOneIsRefused() {
         assertThrows(IllegalArgumentException.class, () -> CartWay.ramped(new int[3], 0, 0, null));
     }
