@@ -37,13 +37,14 @@ import net.neoforged.neoforge.common.NeoForge;
  *
  * <pre>
  *      ϟ ━━━━                        ━━━━ ◍     secondary readings, while they matter
- *      ███████████████████  ◆  ███████████      health and mana
- *      ━━━━━━━━━━━━━━━━━━━     ━━━━━━━━━━━      stamina and calories
+ *      ♥ ██████████████████  ◆  ██████████ ◆    health and mana
+ *      ϟ ━━━━━━━━━━━━━━━━━━     ━━━━━━━━━━ ●    stamina and calories
  *  ☺ ┌─┐┌──────────── hotbar ────────────┐ ▣▣   the body when it's hurt; gear when it's failing
  * </pre>
  *
  * The four vitals ({@link #vital}) always show, at fixed places: health and mana the tall bars, stamina and calories
- * thin lines under them, mirrored about a small diamond that turns red while a level-up draft waits. Everything else
+ * thin lines under them, mirrored about a small diamond that turns red while a level-up draft waits; each names
+ * itself with its glyph at the outer end, in a column with the secondary rows'. Everything else
  * shows only while it matters: thin rows ({@link #gauge}), the limb figure and sickness drops, worn gear that is nearly
  * spent ({@link HudStrip}). Readings ease toward their values. How finely the vitals read is Self Awareness's
  * ({@link Fidelity}, docs/progression/skills-niche-12.md): quarters untrained, exact from 70, and at 99 a faint mark
@@ -239,7 +240,7 @@ public final class HudPlate {
             List<Row> rows = rows(p, now, side);
             for (int i = 0; i < rows.size(); i++) row(g, rows.get(i), i, left, w, h, dt, now);
         }
-        middle(g, w / 2, CrownLayout.bigY(h) + 4, now);
+        middle(g, w / 2, (CrownLayout.bigY(h) + CrownLayout.thinY(h) + CrownLayout.THIN_H) / 2, now);
         SkillRows.render(g, w, h, now);
         body(g, p, CrownLayout.figureX(w), h - CrownLayout.FIG_H - 2, now);
         HudStrip.render(g, HudStrip.read(p, delta.getGameTimeDeltaPartialTick(true)), CrownLayout.badgesX(w), h - 2);
@@ -248,26 +249,44 @@ public final class HudPlate {
         leftWing = new Bounds(at[0], at[1], at[2]);
     }
 
-    /** One vital's bar: tall, or the thin line under it. A low one is ringed, so it doesn't rest on its colour. */
+    /** The glyph each vital last showed, so a bar with nothing to read still says what it is. */
+    static final Map<ResourceLocation, HudGlyph> VITAL_GLYPHS = new HashMap<>();
+
+    /**
+     * One vital's bar, tall or the thin line under it, with its glyph at the outer end (Ian, 2026-12-04: "small icons
+     * indicating what each bar is"). A low one is ringed, so it doesn't rest on its colour.
+     */
     static void vital(GuiGraphics g, Row row, boolean big, boolean left, int w, int h, float dt, long now) {
-        int x = CrownLayout.barX(w, left), y = big ? CrownLayout.bigY(h) : CrownLayout.thinY(h);
-        int tall = big ? CrownLayout.BIG_H : CrownLayout.THIN_H;
+        int x = CrownLayout.vitalX(w, left), y = big ? CrownLayout.bigY(h) : CrownLayout.thinY(h);
+        int tall = big ? CrownLayout.BIG_H : CrownLayout.THIN_H, bw = CrownLayout.VITAL_W;
+        int gx = CrownLayout.rowGlyphX(w, left), gy = CrownLayout.vitalGlyphY(h, big);
         HudGauge.Reading r = row.reading;
         if (r == null) {
-            DuskArt.bar(g, x, y, CrownLayout.BAR_W, tall, 0f, 0, !left);
+            DuskArt.bar(g, x, y, bw, tall, 0f, 0, !left);
+            HudGlyph last = VITAL_GLYPHS.get(row.id);
+            if (last != null) glyph(g, gx, gy, last, DuskArt.argb(Dusk.TEXT, 90));
             return;
         }
-        x += shake(r, now);
+        VITAL_GLYPHS.put(row.id, r.glyph());
+        int dx = shake(r, now);
+        x += dx;
         int sense = Senses.selfAwareness();
         float shown = ease(row.id, Fidelity.felt(r.fraction(), sense), dt), breath = r.low() ? pulse(now, 900) : 0f;
-        DuskArt.bar(g, x, y, CrownLayout.BAR_W, tall, shown, Bezel.mix(r.colour(), 0xFFE0C8, breath * 0.45f), !left);
-        if (r.low()) DuskArt.box(g, x - 1, y - 1, CrownLayout.BAR_W + 2, tall + 2, DuskArt.argb(Dusk.GILT_HI, Math.round(90 + 130 * breath)));
+        inked(g, gx + dx, gy, r, breath);
+        DuskArt.bar(g, x, y, bw, tall, shown, Bezel.mix(r.colour(), 0xFFE0C8, breath * 0.45f), !left);
+        if (r.low()) DuskArt.box(g, x - 1, y - 1, bw + 2, tall + 2, DuskArt.argb(Dusk.GILT_HI, Math.round(90 + 130 * breath)));
         float ahead = Fidelity.ahead(r.fraction(), trend(row.id, r.fraction(), now));
         if (Fidelity.foresees(sense) && !Float.isNaN(ahead)) {
-            int n = Math.round(CrownLayout.BAR_W * ahead), mx = left ? x + n : x + CrownLayout.BAR_W - n;
-            mx = Mth.clamp(mx, x, x + CrownLayout.BAR_W - 1);
+            int n = Math.round(bw * ahead), mx = left ? x + n : x + bw - n;
+            mx = Mth.clamp(mx, x, x + bw - 1);
             g.fill(mx, y - 1, mx + 1, y + tall + 1, DuskArt.argb(Dusk.GILT_HI, 150));
         }
+    }
+
+    /** A reading's glyph in its bar's colour softened toward the text, shadowed, brightening with a low one's breath. */
+    static void inked(GuiGraphics g, int x, int y, HudGauge.Reading r, float breath) {
+        glyph(g, x + 1, y + 1, r.glyph(), DuskArt.argb(Dusk.EDGE, 170));
+        glyph(g, x, y, r.glyph(), Bezel.mix(Bezel.mix(r.colour(), Dusk.TEXT, 0.35f), 0xFFFFFF, breath * 0.5f));
     }
 
     /** How fast a vital's true value moves, per millisecond, smoothed over a few readings a second. */
@@ -302,10 +321,8 @@ public final class HudPlate {
         HudGauge.Reading r = row.reading;
         int y = CrownLayout.rowY(h, i), dx = shake(r, now);
         float breath = r.low() ? pulse(now, 900) : 0f;
-        int ink = Bezel.mix(Bezel.mix(r.colour(), Dusk.TEXT, 0.35f), 0xFFFFFF, breath * 0.5f);
-        int gx = CrownLayout.rowGlyphX(w, left) + dx, lx = CrownLayout.rowLineX(w, left) + dx;
-        glyph(g, gx + 1, y + 1, r.glyph(), DuskArt.argb(Dusk.EDGE, 170));
-        glyph(g, gx, y, r.glyph(), ink);
+        int lx = CrownLayout.rowLineX(w, left) + dx;
+        inked(g, CrownLayout.rowGlyphX(w, left) + dx, y, r, breath);
         DuskArt.bar(g, lx, y + 2, CrownLayout.ROW_W, 2, ease(row.id, r.fraction(), dt), Bezel.mix(r.colour(), 0xFFE0C8, breath * 0.45f), !left);
         if (r.signal() == HudGauge.Signal.READY) {
             DuskArt.diamond(g, left ? lx + CrownLayout.ROW_W + 2 : lx - 3, y + 2, 1, DuskArt.argb(Dusk.GILT_HI, Math.round(140 + 115 * pulse(now, 700))));

@@ -8,8 +8,13 @@ final class CrownLayout {
     /** A half of the crown: its bar's width, and how far its inner end stands from the middle. */
     static final int BAR_W = 85, INNER = 6, OUTER = INNER + BAR_W;
     static final int BIG_H = 5, THIN_H = 2;
-    /** The big bar's and the thin line's tops, up from the bottom of the window. */
-    static final int BIG_UP = 33, THIN_UP = 26;
+    /** The big bar's and the thin line's tops, up from the bottom of the window; a clear row between their glyphs. */
+    static final int BIG_UP = 34, THIN_UP = 26;
+    /**
+     * A vital's bar: the half less its glyph at the outer end, so the vitals' glyphs stand in one column with the
+     * secondary rows' ({@link #rowGlyphX}).
+     */
+    static final int GLYPH_ROOM = HudGlyph.SIZE + 2, VITAL_W = BAR_W - GLYPH_ROOM;
     /** A secondary row: a glyph and a short line, stacked upward. */
     static final int ROW_H = 7, ROW_W = 38, ROW_INNER = OUTER - 7 - ROW_W, ROWS_UP = 42;
     /** The off-hand slot and the attack indicator reach this far out from the hotbar's middle. */
@@ -22,6 +27,14 @@ final class CrownLayout {
 
     /** The left x of a bar {@code w} wide on {@code side}, its outer end level with the others'. */
     static int barX(int guiW, boolean left) { return left ? guiW / 2 - OUTER : guiW / 2 + INNER; }
+
+    /** A vital bar's left x on its half, inside its glyph. */
+    static int vitalX(int guiW, boolean left) { return left ? guiW / 2 - OUTER + GLYPH_ROOM : guiW / 2 + INNER; }
+
+    /** A vital's glyph top, centred on its bar ({@code big}: the tall one, else the thin line). */
+    static int vitalGlyphY(int guiH, boolean big) {
+        return big ? bigY(guiH) + (BIG_H - HudGlyph.SIZE) / 2 : thinY(guiH) + (THIN_H - HudGlyph.SIZE) / 2;
+    }
 
     static int bigY(int guiH) { return guiH - BIG_UP; }
 
