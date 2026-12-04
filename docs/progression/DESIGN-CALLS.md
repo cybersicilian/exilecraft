@@ -7333,3 +7333,22 @@ factory's own instrument, Ian answered "Fold into atlas" (#2105). What it did, a
   New tags are not made any more; the atlas's banners and landmarks are its pins.
 - **Spidertron orders:** right-click on the atlas with a connected remote in hand; Shift adds a stop.
 - **Trains:** nothing to fold; MineTorio's trains are cut (Create's run the rails).
+
+## Seasons for players and towns (2026-12-04)
+
+Ian: "If seasonal gameplay is going to be part of the game, then we need ways to mitigate and support it both from the
+player but from the simulative NPC layer too." The design is [docs/seasons.md](../seasons.md). Asked as cards the same
+day:
+
+1. **Lean months: famine can kill.** Hunger lowers mood, the unfed leave, a famine is reported to the realm, and a long
+   famine kills the starving, elders first; specialists eat first, a player's spouse eats from the player's house
+   (#2239).
+2. **War season: soft.** Spring musters, levies go home for the harvest, winter campaigns allowed at a cost in men and
+   stores (#2240).
+3. **Winter cold for players: keep it to storms.** No body-temperature system; winter presses through food, migrants
+   and blizzards.
+
+Made by default: monthly yields average 1, so a year's output is unchanged and only its timing moves (#2237); yield
+sits on the commodity and applies to production from the land; one preserved good, `stores`, and one preserver trade
+(#2238); the same season-scaled spoilage for players' rooms and towns (#84, #2207); no granary cap at first; no new
+player block.
