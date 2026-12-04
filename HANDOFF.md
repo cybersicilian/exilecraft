@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2026-12-04: **Knapping forgives as whittling does** (Ian: "Knapping should be as forgiving as whittling"; d7e0f50b, rule-tested and compiled, not seen in a client). A strike into the head nicks it, the third nick breaks the stone, and the head is graded by its nicks like a whittled part ("Plain, knapped by ..."); [DESIGN-CALLS](docs/progression/DESIGN-CALLS.md) § Knapping forgives. The untracked `KnapStrikeGameTest` (#2147, another session's) still expects the old one-strike ruin; its owner was told.
+
 2026-12-04: **Perks open at skill level 5** (Ian: "We do need probably skill perks starting at level 5 for a given skill"). Every branch's first perk moved from 15 to 5 (231 nodes in `exile/skills/*.json`; `BRANCH_LEVELS`, `NODE_LEVELS` and `LEVELS` in `tools/skills/gen_skills*.py` agree); the later tiers stay 30, 50, 70, 90. Head-start skills (backgrounds, origins) start at 5, so their first perks can be dealt from the first level-up. Data only; not booted.
 
 2026-12-04: **The recipe board, polished** (Ian, of the Cordage board: "really good UI, just needs some spit polish"; compiled, not seen in a client). Counts sit inside their card's lower right corner, pale and inked all round so they read over any picture (`BoardPainter.figure`, `WorldBoard.Look.rim`), on the slip too; cards you can't make yet hang five light levels dimmer instead of near black, so you can still tell what they are; brass corners mark the card pointed at, with a light wooden tick as it lifts (`WorldBoards.point`); the name plate's words keep clear of its tacks; the slip's arrow is a plain arrow, no longer read as a plus (`tools/gui/world_boards.py`, `world_board.png`).
