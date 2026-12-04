@@ -13,7 +13,6 @@ import com.cybersicilian.exile_frontier.client.model.TollingRingGeoModel;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.client.renderer.entity.NoopRenderer;
-import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.resources.ResourceLocation;
 import software.bernie.geckolib.model.DefaultedEntityGeoModel;
 import net.neoforged.api.distmarker.Dist;
@@ -35,16 +34,16 @@ public final class FrontierClient {
         event.registerEntityRenderer(FrontierRegistries.TOLLING_RING.get(), c -> new BossGeoRenderer<>(c, new TollingRingGeoModel(), 1.6F));
         event.registerEntityRenderer(FrontierRegistries.TOLLING_BELL.get(), c -> new BossGeoRenderer<>(c, new TollingBellGeoModel(), 0.35F));
         event.registerEntityRenderer(FrontierRegistries.FOUNDRY_KEEPER.get(), c -> new BossGeoRenderer<>(c, new FoundryKeeperGeoModel(), 1.3F));
-        event.registerEntityRenderer(FrontierRegistries.CAST_COPY.get(), c -> new ThrownItemRenderer<>(c, 1.25F, true));
+        event.registerEntityRenderer(FrontierRegistries.CAST_COPY.get(), CastCopyRenderer::new);
         event.registerEntityRenderer(FrontierRegistries.SLAG_REGENT.get(), c -> new BossGeoRenderer<>(c, new SlagRegentGeoModel(), 1.2F));
-        event.registerEntityRenderer(FrontierRegistries.MOLTEN_GLOB.get(), c -> new ThrownItemRenderer<>(c, 1.5F, true));
+        event.registerEntityRenderer(FrontierRegistries.MOLTEN_GLOB.get(), c -> new BossShotRenderer<>(c, "molten_glob"));
         event.registerEntityRenderer(FrontierRegistries.GALE_ORRERY.get(), GaleOrreryRenderer::new);
         event.registerEntityRenderer(FrontierRegistries.ORRERY_PLANET.get(), c -> new BossGeoRenderer<>(c, new OrreryPlanetGeoModel(), 0.3F));
         event.registerEntityRenderer(FrontierRegistries.LOOSE_STORM.get(), c -> new BossGeoRenderer<>(c, new LooseStormGeoModel(), 0.0F));
         event.registerEntityRenderer(FrontierRegistries.SPLINTER_MATRIARCH.get(), c -> new BossGeoRenderer<>(c, new SplinterMatriarchGeoModel(), 1.4F));
         event.registerEntityRenderer(FrontierRegistries.STRAND_PEG.get(), StrandPegRenderer::new);
-        event.registerEntityRenderer(FrontierRegistries.MATRIARCH_SHARD.get(), c -> new ThrownItemRenderer<>(c, 1.0F, true));
-        event.registerEntityRenderer(FrontierRegistries.MATRIARCH_GLOB.get(), c -> new ThrownItemRenderer<>(c, 1.0F, true));
+        event.registerEntityRenderer(FrontierRegistries.MATRIARCH_SHARD.get(), c -> new BossShotRenderer<>(c, "matriarch_shard"));
+        event.registerEntityRenderer(FrontierRegistries.MATRIARCH_GLOB.get(), c -> new BossShotRenderer<>(c, "matriarch_glob"));
         event.registerEntityRenderer(FrontierRegistries.EGG_SAC.get(), c -> new BossGeoRenderer<>(c,
                 new DefaultedEntityGeoModel<>(ResourceLocation.fromNamespaceAndPath(ExileFrontier.MOD_ID, "egg_sac")), 0.2F));
         event.registerEntityRenderer(FrontierRegistries.SPLINTERLING.get(), c -> new BossGeoRenderer<>(c, new SplinterlingGeoModel(), 0.4F));

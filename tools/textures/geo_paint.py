@@ -61,11 +61,12 @@ def size(cube: dict, k: int) -> tuple[int, int, int]:
     return int(round(w)), int(round(h)), int(round(d))
 
 
-def pack(dims: list[tuple[int, int, int]], k: int = 1) -> tuple[list[tuple[int, int]], int, int]:
-    """Shelf-pack box-UV regions (2d + 2w by d + h, in texels), tallest first, into the smallest sheet from 256 x 256
-    model pixels up (K times that in texels)."""
+def pack(dims: list[tuple[int, int, int]], k: int = 1, start: int = 256) -> tuple[list[tuple[int, int]], int, int]:
+    """Shelf-pack box-UV regions (2d + 2w by d + h, in texels), tallest first, into the smallest sheet from ``start``
+    square model pixels up (K times that in texels): 256 for a boss, less for a small model such as a projectile."""
     order = sorted(range(len(dims)), key=lambda i: (-(dims[i][2] + dims[i][1]), -dims[i][0], i))
-    for width, height in ((256 * k, 256 * k), (512 * k, 256 * k), (512 * k, 512 * k), (1024 * k, 512 * k),
+    small = [(n * k, n * k) for n in (32, 64, 128) if n >= start]
+    for width, height in (*small, (256 * k, 256 * k), (512 * k, 256 * k), (512 * k, 512 * k), (1024 * k, 512 * k),
                           (1024 * k, 1024 * k)):
         x = y = shelf = 0
         uv = [(0, 0)] * len(dims)
@@ -86,10 +87,10 @@ def pack(dims: list[tuple[int, int, int]], k: int = 1) -> tuple[list[tuple[int, 
     raise ValueError("the model's cubes don't fit a 1024 x 1024 sheet")
 
 
-def paint(geo: dict, materials: dict, k: int) -> tuple[dict, np.ndarray, np.ndarray]:
+def paint(geo: dict, materials: dict, k: int, start: int = 256) -> tuple[dict, np.ndarray, np.ndarray]:
     found, parents = cubes(geo)
     dims = [size(c, k) for _, _, c in found]
-    uv, width, height = pack(dims, k)
+    uv, width, height = pack(dims, k, start)
     desc = geo.setdefault("description", {})
     desc["texture_width"], desc["texture_height"] = width // k, height // k
     skin = Skin(width // k, height // k, k)

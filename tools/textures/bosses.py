@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the bosses' GeckoLib assets from their drafts: paint, retime to the music, and write them into the mod.
 
-    python3 tools/textures/bosses.py [--check] [--only BOSS ...]
+    python3 tools/textures/bosses.py [--check] [--only BOSS ...] [--model MODEL ...]
 
 Each boss's draft lives in ``boss_drafts/`` (ChatGPT models it from a concept sheet and a brief, both kept there:
 ``<boss>_model_prompt.txt``): ``<boss>.geo.json``, ``<boss>.animation.json`` and ``<boss>.materials.json``, and optionally
@@ -65,6 +65,12 @@ CRACKS = {
 }
 # ``--only BOSS``: write just these bosses, so one boss's session never writes another's half-done drafts.
 ONLY: list[str] = []
+# ``--model NAME``: write just these models (a boss's projectile), leaving the rest of their boss's outputs alone.
+MODELS: list[str] = []
+# boss: its own projectiles (Ian, 2026-12-03: "every boss that fires projectiles needs its own projectiles"), flown by
+# Exile Frontier's BossShot and drawn by BossShotRenderer. Each is drafted by ``<model>_rig.py`` (``shot_rig.py``),
+# painted from its boss's materials plus its own ``<model>.materials.json``, with one looping ``flight`` clip.
+SHOTS = {"slag_regent": ["molten_glob"], "splinter_matriarch": ["matriarch_glob", "matriarch_shard"]}
 
 
 def retimed(clip: dict, factor: float) -> dict:
@@ -91,10 +97,17 @@ def outputs() -> dict[str, np.ndarray | str]:
         with open(os.path.join(DRAFTS, boss + ".animation.json")) as f:
             anims = json.load(f)
 
-        for model in models:
+        for model in models + SHOTS.get(boss, []):
+            if MODELS and model not in MODELS:
+                continue
+            own = os.path.join(DRAFTS, model + ".materials.json")  # a shot's bones, added to its boss's
+            if os.path.exists(own):
+                with open(own) as f:
+                    materials = {**materials, **json.load(f)}
             with open(os.path.join(DRAFTS, model + ".geo.json")) as f:
                 source = json.load(f)
-            _, base, glow = paint(source["minecraft:geometry"][0], materials, 2)
+            shot = model in SHOTS.get(boss, [])
+            _, base, glow = paint(source["minecraft:geometry"][0], materials, 2, 32 if shot else 256)
             separate(source["minecraft:geometry"][0])  # flush faces at joints stand apart, so they don't flicker
             out[os.path.join(ASSETS, "geo", "entity", model + ".geo.json")] = text(source)
             out[os.path.join(ASSETS, "textures", "entity", model + ".png")] = base
@@ -129,6 +142,10 @@ if __name__ == "__main__":
     while "--only" in sys.argv:
         at = sys.argv.index("--only")
         ONLY.append(sys.argv[at + 1])
+        del sys.argv[at:at + 2]
+    while "--model" in sys.argv:
+        at = sys.argv.index("--model")
+        MODELS.append(sys.argv[at + 1])
         del sys.argv[at:at + 2]
     for sub in ("geo", "animations", "textures"):
         os.makedirs(os.path.join(ASSETS, sub, "entity"), exist_ok=True)
