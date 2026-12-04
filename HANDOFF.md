@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-04 12:35 MST, by local-agent-mode-eng-journal: Ledger Body page plates follow the species (20583f30, f011b45f). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-04 12:40 MST, by local-agent-mode-eng-journal: Sticks (504dc8a9, compiled, not seen in a client): a sneak-use with a stick or bone on a block's top lays it to whittle or carve with no knife in the other hand (Tinkers KnapEvents); a plain use plants a stockpile post… Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -238,11 +238,9 @@ Older backlog (8 GB and performance, Lantern, pruning, Wake Hall, factory and po
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-04 12:40 MST** · local-agent-mode-eng-journal · `h-752a31` — Sticks (504dc8a9, compiled, not seen in a client): a sneak-use with a stick or bone on a block's top lays it to whittle or carve with no knife in the other hand (Tinkers KnapEvents); a plain use plants a stockpile post once the clicked block has had its say (… **Next:** Ian tries it in game: sneak-use a stick on the ground with no knife (it lies flat), plain use a stick (a post stands), plain use a stick on a chest (it opens).
 - **2026-12-04 12:35 MST** · local-agent-mode-eng-journal · `h-2d083a` — Ledger Body page plates follow the species (20583f30, f011b45f). **Next:** Ian to look at Ledger > Body as a few species (a new one like Ursan, and Torfolk) in a client.
 - **2026-12-04 12:29 MST** · local-agent-mode-eng-journal · `h-41a5ef` — Knapping forgives as whittling does (d7e0f50b): a strike into the head nicks it instead of ruining the stone; the third nick breaks it (KnapGrid.BREAK_AT = CarveGrid.SPLIT_AT); the finished head is graded by CarveGrid.grade (clean Superior, 1 nick Plain, 2 Ro… **Next:** The untracked KnapStrikeGameTest (#2147, session "Map of diegetic systems and their links") still asserts one inside strike ruins the stone; its owner was messaged: strike KnapGrid.BREAK_AT kept chip…
-- **2026-12-04 12:29 MST** · local-agent-mode-eng-journal · `h-ef0fa1` — Each HUD vital bar (health, stamina, mana, calories) now shows its 5x5 glyph at its outer end, in one column with the secondary rows' glyphs (d367c849). **Next:** Ian to look in a client; if the 5x5 glyphs read too small at his GUI scale, the next step is 7x7 marks or sprites drawn per docs/sprite-style.md.
-- **2026-12-04 12:28 MST** · local-agent-mode-eng-journal · `h-9b3862` — Recipe board polish (70216348): counts sit inside each card's lower-right corner, pale and outlined in ink so they read over any picture (BoardPainter.figure, WorldBoard.Look.rim), slip counts too. **Next:** Ian looks at a crafting stump's card rack in a client: counts readable over dark items, dim cards still recognisable, brass corners on the pointed card, the tick not annoying when sweeping across car…
-- **2026-12-04 12:28 MST** · local-agent-mode-eng-journal · `h-c29ca9` — Every tree part in the pack shows its Systema name (item tooltip and Jade): PlantNames in libs/exile-rules resolves leaves, logs, stripped/potted forms, Dynamic Trees branches/seeds and re-skins to the tree flora.csv names, by stem; flora.csv gained the missi… **Next:** Not seen in game yet (Ian tests himself).
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
