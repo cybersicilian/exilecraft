@@ -262,6 +262,8 @@
   "exile_legends.thought.memory.courted": "Walked with %s by the river. Nice, that.",
   "exile_legends.word.courted.done": "I liked our walk.",
   "exile_legends.word.courted.heard": "Word is you've been walking out with %1$s.",
+  "exile_legends.word.rapport.done": "You spoke to me like one of my own.",
+  "exile_legends.word.rapport.heard": "Word is you and %1$s understand each other.",
   "exile_legends.word.liked_gift.done": "You remembered what I like. I won't forget that.",
   "exile_legends.word.liked_gift.heard": "Word is you were good to %1$s.",
   "exile_legends.word.work_order_done.done": "You got the town what it needed. Thank you.",

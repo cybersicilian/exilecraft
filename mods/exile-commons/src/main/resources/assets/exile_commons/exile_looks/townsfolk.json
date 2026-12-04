@@ -702,12 +702,10 @@
       "layers": [
        {
         "texture": "exile_core:textures/entity/clothes/scarf.png",
-        "slim": "exile_core:textures/entity/clothes/scarf_slim.png",
         "tint": "#b45640"
        },
        {
-        "texture": "exile_core:textures/entity/clothes/scarf_trim.png",
-        "slim": "exile_core:textures/entity/clothes/scarf_trim_slim.png"
+        "texture": "exile_core:textures/entity/clothes/scarf_trim.png"
        }
       ],
       "female": 2,
@@ -718,12 +716,10 @@
       "layers": [
        {
         "texture": "exile_core:textures/entity/clothes/scarf.png",
-        "slim": "exile_core:textures/entity/clothes/scarf_slim.png",
         "tint": "#5e7698"
        },
        {
-        "texture": "exile_core:textures/entity/clothes/scarf_trim.png",
-        "slim": "exile_core:textures/entity/clothes/scarf_trim_slim.png"
+        "texture": "exile_core:textures/entity/clothes/scarf_trim.png"
        }
       ],
       "female": 2,
@@ -734,12 +730,10 @@
       "layers": [
        {
         "texture": "exile_core:textures/entity/clothes/scarf.png",
-        "slim": "exile_core:textures/entity/clothes/scarf_slim.png",
         "tint": "#aeaea0"
        },
        {
-        "texture": "exile_core:textures/entity/clothes/scarf_trim.png",
-        "slim": "exile_core:textures/entity/clothes/scarf_trim_slim.png"
+        "texture": "exile_core:textures/entity/clothes/scarf_trim.png"
        }
       ],
       "female": 2,
@@ -1037,12 +1031,10 @@
       "layers": [
        {
         "texture": "exile_core:textures/entity/clothes/scarf.png",
-        "slim": "exile_core:textures/entity/clothes/scarf_slim.png",
         "tint": "#7a925c"
        },
        {
-        "texture": "exile_core:textures/entity/clothes/scarf_trim.png",
-        "slim": "exile_core:textures/entity/clothes/scarf_trim_slim.png"
+        "texture": "exile_core:textures/entity/clothes/scarf_trim.png"
        }
       ]
      }
