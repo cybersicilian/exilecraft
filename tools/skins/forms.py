@@ -11,10 +11,14 @@ SPECIES = ROOT / "mods/exile-core/src/main/resources/data/exile_core/exile/chara
 
 ONE = (1, 1, 1)
 HAIR = ["hair", "beard"]
+# Tails that are a whole lower body; Legless.java draws no legs under them.
+LOWER = ("coil", "mantle")
 
 
-def _form(head=ONE, body=ONE, arms=ONE, legs=ONE, bare=(), **features):
-    return {"build": {"head": head, "body": body, "arms": arms, "legs": legs}, "features": features, "bare": list(bare)}
+def _form(head=ONE, body=ONE, arms=ONE, legs=ONE, bare=(), legless=False, **features):
+    """legless: the body ends in a LOWER tail, drawn from the waist to the ground, and the game draws no legs (Legless.java)."""
+    return {"build": {"head": head, "body": body, "arms": arms, "legs": legs}, "features": features, "bare": list(bare),
+            "legless": legless}
 
 
 def _cube(n):
@@ -41,9 +45,9 @@ FORMS = {
     "aerieborn": _form(_cube(.98), (1.05, 1, 1.15), (.85, 1.05, .85), (.75, .98, .75), HAIR, ears="tufted", face="beak", hide="feathers", tail="feathers", back="wings"),
     "marshling": _form((1.25, .95, 1.15), (1.1, .9, 1.15), (.8, 1.1, .8), (.9, 1.08, .9), HAIR, face="gape", hide="spots"),
     "aurochs": _form((1.15, 1.1, 1.15), (1.3, 1.05, 1.2), (1.25, 1.05, 1.2), (1.05, .88, 1.05), horns="bull", ears="cow", face="snout", tail="cow"),
-    "coilkin": _form((.9, .95, 1.05), (.9, 1.15, .85), (.8, 1.1, .8), (.9, .87, 1), HAIR, face="muzzle", hide="diamonds", tail="serpent"),
+    "coilkin": _form((.9, .95, 1.05), (.9, 1.15, .85), (.8, 1.1, .8), (.9, .87, 1), HAIR, legless=True, face="muzzle", hide="diamonds", tail="coil"),
     "drakekin": _form((1.05, 1, 1.15), (1.15, 1, 1.15), (1.1, 1.05, 1.1), (1.1, .95, 1.1), HAIR, horns="swept", face="long_muzzle", hide="plates", tail="lizard", back="spines"),
-    "mantlefolk": _form((1.25, 1.3, 1.3), (.95, .9, .9), (.8, 1.15, .8), (.9, .9, .9), HAIR, face="tendrils", hide="suckers", back="tentacles"),
+    "mantlefolk": _form((1.25, 1.3, 1.3), (.95, .9, .9), (.8, 1.15, .8), (.9, .9, .9), HAIR, legless=True, face="tendrils", hide="suckers", back="tentacles", tail="mantle"),
     "myrmid": _form((1.1, 1.05, 1.1), (.8, .95, .8), (.7, 1.15, .7), (.7, 1.03, .7), HAIR, horns="antennae", face="mandibles", hide="bands", back="shell"),
     "barrowkin": _form(ONE, (.85, 1, .75), (.7, 1.05, .7), (.75, 1, .75), HAIR, hide="bands", back="wrappings"),
     "gravewoken": _form(ONE, (.92, .98, .85), (.8, 1.2, .8), (.85, 1, .85), ears="bat", face="fangs"),
@@ -53,7 +57,22 @@ FORMS = {
     "torfolk": _form(_cube(.82), (1.2, 1.1, 1.15), (1.2, 1.1, 1.2), (1.15, 1, 1.15), horns="antlers", hide="tufts"),
     "scentfolk": _form((1, 1, 1.1), (1, 1, 1.1), (.9, 1.05, .9), (.92, .97, 1), HAIR, ears="jackal", face="long_muzzle", tail="bushy"),
     "runehand": _form(_cube(1.2), (1.25, .98, 1.2), (1.25, .98, 1.25), (1.2, .86, 1.2), hide="runes"),
+    "shellback": _form((1.05, 1, 1.05), (1.25, .95, 1.3), (1.05, 1, 1.05), (1.1, .95, 1.1), HAIR, face="beak", hide="plates", back="shell"),
+    "sporeling": _form((1.2, 1.05, 1.2), (.9, 1, .85), (.8, 1.05, .8), (.85, 1, .85), HAIR, face="gape", hide="dapples", back="mushrooms"),
+    "floekin": _form((1.05, 1, 1.05), (1.2, 1, 1.15), (.8, 1, .8), (.85, .9, .9), HAIR, face="beak", hide="belly", tail="feathers"),
+    "capran": _form((1, 1.05, 1.1), ONE, (.9, 1.05, .9), (.9, 1, .9), ears="floppy", horns="ram", face="muzzle", hide="tufts"),
+    "ursan": _form((1.15, 1.05, 1.15), (1.3, 1.05, 1.2), (1.25, 1.05, 1.2), (1.15, .9, 1.15), ears="round", face="snout", hide="tufts"),
+    "gnawling": _form((1.05, 1, 1.1), (.85, 1, .85), (.8, 1.05, .8), (.8, 1, .8), ears="round", face="long_muzzle", tail="serpent", hide="belly"),
+    "possumkin": _form((1.05, 1, 1.1), (.9, 1, .9), (.85, 1, .85), (.85, .97, .85), ears="round", face="long_muzzle", tail="serpent", hide="mask"),
+    "ringtail": _form((1.08, 1, 1.08), (.9, 1, .9), (.85, 1, .85), (.85, .97, .85), ears="round", face="muzzle", tail="bushy", hide="mask"),
 }
+
+
+def ground(species: str) -> float:
+    """How far below the neck, in the body bone's own unscaled pixels, a species' soles are: where a legless tail meets the ground."""
+    b = FORMS[species]["build"]
+    hips = 24 - 12 * b["legs"][1]
+    return (24 - (hips - 12 * b["body"][1])) / b["body"][1]
 
 
 def forms(parts: list[dict]) -> list[dict]:
@@ -66,8 +85,13 @@ def forms(parts: list[dict]) -> list[dict]:
         for slot, part in form["features"].items():
             if (slot, part) not in worn or worn[slot, part] is not None and who not in worn[slot, part]:
                 raise SystemExit(f"forms.py: {who} can't wear {slot} {part}")
+        verbs = set(next(s for s in json.loads(SPECIES.read_text(encoding="utf-8"))["species"] if s["id"] == who)["effects"].get("verbs", []))
+        if form["legless"] != (form["features"].get("tail") in LOWER):
+            raise SystemExit(f"forms.py: {who} is legless only with a LOWER tail, and has one only if legless")
+        if form["legless"] and not {"bare_legs", "bare_feet"} <= verbs:
+            raise SystemExit(f"forms.py: {who} has no legs, so it takes no leggings or boots (bare_legs, bare_feet)")
         b = form["build"]
         tall = 12 * b["legs"][1] + 12 * b["body"][1] + 8 * b["head"][1]
         if not 30.5 <= tall <= 33:   # a human's 32, so the eyes and the hitbox fit
             raise SystemExit(f"forms.py: {who} is {tall:.1f} pixels tall")
-    return [{"species": s, **f} for s, f in FORMS.items()]
+    return [{"species": s, **{k: v for k, v in f.items() if k != "legless"}} for s, f in FORMS.items()]

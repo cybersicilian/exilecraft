@@ -25,7 +25,8 @@ import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
  * The sleeper's file (docs/characters.md, The creation sheet), laid out as a party-RPG character creator: page tabs
- * across the top (Species, Background, Traits, Look, Clothes), the page's choices on the left (the Traits page's a
+ * across the top (Species, Class, Background, Traits, Look, Clothes; the Class page is the data's backgrounds, the
+ * Background page its origins, the life before the pod), the page's choices on the left (the Traits page's a
  * {@link TraitTable} of icons), the sleeper itself in the middle
  * on its pod's plinth (drag to turn; the hovered choice written out under it), and its character sheet on the right,
  * with the name. Everything starts filled in, so Wake works from any page; Next walks the pages in order, and Roll all
@@ -36,7 +37,7 @@ final class CreationScreen extends Screen {
     private static final int MARGIN = 20, GUTTER = 10, TAB_H = 16;
 
     private enum Page {
-        SPECIES("species"), BACKGROUND("background"), TRAITS("traits"), LOOK("look"), CLOTHES("clothes");
+        SPECIES("species"), CLASS("class"), ORIGIN("background"), TRAITS("traits"), LOOK("look"), CLOTHES("clothes");
         final String key;
 
         Page(String key) { this.key = key; }
@@ -116,22 +117,38 @@ final class CreationScreen extends Screen {
         lists.clear();
         lists.add(new PaperList(Component.translatable("exile_core.creation.species"),
                 draft.view.species().stream().map(s -> new PaperList.Row(s.id(), Component.literal(s.name()), Icon.species(s.id()),
-                        s.price().isEmpty() ? List.of(Icon.verb(s.id())) : List.of(Icon.verb(s.id()), Icon.price(s.id())))).toList(),
+                        speciesMarks(s))).toList(),
                 id -> draft.species != null && draft.species.id().equals(id), id -> true, draft::species));
-        lists.add(new PaperList(Component.translatable("exile_core.creation.background"), backgroundRows(),
+        lists.add(new PaperList(Component.translatable("exile_core.creation.class"), backgroundRows(),
                 id -> draft.background != null && draft.background.id().equals(id), id -> true, draft::background)
                 .marking(draft::suits));
         lists.add(homeList());
+        lists.add(new PaperList(Component.translatable("exile_core.creation.background"), originRows(),
+                id -> draft.origin != null && draft.origin.id().equals(id), id -> true, draft::origin));
         int h = bottom - top;
         lists.get(0).place(leftX, top, leftW, h - homeHeight() - 6);
         lists.get(2).place(leftX, bottom - homeHeight(), leftW, homeHeight());
         lists.get(1).place(leftX, top, leftW, h);
+        lists.get(3).place(leftX, top, leftW, h);
         traits.place(font, leftX, top, leftW, h);
         for (ChoiceRows c : List.of(look.rows, clothes.rows)) c.place(leftX, top, leftW, h);
         turnTo(page);
     }
 
-    /** The backgrounds under their groups' headings, in table order. */
+    /** The origins, the Background page's lives before the pod, in table order. */
+    /** What a species brings, at its row's end: its verb, its price, and the armour places its body refuses. */
+    private static List<Icon> speciesMarks(CharacterNet.SpeciesLine s) {
+        List<Icon> marks = new ArrayList<>(List.of(Icon.verb(s.id())));
+        if (!s.price().isEmpty()) marks.add(Icon.price(s.id()));
+        if (!s.bare().isEmpty()) marks.add(Icon.bare(s.bare()));
+        return marks;
+    }
+
+    private List<PaperList.Row> originRows() {
+        return draft.view.origins().stream().map(o -> new PaperList.Row(o.id(), Component.literal(o.name()), Icon.origin(o.id()))).toList();
+    }
+
+    /** The backgrounds (the Class page) under their groups' headings, in table order. */
     private List<PaperList.Row> backgroundRows() {
         List<PaperList.Row> rows = new ArrayList<>();
         String group = null;
@@ -167,7 +184,8 @@ final class CreationScreen extends Screen {
     private List<PaperList> shown() {
         return switch (page) {
             case SPECIES -> List.of(lists.get(0), lists.get(2));
-            case BACKGROUND -> List.of(lists.get(1));
+            case CLASS -> List.of(lists.get(1));
+            case ORIGIN -> List.of(lists.get(3));
             case TRAITS, LOOK, CLOTHES -> List.of();
         };
     }
@@ -270,7 +288,7 @@ final class CreationScreen extends Screen {
 
     private String kind(PaperList c) {
         return switch (lists.indexOf(c)) {
-            case 0 -> "species"; case 1 -> "background"; default -> "home";
+            case 0 -> "species"; case 1 -> "background"; case 3 -> "origin"; default -> "home";
         };
     }
 
@@ -284,6 +302,7 @@ final class CreationScreen extends Screen {
             entry(f, lines);
         } else if (choices() == null) {
             if (page == Page.SPECIES && draft.species != null) lines.add(heading(draft.species.name(), draft.species.text()));
+            if (page == Page.ORIGIN && draft.origin != null) lines.add(heading(draft.origin.name(), draft.origin.text()));
             if (page == Page.TRAITS) lines.add(Component.translatable("exile_core.creation.traits_text").withStyle(s -> s.withColor(FADED)));
         }
         for (Component c : lines) {
@@ -311,6 +330,11 @@ final class CreationScreen extends Screen {
                 lines.add(Component.translatable("exile_core.creation.kit", b.kit()));
                 lines.add(SheetPanel.boon(b));
                 lines.add(Component.translatable("exile_core.creation.flaw", b.flawText()));
+            });
+            case "origin" -> draft.view.origins().stream().filter(o -> o.id().equals(id)).findFirst().ifPresent(o -> {
+                lines.add(heading(o.name(), o.text()));
+                lines.add(Component.translatable("exile_core.creation.head_start", o.headStart()));
+                lines.add(Component.translatable("exile_core.creation.keepsake", o.keepsake()));
             });
             case "home" -> draft.homes().stream().filter(hl -> hl.key().equals(id)).findFirst().ifPresent(hl -> {
                 lines.add(heading(hl.name(), SheetPanel.where(hl).getString()));

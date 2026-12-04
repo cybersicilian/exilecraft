@@ -137,6 +137,7 @@ final class SheetPanel {
             named(out, font, s.name(), GOLD, Icon.species(s.id()), "species:" + s.id(), null);
             named(out, font, s.verb(), INK, Icon.verb(s.id()), "verb:" + s.id(), null);
             if (!s.price().isEmpty()) named(out, font, s.price(), RED_INK, Icon.price(s.id()), "price:" + s.id(), null);
+            for (String slot : s.bare()) named(out, font, Component.translatable("exile_core.creation.bare." + slot).getString(), RED_INK, Icon.bare(slot), null, null);
             caption(out, font, "home");
             Optional<CharacterNet.HomeLine> home = draft.homeLine();
             if (home.isPresent()) named(out, font, home.get().name(), GOLD, homeIcon(home.get()), "home:" + home.get().key(), null);
@@ -145,10 +146,18 @@ final class SheetPanel {
         }
         if (draft.background != null) {
             var b = draft.background;
-            caption(out, font, "background");
+            caption(out, font, "class");
             named(out, font, b.name(), GOLD, Icon.background(b.id()), "background:" + b.id(), null);
             add(out, font, headStart(b), INK);
             add(out, font, Component.translatable("exile_core.creation.kit", b.kit()), INK);
+            gap(out);
+        }
+        if (draft.origin != null) {
+            var o = draft.origin;
+            caption(out, font, "background");
+            named(out, font, o.name(), GOLD, Icon.origin(o.id()), "origin:" + o.id(), null);
+            add(out, font, Component.translatable("exile_core.creation.head_start", o.headStart()), INK);
+            add(out, font, Component.translatable("exile_core.creation.keepsake", o.keepsake()), INK);
             gap(out);
         }
         traits(out, font);

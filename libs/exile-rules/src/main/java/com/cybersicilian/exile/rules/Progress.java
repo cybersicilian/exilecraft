@@ -318,6 +318,11 @@ public final class Progress {
         return true;
     }
 
+    /** An origin's head start (the sheet's Background page): its skills start at level 5, as a background's do. */
+    public void startOrigin(List<Skill> headStart) {
+        for (Skill s : headStart) startAt(s, SkillRules.HEAD_START_LEVEL);
+    }
+
     public boolean flawBoughtOff() { return flawBoughtOff; }
 
     /** Whether the flaw can be bought off now: a background with its flaw, and a whole offer to spend. */

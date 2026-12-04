@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.mixin.character;
 
 import com.cybersicilian.exile.rules.look.Build;
+import com.cybersicilian.exile_core.character.client.Legless;
 import com.cybersicilian.exile_core.character.client.SpeciesBody;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.world.entity.LivingEntity;
@@ -24,6 +25,7 @@ public abstract class SpeciesBodyMixin {
         boolean human = build.equals(Build.HUMAN);
         if (human && !exile$built) return;
         SpeciesBody.apply((PlayerModel<?>) (Object) this, build);
+        if (Legless.of(entity)) Legless.hide((PlayerModel<?>) (Object) this);
         exile$built = !human;
     }
 }

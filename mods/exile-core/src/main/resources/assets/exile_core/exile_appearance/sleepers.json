@@ -1249,6 +1249,230 @@
     "grey"
    ],
    "body": "exile_core:textures/entity/sleeper/body/ruddy_{eyes}_{sex}.png"
+  },
+  {
+   "id": "shellgreen",
+   "name": "Shellgreen",
+   "swatch": "#6a824c",
+   "light": "#9cb474",
+   "species": [
+    "shellback"
+   ],
+   "eyes": [
+    "amber",
+    "green"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/shellgreen_{eyes}_{sex}.png"
+  },
+  {
+   "id": "tortoise",
+   "name": "Tortoise",
+   "swatch": "#806844",
+   "light": "#b4986c",
+   "species": [
+    "shellback"
+   ],
+   "eyes": [
+    "amber",
+    "green"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/tortoise_{eyes}_{sex}.png"
+  },
+  {
+   "id": "cap",
+   "name": "Cap",
+   "swatch": "#b66642",
+   "light": "#de9c74",
+   "species": [
+    "sporeling"
+   ],
+   "eyes": [
+    "pale",
+    "amber"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/cap_{eyes}_{sex}.png"
+  },
+  {
+   "id": "mycel",
+   "name": "Mycel",
+   "swatch": "#b0a694",
+   "light": "#dcd6c8",
+   "species": [
+    "sporeling"
+   ],
+   "eyes": [
+    "pale",
+    "amber"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/mycel_{eyes}_{sex}.png"
+  },
+  {
+   "id": "floe",
+   "name": "Floe",
+   "swatch": "#545e6a",
+   "light": "#8a96a2",
+   "species": [
+    "floekin"
+   ],
+   "eyes": [
+    "grey",
+    "sea"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/floe_{eyes}_{sex}.png"
+  },
+  {
+   "id": "frost",
+   "name": "Frost",
+   "swatch": "#8c9aa2",
+   "light": "#c8d2d6",
+   "species": [
+    "floekin"
+   ],
+   "eyes": [
+    "grey",
+    "sea"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/frost_{eyes}_{sex}.png"
+  },
+  {
+   "id": "goat",
+   "name": "Goat",
+   "swatch": "#96866e",
+   "light": "#c8baa4",
+   "species": [
+    "capran"
+   ],
+   "eyes": [
+    "gold",
+    "amber"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/goat_{eyes}_{sex}.png"
+  },
+  {
+   "id": "chamois",
+   "name": "Chamois",
+   "swatch": "#886644",
+   "light": "#ba986e",
+   "species": [
+    "capran"
+   ],
+   "eyes": [
+    "gold",
+    "amber"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/chamois_{eyes}_{sex}.png"
+  },
+  {
+   "id": "bear",
+   "name": "Bear",
+   "swatch": "#664e38",
+   "light": "#967a5c",
+   "species": [
+    "ursan"
+   ],
+   "eyes": [
+    "brown",
+    "amber"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/bear_{eyes}_{sex}.png"
+  },
+  {
+   "id": "grizzly",
+   "name": "Grizzly",
+   "swatch": "#8a704e",
+   "light": "#bca47a",
+   "species": [
+    "ursan"
+   ],
+   "eyes": [
+    "brown",
+    "amber"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/grizzly_{eyes}_{sex}.png"
+  },
+  {
+   "id": "rat",
+   "name": "Rat",
+   "swatch": "#847c72",
+   "light": "#b8b0a4",
+   "species": [
+    "gnawling"
+   ],
+   "eyes": [
+    "red",
+    "brown"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/rat_{eyes}_{sex}.png"
+  },
+  {
+   "id": "sewer",
+   "name": "Sewer",
+   "swatch": "#6c5c48",
+   "light": "#9c8a6e",
+   "species": [
+    "gnawling"
+   ],
+   "eyes": [
+    "red",
+    "brown"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/sewer_{eyes}_{sex}.png"
+  },
+  {
+   "id": "possum",
+   "name": "Possum",
+   "swatch": "#969698",
+   "light": "#cacacc",
+   "species": [
+    "possumkin"
+   ],
+   "eyes": [
+    "brown",
+    "grey"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/possum_{eyes}_{sex}.png"
+  },
+  {
+   "id": "hedgerow",
+   "name": "Hedgerow",
+   "swatch": "#867c72",
+   "light": "#bab0a6",
+   "species": [
+    "possumkin"
+   ],
+   "eyes": [
+    "brown",
+    "grey"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/hedgerow_{eyes}_{sex}.png"
+  },
+  {
+   "id": "raccoon",
+   "name": "Raccoon",
+   "swatch": "#766e66",
+   "light": "#aaa298",
+   "species": [
+    "ringtail"
+   ],
+   "eyes": [
+    "brown",
+    "gold"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/raccoon_{eyes}_{sex}.png"
+  },
+  {
+   "id": "ringed",
+   "name": "Ringed",
+   "swatch": "#86725a",
+   "light": "#b8a688",
+   "species": [
+    "ringtail"
+   ],
+   "eyes": [
+    "brown",
+    "gold"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/ringed_{eyes}_{sex}.png"
   }
  ],
  "palettes": {
@@ -3151,7 +3375,11 @@
     "grimalkin",
     "scentfolk",
     "duskfolk",
-    "aurochs"
+    "aurochs",
+    "ursan",
+    "gnawling",
+    "possumkin",
+    "ringtail"
    ]
   },
   {
@@ -3172,7 +3400,8 @@
     "scentfolk",
     "aurochs",
     "fenhulk",
-    "torfolk"
+    "torfolk",
+    "capran"
    ]
   },
   {
@@ -3341,7 +3570,8 @@
     "aurochs",
     "fellborn",
     "torfolk",
-    "runehand"
+    "runehand",
+    "capran"
    ]
   },
   {
@@ -3725,7 +3955,9 @@
     "scentfolk",
     "drakekin",
     "kobold",
-    "coilkin"
+    "coilkin",
+    "capran",
+    "ringtail"
    ]
   },
   {
@@ -3746,7 +3978,9 @@
     "scentfolk",
     "drakekin",
     "kobold",
-    "coilkin"
+    "coilkin",
+    "gnawling",
+    "possumkin"
    ]
   },
   {
@@ -3766,7 +4000,8 @@
    "species": [
     "piglin",
     "aurochs",
-    "fenhulk"
+    "fenhulk",
+    "ursan"
    ]
   },
   {
@@ -3784,7 +4019,9 @@
     ]
    },
    "species": [
-    "aerieborn"
+    "aerieborn",
+    "shellback",
+    "floekin"
    ]
   },
   {
@@ -3819,7 +4056,8 @@
    "species": [
     "marshling",
     "deep_one",
-    "tidekin"
+    "tidekin",
+    "sporeling"
    ]
   },
   {
@@ -4493,7 +4731,8 @@
     "aurochs",
     "mantlefolk",
     "scentfolk",
-    "smokeborn"
+    "smokeborn",
+    "sporeling"
    ]
   },
   {
@@ -4556,7 +4795,9 @@
     "aerieborn",
     "duskfolk",
     "umvuthana",
-    "illager"
+    "illager",
+    "possumkin",
+    "ringtail"
    ]
   },
   {
@@ -4596,7 +4837,9 @@
     "grimalkin",
     "scentfolk",
     "fenhulk",
-    "tidekin"
+    "tidekin",
+    "floekin",
+    "gnawling"
    ]
   },
   {
@@ -4652,7 +4895,8 @@
     "wrought",
     "drakekin",
     "graven",
-    "cinderborn"
+    "cinderborn",
+    "shellback"
    ]
   },
   {
@@ -4811,7 +5055,9 @@
     "mosskin",
     "fenhulk",
     "torfolk",
-    "graven"
+    "graven",
+    "capran",
+    "ursan"
    ]
   },
   {
@@ -4967,7 +5213,8 @@
    },
    "species": [
     "scentfolk",
-    "grimalkin"
+    "grimalkin",
+    "ringtail"
    ]
   },
   {
@@ -5006,7 +5253,9 @@
    },
    "species": [
     "coilkin",
-    "drakekin"
+    "drakekin",
+    "gnawling",
+    "possumkin"
    ]
   },
   {
@@ -5103,7 +5352,8 @@
     ]
    },
    "species": [
-    "aerieborn"
+    "aerieborn",
+    "floekin"
    ]
   },
   {
@@ -5123,6 +5373,42 @@
    "species": [
     "myrmid",
     "cinderborn"
+   ]
+  },
+  {
+   "id": "coil",
+   "name": "Coil",
+   "slot": "tail",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:tail/coil",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/tail/coil.png",
+      "tint": "colour"
+     }
+    ]
+   },
+   "species": [
+    "coilkin"
+   ]
+  },
+  {
+   "id": "mantle",
+   "name": "Mantle",
+   "slot": "tail",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:tail/mantle",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/tail/mantle.png",
+      "tint": "colour"
+     }
+    ]
+   },
+   "species": [
+    "mantlefolk"
    ]
   },
   {
@@ -5229,7 +5515,8 @@
     "mosskin",
     "marshling",
     "fenhulk",
-    "barrowkin"
+    "barrowkin",
+    "sporeling"
    ]
   },
   {
@@ -5328,7 +5615,8 @@
    "species": [
     "myrmid",
     "marshling",
-    "tidekin"
+    "tidekin",
+    "shellback"
    ]
   },
   {
@@ -6675,7 +6963,7 @@
    "features": {
     "face": "muzzle",
     "hide": "diamonds",
-    "tail": "serpent"
+    "tail": "coil"
    },
    "bare": [
     "hair",
@@ -6745,7 +7033,8 @@
    "features": {
     "face": "tendrils",
     "hide": "suckers",
-    "back": "tentacles"
+    "back": "tentacles",
+    "tail": "mantle"
    },
    "bare": [
     "hair",
@@ -7033,6 +7322,267 @@
    },
    "features": {
     "hide": "runes"
+   },
+   "bare": []
+  },
+  {
+   "species": "shellback",
+   "build": {
+    "head": [
+     1.05,
+     1,
+     1.05
+    ],
+    "body": [
+     1.25,
+     0.95,
+     1.3
+    ],
+    "arms": [
+     1.05,
+     1,
+     1.05
+    ],
+    "legs": [
+     1.1,
+     0.95,
+     1.1
+    ]
+   },
+   "features": {
+    "face": "beak",
+    "hide": "plates",
+    "back": "shell"
+   },
+   "bare": [
+    "hair",
+    "beard"
+   ]
+  },
+  {
+   "species": "sporeling",
+   "build": {
+    "head": [
+     1.2,
+     1.05,
+     1.2
+    ],
+    "body": [
+     0.9,
+     1,
+     0.85
+    ],
+    "arms": [
+     0.8,
+     1.05,
+     0.8
+    ],
+    "legs": [
+     0.85,
+     1,
+     0.85
+    ]
+   },
+   "features": {
+    "face": "gape",
+    "hide": "dapples",
+    "back": "mushrooms"
+   },
+   "bare": [
+    "hair",
+    "beard"
+   ]
+  },
+  {
+   "species": "floekin",
+   "build": {
+    "head": [
+     1.05,
+     1,
+     1.05
+    ],
+    "body": [
+     1.2,
+     1,
+     1.15
+    ],
+    "arms": [
+     0.8,
+     1,
+     0.8
+    ],
+    "legs": [
+     0.85,
+     0.9,
+     0.9
+    ]
+   },
+   "features": {
+    "face": "beak",
+    "hide": "belly",
+    "tail": "feathers"
+   },
+   "bare": [
+    "hair",
+    "beard"
+   ]
+  },
+  {
+   "species": "capran",
+   "build": {
+    "head": [
+     1,
+     1.05,
+     1.1
+    ],
+    "body": [
+     1,
+     1,
+     1
+    ],
+    "arms": [
+     0.9,
+     1.05,
+     0.9
+    ],
+    "legs": [
+     0.9,
+     1,
+     0.9
+    ]
+   },
+   "features": {
+    "ears": "floppy",
+    "horns": "ram",
+    "face": "muzzle",
+    "hide": "tufts"
+   },
+   "bare": []
+  },
+  {
+   "species": "ursan",
+   "build": {
+    "head": [
+     1.15,
+     1.05,
+     1.15
+    ],
+    "body": [
+     1.3,
+     1.05,
+     1.2
+    ],
+    "arms": [
+     1.25,
+     1.05,
+     1.2
+    ],
+    "legs": [
+     1.15,
+     0.9,
+     1.15
+    ]
+   },
+   "features": {
+    "ears": "round",
+    "face": "snout",
+    "hide": "tufts"
+   },
+   "bare": []
+  },
+  {
+   "species": "gnawling",
+   "build": {
+    "head": [
+     1.05,
+     1,
+     1.1
+    ],
+    "body": [
+     0.85,
+     1,
+     0.85
+    ],
+    "arms": [
+     0.8,
+     1.05,
+     0.8
+    ],
+    "legs": [
+     0.8,
+     1,
+     0.8
+    ]
+   },
+   "features": {
+    "ears": "round",
+    "face": "long_muzzle",
+    "tail": "serpent",
+    "hide": "belly"
+   },
+   "bare": []
+  },
+  {
+   "species": "possumkin",
+   "build": {
+    "head": [
+     1.05,
+     1,
+     1.1
+    ],
+    "body": [
+     0.9,
+     1,
+     0.9
+    ],
+    "arms": [
+     0.85,
+     1,
+     0.85
+    ],
+    "legs": [
+     0.85,
+     0.97,
+     0.85
+    ]
+   },
+   "features": {
+    "ears": "round",
+    "face": "long_muzzle",
+    "tail": "serpent",
+    "hide": "mask"
+   },
+   "bare": []
+  },
+  {
+   "species": "ringtail",
+   "build": {
+    "head": [
+     1.08,
+     1,
+     1.08
+    ],
+    "body": [
+     0.9,
+     1,
+     0.9
+    ],
+    "arms": [
+     0.85,
+     1,
+     0.85
+    ],
+    "legs": [
+     0.85,
+     0.97,
+     0.85
+    ]
+   },
+   "features": {
+    "ears": "round",
+    "face": "muzzle",
+    "tail": "bushy",
+    "hide": "mask"
    },
    "bare": []
   }

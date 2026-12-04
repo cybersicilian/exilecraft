@@ -274,6 +274,31 @@ def tail_scorpion(S, s):
     _tail(S, s, ((3, 3, 0), (2, 4, 30), (2, 4, 64)), 60, 4)
 
 
+def tail_coil(S, s):
+    """A Coilkin's serpent body from the waist down: it drops to the ground, curls forward and trails off behind."""
+    from forms import ground
+    g = ground("coilkin")
+    S.cube("body", (-4, 10, -2), (8, 5, 4), seed=s, **SKIN, paint=_ribs)
+    S.cube("body", (-3.5, 14.4, -2.4), (7, round(g - 16.4), 5), seed=s + 1, **SKIN, paint=_ribs)
+    S.cube("body", (-3.5, g - 3, -5), (7, 3, 9), seed=s + 2, **SKIN)
+    S.cube("body", (-3, g - 3, 3.4), (6, 3, 6), seed=s + 3, pivot=(0, g - 1.5, 3.4), turn=(0, 14, 0), sway=4, **SKIN)
+    S.cube("body", (-2, g - 2, 8.6), (4, 2, 5), seed=s + 4, pivot=(0, g - 1, 8.6), turn=(0, 30, 0), sway=7, **SKIN)
+    S.cube("body", (-1, g - 2, 12.8), (2, 2, 4), seed=s + 5, pivot=(0, g - 1, 12.8), turn=(0, 52, 0), sway=10, **SKIN)
+
+
+def tail_mantle(S, s):
+    """A Mantlefolk's skirt of arms from the waist to the ground, the tips curled outward."""
+    from forms import ground
+    g = ground("mantlefolk")
+    first = tip = None
+    for i, (x, z, lean) in enumerate(((-3, -1, -9), (-1, -1.6, -3), (1, -1.6, 3), (3, -1, 9), (-2.2, 1.4, -6), (1.4, 1.4, 6))):
+        first = S.cube("body", (x - 1, 11, z - 1), (2, round(g - 12.5), 2), seed=s, like=first, pivot=(x, 11, z), turn=(0, 0, lean), sway=3,
+                       mat="tone", shades=(2, 3, 4), weights=(1, 4, 2))
+        out = -1 if x < 0 else 1
+        tip = S.cube("body", (x - 1 + out, g - 2, z - 1), (2, 2, 2), seed=s + 1, like=tip, sway=5,
+                     mat="tone", shades=(2, 3, 4), weights=(1, 4, 2))
+
+
 # ---------------------------------------------------------------- backs
 
 def back_wings(S, s):
@@ -348,14 +373,14 @@ DRAWN: dict[str, dict[str, Callable[[Shape, int], None]]] = {
 SPECIES: dict[str, dict[str, tuple[str, ...]]] = {
     "ears": {
         "pointed": (), "long": ("starborn", "duskfolk", "illager", "kobold", "fellborn", "endling"),
-        "cat": ("grimalkin",), "jackal": ("scentfolk", "kobold", "grimalkin"), "round": ("grimalkin", "scentfolk", "duskfolk", "aurochs"),
-        "floppy": ("scentfolk", "aurochs", "fenhulk", "torfolk"), "cow": ("aurochs", "torfolk"), "pig": ("piglin", "fenhulk"),
+        "cat": ("grimalkin",), "jackal": ("scentfolk", "kobold", "grimalkin"), "round": ("grimalkin", "scentfolk", "duskfolk", "aurochs", "ursan", "gnawling", "possumkin", "ringtail"),
+        "floppy": ("scentfolk", "aurochs", "fenhulk", "torfolk", "capran"), "cow": ("aurochs", "torfolk"), "pig": ("piglin", "fenhulk"),
         "bat": ("fellborn", "kobold", "duskfolk", "gravewoken"), "fin": ("tidekin", "deep_one", "marshling", "coilkin", "mantlefolk"),
         "tufted": ("aerieborn", "mosskin", "umvuthana"),
     },
     "horns": {
         "stubs": ("fellborn", "aurochs", "kobold", "drakekin", "cinderborn", "piglin"),
-        "bull": ("aurochs", "fellborn", "barrowkin"), "ram": ("aurochs", "fellborn", "torfolk", "runehand"),
+        "bull": ("aurochs", "fellborn", "barrowkin"), "ram": ("aurochs", "fellborn", "torfolk", "runehand", "capran"),
         "swept": ("drakekin", "fellborn", "kobold", "coilkin"), "curved": ("fellborn", "cinderborn", "gravewoken", "endling"),
         "antlers": ("mosskin", "torfolk", "duskfolk", "umvuthana"), "brow_spikes": ("drakekin", "kobold", "deep_one", "coilkin"),
         "crest": ("drakekin", "kobold", "marshling", "tidekin", "deep_one", "aerieborn", "coilkin"),
@@ -363,15 +388,16 @@ SPECIES: dict[str, dict[str, tuple[str, ...]]] = {
         "embers": ("cinderborn", "smokeborn"), "sprouts": ("mosskin", "umvuthana"),
     },
     "tail": {
-        "cat": ("grimalkin",), "bushy": ("scentfolk", "grimalkin"), "lizard": ("drakekin", "kobold", "deep_one"),
-        "serpent": ("coilkin", "drakekin"), "cow": ("aurochs",), "imp": ("fellborn", "kobold"), "pig": ("piglin",),
-        "fish": ("tidekin", "deep_one", "mantlefolk"), "feathers": ("aerieborn",), "scorpion": ("myrmid", "cinderborn"),
+        "cat": ("grimalkin",), "bushy": ("scentfolk", "grimalkin", "ringtail"), "lizard": ("drakekin", "kobold", "deep_one"),
+        "serpent": ("coilkin", "drakekin", "gnawling", "possumkin"), "cow": ("aurochs",), "imp": ("fellborn", "kobold"), "pig": ("piglin",),
+        "fish": ("tidekin", "deep_one", "mantlefolk"), "feathers": ("aerieborn", "floekin"), "scorpion": ("myrmid", "cinderborn"),
+        "coil": ("coilkin",), "mantle": ("mantlefolk",),
     },
     "back": {
         "wings": ("aerieborn", "starborn"), "bat_wings": ("drakekin", "fellborn", "duskfolk"),
         "spines": ("drakekin", "kobold", "deep_one", "coilkin", "piglin"), "fin": ("tidekin", "deep_one", "marshling", "coilkin"),
-        "mushrooms": ("mosskin", "marshling", "fenhulk", "barrowkin"), "moss": ("mosskin", "torfolk", "graven", "fenhulk", "barrowkin"),
+        "mushrooms": ("mosskin", "marshling", "fenhulk", "barrowkin", "sporeling"), "moss": ("mosskin", "torfolk", "graven", "fenhulk", "barrowkin"),
         "crystals": ("shardborn", "graven", "cinderborn"), "boiler": ("wrought",), "wrappings": ("barrowkin", "gravewoken"),
-        "shell": ("myrmid", "marshling", "tidekin"), "tentacles": ("mantlefolk", "endling"),
+        "shell": ("myrmid", "marshling", "tidekin", "shellback"), "tentacles": ("mantlefolk", "endling"),
     },
 }

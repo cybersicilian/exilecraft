@@ -2,8 +2,13 @@ package com.cybersicilian.exile_core.character.client;
 
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.PAPER_EDGE;
 
+import com.cybersicilian.exile_core.ui.client.BlockedSlot;
+import java.util.List;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.EquipmentSlot;
 
 /** A 16-pixel picture of something the creation sheet offers (docs/feedback.md, Icons before words). */
 @FunctionalInterface
@@ -25,7 +30,30 @@ interface Icon {
 
     static Icon boon(String id) { return sprite("perk/" + id); }
 
+    /** An origin, the Background page's life before the pod. */
+    static Icon origin(String id) { return sprite("origin/" + id); }
+
     static Icon flaw(String id) { return sprite("flaw/" + id); }
+
+    /** An armour place a species' body takes nothing in (an EquipmentSlot name): its outline, struck out. */
+    static Icon bare(String slot) {
+        EquipmentSlot place = EquipmentSlot.byName(slot);
+        return (g, x, y) -> BlockedSlot.struck(g, x, y, place);
+    }
+
+    /** Every armour place a body refuses at once, at half size: head and chest above, legs and feet below. */
+    static Icon bare(List<String> slots) {
+        return (g, x, y) -> {
+            for (String slot : slots) {
+                int k = List.of("head", "chest", "legs", "feet").indexOf(slot);
+                g.pose().pushPose();
+                g.pose().translate(x + (k % 2) * SIZE / 2f, y + (k / 2) * SIZE / 2f, 0);
+                g.pose().scale(0.5f, 0.5f, 1f);
+                bare(slot).draw(g, 0, 0);
+                g.pose().popPose();
+            }
+        };
+    }
 
     /** A place for a trait not taken yet: a dotted frame. */
     Icon SLOT = (g, x, y) -> {
@@ -52,6 +80,13 @@ interface Icon {
     /** One of Exile Core's GUI sprites (tools/skills/skill_icons.py draws them). */
     private static Icon sprite(String path) {
         ResourceLocation at = ResourceLocation.fromNamespaceAndPath("exile_core", path);
-        return (g, x, y) -> g.blitSprite(at, x, y, SIZE, SIZE);
+        return (g, x, y) -> {
+            // a picture not drawn yet shows the dotted slot, never the missing-texture checks
+            if (Minecraft.getInstance().getGuiSprites().getSprite(at).contents().name().equals(MissingTextureAtlasSprite.getLocation())) {
+                SLOT.draw(g, x, y);
+            } else {
+                g.blitSprite(at, x, y, SIZE, SIZE);
+            }
+        };
     }
 }

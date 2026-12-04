@@ -5342,6 +5342,24 @@ process - species / background / traits)". Calls made with defaults (design: `do
      piety (the zealots are a chorister and an ember acolyte), and species whose whole difference is a stat.
    - **Features beyond colour** (wings, horns, tails) stay on #1647; the new species wear palettes.
 
+12. **Classes, species and a background for the odd skills** (Ian, 4 Dec: "We need a new variety of classes and species
+   to accommodate the new skills, as well as a background option"; by card: a BG3-style Background page, about twelve
+   classes with two new groups, about eight species). Only 9 of the 120 odd skills had a head start before; now 54 do.
+   - **The sheet has a Class page and a Background page.** Class is the data's background (Crawl's kit, boon, flaw),
+     relabelled, not renamed: saves, `Progress.background` and the Ledger keep the id. Background is a new `Origin`
+     (`exile/characters/origins.json`): two odd skills at level 5, a keepsake, dialogue tags; no boon or flaw, so
+     trait points are untouched (lean). Options: (a) a pick-your-own-skills background; (b) BG3 page; (c) both. Applied (b).
+   - **Twelve classes**: Rogues (Burglar, Smuggler, Con artist, Highwayman), Oddballs (Stuntman, Gourmand, Layabout,
+     Ratcatcher), and one each for Warriors (Bounty hunter), Zealots (Penitent), Adventurers (Caravan guard) and
+     Tradesfolk (Beekeeper). Each boon is new; six are levers only (Cat's Feet, Wader, Hard-headed, Ward of Faith,
+     Road-hardened, Stingproof) and six have code (`OddVerbs`). Their flaws reuse the table's, which already pair off.
+   - **Eight species**: Shellback, Sporeling, Floekin, Capran, Ursan, Gnawling, Possumkin, Ringtail. Each verb is new;
+     each price reuses a lever or verb another species or flaw has (Plodding, Dries out, Bleater, Bottomless,
+     Plague-bitten, Skittish, Night creature), except Overheats. A flaw a species already pays as its price spares it.
+   - **Fifteen backgrounds**: Urchin, Convict, Gentry, Busker, Temple novice, Archivist, Veteran, Deserter, Hill-born,
+     Guild clerk, Haunted, Local hero, Courier, Deckhand, Stablehand. Their skills never overlap a class's.
+   - **Icons wait** for the sprite style's ChatGPT pass; until a sprite exists the sheet draws the dotted slot, not the
+     missing-texture checks.
 ## The Welkin's summits and life (#1608, #1672; 2026-12-01)
 
 Ian, 1 Dec: "let's flesh out the welkin some more, add some appropriate structures, etc." Calls made with defaults

@@ -6,6 +6,7 @@ import com.cybersicilian.exile_core.character.BareBody;
 import com.cybersicilian.exile_core.storage.InventoryLock;
 import com.mojang.datafixers.util.Pair;
 import java.util.function.BooleanSupplier;
+import javax.annotation.Nullable;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Inventory;
@@ -53,6 +54,12 @@ public final class BodySlots {
     }
 
     /** One of your own main slots: shown always, usable once its row is open (Tailoring's pockets). */
+    /** The armour place this slot is when its wearer's body takes nothing there (BareBody), else null: screens mark it. */
+    @Nullable
+    public static EquipmentSlot bare(Slot slot) {
+        return slot instanceof Worn w && w.equipment.isArmor() && BareBody.refuses(w.owner(), w.equipment) ? w.equipment : null;
+    }
+
     private static final class Own extends Slot {
         Own(Inventory inv, int i, int x, int y) { super(inv, i, x, y); }
 

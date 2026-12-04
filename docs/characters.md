@@ -92,20 +92,26 @@ every wake and every new character, for mods that keep per-character state.
 ## The creation sheet
 
 Laid out as a party-RPG character creator (Ian, 1 Dec 2026: "more baldur's gate 3 esque", #1704). Page tabs across
-the top, **Species, Background, Traits, Look, Clothes**; the page's choices on the left (a ruled list, or pictures); the sleeper itself in
+the top, **Species, Class, Background, Traits, Look, Clothes**; the page's choices on the left (a ruled list, or pictures); the sleeper itself in
 the middle, standing on its pod's plinth in its look and clothes and at its species' height (drag to turn it; its head follows the
 pointer), with the hovered choice written out under it; and its **character sheet** on the right, filling in as you
 choose: the name with a **Roll** button (a name from the species' people, `docs/naming.md`; a slender body draws a
-woman's name, a broad one a man's), the species' verb and price, the background's head start, kit, boon and flaw, the
+woman's name, a broad one a man's), the species' verb and price, the class's head start, kit, boon and flaw, the background's head start and keepsake, the
 boons and flaws taken and the points left. Everything starts filled in (first species, first background, its clothes, a rolled
 look and name), so **Wake** works from any page; **Next** walks the pages in order, and **Roll all** draws a whole
-sleeper at random (species, background and its clothes, traits within the budget, look and name). A player's first character is made
+sleeper at random (species, class and its clothes, background, traits within the budget, look and name). A player's first character is made
 in the pod on first login (no way back out of the sheet, unharmed while it is open); Exile Frontier's Wake Hall scene
 plays once it is done. Players from before characters skip the sheet: their old self is their first sleeper, a Human
 in their own skin.
 
-Not taken from the party RPGs (README rules): no ability scores (rule 2, verbs not numbers), no class step
-(backgrounds and skills are the class), no premade origin characters (lean; Roll all instead).
+**Class and background** (Ian, 4 Dec 2026: "a new variety of classes and species to accommodate the new skills, as well
+as a background option", by card: a Baldur's Gate 3 background page). The **Class** page is what the data calls a
+background (Crawl's: kit, head start, boon and flaw, § Backgrounds); the code and saves keep that name. The
+**Background** page is who you were before the pod, as BG3's backgrounds are: two more skills at level 5, a keepsake
+and its dialogue tags, and no boon or flaw (§ Backgrounds, The life before the pod).
+
+Not taken from the party RPGs (README rules): no ability scores (rule 2, verbs not numbers), no premade origin
+characters (lean; Roll all instead).
 
 **Where races and backgrounds come from** (Ian, 1 Dec 2026): "DCSS is a major source of inspiration for races and
 backgrounds". The screen follows BG3; the roster follows Dungeon Crawl Stone Soup: species with a few strong quirks
@@ -197,6 +203,14 @@ is told by its body, not only its colours:
 - **Features**: the parts it is born with (a Kobold's stubs, long muzzle, belly and tail). Picking the species puts them
   on and takes the last one's off (`LookKit.become`); a rolled look always has something of its own in those slots. Any of
   them can be changed or taken off on the Look page.
+- **Tails for legs** (Ian, 4 Dec 2026: "Coilkin for example should have slitheries instead of feet, no?"): the Coilkin
+  stands on a serpent's coil and the Mantlefolk on a skirt of arms, each a tail part drawn from the waist to the ground
+  (`tail_coil`, `tail_mantle` in `tools/skins/body_parts.py`). A look wearing one draws no legs, and so nothing worn on
+  them (`Legless`, in the world and on the sheet's figure). `forms.py` holds the rule both ways: a legless species has
+  such a tail, and takes no leggings or boots.
+- **Armour a body refuses** (`bare_head` to `bare_feet`, `BareBody`) shows where it matters: the species list carries
+  the refused places in quarters after the verb and price, the sheet lists each ("No boots fit"), and both inventories
+  block those armour slots and strike their outline in red, saying why on hover (`BodySlots.bare`, `BlockedSlot.strike`).
 - **Bare slots**: scaled, shelled and stony folk have no hair or beard unless picked. What they took off comes back with
   the next species that has it.
 
@@ -328,6 +342,27 @@ feats and its woken flaws show on the Ledger's Self page; the scent shows creatu
 verb lends from the pool's capacity on the screens that charge Resonance (enchanting table, anvil, Apothic's tables,
 reforging, augmenting) and pays nothing, and its price stops a spellbook's casts, not scrolls, cards or imbued gear.
 
+**The third eight** (Ian, 4 Dec 2026, by card: about eight, "to accommodate the new skills"): beastfolk whose verbs lean
+on the odd skills (Napping, Rummaging, Pest control, Jumping, Skating, Standing still), each suiting the new classes.
+Their verbs are new; their prices reuse levers other species and flaws already have (`OddVerbs`).
+
+| Species | Verb | Price | People |
+|---|---|---|---|
+| Shellback | Shell: arrows, bolts and thrown things do you half harm | Plodding: you walk a fifth slower | settler |
+| Sporeling | Spore puff: foes that strike you up close are blinded and slowed for 2 seconds | Dries out: twenty minutes without water or rain leave you slow and weak until you are wet | settler |
+| Floekin | Frost-fat: frost and powder snow never hurt you | Overheats: in hot lands under open sky by day, you are slow and weak | settler |
+| Capran | Sure-hoofed: you walk straight up one-block steps | Bleater: foes notice you from half again as far | settler |
+| Ursan | Hibernate: a night's sleep mends all your wounds | Bottomless: calories burn twice as fast | settler |
+| Gnawling | Vermin-kin: silverfish, endermites, rats and cave spiders leave you be unless struck | Plague-bitten: wounds get infected twice as fast | settler |
+| Possumkin | Play dead: crouch still under half health and foes lose sight of you | Skittish: a hit of 3 hearts or more knocks what you hold out of your hand | settler |
+| Ringtail | Light paws: you move at a crouch as fast as you walk | Night creature: open daylight weakens you | settler |
+
+How they work: the shell halves anything in `#minecraft:is_projectile`; a spore puff blinds and slows the striker for
+2 seconds (every 3 s), and a mob loses its target; overheating is a biome hotter than 1.0 (deserts, savannas,
+badlands) under open sky by day; hibernating mends every wound when a night is slept through, not when a bed is left;
+vermin are the `exile_core:vermin` tag; playing dead drops every non-boss foe's aim within 24 blocks while crouched
+still at half health or less.
+
 **The factions' races** (Ian, 1 Dec 2026: "each faction's races represented as options"). Each is kin to one Exile
 Legends faction (`docs/mob-uses-and-factions.md`); its verb is that kinship (below, § Prejudice) plus one small
 body trait, and its price is how townsfolk first take it.
@@ -397,10 +432,10 @@ Wake Hall: the home is where it is from, not where it starts.
 
 A background is Crawl's: **a starting kit plus a skill head start**, and one boon and one flaw (#1707; Ian, 1 Dec 2026, by
 card: all twelve of the first new ones; 2 Dec: "more unique and interesting boons and penalties … same with races and
-classes"). Thirty, in six groups, kept by hand in `exile/backgrounds/landfall.json`. The kit is handed over when the sheet
+classes"; 4 Dec: twelve more, in two new groups, for the odd skills). Forty-two, in eight groups, kept by hand in `exile/backgrounds/landfall.json`. The kit is handed over when the sheet
 is signed, and the boon with it (`BackgroundPick`; characters made before backgrounds had boons get theirs at login). The
-Unremembered draws its two skills and two boons at random and is handed another background's kit. Each of the 29 boons
-belongs to one background.
+Unremembered draws its two skills and two boons at random and is handed another background's kit. Each of the 41 boons
+belongs to one background. The sheet calls these **classes** (above).
 
 | Group | Background | Head start | Kit | Boon | Flaw |
 |---|---|---|---|---|---|
@@ -410,10 +445,12 @@ belongs to one background.
 | Warriors | Pit fighter | Warrior and throwing | two throwing knives and a traveller's helmet | Barehanded | Old wound |
 | Warriors | Footpad | Lockpicking and throwing | four lockpicks and a throwing knife | Light Step | Jumpy |
 | Warriors | Cloistered | Agility and dodging | bandages and herb tea | Arrow Catcher | Squeamish |
+| Warriors | Bounty hunter | Bounty hunting and looting | a flint sword and cordage | Marked | Old wound |
 | Zealots | Chorister | Performance and warding | a flute | Rally | Soft hands |
 | Zealots | Ember acolyte | Warrior and firemaking | a bow drill, torches and charcoal | Fire-Blooded | Burn-scarred |
 | Zealots | Blood-oathed | Warrior and last legs | a pair of flint daggers and raw beef | Overreach | Heavy-footed |
 | Zealots | Vigilkeeper | Watchkeeping and warding | torches, a bandage and herb tea | Light Sleeper | Afraid of the dark |
+| Zealots | Penitent | Fasting and bravery | candles and herb tea | Ward of Faith | Afraid of the dark |
 | Spellblades | Garrison artificer | Summoning and siegecraft | four clay soldiers | Sapper | Powder-deaf |
 | Spellblades | Spellsword | Warrior and channeling | a flint sword and two Magic Missile scrolls | Grudge | Thin-blooded |
 | Spellblades | Hexshot | Archery and arcana | a sling and two Firebolt scrolls | Night Eyes | Glass bones |
@@ -430,10 +467,47 @@ belongs to one background.
 | Adventurers | Relic hunter | Salvage and exploration | a brush and a spyglass | Diver | Butterfingers |
 | Adventurers | Skin-changer | Disguise and hunting | a husk's head and raw hides | Beast Friend | Notorious |
 | Adventurers | Unremembered | drawn: two at random | another background's, at random | drawn: two at random | Sickly |
+| Adventurers | Caravan guard | Caravaneering and navigation | a compass, a lead and bread | Road-hardened | Rootless |
 | Tradesfolk | Smith's apprentice | Smithing and mining | raw copper, charcoal and a pick-head mould | Flint Fingers | Burn-scarred |
 | Tradesfolk | Field engineer | Engineering and construction | a wrench, two cogwheels and andesite alloy | Packrat | Nearsighted |
 | Tradesfolk | Homesteader | Farming and cooking | a flint kama, wheat seeds and bone meal | Thick Skin | Picky eater |
 | Tradesfolk | Jeweller | Gemcutting and enchanting | a carving chisel and three amethysts | Magpie | Glass bones |
+| Tradesfolk | Beekeeper | Gardening and allergies | four glass bottles and a campfire | Stingproof | Jumpy |
+| Rogues | Burglar | Burglary and sneaking | three lockpicks and a flint dagger | Cat's Feet | Notorious |
+| Rogues | Smuggler | Smuggling and helm | a boat and cordage | Wader | Claustrophobic |
+| Rogues | Con artist | Lying and forgery | a book and quill and a sheaf of paper | Silver Tongue | Squeamish |
+| Rogues | Highwayman | Highway robbery and riding | a flint sword and a lead | Quick Draw | Heavy-footed |
+| Oddballs | Stuntman | Falling and jumping | a water bucket and two hay bales | Hard-headed | Glass bones |
+| Oddballs | Gourmand | Eating and licking | a cake and four loaves of bread | Always Room | Picky eater |
+| Oddballs | Layabout | Napping and standing still | a sleeping bag and herb tea | Idle Mending | Soft hands |
+| Oddballs | Ratcatcher | Pest control and trapfinding | a flint dagger and torches | Terrier | Sickly |
+
+### The life before the pod (the Background page)
+
+Ian, 4 Dec 2026, by card: "New BG3-style page". Who the character was before it slept, picked apart from its class:
+**two more skills at level 5 and a keepsake**, and its dialogue tags (below). No boon and no flaw, so trait points stay
+the species' and the flaws'. Fifteen, kept by hand in `exile/characters/origins.json` (code: `Origin`, an *origin*, so
+the class keeps the data's old name). Their skills are odd skills no class starts, so the two pages never overlap. The
+keepsake is handed over with the class's kit (`Sleepers.fill`); the pick is kept on the character (`CharacterData.origin`).
+Characters made before the page have none.
+
+| Background | Who you were | Head start | Keepsake |
+|---|---|---|---|
+| Urchin | You grew up on the streets. | Pickpocketing and rummaging | two heels of bread |
+| Convict | You served time, and broke out of some of it. | Doing time and intimidation | a prison bowl |
+| Gentry | You were born to land and a title. | Hosting and tax evasion | four gold nuggets |
+| Busker | You played for coppers in squares and taverns. | Musicianship and carousing | a flute |
+| Temple novice | You kept a temple's books and buried its dead. | Reading and undertaking | two candles |
+| Archivist | You kept a library's records. | History and linguistics | a book |
+| Veteran | You fought a long campaign and led others in it. | Commanding and coaching | two bandages |
+| Deserter | You ran from a war and have been lost since. | Running away and getting lost | a cloak |
+| Hill-born | You grew up in the high country, where winters are long. | Bushcraft and shivering | two raw hides |
+| Guild clerk | You kept a guild's books, hands and stores in order. | Middle management and tidying | a sheaf of paper |
+| Haunted | Something followed you out of the dark once. | Insomnia and getting ambushed | four torches |
+| Local hero | You saved your village once, and it still talks about it. | Gossip and gift giving | a flower from home |
+| Courier | You carried letters between towns, on foot or on any cart going your way. | Sprinting and hitchhiking | three letters |
+| Deckhand | You worked the decks of river barges. | Swimming and deep breaths | cordage |
+| Stablehand | You looked after other people's horses. | Petting and rustling | three apples |
 
 Kit items are `{id, count, materials?, components?}`: `materials` names the Tinkers materials a tool is made of
 (prefabs of flint, Act 0), `components` is any data component, as a scroll's spell. An item whose mod is missing is
@@ -445,35 +519,47 @@ text under the figure. Any species may still take any background.
 | Background | Suits |
 |---|---|
 | Sellsword | Human, Graven, Kobold, Piglin, Illager, Marshling, Aurochs, Coilkin, Myrmid, Fellborn, Fenhulk, Torfolk, Runehand |
-| Woodsman | Smallfolk, Mosskin, Umvuthana, Aurochs, Myrmid |
+| Woodsman | Smallfolk, Mosskin, Umvuthana, Aurochs, Myrmid, Capran, Ursan |
 | Gunhand | Wrought, Piglin |
-| Pit fighter | Tidekin, Graven, Umvuthana, Piglin, Aurochs, Barrowkin, Gravewoken, Fellborn, Fenhulk, Torfolk |
-| Footpad | Smallfolk, Duskfolk, Kobold, Endling, Illager, Grimalkin, Mantlefolk |
-| Cloistered | Graven, Aurochs, Gravewoken, Runehand |
+| Pit fighter | Tidekin, Graven, Umvuthana, Piglin, Aurochs, Barrowkin, Gravewoken, Fellborn, Fenhulk, Torfolk, Ursan |
+| Footpad | Smallfolk, Duskfolk, Kobold, Endling, Illager, Grimalkin, Mantlefolk, Possumkin, Ringtail |
+| Cloistered | Graven, Aurochs, Gravewoken, Runehand, Shellback |
+| Bounty hunter | Torfolk, Scentfolk |
 | Chorister | Umvuthana |
 | Ember acolyte | Cinderborn, Umvuthana, Piglin, Aerieborn, Coilkin, Drakekin, Smokeborn, Fellborn, Torfolk, Scentfolk, Runehand |
 | Blood-oathed | Piglin, Aurochs, Gravewoken, Fellborn, Fenhulk |
 | Vigilkeeper | Starborn, Duskfolk, Graven, Scentfolk |
+| Penitent | Barrowkin, Gravewoken, Shellback |
 | Garrison artificer | Wrought, Tidekin, Marshling |
 | Spellsword | Cinderborn, Shardborn, Endling, Aerieborn, Marshling, Scentfolk, Runehand |
 | Hexshot | Starborn, Kobold, Illager, Marshling, Myrmid, Scentfolk |
 | Threadwalker | Shardborn, Endling, Grimalkin, Aerieborn, Smokeborn |
 | Hedge mage | Human, Starborn, Shardborn, Deep One, Grimalkin, Aerieborn, Coilkin, Drakekin, Mantlefolk, Barrowkin, Smokeborn, Fellborn, Torfolk |
-| Hedge chemist | Mosskin, Coilkin, Drakekin, Mantlefolk, Myrmid |
-| Sexton | Duskfolk, Shardborn, Deep One, Illager, Barrowkin, Gravewoken, Fellborn |
+| Hedge chemist | Mosskin, Coilkin, Drakekin, Mantlefolk, Myrmid, Sporeling |
+| Sexton | Duskfolk, Shardborn, Deep One, Illager, Barrowkin, Gravewoken, Fellborn, Sporeling, Gnawling |
 | Stormcaller | Starborn, Endling, Grimalkin, Aerieborn, Drakekin, Smokeborn, Torfolk |
-| Cartographer | Smallfolk, Starborn |
+| Cartographer | Smallfolk, Starborn, Capran |
 | Drifter | Human, Smallfolk |
-| Fisher | Tidekin, Deep One, Marshling |
+| Fisher | Tidekin, Deep One, Marshling, Floekin |
 | Stockman | Mosskin |
-| Potholer | Duskfolk, Kobold, Mantlefolk, Myrmid, Gravewoken, Fenhulk |
+| Potholer | Duskfolk, Kobold, Mantlefolk, Myrmid, Gravewoken, Fenhulk, Capran, Gnawling |
 | Relic hunter | Endling, Barrowkin |
 | Skin-changer | Tidekin, Grimalkin, Coilkin, Drakekin, Mantlefolk, Fenhulk, Scentfolk |
 | Unremembered | Human, Scentfolk |
+| Caravan guard | Shellback, Floekin, Capran |
 | Smith's apprentice | Wrought, Cinderborn, Graven, Runehand |
 | Field engineer | Wrought |
-| Homesteader | Mosskin |
+| Homesteader | Mosskin, Shellback, Sporeling |
 | Jeweller | Shardborn, Kobold, Grimalkin |
+| Beekeeper | Mosskin, Sporeling, Ursan |
+| Burglar | Smallfolk, Kobold, Grimalkin, Gnawling, Possumkin, Ringtail |
+| Smuggler | Tidekin, Deep One, Floekin, Gnawling |
+| Con artist | Human, Illager, Possumkin, Ringtail |
+| Highwayman | Piglin, Illager, Ringtail |
+| Stuntman | Aerieborn, Marshling, Floekin, Capran |
+| Gourmand | Smallfolk, Fenhulk, Ursan, Ringtail |
+| Layabout | Shellback, Sporeling, Ursan, Possumkin |
+| Ratcatcher | Kobold, Gnawling |
 
 ### Boons and flaws
 
@@ -520,6 +606,18 @@ Boons are the feats table (`exile/feats/feats.json`); what each does is `exile/c
 | Fire-Blooded | Fire hurts you half as much, and while you burn, what you strike burns. | Ember acolyte |
 | Arrow Catcher | With an empty hand, catch arrows from in front, one every 2 seconds. | Cloistered |
 | Light Step | Pressure plates and tripwires don't feel you, and you never trample crops. | Footpad |
+| Marked | A foe you strike shows through walls to you for a minute. | Bounty hunter |
+| Ward of Faith | Harming brews, witches and evoker fangs do you half harm. | Penitent |
+| Road-hardened | Soul sand, honey and other dragging ground don't slow you. | Caravan guard |
+| Stingproof | Bee stings never hurt you, and smoke never gives you lung sickness. | Beekeeper |
+| Cat's Feet | Falls of up to 10 blocks never hurt you. | Burglar |
+| Wader | Water doesn't slow you down. | Smuggler |
+| Silver Tongue | Townsfolk start 20 points warmer to you. | Con artist |
+| Quick Draw | Your blows on a foe that isn't after you hit twice as hard. | Highwayman |
+| Hard-headed | Falling blocks, anvils and dripstone never hurt you. | Stuntman |
+| Always Room | You can eat when you're full. | Gourmand |
+| Idle Mending | Stand still for 10 seconds and your wounds start to close. | Layabout |
+| Terrier | Silverfish, endermites, rats and cave spiders die to one blow from you. | Ratcatcher |
 
 Flaws are `exile/characters/flaws.json`; all of them act.
 
@@ -528,21 +626,21 @@ Flaws are `exile/characters/flaws.json`; all of them act.
 | Burn-scarred | Once alight, you burn until you reach water or crouch for 2 seconds. | Cinderborn, Mosskin | Ember acolyte, Smith's apprentice |
 | Weak lungs | Your stamina takes twice as long to start refilling, and lung sickness sets in twice as fast. | nobody | Hedge chemist, Potholer |
 | Thin-blooded | Resonance sickness sets in twice as fast. | nobody | Spellsword, Hedge mage |
-| Glass bones | A fall that hurts you leaves you slow for a minute. | Myrmid | Hexshot, Jeweller |
-| Sickly | Wounds get infected and bad food sickens you twice as fast. | nobody | Sexton, Unremembered |
+| Glass bones | A fall that hurts you leaves you slow for a minute. | Myrmid | Hexshot, Jeweller, Stuntman |
+| Sickly | Wounds get infected and bad food sickens you twice as fast. | nobody | Sexton, Unremembered, Ratcatcher |
 | Nearsighted | You can't see past 48 blocks, except through a spyglass. | nobody | Field engineer |
-| Picky eater | You won't eat the same food twice in a row. | Barrowkin | Homesteader |
-| Notorious | Townsfolk start 20 points warier of you. | nobody | Sellsword, Skin-changer |
-| Heavy-footed | Foes notice you from half again as far. | nobody | Blood-oathed, Stockman |
-| Rootless | Your bed brings you back once. Sleep in it again before the next death. | nobody | Drifter |
+| Picky eater | You won't eat the same food twice in a row. | Barrowkin | Homesteader, Gourmand |
+| Notorious | Townsfolk start 20 points warier of you. | nobody | Sellsword, Skin-changer, Burglar |
+| Heavy-footed | Foes notice you from half again as far. | Capran | Blood-oathed, Stockman, Highwayman |
+| Rootless | Your bed brings you back once. Sleep in it again before the next death. | nobody | Drifter, Caravan guard |
 | Powder-deaf | You can't hear foes more than 8 blocks away. | nobody | Gunhand, Garrison artificer |
-| Soft hands | A minute of digging or chopping blisters your hands. You work at half speed until they rest 20 seconds. | nobody | Chorister |
-| Claustrophobic | Your stamina doesn't refill in tunnels less than 3 blocks wide. | nobody | Woodsman, Fisher |
-| Old wound | Rain and snow make you limp. | Myrmid | Pit fighter |
-| Butterfingers | A hit of 3 hearts or more knocks what you hold out of your hand. | nobody | Relic hunter |
-| Afraid of the dark | In near darkness you are slow and weak. | nobody | Vigilkeeper |
-| Squeamish | Killing an animal up close leaves you sick and weak for 10 seconds. | nobody | Cloistered |
-| Jumpy | Every few minutes you hear a foe that isn't there. | nobody | Footpad, Stormcaller |
+| Soft hands | A minute of digging or chopping blisters your hands. You work at half speed until they rest 20 seconds. | nobody | Chorister, Layabout |
+| Claustrophobic | Your stamina doesn't refill in tunnels less than 3 blocks wide. | nobody | Woodsman, Fisher, Smuggler |
+| Old wound | Rain and snow make you limp. | Myrmid | Pit fighter, Bounty hunter |
+| Butterfingers | A hit of 3 hearts or more knocks what you hold out of your hand. | Possumkin | Relic hunter |
+| Afraid of the dark | In near darkness you are slow and weak. | nobody | Vigilkeeper, Penitent |
+| Squeamish | Killing an animal up close leaves you sick and weak for 10 seconds. | nobody | Cloistered, Con artist |
+| Jumpy | Every few minutes you hear a foe that isn't there. | nobody | Footpad, Stormcaller, Beekeeper |
 | Queasy | Riding makes you weak, and slow for 10 seconds after you step off. | nobody | Threadwalker |
 | Vertigo | At the edge of a drop of 10 blocks or more, you can only creep. | Myrmid | Cartographer |
 
@@ -563,19 +661,20 @@ any one being enough: `species`, `group`, `background`, `boon`, `flaw`. A shared
 
 | Tag | Given by |
 |---|---|
-| one per species (32) | that species |
-| one per class: Warrior, Zealot, Spellblade, Mage, Adventurer, Tradesfolk | the background's group |
-| one per background (30) | that background |
-| Beastfolk | Grimalkin, Aerieborn, Marshling, Aurochs, Coilkin, Drakekin, Mantlefolk, Myrmid, Scentfolk |
+| one per species (40) | that species |
+| one per class group: Warrior, Zealot, Spellblade, Mage, Adventurer, Tradesfolk, Rogue, Oddball | the background's group |
+| one per class (42) | that class (the data's background) |
+| one per background (15) | that background (the data's origin, key `origin`) |
+| Beastfolk | Grimalkin, Aerieborn, Marshling, Aurochs, Coilkin, Drakekin, Mantlefolk, Myrmid, Scentfolk, Shellback, Floekin, Capran, Ursan, Gnawling, Possumkin, Ringtail |
 | Undying | Barrowkin, Gravewoken |
 | Stranger | the six faction races (Deep One, Kobold, Umvuthana, Piglin, Endling, Illager) |
-| Seafolk | Tidekin, Deep One, and the Fisher |
+| Seafolk | Tidekin, Deep One, the Fisher and Smuggler, and the Deckhand background |
 | Arcane | Mages and Spellblades, Shardborn, Smokeborn |
-| Soldier | Sellsword, Gunhand, Garrison artificer, Spellsword |
-| Faithful | Chorister, Ember acolyte, Blood-oathed, Vigilkeeper, Cloistered |
-| Scholar | Hedge mage, Hedge chemist, Cartographer, Relic hunter |
-| Outlaw | Footpad, Sexton, Skin-changer |
-| Outlander | Woodsman, Fisher, Stockman, Drifter, Potholer |
+| Soldier | Sellsword, Gunhand, Garrison artificer, Spellsword, and the Veteran and Deserter backgrounds |
+| Faithful | Chorister, Ember acolyte, Blood-oathed, Vigilkeeper, Cloistered, Penitent, and the Temple novice background |
+| Scholar | Hedge mage, Hedge chemist, Cartographer, Relic hunter, and the Archivist and Temple novice backgrounds |
+| Outlaw | Footpad, Sexton, Skin-changer, Burglar, Smuggler, Con artist, Highwayman, and the Urchin and Convict backgrounds |
+| Outlander | Woodsman, Fisher, Stockman, Drifter, Potholer, Caravan guard, and the Hill-born and Stablehand backgrounds |
 | Linguist | the Polyglot boon |
 | Notorious | the Notorious flaw (gone once it is bought off) |
 
@@ -679,8 +778,9 @@ are asked for by feat id where they act.
 
 ## Settings
 
-- `/gamerule exileSleepers <n>`: sleepers per account (default 3). Lowering it never deletes a sleeper; it only stops
-  new ones.
+- `slots` in `<world>/serverconfig/exile_core-characters-server.toml` (`[characters]`, 1 to 8, default 3; Ian,
+  2026-12-02): character slots per player on that world or server, shown at the door and in the Wake Hall's
+  register. Lowering it never deletes a character; it only stops new ones. (It was the `exileSleepers` gamerule.)
 
 ## Limits
 

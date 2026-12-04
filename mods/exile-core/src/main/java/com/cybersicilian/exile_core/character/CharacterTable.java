@@ -1,11 +1,14 @@
 package com.cybersicilian.exile_core.character;
 
+import com.cybersicilian.exile.rules.Background;
+import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.body.Sickness;
 import com.cybersicilian.exile.rules.character.Creation;
 import com.cybersicilian.exile.rules.character.DialogueTags;
 import com.cybersicilian.exile.rules.character.Effects;
 import com.cybersicilian.exile.rules.character.Flaw;
 import com.cybersicilian.exile.rules.character.Garment;
+import com.cybersicilian.exile.rules.character.Origin;
 import com.cybersicilian.exile.rules.character.Species;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.skills.SkillTable;
@@ -49,6 +52,8 @@ public final class CharacterTable extends SimpleJsonResourceReloadListener {
     private volatile Map<String, Effects> feats = Map.of();
     private volatile Map<String, Map<String, Garment>> clothes = Map.of();
     private volatile DialogueTags dialogueTags = DialogueTags.NONE;
+    /** The origins (the sheet's Background page) as loaded, in the table's order; their skills are resolved when asked. */
+    private volatile Map<String, JsonObject> origins = Map.of();
     /** The trait group of each boon and flaw by id, in the order the groups and their traits are shown. */
     private volatile Map<String, String> traitGroups = Map.of();
 
@@ -63,6 +68,27 @@ public final class CharacterTable extends SimpleJsonResourceReloadListener {
 
     /** What a background's people wear in their vanity places, by place. */
     public static Map<String, Garment> clothes(String background) { return INSTANCE.clothes.getOrDefault(background, Map.of()); }
+
+    /**
+     * The origins (docs/characters.md § Backgrounds: the sheet's Background page, the life before the pod), in the
+     * table's order; one naming a skill no table has is left out.
+     */
+    public static Map<String, Origin> origins() {
+        Map<String, Origin> out = new LinkedHashMap<>();
+        INSTANCE.origins.forEach((id, o) -> {
+            List<Skill> head = new ArrayList<>();
+            for (String s : strings(o, "head_start")) Skill.byId(s).ifPresent(head::add);
+            if (head.size() == Background.HEAD_STARTS) out.put(id, new Origin(id, str(o, "name"), str(o, "text"), head, str(o, "keepsake_text")));
+            else ExileCore.LOGGER.warn("Origin {} names a skill no table has", id);
+        });
+        return java.util.Collections.unmodifiableMap(out);
+    }
+
+    /** What an origin hands over, as item stacks still in JSON (kit.StarterKits). */
+    public static List<JsonElement> keepsake(String origin) {
+        JsonObject o = INSTANCE.origins.get(origin);
+        return o == null || !o.has("keepsake") ? List.of() : List.copyOf(o.getAsJsonArray("keepsake").asList());
+    }
 
     /** The dialogue tags a character can carry (docs/characters.md § Dialogue tags). */
     public static DialogueTags dialogueTags() { return INSTANCE.dialogueTags; }
@@ -87,7 +113,7 @@ public final class CharacterTable extends SimpleJsonResourceReloadListener {
 
     /** Everything creation chooses from, as loaded now. */
     public static Creation.Catalog catalog() {
-        return new Creation.Catalog(species(), SkillTable.backgrounds(), SkillTable.feats().keySet(), flaws());
+        return new Creation.Catalog(species(), SkillTable.backgrounds(), SkillTable.feats().keySet(), flaws(), origins());
     }
 
     @Override
@@ -98,6 +124,7 @@ public final class CharacterTable extends SimpleJsonResourceReloadListener {
         Map<String, Map<String, Garment>> cl = new HashMap<>();
         Map<String, DialogueTags.Tag> tg = new LinkedHashMap<>();
         Map<String, String> gr = new LinkedHashMap<>();
+        Map<String, JsonObject> or = new LinkedHashMap<>();
         files.entrySet().stream()
                 .sorted(Comparator.comparing((Map.Entry<ResourceLocation, JsonElement> e) -> !e.getKey().getNamespace().equals(ExileCore.MODID))
                         .thenComparing(e -> e.getKey().toString()))
@@ -122,6 +149,10 @@ public final class CharacterTable extends SimpleJsonResourceReloadListener {
                             JsonObject o = j.getAsJsonObject();
                             for (String kind : List.of("boons", "flaws")) for (String id : strings(o, kind)) gr.put(id, str(o, "id"));
                         }
+                        if (root.has("origins")) for (JsonElement j : root.getAsJsonArray("origins")) {
+                            JsonObject o = j.getAsJsonObject();
+                            or.put(str(o, "id"), o);
+                        }
                         if (root.has("tags")) for (JsonElement j : root.getAsJsonArray("tags")) {
                             DialogueTags.Tag t = tag(j.getAsJsonObject());
                             tg.put(t.id(), t);
@@ -136,8 +167,9 @@ public final class CharacterTable extends SimpleJsonResourceReloadListener {
         clothes = Map.copyOf(cl);
         dialogueTags = new DialogueTags(List.copyOf(tg.values()));
         traitGroups = java.util.Collections.unmodifiableMap(gr);
-        ExileCore.LOGGER.info("Exile Core: {} species, {} flaws, {} feats with levers, {} dialogue tags", sp.size(), fl.size(),
-                ft.size(), tg.size());
+        origins = java.util.Collections.unmodifiableMap(or);
+        ExileCore.LOGGER.info("Exile Core: {} species, {} flaws, {} feats with levers, {} dialogue tags, {} origins", sp.size(),
+                fl.size(), ft.size(), tg.size(), or.size());
     }
 
     private static Species species(JsonObject o) {

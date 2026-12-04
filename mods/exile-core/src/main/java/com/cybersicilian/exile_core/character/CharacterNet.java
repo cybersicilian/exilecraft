@@ -2,18 +2,21 @@ package com.cybersicilian.exile_core.character;
 
 import com.cybersicilian.exile.rules.Background;
 import com.cybersicilian.exile.rules.Feats;
+import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.character.Appearance;
 import com.cybersicilian.exile.rules.character.Creation;
 import com.cybersicilian.exile.rules.character.Effects;
 import com.cybersicilian.exile.rules.character.Flaw;
 import com.cybersicilian.exile.rules.character.Folk;
 import com.cybersicilian.exile.rules.character.Garment;
+import com.cybersicilian.exile.rules.character.Origin;
 import com.cybersicilian.exile.rules.character.Roster;
 import com.cybersicilian.exile.rules.character.Sheet;
 import com.cybersicilian.exile.rules.character.Species;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.net.ToClient;
 import com.cybersicilian.exile_core.skills.SkillTable;
+import io.netty.buffer.ByteBuf;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -22,7 +25,7 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.function.BiConsumer;
 import java.util.function.Function;
-import io.netty.buffer.ByteBuf;
+import java.util.stream.Stream;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -52,7 +55,7 @@ public final class CharacterNet {
      */
     public record SpeciesLine(String id, String name, String text, String verb, String verbText, String price,
                               String priceText, String culture, int points, float scale, List<String> recommended,
-                              List<String> spared) {}
+                              List<String> spared, List<String> bare) {}
 
     /**
      * A background as the sheet shows it, under its group's heading; {@code kit} is what it hands over, in words, and
@@ -60,6 +63,12 @@ public final class CharacterNet {
      */
     public record BackgroundLine(String id, String name, String group, String headStart, String kit, String flaw, String flawText,
                                  String boon, String boonText, Map<String, Garment> clothes) {}
+
+    /**
+     * An origin as the sheet's Background page shows it (the life before the pod): a line on it, the skills it starts
+     * in words, and its keepsake in words.
+     */
+    public record OriginLine(String id, String name, String text, String headStart, String keepsake) {}
 
     /** A boon or flaw as the sheet shows it, under its trait group ({@code CharacterTable.traitGroup}; "" when in none). */
     public record Line(String id, String name, String text, String group) {}
@@ -75,7 +84,8 @@ public final class CharacterNet {
      * {@code homes} the homes offered to each species.
      */
     public record CreationView(boolean first, List<SpeciesLine> species, List<BackgroundLine> backgrounds, List<Line> feats,
-                               List<Line> flaws, int maxBoons, int maxFlaws, List<HomeLine> homes) implements CustomPacketPayload {
+                               List<Line> flaws, int maxBoons, int maxFlaws, List<HomeLine> homes,
+                               List<OriginLine> origins) implements CustomPacketPayload {
         public static final Type<CreationView> TYPE = payloadType("creation_view");
         public static final StreamCodec<FriendlyByteBuf, CreationView> CODEC = StreamCodec.of((b, v) -> {
             b.writeBoolean(v.first);
@@ -84,6 +94,7 @@ public final class CharacterNet {
                         .writeVarInt(s.points).writeFloat(s.scale);
                 list(o, s.recommended, FriendlyByteBuf::writeUtf);
                 list(o, s.spared, FriendlyByteBuf::writeUtf);
+                list(o, s.bare, FriendlyByteBuf::writeUtf);
             });
             list(b, v.backgrounds, (o, g) -> clothes(strings(o, g.id, g.name, g.group, g.headStart, g.kit, g.flaw, g.flawText,
                     g.boon, g.boonText), g.clothes));
@@ -95,14 +106,16 @@ public final class CharacterNet {
                 strings(o, h.species, h.key, h.name, h.bearing).writeVarInt(h.distance);
                 list(o, h.folk, (f, share) -> f.writeUtf(share.species()).writeVarInt(share.percent()));
             });
+            list(b, v.origins, (o, l) -> strings(o, l.id, l.name, l.text, l.headStart, l.keepsake));
         }, b -> new CreationView(b.readBoolean(),
                 list(b, i -> new SpeciesLine(s(i), s(i), s(i), s(i), s(i), s(i), s(i), s(i), i.readVarInt(), i.readFloat(),
-                        list(i, CharacterNet::s), list(i, CharacterNet::s))),
+                        list(i, CharacterNet::s), list(i, CharacterNet::s), list(i, CharacterNet::s))),
                 list(b, i -> new BackgroundLine(s(i), s(i), s(i), s(i), s(i), s(i), s(i), s(i), s(i), clothes(i))),
                 list(b, i -> new Line(s(i), s(i), s(i), s(i))),
                 list(b, i -> new Line(s(i), s(i), s(i), s(i))),
                 b.readVarInt(), b.readVarInt(),
-                list(b, CharacterNet::home)));
+                list(b, CharacterNet::home),
+                list(b, i -> new OriginLine(s(i), s(i), s(i), s(i), s(i)))));
 
         @Override
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
@@ -223,13 +236,13 @@ public final class CharacterNet {
     public record Create(Sheet sheet, String home) implements CustomPacketPayload {
         public static final Type<Create> TYPE = payloadType("create_character");
         public static final StreamCodec<FriendlyByteBuf, Create> CODEC = StreamCodec.of((b, c) -> {
-            strings(b, c.sheet.name(), c.sheet.species(), c.sheet.background());
+            strings(b, c.sheet.name(), c.sheet.species(), c.sheet.background(), c.sheet.origin());
             list(b, c.sheet.boons(), FriendlyByteBuf::writeUtf);
             list(b, c.sheet.flaws(), FriendlyByteBuf::writeUtf);
             CharacterData.writeLook(b, c.sheet.look());
             clothes(b, c.sheet.clothes());
             b.writeUtf(c.home);
-        }, b -> new Create(new Sheet(s(b), s(b), s(b), list(b, CharacterNet::s), list(b, CharacterNet::s),
+        }, b -> new Create(new Sheet(s(b), s(b), s(b), s(b), list(b, CharacterNet::s), list(b, CharacterNet::s),
                 CharacterData.readLook(b), clothes(b)), s(b)));
 
         @Override
@@ -354,7 +367,7 @@ public final class CharacterNet {
     static void openCreation(ServerPlayer p, boolean first) {
         List<SpeciesLine> species = new ArrayList<>();
         for (Species s : CharacterTable.species().values()) species.add(new SpeciesLine(s.id(), s.name(), s.text(), s.verb(),
-                s.verbText(), s.price(), s.priceText(), s.culture(), s.effects().traitPoints(), scale(s), s.recommended(), spared(s)));
+                s.verbText(), s.price(), s.priceText(), s.culture(), s.effects().traitPoints(), scale(s), s.recommended(), spared(s), bare(s)));
         List<BackgroundLine> backgrounds = new ArrayList<>();
         for (Background b : SkillTable.backgrounds().values()) backgrounds.add(new BackgroundLine(b.id(), b.name(),
                 b.group().id(), headStart(b), b.kitText(), b.flaw(), b.flawText(), b.boon(), boonText(b),
@@ -366,8 +379,11 @@ public final class CharacterNet {
         Comparator<Line> shown = Comparator.comparingInt(l -> CharacterTable.traitOrder(l.id()));
         feats.sort(shown);
         flaws.sort(shown);
+        List<OriginLine> origins = new ArrayList<>();
+        for (Origin o : CharacterTable.origins().values()) origins.add(new OriginLine(o.id(), o.name(), o.text(),
+                skills(o.headStart()), o.keepsakeText()));
         ToClient.send(p, new CreationView(first, species, backgrounds, feats, flaws, Creation.MAX_BOONS, Creation.MAX_FLAWS,
-                Homes.lines(p)));
+                Homes.lines(p), origins));
     }
 
     private static Line trait(String id, String name, String text) {
@@ -384,6 +400,11 @@ public final class CharacterNet {
     }
 
     /** The flaws a species can't take, by id. */
+    /** The armour places a species' body takes nothing in (BareBody), head to feet, as EquipmentSlot names. */
+    private static List<String> bare(Species s) {
+        return Stream.of("head", "chest", "legs", "feet").filter(slot -> s.effects().verbs().contains("bare_" + slot)).toList();
+    }
+
     private static List<String> spared(Species s) {
         return CharacterTable.flaws().values().stream().filter(f -> f.spares().contains(s.id())).map(Flaw::id).toList();
     }
@@ -395,8 +416,11 @@ public final class CharacterNet {
     }
 
     /** The skills a background starts, in words; empty when it draws them. */
-    public static String headStart(Background b) {
-        return String.join(", ", b.headStart().stream().map(s -> SkillTable.name(s.id()).getString()).toList());
+    public static String headStart(Background b) { return skills(b.headStart()); }
+
+    /** Skills by name, in words. */
+    private static String skills(List<Skill> skills) {
+        return String.join(", ", skills.stream().map(s -> SkillTable.name(s.id()).getString()).toList());
     }
 
     static void sendRegister(ServerPlayer p) {

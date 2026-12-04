@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks that species, backgrounds, boons and flaws agree with each other and with the code (docs/characters.md).
+"""Checks that species, backgrounds (classes), origins (the sheet's Background page), boons and flaws agree with each other and with the code (docs/characters.md).
 
 Run from anywhere: python3 tools/skills/check_traits.py. Prints what is wrong and exits 1, or says what it checked.
 """
@@ -41,7 +41,7 @@ def gate_tags(line):
     return out
 
 
-def dialogue_tags(need, species, backgrounds, feats, flaws):
+def dialogue_tags(need, species, backgrounds, feats, flaws, origins):
     """Dialogue tags (docs/characters.md § Dialogue tags) and the townsfolk lines keyed off them."""
     tags = {}
     for t in load("characters/dialogue_tags.json")["tags"]:
@@ -49,12 +49,12 @@ def dialogue_tags(need, species, backgrounds, feats, flaws):
         need(t.get("name"), f"dialogue tag {t['id']}: no name")
         tags[t["id"]] = t
     known = {"species": set(species), "group": {b["group"] for b in backgrounds.values()},
-             "background": set(backgrounds), "boon": set(feats), "flaw": set(flaws)}
+             "background": set(backgrounds), "origin": set(origins), "boon": set(feats), "flaw": set(flaws)}
     for tid, t in tags.items():
         need(any(t.get(k) for k in known), f"dialogue tag {tid}: nothing gives it")
         for k, ids in known.items():
             need(set(t.get(k, [])) <= ids, f"dialogue tag {tid}: unknown {k} {sorted(set(t.get(k, [])) - ids)}")
-    for kind, table in (("species", species), ("background", backgrounds)):
+    for kind, table in (("species", species), ("background", backgrounds), ("origin", origins)):
         for eid in table:
             need(any(eid in t.get(kind, []) for t in tags.values()), f"{kind} {eid}: no dialogue tag")
 
@@ -105,6 +105,7 @@ def main():
     flaws = {f["id"]: f for f in load("characters/flaws.json")["flaws"]}
     species = {s["id"]: s for s in load("characters/species.json")["species"]}
     backgrounds = {b["id"]: b for b in load("backgrounds/landfall.json")["backgrounds"]}
+    origins = {o["id"]: o for o in load("characters/origins.json")["origins"]}
     skills = {p.stem for p in (DATA / "skills").glob("*.json")}
     java = "\n".join(p.read_text(encoding="utf-8") for p in (CORE / "java").rglob("*.java"))
 
@@ -129,24 +130,29 @@ def main():
         f = flaws.get(b["flaw"])
         need(f, f"background {bid}: unknown flaw {b['flaw']}")
         need(f and b["flaw_text"] == f"{f['name']}. {f['text']}", f"background {bid}: flaw_text isn't the flaw's")
+    class_skills = {s for b in backgrounds.values() for s in b.get("head_start", [])}
+    for oid, o in origins.items():
+        need(len(o["head_start"]) == 2 and set(o["head_start"]) <= skills, f"origin {oid}: two known skills")
+        need(not set(o["head_start"]) & class_skills, f"origin {oid}: a class already starts {sorted(set(o['head_start']) & class_skills)}")
+        need(o.get("keepsake") and o.get("keepsake_text"), f"origin {oid}: no keepsake")
     owners = Counter(b["boon"] for b in backgrounds.values() if b.get("boon"))
     need(set(owners) == set(feats) and max(owners.values()) == 1, f"boons and backgrounds don't pair off: "
          f"{sorted(set(feats) - set(owners))} unowned, {sorted(k for k, n in owners.items() if n > 1)} shared")
 
     for kind, table, keys in (("boon", feats, ("text",)), ("flaw", flaws, ("text",)), ("background", backgrounds, ("kit_text",)),
-                              ("species", species, ("text", "verb_text", "price_text"))):
+                              ("species", species, ("text", "verb_text", "price_text")), ("origin", origins, ("text", "keepsake_text"))):
         for eid, e in table.items():
             for k in keys:
                 need(not NOT_FOR_PLAYERS.search(e.get(k, "")), f"{kind} {eid}: a design note in {k}: {e.get(k)!r}")
 
     trait_groups(need, feats, flaws)
-    tags = dialogue_tags(need, species, backgrounds, feats, flaws)
+    tags = dialogue_tags(need, species, backgrounds, feats, flaws, origins)
 
     for w in wrong:
         print(w)
     if not wrong:
-        print(f"{len(feats)} boons, {len(flaws)} flaws, {len(species)} species, {len(backgrounds)} backgrounds "
-              f"and {len(tags)} dialogue tags agree.")
+        print(f"{len(feats)} boons, {len(flaws)} flaws, {len(species)} species, {len(backgrounds)} backgrounds, "
+              f"{len(origins)} origins and {len(tags)} dialogue tags agree.")
     return 1 if wrong else 0
 
 

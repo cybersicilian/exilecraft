@@ -46,7 +46,7 @@ public final class CharacterTags {
         List<String> boons = new ArrayList<>(progress.boons());
         boons.addAll(progress.feats());
         return CharacterTable.dialogueTags().of(new DialogueTags.Who(d.species(), bg == null ? "" : bg.id(),
-                bg == null ? "" : bg.group().id(), boons, flaws));
+                bg == null ? "" : bg.group().id(), d.origin(), boons, flaws));
     }
 
     /** Whether the player carries {@code tag}. */

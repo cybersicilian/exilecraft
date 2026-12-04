@@ -21,7 +21,7 @@ import java.util.Set;
 public final class DialogueTags {
     /** What on the sheet gives a tag. */
     public enum Source {
-        SPECIES, GROUP, BACKGROUND, BOON, FLAW;
+        SPECIES, GROUP, BACKGROUND, ORIGIN, BOON, FLAW;
 
         public String id() { return name().toLowerCase(Locale.ROOT); }
 
@@ -44,22 +44,30 @@ public final class DialogueTags {
         boolean givenTo(Who who) {
             return from(Source.SPECIES).contains(who.species()) || from(Source.GROUP).contains(who.group())
                     || from(Source.BACKGROUND).contains(who.background())
+                    || from(Source.ORIGIN).contains(who.origin())
                     || who.boons().stream().anyMatch(from(Source.BOON)::contains)
                     || who.flaws().stream().anyMatch(from(Source.FLAW)::contains);
         }
     }
 
     /**
-     * What a character picked, as tags read it: its species, background and the background's group (ids, empty when
-     * none), every boon it carries and every flaw that still bites (a flaw bought off gives its tag no more).
+     * What a character picked, as tags read it: its species, background, the background's group and its origin (ids,
+     * empty when none), every boon it carries and every flaw that still bites (a flaw bought off gives its tag no more).
      */
-    public record Who(String species, String background, String group, Collection<String> boons, Collection<String> flaws) {
+    public record Who(String species, String background, String group, String origin, Collection<String> boons,
+                      Collection<String> flaws) {
         public Who {
             species = species == null ? "" : species;
+            origin = origin == null ? "" : origin;
             background = background == null ? "" : background;
             group = group == null ? "" : group;
             boons = boons == null ? List.of() : List.copyOf(boons);
             flaws = flaws == null ? List.of() : List.copyOf(flaws);
+        }
+
+        /** A character with no origin (one made before the Background page). */
+        public Who(String species, String background, String group, Collection<String> boons, Collection<String> flaws) {
+            this(species, background, group, "", boons, flaws);
         }
     }
 
@@ -94,6 +102,7 @@ public final class DialogueTags {
         known.put(Source.SPECIES, catalog.species().keySet());
         known.put(Source.GROUP, groups);
         known.put(Source.BACKGROUND, catalog.backgrounds().keySet());
+        known.put(Source.ORIGIN, catalog.origins().keySet());
         known.put(Source.BOON, catalog.feats());
         known.put(Source.FLAW, catalog.flaws().keySet());
         for (Tag t : tags.values()) {
@@ -105,6 +114,9 @@ public final class DialogueTags {
         }
         for (String b : catalog.backgrounds().keySet()) {
             if (tags.values().stream().noneMatch(t -> t.from(Source.BACKGROUND).contains(b))) out.add("background " + b + ": no tag");
+        }
+        for (String o : catalog.origins().keySet()) {
+            if (tags.values().stream().noneMatch(t -> t.from(Source.ORIGIN).contains(o))) out.add("origin " + o + ": no tag");
         }
         return out;
     }

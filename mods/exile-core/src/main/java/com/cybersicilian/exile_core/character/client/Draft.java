@@ -9,6 +9,7 @@ import com.cybersicilian.exile.rules.names.Sex;
 import com.cybersicilian.exile_core.character.CharacterNet;
 import com.cybersicilian.exile_core.character.CharacterNet.BackgroundLine;
 import com.cybersicilian.exile_core.character.CharacterNet.Line;
+import com.cybersicilian.exile_core.character.CharacterNet.OriginLine;
 import com.cybersicilian.exile_core.character.CharacterNet.SpeciesLine;
 import com.cybersicilian.exile_core.character.Wardrobe;
 import com.cybersicilian.exile_core.naming.PeopleNames;
@@ -41,6 +42,8 @@ final class Draft {
     private final Random rng = new Random();
     SpeciesLine species;
     BackgroundLine background;
+    /** The origin: the Background page's pick, the life before the pod; null when the view offers none. */
+    OriginLine origin;
     final Set<String> boons = new LinkedHashSet<>(), flaws = new LinkedHashSet<>();
     Appearance look;
     /** What a species without hair took off the look, for the next that has it. */
@@ -59,6 +62,7 @@ final class Draft {
         this.view = view;
         species = view.species().isEmpty() ? null : view.species().get(0);
         background = view.backgrounds().isEmpty() ? null : view.backgrounds().get(0);
+        origin = view.origins().isEmpty() ? null : view.origins().get(0);
         look = kit().roll(speciesId(), rng);
         redress();
         name = rollNameFor();
@@ -67,7 +71,7 @@ final class Draft {
 
     Draft(CharacterNet.LookView view) {
         this(new CharacterNet.CreationView(false, List.of(new SpeciesLine(view.species(), "", "", "", "", "", "", "", 0,
-                view.scale(), List.of(), List.of())), List.of(), List.of(), List.of(), 0, 0, List.of()));
+                view.scale(), List.of(), List.of(), List.of())), List.of(), List.of(), List.of(), 0, 0, List.of(), List.of()));
         look = view.look();
     }
 
@@ -104,6 +108,10 @@ final class Draft {
         flaws.remove(background.flaw());
         boons.remove(background.boon());
         redress();
+    }
+
+    void origin(String id) {
+        origin = view.origins().stream().filter(o -> o.id().equals(id)).findFirst().orElse(origin);
     }
 
     /** A species' name as the sheet shows it; its id when the view has none. */
@@ -193,10 +201,11 @@ final class Draft {
         return lastRoll;
     }
 
-    /** A whole sleeper at random: species, background (and its clothes), traits within the budget, look and name. */
+    /** A whole sleeper at random: species, class (and its clothes), background, traits within the budget, look and name. */
     void rollAll() {
         if (!view.species().isEmpty()) species = view.species().get(rng.nextInt(view.species().size()));
         if (!view.backgrounds().isEmpty()) background = view.backgrounds().get(rng.nextInt(view.backgrounds().size()));
+        if (!view.origins().isEmpty()) origin = view.origins().get(rng.nextInt(view.origins().size()));
         flaws.clear();
         boons.clear();
         List<Line> flawPool = new ArrayList<>(view.flaws());
@@ -250,6 +259,7 @@ final class Draft {
     String problem() {
         if (species == null) return "species";
         if (background == null) return "background";
+        if (origin == null && !view.origins().isEmpty()) return "origin";
         if (Naming.clean(name).isEmpty()) return "name";
         if (pointsLeft() < 0) return "points";
         if (!look.wellFormed()) return "look";
@@ -257,7 +267,8 @@ final class Draft {
     }
 
     Sheet sheet() {
-        return new Sheet(name, species.id(), background.id(), List.copyOf(boons), List.copyOf(flaws), look, clothes);
+        return new Sheet(name, species.id(), background.id(), origin == null ? "" : origin.id(), List.copyOf(boons),
+                List.copyOf(flaws), look, clothes);
     }
 
     Optional<Line> feat(String id) { return find(view.feats(), id); }
