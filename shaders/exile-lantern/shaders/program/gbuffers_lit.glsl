@@ -31,9 +31,10 @@ void main() {
     lmUV = (gl_TextureMatrix[1] * gl_MultiTexCoord1).xy;
     lmUV = clamp(lmUV * (33.05 / 32.0) - 1.05 / 32.0, 0.0, 1.0);
     glColor = gl_Color;
-    viewNormal = normalize(gl_NormalMatrix * gl_Normal);
-    viewTangent = normalize(gl_NormalMatrix * at_tangent.xyz);
-    viewBinormal = normalize(gl_NormalMatrix * cross(at_tangent.xyz, gl_Normal) * sign(at_tangent.w));
+    viewNormal = safeNormalize(gl_NormalMatrix * gl_Normal, vec3(0.0, 0.0, 1.0));
+    viewTangent = safeNormalize(gl_NormalMatrix * at_tangent.xyz, anyPerpendicular(viewNormal));
+    viewBinormal = safeNormalize(gl_NormalMatrix * cross(at_tangent.xyz, gl_Normal) * sign(at_tangent.w),
+                                 cross(viewNormal, viewTangent));
     vec2 mid = (gl_TextureMatrix[0] * mc_midTexCoord).xy;
     vec2 half_ = abs(texUV - mid);
     sprite = vec4(half_ * 2.0, mid - half_);
@@ -78,8 +79,9 @@ void main() {
 #ifdef PROGRAM_BLOCK
     m = blockEntityId;
 #endif
-    vec3 N = normalize(viewNormal);
-    mat3 tbn = mat3(normalize(viewTangent), normalize(viewBinormal), N);
+    vec3 N = safeNormalize(viewNormal, vec3(0.0, 0.0, 1.0));
+    vec3 T = safeNormalize(viewTangent, anyPerpendicular(N));
+    mat3 tbn = mat3(T, safeNormalize(viewBinormal, cross(N, T)), N);
     vec2 uv = texUV;
     float pomDepth = 0.0;
 
