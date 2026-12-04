@@ -59,8 +59,10 @@ CRACKS = {
     "gale_orrery": {"zones": ["glass", "bob", "vane"] + [f"segment_{i}" for i in range(8)] + ["planet_a", "planet_b"]
                     + [f"gimbal_{i}" for i in range(8)] + [f"orbit_{t}_{j}" for t in "ab" for j in range(4)],
                     "origins": ["cap_bottom", "cap_top", "ring_axle", "stem"]},
-    "tolling_ring": {"zones": [f"bell_{i}" for i in range(8)],
-                     "origins": ["hub", "tenor_bell", "hoop_2", "hoop_6"]},
+    # The bells and the frame (#2038) crack by their own hits; the hub, chain and tenor are the Ring's own box.
+    "tolling_ring": {"zones": [f"bell_{i}" for i in range(8)] + [f"hoop_{i}" for i in range(8)]
+                     + [f"spoke_{i}" for i in range(4)],
+                     "origins": ["hub", "tenor_bell", "chain_1"]},
     "foundry_keeper": {"zones": ["head", "cradle", "left_tongs"],
                        "origins": ["shell", "crucible", "right_arm", "left_leg"], "molten": True},
     # The heart gear cracks by its own hits (x2 while flipped); the shell from the middle plate out; moss never does.

@@ -6660,6 +6660,33 @@ Ian: "let's do the tolling bell." The Ring follows the Slag Regent and the Gale 
 5. **Known mismatch:** during a toll the server's bell hitboxes carry the idle sway (±6°) on top of the swing, since
    the server sums clips and GeckoLib lets the later controller win. Under a block at the bell's lip; left as is.
 
+## The Tolling Ring's bell sorties and breakable frame ([#2038](https://github.com/cybersicilian/exilecraft/issues/2038), 2026-12-03)
+
+Ian, of the Ring: "the tolling_ring's frame should be damageable, but I'm still not sure how it becomes a 'boss'",
+then "Maybe the bells detach and attack the player and then zoom back to the frame?" In phase 1 nothing came at the
+player (the toll lands through the ground), so it read as a metronome. Defaults taken, change what doesn't fit:
+
+1. **Sorties are the planned loose-bell lunge, brought into phase 1**, so phase 1 teaches phase 2. Every second bar
+   in phase 1 and every bar after, it picks the next player in reach in turn, and the hooked bell nearest them hums
+   15 ticks while sparks draw its line to their feet. It flies the line in 10 ticks, striking for 20% of health,
+   rests 30 ticks (the planned phase-2 loose bell's rest; 20 was also suggested) and flies home. The hum
+   starts on the beat after a toll, so the strike lands 25 ticks into the bar, before the next toll's 20-tick tell
+   (the loose-bell rule: never sidestep and jump at once).
+2. **A blow on a bell out on a sortie is a blow on that bell of the Ring.** It cracks that bell's zone and can knock
+   it off, where it shatters. The flying bell is the loose bell's entity and model, so it doesn't show the cracks
+   until it is home. A sortie isn't saved: a Ring loaded again has every bell on its hook.
+3. **At the Breaking, a cracked bell out on a sortie hunts as a loose bell from where it is** instead of a new one
+   rising from the hoop. Bells still on the hoop go on sortieing in phase 2; sortie bells don't count for the Ring's
+   loose-bell shield.
+4. **The frame is the eight hoop segments and four spokes**, plain iron, each destroyed at 6% of the Ring's health
+   taken on it (the Slag Regent's plates' share), so a segment can be cut while its bell is out on one sortie. The
+   hub and tenor are not parts: they are the Ring's own box, and a destroyed hub would leave the frame floating.
+5. **Bell N hangs on hoop segment N**, from its corner to the next. Cutting the segment grounds the bell: on the hoop
+   it falls off; out on a sortie it drops silent where it is. Either way it is knocked off, with no loose bell later.
+   That is the frame's own verb. Spokes have none beyond cracking and falling away.
+6. **Hitboxes stay the parts system's boxes**: square in plan, at least 0.4 blocks thick, so the bars are easy to hit
+   but their boxes overlap the bells' at the corners. A blow there lands on whichever box the crosshair meets first.
+
 ## The Splinter Matriarch, slice 1 ([#2046](https://github.com/cybersicilian/exilecraft/issues/2046), 2026-12-03)
 
 Ian: "let's start working on the splinter matriarch as well". Her plan (docs/bosses/03-splinter-matriarch.md) leaves
