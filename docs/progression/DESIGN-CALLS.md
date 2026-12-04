@@ -6927,3 +6927,15 @@ caps what it does. Thirteen first pairs, pillars founding the specialties built 
 on Smithing; Enchanting, Channeling and Summoning on Arcana; Siegecraft, Programming and Cybernetics on Engineering;
 Gemcutting on Mining; Alchemy on Chemistry; Masonry on Construction; Cooking and Fermentation on Farming; Tailoring on
 Husbandry). Ian kept all thirteen by card. [skill-importance.md](skill-importance.md) § Foundations; `Foundation.java`.
+
+## Precision: how exactly figures read (2026-12-03)
+
+Ian: "I'd like a 'Precision' skill. The higher your precision skill, the more precise of numbers you'll read in the UI.
+At low levels, it'll say 'ish'." docs/progression/skills-niche-13.md; rules in `rules/sense/Figures`.
+
+- **By default:** a third Sense skill beside Navigation and Self Awareness, nested under Scholar › Study, levelled
+  (rank 4). One significant figure and "ish" below 20, two from 20, exact from 45; Fine Print (70) shows wear, Splitting
+  Hairs (99) puts gear differences as shares. Figures round where they are drawn, never where they are kept, by plain
+  rounding (no rolls, no flicker); names' numbers, clocks, ordinals, slot counts and instrument readings stay exact.
+  Trained by reading a card with figures for an item you carry, once a kind a day; bonus +10% critical hit damage.
+  Perk verbs and icons #2141; other screens' figures #2142.
