@@ -113,6 +113,10 @@ def _scores(s: Spec, fwd, FV, rev, RV, lines: list[str] | None = None) -> dict:
     out = {"examples": len(s.examples), "forward_exact": exact, "round_trips": trips}
     if lines:
         out |= {"lines": len(lines), "line_round_trips": sum(trip(en)[1] for en in lines)}
+    if getattr(s, "structure", None):  # the list's [structure] mock-ups, as structure.py scores them
+        import structure
+        res = structure.evaluate(s, [structure.Mock(m["en"], m["mock"]) for m in s.structure])
+        out |= {"structure": len(s.structure), "structure_exact": res.exact}
     return out
 
 
@@ -182,6 +186,9 @@ def _readme(m: dict) -> str:
     if m["checks"] and m["checks"].get("lines"):
         c = m["checks"]
         lines.append(f"Further lines: {c['line_round_trips']}/{c['lines']} round trips.")
+    if m["checks"] and m["checks"].get("structure"):
+        c = m["checks"]
+        lines.append(f"Structure mock-ups: {c['structure_exact']}/{c['structure']} said in the mocked order.")
     lines += ["", "Every weight was written from the spec by hand-written rules, not trained. Run it with "
                   "`tools/conlang/bundle.py translate|back THIS.conlang \"text\"` in the exilecraft repository.", ""]
     return "\n".join(lines)
@@ -286,7 +293,8 @@ def main() -> int:
         if m["checks"]:
             c = m["checks"]
             print(f"examples: {c['forward_exact']}/{c['examples']} exact, {c['round_trips']}/{c['examples']} round trips"
-                  + (f"; further lines: {c['line_round_trips']}/{c['lines']} round trips" if c.get("lines") else ""))
+                  + (f"; further lines: {c['line_round_trips']}/{c['lines']} round trips" if c.get("lines") else "")
+                  + (f"; structure: {c['structure_exact']}/{c['structure']}" if c.get("structure") else ""))
         return 0
     b = Bundle.open(Path(a.args[0]))
     if a.cmd == "info":
