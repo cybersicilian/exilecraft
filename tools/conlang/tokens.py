@@ -11,7 +11,7 @@ import re
 from dataclasses import dataclass, field
 
 import words as W
-from english import (BE, CLOSED, DEMONSTRATIVE, DO, FUTURE, HAVE, JOIN_EXCEPT, MODAL, NEG, PLURAL_DET, POSSESSIVE,
+from english import (BE, CLOSED, DEMONSTRATIVE, DO, FUTURE, HAVE, JOIN_EXCEPT, MODAL, NEG, PERSON, PLURAL_DET, POSSESSIVE,
                      TIME, TOKEN, Word, classify, join_numbers)
 from spec import SECTIONS, Spec
 
@@ -70,6 +70,7 @@ class Token:
     slot: int = -1
     slot_text: str = ""
     gender: str = "none"       # a noun's or pronoun's gender class
+    person: str = "none"       # a pronoun's person and number (1sg ... 3pl); nouns get theirs in the network
 
 
 def sentences(V: Vocab, text: str) -> list[list[Token]]:
@@ -160,6 +161,8 @@ def _sentence(V: Vocab, sent: str, names: list[str]) -> list[Token]:
         if lx & {"can_noun", "pron", "name", "slotword"}:  # what could head a phrase carries its gender
             word = t.slot_text or s.lex("nouns").get(t.lemma, "") or s.lex("pronouns").get(low, "")
             t.gender = s.gender_of(t.lemma if "pron" not in lx else low, word)
+        if lx & {"pron", "demo"} and low in PERSON:
+            t.person = PERSON[low]
     if not toks[-1].lex & {"close"}:  # an unmarked end still closes the clause, but says nothing
         toks.append(Token(Word(".", ".", ".", {"punct"}), ".", {"close", "synth"}))
     if len(toks) > P:

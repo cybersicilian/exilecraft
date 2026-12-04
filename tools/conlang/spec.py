@@ -39,6 +39,7 @@ AFFIXES = ("plural", "past", "future", "imperative", "participle", "gerund", "co
            "ordinal", "negative")
 NP_PARTS = ("of", "owner", "num", "N", "adj", "det")   # and "art", optional: where an article word stands
 ARTICLES = ("definite", "indefinite")
+PERSONS = ["none", "1sg", "2sg", "3sg", "1pl", "2pl", "3pl"]
 ROLES = ("object", "possessor", "time", "recipient")
 DEFAULT_GRAMMAR = {
     "order": "SVOX", "np": ["det", "owner", "num", "adj", "N", "of"], "adposition": "pre", "case_on": "phrase_end",
@@ -46,6 +47,7 @@ DEFAULT_GRAMMAR = {
     "roles": {"object": "acc", "possessor": "gen", "time": "loc", "recipient": "all"},
     "copula": {"present": "", "past": "", "future": ""}, "modals": {}, "question": {"word": "", "at": "end"},
     "article": {"definite": "", "indefinite": ""},
+    "person": {}, "pro_drop": False,
     "gender": {"classes": [], "default": "", "marks": {}, "endings": {}, "agree": ["adj", "det", "art"],
                "on_noun": False},
     "sandhi": {"link": "", "glide": ""}, "numbers": {"base": 10, "digits": [], "places": [], "zero": "", "join": " "},
@@ -277,7 +279,7 @@ def _header(g: dict, key: str, val: str) -> None:
         g.setdefault("numbers", {}) if key in ("digits", "places") else None
         target = g["numbers"] if key in ("digits", "places") else g
         target[key] = [("" if x == "_" else x) for x in val.split()]
-    elif key == "plural_with_count":
+    elif key in ("plural_with_count", "pro_drop"):
         g[key] = val.lower() in ("yes", "true", "1")
     elif key in AFFIXES:
         g.setdefault("affixes", {})[key] = val
@@ -314,6 +316,10 @@ def validate(s: Spec) -> None:
     for cls, v in gd["marks"].items():
         if cls not in classes or (v and not re.fullmatch(r"-\S+|\S+-|\+\S+|\S+\+", v)):
             raise ValueError(f"gender.{cls}: {v!r} (a declared gender, marked as -x, x-, +x or x+)")
+    for k, v in g["person"].items():
+        pn, _, cls = k.partition(".")
+        if pn not in PERSONS[1:] or (cls and cls not in classes) or (v and not re.fullmatch(r"-\S+|\S+-|\+\S+|\S+\+", v)):
+            raise ValueError(f"person.{k}: {v!r} (1sg 2sg 3sg 1pl 2pl 3pl, optionally .gender, marked as -x, x-, +x or x+)")
     if any(a not in ("adj", "det", "art", "num") for a in gd["agree"]):
         raise ValueError(f"agree lists adj, det, art, num: {gd['agree']}")
     for k, v in g["article"].items():

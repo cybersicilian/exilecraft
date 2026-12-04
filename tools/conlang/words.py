@@ -42,11 +42,13 @@ TENSE_AFFIX = {"past": "past", "fut": "future", "imp": "imperative"}
 
 
 def inflect(s: Spec, root: str, *, neg: bool, pl: bool, deriv: str, tense: str, case: str,
-            gloss: str, definite: str = "none", gender: str = "none", agree: bool = False) -> list[tuple[str, str]]:
+            gloss: str, definite: str = "none", gender: str = "none", agree: bool = False,
+            person: str = "none") -> list[tuple[str, str]]:
     """A root and its endings, in a fixed order: (not) stem, plural, derivation, tense, article, case. Particles
     become words of their own; the gloss rides on the stem's word. definite: none, def or indef (an article that is
     an ending; an article that is a word comes as its own root). gender: the phrase's gender class, which picks a
-    gendered article ending; agree: also add that gender's mark (gender.f), right after the stem."""
+    gendered article ending; agree: also add that gender's mark (gender.f), right after the stem. person: the
+    subject's person on the finite word (person.3sg, or person.3sg.f for a gendered form), right after the tense."""
     a = s.g["affixes"]
     before: list[tuple[str, str]] = []
     after: list[tuple[str, str]] = []
@@ -57,6 +59,7 @@ def inflect(s: Spec, root: str, *, neg: bool, pl: bool, deriv: str, tense: str, 
              (pl, a.get("plural", ""), "PL"),
              (deriv in DERIV_AFFIX, a.get(DERIV_AFFIX.get(deriv, ""), ""), deriv.upper()),
              (tense in TENSE_AFFIX, a.get(TENSE_AFFIX.get(tense, ""), ""), tense.upper()),
+             (person != "none", s.g["person"].get(f"{person}.{gender}", s.g["person"].get(person, "")), person.upper()),
              (definite != "none" and art[0] == "affix", art[1], definite.upper()),
              (case != "none", s.g["cases"].get(case, ""), case.upper())]
     for on, affix, tag in steps:
@@ -113,8 +116,10 @@ def ordinal(s: Spec, n: int) -> str:
 
 
 def learned_sounds(s: Spec) -> dict:
-    """Onsets, vowels and codas, counted from the language's own words: a coined word sounds like the rest."""
-    words = [w.lower() for w in s.all_words() if re.fullmatch(r"[a-z]+", w.lower())]
+    """Onsets, vowels and codas, counted from the lexicon's words: a coined word sounds like the rest. Coined words
+    are left out, so a word's coinage does not depend on what was coined before it."""
+    lexicon = {v for sec in s.lexicon.values() for v in sec.values() if not v.startswith("@")}
+    words = [w.lower() for w in lexicon if re.fullmatch(r"[a-z]+", w.lower())]  # not the coined: order-free
     if len(words) < 8:
         return DEFAULT_SOUNDS
     on: dict[str, float] = {}

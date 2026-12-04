@@ -37,6 +37,7 @@ also loads. Grammar is `# key: value` lines:
 | `question` | word and `start`/`end` | ne end | ku start |
 | `article.definite`, `article.indefinite` | a word (placed at `art` in `np`, or beside det) or an ending (on the word that bears the case, before the case) | none | none (`vessan.txt`: -en and ena; `ostrak.txt`: ta, last) |
 | `genders`, `gender.default`, `gender.ending.X`, `gender.CLASS`, `agree`, `gender_on_noun` | the classes; a noun's class from the list (`queen = reine (f)`), an ending rule or the default; the mark agreeing words take; which kinds agree (adj det art num); whether nouns show their own mark. `article.definite.f` gives an article a form per gender | none | none (`lirenna.txt`: m f, -o -a, lo/sa) |
+| `person.1sg` ... `person.3pl`, `person.3sg.f`, `pro_drop` | the subject's person and number on the finite word (the modal word, else the copula word, else the main verb; never an infinitive, imperative or participle), after the tense; a form per gender; `pro_drop: yes` leaves out a subject pronoun when a word agrees. A noun subject is 3sg, or 3pl when plural or joined by "and"; English "you" is read as singular | none | none (`varr.txt`: -im -ir -a/-e -um -ur -an, pro-drop) |
 | `link`, `glide` | sandhi vowels | u, y | none |
 | `base`, `digits`, `places`, `zero`, `join` | numbers in any base | 12, gur mog | 10, dek |
 
@@ -67,6 +68,9 @@ reads words out by rank. A language's grammar is only which weights are written:
   the case) 3/3, hand-written lines.
 - Gender (2026-12-04): Lirenna (two genders by list, ending rule and default; adjective and determiner
   agreement; gendered article words; a predicate adjective agrees with the subject) 9/9 hand-written lines.
+- Verb agreement (2026-12-04): Varr (six person endings, a feminine 3sg, pro-drop; the person lands on the modal,
+  the copula or the verb; "the king and the queen" is plural; a subject after a fronted place phrase or after a
+  leading auxiliary or modal still counts) 12/12 hand-written lines.
 - Spelled-out numbers equal their digits ("one hundred and forty-four" = 144, "two dozen" = 24) for 0-9999 in four
   spellings each: `python3 tools/conlang/tests/test_numbers.py`.
 
@@ -75,6 +79,6 @@ A progress bar on stderr shows compiling (each block) and checking (each line): 
 
 ## Not yet expressible (the switches to add next)
 
-Subject-verb agreement, adjective agreement, aspect and evidentials,
-relative-clause placement, question-word fronting, pro-drop, dual number, and complement clauses ("told him the
+Aspect and evidentials, relative-clause placement, question-word fronting, dual number, person for coordinated
+pronouns ("he and I" as 1pl), and complement clauses ("told him the
 hall would open"). Each is a new spec switch plus the units that read it; [#2154](https://github.com/cybersicilian/exilecraft/issues/2154).

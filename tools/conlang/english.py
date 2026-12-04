@@ -23,6 +23,9 @@ TIME = {"year", "day", "night", "spring", "summer", "autumn", "winter", "morning
 PRONOUNS = ["i", "me", "my", "mine", "we", "us", "our", "ours", "you", "your", "yours", "he", "him", "his", "she",
             "her", "hers", "it", "its", "they", "them", "their", "theirs", "who", "whom", "whose", "what", "this",
             "these", "that", "those"]
+PERSON = {"i": "1sg", "me": "1sg", "we": "1pl", "us": "1pl", "you": "2sg", "he": "3sg", "him": "3sg", "she": "3sg",
+          "her": "3sg", "it": "3sg", "they": "3pl", "them": "3pl", "this": "3sg", "that": "3sg", "these": "3pl",
+          "those": "3pl", "who": "3sg", "what": "3sg"}   # "you" is read as singular
 POSSESSIVE = {"my", "his", "her", "their", "our", "your", "its", "whose"}
 DEMONSTRATIVE = {"this", "that", "these", "those"}
 DETERMINERS = ["all", "every", "each", "many", "much", "few", "some", "no", "none", "other", "another", "same",

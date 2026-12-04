@@ -16,7 +16,7 @@ from functools import lru_cache
 
 import numpy as np
 
-from agree import agreement, article_roots
+from agree import agreement, article_roots, person
 from nn import DT, Block, Head, HeadBuilder, Layout, Logic, MLP
 from spec import Spec
 from tokens import DEFS, DERIVS, P, TENSES, Vocab
@@ -143,7 +143,8 @@ def build_order(L: Layout, V: Vocab) -> list[MLP]:
     slots = slots_of(s)
     S = slots.index
     vg = g["verb_group"]
-    s4 = Logic(L)  # anchor and slot
+    s4 = Logic(L)  # anchor and slot; the finite word's person
+    person(s3, s4, V)
     for a in range(P):
         s4.term([("plain",), ("pos_oh", a)], ("anchor", a, 1))
         s4.term([("modh",), ("!", "inof"), ("head_oh", a)], ("anchor", a, 1))
@@ -219,11 +220,13 @@ def block_f(L: Layout, s: Spec) -> Block:
 
 def decoder(L: Layout) -> Head:
     h = HeadBuilder(L, "read_out").bilinear("outpos", "rank_e", np.eye(P) * B).const("emitted", B).const("bos", 1.5 * B)
-    for f in ("root", "slot", "o_neg", "o_pl", "o_deriv", "o_tense", "o_case", "o_def", "o_gen", "o_agr", "lemma"):
+    for f in ("root", "slot", "o_neg", "o_pl", "o_deriv", "o_tense", "o_case", "o_def", "o_gen", "o_agr", "o_pn",
+              "lemma"):
         h.route(f, f)
     h.route("bos", "o_end")
     return h.build()
 
 
 FIELDS = {"root": "root", "slot": "slot", "neg": "o_neg", "pl": "o_pl", "deriv": "o_deriv", "tense": "o_tense",
-          "case": "o_case", "def": "o_def", "gen": "o_gen", "agr": "o_agr", "lemma": "lemma", "end": "o_end"}
+          "case": "o_case", "def": "o_def", "gen": "o_gen", "agr": "o_agr", "pn": "o_pn", "lemma": "lemma",
+          "end": "o_end"}

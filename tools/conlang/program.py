@@ -31,6 +31,7 @@ import numpy as np
 
 from nn import DT, Block, HeadBuilder, Layout, Logic, Model
 from keys import build_order, key_size, slots_of
+from spec import PERSONS
 from tokens import DEFS, DERIVS, LEX, MORPH, P, SLOTS, TENSES, Token, Vocab
 
 B, BOSD, BOSX, SLOPE, MASK = 2000.0, 1000.0, 3000.0, 20.0, -1e5
@@ -64,7 +65,8 @@ def layout(V: Vocab) -> Layout:
         hmA hmD hmN hmPL ndD ndA ndN cNEG cFUT cPAST cBE cHAVE cDO cMAIN cCAN cMUST cSUBJ cQ d1 d2 d3 d4
         rd_noun rd_pron rd_verb rd_adj rd_adv rd_det rd_conj rd_postp rd_punct
         passive imp bemark copneg timehead bearer modh
-        z_conj z_S z_X z_O z_V z_end plain ofb_word emitted o_neg o_pl x_same x_prev rank_sc o_end""".split()
+        z_conj z_S z_X z_O z_V z_end plain ofb_word emitted o_neg o_pl x_same x_prev rank_sc o_end
+        subjc c_bpast c_bpres c_bbase cBPAST cBPRES cBBASE cBM fin""".split()
     for f in flags:
         L.add(f)
     C = len(V.cases)
@@ -74,7 +76,8 @@ def layout(V: Vocab) -> Layout:
                     ("sub", len(slots_of(V.spec))), ("root", len(V.roots)), ("o_deriv", len(DERIVS)),
                     ("o_tense", len(TENSES)), ("o_case", C), ("o_def", len(DEFS)),
                     ("gnd", len(V.spec.gender_classes())), ("mgnd", len(V.spec.gender_classes())),
-                    ("sgnd", len(V.spec.gender_classes())), ("o_gen", len(V.spec.gender_classes())), ("o_agr", 1), ("key", key_size(V.spec)),
+                    ("sgnd", len(V.spec.gender_classes())), ("o_gen", len(V.spec.gender_classes())), ("o_agr", 1),
+                    ("pn", len(PERSONS)), ("spn", len(PERSONS)), ("o_pn", len(PERSONS)), ("key", key_size(V.spec)),
                     ("rank_oh", P), ("rank_e", P), ("outpos", P)):
         L.add(name, n)
     return L
@@ -101,6 +104,8 @@ def embed(L: Layout, V: Vocab, toks: list[Token]) -> np.ndarray:
             x[i, L.i("m_" + f)] = 1
         if t.gender != "none":
             x[i, L.i("gnd", V.spec.gender_classes().index(t.gender))] = 1
+        if t.person != "none":
+            x[i, L.i("pn", PERSONS.index(t.person))] = 1
         if "synth" in t.lex:
             x[i, L.i("synth")] = 1
     return x
@@ -248,6 +253,14 @@ def block_d(L: Layout) -> Block:
         s1.term([("head_oh", a), ("R_adj",), ("!", "bos")], ("hA_oh", a, 1))
         s1.term([("head_oh", a), ("m_num",), ("!", "bos")], ("hN_oh", a, 1))
         s1.term([("head_oh", a), ("art",), ("!", "bos")], ("hR_oh", a, 1))
+    # who could be the clause's subject: a noun or pronoun outside a place phrase and an of-phrase. A pronoun has
+    # its person from the embedding; a noun is third person, plural when it is or when "and" joins it to another.
+    s1.term([("R_n",), ("!", "z_pp"), ("!", "inof")], ("subjc", 0, 1))
+    s1.term([("R_n",), ("z_pp",), ("after_n",), ("!", "postv"), ("!", "inof")], ("subjc", 0, 1))  # "in the hall the queen"
+    third = [("R_n",), ("!", "pron"), ("!", "demo")]
+    s1.term(third + [("m_pl",)], ("pn", PERSONS.index("3pl"), 1))
+    s1.term(third + [("!", "m_pl"), ("npand",)], ("pn", PERSONS.index("3pl"), 1))
+    s1.term(third + [("!", "m_pl"), ("!", "npand")], ("pn", PERSONS.index("3sg"), 1))
     return Block("D", [head.build(), inof.build()], [s1.build()])
 
 
@@ -264,7 +277,8 @@ def block_e(L: Layout, V: Vocab) -> Block:
                      "inof>p_inof ofb_oh>p_ofb")  # a date follows its noun into an of-phrase
     heads = [mods.build(), *dets, prev_of.build()]
     for flag, dst in (("neg", "c_neg"), ("fut", "c_fut"), ("aux_past", "c_past"), ("be_any", "c_be"),
-                      ("have", "c_have"), ("do", "c_do"), ("R_v", "c_main"), ("can", "c_can"), ("must", "c_must")):
+                      ("have", "c_have"), ("do", "c_do"), ("R_v", "c_main"), ("can", "c_can"), ("must", "c_must"),
+                      ("be_past", "c_bpast"), ("be_pres", "c_bpres"), ("be_base", "c_bbase")):
         heads.append(HeadBuilder(L, "clause_" + flag).bilinear("clause_r", "clause_r", np.eye(P) * B)
                      .const(flag, B).const("bos", 1.5 * B).route(flag, dst).build())
     heads.append(HeadBuilder(L, "clause_subject").bilinear("clause_r", "clause_r", np.eye(P) * B)
@@ -272,9 +286,9 @@ def block_e(L: Layout, V: Vocab) -> Block:
                  .route("R_n", "c_subj").build())
     heads.append(HeadBuilder(L, "phrase_gender").bilinear("head_oh", "pos_oh", np.eye(P) * B)
                  .const("bos", 0.5 * B).route("gnd", "mgnd").build())  # each modifier reads its noun's gender
-    heads.append(HeadBuilder(L, "subject_gender").bilinear("clause_r", "clause_r", np.eye(P) * B)
-                 .bilinear("pos_oh", "pos_oh", table("before")).const("R_n", B).const("bos", 1.5 * B)
-                 .slope(-SLOPE).route("gnd", "sgnd").build())  # the clause's earliest noun
+    heads.append(HeadBuilder(L, "subject").bilinear("clause_r", "clause_r", np.eye(P) * B)
+                 .const("subjc", B).const("bos", 1.5 * B).slope(-SLOPE)
+                 .route("gnd", "sgnd").route("pn", "spn").build())  # the clause's earliest possible subject
     heads.append(HeadBuilder(L, "question").const("q", B).const("bos", 0.5 * B).route("q", "c_q").build())
     return Block("E", heads, decide(L, V))
 
@@ -286,7 +300,8 @@ def decide(L: Layout, V: Vocab) -> list:
                      ("hm_art", "hmART"), ("nd_def", "ndDEF"), ("nd_indef", "ndINDEF"), ("nd_art", "ndART"),
                      ("c_neg", "cNEG"), ("c_fut", "cFUT"), ("c_past", "cPAST"), ("c_be", "cBE"), ("c_have", "cHAVE"),
                      ("c_do", "cDO"), ("c_main", "cMAIN"), ("c_can", "cCAN"), ("c_must", "cMUST"),
-                     ("c_subj", "cSUBJ"), ("c_q", "cQ")):
+                     ("c_subj", "cSUBJ"), ("c_q", "cQ"), ("c_bpast", "cBPAST"), ("c_bpres", "cBPRES"),
+                     ("c_bbase", "cBBASE")):
         s1.ramp((src, 0), (dst, 0), 40.0)
     for d in range(1, 5):
         for a in range(P - d):
@@ -325,6 +340,9 @@ def decide(L: Layout, V: Vocab) -> list:
         s2.term([("be_base",), ("cFUT",)], ("bemark", 0, 1))
     if cop.get("present"):
         s2.term([("be_pres",)], ("bemark", 0, 1))
+    for word, need in (("past", [("cBPAST",)]), ("future", [("cBBASE",), ("cFUT",)]), ("present", [("cBPRES",)])):
+        if cop.get(word):  # the clause says a copula word (which then carries the person, not the verb)
+            s2.term(need, ("cBM", 0, 1))
     s2.term([("cNEG",), ("!", "cMAIN")], ("copneg", 0, 1))
     count = [] if g["plural_with_count"] else [("!", "hmN")]  # Urun: no plural after a count
     s2.term([("R_n",), ("m_pl",)] + count, ("o_pl", 0, 1))
