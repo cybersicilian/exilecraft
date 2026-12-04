@@ -104,7 +104,7 @@ public final class RealmLands {
     private static String kind(RegionKind k) {
         return switch (k) {
             case COAST -> "coast";
-            case RANGE, FELLS -> "ridge";
+            case RANGE, FELLS, HILLS -> "ridge";
             case SNOWFIELD -> "snow";
             case WASTE -> "waste";
             case MARSH -> "marsh";

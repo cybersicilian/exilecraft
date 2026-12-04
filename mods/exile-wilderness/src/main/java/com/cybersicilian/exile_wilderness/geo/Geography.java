@@ -262,7 +262,7 @@ public final class Geography {
         Voice voice = voices.get(region.voice());
         String form = switch (region.kind()) {
             case COAST, SEA, BAY, STRAIT, DEEPS -> "settlement_coast";
-            case RANGE, FELLS -> "settlement_high";
+            case RANGE, FELLS, HILLS -> "settlement_high";
             case WOOD -> "settlement_wood";
             case MARSH -> "settlement_marsh";
             default -> "settlement";

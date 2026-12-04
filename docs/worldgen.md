@@ -904,9 +904,19 @@ drawn from the seed, and every player sees the same map.
     `settlementNamesNow`, which answer from the cache or queue the work.
 
   Its kind is read from probes over its own cells (biome and land height), as fine as the old 9 by 9 over a
-  kilometre: sea, coast, range, fells, snowfield, waste, marsh, vale (a river runs through it), wood or downs. Its name is drawn in the voice of its ring: "Sedge Fells", "Yarrow Vale" and "Rowan Fells" in the
-  Wake; "Vale of Oris" and "Heights of Caereth" where the Starwatch named the land; "Braxara Valley"
+  kilometre: sea, coast, range, fells (high, open ground; the Ledger says "Uplands"), snowfield, waste, marsh, vale (a
+  river runs through it), wood, hills (rolling ground that is not high) or downs. Its name is drawn in the voice of its
+  ring: "Sedge Moor", "Yarrow Vale" and "Rowan Knolls" in the Wake;
+  "Vale of Oris" and "Heights of Caereth" where the Starwatch named the land; "Braxara Valley"
   where the Artificers did. A high region also names its highest point ("Harrowling Knott", "Mount Aurex").
+  - *Fells only on open heights* (Ian, 2026-12-04: "Why are so many places named Fells? Let's improve the naming
+    scheme for places"). Fells used to take any land region 45 blocks above the sea or with 60 blocks of relief, ahead
+    of vales, woods and downs, so most hilly country came out fells, and half the Settler fells forms said Fell or
+    Fells. Now high ground is fells only where it is open (wooded, a forest; cut by a river, a vale), relief alone
+    makes hills ("Ash Knolls", "Rowan Howes"), and the Settler fells forms are eight upland words with one Fell
+    (Moor, Heights, Tops, Uplands, High ..., Rigg, Heath). A voice keeps each kind word to one form. Existing worlds
+    keep the names their register holds; a region the terrain now reads as another kind is named afresh.
+    `RegionsTest.reliefAloneIsHillsNotFells`; the globe tool mirrors it (`tools/globe/js/geography.js`).
   - *Seas by shape* (Ian, 2026-12-01: "bodies of water need more variety"). A sea region's shape is read by
     `geo/SeaShape`: sixteen rays from its middle out to one and a half region spacings, each to the first land.
     Land close on two opposite bearings (the crossing under two thirds of a spacing) with open water two ways is a
@@ -961,7 +971,7 @@ drawn from the seed, and every player sees the same map.
     Fells", "Harrowling Knott Observatory", "Hedge House on Ashbourne". Founder and keeper are drawn as
     before. The wayside keeps its own names.
   - *Other mods' structures* on the adopted list (#158) either keep their culture title or take their place:
-    "Stronghold on Sedge Fells", "Sealed Gate of Aurex in Ashdale" (`landmark_titles.adopted`, with `{label}`
+    "Stronghold on Sedge Moor", "Sealed Gate of Aurex in Ashdale" (`landmark_titles.adopted`, with `{label}`
     and `{own}`).
   - *One naming table.* Landmark names come from `voices.json` too: a landmark's name is its culture's `place`
     word. `LandmarkNames` reads the file from the mod's jar, so worldgen threads need no server; a datapack's copy
