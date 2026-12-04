@@ -58,6 +58,7 @@ public final class LookAtJade implements IWailaPlugin {
     public void registerClient(IWailaClientRegistration registration) {
         registration.registerBlockComponent(LookAtMask.ForBlock.INSTANCE, Block.class);
         registration.registerEntityComponent(LookAtMask.ForEntity.INSTANCE, Entity.class);
+        registration.addBeforeRenderCallback(LookAtFit.INSTANCE);
     }
 
     /** The table lines the looker reads, as bits by line index. */
