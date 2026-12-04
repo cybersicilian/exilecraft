@@ -158,16 +158,34 @@ def english(model: Model, V: RVocab, text: str) -> str:
     return " ".join(w for w, _ in run(model, V, text))
 
 
+def _rows(V: RVocab, row: list[Src], found: list[tuple[int, int]]) -> list[list[Src]]:
+    """Every clause row the network reads for a sentence row, main clause first (as _clause splits it)."""
+    outer = top(found)
+    held = {i for a, b in outer for i in range(a, b + 1)}
+    out = [add_dropped(V.reader, [t for i, t in enumerate(row) if i not in held])]
+    for a, b in outer:
+        inner = [(x - a + 1, y - a + 1) for x, y in found if a <= x and y <= b and (x, y) != (a, b)]
+        out += _rows(V, [Src("", kind={"bos"})] + row[a:b + 1] + [Src(".", root=".", kind={"close", "synth"})],
+                     inner)
+    return out
+
+
 def explain(model: Model, V: RVocab, text: str) -> list[str]:
-    trace: dict = {}
-    toks = add_dropped(V.reader, sentences(V.reader, text, P, SLOTS)[0])
-    run(model, V, text, trace)
-    names = ["<s>"] + [t.text for t in toks[1:]]
+    """Where each attention head looks, per token, for every clause the network reads."""
     lines = []
-    for key, a in trace.items():
-        if key != "decoder":
-            lines.append(f"{key:22s} " + "  ".join(f"{names[i]}->{names[int(np.argmax(a[i]))]}"
-                                                  for i in range(1, len(names))))
+    for row in sentences(V.reader, text, P, SLOTS):
+        clauses = _rows(V, row, spans(V.spec, row))
+        for n, toks in enumerate(clauses):
+            trace: dict = {}
+            words = _decode(model, V, toks, trace)
+            names = ["<s>"] + [t.text for t in toks[1:]]
+            if len(clauses) > 1:
+                lines.append(f"-- clause {n + 1}{' (main)' if n == 0 else ''}: {' '.join(names[1:])}"
+                             f"  =>  {' '.join(w for w, _ in words)}")
+            for key, a in trace.items():
+                if key != "decoder":
+                    lines.append(f"{key:22s} " + "  ".join(f"{names[i]}->{names[int(np.argmax(a[i]))]}"
+                                                          for i in range(1, len(names))))
     return lines
 
 
