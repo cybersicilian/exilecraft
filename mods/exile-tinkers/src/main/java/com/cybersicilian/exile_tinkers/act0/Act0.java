@@ -65,7 +65,7 @@ public final class Act0 {
     public static final TagKey<Item> SOFT_STONES = TagKey.create(Registries.ITEM, ExileTinkers.id("soft_knapping_stones"));
     /** What strikes the chips off: any stone. */
     public static final TagKey<Item> HAMMERSTONES = TagKey.create(Registries.ITEM, ExileTinkers.id("hammerstones"));
-    /** Stock that can be laid down to whittle (sticks) or carve (bone), with a knife in the other hand. */
+    /** Stock that is laid down (sneak-use) to whittle (sticks) or carve (bone); a knife does the cutting. */
     public static final TagKey<Item> CARVING_STOCK = TagKey.create(Registries.ITEM, ExileTinkers.id("carving_stock"));
     /** What whittles and carves: any knife or blade. */
     public static final TagKey<Item> CARVING_KNIVES = TagKey.create(Registries.ITEM, ExileTinkers.id("carving_knives"));
@@ -148,7 +148,7 @@ public final class Act0 {
         FEATURES.register(modBus);
         modBus.addListener(Act0::fillTab);
         NeoForge.EVENT_BUS.addListener(Act0::addReloadListeners);
-        // High: a stick laid to whittle (knife in the other hand) must win over Core's sneak-use stick post.
+        // High: a stick laid to whittle by sneak-use must win over other sneak-use handlers (a plain use plants a post).
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, KnapEvents::onRightClickBlock);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, BarkStrips::onToolModify);
         NeoForge.EVENT_BUS.addListener(BarkStrips::onBareHand);

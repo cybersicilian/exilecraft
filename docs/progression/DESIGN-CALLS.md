@@ -7253,3 +7253,14 @@ wrong chip; a knife cut into a whittled piece only nicks it. Knapping now takes 
 
 By default: a knapped head records no missing pixels the way a whittled one does (`Carved`), because the 8x8 chip
 grid is not the item's sprite. The grade is its record.
+
+## Sticks: sneak-use lays one to whittle, a plain use plants a post (2026-12-04, Ian's call)
+
+Ian: "make it shift click to lay down, normal right click to place as a stockpile". Before, a sneak-use with a stick
+did both: it laid the stick to whittle only with a knife in the other hand, and otherwise planted a stockpile post.
+
+1. **Sneak-use** a stick (or a bone) on the top of a solid block lays it to whittle or carve, with no knife in the
+   other hand. The knife is needed only for the cutting (Exile Tinkers `act0/knapping/KnapEvents`).
+2. **Plain use** of a stick on the top of a solid block plants a stick post, once the block itself has had its say,
+   so a chest still opens and a stump still takes the stick (Exile Core `storage/StockpileEvents`, phase
+   `ITEM_AFTER_BLOCK`).
