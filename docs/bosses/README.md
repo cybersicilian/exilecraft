@@ -177,7 +177,14 @@ can read, and still Minecraftesque (box models, pixel art from palette ramps, tw
    the Regent's breath runs faster as it is hurt, by the controller's speed). A model that is a
    `BossGeoRenderer.GlowStrength` sets each bone's glow every frame, so a seam can flare and cool with its clip;
    a blow lands on its clip's impact frame through `FrontierBoss.windup`, so what you see is when it hits. The action controller's transition is **0**: GeckoLib blends into a triggered clip
-   over the transition before starting it, so any blend puts every frame that much behind the server. The boss keeps
+   over the transition before starting it, so any blend puts every frame that much behind the server. Cuts are
+   smooth all the same (Ian, 2026-12-03: "When animation cancelling for bosses, I'd like it to be smooth"): when a
+   move is cut short (by another move, a stagger, a finisher, death) or ends onto the idle, the next clip plays at
+   once and on time, and the jump eases off over a quarter second (`CutBlend.TICKS`). `BossGeoRenderer` does it for
+   every boss with no code of its own (`CutBlendClient`: each bone either clip moves keeps the difference between
+   where it was drawn and where the new pose puts it, and lets it go), and the server fades the cut move off the
+   hitboxes the same way (`BossParts.play` cuts the move before; `stop` eases a clip off; a pose held under the
+   moves, the Matriarch's hang, plays by `hold` and is never cut). The boss keeps
    the facing it had at the cue until its blows land, and a parted boss aims a blow where the model puts it:
    `BossParts.boneAt(clip, impactTick, bone)` is that bone's hitbox middle on the impact frame (the Regent's slam
    lands round its maul head), marked on the ground till it lands (`windup(ticks, GroundMark, land)`: the hit's edge

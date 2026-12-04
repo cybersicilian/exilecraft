@@ -383,7 +383,7 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
         controllers.add(new WorldClockController<>(this, "move", 6, state -> state.setAndContinue(IDLE)));
-        AnimationController<TollingRingEntity> action = new AnimationController<>(this, "action", 2, state -> PlayState.STOP);
+        AnimationController<TollingRingEntity> action = new AnimationController<>(this, "action", 0, state -> PlayState.STOP);
         action.triggerableAnim("toll", RawAnimation.begin().thenPlay("animation.tolling_ring.toll"));
         action.triggerableAnim("summon", RawAnimation.begin().thenPlay("animation.tolling_ring.summon"));
         for (int phase = 2; phase <= TollingRingBells.PHASES; phase++) {

@@ -73,7 +73,7 @@ final class MatriarchBody {
      */
     static void register(SplinterMatriarchEntity her, AnimatableManager.ControllerRegistrar controllers) {
         controllers.add(new WorldClockController<>(her, "move", 4, state -> state.setAndContinue(her.moving() ? WALK : IDLE)));
-        AnimationController<SplinterMatriarchEntity> action = new AnimationController<>(her, "action", 2, state -> PlayState.STOP);
+        AnimationController<SplinterMatriarchEntity> action = new AnimationController<>(her, "action", 0, state -> PlayState.STOP);
         for (Act act : Act.values()) {
             String clip = "animation.splinter_matriarch." + act.clip;
             action.triggerableAnim(act.clip, act == Act.POUNCE ? RawAnimation.begin().thenPlayAndHold(clip)

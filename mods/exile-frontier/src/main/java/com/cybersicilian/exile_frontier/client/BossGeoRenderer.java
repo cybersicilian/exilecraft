@@ -25,7 +25,8 @@ import software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer;
  * the storm inside. A boss dies by its own death clip, so vanilla's sideways topple and red death tint are left
  * out: it tints red only while hurt. A parted boss also shows its damage cracks ({@link BossCracks}), and a model that
  * is a {@link GlowStrength} sets each bone's glow (molten seams that breathe). A {@link BodyTurn} is drawn turned
- * (a climber on a wall or ceiling). Each boss brings only its {@link GeoModel} and shadow.
+ * (a climber on a wall or ceiling). A move cut short on its "action" controller eases into the next pose instead of
+ * jumping ({@link CutBlendClient}). Each boss brings only its {@link GeoModel} and shadow.
  */
 public class BossGeoRenderer<T extends Entity & GeoAnimatable> extends GeoEntityRenderer<T> {
     public BossGeoRenderer(EntityRendererProvider.Context context, GeoModel<T> model, float shadow) {
@@ -74,9 +75,28 @@ public class BossGeoRenderer<T extends Entity & GeoAnimatable> extends GeoEntity
         int colour(GeoBone bone, int inherited);
     }
 
+    /** Set while the model is drawn as posed this frame (not a layer's re-draw), until its first bone eases a cut. */
+    private boolean posed;
+
+    @Override
+    public void actuallyRender(PoseStack pose, T animatable, BakedGeoModel model, @Nullable RenderType type,
+            MultiBufferSource buffers, @Nullable VertexConsumer buffer, boolean isReRender, float partial, int light,
+            int overlay, int colour) {
+        posed = !isReRender;
+        try {
+            super.actuallyRender(pose, animatable, model, type, buffers, buffer, isReRender, partial, light, overlay, colour);
+        } finally {
+            posed = false;
+        }
+    }
+
     @Override
     public void renderRecursively(PoseStack pose, T animatable, GeoBone bone, RenderType type, MultiBufferSource buffers,
             VertexConsumer buffer, boolean isReRender, float partial, int light, int overlay, int colour) {
+        if (posed) { // GeckoLib has just posed the bones: a move cut short eases off before any is drawn
+            posed = false;
+            CutBlendClient.ease(getGeoModel(), animatable, getInstanceId(animatable));
+        }
         BonePass pass = bonePass;
         if (isReRender && pass != null) colour = pass.colour(bone, colour); // its damage or glow rides in its alpha
         super.renderRecursively(pose, animatable, bone, type, buffers, buffer, isReRender, partial, light, overlay, colour);

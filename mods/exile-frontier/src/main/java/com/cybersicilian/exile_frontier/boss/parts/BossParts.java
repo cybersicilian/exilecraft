@@ -125,6 +125,8 @@ public final class BossParts {
     private final Set<String> broken = new HashSet<>();
     private final BossPartEntity<?>[] entities;
     private @Nullable AnimationPlayer player;
+    /** Moves cut short, easing off the hitboxes. */
+    private final CutBlend cuts = new CutBlend();
     /** A second pose player that answers {@link #boneAt} without disturbing the hitboxes' own. */
     private @Nullable AnimationPlayer probe;
     /** Each hitbox bone's box in the model (Bedrock pixels), as the players' centre markers were built from. */
@@ -176,17 +178,25 @@ public final class BossParts {
         return wear(zone) == 3;
     }
 
-    /** Server: plays a clip of the model on the hitboxes, from its start (a no-op for clips the model hasn't got). */
+    /**
+     * Server: plays a clip of the model on the hitboxes, from its start (a no-op for clips the model hasn't got). A
+     * move cuts the move before it smoothly, as the clients draw it ({@link CutBlend}).
+     */
     public void play(String clip) {
-        if (player != null && player.getAnimation(clip) != null) {
-            player.stopAnimation(clip);
-            player.playAnimation(clip);
-        }
+        if (player != null) cuts.start(player, clip, false);
     }
 
-    /** Server: stops a clip early (a looping one, or a move cut short). */
+    /**
+     * Server: plays a clip on a track of its own under the moves, from its start (the Matriarch's hang, on her client
+     * "orient" controller): no move cuts it, and it cuts none.
+     */
+    public void hold(String clip) {
+        if (player != null) cuts.start(player, clip, true);
+    }
+
+    /** Server: stops a clip early (a looping one, or a move cut short), easing it off the hitboxes. */
     public void stop(String clip) {
-        if (player != null) player.stopAnimation(clip);
+        if (player != null) cuts.cut(player, clip);
     }
 
     /**
@@ -387,6 +397,7 @@ public final class BossParts {
         boolean walking = player.getAnimation("walk") != null
                 && Mth.lengthSquared(boss.getX() - boss.xo, boss.getZ() - boss.zo) > 1.0E-4;
         player.tick();
+        cuts.tick(player);
         loop("walk", walking);
         loop("idle", !walking);
         float yaw = boss.yBodyRot * Mth.DEG_TO_RAD;

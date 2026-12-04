@@ -194,7 +194,7 @@ public class SplinterMatriarchEntity extends PartedBoss implements GeoEntity, Bo
         entityData.set(POSE_BITS, (byte) (entityData.get(POSE_BITS) & ~3 | (hang ? 1 : 0) | (move ? 2 : 0)));
         // Her hitboxes hang with her: the hang clip is one held pose, so playing it afresh now and then costs nothing
         // and catches a rig built after she took hold.
-        if (hang && (!hangOn || tickCount % 20 == 0)) parts().play("hang");
+        if (hang && (!hangOn || tickCount % 20 == 0)) parts().hold("hang");
         if (!hang && hangOn) parts().stop("hang");
         hangOn = hang;
     }
