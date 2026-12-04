@@ -1,0 +1,111 @@
+# conlang: fantasy-language translators, compiled by hand
+
+Give it a vocabulary list and a few grammar lines; it writes a transformer that translates English into the
+language. No training: every weight is written by the program from the language's spec (weight-space
+programming), so the same English always reads the same way and every choice can be traced to a head or a unit
+(`translate --explain`). It is the Urun translator (`tools/urun/wsp`) made general: Urun is now one spec among
+others (`adapters/urun_adapter.py`), and compiling it reproduces the hand-built Urun network.
+
+```bash
+python3 tools/conlang/conlang.py new mytongue.txt          # a starter list
+python3 tools/conlang/conlang.py ask mytongue.txt --text "The king built the hall."   # what it still lacks
+python3 tools/conlang/conlang.py translate mytongue.txt -g "The king built the hall."
+python3 tools/conlang/conlang.py check examples/tazhri.txt   # the list's [examples] against the network
+python3 tools/conlang/conlang.py back examples/tazhri.txt "Ta mak rh* dovar."   # back into English; _ and * mask letters
+python3 tools/conlang/conlang.py save mytongue.txt out.npz   # the weights, with their sha256
+python3 tools/conlang/conlang.py urun                        # parity with the Urun rule translator
+```
+
+## The vocabulary list
+
+One word a line, `english = word`, under `[nouns]`, `[verbs]`, `[adjectives]`, `[adverbs]`, `[pronouns]`,
+`[determiners]`, `[conjunctions]`, `[prepositions]`, `[names]` (fixed names, `Sunken Foundry = Dunla Hosash`) or
+with the class inline (`oak = dru (noun)`). A preposition can be a word (`under = sab`) or a case (`in = @loc`).
+`[examples]` lines (`English => translation`) are golden checks. A `.csv` (`english,word,pos`) or a `.json` spec
+also loads. Grammar is `# key: value` lines:
+
+| key | values | Urun | example `tazhri.txt` |
+|---|---|---|---|
+| `order` | S, V, O, X (places, adverbs) in any order | SXOV | VSOX |
+| `np` | `of owner num N adj det`, reordered, with `art` anywhere if articles are words | of owner num N adj det | det num N adj owner of |
+| `adposition` | pre / post | post | pre |
+| `case_on` | phrase_end / head | phrase_end | head |
+| `verb_group` | `mod cop V` reordered | V cop mod | mod cop V |
+| `plural_with_count` | yes / no | no | yes |
+| affixes: `plural past future imperative participle gerund comparative superlative adverb ordinal negative` | `-x` suffix, `x-` prefix, `+x` particle after, `x+` particle before | `-im`, `-ka`, `ma-` ... | `-en`, `ta+`, `na+` |
+| `case.NAME`, `role.object/possessor/time/recipient` | an affix; which case each role takes | acc gen loc all ... | gen only |
+| `copula.present/past/future`, `modal.can/must` | words (present may be left out) | eka, eri; pa, tel | vai, vesa; pot, deb |
+| `question` | word and `start`/`end` | ne end | ku start |
+| `article.definite`, `article.indefinite` | a word (placed at `art` in `np`, or beside det) or an ending (on the word that bears the case, before the case) | none | none (`vessan.txt`: -en and ena; `ostrak.txt`: ta, last) |
+| `genders`, `gender.default`, `gender.ending.X`, `gender.CLASS`, `agree`, `gender_on_noun` | the classes; a noun's class from the list (`queen = reine (f)`), an ending rule or the default; the mark agreeing words take; which kinds agree (adj det art num); whether nouns show their own mark. `article.definite.f` gives an article a form per gender | none | none (`lirenna.txt`: m f, -o -a, lo/sa) |
+| `person.1sg` ... `person.3pl`, `person.3sg.f`, `pro_drop` | the subject's person and number on the finite word (the modal word, else the copula word, else the main verb; never an infinitive, imperative or participle), after the tense; a form per gender; `pro_drop: yes` leaves out a subject pronoun when a word agrees. A noun subject is 3sg, or 3pl when plural or joined by "and"; English "you" is read as singular | none | none (`varr.txt`: -im -ir -a/-e -um -ur -an, pro-drop) |
+| `complement`, `complementizer` | where a clause of saying or knowing goes: `S`, `X`, `O` or `V` puts it inside the main clause just before that part, `end` after it; the complementizer in affix notation, on the clause's last word (`+x`, `-x`) or first (`x+`, `x-`), whether the English says "that" or not | O, +ya | end, none (`sarn.txt`: V, +ke; `lirenna.txt`: ke+) |
+| `link`, `glide` | sandhi vowels | u, y | none |
+| `base`, `digits`, `places`, `zero`, `join` | numbers in any base | 12, gur mog | 10, dek |
+
+Words the list lacks are coined from the language's own sounds (counted from its words, or a `sounds` table in
+JSON), the same on every machine.
+
+## How the network works
+
+Six encoder blocks and a one-head decoder, described in `program.py`: A reads neighbours and word readings, B
+finds clause cuts and governors, C places each word (clause, after the verb or not, governor, case), D finds
+phrase heads, E decides each word (root, endings, said or not) and its sort key, F ranks the keys; the decoder
+reads words out by rank. A language's grammar is only which weights are written: the zone order comes from
+`order`, the slot order in a noun phrase from `np` (`keys.py`), the case bearer from `case_on` and the template
+(`program.bearers`), roots from the lexicon. `words.py` spells the result (endings, sandhi, numbers, coining).
+
+## Measured (2026-12-03)
+
+- Urun through the general compiler: 32/35 practice lines and 19/22 golden fixtures identical to the rule
+  translator, the same lines the hand-built network misses (complement clauses, "not yet cast", "left ... uncut").
+- Urun held-out (12 lines, frozen, sha256 3d4efa98...), evaluated once: 10/12. Misses: "the dark wood" (the network
+  uses the adjective *mok*, the reference the noun *mokan*) and "left the hazel long" (read as a state adjective).
+- Tazhri, a second language with hand-written expected lines (verb-first, prepositions, particles): 10/10.
+- Osvtest (`examples/osv-test.txt`, Ian's test language): object first (OSXV), head-final, hissing sounds, eight
+  cases, base 8, tense prefixes: 18/18 hand-written expected lines. It found one bug the Urun order hid: a leading
+  auxiliary ("Did the king see") counted as the verb, so the subject joined the objects; now only the verb that
+  ends a verb group (`vmark`) starts what comes after the verb.
+- Articles (2026-12-04): Vessan (definite ending, indefinite word) 8/8 and Ostrak (article word last, carrying
+  the case) 3/3, hand-written lines.
+- Gender (2026-12-04): Lirenna (two genders by list, ending rule and default; adjective and determiner
+  agreement; gendered article words; a predicate adjective agrees with the subject) 9/9 hand-written lines.
+- Verb agreement (2026-12-04): Varr (six person endings, a feminine 3sg, pro-drop; the person lands on the modal,
+  the copula or the verb; "the king and the queen" is plural; a subject after a fronted place phrase or after a
+  leading auxiliary or modal still counts) 12/12 hand-written lines.
+- Complement clauses (2026-12-04): Sarn (verb-final, the clause inside the main one before its verb, closed by
+  +ke; with and without "that", nested two deep, followed by an "and" clause) 8/8, and Lirenna (ke+ before an
+  after-placed clause) 2 more lines. A clause starts at "that" with a verb on each side and a new phrase next, or,
+  after a verb of saying or knowing (english.REPORT), at a phrase whose noun has a finite verb next ("told him the
+  hall would open"). Ranking nests: a clause's words from the complement's place on wait for it.
+- Spelled-out numbers equal their digits ("one hundred and forty-four" = 144, "two dozen" = 24) for 0-9999 in four
+  spellings each: `python3 tools/conlang/tests/test_numbers.py`.
+
+A progress bar on stderr shows compiling (each block) and checking (each line): `CONLANG_QUIET=1` silences it,
+`CONLANG_PROGRESS=1` forces it in a pipe. There is no training to wait for; compiling is the whole build.
+
+## Masked words: partial readings
+
+Hide what you don't know of a word and `back` reads what is left: `_` is one unknown letter, `*` (or `…`) any
+number of them.
+
+```bash
+python3 tools/conlang/conlang.py back examples/osv-test.txt "Theshes thusa hehe*."
+python3 tools/conlang/conlang.py back examples/varr.txt "Har d_vu da*."
+```
+
+Each masked word is matched against every root and ending the language has, spelled by its own speller, so a
+reading can never disagree with the forward direction (`mask.py`). The report gives, per masked word, how many
+readings fit and what they all share ("always hall; always case acc"), the likeliest few, and then English lines.
+A set of endings that fits many roots (or a root the lexicon lacks) keeps the root blank and keeps the English
+ending: "The king ___-ed the hall" (`hehe*` is some verb in the past, one of 6). Endings are tried in the order the
+language's own `[examples]` use them most, then fewest first. A line marked `=` translates forward to the very
+words it was read from: a reading the language would actually say. A mask with fewer than two letters reads only
+as an unknown word. `python3 tools/conlang/tests/test_mask.py` hides each word of every golden line (first two
+letters and `*`, then one letter as `_`) and counts how often the true English stays among the lines.
+
+## Not yet expressible (the switches to add next)
+
+Aspect and evidentials, relative-clause placement, question-word fronting, dual number, person for coordinated
+pronouns ("he and I" as 1pl), and a "that"-less clause whose subject is two nouns joined ("said the stone and
+the hall were old" reads as two clauses). Each is a new spec switch plus the units that read it; [#2154](https://github.com/cybersicilian/exilecraft/issues/2154).
