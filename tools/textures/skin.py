@@ -16,7 +16,7 @@ a soft sheen across metals; and painted detail from the material's swatch (``swa
 ChatGPT-painted sheet by ``swatches.py``; its light and dark shape the clusters, its colours are not used), or soft
 noise where there is none. Weathering and finishes paint over that.
 
-Finishes: rust, soot, verdigris (weathering); rivets, seams; filigree (engraved scrollwork, a texel wide); ticks
+Finishes: rust, soot, verdigris, chipped / primer (enamel flaked to engine bronze or grey primer) (weathering); rivets, seams; filigree (engraved scrollwork, a texel wide); ticks
 (degree marks down a fine hoop); cracks (molten, glowing); lightning (Resonance forks,
 glowing); grille (molten bars on the front); stitching (a tar seam inside the edge); frost (glass sparkle, glowing);
 stripe (a checked enamel band, glowing); casing / dark_casing (Create's casings: a frame a model pixel wide in the
@@ -41,11 +41,14 @@ SWATCH_DIR = os.path.join(HERE, "swatches")
 Box = tuple[int, int, int, int, int]
 GLOWING = {"ember", "resonance"}
 METALS = {"brass", "gold", "bellbronze", "copper", "iron", "steel", "blackened_iron", "cast_iron", "cobalt",
-          "silver", "electrum", "cinderite"}
+          "silver", "electrum", "cinderite", "chrome", "engine_bronze"}
 # Where each material's body sits on its ramp (0..1); the rest sit at the middle.
 BASE = {"brass": 0.55, "gold": 0.55, "bellbronze": 0.5, "copper": 0.42, "blackened_iron": 0.42, "cast_iron": 0.45,
         "iron": 0.45, "slag": 0.5, "cobalt": 0.55, "linen": 0.62, "glass": 0.6, "resonance": 0.6, "ember": 0.6,
-        "verdigris": 0.5, "storm_cloud": 0.45, "ink": 0.4, "raw_clay": 0.72}
+        "verdigris": 0.5, "storm_cloud": 0.45, "ink": 0.4, "raw_clay": 0.72,
+        "enamel": 0.72, "chrome": 0.55, "void_violet": 0.42, "engine_bronze": 0.45}
+# Polished and glossy surfaces mottle less: their detail is scaled down (chrome also carries a brighter highlight band).
+CALM = {"chrome": 0.3, "enamel": 0.55}
 # Vohr Ym Terat (docs/bosses/24): her blazing white sits high on its ramp; her shadow mass on the middle of its own.
 BASE.update({"wraith_white": 0.82, "umbra": 0.5})
 # The swatch each material paints its detail from, when the sheet has one.
@@ -149,14 +152,15 @@ class Skin:
         upright = side in UPRIGHT
         tone = np.full((hm, wm), BASE.get(material, 0.5) + LIFT[side])
         tone += (0.12 if upright else 0.04) * (0.5 - v) + 0.04 * (0.5 - u)
-        tone += self.detail(material, hm, wm, rng)
+        tone += self.detail(material, hm, wm, rng) * CALM.get(material, 1.0)
         if "dense" in finish:
             tone -= 0.15  # gel's rind: a deeper shade of the same slime
         if upright:
             tone -= 0.12 * smoothstep(0.7, 1.0, v)
         if material in METALS:
             band = u * 0.7 - v * 0.55 + 0.1
-            tone += 0.08 * np.exp(-((band - 0.25) / 0.15) ** 2) * (1.0 if upright else 0.5)
+            shine = 0.2 if material == "chrome" else 0.08
+            tone += shine * np.exp(-((band - 0.25) / 0.15) ** 2) * (1.0 if upright else 0.5)
         noise = (value_noise(rng, hm, wm, 1.5), value_noise(rng, hm, wm, 0.7), value_noise(rng, hm, wm, 3.5))
         rgb = self.colour(material, tone).astype(np.float64)
         rgb = self.weather(rgb, tone, side, u, v, noise, finish, upright)
@@ -241,6 +245,13 @@ class Skin:
         if "rust" in finish:
             m = (coarse > 0.7) & (fine > 0.42)
             rgb[m] = self.colour("copper", tone[m] * 0.3 + 0.1)
+        if finish & {"chipped", "primer"}:
+            # Enamel flaked off the metal under it (Acts 8-9): chips crowd the box's edges and corners, where enamel
+            # takes knocks, with a few scattered across the face. "chipped" shows dark engine bronze, "primer" grey.
+            under = "engine_bronze" if "chipped" in finish else "steel"
+            edge = np.minimum(np.minimum(u, 1 - u), np.minimum(v, 1 - v))
+            m = ((edge < 0.05 + 0.04 * broad) & (coarse > 0.6)) | ((coarse > 0.86) & (broad > 0.6))
+            rgb[m] = self.colour(under, np.clip(tone[m] * 0.55 + 0.05, 0.0, 0.7))
         if "soot" in finish and upright:
             m = v < (0.12 + 0.18 * coarse)
             rgb[m] = self.colour("blackened_iron", tone[m] * 0.6)

@@ -37,9 +37,12 @@ ASSETS = os.path.join(HERE, "..", "..", "mods", "exile-frontier", "src", "main",
 BOSSES = {"slag_regent": ["slag_regent"], "gale_orrery": ["gale_orrery", "orrery_planet", "loose_storm"],
           "tolling_ring": ["tolling_ring", "tolling_bell"], "foundry_keeper": ["foundry_keeper"],
           "splinter_matriarch": ["splinter_matriarch", "splinterling", "egg_sac"],
-          "mossback_engine": ["mossback_engine"]}
+          "mossback_engine": ["mossback_engine"],
+          "siege_loom": ["siege_loom"], "cannon_walker": ["cannon_walker"],
+          "drill_abbot": ["drill_abbot", "lay_brother"]}
 BOSSES["vohr_ym_terat"] = ["vohr_ym_terat"]
 BOSSES["ooze_regent"] = ["ooze_regent", "gel_cork"]
+BOSSES["concord_engine"] = ["concord_engine"]  # the three Act 9 hangar engines coupled (plan 25)
 # model: its other skins, the same UVs painted with materials swapped (``<model>_<variant>.png`` and its glowmask), for a
 # boss whose look follows where it rose: the Ooze Regent and its corks in earth slime on an earth slime island.
 VARIANTS: dict[str, dict[str, dict[str, str]]] = {"ooze_regent": {"earth": {"sky_slime": "earth_slime"}},
@@ -53,13 +56,11 @@ RETIME: dict[tuple[str, str], float] = {}
 CRACKS = {
     "slag_regent": {"zones": ["head", "core", "plate_chest", "plate_back", "plate_left", "plate_right", "maul", "ladle"],
                     "origins": ["torso", "left_leg", "right_arm", "left_arm"], "molten": True},
-    "gale_orrery": {"zones": ["glass", "bob", "vane"] + [f"segment_{i}" for i in range(8)] + ["planet_a", "planet_b"]
+    "gale_orrery": {"zones": ["glass", "bob"] + [f"segment_{i}" for i in range(8)] + ["planet_a", "planet_b"]
                     + [f"gimbal_{i}" for i in range(8)] + [f"orbit_{t}_{j}" for t in "ab" for j in range(4)],
                     "origins": ["cap_bottom", "cap_top", "ring_axle", "stem"]},
-    # The bells and the frame (#2038) crack by their own hits; the hub, chain and tenor are the Ring's own box.
-    "tolling_ring": {"zones": [f"bell_{i}" for i in range(8)] + [f"hoop_{i}" for i in range(8)]
-                     + [f"spoke_{i}" for i in range(4)],
-                     "origins": ["hub", "tenor_bell", "chain_1"]},
+    "tolling_ring": {"zones": [f"bell_{i}" for i in range(8)],
+                     "origins": ["hub", "tenor_bell", "hoop_2", "hoop_6"]},
     "foundry_keeper": {"zones": ["head", "cradle", "left_tongs"],
                        "origins": ["shell", "crucible", "right_arm", "left_leg"], "molten": True},
     # The heart gear cracks by its own hits (x2 while flipped); the shell from the middle plate out; moss never does.
@@ -70,11 +71,23 @@ CRACKS = {
     # The Splinter Core and the five spires crack by their own hits; her chitin splits along glowing Resonance lines.
     "splinter_matriarch": {"zones": ["core", "spire_a", "spire_b1", "spire_b2", "spire_c1", "spire_c2"],
                            "origins": ["thorax", "abdomen", "head", "leg_l2_femur", "leg_r3_femur"]},
+    # The carriage and jacquard crack by their own hits; a shuttle box breaks away and its side's picks end.
+    "siege_loom": {"zones": ["carriage", "jacquard", "shuttle_box_l", "shuttle_box_r"],
+                   "origins": ["girder_l", "girder_r", "truck_l", "truck_r", "reed"]},
+    # The mantlet, breech and barrel crack by their own hits; a mortar well wrecks at its share, leaving its stump.
+    "cannon_walker": {"zones": ["mantlet", "breech", "barrel", "mortar_l", "mortar_r"],
+                      "origins": ["hull", "turret", "leg_fl_shin", "leg_br_shin"]},
+    # The bit, gearbox, hopper and censer crack by their own hits; the treads and hood crack with the body.
+    "drill_abbot": {"zones": ["bit", "gearbox", "hopper", "censer"],
+                    "origins": ["hull", "torso", "tread_l", "tread_r", "hood"]},
 }
 # The mask (her weak spot), the spike and the blade crack by their own hits; her motley from the chest down.
 CRACKS["vohr_ym_terat"] = {"zones": ["mask", "spike", "blade"], "origins": ["bodice", "waist", "right_arm", "left_leg"]}
 # The nucleus (the weak point) cracks by its own hits, the crown's crystals as the body is hurt; gel never cracks.
 CRACKS["ooze_regent"] = {"zones": ["nucleus"], "origins": ["crown"]}
+# The heart, the kingpin, the bit and the card crack by their own hits; the deck, torso and jacquard with the body.
+CRACKS["concord_engine"] = {"zones": ["heart", "w_kingpin", "a_bit", "l_card"],
+                            "origins": ["w_hull", "a_torso", "l_jacquard", "w_leg_fl_shin", "w_leg_br_shin"]}
 # ``--only BOSS``: write just these bosses, so one boss's session never writes another's half-done drafts.
 ONLY: list[str] = []
 # ``--model NAME``: write just these models (a boss's projectile), leaving the rest of their boss's outputs alone.

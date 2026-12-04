@@ -30,6 +30,7 @@ or adds a row in the same shape.
 | 9 | The Siege Loom | **Woven Doom** | none | Weaves its attacks off a punched card |
 | 9 | The Cannon Walker | **Striding Battery** | none | A gun deck on heron legs |
 | 9 | The Drill Abbot | **Penitent Auger** | none | A monk with a drill (auger, augur) |
+| 9 *side* | The Concord Engine | **Threefold Colossus** | none | The three hangar engines coupled into one |
 | 9 *side* | Vohr Ym Terat | **Harlequin of Charon's Court** (Ian) | none | Her title; the bar's name is the bare name |
 | 10 Reach | The Escapement | **Stolen Hour** | none | Locks time and keeps the moment |
 | 10 Reach | The Crucible Wyrm | **Incandescent Leviathan** | none | 44 blocks of white-hot kiln glass |

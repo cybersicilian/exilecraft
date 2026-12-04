@@ -37,9 +37,10 @@ Status: **built** = a fight exists in `mods/exile-frontier/.../boss/` (models on
 | 8 | The Ender Dragon | new (vanilla rework) | Haul it out of the sky: harpoon and winch it down together | Vanilla dragon plus an enamel Seal harness | [11](11-ender-dragon.md) |
 | 9 *side* | The Gleam Consort | drafted (#55) | Cut your friend out: free the swallowed player before it digests them | Violet gel cube under an enamel veil | [12](12-gleam-consort.md) |
 | 9 *side* | Vohr Ym Terat | slice 1 built (#2069); placement Ian's (#2068) | Move the light: her reap falls along her shadow, so set the light that throws it off your friends | Six-block white harlequin, a gold mask clasped to a spike through a shadow head, a scythe | [24](24-vohr-ym-terat.md) |
-| 9 | The Siege Loom | new | Edit its pattern: plug the punched card's holes before it is read | Bridge-crane loom, 25-block beam | [13](13-siege-loom.md) |
-| 9 | The Cannon Walker | new | Get under the guns: cover to cover into its dead zone | Heron-legged gun deck, 8 blocks tall | [14](14-cannon-walker.md) |
-| 9 | The Drill Abbot | new | Dig in: trench the spoil deck so its Undercut stalls in the floor | Hooded monk on treads with a cone drill | [15](15-drill-abbot.md) |
+| 9 | The Siege Loom | new; model built | Edit its pattern: plug the punched card's holes before it is read | Bridge-crane loom, 25-block beam | [13](13-siege-loom.md) |
+| 9 | The Cannon Walker | new; model built | Get under the guns: cover to cover into its dead zone | Heron-legged gun deck, 8 blocks tall | [14](14-cannon-walker.md) |
+| 9 | The Drill Abbot | new; model built | Dig in: trench the spoil deck so its Undercut stalls in the floor | Hooded monk on treads with a cone drill | [15](15-drill-abbot.md) |
+| 9 *side* | The Concord Engine | new; model built | Uncouple it: spring each coupling by its own engine's verb (stall the lance, drop the kingpin, misread the card) | The Walker, the Abbot and the Loom coupled, 12.3 blocks | [25](25-concord-engine.md) |
 | 10 Reach | The Escapement | new | Walk the stopped moment: move to safety while time is locked | Walking longcase clock, 9.9 blocks | [16](16-escapement.md) |
 | 10 Reach | The Crucible Wyrm | new | Ride it: board at a breach, break beads, get off before the dive | 44-block serpent of kiln-glass beads | [17](17-crucible-wyrm.md) |
 | 10 Reach | The Arc Tyrant | new | Earth its landing: throw the target spire's breaker before the stroke | Crowned coil-chested conductor, 7.5 blocks | [18](18-arc-tyrant.md) |
@@ -137,9 +138,16 @@ can read, and still Minecraftesque (box models, pixel art from palette ramps, tw
    (`<boss>_model_prompt.txt`).
 2. **Rig script** (optional, `boss_drafts/<boss>_rig.py`): rebuilds parts the draft stepped badly, in place, with
    `tools/textures/geo_build.py` (rings, arcs and rods out of rotated cubes, sizes on the 0.5-pixel grid). The Orrery's
-   gale ring, gimbal, arms, moon and weathervane come from `gale_orrery_rig.py`.
+   gale ring, gimbal, arms, moon and weathervane come from `gale_orrery_rig.py`. A model built from scratch uses
+   `geo_rig.py`, the kit the Act 9 engines are rigged with: bones, two-bone limbs (`two_bone`: the Walker's legs plant
+   their feet, the Abbot's arm keeps its hand on its drill), clips sampled from a pose function (`sampled`), and
+   `point` / `extent` to check where a part lands. `subtree`, `graft` and `renamed` compose one boss from others' rigs:
+   the Concord Engine is the Walker, the Abbot and the Loom grafted under prefixes, so their skins and every clip
+   written for them play on the copies.
 3. **Materials** (`<boss>.materials.json`): each bone's palette ramp and finishes (verdigris, filigree, ticks, rivets,
-   rust, glow), painted by `geo_paint.py` / `skin.py` into a 2× HD skin and its `_glowmask`.
+   rust, glow), painted by `geo_paint.py` / `skin.py` into a 2× HD skin and its `_glowmask`. The Act 9 engines brought
+   `enamel`, `chrome`, `void_violet` and `engine_bronze`, and `chipped` / `primer` (enamel flaked to engine bronze or
+   grey at the edges); polished chrome and enamel mottle less (`skin.py`'s `CALM`) and chrome carries a brighter band.
 4. **Choreography** (`<model>.choreo.json`, or a script that writes it such as `gale_orrery_choreo.py`): key poses
    with easing, springs for what trails, hangs for what dangles, beats for a summon cut to its theme. `anim.py` bakes
    them at 20 fps into GeckoLib clips that replace the draft's of the same name. A clip that stays on the ground
@@ -448,3 +456,8 @@ planning pass left them follow.
 - Summon: the hatch opens on the Hollow Star with the Echoes optional (roster; plan), or the three Echo Cores set in the pod's panel (changes the roster's gate).
 - Length: 8 to 10 minutes, 3 phases (plan), or Hollow Star length with 4 phases.
 - Put-back: position and health both ways (plan), position only, or health only upward.
+
+**25 Concord Engine**
+- Where it sits: an optional Act 9 capstone, open once all three engines have fallen, that gates nothing (plan), the real rung 9 boss with the three as its first wave, or a Recurrence or Afterlight encounter only.
+- What it opens: nothing beyond its drops (plan), or a CelesTech or Act 10 Reach shortcut.
+- The name: *The Concord Engine, Threefold Colossus* (plan), or Ian's own.
