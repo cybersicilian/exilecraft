@@ -1,32 +1,32 @@
 #!/usr/bin/env python3
-"""A language in one file: `.conlang`, a zip holding the spec, both translators' weights, the font and a manifest.
+"""A language in one file: `.conlang` (v2), a zip of sections a loader can load. See docs/conlang.md § contract.
 
-  python3 tools/conlang/bundle.py pack SPEC OUT.conlang [--font PATH ...] [--no-font]  write the bundle
-  python3 tools/conlang/bundle.py info X.conlang                            what is in it
-  python3 tools/conlang/bundle.py verify X.conlang                          hashes, rebuilt weights, the checks
-  python3 tools/conlang/bundle.py translate X.conlang "English text"        into the language, from the bundle
-  python3 tools/conlang/bundle.py back X.conlang "text in the language"     back into English, from the bundle
+  python3 tools/conlang/bundle.py pack SPEC OUT.conlang [--check LINES]   write the bundle
+  python3 tools/conlang/bundle.py info X.conlang                          what is in it
+  python3 tools/conlang/bundle.py verify X.conlang                        hashes, rebuilt derived sections, checks
+  python3 tools/conlang/bundle.py translate X.conlang "English text"      into the language, from the bundle
+  python3 tools/conlang/bundle.py back X.conlang "text in the language"   back into English, from the bundle
 
-Inside (every part's sha256 is in the manifest):
+Inside:
 
-  manifest.json             format, version, name, the compiler's commit, parts, weight hashes, check scores
-  spec.json                 the language: grammar, lexicon, names, coined words, examples (Spec.to_json)
-  translator/forward.npz    English -> the language, every weight (numpy savez; names as translator.weight_arrays)
-  translator/back.npz       the language -> English, every weight
-  font/...                  the language's script and font: by default made from the spec by font/script.py
-                            (script.json, <Name>.ttf, specimen.png, minecraft/); --font PATH ships other files
-  provenance.json           for a dialect: its base bundle and what it changed (dialect.py), when there is one
-  README.md                 the same, for a person who unzips it
+  manifest.json   {"format": "conlang", "version": 2, "id", "name", "created", "compiler": commit,
+                   "sections": {KIND: {"version", "files": {path: sha256}, "requires": [KIND...], "derived": bool}},
+                   "scores": {KIND: {...}}}
+  <KIND>/...      one folder a section: lexicon, grammar, corpus, translator, dialect, and whatever else is
+                  registered in tools/conlang/sections/ (script, culture, ...)
+  README.md       the same, for a person who unzips it
 
-The weights are written from the spec with no training, so the compiler can rebuild them: `verify` does, and says
-whether they match. Loading runs the bundle's own weights in a network laid out from its spec, so a bundle keeps
-working when the compiler's weights move on, as long as the layout is the same (else loading says so)."""
+Source sections are lossless: a bundle reopens and saves back with the same bytes. Derived ones (the translator's
+weights, the script) are rebuilt from the source when saving; `verify` rebuilds them and compares hashes. A
+section this reader doesn't know, or knows only in an older version, is carried through untouched. v1 bundles
+(spec.json, translator/*.npz, font/, provenance.json) still open, and save as v2."""
 from __future__ import annotations
 
 import argparse
+import copy
 import hashlib
-import io
 import json
+import re
 import subprocess
 import sys
 import time
@@ -34,26 +34,27 @@ import zipfile
 from dataclasses import dataclass, field
 from pathlib import Path
 
-import numpy as np
-
 HERE = Path(__file__).resolve().parent
-sys.path[:0] = [str(HERE), str(HERE / "back"), str(HERE / "adapters")]
-from nn import Model  # noqa: E402
+for _p in (HERE, HERE / "back", HERE / "adapters"):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
+import sections  # noqa: E402
+from sections._io import EPOCH, dump, undump  # noqa: E402
 from spec import Spec  # noqa: E402
-from translator import compile_spec, translate, weight_arrays, weights_hash  # noqa: E402
 
-FORMAT, VERSION = "conlang", 1
+FORMAT, VERSION = "conlang", 2
 SUFFIX = ".conlang"
+Files = dict[str, bytes]
+# v1's fixed layout, read once into v2 sections: v1 path prefix -> (section, path inside it)
+V1_PARTS = (("translator/", "translator", ""), ("font/", "script", ""), ("provenance.json", "dialect", "provenance.json"))
 
 
-def _sha(b: bytes) -> str:
+def sha(b: bytes) -> str:
     return hashlib.sha256(b).hexdigest()
 
 
-def _npz(arrays: dict[str, np.ndarray]) -> bytes:
-    buf = io.BytesIO()
-    np.savez_compressed(buf, **arrays)
-    return buf.getvalue()
+def slug(name: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-") or "language"
 
 
 def _commit() -> str:
@@ -64,61 +65,276 @@ def _commit() -> str:
         return ""
 
 
-def _font_files(paths: list[Path]) -> dict[str, bytes]:
-    """font/<relative path> -> bytes, from files and folders as the font generator wrote them."""
-    out: dict[str, bytes] = {}
-    for p in paths:
-        if p.is_dir():
-            for f in sorted(x for x in p.rglob("*") if x.is_file() and not x.name.startswith(".")):
-                out["font/" + f.relative_to(p).as_posix()] = f.read_bytes()
-        else:
-            out["font/" + p.name] = p.read_bytes()
-    return out
+@dataclass
+class Carried:
+    """A section this reader can't read (unknown, or newer than its module): its manifest entry and files, as found."""
+    entry: dict
+    files: Files
 
 
-def _load_arrays(model: Model, arrays: dict[str, np.ndarray]) -> None:
-    """Put a bundle's weights into a network laid out from its spec (the inverse of weight_arrays)."""
-    want = weight_arrays(model)
-    if want.keys() != arrays.keys() or any(want[k].shape != arrays[k].shape for k in want):
-        raise ValueError("this bundle's weights don't fit the network this compiler lays out from its spec "
-                         "(it was written by another version: see manifest.json's compiler commit)")
-    for blk in model.blocks:
-        for hi, hd in enumerate(blk.heads):
-            for n in ("WQ", "WK", "WV", "WO"):
-                setattr(hd, n, arrays[f"{blk.name}.h{hi}.{hd.name}.{n}"])
-        for mi, m in enumerate(blk.mlps):
-            for n in ("W1", "b1", "W2"):
-                setattr(m, n, arrays[f"{blk.name}.mlp{mi}.{n}"])
-    for n in ("WQ", "WK", "WV", "WO"):
-        setattr(model.decoder, n, arrays[f"decoder.{n}"])
+@dataclass
+class Language:
+    """A language as the builder holds it: the spec (sections beyond its own fields in spec.extra), and the
+    sections carried through untouched."""
+    spec: Spec
+    carried: dict[str, Carried] = field(default_factory=dict)
+
+    def without_derived(self) -> "Language":
+        """A copy whose derived sections are dropped, so packing rebuilds them from the source."""
+        s = copy.copy(self.spec)
+        s.extra = {k: v for k, v in self.spec.extra.items() if not ((sec := sections.get(k)) and sec.derived)}
+        return Language(s, dict(self.carried))
 
 
-def _builders():
-    from reverse import compile_reverse, english  # noqa: E402  (back/ imports this package's modules)
-    return compile_reverse, english
+# --- writing ---------------------------------------------------------------------------------------------------
+def build(lang: Language, lines: list[str] | None = None, check: bool = True) -> tuple[dict, Files]:
+    """The manifest and every file of the bundle (zip path -> bytes). Derived sections are rebuilt."""
+    lang = lang.without_derived()
+    entries: dict[str, dict] = {}
+    files: Files = {}
+    packed: dict[str, Files] = {}
+    for sec in sections.ordered():
+        if sec.kind in lang.carried:
+            continue
+        part = sec.pack(lang)
+        if not part:
+            continue
+        packed[sec.kind] = part
+        entries[sec.kind] = {"version": sec.version, "files": {p: sha(b) for p, b in sorted(part.items())},
+                             "requires": list(sec.requires), "derived": sec.derived}
+        files |= {f"{sec.kind}/{p}": b for p, b in part.items()}
+    for kind, c in sorted(lang.carried.items()):
+        entries[kind] = c.entry
+        files |= {f"{kind}/{p}": b for p, b in c.files.items()}
+    for kind, e in entries.items():
+        missing = [r for r in e.get("requires", []) if r not in entries]
+        if missing:
+            raise ValueError(f"section {kind} needs {', '.join(missing)}, which this language doesn't have")
+    scores: dict[str, dict] = {}
+    descs: dict[str, str] = {}
+    for sec in sections.ordered():
+        if sec.kind in packed:
+            obj = sec.load(packed[sec.kind])
+            descs[sec.kind] = sec.describe(obj)
+            if check:
+                sc = sec.score(lang, obj, lines or [])
+                if sc:
+                    scores[sec.kind] = sc
+    manifest = {"format": FORMAT, "version": VERSION, "id": slug(lang.spec.name), "name": lang.spec.name,
+                "created": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "compiler": _commit(),
+                "sections": dict(sorted(entries.items())), "scores": scores}
+    files["README.md"] = _readme(manifest, descs).encode()
+    return manifest, dict(sorted(files.items()))
 
 
-def _scores(s: Spec, fwd, FV, rev, RV, lines: list[str] | None = None) -> dict:
-    """The spec's examples: forward exact, and the round trip English -> language -> English -> language; and the
-    round trip on any further English lines (`pack --check FILE`)."""
-    _, english = _builders()
+def save(lang: Language, out: Path, lines: list[str] | None = None, check: bool = True) -> dict:
+    manifest, files = build(lang, lines, check)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    tmp = out.with_suffix(out.suffix + ".part")
+    with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as z:
+        for name, b in [("manifest.json", dump(manifest))] + list(files.items()):
+            info = zipfile.ZipInfo(name, EPOCH)
+            info.compress_type = zipfile.ZIP_STORED if name.endswith(".npz") else zipfile.ZIP_DEFLATED
+            z.writestr(info, b)
+    tmp.replace(out)
+    return manifest
 
-    def trip(en: str) -> tuple[str, bool]:
-        x = translate(fwd, FV, en)
-        return x, translate(fwd, FV, english(rev, RV, x)) == x
-    exact = trips = 0
-    for ex in s.examples:
-        x, ok = trip(ex["en"])
-        exact += x == ex.get("out", x)
-        trips += ok
-    out = {"examples": len(s.examples), "forward_exact": exact, "round_trips": trips}
-    if lines:
-        out |= {"lines": len(lines), "line_round_trips": sum(trip(en)[1] for en in lines)}
-    if getattr(s, "structure", None):  # the list's [structure] mock-ups, as structure.py scores them
-        import structure
-        res = structure.evaluate(s, [structure.Mock(m["en"], m["mock"]) for m in s.structure])
-        out |= {"structure": len(s.structure), "structure_exact": res.exact}
-    return out
+
+def pack(s: Spec, out: Path, lines: list[str] | None = None, check: bool = True) -> dict:
+    """A spec (dialect provenance, culture and the rest in s.extra) to a .conlang."""
+    return save(Language(s), out, lines, check)
+
+
+def _readme(m: dict, descs: dict[str, str]) -> str:
+    out = [f"# {m['name']}", "", f"A `.conlang` bundle (format {m['format']} v{m['version']}), made {m['created']}.",
+           "", "| Section | Kind | What |", "| --- | --- | --- |"]
+    for kind, e in m["sections"].items():
+        out.append(f"| `{kind}/` | {'derived' if e.get('derived') else 'source'} | "
+                   f"{descs.get(kind) or ', '.join(e.get('files', {}))} |")
+    for kind, sc in m["scores"].items():
+        if sc.get("examples"):
+            out += ["", f"Examples: {sc['forward_exact']}/{sc['examples']} translated exactly, "
+                        f"{sc['round_trips']}/{sc['examples']} round trips."]
+        if sc.get("lines"):
+            out.append(f"Further lines: {sc['line_round_trips']}/{sc['lines']} round trips.")
+        if sc.get("structure"):
+            out.append(f"Structure mock-ups: {sc['structure_exact']}/{sc['structure']} said in the mocked order.")
+    out += ["", "Every weight was written from the language by hand-written rules, not trained. Run it with "
+                "`tools/conlang/conlang.py translate|back THIS.conlang \"text\"` in the exilecraft repository.", ""]
+    return "\n".join(out)
+
+
+# --- reading ---------------------------------------------------------------------------------------------------
+@dataclass
+class Bundle:
+    path: Path
+    manifest: dict
+    lang: Language
+    notes: list[str] = field(default_factory=list)   # what the loader carried or couldn't read, in plain words
+    stored: dict[str, Files] = field(default_factory=dict)
+
+    @property
+    def spec(self) -> Spec:
+        return self.lang.spec
+
+    @classmethod
+    def open(cls, path: Path | str) -> "Bundle":
+        path = Path(path)
+        with zipfile.ZipFile(path) as z:
+            raw = {n: z.read(n) for n in z.namelist() if not n.endswith("/")}
+        m = undump(raw.get("manifest.json", b"{}"))
+        if not isinstance(m, dict) or m.get("format") != FORMAT:
+            raise ValueError(f"{path} is not a .conlang bundle")
+        if m.get("version", 0) > VERSION:
+            raise ValueError(f"{path} is format v{m['version']}; this reader knows v{VERSION}")
+        if m.get("version") == 1:
+            m, raw = _from_v1(m, raw, path)
+        stored: dict[str, Files] = {}
+        for kind, e in m["sections"].items():
+            part: Files = {}
+            for p, h in e["files"].items():
+                b = raw.get(f"{kind}/{p}")
+                if b is None:
+                    raise ValueError(f"{path}: {kind}/{p} is in the manifest but not in the zip")
+                if h and sha(b) != h:
+                    raise ValueError(f"{path}: {kind}/{p} does not match its sha256 in the manifest")
+                part[p] = b
+            stored[kind] = part
+        for kind, e in m["sections"].items():
+            missing = [r for r in e.get("requires", []) if r not in m["sections"]]
+            if missing:
+                raise ValueError(f"{path}: section {kind} needs {', '.join(missing)}, which the bundle lacks")
+        notes: list[str] = []
+        known: dict[str, sections.Section] = {}
+        carried: dict[str, Carried] = {}
+        for kind, e in m["sections"].items():
+            sec = sections.get(kind)
+            if sec and e.get("version", 1) <= sec.version:
+                known[kind] = sec
+                continue
+            why = "unknown to this reader" if not sec else f"v{e['version']}, newer than this reader's v{sec.version}"
+            if sec and sec.spec_keys:
+                raise ValueError(f"{path}: section {kind} is {why}, and the language can't be read without it")
+            carried[kind] = Carried(e, stored[kind])
+            notes.append(f"{kind}: {why}; carried through untouched")
+        d: dict = {"name": m.get("name", path.stem)}
+        objs: dict[str, object] = {}
+        for kind, sec in known.items():
+            obj = sec.load(stored[kind])
+            if sec.spec_keys:
+                d |= obj if isinstance(obj, dict) else {}
+            else:
+                objs[kind] = obj
+            notes += [f"{kind}: {p}" for p in sec.check(obj)]
+        s = Spec.from_json(d)
+        s.extra.update(objs)
+        return cls(path, m, Language(s, carried), notes, stored)
+
+    def part(self, kind: str) -> object:
+        """A section's loaded object (spec.extra), or None."""
+        return self.spec.extra.get(kind)
+
+    def network(self, which: str) -> tuple:
+        """(model, vocab) for "forward" or "back", run on the bundle's stored weights: the translator section's
+        `network` (kept here for callers of v1's Bundle.forward/back)."""
+        sec = sections.get("translator")
+        if not sec:
+            raise ValueError("no translator section is registered")
+        return sec.module.network(self.spec, which)
+
+    def forward(self) -> tuple:
+        return self.network("forward")
+
+    def back(self) -> tuple:
+        return self.network("back")
+
+    def verify(self) -> list[str]:
+        """Every file against its hash (done on open); each derived section rebuilt from the source and compared;
+        each section's own checks; and the scores, run on the bundle's stored weights."""
+        out = [f"{k}: {len(e['files'])} file(s), sha256 ok" for k, e in self.manifest["sections"].items()]
+        fresh = self.lang.without_derived()
+        for kind in self.manifest["sections"]:
+            sec = sections.get(kind)
+            if not sec or kind in self.lang.carried:
+                continue
+            if sec.derived and self.manifest["version"] == 1:
+                out.append(f"{kind}: packed by the v1 writer; save the bundle again to get v2 hashes to check")
+            elif sec.derived:
+                rebuilt = sec.pack(fresh)
+                same = {p: sha(b) for p, b in rebuilt.items()} == self.manifest["sections"][kind]["files"]
+                out.append(f"{kind}: " + ("rebuilt from the source, the same bytes" if same else
+                                          "rebuilt from the source, DIFFERENT (this compiler writes it otherwise; the "
+                                          "bundle runs as stored)"))
+            if not sec.spec_keys:
+                obj = self.spec.extra.get(kind)
+                out += [f"{kind}: {p}" for p in sec.check(obj)]
+            sc = sec.score(self.lang, self.spec.extra.get(kind), [])
+            if sc.get("examples") is not None:
+                out.append(f"{kind}: examples {sc['forward_exact']}/{sc['examples']} exact, "
+                           f"{sc['round_trips']}/{sc['examples']} round trips"
+                           + (f"; structure {sc['structure_exact']}/{sc['structure']}" if sc.get("structure") else ""))
+        out += [f"note: {n}" for n in self.notes]
+        return out
+
+    def problems(self) -> list[str]:
+        """verify's failures only: what makes `verify` exit non-zero."""
+        return [x for x in self.verify() if "DIFFERENT" in x or x.startswith("note: ") and "carried" not in x]
+
+
+def _from_v1(m: dict, raw: Files, path: Path) -> tuple[dict, Files]:
+    """A v1 bundle's parts as v2 sections (spec.json split into the spec's sections)."""
+    spec = Spec.from_json(undump(raw["spec.json"]))
+    from types import SimpleNamespace
+    files: Files = {}
+    entries: dict[str, dict] = {}
+    for sec in sections.ordered():
+        if sec.spec_keys:
+            part = sec.pack(SimpleNamespace(spec=spec))
+            entries[sec.kind] = {"version": sec.version, "files": {p: sha(b) for p, b in part.items()}, "requires": [],
+                                 "derived": False}
+            files |= {f"{sec.kind}/{p}": b for p, b in part.items()}
+    for name, b in raw.items():
+        for prefix, kind, as_ in V1_PARTS:
+            if name.startswith(prefix):
+                p = as_ or name[len(prefix):]
+                e = entries.setdefault(kind, {"version": 1, "files": {}, "requires": [],
+                                              "derived": kind != "dialect"})
+                e["files"][p] = sha(b)
+                files[f"{kind}/{p}"] = b
+    tr = m.get("translators")
+    if tr and "translator" in entries:
+        files["translator/layout.json"] = dump(tr)
+        entries["translator"]["files"]["layout.json"] = sha(files["translator/layout.json"])
+        entries["translator"]["requires"] = ["lexicon", "grammar"]
+    v2 = {"format": FORMAT, "version": 1, "id": slug(m.get("name", path.stem)), "name": m.get("name", path.stem),
+          "created": m.get("created", ""), "compiler": (m.get("compiler") or {}).get("commit", ""),
+          "sections": entries, "scores": {"translator": m["checks"]} if m.get("checks") else {}}
+    return v2, files
+
+
+# --- any spec ---------------------------------------------------------------------------------------------------
+def load_spec(arg: str) -> Spec:
+    """A spec from a .conlang bundle, a list (.txt; a dialect is resolved against its base), a .csv, a .json, or
+    "urun". A dialect's provenance is in spec.extra["dialect"]."""
+    if arg.endswith(SUFFIX):
+        return Bundle.open(Path(arg)).spec
+    if arg == "urun":
+        from urun_adapter import urun_spec
+        return urun_spec()
+    p = Path(arg)
+    if p.suffix == ".txt":
+        import dialect  # dialects are built by dialect.py
+        if dialect.read(p).base:
+            s, prov = dialect.resolve(p)
+            s.extra["dialect"] = prov
+            return s
+    return Spec.load(p)
+
+
+def load_with_provenance(arg: str) -> tuple[Spec, dict | None]:
+    s = load_spec(arg)
+    prov = s.extra.get("dialect")
+    return s, prov if isinstance(prov, dict) else None
 
 
 def read_lines(paths: list[Path]) -> list[str]:
@@ -131,198 +347,46 @@ def read_lines(paths: list[Path]) -> list[str]:
     return out
 
 
-def _made_font(s: Spec) -> dict[str, bytes]:
-    """font/... from the pixel-script generator (font/script.py make_font): the language's own script and font."""
-    sys.path.insert(0, str(Path(__file__).resolve().parent / "font"))
-    from script import make_font
-    return {"font/" + k: v for k, v in make_font(s).items()}
-
-
-def pack(s: Spec, out: Path, fonts: list[Path] | None = None, check: bool = True,
-         lines: list[str] | None = None, provenance: dict | None = None, make_font: bool = True) -> dict:
-    compile_reverse, _ = _builders()
-    fwd, FV = compile_spec(s)
-    rev, RV = compile_reverse(s)
-    spec_b = (json.dumps(s.to_json(), indent=1, ensure_ascii=False) + "\n").encode()
-    fa, ba = weight_arrays(fwd), weight_arrays(rev)
-    parts = {"spec.json": spec_b, "translator/forward.npz": _npz(fa), "translator/back.npz": _npz(ba)}
-    parts |= _font_files(fonts or []) if fonts else _made_font(s) if make_font else {}
-    if provenance:
-        parts["provenance.json"] = (json.dumps(provenance, indent=1, ensure_ascii=False) + "\n").encode()
-    font_desc = None
-    for d in ("font/font.json", "font/script.json"):  # script.py's script.json describes the script it made
-        if d in parts:
-            font_desc = json.loads(parts[d])
-            break
-    manifest = {
-        "format": FORMAT, "version": VERSION, "name": s.name,
-        "created": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "compiler": {"commit": _commit()},
-        "translators": {
-            "forward": {"from": "English", "to": s.name, "file": "translator/forward.npz",
-                        "weights_sha256": weights_hash(fwd), "weights": int(sum(a.size for a in fa.values())),
-                        "d_model": fwd.L.d},
-            "back": {"from": s.name, "to": "English", "file": "translator/back.npz",
-                     "weights_sha256": weights_hash(rev), "weights": int(sum(a.size for a in ba.values())),
-                     "d_model": rev.L.d}},
-        "font": {"files": sorted(k for k in parts if k.startswith("font/")), "description": font_desc}
-        if any(k.startswith("font/") for k in parts) else None,
-        "checks": _scores(s, fwd, FV, rev, RV, lines) if check else None,
-        "provenance": provenance,
-    }
-    parts["README.md"] = _readme(manifest).encode()
-    manifest["parts"] = {k: {"sha256": _sha(v), "bytes": len(v)} for k, v in sorted(parts.items())}
-    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
-        z.writestr("manifest.json", json.dumps(manifest, indent=1, ensure_ascii=False) + "\n")
-        for k, v in sorted(parts.items()):
-            z.writestr(k, v, zipfile.ZIP_STORED if k.endswith(".npz") else zipfile.ZIP_DEFLATED)
-    return manifest
-
-
-def _readme(m: dict) -> str:
-    t = m["translators"]
-    lines = [f"# {m['name']}", "", f"A `.conlang` bundle (format {m['format']} v{m['version']}), made {m['created']}.",
-             "", "| Part | What |", "| --- | --- |",
-             "| `spec.json` | the language: grammar, lexicon, names, coined words, examples |",
-             f"| `translator/forward.npz` | English to {m['name']}: {t['forward']['weights']:,} weights, d_model "
-             f"{t['forward']['d_model']}, sha256 `{t['forward']['weights_sha256'][:16]}…` |",
-             f"| `translator/back.npz` | {m['name']} to English: {t['back']['weights']:,} weights, d_model "
-             f"{t['back']['d_model']}, sha256 `{t['back']['weights_sha256'][:16]}…` |"]
-    if m["font"]:
-        lines.append(f"| `font/` | the font: {', '.join(f.split('/', 1)[1] for f in m['font']['files'])} |")
-    if m["checks"] and m["checks"]["examples"]:
-        c = m["checks"]
-        lines += ["", f"Examples: {c['forward_exact']}/{c['examples']} translated exactly, {c['round_trips']}/"
-                      f"{c['examples']} round trips."]
-    if m["checks"] and m["checks"].get("lines"):
-        c = m["checks"]
-        lines.append(f"Further lines: {c['line_round_trips']}/{c['lines']} round trips.")
-    if m["checks"] and m["checks"].get("structure"):
-        c = m["checks"]
-        lines.append(f"Structure mock-ups: {c['structure_exact']}/{c['structure']} said in the mocked order.")
-    lines += ["", "Every weight was written from the spec by hand-written rules, not trained. Run it with "
-                  "`tools/conlang/bundle.py translate|back THIS.conlang \"text\"` in the exilecraft repository.", ""]
-    return "\n".join(lines)
-
-
-@dataclass
-class Bundle:
-    path: Path
-    manifest: dict
-    spec: Spec
-    _z: zipfile.ZipFile = field(repr=False)
-
-    @classmethod
-    def open(cls, path: Path) -> "Bundle":
-        z = zipfile.ZipFile(path)
-        m = json.loads(z.read("manifest.json"))
-        if m.get("format") != FORMAT:
-            raise ValueError(f"{path} is not a .conlang bundle")
-        if m.get("version", 0) > VERSION:
-            raise ValueError(f"{path} is format v{m['version']}; this reader knows v{VERSION}")
-        return cls(path, m, Spec.from_json(json.loads(z.read("spec.json"))), z)
-
-    def read(self, part: str) -> bytes:
-        b = self._z.read(part)
-        if _sha(b) != self.manifest["parts"][part]["sha256"]:
-            raise ValueError(f"{part} does not match its sha256 in the manifest")
-        return b
-
-    def arrays(self, which: str) -> dict[str, np.ndarray]:
-        with np.load(io.BytesIO(self.read(self.manifest["translators"][which]["file"]))) as f:
-            return {k: f[k] for k in f.files}
-
-    def forward(self):
-        model, V = compile_spec(self.spec)
-        _load_arrays(model, self.arrays("forward"))
-        return model, V
-
-    def back(self):
-        compile_reverse, _ = _builders()
-        model, V = compile_reverse(self.spec)
-        _load_arrays(model, self.arrays("back"))
-        return model, V
-
-    def font(self) -> dict[str, bytes]:
-        return {p: self.read(p) for p in (self.manifest["font"] or {}).get("files", [])}
-
-    def verify(self) -> list[str]:
-        """Each part against its hash; the weights against the ones this compiler writes from the spec; the checks."""
-        out = [f"{p}: sha256 ok" for p in self.manifest["parts"] if self.read(p) is not None]
-        compile_reverse, _ = _builders()
-        built = {"forward": compile_spec(self.spec)[0], "back": compile_reverse(self.spec)[0]}
-        for k, model in built.items():
-            same = weights_hash(model) == self.manifest["translators"][k]["weights_sha256"]
-            out.append(f"{k} weights: " + ("the same as this compiler writes from the spec" if same else
-                                           "differ from what this compiler writes now (the bundle's run as stored)"))
-        fwd, FV = self.forward()
-        rev, RV = self.back()
-        c = _scores(self.spec, fwd, FV, rev, RV)
-        out.append(f"examples: {c['forward_exact']}/{c['examples']} exact, {c['round_trips']}/{c['examples']} "
-                   "round trips")
-        return out
-
-
-def load_spec(arg: str) -> Spec:
-    """A spec from a .conlang bundle, a list (.txt), a .csv, a .json, or "urun"."""
-    return load_with_provenance(arg)[0]
-
-
-def load_with_provenance(arg: str) -> tuple[Spec, dict | None]:
-    """The spec, and for a dialect (a list whose header says `# dialect_of: X.conlang`) what dialect.resolve
-    recorded of its base and its changes; None for anything else."""
-    if arg.endswith(SUFFIX):
-        b = Bundle.open(Path(arg))
-        return b.spec, b.manifest.get("provenance")
-    if arg == "urun":
-        from urun_adapter import urun_spec
-        return urun_spec(), None
-    p = Path(arg)
-    if p.suffix == ".txt":
-        import dialect  # dialects are built by dialect.py
-        if dialect.read(p).base:
-            return dialect.resolve(p)
-    return Spec.load(p), None
+def info(b: Bundle) -> str:
+    m = b.manifest
+    out = [f"{m['name']} ({m['id']}): .conlang v{m['version']}, made {m['created']}, compiler {m['compiler'][:10]}"]
+    for kind, e in m["sections"].items():
+        size = sum(len(x) for x in b.stored.get(kind, {}).values())
+        out.append(f"  {kind:12s} v{e['version']} {'derived' if e.get('derived') else 'source '} "
+                   f"{len(e['files']):3d} file(s) {size:>12,} bytes" +
+                   (f"  needs {', '.join(e['requires'])}" if e.get("requires") else ""))
+    for kind, sc in m.get("scores", {}).items():
+        out.append(f"  scores[{kind}]: " + ", ".join(f"{k} {v}" for k, v in sc.items()))
+    out += [f"  note: {n}" for n in b.notes]
+    return "\n".join(out)
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("cmd", choices=["pack", "info", "verify", "translate", "back"])
     ap.add_argument("args", nargs="+")
-    ap.add_argument("--font", type=Path, action="append", default=[], help="a font file or folder (repeatable)")
-    ap.add_argument("--no-font", action="store_true", help="ship no font (else font/script.py makes one)")
     ap.add_argument("--no-check", action="store_true", help="skip scoring the examples when packing")
     ap.add_argument("--check", type=Path, action="append", default=[],
                     help="more English lines to round-trip when packing (text, or a fixtures .json; repeatable)")
     a = ap.parse_args()
     if a.cmd == "pack":
         out = Path(a.args[1])
-        if out.suffix != SUFFIX:
-            out = out.with_suffix(SUFFIX)
-        s, prov = load_with_provenance(a.args[0])
-        m = pack(s, out, a.font, not a.no_check, read_lines(a.check), prov, not a.no_font)
-        print(f"wrote {out} ({out.stat().st_size:,} bytes): {len(m['parts'])} parts")
-        if m["checks"]:
-            c = m["checks"]
-            print(f"examples: {c['forward_exact']}/{c['examples']} exact, {c['round_trips']}/{c['examples']} round trips"
-                  + (f"; further lines: {c['line_round_trips']}/{c['lines']} round trips" if c.get("lines") else "")
-                  + (f"; structure: {c['structure_exact']}/{c['structure']}" if c.get("structure") else ""))
+        out = out if out.suffix == SUFFIX else out.with_suffix(SUFFIX)
+        m = pack(load_spec(a.args[0]), out, read_lines(a.check), not a.no_check)
+        print(f"wrote {out} ({out.stat().st_size:,} bytes): {', '.join(m['sections'])}")
+        for kind, sc in m["scores"].items():
+            print(f"{kind}: " + ", ".join(f"{k} {v}" for k, v in sc.items()))
         return 0
+    if a.cmd in ("translate", "back"):  # translation is conlang.py's verb; kept here for the v1 command lines
+        import conlang
+        sys.argv = ["conlang.py", a.cmd, *a.args]
+        return conlang.main()
     b = Bundle.open(Path(a.args[0]))
     if a.cmd == "info":
-        print(json.dumps({k: v for k, v in b.manifest.items() if k != "parts"}, indent=1, ensure_ascii=False))
-        for p, v in b.manifest["parts"].items():
-            print(f"  {p:28s} {v['bytes']:>12,} bytes  {v['sha256'][:16]}…")
+        print(info(b))
     elif a.cmd == "verify":
         print("\n".join(b.verify()))
-    elif a.cmd == "translate":
-        model, V = b.forward()
-        for t in a.args[1:]:
-            print(translate(model, V, t))
-    else:
-        _, english = _builders()
-        model, V = b.back()
-        for t in a.args[1:]:
-            print(english(model, V, t))
+        return 1 if b.problems() else 0
     return 0
 
 

@@ -80,6 +80,9 @@ class Spec:
     seed: str = ""
     genders: dict[str, str] = field(default_factory=dict)   # english lemma -> gender class, where the list says
     structure: list[dict[str, str]] = field(default_factory=list)  # [structure]: {"en", "mock"} (structure.py)
+    # sections beyond the spec's own fields, by KIND (culture, script, dialect provenance, ...): what a list's
+    # claimed lines parse to (sections/: parse) or what a .conlang stored (sections/: load). Not in to_json.
+    extra: dict[str, object] = field(default_factory=dict)
 
     def __post_init__(self):
         g = json.loads(json.dumps(DEFAULT_GRAMMAR))
@@ -124,23 +127,35 @@ class Spec:
         structure: list[dict[str, str]] = []
         genders: dict[str, str] = {}
         section = ""
+        import sections  # a [section] or header key this reader doesn't own goes to the section module that does
+        claimed: dict[str, list[str]] = {}
+        owner = None
         for raw in text.splitlines():
             line = raw.strip()
+            m = re.match(r"\[(\w+)\]$", line)
+            if m:
+                section = m.group(1).lower()
+                owner = sections.owner_of_head(section)
+                if owner:
+                    claimed.setdefault(owner.kind, []).append(raw)
+                continue
+            if owner:  # every line of a claimed block, as written, up to the next [section]
+                claimed[owner.kind].append(raw)
+                continue
             if not line:
                 continue
             m = re.match(r"#\s*([\w.]+)\s*:\s*(.*)$", line)
             if m:
                 key, val = m.group(1).lower(), m.group(2).split("(")[0].strip()
-                if key == "name":
+                by = sections.owner_of_key(key) if key != "name" else None
+                if by:
+                    claimed.setdefault(by.kind, []).append(raw)
+                elif key == "name":
                     name = val
                 else:
                     _header(grammar, key, val)
                 continue
             if line.startswith("#"):
-                continue
-            m = re.match(r"\[(\w+)\]$", line)
-            if m:
-                section = m.group(1).lower()
                 continue
             if section == "examples" and "=>" in line:
                 en, out = line.split("=>", 1)
@@ -164,7 +179,8 @@ class Spec:
                 if t.lower() not in POS_SECTION and t.lower() not in SECTIONS:
                     genders[eng.lower()] = t
             _add(lex, eng, m.group(1), pos)
-        return cls(name, grammar, lex, names=names, examples=examples, genders=genders, structure=structure)
+        return cls(name, grammar, lex, names=names, examples=examples, genders=genders, structure=structure,
+                   extra=sections.parse_claimed(claimed))
 
     def to_json(self) -> dict:
         return {"name": self.name, "seed": self.seed, "grammar": self.grammar, "sounds": self.sounds,

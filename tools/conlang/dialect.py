@@ -139,7 +139,8 @@ def _load_base(bp: str) -> tuple[Spec, dict | None]:
     import bundle
     if bp.endswith(".conlang"):
         b = bundle.Bundle.open(Path(bp))
-        return b.spec, b.manifest.get("provenance")
+        prov = b.spec.extra.get("dialect")
+        return b.spec, prov if isinstance(prov, dict) else None
     if bp.endswith(".txt") and read(Path(bp)).base:
         return resolve(bp)
     return bundle.load_spec(bp), None
