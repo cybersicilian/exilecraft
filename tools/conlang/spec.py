@@ -37,13 +37,15 @@ POS_SECTION = {"noun": "nouns", "n": "nouns", "verb": "verbs", "v": "verbs", "ad
                "adp": "prepositions", "postposition": "prepositions"}
 AFFIXES = ("plural", "past", "future", "imperative", "participle", "gerund", "comparative", "superlative", "adverb",
            "ordinal", "negative")
-NP_PARTS = ("of", "owner", "num", "N", "adj", "det")
+NP_PARTS = ("of", "owner", "num", "N", "adj", "det")   # and "art", optional: where an article word stands
+ARTICLES = ("definite", "indefinite")
 ROLES = ("object", "possessor", "time", "recipient")
 DEFAULT_GRAMMAR = {
     "order": "SVOX", "np": ["det", "owner", "num", "adj", "N", "of"], "adposition": "pre", "case_on": "phrase_end",
     "verb_group": ["mod", "cop", "V"], "plural_with_count": True, "affixes": {}, "cases": {},
     "roles": {"object": "acc", "possessor": "gen", "time": "loc", "recipient": "all"},
     "copula": {"present": "", "past": "", "future": ""}, "modals": {}, "question": {"word": "", "at": "end"},
+    "article": {"definite": "", "indefinite": ""},
     "sandhi": {"link": "", "glide": ""}, "numbers": {"base": 10, "digits": [], "places": [], "zero": "", "join": " "},
 }
 DEFAULT_SOUNDS = {"onsets": {"k": 3, "t": 3, "r": 3, "n": 3, "m": 2, "s": 2, "l": 2, "d": 2, "v": 1, "th": 1},
@@ -174,6 +176,24 @@ class Spec:
             section = "prepositions"
         return lemma in self.lex(section)
 
+    def article(self, kind: str) -> tuple[str, str]:
+        """("word", w) for an article said as its own word, ("affix", a) for one joined to the phrase, ("", "")
+        for none. kind: definite or indefinite."""
+        v = self.g["article"].get(kind, "")
+        if not v:
+            return "", ""
+        return ("affix", v) if re.fullmatch(r"-\S+|\S+-|\+\S+|\S+\+", v) else ("word", v)
+
+    def np_template(self) -> list[str]:
+        """The noun-phrase order with an `art` place when an article is a word: where `np` puts it, or else beside
+        det on det's far side from the noun ("all the kings", "kings the all")."""
+        np_ = list(self.g["np"])
+        if "art" in np_ or not any(self.article(k)[0] == "word" for k in ARTICLES):
+            return np_
+        d, n = np_.index("det"), np_.index("N")
+        np_.insert(d if d < n else d + 1, "art")
+        return np_
+
     def cases(self) -> list[str]:
         """Case names in a fixed order, 'none' first: the network's case one-hot."""
         return ["none"] + sorted(self.g["cases"])
@@ -232,8 +252,11 @@ def validate(s: Spec) -> None:
     g = s.g
     if sorted(g["order"]) != sorted("SVOX"):
         raise ValueError(f"order must use S, V, O and X once each, not {g['order']!r}")
-    if sorted(g["np"]) != sorted(NP_PARTS):
-        raise ValueError(f"np must order {' '.join(NP_PARTS)}, each once: {g['np']}")
+    if sorted(p for p in g["np"] if p != "art") != sorted(NP_PARTS) or g["np"].count("art") > 1:
+        raise ValueError(f"np must order {' '.join(NP_PARTS)} (and art, if you like), each once: {g['np']}")
+    for k, v in g["article"].items():
+        if k not in ARTICLES or (v and not re.fullmatch(r"[^\s+-]+|-\S+|\S+-|\+\S+|\S+\+", v)):
+            raise ValueError(f"article.{k}: {v!r} (a word, or an ending as -x, x-, +x, x+)")
     if g["adposition"] not in ("pre", "post") or g["case_on"] not in ("phrase_end", "head"):
         raise ValueError("adposition is pre or post; case_on is phrase_end or head")
     if sorted(g["verb_group"]) != ["V", "cop", "mod"]:

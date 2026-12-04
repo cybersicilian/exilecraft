@@ -19,9 +19,10 @@ P = 32       # positions per sentence, the BOS included
 SLOTS = 12   # names, figures and unknown words per sentence
 TENSES = ["none", "past", "fut", "imp"]
 DERIVS = ["none", "ptcp", "adv", "cmp", "sup", "ger", "ord"]
+DEFS = ["none", "def", "indef"]   # an article said as an ending
 MORPH = ["past", "part", "3s", "pl", "gen", "ing", "cmp", "sup", "ly", "ord", "base"]
 LEX = ["can_noun", "can_verb", "can_adj", "can_adv", "pron", "posspron", "det", "pldet", "demo", "conj", "joinconj",
-       "casep", "postp", "of", "ofword", "to", "art", "num", "name", "there", "time", "and", "comma", "close", "q",
+       "casep", "postp", "of", "ofword", "to", "art", "art_def", "art_indef", "num", "name", "there", "time", "and", "comma", "close", "q",
        "be_pres", "be_past", "be_base", "have", "do", "fut", "can", "must", "neg", "aux_past", "slotword"]
 OPEN = ("nouns", "verbs", "adjectives", "adverbs")
 
@@ -53,6 +54,7 @@ class Vocab:
             rr[(p, "punct")] = p
         g = s.g
         extra = {g["copula"].get(k, "") for k in ("present", "past", "future")} | set(g["modals"].values())
+        extra |= {s.article(k)[1] for k in ("definite", "indefinite") if s.article(k)[0] == "word"}
         roots = [""] + sorted((set(rr.values()) | extra) - {""})
         return cls(s, sorted(english), roots, rr, s.cases())
 
@@ -128,7 +130,7 @@ def _sentence(V: Vocab, sent: str, names: list[str]) -> list[Token]:
                 lx.add("casep"); t.case_of = case
             else:
                 lx.add("postp")
-        lx |= {f for f, ok in (("to", low == "to"), ("there", low == "there"), ("time", w.lemma in TIME),
+        lx |= {f for f, ok in (("to", low == "to"), ("art_def", low == "the"), ("art_indef", low in ("a", "an")), ("there", low == "there"), ("time", w.lemma in TIME),
                                 ("and", low == "and"), ("comma", low == ","), ("close", low in ".!?;:"),
                                 ("q", low == "?"), ("be_pres", low in {"am", "is", "are"}),
                                 ("be_past", low in {"was", "were"}), ("be_base", low in {"be", "been", "being"}),

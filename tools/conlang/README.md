@@ -26,7 +26,7 @@ also loads. Grammar is `# key: value` lines:
 | key | values | Urun | example `tazhri.txt` |
 |---|---|---|---|
 | `order` | S, V, O, X (places, adverbs) in any order | SXOV | VSOX |
-| `np` | `of owner num N adj det`, reordered | of owner num N adj det | det num N adj owner of |
+| `np` | `of owner num N adj det`, reordered, with `art` anywhere if articles are words | of owner num N adj det | det num N adj owner of |
 | `adposition` | pre / post | post | pre |
 | `case_on` | phrase_end / head | phrase_end | head |
 | `verb_group` | `mod cop V` reordered | V cop mod | mod cop V |
@@ -35,6 +35,7 @@ also loads. Grammar is `# key: value` lines:
 | `case.NAME`, `role.object/possessor/time/recipient` | an affix; which case each role takes | acc gen loc all ... | gen only |
 | `copula.present/past/future`, `modal.can/must` | words (present may be left out) | eka, eri; pa, tel | vai, vesa; pot, deb |
 | `question` | word and `start`/`end` | ne end | ku start |
+| `article.definite`, `article.indefinite` | a word (placed at `art` in `np`, or beside det) or an ending (on the word that bears the case, before the case) | none | none (`vessan.txt`: -en and ena; `ostrak.txt`: ta, last) |
 | `link`, `glide` | sandhi vowels | u, y | none |
 | `base`, `digits`, `places`, `zero`, `join` | numbers in any base | 12, gur mog | 10, dek |
 
@@ -61,6 +62,8 @@ reads words out by rank. A language's grammar is only which weights are written:
   cases, base 8, tense prefixes: 18/18 hand-written expected lines. It found one bug the Urun order hid: a leading
   auxiliary ("Did the king see") counted as the verb, so the subject joined the objects; now only the verb that
   ends a verb group (`vmark`) starts what comes after the verb.
+- Articles (2026-12-04): Vessan (definite ending, indefinite word) 8/8 and Ostrak (article word last, carrying
+  the case) 3/3, hand-written lines.
 - Spelled-out numbers equal their digits ("one hundred and forty-four" = 144, "two dozen" = 24) for 0-9999 in four
   spellings each: `python3 tools/conlang/tests/test_numbers.py`.
 
@@ -69,6 +72,6 @@ A progress bar on stderr shows compiling (each block) and checking (each line): 
 
 ## Not yet expressible (the switches to add next)
 
-Articles, gender or noun-class agreement, subject-verb agreement, adjective agreement, aspect and evidentials,
+Gender or noun-class agreement, subject-verb agreement, adjective agreement, aspect and evidentials,
 relative-clause placement, question-word fronting, pro-drop, dual number, and complement clauses ("told him the
 hall would open"). Each is a new spec switch plus the units that read it; [#2154](https://github.com/cybersicilian/exilecraft/issues/2154).

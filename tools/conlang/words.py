@@ -42,9 +42,10 @@ TENSE_AFFIX = {"past": "past", "fut": "future", "imp": "imperative"}
 
 
 def inflect(s: Spec, root: str, *, neg: bool, pl: bool, deriv: str, tense: str, case: str,
-            gloss: str) -> list[tuple[str, str]]:
-    """A root and its endings, in a fixed order: (not) stem, plural, derivation, tense, case. Particles become
-    words of their own; the gloss rides on the stem's word."""
+            gloss: str, definite: str = "none") -> list[tuple[str, str]]:
+    """A root and its endings, in a fixed order: (not) stem, plural, derivation, tense, article, case. Particles
+    become words of their own; the gloss rides on the stem's word. definite: none, def or indef (an article that is
+    an ending; an article that is a word comes as its own root)."""
     a = s.g["affixes"]
     before: list[tuple[str, str]] = []
     after: list[tuple[str, str]] = []
@@ -52,6 +53,8 @@ def inflect(s: Spec, root: str, *, neg: bool, pl: bool, deriv: str, tense: str, 
     steps = [(neg, a.get("negative", ""), "NEG"), (pl, a.get("plural", ""), "PL"),
              (deriv in DERIV_AFFIX, a.get(DERIV_AFFIX.get(deriv, ""), ""), deriv.upper()),
              (tense in TENSE_AFFIX, a.get(TENSE_AFFIX.get(tense, ""), ""), tense.upper()),
+             (definite != "none", s.g["article"].get({"def": "definite", "indef": "indefinite"}.get(definite, ""), ""),
+              definite.upper()),
              (case != "none", s.g["cases"].get(case, ""), case.upper())]
     for on, affix, tag in steps:
         if not on or not affix:

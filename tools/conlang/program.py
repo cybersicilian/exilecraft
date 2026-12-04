@@ -31,7 +31,7 @@ import numpy as np
 
 from nn import DT, Block, HeadBuilder, Layout, Logic, Model
 from keys import build_order, key_size, slots_of
-from tokens import DERIVS, LEX, MORPH, P, SLOTS, TENSES, Token, Vocab
+from tokens import DEFS, DERIVS, LEX, MORPH, P, SLOTS, TENSES, Token, Vocab
 
 B, BOSD, BOSX, SLOPE, MASK = 2000.0, 1000.0, 3000.0, 20.0, -1e5
 
@@ -59,7 +59,8 @@ def layout(V: Vocab) -> Layout:
         vfree vok ingstart auxany n_nn drop_there leadc R_v R_p demo_det demo_pron own R_adj R_n m_det m_num R_adv vg
         lv rv vmark open R_pf conjw postp_tok gin gout hf modany vgopen be_any gc_acc
         postv z_pp z_obj nx_open nx_and npand h_isn h_npand h_time inof
-        hm_adj hm_det hm_num hm_pldet nd_det nd_adj nd_num c_neg c_fut c_past c_be c_have c_do c_main c_can c_must c_subj c_q
+        hm_adj hm_det hm_num hm_pldet nd_det nd_adj nd_num m_art hm_def hm_indef hm_art nd_def nd_indef nd_art
+        hmDEF hmINDEF hmART ndDEF ndINDEF ndART c_neg c_fut c_past c_be c_have c_do c_main c_can c_must c_subj c_q
         hmA hmD hmN hmPL ndD ndA ndN cNEG cFUT cPAST cBE cHAVE cDO cMAIN cCAN cMUST cSUBJ cQ d1 d2 d3 d4
         rd_noun rd_pron rd_verb rd_adj rd_adv rd_det rd_conj rd_postp rd_punct
         passive imp bemark copneg timehead bearer modh
@@ -68,9 +69,10 @@ def layout(V: Vocab) -> Layout:
         L.add(f)
     C = len(V.cases)
     for name, n in (("gcase", C), ("gc", C), ("clause_oh", P), ("clause_r", P), ("ofh_oh", P),
-                    ("head_oh", P), ("ofb_oh", P), ("prevpos", P), ("p_ofb", P), ("hm_oh", P), ("hd_oh", P), ("hA_oh", P), ("hN_oh", P), ("anchor", P),
+                    ("head_oh", P), ("ofb_oh", P), ("prevpos", P), ("p_ofb", P), ("hm_oh", P), ("hd_oh", P), ("hA_oh", P), ("hN_oh", P), ("hR_oh", P),
+                    ("anchor", P),
                     ("sub", len(slots_of(V.spec))), ("root", len(V.roots)), ("o_deriv", len(DERIVS)),
-                    ("o_tense", len(TENSES)), ("o_case", C), ("key", key_size(V.spec)),
+                    ("o_tense", len(TENSES)), ("o_case", C), ("o_def", len(DEFS)), ("key", key_size(V.spec)),
                     ("rank_oh", P), ("rank_e", P), ("outpos", P)):
         L.add(name, n)
     return L
@@ -197,6 +199,10 @@ def block_b(L: Layout, V: Vocab) -> Block:
     s2.term([("R_adj",)], ("modany", 0, 1))
     s2.term([("m_det",)], ("modany", 0, 1))
     s2.term([("m_num",)], ("modany", 0, 1))
+    s2.term([("art",)], ("modany", 0, 1))  # every article points at its noun, said or not (an ending needs it too)
+    for kind, flag in (("definite", "art_def"), ("indefinite", "art_indef")):
+        if V.spec.article(kind)[0] == "word":  # an article said as its own word
+            s2.term([(flag,)], ("m_art", 0, 1))
     s3 = Logic(L)
     for out, members in (("gin", ("vg", "R_pf", "of", "open")), ("gout", ("vg", "R_pf", "open")),
                          ("vgopen", ("vmark", "open")), ("ginn", ("vg", "R_pf", "of", "open", "R_n")),
@@ -237,15 +243,19 @@ def block_d(L: Layout) -> Block:
         s1.term([("head_oh", a), ("m_det",), ("!", "bos")], ("hd_oh", a, 1))
         s1.term([("head_oh", a), ("R_adj",), ("!", "bos")], ("hA_oh", a, 1))
         s1.term([("head_oh", a), ("m_num",), ("!", "bos")], ("hN_oh", a, 1))
+        s1.term([("head_oh", a), ("art",), ("!", "bos")], ("hR_oh", a, 1))
     return Block("D", [head.build(), inof.build()], [s1.build()])
 
 
 def block_e(L: Layout, V: Vocab) -> Block:
-    mods = routes(HeadBuilder(L, "modifiers").bilinear("pos_oh", "hm_oh", np.eye(P) * B).const("bos", 0.5 * B), "R_adj>hm_adj m_det>hm_det m_num>hm_num pldet>hm_pldet")
+    mods = routes(HeadBuilder(L, "modifiers").bilinear("pos_oh", "hm_oh", np.eye(P) * B).const("bos", 0.5 * B), "R_adj>hm_adj m_det>hm_det m_num>hm_num pldet>hm_pldet "
+                  "art_def>hm_def art_indef>hm_indef m_art>hm_art")
     dets = [HeadBuilder(L, "phrase_" + t).bilinear("head_oh", key, np.eye(P) * B).const("bos", 0.5 * B)
             .route(flag, dst).build()
             for t, key, flag, dst in (("det", "hd_oh", "m_det", "nd_det"), ("adj", "hA_oh", "R_adj", "nd_adj"),
                                       ("num", "hN_oh", "m_num", "nd_num"))]
+    dets.append(routes(HeadBuilder(L, "phrase_art").bilinear("head_oh", "hR_oh", np.eye(P) * B).const("bos", 0.5 * B),
+                       "art_def>nd_def art_indef>nd_indef m_art>nd_art").build())
     prev_of = routes(HeadBuilder(L, "prev_of").bilinear("pos_oh", "pos_oh", table("prev", B)),
                      "inof>p_inof ofb_oh>p_ofb")  # a date follows its noun into an of-phrase
     heads = [mods.build(), *dets, prev_of.build()]
@@ -263,7 +273,8 @@ def block_e(L: Layout, V: Vocab) -> Block:
 def decide(L: Layout, V: Vocab) -> list:
     s1 = Logic(L)  # soft averages to bits; distances to the phrase's noun; readings
     for src, dst in (("hm_adj", "hmA"), ("hm_det", "hmD"), ("hm_num", "hmN"), ("hm_pldet", "hmPL"), ("nd_det", "ndD"),
-                     ("nd_adj", "ndA"), ("nd_num", "ndN"),
+                     ("nd_adj", "ndA"), ("nd_num", "ndN"), ("hm_def", "hmDEF"), ("hm_indef", "hmINDEF"),
+                     ("hm_art", "hmART"), ("nd_def", "ndDEF"), ("nd_indef", "ndINDEF"), ("nd_art", "ndART"),
                      ("c_neg", "cNEG"), ("c_fut", "cFUT"), ("c_past", "cPAST"), ("c_be", "cBE"), ("c_have", "cHAVE"),
                      ("c_do", "cDO"), ("c_main", "cMAIN"), ("c_can", "cCAN"), ("c_must", "cMUST"),
                      ("c_subj", "cSUBJ"), ("c_q", "cQ")):
@@ -317,7 +328,7 @@ def decide(L: Layout, V: Vocab) -> list:
     s2.term([("after_n",), ("!", "postv")], ("leadstop", 0, 1))  # "in the spring the woodward": a new phrase
     for f in ("pron", "name"):  # "told him the tale": a pronoun or name before a second object is the one it goes to
         s2.term([("R_n",), (f,), ("n_npstart",)], ("iobj", 0, 1))
-    for f in ("R_adj", "m_det", "m_num", "own", "postp_tok"):
+    for f in ("R_adj", "m_det", "m_num", "own", "postp_tok", "m_art"):
         s2.term([(f,), ("h_isn",)], ("modh", 0, 1))
     s2.term([("R_v",), ("cNEG",)], ("o_neg", 0, 1))
     s2.term([("R_adv",), ("m_ly",)], ("o_deriv", DERIVS.index("adv"), 1))
@@ -328,7 +339,8 @@ def decide(L: Layout, V: Vocab) -> list:
     return [s1.build(), s2.build()] + build_order(L, V)
 
 
-AFTER_N = {"adj": ("R_adj", "hmA", "ndA"), "det": ("m_det", "hmD", "ndD"), "num": ("m_num", "hmN", "ndN")}
+AFTER_N = {"adj": ("R_adj", "hmA", "ndA"), "det": ("m_det", "hmD", "ndD"), "num": ("m_num", "hmN", "ndN"),
+           "art": ("m_art", "hmART", "ndART")}
 
 
 def bearers(s2: Logic, V: Vocab) -> None:
@@ -341,7 +353,7 @@ def bearers(s2: Logic, V: Vocab) -> None:
     if g["case_on"] == "head":
         s2.term([("R_n",), ("!", "npand")], ("bearer", 0, 1))
         return
-    np_ = g["np"]
+    np_ = V.spec.np_template()
     after = [t for t in np_[np_.index("N") + 1:] if t in AFTER_N]
     s2.term([("R_n",), ("!", "npand")] + [("!", AFTER_N[t][1]) for t in after], ("bearer", 0, 1))
     for i, t in enumerate(after):

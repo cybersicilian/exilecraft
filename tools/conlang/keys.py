@@ -18,7 +18,7 @@ import numpy as np
 
 from nn import DT, Block, Head, HeadBuilder, Layout, Logic, MLP
 from spec import Spec
-from tokens import DERIVS, P, TENSES, Vocab
+from tokens import DEFS, DERIVS, P, TENSES, Vocab
 
 B = 2000.0
 ADJ = ["adj4", "adj3", "adj2", "adj1"]  # farthest from the noun first: English order kept
@@ -27,13 +27,14 @@ Z_V = ("R_v", "bemark", "can", "must")
 
 def np_slots(s: Spec) -> list[str]:
     g = s.g
+    tpl = s.np_template()
     inner: list[str] = []
-    for t in g["np"]:
+    for t in tpl:
         if t != "of":
             inner += ["in:" + a for a in ADJ] if t == "adj" else ["in:" + t]
     inner = (["in:adp"] + inner) if g["adposition"] == "pre" else (inner + ["in:adp"])
     out: list[str] = []
-    for t in g["np"]:
+    for t in tpl:
         if t == "of":
             out += (["ofw"] + inner) if g["adposition"] == "pre" else (inner + ["ofw"])
         else:
@@ -67,7 +68,7 @@ def _keys(order: str, np_: tuple, adp: str, vg: tuple) -> tuple[dict, int]:
 
 def key_table(s: Spec) -> dict[tuple[str, int, str], int]:
     g = s.g
-    return _keys(g["order"], tuple(g["np"]), g["adposition"], tuple(g["verb_group"]))[0]
+    return _keys(g["order"], tuple(s.np_template()), g["adposition"], tuple(g["verb_group"]))[0]
 
 
 def key_size(s: Spec) -> int:
@@ -94,7 +95,7 @@ def build_order(L: Layout, V: Vocab) -> list[MLP]:
     s3.term([("!", "modh"), ("!", "inof"), ("!", "date"), ("!", "ofword")] + notv, ("plain", 0, 1))
     s3.term([("!", "modh"), ("inof",), ("!", "R_n"), ("!", "date"), ("!", "ofword")] + notv, ("plain", 0, 1))
     said = ["R_n", "R_ger", "date", "R_adj", "m_det", "m_num", "own", "R_v", "postp_tok", "conjw", "R_adv", "bemark",
-            "rd_punct", "ofword"] + [m for m in ("can", "must") if g["modals"].get(m)]
+            "rd_punct", "ofword", "m_art"] + [m for m in ("can", "must") if g["modals"].get(m)]
     s3.term([], ("emitted", 0, 1))
     s3.term([("!", f) for f in said], ("emitted", 0, -1))
     T = TENSES.index
@@ -127,6 +128,13 @@ def build_order(L: Layout, V: Vocab) -> list[MLP]:
                               ("be_pres", [], cop.get("present"))):
         if word:
             s3.term([(flag,)] + extra, ("root", rix[word], 1))
+    for kind, flag, out in (("definite", "art_def", "def"), ("indefinite", "art_indef", "indef")):
+        how, val = s.article(kind)
+        if how == "word":
+            s3.term([("m_art",), (flag,)], ("root", rix[val], 1))
+        elif how == "affix":  # an ending: on the word that bears the phrase's case, from its phrase's article
+            s3.term([("bearer",), ("R_n",), (f"hm{out.upper()}",)], ("o_def", DEFS.index(out), 1))
+            s3.term([("bearer",), ("!", "R_n"), (f"nd{out.upper()}",)], ("o_def", DEFS.index(out), 1))
     for m in ("can", "must"):
         if g["modals"].get(m):
             s3.term([(m,)], ("root", rix[g["modals"][m]], 1))
@@ -163,7 +171,9 @@ def build_order(L: Layout, V: Vocab) -> list[MLP]:
         for d in range(1, 5):
             s4.term([("R_adj",), (f"d{d}",)] + mod, sub(pre + f"adj{d}"))
         s4.term([("R_adj",), ("!", "d1"), ("!", "d2"), ("!", "d3"), ("!", "d4")] + mod, sub(pre + "adj4"))
-        for flag, name in (("m_det", "det"), ("m_num", "num"), ("own", "owner"), ("postp_tok", "adp")):
+        for flag, name in (("m_det", "det"), ("m_num", "num"), ("own", "owner"), ("postp_tok", "adp"), ("m_art", "art")):
+            if name not in [x.removeprefix("in:") for x in slots]:
+                continue
             s4.term([(flag,)] + mod, sub(pre + name))
     s4.term([("inof",), ("R_n",)], sub("in:N"))
     s4.term([("R_v",)], sub("V"))
@@ -208,11 +218,11 @@ def block_f(L: Layout, s: Spec) -> Block:
 
 def decoder(L: Layout) -> Head:
     h = HeadBuilder(L, "read_out").bilinear("outpos", "rank_e", np.eye(P) * B).const("emitted", B).const("bos", 1.5 * B)
-    for f in ("root", "slot", "o_neg", "o_pl", "o_deriv", "o_tense", "o_case", "lemma"):
+    for f in ("root", "slot", "o_neg", "o_pl", "o_deriv", "o_tense", "o_case", "o_def", "lemma"):
         h.route(f, f)
     h.route("bos", "o_end")
     return h.build()
 
 
 FIELDS = {"root": "root", "slot": "slot", "neg": "o_neg", "pl": "o_pl", "deriv": "o_deriv", "tense": "o_tense",
-          "case": "o_case", "lemma": "lemma", "end": "o_end"}
+          "case": "o_case", "def": "o_def", "lemma": "lemma", "end": "o_end"}
