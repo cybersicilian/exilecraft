@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """A language in one file: `.conlang`, a zip holding the spec, both translators' weights, the font and a manifest.
 
-  python3 tools/conlang/bundle.py pack SPEC OUT.conlang [--font PATH ...]   write the bundle
+  python3 tools/conlang/bundle.py pack SPEC OUT.conlang [--font PATH ...] [--no-font]  write the bundle
   python3 tools/conlang/bundle.py info X.conlang                            what is in it
   python3 tools/conlang/bundle.py verify X.conlang                          hashes, rebuilt weights, the checks
   python3 tools/conlang/bundle.py translate X.conlang "English text"        into the language, from the bundle
@@ -13,7 +13,8 @@ Inside (every part's sha256 is in the manifest):
   spec.json                 the language: grammar, lexicon, names, coined words, examples (Spec.to_json)
   translator/forward.npz    English -> the language, every weight (numpy savez; names as translator.weight_arrays)
   translator/back.npz       the language -> English, every weight
-  font/...                  the language's font, as its generator wrote it (font/font.json describes it, if given)
+  font/...                  the language's script and font: by default made from the spec by font/script.py
+                            (script.json, <Name>.ttf, specimen.png, minecraft/); --font PATH ships other files
   provenance.json           for a dialect: its base bundle and what it changed (dialect.py), when there is one
   README.md                 the same, for a person who unzips it
 
@@ -130,20 +131,29 @@ def read_lines(paths: list[Path]) -> list[str]:
     return out
 
 
+def _made_font(s: Spec) -> dict[str, bytes]:
+    """font/... from the pixel-script generator (font/script.py make_font): the language's own script and font."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent / "font"))
+    from script import make_font
+    return {"font/" + k: v for k, v in make_font(s).items()}
+
+
 def pack(s: Spec, out: Path, fonts: list[Path] | None = None, check: bool = True,
-         lines: list[str] | None = None, provenance: dict | None = None) -> dict:
+         lines: list[str] | None = None, provenance: dict | None = None, make_font: bool = True) -> dict:
     compile_reverse, _ = _builders()
     fwd, FV = compile_spec(s)
     rev, RV = compile_reverse(s)
     spec_b = (json.dumps(s.to_json(), indent=1, ensure_ascii=False) + "\n").encode()
     fa, ba = weight_arrays(fwd), weight_arrays(rev)
     parts = {"spec.json": spec_b, "translator/forward.npz": _npz(fa), "translator/back.npz": _npz(ba)}
-    parts |= _font_files(fonts or [])
+    parts |= _font_files(fonts or []) if fonts else _made_font(s) if make_font else {}
     if provenance:
         parts["provenance.json"] = (json.dumps(provenance, indent=1, ensure_ascii=False) + "\n").encode()
     font_desc = None
-    if "font/font.json" in parts:
-        font_desc = json.loads(parts["font/font.json"])
+    for d in ("font/font.json", "font/script.json"):  # script.py's script.json describes the script it made
+        if d in parts:
+            font_desc = json.loads(parts[d])
+            break
     manifest = {
         "format": FORMAT, "version": VERSION, "name": s.name,
         "created": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "compiler": {"commit": _commit()},
@@ -279,6 +289,7 @@ def main() -> int:
     ap.add_argument("cmd", choices=["pack", "info", "verify", "translate", "back"])
     ap.add_argument("args", nargs="+")
     ap.add_argument("--font", type=Path, action="append", default=[], help="a font file or folder (repeatable)")
+    ap.add_argument("--no-font", action="store_true", help="ship no font (else font/script.py makes one)")
     ap.add_argument("--no-check", action="store_true", help="skip scoring the examples when packing")
     ap.add_argument("--check", type=Path, action="append", default=[],
                     help="more English lines to round-trip when packing (text, or a fixtures .json; repeatable)")
@@ -288,7 +299,7 @@ def main() -> int:
         if out.suffix != SUFFIX:
             out = out.with_suffix(SUFFIX)
         s, prov = load_with_provenance(a.args[0])
-        m = pack(s, out, a.font, not a.no_check, read_lines(a.check), prov)
+        m = pack(s, out, a.font, not a.no_check, read_lines(a.check), prov, not a.no_font)
         print(f"wrote {out} ({out.stat().st_size:,} bytes): {len(m['parts'])} parts")
         if m["checks"]:
             c = m["checks"]
