@@ -106,16 +106,18 @@ Part tree, model pixels, y up from the floor, front at -z, her left at +x. Bones
 
 ## Animations
 
-Server-driven: entity events 70 to 84 on the "action" controller (`VohrYmTeratEntity.Act`), `PHASE` and a synced
+Server-driven: entity events 70 to 85 on the "action" controller (`VohrYmTeratEntity.Act`), `PHASE` and a synced
 state byte (staggered, lights out). Clips: `tools/textures/boss_drafts/vohr_ym_terat_clips.py`.
 
 How she moves is the trait, and it is two things at once, each making the other worse (Ian, 2026-12-03, of the first
-cut: "don't feel nearly elegant or eerily uncanny valley enough"):
-- **A dancer.** Every move is in a ballet's vocabulary, on her toes: rounded arms whose wrists lead and fingers trail
-  (a wave down the arm, each joint a little after the one above it, and springs on the hands and talons), a body
-  that sways in an S over its toes, passé and développé in the walk, a fouetté in every sweep, an arabesque line on
-  the hook and the long step, a grand battement, a pirouette, a révérence to die on. Moves glide on long eases and
-  finish on a held line.
+cut: "don't feel nearly elegant or eerily uncanny valley enough"; then "she should feel like a lethal ballerina"):
+- **A ballerina.** Every move is in a ballet's vocabulary, en pointe and turned out, with long lines through the
+  scythe: rounded arms whose wrists lead and fingers trail (a wave down the arm, each joint a little after the one
+  above it, and springs on the hands and talons), a body that sways in an S over its toes, a bourrée to cross the
+  floor, a fouetté in every sweep, an arabesque, a grand jeté, a port de bras, a grand battement, pirouettes and
+  fouettés en dehors with the head spotting, a révérence to bow and to die on. Moves glide on long eases and finish
+  on a held line. Her clothes keep clear of her limbs on their own (`dressed` in the clips): a coat panel opens with
+  a leg raised to its side, the peplum lifts ahead of a leg raised in front, a pauldron stays seated as its arm opens.
 - **Something wearing one.** Her head is steadied (`anim.py` "steady"): it holds where it looks while the body
   sways, winds, folds and spins under it, so the mask floats and always faces where the blow lands. It moves on its
   own clock and in dropped frames, as on film with frames missing. She holds still too long, creeping, then snaps.
@@ -125,22 +127,23 @@ cut: "don't feel nearly elegant or eerily uncanny valley enough"):
 | Clip | Trigger | Length | What moves |
 | --- | --- | --- | --- |
 | idle | always | 8 s loop | circles slowly over her toes, hips and chest in an S, the head floating level; the left arm rises through second and falls, wrist first, fingers last; the head skips sideways in three dropped frames and hangs there, then turns slowly after the falling hand to 120° and is back in one frame |
-| walk | moving | 3.2 s loop | a dancer's walk on her toes: each leg folds up past the other knee and unfolds forward, the shins stretching to reach the boards; no bob, shoulders turning against the hips, the left arm floating in a low second; the head rides still and skips once a loop |
+| walk | moving | 1.6 s loop | pas de bourrée couru: tiny quick steps on pointe, the feet close in fifth and shimmering, the body above them dead still and level, so she slides over the boards; the left arm floats in a low second, rippling; the head perfectly still |
 | shade (ambient) | always | 4 s loop | wisps of shadow peel off the mass, swell and fade; the ruff breathes |
 | summon | reveal | 8 s | her back to you, bowed and still; the head comes round to you in dropped frames before the body does; then the body turns under the head, which never moves, as the arms unfurl to full length, wrists leading; the scythe is drawn up on beat 10 |
 | shadow_reap | event 70 | 2.4 s | she rises out of herself slowly into a fifth overhead (body and neck lengthen), still growing while the mask bows to look down her shadow; the head ticks as the line is set (1.0 s); the whole height folds onto the cut in a tenth of a second (1.5 s), holds dead still, and unfolds head first |
 | sweep | event 71 | 1.8 s | wound 120° round on her right toe, the left leg drawn up in passé, the mask staring on ahead while the torso unscrews under it; creeps on to 140°; at 0.9 s whips through as the leg is flung out to the side (a fouetté); spins on past and unwinds slowly |
 | turning | event 72 | 1.6 s | her body dead still while her head goes round to face behind her in dropped frames; the right elbow bends the wrong way and the scythe hooks behind her at 1.0 s, the left arm and leg stretched the other way in a held arabesque line; the head is back in a frame |
-| long_step | event 73 | 1.8 s | no wind-up: she tips further forward than anything standing can, the head level and staring, while the right leg unfolds forward and goes on lengthening; she glides along it, lands on its toe at 1.2 s with the left leg trailing in arabesque, and the shins reel back in with a snap |
+| long_step | event 73 | 1.8 s | a grand jeté with no run and no plié: the right leg unfolds forward and she simply rises, the legs passing a split in the air (0.9 to 1.12 s), the scythe out along the front leg, the left arm high, the head level and staring; she lifts the blade coming down and lands on the right toe at 1.2 s in a deep plié as it comes down with her, the left leg stretched behind; the shins reel back in with a snap |
 | pierce | event 74 | 3.4 s | she rises and draws the spike up out of her shadow like a sword (0.6 s), the mask sagging; winds away from the lane while the mask stares down it; throws at 1.3 s and holds the long line; waits with her head tilted, fingers beckoning one by one; snaps her hand shut on it at 2.6 s and drives it home at 3.0 s |
 | lights_out | event 75 | 6 s | arms rise through a slow port de bras to a wide second, the coat lifting, the head tipping back; the left closes overhead at 2.0 s (every light dies); she freezes; then turns like a figure on a music box, the scythe level overhead, while her head holds and snaps on ahead of her body each quarter; the Great Reap spins at 5.0 s |
 | unpaid | event 76 | 3 s | a reap took no one: her strings are cut one at a time (arm, head, body and knees), she bobs on the slack and hangs swaying; then she is hauled up as a marionette, in jerks and in the wrong order: head, wrists with the hands dangling, body, and last the legs snapped straight |
 | stamp | event 77 | 1.2 s | a phase starts: a grand battement, the right leg kicked straight up and held a beat, brought down like a dropped blade at 0.6 s as the scythe's foot rings on the boards |
 | sweep_back | event 80 | 1.3 s | the backhand, cut in from a sweep's follow-through: she coils further left, the head glancing back after the body, and whips back round to her right at 0.6 s, the leg drawn in |
-| sweep_held | event 81 | 2.2 s | wound as the sweep by 0.5 s, then dead still but for a creak, a tick of the head and one finger's twitch at 0.9 s; snaps through in a frame at 1.3 s |
-| pirouette | event 82 | 1.6 s | up on her right toe, the shin stretched, the left leg in passé, the scythe at full reach and the coat flaring; one turn with the blade level all round (0.75 s), her head spotting; a half turn more, slowing; then her body turns back under her still head |
-| feint | event 83 | 1.0 s | she winds into the sweep and holds; at 0.7 s she is upright in a frame, the head cocked hard: the cut that never comes |
-| bow | event 84 | 1.8 s | the harlequin's bow: right leg drawn back on its toe, left knee deep, the torso folded down over it until the mask hangs at sword height (0.4 to 1.3 s), the left arm swept wide; upright in a frame at 1.4 s |
+| sweep_held | event 81 | 2.2 s | an arabesque: by 0.5 s she has risen on the right pointe and turned away into it, the left leg lifted behind above her hips and the scythe laid out along it, the left arm reaching ahead, the mask on you over her shoulder; then nothing moves but a creak, a tick of the head and one finger's twitch at 0.9 s; at 1.3 s the leg whips round into second and the blade with it, in a frame |
+| pirouette | event 82 | 1.6 s | a pirouette en dehors: up on her right pointe, the left leg in passé, the scythe at full reach and the coat flaring; one turn toward the raised leg with the blade level all round (0.75 s), her head spotting; a half turn more, slowing; then her body turns back under her still head |
+| feint | event 83 | 1.0 s | a port de bras that promises the cut: the arms rise through first into fifth overhead, the scythe lifted high as if to bring it down, and hold, creeping; at 0.7 s they are open wide in second in a frame and the head is cocked hard: the blow that never comes |
+| bow | event 84 | 1.8 s | a révérence, the curtsey at the curtain: the right leg drawn back and crossed behind on its toe, the left knee deep, the torso folded down over it until the mask hangs at sword height (0.4 to 1.3 s), the left arm swept wide; upright in a frame at 1.4 s |
+| fouette | event 85 | 2.6 s | fouetté turns: three whipping turns en dehors on the right pointe, the standing knee sinking between them while the left leg unfolds in front and whips out to second, snapping into passé as she rises and goes round; the scythe at full reach passes all round at 0.75, 1.4 and 2.05 s (15, 28, 41 ticks); the mask holds on you through the first half of each turn and whips round ahead of the body; out of the third she closes into fifth by 2.4 s, arms high and the scythe up |
 | death | death | 3 s, held | a révérence, the left arm swept out and down; the spike slides out, the mask falls and rings on the floor, the shadow thins away and the empty costume folds down onto it |
 
 ## Attacks
