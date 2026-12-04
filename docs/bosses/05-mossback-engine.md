@@ -118,6 +118,12 @@ root
 
 - **Glow:** the heart's core (Resonance blue-white), the gauge dials (amber; white when `lamps_lit` slides out over
   them on a lock), and from phase 2 the heat seams at the joints and the whistles' mouths.
+- **Particles: its own** (Ian: "particle effects should be bespoke for bosses too"; #2061). The set is
+  `boss_particles/mossback_engine.json`, its sprites hand-pixeled in `boss_drafts/mossback_engine.particles.txt`:
+  `steam` off the whistles, `jet` (the exhaust's blast), `soot` (burning moss), `spark` and `swarf` (gears and drill),
+  `moss_fire`, `dust` (landings), `heave` (the floor breaking open), `chips` (casing and rivets), `clod` (the shrine's
+  soil as it digs) and `moss` (shreds off its back). The clips throw them; the fight's server effects send them with
+  `BossParticles.of("mossback_engine").get(name)`, never vanilla's.
 - **What the fight code sets** (none of it is in the clips): phase 2 hides the moss bones (`moss_head`, `moss1` ..
   `moss5`, `moss_tail`) and shows `seam_1` .. `seam_6` and `stack_{l,r}_mouth`, hidden in phase 1. Without the moss a
   curled or flipped pose stands 3 px high, so the GeoModel lowers `root` 3 px in those stances in phase 2. `whirr` (the
@@ -320,9 +326,9 @@ All `exile_frontier:boss.mossback.*`.
 | `gyre_spin`, `plate_shed` (Dissonant) | A grinding spin with sparks; a metal shriek and a ringing fall |
 | `hurt`, `death` | A dull brass knock; the gears running down to silence |
 
-Until these are made, the clips' effects (`tools/textures/boss_drafts/mossback_engine.effects.json`) use vanilla
-stand-ins: pistons, a grindstone for the drill, rooted dirt for the digging, an anvil for landings, a flute for the
-whistles.
+Until these are made, the clips' sounds (`tools/textures/boss_drafts/mossback_engine.effects.json`) are vanilla
+stand-ins: pistons, a grindstone for the drill, rooted dirt breaking for the digging, an anvil for landings, a flute for
+the whistles. Its particles are already its own (see Model).
 
 ## Build plan
 

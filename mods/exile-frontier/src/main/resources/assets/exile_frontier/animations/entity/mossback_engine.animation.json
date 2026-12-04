@@ -4604,22 +4604,22 @@
    },
    "particle_effects": {
     "0.5000": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 2; v.spread = 0.15; v.up = 0.08; v.oy = 7.5;"
     },
     "0.5001": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 2; v.spread = 0.15; v.up = 0.08; v.oy = 7.5;"
     },
     "1.5000": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 2; v.spread = 0.15; v.up = 0.08; v.oy = 7.5;"
     },
     "1.5001": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 2; v.spread = 0.15; v.up = 0.08; v.oy = 7.5;"
     }
@@ -28278,237 +28278,237 @@
    },
    "particle_effects": {
     "0.9091": {
-     "effect": "minecraft:block{block_state:\"minecraft:moss_block\"}",
+     "effect": "exile_frontier:mossback_engine/moss",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 6; v.spread = 0.3; v.speed = 0.1; v.up = 0.1; v.oy = 7.5;"
     },
     "0.9092": {
-     "effect": "minecraft:block{block_state:\"minecraft:moss_block\"}",
+     "effect": "exile_frontier:mossback_engine/moss",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 6; v.spread = 0.3; v.speed = 0.1; v.up = 0.1; v.oy = 7.5;"
     },
     "1.0227": {
-     "effect": "minecraft:block{block_state:\"minecraft:moss_block\"}",
+     "effect": "exile_frontier:mossback_engine/moss",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 6; v.spread = 0.3; v.speed = 0.1; v.up = 0.1; v.oy = 7.5;"
     },
     "1.0228": {
-     "effect": "minecraft:block{block_state:\"minecraft:moss_block\"}",
+     "effect": "exile_frontier:mossback_engine/moss",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 6; v.spread = 0.3; v.speed = 0.1; v.up = 0.1; v.oy = 7.5;"
     },
     "1.1364": {
-     "effect": "minecraft:block{block_state:\"minecraft:moss_block\"}",
+     "effect": "exile_frontier:mossback_engine/moss",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 6; v.spread = 0.3; v.speed = 0.1; v.up = 0.1; v.oy = 7.5;"
     },
     "1.1365": {
-     "effect": "minecraft:block{block_state:\"minecraft:moss_block\"}",
+     "effect": "exile_frontier:mossback_engine/moss",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 6; v.spread = 0.3; v.speed = 0.1; v.up = 0.1; v.oy = 7.5;"
     },
     "1.2500": {
-     "effect": "minecraft:block{block_state:\"minecraft:moss_block\"}",
+     "effect": "exile_frontier:mossback_engine/moss",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 6; v.spread = 0.3; v.speed = 0.1; v.up = 0.1; v.oy = 7.5;"
     },
     "1.2501": {
-     "effect": "minecraft:block{block_state:\"minecraft:moss_block\"}",
+     "effect": "exile_frontier:mossback_engine/moss",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 6; v.spread = 0.3; v.speed = 0.1; v.up = 0.1; v.oy = 7.5;"
     },
     "1.3182": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 6; v.spread = 0.2; v.up = 0.25; v.oy = 7.5;"
     },
     "1.3183": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 6; v.spread = 0.2; v.up = 0.25; v.oy = 7.5;"
     },
     "1.3636": {
-     "effect": "minecraft:block{block_state:\"minecraft:moss_block\"}",
+     "effect": "exile_frontier:mossback_engine/moss",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 6; v.spread = 0.3; v.speed = 0.1; v.up = 0.1; v.oy = 7.5;"
     },
     "1.3637": {
-     "effect": "minecraft:block{block_state:\"minecraft:moss_block\"}",
+     "effect": "exile_frontier:mossback_engine/moss",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 6; v.spread = 0.3; v.speed = 0.1; v.up = 0.1; v.oy = 7.5;"
     },
     "1.3864": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 6; v.spread = 0.2; v.up = 0.25; v.oy = 7.5;"
     },
     "1.3865": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 6; v.spread = 0.2; v.up = 0.25; v.oy = 7.5;"
     },
     "1.4545": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 6; v.spread = 0.2; v.up = 0.25; v.oy = 7.5;"
     },
     "1.4546": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 6; v.spread = 0.2; v.up = 0.25; v.oy = 7.5;"
     },
     "1.5227": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 6; v.spread = 0.2; v.up = 0.25; v.oy = 7.5;"
     },
     "1.5228": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 6; v.spread = 0.2; v.up = 0.25; v.oy = 7.5;"
     },
     "1.5909": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 6; v.spread = 0.2; v.up = 0.25; v.oy = 7.5;"
     },
     "1.5910": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 6; v.spread = 0.2; v.up = 0.25; v.oy = 7.5;"
     },
     "1.5911": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:mossback_engine/clod",
      "locator": "body",
      "pre_effect_script": "v.count = 50; v.speed = 0.28; v.up = 0.3; v.ring = 2.6; v.ground = 1;"
     },
     "1.5912": {
-     "effect": "minecraft:block{block_state:\"minecraft:moss_block\"}",
+     "effect": "exile_frontier:mossback_engine/moss",
      "locator": "moss3",
      "pre_effect_script": "v.count = 20; v.spread = 0.8; v.speed = 0.15; v.up = 0.2; v.oy = 2;"
     },
     "1.5913": {
-     "effect": "minecraft:block{block_state:\"minecraft:moss_block\"}",
+     "effect": "exile_frontier:mossback_engine/moss",
      "locator": "moss1",
      "pre_effect_script": "v.count = 20; v.spread = 0.8; v.speed = 0.15; v.up = 0.2; v.oy = 2;"
     },
     "1.5914": {
-     "effect": "minecraft:block{block_state:\"minecraft:moss_block\"}",
+     "effect": "exile_frontier:mossback_engine/moss",
      "locator": "moss5",
      "pre_effect_script": "v.count = 20; v.spread = 0.8; v.speed = 0.15; v.up = 0.2; v.oy = 2;"
     },
     "2.2727": {
-     "effect": "minecraft:block{block_state:\"minecraft:moss_block\"}",
+     "effect": "exile_frontier:mossback_engine/moss",
      "locator": "moss3",
      "pre_effect_script": "v.count = 3; v.spread = 0.6; v.speed = 0.05; v.oy = 2;"
     },
     "2.2728": {
-     "effect": "minecraft:block{block_state:\"minecraft:moss_block\"}",
+     "effect": "exile_frontier:mossback_engine/moss",
      "locator": "moss1",
      "pre_effect_script": "v.count = 3; v.spread = 0.6; v.speed = 0.05; v.oy = 2;"
     },
     "2.2729": {
-     "effect": "minecraft:block{block_state:\"minecraft:moss_block\"}",
+     "effect": "exile_frontier:mossback_engine/moss",
      "locator": "moss5",
      "pre_effect_script": "v.count = 3; v.spread = 0.6; v.speed = 0.05; v.oy = 2;"
     },
     "2.5000": {
-     "effect": "minecraft:block{block_state:\"minecraft:moss_block\"}",
+     "effect": "exile_frontier:mossback_engine/moss",
      "locator": "moss3",
      "pre_effect_script": "v.count = 3; v.spread = 0.6; v.speed = 0.05; v.oy = 2;"
     },
     "2.5001": {
-     "effect": "minecraft:block{block_state:\"minecraft:moss_block\"}",
+     "effect": "exile_frontier:mossback_engine/moss",
      "locator": "moss1",
      "pre_effect_script": "v.count = 3; v.spread = 0.6; v.speed = 0.05; v.oy = 2;"
     },
     "2.5002": {
-     "effect": "minecraft:block{block_state:\"minecraft:moss_block\"}",
+     "effect": "exile_frontier:mossback_engine/moss",
      "locator": "moss5",
      "pre_effect_script": "v.count = 3; v.spread = 0.6; v.speed = 0.05; v.oy = 2;"
     },
     "2.7273": {
-     "effect": "minecraft:block{block_state:\"minecraft:moss_block\"}",
+     "effect": "exile_frontier:mossback_engine/moss",
      "locator": "moss3",
      "pre_effect_script": "v.count = 3; v.spread = 0.6; v.speed = 0.05; v.oy = 2;"
     },
     "2.7274": {
-     "effect": "minecraft:block{block_state:\"minecraft:moss_block\"}",
+     "effect": "exile_frontier:mossback_engine/moss",
      "locator": "moss1",
      "pre_effect_script": "v.count = 3; v.spread = 0.6; v.speed = 0.05; v.oy = 2;"
     },
     "2.7275": {
-     "effect": "minecraft:block{block_state:\"minecraft:moss_block\"}",
+     "effect": "exile_frontier:mossback_engine/moss",
      "locator": "moss5",
      "pre_effect_script": "v.count = 3; v.spread = 0.6; v.speed = 0.05; v.oy = 2;"
     },
     "2.9545": {
-     "effect": "minecraft:block{block_state:\"minecraft:moss_block\"}",
+     "effect": "exile_frontier:mossback_engine/moss",
      "locator": "moss3",
      "pre_effect_script": "v.count = 3; v.spread = 0.6; v.speed = 0.05; v.oy = 2;"
     },
     "2.9546": {
-     "effect": "minecraft:block{block_state:\"minecraft:moss_block\"}",
+     "effect": "exile_frontier:mossback_engine/moss",
      "locator": "moss1",
      "pre_effect_script": "v.count = 3; v.spread = 0.6; v.speed = 0.05; v.oy = 2;"
     },
     "2.9547": {
-     "effect": "minecraft:block{block_state:\"minecraft:moss_block\"}",
+     "effect": "exile_frontier:mossback_engine/moss",
      "locator": "moss5",
      "pre_effect_script": "v.count = 3; v.spread = 0.6; v.speed = 0.05; v.oy = 2;"
     },
     "3.1818": {
-     "effect": "minecraft:block{block_state:\"minecraft:moss_block\"}",
+     "effect": "exile_frontier:mossback_engine/moss",
      "locator": "moss3",
      "pre_effect_script": "v.count = 3; v.spread = 0.6; v.speed = 0.05; v.oy = 2;"
     },
     "3.1819": {
-     "effect": "minecraft:block{block_state:\"minecraft:moss_block\"}",
+     "effect": "exile_frontier:mossback_engine/moss",
      "locator": "moss1",
      "pre_effect_script": "v.count = 3; v.spread = 0.6; v.speed = 0.05; v.oy = 2;"
     },
     "3.1820": {
-     "effect": "minecraft:block{block_state:\"minecraft:moss_block\"}",
+     "effect": "exile_frontier:mossback_engine/moss",
      "locator": "moss5",
      "pre_effect_script": "v.count = 3; v.spread = 0.6; v.speed = 0.05; v.oy = 2;"
     },
     "3.5909": {
-     "effect": "minecraft:poof",
+     "effect": "exile_frontier:mossback_engine/dust",
      "locator": "leg_l2_foot",
      "pre_effect_script": "v.count = 3; v.speed = 0.03; v.ground = 1; v.oy = -2;"
     },
     "3.5910": {
-     "effect": "minecraft:poof",
+     "effect": "exile_frontier:mossback_engine/dust",
      "locator": "leg_r2_foot",
      "pre_effect_script": "v.count = 3; v.speed = 0.03; v.ground = 1; v.oy = -2;"
     },
     "3.5911": {
-     "effect": "minecraft:poof",
+     "effect": "exile_frontier:mossback_engine/dust",
      "locator": "leg_l3_foot",
      "pre_effect_script": "v.count = 3; v.speed = 0.03; v.ground = 1; v.oy = -2;"
     },
     "3.5912": {
-     "effect": "minecraft:poof",
+     "effect": "exile_frontier:mossback_engine/dust",
      "locator": "leg_r3_foot",
      "pre_effect_script": "v.count = 3; v.speed = 0.03; v.ground = 1; v.oy = -2;"
     },
     "3.5913": {
-     "effect": "minecraft:poof",
+     "effect": "exile_frontier:mossback_engine/dust",
      "locator": "leg_l4_foot",
      "pre_effect_script": "v.count = 3; v.speed = 0.03; v.ground = 1; v.oy = -2;"
     },
     "3.5914": {
-     "effect": "minecraft:poof",
+     "effect": "exile_frontier:mossback_engine/dust",
      "locator": "leg_r4_foot",
      "pre_effect_script": "v.count = 3; v.speed = 0.03; v.ground = 1; v.oy = -2;"
     },
     "4.1818": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 8; v.spread = 0.15; v.up = 0.2; v.oy = 7.5;"
     },
     "4.1819": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 8; v.spread = 0.15; v.up = 0.2; v.oy = 7.5;"
     }
@@ -32927,97 +32927,97 @@
    },
    "particle_effects": {
     "0.1000": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:mossback_engine/swarf",
      "locator": "drill",
      "pre_effect_script": "v.count = 3; v.spread = 0.2; v.speed = 0.15; v.oz = -12;"
     },
     "0.1500": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:mossback_engine/swarf",
      "locator": "drill",
      "pre_effect_script": "v.count = 3; v.spread = 0.2; v.speed = 0.15; v.oz = -12;"
     },
     "0.2000": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:mossback_engine/swarf",
      "locator": "drill",
      "pre_effect_script": "v.count = 3; v.spread = 0.2; v.speed = 0.15; v.oz = -12;"
     },
     "0.2500": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:mossback_engine/swarf",
      "locator": "drill",
      "pre_effect_script": "v.count = 3; v.spread = 0.2; v.speed = 0.15; v.oz = -12;"
     },
     "0.3000": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:mossback_engine/swarf",
      "locator": "drill",
      "pre_effect_script": "v.count = 3; v.spread = 0.2; v.speed = 0.15; v.oz = -12;"
     },
     "0.3500": {
-     "effect": "minecraft:block{block_state:\"minecraft:rooted_dirt\"}",
+     "effect": "exile_frontier:mossback_engine/clod",
      "locator": "drill",
      "pre_effect_script": "v.count = 6; v.spread = 0.4; v.speed = 0.2; v.up = 0.15; v.oz = -12;"
     },
     "0.4000": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:mossback_engine/clod",
      "locator": "body",
      "pre_effect_script": "v.count = 30; v.speed = 0.28; v.up = 0.3; v.ring = 1.6; v.ground = 1;"
     },
     "0.4001": {
-     "effect": "minecraft:block{block_state:\"minecraft:rooted_dirt\"}",
+     "effect": "exile_frontier:mossback_engine/clod",
      "locator": "drill",
      "pre_effect_script": "v.count = 6; v.spread = 0.4; v.speed = 0.2; v.up = 0.15; v.oz = -12;"
     },
     "0.4500": {
-     "effect": "minecraft:block{block_state:\"minecraft:rooted_dirt\"}",
+     "effect": "exile_frontier:mossback_engine/clod",
      "locator": "drill",
      "pre_effect_script": "v.count = 6; v.spread = 0.4; v.speed = 0.2; v.up = 0.15; v.oz = -12;"
     },
     "0.5000": {
-     "effect": "minecraft:block{block_state:\"minecraft:rooted_dirt\"}",
+     "effect": "exile_frontier:mossback_engine/clod",
      "locator": "drill",
      "pre_effect_script": "v.count = 6; v.spread = 0.4; v.speed = 0.2; v.up = 0.15; v.oz = -12;"
     },
     "0.5500": {
-     "effect": "minecraft:block{block_state:\"minecraft:rooted_dirt\"}",
+     "effect": "exile_frontier:mossback_engine/clod",
      "locator": "drill",
      "pre_effect_script": "v.count = 6; v.spread = 0.4; v.speed = 0.2; v.up = 0.15; v.oz = -12;"
     },
     "0.6000": {
-     "effect": "minecraft:block{block_state:\"minecraft:rooted_dirt\"}",
+     "effect": "exile_frontier:mossback_engine/clod",
      "locator": "drill",
      "pre_effect_script": "v.count = 6; v.spread = 0.4; v.speed = 0.2; v.up = 0.15; v.oz = -12;"
     },
     "0.6500": {
-     "effect": "minecraft:block{block_state:\"minecraft:rooted_dirt\"}",
+     "effect": "exile_frontier:mossback_engine/clod",
      "locator": "drill",
      "pre_effect_script": "v.count = 6; v.spread = 0.4; v.speed = 0.2; v.up = 0.15; v.oz = -12;"
     },
     "0.7000": {
-     "effect": "minecraft:block{block_state:\"minecraft:rooted_dirt\"}",
+     "effect": "exile_frontier:mossback_engine/clod",
      "locator": "drill",
      "pre_effect_script": "v.count = 6; v.spread = 0.4; v.speed = 0.2; v.up = 0.15; v.oz = -12;"
     },
     "0.7500": {
-     "effect": "minecraft:block{block_state:\"minecraft:rooted_dirt\"}",
+     "effect": "exile_frontier:mossback_engine/clod",
      "locator": "drill",
      "pre_effect_script": "v.count = 6; v.spread = 0.4; v.speed = 0.2; v.up = 0.15; v.oz = -12;"
     },
     "0.7501": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:mossback_engine/clod",
      "locator": "body",
      "pre_effect_script": "v.count = 30; v.speed = 0.28; v.up = 0.3; v.ring = 2.2; v.ground = 1;"
     },
     "0.8000": {
-     "effect": "minecraft:block{block_state:\"minecraft:rooted_dirt\"}",
+     "effect": "exile_frontier:mossback_engine/clod",
      "locator": "drill",
      "pre_effect_script": "v.count = 6; v.spread = 0.4; v.speed = 0.2; v.up = 0.15; v.oz = -12;"
     },
     "0.9500": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 6; v.spread = 0.2; v.up = 0.15; v.oy = 7.5;"
     },
     "0.9501": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 6; v.spread = 0.2; v.up = 0.15; v.oy = 7.5;"
     }
@@ -37189,132 +37189,132 @@
    },
    "particle_effects": {
     "0.1000": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:mossback_engine/clod",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 8; v.spread = 0.3; v.speed = 0.12; v.up = 0.15; v.ground = 1; v.oy = 7.5;"
     },
     "0.1001": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:mossback_engine/clod",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 8; v.spread = 0.3; v.speed = 0.12; v.up = 0.15; v.ground = 1; v.oy = 7.5;"
     },
     "0.2000": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:mossback_engine/clod",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 8; v.spread = 0.3; v.speed = 0.12; v.up = 0.15; v.ground = 1; v.oy = 7.5;"
     },
     "0.2001": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:mossback_engine/clod",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 8; v.spread = 0.3; v.speed = 0.12; v.up = 0.15; v.ground = 1; v.oy = 7.5;"
     },
     "0.3000": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:mossback_engine/clod",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 8; v.spread = 0.3; v.speed = 0.12; v.up = 0.15; v.ground = 1; v.oy = 7.5;"
     },
     "0.3001": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:mossback_engine/clod",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 8; v.spread = 0.3; v.speed = 0.12; v.up = 0.15; v.ground = 1; v.oy = 7.5;"
     },
     "0.5000": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 4; v.spread = 0.1; v.up = 0.3; v.oy = 7.5;"
     },
     "0.5001": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 4; v.spread = 0.1; v.up = 0.3; v.oy = 7.5;"
     },
     "0.5500": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 4; v.spread = 0.1; v.up = 0.3; v.oy = 7.5;"
     },
     "0.5501": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 4; v.spread = 0.1; v.up = 0.3; v.oy = 7.5;"
     },
     "0.6000": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 4; v.spread = 0.1; v.up = 0.3; v.oy = 7.5;"
     },
     "0.6001": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 4; v.spread = 0.1; v.up = 0.3; v.oy = 7.5;"
     },
     "0.6500": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 4; v.spread = 0.1; v.up = 0.3; v.oy = 7.5;"
     },
     "0.6501": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 4; v.spread = 0.1; v.up = 0.3; v.oy = 7.5;"
     },
     "0.7000": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 4; v.spread = 0.1; v.up = 0.3; v.oy = 7.5;"
     },
     "0.7001": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 4; v.spread = 0.1; v.up = 0.3; v.oy = 7.5;"
     },
     "0.7500": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 4; v.spread = 0.1; v.up = 0.3; v.oy = 7.5;"
     },
     "0.7501": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 4; v.spread = 0.1; v.up = 0.3; v.oy = 7.5;"
     },
     "0.8000": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 4; v.spread = 0.1; v.up = 0.3; v.oy = 7.5;"
     },
     "0.8001": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 4; v.spread = 0.1; v.up = 0.3; v.oy = 7.5;"
     },
     "0.8500": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 4; v.spread = 0.1; v.up = 0.3; v.oy = 7.5;"
     },
     "0.8501": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 4; v.spread = 0.1; v.up = 0.3; v.oy = 7.5;"
     },
     "0.9000": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 4; v.spread = 0.1; v.up = 0.3; v.oy = 7.5;"
     },
     "0.9001": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 4; v.spread = 0.1; v.up = 0.3; v.oy = 7.5;"
     },
     "0.9500": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 4; v.spread = 0.1; v.up = 0.3; v.oy = 7.5;"
     },
     "0.9501": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 4; v.spread = 0.1; v.up = 0.3; v.oy = 7.5;"
     }
@@ -39519,62 +39519,62 @@
    },
    "particle_effects": {
     "0.0000": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:mossback_engine/clod",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 6; v.speed = 0.18; v.up = 0.18; v.ring = 0.8; v.ground = 1; v.oy = 7.5;"
     },
     "0.0001": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:mossback_engine/clod",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 6; v.speed = 0.18; v.up = 0.18; v.ring = 0.8; v.ground = 1; v.oy = 7.5;"
     },
     "0.0002": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 3; v.spread = 0.15; v.up = 0.15; v.oy = 7.5;"
     },
     "0.0003": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 3; v.spread = 0.15; v.up = 0.15; v.oy = 7.5;"
     },
     "0.1000": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:mossback_engine/clod",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 6; v.speed = 0.18; v.up = 0.18; v.ring = 0.8; v.ground = 1; v.oy = 7.5;"
     },
     "0.1001": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:mossback_engine/clod",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 6; v.speed = 0.18; v.up = 0.18; v.ring = 0.8; v.ground = 1; v.oy = 7.5;"
     },
     "0.2000": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:mossback_engine/clod",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 6; v.speed = 0.18; v.up = 0.18; v.ring = 0.8; v.ground = 1; v.oy = 7.5;"
     },
     "0.2001": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:mossback_engine/clod",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 6; v.speed = 0.18; v.up = 0.18; v.ring = 0.8; v.ground = 1; v.oy = 7.5;"
     },
     "0.3000": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:mossback_engine/clod",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 6; v.speed = 0.18; v.up = 0.18; v.ring = 0.8; v.ground = 1; v.oy = 7.5;"
     },
     "0.3001": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:mossback_engine/clod",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 6; v.speed = 0.18; v.up = 0.18; v.ring = 0.8; v.ground = 1; v.oy = 7.5;"
     },
     "0.4000": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:mossback_engine/clod",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 6; v.speed = 0.18; v.up = 0.18; v.ring = 0.8; v.ground = 1; v.oy = 7.5;"
     },
     "0.4001": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:mossback_engine/clod",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 6; v.speed = 0.18; v.up = 0.18; v.ring = 0.8; v.ground = 1; v.oy = 7.5;"
     }
@@ -43844,72 +43844,72 @@
    },
    "particle_effects": {
     "0.0500": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:mossback_engine/clod",
      "locator": "body",
      "pre_effect_script": "v.count = 50; v.speed = 0.28; v.up = 0.3; v.ring = 2.6; v.ground = 1;"
     },
     "0.0501": {
-     "effect": "minecraft:explosion",
+     "effect": "exile_frontier:mossback_engine/heave",
      "locator": "body",
      "pre_effect_script": "v.count = 1; v.ground = 1;"
     },
     "0.0502": {
-     "effect": "minecraft:block{block_state:\"minecraft:rooted_dirt\"}",
+     "effect": "exile_frontier:mossback_engine/clod",
      "locator": "body",
      "pre_effect_script": "v.count = 8; v.spread = 1.2; v.speed = 0.2; v.up = 0.25;"
     },
     "0.1000": {
-     "effect": "minecraft:block{block_state:\"minecraft:rooted_dirt\"}",
+     "effect": "exile_frontier:mossback_engine/clod",
      "locator": "body",
      "pre_effect_script": "v.count = 8; v.spread = 1.2; v.speed = 0.2; v.up = 0.25;"
     },
     "0.1500": {
-     "effect": "minecraft:block{block_state:\"minecraft:rooted_dirt\"}",
+     "effect": "exile_frontier:mossback_engine/clod",
      "locator": "body",
      "pre_effect_script": "v.count = 8; v.spread = 1.2; v.speed = 0.2; v.up = 0.25;"
     },
     "0.2000": {
-     "effect": "minecraft:block{block_state:\"minecraft:rooted_dirt\"}",
+     "effect": "exile_frontier:mossback_engine/clod",
      "locator": "body",
      "pre_effect_script": "v.count = 8; v.spread = 1.2; v.speed = 0.2; v.up = 0.25;"
     },
     "0.2500": {
-     "effect": "minecraft:block{block_state:\"minecraft:rooted_dirt\"}",
+     "effect": "exile_frontier:mossback_engine/clod",
      "locator": "body",
      "pre_effect_script": "v.count = 8; v.spread = 1.2; v.speed = 0.2; v.up = 0.25;"
     },
     "0.3000": {
-     "effect": "minecraft:block{block_state:\"minecraft:rooted_dirt\"}",
+     "effect": "exile_frontier:mossback_engine/clod",
      "locator": "body",
      "pre_effect_script": "v.count = 8; v.spread = 1.2; v.speed = 0.2; v.up = 0.25;"
     },
     "0.4500": {
-     "effect": "minecraft:poof",
+     "effect": "exile_frontier:mossback_engine/dust",
      "locator": "leg_l2_foot",
      "pre_effect_script": "v.count = 4; v.speed = 0.05; v.ground = 1; v.oy = -2;"
     },
     "0.4501": {
-     "effect": "minecraft:poof",
+     "effect": "exile_frontier:mossback_engine/dust",
      "locator": "leg_r2_foot",
      "pre_effect_script": "v.count = 4; v.speed = 0.05; v.ground = 1; v.oy = -2;"
     },
     "0.4502": {
-     "effect": "minecraft:poof",
+     "effect": "exile_frontier:mossback_engine/dust",
      "locator": "leg_l3_foot",
      "pre_effect_script": "v.count = 4; v.speed = 0.05; v.ground = 1; v.oy = -2;"
     },
     "0.4503": {
-     "effect": "minecraft:poof",
+     "effect": "exile_frontier:mossback_engine/dust",
      "locator": "leg_r3_foot",
      "pre_effect_script": "v.count = 4; v.speed = 0.05; v.ground = 1; v.oy = -2;"
     },
     "0.4504": {
-     "effect": "minecraft:poof",
+     "effect": "exile_frontier:mossback_engine/dust",
      "locator": "leg_l4_foot",
      "pre_effect_script": "v.count = 4; v.speed = 0.05; v.ground = 1; v.oy = -2;"
     },
     "0.4505": {
-     "effect": "minecraft:poof",
+     "effect": "exile_frontier:mossback_engine/dust",
      "locator": "leg_r4_foot",
      "pre_effect_script": "v.count = 4; v.speed = 0.05; v.ground = 1; v.oy = -2;"
     }
@@ -46557,47 +46557,47 @@
    },
    "particle_effects": {
     "0.0200": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:mossback_engine/clod",
      "locator": "body",
      "pre_effect_script": "v.count = 50; v.speed = 0.28; v.up = 0.3; v.ring = 2.2; v.ground = 1;"
     },
     "0.0201": {
-     "effect": "minecraft:explosion",
+     "effect": "exile_frontier:mossback_engine/heave",
      "locator": "body",
      "pre_effect_script": "v.count = 1; v.ground = 1;"
     },
     "0.0500": {
-     "effect": "minecraft:block{block_state:\"minecraft:andesite\"}",
+     "effect": "exile_frontier:mossback_engine/chips",
      "locator": "body",
      "pre_effect_script": "v.count = 6; v.spread = 1.2; v.speed = 0.2; v.up = 0.25;"
     },
     "0.1000": {
-     "effect": "minecraft:block{block_state:\"minecraft:andesite\"}",
+     "effect": "exile_frontier:mossback_engine/chips",
      "locator": "body",
      "pre_effect_script": "v.count = 6; v.spread = 1.2; v.speed = 0.2; v.up = 0.25;"
     },
     "0.1500": {
-     "effect": "minecraft:block{block_state:\"minecraft:andesite\"}",
+     "effect": "exile_frontier:mossback_engine/chips",
      "locator": "body",
      "pre_effect_script": "v.count = 6; v.spread = 1.2; v.speed = 0.2; v.up = 0.25;"
     },
     "0.2000": {
-     "effect": "minecraft:block{block_state:\"minecraft:andesite\"}",
+     "effect": "exile_frontier:mossback_engine/chips",
      "locator": "body",
      "pre_effect_script": "v.count = 6; v.spread = 1.2; v.speed = 0.2; v.up = 0.25;"
     },
     "0.2500": {
-     "effect": "minecraft:block{block_state:\"minecraft:andesite\"}",
+     "effect": "exile_frontier:mossback_engine/chips",
      "locator": "body",
      "pre_effect_script": "v.count = 6; v.spread = 1.2; v.speed = 0.2; v.up = 0.25;"
     },
     "0.3000": {
-     "effect": "minecraft:block{block_state:\"minecraft:andesite\"}",
+     "effect": "exile_frontier:mossback_engine/chips",
      "locator": "body",
      "pre_effect_script": "v.count = 6; v.spread = 1.2; v.speed = 0.2; v.up = 0.25;"
     },
     "0.4500": {
-     "effect": "minecraft:poof",
+     "effect": "exile_frontier:mossback_engine/dust",
      "locator": "body",
      "pre_effect_script": "v.count = 12; v.speed = 0.08; v.ring = 2; v.ground = 1;"
     }
@@ -49565,22 +49565,22 @@
    },
    "particle_effects": {
     "0.0000": {
-     "effect": "minecraft:electric_spark",
+     "effect": "exile_frontier:mossback_engine/spark",
      "locator": "heart_core",
      "pre_effect_script": "v.count = 2; v.spread = 0.3; v.speed = 0.05; v.oy = -1.5;"
     },
     "0.2500": {
-     "effect": "minecraft:electric_spark",
+     "effect": "exile_frontier:mossback_engine/spark",
      "locator": "heart_core",
      "pre_effect_script": "v.count = 2; v.spread = 0.3; v.speed = 0.05; v.oy = -1.5;"
     },
     "0.5000": {
-     "effect": "minecraft:electric_spark",
+     "effect": "exile_frontier:mossback_engine/spark",
      "locator": "heart_core",
      "pre_effect_script": "v.count = 2; v.spread = 0.3; v.speed = 0.05; v.oy = -1.5;"
     },
     "0.7500": {
-     "effect": "minecraft:electric_spark",
+     "effect": "exile_frontier:mossback_engine/spark",
      "locator": "heart_core",
      "pre_effect_script": "v.count = 2; v.spread = 0.3; v.speed = 0.05; v.oy = -1.5;"
     }
@@ -51580,32 +51580,32 @@
    },
    "particle_effects": {
     "0.6000": {
-     "effect": "minecraft:poof",
+     "effect": "exile_frontier:mossback_engine/dust",
      "locator": "leg_l2_foot",
      "pre_effect_script": "v.count = 3; v.speed = 0.05; v.ground = 1; v.oy = -2;"
     },
     "0.6001": {
-     "effect": "minecraft:poof",
+     "effect": "exile_frontier:mossback_engine/dust",
      "locator": "leg_r2_foot",
      "pre_effect_script": "v.count = 3; v.speed = 0.05; v.ground = 1; v.oy = -2;"
     },
     "0.6002": {
-     "effect": "minecraft:poof",
+     "effect": "exile_frontier:mossback_engine/dust",
      "locator": "leg_l3_foot",
      "pre_effect_script": "v.count = 3; v.speed = 0.05; v.ground = 1; v.oy = -2;"
     },
     "0.6003": {
-     "effect": "minecraft:poof",
+     "effect": "exile_frontier:mossback_engine/dust",
      "locator": "leg_r3_foot",
      "pre_effect_script": "v.count = 3; v.speed = 0.05; v.ground = 1; v.oy = -2;"
     },
     "0.6004": {
-     "effect": "minecraft:poof",
+     "effect": "exile_frontier:mossback_engine/dust",
      "locator": "leg_l4_foot",
      "pre_effect_script": "v.count = 3; v.speed = 0.05; v.ground = 1; v.oy = -2;"
     },
     "0.6005": {
-     "effect": "minecraft:poof",
+     "effect": "exile_frontier:mossback_engine/dust",
      "locator": "leg_r4_foot",
      "pre_effect_script": "v.count = 3; v.speed = 0.05; v.ground = 1; v.oy = -2;"
     }
@@ -53748,72 +53748,72 @@
    },
    "particle_effects": {
     "0.0000": {
-     "effect": "minecraft:electric_spark",
+     "effect": "exile_frontier:mossback_engine/spark",
      "locator": "body",
      "pre_effect_script": "v.count = 4; v.spread = 1.6; v.speed = 0.3; v.ground = 1;"
     },
     "0.0001": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:mossback_engine/clod",
      "locator": "body",
      "pre_effect_script": "v.count = 6; v.speed = 0.2; v.up = 0.1; v.ring = 1.8; v.ground = 1;"
     },
     "0.0500": {
-     "effect": "minecraft:electric_spark",
+     "effect": "exile_frontier:mossback_engine/spark",
      "locator": "body",
      "pre_effect_script": "v.count = 4; v.spread = 1.6; v.speed = 0.3; v.ground = 1;"
     },
     "0.1000": {
-     "effect": "minecraft:electric_spark",
+     "effect": "exile_frontier:mossback_engine/spark",
      "locator": "body",
      "pre_effect_script": "v.count = 4; v.spread = 1.6; v.speed = 0.3; v.ground = 1;"
     },
     "0.1500": {
-     "effect": "minecraft:electric_spark",
+     "effect": "exile_frontier:mossback_engine/spark",
      "locator": "body",
      "pre_effect_script": "v.count = 4; v.spread = 1.6; v.speed = 0.3; v.ground = 1;"
     },
     "0.1501": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:mossback_engine/clod",
      "locator": "body",
      "pre_effect_script": "v.count = 6; v.speed = 0.2; v.up = 0.1; v.ring = 1.8; v.ground = 1;"
     },
     "0.2000": {
-     "effect": "minecraft:electric_spark",
+     "effect": "exile_frontier:mossback_engine/spark",
      "locator": "body",
      "pre_effect_script": "v.count = 4; v.spread = 1.6; v.speed = 0.3; v.ground = 1;"
     },
     "0.2500": {
-     "effect": "minecraft:electric_spark",
+     "effect": "exile_frontier:mossback_engine/spark",
      "locator": "body",
      "pre_effect_script": "v.count = 4; v.spread = 1.6; v.speed = 0.3; v.ground = 1;"
     },
     "0.3000": {
-     "effect": "minecraft:electric_spark",
+     "effect": "exile_frontier:mossback_engine/spark",
      "locator": "body",
      "pre_effect_script": "v.count = 4; v.spread = 1.6; v.speed = 0.3; v.ground = 1;"
     },
     "0.3001": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:mossback_engine/clod",
      "locator": "body",
      "pre_effect_script": "v.count = 6; v.speed = 0.2; v.up = 0.1; v.ring = 1.8; v.ground = 1;"
     },
     "0.3500": {
-     "effect": "minecraft:electric_spark",
+     "effect": "exile_frontier:mossback_engine/spark",
      "locator": "body",
      "pre_effect_script": "v.count = 4; v.spread = 1.6; v.speed = 0.3; v.ground = 1;"
     },
     "0.4000": {
-     "effect": "minecraft:electric_spark",
+     "effect": "exile_frontier:mossback_engine/spark",
      "locator": "body",
      "pre_effect_script": "v.count = 4; v.spread = 1.6; v.speed = 0.3; v.ground = 1;"
     },
     "0.4500": {
-     "effect": "minecraft:electric_spark",
+     "effect": "exile_frontier:mossback_engine/spark",
      "locator": "body",
      "pre_effect_script": "v.count = 4; v.spread = 1.6; v.speed = 0.3; v.ground = 1;"
     },
     "0.4501": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:mossback_engine/clod",
      "locator": "body",
      "pre_effect_script": "v.count = 6; v.speed = 0.2; v.up = 0.1; v.ring = 1.8; v.ground = 1;"
     }
@@ -60726,47 +60726,47 @@
    },
    "particle_effects": {
     "1.0500": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:mossback_engine/swarf",
      "locator": "drill",
      "pre_effect_script": "v.count = 3; v.spread = 0.3; v.speed = 0.2; v.oz = -12;"
     },
     "1.1000": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:mossback_engine/swarf",
      "locator": "drill",
      "pre_effect_script": "v.count = 3; v.spread = 0.3; v.speed = 0.2; v.oz = -12;"
     },
     "1.1500": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:mossback_engine/swarf",
      "locator": "drill",
      "pre_effect_script": "v.count = 3; v.spread = 0.3; v.speed = 0.2; v.oz = -12;"
     },
     "1.2000": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:mossback_engine/swarf",
      "locator": "drill",
      "pre_effect_script": "v.count = 3; v.spread = 0.3; v.speed = 0.2; v.oz = -12;"
     },
     "1.2500": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:mossback_engine/swarf",
      "locator": "drill",
      "pre_effect_script": "v.count = 3; v.spread = 0.3; v.speed = 0.2; v.oz = -12;"
     },
     "1.3000": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:mossback_engine/swarf",
      "locator": "drill",
      "pre_effect_script": "v.count = 3; v.spread = 0.3; v.speed = 0.2; v.oz = -12;"
     },
     "1.5000": {
-     "effect": "minecraft:block{block_state:\"minecraft:andesite\"}",
+     "effect": "exile_frontier:mossback_engine/chips",
      "locator": "scoop",
      "pre_effect_script": "v.count = 36; v.speed = 0.25; v.up = 0.15; v.ring = 2; v.ground = 1; v.oy = -1; v.oz = -5;"
     },
     "1.5001": {
-     "effect": "minecraft:explosion",
+     "effect": "exile_frontier:mossback_engine/heave",
      "locator": "scoop",
      "pre_effect_script": "v.count = 1; v.ground = 1; v.oy = -1; v.oz = -5;"
     },
     "1.5500": {
-     "effect": "minecraft:poof",
+     "effect": "exile_frontier:mossback_engine/dust",
      "locator": "scoop",
      "pre_effect_script": "v.count = 10; v.speed = 0.06; v.ring = 2.4; v.ground = 1; v.oy = -1; v.oz = -5;"
     }
@@ -71297,57 +71297,57 @@
    },
    "particle_effects": {
     "1.0500": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:mossback_engine/swarf",
      "locator": "drill",
      "pre_effect_script": "v.count = 3; v.spread = 0.3; v.speed = 0.2; v.oz = -12;"
     },
     "1.1000": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:mossback_engine/swarf",
      "locator": "drill",
      "pre_effect_script": "v.count = 3; v.spread = 0.3; v.speed = 0.2; v.oz = -12;"
     },
     "1.1500": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:mossback_engine/swarf",
      "locator": "drill",
      "pre_effect_script": "v.count = 3; v.spread = 0.3; v.speed = 0.2; v.oz = -12;"
     },
     "1.2000": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:mossback_engine/swarf",
      "locator": "drill",
      "pre_effect_script": "v.count = 3; v.spread = 0.3; v.speed = 0.2; v.oz = -12;"
     },
     "1.2500": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:mossback_engine/swarf",
      "locator": "drill",
      "pre_effect_script": "v.count = 3; v.spread = 0.3; v.speed = 0.2; v.oz = -12;"
     },
     "1.3000": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:mossback_engine/swarf",
      "locator": "drill",
      "pre_effect_script": "v.count = 3; v.spread = 0.3; v.speed = 0.2; v.oz = -12;"
     },
     "1.5000": {
-     "effect": "minecraft:block{block_state:\"minecraft:andesite\"}",
+     "effect": "exile_frontier:mossback_engine/chips",
      "locator": "scoop",
      "pre_effect_script": "v.count = 36; v.speed = 0.25; v.up = 0.15; v.ring = 2; v.ground = 1; v.oy = -1; v.oz = -5;"
     },
     "1.5001": {
-     "effect": "minecraft:explosion",
+     "effect": "exile_frontier:mossback_engine/heave",
      "locator": "scoop",
      "pre_effect_script": "v.count = 1; v.ground = 1; v.oy = -1; v.oz = -5;"
     },
     "1.5500": {
-     "effect": "minecraft:poof",
+     "effect": "exile_frontier:mossback_engine/dust",
      "locator": "scoop",
      "pre_effect_script": "v.count = 10; v.speed = 0.06; v.ring = 2.4; v.ground = 1; v.oy = -1; v.oz = -5;"
     },
     "2.5000": {
-     "effect": "minecraft:block{block_state:\"minecraft:andesite\"}",
+     "effect": "exile_frontier:mossback_engine/chips",
      "locator": "scoop",
      "pre_effect_script": "v.count = 36; v.speed = 0.25; v.up = 0.15; v.ring = 2; v.ground = 1; v.oy = -1; v.oz = -5;"
     },
     "2.5001": {
-     "effect": "minecraft:explosion",
+     "effect": "exile_frontier:mossback_engine/heave",
      "locator": "scoop",
      "pre_effect_script": "v.count = 1; v.ground = 1; v.oy = -1; v.oz = -5;"
     }
@@ -81890,57 +81890,57 @@
    },
    "particle_effects": {
     "1.0500": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:mossback_engine/swarf",
      "locator": "drill",
      "pre_effect_script": "v.count = 3; v.spread = 0.3; v.speed = 0.2; v.oz = -12;"
     },
     "1.1000": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:mossback_engine/swarf",
      "locator": "drill",
      "pre_effect_script": "v.count = 3; v.spread = 0.3; v.speed = 0.2; v.oz = -12;"
     },
     "1.1500": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:mossback_engine/swarf",
      "locator": "drill",
      "pre_effect_script": "v.count = 3; v.spread = 0.3; v.speed = 0.2; v.oz = -12;"
     },
     "1.2000": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:mossback_engine/swarf",
      "locator": "drill",
      "pre_effect_script": "v.count = 3; v.spread = 0.3; v.speed = 0.2; v.oz = -12;"
     },
     "1.2500": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:mossback_engine/swarf",
      "locator": "drill",
      "pre_effect_script": "v.count = 3; v.spread = 0.3; v.speed = 0.2; v.oz = -12;"
     },
     "1.3000": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:mossback_engine/swarf",
      "locator": "drill",
      "pre_effect_script": "v.count = 3; v.spread = 0.3; v.speed = 0.2; v.oz = -12;"
     },
     "1.5000": {
-     "effect": "minecraft:block{block_state:\"minecraft:andesite\"}",
+     "effect": "exile_frontier:mossback_engine/chips",
      "locator": "scoop",
      "pre_effect_script": "v.count = 36; v.speed = 0.25; v.up = 0.15; v.ring = 2; v.ground = 1; v.oy = -1; v.oz = -5;"
     },
     "1.5001": {
-     "effect": "minecraft:explosion",
+     "effect": "exile_frontier:mossback_engine/heave",
      "locator": "scoop",
      "pre_effect_script": "v.count = 1; v.ground = 1; v.oy = -1; v.oz = -5;"
     },
     "1.5500": {
-     "effect": "minecraft:poof",
+     "effect": "exile_frontier:mossback_engine/dust",
      "locator": "scoop",
      "pre_effect_script": "v.count = 10; v.speed = 0.06; v.ring = 2.4; v.ground = 1; v.oy = -1; v.oz = -5;"
     },
     "2.5000": {
-     "effect": "minecraft:block{block_state:\"minecraft:andesite\"}",
+     "effect": "exile_frontier:mossback_engine/chips",
      "locator": "scoop",
      "pre_effect_script": "v.count = 36; v.speed = 0.25; v.up = 0.15; v.ring = 2; v.ground = 1; v.oy = -1; v.oz = -5;"
     },
     "2.5001": {
-     "effect": "minecraft:explosion",
+     "effect": "exile_frontier:mossback_engine/heave",
      "locator": "scoop",
      "pre_effect_script": "v.count = 1; v.ground = 1; v.oy = -1; v.oz = -5;"
     }
@@ -83395,32 +83395,32 @@
    },
    "particle_effects": {
     "0.3600": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:mossback_engine/clod",
      "locator": "leg_l2_foot",
      "pre_effect_script": "v.count = 6; v.spread = 0.3; v.speed = 0.12; v.up = 0.1; v.ground = 1; v.oy = -2;"
     },
     "0.3601": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:mossback_engine/clod",
      "locator": "leg_r2_foot",
      "pre_effect_script": "v.count = 6; v.spread = 0.3; v.speed = 0.12; v.up = 0.1; v.ground = 1; v.oy = -2;"
     },
     "0.3602": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:mossback_engine/clod",
      "locator": "leg_l3_foot",
      "pre_effect_script": "v.count = 6; v.spread = 0.3; v.speed = 0.12; v.up = 0.1; v.ground = 1; v.oy = -2;"
     },
     "0.3603": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:mossback_engine/clod",
      "locator": "leg_r3_foot",
      "pre_effect_script": "v.count = 6; v.spread = 0.3; v.speed = 0.12; v.up = 0.1; v.ground = 1; v.oy = -2;"
     },
     "0.3604": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:mossback_engine/clod",
      "locator": "leg_l4_foot",
      "pre_effect_script": "v.count = 6; v.spread = 0.3; v.speed = 0.12; v.up = 0.1; v.ground = 1; v.oy = -2;"
     },
     "0.3605": {
-     "effect": "minecraft:block{block_state:\"minecraft:coarse_dirt\"}",
+     "effect": "exile_frontier:mossback_engine/clod",
      "locator": "leg_r4_foot",
      "pre_effect_script": "v.count = 6; v.spread = 0.3; v.speed = 0.12; v.up = 0.1; v.ground = 1; v.oy = -2;"
     }
@@ -85070,12 +85070,12 @@
    },
    "particle_effects": {
     "0.7500": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:mossback_engine/swarf",
      "locator": "cog_a",
      "pre_effect_script": "v.count = 5; v.spread = 0.2; v.speed = 0.25;"
     },
     "0.7501": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:mossback_engine/swarf",
      "locator": "cog_b",
      "pre_effect_script": "v.count = 5; v.spread = 0.2; v.speed = 0.25;"
     }
@@ -87051,12 +87051,12 @@
    },
    "particle_effects": {
     "0.7500": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:mossback_engine/swarf",
      "locator": "cog_a",
      "pre_effect_script": "v.count = 5; v.spread = 0.2; v.speed = 0.25;"
     },
     "0.7501": {
-     "effect": "minecraft:crit",
+     "effect": "exile_frontier:mossback_engine/swarf",
      "locator": "cog_b",
      "pre_effect_script": "v.count = 5; v.spread = 0.2; v.speed = 0.25;"
     }
@@ -89652,242 +89652,242 @@
    },
    "particle_effects": {
     "1.2500": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:mossback_engine/jet",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 5; v.spread = 0.2; v.speed = 0.45; v.oy = 7.5; v.dy = 1;"
     },
     "1.2501": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:mossback_engine/jet",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 5; v.spread = 0.2; v.speed = 0.45; v.oy = 7.5; v.dy = 1;"
     },
     "1.2502": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 3; v.spread = 0.4; v.speed = 0.3; v.oy = 7.5; v.dy = 1;"
     },
     "1.2503": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 3; v.spread = 0.4; v.speed = 0.3; v.oy = 7.5; v.dy = 1;"
     },
     "1.3000": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:mossback_engine/jet",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 5; v.spread = 0.2; v.speed = 0.45; v.oy = 7.5; v.dy = 1;"
     },
     "1.3001": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:mossback_engine/jet",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 5; v.spread = 0.2; v.speed = 0.45; v.oy = 7.5; v.dy = 1;"
     },
     "1.3500": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:mossback_engine/jet",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 5; v.spread = 0.2; v.speed = 0.45; v.oy = 7.5; v.dy = 1;"
     },
     "1.3501": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:mossback_engine/jet",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 5; v.spread = 0.2; v.speed = 0.45; v.oy = 7.5; v.dy = 1;"
     },
     "1.3502": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 3; v.spread = 0.4; v.speed = 0.3; v.oy = 7.5; v.dy = 1;"
     },
     "1.3503": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 3; v.spread = 0.4; v.speed = 0.3; v.oy = 7.5; v.dy = 1;"
     },
     "1.4000": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:mossback_engine/jet",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 5; v.spread = 0.2; v.speed = 0.45; v.oy = 7.5; v.dy = 1;"
     },
     "1.4001": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:mossback_engine/jet",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 5; v.spread = 0.2; v.speed = 0.45; v.oy = 7.5; v.dy = 1;"
     },
     "1.4500": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:mossback_engine/jet",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 5; v.spread = 0.2; v.speed = 0.45; v.oy = 7.5; v.dy = 1;"
     },
     "1.4501": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:mossback_engine/jet",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 5; v.spread = 0.2; v.speed = 0.45; v.oy = 7.5; v.dy = 1;"
     },
     "1.4502": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 3; v.spread = 0.4; v.speed = 0.3; v.oy = 7.5; v.dy = 1;"
     },
     "1.4503": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 3; v.spread = 0.4; v.speed = 0.3; v.oy = 7.5; v.dy = 1;"
     },
     "1.5000": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:mossback_engine/jet",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 5; v.spread = 0.2; v.speed = 0.45; v.oy = 7.5; v.dy = 1;"
     },
     "1.5001": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:mossback_engine/jet",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 5; v.spread = 0.2; v.speed = 0.45; v.oy = 7.5; v.dy = 1;"
     },
     "1.5500": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:mossback_engine/jet",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 5; v.spread = 0.2; v.speed = 0.45; v.oy = 7.5; v.dy = 1;"
     },
     "1.5501": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:mossback_engine/jet",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 5; v.spread = 0.2; v.speed = 0.45; v.oy = 7.5; v.dy = 1;"
     },
     "1.5502": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 3; v.spread = 0.4; v.speed = 0.3; v.oy = 7.5; v.dy = 1;"
     },
     "1.5503": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 3; v.spread = 0.4; v.speed = 0.3; v.oy = 7.5; v.dy = 1;"
     },
     "1.6000": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:mossback_engine/jet",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 5; v.spread = 0.2; v.speed = 0.45; v.oy = 7.5; v.dy = 1;"
     },
     "1.6001": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:mossback_engine/jet",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 5; v.spread = 0.2; v.speed = 0.45; v.oy = 7.5; v.dy = 1;"
     },
     "1.6500": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:mossback_engine/jet",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 5; v.spread = 0.2; v.speed = 0.45; v.oy = 7.5; v.dy = 1;"
     },
     "1.6501": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:mossback_engine/jet",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 5; v.spread = 0.2; v.speed = 0.45; v.oy = 7.5; v.dy = 1;"
     },
     "1.6502": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 3; v.spread = 0.4; v.speed = 0.3; v.oy = 7.5; v.dy = 1;"
     },
     "1.6503": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 3; v.spread = 0.4; v.speed = 0.3; v.oy = 7.5; v.dy = 1;"
     },
     "1.7000": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:mossback_engine/jet",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 5; v.spread = 0.2; v.speed = 0.45; v.oy = 7.5; v.dy = 1;"
     },
     "1.7001": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:mossback_engine/jet",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 5; v.spread = 0.2; v.speed = 0.45; v.oy = 7.5; v.dy = 1;"
     },
     "1.7500": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:mossback_engine/jet",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 5; v.spread = 0.2; v.speed = 0.45; v.oy = 7.5; v.dy = 1;"
     },
     "1.7501": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:mossback_engine/jet",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 5; v.spread = 0.2; v.speed = 0.45; v.oy = 7.5; v.dy = 1;"
     },
     "1.7502": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 3; v.spread = 0.4; v.speed = 0.3; v.oy = 7.5; v.dy = 1;"
     },
     "1.7503": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 3; v.spread = 0.4; v.speed = 0.3; v.oy = 7.5; v.dy = 1;"
     },
     "1.8000": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:mossback_engine/jet",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 5; v.spread = 0.2; v.speed = 0.45; v.oy = 7.5; v.dy = 1;"
     },
     "1.8001": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:mossback_engine/jet",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 5; v.spread = 0.2; v.speed = 0.45; v.oy = 7.5; v.dy = 1;"
     },
     "1.8500": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:mossback_engine/jet",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 5; v.spread = 0.2; v.speed = 0.45; v.oy = 7.5; v.dy = 1;"
     },
     "1.8501": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:mossback_engine/jet",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 5; v.spread = 0.2; v.speed = 0.45; v.oy = 7.5; v.dy = 1;"
     },
     "1.8502": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 3; v.spread = 0.4; v.speed = 0.3; v.oy = 7.5; v.dy = 1;"
     },
     "1.8503": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 3; v.spread = 0.4; v.speed = 0.3; v.oy = 7.5; v.dy = 1;"
     },
     "1.9000": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:mossback_engine/jet",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 5; v.spread = 0.2; v.speed = 0.45; v.oy = 7.5; v.dy = 1;"
     },
     "1.9001": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:mossback_engine/jet",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 5; v.spread = 0.2; v.speed = 0.45; v.oy = 7.5; v.dy = 1;"
     },
     "1.9500": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:mossback_engine/jet",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 5; v.spread = 0.2; v.speed = 0.45; v.oy = 7.5; v.dy = 1;"
     },
     "1.9501": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:mossback_engine/jet",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 5; v.spread = 0.2; v.speed = 0.45; v.oy = 7.5; v.dy = 1;"
     },
     "1.9502": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 3; v.spread = 0.4; v.speed = 0.3; v.oy = 7.5; v.dy = 1;"
     },
     "1.9503": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 3; v.spread = 0.4; v.speed = 0.3; v.oy = 7.5; v.dy = 1;"
     },
     "2.0000": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:mossback_engine/jet",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 5; v.spread = 0.2; v.speed = 0.45; v.oy = 7.5; v.dy = 1;"
     },
     "2.0001": {
-     "effect": "minecraft:cloud",
+     "effect": "exile_frontier:mossback_engine/jet",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 5; v.spread = 0.2; v.speed = 0.45; v.oy = 7.5; v.dy = 1;"
     }
@@ -111294,297 +111294,297 @@
    },
    "particle_effects": {
     "0.8000": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:mossback_engine/moss_fire",
      "locator": "moss3",
      "pre_effect_script": "v.count = 6; v.spread = 0.9; v.up = 0.04; v.oy = 2;"
     },
     "0.9000": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:mossback_engine/moss_fire",
      "locator": "moss3",
      "pre_effect_script": "v.count = 6; v.spread = 0.9; v.up = 0.04; v.oy = 2;"
     },
     "1.0000": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:mossback_engine/moss_fire",
      "locator": "moss3",
      "pre_effect_script": "v.count = 6; v.spread = 0.9; v.up = 0.04; v.oy = 2;"
     },
     "1.1000": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:mossback_engine/moss_fire",
      "locator": "moss3",
      "pre_effect_script": "v.count = 6; v.spread = 0.9; v.up = 0.04; v.oy = 2;"
     },
     "1.2000": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:mossback_engine/moss_fire",
      "locator": "moss3",
      "pre_effect_script": "v.count = 6; v.spread = 0.9; v.up = 0.04; v.oy = 2;"
     },
     "1.3000": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:mossback_engine/moss_fire",
      "locator": "moss3",
      "pre_effect_script": "v.count = 6; v.spread = 0.9; v.up = 0.04; v.oy = 2;"
     },
     "1.4000": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:mossback_engine/moss_fire",
      "locator": "moss3",
      "pre_effect_script": "v.count = 6; v.spread = 0.9; v.up = 0.04; v.oy = 2;"
     },
     "1.5000": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:mossback_engine/soot",
      "locator": "moss3",
      "pre_effect_script": "v.count = 6; v.spread = 0.8; v.up = 0.06; v.oy = 2;"
     },
     "1.5001": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:mossback_engine/moss_fire",
      "locator": "moss2",
      "pre_effect_script": "v.count = 6; v.spread = 0.9; v.up = 0.04; v.oy = 2;"
     },
     "1.5002": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:mossback_engine/moss_fire",
      "locator": "moss4",
      "pre_effect_script": "v.count = 6; v.spread = 0.9; v.up = 0.04; v.oy = 2;"
     },
     "1.6000": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:mossback_engine/moss_fire",
      "locator": "moss2",
      "pre_effect_script": "v.count = 6; v.spread = 0.9; v.up = 0.04; v.oy = 2;"
     },
     "1.6001": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:mossback_engine/moss_fire",
      "locator": "moss4",
      "pre_effect_script": "v.count = 6; v.spread = 0.9; v.up = 0.04; v.oy = 2;"
     },
     "1.7000": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:mossback_engine/moss_fire",
      "locator": "moss2",
      "pre_effect_script": "v.count = 6; v.spread = 0.9; v.up = 0.04; v.oy = 2;"
     },
     "1.7001": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:mossback_engine/moss_fire",
      "locator": "moss4",
      "pre_effect_script": "v.count = 6; v.spread = 0.9; v.up = 0.04; v.oy = 2;"
     },
     "1.8000": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:mossback_engine/moss_fire",
      "locator": "moss2",
      "pre_effect_script": "v.count = 6; v.spread = 0.9; v.up = 0.04; v.oy = 2;"
     },
     "1.8001": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:mossback_engine/moss_fire",
      "locator": "moss4",
      "pre_effect_script": "v.count = 6; v.spread = 0.9; v.up = 0.04; v.oy = 2;"
     },
     "1.9000": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:mossback_engine/moss_fire",
      "locator": "moss2",
      "pre_effect_script": "v.count = 6; v.spread = 0.9; v.up = 0.04; v.oy = 2;"
     },
     "1.9001": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:mossback_engine/moss_fire",
      "locator": "moss4",
      "pre_effect_script": "v.count = 6; v.spread = 0.9; v.up = 0.04; v.oy = 2;"
     },
     "2.0000": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:mossback_engine/moss_fire",
      "locator": "moss2",
      "pre_effect_script": "v.count = 6; v.spread = 0.9; v.up = 0.04; v.oy = 2;"
     },
     "2.0001": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:mossback_engine/moss_fire",
      "locator": "moss4",
      "pre_effect_script": "v.count = 6; v.spread = 0.9; v.up = 0.04; v.oy = 2;"
     },
     "2.1000": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:mossback_engine/moss_fire",
      "locator": "moss2",
      "pre_effect_script": "v.count = 6; v.spread = 0.9; v.up = 0.04; v.oy = 2;"
     },
     "2.1001": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:mossback_engine/moss_fire",
      "locator": "moss4",
      "pre_effect_script": "v.count = 6; v.spread = 0.9; v.up = 0.04; v.oy = 2;"
     },
     "2.2000": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:mossback_engine/soot",
      "locator": "moss2",
      "pre_effect_script": "v.count = 6; v.spread = 0.8; v.up = 0.06; v.oy = 2;"
     },
     "2.2001": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:mossback_engine/soot",
      "locator": "moss4",
      "pre_effect_script": "v.count = 6; v.spread = 0.8; v.up = 0.06; v.oy = 2;"
     },
     "2.2002": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:mossback_engine/moss_fire",
      "locator": "moss1",
      "pre_effect_script": "v.count = 6; v.spread = 0.9; v.up = 0.04; v.oy = 2;"
     },
     "2.2003": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:mossback_engine/moss_fire",
      "locator": "moss5",
      "pre_effect_script": "v.count = 6; v.spread = 0.9; v.up = 0.04; v.oy = 2;"
     },
     "2.3000": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:mossback_engine/moss_fire",
      "locator": "moss1",
      "pre_effect_script": "v.count = 6; v.spread = 0.9; v.up = 0.04; v.oy = 2;"
     },
     "2.3001": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:mossback_engine/moss_fire",
      "locator": "moss5",
      "pre_effect_script": "v.count = 6; v.spread = 0.9; v.up = 0.04; v.oy = 2;"
     },
     "2.4000": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:mossback_engine/moss_fire",
      "locator": "moss1",
      "pre_effect_script": "v.count = 6; v.spread = 0.9; v.up = 0.04; v.oy = 2;"
     },
     "2.4001": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:mossback_engine/moss_fire",
      "locator": "moss5",
      "pre_effect_script": "v.count = 6; v.spread = 0.9; v.up = 0.04; v.oy = 2;"
     },
     "2.5000": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:mossback_engine/moss_fire",
      "locator": "moss1",
      "pre_effect_script": "v.count = 6; v.spread = 0.9; v.up = 0.04; v.oy = 2;"
     },
     "2.5001": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:mossback_engine/moss_fire",
      "locator": "moss5",
      "pre_effect_script": "v.count = 6; v.spread = 0.9; v.up = 0.04; v.oy = 2;"
     },
     "2.6000": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:mossback_engine/moss_fire",
      "locator": "moss1",
      "pre_effect_script": "v.count = 6; v.spread = 0.9; v.up = 0.04; v.oy = 2;"
     },
     "2.6001": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:mossback_engine/moss_fire",
      "locator": "moss5",
      "pre_effect_script": "v.count = 6; v.spread = 0.9; v.up = 0.04; v.oy = 2;"
     },
     "2.7000": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:mossback_engine/moss_fire",
      "locator": "moss1",
      "pre_effect_script": "v.count = 6; v.spread = 0.9; v.up = 0.04; v.oy = 2;"
     },
     "2.7001": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:mossback_engine/moss_fire",
      "locator": "moss5",
      "pre_effect_script": "v.count = 6; v.spread = 0.9; v.up = 0.04; v.oy = 2;"
     },
     "2.8000": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:mossback_engine/moss_fire",
      "locator": "moss1",
      "pre_effect_script": "v.count = 6; v.spread = 0.9; v.up = 0.04; v.oy = 2;"
     },
     "2.8001": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:mossback_engine/moss_fire",
      "locator": "moss5",
      "pre_effect_script": "v.count = 6; v.spread = 0.9; v.up = 0.04; v.oy = 2;"
     },
     "2.9000": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:mossback_engine/soot",
      "locator": "moss1",
      "pre_effect_script": "v.count = 6; v.spread = 0.8; v.up = 0.06; v.oy = 2;"
     },
     "2.9001": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:mossback_engine/soot",
      "locator": "moss5",
      "pre_effect_script": "v.count = 6; v.spread = 0.8; v.up = 0.06; v.oy = 2;"
     },
     "2.9002": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:mossback_engine/moss_fire",
      "locator": "moss_head",
      "pre_effect_script": "v.count = 6; v.spread = 0.9; v.up = 0.04; v.oy = 2;"
     },
     "2.9003": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:mossback_engine/moss_fire",
      "locator": "moss_tail",
      "pre_effect_script": "v.count = 6; v.spread = 0.9; v.up = 0.04; v.oy = 2;"
     },
     "3.0000": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:mossback_engine/moss_fire",
      "locator": "moss_head",
      "pre_effect_script": "v.count = 6; v.spread = 0.9; v.up = 0.04; v.oy = 2;"
     },
     "3.0001": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:mossback_engine/moss_fire",
      "locator": "moss_tail",
      "pre_effect_script": "v.count = 6; v.spread = 0.9; v.up = 0.04; v.oy = 2;"
     },
     "3.1000": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:mossback_engine/moss_fire",
      "locator": "moss_head",
      "pre_effect_script": "v.count = 6; v.spread = 0.9; v.up = 0.04; v.oy = 2;"
     },
     "3.1001": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:mossback_engine/moss_fire",
      "locator": "moss_tail",
      "pre_effect_script": "v.count = 6; v.spread = 0.9; v.up = 0.04; v.oy = 2;"
     },
     "3.2000": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:mossback_engine/moss_fire",
      "locator": "moss_head",
      "pre_effect_script": "v.count = 6; v.spread = 0.9; v.up = 0.04; v.oy = 2;"
     },
     "3.2001": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:mossback_engine/moss_fire",
      "locator": "moss_tail",
      "pre_effect_script": "v.count = 6; v.spread = 0.9; v.up = 0.04; v.oy = 2;"
     },
     "3.3000": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:mossback_engine/moss_fire",
      "locator": "moss_head",
      "pre_effect_script": "v.count = 6; v.spread = 0.9; v.up = 0.04; v.oy = 2;"
     },
     "3.3001": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:mossback_engine/moss_fire",
      "locator": "moss_tail",
      "pre_effect_script": "v.count = 6; v.spread = 0.9; v.up = 0.04; v.oy = 2;"
     },
     "3.4000": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:mossback_engine/moss_fire",
      "locator": "moss_head",
      "pre_effect_script": "v.count = 6; v.spread = 0.9; v.up = 0.04; v.oy = 2;"
     },
     "3.4001": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:mossback_engine/moss_fire",
      "locator": "moss_tail",
      "pre_effect_script": "v.count = 6; v.spread = 0.9; v.up = 0.04; v.oy = 2;"
     },
     "3.5000": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:mossback_engine/moss_fire",
      "locator": "moss_head",
      "pre_effect_script": "v.count = 6; v.spread = 0.9; v.up = 0.04; v.oy = 2;"
     },
     "3.5001": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:mossback_engine/moss_fire",
      "locator": "moss_tail",
      "pre_effect_script": "v.count = 6; v.spread = 0.9; v.up = 0.04; v.oy = 2;"
     },
     "3.6000": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:mossback_engine/soot",
      "locator": "moss_head",
      "pre_effect_script": "v.count = 6; v.spread = 0.8; v.up = 0.06; v.oy = 2;"
     },
     "3.6001": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:mossback_engine/soot",
      "locator": "moss_tail",
      "pre_effect_script": "v.count = 6; v.spread = 0.8; v.up = 0.06; v.oy = 2;"
     },
     "4.5000": {
-     "effect": "minecraft:flame",
+     "effect": "exile_frontier:mossback_engine/moss_fire",
      "locator": "body",
      "pre_effect_script": "v.count = 40; v.speed = 0.3; v.ring = 3; v.ground = 1;"
     },
     "4.5001": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 10; v.spread = 0.15; v.up = 0.25; v.oy = 7.5;"
     },
     "4.5002": {
-     "effect": "minecraft:white_smoke",
+     "effect": "exile_frontier:mossback_engine/steam",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 10; v.spread = 0.15; v.up = 0.25; v.oy = 7.5;"
     }
@@ -112924,22 +112924,22 @@
    },
    "particle_effects": {
     "0.3500": {
-     "effect": "minecraft:electric_spark",
+     "effect": "exile_frontier:mossback_engine/spark",
      "locator": "plate1_shell",
      "pre_effect_script": "v.count = 12; v.spread = 0.8; v.speed = 0.3; v.oy = -3;"
     },
     "0.3501": {
-     "effect": "minecraft:electric_spark",
+     "effect": "exile_frontier:mossback_engine/spark",
      "locator": "plate5_shell",
      "pre_effect_script": "v.count = 12; v.spread = 0.8; v.speed = 0.3; v.oy = -3;"
     },
     "0.8500": {
-     "effect": "minecraft:poof",
+     "effect": "exile_frontier:mossback_engine/dust",
      "locator": "plate1_shell",
      "pre_effect_script": "v.count = 8; v.spread = 0.6; v.speed = 0.05; v.oy = -3;"
     },
     "0.8501": {
-     "effect": "minecraft:poof",
+     "effect": "exile_frontier:mossback_engine/dust",
      "locator": "plate5_shell",
      "pre_effect_script": "v.count = 8; v.spread = 0.6; v.speed = 0.05; v.oy = -3;"
     }
@@ -119446,42 +119446,42 @@
    },
    "particle_effects": {
     "0.9000": {
-     "effect": "minecraft:poof",
+     "effect": "exile_frontier:mossback_engine/dust",
      "locator": "body",
      "pre_effect_script": "v.count = 12; v.speed = 0.06; v.ring = 2.2; v.ground = 1;"
     },
     "1.0000": {
-     "effect": "minecraft:electric_spark",
+     "effect": "exile_frontier:mossback_engine/spark",
      "locator": "heart_core",
      "pre_effect_script": "v.count = 2; v.spread = 0.3; v.oy = -1.5;"
     },
     "1.2000": {
-     "effect": "minecraft:electric_spark",
+     "effect": "exile_frontier:mossback_engine/spark",
      "locator": "heart_core",
      "pre_effect_script": "v.count = 2; v.spread = 0.3; v.oy = -1.5;"
     },
     "1.4000": {
-     "effect": "minecraft:electric_spark",
+     "effect": "exile_frontier:mossback_engine/spark",
      "locator": "heart_core",
      "pre_effect_script": "v.count = 2; v.spread = 0.3; v.oy = -1.5;"
     },
     "1.5000": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:mossback_engine/soot",
      "locator": "whistle_l",
      "pre_effect_script": "v.count = 6; v.spread = 0.2; v.up = 0.1; v.oy = 7.5;"
     },
     "1.5001": {
-     "effect": "minecraft:large_smoke",
+     "effect": "exile_frontier:mossback_engine/soot",
      "locator": "whistle_r",
      "pre_effect_script": "v.count = 6; v.spread = 0.2; v.up = 0.1; v.oy = 7.5;"
     },
     "1.6000": {
-     "effect": "minecraft:electric_spark",
+     "effect": "exile_frontier:mossback_engine/spark",
      "locator": "heart_core",
      "pre_effect_script": "v.count = 2; v.spread = 0.3; v.oy = -1.5;"
     },
     "1.8000": {
-     "effect": "minecraft:electric_spark",
+     "effect": "exile_frontier:mossback_engine/spark",
      "locator": "heart_core",
      "pre_effect_script": "v.count = 2; v.spread = 0.3; v.oy = -1.5;"
     }
