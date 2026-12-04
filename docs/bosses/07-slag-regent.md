@@ -111,10 +111,12 @@ place it shows.
 at four); flues, per flue on or off with its damper; core, 1.0 once `plate_chest` is gone, pulsing while it gutters.
 
 **As built (2026-12-03):** a GeckoLib model from the pipeline in the [README](README.md) (`boss_drafts/slag_regent.*`,
-`SlagRegentGeoModel`, `BossGeoRenderer`), one 2× HD skin with a glowmask in place of the four images above. Twelve
+`SlagRegentGeoModel`, `BossGeoRenderer`), one 2× HD skin with a glowmask in place of the four images above. Thirteen
 clips (`slag_regent.choreo.json`): idle, walk, the maul slam (it lands 0.95 s after the cue, `SLAM_IMPACT`, on the
 spot 3.2 blocks ahead), the stamp, the ladle fling (the glob leaves at 0.6 s, `FLING_RELEASE`), the stoke call,
-gutter, shed, backdraft, the summon (16 beats of B07 at 136 bpm), the pummel (the accordion fist, below) and death (2.2 s). The crown's dampers swing open
+gutter, shed, backdraft, the summon (16 beats of B07 at 136 bpm), the pummel (the accordion fist, below), the jump
+smash (it leaves the floor at 1.0 s and lands at 1.8 s, `RegentLeap`; written by `boss_drafts/slag_regent_leap.py`,
+below) and death (2.2 s). The crown's dampers swing open
 and shut with `DRAWING`; broken plates hide through `BossWear`. Two loops run on controllers of their own over all of
 it: `slag` (the ladle's slag bubbles, pops and drips) and `breathe` (Ian, 2026-12-03: "the slag regent's plates
 should breathe and pulse with magma"). On each 3 s breath every plate swells 3% and lifts half a pixel off the body
@@ -189,6 +191,7 @@ backdraft, scene), `PLATES` (4-bit mask), `STOKE_TARGET` (damper index or −1).
 | crucible_rain | event 80 (Dissonant) | 60 | ladle raised high overhead, held, flicked |
 | death | vanilla death | 20 | slumps onto the maul; every glow fades to 0 |
 | pummel | `PUMMEL_CUE` (78 in the code) | 64 | arm comes up level over 18; the tongs shoot the maul out half way twice (jabs at 20 and 28) and all the way at 40 (the bonk, 84 px), hold, then fold home by 55 |
+| jump_smash | `LEAP_CUE` (79 in the code) | 60 | 18 crouch (knees deep, maul hauled overhead, ladle arm out, stacks roaring), push-off at 20 (legs straight, toes down), tucked at the top of the arc with the maul cocked behind its head, the swing from 32, the maul into the floor at 36 (its head bites 3 to 7 px in), bent over it to 49, wrenches it free and stands by 60; the server carries the body along the arc, the clip only poses it (feet grounded in every frame) |
 
 ## Attacks
 
@@ -210,6 +213,7 @@ who works the Regent.
 | --- | --- | --- | --- | --- |
 | Maul Slam | right arm rises overhead, maul cracks brighten, iron scrape `maul_raise`; 18 ticks; only when a player is within 5 blocks in front | a 3-wide, 5-long strip straight ahead (the maul's reach) | step sideways out of the strip; its 20-tick recovery is the melee window | 35%, knockback 1.5 blocks |
 | Accordion Pummel (Ian, 2026-12-03: "accordion pummel its fist and extend it to do a ranged bonk") | every 6 s, when a player stands between 4.5 blocks and the bonk's reach with a clear line: it turns so its fist's line runs through them and holds that facing, the right arm comes up level, the tongs grind; a flame lane marks the ground from the cue, its bar meeting the far end as the bonk lands; 40 ticks to the bonk | the lazy tongs in its forearm shoot the maul out half way twice (jabs at 20 and 28 ticks, about 5 blocks), then all the way (about 8 blocks), down a lane 1.2 blocks wide; the fist stops at the first block in its way | step out of the lane, close inside 4.5 blocks or put a block in the lane; the fist is the maul's hitbox, so strike it while it is out, and once the maul breaks it has no fist to throw | jabs 0.35× the slam's damage, the bonk 0.85× and a 1.6-block shove (`RegentPummel`) |
+| Jump Smash (Ian, 2026-12-03: "The Slag Regent should have a jump smash too") | every 10 s, when a player stands 9 to 18 blocks off on the floor in sight, and the arc and landing are clear and inside the court: it turns on them and crouches with the maul hauled overhead, the stacks roar, knees grind; a ring of radius 3.5 is marked on the floor round where they stood from the cue, filling out to its edge; 36 ticks to the blow (20 crouching, 16 in the air) | it leaps along a scripted arc 3.5 blocks high (`Leap`) and drives the maul into the floor in the ring, its body coming down inside it; it stays bent over the maul for 24 ticks | walk out of the ring (at a walk, 3.5 blocks takes under a second); it never leaps through a wall or out of its forge, so cover between you is a way out too; its 24 ticks bent over the maul are the melee window; guttered in the crouch it stays down, guttered in the air it lands without swinging | 1.0× the slam's (35%), thrown 1.2 blocks out of the ring (`RegentLeap`) |
 | Bellows Breath | furnace door swings open, wheeze `bellows_open`; 24 ticks; embers rise from the floor inside the cone | 60° cone, 8 blocks | get beside or behind it | 30% and 3 s burning |
 | Ladle Fling | ladle dips and scrapes, slosh `ladle_scoop`; 24 ticks; it aims at a player on a wheel if there is one (that wheel rattles: `wheel_warn`), else the farthest player | three molten globs in a spread (as built), fire in a plus for 100 ticks where each lands | step off the wheel and sidestep the arc (progress is kept); the globs are visible all flight | 15% each |
 | Stoke | every 300 ticks while any damper is shut: head snaps round and it bellows (`stoke_call`, 20 ticks), the target damper's wheel glows; it walks there (2.5 blocks/s) and wrenches it open over 30 ticks (`stoke_wrench`) | that damper opens; it uses Maul Slam on anyone at the wheel when it arrives | it ignores everyone on the way, so shut the other dampers while it walks, and clear the wheel it wants; it stands still for the 30-tick wrench, a free window to hit it | (Maul Slam's) |
@@ -231,6 +235,7 @@ every 200 ticks.
 | --- | --- | --- | --- | --- |
 | Maul Slam | as P1 | as P1 | as P1 | 35% |
 | Accordion Pummel | as P1 | as P1 | as P1 | as P1 |
+| Jump Smash | as P1; it leaps the tap run where the arc clears | as P1 | as P1; a bridge is no shelter, but the run is no barrier to it either | as P1 |
 | Ladle Fling | as P1; within 4 blocks of the run it scoops from it (the cup flares brighter) | five globs instead of three | as P1; spread so one arc can't catch two | 15% each |
 | Flue Barrage | shoulders hunch, each lit flue mouth flares in turn with a `flue_thoomp`; 30 ticks; each landing spot shows a 2-block ember ring on the floor from launch to landing, 40 ticks | one mortar per open damper plus one per player (8 at full draught for four); aimed where players stood at launch; each leaves a clinker block for 400 ticks; one in the run leaves a one-block crust raft for 400 ticks | step out of your ring; clinker breaks in half a second with any pickaxe; shut dampers mean fewer mortars | 20% |
 | Tap Surge | the furnace roars, the run brightens and bubbles, `surge_swell`; 40 ticks; the floor 2 blocks either side glows | for 60 ticks slag spills 2 blocks either side of the channel (7 wide); bridges stay dry | get clear of the run or onto a bridge | 20% a second |
@@ -274,13 +279,15 @@ in about 6 minutes, if it survives that long against full-draught barrages.
 **Why every death is the player's own.**
 - Each attack has one tell that means only it, 18 to 60 ticks long, shown on the floor where it lands.
 - Its draught is always visible twice over: the stacks' flames and its own crown.
-- It never moves faster than a walking player (4.3 blocks/s), and nothing stuns: after a knockback, 20 ticks pass
-  before it can hit the same player again.
+- It never walks faster than a walking player (4.3 blocks/s), and nothing stuns: after a knockback, 20 ticks pass
+  before it can hit the same player again. Its one fast move is the jump smash, and its landing ring is on the floor
+  for the 1.8 s before it comes down.
 - Slag damage counts in 10-tick steps and every pool can be walked out of. Burns that land on the legs through
   Exile Core's per-limb health don't break a leg during this fight (the slow would turn one mistake into a second),
   so burns hurt but never trap.
-- Maul and Bellows punish standing in front (melee, mostly); Ladle Fling picks a cranker or the farthest player
-  (range, mostly); the Backdraft punishes staying close. Neither melee nor range is the safe answer.
+- Maul and Bellows punish standing in front (melee, mostly); the pummel answers keeping just past the maul and the jump
+  smash keeping further off; Ladle Fling picks a cranker or the farthest player (range, mostly); the Backdraft punishes
+  staying close. Neither melee nor range is the safe answer.
 
 **The hardest combination and its way out.** Phase 2: a Stoke walks it towards the east pair, a Ladle Fling is aimed
 at the cranker on the west wheel, eight mortar rings land, and a Tap Surge widens the run. The director has kept the
@@ -340,6 +347,7 @@ All under `exile_frontier:entity.slag_regent.*`, subtitled.
 | `death` | a long cooling tick and settle, like a forge left overnight |
 | `emerge` | stone grinding at the furnace mouth, then a heavy footfall |
 | `maul_raise` / `maul_land` | iron dragged on stone / a deep anvil thud |
+| `leap` / `leap_land` | knees grinding and a heave / the maul into the floor, an anvil thud under a blast (vanilla stand-ins in the clip and `RegentLeap` until these are made) |
 | `bellows_open` / `bellows_blast` | a door creak and wheeze / a flat roar of flame |
 | `ladle_scoop` / `ladle_fling` | a thick slosh / a wet whoosh |
 | `stoke_call` / `stoke_wrench` | a bellow / iron screeching round on its spindle |
@@ -371,6 +379,10 @@ All under `exile_frontier:entity.slag_regent.*`, subtitled.
 - Data: damage type `exile_frontier:slag` (not `#is_fire`), loot table, sounds, lang, the existing bestiary entry
   `data/exile_frontier/exile/bestiary/slag_regent.json` updated (habitat the Regent's Forge, level 44; drops;
   weakness "shut its dampers"; the Ledger margin as its lore line), and its row in `bosses.csv`.
+
+**Built beside the plan:** `RegentPummel` (the accordion fist) and `RegentLeap` (the jump smash) are their own classes
+in `boss/`, each with its GameTest (`RegentPummelGameTest`, `RegentLeapGameTest`). The jump smash flies on `boss/Leap`,
+the scripted arc the Splinter Matriarch's pounce brought, moved out of her package as its second user arrived.
 
 **Reused:** `MoltenGlobProjectile` as is (Ladle Fling, and the Hollow glob that opens a wheel); the fire bookkeeping
 (generalised below); the leash and boss bar; the built Hollow pillar eruption (now the standing rule); `Resonance`;

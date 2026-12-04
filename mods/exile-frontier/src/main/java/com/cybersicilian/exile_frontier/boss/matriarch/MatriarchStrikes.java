@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_frontier.boss.matriarch;
 
 import com.cybersicilian.exile_frontier.boss.GroundMark;
+import com.cybersicilian.exile_frontier.boss.Leap;
 import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
 import com.cybersicilian.exile_frontier.boss.matriarch.SplinterMatriarchEntity.Act;
 import com.cybersicilian.exile_frontier.boss.matriarch.SplinterMatriarchEntity.Mode;
@@ -120,14 +121,9 @@ final class MatriarchStrikes {
     /** A tick in the air: along her arc, and down into her ring at its end. LEAP until she lands, then FLOOR. */
     Mode leaping(ServerLevel level) {
         if (leap == null) return Mode.FLOOR;
-        her.noPhysics = true;
-        her.setNoGravity(true);
-        her.setDeltaMovement(Vec3.ZERO);
-        Vec3 at = leap.at(++leapTick);
-        her.setPos(at.x, at.y, at.z);
+        leap.carry(her, ++leapTick);
         if (leapTick < leap.ticks()) return Mode.LEAP;
-        her.noPhysics = false;
-        her.setNoGravity(false);
+        Leap.release(her);
         Vec3 ring = leap.to();
         leap = null;
         her.act(Act.LAND);
@@ -230,7 +226,6 @@ final class MatriarchStrikes {
     /** Back to the floor if she was saved mid-leap: the arc is not kept. */
     void cancel() {
         leap = null;
-        her.noPhysics = false;
-        her.setNoGravity(false);
+        Leap.release(her);
     }
 }

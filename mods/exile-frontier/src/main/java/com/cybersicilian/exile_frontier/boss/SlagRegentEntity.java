@@ -10,6 +10,7 @@ import com.cybersicilian.exile_frontier.boss.parts.WorldClockController;
 import com.cybersicilian.exile_frontier.foundry.FoundryData;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
@@ -66,7 +67,8 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * The wave is warned for a second (a ring of flame at its feet, with two gaps in it), then a ring of magma rolls
  * outward along the floor. Anyone still on the ground when it reaches them is burned; jump it, or step through
  * a gap. Keep just past its maul and it punches the maul out on the lazy tongs in its forearm: two jabs and a
- * bonk down a marked lane, about 8 blocks ({@link RegentPummel}). Phase two (half health): it sheds its slag crust
+ * bonk down a marked lane, about 8 blocks ({@link RegentPummel}); keep further off and it leaps at you, its maul coming
+ * down in a ring marked on the floor ({@link RegentLeap}). Phase two (half health): it sheds its slag crust
  * (much less armour, much faster) and starts lobbing
  * molten globs that leave fire for a few seconds. It won't leave its forge; drag it more than 32 blocks and it
  * walks back and cools, healing a little. Its death sets {@code boss/slag_regent}.
@@ -103,6 +105,8 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
     public static final byte SUMMON_CUE = 77;
     /** The accordion fist's two jabs and bonk ({@link RegentPummel}). */
     public static final byte PUMMEL_CUE = 78;
+    /** The jump smash's crouch, leap and landing ({@link RegentLeap}). */
+    public static final byte LEAP_CUE = 79;
     /**
      * Ticks from a blow's cue to its landing, each its clip's impact frame (tools/textures/boss_drafts/
      * slag_regent.choreo.json): the maul strikes at 0.95 s, the ladle lets go at 0.6 s.
@@ -118,7 +122,7 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
     private static final double SLAM_REACH = 2.9;
     /** Each cue's clip ({@code animation.slag_regent.<clip>}), by cue id less {@link #SLAM_CUE}. */
     private static final String[] CLIPS = {"maul_slam", "stamp", "ladle_fling", "stoke_call", "gutter", "shed",
-            "backdraft", "summon", RegentPummel.CLIP};
+            "backdraft", "summon", RegentPummel.CLIP, RegentLeap.CLIP};
     /** The summon clip's length in ticks (16 beats of B07 at 136 bpm); a shorter reveal plays the stoke call. */
     private static final int SUMMON_TICKS = 141;
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("animation.slag_regent.idle");
@@ -135,7 +139,7 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
     private final float[] flaps = {1, 1, 1, 1, 1};
     private final float[] flapsBefore = {1, 1, 1, 1, 1};
     /** Client: the tick each cue last arrived (by id - SLAM_CUE), for effects that land partway through a move. */
-    private final int[] cueTicks = {-1000, -1000, -1000, -1000, -1000, -1000, -1000};
+    private final int[] cueTicks = new int[CLIPS.length];
     private static final double LEASH = 32.0;
 
     private static final double CRUST_ARMOR = 18.0;
@@ -161,6 +165,7 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
     private final BossArena arena = new BossArena(LEASH);
     private final RegentDraught draught = new RegentDraught();
     private final RegentPummel pummel = new RegentPummel(this);
+    private final RegentLeap leap = new RegentLeap(this, arena);
     private int waveTimer;
     private final List<Wave> waves = new ArrayList<>();
     private int globTimer;
@@ -258,6 +263,7 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
 
     public SlagRegentEntity(EntityType<? extends SlagRegentEntity> type, Level level) {
         super(type, level, BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_12, 34.0);
+        Arrays.fill(cueTicks, -1000);
     }
 
     @Override
@@ -302,11 +308,9 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
 
     @Override
     public void handleEntityEvent(byte id) {
-        if (id >= SLAM_CUE && id <= PUMMEL_CUE) {
+        if (id >= SLAM_CUE && id <= LEAP_CUE) {
             triggerAnim("action", CLIPS[id - SLAM_CUE]);
-            if (id <= BACKDRAFT_CUE) {
-                cueTicks[id - SLAM_CUE] = tickCount;
-            }
+            cueTicks[id - SLAM_CUE] = tickCount;
             return;
         }
         if (id == EntityEvent.DEATH) {
@@ -343,8 +347,9 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
         // A triggered clip blends in over its controller's transition before it starts, so the action controller has
         // none: each clip's frame t shows t after its cue, when the server lands the blow (docs/bosses/README.md).
         // The world clock keeps the idle and walk in step with the part hitboxes the server poses (boss/parts).
-        controllers.add(new WorldClockController<>(this, "move", 6,
-                state -> state.setAndContinue(state.isMoving() && !revealing() ? WALK : IDLE)));
+        // Carried through the air by a leap, it doesn't stride.
+        controllers.add(new WorldClockController<>(this, "move", 6, state -> state.setAndContinue(
+                state.isMoving() && !revealing() && sinceCue(LEAP_CUE) >= RegentLeap.LENGTH ? WALK : IDLE)));
         AnimationController<SlagRegentEntity> action = new AnimationController<>(this, "action", 0, state -> PlayState.STOP);
         for (String clip : CLIPS) {
             action.triggerableAnim(clip, RawAnimation.begin().thenPlay("animation.slag_regent." + clip));
@@ -424,6 +429,11 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
         return pummel;
     }
 
+    /** The jump smash, for tests. */
+    RegentLeap leap() {
+        return leap;
+    }
+
     /** The draught rule, for tests. */
     Draught draught() {
         return draught.rule();
@@ -434,10 +444,10 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
         return super.hurt(source, (float) (amount * draught.damageTaken()));
     }
 
-    /** Guttering or drawing breath, it doesn't reach for anyone. */
+    /** Guttering, drawing breath or mid-leap, it doesn't reach for anyone. */
     @Override
     protected boolean canFinish() {
-        return !draught.stands();
+        return !draught.stands() && !leap.busy(level().getGameTime());
     }
 
     /**
@@ -485,6 +495,7 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
     protected void customServerAiStep() {
         super.customServerAiStep();
         ServerLevel level = (ServerLevel) level();
+        leap.fly(); // a leap in the air comes down whatever else happens this tick
         if (tickCount % 10 == 0) {
             putOutFires(level, false);
         }
@@ -540,18 +551,21 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
             level.sendParticles(FX.get("spatter"), getX(), getY() + 2, getZ(), 50, 1.5, 1, 1.5, 0.15);
         }
 
-        // The accordion fist answers anyone just past the slam; while it plays, the waves and globs wait their turn.
+        // The accordion fist answers anyone just past the slam, the jump smash anyone further off; while either plays,
+        // the waves and globs wait their turn.
         pummel.tick(level, target);
-        boolean pummelling = pummel.busy(level.getGameTime());
-        if (!pummelling) waveTimer++;
+        leap.tick(level, target);
+        long now = level.getGameTime();
+        boolean busy = pummel.busy(now) || leap.busy(now);
+        if (!busy) waveTimer++;
         int period = phase() == 1 ? WAVE_PERIOD : WAVE_PERIOD_SHED;
-        if (!pummelling && waveTimer >= period - WAVE_TELEGRAPH && waves.isEmpty()) {
+        if (!busy && waveTimer >= period - WAVE_TELEGRAPH && waves.isEmpty()) {
             planWaves(target);
             waveTimer = 0;
         }
         tickWaves(level);
 
-        if (phase() >= 2 && !pummelling && ++globTimer >= GLOB_PERIOD) {
+        if (phase() >= 2 && !busy && ++globTimer >= GLOB_PERIOD) {
             globTimer = 0;
             fling(level, target);
         }
@@ -786,6 +800,7 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
     @Override
     public void die(DamageSource source) {
         super.die(source);
+        leap.touchDown(); // killed in the air, it falls
         if (level() instanceof ServerLevel server) {
             parts().play("death");
             putOutFires(server, true);
@@ -821,6 +836,7 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
         super.readAdditionalSaveData(tag);
         arena.load(tag);
         draught.load(tag);
+        leap.touchDown(); // saved mid-leap: back on its feet, under gravity (the arc is not saved)
         if (phase() >= 2) {
             shedCrust();
         }
