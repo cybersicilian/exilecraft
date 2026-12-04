@@ -79,21 +79,27 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
 
     /**
      * A vessel: what heats it, how far across the map its marker can go (0 is the whole map), which bases it holds
-     * (empty is every base), and where its liquid sits (block-local height and radius, in sixteenths).
+     * (empty is every base), and where its liquid sits, block-local in sixteenths: the brim it fills to, the floor of
+     * its hollow, and the half-width of its square mouth.
      */
-    public record Vessel(String id, TagKey<Block> heat, double reach, Set<String> bases, float surface,
+    public record Vessel(String id, TagKey<Block> heat, double reach, Set<String> bases, float surface, float floor,
                          float radius, VoxelShape shape) {
         public boolean holds(String base) { return bases.isEmpty() || bases.contains(base); }
 
         public AlchemyMap map(AlchemyMap full) {
             return reach > 0 ? full.within(reach) : full;
         }
+
+        /** The liquid's height, in sixteenths, at this many thirds of plain water (a brew stands at the brim). */
+        public float level(int thirds) {
+            return floor + (surface - floor) * Math.max(1, Math.min(3, thirds)) / 3f;
+        }
     }
 
-    public static final Vessel IRON = new Vessel("iron", HEAT_SOURCES, 0, Set.of(), 14, 6,
+    public static final Vessel IRON = new Vessel("iron", HEAT_SOURCES, 0, Set.of(), 14, 4, 6,
             Shapes.join(Shapes.block(), box(2, 4, 2, 14, 16, 14), BooleanOp.ONLY_FIRST));
     /** Reach 6.5 of the water map's 10: the eight basic draughts nearest the centre; the life flask is out of reach. */
-    public static final Vessel CLAY = new Vessel("clay", CLAY_HEAT_SOURCES, 6.5, Set.of("water"), 12.5f, 4,
+    public static final Vessel CLAY = new Vessel("clay", CLAY_HEAT_SOURCES, 6.5, Set.of("water"), 12.5f, 10, 4,
             Shapes.join(box(2, 0, 2, 14, 13.5, 14), box(4, 10, 4, 12, 16, 12), BooleanOp.ONLY_FIRST));
 
     private final Vessel vessel;

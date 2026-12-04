@@ -46,6 +46,7 @@ key_key.createrailwaysnavigator.route_overlay_options:key.keyboard.r:NONE
 key_key.curios.open.desc:key.keyboard.g:NONE
 key_key.drop:key.keyboard.q:NONE
 key_key.exile_core.adrenaline_dodge:key.keyboard.x:NONE
+key_key.exile_core.how_to:key.keyboard.h:NONE
 key_key.exile_core.ledger:key.keyboard.j:NONE
 key_key.exile_core.mark:key.keyboard.a:NONE
 key_key.exile_core.recipes:key.keyboard.r:NONE

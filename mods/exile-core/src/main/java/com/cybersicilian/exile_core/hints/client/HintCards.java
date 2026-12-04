@@ -52,6 +52,7 @@ public final class HintCards {
     /** One card: its words laid out, how long it wants to be read, and how long it has been. */
     static final class Card {
         final HintTip.Anchor at;
+        final String text;
         final FormattedCharSequence title;
         final List<FormattedCharSequence> rows;
         final int width;
@@ -61,6 +62,7 @@ public final class HintCards {
 
         Card(HintTip tip, Font font, long now) {
             at = tip.where().at();
+            text = tip.text();
             Component name = tip.where().title();
             title = name.getString().isBlank() ? null : name.getVisualOrderText();
             Component line = Component.translatable(tip.text());
@@ -93,7 +95,10 @@ public final class HintCards {
     static void arrive(HintTip tip) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) return;
-        CARDS.computeIfAbsent(tip.where().at(), k -> new ArrayDeque<>()).add(new Card(tip, mc.font, System.currentTimeMillis()));
+        Deque<Card> queue = CARDS.computeIfAbsent(tip.where().at(), k -> new ArrayDeque<>());
+        // called back (H) while it still stands or waits there: it stays one card
+        for (Card c : queue) if (c.text.equals(tip.text()) && c.doneAt < 0) return;
+        queue.add(new Card(tip, mc.font, System.currentTimeMillis()));
     }
 
     static void render(RenderLevelStageEvent e) {

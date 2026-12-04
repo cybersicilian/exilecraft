@@ -182,6 +182,10 @@ the thing. It is the one place how-to words appear outside the Ledger.
   says where with `ExileHints.fire(player, trigger, state, pos)` or `fire(player, trigger, subject, HintTip.Where.of(...))`.
 - **Only processes**: news, states and story lines (a form gained, night falling, a law broken) stay Diary-only. The
   line follows "Plain words": what to do, in order, with which hand and key.
+- **Called back with H**: looking at a block, the How-to key (H) stands every card that block has again, by it, for you
+  and everyone near, as the first time did (Ian, 2026-12-03: "we need some way to bring up tooltips of blocks we're
+  looking at again"; `hints/HowTo`, `hints/client/HowToKey`). A block's cards are its `look` and `place` hints with a
+  match; one not seen yet is seen then and goes into the Diary. H was free in every situation and reads as "how to".
 
 ## Other homes for information
 
