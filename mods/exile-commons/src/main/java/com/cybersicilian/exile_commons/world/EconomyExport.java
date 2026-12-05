@@ -38,8 +38,10 @@ final class EconomyExport {
             places.add(new EconomyView.Place(t.settlement, t.dimension == null ? "minecraft:overworld" : t.dimension,
                     t.center.getX(), t.center.getZ()));
         }
-        return EconomyView.snapshot(server.getWorldData().getLevelName(), day, Market.priceLevel(),
+        JsonObject snapshot = EconomyView.snapshot(server.getWorldData().getLevelName(), day, Market.priceLevel(),
                 DailyTick.goods, DailyTick.professions, places, data.links(), TownLinks.lastHaul());
+        EconomySteps.addTo(snapshot); // the trades' station steps, for the database's simulation (#2155)
+        return snapshot;
     }
 
     static void write(MinecraftServer server, SettlementData data, long day) {
