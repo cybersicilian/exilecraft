@@ -18,6 +18,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.TreeMap;
+import java.util.TreeSet;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
@@ -150,6 +152,15 @@ public final class SimClient implements SimService, AutoCloseable {
     @Override
     public synchronized void turn(Optional<Report> report) {
         report(new Pending.Turn(turn() + 1, report.map(r -> Json.write(Tree.encode(r))).orElse("")));
+    }
+
+    @Override
+    public synchronized void turn(EconomyReport r) {
+        Map<String, Object> o = new LinkedHashMap<>();
+        o.put("economy", r.economy());
+        o.put("lands", new TreeMap<>(r.lands()));
+        o.put("near", new ArrayList<>(new TreeSet<>(r.near())));
+        report(new Pending.Turn(turn() + 1, Json.write(o)));
     }
 
     @Override

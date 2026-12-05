@@ -13,6 +13,7 @@ Status: **the Rust rules, module and an HTTP game link exist on a local server; 
 | What lives there | **Divided with the sandbox engine**: automation, politics and the like in SpacetimeDB |
 | How the Java rules get in | **Ported to Rust.** SpacetimeDB runs Rust, C#, TypeScript and C++ modules, never Java |
 | Where it runs | **Maincloud** |
+| Time while nobody plays (2026-12-05, in chat) | **It goes on**: "time should progress (as should seasons) even when players aren't around". Overrules default 1 |
 
 Everything below that he did not say is a default, listed in § Defaults to overrule.
 
@@ -64,9 +65,13 @@ factory's goods, a town's market and a kingdom's war are the same rows, and a ga
 - **Deeds and turns go through an outbox** saved with the world, each deed with its own id, and stay there until their
   season has come back. The module ignores an id or a turn it has had, so a call whose outcome is unknown is simply sent
   again. A deed it refuses is dropped with a line in the log.
-- **The game's calendar is the clock.** The module advances a world only by the season the game reports (#1423, Legends `RealmSeasons`). Nothing happens
-  while the server is off, and nothing ticks, which is also what keeps Maincloud cheap.
-- **Unreachable is a mode.** The off-screen world stands still, deeds wait in the outbox, lines near players and the
+- **The world's clock runs on its own** (Ian, 2026-12-05). The database keeps each world's time at the game's pace,
+  20 ticks a real second, whether or not the server is up; the game's heartbeats only move it on (a night slept
+  through). The economy already runs this way; the realm's seasons still wait for the game to post them until the
+  season clock moves into the database ([#2322](https://github.com/cybersicilian/exilecraft/issues/2322)), and a game
+  coming back still has to catch its own calendar up to the database's
+  ([#2364](https://github.com/cybersicilian/exilecraft/issues/2364)).
+- **Unreachable is a mode.** While the game can't reach the database, its off-screen world stands still, deeds wait in the outbox, lines near players and the
   measured clock run as they do now, and text falls back to templates. A new world needs the link once, for its history.
 - **World creation** sends the lands and seed, and the history runs in short slices behind the progress bar (#1703).
   The sites come back once and are saved with the world, so worldgen never asks again.
@@ -92,7 +97,9 @@ A live world is private, and its plots are secret, so reading one needs the owne
 Maincloud meters bytes scanned and written, egress and table storage; its "calls" figure is an average over them. The
 free plan's monthly credit is about 3 million calls, 12.5 GB out and 1 GB stored, and pauses a database after a week idle; Pro is $25 with about 40 times the credit. One
 call every second for a whole month is 2.6 million, so the rule is: **nothing calls per tick**, deeds are batched, and a
-line calls only when it changes hands.
+line calls only when it changes hands. Since time runs while nobody plays, every world's economy writes a slice every
+five seconds around the clock (one scheduled call, about 520,000 a month, whatever the number of worlds); what grows
+with the worlds is the rows each slice writes. A database that is never idle is also never paused for idling.
 
 ## What the spike found
 
@@ -130,6 +137,60 @@ the same events as the Java's golden history; a season 32 ms over HTTP; the ledg
 29 ms. Through the game's own link: the history, a Starfall and a season on reported towns end in the Java's exact
 records, a cut link loses nothing, an older save rewinds, and a second identity sees nothing (`SimLiveTest`).
 
+## The sim core
+
+Ian, 2026-12-05: "really improve simulation systems, move more to the sim core." The **sim core** is what every
+system in the database shares, whatever its rules: `simcore` in the rules crate (pure, `cargo test`), and the
+module's `contract.rs` and `towns.rs`. A new system joins by putting its rules in the crate as a `Stepper`, passing the
+harness, and adding a row to the contract; the module only maps rows and schedules it.
+
+| Foundation | What it is now |
+| --- | --- |
+| **Tick model** | One clock model, `simcore::clock`. A world's time runs at the game's pace, 20 ticks a real second, whether or not the game is there (`Pace::ECONOMY` is unattended, Ian 2026-12-05); a heartbeat only moves it on, never back (`Pace::beat`), so a game back from being off catches up to the world. Catch-up is capped (two days a run). `Pace::FOLLOWING` keeps the old behaviour (frozen a minute after the game goes quiet, a step back past 1,200 ticks jumps) for any system that must follow the game. Systems recur on a `Cadence` (`crossed(from, to)` gives every dawn or season in a stretch once, however it is cut). The economy's clock (`econ_tick`, every 5 s, slices of 100 ticks) runs on it. The realm's seasons are still posted by the game (#2322 moves them) |
+| **Determinism** | Rows are now exact: serde_json's `float_roundtrip` is on in both crates. Without it, **195,096 of 2,000,000** floats changed on a trip through a JSON column, so factory fractions, appetites and yields drifted on every 5-second run. A guard test fails on maths whose bits differ between the host and Wasm (`exp`, `ln`, `powf`, trigonometry outside `libm`) and on hidden state (`HashMap`, clocks, thread RNG) anywhere in the rules |
+| **Persistence** | `simcore::harness::rows_agree`: a system run in memory and the same system written to rows and read back at every cut end the same, bit for bit. The economy, factory lines and 24 realm seasons pass it |
+| **Test harness** | `splits_agree` (one call or many: the same end; the economy passes, factory lines are exact only within a step and are held to the next two), `rows_agree`, `repeatable`, all natively under `cargo test`, with a JSON-path diff on failure. The module's live checks stay in `check.py` (#2327) |
+| **Performance** | `a_slice_of_a_big_economy_is_cheap`: 40 towns of 25 people, a day of slices, must stay under 25 ms a slice natively, because a long reducer holds up every other world |
+| **The contract** | `simcore::contract`: version 2 (1 still served), and every system with its driver (game, clock or genesis), cadence, the reducers the game calls and the rows it reads. The module publishes it as the public `sim_contract` row and answers `speak(contract)`; the game's links calling it is #2319. Bump `CONTRACT` only when an older game could not follow a change |
+
+### Migration 1: the realm's seasons on the economy's towns (#1845)
+
+A realm season used to turn on the history's stand-in towns, so nothing in a played town reached the realms, while the
+same database already ran every Commons town person by person. Now, when the database runs a world's Commons towns,
+Legends' `RealmSeasons` sends `{"economy": world name, "lands": {town id: land id}, "near": [town ids]}` instead of an
+empty report: the game says only which land each town stands in (`RealmTrade.land`) and which a player is near. The
+module reads each town's people, treasury, mood, how well its people were fed and the days its food stores last from
+the economy's rows, lays them over each land's seat town (`simcore::realm_towns::overlay`: summed per land, by head
+for shares; a land with a Commons town and no realm town gets one), and runs the season as the history does, so lands
+without a Commons town keep growing by the history's rules. An economy not in the database turns on the stand-ins, as
+before, rather than stall the realm. The other way (the realm's losses reaching the economy's towns) is #2321.
+
+### Inventory and migration order
+
+Every system that simulates the world, where it runs, and whether it moves. Moves go in this order: what gains most
+(off-screen, world-wide, already pure) and unblocks the next first.
+
+| System | Runs now | Clock | Needs loaded chunks? | Rust | Moves |
+| --- | --- | --- | --- | --- | --- |
+| Deep history, genesis, Starfall | module (`create_world`, slices) | once | no | yes | done |
+| Realm turn (houses, wars, sieges, plots, plague, beasts) | module `turn`, posted by Legends `RealmSeasons` | season | no | yes, golden | **done: on the economy's towns** (#1845); orders from play #2310; losses back #2321; its clock #2322 |
+| Townsfolk work, wages, market, food, caravans | module `econ_tick` (`econ::life`) | slice | no | yes | done |
+| Unloaded factory lines | module (`factory_hand`/`take`) | slice | no | yes | done; game half #2214-#2216 |
+| Season yield, spoilage | `econ::season` | month | no | yes | done |
+| Price level, inflation | Commons `DailyTick.economyDay` | day | no | no | #2323 |
+| Town tier, mood, needs, migration, arrivals, upkeep fees | Commons `Settlement.step` | day | no (migration needs a loaded body today) | no | #2324 |
+| Folk lives, family, reeve, relief, the dead, grapevine | Legends day hooks | day | no | no | #2325, after #2324 |
+| Town links and trade planning | Commons `TownLinks.step` | day | no (paving does) | caravans only | #2326 |
+| Calendar, season of a place | Core `WorldCalendar`, rules `Reckoning`, `LocalSeason` | day | no | no | #2322 |
+| Town pace and tension | Legends `PaceHooks` | 100 ticks | no | no | with #2324 |
+| Story director, questlines | libs/exile-rules `story` (unused in play) | on demand | no | no | #1756 |
+| Faction standing, squad payday | Legends, Command | events, daily | no | no | not yet: small, player-facing |
+| Via Romana travellers | Legends `RoadsManager` | daily plan, walkers near players | the walkers | no | not yet: the plan could ride with #2326 |
+| Weather hazards, pollution emitters, raids, invasions, wanderers, vermin, toll posts, hamlet raising | Core, Legends | ticks | **yes**: they place blocks and entities near players | no | stay in the sandbox; at most their slow ledgers (pollution decay, herd pressure) move |
+
+Foundations still open: the game speaking the contract (#2319), one identity per world across systems (#2320, which
+#2322 needs), live module checks (#2327), the JSON WebSocket transport (#1755).
+
 ## Phases
 
 Riskiest first. The rules crate must reproduce the Java: **the same seed gives the same events**, checked against
@@ -149,13 +210,15 @@ fixtures the Java prints, before any Java is deleted.
    The database half is done (2026-12-04): the rules crate's `factory` (Manifold's `LineReplay` over a whole line) and
    `factory_hand` / `factory_take` in the economy module, run with each world's clock and shown on the economy page.
    The game half, Manifold measuring a line and handing it over, is open.
+6. **The sim core** (M): done 2026-12-05, § The sim core: one clock model, exact rows, the harness, the published
+   contract, and the realm on the economy's towns (#1845). The rest move in the order of § Inventory and migration order.
 
 Until phase 4, the Java rules are the truth, and work on them goes on as before.
 
 ## Defaults to overrule
 
-1. The game's clock drives the simulation. The other way is real time: kingdoms and factories go on while the server
-   is off, at more cost and with more to catch up on.
+1. ~~The game's clock drives the simulation.~~ **Overruled 2026-12-05:** time and seasons go on while nobody plays
+   (§ Ian's calls). The economy runs unattended now; the realm's seasons follow with #2322.
 2. Politics and lore move first, automation last, because the in-game measured clock works and costs almost nothing.
 3. Commons' daily step for townsfolk stays in the game; only a town's aggregate goes up.
 4. Singleplayer and dev worlds get their own identity in the same database. GameTests run without the link.
