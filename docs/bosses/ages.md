@@ -19,7 +19,7 @@ are the numbered files in this folder. [README.md](README.md) is the ladder with
 | Echo (6) | [The Warden](09-warden.md), reworked | Listening Dark | Warden carapace (Listening) | Pass the noise | The Hushed City's centre, called by the Sculk Tuning Bell | Echo Heart | planned | [#2292](https://github.com/cybersicilian/exilecraft/issues/2292) |
 | Silicon (7) | [The Wither](10-wither.md), reworked | Ashen Collector | Tithebone (Denying: what you hit cannot heal) | Settle the tithe | The Tithe Court on a Nether fortress bridge | Nether Star | planned | [#2293](https://github.com/cybersicilian/exilecraft/issues/2293) |
 | Void (8) | [The Ender Dragon](11-ender-dragon.md), reworked | Unbridled Sovereign | Dragon membrane (wings) | Haul it out of the sky | The End's main island, with the Seal winches | Seal Shard (Hardmode; the Second Starfall) | planned | [#2295](https://github.com/cybersicilian/exilecraft/issues/2295) |
-| Orbital (9) | [The Selenarch](26-selenarch.md), **new** | Weightless Juggernaut | Moonhorn (Ram: shoves along your line) | Drive it over the edge while it is light | The Shelf at the Starwatch's Moon observatory, called with an Air Lure | The Lodestar | new plan (2026-12-05) | [#2290](https://github.com/cybersicilian/exilecraft/issues/2290) |
+| Orbital (9) | [The Selenarch](26-selenarch.md), **new** | Weightless Juggernaut | Moonhorn (Unmoored: hits on anything off the ground strike half again as hard) | Drive it over the edge while it is light | The Shelf at the Starwatch's Moon observatory, called with an Air Lure | The Lodestar | new plan (2026-12-05) | [#2290](https://github.com/cybersicilian/exilecraft/issues/2290) |
 | Starfire (10) | [The Hollow Star](20-hollow-star.md) | Starving Sun | Nullium (Unmake: what it breaks is gone) | Carry the stars home against its pull | The Landing in the Dark Realm, through the Stellar Cannon's rift | none: it ends the Ledger | planned; blocked on the Reaches | [#2296](https://github.com/cybersicilian/exilecraft/issues/2296) |
 
 The other bosses keep their places on [the ladder](README.md): the side rungs (the Ooze Regent, the Thrummother, the
@@ -46,3 +46,11 @@ Act 10's four Reach bosses and Kaplan, and Afterlight.
   verb. Kaplan falls when his floor is cut from under him, not pushed, and the Iron Harrier falls by its own climb.
   It works no arena device, so the five devices stay five. Its finisher (Hoof-Pinned) frees on a push, which no
   other finisher asks for.
+- **The trial mods are the reworks' bases** (Ian, by card on
+  [#2372](https://github.com/cybersicilian/exilecraft/issues/2372)). The Wither rework is built on Wither:
+  Reincarnated's fight, extended through config, events and mixins, never copied (it is ARR;
+  [10](10-wither.md) § The base). The Ender Dragon is fought on YUNG's Better End Island, which is its arena and its
+  structures ([11](11-ender-dragon.md) § The base). My earlier recommendation to cut Wither: Reincarnated is withdrawn.
+- **Moonhorn's role is Unmoored** (hits on anything off the ground), with its row in
+  [material-roles.md](../progression/material-roles.md). A push would have collided with Heavyweight's *Wrecking*.
+  It is the boss's material and does not stand in for Act 9's core material, tungsten (carbide).

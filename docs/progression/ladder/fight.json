@@ -287,6 +287,15 @@
       ],
       "status": "designed",
       "issue": "#563",
+      "also": [
+        {
+          "verb": "Drive the Selenarch over the edge: on the Moon the colossal ram is light, so push it off the observatory Shelf while it is airborne or skidding; each fall breaks a plate, and its Lodestar opens Act 10. Moonhorn, its material, strikes harder at anything off the ground (Unmoored).",
+          "materials": ["Moonhorn"],
+          "status": "designed",
+          "issue": "#2290",
+          "notes": "Act 9's own boss by Ian's card, 2026-12-05 (docs/bosses/ages.md, docs/bosses/26-selenarch.md)."
+        }
+      ],
       "notes": "The new trio replaced the Loom, Walker and Abbot on 2026-12-03 (Ian's cards; plans docs/bosses/13-15). The metals as Tinkers materials are #934 (C8 folds drill carbide into tungsten and gunmetal into nethersteel); the trophies (Sapper's jaw, Wrecking ball, Harrier's talon) #543. CelesTech's combat drones are Summoning's Act 9 tool."
     },
     "10": {

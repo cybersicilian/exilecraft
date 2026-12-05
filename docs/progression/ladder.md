@@ -142,6 +142,7 @@ Each live row of the role table and the cells that use it.
 | 8 | Platinum | machine, alchemy | Make 8, Survive 9 |
 | 8 | Uranium | world | Power 8 |
 | 9 | Aluminium | machine | Make 9 |
+| 9 | Moonhorn | gear | Fight 9 |
 | 9 | Prometheum | machine | Build 9, Store 9 |
 | 9 | Pulsing crystal (CelesTech) | machine | Power 9 |
 | 9 | Starlight crystal (CelesTech) | machine | Power 9 |
@@ -313,6 +314,7 @@ Each live row of the role table and the cells that use it.
 | 8 | Displace: an Enderite lunge ends behind the target, and an Enderite arrow pulls the target to you. The Gaia Guardian and the Void Worm are the End act's other fights. _Built: the Gaia Guardian and the Void Worm. Enderite needs its outer-End ore row (#1073). The Dragon's harpoon-and-winch rework is #562; the Perch crystal sentry #543._ | enderite | the Ender Dragon (the End); the Gaia ritual; Smithing 55 | `minecraft:bosses`, `botania:gaia`, `alexsmobs:void_worm`, `tconstruct:tools` | ● built #1073 |
 | 8 also | Blink from a blow: ender slime's Enderdodging lets a hit you take be dodged by blinking away, the defensive half of Enderite's Displace. | ender slime | the outer End's slime islands | `tconstruct:tools` | ● built |
 | 9 | Break the war engines: the Second Starfall wakes the Sapper Leviathan (make it overreach), the Crane Foreman (knot its booms) and the Iron Harrier (make it stall), and their metals come only from the wrecks: the Leviathan's carbide teeth and the Foreman's blued booms. _The new trio replaced the Loom, Walker and Abbot on 2026-12-03 (Ian's cards; plans docs/bosses/13-15). The metals as Tinkers materials are #934 (C8 folds drill carbide into tungsten and gunmetal into nethersteel); the trophies (Sapper's jaw, Wrecking ball, Harrier's talon) #543. CelesTech's combat drones are Summoning's Act 9 tool._ | engine bronze, gunmetal, drill carbide | the Second Starfall; Smithing 65 | `exile_frontier:bosses`, `celestech:drones` | ○ designed #563 |
+| 9 also | Drive the Selenarch over the edge: on the Moon the colossal ram is light, so push it off the observatory Shelf while it is airborne or skidding; each fall breaks a plate, and its Lodestar opens Act 10. Moonhorn, its material, strikes harder at anything off the ground (Unmoored). | Moonhorn |  |  | ○ designed #2290 |
 | 10 | Take the Reaches: each Reach's boss guards a key (the Escapement, the Crucible Wyrm, the Arc Tyrant, the Prism Choir); Tensium stores a strike for the next swing and Fulgurium arms energy weapons, and the Hollow Star falls in the Dark Realm for Nullium, which unmakes. _The Hollow Star, the Echoes and the Archon are #565; the Reach trophies (Escapement plate, Wyrm core, Tyrant's coil, Choir prism) #543._ | tensium, fulgurium, nullium | each Reach's tech gate; then the four keys from the Stellar Cannon; Smithing 75 | `exile_frontier:reaches`, `exile_frontier:dark_realm` | ○ designed #564 |
 
 ## Explore

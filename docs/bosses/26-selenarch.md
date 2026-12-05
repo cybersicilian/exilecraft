@@ -12,7 +12,7 @@ plateau's edge. Each long fall breaks a plate.
 **Lever (a condition, #1130):** a fall of 12 blocks or more off the arena's edge (the Lip, below) breaks a plate and
 deals the fall's damage. Anything that moves it counts, whatever the source: a heavy hit's knockback (doubled
 while it is light), an explosion, a Create piston or a deployer-driven ram, a thruster sled (Rocketnautics thrusters on
-a cart), a gun's recoil round, the Moonhorn *Ram* trait, a gravity or push spell, a servant's charge. It never asks
+a cart), a gun's recoil round, a gravity or push spell, a servant's charge. It never asks
 what moved it. **Light** has one fixed rule: it is in the air, or within 20 ticks of the end of a charge (its hooves
 skid and throw sparks of glassy dust). **Braced** (hooves dug in, head low, at every other time) it takes a fifth of any
 push.
@@ -206,9 +206,12 @@ from its landings as ambient life and do no harm.
 - **Core: the Lodestar.** The star fragment it guarded, cut free when it falls. It opens Act 10: it points like a
   compass at the four Reach stars (the act's opening), and its first use writes the Reaches onto the Ledger's sky map.
   One per player present at the first kill (#566).
-- **Material: Moonhorn**, a Tinkers head and armour plating. Its one role is **Ram**: a fully charged hit shoves the
-  target along your line by its own momentum, and the target takes 20% of the hit again if it strikes a solid block
-  within 4 blocks. Check it against `material-roles` before the build, since no other material pushes.
+- **Material: Moonhorn**, a Tinkers head and armour plating. Its one role is **Unmoored**: a hit on anything off
+  the ground (leaping, flying, knocked aloft, falling) strikes half again as hard. That is the fight's lesson, that a
+  thing is weakest when it has no footing. It is not Heavyweight's *Wrecking* (the shove and wall impact), gravitite's
+  *Uplift* (the launch) or Galebrass's *Ballast*: gravitite throws a target up and Moonhorn punishes it there, so the
+  two combine without colliding. It is the boss's material, separate from Act 9's core material (tungsten, carbide),
+  and its row is in [material-roles.md](../progression/material-roles.md).
 - **Trophy:** a ringed horn (wall mount). Its rings are the Starwatch's calendar, readable on the Ledger's sky page.
 - **Relic** (`RELICS` in `gen_gun_forms.py`): **Rimshot**, a muzzle whose rounds throw the target back twice as far
   in low gravity. Flavour: "Make it fall farther."
@@ -246,7 +249,8 @@ carries through the ground. Its sounds are muffled and low-passed, and that is p
 
 Defaults applied. Ian can overturn any of them.
 
-1. **Moonhorn's role, Ram** (push along your line). The alternative is that the Selenarch drops no new material and
-   its loot is the Lodestar and gems only. Default: Ram, if `material-roles` shows no collision.
+1. **Moonhorn's role, Unmoored** (more damage to anything off the ground). The first draft's Ram (a shove along your
+   line) collided with Heavyweight's Wrecking, so it was changed on 2026-12-05. The alternative is no new material,
+   with the Lodestar and gems as the only loot. Default: Unmoored.
 2. **Engines before the Selenarch?** Default: no hard gate. The three cores go into the Cannon's frame and the Moon
    needs only the crewed rocket, so a group may fight the ram first (soft gates).
