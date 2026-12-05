@@ -67,9 +67,11 @@ public class FactoryNetwork extends SavedData {
 
     private static FactoryNetwork load(CompoundTag tag, HolderLookup.Provider registries) {
         if (!tag.contains("network")) return create();
-        return CODEC.parse(registries.createSerializationContext(NbtOps.INSTANCE), tag.get("network"))
+        FactoryNetwork network = CODEC.parse(registries.createSerializationContext(NbtOps.INSTANCE), tag.get("network"))
                 .resultOrPartial(error -> Manifold.LOGGER.error("Could not load the factory network: {}", error))
                 .orElseGet(FactoryNetwork::create);
+        network.handOff.load(tag.getCompound("handed"));
+        return network;
     }
 
     @Override
@@ -77,6 +79,7 @@ public class FactoryNetwork extends SavedData {
         CODEC.encodeStart(registries.createSerializationContext(NbtOps.INSTANCE), this)
                 .resultOrPartial(error -> Manifold.LOGGER.error("Could not save the factory network: {}", error))
                 .ifPresent(encoded -> tag.put("network", encoded));
+        tag.put("handed", handOff.save());
         return tag;
     }
 
@@ -116,6 +119,8 @@ public class FactoryNetwork extends SavedData {
     /** Lines handed elsewhere (#2215): off the clocks and the scheduler until resumed. */
     private final Set<String> suspendedLines = new HashSet<>();
     private final Set<Object> suspendedNodes = new HashSet<>();
+    /** Lines nobody is near, handed to a keeper (#2216). */
+    private final LineHandOff handOff = new LineHandOff();
     public boolean isFrozen() {
         return frozen;
     }
@@ -464,6 +469,7 @@ public class FactoryNetwork extends SavedData {
         loadedChunks.reset(level.getServer());
         MinecraftServer server = level.getServer();
         tickEngine(currentTick, loadedChunks::isLoaded, pos -> runsBlockEntities(server, pos));
+        if (currentTick % clock.settings().stepTicks() == 0) tickHandOff(currentTick, loadedChunks::isLoaded);
 
         for (var chunkMap : pendingBeltSyncsByDimension.values())
             for (var list : chunkMap.values()) list.clear();
@@ -684,6 +690,29 @@ public class FactoryNetwork extends SavedData {
         return LineExport.groups(view(), order, linePhases(new LinkedHashSet<>(order)));
     }
 
+    /** Hands lines with no piece {@code loaded} to the keeper and takes back the rest ({@link LineHandOff}, #2216). */
+    public void tickHandOff(long now, Predicate<GlobalPos> loaded) {
+        handOff.tick(this, now, loaded);
+    }
+
+    public LineHandOff getHandOff() {
+        return handOff;
+    }
+
+    /** Every place each line occupies (its components' blocks and its belts), by line id. */
+    Map<String, List<GlobalPos>> linePlaces() {
+        Map<String, List<GlobalPos>> out = new LinkedHashMap<>();
+        lineNodes().forEach((id, nodes) -> {
+            List<GlobalPos> places = new ArrayList<>();
+            for (Object node : nodes) {
+                if (node instanceof GlobalPos pos) places.add(pos);
+                else if (node instanceof UUID lane && laneManager.getLane(lane) != null) places.addAll(laneManager.getLane(lane).getBlocks());
+            }
+            if (!places.isEmpty()) out.put(id, places);
+        });
+        return out;
+    }
+
     /** The ids of the lines now in the network. */
     public Set<String> lineIds() {
         return lineNodes().keySet();
@@ -717,11 +746,14 @@ public class FactoryNetwork extends SavedData {
         return data;
     }
 
-    /** Writes a line replayed elsewhere back into its components and puts it on the clocks again (#2215). */
-    public void resume(String lineId, FactoryLine replayed) {
+    /**
+     * Writes a line replayed elsewhere back into its components and puts it on the clocks again (#2215); with no
+     * replay ({@code null}), it goes on as it stood when suspended.
+     */
+    public void resume(String lineId, @Nullable FactoryLine replayed) {
         List<Object> nodes = lineNodes().get(lineId);
         if (nodes == null || !suspendedLines.remove(lineId)) return;
-        LineExport.write(view(), nodes, replayed);
+        if (replayed != null) LineExport.write(view(), nodes, replayed);
         for (Object node : nodes) {
             if (node instanceof GlobalPos pos && producers.get(pos) instanceof Producer producer) producer.resumeFromPowerLoss();
         }
