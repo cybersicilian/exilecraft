@@ -26,7 +26,7 @@ Older idle sessions (Nov 12–22: Composite UI/orchestrator work, roca-insight) 
 
 ## How to resume (read first)
 
-1. **Calm the machine first.** Close the Minecraft client, the VM and spare Exo/Codex processes. Let `tools/game-slot/build.py status` drain. Reopen **no more than 3–4 sessions at a time** (`agent-fanout-cap`).
+1. **Stop the old sessions** (archive them in the Claude app) so they stop editing the checkout. Then **calm the machine.** Close the Minecraft client, the VM and spare Exo/Codex processes. Let `tools/game-slot/build.py status` drain. Reopen **no more than 3–4 sessions at a time** (`agent-fanout-cap`).
 2. **Verify `main`.** Run `git log --oneline -5 main` and `git reflog main | head`. The eldritch session ran a guarded `update-ref`, and the blueprint session reset two index entries to an orphan commit.
 3. **Trim `HANDOFF.md` under 60 KB** (move Deltas and history to `docs/handoff/`) so `merge_handoff` works again. Then each session re-adds its own Current-state paragraph and triage line; all of those were lost at 15:29.
 4. **After the snapshot, commit one session at a time.** Each takes a temp index on current `main` and adds only its own paths. Shared files (HANDOFF.md, DESIGN-CALLS.md, en_us.json, MultiblockRegistry, ExileCore.java, gear.csv) are composed as main's text plus only its own lines. Order:
@@ -48,7 +48,7 @@ Each entry: Goal / Done / In progress & files / Waiting on Ian / Resume steps.
 
 ### Cross-cutting warnings (as of 15:38)
 
-- **Snapshot commit (about 16:00):** Ian asked for everything to be committed, so every uncommitted path in the checkout (code, docs, icon drafts; about 3,300 paths) was committed to `main` as one commit, "Snapshot: every live session's uncommitted work". **Much of it has not been compiled.** Before 16:00, the eldritch (`af5a59a8`), processing (`2559aa1f`), food larder (`db325f0e`) and defence/RTS (`cd19cf6a`) sessions had landed their own commits. For a session's resume steps, "commit its own paths" now means: check that its files are in the snapshot, then commit only what changed after it. Its first task is one combined `tools/game-slot/build.py buildMods` pass to find what the snapshot breaks.
+- **Snapshot commit (15:58, `f9d4f92b`):** Ian asked for everything to be committed, so every uncommitted path in the checkout (code, docs, icon drafts) was committed to `main` as one commit, `f9d4f92b` "Snapshot: every live session's uncommitted work" (1,148 files). **Much of it has not been compiled.** Before 16:00, the eldritch (`af5a59a8`), processing (`2559aa1f`), food larder (`db325f0e`) and defence/RTS (`cd19cf6a`) sessions had landed their own commits. For a session's resume steps, "commit its own paths" now means: check that its files are in the snapshot, then commit only what changed after it. Its first task is one combined `tools/game-slot/build.py buildMods` pass to find what the snapshot breaks.
 - **The working-copy `HANDOFF.md` lost every session's uncommitted Current-state lines.** At 15:29 the liquid-XP session's script emptied it and restored from HEAD; at 14:37 the food session's script truncated it. Every session must re-add its own HANDOFF paragraph and triage line before committing.
 - `merge_handoff` refuses: HANDOFF.md is 74 KB against a 60 KB limit. Trimming it (moving history to `docs/handoff/`) is a prerequisite.
 - Composite issue numbers (#983, #1233, #1798, #2864, #2939) are in the composite repo; all other numbers are exilecraft issues.
