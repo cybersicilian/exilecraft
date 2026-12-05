@@ -42,6 +42,12 @@
        {"dir": "tool/warhammer", "layers": {"handle": "brown", "head": "green", "back": "red", "front": "blue"},
         "place": [0, 0.3, 14.6, 16], "top": {"back": 4}, "sizes": ["large/"],
         "broken": {"head": [1, 0, 8.5], "front": [0, -1, 4.0], "back": [0, 1, 5.0]}}]
+    ]},
+    "craft": {"grid": [2, 2], "cells": [
+      {"dir": "tool/saw", "layers": {"handle": "brown", "blade": "blue"}, "top": {"handle": 4}},
+      null,
+      null,
+      null
     ]}
   }
 }

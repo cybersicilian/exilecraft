@@ -7542,6 +7542,22 @@ Ian: "Emergent dungeons and questlines." Every storied site the history leaves i
 3. **Builders: template shell, code rooms** (recommended). Shells are templates per shell and culture
    (`template_site`, structures from models); rooms are laid in code from the plan.
 
+<<<<<<< db325f0e1de31d4934f7cfa37716ce6fc2aaf65d
 ## Better food systems (2026-12-05)
 
 Moved to `docs/progression/design-calls-food.md`.
+=======
+## Processing ladders, the craft tools and the parts bin (#2331, 2026-12-05)
+
+Ian: "resource processing should be increasingly skeumorphized - saws -> crank powered sawmills -> sawmill factories
+for example for increased throughput. Thus, we should implement the GregTech tool suite", and "Parts bin for gregtech
+pieces?" Design: [processing-ladders.md](processing-ladders.md). The calls are in
+[design-calls-processing.md](design-calls-processing.md).
+
+- GregTech is reimplemented, not ported.
+- Each craft tool is a Tinkers tool, and each verb is a `#exile_core:tools/<verb>` tag.
+- A ladder runs hand, crank, rotation (the pack mods' own machines), then factory.
+- The wood ladder is built through its crank rung: the saw, the sawhorse and the crank sawmill.
+- Ian's cards (2026-12-05): the grid stays at four planks; the chisel, screwdriver and soft mallet all join; the parts
+  bin is built (verb: file by form); metal stock is the next ladder.
+>>>>>>> eb3a8098b4905d10adfb733aa19bea62de7b5b72

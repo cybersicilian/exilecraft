@@ -1641,6 +1641,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:crank_sawmill",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:crimson_crafting_stump",
       "act": 4,
       "change": "keep"
@@ -2167,6 +2172,11 @@
     },
     {
       "id": "exile_core:salt_pan",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:sawhorse",
       "act": 0,
       "change": "keep"
     },
@@ -2953,6 +2963,11 @@
       "skill": "smithing",
       "level": 1,
       "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:saw",
+      "act": 0,
+      "change": "keep"
     },
     {
       "id": "exile_tinkers:silkweave_bindings",

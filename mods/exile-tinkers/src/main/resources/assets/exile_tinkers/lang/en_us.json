@@ -463,6 +463,8 @@
   "item.exile_tinkers.mace.description": "One-handed. A full hit dents armour, so the next lands harder. Trains Warrior (blunt).",
   "item.exile_tinkers.throwing_knife": "Throwing Knife",
   "item.exile_tinkers.throwing_knife.description": "A balanced blade with no guard. Hold use and let go to throw it; pick it up where it lands. Trains Throwing.",
+  "item.exile_tinkers.saw": "Saw",
+  "item.exile_tinkers.saw.description": "A hand saw. Lay a log on a sawhorse and saw it into six planks; it wears a little each log. Trains Logging.",
   "item.exile_tinkers.chakram": "Chakram",
   "item.exile_tinkers.chakram.description": "A sharpened ring. Thrown, it flies out and comes back to your hand. Trains Throwing.",
   "item.exile_tinkers.whip": "Whip",

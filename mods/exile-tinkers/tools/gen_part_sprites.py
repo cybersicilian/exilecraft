@@ -35,6 +35,8 @@ for size in ("", "large/"):
         BASES[f"tool/warhammer/{size}{part}"] = stat
 for part, stat in class_tool_art.STATS.items():  # the class tools (#542)
     BASES[f"tool/{part}"] = stat
+for part, stat in (("saw/blade", "head"), ("saw/handle", "handle")):  # craft tools (processing-ladders.md)
+    BASES[f"tool/{part}"] = stat
 for part, stat in (("barrel", "head"), ("lock", "binding"), ("stock", "handle")):
     BASES[f"gun/{part}"] = stat
 

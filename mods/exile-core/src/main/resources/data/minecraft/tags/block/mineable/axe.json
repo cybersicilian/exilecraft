@@ -36,6 +36,11 @@
     "exile_core:leaching_tub",
     "exile_core:listening_drum",
     "exile_core:bound_chest",
+<<<<<<< db325f0e1de31d4934f7cfa37716ce6fc2aaf65d
     "exile_core:larder"
+=======
+    "exile_core:sawhorse",
+    "exile_core:crank_sawmill"
+>>>>>>> eb3a8098b4905d10adfb733aa19bea62de7b5b72
   ]
 }
