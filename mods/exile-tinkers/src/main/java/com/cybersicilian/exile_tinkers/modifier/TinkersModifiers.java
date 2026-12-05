@@ -6,8 +6,8 @@ import slimeknights.tconstruct.library.modifiers.ModifierId;
 import slimeknights.tconstruct.library.modifiers.ModifierManager;
 
 /**
- * Smash, tolling, cling, uplift, aegis, thunderstrike, shatter, broadhead, displace and the depth verbs (wrecking,
- * burrowing, abyssal sight, echolocation) are static modifiers; the rest are data in
+ * Smash, tolling, cling, uplift, unmoored, aegis, thunderstrike, shatter, broadhead, displace and the depth verbs
+ * (wrecking, burrowing, abyssal sight, echolocation) are static modifiers; the rest are data in
  * {@code data/exile_tinkers/tinkering/modifiers} and only declared here so a missing file is logged.
  */
 public final class TinkersModifiers {
@@ -17,6 +17,8 @@ public final class TinkersModifiers {
     public static final ModifierId CLING = new ModifierId(ExileTinkers.id("cling"));
     /** Gravitite's trait: full hits throw the target up (#633). */
     public static final ModifierId UPLIFT = new ModifierId(ExileTinkers.id("uplift"));
+    /** Moonhorn's trait, the Selenarch's drop (Act 9, #2290): half again the damage on a target off the ground. */
+    public static final ModifierId UNMOORED = new ModifierId(ExileTinkers.id("unmoored"));
     /** Immersive Armors' divine set: a hit glances off, then the ward recharges (docs/gear/immersive-armors.md). */
     public static final ModifierId AEGIS = new ModifierId(ExileTinkers.id("aegis"));
     /** Wither on hit; on armor, attackers wither and the wearer shrugs off Wither I (R3, #541; Immersive Armors' wither set). */
@@ -73,6 +75,7 @@ public final class TinkersModifiers {
         event.registerStatic(TOLLING, new TollingModifier());
         event.registerStatic(CLING, new ClingModifier());
         event.registerStatic(UPLIFT, new UpliftModifier());
+        event.registerStatic(UNMOORED, new UnmooredModifier());
         event.registerStatic(AEGIS, new AegisModifier());
         event.registerStatic(THUNDERSTRIKE, new ThunderstrikeModifier());
         event.registerStatic(SHATTER, new ShatterModifier());

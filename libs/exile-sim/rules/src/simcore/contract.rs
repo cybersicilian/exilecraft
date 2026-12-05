@@ -56,7 +56,7 @@ pub const SYSTEMS: &[System] = &[
     },
     System {
         name: "factory", driver: Driver::Clock, every: 100, calls: &["factory_hand", "factory_take"],
-        reads: &["factory_line", "factory_store", "factory_stage"], rules: "factory",
+        reads: &["factory_line", "factory_store", "factory_stage", "factory_belt"], rules: "factory",
     },
 ];
 

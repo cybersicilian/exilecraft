@@ -12,6 +12,14 @@
       "melee_attack": 2.25,
       "mining_speed": 6.0,
       "mining_tier": "minecraft:diamond"
+    },
+    "exile_tinkers:shaft": {
+      "cast_delay": 10,
+      "spread": 1.5
+    },
+    "exile_tinkers:vessel_binding": {
+      "recharge": 25,
+      "burn": 0.8
     }
   }
 }

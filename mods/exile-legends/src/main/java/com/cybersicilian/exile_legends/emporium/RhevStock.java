@@ -4,6 +4,8 @@ import com.cybersicilian.exile_commons.economy.Coins;
 import com.cybersicilian.exile_commons.registry.CommonsRegistries;
 import com.cybersicilian.exile_core.progress.CutItems;
 import com.cybersicilian.exile_core.shop.ShopValues;
+import com.cybersicilian.exile_core.skills.SkillLevels;
+import com.cybersicilian.exile_legends.ExileLegends;
 import com.cybersicilian.exile_legends.emporium.EmporiumSettings.Settings;
 import com.cybersicilian.exile_legends.emporium.Oddments.Lot;
 import java.util.ArrayList;
@@ -20,8 +22,11 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.item.trading.ItemCost;
 import net.minecraft.world.item.trading.MerchantOffer;
@@ -69,6 +74,7 @@ final class RhevStock {
             if (id == null) continue;
             enchantments.getHolder(ResourceKey.create(Registries.ENCHANTMENT, id)).ifPresent(h -> st.enchant(h, e.level()));
         }
+        knacks(st, lot);
         if (!lot.name().isEmpty()) {
             String name = lot.name().replace("{item}", st.getHoverName().getString());
             st.set(DataComponents.CUSTOM_NAME, Component.literal(name).withStyle(ChatFormatting.GOLD));
@@ -79,6 +85,26 @@ final class RhevStock {
         }
         return st;
     }
+
+    /**
+     * A lot's knacks: bonus levels in a skill, as attribute modifiers on Exile Core's per-skill attribute, in any slot
+     * (held or worn), on top of the item's own modifiers. Each gets an id of its own so two knacks never collide.
+     */
+    private static void knacks(ItemStack st, Lot lot) {
+        if (lot.knacks().isEmpty()) return;
+        ItemAttributeModifiers mods = st.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY);
+        for (Oddments.Knack k : lot.knacks()) {
+            var attr = SkillLevels.attribute(k.skill());
+            if (attr.isEmpty()) continue;
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(ExileLegends.MOD_ID,
+                    "knack/" + k.skill() + "/" + Long.toHexString(KNACK_IDS.nextLong() & 0xffffffffffL));
+            mods = mods.withModifierAdded(attr.get(),
+                    new AttributeModifier(id, k.levels(), AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.ANY);
+        }
+        st.set(DataComponents.ATTRIBUTE_MODIFIERS, mods);
+    }
+
+    private static final Random KNACK_IDS = new Random();
 
     /** The larger coin of a price: garnets under a topaz, topaz under a sapphire, else sapphires (at most 64). */
     static ItemCost cost(long copper) {

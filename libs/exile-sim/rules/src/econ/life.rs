@@ -247,6 +247,16 @@ pub struct Caravan {
     pub arrives: i64,
 }
 
+/// What a caravan carries after `units` of it are lost on the road (#2212): robbed, killed, or sold off the cart to a
+/// player the game saw. Never below nothing; a loss that is not a positive number takes nothing. The buyer paid when
+/// it left, so the loss is theirs: their stores get what is left when it arrives.
+pub fn lose(cargo: f64, units: f64) -> f64 {
+    if !(units > 0.0) {
+        return cargo;
+    }
+    (cargo - units).max(0.0)
+}
+
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct World {
     /// The game's time in ticks since its first dawn.

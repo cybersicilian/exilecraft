@@ -123,6 +123,11 @@ public final class SpellcraftGameTest {
     }
 
     @GameTest(template = "empty")
+    public static void aHalfBurnHalvesACardsResonance(GameTestHelper helper) {
+        if (!skipped(helper, IRONS)) IronsDeckChecks.aHalfBurnHalvesACardsResonance(helper);
+    }
+
+    @GameTest(template = "empty")
     public static void aTimerCardGoesOffABeatLater(GameTestHelper helper) {
         if (!skipped(helper, IRONS)) IronsDeckChecks.aTimerCardGoesOffABeatLater(helper);
     }

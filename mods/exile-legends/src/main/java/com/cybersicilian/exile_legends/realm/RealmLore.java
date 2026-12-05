@@ -75,9 +75,10 @@ public final class RealmLore {
         CompletableFuture.supplyAsync(() -> {
             StoryWorld w = new StoryWorld(records, new WorldView(spec.lands(), List.of(), List.of(), List.of(), List.of(),
                     List.of()), spec.config(), events);
+            LedgerNames n = new LedgerNames(w, names, seed, (int) ages.year(0), t -> ChronicleText.seasonOf(ages.day(Reckonings.FALL, t)));
+            com.cybersicilian.exile_legends.delve.DelvePlans.keep(server, w, n, survey, spec, ages);   // every delve, kept with the world (#2344)
             Fleshed f = Fleshing.run(w, seed, picks, namer, Fleshing.Writer.NONE);
-            return told(f, w, new LedgerNames(w, names, seed, (int) ages.year(0),
-                    t -> ChronicleText.seasonOf(ages.day(Reckonings.FALL, t))), ages, survey);
+            return told(f, w, n, ages, survey);
         }).whenComplete((told, ex) -> {
             if (ex != null) ExileLegends.LOG.error("The world's story facts could not be made", ex);
             else server.execute(() -> keep(server, told));

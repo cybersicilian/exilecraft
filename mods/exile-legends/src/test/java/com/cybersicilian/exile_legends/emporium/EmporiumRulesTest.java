@@ -99,11 +99,30 @@ class EmporiumRulesTest {
     }
 
     @Test
+    void knacksNameATableSkillAndStayInBounds() {
+        Tables t = new Tables(3, 0, 0, 0, 0, 1, List.of(), List.of("{item}"), List.of("Gerald"), List.of("Tuesday"),
+                List.of(), List.of(1), 1.0, 5, List.of("hugging", "getting_lost"));
+        List<PoolItem> pool = List.of(new PoolItem("a:dirt", 0), new PoolItem("a:stick", 0), new PoolItem("a:rope", 0));
+        for (int seed = 0; seed < 50; seed++) {
+            for (Lot l : Oddments.roll(new Random(seed), pool, t, 0)) {
+                assertEquals(1, l.knacks().size(), "a sure knack comes up once a lot");
+                Oddments.Knack k = l.knacks().get(0);
+                assertTrue(t.skills().contains(k.skill()));
+                assertTrue(k.levels() >= 1 && k.levels() <= 5);
+            }
+        }
+        assertTrue(Oddments.roll(new Random(1), pool, TABLES, 0).stream().allMatch(l -> l.knacks().isEmpty()),
+                "no skills listed, no knacks");
+    }
+
+    @Test
     void quirksCostExtraAndNothingIsFree() {
         Lot plain = new Lot("a:dirt", 1, List.of(), "", "", 0);
         Lot fancy = new Lot("a:dirt", 1, List.of(new Oddments.Enchant("minecraft:infinity", 3)), "{item} of Tuesday", "", 0);
         assertEquals(24, Oddments.price(0, plain, 3, 5));
         assertEquals(48, Oddments.price(0, fancy, 3, 5));
         assertEquals(5, Oddments.price(1, plain, 1, 5));
+        Lot knack = new Lot("a:dirt", 1, List.of(), "", "", 0, List.of(new Oddments.Knack("hugging", 5)));
+        assertEquals(48, Oddments.price(0, knack, 3, 5), "a five-level knack doubles the price");
     }
 }

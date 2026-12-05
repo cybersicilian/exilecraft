@@ -196,7 +196,7 @@ class SpellcraftRulesTest {
 
     // ------------------------------------------------------------------ vessels
 
-    static final Vessel.Stats FIRE_WAND = new Vessel.Stats(new Vessel.Crystal(3, 1, Optional.of(School.FIRE)),
+    static final Vessel.Stats FIRE_WAND = new Vessel.Stats(new Vessel.Crystal(3, 1, java.util.Set.of(School.FIRE)),
             new Vessel.Shaft(10, 2f), new Vessel.Binding(30, 0.8f), false, false);
 
     @Test
@@ -220,7 +220,35 @@ class SpellcraftRulesTest {
         Vessel.Stats staff = new Vessel.Stats(FIRE_WAND.crystal(), FIRE_WAND.shaft(), FIRE_WAND.binding(), true, false);
         assertEquals(2, Vessel.chargeLevels(staff, 45, 3));
         assertEquals(3, Vessel.chargeLevels(staff, 400, 3));
-        assertThrows(IllegalArgumentException.class, () -> new Vessel.Crystal(2, 3, Optional.empty()));
+        assertThrows(IllegalArgumentException.class, () -> new Vessel.Crystal(2, 3, java.util.Set.of()));
+    }
+
+    @Test
+    void aStarglassCrystalTakesBothOfActOnesSchools() {
+        Vessel.Stats spark = new Vessel.Stats(new Vessel.Crystal(3, 1, Set.of(School.LIGHTNING, School.EVOCATION)),
+                FIRE_WAND.shaft(), FIRE_WAND.binding(), false, false);
+        assertTrue(Vessel.accepts(spark, List.of(), new Card.Sentence(1, 0, Set.of(School.LIGHTNING)), 1, false).isEmpty());
+        assertTrue(Vessel.accepts(spark, List.of(), new Card.Sentence(1, 0, Set.of(School.EVOCATION)), 1, false).isEmpty());
+        assertEquals(Optional.of(Vessel.Refusal.WRONG_SCHOOL),
+                Vessel.accepts(spark, List.of(), new Card.Sentence(1, 0, Set.of(School.FIRE)), 4, false));
+    }
+
+    @Test
+    void aStaffHoldsTwiceTheDeckAndCastsSlower() {
+        Vessel.Stats staff = Vessel.assemble(FIRE_WAND.crystal(), FIRE_WAND.shaft(), FIRE_WAND.binding(), true, false);
+        assertEquals(6, staff.crystal().capacity());
+        assertEquals(1, staff.crystal().draw());
+        assertEquals(15, staff.shaft().castDelay());
+        assertTrue(staff.staff());
+        assertEquals(FIRE_WAND, Vessel.assemble(FIRE_WAND.crystal(), FIRE_WAND.shaft(), FIRE_WAND.binding(), false, false));
+    }
+
+    @Test
+    void aHalfBurnHalvesTheCostRoundedUp() {
+        assertEquals(5, Vessel.burned(0.5f, 10));
+        assertEquals(4, Vessel.burned(0.5f, 7.5));
+        assertEquals(10, Vessel.burned(1f, 10));
+        assertEquals(0, Vessel.burned(0.5f, -3));
     }
 
     // ------------------------------------------------------------------ casting

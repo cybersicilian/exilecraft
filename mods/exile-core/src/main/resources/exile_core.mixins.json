@@ -4,6 +4,9 @@
   "package": "com.cybersicilian.exile_core.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "AnimalAteMixin",
+    "ChickenLayMixin",
+    "SheepRegrowMixin",
     "AdvancementFilterMixin",
     "ItemStackBrokenMixin",
     "ItemStackWearMixin",
@@ -110,6 +113,7 @@
     "world.PrepareLevelsMixin",
     "world.WorldgenErrorMixin",
     "world.StructureRewriteMixin",
+    "world.StructurePieceRewriteMixin",
     "world.EntitySectionsAccess",
     "world.EntityStorageAccess",
     "paint.ChunkBlockChangePaintMixin",

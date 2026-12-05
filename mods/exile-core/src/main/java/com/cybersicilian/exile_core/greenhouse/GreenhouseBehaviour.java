@@ -1,0 +1,100 @@
+package com.cybersicilian.exile_core.greenhouse;
+
+import com.cybersicilian.exile.rules.Greenhouse;
+import com.cybersicilian.exile.rules.RoomClimate;
+import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
+import com.cybersicilian.exile_core.fire.FuelTable;
+import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
+import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
+import com.cybersicilian.exile_core.world.RoomClimates;
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.phys.BlockHitResult;
+
+/**
+ * The formed greenhouse (#2381): it holds a climate ({@link Greenhouse}). Fuel used on the {@code stove} part burns
+ * for a while; the burn is a deadline in the machine's data ({@link #BURNS_UNTIL}), so the master never ticks. The
+ * {@code vent} is a kept trapdoor the player opens by hand. Later rungs (Act 6 lamps, Act 7 sealed and clean, the
+ * Hydroponic Bay) join as parts of the same templates.
+ */
+final class GreenhouseBehaviour implements FormedBehaviour {
+    /** Game time the stove's burn ends, in {@link FormedMachine#data()} (the renderer may draw the fire from it). */
+    static final String BURNS_UNTIL = "burns_until";
+    static final String STOVE = "stove", VENT = "vent";
+
+    @Override
+    public ItemInteractionResult use(FormedMachine m, String part, Player player, InteractionHand hand, ItemStack stack, BlockHitResult hit) {
+        if (!STOVE.equals(part) || !FuelTable.burnable(stack)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if (!(m.level() instanceof ServerLevel level)) return ItemInteractionResult.SUCCESS;
+        int energy = FuelTable.energy(stack);
+        long now = level.getGameTime(), until = m.data().getLong(BURNS_UNTIL);
+        if (energy <= 0 || until - now >= Greenhouse.MAX_BURN_TICKS) {
+            player.displayClientMessage(Component.translatable(energy <= 0 ? "exile_core.pottery.kiln.wont_burn" : "exile_core.greenhouse.stove_full"), true);
+            return ItemInteractionResult.CONSUME;
+        }
+        stoke(m, level, Greenhouse.stoke(now, until, Greenhouse.burnTicks(energy, beds(m))));
+        FuelTable.consume(player, stack);
+        level.playSound(null, m.controllerPos(), SoundEvents.CAMPFIRE_CRACKLE, SoundSource.BLOCKS, 1.0f, 0.9f);
+        return ItemInteractionResult.SUCCESS;
+    }
+
+    @Override
+    public void formed(FormedMachine m) {
+        if (m.level() instanceof ServerLevel level) GreenhouseIndex.get(level).put(house(m, m.data().getLong(BURNS_UNTIL)));
+    }
+
+    @Override
+    public void unforming(FormedMachine m) {
+        if (m.level() instanceof ServerLevel level) GreenhouseIndex.get(level).remove(m.controllerPos());
+    }
+
+    /** Sets the stove's burn on the machine and in the index. */
+    static void stoke(FormedMachine m, ServerLevel level, long until) {
+        m.data().putLong(BURNS_UNTIL, until);
+        m.changed();
+        GreenhouseIndex index = GreenhouseIndex.get(level);
+        GreenhouseIndex.House h = index.of(m.controllerPos());
+        index.put(h == null ? house(m, until) : h.withBurn(until));
+    }
+
+    /** The climate a house holds at {@code pos} now. */
+    static RoomClimate.Reading held(ServerLevel level, GreenhouseIndex.House h, BlockPos pos) {
+        boolean lit = level.getGameTime() < h.burnsUntil();
+        return Greenhouse.hold(RoomClimates.outdoor(level, pos), lit, ventOpen(level, h), RoomClimates.sunNow(level));
+    }
+
+    /** A vent is open when its trapdoor is, or when it is gone (a hole in the roof). */
+    static boolean ventOpen(ServerLevel level, GreenhouseIndex.House h) {
+        for (BlockPos v : h.vents()) {
+            if (!level.isLoaded(v)) continue;
+            BlockState s = level.getBlockState(v);
+            if (!s.hasProperty(BlockStateProperties.OPEN) || s.getValue(BlockStateProperties.OPEN)) return true;
+        }
+        return false;
+    }
+
+    private static GreenhouseIndex.House house(FormedMachine m, long burnsUntil) {
+        List<BlockPos> beds = m.layout().interior().stream().map(c -> at(m, c)).toList();
+        BoundingBox box = BoundingBox.encapsulatingPositions(beds).orElseGet(() -> new BoundingBox(m.controllerPos()));
+        List<BlockPos> vents = m.layout().cellsOf(VENT).stream().map(m::worldPos).toList();
+        return new GreenhouseIndex.House(m.controllerPos().immutable(), box, burnsUntil, vents);
+    }
+
+    /** Bed columns the stove warms: the interior's footprint. */
+    private static int beds(FormedMachine m) {
+        return (int) m.layout().interior().stream().mapToLong(c -> (long) c.dx() << 32 | (c.dz() & 0xFFFFFFFFL)).distinct().count();
+    }
+
+    private static BlockPos at(FormedMachine m, MultiblockPattern.Cell c) { return m.controllerPos().offset(c.dx(), c.dy(), c.dz()); }
+}

@@ -4759,6 +4759,8 @@ as well that traders follow." Calls made with defaults:
    fast-travel only between signposts a charted road joins. A town's finished road is charted onto the same network
    with a signpost at each town, so town roads are fast-travel roads too. A road a player charts between two towns
    becomes those towns' road at once: building the road for them is one way to link two towns (many roads).
+   *Superseded 2026-12-05 (Ian): no fast travel by sign; a town road's signpost is a coach stop instead
+   (design-calls-towns.md, call 3).*
 3. **Roads are laid where you can see them.** Builders pave the link's route three blocks wide with Macaw's
    cobblestone paving (stone, which they already pay for), only over soil, sand and gravel, in loaded chunks; gaps
    fill when their chunks load. Routes are straight lines between town centres for now (#1463).
@@ -4766,6 +4768,7 @@ as well that traders follow." Calls made with defaults:
    instead of the straight line.
 5. **Charting map at the survey desk, Exploration 5, Act 1**, with the vanilla map it is made from. The warp block
    stays creative-only; Traveller's Fatigue is the cost of a fast travel.
+   *Superseded 2026-12-05: with the sign warp off, Traveller's Fatigue goes unused; a coach costs a fare.*
 
 ## Starfire's second road: the firework star (#1415; 2026-12-01)
 
@@ -7542,26 +7545,6 @@ Ian: "Emergent dungeons and questlines." Every storied site the history leaves i
 3. **Builders: template shell, code rooms** (recommended). Shells are templates per shell and culture
    (`template_site`, structures from models); rooms are laid in code from the plan.
 
-<<<<<<< db325f0e1de31d4934f7cfa37716ce6fc2aaf65d
-## Better food systems (2026-12-05)
-
-Moved to `docs/progression/design-calls-food.md`.
-=======
-## Processing ladders, the craft tools and the parts bin (#2331, 2026-12-05)
-
-Ian: "resource processing should be increasingly skeumorphized - saws -> crank powered sawmills -> sawmill factories
-for example for increased throughput. Thus, we should implement the GregTech tool suite", and "Parts bin for gregtech
-pieces?" Design: [processing-ladders.md](processing-ladders.md). The calls are in
-[design-calls-processing.md](design-calls-processing.md).
-
-- GregTech is reimplemented, not ported.
-- Each craft tool is a Tinkers tool, and each verb is a `#exile_core:tools/<verb>` tag.
-- A ladder runs hand, crank, rotation (the pack mods' own machines), then factory.
-- The wood ladder is built through its crank rung: the saw, the sawhorse and the crank sawmill.
-- Ian's cards (2026-12-05): the grid stays at four planks; the chisel, screwdriver and soft mallet all join; the parts
-  bin is built (verb: file by form); metal stock is the next ladder.
->>>>>>> eb3a8098b4905d10adfb733aa19bea62de7b5b72
-
 ## Multiblock plans (2026-12-05, Ian's card)
 
 Ian: "we do need a standard way to go ahead and actually start facilitating multiblock management - some sort of
@@ -7577,3 +7560,32 @@ one viewer for every multiblock". Issue #2376.
 3. **Defaults:** each tag key becomes the tag member the player carries the most of, or the tag's first member if
    they carry none. A page copies out as a blueprint code for Act 6 books and the library. The cue kit's `want` ghosts
    still serve frames started without a plan.
+
+## Liquid Resonance is harvested and made (2026-12-05, Ian)
+
+Tracked in #2387.
+
+Ian: "liquid xp should be a harvestable and producible good, and this is actually one form of 'infinite' I'm fine with
+ahead of act 7". The pack's liquid XP is Liquid Resonance (CEI's `create_enchantment_industry:experience`, R7 and
+R10). Until now it was made (the interim mixer recipe, the garden, the blood altar) but never harvested: no XP orb
+spawns (rule 8) and the Experience Lantern was cut. Calls made, defaults applied:
+
+1. **Rule 5 gets a second exception, for the fluid only.** Liquid Resonance may come from an endless source before
+   Act 7, as the cobblestone generator does. Nothing else loosens: a kill room's drops, infinite water and lava, ore
+   generators and duplicators keep their Act 7 gate. Later passes must not cut the lantern or the berry recipe as
+   "infinite before Act 7" (README rule 5 names them).
+2. **Harvest: the Experience Lantern, back at Act 3.** Options were (a) CEI's lantern fed by Core; (b) the mechanical
+   grindstone as a mob grinder (CEI 2.4.2's grindstone only hurts a player who touches it, so it would be a new
+   machine); (c) turn CEI's deployer and crushing-wheel XP back on (they drop experience nuggets, which are cut).
+   Applied (a): no orb joins the level, and Exile Core (`compat/resonance/ExperienceLanterns`, from
+   `event/VanillaXpRemoval`) pours what the orb carried into the nearest lantern within 8 blocks, 1 mB a point (CEI's
+   rate), then the next lantern; with none in reach it is lost as before. Every XP event feeds it: a kill, a mined
+   ore, a smelt, breeding, fishing. Players still never gain or spend vanilla XP. Recipe: resonium dust over glass over
+   a copper casing (CEI's took an experience block and a sponge, both gone), Engineering 15. The Experience Hatch stays
+   cut (it drained player XP). GameTest `ExperienceLanternGameTest`.
+3. **Produce: Resonance Berries in the heated mixer.** 4 Resonance Berries (Ars' sourceberry, an Act 0 bush) make
+   50 mB, with no water (water is finite, `docs/worldgen.md`). Options were berries, or making the amethyst + lapis
+   recipe renewable; berries won because they are a crop the player already grows, so a berry patch is the endless
+   source the exception allows.
+   The amethyst + lapis recipe stays until Resonium refining replaces it (#81).
+4. **A good.** The Liquid Resonance bucket joins the `resonance_goods` commodity, so towns buy and sell it.

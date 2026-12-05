@@ -99,8 +99,8 @@ Power is a ladder of three grids: Create rotation from Act 0, electricity (Craft
 Act 3, and laser power from Act 7 (the Enderic Laser's beams, bent by mirrors, feeding laser-only machines; a lossy
 receiver turns a beam back into FE at Act 8). See [design-calls-laser-power.md](design-calls-laser-power.md). A line built on one grid is upgraded in place, not rebuilt: re-power it, re-feed one part or replace one machine ([design-calls-power-tiers.md](design-calls-power-tiers.md)). Storage: stockpiles (0), bigger stockpiles (1), storehouses and Create vaults and Storage
 Drawers (3), Create logistics (4-5), AE2 (7, blocks in Resonium cells), quantum and dimensional (9). Heat: Fire (0),
-Hot (1, coke), Blazing (4, a blaze; Source in a sorcerer burner from 7), Starfire (10). Nothing infinite before Act 7 (the Create cobblestone generator is
-allowed). The full material table, with acts, is `tools/encyclopedia/src/materials.md`
+Hot (1, coke), Blazing (4, a blaze; Source in a sorcerer burner from 7), Starfire (10). Nothing infinite before Act 7 (the Create cobblestone generator and
+Liquid Resonance are allowed, rule 5). The full material table, with acts, is `tools/encyclopedia/src/materials.md`
 (newer copy: `/mnt/project-files/art/design/materials.md`).
 
 ## Skills (21) and stations
@@ -150,8 +150,11 @@ physical station (a Create press, a Tinkers smeltery) is its own station: use it
 4. **Skeuomorphic first.** In-world surfaces over menus; menus only with a reason (AE2, Tinkers, Apotheosis, Chipped
    benches, inventory). Guide books and quest books are hidden (the Ledger replaces them). Nobody spawns with
    a guide: the Wake Hall's library keeps four copies of each on its shelves (Ian, 2026-12-01).
-5. **Finite early.** No infinite resource before Act 7 except Create's cobblestone generator. Infinite fluids, ore
-   generators, mob farms in a box, item duplicators and free power all wait for Act 7 or Hardmode, or are cut.
+5. **Finite early.** No infinite resource before Act 7 except Create's cobblestone generator and Liquid Resonance
+   (liquid XP). Infinite fluids, ore generators, mob farms in a box, item duplicators and free power all wait for Act 7
+   or Hardmode, or are cut. Liquid Resonance is harvested by the Experience Lantern and made from Resonance Berries at
+   Act 3 (Ian, 2026-12-05: "this is actually one form of 'infinite' I'm fine with ahead of act 7"; #2387); the exception is
+   for the fluid only, so the drops of a kill room still wait for Act 7 ([DESIGN-CALLS](DESIGN-CALLS.md#liquid-resonance-is-harvested-and-made-2026-12-05-ian)).
 6. **No vanilla gear.** Tools, weapons and armor are Tinkers with Apotheosis, or **prefabs and legendaries** (Ian,
    2026-11-30): another mod's gear with a verb no free Tinkers build has. A prefab is still a Tinkers item. It has a
    fixed design, its set's gimmick as a trait, fewer modifier slots, and often the source mod's model. It is built

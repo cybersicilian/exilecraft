@@ -173,7 +173,11 @@ class ProgressTest {
         assertEquals(0.0, FlatBonus.scale(1));
         assertEquals(0.5, FlatBonus.scale(50), 1e-9);
         assertEquals(1.0, FlatBonus.scale(99), 1e-9);
-        assertEquals(1.0, FlatBonus.scale(150), 1e-9, "nothing lifts it past the 99 figure");
+        assertEquals(1.0, FlatBonus.scale(150), 1e-9, "trained levels stop at the 99 figure");
+        assertEquals(1.2040816, FlatBonus.scale(99, 20), 1e-6, "bonus levels carry the line past 99");
+        assertEquals(1.0, FlatBonus.scale(150, 0), 1e-9, "trained levels past 99 still count as 99");
+        assertEquals(0.5, FlatBonus.scale(40, 10), 1e-9, "bonus levels count below 99 too");
+        assertEquals(0.5, FlatBonus.scale(50, -5), 1e-9, "a negative bonus is none");
         assertEquals(0.25, FlatBonus.at(0.5, 50), 1e-9);
         assertEquals(1.0, SkillRules.levelGapFactor(30, 30));
         assertTrue(SkillRules.levelGapFactor(5, 60) < 0.2);

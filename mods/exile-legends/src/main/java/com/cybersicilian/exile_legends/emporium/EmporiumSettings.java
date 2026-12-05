@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.emporium;
 
+import com.cybersicilian.exile_core.skills.SkillLevels;
 import com.cybersicilian.exile_legends.ExileLegends;
 import com.cybersicilian.exile_legends.emporium.Oddments.PoolItem;
 import com.cybersicilian.exile_legends.emporium.Oddments.Tables;
@@ -93,7 +94,10 @@ public final class EmporiumSettings extends SimpleJsonResourceReloadListener {
                 o.has("owners") ? strings(o.getAsJsonArray("owners")) : d.owners(),
                 o.has("places") ? strings(o.getAsJsonArray("places")) : d.places(),
                 o.has("provenances") ? strings(o.getAsJsonArray("provenances")) : d.provenances(),
-                counts.isEmpty() ? d.oddCounts() : List.copyOf(counts));
+                counts.isEmpty() ? d.oddCounts() : List.copyOf(counts),
+                GsonHelper.getAsDouble(o, "knack_chance", d.knackChance()),
+                GsonHelper.getAsInt(o, "max_knack_levels", d.maxKnackLevels()),
+                o.has("skills") ? strings(o.getAsJsonArray("skills")) : SkillLevels.skills());
     }
 
     private static List<String> strings(JsonArray a) {

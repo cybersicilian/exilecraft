@@ -175,6 +175,7 @@ Every system that simulates the world, where it runs, and whether it moves. Move
 | Deep history, genesis, Starfall | module (`create_world`, slices) | once | no | yes | done |
 | Realm turn (houses, wars, sieges, plots, plague, beasts) | module `turn`, posted by Legends `RealmSeasons` | season | no | yes, golden | **done: on the economy's towns** (#1845); orders from play #2310; losses back #2321; its clock #2322 |
 | Townsfolk work, wages, market, food, caravans | module `econ_tick` (`econ::life`) | slice | no | yes | done |
+| Caravans on the road, met by players | rows read by Commons `world/Caravans`; carters near players by Legends `roads/CaravanRoads`; losses back by `econ_lose` | slice (rows), 100 ticks (carters) | the carters | `econ::life::lose` | done (#2212) |
 | Unloaded factory lines | module (`factory_hand`/`take`) | slice | no | yes | done; game half #2214-#2216 |
 | Season yield, spoilage | `econ::season` | month | no | yes | done |
 | Price level, inflation | Commons `DailyTick.economyDay` | day | no | no | #2323 |

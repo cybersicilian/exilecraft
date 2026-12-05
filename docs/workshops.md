@@ -58,7 +58,7 @@ applied when the worker holds that node. `yield_stat` is a skill bonus: the chan
 | Domain | Table | Kinds | Skill |
 | --- | --- | --- | --- |
 | kitchen | Cook's Table | the kitchen's appliances (docs/kitchen-by-hand.md) | Cooking |
-| lab | Chemist's Bench | `tub` (leaching tub), `hearth` (roasting hearth), `retort`, `cupel` (cupel hearth), `heat`, `storage`, `vent` (a chimney or hood) | Chemistry (docs/progression/chemistry-early.md) |
+| lab | Chemist's Bench | `tub` (leaching tub), `hearth` (roasting hearth), `retort`, `cupel` (cupel hearth), `electrolysis` (the electrolysis cell, Act 3, #2294), `heat`, `power` (an electric appliance whose FE wire covers its draw), `storage`, `vent` (a chimney or hood) | Chemistry (docs/progression/chemistry-early.md) |
 | apothecary | the Alchemy bench is the hub (Ian, 2026-12-03) | `cauldron`, `rack` (Twilight Forest's drying racks), `bench` (the Alchemy bench), `storage` (the reagent shelves) | Alchemy |
 | carpenter | none: Chipped's carpenter's table is the hub | `bench` (the carpenter's table), `grid` (the crafting stumps and the workbench), `storage` | Construction |
 | textile | none: the vanilla loom is the hub | `loom`, `vat` (Amendments' dye cauldron), `bench` (Chipped's loom table, Let's Do's sewing kit), `storage` | Tailoring |

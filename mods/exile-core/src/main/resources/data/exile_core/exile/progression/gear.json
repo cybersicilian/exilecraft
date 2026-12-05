@@ -2967,7 +2967,10 @@
     {
       "id": "exile_tinkers:saw",
       "act": 0,
-      "change": "keep"
+      "change": "keep",
+      "skill": "logging",
+      "level": 1,
+      "station": "exile_tinkers:assembly"
     },
     {
       "id": "exile_tinkers:silkweave_bindings",

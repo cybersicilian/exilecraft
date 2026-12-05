@@ -60,6 +60,7 @@ public final class TinkersItems {
             .icon(() -> ToolBuildHandler.buildToolForRendering(WARHAMMER.get(), WARHAMMER_DEFINITION))
             .displayItems((params, out) -> {
                 TOOLS.forEach(tool -> ToolBuildHandler.addVariants(out::accept, tool.get(), ""));
+                com.cybersicilian.exile_tinkers.vessel.Vessels.fillTab(out::accept);   // wands and staves (#736)
                 out.accept(WING_MEMBRANE.get());
                 com.cybersicilian.exile_tinkers.molten.MoltenMetals.ALL.forEach(out::accept);
             })

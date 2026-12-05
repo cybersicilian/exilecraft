@@ -5,12 +5,14 @@ import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_core.work.WorkCrates;
 import com.cybersicilian.exile_core.work.Worker;
+import com.cybersicilian.exile.rules.units.Electrolysis;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -28,6 +30,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.energy.IEnergyStorage;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 
@@ -35,7 +38,8 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
  * What a Core appliance holds (docs/workshops-in-the-world.md): the batch it works (#1156), the first ingredient's
  * look while it works, and the products once it is done, until they are taken by hand, by a townsperson through the
  * table (#1160), or by a hopper or funnel through {@link #output()}. Products go straight into an <i>out</i> Work
- * Crate touching the appliance or its table when there is one.
+ * Crate touching the appliance or its table when there is one. An electric appliance (the electrolysis cell, #2294)
+ * also holds a small FE buffer filled from a wire, and its batch stops while the buffer can't cover a tick's draw.
  */
 @KeepsState.Exempt("A worksite: its batch belongs to the table and room that planned it (Batch.table), and finished "
         + "products spill when it is broken.")
@@ -45,6 +49,7 @@ public final class ApplianceBlockEntity extends BlockEntity {
     @Nullable private Batch batch;
     private ItemStack working = ItemStack.EMPTY;
     private final List<ItemStack> done = new ArrayList<>();
+    private int stored;
 
     public ApplianceBlockEntity(BlockPos pos, BlockState state) { super(Workshops.APPLIANCE_BE.get(), pos, state); }
 
@@ -65,6 +70,17 @@ public final class ApplianceBlockEntity extends BlockEntity {
 
     /** The products waiting to be taken (client and server). */
     public List<ItemStack> shownDone() { return done; }
+
+    /** Whether it runs on the FE wire. */
+    boolean electric() { return getBlockState().getBlock() instanceof ApplianceBlock a && a.electric(); }
+
+    /** An electric appliance whose buffer covers a tick of work: the lab counts it as powered. */
+    public boolean powered() { return electric() && Electrolysis.powered(stored); }
+
+    /** The FE face a wire fills, on every side but the null one (lasers and wires only); none for a plain appliance. */
+    @Nullable IEnergyStorage energyFace(@Nullable Direction side) {
+        return side == null || !electric() ? null : new Face();
+    }
 
     ApplianceBlock.Look look() {
         return getBlockState().getBlock() instanceof ApplianceBlock a ? a.look() : ApplianceBlock.Look.PLAIN;
@@ -119,6 +135,10 @@ public final class ApplianceBlockEntity extends BlockEntity {
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, ApplianceBlockEntity be) {
         if (be.batch == null || !(level instanceof ServerLevel sl)) return;
+        if (be.electric()) {
+            if (!Electrolysis.powered(be.stored)) return;   // no current: the batch waits, nothing is lost
+            be.stored -= Electrolysis.FE_PER_TICK;
+        }
         if (be.batch.ticksLeft() % 20 == 0) {
             sl.sendParticles(be.look().working(), pos.getX() + 0.5, pos.getY() + 0.9, pos.getZ() + 0.5, 2, 0.15, 0.05, 0.15, 0.01);
         }
@@ -167,6 +187,25 @@ public final class ApplianceBlockEntity extends BlockEntity {
         };
     }
 
+    /** Takes FE from a wire into the buffer; gives none back. */
+    private final class Face implements IEnergyStorage {
+        @Override
+        public int receiveEnergy(int amount, boolean simulate) {
+            int took = Electrolysis.accept(stored, amount);
+            if (!simulate && took > 0) {
+                stored += took;
+                setChanged();
+            }
+            return took;
+        }
+
+        @Override public int extractEnergy(int amount, boolean simulate) { return 0; }
+        @Override public int getEnergyStored() { return stored; }
+        @Override public int getMaxEnergyStored() { return Electrolysis.BUFFER_FE; }
+        @Override public boolean canExtract() { return false; }
+        @Override public boolean canReceive() { return true; }
+    }
+
     private void changed() {
         setChanged();
         if (level != null && !level.isClientSide) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
@@ -182,6 +221,7 @@ public final class ApplianceBlockEntity extends BlockEntity {
         ListTag list = new ListTag();
         for (ItemStack s : done) list.add(s.save(provider));
         tag.put("done", list);
+        if (stored > 0) tag.putInt("fe", stored);
     }
 
     @Override
@@ -189,6 +229,7 @@ public final class ApplianceBlockEntity extends BlockEntity {
         super.loadAdditional(tag, provider);
         batch = tag.contains("batch") ? Batch.load(tag.getCompound("batch")) : null;
         working = tag.contains("working") ? ItemStack.parseOptional(provider, tag.getCompound("working")) : ItemStack.EMPTY;
+        stored = tag.getInt("fe");
         done.clear();
         for (Tag t : tag.getList("done", Tag.TAG_COMPOUND)) {
             ItemStack s = ItemStack.parseOptional(provider, (CompoundTag) t);

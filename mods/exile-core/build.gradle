@@ -380,6 +380,10 @@ dependencies {
     // the dev run only with -PwithMovement.
     compileOnly 'maven.modrinth:esqWA0aQ:tkTruHIA'
     compileOnly 'maven.modrinth:Fsvx2bdR:kMBO0X7s'
+    // Any hammer forms Immersive Engineering's kept multiblocks (compat/ie; Ian, 2026-12-05: "any hammer, and then get
+    // rid of the engineer's hammer"). Immersive Engineering 12.4.2-194 (project tIm2nV03, version uNRARSH2). Soft: only
+    // compat/ie/IeForming names its classes, and it loads only when IE does.
+    compileOnly 'maven.modrinth:tIm2nV03:uNRARSH2'
     // The weathering wave (#648, #650): Immersive Weathering: Renewed 1.0.4 beta (project AtjxBimt, version n3NgrJOg;
     // GPL-3.0) and its library Moonlight 3.8.5 (twkfQtEc, FhoIf5nd; LGPL-3.0). Soft: only the mixin.compat.weathering
     // package names their classes, applied by CompatMixinPlugin when immersive_weathering is loaded.

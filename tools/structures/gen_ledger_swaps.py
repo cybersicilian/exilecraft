@@ -48,6 +48,12 @@ WRONG_IN_PLACE = {
 CURATED = [
     'minecraft:crafting_table', 'minecraft:furnace', 'minecraft:blast_furnace', 'minecraft:brewing_stand',
     'quark:*_furnace',
+    # the rest of vanilla's work blocks (Ian, 2026-12-05; docs/plans/multiblock-upgrades.md): stations.json places
+    # them by context, as multiblocks where it can
+    'minecraft:smoker', 'minecraft:smithing_table', 'minecraft:anvil', 'minecraft:chipped_anvil',
+    'minecraft:damaged_anvil', 'minecraft:stonecutter', 'minecraft:loom', 'minecraft:cartography_table',
+    'minecraft:fletching_table', 'minecraft:grindstone', 'minecraft:enchanting_table',
+    'amendments:cauldron_hack',
 ]
 
 

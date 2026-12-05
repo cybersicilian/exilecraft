@@ -69,7 +69,7 @@ class LogicCardTest {
 
     @Test
     void logicCardsOpenAtActsSixAndSeven() {
-        Vessel.Stats wand = new Vessel.Stats(new Vessel.Crystal(6, 1, Optional.empty()),
+        Vessel.Stats wand = new Vessel.Stats(new Vessel.Crystal(6, 1, java.util.Set.of()),
                 new Vessel.Shaft(8, 0), new Vessel.Binding(20, 1f), false, false);
         assertEquals(Optional.of(Vessel.Refusal.NOT_YET), Vessel.accepts(wand, List.of(), BRANCH_UNDEAD, 5, false));
         assertEquals(Optional.empty(), Vessel.accepts(wand, List.of(), BRANCH_UNDEAD, 6, false));

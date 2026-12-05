@@ -275,6 +275,9 @@ public final class Progress {
     /** The flat bonus share for a skill (0..1): its level alone. */
     public double flatBonusScale(Skill s) { return FlatBonus.scale(level(s)); }
 
+    /** The flat bonus share with {@code bonusLevels} from gear on top, which may take it past 1 ({@link FlatBonus}). */
+    public double flatBonusScale(Skill s, int bonusLevels) { return FlatBonus.scale(level(s), bonusLevels); }
+
     /**
      * Clears a constellation (a Scribe's reset, or Legendary) and refunds its picks as offers: one offer per two
      * perks, rounded up. The offer on the table is withdrawn, since it may hold nodes no longer eligible. Returns the

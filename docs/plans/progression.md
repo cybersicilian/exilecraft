@@ -10,6 +10,11 @@ It builds on what exists, never beside it: the ledger (`docs/progression/ledger/
 (`tools/advancements/tabs/*.json`) and the design rules in [README.md](../progression/README.md) § "Rules every family
 follows".
 
+The whole roadmap now sits in [strategy.md](strategy.md), above this plan. Calls made there since: the Factory Gauge and
+Redstone Requester move to Act 8 as the second road to recursion, with AE2's assembler and pattern provider (#2368);
+the Satiscraftory scanner shows ore presence at Act 1 and richness at Act 6 (#2370); one belt, Create's (#2369); and
+the pacing check counts verbs and families, not rows (#2371).
+
 ## Where it stands
 
 `pacing.py report` and `check_ladder.py`, 2026-12-05. *Open cells* are ladder cells not yet built (designed or wired).
@@ -25,7 +30,7 @@ follows".
 | 6 | Echo | Warden | excavator (prospecting) | **325** | **41** | settle (#1074), store (#1589), survive (#1079) |
 | 7 | Silicon | Wither | clean room (purity) | 428 | 48 | fight (#934), power (#1516) |
 | 8 | Void | Ender Dragon | autocraft (recursion) | 545 | 54 | 0 |
-| 9 | Orbital | war engines | rocket (life support) | 350 | 35 | explore (#943), fight (#563), magic (#558), make (#1080), settle (#1075), survive (#942) |
+| 9 | Orbital | Selenarch (Moon, #2290) | rocket (life support) | 350 | 35 | explore (#943), fight (#563), magic (#558), make (#1080), settle (#1075), survive (#942) |
 | 10 | Starfire | the Reaches, Hollow Star | Starlit Lens (synthesis) | 136 | 5 | all ten but none built (#1081, #1076, #564, #558, #52, #448, #1074, #1077, #2284) |
 
 Seven cells were marked unbuilt though their issues had closed with the code in the tree (broadhead, Hushed and
@@ -72,7 +77,7 @@ Each is one issue, already written. Act order, so the soft curve fills from the 
 | 6 | Store | The listening shelf: ask for an item, and the chest in range that holds it chimes and glows | #1589 |
 | 7 | Fight | Starsteel gear draws its trait from the mana bar | #934 |
 | 7 | Power | The ruby rod as every laser's gain medium, sapphire glass as its window | #1516 |
-| 9 | all | One push: the Moon (#943), carbide and airframe (#1080), sealed rooms (#1075), the vacuum seal (#942), implants (#558), the three war engines with their own summons (#563) | |
+| 9 | all | One push: the Moon (#943), carbide and airframe (#1080), sealed rooms (#1075), the vacuum seal (#942), implants (#558), the three hangar engines with their own summons (#563), whose cores build the Stellar Cannon's frame; the Selenarch's Lodestar opens Act 10 (#2290) | |
 
 Act 6 is the trough (41 rows per level against 94 and 48 beside it), so its three cells are the ones to watch in
 `pacing.py report` as they land.

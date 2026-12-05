@@ -5,7 +5,7 @@
 //! only while its number is the newest, and a stale hand or take is refused, so a cut link never runs a line twice.
 
 use crate::econ::rows::{EconWorld, econ_world};
-use exile_sim_rules::factory::{Flow, Line, Stage, Store};
+use exile_sim_rules::factory::{Belt, Drive, Flow, Line, Stage, Store};
 use serde::Deserialize;
 use spacetimedb::{ReducerContext, Table, reducer, table};
 
@@ -66,6 +66,27 @@ pub struct FactoryStage {
     pub running: f64,
 }
 
+/// A Create belt in a line (#2369, docs/plans/belt-power.md): its length in blocks, its body (JSON `"kelp"`,
+/// `"brass_laced"`, `"steel_mesh"`, `"sealed"`, or `null` for a lumen), its drive (JSON
+/// `{kind: shaft|wire|beam|lens, ...}`, the kind being its grade), its lanes (JSON `[{from, to, stack, carried:
+/// [{count, at}]}]`, store indexes), and the ticks a lumen's beam has been out.
+#[table(accessor = factory_belt, public)]
+#[derive(Clone, PartialEq)]
+pub struct FactoryBelt {
+    #[primary_key]
+    #[auto_inc]
+    pub id: u64,
+    #[index(btree)]
+    pub line: u64,
+    pub index: i32,
+    pub belt: String,
+    pub length: u32,
+    pub body: String,
+    pub drive: String,
+    pub lanes: String,
+    pub dark: i64,
+}
+
 /// A hand-over as the game sends it: the rules' line, and where it stands.
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -123,9 +144,9 @@ pub fn factory_take(ctx: &ReducerContext, name: String, line: String, seq: i64) 
 pub fn run(ctx: &ReducerContext, w: &EconWorld) {
     let lines: Vec<FactoryLine> = ctx.db.factory_line().world().filter(w.id).filter(|l| l.held && l.time < w.time).collect();
     for l in lines {
-        let (mut line, stores, stages) = load(ctx, &l);
+        let (mut line, was) = load(ctx, &l);
         line.advance(w.time);
-        write(ctx, l.id, &line, Some((stores, stages)));
+        write(ctx, l.id, &line, Some(was));
         ctx.db.factory_line().id().update(FactoryLine { time: line.time, ..l });
     }
 }
@@ -133,14 +154,24 @@ pub fn run(ctx: &ReducerContext, w: &EconWorld) {
 pub fn forget(ctx: &ReducerContext, line: u64) {
     ctx.db.factory_store().line().delete(line);
     ctx.db.factory_stage().line().delete(line);
+    ctx.db.factory_belt().line().delete(line);
     ctx.db.factory_line().id().delete(line);
 }
 
-fn load(ctx: &ReducerContext, l: &FactoryLine) -> (Line, Vec<FactoryStore>, Vec<FactoryStage>) {
+/// A line's rows as they stood before a run, to write back only what changed.
+struct Rows {
+    stores: Vec<FactoryStore>,
+    stages: Vec<FactoryStage>,
+    belts: Vec<FactoryBelt>,
+}
+
+fn load(ctx: &ReducerContext, l: &FactoryLine) -> (Line, Rows) {
     let mut stores: Vec<FactoryStore> = ctx.db.factory_store().line().filter(l.id).collect();
     stores.sort_by_key(|s| s.index);
     let mut stages: Vec<FactoryStage> = ctx.db.factory_stage().line().filter(l.id).collect();
     stages.sort_by_key(|s| s.index);
+    let mut belts: Vec<FactoryBelt> = ctx.db.factory_belt().line().filter(l.id).collect();
+    belts.sort_by_key(|b| b.index);
     let flows = |s: &str| -> Vec<Flow> { serde_json::from_str(s).unwrap_or_default() };
     let nums = |s: &str| -> Vec<f64> { serde_json::from_str(s).unwrap_or_default() };
     let line = Line {
@@ -150,12 +181,16 @@ fn load(ctx: &ReducerContext, l: &FactoryLine) -> (Line, Vec<FactoryStore>, Vec<
             id: s.stage.clone(), kind: s.kind.clone(), takes: flows(&s.takes), gives: flows(&s.gives),
             stock: nums(&s.stock), credit: nums(&s.credit), running: s.running,
         }).collect(),
+        belts: belts.iter().map(|b| Belt {
+            id: b.belt.clone(), length: b.length, body: serde_json::from_str(&b.body).unwrap_or(None), drive: serde_json::from_str(&b.drive).unwrap_or(Drive::Shaft { rpm: 0.0 }),
+            lanes: serde_json::from_str(&b.lanes).unwrap_or_default(), dark: b.dark,
+        }).collect(),
     };
-    (line, stores, stages)
+    (line, Rows { stores, stages, belts })
 }
 
-/// Writes a line's stores and stages: fresh rows, or only the ones that changed.
-fn write(ctx: &ReducerContext, id: u64, line: &Line, old: Option<(Vec<FactoryStore>, Vec<FactoryStage>)>) {
+/// Writes a line's stores, stages and belts: fresh rows, or only the ones that changed.
+fn write(ctx: &ReducerContext, id: u64, line: &Line, old: Option<Rows>) {
     let stores = line.stores.iter().enumerate().map(|(i, s)| FactoryStore {
         id: 0, line: id, index: i as i32, store: s.id.clone(), good: s.good.clone(), amount: s.amount, capacity: s.capacity,
         whole: s.whole,
@@ -164,12 +199,21 @@ fn write(ctx: &ReducerContext, id: u64, line: &Line, old: Option<(Vec<FactorySto
         id: 0, line: id, index: i as i32, stage: s.id.clone(), kind: s.kind.clone(), takes: json(&s.takes),
         gives: json(&s.gives), stock: json(&s.stock), credit: json(&s.credit), running: s.running,
     });
+    let belts = line.belts.iter().enumerate().map(|(i, b)| FactoryBelt {
+        id: 0, line: id, index: i as i32, belt: b.id.clone(), length: b.length, body: json(&b.body), drive: json(&b.drive),
+        lanes: json(&b.lanes), dark: b.dark,
+    });
     match old {
         None => {
             stores.for_each(|s| { ctx.db.factory_store().insert(s); });
             stages.for_each(|s| { ctx.db.factory_stage().insert(s); });
+            belts.for_each(|b| { ctx.db.factory_belt().insert(b); });
         }
-        Some((was_stores, was_stages)) => {
+        Some(Rows { stores: was_stores, stages: was_stages, belts: was_belts }) => {
+            for (o, n) in was_belts.into_iter().zip(belts) {
+                let n = FactoryBelt { id: o.id, ..n };
+                if n != o { ctx.db.factory_belt().id().update(n); }
+            }
             for (o, n) in was_stores.into_iter().zip(stores) {
                 let n = FactoryStore { id: o.id, ..n };
                 if n != o { ctx.db.factory_store().id().update(n); }

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.api;
 
+import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -23,4 +24,11 @@ public interface FormedMultiblock {
 
     /** Counted addon blocks by kind. */
     Map<String, Integer> addons();
+
+    /**
+     * The machine upgrades standing against the structure, summed (Oritech's addons made pack-wide; docs/plans/
+     * multiblock-upgrades.md): multiply a job's time by {@code workTime}, its fuel by {@code fuel}, storage by
+     * {@code capacity}. {@link UpgradeStats#NONE} when unformed or none.
+     */
+    default UpgradeStats upgrades() { return UpgradeStats.NONE; }
 }

@@ -53,6 +53,11 @@ ones, "nothing strictly overtly useful".
   III on dirt; Feather Falling on a fish; the curses too, never Mending), sometimes two; a grand name ("Gerald's
   Second-Best Torch", "Cobblestone 2: The Sequel", "Ye Olde Bread"); a line on where it came from ("Found in a year
   that hasn't happened yet."); an odd stack size (7, 13, 42).
+- **Knacks** (Ian, 2026-12-05): 30% of lots carry +1 to +5 levels in one skill while held or worn, any of the 163
+  skills, niche ones included (+4 Hugging on a fish; a dirt block of +2 Getting Lost). Like the affixes, they raise only
+  the skill's flat bonus and carry it past 99 ([progression/skill-levels.md](progression/skill-levels.md)). Rhev is
+  where the odd skills' bonus levels come from; the affixes cover the 30 core skills. A knack costs half again, plus a
+  tenth per level. `knack_chance`, `max_knack_levels` and an optional `skills` list in `oddments.json`.
 - **Prices**: what a town would pay for it (`ShopValues.appraise`) times Rhev's markup (3), plus half again for each
   enchantment and for a name; what no town buys costs 8 copper × 3^act before the markup; never under 5 copper. Paid
   in garnet, topaz and sapphire beads, the change in the next bead down.

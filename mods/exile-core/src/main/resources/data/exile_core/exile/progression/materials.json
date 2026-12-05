@@ -1712,7 +1712,10 @@
     {
       "id": "chemlib:chlorine_bucket",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 15,
+      "station": "exile_core:electrolysis_cell"
     },
     {
       "id": "chemlib:chromium",
@@ -2374,7 +2377,10 @@
     {
       "id": "chemlib:hydrogen_bucket",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 15,
+      "station": "exile_core:electrolysis_cell"
     },
     {
       "id": "chemlib:hydrogen_sulfide",
@@ -3368,7 +3374,10 @@
     {
       "id": "chemlib:oxygen_bucket",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 15,
+      "station": "exile_core:electrolysis_cell"
     },
     {
       "id": "chemlib:palladium",
@@ -4140,7 +4149,10 @@
     {
       "id": "chemlib:sodium_hydroxide_dust",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 15,
+      "station": "exile_core:electrolysis_cell"
     },
     {
       "id": "chemlib:sodium_ingot",

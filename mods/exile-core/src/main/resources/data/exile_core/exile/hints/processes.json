@@ -30,6 +30,18 @@
     "text": "exile_core.hint.process.prep_table",
     "tooltip": true
   },
+  "feeding_trough": {
+    "trigger": "look",
+    "match": "animal_feeding_trough:feeding_trough",
+    "text": "exile_core.hint.process.feeding_trough",
+    "tooltip": true
+  },
+  "grow_room": {
+    "trigger": "exile_core:grow_room",
+    "match": "*",
+    "text": "exile_core.hint.process.grow_room",
+    "tooltip": true
+  },
   "larder": {
     "trigger": "look",
     "match": "exile_core:larder",
@@ -44,7 +56,7 @@
   },
   "appliance": {
     "trigger": "look",
-    "match": "exile_core:leaching_tub|exile_core:roasting_hearth|exile_core:retort|exile_core:cupel_hearth",
+    "match": "exile_core:leaching_tub|exile_core:roasting_hearth|exile_core:retort|exile_core:cupel_hearth|exile_core:electrolysis_cell",
     "text": "exile_core.hint.process.appliance",
     "tooltip": true
   },

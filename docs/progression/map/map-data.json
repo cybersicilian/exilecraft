@@ -128,7 +128,7 @@
   },
   {
    "act": 9,
-   "name": "Second wave",
+   "name": "Second wave, then the Selenarch",
    "age": "Orbital Age",
    "opens": "the Dragon's fall: its breath, and the Seal Shard that starts the Second Starfall",
    "materials": "space metals, prometheum",
@@ -144,7 +144,7 @@
    "act": 10,
    "name": "The final act: the four Reaches and the Dark Realm",
    "age": "Starfire Age",
-   "opens": "the Loom, Walker and Abbot Cores (the three war engines' drops)",
+   "opens": "the Lodestar (the Selenarch's drop, Act 9's own boss on the Moon; the three war engines' cores build the Stellar Cannon's frame, Ian 2026-12-05, [ages](../bosses/ages.md))",
    "materials": "Tensium, Pyrrhium, Fulgurium, Prismium; Nullium",
    "skill": 75,
    "band": "85–100",
@@ -299,6 +299,15 @@
    "status": "new (2026-12-03, replaces the Drill Abbot)",
    "verb": "Make it stall: get a quarry above its stall line and it climbs until its wings lose the air",
    "model": "A barn-sized iron ornithopter on four sail-wings, 16 of wingspan"
+  },
+  {
+   "rung": "9 age",
+   "act": 9,
+   "side": false,
+   "boss": "The Selenarch",
+   "status": "new (2026-12-05, Act 9's own boss by Ian's card; #2290)",
+   "verb": "Drive it over the edge: push it while it is light (airborne or skidding) off the Shelf's Lip, and each fall breaks a plate",
+   "model": "A colossal lunar ram, anorthosite plates and ringed impact-glass horns, 9 blocks at the shoulder"
   },
   {
    "rung": "9 side",
@@ -920,8 +929,8 @@
    "material": "Neodymium",
    "act": 3,
    "acts": "3",
-   "role": "Polarity: magnets push or pull up to 27 metal blocks; the Magnetic Caves' crystals supply it (Alex's Caves, depths)",
-   "where": "world",
+   "role": "Polarity: permanent magnets. The poles of every alternator and electric motor (the Electric Age's core material, ages.md), and magnets that push or pull up to 27 metal blocks; the Magnetic Caves' crystals supply it (Alex's Caves, depths). Nickel's coils are electromagnets, not permanent poles",
+   "where": "machine, world",
    "status": "ok (#621)"
   },
   {
@@ -30758,7 +30767,7 @@
      "verdigris"
     ],
     "gate": "the Mossback Engine; the Tinker's anvil; Smithing 15",
-    "status": "designed",
+    "status": "built",
     "issue": "#1073",
     "also": [
      {
@@ -30848,7 +30857,7 @@
      "elementium"
     ],
     "gate": "the Warden (Sculk Tuning Bell); the Deep Dark; Smithing 38",
-    "status": "designed",
+    "status": "built",
     "issue": "#1073",
     "also": [
      {
@@ -30889,7 +30898,7 @@
      "enderite"
     ],
     "gate": "the Ender Dragon (the End); the Gaia ritual; Smithing 55",
-    "status": "designed",
+    "status": "built",
     "issue": "#1073",
     "also": [
      {
@@ -31178,7 +31187,7 @@
      "bone"
     ],
     "gate": "Splinter Matriarch (Act 2); lead from TFMG's deposits; a heated mixer",
-    "status": "designed",
+    "status": "built",
     "issue": "#1078",
     "also": null
    },
@@ -31384,7 +31393,7 @@
     "verb": "Wall jump and dash: at Agility 40 to 45 (the Act 6 skill band) you kick from wall to wall and long-jump across gaps.",
     "materials": [],
     "gate": "The Warden (Act 6); Agility 40",
-    "status": "wired",
+    "status": "built",
     "issue": "#933",
     "also": null
    },
@@ -31533,7 +31542,7 @@
      "lead"
     ],
     "gate": "The Ender Dragon (Act 8): uranium ore; Engineering 55",
-    "status": "wired",
+    "status": "built",
     "issue": "#938",
     "also": [
      {
@@ -31854,7 +31863,7 @@
      "lead"
     ],
     "gate": "The Ender Dragon; uranium and the reactor",
-    "status": "wired",
+    "status": "built",
     "issue": "#938",
     "also": null
    },
@@ -32181,9 +32190,9 @@
    "mods": 261
   },
   "ledger": {
-   "rows": 23909,
+   "rows": 23913,
    "byChange": {
-    "keep": 11063,
+    "keep": 11067,
     "loot": 529,
     "cut": 5628,
     "hide": 2330,
@@ -32265,7 +32274,7 @@
     "0": {
      "hide": 1096,
      "hook": 74,
-     "keep": 3784,
+     "keep": 3788,
      "merge": 227,
      "loot": 52,
      "config": 24,
@@ -32509,7 +32518,7 @@
     },
     "gear": {
      "1": 172,
-     "0": 307,
+     "0": 311,
      "4": 87,
      "8": 43,
      "3": 53,

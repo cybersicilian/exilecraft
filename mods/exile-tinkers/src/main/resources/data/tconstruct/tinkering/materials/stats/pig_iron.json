@@ -26,6 +26,14 @@
     },
     "tconstruct:skull": {
       "durability": 150
+    },
+    "exile_tinkers:shaft": {
+      "cast_delay": 10,
+      "spread": 3.5
+    },
+    "exile_tinkers:vessel_binding": {
+      "recharge": 25,
+      "burn": 0.8
     }
   }
 }

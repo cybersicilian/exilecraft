@@ -43,3 +43,24 @@ slice, the larder, is built (#706). Calls made by default (README rule 10); Ian'
     underground and low sun (sky light under 10, draft, from Act 0) and off seasons (a lit room is the greenhouse).
     Grow lights are bright fuelless lamps, one per 16 floor columns; torches and fires don't count. Act 8 gets no
     new rule (the End joins the sunless list); the Hydroponic Bay stays at Act 9.
+13. **Tastes by species, built (#1791).** Each species has relish and can't-stomach lists in
+    `data/exile_core/exile/tastes/species.json` (37 species); the most specific match wins and a dislike wins a tie.
+    A relished food counts ×1.15 in the stomach, a disliked one ×0.7 (drafts, `Tastes`). The meal shows a mark in the
+    Ledger's Meals page and a cue when eaten; no text in the actionbar.
+14. **Trough first, built (#2357).** `Husbandry.FED_DAYS = 1` (draft): a cow, goat or sheep gives milk, a hen lays and a
+    sheep regrows wool only on a day it ate, at a trough or from a hand. Eating is read at `Animal.setInLove`, the one
+    hook both the trough and hand-feeding pass through, so only real meals count (a fed pen also breeds, as the trough
+    already did). An unfed animal refuses the bucket with its own call and a puff, no text. Milk animals and pails are
+    tags (`milked_when_fed`, `milking_pails`), so Meadow's wooden bucket, water buffalo and highland cattle join by
+    data. Shearing stays vanilla; the gate is on regrowth.
+15. **Forage in season, built (#2361).** Wild food plants carry Serene Seasons' season tags (greens spring, berries
+    summer, nuts, roots and fruit autumn; defaults to adjust), checked by `tools/progression/check_forage.py`. A wild
+    plant (tagged, not on farmland) stops outright out of season (`Seasons.onWildGrow`); farmed crops keep Serene
+    Seasons' "grow slowly" until Ian decides otherwise (follow-up issue). Nut drops from nut-tree leaves follow Dynamic
+    Trees' seasonal chance.
+16. **Grow room LIT, built (#2382).** `GrowRoom` (rules) with one lamp per 16 floor columns and sky light under 10 as
+    the sunless line (drafts). Grow lights are the `grow_lights` tag (glowstone, shroomlight, froglights, sea lantern,
+    lit redstone lamp). A lit room is also Serene Seasons' greenhouse, so it grows out of season. Mushrooms, nether
+    wart, fungi and cave vines (`crops/sunless`) never need lamps. Consequence, per Ian's "every place the sky fails":
+    farmland crops in the Nether and Undergarden and under an opaque roof need a lit room. SEALED and FILTERED are
+    written in the rule (they reuse the clean room) and wait for #2385.

@@ -124,6 +124,18 @@ pub fn econ_sync(ctx: &ReducerContext, name: String, deltas: String) -> Result<(
     Ok(())
 }
 
+/// Cargo a caravan lost on the road in the game (#2212): robbed or killed by a player who met it, or sold off its cart.
+/// Taken off its load by the rules' `life::lose`; it arrives with what is left. One already in is past losing.
+#[reducer]
+pub fn econ_lose(ctx: &ReducerContext, name: String, caravan: u64, cargo: f64) -> Result<(), String> {
+    let w = ctx.db.econ_world().key().find(key(ctx, &name)).ok_or("no such world")?;
+    let c = ctx.db.econ_caravan().id().find(caravan).filter(|c| c.world == w.id).ok_or("no such caravan")?;
+    if !c.arrived {
+        ctx.db.econ_caravan().id().update(EconCaravan { cargo: life::lose(c.cargo, cargo), ..c });
+    }
+    Ok(())
+}
+
 /// Takes the caller's world of that name off the database.
 #[reducer]
 pub fn econ_forget(ctx: &ReducerContext, name: String) -> Result<(), String> {

@@ -157,9 +157,14 @@ public final class ArsSpellcraft {
         if (e.spellContext != null) dual(e.spellContext).ifPresent(d -> e.builder.addAmplification(d.extraCircle()));
     }
 
-    /** Both the check (Pre, {@code getResolveCost}) and the charge (Post, {@code getExpendedCost}) cost double. */
+    /**
+     * Both the check (Pre, {@code getResolveCost}) and the charge (Post, {@code getExpendedCost}) cost double for a
+     * dual-cast, and a deck card fired from a vessel costs its binding's burn of that (#736).
+     */
     private static void cost(SpellCostCalcEvent e) {
         if (e.context != null) dual(e.context).ifPresent(d -> e.currentCost *= d.costMultiplier());
+        float burn = com.cybersicilian.exile_core.spellcraft.deck.DeckRuntime.burn();
+        if (burn != 1f) e.currentCost = com.cybersicilian.exile.rules.spellcraft.Vessel.burned(burn, e.currentCost);
     }
 
     // ------------------------------------------------------------------ concentration

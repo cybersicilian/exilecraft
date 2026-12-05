@@ -29,6 +29,42 @@ rewritten; a Create schematic or a Ponder scene keeps its blocks. It runs in two
 
 Cauldrons (plain, water, lava, powder snow) become `exile_core:cauldron` through the ledger swaps.
 
+### Since 2026-12-05: every vanilla work block, as multiblocks
+
+Ian, 2026-12-05: no vanilla work block in world generation; structures build the pack's stations as multiblocks, and
+where one doesn't fit, "rework the structure altogether" (docs/plans/multiblock-upgrades.md,
+docs/progression/design-calls-upgrades.md). A rule may carry `stamps`, tried before its single blocks
+(`world/rewrite/Stamp`): a multiblock written with the station's front to the south, its cell `[0, 0, 0]` where the
+station stood. It turns to the side that disturbs the building least (air free, a void cell 1, a solid block 4),
+never takes a guarded block (`#exile_core:structure_rewrites/guarded`, any block entity, any other station), never
+leaves the piece's box, and fills the floor under ground cells that would stand on air.
+
+| Placed by the structure | Stamp first | Then |
+|---|---|---|
+| `minecraft:crafting_table` | carpenter's corner: the stump and a sawhorse | the stump |
+| a smithy's furnace, `minecraft:blast_furnace` | the bloomery: the hearth under a 3-high brick shaft, open on top | the hearth |
+| any other furnace | a kitchen: the stove between a cook's table and a prep table | the stove |
+| `minecraft:brewing_stand` | the apothecary: the Alchemy bench and a cauldron | the bench |
+| `minecraft:smoker` | a kitchen around Let's Do Smoker's smoking station | the smoking station |
+| anvils, `minecraft:smithing_table` | — | `exile_tinkers:steel_anvil` |
+| `minecraft:grindstone` | — | the Tinker Station (a stump without Tinkers) |
+| `minecraft:fletching_table` | — | `exile_core:arrow_rack` |
+| `minecraft:stonecutter`, `minecraft:loom` | — | Chipped's mason table, loom table |
+| `minecraft:cartography_table` | — | a Handcrafted desk of the building's wood |
+| `minecraft:enchanting_table` | a study: the Arcana bench with three bookshelves behind | the bench |
+| `amendments:cauldron_hack` (Moonlight's village cauldrons) | — | `exile_core:cauldron` |
+
+Townsfolk trades whose vanilla job block this removes work at these stations (`exile_commons/world/WorkSitePois`).
+The stamps were written before the template census; tuning them and hand-reworking crowded templates is #CENSUS.
+
+**Outside templates.** Code-built pieces (YUNG's mineshaft rooms, Twilight Forest's Dark Tower and Knight
+Stronghold) place blocks one by one through `StructurePiece.placeBlock`, so `mixin/world/StructurePieceRewriteMixin`
+passes each through `StructureRewrites.rewriteOne`: the swaps and the first plain station rule (no stamps, no `near`).
+Artifacts' underground campsite is a feature: `datapacks/exile-world/data/artifacts/worldgen/configured_feature/
+campsite.json` gives it stumps, Chipped tables, stone stoves and the clay cauldron. The pack's own builders
+(capitals, landmarks, the Foundry, the Emporium) and Twilight's Lich Tower markers place blocks directly: #BUILDERS.
+Vanilla's mineshafts and strongholds place no work block; its swamp hut does, but it is switched off.
+
 ## What the swaps leave alone
 
 `gen_ledger_swaps.py` keeps a row out when:

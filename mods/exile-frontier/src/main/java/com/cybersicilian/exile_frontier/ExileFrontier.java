@@ -97,6 +97,8 @@ public final class ExileFrontier {
                 com.cybersicilian.exile_frontier.boss.matriarch.SplinterEntity.createAttributes().build());
         event.put(FrontierRegistries.VOHR_YM_TERAT.get(),
                 com.cybersicilian.exile_frontier.boss.vohr.VohrYmTeratEntity.createAttributes().build());
+        event.put(FrontierRegistries.SELENARCH.get(),
+                com.cybersicilian.exile_frontier.boss.selenarch.SelenarchEntity.createAttributes().build());
         event.put(FrontierRegistries.KAPLAN.get(),
                 com.cybersicilian.exile_frontier.boss.kaplan.KaplanEntity.createAttributes().build());
         event.put(FrontierRegistries.CARETAKER.get(), CaretakerEntity.createAttributes().build());

@@ -30,9 +30,9 @@ neither is built yet (each names its issue).
 ## Notes
 
 - **Act 2.** #1078 closed; the crushed-galena road in a heated mixer is the faster second road.
-- **Act 3.** The ledger already isolates hydrogen, oxygen, chlorine, sodium and magnesium at Act 3 'by electrolysis', but no Act 3 block does it: CelesTech's PEM electrolyzer is Act 8 and the lab ladder puts its cell at tier 4 (Act 6).
+- **Act 3.** The cell is in Exile Core (workshop/Workshops.ELECTROLYSIS_CELL, rules units/Electrolysis; recipes in exile/workshop_recipes/lab/electrolysis.json; GameTests LabGameTest.cellMakesABatch and cellNeedsTheWire). Owed on #2294: its art pass (textures are placeholders), pouring gas into an adjacent tank instead of buckets, and the in-world check. CelesTech's PEM electrolyzer stays the Act 8 tier.
 - **Act 4.** exile_tinkers forge (ForgeEvents.quench, rules forging.Temper).
 - **Act 5.** Ian's card, 2026-12-05: cobalt and the foundry alloys, over netherite and upgrading in place. Netherite keeps its own verb (the upgrade on a thing you already have) and its ladder cell.
 - **Act 8.** Plasma reduction (CelesTech's arc furnace) stays Act 8's other make track: it reduces what carbon can't, a stronger reducer, so it is not the age's new process.
-- **Act 9.** Strategy ruling (2026-12-05): the carbide is Superb Warfare's existing cemented_carbide_ingot (ledger Act 9), its recipe changed to sintering; the Moon is rocketnautics:moon and its ores are ours (#943).
+- **Act 9.** Strategy ruling (2026-12-05): the carbide is Superb Warfare's existing cemented_carbide_ingot (ledger Act 9), its recipe changed to sintering; the Moon is rocketnautics:moon and its ores are ours (#943). Blocked twice (2026-12-05): the formed-multiblock step (#2298) is unfinished, and nothing in the pack makes tungsten dust until the Moon's ores land (#943; scheelite and wolframite worldgen are off, and the mod's crush routes are removed).
 - **Act 10.** Provisional: Act 10 is frozen until Ian approves the Reach redraft (#2286). Pyrrhium and fuel-free firing stand as the placeholder; nothing there is settled.

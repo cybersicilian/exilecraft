@@ -67,9 +67,9 @@
           "createaddition:power",
           "exile_core:chemistry"
         ],
-        "status": "designed",
+        "status": "wired",
         "issue": "#2294",
-        "notes": "The ledger already isolates hydrogen, oxygen, chlorine, sodium and magnesium at Act 3 'by electrolysis', but no Act 3 block does it: CelesTech's PEM electrolyzer is Act 8 and the lab ladder puts its cell at tier 4 (Act 6)."
+        "notes": "The cell is in Exile Core (workshop/Workshops.ELECTROLYSIS_CELL, rules units/Electrolysis; recipes in exile/workshop_recipes/lab/electrolysis.json; GameTests LabGameTest.cellMakesABatch and cellNeedsTheWire). Owed on #2294: its art pass (textures are placeholders), pouring gas into an adjacent tank instead of buckets, and the in-world check. CelesTech's PEM electrolyzer stays the Act 8 tier."
       }
     },
     "4": {
@@ -174,7 +174,7 @@
         ],
         "status": "designed",
         "issue": "#1080",
-        "notes": "Strategy ruling (2026-12-05): the carbide is Superb Warfare's existing cemented_carbide_ingot (ledger Act 9), its recipe changed to sintering; the Moon is rocketnautics:moon and its ores are ours (#943)."
+        "notes": "Strategy ruling (2026-12-05): the carbide is Superb Warfare's existing cemented_carbide_ingot (ledger Act 9), its recipe changed to sintering; the Moon is rocketnautics:moon and its ores are ours (#943). Blocked twice (2026-12-05): the formed-multiblock step (#2298) is unfinished, and nothing in the pack makes tungsten dust until the Moon's ores land (#943; scheelite and wolframite worldgen are off, and the mod's crush routes are removed)."
       }
     },
     "10": {

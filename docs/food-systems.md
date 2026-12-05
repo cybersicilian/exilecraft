@@ -34,12 +34,12 @@ The core is deep, and most of it is built. This proposal does not rebuild any of
 | --- | --- | --- | --- |
 | 1 | Keeping | **No place to cure meat.** Salting is a grid recipe (x3); the larder the kitchen table promised (#706) was never built, and the Cooking skill's Curing Chamber perk had no verb. | Autumn's work in the calendar is Salting. Without a cure, a winter larder is salt and luck, and cured meat (ham, fish) has no skeuomorphic home. |
 | 2 | Keeping | **Pickling is a number with no act.** `Spoilage.Preservation.PICKLED` (x6) exists, but nothing stamps it; vinegar has no preserving job (#980). | Vegetables and fruit have no long keep apart from cold. |
-| 3 | Getting | **Husbandry gives produce without care** (#316 is designed, not built). Livestock milk, lay and shear whether fed or not. | Ian wants husbandry; animals are scenery with drops. |
-| 4 | Getting | **Wild food does not follow the season.** Crops do, migrants do, fish do; berry bushes, nut trees and wild greens fruit all year. | Foraging is the Act 0 road to food and should be seasonal like everything else. |
+| 3 | Getting | **Husbandry gives produce without care** (#316 is designed, not built; the trough-first cut is built, #2357). Livestock milk, lay and shear whether fed or not. | Ian wants husbandry; animals are scenery with drops. |
+| 4 | Getting | **Wild food does not follow the season** (built, #2361). Crops do, migrants do, fish do; berry bushes, nut trees and wild greens fruit all year. | Foraging is the Act 0 road to food and should be seasonal like everything else. |
 | 5 | Cooking | **Most vessels still open menus:** the pot is by hand (#704), the keg, kettle and barrels are not (#498, #1097). | Rule 4, skeuomorphic first. |
 | 6 | Cooking | **Signature Dish and Master Chef are deferred** (#1822). | The cook's late perks; the main reason to keep levelling Cooking past 60. |
 | 7 | Eating | **Six table effects serve hundreds of dishes** (#2191). | Dishes differ by calories, not by what they let you do. |
-| 8 | Eating | **No tastes or cravings** (#1791); the Seasoning perk has nothing to suit. | Ian: tastes by species (#1791). |
+| 8 | Eating | **No tastes or cravings** (tastes by species built, #1791); the Seasoning perk has nothing to suit. | Ian: tastes by species (#1791). |
 | 9 | Eating | **A lopsided diet is only a smaller XP multiplier.** Nothing on the body shows it. | Ian: keep it so; no body tell. |
 | 10 | Late acts | **Food asks nothing new after Act 4.** The survive ladder's Acts 5-10 are cold, hearing, radiation and vacuum; food's only late rows are dishes from new places. | Ian: add a late food problem (#2359). |
 | 11 | Economy | **Towns don't keep stores** (#2238), go hungry (#2239) or spoil goods (#2207). | Seam with the towns session; see § Seams. |
@@ -105,7 +105,7 @@ verb per act, reusing the room scanner (#2359, design pass first):
 
 Feeding towns and garrisons in bulk and late table effects stay as well.
 
-The full design and Ian's answers are in [food-late.md](food-late.md): one grow-room rule (LIT, SEALED, FILTERED).
+The grow room's rule and its LIT test are built (#2382); SEALED and FILTERED follow (#2385). The full design and Ian's answers are in [food-late.md](food-late.md): one grow-room rule (LIT, SEALED, FILTERED).
 Ian widened LIT to every place or time the sky fails a crop: sunless dimensions, underground, low sun and off seasons.
 
 ## Order (strategy ruling, 2026-12-05)

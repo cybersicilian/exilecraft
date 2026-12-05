@@ -1,0 +1,162 @@
+package com.cybersicilian.exile_core.world.rewrite;
+
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.function.Predicate;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.util.GsonHelper;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.Property;
+
+/**
+ * A multiblock a station rule puts in place of a cut station (Ian, 2026-12-05: structures build the pack's stations
+ * as multiblocks, and where one doesn't fit, the building is reworked around it; docs/plans/multiblock-upgrades.md).
+ * Written with the station's front to the south, its cell {@code [0, 0, 0]} being where the station stood:
+ * <pre>{ "name": "bloomery", "support": true,
+ *   "cells": [ { "at": [0, 0, 0], "block": "exile_core:blast_furnace[facing=south]" },
+ *              { "at": [0, 1, 0], "block": "air" },
+ *              { "at": [-1, 1, 0], "block": "minecraft:{material}" } ] }</pre>
+ * Blocks take the rule's placeholders ({@code {wood}}, {@code {material}}) and state properties. The stamp turns to
+ * each of the four sides, the station's own facing first, and takes the turn that disturbs the building least: open
+ * air costs nothing, a void cell (terrain) little, a solid block more. A turn is refused where a cell leaves the
+ * piece's box or would take a guarded block (a container, a spawner, a door, another station). {@code support} fills
+ * the floor under ground-level cells that stand on air with the block under the station. When no turn fits, the rule
+ * falls back to its next stamp, then to its single blocks.
+ */
+record Stamp(String name, List<Cell> cells, boolean support) {
+    record Cell(int dx, int dy, int dz, String block) {}
+
+    private static final int COST_VOID = 1, COST_SOLID = 4;
+
+    static Stamp parse(JsonObject json) {
+        List<Cell> cells = new ArrayList<>();
+        boolean origin = false;
+        for (JsonElement e : GsonHelper.getAsJsonArray(json, "cells")) {
+            JsonObject c = e.getAsJsonObject();
+            var at = GsonHelper.getAsJsonArray(c, "at");
+            Cell cell = new Cell(at.get(0).getAsInt(), at.get(1).getAsInt(), at.get(2).getAsInt(), GsonHelper.getAsString(c, "block"));
+            origin |= cell.dx() == 0 && cell.dy() == 0 && cell.dz() == 0;
+            cells.add(cell);
+        }
+        if (!origin) throw new IllegalArgumentException("stamp needs a cell at [0, 0, 0], where the station stood");
+        return new Stamp(GsonHelper.getAsString(json, "name", "stamp"), List.copyOf(cells), GsonHelper.getAsBoolean(json, "support", true));
+    }
+
+    /**
+     * Places the stamp for the station at index {@code i}; false (and nothing changed) when a block it names is not
+     * registered or no turn fits. {@code guarded} names blocks a stamp never takes.
+     */
+    boolean place(Piece piece, int i, Rule.Fills fills, Predicate<BlockState> guarded) {
+        Map<Cell, BlockState> states = new LinkedHashMap<>();
+        for (Cell c : cells) {
+            Optional<BlockState> s = state(c.block(), fills);
+            if (s.isEmpty()) return false;
+            states.put(c, s.get());
+        }
+        BlockPos origin = piece.pos(i);
+        int first = turnsOf(piece.world(i));
+        int best = -1, bestCost = Integer.MAX_VALUE;
+        for (int k = 0; k < 4; k++) {
+            int turns = (first + k) % 4;
+            int cost = cost(piece, i, origin, turns, guarded);
+            if (cost >= 0 && cost < bestCost) { best = turns; bestCost = cost; }
+        }
+        if (best < 0) return false;
+        Rotation rot = rotation(best);
+        BlockState floor = support ? piece.worldAt(origin.below()) : null;
+        for (Map.Entry<Cell, BlockState> e : states.entrySet()) {
+            BlockPos p = at(origin, e.getKey(), best);
+            piece.put(p, e.getValue().rotate(rot));
+            if (floor != null && !floor.isAir() && e.getKey().dy() == 0 && !p.equals(origin)) {
+                BlockPos under = p.below();
+                BlockState u = piece.worldAt(under);
+                if (piece.inside(under) && (u == null || u.isAir()) && !isCell(under, origin, best)) piece.put(under, floor);
+            }
+        }
+        return true;
+    }
+
+    /** What a turn would disturb, or -1 when it may not be used. */
+    private int cost(Piece piece, int i, BlockPos origin, int turns, Predicate<BlockState> guarded) {
+        int cost = 0;
+        for (Cell c : cells) {
+            if (c.dx() == 0 && c.dy() == 0 && c.dz() == 0) continue;
+            BlockPos p = at(origin, c, turns);
+            if (!piece.inside(p)) return -1;
+            int j = piece.index(p);
+            if (j >= 0 && piece.done(j)) return -1;
+            BlockState s = piece.worldAt(p);
+            if (s == null) { cost += COST_VOID; continue; }
+            if (s.isAir()) continue;
+            if (guarded.test(s)) return -1;
+            cost += COST_SOLID;
+        }
+        return cost;
+    }
+
+    private boolean isCell(BlockPos pos, BlockPos origin, int turns) {
+        for (Cell c : cells) if (at(origin, c, turns).equals(pos)) return true;
+        return false;
+    }
+
+    /** A cell's world position with the stamp turned {@code turns} quarter turns clockwise (as multiblock patterns turn). */
+    static BlockPos at(BlockPos origin, Cell c, int turns) {
+        int dx = c.dx(), dz = c.dz();
+        for (int t = 0; t < turns; t++) { int x = dx; dx = -dz; dz = x; }
+        return origin.offset(dx, c.dy(), dz);
+    }
+
+    /** Quarter turns from south to the way the station faces (south 0, west 1, north 2, east 3). */
+    static int turnsOf(BlockState station) {
+        Direction d = station.hasProperty(BlockStateProperties.HORIZONTAL_FACING)
+                ? station.getValue(BlockStateProperties.HORIZONTAL_FACING) : Direction.SOUTH;
+        return switch (d) {
+            case WEST -> 1;
+            case NORTH -> 2;
+            case EAST -> 3;
+            default -> 0;
+        };
+    }
+
+    private static Rotation rotation(int turns) {
+        return switch (turns) {
+            case 1 -> Rotation.CLOCKWISE_90;
+            case 2 -> Rotation.CLOCKWISE_180;
+            case 3 -> Rotation.COUNTERCLOCKWISE_90;
+            default -> Rotation.NONE;
+        };
+    }
+
+    /** {@code ns:block[key=value,...]} with placeholders filled; {@code air} is air. Empty when the block is unknown. */
+    static Optional<BlockState> state(String text, Rule.Fills fills) {
+        String id = text, props = "";
+        int open = text.indexOf('[');
+        if (open >= 0 && text.endsWith("]")) {
+            id = text.substring(0, open);
+            props = text.substring(open + 1, text.length() - 1);
+        }
+        if (id.equals("air") || id.equals("minecraft:air")) return Optional.of(Blocks.AIR.defaultBlockState());
+        Optional<Block> block = fills.block(id);
+        if (block.isEmpty()) return Optional.empty();
+        BlockState s = block.get().defaultBlockState();
+        if (!props.isEmpty()) {
+            for (String kv : props.split(",")) {
+                String[] parts = kv.split("=", 2);
+                if (parts.length != 2) continue;
+                Property<?> p = s.getBlock().getStateDefinition().getProperty(parts[0].trim());
+                if (p != null) s = Rule.set(s, p, parts[1].trim());
+            }
+        }
+        return Optional.of(s);
+    }
+}

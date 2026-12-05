@@ -377,16 +377,23 @@ r("irons_lib", "mechanic:irons_lib", "Iron's Lib (library)", "mechanic", 0, "-",
 def c(p):
     return f"{CEI}:{p}"
 
-r(CEI, c("experience"), "Liquid experience -> Liquid Resonance", "fluid", 3, "Create mixer (heated): amethyst + lapis + water (interim)",
+r(CEI, c("experience"), "Liquid experience -> Liquid Resonance", "fluid", 3,
+  "Create mixer (heated): amethyst + lapis + water (interim), or 4 Resonance Berries; harvested by the Experience Lantern",
   "hook", station="create:mechanical_mixer", skill="arcana", mech="datapack",
   rep="Liquid Resonance from Resonance machines and Resonium (#81); rename and retexture in the resource pack (#32)",
-  notes="Same fluid id; Exile Core cancels vanilla XP so mobs and players give none")
+  notes="Same fluid id; players never gain vanilla XP, but what an orb carried fills a lantern. Harvestable and "
+        "producible, the one infinite source before Act 7 besides cobblestone (Ian, 2026-12-05; README rule 5; #2387)")
 r(CEI, "fluid:c:experience", "c:experience fluid tag", "fluid", 3, "Liquid Resonance", "retag", mech="datapack",
   notes="Ruling R10: CEI's fluid in #c:experience and placeable (experienceVaporizeOnPlacement = false) for AE2's transforms")
 r(CEI, c("experience_bucket"), "Bucket o' Enchanting (Liquid Resonance bucket)", "item", 3, "bucket of the fluid", "hook", mech="core-hook",
   rep="rename/retexture as Liquid Resonance (#32)", notes="Fills the alchemy cauldron's resonant base (#1082)")
-for p, n in [("experience_lantern", "Experience Lantern"), ("experience_hatch", "Experience Hatch")]:
-    cut(CEI, c(p), n, "block", "Liquid Resonance from the Create mixer (#81)", "drained player XP or orbs, which no longer exist")
+r(CEI, c("experience_lantern"), "Experience Lantern", "block", 3, "resonium dust, glass, copper casing; Engineering 15", "hook",
+  skill="engineering", level=15, mech="core-hook",
+  notes="verb: harvests liquid XP. Exile Core pours the XP an orb would have carried (a kill, an ore, a smelt, breeding) "
+        "into the nearest lantern within 8 blocks as Liquid Resonance, 1 mB a point (compat/resonance/ExperienceLanterns); "
+        "pipes drain it. Back from cut (Ian, 2026-12-05; #2387)")
+cut(CEI, c("experience_hatch"), "Experience Hatch", "block", "Liquid Resonance from the Create mixer (#81)",
+    "drained player XP, which no longer exists")
 for p, n in [("experience_cake", "Cake o' Enchanting"), ("experience_cake_base", "Cake Base o' Enchanting"), ("experience_cake_slice", "Cake Slice o' Enchanting")]:
     cut(CEI, c(p), n, "item", "Exile Core skill XP (no XP items)", "gave vanilla XP when eaten")
 for p, n in [("super_experience_block", "Block of Super Experience"), ("super_experience_nugget", "Nugget of Super Experience"),

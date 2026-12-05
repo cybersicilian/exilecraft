@@ -48,6 +48,16 @@
       null,
       null,
       null
+    ]},
+    "vessels": {"grid": [3, 2], "cells": [
+      {"dir": "tool/wand", "layers": {"shaft": "brown", "binding": "green", "crystal": "blue"}, "top": {"shaft": 4},
+       "bevel": ["shaft"]},
+      {"dir": "tool/staff", "layers": {"shaft": "brown", "binding": "green", "crystal": "blue"}, "top": {"shaft": 4},
+       "bevel": ["shaft"]},
+      {"dir": "tool/parts", "layers": {"focus_crystal": "blue"}, "place": [2.5, 1, 13.5, 15]},
+      {"dir": "tool/parts", "layers": {"wand_shaft": "brown"}, "top": {"wand_shaft": 4}, "bevel": ["wand_shaft"]},
+      {"dir": "tool/parts", "layers": {"wand_binding": "green"}, "place": [2, 2, 14, 14]},
+      null
     ]}
   }
 }

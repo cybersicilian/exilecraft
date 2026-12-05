@@ -6,6 +6,7 @@ import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.skills.passive.Passive.Kind;
 import com.cybersicilian.exile_core.skills.passive.Passive.Scope;
 import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
@@ -36,6 +37,7 @@ public final class Passives {
         int read = 0;
         for (Map.Entry<ResourceLocation, JsonElement> f : files.entrySet()) {
             if (!f.getValue().isJsonObject() || !f.getValue().getAsJsonObject().has("bonuses")) continue;
+            read += perkEffects(f.getKey(), f.getValue().getAsJsonObject(), byKind);
             for (JsonElement e : f.getValue().getAsJsonObject().getAsJsonArray("bonuses")) {
                 try {
                     Passive p = Passive.parse(e.getAsJsonObject());
@@ -52,11 +54,39 @@ public final class Passives {
         ExileCore.LOGGER.info("Exile Core: {} passives read by kind", read);
     }
 
+    /**
+     * A skill file's perk effects: each node's optional {@code "effects"} rows, read by the same kinds as the bonus
+     * rows, at a flat {@code "value"} while the node is held. Returns how many were read.
+     */
+    private static int perkEffects(ResourceLocation file, JsonObject table, Map<Kind, List<Passive>> byKind) {
+        if (!table.has("branches")) return 0;
+        int read = 0;
+        String skill = table.get("skill").getAsString();
+        for (JsonElement b : table.getAsJsonArray("branches")) {
+            for (JsonElement ne : b.getAsJsonObject().getAsJsonArray("nodes")) {
+                JsonObject n = ne.getAsJsonObject();
+                if (!n.has("effects")) continue;
+                String id = skill + "." + n.get("id").getAsString();
+                int i = 0;
+                for (JsonElement e : n.getAsJsonArray("effects")) {
+                    try {
+                        Passive p = Passive.perk(e.getAsJsonObject(), id, i++);
+                        byKind.computeIfAbsent(p.kind(), k -> new ArrayList<>()).add(p);
+                        read++;
+                    } catch (RuntimeException ex) {
+                        ExileCore.LOGGER.error("Bad perk effect in {} ({}): {} ({})", file, id, e, ex.getMessage());
+                    }
+                }
+            }
+        }
+        return read;
+    }
+
     public static List<Passive> of(Kind kind) { return BY_KIND.getOrDefault(kind, List.of()); }
 
     /** The player's bonus for a row, 0 unless its cues all hold (and any armour it asks for is worn). */
     public static double bonus(ServerPlayer p, Passive pv, Cue.Hit hit) {
-        double b = ExileSkills.bonus(p, pv.stat());
+        double b = pv.perk() != null ? (ExileSkills.has(p, pv.perk()) ? pv.value() : 0) : ExileSkills.bonus(p, pv.stat());
         if (b == 0) return 0;
         if (pv.wearing() != null && !wears(p, pv)) return 0;
         for (Cue c : pv.when()) if (!c.holds(p, hit)) return 0;

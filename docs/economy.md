@@ -241,7 +241,8 @@ the module keeps the rows and the clock.
 - Moods, levels and XP come from the game; the database doesn't feed its needs-met back into mood (#2208).
 - Room seats, hired hands and people away count as working their trade (#2210).
 - Townsfolk entities don't yet stand at the step the database has them on (#2211, with #2155).
-- Caravans are rows, not people on the road that can be met or robbed (#2212).
+- Caravans near a player are carters on the road who can be met, traded with, escorted or robbed; losses go back
+  with `econ_lose` (#2212, docs/townsfolk-and-merchants.md § Caravans).
 - The market and wages are first come, first served, person by person, not shared out (closer to a real market than
   Commons' shared day, and the same in the long run).
 

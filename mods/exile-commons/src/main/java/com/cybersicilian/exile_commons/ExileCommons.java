@@ -41,6 +41,9 @@ public final class ExileCommons {
         modBus.addListener(CommonsRegistries::creativeTab);
         modBus.addListener(CommonsRegistries::capabilities);
         modBus.addListener(RoomViewNetwork::register);
+        modBus.addListener(com.cybersicilian.exile_commons.world.Coaches::register);   // coaches between towns
+        com.cybersicilian.exile_commons.world.Coaches.init();   // a town road's signpost is a coach stop (2026-12-05)
+        com.cybersicilian.exile_commons.world.CoachYard.init();   // a carter and a hitched cart by each stop (#2330)
         com.cybersicilian.exile_commons.room.CommonsRoomTyper.install();   // Core names every room through Commons (#27)
         modBus.addListener(com.cybersicilian.exile_commons.town.PlaceNamer::onImc); // town names from the world's geography
         modBus.addListener(com.cybersicilian.exile_commons.compat.RegionTowns::enqueue); // towns for the atlas's region entries (#1452)

@@ -48,8 +48,11 @@ final class SkillPages {
         if (l.known()) {
             LedgerInk.perk(c.g(), l.id(), x, y);
             if (!l.taken()) c.g().fill(x, y, x + 16, y + 16, 0x88EADCB8);
-            c.hot().add(x, y, 16, 16, null, List.of(Component.literal(l.name()).withStyle(l.taken() ? ChatFormatting.GOLD : ChatFormatting.GRAY),
-                    Component.literal(l.text()), tr(l.taken() ? "taken" : "glimpsed").copy().withStyle(ChatFormatting.GRAY)));
+            List<Component> tip = new ArrayList<>(List.of(Component.literal(l.name()).withStyle(l.taken() ? ChatFormatting.GOLD : ChatFormatting.GRAY),
+                    Component.literal(l.text())));
+            com.cybersicilian.exile_core.skills.PerkGuide.tip(tip, l.guide());
+            tip.add(tr(l.taken() ? "taken" : "glimpsed").copy().withStyle(ChatFormatting.GRAY));
+            c.hot().add(x, y, 16, 16, null, tip);
             return;
         }
         LedgerInk.silhouette(c.g(), l.id(), x, y);

@@ -71,6 +71,7 @@
     "sereneseasons.ModFertilityMixin",
     "sereneseasons.RandomUpdateHandlerMixin",
     "sereneseasons.SeasonSensorBlockMixin",
+    "sereneseasons.SeasonalCropGrowthHandlerMixin",
     "dynamictrees.SereneSeasonsSeasonProviderMixin"
   ],
   "client": [

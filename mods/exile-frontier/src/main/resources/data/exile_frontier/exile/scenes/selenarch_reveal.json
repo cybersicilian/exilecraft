@@ -1,0 +1,24 @@
+{
+  "_doc": "R reveal of the Selenarch (docs/score-and-scenes.md, R; docs/bosses/26-selenarch.md), on its rise clip's clock: 80 bpm, 8 beats (6 s, 120 ticks). Anchored at it, z toward the players on the Shelf. Its horns come over the Lip first (beats 0 to 2), then its forelegs (2 to 4); it hauls itself up and shakes the dust off in slow arcs (4 to 7). The camera starts low and wide by the tether stone, looking over the Lip at the black sky, rises with the horns, and pulls back so all nine blocks of it tower for its name; a hard cut on beat 8, where the fight starts.",
+  "clock": "beats", "bpm": 80,
+  "length": 8,
+  "letterbox": {"in": 1.0, "out": 0.5, "style": "intro"},
+  "seen": 8,
+  "track": [
+    {"t": 0,   "pos": [3, 1.2, 22],   "look": [0, 1.0, 0]},
+    {"t": 2,   "pos": [2, 3.5, 17],   "look": [0, 7.0, 0], "fov": 0.95},
+    {"t": 4,   "pos": [-3, 2.0, 18],  "look": [0, 8.0, 0], "fov": 0.92},
+    {"t": 6.5, "pos": [-6, 0.8, 21],  "look": [0, 8.5, 0], "fov": 0.9},
+    {"t": 7.8, "pos": [-6.2, 0.8, 21.4], "look": [0, 8.5, 0], "fov": 0.9},
+    {"t": 8, "eye": true, "cut": true}
+  ],
+  "cues": [
+    {"t": 0,   "sound": "exile_frontier:entity.selenarch.rise", "at": "anchor", "source": "hostile", "volume": 1.6, "pitch": 1.0},
+    {"t": 0.5, "sound": "minecraft:block.basalt.break", "at": "anchor", "source": "hostile", "volume": 1.0, "pitch": 0.5},
+    {"t": 2,   "sound": "minecraft:block.basalt.break", "at": "anchor", "source": "hostile", "volume": 1.1, "pitch": 0.45},
+    {"t": 3,   "sound": "minecraft:block.basalt.break", "at": "anchor", "source": "hostile", "volume": 1.2, "pitch": 0.4},
+    {"t": 4.5, "sound": "exile_frontier:entity.selenarch.ring", "at": "anchor", "source": "hostile", "volume": 1.0, "pitch": 0.8},
+    {"t": 5,   "card": "entity.exile_frontier.selenarch", "under": "entity.exile_frontier.selenarch.epithet", "length": 3},
+    {"t": 6,   "sound": "minecraft:block.sand.fall", "at": "anchor", "source": "hostile", "volume": 1.2, "pitch": 0.5}
+  ]
+}

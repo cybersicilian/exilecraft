@@ -1,11 +1,11 @@
 //! Every system in the core held to the harness: the economy's townsfolk, factory lines and the realm's seasons.
 
-use super::clock::DAY_TICKS;
+use super::clock::{DAY_TICKS, Move, Pace};
 use super::harness::{self, Stepper, rows_agree, splits_agree, repeatable, through_rows};
 use crate::econ::Kind;
 use crate::econ::life::{self, Person, Place, Portion, Recipe, Route, Task, World};
 use crate::econ::trade::{Good, Road, Town};
-use crate::factory::{Flow, Line, Stage, Store};
+use crate::factory::{Belt, Body, Drive, Flow, Lane, Line, Stage, Store};
 use std::collections::BTreeMap;
 use std::path::Path;
 
@@ -103,6 +103,7 @@ fn factory() -> Line {
             stage("miner", &[(1, 199.3)], &[(2, 0.0471)]),
             stage("burner", &[(0, 0.0109)], &[(1, 403.1)]),
         ],
+        belts: vec![],
     };
     l.check().unwrap();
     l
@@ -148,6 +149,101 @@ fn factory_lines_are_the_same_through_rows() {
     let l = factory();
     rows_agree(&l, &[7, 20, 133, 2_000, 2_001], 24_000).unwrap();
     repeatable(&l, 24_000).unwrap();
+}
+
+/// A line with graded belts (#2369, docs/plans/belt-power.md): a miner fills a hopper, a drive pulley's belt (Mk1, on
+/// the wire at setpoint 11) carries the ore to the smelter, and a Lumen (Mk3, one mirror) carries the ingots to a vault
+/// on a beam that runs out on the second day, so its cargo is lost mid-run. Speeds and draws have long fractions.
+fn graded_belt_line() -> Line {
+    let mut l = Line {
+        id: "haul".into(), time: 0,
+        stores: vec![
+            store("fuel", "leaves", 2_000.0, 2_000.0, true),
+            store("grid", "energy", ODD, 40_000.0, false),
+            store("hopper", "raw_iron", 0.0, 64.0, true),
+            store("smelter input", "raw_iron", 0.0, 8.0, true),
+            store("chest", "iron_ingot", 0.0, 10_000.0, true),
+            store("vault", "iron_ingot", 0.0, 10_000.0, true),
+            store("beam", "laser", 97.3 * 30_011.0 + ODD, 1e9, false),
+        ],
+        stages: vec![
+            stage("smelter", &[(3, 0.0233), (1, 101.7)], &[(4, 0.0233)]),
+            stage("miner", &[(1, 199.3)], &[(2, 0.0471)]),
+            stage("burner", &[(0, 0.0109)], &[(1, 503.1)]),
+        ],
+        belts: vec![
+            Belt {
+                id: "trunk".into(), length: 19, body: Some(Body::BrassLaced), drive: Drive::Wire { power: 1, draw: 37.7, setpoint: 11 },
+                lanes: vec![Lane { from: 2, to: 3, stack: 7, carried: vec![] }], dark: 0,
+            },
+            Belt {
+                id: "lens".into(), length: 23, body: None, drive: Drive::Lens { power: 6, draw: 97.3, hops: 1, reversed: false },
+                lanes: vec![Lane { from: 4, to: 5, stack: 3, carried: vec![] }], dark: 0,
+            },
+        ],
+    };
+    l.check().unwrap();
+    l
+}
+
+/// The belt spike's test (#2369): graded belts in a line nobody is near end the same over any cut on the clock's
+/// slices, through rows at any cut, run twice, and as the module runs them: the game hands the line over and is off
+/// for two real hours while the unattended clock runs it a move at a time, written to rows and read back each run.
+#[test]
+fn graded_belts_run_unattended_over_any_slice_cut_and_through_rows() {
+    let pace = Pace::ECONOMY;
+    let l = graded_belt_line();
+    let slices: Vec<i64> = cuts().into_iter().map(|t| pace.align(t)).collect();
+    splits_agree(&l, &slices, 3 * DAY_TICKS).unwrap();
+    rows_agree(&l, &[7, 20, 133, 2_000, 2_001, 30_017], 3 * DAY_TICKS).unwrap();
+    repeatable(&l, 3 * DAY_TICKS).unwrap();
+
+    let mut stored = through_rows(&l);
+    let mut at = 0;
+    for minute in 1..=120 {
+        if let Move::Run(to) = pace.next(at, pace.now(0, minute * 60_000)) {
+            stored.run_to(to);
+            stored = through_rows(&stored);
+            at = to;
+        }
+    }
+    assert_eq!(at, 120 * 60 * 20, "the clock kept time with nobody playing");
+    let mut kept = l.clone();
+    kept.run_to(at);
+    assert_eq!(harness::snapshot(&kept), harness::snapshot(&stored));
+    assert!(stored.belts[0].load() > 0, "the drive pulley's belt still carries ore");
+    assert!(stored.stores[5].amount > 100.0, "the Lumen carried ingots while its beam lasted: {}", stored.stores[5].amount);
+    assert_eq!(stored.stores[6].amount, 0.0, "its beam ran out");
+    assert!(stored.belts[1].dark >= 40 && stored.belts[1].load() == 0, "and it went out, dropping what it carried");
+    assert!(stored.stores[4].amount > 0.0, "the chest fills behind the dark lens");
+}
+
+/// A re-fit over a cut (#2392): on the second day the trunk's brass-laced body is re-fitted to steel mesh and its
+/// pulley turned up to full, in memory and on a line read back from rows. The cargo stays, and from the re-fit on the
+/// line is exact over any slice cut and through rows again.
+#[test]
+fn a_refit_belt_keeps_its_cargo_over_a_cut_and_through_rows() {
+    let refit = |l: &mut Line| {
+        l.belts[0].body = Some(Body::SteelMesh);
+        l.belts[0].drive = Drive::Wire { power: 1, draw: 37.7, setpoint: 15 };
+        l.check().unwrap();
+    };
+    let mut kept = graded_belt_line();
+    kept.run_to(30_000);
+    let mut stored = through_rows(&kept);
+    let load = kept.belts[0].load();
+    refit(&mut kept);
+    refit(&mut stored);
+    assert_eq!(kept.belts[0].load(), load, "fitted in place: the cargo stays");
+    let slices: Vec<i64> = [30_100, 33_300, 47_900, 48_000, 60_000].into();
+    splits_agree(&kept, &slices, 3 * DAY_TICKS).unwrap();
+    rows_agree(&stored, &[30_007, 30_020, 41_133, 50_001], 3 * DAY_TICKS).unwrap();
+    let mut slow = graded_belt_line();
+    slow.run_to(3 * DAY_TICKS);
+    kept.run_to(3 * DAY_TICKS);
+    stored.run_to(3 * DAY_TICKS);
+    assert_eq!(harness::snapshot(&kept), harness::snapshot(&stored));
+    assert_ne!(harness::snapshot(&kept), harness::snapshot(&slow), "the re-fit changed how the line runs");
 }
 
 /// The realm's seasons as the module runs them: the records and towns written to rows after every season and read

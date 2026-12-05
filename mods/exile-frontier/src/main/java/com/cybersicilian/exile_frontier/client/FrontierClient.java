@@ -11,6 +11,7 @@ import com.cybersicilian.exile_frontier.client.model.SplinterMatriarchGeoModel;
 import com.cybersicilian.exile_frontier.client.model.SplinterlingGeoModel;
 import com.cybersicilian.exile_frontier.client.model.TollingBellGeoModel;
 import com.cybersicilian.exile_frontier.client.model.TollingRingGeoModel;
+import com.cybersicilian.exile_frontier.client.model.SelenarchGeoModel;
 import com.cybersicilian.exile_frontier.client.model.VohrYmTeratGeoModel;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
@@ -46,6 +47,8 @@ public final class FrontierClient {
         event.registerEntityRenderer(FrontierRegistries.SPLINTER_MATRIARCH.get(), c -> new BossGeoRenderer<>(c, new SplinterMatriarchGeoModel(), 1.4F));
         event.registerEntityRenderer(FrontierRegistries.STRAND_PEG.get(), StrandPegRenderer::new);
         event.registerEntityRenderer(FrontierRegistries.VOHR_YM_TERAT.get(), c -> new BossGeoRenderer<>(c, new VohrYmTeratGeoModel(), 1.1F));
+        event.registerEntityRenderer(FrontierRegistries.SELENARCH.get(), c -> new BossGeoRenderer<>(c, new SelenarchGeoModel(), 3.0F));
+        event.registerEntityRenderer(FrontierRegistries.SELENARCH_SLAB.get(), c -> new BossShotRenderer<>(c, "selenarch_slab"));
         event.registerEntityRenderer(FrontierRegistries.MATRIARCH_SHARD.get(), c -> new BossShotRenderer<>(c, "matriarch_shard"));
         event.registerEntityRenderer(FrontierRegistries.MATRIARCH_GLOB.get(), c -> new BossShotRenderer<>(c, "matriarch_glob"));
         event.registerEntityRenderer(FrontierRegistries.EGG_SAC.get(), c -> new BossGeoRenderer<>(c,
