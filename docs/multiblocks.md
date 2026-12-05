@@ -6,7 +6,7 @@ with a hammer. The frame becomes one modelled, animated machine, and you work it
 pack's diegetic working blocks and says, for each, whether it stays one block, becomes a formed multiblock, or climbs
 from one block to a multiblock by tier. It also says which framework does the forming.
 
-Status: **decided** by Ian's card, 2026-12-05 (`docs/progression/DESIGN-CALLS.md` § "Formed multiblocks"): the Exile
+Status: **decided** by Ian's card, 2026-12-05 (`docs/progression/design-calls-multiblocks.md`): the Exile
 form step; the five ladder top tiers plus the built kiln and the bloomery; the Engineer's Hammer as the forming tool;
 the trip-hammer forge first.
 
@@ -160,13 +160,14 @@ Engineering). Ian then chose by card:
 - **Mekanism's ore chain is Act 6's own tier**, between Create's x2 (Acts 1-6) and Oritech's Act 7 chain. The
   processing-tiers session owns the ore ladder; its issue lands where those tiers say.
 - **All four Mekanism set pieces** and **every IF-style machine offered**, including a second pass over the families
-  first marked for cutting ("let's revisit those 35 families").
+  first marked for cutting ("let's revisit those 35 families"). Asked again after the orchestration session recorded
+  "borrow designs, earlier cuts stand", Ian chose "All 17 stand".
 
 | Machine | Act | Its one verb | Inspired by | What stays beside it | Issue |
 | --- | --- | --- | --- | --- | --- |
 | Fish weir | 2 | Trap the fish of a river, by biome and season | IF marine fisher | Fishing net, crab trap, Tide | [#2354](https://github.com/cybersicilian/exilecraft/issues/2354) |
-| Grain silo | 2 | Hold one crop in bulk, kept from rot, read on a gauge | IF black hole unit | Drawers, Create vaults | [#2355](https://github.com/cybersicilian/exilecraft/issues/2355) |
-| Milking parlour | 3 | Take a herd's produce without slaughter | IF rancher, feeder, baby separator | Husbandry's lower tiers (#316) | [#2350](https://github.com/cybersicilian/exilecraft/issues/2350) |
+| Grain silo | 2 | Hold one crop in bulk, kept from rot, read on a gauge | IF black hole unit | Drawers, Create vaults. Keeps food by the existing rule: a container with its own factor in `Spoilage.rate(Storage, Container)` | [#2355](https://github.com/cybersicilian/exilecraft/issues/2355) |
+| Milking parlour | 3 | Take a herd's produce without slaughter | IF rancher, feeder, baby separator | Husbandry's lower tiers (#316); reads the fed-today trough rule (#2357) | [#2350](https://github.com/cybersicilian/exilecraft/issues/2350) |
 | Abattoir | 4 | Butcher penned livestock in bulk, no XP | IF mob crusher | Hunting by hand | [#2352](https://github.com/cybersicilian/exilecraft/issues/2352) |
 | Biogas digester | 4 | Rot waste into methane | IF bioreactor | Diesel's biofuels, Biomass | [#2356](https://github.com/cybersicilian/exilecraft/issues/2356) |
 | Stoneworks yard | 4 | Dress rubble into building stone in bulk | IF stonework factory | Masonry table, Create milling | [#2358](https://github.com/cybersicilian/exilecraft/issues/2358) |
@@ -178,7 +179,7 @@ Engineering). Ian then chose by card:
 | Fusion reactor and daylight breeder | 9 | Ignite and hold a plasma, with tritium bred by the local sun | Mekanism fusion, solar neutron activator | CelesTech star power, Oritech fission | [#2342](https://github.com/cybersicilian/exilecraft/issues/2342) |
 | Dissolving plant | 9 | Dissolve and recrystallise Moon ores into new metals | Mekanism dissolution and crystallizer | No ore multiplier | [#2343](https://github.com/cybersicilian/exilecraft/issues/2343) |
 | Teleporter pads | 9 | Send a body between two built pads, at a high power cost | Mekanism teleporter | Roads, trains, airships | [#2345](https://github.com/cybersicilian/exilecraft/issues/2345) |
-| Hydroponic Bay | 9 | Grow without soil, in vacuum | IF hydroponic bed, plant fertiliser | Soil farming | [#2348](https://github.com/cybersicilian/exilecraft/issues/2348) |
+| Hydroponic Bay | 9 | Grow without soil, in vacuum | IF hydroponic bed, plant fertiliser | Soil farming; the Acts 8-9 answer of the late food problem (#2359) | [#2348](https://github.com/cybersicilian/exilecraft/issues/2348) |
 | Reclaimer | 9 | Reclaim waste into fertiliser, soil and water | IF sewer, composter, sludge refiner | — | [#2349](https://github.com/cybersicilian/exilecraft/issues/2349) |
 | Cloning vat | 10 | Grow livestock or a critter from a genome | IF mob duplicator, via genomics | Breeding | [#2360](https://github.com/cybersicilian/exilecraft/issues/2360) |
 
@@ -189,6 +190,11 @@ Engineering). Ian then chose by card:
 - **Food through the suit:** IF's meat feeder and Mekanism's nutritional liquifier become one small station (not a
   multiblock), part of space rations (#926).
 
+**Upgrades are not cut** (Ian, 2026-12-05, after these cards: "implicit to all multiblocks I want you to go ahead and
+allow them to be upgraded, sort of like oritech's system"). Every multiblock, formed ones included, takes Oritech-style
+upgrades through its controller. See `docs/progression/design-calls-upgrades.md` (built by the multiblock-upgrades
+session). That reverses this page's first cut of IF's range, speed and efficiency addons and Mekanism's upgrades.
+
 **Cut** (no formed version):
 
 | Cut | Rule |
@@ -196,7 +202,7 @@ Engineering). Ian then chose by card:
 | Enchantment machines, essence, resourceful furnace | No XP (rule 8) |
 | Infinity tools, MekaSuit, Meka-Tool, jetpacks | No vanilla-style gear (rule 6); Tinkers, prefabs and implants own gear |
 | Wither builder | It would farm a progression boss |
-| Range, speed and efficiency addons; Mekanism factory tiers; upgrades | Stat tiers (rule 2): the formed frame is the tier |
+| Mekanism factory tiers | Stat tiers (rule 2): the formed frame is the tier |
 | Mycelial and pitiful generators, Mekanism's generators, boiler, turbine, induction matrix | One fuel table (rule 7); power is the power ladder's |
 | QIO, transporters, pipes, black hole controller | AE2, Create logistics |
 | Digital miner, Mekanism crushers, sawmill, smelter, combiner, infuser, electrolytic separator, chemical plants, SPS | Each job has an owner (rule 1), or the combiner makes ore (rule 5) |
