@@ -74,8 +74,8 @@ the next act, so "Opens with" is the previous act's boss drop. Each boss's summo
 | 6 | The Warden | Echo Age | Cinderite and the Orrery Gimbal (the Slag Regent's and the Gale Orrery's drops) | echo-bearing ores | 38 |
 | 7 | The Wither | Silicon Age | the Heart of the Deep (the Warden's drop) | Nether Star alloys, starsteel, nickel, certus, fluix, silicon, plastic; first infinite sources | 46 |
 | 8 | The Ender Dragon (Hardmode) | Void Age | the Nether Star (the Wither's drop) | End and asteroid ores, platinum | 55 |
-| 9 | Second wave | Orbital Age | the Dragon's fall: its breath, and the Seal Shard that starts the Second Starfall | space metals, prometheum | 65 |
-| 10 | The final act: the four Reaches and the Dark Realm | Starfire Age | the Loom, Walker and Abbot Cores (the three war engines' drops) | Tensium, Pyrrhium, Fulgurium, Prismium; Nullium | 75 |
+| 9 | Second wave, then the Selenarch | Orbital Age | the Dragon's fall: its breath, and the Seal Shard that starts the Second Starfall | space metals, prometheum | 65 |
+| 10 | The final act: the four Reaches and the Dark Realm | Starfire Age | the Lodestar (the Selenarch's drop, Act 9's own boss on the Moon; the three war engines' cores build the Stellar Cannon's frame, Ian 2026-12-05, [ages](../bosses/ages.md)) | Tensium, Pyrrhium, Fulgurium, Prismium; Nullium | 75 |
 
 **Each act has a signature technological challenge** (Ian, 2026-12-05: "Each act should have a signature technological
 challenge", and "Each act in the pacing should require a new type of challenge as well, not just 'get more

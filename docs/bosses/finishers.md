@@ -86,6 +86,7 @@ with their fight, from this table.
 | 21 The Echoes: the Chord | **Unison** | It sings the player's note with its own until the two cancel. | Its verb: the group stands together on the call, and the chord breaks. |
 | 21 The Echoes: the Voice | **Last Word** | It speaks the player's name, and the word lands. | Its verb: strike the first voice before it finishes speaking. |
 | 22 The Archon | **Counted Out** | He counts the player down; at zero the pods put them back to nothing. | Its verb: stand on the player's own mark (their put-back point) and the Count puts them back there instead. |
+| 26 The Selenarch | **Hoof-Pinned** | It rears over the player and brings a forehoof down on them, then grinds them into the regolith. Death: "was hoof-pinned by" | Its verb: any push that moves it (a blast, a recoil round, a piston, a heavy hit while it rears, since rearing is light) lifts the hoof and skids it off. |
 
 ### Side bosses
 

@@ -30,6 +30,7 @@ or adds a row in the same shape.
 | 9 | The Sapper Leviathan | **Last Heresy** | none | The order's last living engine, answering the Mossback's *First Heresy* |
 | 9 | The Crane Foreman | **Grasping Taskmaster** | none | Five arms, and it drives home whatever it chalks |
 | 9 | The Iron Harrier | **Stooping Terror** | none | A falconer's ornithopter that dives on what it is shown |
+| 9 *age* | The Selenarch | **Weightless Juggernaut** | none | A colossus that weighs little on the Moon, so it can be driven off the edge (2026-12-05) |
 | 9 *side* | The Concord Engine | **Threefold Colossus** | none | The three hangar engines coupled into one (to be re-planned for the new trio, #2074) |
 | 9 *side* | Vohr Ym Terat | **Harlequin of Charon's Court** (Ian) | none | Her title; the bar's name is the bare name |
 | 10 Reach | The Escapement | **Stolen Hour** | none | Locks time and keeps the moment |

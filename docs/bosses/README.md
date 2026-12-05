@@ -6,7 +6,8 @@ piece, fair from the player's side, no cheese, Resonance modes, box models, serv
 rules, four players scaled, planning only), and the section order. This README is the index and the cross-boss
 review: the ladder at a glance, the collisions found and who fixes them, the primitives worth building once, a build
 order, and every open question for Ian. Reviewed 2026-11-29, first planning pass. Every boss's bar epithet (the *Molten
-Tyrant*) is in [epithets.md](epithets.md).
+Tyrant*) is in [epithets.md](epithets.md). Each age's own boss (Ian, 2026-12-05: "Each age should have its own boss") is in
+[ages.md](ages.md).
 
 To play a fight in survival with any gear and skills, unable to die, and log how hard it was for balancing, see
 [trials.md](trials.md) (`/exile trial`).
@@ -43,6 +44,7 @@ Status: **built** = a fight exists in `mods/exile-frontier/.../boss/` (models on
 | 9 | The Sapper Leviathan | new (2026-12-03, replaces the Siege Loom by Ian's card) | Make it overreach: its ring-plates part only at full stretch, so draw its strike to the end of its reach | An armoured living worm, bronze rings over oxblood flesh, chained in its stall, 48 blocks | [13](13-sapper-leviathan.md) |
 | 9 | The Crane Foreman | new (2026-12-03, replaces the Cannon Walker) | Knot its booms: each head hunts whoever it chalked, so swap sides and make two strikes cross | A blued-black crane on four outriggers, five arms each a tool in its own enamel, one amber lamp, 12 blocks | [14](14-crane-foreman.md) |
 | 9 | The Iron Harrier | new (2026-12-03, replaces the Drill Abbot) | Make it stall: get a quarry above its stall line and it climbs until its wings lose the air | A barn-sized iron ornithopter on four sail-wings, 16 of wingspan | [15](15-iron-harrier.md) |
+| 9 *age* | The Selenarch | new (2026-12-05, Act 9's own boss by Ian's card; [#2290](https://github.com/cybersicilian/exilecraft/issues/2290)) | Drive it over the edge: push it while it is light (airborne or skidding) off the Shelf's Lip, and each fall breaks a plate | A colossal lunar ram, anorthosite plates and ringed impact-glass horns, 9 blocks at the shoulder | [26](26-selenarch.md) |
 | 9 *side* | The Concord Engine | to be re-planned for the new trio (Ian's card, 2026-12-03; #2074); plan and model are the old three's | Uncouple it: spring each coupling by its own engine's verb (stall the lance, drop the kingpin, misread the card) | The Walker, the Abbot and the Loom coupled, 12.3 blocks | [25](25-concord-engine.md) |
 | 10 Reach | The Escapement | new | Walk the stopped moment: move to safety while time is locked | Walking longcase clock, 9.9 blocks | [16](16-escapement.md) |
 | 10 Reach | The Crucible Wyrm | new | Ride it: board at a breach, break beads, get off before the dive | 44-block serpent of kiln-glass beads | [17](17-crucible-wyrm.md) |
@@ -78,6 +80,10 @@ Status: **built** = a fight exists in `mods/exile-frontier/.../boss/` (models on
 
 ### Checked and left alone
 
+- **The Selenarch (drive it over the edge)**, 2026-12-05, Act 9's own boss on the Moon. It is the only push or
+  ring-out verb on the ladder. Kaplan falls because his floor is cut, not pushed, and the Iron Harrier falls by its own
+  climb. It works no arena device (the five stay five). Its Dissonant phase is *Zenith*, since the Orrery's finisher is
+  *Apogee*.
 - **Ooze Regent (go inside) and Gleam Consort (cut your friend out).** Both put a player inside the gel. The Regent's
   dive is voluntary and ends in an expel; the Consort's is a forced hold that the group must break. The verbs are
   distinct.
