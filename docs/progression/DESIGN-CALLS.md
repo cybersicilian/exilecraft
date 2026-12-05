@@ -5402,6 +5402,17 @@ doings**; townsfolk breaks **walk out, come to blows and drink the stores**. Cal
 15. **Nobody walks out to nowhere (#1720).** With no linked bed and no rival's, they sulk. If the town they set out for
     is gone they turn back, and with no bed left they are taken in unhoused. Only a player can kill someone on that road.
 16. **The watch sees much, not all (#1720).** Each guard is 15% on an unseen fight or an hour of drinking, to 60%.
+17. **A season to answer (#1698).** A letter waits eight days; then silence is its last reply, always the declining
+    one, and it names its price like any other.
+18. **Only what happens once makes a tie (#1698).** Coming to a wedding, a funeral or a song held in their name warms
+    the host; a feast or a court day is company, so nobody is befriended by turning up every season.
+19. **Just and pious rivals never act in the dark (#1698).** They ask for a duel. Fighting it, won or lost, settles it;
+    declining is taken as a wrong, and the letter says so.
+20. **A rival moves in half the seasons, a nemesis in three of four, never the same way twice in a year (#1698).**
+21. **Declining a friend costs nothing (#1698).** A friend's ask or gift turned down leaves the tie as it was. A lord
+    the player is sworn to does mind a summons ignored.
+22. **No new deed kinds (#1698).** Every reply lands as a deed the director already had, so the world turn needs
+    nothing new to read them.
 
 ## The sky over the globe (2026-12-01)
 
