@@ -22,8 +22,8 @@ the pacing check counts verbs and families, not rows (#2371).
 | Act | Age | Boss | Signature (kind) | Rows | Rows/level | Open cells |
 |---|---|---|---|---|---|---|
 | 0 | Copper | (Landfall) | water wheel (siting) | 1,372 | 343 | 0 |
-| 1 | Brass | Tolling Ring | brass (combining) | 1,293 | 259 | magic (#736) |
-| 2 | Silver | Splinter Matriarch | steam engine (balancing) | 1,104 | 221 | fight gems (#1517), magic (#736) |
+| 1 | Brass | Tolling Ring | brass (combining) | 1,293 | 259 | magic: the Starglass gem item (#1528) |
+| 2 | Silver | Splinter Matriarch | steam engine (balancing) | 1,104 | 221 | fight gems (#1517), magic: the Shardglass gem item (#1528) |
 | 3 | Electric | Mossback Engine | overhead lines (transmission) | 1,080 | 154 | magic: brews by machine (#1082) |
 | 4 | Steel | Foundry Keeper | frogport (routing) | 879 | 110 | 0 |
 | 5 | Alloy | Regent, Orrery | timetable (coordination) | 756 | 94 | settle: towns by rail (#29) |
@@ -68,7 +68,7 @@ Each is one issue, already written. Act order, so the soft curve fills from the 
 
 | Act | Pillar | Cell | Issue |
 |---|---|---|---|
-| 1-2 | Magic | Wands and staves replace the test wand; scrolls and the Field tome cast from them | #736 |
+| 1-2 | Magic | Wands and staves replace the test wand (built 2026-12-05); left: the real Starglass and Shardglass gems | #736, #1528 |
 | 2 | Fight | Corundum's seven other colours as socket gems, one verb each | #1517 |
 | 3 | Magic | A brew repeated by machine: a recipe card in a Create basin | #1082 |
 | 5 | Settle | Two towns joined by rail share cargo and migrants | #29 |
