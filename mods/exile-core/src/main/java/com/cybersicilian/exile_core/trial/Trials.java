@@ -2,13 +2,12 @@ package com.cybersicilian.exile_core.trial;
 
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.body.ExileBody;
+import com.cybersicilian.exile_core.cue.Cue;
 import java.util.List;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
@@ -115,7 +114,7 @@ public final class Trials {
         }
         int n = averted(p) + 1;
         state(p).putInt("averted", n);
-        p.displayClientMessage(Component.literal("Death averted (" + n + ")").withStyle(ChatFormatting.GOLD), true);
+        Cue.no(p);   // death refused: the knock at their hands; the count shows on the trial screen (TrialView)
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
