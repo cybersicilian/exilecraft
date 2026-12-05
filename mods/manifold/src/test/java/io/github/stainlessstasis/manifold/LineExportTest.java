@@ -54,7 +54,7 @@ class LineExportTest {
 
     record Built(Container chest, Generator burner, Producer leaves) {}
 
-    private static Built build(FactoryNetwork n) {
+    static Built build(FactoryNetwork n) {
         GlobalPos miner = at(0, 0), smelter = at(9, 0), chestPos = at(10, 0);
         List<GlobalPos> belt = new ArrayList<>();
         for (int i = 1; i <= 8; i++) belt.add(at(i, 0));
@@ -87,7 +87,7 @@ class LineExportTest {
         }
     }
 
-    private static void run(FactoryNetwork n, long from, long to) {
+    static void run(FactoryNetwork n, long from, long to) {
         for (long tick = from; tick <= to; tick++) n.tickEngine(tick, pos -> false);
     }
 
