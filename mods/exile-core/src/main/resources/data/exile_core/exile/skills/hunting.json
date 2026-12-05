@@ -55,31 +55,41 @@
           "id": "spoor",
           "name": "Spoor",
           "text": "game leaves tracks you can follow on any ground",
-          "level": 5
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: game leaves tracks you can follow on any ground."
         },
         {
           "id": "blood_trail",
           "name": "Blood Trail",
           "text": "a wounded animal leaves a trail",
-          "level": 25
+          "level": 25,
+          "needs": "",
+          "how": "Works by itself: hurt animals within 32 blocks leave a blood trail only you can see."
         },
         {
           "id": "bedding_grounds",
           "name": "Bedding Grounds",
           "text": "see where a species sleeps, and when",
-          "level": 40
+          "level": 40,
+          "needs": "",
+          "how": "Works by itself: you see where a species sleeps, and when."
         },
         {
           "id": "quarry_sign",
           "name": "Quarry Sign",
           "text": "once you've found one print of a bestiary creature, its tracks show on your map",
-          "level": 65
+          "level": 65,
+          "needs": "a map",
+          "how": "Find a print of a bestiary creature and its tracks show on your map."
         },
         {
           "id": "legendary_game",
           "name": "Legendary Game",
           "text": "each biome's legendary animal leaves signs you can follow",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: each biome's legendary animal leaves signs you can follow."
         }
       ]
     },
@@ -91,31 +101,41 @@
           "id": "wind_sense",
           "name": "Wind Sense",
           "text": "see the wind; game downwind can't smell you",
-          "level": 5
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: you see the wind, and game downwind can't smell you."
         },
         {
           "id": "hide",
           "name": "Hide",
           "text": "a placed blind hides you from game",
-          "level": 25
+          "level": 25,
+          "needs": "a blind",
+          "how": "Place a blind and stand in it to be hidden from game."
         },
         {
           "id": "still_hunt",
           "name": "Still Hunt",
           "text": "standing still, you vanish from game",
-          "level": 40
+          "level": 40,
+          "needs": "",
+          "how": "Works by itself: after standing still for 2 seconds, animals can't see you."
         },
         {
           "id": "clean_kill",
           "name": "Clean Kill",
           "text": "a kill on an unaware animal is instant and spoils nothing",
-          "level": 65
+          "level": 65,
+          "needs": "",
+          "how": "Hit an unhurt animal that isn't after you and it dies at once."
         },
         {
           "id": "apex",
           "name": "Apex",
           "text": "predators take you for one of their own and never strike first",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: predators won't target you until you hurt one."
         }
       ]
     },
@@ -127,31 +147,41 @@
           "id": "field_dressing",
           "name": "Field Dressing",
           "text": "dress a kill on the spot for a better hide",
-          "level": 5
+          "level": 5,
+          "needs": "a knife",
+          "how": "Dress a kill on the spot for a better hide."
         },
         {
           "id": "mount",
           "name": "Mount",
           "text": "dress any game animal for the drop its trophy needs at the carpentry bench",
-          "level": 25
+          "level": 25,
+          "needs": "a knife and a carpentry bench",
+          "how": "Dress any game animal for the drop its trophy needs at the carpentry bench."
         },
         {
           "id": "trophy_score",
           "name": "Trophy Score",
           "text": "the Ledger scores each trophy, and the mount shows it",
-          "level": 40
+          "level": 40,
+          "needs": "",
+          "how": "Works by itself: the Ledger scores each trophy, and the mount shows it."
         },
         {
           "id": "hunting_lodge",
           "name": "Hunting Lodge",
           "text": "a room of mounted trophies is a room type for the home score",
-          "level": 65
+          "level": 65,
+          "needs": "mounted trophies",
+          "how": "Mount trophies in a room to make it a hunting lodge for the home score."
         },
         {
           "id": "bounty",
           "name": "Bounty",
           "text": "townsfolk post bounties on dangerous animals near town, and pay you for them",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: townsfolk post bounties on dangerous animals near town, and pay you for them."
         }
       ]
     }

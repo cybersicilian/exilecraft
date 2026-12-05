@@ -45,31 +45,41 @@
           "id": "doff",
           "name": "Doff",
           "text": "take your hat off in front of a boss and it stops to look",
-          "level": 5
+          "level": 5,
+          "needs": "a hat",
+          "how": "Take your hat off in front of a boss and it stops to look."
         },
         {
           "id": "thinking_cap",
           "name": "Thinking Cap",
           "text": "in a hat you've never crafted in, your first craft of the day spares one ingredient",
-          "level": 25
+          "level": 25,
+          "needs": "a hat you have never crafted in",
+          "how": "Craft the first item of the day in a new hat and it spares one ingredient."
         },
         {
           "id": "boomerang_brim",
           "name": "Boomerang Brim",
           "text": "throw your hat and it comes back",
-          "level": 40
+          "level": 40,
+          "needs": "a hat",
+          "how": "Throw your hat and it comes back."
         },
         {
           "id": "hats_off",
           "name": "Hats Off",
           "text": "townsfolk wearing hats you gave them like you more",
-          "level": 65
+          "level": 65,
+          "needs": "",
+          "how": "Works by itself: townsfolk wearing hats you gave them like you more."
         },
         {
           "id": "mad_hatter",
           "name": "Mad Hatter",
           "text": "once a day, pull any hat you've worn out of thin air, and a small surprise with it",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Once a day, pull any hat you have worn out of thin air, with a small surprise."
         }
       ]
     }

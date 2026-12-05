@@ -49,31 +49,41 @@
           "id": "bushwhack",
           "name": "Bushwhack",
           "text": "while lost, brush, shallow water and snow don't slow you",
-          "level": 5
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: while lost, brush, shallow water and snow don't slow you."
         },
         {
           "id": "asking_for_directions",
           "name": "Asking for Directions",
           "text": "any townsfolk points you to your nearest town",
-          "level": 25
+          "level": 25,
+          "needs": "",
+          "how": "Talk to any townsperson to learn the way to your nearest town."
         },
         {
           "id": "lucky_find",
           "name": "Lucky Find",
           "text": "a chest you find while lost is never empty",
-          "level": 40
+          "level": 40,
+          "needs": "",
+          "how": "Works by itself: a chest you find while lost is never empty."
         },
         {
           "id": "feral",
           "name": "Feral",
           "text": "after a day lost, wild animals treat you as one of their own",
-          "level": 65
+          "level": 65,
+          "needs": "",
+          "how": "Works by itself: after a day lost, wild animals treat you as one of their own."
         },
         {
           "id": "trail_gone_cold",
           "name": "Trail Gone Cold",
           "text": "whatever hunts you loses your trail at every river you cross",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: whatever hunts you loses your trail at every river you cross."
         }
       ]
     }

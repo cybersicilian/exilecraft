@@ -52,31 +52,41 @@
           "id": "told_you_so",
           "name": "Told You So",
           "text": "when a foe you called out hits an ally, you both gain adrenaline",
-          "level": 5
+          "level": 5,
+          "needs": "an ally",
+          "how": "Call out a foe; when it hits an ally, you both gain adrenaline."
         },
         {
           "id": "hype",
           "name": "Hype",
           "text": "cheer and allies within 8 blocks gain adrenaline",
-          "level": 25
+          "level": 25,
+          "needs": "allies nearby",
+          "how": "Cheer; allies within 8 blocks gain adrenaline."
         },
         {
           "id": "scouting_report",
           "name": "Scouting Report",
           "text": "watch a foe for three seconds and everyone sees its weak limb",
-          "level": 40
+          "level": 40,
+          "needs": "a foe",
+          "how": "Watch a foe for three seconds; everyone sees its weak limb."
         },
         {
           "id": "read_the_play",
           "name": "Read the Play",
           "text": "you and your allies see where a foe is about to strike",
-          "level": 65
+          "level": 65,
+          "needs": "allies and a foe",
+          "how": "Works by itself: you and your allies see where a foe is about to strike."
         },
         {
           "id": "championship_season",
           "name": "Championship Season",
           "text": "while you coach, allies within 16 blocks never lose a charge or combo to a hit",
-          "level": 90
+          "level": 90,
+          "needs": "allies nearby",
+          "how": "Works by itself: while you coach, allies within 16 blocks never lose a charge or combo to a hit."
         }
       ]
     }

@@ -44,31 +44,41 @@
           "id": "hear_it_tick",
           "name": "Hear It Tick",
           "text": "you hear a hot spot before you reach it",
-          "level": 5
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: you hear a hot spot before you reach it."
         },
         {
           "id": "glow",
           "name": "Glow",
           "text": "you light the dark while you carry a dose",
-          "level": 25
+          "level": 25,
+          "needs": "",
+          "how": "Works by itself: you light the dark while you carry a dose."
         },
         {
           "id": "wash_it_off",
           "name": "Wash It Off",
           "text": "water takes the dose off your skin",
-          "level": 40
+          "level": 40,
+          "needs": "water",
+          "how": "Stand in water to wash the dose off your skin."
         },
         {
           "id": "take_their_dose",
           "name": "Take Their Dose",
           "text": "use an empty hand on an irradiated ally to take half of it",
-          "level": 65
+          "level": 65,
+          "needs": "an empty hand",
+          "how": "Right-click an irradiated ally with an empty hand to take half their dose."
         },
         {
           "id": "hot_touch",
           "name": "Hot Touch",
           "text": "while you carry a dose, your hits give some of it",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: while you carry a dose, your hits give some of it."
         }
       ]
     }

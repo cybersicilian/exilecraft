@@ -52,31 +52,41 @@
           "id": "steady_brush",
           "name": "Steady Brush",
           "text": "a brush never breaks a find",
-          "level": 5
+          "level": 5,
+          "needs": "a brush",
+          "how": "Works by itself: a brush never breaks a find."
         },
         {
           "id": "clay_nose",
           "name": "Clay Nose",
           "text": "clay beds and dig sites glint within 16 blocks",
-          "level": 25
+          "level": 25,
+          "needs": "",
+          "how": "Works by itself: clay beds and dig sites glint within 16 blocks."
         },
         {
           "id": "backfill",
           "name": "Backfill",
           "text": "one swing refills a hole you dug",
-          "level": 40
+          "level": 40,
+          "needs": "a shovel",
+          "how": "Hit the hole you dug and one swing refills it."
         },
         {
           "id": "mole",
           "name": "Mole",
           "text": "dig through dirt and sand at a sprint without stopping",
-          "level": 65
+          "level": 65,
+          "needs": "a shovel",
+          "how": "Sprint while digging dirt and sand without stopping."
         },
         {
           "id": "sinkhole",
           "name": "Sinkhole",
           "text": "stamp three times and the ground under a foe gives way, dropping it two blocks down",
-          "level": 90
+          "level": 90,
+          "needs": "a shovel",
+          "how": "Stamp three times and the ground under a foe gives way."
         }
       ]
     }

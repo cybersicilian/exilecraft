@@ -81,43 +81,57 @@
           "id": "prickle",
           "name": "Prickle",
           "text": "your skin prickles when a spell is cast within 16 blocks, and you know which way",
-          "level": 5
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: your skin prickles when a spell is cast within 16 blocks, and you feel which way."
         },
         {
           "id": "fine_print",
           "name": "Fine Print",
           "text": "you see what a brew, scroll or enchantment does, and its catch, before you use it",
-          "level": 10
+          "level": 10,
+          "needs": "a brew, scroll or enchanted item",
+          "how": "Look at a brew, scroll or enchanted item to read what it does and its catch."
         },
         {
           "id": "backlash",
           "name": "Backlash",
           "text": "a spell that hurts you hurts its caster a quarter as much",
-          "level": 15
+          "level": 15,
+          "needs": "",
+          "how": "Works by itself: a spell that hurts you hurts its caster a quarter as much."
         },
         {
           "id": "shed",
           "name": "Shed",
           "text": "sneak a moment on bare ground and one bad effect on you drains into it, once a minute",
-          "level": 25
+          "level": 25,
+          "needs": "bare ground",
+          "how": "Crouch on bare ground; one bad effect drains into it, once a minute."
         },
         {
           "id": "unbind",
           "name": "Unbind",
           "text": "your spells strip one good effect from what they hit",
-          "level": 40
+          "level": 40,
+          "needs": "a spell",
+          "how": "Hit a foe with a spell; it strips one good effect from them."
         },
         {
           "id": "counterspell",
           "name": "Counterspell",
           "text": "strike a caster while it readies a spell and the spell fizzles",
-          "level": 65
+          "level": 65,
+          "needs": "",
+          "how": "Strike a caster while it readies a spell and the spell fizzles."
         },
         {
           "id": "steal_blessing",
           "name": "Steal Blessing",
           "text": "the effect your spell strips becomes yours, for up to 30 seconds",
-          "level": 90
+          "level": 90,
+          "needs": "a spell",
+          "how": "Hit a foe with a spell; the good effect it strips becomes yours for up to 30 seconds."
         }
       ]
     }

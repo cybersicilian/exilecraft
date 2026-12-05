@@ -44,31 +44,41 @@
           "id": "wash_off",
           "name": "Wash Off",
           "text": "water clears acid from you at once",
-          "level": 5
+          "level": 5,
+          "needs": "water",
+          "how": "Stand in or pour water on yourself to clear acid at once."
         },
         {
           "id": "splash_back",
           "name": "Splash Back",
           "text": "acid you take spatters the foe beside you",
-          "level": 25
+          "level": 25,
+          "needs": "",
+          "how": "Works by itself: acid you take spatters the foe beside you."
         },
         {
           "id": "etch",
           "name": "Etch",
           "text": "a vial of acid opens a lock",
-          "level": 40
+          "level": 40,
+          "needs": "a vial of acid",
+          "how": "Use a vial of acid on a lock to open it."
         },
         {
           "id": "good_catch",
           "name": "Good Catch",
           "text": "catch a thrown vial in an empty hand",
-          "level": 65
+          "level": 65,
+          "needs": "an empty hand",
+          "how": "Catch a thrown vial with an empty hand."
         },
         {
           "id": "pitted",
           "name": "Pitted",
           "text": "your hits eat a foe's armour after acid has touched you",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: after acid has touched you, your hits eat a foe's armour."
         }
       ]
     }

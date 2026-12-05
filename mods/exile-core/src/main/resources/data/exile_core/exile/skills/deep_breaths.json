@@ -44,31 +44,41 @@
           "id": "wet_rag",
           "name": "Wet Rag",
           "text": "a cloth held to your mouth keeps dust out",
-          "level": 5
+          "level": 5,
+          "needs": "a cloth",
+          "how": "Hold a cloth to your mouth to keep dust out."
         },
         {
           "id": "smoke_sight",
           "name": "Smoke Sight",
           "text": "you see through smoke",
-          "level": 25
+          "level": 25,
+          "needs": "",
+          "how": "Works by itself: you see through smoke."
         },
         {
           "id": "fan_it_out",
           "name": "Fan It Out",
           "text": "swing to blow smoke or gas out of the way",
-          "level": 40
+          "level": 40,
+          "needs": "",
+          "how": "Swing at smoke or gas to blow it out of the way."
         },
         {
           "id": "share_a_breath",
           "name": "Share a Breath",
           "text": "use an empty hand on a choking ally to clear their lungs",
-          "level": 65
+          "level": 65,
+          "needs": "an empty hand",
+          "how": "Use an empty hand on a choking ally to clear their lungs."
         },
         {
           "id": "blow_it_back",
           "name": "Blow It Back",
           "text": "breathe a cloud you stand in at a foe",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Breathe out in a cloud you stand in and it goes at a foe."
         }
       ]
     }

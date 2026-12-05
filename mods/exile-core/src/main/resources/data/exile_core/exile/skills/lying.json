@@ -50,31 +50,41 @@
           "id": "wasn_t_me",
           "name": "Wasn't Me",
           "text": "blame a nearby mob for a broken window or a missing item",
-          "level": 5
+          "level": 5,
+          "needs": "",
+          "how": "Blame a nearby mob for a broken window or missing item when asked."
         },
         {
           "id": "tall_tale",
           "name": "Tall Tale",
           "text": "a townsperson you spin a story to spreads it, and the guards go looking in the wrong place",
-          "level": 25
+          "level": 25,
+          "needs": "",
+          "how": "Tell a townsperson a story and they spread it while the guards look in the wrong place."
         },
         {
           "id": "lost_my_way",
           "name": "Lost My Way",
           "text": "a guard who finds you trespassing walks you out instead of in",
-          "level": 40
+          "level": 40,
+          "needs": "",
+          "how": "Works by itself: a guard who finds you trespassing walks you out instead of in."
         },
         {
           "id": "seeds_of_doubt",
           "name": "Seeds of Doubt",
           "text": "each witness's report counts for less",
-          "level": 65
+          "level": 65,
+          "needs": "",
+          "how": "Works by itself: each witness's report counts for less."
         },
         {
           "id": "word_of_honour",
           "name": "Word of Honour",
           "text": "before a hall's court, your word outweighs one witness",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: before a hall's court, your word outweighs one witness."
         }
       ]
     }

@@ -45,31 +45,41 @@
           "id": "headstone",
           "name": "Headstone",
           "text": "carve a message on a friend's grave",
-          "level": 5
+          "level": 5,
+          "needs": "a headstone and a chisel",
+          "how": "Carve a message on a friend's grave."
         },
         {
           "id": "grave_robber",
           "name": "Grave Robber",
           "text": "an old grave in a structure gives up its goods",
-          "level": 25
+          "level": 25,
+          "needs": "",
+          "how": "Open an old grave in a structure to get its goods."
         },
         {
           "id": "ghost_whisper",
           "name": "Ghost Whisper",
           "text": "hear the last thing that hit the dead friend, and which way it went",
-          "level": 40
+          "level": 40,
+          "needs": "",
+          "how": "Visit a dead friend's grave to hear the last thing that hit them, and which way it went."
         },
         {
           "id": "wake",
           "name": "Wake",
           "text": "a wake for a fallen friend at your home, with drink, gives everyone there a short buff",
-          "level": 65
+          "level": 65,
+          "needs": "drink",
+          "how": "Hold a wake for a fallen friend at your home, with drink, for a short buff for everyone there."
         },
         {
           "id": "rest_in_peace",
           "name": "Rest in Peace",
           "text": "a friend whose grave you tended respawns with their table effects intact",
-          "level": 90
+          "level": 90,
+          "needs": "a tended grave",
+          "how": "Works by itself: a friend whose grave you tended respawns with their table effects intact."
         }
       ]
     }

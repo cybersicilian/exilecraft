@@ -207,6 +207,8 @@ public final class ExileCore {
         com.cybersicilian.exile_core.event.MobLevels.init(game);
         com.cybersicilian.exile_core.skills.PerkUses.init();
         com.cybersicilian.exile_core.skills.WarriorPerks.init();   // Warrior perks by weapon kind (#98)
+        com.cybersicilian.exile_core.skills.SentinelPerks.init();   // Sentinel perks: shield, plate, guarding (#98)
+        com.cybersicilian.exile_core.skills.MiningPerks.init();   // Mining hand perks: stairs, cut stone, tap test (#98)
         game.addListener((AddReloadListenerEvent e) -> {
             e.addListener(SkillXpTable.INSTANCE);
             e.addListener(com.cybersicilian.exile_core.data.ActXpTable.INSTANCE);

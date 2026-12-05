@@ -50,31 +50,41 @@
           "id": "know_a_guy",
           "name": "Know a Guy",
           "text": "in a town with no fence, the tavern keeper points you to the nearest",
-          "level": 5
+          "level": 5,
+          "needs": "a tavern keeper",
+          "how": "Talk to a tavern keeper in a town with no fence; they point you to the nearest."
         },
         {
           "id": "far_from_home",
           "name": "Far from Home",
           "text": "marked goods sell for more the farther from where they were taken",
-          "level": 25
+          "level": 25,
+          "needs": "marked goods",
+          "how": "Works by itself: marked goods sell for more the farther from where they were taken."
         },
         {
           "id": "no_questions",
           "name": "No Questions",
           "text": "fences buy stolen artifacts and boss trophies",
-          "level": 40
+          "level": 40,
+          "needs": "a fence",
+          "how": "Sell stolen artifacts and boss trophies to a fence."
         },
         {
           "id": "back_room",
           "name": "Back Room",
           "text": "a fence hides you in its back room; guards hunting you walk past",
-          "level": 65
+          "level": 65,
+          "needs": "a fence",
+          "how": "Ask a fence to hide you in its back room; guards hunting you walk past."
         },
         {
           "id": "made",
           "name": "Made",
           "text": "every fence in a realm gives you its best price and first look at its stock",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: every fence in a realm gives you its best price and first look at its stock."
         }
       ]
     }

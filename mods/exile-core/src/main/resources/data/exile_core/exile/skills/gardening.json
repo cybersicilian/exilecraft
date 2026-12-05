@@ -45,31 +45,41 @@
           "id": "deadhead",
           "name": "Deadhead",
           "text": "clip a spent flower and it blooms again sooner",
-          "level": 5
+          "level": 5,
+          "needs": "shears",
+          "how": "Clip a spent flower with shears and it blooms again sooner."
         },
         {
           "id": "trellis",
           "name": "Trellis",
           "text": "climbing flowers you plant grow up walls and fences",
-          "level": 25
+          "level": 25,
+          "needs": "climbing flower seeds",
+          "how": "Plant a climbing flower beside a wall or fence and it grows up it."
         },
         {
           "id": "cutting",
           "name": "Cutting",
           "text": "take a cutting from any flower or bush and plant it elsewhere",
-          "level": 40
+          "level": 40,
+          "needs": "shears",
+          "how": "Clip a flower or bush with shears to take a cutting you can plant elsewhere."
         },
         {
           "id": "hedge_maze",
           "name": "Hedge Maze",
           "text": "mobs that wander into a maze you planted lose their way",
-          "level": 65
+          "level": 65,
+          "needs": "shrubs",
+          "how": "Works by itself: mobs that wander into a hedge maze you planted lose their way."
         },
         {
           "id": "evergreen",
           "name": "Evergreen",
           "text": "a garden you keep stays in bloom through winter",
-          "level": 90
+          "level": 90,
+          "needs": "a garden",
+          "how": "Works by itself: a garden you keep stays in bloom through winter."
         }
       ]
     }

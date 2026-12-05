@@ -45,31 +45,41 @@
           "id": "quiet_gate",
           "name": "Quiet Gate",
           "text": "a pen gate you open and shut makes no sound",
-          "level": 5
+          "level": 5,
+          "needs": "a pen gate",
+          "how": "Open and shut a pen gate quietly."
         },
         {
           "id": "hush",
           "name": "Hush",
           "text": "an animal on your lead makes no noise",
-          "level": 25
+          "level": 25,
+          "needs": "an animal on a lead",
+          "how": "Works by itself: an animal on your lead makes no noise."
         },
         {
           "id": "hide_in_the_herd",
           "name": "Hide in the Herd",
           "text": "crouched among animals, you're unseen",
-          "level": 40
+          "level": 40,
+          "needs": "animals around you",
+          "how": "Crouch among animals to go unseen."
         },
         {
           "id": "horse_thief",
           "name": "Horse Thief",
           "text": "pull a raider off its horse and ride away on it",
-          "level": 65
+          "level": 65,
+          "needs": "a raider on a horse",
+          "how": "Pull a raider off its horse and ride away on it."
         },
         {
           "id": "long_rope",
           "name": "Long Rope",
           "text": "lead five animals at once",
-          "level": 90
+          "level": 90,
+          "needs": "leads",
+          "how": "Lead five animals at once."
         }
       ]
     }

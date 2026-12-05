@@ -53,31 +53,41 @@
           "id": "commissary",
           "name": "Commissary",
           "text": "buy food and a pillow from the jailer",
-          "level": 5
+          "level": 5,
+          "needs": "coins",
+          "how": "While serving a sentence, talk to the jailer to buy food."
         },
         {
           "id": "cellmate",
           "name": "Cellmate",
           "text": "the prisoner in the next cell tells you a rumour",
-          "level": 25
+          "level": 25,
+          "needs": "",
+          "how": "Talk to the prisoner in the next cell for a rumour."
         },
         {
           "id": "yard_rules",
           "name": "Yard Rules",
           "text": "fellow prisoners side with you in a fight",
-          "level": 40
+          "level": 40,
+          "needs": "",
+          "how": "Works by itself: fellow prisoners side with you in a fight."
         },
         {
           "id": "file_in_a_cake",
           "name": "File in a Cake",
           "text": "a groupmate can bake you a way out",
-          "level": 65
+          "level": 65,
+          "needs": "a groupmate and a kitchen",
+          "how": "A groupmate bakes you a cake with a file hidden in it."
         },
         {
           "id": "connections",
           "name": "Connections",
           "text": "on release, the underworld has work for you: a fence's job on the board",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: on release, a fence's job appears on the board."
         }
       ]
     }

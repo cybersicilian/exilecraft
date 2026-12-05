@@ -45,31 +45,41 @@
           "id": "one_pull",
           "name": "One Pull",
           "text": "form a pot on the wheel in a single pass",
-          "level": 5
+          "level": 5,
+          "needs": "a potter's wheel and clay",
+          "how": "Form a pot on the wheel in a single pass."
         },
         {
           "id": "kintsugi",
           "name": "Kintsugi",
           "text": "mend a broken decorated pot with gold, and it's worth more mended",
-          "level": 25
+          "level": 25,
+          "needs": "gold and a broken decorated pot",
+          "how": "Mend a broken decorated pot with gold; it's worth more mended."
         },
         {
           "id": "cool_pot",
           "name": "Cool Pot",
           "text": "a clay pot of water cools the room it stands in a little",
-          "level": 40
+          "level": 40,
+          "needs": "a clay pot of water",
+          "how": "Set a clay pot of water down to cool the room a little."
         },
         {
           "id": "sherd_reader",
           "name": "Sherd Reader",
           "text": "read a pottery sherd to learn where the rest of its pot lies buried",
-          "level": 65
+          "level": 65,
+          "needs": "a pottery sherd",
+          "how": "Read a pottery sherd to learn where the rest of its pot lies buried."
         },
         {
           "id": "terracotta_guard",
           "name": "Terracotta Guard",
           "text": "a life-size figure you fire stands watch and draws a raid's first blow",
-          "level": 90
+          "level": 90,
+          "needs": "a life-size fired figure",
+          "how": "Fire a life-size figure; it stands watch and takes a raid's first blow."
         }
       ]
     }

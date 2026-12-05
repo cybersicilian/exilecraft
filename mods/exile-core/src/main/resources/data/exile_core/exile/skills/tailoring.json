@@ -62,31 +62,41 @@
           "id": "patterns",
           "name": "Patterns",
           "text": "patterned cloth that counts as a new decor style",
-          "level": 5
+          "level": 5,
+          "needs": "a loom",
+          "how": "Weave patterned cloth; it counts as a new decor style."
         },
         {
           "id": "upholstery",
           "name": "Upholstery",
           "text": "restyle furniture without rebuilding it",
-          "level": 25
+          "level": 25,
+          "needs": "furniture and cloth",
+          "how": "Use cloth on furniture to restyle it without rebuilding."
         },
         {
           "id": "tapestry",
           "name": "Tapestry",
           "text": "decor counts as one more variety category",
-          "level": 40
+          "level": 40,
+          "needs": "",
+          "how": "Works by itself: your decor counts as one more variety category."
         },
         {
           "id": "dye_vats",
           "name": "Dye Vats",
           "text": "dye blocks and cloth in place, in the world",
-          "level": 65
+          "level": 65,
+          "needs": "a dye vat and dye",
+          "how": "Dye blocks and cloth in place, in the world."
         },
         {
           "id": "resonant_weave",
           "name": "Resonant Weave",
           "text": "cloth woven with Resonium thread holds a rune or a coating",
-          "level": 90
+          "level": 90,
+          "needs": "a loom and thread",
+          "how": "Weave cloth with the special thread to hold a rune or a coating."
         }
       ]
     },
@@ -98,31 +108,41 @@
           "id": "tanning_pits",
           "name": "Tanning Pits",
           "text": "tan hides with bark tannin into leather grades",
-          "level": 5
+          "level": 5,
+          "needs": "a tanning pit, hides and bark",
+          "how": "Soak hides with bark in a tanning pit to make leather grades."
         },
         {
           "id": "tooling",
           "name": "Tooling",
           "text": "stamp leather with patterns that count as decor",
-          "level": 25
+          "level": 25,
+          "needs": "leather and a stamp",
+          "how": "Stamp leather with patterns; they count as decor."
         },
         {
           "id": "quivers",
           "name": "Quivers",
           "text": "a quiver that sorts arrows by type, so you switch without a menu",
-          "level": 40
+          "level": 40,
+          "needs": "an ammo slot (always worn)",
+          "how": "Works by itself: it opens one more ammo slot for arrows, rockets and bullets."
         },
         {
           "id": "saddler",
           "name": "Saddler",
           "text": "saddles, packs and harness for mounts and pack animals",
-          "level": 65
+          "level": 65,
+          "needs": "leather and a workbench",
+          "how": "Craft saddles, packs and harness for mounts and pack animals."
         },
         {
           "id": "hidebound",
           "name": "Hidebound",
           "text": "leather tooled from a studied beast's hide carries one of that beast's traits",
-          "level": 90
+          "level": 90,
+          "needs": "leather and a studied beast's hide",
+          "how": "Tool leather from a studied beast's hide; it carries one of that beast's traits."
         }
       ]
     },
@@ -134,13 +154,17 @@
           "id": "bedroll",
           "name": "Bedroll",
           "text": "sleep in the field and wake where you lay",
-          "level": 5
+          "level": 5,
+          "needs": "a bedroll",
+          "how": "Use the bedroll to sleep in the field and wake where you lay."
         },
         {
           "id": "tents",
           "name": "Tents",
           "text": "a pitched tent counts as a small room for the home multiplier",
-          "level": 25
+          "level": 25,
+          "needs": "a tent",
+          "how": "Pitch a tent; it counts as a small room for the home multiplier."
         },
         {
           "id": "pouches",
@@ -149,13 +173,17 @@
           "level": 40,
           "grants": {
             "inventory.rows": 1
-          }
+          },
+          "needs": "",
+          "how": "Works by itself: it adds a row of nine slots to your pack and an extra ammo slot."
         },
         {
           "id": "glider",
           "name": "Glider",
           "text": "the paraglider rides the wind's gusts",
-          "level": 65
+          "level": 65,
+          "needs": "a paraglider",
+          "how": "Glide on a paraglider; the weather's wind carries you along with it."
         },
         {
           "id": "expedition_kit",
@@ -164,7 +192,9 @@
           "level": 90,
           "grants": {
             "inventory.rows": 1
-          }
+          },
+          "needs": "",
+          "how": "Works by itself: it adds a third row of nine slots to your pack."
         }
       ]
     }

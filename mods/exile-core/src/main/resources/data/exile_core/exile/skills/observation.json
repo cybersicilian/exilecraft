@@ -43,31 +43,41 @@
           "id": "field_notes",
           "name": "Field Notes",
           "text": "a first look at a creature writes where you saw it into its Bestiary page",
-          "level": 5
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: your first look at a creature writes where you saw it into its Bestiary page."
         },
         {
           "id": "tells",
           "name": "Tells",
           "text": "a creature about to strike at you shows a red mark on the panel",
-          "level": 25
+          "level": 25,
+          "needs": "",
+          "how": "Works by itself: a creature about to strike at you shows a red mark on the panel."
         },
         {
           "id": "weak_spot",
           "name": "Weak Spot",
           "text": "the panel names the part of a creature that breaks first",
-          "level": 40
+          "level": 40,
+          "needs": "",
+          "how": "Works by itself: the panel names the part of a creature that breaks first."
         },
         {
           "id": "appraiser",
           "name": "Appraiser",
           "text": "the panel shows what an item on display or in a frame would fetch in coin",
-          "level": 65
+          "level": 65,
+          "needs": "",
+          "how": "Works by itself: the panel shows what an item on display or in a frame would fetch in coin."
         },
         {
           "id": "long_look",
           "name": "Long Look",
           "text": "the look-at panel reaches twice as far",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: the look-at panel reaches twice as far."
         }
       ]
     }

@@ -51,31 +51,41 @@
           "id": "description",
           "name": "Description",
           "text": "you know a named foe on sight in a crowd or warband",
-          "level": 5
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: you know a named foe on sight in a crowd or warband."
         },
         {
           "id": "manacles",
           "name": "Manacles",
           "text": "smithed cuffs hold a bound foe; it can't slip away",
-          "level": 25
+          "level": 25,
+          "needs": "smithed cuffs",
+          "how": "Use smithed cuffs on a bound foe; it cannot slip away."
         },
         {
           "id": "stakeout",
           "name": "Stakeout",
           "text": "wait by a camp's road at dusk and its captain rides out",
-          "level": 40
+          "level": 40,
+          "needs": "a camp's road",
+          "how": "Wait by a camp's road at dusk; its captain rides out."
         },
         {
           "id": "no_escape",
           "name": "No Escape",
           "text": "a named foe you've hit can't flee the fight",
-          "level": 65
+          "level": 65,
+          "needs": "",
+          "how": "Hit a named raid leader; for a minute it cannot escape when the raid ends."
         },
         {
           "id": "retainer",
           "name": "Retainer",
           "text": "a town whose bounties you've cleared pays you weekly to keep its roads",
-          "level": 90
+          "level": 90,
+          "needs": "a town whose bounties you cleared",
+          "how": "Works by itself: a town whose bounties you've cleared pays you weekly to keep its roads."
         }
       ]
     }

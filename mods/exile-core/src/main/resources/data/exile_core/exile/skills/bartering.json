@@ -52,31 +52,41 @@
           "id": "shiny",
           "name": "Shiny",
           "text": "drop a gold nugget and piglins gather round it",
-          "level": 5
+          "level": 5,
+          "needs": "a gold nugget",
+          "how": "Drop a gold nugget and piglins gather round it."
         },
         {
           "id": "bulk_deal",
           "name": "Bulk Deal",
           "text": "trade a stack of gold at once",
-          "level": 25
+          "level": 25,
+          "needs": "a stack of gold",
+          "how": "Offer a stack of gold to a piglin to trade it all at once."
         },
         {
           "id": "hoglin_calm",
           "name": "Hoglin Calm",
           "text": "piglins you've traded with keep their hoglins off you",
-          "level": 40
+          "level": 40,
+          "needs": "",
+          "how": "Works by itself: piglins you have traded with keep their hoglins off you."
         },
         {
           "id": "brute_respect",
           "name": "Brute Respect",
           "text": "piglin brutes let you pass if you've traded with their bastion",
-          "level": 65
+          "level": 65,
+          "needs": "",
+          "how": "Works by itself: piglin brutes let you pass once you have traded with their bastion."
         },
         {
           "id": "gold_standard",
           "name": "Gold Standard",
           "text": "piglins take coins as well as gold",
-          "level": 90
+          "level": 90,
+          "needs": "a coin",
+          "how": "Offer a coin to a piglin as you would gold."
         }
       ]
     }

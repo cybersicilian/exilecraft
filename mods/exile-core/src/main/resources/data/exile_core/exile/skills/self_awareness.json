@@ -43,31 +43,41 @@
           "id": "gut_feeling",
           "name": "Gut Feeling",
           "text": "the calories bar pulses a minute before it runs low",
-          "level": 5
+          "level": 5,
+          "needs": "",
+          "how": "Works by itself: the calories bar pulses a minute before it runs low."
         },
         {
           "id": "pins_and_needles",
           "name": "Pins and Needles",
           "text": "a status effect's badge flickers a few seconds before it ends",
-          "level": 25
+          "level": 25,
+          "needs": "",
+          "how": "Works by itself: a status effect's badge flickers a few seconds before it ends."
         },
         {
           "id": "steady_breathing",
           "name": "Steady Breathing",
           "text": "stamina starts coming back half a second sooner",
-          "level": 40
+          "level": 40,
+          "needs": "",
+          "how": "Works by itself: stamina starts coming back half a second sooner."
         },
         {
           "id": "body_clock",
           "name": "Body Clock",
           "text": "the crown's diamond tints with the time of day",
-          "level": 65
+          "level": 65,
+          "needs": "",
+          "how": "Works by itself: the crown's diamond tints with the time of day."
         },
         {
           "id": "last_reserves",
           "name": "Last Reserves",
           "text": "once a day, when your stamina runs dry, a quarter of it comes back",
-          "level": 90
+          "level": 90,
+          "needs": "",
+          "how": "Works by itself: once a day, when stamina runs dry, a quarter of it comes back."
         }
       ]
     }

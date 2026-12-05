@@ -57,31 +57,41 @@
           "id": "in_character",
           "name": "In Character",
           "text": "crouch and the head makes its mob's sound",
-          "level": 5
+          "level": 5,
+          "needs": "a mob head worn",
+          "how": "Crouch while wearing a mob's head to make its sound."
         },
         {
           "id": "siren_call",
           "name": "Siren Call",
           "text": "call the head's mobs to a spot you look at",
-          "level": 25
+          "level": 25,
+          "needs": "a mob head worn",
+          "how": "Look at a spot and call the head's mobs to it."
         },
         {
           "id": "turncoat",
           "name": "Turncoat",
           "text": "your first strike from disguise is blamed on the nearest mob, and they turn on each other",
-          "level": 40
+          "level": 40,
+          "needs": "a mob head worn",
+          "how": "Strike from disguise; the blow is blamed on the nearest mob and they turn on each other."
         },
         {
           "id": "costume_change",
           "name": "Costume Change",
           "text": "swap heads mid-fight",
-          "level": 65
+          "level": 65,
+          "needs": "two mob heads",
+          "how": "Swap heads mid-fight."
         },
         {
           "id": "identity_crisis",
           "name": "Identity Crisis",
           "text": "a mob that sees through you stands confused for five seconds",
-          "level": 90
+          "level": 90,
+          "needs": "a mob head worn",
+          "how": "Works by itself: a mob that sees through your disguise stands confused for five seconds."
         }
       ]
     }
