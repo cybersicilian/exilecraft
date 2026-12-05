@@ -83,6 +83,7 @@ public class FolkRenderer<T extends Mob> extends HumanoidMobRenderer<T, PlayerMo
      * per entity and checked against the inputs it was picked from.
      */
     Dressed dressed(T e) {
+        if (e == drawing && drawingLook != null) return drawingLook;   // asked 3-5 times while one person is drawn
         Wearer w = wearer(e);
         LookKit kit = LookKitLoader.current();
         Looks looks = LooksLoader.current();
@@ -101,14 +102,34 @@ public class FolkRenderer<T extends Mob> extends HumanoidMobRenderer<T, PlayerMo
     /** Weak keys, so unloaded people are dropped. */
     private final Map<T, Dressed> dressed = new WeakHashMap<>();
 
+    /**
+     * The person being drawn and their look, worked out once for the draw: the renderer, its render type, the texture and
+     * each layer (twice for a child) all ask, and each ask built a fresh {@code Looks.Who} (FPS pass, #1880).
+     */
+    private T drawing;
+    private Dressed drawingLook;
+
     @Override
     public void render(T entity, float yaw, float partialTicks, PoseStack pose, MultiBufferSource buffers, int light) {
         model = wearer(entity).slender() ? slim : wide;
         boolean flat = !near(entity);
-        for (ModelPart p : new ModelPart[] {model.hat, model.jacket, model.rightSleeve, model.leftSleeve, model.rightPants,
-                model.leftPants}) p.visible = flat;
-        // the body mixin shapes the model to this build while it is drawn (SpeciesBody.drawing)
-        SpeciesBody.drawing(entity, dressed(entity).build(), () -> super.render(entity, yaw, partialTicks, pose, buffers, light));
+        model.hat.visible = flat;
+        model.jacket.visible = flat;
+        model.rightSleeve.visible = flat;
+        model.leftSleeve.visible = flat;
+        model.rightPants.visible = flat;
+        model.leftPants.visible = flat;
+        drawing = null;
+        Dressed look = dressed(entity);
+        drawing = entity;
+        drawingLook = look;
+        try {
+            // the body mixin shapes the model to this build while it is drawn (SpeciesBody.drawing)
+            SpeciesBody.drawing(entity, look.build(), () -> super.render(entity, yaw, partialTicks, pose, buffers, light));
+        } finally {
+            drawing = null;
+            drawingLook = null;
+        }
     }
 
     /** Whether someone is near enough that their overlays are drawn thick. */

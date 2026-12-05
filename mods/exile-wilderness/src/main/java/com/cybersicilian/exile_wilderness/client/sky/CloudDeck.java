@@ -44,12 +44,14 @@ public final class CloudDeck {
     static final float TILE = 96f;
     /** Blocks the cloud texture and the layer's breaks drift east each tick. */
     static final double DRIFT = 0.03;
+    /** Ticks between rebuilds for the drift: 0.12 blocks a step, five a second. */
+    private static final int STEP = 4;
 
     /**
      * What a mesh was built for; the same key draws the kept mesh. No level in it (a key mustn't keep a left world):
      * the footprint's version changes with the level, and a new Welkin level comes at a later tick.
      */
-    private record Key(long tick, double x, double z, float radius, float shown, int footprint) {
+    private record Key(long tick, double x, double z, float radius, int shown, int footprint) {
     }
 
     private static final DeckBuffer SEA = new DeckBuffer();
@@ -114,12 +116,14 @@ public final class CloudDeck {
             return;
         }
         float partial = event.getPartialTick().getGameTimeDeltaPartialTick(false);
-        long tick = level.getGameTime();
+        // The mesh is rebuilt (65x65 cover noise, 4,096 quads, an upload) when what it shows changes, the drift in
+        // STEP-tick steps rather than every tick (FPS pass, 4 Dec), and a fade read in 1/64ths.
+        long tick = Math.floorDiv(level.getGameTime(), STEP) * STEP;
         float radius = mc.gameRenderer.getDepthFar() * 0.9f;
         float cell = DeckMesh.cell(radius);
         double ox = Math.floor(cam.x / cell) * cell;
         double oz = Math.floor(cam.z / cell) * cell;
-        Key key = new Key(tick, ox, oz, radius, shown, welkin ? 0 : DeckFootprint.version());
+        Key key = new Key(tick, ox, oz, radius, Math.round(shown * 64f), welkin ? 0 : DeckFootprint.version());
         DeckBuffer mesh = welkin ? SEA : UNDERSIDE;
         if ((welkin && SeaWeather.flashing()) || !key.equals(welkin ? seaKey : undersideKey)) {
             BufferBuilder b = begin();

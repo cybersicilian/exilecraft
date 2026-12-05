@@ -31,6 +31,8 @@ final class LevelBanner {
     private static final BannerQueue QUEUE = new BannerQueue();
     private static float glideY = -1;
     private static long drawnAt;
+    private static BannerQueue.Banner shownFor;
+    private static DuskBanner.Banner shown;
 
     private LevelBanner() {}
 
@@ -55,7 +57,12 @@ final class LevelBanner {
         if (b == null) return;
         long age = QUEUE.age(now);
         float out = Mth.clamp((BannerQueue.SHOW_MS - age) / (float) FADE_MS, 0f, 1f);
-        DuskBanner.draw(g, mc.font, banner(b), g.guiWidth() / 2, glide(DuskBanner.below(Math.max(TOP, g.guiHeight() / 5)), now), age, age, out);
+        // the banner's words are built once per banner (#1880); a character level's line reads the drafts, so it is rebuilt
+        if (b != shownFor || b.kind() == BannerQueue.Kind.CHARACTER) {
+            shown = banner(b);
+            shownFor = b;
+        }
+        DuskBanner.draw(g, mc.font, shown, g.guiWidth() / 2, glide(DuskBanner.below(Math.max(TOP, g.guiHeight() / 5)), now), age, age, out);
     }
 
     /** Eases toward {@code target}, snapping to it when the banner starts showing after a pause. */

@@ -52,6 +52,8 @@ public final class Shelf extends SimpleContainer implements ItemsOnly {
     }
 
     private final Layout layout;
+    /** {@link #shown()} as last worked out: a bench draws it every frame, so it is rebuilt only when the shelf changes. */
+    private List<Shown> shown;
 
     /** {@code changed}: the owner saves and tells clients (what stands on a shelf is drawn). */
     public Shelf(Layout layout, Runnable changed) {
@@ -61,6 +63,12 @@ public final class Shelf extends SimpleContainer implements ItemsOnly {
     }
 
     public Layout layout() { return layout; }
+
+    @Override
+    public void setChanged() {
+        shown = null;
+        super.setChanged();
+    }
 
     @Override
     public boolean canPlaceItem(int slot, ItemStack stack) { return !StorageRules.refusedInItemStorage(stack); }
@@ -83,6 +91,11 @@ public final class Shelf extends SimpleContainer implements ItemsOnly {
 
     /** What stands on the shelf: one of each stack, with a copy or two behind it as it fills, each turned a little. */
     public List<Shown> shown() {
+        if (shown == null) shown = List.copyOf(lay());
+        return shown;
+    }
+
+    private List<Shown> lay() {
         List<Shown> out = new ArrayList<>();
         for (int i = 0; i < getContainerSize(); i++) {
             ItemStack s = getItem(i);
@@ -108,5 +121,6 @@ public final class Shelf extends SimpleContainer implements ItemsOnly {
     public void load(CompoundTag tag, HolderLookup.Provider registries) {
         Collections.fill(getItems(), ItemStack.EMPTY);
         if (tag.contains(KEY)) ContainerHelper.loadAllItems(tag.getCompound(KEY), getItems(), registries);
+        shown = null;
     }
 }

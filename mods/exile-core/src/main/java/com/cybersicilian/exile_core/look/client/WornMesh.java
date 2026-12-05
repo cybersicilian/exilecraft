@@ -13,6 +13,7 @@ import java.util.Set;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
+import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
 /**
@@ -95,7 +96,22 @@ public final class WornMesh {
         }
     }
 
-    private record Quad(float[] at, float[] uv, float nx, float ny, float nz) {}
+    /**
+     * A face: its corners in blocks and its texture corners in 0..1, both divided once when the mesh is built rather than
+     * per vertex per frame (FPS pass, #1880). Built from texels and texture pixels.
+     */
+    private record Quad(float[] at, float[] uv, float nx, float ny, float nz) {
+        Quad {
+            float[] a = new float[at.length], t = new float[uv.length];
+            for (int i = 0; i < at.length; i++) a[i] = at[i] / 16;
+            for (int i = 0; i < uv.length; i++) t[i] = uv[i] / TEXTURE;
+            at = a;
+            uv = t;
+        }
+    }
+
+    /** Scratch for {@link #draw}, on the render thread only: a corner and the face's normal as posed. */
+    private static final Vector3f CORNER = new Vector3f(), NORMAL = new Vector3f();
 
     private record Part(Bone bone, Vector3f pivot, float sway, boolean crown, List<Quad> quads) {}
 
@@ -162,12 +178,16 @@ public final class WornMesh {
                 pose.mulPose(Axis.ZP.rotationDegrees(a));
                 pose.translate(-p.pivot.x / 16, -p.pivot.y / 16, -p.pivot.z / 16);
             }
+            // as vanilla's ModelPart.Cube.compile: the normal once a face, each corner through one scratch vector, and the
+            // whole vertex in one call, which the buffer writes on its fast path
             PoseStack.Pose at = pose.last();
+            Matrix4f m = at.pose();
             for (Quad q : p.quads) {
+                Vector3f n = at.transformNormal(q.nx, q.ny, q.nz, NORMAL);
+                float nx = n.x, ny = n.y, nz = n.z;
                 for (int i = 0; i < 4; i++) {
-                    out.addVertex(at, q.at[i * 3] / 16, q.at[i * 3 + 1] / 16, q.at[i * 3 + 2] / 16).setColor(0xFFFFFFFF)
-                            .setUv(q.uv[i * 2] / TEXTURE, q.uv[i * 2 + 1] / TEXTURE).setOverlay(overlay).setLight(light)
-                            .setNormal(at, q.nx, q.ny, q.nz);
+                    Vector3f c = m.transformPosition(q.at[i * 3], q.at[i * 3 + 1], q.at[i * 3 + 2], CORNER);
+                    out.addVertex(c.x, c.y, c.z, 0xFFFFFFFF, q.uv[i * 2], q.uv[i * 2 + 1], overlay, light, nx, ny, nz);
                 }
             }
             pose.popPose();

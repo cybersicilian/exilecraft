@@ -233,18 +233,20 @@ public final class HudPlate {
         float dt = lastFrame == 0 ? 1f : Math.min(1f, (now - lastFrame) / 1000f);
         lastFrame = now;
         int w = g.guiWidth(), h = g.guiHeight();
+        int rightRows = 0;
         for (HudSide side : HudSide.values()) {
             boolean left = side == HudSide.LEFT;
             List<Row> vitals = vitals(p, now, side);
             for (int i = 0; i < vitals.size() && i < 2; i++) vital(g, vitals.get(i), i == 0, left, w, h, dt, now);
             List<Row> rows = rows(p, now, side);
             for (int i = 0; i < rows.size(); i++) row(g, rows.get(i), i, left, w, h, dt, now);
+            if (side == HudSide.RIGHT) rightRows = rows.size();   // the quill sits above them; read once a frame (#1880)
         }
         middle(g, w / 2, (CrownLayout.bigY(h) + CrownLayout.thinY(h) + CrownLayout.THIN_H) / 2, now);
         SkillRows.render(g, w, h, now);
         body(g, p, CrownLayout.figureX(w), h - CrownLayout.FIG_H - 2, now);
         HudStrip.render(g, HudStrip.read(p, delta.getGameTimeDeltaPartialTick(true)), CrownLayout.badgesX(w), h - 2);
-        LedgerHud.quillAbove(g, w / 2 + CrownLayout.OUTER - 12, CrownLayout.rowY(h, rows(p, now, HudSide.RIGHT).size()) + 4, now);
+        LedgerHud.quillAbove(g, w / 2 + CrownLayout.OUTER - 12, CrownLayout.rowY(h, rightRows) + 4, now);
         int[] at = CrownLayout.standing(w, h);
         leftWing = new Bounds(at[0], at[1], at[2]);
     }

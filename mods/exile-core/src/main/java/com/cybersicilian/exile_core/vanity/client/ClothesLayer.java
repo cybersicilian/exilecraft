@@ -16,6 +16,8 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.player.AbstractClientPlayer;
@@ -78,9 +80,10 @@ public final class ClothesLayer extends RenderLayer<AbstractClientPlayer, Player
     public static void draw(PoseStack pose, MultiBufferSource buffer, HumanoidModel<?> model, ItemStack stack, boolean slim,
                             float age, float walk, int light, List<LookKit.Worn> on) {
         if (!(stack.getItem() instanceof ClothesItem item)) return;
-        Layers look = layers(item, stack, slim);
+        Dressed d = DRESSED.computeIfAbsent(new Key(item, item.colour(stack), item.second(stack), slim), ClothesLayer::dress);
+        Layers look = d.look();
         String shape = item.piece().shape();
-        Shapes.garment(shape, WornMesh.Fit.valueOf(item.piece().place().name()), look, slim, LookKit.around(LookKit.garment(shape), on))
+        Shapes.garment(shape, d.fit(), look, slim, LookKit.around(LookKit.garment(shape), on))
                 .ifPresent(mesh -> mesh.draw(pose, buffer.getBuffer(RenderType.entityCutoutNoCull(LookBaker.texture(look, null))),
                         model, age, Math.min(walk, 1), false, light, OverlayTexture.NO_OVERLAY));
     }
@@ -90,12 +93,23 @@ public final class ClothesLayer extends RenderLayer<AbstractClientPlayer, Player
         return !head.isEmpty() && (!(head.getItem() instanceof ClothesItem c) || c.piece().covers());
     }
 
-    private static Layers layers(ClothesItem item, ItemStack stack, boolean slim) {
-        Clothes.Piece p = item.piece();
+    /** A garment as drawn: its piece, its two cloth colours and the arms' build. */
+    private record Key(ClothesItem item, int colour, int second, boolean slim) {}
+
+    private record Dressed(Layers look, WornMesh.Fit fit) {}
+
+    /**
+     * Each garment's layers and fit, worked out once (FPS pass, #1880): every player's clothes rebuilt their texture
+     * paths and layer lists every frame. Bounded by pieces x dyes x builds.
+     */
+    private static final Map<Key, Dressed> DRESSED = new ConcurrentHashMap<>();
+
+    private static Dressed dress(Key k) {
+        Clothes.Piece p = k.item().piece();
         List<Layers.Layer> over = new ArrayList<>();
-        if (p.cloth()) over.add(new Layers.Layer(p.texture("", slim), item.colour(stack)));
-        if (p.second()) over.add(new Layers.Layer(p.texture("_second", slim), item.second(stack)));
-        if (p.trim()) over.add(new Layers.Layer(p.texture("_trim", slim), Layers.NO_TINT));
-        return new Layers("", over);
+        if (p.cloth()) over.add(new Layers.Layer(p.texture("", k.slim()), k.colour()));
+        if (p.second()) over.add(new Layers.Layer(p.texture("_second", k.slim()), k.second()));
+        if (p.trim()) over.add(new Layers.Layer(p.texture("_trim", k.slim()), Layers.NO_TINT));
+        return new Dressed(new Layers("", List.copyOf(over)), WornMesh.Fit.valueOf(p.place().name()));
     }
 }

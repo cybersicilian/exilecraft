@@ -2892,6 +2892,23 @@ written at every server start) names the cost per mod. Defaults applied; each is
     where it can change the pick (`SiteSearch`, 38% fewer scans; `SiteSearchTest` checks 4,000 terrains against the
     old search: identical picks). Relay pylon lines skip pylons outside the chunk being built. MineTorio's resource
     patches are the bigger worldgen cost (8-13%), #1392.
+31. **Server tick, fourth pass** (4 Dec, #1333, #1290). `LocalSky.local`, asked on every entity and block-entity tick,
+    no longer takes the sky cache's lock; darkness (spawning, burning, brightness) reads the sun once a second per
+    chunk instead of redoing the globe's trig every tick, and each chunk's latitude and longitude are kept for the frame.
+    Hotbar maps draw one a tick in turn, and only where you stand. Redstone signal reads skip the needs-power check
+    unless the block gives a signal. Wire bundles with no extracting face skip the breaker's signal reads. River currents
+    push every other tick at twice the push. Same results, or results a second late.
+32. **Third-party tick costs** (Exile Compat `SNOW_UNDER_TREES_BATCHED`, `SNOW_UNDER_TREES_MELT_BATCHED`,
+    `LUNAR_EVENT_MEMO`, `WITHER_AVOID_GATE`). Snow Under Trees walks the ticking chunks every 8th tick with 8x the odds
+    (same snow per second); Enhanced Celestials' lunar event is kept for the tick on the server; Wither Reincarnated's
+    flee goal on every mob searches only while the level holds a wither. Species' 10.6% and most of Sable's share were
+    other work billed to wrapper frames, not their own; nothing to patch there. Undo: drop the enum entries.
+33. **Client frame, fourth pass** (4 Dec, #1880). Townsfolk work out their look once per draw (it was 3-5 times) and
+    draw their worn meshes through vanilla's fast vertex path; clothes, Immersive Armors and item-model looks keep their
+    layers, ids and textures; benches keep their shelf list, cell offsets and cell art; what blocks hold is drawn within
+    24 blocks (`PartRenderer.DETAIL`); the HUD stops re-reading its right rows, rebuilding skill-row text and level
+    banners each frame; survey instruments are read once a tick on the client; the cloud deck rebuilds five times a
+    second, not twenty. Curios builds each item's cache key once (`CURIOS_ITEM_KEY_CACHE`).
 
 ## Ship and rail mods (30 Nov 2026)
 

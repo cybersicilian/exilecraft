@@ -40,7 +40,13 @@
     "dustydecorations.TextureRollMixin",
     "gravestone.DeathLikenessMixin",
     "gravestone.GraveNameMixin",
-    "names.ChosenNameMixin"
+    "names.ChosenNameMixin",
+    "snowundertrees.SnowBatchMixin",
+    "snowundertrees.SnowMeltBatchMixin",
+    "enhancedcelestials.LunarEventMemoMixin",
+    "witherreincarnated.AvoidEntityGoalAccess",
+    "witherreincarnated.AvoidWitherGateMixin",
+    "curios.ItemKeyCacheMixin"
   ],
   "client": [
     "weather2.LeafColorMixin",

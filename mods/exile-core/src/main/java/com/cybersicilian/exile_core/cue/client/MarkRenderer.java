@@ -31,6 +31,8 @@ public final class MarkRenderer {
     private static final float PIXEL = 0.055f, SHOP_PIXEL = 0.04f, EDGE = 0.35f;
     /** Shops are common, so their coin shows only this near. */
     private static final double SHOP_RANGE = 12;
+    /** {@code Mark.values()} clones its array on every call; marks are drawn every frame (#1880). */
+    private static final Mark[] MARKS = Mark.values();
 
     private static Map<Integer, Integer> near = Map.of();
 
@@ -57,7 +59,7 @@ public final class MarkRenderer {
         MultiBufferSource.BufferSource buffers = mc.renderBuffers().bufferSource();
         near.forEach((id, ordinal) -> {
             Entity who = mc.level.getEntity(id);
-            Mark mark = Mark.values()[Mth.clamp(ordinal, 0, Mark.values().length - 1)];
+            Mark mark = MARKS[Mth.clamp(ordinal, 0, MARKS.length - 1)];
             if (who == null || mark == Mark.NONE || SpeechRenderer.LIVE.containsKey(id)) return;
             if (mark == Mark.SHOP && who.distanceToSqr(mc.player) > SHOP_RANGE * SHOP_RANGE) return;
             Vec3 at = SpeechRenderer.top(who, pt);
