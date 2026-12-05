@@ -1,5 +1,11 @@
 {
   "_note": "Diegetic processes met in the world (docs/feedback.md, \"How a process is taught\"): each stands as a card by its thing the first time, and is kept in the Diary. Blocks on `look` (crosshair first rests on it); world boards on exile_core:board, fired when one first stands up (RecipeRack, WorkshopRack, StockpileView).",
+  "drawn_vehicle": {
+    "trigger": "look_entity",
+    "match": "exile_core:wheelbarrow|astikorcartsredux:hand_cart|astikorcartsredux:supply_cart|astikorcartsredux:animal_cart|astikorcartsredux:plow|astikorcartsredux:seed_drill",
+    "text": "exile_core.hint.process.drawn_vehicle",
+    "tooltip": true
+  },
   "board_rack": {
     "trigger": "exile_core:board",
     "match": "rack",

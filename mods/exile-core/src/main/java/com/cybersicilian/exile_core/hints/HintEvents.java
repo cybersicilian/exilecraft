@@ -8,6 +8,10 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.entity.projectile.ProjectileUtil;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 import net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent;
@@ -72,11 +76,28 @@ public final class HintEvents {
         if (!state.isAir()) ExileHints.fire(player, "look", state, hit.getBlockPos());
     }
 
+    /**
+     * The first time the crosshair rests on a creature or vehicle within reach ({@code look_entity}): a cart's how-to
+     * stands by the cart.
+     */
+    private static void lookAtEntity(ServerPlayer player) {
+        if (!ExileHints.wants(player, "look_entity")) return;
+        double reach = player.entityInteractionRange();
+        Vec3 eye = player.getEyePosition();
+        Vec3 end = eye.add(player.getViewVector(1f).scale(reach));
+        AABB sweep = player.getBoundingBox().expandTowards(player.getViewVector(1f).scale(reach)).inflate(1.0);
+        EntityHitResult hit = ProjectileUtil.getEntityHitResult(player, eye, end, sweep, e -> !e.isSpectator() && e.isPickable(), reach * reach);
+        if (hit != null) ExileHints.fire(player, "look_entity", hit.getEntity());
+    }
+
     @SubscribeEvent
     public void onTick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         ExileHints.tick(player);
-        if (player.tickCount % LOOK == 0 && !player.isSpectator()) look(player);
+        if (player.tickCount % LOOK == 0 && !player.isSpectator()) {
+            look(player);
+            lookAtEntity(player);
+        }
         if (player.tickCount % POLL != 0 || player.isSpectator()) return;
         Level level = player.level();
         if (level.dimension() == Level.OVERWORLD && level.isNight() && (ExileHints.wants(player, "night")

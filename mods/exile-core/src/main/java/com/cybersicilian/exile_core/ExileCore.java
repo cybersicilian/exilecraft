@@ -94,6 +94,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.stamina.Stamina.init(modBus);
         com.cybersicilian.exile_core.food.SureFoot.init(modBus);
         com.cybersicilian.exile_core.inventory.ExileInventory.init(modBus);
+        com.cybersicilian.exile_core.vehicle.HoldMenu.init(modBus);   // a vehicle's hold, limited by weight (vehicle/Loads)
         com.cybersicilian.exile_core.accessory.AccessoryRegistry.init(modBus);
         com.cybersicilian.exile_core.purse.Purse.init(modBus);
         com.cybersicilian.exile_core.pickpocket.Pickpocket.init(modBus);   // pickpocketing (#1430)

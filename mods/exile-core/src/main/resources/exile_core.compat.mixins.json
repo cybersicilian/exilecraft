@@ -7,6 +7,10 @@
   "mixins": [
     "astikor.UsePlowCriterionMixin",
     "astikor.SeedDrillPlaceCriterionMixin",
+    "astikor.CargoCartLoadMixin",
+    "astikor.DrawnPullMixin",
+    "astikor.DrawnInventoryAccess",
+    "astikor.HoldOpenMixin",
     "computercraft.TurtleToolDamageMixin",
     "computercraft.FsApiMixin",
     "pack.BackpackOpenPayloadMixin",
@@ -70,6 +74,8 @@
     "dynamictrees.SereneSeasonsSeasonProviderMixin"
   ],
   "client": [
+    "astikor.client.SupplyCartPileMixin",
+    "astikor.client.HandCartPileMixin",
     "pack.client.StorageScreenBandMixin",
     "firstaid.client.StatusTextMixin",
     "firstaid.client.LoginTipMixin",

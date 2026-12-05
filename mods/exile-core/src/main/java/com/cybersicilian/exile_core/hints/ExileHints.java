@@ -50,7 +50,7 @@ import org.jetbrains.annotations.Nullable;
  *
  * <p>Core fires these triggers ({@link HintEvents}): {@code pickup} and {@code craft} and {@code eat} (subject: the
  * item), {@code place} and {@code look} (subject: the block; {@code look} when the crosshair first rests on it within
- * reach), {@code stockpile} (a stockpile formed; subject {@code exile_core:stockpile}), {@code night}, {@code hungry}
+ * reach), {@code look_entity} (subject: the creature or vehicle the crosshair first rests on), {@code stockpile} (a stockpile formed; subject {@code exile_core:stockpile}), {@code night}, {@code hungry}
  * and {@code respawn} (no subject). Other mods fire their own with {@link #fire(ServerPlayer, String, String)}, such as
  * Frontier's {@code exile_frontier:wake} (subject: the Iteration). The Ledger's Diary lists every hint seen, newest
  * first.
@@ -176,6 +176,16 @@ public final class ExileHints {
             ResourceLocation tag = ResourceLocation.tryParse(m.substring(1));
             return tag != null && state.is(TagKey.create(Registries.BLOCK, tag));
         };
+    }
+
+    /** Fires a trigger for a creature or vehicle: matches are entity type ids, globs or {@code #entity_type} tags; a card stands by it. */
+    public static void fire(ServerPlayer player, String trigger, net.minecraft.world.entity.Entity entity) {
+        String id = BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).toString();
+        fire(player, trigger, m -> {
+            if (!m.startsWith("#")) return HintBook.glob(m, id);
+            ResourceLocation tag = ResourceLocation.tryParse(m.substring(1));
+            return tag != null && entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, tag));
+        }, 1, HintTip.Where.of(entity));
     }
 
     /** Fires a trigger; {@code matches} answers each hint's match pattern. */
