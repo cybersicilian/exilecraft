@@ -219,6 +219,20 @@
         "bound"
       ]
     },
+    "cairn_gepetto": {
+      "en": "Gepetto, loyal father.",
+      "urun": "Gepetto lurshel oda.",
+      "lines": [
+        "Gepetto",
+        "Loyal Father",
+        "Gepetto lurshel oda."
+      ],
+      "script": [
+        "plain",
+        "plain",
+        "bound"
+      ]
+    },
     "key": {
       "en": "",
       "urun": "",

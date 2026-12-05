@@ -31,6 +31,11 @@ INSCRIPTIONS = {
     "charm": ("Burn the wood to charcoal. Carry the charcoal up the road to the bells.", False),
     "boundary": ("The wood of the order ends here. Do not cut the oaks.", False),
 }
+# Stones cut outside the Grove: id -> (plain lines, English that the Urun under them says). Gepetto's cairn stands by
+# the corpse west of the Wake Library's door, the man dug up out of the mound beside it (#2248).
+CARVED = {
+    "cairn_gepetto": (["Gepetto", "Loyal Father"], "Gepetto, loyal father."),
+}
 # Hodd's boards on the lodge wall: some of Urun's letters cut under ours, each alone (loose), and the marks a vowel
 # leaves over the consonant before it (bound); the rest are matched from the name stone and the posts.
 # Each line: (text, how it is cut: plain, loose runes or bound runes).
@@ -70,6 +75,12 @@ def inscriptions(t: Translator) -> dict:
     for key, (english, beside) in entries.items():
         urun = render(t.translate(english))
         plain, cut = ([english] if beside else []), wrap(urun, RUNE_WIDTH)
+        if len(plain) + len(cut) > 4 or any(len(l) > SIGN_WIDTH for l in plain):
+            raise ValueError(f"{key}: '{urun}' does not fit a sign ({plain + cut})")
+        out[key] = {"en": english, "urun": urun, "lines": plain + cut, "script": ["plain"] * len(plain) + ["bound"] * len(cut)}
+    for key, (plain, english) in CARVED.items():
+        urun = render(t.translate(english))
+        cut = wrap(urun, RUNE_WIDTH)
         if len(plain) + len(cut) > 4 or any(len(l) > SIGN_WIDTH for l in plain):
             raise ValueError(f"{key}: '{urun}' does not fit a sign ({plain + cut})")
         out[key] = {"en": english, "urun": urun, "lines": plain + cut, "script": ["plain"] * len(plain) + ["bound"] * len(cut)}

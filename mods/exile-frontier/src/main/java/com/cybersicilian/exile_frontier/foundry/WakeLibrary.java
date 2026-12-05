@@ -48,6 +48,10 @@ final class WakeLibrary {
     static final int COPIES = 4;
     private static final int PER_PILE = 4;
     private static final int SECTION = 5; // titles in a row that readers have jumbled together
+    /** What the corpse by the door carried: an atlas (#2248). */
+    static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.storage.loot.LootTable> DOOR_CORPSE =
+            net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE,
+                    ExileFrontier.id("chests/wake_corpse"));
     private static final ResourceLocation PILE =
             ResourceLocation.fromNamespaceAndPath("supplementaries", "book_pile_horizontal");
 
@@ -132,7 +136,11 @@ final class WakeLibrary {
         }
     }
 
-    /** The way out, three wide, south, under an arch, with a lantern on a post either side. */
+    /**
+     * The way out, three wide, south, under an arch, with a lantern on a post either side. Against the wall west of the
+     * door slumps Gepetto, dug out of his grave and propped there, by his cairn: a corpse each player may search for an
+     * atlas ({@link #gepetto}).
+     */
     private void door(int y) {
         for (int dy = 1; dy <= 3; dy++) {
             for (int x = -1; x <= 1; x++) {
@@ -144,6 +152,42 @@ final class WakeLibrary {
         for (int x : new int[]{-2, 2}) {
             b.set(x, y + 1, SOUTH + 1, Blocks.POLISHED_DEEPSLATE_WALL);
             b.set(x, y + 2, SOUTH + 1, Blocks.LANTERN);
+        }
+        gepetto(y);
+    }
+
+    /**
+     * Gepetto (#2248): his corpse sat against the wall west of the door, facing out, over the open grave he was dug from,
+     * its earth heaped beside it; and against the wall at his right hand, his cairn, carved "Gepetto, Loyal Father" and
+     * the same in Urun under it ({@code cairn_gepetto} in the Grove's inscriptions, tools/urun/grove.py).
+     */
+    private void gepetto(int y) {
+        int z = SOUTH + 1;
+        com.cybersicilian.exile_frontier.corpse.LootedCorpseBlock.place(level, new BlockPos(-4, y + 1, z), Direction.SOUTH,
+                DOOR_CORPSE);
+        for (int dz = 1; dz <= 2; dz++) { // the grave, a body long and a spade deep, loose earth at its bottom
+            b.set(-4, y, z + dz, Blocks.AIR);
+            b.set(-4, y - 1, z + dz, Blocks.COARSE_DIRT);
+        }
+        b.set(-5, y + 1, z + 2, Blocks.COARSE_DIRT); // what came out of it, heaped on the west side
+        b.set(-6, y + 1, z + 1, Blocks.DIRT);
+        b.set(-6, y + 1, z + 2, Blocks.ROOTED_DIRT);
+        b.set(-6, y + 2, z + 2, Blocks.COARSE_DIRT);
+        b.set(-5, y + 1, z, Blocks.MOSSY_COBBLESTONE); // the cairn: fieldstones piled against the wall
+        b.set(-6, y + 1, z, Blocks.COBBLESTONE);
+        b.set(-6, y + 2, z, Blocks.MOSSY_COBBLESTONE);
+        b.set(-5, y + 2, z, Blocks.COBBLESTONE_WALL);
+        b.set(-5, y + 1, z + 1, Blocks.OAK_WALL_SIGN.defaultBlockState()
+                .setValue(net.minecraft.world.level.block.WallSignBlock.FACING, Direction.SOUTH));
+        if (level.getBlockEntity(new BlockPos(-5, y + 1, z + 1))
+                instanceof net.minecraft.world.level.block.entity.SignBlockEntity sign) {
+            net.minecraft.world.level.block.entity.SignText text = sign.getFrontText();
+            net.minecraft.network.chat.Component[] lines = GroveLore.lines("cairn_gepetto");
+            for (int i = 0; i < lines.length; i++) {
+                text = text.setMessage(i, lines[i]);
+            }
+            sign.setText(text, true);
+            sign.setWaxed(true);
         }
     }
 

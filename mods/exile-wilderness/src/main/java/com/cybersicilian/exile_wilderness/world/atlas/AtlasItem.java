@@ -23,8 +23,8 @@ import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
 /**
  * The atlas: a book of maps that fills itself. Carried (best in its own Curios slot), it draws the map you're on, starts
  * the next one when you walk off the edge, and is the minimap (see {@link AtlasTicker}); nothing needs feeding to it.
- * A filled map found or made elsewhere may still be dropped onto it in your inventory to bind it in. Used, it opens
- * on all its maps.
+ * Filled maps you carry loose go into it by themselves (not those in hand, nor locked ones); one may also be dropped
+ * onto it in your inventory to bind it in at once. Used, it opens on all its maps.
  */
 public class AtlasItem extends Item {
     public AtlasItem(Properties properties) {

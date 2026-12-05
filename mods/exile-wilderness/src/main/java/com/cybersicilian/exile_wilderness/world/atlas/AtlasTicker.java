@@ -27,6 +27,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * when you walk off every map it has (on vanilla's map grid, so the new one meets the last edge to edge; no paper),
  * letters its maps with place names, and sends the maps round you to your client for the minimap. Vanilla sends a
  * map's pixels only to players carrying that map loose, so the atlas sends its own: what changed since it last sent.
+ * It also takes in the filled maps you carry loose ({@link #gather}), so adding one needs no click.
  */
 public final class AtlasTicker {
     /** What each player's client was last sent, per map: pixels and decorations. Not saved; a login sends afresh. */
@@ -66,6 +67,9 @@ public final class AtlasTicker {
         if (player.tickCount % 10 == 3) {
             sendHeld(player, level, dim);
         }
+        if (player.tickCount % 20 == 13) {
+            gather(player, atlas);
+        }
         if (player.tickCount % 20 == 7) {
             List<AtlasContents.Sheet> near = near(AtlasItem.contents(atlas), dim, player);
             for (AtlasContents.Sheet s : near) {
@@ -77,6 +81,35 @@ public final class AtlasTicker {
                     send(player, s.id(), data);
                 }
             }
+        }
+    }
+
+    /**
+     * Binds into the atlas every filled map in the inventory it doesn't hold yet, one copy each (#2248). Maps in either
+     * hand stay loose, so you can still hold one up or hang it, and so do locked maps: locking one at the cartography
+     * table is how a map is kept for a wall.
+     */
+    private static void gather(ServerPlayer player, ItemStack atlas) {
+        net.minecraft.world.entity.player.Inventory inv = player.getInventory();
+        AtlasContents was = AtlasItem.contents(atlas);
+        AtlasContents now = was;
+        for (int i = 0; i < inv.items.size() && !now.full(); i++) {
+            ItemStack stack = inv.items.get(i);
+            if (i == inv.selected || !(stack.getItem() instanceof MapItem)) {
+                continue;
+            }
+            MapId id = stack.get(DataComponents.MAP_ID);
+            MapItemSavedData data = id == null ? null : player.serverLevel().getMapData(id);
+            if (data == null || data.locked || now.has(id.id())) {
+                continue;
+            }
+            now = now.with(new AtlasContents.Sheet(id.id(), data.centerX, data.centerZ, data.scale,
+                    data.dimension.location().toString()));
+            stack.shrink(1);
+        }
+        if (now != was) {
+            atlas.set(Atlases.CONTENTS.get(), now);
+            player.level().playSound(null, player.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.8f, 1.0f);
         }
     }
 

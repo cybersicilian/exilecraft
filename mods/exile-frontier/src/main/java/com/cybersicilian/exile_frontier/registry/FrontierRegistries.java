@@ -294,6 +294,14 @@ public final class FrontierRegistries {
     public static final DeferredItem<net.minecraft.world.item.BlockItem> BOSS_OMEN_ITEM =
             ITEMS.registerSimpleBlockItem(BOSS_OMEN, new Item.Properties().rarity(Rarity.EPIC));
 
+    /** A corpse that can be searched, its loot rolled for each player apart (Lootr-style). Scenery: unbreakable. */
+    public static final DeferredBlock<com.cybersicilian.exile_frontier.corpse.LootedCorpseBlock> LOOTED_CORPSE =
+            BLOCKS.registerBlock("looted_corpse", com.cybersicilian.exile_frontier.corpse.LootedCorpseBlock::new,
+                    BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).strength(-1.0F, 3600000.0F)
+                            .sound(SoundType.BONE_BLOCK).noCollission().noOcclusion().noLootTable()
+                            .isValidSpawn((state, getter, pos, type) -> false)
+                            .isRedstoneConductor((state, getter, pos) -> false));
+
     /** The Wake Hall's Specimen Glass: shows and opens your Bestiary. Part of the hall: unbreakable. */
     public static final DeferredBlock<Block> SPECIMEN_GLASS = BLOCKS.registerBlock("specimen_glass",
             com.cybersicilian.exile_frontier.wake.SpecimenGlassBlock::new,
@@ -351,6 +359,9 @@ public final class FrontierRegistries {
     public static final Supplier<BlockEntityType<com.cybersicilian.exile_frontier.foundry.FoundryWorksEntity>> WORKS_ENTITY =
             BLOCK_ENTITIES.register("foundry_works", () -> BlockEntityType.Builder.of(
                     com.cybersicilian.exile_frontier.foundry.FoundryWorksEntity::new, CASTING_LADLE.get(), BELL_JACK.get()).build(null));
+    public static final Supplier<BlockEntityType<com.cybersicilian.exile_frontier.corpse.LootedCorpseBlockEntity>> LOOTED_CORPSE_ENTITY =
+            BLOCK_ENTITIES.register("looted_corpse", () -> BlockEntityType.Builder.of(
+                    com.cybersicilian.exile_frontier.corpse.LootedCorpseBlockEntity::new, LOOTED_CORPSE.get()).build(null));
     public static final Supplier<BlockEntityType<CryopodBlockEntity>> CRYOPOD_ENTITY =
             BLOCK_ENTITIES.register("cryopod",
                     () -> BlockEntityType.Builder.of(CryopodBlockEntity::new, CRYOPOD.get()).build(null));

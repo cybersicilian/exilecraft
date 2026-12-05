@@ -64,6 +64,7 @@ public final class FrontierClient {
         event.registerBlockEntityRenderer(FrontierRegistries.RECKONING_BOARD_ENTITY.get(), ReckoningBoardRenderer::new);
         event.registerBlockEntityRenderer(FrontierRegistries.WORKS_ENTITY.get(), FoundryWorksClient::renderer);
         event.registerBlockEntityRenderer(FrontierRegistries.BOSS_OMEN_ENTITY.get(), BossOmenRenderer::new);
+        event.registerBlockEntityRenderer(FrontierRegistries.LOOTED_CORPSE_ENTITY.get(), CorpseRenderer::new);
     }
 
     @SubscribeEvent
