@@ -35,8 +35,8 @@ Act 10 and the bespoke bosses are our own code: no mod fits them.
 | Satiscraftory | resource scanner at Act 1 | collides with Act 6 prospecting | presence at Act 1, richness at Act 6 (#2370) |
 | Create 6 | Factory Gauge and Redstone Requester at Act 4 | collides with Act 8 recursion | Act 8, second road (Ian, #2368) |
 | Mystical Agriculture | 338 rows at Acts 7-9 | pacing honesty | count as one family (#2371) |
-| Cyberspace, Iron's Spells | two pocket worlds | rule 1 | keep one (#2372) |
-| Wither: Reincarnated, YUNG's Better End Island | on trial beside our own reworks | Act 7-8 bosses | our reworks own the fights (#2372) |
+| Cyberspace, Iron's Spells | two pocket worlds | rule 1 | Ian: keep Cyberspace as an extension of AE2, cut Iron's (#2375) |
+| Wither: Reincarnated, YUNG's Better End Island | on trial beside our own reworks | Act 7-8 bosses | Ian: keep both as the bases of our reworks (#2293, #2295) |
 | IE | Skyhook (cut as gear); sawmill (cut by rule 1) | move; processing | skyhook only if the move ladder needs a cell; sawmill stays cut, the form step owns it |
 | Spawn | hamster pouches and wheel | none | skip |
 

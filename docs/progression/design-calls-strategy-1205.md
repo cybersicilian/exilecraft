@@ -1,15 +1,17 @@
 # Design calls: the cross-session strategy (Ian, 2026-12-05)
 
-These are the calls that came out of merging the ten roadmap sessions into one strategy ([docs/plans/strategy.md](../plans/strategy.md)). The first five are Ian's. Four came by question card and one by message. The defaults after them are agents' calls, and Ian can overturn any of them.
+These are the calls that came out of merging the ten roadmap sessions into one strategy ([docs/plans/strategy.md](../plans/strategy.md)). The first seven are Ian's. Six came by question card and one by message. The defaults after them are agents' calls, and Ian can overturn any of them.
 
 ## Ian's calls
 
 | Call | Verdict | Issue |
 |---|---|---|
 | The factory rung of each processing ladder: Create's machine on a belt, or a formed multiblock? | **Both, by act.** Create's machine on a belt at Acts 1-2. From Act 4, a formed factory on the Exile form step that adds a new step (grading, offcuts into parts, sorting), never only throughput. | #2365 |
-| Mekanism and Industrial Foregoing, which Ian asked the multiblocks session to consider | **Borrow designs.** No jars. Where an act lacks a process, one of their machines becomes our own formed multiblock. Earlier cuts stand. | (multiblocks session) |
+| Mekanism and Industrial Foregoing, which Ian asked the multiblocks session to consider | **Borrow designs**, no jars. Ian's later card in the multiblocks session settled which ones: "All 17 stand", the 17 native formed machines he picked there, including the Act 6 ore tier ([design-calls-multiblocks.md](design-calls-multiblocks.md)). | #2340-#2360 |
 | Create: Deep Seas, for sealed hulls and underwater travel | **Trial it.** Pin it and check its seal at the next boot. Keep it if a hull holds air. | #2367 |
 | Create's Factory Gauge and Redstone Requester, at Act 4 against Act 8's recursion signature | **Act 8, second road** beside AE2. AE2's assembler and pattern provider move to Act 8 as well. | #2368 |
+| Two pocket worlds (Cyberspace at Act 7, Iron's pocket dimension at Act 8) | Ian: "Let's keep cyberspace, and actually somehow make it an extension of applied energistics". Cyberspace is the one pocket world and Iron's pocket dimension is cut. How it extends AE2 goes to Ian as options before it is built. | #2375 |
+| Wither: Reincarnated and YUNG's Better End Island, on trial beside our reworks | **Keep both as bases.** Our Wither (#2293) and Ender Dragon (#2295) reworks build on their code and structures rather than from scratch. | #2372 |
 | Item logistics | Ian: "I'd also like create's belts to underpin satiscraftory / minetorio / item logistics in general." Create's belt is the one belt at every act. | #2369 |
 
 ## Defaults (agents' calls; Ian can overturn)

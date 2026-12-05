@@ -51,7 +51,7 @@ An act is complete when each slot below is filled by something no earlier act ha
 | Call | Ian | What it sets |
 |---|---|---|
 | The factory rung of each processing ladder | **Both, by act** | At Acts 1-2, the factory rung is Create's machine on a belt (the saw on a belt, after the sawhorse and crank sawmill). From Act 4, a formed factory built on the Exile form step adds a **new step**, never only more throughput: grading by quality, offcuts into parts, or sorting by species. Owners: processing tiers plus multiblocks (#2365). |
-| Mekanism and Industrial Foregoing | **Borrow designs** | No jars. Where an act lacks a process, one of their machines becomes our own formed multiblock on the form step. The multiblocks session's audits pick the candidates. Cuts stand. |
+| Mekanism and Industrial Foregoing | **Borrow designs** | No jars. Their machines become our own formed multiblocks on the form step. Ian's later card in the multiblocks session: "All 17 stand" (#2340-#2360, including the Act 6 ore tier). |
 | Create: Deep Seas | **Trial it** | Pin it, and check at the next boot that its hulls seal and hold air. If they do, it covers sealed rooms (#1075) and the empty underwater-travel slot (#868). Cosmonautics: Deep Air only with it (#2367). |
 | Factory Gauge and Redstone Requester | **Act 8, second road** | They move from Act 4 to Act 8 as Create's road to recursion beside AE2 (rule 13: many roads). AE2's assembler and pattern provider move from ledger Act 7 to Act 8 to match their signature (#2368). |
 | Create's belts under all item logistics (new) | **Ian's ask** | See § 3. |
@@ -112,9 +112,10 @@ From [mod-capabilities-1205.md](mod-capabilities-1205.md). Each item lands with 
 - **Emergent dungeons:**
   - Neo Vitae's procedural Demon Realm is a ready delve target.
   - Doomlike Dungeons (Forge 1.20.1, MIT) is a port candidate for building delve rooms (#1677). The default is still our own template sites (#2262).
-- **To settle (#2372):**
-  - Two pocket worlds, Cyberspace (Act 7) and Iron's pocket dimension (Act 8): keep one.
-  - Wither: Reincarnated and YUNG's Better End Island are on trial beside our own reworks (#2293, #2295): the reworks own the fights.
+- **Settled by Ian:**
+  - Cyberspace is the one pocket world and becomes an extension of AE2; Iron's pocket dimension is cut (#2375).
+  - Wither: Reincarnated and YUNG's Better End Island are kept as the bases of our Wither and Dragon reworks (#2293, #2295).
+- **Still to fix (#2372):**
   - Stale ROSTER notes: Northstar Redux, the Vintage Improvements port, Create: Blazing Hot and Bosses of Mass Destruction now have 1.21.1 builds.
   - A leftover Tom's Storage jar sits in `pack-run`.
 
