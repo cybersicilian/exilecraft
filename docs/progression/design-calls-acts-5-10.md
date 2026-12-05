@@ -46,3 +46,20 @@ The Act 10 signature (the Starlit Lens, #2284) names Prismium and Pyrrhium, so i
 - **Hangar musters** (opening an Act 9 hangar sends its crew to raid a town).
 - **Residents' fish asks**.
 - **Citadel shields** (a Reach citadel's shield waiting on its mid-boss and mob kills).
+
+## The eldritch end (2026-12-05, Ian's cards)
+
+Ian: "i in particular want the end to have a much more draematic aesthetic that is almost eldritch in nature - alien,
+bizzare, rifts erupting everywhere, etc." Direction page: [eldritch-end.md](eldritch-end.md).
+
+1. **Which end: both, escalating.** Strange in the End at Act 8, leaking into the overworld at Act 9, everywhere at
+   Act 10. The End restyle is #2380.
+2. **The Starwake turns alien** (recommended). Same spread code and the same win over the Dissonance; its matter is
+   the first from outside. #2288 rewritten.
+3. **Rifts open anywhere; wards hold them off** (recommended). Towns and bases too. The ward is the Act 9 Magnum ward
+   torch, which also keeps rifts out of its radius (default: no new block). The rift is #2377.
+4. **Reaches are entered through rifts, held open by a rift stabilizer multiblock** (Other: "Through the rifts, but
+   they need a rift stabilizer multiblock I think"). Input to #2286; the stabilizer is #2378.
+5. **The world itself changes in Act 10: all four** (multi-select). The sky breaks, scars stay, gravity and shape go
+   wrong near rifts, and sound goes wrong. #2379 (scars are part of #2377). This is a look, not a new sky-event
+   roster, so call 4's strike on sky events stands.
