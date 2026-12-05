@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-04 14:38 MST, by local-agent-mode-eng-journal: Test bundle rebuilt for Ian's end-to-end test: buildMods green with every unit test (Core 37, Commons 134, Legends 186) after 7c839f31 (Rapport word lines; scarf's deleted slim layers cut from the look files) and a Gson… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-04 21:17 MST, by local-agent-mode-eng-journal: Master list of systems, test and balance criteria (docs/master-list/): eight hand-written system pages and 327 generated per-mod pages covering all 23,903 ledger parts (tools/progression/master_list.py, --check). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -231,9 +231,8 @@ Older backlog (8 GB and performance, Lantern, pruning, Wake Hall, factory and po
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- **2026-12-04 14:38 MST** · local-agent-mode-eng-journal · `h-69aa71` — Test bundle rebuilt for Ian's end-to-end test: buildMods green with every unit test (Core 37, Commons 134, Legends 186) after 7c839f31 (Rapport word lines; scarf's deleted slim layers cut from the look files) and a GsonHelper-free StepProcess (another session… **Next:** Ian plays the everything (test) profile end to end. **Issues:** opened #2235; closed #2178, #2179.
-- **2026-12-04 14:08 MST** · local-agent-mode-eng-journal · `h-be42e8` — /exile sim setup (5798828e): gives a server its own simulation database from inside the game. **Next:** Ian: in the everything (test) profile, /exile sim (should list Coral's economy within a minute of loading), and /exile sim setup on a fresh instance. **Issues:** opened #2234.
-- **2026-12-04 13:37 MST** · local-agent-mode-eng-journal · `h-722f6a` — Place names, wider voices (475ef8c8): voices.json forms Settler 160 -> 258, Starwatch 68 -> 116, Artificer 63 -> 107; every Settler kind, water, peak and town has 6-10 forms; Starwatch and Artificer name their own towns. **Next:** Read region names on a fresh in-game world (the globe tool is stand-in terrain); if a neighbour repeat still shows, steer forms apart like Regions.takenNear does for stems. **Late for:** `h-5e6557`.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-04 21:17 MST** · local-agent-mode-eng-journal · `h-f98f79` — Master list of systems, test and balance criteria (docs/master-list/): eight hand-written system pages and 327 generated per-mod pages covering all 23,903 ledger parts (tools/progression/master_list.py, --check). **Next:** #2250 apply the monster level curve; #2256 JUnit and cargo test in CI; #2251 settle station acts (clears 255 workbench flags); Ian sketches on the canvas, then an agent carries it out per the canvas… **Issues:** opened #2249, #2250, #2251, #2252, #2253, #2254, #2255, #2256, #2258, #2260.
 <!-- /composite:deltas -->
 
 Detailed recent deltas are preserved in [the 2 December archive](docs/handoff/pack-state/94-handoff-deltas-2026-12-02.md) and `ej handoff log`.
