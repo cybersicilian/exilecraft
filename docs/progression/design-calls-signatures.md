@@ -3,8 +3,8 @@
 Ian asked for a pacing pass so the ten acts tell the progression's story, then: "Each act should have a signature
 technological challenge", and "Each act in the pacing should require a new type of challenge as well, not just 'get
 more resources'." The result is [signatures.md](signatures.md): one required, challenge-framed node per act tab, each
-a kind of problem no earlier act posed. These are the calls made on the way, each with the default applied. Ian may
-overturn any of them; the alternatives are named.
+a kind of problem no earlier act posed. These are the calls made on the way, each with the default applied and the
+alternative named. **Ian kept the defaults** (2026-12-05: "Keep the defaults"), so they are settled.
 
 | # | Call | Default applied | Alternative |
 |---|---|---|---|
