@@ -130,6 +130,13 @@ left, 16 razed by one, 2 asked for by a friend's letter):
 So the in-game builder is: shell template at `RealmData.spot` → window at the threshold → interior plot laid from
 `Delves.plan` → room bounds saved for `Anchors`.
 
+**Builder notes** (orchestration session, docs/plans/strategy.md, 2026-12-05): our template sites (#2262) stay the
+default. Neo Vitae's Demon Realm (installed, procedural rooms) is a ready interior target, and Doomlike Dungeons
+(Forge 1.20.1, MIT) a port candidate for room geometry. The per-act residents (#1074) and one place per act (#2289)
+may ride the same delve contract. The director reads invasions as tension and never schedules them (the defence
+session owns arrivals, #2287); its battle reports are an input for deeds (#1662); the claim-to-arc mapping in
+`story/Hooks` is the CK3 session's.
+
 ## Open work
 
 - [#1677](https://github.com/cybersicilian/exilecraft/issues/1677) Build each delve in the world at its site (the
