@@ -231,7 +231,7 @@
   "hype": "a red cone megaphone with a white rim",
   "scouting_report": "a brown leather folder with a brass buckle and a tan edge",
   "read_the_play": "a small green chalkboard in a wooden frame with white chalk lines",
-  "championship_season": "a gold trophy cup with two curved handles"
+  "championship_season": "a gold championship belt with a big round centre plate and a red leather strap"
  },
  "collector": {
   "eye_for_it": "a round glass magnifying lens with a wooden handle and a bright blue glint",
@@ -335,7 +335,7 @@
   "blow_it_back": "a long wooden blowgun with a green feathered dart"
  },
  "digging": {
-  "steady_brush": "a soft round brush with a bone handle and tan bristles",
+  "steady_brush": "a flat dusting brush: a wide rectangular wooden block with a dense row of tan bristles along one edge",
   "clay_nose": "a lump of orange clay with a glittering white sparkle",
   "backfill": "a wide iron-bladed shovel with a wooden shaft and a mound of brown dirt",
   "mole": "a small brown mole with a pink nose and big pale digging claws",
@@ -882,7 +882,7 @@
   "backlash": "a coiled steel spring with a purple glow",
   "shed": "a pale curled snakeskin shed",
   "unbind": "an open pair of silver shears with a purple thread between the blades",
-  "counterspell": "a brass candle snuffer cone on a long thin rod",
+  "counterspell": "a purple spell bolt broken in two pieces with a silver ring around the break",
   "steal_blessing": "a glowing golden feather"
  },
  "masonry": {
@@ -903,7 +903,7 @@
   "float": "a smooth grey river pebble with a rust-orange stripe",
   "gossan": "a rust-orange crumbly rock lump with a red-brown crust",
   "tap_test": "a geologist hammer with a pointed end and a square face",
-  "assayer": "a brass balance scale with two pans",
+  "assayer": "a small grey clay assay cup holding one bright bead of gold",
   "dowsing": "a forked hazel dowsing rod with bark and green buds",
   "vein_map": "a folded parchment map with a gold ore vein squiggle",
   "lodestar": "a dark lodestone rock with a bright silver star glint",
@@ -956,7 +956,7 @@
   "long_look": "a tall wooden periscope tube with two angled brass mirrors"
  },
  "overachiever": {
-  "humblebrag": "a gold medal on a blue ribbon",
+  "humblebrag": "a gold star pin badge on a folded blue cloth lapel",
   "study_group": "a stack of three coloured notebooks tied with twine",
   "muscle_memory": "an iron dumbbell with a worn leather grip",
   "no_days_off": "a green leather waterskin with a wooden stopper",
@@ -1498,7 +1498,7 @@
   "never_surprised": "a tall black iron brazier with a bright flame"
  },
  "wayfarer": {
-  "hit_the_ground_running": "a brass stopwatch with a red button",
+  "hit_the_ground_running": "a brown leather sandal with small white wings at the heel",
   "safe_passage": "a conical straw traveller hat with a green cord",
   "fellow_travellers": "a wooden wagon wheel with an iron rim"
  },
