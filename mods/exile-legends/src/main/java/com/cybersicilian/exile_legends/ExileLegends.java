@@ -49,6 +49,7 @@ public final class ExileLegends {
         com.cybersicilian.exile_legends.seep.SeepInit.init(modBus);
         com.cybersicilian.exile_legends.heat.HeatInit.init(modBus);
         com.cybersicilian.exile_legends.wanderers.WanderersInit.init(modBus);
+        com.cybersicilian.exile_legends.emporium.EmporiumInit.init(modBus);   // Rhev Boul's Emporium (docs/emporium.md)
 
         IEventBus game = NeoForge.EVENT_BUS;
         game.addListener((AddReloadListenerEvent e) -> e.addListener(ChronicleTemplates.INSTANCE));

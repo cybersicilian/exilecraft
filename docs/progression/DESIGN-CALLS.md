@@ -7492,3 +7492,21 @@ convert those into structural analogues and create that into a workflow?", and t
 6. **Claude models, ChatGPT draws** (Ian, 2026-12-04: "use ChatGPT and you start modelling it yourself"). No
    image-to-3D: ChatGPT draws the concept, elevation and an architect's sheet; Claude scripts the building in Blender
    from `tools/blender/kit.py`. The first piece, the Basilica of the Lens, closed #2263.
+
+## Rhev Boul's Emporium (2026-12-04, Ian's calls)
+
+Ian: "Rhev Boul's Emporium of Mystical Supplies and Sundries is a magical store that can appear through any door
+randomly on occasion." Built in Exile Legends `emporium/`; [docs/emporium.md](../emporium.md).
+
+1. **The door rules are Ian's** (his words): never behind the same door twice, never within 4 chunks of the last door,
+   never two at once, never twice within an in-game week, and open until everyone has left the shop. In code
+   (`DoorRules`), not data.
+2. **The stock is random junk** (Ian: "a vast variety of random crap a la Terraria's Traveling Merchant ... imagine a
+   dirt block with Infinity on it"): any obtainable item up to the shopper's act (one lot may be from the next act),
+   with absurd enchantments, grand names and provenance lines. "Nothing strictly overtly useful."
+3. **Curios kept** (by card): Lawn Flamingo (draws his door), Disco Ball (townsfolk dance; their town's mood +5 next
+   day), Kazoo (farm animals follow you for 30 s). The other thirteen proposed were declined.
+4. **An intro cutscene** (Ian: "rhev boul needs an intro cutscene"): once per player, first visit, boss-intro bars
+   and a name card, "Rhev Boul, Purveyor of Sundries" (default: a Borderlands character card played for laughs).
+5. **Defaults where Ian skipped the cards:** coins only (no odd bargains); a blow gets you thrown out and banned for 90
+   days, he can't be hurt in his shop; first act 1; a 2% chance a door, ×4 within 32 blocks of a flamingo; markup ×3.
