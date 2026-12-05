@@ -1153,8 +1153,8 @@ filled map is the survey map (#239). The plan and what's left is #520.
     open grave he was dug from, its earth heaped beside it, by a cairn whose dressed stone is cut "Gepetto, Loyal Father"
     and in Urun under it, *Gepetto lurshel oda* (`WakeLibrary.gepetto`, `cairn_gepetto` in tools/urun/grove.py,
     `carving/CarvedStoneBlock`, #2270). He carries an atlas, his rations gone off (stale bread, spoiling mutton, Rot, by the loot function
-    `exile_core:spoil`), a few coins, a ratty rag doll and his child's folded note, *Onrot vahayo. Ummak.* ("Keep safe.
-    Daddy."), which unfolds in the hands like every letter and note (`cue/client/LetterScreen`, #2272). He is
+    `exile_core:spoil`), a few coins, a ratty rag doll and a folded note from his child Silvie, *Onrot vahayo ummak* ("Keep
+    safe, daddy"), which unfolds in the hands like every letter and note (`cue/client/LetterScreen`, #2272). He is
     `exile_frontier:looted_corpse` (loot `chests/wake_corpse`): each player searches him for their own atlas, as Lootr
     keeps chests (`corpse/LootedCorpseBlockEntity`). Any structure can lay such a corpse with `LootedCorpseBlock.place`.
   - It works anywhere in your inventory, best in its own Curios slot (`atlas`).

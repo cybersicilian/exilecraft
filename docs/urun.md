@@ -27,6 +27,7 @@ every word. A player with a notebook can work it out without the skill, and the 
 | Places | Small words after the noun: *hos* under, *hal* over/up, *sel* beside, *tor* before, *bek* after, *gir* round, *ve* for | *ruk hos*, under the oak |
 | Verbs | `-ka` past, `-ri` future, `-o` command, `-ash` done-to (participle), `-an` the doing (gerund), `ma-` not | *golash eka*, was buried; *makeso*, do not cut |
 | "To be" | Nothing in the present; *eka* was, *eri* will be | *Dunimun borim ruk eka*: the bells' frames were oak |
+| Speaking to someone | The one spoken to bare, after the verb, last, with no comma | *Onrot vahayo ummak*: safe-ACC keep-IMP daddy, "Keep safe, daddy" |
 | Questions | *ne* at the end | *Nek dunimut dunri ne?* Who will ring the bells? |
 | Said or known | The clause, then *ya*, before the verb | *... perari ya hat urka*: told him that (the hall) would open |
 | Derivation | `-ur` one who does, `-la` place of, compounds head-last | *hunur* woodward (wood-one), *dunla* foundry (bell-place), *rukpip* acorn (oak-seed) |
@@ -59,7 +60,7 @@ python3 tools/urun/urun.py -g "Einhar planted the oak."
 
 The parser is made for plain written sentences, the pack's own voice. It handles subjects, objects, places, times,
 "of", lists with "and", apposition ("Einhar, woodward of the order"), passives, "there was", commands, questions,
-"to" + verb, and "that" + what was said. Relative clauses without "that" ("the oak he planted") and long nested
+"to" + verb, "that" + what was said, and the one spoken to ("Keep safe, daddy", `Translator._vocative`). Relative clauses without "that" ("the oak he planted") and long nested
 sentences come out muddled: write them as two sentences, then check the gloss.
 
 ## In the game

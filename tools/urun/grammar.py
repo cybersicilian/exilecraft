@@ -77,7 +77,7 @@ class Translator:
         if not (w.pos - {"aux"}) or (w.pos <= {"noun", "verb", "adj"} and "verb" not in w.pos):
             self._inflected(w)
         if not w.pos:
-            if text[0].isupper():
+            if text[0].isupper() and not (first and low in self.u.coined):  # a coined word may open a sentence
                 w.pos.add("name")
                 self.unknown.discard(low)
                 return w
@@ -182,16 +182,31 @@ class Translator:
                 words.append(Word(t, t, "", {"punct"}))
         words = self._join_numbers(words)
         words = [w for i, w in enumerate(words) if not (w.low == "," and i + 1 < len(words) and "conj" in words[i + 1].pos)]
+        words, called = self._vocative(words)
         out: list[Tok] = []
         for clause_conj, clause in self._clauses(words):
             if clause_conj:
                 out.append(Tok(self.u.lex("conjunctions")[clause_conj.low], clause_conj.low.upper(), clause_conj.low))
             out += self.clause(clause, question=end == "?")
+        out += self.np(called, None)
         if out and out[0].urun:
             out[0].urun = out[0].urun[0].upper() + out[0].urun[1:]
         if end:
             out.append(Tok(end))
         return out
+
+    def _vocative(self, words: list[Word]) -> tuple[list[Word], list[Word]]:
+        """The one spoken to ("Keep safe, daddy." / "Daddy, keep safe."): set off by a comma, nouns or a name with no
+        verb or preposition, beside a clause that has one. Urun says it bare, with no comma, after the verb, last."""
+        def called(ws: list[Word]) -> bool:
+            return bool(ws) and len(ws) <= 3 and not self._has_verb(ws) and any(w.pos & {"noun", "name"} for w in ws) \
+                and all(w.pos & {"noun", "name", "adj"} or "gen" in w.feats or w.low in ("my", "our") for w in ws)
+        commas = [i for i, w in enumerate(words) if w.low == ","]
+        if commas and called(words[commas[-1] + 1:]) and self._has_verb(words[:commas[-1]]):
+            return words[:commas[-1]], words[commas[-1] + 1:]
+        if commas and called(words[:commas[0]]) and self._verb_index(words[commas[0] + 1:]) == 0:
+            return words[commas[0] + 1:], words[:commas[0]]
+        return words, []
 
     def _join_numbers(self, words: list[Word]) -> list[Word]:
         """A number spelled in several words ("one hundred and forty-four", "two dozen") becomes one figure."""
