@@ -160,6 +160,7 @@ class Person:
     hair: tuple[str, str]  # style, colour
     picks: dict = field(default_factory=dict)  # slot -> part or (part, colour)
     wears: tuple[W, ...] = ()
+    dress: str = ""  # an outfit of another specialist's, for people without one of their own
 
 
 PEOPLE: dict[str, Person] = {
@@ -182,6 +183,8 @@ PEOPLE: dict[str, Person] = {
     "sapper": Person(False, "umber_brown", "brown", ("buzzed", "black"), {"beard": "handlebar", "scar": "brow"},
                      (W("kettle"), W("scarf", "red"))),
     "zoologist": Person(True, "honey", "green", ("ponytail", "chestnut"), {"hide": "weathered", "face": "round"}, (W("pith_helmet"),)),
+    "realtor": Person(True, "olive", "green", ("bun", "dark_brown"), {"face": "smiling", "makeup": ("eye_shadow", "gold")},
+                      (W("beret", "plum"), W("waistcoat", "navy")), dress="shopkeeper"),
 }
 
 
@@ -253,6 +256,6 @@ def folk() -> dict[Path, bytes]:
     out[FRONTIER / "exile_appearance/residents.json"] = js({
         "parts": [local(f.__name__, "exile_frontier") for f in D.SPECIALISTS.values()]})
     out[FRONTIER / "exile_looks/residents.json"] = js({"people": {
-        f"exile_frontier:{k}": {"look": look(p, D.SPECIALISTS[k].__name__), **({"wears": wears(*p.wears)} if p.wears else {})}
+        f"exile_frontier:{k}": {"look": look(p, p.dress or D.SPECIALISTS[k].__name__), **({"wears": wears(*p.wears)} if p.wears else {})}
         for k, p in PEOPLE.items()}})
     return out
