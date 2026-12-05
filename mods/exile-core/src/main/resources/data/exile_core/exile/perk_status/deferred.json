@@ -233,5 +233,9 @@
   "jumping": "no verb yet; wave 9 (#1837)",
   "sneaking": "no verb yet; wave 9 (#1837)",
   "sprinting": "no verb yet; wave 9 (#1837)",
-  "recovery": "no verb yet; wave 9 (#1837)"
+  "recovery": "no verb yet; wave 9 (#1837)",
+  "navigation": "no verb yet; the niche skills' follow-up; the compass bar that sharpens with the skill already acts (#1821)",
+  "observation": "no verb yet; the niche skills' follow-up (#1821)",
+  "precision": "no verb yet; the niche skills' follow-up (#1821)",
+  "self_awareness": "no verb yet; the niche skills' follow-up; the vitals that read finer with the skill already act (#1821)"
 }

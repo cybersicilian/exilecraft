@@ -7449,3 +7449,7 @@ visual". Details in `families/vehicles.md` § "Carts work like Eco's"; check in 
    `VehicleKind` and `#exile_core:load/*`.
 3. **A load drags**: up to 30% slower at full, 60% for a person pulling the animals' supply cart.
 4. **The load is a pile as big as the weight**, layer by layer from the middle out, heaping over the boards when full.
+
+## Unwired perks stay in the draft (2026-12-04, Ian's call)
+
+Only 138 of the 1,194 skill perks act yet; the rest are deferred in `exile/perk_status/deferred.json` under #1818-#1821, #1837 and #2233. Asked whether the level-up draft should deal only perks that act until the rest land, Ian said "No, keep offering". The draft keeps dealing every eligible perk; each one's verb lands under its issue. Feats are all wired (38 of 38, `check_traits.py`).
