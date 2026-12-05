@@ -226,7 +226,7 @@ def main(argv):
     index = argv[argv.index("--index") + 1] if "--index" in argv else CONTENT_INDEX
     settle, (_, _, _, unsettled, _) = rules(index)
     written, ours, bad = [], [], set()
-    for tid, table in sorted(audit.loot_tables(run).items()):
+    for tid, table in sorted(audit.loot_tables(run, index).items()):
         if audit.disabled(table) or table.get("type") == "minecraft:equipment":
             continue
         ns, path = tid.split(":", 1)

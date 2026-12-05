@@ -64,14 +64,24 @@ def loot_items(o, acc):
 OUR_TABLES = {}   # table id -> source path, for the tables loot_tables() last read from our own mods' sources
 
 
-def loot_tables(run):
-    """{table id: parsed json}: the jars' tables, our own mods' sources over them, then the data pack's."""
-    tables = {}
+def indexed(idx):
+    """The jar names the content index lists (index.tsv's first column); empty (read every jar) without one."""
+    tsv = os.path.join(idx, "index.tsv")
+    return {ln.split("\t", 1)[0] for ln in open(tsv).read().splitlines()[1:] if ln} if os.path.isfile(tsv) else set()
+
+
+def loot_tables(run, idx=_IDX):
+    """{table id: parsed json}: the jars' tables, our own mods' sources over them, then the data pack's. A pack-run
+    keeps jars of mods that left the pack; only the jars the content index lists are read (as structure_loot.py)."""
+    tables, listed = {}, indexed(idx)
     jars = glob.glob(os.path.join(run, "client/mods/*.jar")) + glob.glob(os.path.join(run, "server/mods/*.jar"))
     mc = os.path.expanduser("~/Library/Application Support/minecraft/versions/1.21.1/1.21.1.jar")
     for jar in ([mc] if os.path.exists(mc) else []) + sorted(jars):
-        if os.path.basename(jar).startswith("exile_"):
+        b = os.path.basename(jar)
+        if b.startswith("exile_"):
             continue   # our own mods: read from their sources below, so a table the tree dropped is gone here too
+        if listed and jar != mc and b not in listed:
+            continue   # a mod that left the pack
         try:
             z = zipfile.ZipFile(jar)
         except (zipfile.BadZipFile, OSError):
@@ -111,7 +121,7 @@ def main(argv):
     for rid, r in sorted(w.recipes.items()):
         if w.possible(r):
             found += [f"recipe {rid} -> {o}" for o in outputs(r, []) if cut(o)]
-    for tid, t in sorted(loot_tables(run).items()):
+    for tid, t in sorted(loot_tables(run, idx).items()):
         if disabled(t):
             continue
         worn = AI_RANGED if t.get("type") == "minecraft:equipment" else set()
