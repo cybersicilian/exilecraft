@@ -326,3 +326,26 @@ sombreros (Core's vanity tag is built on Alex's, Simple Hats' comes from its bag
 with its own mob); Spawn's sunflower, a crop that turns with the sun, beside vanilla's and Blooming Nature's.
 The dead end, the automaton gear, already had its verb (`AutomatonEntity` names it with taming and healing).
 The shared names that are different things, and the choices left for Ian, are in the pass's report.
+
+## Sunflower and banana, 1 Dec 2026 (#1403, Ian's cards)
+
+Two of those choices came back by card; they supersede the banana and sunflower lines above.
+
+- **Spawn's sunflower is the seed crop** ("Vanilla's, Spawn's as a crop"). Spawn replaced vanilla's sunflower patch
+  with its own in every biome that lists it: the biome modifier `spawn:replace_sunflowers` (type
+  `spawn:replace_feature`), on while its config `vanilla_changes.sunflower_replacement` is true, the default; the pack
+  ships no `spawn-server.toml`. The data pack switches the modifier off at its own id
+  (`data/spawn/neoforge/biome_modifier/replace_sunflowers.json`, `neoforge:none`), so sunflower plains grow vanilla's
+  sunflower (Blooming Nature's side is in letsdo.md) and nothing places Spawn's. It stays, with rows of its own:
+  `spawn:sunflower` (verb: grow; it turns with the sun and sets seeds each morning, picked by hand) and
+  `spawn:sunflower_seeds` (verb: plant). The first seeds come from Spawn's own recipe, two vanilla sunflowers for
+  three seeds; after that the crop feeds itself. It still shares vanilla's name "Sunflower": the rename is the
+  coordinator's (the report proposes one).
+- **The banana is Alex's** ("Alex's Mobs' banana"). `alexsmobs:banana` has its own row and the pack's food row;
+  Fish of Thieves' and Oritech's merge into it (food.md, late-tech.md). Gorillas and capuchins take it natively
+  (`#alexsmobs:bananas`, which the jar fills from `#c:crops/banana` and `#c:fruits/banana`); the pack's addition to
+  that tag stays only so a banana of a merged id already held still feeds and slices. Alex's loot modifier
+  `alexsmobs:banana_drop` already sheds a banana from `minecraft:blocks/jungle_leaves` (one in 200 by its default
+  config, never with Silk Touch or shears), so the pack's jungle leaves table lost its own banana pool (vanilla.md).
+  The pack's jungle canopy is Dynamic Trees leaves with their own loot table, and `#alexsmobs:drops_bananas` holds only
+  `minecraft:jungle_leaves`, so the leaf drop and the gorilla's foraging rarely fire: the banana plant is the source.

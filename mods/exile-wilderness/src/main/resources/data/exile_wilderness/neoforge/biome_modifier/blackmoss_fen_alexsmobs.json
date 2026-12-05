@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alexsmobs"
+    }
+  ],
+  "type": "neoforge:add_spawns",
+  "biomes": "exile_wilderness:blackmoss_fen",
+  "spawners": [
+    {
+      "type": "alexsmobs:moose",
+      "maxCount": 2,
+      "minCount": 1,
+      "weight": 5
+    },
+    {
+      "type": "alexsmobs:crow",
+      "maxCount": 4,
+      "minCount": 2,
+      "weight": 6
+    }
+  ]
+}

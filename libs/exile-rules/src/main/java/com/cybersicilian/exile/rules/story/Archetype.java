@@ -27,5 +27,7 @@ public enum Archetype {
     /** A people who deal with players offers a relic for a deed with a price. */
     BARGAIN,
     /** A house's line: service up the titles, then its crisis. */
-    ORDER_LINE
+    ORDER_LINE,
+    /** A beast that still raids (#1680): slay it in its lair for the house it wronged, or see its prey through. */
+    BOUNTY
 }

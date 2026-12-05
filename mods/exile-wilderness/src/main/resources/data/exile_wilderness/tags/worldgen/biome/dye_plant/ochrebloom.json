@@ -1,6 +1,10 @@
 {
   "values": [
     {
+      "id": "exile_wilderness:banded_scarps",
+      "required": false
+    },
+    {
       "id": "minecraft:badlands",
       "required": false
     },

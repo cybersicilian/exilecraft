@@ -1,0 +1,108 @@
+{
+  "skill": "wayfarer",
+  "area": "super",
+  "importance": 3,
+  "discovered": "New skill: Wayfarer. You have left the house.",
+  "trained_by": "training any skill under it",
+  "stations": "None",
+  "groups": [
+    {
+      "id": "roads",
+      "name": "Roads",
+      "skills": [
+        "exploration",
+        "getting_lost",
+        "navigation",
+        "caravaneering",
+        "spelunking"
+      ]
+    },
+    {
+      "id": "footing",
+      "name": "Footing",
+      "skills": [
+        "agility",
+        "swimming",
+        "skating",
+        "falling",
+        "jumping",
+        "sneaking",
+        "sprinting"
+      ]
+    },
+    {
+      "id": "passage",
+      "name": "Passage",
+      "skills": [
+        "riding",
+        "helm",
+        "gliding",
+        "hitchhiking"
+      ]
+    },
+    {
+      "id": "perils",
+      "name": "Perils",
+      "skills": [
+        "trapfinding",
+        "getting_ambushed"
+      ]
+    }
+  ],
+  "root": {
+    "name": "Wayfarer",
+    "text": "Free: names Wayfarer as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "wayfarer.learning",
+      "at99": 0.25,
+      "text": "Wayfarer skills train faster",
+      "kind": "custom"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "a Wayfarer skill you find starts at level 5"
+    },
+    {
+      "level": 45,
+      "text": "a Wayfarer skill you find starts at level 10"
+    },
+    {
+      "level": 70,
+      "text": "a Wayfarer skill you find starts at level 15"
+    },
+    {
+      "level": 99,
+      "text": "a Wayfarer skill you find starts at level 20"
+    }
+  ],
+  "branches": [
+    {
+      "id": "mastery",
+      "name": "Mastery",
+      "nodes": [
+        {
+          "id": "hit_the_ground_running",
+          "name": "Hit the Ground Running",
+          "text": "land from more than 4 blocks up and you are off at a run for 4 seconds",
+          "level": 15
+        },
+        {
+          "id": "safe_passage",
+          "name": "Safe Passage",
+          "text": "while you ride, sail or glide, hostiles more than 16 blocks off take no notice of you",
+          "level": 40
+        },
+        {
+          "id": "fellow_travellers",
+          "name": "Fellow Travellers",
+          "text": "Safe Passage covers everyone within 16 blocks of you, on foot or not",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

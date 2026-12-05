@@ -1,0 +1,19 @@
+{
+  "entity": "irons_spellbooks:pyromancer",
+  "kind": "townsfolk",
+  "act": 4,
+  "level": 34,
+  "habitat": [
+    "#minecraft:is_hill",
+    "#minecraft:is_forest",
+    "#c:is_plains",
+    "#c:is_swamp",
+    "irons_spellbooks:pyromancer_tower"
+  ],
+  "drops": "irons_spellbooks:entities/pyromancer",
+  "resistances": [
+    "fire"
+  ],
+  "lore": "exile_bestiary.account.irons_spellbooks.pyromancer",
+  "behaviour": "exile_core.bestiary.irons_spellbooks.pyromancer.behaviour"
+}

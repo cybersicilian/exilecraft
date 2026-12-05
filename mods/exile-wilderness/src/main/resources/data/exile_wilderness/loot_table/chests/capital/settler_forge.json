@@ -1,0 +1,58 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 2,
+        "max": 4
+      },
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_wilderness:site/capitals/ingots_act1",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_wilderness:site/capitals/nuggets_act1",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_wilderness:site/capitals/ores_act1",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_wilderness:site/capitals/moulds_act1",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_wilderness:site/capitals/reagents_act1",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_wilderness:site/capitals/parts_act1",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 2,
+            "max": 6
+          }
+        }
+      ],
+      "name": "exile_coins"
+    }
+  ]
+}

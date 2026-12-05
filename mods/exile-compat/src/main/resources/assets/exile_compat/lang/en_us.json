@@ -1,5 +1,5 @@
 {
-  "exile_compat.hint.trading_post_hall": "A Trading Post opens only in a Market Hall: an enclosed room of its own, about a 7 by 6 floor and three blocks high.",
+  "exile_compat.hint.trading_post_hall": "A Trading Post only opens in a Market Hall: an enclosed room at least about 7 by 6 and three blocks high.",
   "exile_compat.numismatics.coin.spur": "Garnet",
   "exile_compat.numismatics.coin.spur.plural": "Garnets",
   "exile_compat.numismatics.coin.bevel": "Ten Garnets",

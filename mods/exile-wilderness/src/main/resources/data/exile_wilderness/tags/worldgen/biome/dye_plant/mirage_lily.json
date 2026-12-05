@@ -1,6 +1,10 @@
 {
   "values": [
     {
+      "id": "exile_wilderness:saltcrust_flats",
+      "required": false
+    },
+    {
       "id": "terralith:white_mesa",
       "required": false
     },

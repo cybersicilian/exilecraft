@@ -215,9 +215,9 @@ light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__
 light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:pylon_segment,HV Pylon Segment,block,4,Steel plates (Act 4),exile:workbench,engineering,22,recipe,datapack,,
 light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:pylon_top,HV Pylon Top,block,4,Steel plates (Act 4),exile:workbench,engineering,22,recipe,datapack,,
 light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:mast_lightning_rod,Pylon Lightning Rod,block,4,Steel plates (Act 4),exile:workbench,engineering,22,recipe,datapack,,
-light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:transformer,Transformer,block,4,"Steel plates (Act 4), copper windings (C10a, #404)",exile:workbench,engineering,22,recipe,datapack,,2% loss per step (config)
+light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:transformer,Transformer,block,-,Cut,,,,cut,datapack,immersiveengineering:transformer,"Rule 1 (Ian, 2026-12-01, by card): one transformer, Immersive Engineering's, on the wire the pylons carry. Recipe removed by output"
 light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:transformer_box,Transformer Station,block,4,Steel plates (Act 4),exile:workbench,engineering,22,recipe,datapack,,
-light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:high_voltage_battery,High Voltage Battery,block,4,Steel plates (Act 4),exile:workbench,engineering,22,recipe,datapack,,The HV grid's store (made from a CA accumulator)
+light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:high_voltage_battery,High Voltage Battery,block,-,Cut,,,,cut,datapack,createaddition:modular_accumulator,"Rule 1 (Ian, 2026-12-01, by card): its HV grid goes with its transformer; the modular accumulator is the grid's store. Recipe removed by output"
 light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:low_voltage_battery,Low Voltage Battery,block,-,Cut: second battery,,,,cut,datapack,createaddition:modular_accumulator,
 light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:solar_panel*,"Solar panels (small, medium, large)",block,-,"Cut: one solar generator, and free power waits for Act 7",,,,cut,datapack,oritech:big_solar_panel_block,
 light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:wind_turbine_*,"Wind turbines (small, medium, large)",block,-,Cut: wind is Create's windmill,,,,cut,datapack,create:windmill_bearing and createaddition:alternator,
@@ -278,7 +278,7 @@ powergrid,powergrid:portable_*,"Portable drill, saw, battery",item,-,Cut (gear r
 powergrid,powergrid:electro*,"Electro-Baton, Electro-Zapper",item,-,Cut (gear rule),,,,cut,datapack,Tinkers weapons (gear family),
 powergrid,powergrid:*switch,Switches,block,-,Cut: second switchgear,,,,cut,datapack,light_bulb_addon_create_crafts_and__addions:main_switch,
 powergrid,powergrid:*gauge,Gauges,block,-,Cut: second meters,,,,cut,datapack,light_bulb_addon_create_crafts_and__addions:power_meter,
-powergrid,powergrid:transformer_*,Transformers,block,-,Cut: second transformer,,,,cut,datapack,light_bulb_addon_create_crafts_and__addions:transformer,
+powergrid,powergrid:transformer_*,Transformers,block,-,Cut: second transformer,,,,cut,datapack,immersiveengineering:transformer,
 powergrid,powergrid:fuse_holder,Fuse Holder,block,-,Cut: second fuses,,,,cut,datapack,light_bulb_addon_create_crafts_and__addions:fuse_box,
 powergrid,powergrid:copper_plating*,"Copper plating, slab, stairs",block,-,Cut with the mod,,,,cut,datapack,minecraft:cut_copper (decor),
 powergrid,powergrid:acid*,Blazing acid,fluid,-,Cut with circuit etching,,,,cut,datapack,ChemLib acids (materials family),

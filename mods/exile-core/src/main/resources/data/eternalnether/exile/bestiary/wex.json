@@ -1,0 +1,19 @@
+{
+  "entity": "eternalnether:wex",
+  "kind": "monster",
+  "act": 4,
+  "level": 34,
+  "habitat": [
+    "eternalnether:catacomb",
+    "betterfortresses:fortress"
+  ],
+  "drops": "eternalnether:entities/wex",
+  "weaknesses": [
+    "blunt"
+  ],
+  "resistances": [
+    "piercing"
+  ],
+  "lore": "exile_bestiary.account.eternalnether.wex",
+  "behaviour": "exile_core.bestiary.eternalnether.wex.behaviour"
+}

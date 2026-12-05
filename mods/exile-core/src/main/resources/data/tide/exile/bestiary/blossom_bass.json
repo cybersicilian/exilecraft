@@ -1,0 +1,12 @@
+{
+  "entity": "tide:blossom_bass",
+  "kind": "critter",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "minecraft:cherry_grove"
+  ],
+  "drops": "tide:entities/blossom_bass",
+  "lore": "exile_bestiary.account.tide.blossom_bass",
+  "behaviour": "exile_core.bestiary.tide.blossom_bass.behaviour"
+}

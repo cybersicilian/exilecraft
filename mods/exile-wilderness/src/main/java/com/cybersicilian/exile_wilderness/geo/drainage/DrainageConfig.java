@@ -14,9 +14,9 @@ import com.google.gson.JsonObject;
  * @param lakeCells   ...and at least this many cells across
  * @param lakeMaxDepth deepest a lake stands over its floor; deeper basins drain underground below their brim
  * @param lakeMaxCells most cells a lake covers; a bigger basin's lake stands lower and drains underground
- * @param minHalf     a headwater's half-width in blocks
+ * @param minHalf     the half-width every stream has in blocks, before what it carries adds to it
  * @param widthScale  half-width added per square root of catchment over widthArea
- * @param widthArea   the catchment, in cells, each widthScale of half-width is counted against
+ * @param widthArea   the catchment (in cells of full rain) that adds one widthScale; at streamArea, a headwater's width
  * @param maxHalf     the widest half-width
  * @param tunnelCover ground deeper than this over the water makes a tunnel rather than an open cut (a gorge up to
  *                    this deep); the valley's sides are cut no deeper than this either
@@ -32,7 +32,7 @@ public record DrainageConfig(boolean enabled, int cell, double streamArea, doubl
                              int lakeMaxDepth, int lakeMaxCells, double minHalf, double widthScale, double widthArea,
                              double maxHalf, int tunnelCover, int headroom, double jitter, double bow, double current,
                              double riverArea) {
-    public static final DrainageConfig DEFAULT = new DrainageConfig(true, 32, 8, 0.15, 3, 2, 12, 600, 2.2, 2.4, 100, 12.0,
+    public static final DrainageConfig DEFAULT = new DrainageConfig(true, 32, 8, 0.15, 3, 2, 12, 600, 0.4, 1.7, 8, 16.0,
             8, 2, 0.3, 0.15, 0.015, 200);
 
     public static DrainageConfig parse(JsonObject o) {

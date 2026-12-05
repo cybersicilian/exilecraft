@@ -102,10 +102,11 @@ public enum CompatPatch {
      */
     SEAMLESS_LEAVE_SCREENSHOT("LeaveScreenshotMixin", null, Mods.SEAMLESS_LOADING_SCREEN),
     /**
-     * Create Cosmonautics redraws its star plasma texture five times a second instead of every tick, a fifth of the
-     * render thread ({@code cosmonautics.StarPlasmaRateMixin}, FPS pass of 30 Nov).
+     * Create Cosmonautics' sun texture is redrawn five times a second instead of every tick (FPS pass of 30 Nov), on a
+     * background thread instead of the render thread, where it still took 15% at every graphics profile
+     * ({@code cosmonautics.StarPlasma}, FPS pass of 2 Dec).
      */
-    COSMONAUTICS_STAR_PLASMA("StarPlasmaRateMixin", null, Mods.COSMONAUTICS),
+    COSMONAUTICS_STAR_PLASMA("StarPlasmaMixin", null, Mods.COSMONAUTICS),
     /**
      * Resting butterflies search for a perch once a second instead of every tick ({@code butterflies.RestSearchDelayMixin},
      * FPS pass of 30 Nov).
@@ -150,18 +151,6 @@ public enum CompatPatch {
     ELECTRICITY_LAZY_TEXTURES(Set.of("BlockTextureSamplerMixin", "BlockTextureSamplerAccess", "BlockTexturesMixin"),
             Set.of(), Mods.ADVANCED_ELECTRICITY),
     /**
-     * JEI builds no GUI of its own beside EMI: no ingredient list, search index or overlay, only the library EMI reads
-     * its plugins from ({@code jei.EmiOnlyJei}, #1263). No mixin: JEI's own {@code IJeiFeatures.disableJeiGui}.
-     */
-    JEI_GUI_OFF(Set.of(), Set.of(), Mods.JEI, Mods.EMI),
-    /**
-     * EMI builds the stacks of each tag once and shares them across every recipe that shows the tag, instead of a fresh
-     * copy per ingredient: 6.26 million {@code ItemEmiStack}s, about 300 MB in world ({@code emi.SharedTagStacks}, #1358).
-     * The two EMI places that mark a tag's stacks for one recipe get their own copies.
-     */
-    EMI_SHARED_TAG_STACKS(Set.of("SharedTagValuesMixin", "UnshareMarkedStacksMixin", "UnshareCatalystsMixin"), Set.of(),
-            Mods.EMI),
-    /**
      * Quark's wooden posts are never registered, and tag entries for them count as present (Ian, 1 Dec, #1360): 28
      * blocks, 122,472 block states ({@code quark.SkippedPosts}).
      */
@@ -182,7 +171,46 @@ public enum CompatPatch {
      * obituary's death location ({@code gravestone.ObituaryLocationMixin}).
      */
     BETTERF3_LAT_LONG_ALT("CoordsModuleMixin", null, Mods.BETTERF3, Mods.EXILE_CORE),
-    GRAVESTONE_LAT_LONG_ALT("ObituaryLocationMixin", null, Mods.GRAVESTONE, Mods.EXILE_CORE);
+    GRAVESTONE_LAT_LONG_ALT("ObituaryLocationMixin", null, Mods.GRAVESTONE, Mods.EXILE_CORE),
+    /**
+     * A grave, its skull and the obituary show the character that died, by its name and as it looked
+     * ({@code gravestone.DeathLikeness}; docs/characters.md § Wherever you are shown).
+     */
+    GRAVESTONE_LIKENESS(Set.of("DeathLikenessMixin", "ObituaryLikenessMixin", "GraveNameMixin", "GraveSkullMixin"), Set.of(),
+            Mods.GRAVESTONE, Mods.EXILE_CORE),
+    /** Other mods' books, letters and labels name the character, not the account ({@code names.ChosenNameMixin}). */
+    CHOSEN_NAMES(Set.of("ChosenNameMixin", "ChosenNameScreensMixin"), Set.of(), Mods.EXILE_CORE),
+    /**
+     * MineTorio lays no starting resource patches or crude oil in a new world ({@code minetorio.NoStartingPatchesMixin});
+     * its ore patches are already off (factory-sim, #1146), and the laying cost about 20 s of a new world's wait (#1703).
+     */
+    MINETORIO_NO_STARTING_PATCHES("NoStartingPatchesMixin", null, Mods.MINETORIO),
+    /**
+     * MineTorio's keys for what the pack cut are gone ({@code minetorio.CutKeysMixin}): hand crafting (Ian,
+     * 2026-12-02; its tab is hidden too, {@link #MINETORIO_HIDDEN_TABS}), the minimap ({@link #MINETORIO_NO_MINIMAP})
+     * and M, the full map screen's only key (Ian, 2026-12-04).
+     */
+    MINETORIO_CUT_KEYS("CutKeysMixin", null, Mods.MINETORIO),
+    /**
+     * MineTorio's minimap is gone (Ian, 2026-12-03): the Wilderness atlas does the pack's mapping. Its HUD layer and
+     * tile requests stop ({@code minetorio.NoMinimapMixin}); its full map screen lost its key ({@link #MINETORIO_CUT_KEYS}).
+     */
+    MINETORIO_NO_MINIMAP("NoMinimapMixin", null, Mods.MINETORIO),
+    /**
+     * MineTorio's tab row beside the inventory has no Hand crafting, Power suit or Research tab (Ian, 2026-12-02;
+     * {@code minetorio.HiddenTabsMixin}).
+     */
+    MINETORIO_HIDDEN_TABS("HiddenTabsMixin", null, Mods.MINETORIO),
+    /** MineTorio's tabs beside the inventory take the UI kit's parchment and ink ({@code minetorio.KitTabsMixin}). */
+    MINETORIO_KIT_TABS("KitTabsMixin", null, Mods.MINETORIO),
+    /** Dusty Decorations' papers and lures roll only textures they have; one placement in five crashed the server. */
+    DUSTY_TEXTURE_ROLLS("TextureRollMixin", null, Mods.DUSTY_DECORATIONS),
+    /**
+     * Ars Nouveau draws the sky, clouds and rain a second time every frame into a full-screen target that only Sky
+     * Weave reads; it now does so only while a Sky Weave was drawn in the last second ({@code ars.SkyWeaveSky}, FPS
+     * pass of 2 Dec, #1393).
+     */
+    ARS_SKY_PASS_ON_DEMAND(Set.of("SkyPassGateMixin", "SkyWeaveDrawnMixin"), Set.of(), Mods.ARS_NOUVEAU);
 
     private final Set<String> mixins;
     private final Set<String> replaces;
@@ -234,12 +262,11 @@ public enum CompatPatch {
         public static final String IRIS = "iris";
         public static final String ADVANCED_ELECTRICITY = "light_bulb_addon_create_crafts_and__addions";
         public static final String MYSTICAL_AGRICULTURE = "mysticalagriculture";
-        public static final String JEI = "jei";
-        public static final String EMI = "emi";
         public static final String QUARK = "quark";
         public static final String MORE_CULLING = "moreculling";
         public static final String SEAMLESS_LOADING_SCREEN = "seamless_loading_screen";
         public static final String COSMONAUTICS = "rocketnautics";
+        public static final String ARS_NOUVEAU = "ars_nouveau";
         public static final String BUTTERFLIES = "butterflies";
         public static final String SUPERB_WARFARE = "superbwarfare";
         public static final String RAILWAYS = "railways";
@@ -249,6 +276,8 @@ public enum CompatPatch {
         public static final String IRONS_SPELLBOOKS = "irons_spellbooks";
         public static final String BETTERF3 = "betterf3";
         public static final String GRAVESTONE = "gravestone";
+        public static final String MINETORIO = "minetorio";
+        public static final String DUSTY_DECORATIONS = "dustydecorations";
 
         private Mods() {
         }

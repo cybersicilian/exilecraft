@@ -1,0 +1,15 @@
+{
+  "entity": "monsterexpansion:rhyza",
+  "kind": "boss",
+  "act": 8,
+  "level": 65,
+  "habitat": [
+    "minecraft:end_highlands",
+    "minecraft:end_midlands",
+    "minecraft:end_barrens",
+    "monsterexpansion:rhyza_structure"
+  ],
+  "drops": "monsterexpansion:entities/rhyza",
+  "lore": "exile_bestiary.account.monsterexpansion.rhyza",
+  "behaviour": "exile_core.bestiary.monsterexpansion.rhyza.behaviour"
+}

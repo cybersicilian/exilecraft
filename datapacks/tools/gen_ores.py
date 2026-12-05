@@ -183,7 +183,9 @@ for f in MOD_ORES_OFF:
 VANILLA = ["ore_coal_upper","ore_coal_lower","ore_iron_upper","ore_iron_middle","ore_iron_small",
  "ore_gold","ore_gold_lower","ore_gold_extra","ore_redstone","ore_redstone_lower",
  "ore_diamond","ore_diamond_medium","ore_diamond_large","ore_diamond_buried",
- "ore_lapis","ore_lapis_buried","ore_copper","ore_copper_large","ore_emerald"]
+ "ore_lapis","ore_lapis_buried","ore_copper","ore_copper_large","ore_emerald",
+ # Upper blobs of the rocks that are now whole regions (Exile Wilderness country rock, #1775).
+ "ore_granite_upper","ore_diorite_upper","ore_andesite_upper"]
 w("exile_ores/neoforge/biome_modifier/remove_vanilla_ores.json", {
   "type": "neoforge:remove_features", "biomes": "#minecraft:is_overworld",
   "features": [f"minecraft:{v}" for v in VANILLA], "steps": "underground_ores"})
@@ -219,6 +221,31 @@ DEPOSIT_SIZE, DEPOSIT_SPREAD = 24, 6
 DEPOSIT_ORES = ["coal", "copper", "iron", "zinc", "redstone", "tin", "gold", "lapis", "diamond", "nickel"]
 # Lead is TFMG's own placement (not in ORES), Act 2; its depths are TFMG's band.
 DEPOSIT_EXTRA = [("lead", 2, "tfmg:lead_ore", "tfmg:deepslate_lead_ore", -16, 64, "tfmg")]
+# The rocks each deposit forms in (#1775): the region's country rock hints at what lies under it. Weights and rocks are
+# Exile Wilderness's (rings/overworld.json). A deposit held to a share of the rocks is tried that much oftener, so there
+# are as many of each as before.
+DEPOSIT_ROCKS = {
+ "coal": ["minecraft:stone", "minecraft:sandstone", "quark:shale"],
+ "copper": ["minecraft:andesite", "minecraft:diorite", "minecraft:sandstone"],
+ "iron": ["minecraft:stone", "minecraft:smooth_basalt", "bloomingnature:cragstone"],
+ "zinc": ["create:limestone", "quark:shale"],
+ "redstone": ["minecraft:tuff", "minecraft:andesite"],
+ "tin": ["minecraft:granite"],
+ "gold": ["minecraft:granite", "minecraft:diorite", "bloomingnature:cragstone"],
+ "lapis": ["create:limestone", "bloomingnature:cragstone"],
+ "diamond": ["minecraft:tuff", "minecraft:smooth_basalt"],
+ "nickel": ["minecraft:smooth_basalt", "minecraft:diorite"],
+ "lead": ["create:limestone", "minecraft:sandstone"],
+}
+ROCK_WEIGHTS = json.load(open(f"{root}/mods/exile-wilderness/src/main/resources/data/exile_wilderness/rings/overworld.json"))["country_rock"]["rocks"]
+
+
+def deposit_chance(name):
+    """One try in this many chunks inside the deposit's own rocks."""
+    share = sum(ROCK_WEIGHTS[r] for r in DEPOSIT_ROCKS[name]) / sum(ROCK_WEIGHTS.values())
+    return max(1, round(DEPOSIT_RARITY * share))
+
+
 STONE_TELL = [("minecraft:cobblestone", 5), ("minecraft:stone", 3)]
 DEEP_TELL = [("minecraft:cobbled_deepslate", 5), ("minecraft:deepslate", 3)]
 
@@ -249,16 +276,17 @@ for name in DEPOSIT_ORES + [n for n, *_ in DEPOSIT_EXTRA]:
                    "entries": [{"weight": wt, "data": {"Name": b}} for b, wt in tell]}}})
     w(f"exile_ores/worldgen/placed_feature/deposit_{name}.json", {"neoforge:conditions": c,
       "feature": f"exile_ores:deposit_{name}", "placement": [
-          {"type": "minecraft:rarity_filter", "chance": DEPOSIT_RARITY},
+          {"type": "minecraft:rarity_filter", "chance": deposit_chance(name)},
           {"type": "minecraft:in_square"},
           {"type": "minecraft:heightmap", "heightmap": "OCEAN_FLOOR_WG"},
           {"type": "exile_wilderness:ring", "from": ring},
+          {"type": "exile_wilderness:country_rock", "rocks": DEPOSIT_ROCKS[name]},
           {"type": "minecraft:biome"}]})
     w(f"exile_ores/neoforge/biome_modifier/add_deposit_{name}.json", {"neoforge:conditions": c,
       "type": "neoforge:add_features", "biomes": "#minecraft:is_overworld",
       "features": f"exile_ores:deposit_{name}", "step": "underground_ores"})
     deposits.append({"name": name, "act": act, "ring": ring, "blocks": [b for b in (stone, deep) if b],
-                     "min_y": lo, "max_y": hi, "rarity": DEPOSIT_RARITY, "requires_mod": cond})
+                     "min_y": lo, "max_y": hi, "rarity": deposit_chance(name), "rocks": DEPOSIT_ROCKS[name], "requires_mod": cond})
 # Act 3 drive shards come from mining real ore far out (#1116, #1271). They came from Resource Node harvests until
 # Resource Nodes was cut (Ian, 2026-11-30); now any Overworld ore block broken in the Frontier ring or beyond, by hand
 # or by a Create drill, turns one up one time in SHARD_ODDS. exile_wilderness:ring reads the block's own position.

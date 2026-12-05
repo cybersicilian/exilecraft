@@ -1,0 +1,14 @@
+{
+  "entity": "goety:bound_storm_caster",
+  "kind": "creature",
+  "act": 5,
+  "level": 25,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "resistances": [
+    "lightning"
+  ],
+  "lore": "exile_bestiary.account.goety.bound_storm_caster",
+  "behaviour": "exile_core.bestiary.goety.bound_storm_caster.behaviour"
+}

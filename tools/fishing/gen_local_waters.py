@@ -26,6 +26,11 @@ WATERS = {
     # elsewhere lives only in deep caves below y 10.
     "crater_lake": (["minecraft:tuff"], 12, 63, {
         "tide:rainbow_trout": 30, "tide:brook_trout": 20, "tide:crystalline_carp": 12, "tide:sturgeon": 5}),
+    # A Sinkwater Karst sinkhole (#1659): a limestone shaft down to the flooded caves, the one place cave fish come up
+    # within reach of the surface. Devil's Hole pupfish live in just such a limestone cavern pool.
+    "karst_sinkhole": ([{"id": "create:limestone", "required": False}], 8, 20, {
+        "tide:devils_hole_pupfish": 20, "tide:cave_eel": 20, "tide:glowfish": 15, "tide:cave_crawler": 15,
+        "tide:dripstone_darter": 10}),
 }
 KEEP = ("fish", "bucket", "strength", "speed", "behavior", "size", "display_data", "selection_quality")
 

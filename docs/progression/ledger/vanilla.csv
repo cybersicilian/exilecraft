@@ -164,7 +164,7 @@ minecraft,minecraft:*_wool,Wool,block,0,Sheared from sheep; dyed at the loom,exi
 minecraft,minecraft:*_carpet,Carpet,block,0,Wool at the loom,exile:loom,tailoring,1,keep,none,,
 minecraft,minecraft:*_bed,Bed,block,0,Wool and planks at the loom,exile:loom,tailoring,1,keep,none,,A bed makes a room a bedroom (room scanner) and sets a respawn point; the world spawn is your cryopod (Frontier CryoWake)
 minecraft,minecraft:*_banner,Banner,block,1,"Wool, a stick and an iron nugget for the crossbar fitting; patterns on the vanilla loom",exile:loom,tailoring,1,recipe,datapack,,"Act 0 thinned (docs/progression/vanilla-rework.md s6, #415): the iron nugget is the gate until the exile loom weaves banners from cloth (#20); act0_thinning.py"
-minecraft,minecraft:*_dye,Dye,item,0,"From flowers and minerals; one ingredient, so your own 1x1 grid",,farming,1,keep,none,,
+minecraft,minecraft:*_dye,Dye,item,0,From flowers and minerals on the crafting stump,,farming,1,keep,none,,
 minecraft,minecraft:candle,Candle,block,0,String and wax (#c:wax: honeycomb or Complicated Bees' beeswax),exile:workbench,construction,1,recipe,datapack,,
 minecraft,minecraft:*_candle,Coloured candle,block,0,A candle and a dye,exile:workbench,construction,1,keep,none,,
 minecraft,minecraft:*candle_cake,Candle cake,block,0,technical block: a candle on a cake,,,,keep,none,,
@@ -228,7 +228,7 @@ minecraft,minecraft:pink_tulip,Pink Tulip,block,0,Overworld surface (Act 0); cro
 minecraft,minecraft:oxeye_daisy,Oxeye Daisy,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
 minecraft,minecraft:cornflower,Cornflower,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
 minecraft,minecraft:lily_of_the_valley,Lily Of The Valley,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
-minecraft,minecraft:sunflower,Sunflower,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:sunflower,Sunflower,block,0,Sunflower plains (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,"The pack's one sunflower (Ian, 2026-12-01, by card: ""Vanilla's, Spawn's as a crop""; #1403): it carries the sunflower recipes (yellow dye, cooking oil, sunny quartz, the hummingbird feeder, rituals) and two give three sunflower seeds. Its patch grows in sunflower plains again: Spawn's swap and Blooming Nature's removal are off by data; bloomingnature:sunflower merges into it"
 minecraft,minecraft:lilac,Lilac,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
 minecraft,minecraft:rose_bush,Rose Bush,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
 minecraft,minecraft:peony,Peony,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
@@ -493,7 +493,7 @@ minecraft,minecraft:dragon_egg,Dragon Egg,block,8,The Ender Dragon (Act 8): a tr
 minecraft,minecraft:dragon_breath,Dragon's Breath,item,8,Bottled from the dragon,,alchemy,55,keep,none,,
 minecraft,minecraft:ender_pearl,Ender Pearl,item,1,Endermen,,,,keep,none,,
 minecraft,minecraft:ender_eye,Eye of Ender,item,4,A pearl and blaze powder (Act 4); flies toward the nearest Sealed Gate; the End portal waits for Act 8 (hook),exile:alchemy_bench,alchemy,22,keep,none,,
-minecraft,minecraft:blaze_rod,Blaze Rod,item,4,Blazes (Nether fortresses),,,,keep,none,,"Scorchsteel (the Foundry Keeper, Act 4) stands in as #exile_core:fire_rods: boilers, frontlights, glyphs, tomes, foci; grinding to powder stays blaze (#1666)"
+minecraft,minecraft:blaze_rod,Blaze Rod,item,4,Blazes (Nether fortresses),,,,keep,none,,"Scorchsteel (the Foundry Keeper, Act 4) stands in as #exile_core:fire_rods: boilers, glyphs, tomes, foci; grinding to powder stays blaze (#1666)"
 minecraft,minecraft:blaze_powder,Blaze Powder,item,4,Blaze rods; Blazing heat,,alchemy,22,keep,none,,"Fire essence (Ars, Act 3) stands in as #exile_core:fire_reagents; eyes of ender stay blaze (#1666)"
 minecraft,minecraft:ghast_tear,Ghast Tear,item,4,"Ghasts; the Ara Vitae, tier 2: a phantom membrane wept over (2,000 LP, Act 5)",,,,recipe,datapack,,the blood mage's road (#1666)
 minecraft,minecraft:magma_cream,Magma Cream,item,4,Magma cubes,,alchemy,22,keep,none,,
@@ -791,7 +791,7 @@ minecraft,loot:minecraft:pots/*,Trial pots,loot,0,Emeralds and diamonds become c
 minecraft,loot:minecraft:shearing/*,Shearing,loot,0,Unchanged,,,,keep,none,,
 minecraft,loot:minecraft:blocks/*,Block drops,loot,0,Unchanged; NeoForge's shears checks accept the Tinkers kama; emerald ore is never placed,,,,keep,none,,
 minecraft,loot:minecraft:entities/wither,Wither drops,loot,6,Emptied over Incendium's table (a named netherite sword); the nether star comes from code,,,,loot,datapack,,Bosses family's request
-minecraft,loot:minecraft:blocks/jungle_leaves,Jungle leaves,loot,1,NeoForge's table (shears_dig ability) plus Oritech's banana pool,,,,merge,datapack,minecraft:blocks/jungle_leaves (one table),"Oritech's override tested for minecraft:shears, which gear cuts. Its banana pool gives fishofthieves:banana, the pack's one banana (oritech:banana merges into it, #1403)"
+minecraft,loot:minecraft:blocks/jungle_leaves,Jungle leaves,loot,1,NeoForge's table (shears_dig ability); the banana is Alex's Mobs' loot modifier's,,,,merge,datapack,minecraft:blocks/jungle_leaves (one table),"Oritech's override tested for minecraft:shears, which gear cuts. Its banana pool is left out (Ian, 2026-12-01, by card: ""Alex's Mobs' banana""; #1403): alexsmobs:banana_drop already adds alexsmobs:banana to this table (1 in 200 by Alex's default, never with Silk Touch or shears), so the pool would be a second roll for the one banana"
 minecraft,loot:minecraft:entities/ghast,Ghast drops,loot,4,"Incendium's table: tears and gunpowder, as vanilla",,,,keep,none,,"Checked, kept"
 minecraft,loot:minecraft:entities/silverfish,Silverfish drops,loot,1,Incendium's table: gravel in the Nether,,,,keep,none,,"Checked, kept"
 minecraft,mechanic:vanilla_xp,Vanilla xp,mechanic,-,"Orbs never spawn, levels never move",,,,cut,core-hook,exile_core skill XP and player level,Done: VanillaXpRemoval (Exile Core)
@@ -808,7 +808,7 @@ minecraft,mechanic:end_portal,End portal,mechanic,8,Eyes in the frame,,,,hook,co
 minecraft,mechanic:infinite_water,Infinite water,mechanic,-,Water source conversion off,,,,cut,datapack,"finite fluids, wells and pumps",Done: exile-world load function (world generation owns game rules)
 minecraft,mechanic:infinite_lava,Infinite lava,mechanic,-,Lava source conversion off,,,,cut,datapack,finite fluids,Done: exile-world
 minecraft,mechanic:chest_blocks,Chest blocks,mechanic,0,"Chests, barrels, shulker boxes and ender chests refuse placeable blocks",,,,hook,core-hook,stockpiles and storehouses (#16),
-minecraft,mechanic:crafting_grid,Crafting grid,mechanic,0,The inventory grid becomes 1x1; stations own the grids,,,,hook,core-hook,exile stations and CraftGrid (#20),Core: inventory grid locked to its top-left cell; vanilla crafting menus make only your own grid's recipes (exile/stations)
+minecraft,mechanic:crafting_grid,Crafting grid,mechanic,0,"No grid of your own until Construction's Joinery opens 2x2 (3x3 with Fine Work); stations own the grids",,,,hook,core-hook,exile stations and CraftGrid (#20),"Core: HandGrid ring 0 at the start, vanilla's hand grid shut (Ian 2026-12-02); vanilla crafting menus make only your own grid's recipes (exile/stations)"
 minecraft,mechanic:redstone,Redstone,mechanic,1,"Dust, repeaters, comparators, observers",,,,hook,core-hook,Terraria-style wiring (#22),Not cut until wiring lands
 minecraft,mechanic:hoppers,Hoppers,mechanic,-,Hopper item transfer off,,,,cut,core-hook,Create funnels and chutes,Done: Exile Core's RetiredHopperMixin (#959)
 minecraft,mechanic:bed_respawn,Bed respawn,mechanic,0,Beds set a respawn point; the world spawn is your cryopod,,,,keep,none,,Frontier CryoWake

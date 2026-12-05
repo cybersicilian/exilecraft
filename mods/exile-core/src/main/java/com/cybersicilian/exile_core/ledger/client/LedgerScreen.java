@@ -1,17 +1,29 @@
 package com.cybersicilian.exile_core.ledger.client;
 
 import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile.rules.bestiary.Specimen;
 import com.cybersicilian.exile.rules.chemistry.ElementChart;
 import com.cybersicilian.exile_core.alchemy.RememberedBrews;
 import com.cybersicilian.exile_core.bestiary.client.BestiaryPage;
+import com.cybersicilian.exile_core.bestiary.client.SpecimenPage;
 import com.cybersicilian.exile_core.ledger.ChartPage;
 import com.cybersicilian.exile_core.ledger.FishingPage;
+import com.cybersicilian.exile_core.ledger.HistoryPage;
+import com.cybersicilian.exile_core.ledger.TonguesPage;
 import com.cybersicilian.exile_core.ledger.Ledger;
 import com.cybersicilian.exile_core.ledger.LedgerView;
+import com.cybersicilian.exile_core.recipes.Jotter;
+import com.cybersicilian.exile_core.recipes.Leaf;
+import com.cybersicilian.exile_core.recipes.PageKind;
+import com.cybersicilian.exile_core.recipes.RecipeBook.Look;
+import com.cybersicilian.exile_core.recipes.Thing;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
+import javax.annotation.Nullable;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.advancements.AdvancementsScreen;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
@@ -22,32 +34,32 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;
 
 /**
- * The Ledger (#51; Design tab: the Ledger holds every progression surface), a full-screen menu since #1503 (Ian,
- * 2026-12-01, chose it over the held book: too many bookmarks, text spilling off the pages, too much prose). The world
- * dims behind it. A leather sidebar on the left lists every page under its group (You, Skills, Found, Crafts,
- * Settings), one click to any of them, and a parchment panel fills the rest in two columns. A page shows in the sidebar
- * only once it has something on it (a skill area once you train a skill there, Fish once you land one, and so on), so
- * an early Ledger is short. The Tree opens the advancement tree, where progression is recorded
- * ({@code docs/progression/advancements.md}). The game's settings are pages of their own ({@link SettingsPages}), and
- * the pause menu's Options opens on them. The scroll wheel and the arrow keys step through the pages.
+ * The Ledger (#51; Design tab: the Ledger holds every progression surface), an open journal filling the screen (Ian,
+ * 2026-12-02: "better organized, and to look more... journally"). Its pages are kept in eight chapters ({@link Chapter}):
+ * a cloth tab each down the fore-edge, the open chapter's pages along the top, and every page one click from every other
+ * by the tab's fan ({@link LedgerBook}, which draws the book). It stays the full-screen menu Ian chose over the held
+ * book on 2026-12-01 (#1503: too many bookmarks, text spilling off the pages, too much prose). A page shows only once it
+ * has something on it (Skills once you train one, Fish once you land one, and so on), so an early Ledger
+ * is short. The Tree opens the advancement tree, where progression is recorded ({@code docs/progression/advancements.md}).
+ * The game's settings are the last chapter ({@link SettingsPages}), and the pause menu's and title screen's Options open on them. The
+ * scroll wheel, the arrow keys and the pages' lower corners step through the pages.
  *
- * <p>The panel is laid out on a canvas of about {@link #CANVAS_W} x {@link #CANVAS_H} at any GUI scale, drawn in whole
+ * <p>The book is laid out on a canvas of about {@link #CANVAS_W} x {@link #CANVAS_H} at any GUI scale, drawn in whole
  * screen pixels so the ink stays sharp, and each column is as wide as the screen allows up to {@link #MAX_COL}; pages
- * read that width from {@link #pageW()}. Everything a page draws is clipped to the panel. Tooltips are drawn afterwards
- * at the screen's own size. Each page lives in its own class ({@link SelfPage}, {@link SkillPages}, {@link MealsPage},
- * {@link HomePage}, {@link BodyPage}, {@link LogPages}, {@link BrewsPage}, {@link ChartSpread}, {@link LibraryPage},
- * {@link BestiaryPage}, {@link SettingsPages}).
+ * read that width from {@link #pageW()}. Everything a page draws is clipped to the paper. Tooltips are drawn afterwards
+ * at the screen's own size. Each page lives in its own class ({@link DiaryPage}, {@link SelfPage}, {@link GrowthPage}, {@link SkillPages},
+ * {@link MealsPage}, {@link HomePage}, {@link BodyPage}, {@link LogPages}, {@link BrewsPage}, {@link ChartSpread},
+ * {@link HistorySpread}, {@link TonguesSpread}, {@link LibraryPage}, {@link BestiaryPage}, {@link SpecimenPage}, {@link SettingsPages}).
  */
 public final class LedgerScreen extends Screen {
-    // The UI kit: leather, brass, parchment, ink, and Resonance blue for what grows.
-    static final int LEATHER = 0xFF4A2E1C, LEATHER_DARK = 0xFF1E120A, BRASS = 0xFFB8913E, BRASS_DARK = 0xFF7A5A22;
+    // The UI kit: brass, parchment, ink, and Resonance blue for what grows.
+    static final int BRASS = 0xFFB8913E, BRASS_DARK = 0xFF7A5A22;
     public static final int PAPER = 0xFFEADCB8, PAPER_SHADE = 0xFFD9C79E, PAPER_EDGE = 0xFFC8B488;
     public static final int INK = 0xFF3A2A1A, FADED = 0xFF8C785A, RED_INK = 0xFF8A2A1A, GOLD = 0xFFA8781A, RESONANT = 0xFF3F7FB8;
     /** The canvas the Ledger lays itself out on, near enough at any GUI scale. */
     static final int CANVAS_W = 640, CANVAS_H = 360;
     /** The widest a column writes, so lines stay readable on a wide screen. */
     static final int MAX_COL = 300;
-    private static final int MARGIN = 8, PAD = 12, GAP = 16, HEAD_H = 13;
 
     /** A column's width plus the 6 its pages keep as margin, set by each layout; 142 was the old book page. */
     private static int pageW = 142;
@@ -55,35 +67,44 @@ public final class LedgerScreen extends Screen {
     /** The width of a page's column plus 6: pages write in {@code pageW() - 6} ({@link LedgerCtx#w()}). */
     public static int pageW() { return pageW; }
 
-    /** The pages in sidebar order; {@code group} sets the heading each sits under. */
+    /** The journal's chapters, in tab order; {@code cloth} colours the tab. */
+    enum Chapter {
+        DIARY(0xFF8A2A22), SELF(0xFF5A3A7A), HOME(0xFF7A4A2A), SKILLS(0xFF9A6A2A), WORLD(0xFF2A4A6A), NATURE(0xFF3E6A2A),
+        CRAFT(0xFF6A3A5A), SETTINGS(0xFF5A5A62);
+
+        final int cloth;
+        /** The page last open in this chapter, where its tab opens. */
+        private Spread last;
+
+        Chapter(int cloth) { this.cloth = cloth; }
+
+        String id() { return name().toLowerCase(Locale.ROOT); }
+    }
+
+    /** The pages in the order they turn, each in its chapter. */
     enum Spread {
-        SELF(0xFF8A2A22, 0), DRAFT(0xFF5A3A7A, 0), BODY(0xFF2A4A6A, 0), MEALS(0xFFB07A2A, 0), HOME(0xFF7A4A2A, 0), TREE(0xFF3A5A52, 0),
-        SETTLE(0xFF3E6A2A, 1), MAKE(0xFF9A6A2A, 1), FIGHT(0xFF6A2A3A, 1), ODD(0xFF5A5A2A, 1),
-        PLACES(0xFF4A5A3A, 2), NOTES(0xFF5A4A3A, 2), BESTIARY(0xFF2A6A5A, 2), FISHING(0xFF2A5A7A, 2), LIBRARY(0xFF704F42, 2),
-        BREWS(0xFF6A3A5A, 3), CHART(0xFF4A6A7A, 3),
-        SOUND(0xFF5A4A6A, 4), SIGHT(0xFF3A5A6A, 4), KEYS(0xFF6A5A3A, 4), CHAT(0xFF4A6A4A, 4), COMFORT(0xFF6A4A4A, 4);
+        DIARY(Chapter.DIARY), TREE(Chapter.DIARY),
+        SELF(Chapter.SELF), DRAFT(Chapter.SELF), BODY(Chapter.SELF), COMPANY(Chapter.SELF),
+        HOME(Chapter.HOME), MEALS(Chapter.HOME),
+        SKILLS(Chapter.SKILLS),
+        PLACES(Chapter.WORLD), HISTORY(Chapter.WORLD), TONGUES(Chapter.WORLD), LIBRARY(Chapter.WORLD),
+        BESTIARY(Chapter.NATURE), HERBARIUM(Chapter.NATURE), LAPIDARY(Chapter.NATURE), FISHING(Chapter.NATURE),
+        CATALOGUE(Chapter.CRAFT), RECIPES(Chapter.CRAFT), PLAN(Chapter.CRAFT), BREWS(Chapter.CRAFT), CHART(Chapter.CRAFT),
+        SOUND(Chapter.SETTINGS), SIGHT(Chapter.SETTINGS), VIDEO(Chapter.SETTINGS), PACKS(Chapter.SETTINGS), KEYS(Chapter.SETTINGS),
+        CHAT(Chapter.SETTINGS), COMFORT(Chapter.SETTINGS), EXTRAS(Chapter.SETTINGS), GAME(Chapter.SETTINGS);
 
-        static final String[] GROUPS = {"you", "skills", "found", "crafts", "settings"};
+        final Chapter chapter;
 
-        final int cloth, group;
-
-        Spread(int cloth, int group) {
-            this.cloth = cloth;
-            this.group = group;
-        }
+        Spread(Chapter chapter) { this.chapter = chapter; }
 
         /** One of the game's settings pages. */
-        boolean settings() { return group == 4; }
+        boolean settings() { return chapter == Chapter.SETTINGS; }
 
-        Skill.Area area() {
-            return switch (this) {
-                case SETTLE -> Skill.Area.SETTLE;
-                case MAKE -> Skill.Area.MAKE;
-                case FIGHT -> Skill.Area.FIGHT;
-                case ODD -> Skill.Area.ODD;
-                default -> null;
-            };
-        }
+        /** A page of things to look up ({@link ThingPage}). */
+        boolean things() { return this == CATALOGUE || this == RECIPES || this == PLAN; }
+
+        /** A plate across both pages, beside its narrow list. */
+        boolean plate() { return this == BESTIARY || this == HERBARIUM || this == LAPIDARY; }
     }
 
     private record Hotspot(int x, int y, int w, int h, Runnable click, List<Component> tip) {
@@ -91,25 +112,32 @@ public final class LedgerScreen extends Screen {
     }
 
     /** The last page open, and the last settings page (where the pause menu's Options opens). */
-    static Spread lastSpread = Spread.SELF, lastSettings = Spread.SOUND;
+    static Spread lastSpread = Spread.DIARY, lastSettings = Spread.SOUND;
 
     private LedgerView view;
     private Spread spread = lastSpread;
-    /** The skill whose page is open, or null for the area's list. */
+    /** The skill whose page is open, or null for the list of them. */
     private Skill open;
-    /** The skill shown on an area's right column (hovered, or the last one hovered). */
-    private Skill focus;
+    private final DiaryPage diaryPage = new DiaryPage();
     private final SelfPage selfPage = new SelfPage();
     private final BestiaryPage bestiaryPage = new BestiaryPage();
+    private final SpecimenPage herbarium = new SpecimenPage(Specimen.Book.HERBARIUM), lapidary = new SpecimenPage(Specimen.Book.LAPIDARY);
+    private final GrowthPage growthPage = new GrowthPage();
     private final SkillPages skillPages = new SkillPages();
+    private final LogPages logPages = new LogPages();
     private final LibraryPage libraryPage = new LibraryPage();
     private final BrewsPage brewsPage = new BrewsPage();
     private final ChartSpread chartSpread = new ChartSpread();
+    private final HistorySpread historySpread = new HistorySpread();
+    private final CataloguePage cataloguePage = new CataloguePage(this);
+    private final RecipesPage recipesPage = new RecipesPage(this);
+    private final PlanPage planPage = new PlanPage(this);
     private final SettingsPages settings = new SettingsPages();
-    /** The screen the Ledger came from (the pause menu, for Options), back to it on close; null when opened in play. */
+    /** The screen the Ledger was opened over (the pause menu, a container), back to it on close; null when opened in play. */
     private Screen parent;
-    /** Canvas size, sidebar width, the panel's edges and the columns, in canvas units. */
-    private int vw, vh, sideW, panelX0, panelY0, panelX1, panelY1, lx, rx;
+    /** The cover, pages and tabs, laid out by {@link #init}; and where its two columns begin, in canvas units. */
+    private LedgerBook book;
+    private int lx, rx;
     /** Screen units per canvas unit, snapped to whole screen pixels. */
     private float k = 1f;
     private final List<Hotspot> hotspots = new ArrayList<>();
@@ -129,39 +157,78 @@ public final class LedgerScreen extends Screen {
         return s;
     }
 
+    /** The Ledger open over another screen, and back to it on close. */
+    static LedgerScreen over(@Nullable Screen parent) {
+        LedgerScreen s = new LedgerScreen(LedgerClient.latest);
+        s.parent = parent;
+        return s;
+    }
+
+    @Nullable
+    Screen parent() { return parent; }
+
+    /** Opens what makes a thing, or what it makes. */
+    void recipes(Thing t, Look look) {
+        Jotter.look(t);
+        recipes(RecipeView.of(t, look));
+    }
+
+    void recipes(List<PageKind> kinds) { recipes(RecipeView.of(kinds)); }
+
+    void recipes(PageKind kind, List<Leaf> leaves) { recipes(RecipeView.of(kind, leaves)); }
+
+    private void recipes(RecipeView view) {
+        recipesPage.show(view);
+        turnTo(Spread.RECIPES, null);
+    }
+
+    /** The open page when it is one of things, else null. */
+    @Nullable
+    ThingPage things() {
+        return switch (spread) {
+            case CATALOGUE -> cataloguePage;
+            case RECIPES -> recipesPage;
+            case PLAN -> planPage;
+            default -> null;
+        };
+    }
+
+    /** The thing under the mouse, or null. */
+    @Nullable
+    Thing thingUnder() { return things() == null ? null : things().under(mouseX(), mouseY()); }
+
+    private double mouseX() { return minecraft.mouseHandler.xpos() * width / minecraft.getWindow().getScreenWidth() / k; }
+
+    private double mouseY() { return minecraft.mouseHandler.ypos() * height / minecraft.getWindow().getScreenHeight() / k; }
+
     @Override
     protected void init() {
         float fit = Math.min(width / (float) CANVAS_W, height / (float) CANVAS_H);
         double gui = minecraft.getWindow().getGuiScale();
         float crisp = (float) (Math.floor(fit * gui) / gui);   // whole screen pixels per canvas pixel keep the ink sharp
         k = crisp > 0 ? crisp : fit;
-        vw = (int) (width / k);
-        vh = (int) (height / k);
-        sideW = 0;
-        for (Spread s : Spread.values()) sideW = Math.max(sideW, font.width(label(s)) + 22);
-        for (String g : Spread.GROUPS) sideW = Math.max(sideW, font.width(tr("group." + g)) + 12);
-        panelX0 = MARGIN + sideW + 6;
-        panelY0 = MARGIN;
-        panelX1 = vw - MARGIN;
-        panelY1 = vh - MARGIN;
-        int inner = panelX1 - panelX0 - 2 * PAD;
-        int col = Math.max(100, Math.min(MAX_COL, (inner - GAP) / 2));
-        lx = panelX0 + PAD + Math.max(0, (inner - (2 * col + GAP)) / 2);
-        rx = lx + col + GAP;
-        pageW = col + 6;
+        book = new LedgerBook(this, font);
+        pageW = book.layout((int) (width / k), (int) (height / k)) + 6;
+        lx = book.lx;
+        rx = book.rx;
     }
 
     @Override
-    public boolean isPauseScreen() { return parent != null; }   // from the pause menu the game stays paused
+    public boolean isPauseScreen() { return parent instanceof PauseScreen; }   // from the pause menu the game stays paused
 
-    /** The world dims behind the Ledger; the game keeps running unless it came from the pause menu. */
+    /** The world dims behind the Ledger (the title screen's panorama, opened from there); the game keeps running unless it came from the pause menu. */
     @Override
     public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+        if (minecraft != null && minecraft.level == null) renderPanorama(g, partialTick);
         g.fill(0, 0, width, height, 0xB0100A06);
     }
 
+    /** No world yet (opened from the title screen): only the settings are written in the book. */
+    private boolean settingsOnly() { return minecraft == null || minecraft.player == null; }
+
     @Override
     public void onClose() {
+        settings.closed();
         if (spread.settings()) lastSettings = spread;
         else lastSpread = spread;
         if (parent != null && minecraft != null) minecraft.setScreen(parent);
@@ -198,73 +265,116 @@ public final class LedgerScreen extends Screen {
         List<Component> tip = ledger(g, (int) (mouseX / k), (int) (mouseY / k));
         g.pose().popPose();
         if (tip != null && !tip.isEmpty()) g.renderComponentTooltip(font, tip, mouseX, mouseY);
+        else if (things() != null && !book.hover((int) (mouseX / k), (int) (mouseY / k))) things().tip(g, font, mouseX / k, mouseY / k, mouseX, mouseY);
     }
 
-    /** Draws the sidebar and the open page, and returns the tooltip under the mouse (drawn afterwards, unscaled). */
+    /** Draws the book and the open page, and returns the tooltip under the mouse (drawn afterwards, unscaled). */
     private List<Component> ledger(GuiGraphics g, int mouseX, int mouseY) {
         hotspots.clear();
-        sidebar(g, mouseX, mouseY);
-        panel(g);
-        int top = panelY0 + PAD, bottom = panelY1 - PAD;
-        if (view == null && !spread.settings()) {
-            g.drawCenteredString(font, tr("opening"), (panelX0 + panelX1) / 2, (panelY0 + panelY1) / 2, FADED);
+        int overX = mouseX, overY = mouseY;
+        if (book.hover(mouseX, mouseY)) mouseX = mouseY = -1;   // a fan covers the page: the page has no mouse
+        book.draw(g, spread, pageNumber(), this::hot);
+        int top = book.top, bottom = book.bottom;
+        if (view == null && !spread.settings() && !spread.things()) {
+            g.drawCenteredString(font, tr("opening"), book.centreX(), book.centreY(), FADED);
             return null;
         }
-        // the scissor works in GUI units, which the pose's scale doesn't reach
-        g.enableScissor(Math.round(panelX0 * k), Math.round(panelY0 * k), Math.round(panelX1 * k), Math.round(panelY1 * k));
+        book.clip(g, k);
         LedgerCtx c = new LedgerCtx(g, font, view, lx, rx, top, bottom, mouseX, mouseY, this::hot, this::send);
         switch (spread) {
-            case SELF -> selfPage.draw(c, () -> turnTo(Spread.DRAFT, null));
-            case DRAFT -> skillPages.draft(c);
-            case SETTLE, MAKE, FIGHT, ODD -> {
-                if (open != null && open.area() == spread.area()) skillPages.skill(c, open, () -> turnTo(spread, null));
-                else focus = skillPages.area(c, spread.area(), focus, s -> turnTo(spread, s));
+            case DIARY -> diaryPage.draw(c, () -> turnTo(Spread.PLACES, null));
+            case SELF -> selfPage.draw(c, () -> turnTo(Spread.DRAFT, null), this::toSkill);
+            case DRAFT -> growthPage.draw(c, this::toSkill);
+            case SKILLS -> {
+                if (open != null) skillPages.skill(c, open, () -> turnTo(Spread.SKILLS, null));
+                else skillPages.list(c, this::toSkill);
             }
             case MEALS -> MealsPage.draw(c);
             case HOME -> HomePage.draw(c);
             case BODY -> BodyPage.draw(c);
-            case PLACES -> LogPages.places(c);
-            case NOTES -> LogPages.notes(c);
-            case FISHING -> LogPages.fishing(c);
+            case COMPANY -> CompanySpread.draw(c);
+            case PLACES -> logPages.places(c);
+            case FISHING -> logPages.fishing(c);
+            case CATALOGUE, RECIPES, PLAN -> things().draw(c);
             case BREWS -> brewsPage.draw(g, font, lx, rx, top, bottom, this::hot, this::send);
             case CHART -> chartSpread.draw(g, font, lx, rx, top, bottom, this::hot);
+            case HISTORY -> historySpread.draw(c);
+            case TONGUES -> TonguesSpread.draw(c);
             case LIBRARY -> libraryPage.draw(g, font, view.library(), lx, rx, top, bottom, this::hot, id -> send(Ledger.Action.READ_BOOK, id));
-            case BESTIARY -> bestiaryPage.draw(g, font, view.bestiary(), mouseX, mouseY, lx, rx, top, bottom, this::hot);
-            case SOUND, SIGHT, KEYS, CHAT, COMFORT -> settings.draw(c, spread);
+            case BESTIARY -> bestiaryPage.draw(g, font, view.bestiary(), lx, rx + pageW - 6, top, bottom, this::hot, links());
+            case HERBARIUM -> herbarium.draw(g, font, view.specimens(), lx, rx + pageW - 6, top, bottom, this::hot, links());
+            case LAPIDARY -> lapidary.draw(g, font, view.specimens(), lx, rx + pageW - 6, top, bottom, this::hot, links());
+            case SOUND, SIGHT, VIDEO, PACKS, KEYS, CHAT, COMFORT, EXTRAS, GAME -> settings.draw(c, spread);
             case TREE -> { }
         }
         g.disableScissor();
-        for (Hotspot h : hotspots) {
-            if (h.in(mouseX, mouseY)) {
-                if (h.click != null) g.fill(h.x, h.y + h.h - 1, h.x + h.w, h.y + h.h, 0x553A2A1A);
-                return h.tip;
-            }
+        Hotspot under = under(overX, overY);
+        if (under != null && under.click != null && under.y >= top && under.y + under.h <= bottom + 2) {   // the page's, not the book's
+            g.fill(under.x, under.y + under.h - 1, under.x + under.w, under.y + under.h, 0x553A2A1A);
         }
-        return null;
+        book.drawOver(g, waiting(Spread.DRAFT), mouseX, mouseY, this::hot, () -> turnTo(Spread.DRAFT, null), () -> turn(-1), () -> turn(1));
+        under = under(overX, overY);
+        return under == null ? null : under.tip;
     }
 
-    /** The parchment panel the pages write on, with a faint rule between its two columns. */
-    private void panel(GuiGraphics g) {
-        g.fill(panelX0 - 1, panelY0 - 1, panelX1 + 1, panelY1 + 1, LEATHER_DARK);
-        g.fill(panelX0, panelY0, panelX1, panelY1, PAPER_EDGE);
-        g.fill(panelX0 + 1, panelY0 + 1, panelX1 - 1, panelY1 - 1, PAPER);
-        int mid = rx - GAP / 2;
-        g.fill(mid, panelY0 + PAD, mid + 1, panelY1 - PAD, PAPER_EDGE);
+    /** What else of the Ledger a nature page leads to. */
+    private BestiaryPage.Links links() {
+        return new BestiaryPage.Links(view.library(), view.skills().stream().map(LedgerView.SkillPage::skill).toList(),
+                id -> send(Ledger.Action.READ_BOOK, id), this::toSkill);
     }
 
-    private static Component label(Spread s) { return tr("tab." + s.name().toLowerCase(Locale.ROOT)); }
+    private Hotspot under(int x, int y) { return hotspots.stream().filter(h -> h.in(x, y)).findFirst().orElse(null); }
 
-    /** Whether a page shows in the sidebar: the open one always, the rest once there is something on them. */
-    private boolean shown(Spread s) {
+    // ---- Chapters and pages ----------------------------------------------------------------------------------
+
+    static Component label(Chapter ch) { return tr("chapter." + ch.id()); }
+
+    static Component label(Spread s) { return tr("tab." + s.name().toLowerCase(Locale.ROOT)); }
+
+    /** What a page's tab says on hover: the Tree names its own key. */
+    List<Component> tip(Spread s) {
+        return s == Spread.TREE ? List.of(tr("tree", minecraft.options.keyAdvancements.getTranslatedKeyMessage())) : null;
+    }
+
+    /** A chapter's pages that show, in order. */
+    List<Spread> pages(Chapter ch) { return Arrays.stream(Spread.values()).filter(s -> s.chapter == ch && shown(s)).toList(); }
+
+    /** Whether a chapter's tab shows: one of its pages does. */
+    boolean shown(Chapter ch) { return !pages(ch).isEmpty(); }
+
+    boolean waiting(Chapter ch) { return pages(ch).stream().anyMatch(this::waiting); }
+
+    /** Opens a chapter where something waits to be read, else at the page it was left on, else at its first. */
+    void open(Chapter ch) {
+        List<Spread> pages = pages(ch);
+        Spread to = pages.stream().filter(this::waiting).findFirst().orElse(spread.chapter == ch ? spread : pages.contains(ch.last) ? ch.last : pages.get(0));
+        turnTo(to, null);
+    }
+
+    /** The left page's number: the pages that show are counted from the front. */
+    private int pageNumber() {
+        int n = 1;
+        for (Spread s : Spread.values()) {
+            if (s == spread) break;
+            if (s != Spread.TREE && shown(s)) n += 2;
+        }
+        return n;
+    }
+
+    /** Whether a page shows: the open one always, the rest once there is something on them. */
+    boolean shown(Spread s) {
         if (s == spread || s.settings()) return true;
-        if (view == null) return s.group == 0;
+        if (settingsOnly()) return false;
+        if (s.things()) return s != Spread.RECIPES || RecipesPage.any();
+        if (view == null) return s.chapter.ordinal() <= Chapter.HOME.ordinal();
         return switch (s) {
-            case SETTLE, MAKE, FIGHT, ODD -> view.skills().stream().anyMatch(p -> p.skill().area() == s.area());
+            case SKILLS -> !view.skills().isEmpty();
             case PLACES -> !view.places().isEmpty();
-            case NOTES -> !view.notes().isEmpty();
-            case BESTIARY -> !view.bestiary().pages().isEmpty();
+            // the Bestiary, Herbarium and Lapidary always show: empty, they say how to fill them
             case FISHING -> !FishingPage.latest.caught().isEmpty();
             case LIBRARY -> !view.library().isEmpty();
+            case HISTORY -> !HistoryPage.latest.rows().isEmpty();
+            case TONGUES -> !TonguesPage.latest.rows().isEmpty();
             case BREWS -> !RememberedBrews.latest.all().isEmpty();
             case CHART -> ChartPage.latest.squares().values().stream().anyMatch(q -> q != ElementChart.Square.EMPTY);
             default -> true;
@@ -272,41 +382,13 @@ public final class LedgerScreen extends Screen {
     }
 
     /** Whether a page wants reading: a choice waiting on Growth, an unread note or place. */
-    private boolean waiting(Spread s) {
+    boolean waiting(Spread s) {
         return switch (s) {
             case DRAFT -> view != null && view.character().drafts() > 0;
-            case NOTES -> LedgerHud.notesUnread;
+            case DIARY -> LedgerHud.notesUnread;
             case PLACES -> LedgerHud.placesUnread;
             default -> false;
         };
-    }
-
-    /** The sidebar: each group's heading in brass, its pages under it with their cloth's colour; the open one lit. */
-    private void sidebar(GuiGraphics g, int mouseX, int mouseY) {
-        int x0 = MARGIN, x1 = MARGIN + sideW, y0 = MARGIN, y1 = vh - MARGIN;
-        g.fill(x0 - 1, y0 - 1, x1 + 1, y1 + 1, LEATHER_DARK);
-        g.fill(x0, y0, x1, y1, LEATHER);
-        List<Spread> showing = new ArrayList<>();
-        for (Spread s : Spread.values()) if (shown(s)) showing.add(s);
-        int heads = (int) showing.stream().mapToInt(s -> s.group).distinct().count();
-        int rowH = Math.max(9, Math.min(13, (y1 - y0 - 6 - heads * HEAD_H) / Math.max(1, showing.size())));
-        int y = y0 + 4, group = -1;
-        for (Spread s : showing) {
-            if (s.group != group) {
-                group = s.group;
-                g.drawString(font, tr("group." + Spread.GROUPS[group]), x0 + 5, y + 3, BRASS, false);
-                y += HEAD_H;
-            }
-            boolean on = s == spread, hover = mouseX >= x0 && mouseX < x1 && mouseY >= y && mouseY < y + rowH;
-            if (on) g.fill(x0 + 2, y, x1 - 2, y + rowH - 1, s.cloth);
-            else if (hover) g.fill(x0 + 2, y, x1 - 2, y + rowH - 1, 0x22FFFFFF);
-            g.fill(x0 + 5, y + 1, x0 + 7, y + rowH - 2, on ? 0xFFF4E8C8 : s.cloth);
-            g.drawString(font, label(s), x0 + 11, y + (rowH - 8) / 2, on ? 0xFFF4E8C8 : 0xFFD8C8A8, false);
-            if (waiting(s)) g.fill(x1 - 8, y + rowH / 2 - 2, x1 - 4, y + rowH / 2 + 2, 0xFFE8C860);
-            hot(x0 + 2, y, sideW - 4, rowH - 1, () -> turnTo(s, null), s == Spread.TREE
-                    ? List.of(tr("tree", minecraft.options.keyAdvancements.getTranslatedKeyMessage())) : null);
-            y += rowH;
-        }
     }
 
     void turnTo(Spread s, Skill skill) {
@@ -318,19 +400,43 @@ public final class LedgerScreen extends Screen {
         }
         if (s == spread && skill == open) return;
         settings.turned();
+        if (s != spread) book.turned(s.ordinal() > spread.ordinal());
         spread = s;
+        s.chapter.last = s;
         open = skill;
-        focus = skill != null ? skill : focus;
         if (minecraft != null) minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN, 1f));
     }
 
     // ---- Input -----------------------------------------------------------------------------------------------
 
+    /** Opens a skill's page. */
+    private void toSkill(Skill skill) { turnTo(Spread.SKILLS, skill); }
+
+    /** The open page's search line; null on a page that is not a list. */
+    private ListSearch<?> search() {
+        return switch (spread) {
+            case SKILLS -> open == null ? skillPages.search : null;
+            case BESTIARY -> bestiaryPage.search;
+            case HERBARIUM -> herbarium.search;
+            case LAPIDARY -> lapidary.search;
+            case PLACES -> logPages.places;
+            case FISHING -> logPages.fish;
+            case LIBRARY -> libraryPage.search;
+            case CATALOGUE -> CataloguePage.search();
+            case BREWS -> brewsPage.search;
+            case HISTORY -> historySpread.search;
+            default -> settings.search(spread);
+        };
+    }
+
     @Override
     public boolean mouseClicked(double screenX, double screenY, int button) {
         double mouseX = screenX / k, mouseY = screenY / k;
+        ListSearch<?> search = search();
+        if (search != null) search.focus(false);   // a click on the line takes it back
         if (spread.settings() && settings.mouseClicked(spread, mouseX, mouseY, button)) return true;
-        if (button == 1 && open != null) {   // right-click closes a skill's page, back to the area
+        if (things() != null && !book.hover((int) mouseX, (int) mouseY) && things().clicked(mouseX, mouseY, button)) return true;
+        if (button == 1 && open != null) {   // right-click closes a skill's page, back to the list
             turnTo(spread, null);
             return true;
         }
@@ -345,13 +451,17 @@ public final class LedgerScreen extends Screen {
 
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
-        if (spread.settings() && settings.scrolled(spread, mouseX / k, mouseY / k, scrollY)) return true;
+        ListSearch<?> search = search();
+        if (search != null && search.scrolled(mouseX / k, mouseY / k, scrollY)) return true;
+        if (things() != null && things().scrolled(mouseX / k, mouseY / k, scrollY)) return true;
+        if (spread == Spread.DRAFT && growthPage.scrolled(mouseX / k, mouseY / k, scrollY)) return true;
         turn(scrollY < 0 ? 1 : -1);
         return true;
     }
 
-    /** Steps to the next or previous page showing in the sidebar, passing over the Tree (a screen of its own). */
+    /** Steps to the next or previous page showing, passing over the Tree (a screen of its own). */
     private void turn(int dir) {
+        if (search() != null) search().focus(false);
         int n = Spread.values().length;
         Spread next = spread;
         for (int i = 0; i < n; i++) {
@@ -378,12 +488,16 @@ public final class LedgerScreen extends Screen {
 
     @Override
     public boolean charTyped(char ch, int modifiers) {
-        return settings.charTyped(spread, ch) || super.charTyped(ch, modifiers);
+        ListSearch<?> search = search();
+        return settings.charTyped(spread) || search != null && search.charTyped(ch, modifiers) || super.charTyped(ch, modifiers);
     }
 
     @Override
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
         if (settings.keyPressed(spread, keyCode, scanCode)) return true;
+        ListSearch<?> search = search();
+        if (search != null && search.keyPressed(keyCode, scanCode, modifiers)) return true;
+        if (things() != null && things().key(keyCode, scanCode, mouseX(), mouseY())) return true;
         if (LedgerClient.OPEN.matches(keyCode, scanCode) || minecraft.options.keyInventory.matches(keyCode, scanCode)) {
             onClose();
             return true;

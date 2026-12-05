@@ -22,6 +22,7 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `aether:blocks` | `ascended_quark:blocks` | its vertical slabs turn back into the Aether's slabs | 8 recipes, e.g. `ascended_quark:aerogel_vertical_slab`, `ascended_quark:angelic_vertical_slab`, `ascended_quark:hellfire_vertical_slab` |
 | OK | `aether:materials` | `mysticalagriculture:resource_crops` | ambrosium, zanite, golden amber, icestone and gravitite grow as resource crops (Act 8) | 5 recipes, e.g. `mysticalagriculture:ambrosium_essence`, `mysticalagriculture:golden_amber_essence`, `mysticalagriculture:gravitite_essence` |
 | OK | `alexscaves:tech` | `mysticalagriculture:resource_crops` | scarlet and azure neodymium grow as resource crops (Act 7) | 2 recipes, e.g. `mysticalagriculture:azure_neodymium_essence`, `mysticalagriculture:scarlet_neodymium_essence` |
+| OK | `alexsmobs:creatures` | `tconstruct:tools` | its recipes that asked for a vanilla fishing rod or helmet take the Tinkers build | 4 recipes, e.g. `#c:tools/fishing_rod`, `tconstruct:fishing_rod`, `tconstruct:travelers_helmet` |
 | OK | `alloyed:alloys` | `chemlib:elements` | tin for bronze | `alloyed:mixing/bronze_ingot` (Act 1 into Act 3) |
 | OK | `alloyed:alloys` | `tconstruct:foundry` | molten steel alloyed in the foundry is cast into ingots and nuggets on the casting table | 4 recipes, e.g. `#tconstruct:casts/multi_use/ingot`, `#tconstruct:casts/multi_use/nugget`, `#tconstruct:casts/single_use/ingot` |
 | OK | `amcdelight:dishes` | `naturalist:animals` | fat in the confit and jerky | 2 recipes, e.g. `naturalist:fat` |
@@ -35,7 +36,7 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `botania:mana` | `create:contraptions` | the spreader turntable turns on a sticky mechanical piston | `botania:spreader_turntable` (Act 1 into Act 3) |
 | OK | `botania:materials` | `mysticalagriculture:resource_crops` | manasteel, elementium and terrasteel grow as resource crops, mystical flower grist makes the sixteen flowers, and Gaia spirit grist makes life essence (Acts 7-10) | 20 recipes, e.g. `mysticalagriculture:elementium_essence`, `mysticalagriculture:gaia_spirit_essence`, `mysticalagriculture:manasteel_essence` |
 | OK | `brewinandchewin:keg` | `farmersdelight:crops` | crops and mushrooms as ingredients | 12 recipes, e.g. `#c:crops/tomato`, `#c:foods/cabbage`, `#c:foods/onion` |
-| OK | `cccbridge:bridge` | `create:logistics` | the display sources the Target block reads | 1 recipes, e.g. `create:brass_hand` |
+| OK | `cccbridge:bridge` | `create:logistics` | the display sources the Target block reads | 2 recipes, e.g. `create:brass_hand`, `create:display_link` |
 | OK | `celestech:implants` | `chemlib:elements` | iridium plates in the upper implant tables | `celestech:mesa/mesa_implantes_4` (Act 9 into Act 9) |
 | OK | `celestech:implants` | `oritech:atomic` | overcharged crystal, superconductor, platinum gem and duratium in tier I (pacing move implants-tier-1) | 103 recipes, e.g. `#c:plates/plastic`, `oritech:duratium_ingot`, `oritech:motor` |
 | OK | `celestech:implants` | `oritech:reactor` | uranium pellets in tier I | 103 recipes, e.g. `#c:plates/plastic`, `oritech:duratium_ingot`, `oritech:motor` |
@@ -170,7 +171,7 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `legendary_monsters:side_bosses` | `alexscaves:tech` | scarlet neodymium in the eyes of magma and moss (Act 3) | 2 recipes, e.g. `alexscaves:scarlet_neodymium_ingot` |
 | OK | `light_bulb_addon_create_crafts_and__addions:fittings` | `create:processing` | electron tubes in the meters | `light_bulb_addon_create_crafts_and__addions:power_meter` (Act 2 into Act 3) |
 | OK | `light_bulb_addon_create_crafts_and__addions:fittings` | `createaddition:power` | a capacitor in the fuse box | `light_bulb_addon_create_crafts_and__addions:fuse_box` (Act 3 into Act 3) |
-| OK | `light_bulb_addon_create_crafts_and__addions:fittings` | `createaddition:rolling` | gold and electrum wire in fuses and breakers | 26 recipes, e.g. `#c:wires/copper`, `#c:wires/iron`, `createaddition:capacitor` |
+| OK | `light_bulb_addon_create_crafts_and__addions:fittings` | `createaddition:rolling` | gold and electrum wire in fuses and breakers | 24 recipes, e.g. `#c:wires/copper`, `#c:wires/iron`, `createaddition:capacitor` |
 | OK | `light_bulb_addon_create_crafts_and__addions:high_voltage` | `immersiveengineering:wires` | an IE MV connector in every pylon arm | `light_bulb_addon_create_crafts_and__addions:pylon_arm` (Act 4 into Act 4) |
 | OK | `light_bulb_addon_create_crafts_and__addions:street` | `create:processing` | Create brass and sheets | 43 recipes, e.g. `#c:ingots/brass`, `#c:nuggets/brass`, `#c:nuggets/copper` |
 | OK | `light_bulb_addon_create_crafts_and__addions:street` | `createdieselgenerators:asphalt` | asphalt in the painted road lines (Act 7) | 2 recipes, e.g. `createdieselgenerators:asphalt_block` |
@@ -185,7 +186,7 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `merequester:requester` | `ae2:spatial` | the wireless receiver in the wireless terminal (Act 9) | 3 recipes, e.g. `#ae2:illuminated_panel`, `#ae2:interface`, `ae2:crafting_accelerator` |
 | OK | `minetorio:turrets` | `create:processing` | a precision mechanism and cogwheels; a fluid tank and pipe in the flamethrower | 38 recipes, e.g. `#c:ingots/brass`, `#c:plates/iron`, `#c:plates/obsidian` |
 | OK | `minetorio:turrets` | `createaddition:power` | capacitors in the laser turret (Act 6) | 10 recipes, e.g. `#c:wires/copper`, `createaddition:capacitor` |
-| OK | `modulargolems:golems` | `create:processing` | parts assembled on a Create line with cogwheels, a wrench and precision mechanisms; andesite alloy, brass and zinc as golem metals | 274 recipes, e.g. `#c:ingots/brass`, `#c:ingots/zinc`, `#c:plates/brass` |
+| OK | `modulargolems:golems` | `create:processing` | parts assembled on a Create line with cogwheels, a wrench and precision mechanisms; andesite alloy, brass and zinc as golem metals | 275 recipes, e.g. `#c:ingots/brass`, `#c:ingots/zinc`, `#c:plates/brass` |
 | OK | `naturalist:animals` | `accdelight:dishes` | gloom cut and vesper strips render to fat | 2 recipes, e.g. `accdelight:gloom_cut`, `accdelight:vesper_strips` |
 | OK | `naturalist:animals` | `amcdelight:dishes` | blubber and game cuts render to fat on the cutting board | 3 recipes, e.g. `amcdelight:blubber`, `amcdelight:game_cut`, `amcdelight:predator_cut` |
 | OK | `not_enough_glyphs:glyphs` | `ars_nouveau:source` | essences in every glyph recipe | 11 recipes, e.g. `ars_nouveau:abjuration_essence`, `ars_nouveau:air_essence`, `ars_nouveau:conjuration_essence` |
@@ -220,7 +221,7 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `simulated:autopilot` | `create:processing` | brass in sequenced assembly | 41 recipes, e.g. `#c:nuggets/brass`, `#c:nuggets/copper`, `#c:plates/brass` |
 | OK | `simulated:vehicles` | `create:processing` | brass and andesite casing, iron sheet and the engine's sequenced assembly | `simulated:analog_transmission` (Act 1 into Act 3) |
 | OK | `storagedrawers:drawers` | `create:processing` | brass in the controller and controller IO | `exile_core:mechanical/storagedrawers/controller` (Act 1 into Act 3) |
-| OK | `superbwarfare:emplacements` | `create:processing` | precision mechanisms | 15 recipes, e.g. `#c:plates/brass`, `#c:plates/copper`, `create:precision_mechanism` |
+| OK | `superbwarfare:emplacements` | `create:processing` | precision mechanisms | 17 recipes, e.g. `#c:plates/brass`, `#c:plates/copper`, `create:andesite_funnel` |
 | OK | `superbwarfare:vehicles` | `createaddition:power` | electric motors | 4 recipes, e.g. `createaddition:electric_motor` |
 | OK | `superbwarfare:vehicles` | `createbigcannons:munitions` | Big Cannons' shot, shells, powder charges and impact fuzes make its large shells; an autocannon cartridge makes a small shell | 3 recipes, e.g. `#createbigcannons:big_cannon_propellant_bags`, `createbigcannons:ap_shot`, `createbigcannons:autocannon_cartridge` |
 | OK | `superbwarfare:vehicles` | `oritech:machines` | Oritech's motor in 27 of the vehicles (tanks, helicopters, trucks, the towers) | 28 recipes, e.g. `#c:dusts/coal`, `oritech:motor` |
@@ -239,7 +240,7 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | UNCHECKED | `exile_core:food` | `farm_and_charm:kitchen` | yeast in every keg ferment; wild nettle in nettle beer | our mods' recipes are not indexed |
 | UNCHECKED | `exile_core:heater` | `createaddition:rolling` | two copper spools, the coil | our mods' recipes are not indexed |
 | UNCHECKED | `exile_core:heater` | `tfmg:industry` | fireproof bricks, the lining | our mods' recipes are not indexed |
-| UNCHECKED | `exile_core:stations` | `exile_tinkers:act0_tools` | a bark strip makes the crafting mat that turns a log into its crafting stump; two tan a barked hide | our mods' recipes are not indexed |
+| UNCHECKED | `exile_core:stations` | `exile_tinkers:act0_tools` | a knapped knife cuts the top of a log into its crafting stump; two bark strips tan a barked hide | our mods' recipes are not indexed |
 | UNCHECKED | `exile_tinkers:act0_tools` | `exile_core:pottery` | copper cast in moulds | our mods' recipes are not indexed |
 | UNCHECKED | `exile_tinkers:assembly` | `butterflies:bugs` | silk moth silk in the Hexalia prefabs | our mods' recipes are not indexed |
 | UNCHECKED | `exile_tinkers:assembly` | `hexalia:herbcraft` | Hexalia's herbs, resin, element nodes and celestial crystal are the fittings of its twenty prefabs (the athame first, #1497) | our mods' recipes are not indexed |

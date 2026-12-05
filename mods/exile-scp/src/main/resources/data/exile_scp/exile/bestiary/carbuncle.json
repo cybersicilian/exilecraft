@@ -11,6 +11,9 @@
     "ranged",
     "blunt"
   ],
+  "prey": [
+    "minecraft:player"
+  ],
   "lore": "bestiary.exile_scp.carbuncle.lore",
   "behaviour": "bestiary.exile_scp.carbuncle.behaviour"
 }

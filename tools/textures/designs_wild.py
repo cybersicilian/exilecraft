@@ -595,8 +595,18 @@ def latex(seed=163):
     return c, None
 
 
+def salt_crust(seed=1710):
+    """Flat, pale salt plates separated by narrow, irregular cracks."""
+    labels, border = cells(seed, 8)
+    c = Canvas("salt", 4)
+    c.set(ALL, clumps(seed + 1, [3, 4, 5], [1, 6, 3]))
+    per_unit(c, labels, seed + 2, choices=(0, 0, 0, 1))
+    c.set(border, 2)
+    return c, None
+
+
 DESIGNS = {f.__name__: f for f in (
-    chalk, flinty_chalk, polished_chalk, chalk_bricks, rush, coppice_stool_side, coppice_stool_top,
+    salt_crust, chalk, flinty_chalk, polished_chalk, chalk_bricks, rush, coppice_stool_side, coppice_stool_top,
     coppice_shoots_1, coppice_shoots_2, coppice_shoots_3, wattle, withy, cassiterite_ore, rushlight, echo_ore, enderite_ore, fumarole,
     geothermal_vent, geothermal_vent_side,
     rubber_log, rubber_log_weeping, rubber_log_top, latex)}

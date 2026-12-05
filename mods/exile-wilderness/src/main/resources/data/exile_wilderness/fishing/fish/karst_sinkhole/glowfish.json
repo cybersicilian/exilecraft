@@ -1,0 +1,43 @@
+{
+  "fish": "tide:glowfish",
+  "bucket": "tide:glowfish_bucket",
+  "strength": 0.5,
+  "speed": 1.1,
+  "size": {
+    "record_high_cm": 110.0,
+    "typical_high_cm": 75.0,
+    "typical_low_cm": 55.0
+  },
+  "display_data": {
+    "entity": "tide:glowfish",
+    "x": -0.05,
+    "y": -0.05
+  },
+  "parent": "tide:glowfish",
+  "show_in_journal": false,
+  "conditions": [
+    {
+      "type": "tide:fluid",
+      "fluid": "water"
+    },
+    {
+      "type": "tide:freshwater"
+    },
+    {
+      "type": "tide:dimension",
+      "dimensions": [
+        "minecraft:overworld"
+      ]
+    },
+    {
+      "type": "tide:above",
+      "y": 20
+    },
+    {
+      "type": "tide:block_nearby",
+      "blocks": "exile_wilderness:fishing/karst_sinkhole",
+      "radius": 8
+    }
+  ],
+  "selection_weight": 15
+}

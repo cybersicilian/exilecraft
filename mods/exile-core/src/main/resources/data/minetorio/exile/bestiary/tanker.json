@@ -1,0 +1,16 @@
+{
+  "entity": "minetorio:tanker",
+  "kind": "monster",
+  "act": 7,
+  "level": 55,
+  "habitat": [
+    "minecraft:overworld",
+    "minetorio:biter_dimension"
+  ],
+  "resistances": [
+    "fire",
+    "ranged"
+  ],
+  "lore": "exile_bestiary.account.minetorio.tanker",
+  "behaviour": "exile_core.bestiary.minetorio.tanker.behaviour"
+}

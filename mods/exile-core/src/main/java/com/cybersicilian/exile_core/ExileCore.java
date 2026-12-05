@@ -40,6 +40,8 @@ public final class ExileCore {
         ExileAttachments.TYPES.register(modBus);
         com.cybersicilian.exile_core.world.update.WorldUpdates.init(modBus);
         com.cybersicilian.exile_core.lore.LoreBooks.init(modBus);
+        com.cybersicilian.exile_core.tongue.Hearing.init(modBus);   // Linguistics: who understands whom (docs/languages.md)
+        com.cybersicilian.exile_core.history.History.init(modBus);   // the History skill and its timeline (docs/history-skill.md)
         com.cybersicilian.exile_core.gear.BrokenGear.init(modBus);
         modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> { e.register(com.cybersicilian.exile_core.gear.GearGameTest.class); e.register(com.cybersicilian.exile_core.kit.StarterKitGameTest.class); e.register(com.cybersicilian.exile_core.food.campfire.BowDrillGameTest.class); e.register(com.cybersicilian.exile_core.storage.PackAnimalGameTest.class); e.register(com.cybersicilian.exile_core.body.continence.ContinenceGameTest.class); e.register(com.cybersicilian.exile_core.power.PowerGameTest.class); e.register(com.cybersicilian.exile_core.vanity.VanityGameTest.class); });
         Alchemy.init(modBus);
@@ -53,11 +55,14 @@ public final class ExileCore {
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.client.motion.MotionClient.init(modBus, container);
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.adrenaline.client.AdrenalineClient.init(modBus);
         JevSetup.init(modBus, container);
+        com.cybersicilian.exile_core.sim.SimSetup.init(container);
         com.cybersicilian.exile_core.ledger.Ledger.init(modBus);
         com.cybersicilian.exile_core.geo.GeoFrames.init(modBus);   // places as latitude, longitude, altitude
+        com.cybersicilian.exile_core.sky.LocalSky.init();   // the sun where you stand (docs/sky.md)
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.geo.client.GeoClient.init();
         com.cybersicilian.exile_core.cue.Cue.init(modBus);
         com.cybersicilian.exile_core.house.Houses.init();
+        com.cybersicilian.exile_core.house.Buildings.init();   // what building you stand in and whose, for the location tag
         com.cybersicilian.exile_core.house.Sleep.init();
         com.cybersicilian.exile_core.body.Grime.init(modBus);
         com.cybersicilian.exile_core.storage.nearby.NearbyStorage.init(modBus);
@@ -71,23 +76,31 @@ public final class ExileCore {
         modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> e.register(com.cybersicilian.exile_core.survey.MovementAndSicknessGameTest.class));
         com.cybersicilian.exile_core.implant.ImplantInit.init(modBus, container);
         com.cybersicilian.exile_core.adrenaline.Adrenaline.init(modBus);
+        com.cybersicilian.exile_core.skills.Bravery.init(modBus);   // steadies the view in a fight
+        com.cybersicilian.exile_core.skills.Senses.init(modBus);   // Navigation and Self Awareness sharpen the HUD
+        com.cybersicilian.exile_core.skills.Precision.init(modBus);   // Precision: how exactly figures read
         com.cybersicilian.exile_core.naming.NameTags.init(modBus);
-        com.cybersicilian.exile_core.character.Characters.init(modBus);   // sleepers and character creation (docs/characters.md)
-        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.character.client.CharacterClient.init();
+        com.cybersicilian.exile_core.character.Characters.init(modBus, container);   // sleepers and character creation (docs/characters.md)
+        com.cybersicilian.exile_core.company.Fellows.init(modBus, container);   // parties, houses, the rubber band (docs/companies.md)
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.character.client.CharacterClient.init(modBus);
         com.cybersicilian.exile_core.lockpick.Lockpick.init(modBus);   // locks and picks (#1431)
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.naming.client.NameTagScreen.install();
         com.cybersicilian.exile_core.killcam.KillCams.init(modBus);
+        com.cybersicilian.exile_core.bossfight.BossFights.init(modBus);   // respawn waits and wipes in boss fights
         com.cybersicilian.exile_core.scene.Scenes.init(modBus);
-        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.scene.client.SceneClient.init(modBus);
-        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.killcam.client.KillCamClient.init(modBus, container);
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.scene.client.Cinematics.init();
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.scene.client.SceneClient.init();
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.killcam.client.KillCamClient.init(container);
         com.cybersicilian.exile_core.stamina.Stamina.init(modBus);
         com.cybersicilian.exile_core.food.SureFoot.init(modBus);
         com.cybersicilian.exile_core.inventory.ExileInventory.init(modBus);
         com.cybersicilian.exile_core.accessory.AccessoryRegistry.init(modBus);
         com.cybersicilian.exile_core.purse.Purse.init(modBus);
         com.cybersicilian.exile_core.pickpocket.Pickpocket.init(modBus);   // pickpocketing (#1430)
+        com.cybersicilian.exile_core.explosive.Explosives.init(modBus);   // thrown charges, Terraria's spread (docs/explosives.md)
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.pickpocket.client.PocketClient.init();
         com.cybersicilian.exile_core.vanity.Vanity.init(modBus);
+        com.cybersicilian.exile_core.resist.Resistances.init(modBus);   // what clothes and armour resist (docs/resistances.md)
         com.cybersicilian.exile_core.paint.Paints.init(modBus);   // paint on any placed block (#1555)
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.purse.client.PurseClient.init();
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.itemtext.ItemTextClient.init();
@@ -100,6 +113,8 @@ public final class ExileCore {
         com.cybersicilian.exile_core.skills.Fishing.init(modBus);
         com.cybersicilian.exile_core.food.ExileFood.init(modBus);
         com.cybersicilian.exile_core.hints.ExileHints.init(modBus, container);
+        com.cybersicilian.exile_core.recipes.Met.init(modBus);
+        com.cybersicilian.exile_core.recipes.found.Found.init(modBus);
         com.cybersicilian.exile_core.kit.StarterKits.init(modBus);
         com.cybersicilian.exile_core.power.ExilePower.init(modBus, container);
         com.cybersicilian.exile_core.budget.StateCensus.init();
@@ -107,10 +122,18 @@ public final class ExileCore {
         com.cybersicilian.exile_core.budget.DfuCacheTrim.init();
         com.cybersicilian.exile_core.budget.TemplateExpiry.init();
         com.cybersicilian.exile_core.budget.SpawnPregen.init();
+        com.cybersicilian.exile_core.world.prep.PrepLifecycle.init();   // world making as stages, for the loading screen
+        if (FMLEnvironment.dist == Dist.CLIENT) {
+            try {
+                com.cybersicilian.exile_core.world.prep.PrepLog.install();   // the server's latest line, for the loading screen
+            } catch (LinkageError ex) { // no log4j-core to hook: the screen just goes without the line
+                LOGGER.warn("World prep: can't follow the log ({})", ex.toString());
+            }
+        }
         com.cybersicilian.exile_core.critters.Gilding.init(modBus, container);
         com.cybersicilian.exile_core.progress.ProgressTriggers.init(modBus);   // also the act card and the tab sidecars
         if (FMLEnvironment.dist == Dist.CLIENT) {
-            com.cybersicilian.exile_core.progress.client.ActCardClient.init(modBus);
+            com.cybersicilian.exile_core.progress.client.ActCardClient.init();
             com.cybersicilian.exile_core.progress.client.ActFogClient.init();
         }
         com.cybersicilian.exile_core.automata.Automata.init(modBus);
@@ -121,6 +144,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.storage.StockpileRegistry.init(modBus);
         com.cybersicilian.exile_core.multiblock.MultiblockRegistry.init(modBus);
         com.cybersicilian.exile_core.crafting.CraftingRegistry.init(modBus);
+        com.cybersicilian.exile_core.ui.board.BoardRelay.init(modBus);   // world boards seen by the players around
         com.cybersicilian.exile_core.workshop.Workshops.init(modBus);
         com.cybersicilian.exile_core.chemistry.SaltLine.init(modBus);
         com.cybersicilian.exile_core.chemistry.ChemistsChart.init(modBus);
@@ -159,6 +183,7 @@ public final class ExileCore {
         game.register(new com.cybersicilian.exile_core.gear.WornPlacement());
         game.register(new VanillaXpRemoval());
         game.register(new WorkEvents());
+        game.register(new com.cybersicilian.exile_core.event.GiantTrees()); // giant trees pay per tree (#71)
         game.register(new com.cybersicilian.exile_core.event.HarvestEvents());
         game.register(new CombatEvents());
         game.register(new com.cybersicilian.exile_core.event.SkillActs());
@@ -170,6 +195,11 @@ public final class ExileCore {
         com.cybersicilian.exile_core.event.CrimeActs.init(game);   // the crime skills that need no law (#1501)
         game.register(new SkillEffects());
         game.register(new com.cybersicilian.exile_core.skills.SkillPassives());
+        game.register(new com.cybersicilian.exile_core.skills.SettlePerks());   // Settle perk verbs (#98)
+        game.register(new com.cybersicilian.exile_core.skills.Affinities());   // docs/progression/skills-niche-9.md
+        game.register(new com.cybersicilian.exile_core.skills.Hardiness());
+        game.register(new com.cybersicilian.exile_core.skills.Footing());
+        com.cybersicilian.exile_core.skills.superskill.SuperPerks.init(game);   // docs/progression/superskills.md
         com.cybersicilian.exile_core.world.DimensionLocks.init(game);
         com.cybersicilian.exile_core.event.MobLevels.init(game);
         com.cybersicilian.exile_core.skills.PerkUses.init();
@@ -182,7 +212,7 @@ public final class ExileCore {
             e.addListener(SkillTable.SKILLS);
             e.addListener(SkillTable.BACKGROUNDS);
             e.addListener(SkillTable.FEATS);
-            e.addListener(SkillTable.ICONS);
+            e.addListener(com.cybersicilian.exile_core.world.decor.DecorPalettes.INSTANCE);   // structure decor (#602)
             e.addListener(com.cybersicilian.exile_core.naming.PeopleNames.INSTANCE);   // every people's names (docs/naming.md)
         });
         game.addListener((RegisterCommandsEvent e) -> {

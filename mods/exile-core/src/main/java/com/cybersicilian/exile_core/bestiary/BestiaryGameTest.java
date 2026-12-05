@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.XpCurve;
 import com.cybersicilian.exile.rules.bestiary.BestiaryEntry;
 import com.cybersicilian.exile.rules.bestiary.BestiaryEntry.Field;
+import com.cybersicilian.exile.rules.bestiary.Ecology;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.mojang.authlib.GameProfile;
@@ -79,6 +80,10 @@ public final class BestiaryGameTest {
             helper.fail("The Ledger page leaks or omits fields: " + page);
             return;
         }
+        if (page.track().studies() != 5 || page.track().reached() != 2 || page.track().next().map(u -> u.at()).orElse(0) != 10) {
+            helper.fail("The Ledger page's bar should stand at 5 of the 10 studies its next unlock needs: " + page.track());
+            return;
+        }
         helper.succeed();
     }
 
@@ -89,6 +94,29 @@ public final class BestiaryGameTest {
         Bestiary.study(p, ZOMBIE, 1);
         if (!Bestiary.revealed(p, ZOMBIE).contains(Field.LORE)) {
             helper.fail("At Exploration 99 one study should fill the page");
+            return;
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void natureIsReadOffTheCreatures(GameTestHelper helper) {
+        BestiaryNature.readNow(helper.getLevel().getServer());
+        if (!BestiaryNature.traits("minecraft:zombie").contains("sun") || BestiaryNature.traits("minecraft:husk").contains("sun")
+                || !BestiaryNature.traits("minecraft:husk").contains("undead")) {
+            helper.fail("Zombies burn by day and husks don't, got " + BestiaryNature.traits("minecraft:zombie") + " and " + BestiaryNature.traits("minecraft:husk"));
+            return;
+        }
+        Ecology wolf = BestiaryNature.ecology("minecraft:wolf"), sheep = BestiaryNature.ecology("minecraft:sheep");
+        if (!wolf.hunts().known().contains("minecraft:sheep") || !sheep.huntedBy().known().contains("minecraft:wolf")
+                || wolf.hunts().known().contains(Ecology.PEOPLE)) {
+            helper.fail("Wolves hunt sheep and leave people alone, got " + wolf + " and " + sheep);
+            return;
+        }
+        Ecology creeper = BestiaryNature.ecology("minecraft:creeper"), frog = BestiaryNature.ecology("minecraft:frog");
+        if (!creeper.flees().known().contains("minecraft:cat") || !creeper.hunts().known().contains(Ecology.PEOPLE)
+                || !frog.hunts().known().contains("minecraft:slime")) {
+            helper.fail("Creepers hunt you and flee cats, frogs eat slimes, got " + creeper + " and " + frog);
             return;
         }
         helper.succeed();

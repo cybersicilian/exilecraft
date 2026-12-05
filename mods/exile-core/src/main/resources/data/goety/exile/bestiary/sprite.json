@@ -1,0 +1,11 @@
+{
+  "entity": "goety:sprite",
+  "kind": "creature",
+  "act": 5,
+  "level": 25,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "lore": "exile_bestiary.account.goety.sprite",
+  "behaviour": "exile_core.bestiary.goety.sprite.behaviour"
+}

@@ -1,0 +1,19 @@
+{
+  "structures": [
+    {
+      "structure": "exile_wilderness:capital_starwatch",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:landmark",
+    "salt": 1701405841,
+    "inner_radius": 3400,
+    "outer_radius": 5000,
+    "count": 1,
+    "guaranteed_within": 10000,
+    "min_spacing": 6000,
+    "spacing_growth": 0.2,
+    "preferred_biomes": "#minecraft:is_taiga"
+  }
+}

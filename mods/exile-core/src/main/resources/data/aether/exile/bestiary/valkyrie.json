@@ -1,0 +1,12 @@
+{
+  "entity": "aether:valkyrie",
+  "kind": "creature",
+  "act": 6,
+  "level": 45,
+  "habitat": [
+    "aether:silver_dungeon"
+  ],
+  "drops": "aether:entities/valkyrie",
+  "lore": "exile_bestiary.account.aether.valkyrie",
+  "behaviour": "exile_core.bestiary.aether.valkyrie.behaviour"
+}

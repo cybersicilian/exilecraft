@@ -1,0 +1,14 @@
+{
+  "entity": "fishofthieves:devilfish",
+  "kind": "critter",
+  "act": 1,
+  "level": 5,
+  "habitat": [
+    "#minecraft:is_overworld",
+    "minecraft:lush_caves",
+    "minecraft:deep_dark"
+  ],
+  "drops": "fishofthieves:entities/devilfish",
+  "lore": "exile_bestiary.account.fishofthieves.devilfish",
+  "behaviour": "exile_core.bestiary.fishofthieves.devilfish.behaviour"
+}

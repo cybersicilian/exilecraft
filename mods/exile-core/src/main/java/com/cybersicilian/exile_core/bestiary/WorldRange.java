@@ -3,7 +3,9 @@ package com.cybersicilian.exile_core.bestiary;
 import com.cybersicilian.exile.rules.bestiary.SpawnRange;
 import com.cybersicilian.exile.rules.bestiary.SpawnRange.Places;
 import com.cybersicilian.exile_core.ExileCore;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -34,14 +36,21 @@ import net.neoforged.neoforge.server.ServerLifecycleHooks;
  */
 public final class WorldRange {
     private static volatile SpawnRange current = SpawnRange.ANYWHERE;
+    private static volatile Map<String, int[]> groups = Map.of();
 
     private WorldRange() {}
 
     public static SpawnRange current() { return current; }
 
+    /** The fewest and most of a creature that spawn together anywhere in this world, by entity id. */
+    static Map<String, int[]> groups() { return groups; }
+
     static void onStarted(ServerStartedEvent e) { current = read(e.getServer()); }
 
-    static void onStopped(ServerStoppedEvent e) { current = SpawnRange.ANYWHERE; }
+    static void onStopped(ServerStoppedEvent e) {
+        current = SpawnRange.ANYWHERE;
+        groups = Map.of();
+    }
 
     static void onTags(TagsUpdatedEvent e) {
         MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
@@ -54,7 +63,8 @@ public final class WorldRange {
         Registry<Biome> biomeReg = server.registryAccess().registryOrThrow(Registries.BIOME);
         Registry<Structure> structureReg = server.registryAccess().registryOrThrow(Registries.STRUCTURE);
         Set<String> dims = new HashSet<>(), biomes = new HashSet<>(), biomeTags = new HashSet<>();
-        Set<String> structures = new HashSet<>(), structureTags = new HashSet<>(), natural = new HashSet<>();
+        Set<String> structures = new HashSet<>(), structureTags = new HashSet<>();
+        Map<String, int[]> natural = new HashMap<>();
         for (ServerLevel level : server.getAllLevels()) {
             dims.add(level.dimension().location().toString());
             Set<Holder<Biome>> possible = level.getChunkSource().getGenerator().getBiomeSource().possibleBiomes();
@@ -77,14 +87,18 @@ public final class WorldRange {
         SpawnRange range = new SpawnRange(new Places(dims, dims),
                 new Places(ids(biomeReg.registryKeySet()), biomes), new Places(tags(biomeReg.getTagNames()), biomeTags),
                 new Places(ids(structureReg.registryKeySet()), structures), new Places(tags(structureReg.getTagNames()), structureTags),
-                natural);
+                Set.copyOf(natural.keySet()));
+        groups = natural;
         ExileCore.LOGGER.info("Bestiary: this world can hold {} of {} biomes and {} of {} structures; {} creatures spawn naturally",
                 biomes.size(), biomeReg.size(), structures.size(), structureReg.size(), natural.size());
         return range;
     }
 
-    private static void addTypes(WeightedRandomList<SpawnerData> spawns, Set<String> into) {
-        for (SpawnerData d : spawns.unwrap()) into.add(BuiltInRegistries.ENTITY_TYPE.getKey(d.type).toString());
+    private static void addTypes(WeightedRandomList<SpawnerData> spawns, Map<String, int[]> into) {
+        for (SpawnerData d : spawns.unwrap()) {
+            into.merge(BuiltInRegistries.ENTITY_TYPE.getKey(d.type).toString(), new int[] {d.minCount, d.maxCount},
+                    (a, b) -> new int[] {Math.min(a[0], b[0]), Math.max(a[1], b[1])});
+        }
     }
 
     private static <T> Set<String> ids(Set<ResourceKey<T>> keys) {

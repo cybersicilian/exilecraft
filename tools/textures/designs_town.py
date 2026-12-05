@@ -159,5 +159,22 @@ def butcher_block_side(seed=212):
     return c, None
 
 
+def alarm_bell_iron(seed=221):
+    """The alarm bell's cast iron (#1922), one sheet the model samples in three bands: rows 0-3 the shoulder under its
+    cast ridge, rows 4-11 the waist with a sheen down its lit left side, rows 12-15 the sound bow, a raised band with a
+    bright rim. Soft clumps for the casting skin; no outline (a block texture)."""
+    c = Canvas("cast_iron", 3)
+    c.set(ALL, clumps(seed, [2, 3, 4], [1, 7, 2], grain=1))
+    x = np.arange(N)[None, :].repeat(N, 0)
+    c.shift((x >= 1) & (x <= 3), +1, 2, 5)  # the sheen down the lit side
+    c.shift(x >= 13, -1, 1, 5)  # the far side in shadow
+    c.idx[3, :] = np.maximum(c.idx[3, :] - 1, 1)  # under the shoulder's ridge
+    c.idx[0, :] = np.where(x[0] <= 5, 5, 4)  # the ridge's lit top
+    c.idx[11, :] = 1  # the groove above the sound bow
+    c.idx[12, :] = np.where(x[12] <= 5, 5, 4)  # the bow's rim, brightest on the lit side
+    c.idx[15, :] = 1  # the lip's shadow
+    return c, None
+
+
 DESIGNS = {f.__name__: f for f in (command_post_top, command_post_apron, command_post_leg, command_post_brass,
-                                   butcher_block_top, butcher_block_side)}
+                                   butcher_block_top, butcher_block_side, alarm_bell_iron)}

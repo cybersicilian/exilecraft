@@ -1,12 +1,7 @@
 plugins {
     id 'java-library'
-    id 'net.neoforged.moddev' version '2.0.148'
+    id 'net.neoforged.moddev'
     id 'idea'
-}
-
-tasks.named('wrapper', Wrapper).configure {
-    gradleVersion = '9.2.1'
-    distributionType = Wrapper.DistributionType.BIN
 }
 
 version = mod_version
@@ -94,13 +89,23 @@ repositories {
 
 dependencies {
     // TerraBlender places Frontier biomes. Optional at runtime: Frontier checks ModList before touching it.
-    // Exile Core: the room scanner on a real level (LevelBlockGrid, RoomSummaries). Resolved from the composite build.
-    compileOnly "com.cybersicilian.exile_commons:exile_commons:0.1.0"
-    localRuntime "com.cybersicilian.exile_commons:exile_commons:0.1.0"
-    compileOnly "com.cybersicilian.exile_core:exile_core:0.1.0"
-    localRuntime "com.cybersicilian.exile_core:exile_core:0.1.0"
+    // Exile Core: the room scanner on a real level (LevelBlockGrid, RoomSummaries). A project in the root build.
+    compileOnly project(':exile-commons')
+    localRuntime project(':exile-commons')
+    compileOnly project(':exile-core')
+    localRuntime project(':exile-core')
     compileOnly "com.github.glitchfiend:TerraBlender-neoforge:${terrablender_version}"
     localRuntime "com.github.glitchfiend:TerraBlender-neoforge:${terrablender_version}"
+    // GeckoLib 4.9.5 (geckolib-neoforge-1.21.1), the pack's pin (pack/mods/geckolib.pw.toml): the bosses' animated
+    // models (docs/bosses/README.md § Models). Required.
+    implementation 'maven.modrinth:8BmcQJ2H:fTQxFFMT'
+    // Monster Expansion (our private port, mods/monster-expansion): the bosses' part hitboxes and their server pose
+    // player (boss/parts, #890). Required; the pack ships its jar like ours.
+    compileOnly project(':monster-expansion')
+    localRuntime project(':monster-expansion')
+    // Exile Ramps: the Wake Road climbs and falls on cart ramps, four long to a block (foundry/WakeRoad). Required.
+    compileOnly project(':exile-ramps')
+    localRuntime project(':exile-ramps')
 
     // Plain JUnit for logic with no Minecraft types in it (the room scan).
 }

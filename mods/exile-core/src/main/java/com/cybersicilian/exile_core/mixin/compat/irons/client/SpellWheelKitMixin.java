@@ -1,6 +1,6 @@
 package com.cybersicilian.exile_core.mixin.compat.irons.client;
 
-import com.cybersicilian.exile_core.hud.client.Bezel;
+import com.cybersicilian.exile_core.ui.client.dusk.Dusk;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * Iron's spell wheel ({@code irons_spellbooks:spell_wheel}) in the UI kit, with no words or numbers (#340): the
  * selected spell's name, level, mana cost and stats and their dark backing go, so the wheel is the spells' own icons
  * in a ring of dark leather wedges, the hovered wedge lit brass, ruled in bright brass. Its icon frames and cooldown
- * fill are Iron's {@code icons.png}, recoloured by {@code tools/gui/kit_textures.py}. Exact figures are the spell's
+ * fill are Iron's {@code icons.png}, recoloured by {@code tools/gui/dusk_textures.py}. Exact figures are the spell's
  * tooltip in the spellbook. Applied only with Iron's ({@code CompatMixinPlugin}); {@code require = 0} so an Iron's
  * update loses the restyle, not the game.
  */
@@ -32,9 +32,9 @@ abstract class SpellWheelKitMixin {
 
     @Inject(method = "<init>", at = @At("RETURN"), require = 0)
     private void exile$kitColours(CallbackInfo ci) {
-        exile$set(lineColor, Bezel.BRASS_HI, 1.0F);
-        exile$set(radialButtonColor, 0xFF3A2A1C, 0.75F);   // dark leather, the kit's slot-well shadow
-        exile$set(highlightColor, Bezel.BRASS, 0.8F);
+        exile$set(lineColor, Dusk.GILT_HI, 1.0F);
+        exile$set(radialButtonColor, Dusk.PANEL, 0.82F);
+        exile$set(highlightColor, Dusk.GILT, 0.8F);
     }
 
     private static void exile$set(Vector4f v, int argb, float alpha) {

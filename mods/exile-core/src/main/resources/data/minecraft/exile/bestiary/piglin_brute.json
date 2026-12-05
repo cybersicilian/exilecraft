@@ -5,6 +5,11 @@
   "habitat": [
     "minecraft:bastion_remnant"
   ],
+  "prey": [
+    "minecraft:player",
+    "minecraft:wither_skeleton",
+    "minecraft:wither"
+  ],
   "lore": "exile_core.bestiary.minecraft.piglin_brute.lore",
   "behaviour": "exile_core.bestiary.minecraft.piglin_brute.behaviour"
 }

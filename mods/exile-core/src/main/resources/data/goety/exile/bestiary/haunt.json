@@ -1,0 +1,11 @@
+{
+  "entity": "goety:haunt",
+  "kind": "creature",
+  "act": 5,
+  "level": 25,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "lore": "exile_bestiary.account.goety.haunt",
+  "behaviour": "exile_core.bestiary.goety.haunt.behaviour"
+}

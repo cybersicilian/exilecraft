@@ -1,8 +1,9 @@
 {
   "skill": "bomb_squad",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Bomb Squad. Your eyebrows will grow back. Statistically.",
-  "trained_by": "living through an explosion, killing a creeper mid-hiss, snuffing a lit charge. Setting charges stays Siegecraft's Sapper.",
+  "trained_by": "surviving explosions, killing creepers mid-hiss, and snuffing lit charges",
   "stations": "None",
   "root": {
     "name": "Bomb Squad",
@@ -11,13 +12,16 @@
   "bonuses": [
     {
       "stat": "bomb_squad.explosion_damage",
-      "at99": 0.4,
-      "text": "less explosion damage"
+      "at99": 0.45,
+      "text": "less harm from explosions",
+      "kind": "harm",
+      "damage": "#minecraft:is_explosion"
     },
     {
       "stat": "bomb_squad.gunpowder_creepers_charges",
       "at99": 0.3,
-      "text": "gunpowder from creepers and charges you snuff"
+      "text": "gunpowder from creepers and charges you snuff",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -47,25 +51,25 @@
           "id": "hit_the_deck",
           "name": "Hit the Deck",
           "text": "crouching halves blast knockback and limb damage",
-          "level": 15
+          "level": 5
         },
         {
           "id": "hot_potato",
           "name": "Hot Potato",
           "text": "pick up a primed TNT and throw it",
-          "level": 30
+          "level": 25
         },
         {
           "id": "smother",
           "name": "Smother",
           "text": "a wool block set on a lit charge muffles it to a puff",
-          "level": 50
+          "level": 40
         },
         {
           "id": "chain_break",
           "name": "Chain Break",
           "text": "snuffing one charge stops the chain beside it",
-          "level": 70
+          "level": 65
         },
         {
           "id": "shaped_charge",

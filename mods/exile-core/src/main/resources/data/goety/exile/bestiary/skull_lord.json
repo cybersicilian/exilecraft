@@ -1,0 +1,16 @@
+{
+  "entity": "goety:skull_lord",
+  "kind": "boss",
+  "act": 6,
+  "level": 45,
+  "habitat": [
+    "goety:crypt",
+    "goety:crypt_boss"
+  ],
+  "drops": "goety:entities/skull_lord",
+  "weaknesses": [
+    "blunt"
+  ],
+  "lore": "exile_bestiary.account.goety.skull_lord",
+  "behaviour": "exile_core.bestiary.goety.skull_lord.behaviour"
+}

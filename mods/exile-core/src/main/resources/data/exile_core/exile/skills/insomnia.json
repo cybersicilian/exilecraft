@@ -1,8 +1,9 @@
 {
   "skill": "insomnia",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Insomnia. Sleep is for people with fewer skills.",
-  "trained_by": "staying up through a night without sleeping, more for each night in a row (checked once at dawn).",
+  "trained_by": "staying up all night, more for each night in a row",
   "stations": "None",
   "root": {
     "name": "Insomnia",
@@ -10,14 +11,14 @@
   },
   "bonuses": [
     {
-      "stat": "insomnia.tiredness_lost_sleep",
-      "at99": 0.5,
-      "text": "less tiredness from lost sleep"
-    },
-    {
       "stat": "insomnia.movement_speed_night",
       "at99": 0.3,
-      "text": "movement speed at night"
+      "text": "movement speed at night",
+      "kind": "attribute",
+      "attribute": "minecraft:generic.movement_speed",
+      "when": [
+        "night"
+      ]
     }
   ],
   "unlocks": [
@@ -47,25 +48,25 @@
           "id": "coffee_run",
           "name": "Coffee Run",
           "text": "a coffee wipes out a night's tiredness at once",
-          "level": 15
+          "level": 5
         },
         {
           "id": "phantom_bait",
           "name": "Phantom Bait",
           "text": "phantoms come for you on purpose, and drop more membrane",
-          "level": 30
+          "level": 25
         },
         {
           "id": "zombie_walk",
           "name": "Zombie Walk",
           "text": "after two sleepless nights, zombies take you for one of their own",
-          "level": 50
+          "level": 40
         },
         {
           "id": "witching_hour",
           "name": "Witching Hour",
           "text": "at three in the morning, your hits are criticals for a minute",
-          "level": 70
+          "level": 65
         },
         {
           "id": "up_all_night",

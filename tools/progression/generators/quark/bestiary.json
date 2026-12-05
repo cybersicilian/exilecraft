@@ -8,11 +8,11 @@
   "quark:wraith"
  ],
  "quark:crab": {
-  "kind": "creature",
+  "kind": "critter",
   "habitat": [
    "#minecraft:is_beach"
   ],
-  "lore": "Sidles along the tideline as if it had somewhere better to be.",
+  "lore": "A small crab of the beaches.",
   "behaviour": "Pinches when cornered; leaves crab legs and a shell behind.",
   "weaknesses": [
    "blunt"
@@ -23,15 +23,15 @@
   "habitat": [
    "#minecraft:is_mountain"
   ],
-  "lore": "A hill dog that adopts whoever brings it a bone.",
+  "lore": "A hill dog that can be tamed.",
   "behaviour": "Tamed with bones; fetches what you drop and carries it in its mouth."
  },
  "quark:stoneling": {
-  "kind": "creature",
+  "kind": "critter",
   "habitat": [
    "minecraft:overworld"
   ],
-  "lore": "A pebble that learned to walk, deep below the stone line, and never learned to trust.",
+  "lore": "A small stone creature of the deep.",
   "behaviour": "Freezes into stone when watched and runs when rushed; approach slowly and it may take what you offer."
  },
  "quark:forgotten": {
@@ -39,7 +39,7 @@
   "habitat": [
    "minecraft:overworld"
   ],
-  "lore": "A skeleton that lived so long underground it forgot it was dead.",
+  "lore": "A skeleton of the deep caves.",
   "behaviour": "Shoots from afar and switches to a blade up close; wears the hat it is named for.",
   "weaknesses": [
    "blunt"
@@ -65,7 +65,7 @@
   "habitat": [
    "minecraft:soul_sand_valley"
   ],
-  "lore": "What the soul sand remembers of those who sank into it.",
+  "lore": "A spirit of the soul sand valleys.",
   "behaviour": "Drifts close, screams and strikes; leaves soul beads behind."
  }
 }

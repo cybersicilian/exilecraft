@@ -5,13 +5,28 @@ import com.cybersicilian.exile_frontier.boss.CastCopyProjectile;
 import com.cybersicilian.exile_frontier.boss.CrackedTuningForkItem;
 import com.cybersicilian.exile_frontier.boss.FoundryKeeperEntity;
 import com.cybersicilian.exile_frontier.boss.KindledCrucibleItem;
+import com.cybersicilian.exile_frontier.boss.FlueJetProjectile;
 import com.cybersicilian.exile_frontier.boss.MoltenGlobProjectile;
 import com.cybersicilian.exile_frontier.boss.SlagRegentEntity;
 import com.cybersicilian.exile_frontier.boss.GaleOrreryEntity;
+import com.cybersicilian.exile_frontier.boss.LooseStormEntity;
 import com.cybersicilian.exile_frontier.boss.OrreryPlanetEntity;
 import com.cybersicilian.exile_frontier.boss.StormLensItem;
+import com.cybersicilian.exile_frontier.boss.kaplan.KaplanEntity;
+import com.cybersicilian.exile_frontier.boss.kaplan.SpanKey;
+import com.cybersicilian.exile_frontier.boss.matriarch.EggSac;
+import com.cybersicilian.exile_frontier.boss.matriarch.MatriarchGlob;
+import com.cybersicilian.exile_frontier.boss.matriarch.MatriarchShard;
+import com.cybersicilian.exile_frontier.boss.matriarch.SplinterMatriarchEntity;
+import com.cybersicilian.exile_frontier.boss.matriarch.SplinterlingEntity;
+import com.cybersicilian.exile_frontier.boss.matriarch.StrandPegEntity;
 import com.cybersicilian.exile_frontier.boss.TollingBellEntity;
 import com.cybersicilian.exile_frontier.boss.TollingRingEntity;
+import com.cybersicilian.exile_frontier.boss.omen.BossOmenBlock;
+import com.cybersicilian.exile_frontier.boss.omen.BossOmenBlockEntity;
+import com.cybersicilian.exile_frontier.boss.vohr.CharonsObolItem;
+import com.cybersicilian.exile_frontier.boss.vohr.VohrYmTeratEntity;
+import com.cybersicilian.exile_frontier.foundry.CaretakerEntity;
 import com.cybersicilian.exile_frontier.foundry.CryopodBlockEntity;
 import com.cybersicilian.exile_frontier.foundry.DescentGateBlock;
 import com.cybersicilian.exile_frontier.foundry.FoundryBarrierBlock;
@@ -28,11 +43,13 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
+import net.minecraft.world.level.block.AmethystClusterBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -50,14 +67,14 @@ public final class FrontierRegistries {
     // Entities
     public static final DeferredHolder<EntityType<?>, EntityType<TollingRingEntity>> TOLLING_RING = ENTITIES.register("tolling_ring",
             () -> EntityType.Builder.<TollingRingEntity>of(TollingRingEntity::new, MobCategory.MONSTER)
-                    .sized(4.0F, 1.5F).fireImmune().clientTrackingRange(16).build(ExileFrontier.MOD_ID + ":tolling_ring"));
+                    .sized(1.4F, 2.8F).fireImmune().clientTrackingRange(16).build(ExileFrontier.MOD_ID + ":tolling_ring"));
     public static final DeferredHolder<EntityType<?>, EntityType<TollingBellEntity>> TOLLING_BELL = ENTITIES.register("tolling_bell",
             () -> EntityType.Builder.<TollingBellEntity>of(TollingBellEntity::new, MobCategory.MONSTER)
-                    .sized(0.8F, 0.9F).fireImmune().clientTrackingRange(10).build(ExileFrontier.MOD_ID + ":tolling_bell"));
+                    .sized(0.9F, 1.5F).fireImmune().clientTrackingRange(10).build(ExileFrontier.MOD_ID + ":tolling_bell"));
 
     public static final DeferredHolder<EntityType<?>, EntityType<FoundryKeeperEntity>> FOUNDRY_KEEPER = ENTITIES.register("foundry_keeper",
             () -> EntityType.Builder.<FoundryKeeperEntity>of(FoundryKeeperEntity::new, MobCategory.MONSTER)
-                    .sized(1.4F, 3.2F).fireImmune().clientTrackingRange(12).build(ExileFrontier.MOD_ID + ":foundry_keeper"));
+                    .sized(2.0F, 4.0F).fireImmune().clientTrackingRange(12).build(ExileFrontier.MOD_ID + ":foundry_keeper"));
     public static final DeferredHolder<EntityType<?>, EntityType<CastCopyProjectile>> CAST_COPY = ENTITIES.register("cast_copy",
             () -> EntityType.Builder.<CastCopyProjectile>of(CastCopyProjectile::new, MobCategory.MISC)
                     .sized(0.4F, 0.4F).clientTrackingRange(8).updateInterval(10).build(ExileFrontier.MOD_ID + ":cast_copy"));
@@ -69,6 +86,10 @@ public final class FrontierRegistries {
     public static final DeferredHolder<EntityType<?>, EntityType<MoltenGlobProjectile>> MOLTEN_GLOB = ENTITIES.register("molten_glob",
             () -> EntityType.Builder.<MoltenGlobProjectile>of(MoltenGlobProjectile::new, MobCategory.MISC)
                     .sized(0.5F, 0.5F).fireImmune().clientTrackingRange(8).updateInterval(10).build(ExileFrontier.MOD_ID + ":molten_glob"));
+    // The jets of fire the Regent's organ of flue stacks lobs (RegentOrgan): each flies its arc on both sides, on the world clock.
+    public static final DeferredHolder<EntityType<?>, EntityType<FlueJetProjectile>> FLUE_JET = ENTITIES.register("flue_jet",
+            () -> EntityType.Builder.<FlueJetProjectile>of(FlueJetProjectile::new, MobCategory.MISC)
+                    .sized(0.6F, 0.6F).fireImmune().clientTrackingRange(8).updateInterval(5).build(ExileFrontier.MOD_ID + ":flue_jet"));
     // The Gale Orrery (#181), rung 5 sky boss, and the planets it sets spinning in its second phase.
     public static final DeferredHolder<EntityType<?>, EntityType<GaleOrreryEntity>> GALE_ORRERY = ENTITIES.register("gale_orrery",
             () -> EntityType.Builder.<GaleOrreryEntity>of(GaleOrreryEntity::new, MobCategory.MONSTER)
@@ -76,6 +97,64 @@ public final class FrontierRegistries {
     public static final DeferredHolder<EntityType<?>, EntityType<OrreryPlanetEntity>> ORRERY_PLANET = ENTITIES.register("orrery_planet",
             () -> EntityType.Builder.<OrreryPlanetEntity>of(OrreryPlanetEntity::new, MobCategory.MONSTER)
                     .sized(0.9F, 0.9F).fireImmune().clientTrackingRange(10).build(ExileFrontier.MOD_ID + ":orrery_planet"));
+    /** The Gale Orrery's storm, loose once its glass is broken: a drifting thundercloud, never saved (the Orrery lets it out again). */
+    public static final DeferredHolder<EntityType<?>, EntityType<LooseStormEntity>> LOOSE_STORM = ENTITIES.register("loose_storm",
+            () -> EntityType.Builder.<LooseStormEntity>of(LooseStormEntity::new, MobCategory.MISC)
+                    .sized(3.5F, 1.75F).fireImmune().noSave().clientTrackingRange(10).updateInterval(2)
+                    .build(ExileFrontier.MOD_ID + ":loose_storm"));
+    // Vohr Ym Terat, Harlequin of Charon (Act 9 side, docs/bosses/24-vohr-ym-terat.md): six blocks tall and slim.
+    public static final DeferredHolder<EntityType<?>, EntityType<VohrYmTeratEntity>> VOHR_YM_TERAT = ENTITIES.register("vohr_ym_terat",
+            () -> EntityType.Builder.<VohrYmTeratEntity>of(VohrYmTeratEntity::new, MobCategory.MONSTER)
+                    .sized(1.6F, 6.0F).fireImmune().clientTrackingRange(16).build(ExileFrontier.MOD_ID + ":vohr_ym_terat"));
+    // Kaplan, Lieutenant of Einhar (Act 10, the Core's keep, docs/bosses/23-kaplan.md): 38 blocks tall, and the keys
+    // pinning the bays of the Span under him.
+    public static final DeferredHolder<EntityType<?>, EntityType<KaplanEntity>> KAPLAN = ENTITIES.register("kaplan",
+            () -> EntityType.Builder.<KaplanEntity>of(KaplanEntity::new, MobCategory.MONSTER)
+                    .sized(KaplanEntity.WIDTH, KaplanEntity.HEIGHT).fireImmune().clientTrackingRange(16)
+                    .build(ExileFrontier.MOD_ID + ":kaplan"));
+    public static final DeferredHolder<EntityType<?>, EntityType<SpanKey>> SPAN_KEY = ENTITIES.register("span_key",
+            () -> EntityType.Builder.<SpanKey>of(SpanKey::new, MobCategory.MISC)
+                    .sized(SpanKey.SIZE, SpanKey.HEIGHT).noSummon().clientTrackingRange(12).updateInterval(20)
+                    .build(ExileFrontier.MOD_ID + ":span_key"));
+    // The Splinter Matriarch (rung 2, docs/bosses/03-splinter-matriarch.md), the pegs of her web and her spires' shards.
+    public static final DeferredHolder<EntityType<?>, EntityType<SplinterMatriarchEntity>> SPLINTER_MATRIARCH = ENTITIES.register("splinter_matriarch",
+            () -> EntityType.Builder.<SplinterMatriarchEntity>of(SplinterMatriarchEntity::new, MobCategory.MONSTER)
+                    .sized(2.0F, 1.5F).clientTrackingRange(12).build(ExileFrontier.MOD_ID + ":splinter_matriarch"));
+    public static final DeferredHolder<EntityType<?>, EntityType<StrandPegEntity>> STRAND_PEG = ENTITIES.register("strand_peg",
+            () -> EntityType.Builder.<StrandPegEntity>of(StrandPegEntity::new, MobCategory.MISC)
+                    .sized(StrandPegEntity.SIZE, StrandPegEntity.SIZE).fireImmune().noSummon().clientTrackingRange(12)
+                    .updateInterval(20).build(ExileFrontier.MOD_ID + ":strand_peg"));
+    public static final DeferredHolder<EntityType<?>, EntityType<MatriarchShard>> MATRIARCH_SHARD = ENTITIES.register("matriarch_shard",
+            () -> EntityType.Builder.<MatriarchShard>of(MatriarchShard::new, MobCategory.MISC)
+                    .sized(0.3F, 0.3F).fireImmune().clientTrackingRange(8).updateInterval(5).build(ExileFrontier.MOD_ID + ":matriarch_shard"));
+    // Her venom and web globs, her egg sacs and the splinterlings that hatch from them.
+    public static final DeferredHolder<EntityType<?>, EntityType<MatriarchGlob>> MATRIARCH_GLOB = ENTITIES.register("matriarch_glob",
+            () -> EntityType.Builder.<MatriarchGlob>of(MatriarchGlob::new, MobCategory.MISC)
+                    .sized(0.4F, 0.4F).clientTrackingRange(8).updateInterval(5).build(ExileFrontier.MOD_ID + ":matriarch_glob"));
+    public static final DeferredHolder<EntityType<?>, EntityType<EggSac>> EGG_SAC = ENTITIES.register("egg_sac",
+            () -> EntityType.Builder.<EggSac>of(EggSac::new, MobCategory.MISC)
+                    .sized(0.5F, 0.65F).noSummon().clientTrackingRange(10).build(ExileFrontier.MOD_ID + ":egg_sac"));
+    public static final DeferredHolder<EntityType<?>, EntityType<SplinterlingEntity>> SPLINTERLING = ENTITIES.register("splinterling",
+            () -> EntityType.Builder.<SplinterlingEntity>of(SplinterlingEntity::new, MobCategory.MONSTER)
+                    .sized(0.7F, 0.45F).clientTrackingRange(8).build(ExileFrontier.MOD_ID + ":splinterling"));
+    // Her splinters (#2047): the pieces she shatters into at half health and in her converge; never saved.
+    public static final DeferredHolder<EntityType<?>, EntityType<com.cybersicilian.exile_frontier.boss.matriarch.SplinterEntity>> SPLINTER =
+            ENTITIES.register("splinter", () -> EntityType.Builder.<com.cybersicilian.exile_frontier.boss.matriarch.SplinterEntity>of(
+                            com.cybersicilian.exile_frontier.boss.matriarch.SplinterEntity::new, MobCategory.MISC)
+                    .sized(0.45F, 0.6F).noSave().noSummon().fireImmune().clientTrackingRange(10).updateInterval(1)
+                    .build(ExileFrontier.MOD_ID + ":splinter"));
+    /** A parted mob's part hitbox (boss/parts, #890): Monster Expansion's part entity, sized per part, sent every tick, never saved. */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.cybersicilian.exile_frontier.boss.parts.BossPartEntity<?>>> BOSS_PART =
+            ENTITIES.register("boss_part", () -> EntityType.Builder.<com.cybersicilian.exile_frontier.boss.parts.BossPartEntity<?>>of(
+                            com.cybersicilian.exile_frontier.boss.parts.BossPartEntity::new, MobCategory.MISC)
+                    .sized(1.0F, 1.0F).noSave().noSummon().fireImmune().clientTrackingRange(12).updateInterval(1)
+                    .build(ExileFrontier.MOD_ID + ":boss_part"));
+
+    /** The Wake Hall's Caretaker: a resident of the hall, so MISC, and nothing spawns it but the hall. */
+    public static final DeferredHolder<EntityType<?>, EntityType<CaretakerEntity>> CARETAKER = ENTITIES.register("caretaker",
+            () -> EntityType.Builder.<CaretakerEntity>of(CaretakerEntity::new, MobCategory.MISC)
+                    .sized(0.8F, 1.9F).eyeHeight(1.6F).fireImmune().clientTrackingRange(10)
+                    .build(ExileFrontier.MOD_ID + ":caretaker"));
 
     // Blocks: the Descent (Foundry floor, down to the Undergarden) and the Ascent (the landing below, back up).
     private static BlockBehaviour.Properties gateProperties() {
@@ -94,7 +173,7 @@ public final class FrontierRegistries {
             p -> new FoundryBarrierBlock(FoundryBarrierBlock.Mode.KEEPER_SEAL, p), gateProperties());
 
     // Foundry stone: the Sunken Foundry's walls. Blast-proof, never a vanilla spawn floor, and next to unbreakable
-    // without a tool from #exile_frontier:foundry_breakers (see FoundryStone). Textures are the vanilla ones for now.
+    // without a tool from #exile_frontier:foundry_breakers (see FoundryStone). Textures: tools/textures/designs_foundry.py.
     private static BlockBehaviour.Properties foundryStone(MapColor color, SoundType sound) {
         return BlockBehaviour.Properties.of().mapColor(color).strength(50.0F, 1200.0F).sound(sound)
                 .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)
@@ -207,6 +286,14 @@ public final class FrontierRegistries {
                             com.cybersicilian.exile_frontier.boss.ResonancePanelBlock.MODE).ordinal())
                     .noLootTable().isValidSpawn((state, getter, pos, type) -> false));
 
+    /** A boss omen: a boss shown rising where it stands, an environmental cue (docs/bosses/README.md § Boss omens). */
+    public static final DeferredBlock<BossOmenBlock> BOSS_OMEN = BLOCKS.registerBlock("boss_omen", BossOmenBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.NONE).strength(-1.0F, 3600000.0F).noCollission()
+                    .noOcclusion().noTerrainParticles().noLootTable().isValidSpawn((state, getter, pos, type) -> false)
+                    .isRedstoneConductor((state, getter, pos) -> false));
+    public static final DeferredItem<net.minecraft.world.item.BlockItem> BOSS_OMEN_ITEM =
+            ITEMS.registerSimpleBlockItem(BOSS_OMEN, new Item.Properties().rarity(Rarity.EPIC));
+
     /** The Wake Hall's Specimen Glass: shows and opens your Bestiary. Part of the hall: unbreakable. */
     public static final DeferredBlock<Block> SPECIMEN_GLASS = BLOCKS.registerBlock("specimen_glass",
             com.cybersicilian.exile_frontier.wake.SpecimenGlassBlock::new,
@@ -224,8 +311,46 @@ public final class FrontierRegistries {
                     .sound(SoundType.COPPER).lightLevel(s -> 3).noLootTable()
                     .isValidSpawn((state, getter, pos, type) -> false));
 
+    /**
+     * Depleted Resonance crystal: the dead lining of the open geode by the Wake Road (WakeRuins), its glow spent.
+     * Scenery: it mines to itself for building and does nothing else (DESIGN-CALLS, 2026-12-02).
+     */
+    public static final DeferredBlock<Block> DEPLETED_RESONANCE_CRYSTAL = BLOCKS.registerSimpleBlock(
+            "depleted_resonance_crystal", BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(1.5F)
+                    .sound(SoundType.AMETHYST).requiresCorrectToolForDrops());
+    public static final DeferredBlock<AmethystClusterBlock> DEPLETED_RESONANCE_CLUSTER = BLOCKS.registerBlock(
+            "depleted_resonance_cluster", p -> new AmethystClusterBlock(7.0F, 3.0F, p),
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).forceSolidOn().noOcclusion().strength(1.5F)
+                    .sound(SoundType.AMETHYST_CLUSTER).pushReaction(PushReaction.DESTROY));
+
+    /**
+     * The Foundry's working pieces, modelled (FoundryWorks): a bell mould on the pouring floor, a casting ladle hung on a
+     * chain that pours into a pit of molten metal, a bronze spout that pours when filled, and a bell jack that strikes
+     * the hours. Scenery: each mines to itself for building (DESIGN-CALLS § The Foundry, vibrant at every level).
+     */
+    public static final DeferredBlock<Block> BELL_MOULD = BLOCKS.registerBlock("bell_mould",
+            com.cybersicilian.exile_frontier.foundry.FoundryWorks.BellMould::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_ORANGE).strength(1.5F, 6.0F)
+                    .sound(SoundType.DECORATED_POT).requiresCorrectToolForDrops().noOcclusion().lightLevel(s -> 6));
+    public static final DeferredBlock<Block> CASTING_LADLE = BLOCKS.registerBlock("casting_ladle",
+            com.cybersicilian.exile_frontier.foundry.FoundryWorks.CastingLadle::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5F, 6.0F).sound(SoundType.LANTERN)
+                    .requiresCorrectToolForDrops().noOcclusion().lightLevel(s -> 10).pushReaction(PushReaction.DESTROY));
+    public static final DeferredBlock<Block> BELL_SPOUT = BLOCKS.registerBlock("bell_spout",
+            com.cybersicilian.exile_frontier.foundry.FoundryWorks.BellSpout::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(3.0F, 6.0F).sound(SoundType.COPPER)
+                    .requiresCorrectToolForDrops().noOcclusion());
+    public static final DeferredBlock<Block> BELL_JACK = BLOCKS.registerBlock("bell_jack",
+            com.cybersicilian.exile_frontier.foundry.FoundryWorks.BellJack::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(3.0F, 6.0F).sound(SoundType.COPPER)
+                    .requiresCorrectToolForDrops().noOcclusion());
+
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
             DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ExileFrontier.MOD_ID);
+    /** The Foundry's automata: the casting ladle and the bell jack, whose parts run on the clock. */
+    public static final Supplier<BlockEntityType<com.cybersicilian.exile_frontier.foundry.FoundryWorksEntity>> WORKS_ENTITY =
+            BLOCK_ENTITIES.register("foundry_works", () -> BlockEntityType.Builder.of(
+                    com.cybersicilian.exile_frontier.foundry.FoundryWorksEntity::new, CASTING_LADLE.get(), BELL_JACK.get()).build(null));
     public static final Supplier<BlockEntityType<CryopodBlockEntity>> CRYOPOD_ENTITY =
             BLOCK_ENTITIES.register("cryopod",
                     () -> BlockEntityType.Builder.of(CryopodBlockEntity::new, CRYOPOD.get()).build(null));
@@ -235,6 +360,8 @@ public final class FrontierRegistries {
     public static final Supplier<BlockEntityType<com.cybersicilian.exile_frontier.wake.ReckoningBoardBlockEntity>> RECKONING_BOARD_ENTITY =
             BLOCK_ENTITIES.register("reckoning_board", () -> BlockEntityType.Builder.of(
                     com.cybersicilian.exile_frontier.wake.ReckoningBoardBlockEntity::new, RECKONING_BOARD.get()).build(null));
+    public static final Supplier<BlockEntityType<BossOmenBlockEntity>> BOSS_OMEN_ENTITY = BLOCK_ENTITIES.register(
+            "boss_omen", () -> BlockEntityType.Builder.of(BossOmenBlockEntity::new, BOSS_OMEN.get()).build(null));
 
     // Sounds: the cryopod's wake cycle. The .ogg files are generated by tools/sounds/cryopod_sounds.py.
     public static final DeferredRegister<SoundEvent> SOUNDS =
@@ -243,6 +370,10 @@ public final class FrontierRegistries {
     public static final Supplier<SoundEvent> CRYOPOD_VENT = sound("block.cryopod.vent");
     public static final Supplier<SoundEvent> CRYOPOD_UNSEAL = sound("block.cryopod.unseal");
 
+    /** The Caretaker's joints and its leaking valve: vanilla copper and the cryopod's hiss, under its own subtitles. */
+    public static final Supplier<SoundEvent> CARETAKER_CREAK = sound("entity.caretaker.creak");
+    public static final Supplier<SoundEvent> CARETAKER_STEAM = sound("entity.caretaker.steam");
+
     private static Supplier<SoundEvent> sound(String name) {
         return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(ExileFrontier.id(name)));
     }
@@ -250,6 +381,11 @@ public final class FrontierRegistries {
     // Items
     public static final List<DeferredItem<net.minecraft.world.item.BlockItem>> FOUNDRY_STONE_ITEMS =
             FOUNDRY_STONE.stream().map(ITEMS::registerSimpleBlockItem).toList();
+    public static final List<DeferredItem<net.minecraft.world.item.BlockItem>> GEODE_ITEMS =
+            List.of(ITEMS.registerSimpleBlockItem(DEPLETED_RESONANCE_CRYSTAL), ITEMS.registerSimpleBlockItem(DEPLETED_RESONANCE_CLUSTER));
+    public static final List<DeferredItem<net.minecraft.world.item.BlockItem>> WORKS_ITEMS = List.of(
+            ITEMS.registerSimpleBlockItem(BELL_MOULD), ITEMS.registerSimpleBlockItem(CASTING_LADLE),
+            ITEMS.registerSimpleBlockItem(BELL_SPOUT), ITEMS.registerSimpleBlockItem(BELL_JACK));
     public static final DeferredItem<Item> CRACKED_TUNING_FORK = ITEMS.registerItem("cracked_tuning_fork",
             CrackedTuningForkItem::new, new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON));
     /** The Tolling Ring's boss core. It gates the Create brass tier and starts Starfall craters. */
@@ -310,10 +446,19 @@ public final class FrontierRegistries {
             p -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(TOLLING_RING, 0x8a5a2b, 0xe8c67a, p),
             new Item.Properties());
     public static final DeferredItem<Item> FOUNDRY_KEEPER_SPAWN_EGG = ITEMS.registerItem("foundry_keeper_spawn_egg",
-            p -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(FOUNDRY_KEEPER, 0x2b2b30, 0xd8641e, p),
+            p -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(FOUNDRY_KEEPER, 0x5d6066, 0xb87333, p),
+            new Item.Properties());
+    public static final DeferredItem<Item> SPLINTER_MATRIARCH_SPAWN_EGG = ITEMS.registerItem("splinter_matriarch_spawn_egg",
+            p -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(SPLINTER_MATRIARCH, 0x241b36, 0xb9a9e6, p),
             new Item.Properties());
     public static final DeferredItem<Item> SLAG_REGENT_SPAWN_EGG = ITEMS.registerItem("slag_regent_spawn_egg",
             p -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(SLAG_REGENT, 0x3a2a24, 0xff7a1a, p),
+            new Item.Properties());
+    /** Vohr Ym Terat's summon, the fare for the crossing (docs/bosses/24-vohr-ym-terat.md § Summon). */
+    public static final DeferredItem<Item> CHARONS_OBOL = ITEMS.registerItem("charons_obol", CharonsObolItem::new,
+            new Item.Properties().stacksTo(16).rarity(Rarity.RARE));
+    public static final DeferredItem<Item> VOHR_YM_TERAT_SPAWN_EGG = ITEMS.registerItem("vohr_ym_terat_spawn_egg",
+            p -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(VOHR_YM_TERAT, 0xf4f4fa, 0xd4a637, p),
             new Item.Properties());
     public static final Supplier<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.exile_frontier"))
@@ -325,7 +470,14 @@ public final class FrontierRegistries {
                 List.of(KINDLED_CRUCIBLE, REGENTS_EMBER, CINDERITE_INGOT, SLAG_REGENT_SPAWN_EGG)
                         .forEach(i -> out.accept(i.get()));
                 List.of(STORM_LENS, ORRERY_GIMBAL, GALE_ORRERY_SPAWN_EGG).forEach(i -> out.accept(i.get()));
+                out.accept(SPLINTER_MATRIARCH_SPAWN_EGG.get());
+                List.of(CHARONS_OBOL, VOHR_YM_TERAT_SPAWN_EGG).forEach(i -> out.accept(i.get()));
+                // An omen for each boss with a summon clip (docs/bosses/README.md § Boss omens).
+                List.of(TOLLING_RING, FOUNDRY_KEEPER, SLAG_REGENT, GALE_ORRERY, VOHR_YM_TERAT)
+                        .forEach(b -> out.accept(BossOmenBlock.stack(b.get())));
                 FOUNDRY_STONE_ITEMS.forEach(i -> out.accept(i.get()));
+                GEODE_ITEMS.forEach(i -> out.accept(i.get()));
+                WORKS_ITEMS.forEach(i -> out.accept(i.get()));
             })
             .build());
 

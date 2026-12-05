@@ -1,0 +1,13 @@
+{
+  "entity": "tconstruct:terracube",
+  "kind": "monster",
+  "act": 0,
+  "level": 2,
+  "habitat": [
+    "tconstruct:clay_island",
+    "#minecraft:is_overworld"
+  ],
+  "drops": "tconstruct:entities/terracube",
+  "lore": "exile_bestiary.account.tconstruct.terracube",
+  "behaviour": "exile_core.bestiary.tconstruct.terracube.behaviour"
+}

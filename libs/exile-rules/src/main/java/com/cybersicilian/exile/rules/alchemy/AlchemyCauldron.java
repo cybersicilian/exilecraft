@@ -250,8 +250,10 @@ public final class AlchemyCauldron {
     /**
      * The fields this brew may take at the marker, strongest first (ties by id): same kind as the brew (or, before its
      * first effect, as the strongest field), not brewed yet, and covering the marker at the brewer's catch multiplier.
+     * None until an ingredient is in: the bare base brews nothing, wherever the marker sits (Ian, 2026-12-03).
      */
     public List<AlchemyMap.Node> fields() {
+        if (held.isEmpty()) return List.of();
         double mult = brewer.catchMultiplier();
         List<AlchemyMap.Node> out = new ArrayList<>();
         for (AlchemyMap.Node n : map.nodes()) if (n.covers(marker, mult) && !brewed(n.id())) out.add(n);

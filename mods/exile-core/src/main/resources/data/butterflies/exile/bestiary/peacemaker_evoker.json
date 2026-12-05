@@ -1,0 +1,11 @@
+{
+  "entity": "butterflies:peacemaker_evoker",
+  "kind": "monster",
+  "act": 2,
+  "level": 18,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "lore": "exile_bestiary.account.butterflies.peacemaker_evoker",
+  "behaviour": "exile_core.bestiary.butterflies.peacemaker_evoker.behaviour"
+}

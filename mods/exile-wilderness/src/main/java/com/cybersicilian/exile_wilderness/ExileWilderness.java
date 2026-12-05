@@ -39,14 +39,28 @@ public final class ExileWilderness {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public ExileWilderness(IEventBus modBus, ModContainer container) {
+        com.cybersicilian.exile_wilderness.world.weather.BiomeLightning.register(container);
+        // Trapdoor railings, fence-post tables and the like in every structure become real decor (Ian, 2026-12-02).
+        com.cybersicilian.exile_wilderness.world.motif.StructureMotifs.register(container);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.weather.BiomeLightning::onPlayerTick);
         WakeBlocks.bootstrap();
+        com.cybersicilian.exile_wilderness.block.RingBlocks.bootstrap(); // the ring biomes' blocks: peat (#1708)
         com.cybersicilian.exile_wilderness.block.HollowBlocks.bootstrap();
         com.cybersicilian.exile_wilderness.block.DyePlants.bootstrap(); // the rare dye plants and cochineal (#1536, #1533)
+        // Woodland mushrooms: flushes, spore prints and truffle pigs (#1776).
+        com.cybersicilian.exile_wilderness.block.mushroom.WildMushrooms.bootstrap();
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.block.mushroom.SporePaperBlock::onUse);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.block.mushroom.TruffleHunters::onTick);
+        com.cybersicilian.exile_wilderness.block.reef.ReefBlocks.bootstrap(); // the barrier reef (#1782)
         WildOres.bootstrap();
         com.cybersicilian.exile_wilderness.block.SeamBlocks.bootstrap(); // the globe's layer seams (#1574)
         WildBlocks.BLOCKS.register(modBus);
         WildBlocks.ITEMS.register(modBus);
         com.cybersicilian.exile_wilderness.entity.WildEntities.register(modBus);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.entity.WildChorus::onPlayerTick); // birdsong at the local dawn (#1777)
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.entity.CagedCrickets::onPlayerTick); // a caged cricket reads the air (#1778)
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.entity.CagedCrickets::onLogout);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.entity.FrogCalls::onPlayerTick); // frogs call before a storm (#1779)
         com.cybersicilian.exile_wilderness.particle.WildParticles.register(modBus); // running water's foam, spray, bubbles and drift
         WildFeatures.FEATURES.register(modBus);
         WildFeatures.PLACEMENTS.register(modBus);
@@ -56,16 +70,23 @@ public final class ExileWilderness {
         // Structure loot rolls by the ring its chest stands in (tools/progression/structure_loot.py).
         com.cybersicilian.exile_wilderness.world.rings.InRing.register(modBus);
         Landmarks.register(modBus);
+        com.cybersicilian.exile_wilderness.world.capital.Capitals.register(modBus);
+        com.cybersicilian.exile_wilderness.world.capital.CapitalBuildings.init(); // its buildings, for the location tag
+        // The Core's heart: the Hearth cavern carved by the hollow density function, and Kaplan's Keep in it (#1943).
+        com.cybersicilian.exile_wilderness.world.noise.Hollow.register(modBus);
+        com.cybersicilian.exile_wilderness.world.keep.KaplansKeep.register(modBus);
         // Floating islands: minor ones in the overworld's sky, major ones in the Welkin (docs/welkin.md).
         com.cybersicilian.exile_wilderness.world.island.SkyIslands.register(modBus);
         com.cybersicilian.exile_wilderness.world.globe.Globes.register(modBus); // placing on the ball: globe_density, globe_spread, the ground metric (#1617)
+        // The Welkin draws the overworld's sun, moon and stars, so its sun is local too (docs/sky.md).
+        com.cybersicilian.exile_core.sky.LocalSky.shareOverworldSky(com.cybersicilian.exile_wilderness.world.sky.Welkin.LEVEL.location());
         NeoForge.EVENT_BUS.addListener(LandmarkDiscovery::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(Charting::onRightClickItem);
         NeoForge.EVENT_BUS.addListener(Charting::onRightClickBlock);
         // A bowl at a full tap point on a living rubber tree (Dynamic Trees pod, #7, #812).
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.block.RubberTapping::onRightClickBlock);
         NeoForge.EVENT_BUS.addListener(LandmarkCommands::register);
-        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.decor.DecorPalettes::onAddReloadListeners);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.capital.Capitals::onAddReloadListeners);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.rings.RingAudit::register);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.rings.RingFloors::onFinalize);
         NeoForge.EVENT_BUS.addListener(RingInstaller::onLevelLoad);
@@ -96,6 +117,7 @@ public final class ExileWilderness {
         com.cybersicilian.exile_wilderness.world.sky.SkyLayer.register(modBus);
         // Named geography (docs/worldgen.md, "Named geography"): regions, rivers, lakes and the places in them.
         NeoForge.EVENT_BUS.addListener(Places::onLevelLoad);
+        NeoForge.EVENT_BUS.addListener(Places::onServerStarted); // towns' names, kept out of new draws
         NeoForge.EVENT_BUS.addListener(PlaceDiscovery::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(PlaceDiscovery::onLogout);
         NeoForge.EVENT_BUS.addListener(PlaceCommands::register);

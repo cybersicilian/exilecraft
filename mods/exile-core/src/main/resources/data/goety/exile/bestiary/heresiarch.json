@@ -1,0 +1,13 @@
+{
+  "entity": "goety:heresiarch",
+  "kind": "boss",
+  "act": 6,
+  "level": 45,
+  "habitat": [
+    "goety:black_assembly",
+    "goety:ruined_monastery"
+  ],
+  "drops": "goety:entities/heresiarch",
+  "lore": "exile_bestiary.account.goety.heresiarch",
+  "behaviour": "exile_core.bestiary.goety.heresiarch.behaviour"
+}

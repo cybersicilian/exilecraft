@@ -1,8 +1,9 @@
 {
   "skill": "improvised_armour",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Improvised Armour. Is that a bucket? On your head? It is.",
-  "trained_by": "taking hits while wearing junk as armour: a bucket, a pot, a pan, a pumpkin, a barrel (damage events with a non-armour item in an armour slot). Improvised Weapons is the weapon side.",
+  "trained_by": "taking hits while wearing junk as armour",
   "stations": "None",
   "root": {
     "name": "Improvised Armour",
@@ -11,13 +12,12 @@
   "bonuses": [
     {
       "stat": "improvised_armour.protection_junk_armour",
-      "at99": 0.3,
-      "text": "protection from junk armour"
-    },
-    {
-      "stat": "improvised_armour.weight_junk_armour",
-      "at99": 0.5,
-      "text": "less weight of junk armour"
+      "at99": 0.6,
+      "text": "less harm while you wear junk as armour",
+      "kind": "harm",
+      "when": [
+        "wearing:#exile_core:improvised_armour"
+      ]
     }
   ],
   "unlocks": [
@@ -47,25 +47,25 @@
           "id": "clang",
           "name": "Clang",
           "text": "a hit on your junk armour stuns small foes with the noise",
-          "level": 15
+          "level": 5
         },
         {
           "id": "just_a_barrel",
           "name": "Just a Barrel",
           "text": "crouch in a worn barrel and you are, to everyone, a barrel",
-          "level": 30
+          "level": 25
         },
         {
           "id": "full_bucket",
           "name": "Full Bucket",
           "text": "a water bucket on your head puts you out when you catch fire",
-          "level": 50
+          "level": 40
         },
         {
           "id": "spare_parts",
           "name": "Spare Parts",
           "text": "junk armour that breaks drops something useful: iron, planks",
-          "level": 70
+          "level": 65
         },
         {
           "id": "dented",

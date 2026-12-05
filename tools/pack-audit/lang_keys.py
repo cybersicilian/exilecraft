@@ -2,7 +2,7 @@
 """Audit: no lang file of ours names a key twice (#536).
 
 A JSON object may repeat a key and still parse; the game keeps the last value, so the first text silently vanishes
-(the alchemy-salt EMI page once showed the salt pan's text this way). This check reads every lang JSON under mods/,
+(the alchemy-salt recipe page once showed the salt pan's text this way). This check reads every lang JSON under mods/,
 datapacks/ and resourcepacks/ with the duplicates kept and fails on any repeat.
 
 Run: python3 tools/pack-audit/lang_keys.py   (exit 1 lists file, key and line of each repeat)

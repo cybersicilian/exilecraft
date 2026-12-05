@@ -1,7 +1,8 @@
 {
   "skill": "agility",
   "area": "settle",
-  "trained_by": "Moving well: rolls, climbs, wall runs, and rooftop courses in towns",
+  "importance": 3,
+  "trained_by": "rolling, climbing, wall running, and rooftop courses in towns",
   "stations": "None",
   "root": {
     "name": "Agility",
@@ -11,12 +12,30 @@
     {
       "stat": "agility.move_speed",
       "at99": 0.2,
-      "text": "movement speed"
+      "text": "movement speed",
+      "kind": "attribute",
+      "attribute": "minecraft:generic.movement_speed"
     },
     {
       "stat": "agility.stamina_cost",
-      "at99": 0.3,
-      "text": "less stamina per move"
+      "at99": 0.4,
+      "text": "less stamina per move",
+      "kind": "custom"
+    },
+    {
+      "stat": "agility.safe_fall",
+      "at99": 2,
+      "text": "blocks you can fall without harm",
+      "kind": "attribute",
+      "attribute": "minecraft:generic.safe_fall_distance",
+      "op": "add"
+    },
+    {
+      "stat": "agility.step_height",
+      "at99": 0.7,
+      "text": "step height: a full block at 99",
+      "kind": "attribute",
+      "attribute": "minecraft:generic.step_height"
     }
   ],
   "unlocks": [
@@ -26,7 +45,7 @@
     },
     {
       "level": 10,
-      "text": "hop fences and walls (Jump Over Fences)"
+      "text": "hop fences and walls"
     },
     {
       "level": 20,
@@ -62,25 +81,25 @@
           "id": "vault",
           "name": "Vault",
           "text": "hop low walls and fences mid-sprint",
-          "level": 15
+          "level": 5
         },
         {
           "id": "pace_setter",
           "name": "Pace Setter",
           "text": "a steady jog that spends no stamina",
-          "level": 30
+          "level": 25
         },
         {
           "id": "kick_off",
           "name": "Kick Off",
           "text": "kick off a wall or a foe to change direction in the air",
-          "level": 50
+          "level": 40
         },
         {
           "id": "ledge_catch",
           "name": "Ledge Catch",
           "text": "grab a ledge as you fall past it",
-          "level": 70
+          "level": 65
         },
         {
           "id": "windrunner",
@@ -98,25 +117,25 @@
           "id": "rope_climb",
           "name": "Rope Climb",
           "text": "climb ropes and chains",
-          "level": 15
+          "level": 5
         },
         {
           "id": "chimney",
           "name": "Chimney",
           "text": "climb between two walls",
-          "level": 30
+          "level": 25
         },
         {
           "id": "ledge_hang",
           "name": "Ledge Hang",
           "text": "hang without stamina",
-          "level": 50
+          "level": 40
         },
         {
           "id": "shimmy",
           "name": "Shimmy",
           "text": "move sideways along any edge while hanging",
-          "level": 70
+          "level": 65
         },
         {
           "id": "mountaineer",
@@ -134,25 +153,25 @@
           "id": "combat_roll",
           "name": "Combat Roll",
           "text": "roll through an attack",
-          "level": 15
+          "level": 5
         },
         {
           "id": "wall_kick",
           "name": "Wall Kick",
           "text": "kick off a wall into a foe to stagger it",
-          "level": 30
+          "level": 25
         },
         {
           "id": "air_turn",
           "name": "Air Turn",
           "text": "change direction mid-dash",
-          "level": 50
+          "level": 40
         },
         {
           "id": "flip",
           "name": "Flip",
           "text": "a dodge with a brief window of no damage",
-          "level": 70
+          "level": 65
         },
         {
           "id": "ghost_step",

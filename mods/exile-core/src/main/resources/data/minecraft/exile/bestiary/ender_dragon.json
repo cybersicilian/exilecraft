@@ -8,6 +8,9 @@
   "resistances": [
     "fire"
   ],
+  "prey": [
+    "minecraft:player"
+  ],
   "lore": "exile_core.bestiary.minecraft.ender_dragon.lore",
   "behaviour": "exile_core.bestiary.minecraft.ender_dragon.behaviour"
 }

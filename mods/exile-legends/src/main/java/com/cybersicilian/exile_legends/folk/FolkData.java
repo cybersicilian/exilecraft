@@ -1,8 +1,10 @@
 package com.cybersicilian.exile_legends.folk;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -17,6 +19,8 @@ public final class FolkData extends SavedData {
     private static final String NAME = "exile_legends_folk";
 
     public final Map<UUID, Folk> folk = new HashMap<>();
+    /** Word left by those who went, until it comes off the Census Board. */
+    public final List<Breaks.Letter> letters = new ArrayList<>();
 
     public static FolkData get(MinecraftServer server) {
         return server.overworld().getDataStorage().computeIfAbsent(
@@ -76,10 +80,67 @@ public final class FolkData extends SavedData {
             t.putLong("refuseUntil", f.refuseUntil);
             t.putLong("sulkUntil", f.sulkUntil);
             t.putLong("lastBlack", f.lastBlackDay);
+            if (f.looming != null) t.put("looming", saveLooming(f.looming));
+            if (f.breaking != null) t.put("breaking", saveBreaking(f.breaking));
+            if (f.moves > 0) t.putInt("moves", f.moves);
+            if (!f.words.isEmpty()) t.put("words", WordHooks.save(f.words));
             list.add(t);
         }
         tag.put("folk", list);
+        ListTag posted = new ListTag();
+        for (Breaks.Letter l : letters) posted.add(saveLetter(l));
+        tag.put("letters", posted);
         return tag;
+    }
+
+    private static CompoundTag saveLooming(Breaks.Looming l) {
+        CompoundTag t = new CompoundTag();
+        t.putString("what", l.what().name());
+        t.putLong("signed", l.signed());
+        if (l.other() != null) t.putUUID("other", l.other());
+        t.putString("need", l.need());
+        t.putBoolean("room", l.room());
+        return t;
+    }
+
+    private static CompoundTag saveBreaking(Breaks.Breaking b) {
+        CompoundTag t = new CompoundTag();
+        t.putString("what", b.what.name());
+        t.putLong("since", b.since);
+        if (b.other != null) t.putUUID("other", b.other);
+        t.putDouble("floor", b.floor);
+        t.putLong("hour", b.hour);
+        return t;
+    }
+
+    private static CompoundTag saveLetter(Breaks.Letter l) {
+        CompoundTag t = new CompoundTag();
+        t.putUUID("town", l.town());
+        t.putUUID("who", l.who());
+        t.putString("name", l.name());
+        t.putString("to", l.toName());
+        t.putString("why", l.why().key());
+        t.putString("detail", l.why().detail());
+        t.putLong("day", l.day());
+        return t;
+    }
+
+    private static Breaks.Looming loadLooming(CompoundTag t) {
+        return blackMood(t).map(what -> new Breaks.Looming(what, t.getLong("signed"), t.hasUUID("other") ? t.getUUID("other") : null,
+                t.getString("need"), t.getBoolean("room"))).orElse(null);
+    }
+
+    private static Breaks.Breaking loadBreaking(CompoundTag t) {
+        return blackMood(t).map(what -> new Breaks.Breaking(what, t.getLong("since"), t.hasUUID("other") ? t.getUUID("other") : null,
+                t.getDouble("floor"), t.getLong("hour"))).orElse(null);
+    }
+
+    private static Optional<FolkRules.BlackMood> blackMood(CompoundTag t) {
+        try {
+            return Optional.of(FolkRules.BlackMood.valueOf(t.getString("what")));
+        } catch (IllegalArgumentException e) {
+            return Optional.empty();
+        }
     }
 
     private static FolkData load(CompoundTag tag, HolderLookup.Provider registries) {
@@ -105,7 +166,16 @@ public final class FolkData extends SavedData {
             f.refuseUntil = t.getLong("refuseUntil");
             f.sulkUntil = t.getLong("sulkUntil");
             f.lastBlackDay = t.getLong("lastBlack");
+            if (t.contains("looming", Tag.TAG_COMPOUND)) f.looming = loadLooming(t.getCompound("looming"));
+            if (t.contains("breaking", Tag.TAG_COMPOUND)) f.breaking = loadBreaking(t.getCompound("breaking"));
+            f.moves = t.getInt("moves");
+            f.words = WordHooks.load(t.getList("words", Tag.TAG_COMPOUND));
             d.folk.put(f.id, f);
+        }
+        for (Tag raw : tag.getList("letters", Tag.TAG_COMPOUND)) {
+            CompoundTag t = (CompoundTag) raw;
+            d.letters.add(new Breaks.Letter(t.getUUID("town"), t.getUUID("who"), t.getString("name"), t.getString("to"),
+                    new FolkRules.Thought(t.getString("why"), t.getString("detail")), t.getLong("day")));
         }
         return d;
     }

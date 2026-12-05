@@ -13,6 +13,7 @@ import java.util.Collection;
 import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Random;
@@ -53,14 +54,14 @@ public final class FolkRules {
     }
 
     /**
-     * The sex Commons draws someone as, as its renderer decides it: an own skin's arms fix it ({@code ownSkinSlim}, a
-     * specialist's {@code slim}), else the layered look picked by UUID ({@link Looks#female}).
+     * The sex Commons draws someone as, as its renderer decides it: a body given them fixes it ({@code slim}, a
+     * specialist's), else their id ({@link Looks#female}).
      */
-    public static boolean drawnFemale(UUID id, Optional<Boolean> ownSkinSlim) {
-        return ownSkinSlim.orElseGet(() -> Looks.female(id));
+    public static boolean drawnFemale(UUID id, Optional<Boolean> slim) {
+        return slim.orElseGet(() -> Looks.female(id));
     }
 
-    /** As {@link #create(UUID, UUID, TraitBook, Random)}, for someone whose sex is fixed elsewhere (a specialist's skin, #454). */
+    /** As {@link #create(UUID, UUID, TraitBook, Random)}, for someone whose sex is fixed elsewhere (a specialist's body, #454). */
     public static Folk create(UUID id, UUID town, TraitBook book, Random r, boolean female) {
         Folk f = new Folk(id, town, book.names.name(Sex.of(female), r));
         List<Trait> pool = new ArrayList<>(book.all());
@@ -152,21 +153,38 @@ public final class FolkRules {
 
     // --- the daily step ---
 
-    public enum BlackMood { REFUSE, SULK, QUARREL }
+    /** What a black mood makes someone do; the last three are {@link Breaks}, which are said a day before. */
+    public enum BlackMood {
+        REFUSE, SULK, QUARREL, WALK_OUT, COME_TO_BLOWS, DRINK;
+
+        public boolean looms() {
+            return this == WALK_OUT || this == COME_TO_BLOWS || this == DRINK;
+        }
+
+        public String id() {
+            return name().toLowerCase(Locale.ROOT);
+        }
+    }
 
     public record TieFormed(UUID a, UUID b, Tie.Kind kind) {}
 
     /** A black mood acted out: {@code target} is the refused player or the one quarrelled with, else null. */
     public record Black(UUID who, BlackMood what, UUID target) {}
 
-    public record DayResult(List<TieFormed> ties, List<Black> blackMoods) {}
+    public record DayResult(List<TieFormed> ties, List<Black> blackMoods, List<Breaks.Event> breaks) {}
 
     /**
-     * One day for a town's folk, after Commons' step: liked dishes and rooms remembered, ties formed, black moods
-     * acted out. {@code folk} holds every known folk by id (those not living here are left alone).
+     * One day for a town's folk, after Commons' step: liked dishes and rooms remembered, ties formed, breaks that
+     * loomed had ({@link Breaks}), black moods acted out or said. {@code folk} holds every known folk by id (those not
+     * living here are left alone).
      */
     public static DayResult day(Settlement s, Map<UUID, Folk> folk, TraitBook book, Map<String, Profession> jobs,
                                 long day, Random r, double fedFraction) {
+        return day(s, folk, book, jobs, day, r, fedFraction, Breaks.Around.NOWHERE);
+    }
+
+    public static DayResult day(Settlement s, Map<UUID, Folk> folk, TraitBook book, Map<String, Profession> jobs,
+                                long day, Random r, double fedFraction, Breaks.Around around) {
         List<Townsperson> here = new ArrayList<>();
         for (Townsperson p : s.people) if (folk.containsKey(p.id)) here.add(p);
         here.sort(Comparator.comparing(p -> p.id));
@@ -195,14 +213,29 @@ public final class FolkRules {
             }
         }
 
+        List<Breaks.Event> breaks = new ArrayList<>();
+        Breaks.dawn(s, here, folk, around, day, r, breaks);
         List<Black> blacks = new ArrayList<>();
         for (Townsperson p : here) {
             if (p.needs.mood() >= Mood.STRIKE_BELOW) continue;
             Folk f = folk.get(p.id);
-            if (day - f.lastBlackDay < BLACK_MOOD_EVERY) continue;
-            blacks.add(blackMood(p, f, here, folk, book, day, r));
+            if (f.looming != null || f.breaking != null || day - f.lastBlackDay < BLACK_MOOD_EVERY) continue;
+            BlackMood what = temper(f, book);
+            if (what.looms() && Breaks.able(what, s, p, f, folk, around)) {
+                f.lastBlackDay = day;
+                Breaks.Looming l = Breaks.sign(what, s, p, f, folk, day);
+                breaks.add(Breaks.Event.of(f.id, what, Breaks.Step.SIGN, l.other()));
+                continue;
+            }
+            if (what.looms()) what = what == BlackMood.COME_TO_BLOWS ? BlackMood.QUARREL : BlackMood.SULK;
+            blacks.add(blackMood(what, p, f, here, folk, day, r));
         }
-        return new DayResult(formed, blacks);
+        return new DayResult(formed, blacks, breaks);
+    }
+
+    /** Forgets folk of this town who went without a word; those on the road or moving have no town ({@link Folk#town}). */
+    public static void forgetGone(Map<UUID, Folk> folk, UUID town, Set<UUID> here) {
+        folk.values().removeIf(f -> town.equals(f.town) && !here.contains(f.id));
     }
 
     static double warmth(Folk f, TraitBook book) {
@@ -255,21 +288,24 @@ public final class FolkRules {
         return new TieFormed(a.id, b.id, aKind);
     }
 
-    private static Black blackMood(Townsperson p, Folk f, List<Townsperson> here, Map<UUID, Folk> folk,
-                                   TraitBook book, long day, Random r) {
-        f.lastBlackDay = day;
-        BlackMood what = BlackMood.SULK;
+    /** What their traits make of a black mood: the first trait that says, else a sulk. */
+    static BlackMood temper(Folk f, TraitBook book) {
         for (String id : f.traits) {
             String b = book.get(id).map(Trait::blackMood).orElse("");
             if (!b.isEmpty()) {
                 try {
-                    what = BlackMood.valueOf(b.toUpperCase());
-                    break;
+                    return BlackMood.valueOf(b.toUpperCase(Locale.ROOT));
                 } catch (IllegalArgumentException ignored) {
                     // an unknown outcome in data: try the next trait
                 }
             }
         }
+        return BlackMood.SULK;
+    }
+
+    private static Black blackMood(BlackMood what, Townsperson p, Folk f, List<Townsperson> here, Map<UUID, Folk> folk,
+                                   long day, Random r) {
+        f.lastBlackDay = day;
         if (what == BlackMood.REFUSE) {
             Optional<UUID> worst = p.relationships.entrySet().stream()
                     .min(Map.Entry.<UUID, Integer>comparingByValue().thenComparing(Map.Entry.comparingByKey()))
@@ -311,19 +347,20 @@ public final class FolkRules {
 
     // --- what they say ---
 
-    /** What is on their mind: {@code key} picks the line ("memory.gift", "need.food", "sulking", "content"). */
+    /** What is on their mind: {@code key} picks the line ("looming.walk_out", "memory.gift", "need.food", "content"). */
     public record Thought(String key, String detail) {}
 
     public static Thought onMind(Folk f, Needs n, long day) {
+        Optional<Thought> brink = Breaks.said(f);
+        if (brink.isPresent()) return brink.get();
         Optional<Memory> m = f.strongest(day);
         if (m.isPresent() && Math.abs(m.get().strength(day)) >= 3) {
             return new Thought("memory." + m.get().kind(), m.get().detail());
         }
         if (f.sulking(day)) return new Thought("sulking", "");
         double[] v = values(n);
-        int worst = 0;
-        for (int i = 1; i < v.length; i++) if (v[i] < v[worst]) worst = i;
-        if (v[worst] < 45) return new Thought("need." + NEEDS[worst], "");
+        int worst = Breaks.worst(v);
+        if (v[worst] < Breaks.NEED_MET) return new Thought("need." + NEEDS[worst], "");
         return new Thought("content", "");
     }
 

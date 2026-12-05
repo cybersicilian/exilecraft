@@ -1,0 +1,56 @@
+{
+  "name": "Warren",
+  "people": "exile_legends:kobolds",
+  "species": [
+    "kobold"
+  ],
+  "kin": [
+    "cant"
+  ],
+  "sounds": {
+    "kind": "phonetic",
+    "onsets": {
+      "sk": 3,
+      "kr": 2,
+      "t": 2,
+      "ts": 2,
+      "y": 2,
+      "k": 3,
+      "p": 1,
+      "r": 1,
+      "gr": 1,
+      "n": 1,
+      "ch": 2
+    },
+    "nuclei": {
+      "i": 5,
+      "a": 3,
+      "e": 3,
+      "u": 1,
+      "ee": 1
+    },
+    "codas": {
+      "k": 3,
+      "t": 2,
+      "p": 1,
+      "x": 1,
+      "kt": 1,
+      "rk": 1,
+      "tch": 1
+    },
+    "onset_chance": 0.95,
+    "coda_chance": 0.35,
+    "final_coda_chance": 0.7
+  },
+  "speakers": [
+    "mobs_of_mythology:kobold",
+    "mobs_of_mythology:kobold_warrior"
+  ],
+  "mutters": [
+    "exile_core.mutter.warren.1",
+    "exile_core.mutter.warren.2",
+    "exile_core.mutter.warren.3",
+    "exile_core.mutter.warren.4",
+    "exile_core.mutter.warren.5"
+  ]
+}

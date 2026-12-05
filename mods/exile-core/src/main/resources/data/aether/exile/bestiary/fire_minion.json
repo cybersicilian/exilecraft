@@ -1,0 +1,19 @@
+{
+  "entity": "aether:fire_minion",
+  "kind": "monster",
+  "act": 7,
+  "level": 55,
+  "habitat": [
+    "aether:gold_dungeon",
+    "integrated_aether:meridian_observatory"
+  ],
+  "drops": "aether:entities/fire_minion",
+  "weaknesses": [
+    "cold"
+  ],
+  "resistances": [
+    "fire"
+  ],
+  "lore": "exile_bestiary.account.aether.fire_minion",
+  "behaviour": "exile_core.bestiary.aether.fire_minion.behaviour"
+}

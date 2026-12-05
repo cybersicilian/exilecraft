@@ -5,6 +5,7 @@ import com.cybersicilian.exile.rules.realm.history.Genesis;
 import com.cybersicilian.exile.rules.realm.model.Ids.CultureId;
 import com.cybersicilian.exile.rules.realm.model.Ids.LandId;
 import com.cybersicilian.exile.rules.realm.model.RealmState;
+import com.cybersicilian.exile.rules.realm.people.BeastKind;
 import com.cybersicilian.exile.rules.realm.people.Culture;
 import com.cybersicilian.exile.rules.realm.people.RankNames;
 import com.cybersicilian.exile.rules.realm.people.SuccessionLaw;
@@ -26,6 +27,13 @@ public final class RealmFixture {
     public static final CultureId ARTIFICER = new CultureId("artificer");
     public static final CultureId GLEANING = new CultureId("gleaning");
     public static final CultureId STARWATCH = new CultureId("starwatch");
+    /** A roster like the pack's: each kind dens where its land offers, raids in its reach, and names its slayer. */
+    public static final List<BeastKind> BEASTS = List.of(
+            new BeastKind("brood_mother", List.of(Kind.CAVE), false, 90, 2, 8, 60, "epithet.the_broodbane"),
+            new BeastKind("mire_ooze", List.of(Kind.MARSH), true, 70, 1, 8, 50, "epithet.the_gelbreaker"),
+            new BeastKind("star_wyrm", List.of(Kind.CRATER, Kind.VOLCANIC), false, 140, 3, 4, 80,
+                    "epithet.the_wyrmslayer"),
+            new BeastKind("swarm_queen", List.of(Kind.FLOODPLAIN), true, 80, 2, 6, 60, "epithet.the_swarmbane"));
     private static final String[] KINDS = {"plain", "forest", "marsh", "ridge", "coast"};
 
     private RealmFixture() {
@@ -42,7 +50,7 @@ public final class RealmFixture {
         return new Setup(lands, c, g, Genesis.world(lands, g, c));
     }
 
-    static double[][] points(long seed, int n) {
+    public static double[][] points(long seed, int n) {
         double[][] p = new double[n][2];
         for (int i = 0; i < n; i++) {
             p[i][0] = Dice.roll(seed, i, 1, 0, 0);
@@ -202,7 +210,7 @@ public final class RealmFixture {
                                 "Equinox", "Gnomon"),
                         List.of("the Starwatch"), List.of("the Far ", "the High ", "the Long "),
                         List.of("Watch", "Vigil", "Orrery")), List.of("#c:gems/quartz"), List.of(Kind.PEAK)));
-        return new TurnConfig(RealmVersion.CURRENT, seed, m, Tuning.DEFAULTS);
+        return new TurnConfig(RealmVersion.CURRENT, seed, m, Tuning.DEFAULTS, BEASTS);
     }
 
     private static Culture faction(CultureId id, SuccessionLaw law, Set<CultureId> friendly, List<String> prefers,

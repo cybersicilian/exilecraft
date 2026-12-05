@@ -10,6 +10,7 @@
       "minecraft:pufferfish"
     ]
   },
+  "slim": false,
   "room": "bedroom",
   "dialogue": {
     "greet": [

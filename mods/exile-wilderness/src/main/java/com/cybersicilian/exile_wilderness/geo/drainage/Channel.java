@@ -234,6 +234,28 @@ public final class Channel {
         return len < 1e-9 ? new double[2] : new double[] {dx / len, dz / len};
     }
 
+    /** Which way the land drains at a column: the four nearest cells' ways to their parents, blended; {0, 0} for none. */
+    public double[] drift(int x, int z) {
+        double gx = (x + 0.5 - grid.origin()) / grid.cell() - 0.5;
+        double gz = (z + 0.5 - grid.origin()) / grid.cell() - 0.5;
+        int i0 = (int) Math.floor(gx);
+        int j0 = (int) Math.floor(gz);
+        double[] sum = new double[2];
+        for (int j = j0; j <= j0 + 1; j++) {
+            for (int i = i0; i <= i0 + 1; i++) {
+                if (!grid.inside(i, j)) {
+                    continue;
+                }
+                int cell = grid.index(i, j);
+                double[] way = toward(cell, plan.parent(cell));
+                double share = (1 - Math.abs(gx - i)) * (1 - Math.abs(gz - j));
+                sum[0] += way[0] * share;
+                sum[1] += way[1] * share;
+            }
+        }
+        return sum;
+    }
+
     /** Fills a box's columns with the plan's streams and lakes. */
     public Columns paint(int x0, int z0, int w, int h) {
         Columns out = new Columns(x0, z0, w, h);
@@ -244,12 +266,11 @@ public final class Channel {
         int i1 = grid.cellOf((int) Math.ceil(x0 + w + reach));
         int j0 = grid.cellOf((int) Math.floor(z0 - reach));
         int j1 = grid.cellOf((int) Math.ceil(z0 + h + reach));
+        boolean lakes = false;
         for (int j = Math.max(0, j0); j <= Math.min(grid.size() - 1, j1); j++) {
             for (int i = Math.max(0, i0); i <= Math.min(grid.size() - 1, i1); i++) {
                 int c = grid.index(i, j);
-                if (plan.lake(c) != DrainagePlan.DRY) {
-                    paintLake(c, out);
-                }
+                lakes |= plan.lake(c) != DrainagePlan.DRY;
                 if (plan.wet(c)) {
                     for (Reach r : reaches(c)) {
                         r.stamp(out);
@@ -257,21 +278,75 @@ public final class Channel {
                 }
             }
         }
+        if (lakes) {
+            paintLakes(out);
+        }
         out.shapeBanks();
         return out;
     }
 
-    private void paintLake(int c, Columns out) {
-        int sx = grid.origin() + grid.col(c) * grid.cell();
-        int sz = grid.origin() + grid.row(c) * grid.cell();
-        int top = plan.lake(c);
-        for (int z = Math.max(sz, out.z0); z < Math.min(sz + grid.cell(), out.z0 + out.h); z++) {
-            for (int x = Math.max(sx, out.x0); x < Math.min(sx + grid.cell(), out.x0 + out.w); x++) {
-                int k = out.index(x, z);
-                out.lake[k] = Math.min(out.lake[k], top);
+    /** How far a lake's shore wanders off its cells' squares, in cells (each way). */
+    private static final double SHORE_WANDER = 0.3;
+    /** The share of lake a column's blended field needs to be under the lake: under one half reaches past the cells. */
+    private static final double SHORE_LEVEL = 0.35;
+
+    /**
+     * Lakes, drawn with a shore of their own rather than their cells' squares (Ian, 2026-12-04: "your bodies of water
+     * have straight edges"). Each lake cell counts 1 at its centre and dry cells 0; a column blends its four nearest
+     * cells (eased) at a point the seed has wandered up to {@link #SHORE_WANDER} of a cell, and is the lake's when the
+     * blend reaches {@link #SHORE_LEVEL}. Corners round off, edges meander, and the footprint reaches a little past
+     * the cells, so most of a shore is where the ground rises over the water, not where the plan's grid ends.
+     */
+    private void paintLakes(Columns out) {
+        for (int z = out.z0; z < out.z0 + out.h; z++) {
+            for (int x = out.x0; x < out.x0 + out.w; x++) {
+                int top = lakeAt(x, z);
+                if (top != DrainagePlan.DRY) {
+                    int k = out.index(x, z);
+                    out.lake[k] = Math.min(out.lake[k], top);
+                }
             }
         }
     }
+
+    /** The lake top over a column, or {@link DrainagePlan#DRY}: the shore field of {@link #paintLakes}. */
+    public int lakeAt(int x, int z) {
+        double gx = (x + 0.5 - grid.origin()) / grid.cell() - 0.5 + SHORE_WANDER * wander(x, z, 0x5A1);
+        double gz = (z + 0.5 - grid.origin()) / grid.cell() - 0.5 + SHORE_WANDER * wander(x, z, 0x5A2);
+        int i0 = (int) Math.floor(gx);
+        int j0 = (int) Math.floor(gz);
+        double tx = ease(gx - i0);
+        double tz = ease(gz - j0);
+        double share = 0;
+        int top = DrainagePlan.DRY;
+        for (int j = j0; j <= j0 + 1; j++) {
+            for (int i = i0; i <= i0 + 1; i++) {
+                if (!grid.inside(i, j)) {
+                    continue;
+                }
+                int lake = plan.lake(grid.index(i, j));
+                double weight = (i == i0 ? 1 - tx : tx) * (j == j0 ? 1 - tz : tz);
+                if (lake == DrainagePlan.DRY || weight <= 0) {
+                    continue;
+                }
+                share += weight;
+                top = Math.min(top, lake);
+            }
+        }
+        return share >= SHORE_LEVEL ? top : DrainagePlan.DRY;
+    }
+
+    /** Two octaves of the seed's value noise, in [-1, 1]: a broad sway with a finer ripple on it. */
+    private double wander(int x, int z, int salt) {
+        double broad = Seeded.noise(seed, x / 23.0, z / 23.0, salt);
+        double fine = Seeded.noise(seed, x / 8.0, z / 8.0, salt + 1);
+        return (broad * 0.7 + fine * 0.3) * 2 - 1;
+    }
+
+    private static double ease(double t) {
+        return t * t * (3 - 2 * t);
+    }
+
 
     /** A wet cell's reaches, fitted on first use and kept a while: one from each wet cell flowing in, one out. */
     Reach[] reaches(int c) {

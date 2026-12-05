@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Audit: every alchemy effect and ingredient in a mod's rosters has its name in that mod's en_us.json (#1111).
 
-Recipe cards and the EMI alchemy pages show `<mod>.alchemy.effect.<id>` (and `.desc`) and
+Recipe cards and the Ledger's alchemy pages show `<mod>.alchemy.effect.<id>` (and `.desc`) and
 `<mod>.alchemy.ingredient.<id>`; a missing key shows as the raw key. Wave 2 once shipped 80 effects that way.
 The names come from mods/exile-core/tools/gen_alchemy.py, which merges them into en_us.json.
 

@@ -1,0 +1,18 @@
+{
+  "_comment": "#2231: replaces createcasing:crafting/shafts/birch, which took the same items as another mod's recipe. Ian 2026-12-04: three stripped logs in a column make 12.",
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "L",
+    "L",
+    "L"
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:stripped_birch_log"
+    }
+  },
+  "result": {
+    "count": 12,
+    "id": "createcasing:birch_shaft"
+  }
+}

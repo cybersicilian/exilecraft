@@ -40,8 +40,8 @@ Built once in code at (0, 0) by `mods/exile-frontier/.../foundry/FoundryBuilder.
   `data/exile_frontier/exile/foundry_spawns/upper.json` (skeleton, zombie, spider, silverfish) and `deep.json` (wither
   skeleton, stray, cave spider, blaze). The real roster is #56 (Slag Thrall, Rivet Sentry, Ledger Wraith, Cinder
   Acolyte, Deep Choir).
-- **Loot** (`loot_table/chests/foundry_upper|lower|vault.json`): ingots (copper, iron, bellbronze, scorchsteel, gold),
-  books, candles, Cast Keys, blaze powder, obsidian; the vault adds diamond, emerald and amethyst. Chests are vanilla
+- **Loot** (`loot_table/chests/foundry_*.json`, since 2026-12-02 by kind of place from the whole ledger,
+  `tools/progression/site_loot.py`; before that a handful of ingots, books and Cast Keys). Chests are vanilla
   `Blocks.CHEST` (`FoundryBuilder.chest`), shared by everyone, though Lootr is in the pack (`pack/ROSTER.md`).
 - **Gate beats that already match Terraria's.** The Archivist woken at night summons the Keeper
   (`docs/bosses/06-foundry-keeper.md`), Foundry stone takes about an hour a block without a post-Nether breaker
@@ -211,7 +211,8 @@ by the order's crew, with long halls and drops, not as a mine.
 - Dungeon set dressing, per room kind below: iron bars, chains, skulls and bone blocks, candles, bookshelves and
   chiseled bookshelves, banners in an Artificer pattern. All are `keep` in `docs/progression/ledger/vanilla.csv`.
   Decor-mod pieces (sconces, urns, book piles) come through a `foundry` decor palette. That needs #602's step 1
-  (palettes in Exile Core), since Frontier doesn't depend on Wilderness, where `DecorPalette` lives today.
+  (palettes in Exile Core). **Done 2026-12-02**: `DecorPalettes` is Exile Core's `world/decor`, the palettes are
+  `exile/decor_palettes/foundry_*.json` and rooms take a purpose each (`FoundrySuite`, `FoundryFurnish`).
 
 **Room kinds** (new `FoundryLabyrinth.Kind` values, chosen in `pickKind`; a room gets its kind from the story, not
 at random):

@@ -1,0 +1,15 @@
+{
+  "entity": "irons_spellbooks:dead_king",
+  "kind": "boss",
+  "act": 5,
+  "level": 36,
+  "habitat": [
+    "irons_spellbooks:catacombs"
+  ],
+  "drops": "irons_spellbooks:entities/dead_king",
+  "weaknesses": [
+    "blunt"
+  ],
+  "lore": "exile_bestiary.account.irons_spellbooks.dead_king",
+  "behaviour": "exile_core.bestiary.irons_spellbooks.dead_king.behaviour"
+}

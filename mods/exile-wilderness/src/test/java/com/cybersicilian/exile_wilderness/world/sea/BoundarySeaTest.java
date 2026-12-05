@@ -43,6 +43,32 @@ class BoundarySeaTest {
     }
 
     @Test
+    void theFoundryStandsOnLand() {
+        BoundarySea s = BoundarySea.parse(JsonParser.parseString("{\"sphere_radius\": 3189, \"width\": 256, "
+                + "\"home\": {\"radius\": 384, \"shore\": 640, \"continentalness\": 0.2}}").getAsJsonObject(), 10000);
+        assertEquals(0.2, s.continents(-0.6, 0, 0), 1e-9, "deep sea at the Foundry is lifted to inland");
+        assertEquals(0.2, s.continents(-0.6, 300, 200), 1e-9, "all the way to the home land's radius");
+        assertEquals(0.7, s.continents(0.7, 100, 0), 1e-9, "higher ground keeps its own");
+        assertEquals(-0.2, s.continents(-0.6, 704, 0), 1e-9, "halfway through its shore, halfway up");
+        assertEquals(-0.6, s.continents(-0.6, 0, 1024), 1e-9, "past its shore, the terrain's own");
+        assertEquals(-0.47, s.continents(0.8, 0, 9900), 1e-9, "the Boundary Seas are untouched");
+        assertEquals(-0.6, SEA.continents(-0.6, 0, 0), 1e-9, "no home land without one in the data");
+    }
+
+    @Test
+    void theWakeIsMostlyLand() {
+        BoundarySea s = BoundarySea.parse(JsonParser.parseString("{\"sphere_radius\": 3189, \"width\": 256, "
+                + "\"home\": {\"radius\": 300, \"shore\": 1500}, \"sea_share\": 0.35}").getAsJsonObject(), 10000);
+        assertEquals(0.1, s.continents(-0.6, 200, 200), 1e-9, "the Foundry's ground is inland, by default 0.1");
+        assertTrue(s.continents(-0.6, 600, 0) > -0.15, "even deep sea is land 600 out");
+        assertTrue(s.continents(-0.35, 900, 0) > -0.15, "a middling sea is land 900 out");
+        assertTrue(s.continents(-0.6, 1200, 0) < -0.15, "deep sea at the Wake's edge stays sea (Ian: it can have ocean)");
+        assertEquals(-0.6, s.continents(-0.6, 1800, 0), 1e-9, "the Settling's own sea past the home land");
+        assertEquals(0.35, s.seaShare(), 1e-9, "the sea share every seed is held to");
+        assertEquals(0, SEA.seaShare(), 1e-9, "none set: the flat map's share is kept");
+    }
+
+    @Test
     void sailingOverThePoleComesBackOnTheOppositeBearing() {
         assertArrayEquals(new double[] {0, 0}, SEA.wrap(10019, 0), 1e-9, "on the pole, not yet over");
         assertArrayEquals(new double[] {0, 0}, SEA.wrap(7000, 7000), 1e-9, "9,899 out: short of the pole");

@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.fishing;
 
 import com.cybersicilian.exile.rules.FishingRules;
 import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.keep.KeepsState;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -19,6 +20,8 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** A rod holder's line ({@link NightLines}): the rod set in it, who set it, the night last fished and the catch waiting. */
+@KeepsState.Exempt("A worksite: the rod and the catch spill when it is broken; who set the line and the night it last "
+        + "fished belong to the spot.")
 public final class RodHolderBlockEntity extends BlockEntity {
     private static final int CHECK_TICKS = 100;
     private ItemStack rod = ItemStack.EMPTY;

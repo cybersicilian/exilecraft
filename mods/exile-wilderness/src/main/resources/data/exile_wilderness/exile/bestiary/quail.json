@@ -1,0 +1,13 @@
+{
+  "entity": "exile_wilderness:quail",
+  "kind": "critter",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#c:is_plains",
+    "#minecraft:is_savanna"
+  ],
+  "drops": "exile_wilderness:entities/quail",
+  "lore": "exile_bestiary.account.exile_wilderness.quail",
+  "behaviour": "exile_core.bestiary.exile_wilderness.quail.behaviour"
+}

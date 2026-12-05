@@ -1,0 +1,13 @@
+{
+  "entity": "alexsmobs:sea_bear",
+  "kind": "monster",
+  "act": 3,
+  "level": 26,
+  "habitat": [
+    "#minecraft:is_ocean",
+    "#minecraft:is_beach"
+  ],
+  "drops": "alexsmobs:entities/sea_bear",
+  "lore": "exile_bestiary.account.alexsmobs.sea_bear",
+  "behaviour": "exile_core.bestiary.alexsmobs.sea_bear.behaviour"
+}

@@ -82,8 +82,8 @@ sets for the woods below. Every other wood is an Exile Core species from
 `tools/progression/generators/nature/dt_woods/` (#812): the modded overworld woods, the orchards, Tinkers' slime trees,
 the Twilight Forest, the Aether, the Undergarden, the Otherside and Trail&Tales' crystal crabapple. The 1 Dec 2026
 audit of `#minecraft:logs` records every wood without a species and why in DESIGN-CALLS § "Every #minecraft:logs wood
-(#812 audit)". Young and mature redwoods are species since #1374 (great and elder stay ours, #71). **Gap left (kept static until
-done):** Garnished's sepia fungus (#1375).
+(#812 audit)". Young and mature redwoods are species since #1374 (great and elder stay ours, #71) and Garnished's
+sepia fungus since #1375. What stays static, with reasons: `EXCEPTIONS` in `tools/pack-audit/static_trees.py`.
 
 ## Hooks needed (each can become an issue)
 
@@ -323,6 +323,11 @@ they are (ROSTER). Meteor and space moss ids are lang keys left from older versi
    `bestiary/CritterCatch` watches right-click interacts with `#exile_core:critter_catchers`, but Bok's
    `ButterflyNetItem` catches on a left click (`onLeftClickEntity`), so add an `AttackEntityEvent` watch and the two
    nets to the tag. Done when: a game test catches a butterfly with the net and its page gains a study.
+   2026-12-02 (Ian: "The butterfly net should work with all critters"): Exile Core's `critters/CritterNet` makes the
+   empty nets (`#exile_core:critter_nets`) catch every creature whose bestiary page is a critter, into
+   `exile_core:netted_critter` (Bok's full net art); Bok's butterflies still go into Bok's own nets. Using it frees
+   the critter, or puts it in the jar, cage or water bucket in the other hand. A plain net burns on a fiery critter.
+   GameTests: `CritterNetGameTest` (three, not yet run).
 2. Hanging specimens score. What: butterfly scrolls (entity `ButterflyScroll`, hung like a painting) count as decor
    2 in the room scan. Why: pinned specimens are the collection's display piece and the scan reads blocks only.
    Where: Core `world/RoomSummaries` (or the furniture table, keyed by entity type). Done when: a room with a hung
@@ -503,3 +508,11 @@ Garbage: foul soup is already `#c:foods/soup`. Compost: Autumnity's own data map
   sapling has a seed; only this pair shares a name), and the island mango's leaves beside the grafted mango's (two
   varieties of one family, on one wood, with one fruit).
 - **Left for Ian:** three sunflowers (vanilla's, Blooming Nature's and Spawn's crop); facts in the pass's report.
+  Answered by card on 1 Dec ("Vanilla's, Spawn's as a crop"): vanilla's grows in sunflower plains, Blooming Nature's
+  merges into it (letsdo.md) and Spawn's is a planted seed crop (fauna.md).
+- **Plants behind two other cards (1 Dec, #1403).** The banana plant's rows here are unchanged: it grows where it
+  grew, and its ripe clusters give the pack's one banana, Alex's Mobs' (food.md). The Dynamic Trees lemon's fruit
+  block (`exile_core:lemon_fruit`) drops the pack's one lemon, Fruits Delight's, and Fruits Delight's lemon bush is cut
+  (food.md); the tree still grows from `exile_core:lemon_seed`. `dt_woods/culturaldelights.json` still names
+  `culturaldelights:lemon` as the lemon fruit's item: change it before `dt_species.py` is run again, or the run writes
+  the old drop back.

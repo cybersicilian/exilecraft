@@ -2247,11 +2247,8 @@
     },
     {
       "id": "light_bulb_addon_create_crafts_and__addions:high_voltage_battery",
-      "act": 4,
-      "change": "recipe",
-      "skill": "engineering",
-      "level": 22,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "light_bulb_addon_create_crafts_and__addions:industrial_lamp",
@@ -2679,11 +2676,8 @@
     },
     {
       "id": "light_bulb_addon_create_crafts_and__addions:transformer",
-      "act": 4,
-      "change": "recipe",
-      "skill": "engineering",
-      "level": 22,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "light_bulb_addon_create_crafts_and__addions:transformer_box",

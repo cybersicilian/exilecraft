@@ -1,0 +1,16 @@
+{
+  "entity": "wildernature:squirrel",
+  "kind": "critter",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "minecraft:plains",
+    "minecraft:forest",
+    "minecraft:taiga",
+    "minecraft:flower_forest",
+    "minecraft:sunflower_plains"
+  ],
+  "drops": "wildernature:entities/squirrel",
+  "lore": "exile_bestiary.account.wildernature.squirrel",
+  "behaviour": "exile_core.bestiary.wildernature.squirrel.behaviour"
+}

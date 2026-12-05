@@ -5,6 +5,7 @@ import com.cybersicilian.exile.rules.body.Sickness;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.body.BodyClientState;
 import com.cybersicilian.exile_core.body.BodySync;
+import com.cybersicilian.exile_core.client.SprintGate;
 import com.cybersicilian.exile_core.hud.client.Bezel;
 import java.util.function.Function;
 import net.minecraft.client.DeltaTracker;
@@ -14,9 +15,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
-import net.neoforged.neoforge.common.NeoForge;
 
 /**
  * The body on the HUD (Design tab: The UI kit, HUD; The body). The HUD plate ({@code hud/client/HudPlate}) draws the
@@ -35,12 +34,7 @@ public final class BodyClient {
 
     public static void init(IEventBus modBus) {
         modBus.addListener((RegisterGuiLayersEvent e) -> e.registerAboveAll(LAYER, BodyClient::render));
-        NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post e) -> {
-            Minecraft mc = Minecraft.getInstance();
-            if (mc.player != null && BodyClientState.get().noSprint() && mc.player.isSprinting()) {
-                mc.player.setSprinting(false);
-            }
-        });
+        SprintGate.add(p -> BodyClientState.get().noSprint());
     }
 
     /**
@@ -54,8 +48,8 @@ public final class BodyClient {
 
     public static volatile Function<Player, Status> status = p -> Status.NONE;
 
-    /** Food poisoning green, lung sickness grey, infection red, Resonance sickness blue. */
-    static final int[] SICK_COLOURS = {0x7AA040, 0x9A9A90, 0xB04030, 0x4A80D0};
+    /** Food poisoning green, lung sickness grey, infection red, Resonance sickness blue, radiation yellow, pressure violet. */
+    static final int[] SICK_COLOURS = {0x7AA040, 0x9A9A90, 0xB04030, 0x4A80D0, 0xC8C030, 0x6A5AA0};
 
     /** x, y, width, height of each part in the 16 x 27 figure, in {@link BodyPart} order (seen from behind). */
     private static final int[][] BOXES = {
@@ -131,6 +125,9 @@ public final class BodyClient {
             y += 7;
         }
     }
+
+    /** A sickness' drop, steady: the Ledger's Body page names it. */
+    public static void drop(GuiGraphics g, int x, int y, Sickness k) { drop(g, x, y, 0xFF000000, SICK_COLOURS[k.ordinal() % SICK_COLOURS.length]); }
 
     private static void drop(GuiGraphics g, int x, int y, int alpha, int rgb) {
         int c = alpha | rgb;

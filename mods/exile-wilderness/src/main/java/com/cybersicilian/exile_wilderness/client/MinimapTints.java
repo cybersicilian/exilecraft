@@ -18,7 +18,8 @@ import net.neoforged.fml.event.lifecycle.InterModProcessEvent;
  *   whether the minimap drew last frame (an atlas is carried and the HUD is on), so a mod can keep a map of its own
  *   for when the minimap is not there.</li>
  * </ul>
- * Satiscraftory's resource scanner uses both (its richness filter). The atlas screen (#520) can draw the same layers.
+ * Satiscraftory's resource scanner uses both (its richness filter). The atlas screen draws them too, with Exile Core's
+ * {@code MapLayers} ({@link AtlasLayers}, #2105).
  */
 public final class MinimapTints {
     private static final List<IntBinaryOperator> TINTS = new CopyOnWriteArrayList<>();

@@ -1,0 +1,11 @@
+{
+  "entity": "goety:bound_evoker",
+  "kind": "creature",
+  "act": 5,
+  "level": 25,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "lore": "exile_bestiary.account.goety.bound_evoker",
+  "behaviour": "exile_core.bestiary.goety.bound_evoker.behaviour"
+}

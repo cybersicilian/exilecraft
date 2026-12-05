@@ -1,0 +1,17 @@
+{
+  "entity": "goety:grave_cube",
+  "kind": "creature",
+  "act": 5,
+  "level": 25,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "weaknesses": [
+    "blunt"
+  ],
+  "resistances": [
+    "blades"
+  ],
+  "lore": "exile_bestiary.account.goety.grave_cube",
+  "behaviour": "exile_core.bestiary.goety.grave_cube.behaviour"
+}

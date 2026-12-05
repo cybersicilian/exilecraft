@@ -10,16 +10,20 @@ import com.cybersicilian.exile.rules.realm.event.RealmEvent.GrudgeSettled;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent.GrudgeSworn;
 import com.cybersicilian.exile.rules.realm.history.Lineage;
 import com.cybersicilian.exile.rules.realm.model.Artifact;
+import com.cybersicilian.exile.rules.realm.model.Beast;
 import com.cybersicilian.exile.rules.realm.model.Grudge;
 import com.cybersicilian.exile.rules.realm.model.Holding;
 import com.cybersicilian.exile.rules.realm.model.House;
 import com.cybersicilian.exile.rules.realm.model.Ids.ArtifactId;
+import com.cybersicilian.exile.rules.realm.model.Ids.BeastId;
 import com.cybersicilian.exile.rules.realm.model.Ids.HouseId;
 import com.cybersicilian.exile.rules.realm.model.Ids.LandId;
 import com.cybersicilian.exile.rules.realm.model.Ids.PersonId;
+import com.cybersicilian.exile.rules.realm.model.Ids.SiteId;
 import com.cybersicilian.exile.rules.realm.model.Ids.TownId;
 import com.cybersicilian.exile.rules.realm.model.Person;
 import com.cybersicilian.exile.rules.realm.model.RealmState;
+import com.cybersicilian.exile.rules.realm.model.Site;
 import com.cybersicilian.exile.rules.realm.model.War;
 import com.cybersicilian.exile.rules.realm.world.Land;
 import com.cybersicilian.exile.rules.realm.world.TownView;
@@ -50,6 +54,7 @@ public final class StoryWorld {
     private final Map<Integer, TownView> towns = new HashMap<>();
     private final Map<Integer, War> wars = new HashMap<>();
     private final Map<Integer, Artifact> artifacts = new HashMap<>();
+    private final Map<Integer, Beast> beasts = new HashMap<>();
     private final Map<Integer, List<HouseId>> holders = new HashMap<>();
     private final Map<Integer, ArtifactMoved> lastMove = new HashMap<>();
     private final Map<Integer, Lineage> folded = new HashMap<>();
@@ -65,6 +70,7 @@ public final class StoryWorld {
         w.towns().forEach(t -> towns.put(t.id().v(), t));
         s.wars().forEach(x -> wars.put(x.id().v(), x));
         s.artifacts().forEach(a -> artifacts.put(a.id().v(), a));
+        s.beasts().forEach(b -> beasts.put(b.id().v(), b));
         s.lineages().forEach(l -> folded.put(l.id().v(), l));
         Map<Integer, Grudge> live = new HashMap<>();
         s.grudges().forEach(g -> live.put(g.id().v(), g));
@@ -170,6 +176,8 @@ public final class StoryWorld {
             case Ref.TownRef t -> towns.containsKey(t.v());
             case Ref.ArtifactRef a -> artifacts.containsKey(a.v());
             case Ref.WarRef x -> wars.containsKey(x.v());
+            case Ref.SiteRef x -> site(x.id()).isPresent();
+            case Ref.BeastRef x -> beasts.containsKey(x.v());
         };
     }
 
@@ -178,6 +186,7 @@ public final class StoryWorld {
         return switch (r) {
             case Ref.PersonRef p -> alive(p.id());
             case Ref.HouseRef h -> resolves(h) && living(h.id());
+            case Ref.BeastRef b -> beast(b.id()).filter(Beast::alive).isPresent();
             default -> resolves(r);
         };
     }
@@ -186,8 +195,13 @@ public final class StoryWorld {
 
     public Optional<War> war(int id) { return Optional.ofNullable(wars.get(id)); }
 
+    /** A place the history made, standing or fallen. */
+    public Optional<Site> site(SiteId id) { return Optional.ofNullable(ix.sites().get(id)); }
+
+    public Optional<Beast> beast(BeastId id) { return Optional.ofNullable(beasts.get(id.v())); }
+
     /** The land a ref lies in, where it has one: a person's or house's seat, a title's seat, an heirloom's resting
-     * place or its holder's seat, a war's goal. */
+     * place or its holder's seat, a war's goal, a site's land, a beast's lair. */
     public Optional<LandId> landOf(Ref r) {
         LandId l = switch (r) {
             case Ref.PersonRef p -> houseOf(p.id()).map(this::home).orElse(LandId.NONE);
@@ -200,6 +214,8 @@ public final class StoryWorld {
                 yield x.lostAt().orElseGet(() -> x.holder().map(this::home).orElse(LandId.NONE));
             }
             case Ref.WarRef x -> ix.seat(ix.holding(wars.get(x.v()).goal()));
+            case Ref.SiteRef x -> site(x.id()).map(Site::land).orElse(LandId.NONE);
+            case Ref.BeastRef x -> beast(x.id()).map(Beast::land).orElse(LandId.NONE);
         };
         return lands.containsKey(l.v()) ? Optional.of(l) : Optional.empty();
     }

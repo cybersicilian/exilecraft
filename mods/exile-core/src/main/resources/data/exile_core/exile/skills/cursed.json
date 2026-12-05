@@ -1,8 +1,9 @@
 {
   "skill": "cursed",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Cursed. On the bright side, you're very good at it.",
-  "trained_by": "taking hits and landing blows while you wear or wield cursed gear (binding, vanishing, Apotheosis and Goety curses), on the damage events.",
+  "trained_by": "fighting while wearing or wielding cursed gear",
   "stations": "None",
   "root": {
     "name": "Cursed",
@@ -12,12 +13,22 @@
     {
       "stat": "cursed.curse_effects",
       "at99": 0.5,
-      "text": "less curse effects on you"
+      "text": "less time under harmful effects while you wear or wield cursed gear",
+      "kind": "effect_time",
+      "effects": "harmful",
+      "per": -1,
+      "when": [
+        "cursed"
+      ]
     },
     {
-      "stat": "cursed.duration_curses_pass",
-      "at99": 0.3,
-      "text": "duration of curses you pass on"
+      "stat": "cursed.spite",
+      "at99": 0.45,
+      "text": "damage while you wear or wield cursed gear",
+      "kind": "damage",
+      "when": [
+        "cursed"
+      ]
     }
   ],
   "unlocks": [
@@ -47,25 +58,25 @@
           "id": "bad_luck_charm",
           "name": "Bad Luck Charm",
           "text": "a foe that hits you may drop its weapon",
-          "level": 15
+          "level": 5
         },
         {
           "id": "pass_it_on",
           "name": "Pass It On",
           "text": "hand a cursed item to a friend and its binding lets go of you",
-          "level": 30
+          "level": 25
         },
         {
           "id": "hexed_ground",
           "name": "Hexed Ground",
           "text": "stand still a moment and the block under you is cursed: foes that step on it stumble",
-          "level": 50
+          "level": 40
         },
         {
           "id": "mirror_curse",
           "name": "Mirror Curse",
           "text": "a curse cast on you rebounds on its caster",
-          "level": 70
+          "level": 65
         },
         {
           "id": "thirteen",

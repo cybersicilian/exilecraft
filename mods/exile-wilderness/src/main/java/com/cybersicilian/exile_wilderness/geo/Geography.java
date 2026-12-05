@@ -14,14 +14,16 @@ import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Executor;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Supplier;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * The named geography of one world: regions, rivers and lakes, and the names of the places that stand in them. All of
- * it comes from the seed (through the cell layout and the terrain), so nothing is saved: the caches here only spare
- * the work of reading the terrain twice. The sync calls (worldgen, commands) compute in the caller's thread; the
+ * The named geography of one world: regions, rivers and lakes, and the names of the places that stand in them. Every
+ * draw comes from the seed (through the cell layout and the terrain); the names are claimed in the world's NameBook,
+ * so no two places share one, and that register is all that is saved (the game keeps it with the world). The caches
+ * here only spare the work of reading the terrain twice. The sync calls (worldgen, commands) compute in the caller's thread; the
  * "now" calls (a player walking) start the work on the executor and answer once it is done.
  */
 public final class Geography {
@@ -63,6 +65,7 @@ public final class Geography {
     private final PlannedWater planned;
     private final WaterIndex water;
     private final LandIndex land;
+    private final NameBook names;
     private final Map<Region.Key, CompletableFuture<Region>> regionCache = new ConcurrentHashMap<>();
     private final Set<Long> pendingKeys = ConcurrentHashMap.newKeySet();
     private final Map<Long, CompletableFuture<List<String>>> namesCache = new ConcurrentHashMap<>();
@@ -75,15 +78,27 @@ public final class Geography {
     /** @param planned the drainage plan's streams and lakes, or null while there is none (geo/drainage/Watercourses) */
     public Geography(long seed, Cells cells, Terrain terrain, Voices voices, Config config, Executor executor,
                      Supplier<Watercourses> planned) {
+        this(seed, cells, terrain, voices, config, executor, planned, new NameBook());
+    }
+
+    /** @param names the world's register of place names, shared by every geography of the world */
+    public Geography(long seed, Cells cells, Terrain terrain, Voices voices, Config config, Executor executor,
+                     Supplier<Watercourses> planned, NameBook names) {
         this.seed = seed;
+        this.names = names;
         this.regions = new Regions(seed, cells, terrain, config.regionSize(), config.regionGrid());
         this.terrain = terrain;
         this.voices = voices;
         this.config = config;
         this.executor = executor;
-        this.planned = new PlannedWater(seed, cells, voices, planned);
-        this.water = new WaterIndex(seed, cells, terrain, voices, config, executor, this.planned);
-        this.land = new LandIndex(seed, cells, terrain, voices, config.land(), executor);
+        this.planned = new PlannedWater(seed, cells, voices, planned, names);
+        this.water = new WaterIndex(seed, cells, terrain, voices, config, executor, this.planned, names);
+        this.land = new LandIndex(seed, cells, terrain, voices, config.land(), executor, names);
+    }
+
+    /** The register every name here is claimed in. */
+    public NameBook names() {
+        return names;
     }
 
     public Config config() {
@@ -159,7 +174,7 @@ public final class Geography {
         }
         ex.execute(() -> {
             try {
-                made.complete(regions.build(key, terrain, voices, config.seaShape()));
+                made.complete(regions.build(key, terrain, voices, config.seaShape(), names));
             } catch (Throwable t) {
                 regionCache.remove(key, made);
                 made.completeExceptionally(t);
@@ -183,6 +198,16 @@ public final class Geography {
         return water.at(x, z, true);
     }
 
+    /** As waterAt, with the lookups a survey worked out ahead (the same answers, read sooner). */
+    WaterBody waterAt(int x, int z, WaterAhead ahead) {
+        return water.at(x, z, true, ahead);
+    }
+
+    /** A fresh store for one survey's water lookups worked out ahead, on any thread (WaterAhead). */
+    WaterAhead waterAhead() {
+        return new WaterAhead(water);
+    }
+
     /** As waterAt, but never waits: empty while a trace is under way. */
     public Optional<WaterBody> waterNow(int x, int z) {
         return Optional.ofNullable(water.at(x, z, false));
@@ -203,6 +228,17 @@ public final class Geography {
         return Optional.ofNullable(land.at(x, z, false));
     }
 
+    /**
+     * Whether the region or land recorded under this key ("region:<id>", "land:<key>") is the one (x, z) lies in:
+     * false for every other kind of place, and while that is worked out.
+     */
+    public boolean holds(String key, int x, int z) {
+        if (key.startsWith("region:")) {
+            return keyNow(x, z).filter(k -> key.equals("region:" + k.id())).isPresent();
+        }
+        return key.startsWith("land:") && landNow(x, z).filter(l -> key.equals("land:" + l.key())).isPresent();
+    }
+
     /** Every piece of land with a coarse sample within radius of (cx, cz), nearest first: for maps and tours. */
     public List<Landmass> landWithin(int cx, int cz, int radius) {
         return land.within(cx, cz, radius);
@@ -217,7 +253,7 @@ public final class Geography {
      * A settlement's name from where it stands: on a river, the river's stem with a crossing form (a village on the
      * Ashbourne is Ashford or Ashbridge); by a lake, the lake's; otherwise a form for its region's ground (a combe in
      * the fells, a hythe on the coast), half the time on the region's own stem. Ordered candidates, best first, so a
-     * caller with names already taken can step down the list.
+     * caller with names already taken can step down the list; a name another place holds in the register is left out.
      */
     public List<String> settlementNames(int x, int z) {
         Region region = regionAt(x, z);
@@ -237,7 +273,7 @@ public final class Geography {
         Voice voice = voices.get(region.voice());
         String form = switch (region.kind()) {
             case COAST, SEA, BAY, STRAIT, DEEPS -> "settlement_coast";
-            case RANGE, FELLS -> "settlement_high";
+            case RANGE, FELLS, HILLS -> "settlement_high";
             case WOOD -> "settlement_wood";
             case MARSH -> "settlement_marsh";
             default -> "settlement";
@@ -247,7 +283,13 @@ public final class Geography {
         addForms(out, voice, form, regionFirst ? region.stem() : own, h);
         addForms(out, voice, form, regionFirst ? own : region.stem(), Seeded.mix(h, 6));
         addForms(out, voice, "settlement", own, Seeded.mix(h, 7));
-        return List.copyOf(out);
+        String owner = townOwner(x, z);
+        return out.stream().filter(n -> names.free(n, owner)).toList();
+    }
+
+    /** The register's owner key for a town founded at (x, z): its chunk. */
+    public static String townOwner(int x, int z) {
+        return "town:" + (x >> 4) + "," + (z >> 4);
     }
 
     /**
@@ -286,8 +328,8 @@ public final class Geography {
     /**
      * A landform site's name (a tor, a crater lake, a warm spring: the microbiome kind is the form's key), in the voice
      * of the region it lies in: "Hazelwynd Tor" on the region's stem a third of the time, else a stem of its own
-     * ("Bramley Tarn"). A pure function of the seed and the site's chunk. Null when no voice has a form for the kind,
-     * so a kind is named by giving it forms in voices.json.
+     * ("Bramley Tarn"), drawn from the seed and the site's chunk and claimed in the register (a taken name takes the
+     * next draw). Null when no voice has a form for the kind, so a kind is named by giving it forms in voices.json.
      */
     public String siteName(String kind, int x, int z, Region region) {
         Voice voice = voices.get(region.voice());
@@ -296,8 +338,11 @@ public final class Geography {
             return null;
         }
         long h = Seeded.hash(seed, x >> 4, z >> 4, 0x517E);
-        String stem = Seeded.unit(Seeded.mix(h, 3)) < 0.34 ? region.stem() : voice.word("stem", Seeded.mix(h, 4));
-        return Voice.capitalise(v.form(kind, stem, h));
+        String first = Seeded.unit(Seeded.mix(h, 3)) < 0.34 ? region.stem() : voice.word("stem", Seeded.mix(h, 4));
+        return names.claim("site:" + kind + ":" + (x >> 4) + "," + (z >> 4), roll -> {
+            String s = roll == 0 ? first : voice.word("stem", Seeded.mix(h, 400 + roll));
+            return new NameBook.Named(s, Voice.capitalise(v.form(kind, s, roll == 0 ? h : Seeded.mix(h, 500 + roll))));
+        }).name();
     }
 
     private void addForms(Set<String> out, Voice voice, String form, String stem, long h) {
@@ -368,22 +413,58 @@ public final class Geography {
         if (usable.isEmpty()) {
             return null;
         }
-        String p = usable.get(Seeded.index(h, usable.size()));
-        return Voice.capitalise(TOKEN.matcher(p).replaceAll(m -> Matcher.quoteReplacement(tokens.get(m.group(1)))));
+        // Claimed, so two landmarks of a kind on one fell take different patterns (or, past those, a numeral). A
+        // landmark's h is fixed by its seed, so it is part of the owner.
+        return names.claim("landmark:" + kind + ":" + x + "," + z + ":" + Long.toHexString(h), roll -> {
+            String p = usable.get(Seeded.index(roll == 0 ? h : Seeded.mix(h, 600 + roll), usable.size()));
+            return new NameBook.Named("", Voice.capitalise(TOKEN.matcher(p)
+                    .replaceAll(m -> Matcher.quoteReplacement(tokens.get(m.group(1))))));
+        }).name();
     }
 
     /** Every region with land within radius of (cx, cz), nearest first: for the places command and tours. */
     public List<Region> regionsWithin(int cx, int cz, int radius) {
-        Set<Region.Key> keys = new LinkedHashSet<>();
+        return regionsWithin(cx, cz, radius, Runnable::run, (done, total) -> {
+        });
+    }
+
+    /** Hears a count of work done, of how many (called on the pool's threads, in any order). */
+    @FunctionalInterface
+    public interface Tally {
+        void at(int done, int total);
+    }
+
+    /**
+     * As above, the sweep's region keys found on the pool's threads (a key is pure: Regions.keyAt, the dear part) and
+     * the regions built on this one in the sweep's order, so their names are claimed as they would be without a pool.
+     * found hears the sweep's places whose key is found, of how many.
+     */
+    public List<Region> regionsWithin(int cx, int cz, int radius, Executor pool, Tally found) {
+        List<int[]> sweep = new ArrayList<>();
         int step = Math.max(32, regions.size() / 6);
         for (int r = 0; r <= radius; r += step) {
             int around = Math.max(1, (int) (2 * Math.PI * r / step));
             for (int i = 0; i < around; i++) {
                 double a = 2 * Math.PI * i / around;
-                keys.add(regions.keyAt(cx + (int) (r * Math.cos(a)), cz + (int) (r * Math.sin(a))));
+                sweep.add(new int[] {cx + (int) (r * Math.cos(a)), cz + (int) (r * Math.sin(a))});
             }
         }
-        return keys.stream().map(this::region).toList();
+        Region.Key[] keys = new Region.Key[sweep.size()];
+        int batch = 16;
+        AtomicInteger done = new AtomicInteger();
+        found.at(0, keys.length);
+        List<CompletableFuture<Void>> work = new ArrayList<>();
+        for (int from = 0; from < keys.length; from += batch) {
+            int lo = from;
+            work.add(CompletableFuture.runAsync(() -> {
+                for (int i = lo; i < Math.min(keys.length, lo + batch); i++) {
+                    keys[i] = regions.keyAt(sweep.get(i)[0], sweep.get(i)[1]);
+                }
+                found.at(done.addAndGet(Math.min(keys.length, lo + batch) - lo), keys.length);
+            }, pool));
+        }
+        CompletableFuture.allOf(work.toArray(CompletableFuture[]::new)).join();
+        return new LinkedHashSet<>(List.of(keys)).stream().map(this::region).toList();
     }
 
     /** Every river and lake found on a sweep within radius of (cx, cz), nearest first. */

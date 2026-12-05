@@ -1,0 +1,23 @@
+{
+  "barley": "Hordeum vulgare",
+  "barley_seeds": "Hordeum vulgare",
+  "corn": "Zea mays",
+  "kernels": "Zea mays",
+  "lettuce": "Lactuca sativa",
+  "lettuce_seeds": "Lactuca sativa",
+  "oat": "Avena sativa",
+  "oat_seeds": "Avena sativa",
+  "strawberry": "Fragaria ananassa",
+  "strawberry_seeds": "Fragaria ananassa",
+  "wild_barley": "Hordeum vulgare",
+  "wild_beetroots": "Beta vulgaris",
+  "wild_carrots": "Daucus carota",
+  "wild_corn": "Zea mays",
+  "wild_emmer": "Triticum dicoccum",
+  "wild_lettuce": "Lactuca sativa",
+  "wild_nettle": "Urtica dioica",
+  "wild_oat": "Avena sativa",
+  "wild_potatoes": "Solanum tuberosum",
+  "wild_ribwort": "Plantago lanceolata",
+  "wild_strawberries": "Fragaria ananassa"
+}

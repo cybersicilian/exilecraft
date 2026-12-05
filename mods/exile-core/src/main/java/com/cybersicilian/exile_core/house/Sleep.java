@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.house;
 
 import com.cybersicilian.exile.rules.Rest;
 import com.cybersicilian.exile_core.alchemy.AlchemyEffects;
+import com.cybersicilian.exile_core.character.BoonVerbs;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.data.PlayerData;
@@ -53,7 +54,7 @@ public final class Sleep {
         if (!(e.getEntity() instanceof ServerPlayer player) || player instanceof FakePlayer) return;
         if (e.wakeImmediately() || e.updateLevel() || !player.isSleepingLongEnough()) return;
         BlockPos at = player.getSleepingPos().orElse(null);
-        if (at != null && sleptAtHome(player, at)) slept(player);
+        if (Characters.has(player, BoonVerbs.HARDY) || at != null && sleptAtHome(player, at)) slept(player);
     }
 
     /** Stamps a night at home on today's morning. */
@@ -62,8 +63,11 @@ public final class Sleep {
     }
 
     static boolean sleptAtHome(ServerPlayer player, BlockPos at) {
-        HouseData.House h = HouseData.get(player.server).of(Characters.id(player));
-        return h != null && h.bed != null && h.bed.distManhattan(at) <= 1
-                && player.level().dimension().location().toString().equals(h.dimension);
+        HouseData data = HouseData.get(player.server);
+        String dim = player.level().dimension().location().toString();
+        HouseData.House h = data.of(Characters.id(player));
+        if (h != null && h.bed != null && h.bed.distManhattan(at) <= 1 && dim.equals(h.dimension)) return true;
+        // A night in a housemate's home is a night at home (docs/companies.md § The house).
+        return data.ownerAt(dim, at).filter(o -> com.cybersicilian.exile_core.company.Fellows.housemate(player, o)).isPresent();
     }
 }

@@ -1,0 +1,4 @@
+{
+  "_comment": "One sunflower (Ian, 2026-12-01, by card: \"Vanilla's, Spawn's as a crop\"; #1403). Spawn's spawn:replace_feature swapped minecraft:patch_sunflower for spawn:patch_sunflower in every biome that lists it (its config vanilla_changes.sunflower_replacement defaults to true and the pack ships no spawn-server.toml). Off here, so sunflower plains grow vanilla's sunflower. Spawn's sunflower stays as the seed crop: two vanilla sunflowers at the grid give three of its seeds (spawn:sunflower_seeds_from_vanilla_sunflower).",
+  "type": "neoforge:none"
+}

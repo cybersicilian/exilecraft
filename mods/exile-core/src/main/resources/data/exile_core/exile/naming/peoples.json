@@ -9,7 +9,7 @@
   },
   "min_length": 2,
   "max_length": 14,
-  "deny": ["fuck", "shit", "cunt", "nigg", "nigr", "fag", "rape", "cock", "dick", "piss", "twat", "slut", "whore",
+  "deny": ["helium", "lithium", "sodium", "cerium", "osmium", "indium", "gallium", "radium", "barium", "erbium", "terbium", "yttrium", "iridium", "rhenium", "cuprum", "ferrum", "plumbum", "stannum", "argentum", "aurum", "mordor", "gondor", "lorien", "arwen", "rivendell", "isengard", "moria", "rohan", "narnia", "hogwart", "westeros", "azeroth", "tamriel", "skyrim", "hyrule", "khazad", "valinor", "tirande", "selune", "sylvanas", "elrond", "morgul", "solaris", "fuck", "shit", "cunt", "nigg", "nigr", "fag", "rape", "cock", "dick", "piss", "twat", "slut", "whore",
     "kike", "spic", "chink", "bitch", "nazi", "porn", "penis", "vagin", "tits", "dyke", "retard", "wank", "jizz",
     "anus", "bastard", "damn", "crap", "turd", "poop", "pube", "boob", "kkk", "isis", "hitler", "jihad", "gook",
     "coon", "wop", "tranny", "homo", "queer", "smeg", "bollock", "arse", "sperm", "semen", "orgasm", "dildo", "fart"]

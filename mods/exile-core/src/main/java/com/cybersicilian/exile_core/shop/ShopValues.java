@@ -1,9 +1,11 @@
 package com.cybersicilian.exile_core.shop;
 
+import com.cybersicilian.exile_core.hints.ExileHints;
 import com.cybersicilian.exile_core.purse.Purse;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.CopyOnWriteArrayList;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.inventory.MerchantMenu;
 import net.minecraft.world.inventory.Slot;
@@ -18,9 +20,15 @@ import net.minecraft.world.item.trading.MerchantOffers;
  * than the market would. Core registers none: Exile Commons registers
  * its market (Ian, 2026-11-29: market goods sell at the town's price, and are privileged in trade), so Core never
  * names another mod's items or prices.
+ *
+ * <p>Goods that carry an owner's mark ({@link ShopPrice#marked}) are stolen (docs/crime/stores.md): no offer or
+ * {@link Buyer} is asked about them. Only a {@link Fence} buys them, in its own window, where it buys nothing else.
  */
 public final class ShopValues {
+    /** The Diary hint fired when an honest merchant turns marked goods away (subject: the item's id). */
+    public static final String STOLEN_REFUSED = "exile_core:stolen_refused";
     private static final List<Buyer> BUYERS = new CopyOnWriteArrayList<>();
+    private static final List<Fence> FENCES = new CopyOnWriteArrayList<>();
 
     private ShopValues() {}
 
@@ -36,8 +44,44 @@ public final class ShopValues {
         long sell(ServerPlayer player, ItemStack stack);
     }
 
+    /**
+     * A merchant who buys marked goods: a fence (Exile Commons, docs/crime/stores.md). In its own window it alone
+     * quotes, and only for marked goods.
+     */
+    public interface Fence {
+        /** Whether {@code menu} is this fence's window, open to {@code player}. */
+        boolean keeps(ServerPlayer player, MerchantMenu menu);
+
+        /** What it would pay for this whole marked stack, without changing anything; empty when it won't buy it. */
+        Optional<Quote> quote(ServerPlayer player, ItemStack stack);
+
+        /** Buys the marked stack (shrinking it) and returns the copper paid; the caller puts it in the purse. */
+        long sell(ServerPlayer player, ItemStack stack);
+    }
+
     public static void register(Buyer buyer) {
         BUYERS.add(buyer);
+    }
+
+    public static void registerFence(Fence fence) {
+        FENCES.add(fence);
+    }
+
+    /** The fence whose window this is, if it is one. */
+    static Optional<Fence> fenceOf(ServerPlayer player, MerchantMenu m) {
+        for (Fence f : FENCES) if (f.keeps(player, m)) return Optional.of(f);
+        return Optional.empty();
+    }
+
+    /** Whether this merchant turns {@code stack} away for its owner's mark: marked goods in an honest window. */
+    public static boolean refuses(ServerPlayer player, MerchantMenu m, ItemStack stack) {
+        return ShopPrice.marked(stack) && fenceOf(player, m).isEmpty();
+    }
+
+    /** Writes "a fence buys these" into the player's Diary, the first time an honest merchant turns marked goods away. */
+    static void refused(ServerPlayer player, ItemStack stack) {
+        ExileHints.fire(player, STOLEN_REFUSED, BuiltInRegistries.ITEM.getKey(stack.getItem()).toString(),
+                com.cybersicilian.exile_core.hints.HintTip.Where.of(stack));
     }
 
     /** What the merchant in this menu pays for a stack, or empty when nobody will buy any of it. */
@@ -45,6 +89,9 @@ public final class ShopValues {
         if (stack.isEmpty()) return Optional.empty();
         long coin = Purse.value(stack);
         if (coin > 0) return Optional.of(new Quote(coin * stack.getCount(), false));
+        Optional<Fence> fence = fenceOf(player, m);
+        if (fence.isPresent()) return ShopPrice.marked(stack) ? fence.get().quote(player, stack) : Optional.empty();
+        if (ShopPrice.marked(stack)) return Optional.empty();
         long paid = 0;
         int rest = stack.getCount();
         long marketUnit = marketUnit(player, stack);
@@ -72,7 +119,8 @@ public final class ShopValues {
 
     /**
      * What a stack is worth in copper away from any counter: coins at face value, else the first registered
-     * {@link Buyer}'s quote (Exile Commons' market), else 0. Pickpocketing reports a lift's value with it (#1430).
+     * {@link Buyer}'s quote (Exile Commons' market), else 0, marked or not. Pickpocketing reports a lift's value with
+     * it (#1430), and a fence prices marked goods from it.
      */
     public static long appraise(ServerPlayer player, ItemStack stack) {
         if (stack.isEmpty()) return 0;
@@ -94,6 +142,16 @@ public final class ShopValues {
             Purse.add(player, v);
             stack.setCount(0);
             return v;
+        }
+        Optional<Fence> fence = fenceOf(player, m);
+        if (fence.isPresent()) {
+            long got = ShopPrice.marked(stack) ? fence.get().sell(player, stack) : 0;
+            Purse.add(player, got);
+            return got;
+        }
+        if (ShopPrice.marked(stack)) {
+            refused(player, stack);
+            return 0;
         }
         long paid = 0;
         long marketUnit = marketUnit(player, stack);

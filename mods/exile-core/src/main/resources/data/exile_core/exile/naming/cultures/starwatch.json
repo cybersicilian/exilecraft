@@ -13,7 +13,14 @@
       "Sorael", "Taeron", "Vaelor", "Yrian", "Aldaen", "Cael", "Eluin", "Haelor", "Mirion", "Oseth", "Talion", "Yseth"],
     "houses": ["Vael", "Oriseth", "Lumarae", "Caerys", "Ysmere", "Naeloth", "Sereth", "Thalwen", "Eirhal", "Amarune",
       "Ilsavel", "Selaris", "Aethe", "Vesmaris", "Orluin", "Caelan", "Myraen", "Nyseth", "Lunaeth", "Sythae", "Ithmere",
-      "Aurelune", "Celestine", "Halorae", "Miraune", "Ostrae", "Saelwen", "Tiraen", "Vaelune", "Ysalith"]
+      "Aurelune", "Celestine", "Halorae", "Miraune", "Ostrae", "Saelwen", "Tiraen", "Vaelune", "Ysalith"],
+    "lands": ["Aelmir", "Seravel", "Lumeth", "Ysolde", "Orisande", "Thalveth", "Caerwen", "Amaris", "Vesper", "Eirlan",
+      "Naelith", "Ilvara", "Mirael", "Lirien", "Saelor", "Elessa", "Ithrin", "Celandor", "Arvelle", "Talirin",
+      "Velune", "Ouriel", "Nyssa", "Aelor", "Serith", "Lumira", "Ysmere", "Orveth", "Caeloth", "Amarel", "Selvain",
+      "Vessiel", "Eirwen", "Naeris", "Ilvane", "Mirelle", "Lirael", "Saerin", "Elvarre", "Ithelle", "Celwyn", "Talmar",
+      "Velis", "Ourane", "Nyrel", "Solenne", "Avaline", "Lumenis", "Seliora", "Thaloris", "Eiravel", "Ysandre",
+      "Caelune", "Ameth", "Oriveth", "Naevel", "Ilthar", "Mirwen", "Sorael", "Vaelith", "Elunor", "Isthelle",
+      "Calethra", "Aurelin", "Seryth", "Lunaeth", "Tirael", "Yvaine", "Ondrel"]
   },
   "parts": {
     "given_female": {"kind": "mix", "of": [
@@ -52,10 +59,19 @@
         {"parts": ["wen", "is", "ion", "eth", "ara", "ys", "ael", "iel", "or", "une", "mere", "luin", "rae", "loth"]}]},
       {"weight": 1.5, "kind": "derived", "from": "given_male", "forms": ["ap %s"]},
       {"weight": 1, "kind": "markov", "corpus": "houses", "order": 2, "min": 4, "max": 10}]},
-    "place": {"kind": "syllabic", "slots": [
-      {"parts": ["Ael", "Ser", "Lum", "Ys", "Ori", "Sel", "Nae", "Thal", "Ves", "Eir", "Caer", "Ama"]},
-      {"parts": ["a", "e", "ia", "ae", "il", "en", "ar", "ou"], "chance": 0.45},
-      {"parts": ["wen", "is", "ion", "eth", "ara", "ys", "ael", "iel", "or", "une"]}]}
+    "land": {"kind": "mix", "of": [
+      {"weight": 8, "kind": "syllabic", "slots": [
+        {"parts": ["Ael", "Ser", "Lum", "Ys", "Orin", "Sel", "Nael", "Thal", "Ves", "Eir", "Caer", "Amar", "Il", "Mir",
+          "Nyr", "Lir", "Sael", "El", "Ith", "Cel", "Tal", "Vel", "Sol", "Enar", "Lyr", "Ond", "Tir", "Cal", "Aur",
+          "Yv", "Lun", "Vael", "Aven", "Isk", "Orel", "Elm", "Cyr", "Lor", "Fael", "Sir", "Hal", "Thir", "Rael", "Vor",
+          "Quen"]},
+        {"parts": ["il", "en", "ar", "el", "or", "an"], "chance": 0.25},
+        {"parts": ["wen", "is", "ion", "eth", "ara", "ys", "ael", "iel", "or", "luin", "loth", "wyn", "ith", "iane",
+          "elle", "aris", "oth", "ira", "ien", "anor", "esse", "ilde", "orn", "ayne", "avar", "embre", "enna", "imar",
+          "ather", "orin", "ellan", "ethar", "ildor"]}]},
+      {"weight": 2, "kind": "markov", "corpus": "lands", "order": 3, "min": 5, "max": 9},
+      {"weight": 1, "kind": "list", "corpus": "lands"}]},
+    "place": {"kind": "derived", "from": "land", "forms": ["%s"]}
   },
   "forms": {
     "person": {"{given} {family}": 8, "{given} {given}": 2, "{given} of {place}": 2}

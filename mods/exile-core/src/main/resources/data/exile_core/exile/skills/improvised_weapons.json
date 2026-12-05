@@ -1,8 +1,9 @@
 {
   "skill": "improvised_weapons",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Improvised Weapons. That was a frying pan. We hope you know that.",
-  "trained_by": "hurting a foe with anything not tagged a weapon: pans, tools, fish, logs, a carried block.",
+  "trained_by": "hitting foes with things that aren't weapons",
   "stations": "None",
   "root": {
     "name": "Improvised Weapons",
@@ -11,13 +12,12 @@
   "bonuses": [
     {
       "stat": "improvised_weapons.damage_non_weapons",
-      "at99": 0.5,
-      "text": "damage with non-weapons"
-    },
-    {
-      "stat": "improvised_weapons.tools_used_as",
-      "at99": 0.3,
-      "text": "tools used as weapons wear slower"
+      "at99": 0.6,
+      "text": "damage with things that aren't weapons",
+      "kind": "damage",
+      "when": [
+        "improvised"
+      ]
     }
   ],
   "unlocks": [
@@ -27,7 +27,7 @@
     },
     {
       "level": 45,
-      "text": "Chair Shot: a block carried with Carry On can be swung once, and breaks"
+      "text": "Chair Shot: a block you're carrying can be swung once, and breaks"
     },
     {
       "level": 70,
@@ -47,25 +47,25 @@
           "id": "broken_bottle",
           "name": "Broken Bottle",
           "text": "smash a glass bottle on a foe and it becomes a dagger that lasts a few hits",
-          "level": 15
+          "level": 5
         },
         {
           "id": "pan_block",
           "name": "Pan Block",
           "text": "raise a pan or pot as a shield",
-          "level": 30
+          "level": 25
         },
         {
           "id": "table_flip",
           "name": "Table Flip",
           "text": "flip a table beside you up as a wall that stops arrows for five seconds",
-          "level": 50
+          "level": 40
         },
         {
           "id": "haymaker",
           "name": "Haymaker",
           "text": "a tool's charged swing knocks the foe's held item away",
-          "level": 70
+          "level": 65
         },
         {
           "id": "tavern_legend",

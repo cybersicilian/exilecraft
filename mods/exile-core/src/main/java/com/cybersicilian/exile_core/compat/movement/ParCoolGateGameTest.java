@@ -32,6 +32,9 @@ public final class ParCoolGateGameTest {
             ExileXp.of(p).progress().addXp(Skill.AGILITY, XpCurve.xpForLevel(20));
             helper.assertTrue(ParCoolGate.allows(p, "wall_run"), "wall run opens at Agility 20");
             helper.assertTrue(!ParCoolGate.allows(p, "slide"), "slide waits for Agility 30");
+            helper.assertTrue(!ParCoolGate.allows(p, "vault"), "vaulting waits for the Vault perk, not a level (#98)");
+            ExileXp.of(p).progress().restorePerk("agility.vault");
+            helper.assertTrue(ParCoolGate.allows(p, "vault"), "the Vault perk opens ParCool's vault");
         } finally {
             MockPlayers.leave(p);
         }

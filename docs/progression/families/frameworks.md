@@ -123,7 +123,6 @@ What the pack had:
 | Right-click a placed block with dye | Amendments `dye_blocks` | Moonlight colour sets | Off (default) |
 | Soap cleans placed blocks | Supplementaries | Moonlight colour sets | Off (request quark); soap's grid recipe stays |
 | Machine paints | Oritech (9) | Oritech machines only | Cut (request late-tech) |
-| Paint kit, painted trim | Tom's Simple Storage | its own trims | Hidden already (storage) |
 | Colour applicator, paint balls | AE2 | ME cables | Kept: functional (splits channels), not decor |
 | Camo (copy a block's look) | FramedBlocks (Copycats cut) | every block | Kept: look-copying, not colouring; camo with a dyed block gives a dyed framed shape |
 | Colours beyond the 16 | Dragons Plus, Create Connected, Garnished, Create Framed | no dye exists for them | Hidden (requests) |

@@ -1,0 +1,19 @@
+{
+  "entity": "tide:obsidian_pike",
+  "kind": "critter",
+  "act": 4,
+  "level": 20,
+  "habitat": [
+    "minecraft:the_nether"
+  ],
+  "drops": "tide:entities/obsidian_pike",
+  "weaknesses": [
+    "blunt"
+  ],
+  "resistances": [
+    "fire",
+    "blades"
+  ],
+  "lore": "exile_bestiary.account.tide.obsidian_pike",
+  "behaviour": "exile_core.bestiary.tide.obsidian_pike.behaviour"
+}

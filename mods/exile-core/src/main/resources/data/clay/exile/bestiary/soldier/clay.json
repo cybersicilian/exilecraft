@@ -1,0 +1,12 @@
+{
+  "entity": "clay:soldier/clay",
+  "kind": "creature",
+  "act": 1,
+  "level": 5,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "drops": "clay:entities/soldier/clay",
+  "lore": "exile_bestiary.account.clay.soldier.clay",
+  "behaviour": "exile_core.bestiary.clay.soldier.clay.behaviour"
+}

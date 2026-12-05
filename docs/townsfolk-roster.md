@@ -80,12 +80,13 @@ data in `mods/exile-frontier/src/main/resources/data/exile_frontier/exile/townsf
 | --- | --- | --- | --- | --- | --- |
 | Wayfinder | Guide | always, first | 0 | Names your next step (Exile Core's hints) | in (`exile_commons:guide`) |
 | Peddler | Merchant | someone in town holds a coin | 0 | Sells the staples nobody in town makes | in; goods now sold |
+| Realtor | (none) | someone in town holds a painting | 0 | Comes home with you and assesses how each room looks ([houses.md](houses.md)) | in (`exile_commons:appraise`) |
 | Mender | Nurse | someone in town holds a flask | 0-1 | Heals your wounds for coin (First Aid) | in (`exile_commons:mend`) |
 | Archivist | Clothier | freed when the Foundry Keeper falls | 4 | Fills a bestiary page from a creature's drop | in (`exile_commons:study`) |
 | Mechanist | Mechanic | freed in the Sunken Foundry | 4 | Sells the wiring kit (the four wire colours) | in (red, blue; green, yellow after the Keeper) |
 | Builder | (none) | someone in town holds a camera | 1 | Builds commissions from a photograph | in |
 | Gunsmith | Arms Dealer | someone in town holds a gun | 3 | Sells ammunition: nails, then steel nails and gatling rounds (Keeper), rockets (Slag Regent) | in |
-| Sapper | Demolitionist | someone holds gunpowder or TNT, and the Peddler lives there | 1 | Sells TNT, then frag grenades (Keeper) | in |
+| Sapper | Demolitionist | someone holds gunpowder or TNT, and the Peddler lives there | 1 | Sells TNT, clay grenades and powder bombs, then dynamite (Keeper) | in |
 | Herbalist | Dryad | the Tolling Ring falls | 1 | Sells seeds and saplings; reads the town's pollution | in (`exile_commons:read_air`; seeds that grow wild here aren't sold) |
 | Angler | Angler | someone in town holds a fish | 0 | Sells Tide hooks by act; asks for one fish a day | in (`exile_commons:fish_request`) |
 | Arcanist | Wizard | someone in town holds an Iron's scroll (stand-in for the Splinter Matriarch's fall) | 2 | Sells Iron's inks, rarer down the ladder (legendary after the Wither) | in; arrival #724 |
@@ -93,7 +94,7 @@ data in `mods/exile-frontier/src/main/resources/data/exile_frontier/exile/townsf
 | Hexer | Witch Doctor | any Goety boss falls (`killed/goety`) | 5 | Sells the dark wand, focus bag and first foci | in |
 
 Ian kept all seven proposed specialists (2026-11-29). Arrival order (`order`): Wayfinder 0, Angler 5, Peddler 10,
-Sapper 15, Mender 20, Herbalist 25, Archivist 30, Arcanist 35, Mechanist 40, Zoologist 45, Builder 50, Gunsmith 60,
+Realtor 12, Sapper 15, Mender 20, Herbalist 25, Archivist 30, Arcanist 35, Mechanist 40, Zoologist 45, Builder 50, Gunsmith 60,
 Hexer 70. Commons now keeps its own boss flags: any `#c:bosses` creature a player kills sets `killed/<mod>` and
 `killed/<mod>:<creature>` (Goety's bosses were added to the tag), so a specialist or ware can wait on any mod's boss.
 

@@ -26,7 +26,7 @@
     "sealed_door": {
       "pillar": "explore",
       "hidden": true,
-      "icon": "exile_frontier:descent_gate",
+      "icon": "exile_frontier:chiseled_foundry_stone",
       "title": "The sealed stair",
       "description": "Under the Wake Hall the stair goes down and down, and stops at a door cast shut. The Foundry stone won't take a pick.",
       "criteria": [
@@ -110,7 +110,7 @@
         {
           "kind": "hint",
           "trigger": "place",
-          "match": "light_bulb_addon_create_crafts_and__addions:transformer"
+          "match": "immersiveengineering:transformer"
         }
       ]
     },

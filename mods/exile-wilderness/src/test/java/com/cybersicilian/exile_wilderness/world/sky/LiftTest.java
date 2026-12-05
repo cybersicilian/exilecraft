@@ -46,7 +46,9 @@ class LiftTest {
     @Test
     void theDeckHasHysteresis() {
         assertTrue(Welkin.FOG_BELOW < Welkin.DECK_BASE && Welkin.DECK_BASE < Welkin.FLOOR);
-        assertTrue(Welkin.FLOOR < Welkin.CROSS_UP && Welkin.CROSS_UP < Welkin.SEA_TOP && Welkin.SEA_TOP < Welkin.FOG_ABOVE);
+        assertTrue(Welkin.FLOOR < Welkin.CROSS_DOWN && Welkin.CROSS_DOWN < Welkin.CROSS_UP);
+        assertTrue(Welkin.CROSS_UP < Welkin.SEA_TOP && Welkin.SEA_TOP < Welkin.FOG_ABOVE);
+        assertTrue(Welkin.SEA_TOP < Welkin.OVERWORLD_TOP, "the crossing band lies where both worlds hold terrain");
         assertEquals(0, Welkin.FLOOR % 16, "the Welkin's floor is a section boundary");
     }
 }

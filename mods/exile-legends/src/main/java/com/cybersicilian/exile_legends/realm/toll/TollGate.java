@@ -1,0 +1,106 @@
+package com.cybersicilian.exile_legends.realm.toll;
+
+import com.cybersicilian.exile.rules.realm.model.Ids.LandId;
+import com.cybersicilian.exile.rules.realm.trade.TollPost;
+import com.cybersicilian.exile_commons.economy.Coins;
+import com.cybersicilian.exile_commons.economy.Commodity;
+import com.cybersicilian.exile_commons.economy.EconomyData;
+import com.cybersicilian.exile_commons.registry.CommonsRegistries;
+import com.cybersicilian.exile_commons.world.SettlementData;
+import com.cybersicilian.exile_core.character.Characters;
+import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.hints.ExileHints;
+import com.cybersicilian.exile_core.purse.Purse;
+import com.cybersicilian.exile_legends.realm.RealmBorders;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * Paying at a toll post (#1914; Ian's card, 2026-12-02: players' carts and packs pay at the same share as the towns'
+ * trade). The goods a player carries (Commons' market goods, {@link EconomyData#commodityFor}) owe the post's share of
+ * what they sell for in the town the toll is kept by, the nearest town of the realm entered; the coin goes from the
+ * purse to that town's treasury, as the towns' own trade pays it. A pass lasts long enough to bring a cart through and
+ * come back. Short of coin, the post knocks and shows a coin; going round is the other way.
+ */
+final class TollGate {
+    /** Ticks before a player standing at the boom short of coin is knocked again. */
+    static final int REFUSE_TICKS = 60;
+
+    private TollGate() {}
+
+    /** A player at the boom, or using the post: true when it may lift for them, after taking any toll they owe. */
+    static boolean pass(TollPostEntity post, ServerLevel level, BlockState state, ServerPlayer p, boolean clicked) {
+        BlockPos pos = post.getBlockPos();
+        TollPostBlock.Law law = state.getValue(TollPostBlock.LAW);
+        UUID who = Characters.id(p);
+        long now = level.getGameTime();
+        if (post.passes.getOrDefault(who, 0L) > now) return law != TollPostBlock.Law.SHUT;
+        ExileHints.fire(p, "look", state, pos);   // the process card, once
+        if (law == TollPostBlock.Law.SHUT) {
+            if (clicked) Cue.no(p, pos);
+            return false;
+        }
+        if (law == TollPostBlock.Law.FREE) return true;
+        int way = way(post, state, p);
+        Optional<SettlementData.Town> keeper = keeper(post, level, way);
+        long owed = TollPost.due(load(p, keeper), post.share(way));
+        if (owed > 0 && !Purse.pay(p, owed)) {
+            if (clicked || post.refused.getOrDefault(who, 0L) <= now) {
+                Cue.want(p, pos, new ItemStack(CommonsRegistries.coin(Coins.Kind.GARNET)));
+                post.refused.put(who, now + REFUSE_TICKS);
+            }
+            return false;
+        }
+        if (owed > 0) {
+            keeper.ifPresent(t -> {
+                t.settlement.market.addTreasury(owed);
+                SettlementData.get(level.getServer()).setDirty();
+            });
+            level.playSound(null, pos, SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 0.7F, 1.6F);
+        }
+        post.passes.put(who, now + TollPost.PASS_TICKS);
+        return true;
+    }
+
+    /** Which way a player goes through: 0 ahead, 1 back, by the side of the boom they stand on. */
+    static int way(TollPostEntity post, BlockState state, ServerPlayer p) {
+        Direction facing = state.getValue(TollPostBlock.FACING), ahead = TollPostEntity.ahead(facing);
+        Vec3 mid = TollPostEntity.middle(post.getBlockPos(), facing);
+        return TollPost.heading(p.getX() - mid.x, p.getZ() - mid.z, ahead.getStepX(), ahead.getStepZ()) < 0 ? 1 : 0;
+    }
+
+    /** The town that keeps a toll for goods going {@code way}: the nearest town of the land entered. */
+    static Optional<SettlementData.Town> keeper(TollPostEntity post, ServerLevel level, int way) {
+        int land = way == 0 ? post.aheadLand : post.behindLand;
+        if (land == TollPostEntity.NONE) return Optional.empty();
+        return RealmBorders.townIn(level.getServer(), new LandId(land), post.getBlockPos());
+    }
+
+    /** What a player carries that a market buys, each line priced where the toll is kept (else at its base value). */
+    static List<TollPost.Line> load(ServerPlayer p, Optional<SettlementData.Town> keeper) {
+        List<TollPost.Line> out = new ArrayList<>();
+        Inventory inv = p.getInventory();
+        for (int i = 0; i < inv.getContainerSize(); i++) {
+            ItemStack s = inv.getItem(i);
+            if (s.isEmpty()) continue;
+            EconomyData.commodityFor(s).ifPresent(c -> out.add(new TollPost.Line(s.getCount(), price(c, keeper))));
+        }
+        return out;
+    }
+
+    private static long price(Commodity c, Optional<SettlementData.Town> keeper) {
+        return keeper.map(t -> t.settlement.market.price(c, t.settlement.target(c))).orElse(c.baseValue());
+    }
+}

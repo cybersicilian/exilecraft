@@ -1,9 +1,13 @@
 package com.cybersicilian.exile_wilderness.world.landmark;
 
 import com.cybersicilian.exile_wilderness.geo.Geography;
+import com.cybersicilian.exile_wilderness.geo.Privileged;
 import com.cybersicilian.exile_wilderness.geo.Region;
+import com.cybersicilian.exile_wilderness.world.capital.CapitalPiece;
+import com.cybersicilian.exile_wilderness.world.capital.CapitalStructure;
 import com.cybersicilian.exile_wilderness.world.places.Discoveries;
 import com.cybersicilian.exile_wilderness.world.places.Places;
+import com.cybersicilian.exile_wilderness.world.places.PrivilegedPlaces;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
@@ -46,7 +50,7 @@ public final class LandmarkDiscovery {
         for (Structure structure : level.structureManager().getAllStructuresAt(pos).keySet()) {
             ResourceLocation id = registry.getKey(structure);
             AdoptedLandmarks.Entry entry = id == null ? null : adopted.get(id);
-            if (!(structure instanceof LandmarkStructure) && entry == null) {
+            if (!(structure instanceof LandmarkStructure) && !(structure instanceof CapitalStructure) && entry == null) {
                 continue;
             }
             StructureStart start = level.structureManager().getStructureWithPieceAt(pos, structure);
@@ -62,6 +66,10 @@ public final class LandmarkDiscovery {
                     discover(player, lp, start.getChunkPos());
                     return;
                 }
+                if (piece instanceof CapitalPiece cp) {
+                    discover(player, Long.toString(cp.origin().asLong()), cp.name(), "capital_" + cp.style(), cp.origin(), start.getChunkPos());
+                    return;
+                }
             }
         }
     }
@@ -74,8 +82,10 @@ public final class LandmarkDiscovery {
         if (all.contains(key)) {
             return;
         }
-        RandomSource rnd = RandomSource.create(player.serverLevel().getSeed() ^ start.getChunkPos().toLong() * 0x9E3779B97F4A7C15L ^ id.hashCode());
-        String name = String.format(entry.titles().get(rnd.nextInt(entry.titles().size())), LandmarkNames.name(entry.culture(), rnd));
+        long seed = player.serverLevel().getSeed() ^ start.getChunkPos().toLong() * 0x9E3779B97F4A7C15L ^ id.hashCode();
+        RandomSource rnd = RandomSource.create(seed);
+        String name = LandmarkNames.claim("landmark:" + key, String.format(entry.titles().get(rnd.nextInt(entry.titles().size())),
+                LandmarkNames.name(entry.culture(), rnd)), entry.culture(), entry.titles(), seed);
         record(player, all, key, name, id.toString(), at);
         announce(player, name, Discoveries.credit(player, key, "landmark", at, Component.literal("Landmark")));
     }
@@ -84,14 +94,18 @@ public final class LandmarkDiscovery {
         if (!lp.kind().announce) {
             return; // the wayside: found, not mapped
         }
+        discover(player, Long.toString(lp.origin().asLong()), lp.name(), lp.kind().id(), lp.origin(), start);
+    }
+
+    /** Records and announces a named place the first time this player stands in it (a landmark, a capital). */
+    static void discover(ServerPlayer player, String id, String name, String kind, BlockPos origin, ChunkPos start) {
         CompoundTag all = player.getPersistentData().getCompound(KEY);
-        String id = Long.toString(lp.origin().asLong());
         if (all.contains(id)) {
             return;
         }
         Charting.found(all, start); // a charted entry gives way to the found one
-        record(player, all, id, lp.name(), lp.kind().id(), lp.origin());
-        announce(player, lp.name(), Discoveries.credit(player, id, "landmark", lp.origin(), Component.literal("Landmark")));
+        record(player, all, id, name, kind, origin);
+        announce(player, name, Discoveries.credit(player, id, "landmark", origin, Component.literal("Landmark")));
     }
 
     /** Records a place on the player under all's key (the map's record): name, kind, position, day. */
@@ -133,7 +147,12 @@ public final class LandmarkDiscovery {
      */
     public static String regionOf(ServerPlayer player, BlockPos at) {
         Geography g = Places.under(player.serverLevel());
-        return g == null ? null : g.regionNow(at.getX(), at.getZ()).map(Region::title).orElse(null);
+        if (g == null) {
+            return null;
+        }
+        // A privileged place stands for the region it lies in (docs/grove-of-einhar.md).
+        return PrivilegedPlaces.at(at.getX(), at.getZ()).map(Privileged::name)
+                .or(() -> g.regionNow(at.getX(), at.getZ()).map(Region::title)).orElse(null);
     }
 
     /** The key of the found landmark or village the player stands in, innermost first, or null. */

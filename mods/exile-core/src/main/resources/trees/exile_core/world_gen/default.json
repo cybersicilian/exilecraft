@@ -75,17 +75,67 @@
     "apply": { "species": { "random": { "jungle": 6, "jungle_undergrowth": 4, "azalea": 3, "cocoa": 1 } }, "density": "noise() * 0.2", "chance": 0.5 }
   },
   {
-    "select": { "names": [ "bloomingnature:flower_glade", "exile_wilderness:sedgemere", "spawn:ant_gardens" ] },
+    "select": { "names": [ "exile_wilderness:sedgemere", "spawn:ant_gardens" ] },
     "apply": { "species": { "random": { "oak": 24, "apple_oak": 1 } }, "density": 0, "chance": 0.03 }
   },
   {
+    "_comment": "The glades' oak undergrowth stands for their oak bushes (Blooming Nature's oak_bush_checked).",
+    "select": { "names": [ "bloomingnature:flower_glade" ] },
+    "apply": { "species": { "random": { "oak": 24, "apple_oak": 1, "oak_undergrowth": 50 } }, "density": 0, "chance": 0.09 }
+  },
+  {
     "select": { "names": [ "bloomingnature:golden_glade" ] },
-    "apply": { "species": { "random": { "birch": 2, "oak": 1 } }, "density": "noise() * 0.3", "chance": 0.6 }
+    "apply": { "species": { "random": { "birch": 2, "oak": 1, "oak_undergrowth": 1 } }, "density": "noise() * 0.3", "chance": 0.75 }
+  },
+  {
+    "_comment": "The sky isles' birches and oaks (exile_wilderness:sky_isle_trees was birch and oak, every other chunk): the Welkin is no overworld biome, so the canceller never reached it, and the isle now lists no trees of its own.",
+    "select": { "names": [ "exile_wilderness:sky_isle" ] },
+    "apply": { "species": { "random": { "birch": 3, "oak": 2 } }, "density": "noise() * 0.2", "chance": 0.4 }
+  },
+  {
+    "_comment": "Terralith's alpha islands: the oaks of terralith:alpha/trees, four to a chunk.",
+    "select": { "names": [ "terralith:alpha_islands", "terralith:alpha_islands_winter" ] },
+    "apply": { "species": "oak", "density": "noise() * 0.3", "chance": 0.7 }
   },
   {
     "_comment": "The hazel coppice's standards: big oaks over the coppiced stools (coppice_oaks placed minecraft:fancy_oak at rarity 2).",
     "select": { "names": [ "exile_wilderness:hazel_coppice" ] },
     "apply": { "species": "oak", "density": "noise() * 0.4", "chance": 0.8 }
+  },
+  {
+    "_comment": "The Grove of Einhar round the Foundry (docs/grove-of-einhar.md): the order's old coppice with standards, oaks grown for bell frames with some sweet chestnut and birch, and a few apple oaks gone wild from the woodward's garden; thicker than the Hazel Coppice.",
+    "select": { "names": [ "exile_wilderness:grove_of_einhar" ] },
+    "apply": { "species": { "random": { "oak": 6, "exile_core:chestnut": 2, "birch": 2, "apple_oak": 1 } }, "density": "noise() * 0.6", "chance": 0.85 }
+  },
+  {
+    "_comment": "The ring biomes (#1659, gen_ring_biomes.py): the Blackmoss Fen's stunted spruce and birch over open bog (fen_spruce and fen_birch were sparse vanilla trees).",
+    "select": { "names": [ "exile_wilderness:blackmoss_fen" ] },
+    "apply": { "species": { "random": { "spruce": 2, "birch": 1 } }, "density": "noise() * 0.15", "chance": 0.12 }
+  },
+  {
+    "_comment": "Heathmoor is open upland: a wind-bent spruce now and then (heathmoor_spruce at rarity 40).",
+    "select": { "names": [ "exile_wilderness:heathmoor" ] },
+    "apply": { "species": "spruce", "density": 0, "chance": 0.02 }
+  },
+  {
+    "_comment": "Fogwood: mossy spruce and fir in near-constant fog (its base, the taiga's trees, plus firs).",
+    "select": { "names": [ "exile_wilderness:fogwood" ] },
+    "apply": { "species": { "random": { "spruce": 4, "exile_core:fir": 1 } }, "density": "noise() * 0.7", "chance": 0.9 }
+  },
+  {
+    "_comment": "Sinkwater Karst: limestone jungle (its base, the jungle's trees, with ebony as the jungle has it).",
+    "select": { "names": [ "exile_wilderness:sinkwater_karst" ] },
+    "apply": { "species": { "random": { "jungle": 4, "jungle_undergrowth": 3, "exile_core:ebony": 1 } }, "density": "noise() * 0.6", "chance": 0.8 }
+  },
+  {
+    "_comment": "Smokewater Hollows: snowy basins, a spruce here and there on the rims.",
+    "select": { "names": [ "exile_wilderness:smokewater_hollows" ] },
+    "apply": { "species": "spruce", "density": 0, "chance": 0.04 }
+  },
+  {
+    "_comment": "Treeless ring biomes (#1659): the Scarps, Saltcrust Flats, Stormglass Erg, Tusk Steppe and Stonewood Barrens grow no trees.",
+    "select": { "names": [ "exile_wilderness:banded_scarps", "exile_wilderness:saltcrust_flats", "exile_wilderness:stormglass_erg", "exile_wilderness:tusk_steppe", "exile_wilderness:stonewood_barrens" ] },
+    "apply": { "density": 0, "chance": 0 }
   },
   {
     "_comment": "The redwood grove's young and mature redwoods (#1374; Ian's split by size, #71), at the grove's old mix of two young to one mature (redwood_young placed 2 a chunk, redwood_mature 1). Its great and elder redwoods stay Exile Wilderness' own features in the biome.",
@@ -193,5 +243,6 @@
   {"select": {"tag": "#c:is_jungle"}, "apply": {"species": {"method": "splice_before", "random": {"exile_core:rubber": 1, "...": 60}}}},
   {"select": {"tag": "#garnished:allows_for_nuts"}, "apply": {"species": {"method": "splice_before", "random": {"exile_core:nut": 1, "...": 3}}}},
   {"_comment": "Fish of Thieves' mango trees: one in ten of its tropical island's trees and a few in sparse jungle, as its own selectors placed them (its banana plants are kept static: data/exile_core/neoforge/biome_modifier/banana_plants_*).", "select": {"names": ["fishofthieves:tropical_island"]}, "apply": {"species": {"method": "splice_before", "random": {"exile_core:thieves_mango": 1, "...": 9}}}},
-  {"select": {"names": ["minecraft:sparse_jungle"]}, "apply": {"species": {"method": "splice_before", "random": {"exile_core:thieves_mango": 1, "...": 150}}}}
+  {"select": {"names": ["minecraft:sparse_jungle"]}, "apply": {"species": {"method": "splice_before", "random": {"exile_core:thieves_mango": 1, "...": 150}}}},
+  {"_comment": "Garnished's sepia fungi on the soul soil of the soul sand valleys, about one to six chunks a cave layer, as its own feature placed them (#1375).", "select": {"names": ["minecraft:soul_sand_valley"]}, "apply": {"species": "exile_core:sepia", "density": 0, "chance": 0.12}}
 ]

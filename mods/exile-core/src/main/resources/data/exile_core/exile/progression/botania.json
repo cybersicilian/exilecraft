@@ -280,14 +280,14 @@
     },
     {
       "id": "botania:black_floating_flower",
-      "act": 4,
+      "act": 3,
       "change": "keep",
       "skill": "construction",
-      "level": 22
+      "level": 15
     },
     {
       "id": "botania:black_glimmering_flower",
-      "act": 4,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -479,14 +479,14 @@
     },
     {
       "id": "botania:blue_floating_flower",
-      "act": 4,
+      "act": 3,
       "change": "keep",
       "skill": "construction",
-      "level": 22
+      "level": 15
     },
     {
       "id": "botania:blue_glimmering_flower",
-      "act": 4,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -680,14 +680,14 @@
     },
     {
       "id": "botania:brown_floating_flower",
-      "act": 4,
+      "act": 3,
       "change": "keep",
       "skill": "construction",
-      "level": 22
+      "level": 15
     },
     {
       "id": "botania:brown_glimmering_flower",
-      "act": 4,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -1639,14 +1639,14 @@
     },
     {
       "id": "botania:cyan_floating_flower",
-      "act": 4,
+      "act": 3,
       "change": "keep",
       "skill": "construction",
-      "level": 22
+      "level": 15
     },
     {
       "id": "botania:cyan_glimmering_flower",
-      "act": 4,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -2654,17 +2654,17 @@
     },
     {
       "id": "botania:glimmering_livingwood",
-      "act": 4,
+      "act": 3,
       "change": "keep",
       "skill": "construction",
-      "level": 22
+      "level": 15
     },
     {
       "id": "botania:glimmering_livingwood_log",
-      "act": 4,
+      "act": 3,
       "change": "keep",
       "skill": "construction",
-      "level": 22
+      "level": 15
     },
     {
       "id": "botania:glimmering_stripped_dreamwood",
@@ -2682,17 +2682,17 @@
     },
     {
       "id": "botania:glimmering_stripped_livingwood",
-      "act": 4,
+      "act": 3,
       "change": "keep",
       "skill": "construction",
-      "level": 22
+      "level": 15
     },
     {
       "id": "botania:glimmering_stripped_livingwood_log",
-      "act": 4,
+      "act": 3,
       "change": "keep",
       "skill": "construction",
-      "level": 22
+      "level": 15
     },
     {
       "id": "botania:globetrotters_sash",
@@ -2858,14 +2858,14 @@
     },
     {
       "id": "botania:gray_floating_flower",
-      "act": 4,
+      "act": 3,
       "change": "keep",
       "skill": "construction",
-      "level": 22
+      "level": 15
     },
     {
       "id": "botania:gray_glimmering_flower",
-      "act": 4,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -2987,14 +2987,14 @@
     },
     {
       "id": "botania:green_floating_flower",
-      "act": 4,
+      "act": 3,
       "change": "keep",
       "skill": "construction",
-      "level": 22
+      "level": 15
     },
     {
       "id": "botania:green_glimmering_flower",
-      "act": 4,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -3355,14 +3355,14 @@
     },
     {
       "id": "botania:light_blue_floating_flower",
-      "act": 4,
+      "act": 3,
       "change": "keep",
       "skill": "construction",
-      "level": 22
+      "level": 15
     },
     {
       "id": "botania:light_blue_glimmering_flower",
-      "act": 4,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -3459,14 +3459,14 @@
     },
     {
       "id": "botania:light_gray_floating_flower",
-      "act": 4,
+      "act": 3,
       "change": "keep",
       "skill": "construction",
-      "level": 22
+      "level": 15
     },
     {
       "id": "botania:light_gray_glimmering_flower",
-      "act": 4,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -3563,14 +3563,14 @@
     },
     {
       "id": "botania:lime_floating_flower",
-      "act": 4,
+      "act": 3,
       "change": "keep",
       "skill": "construction",
-      "level": 22
+      "level": 15
     },
     {
       "id": "botania:lime_glimmering_flower",
-      "act": 4,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -4017,14 +4017,14 @@
     },
     {
       "id": "botania:magenta_floating_flower",
-      "act": 4,
+      "act": 3,
       "change": "keep",
       "skill": "construction",
-      "level": 22
+      "level": 15
     },
     {
       "id": "botania:magenta_glimmering_flower",
-      "act": 4,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -4729,14 +4729,14 @@
     },
     {
       "id": "botania:orange_floating_flower",
-      "act": 4,
+      "act": 3,
       "change": "keep",
       "skill": "construction",
-      "level": 22
+      "level": 15
     },
     {
       "id": "botania:orange_glimmering_flower",
-      "act": 4,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -4904,14 +4904,14 @@
     },
     {
       "id": "botania:pink_floating_flower",
-      "act": 4,
+      "act": 3,
       "change": "keep",
       "skill": "construction",
-      "level": 22
+      "level": 15
     },
     {
       "id": "botania:pink_glimmering_flower",
-      "act": 4,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -5040,7 +5040,7 @@
     },
     {
       "id": "botania:potted_black_glimmering_flower",
-      "act": 4,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -5055,7 +5055,7 @@
     },
     {
       "id": "botania:potted_blue_glimmering_flower",
-      "act": 4,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -5070,7 +5070,7 @@
     },
     {
       "id": "botania:potted_brown_glimmering_flower",
-      "act": 4,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -5111,7 +5111,7 @@
     },
     {
       "id": "botania:potted_cyan_glimmering_flower",
-      "act": 4,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -5180,7 +5180,7 @@
     },
     {
       "id": "botania:potted_gray_glimmering_flower",
-      "act": 4,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -5195,7 +5195,7 @@
     },
     {
       "id": "botania:potted_green_glimmering_flower",
-      "act": 4,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -5286,7 +5286,7 @@
     },
     {
       "id": "botania:potted_light_blue_glimmering_flower",
-      "act": 4,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -5301,7 +5301,7 @@
     },
     {
       "id": "botania:potted_light_gray_glimmering_flower",
-      "act": 4,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -5316,7 +5316,7 @@
     },
     {
       "id": "botania:potted_lime_glimmering_flower",
-      "act": 4,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -5339,7 +5339,7 @@
     },
     {
       "id": "botania:potted_magenta_glimmering_flower",
-      "act": 4,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -5404,7 +5404,7 @@
     },
     {
       "id": "botania:potted_orange_glimmering_flower",
-      "act": 4,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -5435,7 +5435,7 @@
     },
     {
       "id": "botania:potted_pink_glimmering_flower",
-      "act": 4,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -5460,7 +5460,7 @@
     },
     {
       "id": "botania:potted_purple_glimmering_flower",
-      "act": 4,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -5496,7 +5496,7 @@
     },
     {
       "id": "botania:potted_red_glimmering_flower",
-      "act": 4,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -5569,7 +5569,7 @@
     },
     {
       "id": "botania:potted_white_glimmering_flower",
-      "act": 4,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -5584,7 +5584,7 @@
     },
     {
       "id": "botania:potted_yellow_glimmering_flower",
-      "act": 4,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -5669,14 +5669,14 @@
     },
     {
       "id": "botania:purple_floating_flower",
-      "act": 4,
+      "act": 3,
       "change": "keep",
       "skill": "construction",
-      "level": 22
+      "level": 15
     },
     {
       "id": "botania:purple_glimmering_flower",
-      "act": 4,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -5799,14 +5799,14 @@
     },
     {
       "id": "botania:red_floating_flower",
-      "act": 4,
+      "act": 3,
       "change": "keep",
       "skill": "construction",
-      "level": 22
+      "level": 15
     },
     {
       "id": "botania:red_glimmering_flower",
-      "act": 4,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -7367,14 +7367,14 @@
     },
     {
       "id": "botania:white_floating_flower",
-      "act": 4,
+      "act": 3,
       "change": "keep",
       "skill": "construction",
-      "level": 22
+      "level": 15
     },
     {
       "id": "botania:white_glimmering_flower",
-      "act": 4,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -7539,14 +7539,14 @@
     },
     {
       "id": "botania:yellow_floating_flower",
-      "act": 4,
+      "act": 3,
       "change": "keep",
       "skill": "construction",
-      "level": 22
+      "level": 15
     },
     {
       "id": "botania:yellow_glimmering_flower",
-      "act": 4,
+      "act": 1,
       "change": "keep"
     },
     {

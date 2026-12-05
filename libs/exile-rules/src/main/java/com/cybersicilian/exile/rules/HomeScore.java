@@ -77,13 +77,13 @@ public final class HomeScore {
     public static final double GARBAGE_PENALTY = 2.0;
 
     /**
-     * Score of one room: diminishing furniture value x size factor x light factor, minus garbage. Garbage is the
-     * {@code garbageItems} given plus the value of every piece of furniture in the {@link #GARBAGE_CATEGORY}
-     * (heaps standing in the room, from the furniture table).
+     * Score of one room: its quality and its looks together ({@link RoomScore}). Garbage is the {@code garbageItems}
+     * given plus the value of every piece of furniture in the {@link #GARBAGE_CATEGORY} (heaps standing in the room,
+     * from the furniture table).
      */
     public static double roomScore(RoomScan.Room room, int garbageItems) {
         if (!valid(room)) return 0;
-        return furnishedScore(room, garbageItems);
+        return RoomScore.of(room, garbageItems).total();
     }
 
     /**
@@ -92,32 +92,7 @@ public final class HomeScore {
      */
     public static double houseRoomScore(RoomScan.Room room, int garbageItems) {
         if (!problems(room).isEmpty()) return 0;
-        return furnishedScore(room, garbageItems);
-    }
-
-    private static double furnishedScore(RoomScan.Room room, int garbageItems) {
-        Map<String, List<Double>> byCat = new HashMap<>();
-        double garbage = garbageItems;
-        for (RoomScan.Placed p : room.furniture()) {
-            if (GARBAGE_CATEGORY.equals(p.spec().category())) {
-                garbage += p.spec().value();
-                continue;
-            }
-            byCat.computeIfAbsent(p.spec().category(), k -> new java.util.ArrayList<>()).add(p.spec().value());
-        }
-        double furniture = 0;
-        for (Map.Entry<String, List<Double>> cat : byCat.entrySet()) {
-            List<Double> values = cat.getValue();
-            if (DECORATION.equals(cat.getKey())) {
-                furniture += decoration(values);
-                continue;
-            }
-            values.sort(Comparator.reverseOrder());
-            for (int k = 0; k < values.size(); k++) furniture += values.get(k) * Math.pow(0.5, k);
-        }
-        double size = Math.min(1.25, 0.5 + room.floorArea() / 48.0);
-        double light = Math.min(1.0, 0.6 + 0.1 * (room.lights() + room.windows()));
-        return Math.max(0, furniture * size * light - GARBAGE_PENALTY * garbage);
+        return RoomScore.of(room, garbageItems).total();
     }
 
     /** What a room's decoration pieces add together: their sum, up to {@link #DECORATION_CAP}. */
@@ -149,16 +124,27 @@ public final class HomeScore {
      * no bed anywhere is not a home and scores 0. Rooms of unknown kind count as one kind.
      */
     public static double houseScore(List<HouseRoom> rooms) {
-        if (rooms.stream().noneMatch(HouseRoom::bed)) return 0;
-        List<HouseRoom> sorted = rooms.stream().filter(r -> r.score() > 0)
-                .sorted(Comparator.comparingDouble(HouseRoom::score).reversed()).limit(HOUSE_ROOMS_COUNTED).toList();
-        Map<String, Integer> seen = new HashMap<>();
+        double[] shares = houseShares(rooms);
         double s = 0;
-        for (HouseRoom r : sorted) {
-            int n = seen.merge(r.type() == null ? "unknown" : r.type(), 1, Integer::sum);
-            s += n == 1 ? r.score() : n == 2 ? r.score() * DUPLICATE_SHARE : 0;
-        }
+        for (int i = 0; i < shares.length; i++) s += rooms.get(i).score() * shares[i];
         return s;
+    }
+
+    /** How much of each room's score the house counts (1, {@link #DUPLICATE_SHARE} or 0), in the order given. */
+    public static double[] houseShares(List<HouseRoom> rooms) {
+        double[] shares = new double[rooms.size()];
+        if (rooms.stream().noneMatch(HouseRoom::bed)) return shares;
+        List<Integer> best = java.util.stream.IntStream.range(0, rooms.size()).boxed()
+                .filter(i -> rooms.get(i).score() > 0)
+                .sorted(Comparator.comparingDouble((Integer i) -> rooms.get(i).score()).reversed())
+                .limit(HOUSE_ROOMS_COUNTED).toList();
+        Map<String, Integer> seen = new HashMap<>();
+        for (int i : best) {
+            String type = rooms.get(i).type();
+            int n = seen.merge(type == null ? "unknown" : type, 1, Integer::sum);
+            shares[i] = n == 1 ? 1 : n == 2 ? DUPLICATE_SHARE : 0;
+        }
+        return shares;
     }
 
     /** A room's tier for the Ledger's hearth marks, 0 to 5. */

@@ -138,11 +138,13 @@ r("source_jar", "Source Jar", "block", 3, "Glass, archwood slabs and a source ge
 hide("creative_source_jar", "Creative Source Jar", "block", 0, "Creative only")
 r("bucket_of_source", "Bucket of Source", "item", 3, "A Source jar", "keep", mech="core-hook",
   rep="Liquid Resonance (Resonance Bridge adapter 2, #382)", notes="Source as a fluid; becomes Liquid Resonance; " + LANDED)
+# an essence that stands in for another material (ingredient roles, docs/progression/design-calls-ingredient-roles.md)
+ROLE_NOTES = {"fire_essence": "; a fire reagent (#exile_core:fire_reagents): the magic road to what blaze powder heats (#1666)"}
 for name, (inp, cat, mana, out, _) in POOL.items():
     if name.endswith("_essence"):
         act = 3
         r(out, name.replace("_", " ").title(), "item", act, f"A source gem infused over {cat} ({mana:,} mana)", "recipe", POOLST,
-          "arcana", "datapack", notes="Was the imbuement chamber with three pedestal items (design call 1)")
+          "arcana", "datapack", notes="Was the imbuement chamber with three pedestal items (design call 1)" + ROLE_NOTES.get(name, ""))
 cut("imbuement_chamber", "Imbuement Chamber", "block", POOLST, "Its recipes are mana pool infusions now (magic-roots Shape)")
 for s in ("agronomic", "alchemical", "mycelial", "vitalic", "volcanic"):
     cut(f"{s}_sourcelink", f"{s.title()} Sourcelink", "block", GARDEN if s != "vitalic" else "neovitae blood altar",

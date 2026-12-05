@@ -26,7 +26,8 @@ import net.minecraft.world.item.crafting.RecipeType;
 
 /**
  * Your own crafting grid, for whichever menu hosts the inventory: 3x3 at most ({@link CraftGrid#HAND_MAX}), its
- * top-left {@code ring x ring} cells usable, the ring grown by Construction's carpentry perks ({@link #GRANT}). It
+ * top-left {@code ring x ring} cells usable. It starts shut (ring 0, Ian 2026-12-02): Construction's carpentry perks
+ * open and grow it ({@link #GRANT}), and until then the crafting stump is the only bench. It
  * makes what vanilla's grids make, by the same station rule ({@link StationAssignments#forOwnGrid}), and takes time
  * to: the work starts by itself once a recipe lies in the grid, and the result can be taken when it is done
  * ({@link CraftGrid#handTicks}; a shift-click makes one, not a stack's worth at once). The host adds
@@ -35,7 +36,7 @@ import net.minecraft.world.item.crafting.RecipeType;
  */
 public final class HandGrid {
     public static final int SIZE = 3;
-    /** The perk grant that grows your own grid (skills table, Construction's carpentry). */
+    /** The perk grant that opens and grows your own grid (skills table, Construction's carpentry). */
     public static final String GRANT = "hand_grid.ring";
 
     private final AbstractContainerMenu menu;
@@ -88,9 +89,12 @@ public final class HandGrid {
         if (worked.get() < needed.get()) worked.set(worked.get() + 1);
     }
 
-    /** The result: taken only when the work is done. */
+    /** The result: taken only when the work is done; shut with the grid. */
     public ResultSlot resultSlot(int x, int y) {
         return new ResultSlot(player, craft, result, 0, x, y) {
+            @Override
+            public boolean isActive() { return ring.get() > 0; }
+
             @Override
             public boolean mayPickup(Player p) { return ready() && super.mayPickup(p); }
 
@@ -140,8 +144,8 @@ public final class HandGrid {
 
     /** The menu closed: the grid's things go back to you, or fall if you're gone (vanilla's clearContainer). */
     public void removed(Player p) {
+        if (p.level().isClientSide) return;   // the screen may come back (the Ledger closing): the result is the server's to clear
         result.clearContent();
-        if (p.level().isClientSide) return;
         boolean gone = !p.isAlive() || p instanceof ServerPlayer sp && sp.hasDisconnected();
         for (int i = 0; i < craft.getContainerSize(); i++) {
             ItemStack stack = craft.removeItemNoUpdate(i);

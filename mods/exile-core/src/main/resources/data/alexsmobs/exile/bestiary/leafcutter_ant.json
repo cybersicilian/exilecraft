@@ -1,6 +1,6 @@
 {
   "entity": "alexsmobs:leafcutter_ant",
-  "kind": "creature",
+  "kind": "critter",
   "act": 3,
   "level": 30,
   "habitat": [

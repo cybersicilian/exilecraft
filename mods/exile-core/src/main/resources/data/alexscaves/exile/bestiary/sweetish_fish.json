@@ -1,6 +1,6 @@
 {
   "entity": "alexscaves:sweetish_fish",
-  "kind": "creature",
+  "kind": "critter",
   "act": 5,
   "habitat": [
     "alexscaves:candy_cavity"

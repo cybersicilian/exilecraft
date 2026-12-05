@@ -1,0 +1,19 @@
+{
+  "entity": "eternalnether:corpor",
+  "kind": "monster",
+  "act": 4,
+  "level": 34,
+  "habitat": [
+    "eternalnether:catacomb"
+  ],
+  "drops": "eternalnether:entities/corpor",
+  "weaknesses": [
+    "blunt"
+  ],
+  "resistances": [
+    "fire",
+    "piercing"
+  ],
+  "lore": "exile_bestiary.account.eternalnether.corpor",
+  "behaviour": "exile_core.bestiary.eternalnether.corpor.behaviour"
+}

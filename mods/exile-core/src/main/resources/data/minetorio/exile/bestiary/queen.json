@@ -1,0 +1,11 @@
+{
+  "entity": "minetorio:queen",
+  "kind": "boss",
+  "act": 7,
+  "level": 55,
+  "habitat": [
+    "minetorio:biter_dimension"
+  ],
+  "lore": "exile_bestiary.account.minetorio.queen",
+  "behaviour": "exile_core.bestiary.minetorio.queen.behaviour"
+}

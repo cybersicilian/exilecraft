@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "deeperdarker:sculk_centipede",
+      "required": false
+    },
+    {
+      "id": "exile_scp:carbuncle",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:enderiophage",
+      "required": false
+    }
+  ]
+}

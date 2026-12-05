@@ -8,6 +8,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
@@ -20,11 +21,13 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.entity.player.UseItemOnBlockEvent;
 
 /**
- * Hands-on stockpile verbs. Sneak-use a stick on the top of a sturdy block to plant it as a post. Use a block on the
- * same block standing in a stockpile (not sneaking) to pile it there, up to {@code per_cell} in the cell, rather than
- * setting it down next to it; a full pile lets the block be placed as usual. Sneak to place normally.
+ * Hands-on stockpile verbs. Use a stick on the top of a sturdy block (not sneaking) to plant it as a post, once the
+ * block itself had its say; a sneak-use lays the stick to whittle instead (Exile Tinkers' {@code KnapEvents}). Use a
+ * block on the same block standing in a stockpile (not sneaking) to pile it there, up to {@code per_cell} in the cell,
+ * rather than setting it down next to it; a full pile lets the block be placed as usual. Sneak to place normally.
  */
 public final class StockpileEvents {
     @SubscribeEvent
@@ -33,13 +36,6 @@ public final class StockpileEvents {
         ItemStack stack = e.getItemStack();
         Level level = e.getLevel();
         if (stack.isEmpty()) return;
-        if (player.isShiftKeyDown() && stack.is(Tags.Items.RODS_WOODEN) && e.getFace() == Direction.UP) {
-            if (plant(player, level, e.getPos(), stack)) {
-                e.setCanceled(true);
-                e.setCancellationResult(InteractionResult.sidedSuccess(level.isClientSide()));
-            }
-            return;
-        }
         if (player.isShiftKeyDown() || !(stack.getItem() instanceof BlockItem bi) || bi.getBlock() instanceof EntityBlock) return;
         boolean piled = level instanceof ServerLevel sl ? pile(player, sl, e.getPos(), stack, bi.getBlock())
                 // the client's guess from the posts it has loaded (#269): no ghost placement while the server piles
@@ -48,6 +44,19 @@ public final class StockpileEvents {
         if (piled) {
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
+        }
+    }
+
+    /** A plain use of a stick on a block's top plants a post, after the block had its say (a chest still opens). */
+    @SubscribeEvent
+    public void onUseItemOnBlock(UseItemOnBlockEvent e) {
+        if (e.getUsePhase() != UseItemOnBlockEvent.UsePhase.ITEM_AFTER_BLOCK || e.getFace() != Direction.UP) return;
+        Player player = e.getPlayer();
+        ItemStack stack = e.getItemStack();
+        if (player == null || player.isSecondaryUseActive() || !stack.is(Tags.Items.RODS_WOODEN)) return;
+        Level level = e.getLevel();
+        if (plant(player, level, e.getPos(), stack)) {
+            e.cancelWithResult(ItemInteractionResult.sidedSuccess(level.isClientSide()));
         }
     }
 
@@ -60,7 +69,7 @@ public final class StockpileEvents {
             SoundType s = post.getSoundType(level, at, player);
             level.playSound(null, at, s.getPlaceSound(), SoundSource.BLOCKS, (s.getVolume() + 1f) / 2f, s.getPitch() * 0.8f);
             if (!player.getAbilities().instabuild) stack.shrink(1);
-            if (player instanceof ServerPlayer sp) ExileHints.fire(sp, "place", post);
+            if (player instanceof ServerPlayer sp) ExileHints.fire(sp, "place", post, at);
         }
         return true;
     }

@@ -1,6 +1,10 @@
 {
   "values": [
     {
+      "id": "exile_wilderness:smokewater_hollows",
+      "required": false
+    },
+    {
       "id": "terralith:yellowstone",
       "required": false
     },

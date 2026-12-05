@@ -1,0 +1,18 @@
+{
+  "entity": "goety:redstone_cube",
+  "kind": "creature",
+  "act": 5,
+  "level": 25,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "weaknesses": [
+    "blunt"
+  ],
+  "resistances": [
+    "blades",
+    "fire"
+  ],
+  "lore": "exile_bestiary.account.goety.redstone_cube",
+  "behaviour": "exile_core.bestiary.goety.redstone_cube.behaviour"
+}

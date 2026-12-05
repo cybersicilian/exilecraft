@@ -1,0 +1,12 @@
+{
+  "entity": "tide:pluto_snail",
+  "kind": "critter",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "drops": "tide:entities/pluto_snail",
+  "lore": "exile_bestiary.account.tide.pluto_snail",
+  "behaviour": "exile_core.bestiary.tide.pluto_snail.behaviour"
+}

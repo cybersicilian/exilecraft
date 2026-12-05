@@ -46,3 +46,37 @@ still preserving expansiveness and immersiveness".
    eleven placed by surface climate), 6 sub-biomes and 18 more microbiomes (30 in all), with the ten drafted first.
 9. **Trees:** a Dynamic Trees species counts as a biome's one block family (the Cork Dehesa's cork oak). Otherwise
    the catalogue reuses the pack's trees.
+10. **The ten's ground (#1659):** each shares the ground its design reads as: Blackmoss Fen swamp, Heathmoor windswept
+    hills, Fogwood taiga, Banded Scarps badlands, Saltcrust Flats and the Stormglass Erg desert, Sinkwater Karst
+    jungle, Smokewater Hollows snowy taiga, Tusk Steppe snowy plains (cold and dry, so it gets frozen ground without
+    snow at its own temperature), Stonewood Barrens wooded badlands (the high plateau). All are land, not mountain.
+11. **Heather is Prismheath.** The built dye plant is a heather tuft homed in Heathmoor, so a second heather block
+    would repeat it (rule 1). Heathmoor's purple comes from allium and lilac; heather honey, if wanted, is a bee
+    variety keyed to Prismheath (genomics), not a new plant.
+12. **Sphagnum is cut.** Its one verb was the First Aid bandage's dressing, and First Aid's bandage is cut (the pack's
+    bandage is Exile Core's, paper and string). The fen's mats are moss blocks.
+13. **Salt:** the flats' "rock salt" is Expanded Delight's salt ore (already the pack's first salt, #169), under a
+    crust; the crust is new (its own block, waiting on art), and calcite stands in for it, grinding to Exile Core's
+    rock salt as a salt lick's does. One salt still: every salt item ends in ChemLib's sodium chloride.
+14. **Fulgurite is Immersive Weathering's**, which forms where lightning strikes sand (one mod per job). The Erg's
+    part is more lightning, not a block.
+15. **No coal seam.** The Scarps' dark band is deepslate and tuff: ore placement stays exile-ores' (its coal row).
+    Limestone is Create's (Quark's limestone is off); jasper and shale are Quark's.
+16. **Material guarantees.** Saltcrust Flats joins the Frontier ring's `guaranteed` list with its salt crust (#1710),
+    and Blackmoss Fen the Settling ring's with its peat (#1708): only then does each gate a material found nowhere else.
+
+## The natural world, eleven additions (Ian, 2026-12-02)
+
+Ian asked what flora, fauna and minerals could still "beautify and expand the natural world nicely", was shown eleven
+gaps counted from the Systema, Herbarium and Lapidary, and said "Write up all 11". Each is an issue, not started:
+country rock by region (#1775), woodland mushrooms (#1776), songbirds and waders (#1777), singing insects (#1778),
+salamanders and tree frogs (#1779), seasonal migrants (#1780), seasonal bloom (#1781), Barrier Reef (#1782), rock
+landforms (#1783), dawn mist and rainbows (#1784), moss on the shaded side (#1785).
+
+Defaults applied (rule 10): country rock starts with a spike (generation cost, the seam with old land) and adds no
+stone; migrants are spawn weights and drawn flocks, never pathfinding; seasonal bloom, mist and rainbows are client
+only; flowers, butterflies, gems and big mammals are full and get no more.
+
+**Seasons differ by hemisphere** (Ian, 2026-12-02: "It is intended that seasons do differ by hemisphere"). Only the sun
+does so today; #1786 brings the temperature, snow, crops and wildfire along, and whatever reads a season (#1776, #1780,
+#1781) reads the local one. He also said to fan the eleven out.

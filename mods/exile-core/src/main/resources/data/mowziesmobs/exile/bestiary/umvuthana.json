@@ -1,0 +1,11 @@
+{
+  "entity": "mowziesmobs:umvuthana",
+  "kind": "monster",
+  "act": 5,
+  "level": 36,
+  "habitat": [
+    "mowziesmobs:umvuthana_grove"
+  ],
+  "lore": "exile_bestiary.account.mowziesmobs.umvuthana",
+  "behaviour": "exile_core.bestiary.mowziesmobs.umvuthana.behaviour"
+}

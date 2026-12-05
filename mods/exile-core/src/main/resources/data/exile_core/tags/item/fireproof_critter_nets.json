@@ -1,0 +1,7 @@
+{
+  "_comment": "Nets that can hold a creature that doesn't burn (a strider, a lava moth). A plain net burns on one (critters/CritterNet), as Bok's does on a lava moth.",
+  "replace": false,
+  "values": [
+    {"id": "butterflies:fireproof_butterfly_net", "required": false}
+  ]
+}

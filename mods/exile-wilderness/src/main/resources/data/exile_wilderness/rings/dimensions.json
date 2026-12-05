@@ -41,8 +41,8 @@
       "_why": "Otherside portals are 1:1."
     },
     "minetorio:biter_dimension": {
-      "scale": 1.0,
-      "_why": "Gates keep x and z, and the far gate is built at the same x and z: 1:1."
+      "scale": 0.5,
+      "_why": "The hive, the globe's layer between the crust and the Undergarden (Ian, 2026-12-03; docs/globe.md \u00a7 Burrows): the Outlands' burrows lead down at half the coordinates and its floor opens onto the Undergarden's roof at half again, so 1:2, 5,009. Burrows stand from the Outlands ring (7,800) to the land's edge (9,763), so they lead to 3,900 to 4,882 here, inside the disc."
     },
     "exile_scp:the_quiet": {
       "scale": 0.1,

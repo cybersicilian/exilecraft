@@ -1,0 +1,11 @@
+{
+  "entity": "botania:pixie",
+  "kind": "monster",
+  "act": 8,
+  "level": 66,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "lore": "exile_bestiary.account.botania.pixie",
+  "behaviour": "exile_core.bestiary.botania.pixie.behaviour"
+}

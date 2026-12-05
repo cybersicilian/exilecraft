@@ -1,0 +1,8 @@
+{
+  "type": "exile_core:species",
+  "config": {
+    "species": "dynamictrees:dark_oak",
+    "radius": 5,
+    "fallback": "minecraft:dark_oak"
+  }
+}

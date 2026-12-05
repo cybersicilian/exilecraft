@@ -77,7 +77,7 @@
 [tweaks]
 	# Doors open in pairs through Double Doors (Ian, 2026-11-29): one mod for the job.
 	"Double Door Opening" = false
-	# Recipe discovery is Core's recipe cards and patterns (#20); EMI shows recipes.
+	# Recipe discovery is Core's recipe cards and patterns (#20); the Ledger shows recipes.
 	"Automatic Recipe Unlock" = false
 	# Elytra and its rockets are vanilla gear (cut by the gear family); flight is Exile Tinkers' wings.
 	"Better Elytra Rocket" = false

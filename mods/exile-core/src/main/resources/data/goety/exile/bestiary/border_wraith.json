@@ -1,0 +1,21 @@
+{
+  "entity": "goety:border_wraith",
+  "kind": "monster",
+  "act": 5,
+  "level": 42,
+  "habitat": [
+    "goety:crypt",
+    "goety:crypt_wing_a",
+    "goety:crypt_wing_b",
+    "goety:crypt_wing_c",
+    "goety:crypt_wing_d",
+    "goety:crypt_boss",
+    "goety:crypt_vault",
+    "goety:crypt_wing_e",
+    "goety:crypt_wing_f",
+    "goety:graveyard"
+  ],
+  "drops": "goety:entities/border_wraith",
+  "lore": "exile_bestiary.account.goety.border_wraith",
+  "behaviour": "exile_core.bestiary.goety.border_wraith.behaviour"
+}

@@ -1,6 +1,6 @@
 {
   "entity": "butterflies:clippermagenta",
-  "kind": "creature",
+  "kind": "critter",
   "act": 0,
   "habitat": [
     "#minecraft:is_jungle"

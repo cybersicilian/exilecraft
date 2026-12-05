@@ -11,11 +11,21 @@ room kinds and the judge from Exile Commons (`room/`). Pure rules live in `libs/
 - **A house** (`HouseScan`) is the start room plus every enclosed room reached through a door, up to 12 rooms.
   Each door is tried from every side; a side that escapes is outdoors, which makes it a front door. Hallways and
   closets that fail the room rule still join the house and carry the walk on; they just score nothing.
-- **A room's score** in a house is `HomeScore.houseRoomScore`: diminishing furniture value by category x size x light,
-  for any room that passes the room rule (a kitchen needs no seat).
+- **A room's score** in a house is `HomeScore.houseRoomScore`: what its pieces come to with diminishing returns by
+  category, x size x light, for any room that passes the room rule (a kitchen needs no seat). `RoomScore` splits it:
+  - **Quality** is what the room is furnished with: beds, seats, tables, storage, stoves, lamps and the rest.
+  - **Aesthetics** is how it looks, as the Realtor assessed it (below): the grade's points, 0 in a room of a player's
+    home nobody has assessed. What its decoration *counts* for (`RoomScore.looks`) guides that, and is the whole of it in
+    town rooms, which the Realtor doesn't see: plants, pictures, rugs, banners, carvings, trophies, mounted fish, fossils, photos,
+    candles, ornaments (`decor`) and detail work (`decoration`), x the walls' finish. A wall block in
+    `#exile_core:room_unworked` (earth and natural rock) with nothing on it counts as bare; all bare is x 0.6.
+  - Litter comes off aesthetics first, then quality. Quality + aesthetics is always the room's score.
+  - Each category also says what one more piece as good as its best would add (`Part.next`).
 - **The house's score** (`HomeScore.houseScore`): no bed anywhere, no home (0). Otherwise the best room of each kind
-  counts in full, a second room of a kind adds a quarter, more add nothing; the best eight rooms at most. Variety, not
-  sprawl. The home multiplier is the existing saturating `HomeScore.homeMultiplier` (1.0 to 3.0).
+  counts in full, a second room of a kind adds a quarter, more add nothing; the best eight rooms at most
+  (`HomeScore.houseShares` gives each room's share). Variety, not sprawl. The home multiplier is the existing saturating
+  `HomeScore.homeMultiplier` (1.0 to 3.0).
+- **A piece of two blocks counts once** (a bed's foot, a tall piece's top): `LevelBlockGrid.furniture`.
 - **Room kinds** come through `RoomTyper` (one interface). Exile Commons installs `CommonsRoomTyper` in
   `ExileServices.installRoomTyper`: its `RoomTypeRules` first, and on a close call one cached judge (Jev) call with up to
   three pictures of the room (#60). Without Commons, `RoomTyper.HINTS` uses the furniture table's room hints.
@@ -24,6 +34,25 @@ room kinds and the judge from Exile Commons (`room/`). Pure rules live in `libs/
 
 - **Claiming** is the vanilla act of setting your spawn at a bed (`PlayerSetSpawnEvent`). The house around that bed
   becomes your home; one home per player, shared houses are fine. Breaking the bed ends the claim.
+- **Whose house** (Ian, 2 Dec 2026: a townsperson's bed or a pre-placed one doesn't make a home, "even if the bed is
+  broken and placed"). Places are judged, not beds (`OthersBeds`, rule in `BedRights`):
+  - A building that held a bed when its chunk was made is never a home, whichever room yours stands in.
+  - Nor is one in a structure of `#exile_core:lived_in` (villages, taverns, capitals, lodges), with a bed of its own or not;
+    this also covers worlds older than the rule. Nor one the law says someone else owns (`CrimeAccess.ownerOf`).
+  - A room a townsperson slept in during the last seven days can't be claimed; the other rooms of a house you built can.
+    Townsfolk leave a claimed home's bed alone.
+  - Sleeping there skips the night and sets your spawn as ever, with a knock on wood instead of the bell, and the home you
+    have stays yours. A claim made before the rule ends at its next rescan.
+- **Renting a room** (Ian, 2 Dec 2026: "I'd like to be able to rent rooms in inns"; #1793). `Leases` in Core, `Lettings` in
+  Commons.
+  - An inn is a building of the world's with a tavern (by `RoomTypeRules`) and a bed outside it. Talk to anyone of the
+    town inside: *Rent a room, 7 days* lets you the free room nearest you, which is traced on its floor for you. Free
+    means no townsperson slept there in the last seven days and nobody rents it. Pressed again it adds a week.
+  - A week costs 3 copper for each point the inn's tavern scores (30 at least), by the price level, their mood and
+    Freeloading's inn prices. It goes to the town's treasury.
+  - Sleep there and it is your home, as any bed: the rented room and the shared rooms count, the other bedrooms don't.
+    Breaking and moving the bed within the room changes nothing. When the lease ends the home does, at the next rescan.
+  - One lease a character; townsfolk leave a rented bed alone.
 - **Rescans** (`Houses`): 3 s after any block is placed or broken in or within 2 blocks of the house; again 65 s
   after the last change (the judge only looks at a room that has sat unchanged for a minute); every 15 s while a
   judge answer is pending (4 times at most); every 10 minutes while the owner is online; on login. Saved in the
@@ -33,15 +62,70 @@ room kinds and the judge from Exile Commons (`room/`). Pure rules live in `libs/
   - a candle snuffed out and a puff of cloud when the bed's room isn't enclosed (a draught);
   - after you build: a chime and warm motes where you built when the score rose, a wisp of smoke and a snuffed
     candle when it fell. Changes under half a point pass quietly.
-- **The Ledger's Home spread** (key J, ribbon "Home"): the left page is the house drawn top-down as a surveyor's
-  sketch, each room washed in its kind's colour, outer walls in ink, inner walls faded, front doors in brass, the bed
-  in red, and what a room lacks sketched at its middle and struck through (torch: dark; door: no door; ladder: low
-  ceiling; planks: cramped; bricks: too big). The right page lists the rooms with up to five hearth marks each
-  (`HomeScore.tier`), a blue seal on rooms the judge named, and the reckoning (home score and multiplier). Clicking a
-  room disputes its kind: one more judge call, said as a dispute so no cached answer is reused (#79), once per change.
+- **The Realtor** (Ian, 2 Dec 2026: "Aesthetics should be assessed by a Realtor NPC (which invokes Jev)"). A specialist
+  of Exile Frontier's (`townsfolk/realtor.json`) who comes when someone in town holds a painting. Their button, Show my
+  home (`exile_commons:appraise`, the fee in coins, 20 copper a room), has them follow you home like a pet (`Showing`).
+  In each room you stand in with them they look about, then say the grade, what they praise and what they fault, and
+  that is the room's assessment. It ends when every room has been seen, when you can't pay for the next, after ten
+  minutes, or when you press the button again.
+  - `RoomAppraiser` (Commons) asks the judge `room_aesthetics`: the room's summary, its factors and up to three pictures
+    from a client standing in it, answered by choices. Grades are bare 0, plain 3, pleasant 6, handsome 10, beautiful 15,
+    splendid 20 points. Pictures are client-made, so the judge may go at most three grades above what the decoration
+    counts for (`Aesthetics.allowed`). With the judge off or over its daily cap, the grade is the count's and the fault
+    the room's weakest side (`Aesthetics.byRule`).
+  - The assessment (`house/Assessment`) is saved with the house and found again by the room's bounds. Take decoration
+    away and it falls in proportion; add some and it stays, marked changed, until the Realtor sees the room again.
+  - `/commons appraise` (operators) assesses the room of your home you stand in, free.
+- **The Ledger's Home page** (key J). On the left, the house drawn from above as a surveyor would, a storey at a time
+  with slabs at the edge for the others: walls, doors, windows, each room in its kind's wash, every piece of furniture as
+  a symbol (`tools/textures/room_icons.py`), and what a room lacks sketched at its middle and struck through (torch:
+  dark; door: no door; ladder: low ceiling; planks: cramped; bricks: too big). Under it the rooms in a table: kind,
+  lacks, quality, aesthetics and up to five hearth marks (`HomeScore.tier`), over what the counted rooms come to and the
+  home multiplier. Pointing at the quality or aesthetics heading shades the plan by it.
+  Floors (`RoomFloors`, `Storeys` in exile-rules): the greatest floors three blocks apart are storeys, one sheet each. Any
+  other floor is a part level of the storey it goes with, paler above and darker below, edged and marked with how far
+  (+1, −½). A room joined by an open stair, or a hall two storeys high, is on every sheet it reaches, struck across where
+  it is open to below. Stairs have treads and a point the way up, ladders rungs, trapdoors a crossed square. A ladder
+  doesn't close a room off, and a trapdoor with a way through is a door, so lofts and cellars are part of the house. A
+  room's floor area counts all its floors.
+  On the right, the room pointed at (or clicked on the plan): a cutaway of it in pencil (`house/RoomCutaway`,
+  `RoomSketch`, through the Bestiary's `SketchFrame`), its own blocks as last scanned, without the ceiling, the near walls
+  or the storeys the plan doesn't show; a click turns it a quarter. Paintings and other hung things aren't in it.
+  Quality: every kind of furnishing as an item, its count, what it adds and what one more would. Aesthetics: the Realtor's grade, what they praised (ticked) and faulted (struck
+  through), "Changed since" when the room isn't as they saw it, and the decoration as items. Both have an empty place for
+  each common kind the room is without. At the foot, what size and light multiply quality by, how much of the walls is
+  worked and what litter takes off. A room nobody has assessed shows a dash; a stale figure is red. Words are on hover. The seal by the name
+  (blue when the judge named the room) disputes its kind: one more judge call, said as a dispute so no cached answer is
+  reused (#79), once per change.
+  Mockups, from before the sketch and the part levels (`python3 tools/gui/home_mock.py`): [a bedroom](media/gui/home-bedroom-mock.png),
+  [shaded by aesthetics](media/gui/home-aesthetics-mock.png), [a first shelter](media/gui/home-shelter-mock.png),
+  [tooltips](media/gui/home-tooltips-mock.png).
+- **Furniture tooltips** (`FurnitureTooltip`): an item that would score in a room shows the quality or aesthetics icon
+  and its value (for decoration, what it counts for, the Realtor's guide); Alt gives the words. `ViewerTables` carries the furniture table to clients on a server.
 - `/exile scanroom` stays as a debug readout of the room you stand in; it no longer records anything.
 
+## What a building is
+
+The location tag names the building you stand in and its owner (Exile Core `house/Buildings`, asked by Exile
+Wilderness's `PlaceDiscovery`; Ian, 2026-12-02).
+
+- **What**: the house `HouseScan` finds round you, if it has a door and most of its walls are worked (so a cave is not
+  one). `BuildingRules.kind` picks its most telling room: a tavern with bedrooms is a tavern, a house with a storeroom a
+  house. A home is "Home". A capital's buildings come from its plan (`CapitalBuildings`). Rooms are typed by the rules,
+  never the judge.
+- **Whose**, the first that answers: the character whose bed claims it as a home (not
+  one who only lodges there); the holder of a lock on one of its
+  doors; in a town (`exile_commons` `TownBuildings`) the town for civic buildings, then whoever sleeps there, then
+  whoever's trade has its work site there, then the town; a capital for its own; else nobody. Townsfolk without a name
+  are named by trade ("Farmer of Ashford").
+- **Cost**: asked each second, but scanned only under a roof with something on all four sides within 48 blocks; a scan
+  is shared and kept for a minute, an answer for five seconds. It never loads a chunk.
+- **Limits**: a building with an open doorway isn't enclosed, so only the village, landmark or capital plan names it. A
+  player's unlocked building with no claimed bed in a town's ground reads as the town's.
+
 ## For other mods
+
+A mod names who owns a building with `Buildings.landlord`, or whole buildings it knows with `Buildings.known`.
 
 - `Houses.scan(ServerLevel, BlockPos, lastChangeMs)` returns the rooms, their summaries, scores and the house score
   from any start position. Commons can use it for town buildings and townsperson housing (#27).

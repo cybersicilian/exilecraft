@@ -11,7 +11,9 @@ rule 10); Ian can overrule any of them.
 - **Years count from the Starfall.** "Year 62 of the Fall"; before it, "212 years before the Fall". Year 1 is the year
   the stars came down. The Founding Record's sixty years are years 1 to 60, and **the Wake falls in year 61**.
 - **Twelve months of fourteen days**, three to a season. Each month is one of Serene Seasons' twelve sub-seasons, so
-  the month on the calendar is always the season outside. A year is 168 days, which is twenty-one moons.
+  the month on the calendar is the season outside in the north. South of the equator the season is half a year on, and
+  it fades toward the equator ([sky.md](sky.md) § Seasons, #1786); the calendar itself is one for the world. A year is
+  168 days, which is twenty-one moons.
 - **Four feasts**, one a season, each with one verb.
 - The Starwatch keep the count; the townsfolk name the months for their work. There are no weekdays: nothing in the
   pack runs on a week.
@@ -83,15 +85,22 @@ dedicated server left empty overnight, that is about 24 world days with no seaso
 | Need | Use |
 | --- | --- |
 | Dates, seasons, feasts, as pure code (server, client, world-generation simulations) | `Reckonings.FALL` in `libs/exile-rules` `calendar/` (`date`, `day`, `season`, `seasonStart`, `feastOn`, `next`, `format`) |
+| The season at a place (it differs by hemisphere) | `LocalSeasons.at(level, pos)` in Exile Core `sky/` ([sky.md](sky.md) § Seasons) |
 | Today in a running world | `WorldCalendar.today(server)`, `date(server)`, `wakeDay(server)` |
 | A world day as a calendar day | `WorldCalendar.dated(server, worldDay)`; on the client `CalendarSync.clientDated(worldDay)` |
 | Something on a given day (a feast, a new year, a new season) | `CalendarEvents.register`: called once per calendar day crossed, in order, so sleeping never skips a feast |
 | A Chronicle line on a given date | `ChronicleData.recordOn(server, dated, ...)` |
+| The sun's place: solstices, equinoxes, day length where you stand | `sky/Sky` and `SkyCalibration.FALL` in `libs/exile-rules`; in game `LocalSky` ([sky.md](sky.md)) |
 
 **The realms' world turn** runs once a season (docs/realms.md, R4): 42 days, three months. Its deep history (R7,
 [#1421](https://github.com/cybersicilian/exilecraft/issues/1421)) runs four turns a year from 300 years before the
 Wake: years 240 to 1 before the Fall. Date turn *t*'s Chronicle lines `Reckonings.FALL.seasonStart(year, season)` and
 write them through `recordOn`, so they read "In the autumn, 212 years before the Fall".
+
+**The sun keeps the calendar** ([sky.md](sky.md)): Hearthwatch is the longest night, the 7th of Highsun the longest
+day, the 7th of Sowing and Harvest Home the equinoxes. New worlds wake on the **1st of Sowing**
+(`starting_sub_season = 2`), so the Wake's year opens without its Bellmorn and the first Bellmorn rings a month
+before the first anniversary.
 
 **Changing the month length** means changing `sub_season_duration` in `pack/config/sereneseasons/seasons.toml` and
 `Reckonings.FALL` together. `ReckoningTest` fails while they differ.
@@ -103,7 +112,7 @@ write them through `recordOn`, so they read "In the autumn, 212 years before the
 2. **The townsfolk's month names**, for their work. The order's constellations, shaped like machine signs, are Act 4's
    reveal, so they are not on a calendar from day one.
 3. **Four feasts**, one a season, each one verb on an existing system. No feast adds a mechanic of its own.
-4. **The calendar follows the seasons**, so the calendar and the land never disagree. The cost is the drift above.
+4. **The calendar follows the north's seasons**, so the calendar and the land agree there (the south is half a year on, #1786). The cost is the drift above.
    Ian kept it (1 Dec 2026, [#1642](https://github.com/cybersicilian/exilecraft/issues/1642)): the seasons wait on an
    empty server; towns, rules and day time do not.
 5. **The Starfall moves to Starfall Night**, late summer of year 1 (it was a random spring day).

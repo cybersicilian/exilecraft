@@ -100,6 +100,7 @@ public final class VillagerConversion {
             e.setHome(town.center);
             e.setOutfit(person.profession);
             e.setVillage(town.village);
+            e.setSpecies(TownFolk.species(level.getServer(), town, person));
             e.moveTo(p.pos().getX() + 0.5, p.pos().getY(), p.pos().getZ() + 0.5, p.yaw(), 0F);
         }
         if (e == null || !level.addFreshEntity(e)) person.spawnPending = true; // DailyTick places them at the centre

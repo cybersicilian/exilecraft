@@ -127,3 +127,9 @@ fruit tree has a structure row: it is where guardian fruit grows.
   Craft's are props), and the island fruit. Fish of Thieves' banana, coconut and pineapple rows are the food
   family's; its loot tables are this family's namespace, so the pineapple follow-up (DESIGN-CALLS 1201 call 3) needs
   both.
+- **The banana, by Ian's card (1 Dec, #1403):** Fish of Thieves' banana merges into Alex's Mobs' (food.md, fauna.md).
+  In this namespace: `loot_table/blocks/ripe_banana_cluster.json` and `ripe_banana_cluster_plant.json` give
+  `alexsmobs:banana`, the seapost supply barrel rolls it, and `loot_modifiers/one_banana.json` swaps the banana in the
+  pools the mod adds in code to shipwreck supply and jungle temple chests. Those pools also roll its mango (a merged
+  id since #1314, and still rolled there), pineapple, pomegranate and coconut; no table file can reach them either,
+  and a second `replace_item` modifier would do for the mango what this one does for the banana.

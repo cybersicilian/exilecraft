@@ -37,8 +37,9 @@ import net.neoforged.neoforge.common.Tags;
  *   steps down to a lower reach, the upper water spills over the lower as a sloping sheet or falls as a curtain
  *   ({@link Spill}).</li>
  * </ul>
- * A column holding anything not natural ground (a structure) is left alone. Then {@link Banks} slopes the land beside
- * open streams down to them, and {@link Shores} dresses the shores: bars, islands, grit and plants.
+ * A column holding anything not natural ground (a structure) is left alone. First {@link LakeShores} raises the land
+ * past a lake that is lower than its water into a sloped rim; then {@link Banks} slopes the land beside open streams
+ * down to them, and {@link Shores} dresses the shores: bars, islands, grit and plants.
  */
 final class Carve {
     private static final BlockState WATER = Blocks.WATER.defaultBlockState();
@@ -85,6 +86,7 @@ final class Carve {
 
     static int chunk(WorldGenLevel level, ChunkPos chunk, Channel.Columns cols, DrainageConfig config) {
         int floorY = level.getMinBuildHeight() + 6;
+        int shored = LakeShores.raise(level, chunk, cols); // first, so the rims are sloped ground rather than seals
         Work work = new Work();
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
         int columns = 0;
@@ -103,10 +105,10 @@ final class Carve {
             }
         }
         SpillPlan sheet = SpillPlan.of(cols);
-        if (columns == 0) { // a stream just past the chunk may still slope and dress its banks
+        if (columns == 0) { // water just past the chunk may still slope and dress its banks
             int cut = Banks.slope(level, chunk, cols, config);
             Shores.dress(level, chunk, cols, sheet);
-            return cut;
+            return shored + cut;
         }
         letForeignWaterIn(level, cols, work, m);
         for (long p : work.water) {
@@ -138,14 +140,14 @@ final class Carve {
             for (Direction d : SIDES) {
                 long n = BlockPos.offset(p, d);
                 if (!planned(cols, BlockPos.getX(n), BlockPos.getZ(n)) && open(level.getBlockState(m.set(n)))) {
-                    levee(level, m, at);
+                    levee(level, m, at, 8);
                 }
             }
         }
         fall(level, cols, work, m);
         int cut = Banks.slope(level, chunk, cols, config);
         Shores.dress(level, chunk, cols, sheet);
-        return columns + cut;
+        return columns + shored + cut;
     }
 
     private static boolean column(WorldGenLevel level, int x, int z, int lvl, int depth, int lake, byte heading,
@@ -256,17 +258,19 @@ final class Carve {
                     continue;
                 }
                 if (open(level.getBlockState(m.set(n)))) {
-                    levee(level, m, at);
+                    // A stream's levee is low; a lake's runs down to the ground, so a rim a neighbouring chunk slopes
+                    // (LakeShores) stands on solid ground rather than a hanging pillar.
+                    levee(level, m, at, work.headings.containsKey(p) ? 8 : 64);
                 }
             }
         }
     }
 
-    /** Fills an open block beside water with the local ground, and the open blocks under it down to the ground. */
-    private static void levee(WorldGenLevel level, BlockPos.MutableBlockPos m, BlockPos.MutableBlockPos at) {
+    /** Fills an open block beside water with the local ground, and up to deepest open blocks under it down to the ground. */
+    private static void levee(WorldGenLevel level, BlockPos.MutableBlockPos m, BlockPos.MutableBlockPos at, int deepest) {
         BlockState bank = bank(level, m, at);
         level.setBlock(m, bank, 2);
-        for (int y = m.getY() - 1, i = 0; i < 8 && open(level.getBlockState(at.set(m.getX(), y, m.getZ()))); y--, i++) {
+        for (int y = m.getY() - 1, i = 0; i < deepest && open(level.getBlockState(at.set(m.getX(), y, m.getZ()))); y--, i++) {
             level.setBlock(at, bank, 2);
         }
     }

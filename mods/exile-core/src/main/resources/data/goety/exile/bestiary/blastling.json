@@ -1,0 +1,12 @@
+{
+  "entity": "goety:blastling",
+  "kind": "monster",
+  "act": 8,
+  "level": 66,
+  "habitat": [
+    "goety:final_terminal"
+  ],
+  "drops": "goety:entities/blastling",
+  "lore": "exile_bestiary.account.goety.blastling",
+  "behaviour": "exile_core.bestiary.goety.blastling.behaviour"
+}

@@ -11,28 +11,28 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
  * docs/worldgen.md, "Landmarks"; a kind joins this list when it is built.
  */
 public enum LandmarkKind {
-    OBSERVATORY("observatory", LandmarkNames.Culture.STARWATCH, List.of("%s Observatory", "The Observatory at %s", "%s Starwatch"),
+    OBSERVATORY("observatory", LandmarkNames.Culture.STARWATCH, List.of("%s Observatory", "Observatory at %s", "%s Starwatch"),
             16, 14, 26, 0, ObservatoryBuilder::build),
 
     // Vanilla's structures, rebuilt (docs/worldgen.md, "Vanilla structures, rebuilt"; #157). Each replaces one
     // vanilla structure set, which this mod's data switches off.
     /** Replaces the swamp hut: a hedge alchemist's stilt house over the water, with her cauldron and her notes. */
-    HEDGE_HUT("hedge_hut", LandmarkNames.Culture.SETTLER, List.of("The Hedge House at %s", "%s Stilt House", "The Hedgewife's Hut at %s"),
+    HEDGE_HUT("hedge_hut", LandmarkNames.Culture.SETTLER, List.of("Hedge House at %s", "%s Stilt House", "Hedgewife's Hut at %s"),
             8, 12, 12, 4, HedgeHutBuilder::build),
     /** Replaces the ruined portal: an Artificer attempt to open the way below without the Foundry, which failed. */
-    FAILED_GATE("failed_gate", LandmarkNames.Culture.ARTIFICER, List.of("The Failed Gate of %s", "%s Gate", "The Broken Gate at %s"),
+    FAILED_GATE("failed_gate", LandmarkNames.Culture.ARTIFICER, List.of("Failed Gate of %s", "%s Gate", "Broken Gate at %s"),
             10, 8, 14, 0, FailedGateBuilder::build),
     /** Replaces the stronghold: an Artificer vault under a gatehouse, holding the one ring of frames that opens on the End. */
-    SEALED_GATE("sealed_gate", LandmarkNames.Culture.ARTIFICER, List.of("The Sealed Gate of %s", "%s Vault", "The Sealed Gate at %s"),
+    SEALED_GATE("sealed_gate", LandmarkNames.Culture.ARTIFICER, List.of("Sealed Gate of %s", "%s Vault", "Sealed Gate at %s"),
             14, 18, 7, 0, SealedGateBuilder::build),
     /** Replaces the pillager outpost: a Hollowed watchtower, its sigil, its tents and its captive. */
-    HOLLOWED_WATCH("hollowed_watch", LandmarkNames.Culture.HOLLOWED, List.of("%s Watch", "The Hollowed Watch at %s", "Watchtower of %s"),
+    HOLLOWED_WATCH("hollowed_watch", LandmarkNames.Culture.HOLLOWED, List.of("%s Watch", "Hollowed Watch at %s", "Watchtower of %s"),
             13, 10, 26, 0, HollowedWatchBuilder::build),
     /** Replaces the desert pyramid: an Artificer reliquary half drowned in sand, its vault sealed with a trap. */
-    RELIQUARY("reliquary", LandmarkNames.Culture.ARTIFICER, List.of("Reliquary of %s", "The Sand Reliquary at %s", "%s Tomb"),
+    RELIQUARY("reliquary", LandmarkNames.Culture.ARTIFICER, List.of("Reliquary of %s", "Sand Reliquary at %s", "%s Tomb"),
             13, 16, 14, 0, ReliquaryBuilder::build),
     /** Replaces the igloo: a trapper's lodge sunk in the snow, with a cold cellar under the floor. */
-    TRAPPER_LODGE("trapper_lodge", LandmarkNames.Culture.SETTLER, List.of("%s Lodge", "The Trapper's Lodge at %s", "%s Fur Post"),
+    TRAPPER_LODGE("trapper_lodge", LandmarkNames.Culture.SETTLER, List.of("%s Lodge", "Trapper's Lodge at %s", "%s Fur Post"),
             9, 10, 10, 0, TrapperLodgeBuilder::build),
 
     // The wayside (docs/worldgen.md, "The wayside"): small traces of people, far more common than landmarks and
@@ -57,11 +57,23 @@ public enum LandmarkKind {
 
     // The Welkin's summits (docs/welkin.md, "Summits"): sited on a great peak's top by their structure's "summit"
     // field and titled with the peak's own name from the overworld's geography.
-    /** A climbers' cairn with its flag, its register and a sign: the peak's name and height. */
-    SUMMIT_CAIRN("summit_cairn", LandmarkNames.Culture.SETTLER, List.of("%s Cairn"), 3, 8, 6, 0, SummitBuilders::cairn),
-    /** The Artificers' storm-watch on a summit broad enough to hold the Gale Orrery: its rod and the pins' footings. */
-    STORM_WATCH("storm_watch", LandmarkNames.Culture.ARTIFICER, List.of("The Storm-Watch of %s", "%s Storm-Watch"), 8, 12, 4, 0,
-            SummitBuilders::stormWatch);
+    /** A climbers' cairn, a tapering heap with its flag, its register and a sign: the peak's name and height. */
+    SUMMIT_CAIRN("summit_cairn", LandmarkNames.Culture.SETTLER, List.of("%s Cairn"), 6, 10, 9, 0, SummitBuilders::cairn),
+    /**
+     * The Artificers' storm-watch on a summit broad enough to hold the Gale Orrery: its rod on a dais, the pins'
+     * footings, a fallen armillary ring and wind-breaks.
+     */
+    STORM_WATCH("storm_watch", LandmarkNames.Culture.ARTIFICER, List.of("Storm-Watch of %s", "%s Storm-Watch"), 16, 16, 8, 0,
+            SummitBuilders::stormWatch),
+    /** A signal beacon: a campfire laid on hay in a stone basin, unlit, for a smoke seen from the peaks about. */
+    SIGNAL_BEACON("signal_beacon", LandmarkNames.Culture.SETTLER, List.of("%s Beacon"), 5, 9, 4, 0, SummitFinds::beacon),
+    /** The eagles' eyrie: a great nest, a pair of bald eagles, and their hoard under the lining. */
+    EYRIE("eyrie", LandmarkNames.Culture.SETTLER, List.of("%s Eyrie"), 5, 7, 4, 0, SummitFinds::eyrie),
+    /** An Artificer trig station: a pillar with the peak's name and height, and a log that charts the places in sight. */
+    TRIG_STATION("trig_station", LandmarkNames.Culture.ARTIFICER, List.of("%s Trig"), 3, 9, 5, 0, SummitFinds::trigStation),
+    /** A lost expedition's last camp, only up in the thin air: tents, a dead fire, snow, and the pack they left. */
+    LOST_EXPEDITION("lost_expedition", LandmarkNames.Culture.SETTLER, List.of("Last Camp on %s"), 7, 8, 4, 0,
+            SummitFinds::lostExpedition);
 
     /**
      * How a kind picks its spot and whether it is announced. wetDepth: how deep water may stand over the ground (0:

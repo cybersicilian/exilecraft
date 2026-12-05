@@ -9,6 +9,9 @@
   "resistances": [
     "ranged"
   ],
+  "prey": [
+    "minecraft:player"
+  ],
   "lore": "exile_core.bestiary.minecraft.breeze.lore",
   "behaviour": "exile_core.bestiary.minecraft.breeze.behaviour"
 }

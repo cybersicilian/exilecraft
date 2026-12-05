@@ -1,0 +1,12 @@
+{
+  "entity": "irons_spellbooks:apothecarist",
+  "kind": "townsfolk",
+  "act": 2,
+  "level": 18,
+  "habitat": [
+    "irons_spellbooks:mangrove_hut"
+  ],
+  "drops": "irons_spellbooks:entities/apothecarist",
+  "lore": "exile_bestiary.account.irons_spellbooks.apothecarist",
+  "behaviour": "exile_core.bestiary.irons_spellbooks.apothecarist.behaviour"
+}

@@ -1,7 +1,9 @@
 package com.cybersicilian.exile_wilderness.world.drainage;
 
+import com.cybersicilian.exile_wilderness.block.StreamWaterBlock;
 import com.cybersicilian.exile_wilderness.geo.drainage.Channel;
 import com.cybersicilian.exile_wilderness.geo.drainage.DrainagePlan;
+import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BiomeTags;
@@ -13,11 +15,11 @@ import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 
 /**
- * A river's current. The plan's streams need none of this: they are running water (StreamWaterBlock), which vanilla's
- * own fluid push carries downstream, a ridden boat included. A river biome's water is plain sea-level water, so what
- * floats or swims in it (items, mobs, an empty boat, a swimming player) is pushed here the way the land drains, at the
- * config's push. Fish and squid hold against it, and a lake is still. A boat someone steers moves on their own game,
- * so it is not pushed here (#1581).
+ * A river's current where its water is plain. Streams, and the top of a river biome's rivers ({@link Rivers}), need none
+ * of this: they are running water (StreamWaterBlock), which vanilla's own fluid push carries downstream, a ridden boat
+ * included (#1581). A river's deeper water, and all of it in chunks made before rivers ran, is plain, so what floats or
+ * swims in it is pushed here the way the land drains, at the config's push. Fish and squid hold against it, and a lake
+ * is still. A boat someone steers moves on their own game, so plain water does not push it.
  */
 final class Currents {
     private Currents() {
@@ -32,6 +34,9 @@ final class Currents {
         if (e instanceof Player p && (p.isSpectator() || p.getAbilities().flying)
                 || e instanceof Boat b && b.getControllingPassenger() != null) {
             return;
+        }
+        if (running(level, e.blockPosition()) || running(level, e.blockPosition().above())) {
+            return; // vanilla's own fluid push has it
         }
         Drainage.Planned planned = Drainage.now();
         if (planned == null) {
@@ -53,5 +58,9 @@ final class Currents {
         if (e instanceof ServerPlayer sp) {
             sp.hurtMarked = true; // the player's own game moves them, so tell it
         }
+    }
+
+    private static boolean running(ServerLevel level, BlockPos pos) {
+        return level.getBlockState(pos).getBlock() instanceof StreamWaterBlock;
     }
 }

@@ -1,0 +1,43 @@
+{
+  "values": {
+    "exile_tinkers:fur_chestplate": {
+      "cold": 1
+    },
+    "exile_tinkers:fur_leggings": {
+      "cold": 1
+    },
+    "exile_tinkers:bloomwrap_robes": {
+      "poison": 1
+    },
+    "exile_tinkers:bloomwrap_leggings": {
+      "poison": 1
+    },
+    "exile_tinkers:silkweave_mantle": {
+      "arcane": 1
+    },
+    "exile_tinkers:silkweave_bindings": {
+      "arcane": 1
+    },
+    "exile_tinkers:moonweave_mantle": {
+      "arcane": 1
+    },
+    "exile_tinkers:moonweave_bindings": {
+      "arcane": 1
+    },
+    "exile_tinkers:divine_chestplate": {
+      "decay": 1
+    },
+    "exile_tinkers:divine_leggings": {
+      "decay": 1
+    },
+    "exile_tinkers:moonweave_hood": {
+      "arcane": 1
+    },
+    "exile_tinkers:ghostveil": {
+      "decay": 1
+    },
+    "exile_tinkers:bogshade_boots": {
+      "poison": 1
+    }
+  }
+}

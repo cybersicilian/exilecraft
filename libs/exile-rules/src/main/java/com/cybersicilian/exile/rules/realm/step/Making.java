@@ -25,9 +25,9 @@ import java.util.Optional;
 import java.util.Set;
 
 /**
- * Step 12: heirlooms are commissioned and lost. A wealthy ruler (seat treasury at least {@code commissionTreasury})
+ * Step 13: heirlooms are commissioned and lost. A wealthy ruler (seat treasury at least {@code commissionTreasury})
  * may mark an occasion this season: a CROWN for a coronation (a duchy or kingdom raised, taken or inherited), a BLADE
- * or BANNER for a victory, a RING for a great wedding, a RELIC for a founding; at most {@code artifactsPerYear}, the
+ * or BANNER for a victory (a BLADE for a beast's slayer), a RING for a great wedding, a RELIC for a founding; at most {@code artifactsPerYear}, the
  * most salient first, each on a {@code commissionPermille} roll. The material is one of the maker's people's tags.
  * Heirlooms leave the world too: a sacked house may have one carried off (or lost in the burning), and once a year
  * each kept heirloom risks a mishap ({@code lossPermille}). Surrender in peace and a house's end are told elsewhere.
@@ -37,7 +37,7 @@ final class Making {
     }
 
     private record Candidate(Artifact.Form form, Occasion occasion, Person maker, int salience, Cause cause,
-                             LandId where) {
+                             Head at) {
     }
 
     static void run(Ctx x) {
@@ -59,23 +59,25 @@ final class Making {
             switch (e) {
                 case Usurped u when u.title().rank() != Rank.BARONY -> u.title().holder().map(ix::person)
                         .ifPresent(p -> cs.add(new Candidate(Artifact.Form.CROWN, Occasion.CORONATION, p, 70,
-                                e.cause(), e.where())));
+                                e.cause(), e.head())));
                 case Elevated el when el.created().isPresent() -> el.created().get().holder().map(ix::person)
                         .ifPresent(p -> cs.add(new Candidate(Artifact.Form.CROWN, Occasion.CORONATION, p, 65,
-                                e.cause(), e.where())));
+                                e.cause(), e.head())));
                 case HeirSucceeded h when h.houseHead() && rank(ix, h) == Rank.KINGDOM -> cs.add(new Candidate(
-                        Artifact.Form.CROWN, Occasion.CORONATION, ix.person(h.heir()), 60, e.cause(), e.where()));
+                        Artifact.Form.CROWN, Occasion.CORONATION, ix.person(h.heir()), 60, e.cause(), e.head()));
                 case PeaceMade pm when pm.winner() != Side.NONE -> {
                     HouseId w = pm.winner() == Side.ATTACKER ? house(e, 0) : house(e, 1);
                     Artifact.Form f = pm.winner() == Side.ATTACKER ? Artifact.Form.BLADE : Artifact.Form.BANNER;
                     ix.ruler(w).ifPresent(p -> cs.add(new Candidate(f, Occasion.VICTORY, p, 50, e.cause(),
-                            e.where())));
+                            e.head())));
                 }
+                case BeastSlain b -> cs.add(new Candidate(Artifact.Form.BLADE, Occasion.VICTORY, ix.person(b.hero()),
+                        55, e.cause(), e.head()));
                 case Married m when Matchmaking.rank(ix, ix.person(m.a())) >= 2 -> cs.add(new Candidate(
-                        Artifact.Form.RING, Occasion.WEDDING, ix.person(m.a()), 30, e.cause(), e.where()));
+                        Artifact.Form.RING, Occasion.WEDDING, ix.person(m.a()), 30, e.cause(), e.head()));
                 case HamletFounded f -> ix.houseOf(ix.top(ix.barony(f.land()).orElse(f.barony())))
                         .flatMap(ix::ruler).ifPresent(p -> cs.add(new Candidate(Artifact.Form.RELIC,
-                                Occasion.FOUNDING, p, 35, e.cause(), f.land())));
+                                Occasion.FOUNDING, p, 35, e.cause(), e.head())));
                 default -> { }
             }
         }
@@ -92,8 +94,10 @@ final class Making {
             String tag = cu.materials().isEmpty() ? "#c:ingots/iron"
                     : cu.materials().get(x.pick(c.maker().id().v(), c.form().ordinal(), cu.materials().size()));
             ArtifactId id = new ArtifactId(x.newId());
-            Head head = x.head(c.salience() + 10, c.where(), List.of(c.cause()), c.maker().id().v(), id.v());
-            if (c.form() == Artifact.Form.RELIC) head = shrine(x, cu, h, c.where(), head);
+            LandId where = c.at().where();
+            Head head = x.head(c.salience() + 10, where, List.of(c.cause()), c.maker().id().v(), id.v());
+            if (head.site().isEmpty()) head = head.like(c.at()); // a beast slain where nobody lives
+            if (c.form() == Artifact.Form.RELIC) head = shrine(x, cu, h, where, head);
             Artifact a = new Artifact(id, c.form(), tag, c.maker().id(), Optional.of(h), Optional.empty(), Optional.empty(),
                     List.of(new Cause(head.id(), x.turn)));
             x.emit(new ArtifactMade(head, a, c.occasion()));

@@ -5,6 +5,7 @@ import static com.cybersicilian.exile_core.inventory.InventoryLayout.*;
 import com.cybersicilian.exile_core.vanity.Vanity;
 import com.cybersicilian.exile_core.vanity.VanityContainer;
 import java.util.List;
+import java.util.stream.IntStream;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
@@ -21,19 +22,22 @@ import net.neoforged.neoforge.items.SlotItemHandler;
  * The player's inventory as the pack has it: every slot you can carry, at once (design bible: Inventory). Your own
  * 3x3 grid, armour, offhand, your own three rows and the hotbar, the worn pack's rows (up to 36 more, {@link
  * PackRows}), the accessory column ({@link AccessorySlots}), and last the vanity places and their dyes ({@link
- * Vanity#slots}, in the strip right of the panel). Slots the player doesn't have yet are still laid out
- * and the screen draws them blocked: grid cells past your ring ({@link HandGrid}), own rows not open yet ({@link
- * BodySlots}) and pack slots past the worn pack are inactive; blocked accessory places have no slot. Opened in place of
+ * Vanity#slots}, in the strip right of the panel). Slots the player doesn't have yet are inactive: grid cells past
+ * your ring ({@link HandGrid}), which the screen draws blocked, and own rows not open yet ({@link BodySlots}) and pack
+ * rows past the worn pack, which it closes up over ({@link InventoryRows}: the screen places the rows and the column);
+ * blocked accessory places have no slot. Opened in place of
  * vanilla's inventory ({@link ExileInventory#open}), unless the worn pack hosts the inventory in its own menu (a
  * Sophisticated backpack, {@code compat/pack}); vanilla's menu stays the player's own.
  */
-public final class ExileInventoryMenu extends AbstractContainerMenu implements HandGrid.Host {
+public final class ExileInventoryMenu extends AbstractContainerMenu implements HandGrid.Host, CarriedSlots {
     public static final int RESULT = 0, CRAFT = 1, ARMOR = 10, OFFHAND = 14, OWN = 15, HOTBAR = 42, PACK = 51;
     public static final int ACCESSORIES = PACK + PackRows.MAX;
 
     private final Player player;
     private final HandGrid grid;
     private final List<AccessorySlots.Place> column;
+    /** Which column place each accessory slot stands in. */
+    private final int[] places;
     /** The vanity places, then their dyes: the menu's last slots. */
     private final List<Slot> vanity;
     /** Open pack slots: computed on the server, synced to the client's screen. */
@@ -52,13 +56,17 @@ public final class ExileInventoryMenu extends AbstractContainerMenu implements H
         }
         for (int k = 0; k < BodySlots.ARMOUR_SLOTS; k++) addSlot(BodySlots.armour(inv, k, ARMOR_X, ARMOR_Y + k * SLOT));
         addSlot(BodySlots.offhand(inv, OFFHAND_X, OFFHAND_Y, () -> false));
-        for (int i = 9; i < 36; i++) addSlot(BodySlots.own(inv, i, LEFT + (i % 9) * SLOT, ownY(i)));
+        for (int i = 9; i < 36; i++) addSlot(BodySlots.own(inv, i, LEFT + (i % 9) * SLOT, InventoryRows.FULL.ownY(i)));
         for (int c = 0; c < 9; c++) addSlot(new Slot(inv, c, LEFT + c * SLOT, HOTBAR_Y));
         for (int i = 0; i < PackRows.MAX; i++) addSlot(new PackSlot(pack, i));
+        IntStream.Builder at = IntStream.builder();
         for (int n = 0; n < this.column.size(); n++) {
-            Slot slot = AccessorySlots.slot(player, this.column.get(n), columnX(n), columnY(n));
-            if (slot != null) addSlot(slot);
+            Slot slot = AccessorySlots.slot(player, this.column.get(n), InventoryRows.FULL.columnX(n), InventoryRows.FULL.columnY(n));
+            if (slot == null) continue;
+            addSlot(slot);
+            at.add(n);
         }
+        places = at.build().toArray();
         vanity = Vanity.slots(player, VANITY);
         vanity.forEach(this::addSlot);
         addDataSlot(packSize);
@@ -74,7 +82,12 @@ public final class ExileInventoryMenu extends AbstractContainerMenu implements H
     /** The accessory column, open and blocked places, top to bottom. */
     public List<AccessorySlots.Place> column() { return column; }
 
-    /** Pack slots open now (the rest of the four rows show blocked). */
+    /** Accessory slots (from {@link #ACCESSORIES}), and the column place each stands in. */
+    public int accessories() { return places.length; }
+
+    public int placeOf(int k) { return places[k]; }
+
+    /** Pack slots open now. */
     public int packSize() { return packSize.get(); }
 
     /** Your own grid's ring: the top-left {@code ring x ring} cells are yours, the rest show blocked. */
@@ -88,6 +101,9 @@ public final class ExileInventoryMenu extends AbstractContainerMenu implements H
 
     @Override
     public List<Slot> handCells() { return slots.subList(CRAFT, CRAFT + CRAFT_SIZE * CRAFT_SIZE); }
+
+    @Override
+    public List<Slot> carriedSlots() { return slots.subList(OWN, Math.min(slots.size(), ACCESSORIES)); }
 
     /** Each server tick: the worn pack's slots, your own grid's ring and its work. */
     private void measure() {
@@ -173,7 +189,7 @@ public final class ExileInventoryMenu extends AbstractContainerMenu implements H
 
     /** One of the pack's slots: usable while the worn pack has that many; a pack can't go in a pack. */
     private final class PackSlot extends SlotItemHandler {
-        PackSlot(IItemHandlerModifiable pack, int i) { super(pack, i, packX(i), packY(i)); }
+        PackSlot(IItemHandlerModifiable pack, int i) { super(pack, i, packX(i), InventoryRows.FULL.packY(i)); }
 
         @Override
         public boolean isActive() { return getSlotIndex() < packSize.get(); }

@@ -1,5 +1,8 @@
-// Exilecraft: one Gradle composite over the pack's own mods.
-// Each mod under mods/ is a standalone NeoForge 1.21.1 project (ModDevGradle 2) and can be built on its own.
+// Exilecraft: one Gradle build over the pack's own mods (#1705; Ian, 2026-12-01: "Merge the builds too").
+// Each mod under mods/ is a subproject named after its folder (:exile-core is mods/exile-core), a NeoForge 1.21.1
+// project on ModDevGradle 2, whose version the root build.gradle sets once. `cd mods/<mod> && ../../gradlew <task>`
+// still works: Gradle finds this file and runs the task in that mod. Tide, Oritech and the portals spike keep their
+// own builds (other toolchains, or throwaway).
 pluginManagement {
     repositories {
         gradlePluginPortal()
@@ -12,22 +15,32 @@ plugins {
 
 rootProject.name = 'exilecraft'
 
-includeBuild 'mods/exile-core'
-includeBuild 'mods/exile-tinkers'
-includeBuild 'mods/exile-commons'
-includeBuild 'mods/exile-frontier'
-includeBuild 'mods/exile-legends'     // the living world: Chronicle, storied items, townsfolk memories, travelers (#153)
-includeBuild 'mods/exile-wilderness'  // redwoods and wild biomes (docs/worldgen.md)
-includeBuild 'mods/exile-ramps'      // Eco-style ramps for anything with stairs, with corners
-includeBuild 'mods/exile-compat'     // compat patches between third-party mods
-includeBuild 'mods/exile-lens'      // dev only: camera tours for judging world generation
-includeBuild 'mods/exile-scp'       // Exile: SCP, anomalous specimens from the echo worlds (docs/exile-scp.md)
-includeBuild 'mods/exile-command'   // the Command Post: a tactical view to direct townspeople (docs/invasions-and-command.md)
-includeBuild 'mods/terramity'       // Terramity (Aurukel), a trimmed port with permission (#668)
-includeBuild 'mods/clay-soldiers'  // Clay Soldiers Reborn (MIT), ported to NeoForge 1.21.1; summoners' warband
-includeBuild 'mods/monster-expansion' // Monster Expansion (Saksolm, ARR), a private NeoForge 1.21.1 port for this pack only: large monsters and hunts (#1469)
-includeBuild 'mods/celestisynth'   // Celestisynth (MIT through 1.3.4), ported to NeoForge 1.21.1; celestial weapons (#1453)
-includeBuild 'mods/fast-server-pings'  // FastServerPings (MIT), ported to NeoForge 1.21.1; client-only server-list pings (#1467)
-includeBuild 'mods/exile-genomics'  // Exile Genomics: the one genome for everything you breed, crops first (#54)
-includeBuild 'mods/manifold'       // Manifold, the factory simulation engine (Satiscraftory's engine, MIT), ported to 1.21.1 (#1140)
-includeBuild 'mods/satiscraftory'  // Satiscraftory, factory content on Manifold (GPLv3), ported to 1.21.1 (#1141)
+def mod = { String dir ->
+    include(dir)
+    project(":${dir}").projectDir = file("mods/${dir}")
+}
+
+mod('exile-core')
+mod('exile-tinkers')
+mod('exile-commons')
+mod('exile-frontier')
+mod('exile-legends')      // the living world: Chronicle, storied items, townsfolk memories, travelers (#153)
+mod('exile-wilderness')   // redwoods and wild biomes (docs/worldgen.md)
+mod('exile-ramps')        // Eco-style ramps for anything with stairs, with corners
+mod('exile-compat')       // compat patches between third-party mods
+mod('exile-lens')         // dev only: camera tours for judging world generation
+mod('exile-scp')          // Exile: SCP, anomalous specimens from the echo worlds (docs/exile-scp.md)
+mod('exile-command')      // the Command Post: a tactical view to direct townspeople (docs/invasions-and-command.md)
+mod('terramity')          // Terramity (Aurukel), a trimmed port with permission (#668)
+mod('clay-soldiers')      // Clay Soldiers Reborn (MIT), ported to NeoForge 1.21.1; summoners' warband
+mod('monster-expansion')  // Monster Expansion (Saksolm, ARR), a private NeoForge 1.21.1 port for this pack only: large monsters and hunts (#1469)
+mod('celestisynth')       // Celestisynth (MIT through 1.3.4), ported to NeoForge 1.21.1; celestial weapons (#1453)
+mod('fast-server-pings')  // FastServerPings (MIT), ported to NeoForge 1.21.1; client-only server-list pings (#1467)
+mod('exile-genomics')     // Exile Genomics: the one genome for everything you breed, crops first (#54)
+mod('manifold')           // Manifold, the factory simulation engine (Satiscraftory's engine, MIT), ported to 1.21.1 (#1140)
+mod('satiscraftory')      // Satiscraftory, factory content on Manifold (GPLv3), ported to 1.21.1 (#1141)
+
+// The pack's pure game rules, plain Java with JUnit (`./gradlew :exile-rules:test`). Exile Core compiles these sources
+// into its own jar; Legends and Wilderness test against them.
+include('exile-rules')
+project(':exile-rules').projectDir = file('libs/exile-rules')

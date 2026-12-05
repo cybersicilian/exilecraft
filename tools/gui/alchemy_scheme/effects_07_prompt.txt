@@ -1,0 +1,24 @@
+Use your built-in image generation tool (image_gen) once to make ONE square 1024x1024 PNG, then copy the generated file to ./effects_07.png in the current directory and stop. Do not write code to draw it.
+
+The image: a sprite sheet of Minecraft-style pixel-art SYMBOLS for an alchemist's brews, as if each were a 12x12 pixel icon drawn by Mojang and enlarged with hard square pixels. Flat pure magenta #FF00FF background everywhere, no grid lines, no labels, no letters, no numbers, no text, no frames, no circles or badges behind them, no drop shadows. 5 columns by 4 rows, every symbol centred in its own equal cell and filling about 70% of it, none touching a neighbour. Each symbol is one bold, simple, readable object with a strong silhouette that reads at 12 pixels, a one-pixel dark outline in the darkest shade of its own colour (never pure black), light from the top left, 3 or 4 clear shades per colour, at most three colours, one bright accent. No gradients, no dithering, no noise, no blur. No magenta or pink in any symbol (use rose or coral red for anything pink).
+Symbols, left to right, top to bottom:
+1 two purple arrows, one pointing up and one pointing down;
+2 a short rope with a knot at each end;
+3 a leather quiver full of white-fletched arrows;
+4 a bright yellow glowing ring with sparkles;
+5 three brown paw prints in a line;
+6 a pink heart with a white curved arrow around it;
+7 a red drop and a blue drop side by side;
+8 an empty grey hooded cloak;
+9 a lit white candle;
+10 a strong flexed arm;
+11 a blue glowing magic circle;
+12 a glass bottle with a small storm cloud inside;
+13 a white cobweb;
+14 a wooden crate with iron corners;
+15 a plump piglet, side view;
+16 a flowing blue stream curling into a spiral;
+17 a purple-brown iodine crystal beside a small green glowing pebble;
+18 a young sapling with two bright green leaves;
+19 a huge round-crowned tree with a thick trunk;
+20 a cracked dry clod of grey-brown soil;

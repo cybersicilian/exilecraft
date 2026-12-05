@@ -1,0 +1,12 @@
+{
+  "entity": "neovitae:daemonium_fervidis",
+  "kind": "monster",
+  "act": 7,
+  "level": 58,
+  "habitat": [
+    "neovitae:dungeon"
+  ],
+  "drops": "neovitae:entities/daemonium_fervidis",
+  "lore": "exile_bestiary.account.neovitae.daemonium_fervidis",
+  "behaviour": "exile_core.bestiary.neovitae.daemonium_fervidis.behaviour"
+}

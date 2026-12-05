@@ -1,0 +1,212 @@
+{
+  "values": [
+    {
+      "id": "alloyed:bronze_sheet",
+      "required": false
+    },
+    {
+      "id": "alloyed:steel_sheet",
+      "required": false
+    },
+    {
+      "id": "create:andesite_alloy",
+      "required": false
+    },
+    {
+      "id": "create:brass_hand",
+      "required": false
+    },
+    {
+      "id": "create:brass_sheet",
+      "required": false
+    },
+    {
+      "id": "create:copper_sheet",
+      "required": false
+    },
+    {
+      "id": "create:electron_tube",
+      "required": false
+    },
+    {
+      "id": "create:golden_sheet",
+      "required": false
+    },
+    {
+      "id": "create:iron_sheet",
+      "required": false
+    },
+    {
+      "id": "create:polished_rose_quartz",
+      "required": false
+    },
+    {
+      "id": "create:precision_mechanism",
+      "required": false
+    },
+    {
+      "id": "create:propeller",
+      "required": false
+    },
+    {
+      "id": "create:rose_quartz",
+      "required": false
+    },
+    {
+      "id": "create:sturdy_sheet",
+      "required": false
+    },
+    {
+      "id": "create:unprocessed_obsidian_sheet",
+      "required": false
+    },
+    {
+      "id": "create:whisk",
+      "required": false
+    },
+    {
+      "id": "createaddition:brass_rod",
+      "required": false
+    },
+    {
+      "id": "createaddition:capacitor",
+      "required": false
+    },
+    {
+      "id": "createaddition:copper_rod",
+      "required": false
+    },
+    {
+      "id": "createaddition:copper_spool",
+      "required": false
+    },
+    {
+      "id": "createaddition:copper_wire",
+      "required": false
+    },
+    {
+      "id": "createaddition:electrum_rod",
+      "required": false
+    },
+    {
+      "id": "createaddition:electrum_spool",
+      "required": false
+    },
+    {
+      "id": "createaddition:electrum_wire",
+      "required": false
+    },
+    {
+      "id": "createaddition:gold_rod",
+      "required": false
+    },
+    {
+      "id": "createaddition:gold_spool",
+      "required": false
+    },
+    {
+      "id": "createaddition:gold_wire",
+      "required": false
+    },
+    {
+      "id": "createaddition:iron_rod",
+      "required": false
+    },
+    {
+      "id": "createaddition:iron_wire",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:component_electronic",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:wire_steel",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:wirecoil_copper",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:wirecoil_copper_ins",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:wirecoil_electrum",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:wirecoil_electrum_ins",
+      "required": false
+    },
+    {
+      "id": "minecraft:breeze_rod",
+      "required": false
+    },
+    {
+      "id": "petrolsparts:bevel_cogwheel",
+      "required": false
+    },
+    {
+      "id": "petrolsparts:coaxial_cogwheel",
+      "required": false
+    },
+    {
+      "id": "petrolsparts:colossal_cogwheel",
+      "required": false
+    },
+    {
+      "id": "petrolsparts:corner_shaft",
+      "required": false
+    },
+    {
+      "id": "petrolsparts:differential",
+      "required": false
+    },
+    {
+      "id": "petrolsparts:hydraulic_transmission",
+      "required": false
+    },
+    {
+      "id": "petrolsparts:large_coaxial_cogwheel",
+      "required": false
+    },
+    {
+      "id": "petrolsparts:movement",
+      "required": false
+    },
+    {
+      "id": "petrolsparts:overload_clutch",
+      "required": false
+    },
+    {
+      "id": "petrolsparts:planetary_gearset",
+      "required": false
+    },
+    {
+      "id": "petrolsparts:redstone_transmission",
+      "required": false
+    },
+    {
+      "id": "petrolsparts:shaft_half",
+      "required": false
+    },
+    {
+      "id": "tfmg:cast_iron_sheet",
+      "required": false
+    },
+    {
+      "id": "tfmg:fireproof_brick",
+      "required": false
+    },
+    {
+      "id": "tfmg:rebar",
+      "required": false
+    },
+    {
+      "id": "tfmg:rubber_sheet",
+      "required": false
+    }
+  ]
+}

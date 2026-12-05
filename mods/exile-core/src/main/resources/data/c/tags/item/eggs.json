@@ -26,11 +26,19 @@
       "required": false
     },
     {
+      "id": "exile_core:crane_egg",
+      "required": false
+    },
+    {
       "id": "exile_core:crow_egg",
       "required": false
     },
     {
       "id": "exile_core:dodo_egg",
+      "required": false
+    },
+    {
+      "id": "exile_core:finch_egg",
       "required": false
     },
     {
@@ -42,7 +50,15 @@
       "required": false
     },
     {
+      "id": "exile_core:heron_egg",
+      "required": false
+    },
+    {
       "id": "exile_core:hummingbird_egg",
+      "required": false
+    },
+    {
+      "id": "exile_core:kingfisher_egg",
       "required": false
     },
     {
@@ -67,6 +83,10 @@
     },
     {
       "id": "exile_core:quackling_egg",
+      "required": false
+    },
+    {
+      "id": "exile_core:quail_egg",
       "required": false
     },
     {
@@ -98,11 +118,23 @@
       "required": false
     },
     {
+      "id": "exile_core:thrush_egg",
+      "required": false
+    },
+    {
       "id": "exile_core:toucan_egg",
       "required": false
     },
     {
       "id": "exile_core:vulture_egg",
+      "required": false
+    },
+    {
+      "id": "exile_core:woodpecker_egg",
+      "required": false
+    },
+    {
+      "id": "exile_core:wren_egg",
       "required": false
     }
   ]

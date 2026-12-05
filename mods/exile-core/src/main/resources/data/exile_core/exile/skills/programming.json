@@ -1,8 +1,10 @@
 {
   "skill": "programming",
   "area": "odd",
+  "importance": 3,
+  "foundation": "engineering",
   "discovered": "New skill: Programming. It works on your machine.",
-  "trained_by": "a CC: Tweaked program you wrote running on a computer, turtle or pocket computer, once per program per day (the file's open; a file written while you're at that terminal is yours, and a move or copy keeps it so).",
+  "trained_by": "running programs you wrote",
   "stations": "None",
   "root": {
     "name": "Programming",
@@ -12,12 +14,9 @@
     {
       "stat": "programming.fuel_item_turtles",
       "at99": 0.3,
-      "text": "fuel per item for your turtles"
-    },
-    {
-      "stat": "programming.computers_built_boot",
-      "at99": 0.5,
-      "text": "computers you built boot faster"
+      "text": "fuel per item for your turtles",
+      "kind": "custom",
+      "pending": "#1001"
     }
   ],
   "unlocks": [
@@ -47,25 +46,25 @@
           "id": "rubber_duck",
           "name": "Rubber Duck",
           "text": "talk a program through to an Animatronic and it points at the wrong line",
-          "level": 15
+          "level": 5
         },
         {
           "id": "watchdog",
           "name": "Watchdog",
           "text": "a program of yours that crashes restarts itself once",
-          "level": 30
+          "level": 25
         },
         {
           "id": "turtle_recall",
           "name": "Turtle Recall",
           "text": "call your turtles home from wherever they are, with what they carry",
-          "level": 50
+          "level": 40
         },
         {
           "id": "puppet_show",
           "name": "Puppet Show",
           "text": "an Animatronic running your program performs, and townsfolk gather to watch and like you for it",
-          "level": 70
+          "level": 65
         },
         {
           "id": "remote_hands",

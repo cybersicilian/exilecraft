@@ -10,7 +10,7 @@
     },
     "restless": {
       "weights": { "home": -0.1, "community": 0.06, "work": 0.04 },
-      "room": "tavern", "black_mood": "quarrel", "warmth": 0.1, "clashes": ["homesick"]
+      "room": "tavern", "black_mood": "walk_out", "warmth": 0.1, "clashes": ["homesick"]
     },
     "devout": {
       "weights": { "community": 0.08, "safety": 0.04 },
@@ -18,7 +18,7 @@
     },
     "night_owl": {
       "weights": { "safety": -0.06, "community": 0.06 },
-      "room": "tavern", "material": "minecraft:candles", "black_mood": "quarrel", "warmth": 0.1, "clashes": []
+      "room": "tavern", "material": "minecraft:candles", "black_mood": "drink", "warmth": 0.1, "clashes": []
     },
     "gourmand": {
       "weights": { "food": 0.15, "work": -0.05 },
@@ -30,7 +30,7 @@
     },
     "solitary": {
       "weights": { "community": -0.1, "home": 0.08 },
-      "room": "study", "material": "minecraft:wool", "black_mood": "sulk", "warmth": -0.6, "clashes": []
+      "room": "study", "material": "minecraft:wool", "black_mood": "walk_out", "warmth": -0.6, "clashes": []
     },
     "tinkerer": {
       "weights": { "work": 0.12, "community": -0.04 },
@@ -43,6 +43,10 @@
     "watchful": {
       "weights": { "safety": 0.14, "food": -0.04 },
       "room": "guardhouse", "material": "c:ingots/iron", "black_mood": "refuse", "warmth": -0.1, "clashes": ["night_owl"]
+    },
+    "hot_tempered": {
+      "weights": { "community": -0.04, "work": 0.04 },
+      "black_mood": "come_to_blows", "warmth": -0.1, "clashes": ["frugal", "watchful", "homesick"]
     }
   },
   "likes": {

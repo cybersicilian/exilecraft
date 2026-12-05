@@ -1,7 +1,9 @@
 {
   "skill": "summoning",
   "area": "fight",
-  "trained_by": "Commanding constructs, whips, sentries and a warband of clay soldiers in a fight: a hostile your minion kills pays you",
+  "importance": 2,
+  "foundation": "arcana",
+  "trained_by": "fighting with constructs, whips, sentries and clay soldiers",
   "stations": "None",
   "root": {
     "name": "Summoning",
@@ -11,12 +13,14 @@
     {
       "stat": "summoning.construct_damage",
       "at99": 0.5,
-      "text": "construct damage"
+      "text": "construct damage",
+      "kind": "custom"
     },
     {
       "stat": "summoning.construct_hold",
       "at99": 0.3,
-      "text": "constructs hold together longer"
+      "text": "constructs hold together longer",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -50,25 +54,25 @@
           "id": "whistle",
           "name": "Whistle",
           "text": "send, hold or recall your constructs",
-          "level": 15
+          "level": 5
         },
         {
           "id": "formation",
           "name": "Formation",
           "text": "constructs guard a point you mark",
-          "level": 30
+          "level": 25
         },
         {
           "id": "baton_mark",
           "name": "Baton Mark",
           "text": "a whip's tag turns every construct on one target",
-          "level": 50
+          "level": 40
         },
         {
           "id": "swap",
           "name": "Swap",
           "text": "trade places with one of your constructs",
-          "level": 70
+          "level": 65
         },
         {
           "id": "orchestra",
@@ -86,25 +90,25 @@
           "id": "rewind",
           "name": "Rewind",
           "text": "a broken construct rewinds into your hand instead of being lost",
-          "level": 15
+          "level": 5
         },
         {
           "id": "custom_chassis",
           "name": "Custom Chassis",
           "text": "choose a construct's head (scout, brawler or carrier)",
-          "level": 30
+          "level": 25
         },
         {
           "id": "spotter",
           "name": "Spotter",
           "text": "constructs pin the foes they see on your map",
-          "level": 50
+          "level": 40
         },
         {
           "id": "salvage",
           "name": "Salvage",
           "text": "constructs gather loot after a fight",
-          "level": 70
+          "level": 65
         },
         {
           "id": "familiar",
@@ -122,25 +126,25 @@
           "id": "pack_up",
           "name": "Pack Up",
           "text": "pick a placed sentry up whole, deck and all",
-          "level": 15
+          "level": 5
         },
         {
           "id": "tripline",
           "name": "Tripline",
           "text": "wire a sentry to a tripwire so it fires only when the wire is crossed",
-          "level": 30
+          "level": 25
         },
         {
           "id": "relay",
           "name": "Relay",
           "text": "two sentries in sight of each other share targets",
-          "level": 50
+          "level": 40
         },
         {
           "id": "carried_post",
           "name": "Carried Post",
           "text": "mount a sentry on a construct, which carries it",
-          "level": 70
+          "level": 65
         },
         {
           "id": "standing_guard",

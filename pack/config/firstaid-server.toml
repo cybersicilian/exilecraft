@@ -15,3 +15,10 @@
 ["Command Settings"]
 	# Exile Core applies the injury penalties.
 	injuryDebuffMode = "OFF"
+	# The adrenaline display (pale screen edge and wash, swaying view, muffled sound) at 30% of full strength; as shipped
+	# it is 75% (Ian, 2 Dec 2026: "intense"). What adrenaline does is untouched. Mild mode shows 1.25 x this figure.
+	# Exile Core's Bravery skill takes it down further, player by player (skills/Bravery).
+	lowSuppressionEnabled = true
+	lowSuppressionMultiplier = 0.24
+	# No list of admin commands in chat when an operator joins; /firstaid still runs every one (Ian, 2 Dec 2026).
+	commandTipsEnabled = false

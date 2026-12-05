@@ -24,13 +24,13 @@
     "act": 0
   },
   "supplementaries:flower_box": {
-    "category": "decor",
+    "category": "plant",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "supplementaries:planter": {
-    "category": "decor",
+    "category": "plant",
     "value": 1,
     "room": "any",
     "act": 0
@@ -204,97 +204,97 @@
     "act": 4
   },
   "supplementaries:bunting_black": {
-    "category": "decor",
+    "category": "banner",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "supplementaries:bunting_blue": {
-    "category": "decor",
+    "category": "banner",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "supplementaries:bunting_brown": {
-    "category": "decor",
+    "category": "banner",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "supplementaries:bunting_cyan": {
-    "category": "decor",
+    "category": "banner",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "supplementaries:bunting_gray": {
-    "category": "decor",
+    "category": "banner",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "supplementaries:bunting_green": {
-    "category": "decor",
+    "category": "banner",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "supplementaries:bunting_light_blue": {
-    "category": "decor",
+    "category": "banner",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "supplementaries:bunting_light_gray": {
-    "category": "decor",
+    "category": "banner",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "supplementaries:bunting_lime": {
-    "category": "decor",
+    "category": "banner",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "supplementaries:bunting_magenta": {
-    "category": "decor",
+    "category": "banner",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "supplementaries:bunting_orange": {
-    "category": "decor",
+    "category": "banner",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "supplementaries:bunting_pink": {
-    "category": "decor",
+    "category": "banner",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "supplementaries:bunting_purple": {
-    "category": "decor",
+    "category": "banner",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "supplementaries:bunting_red": {
-    "category": "decor",
+    "category": "banner",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "supplementaries:bunting_white": {
-    "category": "decor",
+    "category": "banner",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "supplementaries:bunting_yellow": {
-    "category": "decor",
+    "category": "banner",
     "value": 1,
     "room": "any",
     "act": 0
@@ -324,97 +324,97 @@
     "act": 0
   },
   "supplementaries:flag_black": {
-    "category": "decor",
+    "category": "banner",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "supplementaries:flag_blue": {
-    "category": "decor",
+    "category": "banner",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "supplementaries:flag_brown": {
-    "category": "decor",
+    "category": "banner",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "supplementaries:flag_cyan": {
-    "category": "decor",
+    "category": "banner",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "supplementaries:flag_gray": {
-    "category": "decor",
+    "category": "banner",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "supplementaries:flag_green": {
-    "category": "decor",
+    "category": "banner",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "supplementaries:flag_light_blue": {
-    "category": "decor",
+    "category": "banner",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "supplementaries:flag_light_gray": {
-    "category": "decor",
+    "category": "banner",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "supplementaries:flag_lime": {
-    "category": "decor",
+    "category": "banner",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "supplementaries:flag_magenta": {
-    "category": "decor",
+    "category": "banner",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "supplementaries:flag_orange": {
-    "category": "decor",
+    "category": "banner",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "supplementaries:flag_pink": {
-    "category": "decor",
+    "category": "banner",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "supplementaries:flag_purple": {
-    "category": "decor",
+    "category": "banner",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "supplementaries:flag_red": {
-    "category": "decor",
+    "category": "banner",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "supplementaries:flag_white": {
-    "category": "decor",
+    "category": "banner",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "supplementaries:flag_yellow": {
-    "category": "decor",
+    "category": "banner",
     "value": 1,
     "room": "any",
     "act": 0

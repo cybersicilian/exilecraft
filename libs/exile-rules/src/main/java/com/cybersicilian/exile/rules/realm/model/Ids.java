@@ -42,6 +42,16 @@ public final class Ids {
         @Override public int compareTo(SiteId o) { return Integer.compare(v, o.v); }
     }
 
+    /** A beast the history knows ({@link Beast}): it wakes at a lair, raids the towns in reach, and is slain or lives on. */
+    public record BeastId(int v) implements Id, Comparable<BeastId> {
+        @Override public int compareTo(BeastId o) { return Integer.compare(v, o.v); }
+    }
+
+    /** A figure's secret design on another house ({@link Plot}): murder or theft, found or struck. */
+    public record PlotId(int v) implements Id, Comparable<PlotId> {
+        @Override public int compareTo(PlotId o) { return Integer.compare(v, o.v); }
+    }
+
     /** A world region (Wilderness {@code Region}); {@link #NONE} for events that happen nowhere in particular. */
     public record LandId(int v) implements Id, Comparable<LandId> {
         public static final LandId NONE = new LandId(-1);

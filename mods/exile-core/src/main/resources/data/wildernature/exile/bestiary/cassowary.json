@@ -1,0 +1,12 @@
+{
+  "entity": "wildernature:cassowary",
+  "kind": "creature",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#minecraft:is_savanna"
+  ],
+  "drops": "wildernature:entities/cassowary",
+  "lore": "exile_bestiary.account.wildernature.cassowary",
+  "behaviour": "exile_core.bestiary.wildernature.cassowary.behaviour"
+}

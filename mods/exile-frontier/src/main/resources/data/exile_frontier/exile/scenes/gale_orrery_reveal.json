@@ -1,0 +1,30 @@
+{
+  "_doc": "R reveal of the Gale Orrery (docs/score-and-scenes.md, R), on B08's clock: a waltz, 150 bpm in 3/4, 24 beats (8 bars). Anchored at the Orrery, z toward the players it turned to face. Its summon clip runs the same 24 beats: dead and sunk for two bars; lightning wakes it on bar 3's downbeat (the signature sound); the eight ring pieces snap out one a beat (beats 7 to 14) and its name comes up on bar 4; the vane finds north on bar 6; it rises, leans back on beat 21 and looses its first gust on beat 23; a hard cut back on beat 24, where the fight starts.",
+  "clock": "beats", "bpm": 150,
+  "length": 24,
+  "letterbox": {"in": 1.5, "out": 0.5, "style": "intro"},
+  "seen": 8,
+  "track": [
+    {"t": 0,  "pos": [3, 0.2, 17],   "look": [0, 1.5, 0]},
+    {"t": 6,  "pos": [-5, 0.8, 11],  "look": [0, 2.2, 0]},
+    {"t": 12, "pos": [-7, 2.5, 6.5], "look": [0, 2.6, 0], "fov": 0.95},
+    {"t": 18, "pos": [-1.5, 0.6, 8], "look": [0, 3.2, 0], "fov": 0.9},
+    {"t": 23, "pos": [-1.2, 0.6, 7.2], "look": [0, 3.0, 0], "fov": 0.86},
+    {"t": 24, "eye": true, "cut": true}
+  ],
+  "cues": [
+    {"t": 6, "sound": "minecraft:entity.lightning_bolt.thunder", "at": "anchor", "source": "weather", "volume": 0.9, "pitch": 0.9},
+    {"t": 6, "sound": "minecraft:entity.lightning_bolt.impact", "at": "anchor", "source": "weather", "volume": 1.0, "pitch": 1.0},
+    {"t": 7,  "sound": "minecraft:block.anvil.place", "at": "anchor", "source": "hostile", "volume": 0.5, "pitch": 1.30},
+    {"t": 8,  "sound": "minecraft:block.anvil.place", "at": "anchor", "source": "hostile", "volume": 0.5, "pitch": 1.38},
+    {"t": 9,  "card": "entity.exile_frontier.gale_orrery", "under": "entity.exile_frontier.gale_orrery.epithet", "length": 15},
+    {"t": 9,  "sound": "minecraft:block.anvil.place", "at": "anchor", "source": "hostile", "volume": 0.5, "pitch": 1.46},
+    {"t": 10, "sound": "minecraft:block.anvil.place", "at": "anchor", "source": "hostile", "volume": 0.5, "pitch": 1.54},
+    {"t": 11, "sound": "minecraft:block.anvil.place", "at": "anchor", "source": "hostile", "volume": 0.5, "pitch": 1.62},
+    {"t": 12, "sound": "minecraft:block.anvil.place", "at": "anchor", "source": "hostile", "volume": 0.5, "pitch": 1.70},
+    {"t": 13, "sound": "minecraft:block.anvil.place", "at": "anchor", "source": "hostile", "volume": 0.5, "pitch": 1.78},
+    {"t": 14, "sound": "minecraft:block.anvil.place", "at": "anchor", "source": "hostile", "volume": 0.5, "pitch": 1.86},
+    {"t": 21, "sound": "minecraft:entity.breeze.inhale", "at": "anchor", "source": "hostile", "volume": 1.4, "pitch": 0.5},
+    {"t": 23, "sound": "minecraft:entity.breeze.wind_burst", "at": "anchor", "source": "hostile", "volume": 1.6, "pitch": 0.5}
+  ]
+}

@@ -1,7 +1,8 @@
 {
   "skill": "sentinel",
   "area": "fight",
-  "trained_by": "Taking hits in armour, blocking, and holding a foe's attention",
+  "importance": 1,
+  "trained_by": "taking hits in armour, blocking, and holding a foe's attention",
   "stations": "None",
   "root": {
     "name": "Sentinel",
@@ -11,12 +12,14 @@
     {
       "stat": "sentinel.armor_efficiency",
       "at99": 0.3,
-      "text": "armour efficiency"
+      "text": "less harm through your armour",
+      "kind": "custom"
     },
     {
       "stat": "sentinel.block",
       "at99": 0.3,
-      "text": "block strength"
+      "text": "block strength",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -39,6 +42,18 @@
       "name": "Shieldwall",
       "nodes": [
         {
+          "id": "shield_rest",
+          "name": "Shield Rest",
+          "text": "lean on your raised shield and your stamina comes back while you block",
+          "level": 5
+        },
+        {
+          "id": "lock_shields",
+          "name": "Lock Shields",
+          "text": "block beside an ally who blocks and neither of you can be struck from the side",
+          "level": 10
+        },
+        {
           "id": "shield_up",
           "name": "Shield Up",
           "text": "raise a shield mid-roll",
@@ -48,19 +63,19 @@
           "id": "bash",
           "name": "Bash",
           "text": "a shield shove",
-          "level": 30
+          "level": 25
         },
         {
           "id": "bulwark_stance",
           "name": "Bulwark Stance",
           "text": "a stance that blocks arrows from every side",
-          "level": 50
+          "level": 40
         },
         {
           "id": "rebuff",
           "name": "Rebuff",
           "text": "blocking a heavy hit staggers the attacker",
-          "level": 70
+          "level": 65
         },
         {
           "id": "aegis",
@@ -75,6 +90,18 @@
       "name": "Plate",
       "nodes": [
         {
+          "id": "glancing_blow",
+          "name": "Glancing Blow",
+          "text": "arrows that hit your plate at a slant glance off",
+          "level": 5
+        },
+        {
+          "id": "dead_weight",
+          "name": "Dead Weight",
+          "text": "in heavy armour no creature can grab, lift or carry you off",
+          "level": 10
+        },
+        {
           "id": "heavy_frame",
           "name": "Heavy Frame",
           "text": "heavy armour doesn't stop you sprinting",
@@ -84,19 +111,19 @@
           "id": "anchor",
           "name": "Anchor",
           "text": "no knockback while you stand still or swing",
-          "level": 30
+          "level": 25
         },
         {
           "id": "field_maintenance",
           "name": "Field Maintenance",
           "text": "tighten straps to restore broken armour once a fight",
-          "level": 50
+          "level": 40
         },
         {
           "id": "iron_grip",
           "name": "Iron Grip",
           "text": "wield a two-handed hammer in one hand, so a shield goes with it",
-          "level": 70
+          "level": 65
         },
         {
           "id": "iron_will",
@@ -111,6 +138,18 @@
       "name": "Vanguard",
       "nodes": [
         {
+          "id": "eyes_behind",
+          "name": "Eyes Behind",
+          "text": "a foe creeping up behind an ally within 8 blocks shows to you through walls",
+          "level": 5
+        },
+        {
+          "id": "drag_to_safety",
+          "name": "Drag to Safety",
+          "text": "grab an ally under a quarter health and drag them along as you walk",
+          "level": 10
+        },
+        {
           "id": "cover",
           "name": "Cover",
           "text": "block for an ally beside you",
@@ -120,19 +159,19 @@
           "id": "interpose",
           "name": "Interpose",
           "text": "dash to an ally within four blocks and take the hit meant for them",
-          "level": 30
+          "level": 25
         },
         {
           "id": "war_cry",
           "name": "War Cry",
           "text": "a shout that turns every foe within eight blocks onto you, once a fight",
-          "level": 50
+          "level": 40
         },
         {
           "id": "hold_fast",
           "name": "Hold Fast",
           "text": "while you block, allies within three blocks can't be knocked down or back",
-          "level": 70
+          "level": 65
         },
         {
           "id": "thin_line",

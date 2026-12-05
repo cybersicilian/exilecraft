@@ -1,0 +1,24 @@
+{
+  "_doc": "The order's library under the Wake Hall: desks, book piles, ink, instruments, brass and candle light (#1198, #602).",
+  "vars": {"wood": "dark_oak"},
+  "roles": {
+    "banner_wall": ["supplementaries:blackboard", {"block": "dustydecorations:treasure_map", "state": {"face": "wall"}}, {"block": "minecraft:air", "fallback": true}],
+    "barrel": [{"block": "minecraft:barrel", "weight": 3}, "dustydecorations:potato_barrel", "dustydecorations:salmon_barrel", "dustydecorations:empty_barrel", {"block": "minecraft:barrel", "fallback": true}],
+    "bookcase": [{"block": "minecraft:bookshelf", "weight": 5}, {"block": "minecraft:chiseled_bookshelf", "weight": 3}, "quark:dark_oak_bookshelf", "quark:spruce_bookshelf", "goety:haunted_bookshelf", "goety:crypt_bookshelf", "twilightforest:canopy_bookshelf", "aether:skyroot_bookshelf", {"block": "minecraft:bookshelf", "fallback": true}],
+    "books": [{"block": "supplementaries:book_pile", "weight": 2}, "dustydecorations:small_bookshelf", {"block": "minecraft:candle", "state": {"candles": "4", "lit": "false"}, "fallback": true}],
+    "cabinet": ["handcrafted:{wood}_cupboard", "handcrafted:{wood}_drawer", "handcrafted:{wood}_nightstand", "furniture:{wood}_cabinet", {"block": "minecraft:barrel", "fallback": true}],
+    "chain": [{"block": "minecraft:chain", "weight": 2, "state": {"axis": "y"}}, {"block": "goety:iron_dungeon_chain", "state": {"axis": "y"}}, {"block": "mcwlights:copper_chain", "state": {"axis": "y"}}, {"block": "minecraft:chain", "state": {"axis": "y"}, "fallback": true}],
+    "chair": [{"block": "handcrafted:{wood}_chair", "weight": 3}, "kaleidoscope_cookery:chair_{wood}", "interiors:brown_chair", {"block": "minecraft:{wood}_stairs", "fallback": true}],
+    "chandelier": ["mcwlights:copper_chandelier", "mcwlights:golden_chandelier", "mcwlights:iron_chandelier", {"block": "minecraft:lantern", "state": {"hanging": "true"}, "fallback": true}],
+    "desk": ["handcrafted:{wood}_desk", "handcrafted:{wood}_counter", "furniture:{wood}_desk", {"block": "minecraft:lectern", "fallback": true}],
+    "instrument": ["dustydecorations:vintage_globe", "dustydecorations:globe", {"block": "supplementaries:hourglass", "state": {"facing": "up"}}, "dustydecorations:jars", {"block": "minecraft:flower_pot", "fallback": true}],
+    "lamp_hanging": [{"block": "mcwlights:chain_lantern", "state": {"hanging": "true"}}, {"block": "mcwlights:covered_lantern", "state": {"hanging": "true"}}, {"block": "mcwlights:cross_lantern", "state": {"hanging": "true"}}, "mcwlights:copper_small_chandelier", {"block": "minecraft:lantern", "state": {"hanging": "true"}, "fallback": true}],
+    "lamp_table": ["mcwlights:iron_low_candle_holder", "mcwlights:copper_candle_holder", "mcwlights:golden_triple_candle_holder", "mcwlights:iron_double_candle_holder", {"block": "minecraft:candle", "state": {"candles": "3", "lit": "true"}, "fallback": true}],
+    "lamp_wall": [{"block": "supplementaries:sconce_wall", "state": {"lit": "true"}}, {"block": "supplementaries:copper_wall_sconce", "state": {"lit": "true"}}, "mcwlights:copper_wall_candle_holder", "mcwlights:golden_wall_candle_holder", {"block": "minecraft:wall_torch", "fallback": true}],
+    "papers": ["dustydecorations:paper_stack", "dustydecorations:scattered_papers", "dustydecorations:ink_and_quill", {"block": "minecraft:air", "fallback": true}],
+    "pot": [{"block": "minecraft:decorated_pot", "weight": 3}, "lilis_pottery:urn", "lilis_pottery:amphore", "lilis_pottery:vase", "lilis_pottery:square_pot", "handcrafted:terracotta_thick_pot", "handcrafted:terracotta_wide_pot", "handcrafted:terracotta_thin_pot", "dustydecorations:ceramic_pot", "supplementaries:urn", {"block": "minecraft:decorated_pot", "fallback": true}],
+    "shelf": [{"block": "handcrafted:{wood}_shelf", "weight": 2}, "dustydecorations:{wood}_large_shelf", "dustydecorations:cluttered_small_shelf", {"block": "minecraft:chiseled_bookshelf", "fallback": true}],
+    "statue": ["irons_spellbooks:tyros_statue", "supplementaries:statue", "goety:sculptured_statue", "lilis_pottery:lilis_statue", {"block": "minecraft:chiseled_deepslate", "fallback": true}],
+    "table": [{"block": "handcrafted:{wood}_table", "weight": 3}, "handcrafted:{wood}_side_table", {"block": "minecraft:{wood}_fence", "fallback": true}]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "skill": "navigation",
+  "area": "odd",
+  "importance": 4,
+  "discovered": "New skill: Navigation. You know roughly which way is north. Roughly.",
+  "trained_by": "travelling with a compass carried or worn",
+  "stations": "None",
+  "root": {
+    "name": "Navigation",
+    "text": "Free: names Navigation as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "navigation.distance_found_places",
+      "at99": 1.0,
+      "text": "distance at which found places show on the compass bar"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Waymarks: the compass bar shows the half-points, and the places you've found show on it as pips"
+    },
+    {
+      "level": 45,
+      "text": "Steady Card: the card stops drifting off the true heading and marks every 15 degrees"
+    },
+    {
+      "level": 70,
+      "text": "Near and Far: a found place's pip is brighter the nearer it is"
+    },
+    {
+      "level": 99,
+      "text": "Lodestone: the card holds north in every world, the Nether and below included"
+    }
+  ],
+  "branches": [
+    {
+      "id": "pilot",
+      "name": "Pilot",
+      "nodes": [
+        {
+          "id": "star_bearing",
+          "name": "Star Bearing",
+          "text": "at night under open sky, the card shows its cardinals without a compass",
+          "level": 5
+        },
+        {
+          "id": "waymark",
+          "name": "Waymark",
+          "text": "sneak and use a compass on a block to pin your own pip on the card, one at a time",
+          "level": 25
+        },
+        {
+          "id": "back_bearing",
+          "name": "Back-Bearing",
+          "text": "where you last went down shows on the card",
+          "level": 40
+        },
+        {
+          "id": "homeward",
+          "name": "Homeward",
+          "text": "your bed shows on the card wherever you are in its world",
+          "level": 65
+        },
+        {
+          "id": "lead_the_way",
+          "name": "Lead the Way",
+          "text": "party members near you read the card as well as you do",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

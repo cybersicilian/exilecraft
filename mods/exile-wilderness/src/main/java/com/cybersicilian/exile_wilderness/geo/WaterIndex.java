@@ -26,6 +26,7 @@ final class WaterIndex {
     private final Cells cells;
     private final Terrain terrain;
     private final Voices voices;
+    private final NameBook names;
     private final Geography.Config config;
     private final Executor executor;
     private final PlannedWater planned;
@@ -34,22 +35,50 @@ final class WaterIndex {
     private final Set<Long> pending = ConcurrentHashMap.newKeySet();
 
     WaterIndex(long seed, Cells cells, Terrain terrain, Voices voices, Geography.Config config, Executor executor,
-               PlannedWater planned) {
+               PlannedWater planned, NameBook names) {
         this.seed = seed;
         this.cells = cells;
         this.terrain = terrain;
         this.voices = voices;
+        this.names = names;
         this.config = config;
         this.executor = executor;
         this.planned = planned;
     }
 
+    /** Where a trace of a column's water starts: the grid point of the column's own ground that at() reads it from. */
+    record Start(int gx, int gz, Ground ground) {
+    }
+
     /** The named body of water at (x, z): the plan's, else the column's own ground decides river or still water. */
     WaterBody at(int x, int z, boolean wait) {
+        return at(x, z, wait, null);
+    }
+
+    /** As above, using what a WaterAhead has already worked out (the same answers, read sooner), when given one. */
+    WaterBody at(int x, int z, boolean wait, WaterAhead ahead) {
         WaterBody plan = planned.at(x, z);
         if (plan != null) {
             return plan;
         }
+        Start s = ahead == null ? start(x, z) : ahead.start(x, z);
+        if (s == null) {
+            return null;
+        }
+        WaterBody b = body(s.gx(), s.gz(), s.ground(), wait, ahead);
+        return b == null || b.kind() == WaterBody.Kind.SEA ? null : b;
+    }
+
+    /** Whether the plan has water at (x, z), without naming it. */
+    boolean planned(int x, int z) {
+        return planned.has(x, z);
+    }
+
+    /**
+     * Where a trace of the water at (x, z) would start, or null when the column is dry or no grid point round it shares
+     * its ground. Reads only the terrain: safe on any thread, and claims no name.
+     */
+    Start start(int x, int z) {
         Ground here = terrain.ground(x, z);
         if (!here.water()) {
             return null;
@@ -61,13 +90,24 @@ final class WaterIndex {
         for (int d = 0; d < 10; d++) {
             int ax = gx + (d == 0 ? 0 : (d - 1) % 3 - 1);
             int az = gz + (d == 0 ? 0 : (d - 1) / 3 - 1);
-            if (terrain.ground(ax * step, az * step) != here) {
-                continue;
+            if (terrain.ground(ax * step, az * step) == here) {
+                return new Start(ax, az, here);
             }
-            WaterBody b = body(ax, az, here, wait);
-            return b == null || b.kind() == WaterBody.Kind.SEA ? null : b;
         }
         return null;
+    }
+
+    /** Whether a body already indexed holds the start's grid point (so at() would find it, not trace it). */
+    boolean indexed(Start s) {
+        return indexed(Seeded.pack(s.gx(), s.gz()), tile(s.gx(), s.gz())) != null;
+    }
+
+    /** The run a trace from the start takes. Pure: reads only the terrain, claims no name. */
+    Flood.Run fill(Start s) {
+        int step = config.waterStep();
+        boolean river = s.ground() == Ground.RIVER;
+        return Flood.fill(s.gx(), s.gz(), (x, z) -> terrain.ground(x * step, z * step) == s.ground(),
+                river ? config.riverCap() : config.lakeCap());
     }
 
     /** The nearest body of the kind within radius: the plan's or a traced one, whichever is nearer. */
@@ -131,21 +171,20 @@ final class WaterIndex {
     }
 
     /** The indexed body holding grid point (gx, gz), tracing it first if need be (or starting the trace, if not waiting). */
-    private WaterBody body(int gx, int gz, Ground ground, boolean wait) {
+    private WaterBody body(int gx, int gz, Ground ground, boolean wait, WaterAhead ahead) {
         long key = Seeded.pack(gx, gz);
-        long tile = Seeded.pack(Math.floorDiv(gx, TILE), Math.floorDiv(gz, TILE));
-        for (WaterBody b : byTile.getOrDefault(tile, List.of())) {
-            if (Arrays.binarySearch(b.samples(), key) >= 0) {
-                return b;
-            }
+        long tile = tile(gx, gz);
+        WaterBody had = indexed(key, tile);
+        if (had != null) {
+            return had;
         }
         if (wait) {
-            return trace(gx, gz, ground);
+            return trace(new Start(gx, gz, ground), ahead);
         }
         if (pending.add(tile)) {
             executor.execute(() -> {
                 try {
-                    trace(gx, gz, ground);
+                    trace(new Start(gx, gz, ground), null);
                 } finally {
                     pending.remove(tile);
                 }
@@ -154,18 +193,36 @@ final class WaterIndex {
         return null;
     }
 
-    private WaterBody trace(int gx, int gz, Ground ground) {
+    private WaterBody indexed(long key, long tile) {
+        for (WaterBody b : byTile.getOrDefault(tile, List.of())) {
+            if (Arrays.binarySearch(b.samples(), key) >= 0) {
+                return b;
+            }
+        }
+        return null;
+    }
+
+    private static long tile(int gx, int gz) {
+        return Seeded.pack(Math.floorDiv(gx, TILE), Math.floorDiv(gz, TILE));
+    }
+
+    private WaterBody trace(Start s, WaterAhead ahead) {
         int step = config.waterStep();
-        boolean river = ground == Ground.RIVER;
-        Flood.Run run = Flood.fill(gx, gz, (x, z) -> terrain.ground(x * step, z * step) == ground,
-                river ? config.riverCap() : config.lakeCap());
+        boolean river = s.ground() == Ground.RIVER;
+        Flood.Run run = ahead == null ? null : ahead.run(s);
+        if (run == null) {
+            run = fill(s);
+        }
         WaterBody.Kind kind = river ? WaterBody.Kind.RIVER : run.closed() ? WaterBody.Kind.LAKE : WaterBody.Kind.SEA;
         int ix = Seeded.unpackX(run.id()) * step;
         int iz = Seeded.unpackZ(run.id()) * step;
         long h = Seeded.hash(seed, ix, iz, 0x3A7E + kind.ordinal());
         Voice voice = voices.forRing(cells.ringName(cells.ringOf(cells.cellAt(ix, iz))), h);
-        String stem = voice.word("stem", Seeded.mix(h, 1));
-        String name = kind == WaterBody.Kind.SEA ? "" : voices.name(voice, kind.id, stem, Seeded.mix(h, 2));
+        // Open sea is never named; a river or lake claims its name in the world's register.
+        NameBook.Named named = kind == WaterBody.Kind.SEA ? new NameBook.Named(voice.word("stem", Seeded.mix(h, 1)), "")
+                : names.claim("water:" + run.id() + ":" + kind.id, voices.draws(voice, kind.id, h));
+        String stem = named.stem();
+        String name = named.name();
         long mid = run.keys()[run.keys().length / 2];
         WaterBody made = new WaterBody(kind, run.id(), voice.id(), stem, name, step, run.keys(), run.closed(),
                 Seeded.unpackX(mid) * step, Seeded.unpackZ(mid) * step, run.keys().length * step / 2);

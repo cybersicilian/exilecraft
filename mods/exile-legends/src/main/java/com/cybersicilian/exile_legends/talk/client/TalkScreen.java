@@ -1,18 +1,18 @@
 package com.cybersicilian.exile_legends.talk.client;
 
+import com.cybersicilian.exile_core.ui.client.dusk.TalkBox;
 import com.cybersicilian.exile_legends.talk.TalkNet;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.neoforged.neoforge.network.PacketDistributor;
+import org.lwjgl.glfw.GLFW;
 
-/** A slip of parchment with what you could say; picking a line says it and closes the slip. */
+/** What you could say to someone, in the pack's talk box ({@link TalkBox}); picking a line says it and closes the box. */
 public final class TalkScreen extends Screen {
-    private static final int PAPER = 0xFFE8D9B0, EDGE = 0xFF6B5433, INK = 0xFF3B2A17;
-    private static final int W = 180, ROW = 22;
     private final TalkNet.Open offer;
+    private TalkBox box;
 
     private TalkScreen(TalkNet.Open offer) {
         super(Component.literal(offer.name()));
@@ -23,28 +23,36 @@ public final class TalkScreen extends Screen {
         Minecraft.getInstance().setScreen(new TalkScreen(offer));
     }
 
-    private int top() {
-        return (height - (offer.options().size() * ROW + 24)) / 2;
-    }
-
     @Override
     protected void init() {
-        int y = top() + 20;
-        for (String id : offer.options()) {
-            addRenderableWidget(Button.builder(Component.translatable("exile_legends.talk.option." + id), b -> {
-                PacketDistributor.sendToServer(new TalkNet.Choose(offer.entity(), id));
-                onClose();
-            }).bounds((width - W) / 2 + 8, y, W - 16, ROW - 2).build());
-            y += ROW;
-        }
+        box = new TalkBox(font, width, height, minecraft.level == null ? null : minecraft.level.getEntity(offer.entity()), title,
+                Component.empty(), offer.options().stream()
+                        .map(id -> new TalkBox.Answer(Component.translatable("exile_legends.talk.option." + id))).toList());
     }
 
     @Override
-    public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        int x = (width - W) / 2, y = top(), h = offer.options().size() * ROW + 24;
-        g.fill(x - 1, y - 1, x + W + 1, y + h + 1, EDGE);
-        g.fill(x, y, x + W, y + h, PAPER);
-        g.drawString(font, title, (width - font.width(title)) / 2, y + 6, INK, false);
+    public void render(GuiGraphics g, int mx, int my, float pt) {
+        box.draw(g, mx, my);
+    }
+
+    @Override
+    public void renderBackground(GuiGraphics g, int mx, int my, float pt) {} // the world stays in view, unblurred
+
+    @Override
+    public boolean mouseClicked(double mx, double my, int button) {
+        return button == 0 && say(box.at(mx, my)) || super.mouseClicked(mx, my, button);
+    }
+
+    @Override
+    public boolean keyPressed(int key, int scan, int mods) {
+        return key <= GLFW.GLFW_KEY_9 && say(key - GLFW.GLFW_KEY_1) || super.keyPressed(key, scan, mods);
+    }
+
+    private boolean say(int i) {
+        if (i < 0 || i >= offer.options().size()) return false;
+        PacketDistributor.sendToServer(new TalkNet.Choose(offer.entity(), offer.options().get(i)));
+        onClose();
+        return true;
     }
 
     @Override

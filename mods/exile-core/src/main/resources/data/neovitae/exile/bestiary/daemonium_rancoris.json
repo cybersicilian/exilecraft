@@ -1,0 +1,12 @@
+{
+  "entity": "neovitae:daemonium_rancoris",
+  "kind": "monster",
+  "act": 7,
+  "level": 58,
+  "habitat": [
+    "neovitae:dungeon"
+  ],
+  "drops": "neovitae:entities/daemonium_rancoris",
+  "lore": "exile_bestiary.account.neovitae.daemonium_rancoris",
+  "behaviour": "exile_core.bestiary.neovitae.daemonium_rancoris.behaviour"
+}

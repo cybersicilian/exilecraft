@@ -1,0 +1,13 @@
+{
+  "_comment": "Natural ground an exile_wilderness:ground_cover feature may replace (#1659): soil, sand, gravel, clay, snow and the overworld's stones, never a built block.",
+  "values": [
+    "#minecraft:dirt",
+    "#minecraft:sand",
+    "#minecraft:base_stone_overworld",
+    "minecraft:gravel",
+    "minecraft:sandstone",
+    "minecraft:red_sandstone",
+    "minecraft:clay",
+    "minecraft:snow_block"
+  ]
+}

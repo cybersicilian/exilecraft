@@ -1,8 +1,11 @@
 package com.cybersicilian.exile_wilderness.world.places;
 
+import com.cybersicilian.exile.rules.survey.SurveyRules.Layer;
+import com.cybersicilian.exile_core.survey.Survey;
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.geo.Geography;
 import com.cybersicilian.exile_wilderness.geo.Landmass;
+import com.cybersicilian.exile_wilderness.geo.Privileged;
 import com.cybersicilian.exile_wilderness.geo.Region;
 import com.cybersicilian.exile_wilderness.geo.Seeded;
 import com.cybersicilian.exile_wilderness.geo.WaterBody;
@@ -35,8 +38,9 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
  * Names on maps: an overworld map in your hand is lettered with the geography it covers (regions, seas, islands and
- * lands, peaks, rivers and lakes) and the villages and landmarks you have found on it. A name goes on only once the map has been drawn
- * where it stands, so a map is lettered as it fills in. The labels are map decorations (drawn by
+ * lands, peaks, rivers and lakes, and privileged places such as the Grove of Einhar) and the villages and landmarks
+ * you have found on it. A name goes on only once the map has been drawn where it stands, so a map is lettered as it
+ * fills in. The labels are map decorations (drawn by
  * {@code client.MapLabels}); vanilla doesn't save those, so they are put back whenever the map is held again.
  */
 public final class PlaceMaps {
@@ -143,7 +147,9 @@ public final class PlaceMaps {
             return; // still working it out; the next check letters it
         }
         List<Placed> all = new ArrayList<>(geo);
-        all.addAll(found(player, cx, cz, size));
+        if (Survey.layers(player).contains(Layer.STRUCTURES)) { // the sites wait for the sextant
+            all.addAll(found(player, cx, cz, size));
+        }
         ServerLevel level = player.serverLevel();
         for (Placed p : all) {
             if (explored(data, p.x(), p.z())) {
@@ -168,10 +174,21 @@ public final class PlaceMaps {
                 out.add(new Placed(ExileWilderness.MODID + ":peak/" + r.key().id(), Label.PEAK, p.name(), p.x(), p.z()));
             }
         }
+        // The privileged places (docs/grove-of-einhar.md) are lettered like regions, over the generated region they sit in.
+        for (Privileged p : PrivilegedPlaces.places()) {
+            if (inside(cx, cz, half, p.x(), p.z())) {
+                out.add(new Placed(ExileWilderness.MODID + ":privileged/" + p.id(), Label.REGION, p.name(), p.x(), p.z()));
+            }
+        }
         if (regions == 0) { // a map smaller than a region: name the one it's in, in its middle
-            Region r = g.regionAt(cx, cz);
-            out.add(new Placed(ExileWilderness.MODID + ":region/" + r.key().id(),
-                    r.kind().water() ? Label.SEA : Label.REGION, r.title(), cx, cz));
+            Privileged held = PrivilegedPlaces.at(cx, cz).orElse(null);
+            if (held == null) {
+                Region r = g.regionAt(cx, cz);
+                out.add(new Placed(ExileWilderness.MODID + ":region/" + r.key().id(),
+                        r.kind().water() ? Label.SEA : Label.REGION, r.title(), cx, cz));
+            } else if (!inside(cx, cz, half, held.x(), held.z())) {
+                out.add(new Placed(ExileWilderness.MODID + ":privileged/" + held.id(), Label.REGION, held.name(), cx, cz));
+            }
         }
         // Land big enough to read: a hundredth of the map's area or more, its middle on the map.
         double mapKm2 = (double) size * size / 1e6;

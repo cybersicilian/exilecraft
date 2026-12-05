@@ -1,0 +1,19 @@
+{
+  "id": "s09",
+  "title": "The Descent",
+  "suno": "https://suno.com/song/511a9086-4b98-4204-96de-a19d3ed44169",
+  "model": "v6",
+  "take": 1,
+  "date": "2026-12-02",
+  "style_sha": "659f7b0e",
+  "bpm": 84,
+  "beats_per_bar": 4,
+  "bed": false,
+  "sections": [
+    {
+      "name": "loop",
+      "start": 0.0,
+      "end": 160.0
+    }
+  ]
+}

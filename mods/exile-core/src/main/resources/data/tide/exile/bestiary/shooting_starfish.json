@@ -1,0 +1,12 @@
+{
+  "entity": "tide:shooting_starfish",
+  "kind": "critter",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#minecraft:is_deep_ocean"
+  ],
+  "drops": "tide:entities/shooting_starfish",
+  "lore": "exile_bestiary.account.tide.shooting_starfish",
+  "behaviour": "exile_core.bestiary.tide.shooting_starfish.behaviour"
+}

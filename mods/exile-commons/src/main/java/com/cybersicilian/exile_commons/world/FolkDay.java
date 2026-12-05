@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_commons.world;
 
 import com.cybersicilian.exile_commons.town.DayPlan;
+import com.cybersicilian.exile_core.house.Houses;
+import com.cybersicilian.exile_core.house.OthersBeds;
 import java.util.Optional;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -19,7 +21,8 @@ import net.minecraft.world.level.block.state.BlockState;
  * Runs a townsperson's {@link DayPlan} in the world. It never paths on its own: it moves the person's restriction
  * (anchor and radius) and the existing goals walk them there, so anything holding MOVE at a higher priority (an
  * order from a command post, fleeing) wins. Work sites and beds come from vanilla's point-of-interest index; a
- * person claims one bed and keeps it. At the market hour a shopkeeper stands in the town's Market Hall, if it has one. Guards keep the watch instead: armed all day, walking the town all night.
+ * person claims one bed and keeps it. A trade with a vehicle fetches one from the town yard first and wheels it back
+ * after ({@link TownVehicles}). At the market hour a shopkeeper stands in the town's Market Hall, if it has one; someone with a {@link TownspersonEntity#haunt} (a drinker's tavern, #1720) spends their waking hours there. Guards keep the watch instead: armed all day, walking the town all night.
  * Checked every two seconds.
  */
 final class FolkDay {
@@ -34,6 +37,8 @@ final class FolkDay {
     @Nullable private BlockPos work;
     private DayPlan.Phase phase;
     private long workFoundDay = -1;
+    /** Whether the vehicle mod's goals that freeze a mob while it draws a cart are gone (they come with joining the level). */
+    private boolean accustomed;
 
     FolkDay(TownspersonEntity person) {
         this.person = person;
@@ -41,6 +46,10 @@ final class FolkDay {
     }
 
     void tick(ServerLevel level) {
+        if (!accustomed) {
+            com.cybersicilian.exile_core.vehicle.Vehicles.accustom(person);
+            accustomed = true;
+        }
         if ((person.tickCount + offset) % CHECK_TICKS != 0 || person.home() == null) return;
         DayPlan.Phase now = DayPlan.at(level.getDayTime(), offset);
         if (now != DayPlan.Phase.SLEEP && person.isSleeping()) wake();
@@ -53,13 +62,19 @@ final class FolkDay {
             case MARKET, WAKE, EVENING -> person.home();
         };
         Optional<BlockPos> hall = watch ? Optional.empty() : hall(level, now);
+        if (!watch && now != DayPlan.Phase.SLEEP && person.haunt() != null) hall = Optional.of(person.haunt());
         if (hall.isPresent()) anchor = hall.get();
         int roam = hall.isPresent() ? MarketHalls.ROAM
                 : now == DayPlan.Phase.WORK && work == null ? DayPlan.roam(DayPlan.Phase.WAKE) : DayPlan.roam(now);
         if (watch) roam = now == DayPlan.Phase.SLEEP ? WATCH_ROAM : Math.max(roam, 8); // the night watch walks the town
+        Optional<BlockPos> errand = watch ? Optional.empty() : TownVehicles.errand(level, person, now == DayPlan.Phase.WORK);
+        if (errand.isPresent()) {
+            anchor = errand.get();
+            roam = 1;
+        }
         person.restrictTo(anchor, roam);
-        // A hall's few cells are a small target for the random walk toward the anchor: walk there outright.
-        if (hall.isPresent() && !person.isWithinRestriction() && person.getNavigation().isDone()) {
+        // A hall's few cells, or a barrow, are a small target for the random walk toward the anchor: walk there outright.
+        if ((hall.isPresent() || errand.isPresent()) && !person.isWithinRestriction() && person.getNavigation().isDone()) {
             person.getNavigation().moveTo(anchor.getX() + 0.5, anchor.getY(), anchor.getZ() + 0.5, 0.6);
         }
         holdTools(watch ? DayPlan.Phase.WORK : now);
@@ -93,12 +108,12 @@ final class FolkDay {
 
     private Optional<BlockPos> bed(ServerLevel level) {
         BlockPos bed = person.bed();
-        if (bed != null && !level.getBlockState(bed).is(BlockTags.BEDS)) {
+        if (bed != null && (!level.getBlockState(bed).is(BlockTags.BEDS) || Houses.isHomeBed(level, bed))) {
             person.setBed(null);
             bed = null;
         }
         if (bed == null) {
-            bed = level.getPoiManager().take(h -> h.is(PoiTypes.HOME), (h, p) -> true, person.home(), SEARCH).orElse(null);
+            bed = level.getPoiManager().take(h -> h.is(PoiTypes.HOME), (h, p) -> !Houses.isHomeBed(level, p), person.home(), SEARCH).orElse(null);
             if (bed != null) person.setBed(bed);
         }
         return Optional.ofNullable(bed);
@@ -111,6 +126,7 @@ final class FolkDay {
         if (!(state.getBlock() instanceof BedBlock) || state.getValue(BedBlock.OCCUPIED)) return;
         person.getNavigation().stop();
         person.startSleeping(bed);
+        OthersBeds.sleptIn(level, bed);
         person.goalSelector.disableControlFlag(Goal.Flag.MOVE);
         person.goalSelector.disableControlFlag(Goal.Flag.LOOK);
     }

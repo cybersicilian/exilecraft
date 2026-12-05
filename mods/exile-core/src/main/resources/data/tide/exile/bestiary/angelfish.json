@@ -1,0 +1,12 @@
+{
+  "entity": "tide:angelfish",
+  "kind": "critter",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#minecraft:is_ocean"
+  ],
+  "drops": "tide:entities/angelfish",
+  "lore": "exile_bestiary.account.tide.angelfish",
+  "behaviour": "exile_core.bestiary.tide.angelfish.behaviour"
+}

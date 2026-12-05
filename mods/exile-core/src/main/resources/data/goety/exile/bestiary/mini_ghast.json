@@ -1,0 +1,14 @@
+{
+  "entity": "goety:mini_ghast",
+  "kind": "creature",
+  "act": 5,
+  "level": 25,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "resistances": [
+    "fire"
+  ],
+  "lore": "exile_bestiary.account.goety.mini_ghast",
+  "behaviour": "exile_core.bestiary.goety.mini_ghast.behaviour"
+}

@@ -22,14 +22,14 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 /**
- * Exploration's {@code exploration.finds} (#1266): a chest whose loot a player opens first (a dungeon's, a ruin's, a
- * village's: any {@code chests/} table) may hold one more of one of its stackable finds, with the bonus as the chance
- * (50% at Exploration 99). Only the loot already rolled grows, so nothing a chest couldn't hold appears, and nothing
+ * Rummaging's {@code rummaging.finds} (#1266; Exploration's before the passives rework): a chest whose loot a player
+ * opens first (a dungeon's, a ruin's, a village's: any {@code chests/} table) may hold one more of one of its stackable
+ * finds, with the bonus as the chance. Only the loot already rolled grows, so nothing a chest couldn't hold appears, and nothing
  * unstackable (gear, a map, a book) is ever copied. Read once when the loot is rolled, never per tick. Grave goods and
  * plunder ride the same roll ({@link Stores#moreFinds}, #1501).
  */
 public final class ChestFinds extends LootModifier {
-    static final String STAT = "exploration.finds";
+    static final String STAT = "rummaging.finds";
     static final MapCodec<ChestFinds> CODEC = RecordCodecBuilder.mapCodec(i -> codecStart(i).apply(i, ChestFinds::new));
     static final DeferredRegister<MapCodec<? extends IGlobalLootModifier>> LOOT_MODIFIERS =
             DeferredRegister.create(NeoForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, ExileCore.MODID);

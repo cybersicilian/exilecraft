@@ -1,0 +1,12 @@
+{
+  "entity": "goety:reprobate",
+  "kind": "monster",
+  "act": 5,
+  "level": 42,
+  "habitat": [
+    "goety:ruined_monastery"
+  ],
+  "drops": "goety:entities/reprobate",
+  "lore": "exile_bestiary.account.goety.reprobate",
+  "behaviour": "exile_core.bestiary.goety.reprobate.behaviour"
+}

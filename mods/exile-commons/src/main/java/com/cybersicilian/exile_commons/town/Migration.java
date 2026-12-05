@@ -27,6 +27,18 @@ public final class Migration {
     /** Set by Exile Legends (#901); without it every pair stands at 0. */
     public static volatile Ties ties = (a, b) -> 0;
 
+    /**
+     * Who answers for someone the clock would move on as the town's unhappiest: true, and they stay for now (Exile
+     * Legends has them say so, and walk out in their own time, #1720).
+     */
+    @FunctionalInterface
+    public interface Clock {
+        boolean answers(Settlement town, Townsperson person);
+    }
+
+    /** Set by Exile Legends; without it the clock moves anyone. */
+    public static volatile Clock clock = (town, person) -> false;
+
     /** A settlement as migration sees it: where it is and how life is there. */
     public record Place(UUID id, double x, double z, double mood, int freeBedrooms) {
     }

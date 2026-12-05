@@ -5,7 +5,7 @@
       "modid": "tconstruct"
     }
   ],
-  "parent": "exile_core:landfall/stump",
+  "parent": "exile_core:landfall/first_night",
   "display": {
     "icon": {
       "id": "tconstruct:small_blade"
@@ -25,22 +25,7 @@
     "c0": {
       "trigger": "exile_core:holding",
       "conditions": {
-        "match": "tconstruct:small_blade|tconstruct:small_axe_head|tconstruct:pick_head|tconstruct:adze_head|tconstruct:hammer_head|tconstruct:broad_axe_head|tconstruct:broad_blade",
-        "count": 1
-      }
-    },
-    "c1": {
-      "trigger": "exile_core:hint",
-      "conditions": {
-        "trigger": "place",
-        "match": "tconstruct:tinker_station",
-        "count": 1
-      }
-    },
-    "c2": {
-      "trigger": "exile_core:holding",
-      "conditions": {
-        "match": "tconstruct:dagger",
+        "match": "tconstruct:small_blade|tconstruct:dagger",
         "count": 1
       }
     },
@@ -48,7 +33,8 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_core:landfall/stump"
+          "exile_core:landfall/first_night",
+          "exile_core:landfall/hands"
         ],
         "any": false
       }
@@ -57,12 +43,6 @@
   "requirements": [
     [
       "c0"
-    ],
-    [
-      "c1"
-    ],
-    [
-      "c2"
     ],
     [
       "after"

@@ -1,5 +1,5 @@
 {
-  "parent": "exile_core:landfall/stump",
+  "parent": "exile_core:landfall/clay",
   "display": {
     "icon": {
       "id": "exile_core:mortar_and_pestle"
@@ -27,7 +27,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_core:landfall/stump"
+          "exile_core:landfall/clay"
         ],
         "any": false
       }

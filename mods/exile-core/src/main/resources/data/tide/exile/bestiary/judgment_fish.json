@@ -1,0 +1,12 @@
+{
+  "entity": "tide:judgment_fish",
+  "kind": "critter",
+  "act": 7,
+  "level": 35,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "drops": "tide:entities/judgment_fish",
+  "lore": "exile_bestiary.account.tide.judgment_fish",
+  "behaviour": "exile_core.bestiary.tide.judgment_fish.behaviour"
+}

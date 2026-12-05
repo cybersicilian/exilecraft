@@ -1,0 +1,93 @@
+# name: Hesk
+# Demo of the switches added on 2026-12-04 (#2154): dual number on nouns, pronouns and verbs; progressive and
+# perfect aspect; evidentials cued by "reportedly" and "apparently"; object complements ("left the hall empty");
+# a long place phrase fronted before the subject. Verb-final, postpositions.
+# order: SXOV
+# np: of owner det num adj N
+# adposition: post
+# case_on: phrase_end
+# verb_group: V cop mod
+# plural: -ek
+# dual: -ad
+# case.acc: -o
+# case.loc: -de
+# case.gen: -i
+# role.possessor: gen
+# role.object: acc
+# case.ess: -ra
+# role.complement: ess
+# past: -ta
+# future: -su
+# aspect.progressive: -ir
+# aspect.perfect: -an
+# evidential.reported: -mos
+# evidential.inferred: -ze
+# person.1sg: -n
+# person.2sg: -s
+# person.1pl: -mi
+# person.2pl: -ti
+# person.3pl: -ru
+# person.1du: -wa
+# person.3du: -ka
+# copula.past: hen
+# digits: nul en tu ri va pe se ko ok no
+[nouns]
+king = tor
+queen = sav
+hall = mesk
+stone = kel
+oak = durn
+[verbs]
+build = mak
+see = hul
+sleep = nen
+carry = bor
+leave = lis
+find = fel
+[adjectives]
+old = gel
+great = hav
+empty = vash
+[pronouns]
+i = na
+me = na
+we = nai
+us = nai
+you = su
+he = to
+him = to
+she = to
+her = to
+they = tai
+them = tai
+[determiners]
+both = ul
+[prepositions]
+in = @loc
+of = @gen
+[conjunctions]
+and = e
+[examples]
+The king built the hall. => Tor mesko makta.
+The kings slept. => Torek nentaru.
+Two kings built the hall. => Tu torad mesko maktaka.
+Both kings saw the stone. => Ul torad kelo hultaka.
+We two saw the king. => Naiad toro hultawa.
+You two slept. => Suad nentati.
+They two slept in the hall. => Taiad meskde nentaka.
+The king was building the hall. => Tor mesko makirta.
+The kings are building the hall. => Torek mesko makirru.
+The king will be building the hall. => Tor mesko makirsu.
+I was sleeping. => Na nenirtan.
+The king has built the hall. => Tor mesko makan.
+The king had built the hall. => Tor mesko makanta.
+The king will have built the hall. => Tor mesko makansu.
+The king reportedly built the hall. => Tor mesko maktamos.
+Apparently the queen slept in the hall. => Sav meskde nentaze.
+The two queens reportedly carried the stone. => Tu savad kelo bortakamos.
+The king left the hall empty. => Tor mesko vashra lista.
+The queen found the old hall empty. => Sav gel mesko vashra felta.
+The hall was empty. => Mesk vash hen.
+The queen of the king slept. => Tori sav nenta.
+In the great hall of the old king the queen slept. => Gel tori hav meskde sav nenta.
+In the old hall of two kings, the queen built the great oak. => Tu toradi gel meskde sav hav durno makta.

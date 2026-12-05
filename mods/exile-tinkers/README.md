@@ -4,10 +4,10 @@ The pack's gear layer (NeoForge 1.21.1, issue #6). Every tool, weapon and armor 
 Neo Tinkers' Construct build; Apotheosis adds the loot layer (rarity, affixes, gems) on top. This mod holds the seam
 between the two, the pack's own tool types and modifiers, and the Frontier hook for Foundry stone.
 
-Build from the repo root, so the composite resolves Frontier and Core: `./gradlew :exile-tinkers:build` (copies the jar to `dist/exile_tinkers.jar`). Dev server: `./gradlew :exile-tinkers:runServer`
+Build with `./gradlew :exile-tinkers:build` (copies the jar to `dist/exile_tinkers.jar`). Dev server: `./gradlew :exile-tinkers:runServer`
 (port 25583; put `eula=true` in `run/eula.txt` first). The Gradle dependencies are the pack's pinned builds
 (`gradle.properties`: Neo Tinkers' and Neo Mantle from CurseMaven, Apotheosis, Placebo, Apothic Attributes and
-Apothic Enchanting from Modrinth) plus Exile Frontier and Exile Core from the composite build.
+Apothic Enchanting from Modrinth) plus Exile Frontier and Exile Core from the root build.
 
 ## The Apotheosis bridge (`bridge/`)
 
@@ -172,8 +172,8 @@ folders; one line in `ExileTinkers` calls `Act0.register`.
   with fibre), `exile_tinkers:bark` (Tinkers' `stripping`, and `exile_tinkers:kindling`: broken, it burns as fuel),
   `exile_tinkers:rawhide` (`exile_tinkers:shrink_tight`: used wet it wears half as fast; #212).
   Cordage joins `#exile_core:cordage`, so it ties the bow drill, stakes and basket. The dagger needs no binding,
-  which keeps the first knife free of the loop. Walkthrough: `docs/act0-first-hour.md`. Placeholder textures:
-  `tools/gen_binding_textures.py`.
+  which keeps the first knife free of the loop. Walkthrough: `docs/act0-first-hour.md`. Textures:
+  `tools/textures/layered_drafts.py`.
 - **Gates**: the part builder's recipe now needs an iron ingot (Act 1); vanilla wooden and stone tool recipes are
   removed. Redwood logs count as Tinkers wood and leave redwood planks.
 - **`TinkersParts.part(ResourceLocation part, String material)`**: builds a Tinkers part of a material (used by

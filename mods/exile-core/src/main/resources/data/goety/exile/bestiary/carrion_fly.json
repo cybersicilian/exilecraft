@@ -1,0 +1,11 @@
+{
+  "entity": "goety:carrion_fly",
+  "kind": "creature",
+  "act": 6,
+  "level": 30,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "lore": "exile_bestiary.account.goety.carrion_fly",
+  "behaviour": "exile_core.bestiary.goety.carrion_fly.behaviour"
+}

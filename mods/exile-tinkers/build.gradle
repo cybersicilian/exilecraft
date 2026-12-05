@@ -1,12 +1,7 @@
 plugins {
     id 'java-library'
-    id 'net.neoforged.moddev' version '2.0.148'
+    id 'net.neoforged.moddev'
     id 'idea'
-}
-
-tasks.named('wrapper', Wrapper).configure {
-    gradleVersion = '9.2.1'
-    distributionType = Wrapper.DistributionType.BIN
 }
 
 version = mod_version
@@ -35,8 +30,8 @@ neoForge {
         client {
             client()
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
-            // Dev only: ./gradlew :exile-tinkers:runClient -PlensTour=emi runs an Exile Lens tour (mods/exile-lens/tours)
-            // in this client, which has Core, Tinkers and EMI: it makes a world, shoots each stop and quits.
+            // Dev only: ./gradlew :exile-tinkers:runClient -PlensTour=recipes runs an Exile Lens tour (mods/exile-lens/tours)
+            // in this client, which has Core, Tinkers and JEI: it makes a world, shoots each stop and quits.
             systemProperty 'exile.lens.tours', file('../exile-lens/tours').absolutePath
             systemProperty 'exile.lens.autotour', (project.findProperty('lensTour') ?: '').toString()
         }
@@ -115,16 +110,16 @@ dependencies {
     // AccessoryCategoryGameTest checks. No class here names Curios'.
     localRuntime 'maven.modrinth:vvuO3ImH:8lywiRts'
 
-    // EMI 1.1.24+1.21.1 (Modrinth fRiHVvU7, version 5sIPA1To: the file pack/mods/emi.pw.toml pins), the pack's recipe
-    // viewer. Optional: only compat/emi names its classes, and EMI finds the plugin by its @EmiEntrypoint.
-    compileOnly 'maven.modrinth:fRiHVvU7:5sIPA1To'
-    localRuntime 'maven.modrinth:fRiHVvU7:5sIPA1To'
+    // JEI 19.76.1.484 (Modrinth u6dRKJwZ, version Eynzc0hl: the file pack/mods/jei.pw.toml pins), dev runtime only: the
+    // other mods' recipes in the Ledger (Core's compat/jei).
+    localRuntime 'maven.modrinth:u6dRKJwZ:Eynzc0hl'
+    // MezzConfig 0.7.1 (7tEfOcA7, V6oWFnxW), which JEI needs at runtime.
+    localRuntime 'maven.modrinth:7tEfOcA7:V6oWFnxW'
 
     // Guns (docs/guns-and-brewing.md): Iron's Arms 'n Artifice 1.2.0 (Modrinth yOy4oSzi, version ulTMIOdu) and NTGL
     // 3.2.0 (5m2kV8xK, zd7xJnqO), the files pack/mods pins. Optional: only compat/irons and compat/ntgl name their
     // classes, behind ModList checks. -PwithGuns puts Iron's Arms with Iron's Lib 2.4.0 and Geckolib 4.9.5 on the dev
     // runtime, for the gun GameTests (they skip themselves without it).
-    // -P does not reach an included build from the root composite: ORG_GRADLE_PROJECT_withGuns=true ./gradlew ...
     compileOnly 'maven.modrinth:yOy4oSzi:ulTMIOdu'
     compileOnly 'maven.modrinth:5m2kV8xK:zd7xJnqO'
     compileOnly 'maven.modrinth:8BmcQJ2H:fTQxFFMT'
@@ -140,7 +135,7 @@ dependencies {
         // Exile Compat, as in the pack: its NTGL_CONFIG_LISTING patch is how NTGL finds each gun's config (#1072), so
         // the gun GameTests check that path. Not transitive: its MixinSquared (only for the Sable patches) comes from
         // a repository this build doesn't declare.
-        localRuntime('com.cybersicilian.exile.compat:exile_compat:0.1.0') { transitive = false }
+        localRuntime(project(':exile-compat')) { transitive = false }
     }
 
     // Immersive Armors 1.7.7+1.21.1 (Modrinth eE2Db4YU, version LSCebAiM: the file pack/mods pins). Optional: only
@@ -155,17 +150,19 @@ dependencies {
     localRuntime 'maven.modrinth:Ejfl5qDL:sY4KZ9q3'
 
     // Exile Frontier's Foundry stone breaker hook (FoundryStone.registerBreaker). Optional at runtime: only
-    // compat/FrontierCompat names its classes, behind ModList.isLoaded("exile_frontier"). Resolved from the
-    // composite build; Frontier needs Exile Core and Exile Commons at runtime.
-    compileOnly "com.cybersicilian.exile_frontier:exile_frontier:0.1.0"
-    localRuntime "com.cybersicilian.exile_frontier:exile_frontier:0.1.0"
+    // compat/FrontierCompat names its classes, behind ModList.isLoaded("exile_frontier"). A project in the
+    // root build; Frontier needs Exile Core and Exile Commons at runtime.
+    compileOnly project(':exile-frontier')
+    localRuntime project(':exile-frontier')
+    // Frontier requires Monster Expansion at run time, and its localRuntime does not carry over (#1994).
+    localRuntime project(':monster-expansion')
     // Frontier requires Exile Commons at runtime (its townsfolk), and localRuntime is not transitive. Compiled
     // against only for ToolsmithShopGameTest (#754), which reuses Commons' shop fixture; nothing in the jar names it.
-    compileOnly "com.cybersicilian.exile_commons:exile_commons:0.1.0"
-    localRuntime "com.cybersicilian.exile_commons:exile_commons:0.1.0"
-    localRuntime "com.cybersicilian.exile_core:exile_core:0.1.0"
+    compileOnly project(':exile-commons')
+    localRuntime project(':exile-commons')
+    localRuntime project(':exile-core')
     // -PwithTide (dev only): the Tide fork's jar (build mods/tide first, FORK.md) and Cloth Config 15.0.140 (Modrinth
-    // izKINKFg, as pack/mods pins), for TideRodGameTest (#349). Tide is its own Gradle build, outside the composite.
+    // izKINKFg, as pack/mods pins), for TideRodGameTest (#349). Tide is its own Gradle build, outside the root build.
     if (project.hasProperty('withTide')) {
         localRuntime files('../tide/versions/1.21.1-neoforge/build/libs/tide-neoforge-1.21.1-2.1.1.jar')
         localRuntime 'maven.modrinth:cloth-config:izKINKFg'
@@ -180,10 +177,10 @@ dependencies {
         localRuntime 'maven.modrinth:8BmcQJ2H:fTQxFFMT'
     }
     // Exile Lens (dev only), for unattended tours of this client: only with -PlensTour, never in the jar.
-    if (project.findProperty('lensTour')) localRuntime "com.cybersicilian.exile_lens:exile_lens:0.1.0"
+    if (project.findProperty('lensTour')) localRuntime project(':exile-lens')
     // Act 0 (act0/): knapping's fit rule (com.cybersicilian.exile.rules.knapping) and Smithing XP (ExileXp) come
     // from Exile Core's jar, as Frontier does (one copy of the rules in the pack).
-    compileOnly "com.cybersicilian.exile_core:exile_core:0.1.0"
+    compileOnly project(':exile-core')
 }
 
 var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {

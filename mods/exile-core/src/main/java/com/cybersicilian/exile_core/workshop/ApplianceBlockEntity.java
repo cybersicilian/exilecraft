@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.workshop;
 
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_core.work.WorkCrates;
 import com.cybersicilian.exile_core.work.Worker;
 import java.util.ArrayList;
@@ -36,6 +37,8 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
  * table (#1160), or by a hopper or funnel through {@link #output()}. Products go straight into an <i>out</i> Work
  * Crate touching the appliance or its table when there is one.
  */
+@KeepsState.Exempt("A worksite: its batch belongs to the table and room that planned it (Batch.table), and finished "
+        + "products spill when it is broken.")
 public final class ApplianceBlockEntity extends BlockEntity {
     private static final Map<String, TagKey<Item>> TOOLS = new ConcurrentHashMap<>();
 
@@ -126,7 +129,9 @@ public final class ApplianceBlockEntity extends BlockEntity {
         Batch b = be.batch;
         be.batch = null;
         be.working = ItemStack.EMPTY;
-        for (ItemStack s : b.finish(sl)) {
+        List<ItemStack> made = b.finish(sl);
+        Cue.made(sl, pos, made);   // what the batch made pops up over the appliance
+        for (ItemStack s : made) {
             ItemStack left = ItemHandlerHelper.insertItem(WorkCrates.output(sl, pos), s, false);
             if (!left.isEmpty()) left = ItemHandlerHelper.insertItem(WorkCrates.output(sl, b.table()), left, false);
             if (!left.isEmpty()) be.done.add(left);

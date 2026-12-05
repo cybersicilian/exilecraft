@@ -1,0 +1,13 @@
+{
+  "entity": "ribbits:ribbit",
+  "kind": "townsfolk",
+  "act": 1,
+  "level": 5,
+  "habitat": [
+    "minecraft:swamp",
+    "#c:is_swamp",
+    "ribbits:ribbit_village"
+  ],
+  "lore": "exile_bestiary.account.ribbits.ribbit",
+  "behaviour": "exile_core.bestiary.ribbits.ribbit.behaviour"
+}

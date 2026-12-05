@@ -19,6 +19,15 @@ EXEMPT = {
     "RampBlockEntity": "Exile Ramps has no Core dependency; its material already travels on the item through its own "
                        "data components, and the unit is where the ramp was placed",
     "FishDisplayBlockEntity": "the Tide fork (a third-party mod) has no Core dependency; the displayed fish drops",
+    # Manifold, Satiscraftory and Monster Expansion (forks and a port, #1701) have no Core dependency either.
+    "BeltBlockEntity": "Manifold: a belt segment is a piece of its lane; the items ride the lane, and demolishing it "
+                       "refunds its share of what the lane cost",
+    "GridInterfaceBlockEntity": "Manifold: its FE store belongs to the factory network (adapter.ForeignLines), not "
+                                "the block, so nothing on it travels",
+    "MultiblockFillerBlockEntity": "Manifold: a multiblock's filler only points at its controller",
+    "PowerPoleBlockEntity": "Satiscraftory: its cables are links to the poles around it, meaningless anywhere else",
+    "ResourceNodeBlockEntity": "Satiscraftory: a node is a fixture of the spot; hidden and no longer generated (#1271)",
+    "EntityMarkerBlockEntity": "Monster Expansion: an unbreakable worldgen marker that becomes its monster; hidden",
 }
 CLASS = re.compile(r"^(?:@\S+\s+)*public\s+(abstract\s+)?(?:final\s+)?class\s+(\w+)\s+extends\s+(\w+)(?:<[^>]*>)?"
                    r"(?:\s+implements\s+([^{]+))?\s*\{", re.M)

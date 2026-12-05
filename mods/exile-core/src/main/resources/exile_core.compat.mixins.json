@@ -22,6 +22,7 @@
     "ae2.ChargerFirstRunMixin",
     "celestech.ImplantTableCleanRoomMixin",
     "celestech.PipeWrenchMixin",
+    "celestech.CieloLocalSkyMixin",
     "goety.SoulEnergyMixin",
     "goety.DarkAltarSoulsMixin",
     "vitae.AnimaBodyBarMixin",
@@ -59,11 +60,24 @@
     "oritech.OritechFirstRunMixin",
     "oritech.AcceleratorFirstRunMixin",
     "oritech.OritechFirstWorkMixin",
-    "irons.PortalFrameCrossingMixin"
+    "irons.PortalFrameCrossingMixin",
+    "irons.ScrollForgeActMixin",
+    "sereneseasons.SeasonHooksMixin",
+    "sereneseasons.ModFertilityMixin",
+    "sereneseasons.RandomUpdateHandlerMixin",
+    "sereneseasons.SeasonSensorBlockMixin",
+    "dynamictrees.SereneSeasonsSeasonProviderMixin"
   ],
   "client": [
     "pack.client.StorageScreenBandMixin",
     "firstaid.client.StatusTextMixin",
+    "firstaid.client.LoginTipMixin",
+    "firstaid.client.AdrenalineDisplayMixin",
+    "firstaid.client.AdrenalineFeedbackMixin",
+    "firstaid.client.AdrenalineWashMixin",
+    "firstaid.client.PainDisplayMixin",
+    "perception.client.ShakeStrengthMixin",
+    "monsterexpansion.client.RoarShakeMixin",
     "jumpoverfences.client.FenceHopMixin",
     "irons.client.SpellWheelKitMixin",
     "sodium.BlockRendererPaintMixin",
@@ -74,7 +88,12 @@
     "sodium.TintingConsumerSodiumMixin",
     "create.ContraptionRenderPaintMixin",
     "create.VirtualRenderWorldPaintMixin",
-    "create.WrappedGetterPaintMixin"
+    "create.WrappedGetterPaintMixin",
+    "celestech.client.PlanetasMoonMixin",
+    "iris.CelestialUniformsSkyMixin",
+    "iris.ShadowMatricesSkyMixin",
+    "sereneseasons.client.SeasonColorHandlersMixin",
+    "sereneseasons.client.ModClientMixin"
   ],
   "injectors": {
     "defaultRequire": 1

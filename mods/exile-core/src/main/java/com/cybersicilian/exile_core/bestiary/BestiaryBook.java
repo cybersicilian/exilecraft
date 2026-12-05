@@ -1,15 +1,22 @@
 package com.cybersicilian.exile_core.bestiary;
 
 import com.cybersicilian.exile.rules.bestiary.BestiaryEntry;
+import com.cybersicilian.exile.rules.bestiary.Systema;
 import com.cybersicilian.exile_core.ExileCore;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
+import java.util.stream.Collectors;
 import net.neoforged.fml.ModList;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.FileToIdConverter;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -22,11 +29,13 @@ import net.minecraft.world.entity.MobCategory;
  * The Artificer's Bestiary's pages (design bible: "Combat skills, the bestiary and the map"): every
  * {@code data/<namespace>/exile/bestiary/*.json} of every mod, read through Core's one {@link BestiaryEntry} record
  * (format: {@code docs/bestiary.md}). A bad file is logged as an error and skipped; a living entity type with no
- * page is counted in one warning, so a mod that forgot a page shows up at startup.
+ * page is counted in one warning, so a mod that forgot a page shows up at startup. A form with no page of its own (a
+ * caterpillar, a summoned copy) counts for its species' page ({@link Systema#page}).
  */
 public final class BestiaryBook extends SimpleJsonResourceReloadListener {
     private static final Gson GSON = new GsonBuilder().create();
-    private static volatile Map<ResourceLocation, BestiaryEntry> entries = Map.of();
+    private static final FileToIdConverter SPECIES = FileToIdConverter.json("exile/taxonomy/species");
+    private static volatile Map<ResourceLocation, BestiaryEntry> entries = Map.of(), forms = Map.of();
 
     public static final BestiaryBook INSTANCE = new BestiaryBook();
 
@@ -60,15 +69,43 @@ public final class BestiaryBook extends SimpleJsonResourceReloadListener {
             if (loaded.put(entity, entry) != null) ExileCore.LOGGER.warn("Bestiary has two pages for {}; the later one wins", entity);
         });
         entries = Map.copyOf(loaded);
+        forms = forms(manager, loaded);
         int missing = 0;
         StringBuilder names = new StringBuilder();
         for (Map.Entry<ResourceKey<EntityType<?>>, EntityType<?>> e : BuiltInRegistries.ENTITY_TYPE.entrySet()) {
-            if (e.getValue().getCategory() == MobCategory.MISC || loaded.containsKey(e.getKey().location())) continue;
+            if (e.getValue().getCategory() == MobCategory.MISC || of(e.getKey().location()).isPresent()) continue;
             missing++;
             names.append(' ').append(e.getKey().location());
         }
-        ExileCore.LOGGER.info("Bestiary: {} pages", loaded.size());
+        ExileCore.LOGGER.info("Bestiary: {} pages, and {} forms that count for one", loaded.size(), forms.size());
         if (missing > 0) ExileCore.LOGGER.warn("Bestiary: {} living entity types have no page:{}", missing, names);
+    }
+
+    /** Every creature the Systema names that has no page of its own, by the page of its species. */
+    private static Map<ResourceLocation, BestiaryEntry> forms(ResourceManager manager, Map<ResourceLocation, BestiaryEntry> loaded) {
+        Map<String, String> files = new HashMap<>();
+        SPECIES.listMatchingResources(manager).forEach((file, resource) -> {
+            try (BufferedReader in = resource.openAsReader()) {
+                files.put(SPECIES.fileToId(file).getPath(), in.lines().collect(Collectors.joining("\n")));
+            } catch (IOException e) {
+                ExileCore.LOGGER.error("Taxonomy {} can't be read: {}", file, e.getMessage());
+            }
+        });
+        Systema systema = Systema.parse("{}", files);
+        Set<String> pages = loaded.keySet().stream().map(ResourceLocation::toString).collect(Collectors.toSet());
+        Map<ResourceLocation, BestiaryEntry> out = new HashMap<>();
+        for (String id : systema.species().keySet()) {
+            ResourceLocation entity = ResourceLocation.tryParse(id);
+            if (entity == null || loaded.containsKey(entity) || !BuiltInRegistries.ENTITY_TYPE.containsKey(entity)) continue;
+            systema.page(id, pages).ifPresent(page -> out.put(entity, loaded.get(ResourceLocation.parse(page))));
+        }
+        return Map.copyOf(out);
+    }
+
+    /** The page a creature's studies count for: its own, else its species'. */
+    public static Optional<BestiaryEntry> of(ResourceLocation entity) {
+        BestiaryEntry own = entries.get(entity);
+        return Optional.ofNullable(own != null ? own : forms.get(entity));
     }
 
     public static Optional<BestiaryEntry> get(ResourceLocation entity) { return Optional.ofNullable(entries.get(entity)); }

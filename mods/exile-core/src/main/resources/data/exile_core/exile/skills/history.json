@@ -1,0 +1,76 @@
+{
+  "skill": "history",
+  "area": "odd",
+  "importance": 3,
+  "discovered": "New skill: History. Those who fail to learn from it are the reason you have so much to read.",
+  "trained_by": "visiting the sites of past events, witnessing new ones, and reading chronicles, memorials, journals and letters",
+  "stations": "None",
+  "root": {
+    "name": "History",
+    "text": "Free: names History as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "history.reach",
+      "at99": 1.0,
+      "text": "distance you learn a place's past from",
+      "kind": "custom"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Footnote: where a major event happened, you learn it in full, not as a glimpse"
+    },
+    {
+      "level": 45,
+      "text": "Gaps in the Record: the timeline shows its blanks, years that hold events you haven't found"
+    },
+    {
+      "level": 70,
+      "text": "Deep Reading: where anything at all happened, you learn it in full"
+    },
+    {
+      "level": 99,
+      "text": "Word of the World: you learn of every major event as it happens, wherever it happens"
+    }
+  ],
+  "branches": [
+    {
+      "id": "annals",
+      "name": "Annals",
+      "nodes": [
+        {
+          "id": "ground_sense",
+          "name": "Ground Sense",
+          "text": "a place's past reaches you from twice as far off",
+          "level": 5
+        },
+        {
+          "id": "oral_history",
+          "name": "Oral History",
+          "text": "once a day, a townsperson you ask for news tells you one thing that happened round their town",
+          "level": 25
+        },
+        {
+          "id": "annalist",
+          "name": "Annalist",
+          "text": "a day's reading of the Chronicle takes in twice as many lines",
+          "level": 40
+        },
+        {
+          "id": "cold_trail",
+          "name": "Cold Trail",
+          "text": "the timeline shows how far off, and which way, what you have only glimpsed lies",
+          "level": 65
+        },
+        {
+          "id": "lecture",
+          "name": "Lecture",
+          "text": "players within 16 blocks learn what you learn. They did not ask",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

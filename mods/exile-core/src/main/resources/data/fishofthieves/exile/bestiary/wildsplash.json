@@ -1,0 +1,17 @@
+{
+  "entity": "fishofthieves:wildsplash",
+  "kind": "critter",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#minecraft:is_ocean",
+    "#minecraft:is_beach",
+    "#minecraft:is_jungle",
+    "#minecraft:has_closer_water_fog",
+    "minecraft:lush_caves",
+    "minecraft:warm_ocean"
+  ],
+  "drops": "fishofthieves:entities/wildsplash",
+  "lore": "exile_bestiary.account.fishofthieves.wildsplash",
+  "behaviour": "exile_core.bestiary.fishofthieves.wildsplash.behaviour"
+}

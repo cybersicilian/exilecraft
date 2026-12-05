@@ -1,6 +1,6 @@
 {
   "entity": "butterflies:obsidian",
-  "kind": "creature",
+  "kind": "critter",
   "act": 8,
   "habitat": [
     "minecraft:the_end"

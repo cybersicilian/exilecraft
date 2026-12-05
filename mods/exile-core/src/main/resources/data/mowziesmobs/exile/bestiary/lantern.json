@@ -1,0 +1,12 @@
+{
+  "entity": "mowziesmobs:lantern",
+  "kind": "critter",
+  "act": 1,
+  "level": 5,
+  "habitat": [
+    "minecraft:dark_forest"
+  ],
+  "drops": "mowziesmobs:entities/lantern",
+  "lore": "exile_bestiary.account.mowziesmobs.lantern",
+  "behaviour": "exile_core.bestiary.mowziesmobs.lantern.behaviour"
+}

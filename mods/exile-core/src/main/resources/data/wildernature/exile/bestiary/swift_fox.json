@@ -1,0 +1,12 @@
+{
+  "entity": "wildernature:swift_fox",
+  "kind": "creature",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "minecraft:old_growth_pine_taiga"
+  ],
+  "drops": "wildernature:entities/swift_fox",
+  "lore": "exile_bestiary.account.wildernature.swift_fox",
+  "behaviour": "exile_core.bestiary.wildernature.swift_fox.behaviour"
+}

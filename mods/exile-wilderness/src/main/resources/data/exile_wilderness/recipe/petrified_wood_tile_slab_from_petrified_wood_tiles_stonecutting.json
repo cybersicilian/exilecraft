@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "exile_wilderness:petrified_wood_tiles"
+  },
+  "result": {
+    "id": "exile_wilderness:petrified_wood_tile_slab",
+    "count": 2
+  }
+}

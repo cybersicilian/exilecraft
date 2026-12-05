@@ -1,0 +1,11 @@
+{
+  "entity": "create_confectionery:little_gingerbread_man",
+  "kind": "creature",
+  "act": 3,
+  "level": 15,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "lore": "exile_bestiary.account.create_confectionery.little_gingerbread_man",
+  "behaviour": "exile_core.bestiary.create_confectionery.little_gingerbread_man.behaviour"
+}

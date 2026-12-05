@@ -1,0 +1,13 @@
+{
+  "values": [
+    "exile_core:arrow_turret",
+    "exile_core:fire_control",
+    "exile_core:coin_turret",
+    {"id": "minetorio:gun_turret", "required": false},
+    {"id": "minetorio:laser_turret", "required": false},
+    {"id": "minetorio:flamethrower_turret", "required": false},
+    {"id": "minetorio:artillery_turret", "required": false},
+    {"id": "creategbd:basic_laser_turret", "required": false},
+    {"id": "creategbd:advanced_laser_turret", "required": false}
+  ]
+}

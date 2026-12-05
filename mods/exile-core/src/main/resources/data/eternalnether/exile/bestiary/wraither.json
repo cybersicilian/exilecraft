@@ -1,0 +1,20 @@
+{
+  "entity": "eternalnether:wraither",
+  "kind": "monster",
+  "act": 4,
+  "level": 34,
+  "habitat": [
+    "minecraft:soul_sand_valley",
+    "eternalnether:catacomb"
+  ],
+  "drops": "eternalnether:entities/wraither",
+  "weaknesses": [
+    "blunt"
+  ],
+  "resistances": [
+    "fire",
+    "piercing"
+  ],
+  "lore": "exile_bestiary.account.eternalnether.wraither",
+  "behaviour": "exile_core.bestiary.eternalnether.wraither.behaviour"
+}

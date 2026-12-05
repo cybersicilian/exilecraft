@@ -1,6 +1,6 @@
 {
   "species:birt_dwelling": {"category": "decor", "value": 1, "room": "any", "act": 0},
-  "species:potted_trooper": {"category": "decor", "value": 1, "room": "any", "act": 1},
+  "species:potted_trooper": {"category": "plant", "value": 1, "room": "any", "act": 1},
   "species:hopelight": {"category": "lamp", "value": 2, "room": "any", "act": 2},
   "species:speclight": {"category": "lamp", "value": 1, "room": "any", "act": 2},
   "species:chaindelier": {"category": "lamp", "value": 4, "room": "any", "act": 2},

@@ -99,11 +99,12 @@ sets the style, its years since falling set the decay, and how it fell sets what
 | Lair | A beast or boss takes a cave, ruin or crater | The beast's den, with its victims' gear | The beast, if it still lives, and the towns it razed nearby |
 | Vault, shrine | A house hides treasure; a people keeps a holy place | Sealed rooms in the builder's style | Artifacts placed by `ArtifactMoved` |
 | Camp | War, exile, a wanderer's death | A cold camp (the wayside's survivor camps) | Whose it was and where they were going |
-| Road, bridge | Links between towns that traded | Via Romana stretches (#1462), broken bridges | Old roads that join the live network |
+| Road, bridge | Links between towns that traded, and a realm's towns to its seat | Via Romana stretches (#1462), broken bridges | Old roads that join the live network |
 
 **Built in the rules (#1633, `libs/exile-rules` `realm`):** the site ledger is `RealmState.sites` (`model/Site`:
 id, kind, land (and the land a road runs to), free-site slot, feature, builder people, builder house, the event that
-made it, how and when it fell, and the names it has borne). Sites are made by events and folded like every other change (`SiteMade`, `SiteFell`), and every event with a
+made it, how and when it fell, and the names it has borne). Sites are made by events and folded like every other
+change (`SiteMade`, `SiteFell`), and every event with a
 place names its site (`Head.site`): by default the settlement on its land, else an order's house, else the ruin of
 the settlement. What the history makes today:
 
@@ -116,7 +117,14 @@ the settlement. What the history makes today:
   it has one; each house digs its own.
 - **Order house** for a landless order at genesis, at the best site no seat took (the Starwatch's on a peak); the
   order's people are born and die there.
-- **Ruins**: a razed town's settlement falls (`Site.How.RAZED`) and its land's later events name the ruin.
+- **Ruins**: a razed town's settlement falls (`Site.How.RAZED`) and its land's later events name the ruin. A
+  sacking people burns another people's village or hamlet it sacks, too small to be worth holding; its own people's,
+  a chartered town, a player's town and a town near players never burn (#1700). A generation (20 years) after the
+  fall, the realm that still holds the land sends settlers back, full or not, before it reaches for new land. They
+  build on no ruin within living memory (30 years, the director's) and on none a beast dens in, so a fresh ruin stays
+  a place to find; a forgotten one is a site like any other, and the realm's own is the first it goes back to.
+  `RealmSitesTest` holds featured 300-year histories on 40 lands to 2 to 10 ruins a world over seeds 1 to 16, since
+  one seed's count is chaotic; a world whose sackers win little from strangers' small places leaves few (#1730).
 - **Heirlooms** lost in a siege or a mishap lie in the site where it happened (`Artifact.lostIn`).
 - **Names with eras** (#1678): seats, hamlets, order houses and shrines are named by their builders when made; a
   town taken by another people gets their name for it (`SiteRenamed`). The ledger keeps only who named it and when;
@@ -124,7 +132,10 @@ the settlement. What the history makes today:
   places the same way. Other sites are named for their place in the text (the field at the ford).
 - **Roads and bridges** (#1678): two settlements on neighbouring lands whose towns trade (a tie of 45, kin realms or
   allies) are joined by a road over the crossing between them, a bridge where that crossing is one; a sea lane makes
-  none. These are the old roads Via Romana (#1462) joins.
+  none. A realm's settlements are joined too, as in play (#1949): each season a barony's settled lands feed its
+  seat and the baronies' seats their liege's, by the feeder tree over hops on land (`world/FeederTree`, `Geo.way`),
+  with a road or bridge at every crossing on the way and none over the sea. These are the old roads Via Romana
+  (#1462) joins.
 - **Vaults** (#1678): a house that dies out with no heir seals its heirlooms on the land it last lived on or buried
   its dead in, in a cave there if it has one.
 - **Shrines** (#1678): a founding relic is kept at its people's shrine, at the feature they want most on the land it
@@ -132,8 +143,11 @@ the settlement. What the history makes today:
 - **Camps** (#1678): a house driven from every land, which built a town, camps beside the last town it built; its
   members are born and die there, and the camp is struck (`Site.How.ABANDONED`) when it holds land again or dies out.
 
-Not yet: lairs, which need beasts in the history (#1682), and falls other than razing and abandonment. Nothing in
-game builds from the ledger until the history runs at world creation (#1421); the structures are #1677.
+- **Lairs** (#1682): a beast's waking makes its lair at the den it took (a cave, a crater, a ruin; built by no
+  people, `Beast.WILD`), and the lair is cleared (`Site.How.CLEARED`) when the beast is slain. A hamlet a beast left
+  too few to stand is ravaged to a ruin (`Site.How.RAVAGED`). See "Bosses and beasts are figures".
+
+The history runs at world creation (#1421) and its sites are saved with the world; nothing builds from them yet (#1677).
 
 The landmark roster (`docs/worldgen.md` § Landmarks) becomes a list of site kinds the history makes. A landmark is no
 longer placed at random by ring and handed a founder: the history founds it where its feature is, and the ring
@@ -154,6 +168,27 @@ the geography offers one (a cave, a crater, a caldera, a drowned ruin), and its 
 razed are ruins near its lair, the heroes who went after it lie in tombs or in its den. Rumours of it lead a player
 there. Its fight and placement rules don't change; only its past becomes real.
 
+**Built in the rules (#1682, `libs/exile-rules` `realm`):** beasts are figures in `RealmState.beasts` (schema 5,
+`model/Beast`: kind, land, lair, the season it woke, the people who named it, the houses it wronged, and who slew it).
+Their kinds are a roster in the config, as the peoples are (`people/BeastKind`: the features it dens at and whether
+it takes a ruin, its might, how far it raids, how often it wakes and raids, its slayer's epithet). Step `BEASTS`
+runs after the wars each season:
+
+- **Waking.** The land leads: a kind wakes only at a den it takes that no standing site holds and no lair ever did,
+  or a ruin on a land no town stands on; a Starfall that strikes a crater wakes a beast that dens there at once. At
+  most one beast is awake per 12 lands. The people whose land it wakes on name it (`calc.BeastNames` spells a given
+  name from the Peoples data); a beast in empty country is named by the first people it raids.
+- **Raids.** A beast falls on the nearest town in its reach: a tenth of the town dies, a hamlet left too few to stand
+  is ravaged to a ruin, a member of the house that held it may be killed (`Death.BEAST`), and that house is wronged.
+  Players' towns and towns near players are never raided here (#1694).
+- **The hunt.** Each season a wronged house may send its boldest untitled adult to the lair. The hero wins at
+  valour / (valour + might) (valour: 60, more for pride, ambition, sieges taken and beasts slain), is named for the
+  kill and may have a blade made for it; or dies in the den. A beast no hero kills lives on into the present, at its
+  lair.
+
+On seed 1 of the 40-land fixture, 300 years give 9 beasts, 129 raids, 9 slain and 18 people killed by beasts. The
+pack's own roster, live beasts at their lairs and on-screen raids are #1694.
+
 ## At world creation
 
 1. **World plan** (pure, from the seed): rings, regions on the ball, drainage, ore table, cave plan, potential
@@ -163,7 +198,14 @@ there. Its fight and placement rules don't change; only its past becomes real.
    lives by), not a random land.
 4. **History**, about 300 years at four turns a year (`History.run`), reading and writing sites each turn.
 5. **The Starfall and the Founding Record** as its last 60 years.
-6. **Freeze**: the site ledger is saved with the world. Structure placement reads it: a site's structure generates
+6. **Freeze**: the site ledger is saved with the world (`RealmData` in Exile Legends; the records stay in the simulation).
+   `RealmHistory` does 2 to 6 before the spawn is prepared: `RealmLands` reads the regions as lands, the simulation makes
+   the seasons, and events of salience 50 and up go into the Chronicle by the calendar ([spacetime.md](spacetime.md)).
+   The lands are read on a pool of low-priority `Exile-Lands-N` threads (all cores but two): the sweep's region keys
+   and each region's terrain (`RegionFeatures.prepare`, water traces filled ahead by `WaterAhead`) in parallel, then
+   features, links and the names of the biomes' rivers in the regions' order on one thread, so the survey is the same
+   as on one thread (`RealmLandsThreadsTest`). The bar counts regions read ("Reading the lands: n of m regions").
+   The peoples and the years are data: `legends/realm/peoples/*.json` and `legends/realm/ages.json`. Structure placement reads it: a site's structure generates
    when its chunk does, at the site's position, from the site's record. Text renders from it on demand.
 7. **After the Wake**, the live world turn (R4) keeps writing sites: a town burned this season is a ruin when its
    chunk next loads (realms rule 4).
@@ -190,7 +232,10 @@ the outer rings hold fewer.
 - [#1674](https://github.com/cybersicilian/exilecraft/issues/1674) Seed-time sources for ore, caves, craters and other mods' structures.
 - [#1677](https://github.com/cybersicilian/exilecraft/issues/1677) Ledger sites built as structures in game (after #1421).
 - [#1678](https://github.com/cybersicilian/exilecraft/issues/1678) Names with eras, roads and bridges, vaults, shrines and camps (done).
-- [#1682](https://github.com/cybersicilian/exilecraft/issues/1682) Beasts as figures, and their lairs.
+- [#1682](https://github.com/cybersicilian/exilecraft/issues/1682) Beasts as figures, and their lairs (done).
+- [#1680](https://github.com/cybersicilian/exilecraft/issues/1680) The director's questlines at tombs, battlefields, vaults, ruins and lairs (done; exile-ai § Places in the story).
+- [#1700](https://github.com/cybersicilian/exilecraft/issues/1700) Ruins in the history: sacked villages burn and their land is settled again (done).
+- [#1694](https://github.com/cybersicilian/exilecraft/issues/1694) Beasts in game: the pack's roster as data, live beasts at their lairs, raids near players.
 
 They feed Realms 3 ([#1421](https://github.com/cybersicilian/exilecraft/issues/1421)), which runs the history at
 world creation, and the Archive's site pages ([#1428](https://github.com/cybersicilian/exilecraft/issues/1428)).

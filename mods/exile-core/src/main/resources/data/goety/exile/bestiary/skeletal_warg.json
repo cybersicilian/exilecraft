@@ -1,0 +1,17 @@
+{
+  "entity": "goety:skeletal_warg",
+  "kind": "creature",
+  "act": 5,
+  "level": 25,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "weaknesses": [
+    "blunt"
+  ],
+  "resistances": [
+    "piercing"
+  ],
+  "lore": "exile_bestiary.account.goety.skeletal_warg",
+  "behaviour": "exile_core.bestiary.goety.skeletal_warg.behaviour"
+}

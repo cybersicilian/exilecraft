@@ -1,0 +1,263 @@
+package com.cybersicilian.exile_core.sky;
+
+import com.cybersicilian.exile.rules.sky.Sky;
+import com.cybersicilian.exile.rules.sky.SkyCalibration;
+import com.cybersicilian.exile.rules.world.Geo;
+import com.cybersicilian.exile_core.geo.GeoFrames;
+import it.unimi.dsi.fastutil.longs.Long2DoubleOpenHashMap;
+import java.util.Set;
+import java.util.concurrent.CopyOnWriteArraySet;
+import java.util.function.Supplier;
+import java.util.function.ToDoubleFunction;
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.dimension.BuiltinDimensionTypes;
+import net.minecraft.world.level.dimension.DimensionType;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.player.PlayerSpawnPhantomsEvent;
+import net.neoforged.neoforge.event.level.SleepFinishedTimeEvent;
+import org.jetbrains.annotations.Nullable;
+
+/**
+ * The sun where you stand (docs/sky.md): the overworld's day and night follow the sun over each place on the globe
+ * ({@link Sky}), not one world clock. A level draws the overworld's sky when it has sky light and a turning day, its
+ * sky effects are the overworld's (or a layer that shares them, {@link #shareOverworldSky}) and the globe has a frame
+ * for it ({@link GeoFrames}); anywhere else every rule keeps vanilla's clock.
+ *
+ * <p>On the server the place is the one being ticked ({@link SkyContext}): undead burn, beds open, daylight sensors
+ * and solar panels read, and phantoms come by the sun over them. Monster spawning reads it by position
+ * ({@code getMaxLocalRawBrightness}). Sleep ends at the sleepers' own morning. On the client the place is the camera
+ * ({@code client.ClientSky}). With no place set the level answers with the world clock, as vanilla does.
+ */
+public final class LocalSky {
+    public static final SkyCalibration CALIBRATION = SkyCalibration.FALL;
+    private static final Set<ResourceLocation> SKIES = new CopyOnWriteArraySet<>(Set.of(BuiltinDimensionTypes.OVERWORLD_EFFECTS));
+    private static final double DAY = SkyCalibration.DAY_TICKS;
+
+    /** The calendar's day of the year in a level, fractions within the day. Serene Seasons installs its clock. */
+    private static volatile ToDoubleFunction<Level> dayOfYear = level -> {
+        double d = level.getDayTime() / DAY;
+        return d - Math.floor(d / CALIBRATION.yearDays()) * CALIBRATION.yearDays();
+    };
+
+    /** The camera's time of day on the client (installed by the client), or NaN to keep vanilla's. */
+    private static volatile ToDoubleFunction<Level> client = level -> Double.NaN;
+    /** The camera's whole sky on the client's render thread (installed by the client), or null. */
+    private static volatile Supplier<Sky.@Nullable View> clientView = () -> null;
+    /** The last sky worked out for a ticked place on the server: its level, day time and chunk. */
+    private record Here(Level level, long dayTime, long chunk, Sky.View view) {
+    }
+
+    private static volatile @Nullable Here here;
+
+    private LocalSky() {
+    }
+
+    /**
+     * What a level keeps for its sky: the frame and the moment, and each chunk's time of day, for one day time. The
+     * cache is its own lock: Async (#896) reads it from several ticking threads at once.
+     */
+    public interface Holder {
+        Cache exile$sky();
+    }
+
+    public static final class Cache {
+        long dayTime = Long.MIN_VALUE;
+        int frames = -1;
+        @Nullable Geo.Frame frame;
+        @Nullable Sky.Moment moment;
+        final Long2DoubleOpenHashMap chunks = new Long2DoubleOpenHashMap();
+
+        public Cache() {
+            chunks.defaultReturnValue(Double.NaN);
+        }
+    }
+
+    public static void init() {
+        NeoForge.EVENT_BUS.addListener(LocalSky::onSleepFinished);
+        NeoForge.EVENT_BUS.addListener(LocalSky::onPhantoms);
+    }
+
+    /** A dimension whose sky effects draw the overworld's sun, moon and stars over another layer (the Welkin). */
+    public static void shareOverworldSky(ResourceLocation effects) {
+        SKIES.add(effects);
+    }
+
+    /** Called from the Serene Seasons compat: the season clock's day of the year, continuous. */
+    public static void installDayOfYear(ToDoubleFunction<Level> source) {
+        dayOfYear = source;
+    }
+
+    /** Called from the client: the camera's time of day in a level (NaN for vanilla's), and its whole sky. */
+    public static void installClient(ToDoubleFunction<Level> cameraTimeOfDay, Supplier<Sky.@Nullable View> cameraView) {
+        client = cameraTimeOfDay;
+        clientView = cameraView;
+    }
+
+    /**
+     * The whole sky over the place being looked from: the ticked place on the server thread, the camera on the
+     * client's render thread; null anywhere else, or where the sun is not local. What other mods' skies turn by.
+     */
+    public static Sky.@Nullable View here() {
+        Level level = SkyContext.current();
+        if (level == null) return clientView.get();
+        Cache c = cache(level);
+        if (c.frame == null) return null;
+        long chunk = ChunkPos.asLong(SkyContext.x() >> 4, SkyContext.z() >> 4);
+        Here last = here;
+        if (last == null || last.level != level || last.dayTime != c.dayTime || last.chunk != chunk) {
+            Geo.Position p = Geo.at(c.frame, (SkyContext.x() & ~15) + 8, 0, (SkyContext.z() & ~15) + 8);
+            here = last = new Here(level, c.dayTime, chunk, Sky.view(c.moment, p.latitude(), p.longitude()));
+        }
+        return last.view;
+    }
+
+    /** Whether a level's sky is drawn over its type's sun and moon at all (whether or not the globe has its frame). */
+    public static boolean drawsOverworldSky(Level level) {
+        DimensionType type = level.dimensionType();
+        return type.hasSkyLight() && !type.hasFixedTime() && SKIES.contains(type.effectsLocation());
+    }
+
+    /** The globe's frame for a level whose sun is local, or null when the level keeps the world clock. */
+    public static @Nullable Geo.Frame frame(Level level) {
+        if (!drawsOverworldSky(level)) return null;
+        return level.isClientSide() ? GeoFrames.client(level.dimension().location()) : GeoFrames.server(level.dimension());
+    }
+
+    /** The calendar's day of the year in a level. */
+    public static double dayOfYear(Level level) {
+        return dayOfYear.applyAsDouble(level);
+    }
+
+    public static Sky.Moment moment(Level level, double dayTime) {
+        return Sky.at(CALIBRATION, dayTime, dayOfYear(level));
+    }
+
+    /** The level's cache, brought up to its day time; its frame is null when the sun is not local here. */
+    static Cache cache(Level level) {
+        Cache c = ((Holder) level).exile$sky();
+        long now = level.getDayTime();
+        int frames = GeoFrames.version();
+        synchronized (c) {
+            if (c.dayTime != now || c.frames != frames) {
+                c.dayTime = now;
+                c.frames = frames;
+                c.frame = frame(level);
+                c.moment = c.frame == null ? null : moment(level, now);
+                c.chunks.clear();
+            }
+        }
+        return c;
+    }
+
+    /** Whether a server level's sun is local, so ticking there should set the place ({@link SkyContext}). */
+    public static boolean local(Level level) {
+        return !level.isClientSide() && cache(level).frame != null;
+    }
+
+    /** The vanilla time of day over a block column (the chunk's centre), or NaN when the sun is not local here. */
+    public static double timeOfDayAt(Level level, int blockX, int blockZ) {
+        Cache c = cache(level);
+        if (c.frame == null) return Double.NaN;
+        long key = ChunkPos.asLong(blockX >> 4, blockZ >> 4);
+        synchronized (c) {
+            double t = c.chunks.get(key);
+            if (Double.isNaN(t)) {
+                Geo.Position p = Geo.at(c.frame, (blockX & ~15) + 8, 0, (blockZ & ~15) + 8);
+                t = Sky.timeOfDay(c.moment, p.latitude(), p.longitude());
+                c.chunks.put(key, t);
+            }
+            return t;
+        }
+    }
+
+    /** Vanilla's sky darkness (0 to 11) over a block column, in the level's weather; -1 when not local. */
+    public static int darkenAt(Level level, int blockX, int blockZ) {
+        double t = timeOfDayAt(level, blockX, blockZ);
+        if (Double.isNaN(t)) return -1;
+        return Sky.skyDarken(Math.cos(t * Math.PI * 2), level.getRainLevel(1.0F), level.getThunderLevel(1.0F));
+    }
+
+    /** A sky frame as a JOML quaternion, for renderers and other mods' skies. */
+    public static org.joml.Quaternionf quaternion(com.cybersicilian.exile.rules.sky.Rotation r) {
+        double[] q = r.quaternion();
+        return new org.joml.Quaternionf((float) q[0], (float) q[1], (float) q[2], (float) q[3]);
+    }
+
+    /**
+     * The sky over the place being looked from, if a caller's time of day is this place's (other mods' skies take a
+     * time of day and turn vanilla's way; a different time is a question about another moment, left to them).
+     */
+    public static Sky.@Nullable View hereAt(float timeOfDay) {
+        Sky.View v = here();
+        return v != null && Math.abs((float) v.timeOfDay() - timeOfDay) < 1e-4F ? v : null;
+    }
+
+    // ---- what the Level mixin answers ----
+
+    /** {@code Level.getTimeOfDay}: the camera's on the client's render thread, the ticked place's on the server. */
+    public static float timeOfDay(Level level, float vanilla) {
+        if (level.isClientSide()) {
+            double t = client.applyAsDouble(level);
+            return Double.isNaN(t) ? vanilla : (float) t;
+        }
+        if (!SkyContext.in(level)) return vanilla;
+        double t = timeOfDayAt(level, SkyContext.x(), SkyContext.z());
+        return Double.isNaN(t) ? vanilla : (float) t;
+    }
+
+    /** {@code Level.getSkyDarken()} on the server, for the ticked place. */
+    public static int skyDarken(Level level, int vanilla) {
+        if (level.isClientSide() || !SkyContext.in(level)) return vanilla;
+        int d = darkenAt(level, SkyContext.x(), SkyContext.z());
+        return d < 0 ? vanilla : d;
+    }
+
+    /** {@code Level.isDay()} on the server, for the ticked place. */
+    public static boolean isDay(Level level, boolean vanilla) {
+        if (level.isClientSide() || !SkyContext.in(level)) return vanilla;
+        int d = darkenAt(level, SkyContext.x(), SkyContext.z());
+        return d < 0 ? vanilla : Sky.isDay(d);
+    }
+
+    /** The darkness {@code getMaxLocalRawBrightness(pos)} reads: the sun over that block, on the server thread. */
+    public static int darkenFor(Level level, BlockPos pos, int vanilla) {
+        if (!(level instanceof ServerLevel sl) || !sl.getServer().isSameThread()) return vanilla;
+        int d = darkenAt(level, pos.getX(), pos.getZ());
+        return d < 0 ? vanilla : d;
+    }
+
+    // ---- sleep and phantoms ----
+
+    /**
+     * Everyone asleep wakes in their own morning: the world clock runs on until the last sleeper's sun is up
+     * ({@link Sky#ticksToMorning}), at most a day; a sleeper in a polar night sleeps one day round.
+     */
+    static void onSleepFinished(SleepFinishedTimeEvent e) {
+        if (!(e.getLevel() instanceof ServerLevel level) || !local(level)) return;
+        long now = level.getDayTime();
+        double doy = dayOfYear(level);
+        Geo.Frame frame = cache(level).frame;
+        long wait = -1;
+        for (ServerPlayer p : level.players()) {
+            if (!p.isSleeping()) continue;
+            BlockPos at = p.getSleepingPos().orElse(p.blockPosition());
+            Geo.Position g = Geo.at(frame, at.getX() + 0.5, at.getY(), at.getZ() + 0.5);
+            long t = Sky.ticksToMorning(CALIBRATION, now, doy, g.latitude(), g.longitude(), (long) DAY);
+            wait = Math.max(wait, t < 0 ? (long) DAY : t);
+        }
+        if (wait > 0) e.setTimeAddition(now + wait);
+    }
+
+    /** Phantoms come only where the sun is down far enough over the player (vanilla's darkness 5). */
+    static void onPhantoms(PlayerSpawnPhantomsEvent e) {
+        if (!(e.getEntity().level() instanceof ServerLevel level) || e.getResult() == PlayerSpawnPhantomsEvent.Result.ALLOW) return;
+        BlockPos at = e.getEntity().blockPosition();
+        int d = darkenAt(level, at.getX(), at.getZ());
+        if (d >= 0 && d < 5) e.setResult(PlayerSpawnPhantomsEvent.Result.DENY);
+    }
+}

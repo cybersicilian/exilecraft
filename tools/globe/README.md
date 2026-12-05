@@ -17,12 +17,14 @@ as `worldmap.json`. Republish to the same URL.
 
 ```sh
 cp <world>/exile_worldmap/overworld.json tools/globe/worldmap.json   # any export, version 1 or 2 (gitignored)
-tools/globe/preview.sh                                               # then open http://localhost:8765/preview.html
+tools/globe/preview.sh                                               # then open http://localhost:8765/preview.html (PORT=8774 for another)
 node tools/globe/stats.mjs 20261201                                  # the reference simulation's stats, no browser
 ```
 
 `globe.html` has no `<head>`, because the artifact host wraps it; `preview.sh` adds the same skeleton. The page
-fetches `worldmap.json` beside it, and "Open export…" loads any other export. three.js r160 comes from jsDelivr
+fetches `worldmap.json` beside it, and "Open export…" loads any other export. `preview.html?live` watches
+`worldmap.json` and takes each new one in place, so a world sharpens as coarse passes (`worldmap quick 128`, then
+finer) and the full export are copied in. three.js r160 comes from jsDelivr
 through the import map; there are no other dependencies.
 
 ## The page
@@ -52,10 +54,12 @@ The export has no drainage streams or lakes yet, only the sea and the River biom
 | `js/drainage.js` | priority flood, one outlet per lake (`oneOutlet`), catchments weighted by ball area | `geo/drainage/DrainagePlan`, `PriorityFlood`, `LakeOutlets` | #1616 |
 | `js/geography.js` | regions grown on the ball, rivers, lakes, peaks | `geo/RegionClaims`, `RegionGrowth` | #1617 |
 | `js/sites.js` | settlements, roads, landmarks, ziggurats, wayside, all spaced on the ball | `town/RoutePlanner`, `world/landmark/*` | #1617 |
-| `js/names.js` | place names from the geography voices and ring weights | `data/exile_wilderness/geography/voices.json` | none |
+| `js/names.js` | place names from the pack's own files, read in Node: the voices' forms, the ring weights, the cultures' `land` and `place` words | `geography/voices.json`, `world/places/PeopleWords`, `geo/NameBook` | none |
+| `js/naming.js` | the name engine: list, syllabic, Markov, derived and mix generators, spelling rules (the same odds, not the same draws) | `libs/exile-rules` `names`, `geo/Voice` | none |
 
-The terrain stand-in is tuned (`CONTINENTS` in `js/terrain.js`) to the 2026-12-01 export of the real generator: about
-60% of the ball is sea, ring by ring as in the game, and land heights match its spread.
+The terrain stand-in is tuned (`CONTINENTS` and `HOME` in `js/terrain.js`) to what the pack asks of the real generator
+(`boundary_sea` in `rings/overworld.json`): 35% of the ball is sea on every seed, with land round the Foundry. Its land
+heights match the spread of the 2026-12-01 export.
 
 ## Rules for editing
 

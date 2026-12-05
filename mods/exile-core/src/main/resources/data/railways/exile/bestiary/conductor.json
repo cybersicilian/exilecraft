@@ -1,0 +1,12 @@
+{
+  "entity": "railways:conductor",
+  "kind": "creature",
+  "act": 5,
+  "level": 25,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "drops": "railways:entities/conductor",
+  "lore": "exile_bestiary.account.railways.conductor",
+  "behaviour": "exile_core.bestiary.railways.conductor.behaviour"
+}

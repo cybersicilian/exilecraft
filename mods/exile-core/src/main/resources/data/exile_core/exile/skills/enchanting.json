@@ -1,7 +1,9 @@
 {
   "skill": "enchanting",
   "area": "make",
-  "trained_by": "Enchanting at the Apothic table, turning enchantments into Tinkers modifiers at the worktable, writing runes and handling curses",
+  "importance": 2,
+  "foundation": "arcana",
+  "trained_by": "enchanting, turning enchantments into Tinkers modifiers, writing runes and handling curses",
   "stations": "Enchanting table, Tinkers worktable",
   "root": {
     "name": "Enchanting",
@@ -11,18 +13,22 @@
     {
       "stat": "enchanting.cost",
       "at99": 0.3,
-      "text": "less Resonance per enchantment"
+      "text": "less Resonance per enchantment",
+      "kind": "custom",
+      "pending": "#916"
     },
     {
       "stat": "enchanting.shelf_power",
       "at99": 0.3,
-      "text": "shelf power"
+      "text": "shelf power",
+      "kind": "custom",
+      "pending": "#916"
     }
   ],
   "unlocks": [
     {
       "level": 1,
-      "text": "enchant at the table (Act 3)"
+      "text": "enchant at the table"
     },
     {
       "level": 20,
@@ -30,11 +36,11 @@
     },
     {
       "level": 45,
-      "text": "Apothic enchanting's higher tiers (from Arcana)"
+      "text": "higher enchanting tiers"
     },
     {
       "level": 60,
-      "text": "read an item's hidden enchantment affinities (from Arcana)"
+      "text": "read an item's hidden enchantment affinities"
     },
     {
       "level": 99,
@@ -50,25 +56,25 @@
           "id": "eterna_sense",
           "name": "Eterna Sense",
           "text": "see enchanting stats in the world",
-          "level": 15
+          "level": 5
         },
         {
           "id": "bridgework",
           "name": "Bridgework",
           "text": "choose which modifier an enchantment becomes",
-          "level": 30
+          "level": 25
         },
         {
           "id": "lift",
           "name": "Lift",
           "text": "move an enchantment from one item to another, one level lower",
-          "level": 50
+          "level": 40
         },
         {
           "id": "arcane_mending",
           "name": "Arcane Mending",
           "text": "enchanted gear repairs itself slowly",
-          "level": 70
+          "level": 65
         },
         {
           "id": "runesmith",
@@ -86,25 +92,25 @@
           "id": "read_curse",
           "name": "Read Curse",
           "text": "see a curse before you pick an item up",
-          "level": 15
+          "level": 5
         },
         {
           "id": "break_curse",
           "name": "Break Curse",
           "text": "strip a curse at the table, losing one enchantment",
-          "level": 30
+          "level": 25
         },
         {
           "id": "turn_curse",
           "name": "Turn Curse",
           "text": "a cursed weapon's curse falls on what it hits instead of you",
-          "level": 50
+          "level": 40
         },
         {
           "id": "hex_ward",
           "name": "Hex Ward",
           "text": "a warded item can't be cursed",
-          "level": 70
+          "level": 65
         },
         {
           "id": "curse_forge",
@@ -122,25 +128,25 @@
           "id": "catalogue",
           "name": "Catalogue",
           "text": "the Ledger lists every enchantment you've seen and where",
-          "level": 15
+          "level": 5
         },
         {
           "id": "reroll",
           "name": "Reroll",
           "text": "change an enchanting table's offers once per item",
-          "level": 30
+          "level": 25
         },
         {
           "id": "mirror_shelf",
           "name": "Mirror Shelf",
           "text": "a shelf that copies the shelf beside it",
-          "level": 50
+          "level": 40
         },
         {
           "id": "index",
           "name": "Index",
-          "text": "a lectern linked to Apotheosis's library pulls any stored book by name",
-          "level": 70
+          "text": "a lectern linked to the enchanting library pulls any stored book by name",
+          "level": 65
         },
         {
           "id": "grand_library",

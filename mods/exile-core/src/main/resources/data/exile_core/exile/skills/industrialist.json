@@ -1,0 +1,117 @@
+{
+  "skill": "industrialist",
+  "area": "super",
+  "importance": 1,
+  "discovered": "New skill: Industrialist. The noise is how you know it works.",
+  "trained_by": "training any skill under it",
+  "stations": "None",
+  "groups": [
+    {
+      "id": "materials",
+      "name": "Raw materials",
+      "skills": [
+        "mining",
+        "logging",
+        "salvage"
+      ]
+    },
+    {
+      "id": "machines",
+      "name": "Machines",
+      "skills": [
+        "engineering",
+        "percussive_maintenance",
+        "programming",
+        "cybernetics"
+      ]
+    },
+    {
+      "id": "works",
+      "name": "Works",
+      "skills": [
+        "logistics",
+        "waste_management"
+      ]
+    }
+  ],
+  "root": {
+    "name": "Industrialist",
+    "text": "Free: names Industrialist as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "industrialist.learning",
+      "at99": 0.25,
+      "text": "Industrialist skills train faster",
+      "kind": "custom"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "an Industrialist skill you find starts at level 5"
+    },
+    {
+      "level": 45,
+      "text": "an Industrialist skill you find starts at level 10"
+    },
+    {
+      "level": 70,
+      "text": "an Industrialist skill you find starts at level 15"
+    },
+    {
+      "level": 99,
+      "text": "an Industrialist skill you find starts at level 20"
+    }
+  ],
+  "branches": [
+    {
+      "id": "mastery",
+      "name": "Mastery",
+      "nodes": [
+        {
+          "id": "grinding_gears",
+          "name": "Grinding Gears",
+          "text": "you hear a machine within 32 blocks grind to a stop, and which way it is",
+          "level": 5
+        },
+        {
+          "id": "lockout",
+          "name": "Lockout",
+          "text": "tag a machine and it stops for everyone but you until you take the tag off",
+          "level": 10
+        },
+        {
+          "id": "hard_hat",
+          "name": "Hard Hat",
+          "text": "falling blocks and moving machinery never hurt you",
+          "level": 15
+        },
+        {
+          "id": "spoil_heap",
+          "name": "Spoil Heap",
+          "text": "stone and dirt you dig never fill your pack; they pile in a heap where you stand",
+          "level": 25
+        },
+        {
+          "id": "straight_in_the_bin",
+          "name": "Straight in the Bin",
+          "text": "stand on a container and what you break goes into it",
+          "level": 40
+        },
+        {
+          "id": "tailings",
+          "name": "Tailings",
+          "text": "what you mine, fell or strip leaves a trace dust the Chemist's bench refines into its elements",
+          "level": 65
+        },
+        {
+          "id": "controlled_blast",
+          "name": "Controlled Blast",
+          "text": "blasts within 16 blocks of you never break machines or containers, or the goods lying about",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

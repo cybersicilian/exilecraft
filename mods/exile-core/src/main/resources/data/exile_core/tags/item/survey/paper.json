@@ -1,1 +1,6 @@
-{ "values": ["minecraft:paper"] }
+{
+  "values": [
+    "minecraft:paper",
+    { "id": "exile_wilderness:atlas", "required": false }
+  ]
+}

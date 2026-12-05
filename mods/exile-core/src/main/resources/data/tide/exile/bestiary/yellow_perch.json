@@ -1,0 +1,12 @@
+{
+  "entity": "tide:yellow_perch",
+  "kind": "critter",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#minecraft:is_river"
+  ],
+  "drops": "tide:entities/yellow_perch",
+  "lore": "exile_bestiary.account.tide.yellow_perch",
+  "behaviour": "exile_core.bestiary.tide.yellow_perch.behaviour"
+}

@@ -5,6 +5,7 @@
     "kind": "flag",
     "flag": "boss/tolling_ring"
   },
+  "slim": true,
   "room": "bedroom",
   "dialogue": {
     "greet": [

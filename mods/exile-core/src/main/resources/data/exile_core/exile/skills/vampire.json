@@ -1,8 +1,9 @@
 {
   "skill": "vampire",
   "area": "odd",
+  "importance": 3,
   "discovered": "New skill: Vampire. Avoid mirrors, garlic and noon.",
-  "trained_by": "feeding on living creatures and kills made while a vampire (act_xp/forms.json).",
+  "trained_by": "feeding and killing as a vampire",
   "stations": "None",
   "root": {
     "name": "Vampire",
@@ -12,7 +13,8 @@
     {
       "stat": "vampire.feed_heal",
       "at99": 1.0,
-      "text": "more health from each feed"
+      "text": "health from each feed",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -42,25 +44,25 @@
           "id": "mesmerize",
           "name": "Mesmerize",
           "text": "a creature you hold in your gaze stops and stares",
-          "level": 15
+          "level": 5
         },
         {
           "id": "enthrall",
           "name": "Enthrall",
           "text": "a creature you've fed from follows you as a thrall until dawn",
-          "level": 30
+          "level": 25
         },
         {
           "id": "blood_bond",
           "name": "Blood Bond",
           "text": "a thrall you feed from stays bound through the day",
-          "level": 50
+          "level": 40
         },
         {
           "id": "command",
           "name": "Command",
           "text": "your thralls attack whatever you strike",
-          "level": 70
+          "level": 65
         },
         {
           "id": "master_of_the_house",
@@ -78,25 +80,25 @@
           "id": "blood_sense",
           "name": "Blood Sense",
           "text": "see how wounded every creature with blood is",
-          "level": 15
+          "level": 5
         },
         {
           "id": "crimson_lash",
           "name": "Crimson Lash",
           "text": "feed from a few steps away, through a lash of blood",
-          "level": 30
+          "level": 25
         },
         {
           "id": "blood_ward",
           "name": "Blood Ward",
           "text": "spend health to raise a shield of blood",
-          "level": 50
+          "level": 40
         },
         {
           "id": "hemorrhage",
           "name": "Hemorrhage",
           "text": "a creature you've fed from bleeds when you strike it",
-          "level": 70
+          "level": 65
         },
         {
           "id": "sanguine_tide",
@@ -114,25 +116,25 @@
           "id": "shadow_walk",
           "name": "Shadow Walk",
           "text": "in darkness, creatures don't see you until you're close",
-          "level": 15
+          "level": 5
         },
         {
           "id": "wall_crawl",
           "name": "Wall Crawl",
           "text": "at night, cling to walls and climb them",
-          "level": 30
+          "level": 25
         },
         {
           "id": "shroud",
           "name": "Shroud",
           "text": "under a hat or hood the sun only weakens you",
-          "level": 50
+          "level": 40
         },
         {
           "id": "fade",
           "name": "Fade",
           "text": "stand still in shadow and you can't be seen",
-          "level": 70
+          "level": 65
         },
         {
           "id": "lord_of_night",

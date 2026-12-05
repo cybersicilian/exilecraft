@@ -1,0 +1,14 @@
+{
+  "entity": "celestech:combat_drone",
+  "kind": "creature",
+  "act": 9,
+  "level": 45,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "weaknesses": [
+    "lightning"
+  ],
+  "lore": "exile_bestiary.account.celestech.combat_drone",
+  "behaviour": "exile_core.bestiary.celestech.combat_drone.behaviour"
+}

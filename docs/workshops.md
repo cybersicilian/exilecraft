@@ -2,7 +2,7 @@
 
 The kitchen's Cook's Table rule (Cooking for Blockheads), made general for every craft (#1120). A workshop is a table
 plus the appliances, counters and storage that touch it, or touch one that does. The table reads the whole room, so
-building the room is the progression. The one screen is the recipe rack, for choosing; the work happens at the
+building the room is the progression. The recipe rack stands on the table for choosing (no screen opens); the work happens at the
 appliances (docs/workshops-in-the-world.md).
 
 ## The rule
@@ -17,8 +17,8 @@ appliances (docs/workshops-in-the-world.md).
   faster (`speed_per_kind`, floored at `min_time_factor`).
 - **Bigger grids need skill.** A recipe's `ring` is the grid ring it needs; the worker's ring cap grows with the
   domain's skill (`SkillRules.ringCap`).
-- **Use the table.** Right-click to open the recipe rack: lit cards can be made now, dimmed ones are one ingredient
-  short; a pick starts the batch, a shift-pick one batch per idle appliance (#1157). Sneak-right-click with an empty
+- **Use the table.** Right-click to stand up the recipe rack: lit cards can be made now, dimmed ones are one ingredient
+  short; a pick starts the batch, a sneaking pick one batch per idle appliance (#1157). Sneak-right-click with an empty
   hand to make the last recipe again. The work takes calories and time, and the worker earns XP in the recipe's skills
   (or the domain's).
 - **The appliance works the batch** (#1156). A batch goes to an idle Core appliance of a kind the recipe needs; the
@@ -45,9 +45,9 @@ appliances (docs/workshops-in-the-world.md).
 | Tables and Core's own appliances | `workshop/Workshops.java`: a new workshop is one `table(...)` line |
 | Table behaviour | `workshop/WorkshopTableBlockEntity.java` (plans batches, the rack host, the townsfolk station); scanning in `WorkshopScanner.java` |
 | Appliances | `ApplianceBlock` (its `Look`: working and done particles, sounds), `ApplianceBlockEntity` (the batch, products, funnel output), `Batch`, `client/ApplianceRenderer` |
-| The rack | `WorkshopRack.java` on the stump's `crafting/RackScreen` and `RackPayloads`, through `crafting/RackHost` |
+| The rack | `WorkshopRack.java` on the stump's `crafting/client/CardRack` and `RackPayloads`, through `crafting/RackHost` |
 | Progression guard | `tools/progression/check_workshops.py` against `docs/progression/workshops-baseline.json` |
-| Recipe viewer | one EMI category per table (`ExileEmiPlugin.workshops`), with the kinds as tooltips (`exile_core.emi.workshop.<domain>.kind.<kind>`) |
+| Recipe viewer | one kind of recipe page per table (`CorePages`), with the kinds as tooltips (`exile_core.recipes.workshop.<domain>.kind.<kind>`) |
 
 A recipe whose result or byproduct item is missing is skipped, so a domain can name optional mods' items. `smoke` is
 air pollution added to the chunk per batch. `perks` maps a skill node id to `half_time`, `half_smoke` or `one_more`,
@@ -59,7 +59,7 @@ applied when the worker holds that node. `yield_stat` is a skill bonus: the chan
 | --- | --- | --- | --- |
 | kitchen | Cook's Table | the kitchen's appliances (docs/kitchen-by-hand.md) | Cooking |
 | lab | Chemist's Bench | `tub` (leaching tub), `hearth` (roasting hearth), `retort`, `cupel` (cupel hearth), `heat`, `storage`, `vent` (a chimney or hood) | Chemistry (docs/progression/chemistry-early.md) |
-| apothecary | none: the alchemist cauldron is the hub | `cauldron`, `rack` (Twilight Forest's drying racks), `bench` (the Alchemy bench), `storage` (the reagent shelves) | Alchemy |
+| apothecary | the Alchemy bench is the hub (Ian, 2026-12-03) | `cauldron`, `rack` (Twilight Forest's drying racks), `bench` (the Alchemy bench), `storage` (the reagent shelves) | Alchemy |
 | carpenter | none: Chipped's carpenter's table is the hub | `bench` (the carpenter's table), `grid` (the crafting stumps and the workbench), `storage` | Construction |
 | textile | none: the vanilla loom is the hub | `loom`, `vat` (Amendments' dye cauldron), `bench` (Chipped's loom table, Let's Do's sewing kit), `storage` | Tailoring |
 | arcana | none: the Arcana bench (a grid station) is the hub | `bench`, `grid` (the Arcana bench), `desk` (Iron's inscription table and scroll forge, Ars' scribe's table), `lectern`, `light` (candles), `storage`; bookshelves are counters | Arcana |
@@ -71,12 +71,25 @@ tagged `workshop/<domain>/grid`. A station standing in a room that has the hub k
 shelf of the room from its recipe rack. The carpenter's shop (hub: Chipped's carpenter's table) and the Arcana study
 (#1185; hub: the Arcana bench itself, which owns magic's grid recipes, `exile/stations/arcana_bench.json`) use it.
 
-**The apothecary** (#1184, `alchemy/Apothecary`) is a room with no table and no workshop recipes. Its cauldron, rack
-and bench stay hands-on stations, worked as before; the room only joins them by the same tags and flood fill
-(`Apothecary.room`, from any block of it). It helps two ways: a recipe card or remembered brew repeated at the cauldron
-takes what the pack lacks off the room's shelves, and herbs a rack in the room dried (item tag
-`exile_core:workshop/apothecary/dried`) pay Alchemy XP when taken, as much as a finish at the bench. Herbs hung up
-already dry pay nothing. There is no still: Ian kept it cut (#762, #1082), and tincture fills from Create's ethanol.
+**The apothecary** (#1184, `alchemy/Apothecary`, `alchemy/ApothecaryBench`) is Alchemy's multiblock station. Its hub
+is the Alchemy bench (Ian, 2026-12-03, by card: "Bench is the hub"; it was the cauldron until then): the room is what
+touches the bench, or touches a block that does, by the same tags and flood fill (`Apothecary.room`). It has no
+workshop recipes, and the cauldron and the bench stay hands-on: brewing is unchanged. Each part adds one thing, and
+every help needs the bench in the room:
+
+- **Cauldron:** the bench, used with an empty hand, stands up a recipe card per remembered brew (#1220) whose base a
+  fresh cauldron of the room holds: bookmarks first, lit when the makings are in the pack or on the shelves, dimmed
+  when not. A pick brews it there (the recipe card's own repeat); a sneaking pick fills every fresh cauldron of that
+  base.
+- **Shelves** (chests, barrels, crates, cabinets): a repeat, from the bench or at the cauldron, takes what the pack
+  lacks off them; a brew held at the bench with no finisher in the off hand stands up a card per finish it can still
+  take, and a pick takes the finisher off the shelves (a finisher in the off hand works as before).
+- **Drying rack:** herbs it dried (item tag `exile_core:workshop/apothecary/dried`) pay Alchemy XP when taken, as
+  much as a finish at the bench. Herbs hung up already dry pay nothing.
+
+With nothing to list, the bench puffs dust at each part it found and shows what it still wants (a cauldron, a rack, a
+chest), or, when the room is whole, the parts it has. The bench and the clay cauldron are both Act 0, so needing the
+bench gates nothing. There is no still: Ian kept it cut (#762, #1082), and tincture fills from Create's ethanol.
 
 **The carpenter's shop** (#1187, `crafting/CarpenterShop`) is a room with no table of Core's and no workshop recipes,
 around Chipped's carpenter's table. The stumps and the workbench join it by tag, and so do chests, barrels and cabinets.

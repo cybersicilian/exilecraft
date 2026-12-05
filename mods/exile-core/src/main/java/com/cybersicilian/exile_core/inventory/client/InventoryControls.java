@@ -1,10 +1,11 @@
 package com.cybersicilian.exile_core.inventory.client;
 
-import com.cybersicilian.exile_core.hud.client.Bezel;
 import com.cybersicilian.exile_core.hud.client.HudGlyph;
 import com.cybersicilian.exile_core.inventory.ExileInventory;
 import com.cybersicilian.exile_core.inventory.HandGrid;
 import com.cybersicilian.exile_core.ui.client.KitButton;
+import com.cybersicilian.exile_core.ui.client.dusk.Dusk;
+import com.cybersicilian.exile_core.ui.client.dusk.DuskArt;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -46,7 +47,7 @@ public final class InventoryControls {
             ".........###....",
             ".........##.....",
             "................"};
-    private static final int ARROW_W = 16, VEIL = 0xA8B9A47C, ABOVE_ITEMS = 300;
+    private static final int ARROW_W = 16, VEIL = DuskArt.argb(Dusk.PANEL, 0xA8), ABOVE_ITEMS = 300;
 
     private InventoryControls() {}
 
@@ -72,11 +73,11 @@ public final class InventoryControls {
         return host.handResult().hasItem() && !host.handGrid().ready();
     }
 
-    /** The arrow at x, y (screen pixels) fills with brass from the left as the work goes; full and bright when done. */
+    /** The arrow at x, y (screen pixels) fills with gilt from the left as the work goes; full and bright when done. */
     public static void workArrow(GuiGraphics g, int x, int y, HandGrid.Host host) {
         if (!host.handResult().hasItem()) return;
         float done = host.handGrid().progress();
-        int filled = Math.round(ARROW_W * done), ink = done >= 1 ? Bezel.BRASS_HI : Bezel.BRASS;
+        int filled = Math.round(ARROW_W * done), ink = done >= 1 ? DuskArt.opaque(Dusk.GILT_HI) : DuskArt.opaque(Dusk.GILT);
         for (int j = 0; j < ARROW.length; j++) {
             String row = ARROW[j];
             for (int i = 0; i < filled; i++) if (row.charAt(i) == '#') g.fill(x + i, y + j, x + i + 1, y + j + 1, ink);

@@ -1,0 +1,76 @@
+{
+  "values": [
+    {
+      "id": "alloyed:bronze_ingot",
+      "required": false
+    },
+    {
+      "id": "alloyed:steel_ingot",
+      "required": false
+    },
+    {
+      "id": "botania:manasteel_ingot",
+      "required": false
+    },
+    {
+      "id": "chemlib:lead_ingot",
+      "required": false
+    },
+    {
+      "id": "chemlib:silver_ingot",
+      "required": false
+    },
+    {
+      "id": "chemlib:tin_ingot",
+      "required": false
+    },
+    {
+      "id": "create:brass_ingot",
+      "required": false
+    },
+    {
+      "id": "create:zinc_ingot",
+      "required": false
+    },
+    {
+      "id": "createaddition:electrum_ingot",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:bellbronze_ingot",
+      "required": false
+    },
+    {
+      "id": "exile_frontier:scorchsteel_ingot",
+      "required": false
+    },
+    {
+      "id": "minecraft:gold_ingot",
+      "required": false
+    },
+    {
+      "id": "minecraft:iron_ingot",
+      "required": false
+    },
+    {
+      "id": "pantographsandwires:graphite_ingot",
+      "required": false
+    },
+    {
+      "id": "tconstruct:amethyst_bronze_ingot",
+      "required": false
+    },
+    {
+      "id": "tconstruct:rose_gold_ingot",
+      "required": false
+    },
+    {
+      "id": "tconstruct:slimesteel_ingot",
+      "required": false
+    },
+    {
+      "id": "tfmg:cast_iron_ingot",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "_comment": "#2231: replaces handcrafted:black_sheet, which took the same items as another mod's recipe.",
+  "category": "misc",
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:black_carpet"
+    },
+    {
+      "item": "minecraft:black_carpet"
+    },
+    {
+      "item": "minecraft:black_carpet"
+    }
+  ],
+  "result": {
+    "count": 8,
+    "id": "handcrafted:black_sheet"
+  }
+}

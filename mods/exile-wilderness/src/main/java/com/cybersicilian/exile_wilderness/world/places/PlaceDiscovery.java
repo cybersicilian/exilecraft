@@ -1,7 +1,10 @@
 package com.cybersicilian.exile_wilderness.world.places;
 
+import com.cybersicilian.exile_core.house.Buildings;
+import com.cybersicilian.exile_core.scene.Scenes;
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.geo.Geography;
+import com.cybersicilian.exile_wilderness.geo.Privileged;
 import com.cybersicilian.exile_wilderness.geo.Landmass;
 import com.cybersicilian.exile_wilderness.geo.Region;
 import com.cybersicilian.exile_wilderness.geo.Terrain;
@@ -18,6 +21,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
@@ -35,14 +39,15 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * walking onto a named landform (a tor, a crater lake: #1038) rings an arrival bell and records its name on the player ("exile_wilderness:places": key -> {name, kind, x, y, z,
  * day, in}, the same shape as the landmark record, for the map, the survey and the Ledger). Returning rings the same
  * bell (#518); the compass bar's location tag (a {@link PlaceSync} sent whenever the place or the nearby marks change)
- * always says where you are, a landmark or village first, then a landform, then the region. A village is named from
+ * always says where you are, the building and its owner first ({@link Buildings}), then a landmark or village, then a landform, then the region, or
+ * the privileged place that stands for it ({@link PrivilegedPlaces}: the Grove of Einhar). A village is named from
  * the place it stands and recorded with the landmarks, so the map marks villages too.
  */
 public final class PlaceDiscovery {
     public static final String KEY = "exile_wilderness:places";
 
     /** Where each player last was, so a name shows when it changes and not every check, and what they were last sent. */
-    private record Here(Region.Key region, long water, String land, String peak, String site, PlaceSync sent) {
+    private record Here(Region.Key region, String held, long water, String land, String peak, String site, PlaceSync sent) {
     }
 
     /** How far the compass bar marks discovered places, and how many at most. */
@@ -67,11 +72,13 @@ public final class PlaceDiscovery {
             return;
         }
         Geography g = Places.of(player.serverLevel());
-        Here was = HERE.getOrDefault(player.getUUID(), new Here(null, 0, null, null, null, PlaceSync.EMPTY));
+        Here was = HERE.getOrDefault(player.getUUID(), new Here(null, null, 0, null, null, null, PlaceSync.EMPTY));
         if (g == null) {
-            if (was.sent() != PlaceSync.EMPTY) { // left the overworld: the tag and the marks go
-                PacketDistributor.sendToPlayer(player, PlaceSync.EMPTY);
-                HERE.put(player.getUUID(), new Here(null, 0, null, null, null, PlaceSync.EMPTY));
+            PlaceSync.Building building = building(player); // out of the overworld the rest of the tag and the marks go
+            PlaceSync sync = building.none() ? PlaceSync.EMPTY : new PlaceSync(building, "", "", "", "", List.of());
+            if (!sync.equals(was.sent())) {
+                PacketDistributor.sendToPlayer(player, sync);
+                HERE.put(player.getUUID(), new Here(null, null, 0, null, null, null, sync));
             }
             return;
         }
@@ -79,14 +86,32 @@ public final class PlaceDiscovery {
         Region.Key regionKey = was.region();
         String regionName = was.sent().region();
         String peakKey = null;
+        // A privileged place (the Grove of Einhar round the Foundry) stands where the region would: named, found and
+        // credited in its stead; the generated region under it is neither (docs/grove-of-einhar.md).
+        Optional<Privileged> held = PrivilegedPlaces.at(pos.getX(), pos.getZ());
+        String heldKey = held.map(Privileged::owner).orElse(null);
+        if (was.held() != null && !was.held().equals(heldKey)) {
+            left(player, was.held());
+        }
+        if (held.isPresent()) {
+            Privileged p = held.get();
+            regionName = p.name();
+            if (!heldKey.equals(was.held())) {
+                arrive(player, heldKey, p.name(), p.recordKind(), new BlockPos(p.x(), pos.getY(), p.z()),
+                        Component.literal(p.label()));
+            }
+        }
         Optional<Region> region = g.regionNow(pos.getX(), pos.getZ());
         if (region.isPresent()) {
             Region r = region.get();
-            regionName = r.title();
-            if (!r.key().equals(was.region())) {
+            BlockPos wake = player.serverLevel().getSharedSpawnPos(); // its region trains nothing: known before any is credited
+            if (held.isEmpty()) {
+                regionName = r.title();
+            }
+            if (held.isEmpty() && !r.key().equals(was.region()) && g.keyNow(wake.getX(), wake.getZ()).isPresent()) {
                 regionKey = r.key();
                 arrive(player, "region:" + r.key().id(), r.title(), "region/" + r.kind().id,
-                        new BlockPos(r.x(), pos.getY(), r.z()), Component.literal(r.kind().label));
+                        new BlockPos(r.x(), pos.getY(), r.z()), Component.literal(withLevels(g, r)));
             }
             Region.Peak peak = r.peak();
             if (peak != null && Math.abs(pos.getX() - peak.x()) <= PEAK_REACH && Math.abs(pos.getZ() - peak.z()) <= PEAK_REACH) {
@@ -137,17 +162,38 @@ public final class PlaceDiscovery {
             innerKey = siteKey;
             inner = siteName;
         }
-        String byKey = innerKey != null ? innerKey : regionKey == null ? null : "region:" + regionKey.id();
+        String byKey = innerKey != null ? innerKey : heldKey != null ? heldKey
+                : regionKey == null ? null : "region:" + regionKey.id();
         String by = byKey == null ? null : Discoveries.firstBy(player.server, byKey);
-        PlaceSync sync = new PlaceSync(inner == null ? "" : inner, regionName, waterName, by == null ? "" : by,
-                marks(player, pos));
+        PlaceSync sync = new PlaceSync(building(player), inner == null ? "" : inner, regionName, waterName,
+                by == null ? "" : by, marks(player, pos));
         if (!sync.equals(was.sent())) {
             PacketDistributor.sendToPlayer(player, sync);
         }
-        Here now = new Here(regionKey, waterId, landKey, peakKey, siteKey, sync);
+        Here now = new Here(regionKey, heldKey, waterId, landKey, peakKey, siteKey, sync);
         if (!now.equals(was)) {
             HERE.put(player.getUUID(), now);
         }
+    }
+
+    /**
+     * Walking out of a privileged place plays its leaving scene, the first time only (the scene's {@code "seen": 0};
+     * Scenes keeps who has seen it), once it is safe to take the view, looking away from the place's centre: out of
+     * the Grove of Einhar, over the world ahead (Ian, 2026-12-03).
+     */
+    private static void left(ServerPlayer player, String owner) {
+        for (Privileged p : PrivilegedPlaces.places()) {
+            ResourceLocation scene = p.owner().equals(owner) && p.leaving() != null ? ResourceLocation.tryParse(p.leaving()) : null;
+            if (scene != null && Scenes.exists(scene)) {
+                Scenes.playWhenSafe(player, scene, at -> Scenes.Anchor.at(at.position(),
+                        (float) Math.toDegrees(Math.atan2(p.x() + 0.5 - at.getX(), at.getZ() - p.z() - 0.5))), (at, played) -> {
+                        });
+            }
+        }
+    }
+
+    private static PlaceSync.Building building(ServerPlayer player) {
+        return Buildings.at(player).map(b -> new PlaceSync.Building(b.key(), b.what(), b.owner())).orElse(PlaceSync.Building.NONE);
     }
 
     /** A site's name: as the player first wrote it down, else drawn from its region (null while that is worked out). */
@@ -193,11 +239,13 @@ public final class PlaceDiscovery {
     private static List<PlaceSync.Mark> marks(ServerPlayer player, BlockPos pos) {
         CompoundTag all = player.getPersistentData().getCompound(LandmarkDiscovery.KEY);
         List<PlaceSync.Mark> out = new ArrayList<>();
+        // Navigation's flat bonus: up to twice as far (docs/progression/skills-niche-12.md).
+        double range = MARK_RANGE * (1 + com.cybersicilian.exile_core.skills.ExileSkills.bonus(player, "navigation.distance_found_places"));
         for (String key : all.getAllKeys()) {
             CompoundTag e = all.getCompound(key);
             int x = e.getInt("x");
             int z = e.getInt("z");
-            if (Math.abs(x - pos.getX()) <= MARK_RANGE && Math.abs(z - pos.getZ()) <= MARK_RANGE) {
+            if (Math.abs(x - pos.getX()) <= range && Math.abs(z - pos.getZ()) <= range) {
                 out.add(new PlaceSync.Mark("village".equals(e.getString("kind")) ? "village" : "landmark", x, z));
             }
         }
@@ -218,7 +266,7 @@ public final class PlaceDiscovery {
         CompoundTag entry = new CompoundTag();
         entry.putString("name", name);
         String group = group(kind);
-        String in = group.equals("region") ? null : LandmarkDiscovery.regionOf(player, at);
+        String in = area(group) ? null : LandmarkDiscovery.regionOf(player, at);
         if (in != null) {
             entry.putString("in", in);
         }
@@ -231,6 +279,11 @@ public final class PlaceDiscovery {
         player.getPersistentData().put(KEY, all);
         LandmarkDiscovery.announce(player, name, Discoveries.credit(player, key, group, at, label));
         ExileWilderness.LOGGER.info("Places: {} found {} ({}) at {}", player.getGameProfile().getName(), name, kind, at.toShortString());
+    }
+
+    /** Whether a group of places is an area other places lie in: a region, or a privileged place standing for one. */
+    static boolean area(String group) {
+        return group.equals("region") || group.equals(Privileged.GROUP);
     }
 
     /** What kind of place a record's kind is, for its credit and XP: "region/fells" is a region, "site/tor" a site. */
@@ -261,5 +314,11 @@ public final class PlaceDiscovery {
         LandmarkDiscovery.record(player, all, key, name, "village", at);
         LandmarkDiscovery.announce(player, name, Discoveries.credit(player, key, "village", at, Component.literal("Village")));
         ExileWilderness.LOGGER.info("Places: {} found the village {} at {}", player.getGameProfile().getName(), name, at.toShortString());
+    }
+
+    /** What a region is and the character levels it is meant for: "Fells, levels 60 to 180". */
+    private static String withLevels(Geography g, Region r) {
+        var band = Places.levels(g.regions().cells().ringName(r.key().ring()));
+        return r.kind().label + (band == null ? "" : ", " + band.text());
     }
 }

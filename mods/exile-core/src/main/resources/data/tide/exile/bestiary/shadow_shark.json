@@ -1,0 +1,12 @@
+{
+  "entity": "tide:shadow_shark",
+  "kind": "critter",
+  "act": 7,
+  "level": 35,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "drops": "tide:entities/shadow_shark",
+  "lore": "exile_bestiary.account.tide.shadow_shark",
+  "behaviour": "exile_core.bestiary.tide.shadow_shark.behaviour"
+}

@@ -56,7 +56,7 @@ public final class AgilityRules {
 
     /** The bar's size: base plus Stamina picks, shrunk by a hurt torso and stamina-draining sickness. */
     public static double maxStamina(int staminaPicks, BodyPenalties body, AgilityConfig cfg) {
-        double raw = cfg.baseStamina() + Math.max(0, staminaPicks) * Attribute.STAMINA.stamina * cfg.staminaPerPoint();
+        double raw = cfg.baseStamina() + Attribute.worth(staminaPicks) * Attribute.STAMINA.stamina * cfg.staminaPerPoint();
         return raw * Math.max(0, body.stamina());
     }
 
@@ -76,9 +76,21 @@ public final class AgilityRules {
     public static final Map<String, Integer> PARCOOL_LEVELS = Map.ofEntries(
             Map.entry("breakfall", 1), Map.entry("hang_on", 1), Map.entry("climb_up", 1),
             Map.entry("crawl", 1), Map.entry("wall_run", 20), Map.entry("horizontal_wall_run", 20), Map.entry("slide", 30),
-            Map.entry("wall_jump", 40), Map.entry("fast_run", 45), Map.entry("long_jump", 45), Map.entry("grapple", 60),
+            Map.entry("fast_run", 45), Map.entry("long_jump", 45), Map.entry("grapple", 60),
             Map.entry("ride_zipline", 60));
     public static final int PARCOOL_DEFAULT_LEVEL = 10;
+    /**
+     * ParCool actions a perk node opens instead of a level (#98), in the order {@code AgilitySync} sends them: Vault
+     * (Runner, 15) hops low walls mid-sprint; Kick Off (Runner, 50) kicks off a wall to change direction in the air.
+     */
+    public static final java.util.List<Map.Entry<String, String>> PARCOOL_PERKS = java.util.List.of(
+            Map.entry("vault", "agility.vault"), Map.entry("wall_jump", "agility.kick_off"));
+
+    /** The perk node that opens a ParCool action, or null when its level does. */
+    public static String parcoolPerk(String path) {
+        for (Map.Entry<String, String> e : PARCOOL_PERKS) if (e.getKey().equals(path)) return e.getValue();
+        return null;
+    }
     /**
      * ParCool actions that never start, for anyone: the pack has one dodge, Monster Expansion's roll (Ian, 2026-12-01;
      * #1474), so ParCool's dodge is off.

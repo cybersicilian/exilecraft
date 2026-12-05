@@ -1,0 +1,11 @@
+{
+  "entity": "goety:tormentor",
+  "kind": "monster",
+  "act": 5,
+  "level": 42,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "lore": "exile_bestiary.account.goety.tormentor",
+  "behaviour": "exile_core.bestiary.goety.tormentor.behaviour"
+}

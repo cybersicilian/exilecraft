@@ -29,8 +29,10 @@ sys.path.insert(0, os.path.dirname(__file__))
 from vanilla_kit import (VanillaJar, brightest_in, classify, contact_sheet, darkest, differs, frames, gradient_map,  # noqa: E402
                          luminance, parse_ramp, sample_ramp, saturated, strip, tone_map)
 import ctm  # noqa: E402
+import item_drafts  # noqa: E402
 import pbr  # noqa: E402
 from designs import DESIGNS  # noqa: E402
+from designs_foundry import DESIGNS as FOUNDRY_DESIGNS  # noqa: E402
 from designs_wild import DESIGNS as WILD_DESIGNS  # noqa: E402
 from designs_hollows import DESIGNS as HOLLOW_DESIGNS  # noqa: E402
 from designs_town import DESIGNS as TOWN_DESIGNS  # noqa: E402
@@ -38,12 +40,17 @@ from designs_redwood_items import DESIGNS as REDWOOD_ITEMS  # noqa: E402
 from designs_palms import DESIGNS as PALM_DESIGNS  # noqa: E402
 from designs_fruitwoods import DESIGNS as FRUITWOOD_DESIGNS  # noqa: E402
 from designs_dyeplants import DESIGNS as DYEPLANT_DESIGNS  # noqa: E402
+from designs_fogwood import DESIGNS as FOGWOOD_DESIGNS  # noqa: E402
+from designs_rings import DESIGNS as RING_DESIGNS  # noqa: E402
+from designs_geode import DESIGNS as GEODE_DESIGNS  # noqa: E402
+from designs_petrified import DESIGNS as PETRIFIED_DESIGNS  # noqa: E402
 from pixel_style import clumps  # noqa: E402
 import blockdata  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DESIGNS = {**DESIGNS, **WILD_DESIGNS, **HOLLOW_DESIGNS, **TOWN_DESIGNS, **REDWOOD_ITEMS, **PALM_DESIGNS, **FRUITWOOD_DESIGNS,
-           **DYEPLANT_DESIGNS}
+DESIGNS = {**DESIGNS, **FOUNDRY_DESIGNS, **WILD_DESIGNS, **HOLLOW_DESIGNS, **TOWN_DESIGNS, **REDWOOD_ITEMS, **PALM_DESIGNS,
+           **FRUITWOOD_DESIGNS, **DYEPLANT_DESIGNS, **FOGWOOD_DESIGNS, **RING_DESIGNS, **GEODE_DESIGNS,
+           **PETRIFIED_DESIGNS}
 DIRS = ("north", "south", "east", "west", "up", "down")
 
 
@@ -57,8 +64,11 @@ class Out:
 
     def __init__(self, check: bool):
         self.check, self.stale = check, []
+        self.drafted = {os.path.realpath(item_drafts.path(n)) for n in item_drafts.drawn()}
 
     def write(self, path: str, data: bytes):
+        if os.path.realpath(path) in self.drafted:  # redrawn from a draft (item_drafts.py)
+            return
         old = open(path, "rb").read() if os.path.exists(path) else None
         if old == data:
             return

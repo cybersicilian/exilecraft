@@ -1,6 +1,6 @@
 {
   "entity": "minecraft:parrot",
-  "kind": "creature",
+  "kind": "critter",
   "act": 3,
   "habitat": [
     "minecraft:bamboo_jungle",

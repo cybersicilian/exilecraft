@@ -1,0 +1,84 @@
+{
+  "skill": "scholar",
+  "area": "super",
+  "importance": 4,
+  "discovered": "New skill: Scholar. There will be a test.",
+  "trained_by": "training any skill under it",
+  "stations": "None",
+  "groups": [
+    {
+      "id": "letters",
+      "name": "Letters",
+      "skills": [
+        "reading",
+        "linguistics",
+        "history"
+      ]
+    },
+    {
+      "id": "study",
+      "name": "Study",
+      "skills": [
+        "stargazing",
+        "teaching",
+        "precision"
+      ]
+    }
+  ],
+  "root": {
+    "name": "Scholar",
+    "text": "Free: names Scholar as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "scholar.learning",
+      "at99": 0.25,
+      "text": "Scholar skills train faster",
+      "kind": "custom"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "a Scholar skill you find starts at level 5"
+    },
+    {
+      "level": 45,
+      "text": "a Scholar skill you find starts at level 10"
+    },
+    {
+      "level": 70,
+      "text": "a Scholar skill you find starts at level 15"
+    },
+    {
+      "level": 99,
+      "text": "a Scholar skill you find starts at level 20"
+    }
+  ],
+  "branches": [
+    {
+      "id": "mastery",
+      "name": "Mastery",
+      "nodes": [
+        {
+          "id": "known_quantity",
+          "name": "Known Quantity",
+          "text": "sight a foe through a spyglass and its next blow at you misses, once per foe",
+          "level": 15
+        },
+        {
+          "id": "weak_point",
+          "name": "Weak Point",
+          "text": "your first blow on a foe you sighted goes through its armour",
+          "level": 40
+        },
+        {
+          "id": "word_of_warning",
+          "name": "Word of Warning",
+          "text": "what you learn through the spyglass serves everyone within 16 blocks of you",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

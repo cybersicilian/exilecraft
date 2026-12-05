@@ -3,7 +3,9 @@ package com.cybersicilian.exile_core.bestiary;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.bestiary.BestiaryEntry;
 import com.cybersicilian.exile.rules.bestiary.BestiaryEntry.Field;
+import com.cybersicilian.exile.rules.bestiary.Ecology;
 import com.cybersicilian.exile.rules.bestiary.SpawnRange;
+import com.cybersicilian.exile.rules.bestiary.StudyTrack;
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.skills.ExileSkills;
@@ -12,6 +14,8 @@ import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Predicate;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -20,6 +24,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.attributes.DefaultAttributes;
 
@@ -67,14 +72,34 @@ public final class Bestiary {
     }
 
     /**
-     * Records {@code n} studies of an entity type (fewer with a head injury, {@link #dazed}). Each stage newly reached pays its first (once per player and page
-     * stage, however the stage was reached) with a page-turn sound. Returns false when the entity has no page.
+     * Records {@code n} studies of an entity type (fewer with a head injury, {@link #dazed}), on its own page or its
+     * species' ({@link BestiaryBook#of}). Each stage newly reached pays its first (once per player and page
+     * stage, however the stage was reached) with a page-turn sound. Returns false when it has neither page.
      */
     public static boolean study(ServerPlayer player, ResourceLocation entity, int n) {
-        BestiaryEntry entry = BestiaryBook.get(entity).orElse(null);
+        BestiaryEntry entry = BestiaryBook.of(entity).orElse(null);
         if (entry == null || n <= 0) return false;
         n = dazed(player, n);   // a hurt head learns less from what it sees (#242)
-        if (n <= 0) return true;
+        if (n > 0) record(player, entry, n);
+        return true;
+    }
+
+    /**
+     * Fills an entity's whole page at once, every stage and its first, whatever the player's head or skill: what a boss
+     * felled gives everyone who fought it (Ian, 2026-12-03: "beastiaries fully discovered on one defeat"). Returns false
+     * when it has no page.
+     */
+    public static boolean fill(ServerPlayer player, ResourceLocation entity) {
+        BestiaryEntry entry = BestiaryBook.of(entity).orElse(null);
+        if (entry == null) return false;
+        int full = entry.stages().isEmpty() ? 1 : entry.stages().get(entry.stages().size() - 1).at();
+        int need = full - studies(player).count(ResourceLocation.parse(entry.entity()));
+        if (need > 0) record(player, entry, need);
+        return true;
+    }
+
+    private static void record(ServerPlayer player, BestiaryEntry entry, int n) {
+        ResourceLocation entity = ResourceLocation.parse(entry.entity());
         double fill = fillSpeed(player);
         boolean one = oneStudy(player);
         int before = entry.stageReached(studies(player).count(entity), fill, one);
@@ -85,7 +110,6 @@ public final class Bestiary {
         }
         // A new stage is a page written: the quill's sound, no text (the Ledger shows what was learned).
         if (after > before) player.playNotifySound(SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.5f, 1.1f);
-        return true;
     }
 
     /** Studies that count with a head injury: each one takes with the body's study speed (1 when the head is whole). */
@@ -113,6 +137,8 @@ public final class Bestiary {
         SpawnRange range = WorldRange.current();
         List<BestiaryView.Page> pages = new ArrayList<>();
         int unstudied = 0;
+        Predicate<String> known = id -> studies(p).count(ResourceLocation.parse(id)) > 0;
+        Predicate<String> here = id -> BestiaryBook.get(ResourceLocation.parse(id)).filter(e -> range.canSpawn(e.entity(), e.habitat())).isPresent();
         for (Map.Entry<ResourceLocation, BestiaryEntry> e : BestiaryBook.all().entrySet()) {
             int count = studies(p).count(e.getKey());
             BestiaryEntry entry = e.getValue();
@@ -121,24 +147,29 @@ public final class Bestiary {
                 if (count <= 0 && range.canSpawn(entry.entity(), entry.habitat())) unstudied++;
                 continue;
             }
-            int mask = 0;
-            for (Field f : shown) mask |= 1 << f.ordinal();
             boolean wk = shown.contains(Field.WEAKNESSES), rs = shown.contains(Field.RESISTANCES);
-            pages.add(new BestiaryView.Page(e.getKey().toString(), entry.kind().id(), count,
-                    entry.stageReached(count, fill, one), entry.stages().size(), mask,
-                    shown.contains(Field.LEVEL) ? entry.level() : 0, shown.contains(Field.HEALTH) ? health(e.getKey()) : 0,
-                    shown.contains(Field.HABITAT) ? entry.habitat() : List.of(), shown.contains(Field.DROPS) ? entry.drops() : "",
+            boolean body = shown.contains(Field.HEALTH);
+            List<String> eats = Diet.known(entry, studies(p), entry.stageReached(count, fill, one) >= entry.stages().size());
+            pages.add(new BestiaryView.Page(e.getKey().toString(), entry.kind().id(), StudyTrack.of(entry, count, fill, one),
+                    BestiaryView.mask(shown), shown.contains(Field.LEVEL) ? entry.level() : 0,
+                    body ? base(e.getKey(), Attributes.MAX_HEALTH) : 0, body ? base(e.getKey(), Attributes.ATTACK_DAMAGE) : 0,
+                    body ? base(e.getKey(), Attributes.ARMOR) : 0, shown.contains(Field.HABITAT) ? entry.habitat() : List.of(),
+                    shown.contains(Field.DROPS) ? BestiaryDrops.of(p.server, entry.drops()) : List.of(),
                     wk ? entry.weaknesses() : List.of(), rs ? entry.resistances() : List.of(),
-                    shown.contains(Field.LORE) ? entry.lore() : "", shown.contains(Field.BEHAVIOUR) ? entry.behaviour() : ""));
+                    shown.contains(Field.TRAITS) ? BestiaryNature.traits(entry.entity()) : List.of(),
+                    shown.contains(Field.ECOLOGY) ? BestiaryNature.ecology(entry.entity()).seen(known, here) : Ecology.NONE,
+                    shown.contains(Field.LORE) ? entry.lore() : "", shown.contains(Field.BEHAVIOUR) ? entry.behaviour() : "",
+                    eats, BestiaryNature.foods(entry.entity()).size() - eats.size()));
         }
         return new BestiaryView(pages, unstudied);
     }
 
-    /** A creature's base health, from its type's default attributes (0 when unknown). */
+    /** A creature's base value of an attribute, rounded up, from its type's defaults (0 when it has none). */
     @SuppressWarnings("unchecked")
-    static int health(ResourceLocation entity) {
+    static int base(ResourceLocation entity, Holder<Attribute> attribute) {
         EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.get(entity);
         if (!DefaultAttributes.hasSupplier((EntityType<? extends LivingEntity>) type)) return 0;
-        return (int) Math.ceil(DefaultAttributes.getSupplier((EntityType<? extends LivingEntity>) type).getBaseValue(Attributes.MAX_HEALTH));
+        var supplier = DefaultAttributes.getSupplier((EntityType<? extends LivingEntity>) type);
+        return supplier.hasAttribute(attribute) ? (int) Math.ceil(supplier.getBaseValue(attribute)) : 0;
     }
 }

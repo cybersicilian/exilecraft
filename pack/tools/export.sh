@@ -34,9 +34,13 @@ for jar in "$ROOT"/mods/*/dist/*.jar; do
   cp "$jar" "$STAGE/overrides/mods/"
 done
 cp "$TIDE_JAR" "$STAGE/overrides/mods/"
+mkdir -p "$STAGE/overrides/moonlight-global-datapacks"
+for dp in "$ROOT"/datapacks/*/pack.mcmeta; do
+  rsync -a --delete "$(dirname "$dp")/" "$STAGE/overrides/moonlight-global-datapacks/$(basename "$(dirname "$dp")")/"
+done
 
 (cd "$ROOT/pack" && packwiz refresh && packwiz modrinth export -o "$STAGE/pack.mrpack")
-(cd "$STAGE" && zip -qr pack.mrpack overrides/mods)
+(cd "$STAGE" && zip -qr pack.mrpack overrides/mods overrides/moonlight-global-datapacks)
 mkdir -p "$(dirname "$OUT")"
 mv "$STAGE/pack.mrpack" "$OUT"
 echo "$OUT"

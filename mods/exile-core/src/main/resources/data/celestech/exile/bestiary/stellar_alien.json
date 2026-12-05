@@ -1,0 +1,11 @@
+{
+  "entity": "celestech:stellar_alien",
+  "kind": "creature",
+  "act": 9,
+  "level": 45,
+  "habitat": [
+    "rocketnautics:deep_space"
+  ],
+  "lore": "exile_bestiary.account.celestech.stellar_alien",
+  "behaviour": "exile_core.bestiary.celestech.stellar_alien.behaviour"
+}

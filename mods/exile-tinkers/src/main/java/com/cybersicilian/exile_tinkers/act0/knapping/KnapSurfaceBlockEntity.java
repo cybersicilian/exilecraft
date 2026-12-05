@@ -160,6 +160,8 @@ public class KnapSurfaceBlockEntity extends BlockEntity {
                         0.25, 0.03, 0.25, 0.05);
                 server.removeBlock(worldPosition, false);
                 if (!head.isEmpty()) {
+                    // graded by its nicks, as a whittled piece is ("Plain, knapped by Ian")
+                    Medium.STONE.stamp(player, head, material, KnapGrid.nicks(strike.chips(), chosen.mask()), true);
                     com.cybersicilian.exile_core.hints.ExileHints.acquiredHint(player, head);
                     if (!player.getInventory().add(head)) {
                         player.drop(head, false);

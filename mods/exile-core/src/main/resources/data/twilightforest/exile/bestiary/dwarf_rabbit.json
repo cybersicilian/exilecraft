@@ -1,6 +1,6 @@
 {
   "entity": "twilightforest:dwarf_rabbit",
-  "kind": "creature",
+  "kind": "critter",
   "act": 4,
   "habitat": [
     "twilightforest:clearing",

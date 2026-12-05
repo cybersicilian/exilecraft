@@ -16,17 +16,22 @@ import java.util.Optional;
 final class Plot {
     final Lead lead;
     final StoryWorld w;
+    final Tenor tenor;
     final String base;
     final List<Objective> setup = new ArrayList<>();
     final List<Objective> complication = new ArrayList<>();
     final List<Objective> reversal = new ArrayList<>();
     final List<Ending> endings = new ArrayList<>();
 
-    Plot(Lead lead, StoryWorld w) {
+    Plot(Lead lead, Tenor tenor, StoryWorld w) {
         this.lead = lead;
+        this.tenor = tenor;
         this.w = w;
         this.base = "story." + lead.archetype().name().toLowerCase(Locale.ROOT);
     }
+
+    /** True when the tenor is one of these: a road only they open. */
+    boolean asks(Tenor... any) { return Arrays.asList(any).contains(tenor); }
 
     Ref r(Role role) {
         return lead.role(role).orElseThrow(() -> new IllegalStateException(lead.subject() + " casts no " + role));

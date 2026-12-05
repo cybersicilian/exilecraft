@@ -1,0 +1,11 @@
+{
+  "entity": "goety:insect_swarm",
+  "kind": "creature",
+  "act": 5,
+  "level": 25,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "lore": "exile_bestiary.account.goety.insect_swarm",
+  "behaviour": "exile_core.bestiary.goety.insect_swarm.behaviour"
+}

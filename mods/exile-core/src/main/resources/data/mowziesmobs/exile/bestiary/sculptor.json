@@ -1,0 +1,12 @@
+{
+  "entity": "mowziesmobs:sculptor",
+  "kind": "boss",
+  "act": 6,
+  "level": 45,
+  "habitat": [
+    "mowziesmobs:monastery"
+  ],
+  "drops": "mowziesmobs:entities/sculptor",
+  "lore": "exile_bestiary.account.mowziesmobs.sculptor",
+  "behaviour": "exile_core.bestiary.mowziesmobs.sculptor.behaviour"
+}

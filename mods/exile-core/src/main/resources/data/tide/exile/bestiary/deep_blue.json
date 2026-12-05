@@ -1,0 +1,12 @@
+{
+  "entity": "tide:deep_blue",
+  "kind": "critter",
+  "act": 7,
+  "level": 35,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "drops": "tide:entities/deep_blue",
+  "lore": "exile_bestiary.account.tide.deep_blue",
+  "behaviour": "exile_core.bestiary.tide.deep_blue.behaviour"
+}

@@ -1,0 +1,21 @@
+{
+  "_doc": "The Wake Hall and its library: what the sleepers' keepers sat at, wrote on and left behind. No work stations.",
+  "vars": {},
+  "roles": {
+    "case_curious": ["chipped:dusty_bookshelf", "chipped:ancient_oak_bookshelf", "chipped:historical_oak_bookshelf", "chipped:oak_lighted_bookshelf", "chipped:mixed_oak_bookshelf", {"block": "minecraft:bookshelf", "fallback": true}],
+    "case_emptied": ["chipped:oak_webbed_bookshelf", "chipped:oak_empty_bookshelf", "chipped:cubed_oak_webbed_bookshelf", "chipped:cubed_oak_spaced_bookshelf", "chipped:oak_spaced_large_bookshelf", "chipped:vertical_oak_webbed_bookshelf", {"block": "chipped:oak_spaced_bookshelf", "weight": 2}, {"block": "minecraft:chiseled_bookshelf", "fallback": true}],
+    "case_read": [{"block": "minecraft:bookshelf", "weight": 2}, {"block": "chipped:oak_spaced_bookshelf", "weight": 2}, "chipped:cubed_oak_bookshelf", "chipped:curvy_bookshelf", "chipped:oak_large_bookshelf", "chipped:vertical_oak_bookshelf", "chipped:full_bookshelf", {"block": "minecraft:bookshelf", "fallback": true}],
+    "chair": ["handcrafted:dark_oak_chair", {"block": "minecraft:air", "fallback": true}],
+    "couch": [{"block": "handcrafted:dark_oak_couch", "state": {"color": "red", "shape": "single"}}, {"block": "handcrafted:dark_oak_couch", "state": {"color": "green", "shape": "single"}}, {"block": "handcrafted:dark_oak_couch", "state": {"color": "brown", "shape": "single"}}, {"block": "minecraft:air", "fallback": true}],
+    "desk": ["handcrafted:dark_oak_desk", {"block": "minecraft:dark_oak_planks", "fallback": true}],
+    "drawers": [{"block": "handcrafted:dark_oak_drawer", "state": {"shape": "single", "type": "1"}}, {"block": "handcrafted:dark_oak_drawer", "state": {"shape": "single", "type": "2"}}, {"block": "handcrafted:dark_oak_drawer", "state": {"shape": "single", "type": "3"}}, {"block": "handcrafted:dark_oak_drawer", "state": {"shape": "single", "type": "4"}}, {"block": "minecraft:dark_oak_planks", "fallback": true}],
+    "globe": ["dustydecorations:vintage_globe", {"block": "minecraft:decorated_pot", "fallback": true}],
+    "ink": ["dustydecorations:ink_and_quill", {"block": "minecraft:candle", "state": {"lit": "true"}, "fallback": true}],
+    "loose_books": ["handcrafted:stackable_book", {"block": "minecraft:air", "fallback": true}],
+    "oddment": [{"block": "supplementaries:hourglass", "state": {"facing": "up"}}, "supplementaries:urn", {"block": "minecraft:flower_pot", "fallback": true}],
+    "pedestal": ["supplementaries:pedestal", {"block": "minecraft:chiseled_deepslate", "fallback": true}],
+    "pot": ["supplementaries:urn", "handcrafted:terracotta_wide_pot", "handcrafted:terracotta_thin_pot", "minecraft:decorated_pot", {"block": "minecraft:decorated_pot", "fallback": true}],
+    "sconce_cold": [{"block": "supplementaries:sconce_wall_soul", "state": {"lit": "true"}}, {"block": "minecraft:soul_wall_torch", "fallback": true}],
+    "side_table": ["handcrafted:dark_oak_side_table", {"block": "minecraft:dark_oak_planks", "fallback": true}]
+  }
+}

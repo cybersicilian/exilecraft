@@ -1,8 +1,9 @@
 {
   "skill": "helm",
   "area": "odd",
+  "importance": 3,
   "discovered": "New skill: Helm. A ship is a boat that got ideas.",
-  "trained_by": "distance steered in boats and rafts and at the helm of Create Aeronautics ships and airships.",
+  "trained_by": "distance steered in boats, ships and airships",
   "stations": "None",
   "root": {
     "name": "Helm",
@@ -12,12 +13,9 @@
     {
       "stat": "helm.boat_ship_speed",
       "at99": 0.2,
-      "text": "boat and ship speed"
-    },
-    {
-      "stat": "helm.fuel_burned_helm",
-      "at99": 0.3,
-      "text": "less fuel burned at your helm"
+      "text": "boat and ship speed",
+      "kind": "custom",
+      "pending": "#1001"
     }
   ],
   "unlocks": [
@@ -47,25 +45,25 @@
           "id": "steady_deck",
           "name": "Steady Deck",
           "text": "no sway or nausea aboard, in any weather",
-          "level": 15
+          "level": 5
         },
         {
           "id": "ice_run",
           "name": "Ice Run",
           "text": "a boat on ice turns as sharp as on water",
-          "level": 30
+          "level": 25
         },
         {
           "id": "man_overboard",
           "name": "Man Overboard",
           "text": "throw a lead to an ally in the water and haul them aboard",
-          "level": 50
+          "level": 40
         },
         {
           "id": "hard_about",
           "name": "Hard About",
           "text": "turn a ship on the spot",
-          "level": 70
+          "level": 65
         },
         {
           "id": "dark_running",

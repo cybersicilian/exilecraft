@@ -1,0 +1,12 @@
+{
+  "entity": "fishofthieves:islehopper",
+  "kind": "critter",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#minecraft:is_overworld"
+  ],
+  "drops": "fishofthieves:entities/islehopper",
+  "lore": "exile_bestiary.account.fishofthieves.islehopper",
+  "behaviour": "exile_core.bestiary.fishofthieves.islehopper.behaviour"
+}

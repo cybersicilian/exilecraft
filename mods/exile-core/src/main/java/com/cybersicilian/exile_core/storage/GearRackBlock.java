@@ -2,6 +2,8 @@ package com.cybersicilian.exile_core.storage;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.Map;
+import java.util.WeakHashMap;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -47,7 +49,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  *       four, one to a corner. The block is the bottles; taking the last one takes it away.</li>
  * </ul>
  * Using a piece on it puts it in the place you point at (a shelf takes the whole held stack); an empty hand takes back
- * one from the place you point at. Sneaking with an empty hand opens a rack's row, and on a shelf takes the whole place. They are storage boxes otherwise: the contents drop when broken, and nearby
+ * one from the place you point at. An empty place opens a rack's row; on a shelf, taking from the same place again
+ * at once takes the rest of it (sneaking with both hands empty is Carry On's, which lifts the whole rack, #1871).
+ * They are storage boxes otherwise: the contents drop when broken, and nearby
  * storage and the recipe rack read them ({@code #exile_core:items_only}).
  */
 public final class GearRackBlock extends StorageBoxBlock {
@@ -89,7 +93,7 @@ public final class GearRackBlock extends StorageBoxBlock {
     private final Kind kind;
 
     public GearRackBlock(Kind kind, Properties props) {
-        super(1, kind.places(), false, StorageRegistry.rackTag(kind.holds), null, props);
+        super(1, kind.places(), false, StorageRegistry.rackTag(kind.holds), props);
         this.kind = kind;
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
@@ -239,6 +243,19 @@ public final class GearRackBlock extends StorageBoxBlock {
         return n;
     }
 
+    /** Ticks within which a second take of the same shelf place takes the rest (use repeats every 4 while held). */
+    static final int RUN_TICKS = 10;
+    /** Each player's last shelf take (server thread only); weak, so a player gone takes the entry with them. */
+    private static final Map<Player, Take> LAST_TAKE = new WeakHashMap<>();
+
+    private record Take(BlockPos pos, int at, long tick) {}
+
+    /** Records this take, and whether it follows one of the same place within {@link #RUN_TICKS}. */
+    private static boolean secondTake(Player player, BlockPos pos, int at, long now) {
+        Take last = LAST_TAKE.put(player, new Take(pos.immutable(), at, now));
+        return last != null && last.at() == at && last.pos().equals(pos) && now - last.tick() <= RUN_TICKS;
+    }
+
     private boolean fits(StorageBoxBlockEntity box, int slot, ItemStack held) {
         if (!accepts(slot, held)) return false;
         ItemStack there = box.getItem(slot);
@@ -263,11 +280,13 @@ public final class GearRackBlock extends StorageBoxBlock {
         return ItemInteractionResult.CONSUME;
     }
 
+    /**
+     * Sneak with both hands empty is Carry On's lift (#1871: Ian kept carrying racks), so no rack verb sits there: an
+     * empty place opens a rack's row, and on a shelf a second take of the same place within {@link #RUN_TICKS} (a
+     * double use, or use held down) takes the rest of it, as a drawer gives a stack.
+     */
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        boolean sneak = player.isShiftKeyDown();
-        // Sneaking opens a rack's row; on a shelf it takes the whole place, as a drawer gives a stack; set-down bottles have no row.
-        if (sneak && (kind == Kind.WEAPONS || kind == Kind.ARMOUR)) return super.useWithoutItem(state, level, pos, player, hit);
         // A held piece the rack refused falls through to here: leave the rack alone rather than hand back what hangs there.
         if (!player.getMainHandItem().isEmpty()) return InteractionResult.PASS;
         if (!(level.getBlockEntity(pos) instanceof StorageBoxBlockEntity rack)) return InteractionResult.PASS;
@@ -275,7 +294,8 @@ public final class GearRackBlock extends StorageBoxBlock {
         if (kind == Kind.SET_DOWN) at = nearest(rack, at);
         if (rack.getItem(at).isEmpty()) return kind == Kind.SET_DOWN ? InteractionResult.PASS : super.useWithoutItem(state, level, pos, player, hit);
         if (!level.isClientSide()) {
-            ItemStack taken = rack.removeItem(at, sneak && kind == Kind.BREWS ? rack.getItem(at).getCount() : 1);
+            ItemStack taken = rack.removeItem(at, kind == Kind.BREWS && secondTake(player, pos, at, level.getGameTime())
+                    ? rack.getItem(at).getCount() : 1);
             if (!player.addItem(taken)) player.drop(taken, false);
             level.playSound(null, pos, kind == Kind.SET_DOWN || kind == Kind.BREWS ? SoundEvents.BOTTLE_FILL
                     : SoundEvents.ITEM_FRAME_REMOVE_ITEM, SoundSource.BLOCKS, 0.6f, 1.2f);

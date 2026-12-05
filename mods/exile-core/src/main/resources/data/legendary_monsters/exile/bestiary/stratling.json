@@ -1,0 +1,11 @@
+{
+  "entity": "legendary_monsters:stratling",
+  "kind": "creature",
+  "act": 3,
+  "level": 20,
+  "habitat": [
+    "legendary_monsters:cloudy_temple"
+  ],
+  "lore": "exile_bestiary.account.legendary_monsters.stratling",
+  "behaviour": "exile_core.bestiary.legendary_monsters.stratling.behaviour"
+}

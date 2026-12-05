@@ -1,6 +1,10 @@
 {
   "values": [
     {
+      "id": "exile_wilderness:heathmoor",
+      "required": false
+    },
+    {
       "id": "terralith:highlands",
       "required": false
     },

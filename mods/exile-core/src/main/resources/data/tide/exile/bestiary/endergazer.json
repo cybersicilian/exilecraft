@@ -1,0 +1,12 @@
+{
+  "entity": "tide:endergazer",
+  "kind": "critter",
+  "act": 8,
+  "level": 40,
+  "habitat": [
+    "minecraft:the_end"
+  ],
+  "drops": "tide:entities/endergazer",
+  "lore": "exile_bestiary.account.tide.endergazer",
+  "behaviour": "exile_core.bestiary.tide.endergazer.behaviour"
+}

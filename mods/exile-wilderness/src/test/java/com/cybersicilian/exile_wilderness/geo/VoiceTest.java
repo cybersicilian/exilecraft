@@ -19,6 +19,10 @@ class VoiceTest {
     void seamsAreTidied() {
         assertEquals("Milley", Voice.glue("Mill", "ley"));
         assertEquals("Ashford", Voice.apply("%sford", "Ash"));
+        assertEquals("Witchridge Dale", Voice.apply("%sdale", "Witchridge"));
+        assertEquals("Silverhallow", Voice.apply("%ston", "Silverhallow"));
+        assertEquals("Giantshaw", Voice.apply("%sham", "Giantshaw"));
+        assertEquals("Kestrelham", Voice.apply("%sham", "Kestrel"));
         assertEquals("the Greywether Fells", Voice.apply("the %s Fells", "Greywether"));
         assertEquals("Selaena", Voice.glue("Selae", "ena"));
         assertEquals("Raaon", Voice.collapse("Raaaon"));

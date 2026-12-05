@@ -3297,10 +3297,10 @@
     },
     {
       "id": "createbigcannons:tracer_tip",
-      "act": 4,
+      "act": 3,
       "change": "keep",
       "skill": "engineering",
-      "level": 22,
+      "level": 15,
       "station": "create:mechanical_mixer"
     },
     {
@@ -4264,6 +4264,16 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:barbed_coping",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:bound_chest",
+      "act": 4,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:coin_turret",
       "act": 3,
       "change": "keep"
@@ -4272,6 +4282,24 @@
       "id": "exile_core:fire_control",
       "act": 3,
       "change": "keep"
+    },
+    {
+      "id": "exile_core:listening_drum",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:rumble_sac",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:wheelbarrow",
+      "act": 0,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:carpentry_bench"
     },
     {
       "id": "horseman:copper_horn",

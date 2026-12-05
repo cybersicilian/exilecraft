@@ -23,7 +23,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
  * A crafting stump per wood (#165, #1024): every {@code <wood>_crafting_stump}, vanilla's, redwood's and the pack woods'
- * generated ones, is a stump with an item, in the stump and axe tags, and drops by its loot table; a crafting mat turns
+ * generated ones, is a stump with an item, in the stump and axe tags, and drops by its loot table; a knife turns
  * each of its wood's logs into it, and each log present (a vanilla log, or a pack wood's when its mod is loaded) maps
  * back to its own wood only.
  */
@@ -33,7 +33,7 @@ public final class StumpWoodsGameTest {
     private static final BlockPos AT = new BlockPos(1, 1, 1);
     private static final TagKey<Block> STUMPS = TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "crafting_stumps"));
     private static final TagKey<Item> STUMP_ITEMS = TagKey.create(Registries.ITEM, STUMPS.location());
-    /** One log of each vanilla wood, which the mat must take. */
+    /** One log of each vanilla wood, which the knife must cut. */
     private static final Map<String, Block> VANILLA_LOGS = Map.ofEntries(Map.entry("oak", Blocks.STRIPPED_OAK_LOG),
             Map.entry("spruce", Blocks.SPRUCE_WOOD), Map.entry("birch", Blocks.BIRCH_LOG), Map.entry("jungle", Blocks.JUNGLE_LOG),
             Map.entry("acacia", Blocks.ACACIA_LOG), Map.entry("dark_oak", Blocks.DARK_OAK_LOG), Map.entry("mangrove", Blocks.MANGROVE_LOG),
@@ -58,24 +58,24 @@ public final class StumpWoodsGameTest {
             if (!stump.defaultBlockState().is(STUMPS) || !stump.asItem().builtInRegistryHolder().is(STUMP_ITEMS)) faults.add(id + " not in #crafting_stumps");
             if (!stump.defaultBlockState().is(BlockTags.MINEABLE_WITH_AXE)) faults.add(id + " not axe-mineable");
             if (server.reloadableRegistries().getLootTable(stump.getLootTable()) == LootTable.EMPTY) faults.add(id + " has no loot table");
-            for (var log : BuiltInRegistries.BLOCK.getTagOrEmpty(CraftingMatItem.logs(wood))) {
+            for (var log : BuiltInRegistries.BLOCK.getTagOrEmpty(LogStumps.logs(wood))) {
                 if (PackWoodStumps.IDS.contains(wood)) packLogs++;
-                var named = CraftingMatItem.woodOf(log.value().defaultBlockState());
-                if (!named.equals(Optional.of(wood))) faults.add(log.getRegisteredName() + " lays " + named.orElse("nothing") + ", not " + wood);
+                var named = LogStumps.woodOf(log.value().defaultBlockState());
+                if (!named.equals(Optional.of(wood))) faults.add(log.getRegisteredName() + " makes " + named.orElse("nothing") + ", not " + wood);
             }
         }
         VANILLA_LOGS.forEach((wood, log) -> {
             helper.setBlock(AT, log);
-            CraftingMatItem.woodOf(log.defaultBlockState()).ifPresentOrElse(
-                    w -> CraftingMatItem.lay(helper.getLevel(), helper.absolutePos(AT), w, Direction.EAST, null),
-                    () -> faults.add(BuiltInRegistries.BLOCK.getKey(log) + " takes no mat"));
+            LogStumps.woodOf(log.defaultBlockState()).ifPresentOrElse(
+                    w -> LogStumps.cut(helper.getLevel(), helper.absolutePos(AT), w, Direction.EAST, null),
+                    () -> faults.add(BuiltInRegistries.BLOCK.getKey(log) + " makes no stump"));
             var placed = helper.getBlockState(AT);
             if (!placed.is(CraftingRegistry.STUMPS.get(wood).get()) || placed.getValue(CraftingStumpBlock.FACING) != Direction.EAST) {
                 faults.add(BuiltInRegistries.BLOCK.getKey(log) + " became " + placed);
             }
         });
         helper.setBlock(AT, Blocks.AIR);
-        if (CraftingMatItem.woodOf(Blocks.OAK_PLANKS.defaultBlockState()).isPresent()) faults.add("planks take a mat");
+        if (LogStumps.woodOf(Blocks.OAK_PLANKS.defaultBlockState()).isPresent()) faults.add("planks make a stump");
         ExileCore.LOGGER.info("Stumps: {} registered, {} pack wood logs present here", CraftingRegistry.STUMPS.size(), packLogs);
         if (faults.isEmpty()) helper.succeed();
         else helper.fail(faults.size() + " stump faults: " + String.join("; ", faults.stream().limit(8).toList()));

@@ -6,6 +6,9 @@
     "minecraft:overworld"
   ],
   "drops": "minecraft:entities/phantom",
+  "prey": [
+    "minecraft:player"
+  ],
   "lore": "exile_core.bestiary.minecraft.phantom.lore",
   "behaviour": "exile_core.bestiary.minecraft.phantom.behaviour"
 }

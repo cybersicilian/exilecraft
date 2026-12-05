@@ -1,8 +1,9 @@
 {
   "skill": "freeloading",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Freeloading. Your friends have noticed. They're talking about it.",
-  "trained_by": "eating or sleeping in another player's home (the home's bounds; once per host per five minutes). A \"made by\" mark on dishes was the first draft; it would split dish stacks by cook, so the home stands in for it (#999).",
+  "trained_by": "eating or sleeping in another player's home",
   "stations": "None",
   "root": {
     "name": "Freeloading",
@@ -12,12 +13,8 @@
     {
       "stat": "freeloading.inn_tavern_prices",
       "at99": 0.5,
-      "text": "lower inn and tavern prices"
-    },
-    {
-      "stat": "freeloading.borrowed_tools_wear",
-      "at99": 0.3,
-      "text": "borrowed tools wear slower"
+      "text": "lower inn and tavern prices",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -47,25 +44,25 @@
           "id": "seconds",
           "name": "Seconds",
           "text": "eat twice from a friend's spread",
-          "level": 15
+          "level": 5
         },
         {
           "id": "doggy_bag",
           "name": "Doggy Bag",
           "text": "take a portion of a friend's dish to go",
-          "level": 30
+          "level": 25
         },
         {
           "id": "dine_and_dash",
           "name": "Dine and Dash",
           "text": "once a day, walk out on a tavern tab",
-          "level": 50
+          "level": 40
         },
         {
           "id": "sob_story",
           "name": "Sob Story",
           "text": "a townsfolk who likes you lends you coin you never repay",
-          "level": 70
+          "level": 65
         },
         {
           "id": "guilt_trip",

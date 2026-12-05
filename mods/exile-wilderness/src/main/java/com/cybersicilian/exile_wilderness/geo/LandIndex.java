@@ -30,17 +30,20 @@ final class LandIndex {
     private final Cells cells;
     private final Terrain terrain;
     private final Voices voices;
+    private final NameBook names;
     private final Landmass.Config config;
     private final Executor executor;
     private final Map<String, Landmass> byKey = new ConcurrentHashMap<>();
     private final Map<Long, List<Landmass>> byTile = new ConcurrentHashMap<>();
     private final Set<Long> pending = ConcurrentHashMap.newKeySet();
 
-    LandIndex(long seed, Cells cells, Terrain terrain, Voices voices, Landmass.Config config, Executor executor) {
+    LandIndex(long seed, Cells cells, Terrain terrain, Voices voices, Landmass.Config config, Executor executor,
+              NameBook names) {
         this.seed = seed;
         this.cells = cells;
         this.terrain = terrain;
         this.voices = voices;
+        this.names = names;
         this.config = config;
         this.executor = executor;
     }
@@ -180,9 +183,8 @@ final class LandIndex {
         Landmass.Size size = config.sizeOf(run.size() * (double) step * step / 1e6);
         long h = Seeded.hash(seed, ix, iz, 0x1A4D);
         Voice voice = voices.forRing(cells.ringName(cells.ringOf(cells.cellAt(x, z))), h);
-        String stem = voice.word("stem", Seeded.mix(h, 1));
-        String name = voices.name(voice, size.form(), stem, Seeded.mix(h, 2));
-        Landmass made = new Landmass(key, size, voice.id(), stem, name, step, run.keys(), run.closed(), x, z);
+        NameBook.Named named = names.claim("land:" + key + ":" + size.form(), voices.draws(voice, size.form(), h));
+        Landmass made = new Landmass(key, size, voice.id(), named.stem(), named.name(), step, run.keys(), run.closed(), x, z);
         had = byKey.putIfAbsent(key, made);
         if (had != null) {
             return had;

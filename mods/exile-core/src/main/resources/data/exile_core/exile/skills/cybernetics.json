@@ -1,8 +1,10 @@
 {
   "skill": "cybernetics",
   "area": "odd",
+  "importance": 3,
+  "foundation": "engineering",
   "discovered": "New skill: Cybernetics. Parts of you are under warranty now.",
-  "trained_by": "living with implants: each dawn with an implant working (one credit per implant), and each time one is put to use.",
+  "trained_by": "living with implants and using them",
   "stations": "None",
   "root": {
     "name": "Cybernetics",
@@ -12,12 +14,9 @@
     {
       "stat": "cybernetics.implant_strength_floor",
       "at99": 0.2,
-      "text": "implant strength at the floor"
-    },
-    {
-      "stat": "cybernetics.part_wear_implants",
-      "at99": 0.3,
-      "text": "less part wear from implants"
+      "text": "implant strength at the floor",
+      "kind": "custom",
+      "pending": "#1001"
     }
   ],
   "unlocks": [
@@ -47,25 +46,25 @@
           "id": "phantom_feel",
           "name": "Phantom Feel",
           "text": "feel when an implant is about to fail",
-          "level": 15
+          "level": 5
         },
         {
           "id": "interface",
           "name": "Interface",
-          "text": "work a CelesTech terminal or a computer by touch, without a keyboard",
-          "level": 30
+          "text": "work a terminal or computer by touch, without a keyboard",
+          "level": 25
         },
         {
           "id": "hardened",
           "name": "Hardened",
           "text": "lightning and electric shocks can't knock your implants out",
-          "level": 50
+          "level": 40
         },
         {
           "id": "signal_boost",
           "name": "Signal Boost",
           "text": "an optic implant picks out hostiles through walls within 8 blocks",
-          "level": 70
+          "level": 65
         },
         {
           "id": "uplink",

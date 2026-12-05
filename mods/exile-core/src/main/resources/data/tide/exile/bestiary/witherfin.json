@@ -1,0 +1,15 @@
+{
+  "entity": "tide:witherfin",
+  "kind": "critter",
+  "act": 4,
+  "level": 20,
+  "habitat": [
+    "minecraft:the_nether"
+  ],
+  "drops": "tide:entities/witherfin",
+  "resistances": [
+    "fire"
+  ],
+  "lore": "exile_bestiary.account.tide.witherfin",
+  "behaviour": "exile_core.bestiary.tide.witherfin.behaviour"
+}

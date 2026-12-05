@@ -1,0 +1,91 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "particle": "complicated_bees:block/bee_nest_side",
+    "top": "complicated_bees:block/bee_nest_top",
+    "side": "complicated_bees:block/bee_nest_side",
+    "bottom": "complicated_bees:block/bee_nest_bottom",
+    "top_wax": "complicated_bees:block/bee_nest_top_wax",
+    "side_wax": "complicated_bees:block/bee_nest_side_wax"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#bottom",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#top",
+          "cullface": "up"
+        },
+        "north": {
+          "texture": "#side",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#side",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#side",
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#side",
+          "cullface": "east"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#top_wax",
+          "tintindex": 1,
+          "cullface": "up"
+        },
+        "north": {
+          "texture": "#side_wax",
+          "tintindex": 1,
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#side_wax",
+          "tintindex": 1,
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#side_wax",
+          "tintindex": 1,
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#side_wax",
+          "tintindex": 1,
+          "cullface": "east"
+        }
+      }
+    }
+  ]
+}

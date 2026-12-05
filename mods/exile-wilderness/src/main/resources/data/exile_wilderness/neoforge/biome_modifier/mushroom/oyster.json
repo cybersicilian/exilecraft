@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#exile_wilderness:has_mushroom/oyster",
+  "features": "exile_wilderness:mushroom/oyster",
+  "step": "vegetal_decoration"
+}

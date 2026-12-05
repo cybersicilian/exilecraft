@@ -1,0 +1,19 @@
+{
+  "entity": "goety:necromancer",
+  "kind": "monster",
+  "act": 5,
+  "level": 42,
+  "habitat": [
+    "goety:crypt",
+    "goety:crypt_wing_a",
+    "goety:crypt_wing_b",
+    "minecraft:desert_pyramid",
+    "minecraft:stronghold"
+  ],
+  "drops": "goety:entities/necromancer",
+  "weaknesses": [
+    "blunt"
+  ],
+  "lore": "exile_bestiary.account.goety.necromancer",
+  "behaviour": "exile_core.bestiary.goety.necromancer.behaviour"
+}

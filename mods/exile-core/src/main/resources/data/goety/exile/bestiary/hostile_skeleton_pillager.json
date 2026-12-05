@@ -1,0 +1,18 @@
+{
+  "entity": "goety:hostile_skeleton_pillager",
+  "kind": "monster",
+  "act": 5,
+  "level": 42,
+  "habitat": [
+    "minecraft:pillager_outpost"
+  ],
+  "drops": "goety:entities/hostile_skeleton_pillager",
+  "weaknesses": [
+    "blunt"
+  ],
+  "resistances": [
+    "piercing"
+  ],
+  "lore": "exile_bestiary.account.goety.hostile_skeleton_pillager",
+  "behaviour": "exile_core.bestiary.goety.hostile_skeleton_pillager.behaviour"
+}

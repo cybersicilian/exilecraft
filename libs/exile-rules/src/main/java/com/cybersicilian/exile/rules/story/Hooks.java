@@ -45,6 +45,8 @@ final class Hooks {
         risings(w, out);
         wars(w, out);
         Legacies.find(w, cfg, out);
+        SiteLeads.find(w, cfg, out);
+        Intrigues.find(w, cfg, out);
         return out;
     }
 

@@ -14,7 +14,8 @@ public final class Relationship {
 
     /** What moves a relationship, and by how much. */
     public enum Event {
-        TRADE(1), COURTED(3), WORK_ORDER_DONE(8), LIKED_GIFT(5), DEFENDED_TOWN(10), RELIEF(12), DAILY_DRIFT(0),
+        /** RAPPORT: a word only someone of the player's kind or calling could say (a dialogue tag's ask, once each). */
+        TRADE(1), COURTED(3), RAPPORT(3), WORK_ORDER_DONE(8), LIKED_GIFT(5), DEFENDED_TOWN(10), RELIEF(12), DAILY_DRIFT(0),
         BROKEN_ORDER(-10), THEFT(-25), PARTED(-30), HARMED(-40), TOWN_STARVED(-3);
 
         public final int delta;
@@ -32,6 +33,18 @@ public final class Relationship {
 
     /** Set by Exile Legends; without it every feeling fades. */
     public static volatile Bond bond = (person, player) -> false;
+
+    /** Hears each deed a townsperson felt ({@link Townsperson#feel}), after their regard moved. */
+    @FunctionalInterface
+    public interface Witness {
+        void felt(Townsperson person, java.util.UUID player, Event event);
+    }
+
+    /**
+     * Set by Exile Legends, which keeps a deed worth telling as word of the player and passes it to the person's kin
+     * and friends (docs/townsfolk-and-merchants.md § Word gets around). Without it nobody tells anyone.
+     */
+    public static volatile Witness witness = (person, player, event) -> { };
 
     /**
      * How much faster a player's good feelings grow: Trade's {@code trade.relationships} skill bonus (#1266), 0.5 at

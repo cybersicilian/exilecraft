@@ -19,5 +19,20 @@
       "exile_frontier:block/cryopod/unseal_1",
       "exile_frontier:block/cryopod/unseal_2"
     ]
+  },
+  "entity.caretaker.creak": {
+    "subtitle": "subtitles.exile_frontier.entity.caretaker.creak",
+    "sounds": [
+      {"name": "minecraft:block.copper_trapdoor.open", "type": "event"},
+      {"name": "minecraft:block.copper_trapdoor.close", "type": "event"},
+      {"name": "minecraft:block.copper_door.open", "type": "event"}
+    ]
+  },
+  "entity.caretaker.steam": {
+    "subtitle": "subtitles.exile_frontier.entity.caretaker.steam",
+    "sounds": [
+      {"name": "exile_frontier:block/cryopod/hiss_1", "volume": 0.4, "pitch": 1.4},
+      {"name": "exile_frontier:block/cryopod/hiss_2", "volume": 0.4, "pitch": 1.4}
+    ]
   }
 }

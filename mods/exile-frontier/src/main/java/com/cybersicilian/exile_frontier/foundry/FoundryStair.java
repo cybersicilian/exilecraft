@@ -3,11 +3,13 @@ package com.cybersicilian.exile_frontier.foundry;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.VineBlock;
 import net.minecraft.world.level.block.state.properties.SlabType;
 
 /**
@@ -97,6 +99,27 @@ final class FoundryStair {
                 niche(b, ring, i, y, (i / 3) % 6);
             }
         }
+        vines(b, topY);
+    }
+
+    /** Vines down the wet top of the well, on the wall's inner face, where the cell before it is open. */
+    private static void vines(FoundryBuilder b, int topY) {
+        for (int y = topY - 1; y > topY - DAMP; y--) {
+            if (!walled(b, y)) {
+                continue;
+            }
+            for (Direction out : Direction.Plane.HORIZONTAL) {
+                for (int t = -S; t <= S; t++) {
+                    int x = out.getStepX() * S + (out.getStepX() == 0 ? t : 0);
+                    int z = out.getStepZ() * S + (out.getStepZ() == 0 ? t : 0);
+                    BlockPos at = new BlockPos(x, y, z);
+                    if (b.chance(x, y, z, 3) && b.level().getBlockState(at).isAir()
+                            && b.level().getBlockState(at.relative(out)).isSolidRender(b.level(), at.relative(out))) {
+                        b.set(x, y, z, Blocks.VINE.defaultBlockState().setValue(VineBlock.getPropertyForFace(out), true));
+                    }
+                }
+            }
+        }
     }
 
     /** Whether the shaft has its own wall at y: everywhere outside the halls. */
@@ -125,6 +148,7 @@ final class FoundryStair {
             }
         }
         FoundryPalette.Mix wall = FoundryPalette.CRYPT_WALL;
+        FoundryFurnish furnish = new FoundryFurnish(b);
         switch (kind) {
             case 0 -> { // the crew's bones, laid in the wall
                 b.mix(wx + out.getStepX(), e, wz + out.getStepZ(), wall);
@@ -136,11 +160,18 @@ final class FoundryStair {
             }
             case 1 -> {
                 b.mix(wx + out.getStepX(), e, wz + out.getStepZ(), wall);
-                b.set(wx, e, wz, Blocks.LANTERN);
+                b.set(wx, e, wz, Blocks.AIR);
+                if (!furnish.put(FoundrySuite.ARCHIVE.palette, "lamp_table", wx, e, wz, out.getOpposite())) {
+                    b.set(wx, e, wz, Blocks.LANTERN);
+                }
             }
-            case 2 -> { // an empty slot, dark
+            case 2 -> { // an urn's slot: dark, or holding what was left in it
                 b.mix(wx + out.getStepX(), e, wz + out.getStepZ(), wall);
-                b.set(wx, e, wz, b.chance(wx, e, wz, 2) ? Blocks.COBWEB : Blocks.AIR);
+                b.set(wx, e, wz, b.chance(wx, e, wz, 3) ? Blocks.COBWEB : Blocks.AIR);
+                if (b.chance(wx, e + 1, wz, 2)) {
+                    furnish.put(FoundrySuite.CRYPT.palette, b.chance(wx, e + 2, wz, 2) ? "skull" : "pot", wx, e, wz,
+                            out.getOpposite());
+                }
             }
             case 3 -> {
                 b.mix(wx + out.getStepX(), e, wz + out.getStepZ(), wall);

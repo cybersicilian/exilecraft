@@ -1,0 +1,13 @@
+{
+  "entity": "eternalnether:piglin_hunter",
+  "kind": "monster",
+  "act": 4,
+  "level": 34,
+  "habitat": [
+    "eternalnether:piglin_manor",
+    "minecraft:crimson_forest"
+  ],
+  "drops": "eternalnether:entities/piglin_hunter",
+  "lore": "exile_bestiary.account.eternalnether.piglin_hunter",
+  "behaviour": "exile_core.bestiary.eternalnether.piglin_hunter.behaviour"
+}

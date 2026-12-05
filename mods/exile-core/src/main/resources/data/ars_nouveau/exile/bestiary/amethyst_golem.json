@@ -1,0 +1,17 @@
+{
+  "entity": "ars_nouveau:amethyst_golem",
+  "kind": "creature",
+  "act": 3,
+  "level": 15,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "weaknesses": [
+    "blunt"
+  ],
+  "resistances": [
+    "blades"
+  ],
+  "lore": "exile_bestiary.account.ars_nouveau.amethyst_golem",
+  "behaviour": "exile_core.bestiary.ars_nouveau.amethyst_golem.behaviour"
+}

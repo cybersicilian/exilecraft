@@ -1,0 +1,76 @@
+{
+  "values": [
+    {
+      "id": "create:andesite_alloy",
+      "required": false
+    },
+    {
+      "id": "create:brass_hand",
+      "required": false
+    },
+    {
+      "id": "create:brass_sheet",
+      "required": false
+    },
+    {
+      "id": "create:copper_sheet",
+      "required": false
+    },
+    {
+      "id": "create:iron_sheet",
+      "required": false
+    },
+    {
+      "id": "create:propeller",
+      "required": false
+    },
+    {
+      "id": "create:whisk",
+      "required": false
+    },
+    {
+      "id": "createaddition:brass_rod",
+      "required": false
+    },
+    {
+      "id": "createaddition:copper_rod",
+      "required": false
+    },
+    {
+      "id": "createaddition:copper_wire",
+      "required": false
+    },
+    {
+      "id": "createaddition:iron_rod",
+      "required": false
+    },
+    {
+      "id": "createaddition:iron_wire",
+      "required": false
+    },
+    {
+      "id": "petrolsparts:bevel_cogwheel",
+      "required": false
+    },
+    {
+      "id": "petrolsparts:corner_shaft",
+      "required": false
+    },
+    {
+      "id": "petrolsparts:shaft_half",
+      "required": false
+    },
+    {
+      "id": "tfmg:cast_iron_sheet",
+      "required": false
+    },
+    {
+      "id": "tfmg:fireproof_brick",
+      "required": false
+    },
+    {
+      "id": "tfmg:rubber_sheet",
+      "required": false
+    }
+  ]
+}

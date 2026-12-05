@@ -68,6 +68,11 @@ blocks (x and z from -57 to 57, y 24 down to the Descent chamber at -28) that Fr
 ores and caves inside that box are simply replaced; the ore pack places nothing special there. The Wake Hall's door
 must open onto grass and trees (the first binding is plant fibre): when fewer than 12 fibre plants or 3 trunks stand
 within 32 blocks, Frontier raises a turf pad with grass, ferns and four young trees in front of it (`WakeGrove`, #213).
+The land round the Foundry out to 192 blocks is the **Grove of Einhar**, a privileged place with a biome of its own,
+the order's old coppice; Frontier builds Einhar's Oak and grave, his lodge, the colliers' hearth and a name stone by
+the Wake Road with the Foundry ([grove-of-einhar.md](grove-of-einhar.md)).
+Where you can't walk from that door to the land, Frontier builds a stair to the surface, up or down (`WakeStair`; Ian,
+2026-12-02).
 The Nether landing under the Foundry is built a few seconds after first start, once its chunks have generated under
 a ticket, never on the start-up tick (#424).
 
@@ -95,9 +100,16 @@ with JUnit tests; data in `data/exile_wilderness/drainage/overworld.json`). It t
 mod planned streams one 768-block watershed at a time, so nothing tied its lakes and dead ends to the sea, and its code
 is closed (ARR, obfuscated), so this one is written from its public description, not its code.
 
-- **The plan.** On the first chunk that asks, the whole disc is read from the terrain noise on a 32-block grid, on all
-  but two cores, and cached in the level (`exile_wilderness_drainage`), so only a world's first start pays; the asker
-  waits. The ground is found from the full final density (a coarse scan of the smooth density, then 8-block steps
+- **The plan.** As soon as every level is made and wired (just before the spawn area is prepared; or on the first chunk
+  that asks, if anything asks sooner), the whole disc is read from the terrain noise on a 32-block grid, on all but
+  two cores, and cached in the level (`exile_wilderness_drainage`), so only a world's first start pays; a chunk that
+  wants its water waits. Each thread reads with its own column-cached copy of the router (`world/noise/ColumnReads`:
+  what is marked `flat_cache` once per 4x4 column at y = 0, as chunk fill takes it; `cache_2d` once per column; a shared
+  holder once per point), and the loading screen counts its cells off (`WorldPrep`, below). Reading a `flat_cache` at
+  the height being tried instead is further off wherever one hides a y (Tectonic's mountain ridges, a noise with
+  `y_scale` 1): on BC2027, `/exile_wilderness drainage bench` found 187 of 1,500 heights different, and over 300 cells
+  the plain read 2.3 blocks from the real ground on average (97 at worst) against the cached read's 0.8 (17 at worst,
+  0.7 low on average), at a fortieth of the time. The ground is found from the full final density (a coarse scan of the smooth density, then 8-block steps
   and a bisection): the smooth density alone, which vanilla's aquifers read, strayed 16 blocks on average and 70 at
   worst from this pack's ground (Tectonic, the Boundary Seas' coast), leaving streams in the air or buried. Rain is
   the climate's humidity.
@@ -106,10 +118,12 @@ is closed (ARR, obfuscated), so this one is written from its public description,
 - **Streams.** Rain gathers downstream (less in dry climates, `dry_floor`); a cell carrying `stream_area` (8) cells of
   it has a stream (12 until 1 Dec, about 350 km of them on seed 2027's disc; lowered so the network is as dense as
   Streams Reflowing's, most small valleys carrying one). Width grows with the square root of what it carries over
-  `width_area`: about 5 blocks at its head, 9 once it carries 100 cells, 11 for a river (200 cells), 24 at the widest
-  (Ian, 1 Dec: "streams should be wider", then "still very unimpressive rivers compared to the streams mod"; until
-  the second, 4, 6 at 160 cells and 16). A river runs up to five deep. Width is laid when a chunk carves, so change
-  it before a world is started, or old and new land meet at a seam. It never rises downstream.
+  `width_area` (8, kept equal to `stream_area` so only a headwater is a creek): about 4 blocks at its head, 8 once it
+  carries 40 cells, 18 for a river (200 cells), 32 at the widest, from about 670 cells (Ian, 2 Dec: "Streams and rivers
+  should be generally wider please; 4 blocks wide ain't nothing. (though small creeks can be that small)"; before,
+  1 Dec: "streams should be wider", then "still very unimpressive rivers compared to the streams mod"). A river runs up
+  to five deep. Width is laid when a chunk carves, so change it before a world is started, or old and new land meet
+  at a seam. It never rises downstream.
 - **Course** (`Reach`, `TerrainLattice`). The plan's cells only say where water goes; between them each stretch is
   fitted to the land, the way the water would find it. The ground is read on an 8-block lattice from the terrain
   noise (each node searched from its neighbour's answer, a handful of density readings where the land is smooth;
@@ -183,6 +197,15 @@ is closed (ARR, obfuscated), so this one is written from its public description,
   out over a rim cell and back in looped, and seed 2027's plan failed outright (#1579; `LakeOutletsTest`).
   Sea-level water shut in by land (an inland pool, a stranded stretch of river) stays at sea level and drains under
   the land at that level.
+- **Lake shores** (`Channel.lakeAt`, `LakeShores`). Ian, 2026-12-04, of a lake cut square and walled off above a ravine: "your
+  bodies of water have straight edges and are shit". A lake is no longer its cells' 32-block squares: each column
+  blends its four nearest cells (lake 1, dry 0) at a point the seed wanders up to 0.3 of a cell, and is lake from a
+  blend of 0.35, so corners round, edges meander and the footprint reaches a little past the cells; mostly the shore
+  is where the ground rises over the water. Where the land past the footprint is lower than the water, it rises to
+  meet it as a sloped rim (`LakeShores`): the column beside the water level with its top, each block out one to two lower
+  (noise picks the slope), out to 6 blocks and at most 40 blocks of fill, with its own surface block on top. A lake's
+  seal now runs down to the ground (64 at most) instead of hanging 8 blocks. Laid when a chunk carves, so lakes
+  already generated keep their squares.
 - **Underground.** Where a stream's planned top is more than `tunnel_cover` (8; 5 until 1 Dec's second look) blocks
   below the ground it runs in a tunnel with `headroom` of air; less than that, the ground is cut open over it, a
   gorge where it is deep. It comes out where the land falls
@@ -193,9 +216,15 @@ is closed (ARR, obfuscated), so this one is written from its public description,
   gravel, sand on sand, clay in patches. Water is never left against open air, a cave or lava off the plan: those are
   sealed with the local ground, a low levee down to the ground under it. Where a stream steps down, the upper water is
   set to flow, so the step falls. Frozen biomes freeze it. A column holding anything built is left alone.
-- **Currents** (`Currents`). Streams carry what floats in them by their running water. A river biome's water is plain
-  sea-level water, so there items, mobs, an empty boat and a swimming player are pushed the way the land drains, at
-  `current`. Fish and squid hold; lakes are still. A boat someone steers on a river is not pushed yet (#1581).
+- **Rivers** (`Rivers`, `geo/drainage/RiverHeading`). Ian, 2 Dec: "Rivers should ideally have flows". The top two
+  blocks of a river biome's sea-level water are laid as running water too, so a river shows the flowing texture, has the
+  streams' bubbles and leaves, and carries a boat someone steers (#1581). Downstream is the way the land drains there
+  (`Channel.drift`, the four nearest cells blended), bent within about 70 degrees to the heading with the most open
+  water ahead, so it follows the river's own bends. Only the top two, because vanilla's fish and squid spawn only under
+  plain water. Laid as chunks are made, so older chunks keep their plain rivers.
+- **Currents** (`Currents`). Streams and the top of rivers carry what floats in them by their running water. A river's
+  deeper water, and all of it in older chunks, is plain, so there items, mobs, an empty boat and a swimming player are
+  pushed the way the land drains, at `current`. Fish and squid hold; lakes are still.
 - **Names** (`geo/drainage/Watercourses`, `geo/PlannedWater`). Each stream's course is named, from its source to
   where it ends (the sea, a lake, or the bigger stream it joins; at a fork the branch that gathers the most rain keeps
   the course), and each lake the carving floods. A course that has gathered `river_area` (200) cells of rain by its
@@ -231,8 +260,8 @@ the rest by config as each mod joins in #4). `datapacks/tools/check_ores.py` fai
 or if a vanilla ore feature is still active. Numbers are first drafts, to tune on the tour.
 
 **Rich deposits (#1271).** Beside the plain veins, `exile_ores:deposit_<ore>` (Exile Wilderness's
-`exile_wilderness:deposit` feature) puts 4-6 veins of an ore together at its own depths, one chunk in 64 per ore, only
-in the Frontier ring or beyond (or the ore's own act ring if farther), under a tell on the ground: a host-rock boulder
+`exile_wilderness:deposit` feature) puts 4-6 veins of an ore together at its own depths, one chunk in 64 per ore over
+the whole map (held to its own rocks, below, and tried that much oftener there), only in the Frontier ring or beyond (or the ore's own act ring if farther), under a tell on the ground: a host-rock boulder
 with the ore showing through. They are what a Satiscraftory miner is worth placing on (its throughput is the ore it
 scans under it); `check_datapacks.py` fails a deposit held nearer spawn. Resource Nodes, which made nodes of ore blocks,
 was cut (Ian, 2026-11-30).
@@ -289,6 +318,35 @@ so Nether vents seen from Act 4 are a promise, like the deep diamond below.
 
 Mining tier still gates use: a Tinkers tool mines its own act's tier and below (design bible, content spec), so a
 deep diamond seen early is only a promise.
+
+### Country rock
+
+The stone under a region is one kind (#1775), so its cliffs, riverbeds and boulders match. Each ecoregion (the 640-block
+clumps the biomes share, `RingCells.ecoregionOf`) draws a rock by weight from `country_rock` in Exile Wilderness's
+`rings/overworld.json`. `exile_wilderness:country_rock` (`world/rock/CountryRockFeature`, the first generation step, so
+structures and ores come after) turns plain stone to it from about y 32 up. Below that stone and deepslate stay, so
+cobble and the deep ores do too. A rock whose mod isn't loaded leaves its regions plain stone. Every rock is in
+`#minecraft:base_stone_overworld` and `#minecraft:stone_ore_replaceables` (`everyCountryRockTakesOre`), so every plain
+vein forms in all of them; only the rich deposits are held to rocks (`DEPOSIT_ROCKS` in `datapacks/tools/gen_ores.py`).
+Vanilla's upper granite, diorite and andesite blobs are removed. Against land generated before it (world update 2) the
+rock frays into the old stone over 11 blocks; a chunk already whole is never changed.
+
+| Rock | Weight of 22 | Rich deposits | Gems whose home is that rock |
+|---|---|---|---|
+| Stone | 2 | Coal, iron | Rock Crystal, Pyrite (any stone) |
+| Granite | 3 | Tin, gold | Spessartine, Smoky Quartz, Tourmaline (Heathmoor tors); Moonstone (Fogwood coast); Heliodor, Morganite, Cat's Eye, Kunzite (pegmatites) |
+| Diorite | 2 | Copper, gold, nickel | none |
+| Andesite | 2 | Copper, redstone | none |
+| Tuff | 2 | Redstone, diamond | none |
+| Smooth basalt | 2 | Iron, nickel, diamond | Sunstone (cinder cones); Fire Opal, Peridot (the Nether's basalt deltas) |
+| Sandstone | 2 | Coal, copper, lead | Ammolite (sandstone fossils) |
+| Limestone (Create) | 3 | Zinc, lead, lapis | Amazonite (Sinkwater Karst); Fluorite (Chalk Downs veins) |
+| Shale (Quark) | 2 | Coal, zinc | Jet (coal's heart) |
+| Cragstone (Blooming Nature) | 2 | Iron, gold, lapis | none |
+
+Gem homes are biomes and sites (`docs/progression/gems.json`) and don't move with the country rock: the last column says
+which gems belong to a rock of that kind, not that every region of it has them. Deposits are drawn by the region's rock
+even in old land, where the stone above is still plain.
 
 ## Structures
 
@@ -384,6 +442,51 @@ Its templates' cut blocks are #620, and the Lens tour of its rings is #632.
 
 Frontier's places (craters, Verdigris Wilds shrines, the Dissonance, the Sunken Foundry) sit on top of all this and
 follow the same palette.
+
+### Structure motifs: misused blocks become real decor
+
+Ian, 2026-12-02, of a tavern loft railed with open spruce trapdoors: "Motifs like this in all structures should use
+actual decorative blocks. Trapdoors, rails, etc. which are frequently used for alternate aesthetic purposes - should be
+reconfigured to the decorative blocks." Every structure piece, from any mod and from ours, is rewritten as it is placed:
+after its own processors, before its blocks are set (#1864; `StructureMotifsMixin` on `StructureTemplate.processBlockInfos`,
+Exile Wilderness `world/motif/`). No template is edited. This is #602's step 3 ("swap by processor") for the motifs; plain
+one-for-one swaps by mod stay with #602.
+
+| Motif (`id`) | What the builder placed | What stands instead | Hits (2026-12-02 scan) |
+|---|---|---|---|
+| Railing (`railing`) | An open trapdoor on a floor, its panel over a drop: loft edges, stairwells, galleries, flat roofs | Macaw's balcony rail of the trapdoor's wood, railed on that side (`mcwstairs:{wood}_balcony`) | 2,217 |
+| Shutter (`shutter`) | An open trapdoor flat against a wall, beside glass, a pane, bars or a Macaw's window | Macaw's shutter of its wood, folded back and hinged on the window's side (`mcwwindows:{wood}_shutter`) | 1,428 |
+| Table (`table`) | A fence post on a floor capped by a shut trapdoor, a pressure plate or a carpet | Handcrafted's table of the cap's wood (else the post's), joined with its neighbours; a carpet becomes its cloth | 1,213 |
+| Seat (`seat`) | Stairs with arms: an open trapdoor or a wall sign hugging the stair's side | Handcrafted chair (one stair) or couch (a straight row of 2 to 4) of the stairs' wood; the arms go | 1,127 arms |
+| Log strap (`log_strap`) | A flat, straight rail lying on a log (#1451); curved and sloped rails stay rails | An Exile Wilderness log strap | 309 |
+| Floor (`floor`, #1987) | Shut trapdoors laid side by side as a floor: walkways across halls, galleries, lofts, decks. A group of one half at one height holding a 2×2 square and more than four trapdoors, or a straight bridge of 3+ over a drop with nothing solid beside it | Slabs of the trapdoors' wood at the same walking height: top-half trapdoors become top slabs; bottom-half ones sink into the block below (a top slab over air, planks in the floor they covered), else bottom slabs where the player still stands under what is over them | 2,206 (2026-12-03 scan, 10,644 templates) |
+
+- **Which blocks.** The decor dedup picked them (`docs/progression/families/decor.md`): Handcrafted's chair, table
+  and couch are kept over Macaw's hidden ones, Macaw's shutter is its group's base, and Macaw's balcony is not
+  hidden. A modded wood uses Every Compat's copy (`everycomp:hc/{ns}/{wood}_table`, `mws` for Macaw's Stairs, `mcw`
+  for Windows). A wood with no such piece (iron and copper trapdoors, a wood Every Compat skips) keeps its trapdoor:
+  `WoodPieces` (Exile Core `world/decor/`) only answers with blocks the registry holds.
+- **How it reads a piece.** `PieceView` holds the piece's blocks in world facing and turns each rewrite back to
+  template facing, so a block that does not rotate itself (a balcony's sides, a table's shape) still stands right in a
+  rotated or mirrored piece. Motifs keep no state, so every chunk of a large piece gets the same answer. Only pieces
+  placed into a world are rewritten (world generation, `/place`, a structure block): a Create schematic or a Ponder
+  scene keeps the player's own blocks.
+- **A motif can't crash world generation.** If one throws, the piece keeps its own mod's blocks and the error is
+  logged once per motif (`exile_wilderness/motifs`). A null replacement is ignored (`PieceView.put`). Before this, a
+  curved rail on a log handed the piece a null block and crashed the integrated server on the opening cutscene
+  (2026-12-03).
+- **Left alone, on purpose.** Trapdoors at a piece's edge (what lies past them is another piece's), shutters swung out
+  square to the wall, wall panelling, ceiling and awning trapdoors, single stairs used as chairs with no arms,
+  L-shaped and longer stair rows, and tracks on anything but logs. Planter boxes, trapdoor shelves and the rest of the
+  motifs the scan found are #1865. Of trapdoor floors: hatches (four or fewer, or over a ladder, vine, scaffolding or
+  stair), ceilings (solid over more than a quarter of the group), lone rows beside a wall (shelves, awnings), and
+  iron and copper trapdoors (no slab of their own). A floor cut by a piece's edge is judged on the part in each piece.
+- **Order.** Motifs run one after another over the whole piece: seats and tables claim their trapdoors first, then
+  railings and shutters, then log straps, and floors judge only the shut trapdoors no other motif took.
+- **Turning one off.** `config/exile_wilderness-motifs.toml`, `off = ["shutter"]` and so on; the piece then keeps its
+  own blocks.
+- **Found decor is the player's.** Breaking a structure's table gives a Handcrafted table before the player could make
+  one: Ian's #602 call, "Any kept decor can appear in any ring, and players can take it."
 
 ## Storytelling through the world
 
@@ -538,7 +641,9 @@ about 10,000 blocks radius, and set a world border"). `mods/exile-wilderness` wr
 source at server start (`world/rings/`), and the layout is data: `data/exile_wilderness/rings/overworld.json`.
 
 - **The climate map still decides first.** Tectonic's terrain, Terralith's biomes and ours (through TerraBlender)
-  pick every column as before. The ring layer only filters, so terrain shape never changes.
+  pick every column as before. The ring layer only filters, so terrain shape never changes. A biome in
+  `#exile_wilderness:palette_only` is the exception: the climate map can never return it, so the ring layer's slot
+  sharing is the only thing that places it (#1654, docs/biome-expansion.md § 3).
 - **Rings** (acts confirmed against the ledger, DESIGN-CALLS "world generation: the rings"; the Reaches take no quadrant):
 
   | Ring | Radius | Acts | Brings |
@@ -608,7 +713,7 @@ source at server start (`world/rings/`), and the layout is data: `data/exile_wil
   to the ocean on the other side so you can circumnavigate"; 16 chunks; `boundary_sea` in the ring data,
   `world/sea/`). The polar sea round the south pole: from the land's circle (9,763, the pole less 256) out to the
   pole at 10,019, the same width on every bearing. One biome (`exile_wilderness:boundary_sea`, "Boundary Seas": deep
-  ocean's features, darker water) and one named region ("the Boundary Seas", `Regions.BOUNDARY_SEAS`). Sailing past
+  ocean's features, darker water) and one named region ("Boundary Seas", `Regions.BOUNDARY_SEAS`). Sailing past
   the pole brings you back in on the opposite bearing, as far short of it as you went past (`SeaWrap`,
   `GlobeMap.overPole`), still heading the same way on the map, now toward the Foundry: sail due south over the pole
   and you come up due north on the far meridian, and a straight course out from the Foundry comes home from the
@@ -619,10 +724,33 @@ source at server start (`world/rings/`), and the layout is data: `data/exile_wil
   - *The coast.* The land falls to the sea over its last 512 blocks: when the overworld loads, `SeaWiring` wires its
     noise again with Tectonic's continentalness (`tectonic:noise/raw_continents`, or vanilla's without Tectonic)
     eased toward deep ocean (`SeaContinents`, a density function type), so heights, roughness, rivers and the biome
-    climate all see the coast, and no land or Tectonic island stands past the circle. In code rather than a data
+    climate all see the coast, and no land or Tectonic island stands past the circle. Two hooks, because the game maps
+    a reference two ways: a function's argument (`SeaHolderMixin`) and a spline's coordinate (`SeaCoordinateMixin`,
+    #1636). Tectonic reads its continents through nine spline coordinates and three arguments; before the second hook,
+    neither the coast, the home land nor the lift reached the height splines. In code rather than a data
     pack override, so Tectonic's built-in pack can't win the load order. The coastline wanders inside the band with
     the land's own lie; the circle itself is always sea.
+  - *The home land* (Ian, 2026-12-01: "The sunken foundry NEEDS to start on land"; then "the wake doesn't have to be
+    all land - in fact, it can even have ocean, it just has to be mostly land"; #1673; designed in h-2b55ea). The same
+    wrap lifts the continentalness round the Foundry, the north pole: within 300 blocks it is at least 0.1 (mid-inland in
+    Tectonic's raw continents, whose coast is near -0.15), and the pull eases off over the next 1,500. Even deep sea is
+    land 600 out; by 900 a middling sea is land and a deep one coast; at the Wake's edge (1,200) deep sea stays sea. So
+    the Foundry stands on land, the Wake is mostly land, and its coasts are the noise's own, not a circle. Ground already higher keeps its own. Lakes and rivers
+    still cut it. `boundary_sea.home` in the ring data (`radius`, `shore`, `continentalness`); `BoundarySea.Home`.
+    The ball's noise drew the Wake mostly sea on both seeds measured (93% within 300 blocks on 7345393490440590965,
+    95% on BC2027), with the Foundry under water.
+  - *More land* (Ian, 2026-12-01: "go for 65% land"). `boundary_sea.sea_share` 0.35 holds the ball at 35% sea on
+    every seed by lifting the continents (docs/globe.md § Land and sea).
   - *Ocean structures* (shipwrecks, ruins, monuments) may stand in the Boundary Seas, as in any deep ocean.
+- **Land structures start on dry land** (Ian, 2026-12-01: "there are a number of places here that can't spawn in
+  water; so you'll need to fix that"). Many mods' structures list broad biome tags (`#c:is_overworld` and the like),
+  so their starts would stand on the open sea, a lake or a river. `DryLand` (run after
+  `Structure.findValidGenerationPoint` by `DryLandMixin`, so generation, `/locate` and the world map agree) refuses a
+  start that stands in or on water (the column's surface above its floor, the start within 8 blocks of either), unless
+  the structure belongs there: every biome it may stand in is ocean, river, shore or marsh (`LevelTerrain`); or it is
+  tagged `#exile_wilderness:starts_on_water` (ships, sea islands, bridges, swamp huts, ice structures whose biome
+  lists also name land); or it is an Exile landmark or sky island, which site themselves. Starts far below the water
+  (dungeons under the sea) or far above it (sky islands) are untouched.
 - **World border.** On a world whose border is still vanilla's, Exile Wilderness sets vanilla's overworld border to
   a square 1,024 blocks past the pole (11,043 each way) once the server has started: a backstop for what drifts, its
   wall never seen, since players cross the pole first. A border set with `/worldborder` is left alone, save the land-sized one
@@ -639,8 +767,8 @@ source at server start (`world/rings/`), and the layout is data: `data/exile_wil
   (`DiscBorder`, a mixin on `WorldBorder`: in-bounds checks, the distance to the edge and the portal clamp answer for
   the circle inscribed in vanilla's square). Past a disc's edge a wind blows players back toward the centre
   (`EdgeWind`: a push that grows the farther out, a gust and its sound). A dimension reached through coordinate-mapped portals takes its portal's mapping and
-  follows the overworld's centre: the Nether 1,252, the Undergarden 2,505, the Aether, Otherside and biter dimension
-  10,019, so every exit from inside the overworld's disc lands inside its own. One placed by its content gets what the
+  follows the overworld's centre: the Nether 1,252, the Undergarden 2,505, the biter dimension (the hive, a globe
+  layer reached by the Outlands' burrows, docs/globe.md § Burrows) 5,009, the Aether and Otherside 10,019, so every exit from inside the overworld's disc lands inside its own. One placed by its content gets what the
   content needs, round its own origin: the End 4,000, Twilight Forest 1,500 (exile-world sets its coordinate scale to
   8, as the Nether's; it shipped 0.125, eight times the overworld), the Quiet 1,000, public cyberspace 2,000, the Moon
   2,500 as a square (Cosmonautics maps landings onto the border square). Dimensions that put rooms or plots far out
@@ -690,7 +818,7 @@ share a plan but never the same ruin. Each copy picks the highest dry ground nea
 **Names and lore.** Each copy is named from its builders' culture: syllable sets for the Artificers (clipped,
 brassy, Latinate), the Starwatch (long vowels, light), the Settlers (plain compounds) and the Hollowed (hard stops).
 The syllables are the same tables the land is named from (`geography/voices.json`, "Named geography" below). Titles read like
-"Aelaris Observatory" or "The Observatory at Serwen". Each copy also generates a founder and a last keeper, named
+"Aelaris Observatory" or "Observatory at Serwen". Each copy also generates a founder and a last keeper, named
 by Exile Core's name engine in the same culture (`docs/naming.md`), and its
 book is assembled from them plus lines drawn from its kind's pool. The books point toward the Foundry from wherever
 they stand. Walking in for the first time shows the name as a title and records the place on the player
@@ -786,8 +914,21 @@ more wayside kinds (a toll bridge, a fishing jetty, a charcoal burner's clearing
 Ian (2026-11-29): "In the world gen, I'd like geography to have generated names and regions, just to make it feel
 alive, and have villages, landmarks, etc., key off of terrain and the names. Rivers should have names, etc." (#485)
 
-The land itself is named: regions, seas, islands, rivers, lakes and peaks. Like rings and landmarks, every name and position comes
-from the seed alone, so nothing is saved and every player sees the same map.
+The land itself is named: regions, seas, islands, rivers, lakes and peaks. Like rings and landmarks, every name and position is
+drawn from the seed, and every player sees the same map.
+
+- **One name, one place; no articles** (Ian, 2026-12-01: "many of the locations are prefixed with 'the'. I don't like
+  that. Also make sure there are no duplicate location names"). No form starts with "the": a sea is "Marl Sea", a
+  river "Ashbourne" or "Aelys", the outer water "Boundary Seas", a landmark "Observatory on Greywether Pike".
+  Every namer claims its name in the server's register, `geo/NameBook` (regions and peaks, lands, rivers and lakes
+  traced or planned, landform sites, landmark and capital titles, adopted structures, a founded town's name): a place
+  whose draw another place already holds (case and spacing aside) takes its next draw, and past 48 draws a numeral
+  ("Oak Skerry II"). Founded towns' names are kept out of new draws, and a town's offered names leave out any a place
+  holds. Owners carry the feature's kind, so a region the terrain reads differently is named afresh. The register is
+  the one thing saved: `world/places/NameLedger` keeps it with the overworld, loaded before anything is named, so a
+  place keeps its name across restarts whatever order places are found in. On the 2026-12-01 BC2027 export, before
+  this, 694 of the 970 lands and waters began with "the" and 60 names repeated (Lake Cassium three times).
+  `NameBookTest`, `UniqueNamesTest`.
 
 - **Regions.** A region is a clump of the ring layout's cells claimed by one site. Its edge is where the biomes change,
   and it never crosses a ring. The regions are irregular on purpose (#1420), so they can carry baronies
@@ -814,16 +955,33 @@ from the seed alone, so nothing is saved and every player sees the same map.
     `settlementNamesNow`, which answer from the cache or queue the work.
 
   Its kind is read from probes over its own cells (biome and land height), as fine as the old 9 by 9 over a
-  kilometre: sea, coast, range, fells, snowfield, waste, marsh, vale (a river runs through it), wood or downs. Its name is drawn in the voice of its ring: "the Sedge Fells", "Yarrow Vale" and "the Rowan Fells" in the
-  Wake; "the Vale of Oris" and "the Heights of Caereth" where the Starwatch named the land; "the Braxara Valley"
+  kilometre: sea, coast, range, fells (high, open ground; the Ledger says "Uplands"), snowfield, waste, marsh, vale (a
+  river runs through it), wood, hills (rolling ground that is not high) or downs. Its name is drawn in the voice of its
+  ring: "Sedge Moor", "Yarrow Vale" and "Rowan Knolls" in the Wake;
+  "Vale of Oris" and "Heights of Caereth" where the Starwatch named the land; "Braxara Valley"
   where the Artificers did. A high region also names its highest point ("Harrowling Knott", "Mount Aurex").
+  - *Fells only on open heights* (Ian, 2026-12-04: "Why are so many places named Fells? Let's improve the naming
+    scheme for places"). Fells used to take any land region 45 blocks above the sea or with 60 blocks of relief, ahead
+    of vales, woods and downs, so most hilly country came out fells, and half the Settler fells forms said Fell or
+    Fells. Now high ground is fells only where it is open (wooded, a forest; cut by a river, a vale), relief alone
+    makes hills ("Ash Knolls", "Rowan Howes"), and the Settler fells forms are eight upland words with one Fell
+    (Moor, Heights, Tops, Uplands, High ..., Rigg, Heath). A voice keeps each kind word to one form. Existing worlds
+    keep the names their register holds; a region the terrain now reads as another kind is named afresh.
+    `RegionsTest.reliefAloneIsHillsNotFells`; the globe tool mirrors it (`tools/globe/js/geography.js`).
+  - *Wide voices* (Ian, 2026-12-04: "continue to expand diversity"). Every kind, water, peak and town has six to ten
+    forms in the Settler voice (160 forms to 258), which names nearly all of the Wake and the Settling; Starwatch (68
+    to 116) and Artificer (63 to 107) got more forms too, and name their own towns now ("Seleth Rest", "Castra Velium",
+    "Pons Aurex") where they borrowed Settler's. A form is mostly one voice's own, so a shared ending isn't drawn twice
+    as often. On the globe tool's seed 20261201, distinct endings went from 71 to 97 of 141 regions, 33 to 50 of 77
+    peaks and 22 to 36 of 58 towns, and no region ending is used more than 6 times. Neighbouring regions are not
+    steered apart: with this many forms a repeat next door is about one in nine.
   - *Seas by shape* (Ian, 2026-12-01: "bodies of water need more variety"). A sea region's shape is read by
     `geo/SeaShape`: sixteen rays from its middle out to one and a half region spacings, each to the first land.
     Land close on two opposite bearings (the crossing under two thirds of a spacing) with open water two ways is a
-    **strait** ("the Wether Sound", "the Kyle of Ash", "the Strait of Oris", "Fretum Corant"); land on eleven or more
-    bearings opening one way is a **bay** ("Kettle Bay", "the Marl Firth", "the Gulf of Ys", "Sinus Velex"); land on
-    three or fewer is the open **deeps** ("the Crow Main", "the Deeps of Thal", "Oceanus Brax"); the rest stay a
-    **sea** ("Rush Water", "the Hollin Flow", "the Waters of Serys", "Aequor Corus"). Tuned by `sea_shape` in `overworld.json`. On the
+    **strait** ("Wether Sound", "Kyle of Ash", "Strait of Oris", "Fretum Corant"); land on eleven or more
+    bearings opening one way is a **bay** ("Kettle Bay", "Marl Firth", "Gulf of Ys", "Sinus Velex"); land on
+    three or fewer is the open **deeps** ("Crow Main", "Deeps of Thal", "Oceanus Brax"); the rest stay a
+    **sea** ("Rush Water", "Hollin Flow", "Waters of Serys", "Aequor Corus"). Tuned by `sea_shape` in `overworld.json`. On the
     2026-12-01 export of seed 7345393490440590965 the 210 sea regions read as 147 seas, 30 straits, 26 bays and 7
     deeps. The kinds are `RegionKind` BAY, STRAIT and DEEPS beside SEA (`kind.water()`), so discovery, maps and the
     Ledger treat them as seas.
@@ -831,25 +989,33 @@ from the seed alone, so nothing is saved and every player sees the same map.
     A region keeps its first stem unless an earlier region (a lower site slot within two, in its ring or either next
     to it) drew the same first; then it draws again (`Regions.stem`). It stays a pure function of the key; names
     far apart can still repeat.
+- **Privileged places** (Ian, 2026-12-02: the Foundry's surroundings "should be it's own privileged location -
+  "Grove of Einhar""). A fixed, authored place that outranks the generated geography, the same in every world:
+  `data/exile_wilderness/geography/privileged.json` (`geo/Privileged`, `world/places/PrivilegedPlaces`). Its name is
+  reserved in the register (`privileged:<id>`) before anything is drawn, so no generated place takes it; inside it the
+  location tag and maps name it where the region would be, it is recorded and credited like a region (kind
+  `privileged/<kind>`, no Exploration XP), and landmarks inside nest under it; its biome, if set, is laid over every
+  land column within its radius by the ring layer. The Grove of Einhar round the Foundry is the first
+  ([grove-of-einhar.md](grove-of-einhar.md)).
 - **Islands and lands** (Ian, 2026-12-01: "landmasses as well need their distinct names too"). A landmass is one
   connected run of dry ground; only the sea parts it, so rivers and shores don't cut an island in two
   (`geo/Landmass`, `geo/LandIndex`). It is traced on a 64-block grid over the biomes, or, for an islet the grid
   misses, on an 8-block one, and takes its name from its smallest sample, so it has one name wherever you land.
   Its size class names it in its ring's voice (`landmass.sizes` in `overworld.json`, forms in `voices.json`):
-  - a **skerry** under 0.05 km2 ("Ash Skerry", "the Tooth of Lumis", "Scopulus Vex");
-  - an **islet** under 0.5 ("Whin Holm", "Swaleling Eyot", "the Pearl of Selion", "Insula Corus Minor");
-  - an **isle** under 3 ("the Isle of Brack", "Otter Isle", "Insula Cororum");
+  - a **skerry** under 0.05 km2 ("Ash Skerry", "Tooth of Lumis", "Scopulus Vex");
+  - an **islet** under 0.5 ("Whin Holm", "Swaleling Eyot", "Pearl of Selion", "Insula Corus Minor");
+  - an **isle** under 3 ("Isle of Brack", "Otter Isle", "Insula Cororum");
   - an **island** under 15 ("Caeris", "Seraeth", "Insula Velara");
-  - a **land** past that ("Terra Braxent", "the Cinder Mainland", "Greywetherland").
+  - a **land** past that ("Terra Braxent", "Cinder Mainland", "Greywetherland").
 
   The 2026-12-01 export had land on 30% of the disc: 3 lands (43, 21 and 15 km2), 5 islands, 15 isles, 47 islets
   and some hundreds of skerries; the biggest trace is about 10,000 samples. `Geography.landAt`, `landNow` (never
   waits) and `landWithin` answer it. Landing on an islet or bigger for the first time is a discovery (`land/isle`
   and so on, `discovery_xp` kind `land`); maps letter land that covers a hundredth of the map or more
-  (`Label.LAND`); `{land}` is a landmark-title token ("The Observatory on the Isle of Stan"); and
+  (`Label.LAND`); `{land}` is a landmark-title token ("Observatory on Isle of Stan"); and
   `/exile_wilderness places` lists the land round you.
 - **Rivers and lakes.** A river is one connected run of river biome, traced on an 8-block grid. It takes its name from
-  its smallest sample, so it keeps one name ("the Crowlingbrook", "the Ysilara") from source to sea, wherever you
+  its smallest sample, so it keeps one name ("Crowlingbrook", "Ysilara") from source to sea, wherever you
   meet it. A lake is a small run of still water that closes (a run bigger than the cap is open sea, which the coast
   regions name instead). A trace is capped (20,000 samples), and `/exile_wilderness places` notes a river that runs on
   past it.
@@ -859,11 +1025,11 @@ from the seed alone, so nothing is saved and every player sees the same map.
     coast, a hythe; in a wood, a ley.
   - The name is fixed at the village's start, so the discovery title and Commons' town agree: Exile Commons takes the
     namer over IMC (`settlement_names`) and falls back to `TownNames`.
-  - *Landmarks* take their title from their site when their kind has sited titles: "The Observatory on the Greywether
-    Fells", "Harrowling Knott Observatory", "The Hedge House on the Ashbourne". Founder and keeper are drawn as
+  - *Landmarks* take their title from their site when their kind has sited titles: "Observatory on Greywether
+    Fells", "Harrowling Knott Observatory", "Hedge House on Ashbourne". Founder and keeper are drawn as
     before. The wayside keeps its own names.
   - *Other mods' structures* on the adopted list (#158) either keep their culture title or take their place:
-    "Stronghold on the Sedge Fells", "The Sealed Gate of Aurex in Ashdale" (`landmark_titles.adopted`, with `{label}`
+    "Stronghold on Sedge Moor", "Sealed Gate of Aurex in Ashdale" (`landmark_titles.adopted`, with `{label}`
     and `{own}`).
   - *One naming table.* Landmark names come from `voices.json` too: a landmark's name is its culture's `place`
     word. `LandmarkNames` reads the file from the mod's jar, so worldgen threads need no server; a datapack's copy
@@ -890,11 +1056,16 @@ from the seed alone, so nothing is saved and every player sees the same map.
     (`world/places/Discoveries`, saved data `exile_wilderness_discoveries`). For a few seconds after you step into
     it, the location tag says "Discovered by" them under the place's name.
   - **Exploration XP** (Ian, 2026-11-29). Finding a place for the first time yourself trains Exploration; being first
-    on the server adds a bonus (`first_bonus`, half again). Coming back gives nothing. The XP is sized from a budget,
-    not set by hand (`geo/DiscoveryXp`, `discovery_xp` in `overworld.json`):
+    on the server adds a bonus (`first_bonus`, half again). Coming back gives nothing. The region and the land that hold
+    the world spawn give nothing either (Ian, 2026-12-02: characters began at Exploration 20 to 25): every character
+    wakes in them, so nobody finds them. They are still recorded, named and credited (`Geography.holds`). The XP is
+    sized from a budget, not set by hand (`geo/DiscoveryXp`, `discovery_xp` in `overworld.json`):
     - Each kind's density per square kilometre over the area inside the border, times its weight and its ring's
-      factor (`ring_step`: each ring out is worth half again), adds up to twice the XP of level 99 (13,034,431). So
-      everyone could reach 99 by finding everything, and nobody needs to.
+      factor (`ring_growth`: each ring out is worth three times the one inside it, #1734), adds up to twice the XP of level
+      99 (13,034,431). So everyone could reach 99 by finding everything, and nobody needs to. The rings' shares are
+      measured on the ball; the area itself is still the map's, which counts too many places (#1692).
+    - A place off the overworld's map (a Nether fortress, a Welkin summit) pays as one in the Frontier
+      (`off_map_ring`).
     - The densities of regions, rivers, lakes and peaks were measured on the places tour; villages and landmarks are
       estimates, to refine with a census.
     - Exile Core does the awarding (`compat/WildernessExploration` hands its award over IMC as `exploration_xp`), so
@@ -931,9 +1102,15 @@ from the seed alone, so nothing is saved and every player sees the same map.
 - Always, no compass needed (Ian, 2026-12-01: "always show it", "we don't need the compass at all"; until then only
   while you carried one), a strip across the top of the screen shows the way you face: cardinal letters (north in red), ticks between, and pips for the villages and
   landmarks you've found within 1,024 blocks and the Foundry. It sits under any boss bars.
-- Under it, the location tag names where you are, innermost first, with the region and the water beneath, and
-  brightens for a moment when a name changes; for a few seconds then, it also says who discovered the place first.
+- Under it, the location banner names where you are, innermost first, with the region and the water beneath; for a few
+  seconds after a name changes, it also says who discovered the place first. It is the level-up banners' dusk band
+  (`DuskBanner`, Ian 2026-12-02), with the place's pip as its emblem (a house, a landmark's diamond, a compass needle for
+  a region), and it plays in when you arrive; a name that changes while it shows settles in afresh.
   The server sends it as a `PlaceSync` payload when it changes.
+- In a building (Ian, 2026-12-02: "When you're in a building, it should show what the building is and who owns it as
+  part of the location"), the tag names it first, with its owner beneath ("Tavern", "Owner: Baker of Ashford"), then the
+  landmark or village, the region and the water. This works in every dimension. Going in counts as arriving. What a
+  building is and whose: [houses.md](houses.md) § What a building is.
 - Outside the overworld the card swings, as a compass does there, and marks nothing.
 - The tag shows for four seconds when you arrive somewhere (Ian, 2026-12-01: "it should show briefly"), then fades
   over one and a half; until then it stayed up, and only while you carried a compass (the item tag
@@ -974,10 +1151,27 @@ filled map is the survey map (#239). The plan and what's left is #520.
   - Carried, it draws the map you're on, starts a new map from a blank sheet when you walk off every map it has, and
     letters its maps. New maps go on vanilla's map grid at the atlas's scale (256 blocks a map), so each meets the
     last edge to edge.
+  - Opened, it lists the peaks, villages, landmarks and landforms its maps letter (`client/LandmarkList`, #1814), so the
+    list grows as you explore; the villages, landmarks and landforms wait for the sextant, as on the map. Hovering one
+    rings it on the plate, or points to it from the edge; clicking brings it to the middle.
+  - M opens the atlas you carry, wherever it is (`client/AtlasKey`, Ian, 2026-12-04); without one M does nothing.
+  - Other systems' layers lie over its maps and the minimap (`client/AtlasLayers`, Exile Core's `map/MapLayers`;
+    Ian, 2026-12-04: MineTorio's map screen "Fold into atlas", #2105): air pollution as a sooty wash per chunk,
+    the biter nests a radar has charted (`pollution/NestChart`, shared by everyone in the dimension), MineTorio's
+    map tags and display panels, and the scanner's richness. Each mark is its icon in a coloured ring, named on
+    hover. Right-click with a connected spidertron remote in hand sends the spidertron there (Shift adds a stop).
+  - Other systems' layers lie over its maps and the minimap (`client/AtlasLayers`, Exile Core's `map/MapLayers`;
+    Ian, 2026-12-04: MineTorio's map screen "Fold into atlas", #2105): air pollution as a sooty wash per chunk,
+    the biter nests a radar has charted (`pollution/NestChart`, shared by everyone in the dimension), MineTorio's
+    map tags and display panels, and the scanner's richness. Each mark is its icon in a coloured ring, named on
+    hover. Right-click with a connected spidertron remote in hand sends the spidertron there (Shift adds a stop).
+    Voice chat's mute moved to Ctrl+M and Goety's lich night vision to Shift+M to make room.
   - It sends the maps round you to your client itself (vanilla sends only maps carried loose), as patches of what
     changed.
 - **The minimap** (`client/Minimap`): the atlas's maps laid edge to edge round you, north up, at the bottom right, with
   your arrow. It shows blank parchment where the atlas has no map, nothing without an atlas, and icons but no names.
+  It is the pack's one minimap: MineTorio's is cut (Ian, 2026-12-03; Exile Compat's `minetorio.NoMinimapMixin`), and
+  so is the key to its full map screen, M (Ian, 2026-12-04; `minetorio.CutKeysMixin`).
 - **Checking it:** the Lens tour `atlas`.
 - **Not yet** (#520):
   - Drawing by the drawer's skill: each pixel remembers its detail, and a more skilled drawer redraws it (the layers
@@ -986,6 +1180,36 @@ filled map is the survey map (#239). The plan and what's left is #520.
   - Merging maps of the same square at a cartography table.
 
 **Not yet** (#485): tuning on the tour, and siting generated villages by fords (#131).
+
+## Making a world: stages and the loading screen
+
+Ian, 2026-12-01: "World generation should show a proper progress bar and live feedback please. I also don't want to
+wait 30 minutes to get into a singleplayer world." Vanilla's loading screen counts only the spawn area, so it sat at 0%
+through minutes of the drainage read. Exile Core's `world/prep/WorldPrep` makes the whole wait a list of stages:
+
+| Order | Stage | Driven by | Counted |
+|---|---|---|---|
+| 0 | Opening the world | `ServerAboutToStartEvent` (`PrepLifecycle`) | no |
+| 10 | Laying out the rings | `RingInstaller` | no |
+| 20 | Opening the other dimensions | each level's `LevelEvent.Load` (its name as the detail) | no |
+| 30 | Preparing the spawn area | `prepareLevels` (`mixin/world/PrepareLevelsMixin`) | the screen's own chunk count |
+| 35 | Reading the land for rivers and lakes | `Drainage` | cells |
+| 50 | Waking the world's systems | `ServerStartedEvent`, highest to lowest | no |
+| 60 | Building the Sunken Foundry | `FoundryWorld` (singleplayer; a dedicated server builds it after start) | chunks |
+
+Any mod adds one with `WorldPrep.declare(id, order, seconds, english)` at construction and reports with
+`begin(total)`, `advance(n)`, `detail(text)`, `end()` from any thread; `WorldPrep.beforeSpawn(hook)` runs once every
+level is wired. The screen (`client/prep/PrepPanel`, over `LevelLoadingScreen`) is laid out like Terraria's world
+generation (Ian: "I am thinking of Terraria when I think of the world generation progress bar"): the step being waited
+on in large type, a wide bar for the whole wait with its percentage (stages weighted by their usual seconds; an
+uncounted stage creeps toward its usual time), a thin bar under it for that step, the step's count and time left, and
+in small type "Step n of N" with the clock, the mod the server thread is in right now (`ModAtWork`, a stack sample) and
+the server's latest INFO line (`PrepLog`). The log gets `World prep: ready in ... (stage times)` on both
+sides, so a dedicated server's start is measured too. A new world's first spawn is the Foundry's centre
+(`FoundryWorld.createSpawn`), so the spawn area is the Foundry's own ground, and in singleplayer the Foundry's chunks
+load together under a region ticket instead of one by one. MineTorio's starting patches and crude oil, which read
+their ground one chunk at a time after the start (about 20 s), are cut (Exile Compat's
+`minetorio.NoStartingPatchesMixin`; its ore patches were already off, factory-sim).
 
 ## World updates: new worldgen in old land
 

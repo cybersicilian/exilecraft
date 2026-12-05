@@ -2,23 +2,31 @@ package com.cybersicilian.exile_core.spellcraft.client;
 
 import com.cybersicilian.exile.rules.spellcraft.School;
 import com.cybersicilian.exile_core.spellcraft.Spellcraft;
+import com.cybersicilian.exile_core.ui.client.IconLine;
+import com.cybersicilian.exile_core.ui.client.IconLine.Piece;
 import java.util.List;
 import java.util.Set;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.neoforged.neoforge.client.event.RenderTooltipEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
 /**
  * D&D's components (docs/progression/spellcraft.md, Casting feel): a school's reagent (any item in Iron's
  * {@code <school>_focus} tag) says so on its tooltip, "Component: writes Fire words". The same item is the focus that
- * makes a dual-cast in the off hand.
+ * makes a dual-cast in the off hand. Drawn as a quill and the school's rune ({@link IconLine}); Alt gives the words.
  */
 public final class ComponentTooltip {
     private ComponentTooltip() {}
 
     public static void init() {
         NeoForge.EVENT_BUS.addListener(ItemTooltipEvent.class, ComponentTooltip::onTooltip);
+        NeoForge.EVENT_BUS.addListener(RenderTooltipEvent.GatherComponents.class, ComponentTooltip::icons);
     }
 
     private static void onTooltip(ItemTooltipEvent event) {
@@ -27,8 +35,28 @@ public final class ComponentTooltip {
         if (schools.isEmpty() || lines.isEmpty()) return;
         for (School s : School.values()) {
             if (!schools.contains(s)) continue;
-            lines.add(Math.min(1, lines.size()), Component.translatable("exile_core.spellcraft.component",
-                    Component.translatable("exile_core.spellcraft.school." + s.id())).withStyle(ChatFormatting.DARK_AQUA));
+            lines.add(Math.min(1, lines.size()), words(s));
         }
+    }
+
+    private static void icons(RenderTooltipEvent.GatherComponents event) {
+        if (event.getItemStack().isEmpty()) return;
+        for (School s : Spellcraft.body().focusSchools(event.getItemStack())) {
+            ItemStack rune = rune(s);
+            if (rune.isEmpty()) continue; // no rune item: the words stay
+            IconLine.swap(event.getTooltipElements(), words(s),
+                    List.of(Piece.item(new ItemStack(Items.FEATHER)), Piece.item(rune), Piece.gap(2), Piece.hint()));
+        }
+    }
+
+    private static Component words(School s) {
+        return Component.translatable("exile_core.spellcraft.component",
+                Component.translatable("exile_core.spellcraft.school." + s.id())).withStyle(ChatFormatting.DARK_AQUA);
+    }
+
+    /** Iron's rune of the school, the pack's icon for it. */
+    private static ItemStack rune(School s) {
+        return BuiltInRegistries.ITEM.getOptional(ResourceLocation.fromNamespaceAndPath("irons_spellbooks", s.id() + "_rune"))
+                .map(ItemStack::new).orElse(ItemStack.EMPTY);
     }
 }

@@ -31,6 +31,33 @@ import static org.junit.jupiter.api.Assertions.*;
 /** Laws the review of #1419 pinned: sides never allied, coins never made, everyone named. */
 class RealmLawsTest {
     @Test
+    void foundingCouplesAndParentageMatch() {
+        for (int seed = 0; seed < 20; seed++) {
+            List<Person> people = RealmFixture.setup(seed, 40).genesis().people();
+            Map<PersonId, Person> byId = new HashMap<>();
+            people.forEach(p -> byId.put(p.id(), p));
+            long couples = 0;
+            for (Person p : people) {
+                if (p.spouse().isPresent()) {
+                    Person spouse = byId.get(p.spouse().orElseThrow());
+                    assertNotNull(spouse);
+                    assertEquals(Optional.of(p.id()), spouse.spouse());
+                    assertNotEquals(p.sex(), spouse.sex());
+                    couples++;
+                }
+                if (p.mother().isPresent()) {
+                    Person mother = byId.get(p.mother().orElseThrow());
+                    Person father = byId.get(p.father().orElseThrow());
+                    assertEquals(Person.Sex.FEMALE, mother.sex());
+                    assertEquals(Person.Sex.MALE, father.sex());
+                    assertEquals(Optional.of(father.id()), mother.spouse());
+                }
+            }
+            assertEquals(24, couples);
+        }
+    }
+
+    @Test
     void aDefendersAllyBoundToAnAttackersAllyStaysHome() {
         Hand h = new Hand(config(1), 4);
         HouseId a = h.house(SETTLER);
@@ -102,6 +129,27 @@ class RealmLawsTest {
         assertEquals("Cole", n.givenFree(0, Set.of("Ash", "Bryn"), Set.of()), "walks past the living");
         assertEquals("Cole", n.givenFree(0, Set.of(), Set.of("Ash", "Bryn")), "a fresh name before an old one");
         assertEquals("Ash", n.givenFree(0, Set.of("Bryn", "Cole"), Set.of("Ash")), "an old name before a living one");
+    }
+
+    /** Every founding couple is a woman and a man, so both can have more children, and a mother is a woman (#1765). */
+    @Test
+    void foundersAreAWomanAndAMan() {
+        int couples = 0;
+        for (long seed = 1; seed <= 8; seed++) {
+            RealmState s = RealmFixture.setup(seed, 40).genesis();
+            Map<PersonId, Person> by = new HashMap<>();
+            s.people().forEach(p -> by.put(p.id(), p));
+            for (Person p : s.people()) {
+                String why = "seed " + seed + ": " + p.given() + " (" + p.id().v() + ")";
+                if (p.spouse().isPresent()) {
+                    assertNotEquals(p.sex(), by.get(p.spouse().get()).sex(), why);
+                    couples++;
+                }
+                p.mother().ifPresent(m -> assertEquals(Person.Sex.FEMALE, by.get(m).sex(), "mother of " + why));
+                p.father().ifPresent(f -> assertEquals(Person.Sex.MALE, by.get(f).sex(), "father of " + why));
+            }
+        }
+        assertTrue(couples > 0, "couples checked");
     }
 
     /**

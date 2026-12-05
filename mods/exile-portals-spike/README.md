@@ -1,7 +1,7 @@
 # Exile Portals spike (#1571)
 
 A throwaway client and server mod that answered two questions for Exile Portals (#1572, `docs/globe.md` § Exile Portals).
-It is not in the root composite build and never ships in the pack. The report is on
+It is not in the root build and never ships in the pack. The report is on
 [#1571](https://github.com/cybersicilian/exilecraft/issues/1571). Contact sheets and raw numbers are in `report/`.
 
 **What it does.**

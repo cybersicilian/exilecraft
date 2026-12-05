@@ -29,6 +29,33 @@ public final class SphereField {
     private SphereField() {
     }
 
+    /** Each thread's last block column, its ball and its point (see {@link #point(int, int, double)}). */
+    private static final ThreadLocal<Column> LAST = ThreadLocal.withInitial(Column::new);
+
+    private static final class Column {
+        private int x;
+        private int z;
+        private double radius = Double.NaN;
+        private double[] point;
+    }
+
+    /**
+     * {@link #point(double, double, double)} for a block column, remembered per thread (#1637). A chunk's noise fill
+     * reads its interpolated noises at every cell height of a column in turn, and a warped read's shifts read the same
+     * column again, so most reads repeat the last column. The array is shared: read it, never change it. A new column
+     * gets a new array, so one still held stays as it was.
+     */
+    public static double[] point(int x, int z, double radius) {
+        Column c = LAST.get();
+        if (c.x != x || c.z != z || c.radius != radius) {
+            c.point = point((double) x, (double) z, radius);
+            c.x = x;
+            c.z = z;
+            c.radius = radius;
+        }
+        return c.point;
+    }
+
     /** The sphere point (blocks, +Y toward the centre's pole) a map column stands for; past the rim, over the pole. */
     public static double[] point(double x, double z, double radius) {
         double pole = GlobeMap.poleDistance(radius);

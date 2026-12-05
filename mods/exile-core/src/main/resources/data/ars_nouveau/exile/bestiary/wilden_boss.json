@@ -1,0 +1,12 @@
+{
+  "entity": "ars_nouveau:wilden_boss",
+  "kind": "boss",
+  "act": 5,
+  "level": 42,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "drops": "ars_nouveau:entities/wilden_boss",
+  "lore": "exile_bestiary.account.ars_nouveau.wilden_boss",
+  "behaviour": "exile_core.bestiary.ars_nouveau.wilden_boss.behaviour"
+}

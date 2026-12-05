@@ -1,0 +1,11 @@
+{
+  "entity": "minetorio:small_stinger_flyer",
+  "kind": "monster",
+  "act": 7,
+  "level": 55,
+  "habitat": [
+    "minetorio:biter_dimension"
+  ],
+  "lore": "exile_bestiary.account.minetorio.small_stinger_flyer",
+  "behaviour": "exile_core.bestiary.minetorio.small_stinger_flyer.behaviour"
+}
