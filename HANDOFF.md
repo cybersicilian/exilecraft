@@ -92,6 +92,7 @@ Earlier current-state details are in [the 2 December archive](docs/handoff/pack-
 
 ## Triage
 
+- **High priority** (Ian, 2026-12-04). Agents (one game slot, low load, Ian not playing): [#1332](https://github.com/cybersicilian/exilecraft/issues/1332) small: measure perf pass 4. Run perf.json with JFR on 7405dc4c jars (built from a `git archive` export, no worktree), then on current main. The tour now has a night stop and a snowy-rain stop (de95a298). The 4 Dec run was SIGKILLed after 4 stops when a playtest took the machine. Steps and gotchas are in the issue. Done when docs/performance.md has the before/after table, per-stop medians, 1%-lows and server mspt, plus load averages.
 - Agents: [#2250](https://github.com/cybersicilian/exilecraft/issues/2250) small: apply `Scaling.monsterMultiplier` to mob health and damage on spawn; done when a GameTest shows a level-50 mob outlasting a level-1 one.
 - Agents: [#2256](https://github.com/cybersicilian/exilecraft/issues/2256) small: a CI job for `libs/exile-rules` JUnit and `cargo test`; done when a push runs both.
 - Agents (one game slot, display on): [#2089](https://github.com/cybersicilian/exilecraft/issues/2089) small: reshoot the boss trailer (`tools/lens/boss-trailer.sh`) with the reworked fights; done when the phone copy is sent and the takes show the new moves, deaths and the Keeper's body.
@@ -103,7 +104,6 @@ Earlier current-state details are in [the 2 December archive](docs/handoff/pack-
 - Agents (GameTest slot): [#1995](https://github.com/cybersicilian/exilecraft/issues/1995) medium: Legends' 19 failing GameTests (factions not loaded in the dev run, a shared leader bar, terrain); done when its server reports all required tests passed.
 - Agents (GameTest slot): [#1938](https://github.com/cybersicilian/exilecraft/issues/1938) small: run `RoleGameTest` and tune the raider role goals; done when its six tests pass.
 - Agents (GameTest slot): [#1947](https://github.com/cybersicilian/exilecraft/issues/1947) small: run `DungeonGameTest`, `HunterGameTest`, then its client checks; done when all pass.
-- Agents (one game slot, low machine load): [#1332](https://github.com/cybersicilian/exilecraft/issues/1332) small: perf.json tour before (7405dc4c) and after (0c42f0ea) perf pass 4, with the night stop ([#1883](https://github.com/cybersicilian/exilecraft/issues/1883)); done when docs/performance.md has measured rows.
 - Agents: [#1838](https://github.com/cybersicilian/exilecraft/issues/1838) medium: set 2 of the working blocks, then the sweep [#1842](https://github.com/cybersicilian/exilecraft/issues/1842); done when each is built, compiled and its generator passes `--check`.
 - Agents (GameTest slot): [#1839](https://github.com/cybersicilian/exilecraft/issues/1839) small: fixes on the issue; done when two Tinkers runs fail only #1149.
 - Agents (one game slot): [#2246](https://github.com/cybersicilian/exilecraft/issues/2246) small: take hold of, load, tip and let go of a barrow, hand cart and supply cart in a client; done when the issue's six checks hold, with screenshots of a half and a full pile.
