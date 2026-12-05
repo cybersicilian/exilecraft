@@ -88,6 +88,8 @@ C1 unlocks everything in play; C3 and C5 are what make a player house a peer of 
 
 ## Ian's calls (2026-12-05, by card)
 
+Also in [design-calls-realms.md](../progression/design-calls-realms.md).
+
 - **Council and court days: unparked.** C7 (#1927) is open work again, inside this layer.
 - **A player joins only their company's house.** Players marry NPCs, but the spouse comes into the player house; a
   player's character never joins an NPC house (C5 builds matches this way).
