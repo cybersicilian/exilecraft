@@ -1,0 +1,13 @@
+{
+  "entity": "aether:mimic",
+  "kind": "monster",
+  "act": 5,
+  "level": 36,
+  "habitat": [
+    "aether:bronze_dungeon",
+    "aether:silver_dungeon"
+  ],
+  "drops": "aether:entities/mimic",
+  "lore": "exile_bestiary.account.aether.mimic",
+  "behaviour": "exile_core.bestiary.aether.mimic.behaviour"
+}

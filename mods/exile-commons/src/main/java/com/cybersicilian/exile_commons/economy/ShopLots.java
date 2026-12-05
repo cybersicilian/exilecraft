@@ -56,13 +56,23 @@ public final class ShopLots {
      * {@code Hygiene.priceFactor}); the lot's size is the market's, only the price moves.
      */
     public static Optional<Lot> sells(Market market, Commodity c, double target, int maxStack, double markup) {
+        return sells(market, c, target, maxStack, markup, 0);
+    }
+
+    /**
+     * The same lot, keeping {@code reserve} units back for the town (a day of what its people need, docs/economy.md):
+     * the shopkeeper sells only what lies above it, so the last of the town's fuel is not for sale.
+     */
+    public static Optional<Lot> sells(Market market, Commodity c, double target, int maxStack, double markup,
+                                      double reserve) {
         double stock = market.stock(c.id());
-        int units = Math.min(units(unit(c, stock, target), maxStack), (int) Math.floor(stock));
+        double spare = Math.max(0, stock - Math.max(0, reserve));
+        int units = Math.min(units(unit(c, stock, target), maxStack), (int) Math.floor(spare));
         if (units < 1) return Optional.empty();
         long total = 0;
         for (int i = 0; i < units; i++) total += unit(c, stock - i, target);
         long copper = value(cost(Math.max(1, Math.round(total * markup))));
-        int uses = (int) Math.min(MAX_LOTS, Math.floor(stock / units));
+        int uses = (int) Math.min(MAX_LOTS, Math.floor(spare / units));
         return Optional.of(new Lot(Side.SELLS, c.id(), units, copper, uses));
     }
 

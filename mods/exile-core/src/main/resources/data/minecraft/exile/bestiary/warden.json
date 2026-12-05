@@ -9,6 +9,9 @@
   "resistances": [
     "fire"
   ],
+  "prey": [
+    "minecraft:player"
+  ],
   "lore": "exile_core.bestiary.minecraft.warden.lore",
   "behaviour": "exile_core.bestiary.minecraft.warden.behaviour"
 }

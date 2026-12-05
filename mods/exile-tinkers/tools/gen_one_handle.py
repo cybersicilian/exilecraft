@@ -4,7 +4,7 @@ Every tool definition and station layout that names tconstruct:tough_handle is o
 in its place. Slot counts are kept: a tool that took two tough handles now takes two tool handles; a heavier grip is
 always "takes 2 handles", never a separate part. Every way of making a tough handle or its casts is turned off, the
 part leaves piglin bartering, and the cast collector advancement stops asking for its cast. The item itself is hidden
-from EMI by the ledger (gear.csv, change merge, replaced_by tconstruct:tool_handle).
+from the Catalogue by the ledger (gear.csv, change merge, replaced_by tconstruct:tool_handle).
 
 Run from the repo root after a Tinkers update, against the jar's extracted data folder:
     python3 mods/exile-tinkers/tools/gen_one_handle.py <extracted jar>/data/tconstruct mods/exile-tinkers/src/main/resources

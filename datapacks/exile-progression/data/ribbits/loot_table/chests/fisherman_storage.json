@@ -118,20 +118,20 @@
           ]
         },
         {
-          "type": "minecraft:tag",
-          "name": "c:ingots/copper",
-          "expand": true,
+          "type": "minecraft:item",
           "weight": 5,
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "min": 1,
-                "max": 3
-              }
+                "min": 1.0,
+                "max": 3.0
+              },
+              "add": false
             }
-          ]
+          ],
+          "name": "minecraft:amethyst_shard"
         }
       ],
       "conditions": [

@@ -1,0 +1,11 @@
+{
+  "entity": "tconstruct:earth_slime",
+  "kind": "critter",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "tconstruct:earth_slime_island"
+  ],
+  "lore": "exile_bestiary.account.tconstruct.earth_slime",
+  "behaviour": "exile_core.bestiary.tconstruct.earth_slime.behaviour"
+}

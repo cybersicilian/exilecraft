@@ -174,55 +174,55 @@
     "act": 0
   },
   "meadow:potted_alpine_birch_sapling": {
-    "category": "decor",
+    "category": "plant",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "meadow:potted_alpine_poppy": {
-    "category": "decor",
+    "category": "plant",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "meadow:potted_delphinium": {
-    "category": "decor",
+    "category": "plant",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "meadow:potted_enzian": {
-    "category": "decor",
+    "category": "plant",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "meadow:potted_eriophorum": {
-    "category": "decor",
+    "category": "plant",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "meadow:potted_fire_lily": {
-    "category": "decor",
+    "category": "plant",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "meadow:potted_pine_sapling": {
-    "category": "decor",
+    "category": "plant",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "meadow:potted_saxifrage": {
-    "category": "decor",
+    "category": "plant",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "meadow:potted_yellow_pine_sapling": {
-    "category": "decor",
+    "category": "plant",
     "value": 1,
     "room": "any",
     "act": 0
@@ -306,13 +306,13 @@
     "act": 0
   },
   "meadow:wooden_flower_pot_big": {
-    "category": "decor",
+    "category": "plant",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "meadow:wooden_flower_pot_small": {
-    "category": "decor",
+    "category": "plant",
     "value": 1,
     "room": "any",
     "act": 0

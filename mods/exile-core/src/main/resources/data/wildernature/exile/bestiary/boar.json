@@ -1,0 +1,14 @@
+{
+  "entity": "wildernature:boar",
+  "kind": "creature",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#minecraft:is_forest",
+    "#minecraft:is_savanna",
+    "#minecraft:is_taiga"
+  ],
+  "drops": "wildernature:entities/boar",
+  "lore": "exile_bestiary.account.wildernature.boar",
+  "behaviour": "exile_core.bestiary.wildernature.boar.behaviour"
+}

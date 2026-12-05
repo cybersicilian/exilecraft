@@ -1,8 +1,9 @@
 {
   "skill": "bird_feeding",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Bird Feeding. They're not your friends. They're here for the seeds.",
-  "trained_by": "feeding wild birds: Naturalist's songbirds, parrots, chickens that aren't yours (entity interact with seeds in hand). Petting pets; Husbandry keeps livestock.",
+  "trained_by": "feeding wild birds by hand",
   "stations": "None",
   "root": {
     "name": "Bird Feeding",
@@ -10,14 +11,10 @@
   },
   "bonuses": [
     {
-      "stat": "bird_feeding.drops_birds",
+      "stat": "bird_feeding.feathers",
       "at99": 0.5,
-      "text": "drops from birds"
-    },
-    {
-      "stat": "bird_feeding.birds_flee",
-      "at99": 0.5,
-      "text": "birds flee you less"
+      "text": "chance a bird you feed drops a feather",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -47,25 +44,25 @@
           "id": "birdsong",
           "name": "Birdsong",
           "text": "whistle a bird's call and it comes to you",
-          "level": 15
+          "level": 5
         },
         {
           "id": "molt",
           "name": "Molt",
           "text": "fed birds drop feathers where you stand",
-          "level": 30
+          "level": 25
         },
         {
           "id": "scout_bird",
           "name": "Scout Bird",
           "text": "send a bird ahead and see what it sees for a few seconds",
-          "level": 50
+          "level": 40
         },
         {
           "id": "trinket",
           "name": "Trinket",
           "text": "a fed bird sometimes brings you a nugget or a seed you've never seen",
-          "level": 70
+          "level": 65
         },
         {
           "id": "murmuration",

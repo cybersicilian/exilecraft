@@ -1,0 +1,11 @@
+{
+  "entity": "butterflies:peacemaker_villager",
+  "kind": "monster",
+  "act": 0,
+  "level": 2,
+  "habitat": [
+    "#minecraft:village"
+  ],
+  "lore": "exile_bestiary.account.butterflies.peacemaker_villager",
+  "behaviour": "exile_core.bestiary.butterflies.peacemaker_villager.behaviour"
+}

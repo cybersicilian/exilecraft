@@ -113,4 +113,34 @@ class MerchantsTest {
         m.thank(town, 3);
         assertEquals(5, m.regard(town));
     }
+
+    @Test
+    void theyNeverTakeARoadTheLawShutsAndStayWhenEveryRoadIs() {
+        RoadPlanner.TownView here = town("Here", 0, Map.of("grain", 40.0), Map.of("grain", 2L));
+        RoadPlanner.TownView dear = town("Dear", 200, Map.of("grain", -40.0), Map.of("grain", 6L));
+        RoadPlanner.TownView flat = town("Flat", 200, Map.of("grain", 0.0), Map.of("grain", 2L));
+        List<RoadPlanner.TownView> towns = List.of(here, dear, flat);
+        List<RoadPlanner.LinkView> links = List.of(link(here, dear), link(here, flat));
+        MerchantRules.Law war = (from, to) -> to.equals(dear.id()) ? MerchantRules.Way.SHUT : MerchantRules.Way.FREE;
+        MerchantRules.Plan plan = MerchantRules.next(at(here, 1000), here, towns, links, war).orElseThrow();
+        assertEquals("Flat", plan.to().name(), "the dear town is across a shut border: they go elsewhere");
+        assertTrue(MerchantRules.next(at(here, 1000), here, towns, links, (from, to) -> MerchantRules.Way.SHUT).isEmpty());
+    }
+
+    @Test
+    void aTollIsWeighedAgainstTheGainAndPaidOnTheSalePrice() {
+        assertEquals(12, MerchantRules.toll(Map.of("grain", 10), Map.of("grain", 10L), 120));
+        assertEquals(1, MerchantRules.toll(Map.of("grain", 1), Map.of("grain", 2L), 2), "rounded up: a load pays");
+        assertEquals(0, MerchantRules.toll(Map.of("grain", 30), Map.of("grain", 9L), 0));
+
+        RoadPlanner.TownView here = town("Here", 0, Map.of("grain", 40.0), Map.of("grain", 5L));
+        RoadPlanner.TownView near = town("Near", 200, Map.of("grain", -40.0), Map.of("grain", 6L));
+        RoadPlanner.TownView far = town("Far", 200, Map.of("grain", -40.0), Map.of("grain", 7L));
+        List<RoadPlanner.TownView> towns = List.of(here, near, far);
+        List<RoadPlanner.LinkView> links = List.of(link(here, near), link(here, far));
+        assertEquals("Far", MerchantRules.next(at(here, 1000), here, towns, links).orElseThrow().to().name());
+        MerchantRules.Law tolled = (from, to) -> to.equals(far.id()) ? new MerchantRules.Way(true, 250) : MerchantRules.Way.FREE;
+        assertEquals("Near", MerchantRules.next(at(here, 1000), here, towns, links, tolled).orElseThrow().to().name(),
+                "a quarter of the price at the border eats the dearer town's margin");
+    }
 }

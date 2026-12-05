@@ -1,10 +1,13 @@
 {
   "entity": "minecraft:frog",
-  "kind": "creature",
+  "kind": "critter",
   "act": 1,
   "habitat": [
     "minecraft:mangrove_swamp",
     "minecraft:swamp"
+  ],
+  "prey": [
+    "#minecraft:frog_food"
   ],
   "lore": "exile_core.bestiary.minecraft.frog.lore",
   "behaviour": "exile_core.bestiary.minecraft.frog.behaviour"

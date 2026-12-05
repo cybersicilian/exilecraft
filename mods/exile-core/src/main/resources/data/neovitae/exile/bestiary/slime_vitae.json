@@ -1,0 +1,12 @@
+{
+  "entity": "neovitae:slime_vitae",
+  "kind": "monster",
+  "act": 7,
+  "level": 58,
+  "habitat": [
+    "neovitae:dungeon"
+  ],
+  "drops": "neovitae:entities/slime_vitae",
+  "lore": "exile_bestiary.account.neovitae.slime_vitae",
+  "behaviour": "exile_core.bestiary.neovitae.slime_vitae.behaviour"
+}

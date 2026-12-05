@@ -4,6 +4,7 @@ import com.cybersicilian.exile_core.ExileCore;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
+import java.util.stream.Stream;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.Registry;
@@ -12,9 +13,13 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.feature.HugeFungusConfiguration;
+import net.minecraft.world.level.levelgen.feature.configurations.RandomPatchConfiguration;
 import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.neoforged.neoforge.common.Tags;
@@ -22,20 +27,23 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
  * No static trees anywhere (README rule 1: Dynamic Trees owns trees; Ian, 30 Nov 2026: "dynamic trees EVERYWHERE").
- * After every biome modifier has run, no biome of the overworld or of a dimension whose woods are Exile Core's species
- * ({@link #DIMENSIONS}) may still place a tree feature (a {@link TreeConfiguration}, nested in selectors too) unless the
- * placed feature is in {@code #dynamictrees:feature_canceller_exclusions}, the pack's kept static trees. The rules are
+ * After every biome modifier has run, no biome of the overworld, the Nether or a dimension whose woods are Exile Core's
+ * species ({@link #DIMENSIONS}) may still place a tree feature (a {@link TreeConfiguration} or a huge fungus, nested in
+ * selectors and random patches too), in whatever decoration step, unless the placed feature is in {@code #dynamictrees:feature_canceller_exclusions}, the pack's kept static trees. The rules are
  * {@code trees/exile_core/world_gen/feature_cancellers.json} and the {@code remove_static_trees} biome modifiers; this
  * proves they held for every biome the pack ships. Registered by {@link ExileCompat} only when Dynamic Trees is loaded.
  * {@code tools/pack-audit/static_trees.py} is the offline twin, and also sees mod tree types without a
- * {@link TreeConfiguration}.
+ * {@link TreeConfiguration}, template pools and the recorded exceptions.
  */
 @PrefixGameTestTemplate(false)
 public final class StaticTreesGameTest {
     private static final TagKey<PlacedFeature> KEPT = TagKey.create(Registries.PLACED_FEATURE,
             ResourceLocation.fromNamespaceAndPath(ExileCompat.DYNAMIC_TREES, "feature_canceller_exclusions"));
-    /** The other dimensions whose biomes grow Exile Core's species (#812), by biome namespace. */
-    private static final Set<String> DIMENSIONS = Set.of("twilightforest", "aether", "undergarden", "deeperdarker");
+    /** The other dimensions whose biomes grow Exile Core's species (#812) or Dynamic Trees' (the sky isles), by biome namespace. */
+    private static final Set<String> DIMENSIONS =
+            Set.of("twilightforest", "aether", "undergarden", "deeperdarker", "exile_wilderness");
+    /** Its Nether biomes keep trees of basalt and trees that hang from the ceiling (DESIGN-CALLS.md, the #812 audit). */
+    private static final String INCENDIUM = "incendium";
 
     private StaticTreesGameTest() {}
 
@@ -55,19 +63,46 @@ public final class StaticTreesGameTest {
         else h.fail(found.size() + " static trees: " + String.join("; ", found));
     }
 
-    /** Overworld biomes (both tags, less Terralith's floating alpha islands, which no populator reaches) and {@link #DIMENSIONS}'. */
+    /** Garnished's custom feature does not necessarily expose a vanilla huge-fungus configuration (#1375). */
+    @GameTest(template = "empty", templateNamespace = ExileCore.MODID, batch = "exile_trees", timeoutTicks = 20)
+    public static void soulSandValleyDoesNotPlaceStaticSepia(GameTestHelper h) {
+        Registry<Biome> biomes = h.getLevel().registryAccess().registryOrThrow(Registries.BIOME);
+        var valleyKey = ResourceKey.create(Registries.BIOME, ResourceLocation.withDefaultNamespace("soul_sand_valley"));
+        var valley = biomes.getHolder(valleyKey);
+        if (valley.isEmpty() || !audited(valley.get())) {
+            h.fail("Soul sand valley is missing or excluded from the static tree audit");
+            return;
+        }
+        var sepia = ResourceKey.create(Registries.PLACED_FEATURE,
+                ResourceLocation.fromNamespaceAndPath("garnished", "sepia_fungus_tree_placed"));
+        for (HolderSet<PlacedFeature> step : valley.get().value().getGenerationSettings().features())
+            for (Holder<PlacedFeature> feature : step)
+                if (feature.is(sepia)) {
+                    h.fail("Soul sand valley still places Garnished's static sepia fungus");
+                    return;
+                }
+        h.succeed();
+    }
+
+    /** Overworld biomes (both tags), the Nether's but {@link #INCENDIUM}'s, and {@link #DIMENSIONS}'. */
     private static boolean audited(Holder.Reference<Biome> b) {
-        ResourceLocation id = b.key().location();
-        if (DIMENSIONS.contains(id.getNamespace())) return true;
-        if (id.getNamespace().equals("terralith") && id.getPath().startsWith("alpha_islands")) return false;
-        return b.is(BiomeTags.IS_OVERWORLD) || b.is(Tags.Biomes.IS_OVERWORLD);
+        String mod = b.key().location().getNamespace();
+        if (DIMENSIONS.contains(mod)) return true;
+        return b.is(BiomeTags.IS_OVERWORLD) || b.is(Tags.Biomes.IS_OVERWORLD)
+                || b.is(BiomeTags.IS_NETHER) && !mod.equals(INCENDIUM);
     }
 
     /** The feature type of the first static tree a placed feature places, or null (none, or a kept one). */
     private static String staticTreeType(Holder<PlacedFeature> f) {
         if (f.is(KEPT)) return null;
-        return f.value().getFeatures().filter(c -> c.config() instanceof TreeConfiguration)
+        return shown(f.value()).filter(c -> c.config() instanceof TreeConfiguration || c.config() instanceof HugeFungusConfiguration)
                 .map(c -> String.valueOf(BuiltInRegistries.FEATURE.getKey(c.feature())))
                 .findFirst().orElse(null);
+    }
+
+    /** The features a placed feature comes to, looking into random patches, which {@code getFeatures} does not. */
+    private static Stream<ConfiguredFeature<?, ?>> shown(PlacedFeature f) {
+        return f.getFeatures().flatMap(c -> c.config() instanceof RandomPatchConfiguration p
+                ? shown(p.feature().value()) : Stream.of(c));
     }
 }

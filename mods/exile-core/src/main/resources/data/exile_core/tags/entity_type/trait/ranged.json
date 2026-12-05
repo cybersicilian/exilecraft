@@ -1,0 +1,80 @@
+{
+  "values": [
+    "minecraft:blaze",
+    "minecraft:breeze",
+    "minecraft:ghast",
+    "minecraft:guardian",
+    "minecraft:elder_guardian",
+    "minecraft:shulker",
+    "minecraft:evoker",
+    "minecraft:ender_dragon",
+    {
+      "id": "quark:forgotten",
+      "required": false
+    },
+    {
+      "id": "alexscaves:brainiac",
+      "required": false
+    },
+    {
+      "id": "alexscaves:gammaroach",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:straddler",
+      "required": false
+    },
+    {
+      "id": "spawn:barbed",
+      "required": false
+    },
+    {
+      "id": "spawn:coastal_crab",
+      "required": false
+    },
+    {
+      "id": "spawn:spider_crab",
+      "required": false
+    },
+    {
+      "id": "twilightforest:carminite_ghastguard",
+      "required": false
+    },
+    {
+      "id": "twilightforest:carminite_ghastling",
+      "required": false
+    },
+    {
+      "id": "twilightforest:ur_ghast",
+      "required": false
+    },
+    {
+      "id": "twilightforest:death_tome",
+      "required": false
+    },
+    {
+      "id": "twilightforest:slime_beetle",
+      "required": false
+    },
+    {
+      "id": "twilightforest:stable_ice_core",
+      "required": false
+    },
+    {
+      "id": "twilightforest:troll",
+      "required": false
+    },
+    {
+      "id": "twilightforest:hydra",
+      "required": false
+    },
+    {
+      "id": "undergarden:minion",
+      "required": false
+    },
+    {
+      "id": "undergarden:rotbelcher",
+      "required": false
+    }
+  ]
+}

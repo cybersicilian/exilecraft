@@ -111,6 +111,11 @@ public final class Drainage {
         return start(level).join().orElse(null);
     }
 
+    /** Waits for the overworld's plan, off the server thread. */
+    public static void await(ServerLevel level) {
+        start(level).join();
+    }
+
     /** The plan if it is ready, without waiting; null while it is worked out or when drainage is off. */
     public static Planned now() {
         CompletableFuture<Optional<Planned>> f = pending;
@@ -197,7 +202,7 @@ public final class Drainage {
                 check.setPriority(Thread.MIN_PRIORITY);
                 check.start(); // a log line only: the plan doesn't wait on it
             }
-            Channel channel = new Channel(plan, seed);
+            Channel channel = new Channel(plan, seed, land::surfaceNear);
             return Optional.of(new Planned(channel, Watercourses.of(channel, config.riverArea()), config, ms, cached));
         } catch (RuntimeException ex) {
             READ.end();

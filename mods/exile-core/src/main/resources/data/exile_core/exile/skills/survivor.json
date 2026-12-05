@@ -1,0 +1,120 @@
+{
+  "skill": "survivor",
+  "area": "super",
+  "importance": 4,
+  "discovered": "New skill: Survivor. Against the odds, and several experts.",
+  "trained_by": "training any skill under it",
+  "stations": "None",
+  "groups": [
+    {
+      "id": "camp",
+      "name": "Camp",
+      "skills": [
+        "bushcraft",
+        "firemaking"
+      ]
+    },
+    {
+      "id": "endurance",
+      "name": "Endurance",
+      "skills": [
+        "resilience",
+        "last_legs",
+        "running_away",
+        "fasting",
+        "clumsiness",
+        "self_awareness"
+      ]
+    },
+    {
+      "id": "affinities",
+      "name": "Affinities",
+      "skills": [
+        "emberskin",
+        "shivering",
+        "grounding",
+        "antivenom",
+        "corrosion",
+        "rotproof",
+        "spellshock",
+        "deep_breaths",
+        "afterglow",
+        "under_pressure"
+      ]
+    },
+    {
+      "id": "rest",
+      "name": "Rest",
+      "skills": [
+        "napping",
+        "insomnia",
+        "standing_still",
+        "recovery"
+      ]
+    },
+    {
+      "id": "stomach",
+      "name": "Stomach",
+      "skills": [
+        "eating",
+        "licking"
+      ]
+    }
+  ],
+  "root": {
+    "name": "Survivor",
+    "text": "Free: names Survivor as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "survivor.learning",
+      "at99": 0.25,
+      "text": "Survivor skills train faster",
+      "kind": "custom"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "a Survivor skill you find starts at level 5"
+    },
+    {
+      "level": 45,
+      "text": "a Survivor skill you find starts at level 10"
+    },
+    {
+      "level": 70,
+      "text": "a Survivor skill you find starts at level 15"
+    },
+    {
+      "level": 99,
+      "text": "a Survivor skill you find starts at level 20"
+    }
+  ],
+  "branches": [
+    {
+      "id": "mastery",
+      "name": "Mastery",
+      "nodes": [
+        {
+          "id": "camp_cure",
+          "name": "Camp Cure",
+          "text": "a meal eaten beside a lit campfire clears one harmful effect",
+          "level": 15
+        },
+        {
+          "id": "too_stubborn",
+          "name": "Too Stubborn",
+          "text": "under a quarter health, poison and wither can't take hold of you",
+          "level": 40
+        },
+        {
+          "id": "left_for_dead",
+          "name": "Left for Dead",
+          "text": "hurt under a quarter health while you sneak, and every hostile within 16 blocks loses you for 5 seconds, or until you strike, once a minute",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

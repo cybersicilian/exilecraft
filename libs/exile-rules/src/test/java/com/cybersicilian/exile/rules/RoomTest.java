@@ -176,4 +176,43 @@ class RoomTest {
         for (FurnitureSpec f : pieces) box.furniture.put(new Pos(x++, 1, 5), f);
         return box;
     }
+
+    @Test
+    void qualityAndAestheticsAddUpToTheScore() {
+        FurnitureSpec picture = new FurnitureSpec("painting", "picture", 2, "any", 0);
+        RoomScan.Room room = RoomScan.scan(room(List.of(BED, CHAIR, CHAIR, LAMP, picture)), new Pos(1, 1, 3), 4096);
+        RoomScore s = RoomScore.of(room, 0);
+        assertEquals(HomeScore.houseRoomScore(room, 0), s.total(), 1e-9);
+        double factors = s.size() * s.light();
+        assertEquals((6 + 3 + 1.5 + 2) * factors, s.quality(), 1e-9, "bed, a chair and half the second, lamp");
+        assertEquals(2 * factors, s.aesthetics(), 1e-9, "the picture is looked at, not used");
+        RoomScore.Part seats = s.parts().stream().filter(p -> p.category().equals("seat")).findFirst().orElseThrow();
+        assertEquals(2, seats.count());
+        RoomScan.Room third = RoomScan.scan(room(List.of(BED, CHAIR, CHAIR, CHAIR, LAMP, picture)), new Pos(1, 1, 3), 4096);
+        assertEquals(s.share(seats, seats.next()), RoomScore.of(third, 0).quality() - s.quality(), 1e-9, "next is what one more adds");
+    }
+
+    @Test
+    void bareWallsCostOnlyLooksAndLitterComesOffLooksFirst() {
+        FurnitureSpec picture = new FurnitureSpec("painting", "picture", 2, "any", 0);
+        RoomScan.Room worked = RoomScan.scan(room(List.of(BED, LAMP, picture)), new Pos(1, 1, 3), 4096);
+        RoomScan.Room dug = new RoomScan.Room(true, worked.interior(), worked.doors(), worked.windowCells(), worked.lights(),
+                worked.furniture(), worked.floorArea(), worked.walls(), worked.walls());
+        assertTrue(worked.walls() > 0);
+        RoomScore fine = RoomScore.of(worked, 0), rough = RoomScore.of(dug, 0);
+        assertEquals(fine.quality(), rough.quality(), 1e-9);
+        assertEquals(fine.aesthetics() * RoomScore.BARE_FINISH, rough.aesthetics(), 1e-9);
+        RoomScore littered = RoomScore.of(worked, 2);
+        assertEquals(Math.max(0, fine.total() - 2 * HomeScore.GARBAGE_PENALTY), littered.total(), 1e-9);
+        assertEquals(0, littered.aesthetics(), 1e-9, "4 points of litter outweigh the picture");
+        assertTrue(littered.quality() < fine.quality());
+    }
+
+    @Test
+    void houseSharesSayWhatEachRoomCounts() {
+        double[] shares = HomeScore.houseShares(List.of(new HomeScore.HouseRoom("kitchen", 5, false),
+                new HomeScore.HouseRoom("bedroom", 9, true), new HomeScore.HouseRoom("kitchen", 8, false),
+                new HomeScore.HouseRoom("kitchen", 4, false), new HomeScore.HouseRoom("study", 0, false)));
+        assertArrayEquals(new double[] {0.25, 1, 1, 0, 0}, shares);
+    }
 }

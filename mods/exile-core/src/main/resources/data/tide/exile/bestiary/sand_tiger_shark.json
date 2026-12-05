@@ -1,0 +1,13 @@
+{
+  "entity": "tide:sand_tiger_shark",
+  "kind": "critter",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#c:is_desert",
+    "#c:is_badlands"
+  ],
+  "drops": "tide:entities/sand_tiger_shark",
+  "lore": "exile_bestiary.account.tide.sand_tiger_shark",
+  "behaviour": "exile_core.bestiary.tide.sand_tiger_shark.behaviour"
+}

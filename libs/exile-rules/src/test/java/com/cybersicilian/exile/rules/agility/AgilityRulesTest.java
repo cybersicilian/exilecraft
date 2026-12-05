@@ -47,7 +47,7 @@ class AgilityRulesTest {
     @Test
     void staminaGrowsWithPicksAndCostsGrowWithArmour() {
         assertEquals(100, AgilityRules.maxStamina(0, BodyPenalties.NONE, CFG), 1e-9);
-        assertEquals(150, AgilityRules.maxStamina(5, BodyPenalties.NONE, CFG), 1e-9);
+        assertEquals(149.4, AgilityRules.maxStamina(5, BodyPenalties.NONE, CFG), 0.05, "five raises, each a little less");
         assertEquals(10, AgilityRules.staminaCost(10, 0, 0, CFG), 1e-9);
         assertEquals(14, AgilityRules.staminaCost(10, 20, 0, CFG), 1e-9);
         assertEquals(7, AgilityRules.staminaCost(10, 0, 0.3, CFG), 1e-9);
@@ -67,7 +67,9 @@ class AgilityRulesTest {
         assertEquals(1, AgilityRules.parcoolLevel("breakfall"));
         assertEquals(20, AgilityRules.parcoolLevel("wall_run"));
         assertEquals(30, AgilityRules.parcoolLevel("slide"));
-        assertEquals(40, AgilityRules.parcoolLevel("wall_jump"));
+        assertEquals("agility.kick_off", AgilityRules.parcoolPerk("wall_jump"), "Kick Off opens the wall jump");
+        assertEquals("agility.vault", AgilityRules.parcoolPerk("vault"));
+        assertEquals(null, AgilityRules.parcoolPerk("wall_run"));
         assertEquals(45, AgilityRules.parcoolLevel("long_jump"));
         assertEquals(60, AgilityRules.parcoolLevel("ride_zipline"));
         assertEquals(10, AgilityRules.parcoolLevel("vault"), "unlisted actions open at 10");

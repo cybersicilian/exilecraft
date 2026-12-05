@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#exile_wilderness:has_mushroom/puffball",
+  "features": "exile_wilderness:mushroom/puffball",
+  "step": "vegetal_decoration"
+}

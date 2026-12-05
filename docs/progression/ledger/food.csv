@@ -2531,3 +2531,11 @@ hexalia,hexalia:chillberry_pie,,item,0,Hexalia crop or dish,exile:kitchen,cookin
 hexalia,hexalia:galeberries_cookie,,item,4,Hexalia crop or dish,exile:kitchen,cooking,5,keep,none,,Food row: 160 kcal
 hexalia,hexalia:mandrake_stew,,item,1,Hexalia crop or dish,exile:kitchen,cooking,5,keep,none,,Food row: 420 kcal
 hexalia,hexalia:spicy_sandwich,,item,0,Hexalia crop or dish,exile:kitchen,cooking,5,keep,none,,Food row: 520 kcal
+exile_core,exile_core:thrush_egg,Thrush Egg,item,0,Laid by its bird into a nest,,,,keep,core-hook,,verb: hatches: laid by exile_wilderness:thrush into hay and twig nests; a fed bird hatches it; an egg in #c:eggs recipes (#599)
+exile_core,exile_core:wren_egg,Wren Egg,item,0,Laid by its bird into a nest,,,,keep,core-hook,,verb: hatches: laid by exile_wilderness:wren into hay and twig nests; a fed bird hatches it; an egg in #c:eggs recipes (#599)
+exile_core,exile_core:finch_egg,Finch Egg,item,0,Laid by its bird into a nest,,,,keep,core-hook,,verb: hatches: laid by exile_wilderness:finch into hay and twig nests; a fed bird hatches it; an egg in #c:eggs recipes (#599)
+exile_core,exile_core:woodpecker_egg,Woodpecker Egg,item,0,Laid by its bird into a nest,,,,keep,core-hook,,verb: hatches: laid by exile_wilderness:woodpecker into hay and twig nests; a fed bird hatches it; an egg in #c:eggs recipes (#599)
+exile_core,exile_core:kingfisher_egg,Kingfisher Egg,item,0,Laid by its bird into a nest,,,,keep,core-hook,,verb: hatches: laid by exile_wilderness:kingfisher into hay and twig nests; a fed bird hatches it; an egg in #c:eggs recipes (#599)
+exile_core,exile_core:heron_egg,Heron Egg,item,0,Laid by its bird into a nest,,,,keep,core-hook,,verb: hatches: laid by exile_wilderness:heron into hay and twig nests; a fed bird hatches it; an egg in #c:eggs recipes (#599)
+exile_core,exile_core:crane_egg,Crane Egg,item,0,Laid by its bird into a nest,,,,keep,core-hook,,verb: hatches: laid by exile_wilderness:crane into hay and twig nests; a fed bird hatches it; an egg in #c:eggs recipes (#599)
+exile_core,exile_core:quail_egg,Quail Egg,item,0,Laid by its bird into a nest,,,,keep,core-hook,,verb: hatches: laid by exile_wilderness:quail into hay and twig nests; a fed bird hatches it; an egg in #c:eggs recipes (#599)

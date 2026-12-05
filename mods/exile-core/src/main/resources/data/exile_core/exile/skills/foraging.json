@@ -1,7 +1,8 @@
 {
   "skill": "foraging",
   "area": "settle",
-  "trained_by": "Picking wild plants, herbs, mushrooms and berries, and catching critters with a bug net",
+  "importance": 2,
+  "trained_by": "picking wild plants, herbs, mushrooms and berries, and netting critters",
   "stations": "None",
   "root": {
     "name": "Foraging",
@@ -10,19 +11,23 @@
   "bonuses": [
     {
       "stat": "foraging.yield",
-      "at99": 0.3,
-      "text": "forage"
+      "at99": 0.5,
+      "text": "chance of one more of what you forage",
+      "kind": "drops",
+      "blocks": "trains"
     },
     {
       "stat": "foraging.net_catch",
       "at99": 0.3,
-      "text": "net catch chance"
+      "text": "net catch chance",
+      "kind": "custom",
+      "pending": "#916"
     }
   ],
   "unlocks": [
     {
       "level": 1,
-      "text": "forage, and the Butterflies mod's net (critters go into bottles and terrariums)"
+      "text": "forage; catch critters with a net"
     },
     {
       "level": 30,
@@ -50,25 +55,25 @@
           "id": "season_sense",
           "name": "Season Sense",
           "text": "the Ledger shows which wild plants are in season, and where",
-          "level": 15
+          "level": 5
         },
         {
           "id": "forage_patch",
           "name": "Forage Patch",
           "text": "a patch you mark shows on your map with its regrowth",
-          "level": 30
+          "level": 25
         },
         {
           "id": "wild_cutting",
           "name": "Wild Cutting",
           "text": "take a cutting from a wild plant and grow it at home",
-          "level": 50
+          "level": 40
         },
         {
           "id": "wild_seed",
           "name": "Wild Seed",
           "text": "wild crops you forage drop seed of a fresh line for Farming's Breeder",
-          "level": 70
+          "level": 65
         },
         {
           "id": "rare_find",
@@ -86,25 +91,25 @@
           "id": "net_sweep",
           "name": "Net Sweep",
           "text": "one swing of the net catches every critter in a small arc",
-          "level": 15
+          "level": 5
         },
         {
           "id": "critter_lure",
           "name": "Critter Lure",
           "text": "a bait jar that draws a biome's critters at night",
-          "level": 30
+          "level": 25
         },
         {
           "id": "terrarium",
           "name": "Terrarium",
           "text": "a planted terrarium keeps several critters alive together, as decor",
-          "level": 50
+          "level": 40
         },
         {
           "id": "glowkeeper",
           "name": "Glowkeeper",
           "text": "fireflies and glow critters in jars light a room",
-          "level": 70
+          "level": 65
         },
         {
           "id": "collector",
@@ -122,25 +127,25 @@
           "id": "bark_tan",
           "name": "Bark Tan",
           "text": "strip bark from wild trees to tan hides at the tanning rack, without alum",
-          "level": 15
+          "level": 5
         },
         {
           "id": "wild_fibre",
           "name": "Wild Fibre",
           "text": "nettle and reed spin into cordage at the loom",
-          "level": 30
+          "level": 25
         },
         {
           "id": "poultice",
           "name": "Poultice",
           "text": "chew herbs into a field poultice that treats a limb",
-          "level": 50
+          "level": 40
         },
         {
           "id": "tinder",
           "name": "Tinder",
           "text": "find tinder anywhere and start a fire in the rain",
-          "level": 70
+          "level": 65
         },
         {
           "id": "off_the_land",

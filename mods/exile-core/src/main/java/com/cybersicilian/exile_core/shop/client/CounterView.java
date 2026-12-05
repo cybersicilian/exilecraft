@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.shop.client;
 
 import com.cybersicilian.exile_core.shop.CounterTrade;
 import com.cybersicilian.exile_core.shop.ShopCounter;
+import com.cybersicilian.exile_core.ui.client.IconLine;
 import com.mojang.datafixers.util.Either;
 import java.util.ArrayList;
 import java.util.List;
@@ -21,7 +22,8 @@ import net.neoforged.neoforge.network.PacketDistributor;
 /**
  * The counter strip of the shop window: a header ("Counter", the credit its goods are worth, Sell and Return) over
  * nine slots, plus what the window learns from the server's quotes: slot tints (market goods gold, goods the
- * merchant buys green, counter goods nobody buys red) and the slot tooltips that say what a stack sells for here.
+ * merchant buys green, counter goods nobody buys red, and stolen goods red with a red hand wherever they are) and the
+ * slot tooltips that say what a stack sells for here, or why it won't sell.
  * The counter's slots themselves are ordinary menu slots, so clicks, drags and number keys work on them as on any
  * container.
  */
@@ -74,13 +76,22 @@ final class CounterView {
         return c;
     }
 
-    /** A quoted slot's background: gold for a market good, green for goods sold here, red for counter junk. */
+    /** A quoted slot's background: gold for a market good, green for goods sold here, red for stolen goods and junk. */
     int tint(Slot s) {
         if (!s.hasItem()) return ShopDraw.SLOT;
         byte k = quotes().kindAt(s.index);
         if (k == CounterTrade.MARKET) return MARKET;
         if (k == CounterTrade.BUYS) return BUYS;
-        return ShopCounter.isCounter(s.index) ? WONT : ShopDraw.SLOT;
+        return k == CounterTrade.MARKED || ShopCounter.isCounter(s.index) ? WONT : ShopDraw.SLOT;
+    }
+
+    /** The red hand on each slot whose goods this merchant turns away for their owner's mark; drawn over the items. */
+    void marks(GuiGraphics g, int first, int end) {
+        CounterTrade.Quotes q = quotes();
+        for (int i = first; i < end && i < menu.slots.size(); i++) {
+            Slot s = menu.slots.get(i);
+            if (s.hasItem() && q.kindAt(i) == CounterTrade.MARKED) ShopDraw.redHand(g, s.x + 11, s.y - 1);
+        }
     }
 
     /** The header row at (x, y): label and credit on the left, the two buttons on the right. */
@@ -88,7 +99,7 @@ final class CounterView {
         Component name = Component.translatable("exile_core.shop.counter");
         g.drawString(font, name, x, y + 2, ShopDraw.TEXT, false);
         long credit = credit();
-        if (credit > 0) ShopDraw.draw(g, font, ShopDraw.coins(credit, 4), x + font.width(name) + 5, y + 2);
+        if (credit > 0) IconLine.draw(g, font, ShopDraw.coins(credit, 4), x + font.width(name) + 5, y + 2);
         boolean live = !empty();
         Button over = buttonAt(mouseX, mouseY, x, y, w);
         button(g, font, Component.translatable("exile_core.shop.sell"), sellX(x, w), y, SELL_W, live && credit > 0, over == Button.SELL);
@@ -96,8 +107,8 @@ final class CounterView {
     }
 
     private static void button(GuiGraphics g, Font font, Component text, int x, int y, int w, boolean live, boolean hover) {
-        ShopDraw.slot(g, x, y, w, BUTTON_H, !live ? ShopDraw.SLOT : hover ? ShopDraw.HOVER : 0xFFA9A9A9);
-        g.drawString(font, text, x + (w - font.width(text)) / 2, y + 2, live ? ShopDraw.TEXT : 0xFF6A6A6A, false);
+        ShopDraw.slot(g, x, y, w, BUTTON_H, !live ? ShopDraw.SLOT : hover ? ShopDraw.HOVER : 0xFF2A2118);
+        g.drawString(font, text, x + (w - font.width(text)) / 2, y + 2, live ? ShopDraw.TEXT : 0xFF6B5C44, false);
     }
 
     static int returnX(int x, int w) { return x + w - RETURN_W; }
@@ -130,12 +141,17 @@ final class CounterView {
         CounterTrade.Quotes q = quotes();
         byte kind = q.kindAt(s.index);
         boolean onCounter = ShopCounter.isCounter(s.index);
+        if (kind == CounterTrade.MARKED) {
+            out.add(Either.left(Component.translatable("exile_core.shop.stolen").withStyle(ChatFormatting.RED)));
+            out.add(Either.left(Component.translatable("exile_core.shop.stolen_fence").withStyle(ChatFormatting.GRAY)));
+            return out;
+        }
         if (kind == CounterTrade.NONE && !onCounter) return out; // an ordinary inventory item: its own tooltip only
         if (kind == CounterTrade.NONE) {
             out.add(Either.left(Component.translatable("exile_core.shop.wont_buy").withStyle(ChatFormatting.RED)));
         } else {
             boolean market = kind == CounterTrade.MARKET;
-            out.add(Either.right(new CoinLine(Component.translatable("exile_core.shop.sells_for"), q.copperAt(s.index),
+            out.add(Either.right(ShopDraw.coinLine(Component.translatable("exile_core.shop.sells_for"), q.copperAt(s.index),
                     market ? GOLD : GREEN)));
             if (market) out.add(Either.left(Component.translatable("exile_core.shop.market").withStyle(ChatFormatting.GOLD)));
         }
@@ -147,11 +163,11 @@ final class CounterView {
     /** For a tile's tooltip when the counter holds credit: what it covers, what the purse pays, the change. */
     static void barterLines(List<Either<FormattedText, TooltipComponent>> out, long price, long credit) {
         if (credit <= 0 || price <= 0) return;
-        out.add(Either.right(new CoinLine(Component.translatable("exile_core.shop.counter_covers"), Math.min(price, credit), GOLD)));
+        out.add(Either.right(ShopDraw.coinLine(Component.translatable("exile_core.shop.counter_covers"), Math.min(price, credit), GOLD)));
         if (price > credit) {
-            out.add(Either.right(new CoinLine(Component.translatable("exile_core.shop.purse_pays"), price - credit, 0xFFAAAAAA)));
+            out.add(Either.right(ShopDraw.coinLine(Component.translatable("exile_core.shop.purse_pays"), price - credit, 0xFFAAAAAA)));
         } else if (credit > price) {
-            out.add(Either.right(new CoinLine(Component.translatable("exile_core.shop.change"), credit - price, GREEN)));
+            out.add(Either.right(ShopDraw.coinLine(Component.translatable("exile_core.shop.change"), credit - price, GREEN)));
         }
     }
 }

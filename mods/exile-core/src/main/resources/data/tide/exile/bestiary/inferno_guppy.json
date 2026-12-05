@@ -1,0 +1,18 @@
+{
+  "entity": "tide:inferno_guppy",
+  "kind": "critter",
+  "act": 4,
+  "level": 20,
+  "habitat": [
+    "minecraft:the_nether"
+  ],
+  "drops": "tide:entities/inferno_guppy",
+  "weaknesses": [
+    "cold"
+  ],
+  "resistances": [
+    "fire"
+  ],
+  "lore": "exile_bestiary.account.tide.inferno_guppy",
+  "behaviour": "exile_core.bestiary.tide.inferno_guppy.behaviour"
+}

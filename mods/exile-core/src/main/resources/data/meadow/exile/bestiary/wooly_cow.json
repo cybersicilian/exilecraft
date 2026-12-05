@@ -1,0 +1,12 @@
+{
+  "entity": "meadow:wooly_cow",
+  "kind": "creature",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "minecraft:meadow",
+    "minecraft:dark_forest"
+  ],
+  "lore": "exile_bestiary.account.meadow.wooly_cow",
+  "behaviour": "exile_core.bestiary.meadow.wooly_cow.behaviour"
+}

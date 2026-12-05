@@ -1,7 +1,9 @@
 {
   "skill": "gemcutting",
   "area": "make",
-  "trained_by": "Cutting raw gems, setting and lifting sockets, combining accessories, and rockhounding (geodes and fossils)",
+  "importance": 3,
+  "foundation": "mining",
+  "trained_by": "cutting gems, setting and lifting sockets, combining accessories, and collecting geodes and fossils",
   "stations": "Lapidary wheel, gunsmith's vise",
   "root": {
     "name": "Gemcutting",
@@ -11,12 +13,16 @@
     {
       "stat": "gemcutting.quality",
       "at99": 2,
-      "text": "quality grades on cut gems"
+      "text": "quality grades on cut gems",
+      "kind": "custom",
+      "pending": "#916"
     },
     {
       "stat": "gemcutting.dust",
       "at99": 0.3,
-      "text": "less gem dust lost"
+      "text": "less gem dust lost",
+      "kind": "custom",
+      "pending": "#916"
     }
   ],
   "unlocks": [
@@ -50,25 +56,25 @@
           "id": "cleave_rough",
           "name": "Cleave Rough",
           "text": "split a raw gem into two smaller ones",
-          "level": 15
+          "level": 5
         },
         {
           "id": "facet_choice",
           "name": "Facet Choice",
           "text": "choose which affix a cut favours",
-          "level": 30
+          "level": 25
         },
         {
           "id": "recut",
           "name": "Recut",
           "text": "recut a socketed gem in place",
-          "level": 50
+          "level": 40
         },
         {
           "id": "matched_set",
           "name": "Matched Set",
           "text": "gems cut from one stone, worn together, each gain a second effect",
-          "level": 70
+          "level": 65
         },
         {
           "id": "resonant_cut",
@@ -86,25 +92,25 @@
           "id": "socketwright",
           "name": "Socketwright",
           "text": "add one gem socket to an item, once",
-          "level": 15
+          "level": 5
         },
         {
           "id": "swap_setting",
           "name": "Swap Setting",
           "text": "move a gem between items, keeping both",
-          "level": 30
+          "level": 25
         },
         {
           "id": "bezel",
           "name": "Bezel",
           "text": "a socketed gem is never lost on death",
-          "level": 50
+          "level": 40
         },
         {
           "id": "unmake",
           "name": "Unmake",
           "text": "split a combined accessory back into its parts",
-          "level": 70
+          "level": 65
         },
         {
           "id": "inlay",
@@ -122,25 +128,25 @@
           "id": "geode_sense",
           "name": "Geode Sense",
           "text": "geodes show on your vein sense",
-          "level": 15
+          "level": 5
         },
         {
           "id": "crack_geode",
           "name": "Crack Geode",
           "text": "open a geode with a hammer for its crystals whole",
-          "level": 30
+          "level": 25
         },
         {
           "id": "fossil_hunter",
           "name": "Fossil Hunter",
-          "text": "Species' paleontology dig sites show on your vein sense, and brushing never cracks a find",
-          "level": 50
+          "text": "dig sites show on your vein sense, and brushing never cracks a find",
+          "level": 40
         },
         {
           "id": "specimen_case",
           "name": "Specimen Case",
           "text": "a cut stone in a display case counts for the museum and room value",
-          "level": 70
+          "level": 65
         },
         {
           "id": "heartstone",

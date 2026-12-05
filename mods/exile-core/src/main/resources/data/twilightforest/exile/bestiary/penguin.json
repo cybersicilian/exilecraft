@@ -1,6 +1,6 @@
 {
   "entity": "twilightforest:penguin",
-  "kind": "creature",
+  "kind": "critter",
   "act": 6,
   "habitat": [
     "twilightforest:glacier"

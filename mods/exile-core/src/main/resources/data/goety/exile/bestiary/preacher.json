@@ -1,0 +1,12 @@
+{
+  "entity": "goety:preacher",
+  "kind": "monster",
+  "act": 5,
+  "level": 42,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "drops": "goety:entities/preacher",
+  "lore": "exile_bestiary.account.goety.preacher",
+  "behaviour": "exile_core.bestiary.goety.preacher.behaviour"
+}

@@ -1,0 +1,15 @@
+{
+  "entity": "goety:frayed",
+  "kind": "monster",
+  "act": 5,
+  "level": 42,
+  "habitat": [
+    "#minecraft:is_overworld"
+  ],
+  "drops": "goety:entities/frayed",
+  "resistances": [
+    "lightning"
+  ],
+  "lore": "exile_bestiary.account.goety.frayed",
+  "behaviour": "exile_core.bestiary.goety.frayed.behaviour"
+}

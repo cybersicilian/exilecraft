@@ -1,0 +1,21 @@
+{
+  "entity": "goety:wight",
+  "kind": "monster",
+  "act": 5,
+  "level": 42,
+  "habitat": [
+    "#minecraft:is_overworld",
+    "twilightforest:twilight_forest",
+    "#c:is_mushroom",
+    "minecraft:deep_dark",
+    "alexscaves:magnetic_caves",
+    "alexscaves:primordial_caves",
+    "alexscaves:toxic_caves",
+    "alexscaves:abyssal_chasm",
+    "alexscaves:forlorn_hollows",
+    "alexscaves:candy_cavity"
+  ],
+  "drops": "goety:entities/wight",
+  "lore": "exile_bestiary.account.goety.wight",
+  "behaviour": "exile_core.bestiary.goety.wight.behaviour"
+}

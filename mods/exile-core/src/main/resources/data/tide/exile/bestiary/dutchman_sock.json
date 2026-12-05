@@ -1,0 +1,12 @@
+{
+  "entity": "tide:dutchman_sock",
+  "kind": "critter",
+  "act": 8,
+  "level": 40,
+  "habitat": [
+    "minecraft:the_end"
+  ],
+  "drops": "tide:entities/dutchman_sock",
+  "lore": "exile_bestiary.account.tide.dutchman_sock",
+  "behaviour": "exile_core.bestiary.tide.dutchman_sock.behaviour"
+}

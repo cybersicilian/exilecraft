@@ -39,6 +39,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.*;
 import java.util.stream.Collectors;
+import java.util.stream.LongStream;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -165,6 +166,40 @@ class RealmSitesTest {
         }
     }
 
+    /**
+     * #1949 (Ian, 2026-12-03: "Settlements in the same realm should be generally connected to each other, feeding in
+     * to the capital of the parent"): in every realm whose settled lands one landmass holds, the roads join them all.
+     */
+    @Test
+    void aRealmsSettlementsAreJoinedByRoad() {
+        int realms = 0;
+        for (long seed : new long[]{1, 2}) {
+            Run r = run(seed);
+            Geo geo = Geo.of(r.f().lands());
+            Index ix = new Index(r.end(), r.world(), geo, r.f().config());
+            Set<LandId> settled = r.end().sites().stream().filter(s -> s.settlement() && s.standing())
+                    .map(Site::land).collect(Collectors.toSet());
+            Map<LandId, Set<LandId>> roads = new HashMap<>();
+            for (Site s : r.end().sites()) {
+                if (s.kind() != Kind.ROAD && s.kind() != Kind.BRIDGE) continue;
+                roads.computeIfAbsent(s.land(), k -> new HashSet<>()).add(s.to().orElseThrow());
+                roads.computeIfAbsent(s.to().orElseThrow(), k -> new HashSet<>()).add(s.land());
+            }
+            for (Holding top : ix.tops()) {
+                List<LandId> lands = ix.lands(top).stream().filter(settled::contains).toList();
+                if (lands.size() < 2 || lands.stream().anyMatch(l -> geo.roadHops(lands.get(0), l) == Geo.FAR)) continue;
+                Set<LandId> reached = new HashSet<>(List.of(lands.get(0)));
+                ArrayDeque<LandId> q = new ArrayDeque<>(reached);
+                while (!q.isEmpty()) {
+                    for (LandId nb : roads.getOrDefault(q.poll(), Set.of())) if (reached.add(nb)) q.add(nb);
+                }
+                for (LandId l : lands) assertTrue(reached.contains(l), "seed " + seed + ": " + l + " is off the roads of " + top.id());
+                realms++;
+            }
+        }
+        assertTrue(realms > 0, "some realm had two settled lands on one landmass");
+    }
+
     @Test
     void foundingsSiegesAndDeathsLeaveTheirSites() {
         Run r = run(1);
@@ -241,23 +276,17 @@ class RealmSitesTest {
 
     /**
      * #1700: a sacking people burns other peoples' villages and hamlets it sacks, and a realm resettles its emptied
-     * land. So every featured history ends with a handful of ruins, each a settlement razed by a siege or ravaged by a
-     * beast with nothing built over it; no one builds on a ruin within memory, and some ruined land is settled again
-     * under the barony that held it.
+     * land. Every ruin is a settlement razed by a siege or ravaged by a beast, and no one builds on a ruin within
+     * memory. How many there are is the seed's luck, so the count is {@link #sixteenHistoriesLeaveAHandfulOfRuinsEach}.
      */
     @Test
-    void ruinsFallThroughTheHistoryAndNoOneBuildsOnAFreshOne() {
+    void ruinsFallToASiegeOrABeastAndNoOneBuildsOnAFreshOne() {
         int memory = Director.Config.defaults().memoryYears() * 4;
-        int resettled = 0;
         for (long seed : new long[]{1, 2, 3}) {
             Run r = run(seed);
             Map<Long, RealmEvent> byId = new HashMap<>();
             r.events().forEach(e -> byId.put(e.id(), e));
-            List<Site> fallen = r.end().sites().stream().filter(s -> s.settlement() && !s.standing()).toList();
-            long ruins = fallen.stream().filter(s -> r.end().sites().stream().noneMatch(t -> t.settlement()
-                    && t.standing() && t.land().equals(s.land()) && t.slot().equals(s.slot()))).count();
-            assertTrue(ruins >= 3 && ruins <= 15, "a handful of ruins on seed " + seed + ": " + ruins);
-            for (Site ruin : fallen) {
+            for (Site ruin : r.end().sites().stream().filter(s -> s.settlement() && !s.standing()).toList()) {
                 Site.Fall f = ruin.fell().orElseThrow();
                 RealmEvent why = byId.get(((SiteFell) byId.get(f.by().eventId())).head().causes().get(0).eventId());
                 if (f.how() == Site.How.RAZED) {
@@ -274,15 +303,49 @@ class RealmSitesTest {
                 assertTrue(old == null || old.fell().filter(f -> s.made().turn() - f.by().turn() > memory).isPresent(),
                         "built on a fresh ruin or a standing town: " + s);
             }
-            Set<Integer> held = new HashSet<>();
-            r.f().genesis().holdings().forEach(h -> held.add(h.id().v()));
-            for (HamletFounded h : r.all(HamletFounded.class)) {
-                boolean ruined = fallen.stream().anyMatch(x -> x.land().equals(h.land()) && x.fell().get().by().turn() < h.turn());
-                if (ruined && held.contains(h.barony().id().v())) resettled++;
-                held.add(h.barony().id().v());
-            }
         }
-        assertTrue(resettled > 0, "some realm went back to its ruined land");
+    }
+
+    /** One featured history's ruins: those nothing stands over, those fallen within memory, lands resettled. */
+    record Ruins(long seed, long ruins, long recent, int resettled) {
+    }
+
+    /**
+     * #1730: how many ruins a history leaves is chaotic (moving the memory cutoff by one season took seed 1 from 7 to
+     * 18), so it is held over sixteen featured worlds, not per seed: a handful each on average, at least one within
+     * the director's memory somewhere, and some realm going back to its ruined land. Ruins come from the sacking
+     * people's wins over strangers' villages and hamlets, so a world whose sackers meet only grown towns, or fight
+     * mostly each other, leaves few (docs/progression/DESIGN-CALLS.md § "Ruins in the history").
+     */
+    @Test
+    void sixteenHistoriesLeaveAHandfulOfRuinsEach() {
+        int memory = Director.Config.defaults().memoryYears() * 4;
+        List<Ruins> all = LongStream.rangeClosed(1, 16).parallel().mapToObj(s -> ruins(s, memory)).toList();
+        all.forEach(t -> System.out.println("ruins, " + t));
+        long total = all.stream().mapToLong(Ruins::ruins).sum();
+        assertTrue(total >= 2 * all.size() && total <= 10L * all.size(), "two to ten ruins a world: " + total);
+        assertTrue(all.stream().anyMatch(t -> t.recent() > 0), "a ruin within memory in some world");
+        assertTrue(all.stream().anyMatch(t -> t.resettled() > 0), "some realm went back to its ruined land");
+    }
+
+    private static Ruins ruins(long seed, int memory) {
+        RealmFixture.Setup f = FeaturedFixture.setup(seed, 40);
+        List<HamletFounded> founded = new ArrayList<>();
+        RealmState end = History.run(f.genesis(), f.world(), f.config(), YEARS, (r, w) -> r.events().stream()
+                .filter(HamletFounded.class::isInstance).map(HamletFounded.class::cast).forEach(founded::add)).state();
+        List<Site> fallen = end.sites().stream().filter(s -> s.settlement() && !s.standing()).toList();
+        long ruins = fallen.stream().filter(s -> end.sites().stream().noneMatch(t -> t.settlement() && t.standing()
+                && t.land().equals(s.land()) && t.slot().equals(s.slot()))).count();
+        long recent = fallen.stream().filter(s -> end.turn() - s.fell().get().by().turn() <= memory).count();
+        Set<Integer> held = new HashSet<>();
+        f.genesis().holdings().forEach(h -> held.add(h.id().v()));
+        int resettled = 0;
+        for (HamletFounded h : founded) {
+            boolean ruined = fallen.stream().anyMatch(x -> x.land().equals(h.land()) && x.fell().get().by().turn() < h.turn());
+            if (ruined && held.contains(h.barony().id().v())) resettled++;
+            held.add(h.barony().id().v());
+        }
+        return new Ruins(seed, ruins, recent, resettled);
     }
 
     @Test

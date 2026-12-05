@@ -1,0 +1,199 @@
+{
+ "parts": [
+  {
+   "id": "mender",
+   "name": "Mender",
+   "slot": "outfit",
+   "layers": [
+    {
+     "texture": "exile_frontier:textures/entity/folk/outfit/mender.png",
+     "slim": "exile_frontier:textures/entity/folk/outfit/mender_slim.png",
+     "tint": "none"
+    }
+   ],
+   "species": [
+    "townsfolk"
+   ]
+  },
+  {
+   "id": "mechanist",
+   "name": "Mechanist",
+   "slot": "outfit",
+   "layers": [
+    {
+     "texture": "exile_frontier:textures/entity/folk/outfit/mechanist.png",
+     "slim": "exile_frontier:textures/entity/folk/outfit/mechanist_slim.png",
+     "tint": "none"
+    }
+   ],
+   "species": [
+    "townsfolk"
+   ]
+  },
+  {
+   "id": "shopkeeper",
+   "name": "Shopkeeper",
+   "slot": "outfit",
+   "layers": [
+    {
+     "texture": "exile_frontier:textures/entity/folk/outfit/shopkeeper.png",
+     "slim": "exile_frontier:textures/entity/folk/outfit/shopkeeper_slim.png",
+     "tint": "none"
+    }
+   ],
+   "species": [
+    "townsfolk"
+   ]
+  },
+  {
+   "id": "wayfinder",
+   "name": "Wayfinder",
+   "slot": "outfit",
+   "layers": [
+    {
+     "texture": "exile_frontier:textures/entity/folk/outfit/wayfinder.png",
+     "slim": "exile_frontier:textures/entity/folk/outfit/wayfinder_slim.png",
+     "tint": "none"
+    }
+   ],
+   "species": [
+    "townsfolk"
+   ]
+  },
+  {
+   "id": "archivist",
+   "name": "Archivist",
+   "slot": "outfit",
+   "layers": [
+    {
+     "texture": "exile_frontier:textures/entity/folk/outfit/archivist.png",
+     "slim": "exile_frontier:textures/entity/folk/outfit/archivist_slim.png",
+     "tint": "none"
+    }
+   ],
+   "species": [
+    "townsfolk"
+   ]
+  },
+  {
+   "id": "master_builder",
+   "name": "Master builder",
+   "slot": "outfit",
+   "layers": [
+    {
+     "texture": "exile_frontier:textures/entity/folk/outfit/master_builder.png",
+     "slim": "exile_frontier:textures/entity/folk/outfit/master_builder_slim.png",
+     "tint": "none"
+    }
+   ],
+   "species": [
+    "townsfolk"
+   ]
+  },
+  {
+   "id": "angler",
+   "name": "Angler",
+   "slot": "outfit",
+   "layers": [
+    {
+     "texture": "exile_frontier:textures/entity/folk/outfit/angler.png",
+     "slim": "exile_frontier:textures/entity/folk/outfit/angler_slim.png",
+     "tint": "none"
+    }
+   ],
+   "species": [
+    "townsfolk"
+   ]
+  },
+  {
+   "id": "arcanist",
+   "name": "Arcanist",
+   "slot": "outfit",
+   "layers": [
+    {
+     "texture": "exile_frontier:textures/entity/folk/outfit/arcanist.png",
+     "slim": "exile_frontier:textures/entity/folk/outfit/arcanist_slim.png",
+     "tint": "none"
+    }
+   ],
+   "species": [
+    "townsfolk"
+   ]
+  },
+  {
+   "id": "gunsmith",
+   "name": "Gunsmith",
+   "slot": "outfit",
+   "layers": [
+    {
+     "texture": "exile_frontier:textures/entity/folk/outfit/gunsmith.png",
+     "slim": "exile_frontier:textures/entity/folk/outfit/gunsmith_slim.png",
+     "tint": "none"
+    }
+   ],
+   "species": [
+    "townsfolk"
+   ]
+  },
+  {
+   "id": "herbalist",
+   "name": "Herbalist",
+   "slot": "outfit",
+   "layers": [
+    {
+     "texture": "exile_frontier:textures/entity/folk/outfit/herbalist.png",
+     "slim": "exile_frontier:textures/entity/folk/outfit/herbalist_slim.png",
+     "tint": "none"
+    }
+   ],
+   "species": [
+    "townsfolk"
+   ]
+  },
+  {
+   "id": "hexer",
+   "name": "Hexer",
+   "slot": "outfit",
+   "layers": [
+    {
+     "texture": "exile_frontier:textures/entity/folk/outfit/hexer.png",
+     "slim": "exile_frontier:textures/entity/folk/outfit/hexer_slim.png",
+     "tint": "none"
+    }
+   ],
+   "species": [
+    "townsfolk"
+   ]
+  },
+  {
+   "id": "sapper",
+   "name": "Sapper",
+   "slot": "outfit",
+   "layers": [
+    {
+     "texture": "exile_frontier:textures/entity/folk/outfit/sapper.png",
+     "slim": "exile_frontier:textures/entity/folk/outfit/sapper_slim.png",
+     "tint": "none"
+    }
+   ],
+   "species": [
+    "townsfolk"
+   ]
+  },
+  {
+   "id": "zoologist",
+   "name": "Zoologist",
+   "slot": "outfit",
+   "layers": [
+    {
+     "texture": "exile_frontier:textures/entity/folk/outfit/zoologist.png",
+     "slim": "exile_frontier:textures/entity/folk/outfit/zoologist_slim.png",
+     "tint": "none"
+    }
+   ],
+   "species": [
+    "townsfolk"
+   ]
+  }
+ ]
+}

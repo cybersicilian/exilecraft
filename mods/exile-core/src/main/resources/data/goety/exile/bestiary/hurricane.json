@@ -1,0 +1,16 @@
+{
+  "entity": "goety:hurricane",
+  "kind": "boss",
+  "act": 6,
+  "level": 50,
+  "habitat": [
+    "goety:wind_shrine",
+    "minecraft:trial_chambers"
+  ],
+  "drops": "goety:entities/hurricane",
+  "resistances": [
+    "ranged"
+  ],
+  "lore": "exile_bestiary.account.goety.hurricane",
+  "behaviour": "exile_core.bestiary.goety.hurricane.behaviour"
+}

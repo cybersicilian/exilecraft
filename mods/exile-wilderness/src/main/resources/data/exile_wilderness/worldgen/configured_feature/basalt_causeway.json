@@ -1,0 +1,30 @@
+{
+  "type": "exile_wilderness:landform",
+  "config": {
+    "shape": "column",
+    "radius": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 11,
+      "max_inclusive": 17
+    },
+    "height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 7,
+      "max_inclusive": 12
+    },
+    "body": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:basalt"
+      }
+    },
+    "inner": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:smooth_basalt"
+      }
+    },
+    "inner_chance": 0.2,
+    "site": "basalt_causeway"
+  }
+}

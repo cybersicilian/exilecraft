@@ -1,0 +1,37 @@
+# name: Kesh
+# Structure demo: this list gives the endings' sounds but no word order, and guesses wrong about how two of them
+# attach (the past as a particle, the negative as a suffix). The [structure] mock-ups say how sentences move,
+# and tools/conlang/structure.py finds the order from them (verb last, adjectives after their noun, postpositions,
+# the negative and the past as endings). The last mock is an oddity on purpose: no switch fronts an object in a
+# question, so the report lists it as a rule to write.
+# past: +ek
+# negative: -na
+# plural: -ri
+# case.acc: -u
+# role.object: acc
+[nouns]
+king = tar
+queen = sella
+hall = dom
+stone = keth
+road = vi
+river = olun
+[verbs]
+build = dar
+see = vel
+cross = pass
+sleep = mor
+[adjectives]
+old = grath
+great = ulm
+[prepositions]
+beside = nob
+[structure]
+The king built the hall.  =>  king hall-ACC build-PAST
+The old king built a great hall.  =>  king old hall-ACC great build-PAST
+The queen saw the stone beside the road.  =>  queen stone-ACC road beside see-PAST
+The kings did not see the river.  =>  king-PL river-ACC NEG-see-PAST
+The queen slept.  =>  queen sleep-PAST
+The old queens crossed the great river.  =>  queen-PL old river-ACC great cross-PAST
+Did the king see the hall?  =>  hall-ACC king see-PAST
+[examples]

@@ -35,11 +35,11 @@ a ruin where a town used to be, and rumours in a tavern. This plan adds that, in
 
 ## Rules this layer follows
 
-1. **Ledger, not entities.** Realms, wars and trade are rows in saved data. Entities show up only near players
+1. **Ledger, not entities.** Realms, wars and trade are rows in the simulation's ledger ([spacetime.md](spacetime.md)). Entities show up only near players
    (as roads/ already does). Nothing loads a chunk.
 2. **Two clocks.** Towns keep Commons' daily step. Realms get a **world turn**, once a season (42 in-game days: three
    14-day months of the calendar, [calendar.md](calendar.md)), which settles growth, feuds, wars and founding. The rules are pure code in `libs/exile-rules`
-   (`realm` package, no Minecraft types, JUnit-tested). That makes them reusable as a general polity simulation
+   (`realm` package, no Minecraft types, JUnit-tested; moving to Rust, [spacetime.md](spacetime.md)). That makes them reusable as a general polity simulation
    and fast enough to run off the main thread.
 3. **Broken, never gone, for player work.** NPC towns can burn, fall and become ruins. A town players built or
    chartered can be sacked (stock, people, standing) but is never deleted. This rule holds from the Living world tab.
@@ -158,6 +158,54 @@ Travelling merchants already show this trade near players. Three additions give 
 Inflation, the coin rules and "coins can't be made" stay as they are. Tithes and tolls are the new sinks and
 transfers.
 
+**Built (2026-12-02, compiled, not yet seen in a world): the realms' law on the roads.** `libs/exile-rules`
+`realm/trade/TradeLaw` reads, from the records, how goods cross between two realms: free within a realm, between
+allies and across land no realm holds; shut by a war, or by an embargo once the two houses' standing falls to -60;
+otherwise the realm goods enter takes a toll of 2‰ of the price for each point of standing below 60, at most 25%
+(about 7-14% between most neighbours in the test histories). Commons' `TownTrade` takes its terms each way along a
+link from a `Law`, with a toll as a share of the price kept by the town the goods enter, counted in thousandths of a
+copper so a cheap staple's toll isn't rounded away. Legends `realm/RealmTrade` sets the law from the records
+while a world with a history is open, and `/legends realm` lists the law into each neighbouring realm. Commons'
+daily trade (`world/TownLinks`) trades under it. The deepening plan is
+[plans/realm-politics-deepening.md](plans/realm-politics-deepening.md).
+
+**Built (2026-12-03, compiled, not yet seen in a world): toll posts and the law on the merchants** (#1914). Where a
+town road (a Commons link's route) crosses from one realm into another, the realm raises a **toll post** at the
+crossing (Legends `realm/toll/RealmTollPosts`): a post beside the road with a red-and-white boom across it, five
+blocks long. Its board shows, on each face, the arms of the realm you enter going that way, a coin and the toll's
+share ("12%"); the arms are drawn from the house's banner seed by `libs/exile-rules` `realm/calc/Arms`. Walk up to
+the boom carrying goods and the toll is taken from your purse: the share, of what your commodities sell for at the
+market of the nearest town in the realm ahead, which keeps it. The boom lifts; using the post pays from beside it.
+With no goods you pass free, and a paid pass lasts 30 seconds. Short of coin, the post asks for a coin and the boom
+stays down. You may go round (smuggling is a road); being caught is the crime work's (#1939). A road shut by war or
+embargo shows as a chained boom with crossed planks, and the board's coin struck through; it never lifts, and
+townsfolk path round it. Walkers and townsfolk lift an open boom; beasts don't. The posts are the realm's: not
+crafted, no drop, raised again a day after one is broken. Merchants obey the same law (`roads/MerchantRules`,
+`MerchantCircuits`): they never take a shut road, weigh a toll against the gain, and pay it to the buyer town's
+market when they sell. The rules are `libs/exile-rules` `realm/trade/TollPost` (the share of a load, where a route
+crosses, which side of the boom you are on). The how-to is a process card that stands by the post.
+
+**Built (2026-12-03, compiled, not yet seen in a world): realm roads** ([#1948](https://github.com/cybersicilian/exilecraft/issues/1948)).
+Ian, 2026-12-03: "Settlements in the same realm should be generally connected to each other, feeding in to the capital
+of the parent." Each realm is a tree of groups: a barony's towns under its capital, the baronies' capitals under their
+duchy's, the duchies' under the crown's. In each group every town feeds one nearer the group's capital, the cheapest to
+reach counting half of how far that one still is from the capital (`libs/exile-rules` `world/FeederTree`), so
+neighbours join each other and their road runs on toward the capital, and a town out on its own goes straight there.
+Commons opens a **realm road** along every feed (`world/TownLinks`, `Transport.Link.trunk`): it opens whatever its
+length, the town nearer the capital builds it as it builds any road (a hamlet's stays a trail until it is a village),
+and once it is a road it carries trade and travellers the whole way. Legends `realm/RealmRoads` reads the groups from the
+records (a town is in the barony whose land it stands on; a holding's capital is its most-peopled town on its seat's
+land, else its seat-holding vassal's capital), so the roads follow each season's lieges. Towns on unheld land, and
+roads between towns of two realms, still open by reach, and toll posts stand where those cross. The history lays the
+same roads as sites (step 14, `Places`, Java and Rust, [#1949](https://github.com/cybersicilian/exilecraft/issues/1949)):
+a barony's settled lands feed its seat and the seats their liege's, a road or bridge at every land crossing on the way.
+No road is paved over open sea ([#1950](https://github.com/cybersicilian/exilecraft/issues/1950)): a route that
+crosses more than 48 blocks of water at a stretch is a sea lane, which boats carry once both towns could lay a road
+(no dock needed), so an island town stays joined to its realm; a road a player charts across counts as a road.
+A traveller shown on such a lane crosses in a boat ([#1968](https://github.com/cybersicilian/exilecraft/issues/1968),
+Legends `roads/Ferry`): a walker in water with water 8 blocks on along its route puts a spruce boat in, rows the route,
+and steps ashore where land is 3 blocks ahead, and the boat goes with it, so nobody is seen swimming open water.
+
 ### R4. The world turn (L): *(the stage)*
 
 Once a season, every realm and faction takes a turn in a fixed order, resolved by pure rules from its ledger:
@@ -175,24 +223,18 @@ The turn writes Chronicle entries and rumours (R6) and changes the world through
 use. Budget: under 50 ms a season for about 12 realms plus factions, run off-thread, and results applied on the
 server thread. `/legends realm turn` forces a turn for tests.
 
-**Where the simulation runs** (Ian, 2026-12-01: "we can maybe offload this simulation to a different server
-perhaps that feeds back into the main server if we need to"). The world turn and the deep history are one pure
-function: **snapshot in, events out.** A snapshot holds the holdings tree, houses and people, town ledgers in
-aggregate, ties, claims, wars and the seed. Events are typed changes: a holding changes hands, an heir succeeds, a
-war is declared, a siege is settled, a hamlet is founded, an artifact moves, plus the Chronicle entries. Both are
-versioned, serialisable records in `libs/exile-rules` `realm`. So the same code runs in either of two places:
+**Where the simulation runs.** In SpacetimeDB (Ian, 2026-12-02: "the lore and simulation server shouldn't be a
+separate server, it should be Spacetime!"; by card: divided with the sandbox engine, ported to Rust, on Maincloud). It
+replaces the optional Java process this section first planned (`exile-realm-sim`, Ian's 2026-12-01 idea of a simulation
+server, never built). The division, the link, the cost and the phases are in [spacetime.md](spacetime.md), epic
+[#1442](https://github.com/cybersicilian/exilecraft/issues/1442).
 
-1. **In the game server, off the main thread** (the default). It submits the snapshot to a worker thread and applies
-   the events on the server thread when they come back. This covers the expected size (about 12 realms, a few
-   seconds of history at world creation).
-2. **On a simulation server** (`exile-realm-sim`, a plain Java process with no Minecraft). The game server posts the
-   snapshot (HTTP on localhost or the LAN, or a cloud host) and takes the events back, the same records and the
-   same code. It is chosen in `exile_legends-realms.toml` (`simulator = "local" | "remote"`, address, timeout). If the
-   remote doesn't answer in time, the turn runs locally, so the game never waits on it. Deep history (many
-   centuries, or a bigger map) and long catch-up after a server was off are what it is for.
-
-The game server stays the authority. The simulator only proposes events, and the server applies and saves them, so
-a lost or restarted simulator costs nothing but time. Determinism (same snapshot and seed, same events) is a test.
+What this section fixed still holds. The world turn and the deep history are one pure function, **snapshot in, events
+out**: a snapshot holds the holdings tree, houses and people, town ledgers in aggregate, ties, claims, wars and the seed;
+events are typed changes plus the Chronicle entries; both are versioned records. Determinism (same snapshot and seed,
+same events) is a test, and now also the port's: the Rust must give the Java's events. What changes is the authority:
+the simulation owns the off-screen ledger, the game owns the loaded world and reports deeds. The game still never waits
+on it.
 
 ### R5. War and peace (M): *take a side*
 
@@ -425,9 +467,20 @@ JUnit before anything touches the world.
    same events. [#1419](https://github.com/cybersicilian/exilecraft/issues/1419)
 2. **Irregular regions and the holdings tree** in the world (R1): `Regions` variance, Holdings saved data, banners,
    boundary stones, atlas borders, the Ledger page. [#1420](https://github.com/cybersicilian/exilecraft/issues/1420)
-3. **Deep history at worldgen** (R7) and the peoples (R1 table). [#1421](https://github.com/cybersicilian/exilecraft/issues/1421)
+3. **Deep history at worldgen** (R7) and the peoples (R1 table). [#1421](https://github.com/cybersicilian/exilecraft/issues/1421) Built:
+   the four peoples are data (`legends/realm/peoples/`), `/legends realm` shows who holds the land you stand on.
 4. **Trade commodities and town trade** (R3), then laws and mandates (R2). [#1422](https://github.com/cybersicilian/exilecraft/issues/1422)
-5. **The live world turn** (R4) and politics (R1b), Chronicle and rumours (R6). [#1423](https://github.com/cybersicilian/exilecraft/issues/1423)
+5. **The live world turn** (R4) and politics (R1b), Chronicle and rumours (R6). [#1423](https://github.com/cybersicilian/exilecraft/issues/1423) Built
+   (2026-12-02, compiled, not yet seen in a world): Legends `realm/RealmSeasons` reports each season the calendar passes
+   (`Prehistory.Ages.turnOn`: the history ends on the Wake's spring) and tells what comes back into the Chronicle at
+   salience 30 and up, from the records it opened on (`Annals` resumes from any records). `RealmHamlets` raises each hamlet
+   the turn founded as a Commons town of three settlers round a campfire once its chunk and the eight round it are loaded.
+   `RealmRumours`: on *news*, a townsperson tells the nearest of the last two seasons' off-screen events within 3 km that
+   the player hasn't heard, and it pins the place in the player's places (Ledger, maps, atlas). `/legends realm turn`
+   forces a season. Heirloom titles are saved with the world (`RealmData` titles) so a resumed teller names them as
+   the history did. The turn runs on the rules' own towns until Commons reports its own
+   ([#1845](https://github.com/cybersicilian/exilecraft/issues/1845)). Left: see it in a world against
+   `libs/exile-sim/module/local.sh` (a few `/legends realm turn`s, then talk *news* in a town).
 6. **War** (R5) through the invasion framework, and titles (R8). [#1424](https://github.com/cybersicilian/exilecraft/issues/1424)
 7. **Artifacts** (R9): the generator, stats by form, the PixelLab parts library and the assembler. [#1425](https://github.com/cybersicilian/exilecraft/issues/1425)
 8. **Player cities** (R8), free or sworn, with their laws and offices. [#1426](https://github.com/cybersicilian/exilecraft/issues/1426)
@@ -436,7 +489,7 @@ JUnit before anything touches the world.
    [#1431](https://github.com/cybersicilian/exilecraft/issues/1431).
 10. **The Archive** (R6). [#1428](https://github.com/cybersicilian/exilecraft/issues/1428)
 11. **The player house** (R8): rising to barony, duchy and crown; the council, the map table and court days. [#1441](https://github.com/cybersicilian/exilecraft/issues/1441)
-12. **The simulation server** (R4), only when a measured world turn or history run outgrows the in-process budget. [#1442](https://github.com/cybersicilian/exilecraft/issues/1442)
+12. **The simulation on SpacetimeDB** (R4, [spacetime.md](spacetime.md)), before 3 and 5, which build on it. [#1442](https://github.com/cybersicilian/exilecraft/issues/1442)
 
 ## Calls for Ian
 
@@ -452,5 +505,5 @@ All settled 2026-12-01. This table is the record of them.
 | Trade | Trade commodities (R3) |
 | Artifacts | Randomly generated, **AI-drawn parts assembled** at runtime, with sensible stats and flavour (R9) |
 | Player cities | Players found and rule cities, free or sworn (R8) |
-| Where the sim runs | In the game server by default; can be moved to a separate simulation server that feeds back, if the budget needs it (R4) |
+| Where the sim runs | SpacetimeDB on Maincloud, divided with the sandbox engine, rules in Rust (2026-12-02; before it, in the game server with a separate simulation server if the budget needed it) (R4, [spacetime.md](spacetime.md)) |
 | Crime | Crime systems; stealth, pickpocketing and lockpicking each in its own session against one shared contract (R10) |

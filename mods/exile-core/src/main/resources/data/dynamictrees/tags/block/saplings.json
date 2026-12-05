@@ -254,6 +254,10 @@
       "required": false
     },
     {
+      "id": "exile_core:sepia_sapling",
+      "required": false
+    },
+    {
       "id": "exile_core:skyroot_sapling",
       "required": false
     },

@@ -1,0 +1,12 @@
+{
+  "entity": "tide:guppy",
+  "kind": "critter",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#minecraft:is_river"
+  ],
+  "drops": "tide:entities/guppy",
+  "lore": "exile_bestiary.account.tide.guppy",
+  "behaviour": "exile_core.bestiary.tide.guppy.behaviour"
+}

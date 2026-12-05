@@ -1,0 +1,11 @@
+{
+  "entity": "goety:zombie_ravager",
+  "kind": "creature",
+  "act": 5,
+  "level": 25,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "lore": "exile_bestiary.account.goety.zombie_ravager",
+  "behaviour": "exile_core.bestiary.goety.zombie_ravager.behaviour"
+}

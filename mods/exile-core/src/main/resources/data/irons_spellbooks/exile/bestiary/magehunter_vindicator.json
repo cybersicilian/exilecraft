@@ -1,0 +1,11 @@
+{
+  "entity": "irons_spellbooks:magehunter_vindicator",
+  "kind": "monster",
+  "act": 2,
+  "level": 18,
+  "habitat": [
+    "irons_spellbooks:evoker_fort"
+  ],
+  "lore": "exile_bestiary.account.irons_spellbooks.magehunter_vindicator",
+  "behaviour": "exile_core.bestiary.irons_spellbooks.magehunter_vindicator.behaviour"
+}

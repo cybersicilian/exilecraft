@@ -3,7 +3,7 @@
 Ian, 2026-12-01: "let's add a history skill that shows information about the history, both locally and globally, and
 fills it in on a timeline."
 
-History is an Odd jobs skill. It shows what the world has on record, and only as much of it as the character has
+History is a Scholar skill. It shows what the world has on record, and only as much of it as the character has
 learned. The record is Exile Legends' Chronicle (the sixty years of the Fall from the Founding Record, then everything
 since the Wake); the realms' own 300 years join it when they run in game
 ([#1726](https://github.com/cybersicilian/exilecraft/issues/1726), waits on #1421).
@@ -50,4 +50,4 @@ major event is worth more. The ground is looked over only when a player comes in
   (Legends installs `world/ChronicleRecord`), `ledger/HistoryPage` and `ledger/client/HistorySpread`.
 - Anything that tells a player of an event calls `History.learn`, `History.read` (by id) or `History.tale` (one near a
   place). Legends calls `History.happened` for each event it records.
-- Tests: `AnnalsTest` (rules), `HistoryGameTest` (Legends).
+- Tests: `AnnalsTest` (rules); `HistoryGameTest` and `HistoryPerksGameTest` (Legends: every unlock and perk, one test each).

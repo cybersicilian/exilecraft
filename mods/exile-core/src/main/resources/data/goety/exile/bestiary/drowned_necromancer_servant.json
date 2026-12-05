@@ -1,0 +1,11 @@
+{
+  "entity": "goety:drowned_necromancer_servant",
+  "kind": "creature",
+  "act": 6,
+  "level": 30,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "lore": "exile_bestiary.account.goety.drowned_necromancer_servant",
+  "behaviour": "exile_core.bestiary.goety.drowned_necromancer_servant.behaviour"
+}

@@ -261,9 +261,9 @@ Checked against the 30 skills' nodes ([perk-trees-30.md](perk-trees-30.md)), the
 in the skills tab:
 
 - **Near, kept distinct:** Falling's Bounce Back, Last Legs' Not Today and Running Away's Live to Run Again all save
-  you once, but each from its own cause (a fall, any blow, a blow while fleeing). Second Wind (feat) gets you up
-  *after* you're downed; these stop the downing. Napping's Snore keeps spawns away; Light Sleeper (feat) only wakes
-  you. Swimming's Gills is breath; Diver (feat) is sight. Eating's Sniff is spoiled food; Keen Nose (dish) is
+  you once, but each from its own cause (a fall, any blow, a blow while fleeing). Last Stand (feat) gives you
+  six seconds to earn your life with a kill, once a day; these stop the killing blow outright. Napping's Snore keeps
+  spawns away; Light Sleeper (feat) only wakes you. Swimming's Gills is breath; Diver (feat) is sight. Eating's Sniff is spoiled food; Keen Nose (dish) is
   forage. Riding's Trick Rider is shooting from the saddle; Warrior's Mounted is melee.
 - **Plugs in, no new system:** adrenaline (Last Legs), Tipsy and Drunk (Carousing), table effects and calories
   (Eating), the Ledger's hints (Napping), Carry On (Improvised Weapons), Lootr (Rummaging), townsfolk moods and wants

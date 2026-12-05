@@ -5,6 +5,7 @@ import dev.shadowsoffire.apotheosis.affix.AffixHelper;
 import dev.shadowsoffire.apotheosis.loot.LootRarity;
 import dev.shadowsoffire.apotheosis.socket.SocketHelper;
 import dev.shadowsoffire.placebo.reload.DynamicHolder;
+import java.util.List;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -82,6 +83,14 @@ public final class ApothBridge {
         }
         boolean socketsChanged = syncSockets(stack, tool);
         return toolChanged || socketsChanged;
+    }
+
+    private static final List<String> RARITIES = List.of("common", "uncommon", "rare", "epic", "mythic");
+
+    /** An item's Apotheosis rarity as a rank on its card, 0 for none (Exile Core's {@code ItemRank}). */
+    public static int rank(ItemStack stack) {
+        DynamicHolder<LootRarity> rarity = AffixHelper.getRarity(stack);
+        return rarity.isBound() ? Math.max(0, RARITIES.indexOf(rarity.getId().getPath())) : 0;
     }
 
     /** Apotheosis rarity to Tinkers modifier. */

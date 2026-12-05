@@ -1,0 +1,12 @@
+{
+  "entity": "goety:brood_mother",
+  "kind": "boss",
+  "act": 3,
+  "level": 26,
+  "habitat": [
+    "goety:spider_den"
+  ],
+  "drops": "goety:entities/brood_mother",
+  "lore": "exile_bestiary.account.goety.brood_mother",
+  "behaviour": "exile_core.bestiary.goety.brood_mother.behaviour"
+}

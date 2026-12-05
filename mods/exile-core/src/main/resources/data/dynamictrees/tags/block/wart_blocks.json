@@ -8,6 +8,10 @@
     {
       "id": "exile_core:ichor_slime_wart",
       "required": false
+    },
+    {
+      "id": "exile_core:sepia_wart",
+      "required": false
     }
   ]
 }

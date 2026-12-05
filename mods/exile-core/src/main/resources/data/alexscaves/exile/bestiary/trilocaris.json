@@ -1,6 +1,6 @@
 {
   "entity": "alexscaves:trilocaris",
-  "kind": "creature",
+  "kind": "critter",
   "act": 2,
   "habitat": [
     "alexscaves:primordial_caves"

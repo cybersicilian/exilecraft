@@ -1,0 +1,12 @@
+{
+  "entity": "irons_spellbooks:archevoker",
+  "kind": "monster",
+  "act": 2,
+  "level": 18,
+  "habitat": [
+    "irons_spellbooks:evoker_fort"
+  ],
+  "drops": "irons_spellbooks:entities/archevoker",
+  "lore": "exile_bestiary.account.irons_spellbooks.archevoker",
+  "behaviour": "exile_core.bestiary.irons_spellbooks.archevoker.behaviour"
+}

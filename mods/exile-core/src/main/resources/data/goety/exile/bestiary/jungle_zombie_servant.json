@@ -1,0 +1,11 @@
+{
+  "entity": "goety:jungle_zombie_servant",
+  "kind": "creature",
+  "act": 5,
+  "level": 25,
+  "habitat": [
+    "#minecraft:is_jungle"
+  ],
+  "lore": "exile_bestiary.account.goety.jungle_zombie_servant",
+  "behaviour": "exile_core.bestiary.goety.jungle_zombie_servant.behaviour"
+}

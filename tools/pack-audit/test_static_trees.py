@@ -1,6 +1,6 @@
-import unittest
+import io, json, unittest, zipfile
 
-from static_trees import Pack
+from static_trees import DATA, Pack, overlays
 
 BIOME = "worldgen/biome"
 TAG = "tags/worldgen/biome"
@@ -8,8 +8,8 @@ TAG = "tags/worldgen/biome"
 
 def pack(cancellers, kept=()):
     files = {
-        (BIOME, "mod:wood"): {"features": [[], ["minecraft:trees_plains", "mod:fallen_log"]]},
-        (BIOME, "minecraft:plains"): {"features": [["minecraft:trees_plains"]]},
+        (BIOME, "mod:wood"): {"features": [[]] * 9 + [["minecraft:trees_plains", "mod:fallen_log"]]},
+        (BIOME, "minecraft:plains"): {"features": [[]] * 9 + [["minecraft:trees_plains"]]},
         ("worldgen/placed_feature", "mod:fallen_log"): {"feature": "mod:fallen_log"},
         # A landform whose blocks are logs is not a tree: only trunk placers and named features count.
         ("worldgen/configured_feature", "mod:fallen_log"): {"type": "mod:landform", "config": {"body": {"Name": "minecraft:oak_log"}}},
@@ -21,8 +21,10 @@ def pack(cancellers, kept=()):
 
 
 DT_VANILLA = {"select": {"name": "minecraft:.*", "tag": "#minecraft:is_overworld"}, "cancellers": {"type": "tree", "namespace": "minecraft"}}
-EXILE = {"select": {"OR": [{"tag": "#minecraft:is_overworld"}, {"tag": "#c:is_overworld"}], "names": [".*", "!terralith:alpha_islands.*"]},
-         "cancellers": {"type": "tree", "namespaces": ["minecraft"]}}
+EXILE = {"select": {"OR": [{"tag": "#minecraft:is_overworld"}, {"tag": "#c:is_overworld"}], "names": [".*", "!minecraft:lush_caves"]},
+         "cancellers": {"type": "tree", "namespaces": ["minecraft"], "stages": ["LAKES", "VEGETAL_DECORATION"]}}
+TREE = {"type": "minecraft:tree", "config": {"trunk_placer": {}}}
+PLACED = "worldgen/placed_feature"
 
 
 class StaticTreeTests(unittest.TestCase):
@@ -34,7 +36,70 @@ class StaticTreeTests(unittest.TestCase):
     def test_the_overworld_canceller_reaches_it_by_either_tag(self):
         p = pack([DT_VANILLA, EXILE])
         self.assertTrue(p.cancelled("mod:wood", "minecraft:tree"))
-        self.assertFalse(p.selects(EXILE["select"], "terralith:alpha_islands_winter"))
+        self.assertFalse(p.selects(EXILE["select"], "minecraft:lush_caves"))
+        self.assertEqual(list(p.biome_trees()), [])
+
+    def test_a_canceller_without_stages_works_in_vegetal_decoration_only(self):
+        p = pack([DT_VANILLA])
+        p.f[(BIOME, "minecraft:plains")] = {"features": [[], ["minecraft:trees_plains"]]}
+        del p.f[(BIOME, "mod:wood")]
+        self.assertEqual(list(p.biome_trees()), ["minecraft:plains: minecraft:trees_plains (minecraft:tree, lakes)"])
+        p.cancellers.append(EXILE)
+        self.assertEqual(list(p.biome_trees()), [])
+
+    def test_a_tree_in_a_patch_is_hidden_from_the_cancellers(self):
+        p = pack([DT_VANILLA, EXILE])
+        p.f[(PLACED, "mod:grove")] = {"feature": {"type": "minecraft:random_patch", "config": {
+            "feature": {"feature": TREE, "placement": []}}}}
+        p.f[(BIOME, "mod:wood")]["features"][9] = ["mod:grove"]
+        self.assertEqual(len(list(p.biome_trees())), 1)
+        p.f[("neoforge/biome_modifier", "exile_core:no_grove")] = {
+            "type": "neoforge:remove_features", "biomes": "mod:wood", "features": "mod:grove"}
+        self.assertEqual(list(p.biome_trees()), [])
+
+    def test_a_modifier_of_an_absent_mod_does_nothing(self):
+        p = pack([])
+        p.mods = {"minecraft"}
+        p.f[("neoforge/biome_modifier", "mod:trees")] = {
+            "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "mod"}],
+            "type": "neoforge:add_features", "biomes": "minecraft:plains", "features": "minecraft:oak", "step": "lakes"}
+        self.assertNotIn(("minecraft:oak", "lakes"), p.features()["minecraft:plains"])
+        p.mods.add("mod")
+        self.assertIn(("minecraft:oak", "lakes"), p.features()["minecraft:plains"])
+
+    def test_a_huge_fungus_needs_the_fungus_canceller(self):
+        p = pack([DT_VANILLA])
+        p.f[(PLACED, "mod:fungi")] = {"feature": {"type": "minecraft:huge_fungus", "config": {
+            "stem_state": {"Name": "mod:sepia_stem"}, "hat_state": {"Name": "mod:sepia_wart_block"}}}}
+        self.assertEqual(p.tree_type("mod:fungi"), "minecraft:huge_fungus")
+        self.assertFalse(p.cancelled("minecraft:plains", "minecraft:huge_fungus"))
+
+    def test_a_tree_of_stone_is_not_a_tree(self):
+        p = pack([])
+        p.f[(PLACED, "mod:spike")] = {"feature": {"type": "minecraft:tree", "config": {"trunk_placer": {}, "trunk_provider": {
+            "state": {"Name": "minecraft:granite"}}}}}
+        self.assertIsNone(p.tree_type("mod:spike"))
+
+    def test_a_placed_feature_may_share_its_configured_features_id(self):
+        p = pack([])
+        p.f[(PLACED, "mod:oak")] = {"feature": "mod:oak", "placement": []}
+        p.f[("worldgen/configured_feature", "mod:oak")] = TREE
+        self.assertEqual(p.tree_type("mod:oak"), "minecraft:tree")
+
+    def test_a_template_pool_may_place_a_tree(self):
+        p = pack([])
+        p.f[("worldgen/template_pool", "mod:decor")] = {"elements": [{"element": {
+            "element_type": "minecraft:feature_pool_element", "feature": "minecraft:oak"}, "weight": 1}]}
+        self.assertEqual(len(list(p.pool_trees())), 1)
+
+    def test_only_the_overlays_for_this_version_are_read(self):
+        raw = io.BytesIO()
+        with zipfile.ZipFile(raw, "w") as z:
+            z.writestr("pack.mcmeta", json.dumps({"overlays": {"entries": [
+                {"formats": [41, 512], "directory": "new"}, {"formats": 57, "directory": "later"},
+                {"formats": {"min_inclusive": 15, "max_inclusive": 48}, "directory": "old"}]}}))
+        self.assertEqual(overlays(zipfile.ZipFile(raw)), ["", "new/", "old/"])
+        self.assertIsNone(DATA.search("disable.trees/data/mod/worldgen/biome/wood.json"))
 
     def test_block_ids_are_not_trees(self):
         self.assertIsNone(pack([]).tree_type("mod:fallen_log"))
@@ -60,6 +125,14 @@ class StaticTreeTests(unittest.TestCase):
         p = pack([])
         p.f[("worldgen/placed_feature", "mod:giant")] = {"feature": {"type": "mod:mega_oak", "config": {"trunk_provider": {}}}}
         self.assertEqual(p.tree_type("mod:giant"), "mod:mega_oak")
+
+    def test_a_tree_placed_from_java_must_be_overridden(self):
+        p, key = pack([]), ("worldgen/configured_feature", "bloomingnature:trees/fan_palm/fan_palm")
+        self.assertEqual(list(p.code_trees()), [])   # the mod is absent
+        p.f[key] = TREE
+        self.assertEqual(len(list(p.code_trees())), 1)
+        p.f[key] = {"type": "exile_core:species", "config": {"species": "exile_core:fan_palm"}}
+        self.assertEqual(list(p.code_trees()), [])
 
     def test_tags_nest(self):
         p = pack([])

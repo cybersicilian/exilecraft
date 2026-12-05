@@ -48,6 +48,18 @@ class LandmassTest {
     }
 
     @Test
+    void holdsKnowsTheRegionAndLandAPointLiesIn() {
+        String land = "land:" + G.landAt(2000, 0).key();
+        assertTrue(G.holds(land, 2200, 100), "elsewhere on the same island");
+        assertFalse(G.holds(land, 2900, 0), "the island across the strait");
+        assertFalse(G.holds(land, 2500, 0), "the sea");
+        String region = "region:" + G.regionAt(2000, 0).key().id();
+        assertTrue(G.holds(region, 2000, 0));
+        assertFalse(G.holds(region, -4000, 600), "another region");
+        assertFalse(G.holds("village@2000", 2000, 0), "only regions and lands");
+    }
+
+    @Test
     void theSeaPartsLandButRiversDoNot() {
         assertNotEquals(G.landAt(2000, 0).key(), G.landAt(2900, 0).key());
         Landmass north = G.landAt(-4000, 600);

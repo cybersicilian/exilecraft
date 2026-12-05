@@ -1,8 +1,9 @@
 {
   "skill": "forgery",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Forgery. Signed, sealed, made up.",
-  "trained_by": "forging a paper at a writing desk: copying a real pass, toll writ, pardon, letter of introduction or deed you hold (ink, paper and the original). One new item, a forged paper, with a component naming what it copies. Never coins: the coin die stays cut (#1359). A guard who checks one and spots it reports FRAUD (a new kind, below).",
+  "trained_by": "forging papers at a writing desk",
   "stations": "None",
   "root": {
     "name": "Forgery",
@@ -12,12 +13,9 @@
     {
       "stat": "forgery.chance_forgery_passes",
       "at99": 0.3,
-      "text": "chance a forgery passes a check"
-    },
-    {
-      "stat": "forgery.ink_paper_forgery",
-      "at99": 0.5,
-      "text": "less ink and paper per forgery"
+      "text": "chance a forgery passes a check",
+      "kind": "custom",
+      "pending": "#1001"
     }
   ],
   "unlocks": [
@@ -31,11 +29,11 @@
     },
     {
       "level": 70,
-      "text": "Forged Pardon: a forged pardon (R2) clears a mark of severity 2 or less, unless the hall checks its archive"
+      "text": "Forged Pardon: a forged pardon clears a minor mark, unless the hall checks its archive"
     },
     {
       "level": 99,
-      "text": "Letters Patent: forge a title's writ (R8); one holding's townsfolk treat you as its holder for a season, until someone checks"
+      "text": "Letters Patent: forge a title's writ, and one holding's townsfolk treat you as its holder for a season"
     }
   ],
   "branches": [
@@ -47,25 +45,25 @@
           "id": "aged_ink",
           "name": "Aged Ink",
           "text": "a forged paper looks years old",
-          "level": 15
+          "level": 5
         },
         {
           "id": "copyist",
           "name": "Copyist",
           "text": "copy a map or book in one go; lawful",
-          "level": 30
+          "level": 25
         },
         {
           "id": "trade_writ",
           "name": "Trade Writ",
           "text": "a forged toll writ lets a caravan you ride with pass free",
-          "level": 50
+          "level": 40
         },
         {
           "id": "pin_it_on_them",
           "name": "Pin It on Them",
           "text": "a forged confession moves a mark from you to \"a stranger\"",
-          "level": 70
+          "level": 65
         },
         {
           "id": "masterwork",

@@ -1,6 +1,6 @@
 {
   "entity": "crittersandcompanions:red_panda",
-  "kind": "creature",
+  "kind": "critter",
   "act": 1,
   "habitat": [
     "#c:is_jungle"

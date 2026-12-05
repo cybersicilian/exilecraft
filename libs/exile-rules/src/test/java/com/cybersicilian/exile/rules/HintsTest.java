@@ -83,4 +83,29 @@ class HintsTest {
         assertThrows(IllegalArgumentException.class, () -> new Hint("x", "t", null, "", 0, 0, null));
         assertThrows(IllegalArgumentException.class, () -> new Hint("x", "t", null, "k", -1, 0, null));
     }
+
+    @Test
+    void processHintsAreTooltipsAndReadAtAboutThreeWordsASecond() {
+        assertFalse(hint("c:a", "pickup", null, 0, 0, null).tooltip());
+        assertTrue(new Hint("c:b", "look", "*:*_crafting_stump", "k", 0, 0, null, true).tooltip());
+        assertEquals(0, Hint.words(null));
+        assertEquals(0, Hint.words("   "));
+        assertEquals(4, Hint.words("  Hold use  on it "));
+        assertEquals(5_000L, Hint.readingMillis(3));
+        assertEquals(2_500L + 330L * 30, Hint.readingMillis(30));
+        assertEquals(22_000L, Hint.readingMillis(500));
+    }
+
+    @Test
+    void aThingCallsBackItsCardsSeenOrNot() {
+        HintBook book = new HintBook(List.of(
+                new Hint("c:pot_place", "place", "c:clay_pot", "k", 0, 2, null, true),
+                new Hint("c:pot_look", "look", "c:clay_pot|c:iron_pot", "k", 0, 1, null, true),
+                new Hint("c:pot_diary", "look", "c:clay_pot", "k", 0, 0, null),          // Diary only: no card
+                new Hint("c:anything", "look", null, "k", 0, 0, null, true),            // about no thing
+                new Hint("c:pot_eaten", "eat", "c:clay_pot", "k", 0, 0, null, true)));  // not a block trigger
+        assertEquals(List.of("c:pot_look", "c:pot_place"),
+                book.cards(List.of("look", "place"), m -> HintBook.glob(m, "c:clay_pot")).stream().map(Hint::id).toList());
+        assertTrue(book.cards(List.of("look", "place"), m -> HintBook.glob(m, "c:stone")).isEmpty());
+    }
 }

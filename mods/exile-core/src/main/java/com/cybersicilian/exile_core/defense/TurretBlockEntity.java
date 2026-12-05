@@ -1,5 +1,11 @@
 package com.cybersicilian.exile_core.defense;
 
+import net.minecraft.util.Mth;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.core.HolderLookup;
+import com.cybersicilian.exile_core.part.Turned;
+import com.cybersicilian.exile_core.part.PartState;
+import com.cybersicilian.exile_core.part.Moves;
 import com.cybersicilian.exile_core.keep.KeepsState;
 
 import com.cybersicilian.exile.rules.Turrets;
@@ -26,20 +32,51 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
 /**
  * A turret's brain: every {@link Turrets.Profile#interval()} ticks it looks for the hostile to shoot
  * ({@link Turrets#pick}: in range, in sight, raiders first), aims ({@link Turrets#aim}), draws one round from the
- * containers touching it and hands both to its {@link Launcher}. It keeps no ammo of its own.
+ * containers touching it and hands both to its {@link Launcher}. It keeps no ammo of its own. Its parts follow: the head's
+ * turn and pitch, the shot's kick, whether a round is ready, how many there are, and the lever.
  */
 @KeepsState.Exempt("saves nothing: rounds are drawn from the containers touching it")
-public final class TurretBlockEntity extends BlockEntity {
+public final class TurretBlockEntity extends BlockEntity implements Moves {
+    public static final int YAW = 0, PITCH = 1, KICK = 2, LOADED = 3, ROUNDS = 4, READY = 5, LEVER = 6;
+
     /**
      * Exile Legends tags each invader's persistent data with its run's UUID under this key
      * ({@code InvasionSpawner.TAG}); read by name so Core needs no Legends classes.
      */
     static final String INVADER = "exile_legends_invasion";
 
+    /** Rounds at which the dial and the hopper stand full. */
+    static final int FULL = 64;
+
+    private final PartState parts = new PartState(7).rest(PITCH, 0.5f);
     private long last = Long.MIN_VALUE / 2;
 
     public TurretBlockEntity(BlockPos pos, BlockState state) {
         super(DefenseRegistry.TURRET_BE.get(), pos, state);
+    }
+
+    @Override
+    public PartState parts() { return parts; }
+
+    @Override
+    public float want(int part) {
+        return part == LEVER ? getBlockState().getValue(TurretBlock.POWERED) ? 1 : 0 : parts.target(part);
+    }
+
+    @Override
+    public boolean triggerEvent(int part, int value) { return parts.event(this, part, value) || super.triggerEvent(part, value); }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        CompoundTag tag = super.getUpdateTag(registries);
+        parts.write(tag);
+        return tag;
+    }
+
+    @Override
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        if (tag.contains("parts")) parts.read(tag);
     }
 
     private Launcher launcher() {
@@ -58,6 +95,10 @@ public final class TurretBlockEntity extends BlockEntity {
         if (!Turrets.ready(now, last, p.interval())) return;
         last = now;
         Vec3 muzzle = launcher.muzzle(level, pos);
+        int rounds = rounds(level, pos, launcher);
+        parts.set(this, READY, muzzle == null ? 0 : 1);
+        parts.set(this, LOADED, rounds > 0 ? 1 : 0);
+        parts.set(this, ROUNDS, rounds / (float) FULL);
         if (muzzle == null || launcher.drawsRounds() && !hasRound(level, pos, launcher)) {
             launcher.idle(level, pos);
             return;
@@ -68,9 +109,12 @@ public final class TurretBlockEntity extends BlockEntity {
             launcher.idle(level, pos);
             return;
         }
+        parts.set(this, YAW, Mth.positiveModulo((Turned.facing(getBlockState()).toYRot() - (float) aim.yaw()) / 360, 1));
+        parts.set(this, PITCH, ((float) aim.elevation() + 90) / 180);
         ItemStack round = launcher.drawsRounds() ? draw(level, pos, launcher) : ItemStack.EMPTY;
         if (launcher.drawsRounds() && round.isEmpty()) return;
-        if (!launcher.fire(level, pos, muzzle, target, aim, round) && !round.isEmpty()) giveBack(level, pos, round);
+        if (launcher.fire(level, pos, muzzle, target, aim, round)) parts.pulse(this, KICK);
+        else if (!round.isEmpty()) giveBack(level, pos, round);
     }
 
     static Turrets.Aim aimAt(Vec3 muzzle, LivingEntity target, Turrets.Profile p) {

@@ -1,0 +1,12 @@
+{
+  "entity": "ars_nouveau:drygmy",
+  "kind": "creature",
+  "act": 7,
+  "level": 35,
+  "habitat": [
+    "ars_nouveau:archwood_forest",
+    "#minecraft:is_overworld"
+  ],
+  "lore": "exile_bestiary.account.ars_nouveau.drygmy",
+  "behaviour": "exile_core.bestiary.ars_nouveau.drygmy.behaviour"
+}

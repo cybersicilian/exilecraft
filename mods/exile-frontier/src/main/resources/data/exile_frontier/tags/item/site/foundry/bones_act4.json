@@ -1,0 +1,36 @@
+{
+  "values": [
+    {
+      "id": "alexscaves:heavy_bone",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:cachalot_whale_tooth",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:froststalker_horn",
+      "required": false
+    },
+    {
+      "id": "aquamirae:sharp_bones",
+      "required": false
+    },
+    {
+      "id": "exile_core:fossil",
+      "required": false
+    },
+    {
+      "id": "minecraft:bone",
+      "required": false
+    },
+    {
+      "id": "minecraft:skeleton_skull",
+      "required": false
+    },
+    {
+      "id": "minecraft:wither_skeleton_skull",
+      "required": false
+    }
+  ]
+}

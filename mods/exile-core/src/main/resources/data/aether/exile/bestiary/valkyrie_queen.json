@@ -1,0 +1,12 @@
+{
+  "entity": "aether:valkyrie_queen",
+  "kind": "boss",
+  "act": 6,
+  "level": 50,
+  "habitat": [
+    "aether:silver_dungeon"
+  ],
+  "drops": "aether:entities/valkyrie_queen",
+  "lore": "exile_bestiary.account.aether.valkyrie_queen",
+  "behaviour": "exile_core.bestiary.aether.valkyrie_queen.behaviour"
+}

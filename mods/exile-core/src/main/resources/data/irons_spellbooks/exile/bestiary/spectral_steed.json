@@ -1,0 +1,11 @@
+{
+  "entity": "irons_spellbooks:spectral_steed",
+  "kind": "creature",
+  "act": 3,
+  "level": 15,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "lore": "exile_bestiary.account.irons_spellbooks.spectral_steed",
+  "behaviour": "exile_core.bestiary.irons_spellbooks.spectral_steed.behaviour"
+}

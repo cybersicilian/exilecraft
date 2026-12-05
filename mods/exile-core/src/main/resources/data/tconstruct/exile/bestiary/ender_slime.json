@@ -1,0 +1,13 @@
+{
+  "entity": "tconstruct:ender_slime",
+  "kind": "critter",
+  "act": 8,
+  "level": 40,
+  "habitat": [
+    "#minecraft:is_end",
+    "tconstruct:end_slime_island"
+  ],
+  "drops": "tconstruct:entities/ender_slime",
+  "lore": "exile_bestiary.account.tconstruct.ender_slime",
+  "behaviour": "exile_core.bestiary.tconstruct.ender_slime.behaviour"
+}

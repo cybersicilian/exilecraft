@@ -446,7 +446,7 @@ Exile Core's `spellcraft/` package carries the rules out in the world; each mod'
   Trigger goes off where the carrier hits (NeoForge's impact event, Ars' own hit event), Timer a beat (10 ticks) on,
   Expiry where it ends; a spell with no projectile reaches what the line of sight strikes within 32 blocks. A
   non-projectile Iron's spell set off at another point still goes off at the caster (#736). The vessel is
-  `exile_core:test_wand` (six slots, draw one, 8-tick delay, 20-tick recharge), hidden from EMI and without a recipe
+  `exile_core:test_wand` (six slots, draw one, 8-tick delay, 20-tick recharge), hidden from the Catalogue and without a recipe
   until Tinkers wands (#736); cards are laid on it in the inventory like a bundle. Deck cards have no survival source
   yet (#737). GameTests: `aCircleFiveCastIsRefusedAtChannelingOne`, `aTwinWandCastsBothCards`,
   `aTimerCardGoesOffABeatLater`, and with `-PwithMagic` `arsCirclesAndATwinWand`.

@@ -1,0 +1,16 @@
+{
+  "entity": "fishofthieves:ancientscale",
+  "kind": "critter",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "minecraft:lukewarm_ocean",
+    "minecraft:deep_lukewarm_ocean",
+    "minecraft:lush_caves",
+    "minecraft:dripstone_caves",
+    "#minecraft:ocean_ruin"
+  ],
+  "drops": "fishofthieves:entities/ancientscale",
+  "lore": "exile_bestiary.account.fishofthieves.ancientscale",
+  "behaviour": "exile_core.bestiary.fishofthieves.ancientscale.behaviour"
+}

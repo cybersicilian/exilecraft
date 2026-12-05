@@ -46,10 +46,14 @@ public final class MultiblockWatcher {
         Map<Long, Integer> tracked = TRACKED.get(sl.dimension());
         if (tracked == null || tracked.isEmpty()) return;
         BlockPos p = e.getPos();
+        int x = p.getX(), y = p.getY(), z = p.getZ();
+        // every block update in the level comes here: read the packed positions without making a BlockPos for each
         for (Map.Entry<Long, Integer> t : tracked.entrySet()) {
-            BlockPos c = BlockPos.of(t.getKey());
+            long c = t.getKey();
             int r = t.getValue();
-            if (Math.abs(p.getX() - c.getX()) <= r && Math.abs(p.getY() - c.getY()) <= r && Math.abs(p.getZ() - c.getZ()) <= r) schedule(sl, c);
+            if (Math.abs(x - BlockPos.getX(c)) <= r && Math.abs(y - BlockPos.getY(c)) <= r && Math.abs(z - BlockPos.getZ(c)) <= r) {
+                schedule(sl, BlockPos.of(c));
+            }
         }
     }
 

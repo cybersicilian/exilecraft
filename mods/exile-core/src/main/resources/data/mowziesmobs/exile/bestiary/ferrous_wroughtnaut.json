@@ -1,0 +1,18 @@
+{
+  "entity": "mowziesmobs:ferrous_wroughtnaut",
+  "kind": "boss",
+  "act": 4,
+  "level": 28,
+  "habitat": [
+    "mowziesmobs:wrought_chamber"
+  ],
+  "drops": "mowziesmobs:entities/ferrous_wroughtnaut",
+  "weaknesses": [
+    "blunt"
+  ],
+  "resistances": [
+    "blades"
+  ],
+  "lore": "exile_bestiary.account.mowziesmobs.ferrous_wroughtnaut",
+  "behaviour": "exile_core.bestiary.mowziesmobs.ferrous_wroughtnaut.behaviour"
+}

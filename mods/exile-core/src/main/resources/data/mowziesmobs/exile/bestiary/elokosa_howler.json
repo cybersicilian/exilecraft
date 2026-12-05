@@ -1,0 +1,11 @@
+{
+  "entity": "mowziesmobs:elokosa_howler",
+  "kind": "monster",
+  "act": 3,
+  "level": 20,
+  "habitat": [
+    "#c:is_jungle"
+  ],
+  "lore": "exile_bestiary.account.mowziesmobs.elokosa_howler",
+  "behaviour": "exile_core.bestiary.mowziesmobs.elokosa_howler.behaviour"
+}

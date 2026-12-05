@@ -1,8 +1,9 @@
 {
   "skill": "history",
   "area": "odd",
+  "importance": 3,
   "discovered": "New skill: History. Those who fail to learn from it are the reason you have so much to read.",
-  "trained_by": "learning what happened: standing where something happened, seeing it happen, reading the Chronicle (a few lines a day), a memorial, or a journal or letter you never read. The History page of the Ledger fills in.",
+  "trained_by": "visiting the sites of past events, witnessing new ones, and reading chronicles, memorials, journals and letters",
   "stations": "None",
   "root": {
     "name": "History",
@@ -12,7 +13,8 @@
     {
       "stat": "history.reach",
       "at99": 1.0,
-      "text": "how far off a place's past reaches you"
+      "text": "distance you learn a place's past from",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -42,25 +44,25 @@
           "id": "ground_sense",
           "name": "Ground Sense",
           "text": "a place's past reaches you from twice as far off",
-          "level": 15
+          "level": 5
         },
         {
           "id": "oral_history",
           "name": "Oral History",
           "text": "once a day, a townsperson you ask for news tells you one thing that happened round their town",
-          "level": 30
+          "level": 25
         },
         {
           "id": "annalist",
           "name": "Annalist",
           "text": "a day's reading of the Chronicle takes in twice as many lines",
-          "level": 50
+          "level": 40
         },
         {
           "id": "cold_trail",
           "name": "Cold Trail",
           "text": "the timeline shows how far off, and which way, what you have only glimpsed lies",
-          "level": 70
+          "level": 65
         },
         {
           "id": "lecture",

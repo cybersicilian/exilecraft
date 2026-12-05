@@ -1,0 +1,26 @@
+/* The economy page, over the simulation page's style.css. */
+main.economy { grid-template-columns: minmax(340px, 5fr) 7fr; }
+.pane { flex: 1; min-height: 120px; overflow: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+#towns { flex: 3; }
+#roads { flex: 2; }
+tr.pick { cursor: pointer; }
+tr.pick:hover td { background: color-mix(in srgb, var(--gold) 8%, transparent); }
+tr.on td { background: color-mix(in srgb, var(--gold) 18%, transparent); }
+.need { color: var(--gold); }
+.want { color: var(--soft); }
+.dear { color: var(--war); }
+.cheap { color: #5aa86b; }
+td.heat { text-align: right; font-variant-numeric: tabular-nums; }
+.bar { display: inline-block; height: 8px; border-radius: 2px; background: var(--gold); vertical-align: middle; margin-left: 6px; opacity: .8; }
+.bar.low { background: var(--war); }
+.key { margin: 0; color: var(--soft); font-size: 12px; }
+.spark { width: 120px; height: 22px; vertical-align: middle; }
+.spark polyline { fill: none; stroke: var(--gold); stroke-width: 1.5; }
+header a { color: var(--soft); }
+@media (max-width: 900px) {
+  main.economy { grid-template-columns: 1fr; }
+  .pane { max-height: 50vh; }
+}
+td.num, td.heat { white-space: nowrap; }
+.banner { margin: 0; padding: 6px 16px; background: #5a3d12; color: #ffe2a8; font-weight: 600; }
+#worlds { margin-left: 8px; }

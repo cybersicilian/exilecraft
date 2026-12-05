@@ -1,0 +1,31 @@
+{
+  "name": "Realtor",
+  "order": 12,
+  "arrival": {
+    "items": [
+      "minecraft:painting"
+    ],
+    "kind": "holding"
+  },
+  "slim": true,
+  "room": "bedroom",
+  "dialogue": {
+    "greet": [
+      "exile_frontier.realtor.greet.1",
+      "exile_frontier.realtor.greet.2",
+      "exile_frontier.realtor.greet.3"
+    ]
+  },
+  "goods": [],
+  "likes": [
+    "mason",
+    "exile_frontier:builder"
+  ],
+  "dislikes": [
+    "#c:is_underground"
+  ],
+  "verb": {
+    "id": "exile_commons:appraise",
+    "copper": 20
+  }
+}

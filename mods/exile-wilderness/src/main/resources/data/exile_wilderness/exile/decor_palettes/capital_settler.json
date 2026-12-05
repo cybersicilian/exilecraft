@@ -20,8 +20,8 @@
     "books": ["supplementaries:book_pile", "handcrafted:stackable_book", {"block": "minecraft:air", "fallback": true}],
     "store": [{"block": "minecraft:barrel", "fallback": true}],
     "chest": [{"block": "minecraft:chest", "fallback": true}],
-    "crate": ["quark:crate", "farmersdelight:potato_crate", "farmersdelight:carrot_crate", {"block": "minecraft:barrel", "fallback": true}],
-    "sack": ["supplementaries:sack", {"block": "minecraft:hay_block", "fallback": true}],
+    "crate": ["chipped:{wood}_crate", "farmersdelight:potato_crate", "farmersdelight:carrot_crate", {"block": "minecraft:barrel", "fallback": true}],
+    "sack": ["dustydecorations:burlap_sack", "farm_and_charm:flour_bag", {"block": "minecraft:hay_block", "fallback": true}],
     "barrel": [{"block": "minecraft:barrel", "fallback": true}],
     "keg": ["brewinandchewin:keg", {"block": "minecraft:barrel", "fallback": true}],
     "stove": ["farmersdelight:stove", "candlelight:stone_bricks_stove", {"block": "minecraft:smoker", "fallback": true}],
@@ -40,7 +40,7 @@
     "bell": [{"block": "minecraft:bell", "state": {"attachment": "floor"}, "fallback": true}],
     "altar": [{"block": "minecraft:chiseled_stone_bricks", "fallback": true}],
     "statue": ["supplementaries:statue", {"block": "minecraft:chiseled_stone_bricks", "fallback": true}],
-    "candle": ["supplementaries:candle_holder", "mcwlights:iron_candle_holder", {"block": "minecraft:white_candle", "state": {"lit": "true", "candles": "3"}, "fallback": true}],
+    "candle": ["mcwlights:iron_candle_holder", {"block": "minecraft:white_candle", "state": {"lit": "true", "candles": "3"}, "fallback": true}],
     "banner": [{"block": "minecraft:red_wall_banner", "fallback": true}],
     "lamp_hanging": ["mcwlights:iron_chandelier", "mcwlights:iron_small_chandelier", {"block": "minecraft:lantern", "state": {"hanging": "true"}, "fallback": true}],
     "lamp_table": ["mcwlights:iron_triple_candle_holder", {"block": "minecraft:lantern", "fallback": true}],
@@ -49,7 +49,7 @@
     "rug": ["dustydecorations:cowhide_rug", {"block": "minecraft:brown_carpet", "fallback": true}],
     "runner": [{"block": "minecraft:red_carpet", "fallback": true}],
     "trophy": ["handcrafted:bear_trophy", "handcrafted:wolf_trophy", "handcrafted:fox_trophy", {"block": "minecraft:skeleton_skull", "fallback": true}],
-    "weapon_rack": ["supplementaries:item_shelf", {"block": "minecraft:grindstone", "fallback": true}],
+    "weapon_rack": ["farm_and_charm:tool_rack", {"block": "minecraft:grindstone", "fallback": true}],
     "target": [{"block": "minecraft:target", "fallback": true}],
     "hay": [{"block": "minecraft:hay_block", "fallback": true}],
     "trough": [{"block": "minecraft:composter", "fallback": true}],
@@ -58,8 +58,8 @@
     "basin": [{"block": "minecraft:water_cauldron", "state": {"level": "3"}, "fallback": true}],
     "coffin": ["exile_legends:coffin", {"block": "minecraft:stone_brick_slab", "fallback": true}],
     "headstone": ["exile_legends:headstone", {"block": "minecraft:stone_brick_wall", "fallback": true}],
-    "safe": ["supplementaries:safe", {"block": "minecraft:chest", "fallback": true}],
+    "safe": ["decocraft:safe", {"block": "minecraft:chest", "fallback": true}],
     "notice_board": ["supplementaries:notice_board", {"block": "minecraft:lectern", "fallback": true}],
-    "instrument": ["supplementaries:globe", "supplementaries:hourglass", {"block": "minecraft:cartography_table", "fallback": true}]
+    "instrument": ["dustydecorations:globe", {"block": "supplementaries:hourglass", "state": {"facing": "up"}}, {"block": "minecraft:cartography_table", "fallback": true}]
   }
 }

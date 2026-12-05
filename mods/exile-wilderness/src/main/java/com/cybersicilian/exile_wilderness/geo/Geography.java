@@ -14,6 +14,7 @@ import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Executor;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Supplier;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -197,6 +198,16 @@ public final class Geography {
         return water.at(x, z, true);
     }
 
+    /** As waterAt, with the lookups a survey worked out ahead (the same answers, read sooner). */
+    WaterBody waterAt(int x, int z, WaterAhead ahead) {
+        return water.at(x, z, true, ahead);
+    }
+
+    /** A fresh store for one survey's water lookups worked out ahead, on any thread (WaterAhead). */
+    WaterAhead waterAhead() {
+        return new WaterAhead(water);
+    }
+
     /** As waterAt, but never waits: empty while a trace is under way. */
     public Optional<WaterBody> waterNow(int x, int z) {
         return Optional.ofNullable(water.at(x, z, false));
@@ -215,6 +226,17 @@ public final class Geography {
     /** As landAt, but never waits: empty while a trace is under way, and on the sea. */
     public Optional<Landmass> landNow(int x, int z) {
         return Optional.ofNullable(land.at(x, z, false));
+    }
+
+    /**
+     * Whether the region or land recorded under this key ("region:<id>", "land:<key>") is the one (x, z) lies in:
+     * false for every other kind of place, and while that is worked out.
+     */
+    public boolean holds(String key, int x, int z) {
+        if (key.startsWith("region:")) {
+            return keyNow(x, z).filter(k -> key.equals("region:" + k.id())).isPresent();
+        }
+        return key.startsWith("land:") && landNow(x, z).filter(l -> key.equals("land:" + l.key())).isPresent();
     }
 
     /** Every piece of land with a coarse sample within radius of (cx, cz), nearest first: for maps and tours. */
@@ -251,7 +273,7 @@ public final class Geography {
         Voice voice = voices.get(region.voice());
         String form = switch (region.kind()) {
             case COAST, SEA, BAY, STRAIT, DEEPS -> "settlement_coast";
-            case RANGE, FELLS -> "settlement_high";
+            case RANGE, FELLS, HILLS -> "settlement_high";
             case WOOD -> "settlement_wood";
             case MARSH -> "settlement_marsh";
             default -> "settlement";
@@ -402,16 +424,47 @@ public final class Geography {
 
     /** Every region with land within radius of (cx, cz), nearest first: for the places command and tours. */
     public List<Region> regionsWithin(int cx, int cz, int radius) {
-        Set<Region.Key> keys = new LinkedHashSet<>();
+        return regionsWithin(cx, cz, radius, Runnable::run, (done, total) -> {
+        });
+    }
+
+    /** Hears a count of work done, of how many (called on the pool's threads, in any order). */
+    @FunctionalInterface
+    public interface Tally {
+        void at(int done, int total);
+    }
+
+    /**
+     * As above, the sweep's region keys found on the pool's threads (a key is pure: Regions.keyAt, the dear part) and
+     * the regions built on this one in the sweep's order, so their names are claimed as they would be without a pool.
+     * found hears the sweep's places whose key is found, of how many.
+     */
+    public List<Region> regionsWithin(int cx, int cz, int radius, Executor pool, Tally found) {
+        List<int[]> sweep = new ArrayList<>();
         int step = Math.max(32, regions.size() / 6);
         for (int r = 0; r <= radius; r += step) {
             int around = Math.max(1, (int) (2 * Math.PI * r / step));
             for (int i = 0; i < around; i++) {
                 double a = 2 * Math.PI * i / around;
-                keys.add(regions.keyAt(cx + (int) (r * Math.cos(a)), cz + (int) (r * Math.sin(a))));
+                sweep.add(new int[] {cx + (int) (r * Math.cos(a)), cz + (int) (r * Math.sin(a))});
             }
         }
-        return keys.stream().map(this::region).toList();
+        Region.Key[] keys = new Region.Key[sweep.size()];
+        int batch = 16;
+        AtomicInteger done = new AtomicInteger();
+        found.at(0, keys.length);
+        List<CompletableFuture<Void>> work = new ArrayList<>();
+        for (int from = 0; from < keys.length; from += batch) {
+            int lo = from;
+            work.add(CompletableFuture.runAsync(() -> {
+                for (int i = lo; i < Math.min(keys.length, lo + batch); i++) {
+                    keys[i] = regions.keyAt(sweep.get(i)[0], sweep.get(i)[1]);
+                }
+                found.at(done.addAndGet(Math.min(keys.length, lo + batch) - lo), keys.length);
+            }, pool));
+        }
+        CompletableFuture.allOf(work.toArray(CompletableFuture[]::new)).join();
+        return new LinkedHashSet<>(List.of(keys)).stream().map(this::region).toList();
     }
 
     /** Every river and lake found on a sweep within radius of (cx, cz), nearest first. */

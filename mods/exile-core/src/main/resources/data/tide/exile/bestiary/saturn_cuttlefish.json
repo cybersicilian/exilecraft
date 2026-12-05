@@ -1,0 +1,12 @@
+{
+  "entity": "tide:saturn_cuttlefish",
+  "kind": "critter",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "drops": "tide:entities/saturn_cuttlefish",
+  "lore": "exile_bestiary.account.tide.saturn_cuttlefish",
+  "behaviour": "exile_core.bestiary.tide.saturn_cuttlefish.behaviour"
+}

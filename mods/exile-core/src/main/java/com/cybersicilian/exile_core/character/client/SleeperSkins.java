@@ -2,11 +2,14 @@ package com.cybersicilian.exile_core.character.client;
 
 import com.cybersicilian.exile.rules.character.Appearance;
 import com.cybersicilian.exile.rules.look.Layers;
+import com.cybersicilian.exile.rules.look.LookKit;
 import com.cybersicilian.exile_core.character.CharacterData;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.look.client.LookBaker;
+import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.systems.RenderSystem;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import net.minecraft.client.player.AbstractClientPlayer;
@@ -23,6 +26,10 @@ import org.jetbrains.annotations.Nullable;
 public final class SleeperSkins {
     /** Each look's layers, once per kit (cleared when the kit reloads). */
     private static final Map<Appearance, Optional<Layers>> LAYERS = new HashMap<>();
+    /** The boxes each look wears, likewise. */
+    private static final Map<Appearance, List<LookKit.Worn>> SHAPES = new HashMap<>();
+    /** Looks kept before both start over: the Look page shows each choice on a look of its own. */
+    private static final int MOST = 1024;
 
     private SleeperSkins() {}
 
@@ -37,9 +44,28 @@ public final class SleeperSkins {
 
     /** A built look's baked texture, or empty for the own skin or a look the kit can't draw; render thread only. */
     static Optional<ResourceLocation> texture(Appearance look, ResourceLocation fallback) {
-        if (look.own()) return Optional.empty();
-        return LAYERS.computeIfAbsent(look, LookKitLoader.current()::layers).map(l -> LookBaker.texture(l, fallback));
+        return layers(look).map(l -> LookBaker.texture(l, fallback));
     }
 
-    static void clear() { LAYERS.clear(); }
+    /** What a built look's texture is baked to, or empty likewise. */
+    static Optional<NativeImage> image(Appearance look, ResourceLocation fallback) {
+        return layers(look).flatMap(l -> LookBaker.image(l, fallback));
+    }
+
+    /** The boxes a built look wears (ponytails, ears, horns, tails, ...); none for the own skin. */
+    public static List<LookKit.Worn> shapes(Appearance look) {
+        return look.own() ? List.of() : SHAPES.computeIfAbsent(look, LookKitLoader.current()::shapes);
+    }
+
+    private static Optional<Layers> layers(Appearance look) {
+        if (look.own()) return Optional.empty();
+        if (LAYERS.size() > MOST) clear();
+        return LAYERS.computeIfAbsent(look, LookKitLoader.current()::layers);
+    }
+
+    static void clear() {
+        LAYERS.clear();
+        SHAPES.clear();
+        Figure.forgetPortraits();
+    }
 }

@@ -312,8 +312,8 @@ row(O, "mechanic:oritech:particle_accelerator_portals", 8, "none", "config", "Ac
 row(O, "mechanic:oritech:augments", "-", "none", "cut", "Player augments", "mechanic", mechanism="datapack",
     replaced_by="celestech implants", notes="All 29 oritech:augment/* definitions removed.")
 row(O, "mechanic:oritech:enchanting", "-", "none", "cut", "Soul enchanting", "mechanic", mechanism="datapack", replaced_by="apotheosis via exile:arcana_bench")
-row(O, "mechanic:oritech:jei_rei", "-", "none", "cut", "JEI and REI plugins", "mechanic", mechanism="none", replaced_by="emi",
-    notes="Never loads: neither JEI nor REI ships (#4). The fork may strip the plugins.")
+row(O, "mechanic:oritech:jei_rei", "-", "none", "cut", "REI plugin", "mechanic", mechanism="none", replaced_by="exile_core:ledger",
+    notes="REI does not ship. The JEI plugin is read for the Ledger's recipe pages (#1758).")
 row(O, "mechanic:oritech:units_and_screens", 7, "none", "hook", "FE, RF/t and machine GUIs", "mechanic", mechanism="fork",
     replaced_by="J and W (#35) on in-world screens (#38)", notes="Fork work from #8.")
 row(O, "mechanic:oritech:pollution", 7, "none", "hook", "Generators and processors pollute", "mechanic", mechanism="core-hook",

@@ -30,7 +30,7 @@ recipe for a gun stays.
 | Pneumatic | CGS | nailgun (an air tank, filled at a Create compressor or the backtank) | 3 |
 | Steam and belts | CGS | gatling (steam engine, drum, belt) | 4 |
 | Fire | CGS | blazegun (blaze heat, Act 4's heat level) | 4 |
-| Explosive | CGS | launcher and rockets (5); frag grenade (3) | 3 to 5 |
+| Explosive | CGS, Exile Core | launcher and rockets (5); thrown charges, grenade to dynamite (1 to 4, [explosives.md](explosives.md)) | 1 to 5 |
 
 Cut, each with what does its job: CGS flintlock and revolver (Iron's flintlock and revolvers), CGS shotgun and its
 drum, pump and barrels (Iron's blunderbuss; scatter is its job), CGS pneumatic hammer and its heads (the Tinkers

@@ -23,7 +23,7 @@ public class ReckoningBoardScreen extends Screen {
     static final int PAD = 10;
     static final int LINE = 11;
     static final int PLATE = 0xF02A2218, RIM = 0xFF8A6A2A, RIM_DARK = 0xFF4A3818;
-    static final int TITLE = 0xFFE8C67A, FALLEN = 0xFF9FD8FF, NEXT = 0xFFE8C67A, DARK = 0xFF6A6058, NOTE = 0xFFB0A080;
+    static final int TITLE = 0xFFE8C67A, FALLEN = 0xFF9FD8FF, NEXT = 0xFFE8C67A, DARK = 0xFF6A6058;
 
     private final ReckoningBoardBlockEntity board;
 
@@ -64,8 +64,7 @@ public class ReckoningBoardScreen extends Screen {
                 colours.add(colour);
             }
         }
-        List<FormattedCharSequence> note = font.split(Component.translatable("exile_frontier.reckoning.note"), W - 2 * PAD);
-        int h = PAD + LINE + 4 + body.size() * LINE + 6 + note.size() * LINE + PAD;
+        int h = PAD + LINE + 4 + body.size() * LINE + PAD;
         int x = (width - W) / 2;
         int y = (height - h) / 2;
         g.fill(x - 2, y - 2, x + W + 2, y + h + 2, RIM_DARK);
@@ -76,11 +75,6 @@ public class ReckoningBoardScreen extends Screen {
         ty += LINE + 4;
         for (int i = 0; i < body.size(); i++) {
             g.drawString(font, body.get(i), x + PAD, ty, colours.get(i), false);
-            ty += LINE;
-        }
-        ty += 6;
-        for (FormattedCharSequence part : note) {
-            g.drawString(font, part, x + PAD, ty, NOTE, false);
             ty += LINE;
         }
     }

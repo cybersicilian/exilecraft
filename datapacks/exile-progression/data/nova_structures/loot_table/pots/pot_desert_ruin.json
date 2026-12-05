@@ -222,21 +222,6 @@
           "type": "minecraft:tag",
           "name": "c:ingots/copper",
           "expand": true,
-          "weight": 2,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 4
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "create:andesite_alloy",
           "weight": 1
         },
         {

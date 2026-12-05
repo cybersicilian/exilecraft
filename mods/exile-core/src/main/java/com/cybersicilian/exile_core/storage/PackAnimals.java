@@ -2,11 +2,14 @@ package com.cybersicilian.exile_core.storage;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.animal.horse.AbstractChestedHorse;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.Container;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
@@ -22,10 +25,26 @@ import net.neoforged.neoforge.items.wrapper.RangedWrapper;
  *
  * <p>Packs are not items-only: a pack animal carries blocks as well as items, like your own inventory, so before carts
  * it is how you haul stone and logs. Only the chest slots are read; the saddle slot is never touched.
+ *
+ * <p>Other storage that moves joins through {@link #addSource}: a Create contraption's chests and vaults (#73,
+ * {@code compat.ContraptionStores}) count wherever the contraption stands, riding or parked.
  */
 public final class PackAnimals {
-    private static final ResourceLocation SUPPLY_CART = ResourceLocation.fromNamespaceAndPath("astikorcartsredux", "supply_cart");
+    /** Carts and barrows whose own inventory counts as nearby storage: AstikorCarts' supply and hand carts, the wheelbarrow. */
+    public static final TagKey<EntityType<?>> MOBILE_STORAGE =
+            TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("exile_core", "mobile_storage"));
     public record MobileStorage(Entity entity, IItemHandler handler) {}
+
+    /** Another kind of moving storage: adds what stands in {@code box} to {@code out}. Called on the server only. */
+    @FunctionalInterface
+    public interface Source {
+        void collect(Level level, AABB box, List<MobileStorage> out);
+    }
+
+    private static final List<Source> SOURCES = new CopyOnWriteArrayList<>();
+
+    /** Registers a moving-storage source (compat modules, at mod construction). */
+    public static void addSource(Source source) { SOURCES.add(source); }
     private PackAnimals() {}
 
     /** Tamed, living, chested pack animals whose bodies touch the block box from {@code min} to {@code max}. */
@@ -54,15 +73,17 @@ public final class PackAnimals {
         return out;
     }
 
-    /** Pack animals and supply carts, including their position for the nearby-search highlight. */
+    /** Pack animals, {@link #MOBILE_STORAGE} carts and the {@link #addSource} kinds, with their position for the nearby-search highlight. */
     public static List<MobileStorage> mobileStorage(Level level, BlockPos min, BlockPos max) {
         List<MobileStorage> out = new ArrayList<>();
         for (AbstractChestedHorse animal : near(level, min, max)) out.add(new MobileStorage(animal, packs(animal)));
         if (!level.isClientSide()) {
-            for (Entity entity : level.getEntities((Entity) null, AABB.encapsulatingFullBlocks(min, max),
-                    e -> e.isAlive() && SUPPLY_CART.equals(BuiltInRegistries.ENTITY_TYPE.getKey(e.getType())))) {
+            AABB box = AABB.encapsulatingFullBlocks(min, max);
+            for (Entity entity : level.getEntities((Entity) null, box,
+                    e -> e.isAlive() && e.getType().is(MOBILE_STORAGE))) {
                 if (entity instanceof Container inventory) out.add(new MobileStorage(entity, new InvWrapper(inventory)));
             }
+            for (Source source : SOURCES) source.collect(level, box, out);
         }
         return out;
     }

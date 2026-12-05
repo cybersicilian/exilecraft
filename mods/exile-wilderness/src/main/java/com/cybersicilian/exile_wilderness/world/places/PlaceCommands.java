@@ -88,7 +88,8 @@ public final class PlaceCommands {
         out.add(regions.size() + " regions:");
         for (Region r : regions) {
             String ring = g.regions().cells().ringName(r.key().ring());
-            out.add("  " + r.title() + " (" + r.kind().id + ", " + ring + ", " + r.voice() + ") at [" + r.x() + ", " + r.z() + "]"
+            var band = Places.levels(ring);
+            out.add("  " + r.title() + " (" + r.kind().id + ", " + ring + ", " + r.voice() + (band == null ? "" : ", " + band.text()) + ") at [" + r.x() + ", " + r.z() + "]"
                     + (r.peak() == null ? "" : "; " + r.peak().name() + " " + r.peak().y() + " at [" + r.peak().x() + ", " + r.peak().z() + "]"));
         }
         long t1 = System.nanoTime();

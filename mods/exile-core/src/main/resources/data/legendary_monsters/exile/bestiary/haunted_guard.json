@@ -1,0 +1,18 @@
+{
+  "entity": "legendary_monsters:haunted_guard",
+  "kind": "boss",
+  "act": 7,
+  "level": 55,
+  "habitat": [
+    "legendary_monsters:collapsed_kingdom"
+  ],
+  "drops": "legendary_monsters:entities/haunted_guard",
+  "weaknesses": [
+    "blunt"
+  ],
+  "resistances": [
+    "blades"
+  ],
+  "lore": "exile_bestiary.account.legendary_monsters.haunted_guard",
+  "behaviour": "exile_core.bestiary.legendary_monsters.haunted_guard.behaviour"
+}

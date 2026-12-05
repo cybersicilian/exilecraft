@@ -1,0 +1,26 @@
+{
+  "entity": "goety:bone_spider",
+  "kind": "monster",
+  "act": 5,
+  "level": 42,
+  "habitat": [
+    "goety:crypt",
+    "goety:crypt_boss",
+    "goety:crypt_vault",
+    "goety:crypt_wing_a",
+    "goety:crypt_wing_b",
+    "goety:crypt_wing_c",
+    "goety:crypt_wing_d",
+    "goety:crypt_wing_e",
+    "goety:crypt_wing_f"
+  ],
+  "drops": "goety:entities/bone_spider",
+  "weaknesses": [
+    "blunt"
+  ],
+  "resistances": [
+    "piercing"
+  ],
+  "lore": "exile_bestiary.account.goety.bone_spider",
+  "behaviour": "exile_core.bestiary.goety.bone_spider.behaviour"
+}

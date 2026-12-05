@@ -1,577 +1,1504 @@
 {
-  "bodies": [
-    {
-      "texture": "exile_commons:textures/entity/folk/body/fair_brown_female.png",
-      "female": 2,
-      "male": 0
-    },
-    {
-      "texture": "exile_commons:textures/entity/folk/body/fair_brown_male.png",
-      "female": 0,
-      "male": 2
-    },
-    {
-      "texture": "exile_commons:textures/entity/folk/body/fair_blue_female.png",
-      "female": 1,
-      "male": 0
-    },
-    {
-      "texture": "exile_commons:textures/entity/folk/body/fair_blue_male.png",
-      "female": 0,
-      "male": 1
-    },
-    {
-      "texture": "exile_commons:textures/entity/folk/body/fair_green_female.png",
-      "female": 1,
-      "male": 0
-    },
-    {
-      "texture": "exile_commons:textures/entity/folk/body/fair_green_male.png",
-      "female": 0,
-      "male": 1
-    },
-    {
-      "texture": "exile_commons:textures/entity/folk/body/light_brown_female.png",
-      "female": 2,
-      "male": 0
-    },
-    {
-      "texture": "exile_commons:textures/entity/folk/body/light_brown_male.png",
-      "female": 0,
-      "male": 2
-    },
-    {
-      "texture": "exile_commons:textures/entity/folk/body/light_blue_female.png",
-      "female": 1,
-      "male": 0
-    },
-    {
-      "texture": "exile_commons:textures/entity/folk/body/light_blue_male.png",
-      "female": 0,
-      "male": 1
-    },
-    {
-      "texture": "exile_commons:textures/entity/folk/body/light_green_female.png",
-      "female": 1,
-      "male": 0
-    },
-    {
-      "texture": "exile_commons:textures/entity/folk/body/light_green_male.png",
-      "female": 0,
-      "male": 1
-    },
-    {
-      "texture": "exile_commons:textures/entity/folk/body/tan_brown_female.png",
-      "female": 2,
-      "male": 0
-    },
-    {
-      "texture": "exile_commons:textures/entity/folk/body/tan_brown_male.png",
-      "female": 0,
-      "male": 2
-    },
-    {
-      "texture": "exile_commons:textures/entity/folk/body/tan_blue_female.png",
-      "female": 1,
-      "male": 0
-    },
-    {
-      "texture": "exile_commons:textures/entity/folk/body/tan_blue_male.png",
-      "female": 0,
-      "male": 1
-    },
-    {
-      "texture": "exile_commons:textures/entity/folk/body/tan_green_female.png",
-      "female": 1,
-      "male": 0
-    },
-    {
-      "texture": "exile_commons:textures/entity/folk/body/tan_green_male.png",
-      "female": 0,
-      "male": 1
-    },
-    {
-      "texture": "exile_commons:textures/entity/folk/body/olive_brown_female.png",
-      "female": 2,
-      "male": 0
-    },
-    {
-      "texture": "exile_commons:textures/entity/folk/body/olive_brown_male.png",
-      "female": 0,
-      "male": 2
-    },
-    {
-      "texture": "exile_commons:textures/entity/folk/body/olive_blue_female.png",
-      "female": 1,
-      "male": 0
-    },
-    {
-      "texture": "exile_commons:textures/entity/folk/body/olive_blue_male.png",
-      "female": 0,
-      "male": 1
-    },
-    {
-      "texture": "exile_commons:textures/entity/folk/body/olive_green_female.png",
-      "female": 1,
-      "male": 0
-    },
-    {
-      "texture": "exile_commons:textures/entity/folk/body/olive_green_male.png",
-      "female": 0,
-      "male": 1
-    },
-    {
-      "texture": "exile_commons:textures/entity/folk/body/brown_brown_female.png",
-      "female": 2,
-      "male": 0
-    },
-    {
-      "texture": "exile_commons:textures/entity/folk/body/brown_brown_male.png",
-      "female": 0,
-      "male": 2
-    },
-    {
-      "texture": "exile_commons:textures/entity/folk/body/brown_blue_female.png",
-      "female": 1,
-      "male": 0
-    },
-    {
-      "texture": "exile_commons:textures/entity/folk/body/brown_blue_male.png",
-      "female": 0,
-      "male": 1
-    },
-    {
-      "texture": "exile_commons:textures/entity/folk/body/brown_green_female.png",
-      "female": 1,
-      "male": 0
-    },
-    {
-      "texture": "exile_commons:textures/entity/folk/body/brown_green_male.png",
-      "female": 0,
-      "male": 1
-    },
-    {
-      "texture": "exile_commons:textures/entity/folk/body/deep_brown_female.png",
-      "female": 2,
-      "male": 0
-    },
-    {
-      "texture": "exile_commons:textures/entity/folk/body/deep_brown_male.png",
-      "female": 0,
-      "male": 2
-    },
-    {
-      "texture": "exile_commons:textures/entity/folk/body/deep_blue_female.png",
-      "female": 1,
-      "male": 0
-    },
-    {
-      "texture": "exile_commons:textures/entity/folk/body/deep_blue_male.png",
-      "female": 0,
-      "male": 1
-    },
-    {
-      "texture": "exile_commons:textures/entity/folk/body/deep_green_female.png",
-      "female": 1,
-      "male": 0
-    },
-    {
-      "texture": "exile_commons:textures/entity/folk/body/deep_green_male.png",
-      "female": 0,
-      "male": 1
-    }
-  ],
-  "hair": [
-    {
-      "texture": "exile_commons:textures/entity/folk/hair/cropped.png",
-      "female": 0,
-      "male": 3
-    },
-    {
-      "texture": "exile_commons:textures/entity/folk/hair/parted.png",
-      "female": 1,
-      "male": 2
-    },
-    {
-      "texture": "exile_commons:textures/entity/folk/hair/bob.png",
-      "female": 3,
-      "male": 0
-    },
-    {
-      "texture": "exile_commons:textures/entity/folk/hair/long.png",
-      "female": 3,
-      "male": 1
-    },
-    {
-      "texture": "exile_commons:textures/entity/folk/hair/tied.png",
-      "female": 2,
-      "male": 1
-    },
-    {
-      "texture": "exile_commons:textures/entity/folk/hair/curly.png",
-      "female": 2,
-      "male": 2
-    },
-    {
-      "texture": "exile_commons:textures/entity/folk/hair/balding.png",
-      "female": 0,
-      "male": 1
-    },
-    {
-      "texture": "exile_commons:textures/entity/folk/hair/braid.png",
-      "female": 3,
-      "male": 0
-    },
-    {
-      "texture": "exile_commons:textures/entity/folk/hair/bun.png",
-      "female": 2,
-      "male": 0
-    },
-    {
-      "texture": "exile_commons:textures/entity/folk/hair/cropped_beard.png",
-      "female": 0,
-      "male": 3
-    }
-  ],
-  "hair_colours": [
-    {
-      "colour": "#483730",
-      "weight": 5
-    },
-    {
-      "colour": "#735348",
-      "weight": 6
-    },
-    {
-      "colour": "#ac7553",
-      "weight": 6
-    },
-    {
-      "colour": "#d9804c",
-      "weight": 4
-    },
-    {
-      "colour": "#f56b3e",
-      "weight": 2
-    },
-    {
-      "colour": "#ffa548",
-      "weight": 2
-    },
-    {
-      "colour": "#ffd683",
-      "weight": 3
-    },
-    {
-      "colour": "#ffffb7",
-      "weight": 3
-    },
-    {
-      "colour": "#eeeee7",
-      "weight": 2
-    },
-    {
-      "colour": "#ffffff",
-      "weight": 1
-    }
-  ],
-  "outfits": {
-    "": [
-      {
-        "texture": "exile_commons:textures/entity/folk/outfit/commoner_linen.png",
-        "slim": "exile_commons:textures/entity/folk/outfit/commoner_linen_slim.png",
-        "female": 0,
-        "male": 3
-      },
-      {
-        "texture": "exile_commons:textures/entity/folk/outfit/commoner_tunic.png",
-        "slim": "exile_commons:textures/entity/folk/outfit/commoner_tunic_slim.png",
-        "female": 1,
-        "male": 3
-      },
-      {
-        "texture": "exile_commons:textures/entity/folk/outfit/commoner_jerkin.png",
-        "slim": "exile_commons:textures/entity/folk/outfit/commoner_jerkin_slim.png",
-        "female": 0,
-        "male": 3
-      },
-      {
-        "texture": "exile_commons:textures/entity/folk/outfit/commoner_smock.png",
-        "slim": "exile_commons:textures/entity/folk/outfit/commoner_smock_slim.png",
-        "female": 3,
-        "male": 0
-      },
-      {
-        "texture": "exile_commons:textures/entity/folk/outfit/commoner_dress.png",
-        "slim": "exile_commons:textures/entity/folk/outfit/commoner_dress_slim.png",
-        "female": 3,
-        "male": 0
-      },
-      {
-        "texture": "exile_commons:textures/entity/folk/outfit/commoner_kirtle.png",
-        "slim": "exile_commons:textures/entity/folk/outfit/commoner_kirtle_slim.png",
-        "female": 3,
-        "male": 1
-      }
-    ],
-    "farmer": [
-      {
-        "texture": "exile_commons:textures/entity/folk/outfit/farmer.png",
-        "slim": "exile_commons:textures/entity/folk/outfit/farmer_slim.png",
-        "female": 1,
-        "male": 1
-      }
-    ],
-    "herder": [
-      {
-        "texture": "exile_commons:textures/entity/folk/outfit/herder.png",
-        "slim": "exile_commons:textures/entity/folk/outfit/herder_slim.png",
-        "female": 1,
-        "male": 1
-      }
-    ],
-    "fisher": [
-      {
-        "texture": "exile_commons:textures/entity/folk/outfit/fisher.png",
-        "slim": "exile_commons:textures/entity/folk/outfit/fisher_slim.png",
-        "female": 1,
-        "male": 1
-      }
-    ],
-    "cook": [
-      {
-        "texture": "exile_commons:textures/entity/folk/outfit/cook.png",
-        "slim": "exile_commons:textures/entity/folk/outfit/cook_slim.png",
-        "female": 1,
-        "male": 1
-      }
-    ],
-    "miner": [
-      {
-        "texture": "exile_commons:textures/entity/folk/outfit/miner.png",
-        "slim": "exile_commons:textures/entity/folk/outfit/miner_slim.png",
-        "female": 1,
-        "male": 1
-      }
-    ],
-    "smith": [
-      {
-        "texture": "exile_commons:textures/entity/folk/outfit/smith.png",
-        "slim": "exile_commons:textures/entity/folk/outfit/smith_slim.png",
-        "female": 1,
-        "male": 1
-      }
-    ],
-    "mechanic": [
-      {
-        "texture": "exile_commons:textures/entity/folk/outfit/mechanic.png",
-        "slim": "exile_commons:textures/entity/folk/outfit/mechanic_slim.png",
-        "female": 1,
-        "male": 1
-      }
-    ],
-    "builder": [
-      {
-        "texture": "exile_commons:textures/entity/folk/outfit/builder.png",
-        "slim": "exile_commons:textures/entity/folk/outfit/builder_slim.png",
-        "female": 1,
-        "male": 1
-      }
-    ],
-    "scribe": [
-      {
-        "texture": "exile_commons:textures/entity/folk/outfit/scribe.png",
-        "slim": "exile_commons:textures/entity/folk/outfit/scribe_slim.png",
-        "female": 1,
-        "male": 1
-      }
-    ],
-    "shepherd": [
-      {
-        "texture": "exile_commons:textures/entity/folk/outfit/shepherd.png",
-        "slim": "exile_commons:textures/entity/folk/outfit/shepherd_slim.png",
-        "female": 1,
-        "male": 1
-      }
-    ],
-    "butcher": [
-      {
-        "texture": "exile_commons:textures/entity/folk/outfit/butcher.png",
-        "slim": "exile_commons:textures/entity/folk/outfit/butcher_slim.png",
-        "female": 1,
-        "male": 1
-      }
-    ],
-    "tailor": [
-      {
-        "texture": "exile_commons:textures/entity/folk/outfit/tailor.png",
-        "slim": "exile_commons:textures/entity/folk/outfit/tailor_slim.png",
-        "female": 1,
-        "male": 1
-      }
-    ],
-    "cartographer": [
-      {
-        "texture": "exile_commons:textures/entity/folk/outfit/cartographer.png",
-        "slim": "exile_commons:textures/entity/folk/outfit/cartographer_slim.png",
-        "female": 1,
-        "male": 1
-      }
-    ],
-    "cleric": [
-      {
-        "texture": "exile_commons:textures/entity/folk/outfit/cleric.png",
-        "slim": "exile_commons:textures/entity/folk/outfit/cleric_slim.png",
-        "female": 1,
-        "male": 1
-      }
-    ],
-    "fletcher": [
-      {
-        "texture": "exile_commons:textures/entity/folk/outfit/fletcher.png",
-        "slim": "exile_commons:textures/entity/folk/outfit/fletcher_slim.png",
-        "female": 1,
-        "male": 1
-      }
-    ],
-    "toolsmith": [
-      {
-        "texture": "exile_commons:textures/entity/folk/outfit/toolsmith.png",
-        "slim": "exile_commons:textures/entity/folk/outfit/toolsmith_slim.png",
-        "female": 1,
-        "male": 1
-      }
-    ],
-    "armorer": [
-      {
-        "texture": "exile_commons:textures/entity/folk/outfit/armorer.png",
-        "slim": "exile_commons:textures/entity/folk/outfit/armorer_slim.png",
-        "female": 1,
-        "male": 1
-      }
-    ],
-    "weaponsmith": [
-      {
-        "texture": "exile_commons:textures/entity/folk/outfit/weaponsmith.png",
-        "slim": "exile_commons:textures/entity/folk/outfit/weaponsmith_slim.png",
-        "female": 1,
-        "male": 1
-      }
-    ],
-    "mason": [
-      {
-        "texture": "exile_commons:textures/entity/folk/outfit/mason.png",
-        "slim": "exile_commons:textures/entity/folk/outfit/mason_slim.png",
-        "female": 1,
-        "male": 1
-      }
-    ],
-    "woodcutter": [
-      {
-        "texture": "exile_commons:textures/entity/folk/outfit/woodcutter.png",
-        "slim": "exile_commons:textures/entity/folk/outfit/woodcutter_slim.png",
-        "female": 1,
-        "male": 1
-      }
-    ],
-    "gardener": [
-      {
-        "texture": "exile_commons:textures/entity/folk/outfit/gardener.png",
-        "slim": "exile_commons:textures/entity/folk/outfit/gardener_slim.png",
-        "female": 1,
-        "male": 1
-      }
-    ],
-    "hunter": [
-      {
-        "texture": "exile_commons:textures/entity/folk/outfit/hunter.png",
-        "slim": "exile_commons:textures/entity/folk/outfit/hunter_slim.png",
-        "female": 1,
-        "male": 1
-      }
-    ],
-    "salter": [
-      {
-        "texture": "exile_commons:textures/entity/folk/outfit/salter.png",
-        "slim": "exile_commons:textures/entity/folk/outfit/salter_slim.png",
-        "female": 1,
-        "male": 1
-      }
-    ],
-    "dyer": [
-      {
-        "texture": "exile_commons:textures/entity/folk/outfit/dyer.png",
-        "slim": "exile_commons:textures/entity/folk/outfit/dyer_slim.png",
-        "female": 1,
-        "male": 1
-      }
-    ],
-    "glassblower": [
-      {
-        "texture": "exile_commons:textures/entity/folk/outfit/glassblower.png",
-        "slim": "exile_commons:textures/entity/folk/outfit/glassblower_slim.png",
-        "female": 1,
-        "male": 1
-      }
-    ],
-    "brewer": [
-      {
-        "texture": "exile_commons:textures/entity/folk/outfit/brewer.png",
-        "slim": "exile_commons:textures/entity/folk/outfit/brewer_slim.png",
-        "female": 1,
-        "male": 1
-      }
-    ],
-    "guard": [
-      {
-        "texture": "exile_commons:textures/entity/folk/outfit/guard.png",
-        "slim": "exile_commons:textures/entity/folk/outfit/guard_slim.png",
-        "female": 1,
-        "male": 1
-      },
-      {
-        "texture": "exile_commons:textures/entity/folk/outfit/guard_mail.png",
-        "slim": "exile_commons:textures/entity/folk/outfit/guard_mail_slim.png",
-        "female": 1,
-        "male": 1
-      }
-    ]
+ "casting": {
+  "tones": {
+   "porcelain": 2,
+   "fair": 4,
+   "rosy": 3,
+   "light": 5,
+   "honey": 4,
+   "tan": 5,
+   "olive": 5,
+   "sienna": 4,
+   "brown": 5,
+   "umber_brown": 4,
+   "deep": 4,
+   "jet": 2
   },
-  "accents": {
-    "desert": [
-      {
-        "texture": "exile_commons:textures/entity/folk/accent/headscarf.png",
-        "female": 1,
-        "male": 1
-      }
+  "eyes": {
+   "brown": 10,
+   "hazel": 4,
+   "blue": 3,
+   "green": 3,
+   "grey": 2,
+   "amber": 2,
+   "black": 2
+  },
+  "slots": {
+   "hair": {
+    "female": 98,
+    "male": 95,
+    "parts": {
+     "cropped": {
+      "female": 1,
+      "male": 30
+     },
+     "parted": {
+      "female": 8,
+      "male": 24
+     },
+     "bob": {
+      "female": 24,
+      "male": 0
+     },
+     "long": {
+      "female": 24,
+      "male": 5
+     },
+     "tied": {
+      "female": 20,
+      "male": 8
+     },
+     "curly": {
+      "female": 20,
+      "male": 16
+     },
+     "braid": {
+      "female": 22,
+      "male": 0
+     },
+     "bun": {
+      "female": 18,
+      "male": 0
+     },
+     "receding": {
+      "female": 0,
+      "male": 14
+     },
+     "buzzed": {
+      "female": 1,
+      "male": 14
+     },
+     "widows_peak": {
+      "female": 0,
+      "male": 12
+     },
+     "slicked": {
+      "female": 2,
+      "male": 12
+     },
+     "fringe": {
+      "female": 16,
+      "male": 6
+     },
+     "bowl": {
+      "female": 3,
+      "male": 8
+     },
+     "swept": {
+      "female": 10,
+      "male": 18
+     },
+     "undercut": {
+      "female": 1,
+      "male": 5
+     },
+     "pompadour": {
+      "female": 0,
+      "male": 2
+     },
+     "mohawk": {},
+     "topknot": {
+      "female": 2,
+      "male": 5
+     },
+     "ponytail": {
+      "female": 20,
+      "male": 4
+     },
+     "pigtails": {
+      "female": 8,
+      "male": 0
+     },
+     "twin_braids": {
+      "female": 12,
+      "male": 1
+     },
+     "crown_braid": {
+      "female": 12,
+      "male": 0
+     },
+     "mullet": {
+      "female": 1,
+      "male": 5
+     },
+     "shag": {
+      "female": 8,
+      "male": 14
+     },
+     "wild": {
+      "female": 4,
+      "male": 6
+     },
+     "afro": {
+      "weight": 10
+     },
+     "dreads": {
+      "weight": 7
+     },
+     "cornrows": {
+      "female": 8,
+      "male": 6
+     },
+     "waves": {
+      "female": 20,
+      "male": 5
+     },
+     "straight": {
+      "female": 18,
+      "male": 4
+     },
+     "side_shave": {
+      "weight": 2
+     },
+     "half_up": {
+      "female": 16,
+      "male": 2
+     },
+     "tonsure": {
+      "female": 0,
+      "male": 2
+     }
+    },
+    "colours": {
+     "black": 50,
+     "dark_brown": 60,
+     "brown": 60,
+     "chestnut": 40,
+     "auburn": 20,
+     "ginger": 20,
+     "sandy": 30,
+     "blond": 30,
+     "grey": 20,
+     "white": 10,
+     "platinum": 4,
+     "strawberry": 5,
+     "mahogany": 8,
+     "silver": 6,
+     "ash": 8
+    }
+   },
+   "beard": {
+    "female": 0,
+    "male": 45,
+    "parts": {
+     "stubble": {
+      "weight": 12
+     },
+     "moustache": {
+      "weight": 8
+     },
+     "goatee": {
+      "weight": 6
+     },
+     "chin_strip": {
+      "weight": 3
+     },
+     "chinstrap": {
+      "weight": 3
+     },
+     "short": {
+      "weight": 14
+     },
+     "full": {
+      "weight": 14
+     },
+     "walrus": {
+      "weight": 5
+     },
+     "handlebar": {
+      "weight": 3
+     },
+     "sideburns": {
+      "weight": 5
+     },
+     "mutton_chops": {
+      "weight": 4
+     },
+     "long": {
+      "weight": 5
+     },
+     "braided": {
+      "weight": 2
+     },
+     "forked": {
+      "weight": 2
+     }
+    }
+   },
+   "ears": {
+    "weight": 0
+   },
+   "makeup": {
+    "female": 22,
+    "male": 1,
+    "parts": {
+     "lips": {
+      "weight": 6
+     },
+     "full_lips": {
+      "weight": 3
+     },
+     "eye_shadow": {
+      "weight": 2
+     },
+     "blush": {
+      "weight": 5
+     },
+     "shadow_and_lips": {}
+    },
+    "colours": {
+     "rose": 5,
+     "madder": 4,
+     "plum": 2,
+     "umber": 3
+    }
+   },
+   "hide": {
+    "weight": 35,
+    "parts": {
+     "freckles": {
+      "weight": 10
+     },
+     "moles": {
+      "weight": 6
+     },
+     "weathered": {
+      "weight": 4
+     },
+     "patches": {}
+    }
+   },
+   "scar": {
+    "female": 5,
+    "male": 12,
+    "parts": {
+     "cheek": {
+      "weight": 4
+     },
+     "brow": {
+      "weight": 4
+     },
+     "lip": {
+      "weight": 3
+     },
+     "nose": {
+      "weight": 3
+     },
+     "chin": {
+      "weight": 3
+     },
+     "claw": {},
+     "burn": {
+      "weight": 2
+     },
+     "throat": {},
+     "arm": {
+      "weight": 4
+     }
+    }
+   },
+   "tattoo": {
+    "female": 4,
+    "male": 8,
+    "parts": {
+     "arm_bands": {
+      "weight": 4
+     },
+     "wrist_bands": {
+      "weight": 5
+     },
+     "sleeve": {
+      "weight": 2
+     },
+     "knotwork": {
+      "weight": 3
+     },
+     "serpent": {},
+     "glyphs": {}
+    },
+    "colours": {
+     "soot": 4,
+     "woad": 4,
+     "umber": 3,
+     "madder": 1
+    }
+   },
+   "paint": {
+    "weight": 0
+   },
+   "odd_eye": {
+    "weight": 1
+   },
+   "outfit": {
+    "weight": 0
+   }
+  },
+  "grown": [
+   "physique",
+   "beard",
+   "makeup",
+   "scar",
+   "tattoo",
+   "hair/receding",
+   "hair/tonsure",
+   "hide/weathered",
+   "hair#grey",
+   "hair#white",
+   "hair#silver"
+  ]
+ },
+ "roles": {
+  "": {
+   "outfits": [
+    {
+     "part": "commoner_linen",
+     "female": 0,
+     "male": 3
+    },
+    {
+     "part": "commoner_tunic",
+     "female": 1,
+     "male": 3
+    },
+    {
+     "part": "commoner_jerkin",
+     "female": 0,
+     "male": 3
+    },
+    {
+     "part": "commoner_smock",
+     "female": 3,
+     "male": 0
+    },
+    {
+     "part": "commoner_dress",
+     "female": 3,
+     "male": 0
+    },
+    {
+     "part": "commoner_kirtle",
+     "female": 3,
+     "male": 1
+    }
+   ],
+   "wears": {
+    "head": [
+     {
+      "weight": 34
+     },
+     {
+      "shape": "exile_core:clothes/cap",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/cap.png",
+        "tint": "#aeaea0"
+       }
+      ],
+      "female": 1,
+      "male": 4
+     },
+     {
+      "shape": "exile_core:clothes/cap",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/cap.png",
+        "tint": "#987a54"
+       }
+      ],
+      "female": 1,
+      "male": 4
+     },
+     {
+      "shape": "exile_core:clothes/cap",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/cap.png",
+        "tint": "#7a925c"
+       }
+      ],
+      "female": 1,
+      "male": 4
+     },
+     {
+      "shape": "exile_core:clothes/cap",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/cap.png",
+        "tint": "#6c7483"
+       }
+      ],
+      "female": 1,
+      "male": 4
+     },
+     {
+      "shape": "exile_core:clothes/kerchief",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/kerchief.png",
+        "tint": "#b45640"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/kerchief_trim.png"
+       }
+      ],
+      "female": 4,
+      "male": 1
+     },
+     {
+      "shape": "exile_core:clothes/kerchief",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/kerchief.png",
+        "tint": "#5e7698"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/kerchief_trim.png"
+       }
+      ],
+      "female": 4,
+      "male": 1
+     },
+     {
+      "shape": "exile_core:clothes/kerchief",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/kerchief.png",
+        "tint": "#d2a448"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/kerchief_trim.png"
+       }
+      ],
+      "female": 4,
+      "male": 1
+     },
+     {
+      "shape": "exile_core:clothes/kerchief",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/kerchief.png",
+        "tint": "#7a925c"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/kerchief_trim.png"
+       }
+      ],
+      "female": 4,
+      "male": 1
+     },
+     {
+      "shape": "exile_core:clothes/headscarf",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/headscarf.png",
+        "tint": "#e4dbc4"
+       }
+      ],
+      "female": 4,
+      "male": 0
+     },
+     {
+      "shape": "exile_core:clothes/headscarf",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/headscarf.png",
+        "tint": "#bc6450"
+       }
+      ],
+      "female": 4,
+      "male": 0
+     },
+     {
+      "shape": "exile_core:clothes/headscarf",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/headscarf.png",
+        "tint": "#4a8c94"
+       }
+      ],
+      "female": 4,
+      "male": 0
+     },
+     {
+      "shape": "exile_core:clothes/wool_hat",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/wool_hat.png",
+        "tint": "#4a5a78"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/wool_hat_trim.png"
+       }
+      ],
+      "female": 1,
+      "male": 2
+     },
+     {
+      "shape": "exile_core:clothes/wool_hat",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/wool_hat.png",
+        "tint": "#bc6450"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/wool_hat_trim.png"
+       }
+      ],
+      "female": 1,
+      "male": 2
+     },
+     {
+      "shape": "exile_core:clothes/wide_brim",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/wide_brim.png",
+        "tint": "#e2c872"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/wide_brim_second.png",
+        "tint": "#583c30"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/wide_brim_trim.png"
+       }
+      ],
+      "weight": 2
+     },
+     {
+      "shape": "exile_core:clothes/wide_brim",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/wide_brim.png",
+        "tint": "#987a54"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/wide_brim_second.png",
+        "tint": "#583c30"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/wide_brim_trim.png"
+       }
+      ],
+      "weight": 2
+     },
+     {
+      "shape": "exile_core:clothes/headband",
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/headband.png",
+        "tint": "#d2a448"
+       }
+      ],
+      "female": 3,
+      "male": 1
+     },
+     {
+      "shape": "exile_core:clothes/beret",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/beret.png",
+        "tint": "#7a5878"
+       }
+      ],
+      "female": 2,
+      "male": 1
+     },
+     {
+      "shape": "exile_core:clothes/eyepatch",
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/eyepatch_trim.png"
+       }
+      ]
+     },
+     {
+      "shape": "exile_core:clothes/spectacles",
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/spectacles_trim.png"
+       }
+      ],
+      "weight": 2
+     }
     ],
-    "snow": [
-      {
-        "texture": "exile_commons:textures/entity/folk/accent/fur_collar.png",
-        "female": 1,
-        "male": 1
-      }
-    ],
-    "taiga": [
-      {
-        "texture": "exile_commons:textures/entity/folk/accent/dark_fur_collar.png",
-        "female": 1,
-        "male": 1
-      }
-    ],
-    "savanna": [
-      {
-        "texture": "exile_commons:textures/entity/folk/accent/straw_hat.png",
-        "female": 1,
-        "male": 1
-      }
-    ],
-    "jungle": [
-      {
-        "texture": "exile_commons:textures/entity/folk/accent/straw_hat.png",
-        "female": 1,
-        "male": 1
-      }
+    "chest": [
+     {
+      "weight": 30
+     },
+     {
+      "shape": "exile_core:clothes/shawl",
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/shawl.png",
+        "slim": "exile_core:textures/entity/clothes/shawl_slim.png",
+        "tint": "#bc6450"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/shawl_trim.png",
+        "slim": "exile_core:textures/entity/clothes/shawl_trim_slim.png"
+       }
+      ],
+      "female": 4,
+      "male": 0
+     },
+     {
+      "shape": "exile_core:clothes/shawl",
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/shawl.png",
+        "slim": "exile_core:textures/entity/clothes/shawl_slim.png",
+        "tint": "#6c7483"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/shawl_trim.png",
+        "slim": "exile_core:textures/entity/clothes/shawl_trim_slim.png"
+       }
+      ],
+      "female": 4,
+      "male": 0
+     },
+     {
+      "shape": "exile_core:clothes/shawl",
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/shawl.png",
+        "slim": "exile_core:textures/entity/clothes/shawl_slim.png",
+        "tint": "#d2a448"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/shawl_trim.png",
+        "slim": "exile_core:textures/entity/clothes/shawl_trim_slim.png"
+       }
+      ],
+      "female": 4,
+      "male": 0
+     },
+     {
+      "shape": "exile_core:clothes/shawl",
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/shawl.png",
+        "slim": "exile_core:textures/entity/clothes/shawl_slim.png",
+        "tint": "#7a925c"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/shawl_trim.png",
+        "slim": "exile_core:textures/entity/clothes/shawl_trim_slim.png"
+       }
+      ],
+      "female": 4,
+      "male": 0
+     },
+     {
+      "shape": "exile_core:clothes/scarf",
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/scarf.png",
+        "tint": "#b45640"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/scarf_trim.png"
+       }
+      ],
+      "female": 2,
+      "male": 3
+     },
+     {
+      "shape": "exile_core:clothes/scarf",
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/scarf.png",
+        "tint": "#5e7698"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/scarf_trim.png"
+       }
+      ],
+      "female": 2,
+      "male": 3
+     },
+     {
+      "shape": "exile_core:clothes/scarf",
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/scarf.png",
+        "tint": "#aeaea0"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/scarf_trim.png"
+       }
+      ],
+      "female": 2,
+      "male": 3
+     },
+     {
+      "shape": "exile_core:clothes/waistcoat",
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/waistcoat.png",
+        "slim": "exile_core:textures/entity/clothes/waistcoat_slim.png",
+        "tint": "#987a54"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/waistcoat_trim.png",
+        "slim": "exile_core:textures/entity/clothes/waistcoat_trim_slim.png"
+       }
+      ],
+      "female": 1,
+      "male": 5
+     },
+     {
+      "shape": "exile_core:clothes/waistcoat",
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/waistcoat.png",
+        "slim": "exile_core:textures/entity/clothes/waistcoat_slim.png",
+        "tint": "#6c7483"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/waistcoat_trim.png",
+        "slim": "exile_core:textures/entity/clothes/waistcoat_trim_slim.png"
+       }
+      ],
+      "female": 1,
+      "male": 5
+     },
+     {
+      "shape": "exile_core:clothes/waistcoat",
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/waistcoat.png",
+        "slim": "exile_core:textures/entity/clothes/waistcoat_slim.png",
+        "tint": "#7a925c"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/waistcoat_trim.png",
+        "slim": "exile_core:textures/entity/clothes/waistcoat_trim_slim.png"
+       }
+      ],
+      "female": 1,
+      "male": 5
+     },
+     {
+      "shape": "exile_core:clothes/jerkin",
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/jerkin.png",
+        "slim": "exile_core:textures/entity/clothes/jerkin_slim.png",
+        "tint": "#b07c46"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/jerkin_trim.png",
+        "slim": "exile_core:textures/entity/clothes/jerkin_trim_slim.png"
+       }
+      ],
+      "female": 1,
+      "male": 3
+     },
+     {
+      "shape": "exile_core:clothes/poncho",
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/poncho.png",
+        "slim": "exile_core:textures/entity/clothes/poncho_slim.png",
+        "tint": "#d2a448"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/poncho_trim.png",
+        "slim": "exile_core:textures/entity/clothes/poncho_trim_slim.png"
+       }
+      ]
+     }
     ]
+   }
+  },
+  "farmer": {
+   "outfits": [
+    {
+     "part": "farmer"
+    }
+   ],
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/wide_brim",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/wide_brim.png",
+        "tint": "#e2c872"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/wide_brim_second.png",
+        "tint": "#583c30"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/wide_brim_trim.png"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "herder": {
+   "outfits": [
+    {
+     "part": "herder"
+    }
+   ],
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/kerchief",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/kerchief.png",
+        "tint": "#b45640"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/kerchief_trim.png"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "fisher": {
+   "outfits": [
+    {
+     "part": "fisher"
+    }
+   ],
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/wide_brim",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/wide_brim.png",
+        "tint": "#d8bc4e"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/wide_brim_second.png",
+        "tint": "#583c30"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/wide_brim_trim.png"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "cook": {
+   "outfits": [
+    {
+     "part": "cook"
+    }
+   ],
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_commons:gear/toque",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_commons:textures/entity/folk/gear/toque.png"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "miner": {
+   "outfits": [
+    {
+     "part": "miner"
+    }
+   ],
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_commons:gear/lamp_helmet",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_commons:textures/entity/folk/gear/lamp_helmet.png"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "smith": {
+   "outfits": [
+    {
+     "part": "smith"
+    }
+   ]
+  },
+  "mechanic": {
+   "outfits": [
+    {
+     "part": "mechanic"
+    }
+   ],
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_commons:gear/goggles",
+      "layers": [
+       {
+        "texture": "exile_commons:textures/entity/folk/gear/goggles.png"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "builder": {
+   "outfits": [
+    {
+     "part": "builder"
+    }
+   ],
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/cap",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/cap.png",
+        "tint": "#aeaea0"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "scribe": {
+   "outfits": [
+    {
+     "part": "scribe"
+    }
+   ],
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/skullcap",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/skullcap.png",
+        "tint": "#7a5878"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/skullcap_trim.png"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "shepherd": {
+   "outfits": [
+    {
+     "part": "shepherd"
+    }
+   ],
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/wide_brim",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/wide_brim.png",
+        "tint": "#e2c872"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/wide_brim_second.png",
+        "tint": "#583c30"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/wide_brim_trim.png"
+       }
+      ]
+     }
+    ],
+    "chest": [
+     {
+      "shape": "exile_core:clothes/scarf",
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/scarf.png",
+        "tint": "#7a925c"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/scarf_trim.png"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "butcher": {
+   "outfits": [
+    {
+     "part": "butcher"
+    }
+   ],
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/kerchief",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/kerchief.png",
+        "tint": "#f4f4ee"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/kerchief_trim.png"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "tailor": {
+   "outfits": [
+    {
+     "part": "tailor"
+    }
+   ]
+  },
+  "cartographer": {
+   "outfits": [
+    {
+     "part": "cartographer"
+    }
+   ],
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/wide_brim",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/wide_brim.png",
+        "tint": "#987a54"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/wide_brim_second.png",
+        "tint": "#583c30"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/wide_brim_trim.png"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "cleric": {
+   "outfits": [
+    {
+     "part": "cleric"
+    }
+   ],
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/skullcap",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/skullcap.png",
+        "tint": "#bc6450"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/skullcap_trim.png"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "fletcher": {
+   "outfits": [
+    {
+     "part": "fletcher"
+    }
+   ],
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/cap",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/cap.png",
+        "tint": "#7a925c"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "toolsmith": {
+   "outfits": [
+    {
+     "part": "toolsmith"
+    }
+   ]
+  },
+  "armorer": {
+   "outfits": [
+    {
+     "part": "armorer"
+    }
+   ],
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_commons:gear/goggles",
+      "layers": [
+       {
+        "texture": "exile_commons:textures/entity/folk/gear/goggles.png"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "weaponsmith": {
+   "outfits": [
+    {
+     "part": "weaponsmith"
+    }
+   ]
+  },
+  "mason": {
+   "outfits": [
+    {
+     "part": "mason"
+    }
+   ],
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/cap",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/cap.png",
+        "tint": "#6c7483"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "woodcutter": {
+   "outfits": [
+    {
+     "part": "woodcutter"
+    }
+   ],
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/cap",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/cap.png",
+        "tint": "#7a925c"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "gardener": {
+   "outfits": [
+    {
+     "part": "gardener"
+    }
+   ],
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/kerchief",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/kerchief.png",
+        "tint": "#7a925c"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/kerchief_trim.png"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "hunter": {
+   "outfits": [
+    {
+     "part": "hunter"
+    }
+   ],
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/hood",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/hood.png",
+        "tint": "#6a8c58"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "salter": {
+   "outfits": [
+    {
+     "part": "salter"
+    }
+   ],
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/kerchief",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/kerchief.png",
+        "tint": "#5e7698"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/kerchief_trim.png"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "dyer": {
+   "outfits": [
+    {
+     "part": "dyer"
+    }
+   ],
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/kerchief",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/kerchief.png",
+        "tint": "#bc6450"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/kerchief_trim.png"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "glassblower": {
+   "outfits": [
+    {
+     "part": "glassblower"
+    }
+   ],
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_commons:gear/goggles",
+      "layers": [
+       {
+        "texture": "exile_commons:textures/entity/folk/gear/goggles.png"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "brewer": {
+   "outfits": [
+    {
+     "part": "brewer"
+    }
+   ],
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/cap",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/cap.png",
+        "tint": "#987a54"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "guard": {
+   "outfits": [
+    {
+     "part": "guard"
+    },
+    {
+     "part": "guard_mail"
+    }
+   ],
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_commons:gear/kettle",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_commons:textures/entity/folk/gear/kettle.png"
+       }
+      ]
+     }
+    ]
+   }
   }
+ },
+ "accents": {
+  "desert": {
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/headscarf",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/headscarf.png",
+        "tint": "#ece6d2"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "snow": {
+   "wears": {
+    "chest": [
+     {
+      "shape": "exile_core:clothes/fur_mantle",
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/fur_mantle.png",
+        "slim": "exile_core:textures/entity/clothes/fur_mantle_slim.png",
+        "tint": "#f4f4ee"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/fur_mantle_trim.png",
+        "slim": "exile_core:textures/entity/clothes/fur_mantle_trim_slim.png"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "taiga": {
+   "wears": {
+    "chest": [
+     {
+      "shape": "exile_core:clothes/fur_mantle",
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/fur_mantle.png",
+        "slim": "exile_core:textures/entity/clothes/fur_mantle_slim.png",
+        "tint": "#987a54"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/fur_mantle_trim.png",
+        "slim": "exile_core:textures/entity/clothes/fur_mantle_trim_slim.png"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "savanna": {
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/wide_brim",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/wide_brim.png",
+        "tint": "#e2c872"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/wide_brim_second.png",
+        "tint": "#583c30"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/wide_brim_trim.png"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "jungle": {
+   "wears": {
+    "head": [
+     {
+      "shape": "exile_core:clothes/wide_brim",
+      "covers": true,
+      "layers": [
+       {
+        "texture": "exile_core:textures/entity/clothes/wide_brim.png",
+        "tint": "#e2c872"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/wide_brim_second.png",
+        "tint": "#583c30"
+       },
+       {
+        "texture": "exile_core:textures/entity/clothes/wide_brim_trim.png"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
 }

@@ -1,0 +1,11 @@
+{
+  "entity": "goety:wind_caller_servant",
+  "kind": "creature",
+  "act": 5,
+  "level": 25,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "lore": "exile_bestiary.account.goety.wind_caller_servant",
+  "behaviour": "exile_core.bestiary.goety.wind_caller_servant.behaviour"
+}

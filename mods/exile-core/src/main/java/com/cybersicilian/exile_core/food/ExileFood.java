@@ -47,6 +47,13 @@ public final class ExileFood {
     static final DeferredRegister<AttachmentType<?>> ATTACHMENTS =
             DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, ExileCore.MODID);
 
+    static final DeferredRegister<net.minecraft.world.level.storage.loot.functions.LootItemFunctionType<?>> LOOT_FUNCTIONS =
+            DeferredRegister.create(Registries.LOOT_FUNCTION_TYPE, ExileCore.MODID);
+    /** {@code exile_core:spoil}: loot food aged to a stage of spoilage ({@link SpoilLoot}). */
+    public static final DeferredHolder<net.minecraft.world.level.storage.loot.functions.LootItemFunctionType<?>,
+            net.minecraft.world.level.storage.loot.functions.LootItemFunctionType<SpoilLoot>> SPOIL_LOOT =
+            LOOT_FUNCTIONS.register("spoil", () -> new net.minecraft.world.level.storage.loot.functions.LootItemFunctionType<>(SpoilLoot.CODEC));
+
     /** A food stack's batch day, grade and cook level. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<FoodStamp>> STAMP =
             COMPONENTS.registerComponentType("food_stamp",
@@ -76,7 +83,7 @@ public final class ExileFood {
     public static final DeferredItem<Item> SPICE_MIX = ITEMS.registerSimpleItem("spice_mix", new Item.Properties());
 
     public static final DeferredBlock<CooksTableBlock> COOKS_TABLE = BLOCKS.registerBlock("cooks_table", CooksTableBlock::new,
-            BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5f).sound(SoundType.WOOD));
+            BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5f).sound(SoundType.WOOD).noOcclusion());
     public static final DeferredItem<BlockItem> COOKS_TABLE_ITEM = ITEMS.registerSimpleBlockItem(COOKS_TABLE);
 
     @SuppressWarnings("DataFlowIssue")
@@ -91,6 +98,7 @@ public final class ExileFood {
         BLOCK_ENTITIES.register(modBus);
         COMPONENTS.register(modBus);
         ATTACHMENTS.register(modBus);
+        LOOT_FUNCTIONS.register(modBus);
         com.cybersicilian.exile_core.food.campfire.CampfireRegistry.init(modBus);
         Beverages.init(modBus);
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {

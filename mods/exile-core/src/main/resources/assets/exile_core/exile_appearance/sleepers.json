@@ -1,1347 +1,7591 @@
 {
-  "tones": [
-    {
-      "id": "fair",
-      "name": "Fair",
-      "swatch": "#e8b496",
-      "species": [],
-      "eyes": [
-        "brown",
-        "blue",
-        "green"
-      ],
-      "body": "exile_commons:textures/entity/folk/body/fair_{eyes}_{sex}.png"
-    },
-    {
-      "id": "light",
-      "name": "Light",
-      "swatch": "#da9e7c",
-      "species": [],
-      "eyes": [
-        "brown",
-        "blue",
-        "green"
-      ],
-      "body": "exile_commons:textures/entity/folk/body/light_{eyes}_{sex}.png"
-    },
-    {
-      "id": "tan",
-      "name": "Tan",
-      "swatch": "#c68c64",
-      "species": [],
-      "eyes": [
-        "brown",
-        "blue",
-        "green"
-      ],
-      "body": "exile_commons:textures/entity/folk/body/tan_{eyes}_{sex}.png"
-    },
-    {
-      "id": "olive",
-      "name": "Olive",
-      "swatch": "#a8744e",
-      "species": [],
-      "eyes": [
-        "brown",
-        "blue",
-        "green"
-      ],
-      "body": "exile_commons:textures/entity/folk/body/olive_{eyes}_{sex}.png"
-    },
-    {
-      "id": "brown",
-      "name": "Brown",
-      "swatch": "#82543a",
-      "species": [],
-      "eyes": [
-        "brown",
-        "blue",
-        "green"
-      ],
-      "body": "exile_commons:textures/entity/folk/body/brown_{eyes}_{sex}.png"
-    },
-    {
-      "id": "deep",
-      "name": "Deep",
-      "swatch": "#5c3a2a",
-      "species": [],
-      "eyes": [
-        "brown",
-        "blue",
-        "green"
-      ],
-      "body": "exile_commons:textures/entity/folk/body/deep_{eyes}_{sex}.png"
-    },
-    {
-      "id": "moss",
-      "name": "Moss",
-      "swatch": "#5a723e",
-      "species": [
-        "mosskin"
-      ],
-      "eyes": [
-        "amber",
-        "green"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/moss_{eyes}_{sex}.png"
-    },
-    {
-      "id": "lichen",
-      "name": "Lichen",
-      "swatch": "#7a845e",
-      "species": [
-        "mosskin"
-      ],
-      "eyes": [
-        "amber",
-        "green"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/lichen_{eyes}_{sex}.png"
-    },
-    {
-      "id": "fern",
-      "name": "Fern",
-      "swatch": "#407246",
-      "species": [
-        "mosskin"
-      ],
-      "eyes": [
-        "amber",
-        "green"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/fern_{eyes}_{sex}.png"
-    },
-    {
-      "id": "brass",
-      "name": "Brass",
-      "swatch": "#b08432",
-      "species": [
-        "wrought"
-      ],
-      "eyes": [
-        "lamp",
-        "glass"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/brass_{eyes}_{sex}.png"
-    },
-    {
-      "id": "copper",
-      "name": "Copper",
-      "swatch": "#a8603a",
-      "species": [
-        "wrought"
-      ],
-      "eyes": [
-        "lamp",
-        "glass"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/copper_{eyes}_{sex}.png"
-    },
-    {
-      "id": "gunmetal",
-      "name": "Gunmetal",
-      "swatch": "#767a80",
-      "species": [
-        "wrought"
-      ],
-      "eyes": [
-        "lamp",
-        "glass"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/gunmetal_{eyes}_{sex}.png"
-    },
-    {
-      "id": "tide",
-      "name": "Tide",
-      "swatch": "#3a7280",
-      "species": [
-        "tidekin"
-      ],
-      "eyes": [
-        "sea",
-        "pale"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/tide_{eyes}_{sex}.png"
-    },
-    {
-      "id": "kelp",
-      "name": "Kelp",
-      "swatch": "#3e725c",
-      "species": [
-        "tidekin"
-      ],
-      "eyes": [
-        "sea",
-        "pale"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/kelp_{eyes}_{sex}.png"
-    },
-    {
-      "id": "pearl",
-      "name": "Pearl",
-      "swatch": "#a6b6be",
-      "species": [
-        "tidekin"
-      ],
-      "eyes": [
-        "sea",
-        "pale"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/pearl_{eyes}_{sex}.png"
-    },
-    {
-      "id": "starlit",
-      "name": "Starlit",
-      "swatch": "#8a82a8",
-      "species": [
-        "starborn"
-      ],
-      "eyes": [
-        "violet",
-        "pale"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/starlit_{eyes}_{sex}.png"
-    },
-    {
-      "id": "moonpale",
-      "name": "Moonpale",
-      "swatch": "#b6bac4",
-      "species": [
-        "starborn"
-      ],
-      "eyes": [
-        "violet",
-        "pale"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/moonpale_{eyes}_{sex}.png"
-    },
-    {
-      "id": "dawn",
-      "name": "Dawn",
-      "swatch": "#c69e9c",
-      "species": [
-        "starborn"
-      ],
-      "eyes": [
-        "violet",
-        "pale"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/dawn_{eyes}_{sex}.png"
-    },
-    {
-      "id": "ash",
-      "name": "Ash",
-      "swatch": "#62606a",
-      "species": [
-        "duskfolk"
-      ],
-      "eyes": [
-        "pale",
-        "amber"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/ash_{eyes}_{sex}.png"
-    },
-    {
-      "id": "dusk",
-      "name": "Dusk",
-      "swatch": "#5a4c6e",
-      "species": [
-        "duskfolk"
-      ],
-      "eyes": [
-        "pale",
-        "amber"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/dusk_{eyes}_{sex}.png"
-    },
-    {
-      "id": "umber",
-      "name": "Umber",
-      "swatch": "#624638",
-      "species": [
-        "duskfolk"
-      ],
-      "eyes": [
-        "pale",
-        "amber"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/umber_{eyes}_{sex}.png"
-    },
-    {
-      "id": "cinder",
-      "name": "Cinder",
-      "swatch": "#4e322c",
-      "species": [
-        "cinderborn"
-      ],
-      "eyes": [
-        "ember",
-        "gold"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/cinder_{eyes}_{sex}.png"
-    },
-    {
-      "id": "ember",
-      "name": "Ember",
-      "swatch": "#8c3018",
-      "species": [
-        "cinderborn"
-      ],
-      "eyes": [
-        "ember",
-        "gold"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/ember_{eyes}_{sex}.png"
-    },
-    {
-      "id": "slag",
-      "name": "Slag",
-      "swatch": "#5e5450",
-      "species": [
-        "cinderborn"
-      ],
-      "eyes": [
-        "ember",
-        "gold"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/slag_{eyes}_{sex}.png"
-    },
-    {
-      "id": "granite",
-      "name": "Granite",
-      "swatch": "#787270",
-      "species": [
-        "graven"
-      ],
-      "eyes": [
-        "amber",
-        "grey"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/granite_{eyes}_{sex}.png"
-    },
-    {
-      "id": "sandstone",
-      "name": "Sandstone",
-      "swatch": "#b09060",
-      "species": [
-        "graven"
-      ],
-      "eyes": [
-        "amber",
-        "grey"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/sandstone_{eyes}_{sex}.png"
-    },
-    {
-      "id": "basalt",
-      "name": "Basalt",
-      "swatch": "#3e434a",
-      "species": [
-        "graven"
-      ],
-      "eyes": [
-        "amber",
-        "grey"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/basalt_{eyes}_{sex}.png"
-    },
-    {
-      "id": "quartz",
-      "name": "Quartz",
-      "swatch": "#c6c2cc",
-      "species": [
-        "shardborn"
-      ],
-      "eyes": [
-        "violet",
-        "sea"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/quartz_{eyes}_{sex}.png"
-    },
-    {
-      "id": "amethyst",
-      "name": "Amethyst",
-      "swatch": "#764e98",
-      "species": [
-        "shardborn"
-      ],
-      "eyes": [
-        "violet",
-        "sea"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/amethyst_{eyes}_{sex}.png"
-    },
-    {
-      "id": "jade",
-      "name": "Jade",
-      "swatch": "#428c72",
-      "species": [
-        "shardborn"
-      ],
-      "eyes": [
-        "violet",
-        "sea"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/jade_{eyes}_{sex}.png"
-    },
-    {
-      "id": "abyss",
-      "name": "Abyss",
-      "swatch": "#30505e",
-      "species": [
-        "deep_one"
-      ],
-      "eyes": [
-        "sea",
-        "gold"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/abyss_{eyes}_{sex}.png"
-    },
-    {
-      "id": "brine",
-      "name": "Brine",
-      "swatch": "#4c6e52",
-      "species": [
-        "deep_one"
-      ],
-      "eyes": [
-        "sea",
-        "gold"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/brine_{eyes}_{sex}.png"
-    },
-    {
-      "id": "rust",
-      "name": "Rust",
-      "swatch": "#984a28",
-      "species": [
-        "kobold"
-      ],
-      "eyes": [
-        "gold",
-        "red"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/rust_{eyes}_{sex}.png"
-    },
-    {
-      "id": "ochre",
-      "name": "Ochre",
-      "swatch": "#aa7c2e",
-      "species": [
-        "kobold"
-      ],
-      "eyes": [
-        "gold",
-        "red"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/ochre_{eyes}_{sex}.png"
-    },
-    {
-      "id": "clay",
-      "name": "Clay",
-      "swatch": "#7e4632",
-      "species": [
-        "umvuthana"
-      ],
-      "eyes": [
-        "brown",
-        "amber"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/clay_{eyes}_{sex}.png"
-    },
-    {
-      "id": "ebony",
-      "name": "Ebony",
-      "swatch": "#463026",
-      "species": [
-        "umvuthana"
-      ],
-      "eyes": [
-        "brown",
-        "amber"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/ebony_{eyes}_{sex}.png"
-    },
-    {
-      "id": "pink",
-      "name": "Pink",
-      "swatch": "#c4746e",
-      "species": [
-        "piglin"
-      ],
-      "eyes": [
-        "brown",
-        "red"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/pink_{eyes}_{sex}.png"
-    },
-    {
-      "id": "bristle",
-      "name": "Bristle",
-      "swatch": "#a6724e",
-      "species": [
-        "piglin"
-      ],
-      "eyes": [
-        "brown",
-        "red"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/bristle_{eyes}_{sex}.png"
-    },
-    {
-      "id": "void",
-      "name": "Void",
-      "swatch": "#2a2034",
-      "species": [
-        "endling"
-      ],
-      "eyes": [
-        "void",
-        "violet"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/void_{eyes}_{sex}.png"
-    },
-    {
-      "id": "warp",
-      "name": "Warp",
-      "swatch": "#3c2c6c",
-      "species": [
-        "endling"
-      ],
-      "eyes": [
-        "void",
-        "violet"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/warp_{eyes}_{sex}.png"
-    },
-    {
-      "id": "pallid",
-      "name": "Pallid",
-      "swatch": "#8a8e94",
-      "species": [
-        "illager"
-      ],
-      "eyes": [
-        "grey",
-        "brown"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/pallid_{eyes}_{sex}.png"
-    },
-    {
-      "id": "sallow",
-      "name": "Sallow",
-      "swatch": "#a69e84",
-      "species": [
-        "illager"
-      ],
-      "eyes": [
-        "grey",
-        "brown"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/sallow_{eyes}_{sex}.png"
-    },
-    {
-      "id": "tabby",
-      "name": "Tabby",
-      "swatch": "#9c6e3c",
-      "species": [
-        "grimalkin"
-      ],
-      "eyes": [
-        "gold",
-        "green"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/tabby_{eyes}_{sex}.png"
-    },
-    {
-      "id": "smoke",
-      "name": "Smoke",
-      "swatch": "#686e76",
-      "species": [
-        "grimalkin"
-      ],
-      "eyes": [
-        "gold",
-        "green"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/smoke_{eyes}_{sex}.png"
-    },
-    {
-      "id": "calico",
-      "name": "Calico",
-      "swatch": "#d4b698",
-      "species": [
-        "grimalkin"
-      ],
-      "eyes": [
-        "gold",
-        "green"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/calico_{eyes}_{sex}.png"
-    },
-    {
-      "id": "plume",
-      "name": "Plume",
-      "swatch": "#5a6480",
-      "species": [
-        "aerieborn"
-      ],
-      "eyes": [
-        "gold",
-        "grey"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/plume_{eyes}_{sex}.png"
-    },
-    {
-      "id": "down",
-      "name": "Down",
-      "swatch": "#d0c8b6",
-      "species": [
-        "aerieborn"
-      ],
-      "eyes": [
-        "gold",
-        "grey"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/down_{eyes}_{sex}.png"
-    },
-    {
-      "id": "kestrel",
-      "name": "Kestrel",
-      "swatch": "#a46c3c",
-      "species": [
-        "aerieborn"
-      ],
-      "eyes": [
-        "gold",
-        "grey"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/kestrel_{eyes}_{sex}.png"
-    },
-    {
-      "id": "reed",
-      "name": "Reed",
-      "swatch": "#78883a",
-      "species": [
-        "marshling"
-      ],
-      "eyes": [
-        "amber",
-        "gold"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/reed_{eyes}_{sex}.png"
-    },
-    {
-      "id": "bogwater",
-      "name": "Bogwater",
-      "swatch": "#446e52",
-      "species": [
-        "marshling"
-      ],
-      "eyes": [
-        "amber",
-        "gold"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/bogwater_{eyes}_{sex}.png"
-    },
-    {
-      "id": "treefrog",
-      "name": "Treefrog",
-      "swatch": "#409c46",
-      "species": [
-        "marshling"
-      ],
-      "eyes": [
-        "amber",
-        "gold"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/treefrog_{eyes}_{sex}.png"
-    },
-    {
-      "id": "roan",
-      "name": "Roan",
-      "swatch": "#864e38",
-      "species": [
-        "aurochs"
-      ],
-      "eyes": [
-        "brown",
-        "red"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/roan_{eyes}_{sex}.png"
-    },
-    {
-      "id": "dun",
-      "name": "Dun",
-      "swatch": "#a48e6c",
-      "species": [
-        "aurochs"
-      ],
-      "eyes": [
-        "brown",
-        "red"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/dun_{eyes}_{sex}.png"
-    },
-    {
-      "id": "pitch",
-      "name": "Pitch",
-      "swatch": "#3e3838",
-      "species": [
-        "aurochs"
-      ],
-      "eyes": [
-        "brown",
-        "red"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/pitch_{eyes}_{sex}.png"
-    },
-    {
-      "id": "adder",
-      "name": "Adder",
-      "swatch": "#546a3e",
-      "species": [
-        "coilkin"
-      ],
-      "eyes": [
-        "amber",
-        "green"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/adder_{eyes}_{sex}.png"
-    },
-    {
-      "id": "coral",
-      "name": "Coral",
-      "swatch": "#b04e40",
-      "species": [
-        "coilkin"
-      ],
-      "eyes": [
-        "amber",
-        "green"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/coral_{eyes}_{sex}.png"
-    },
-    {
-      "id": "sand_viper",
-      "name": "Sand viper",
-      "swatch": "#ac925c",
-      "species": [
-        "coilkin"
-      ],
-      "eyes": [
-        "amber",
-        "green"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/sand_viper_{eyes}_{sex}.png"
-    },
-    {
-      "id": "wyrm_red",
-      "name": "Wyrm red",
-      "swatch": "#9c342a",
-      "species": [
-        "drakekin"
-      ],
-      "eyes": [
-        "ember",
-        "gold"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/wyrm_red_{eyes}_{sex}.png"
-    },
-    {
-      "id": "wyrm_green",
-      "name": "Wyrm green",
-      "swatch": "#367a56",
-      "species": [
-        "drakekin"
-      ],
-      "eyes": [
-        "ember",
-        "gold"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/wyrm_green_{eyes}_{sex}.png"
-    },
-    {
-      "id": "wyrm_white",
-      "name": "Wyrm white",
-      "swatch": "#b6bec2",
-      "species": [
-        "drakekin"
-      ],
-      "eyes": [
-        "ember",
-        "gold"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/wyrm_white_{eyes}_{sex}.png"
-    },
-    {
-      "id": "octopus",
-      "name": "Octopus",
-      "swatch": "#a65664",
-      "species": [
-        "mantlefolk"
-      ],
-      "eyes": [
-        "sea",
-        "pale"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/octopus_{eyes}_{sex}.png"
-    },
-    {
-      "id": "cuttle",
-      "name": "Cuttle",
-      "swatch": "#928678",
-      "species": [
-        "mantlefolk"
-      ],
-      "eyes": [
-        "sea",
-        "pale"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/cuttle_{eyes}_{sex}.png"
-    },
-    {
-      "id": "ink",
-      "name": "Ink",
-      "swatch": "#38425a",
-      "species": [
-        "mantlefolk"
-      ],
-      "eyes": [
-        "sea",
-        "pale"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/ink_{eyes}_{sex}.png"
-    },
-    {
-      "id": "carapace",
-      "name": "Carapace",
-      "swatch": "#66422a",
-      "species": [
-        "myrmid"
-      ],
-      "eyes": [
-        "violet",
-        "red"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/carapace_{eyes}_{sex}.png"
-    },
-    {
-      "id": "chitin",
-      "name": "Chitin",
-      "swatch": "#323a44",
-      "species": [
-        "myrmid"
-      ],
-      "eyes": [
-        "violet",
-        "red"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/chitin_{eyes}_{sex}.png"
-    },
-    {
-      "id": "honeypot",
-      "name": "Honeypot",
-      "swatch": "#c28a32",
-      "species": [
-        "myrmid"
-      ],
-      "eyes": [
-        "violet",
-        "red"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/honeypot_{eyes}_{sex}.png"
-    },
-    {
-      "id": "wrappings",
-      "name": "Wrappings",
-      "swatch": "#b4aa8e",
-      "species": [
-        "barrowkin"
-      ],
-      "eyes": [
-        "lamp",
-        "pale"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/wrappings_{eyes}_{sex}.png"
-    },
-    {
-      "id": "bog_tan",
-      "name": "Bog tan",
-      "swatch": "#664c32",
-      "species": [
-        "barrowkin"
-      ],
-      "eyes": [
-        "lamp",
-        "pale"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/bog_tan_{eyes}_{sex}.png"
-    },
-    {
-      "id": "wan",
-      "name": "Wan",
-      "swatch": "#8c9898",
-      "species": [
-        "gravewoken"
-      ],
-      "eyes": [
-        "glass",
-        "pale"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/wan_{eyes}_{sex}.png"
-    },
-    {
-      "id": "lividity",
-      "name": "Lividity",
-      "swatch": "#7c7288",
-      "species": [
-        "gravewoken"
-      ],
-      "eyes": [
-        "glass",
-        "pale"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/lividity_{eyes}_{sex}.png"
-    },
-    {
-      "id": "fog",
-      "name": "Fog",
-      "swatch": "#9ca0a6",
-      "species": [
-        "smokeborn"
-      ],
-      "eyes": [
-        "ember",
-        "lamp"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/fog_{eyes}_{sex}.png"
-    },
-    {
-      "id": "char",
-      "name": "Char",
-      "swatch": "#48404a",
-      "species": [
-        "smokeborn"
-      ],
-      "eyes": [
-        "ember",
-        "lamp"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/char_{eyes}_{sex}.png"
-    },
-    {
-      "id": "blue_smoke",
-      "name": "Blue smoke",
-      "swatch": "#506490",
-      "species": [
-        "smokeborn"
-      ],
-      "eyes": [
-        "ember",
-        "lamp"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/blue_smoke_{eyes}_{sex}.png"
-    },
-    {
-      "id": "hellred",
-      "name": "Hellred",
-      "swatch": "#8c2e38",
-      "species": [
-        "fellborn"
-      ],
-      "eyes": [
-        "red",
-        "void"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/hellred_{eyes}_{sex}.png"
-    },
-    {
-      "id": "bruise",
-      "name": "Bruise",
-      "swatch": "#5a446a",
-      "species": [
-        "fellborn"
-      ],
-      "eyes": [
-        "red",
-        "void"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/bruise_{eyes}_{sex}.png"
-    },
-    {
-      "id": "bile",
-      "name": "Bile",
-      "swatch": "#76782e",
-      "species": [
-        "fellborn"
-      ],
-      "eyes": [
-        "red",
-        "void"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/bile_{eyes}_{sex}.png"
-    },
-    {
-      "id": "fen",
-      "name": "Fen",
-      "swatch": "#547440",
-      "species": [
-        "fenhulk"
-      ],
-      "eyes": [
-        "amber",
-        "red"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/fen_{eyes}_{sex}.png"
-    },
-    {
-      "id": "peat",
-      "name": "Peat",
-      "swatch": "#544a36",
-      "species": [
-        "fenhulk"
-      ],
-      "eyes": [
-        "amber",
-        "red"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/peat_{eyes}_{sex}.png"
-    },
-    {
-      "id": "tor",
-      "name": "Tor",
-      "swatch": "#7c8894",
-      "species": [
-        "torfolk"
-      ],
-      "eyes": [
-        "grey",
-        "gold"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/tor_{eyes}_{sex}.png"
-    },
-    {
-      "id": "heather",
-      "name": "Heather",
-      "swatch": "#926a80",
-      "species": [
-        "torfolk"
-      ],
-      "eyes": [
-        "grey",
-        "gold"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/heather_{eyes}_{sex}.png"
-    },
-    {
-      "id": "redclay",
-      "name": "Redclay",
-      "swatch": "#96523a",
-      "species": [
-        "torfolk"
-      ],
-      "eyes": [
-        "grey",
-        "gold"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/redclay_{eyes}_{sex}.png"
-    },
-    {
-      "id": "jackal",
-      "name": "Jackal",
-      "swatch": "#987c4c",
-      "species": [
-        "scentfolk"
-      ],
-      "eyes": [
-        "amber",
-        "brown"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/jackal_{eyes}_{sex}.png"
-    },
-    {
-      "id": "brindle",
-      "name": "Brindle",
-      "swatch": "#70563c",
-      "species": [
-        "scentfolk"
-      ],
-      "eyes": [
-        "amber",
-        "brown"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/brindle_{eyes}_{sex}.png"
-    },
-    {
-      "id": "anvil",
-      "name": "Anvil",
-      "swatch": "#766c68",
-      "species": [
-        "runehand"
-      ],
-      "eyes": [
-        "blue",
-        "grey"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/anvil_{eyes}_{sex}.png"
-    },
-    {
-      "id": "ruddy",
-      "name": "Ruddy",
-      "swatch": "#bc765e",
-      "species": [
-        "runehand"
-      ],
-      "eyes": [
-        "blue",
-        "grey"
-      ],
-      "body": "exile_core:textures/entity/sleeper/body/ruddy_{eyes}_{sex}.png"
-    }
-  ],
+ "tones": [
+  {
+   "id": "porcelain",
+   "name": "Porcelain",
+   "swatch": "#eecabe",
+   "light": "#fdece4",
+   "species": [],
+   "eyes": [
+    "brown"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/porcelain_{eyes}_{sex}.png"
+  },
+  {
+   "id": "fair",
+   "name": "Fair",
+   "swatch": "#e8b496",
+   "light": "#fbdcc0",
+   "species": [],
+   "eyes": [
+    "brown",
+    "blue",
+    "green"
+   ],
+   "body": "exile_commons:textures/entity/folk/body/fair_{eyes}_{sex}.png"
+  },
+  {
+   "id": "rosy",
+   "name": "Rosy",
+   "swatch": "#e09e90",
+   "light": "#f8cec2",
+   "species": [],
+   "eyes": [
+    "brown"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/rosy_{eyes}_{sex}.png"
+  },
+  {
+   "id": "light",
+   "name": "Light",
+   "swatch": "#da9e7c",
+   "light": "#f2c8a8",
+   "species": [],
+   "eyes": [
+    "brown",
+    "blue",
+    "green"
+   ],
+   "body": "exile_commons:textures/entity/folk/body/light_{eyes}_{sex}.png"
+  },
+  {
+   "id": "honey",
+   "name": "Honey",
+   "swatch": "#caa05e",
+   "light": "#eacc94",
+   "species": [],
+   "eyes": [
+    "brown"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/honey_{eyes}_{sex}.png"
+  },
+  {
+   "id": "tan",
+   "name": "Tan",
+   "swatch": "#c68c64",
+   "light": "#e2b48e",
+   "species": [],
+   "eyes": [
+    "brown",
+    "blue",
+    "green"
+   ],
+   "body": "exile_commons:textures/entity/folk/body/tan_{eyes}_{sex}.png"
+  },
+  {
+   "id": "olive",
+   "name": "Olive",
+   "swatch": "#a8744e",
+   "light": "#ca9a74",
+   "species": [],
+   "eyes": [
+    "brown",
+    "blue",
+    "green"
+   ],
+   "body": "exile_commons:textures/entity/folk/body/olive_{eyes}_{sex}.png"
+  },
+  {
+   "id": "sienna",
+   "name": "Sienna",
+   "swatch": "#ae6c4a",
+   "light": "#d09874",
+   "species": [],
+   "eyes": [
+    "brown"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/sienna_{eyes}_{sex}.png"
+  },
+  {
+   "id": "brown",
+   "name": "Brown",
+   "swatch": "#82543a",
+   "light": "#a6785a",
+   "species": [],
+   "eyes": [
+    "brown",
+    "blue",
+    "green"
+   ],
+   "body": "exile_commons:textures/entity/folk/body/brown_{eyes}_{sex}.png"
+  },
+  {
+   "id": "umber_brown",
+   "name": "Umber brown",
+   "swatch": "#764e42",
+   "light": "#9e7464",
+   "species": [],
+   "eyes": [
+    "brown"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/umber_brown_{eyes}_{sex}.png"
+  },
+  {
+   "id": "deep",
+   "name": "Deep",
+   "swatch": "#5c3a2a",
+   "light": "#7c5642",
+   "species": [],
+   "eyes": [
+    "brown",
+    "blue",
+    "green"
+   ],
+   "body": "exile_commons:textures/entity/folk/body/deep_{eyes}_{sex}.png"
+  },
+  {
+   "id": "jet",
+   "name": "Jet",
+   "swatch": "#44302c",
+   "light": "#604a44",
+   "species": [],
+   "eyes": [
+    "brown"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/jet_{eyes}_{sex}.png"
+  },
+  {
+   "id": "moss",
+   "name": "Moss",
+   "swatch": "#5a723e",
+   "light": "#7e9a58",
+   "species": [
+    "mosskin"
+   ],
+   "eyes": [
+    "amber",
+    "green"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/moss_{eyes}_{sex}.png"
+  },
+  {
+   "id": "lichen",
+   "name": "Lichen",
+   "swatch": "#7a845e",
+   "light": "#a6b084",
+   "species": [
+    "mosskin"
+   ],
+   "eyes": [
+    "amber",
+    "green"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/lichen_{eyes}_{sex}.png"
+  },
+  {
+   "id": "fern",
+   "name": "Fern",
+   "swatch": "#407246",
+   "light": "#5e9a64",
+   "species": [
+    "mosskin"
+   ],
+   "eyes": [
+    "amber",
+    "green"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/fern_{eyes}_{sex}.png"
+  },
+  {
+   "id": "brass",
+   "name": "Brass",
+   "swatch": "#b08432",
+   "light": "#e4c264",
+   "species": [
+    "wrought"
+   ],
+   "eyes": [
+    "lamp",
+    "glass"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/brass_{eyes}_{sex}.png"
+  },
+  {
+   "id": "copper",
+   "name": "Copper",
+   "swatch": "#a8603a",
+   "light": "#d89466",
+   "species": [
+    "wrought"
+   ],
+   "eyes": [
+    "lamp",
+    "glass"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/copper_{eyes}_{sex}.png"
+  },
+  {
+   "id": "gunmetal",
+   "name": "Gunmetal",
+   "swatch": "#767a80",
+   "light": "#aeb2b8",
+   "species": [
+    "wrought"
+   ],
+   "eyes": [
+    "lamp",
+    "glass"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/gunmetal_{eyes}_{sex}.png"
+  },
+  {
+   "id": "tide",
+   "name": "Tide",
+   "swatch": "#3a7280",
+   "light": "#589aa8",
+   "species": [
+    "tidekin"
+   ],
+   "eyes": [
+    "sea",
+    "pale"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/tide_{eyes}_{sex}.png"
+  },
+  {
+   "id": "kelp",
+   "name": "Kelp",
+   "swatch": "#3e725c",
+   "light": "#5c9a7e",
+   "species": [
+    "tidekin"
+   ],
+   "eyes": [
+    "sea",
+    "pale"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/kelp_{eyes}_{sex}.png"
+  },
+  {
+   "id": "pearl",
+   "name": "Pearl",
+   "swatch": "#a6b6be",
+   "light": "#d0dce2",
+   "species": [
+    "tidekin"
+   ],
+   "eyes": [
+    "sea",
+    "pale"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/pearl_{eyes}_{sex}.png"
+  },
+  {
+   "id": "starlit",
+   "name": "Starlit",
+   "swatch": "#8a82a8",
+   "light": "#bab4d4",
+   "species": [
+    "starborn"
+   ],
+   "eyes": [
+    "violet",
+    "pale"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/starlit_{eyes}_{sex}.png"
+  },
+  {
+   "id": "moonpale",
+   "name": "Moonpale",
+   "swatch": "#b6bac4",
+   "light": "#e0e2ea",
+   "species": [
+    "starborn"
+   ],
+   "eyes": [
+    "violet",
+    "pale"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/moonpale_{eyes}_{sex}.png"
+  },
+  {
+   "id": "dawn",
+   "name": "Dawn",
+   "swatch": "#c69e9c",
+   "light": "#eacac6",
+   "species": [
+    "starborn"
+   ],
+   "eyes": [
+    "violet",
+    "pale"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/dawn_{eyes}_{sex}.png"
+  },
+  {
+   "id": "ash",
+   "name": "Ash",
+   "swatch": "#62606a",
+   "light": "#8a8892",
+   "species": [
+    "duskfolk"
+   ],
+   "eyes": [
+    "pale",
+    "amber"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/ash_{eyes}_{sex}.png"
+  },
+  {
+   "id": "dusk",
+   "name": "Dusk",
+   "swatch": "#5a4c6e",
+   "light": "#7e6e92",
+   "species": [
+    "duskfolk"
+   ],
+   "eyes": [
+    "pale",
+    "amber"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/dusk_{eyes}_{sex}.png"
+  },
+  {
+   "id": "umber",
+   "name": "Umber",
+   "swatch": "#624638",
+   "light": "#8a685a",
+   "species": [
+    "duskfolk"
+   ],
+   "eyes": [
+    "pale",
+    "amber"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/umber_{eyes}_{sex}.png"
+  },
+  {
+   "id": "cinder",
+   "name": "Cinder",
+   "swatch": "#4e322c",
+   "light": "#784a3c",
+   "species": [
+    "cinderborn"
+   ],
+   "eyes": [
+    "ember",
+    "gold"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/cinder_{eyes}_{sex}.png"
+  },
+  {
+   "id": "ember",
+   "name": "Ember",
+   "swatch": "#8c3018",
+   "light": "#c24e26",
+   "species": [
+    "cinderborn"
+   ],
+   "eyes": [
+    "ember",
+    "gold"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/ember_{eyes}_{sex}.png"
+  },
+  {
+   "id": "slag",
+   "name": "Slag",
+   "swatch": "#5e5450",
+   "light": "#86766e",
+   "species": [
+    "cinderborn"
+   ],
+   "eyes": [
+    "ember",
+    "gold"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/slag_{eyes}_{sex}.png"
+  },
+  {
+   "id": "granite",
+   "name": "Granite",
+   "swatch": "#787270",
+   "light": "#a49e98",
+   "species": [
+    "graven"
+   ],
+   "eyes": [
+    "amber",
+    "grey"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/granite_{eyes}_{sex}.png"
+  },
+  {
+   "id": "sandstone",
+   "name": "Sandstone",
+   "swatch": "#b09060",
+   "light": "#d8bc88",
+   "species": [
+    "graven"
+   ],
+   "eyes": [
+    "amber",
+    "grey"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/sandstone_{eyes}_{sex}.png"
+  },
+  {
+   "id": "basalt",
+   "name": "Basalt",
+   "swatch": "#3e434a",
+   "light": "#5c626a",
+   "species": [
+    "graven"
+   ],
+   "eyes": [
+    "amber",
+    "grey"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/basalt_{eyes}_{sex}.png"
+  },
+  {
+   "id": "quartz",
+   "name": "Quartz",
+   "swatch": "#c6c2cc",
+   "light": "#eceaf2",
+   "species": [
+    "shardborn"
+   ],
+   "eyes": [
+    "violet",
+    "sea"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/quartz_{eyes}_{sex}.png"
+  },
+  {
+   "id": "amethyst",
+   "name": "Amethyst",
+   "swatch": "#764e98",
+   "light": "#a274c4",
+   "species": [
+    "shardborn"
+   ],
+   "eyes": [
+    "violet",
+    "sea"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/amethyst_{eyes}_{sex}.png"
+  },
+  {
+   "id": "jade",
+   "name": "Jade",
+   "swatch": "#428c72",
+   "light": "#64b89a",
+   "species": [
+    "shardborn"
+   ],
+   "eyes": [
+    "violet",
+    "sea"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/jade_{eyes}_{sex}.png"
+  },
+  {
+   "id": "abyss",
+   "name": "Abyss",
+   "swatch": "#30505e",
+   "light": "#4a7280",
+   "species": [
+    "deep_one"
+   ],
+   "eyes": [
+    "sea",
+    "gold"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/abyss_{eyes}_{sex}.png"
+  },
+  {
+   "id": "brine",
+   "name": "Brine",
+   "swatch": "#4c6e52",
+   "light": "#6e9474",
+   "species": [
+    "deep_one"
+   ],
+   "eyes": [
+    "sea",
+    "gold"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/brine_{eyes}_{sex}.png"
+  },
+  {
+   "id": "rust",
+   "name": "Rust",
+   "swatch": "#984a28",
+   "light": "#c47042",
+   "species": [
+    "kobold"
+   ],
+   "eyes": [
+    "gold",
+    "red"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/rust_{eyes}_{sex}.png"
+  },
+  {
+   "id": "ochre",
+   "name": "Ochre",
+   "swatch": "#aa7c2e",
+   "light": "#d2a448",
+   "species": [
+    "kobold"
+   ],
+   "eyes": [
+    "gold",
+    "red"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/ochre_{eyes}_{sex}.png"
+  },
+  {
+   "id": "clay",
+   "name": "Clay",
+   "swatch": "#7e4632",
+   "light": "#a8684c",
+   "species": [
+    "umvuthana"
+   ],
+   "eyes": [
+    "brown",
+    "amber"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/clay_{eyes}_{sex}.png"
+  },
+  {
+   "id": "ebony",
+   "name": "Ebony",
+   "swatch": "#463026",
+   "light": "#62483a",
+   "species": [
+    "umvuthana"
+   ],
+   "eyes": [
+    "brown",
+    "amber"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/ebony_{eyes}_{sex}.png"
+  },
+  {
+   "id": "pink",
+   "name": "Pink",
+   "swatch": "#c4746e",
+   "light": "#e6a098",
+   "species": [
+    "piglin"
+   ],
+   "eyes": [
+    "brown",
+    "red"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/pink_{eyes}_{sex}.png"
+  },
+  {
+   "id": "bristle",
+   "name": "Bristle",
+   "swatch": "#a6724e",
+   "light": "#cc9a70",
+   "species": [
+    "piglin"
+   ],
+   "eyes": [
+    "brown",
+    "red"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/bristle_{eyes}_{sex}.png"
+  },
+  {
+   "id": "void",
+   "name": "Void",
+   "swatch": "#2a2034",
+   "light": "#423450",
+   "species": [
+    "endling"
+   ],
+   "eyes": [
+    "void",
+    "violet"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/void_{eyes}_{sex}.png"
+  },
+  {
+   "id": "warp",
+   "name": "Warp",
+   "swatch": "#3c2c6c",
+   "light": "#5a4694",
+   "species": [
+    "endling"
+   ],
+   "eyes": [
+    "void",
+    "violet"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/warp_{eyes}_{sex}.png"
+  },
+  {
+   "id": "pallid",
+   "name": "Pallid",
+   "swatch": "#8a8e94",
+   "light": "#b4b8bc",
+   "species": [
+    "illager"
+   ],
+   "eyes": [
+    "grey",
+    "brown"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/pallid_{eyes}_{sex}.png"
+  },
+  {
+   "id": "sallow",
+   "name": "Sallow",
+   "swatch": "#a69e84",
+   "light": "#d0c8ae",
+   "species": [
+    "illager"
+   ],
+   "eyes": [
+    "grey",
+    "brown"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/sallow_{eyes}_{sex}.png"
+  },
+  {
+   "id": "tabby",
+   "name": "Tabby",
+   "swatch": "#9c6e3c",
+   "light": "#c89e66",
+   "species": [
+    "grimalkin"
+   ],
+   "eyes": [
+    "gold",
+    "green"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/tabby_{eyes}_{sex}.png"
+  },
+  {
+   "id": "smoke",
+   "name": "Smoke",
+   "swatch": "#686e76",
+   "light": "#949aa2",
+   "species": [
+    "grimalkin"
+   ],
+   "eyes": [
+    "gold",
+    "green"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/smoke_{eyes}_{sex}.png"
+  },
+  {
+   "id": "calico",
+   "name": "Calico",
+   "swatch": "#d4b698",
+   "light": "#f0dec8",
+   "species": [
+    "grimalkin"
+   ],
+   "eyes": [
+    "gold",
+    "green"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/calico_{eyes}_{sex}.png"
+  },
+  {
+   "id": "plume",
+   "name": "Plume",
+   "swatch": "#5a6480",
+   "light": "#8490aa",
+   "species": [
+    "aerieborn"
+   ],
+   "eyes": [
+    "gold",
+    "grey"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/plume_{eyes}_{sex}.png"
+  },
+  {
+   "id": "down",
+   "name": "Down",
+   "swatch": "#d0c8b6",
+   "light": "#eeeae0",
+   "species": [
+    "aerieborn"
+   ],
+   "eyes": [
+    "gold",
+    "grey"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/down_{eyes}_{sex}.png"
+  },
+  {
+   "id": "kestrel",
+   "name": "Kestrel",
+   "swatch": "#a46c3c",
+   "light": "#ce9c68",
+   "species": [
+    "aerieborn"
+   ],
+   "eyes": [
+    "gold",
+    "grey"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/kestrel_{eyes}_{sex}.png"
+  },
+  {
+   "id": "reed",
+   "name": "Reed",
+   "swatch": "#78883a",
+   "light": "#a4b464",
+   "species": [
+    "marshling"
+   ],
+   "eyes": [
+    "amber",
+    "gold"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/reed_{eyes}_{sex}.png"
+  },
+  {
+   "id": "bogwater",
+   "name": "Bogwater",
+   "swatch": "#446e52",
+   "light": "#669678",
+   "species": [
+    "marshling"
+   ],
+   "eyes": [
+    "amber",
+    "gold"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/bogwater_{eyes}_{sex}.png"
+  },
+  {
+   "id": "treefrog",
+   "name": "Treefrog",
+   "swatch": "#409c46",
+   "light": "#72c674",
+   "species": [
+    "marshling"
+   ],
+   "eyes": [
+    "amber",
+    "gold"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/treefrog_{eyes}_{sex}.png"
+  },
+  {
+   "id": "roan",
+   "name": "Roan",
+   "swatch": "#864e38",
+   "light": "#b2785c",
+   "species": [
+    "aurochs"
+   ],
+   "eyes": [
+    "brown",
+    "red"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/roan_{eyes}_{sex}.png"
+  },
+  {
+   "id": "dun",
+   "name": "Dun",
+   "swatch": "#a48e6c",
+   "light": "#ceba9c",
+   "species": [
+    "aurochs"
+   ],
+   "eyes": [
+    "brown",
+    "red"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/dun_{eyes}_{sex}.png"
+  },
+  {
+   "id": "pitch",
+   "name": "Pitch",
+   "swatch": "#3e3838",
+   "light": "#5c5656",
+   "species": [
+    "aurochs"
+   ],
+   "eyes": [
+    "brown",
+    "red"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/pitch_{eyes}_{sex}.png"
+  },
+  {
+   "id": "adder",
+   "name": "Adder",
+   "swatch": "#546a3e",
+   "light": "#7e9266",
+   "species": [
+    "coilkin"
+   ],
+   "eyes": [
+    "amber",
+    "green"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/adder_{eyes}_{sex}.png"
+  },
+  {
+   "id": "coral",
+   "name": "Coral",
+   "swatch": "#b04e40",
+   "light": "#d88070",
+   "species": [
+    "coilkin"
+   ],
+   "eyes": [
+    "amber",
+    "green"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/coral_{eyes}_{sex}.png"
+  },
+  {
+   "id": "sand_viper",
+   "name": "Sand viper",
+   "swatch": "#ac925c",
+   "light": "#d6be8c",
+   "species": [
+    "coilkin"
+   ],
+   "eyes": [
+    "amber",
+    "green"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/sand_viper_{eyes}_{sex}.png"
+  },
+  {
+   "id": "wyrm_red",
+   "name": "Wyrm red",
+   "swatch": "#9c342a",
+   "light": "#c8604c",
+   "species": [
+    "drakekin"
+   ],
+   "eyes": [
+    "ember",
+    "gold"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/wyrm_red_{eyes}_{sex}.png"
+  },
+  {
+   "id": "wyrm_green",
+   "name": "Wyrm green",
+   "swatch": "#367a56",
+   "light": "#5ea680",
+   "species": [
+    "drakekin"
+   ],
+   "eyes": [
+    "ember",
+    "gold"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/wyrm_green_{eyes}_{sex}.png"
+  },
+  {
+   "id": "wyrm_white",
+   "name": "Wyrm white",
+   "swatch": "#b6bec2",
+   "light": "#e0e6e8",
+   "species": [
+    "drakekin"
+   ],
+   "eyes": [
+    "ember",
+    "gold"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/wyrm_white_{eyes}_{sex}.png"
+  },
+  {
+   "id": "octopus",
+   "name": "Octopus",
+   "swatch": "#a65664",
+   "light": "#d08692",
+   "species": [
+    "mantlefolk"
+   ],
+   "eyes": [
+    "sea",
+    "pale"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/octopus_{eyes}_{sex}.png"
+  },
+  {
+   "id": "cuttle",
+   "name": "Cuttle",
+   "swatch": "#928678",
+   "light": "#beb4a6",
+   "species": [
+    "mantlefolk"
+   ],
+   "eyes": [
+    "sea",
+    "pale"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/cuttle_{eyes}_{sex}.png"
+  },
+  {
+   "id": "ink",
+   "name": "Ink",
+   "swatch": "#38425a",
+   "light": "#5a6682",
+   "species": [
+    "mantlefolk"
+   ],
+   "eyes": [
+    "sea",
+    "pale"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/ink_{eyes}_{sex}.png"
+  },
+  {
+   "id": "carapace",
+   "name": "Carapace",
+   "swatch": "#66422a",
+   "light": "#926c4a",
+   "species": [
+    "myrmid"
+   ],
+   "eyes": [
+    "violet",
+    "red"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/carapace_{eyes}_{sex}.png"
+  },
+  {
+   "id": "chitin",
+   "name": "Chitin",
+   "swatch": "#323a44",
+   "light": "#54606e",
+   "species": [
+    "myrmid"
+   ],
+   "eyes": [
+    "violet",
+    "red"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/chitin_{eyes}_{sex}.png"
+  },
+  {
+   "id": "honeypot",
+   "name": "Honeypot",
+   "swatch": "#c28a32",
+   "light": "#e8be6c",
+   "species": [
+    "myrmid"
+   ],
+   "eyes": [
+    "violet",
+    "red"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/honeypot_{eyes}_{sex}.png"
+  },
+  {
+   "id": "wrappings",
+   "name": "Wrappings",
+   "swatch": "#b4aa8e",
+   "light": "#dad4be",
+   "species": [
+    "barrowkin"
+   ],
+   "eyes": [
+    "lamp",
+    "pale"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/wrappings_{eyes}_{sex}.png"
+  },
+  {
+   "id": "bog_tan",
+   "name": "Bog tan",
+   "swatch": "#664c32",
+   "light": "#927658",
+   "species": [
+    "barrowkin"
+   ],
+   "eyes": [
+    "lamp",
+    "pale"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/bog_tan_{eyes}_{sex}.png"
+  },
+  {
+   "id": "wan",
+   "name": "Wan",
+   "swatch": "#8c9898",
+   "light": "#bcc6c6",
+   "species": [
+    "gravewoken"
+   ],
+   "eyes": [
+    "glass",
+    "pale"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/wan_{eyes}_{sex}.png"
+  },
+  {
+   "id": "lividity",
+   "name": "Lividity",
+   "swatch": "#7c7288",
+   "light": "#aca4b4",
+   "species": [
+    "gravewoken"
+   ],
+   "eyes": [
+    "glass",
+    "pale"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/lividity_{eyes}_{sex}.png"
+  },
+  {
+   "id": "fog",
+   "name": "Fog",
+   "swatch": "#9ca0a6",
+   "light": "#c8ccd0",
+   "species": [
+    "smokeborn"
+   ],
+   "eyes": [
+    "ember",
+    "lamp"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/fog_{eyes}_{sex}.png"
+  },
+  {
+   "id": "char",
+   "name": "Char",
+   "swatch": "#48404a",
+   "light": "#726674",
+   "species": [
+    "smokeborn"
+   ],
+   "eyes": [
+    "ember",
+    "lamp"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/char_{eyes}_{sex}.png"
+  },
+  {
+   "id": "blue_smoke",
+   "name": "Blue smoke",
+   "swatch": "#506490",
+   "light": "#8094ba",
+   "species": [
+    "smokeborn"
+   ],
+   "eyes": [
+    "ember",
+    "lamp"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/blue_smoke_{eyes}_{sex}.png"
+  },
+  {
+   "id": "hellred",
+   "name": "Hellred",
+   "swatch": "#8c2e38",
+   "light": "#bc565c",
+   "species": [
+    "fellborn"
+   ],
+   "eyes": [
+    "red",
+    "void"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/hellred_{eyes}_{sex}.png"
+  },
+  {
+   "id": "bruise",
+   "name": "Bruise",
+   "swatch": "#5a446a",
+   "light": "#866a92",
+   "species": [
+    "fellborn"
+   ],
+   "eyes": [
+    "red",
+    "void"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/bruise_{eyes}_{sex}.png"
+  },
+  {
+   "id": "bile",
+   "name": "Bile",
+   "swatch": "#76782e",
+   "light": "#a6a854",
+   "species": [
+    "fellborn"
+   ],
+   "eyes": [
+    "red",
+    "void"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/bile_{eyes}_{sex}.png"
+  },
+  {
+   "id": "fen",
+   "name": "Fen",
+   "swatch": "#547440",
+   "light": "#7ea068",
+   "species": [
+    "fenhulk"
+   ],
+   "eyes": [
+    "amber",
+    "red"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/fen_{eyes}_{sex}.png"
+  },
+  {
+   "id": "peat",
+   "name": "Peat",
+   "swatch": "#544a36",
+   "light": "#7e725a",
+   "species": [
+    "fenhulk"
+   ],
+   "eyes": [
+    "amber",
+    "red"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/peat_{eyes}_{sex}.png"
+  },
+  {
+   "id": "tor",
+   "name": "Tor",
+   "swatch": "#7c8894",
+   "light": "#acb6c0",
+   "species": [
+    "torfolk"
+   ],
+   "eyes": [
+    "grey",
+    "gold"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/tor_{eyes}_{sex}.png"
+  },
+  {
+   "id": "heather",
+   "name": "Heather",
+   "swatch": "#926a80",
+   "light": "#be9cac",
+   "species": [
+    "torfolk"
+   ],
+   "eyes": [
+    "grey",
+    "gold"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/heather_{eyes}_{sex}.png"
+  },
+  {
+   "id": "redclay",
+   "name": "Redclay",
+   "swatch": "#96523a",
+   "light": "#c08062",
+   "species": [
+    "torfolk"
+   ],
+   "eyes": [
+    "grey",
+    "gold"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/redclay_{eyes}_{sex}.png"
+  },
+  {
+   "id": "jackal",
+   "name": "Jackal",
+   "swatch": "#987c4c",
+   "light": "#c6ac7c",
+   "species": [
+    "scentfolk"
+   ],
+   "eyes": [
+    "amber",
+    "brown"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/jackal_{eyes}_{sex}.png"
+  },
+  {
+   "id": "brindle",
+   "name": "Brindle",
+   "swatch": "#70563c",
+   "light": "#a08464",
+   "species": [
+    "scentfolk"
+   ],
+   "eyes": [
+    "amber",
+    "brown"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/brindle_{eyes}_{sex}.png"
+  },
+  {
+   "id": "anvil",
+   "name": "Anvil",
+   "swatch": "#766c68",
+   "light": "#a69c96",
+   "species": [
+    "runehand"
+   ],
+   "eyes": [
+    "blue",
+    "grey"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/anvil_{eyes}_{sex}.png"
+  },
+  {
+   "id": "ruddy",
+   "name": "Ruddy",
+   "swatch": "#bc765e",
+   "light": "#e0aa90",
+   "species": [
+    "runehand"
+   ],
+   "eyes": [
+    "blue",
+    "grey"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/ruddy_{eyes}_{sex}.png"
+  },
+  {
+   "id": "shellgreen",
+   "name": "Shellgreen",
+   "swatch": "#6a824c",
+   "light": "#9cb474",
+   "species": [
+    "shellback"
+   ],
+   "eyes": [
+    "amber",
+    "green"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/shellgreen_{eyes}_{sex}.png"
+  },
+  {
+   "id": "tortoise",
+   "name": "Tortoise",
+   "swatch": "#806844",
+   "light": "#b4986c",
+   "species": [
+    "shellback"
+   ],
+   "eyes": [
+    "amber",
+    "green"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/tortoise_{eyes}_{sex}.png"
+  },
+  {
+   "id": "cap",
+   "name": "Cap",
+   "swatch": "#b66642",
+   "light": "#de9c74",
+   "species": [
+    "sporeling"
+   ],
+   "eyes": [
+    "pale",
+    "amber"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/cap_{eyes}_{sex}.png"
+  },
+  {
+   "id": "mycel",
+   "name": "Mycel",
+   "swatch": "#b0a694",
+   "light": "#dcd6c8",
+   "species": [
+    "sporeling"
+   ],
+   "eyes": [
+    "pale",
+    "amber"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/mycel_{eyes}_{sex}.png"
+  },
+  {
+   "id": "floe",
+   "name": "Floe",
+   "swatch": "#545e6a",
+   "light": "#8a96a2",
+   "species": [
+    "floekin"
+   ],
+   "eyes": [
+    "grey",
+    "sea"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/floe_{eyes}_{sex}.png"
+  },
+  {
+   "id": "frost",
+   "name": "Frost",
+   "swatch": "#8c9aa2",
+   "light": "#c8d2d6",
+   "species": [
+    "floekin"
+   ],
+   "eyes": [
+    "grey",
+    "sea"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/frost_{eyes}_{sex}.png"
+  },
+  {
+   "id": "goat",
+   "name": "Goat",
+   "swatch": "#96866e",
+   "light": "#c8baa4",
+   "species": [
+    "capran"
+   ],
+   "eyes": [
+    "gold",
+    "amber"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/goat_{eyes}_{sex}.png"
+  },
+  {
+   "id": "chamois",
+   "name": "Chamois",
+   "swatch": "#886644",
+   "light": "#ba986e",
+   "species": [
+    "capran"
+   ],
+   "eyes": [
+    "gold",
+    "amber"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/chamois_{eyes}_{sex}.png"
+  },
+  {
+   "id": "bear",
+   "name": "Bear",
+   "swatch": "#664e38",
+   "light": "#967a5c",
+   "species": [
+    "ursan"
+   ],
+   "eyes": [
+    "brown",
+    "amber"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/bear_{eyes}_{sex}.png"
+  },
+  {
+   "id": "grizzly",
+   "name": "Grizzly",
+   "swatch": "#8a704e",
+   "light": "#bca47a",
+   "species": [
+    "ursan"
+   ],
+   "eyes": [
+    "brown",
+    "amber"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/grizzly_{eyes}_{sex}.png"
+  },
+  {
+   "id": "rat",
+   "name": "Rat",
+   "swatch": "#847c72",
+   "light": "#b8b0a4",
+   "species": [
+    "gnawling"
+   ],
+   "eyes": [
+    "red",
+    "brown"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/rat_{eyes}_{sex}.png"
+  },
+  {
+   "id": "sewer",
+   "name": "Sewer",
+   "swatch": "#6c5c48",
+   "light": "#9c8a6e",
+   "species": [
+    "gnawling"
+   ],
+   "eyes": [
+    "red",
+    "brown"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/sewer_{eyes}_{sex}.png"
+  },
+  {
+   "id": "possum",
+   "name": "Possum",
+   "swatch": "#969698",
+   "light": "#cacacc",
+   "species": [
+    "possumkin"
+   ],
+   "eyes": [
+    "brown",
+    "grey"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/possum_{eyes}_{sex}.png"
+  },
+  {
+   "id": "hedgerow",
+   "name": "Hedgerow",
+   "swatch": "#867c72",
+   "light": "#bab0a6",
+   "species": [
+    "possumkin"
+   ],
+   "eyes": [
+    "brown",
+    "grey"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/hedgerow_{eyes}_{sex}.png"
+  },
+  {
+   "id": "raccoon",
+   "name": "Raccoon",
+   "swatch": "#766e66",
+   "light": "#aaa298",
+   "species": [
+    "ringtail"
+   ],
+   "eyes": [
+    "brown",
+    "gold"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/raccoon_{eyes}_{sex}.png"
+  },
+  {
+   "id": "ringed",
+   "name": "Ringed",
+   "swatch": "#86725a",
+   "light": "#b8a688",
+   "species": [
+    "ringtail"
+   ],
+   "eyes": [
+    "brown",
+    "gold"
+   ],
+   "body": "exile_core:textures/entity/sleeper/body/ringed_{eyes}_{sex}.png"
+  }
+ ],
+ "palettes": {
   "eyes": [
-    {
-      "id": "brown",
-      "name": "Brown",
-      "colour": "#4a3020"
-    },
-    {
-      "id": "blue",
-      "name": "Blue",
-      "colour": "#3c6aa0"
-    },
-    {
-      "id": "green",
-      "name": "Green",
-      "colour": "#467a4a"
-    },
-    {
-      "id": "amber",
-      "name": "Amber",
-      "colour": "#b07418"
-    },
-    {
-      "id": "grey",
-      "name": "Grey",
-      "colour": "#70767c"
-    },
-    {
-      "id": "violet",
-      "name": "Violet",
-      "colour": "#7a52b4"
-    },
-    {
-      "id": "ember",
-      "name": "Ember",
-      "colour": "#f08a28"
-    },
-    {
-      "id": "pale",
-      "name": "Pale",
-      "colour": "#dce4e8"
-    },
-    {
-      "id": "gold",
-      "name": "Gold",
-      "colour": "#dcb432"
-    },
-    {
-      "id": "sea",
-      "name": "Sea",
-      "colour": "#2c9890"
-    },
-    {
-      "id": "void",
-      "name": "Void",
-      "colour": "#d27cf8"
-    },
-    {
-      "id": "red",
-      "name": "Red",
-      "colour": "#b02424"
-    },
-    {
-      "id": "lamp",
-      "name": "Lamp",
-      "colour": "#fae27a"
-    },
-    {
-      "id": "glass",
-      "name": "Glass",
-      "colour": "#b8d8e6"
-    }
+   {
+    "id": "brown",
+    "name": "Brown",
+    "colour": "#4a3020",
+    "tint": "#2e1c10",
+    "common": true
+   },
+   {
+    "id": "blue",
+    "name": "Blue",
+    "colour": "#3c6aa0",
+    "tint": "#2a4a78",
+    "common": true
+   },
+   {
+    "id": "green",
+    "name": "Green",
+    "colour": "#467a4a",
+    "tint": "#2f5a36",
+    "common": true
+   },
+   {
+    "id": "amber",
+    "name": "Amber",
+    "colour": "#b07418",
+    "tint": "#7a4a10",
+    "common": true
+   },
+   {
+    "id": "grey",
+    "name": "Grey",
+    "colour": "#70767c",
+    "tint": "#4a4e52",
+    "common": true
+   },
+   {
+    "id": "violet",
+    "name": "Violet",
+    "colour": "#7a52b4",
+    "tint": "#4a2a78",
+    "common": true
+   },
+   {
+    "id": "gold",
+    "name": "Gold",
+    "colour": "#dcb432",
+    "tint": "#8a6a10",
+    "common": true
+   },
+   {
+    "id": "sea",
+    "name": "Sea",
+    "colour": "#2c9890",
+    "tint": "#1a5a5a",
+    "common": true
+   },
+   {
+    "id": "hazel",
+    "name": "Hazel",
+    "colour": "#7a6430",
+    "tint": "#4a3a18",
+    "common": true
+   },
+   {
+    "id": "ice",
+    "name": "Ice",
+    "colour": "#a4cce0",
+    "tint": "#6a94b0",
+    "common": true
+   },
+   {
+    "id": "black",
+    "name": "Black",
+    "colour": "#201c1c",
+    "tint": "#0c0a0a",
+    "common": true
+   },
+   {
+    "id": "copper",
+    "name": "Copper",
+    "colour": "#b06434",
+    "tint": "#7a3c1a",
+    "common": true
+   },
+   {
+    "id": "teal",
+    "name": "Teal",
+    "colour": "#2e8a8e",
+    "tint": "#1c5c60",
+    "common": true
+   },
+   {
+    "id": "rose",
+    "name": "Rose",
+    "colour": "#c0647e",
+    "tint": "#8a3a52",
+    "common": true
+   },
+   {
+    "id": "silver",
+    "name": "Silver",
+    "colour": "#c0c8cc",
+    "tint": "#8a9298",
+    "common": true
+   },
+   {
+    "id": "indigo",
+    "name": "Indigo",
+    "colour": "#4848a0",
+    "tint": "#2a2a6a",
+    "common": true
+   },
+   {
+    "id": "ember",
+    "name": "Ember",
+    "colour": "#f08a28",
+    "tint": "#b03a10"
+   },
+   {
+    "id": "pale",
+    "name": "Pale",
+    "colour": "#dce4e8",
+    "tint": "#9aa4a8"
+   },
+   {
+    "id": "void",
+    "name": "Void",
+    "colour": "#d27cf8",
+    "tint": "#6a1a9a"
+   },
+   {
+    "id": "red",
+    "name": "Red",
+    "colour": "#b02424",
+    "tint": "#6a1010"
+   },
+   {
+    "id": "lamp",
+    "name": "Lamp",
+    "colour": "#fae27a",
+    "tint": "#b08a18"
+   },
+   {
+    "id": "glass",
+    "name": "Glass",
+    "colour": "#b8d8e6",
+    "tint": "#5a8aa0"
+   }
   ],
   "hair": [
-    {
-      "id": "cropped",
-      "name": "Cropped",
-      "texture": "exile_commons:textures/entity/folk/hair/cropped.png"
-    },
-    {
-      "id": "parted",
-      "name": "Parted",
-      "texture": "exile_commons:textures/entity/folk/hair/parted.png"
-    },
-    {
-      "id": "bob",
-      "name": "Bob",
-      "texture": "exile_commons:textures/entity/folk/hair/bob.png"
-    },
-    {
-      "id": "long",
-      "name": "Long",
-      "texture": "exile_commons:textures/entity/folk/hair/long.png"
-    },
-    {
-      "id": "tied",
-      "name": "Tied",
-      "texture": "exile_commons:textures/entity/folk/hair/tied.png"
-    },
-    {
-      "id": "curly",
-      "name": "Curly",
-      "texture": "exile_commons:textures/entity/folk/hair/curly.png"
-    },
-    {
-      "id": "balding",
-      "name": "Balding",
-      "texture": "exile_commons:textures/entity/folk/hair/balding.png"
-    },
-    {
-      "id": "braid",
-      "name": "Braid",
-      "texture": "exile_commons:textures/entity/folk/hair/braid.png"
-    },
-    {
-      "id": "bun",
-      "name": "Bun",
-      "texture": "exile_commons:textures/entity/folk/hair/bun.png"
-    },
-    {
-      "id": "cropped_beard",
-      "name": "Cropped beard",
-      "texture": "exile_commons:textures/entity/folk/hair/cropped_beard.png"
-    }
+   {
+    "id": "black",
+    "name": "Black",
+    "colour": "#2a201c",
+    "tint": "#483730"
+   },
+   {
+    "id": "dark_brown",
+    "name": "Dark brown",
+    "colour": "#43302a",
+    "tint": "#735348"
+   },
+   {
+    "id": "brown",
+    "name": "Brown",
+    "colour": "#644430",
+    "tint": "#ac7553"
+   },
+   {
+    "id": "chestnut",
+    "name": "Chestnut",
+    "colour": "#7e4a2c",
+    "tint": "#d9804c"
+   },
+   {
+    "id": "auburn",
+    "name": "Auburn",
+    "colour": "#8e3e24",
+    "tint": "#f56b3e"
+   },
+   {
+    "id": "ginger",
+    "name": "Ginger",
+    "colour": "#b4602a",
+    "tint": "#ffa548"
+   },
+   {
+    "id": "sandy",
+    "name": "Sandy",
+    "colour": "#9e7c4c",
+    "tint": "#ffd683"
+   },
+   {
+    "id": "blond",
+    "name": "Blond",
+    "colour": "#c8aa6a",
+    "tint": "#ffffb7"
+   },
+   {
+    "id": "grey",
+    "name": "Grey",
+    "colour": "#8a8a86",
+    "tint": "#eeeee7"
+   },
+   {
+    "id": "white",
+    "name": "White",
+    "colour": "#cacac4",
+    "tint": "#ffffff"
+   },
+   {
+    "id": "moss_green",
+    "name": "Moss green",
+    "colour": "#4a6a30",
+    "tint": "#80b753"
+   },
+   {
+    "id": "kelp",
+    "name": "Kelp",
+    "colour": "#2a6a5a",
+    "tint": "#48b79b"
+   },
+   {
+    "id": "frost",
+    "name": "Frost",
+    "colour": "#7a8e9a",
+    "tint": "#d2f5ff"
+   },
+   {
+    "id": "flame",
+    "name": "Flame",
+    "colour": "#c8401c",
+    "tint": "#ff6e30"
+   },
+   {
+    "id": "violet",
+    "name": "Violet",
+    "colour": "#6a3a8a",
+    "tint": "#b764ee"
+   },
+   {
+    "id": "midnight",
+    "name": "Midnight",
+    "colour": "#2a3460",
+    "tint": "#485aa5"
+   },
+   {
+    "id": "platinum",
+    "name": "Platinum",
+    "colour": "#dcd2b4",
+    "tint": "#ffffff"
+   },
+   {
+    "id": "strawberry",
+    "name": "Strawberry",
+    "colour": "#c07a4e",
+    "tint": "#ffd286"
+   },
+   {
+    "id": "mahogany",
+    "name": "Mahogany",
+    "colour": "#5c2820",
+    "tint": "#9f4537"
+   },
+   {
+    "id": "silver",
+    "name": "Silver",
+    "colour": "#aeb4ba",
+    "tint": "#ffffff"
+   },
+   {
+    "id": "ash",
+    "name": "Ash",
+    "colour": "#7a746e",
+    "tint": "#d2c8be"
+   },
+   {
+    "id": "rose",
+    "name": "Rose",
+    "colour": "#b8607a",
+    "tint": "#ffa5d2"
+   },
+   {
+    "id": "blood",
+    "name": "Blood",
+    "colour": "#7a1c1c",
+    "tint": "#d23030"
+   },
+   {
+    "id": "lavender",
+    "name": "Lavender",
+    "colour": "#9078b0",
+    "tint": "#f8cfff"
+   },
+   {
+    "id": "sky",
+    "name": "Sky",
+    "colour": "#5a90b8",
+    "tint": "#9bf8ff"
+   },
+   {
+    "id": "leaf",
+    "name": "Leaf",
+    "colour": "#6a9a3c",
+    "tint": "#b7ff67"
+   },
+   {
+    "id": "gold",
+    "name": "Gold",
+    "colour": "#c89a28",
+    "tint": "#ffff45"
+   }
   ],
-  "hair_colours": [
-    {
-      "id": "black",
-      "name": "Black",
-      "colour": "#483730"
-    },
-    {
-      "id": "dark_brown",
-      "name": "Dark brown",
-      "colour": "#735348"
-    },
-    {
-      "id": "brown",
-      "name": "Brown",
-      "colour": "#ac7553"
-    },
-    {
-      "id": "chestnut",
-      "name": "Chestnut",
-      "colour": "#d9804c"
-    },
-    {
-      "id": "auburn",
-      "name": "Auburn",
-      "colour": "#f56b3e"
-    },
-    {
-      "id": "ginger",
-      "name": "Ginger",
-      "colour": "#ffa548"
-    },
-    {
-      "id": "sandy",
-      "name": "Sandy",
-      "colour": "#ffd683"
-    },
-    {
-      "id": "blond",
-      "name": "Blond",
-      "colour": "#ffffb7"
-    },
-    {
-      "id": "grey",
-      "name": "Grey",
-      "colour": "#eeeee7"
-    },
-    {
-      "id": "white",
-      "name": "White",
-      "colour": "#ffffff"
-    },
-    {
-      "id": "moss_green",
-      "name": "Moss green",
-      "colour": "#80b753"
-    },
-    {
-      "id": "kelp",
-      "name": "Kelp",
-      "colour": "#48b79b"
-    },
-    {
-      "id": "frost",
-      "name": "Frost",
-      "colour": "#d2f5ff"
-    },
-    {
-      "id": "flame",
-      "name": "Flame",
-      "colour": "#ff6e30"
-    },
-    {
-      "id": "violet",
-      "name": "Violet",
-      "colour": "#b764ee"
-    },
-    {
-      "id": "midnight",
-      "name": "Midnight",
-      "colour": "#485aa5"
-    }
-  ],
-  "outfits": [
-    {
-      "id": "commoner_linen",
-      "name": "Linen",
-      "texture": "exile_commons:textures/entity/folk/outfit/commoner_linen.png",
-      "slim": "exile_commons:textures/entity/folk/outfit/commoner_linen_slim.png"
-    },
-    {
-      "id": "commoner_tunic",
-      "name": "Tunic",
-      "texture": "exile_commons:textures/entity/folk/outfit/commoner_tunic.png",
-      "slim": "exile_commons:textures/entity/folk/outfit/commoner_tunic_slim.png"
-    },
-    {
-      "id": "commoner_jerkin",
-      "name": "Jerkin",
-      "texture": "exile_commons:textures/entity/folk/outfit/commoner_jerkin.png",
-      "slim": "exile_commons:textures/entity/folk/outfit/commoner_jerkin_slim.png"
-    },
-    {
-      "id": "commoner_smock",
-      "name": "Smock",
-      "texture": "exile_commons:textures/entity/folk/outfit/commoner_smock.png",
-      "slim": "exile_commons:textures/entity/folk/outfit/commoner_smock_slim.png"
-    },
-    {
-      "id": "commoner_dress",
-      "name": "Dress",
-      "texture": "exile_commons:textures/entity/folk/outfit/commoner_dress.png",
-      "slim": "exile_commons:textures/entity/folk/outfit/commoner_dress_slim.png"
-    },
-    {
-      "id": "commoner_kirtle",
-      "name": "Kirtle",
-      "texture": "exile_commons:textures/entity/folk/outfit/commoner_kirtle.png",
-      "slim": "exile_commons:textures/entity/folk/outfit/commoner_kirtle_slim.png"
-    }
+  "ink": [
+   {
+    "id": "black",
+    "name": "Black",
+    "colour": "#1e1a1c",
+    "tint": "#1e1a1c"
+   },
+   {
+    "id": "soot",
+    "name": "Soot",
+    "colour": "#4a4648",
+    "tint": "#4a4648"
+   },
+   {
+    "id": "white",
+    "name": "White",
+    "colour": "#e4e0d6",
+    "tint": "#e4e0d6"
+   },
+   {
+    "id": "woad",
+    "name": "Woad",
+    "colour": "#2c4a82",
+    "tint": "#2c4a82"
+   },
+   {
+    "id": "sky",
+    "name": "Sky",
+    "colour": "#5a94c4",
+    "tint": "#5a94c4"
+   },
+   {
+    "id": "madder",
+    "name": "Madder",
+    "colour": "#8a2c24",
+    "tint": "#8a2c24"
+   },
+   {
+    "id": "blood",
+    "name": "Blood",
+    "colour": "#6a1414",
+    "tint": "#6a1414"
+   },
+   {
+    "id": "rose",
+    "name": "Rose",
+    "colour": "#c05a72",
+    "tint": "#c05a72"
+   },
+   {
+    "id": "ochre",
+    "name": "Ochre",
+    "colour": "#b8842c",
+    "tint": "#b8842c"
+   },
+   {
+    "id": "gold",
+    "name": "Gold",
+    "colour": "#dcb83c",
+    "tint": "#dcb83c"
+   },
+   {
+    "id": "verdigris",
+    "name": "Verdigris",
+    "colour": "#3a8a74",
+    "tint": "#3a8a74"
+   },
+   {
+    "id": "leaf",
+    "name": "Leaf",
+    "colour": "#5a8a34",
+    "tint": "#5a8a34"
+   },
+   {
+    "id": "plum",
+    "name": "Plum",
+    "colour": "#5c2e5e",
+    "tint": "#5c2e5e"
+   },
+   {
+    "id": "umber",
+    "name": "Umber",
+    "colour": "#5a3a24",
+    "tint": "#5a3a24"
+   }
   ]
+ },
+ "slots": [
+  {
+   "id": "hair",
+   "name": "Hair",
+   "palette": "hair",
+   "slender": 97,
+   "broad": 92,
+   "z": 10,
+   "view": "head",
+   "firm": 1
+  },
+  {
+   "id": "beard",
+   "name": "Beard",
+   "palette": "hair",
+   "follows": "hair",
+   "slender": 0,
+   "broad": 45,
+   "z": 9,
+   "view": "head",
+   "firm": 2
+  },
+  {
+   "id": "ears",
+   "name": "Ears",
+   "palette": "ink",
+   "follows": "tone",
+   "slender": 60,
+   "broad": 60,
+   "z": 11,
+   "view": "head",
+   "firm": 7
+  },
+  {
+   "id": "horns",
+   "name": "Horns",
+   "palette": "ink",
+   "follows": "tone",
+   "slender": 60,
+   "broad": 60,
+   "z": 12,
+   "view": "head",
+   "firm": 8
+  },
+  {
+   "id": "face",
+   "name": "Face",
+   "palette": "ink",
+   "follows": "tone",
+   "slender": 60,
+   "broad": 60,
+   "z": 3,
+   "view": "head",
+   "firm": 6
+  },
+  {
+   "id": "makeup",
+   "name": "Make-up",
+   "palette": "ink",
+   "slender": 30,
+   "broad": 4,
+   "z": 5,
+   "view": "head"
+  },
+  {
+   "id": "hide",
+   "name": "Markings",
+   "palette": "ink",
+   "follows": "tone",
+   "slender": 45,
+   "broad": 45,
+   "z": 2,
+   "view": "body"
+  },
+  {
+   "id": "scar",
+   "name": "Scars",
+   "slender": 12,
+   "broad": 20,
+   "z": 4,
+   "view": "body"
+  },
+  {
+   "id": "tattoo",
+   "name": "Tattoos",
+   "palette": "ink",
+   "slender": 12,
+   "broad": 14,
+   "z": 6,
+   "view": "body"
+  },
+  {
+   "id": "paint",
+   "name": "Face paint",
+   "palette": "ink",
+   "slender": 6,
+   "broad": 6,
+   "z": 7,
+   "view": "head"
+  },
+  {
+   "id": "tail",
+   "name": "Tail",
+   "palette": "ink",
+   "follows": "tone",
+   "slender": 70,
+   "broad": 70,
+   "z": 13,
+   "view": "back",
+   "firm": 4
+  },
+  {
+   "id": "back",
+   "name": "Back",
+   "palette": "ink",
+   "follows": "tone",
+   "slender": 50,
+   "broad": 50,
+   "z": 14,
+   "view": "back",
+   "firm": 5
+  },
+  {
+   "id": "odd_eye",
+   "name": "Odd eye",
+   "palette": "eyes",
+   "slender": 4,
+   "broad": 4,
+   "z": 1,
+   "view": "head"
+  },
+  {
+   "id": "outfit",
+   "name": "Outfit",
+   "required": true,
+   "slender": 100,
+   "broad": 100,
+   "z": 8,
+   "view": "body"
+  },
+  {
+   "id": "physique",
+   "name": "Physique",
+   "slender": 35,
+   "broad": 35,
+   "z": 0,
+   "view": "body"
+  }
+ ],
+ "iris": "exile_core:textures/entity/sleeper/iris.png",
+ "parts": [
+  {
+   "id": "cropped",
+   "name": "Cropped",
+   "slot": "hair",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hair/cropped.png",
+     "tint": "colour"
+    }
+   ]
+  },
+  {
+   "id": "parted",
+   "name": "Parted",
+   "slot": "hair",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hair/parted.png",
+     "tint": "colour"
+    }
+   ]
+  },
+  {
+   "id": "bob",
+   "name": "Bob",
+   "slot": "hair",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hair/bob.png",
+     "tint": "colour"
+    }
+   ]
+  },
+  {
+   "id": "long",
+   "name": "Long",
+   "slot": "hair",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hair/long.png",
+     "tint": "colour"
+    }
+   ],
+   "shape": {
+    "id": "exile_core:hair/long",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/hair/long.png",
+      "tint": "colour"
+     }
+    ]
+   }
+  },
+  {
+   "id": "tied",
+   "name": "Tied",
+   "slot": "hair",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hair/tied.png",
+     "tint": "colour"
+    }
+   ],
+   "shape": {
+    "id": "exile_core:hair/tied",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/hair/tied.png",
+      "tint": "none"
+     },
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/hair/tied_colour.png",
+      "tint": "colour"
+     }
+    ]
+   }
+  },
+  {
+   "id": "curly",
+   "name": "Curly",
+   "slot": "hair",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hair/curly.png",
+     "tint": "colour"
+    }
+   ],
+   "shape": {
+    "id": "exile_core:hair/curly",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/hair/curly.png",
+      "tint": "colour"
+     }
+    ]
+   }
+  },
+  {
+   "id": "braid",
+   "name": "Braid",
+   "slot": "hair",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hair/braid.png",
+     "tint": "colour"
+    }
+   ],
+   "shape": {
+    "id": "exile_core:hair/braid",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/hair/braid.png",
+      "tint": "none"
+     },
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/hair/braid_colour.png",
+      "tint": "colour"
+     }
+    ]
+   }
+  },
+  {
+   "id": "bun",
+   "name": "Bun",
+   "slot": "hair",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hair/bun.png",
+     "tint": "colour"
+    }
+   ],
+   "shape": {
+    "id": "exile_core:hair/bun",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/hair/bun.png",
+      "tint": "colour"
+     }
+    ]
+   }
+  },
+  {
+   "id": "receding",
+   "name": "Receding",
+   "slot": "hair",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hair/receding.png",
+     "tint": "colour"
+    }
+   ]
+  },
+  {
+   "id": "buzzed",
+   "name": "Buzzed",
+   "slot": "hair",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hair/buzzed.png",
+     "tint": "colour"
+    }
+   ]
+  },
+  {
+   "id": "widows_peak",
+   "name": "Widows peak",
+   "slot": "hair",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hair/widows_peak.png",
+     "tint": "colour"
+    }
+   ]
+  },
+  {
+   "id": "slicked",
+   "name": "Slicked",
+   "slot": "hair",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hair/slicked.png",
+     "tint": "colour"
+    }
+   ]
+  },
+  {
+   "id": "fringe",
+   "name": "Fringe",
+   "slot": "hair",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hair/fringe.png",
+     "tint": "colour"
+    }
+   ]
+  },
+  {
+   "id": "bowl",
+   "name": "Bowl",
+   "slot": "hair",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hair/bowl.png",
+     "tint": "colour"
+    }
+   ],
+   "shape": {
+    "id": "exile_core:hair/bowl",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/hair/bowl.png",
+      "tint": "colour"
+     }
+    ]
+   }
+  },
+  {
+   "id": "swept",
+   "name": "Swept",
+   "slot": "hair",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hair/swept.png",
+     "tint": "colour"
+    }
+   ],
+   "shape": {
+    "id": "exile_core:hair/swept",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/hair/swept.png",
+      "tint": "colour"
+     }
+    ]
+   }
+  },
+  {
+   "id": "undercut",
+   "name": "Undercut",
+   "slot": "hair",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hair/undercut.png",
+     "tint": "colour"
+    }
+   ],
+   "shape": {
+    "id": "exile_core:hair/undercut",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/hair/undercut.png",
+      "tint": "colour"
+     }
+    ]
+   }
+  },
+  {
+   "id": "pompadour",
+   "name": "Pompadour",
+   "slot": "hair",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hair/pompadour.png",
+     "tint": "colour"
+    }
+   ],
+   "shape": {
+    "id": "exile_core:hair/pompadour",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/hair/pompadour.png",
+      "tint": "colour"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mohawk",
+   "name": "Mohawk",
+   "slot": "hair",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hair/mohawk.png",
+     "tint": "colour"
+    }
+   ],
+   "shape": {
+    "id": "exile_core:hair/mohawk",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/hair/mohawk.png",
+      "tint": "colour"
+     }
+    ]
+   }
+  },
+  {
+   "id": "topknot",
+   "name": "Topknot",
+   "slot": "hair",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hair/topknot.png",
+     "tint": "colour"
+    }
+   ],
+   "shape": {
+    "id": "exile_core:hair/topknot",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/hair/topknot.png",
+      "tint": "none"
+     },
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/hair/topknot_colour.png",
+      "tint": "colour"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ponytail",
+   "name": "Ponytail",
+   "slot": "hair",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hair/ponytail.png",
+     "tint": "colour"
+    }
+   ],
+   "shape": {
+    "id": "exile_core:hair/ponytail",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/hair/ponytail.png",
+      "tint": "none"
+     },
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/hair/ponytail_colour.png",
+      "tint": "colour"
+     }
+    ]
+   }
+  },
+  {
+   "id": "pigtails",
+   "name": "Pigtails",
+   "slot": "hair",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hair/pigtails.png",
+     "tint": "colour"
+    }
+   ],
+   "shape": {
+    "id": "exile_core:hair/pigtails",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/hair/pigtails.png",
+      "tint": "none"
+     },
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/hair/pigtails_colour.png",
+      "tint": "colour"
+     }
+    ]
+   }
+  },
+  {
+   "id": "twin_braids",
+   "name": "Twin braids",
+   "slot": "hair",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hair/twin_braids.png",
+     "tint": "colour"
+    }
+   ],
+   "shape": {
+    "id": "exile_core:hair/twin_braids",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/hair/twin_braids.png",
+      "tint": "none"
+     },
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/hair/twin_braids_colour.png",
+      "tint": "colour"
+     }
+    ]
+   }
+  },
+  {
+   "id": "crown_braid",
+   "name": "Crown braid",
+   "slot": "hair",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hair/crown_braid.png",
+     "tint": "colour"
+    }
+   ],
+   "shape": {
+    "id": "exile_core:hair/crown_braid",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/hair/crown_braid.png",
+      "tint": "colour"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mullet",
+   "name": "Mullet",
+   "slot": "hair",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hair/mullet.png",
+     "tint": "colour"
+    }
+   ],
+   "shape": {
+    "id": "exile_core:hair/mullet",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/hair/mullet.png",
+      "tint": "colour"
+     }
+    ]
+   }
+  },
+  {
+   "id": "shag",
+   "name": "Shag",
+   "slot": "hair",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hair/shag.png",
+     "tint": "colour"
+    }
+   ],
+   "shape": {
+    "id": "exile_core:hair/shag",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/hair/shag.png",
+      "tint": "colour"
+     }
+    ]
+   }
+  },
+  {
+   "id": "wild",
+   "name": "Wild",
+   "slot": "hair",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hair/wild.png",
+     "tint": "colour"
+    }
+   ],
+   "shape": {
+    "id": "exile_core:hair/wild",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/hair/wild.png",
+      "tint": "colour"
+     }
+    ]
+   }
+  },
+  {
+   "id": "afro",
+   "name": "Afro",
+   "slot": "hair",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hair/afro.png",
+     "tint": "colour"
+    }
+   ],
+   "shape": {
+    "id": "exile_core:hair/afro",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/hair/afro.png",
+      "tint": "colour"
+     }
+    ]
+   }
+  },
+  {
+   "id": "dreads",
+   "name": "Dreads",
+   "slot": "hair",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hair/dreads.png",
+     "tint": "colour"
+    }
+   ],
+   "shape": {
+    "id": "exile_core:hair/dreads",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/hair/dreads.png",
+      "tint": "colour"
+     }
+    ]
+   }
+  },
+  {
+   "id": "cornrows",
+   "name": "Cornrows",
+   "slot": "hair",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hair/cornrows.png",
+     "tint": "colour"
+    }
+   ]
+  },
+  {
+   "id": "waves",
+   "name": "Waves",
+   "slot": "hair",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hair/waves.png",
+     "tint": "colour"
+    }
+   ],
+   "shape": {
+    "id": "exile_core:hair/waves",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/hair/waves.png",
+      "tint": "colour"
+     }
+    ]
+   }
+  },
+  {
+   "id": "straight",
+   "name": "Straight",
+   "slot": "hair",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hair/straight.png",
+     "tint": "colour"
+    }
+   ],
+   "shape": {
+    "id": "exile_core:hair/straight",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/hair/straight.png",
+      "tint": "colour"
+     }
+    ]
+   }
+  },
+  {
+   "id": "side_shave",
+   "name": "Side shave",
+   "slot": "hair",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hair/side_shave.png",
+     "tint": "colour"
+    }
+   ],
+   "shape": {
+    "id": "exile_core:hair/side_shave",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/hair/side_shave.png",
+      "tint": "colour"
+     }
+    ]
+   }
+  },
+  {
+   "id": "half_up",
+   "name": "Half up",
+   "slot": "hair",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hair/half_up.png",
+     "tint": "colour"
+    }
+   ],
+   "shape": {
+    "id": "exile_core:hair/half_up",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/hair/half_up.png",
+      "tint": "colour"
+     }
+    ]
+   }
+  },
+  {
+   "id": "tonsure",
+   "name": "Tonsure",
+   "slot": "hair",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hair/tonsure.png",
+     "tint": "colour"
+    }
+   ]
+  },
+  {
+   "id": "pixie",
+   "name": "Pixie",
+   "slot": "hair",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hair/pixie.png",
+     "tint": "colour"
+    }
+   ]
+  },
+  {
+   "id": "crew_cut",
+   "name": "Crew cut",
+   "slot": "hair",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hair/crew_cut.png",
+     "tint": "colour"
+    }
+   ]
+  },
+  {
+   "id": "flat_top",
+   "name": "Flat top",
+   "slot": "hair",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hair/flat_top.png",
+     "tint": "colour"
+    }
+   ],
+   "shape": {
+    "id": "exile_core:hair/flat_top",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/hair/flat_top.png",
+      "tint": "colour"
+     }
+    ]
+   }
+  },
+  {
+   "id": "quiff",
+   "name": "Quiff",
+   "slot": "hair",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hair/quiff.png",
+     "tint": "colour"
+    }
+   ],
+   "shape": {
+    "id": "exile_core:hair/quiff",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/hair/quiff.png",
+      "tint": "colour"
+     }
+    ]
+   }
+  },
+  {
+   "id": "faux_hawk",
+   "name": "Faux hawk",
+   "slot": "hair",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hair/faux_hawk.png",
+     "tint": "colour"
+    }
+   ],
+   "shape": {
+    "id": "exile_core:hair/faux_hawk",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/hair/faux_hawk.png",
+      "tint": "colour"
+     }
+    ]
+   }
+  },
+  {
+   "id": "liberty_spikes",
+   "name": "Liberty spikes",
+   "slot": "hair",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hair/liberty_spikes.png",
+     "tint": "colour"
+    }
+   ],
+   "shape": {
+    "id": "exile_core:hair/liberty_spikes",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/hair/liberty_spikes.png",
+      "tint": "colour"
+     }
+    ]
+   }
+  },
+  {
+   "id": "comb_over",
+   "name": "Comb over",
+   "slot": "hair",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hair/comb_over.png",
+     "tint": "colour"
+    }
+   ]
+  },
+  {
+   "id": "high_ponytail",
+   "name": "High ponytail",
+   "slot": "hair",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hair/high_ponytail.png",
+     "tint": "colour"
+    }
+   ],
+   "shape": {
+    "id": "exile_core:hair/high_ponytail",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/hair/high_ponytail.png",
+      "tint": "none"
+     },
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/hair/high_ponytail_colour.png",
+      "tint": "colour"
+     }
+    ]
+   }
+  },
+  {
+   "id": "side_ponytail",
+   "name": "Side ponytail",
+   "slot": "hair",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hair/side_ponytail.png",
+     "tint": "colour"
+    }
+   ],
+   "shape": {
+    "id": "exile_core:hair/side_ponytail",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/hair/side_ponytail.png",
+      "tint": "none"
+     },
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/hair/side_ponytail_colour.png",
+      "tint": "colour"
+     }
+    ]
+   }
+  },
+  {
+   "id": "space_buns",
+   "name": "Space buns",
+   "slot": "hair",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hair/space_buns.png",
+     "tint": "colour"
+    }
+   ],
+   "shape": {
+    "id": "exile_core:hair/space_buns",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/hair/space_buns.png",
+      "tint": "colour"
+     }
+    ]
+   }
+  },
+  {
+   "id": "chignon",
+   "name": "Chignon",
+   "slot": "hair",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hair/chignon.png",
+     "tint": "colour"
+    }
+   ],
+   "shape": {
+    "id": "exile_core:hair/chignon",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/hair/chignon.png",
+      "tint": "colour"
+     }
+    ]
+   }
+  },
+  {
+   "id": "beehive",
+   "name": "Beehive",
+   "slot": "hair",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hair/beehive.png",
+     "tint": "colour"
+    }
+   ],
+   "shape": {
+    "id": "exile_core:hair/beehive",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/hair/beehive.png",
+      "tint": "colour"
+     }
+    ]
+   }
+  },
+  {
+   "id": "bantu_knots",
+   "name": "Bantu knots",
+   "slot": "hair",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hair/bantu_knots.png",
+     "tint": "colour"
+    }
+   ],
+   "shape": {
+    "id": "exile_core:hair/bantu_knots",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/hair/bantu_knots.png",
+      "tint": "colour"
+     }
+    ]
+   }
+  },
+  {
+   "id": "box_braids",
+   "name": "Box braids",
+   "slot": "hair",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hair/box_braids.png",
+     "tint": "colour"
+    }
+   ],
+   "shape": {
+    "id": "exile_core:hair/box_braids",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/hair/box_braids.png",
+      "tint": "colour"
+     }
+    ]
+   }
+  },
+  {
+   "id": "side_braid",
+   "name": "Side braid",
+   "slot": "hair",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hair/side_braid.png",
+     "tint": "colour"
+    }
+   ],
+   "shape": {
+    "id": "exile_core:hair/side_braid",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/hair/side_braid.png",
+      "tint": "none"
+     },
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/hair/side_braid_colour.png",
+      "tint": "colour"
+     }
+    ]
+   }
+  },
+  {
+   "id": "warrior_braid",
+   "name": "Warrior braid",
+   "slot": "hair",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hair/warrior_braid.png",
+     "tint": "colour"
+    }
+   ],
+   "shape": {
+    "id": "exile_core:hair/warrior_braid",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/hair/warrior_braid.png",
+      "tint": "none"
+     },
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/hair/warrior_braid_colour.png",
+      "tint": "colour"
+     }
+    ]
+   }
+  },
+  {
+   "id": "wolf_cut",
+   "name": "Wolf cut",
+   "slot": "hair",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hair/wolf_cut.png",
+     "tint": "colour"
+    }
+   ],
+   "shape": {
+    "id": "exile_core:hair/wolf_cut",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/hair/wolf_cut.png",
+      "tint": "colour"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ringlets",
+   "name": "Ringlets",
+   "slot": "hair",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hair/ringlets.png",
+     "tint": "colour"
+    }
+   ],
+   "shape": {
+    "id": "exile_core:hair/ringlets",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/hair/ringlets.png",
+      "tint": "colour"
+     }
+    ]
+   }
+  },
+  {
+   "id": "blunt_bangs",
+   "name": "Blunt bangs",
+   "slot": "hair",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hair/blunt_bangs.png",
+     "tint": "colour"
+    }
+   ],
+   "shape": {
+    "id": "exile_core:hair/blunt_bangs",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/hair/blunt_bangs.png",
+      "tint": "colour"
+     }
+    ]
+   }
+  },
+  {
+   "id": "shoulder_length",
+   "name": "Shoulder length",
+   "slot": "hair",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hair/shoulder_length.png",
+     "tint": "colour"
+    }
+   ],
+   "shape": {
+    "id": "exile_core:hair/shoulder_length",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/hair/shoulder_length.png",
+      "tint": "colour"
+     }
+    ]
+   }
+  },
+  {
+   "id": "stubble",
+   "name": "Stubble",
+   "slot": "beard",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/beard/stubble.png",
+     "tint": "tone"
+    }
+   ]
+  },
+  {
+   "id": "moustache",
+   "name": "Moustache",
+   "slot": "beard",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/beard/moustache.png",
+     "tint": "colour"
+    }
+   ]
+  },
+  {
+   "id": "goatee",
+   "name": "Goatee",
+   "slot": "beard",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/beard/goatee.png",
+     "tint": "colour"
+    }
+   ],
+   "shape": {
+    "id": "exile_core:beard/goatee",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/beard/goatee.png",
+      "tint": "colour"
+     }
+    ]
+   }
+  },
+  {
+   "id": "chin_strip",
+   "name": "Chin strip",
+   "slot": "beard",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/beard/chin_strip.png",
+     "tint": "colour"
+    }
+   ],
+   "shape": {
+    "id": "exile_core:beard/chin_strip",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/beard/chin_strip.png",
+      "tint": "colour"
+     }
+    ]
+   }
+  },
+  {
+   "id": "chinstrap",
+   "name": "Chinstrap",
+   "slot": "beard",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/beard/chinstrap.png",
+     "tint": "colour"
+    }
+   ]
+  },
+  {
+   "id": "short",
+   "name": "Short",
+   "slot": "beard",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/beard/short.png",
+     "tint": "colour"
+    }
+   ]
+  },
+  {
+   "id": "full",
+   "name": "Full",
+   "slot": "beard",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/beard/full.png",
+     "tint": "colour"
+    }
+   ],
+   "shape": {
+    "id": "exile_core:beard/full",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/beard/full.png",
+      "tint": "colour"
+     }
+    ]
+   }
+  },
+  {
+   "id": "walrus",
+   "name": "Walrus",
+   "slot": "beard",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:beard/walrus",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/beard/walrus.png",
+      "tint": "colour"
+     }
+    ]
+   }
+  },
+  {
+   "id": "handlebar",
+   "name": "Handlebar",
+   "slot": "beard",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/beard/handlebar.png",
+     "tint": "colour"
+    }
+   ],
+   "shape": {
+    "id": "exile_core:beard/handlebar",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/beard/handlebar.png",
+      "tint": "colour"
+     }
+    ]
+   }
+  },
+  {
+   "id": "sideburns",
+   "name": "Sideburns",
+   "slot": "beard",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:beard/sideburns",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/beard/sideburns.png",
+      "tint": "colour"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mutton_chops",
+   "name": "Mutton chops",
+   "slot": "beard",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/beard/mutton_chops.png",
+     "tint": "colour"
+    }
+   ],
+   "shape": {
+    "id": "exile_core:beard/mutton_chops",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/beard/mutton_chops.png",
+      "tint": "colour"
+     }
+    ]
+   }
+  },
+  {
+   "id": "long",
+   "name": "Long",
+   "slot": "beard",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/beard/long.png",
+     "tint": "colour"
+    }
+   ],
+   "shape": {
+    "id": "exile_core:beard/long",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/beard/long.png",
+      "tint": "colour"
+     }
+    ]
+   }
+  },
+  {
+   "id": "braided",
+   "name": "Braided",
+   "slot": "beard",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/beard/braided.png",
+     "tint": "colour"
+    }
+   ],
+   "shape": {
+    "id": "exile_core:beard/braided",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/beard/braided.png",
+      "tint": "none"
+     },
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/beard/braided_colour.png",
+      "tint": "colour"
+     }
+    ]
+   }
+  },
+  {
+   "id": "forked",
+   "name": "Forked",
+   "slot": "beard",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/beard/forked.png",
+     "tint": "colour"
+    }
+   ],
+   "shape": {
+    "id": "exile_core:beard/forked",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/beard/forked.png",
+      "tint": "colour"
+     }
+    ]
+   }
+  },
+  {
+   "id": "pointed",
+   "name": "Pointed",
+   "slot": "ears",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:ears/pointed",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/ears/pointed.png",
+      "tint": "colour"
+     }
+    ]
+   }
+  },
+  {
+   "id": "long",
+   "name": "Long",
+   "slot": "ears",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:ears/long",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/ears/long.png",
+      "tint": "colour"
+     }
+    ]
+   },
+   "species": [
+    "starborn",
+    "duskfolk",
+    "illager",
+    "kobold",
+    "fellborn",
+    "endling"
+   ]
+  },
+  {
+   "id": "cat",
+   "name": "Cat",
+   "slot": "ears",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:ears/cat",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/ears/cat.png",
+      "tint": "none"
+     },
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/ears/cat_colour.png",
+      "tint": "colour"
+     }
+    ]
+   },
+   "species": [
+    "grimalkin"
+   ]
+  },
+  {
+   "id": "jackal",
+   "name": "Jackal",
+   "slot": "ears",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:ears/jackal",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/ears/jackal.png",
+      "tint": "none"
+     },
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/ears/jackal_colour.png",
+      "tint": "colour"
+     }
+    ]
+   },
+   "species": [
+    "scentfolk",
+    "kobold",
+    "grimalkin"
+   ]
+  },
+  {
+   "id": "round",
+   "name": "Round",
+   "slot": "ears",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:ears/round",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/ears/round.png",
+      "tint": "none"
+     },
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/ears/round_colour.png",
+      "tint": "colour"
+     }
+    ]
+   },
+   "species": [
+    "grimalkin",
+    "scentfolk",
+    "duskfolk",
+    "aurochs",
+    "ursan",
+    "gnawling",
+    "possumkin",
+    "ringtail"
+   ]
+  },
+  {
+   "id": "floppy",
+   "name": "Floppy",
+   "slot": "ears",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:ears/floppy",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/ears/floppy.png",
+      "tint": "colour"
+     }
+    ]
+   },
+   "species": [
+    "scentfolk",
+    "aurochs",
+    "fenhulk",
+    "torfolk",
+    "capran"
+   ]
+  },
+  {
+   "id": "cow",
+   "name": "Cow",
+   "slot": "ears",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:ears/cow",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/ears/cow.png",
+      "tint": "none"
+     },
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/ears/cow_colour.png",
+      "tint": "colour"
+     }
+    ]
+   },
+   "species": [
+    "aurochs",
+    "torfolk"
+   ]
+  },
+  {
+   "id": "pig",
+   "name": "Pig",
+   "slot": "ears",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:ears/pig",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/ears/pig.png",
+      "tint": "colour"
+     }
+    ]
+   },
+   "species": [
+    "piglin",
+    "fenhulk"
+   ]
+  },
+  {
+   "id": "bat",
+   "name": "Bat",
+   "slot": "ears",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:ears/bat",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/ears/bat.png",
+      "tint": "none"
+     },
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/ears/bat_colour.png",
+      "tint": "colour"
+     }
+    ]
+   },
+   "species": [
+    "fellborn",
+    "kobold",
+    "duskfolk",
+    "gravewoken"
+   ]
+  },
+  {
+   "id": "fin",
+   "name": "Fin",
+   "slot": "ears",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:ears/fin",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/ears/fin.png",
+      "tint": "colour"
+     }
+    ]
+   },
+   "species": [
+    "tidekin",
+    "deep_one"
+   ]
+  },
+  {
+   "id": "tufted",
+   "name": "Tufted",
+   "slot": "ears",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:ears/tufted",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/ears/tufted.png",
+      "tint": "colour"
+     }
+    ]
+   },
+   "species": [
+    "aerieborn",
+    "mosskin",
+    "umvuthana"
+   ]
+  },
+  {
+   "id": "stubs",
+   "name": "Stubs",
+   "slot": "horns",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:horns/stubs",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/horns/stubs.png",
+      "tint": "none"
+     }
+    ]
+   },
+   "species": [
+    "fellborn",
+    "aurochs",
+    "kobold",
+    "drakekin",
+    "cinderborn",
+    "piglin"
+   ]
+  },
+  {
+   "id": "bull",
+   "name": "Bull",
+   "slot": "horns",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:horns/bull",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/horns/bull.png",
+      "tint": "none"
+     }
+    ]
+   },
+   "species": [
+    "aurochs",
+    "fellborn",
+    "barrowkin"
+   ]
+  },
+  {
+   "id": "ram",
+   "name": "Ram",
+   "slot": "horns",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:horns/ram",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/horns/ram.png",
+      "tint": "none"
+     }
+    ]
+   },
+   "species": [
+    "aurochs",
+    "fellborn",
+    "torfolk",
+    "runehand",
+    "capran"
+   ]
+  },
+  {
+   "id": "swept",
+   "name": "Swept",
+   "slot": "horns",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:horns/swept",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/horns/swept.png",
+      "tint": "none"
+     }
+    ]
+   },
+   "species": [
+    "drakekin",
+    "fellborn",
+    "kobold",
+    "coilkin"
+   ]
+  },
+  {
+   "id": "curved",
+   "name": "Curved",
+   "slot": "horns",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:horns/curved",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/horns/curved.png",
+      "tint": "none"
+     }
+    ]
+   },
+   "species": [
+    "fellborn",
+    "cinderborn",
+    "gravewoken",
+    "endling"
+   ]
+  },
+  {
+   "id": "antlers",
+   "name": "Antlers",
+   "slot": "horns",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:horns/antlers",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/horns/antlers.png",
+      "tint": "none"
+     }
+    ]
+   },
+   "species": [
+    "mosskin",
+    "torfolk",
+    "duskfolk",
+    "umvuthana"
+   ]
+  },
+  {
+   "id": "brow_spikes",
+   "name": "Brow spikes",
+   "slot": "horns",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:horns/brow_spikes",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/horns/brow_spikes.png",
+      "tint": "none"
+     }
+    ]
+   },
+   "species": [
+    "drakekin",
+    "kobold",
+    "deep_one",
+    "coilkin"
+   ]
+  },
+  {
+   "id": "crest",
+   "name": "Crest",
+   "slot": "horns",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:horns/crest",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/horns/crest.png",
+      "tint": "colour"
+     }
+    ]
+   },
+   "species": [
+    "drakekin",
+    "kobold",
+    "marshling",
+    "tidekin",
+    "deep_one",
+    "aerieborn",
+    "coilkin"
+   ]
+  },
+  {
+   "id": "crystal",
+   "name": "Crystal",
+   "slot": "horns",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:horns/crystal",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/horns/crystal.png",
+      "tint": "colour"
+     }
+    ]
+   },
+   "species": [
+    "shardborn",
+    "graven",
+    "starborn"
+   ]
+  },
+  {
+   "id": "antennae",
+   "name": "Antennae",
+   "slot": "horns",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:horns/antennae",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/horns/antennae.png",
+      "tint": "none"
+     }
+    ]
+   },
+   "species": [
+    "myrmid",
+    "endling"
+   ]
+  },
+  {
+   "id": "embers",
+   "name": "Embers",
+   "slot": "horns",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:horns/embers",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/horns/embers.png",
+      "tint": "none"
+     }
+    ]
+   },
+   "species": [
+    "cinderborn",
+    "smokeborn"
+   ]
+  },
+  {
+   "id": "sprouts",
+   "name": "Sprouts",
+   "slot": "horns",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:horns/sprouts",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/horns/sprouts.png",
+      "tint": "none"
+     }
+    ]
+   },
+   "species": [
+    "mosskin",
+    "umvuthana"
+   ]
+  },
+  {
+   "id": "smiling",
+   "name": "Smiling",
+   "slot": "face",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/face/smiling.png",
+     "tint": "tone"
+    }
+   ]
+  },
+  {
+   "id": "stern",
+   "name": "Stern",
+   "slot": "face",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/face/stern.png",
+     "tint": "tone"
+    }
+   ]
+  },
+  {
+   "id": "round",
+   "name": "Round",
+   "slot": "face",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/face/round.png",
+     "tint": "tone"
+    }
+   ]
+  },
+  {
+   "id": "hollow",
+   "name": "Hollow",
+   "slot": "face",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/face/hollow.png",
+     "tint": "tone"
+    }
+   ]
+  },
+  {
+   "id": "lined",
+   "name": "Lined",
+   "slot": "face",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/face/lined.png",
+     "tint": "tone"
+    }
+   ]
+  },
+  {
+   "id": "strong_jaw",
+   "name": "Strong jaw",
+   "slot": "face",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/face/strong_jaw.png",
+     "tint": "tone"
+    }
+   ]
+  },
+  {
+   "id": "heavy_brow",
+   "name": "Heavy brow",
+   "slot": "face",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/face/heavy_brow.png",
+     "tint": "tone"
+    }
+   ]
+  },
+  {
+   "id": "hooded_eyes",
+   "name": "Hooded eyes",
+   "slot": "face",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/face/hooded_eyes.png",
+     "tint": "tone"
+    }
+   ]
+  },
+  {
+   "id": "broad_nose",
+   "name": "Broad nose",
+   "slot": "face",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/face/broad_nose.png",
+     "tint": "tone"
+    }
+   ]
+  },
+  {
+   "id": "long_nose",
+   "name": "Long nose",
+   "slot": "face",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/face/long_nose.png",
+     "tint": "tone"
+    }
+   ]
+  },
+  {
+   "id": "wide_mouth",
+   "name": "Wide mouth",
+   "slot": "face",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/face/wide_mouth.png",
+     "tint": "tone"
+    }
+   ]
+  },
+  {
+   "id": "tusks",
+   "name": "Tusks",
+   "slot": "face",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/face/tusks.png",
+     "tint": "tone"
+    }
+   ],
+   "shape": {
+    "id": "exile_core:face/tusks",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/face/tusks.png",
+      "tint": "none"
+     }
+    ]
+   },
+   "species": [
+    "fenhulk",
+    "piglin",
+    "fellborn",
+    "torfolk",
+    "kobold"
+   ]
+  },
+  {
+   "id": "fangs",
+   "name": "Fangs",
+   "slot": "face",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:face/fangs",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/face/fangs.png",
+      "tint": "none"
+     }
+    ]
+   },
+   "species": [
+    "grimalkin",
+    "drakekin",
+    "coilkin",
+    "fellborn",
+    "gravewoken",
+    "scentfolk",
+    "kobold",
+    "deep_one"
+   ]
+  },
+  {
+   "id": "muzzle",
+   "name": "Muzzle",
+   "slot": "face",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:face/muzzle",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/face/muzzle.png",
+      "tint": "none"
+     },
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/face/muzzle_colour.png",
+      "tint": "colour"
+     }
+    ]
+   },
+   "species": [
+    "grimalkin",
+    "scentfolk",
+    "drakekin",
+    "kobold",
+    "coilkin",
+    "capran",
+    "ringtail"
+   ]
+  },
+  {
+   "id": "long_muzzle",
+   "name": "Long muzzle",
+   "slot": "face",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:face/long_muzzle",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/face/long_muzzle.png",
+      "tint": "colour"
+     }
+    ]
+   },
+   "species": [
+    "scentfolk",
+    "drakekin",
+    "kobold",
+    "coilkin",
+    "gnawling",
+    "possumkin"
+   ]
+  },
+  {
+   "id": "snout",
+   "name": "Snout",
+   "slot": "face",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:face/snout",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/face/snout.png",
+      "tint": "colour"
+     }
+    ]
+   },
+   "species": [
+    "piglin",
+    "aurochs",
+    "fenhulk",
+    "ursan"
+   ]
+  },
+  {
+   "id": "beak",
+   "name": "Beak",
+   "slot": "face",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:face/beak",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/face/beak.png",
+      "tint": "none"
+     }
+    ]
+   },
+   "species": [
+    "aerieborn",
+    "shellback",
+    "floekin"
+   ]
+  },
+  {
+   "id": "mandibles",
+   "name": "Mandibles",
+   "slot": "face",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:face/mandibles",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/face/mandibles.png",
+      "tint": "none"
+     }
+    ]
+   },
+   "species": [
+    "myrmid",
+    "cinderborn"
+   ]
+  },
+  {
+   "id": "gape",
+   "name": "Gape",
+   "slot": "face",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/face/gape.png",
+     "tint": "tone"
+    }
+   ],
+   "species": [
+    "marshling",
+    "deep_one",
+    "tidekin",
+    "sporeling"
+   ]
+  },
+  {
+   "id": "whiskers",
+   "name": "Whiskers",
+   "slot": "face",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:face/whiskers",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/face/whiskers.png",
+      "tint": "none"
+     }
+    ]
+   },
+   "species": [
+    "grimalkin",
+    "scentfolk",
+    "deep_one"
+   ]
+  },
+  {
+   "id": "many_eyes",
+   "name": "Many eyes",
+   "slot": "face",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/face/many_eyes.png",
+     "tint": "tone"
+    }
+   ],
+   "species": [
+    "myrmid",
+    "endling",
+    "mantlefolk",
+    "shardborn"
+   ]
+  },
+  {
+   "id": "grille",
+   "name": "Grille",
+   "slot": "face",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/face/grille.png",
+     "tint": "tone"
+    }
+   ],
+   "species": [
+    "wrought"
+   ]
+  },
+  {
+   "id": "tendrils",
+   "name": "Tendrils",
+   "slot": "face",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:face/tendrils",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/face/tendrils.png",
+      "tint": "colour"
+     }
+    ]
+   },
+   "species": [
+    "mantlefolk",
+    "deep_one"
+   ]
+  },
+  {
+   "id": "lips",
+   "name": "Lips",
+   "slot": "makeup",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/makeup/lips.png",
+     "tint": "colour"
+    }
+   ]
+  },
+  {
+   "id": "full_lips",
+   "name": "Full lips",
+   "slot": "makeup",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/makeup/full_lips.png",
+     "tint": "colour"
+    }
+   ]
+  },
+  {
+   "id": "eye_shadow",
+   "name": "Eye shadow",
+   "slot": "makeup",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/makeup/eye_shadow.png",
+     "tint": "colour"
+    }
+   ]
+  },
+  {
+   "id": "kohl",
+   "name": "Kohl",
+   "slot": "makeup",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/makeup/kohl.png",
+     "tint": "colour"
+    }
+   ]
+  },
+  {
+   "id": "smoky",
+   "name": "Smoky",
+   "slot": "makeup",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/makeup/smoky.png",
+     "tint": "colour"
+    }
+   ]
+  },
+  {
+   "id": "blush",
+   "name": "Blush",
+   "slot": "makeup",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/makeup/blush.png",
+     "tint": "colour"
+    }
+   ]
+  },
+  {
+   "id": "shadow_and_lips",
+   "name": "Shadow and lips",
+   "slot": "makeup",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/makeup/shadow_and_lips.png",
+     "tint": "colour"
+    }
+   ]
+  },
+  {
+   "id": "tears",
+   "name": "Tears",
+   "slot": "makeup",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/makeup/tears.png",
+     "tint": "colour"
+    }
+   ]
+  },
+  {
+   "id": "cheek",
+   "name": "Cheek",
+   "slot": "scar",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/scar/cheek.png",
+     "tint": "tone"
+    }
+   ]
+  },
+  {
+   "id": "brow",
+   "name": "Brow",
+   "slot": "scar",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/scar/brow.png",
+     "tint": "tone"
+    }
+   ]
+  },
+  {
+   "id": "lip",
+   "name": "Lip",
+   "slot": "scar",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/scar/lip.png",
+     "tint": "tone"
+    }
+   ]
+  },
+  {
+   "id": "nose",
+   "name": "Nose",
+   "slot": "scar",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/scar/nose.png",
+     "tint": "tone"
+    }
+   ]
+  },
+  {
+   "id": "chin",
+   "name": "Chin",
+   "slot": "scar",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/scar/chin.png",
+     "tint": "tone"
+    }
+   ]
+  },
+  {
+   "id": "crossed",
+   "name": "Crossed",
+   "slot": "scar",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/scar/crossed.png",
+     "tint": "tone"
+    }
+   ]
+  },
+  {
+   "id": "claw",
+   "name": "Claw",
+   "slot": "scar",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/scar/claw.png",
+     "tint": "tone"
+    }
+   ]
+  },
+  {
+   "id": "sewn",
+   "name": "Sewn",
+   "slot": "scar",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/scar/sewn.png",
+     "tint": "tone"
+    }
+   ]
+  },
+  {
+   "id": "burn",
+   "name": "Burn",
+   "slot": "scar",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/scar/burn.png",
+     "tint": "tone"
+    }
+   ]
+  },
+  {
+   "id": "throat",
+   "name": "Throat",
+   "slot": "scar",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/scar/throat.png",
+     "tint": "tone"
+    }
+   ]
+  },
+  {
+   "id": "chest",
+   "name": "Chest",
+   "slot": "scar",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/scar/chest.png",
+     "tint": "tone"
+    }
+   ]
+  },
+  {
+   "id": "back",
+   "name": "Back",
+   "slot": "scar",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/scar/back.png",
+     "tint": "tone"
+    }
+   ]
+  },
+  {
+   "id": "arm",
+   "name": "Arm",
+   "slot": "scar",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/scar/arm.png",
+     "tint": "tone"
+    }
+   ]
+  },
+  {
+   "id": "arm_bands",
+   "name": "Arm bands",
+   "slot": "tattoo",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/tattoo/arm_bands.png",
+     "tint": "colour",
+     "slim": "exile_core:textures/entity/sleeper/tattoo/arm_bands_slim.png"
+    }
+   ]
+  },
+  {
+   "id": "wrist_bands",
+   "name": "Wrist bands",
+   "slot": "tattoo",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/tattoo/wrist_bands.png",
+     "tint": "colour",
+     "slim": "exile_core:textures/entity/sleeper/tattoo/wrist_bands_slim.png"
+    }
+   ]
+  },
+  {
+   "id": "leg_bands",
+   "name": "Leg bands",
+   "slot": "tattoo",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/tattoo/leg_bands.png",
+     "tint": "colour"
+    }
+   ]
+  },
+  {
+   "id": "sleeve",
+   "name": "Sleeve",
+   "slot": "tattoo",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/tattoo/sleeve.png",
+     "tint": "colour",
+     "slim": "exile_core:textures/entity/sleeper/tattoo/sleeve_slim.png"
+    }
+   ]
+  },
+  {
+   "id": "both_sleeves",
+   "name": "Both sleeves",
+   "slot": "tattoo",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/tattoo/both_sleeves.png",
+     "tint": "colour",
+     "slim": "exile_core:textures/entity/sleeper/tattoo/both_sleeves_slim.png"
+    }
+   ]
+  },
+  {
+   "id": "chest_sun",
+   "name": "Chest sun",
+   "slot": "tattoo",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/tattoo/chest_sun.png",
+     "tint": "colour"
+    }
+   ]
+  },
+  {
+   "id": "back_wings",
+   "name": "Back wings",
+   "slot": "tattoo",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/tattoo/back_wings.png",
+     "tint": "colour"
+    }
+   ]
+  },
+  {
+   "id": "serpent",
+   "name": "Serpent",
+   "slot": "tattoo",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/tattoo/serpent.png",
+     "tint": "colour"
+    }
+   ]
+  },
+  {
+   "id": "ribs",
+   "name": "Ribs",
+   "slot": "tattoo",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/tattoo/ribs.png",
+     "tint": "colour"
+    }
+   ]
+  },
+  {
+   "id": "knotwork",
+   "name": "Knotwork",
+   "slot": "tattoo",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/tattoo/knotwork.png",
+     "tint": "colour",
+     "slim": "exile_core:textures/entity/sleeper/tattoo/knotwork_slim.png"
+    }
+   ]
+  },
+  {
+   "id": "glyphs",
+   "name": "Glyphs",
+   "slot": "tattoo",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/tattoo/glyphs.png",
+     "tint": "colour",
+     "slim": "exile_core:textures/entity/sleeper/tattoo/glyphs_slim.png"
+    }
+   ]
+  },
+  {
+   "id": "warrior",
+   "name": "Warrior",
+   "slot": "tattoo",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/tattoo/warrior.png",
+     "tint": "colour",
+     "slim": "exile_core:textures/entity/sleeper/tattoo/warrior_slim.png"
+    }
+   ]
+  },
+  {
+   "id": "eye_band",
+   "name": "Eye band",
+   "slot": "paint",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/paint/eye_band.png",
+     "tint": "colour"
+    }
+   ]
+  },
+  {
+   "id": "brow_band",
+   "name": "Brow band",
+   "slot": "paint",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/paint/brow_band.png",
+     "tint": "colour"
+    }
+   ]
+  },
+  {
+   "id": "cheek_bars",
+   "name": "Cheek bars",
+   "slot": "paint",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/paint/cheek_bars.png",
+     "tint": "colour"
+    }
+   ]
+  },
+  {
+   "id": "chin_stripe",
+   "name": "Chin stripe",
+   "slot": "paint",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/paint/chin_stripe.png",
+     "tint": "colour"
+    }
+   ]
+  },
+  {
+   "id": "centre_line",
+   "name": "Centre line",
+   "slot": "paint",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/paint/centre_line.png",
+     "tint": "colour"
+    }
+   ]
+  },
+  {
+   "id": "half_face",
+   "name": "Half face",
+   "slot": "paint",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/paint/half_face.png",
+     "tint": "colour"
+    }
+   ]
+  },
+  {
+   "id": "lower_face",
+   "name": "Lower face",
+   "slot": "paint",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/paint/lower_face.png",
+     "tint": "colour"
+    }
+   ]
+  },
+  {
+   "id": "dots",
+   "name": "Dots",
+   "slot": "paint",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/paint/dots.png",
+     "tint": "colour"
+    }
+   ]
+  },
+  {
+   "id": "forehead_mark",
+   "name": "Forehead mark",
+   "slot": "paint",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/paint/forehead_mark.png",
+     "tint": "colour"
+    }
+   ]
+  },
+  {
+   "id": "thunderbolt",
+   "name": "Thunderbolt",
+   "slot": "paint",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/paint/thunderbolt.png",
+     "tint": "colour"
+    }
+   ]
+  },
+  {
+   "id": "handprint",
+   "name": "Handprint",
+   "slot": "paint",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/paint/handprint.png",
+     "tint": "colour"
+    }
+   ]
+  },
+  {
+   "id": "whorl",
+   "name": "Whorl",
+   "slot": "paint",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/paint/whorl.png",
+     "tint": "colour"
+    }
+   ]
+  },
+  {
+   "id": "skull",
+   "name": "Skull",
+   "slot": "paint",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/paint/skull.png",
+     "tint": "colour"
+    }
+   ]
+  },
+  {
+   "id": "freckles",
+   "name": "Freckles",
+   "slot": "hide",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hide/freckles.png",
+     "tint": "colour",
+     "slim": "exile_core:textures/entity/sleeper/hide/freckles_slim.png"
+    }
+   ]
+  },
+  {
+   "id": "moles",
+   "name": "Moles",
+   "slot": "hide",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hide/moles.png",
+     "tint": "colour"
+    }
+   ]
+  },
+  {
+   "id": "weathered",
+   "name": "Weathered",
+   "slot": "hide",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hide/weathered.png",
+     "tint": "colour",
+     "slim": "exile_core:textures/entity/sleeper/hide/weathered_slim.png"
+    }
+   ]
+  },
+  {
+   "id": "patches",
+   "name": "Patches",
+   "slot": "hide",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hide/patches.png",
+     "tint": "colour",
+     "slim": "exile_core:textures/entity/sleeper/hide/patches_slim.png"
+    }
+   ]
+  },
+  {
+   "id": "veins",
+   "name": "Veins",
+   "slot": "hide",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hide/veins.png",
+     "tint": "colour",
+     "slim": "exile_core:textures/entity/sleeper/hide/veins_slim.png"
+    }
+   ]
+  },
+  {
+   "id": "stitches",
+   "name": "Stitches",
+   "slot": "hide",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hide/stitches.png",
+     "tint": "colour"
+    }
+   ]
+  },
+  {
+   "id": "dapples",
+   "name": "Dapples",
+   "slot": "hide",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hide/dapples.png",
+     "tint": "colour",
+     "slim": "exile_core:textures/entity/sleeper/hide/dapples_slim.png"
+    }
+   ],
+   "species": [
+    "duskfolk",
+    "marshling",
+    "grimalkin",
+    "aurochs",
+    "mantlefolk",
+    "scentfolk",
+    "smokeborn",
+    "sporeling"
+   ]
+  },
+  {
+   "id": "spots",
+   "name": "Spots",
+   "slot": "hide",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hide/spots.png",
+     "tint": "colour",
+     "slim": "exile_core:textures/entity/sleeper/hide/spots_slim.png"
+    }
+   ],
+   "species": [
+    "grimalkin",
+    "marshling",
+    "mantlefolk",
+    "coilkin",
+    "tidekin",
+    "deep_one",
+    "scentfolk",
+    "kobold"
+   ]
+  },
+  {
+   "id": "stripes",
+   "name": "Stripes",
+   "slot": "hide",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hide/stripes.png",
+     "tint": "colour",
+     "slim": "exile_core:textures/entity/sleeper/hide/stripes_slim.png"
+    }
+   ],
+   "species": [
+    "grimalkin",
+    "scentfolk",
+    "coilkin",
+    "fellborn",
+    "tidekin",
+    "myrmid",
+    "umvuthana",
+    "kobold"
+   ]
+  },
+  {
+   "id": "mask",
+   "name": "Mask",
+   "slot": "hide",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hide/mask.png",
+     "tint": "colour"
+    }
+   ],
+   "species": [
+    "grimalkin",
+    "scentfolk",
+    "aerieborn",
+    "duskfolk",
+    "umvuthana",
+    "illager",
+    "possumkin",
+    "ringtail"
+   ]
+  },
+  {
+   "id": "blaze",
+   "name": "Blaze",
+   "slot": "hide",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hide/blaze.png",
+     "tint": "colour"
+    }
+   ],
+   "species": [
+    "aurochs",
+    "grimalkin",
+    "scentfolk",
+    "piglin",
+    "aerieborn"
+   ]
+  },
+  {
+   "id": "belly",
+   "name": "Belly",
+   "slot": "hide",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hide/belly.png",
+     "tint": "colour"
+    }
+   ],
+   "species": [
+    "drakekin",
+    "coilkin",
+    "kobold",
+    "marshling",
+    "deep_one",
+    "grimalkin",
+    "scentfolk",
+    "fenhulk",
+    "tidekin",
+    "floekin",
+    "gnawling"
+   ]
+  },
+  {
+   "id": "scales",
+   "name": "Scales",
+   "slot": "hide",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hide/scales.png",
+     "tint": "colour",
+     "slim": "exile_core:textures/entity/sleeper/hide/scales_slim.png"
+    }
+   ],
+   "species": [
+    "drakekin",
+    "coilkin",
+    "kobold",
+    "deep_one",
+    "tidekin",
+    "fellborn"
+   ]
+  },
+  {
+   "id": "diamonds",
+   "name": "Diamonds",
+   "slot": "hide",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hide/diamonds.png",
+     "tint": "colour",
+     "slim": "exile_core:textures/entity/sleeper/hide/diamonds_slim.png"
+    }
+   ],
+   "species": [
+    "coilkin",
+    "drakekin",
+    "kobold"
+   ]
+  },
+  {
+   "id": "plates",
+   "name": "Plates",
+   "slot": "hide",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hide/plates.png",
+     "tint": "colour",
+     "slim": "exile_core:textures/entity/sleeper/hide/plates_slim.png"
+    }
+   ],
+   "species": [
+    "myrmid",
+    "wrought",
+    "drakekin",
+    "graven",
+    "cinderborn",
+    "shellback"
+   ]
+  },
+  {
+   "id": "rivets",
+   "name": "Rivets",
+   "slot": "hide",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hide/rivets.png",
+     "tint": "colour"
+    }
+   ],
+   "species": [
+    "wrought"
+   ]
+  },
+  {
+   "id": "filigree",
+   "name": "Filigree",
+   "slot": "hide",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hide/filigree.png",
+     "tint": "colour",
+     "slim": "exile_core:textures/entity/sleeper/hide/filigree_slim.png"
+    }
+   ],
+   "species": [
+    "wrought",
+    "runehand",
+    "shardborn"
+   ]
+  },
+  {
+   "id": "cracks",
+   "name": "Cracks",
+   "slot": "hide",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hide/cracks.png",
+     "tint": "colour",
+     "slim": "exile_core:textures/entity/sleeper/hide/cracks_slim.png"
+    }
+   ],
+   "species": [
+    "cinderborn",
+    "graven",
+    "torfolk",
+    "wrought",
+    "shardborn",
+    "barrowkin"
+   ]
+  },
+  {
+   "id": "speckles",
+   "name": "Speckles",
+   "slot": "hide",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hide/speckles.png",
+     "tint": "colour",
+     "slim": "exile_core:textures/entity/sleeper/hide/speckles_slim.png"
+    }
+   ],
+   "species": [
+    "starborn",
+    "endling",
+    "duskfolk",
+    "deep_one",
+    "graven",
+    "myrmid",
+    "shardborn"
+   ]
+  },
+  {
+   "id": "constellation",
+   "name": "Constellation",
+   "slot": "hide",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hide/constellation.png",
+     "tint": "colour",
+     "slim": "exile_core:textures/entity/sleeper/hide/constellation_slim.png"
+    }
+   ],
+   "species": [
+    "starborn",
+    "endling"
+   ]
+  },
+  {
+   "id": "bands",
+   "name": "Bands",
+   "slot": "hide",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hide/bands.png",
+     "tint": "colour",
+     "slim": "exile_core:textures/entity/sleeper/hide/bands_slim.png"
+    }
+   ],
+   "species": [
+    "barrowkin",
+    "myrmid",
+    "gravewoken",
+    "coilkin"
+   ]
+  },
+  {
+   "id": "runes",
+   "name": "Runes",
+   "slot": "hide",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hide/runes.png",
+     "tint": "colour",
+     "slim": "exile_core:textures/entity/sleeper/hide/runes_slim.png"
+    }
+   ],
+   "species": [
+    "runehand",
+    "fellborn",
+    "starborn",
+    "graven",
+    "illager",
+    "wrought"
+   ]
+  },
+  {
+   "id": "feathers",
+   "name": "Feathers",
+   "slot": "hide",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hide/feathers.png",
+     "tint": "colour",
+     "slim": "exile_core:textures/entity/sleeper/hide/feathers_slim.png"
+    }
+   ],
+   "species": [
+    "aerieborn"
+   ]
+  },
+  {
+   "id": "tufts",
+   "name": "Tufts",
+   "slot": "hide",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hide/tufts.png",
+     "tint": "colour",
+     "slim": "exile_core:textures/entity/sleeper/hide/tufts_slim.png"
+    }
+   ],
+   "species": [
+    "mosskin",
+    "fenhulk",
+    "torfolk",
+    "graven",
+    "capran",
+    "ursan"
+   ]
+  },
+  {
+   "id": "gills",
+   "name": "Gills",
+   "slot": "hide",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hide/gills.png",
+     "tint": "colour"
+    }
+   ],
+   "species": [
+    "tidekin",
+    "deep_one",
+    "marshling",
+    "mantlefolk"
+   ]
+  },
+  {
+   "id": "facets",
+   "name": "Facets",
+   "slot": "hide",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hide/facets.png",
+     "tint": "colour",
+     "slim": "exile_core:textures/entity/sleeper/hide/facets_slim.png"
+    }
+   ],
+   "species": [
+    "shardborn"
+   ]
+  },
+  {
+   "id": "suckers",
+   "name": "Suckers",
+   "slot": "hide",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hide/suckers.png",
+     "tint": "colour",
+     "slim": "exile_core:textures/entity/sleeper/hide/suckers_slim.png"
+    }
+   ],
+   "species": [
+    "mantlefolk"
+   ]
+  },
+  {
+   "id": "bristles",
+   "name": "Bristles",
+   "slot": "hide",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hide/bristles.png",
+     "tint": "colour",
+     "slim": "exile_core:textures/entity/sleeper/hide/bristles_slim.png"
+    }
+   ],
+   "species": [
+    "piglin",
+    "aurochs",
+    "fenhulk",
+    "scentfolk"
+   ]
+  },
+  {
+   "id": "warts",
+   "name": "Warts",
+   "slot": "hide",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hide/warts.png",
+     "tint": "colour",
+     "slim": "exile_core:textures/entity/sleeper/hide/warts_slim.png"
+    }
+   ],
+   "species": [
+    "fenhulk",
+    "marshling",
+    "piglin",
+    "illager"
+   ]
+  },
+  {
+   "id": "wisps",
+   "name": "Wisps",
+   "slot": "hide",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hide/wisps.png",
+     "tint": "colour",
+     "slim": "exile_core:textures/entity/sleeper/hide/wisps_slim.png"
+    }
+   ],
+   "species": [
+    "smokeborn",
+    "endling",
+    "cinderborn"
+   ]
+  },
+  {
+   "id": "lichen",
+   "name": "Lichen",
+   "slot": "hide",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/hide/lichen.png",
+     "tint": "colour",
+     "slim": "exile_core:textures/entity/sleeper/hide/lichen_slim.png"
+    }
+   ],
+   "species": [
+    "mosskin",
+    "torfolk",
+    "graven",
+    "barrowkin",
+    "gravewoken"
+   ]
+  },
+  {
+   "id": "cat",
+   "name": "Cat",
+   "slot": "tail",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:tail/cat",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/tail/cat.png",
+      "tint": "colour"
+     }
+    ]
+   },
+   "species": [
+    "grimalkin"
+   ]
+  },
+  {
+   "id": "bushy",
+   "name": "Bushy",
+   "slot": "tail",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:tail/bushy",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/tail/bushy.png",
+      "tint": "colour"
+     }
+    ]
+   },
+   "species": [
+    "scentfolk",
+    "grimalkin",
+    "ringtail"
+   ]
+  },
+  {
+   "id": "lizard",
+   "name": "Lizard",
+   "slot": "tail",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:tail/lizard",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/tail/lizard.png",
+      "tint": "colour"
+     }
+    ]
+   },
+   "species": [
+    "drakekin",
+    "kobold",
+    "deep_one"
+   ]
+  },
+  {
+   "id": "serpent",
+   "name": "Serpent",
+   "slot": "tail",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:tail/serpent",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/tail/serpent.png",
+      "tint": "colour"
+     }
+    ]
+   },
+   "species": [
+    "coilkin",
+    "drakekin",
+    "gnawling",
+    "possumkin"
+   ]
+  },
+  {
+   "id": "cow",
+   "name": "Cow",
+   "slot": "tail",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:tail/cow",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/tail/cow.png",
+      "tint": "none"
+     },
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/tail/cow_colour.png",
+      "tint": "colour"
+     }
+    ]
+   },
+   "species": [
+    "aurochs"
+   ]
+  },
+  {
+   "id": "imp",
+   "name": "Imp",
+   "slot": "tail",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:tail/imp",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/tail/imp.png",
+      "tint": "colour"
+     }
+    ]
+   },
+   "species": [
+    "fellborn",
+    "kobold"
+   ]
+  },
+  {
+   "id": "pig",
+   "name": "Pig",
+   "slot": "tail",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:tail/pig",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/tail/pig.png",
+      "tint": "colour"
+     }
+    ]
+   },
+   "species": [
+    "piglin"
+   ]
+  },
+  {
+   "id": "fish",
+   "name": "Fish",
+   "slot": "tail",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:tail/fish",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/tail/fish.png",
+      "tint": "colour"
+     }
+    ]
+   },
+   "species": [
+    "tidekin",
+    "deep_one",
+    "mantlefolk"
+   ]
+  },
+  {
+   "id": "feathers",
+   "name": "Feathers",
+   "slot": "tail",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:tail/feathers",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/tail/feathers.png",
+      "tint": "colour"
+     }
+    ]
+   },
+   "species": [
+    "aerieborn",
+    "floekin"
+   ]
+  },
+  {
+   "id": "scorpion",
+   "name": "Scorpion",
+   "slot": "tail",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:tail/scorpion",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/tail/scorpion.png",
+      "tint": "colour"
+     }
+    ]
+   },
+   "species": [
+    "myrmid",
+    "cinderborn"
+   ]
+  },
+  {
+   "id": "coil",
+   "name": "Coil",
+   "slot": "tail",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:tail/coil",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/tail/coil.png",
+      "tint": "colour"
+     }
+    ]
+   },
+   "species": [
+    "coilkin"
+   ]
+  },
+  {
+   "id": "mantle",
+   "name": "Mantle",
+   "slot": "tail",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:tail/mantle",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/tail/mantle.png",
+      "tint": "colour"
+     }
+    ]
+   },
+   "species": [
+    "mantlefolk"
+   ]
+  },
+  {
+   "id": "wings",
+   "name": "Wings",
+   "slot": "back",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:back/wings",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/back/wings.png",
+      "tint": "colour"
+     }
+    ]
+   },
+   "species": [
+    "aerieborn",
+    "starborn"
+   ]
+  },
+  {
+   "id": "bat_wings",
+   "name": "Bat wings",
+   "slot": "back",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:back/bat_wings",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/back/bat_wings.png",
+      "tint": "none"
+     },
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/back/bat_wings_colour.png",
+      "tint": "colour"
+     }
+    ]
+   },
+   "species": [
+    "drakekin",
+    "fellborn",
+    "duskfolk"
+   ]
+  },
+  {
+   "id": "spines",
+   "name": "Spines",
+   "slot": "back",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:back/spines",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/back/spines.png",
+      "tint": "none"
+     }
+    ]
+   },
+   "species": [
+    "drakekin",
+    "kobold",
+    "deep_one",
+    "coilkin",
+    "piglin"
+   ]
+  },
+  {
+   "id": "fin",
+   "name": "Fin",
+   "slot": "back",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:back/fin",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/back/fin.png",
+      "tint": "colour"
+     }
+    ]
+   },
+   "species": [
+    "tidekin",
+    "deep_one",
+    "marshling",
+    "coilkin"
+   ]
+  },
+  {
+   "id": "mushrooms",
+   "name": "Mushrooms",
+   "slot": "back",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:back/mushrooms",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/back/mushrooms.png",
+      "tint": "none"
+     }
+    ]
+   },
+   "species": [
+    "mosskin",
+    "marshling",
+    "fenhulk",
+    "barrowkin",
+    "sporeling"
+   ]
+  },
+  {
+   "id": "moss",
+   "name": "Moss",
+   "slot": "back",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:back/moss",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/back/moss.png",
+      "tint": "none"
+     }
+    ]
+   },
+   "species": [
+    "mosskin",
+    "torfolk",
+    "graven",
+    "fenhulk",
+    "barrowkin"
+   ]
+  },
+  {
+   "id": "crystals",
+   "name": "Crystals",
+   "slot": "back",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:back/crystals",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/back/crystals.png",
+      "tint": "colour"
+     }
+    ]
+   },
+   "species": [
+    "shardborn",
+    "graven",
+    "cinderborn"
+   ]
+  },
+  {
+   "id": "boiler",
+   "name": "Boiler",
+   "slot": "back",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:back/boiler",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/back/boiler.png",
+      "tint": "none"
+     }
+    ]
+   },
+   "species": [
+    "wrought"
+   ]
+  },
+  {
+   "id": "wrappings",
+   "name": "Wrappings",
+   "slot": "back",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:back/wrappings",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/back/wrappings.png",
+      "tint": "none"
+     }
+    ]
+   },
+   "species": [
+    "barrowkin",
+    "gravewoken"
+   ]
+  },
+  {
+   "id": "shell",
+   "name": "Shell",
+   "slot": "back",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:back/shell",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/back/shell.png",
+      "tint": "colour"
+     }
+    ]
+   },
+   "species": [
+    "myrmid",
+    "marshling",
+    "tidekin",
+    "shellback"
+   ]
+  },
+  {
+   "id": "tentacles",
+   "name": "Tentacles",
+   "slot": "back",
+   "layers": [],
+   "shape": {
+    "id": "exile_core:back/tentacles",
+    "layers": [
+     {
+      "texture": "exile_core:textures/entity/sleeper/shape/back/tentacles.png",
+      "tint": "colour"
+     }
+    ]
+   },
+   "species": [
+    "mantlefolk",
+    "endling"
+   ]
+  },
+  {
+   "id": "left",
+   "name": "Left",
+   "slot": "odd_eye",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/odd_eye/left.png",
+     "tint": "colour"
+    }
+   ]
+  },
+  {
+   "id": "right",
+   "name": "Right",
+   "slot": "odd_eye",
+   "layers": [
+    {
+     "texture": "exile_core:textures/entity/sleeper/odd_eye/right.png",
+     "tint": "colour"
+    }
+   ]
+  },
+  {
+   "id": "slight",
+   "name": "Slight",
+   "slot": "physique",
+   "layers": [],
+   "build": {
+    "head": [
+     1,
+     1,
+     1
+    ],
+    "body": [
+     0.88,
+     1,
+     0.88
+    ],
+    "arms": [
+     0.82,
+     1,
+     0.82
+    ],
+    "legs": [
+     0.86,
+     1,
+     0.86
+    ]
+   }
+  },
+  {
+   "id": "wiry",
+   "name": "Wiry",
+   "slot": "physique",
+   "layers": [],
+   "build": {
+    "head": [
+     1,
+     1,
+     1
+    ],
+    "body": [
+     0.92,
+     1,
+     0.84
+    ],
+    "arms": [
+     0.8,
+     1.04,
+     0.8
+    ],
+    "legs": [
+     0.9,
+     1,
+     0.9
+    ]
+   }
+  },
+  {
+   "id": "lanky",
+   "name": "Lanky",
+   "slot": "physique",
+   "layers": [],
+   "build": {
+    "head": [
+     1,
+     1,
+     1
+    ],
+    "body": [
+     0.9,
+     0.94,
+     0.9
+    ],
+    "arms": [
+     0.84,
+     1.08,
+     0.84
+    ],
+    "legs": [
+     0.88,
+     1.06,
+     0.88
+    ]
+   }
+  },
+  {
+   "id": "long_legged",
+   "name": "Long legged",
+   "slot": "physique",
+   "layers": [],
+   "build": {
+    "head": [
+     1,
+     1,
+     1
+    ],
+    "body": [
+     1,
+     0.92,
+     1
+    ],
+    "arms": [
+     1,
+     1,
+     1
+    ],
+    "legs": [
+     0.96,
+     1.08,
+     0.96
+    ]
+   }
+  },
+  {
+   "id": "long_backed",
+   "name": "Long backed",
+   "slot": "physique",
+   "layers": [],
+   "build": {
+    "head": [
+     1,
+     1,
+     1
+    ],
+    "body": [
+     1.04,
+     1.08,
+     1.04
+    ],
+    "arms": [
+     1,
+     1,
+     1
+    ],
+    "legs": [
+     1.04,
+     0.92,
+     1.04
+    ]
+   }
+  },
+  {
+   "id": "athletic",
+   "name": "Athletic",
+   "slot": "physique",
+   "layers": [],
+   "build": {
+    "head": [
+     1,
+     1,
+     1
+    ],
+    "body": [
+     1.08,
+     1,
+     1.04
+    ],
+    "arms": [
+     1.08,
+     1,
+     1.08
+    ],
+    "legs": [
+     1.04,
+     1,
+     1.04
+    ]
+   }
+  },
+  {
+   "id": "stocky",
+   "name": "Stocky",
+   "slot": "physique",
+   "layers": [],
+   "build": {
+    "head": [
+     1,
+     1,
+     1
+    ],
+    "body": [
+     1.12,
+     1.05,
+     1.14
+    ],
+    "arms": [
+     1.1,
+     0.94,
+     1.1
+    ],
+    "legs": [
+     1.12,
+     0.95,
+     1.12
+    ]
+   }
+  },
+  {
+   "id": "burly",
+   "name": "Burly",
+   "slot": "physique",
+   "layers": [],
+   "build": {
+    "head": [
+     1,
+     1,
+     1
+    ],
+    "body": [
+     1.16,
+     1,
+     1.16
+    ],
+    "arms": [
+     1.22,
+     1,
+     1.22
+    ],
+    "legs": [
+     1.08,
+     1,
+     1.08
+    ]
+   }
+  },
+  {
+   "id": "heavy",
+   "name": "Heavy",
+   "slot": "physique",
+   "layers": [],
+   "build": {
+    "head": [
+     1,
+     1,
+     1
+    ],
+    "body": [
+     1.2,
+     1,
+     1.32
+    ],
+    "arms": [
+     1.14,
+     1,
+     1.14
+    ],
+    "legs": [
+     1.16,
+     1,
+     1.16
+    ]
+   }
+  },
+  {
+   "id": "big_headed",
+   "name": "Big headed",
+   "slot": "physique",
+   "layers": [],
+   "build": {
+    "head": [
+     1.12,
+     1.08,
+     1.12
+    ],
+    "body": [
+     1,
+     0.97,
+     1
+    ],
+    "arms": [
+     1,
+     1,
+     1
+    ],
+    "legs": [
+     1,
+     0.97,
+     1
+    ]
+   }
+  },
+  {
+   "id": "commoner_linen",
+   "name": "Linen",
+   "slot": "outfit",
+   "layers": [
+    {
+     "texture": "exile_commons:textures/entity/folk/outfit/commoner_linen.png",
+     "slim": "exile_commons:textures/entity/folk/outfit/commoner_linen_slim.png",
+     "tint": "none"
+    }
+   ]
+  },
+  {
+   "id": "commoner_tunic",
+   "name": "Tunic",
+   "slot": "outfit",
+   "layers": [
+    {
+     "texture": "exile_commons:textures/entity/folk/outfit/commoner_tunic.png",
+     "slim": "exile_commons:textures/entity/folk/outfit/commoner_tunic_slim.png",
+     "tint": "none"
+    }
+   ]
+  },
+  {
+   "id": "commoner_jerkin",
+   "name": "Jerkin",
+   "slot": "outfit",
+   "layers": [
+    {
+     "texture": "exile_commons:textures/entity/folk/outfit/commoner_jerkin.png",
+     "slim": "exile_commons:textures/entity/folk/outfit/commoner_jerkin_slim.png",
+     "tint": "none"
+    }
+   ]
+  },
+  {
+   "id": "commoner_smock",
+   "name": "Smock",
+   "slot": "outfit",
+   "layers": [
+    {
+     "texture": "exile_commons:textures/entity/folk/outfit/commoner_smock.png",
+     "slim": "exile_commons:textures/entity/folk/outfit/commoner_smock_slim.png",
+     "tint": "none"
+    }
+   ]
+  },
+  {
+   "id": "commoner_dress",
+   "name": "Dress",
+   "slot": "outfit",
+   "layers": [
+    {
+     "texture": "exile_commons:textures/entity/folk/outfit/commoner_dress.png",
+     "slim": "exile_commons:textures/entity/folk/outfit/commoner_dress_slim.png",
+     "tint": "none"
+    }
+   ]
+  },
+  {
+   "id": "commoner_kirtle",
+   "name": "Kirtle",
+   "slot": "outfit",
+   "layers": [
+    {
+     "texture": "exile_commons:textures/entity/folk/outfit/commoner_kirtle.png",
+     "slim": "exile_commons:textures/entity/folk/outfit/commoner_kirtle_slim.png",
+     "tint": "none"
+    }
+   ]
+  },
+  {
+   "id": "armorer",
+   "name": "Armorer",
+   "slot": "outfit",
+   "layers": [
+    {
+     "texture": "exile_commons:textures/entity/folk/outfit/armorer.png",
+     "slim": "exile_commons:textures/entity/folk/outfit/armorer_slim.png",
+     "tint": "none"
+    }
+   ]
+  },
+  {
+   "id": "brewer",
+   "name": "Brewer",
+   "slot": "outfit",
+   "layers": [
+    {
+     "texture": "exile_commons:textures/entity/folk/outfit/brewer.png",
+     "slim": "exile_commons:textures/entity/folk/outfit/brewer_slim.png",
+     "tint": "none"
+    }
+   ]
+  },
+  {
+   "id": "builder",
+   "name": "Builder",
+   "slot": "outfit",
+   "layers": [
+    {
+     "texture": "exile_commons:textures/entity/folk/outfit/builder.png",
+     "slim": "exile_commons:textures/entity/folk/outfit/builder_slim.png",
+     "tint": "none"
+    }
+   ]
+  },
+  {
+   "id": "butcher",
+   "name": "Butcher",
+   "slot": "outfit",
+   "layers": [
+    {
+     "texture": "exile_commons:textures/entity/folk/outfit/butcher.png",
+     "slim": "exile_commons:textures/entity/folk/outfit/butcher_slim.png",
+     "tint": "none"
+    }
+   ]
+  },
+  {
+   "id": "cartographer",
+   "name": "Cartographer",
+   "slot": "outfit",
+   "layers": [
+    {
+     "texture": "exile_commons:textures/entity/folk/outfit/cartographer.png",
+     "slim": "exile_commons:textures/entity/folk/outfit/cartographer_slim.png",
+     "tint": "none"
+    }
+   ]
+  },
+  {
+   "id": "cleric",
+   "name": "Cleric",
+   "slot": "outfit",
+   "layers": [
+    {
+     "texture": "exile_commons:textures/entity/folk/outfit/cleric.png",
+     "slim": "exile_commons:textures/entity/folk/outfit/cleric_slim.png",
+     "tint": "none"
+    }
+   ]
+  },
+  {
+   "id": "cook",
+   "name": "Cook",
+   "slot": "outfit",
+   "layers": [
+    {
+     "texture": "exile_commons:textures/entity/folk/outfit/cook.png",
+     "slim": "exile_commons:textures/entity/folk/outfit/cook_slim.png",
+     "tint": "none"
+    }
+   ]
+  },
+  {
+   "id": "dyer",
+   "name": "Dyer",
+   "slot": "outfit",
+   "layers": [
+    {
+     "texture": "exile_commons:textures/entity/folk/outfit/dyer.png",
+     "slim": "exile_commons:textures/entity/folk/outfit/dyer_slim.png",
+     "tint": "none"
+    }
+   ]
+  },
+  {
+   "id": "farmer",
+   "name": "Farmer",
+   "slot": "outfit",
+   "layers": [
+    {
+     "texture": "exile_commons:textures/entity/folk/outfit/farmer.png",
+     "slim": "exile_commons:textures/entity/folk/outfit/farmer_slim.png",
+     "tint": "none"
+    }
+   ]
+  },
+  {
+   "id": "fisher",
+   "name": "Fisher",
+   "slot": "outfit",
+   "layers": [
+    {
+     "texture": "exile_commons:textures/entity/folk/outfit/fisher.png",
+     "slim": "exile_commons:textures/entity/folk/outfit/fisher_slim.png",
+     "tint": "none"
+    }
+   ]
+  },
+  {
+   "id": "fletcher",
+   "name": "Fletcher",
+   "slot": "outfit",
+   "layers": [
+    {
+     "texture": "exile_commons:textures/entity/folk/outfit/fletcher.png",
+     "slim": "exile_commons:textures/entity/folk/outfit/fletcher_slim.png",
+     "tint": "none"
+    }
+   ]
+  },
+  {
+   "id": "gardener",
+   "name": "Gardener",
+   "slot": "outfit",
+   "layers": [
+    {
+     "texture": "exile_commons:textures/entity/folk/outfit/gardener.png",
+     "slim": "exile_commons:textures/entity/folk/outfit/gardener_slim.png",
+     "tint": "none"
+    }
+   ]
+  },
+  {
+   "id": "glassblower",
+   "name": "Glassblower",
+   "slot": "outfit",
+   "layers": [
+    {
+     "texture": "exile_commons:textures/entity/folk/outfit/glassblower.png",
+     "slim": "exile_commons:textures/entity/folk/outfit/glassblower_slim.png",
+     "tint": "none"
+    }
+   ]
+  },
+  {
+   "id": "herder",
+   "name": "Herder",
+   "slot": "outfit",
+   "layers": [
+    {
+     "texture": "exile_commons:textures/entity/folk/outfit/herder.png",
+     "slim": "exile_commons:textures/entity/folk/outfit/herder_slim.png",
+     "tint": "none"
+    }
+   ]
+  },
+  {
+   "id": "hunter",
+   "name": "Hunter",
+   "slot": "outfit",
+   "layers": [
+    {
+     "texture": "exile_commons:textures/entity/folk/outfit/hunter.png",
+     "slim": "exile_commons:textures/entity/folk/outfit/hunter_slim.png",
+     "tint": "none"
+    }
+   ]
+  },
+  {
+   "id": "mason",
+   "name": "Mason",
+   "slot": "outfit",
+   "layers": [
+    {
+     "texture": "exile_commons:textures/entity/folk/outfit/mason.png",
+     "slim": "exile_commons:textures/entity/folk/outfit/mason_slim.png",
+     "tint": "none"
+    }
+   ]
+  },
+  {
+   "id": "mechanic",
+   "name": "Mechanic",
+   "slot": "outfit",
+   "layers": [
+    {
+     "texture": "exile_commons:textures/entity/folk/outfit/mechanic.png",
+     "slim": "exile_commons:textures/entity/folk/outfit/mechanic_slim.png",
+     "tint": "none"
+    }
+   ]
+  },
+  {
+   "id": "miner",
+   "name": "Miner",
+   "slot": "outfit",
+   "layers": [
+    {
+     "texture": "exile_commons:textures/entity/folk/outfit/miner.png",
+     "slim": "exile_commons:textures/entity/folk/outfit/miner_slim.png",
+     "tint": "none"
+    }
+   ]
+  },
+  {
+   "id": "salter",
+   "name": "Salter",
+   "slot": "outfit",
+   "layers": [
+    {
+     "texture": "exile_commons:textures/entity/folk/outfit/salter.png",
+     "slim": "exile_commons:textures/entity/folk/outfit/salter_slim.png",
+     "tint": "none"
+    }
+   ]
+  },
+  {
+   "id": "scribe",
+   "name": "Scribe",
+   "slot": "outfit",
+   "layers": [
+    {
+     "texture": "exile_commons:textures/entity/folk/outfit/scribe.png",
+     "slim": "exile_commons:textures/entity/folk/outfit/scribe_slim.png",
+     "tint": "none"
+    }
+   ]
+  },
+  {
+   "id": "shepherd",
+   "name": "Shepherd",
+   "slot": "outfit",
+   "layers": [
+    {
+     "texture": "exile_commons:textures/entity/folk/outfit/shepherd.png",
+     "slim": "exile_commons:textures/entity/folk/outfit/shepherd_slim.png",
+     "tint": "none"
+    }
+   ]
+  },
+  {
+   "id": "smith",
+   "name": "Smith",
+   "slot": "outfit",
+   "layers": [
+    {
+     "texture": "exile_commons:textures/entity/folk/outfit/smith.png",
+     "slim": "exile_commons:textures/entity/folk/outfit/smith_slim.png",
+     "tint": "none"
+    }
+   ]
+  },
+  {
+   "id": "tailor",
+   "name": "Tailor",
+   "slot": "outfit",
+   "layers": [
+    {
+     "texture": "exile_commons:textures/entity/folk/outfit/tailor.png",
+     "slim": "exile_commons:textures/entity/folk/outfit/tailor_slim.png",
+     "tint": "none"
+    }
+   ]
+  },
+  {
+   "id": "toolsmith",
+   "name": "Toolsmith",
+   "slot": "outfit",
+   "layers": [
+    {
+     "texture": "exile_commons:textures/entity/folk/outfit/toolsmith.png",
+     "slim": "exile_commons:textures/entity/folk/outfit/toolsmith_slim.png",
+     "tint": "none"
+    }
+   ]
+  },
+  {
+   "id": "weaponsmith",
+   "name": "Weaponsmith",
+   "slot": "outfit",
+   "layers": [
+    {
+     "texture": "exile_commons:textures/entity/folk/outfit/weaponsmith.png",
+     "slim": "exile_commons:textures/entity/folk/outfit/weaponsmith_slim.png",
+     "tint": "none"
+    }
+   ]
+  },
+  {
+   "id": "woodcutter",
+   "name": "Woodcutter",
+   "slot": "outfit",
+   "layers": [
+    {
+     "texture": "exile_commons:textures/entity/folk/outfit/woodcutter.png",
+     "slim": "exile_commons:textures/entity/folk/outfit/woodcutter_slim.png",
+     "tint": "none"
+    }
+   ]
+  }
+ ],
+ "forms": [
+  {
+   "species": "smallfolk",
+   "build": {
+    "head": [
+     1.3,
+     1.3,
+     1.3
+    ],
+    "body": [
+     1,
+     0.92,
+     1
+    ],
+    "arms": [
+     0.95,
+     0.9,
+     0.95
+    ],
+    "legs": [
+     1,
+     0.83,
+     1
+    ]
+   },
+   "features": {},
+   "bare": []
+  },
+  {
+   "species": "wrought",
+   "build": {
+    "head": [
+     0.95,
+     0.95,
+     0.95
+    ],
+    "body": [
+     1.15,
+     1.05,
+     1.2
+    ],
+    "arms": [
+     1.15,
+     1,
+     1.15
+    ],
+    "legs": [
+     1.1,
+     0.96,
+     1.1
+    ]
+   },
+   "features": {
+    "face": "grille",
+    "back": "boiler",
+    "hide": "rivets"
+   },
+   "bare": [
+    "hair",
+    "beard"
+   ]
+  },
+  {
+   "species": "mosskin",
+   "build": {
+    "head": [
+     1.05,
+     1.05,
+     1.05
+    ],
+    "body": [
+     1.05,
+     1.02,
+     1.15
+    ],
+    "arms": [
+     0.9,
+     1.08,
+     0.9
+    ],
+    "legs": [
+     0.95,
+     0.97,
+     0.95
+    ]
+   },
+   "features": {
+    "horns": "sprouts",
+    "back": "moss",
+    "hide": "lichen"
+   },
+   "bare": []
+  },
+  {
+   "species": "tidekin",
+   "build": {
+    "head": [
+     0.95,
+     1,
+     1
+    ],
+    "body": [
+     0.95,
+     1,
+     0.9
+    ],
+    "arms": [
+     0.9,
+     1.05,
+     0.9
+    ],
+    "legs": [
+     0.95,
+     1,
+     0.95
+    ]
+   },
+   "features": {
+    "ears": "fin",
+    "hide": "gills",
+    "back": "fin"
+   },
+   "bare": []
+  },
+  {
+   "species": "starborn",
+   "build": {
+    "head": [
+     0.9,
+     1.02,
+     0.9
+    ],
+    "body": [
+     0.85,
+     0.98,
+     0.8
+    ],
+    "arms": [
+     0.8,
+     1.12,
+     0.8
+    ],
+    "legs": [
+     0.8,
+     1.02,
+     0.8
+    ]
+   },
+   "features": {
+    "ears": "long",
+    "hide": "constellation"
+   },
+   "bare": []
+  },
+  {
+   "species": "duskfolk",
+   "build": {
+    "head": [
+     1.08,
+     1.08,
+     1.08
+    ],
+    "body": [
+     0.9,
+     0.97,
+     0.9
+    ],
+    "arms": [
+     0.85,
+     1.05,
+     0.85
+    ],
+    "legs": [
+     0.85,
+     0.96,
+     0.85
+    ]
+   },
+   "features": {
+    "ears": "bat",
+    "hide": "dapples"
+   },
+   "bare": []
+  },
+  {
+   "species": "cinderborn",
+   "build": {
+    "head": [
+     0.95,
+     0.95,
+     0.95
+    ],
+    "body": [
+     1.1,
+     1,
+     1.1
+    ],
+    "arms": [
+     1.1,
+     1.05,
+     1.1
+    ],
+    "legs": [
+     0.95,
+     1,
+     0.95
+    ]
+   },
+   "features": {
+    "horns": "embers",
+    "hide": "cracks"
+   },
+   "bare": []
+  },
+  {
+   "species": "graven",
+   "build": {
+    "head": [
+     0.9,
+     0.9,
+     0.9
+    ],
+    "body": [
+     1.25,
+     1.08,
+     1.2
+    ],
+    "arms": [
+     1.3,
+     1.1,
+     1.3
+    ],
+    "legs": [
+     1.2,
+     0.92,
+     1.2
+    ]
+   },
+   "features": {
+    "hide": "plates",
+    "back": "moss"
+   },
+   "bare": [
+    "hair",
+    "beard"
+   ]
+  },
+  {
+   "species": "shardborn",
+   "build": {
+    "head": [
+     0.9,
+     1.05,
+     0.9
+    ],
+    "body": [
+     0.9,
+     1,
+     0.85
+    ],
+    "arms": [
+     0.85,
+     1.1,
+     0.85
+    ],
+    "legs": [
+     0.85,
+     0.97,
+     0.85
+    ]
+   },
+   "features": {
+    "horns": "crystal",
+    "hide": "facets",
+    "back": "crystals"
+   },
+   "bare": [
+    "hair",
+    "beard"
+   ]
+  },
+  {
+   "species": "deep_one",
+   "build": {
+    "head": [
+     1.2,
+     1.1,
+     1.2
+    ],
+    "body": [
+     1.15,
+     1.1,
+     1.2
+    ],
+    "arms": [
+     1.1,
+     1.15,
+     1.1
+    ],
+    "legs": [
+     1.05,
+     0.9,
+     1.05
+    ]
+   },
+   "features": {
+    "ears": "fin",
+    "face": "tendrils",
+    "hide": "scales",
+    "back": "spines"
+   },
+   "bare": [
+    "hair",
+    "beard"
+   ]
+  },
+  {
+   "species": "kobold",
+   "build": {
+    "head": [
+     1.15,
+     1.1,
+     1.15
+    ],
+    "body": [
+     0.85,
+     1,
+     0.85
+    ],
+    "arms": [
+     0.8,
+     1.05,
+     0.8
+    ],
+    "legs": [
+     0.85,
+     0.93,
+     0.9
+    ]
+   },
+   "features": {
+    "horns": "stubs",
+    "face": "long_muzzle",
+    "hide": "belly",
+    "tail": "lizard"
+   },
+   "bare": [
+    "hair",
+    "beard"
+   ]
+  },
+  {
+   "species": "umvuthana",
+   "build": {
+    "head": [
+     1.25,
+     1.25,
+     1.25
+    ],
+    "body": [
+     0.9,
+     0.9,
+     0.9
+    ],
+    "arms": [
+     0.8,
+     1,
+     0.8
+    ],
+    "legs": [
+     0.8,
+     0.9,
+     0.8
+    ]
+   },
+   "features": {
+    "ears": "tufted",
+    "hide": "mask"
+   },
+   "bare": []
+  },
+  {
+   "species": "piglin",
+   "build": {
+    "head": [
+     1.15,
+     1.05,
+     1.1
+    ],
+    "body": [
+     1.15,
+     1,
+     1.2
+    ],
+    "arms": [
+     1.1,
+     1,
+     1.1
+    ],
+    "legs": [
+     1.05,
+     0.95,
+     1.05
+    ]
+   },
+   "features": {
+    "ears": "pig",
+    "face": "snout",
+    "tail": "pig"
+   },
+   "bare": [
+    "hair",
+    "beard"
+   ]
+  },
+  {
+   "species": "endling",
+   "build": {
+    "head": [
+     0.9,
+     0.9,
+     0.9
+    ],
+    "body": [
+     0.75,
+     0.95,
+     0.75
+    ],
+    "arms": [
+     0.65,
+     1.35,
+     0.65
+    ],
+    "legs": [
+     0.65,
+     1.1,
+     0.65
+    ]
+   },
+   "features": {
+    "face": "many_eyes",
+    "hide": "wisps",
+    "horns": "curved"
+   },
+   "bare": [
+    "hair",
+    "beard"
+   ]
+  },
+  {
+   "species": "illager",
+   "build": {
+    "head": [
+     1,
+     1.12,
+     1
+    ],
+    "body": [
+     1,
+     0.98,
+     1
+    ],
+    "arms": [
+     1,
+     1,
+     1
+    ],
+    "legs": [
+     1,
+     0.95,
+     1
+    ]
+   },
+   "features": {
+    "face": "long_nose"
+   },
+   "bare": []
+  },
+  {
+   "species": "grimalkin",
+   "build": {
+    "head": [
+     1.05,
+     1.05,
+     1.05
+    ],
+    "body": [
+     0.88,
+     0.98,
+     0.85
+    ],
+    "arms": [
+     0.82,
+     1,
+     0.82
+    ],
+    "legs": [
+     0.85,
+     1,
+     0.85
+    ]
+   },
+   "features": {
+    "ears": "cat",
+    "face": "whiskers",
+    "tail": "cat",
+    "hide": "stripes"
+   },
+   "bare": []
+  },
+  {
+   "species": "aerieborn",
+   "build": {
+    "head": [
+     0.98,
+     0.98,
+     0.98
+    ],
+    "body": [
+     1.05,
+     1,
+     1.15
+    ],
+    "arms": [
+     0.85,
+     1.05,
+     0.85
+    ],
+    "legs": [
+     0.75,
+     0.98,
+     0.75
+    ]
+   },
+   "features": {
+    "ears": "tufted",
+    "face": "beak",
+    "hide": "feathers",
+    "tail": "feathers",
+    "back": "wings"
+   },
+   "bare": [
+    "hair",
+    "beard"
+   ]
+  },
+  {
+   "species": "marshling",
+   "build": {
+    "head": [
+     1.25,
+     0.95,
+     1.15
+    ],
+    "body": [
+     1.1,
+     0.9,
+     1.15
+    ],
+    "arms": [
+     0.8,
+     1.1,
+     0.8
+    ],
+    "legs": [
+     0.9,
+     1.08,
+     0.9
+    ]
+   },
+   "features": {
+    "face": "gape",
+    "hide": "spots"
+   },
+   "bare": [
+    "hair",
+    "beard"
+   ]
+  },
+  {
+   "species": "aurochs",
+   "build": {
+    "head": [
+     1.15,
+     1.1,
+     1.15
+    ],
+    "body": [
+     1.3,
+     1.05,
+     1.2
+    ],
+    "arms": [
+     1.25,
+     1.05,
+     1.2
+    ],
+    "legs": [
+     1.05,
+     0.88,
+     1.05
+    ]
+   },
+   "features": {
+    "horns": "bull",
+    "ears": "cow",
+    "face": "snout",
+    "tail": "cow"
+   },
+   "bare": []
+  },
+  {
+   "species": "coilkin",
+   "build": {
+    "head": [
+     0.9,
+     0.95,
+     1.05
+    ],
+    "body": [
+     0.9,
+     1.15,
+     0.85
+    ],
+    "arms": [
+     0.8,
+     1.1,
+     0.8
+    ],
+    "legs": [
+     0.9,
+     0.87,
+     1
+    ]
+   },
+   "features": {
+    "face": "muzzle",
+    "hide": "diamonds",
+    "tail": "coil"
+   },
+   "bare": [
+    "hair",
+    "beard"
+   ]
+  },
+  {
+   "species": "drakekin",
+   "build": {
+    "head": [
+     1.05,
+     1,
+     1.15
+    ],
+    "body": [
+     1.15,
+     1,
+     1.15
+    ],
+    "arms": [
+     1.1,
+     1.05,
+     1.1
+    ],
+    "legs": [
+     1.1,
+     0.95,
+     1.1
+    ]
+   },
+   "features": {
+    "horns": "swept",
+    "face": "long_muzzle",
+    "hide": "plates",
+    "tail": "lizard",
+    "back": "spines"
+   },
+   "bare": [
+    "hair",
+    "beard"
+   ]
+  },
+  {
+   "species": "mantlefolk",
+   "build": {
+    "head": [
+     1.25,
+     1.3,
+     1.3
+    ],
+    "body": [
+     0.95,
+     0.9,
+     0.9
+    ],
+    "arms": [
+     0.8,
+     1.15,
+     0.8
+    ],
+    "legs": [
+     0.9,
+     0.9,
+     0.9
+    ]
+   },
+   "features": {
+    "face": "tendrils",
+    "hide": "suckers",
+    "back": "tentacles",
+    "tail": "mantle"
+   },
+   "bare": [
+    "hair",
+    "beard"
+   ]
+  },
+  {
+   "species": "myrmid",
+   "build": {
+    "head": [
+     1.1,
+     1.05,
+     1.1
+    ],
+    "body": [
+     0.8,
+     0.95,
+     0.8
+    ],
+    "arms": [
+     0.7,
+     1.15,
+     0.7
+    ],
+    "legs": [
+     0.7,
+     1.03,
+     0.7
+    ]
+   },
+   "features": {
+    "horns": "antennae",
+    "face": "mandibles",
+    "hide": "bands",
+    "back": "shell"
+   },
+   "bare": [
+    "hair",
+    "beard"
+   ]
+  },
+  {
+   "species": "barrowkin",
+   "build": {
+    "head": [
+     1,
+     1,
+     1
+    ],
+    "body": [
+     0.85,
+     1,
+     0.75
+    ],
+    "arms": [
+     0.7,
+     1.05,
+     0.7
+    ],
+    "legs": [
+     0.75,
+     1,
+     0.75
+    ]
+   },
+   "features": {
+    "hide": "bands",
+    "back": "wrappings"
+   },
+   "bare": [
+    "hair",
+    "beard"
+   ]
+  },
+  {
+   "species": "gravewoken",
+   "build": {
+    "head": [
+     1,
+     1,
+     1
+    ],
+    "body": [
+     0.92,
+     0.98,
+     0.85
+    ],
+    "arms": [
+     0.8,
+     1.2,
+     0.8
+    ],
+    "legs": [
+     0.85,
+     1,
+     0.85
+    ]
+   },
+   "features": {
+    "ears": "bat",
+    "face": "fangs"
+   },
+   "bare": []
+  },
+  {
+   "species": "smokeborn",
+   "build": {
+    "head": [
+     0.98,
+     0.98,
+     0.98
+    ],
+    "body": [
+     0.95,
+     1.02,
+     0.9
+    ],
+    "arms": [
+     0.85,
+     1.1,
+     0.85
+    ],
+    "legs": [
+     0.7,
+     0.98,
+     0.7
+    ]
+   },
+   "features": {
+    "horns": "embers",
+    "hide": "wisps"
+   },
+   "bare": []
+  },
+  {
+   "species": "fellborn",
+   "build": {
+    "head": [
+     1,
+     1,
+     1
+    ],
+    "body": [
+     1.08,
+     1,
+     1.05
+    ],
+    "arms": [
+     1.05,
+     1.1,
+     1.05
+    ],
+    "legs": [
+     1,
+     1,
+     1
+    ]
+   },
+   "features": {
+    "horns": "curved",
+    "hide": "runes",
+    "tail": "imp"
+   },
+   "bare": []
+  },
+  {
+   "species": "fenhulk",
+   "build": {
+    "head": [
+     0.9,
+     0.9,
+     0.9
+    ],
+    "body": [
+     1.35,
+     1.1,
+     1.2
+    ],
+    "arms": [
+     1.3,
+     1.25,
+     1.25
+    ],
+    "legs": [
+     1.15,
+     0.88,
+     1.15
+    ]
+   },
+   "features": {
+    "ears": "floppy",
+    "face": "tusks",
+    "hide": "warts",
+    "back": "mushrooms"
+   },
+   "bare": []
+  },
+  {
+   "species": "torfolk",
+   "build": {
+    "head": [
+     0.82,
+     0.82,
+     0.82
+    ],
+    "body": [
+     1.2,
+     1.1,
+     1.15
+    ],
+    "arms": [
+     1.2,
+     1.1,
+     1.2
+    ],
+    "legs": [
+     1.15,
+     1,
+     1.15
+    ]
+   },
+   "features": {
+    "horns": "antlers",
+    "hide": "tufts"
+   },
+   "bare": []
+  },
+  {
+   "species": "scentfolk",
+   "build": {
+    "head": [
+     1,
+     1,
+     1.1
+    ],
+    "body": [
+     1,
+     1,
+     1.1
+    ],
+    "arms": [
+     0.9,
+     1.05,
+     0.9
+    ],
+    "legs": [
+     0.92,
+     0.97,
+     1
+    ]
+   },
+   "features": {
+    "ears": "jackal",
+    "face": "long_muzzle",
+    "tail": "bushy"
+   },
+   "bare": [
+    "hair",
+    "beard"
+   ]
+  },
+  {
+   "species": "runehand",
+   "build": {
+    "head": [
+     1.2,
+     1.2,
+     1.2
+    ],
+    "body": [
+     1.25,
+     0.98,
+     1.2
+    ],
+    "arms": [
+     1.25,
+     0.98,
+     1.25
+    ],
+    "legs": [
+     1.2,
+     0.86,
+     1.2
+    ]
+   },
+   "features": {
+    "hide": "runes"
+   },
+   "bare": []
+  },
+  {
+   "species": "shellback",
+   "build": {
+    "head": [
+     1.05,
+     1,
+     1.05
+    ],
+    "body": [
+     1.25,
+     0.95,
+     1.3
+    ],
+    "arms": [
+     1.05,
+     1,
+     1.05
+    ],
+    "legs": [
+     1.1,
+     0.95,
+     1.1
+    ]
+   },
+   "features": {
+    "face": "beak",
+    "hide": "plates",
+    "back": "shell"
+   },
+   "bare": [
+    "hair",
+    "beard"
+   ]
+  },
+  {
+   "species": "sporeling",
+   "build": {
+    "head": [
+     1.2,
+     1.05,
+     1.2
+    ],
+    "body": [
+     0.9,
+     1,
+     0.85
+    ],
+    "arms": [
+     0.8,
+     1.05,
+     0.8
+    ],
+    "legs": [
+     0.85,
+     1,
+     0.85
+    ]
+   },
+   "features": {
+    "face": "gape",
+    "hide": "dapples",
+    "back": "mushrooms"
+   },
+   "bare": [
+    "hair",
+    "beard"
+   ]
+  },
+  {
+   "species": "floekin",
+   "build": {
+    "head": [
+     1.05,
+     1,
+     1.05
+    ],
+    "body": [
+     1.2,
+     1,
+     1.15
+    ],
+    "arms": [
+     0.8,
+     1,
+     0.8
+    ],
+    "legs": [
+     0.85,
+     0.9,
+     0.9
+    ]
+   },
+   "features": {
+    "face": "beak",
+    "hide": "belly",
+    "tail": "feathers"
+   },
+   "bare": [
+    "hair",
+    "beard"
+   ]
+  },
+  {
+   "species": "capran",
+   "build": {
+    "head": [
+     1,
+     1.05,
+     1.1
+    ],
+    "body": [
+     1,
+     1,
+     1
+    ],
+    "arms": [
+     0.9,
+     1.05,
+     0.9
+    ],
+    "legs": [
+     0.9,
+     1,
+     0.9
+    ]
+   },
+   "features": {
+    "ears": "floppy",
+    "horns": "ram",
+    "face": "muzzle",
+    "hide": "tufts"
+   },
+   "bare": []
+  },
+  {
+   "species": "ursan",
+   "build": {
+    "head": [
+     1.15,
+     1.05,
+     1.15
+    ],
+    "body": [
+     1.3,
+     1.05,
+     1.2
+    ],
+    "arms": [
+     1.25,
+     1.05,
+     1.2
+    ],
+    "legs": [
+     1.15,
+     0.9,
+     1.15
+    ]
+   },
+   "features": {
+    "ears": "round",
+    "face": "snout",
+    "hide": "tufts"
+   },
+   "bare": []
+  },
+  {
+   "species": "gnawling",
+   "build": {
+    "head": [
+     1.05,
+     1,
+     1.1
+    ],
+    "body": [
+     0.85,
+     1,
+     0.85
+    ],
+    "arms": [
+     0.8,
+     1.05,
+     0.8
+    ],
+    "legs": [
+     0.8,
+     1,
+     0.8
+    ]
+   },
+   "features": {
+    "ears": "round",
+    "face": "long_muzzle",
+    "tail": "serpent",
+    "hide": "belly"
+   },
+   "bare": []
+  },
+  {
+   "species": "possumkin",
+   "build": {
+    "head": [
+     1.05,
+     1,
+     1.1
+    ],
+    "body": [
+     0.9,
+     1,
+     0.9
+    ],
+    "arms": [
+     0.85,
+     1,
+     0.85
+    ],
+    "legs": [
+     0.85,
+     0.97,
+     0.85
+    ]
+   },
+   "features": {
+    "ears": "round",
+    "face": "long_muzzle",
+    "tail": "serpent",
+    "hide": "mask"
+   },
+   "bare": []
+  },
+  {
+   "species": "ringtail",
+   "build": {
+    "head": [
+     1.08,
+     1,
+     1.08
+    ],
+    "body": [
+     0.9,
+     1,
+     0.9
+    ],
+    "arms": [
+     0.85,
+     1,
+     0.85
+    ],
+    "legs": [
+     0.85,
+     0.97,
+     0.85
+    ]
+   },
+   "features": {
+    "ears": "round",
+    "face": "muzzle",
+    "tail": "bushy",
+    "hide": "mask"
+   },
+   "bare": []
+  }
+ ]
 }

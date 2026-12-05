@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.cybersicilian.exile.rules.look.LookKit;
 import com.cybersicilian.exile.rules.names.Peoples;
 import com.cybersicilian.exile_commons.look.Looks;
 import com.cybersicilian.exile_commons.room.RoomType;
@@ -13,77 +14,212 @@ import com.cybersicilian.exile_commons.town.Duties;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile_commons.town.TownNames;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import java.io.InputStreamReader;
-import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 import java.util.Random;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
+import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 
-/** Townsfolk looks (the generated table), the day plan, the watch, and the names of towns founded from villages. */
+/** Townsfolk looks (the generated tables), the day plan, the watch, and the names of towns founded from villages. */
 class LooksTest {
-    private static Looks table() throws Exception {
-        try (var in = LooksTest.class.getResourceAsStream("/assets/exile_commons/exile_looks/townsfolk.json")) {
-            return Looks.parse(JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject());
+    private static final String LOOKS = "exile_looks", KIT = "exile_appearance";
+    private static final Path MODS = Path.of("..");
+
+    /** Every table of a kind in our mods, as the game finds them. */
+    private static List<JsonObject> tables(String kind) throws Exception {
+        List<JsonObject> out = new ArrayList<>();
+        for (String mod : List.of("exile_core", "exile_commons", "exile_legends", "exile_frontier")) {
+            Path dir = assets(mod).resolve(kind);
+            if (!Files.isDirectory(dir)) continue;
+            try (var files = Files.list(dir)) {
+                for (Path f : files.sorted().toList()) out.add(JsonParser.parseString(Files.readString(f)).getAsJsonObject());
+            }
         }
+        return out;
+    }
+
+    private static Path assets(String mod) {
+        return MODS.resolve(mod.replace('_', '-') + "/src/main/resources/assets/" + mod);
+    }
+
+    private static Looks looks() throws Exception {
+        Looks all = Looks.EMPTY;
+        for (JsonObject o : tables(LOOKS)) all = all.merge(Looks.parse(o));
+        return all;
+    }
+
+    /** As much of the look kit as casting and layering ask of it. */
+    private static LookKit kit() throws Exception {
+        LookKit all = LookKit.EMPTY;
+        for (JsonObject o : tables(KIT)) {
+            Map<String, List<LookKit.Swatch>> palettes = new HashMap<>();
+            if (o.has("palettes")) o.getAsJsonObject("palettes").asMap().forEach((id, colours) -> palettes.put(id, list(colours,
+                    c -> new LookKit.Swatch(text(c, "id"), "", 0, 0, c.has("common")))));
+            all = all.merge(new LookKit(
+                    list(o.get("tones"), t -> new LookKit.Tone(text(t, "id"), "", 0, 0, strings(t, "species"), strings(t, "eyes"), text(t, "body"))),
+                    palettes,
+                    list(o.get("slots"), s -> new LookKit.Slot(text(s, "id"), "", text(s, "palette"), text(s, "follows"), s.has("required"),
+                            s.get("slender").getAsInt(), s.get("broad").getAsInt(), s.get("z").getAsInt(), "")),
+                    list(o.get("parts"), p -> new LookKit.Part(text(p, "id"), "", text(p, "slot"), strings(p, "species"), layers(p),
+                            p.has("shape") ? new LookKit.Shape(text(p.getAsJsonObject("shape"), "id"), layers(p.getAsJsonObject("shape"))) : null)),
+                    text(o, "iris")));
+        }
+        return all;
+    }
+
+    private static List<LookKit.PartLayer> layers(JsonObject o) {
+        return list(o.get("layers"), l -> new LookKit.PartLayer(text(l, "texture"), l.has("slim") ? text(l, "slim") : text(l, "texture"),
+                LookKit.Tint.valueOf(text(l, "tint").toUpperCase(Locale.ROOT))));
+    }
+
+    private static String text(JsonObject o, String key) { return o.has(key) ? o.get(key).getAsString() : ""; }
+
+    private static List<String> strings(JsonObject o, String key) {
+        return o.has(key) ? o.getAsJsonArray(key).asList().stream().map(JsonElement::getAsString).toList() : List.of();
+    }
+
+    private static <T> List<T> list(JsonElement array, Function<JsonObject, T> read) {
+        return array == null ? List.of() : array.getAsJsonArray().asList().stream().map(e -> read.apply(e.getAsJsonObject())).toList();
+    }
+
+    private static List<UUID> crowd() {
+        Random r = new Random(7);
+        return IntStream.range(0, 400).mapToObj(i -> new UUID(r.nextLong(), r.nextLong())).toList();
+    }
+
+    private static boolean wears(Looks.Look look, String garment) {
+        return look.wears().stream().anyMatch(g -> g.shape().endsWith("/" + garment));
     }
 
     @Test
     void aPersonAlwaysLooksTheSameAndTheirBuildMatchesTheirSex() throws Exception {
-        Looks looks = table();
-        Random r = new Random(7);
+        Looks looks = looks();
+        LookKit kit = kit();
+        Set<String> hair = new HashSet<>();
         int female = 0;
-        for (int i = 0; i < 400; i++) {
-            UUID id = new UUID(r.nextLong(), r.nextLong());
-            Looks.Look a = looks.pick(id, "farmer"), b = looks.pick(id, "farmer");
-            assertEquals(a, b);
-            assertTrue(a.body().isPresent() && a.hair().isPresent() && a.outfit().isPresent());
-            String sex = a.female() ? "_female" : "_male";
-            assertTrue(a.body().get().endsWith(sex + ".png"), a.body().get());
-            assertEquals(a.female(), a.outfit().get().endsWith("_slim.png"));
-            if (a.female()) {
+        for (UUID id : crowd()) {
+            Looks.Who who = Looks.Who.grown(id, "farmer", "");
+            Looks.Look a = looks.pick(kit, who);
+            assertEquals(a, looks.pick(kit, who));
+            assertEquals(Looks.female(id), a.body().slender());
+            assertEquals("farmer", a.body().pick("outfit").part());
+            assertTrue(kit.layers(a.body()).orElseThrow().base().contains(a.body().slender() ? "_female" : "_male"));
+            assertTrue(a.crowned(), "a farmer wears a straw hat");
+            hair.add(a.body().pick("hair").part());
+            if (a.body().slender()) {
                 female++;
-                assertFalse(a.hair().get().endsWith("beard.png"), "no beards on women");
+                assertTrue(a.body().pick("beard").isNone(), "no beards on women");
             }
+            assertTrue(looks.pick(kit, new Looks.Who(id, false, true, Looks.HUMAN, "", "", "")).body().pick("beard").isNone(), "nor children");
         }
         assertTrue(female > 150 && female < 250, "about half are women: " + female);
+        assertTrue(hair.size() > 20, "a crowd is not a uniform: " + hair);
     }
 
     @Test
     void commonFolkWearCommonClothesAndUnknownTradesFallBackToThem() throws Exception {
-        Looks looks = table();
+        Looks looks = looks();
+        LookKit kit = kit();
         UUID id = UUID.randomUUID();
-        assertTrue(looks.pick(id, "").outfit().get().contains("commoner_"));
-        assertEquals(looks.pick(id, ""), looks.pick(id, "no_such_trade"));
-        assertTrue(looks.pick(id, "smith").outfit().get().contains("smith"));
+        assertTrue(looks.pick(kit, Looks.Who.grown(id, "", "")).body().pick("outfit").part().startsWith("commoner_"));
+        assertEquals(looks.pick(kit, Looks.Who.grown(id, "", "")), looks.pick(kit, Looks.Who.grown(id, "no_such_trade", "")));
+        assertEquals("smith", looks.pick(kit, Looks.Who.grown(id, "smith", "")).body().pick("outfit").part());
+        assertTrue(crowd().stream().map(i -> looks.pick(kit, Looks.Who.grown(i, "", "")).wears()).distinct().count() > 30);
     }
 
     @Test
-    void villageTypesAddTheirAccentAndPlainsVillagesNone() throws Exception {
-        Looks looks = table();
+    void villageTypesAddTheirAccentWhereATradeLeavesRoomAndPlainsVillagesNone() throws Exception {
+        Looks looks = looks();
+        LookKit kit = kit();
         UUID id = UUID.randomUUID();
-        assertTrue(looks.pick(id, "farmer", "desert").accent().get().contains("headscarf"));
-        assertTrue(looks.pick(id, "", "snow").accent().get().contains("fur_collar"));
-        assertTrue(looks.pick(id, "smith", "savanna").accent().get().contains("straw_hat"));
-        assertTrue(looks.pick(id, "farmer", "plains").accent().isEmpty());
-        assertTrue(looks.pick(id, "farmer").accent().isEmpty());
-        Looks.Look desert = looks.pick(id, "farmer", "desert"), plain = looks.pick(id, "farmer");
-        assertEquals(plain.outfit(), desert.outfit(), "the accent goes over the trade's outfit, never instead of it");
-        assertEquals(plain.body(), desert.body());
+        Looks.Look plain = looks.pick(kit, Looks.Who.grown(id, "smith", "plains")), desert = looks.pick(kit, Looks.Who.grown(id, "smith", "desert"));
+        assertEquals(List.of(), plain.wears());
+        assertTrue(wears(desert, "headscarf"));
+        assertEquals(plain.body(), desert.body(), "the accent goes over the trade's outfit, never instead of it");
+        assertTrue(wears(looks.pick(kit, Looks.Who.grown(id, "farmer", "snow")), "fur_mantle"));
+        assertTrue(wears(looks.pick(kit, Looks.Who.grown(id, "smith", "savanna")), "wide_brim"));
+        Looks.Look miner = looks.pick(kit, Looks.Who.grown(id, "miner", "desert"));
+        assertTrue(wears(miner, "lamp_helmet") && !wears(miner, "headscarf"), "a trade's own hat stays on");
+    }
+
+    @Test
+    void specialistsLookLikeNobodyElse() throws Exception {
+        Looks looks = looks();
+        LookKit kit = kit();
+        Set<Object> bodies = new HashSet<>();
+        try (var files = Files.list(MODS.resolve("exile-frontier/src/main/resources/data/exile_frontier/exile/townsfolk"))) {
+            for (Path f : files.toList()) {
+                String id = "exile_frontier:" + f.getFileName().toString().replace(".json", "");
+                boolean slim = JsonParser.parseString(Files.readString(f)).getAsJsonObject().get("slim").getAsBoolean();
+                assertTrue(looks.people().containsKey(id), id + " has a look of their own");
+                Looks.Look look = looks.pick(kit, new Looks.Who(UUID.randomUUID(), slim, false, Looks.HUMAN, id, "farmer", "desert"));
+                assertEquals(slim, look.body().slender());
+                assertTrue(kit.layers(look.body()).isPresent(), id);
+                look.body().picks().forEach((slot, pick) -> assertTrue(kit.part(slot, pick.part()).isPresent(), id + " " + slot + " " + pick));
+                assertFalse(wears(look, "headscarf"), "no village's accent");
+                bodies.add(look.body());
+            }
+        }
+        assertEquals(looks.people().size(), bodies.size());
+    }
+
+    @Test
+    void whatTheTablesNameIsThere() throws Exception {
+        Looks looks = looks();
+        LookKit kit = kit();
+        looks.casting().tones().keySet().forEach(t -> assertTrue(kit.tone(t).isPresent(), t));
+        looks.casting().slots().forEach((slot, cast) -> {
+            cast.parts().keySet().forEach(p -> assertTrue(kit.part(slot, p).isPresent(), slot + "/" + p));
+            String palette = kit.slots().stream().filter(s -> s.id().equals(slot)).findFirst().orElseThrow().palette();
+            Set<String> colours = kit.palette(palette).stream().map(LookKit.Swatch::id).collect(Collectors.toSet());
+            assertTrue(colours.containsAll(cast.colours().keySet()), slot + " " + cast.colours());
+        });
+        looks.roles().forEach((role, r) -> r.outfits().forEach(o -> assertTrue(kit.part("outfit", o.part()).isPresent(), role + " " + o)));
+        for (String trade : List.of("farmer", "fisher", "shepherd", "butcher", "tailor", "cartographer", "cleric", "fletcher", "toolsmith",
+                "armorer", "weaponsmith", "mason", "scribe", "guard", "merchant", "refugee", "pilgrim")) {
+            assertTrue(looks.roles().containsKey(trade), trade);
+        }
+        Set<String> shapes = new HashSet<>();
+        for (String mod : List.of("exile_core", "exile_commons")) {
+            try (var files = Files.list(assets(mod).resolve("exile_shapes"))) {
+                for (Path f : files.toList()) JsonParser.parseString(Files.readString(f)).getAsJsonObject().keySet().forEach(k -> shapes.add(mod + ":" + k));
+            }
+        }
+        Stream.of(looks.roles().values().stream().map(Looks.Role::wears), looks.accents().values().stream(),
+                        looks.people().values().stream().map(Looks.Person::wears)).flatMap(x -> x).flatMap(w -> w.values().stream())
+                .flatMap(List::stream).filter(g -> !g.shape().isEmpty()).forEach(g -> {
+                    assertTrue(shapes.contains(g.shape()), g.shape());
+                    Stream.concat(g.wide().over().stream(), g.slim().over().stream()).forEach(l -> assertTrue(there(l.texture()), l.texture()));
+                });
+        for (LookKit.Part p : kit.parts()) p.layers().forEach(l -> assertTrue(there(l.texture()) && there(l.slim()), l.texture()));
+    }
+
+    private static boolean there(String texture) {
+        String[] id = texture.split(":");
+        return Files.isRegularFile(assets(id[0]).resolve(id[1]));
     }
 
     @Test
     void tablesMergeSoAnotherModCanAddOutfits() throws Exception {
         Looks more = Looks.parse(JsonParser.parseString(
-                "{\"outfits\": {\"merchant\": [{\"texture\": \"x:a.png\", \"slim\": \"x:a_slim.png\"}]}}").getAsJsonObject());
-        Looks merged = table().merge(more);
-        assertTrue(merged.pick(UUID.randomUUID(), "merchant").outfit().get().startsWith("x:a"));
-        assertEquals(table().bodies().size(), merged.bodies().size());
+                "{\"roles\": {\"hermit\": {\"outfits\": [{\"part\": \"rags\"}]}}}").getAsJsonObject());
+        Looks merged = looks().merge(more);
+        assertEquals("rags", merged.pick(kit(), Looks.Who.grown(UUID.randomUUID(), "hermit", "")).body().pick("outfit").part());
+        assertEquals(looks().casting(), merged.casting());
     }
 
     @Test
@@ -144,14 +280,5 @@ class LooksTest {
         s.rooms.remove(RoomType.GUARDHOUSE);
         s.keepWatch();
         assertEquals(1, s.people.stream().filter(p -> Duties.GUARD.equals(p.profession)).count(), "stood down");
-    }
-
-    @Test
-    void everyVanillaTradeHasAnOutfit() throws Exception {
-        Looks looks = table();
-        for (String trade : List.of("farmer", "fisher", "shepherd", "butcher", "tailor", "cartographer", "cleric",
-                "fletcher", "toolsmith", "armorer", "weaponsmith", "mason", "scribe", "guard")) {
-            assertTrue(looks.outfits().containsKey(trade), trade);
-        }
     }
 }

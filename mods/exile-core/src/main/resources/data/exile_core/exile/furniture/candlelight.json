@@ -144,7 +144,7 @@
     "act": 1
   },
   "candlelight:potted_rose": {
-    "category": "decor",
+    "category": "plant",
     "value": 1,
     "room": "any",
     "act": 0

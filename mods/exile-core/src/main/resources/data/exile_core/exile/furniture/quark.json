@@ -204,211 +204,211 @@
     "act": 0
   },
   "quark:potted_ancient_sapling": {
-    "category": "decor",
+    "category": "plant",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "quark:potted_beetroot": {
-    "category": "decor",
+    "category": "plant",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "quark:potted_berries": {
-    "category": "decor",
+    "category": "plant",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "quark:potted_blue_blossom_sapling": {
-    "category": "decor",
+    "category": "plant",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "quark:potted_carrot": {
-    "category": "decor",
+    "category": "plant",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "quark:potted_cave_vines": {
-    "category": "decor",
+    "category": "plant",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "quark:potted_chorus": {
-    "category": "decor",
+    "category": "plant",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "quark:potted_chorus_twist": {
-    "category": "decor",
+    "category": "plant",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "quark:potted_chorus_weeds": {
-    "category": "decor",
+    "category": "plant",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "quark:potted_cocoa_bean": {
-    "category": "decor",
+    "category": "plant",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "quark:potted_glow_lichen_growth": {
-    "category": "decor",
+    "category": "plant",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "quark:potted_glow_shroom": {
-    "category": "decor",
+    "category": "plant",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "quark:potted_large_fern": {
-    "category": "decor",
+    "category": "plant",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "quark:potted_lavender_blossom_sapling": {
-    "category": "decor",
+    "category": "plant",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "quark:potted_lilac": {
-    "category": "decor",
+    "category": "plant",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "quark:potted_melon": {
-    "category": "decor",
+    "category": "plant",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "quark:potted_nether_sprouts": {
-    "category": "decor",
+    "category": "plant",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "quark:potted_nether_wart": {
-    "category": "decor",
+    "category": "plant",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "quark:potted_orange_blossom_sapling": {
-    "category": "decor",
+    "category": "plant",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "quark:potted_peony": {
-    "category": "decor",
+    "category": "plant",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "quark:potted_pitcher_plant": {
-    "category": "decor",
+    "category": "plant",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "quark:potted_potato": {
-    "category": "decor",
+    "category": "plant",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "quark:potted_pumpkin": {
-    "category": "decor",
+    "category": "plant",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "quark:potted_red_blossom_sapling": {
-    "category": "decor",
+    "category": "plant",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "quark:potted_rose": {
-    "category": "decor",
+    "category": "plant",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "quark:potted_sea_pickle": {
-    "category": "decor",
+    "category": "plant",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "quark:potted_short_grass": {
-    "category": "decor",
+    "category": "plant",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "quark:potted_sugar_cane": {
-    "category": "decor",
+    "category": "plant",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "quark:potted_sunflower": {
-    "category": "decor",
+    "category": "plant",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "quark:potted_tall_grass": {
-    "category": "decor",
+    "category": "plant",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "quark:potted_twisting_vines": {
-    "category": "decor",
+    "category": "plant",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "quark:potted_vine": {
-    "category": "decor",
+    "category": "plant",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "quark:potted_weeping_vines": {
-    "category": "decor",
+    "category": "plant",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "quark:potted_wheat": {
-    "category": "decor",
+    "category": "plant",
     "value": 1,
     "room": "any",
     "act": 0
   },
   "quark:potted_yellow_blossom_sapling": {
-    "category": "decor",
+    "category": "plant",
     "value": 1,
     "room": "any",
     "act": 0

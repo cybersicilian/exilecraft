@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.food.campfire;
 
 import com.cybersicilian.exile_core.event.NicheMakes;
 import com.cybersicilian.exile_core.event.NicheActs;
+import com.cybersicilian.exile_core.data.ActXpTable;
 import com.cybersicilian.exile_core.data.FoodTable;
 import com.cybersicilian.exile_core.food.Cooking;
 import com.cybersicilian.exile_core.food.ExileFood;
@@ -10,8 +11,11 @@ import java.util.Set;
 import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
@@ -22,12 +26,17 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  * rack names its player here and {@code mixin/DryingRackTakeMixin} claims that name at the take, on the same tick and
  * at the same rack (a hopper's take names no one). Only a drying recipe's own product, not yet stamped, counts: so
  * hanging up jerky again pays nothing. Herbs dried in the apothecary pay Alchemy XP the same way
- * ({@link com.cybersicilian.exile_core.alchemy.Apothecary#rackTaken}, #1184).
+ * ({@link com.cybersicilian.exile_core.alchemy.Apothecary#rackTaken}, #1184). Leather fresh off the rack
+ * ({@code #exile_core:tanned}) is tanning and pays Tailoring instead ({@code exile_core:tan}, #99).
  */
 public final class DryingRackTakes {
     private DryingRackTakes() {}
 
     private static final ResourceLocation DRYING = ResourceLocation.fromNamespaceAndPath("twilightforest", "drying");
+
+    /** Leather a rack dried from a barked hide: tanning, which trains Tailoring (act_xp {@code exile_core:tan}, #99). */
+    static final ResourceLocation TAN = ResourceLocation.fromNamespaceAndPath("exile_core", "tan");
+    static final TagKey<Item> TANNED = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("exile_core", "tanned"));
 
     private record Taker(ServerPlayer player, BlockPos pos, long tick) {}
 
@@ -59,9 +68,17 @@ public final class DryingRackTakes {
         TAKER.remove();
         if (t == null || !t.pos().equals(pos) || t.tick() != level.getGameTime() || stack.isEmpty()) return;
         com.cybersicilian.exile_core.alchemy.Apothecary.rackTaken(t.player(), level, pos, stack);
+        if (tanned(t.player(), stack)) return;
         if (stack.has(ExileFood.STAMP.get()) || FoodTable.INSTANCE.entry(stack.getItem()) == null || !dried(level, stack)) return;
         NicheActs.credit(t.player(), NicheMakes.PRESERVE, BuiltInRegistries.ITEM.getKey(stack.getItem()), 0);
         Cooking.dishCooked(t.player(), stack, level, null);
+    }
+
+    /** Leather fresh off a rack ({@code #exile_core:tanned}) pays its taker Tailoring; returns whether it was leather. */
+    public static boolean tanned(ServerPlayer player, ItemStack stack) {
+        if (!stack.is(TANNED) || !fresh(stack)) return false;
+        ActXpTable.award(player, TAN, null, 0);
+        return true;
     }
 
     private static boolean dried(Level level, ItemStack stack) {

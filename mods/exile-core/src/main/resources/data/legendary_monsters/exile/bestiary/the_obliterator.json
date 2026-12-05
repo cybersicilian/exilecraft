@@ -1,0 +1,18 @@
+{
+  "entity": "legendary_monsters:the_obliterator",
+  "kind": "boss",
+  "act": 8,
+  "level": 65,
+  "habitat": [
+    "legendary_monsters:space_station"
+  ],
+  "drops": "legendary_monsters:entities/the_obliterator",
+  "weaknesses": [
+    "cold"
+  ],
+  "resistances": [
+    "fire"
+  ],
+  "lore": "exile_bestiary.account.legendary_monsters.the_obliterator",
+  "behaviour": "exile_core.bestiary.legendary_monsters.the_obliterator.behaviour"
+}

@@ -5,6 +5,7 @@ import com.cybersicilian.exile.rules.character.Species;
 import com.cybersicilian.exile.rules.names.Fluency;
 import com.cybersicilian.exile.rules.names.Tongue;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.character.BoonVerbs;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.event.NicheMakes;
@@ -114,7 +115,8 @@ public final class Hearing {
     }
 
     private static void learn(ServerPlayer p, Tongue t, double points, ResourceLocation act) {
-        p.getData(STUDY).add(t.id(), points * (1 + ExileSkills.bonus(p, "linguistics.study")));
+        p.getData(STUDY).add(t.id(), points * (1 + ExileSkills.bonus(p, "linguistics.study"))
+                * (Characters.has(p, BoonVerbs.POLYGLOT) ? 2 : 1));
         NicheActs.credit(p, act, null, 0);
     }
 

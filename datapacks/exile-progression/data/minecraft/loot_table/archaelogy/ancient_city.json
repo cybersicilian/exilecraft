@@ -174,9 +174,8 @@
           "weight": 30
         },
         {
-          "type": "minecraft:tag",
-          "name": "c:ingots/copper",
-          "expand": true,
+          "type": "minecraft:item",
+          "name": "minecraft:amethyst_shard",
           "weight": 40
         },
         {

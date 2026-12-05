@@ -1,6 +1,6 @@
 {
   "entity": "butterflies:clothes",
-  "kind": "creature",
+  "kind": "critter",
   "act": 0,
   "habitat": [
     "#minecraft:village"

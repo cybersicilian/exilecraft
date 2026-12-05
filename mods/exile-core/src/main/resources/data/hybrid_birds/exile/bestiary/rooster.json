@@ -1,6 +1,6 @@
 {
   "entity": "hybrid_birds:rooster",
-  "kind": "creature",
+  "kind": "critter",
   "act": 0,
   "habitat": [
     "minecraft:birch_forest",

@@ -32,5 +32,11 @@
     "text": "exile_frontier.hint.iteration_2",
     "delay": 120,
     "replaces": "exile_core:first_death"
+  },
+  "looted_corpse": {
+    "trigger": "look",
+    "match": "exile_frontier:looted_corpse",
+    "text": "exile_frontier.hint.looted_corpse",
+    "tooltip": true
   }
 }

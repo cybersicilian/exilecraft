@@ -1,0 +1,18 @@
+{
+  "entity": "tide:volcano_tuna",
+  "kind": "critter",
+  "act": 4,
+  "level": 20,
+  "habitat": [
+    "minecraft:the_nether"
+  ],
+  "drops": "tide:entities/volcano_tuna",
+  "weaknesses": [
+    "cold"
+  ],
+  "resistances": [
+    "fire"
+  ],
+  "lore": "exile_bestiary.account.tide.volcano_tuna",
+  "behaviour": "exile_core.bestiary.tide.volcano_tuna.behaviour"
+}

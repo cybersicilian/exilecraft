@@ -1,27 +1,37 @@
 """Checks the landmark decor palettes (data/*/exile/decor_palettes/*.json, #602).
 
-Fails when an entry names a block the decor ledger hides or cuts (a duplicate the pack took out), when a role has
-no vanilla fallback, or a fallback isn't vanilla. With --blocks (tools/decor/block_ids.py's JSON from the pack's
-jars) it also fails on ids no jar registers and on state properties the block doesn't have. Every {wood} template
-is tried over WOODS for the ledger check, since builders may pick another wood.
+Fails when an entry names a block the generated progression ledger cuts, hides or merges (what the pack itself loads,
+not one sheet of it), when a role has no vanilla fallback, a fallback isn't vanilla, or a standing block (UPRIGHT)
+names no facing. With --blocks
+(tools/decor/block_ids.py's JSON from the pack's jars; our own mods' blockstates are read from the checkout) it also
+fails on ids no jar registers and on state properties the block doesn't have. Every {wood} template is tried over WOODS
+for the ledger check, since builders may pick another wood. A vanilla fallback may be a cut block: it stands only where
+no pack mod is loaded.
 
 Usage: python3 -I tools/decor/check_decor_palettes.py [--blocks blocks.json]
 """
-import csv, fnmatch, glob, json, os, sys
+import glob, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-WOODS = ['oak', 'spruce', 'birch', 'jungle', 'acacia', 'dark_oak', 'mangrove', 'cherry', 'bamboo', 'crimson', 'warped']
+# Blocks that stand on their base but have a six-way facing. The builders turn an entry's facing to the room unless it
+# names one (DecorPalettes.state), which lays these on their side, so each entry must say "facing" itself.
+UPRIGHT = {'supplementaries:hourglass', 'create:desk_bell', 'ars_nouveau:arcane_pedestal', 'alexscaves:bone_nodule',
+           'minecraft:lightning_rod', 'minecraft:end_rod', 'minecraft:amethyst_cluster', 'minecraft:large_amethyst_bud',
+           'minecraft:medium_amethyst_bud', 'minecraft:small_amethyst_bud', 'tconstruct:sky_slime_crystal_cluster'}
+WOODS =['oak', 'spruce', 'birch', 'jungle', 'acacia', 'dark_oak', 'mangrove', 'cherry', 'bamboo', 'crimson', 'warped']
 
 
 def ledger_gone():
-    ids, globs = set(), []
-    with open(os.path.join(ROOT, 'docs/progression/ledger/decor.csv')) as f:
-        for r in csv.DictReader(f):
-            if r['change'] in ('hide', 'cut'):
-                for it in r['item'].split(';'):
-                    it = it.strip()
-                    (globs.append(it) if '*' in it else ids.add(it))
-    return lambda b: b in ids or any(fnmatch.fnmatch(b, g) for g in globs)
+    sys.path.insert(0, os.path.join(ROOT, 'tools/progression'))
+    import structure_loot as S
+    S.G.load_ledger(S.LEDGER)
+    return {i for i, (_, change) in S.G.LEDGER.items() if change in ('cut', 'hide', 'merge')}
+
+
+def own_blocks():
+    """Our mods' blocks, which no jar in the pack's folder need hold yet: id -> None (properties unchecked)."""
+    return {f'{p.split(os.sep)[-3]}:{os.path.basename(p)[:-5]}': None
+            for p in glob.glob(os.path.join(ROOT, 'mods/*/src/main/resources/assets/*/blockstates/*.json'))}
 
 
 def fill(t, vars_):
@@ -33,7 +43,7 @@ def fill(t, vars_):
 def main(argv):
     blocks = None
     if '--blocks' in argv:
-        blocks = json.load(open(argv[argv.index('--blocks') + 1]))
+        blocks = {**own_blocks(), **json.load(open(argv[argv.index('--blocks') + 1]))}
     gone = ledger_gone()
     errors = []
     files = sorted(glob.glob(os.path.join(ROOT, 'mods/*/src/main/resources/data/*/exile/decor_palettes/*.json')))
@@ -47,21 +57,23 @@ def main(argv):
                 errors.append(f'{name}: role {role} has no fallback')
             for e in entries:
                 t = e['block']
+                if fill(t, vars_) in UPRIGHT and 'facing' not in e.get('state', {}):
+                    errors.append(f'{name}: {role} places {t} with no facing, so it is laid on its side')
                 if e.get('fallback'):
                     if not fill(t, vars_).startswith('minecraft:'):
                         errors.append(f'{name}: {role} fallback {t} is not vanilla')
                     continue
                 for wood in (WOODS if '{wood}' in t else [None]):
                     b = fill(t, {**vars_, **({'wood': wood} if wood else {})})
-                    if gone(b):
-                        errors.append(f'{name}: {role} names {b}, which the decor ledger hides or cuts')
+                    if b in gone:
+                        errors.append(f'{name}: {role} names {b}, which the ledger cuts, hides or merges')
                 b = fill(t, vars_)
                 if blocks is not None and not b.startswith("minecraft:"):
                     if b not in blocks:
                         errors.append(f'{name}: {role} names {b}, which no jar registers')
                     else:
                         for prop in e.get('state', {}):
-                            if prop not in blocks[b]:
+                            if blocks[b] is not None and prop not in blocks[b]:
                                 errors.append(f'{name}: {role} sets {prop} on {b}, which has {blocks[b]}')
     for e in errors:
         print('FAIL', e)

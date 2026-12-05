@@ -7,6 +7,9 @@
     "minecraft:bastion_remnant"
   ],
   "drops": "minecraft:entities/hoglin",
+  "prey": [
+    "minecraft:player"
+  ],
   "lore": "exile_core.bestiary.minecraft.hoglin.lore",
   "behaviour": "exile_core.bestiary.minecraft.hoglin.behaviour"
 }

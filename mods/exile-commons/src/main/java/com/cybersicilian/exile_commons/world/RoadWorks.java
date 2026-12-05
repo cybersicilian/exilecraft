@@ -16,8 +16,10 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.StandingSignBlock;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -30,7 +32,9 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * with lengths counted on the ground the map stands for: {@code ExileServices.surface});
  * as {@link Transport} lays a road, this paves the route three blocks wide in the chunks that are loaded (gaps fill
  * when their chunks next load), with plank bridges over water; a finished road is charted on the {@link #network}
- * with a signpost at each town; and a road a player charted between two towns makes their link a road at once.
+ * with a signpost at each town; and a road a player charted between two towns makes their link a road at once. Each
+ * route is read for open sea as it is planned ({@link RoutePlanner#crossesSea}, #1950): a link across the sea is a sea
+ * lane, which boats carry and nobody paves.
  * Runs from {@link DailyTick} once a minute and after each day.
  */
 public final class RoadWorks {
@@ -44,9 +48,13 @@ public final class RoadWorks {
     static final ResourceLocation SURFACE = ResourceLocation.parse("mcwpaths:cobblestone_square_paving");
     /** A bridge deck where the road crosses water: Via Romana counts planks as road. */
     static final BlockState DECK = Blocks.SPRUCE_PLANKS.defaultBlockState();
-    /** Routes being planned, by link; picked up on a later pass. */
-    private static final java.util.Map<String, java.util.concurrent.CompletableFuture<Route>> PLANNING =
+    /** Routes being planned and read for open sea, by link; picked up on a later pass. */
+    private static final java.util.Map<String, java.util.concurrent.CompletableFuture<Survey>> PLANNING =
             new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** A link's route and whether it crosses open sea. */
+    private record Survey(Route route, boolean sea) {
+    }
 
     private RoadWorks() {
     }
@@ -66,7 +74,8 @@ public final class RoadWorks {
 
     private static int tend(ServerLevel level, Transport.Link link, SettlementData.Town a, SettlementData.Town b,
                             int budget) {
-        if (link.route == null && !plan(level, link, a, b)) return 0;
+        boolean unread = link.route == null || !link.surveyed && !link.charted; // routes planned before #1950 too
+        if (unread && !plan(level, link, a, b)) return 0;
         if (!link.charted && link.built.ordinal() <= Transport.Kind.ROAD.ordinal()) {
             network.chartedBetween(level, a.center, b.center, REACH).ifPresent(r -> Transport.charted(link, r));
         }
@@ -78,13 +87,14 @@ public final class RoadWorks {
     }
 
     /**
-     * Starts or collects the link's route plan. True once {@link Transport.Link#route} is set. The planner reads the
-     * terrain generator's base heights (thread-safe noise, no chunks), so it ignores player builds; paving skips what
-     * it can't pave.
+     * Starts or collects the link's route plan and its survey for open sea. True once {@link Transport.Link#route} is
+     * set and read. The planner reads the terrain generator's base heights (thread-safe noise, no chunks), so it
+     * ignores player builds; paving skips what it can't pave. A route planned before the survey existed is kept and
+     * only read.
      */
     private static boolean plan(ServerLevel level, Transport.Link link, SettlementData.Town a, SettlementData.Town b) {
         String key = link.a + "|" + link.b;
-        java.util.concurrent.CompletableFuture<Route> job = PLANNING.get(key);
+        java.util.concurrent.CompletableFuture<Survey> job = PLANNING.get(key);
         if (job == null) {
             var gen = level.getChunkSource().getGenerator();
             var noise = level.getChunkSource().randomState();
@@ -102,19 +112,26 @@ public final class RoadWorks {
             long seed = level.getSeed() ^ key.hashCode();
             int ax = a.center.getX(), az = a.center.getZ(), bx = b.center.getX(), bz = b.center.getZ();
             SurfaceMetric metric = ExileServices.surface(level.dimension().location().toString());
-            PLANNING.put(key, java.util.concurrent.CompletableFuture.supplyAsync(
-                    () -> RoutePlanner.plan(ax, az, bx, bz, ground, metric, seed), net.minecraft.Util.backgroundExecutor())
-                    .exceptionally(e -> Route.straight(ax, az, bx, bz)));
+            Route known = link.route;
+            PLANNING.put(key, java.util.concurrent.CompletableFuture.supplyAsync(() -> {
+                Route r = known != null ? known : RoutePlanner.plan(ax, az, bx, bz, ground, metric, seed);
+                return new Survey(r, RoutePlanner.crossesSea(r, ground));
+            }, net.minecraft.Util.backgroundExecutor())
+                    .exceptionally(e -> new Survey(known != null ? known : Route.straight(ax, az, bx, bz), false)));
             return false;
         }
         if (!job.isDone()) return false;
         PLANNING.remove(key);
-        link.route = job.join();
+        Survey survey = job.join();
+        link.route = survey.route();
+        link.sea = survey.sea() && !link.charted;
+        link.surveyed = true;
         return true;
     }
 
     /** Index past the last route point the road should reach today: all of it once built, else as far as laid. */
     static int target(Transport.Link link) {
+        if (link.sea) return 0; // a sea lane: nothing is laid over the water (#1950)
         if (link.built == Transport.Kind.ROAD) return link.route.size();
         if (link.building != Transport.Kind.ROAD) return 0;
         return link.route.pointBefore(link.progress()) + 1;
@@ -146,7 +163,7 @@ public final class RoadWorks {
                 BlockPos ground = new BlockPos(px, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, px, pz) - 1, pz);
                 WorldUpdates.settle(level.getChunkAt(ground)); // built on, so a world update never regenerates it (#1563)
                 BlockState top = level.getBlockState(ground);
-                if (top.is(Blocks.WATER)) {
+                if (top.getBlock() instanceof LiquidBlock && top.getFluidState().is(FluidTags.WATER)) { // still or running
                     level.setBlock(ground, DECK, Block.UPDATE_ALL); // a bridge at the water's surface
                     continue;
                 }

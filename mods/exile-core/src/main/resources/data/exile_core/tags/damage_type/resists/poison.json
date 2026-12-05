@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "neoforge:poison",
+      "required": false
+    },
+    {
+      "id": "aether:inebriation",
+      "required": false
+    },
+    {
+      "id": "goety:venom",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:nature_magic",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:poison_cloud",
+      "required": false
+    }
+  ]
+}

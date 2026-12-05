@@ -1,0 +1,17 @@
+{
+  "entity": "goety:winter_wolf",
+  "kind": "creature",
+  "act": 5,
+  "level": 25,
+  "habitat": [
+    "#c:is_snowy"
+  ],
+  "weaknesses": [
+    "fire"
+  ],
+  "resistances": [
+    "cold"
+  ],
+  "lore": "exile_bestiary.account.goety.winter_wolf",
+  "behaviour": "exile_core.bestiary.goety.winter_wolf.behaviour"
+}

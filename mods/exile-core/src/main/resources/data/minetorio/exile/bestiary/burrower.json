@@ -1,0 +1,12 @@
+{
+  "entity": "minetorio:burrower",
+  "kind": "monster",
+  "act": 5,
+  "level": 36,
+  "habitat": [
+    "minecraft:overworld",
+    "minetorio:biter_dimension"
+  ],
+  "lore": "exile_bestiary.account.minetorio.burrower",
+  "behaviour": "exile_core.bestiary.minetorio.burrower.behaviour"
+}

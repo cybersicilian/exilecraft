@@ -1,8 +1,9 @@
 {
   "skill": "linguistics",
   "area": "odd",
+  "importance": 3,
   "discovered": "New skill: Linguistics. You understood a word of that. It was the rude one.",
-  "trained_by": "overhearing people who speak another tongue (kobolds, Deep Ones, Umvuthana, piglins, endermen, the Hollowed) and reading what was written in one. Each tongue you study is kept on the Tongues page of the Ledger.",
+  "trained_by": "overhearing and reading foreign tongues",
   "stations": "None",
   "root": {
     "name": "Linguistics",
@@ -12,12 +13,14 @@
     {
       "stat": "linguistics.ear",
       "at99": 0.5,
-      "text": "of any tongue understood unstudied"
+      "text": "of any tongue understood without study",
+      "kind": "custom"
     },
     {
       "stat": "linguistics.study",
       "at99": 1.0,
-      "text": "more learned from each line"
+      "text": "more learned from each line",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -47,25 +50,25 @@
           "id": "good_ear",
           "name": "Good Ear",
           "text": "a speech bubble in a foreign tongue names the tongue",
-          "level": 15
+          "level": 5
         },
         {
           "id": "interpreter",
           "name": "Interpreter",
           "text": "players within 8 blocks understand what you understand",
-          "level": 30
+          "level": 25
         },
         {
           "id": "marginalia",
           "name": "Marginalia",
           "text": "a page in another tongue teaches you three times as much",
-          "level": 50
+          "level": 40
         },
         {
           "id": "cognates",
           "name": "Cognates",
           "text": "studying a tongue teaches you half as much of its kin",
-          "level": 70
+          "level": 65
         },
         {
           "id": "fair_speech",

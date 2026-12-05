@@ -215,7 +215,7 @@
    "act": 5,
    "side": false,
    "boss": "The Slag Regent",
-   "status": "built (stand-in)",
+   "status": "built",
    "verb": "Choke its draught: crank the four flue dampers shut",
    "model": "Walking blast furnace, 4.4 blocks"
   },
@@ -335,6 +335,15 @@
    "status": "new",
    "verb": "Carry the stars home against its pull while the group covers",
    "model": "24-block Nullium cube, star of rays, 40 blocks"
+  },
+  {
+   "rung": "10 Core",
+   "act": 10,
+   "side": false,
+   "boss": "Kaplan, Lieutenant of Einhar",
+   "status": "new (arena built; fight #1942)",
+   "verb": "Drop the floor under him: cut out the keys of the bay he stands on, and lose that floor",
+   "model": "Hooded giant collier, a smoking charcoal clamp on his back, a bearded felling axe; 9 blocks"
   },
   {
    "rung": "10 Afterlight",
@@ -6781,7 +6790,7 @@
     {
      "from": "exile_tinkers:act0_tools",
      "via": "part",
-     "what": "a bark strip makes the crafting mat that turns a log into its crafting stump; two tan a barked hide",
+     "what": "a knapped knife cuts the top of a log into its crafting stump; two bark strips tan a barked hide",
      "known": true,
      "optional": false
     },
@@ -7982,7 +7991,7 @@
     {
      "to": "exile_core:stations",
      "via": "part",
-     "what": "a bark strip makes the crafting mat that turns a log into its crafting stump; two tan a barked hide"
+     "what": "a knapped knife cuts the top of a log into its crafting stump; two bark strips tan a barked hide"
     },
     {
      "to": "tconstruct:tools",
@@ -32154,23 +32163,23 @@
    "mods": 261
   },
   "ledger": {
-   "rows": 23827,
+   "rows": 23903,
    "byChange": {
-    "keep": 10990,
+    "keep": 11058,
     "loot": 529,
-    "cut": 5624,
-    "hide": 2331,
+    "cut": 5628,
+    "hide": 2330,
     "hook": 555,
     "merge": 952,
     "retag": 50,
-    "recipe": 1711,
+    "recipe": 1712,
     "config": 86,
     "gate": 837,
-    "worldgen": 162
+    "worldgen": 166
    },
    "byActChange": {
     "1": {
-     "keep": 2109,
+     "keep": 2125,
      "hook": 74,
      "merge": 243,
      "hide": 410,
@@ -32185,11 +32194,11 @@
     "2": {
      "loot": 67,
      "merge": 87,
-     "keep": 1176,
+     "keep": 1181,
      "hook": 38,
-     "recipe": 118,
+     "recipe": 119,
      "hide": 38,
-     "worldgen": 16,
+     "worldgen": 19,
      "config": 13,
      "gate": 46,
      "retag": 1
@@ -32198,9 +32207,9 @@
      "loot": 140,
      "merge": 98,
      "recipe": 200,
-     "keep": 961,
+     "keep": 966,
      "worldgen": 17,
-     "hook": 26,
+     "hook": 25,
      "cut": 3,
      "hide": 94,
      "gate": 113,
@@ -32233,30 +32242,30 @@
      "cut": 4
     },
     "cut": {
-     "cut": 5609
+     "cut": 5613
     },
     "0": {
-     "hide": 1097,
+     "hide": 1096,
      "hook": 74,
-     "keep": 3745,
+     "keep": 3784,
      "merge": 227,
      "loot": 52,
      "config": 24,
-     "recipe": 488,
+     "recipe": 489,
      "cut": 4,
      "gate": 9,
      "retag": 14,
      "worldgen": 28
     },
     "3": {
-     "keep": 1033,
+     "keep": 1036,
      "merge": 64,
      "hook": 47,
      "recipe": 152,
      "gate": 114,
      "hide": 211,
      "loot": 43,
-     "worldgen": 19,
+     "worldgen": 20,
      "config": 10,
      "cut": 1,
      "retag": 10
@@ -32277,13 +32286,13 @@
      "keep": 386,
      "loot": 35,
      "hide": 136,
-     "recipe": 100,
+     "recipe": 99,
      "worldgen": 4,
      "gate": 48,
      "config": 1,
      "cut": 2,
      "merge": 77,
-     "hook": 44,
+     "hook": 45,
      "retag": 4
     },
     "9": {
@@ -32345,11 +32354,11 @@
     },
     "bosses": {
      "5": 111,
-     "0": 115,
+     "0": 117,
      "3": 102,
-     "1": 101,
+     "1": 104,
      "6": 10,
-     "4": 50,
+     "4": 51,
      "2": 69,
      "8": 34,
      "7": 20,
@@ -32417,8 +32426,14 @@
      "2": 61,
      "8": 42
     },
+    "explosives": {
+     "1": 7,
+     "2": 4,
+     "3": 1,
+     "4": 1
+    },
     "factory-sim": {
-     "7": 55,
+     "7": 52,
      "4": 18,
      "1": 20,
      "6": 34,
@@ -32430,8 +32445,8 @@
      "2": 1
     },
     "fauna": {
-     "0": 283,
-     "1": 138,
+     "0": 295,
+     "1": 141,
      "5": 30,
      "3": 136,
      "8": 13,
@@ -32457,7 +32472,7 @@
     "food": {
      "1": 377,
      "3": 518,
-     "0": 471,
+     "0": 479,
      "4": 111,
      "8": 65,
      "2": 593,
@@ -32499,7 +32514,7 @@
     "guns": {
      "2": 29,
      "4": 14,
-     "3": 10,
+     "3": 9,
      "5": 4,
      "0": 10,
      "1": 11
@@ -32565,18 +32580,18 @@
      "8": 35,
      "1": 137,
      "5": 43,
-     "2": 51,
+     "2": 52,
      "4": 42,
      "6": 4
     },
     "nature": {
-     "0": 453,
-     "4": 54,
-     "1": 108,
+     "0": 470,
+     "4": 55,
+     "1": 110,
      "8": 215,
-     "2": 47,
-     "3": 35,
-     "7": 227,
+     "2": 50,
+     "3": 37,
+     "7": 230,
      "5": 15,
      "6": 2,
      "10": 21,
@@ -32605,7 +32620,7 @@
     "storage": {
      "7": 106,
      "1": 30,
-     "0": 13,
+     "0": 12,
      "8": 44,
      "9": 26,
      "3": 30,
@@ -32638,13 +32653,14 @@
      "5": 22
     },
     "vehicles": {
-     "0": 42,
-     "3": 89,
-     "4": 73,
+     "0": 43,
+     "3": 91,
+     "4": 74,
      "5": 34,
      "8": 17,
      "1": 26,
      "7": 6,
+     "2": 1,
      "9": 4
     },
     "vitae": {
@@ -32660,7 +32676,7 @@
     "warfare": {
      "9": 70,
      "4": 32,
-     "1": 3,
+     "1": 4,
      "3": 13,
      "5": 9,
      "7": 8,

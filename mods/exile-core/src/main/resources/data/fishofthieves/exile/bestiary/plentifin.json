@@ -1,0 +1,16 @@
+{
+  "entity": "fishofthieves:plentifin",
+  "kind": "critter",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "minecraft:warm_ocean",
+    "minecraft:lukewarm_ocean",
+    "minecraft:deep_lukewarm_ocean",
+    "minecraft:lush_caves",
+    "minecraft:dripstone_caves"
+  ],
+  "drops": "fishofthieves:entities/plentifin",
+  "lore": "exile_bestiary.account.fishofthieves.plentifin",
+  "behaviour": "exile_core.bestiary.fishofthieves.plentifin.behaviour"
+}

@@ -10,13 +10,18 @@
     "DryLandMixin",
     "SporeCowMixin",
     "SporeCowShearMixin",
-    "LogStrapTemplateMixin",
+    "StructureMotifsMixin",
     "DiscBorderMixin",
     "LandmarkLocateMixin",
     "SeaHolderMixin",
     "SeaCoordinateMixin",
     "StreamFlowMixin",
-    "RandomStateAccessor"
+    "FallEndMixin",
+    "RandomStateAccessor",
+    "ServerLevelLightningInvoker"
+  ],
+  "client": [
+    "FallMistMixin"
   ],
   "injectors": {
     "defaultRequire": 1

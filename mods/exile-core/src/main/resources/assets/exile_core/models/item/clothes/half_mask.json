@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "exile_core:item/clothes/half_mask",
+    "layer1": "exile_core:item/clothes/half_mask_trim"
+  }
+}

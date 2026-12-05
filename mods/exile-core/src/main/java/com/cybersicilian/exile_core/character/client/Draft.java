@@ -2,21 +2,37 @@ package com.cybersicilian.exile_core.character.client;
 
 import com.cybersicilian.exile.rules.Naming;
 import com.cybersicilian.exile.rules.character.Appearance;
+import com.cybersicilian.exile.rules.character.Garment;
 import com.cybersicilian.exile.rules.character.Sheet;
 import com.cybersicilian.exile.rules.look.LookKit;
 import com.cybersicilian.exile.rules.names.Sex;
 import com.cybersicilian.exile_core.character.CharacterNet;
 import com.cybersicilian.exile_core.character.CharacterNet.BackgroundLine;
 import com.cybersicilian.exile_core.character.CharacterNet.Line;
+import com.cybersicilian.exile_core.character.CharacterNet.OriginLine;
 import com.cybersicilian.exile_core.character.CharacterNet.SpeciesLine;
+import com.cybersicilian.exile_core.character.Wardrobe;
 import com.cybersicilian.exile_core.naming.PeopleNames;
+import com.cybersicilian.exile_core.vanity.ClothesItem;
+import com.cybersicilian.exile_core.vanity.VanityItems.Place;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.EnumMap;
+import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Random;
 import java.util.Set;
+import net.minecraft.client.Minecraft;
+import net.minecraft.core.Holder;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.BannerPattern;
 
 /**
  * The sleeper being made (docs/characters.md, The creation sheet): every choice so far, shared by the sheet's pages,
@@ -28,9 +44,19 @@ final class Draft {
     private final Random rng = new Random();
     SpeciesLine species;
     BackgroundLine background;
+    /** The origin: the Background page's pick, the life before the pod; null when the view offers none. */
+    OriginLine origin;
     final Set<String> boons = new LinkedHashSet<>(), flaws = new LinkedHashSet<>();
     Appearance look;
+    /** What a species without hair took off the look, for the next that has it. */
+    private final Map<String, Appearance.Pick> shed = new HashMap<>();
+    /** The clothes picked, by vanity place ({@link Garment#PLACES}); the background's until one is. */
+    private Map<String, Garment> clothes = Map.of();
+    private boolean dressed;
+    private Map<Place, ItemStack> worn;
     String name;
+    /** The key of the home picked among the species' offered ones ({@code CharacterNet.HomeLine}); "" when none is offered. */
+    String home = "";
     /** The last rolled name: while the sheet still holds it, a new species or body rolls one to match. */
     private String lastRoll = "";
 
@@ -38,8 +64,17 @@ final class Draft {
         this.view = view;
         species = view.species().isEmpty() ? null : view.species().get(0);
         background = view.backgrounds().isEmpty() ? null : view.backgrounds().get(0);
+        origin = view.origins().isEmpty() ? null : view.origins().get(0);
         look = kit().roll(speciesId(), rng);
+        redress();
         name = rollNameFor();
+        home = homes().isEmpty() ? "" : homes().get(0).key();
+    }
+
+    Draft(CharacterNet.LookView view) {
+        this(new CharacterNet.CreationView(false, List.of(new SpeciesLine(view.species(), "", "", "", "", "", "", "", 0,
+                view.scale(), List.of(), List.of(), List.of())), List.of(), List.of(), List.of(), 0, 0, List.of(), List.of()));
+        look = view.look();
     }
 
     static LookKit kit() { return LookKitLoader.current(); }
@@ -47,14 +82,43 @@ final class Draft {
     String speciesId() { return species == null ? "" : species.id(); }
 
     void species(String id) {
+        String from = speciesId();
+        Appearance whole = look;
+        for (String slot : kit().form(from).bare()) {
+            if (whole.pick(slot).isNone()) whole = whole.with(slot, shed.getOrDefault(slot, Appearance.Pick.NONE));
+        }
         species = view.species().stream().filter(s -> s.id().equals(id)).findFirst().orElse(species);
-        look = kit().fit(look, speciesId(), rng);
+        if (species != null) flaws.removeAll(species.spared());
+        for (String slot : kit().form(speciesId()).bare()) shed.put(slot, whole.pick(slot));
+        look = kit().become(whole, from, speciesId(), rng);
         renameIfRolled();
+        if (!speciesId().equals(from)) home = homes().isEmpty() ? "" : homes().get(0).key();
+    }
+
+    /** The homes offered to the species picked, in the order the sheet lists them. */
+    List<CharacterNet.HomeLine> homes() {
+        return view.homes().stream().filter(h -> h.species().equals(speciesId())).toList();
+    }
+
+    /** The home picked, if any is offered. */
+    Optional<CharacterNet.HomeLine> homeLine() {
+        return homes().stream().filter(h -> h.key().equals(home)).findFirst();
     }
 
     void background(String id) {
         background = view.backgrounds().stream().filter(b -> b.id().equals(id)).findFirst().orElse(background);
         flaws.remove(background.flaw());
+        boons.remove(background.boon());
+        redress();
+    }
+
+    void origin(String id) {
+        origin = view.origins().stream().filter(o -> o.id().equals(id)).findFirst().orElse(origin);
+    }
+
+    /** A species' name as the sheet shows it; its id when the view has none. */
+    String speciesName(String id) {
+        return view.species().stream().filter(s -> s.id().equals(id)).map(SpeciesLine::name).findFirst().orElse(id);
     }
 
     /** Whether a background suits the species picked. */
@@ -66,7 +130,73 @@ final class Draft {
         if (bodyChanged) renameIfRolled();
     }
 
-    void rollLook() { look = kit().roll(speciesId(), rng); }
+    void rollLook() { look(kit().roll(speciesId(), rng)); }
+
+    /** What is worn in a vanity place, {@link Garment#NONE} when nothing is. */
+    Garment garment(Place place) { return clothes.getOrDefault(Wardrobe.id(place), Garment.NONE); }
+
+    void garment(Place place, Garment g) {
+        Map<String, Garment> next = new HashMap<>(clothes);
+        if (g.isNone()) next.remove(Wardrobe.id(place));
+        else next.put(Wardrobe.id(place), g);
+        clothes(next);
+        dressed = true;
+    }
+
+    /** The clothes as the items they will be, but none in a place the species' body is bare in. */
+    Map<Place, ItemStack> worn() {
+        if (worn == null) worn = Wardrobe.stacks(clothes, registries());
+        if (Place.TOP_DOWN.stream().noneMatch(this::barred)) return worn;
+        Map<Place, ItemStack> out = new EnumMap<>(Place.class);
+        worn.forEach((place, stack) -> { if (!barred(place)) out.put(place, stack); });
+        return out;
+    }
+
+    /** Whether the species picked takes nothing in this vanity place (BareBody): the sheet doesn't offer it. */
+    boolean barred(Place place) {
+        return species != null && place.over != null && species.bare().contains(place.over.getName());
+    }
+
+    static RegistryAccess registries() { return Minecraft.getInstance().getConnection().registryAccess(); }
+
+    private void clothes(Map<String, Garment> next) {
+        clothes = Map.copyOf(next);
+        worn = null;
+    }
+
+    /** The background's clothes, unless others were picked. */
+    private void redress() {
+        if (!dressed && background != null) clothes(background.clothes());
+    }
+
+    /** How often a roll puts something in a place, in a hundred: most bodies clothed, fewer hats, a cloak or a mask on some. */
+    private static int rollOdds(Place place) {
+        return switch (place) {
+            case CAPE -> 25;
+            case HEAD -> 55;
+            case FACE -> 15;
+            case NECK, HANDS -> 25;
+            case WAIST -> 40;
+            case CHEST, LEGS, FEET -> 85;
+        };
+    }
+
+    /** Clothes at random, in any colour: something on most places, a cloak on some. */
+    void rollClothes() {
+        dressed = true;
+        Map<String, Garment> next = new HashMap<>();
+        for (Place place : Place.values()) {
+            List<Item> from = Wardrobe.choices(place);
+            if (from.isEmpty() || barred(place) || rng.nextInt(100) >= rollOdds(place)) continue;
+            Item item = from.get(rng.nextInt(from.size()));
+            String colour = Wardrobe.dyeable(item) && rng.nextBoolean() ? DyeColor.byId(rng.nextInt(16)).getName() : "";
+            String second = item instanceof ClothesItem c && c.piece().second() && rng.nextBoolean() ? DyeColor.byId(rng.nextInt(16)).getName() : "";
+            var designs = place == Place.CAPE ? Wardrobe.designs(registries()) : List.<Holder<BannerPattern>>of();
+            String design = designs.isEmpty() ? "" : designs.get(rng.nextInt(designs.size())).getRegisteredName();
+            next.put(Wardrobe.id(place), new Garment(BuiltInRegistries.ITEM.getKey(item).toString(), colour, design, second));
+        }
+        clothes(next);
+    }
 
     void rollName() { name = rollNameFor(); }
 
@@ -82,23 +212,29 @@ final class Draft {
         return lastRoll;
     }
 
-    /** A whole sleeper at random: species, background, traits within the budget, look and name. */
+    /** A whole sleeper at random: species, class (and its clothes), background, traits within the budget, look and name. */
     void rollAll() {
         if (!view.species().isEmpty()) species = view.species().get(rng.nextInt(view.species().size()));
         if (!view.backgrounds().isEmpty()) background = view.backgrounds().get(rng.nextInt(view.backgrounds().size()));
+        if (!view.origins().isEmpty()) origin = view.origins().get(rng.nextInt(view.origins().size()));
         flaws.clear();
         boons.clear();
         List<Line> flawPool = new ArrayList<>(view.flaws());
-        flawPool.removeIf(f -> background != null && f.id().equals(background.flaw()));
+        flawPool.removeIf(f -> !open(f.id()));
         Collections.shuffle(flawPool, rng);
         int flawCount = rng.nextInt(Math.min(view.maxFlaws(), flawPool.size()) + 1);
         for (int i = 0; i < flawCount; i++) flaws.add(flawPool.get(i).id());
         List<Line> boonPool = new ArrayList<>(view.feats());
+        boonPool.removeIf(f -> background != null && f.id().equals(background.boon()));
         Collections.shuffle(boonPool, rng);
         int boonCount = Math.min(Math.min(view.maxBoons(), boonPool.size()), Math.max(0, budget()));
         for (int i = 0; i < boonCount; i++) boons.add(boonPool.get(i).id());
         look = kit().roll(speciesId(), rng);
+        dressed = false;
+        redress();
         name = rollNameFor();
+        List<CharacterNet.HomeLine> offered = homes();
+        home = offered.isEmpty() ? "" : offered.get(rng.nextInt(offered.size())).key();
     }
 
     /** Trait points: the species' plus one per flaw. */
@@ -107,20 +243,34 @@ final class Draft {
     /** Trait points left after the boons. */
     int pointsLeft() { return budget() - boons.size(); }
 
-    boolean canTakeBoon() { return boons.size() < view.maxBoons(); }
-
-    boolean canTakeFlaw(String id) {
-        return flaws.size() < view.maxFlaws() && (background == null || !background.flaw().equals(id));
+    /**
+     * Why a boon or flaw can't be taken now, as a lang key suffix ({@code exile_core.creation.why.}): "background" when
+     * the background already gives it, "spared" when the species can't take it, "full" when the slots are; null when
+     * it can, or is taken.
+     */
+    String closed(boolean boon, String id) {
+        if (background != null && id.equals(boon ? background.boon() : background.flaw())) return "background";
+        if (!boon && species != null && species.spared().contains(id)) return "spared";
+        Set<String> set = boon ? boons : flaws;
+        return !set.contains(id) && set.size() >= (boon ? view.maxBoons() : view.maxFlaws()) ? "full" : null;
     }
 
-    void toggle(Set<String> set, String id) {
-        if (!set.remove(id)) set.add(id);
+    /** Takes a boon or flaw, or drops it when it is taken. */
+    void toggle(boolean boon, String id) {
+        Set<String> set = boon ? boons : flaws;
+        if (!set.remove(id) && closed(boon, id) == null) set.add(id);
+    }
+
+    /** Whether a flaw is neither the background's own nor one the species is spared. */
+    private boolean open(String flaw) {
+        return (background == null || !background.flaw().equals(flaw)) && (species == null || !species.spared().contains(flaw));
     }
 
     /** What stops the sheet now, as a lang key suffix, or null when it can be woken. */
     String problem() {
         if (species == null) return "species";
         if (background == null) return "background";
+        if (origin == null && !view.origins().isEmpty()) return "origin";
         if (Naming.clean(name).isEmpty()) return "name";
         if (pointsLeft() < 0) return "points";
         if (!look.wellFormed()) return "look";
@@ -128,7 +278,8 @@ final class Draft {
     }
 
     Sheet sheet() {
-        return new Sheet(name, species.id(), background.id(), List.copyOf(boons), List.copyOf(flaws), look);
+        return new Sheet(name, species.id(), background.id(), origin == null ? "" : origin.id(), List.copyOf(boons),
+                List.copyOf(flaws), look, clothes);
     }
 
     Optional<Line> feat(String id) { return find(view.feats(), id); }

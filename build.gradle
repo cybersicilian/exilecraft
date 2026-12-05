@@ -12,6 +12,14 @@ tasks.named('wrapper', Wrapper).configure {
 // The mods are the subprojects under mods/ (exile-rules, under libs/, is not one).
 def mods = subprojects.findAll { it.projectDir.parentFile.name == 'mods' }
 
+// A jar is written as a new file, never over the old one: a game already running from build/libs keeps reading the file
+// it opened. Written in place, the old one turned to garbage under a running game and its worldgen died.
+subprojects {
+    tasks.withType(Jar).configureEach {
+        doFirst { it.archiveFile.get().asFile.delete() }
+    }
+}
+
 // `./gradlew buildMods` builds every mod; each copies its jar to mods/<mod>/dist/<modid>.jar.
 tasks.register('buildMods') {
     group = 'build'

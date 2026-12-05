@@ -14,7 +14,7 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * Running water: plain water (the same fluid, a source a bucket takes) that remembers which way its stream runs. The
- * drainage carving lays it in every stream, so the stream shows the flowing texture turned downstream and carries
+ * drainage lays it in every stream and along the top of every river, so the water shows the flowing texture turned downstream and carries
  * whatever floats in it, a boat someone rides included, by vanilla's own fluid push (StreamFlowMixin hands the stored
  * direction to FlowingFluid.getFlow). Water it spreads, and water a bucket puts back, is plain water.
  */

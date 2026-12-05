@@ -1,10 +1,18 @@
 {
   "entity": "minecraft:fox",
-  "kind": "creature",
+  "kind": "critter",
   "act": 1,
   "habitat": [
     "#minecraft:is_taiga",
     "minecraft:grove"
+  ],
+  "prey": [
+    "minecraft:chicken",
+    "minecraft:rabbit",
+    "minecraft:cod",
+    "minecraft:salmon",
+    "minecraft:tropical_fish",
+    "minecraft:turtle"
   ],
   "lore": "exile_core.bestiary.minecraft.fox.lore",
   "behaviour": "exile_core.bestiary.minecraft.fox.behaviour"

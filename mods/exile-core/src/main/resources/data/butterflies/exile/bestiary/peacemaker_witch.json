@@ -1,0 +1,12 @@
+{
+  "entity": "butterflies:peacemaker_witch",
+  "kind": "monster",
+  "act": 1,
+  "level": 10,
+  "habitat": [
+    "#c:is_swamp",
+    "minecraft:swamp_hut"
+  ],
+  "lore": "exile_bestiary.account.butterflies.peacemaker_witch",
+  "behaviour": "exile_core.bestiary.butterflies.peacemaker_witch.behaviour"
+}

@@ -75,8 +75,9 @@ public final class AlchemySolver {
                                  List<AlchemyStep> steps) {
         AlchemyCauldron c = replay(map, cfg, brewer, steps, ingredients);
         double reach = node.catchRadius() * brewer.catchMultiplier();
-        for (int i = 0; i < MAX_ADDS && c.marker().distance(node.pos()) > reach * AIM; i++) {
-            double best = c.marker().distance(node.pos()) - 1e-9;
+        for (int i = 0; i < MAX_ADDS && (c.held().isEmpty() || c.marker().distance(node.pos()) > reach * AIM); i++) {
+            // the bare base brews nothing, so the first ingredient goes in even where it can't bring the marker closer
+            double best = c.held().isEmpty() ? Double.MAX_VALUE : c.marker().distance(node.pos()) - 1e-9;
             List<AlchemyStep> bestSteps = null;
             for (AlchemyIngredient ing : pool) {
                 for (double g : GRINDS) {

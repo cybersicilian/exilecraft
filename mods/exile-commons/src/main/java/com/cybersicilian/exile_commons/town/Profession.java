@@ -12,10 +12,24 @@ import java.util.Map;
  * @param output    units a level-1 worker makes per day at mood 50 (factor 1)
  * @param inputs    commodity units used per unit made
  * @param skill     the Exile Core skill it levels
+ * @param offSeason a trade from the land: what it makes when its own product is out of season (null: none;
+ *                  docs/seasons.md § N1, a farmer fells timber in winter)
+ * @param surplus   it takes its inputs only above the town's target stock of them (the preserver, § N2)
  */
 public record Profession(String id, RoomType workRoom, String product, double output, Map<String, Double> inputs,
-                         String skill) {
+                         String skill, String offSeason, boolean surplus) {
     public static final int MAX_LEVEL = com.cybersicilian.exile.rules.work.StationPace.MAX_LEVEL;
+
+    /** A trade with no seasons of its own. */
+    public Profession(String id, RoomType workRoom, String product, double output, Map<String, Double> inputs,
+                      String skill) {
+        this(id, workRoom, product, output, inputs, skill, null, false);
+    }
+
+    /** Whether it makes from the land, so the season's yield is on its product. */
+    public boolean fromLand() {
+        return inputs.isEmpty();
+    }
 
     /** Output multiplier for a skill level: +2% a level, so level 99 makes about three times level 1. Shared with
      *  station work's pace ({@link com.cybersicilian.exile.rules.work.StationPace#levelFactor}). */

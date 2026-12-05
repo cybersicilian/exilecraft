@@ -1,5 +1,9 @@
 package com.cybersicilian.exile_legends.raids.invasion;
 
+import com.cybersicilian.exile.rules.defence.Muster;
+import com.cybersicilian.exile.rules.defence.RaidRole;
+import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -14,11 +18,13 @@ public final class InvasionPlan {
     public static final long WAVE_TICKS = 2400;
     /** The next wave comes once the one on the field is down to this share of its points. */
     public static final double WAVE_BREAK = 0.3;
-    /** Each extra player watching adds this share to every group, up to {@link #MAX_SCALE}. */
-    public static final double PER_PLAYER = 0.5;
-    public static final double MAX_SCALE = 3.0;
+    /** Each extra player watching adds this share to every group, up to {@link #MAX_SCALE} (exile-rules' {@link Muster}). */
+    public static final double PER_PLAYER = Muster.PER_PLAYER;
+    public static final double MAX_SCALE = Muster.MAX_SCALE;
     /** Breachers break blocks no tougher than planks and doors (3.0); stone (6.0) holds. */
     public static final float BREACH_RESISTANCE = 3.0F;
+    /** Sappers dig through blocks softer than stone bricks (6.0): a footing of these, or water or lava, stops them. */
+    public static final float SAP_RESISTANCE = com.cybersicilian.exile.rules.defence.Assault.SAP_RESISTANCE;
     /** Each wave comes from this far round the town from the last (135 degrees), so one wall isn't enough. */
     public static final double SIDE_STEP = Math.PI * 3 / 4;
     /** Town safety won on victory and lost on defeat (0 to 100). */
@@ -154,8 +160,7 @@ public final class InvasionPlan {
 
     /** How many of a group come, with {@code players} watching. */
     public static int count(int base, int players) {
-        double scale = Math.min(MAX_SCALE, 1 + PER_PLAYER * Math.max(0, players - 1));
-        return (int) Math.ceil(base * scale);
+        return (int) Math.ceil(base * Muster.scale(players));
     }
 
     /** The angle (radians, 0 = east) wave {@code wave} comes from, given where the first came from. */
@@ -167,6 +172,34 @@ public final class InvasionPlan {
     /** Whether a breacher may break a block: not unbreakable, and no tougher than planks. */
     public static boolean breakable(float hardness, float blastResistance) {
         return hardness >= 0 && blastResistance <= BREACH_RESISTANCE;
+    }
+
+    /**
+     * The herald's words for the roles a night brings, the line's fighters going without saying: "climbers, sappers and
+     * archers"; empty for fighters alone.
+     */
+    public static String roleWords(Collection<RaidRole> roles) {
+        List<String> w = new ArrayList<>();
+        for (RaidRole r : RaidRole.values()) if (r != RaidRole.FIGHTER && roles.contains(r)) w.add(word(r));
+        if (w.size() <= 1) return w.isEmpty() ? "" : w.get(0);
+        return String.join(", ", w.subList(0, w.size() - 1)) + " and " + w.get(w.size() - 1);
+    }
+
+    private static String word(RaidRole r) {
+        return switch (r) {
+            case FIGHTER -> "fighters";
+            case RANGED -> "archers";
+            case SHIELD -> "shield bearers";
+            case BREACHER -> "breachers";
+            case CLIMBER -> "climbers";
+            case SAPPER -> "sappers";
+            case FLIER -> "fliers";
+            case THIEF -> "thieves";
+            case ARSONIST -> "fire-throwers";
+            case LANDER -> "landing parties";
+            case ERUPTER -> "burrowers";
+            case BOMBARD -> "bombards";
+        };
     }
 
     /** Eight-point compass word for an angle (0 = east, clockwise in Minecraft's x/z). */

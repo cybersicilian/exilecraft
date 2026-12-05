@@ -23,6 +23,11 @@ culture (docs/naming.md) or the tongue's own `sounds`.
 | Umvuthi (`umvuthi`) | the Umvuthana | Umvuthana | |
 | Cinderspeech (`cinder`) | piglins and brutes | Piglin | Hollowtongue |
 | Between-speech (`between`) | endermen, spirits | Endling | |
+| Urun (`urun`) | nobody now: the order's old speech, cut on stones, posts and bells | | the Order's Cant, Vigil |
+
+Urun is a real language with its own grammar ([urun.md](urun.md)). Its texts are written in it by `tools/urun`,
+each word with the word of ours it stands for (`rukut|oak`), so a reader sees the words they know in Urun's own order
+and the rest as cut. Any tongue can be written that way.
 
 A new one is a file: `name`, `people` (a faction id), `culture` or `sounds`, `species` and `cultures` born to it,
 `speakers` (entity ids), `kin`, `mutters` (lang keys).
@@ -55,6 +60,6 @@ The Ledger's Tongues page lists each tongue studied or born to and how much of i
 - Core `tongue/`: `Tongues` (data, sent to clients through `ViewerTables`), `Hearing` (what each listener makes of it,
   and what they learn), `TongueStudy` (per character), `Heard` (in the packet), `client/TongueText` (writes the line, on
   the client, so it is in the reader's own game language before it is garbled).
-- Tests: `TongueTest` (rules), `LinguisticsGameTest` (Core).
+- Tests: `TongueTest` (rules); `LinguisticsGameTest` and `LinguisticsPerksGameTest` (Core: every unlock, perk and bonus).
 - Next: [#1725](https://github.com/cybersicilian/exilecraft/issues/1725), more in other tongues (landmark books, the
   talk box, letters).

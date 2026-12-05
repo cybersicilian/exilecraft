@@ -1,6 +1,6 @@
 {
   "entity": "butterflies:orizaba",
-  "kind": "creature",
+  "kind": "critter",
   "act": 0,
   "habitat": [
     "#minecraft:is_jungle"

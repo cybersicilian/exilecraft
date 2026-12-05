@@ -50,8 +50,6 @@ public final class WeatherHazards {
             TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "face_covering"));
     public static final ResourceKey<DamageType> SANDSTORM =
             ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "sandstorm"));
-    /** Background whose holders read the weather ahead, as the feat does. */
-    static final String FISHER = "fisher";
     static final String WEATHERWISE = "weatherwise";
     /** Storms a player was already warned of, newest last; bounded. */
     private static final Map<UUID, Set<Long>> WARNED = new HashMap<>();
@@ -107,7 +105,8 @@ public final class WeatherHazards {
         Storm s = Sky.whiteoutAt(level, at);
         boolean openSky = level.canSeeSky(at.above());
         Exposure.Hazard h = s == null ? Exposure.Hazard.NONE : Exposure.hazard(c, s.kind(), s.intensity(), openSky);
-        FROST.put(p.getUUID(), h == Exposure.Hazard.CHILL ? Exposure.frostCap(c, s.intensity(), warm(p)) : 0);
+        FROST.put(p.getUUID(), h == Exposure.Hazard.CHILL ? (int) Math.min(Exposure.FULLY_FROZEN, Exposure.frostCap(c, s.intensity(), warm(p))
+                * com.cybersicilian.exile_core.resist.Resistances.lands(p, com.cybersicilian.exile.rules.resist.Resist.COLD)) : 0);
         if (h == Exposure.Hazard.SCOUR && level.getGameTime() % c.scourTicks() < 20) scour(p, c);
     }
 
@@ -137,7 +136,7 @@ public final class WeatherHazards {
 
     /** Whether the player reads the weather ahead. */
     static boolean forecasts(ServerPlayer p) {
-        return ExileSkills.hasFeat(p, WEATHERWISE) || FISHER.equals(ExileSkills.progress(p).background());
+        return ExileSkills.hasFeat(p, WEATHERWISE);
     }
 
     /** Warns the player once of the worst storm on its way to them, if they read the weather. */

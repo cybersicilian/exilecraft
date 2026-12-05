@@ -1,5 +1,5 @@
 {
-  "_note": "Your own grid: the inventory's grid (1x1, grown to 3x3 by Construction's carpentry perks), and any vanilla crafting menu. It makes the stump's recipes too, the table's (\"also\", Ian 2026-11-29), and any one-ingredient recipe no station file names; later stations (workbench, benches) keep theirs. A log here makes planks. The stump has no recipe: a bark strip here makes a crafting mat, and the mat laid on a log makes the stump (crafting/CraftingMatItem, Ian 2026-11-30). Crafting by hand takes time (exile-rules CraftTime).",
+  "_note": "Your own grid: the inventory's grid (shut until Construction's Joinery opens 2x2, then 3x3 with Fine Work; Ian 2026-12-02), and any vanilla crafting menu. It makes the stump's recipes too, the table's (\"also\", Ian 2026-11-29), and any one-ingredient recipe no station file names; later stations (workbench, benches) keep theirs. A log here makes planks. The stump has no recipe: a knife on the top of a log makes it (crafting/LogStumps, Exile Tinkers act0/StumpCut). Crafting by hand takes time (exile-rules CraftTime).",
   "station": "exile_core:hand",
   "skill": "construction",
   "xp_per_ingredient": 0,

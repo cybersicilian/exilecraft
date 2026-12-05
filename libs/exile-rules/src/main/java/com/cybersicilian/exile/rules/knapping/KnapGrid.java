@@ -5,8 +5,10 @@ import java.util.List;
 /**
  * Knapping's fit rule: an 8x8 grid of chips on a knapping surface, held as one {@code long} (bit {@code y * 8 + x}
  * set while the chip at column x, row y is still there). A pattern is the same kind of mask: the chips the finished
- * piece keeps. Each strike knocks one chip off; knock off one the pattern keeps and the piece is ruined; when the
- * chips left are exactly the pattern, the piece is done.
+ * piece keeps. Each strike knocks one chip off. Knock off one the pattern keeps and the piece is nicked, not ruined:
+ * knapping forgives as whittling does (Ian, 2026-12-04), so the stone breaks only at the {@link #BREAK_AT}th nick, as
+ * a whittled piece splits at {@link CarveGrid#SPLIT_AT}, and a finished piece is graded by its nicks the same way
+ * ({@link CarveGrid#grade}). When no chip outside the pattern is left, the piece is done.
  *
  * <p>Pure Java (no Minecraft), so it is tested here; Exile Tinkers' knapping surface block entity runs it.
  */
@@ -15,14 +17,16 @@ public final class KnapGrid {
     public static final int SIZE = 8;
     /** A fresh surface: every chip there. */
     public static final long FULL = -1L;
+    /** Nicks that break the stone: whittling's {@link CarveGrid#SPLIT_AT}, so the two forgive alike. */
+    public static final int BREAK_AT = CarveGrid.SPLIT_AT;
 
     /** What a strike did. */
     public enum Outcome {
         /** Nothing there to knock off (or outside the grid). */
         EMPTY,
-        /** A chip came off and the piece is still on its way. */
+        /** A chip came off (perhaps one the pattern keeps: a nick) and the piece is still on its way. */
         CHIPPED,
-        /** A chip the pattern keeps came off: the piece is spoiled. */
+        /** The chip that came off was a nick too many: the piece is spoiled. */
         RUINED,
         /** The last chip outside the pattern came off: the piece is finished. */
         DONE
@@ -54,14 +58,19 @@ public final class KnapGrid {
         return inGrid(x, y) ? chips & ~bit(x, y) : chips;
     }
 
-    /** Whether the pattern can still be reached: every chip it keeps is still there. */
-    public static boolean fits(long chips, long pattern) {
-        return (pattern & ~chips) == 0;
+    /** The chips the pattern keeps that have been knocked off. */
+    public static int nicks(long chips, long pattern) {
+        return Long.bitCount(pattern & ~chips);
     }
 
-    /** Whether the chips left are exactly the pattern. */
+    /** Whether the pattern can still be made: fewer than {@link #BREAK_AT} of its chips are knocked off. */
+    public static boolean fits(long chips, long pattern) {
+        return nicks(chips, pattern) < BREAK_AT;
+    }
+
+    /** Whether no chip outside the pattern is left (the piece may be nicked). */
     public static boolean done(long chips, long pattern) {
-        return chips == pattern;
+        return (chips & ~pattern) == 0;
     }
 
     /** Chips still to knock off before the pattern is reached (0 when done or when it can no longer fit). */
@@ -75,7 +84,7 @@ public final class KnapGrid {
             return new Strike(Outcome.EMPTY, chips);
         }
         long after = remove(chips, x, y);
-        if ((pattern & bit(x, y)) != 0) {
+        if (nicks(after, pattern) >= BREAK_AT) {
             return new Strike(Outcome.RUINED, after);
         }
         return new Strike(done(after, pattern) ? Outcome.DONE : Outcome.CHIPPED, after);

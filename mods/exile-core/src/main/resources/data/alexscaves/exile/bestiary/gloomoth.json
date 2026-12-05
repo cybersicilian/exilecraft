@@ -1,6 +1,6 @@
 {
   "entity": "alexscaves:gloomoth",
-  "kind": "creature",
+  "kind": "critter",
   "act": 6,
   "habitat": [
     "alexscaves:forlorn_hollows"

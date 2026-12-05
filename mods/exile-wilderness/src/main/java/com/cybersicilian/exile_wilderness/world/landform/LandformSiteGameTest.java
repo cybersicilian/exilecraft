@@ -1,7 +1,11 @@
 package com.cybersicilian.exile_wilderness.world.landform;
 
+import com.cybersicilian.exile_core.world.WarmSprings;
 import com.cybersicilian.exile_wilderness.ExileWilderness;
+import java.util.HashSet;
+import java.util.Set;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -51,6 +55,44 @@ public final class LandformSiteGameTest {
         Tag saved = LandformSite.CODEC.encodeStart(NbtOps.INSTANCE, site).getOrThrow();
         if (!site.equals(LandformSite.CODEC.parse(NbtOps.INSTANCE, saved).getOrThrow())) {
             helper.fail("The site should come back unchanged from its chunk's save");
+            return;
+        }
+        helper.succeed();
+    }
+
+    /** Travertine terraces (#1783): stepped pools that hold their water and read warm, and a site of their own. */
+    @GameTest(template = "empty")
+    public static void terracePoolsHoldAndReadWarm(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos at = place(level, "travertine_terraces", helper.absolutePos(BlockPos.ZERO).offset(1600, 0, 1800));
+        if (at == null) {
+            helper.fail("The travertine terraces should be registered");
+            return;
+        }
+        Set<Integer> levels = new HashSet<>();
+        for (BlockPos p : BlockPos.betweenClosed(at.offset(-22, -2, -22), at.offset(22, 12, 22))) {
+            if (!level.getBlockState(p).is(Blocks.WATER)) {
+                continue;
+            }
+            levels.add(p.getY());
+            for (Direction side : Direction.Plane.HORIZONTAL) {
+                if (level.getBlockState(p.relative(side)).isAir()) {
+                    helper.fail("A terrace pool would spill at " + p);
+                    return;
+                }
+            }
+            if (levels.size() == 1 && !WarmSprings.near(level, p.above())) {
+                helper.fail("A terrace pool should read warm at " + p);
+                return;
+            }
+        }
+        if (levels.size() < 3) {
+            helper.fail("The pools should step up the mound, found water at " + levels);
+            return;
+        }
+        LandformSite site = LandformSite.at(level, at);
+        if (site == null || !site.kind().equals("travertine_terraces")) {
+            helper.fail("The terraces should be a named place, got " + site);
             return;
         }
         helper.succeed();

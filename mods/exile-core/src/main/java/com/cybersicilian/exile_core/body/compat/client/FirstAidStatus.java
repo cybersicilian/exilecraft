@@ -3,16 +3,20 @@ package com.cybersicilian.exile_core.body.compat.client;
 import com.cybersicilian.exile_core.body.client.BodyClient;
 import ichttt.mods.firstaid.api.medicine.MedicineStatusDisplay;
 import ichttt.mods.firstaid.client.MedicineStatusClientHelper;
+import ichttt.mods.firstaid.client.gui.KnockdownNoticeScreen;
 import ichttt.mods.firstaid.common.damagesystem.PlayerDamageModel;
 import ichttt.mods.firstaid.common.util.CommonUtils;
 import java.util.List;
 import net.minecraft.world.entity.player.Player;
+import net.neoforged.neoforge.client.event.ScreenEvent;
+import net.neoforged.neoforge.common.NeoForge;
 
 /**
  * First Aid New's downed countdown and medicine states, read on the client from the damage model First Aid syncs
  * (#283), for the HUD plate's figure: the torso drains while you're downed, and each medicine in effect (by the
- * medicine's own status colour) or a withdrawal episode is a drop beside the figure, like a sickness. Only loaded
- * with First Aid: nothing outside {@code body/compat} names its classes.
+ * medicine's own status colour) or a withdrawal episode is a drop beside the figure, like a sickness. First Aid's
+ * knockdown rules popup never opens (Ian, 2 Dec 2026; #1259). Only loaded with First Aid: nothing outside
+ * {@code body/compat} names its classes.
  */
 public final class FirstAidStatus {
     /** Withdrawal's drop: a bruised violet. */
@@ -28,6 +32,10 @@ public final class FirstAidStatus {
     /** Called from the client init when First Aid is loaded. */
     public static void init() {
         BodyClient.status = FirstAidStatus::read;
+        // Cancelled as it opens, not closed: First Aid queues a notice that closes unconfirmed to open again.
+        NeoForge.EVENT_BUS.addListener((ScreenEvent.Opening e) -> {
+            if (e.getNewScreen() instanceof KnockdownNoticeScreen) e.setCanceled(true);
+        });
     }
 
     static BodyClient.Status read(Player p) {

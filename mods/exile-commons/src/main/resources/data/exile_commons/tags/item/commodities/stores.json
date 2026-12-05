@@ -1,0 +1,30 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:dried_kelp",
+    {
+      "id": "expandeddelight:cheese_wheel",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:cheese_slice",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:goat_cheese_wheel",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:goat_cheese_slice",
+      "required": false
+    },
+    {
+      "id": "wok_and_bowl:cured_meat",
+      "required": false
+    },
+    {
+      "id": "twilightforest:meef_jerky",
+      "required": false
+    }
+  ]
+}

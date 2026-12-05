@@ -139,6 +139,7 @@ public final class PlayerData implements INBTSerializable<CompoundTag> {
     @Override
     public void deserializeNBT(HolderLookup.Provider provider, CompoundTag tag) {
         progress = tag.contains("progress") ? ProgressNbt.read(tag.getCompound("progress")) : ProgressNbt.fromLegacyXp(tag.getCompound("xp"));
+        com.cybersicilian.exile_core.skills.SkillTable.tree().seed(progress);
         calories = new CalorieReserve(CFG.maxCalories(), tag.contains("calories") ? tag.getDouble("calories") : CFG.maxCalories() / 2.0);
         stomach = new Stomach(CFG);
         ListTag meals = tag.getList("stomach", Tag.TAG_COMPOUND);
@@ -162,15 +163,20 @@ public final class PlayerData implements INBTSerializable<CompoundTag> {
                 : String.format("Meals x%.2f  Home x%.2f  =  x%.2f", mealsMultiplier(), homeMultiplier(), multiplier()));
         out.add(String.format("Character level %d  (%d level-up drafts waiting)", progress.characterLevel(),
                 progress.draftsPending()));
-        for (Skill.Area a : Skill.Area.values()) {
-            StringBuilder line = new StringBuilder(a.id()).append(":");
-            for (Skill s : a.skills()) {
-                if (!progress.discovered(s)) continue;   // a skill is unknown until it first trains
-                line.append(' ').append(s.id()).append(' ').append(level(s));
-                if (progress.legendary(s) > 0) line.append('*');
-            }
-            out.add(line.toString());
+        var tree = com.cybersicilian.exile_core.skills.SkillTable.tree();
+        for (var sup : tree.superskills()) {
+            if (sup.skills().stream().noneMatch(progress::discovered)) continue;   // unknown until something under it trains
+            out.add(summary(new StringBuilder().append(mark(sup.skill())).append(':'), sup.skills()));
         }
+        List<Skill> loose = tree.loose(List.of(Skill.values())).stream().filter(progress::discovered).toList();
+        if (!loose.isEmpty()) out.add(summary(new StringBuilder("other:"), loose));
         return out;
     }
+
+    private String summary(StringBuilder line, List<Skill> skills) {
+        for (Skill s : skills) if (progress.discovered(s)) line.append(' ').append(mark(s));
+        return line.toString();
+    }
+
+    private String mark(Skill s) { return s.id() + ' ' + level(s) + (progress.legendary(s) > 0 ? "*" : ""); }
 }

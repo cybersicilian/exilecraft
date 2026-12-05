@@ -82,10 +82,13 @@ public final class Ledger {
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
-    /** Server to client: XP just given to a skill, with the multiplier it was given at, for the HUD ticker. */
-    /** A skill gain, by skill id and area, so a client learns a data skill (a niche one) from its first gain. */
-    public record Gain(String skill, String area, long amount, int level, float fraction, float multiplier, boolean leveled)
-            implements CustomPacketPayload {
+    /**
+     * Server to client: XP just given to a skill, with the multiplier it was given at, for the HUD ticker; by skill id
+     * and area, so a client learns a data skill (a niche one) from its first gain. {@code held}: the XP went to the
+     * party rubber band's cache instead (docs/companies.md), and the ticker shows it muted.
+     */
+    public record Gain(String skill, String area, long amount, int level, float fraction, float multiplier, boolean leveled,
+            boolean held) implements CustomPacketPayload {
         public static final Type<Gain> TYPE = new Type<>(id("ledger_gain"));
         public static final StreamCodec<FriendlyByteBuf, Gain> CODEC = StreamCodec.of(
                 (buf, g) -> {
@@ -96,9 +99,10 @@ public final class Ledger {
                     buf.writeFloat(g.fraction);
                     buf.writeFloat(g.multiplier);
                     buf.writeBoolean(g.leveled);
+                    buf.writeBoolean(g.held);
                 },
                 buf -> new Gain(buf.readUtf(), buf.readUtf(), buf.readVarLong(), buf.readVarInt(), buf.readFloat(),
-                        buf.readFloat(), buf.readBoolean()));
+                        buf.readFloat(), buf.readBoolean(), buf.readBoolean()));
 
         /** The skill gained, registered on this side if it is new here. */
         public Skill skillOf() { return Skill.of(skill, Skill.Area.byId(area)); }
@@ -107,8 +111,8 @@ public final class Ledger {
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
-    /** Server to client: what the HUD shows without the book (the multiplier, how many level-up offers wait). */
-    public record Hud(float multiplier, float meals, float home, int drafts, boolean noCalories)
+    /** Server to client: what the HUD shows without the book (the multiplier, your level, how many level-up offers wait). */
+    public record Hud(float multiplier, float meals, float home, int level, int drafts, boolean noCalories)
             implements CustomPacketPayload {
         public static final Type<Hud> TYPE = new Type<>(id("ledger_hud"));
         public static final StreamCodec<FriendlyByteBuf, Hud> CODEC = StreamCodec.of(
@@ -116,19 +120,20 @@ public final class Ledger {
                     buf.writeFloat(h.multiplier);
                     buf.writeFloat(h.meals);
                     buf.writeFloat(h.home);
+                    buf.writeVarInt(h.level);
                     buf.writeVarInt(h.drafts);
                     buf.writeBoolean(h.noCalories);
                 },
-                buf -> new Hud(buf.readFloat(), buf.readFloat(), buf.readFloat(), buf.readVarInt(), buf.readBoolean()));
+                buf -> new Hud(buf.readFloat(), buf.readFloat(), buf.readFloat(), buf.readVarInt(), buf.readVarInt(), buf.readBoolean()));
 
-        public static final Hud EMPTY = new Hud(1f, 1f, 1f, 0, false);
+        public static final Hud EMPTY = new Hud(1f, 1f, 1f, 0, 0, false);
 
         public boolean waiting() { return drafts > 0; }
 
         /** Equal up to rounding the HUD can't show. */
         boolean sameAs(Hud o) {
             return o != null && Math.abs(multiplier - o.multiplier) < 0.005f && Math.abs(meals - o.meals) < 0.005f
-                    && Math.abs(home - o.home) < 0.005f && drafts == o.drafts && noCalories == o.noCalories;
+                    && Math.abs(home - o.home) < 0.005f && level == o.level && drafts == o.drafts && noCalories == o.noCalories;
         }
 
         @Override
@@ -198,7 +203,7 @@ public final class Ledger {
         PlayerData d = ExileXp.of(player);
         Progress p = d.progress();
         return new Hud((float) d.multiplier(), (float) d.mealsMultiplier(), (float) d.homeMultiplier(),
-                p.draftsPending(), d.starvedOfXp());
+                p.characterLevel(), p.draftsPending(), d.starvedOfXp());
     }
 
     public static void syncHud(ServerPlayer player, boolean force) {
@@ -210,13 +215,22 @@ public final class Ledger {
 
     /** Called by {@link ExileXp} after every award that gave something. */
     public static void gained(ServerPlayer player, Skill skill, long amount, boolean leveled) {
+        gain(player, skill, amount, leveled, false);
+    }
+
+    /** Called by {@link ExileXp} when the party's rubber band held an award: the ticker shows it muted. */
+    public static void held(ServerPlayer player, Skill skill, long amount) {
+        if (amount > 0) gain(player, skill, amount, false, true);
+    }
+
+    private static void gain(ServerPlayer player, Skill skill, long amount, boolean leveled, boolean held) {
         PlayerData d = ExileXp.of(player);
         long xp = d.xp(skill);
         int level = com.cybersicilian.exile.rules.XpCurve.levelForXp(xp);
         long from = com.cybersicilian.exile.rules.XpCurve.xpForLevel(level);
         long to = level >= com.cybersicilian.exile.rules.XpCurve.MAX_LEVEL ? from : com.cybersicilian.exile.rules.XpCurve.xpForLevel(level + 1);
         float fraction = to == from ? 1f : (float) (xp - from) / (to - from);
-        ToClient.send(player, new Gain(skill.id(), skill.area().id(), amount, level, fraction, (float) d.multiplier(), leveled));
+        ToClient.send(player, new Gain(skill.id(), skill.area().id(), amount, level, fraction, (float) d.multiplier(), leveled, held));
         if (leveled) syncHud(player, false);
     }
 

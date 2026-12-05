@@ -27,8 +27,8 @@ import net.neoforged.neoforge.common.NeoForge;
  * Optional client adapter: load only when {@code irons_spellbooks} is present. Iron's bar is the plate's mana vital,
  * and a cast or a waiting recast is a plate gauge (a wand): it fills as a cast charges and drains as a recast's window
  * closes, lit when a recast is ready. Iron's own mana, cast and recast layers, which print numbers, are off (#340).
- * Iron's spell bar (glyphs only, its frames recoloured into the kit by {@code tools/gui/kit_textures.py}) stands on
- * the plate's left wing instead of beside the hotbar, where the wing now sits; the wheel is restyled by
+ * Iron's spell bar (glyphs only, its frames recoloured by {@code tools/gui/dusk_textures.py}) stands left of
+ * the hotbar, clear of the body figure; the wheel is restyled by
  * {@code mixin/compat/irons/client/SpellWheelKitMixin}.
  */
 public final class IronsSpellbooksCompat {
@@ -36,7 +36,7 @@ public final class IronsSpellbooksCompat {
     private static final ResourceLocation CASTING = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "casting");
     private static final Set<ResourceLocation> REPLACED = Set.of(irons("mana_overlay"), irons("cast_bar"), irons("recast_bar"));
     private static final ResourceLocation SPELL_BAR = irons("spell_bar");
-    /** Iron's spell bar slot sprite, and the air between the bar and the wing it stands on. */
+    /** Iron's spell bar slot sprite, and the air under the bar. */
     private static final int SLOT = 22, GAP = 2;
     private static final int COLOUR = 0xFF8FC8FF;
     private static final float LOW_FRACTION = 0.15F;
@@ -63,7 +63,7 @@ public final class IronsSpellbooksCompat {
     }
 
     /**
-     * Draws Iron's spell bar moved to stand centred on the left wing, and says so; false (Iron's draws it where it
+     * Draws Iron's spell bar moved to stand left of the hotbar, and says so; false (Iron's draws it where it
      * likes) while the plate is hidden, before the bar has laid out its slots, or when the player has anchored or
      * offset it themselves in Iron's client config.
      */

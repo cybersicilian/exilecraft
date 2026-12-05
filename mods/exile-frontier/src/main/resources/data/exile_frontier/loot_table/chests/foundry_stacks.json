@@ -1,0 +1,109 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 3,
+        "max": 5
+      },
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_frontier:site/foundry/lore_act4",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_frontier:site/foundry/inks_act4",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_frontier:site/foundry/glyphs_act4",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_frontier:site/foundry/pictures_act4",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_frontier:site/foundry/instruments_act4",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_frontier:site/foundry/light_act4",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_frontier:site/foundry/records_act4",
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_frontier:site/foundry/scroll",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_frontier:site/foundry/scroll_fine",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_frontier:site/foundry/sigils_act4",
+          "weight": 3
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.6
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 15,
+            "max": 40
+          }
+        }
+      ],
+      "name": "exile_coins"
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 100,
+            "max": 300
+          }
+        }
+      ],
+      "name": "exile_coins",
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.6
+        }
+      ]
+    }
+  ]
+}

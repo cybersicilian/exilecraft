@@ -1,0 +1,12 @@
+{
+  "entity": "tide:spore_stalker",
+  "kind": "critter",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#c:is_mushroom"
+  ],
+  "drops": "tide:entities/spore_stalker",
+  "lore": "exile_bestiary.account.tide.spore_stalker",
+  "behaviour": "exile_core.bestiary.tide.spore_stalker.behaviour"
+}

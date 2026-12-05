@@ -6,7 +6,6 @@
     "kind": "flag"
   },
   "work_block": "minecraft:lectern",
-  "skin": "exile_frontier:textures/entity/resident/archivist.png",
   "slim": true,
   "room": "bedroom",
   "dialogue": {

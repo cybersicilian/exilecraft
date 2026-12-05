@@ -1,8 +1,9 @@
 {
   "skill": "farming",
   "area": "settle",
-  "trained_by": "Planting in a crop's climate range, harvesting, and breeding crops and trees",
-  "stations": "None (the gene lab, Act 7, has no grid)",
+  "importance": 2,
+  "trained_by": "planting in a crop's climate, harvesting, and breeding crops and trees",
+  "stations": "None",
   "root": {
     "name": "Farming",
     "text": "Free: names Farming as a skill you're working at and opens its three branches"
@@ -10,13 +11,17 @@
   "bonuses": [
     {
       "stat": "farming.yield",
-      "at99": 0.25,
-      "text": "crop and animal yield"
+      "at99": 0.5,
+      "text": "chance of one more of a ripe harvest",
+      "kind": "drops",
+      "blocks": "trains",
+      "ripe": true
     },
     {
-      "stat": "farming.breeding",
-      "at99": 0.2,
-      "text": "crop breeding success"
+      "stat": "farming.replant",
+      "at99": 0.5,
+      "text": "chance a ripe crop you harvest replants itself",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -50,25 +55,25 @@
           "id": "companion_planting",
           "name": "Companion Planting",
           "text": "neighbouring crop pairs keep pests off each other",
-          "level": 15
+          "level": 5
         },
         {
           "id": "cover_crops",
           "name": "Cover Crops",
           "text": "sow clover or beans that put nitrogen back as they grow",
-          "level": 30
+          "level": 25
         },
         {
           "id": "cold_frames",
           "name": "Cold Frames",
           "text": "glass frames let one row grow out of season",
-          "level": 50
+          "level": 40
         },
         {
           "id": "hot_compost",
           "name": "Hot Compost",
           "text": "a compost heap that heats a greenhouse",
-          "level": 70
+          "level": 65
         },
         {
           "id": "terracing",
@@ -86,25 +91,25 @@
           "id": "backcross",
           "name": "Backcross",
           "text": "return a hybrid to a parent line in one generation",
-          "level": 15
+          "level": 5
         },
         {
           "id": "hand_pollination",
           "name": "Hand Pollination",
           "text": "choose which flowers pollinate each other",
-          "level": 30
+          "level": 25
         },
         {
           "id": "mutation_sense",
           "name": "Mutation Sense",
           "text": "the Ledger shows one more mutation condition",
-          "level": 50
+          "level": 40
         },
         {
           "id": "seed_vault",
           "name": "Seed Vault",
           "text": "seeds kept in a seed vault never spoil and keep their line",
-          "level": 70
+          "level": 65
         },
         {
           "id": "geneweaver",
@@ -122,25 +127,25 @@
           "id": "tree_sense",
           "name": "Tree Sense",
           "text": "see when a fruit tree next flowers and fruits, and its season",
-          "level": 15
+          "level": 5
         },
         {
           "id": "shake_the_tree",
           "name": "Shake the Tree",
           "text": "strike a fruiting trunk and every ripe fruit in its crown drops",
-          "level": 30
+          "level": 25
         },
         {
           "id": "smudge_pots",
           "name": "Smudge Pots",
           "text": "a lit pot keeps the fruit trees around it setting fruit out of season",
-          "level": 50
+          "level": 40
         },
         {
           "id": "topworking",
           "name": "Topworking",
           "text": "graft a scion onto a grown tree of the same wood and its crown turns to that fruit",
-          "level": 70
+          "level": 65
         },
         {
           "id": "twin_graft",

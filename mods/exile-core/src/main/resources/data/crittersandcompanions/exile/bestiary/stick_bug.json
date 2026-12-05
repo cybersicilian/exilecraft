@@ -1,6 +1,6 @@
 {
   "entity": "crittersandcompanions:stick_bug",
-  "kind": "creature",
+  "kind": "critter",
   "act": 0,
   "habitat": [
     "#c:is_forest",

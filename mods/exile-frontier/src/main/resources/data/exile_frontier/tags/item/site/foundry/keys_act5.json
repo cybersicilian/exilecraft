@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "exile_frontier:cast_key",
+      "required": false
+    },
+    {
+      "id": "minecraft:trial_key",
+      "required": false
+    }
+  ]
+}

@@ -20,4 +20,4 @@ carts and walkers ride up without jumping. Stands alone; needs no other Exile mo
 `dist/exile_ramps.jar`. `../../gradlew runClient -PlensTour=ramps` (after `jar` in `mods/exile-lens`) builds the
 showcase in `tours/ramps.json` and screenshots it into `run/screenshots/`.
 
-Open: riding a horse and a cart up it by hand (#375); EMI and the Recipe Rack can't see the custom recipe (#398).
+Open: riding a horse and a cart up it by hand (#375); the Recipe Rack can't see the custom recipe (#398).

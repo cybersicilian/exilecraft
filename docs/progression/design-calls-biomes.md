@@ -62,5 +62,21 @@ still preserving expansiveness and immersiveness".
     part is more lightning, not a block.
 15. **No coal seam.** The Scarps' dark band is deepslate and tuff: ore placement stays exile-ores' (its coal row).
     Limestone is Create's (Quark's limestone is off); jasper and shale are Quark's.
-16. **Not guaranteed yet.** Blackmoss Fen and Saltcrust Flats join their rings' `guaranteed` lists when peat and the
-    salt crust land, since only then do they gate a material found nowhere else.
+16. **Material guarantees.** Saltcrust Flats joins the Frontier ring's `guaranteed` list with its salt crust (#1710),
+    and Blackmoss Fen the Settling ring's with its peat (#1708): only then does each gate a material found nowhere else.
+
+## The natural world, eleven additions (Ian, 2026-12-02)
+
+Ian asked what flora, fauna and minerals could still "beautify and expand the natural world nicely", was shown eleven
+gaps counted from the Systema, Herbarium and Lapidary, and said "Write up all 11". Each is an issue, not started:
+country rock by region (#1775), woodland mushrooms (#1776), songbirds and waders (#1777), singing insects (#1778),
+salamanders and tree frogs (#1779), seasonal migrants (#1780), seasonal bloom (#1781), Barrier Reef (#1782), rock
+landforms (#1783), dawn mist and rainbows (#1784), moss on the shaded side (#1785).
+
+Defaults applied (rule 10): country rock starts with a spike (generation cost, the seam with old land) and adds no
+stone; migrants are spawn weights and drawn flocks, never pathfinding; seasonal bloom, mist and rainbows are client
+only; flowers, butterflies, gems and big mammals are full and get no more.
+
+**Seasons differ by hemisphere** (Ian, 2026-12-02: "It is intended that seasons do differ by hemisphere"). Only the sun
+does so today; #1786 brings the temperature, snow, crops and wildfire along, and whatever reads a season (#1776, #1780,
+#1781) reads the local one. He also said to fan the eleven out.

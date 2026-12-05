@@ -10,7 +10,7 @@
     ],
     "kind": "holding"
   },
-  "skin": "exile_frontier:textures/entity/resident/peddler.png",
+  "slim": false,
   "room": "bedroom",
   "dialogue": {
     "greet": [

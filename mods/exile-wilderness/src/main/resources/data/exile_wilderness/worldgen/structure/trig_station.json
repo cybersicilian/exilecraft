@@ -1,0 +1,12 @@
+{
+  "type": "exile_wilderness:landmark",
+  "landmark": "trig_station",
+  "summit": {
+    "min_height": 320,
+    "prominence": 96
+  },
+  "biomes": "exile_wilderness:welkin",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

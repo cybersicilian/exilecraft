@@ -1,0 +1,24 @@
+{
+  "entity": "tide:frostbite_flounder",
+  "kind": "critter",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#c:is_icy",
+    "#c:is_snowy",
+    "minecraft:frozen_river",
+    "minecraft:frozen_ocean",
+    "minecraft:snowy_beach",
+    "minecraft:snowy_plains",
+    "minecraft:ice_spikes"
+  ],
+  "drops": "tide:entities/frostbite_flounder",
+  "weaknesses": [
+    "fire"
+  ],
+  "resistances": [
+    "cold"
+  ],
+  "lore": "exile_bestiary.account.tide.frostbite_flounder",
+  "behaviour": "exile_core.bestiary.tide.frostbite_flounder.behaviour"
+}

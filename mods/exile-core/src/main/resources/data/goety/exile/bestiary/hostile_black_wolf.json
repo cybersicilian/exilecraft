@@ -1,0 +1,13 @@
+{
+  "entity": "goety:hostile_black_wolf",
+  "kind": "monster",
+  "act": 5,
+  "level": 42,
+  "habitat": [
+    "goety:graveyard",
+    "goety:sorcerous_keep"
+  ],
+  "drops": "goety:entities/hostile_black_wolf",
+  "lore": "exile_bestiary.account.goety.hostile_black_wolf",
+  "behaviour": "exile_core.bestiary.goety.hostile_black_wolf.behaviour"
+}

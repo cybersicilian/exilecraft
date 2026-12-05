@@ -1,0 +1,12 @@
+{
+  "entity": "irons_spellbooks:cursed_armor_stand",
+  "kind": "monster",
+  "act": 5,
+  "level": 42,
+  "habitat": [
+    "irons_spellbooks:citadel",
+    "irons_spellbooks:catacombs"
+  ],
+  "lore": "exile_bestiary.account.irons_spellbooks.cursed_armor_stand",
+  "behaviour": "exile_core.bestiary.irons_spellbooks.cursed_armor_stand.behaviour"
+}

@@ -57,9 +57,9 @@ class FolkRulesTest {
         }
     }
 
-    /** #454: a specialist's name follows the sex their own skin is drawn as, not the UUID's look. */
+    /** #454: a specialist's name follows the body their definition gives them, not the UUID's. */
     @Test
-    void specialistsAreNamedForTheirSkin() {
+    void specialistsAreNamedForTheirBody() {
         TraitBook book = new TraitBook(List.of(), List.of(), List.of(), List.of(), named(List.of("Mara", "Wren"), List.of("Tobin", "Hal")));
         Random r = new Random(11);
         for (int i = 0; i < 200; i++) {
@@ -67,7 +67,7 @@ class FolkRulesTest {
             assertTrue(FolkRules.drawnFemale(id, Optional.of(true)));
             assertFalse(FolkRules.drawnFemale(id, Optional.of(false)));
             assertEquals(com.cybersicilian.exile_commons.look.Looks.female(id), FolkRules.drawnFemale(id, Optional.empty()),
-                    "no own skin: the layered look decides");
+                    "no body given: the id decides");
             String woman = FolkRules.create(id, UUID.randomUUID(), book, r, true).name;
             String man = FolkRules.create(id, UUID.randomUUID(), book, r, false).name;
             assertTrue(woman.startsWith("Mara ") || woman.startsWith("Wren "), woman);

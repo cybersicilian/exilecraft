@@ -1,0 +1,14 @@
+{
+  "entity": "goety:muck_wraith",
+  "kind": "monster",
+  "act": 5,
+  "level": 42,
+  "habitat": [
+    "#c:is_swamp",
+    "twilightforest:swamp",
+    "twilightforest:fire_swamp"
+  ],
+  "drops": "goety:entities/muck_wraith",
+  "lore": "exile_bestiary.account.goety.muck_wraith",
+  "behaviour": "exile_core.bestiary.goety.muck_wraith.behaviour"
+}

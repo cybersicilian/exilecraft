@@ -11,8 +11,8 @@ import java.util.List;
  */
 public final class CraftGrid {
     public static final int MAX = 6;
-    /** Your own grid (the inventory's): ring 1 at the start, and perks open whole rings up to {@link #HAND_MAX}. */
-    public static final int HAND_START = 1, HAND_MAX = 3;
+    /** Your own grid (the inventory's): none at the start (Ian 2026-12-02); perks open whole rings up to {@link #HAND_MAX}. */
+    public static final int HAND_START = 0, HAND_MAX = 3;
     /**
      * The Sophisticated Backpacks crafting upgrade (Ian 2026-11-28, #96): a whole square, 2x2 as made and 4x4 once
      * upgraded. It buys no cells; {@link #square} is its grid.
@@ -32,7 +32,7 @@ public final class CraftGrid {
     private long cells; // bit (row * MAX + col)
     private final int ringCap;
 
-    /** A fresh grid: the starting 2x2, capped at {@code ringCap} (1 for the player's own grid, up to 6). */
+    /** A fresh grid: the starting 2x2, capped at {@code ringCap} (1 to 6). */
     public CraftGrid(int ringCap) {
         if (ringCap < 1 || ringCap > MAX) throw new IllegalArgumentException("ring cap 1..6");
         this.ringCap = ringCap;
@@ -142,7 +142,7 @@ public final class CraftGrid {
         return out;
     }
 
-    /** Your own grid's ring with {@code granted} rings from perks (Construction's carpentry, 2026-11-29). */
+    /** Your own grid's ring with {@code granted} rings from perks (Construction's carpentry): 0 until one opens it. */
     public static int handRing(int granted) {
         return Math.min(HAND_MAX, HAND_START + Math.max(0, granted));
     }

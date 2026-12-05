@@ -1,0 +1,18 @@
+{
+  "entity": "legendary_monsters:spiky_bug",
+  "kind": "monster",
+  "act": 2,
+  "level": 12,
+  "habitat": [
+    "legendary_monsters:ancient_stronghold"
+  ],
+  "drops": "legendary_monsters:entities/spiky_bug",
+  "weaknesses": [
+    "blunt"
+  ],
+  "resistances": [
+    "blades"
+  ],
+  "lore": "exile_bestiary.account.legendary_monsters.spiky_bug",
+  "behaviour": "exile_core.bestiary.legendary_monsters.spiky_bug.behaviour"
+}

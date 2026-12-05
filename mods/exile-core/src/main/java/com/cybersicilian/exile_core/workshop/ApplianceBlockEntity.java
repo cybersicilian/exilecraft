@@ -129,7 +129,9 @@ public final class ApplianceBlockEntity extends BlockEntity {
         Batch b = be.batch;
         be.batch = null;
         be.working = ItemStack.EMPTY;
-        for (ItemStack s : b.finish(sl)) {
+        List<ItemStack> made = b.finish(sl);
+        Cue.made(sl, pos, made);   // what the batch made pops up over the appliance
+        for (ItemStack s : made) {
             ItemStack left = ItemHandlerHelper.insertItem(WorkCrates.output(sl, pos), s, false);
             if (!left.isEmpty()) left = ItemHandlerHelper.insertItem(WorkCrates.output(sl, b.table()), left, false);
             if (!left.isEmpty()) be.done.add(left);

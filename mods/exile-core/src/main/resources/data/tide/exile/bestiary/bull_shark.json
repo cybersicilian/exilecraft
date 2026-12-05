@@ -1,0 +1,12 @@
+{
+  "entity": "tide:bull_shark",
+  "kind": "critter",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#minecraft:is_river"
+  ],
+  "drops": "tide:entities/bull_shark",
+  "lore": "exile_bestiary.account.tide.bull_shark",
+  "behaviour": "exile_core.bestiary.tide.bull_shark.behaviour"
+}

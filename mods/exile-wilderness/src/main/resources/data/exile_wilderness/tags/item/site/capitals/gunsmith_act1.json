@@ -1,0 +1,20 @@
+{
+  "values": [
+    {
+      "id": "exile_tinkers:gun_barrel",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:gun_lock",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:gun_stock",
+      "required": false
+    },
+    {
+      "id": "irons_artifice:simple_mechanical_components",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "entity": "goety:envioker",
+  "kind": "monster",
+  "act": 5,
+  "level": 42,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "drops": "goety:entities/envioker",
+  "lore": "exile_bestiary.account.goety.envioker",
+  "behaviour": "exile_core.bestiary.goety.envioker.behaviour"
+}

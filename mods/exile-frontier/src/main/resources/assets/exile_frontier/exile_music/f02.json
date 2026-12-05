@@ -1,0 +1,19 @@
+{
+  "id": "f02",
+  "title": "The Wake Hall",
+  "suno": "https://suno.com/song/0423ffe3-0cea-4fc2-95ee-e390c9d0106a",
+  "model": "v6",
+  "take": 2,
+  "date": "2026-12-02",
+  "style_sha": "c73c1739",
+  "bpm": 60,
+  "beats_per_bar": 4,
+  "bed": false,
+  "sections": [
+    {
+      "name": "loop",
+      "start": 0.0,
+      "end": 212.0
+    }
+  ]
+}

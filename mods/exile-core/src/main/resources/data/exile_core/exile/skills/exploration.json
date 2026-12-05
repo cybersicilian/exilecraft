@@ -1,7 +1,8 @@
 {
   "skill": "exploration",
   "area": "settle",
-  "trained_by": "Surveying land, bestiary stages, clearing maps, dungeons and bosses",
+  "importance": 2,
+  "trained_by": "surveying, studying creatures, clearing maps and dungeons, and beating bosses",
   "stations": "Survey desk",
   "root": {
     "name": "Exploration",
@@ -11,12 +12,15 @@
     {
       "stat": "exploration.bestiary",
       "at99": 0.5,
-      "text": "bestiary fill speed"
+      "text": "bestiary fill speed",
+      "kind": "custom"
     },
     {
-      "stat": "exploration.finds",
+      "stat": "exploration.boss_spoils",
       "at99": 0.5,
-      "text": "chance a chest you open first holds one more of a find"
+      "text": "chance a boss you fell drops one more of its spoils",
+      "kind": "drops",
+      "mobs": "#c:bosses"
     }
   ],
   "unlocks": [
@@ -30,7 +34,7 @@
     },
     {
       "level": 20,
-      "text": "ring 4"
+      "text": "ring 4 of the station grid"
     },
     {
       "level": 30,
@@ -38,7 +42,7 @@
     },
     {
       "level": 45,
-      "text": "ring 5; higher map device tiers"
+      "text": "ring 5 of the station grid; higher map device tiers"
     },
     {
       "level": 50,
@@ -46,7 +50,7 @@
     },
     {
       "level": 70,
-      "text": "ring 6; the star chart"
+      "text": "ring 6 of the station grid; the star chart"
     },
     {
       "level": 99,
@@ -62,25 +66,25 @@
           "id": "triangulate",
           "name": "Triangulate",
           "text": "sight a far landmark and pin it on the map without walking there",
-          "level": 15
+          "level": 5
         },
         {
           "id": "contour",
           "name": "Contour",
           "text": "the map shows heights",
-          "level": 30
+          "level": 25
         },
         {
           "id": "core_samples",
           "name": "Core Samples",
           "text": "drill a sample that shows the rock layers beneath you",
-          "level": 50
+          "level": 40
         },
         {
           "id": "star_reader",
           "name": "Star Reader",
           "text": "the night sky shows nearby structures",
-          "level": 70
+          "level": 65
         },
         {
           "id": "cartographer_royal",
@@ -98,25 +102,25 @@
           "id": "field_sketch",
           "name": "Field Sketch",
           "text": "sketch a creature from a distance without it noticing",
-          "level": 15
+          "level": 5
         },
         {
           "id": "field_notes",
           "name": "Field Notes",
           "text": "weaknesses show at stage 2",
-          "level": 30
+          "level": 25
         },
         {
           "id": "naturalist",
           "name": "Naturalist",
           "text": "species habitats appear on the map",
-          "level": 50
+          "level": 40
         },
         {
           "id": "monster_lore",
           "name": "Monster Lore",
           "text": "a studied creature's next attack is telegraphed",
-          "level": 70
+          "level": 65
         },
         {
           "id": "calls_and_lures",
@@ -134,25 +138,25 @@
           "id": "blaze_trail",
           "name": "Blaze Trail",
           "text": "mark trees and stones into a trail that shows on everyone's map",
-          "level": 15
+          "level": 5
         },
         {
           "id": "map_sense",
           "name": "Map Sense",
           "text": "a map's modifiers show before you run it",
-          "level": 30
+          "level": 25
         },
         {
           "id": "echo_runner",
           "name": "Echo Runner",
           "text": "map runs reveal hidden side rooms",
-          "level": 50
+          "level": 40
         },
         {
           "id": "atlas_keeper",
           "name": "Atlas Keeper",
           "text": "copy maps for free",
-          "level": 70
+          "level": 65
         },
         {
           "id": "worldwalker",

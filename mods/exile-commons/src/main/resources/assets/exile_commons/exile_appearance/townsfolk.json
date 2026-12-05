@@ -1,0 +1,34 @@
+{
+ "parts": [
+  {
+   "id": "guard",
+   "name": "Guard",
+   "slot": "outfit",
+   "layers": [
+    {
+     "texture": "exile_commons:textures/entity/folk/outfit/guard.png",
+     "slim": "exile_commons:textures/entity/folk/outfit/guard_slim.png",
+     "tint": "none"
+    }
+   ],
+   "species": [
+    "townsfolk"
+   ]
+  },
+  {
+   "id": "guard_mail",
+   "name": "Guard mail",
+   "slot": "outfit",
+   "layers": [
+    {
+     "texture": "exile_commons:textures/entity/folk/outfit/guard_mail.png",
+     "slim": "exile_commons:textures/entity/folk/outfit/guard_mail_slim.png",
+     "tint": "none"
+    }
+   ],
+   "species": [
+    "townsfolk"
+   ]
+  }
+ ]
+}

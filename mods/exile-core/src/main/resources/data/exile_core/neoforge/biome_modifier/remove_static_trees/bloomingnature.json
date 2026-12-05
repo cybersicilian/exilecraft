@@ -1,0 +1,8 @@
+{
+  "_comment": "Blooming Nature's cypress grove is trees inside a random patch, which Dynamic Trees' canceller doesn't look into, so it is removed here; cypress fields grow Exile Core's Dynamic Trees cypresses (#812; trees/exile_core/world_gen/default.json).",
+  "neoforge:conditions": [ { "type": "neoforge:mod_loaded", "modid": "bloomingnature" } ],
+  "type": "neoforge:remove_features",
+  "biomes": "bloomingnature:cypress_fields",
+  "features": "bloomingnature:trees/cypress_grove_checked",
+  "steps": [ "lakes" ]
+}

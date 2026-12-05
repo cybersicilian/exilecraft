@@ -10,8 +10,8 @@ import net.minecraft.world.item.ItemStack;
 
 /**
  * The ramp recipe spelled out for recipe viewers, which can't read a custom recipe: one display per stairs item,
- * {@link RampRecipe#STAIRS} of it making one ramp of that material. Viewer-neutral (no EMI types), so the list is
- * testable on a server; {@code compat/emi/RampEmiPlugin} turns it into EMI crafting pages.
+ * {@link RampRecipe#STAIRS} of it making one ramp of that material. Viewer-neutral (no JEI types), so the list is
+ * testable on a server; {@code compat/RampJeiPlugin} turns it into crafting pages.
  */
 public final class RampDisplays {
     private RampDisplays() {}

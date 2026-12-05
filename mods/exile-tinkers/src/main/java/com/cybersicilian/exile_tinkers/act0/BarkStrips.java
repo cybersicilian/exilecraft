@@ -25,8 +25,8 @@ import net.neoforged.neoforge.event.level.BlockEvent;
  *
  * <p>Bare hands peel a log too (Ian, 2026-11-30): use a log with an empty main hand, not sneaking (that is Carry
  * On's lift), and it strips as an axe would, through the same tool-modification event, so the strip is shed here
- * and a log that won't strip for an axe won't for a hand. The first strip makes the crafting mat (Exile Core), so the
- * stump comes from a verb on the tree rather than a recipe that collides with planks.
+ * and a log that won't strip for an axe won't for a hand. The crafting stump is a knife's work, not bark's
+ * ({@link StumpCut}).
  *
  * <p>Listens at the lowest priority, after anything else that changes or cancels the strip. NeoForge fires the event
  * before asking the block, so when no listener set a result the block is asked here, simulated, whether it strips.
@@ -57,6 +57,14 @@ public final class BarkStrips {
                 new ItemStack(Act0.BARK_STRIP.get()));
     }
 
+    /**
+     * A stand-in axe (never given): the block and the event are asked as for an axe's strip, since NeoForge only strips
+     * for an item that can perform AXE_STRIP.
+     */
+    static ItemStack axe() {
+        return new ItemStack(Items.WOODEN_AXE);
+    }
+
     /** Use a log bare-handed: peel it. */
     public static void onBareHand(PlayerInteractEvent.RightClickBlock event) {
         Player player = event.getEntity();
@@ -69,9 +77,7 @@ public final class BarkStrips {
         if (!state.is(BlockTags.LOGS)) {
             return;
         }
-        // Fingernails, not an axe: the block and the event are asked as for an axe's strip (a stand-in stack, never
-        // given), since NeoForge only strips for an item that can perform AXE_STRIP.
-        UseOnContext context = new UseOnContext(level, player, InteractionHand.MAIN_HAND, new ItemStack(Items.WOODEN_AXE),
+        UseOnContext context = new UseOnContext(level, player, InteractionHand.MAIN_HAND, axe(),
                 event.getHitVec()) {};
         BlockState peeled = state.getToolModifiedState(context, ItemAbilities.AXE_STRIP, true);
         if (peeled == null || peeled == state) {

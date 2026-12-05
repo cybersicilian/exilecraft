@@ -1,0 +1,12 @@
+{
+  "entity": "artifacts:mimic",
+  "kind": "monster",
+  "act": 1,
+  "level": 10,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "drops": "artifacts:entities/mimic",
+  "lore": "exile_bestiary.account.artifacts.mimic",
+  "behaviour": "exile_core.bestiary.artifacts.mimic.behaviour"
+}

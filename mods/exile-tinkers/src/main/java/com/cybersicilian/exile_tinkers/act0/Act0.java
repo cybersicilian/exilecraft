@@ -44,7 +44,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  * Act 0, by hand (design doc "By hand" tab, #156): the first tools come from knapping, with no menu. Loose stones and
  * fallen sticks lie on the ground ({@code world}); a hard stone laid on the ground is knapped chip by chip into a
  * Tinkers head ({@code knapping}), and a stick or a bone laid the same way is whittled or carved with a knife into a
- * handle; bindings come off the crafting grid (data, {@code recipe/act0}).
+ * handle; a knife on the top of a log makes the first bench ({@link StumpCut}); bindings come off that bench's grid
+ * (data, {@code recipe/act0}).
  *
  * <p>Kept apart from the rest of Exile Tinkers: one call, {@link #register}, from the mod's constructor.
  */
@@ -64,7 +65,7 @@ public final class Act0 {
     public static final TagKey<Item> SOFT_STONES = TagKey.create(Registries.ITEM, ExileTinkers.id("soft_knapping_stones"));
     /** What strikes the chips off: any stone. */
     public static final TagKey<Item> HAMMERSTONES = TagKey.create(Registries.ITEM, ExileTinkers.id("hammerstones"));
-    /** Stock that can be laid down to whittle (sticks) or carve (bone), with a knife in the other hand. */
+    /** Stock that is laid down (sneak-use) to whittle (sticks) or carve (bone); a knife does the cutting. */
     public static final TagKey<Item> CARVING_STOCK = TagKey.create(Registries.ITEM, ExileTinkers.id("carving_stock"));
     /** What whittles and carves: any knife or blade. */
     public static final TagKey<Item> CARVING_KNIVES = TagKey.create(Registries.ITEM, ExileTinkers.id("carving_knives"));
@@ -147,10 +148,11 @@ public final class Act0 {
         FEATURES.register(modBus);
         modBus.addListener(Act0::fillTab);
         NeoForge.EVENT_BUS.addListener(Act0::addReloadListeners);
-        // High: a stick laid to whittle (knife in the other hand) must win over Core's sneak-use stick post.
+        // High: a stick laid to whittle by sneak-use must win over other sneak-use handlers (a plain use plants a post).
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, KnapEvents::onRightClickBlock);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, BarkStrips::onToolModify);
         NeoForge.EVENT_BUS.addListener(BarkStrips::onBareHand);
+        NeoForge.EVENT_BUS.addListener(StumpCut::onRightClickBlock);
         if (!net.neoforged.fml.loading.FMLEnvironment.production) {
             NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_tinkers.act0.carving.CarvingDemo::register);
             NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_tinkers.forge.ForgingDemo::register);

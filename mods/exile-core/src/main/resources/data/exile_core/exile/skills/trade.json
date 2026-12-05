@@ -1,7 +1,8 @@
 {
   "skill": "trade",
   "area": "settle",
-  "trained_by": "Buying and selling with townsfolk, finishing their requests, haggling at a counter",
+  "importance": 2,
+  "trained_by": "buying, selling and haggling with townsfolk, and finishing their requests",
   "stations": "Market counter",
   "root": {
     "name": "Trade",
@@ -10,13 +11,15 @@
   "bonuses": [
     {
       "stat": "trade.prices",
-      "at99": 0.2,
-      "text": "better prices"
+      "at99": 0.25,
+      "text": "better prices",
+      "kind": "custom"
     },
     {
       "stat": "trade.relationships",
       "at99": 0.5,
-      "text": "faster relationships with townsfolk"
+      "text": "faster relationships with townsfolk",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -58,25 +61,25 @@
           "id": "sharp_eye",
           "name": "Sharp Eye",
           "text": "see a fair price on every tooltip",
-          "level": 15
+          "level": 5
         },
         {
           "id": "barter",
           "name": "Barter",
           "text": "trade goods for goods without coin",
-          "level": 30
+          "level": 25
         },
         {
           "id": "hard_bargain",
           "name": "Hard Bargain",
           "text": "a second haggle per deal",
-          "level": 50
+          "level": 40
         },
         {
           "id": "fence",
           "name": "Fence",
           "text": "sell broken and salvaged goods",
-          "level": 70
+          "level": 65
         },
         {
           "id": "master_trader",
@@ -94,25 +97,25 @@
           "id": "warm_greeting",
           "name": "Warm Greeting",
           "text": "first meetings start a step warmer",
-          "level": 15
+          "level": 5
         },
         {
           "id": "persuade",
           "name": "Persuade",
           "text": "talk a refusal of service into a yes, once a day",
-          "level": 30
+          "level": 25
         },
         {
           "id": "patron",
           "name": "Patron",
           "text": "townsfolk you've helped bring you their requests first",
-          "level": 50
+          "level": 40
         },
         {
           "id": "mediator",
           "name": "Mediator",
           "text": "settle disputes between townsfolk for standing",
-          "level": 70
+          "level": 65
         },
         {
           "id": "beloved",
@@ -130,25 +133,25 @@
           "id": "ledger_keeping",
           "name": "Ledger Keeping",
           "text": "the Ledger tracks prices you've seen",
-          "level": 15
+          "level": 5
         },
         {
           "id": "caravans",
           "name": "Caravans",
           "text": "send a pack carrier on a route between your towns",
-          "level": 30
+          "level": 25
         },
         {
           "id": "investor",
           "name": "Investor",
           "text": "put coin into a shop for a share of its sales",
-          "level": 50
+          "level": 40
         },
         {
           "id": "guild_ties",
           "name": "Guild Ties",
           "text": "one more merchant moves into each town you lead",
-          "level": 70
+          "level": 65
         },
         {
           "id": "guild_founder",

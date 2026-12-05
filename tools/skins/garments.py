@@ -141,6 +141,22 @@ SPECIES_TONES: dict[str, tuple[str, list[str]]] = {
     "brindle": ("scentfolk", ["2e2016", "42301f", "58422c", "70563c", "886c4e", "a08464"]),
     "anvil": ("runehand", ["34302e", "484240", "5e5654", "766c68", "8e847e", "a69c96"]),
     "ruddy": ("runehand", ["6a342a", "864838", "a25e4a", "bc765e", "d09076", "e0aa90"]),
+    "shellgreen": ("shellback", ["2e3a22", "40502e", "546a3c", "6a824c", "829a5e", "9cb474"]),
+    "tortoise": ("shellback", ["3a2c1a", "503e26", "685234", "806844", "9a7f56", "b4986c"]),
+    "cap": ("sporeling", ["5a2a1e", "7a3a28", "9a4e34", "b66642", "cc8058", "de9c74"]),
+    "mycel": ("sporeling", ["5e5448", "7a6e60", "968a7a", "b0a694", "c8c0ae", "dcd6c8"]),
+    "floe": ("floekin", ["1e2228", "2c323a", "3e4650", "545e6a", "6e7a86", "8a96a2"]),
+    "frost": ("floekin", ["3e4a56", "56646e", "707e88", "8c9aa2", "aab6bc", "c8d2d6"]),
+    "goat": ("capran", ["4a3e30", "625442", "7c6c58", "96866e", "b0a088", "c8baa4"]),
+    "chamois": ("capran", ["3c2a1a", "543c26", "6e5034", "886644", "a27e58", "ba986e"]),
+    "bear": ("ursan", ["2a1e14", "3c2c1e", "503c2a", "664e38", "7e6248", "967a5c"]),
+    "grizzly": ("ursan", ["3e2e1e", "56422c", "70583c", "8a704e", "a48a62", "bca47a"]),
+    "rat": ("gnawling", ["3a3632", "524c46", "6a645c", "847c72", "9e968a", "b8b0a4"]),
+    "sewer": ("gnawling", ["2e261e", "40362a", "564838", "6c5c48", "847258", "9c8a6e"]),
+    "possum": ("possumkin", ["4a4a4c", "626264", "7c7c7e", "969698", "b0b0b2", "cacacc"]),
+    "hedgerow": ("possumkin", ["3a3430", "524a44", "6c625a", "867c72", "a0968c", "bab0a6"]),
+    "raccoon": ("ringtail", ["2e2c2a", "44403c", "5c5650", "766e66", "90887e", "aaa298"]),
+    "ringed": ("ringtail", ["3a3026", "524434", "6c5a46", "86725a", "a08c70", "b8a688"]),
 }
 
 SPECIES_IRISES: dict[str, list[str]] = {
@@ -162,6 +178,14 @@ SPECIES_EYES: dict[str, list[str]] = {
     "gravewoken": ["glass", "pale"], "smokeborn": ["ember", "lamp"], "fellborn": ["red", "void"],
     "fenhulk": ["amber", "red"], "torfolk": ["grey", "gold"], "scentfolk": ["amber", "brown"],
     "runehand": ["blue", "grey"],
+    "shellback": ["amber", "green"],
+    "sporeling": ["pale", "amber"],
+    "floekin": ["grey", "sea"],
+    "capran": ["gold", "amber"],
+    "ursan": ["brown", "amber"],
+    "gnawling": ["red", "brown"],
+    "possumkin": ["brown", "grey"],
+    "ringtail": ["brown", "gold"],
 }
 
 # Mid tone each hair colour should land on; the tint is mid over the grey ramp's mid (0x94).
@@ -180,7 +204,11 @@ SLEEPER_HAIR_COLOURS: dict[str, str] = {
 
 
 def hair_tint(name: str) -> str:
-    mid = HAIR_COLOURS[name][0] if name in HAIR_COLOURS else SLEEPER_HAIR_COLOURS[name]
+    return tint_to(HAIR_COLOURS[name][0] if name in HAIR_COLOURS else SLEEPER_HAIR_COLOURS[name])
+
+
+def tint_to(mid: str) -> str:
+    """What a grey ramp is multiplied by for its mid shade to land on this colour."""
     return "".join(f"{min(255, round(int(mid[i:i + 2], 16) / 0x94 * 255)):02x}" for i in (0, 2, 4))
 
 
@@ -216,109 +244,6 @@ def body(seed: int, female: bool = False) -> Layer:
         x0, y0, _, _ = arm.face("front")
         for x in range(4):
             L.put(x0 + x, y0 + 11, "skin", 2)
-    return L
-
-
-# ---------------------------------------------------------------- hair
-
-def _from_front(box: Box, side: str, f: int) -> int:
-    """Band column on a side face for a distance f from the front edge (0..d-1)."""
-    x0, _, _, _ = box.face(side)
-    bx = box.band()[0]
-    return x0 - bx + (box.d - 1 - f if side == "right" else f)
-
-
-# Rows covered from the top: front (per column), sides (by distance from the front), back (per column).
-HAIR_STYLES: dict[str, dict] = {
-    "cropped": {"front": [3, 2, 2, 1, 2, 2, 1, 3], "side": [3, 3, 3, 4, 4, 5, 5, 5], "back": [5, 5, 6, 5, 5, 6, 5, 5]},
-    "parted": {"front": [2, 2, 2, 1, 1, 2, 3, 3], "side": [3, 3, 4, 4, 5, 5, 6, 6], "back": [6] * 8, "part": 5},
-    "bob": {"front": [7, 3, 2, 1, 1, 2, 3, 7], "side": [7] * 8, "back": [7] * 8, "thin_brows": True},
-    "long": {"front": [8, 3, 2, 2, 2, 2, 3, 8], "side": [8] * 8, "back": [8] * 8, "down_back": 5, "shoulders": 2},
-    "tied": {"front": [3, 2, 1, 1, 1, 1, 2, 3], "side": [2, 2, 3, 3, 4, 5, 6, 7], "back": [7] * 8, "tail": 6},
-    "curly": {"front": [4, 3, 3, 2, 3, 2, 3, 4], "side": [6, 6, 7, 6, 7, 6, 7, 7], "back": [7] * 8, "grain": 0},
-    "balding": {"front": [0] * 8, "side": [0, 0, 1, 3, 4, 5, 5, 5], "back": [5, 5, 6, 6, 6, 6, 5, 5], "crown": True,
-                "beard": True},
-    "braid": {"front": [4, 2, 2, 1, 1, 2, 2, 4], "side": [3, 3, 4, 4, 5, 6, 7, 7], "back": [7] * 8, "tail": 9,
-              "plaits": True, "thin_brows": True},
-    "bun": {"front": [3, 2, 1, 1, 1, 1, 2, 3], "side": [2, 2, 3, 3, 4, 5, 6, 6], "back": [6] * 8, "bun": True,
-            "thin_brows": True},
-    "cropped_beard": {"front": [2, 2, 1, 1, 1, 2, 2, 2], "side": [3, 3, 3, 4, 4, 4, 5, 5], "back": [5] * 8,
-                      "beard": True},
-}
-
-
-def hair(style: str, seed: int) -> Layer:
-    """Grey hair (tinted in game) on the base head; long styles fall down the back of the body."""
-    spec = HAIR_STYLES[style]
-    L = Layer()
-    grain = spec.get("grain", 1)
-    x0, y0, W, H = HEAD.band()
-    n = clumps(seed, [1, 2, 3], [2, 5, 2], grain, shape=(H, W))
-
-    def paint(col: int, depth: int):
-        for y in range(min(depth, H)):
-            shade = int(n[y, col]) + (1 if y == 0 else 0) - (1 if y == depth - 1 else 0)
-            L.put(x0 + col, y0 + y, "hair", shade)
-
-    fx = HEAD.face("front")[0] - x0
-    bxx = HEAD.face("back")[0] - x0
-    for i in range(8):
-        paint(fx + i, spec["front"][i])
-        paint(bxx + i, spec["back"][i])
-        paint(_from_front(HEAD, "right", i), spec["side"][i])
-        paint(_from_front(HEAD, "left", i), spec["side"][i])
-    L.fill(HEAD.top(), "hair", seed + 5, shades=(2, 3, 4), weights=(2, 5, 2))
-    tx, ty, tw, th = HEAD.top()
-    if spec.get("crown"):
-        for y in range(1, th - 2):
-            for x in range(1, tw - 1):
-                L.erase(tx + x, ty + y)
-    if "part" in spec:
-        for y in range(4):
-            L.put(tx + spec["part"], ty + th - 1 - y, "hair", 0)
-    # brows sit just above the eyes wherever the fringe leaves the row bare
-    hx, hy, _, _ = HEAD.face("front")
-    for x in ((2, 5) if spec.get("thin_brows") else (1, 2, 5, 6)):
-        if spec["front"][x] <= 3:
-            L.put(hx + x, hy + 3, "hair", 0)
-    if spec.get("beard"):
-        for x in range(8):
-            L.put(hx + x, hy + 7, "hair", 1 + (x % 3 == 0))
-        for x in (0, 1, 2, 5, 6, 7):
-            L.put(hx + x, hy + 6, "hair", 2)
-        for x in (0, 7):
-            L.put(hx + x, hy + 5, "hair", 2)
-        for side in ("right", "left"):
-            for f in range(3):
-                col = _from_front(HEAD, side, f)
-                for y in range(4 + f, 8):
-                    L.put(x0 + col, y0 + y, "hair", 2)
-        bx, by, bw, bh = HEAD.bottom()
-        for x in range(bw):
-            L.put(bx + x, by + bh - 1, "hair", 1)  # under the chin, front edge
-    if spec.get("down_back"):
-        for y in range(spec["down_back"]):
-            for x in range(1, 7):
-                L.back(BODY, x, y, "hair", 2 + ((x + y) % 3 == 0) - (y == spec["down_back"] - 1))
-    if spec.get("shoulders"):
-        for y in range(spec["shoulders"]):
-            L.front(BODY, 0, y, "hair", 2)
-            L.front(BODY, 7, y, "hair", 2)
-    if spec.get("tail"):
-        for y in range(spec["tail"]):
-            for x in (3, 4):
-                plait = bool(spec.get("plaits")) and (x + y) % 2 == 0
-                L.back(BODY, x, y, "hair", 2 + (x == 3) - (y == spec["tail"] - 1) - plait)
-        L.back(HEAD, 3, 7, "hair", 0)
-        if spec.get("plaits"):
-            L.back(BODY, 3, spec["tail"] - 2, "rope", 3)
-            L.back(BODY, 4, spec["tail"] - 2, "rope", 2)
-    if spec.get("bun"):
-        for y in range(1, 5):
-            for x in range(2, 6):
-                edge = y in (1, 4) or x in (2, 5)
-                L.back(HEAD, x, y, "hair", 2 if edge else 4)
-        L.back(HEAD, 3, 2, "hair", 5)
     return L
 
 
@@ -465,7 +390,7 @@ def coat(L: Layer, mat: str, seed: int, skirts: int = 6, with_sleeves: bool = Tr
             L.row(p, skirts - 1, trim, 3, cols=cols)
 
 
-def cloak(L: Layer, mat: str, seed: int, hood: bool = True, skirts: int = 8):
+def cloak(L: Layer, mat: str, seed: int, skirts: int = 8):
     W = JACKET.around
     cols = [c for c in range(W) if JACKET.side_of(c) != "front" or c - JACKET.d in (0, 1, 6, 7)]
     L.wrap(JACKET, mat, seed, cols=cols, hem=False)
@@ -474,17 +399,14 @@ def cloak(L: Layer, mat: str, seed: int, hood: bool = True, skirts: int = 8):
     for i, p in enumerate(PANTS):
         cols = [c for c in range(p.around) if p.side_of(c) != "front"]
         L.wrap(p, mat, seed + 30 + i, rows=range(skirts), cols=cols, bottom=False)
-    if hood:
-        hat(L, "hood", mat, seed + 50)
 
 
-def hat(L: Layer, kind: str, mat: str, seed: int, band: str | None = None):
-    """Headwear on the hat overlay. Kinds: cap, brimmed, kerchief, toque, helmet, kettle, skullcap, hood."""
-    rows = {"cap": 3, "brimmed": 4, "kerchief": 2, "toque": 4, "helmet": 3, "kettle": 3, "skullcap": 2, "hood": 8}[kind]
-    x0, y0, W, H = HAT.band()
+def hat(L: Layer, kind: str, mat: str, seed: int):
+    """Headwear on the hat overlay. Kinds: kerchief, skullcap, hood."""
+    rows = {"kerchief": 2, "skullcap": 2, "hood": 8}[kind]
     if kind == "hood":
         fcols = HAT.d, HAT.d + 7
-        cols = [c for c in range(W) if HAT.side_of(c) != "front" or c in fcols]
+        cols = [c for c in range(HAT.around) if HAT.side_of(c) != "front" or c in fcols]
         L.wrap(HAT, mat, seed, cols=cols, bottom=False)
         for x in range(8):
             for y in (0, 1):
@@ -493,48 +415,11 @@ def hat(L: Layer, kind: str, mat: str, seed: int, band: str | None = None):
             L.front(HAT, 0, y, mat, 1)
             L.front(HAT, 7, y, mat, 1)
         return
-    shades = (3, 4, 4) if kind == "toque" else (1, 2, 3)
-    L.wrap(HAT, mat, seed, rows=range(rows), bottom=False, shades=shades)
-    if kind == "toque":
-        for c in range(0, W, 2):
-            for y in range(rows - 1):
-                L.shift(x0 + c, y0 + y, -1)
-    if kind == "brimmed":
-        L.row(HAT, rows - 1, mat, 0)
-        if band:
-            L.row(HAT, rows - 2, band, 2)
-    elif band:
-        L.row(HAT, rows - 1, band, 2)
-    if kind == "cap":
-        for x in range(8):
-            L.front(HAT, x, rows, mat, 0)  # the peak's shadow
-    if kind == "kettle":  # a soldier's iron hat: a bright crown and a dark rolled brim
-        L.row(HAT, rows - 1, mat, 1)
-        L.row(HAT, 0, mat, 4)
-        for x in range(8):
-            L.front(HAT, x, rows, mat, 0)
-    if kind == "helmet":
-        L.row(HAT, rows - 1, mat, 0)
-        for x, s in ((3, 4), (4, 5)):
-            L.front(HAT, x, 1, "lamp", s)
-        L.front(HAT, 2, 1, "brass", 2)
-        L.front(HAT, 5, 1, "brass", 2)
+    L.wrap(HAT, mat, seed, rows=range(rows), bottom=False)
     if kind == "kerchief":
         for y in range(2, 4):
             for x in (3, 4):
                 L.back(HAT, x, y, mat, 2)
-
-
-def goggles(L: Layer, row: int = 2):
-    L.row(HAT, row, "dark_leather", 2)
-    for x, mat, s in ((0, "brass", 2), (1, "glass", 3), (2, "brass", 3), (5, "brass", 2), (6, "glass", 3),
-                      (7, "brass", 3), (3, "brass", 1), (4, "brass", 1)):
-        L.front(HAT, x, row, mat, s)
-
-
-def spectacles(L: Layer):
-    for x, s in ((0, 2), (3, 3), (4, 3), (7, 2)):
-        L.front(HAT, x, 4, "brass", s)
 
 
 def gloves(L: Layer, mat: str, seed: int, rows: int = 3):

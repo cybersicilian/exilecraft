@@ -22,9 +22,10 @@ import net.minecraft.world.entity.EntityType;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * The Foundry's guardian roster, by level, from {@code data/<namespace>/exile/foundry_spawns/<level>.json}. Each
- * file is a list of weighted entities; files for the same level from several packs add up. The levels the
- * Foundry asks for are {@link #UPPER} (the Archive down to the Keeper) and {@link #DEEP} (the Keeper's level and
+ * The Foundry's rosters, by level, from {@code data/<namespace>/exile/foundry_spawns/<level>.json}: {@code guardians},
+ * the weighted hostiles that keep its halls dangerous, and {@code dwellers}, the small life that lives in them (bats,
+ * roaches, salamanders); either list may be left out. Files for the same level from several packs add up. The levels
+ * the Foundry asks for are {@link #UPPER} (the Archive down to the Keeper) and {@link #DEEP} (the Keeper's level and
  * the labyrinth under it).
  */
 public final class FoundrySpawnTable extends SimpleJsonResourceReloadListener {
@@ -36,11 +37,19 @@ public final class FoundrySpawnTable extends SimpleJsonResourceReloadListener {
                 ResourceLocation.CODEC.fieldOf("entity").forGetter(Entry::entity),
                 ExtraCodecs.POSITIVE_INT.optionalFieldOf("weight", 1).forGetter(Entry::weight)
         ).apply(i, Entry::new));
-        static final Codec<List<Entry>> LIST = CODEC.listOf().fieldOf("guardians").codec();
+    }
+
+    /** One file: its guardians and its dwellers. */
+    record Roster(List<Entry> guardians, List<Entry> dwellers) {
+        static final Codec<Roster> CODEC = RecordCodecBuilder.create(i -> i.group(
+                Entry.CODEC.listOf().optionalFieldOf("guardians", List.of()).forGetter(Roster::guardians),
+                Entry.CODEC.listOf().optionalFieldOf("dwellers", List.of()).forGetter(Roster::dwellers)
+        ).apply(i, Roster::new));
     }
 
     private static final Gson GSON = new GsonBuilder().create();
     private static volatile Map<String, List<Entry>> levels = Map.of();
+    private static volatile Map<String, List<Entry>> dwellers = Map.of();
 
     public FoundrySpawnTable() {
         super(GSON, "exile/foundry_spawns");
@@ -49,26 +58,44 @@ public final class FoundrySpawnTable extends SimpleJsonResourceReloadListener {
     @Override
     protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager manager, ProfilerFiller profiler) {
         Map<String, List<Entry>> loaded = new HashMap<>();
-        files.forEach((id, json) -> Entry.LIST.parse(JsonOps.INSTANCE, json)
+        Map<String, List<Entry>> life = new HashMap<>();
+        files.forEach((id, json) -> Roster.CODEC.parse(JsonOps.INSTANCE, json)
                 .resultOrPartial(error -> ExileFrontier.LOG.error("Foundry spawns {} are invalid: {}", id, error))
-                .ifPresent(list -> {
-                    for (Entry e : list) {
-                        if (BuiltInRegistries.ENTITY_TYPE.containsKey(e.entity())) {
-                            loaded.computeIfAbsent(id.getPath(), k -> new ArrayList<>()).add(e);
-                        } else {
-                            ExileFrontier.LOG.warn("Foundry spawns {} name an unknown entity {}", id, e.entity());
-                        }
-                    }
+                .ifPresent(roster -> {
+                    add(id, roster.guardians(), loaded);
+                    add(id, roster.dwellers(), life);
                 }));
         loaded.replaceAll((k, v) -> List.copyOf(v));
+        life.replaceAll((k, v) -> List.copyOf(v));
         levels = Map.copyOf(loaded);
-        ExileFrontier.LOG.info("Loaded the Foundry's guardians for {} levels", loaded.size());
+        dwellers = Map.copyOf(life);
+        ExileFrontier.LOG.info("Loaded the Foundry's guardians for {} levels, dwellers for {}", loaded.size(), life.size());
     }
 
-    /** A weighted pick from a level's roster, or null if the level has none. */
+    private static void add(ResourceLocation id, List<Entry> entries, Map<String, List<Entry>> into) {
+        for (Entry e : entries) {
+            if (BuiltInRegistries.ENTITY_TYPE.containsKey(e.entity())) {
+                into.computeIfAbsent(id.getPath(), k -> new ArrayList<>()).add(e);
+            } else {
+                ExileFrontier.LOG.warn("Foundry spawns {} name an unknown entity {}", id, e.entity());
+            }
+        }
+    }
+
+    /** A weighted pick from a level's guardians, or null if the level has none. */
     @Nullable
     static EntityType<?> pick(String level, RandomSource random) {
-        List<Entry> roster = levels.getOrDefault(level, List.of());
+        return weighted(levels.getOrDefault(level, List.of()), random);
+    }
+
+    /** A weighted pick from a level's dwellers, or null if the level has none. */
+    @Nullable
+    static EntityType<?> dweller(String level, RandomSource random) {
+        return weighted(dwellers.getOrDefault(level, List.of()), random);
+    }
+
+    @Nullable
+    private static EntityType<?> weighted(List<Entry> roster, RandomSource random) {
         int total = 0;
         for (Entry e : roster) {
             total += e.weight();

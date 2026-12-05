@@ -80,6 +80,9 @@ public final class ExileCompat {
         }
         if (mods.isLoaded(SOPHISTICATED_BACKPACKS)) SophisticatedPacks.init(modBus);
         if (mods.isLoaded(CARRY_ON)) CarryOnCompat.init(game);
+        if (mods.isLoaded(com.cybersicilian.exile_core.compat.astikor.Wheelbarrows.MODID)) {
+            com.cybersicilian.exile_core.compat.astikor.Wheelbarrows.init(modBus);   // the wheelbarrow and the vehicle backend (vehicle/Vehicles)
+        }
         if (mods.isLoaded(SUPPLEMENTARIES)) com.cybersicilian.exile_core.compat.books.SneakPlacedBooks.init(game);   // every book a pile, guides on a sneak
         if (mods.isLoaded(WEATHER2)) com.cybersicilian.exile_core.compat.weather2.Weather2Compat.init(modBus, game);
         if (mods.isLoaded(com.cybersicilian.exile_core.compat.weathering.WeatheringCompat.MODID)) com.cybersicilian.exile_core.compat.weathering.WeatheringCompat.init(game);
@@ -88,7 +91,11 @@ public final class ExileCompat {
             com.cybersicilian.exile_core.compat.bees.WildBees.init(game);      // vanilla bees are the common species (#811)
         }
         if (mods.isLoaded(DYNAMIC_TREES)) modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> { e.register(TreeTonicsGameTest.class); e.register(StaticTreesGameTest.class); });   // #809; no static trees
-        if (mods.isLoaded(SERENE_SEASONS)) com.cybersicilian.exile_core.compat.sereneseasons.Seasons.init();
+        if (mods.isLoaded(SERENE_SEASONS)) {
+            com.cybersicilian.exile_core.compat.sereneseasons.Seasons.init();
+            modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) ->
+                    e.register(com.cybersicilian.exile_core.compat.sereneseasons.LocalSeasonsGameTest.class));   // #1786
+        }
         if (mods.isLoaded(com.cybersicilian.exile_core.compat.celestials.LunarOrdeals.MODID)) com.cybersicilian.exile_core.compat.celestials.LunarOrdeals.init();   // lived-through lunar events (#907)
         if (mods.isLoaded(com.cybersicilian.exile_core.compat.cif.FishTraps.MODID)) com.cybersicilian.exile_core.compat.cif.FishTraps.init(modBus);   // Fish Traps (#1062)
         if (mods.isLoaded(GOETY)) com.cybersicilian.exile_core.compat.goety.GoetyLich.init();   // the lich form: no bodily needs (#669) and its tree (forms/)

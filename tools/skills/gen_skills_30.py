@@ -10,8 +10,7 @@ rewrite. This script:
 - writes the 13 new skills (Warrior, Sentinel, Gunnery, Warding, Performance, Throwing, Siegecraft, Gunsmithing,
   Enchanting, Gemcutting, Husbandry, Foraging, Hunting) and the changed branches of Channeling, Summoning, Arcana,
   Farming and Mining;
-- removes blades, blunt, polearms and defense (saves migrate in ProgressNbt);
-- re-keys perk_icons/icons.json for nodes that moved, and drops icons of nodes that are gone.
+- removes blades, blunt, polearms and defense (saves migrate in ProgressNbt).
 
 A cell written "Name (carried)" takes its text from the node of that name in the old files. Stat ids are code-facing
 and fixed here (STATS); only their level-99 figures come from the draft. Rerun after the draft changes:
@@ -19,7 +18,8 @@ and fixed here (STATS); only their level-99 figures come from the draft. Rerun a
     python3 tools/skills/gen_skills_30.py            # writes
     python3 tools/skills/gen_skills_30.py --check    # fails if the files would change
 
-Backgrounds are not skills any more: backgrounds/landfall.json is kept by hand (#1707, docs/characters.md).
+The lines the Ledger prints (what trains a skill, and any unlock, bonus or perk worded for players) come from
+player_text.json. Backgrounds are not skills any more: backgrounds/landfall.json is kept by hand (#1707, docs/characters.md).
 """
 
 import json
@@ -27,12 +27,16 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from player_text import apply  # noqa: E402
+from ladder import levels_for, relevel  # noqa: E402
+from importance import ranked  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
 MD = ROOT / "docs/progression/perk-trees-30.md"
-# The 21-skill files as they stood before #548 (and their icons), frozen so reruns read the same carried nodes.
+# The 21-skill files as they stood before #548, frozen so reruns read the same carried nodes.
 LEGACY = Path(__file__).resolve().parent / "legacy21"
 OUT = ROOT / "mods/exile-core/src/main/resources/data/exile_core/exile"
-LEVELS = [15, 30, 50, 70, 90]
 RETIRED = ["blades", "blunt", "polearms", "defense"]
 
 AREAS = {
@@ -71,13 +75,6 @@ STATIONS = {
     "gemcutting": "Lapidary wheel, gunsmith's vise",
 }
 # Where the draft's prose doesn't say "Trained by ...", or the old line names a job that moved out.
-TRAINED = {
-    "arcana": "Running Resonance machines, growing focus crystals, inscribing spell pages and writing spellcraft circles",
-    "farming": "Planting in a crop's climate range, harvesting, and breeding crops and trees",
-    "channeling": "Casting with staves, wands and tomes, and spellcraft circles",
-    "summoning": "Commanding constructs, whips, sentries and a warband of clay soldiers in a fight: a hostile your "
-                 "minion kills pays you",   # #1050
-}
 # Fixed unlocks the draft changes in place for a skill otherwise kept (level: new text, or None to drop it).
 UNLOCK_EDITS = {
     "arcana": {45: "ring 5", 60: "read a found wand's deck without unravelling it"},
@@ -187,13 +184,13 @@ def carried(name, skill, by_name):
 
 def branches_from(body, skill, by_name, moved):
     header, rows = next(t for t in tables(body) if t[0][0] == "Branch")
-    if [int(re.match(r"\d+", h).group()) for h in header[1:]] != LEVELS:
+    if not all(re.match(r"\d+", h) for h in header[1:]):  # the written levels are design notes; ladder.py places nodes
         raise SystemExit(f"{skill}: branch levels {header[1:]}")
     out = []
     for r in rows:
         bname = strip_paren(r[0])
         nodes = []
-        for level, cell in zip(LEVELS, r[1:]):
+        for level, cell in zip(levels_for(len(r) - 1), r[1:]):
             raw = NOTE.sub("", cell)
             name, sep, text = raw.partition(":")
             name = name.strip()
@@ -242,8 +239,6 @@ def unlocks_from(body, skill):
 
 
 def trained_from(body, skill):
-    if skill in TRAINED:
-        return TRAINED[skill]
     t = sentence(body, "Trained by")
     if not t:
         raise SystemExit(f"{skill}: no 'Trained by'")
@@ -291,13 +286,11 @@ def build():
             files[skill] = d
         elif skill in ("channeling", "summoning"):   # moves and bonus kept; branches rewritten
             d = json.loads(json.dumps(old[skill]))
-            d["trained_by"] = TRAINED[skill]
             d["unlocks"] = edited_unlocks(d["unlocks"], UNLOCK_EDITS.get(skill, {}))
             d["branches"] = branches_from(sec[skill], skill, by_name, moved)
             files[skill] = d
         elif skill in ("arcana", "farming"):
             d = json.loads(json.dumps(old[skill]))
-            d["trained_by"] = TRAINED[skill]
             d["bonuses"] = bonuses_from(sec[skill], skill)
             d["unlocks"] = edited_unlocks(d["unlocks"], UNLOCK_EDITS[skill])
             d["branches"] = branches_from(sec[skill], skill, by_name, moved)
@@ -309,28 +302,14 @@ def build():
                                branches_from(body, skill, by_name, moved))
     for skill, d in files.items():
         d["area"] = area_of[skill]
+        apply(d)
+        d = files[skill] = relevel(ranked(d))   # its importance (tools/skills/importance.json); levels by ladder.py
         ids = [n["id"] for b in d["branches"] for n in b["nodes"]]
         if len(ids) != len(set(ids)):
             raise SystemExit(f"{skill}: a node id repeats: {sorted(i for i in ids if ids.count(i) > 1)}")
-        if not d["branches"] or any(not 1 <= len(b["nodes"]) <= 5 for b in d["branches"]):  # branches may be short (#547)
-            raise SystemExit(f"{skill}: expected branches of one to five nodes")
+        if not d["branches"] or any(not 1 <= len(b["nodes"]) <= 7 for b in d["branches"]):  # branches may be short (#547)
+            raise SystemExit(f"{skill}: expected branches of one to seven nodes")
     return files, moved
-
-
-def icons(moved, files):
-    path = OUT / "perk_icons/icons.json"
-    d = json.loads((LEGACY / "_icons.json").read_text(encoding="utf-8"))
-    current = json.loads(path.read_text(encoding="utf-8"))["icons"]
-    for k, v in current.items():   # icons added since the freeze, for nodes still live
-        d["icons"].setdefault(k, v)
-    live = {f"{s}.{n['id']}" for s, f in files.items() for b in f["branches"] for n in b["nodes"]}
-    out = {}
-    for k, v in d["icons"].items():
-        k2 = moved.get(k, k)
-        if k2 in live or k.split(".")[0] not in files and k.split(".")[0] not in RETIRED:   # feats and others stay
-            out.setdefault(k2, v)
-    d["icons"] = out
-    return path, d
 
 
 def dump(obj):
@@ -341,8 +320,6 @@ def main():
     check = "--check" in sys.argv
     files, moved = build()
     writes = {OUT / "skills" / f"{s}.json": dump(d) for s, d in files.items()}
-    ipath, idoc = icons(moved, files)
-    writes[ipath] = dump(idoc)
     removes = [OUT / "skills" / f"{s}.json" for s in RETIRED if (OUT / "skills" / f"{s}.json").exists()]
     stale = [p for p, t in writes.items() if not p.exists() or p.read_text(encoding="utf-8") != t] + removes
     if check:

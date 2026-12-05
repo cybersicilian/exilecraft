@@ -1,0 +1,17 @@
+{
+  "entity": "goety:inferno",
+  "kind": "monster",
+  "act": 5,
+  "level": 42,
+  "habitat": [
+    "minecraft:the_nether"
+  ],
+  "weaknesses": [
+    "cold"
+  ],
+  "resistances": [
+    "fire"
+  ],
+  "lore": "exile_bestiary.account.goety.inferno",
+  "behaviour": "exile_core.bestiary.goety.inferno.behaviour"
+}

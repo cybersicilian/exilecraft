@@ -2,6 +2,7 @@ package com.cybersicilian.exile_frontier.boss;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.phys.Vec3;
 
@@ -30,6 +31,16 @@ public final class BossArena {
 
     public double leash() {
         return leash;
+    }
+
+    /**
+     * Whether {@code at} lies at least {@code margin} inside the leash, seen from above: a spot a boss may jump or be
+     * thrown to without its leash pulling it home. Anywhere, while it has no centre.
+     */
+    public boolean within(Vec3 at, double margin) {
+        if (centre.equals(BlockPos.ZERO)) return true;
+        double reach = Math.max(0.0, leash - margin);
+        return Mth.square(at.x - (centre.getX() + 0.5)) + Mth.square(at.z - (centre.getZ() + 0.5)) <= reach * reach;
     }
 
     /** Whether the boss is out past its leash; if so it has dropped its target, set off home and maybe healed. */

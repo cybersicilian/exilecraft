@@ -4,7 +4,9 @@
     "exile_legends:census_board",
     "exile_legends:notice_board",
     "exile_legends:coffin",
-    "exile_legends:rat_trap"
+    "exile_legends:rat_trap",
+    "exile_legends:toll_post",
+    "exile_legends:toll_bar"
   ],
   "replace": false
 }

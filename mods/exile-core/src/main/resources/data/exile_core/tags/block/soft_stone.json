@@ -1,0 +1,16 @@
+{
+  "_comment": "Stone soft enough for Mining's Tunneler to cut a 1x2 passage in one swing (SettlePerks, #98). Deepslate and harder rock are not.",
+  "values": [
+    "minecraft:stone",
+    "minecraft:granite",
+    "minecraft:diorite",
+    "minecraft:andesite",
+    "minecraft:tuff",
+    "minecraft:calcite",
+    "minecraft:dripstone_block",
+    "minecraft:sandstone",
+    "minecraft:red_sandstone",
+    "minecraft:netherrack",
+    "minecraft:end_stone"
+  ]
+}

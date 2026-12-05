@@ -6,19 +6,18 @@ import net.minecraft.util.Mth;
 
 /**
  * One reading on the HUD plate, with no words or numbers (one-mod rule: feedback is diegetic). Any mod adds one
- * with {@link HudPlate#vital} (the four big bars: health, stamina, mana, calories) or {@link HudPlate#gauge} (thin
- * rows, such as air, adrenaline or a vehicle's fuel), so every reading joins the same instrument instead of drawing
+ * with {@link HudPlate#vital} (the four bars: health, stamina, mana, calories) or {@link HudPlate#gauge} (thin
+ * rows, such as air, adrenaline or a vehicle's fuel), so every reading joins the same HUD instead of drawing
  * its own bar somewhere else.
  *
  * <p>{@link #read} runs every frame. Return null to leave the row out, so a gauge shows only while it means
- * something (air while under water, adrenaline while it builds). The plate eases the shown value toward the
- * reading, so needles swing and tallies fill like the physical things they are.
+ * something (air while under water, adrenaline while it builds). The plate eases the shown value toward the reading.
  */
 @FunctionalInterface
 public interface HudGauge {
     @Nullable Reading read(LocalPlayer player, long nowMs);
 
-    /** How the reading asks for attention, if at all. Each face shows these in its own way. */
+    /** How the reading asks for attention, if at all. */
     enum Signal {
         NONE,
         /** Full and ready to spend. */
@@ -30,8 +29,7 @@ public interface HudGauge {
     }
 
     /**
-     * What a gauge shows this frame. {@code colour} is the liquid in a sight glass on the dial-glass face (the slate
-     * and amber faces draw in their own single ink). {@code glyph} names the gauge.
+     * What a gauge shows this frame. {@code colour} is the bar's; {@code glyph} names a secondary row.
      */
     record Reading(float fraction, int colour, HudGlyph glyph, Signal signal) {
         public Reading {

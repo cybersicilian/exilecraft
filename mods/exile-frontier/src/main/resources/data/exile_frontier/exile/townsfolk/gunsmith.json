@@ -10,6 +10,7 @@
       "cgs:launcher"
     ]
   },
+  "slim": true,
   "room": "bedroom",
   "dialogue": {
     "greet": [

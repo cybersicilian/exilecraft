@@ -38,6 +38,7 @@ public final class CommonsCommands {
                                 }))))
                 .then(Commands.literal("found").requires(s -> s.hasPermission(2))
                         .then(Commands.argument("name", StringArgumentType.greedyString()).executes(CommonsCommands::found)))
+                .then(Commands.literal("appraise").requires(s -> s.hasPermission(2)).executes(CommonsCommands::appraise))
                 .then(Commands.literal("step").requires(s -> s.hasPermission(2)).executes(CommonsCommands::step)));
     }
 
@@ -76,6 +77,15 @@ public final class CommonsCommands {
         SettlementData.get(src.getServer()).found(src.getLevel(), BlockPos.containing(src.getPosition()), name);
         src.sendSuccess(() -> Component.translatable("command.exile_commons.founded", name), true);
         return 1;
+    }
+
+    /** Has the room of your home you stand in assessed as the Realtor would, at no charge. */
+    private static int appraise(CommandContext<CommandSourceStack> ctx) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        var player = ctx.getSource().getPlayerOrException();
+        return com.cybersicilian.exile_core.house.Houses.viewing(player).map(v -> {
+            Showing.appraise(player, v);
+            return 1;
+        }).orElse(0);
     }
 
     private static int step(CommandContext<CommandSourceStack> ctx) {

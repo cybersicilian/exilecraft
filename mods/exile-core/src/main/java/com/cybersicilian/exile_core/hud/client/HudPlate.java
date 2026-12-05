@@ -4,25 +4,27 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.body.client.BodyClient;
 import com.cybersicilian.exile_core.ledger.client.LedgerHud;
 import com.cybersicilian.exile_core.ledger.client.LedgerScreen;
+import com.cybersicilian.exile_core.ledger.client.SkillRows;
+import com.cybersicilian.exile_core.skills.Senses;
+import com.cybersicilian.exile.rules.sense.Fidelity;
+import com.cybersicilian.exile_core.ui.client.dusk.Dusk;
+import com.cybersicilian.exile_core.ui.client.dusk.DuskArt;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import javax.annotation.Nullable;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.FluidTags;
-import net.minecraft.tags.ItemTags;
-import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.item.Item;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
@@ -31,32 +33,25 @@ import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.neoforge.common.NeoForge;
 
 /**
- * The HUD (design bible, The UI kit: "one layout for calories, limbs, stamina, the skill you're training and Curios,
- * in the same place every time. Vanilla's hearts, hunger and XP bars are hidden"). Two brass wings flank the hotbar,
- * level with it, so every reading sits where the eye already rests (Ian, 2026-11-30: the corner plate was hard to
- * read at a glance and in the wrong place; it also sat on the minimap):
+ * The HUD, as a crown over the hotbar (Ian, 2026-12-02: "simpler; more aesthetic"; docs/feedback.md):
  *
  * <pre>
- *  ┌──┐┌──────────────────────┐                      ┌──────────────────────┐┌──┐
- *  │▣ ││ fig • ✶ ┄┄┄┄┄┄┄┄┄┄┄  │   ┌──┐┌──hotbar──┐┌─┐ │ ▣ ──┴──▼────┴──────  ││▣ │
- *  │▣ ││     • ♥ ███████████  │   │  ││1 2 ... 9 ││ │ │━━━━━━━━━━━━━━━━━━━━━━││▣ │
- *  │  ││       ϟ ████████     │   └──┘└──────────┘└─┘ │ ◆ █████████          ││  │
- *  └──┘└──────────────────────┘                      │ ◍ ██████████████     │└──┘
- *  armour   the body: limbs, health,  off-hand   attack  └──────────────────────┘ accessories
- *           stamina, air, adrenaline                     the skill, mana, calories, casts
+ *      ϟ ━━━━                        ━━━━ ◍     secondary readings, while they matter
+ *      ♥ ██████████████████  ◆  ██████████ ◆    health and mana
+ *      ϟ ━━━━━━━━━━━━━━━━━━     ━━━━━━━━━━ ●    stamina and calories
+ *  ☺ ┌─┐┌──────────── hotbar ────────────┐ ▣▣   the body when it's hurt; gear when it's failing
  * </pre>
  *
- * <b>Hierarchy:</b> the vital bars (through {@link #vital}) are the big pieces and sit level across both wings;
- * secondary readings (through {@link #gauge}) are thin rows that appear above them only while they matter; the skill
- * you're training is a small scale over a brass rule in the right wing; what you wear stands in a narrow strip on each
- * wing's outer edge ({@link HudStrip}). <b>Cohesion:</b> the brass bezel ({@link Bezel}), the layout and the slot each
- * reading sits in never change: a vital with nothing to show is an empty well, not a gap. <b>Diegesis:</b> what fills
- * the bezels is the instrument you carry ({@link HudFace}): chalk on slate by default, dial glass while you carry an
- * item tagged {@code exile_core:hud_face/gauge}, an amber screen for {@code exile_core:hud_face/lamp}. Readings ease
- * toward their values, so needles swing and tallies fill. No words or numbers: exact values are the Ledger's.
+ * The four vitals ({@link #vital}) always show, at fixed places: health and mana the tall bars, stamina and calories
+ * thin lines under them, mirrored about a small diamond that turns red while a level-up draft waits; each names
+ * itself with its glyph at the outer end, in a column with the secondary rows'. Everything else
+ * shows only while it matters: thin rows ({@link #gauge}), the limb figure and sickness drops, worn gear that is nearly
+ * spent ({@link HudStrip}). Readings ease toward their values. How finely the vitals read is Self Awareness's
+ * ({@link Fidelity}, docs/progression/skills-niche-12.md): quarters untrained, exact from 70, and at 99 a faint mark
+ * where each is heading. No words or numbers: exact values are the Ledger's. The
+ * skills you're training are the exception, at the right edge ({@link SkillRows}).
  *
- * <p>Nothing shows in creative or spectator. Bars stretch with the room beside the hotbar; a window too narrow stacks
- * the wings just above it ({@link HudWingLayout}). A dev can force a face with {@code -Dexile.hud.face=slate|gauge|lamp}.
+ * <p>Nothing shows in creative or spectator. {@link CrownLayout} holds the places.
  */
 public final class HudPlate {
     static final ResourceLocation LAYER = id("plate");
@@ -66,45 +61,32 @@ public final class HudPlate {
      * a compat mixin ({@code mixin/compat/firstaid}) and its countdown and medicines are drawn on the figure (#283).
      */
     static final ResourceLocation FIRST_AID_FIGURE = ResourceLocation.fromNamespaceAndPath("firstaid", "hud_overlay");
-    /** What the plate replaces. The mount's hearts, the jump meter and the hotbar stay vanilla. */
+    /** What the crown replaces, the mount's hearts and jump meter included ({@link #mount}, {@link #jump}). */
     static final Set<ResourceLocation> HIDDEN = Set.of(VanillaGuiLayers.PLAYER_HEALTH, VanillaGuiLayers.ARMOR_LEVEL,
             VanillaGuiLayers.FOOD_LEVEL, VanillaGuiLayers.AIR_LEVEL, VanillaGuiLayers.EXPERIENCE_BAR,
-            VanillaGuiLayers.EXPERIENCE_LEVEL, FIRST_AID_FIGURE);
-    public static final TagKey<Item> GAUGE_FACE = ItemTags.create(id("hud_face/gauge"));
-    public static final TagKey<Item> LAMP_FACE = ItemTags.create(id("hud_face/lamp"));
+            VanillaGuiLayers.EXPERIENCE_LEVEL, VanillaGuiLayers.VEHICLE_HEALTH, VanillaGuiLayers.JUMP_METER, FIRST_AID_FIGURE);
 
-    /**
-     * Vital bar order, top first within a wing: these slots never move. Below {@link #ORDER_MANA} a vital sits in the
-     * left wing, from it on in the right.
-     */
+    /** Vital order: below {@link #ORDER_MANA} on the left, from it on the right; the first on a side is its tall bar. */
     public static final int ORDER_HEALTH = 0, ORDER_STAMINA = 10, ORDER_MANA = 20, ORDER_CALORIES = 30;
     /** Secondary row order, bottom (nearest the vitals) first. Gaps leave room for other mods' gauges. */
-    public static final int ORDER_CASTING = 20, ORDER_CONTINENCE = 25, ORDER_ADRENALINE = 30, ORDER_AIR = 40;
+    public static final int ORDER_CASTING = 20, ORDER_CONTINENCE = 25, ORDER_ADRENALINE = 30, ORDER_AIR = 40, ORDER_MOUNT = 50;
 
-    static final int FIG_W = 16, FIG_H = 27, DROP_W = 5, ICON = 8;
-    /** Where the left wing's column of bars starts, after the limbs and the sickness drops. */
-    static final int COL_X = FIG_W + 2 + DROP_W + 2;
-    /** Air between the bezel and what's in it, and between a wing's tiers, so nothing touches the brass. */
-    static final int PAD = 2, TIER_GAP = 2;
-    /** The skill tape over its brass rule, at the top of the right wing. */
-    static final int TAPE_TIER = HudFace.TAPE_H + 1 + 2 + TIER_GAP;
-    static final int FRAME = Bezel.INSET * 2 + PAD * 2;
-    static final int AIR_COLOUR = 0xFF6FA8D8, HEALTH_COLOUR = 0xFFB8352B;
-    /** What an empty vital slot shows: a dry well with a dot for its mark. */
-    static final HudGauge.Reading EMPTY = HudGauge.Reading.of(0f, 0xFF808080, HudGlyph.BLANK);
+    static final int AIR_COLOUR = 0xFF6FA8D8, JUMP_COLOUR = 0xFFC9D8E8;
+    /** The figure's colours: whole, hurt, armoured rim, bandage, splint. */
+    static final int WHOLE = 0xBEB49E, HURT = 0xBE3C2C, WOOD = 0xFF8B5A2B, CLOTH = 0xFFE8E4D8;
     /** How fast a shown value catches up with its reading, per second. */
     static final float EASE = 8f;
 
     record Entry(ResourceLocation id, int order, HudSide side, HudGauge gauge) {}
 
-    record Row(ResourceLocation id, HudGauge.Reading reading) {}
+    record Row(ResourceLocation id, @Nullable HudGauge.Reading reading) {}
 
-    /** A wing's box in GUI pixels: left edge, top, width. */
+    /** Room for another mod's HUD piece, in GUI pixels: left edge, the line it stands on, width. */
     public record Bounds(int x, int y, int w) {}
 
     /**
-     * Where the left wing stood last frame, so another mod's HUD piece can stand on it (Iron's spell bar, #340), or
-     * null while the plate is hidden (creative, spectator, F1, the Ledger open).
+     * Where another mod's HUD piece can stand (Iron's spell bar, #340): left of the hotbar, or on the crown in a narrow
+     * window; null while the crown is hidden (creative, spectator, F1, the Ledger open).
      */
     public static Bounds leftWing() {
         return leftWing;
@@ -112,12 +94,8 @@ public final class HudPlate {
 
     static final List<Entry> GAUGES = new ArrayList<>(), VITALS = new ArrayList<>();
     static final Map<ResourceLocation, Float> SHOWN = new HashMap<>();
-    static final ResourceLocation TAPE = id("tape");
     static long lastFrame;
-    /** The left wing, strip included, as drawn last frame; null while the plate is hidden. */
     static Bounds leftWing;
-    static int faceTick = -1;
-    static HudFace face = HudFace.SLATE;
 
     private HudPlate() {}
 
@@ -130,9 +108,12 @@ public final class HudPlate {
         NeoForge.EVENT_BUS.addListener((RenderGuiLayerEvent.Pre e) -> {
             if (HIDDEN.contains(e.getName())) e.setCanceled(true);
         });
+        BossBars.init();
         vital(id("health"), ORDER_HEALTH, HudPlate::health);
         gauge(id("air"), ORDER_AIR, HudPlate::air);
-        HudStrip.add(id("armour"), HudStrip.ORDER_ARMOUR, HudSide.LEFT, HudPlate::armour);
+        gauge(id("mount"), ORDER_MOUNT, HudSide.RIGHT, HudPlate::mount);
+        gauge(id("jump"), ORDER_MOUNT + 1, HudSide.RIGHT, HudPlate::jump);
+        HudStrip.add(id("armour"), HudStrip.ORDER_ARMOUR, HudPlate::armour);
     }
 
     static final EquipmentSlot[] ARMOUR = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
@@ -148,21 +129,21 @@ public final class HudPlate {
     }
 
     /**
-     * Adds (or replaces, by id) a vital bar: health, stamina, mana or calories, the big readings. Each has a fixed
-     * slot by {@code order} (the {@code ORDER_} constants), which also picks its wing; a reading of null leaves its slot
-     * an empty well, so the bars never shift. Client side only; call it during client setup.
+     * Adds (or replaces, by id) a vital: health, stamina, mana or calories. Each has a fixed place by {@code order} (the
+     * {@code ORDER_} constants), which also picks its side; a reading of null leaves its bar empty, so nothing shifts.
+     * Client side only; call it during client setup.
      */
     public static synchronized void vital(ResourceLocation id, int order, HudGauge gauge) {
         put(VITALS, new Entry(id, order, order < ORDER_MANA ? HudSide.LEFT : HudSide.RIGHT, gauge));
     }
 
-    /** Adds (or replaces, by id) a secondary reading in the left (body) wing; see {@link #gauge(ResourceLocation, int, HudSide, HudGauge)}. */
+    /** Adds (or replaces, by id) a secondary reading on the left (body) side; see {@link #gauge(ResourceLocation, int, HudSide, HudGauge)}. */
     public static void gauge(ResourceLocation id, int order, HudGauge gauge) {
         gauge(id, order, HudSide.LEFT, gauge);
     }
 
     /**
-     * Adds (or replaces, by id) a secondary reading in the {@code side} wing. Rows stack upward from the vitals in
+     * Adds (or replaces, by id) a secondary reading on the {@code side} half. Rows stack upward from the vitals in
      * {@code order}; see the {@code ORDER_} constants. Client side only; call it during client setup.
      */
     public static synchronized void gauge(ResourceLocation id, int order, HudSide side, HudGauge gauge) {
@@ -179,7 +160,7 @@ public final class HudPlate {
     static HudGauge.Reading health(LocalPlayer p, long now) {
         float f = p.getHealth() / Math.max(1f, p.getMaxHealth());
         HudGauge.Signal s = p.hurtTime > 0 ? HudGauge.Signal.SHUDDER : f < 0.25f ? HudGauge.Signal.LOW : HudGauge.Signal.NONE;
-        return new HudGauge.Reading(f, HEALTH_COLOUR, HudGlyph.HEART, s);
+        return new HudGauge.Reading(f, Dusk.HEALTH, HudGlyph.HEART, s);
     }
 
     /** Air, while it's short: under water, or still refilling after. */
@@ -190,7 +171,24 @@ public final class HudPlate {
         return new HudGauge.Reading(f, AIR_COLOUR, HudGlyph.BUBBLE, f < 0.2f ? HudGauge.Signal.LOW : HudGauge.Signal.NONE);
     }
 
-    /** The {@code side} wing's secondary rows that have something to show. */
+    /** What carries you: its health, in place of vanilla's second row of hearts. */
+    @Nullable
+    static HudGauge.Reading mount(LocalPlayer p, long now) {
+        if (!(p.getVehicle() instanceof LivingEntity v) || v.getMaxHealth() <= 0) return null;
+        float f = v.getHealth() / v.getMaxHealth();
+        return new HudGauge.Reading(f, Dusk.HEALTH, HudGlyph.SADDLE,
+                v.hurtTime > 0 ? HudGauge.Signal.SHUDDER : f < 0.25f ? HudGauge.Signal.LOW : HudGauge.Signal.NONE);
+    }
+
+    /** A mount's jump while it gathers. */
+    @Nullable
+    static HudGauge.Reading jump(LocalPlayer p, long now) {
+        if (p.jumpableVehicle() == null || p.getJumpRidingScale() <= 0f) return null;
+        return new HudGauge.Reading(p.getJumpRidingScale(), JUMP_COLOUR, HudGlyph.LEAP,
+                p.getJumpRidingScale() >= 1f ? HudGauge.Signal.READY : HudGauge.Signal.NONE);
+    }
+
+    /** The {@code side} half's secondary rows that have something to show. */
     static synchronized List<Row> rows(LocalPlayer p, long now, HudSide side) {
         List<Row> rows = new ArrayList<>(GAUGES.size());
         for (Entry e : GAUGES) {
@@ -201,39 +199,11 @@ public final class HudPlate {
         return rows;
     }
 
-    /** The {@code side} wing's vitals, in slot order; one with nothing to show reads {@link #EMPTY}. */
+    /** The {@code side} half's vitals, in order; one with nothing to show has no reading. */
     static synchronized List<Row> vitals(LocalPlayer p, long now, HudSide side) {
         List<Row> rows = new ArrayList<>(VITALS.size());
-        for (Entry e : VITALS) {
-            if (e.side != side) continue;
-            HudGauge.Reading r = e.gauge.read(p, now);
-            rows.add(new Row(e.id, r == null ? EMPTY : r));
-        }
+        for (Entry e : VITALS) if (e.side == side) rows.add(new Row(e.id, e.gauge.read(p, now)));
         return rows;
-    }
-
-    /** The instrument you carry decides the face; checked once a tick. */
-    static HudFace face(LocalPlayer p) {
-        String forced = System.getProperty("exile.hud.face");
-        if (forced != null) {
-            return switch (forced.toLowerCase(Locale.ROOT)) {
-                case "gauge" -> HudFace.GAUGE;
-                case "lamp" -> HudFace.LAMP;
-                default -> HudFace.SLATE;
-            };
-        }
-        if (p.tickCount != faceTick) {
-            faceTick = p.tickCount;
-            face = carries(p, LAMP_FACE) ? HudFace.LAMP : carries(p, GAUGE_FACE) ? HudFace.GAUGE : HudFace.SLATE;
-        }
-        return face;
-    }
-
-    /** Anywhere on you: the hotbar, the pack, worn armour or the off hand. */
-    static boolean carries(LocalPlayer p, TagKey<Item> tag) {
-        Inventory inv = p.getInventory();
-        for (int i = 0; i < inv.getContainerSize(); i++) if (inv.getItem(i).is(tag)) return true;
-        return false;
     }
 
     /** Moves the shown value for {@code id} toward {@code target}, frame-rate independent. */
@@ -248,19 +218,9 @@ public final class HudPlate {
         return r.signal() == HudGauge.Signal.SHUDDER ? Math.round(Mth.sin(now / 25f) * 1.5f) : 0;
     }
 
-    /** One wing's readings for this frame: its vitals, its secondary rows and its worn strip. */
-    record Wing(List<Row> vitals, List<Row> rows, List<List<HudBadge>> worn) {
-        int vitalsH() {
-            return HudWingLayout.stack(vitals.size(), HudFace.VITAL_H, HudFace.VITAL_GAP);
-        }
-
-        int rowsH() {
-            return rows.isEmpty() ? 0 : rows.size() * HudFace.SECONDARY_H + TIER_GAP;
-        }
-    }
-
-    static Wing wing(LocalPlayer p, long now, float partialTick, HudSide side) {
-        return new Wing(vitals(p, now, side), rows(p, now, side), HudStrip.read(p, partialTick, side));
+    /** 0..1, a slow breath for things asking for attention. */
+    static float pulse(long now, float periodMs) {
+        return 0.5f + 0.5f * (float) Math.sin(now / periodMs * Math.PI * 2);
     }
 
     static void render(GuiGraphics g, DeltaTracker delta) {
@@ -272,77 +232,156 @@ public final class HudPlate {
         long now = System.currentTimeMillis();
         float dt = lastFrame == 0 ? 1f : Math.min(1f, (now - lastFrame) / 1000f);
         lastFrame = now;
-        HudFace f = face(p);
-        float pt = delta.getGameTimeDeltaPartialTick(true);
-        Wing left = wing(p, now, pt, HudSide.LEFT), right = wing(p, now, pt, HudSide.RIGHT);
-        // Both wings share one height, so their bezels and their vitals stand level.
-        int bodyH = Math.max(Math.max(FIG_H, left.vitalsH() + left.rowsH()), TAPE_TIER + right.rowsH() + right.vitalsH());
-        int innerH = PAD * 2 + bodyH, h = innerH + Bezel.INSET * 2, stripRows = HudStrip.rows(innerH);
-        int leftStrip = HudStrip.width(HudStrip.columns(left.worn, stripRows));
-        int rightStrip = HudStrip.width(HudStrip.columns(right.worn, stripRows));
-        HudWingLayout.Placement at = HudWingLayout.place(g.guiWidth(), g.guiHeight(),
-                FRAME + COL_X + HudFace.BAR_X + stripGap(leftStrip), FRAME + HudFace.BAR_X + stripGap(rightStrip));
-        int colW = HudFace.BAR_X + at.barW(), y = at.bottom() - h;
-
-        int lw = FRAME + COL_X + colW, lx = at.leftEdge() - lw;
-        int ox = lx + Bezel.INSET + PAD, oy = y + Bezel.INSET + PAD;   // the left wing's content, top left
-        f.plate(g, lx + Bezel.INSET, y + Bezel.INSET, lw - Bezel.INSET * 2, innerH, now);
-        int figY = oy + bodyH - FIG_H;
-        f.figure(g, ox, figY, BodyClient.readout(p), now);
-        BodyClient.downed(g, ox, figY, now);
-        BodyClient.sickness(g, ox + FIG_W + 2, figY, now);
-        column(g, f, left, ox + COL_X, oy + bodyH, at.barW(), dt, now);
-        f.overlay(g, lx + Bezel.INSET, y + Bezel.INSET, lw - Bezel.INSET * 2, innerH, now);
-        Bezel.frame(g, lx, y, lw, h);
-        if (leftStrip > 0) HudStrip.render(g, f, left.worn, stripRows, HudSide.LEFT, lx - 1 - leftStrip, y, leftStrip, h, now);
-        leftWing = new Bounds(lx - stripGap(leftStrip), y, lw + stripGap(leftStrip));
-
-        int rw = FRAME + colW, rx = at.rightEdge(), rix = rx + Bezel.INSET, rox = rix + PAD;
-        f.plate(g, rix, y + Bezel.INSET, rw - Bezel.INSET * 2, innerH, now);
-        tape(g, f, rox, oy, colW, dt, now);
-        Bezel.rule(g, rix - 1, oy + HudFace.TAPE_H + 1, rw - Bezel.INSET * 2 + 2);   // runs into the bezel, as a joint would
-        column(g, f, right, rox, oy + bodyH, at.barW(), dt, now);
-        f.overlay(g, rix, y + Bezel.INSET, rw - Bezel.INSET * 2, innerH, now);
-        Bezel.frame(g, rx, y, rw, h);
-        if (rightStrip > 0) HudStrip.render(g, f, right.worn, stripRows, HudSide.RIGHT, rx + rw + 1, y, rightStrip, h, now);
-        LedgerHud.renderAbove(g, rx, y, rw, now);
-    }
-
-    /** A strip's width plus the pixel between it and its wing; 0 with no strip. */
-    static int stripGap(int stripW) {
-        return stripW == 0 ? 0 : stripW + 1;
-    }
-
-    /** One wing's vitals, standing on {@code bottom}, with its secondary rows stacked above them. */
-    static void column(GuiGraphics g, HudFace f, Wing w, int x, int bottom, int barW, float dt, long now) {
-        int vy = bottom - w.vitalsH();
-        for (Row r : w.vitals) {
-            f.vital(g, x + shake(r.reading, now), vy, barW, r.reading, ease(r.id, r.reading.fraction(), dt), now);
-            vy += HudFace.VITAL_H + HudFace.VITAL_GAP;
+        int w = g.guiWidth(), h = g.guiHeight();
+        int rightRows = 0;
+        for (HudSide side : HudSide.values()) {
+            boolean left = side == HudSide.LEFT;
+            List<Row> vitals = vitals(p, now, side);
+            for (int i = 0; i < vitals.size() && i < 2; i++) vital(g, vitals.get(i), i == 0, left, w, h, dt, now);
+            List<Row> rows = rows(p, now, side);
+            for (int i = 0; i < rows.size(); i++) row(g, rows.get(i), i, left, w, h, dt, now);
+            if (side == HudSide.RIGHT) rightRows = rows.size();   // the quill sits above them; read once a frame (#1880)
         }
-        int ry = bottom - w.vitalsH() - TIER_GAP - HudFace.SECONDARY_H + 1;
-        for (Row r : w.rows) {
-            f.secondary(g, x + shake(r.reading, now), ry, barW, r.reading, ease(r.id, r.reading.fraction(), dt), now);
-            ry -= HudFace.SECONDARY_H;
-        }
+        middle(g, w / 2, (CrownLayout.bigY(h) + CrownLayout.thinY(h) + CrownLayout.THIN_H) / 2, now);
+        SkillRows.render(g, w, h, now);
+        body(g, p, CrownLayout.figureX(w), h - CrownLayout.FIG_H - 2, now);
+        HudStrip.render(g, HudStrip.read(p, delta.getGameTimeDeltaPartialTick(true)), CrownLayout.badgesX(w), h - 2);
+        LedgerHud.quillAbove(g, w / 2 + CrownLayout.OUTER - 12, CrownLayout.rowY(h, rightRows) + 4, now);
+        int[] at = CrownLayout.standing(w, h);
+        leftWing = new Bounds(at[0], at[1], at[2]);
     }
 
-    /** The skill you're training, {@code w} wide: its icon, then the face's scale with the pointer at its progress. */
-    static void tape(GuiGraphics g, HudFace f, int x, int y, int w, float dt, long now) {
-        int sx = x + ICON + 3, sw = w - ICON - 3;
-        LedgerHud.Training t = LedgerHud.training(now);
-        if (t == null) {
-            f.tape(g, sx, y, sw, 0f, false, 110, now);
+    /** The glyph each vital last showed, so a bar with nothing to read still says what it is. */
+    static final Map<ResourceLocation, HudGlyph> VITAL_GLYPHS = new HashMap<>();
+
+    /**
+     * One vital's bar, tall or the thin line under it, with its glyph at the outer end (Ian, 2026-12-04: "small icons
+     * indicating what each bar is"). A low one is ringed, so it doesn't rest on its colour.
+     */
+    static void vital(GuiGraphics g, Row row, boolean big, boolean left, int w, int h, float dt, long now) {
+        int x = CrownLayout.vitalX(w, left), y = big ? CrownLayout.bigY(h) : CrownLayout.thinY(h);
+        int tall = big ? CrownLayout.BIG_H : CrownLayout.THIN_H, bw = CrownLayout.VITAL_W;
+        int gx = CrownLayout.rowGlyphX(w, left), gy = CrownLayout.vitalGlyphY(h, big);
+        HudGauge.Reading r = row.reading;
+        if (r == null) {
+            DuskArt.bar(g, x, y, bw, tall, 0f, 0, !left);
+            HudGlyph last = VITAL_GLYPHS.get(row.id);
+            if (last != null) glyph(g, gx, gy, last, DuskArt.argb(Dusk.TEXT, 90));
             return;
         }
-        int hop = LedgerHud.hop(t, now);
-        LedgerHud.skillIcon(g, t.skill(), x, y - hop, ICON);
-        if (t.alpha() < 255) {   // items ignore alpha, so dim the icon under a veil of the face's ground
-            g.pose().pushPose();
-            g.pose().translate(0, 0, 200);
-            g.fill(x, y - hop, x + ICON, y - hop + ICON, Bezel.fade(f.ground(), 255 - t.alpha()));
-            g.pose().popPose();
+        VITAL_GLYPHS.put(row.id, r.glyph());
+        int dx = shake(r, now);
+        x += dx;
+        int sense = Senses.selfAwareness();
+        float shown = ease(row.id, Fidelity.felt(r.fraction(), sense), dt), breath = r.low() ? pulse(now, 900) : 0f;
+        inked(g, gx + dx, gy, r, breath);
+        DuskArt.bar(g, x, y, bw, tall, shown, Bezel.mix(r.colour(), 0xFFE0C8, breath * 0.45f), !left);
+        if (r.low()) DuskArt.box(g, x - 1, y - 1, bw + 2, tall + 2, DuskArt.argb(Dusk.GILT_HI, Math.round(90 + 130 * breath)));
+        float ahead = Fidelity.ahead(r.fraction(), trend(row.id, r.fraction(), now));
+        if (Fidelity.foresees(sense) && !Float.isNaN(ahead)) {
+            int n = Math.round(bw * ahead), mx = left ? x + n : x + bw - n;
+            mx = Mth.clamp(mx, x, x + bw - 1);
+            g.fill(mx, y - 1, mx + 1, y + tall + 1, DuskArt.argb(Dusk.GILT_HI, 150));
         }
-        f.tape(g, sx, y, sw, ease(TAPE, t.fraction(), dt), t.levelled(), t.alpha(), now);
+    }
+
+    /** A reading's glyph in its bar's colour softened toward the text, shadowed, brightening with a low one's breath. */
+    static void inked(GuiGraphics g, int x, int y, HudGauge.Reading r, float breath) {
+        glyph(g, x + 1, y + 1, r.glyph(), DuskArt.argb(Dusk.EDGE, 170));
+        glyph(g, x, y, r.glyph(), Bezel.mix(Bezel.mix(r.colour(), Dusk.TEXT, 0.35f), 0xFFFFFF, breath * 0.5f));
+    }
+
+    /** How fast a vital's true value moves, per millisecond, smoothed over a few readings a second. */
+    static final class Trend {
+        float value, perMs;
+        long at;
+    }
+
+    static final Map<ResourceLocation, Trend> TRENDS = new HashMap<>();
+    static final long TREND_MS = 250;
+
+    /** Self Awareness's Second Nature: the vital's recent change per millisecond, for the mark where it's heading. */
+    static float trend(ResourceLocation id, float f, long now) {
+        Trend t = TRENDS.get(id);
+        if (t == null) {
+            t = new Trend();
+            t.value = f;
+            t.at = now;
+            TRENDS.put(id, t);
+            return 0f;
+        }
+        if (now - t.at >= TREND_MS) {
+            t.perMs = t.perMs * 0.6f + (f - t.value) / (now - t.at) * 0.4f;
+            t.value = f;
+            t.at = now;
+        }
+        return t.perMs;
+    }
+
+    /** One secondary row: its glyph at the outer end, then a short line toward the middle. */
+    static void row(GuiGraphics g, Row row, int i, boolean left, int w, int h, float dt, long now) {
+        HudGauge.Reading r = row.reading;
+        int y = CrownLayout.rowY(h, i), dx = shake(r, now);
+        float breath = r.low() ? pulse(now, 900) : 0f;
+        int lx = CrownLayout.rowLineX(w, left) + dx;
+        inked(g, CrownLayout.rowGlyphX(w, left) + dx, y, r, breath);
+        DuskArt.bar(g, lx, y + 2, CrownLayout.ROW_W, 2, ease(row.id, r.fraction(), dt), Bezel.mix(r.colour(), 0xFFE0C8, breath * 0.45f), !left);
+        if (r.signal() == HudGauge.Signal.READY) {
+            DuskArt.diamond(g, left ? lx + CrownLayout.ROW_W + 2 : lx - 3, y + 2, 1, DuskArt.argb(Dusk.GILT_HI, Math.round(140 + 115 * pulse(now, 700))));
+        }
+    }
+
+    /** The diamond between the halves; it fills with red while a level-up draft waits, beating when one is new. */
+    static void middle(GuiGraphics g, int cx, int cy, long now) {
+        boolean waiting = LedgerHud.draftWaiting();
+        DuskArt.diamond(g, cx, cy, 4, DuskArt.argb(Dusk.EDGE, 220));
+        DuskArt.diamond(g, cx, cy, 3, DuskArt.opaque(waiting ? Dusk.GILT_HI : Dusk.GILT));
+        int core = !waiting ? DuskArt.opaque(Dusk.SLOT_HI) : Bezel.mix(0x8A2A22, 0xF06050, LedgerHud.draftFresh(now) ? pulse(now, 800) : 0.15f);
+        DuskArt.diamond(g, cx, cy, 2, core);
+    }
+
+    /** The body, when something is wrong with it: the hurt limbs, the sickness drops, the downed countdown. */
+    static void body(GuiGraphics g, LocalPlayer p, int x, int y, long now) {
+        BodyClient.Readout b = BodyClient.readout(p);
+        if (hurt(b)) figure(g, x, y, b);
+        else if (BodyClient.status.apply(p).downed() >= 0f) figure(g, x, y, b);
+        BodyClient.downed(g, x, y, now);
+        BodyClient.sickness(g, x - CrownLayout.DROP_W, y, now);
+    }
+
+    static boolean hurt(BodyClient.Readout b) {
+        for (int i = 0; i < b.health().length; i++) if (b.health()[i] < 0.995f || b.bandaged(i) || b.splinted(i)) return true;
+        return false;
+    }
+
+    static void figure(GuiGraphics g, int x, int y, BodyClient.Readout b) {
+        for (int i = 0; i < b.health().length; i++) {
+            int[] box = BodyClient.box(i);
+            int px = x + box[0], py = y + box[1], w = box[2], h = box[3];
+            g.fill(px, py, px + w, py + h, DuskArt.argb(Dusk.EDGE, 210));
+            g.fill(px + 1, py + 1, px + w - 1, py + h - 1, Bezel.mix(WHOLE, HURT, 1 - b.health()[i]));
+            if (b.armoured(i)) g.fill(px + 1, py + 1, px + w - 1, py + 2, DuskArt.opaque(Dusk.GILT));
+            if (b.broken(i)) {
+                line(g, px, py, px + w - 1, py + h - 1, DuskArt.opaque(Dusk.EDGE));
+                line(g, px + w - 1, py, px, py + h - 1, DuskArt.opaque(Dusk.EDGE));
+            }
+            if (b.bandaged(i)) g.fill(px, py + h / 2 - 1, px + w, py + h / 2 + 1, CLOTH);
+            if (b.splinted(i)) g.fill(px + w / 2, py - 1, px + w / 2 + 1, py + h + 1, WOOD);
+        }
+    }
+
+    static void glyph(GuiGraphics g, int x, int y, HudGlyph glyph, int c) {
+        for (int j = 0; j < HudGlyph.SIZE; j++) {
+            for (int i = 0; i < HudGlyph.SIZE; i++) if (glyph.at(i, j)) g.fill(x + i, y + j, x + i + 1, y + j + 1, c);
+        }
+    }
+
+    /** A one-pixel line, stepped. */
+    static void line(GuiGraphics g, int x0, int y0, int x1, int y1, int c) {
+        int n = Math.max(1, Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)));
+        for (int i = 0; i <= n; i++) {
+            int x = Math.round(x0 + (x1 - x0) * i / (float) n), y = Math.round(y0 + (y1 - y0) * i / (float) n);
+            g.fill(x, y, x + 1, y + 1, c);
+        }
     }
 }

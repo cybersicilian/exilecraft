@@ -9,6 +9,13 @@
   "resistances": [
     "fire"
   ],
+  "prey": [
+    "minecraft:player",
+    "minecraft:hoglin",
+    "minecraft:piglin",
+    "minecraft:piglin_brute",
+    "minecraft:zombified_piglin"
+  ],
   "lore": "exile_core.bestiary.minecraft.zoglin.lore",
   "behaviour": "exile_core.bestiary.minecraft.zoglin.behaviour"
 }

@@ -1,0 +1,209 @@
+package com.cybersicilian.exile_commons.world;
+
+import com.cybersicilian.exile.rules.sim.SpacetimeLink;
+import com.cybersicilian.exile_commons.ExileCommons;
+import com.cybersicilian.exile_commons.town.Settlement;
+import com.cybersicilian.exile_core.sim.SimSetup;
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonObject;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Base64;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.atomic.AtomicBoolean;
+import net.minecraft.gametest.framework.GameTestServer;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.level.storage.LevelResource;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+
+/**
+ * The game's half of the live economy (docs/economy.md § What runs where, #1920, #2127). The economy's database on
+ * Maincloud runs every town at full fidelity, near a player or not; a loaded town is its view. Every half minute this
+ * sends what players changed in each town since it last read them ({@code econ_sync}), the world's shape when it
+ * changed ({@code econ_push}, else the clock alone, {@code econ_beat}), then reads the towns' stores, treasuries and
+ * purses back ({@link EconomySync}). A town read back is the database's to run ({@link Settlement#SIMULATED}): it no
+ * longer makes, buys, pays or trades on its own here. If the link fails, every town goes back to running here until it
+ * works again. Off the server thread; one round at a time. GameTest servers never link.
+ *
+ * <p>The database is the server's own world database, {@code exile-<uuid>}, which also holds its worlds' history: Exile
+ * Core's {@link SimSetup#target()} names it, and with none named the economy runs here. A world new to it needs the
+ * server's key ({@link SimSetup#key()}), shown with {@code admit} once a link is made. Each world keeps
+ * {@code <world>/exile/economy-link.json}: {@code live} (true; false stops it) and the identity's token, made on the
+ * first push. Whoever has the token writes that world.
+ */
+@EventBusSubscriber(modid = ExileCommons.MOD_ID)
+public final class EconomyLink {
+    /** Ticks between rounds: half a minute. */
+    static final int EVERY = 600;
+    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
+    private static final ExecutorService OUT = Executors.newSingleThreadExecutor(r -> {
+        Thread t = new Thread(r, "exile-economy-link");
+        t.setDaemon(true);
+        return t;
+    });
+    private static final AtomicBoolean BUSY = new AtomicBoolean();
+    /** Towns the database runs, and the figures each last took from it (server thread). */
+    private static final Set<UUID> RUN = ConcurrentHashMap.newKeySet();
+    private static final Map<UUID, EconomySync.Figures> BASE = new HashMap<>();
+    private static volatile Settings settings;
+    private static volatile SpacetimeLink link;
+    private static volatile int lastSent;
+    private static volatile boolean warned;
+
+    static {
+        Settlement.SIMULATED = s -> RUN.contains(s.id);
+    }
+
+    /** What {@code economy-link.json} holds. */
+    static final class Settings {
+        boolean live = true;
+        String token = "";
+    }
+
+    private EconomyLink() {
+    }
+
+    @SubscribeEvent
+    static void onTick(ServerTickEvent.Post e) {
+        MinecraftServer server = e.getServer();
+        if (server.getTickCount() % EVERY != 0 || server instanceof GameTestServer) return;
+        long day = server.overworld().getDayTime() / 24_000L;
+        push(server, EconomyExport.snapshot(server, SettlementData.get(server), day));
+    }
+
+    @SubscribeEvent
+    static void onStopped(ServerStoppedEvent e) {
+        SpacetimeLink l = link;
+        link = null;
+        settings = null;
+        lastSent = 0;
+        RUN.clear();
+        BASE.clear();
+        if (l != null) l.close();
+    }
+
+    /** One round (server thread): deltas and the snapshot go up, the towns' figures come back. */
+    static void push(MinecraftServer server, JsonObject snapshot) {
+        if (server instanceof GameTestServer || !BUSY.compareAndSet(false, true)) return;
+        long time = server.overworld().getDayTime();
+        snapshot.addProperty("time", time);
+        SettlementData data = SettlementData.get(server);
+        Map<UUID, EconomySync.Figures> captured = new HashMap<>();
+        data.towns().forEach(t -> captured.put(t.settlement.id, EconomySync.Figures.of(t.settlement)));
+        String deltas = EconomySync.deltas(captured, BASE).toString();
+        JsonObject shape = snapshot.deepCopy();
+        shape.remove("time");
+        int hash = shape.toString().hashCode();
+        String json = snapshot.toString();
+        String name = server.getWorldData().getLevelName();
+        Path file = server.getWorldPath(LevelResource.ROOT).resolve("exile").resolve("economy-link.json");
+        OUT.execute(() -> {
+            try {
+                Settings s = settings(file);
+                SimSetup.Target at = SimSetup.target().orElse(null);
+                if (!s.live || at == null) {
+                    server.execute(EconomyLink::standDown);
+                    return;
+                }
+                SpacetimeLink l = link(at, s, file);
+                if (!deltas.equals("{}")) l.call("econ_sync", List.of(name, deltas));
+                String refused = hash != lastSent ? l.call("econ_push", List.of(name, json)).refusal()
+                        : l.call("econ_beat", List.of(name, time)).refusal();
+                if (!refused.isEmpty()) throw new IOException(refused);
+                lastSent = hash;
+                Map<UUID, EconomySync.Figures> sim = read(l, key(l.token(), name));
+                server.execute(() -> take(data, sim, captured));
+                warned = false;
+            } catch (IOException | RuntimeException ex) {
+                if (!warned) ExileCommons.LOG.warn("Economy link: could not reach the economy's database: {}", ex.getMessage());
+                warned = true;
+                lastSent = 0;
+                server.execute(EconomyLink::standDown);
+            } finally {
+                BUSY.set(false);
+            }
+        });
+    }
+
+    /** Sets each town to the database's figures (server thread). */
+    private static void take(SettlementData data, Map<UUID, EconomySync.Figures> sim, Map<UUID, EconomySync.Figures> captured) {
+        sim.forEach((id, figures) -> data.town(id).ifPresent(t -> {
+            EconomySync.Figures was = captured.get(id);
+            if (was != null) EconomySync.apply(t.settlement, figures, was);
+            BASE.put(id, figures);
+            RUN.add(id);
+        }));
+        data.setDirty();
+    }
+
+    /** Every town runs here again. */
+    private static void standDown() {
+        RUN.clear();
+        BASE.clear();
+    }
+
+    private static Map<UUID, EconomySync.Figures> read(SpacetimeLink l, String key) throws IOException {
+        List<Map<String, Object>> worlds = l.rows("econ_world WHERE key = '" + key.replace("'", "''") + "'");
+        if (worlds.isEmpty()) return Map.of();
+        Object w = worlds.get(0).get("id");
+        String mine = " WHERE world = " + (w instanceof Number n ? n.longValue() : w);
+        return EconomySync.read(l.rows("econ_town" + mine), l.rows("econ_market" + mine), l.rows("econ_person" + mine));
+    }
+
+    /** The world's key in the database: the identity's hex (from the token's claims) and the world's name. */
+    static String key(String token, String name) {
+        String[] parts = token.split("\\.");
+        if (parts.length < 2) throw new IllegalStateException("not a SpacetimeDB token");
+        String claims = new String(Base64.getUrlDecoder().decode(parts[1]), StandardCharsets.UTF_8);
+        JsonObject o = GSON.fromJson(claims, JsonObject.class);
+        return o.get("hex_identity").getAsString().toLowerCase(Locale.ROOT) + ":" + name;
+    }
+
+    private static Settings settings(Path file) throws IOException {
+        Settings s = settings;
+        if (s != null) return s;
+        if (Files.exists(file)) {
+            s = GSON.fromJson(Files.readString(file, StandardCharsets.UTF_8), Settings.class);
+        }
+        if (s == null) s = new Settings();
+        save(file, s);
+        settings = s;
+        return s;
+    }
+
+    private static SpacetimeLink link(SimSetup.Target at, Settings s, Path file) throws IOException {
+        SpacetimeLink l = link;
+        if (l != null) return l;
+        l = new SpacetimeLink(at.url(), at.database(), s.token == null ? "" : s.token);
+        if (!l.token().equals(s.token)) {
+            s.token = l.token();
+            save(file, s);
+        }
+        String key = SimSetup.key();
+        if (!key.isEmpty()) {
+            String refused = l.call("admit", List.of(key)).refusal();
+            if (!refused.isEmpty()) throw new IOException("the database refused the server's key: " + refused);
+        }
+        link = l;
+        return l;
+    }
+
+    private static void save(Path file, Settings s) throws IOException {
+        Files.createDirectories(file.getParent());
+        Files.writeString(file, GSON.toJson(s), StandardCharsets.UTF_8);
+    }
+}

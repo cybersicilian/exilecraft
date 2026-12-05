@@ -1,0 +1,17 @@
+{
+  "entity": "goety:skeleton_wolf",
+  "kind": "monster",
+  "act": 5,
+  "level": 42,
+  "habitat": [
+    "goety:crypt"
+  ],
+  "weaknesses": [
+    "blunt"
+  ],
+  "resistances": [
+    "piercing"
+  ],
+  "lore": "exile_bestiary.account.goety.skeleton_wolf",
+  "behaviour": "exile_core.bestiary.goety.skeleton_wolf.behaviour"
+}

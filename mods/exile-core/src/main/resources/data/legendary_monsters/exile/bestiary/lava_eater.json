@@ -1,0 +1,20 @@
+{
+  "entity": "legendary_monsters:lava_eater",
+  "kind": "boss",
+  "act": 4,
+  "level": 28,
+  "habitat": [
+    "minecraft:nether_wastes",
+    "incendium:volcanic_deltas",
+    "legendary_monsters:lava_eater_spawn"
+  ],
+  "drops": "legendary_monsters:entities/lava_eater",
+  "weaknesses": [
+    "cold"
+  ],
+  "resistances": [
+    "fire"
+  ],
+  "lore": "exile_bestiary.account.legendary_monsters.lava_eater",
+  "behaviour": "exile_core.bestiary.legendary_monsters.lava_eater.behaviour"
+}

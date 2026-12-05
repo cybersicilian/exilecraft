@@ -103,8 +103,9 @@ OTHER_BOOKS = [
     "pickaxe", "scrap", "weapon")]
 
 PATCHOULI_BOOK = "patchouli:guide_book"
-# Pile spots in the library (WakeLibrary.spots in Exile Frontier: 22 a shelf, two shelves), across every shelf file.
-LIBRARY_ROOM = 44
+# Titles the library has room for, four copies each, across every shelf file (WakeStalls.spots in Exile Frontier: 48
+# piles of up to four books).
+LIBRARY_ROOM = 48
 MIXED = "supplementaries:normal_book"  # Supplementaries' own visuals: a cover colour shifted per book
 
 

@@ -1,8 +1,9 @@
 {
   "skill": "watchkeeping",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Watchkeeping. You stared at the horizon all night. It stared back.",
-  "trained_by": "standing watch at night on a wall, tower or roof in or near a town (in the town's bounds and above the ground, read on the stamina tick), more for being first to spot a raid or invasion.",
+  "trained_by": "standing watch at night on walls, towers and roofs near a town",
   "stations": "None",
   "root": {
     "name": "Watchkeeping",
@@ -10,14 +11,14 @@
   },
   "bonuses": [
     {
-      "stat": "watchkeeping.night_sight_high",
-      "at99": 0.3,
-      "text": "night sight from high ground"
-    },
-    {
-      "stat": "watchkeeping.guards_rota_tire",
-      "at99": 0.3,
-      "text": "guards on your rota tire slower"
+      "stat": "watchkeeping.night_watch",
+      "at99": 0.45,
+      "text": "damage to hostiles at night",
+      "kind": "damage",
+      "when": [
+        "night",
+        "hostile"
+      ]
     }
   ],
   "unlocks": [
@@ -47,25 +48,25 @@
           "id": "night_shift",
           "name": "Night Shift",
           "text": "a night on watch counts as rest at dawn",
-          "level": 15
+          "level": 5
         },
         {
           "id": "alarm_line",
           "name": "Alarm Line",
           "text": "string a line at the town's edge that rings a bell when crossed",
-          "level": 30
+          "level": 25
         },
         {
           "id": "wake_the_town",
           "name": "Wake the Town",
           "text": "when you spot a raid first, every townsfolk gets indoors before it arrives",
-          "level": 50
+          "level": 40
         },
         {
           "id": "tracks_at_dawn",
           "name": "Tracks at Dawn",
           "text": "after a night on watch, you see where each hostile came from, back to its source",
-          "level": 70
+          "level": 65
         },
         {
           "id": "never_surprised",

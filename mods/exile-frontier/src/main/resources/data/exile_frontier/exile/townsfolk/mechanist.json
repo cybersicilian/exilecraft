@@ -6,7 +6,7 @@
     "kind": "flag"
   },
   "work_block": "create:mechanical_crafter",
-  "skin": "exile_frontier:textures/entity/resident/mechanist.png",
+  "slim": false,
   "room": "bedroom",
   "dialogue": {
     "greet": [

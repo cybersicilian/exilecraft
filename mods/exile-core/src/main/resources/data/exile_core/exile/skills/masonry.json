@@ -1,8 +1,10 @@
 {
   "skill": "masonry",
   "area": "odd",
+  "importance": 3,
+  "foundation": "construction",
   "discovered": "New skill: Masonry. Rock, but more so.",
-  "trained_by": "shaping stone at the stonecutter and with Stoneworks' cuts (taking a cut). Construction still trains on placing it.",
+  "trained_by": "cutting stone at the stonecutter and other masonry stations",
   "stations": "None",
   "root": {
     "name": "Masonry",
@@ -12,12 +14,9 @@
     {
       "stat": "masonry.stonecutter_output",
       "at99": 0.3,
-      "text": "stonecutter output"
-    },
-    {
-      "stat": "masonry.stone_walls_cut",
-      "at99": 0.3,
-      "text": "stone walls you cut take Breachers longer"
+      "text": "stonecutter output",
+      "kind": "custom",
+      "pending": "#1001"
     }
   ],
   "unlocks": [
@@ -47,25 +46,25 @@
           "id": "slab_split",
           "name": "Slab Split",
           "text": "strike a stone block along its grain and it splits into two slabs",
-          "level": 15
+          "level": 5
         },
         {
           "id": "seam_read",
           "name": "Seam Read",
           "text": "see the size of a stone seam before you quarry it",
-          "level": 30
+          "level": 25
         },
         {
           "id": "mortar",
           "name": "Mortar",
           "text": "pistons can't push a wall you've mortared",
-          "level": 50
+          "level": 40
         },
         {
           "id": "hollow_knock",
           "name": "Hollow Knock",
           "text": "knock on a stone wall and hear the hidden rooms and passages behind it",
-          "level": 70
+          "level": 65
         },
         {
           "id": "living_rock",

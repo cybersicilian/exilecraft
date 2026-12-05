@@ -1,0 +1,40 @@
+{
+  "values": [
+    {
+      "id": "apotheosis:gem_dust",
+      "required": false
+    },
+    {
+      "id": "apotheosis:gem_fused_slate",
+      "required": false
+    },
+    {
+      "id": "apotheosis:luminous_crystal_shard",
+      "required": false
+    },
+    {
+      "id": "apotheosis:mysterious_scrap_metal",
+      "required": false
+    },
+    {
+      "id": "apotheosis:sigil_of_malice",
+      "required": false
+    },
+    {
+      "id": "apotheosis:sigil_of_socketing",
+      "required": false
+    },
+    {
+      "id": "apotheosis:sigil_of_unnaming",
+      "required": false
+    },
+    {
+      "id": "apotheosis:sigil_of_withdrawal",
+      "required": false
+    },
+    {
+      "id": "apotheosis:timeworn_fabric",
+      "required": false
+    }
+  ]
+}

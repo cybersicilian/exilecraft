@@ -49,8 +49,8 @@ final class BodyVerbs {
     static final float LIFE_LEFT = 2f;
     /** A kill's mending: this share of the dead's health, at most three hearts. */
     static final float DEATH_SHARE = 0.2f, DEATH_MOST = 6f;
-    /** How fast a Myrmid's bare hands dig, as stone does. */
-    static final float STONE_SPEED = 4f;
+    /** How fast a Myrmid's bare hands dig: as stone, and once hardened as iron and as diamond. */
+    static final float STONE_SPEED = 4f, IRON_SPEED = 6f, DIAMOND_SPEED = 8f;
     private static final List<Holder<MobEffect>> PACE = List.of(MobEffects.MOVEMENT_SPEED, MobEffects.MOVEMENT_SLOWDOWN,
             MobEffects.DIG_SPEED, MobEffects.DIG_SLOWDOWN);
     private static final List<TagKey<Item>> FLESH = List.of(ItemTags.MEAT, ItemTags.FISHES, Tags.Items.FOODS_RAW_MEAT,
@@ -119,20 +119,23 @@ final class BodyVerbs {
         if (FLESH.stream().anyMatch(e.getItem()::is)) ExileBody.sicken(p, Sickness.FOOD_POISONING);
     }
 
-    /** Whether bare hands dig this as a stone pick or shovel would. */
-    private static boolean digs(Player p, BlockState state) {
-        return p.getMainHandItem().isEmpty() && !state.is(BlockTags.INCORRECT_FOR_STONE_TOOL)
-                && (state.is(BlockTags.MINEABLE_WITH_PICKAXE) || state.is(BlockTags.MINEABLE_WITH_SHOVEL))
-                && Characters.has(p, MANDIBLES);
+    /** How fast bare mandibles dig this, as the pick or shovel they have hardened to would; 0 when they can't. */
+    private static float digs(Player p, BlockState state) {
+        if (!p.getMainHandItem().isEmpty() || !state.is(BlockTags.MINEABLE_WITH_PICKAXE) && !state.is(BlockTags.MINEABLE_WITH_SHOVEL)
+                || !Characters.has(p, MANDIBLES)) return 0;
+        if (Characters.has(p, PeopleVerbs.DIAMOND_MANDIBLES)) return state.is(BlockTags.INCORRECT_FOR_DIAMOND_TOOL) ? 0 : DIAMOND_SPEED;
+        if (Characters.has(p, PeopleVerbs.IRON_MANDIBLES)) return state.is(BlockTags.INCORRECT_FOR_IRON_TOOL) ? 0 : IRON_SPEED;
+        return state.is(BlockTags.INCORRECT_FOR_STONE_TOOL) ? 0 : STONE_SPEED;
     }
 
     @SubscribeEvent
     public void onHarvest(PlayerEvent.HarvestCheck e) {
-        if (digs(e.getEntity(), e.getTargetBlock())) e.setCanHarvest(true);
+        if (digs(e.getEntity(), e.getTargetBlock()) > 0) e.setCanHarvest(true);
     }
 
     @SubscribeEvent
     public void onDig(PlayerEvent.BreakSpeed e) {
-        if (digs(e.getEntity(), e.getState())) e.setNewSpeed(e.getNewSpeed() * STONE_SPEED);
+        float speed = digs(e.getEntity(), e.getState());
+        if (speed > 0) e.setNewSpeed(e.getNewSpeed() * speed);
     }
 }

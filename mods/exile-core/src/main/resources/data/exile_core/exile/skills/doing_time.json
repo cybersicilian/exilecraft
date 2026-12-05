@@ -1,8 +1,9 @@
 {
   "skill": "doing_time",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Doing Time. You've learned a lot in here.",
-  "trained_by": "serving a sentence in a town's jail cell (each in-game hour served, read off the sentence timer the law keeps) and breaking out of one before it ends.",
+  "trained_by": "serving jail time, and breaking out of jail",
   "stations": "None",
   "root": {
     "name": "Doing Time",
@@ -12,12 +13,17 @@
     {
       "stat": "doing_time.sentence_length",
       "at99": 0.3,
-      "text": "less sentence length"
+      "text": "less sentence length",
+      "kind": "custom"
     },
     {
       "stat": "doing_time.dig_speed_improvised",
-      "at99": 0.3,
-      "text": "dig speed with improvised tools"
+      "at99": 1.0,
+      "text": "digging speed without a proper tool",
+      "kind": "break_speed",
+      "when": [
+        "toolless"
+      ]
     }
   ],
   "unlocks": [
@@ -47,25 +53,25 @@
           "id": "commissary",
           "name": "Commissary",
           "text": "buy food and a pillow from the jailer",
-          "level": 15
+          "level": 5
         },
         {
           "id": "cellmate",
           "name": "Cellmate",
           "text": "the prisoner in the next cell tells you a rumour",
-          "level": 30
+          "level": 25
         },
         {
           "id": "yard_rules",
           "name": "Yard Rules",
           "text": "fellow prisoners side with you in a fight",
-          "level": 50
+          "level": 40
         },
         {
           "id": "file_in_a_cake",
           "name": "File in a Cake",
           "text": "a groupmate can bake you a way out",
-          "level": 70
+          "level": 65
         },
         {
           "id": "connections",

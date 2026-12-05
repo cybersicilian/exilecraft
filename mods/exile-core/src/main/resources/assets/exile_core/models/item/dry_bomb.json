@@ -1,0 +1,20 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "exile_core:item/explosive/dry_bomb"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "exile_core:casing": 0.5
+      },
+      "model": "exile_core:item/dry_bomb_sticky"
+    },
+    {
+      "predicate": {
+        "exile_core:casing": 1.0
+      },
+      "model": "exile_core:item/dry_bomb_bouncy"
+    }
+  ]
+}

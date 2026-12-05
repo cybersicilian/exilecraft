@@ -1,0 +1,18 @@
+{
+  "entity": "tide:blazing_swordfish",
+  "kind": "critter",
+  "act": 4,
+  "level": 20,
+  "habitat": [
+    "minecraft:the_nether"
+  ],
+  "drops": "tide:entities/blazing_swordfish",
+  "weaknesses": [
+    "cold"
+  ],
+  "resistances": [
+    "fire"
+  ],
+  "lore": "exile_bestiary.account.tide.blazing_swordfish",
+  "behaviour": "exile_core.bestiary.tide.blazing_swordfish.behaviour"
+}

@@ -1,0 +1,18 @@
+{
+  "entity": "eternalnether:wither_skeleton_horse",
+  "kind": "creature",
+  "act": 4,
+  "level": 20,
+  "habitat": [
+    "eternalnether:catacomb"
+  ],
+  "drops": "eternalnether:entities/wither_skeleton_horse",
+  "weaknesses": [
+    "blunt"
+  ],
+  "resistances": [
+    "fire"
+  ],
+  "lore": "exile_bestiary.account.eternalnether.wither_skeleton_horse",
+  "behaviour": "exile_core.bestiary.eternalnether.wither_skeleton_horse.behaviour"
+}

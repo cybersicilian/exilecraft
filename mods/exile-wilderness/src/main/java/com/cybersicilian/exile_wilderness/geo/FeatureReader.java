@@ -9,6 +9,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.OptionalLong;
 import java.util.Set;
 import java.util.TreeMap;
@@ -73,25 +74,60 @@ final class FeatureReader {
         rivers.rivers().forEach(r -> plannedIds.add(r.body().id()));
     }
 
-    List<Found> read(RegionOutline outline) {
+    /** A point of river ground (Ground.RIVER): how narrow the river runs through it, and its water's top. */
+    private record Wet(Point at, Optional<RiverGround.Run> across, int level) {
+    }
+
+    /**
+     * A region's reading short of the rivers its biomes draw, which WaterIndex traces and names (names are claimed
+     * first come, first served, so they are asked for in the regions' order): everything else, the part that reads the
+     * terrain, so it can be worked out on any thread, ahead of the reading. Lists are in their reading order.
+     */
+    record Draft(RegionOutline outline, Region region, List<Found> head, List<Water> water, List<Wet> wet,
+                 Map<Long, Ground> grounds, List<Found> confluences, List<Found> coast, List<Found> marsh) {
+        /** The columns whose water the reading asks WaterIndex about. */
+        List<Point> waterPoints() {
+            return wet.stream().map(Wet::at).toList();
+        }
+    }
+
+    /** All of a reading that reads the terrain: safe on any thread, and claims no name. */
+    Draft draft(RegionOutline outline) {
         Region region = geo.region(outline.key());
-        List<Found> out = new ArrayList<>();
+        List<Found> head = new ArrayList<>();
         if (region.peak() != null) {
             Region.Peak p = region.peak();
-            out.add(Found.at(Kind.PEAK, p.name(), new Point(p.x(), p.z()), OptionalLong.empty()));
-        }
-        if (outline.points().isEmpty()) {
-            return out;
+            head.add(Found.at(Kind.PEAK, p.name(), new Point(p.x(), p.z()), OptionalLong.empty()));
         }
         Map<Long, Ground> grounds = new HashMap<>();
+        if (outline.points().isEmpty()) {
+            return new Draft(outline, region, head, List.of(), List.of(), grounds, List.of(), List.of(), List.of());
+        }
         double[] middle = ball.point(region.x(), region.z());
         List<Water> water = new ArrayList<>();
-        plannedRivers(outline, middle, out, water);
-        groundRivers(outline, middle, grounds, out, water);
-        confluences(outline, out);
-        floodplain(outline, grounds, water, out);
-        coast(outline, region, middle, grounds, out);
-        marsh(outline, region, grounds, out);
+        plannedRivers(outline, middle, head, water);
+        List<Wet> wet = riverGround(outline, grounds);
+        List<Found> joins = new ArrayList<>();
+        confluences(outline, joins);
+        List<Found> coast = new ArrayList<>();
+        coast(outline, region, middle, grounds, coast);
+        List<Found> marsh = new ArrayList<>();
+        marsh(outline, region, grounds, marsh);
+        return new Draft(outline, region, head, water, wet, grounds, joins, coast, marsh);
+    }
+
+    /** The reading: the draft with the biomes' rivers traced and named (on the reading's thread, in its order). */
+    List<Found> finish(Draft d, WaterAhead ahead) {
+        List<Found> out = new ArrayList<>(d.head());
+        if (d.outline().points().isEmpty()) {
+            return out;
+        }
+        List<Water> water = new ArrayList<>(d.water());
+        groundRivers(d, out, water, ahead);
+        out.addAll(d.confluences());
+        floodplain(d.outline(), d.grounds(), water, out);
+        out.addAll(d.coast());
+        out.addAll(d.marsh());
         return out;
     }
 
@@ -121,29 +157,39 @@ final class FeatureReader {
         }
     }
 
-    /** Rivers the biomes draw that the plan doesn't (WaterIndex traces and names them), by body id. */
-    private void groundRivers(RegionOutline outline, double[] middle, Map<Long, Ground> grounds, List<Found> out,
-                              List<Water> water) {
-        Map<Long, List<Point>> byBody = new TreeMap<>();
-        Map<Long, WaterBody> bodies = new HashMap<>();
+    /** The region's points of river ground, each read across (RiverGround) and for its water's top. */
+    private List<Wet> riverGround(RegionOutline outline, Map<Long, Ground> grounds) {
+        int sea = terrain.seaLevel() - 1;
+        List<Wet> wet = new ArrayList<>();
         for (Point p : outline.points()) {
-            if (ground(grounds, p.x(), p.z()) != Ground.RIVER) {
-                continue;
+            if (ground(grounds, p.x(), p.z()) == Ground.RIVER) {
+                wet.add(new Wet(p, RiverGround.across(terrain, p.x(), p.z(), outline.pitch(), tuning.scan()),
+                        Math.max(sea, heights.at(p.x(), p.z()))));
             }
-            WaterBody b = geo.waterAt(p.x(), p.z());
+        }
+        return wet;
+    }
+
+    /** Rivers the biomes draw that the plan doesn't (WaterIndex traces and names them), by body id. */
+    private void groundRivers(Draft d, List<Found> out, List<Water> water, WaterAhead ahead) {
+        double[] middle = ball.point(d.region().x(), d.region().z());
+        Map<Long, List<Wet>> byBody = new TreeMap<>();
+        Map<Long, WaterBody> bodies = new HashMap<>();
+        for (Wet w : d.wet()) {
+            WaterBody b = geo.waterAt(w.at().x(), w.at().z(), ahead);
             if (b != null && b.kind() == WaterBody.Kind.RIVER && !plannedIds.contains(b.id())) {
-                byBody.computeIfAbsent(b.id(), k -> new ArrayList<>()).add(p);
+                byBody.computeIfAbsent(b.id(), k -> new ArrayList<>()).add(w);
                 bodies.put(b.id(), b);
             }
         }
-        int sea = terrain.seaLevel() - 1;
-        byBody.forEach((id, points) -> {
+        byBody.forEach((id, wets) -> {
             OptionalLong river = OptionalLong.of(id);
+            List<Point> points = wets.stream().map(Wet::at).toList();
             out.add(new Found(feature(Kind.RIVER, bodies.get(id).name(), nearest(points, middle)), points, river));
             List<RiverGround.Run> runs = new ArrayList<>();
-            for (Point p : points) {
-                RiverGround.across(terrain, p.x(), p.z(), outline.pitch(), tuning.scan()).ifPresent(runs::add);
-                water.add(new Water(p, Math.max(sea, heights.at(p.x(), p.z()))));
+            for (Wet w : wets) {
+                w.across().ifPresent(runs::add);
+                water.add(new Water(w.at(), w.level()));
             }
             double narrowest = runs.stream().mapToDouble(RiverGround.Run::width).min().orElse(Double.MAX_VALUE);
             if (narrowest <= tuning.fordWidth()) {
@@ -171,7 +217,8 @@ final class FeatureReader {
         List<double[]> at = water.stream().map(w -> ball.point(w.at().x(), w.at().z())).toList();
         List<Point> plain = new ArrayList<>();
         for (Point p : outline.points()) {
-            if (ground(grounds, p.x(), p.z()).water()) {
+            Ground g = grounds.get(Seeded.pack(p.x(), p.z()));
+            if ((g != null ? g : terrain.ground(p.x(), p.z())).water()) {
                 continue;
             }
             double[] q = ball.point(p.x(), p.z());

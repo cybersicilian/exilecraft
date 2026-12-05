@@ -1,0 +1,32 @@
+{
+  "values": [
+    {
+      "id": "exile_tinkers:cordage",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:rawhide_strip",
+      "required": false
+    },
+    {
+      "id": "goety:ominous_shackles",
+      "required": false
+    },
+    {
+      "id": "minecraft:chain",
+      "required": false
+    },
+    {
+      "id": "minecraft:lead",
+      "required": false
+    },
+    {
+      "id": "minecraft:string",
+      "required": false
+    },
+    {
+      "id": "supplementaries:rope",
+      "required": false
+    }
+  ]
+}

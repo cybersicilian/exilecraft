@@ -1,0 +1,14 @@
+{
+  "entity": "goety:bound_iceologer",
+  "kind": "creature",
+  "act": 5,
+  "level": 25,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "resistances": [
+    "cold"
+  ],
+  "lore": "exile_bestiary.account.goety.bound_iceologer",
+  "behaviour": "exile_core.bestiary.goety.bound_iceologer.behaviour"
+}

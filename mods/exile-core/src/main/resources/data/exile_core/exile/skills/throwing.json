@@ -1,7 +1,8 @@
 {
   "skill": "throwing",
   "area": "fight",
-  "trained_by": "Thrown knives, chakrams, javelins, bolas and improvised throws",
+  "importance": 3,
+  "trained_by": "fighting with thrown weapons",
   "stations": "None",
   "root": {
     "name": "Throwing",
@@ -11,12 +12,15 @@
     {
       "stat": "throwing.damage",
       "at99": 0.5,
-      "text": "thrown damage"
+      "text": "thrown damage",
+      "kind": "custom"
     },
     {
       "stat": "throwing.range",
       "at99": 0.3,
-      "text": "throw range"
+      "text": "throw speed and range",
+      "kind": "launch",
+      "shots": "#exile_core:projectiles/thrown"
     }
   ],
   "unlocks": [
@@ -42,25 +46,25 @@
           "id": "throwing_edge",
           "name": "Throwing Edge",
           "text": "knives and chakrams come back to your hand",
-          "level": 15
+          "level": 5
         },
         {
           "id": "stealth",
           "name": "Stealth",
           "text": "staying unseen or unhit fills Stealth, and you sneak quieter",
-          "level": 30
+          "level": 25
         },
         {
           "id": "stealth_strike",
           "name": "Stealth Strike",
           "text": "a throw at full Stealth spends it, and its head material adds its own effect",
-          "level": 50
+          "level": 40
         },
         {
           "id": "poisoner",
           "name": "Poisoner",
           "text": "thrown blades take two coatings",
-          "level": 70
+          "level": 65
         },
         {
           "id": "vanish",
@@ -78,25 +82,25 @@
           "id": "ricochet",
           "name": "Ricochet",
           "text": "a thrown spear bounces to a second target",
-          "level": 15
+          "level": 5
         },
         {
           "id": "impale",
           "name": "Impale",
           "text": "a thrown spear pins",
-          "level": 30
+          "level": 25
         },
         {
           "id": "tether",
           "name": "Tether",
           "text": "your thrown spear pulls you to it",
-          "level": 50
+          "level": 40
         },
         {
           "id": "volley_throw",
           "name": "Volley Throw",
           "text": "throw two",
-          "level": 70
+          "level": 65
         },
         {
           "id": "thunderspear",
@@ -114,25 +118,25 @@
           "id": "hobble",
           "name": "Hobble",
           "text": "a thrown hit to the legs slows a foe",
-          "level": 15
+          "level": 5
         },
         {
           "id": "quick_catch",
           "name": "Quick Catch",
           "text": "catching a returning blade resets your attack",
-          "level": 30
+          "level": 25
         },
         {
           "id": "dirty_fighting",
           "name": "Dirty Fighting",
           "text": "a thrown handful of sand or ash blinds",
-          "level": 50
+          "level": 40
         },
         {
           "id": "twin_throw",
           "name": "Twin Throw",
           "text": "a knife from each hand at once",
-          "level": 70
+          "level": 65
         },
         {
           "id": "storm_of_blades",

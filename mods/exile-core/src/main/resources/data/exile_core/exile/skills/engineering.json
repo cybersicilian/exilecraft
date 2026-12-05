@@ -1,7 +1,8 @@
 {
   "skill": "engineering",
   "area": "make",
-  "trained_by": "Building machines and multiblocks, a machine's first run of each recipe, wiring, driving machines, and wrenching broken machines back",
+  "importance": 1,
+  "trained_by": "building machines, running each recipe for the first time, wiring, driving machines and wrenching broken ones back",
   "stations": "Workbench, engineering bench, grand assembly table",
   "root": {
     "name": "Engineering",
@@ -11,22 +12,24 @@
     {
       "stat": "engineering.machine_speed",
       "at99": 0.2,
-      "text": "speed on factory machines you build or open (Manifold's machines)"
+      "text": "speed of factory machines you build or open",
+      "kind": "custom"
     },
     {
       "stat": "engineering.spare_parts",
       "at99": 0.3,
-      "text": "spare parts: a craft at an engineering bench or grand assembly table may hand back one part unused"
+      "text": "chance a craft at an engineering station returns one part",
+      "kind": "custom"
     }
   ],
   "unlocks": [
     {
       "level": 1,
-      "text": "Create andesite parts"
+      "text": "Create's andesite parts"
     },
     {
       "level": 20,
-      "text": "ring 4"
+      "text": "ring 4 of the station grid"
     },
     {
       "level": 30,
@@ -34,7 +37,7 @@
     },
     {
       "level": 45,
-      "text": "ring 5; assembler patterns"
+      "text": "ring 5 of the station grid; assembler patterns"
     },
     {
       "level": 60,
@@ -42,7 +45,7 @@
     },
     {
       "level": 70,
-      "text": "ring 6"
+      "text": "ring 6 of the station grid"
     },
     {
       "level": 99,
@@ -55,6 +58,18 @@
       "name": "Mechanic",
       "nodes": [
         {
+          "id": "shear_pin",
+          "name": "Shear Pin",
+          "text": "a machine you fit with a shear pin stops when overloaded instead of breaking",
+          "level": 5
+        },
+        {
+          "id": "freewheel",
+          "name": "Freewheel",
+          "text": "a machine you fit with a freewheel coasts on after its power stops and finishes the piece in hand",
+          "level": 10
+        },
+        {
           "id": "hand_crank",
           "name": "Hand Crank",
           "text": "run a small Create machine by hand when power fails",
@@ -64,19 +79,19 @@
           "id": "field_repair",
           "name": "Field Repair",
           "text": "wrench a machine that over-speed or a gear conflict broke back onto its spot, no new part needed",
-          "level": 30
+          "level": 25
         },
         {
           "id": "overclock",
           "name": "Overclock",
           "text": "one machine you wrench off-handed runs past Create's speed limit without breaking, for twice its stress",
-          "level": 50
+          "level": 40
         },
         {
           "id": "tolerances",
           "name": "Tolerances",
           "text": "mechanical crafters can make Smithing-grade parts",
-          "level": 70
+          "level": 65
         },
         {
           "id": "clockmaker",
@@ -91,6 +106,18 @@
       "name": "Electrician",
       "nodes": [
         {
+          "id": "test_lamp",
+          "name": "Test Lamp",
+          "text": "touch a test lamp to a line and its glow shows whether it's live, and how strongly",
+          "level": 5
+        },
+        {
+          "id": "fuse_box",
+          "name": "Fuse Box",
+          "text": "a fuse you set blows before a fault can burn the machines behind it",
+          "level": 10
+        },
+        {
           "id": "hot_work",
           "name": "Hot Work",
           "text": "rewire live lines without shutting them down",
@@ -100,19 +127,19 @@
           "id": "logic",
           "name": "Logic",
           "text": "more gates per wiring block",
-          "level": 30
+          "level": 25
         },
         {
           "id": "substations",
           "name": "Substations",
           "text": "link distant grids through one transformer",
-          "level": 50
+          "level": 40
         },
         {
           "id": "insulation",
           "name": "Insulation",
           "text": "no shocks from live lines",
-          "level": 70
+          "level": 65
         },
         {
           "id": "lightning_tamer",
@@ -130,25 +157,37 @@
           "id": "plumb_line",
           "name": "Plumb Line",
           "text": "ghost preview for multiblocks",
+          "level": 5
+        },
+        {
+          "id": "stencils",
+          "name": "Stencils",
+          "text": "stencil a pipe or belt with what it carries, and everyone sees the label",
+          "level": 10
+        },
+        {
+          "id": "colour_code",
+          "name": "Colour Code",
+          "text": "dye a belt or pipe and it joins only others of its colour",
           "level": 15
         },
         {
           "id": "belt_sense",
           "name": "Belt Sense",
           "text": "see throughput on belts and pipes",
-          "level": 30
+          "level": 25
         },
         {
           "id": "dual_patterns",
           "name": "Dual Patterns",
           "text": "assemblers hold two recipes",
-          "level": 50
+          "level": 40
         },
         {
           "id": "blueprints",
           "name": "Blueprints",
           "text": "copy a built machine room into a blueprint others can build from",
-          "level": 70
+          "level": 65
         },
         {
           "id": "factory_mind",

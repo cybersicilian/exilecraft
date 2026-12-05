@@ -116,14 +116,14 @@ Built in #693:
 ### 2. The Work Crate (Exile Core)
 
 Built in #688 (`exile_core` `work/WorkCrateBlock`, `WorkCrateBlockEntity`, `WorkCrates`, `WorkRegistry`; art from
-`tools/textures/work_crate.py`).
+`tools/textures/working_blocks.py`, #1838).
 
 - **The block:** one row of nine, made at the crafting stump from two planks, charcoal and cordage. It is Act 1
   (ledger `automata.csv`).
-- **The lid:** marked in charcoal, drawn in the block's texture. *In* is an arrow pointing down onto a bar; *out* is an
-  arrow rising off it. Sneak-use with an empty hand turns the mark over. A new crate is *in*.
-- **Lid sample:** sneak-use while holding an item sets one of it on the lid (a `Worktop` slot); sneak-use with an
-  empty hand takes it back first. On an *in* crate the sample means "keep me stocked with this". On an *out* crate
+- **The mark:** a board on each side marked in charcoal. *In* is an arrow pointing down onto a bar; *out* is the same
+  board turned over, the arrow rising. Using the board turns it over (it swings round). A new crate is *in*.
+- **Lid sample:** using the small board on the lid while holding an item sets one of it there (a `Worktop` slot); using
+  it empty-handed takes it back. Using the rest of the crate opens it, and the lid lifts while it is open. On an *in* crate the sample means "keep me stocked with this". On an *out* crate
   beside a crafting station it means "make this". `WorkCrates.sample` reads it.
 - **Which station:** a crate serves the station it touches. For multiblocks that is the kiln hatch or the
   blast-furnace hearth. `WorkCrates.supply(level, station)` and `output(level, station)` join all its *in* crates or
@@ -191,8 +191,8 @@ Built in #690 (`libs/exile-rules` `rules/work/Wages`; `exile_commons` `town/Empl
   the in crates as the fewest coins. A townsperson no town has on its books works unpaid, since nobody could pay them.
 - While hired they are left out of the job market, the watch and their trade's daily output, and `FolkDay`'s
   work-phase leash points at the station.
-- Quitting: the worker says so aloud (`Cue.say`, `exile_commons.work.quit`). The line in the employer's Ledger Notes
-  waits for #694, since Notes hold only hint text today.
+- Quitting: the worker says so aloud (`Cue.say`, `exile_commons.work.quit`). The line goes to the employer's Ledger Diary
+  (`LedgerNotes.add`, #694).
 
 - `Settlement.hire(person, station, employer)` / `release(person)`. A hired person is left out of the daily job
   choice, the way `Duties` leaves out guards, and `FolkDay`'s work-phase leash points at the station instead of a POI.
@@ -204,7 +204,7 @@ Built in #690 (`libs/exile-rules` `rules/work/Wages`; `exile_commons` `town/Empl
   through `Coins`, and goes into the town's treasury.
 - **Unpaid:** no work that day. A ghost copper coin bobs over the in-crate (`Cue.want`), and the roster shows `UNPAID`.
   After three unpaid days in a row they quit. Their role goes back to its default, and a line goes to the employer's
-  Ledger Notes.
+  Ledger Diary.
 - Coins reach the crate by hand, by Create, or by haulers when a coin is the in-crate's lid sample.
 
 ### 5. Haulers stock and empty crates (Exile Command)
@@ -231,6 +231,46 @@ Built in #691 (`exile_command` `role/work/Hauler`, `compat/CoreWork.crates`/`tak
   from another crate or stores into one.
 - Not built: beside a crafting station, the *out* crate's sample naming the *in* crate's needs. That comes with the
   crafting stations (#693).
+
+## Watching teaches
+
+Ian, 2026-12-03: "When you have an NPC using an artisanal process, I actually want to see them act out the steps if
+I'm a player watching them. Observing them, depending on some skill (Observing, Learning?) can give me XP depending on
+THEIR skill."
+
+A worker acts out the station's real steps through the shared format above (`Workable`, `Step`, `StationWork`): load,
+stroke, wait, take, one after another, paced by its level. Nothing is a separate animation, so a player and a
+townsperson work alike. Townsfolk who aren't hired still make their goods from the ledger; walking them to their own
+trade's station in a loaded town is [#2155](https://github.com/cybersicilian/exilecraft/issues/2155).
+
+Each stroke a worker that isn't a player lands pays every player who is watching (`work/Watchers`, rule
+`libs/exile-rules` `work/Watching`, `WatchingTest`):
+
+- **Who is watching:** within 8 blocks, looking at the station (within about 25 degrees), able to see the worker, and
+  not idle (some input in the last minute). Spectators don't count.
+- **What it pays:** XP in the station's own skill (a station that trains nothing, such as a kiln, teaches nothing),
+  plus 1 Observation XP. The craft XP is 1 a stroke at a ten-level gap, scaling with the gap up to 30 levels (3 a
+  stroke).
+- **Observation** is the watching skill (`docs/progression/skills-niche-observation.md`): it sharpens the lesson up to
+  twice as much at level 99, and watching is its second source of XP past the first looks
+  ([#2143](https://github.com/cybersicilian/exilecraft/issues/2143)).
+- **Limits** (defaults, DESIGN-CALLS § Watching teaches):
+  - Only a better artisan teaches. Nothing comes until the worker is 5 levels above you in the craft, so watching your
+    equal or worse pays nothing, and watching alone never brings you closer than 5 levels to the one you watch.
+  - The same artisan teaches less through the day: the 20th paying stroke pays half, and after 120 nothing more until
+    tomorrow. Another artisan starts fresh.
+  - Idle watchers get nothing.
+
+### Lessons
+
+Ian, 2026-12-03: "sufficiently skilled NPCs should also be able to teach you skills (for a price) too".
+
+A townsperson at least 5 levels above you in their trade's skill offers **a lesson** in their talk box, with its price
+in coins beside it (`world/TownLessons`, rule `libs/exile-rules` `work/Lessons`, `LessonsTest`). Paid, it gives XP in
+that skill: 25 at a ten-level gap, scaling with the gap up to 30 levels (75). It costs 2 copper a level of the teacher,
+times the price level, and the coin goes into the teacher's own purse (docs/economy.md § Purses). Each teacher gives
+each player one lesson a day. As with watching, nobody five levels or less above you has a lesson for you, so lessons
+never carry you closer than that.
 
 ## Feedback
 

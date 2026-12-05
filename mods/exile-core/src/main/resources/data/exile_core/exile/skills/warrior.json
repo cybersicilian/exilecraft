@@ -1,7 +1,8 @@
 {
   "skill": "warrior",
   "area": "fight",
-  "trained_by": "Every melee weapon in hand",
+  "importance": 1,
+  "trained_by": "fighting with melee weapons",
   "stations": "None",
   "root": {
     "name": "Warrior",
@@ -11,12 +12,14 @@
     {
       "stat": "warrior.damage",
       "at99": 0.5,
-      "text": "melee damage"
+      "text": "melee damage",
+      "kind": "custom"
     },
     {
       "stat": "warrior.attack_speed",
       "at99": 0.2,
-      "text": "attack speed"
+      "text": "attack speed",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -39,6 +42,18 @@
       "name": "Sharp",
       "nodes": [
         {
+          "id": "whet",
+          "name": "Whet",
+          "text": "sneak and draw a blade along any stone block to give back a little of its edge",
+          "level": 5
+        },
+        {
+          "id": "flourish",
+          "name": "Flourish",
+          "text": "a kill with a blade makes the foes near you falter for a moment",
+          "level": 10
+        },
+        {
           "id": "riposte",
           "name": "Riposte",
           "text": "a parry opens a free strike",
@@ -48,19 +63,19 @@
           "id": "bleed",
           "name": "Bleed",
           "text": "cuts bleed",
-          "level": 30
+          "level": 25
         },
         {
           "id": "cleave",
           "name": "Cleave",
           "text": "hits strike a second target",
-          "level": 50
+          "level": 40
         },
         {
           "id": "execution",
           "name": "Execution",
           "text": "finish a staggered foe with a takedown",
-          "level": 70
+          "level": 65
         },
         {
           "id": "swordsaint",
@@ -75,6 +90,18 @@
       "name": "Blunt",
       "nodes": [
         {
+          "id": "knock_loose",
+          "name": "Knock Loose",
+          "text": "a blunt blow can knock what a foe holds out of its hands",
+          "level": 5
+        },
+        {
+          "id": "ring_the_helm",
+          "name": "Ring the Helm",
+          "text": "a blunt blow to a helmeted foe dazes it, and its aim wanders for a moment",
+          "level": 10
+        },
+        {
           "id": "heavy_hand",
           "name": "Heavy Hand",
           "text": "charged swings stagger",
@@ -84,19 +111,19 @@
           "id": "drop_strike",
           "name": "Drop Strike",
           "text": "smash from ledges and walls, not only falls",
-          "level": 30
+          "level": 25
         },
         {
           "id": "sunder",
           "name": "Sunder",
           "text": "armour you break stays broken until it's repaired",
-          "level": 50
+          "level": 40
         },
         {
           "id": "shatter",
           "name": "Shatter",
           "text": "shields break",
-          "level": 70
+          "level": 65
         },
         {
           "id": "earthsplitter",
@@ -111,6 +138,18 @@
       "name": "Polearm",
       "nodes": [
         {
+          "id": "keep_back",
+          "name": "Keep Back",
+          "text": "a spear's hit pushes a foe back to the spear's length",
+          "level": 5
+        },
+        {
+          "id": "pole_vault",
+          "name": "Pole Vault",
+          "text": "sprint and plant a spear to vault a one-block wall or gap",
+          "level": 10
+        },
+        {
           "id": "brace",
           "name": "Brace",
           "text": "set a spear against a charge",
@@ -120,19 +159,19 @@
           "id": "mounted",
           "name": "Mounted",
           "text": "fight from a mount or vehicle",
-          "level": 30
+          "level": 25
         },
         {
           "id": "pin",
           "name": "Pin",
           "text": "a thrust pins a target",
-          "level": 50
+          "level": 40
         },
         {
           "id": "charge",
           "name": "Charge",
           "text": "a running thrust that carries you through the line",
-          "level": 70
+          "level": 65
         },
         {
           "id": "dragoon",

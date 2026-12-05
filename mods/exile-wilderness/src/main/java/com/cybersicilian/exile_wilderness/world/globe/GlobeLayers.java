@@ -22,12 +22,16 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * The globe's layers below the crust (docs/globe.md): the Undergarden (mantle, 1:4), the Nether (outer core, 1:8) and
- * the Core (inner core, 1:16). Each floor opens onto the next layer's roof at half the coordinates; the Core's floor
- * opens onto its own far side (through the centre). The overworld is not a layer here: it meets the underground only
- * at the poles (the Descent, the Rising), so its floor stays bedrock, as does the Undergarden's roof.
+ * The globe's layers below the crust (docs/globe.md): the biter world (the hive, 1:2), the Undergarden (mantle, 1:4),
+ * the Nether (outer core, 1:8) and the Core (inner core, 1:16). Each floor opens onto the next layer's roof at half the
+ * coordinates; the Core's floor opens onto its own far side (through the centre). The overworld is not a layer here:
+ * it meets the underground at the poles (the Descent, the Rising) and through the Outlands' burrows into the hive
+ * ({@link Burrows}), so its floor stays bedrock. The hive's floor opens one way (Ian, 2026-12-03: "you should be
+ * able to access the undergarden from it"): the Undergarden's roof stays bedrock, so the hive stays an Act 7 place.
  */
 public final class GlobeLayers {
+    /** MineTorio's biter dimension, the hive between the crust and the mantle (named by key: no compile dependency). */
+    public static final ResourceKey<Level> HIVE = dimension(ResourceLocation.parse("minetorio:biter_dimension"));
     public static final ResourceKey<Level> UNDERGARDEN = dimension(ResourceLocation.parse("undergarden:undergarden"));
     public static final ResourceKey<Level> CORE = dimension(ExileWilderness.id("core"));
     /** The Core's scale: 1:16 of the overworld (Ian, 2026-12-01). */
@@ -37,8 +41,15 @@ public final class GlobeLayers {
     /** How many layers at a floor or roof may hold bedrock (vanilla's gradient is five). */
     static final int BAND = 6;
 
-    /** Where a floor opens: the layer below at a scale, or (through the centre) the same layer's far side. */
-    public record Floor(ResourceKey<Level> below, double scale, boolean throughCentre, Supplier<? extends Block> seam) {
+    /**
+     * Where a floor opens: the layer below at a scale, or (through the centre) the same layer's far side. A one-way
+     * floor lets you down but leaves the roof under it bedrock, so nothing climbs back through it.
+     */
+    public record Floor(ResourceKey<Level> below, double scale, boolean throughCentre, Supplier<? extends Block> seam,
+            boolean oneWay) {
+        public Floor(ResourceKey<Level> below, double scale, boolean throughCentre, Supplier<? extends Block> seam) {
+            this(below, scale, throughCentre, seam, false);
+        }
     }
 
     /** A layer: its dimension, its floor, and the rock an arrival hollow is walled with. */
@@ -46,6 +57,8 @@ public final class GlobeLayers {
     }
 
     static final List<Layer> LAYERS = List.of(
+            new Layer(HIVE, new Floor(UNDERGARDEN, 0.5, false, SeamBlocks.MANTLE_SEAM, true),
+                    Blocks.DEEPSLATE::defaultBlockState),
             new Layer(UNDERGARDEN, new Floor(Level.NETHER, 0.5, false, SeamBlocks.MANTLE_SEAM),
                     () -> block("undergarden:depthrock", Blocks.DEEPSLATE)),
             new Layer(Level.NETHER, new Floor(CORE, 0.5, false, SeamBlocks.CORE_SEAM),
@@ -74,10 +87,11 @@ public final class GlobeLayers {
         return null;
     }
 
-    /** The layer whose floor opens onto this one's roof, or null when the roof is closed. */
+    /** The layer whose floor opens onto this one's roof both ways, or null when the roof is closed. */
     public static @Nullable Layer above(ResourceKey<Level> dimension) {
         for (Layer layer : LAYERS) {
-            if (!layer.floor().throughCentre() && layer.floor().below().equals(dimension)) {
+            Floor floor = layer.floor();
+            if (!floor.throughCentre() && !floor.oneWay() && floor.below().equals(dimension)) {
                 return layer;
             }
         }

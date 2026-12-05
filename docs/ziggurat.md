@@ -23,6 +23,15 @@ loot), #1559 (biome icon and art).
    and pressing the glyphs to all-lit or standing on the plate passes them.
 3. In a world (`/exile_frontier ziggurat raise` or `/locate biome exile_frontier:scintillant_sands`), the Sands show
    violet glittering dunes and crystals under a dusk sky, and the ziggurat stands at the heart of the patch.
+   Unattended: `cd mods/exile-lens && ../../gradlew runClient -PlensTour=ziggurat -PlensWithFoundry` (after
+   `tools/game-slot/build.py :exile-wilderness:jar`) shoots the Sands, the raised ziggurat, floor 1 gathering, sealed,
+   awake and cleared, and floors 2 to 4 woken, stepped on and cleared (`tours/ziggurat.json`). Keep the client window
+   untouched while it runs: a key press in it (F3, flying up) takes the spectator out through the roof, which abandons
+   the climb, as it should.
+
+Operator commands: `/exile_frontier ziggurat raise` (where you stand), `info` (state, floor in play, its monsters and
+wards), `visit <floor>` (stand in that floor's room beside its Egress Stone) and `clear` (the floor in play is
+cleared as if beaten, for checking a climb without fighting it). The builder logs each raise's ticks and work time.
 
 ## The Scintillant Sands
 
@@ -79,7 +88,7 @@ Not every floor is a fight (`ZigguratTrials`). Each floor draws from three kinds
 
 Floor 1 always fights; so do the champion floors (9, 18, 27), first. Floors 2 to 4 show one of each kind; from floor 10
 a floor stacks two trials, from 19 three. The floor clears when all its trials are done, in any order. No title card
-names them (docs/feedback.md): a floor wakes with its sound, and the Ledger's Notes say what each kind asks the first
+names them (docs/feedback.md): a floor wakes with its sound, and the Ledger's Diary says what each kind asks the first
 time a player meets it (`exile/hints/ziggurat.json`). A parkour
 floor has no pillars, haunting or hazards, only its lanterns; a combat-and-parkour floor raises its monsters on the
 sand (they walk on it) and its wards only on solid floor, where they can be struck.
@@ -137,3 +146,11 @@ nearest one's state.
   the panel is Lights Out because it is always solvable from a scramble of presses and reads at a glance.
 - No new masonry: the ziggurat is the vanilla sandstone family, so an abandoned one demolishes into sandstone, with
   no valuable block in its walls.
+
+## First boot (2026-12-02, #1556)
+
+`ZigguratGameTest` passes 3/3 (the wall check had read `zg.baseY` before the builder sited the plinth). The Lens tour
+showed the Sands at dusk, the ziggurat standing (28 ticks, about 2 s of builder work, logged per raise), the gate
+sealing after 10 s, floor 1 waking with 5 monsters and a ward (Lens worlds start Peaceful, so the tour sets Normal),
+floors 1 to 4 cleared in turn, a glyph panel on floor 2, cobwebs on floor 3 and floor 4's sinking sand dropping a
+player a floor. Left for hand play (glyph presses, the plate, leaving, a death, room light): #1886.

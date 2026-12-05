@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.progress;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.XpCurve;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.calendar.WorldCalendar;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.hints.ExileHints;
 import com.cybersicilian.exile_core.hints.HintsSeen;
@@ -154,7 +155,7 @@ public final class ProgressTriggers {
         boolean any = false;
         for (String id : ids) {
             if (!seen.has(id)) {
-                seen.add(id);
+                seen.add(id, WorldCalendar.today(player.server));
                 any = true;
             }
         }

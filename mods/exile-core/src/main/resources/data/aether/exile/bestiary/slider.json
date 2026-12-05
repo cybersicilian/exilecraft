@@ -1,0 +1,18 @@
+{
+  "entity": "aether:slider",
+  "kind": "boss",
+  "act": 5,
+  "level": 40,
+  "habitat": [
+    "aether:bronze_dungeon"
+  ],
+  "drops": "aether:entities/slider",
+  "weaknesses": [
+    "blunt"
+  ],
+  "resistances": [
+    "blades"
+  ],
+  "lore": "exile_bestiary.account.aether.slider",
+  "behaviour": "exile_core.bestiary.aether.slider.behaviour"
+}

@@ -1,0 +1,22 @@
+{
+  "entity": "monsterexpansion:kobeko",
+  "kind": "creature",
+  "act": 1,
+  "level": 5,
+  "habitat": [
+    "minecraft:plains",
+    "minecraft:sunflower_plains",
+    "minecraft:snowy_plains",
+    "minecraft:ice_spikes",
+    "minecraft:desert",
+    "minecraft:swamp",
+    "minecraft:mangrove_swamp",
+    "minecraft:forest",
+    "minecraft:flower_forest",
+    "minecraft:birch_forest",
+    "minecraft:old_growth_birch_forest",
+    "minecraft:dark_forest"
+  ],
+  "lore": "exile_bestiary.account.monsterexpansion.kobeko",
+  "behaviour": "exile_core.bestiary.monsterexpansion.kobeko.behaviour"
+}

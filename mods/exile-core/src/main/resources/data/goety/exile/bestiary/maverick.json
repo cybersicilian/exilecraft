@@ -1,0 +1,12 @@
+{
+  "entity": "goety:maverick",
+  "kind": "monster",
+  "act": 5,
+  "level": 42,
+  "habitat": [
+    "goety:ruined_monastery"
+  ],
+  "drops": "goety:entities/maverick",
+  "lore": "exile_bestiary.account.goety.maverick",
+  "behaviour": "exile_core.bestiary.goety.maverick.behaviour"
+}

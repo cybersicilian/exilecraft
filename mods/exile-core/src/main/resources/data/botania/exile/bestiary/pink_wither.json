@@ -1,0 +1,11 @@
+{
+  "entity": "botania:pink_wither",
+  "kind": "creature",
+  "act": 8,
+  "level": 40,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "lore": "exile_bestiary.account.botania.pink_wither",
+  "behaviour": "exile_core.bestiary.botania.pink_wither.behaviour"
+}

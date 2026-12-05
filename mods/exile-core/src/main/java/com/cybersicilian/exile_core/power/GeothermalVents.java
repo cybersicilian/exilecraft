@@ -1,5 +1,8 @@
 package com.cybersicilian.exile_core.power;
 
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.core.registries.Registries;
+import java.util.function.Supplier;
 import com.cybersicilian.exile_core.ExileCore;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
@@ -40,14 +43,19 @@ public final class GeothermalVents {
 
     public static final DeferredBlock<VentCapBlock> CAP = BLOCKS.registerBlock("vent_cap", VentCapBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5f, 6f).sound(SoundType.METAL)
-                    .requiresCorrectToolForDrops());
+                    .requiresCorrectToolForDrops().noOcclusion());
     public static final DeferredItem<BlockItem> CAP_ITEM = ITEMS.registerSimpleBlockItem(CAP);
+
+    static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ExileCore.MODID);
+    public static final Supplier<BlockEntityType<VentCapBlockEntity>> CAP_BE = BLOCK_ENTITIES.register("vent_cap",
+            () -> BlockEntityType.Builder.of(VentCapBlockEntity::new, CAP.get()).build(null));
 
     private GeothermalVents() {}
 
     static void init(IEventBus modBus) {
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
+        BLOCK_ENTITIES.register(modBus);
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) e.accept(CAP_ITEM);
             if (e.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) e.accept(VENT_ITEM);

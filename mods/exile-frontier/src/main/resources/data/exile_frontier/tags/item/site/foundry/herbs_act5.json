@@ -1,0 +1,96 @@
+{
+  "values": [
+    {
+      "id": "ars_nouveau:lava_lily",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:magebloom",
+      "required": false
+    },
+    {
+      "id": "exile_core:cinderbloom_bloom",
+      "required": false
+    },
+    {
+      "id": "exile_core:flickerroot_bloom",
+      "required": false
+    },
+    {
+      "id": "exile_core:frostspine_bloom",
+      "required": false
+    },
+    {
+      "id": "exile_core:gravebell_bloom",
+      "required": false
+    },
+    {
+      "id": "exile_core:nightlace_bloom",
+      "required": false
+    },
+    {
+      "id": "exile_core:rainleaf_bloom",
+      "required": false
+    },
+    {
+      "id": "exile_core:sunwort_bloom",
+      "required": false
+    },
+    {
+      "id": "goety:berserk_fungus",
+      "required": false
+    },
+    {
+      "id": "goety:blast_fungus",
+      "required": false
+    },
+    {
+      "id": "goety:firethorn_berries",
+      "required": false
+    },
+    {
+      "id": "goety:henbane_flower",
+      "required": false
+    },
+    {
+      "id": "goety:nightshade_blossom",
+      "required": false
+    },
+    {
+      "id": "goety:snap_fungus",
+      "required": false
+    },
+    {
+      "id": "hexalia:celestial_crystal",
+      "required": false
+    },
+    {
+      "id": "hexalia:foul_sac",
+      "required": false
+    },
+    {
+      "id": "hexalia:frost_sac",
+      "required": false
+    },
+    {
+      "id": "hexalia:heartseed",
+      "required": false
+    },
+    {
+      "id": "hexalia:lotus_blossom",
+      "required": false
+    },
+    {
+      "id": "hexalia:purifying_sac",
+      "required": false
+    },
+    {
+      "id": "hexalia:searing_sac",
+      "required": false
+    },
+    {
+      "id": "hexalia:witchheart_cluster",
+      "required": false
+    }
+  ]
+}
