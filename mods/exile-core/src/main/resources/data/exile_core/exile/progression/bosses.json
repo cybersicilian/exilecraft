@@ -468,6 +468,13 @@
       "change": "hook"
     },
     {
+      "id": "exile_frontier:starlit_lens",
+      "act": 10,
+      "change": "hook",
+      "skill": "engineering",
+      "level": 75
+    },
+    {
       "id": "exile_frontier:storm_lens",
       "act": 5,
       "change": "recipe"

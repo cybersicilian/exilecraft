@@ -14,7 +14,8 @@ and removes generated files the sources no longer produce. Never edit the genera
 
 Either way it stops on a problem in the sources, and one of those is pillar coverage (#1410): every node of an act tab
 names its `pillar`, an act tab has a node in every pillar whose ladder cell (docs/progression/ladder/<pillar>.json) is
-built or wired at that act, and it has 15 required nodes. A tab that falls short says why in `gaps`
+built or wired at that act, and it has 15 required nodes. Each act tab also names its signature technological
+challenge, a new kind of problem per act (signatures.py). A tab that falls short says why in `gaps`
 ({"<pillar>" or "required": "why"}); a gap that no longer holds is a problem too. Both fields stay in the sources.
 """
 import argparse
@@ -25,6 +26,7 @@ import re
 import sys
 
 import labels
+import signatures
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 TABS = os.path.join(ROOT, "tools", "advancements", "tabs")
@@ -416,6 +418,7 @@ def main():
     tabs = load_sources(problems)
     validate(tabs, problems)
     coverage(tabs, problems)
+    problems.extend(signatures.problems(tabs))  # one signature challenge per act, each a new kind
     labels.check(tabs, problems)
     files, lang = generate(tabs, problems) if not problems else ({}, {})
     for p in problems:

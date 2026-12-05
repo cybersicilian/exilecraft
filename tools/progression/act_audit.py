@@ -161,7 +161,9 @@ def audit(index, why=None, fam_only=None, mod_only=None):
     gone = hidden_ids()
     for it in items:  # glob rows cover the ids no exact row names (never one an exact row cuts, hides or merges)
         if it not in act and it not in gone:
-            for pat, a in globs.get(it.split(":")[0], ()):
+            # the last matching glob wins, as in build.py: a narrower row sits below its mod's catch-all
+            # (pantographsandwires:graphite_* at Act 1 under pantographsandwires:* at Act 5)
+            for pat, a in reversed(globs.get(it.split(":")[0], ())):
                 if fnmatch.fnmatchcase(it, pat):
                     act[it] = a
                     break

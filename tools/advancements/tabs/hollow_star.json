@@ -7,7 +7,15 @@
   "icon": "minecraft:end_crystal",
   "background": "exile_core:textures/gui/advancements/backgrounds/hollow_star.png",
   "gaps": {
-    "required": "9: the Reach nodes (entered, hazard, exotic, resident, focus, per Reach) wait on ids the ledger does not have yet (#1408)."
+    "required": "10: the Reach nodes (entered, hazard, exotic, resident, focus, per Reach) wait on ids the ledger does not have yet (#1408)."
+  },
+  "signature": {
+    "node": "lens",
+    "type": "synthesis",
+    "challenge": "Every earlier discipline in one build: Prismium alloyed at Starfire heat from Pyrrhium coils, ground clean, and carried up the bore to the Cannon's crown.",
+    "keystones": [
+      "exile_frontier:starlit_lens"
+    ]
   },
   "nodes": {
     "loom_core": {
@@ -169,6 +177,27 @@
         }
       ]
     },
+    "lens": {
+      "pillar": "make",
+      "after": [
+        "crucible_wyrm",
+        "prism_choir"
+      ],
+      "frame": "challenge",
+      "exists": [
+        "exile_frontier:starlit_lens"
+      ],
+      "icon": "minecraft:amethyst_shard",
+      "title": "The Cannon's Lens",
+      "description": "Prismium from the Prism, alloyed at Starfire heat in a furnace ringed with Pyrrhium coils and ground in a clean room, makes the lens the Stellar Cannon's crown is missing.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_frontier:starlit_lens",
+          "say": "The Starlit Lens"
+        }
+      ]
+    },
     "hollow_star": {
       "pillar": "fight",
       "after": [
@@ -176,7 +205,8 @@
         "crucible_wyrm",
         "arc_tyrant",
         "prism_choir",
-        "stellar_cannon"
+        "stellar_cannon",
+        "lens"
       ],
       "frame": "challenge",
       "exists": [

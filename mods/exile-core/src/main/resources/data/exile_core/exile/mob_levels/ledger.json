@@ -506,13 +506,6 @@
       ]
     },
     {
-      "entity": "exile_frontier:splinter_matriarch",
-      "levels": [
-        12,
-        16
-      ]
-    },
-    {
       "entity": "exile_frontier:foundry_keeper",
       "levels": [
         28,

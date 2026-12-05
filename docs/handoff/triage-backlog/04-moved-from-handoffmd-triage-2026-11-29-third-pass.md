@@ -70,3 +70,7 @@ Human (Ian), older:
 - Agents (one game slot): [#1943](https://github.com/cybersicilian/exilecraft/issues/1943) small: see the Hearth and Kaplan's Keep in a new world's Core; done when the issue's boxes are ticked.
 - Agents: [#1942](https://github.com/cybersicilian/exilecraft/issues/1942) large: Kaplan after slice 1 (the floor): Hand, Clamp, trespasser, hoist, adds, scenes, parts, the keep placing him; done when every GameTest in docs/bosses/23-kaplan.md passes.
 - Agents (one game slot): [#2067](https://github.com/cybersicilian/exilecraft/issues/2067) medium: see Kaplan in a client (`/summon exile_frontier:kaplan`: the held axe, the leg solve's signs, the phase smokes), then `KaplanParts`; his remaining clips are [#2202](https://github.com/cybersicilian/exilecraft/issues/2202); done when he fights in a client on his own clips.
+
+## Moved from HANDOFF.md Triage (2026-12-05, signatures pass)
+
+- Agents: [#2268](https://github.com/cybersicilian/exilecraft/issues/2268) medium: sweep the ~59 stale worktrees and ~66 `ej/`/`claude/` branches; done when each is landed, filed as an issue or removed (clean, merged, idle only).

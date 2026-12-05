@@ -101,6 +101,15 @@
         "any": false
       }
     },
+    "after:exile_frontier:first_spark/magnet": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:first_spark/magnet"
+        ],
+        "any": false
+      }
+    },
     "after:exile_frontier:first_spark/overhead": {
       "trigger": "exile_core:earned",
       "conditions": {
@@ -183,6 +192,9 @@
     ],
     [
       "after:exile_frontier:first_spark/drawer_controller"
+    ],
+    [
+      "after:exile_frontier:first_spark/magnet"
     ],
     [
       "after:exile_frontier:first_spark/overhead"

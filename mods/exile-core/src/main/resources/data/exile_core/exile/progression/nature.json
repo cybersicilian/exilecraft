@@ -11968,6 +11968,16 @@
       "change": "keep"
     },
     {
+      "id": "exile_wilderness:petrified_heart",
+      "act": 7,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:petrified_log",
+      "act": 7,
+      "change": "keep"
+    },
+    {
       "id": "exile_wilderness:polished_chalk",
       "act": 0,
       "change": "hook",

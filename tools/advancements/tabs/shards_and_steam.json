@@ -6,6 +6,14 @@
   "description": "Raise steam power and automate with arms and ejectors, smelt lead and silver, bind a spell book, and find the caves below and the Heart of the Sea.",
   "icon": "minecraft:amethyst_cluster",
   "background": "exile_core:textures/gui/advancements/backgrounds/shards_and_steam.png",
+  "signature": {
+    "node": "steam",
+    "type": "balancing",
+    "challenge": "A boiler runs at the lowest of its size, its water and its heat: two engines turn only when tanks, pumps and burners are matched.",
+    "keystones": [
+      "create:steam_engine"
+    ]
+  },
   "nodes": {
     "bellbronze": {
       "pillar": "fight",
@@ -63,10 +71,10 @@
         "precision",
         "grey_metals"
       ],
-      "frame": "goal",
+      "frame": "challenge",
       "icon": "create:fluid_tank",
       "title": "Steam Engine",
-      "description": "Make a Steam Engine at the Workbench (2 lead ingots, 4 copper blocks among its parts). Fix it to a Fluid Tank's side, put a Blaze Burner under the tank and pump water in.",
+      "description": "2 Steam Engines on one Fluid Tank boiler (2 lead ingots each). A boiler runs at its lowest of size, water and heat: two engines need more tanks, pumps feeding water and two Blaze Burners.",
       "criteria": [
         {
           "kind": "hint",
@@ -83,7 +91,8 @@
           "kind": "hint",
           "trigger": "place",
           "match": "create:steam_engine",
-          "say": "Place the steam engine"
+          "say": "Place 2 steam engines on one boiler",
+          "count": 2
         }
       ],
       "flags": [
