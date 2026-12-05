@@ -5,6 +5,7 @@ import com.cybersicilian.exile_wilderness.geo.drainage.Channel;
 import com.cybersicilian.exile_wilderness.geo.drainage.DrainageConfig;
 import com.cybersicilian.exile_wilderness.geo.drainage.DrainagePlan;
 import com.cybersicilian.exile_wilderness.geo.drainage.SpillPlan;
+import com.cybersicilian.exile_wilderness.block.CoppiceStoolBlock;
 import com.cybersicilian.exile_wilderness.block.StreamWaterBlock;
 import com.cybersicilian.exile_wilderness.block.WildBlocks;
 import it.unimi.dsi.fastutil.longs.Long2ByteOpenHashMap;
@@ -50,7 +51,11 @@ final class Carve {
     private Carve() {
     }
 
-    /** The ground a column stands on: its top solid block, and whether water or ice stands over it. */
+    /**
+     * The ground a column stands on: its top solid block, and whether water or ice stands over it. Plants are not
+     * ground, the ones that can't be replaced (flowers, saplings, coppice stools) included: read as ground, a shore was
+     * heaped out of them and a stream left them hanging over its water.
+     */
     record Ground(int top, boolean wet) {
         static Ground read(WorldGenLevel level, int x, int z, BlockPos.MutableBlockPos m) {
             int y = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z) - 1;
@@ -59,7 +64,7 @@ final class Carve {
             while (y > floor) {
                 BlockState s = level.getBlockState(m.set(x, y, z));
                 boolean water = s.getFluidState().is(FluidTags.WATER) || s.is(BlockTags.ICE);
-                if (!water && !s.is(BlockTags.LEAVES) && !s.is(BlockTags.LOGS) && !s.canBeReplaced()) {
+                if (!water && !s.is(BlockTags.LEAVES) && !s.is(BlockTags.LOGS) && !s.canBeReplaced() && !plant(s)) {
                     break;
                 }
                 wet |= water;
@@ -195,7 +200,7 @@ final class Carve {
         }
         for (int y = waterTop + 1; y <= top + 2; y++) {
             BlockState s = level.getBlockState(m.set(x, y, z));
-            if (y <= top || s.canBeReplaced() && s.getFluidState().isEmpty()) {
+            if (y <= top || (s.canBeReplaced() || plant(s)) && s.getFluidState().isEmpty()) {
                 work.open.add(BlockPos.asLong(x, y, z));
             }
         }
@@ -210,7 +215,13 @@ final class Carve {
                 || s.is(BlockTags.OVERWORLD_CARVER_REPLACEABLES) || s.is(Tags.Blocks.STONES) || s.is(Tags.Blocks.ORES)
                 || s.is(Tags.Blocks.GRAVELS) || s.is(Tags.Blocks.SANDS) || s.is(BlockTags.DIRT)
                 || s.is(BlockTags.LEAVES) || s.is(BlockTags.LOGS) || s.is(BlockTags.ICE) || s.is(BlockTags.SNOW)
-                || s.getBlock() instanceof BushBlock || s.is(BlockTags.FLOWERS) || s.is(Blocks.SUGAR_CANE);
+                || plant(s);
+    }
+
+    /** A wild plant standing on the ground, not part of it: flowers, saplings, cane, a coppice stool's regrowth. */
+    static boolean plant(BlockState s) {
+        return s.getBlock() instanceof BushBlock || s.getBlock() instanceof CoppiceStoolBlock || s.is(BlockTags.FLOWERS)
+                || s.is(Blocks.SUGAR_CANE);
     }
 
     /** True for a column the plan carves: it is the stream's own, so it is never sealed against. */
