@@ -7561,3 +7561,19 @@ pieces?" Design: [processing-ladders.md](processing-ladders.md). The calls are i
 - Ian's cards (2026-12-05): the grid stays at four planks; the chisel, screwdriver and soft mallet all join; the parts
   bin is built (verb: file by form); metal stock is the next ladder.
 >>>>>>> eb3a8098b4905d10adfb733aa19bea62de7b5b72
+
+## Multiblock plans (2026-12-05, Ian's card)
+
+Ian: "we do need a standard way to go ahead and actually start facilitating multiblock management - some sort of
+blueprint viewer (ooh, can we use minetorio's blueprint system?)". The full text is in `docs/multiblocks.md` § "Plans:
+one viewer for every multiblock". Issue #2376.
+
+1. **MineTorio's blueprints are the viewer and the builder.** An adapter in `exile-compat` turns each definition in
+   `exile/multiblocks/` (with #2298's sized templates) into a MineTorio blueprint. Players get its 3D preview, its list
+   of blocks needed and its ghosts. Exile writes no viewer of its own, and MineTorio's jar is not changed.
+2. **Plans from Act 1** (by card). A read-only plan book, one page per multiblock (and per size), made from paper and
+   charcoal at the workbench (default). It places ghosts that the player builds by hand, so the Act 1 kiln and bloomery
+   can be planned. Capturing and editing layouts and robot building stay at Act 6 with MineTorio's blueprint (#1336).
+3. **Defaults:** each tag key becomes the tag member the player carries the most of, or the tag's first member if
+   they carry none. A page copies out as a blueprint code for Act 6 books and the library. The cue kit's `want` ghosts
+   still serve frames started without a plan.

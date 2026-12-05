@@ -64,6 +64,29 @@ ticks and the parts have none. The watcher stops tracking it, because only break
 it. The still body is one baked model, and only moving parts animate, culled by distance. Forming is used for a
 handful of top-tier machines per base, not for every bench.
 
+## Plans: one viewer for every multiblock
+
+Ian, 2026-12-05: "we do need a standard way to go ahead and actually start facilitating multiblock management - some
+sort of blueprint viewer (ooh, can we use minetorio's blueprint system?)". Then, by card: **plans from Act 1**.
+Issue [#2376](https://github.com/cybersicilian/exilecraft/issues/2376).
+
+**MineTorio's blueprints are the viewer and the builder.** MineTorio (an upstream jar, so we integrate rather than
+change it) already has stored layouts, a 3D tooltip preview, a library, import strings, and ghost blocks that the player
+fills by hand or that construction robots fill. Exile writes no viewer of its own.
+
+1. **One source.** The definitions in `exile/multiblocks/` (with #2298's sized templates) are turned into MineTorio
+   blueprints by an adapter in `exile-compat`. Nobody writes a blueprint by hand. Each pattern key names a tag. When the
+   plan is placed, the adapter uses the tag member the player carries the most of, or the tag's first member if they
+   carry none.
+2. **The plan, from Act 1.** It is a book of read-only pages, one per multiblock and one per size for the kiln and
+   bloomery. Paper and charcoal at the workbench (default). A page shows the 3D preview and the blocks it needs. Using
+   it places the shape as ghosts, which the player fills by hand. Then any hammer forms it.
+3. **Act 6 keeps the rest.** Capturing and editing layouts, and robots building them, stay with MineTorio's own
+   blueprint, book and planners (#1336, Engineering 38). Robots will also fill a plan's ghosts once you have them. A
+   page can be copied out as a blueprint code into a book or the library.
+4. **Unfinished frames** still get the cue kit's `want` ghosts (step 2 above). The plan is the way to get the whole
+   shape in advance; the ghosts are for frames the player started without one.
+
 ## Block by block
 
 Recommendation key: **One block** stays a single block. **Room** stays a workshop room (hub and what touches it).
@@ -220,6 +243,7 @@ session). That reverses this page's first cut of IF's range, speed and efficienc
 | [#2303](https://github.com/cybersicilian/exilecraft/issues/2303) | Observatory | #2298 |
 | [#2305](https://github.com/cybersicilian/exilecraft/issues/2305) | Built kiln, sized 1³ to 5³ | #2298 |
 | [#2306](https://github.com/cybersicilian/exilecraft/issues/2306) | Bloomery, sized by shaft | #2298 |
+| [#2376](https://github.com/cybersicilian/exilecraft/issues/2376) | **Plans**: every multiblock as a MineTorio blueprint page, placed as ghosts and built by hand from Act 1 | #2298 for the formed machines only; the storehouse proves it now |
 
 The seventeen Mekanism- and IF-style machines (table above) are each blocked on #2298 too.
 
