@@ -47,7 +47,45 @@
         0,
         0
        ]
-      },
+      }
+     ]
+    },
+    {
+     "name": "left_knee",
+     "pivot": [
+      5.0,
+      18.5,
+      0.0
+     ],
+     "parent": "left_leg",
+     "cubes": [
+      {
+       "origin": [
+        1.25,
+        17.25,
+        -3.5
+       ],
+       "size": [
+        7.5,
+        2.5,
+        7.5
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "left_shin",
+     "pivot": [
+      5.0,
+      18.5,
+      0.0
+     ],
+     "parent": "left_leg",
+     "cubes": [
       {
        "origin": [
         2.0,
@@ -83,40 +121,13 @@
      ]
     },
     {
-     "name": "left_knee",
-     "pivot": [
-      5.0,
-      18.5,
-      0.0
-     ],
-     "parent": "left_leg",
-     "cubes": [
-      {
-       "origin": [
-        1.25,
-        17.25,
-        -3.5
-       ],
-       "size": [
-        7.5,
-        2.5,
-        7.5
-       ],
-       "uv": [
-        0,
-        0
-       ]
-      }
-     ]
-    },
-    {
      "name": "left_boot",
      "pivot": [
       5.0,
       7.0,
       0.0
      ],
-     "parent": "left_leg",
+     "parent": "left_shin",
      "cubes": [
       {
        "origin": [
@@ -192,7 +203,45 @@
         0,
         0
        ]
-      },
+      }
+     ]
+    },
+    {
+     "name": "right_knee",
+     "pivot": [
+      -5.0,
+      18.5,
+      0.0
+     ],
+     "parent": "right_leg",
+     "cubes": [
+      {
+       "origin": [
+        -8.75,
+        17.25,
+        -3.5
+       ],
+       "size": [
+        7.5,
+        2.5,
+        7.5
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "right_shin",
+     "pivot": [
+      -5.0,
+      18.5,
+      0.0
+     ],
+     "parent": "right_leg",
+     "cubes": [
       {
        "origin": [
         -8.0,
@@ -228,40 +277,13 @@
      ]
     },
     {
-     "name": "right_knee",
-     "pivot": [
-      -5.0,
-      18.5,
-      0.0
-     ],
-     "parent": "right_leg",
-     "cubes": [
-      {
-       "origin": [
-        -8.75,
-        17.25,
-        -3.5
-       ],
-       "size": [
-        7.5,
-        2.5,
-        7.5
-       ],
-       "uv": [
-        0,
-        0
-       ]
-      }
-     ]
-    },
-    {
      "name": "right_boot",
      "pivot": [
       -5.0,
       7.0,
       0.0
      ],
-     "parent": "right_leg",
+     "parent": "right_shin",
      "cubes": [
       {
        "origin": [

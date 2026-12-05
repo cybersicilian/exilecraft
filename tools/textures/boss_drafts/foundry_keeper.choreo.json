@@ -13,6 +13,10 @@
     1,
     0,
     1
+   ],
+   "except": [
+    "kneel",
+    "drag"
    ]
   },
   "right_tongs": {
@@ -25,6 +29,10 @@
     1,
     0,
     1
+   ],
+   "except": [
+    "kneel",
+    "drag"
    ]
   }
  },
@@ -4613,6 +4621,481 @@
       1.5,
       3.0
      ]
+    }
+   ]
+  },
+  "kneel": {
+   "length": 4.0,
+   "loop": true,
+   "ground": {
+    "on": [
+     "left_leg",
+     "right_leg"
+    ]
+   },
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {
+      "left_leg": [
+       -6,
+       0,
+       0
+      ],
+      "left_shin": [
+       92,
+       0,
+       0
+      ],
+      "left_boot": [
+       70,
+       0,
+       0
+      ],
+      "right_leg": [
+       -6,
+       0,
+       0
+      ],
+      "right_shin": [
+       92,
+       0,
+       0
+      ],
+      "right_boot": [
+       70,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "t": 2.0,
+     "ease": "in_out",
+     "pose": {
+      "left_leg": [
+       -9,
+       0,
+       0
+      ],
+      "left_shin": [
+       95,
+       0,
+       0
+      ],
+      "left_boot": [
+       70,
+       0,
+       0
+      ],
+      "right_leg": [
+       -8,
+       0,
+       0
+      ],
+      "right_shin": [
+       94,
+       0,
+       0
+      ],
+      "right_boot": [
+       70,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "t": 4.0,
+     "ease": "in_out",
+     "pose": {
+      "left_leg": [
+       -6,
+       0,
+       0
+      ],
+      "left_shin": [
+       92,
+       0,
+       0
+      ],
+      "left_boot": [
+       70,
+       0,
+       0
+      ],
+      "right_leg": [
+       -6,
+       0,
+       0
+      ],
+      "right_shin": [
+       92,
+       0,
+       0
+      ],
+      "right_boot": [
+       70,
+       0,
+       0
+      ]
+     }
+    }
+   ]
+  },
+  "drag": {
+   "length": 1.6,
+   "loop": true,
+   "ground": {
+    "on": [
+     "left_leg",
+     "right_leg"
+    ]
+   },
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {
+      "left_leg": [
+       -18,
+       0,
+       0
+      ],
+      "left_shin": [
+       104,
+       0,
+       0
+      ],
+      "left_boot": [
+       70,
+       0,
+       0
+      ],
+      "right_leg": [
+       2,
+       0,
+       0
+      ],
+      "right_shin": [
+       84,
+       0,
+       0
+      ],
+      "right_boot": [
+       70,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "t": 0.4,
+     "ease": "in_out",
+     "pose": {
+      "left_leg": [
+       -8,
+       0,
+       0
+      ],
+      "left_shin": [
+       94,
+       0,
+       0
+      ],
+      "left_boot": [
+       70,
+       0,
+       0
+      ],
+      "right_leg": [
+       -8,
+       0,
+       0
+      ],
+      "right_shin": [
+       94,
+       0,
+       0
+      ],
+      "right_boot": [
+       70,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "t": 0.8,
+     "ease": "in_out",
+     "pose": {
+      "left_leg": [
+       2,
+       0,
+       0
+      ],
+      "left_shin": [
+       84,
+       0,
+       0
+      ],
+      "left_boot": [
+       70,
+       0,
+       0
+      ],
+      "right_leg": [
+       -18,
+       0,
+       0
+      ],
+      "right_shin": [
+       104,
+       0,
+       0
+      ],
+      "right_boot": [
+       70,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "t": 1.2,
+     "ease": "in_out",
+     "pose": {
+      "left_leg": [
+       -8,
+       0,
+       0
+      ],
+      "left_shin": [
+       94,
+       0,
+       0
+      ],
+      "left_boot": [
+       70,
+       0,
+       0
+      ],
+      "right_leg": [
+       -8,
+       0,
+       0
+      ],
+      "right_shin": [
+       94,
+       0,
+       0
+      ],
+      "right_boot": [
+       70,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "t": 1.6,
+     "ease": "in_out",
+     "pose": {
+      "left_leg": [
+       -18,
+       0,
+       0
+      ],
+      "left_shin": [
+       104,
+       0,
+       0
+      ],
+      "left_boot": [
+       70,
+       0,
+       0
+      ],
+      "right_leg": [
+       2,
+       0,
+       0
+      ],
+      "right_shin": [
+       84,
+       0,
+       0
+      ],
+      "right_boot": [
+       70,
+       0,
+       0
+      ]
+     }
+    }
+   ]
+  },
+  "kneel_strike": {
+   "length": 2.0,
+   "loop": false,
+   "marks": {
+    "ring": [
+     1.0,
+     2.0
+    ]
+   },
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {}
+    },
+    {
+     "t": 0.6,
+     "ease": "out_cubic",
+     "pose": {
+      "left_arm": [
+       -160,
+       0,
+       -12
+      ],
+      "right_arm": [
+       -160,
+       0,
+       12
+      ],
+      "left_forearm": [
+       -25,
+       0,
+       0
+      ],
+      "right_forearm": [
+       -25,
+       0,
+       0
+      ],
+      "torso": [
+       -10,
+       0,
+       0
+      ],
+      "head": [
+       -8,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "t": 0.85,
+     "ease": "in_out",
+     "pose": {
+      "left_arm": [
+       -160,
+       0,
+       -12
+      ],
+      "right_arm": [
+       -160,
+       0,
+       12
+      ],
+      "left_forearm": [
+       -25,
+       0,
+       0
+      ],
+      "right_forearm": [
+       -25,
+       0,
+       0
+      ],
+      "torso": [
+       -10,
+       0,
+       0
+      ],
+      "head": [
+       -8,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "t": 1.0,
+     "ease": "in_cubic",
+     "pose": {
+      "left_arm": [
+       -52,
+       0,
+       -8
+      ],
+      "right_arm": [
+       -52,
+       0,
+       8
+      ],
+      "left_forearm": [
+       -15,
+       0,
+       0
+      ],
+      "right_forearm": [
+       -15,
+       0,
+       0
+      ],
+      "torso": [
+       26,
+       0,
+       0
+      ],
+      "head": [
+       10,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "t": 1.45,
+     "ease": "linear",
+     "pose": {
+      "left_arm": [
+       -52,
+       0,
+       -8
+      ],
+      "right_arm": [
+       -52,
+       0,
+       8
+      ],
+      "left_forearm": [
+       -15,
+       0,
+       0
+      ],
+      "right_forearm": [
+       -15,
+       0,
+       0
+      ],
+      "torso": [
+       26,
+       0,
+       0
+      ],
+      "head": [
+       10,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "t": 2.0,
+     "ease": "in_out",
+     "pose": {}
     }
    ]
   }

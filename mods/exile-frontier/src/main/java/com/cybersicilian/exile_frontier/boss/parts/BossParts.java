@@ -423,8 +423,12 @@ public final class BossParts {
                 && Mth.lengthSquared(boss.getX() - boss.xo, boss.getZ() - boss.zo) > 1.0E-4;
         player.tick();
         cuts.tick(player);
-        loop("walk", walking);
-        loop("idle", !walking);
+        // On its knees (Kneel), a biped drags itself or kneels under its moves instead of walking or idling.
+        boolean kneeling = Limbs.of(spec.model()).kneeling(this);
+        loop("walk", walking && !kneeling);
+        loop("idle", !walking && !kneeling);
+        loop(Kneel.DRAG, walking && kneeling);
+        loop(Kneel.KNEEL, !walking && kneeling);
         float yaw = boss.yBodyRot * Mth.DEG_TO_RAD;
         for (int i = 0; i < entities.length; i++) {
             if (gone(i) || host.partAway(spec.hitboxes().get(i).bone()) != null) {

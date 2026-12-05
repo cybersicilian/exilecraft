@@ -154,7 +154,9 @@ in the Dissonant third phase; everything cools out over the 3 s death clip.
   boss draws them in its own. Only the freed Archivist's poof stays vanilla: that is his going, not the Keeper's matter.
 - **Parts** (`boss/parts`, #890): the mask (`head` zone, weak 1.25); the crucible behind its copper cradle (0.7 until
   the `cradle` zone breaks at 6%, chipping copper, then 1.5 into the bare pot); the left tongs (5%, ending the cast
-  throws). Cracks: `foundry_keeper_cracks.png`.
+  throws); each shin (6%, 0.9) breaks at the knee and brings it to its knees (#2093, `Kneel`): 40% slower a shin, no
+  vault, and in reach its opener is the kneel strike, tongs and torch arm hammered into the floor before it (20 ticks,
+  a 2-block ring 2.2 out). Cracks: `foundry_keeper_cracks.png`.
 - Not yet built from the plan below: the grab, the Great Casting and its cast parts, the crucible-crack scene, the
   sluices and ridges, and a heat hue (the glow brightens with heat but does not change colour).
 
@@ -171,7 +173,7 @@ crucible or the eyes.
 
 | Part | Parent | Pivot | Boxes |
 | --- | --- | --- | --- |
-| left_leg / right_leg | root | (±5, 30, 0) | thigh 7x11x7 at (±5, 24.5, 0); shin 6x11x6 at (±5, 12.5, 0.5) |
+| left_leg / right_leg | root | (±5, 30, 0) | thigh 7x11x7 at (±5, 24.5, 0); its `*_shin` (pivot at the knee, y 18.5) 6x11x6 at (±5, 12.5, 0.5), which breaks at the knee and brings it to its knees (#2093) |
 | *_knee | *_leg | (±5, 18.5, 0) | copper collar 7.5x2.5x7.5 |
 | *_boot | *_leg | (±5, 7, 0) | boot 8x7x11 at (±5, 3.5, -1); sole 8.5x1x12 at (±5, 0.5, -1.5) |
 | body | root | (0, 30, 0) | none: the hip pivot |

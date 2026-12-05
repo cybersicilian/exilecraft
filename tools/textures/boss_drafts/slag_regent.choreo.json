@@ -13,6 +13,10 @@
     1,
     0,
     1
+   ],
+   "except": [
+    "kneel",
+    "drag"
    ]
   },
   "flue_1": {
@@ -25,6 +29,10 @@
     1,
     0,
     1
+   ],
+   "except": [
+    "kneel",
+    "drag"
    ]
   },
   "flue_2": {
@@ -37,6 +45,10 @@
     1,
     0,
     1
+   ],
+   "except": [
+    "kneel",
+    "drag"
    ]
   },
   "flue_3": {
@@ -49,6 +61,10 @@
     1,
     0,
     1
+   ],
+   "except": [
+    "kneel",
+    "drag"
    ]
   },
   "flue_4": {
@@ -61,6 +77,10 @@
     1,
     0,
     1
+   ],
+   "except": [
+    "kneel",
+    "drag"
    ]
   },
   "plate_left": {
@@ -73,6 +93,10 @@
     1,
     0,
     1
+   ],
+   "except": [
+    "kneel",
+    "drag"
    ]
   },
   "plate_right": {
@@ -85,6 +109,10 @@
     1,
     0,
     1
+   ],
+   "except": [
+    "kneel",
+    "drag"
    ]
   },
   "maul": {
@@ -97,6 +125,10 @@
     1,
     0,
     1
+   ],
+   "except": [
+    "kneel",
+    "drag"
    ]
   },
   "ladle": {
@@ -124,6 +156,10 @@
     1,
     1,
     1
+   ],
+   "except": [
+    "kneel",
+    "drag"
    ]
   },
   "bellows_left": {
@@ -136,6 +172,10 @@
     0,
     0,
     1
+   ],
+   "except": [
+    "kneel",
+    "drag"
    ]
   },
   "bellows_right": {
@@ -148,6 +188,10 @@
     0,
     0,
     1
+   ],
+   "except": [
+    "kneel",
+    "drag"
    ]
   },
   "slag_surface": {
@@ -160,6 +204,10 @@
     1,
     0,
     1
+   ],
+   "except": [
+    "kneel",
+    "drag"
    ]
   }
  },
@@ -22450,6 +22498,481 @@
      "label": "flue_4 fires its jet (RegentOrgan.FIRST + 4 x STEP)"
     }
    ]
+  },
+  "kneel": {
+   "length": 4.0,
+   "loop": true,
+   "ground": {
+    "on": [
+     "left_leg",
+     "right_leg"
+    ]
+   },
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {
+      "left_leg": [
+       -6,
+       0,
+       0
+      ],
+      "left_shin": [
+       92,
+       0,
+       0
+      ],
+      "left_foot": [
+       70,
+       0,
+       0
+      ],
+      "right_leg": [
+       -6,
+       0,
+       0
+      ],
+      "right_shin": [
+       92,
+       0,
+       0
+      ],
+      "right_foot": [
+       70,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "t": 2.0,
+     "ease": "in_out",
+     "pose": {
+      "left_leg": [
+       -9,
+       0,
+       0
+      ],
+      "left_shin": [
+       95,
+       0,
+       0
+      ],
+      "left_foot": [
+       70,
+       0,
+       0
+      ],
+      "right_leg": [
+       -8,
+       0,
+       0
+      ],
+      "right_shin": [
+       94,
+       0,
+       0
+      ],
+      "right_foot": [
+       70,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "t": 4.0,
+     "ease": "in_out",
+     "pose": {
+      "left_leg": [
+       -6,
+       0,
+       0
+      ],
+      "left_shin": [
+       92,
+       0,
+       0
+      ],
+      "left_foot": [
+       70,
+       0,
+       0
+      ],
+      "right_leg": [
+       -6,
+       0,
+       0
+      ],
+      "right_shin": [
+       92,
+       0,
+       0
+      ],
+      "right_foot": [
+       70,
+       0,
+       0
+      ]
+     }
+    }
+   ]
+  },
+  "drag": {
+   "length": 1.6,
+   "loop": true,
+   "ground": {
+    "on": [
+     "left_leg",
+     "right_leg"
+    ]
+   },
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {
+      "left_leg": [
+       -18,
+       0,
+       0
+      ],
+      "left_shin": [
+       104,
+       0,
+       0
+      ],
+      "left_foot": [
+       70,
+       0,
+       0
+      ],
+      "right_leg": [
+       2,
+       0,
+       0
+      ],
+      "right_shin": [
+       84,
+       0,
+       0
+      ],
+      "right_foot": [
+       70,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "t": 0.4,
+     "ease": "in_out",
+     "pose": {
+      "left_leg": [
+       -8,
+       0,
+       0
+      ],
+      "left_shin": [
+       94,
+       0,
+       0
+      ],
+      "left_foot": [
+       70,
+       0,
+       0
+      ],
+      "right_leg": [
+       -8,
+       0,
+       0
+      ],
+      "right_shin": [
+       94,
+       0,
+       0
+      ],
+      "right_foot": [
+       70,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "t": 0.8,
+     "ease": "in_out",
+     "pose": {
+      "left_leg": [
+       2,
+       0,
+       0
+      ],
+      "left_shin": [
+       84,
+       0,
+       0
+      ],
+      "left_foot": [
+       70,
+       0,
+       0
+      ],
+      "right_leg": [
+       -18,
+       0,
+       0
+      ],
+      "right_shin": [
+       104,
+       0,
+       0
+      ],
+      "right_foot": [
+       70,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "t": 1.2,
+     "ease": "in_out",
+     "pose": {
+      "left_leg": [
+       -8,
+       0,
+       0
+      ],
+      "left_shin": [
+       94,
+       0,
+       0
+      ],
+      "left_foot": [
+       70,
+       0,
+       0
+      ],
+      "right_leg": [
+       -8,
+       0,
+       0
+      ],
+      "right_shin": [
+       94,
+       0,
+       0
+      ],
+      "right_foot": [
+       70,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "t": 1.6,
+     "ease": "in_out",
+     "pose": {
+      "left_leg": [
+       -18,
+       0,
+       0
+      ],
+      "left_shin": [
+       104,
+       0,
+       0
+      ],
+      "left_foot": [
+       70,
+       0,
+       0
+      ],
+      "right_leg": [
+       2,
+       0,
+       0
+      ],
+      "right_shin": [
+       84,
+       0,
+       0
+      ],
+      "right_foot": [
+       70,
+       0,
+       0
+      ]
+     }
+    }
+   ]
+  },
+  "kneel_strike": {
+   "length": 2.0,
+   "loop": false,
+   "marks": {
+    "ring": [
+     1.0,
+     2.0
+    ]
+   },
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {}
+    },
+    {
+     "t": 0.6,
+     "ease": "out_cubic",
+     "pose": {
+      "left_arm": [
+       -165,
+       0,
+       -10
+      ],
+      "right_arm": [
+       -165,
+       0,
+       10
+      ],
+      "left_forearm": [
+       -22,
+       0,
+       0
+      ],
+      "right_forearm": [
+       -22,
+       0,
+       0
+      ],
+      "torso": [
+       -12,
+       0,
+       0
+      ],
+      "head": [
+       -10,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "t": 0.85,
+     "ease": "in_out",
+     "pose": {
+      "left_arm": [
+       -165,
+       0,
+       -10
+      ],
+      "right_arm": [
+       -165,
+       0,
+       10
+      ],
+      "left_forearm": [
+       -22,
+       0,
+       0
+      ],
+      "right_forearm": [
+       -22,
+       0,
+       0
+      ],
+      "torso": [
+       -12,
+       0,
+       0
+      ],
+      "head": [
+       -10,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "t": 1.0,
+     "ease": "in_cubic",
+     "pose": {
+      "left_arm": [
+       -58,
+       0,
+       -6
+      ],
+      "right_arm": [
+       -58,
+       0,
+       6
+      ],
+      "left_forearm": [
+       -12,
+       0,
+       0
+      ],
+      "right_forearm": [
+       -12,
+       0,
+       0
+      ],
+      "torso": [
+       30,
+       0,
+       0
+      ],
+      "head": [
+       12,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "t": 1.45,
+     "ease": "linear",
+     "pose": {
+      "left_arm": [
+       -58,
+       0,
+       -6
+      ],
+      "right_arm": [
+       -58,
+       0,
+       6
+      ],
+      "left_forearm": [
+       -12,
+       0,
+       0
+      ],
+      "right_forearm": [
+       -12,
+       0,
+       0
+      ],
+      "torso": [
+       30,
+       0,
+       0
+      ],
+      "head": [
+       12,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "t": 2.0,
+     "ease": "in_out",
+     "pose": {}
+    }
+   ]
   }
  },
  "hangs": {
@@ -22460,7 +22983,9 @@
    "except": [
     "ladle_fling",
     "slag",
-    "breathe"
+    "breathe",
+    "kneel",
+    "drag"
    ],
    "grip": 20,
    "soften": 0.15

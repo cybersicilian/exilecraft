@@ -146,6 +146,7 @@ the client draws (`BedrockRig`), so a hitbox swings with the maul through every 
 | `plate_left`, `plate_right` | the pauldrons | 0.6 | 4% each | bare iron, 1.0 |
 | `maul` | maul | 0.8 | 8% | its clinker head breaks off and spills 2 Cinderite; the stump, 1.0 |
 | `ladle` | ladle | 1.0 | 5% | it pours out as three globs, its hitbox goes, and the fling ends |
+| `left_shin`, `right_shin` | each shin | 0.8 | 6% each | it breaks at the knee and the Regent goes down on its knees (#2093, `Kneel`): 40% slower a shin, no jump smash, and its slam and its wave stamp become both fists driven into the floor before its knees (`kneel_strike`, 20 ticks, a 2.2-block ring 2.4 out) |
 
 A hit counts against the Regent's health times the hitzone (then armour and the draught as before), and the whole hit
 against the zone's own health. A zone shows its wear as it goes: cracked at a third, shattering at two thirds, broken

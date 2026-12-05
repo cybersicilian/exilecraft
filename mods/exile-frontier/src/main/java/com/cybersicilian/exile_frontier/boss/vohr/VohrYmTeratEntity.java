@@ -4,6 +4,7 @@ import com.cybersicilian.exile_frontier.boss.GroundMark;
 import com.cybersicilian.exile_frontier.boss.GroundTell;
 import com.cybersicilian.exile_frontier.boss.Resonance;
 import com.cybersicilian.exile_frontier.boss.parts.BossParts;
+import com.cybersicilian.exile_frontier.boss.parts.Kneel;
 import com.cybersicilian.exile_frontier.boss.parts.PartedBoss;
 import com.cybersicilian.exile_frontier.foundry.FoundryData;
 import net.minecraft.core.particles.DustParticleOptions;
@@ -75,7 +76,7 @@ public class VohrYmTeratEntity extends PartedBoss implements GeoEntity {
         SUMMON("summon"), REAP("shadow_reap"), SWEEP("sweep"), SWEEP2("sweep2"), TURNING("turning"),
         LONG_STEP("long_step"), PIERCE("pierce"), LIGHTS_OUT("lights_out"), UNPAID("unpaid"), STAMP("stamp"),
         SWEEP_BACK("sweep_back"), SWEEP_HELD("sweep_held"), PIROUETTE("pirouette"), FEINT("feint"), BOW("bow"),
-        FOUETTE("fouette");
+        FOUETTE("fouette"), KNEEL_STRIKE(Kneel.STRIKE);
 
         final String clip;
 

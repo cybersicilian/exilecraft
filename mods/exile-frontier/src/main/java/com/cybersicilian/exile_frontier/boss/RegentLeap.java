@@ -110,7 +110,8 @@ final class RegentLeap {
     boolean start(ServerLevel level, LivingEntity target) {
         long now = level.getGameTime();
         refused = busy(now) ? "busy" : regent.windingUp() ? "winding up" : regent.revealing() ? "revealing"
-                : regent.stands() ? "guttering" : !regent.onGround() ? "off the floor" : "";
+                : regent.stands() ? "guttering" : !regent.onGround() ? "off the floor"
+                : !SlagRegentEntity.LIMBS.can(regent.parts(), CLIP) ? "on its knees" : "";
         if (!refused.isEmpty()) return false;
         Vec3 home = regent.position();
         Vec3 mark = target.position();

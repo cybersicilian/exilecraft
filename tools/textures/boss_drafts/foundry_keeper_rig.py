@@ -14,7 +14,8 @@ shows on its iron: every iron bone is painted with the ``heat`` finish on its gl
 ``FoundryKeeperGeoModel`` fades in with the heat meter. So that the crucible and eyes keep their own glow, the bones
 that carry them (``body``, ``torso``, ``head``) hold no boxes, and the iron sits in bones of its own:
 
-- ``left_leg`` / ``right_leg``: long thigh and shin from the hip (y 30), a copper ``*_knee`` collar, ``*_boot``.
+- ``left_leg`` / ``right_leg``: the long thigh from the hip (y 30), a copper ``*_knee`` collar, the ``*_shin`` that bends
+  and breaks at it (#2093) and its ``*_boot``.
 - ``body`` (the hip pivot): ``hips`` (iron) and the copper ``belt``; ``torso`` (upright) carries ``shell`` (waist,
   chest, shoulder yoke; the cobalt ``maker_plate`` on its back), ``crucible``, ``head`` and the arms.
 - ``crucible``: a fireclay pot at the chest, its molten surface (``crucible_molten``), the pour off its lip
@@ -40,6 +41,7 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from geo_build import cube, rod  # noqa: E402
+from kneel import apply as kneeling  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SIDES = {"left": 1, "right": -1}
@@ -60,11 +62,12 @@ def bone(name: str, parent: str | None, pivot, cubes: list[dict], rotation=None)
 def leg(name: str, s: int) -> list[dict]:
     x = 5.0 * s
     return [
-        bone(f"{name}_leg", "root", (x, 30, 0), [
-            cube((x, 24.5, 0), (7, 11, 7)), cube((x, 12.5, 0.5), (6, 11, 6)),
-            cube((x, 12.5, -2.75), (2, 9, 0.75))]),                     # the shin's cast greave ridge
+        bone(f"{name}_leg", "root", (x, 30, 0), [cube((x, 24.5, 0), (7, 11, 7))]),
         bone(f"{name}_knee", f"{name}_leg", (x, 18.5, 0), [cube((x, 18.5, 0.25), (7.5, 2.5, 7.5))]),
-        bone(f"{name}_boot", f"{name}_leg", (x, 7, 0), [
+        # The shin bends at the knee and breaks there (#2093): the Keeper kneels on the stump (kneel.py).
+        bone(f"{name}_shin", f"{name}_leg", (x, 18.5, 0), [
+            cube((x, 12.5, 0.5), (6, 11, 6)), cube((x, 12.5, -2.75), (2, 9, 0.75))]),  # the cast greave ridge
+        bone(f"{name}_boot", f"{name}_shin", (x, 7, 0), [
             cube((x, 3.5, -1), (8, 7, 11)), cube((x, 0.5, -1.5), (8.5, 1, 12)), cube((x, 2.5, -6.75), (7, 4, 1.5))]),
     ]
 
@@ -413,10 +416,11 @@ def choreo() -> dict:
     for name in SIDES:
         springs[f"{name}_tongs"] = {"driver": f"{name}_forearm", "stiffness": 140, "damping": 11, "gain": 0.06,
                                     "limit": 20, "axes": [1, 0, 1]}
-    return {"_doc": "The Foundry Keeper's clips as key poses (tools/textures/anim.py), written by "
+    out = {"_doc": "The Foundry Keeper's clips as key poses (tools/textures/anim.py), written by "
                     "foundry_keeper_rig.py. Impact frames match the server's tells (FoundryKeeperEntity); a clip's "
                     "marks are those timings for tools/textures/geo_viewer.",
             "model": "foundry_keeper", "fps": 20, "springs": springs, "clips": clips()}
+    return kneeling(out, "foundry_keeper")  # its kneel, drag and kneel strike for broken legs (#2093)
 
 
 def main() -> None:

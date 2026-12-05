@@ -82,7 +82,7 @@ Part tree, model pixels, y up from the floor, front at -z, her left at +x. Bones
 | scythe, scythe_fittings | right_hand | (-9.5, 28, 0) | the haft 1.5x98x1.5 from the floor to over her head, gold bands and a spur ring |
 | blade, blade_spine, blade_edge | scythe | (-9.5, 98, 0) | the blade, an arc of 20 boxes (radius 22) from the haft's top forward and down; a raised spine; the cutting edge |
 | held_spike | left_hand | (9.5, 27, -1) | the spike in her left fist, shown only through Pierce |
-| mask_stump, spike_stump, blade_stump | | | what is left when each breaks (`BossWear`) |
+| mask_stump, spike_stump, blade_stump, left_forearm_stump | | | what is left when each breaks (`BossWear`) |
 
 - **Palette:** `wraith_white` (a new ramp, blazing white with cool blue-grey shadows) for the coat, bodice, ruff,
   tights and gloves, with the `harlequin` finish (large pale lozenges with fine seams and gold pips) on the tights,
@@ -91,11 +91,16 @@ Part tree, model pixels, y up from the floor, front at -z, her left at +x. Bones
 - **Glow:** her white is full bright (the `glow` finish), so she blazes in the dark, the only thing on the stage
   when the lights go out. Unpaid, her light gutters (`VohrYmTeratGeoModel` flickers it); dying, it goes out.
 - **Cracks:** her white is porcelain, so she cracks like a doll (dark splits); the mask, spike and blade crack as
-  metal. `CRACKS` in `bosses.py`: zones mask, spike, blade; origins bodice, waist, right_arm, left_leg.
+  metal. `CRACKS` in `bosses.py`: zones mask, spike, blade, left_forearm, left_shin, right_shin; origins bodice, waist, right_arm, left_leg.
 - **Parts** (`VohrBody`): hitboxes on the mask, the spike (with its spire), the blade and her costume (shade, bodice,
-  waist, hips); the arms carry none, so the six-block haft never swells her box. The **mask** is a weak spot (×1.5;
+  waist, hips) and her left forearm; the scythe arm carries none, so the six-block haft never swells her box. The **mask** is a weak spot (×1.5;
   it chips gold); the **spike** breaks at 4% and ends Pierce (the mask then hangs crooked off its empty clasp); the
-  **blade** breaks at 6% and her sweeps lose their reach (the bare haft); the costume cracks with her health.
+  **blade** breaks at 6% and her sweeps lose their reach (the bare haft); the **left forearm**, the hand that throws
+  and catches the spike, breaks at the elbow at 5% and also ends Pierce, leaving a stump in the cuff (#2095); each
+  **shin** (5%) breaks at the knee and brings her to her knees (#2093, `Kneel`): 40% slower a shin, no long step,
+  pirouette, fouettés, arabesque or Turning, and every other turn, if you are within 5.6 blocks, she brings the scythe
+  down over her head into the floor before her (`kneel_strike`, 20 ticks, a 2-block ring 3.6 out); the costume
+  cracks with her health.
 - **Particles (her own, #2061):** `boss_particles/vohr_ym_terat.json`, sprites in
   `boss_drafts/vohr_ym_terat.particles.txt`: **ink** her shadow sheds, **mote** of shadow on the ground, **glint** off
   gold and steel, **reap** (the scythe's crescent), white motley **ash** off her hems, grave-mist **pall** where she
@@ -184,7 +189,7 @@ through the whole disc.
 | Scythe Sweep | as P1 | as P1; the return pass is now the backhand, a link danced only on whoever stayed in front (§ Combos). Until the backhand clip is baked she plays the fixed pair (16 ticks, the return 12 later) | as P1, and stay out for the return | 25% each |
 | The Turning | as P1 | as P1 | as P1 | 25% |
 | Long Step | as P1 | as P1 | as P1 | 20% |
-| Pierce | she pulls the gold spike from her mask; a lane to her partner, who backed away, is marked; 26 ticks | the spike flies 16 blocks down the lane and back to her hand (out at 1.3 s, back by 2.6 s), hitting everyone on the lane each pass | step off the lane and stay off it until it is back. Breaking the spike (4%) ends Pierce | 22% a pass |
+| Pierce | she pulls the gold spike from her mask; a lane to her partner, who backed away, is marked; 26 ticks | the spike flies 16 blocks down the lane and back to her hand (out at 1.3 s, back by 2.6 s), hitting everyone on the lane each pass | step off the lane and stay off it until it is back. Breaking the spike (4%) or her left forearm (5%) ends Pierce | 22% a pass |
 
 ## Combos
 

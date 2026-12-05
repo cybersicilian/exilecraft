@@ -293,6 +293,14 @@ public abstract class FrontierBoss extends Monster {
         hold(); // at once: a blow started in its own AI step would otherwise take that tick's step and turn after it
     }
 
+    /**
+     * It reels {@code ticks} (a limb just lost, {@code Limbs}): it holds its ground and facing and starts nothing, as
+     * through a wind-up with no blow at its end. A blow already winding still lands.
+     */
+    public void reel(int ticks) {
+        if (ticks > 0 && isAlive()) windup(ticks, () -> {});
+    }
+
     /** True while a blow winds up, or a finisher marks, holds or staggers it: it starts nothing new. */
     public boolean windingUp() {
         return !windups.isEmpty() || finisher.busy();
@@ -504,13 +512,5 @@ public abstract class FrontierBoss extends Monster {
         if (hasCustomName()) {
             bossEvent.setName(Resonance.barName(this));
         }
-    }
-
-    /**
-     * It reels {@code ticks} (a limb just lost, {@code Limbs}): it holds its ground and facing and starts nothing, as
-     * through a wind-up with no blow at its end. A blow already winding still lands.
-     */
-    public void reel(int ticks) {
-        if (ticks > 0 && isAlive()) windup(ticks, () -> {});
     }
 }

@@ -39,6 +39,9 @@ MODELS.gale_orrery = { ...PLAIN, cracks: ['glass', 'bob', 'vane', ...range('segm
 MODELS.tolling_ring = { ...PLAIN, cracks: [...range('bell_', 8), ...range('hoop_', 8), ...range('spoke_', 4)] };
 MODELS.foundry_keeper = { ...PLAIN, zones: ['cradle', 'left_tongs'], hitboxes: ['mask', 'crucible', 'left_tongs'],
   cracks: ['head', 'cradle', 'left_tongs'] };
+MODELS.splinter_matriarch = { ...PLAIN, zones: ['spire_a', 'spire_b1', 'spire_b2', 'spire_c1', 'spire_c2'],
+  hitboxes: ['head', 'thorax', 'abdomen', 'core'], deathClip: 'death',
+  cracks: ['core', 'spire_a', 'spire_b1', 'spire_b2', 'spire_c1', 'spire_c2'] };
 MODELS.mossback_engine = { ...PLAIN, cracks: ['heart'], ambient: ['whirr'] };
 // under: ambient loops whose controllers the entity registers before the action's (the Ooze Regent's gel), so a
 // clip's keys win over theirs, as a later GeckoLib controller's do; the rest run over everything.
