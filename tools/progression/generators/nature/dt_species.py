@@ -27,7 +27,8 @@ dt_woods/<mod>.json, per entry (anything under "extra" is merged into the Dynami
                  log_item? (what felled branches drop, default the log), drops? (loot entries added to the felled
                  branches' table, rolled once a tree: amber, resin); extra.generate_surface_root writes the root's model
   leaves.<id>:   primitive, type?, model? (the primitive's model when its first blockstate variant is not the plain
-                 leaves), extra?, drops? (loot entries added to every leaves table: fruit, nuts, resin);
+                 leaves), extra?, drops? (loot entries added to every leaves table: fruit, nuts, resin), leaves_item?
+                 (what sheared leaves drop, default the primitive: the kept leaves when the primitive was merged);
                  type dynamictrees:palm writes the frond blockstate and models, their sprite frond? (default the
                  leaves texture; ours are drawn by tools/textures/designs_palms.py for the fronds' UV, #1313);
                  type dynamictrees:wart (a fungus's cap, like crimson) is the block <id>_wart, which drops its primitive
@@ -440,7 +441,8 @@ def build(woods, jars):
             put(f"data/{NS}/loot_table/blocks/{lid}_leaves.json", table(
                 f"blocks/{lid}_leaves",
                 pool({"type": "minecraft:alternatives", "children": [
-                    {"type": "minecraft:item", "name": l["primitive"], "conditions": [SHEARS_OR_SILK]}, *([seed] if seed else [])]}),
+                    {"type": "minecraft:item", "name": l.get("leaves_item", l["primitive"]), "conditions": [SHEARS_OR_SILK]},
+                    *([seed] if seed else [])]}),
                 pool(STICKS, conditions=not_sheared), *extra))
         put(f"data/{NS}/loot_table/trees/leaves/{lid}.json",
             table(f"trees/leaves/{lid}", *([pool(seed)] if seed else []), pool(STICKS), *extra))

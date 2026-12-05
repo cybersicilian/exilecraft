@@ -43,7 +43,7 @@ if [ "$CHECK" = 1 ]; then
   python3 tools/progression/recipe_rules.py check || status=1
   python3 tools/progression/coin_worth.py --check || status=1   # coins by worth, never by act
   python3 tools/progression/scrub_gear_loot.py --run "$RUN" --check || status=1
-  python3 tools/progression/scrub_purposeless_loot.py --run "$RUN" --check || status=1
+  python3 tools/progression/scrub_purposeless_loot.py --run "$RUN" --index "$IDX" --check || status=1
   python3 tools/pack-audit/no_vanilla_gear.py --index "$IDX" --run "$RUN" || status=1
   python3 tools/tags/audit_tags.py --index "$IDX" --check || status=1
   python3 tools/progression/unload.py --index "$IDX" --mods "$RUN/server/mods" --mods "$RUN/client/mods" --check || status=1
@@ -58,7 +58,7 @@ python3 tools/progression/pacing.py apply --index "$IDX"   # the pacing overlay:
 python3 tools/progression/build.py --index "$IDX" --check --write
 python3 tools/accessories/gen_artifact_loot.py --index "$IDX"
 python3 tools/progression/scrub_gear_loot.py --run "$RUN"
-python3 tools/progression/scrub_purposeless_loot.py --run "$RUN"   # loot with no purpose goes (purpose_flags.json)
+python3 tools/progression/scrub_purposeless_loot.py --run "$RUN" --index "$IDX"   # loot with no purpose goes (purpose_flags.json)
 python3 tools/progression/fixup_datapack.py
 python3 tools/progression/recipe_rules.py fold --index "$IDX"
 python3 tools/tags/audit_tags.py --index "$IDX" --write

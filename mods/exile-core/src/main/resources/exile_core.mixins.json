@@ -77,6 +77,8 @@
     "elytra.ElytraItemBackWearMixin",
     "SlotPositionAccess",
     "RangedAttributeAccess",
+    "SingleItemRecipeAccess",
+    "AbstractCookingRecipeAccess",
     "FishingHookAccess",
     "StructureTemplateManagerAccess",
     "RetiredFurnaceMixin",
