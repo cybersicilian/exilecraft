@@ -9,15 +9,24 @@ import net.minecraft.server.level.ServerLevel;
 
 /** Reads the world's map as the lands its history runs on (#1421). Exile Wilderness installs its regions. */
 public interface LandSurveyor {
+    /** Hears how far a survey has read: regions read, of how many. Called on the survey's own threads, in any order. */
+    @FunctionalInterface
+    interface Progress {
+        Progress NONE = (done, total) -> {
+        };
+
+        void read(int done, int total);
+    }
+
     /** The whole map's lands, read off the server's thread; empty when the world has no named regions. */
-    Optional<CompletableFuture<LandSurvey>> survey(MinecraftServer server);
+    Optional<CompletableFuture<LandSurvey>> survey(MinecraftServer server, Progress progress);
 
     /** The region at a place, as {@code Land.regionKey} has it. */
     Optional<String> regionAt(ServerLevel level, BlockPos at);
 
     LandSurveyor NONE = new LandSurveyor() {
         @Override
-        public Optional<CompletableFuture<LandSurvey>> survey(MinecraftServer server) {
+        public Optional<CompletableFuture<LandSurvey>> survey(MinecraftServer server, Progress progress) {
             return Optional.empty();
         }
 

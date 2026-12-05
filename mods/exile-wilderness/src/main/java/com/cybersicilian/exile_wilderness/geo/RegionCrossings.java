@@ -44,8 +44,22 @@ final class RegionCrossings {
         this.tuning = tuning;
     }
 
-    /** The crossing along a border's steps; empty when there are none (the regions don't touch). */
-    Optional<Crossing> read(List<Step> border) {
+    /**
+     * A crossing as the terrain reads it, short of naming the river a ford or bridge spans: planned is the plan's river
+     * index, or -1 for river ground (WaterIndex traces and names that one, so it waits for the reading's order).
+     */
+    record Draft(Land.Crossing kind, int x, int z, int planned) {
+        /** Whether it is finished by asking WaterIndex for the river at its point. */
+        boolean asksWater() {
+            return (kind == Land.Crossing.FORD || kind == Land.Crossing.BRIDGE) && planned < 0;
+        }
+    }
+
+    /**
+     * The crossing along a border's steps, short of its river's name; empty when there are none (the regions don't
+     * touch). Reads only the terrain: safe on any thread, and claims no name.
+     */
+    Optional<Draft> draft(List<Step> border) {
         if (border.isEmpty()) {
             return Optional.empty();
         }
@@ -57,21 +71,27 @@ final class RegionCrossings {
         }
         if (land.isEmpty()) {
             Step at = middle(border);
-            return Optional.of(new Crossing(Land.Crossing.SEA, at.midX(), at.midZ(), Optional.empty()));
+            return Optional.of(new Draft(Land.Crossing.SEA, at.midX(), at.midZ(), -1));
         }
-        Optional<Crossing> pass = pass(land);
+        Optional<Draft> pass = pass(land);
         if (pass.isPresent()) {
             return pass;
         }
-        Optional<Crossing> river = river(land);
+        Optional<Draft> river = river(land);
         if (river.isPresent()) {
             return river;
         }
         Step at = middle(land);
-        return Optional.of(new Crossing(Land.Crossing.OPEN, at.midX(), at.midZ(), Optional.empty()));
+        return Optional.of(new Draft(Land.Crossing.OPEN, at.midX(), at.midZ(), -1));
     }
 
-    private Optional<Crossing> pass(List<Step> land) {
+    /** The crossing, with the river a ford or bridge spans named (on the reading's thread, in its order). */
+    Crossing finish(Draft d, WaterAhead ahead) {
+        boolean spans = d.kind() == Land.Crossing.FORD || d.kind() == Land.Crossing.BRIDGE;
+        return new Crossing(d.kind(), d.x(), d.z(), spans ? body(d, ahead) : Optional.empty());
+    }
+
+    private Optional<Draft> pass(List<Step> land) {
         Step low = null;
         int lo = Integer.MAX_VALUE;
         int hi = Integer.MIN_VALUE;
@@ -86,14 +106,14 @@ final class RegionCrossings {
         if (lo - terrain.seaLevel() < tuning.highGround() || hi - lo < tuning.saddle()) {
             return Optional.empty();
         }
-        return Optional.of(new Crossing(Land.Crossing.PASS, low.midX(), low.midZ(), Optional.empty()));
+        return Optional.of(new Draft(Land.Crossing.PASS, low.midX(), low.midZ(), -1));
     }
 
     /** A river crossing on a step: how wide, where, and whose (a planned river's index, or -1 for river ground). */
     private record Wet(double width, int x, int z, int planned) {
     }
 
-    private Optional<Crossing> river(List<Step> land) {
+    private Optional<Draft> river(List<Step> land) {
         List<Wet> wet = new ArrayList<>();
         List<Step> at = new ArrayList<>();
         for (Step s : land) {
@@ -116,7 +136,7 @@ final class RegionCrossings {
         }
         Wet w = wet.get(best);
         Land.Crossing kind = w.width() <= tuning.fordWidth() ? Land.Crossing.FORD : Land.Crossing.BRIDGE;
-        return Optional.of(new Crossing(kind, w.x(), w.z(), body(w)));
+        return Optional.of(new Draft(kind, w.x(), w.z(), w.planned()));
     }
 
     /** The widest river a step crosses, read riverReach into each region; null when it crosses none. */
@@ -142,11 +162,11 @@ final class RegionCrossings {
     }
 
     /** The named river a crossing spans: the plan's, or the one the place index traces on the river ground. */
-    private Optional<WaterBody> body(Wet w) {
-        if (w.planned() >= 0) {
-            return Optional.of(rivers.rivers().get(w.planned()).body());
+    private Optional<WaterBody> body(Draft d, WaterAhead ahead) {
+        if (d.planned() >= 0) {
+            return Optional.of(rivers.rivers().get(d.planned()).body());
         }
-        return Optional.ofNullable(geo.waterAt(w.x(), w.z())).filter(b -> b.kind() == WaterBody.Kind.RIVER);
+        return Optional.ofNullable(geo.waterAt(d.x(), d.z(), ahead)).filter(b -> b.kind() == WaterBody.Kind.RIVER);
     }
 
     /** The step nearest the middle of a stretch of border (measured on the ball); the first such on a tie. */

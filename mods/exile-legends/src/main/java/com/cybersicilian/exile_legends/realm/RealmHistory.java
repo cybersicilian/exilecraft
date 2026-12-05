@@ -17,6 +17,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.BooleanSupplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -57,13 +58,22 @@ final class RealmHistory {
 
     private static void make(MinecraftServer server, RealmData data) {
         Optional<Prehistory.Ages> ages = RealmPeoples.INSTANCE.ages();
-        Optional<CompletableFuture<LandSurvey>> read = ExileServices.lands().survey(server);
+        AtomicLong lands = new AtomicLong();   // regions read, and of how many in the high half: the most heard so far
+        Optional<CompletableFuture<LandSurvey>> read = ExileServices.lands().survey(server,
+                (done, total) -> lands.accumulateAndGet((long) total << 32 | done, Math::max));
         if (ages.isEmpty() || RealmPeoples.INSTANCE.peoples().isEmpty() || read.isEmpty()) {
             ExileLegends.LOG.warn("No history for this world: {}", read.isEmpty() ? "its map has no named regions" : "no peoples or ages in the data");
             return;
         }
         STAGE.detail(Component.translatableWithFallback("exile_legends.ages.lands", "Reading the lands"));
-        if (!await(server, read.get()::isDone)) return;
+        if (!await(server, read.get()::isDone, () -> {
+            long l = lands.get();
+            if (l != 0) {
+                STAGE.progress((int) l, l >>> 32);
+                STAGE.detail(Component.translatableWithFallback("exile_legends.ages.lands_read", "Reading the lands: %s of %s regions",
+                        (int) l, l >>> 32));
+            }
+        })) return;
         LandSurvey survey = read.get().join();
         SimService.Spec spec = Prehistory.spec(server.overworld().getSeed(), survey, RealmPeoples.INSTANCE.peoples(),
                 PeopleNames.peoples(), ages.get());
@@ -99,8 +109,14 @@ final class RealmHistory {
 
     /** Takes in the simulation's news until it's done; false when the server stops or the simulation will not go on. */
     private static boolean await(MinecraftServer server, BooleanSupplier done) {
+        return await(server, done, () -> {});
+    }
+
+    /** As above, running each first on every look (on the server thread: to move the bar). */
+    private static boolean await(MinecraftServer server, BooleanSupplier done, Runnable each) {
         SimService.State last = null;
         while (!done.getAsBoolean()) {
+            each.run();
             SimSetup.poll(server);
             SimService.Status s = ExileServices.sim().status();
             if (!server.isRunning()) return false;

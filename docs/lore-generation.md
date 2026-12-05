@@ -201,6 +201,10 @@ pack's own roster, live beasts at their lairs and on-screen raids are #1694.
 6. **Freeze**: the site ledger is saved with the world (`RealmData` in Exile Legends; the records stay in the simulation).
    `RealmHistory` does 2 to 6 before the spawn is prepared: `RealmLands` reads the regions as lands, the simulation makes
    the seasons, and events of salience 50 and up go into the Chronicle by the calendar ([spacetime.md](spacetime.md)).
+   The lands are read on a pool of low-priority `Exile-Lands-N` threads (all cores but two): the sweep's region keys
+   and each region's terrain (`RegionFeatures.prepare`, water traces filled ahead by `WaterAhead`) in parallel, then
+   features, links and the names of the biomes' rivers in the regions' order on one thread, so the survey is the same
+   as on one thread (`RealmLandsThreadsTest`). The bar counts regions read ("Reading the lands: n of m regions").
    The peoples and the years are data: `legends/realm/peoples/*.json` and `legends/realm/ages.json`. Structure placement reads it: a site's structure generates
    when its chunk does, at the site's position, from the site's record. Text renders from it on demand.
 7. **After the Wake**, the live world turn (R4) keeps writing sites: a town burned this season is a ruin when its

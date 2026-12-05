@@ -197,6 +197,16 @@ public final class Geography {
         return water.at(x, z, true);
     }
 
+    /** As waterAt, with the lookups a survey worked out ahead (the same answers, read sooner). */
+    WaterBody waterAt(int x, int z, WaterAhead ahead) {
+        return water.at(x, z, true, ahead);
+    }
+
+    /** A fresh store for one survey's water lookups worked out ahead, on any thread (WaterAhead). */
+    WaterAhead waterAhead() {
+        return new WaterAhead(water);
+    }
+
     /** As waterAt, but never waits: empty while a trace is under way. */
     public Optional<WaterBody> waterNow(int x, int z) {
         return Optional.ofNullable(water.at(x, z, false));
@@ -413,16 +423,36 @@ public final class Geography {
 
     /** Every region with land within radius of (cx, cz), nearest first: for the places command and tours. */
     public List<Region> regionsWithin(int cx, int cz, int radius) {
-        Set<Region.Key> keys = new LinkedHashSet<>();
+        return regionsWithin(cx, cz, radius, Runnable::run);
+    }
+
+    /**
+     * As above, the sweep's region keys found on the pool's threads (a key is pure: Regions.keyAt, the dear part) and
+     * the regions built on this one in the sweep's order, so their names are claimed as they would be without a pool.
+     */
+    public List<Region> regionsWithin(int cx, int cz, int radius, Executor pool) {
+        List<int[]> sweep = new ArrayList<>();
         int step = Math.max(32, regions.size() / 6);
         for (int r = 0; r <= radius; r += step) {
             int around = Math.max(1, (int) (2 * Math.PI * r / step));
             for (int i = 0; i < around; i++) {
                 double a = 2 * Math.PI * i / around;
-                keys.add(regions.keyAt(cx + (int) (r * Math.cos(a)), cz + (int) (r * Math.sin(a))));
+                sweep.add(new int[] {cx + (int) (r * Math.cos(a)), cz + (int) (r * Math.sin(a))});
             }
         }
-        return keys.stream().map(this::region).toList();
+        Region.Key[] keys = new Region.Key[sweep.size()];
+        int batch = 64;
+        List<CompletableFuture<Void>> work = new ArrayList<>();
+        for (int from = 0; from < keys.length; from += batch) {
+            int lo = from;
+            work.add(CompletableFuture.runAsync(() -> {
+                for (int i = lo; i < Math.min(keys.length, lo + batch); i++) {
+                    keys[i] = regions.keyAt(sweep.get(i)[0], sweep.get(i)[1]);
+                }
+            }, pool));
+        }
+        CompletableFuture.allOf(work.toArray(CompletableFuture[]::new)).join();
+        return new LinkedHashSet<>(List.of(keys)).stream().map(this::region).toList();
     }
 
     /** Every river and lake found on a sweep within radius of (cx, cz), nearest first. */
