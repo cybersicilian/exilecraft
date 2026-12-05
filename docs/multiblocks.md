@@ -1,0 +1,232 @@
+# Multiblocks: which working blocks are built from parts
+
+Ian, 2026-12-05: "Immersive blocks become multi blocks?", then "this is the immersive engineering shit". He means
+Immersive Engineering's way of building a machine. You lay out a frame of ordinary blocks in a set shape and strike it
+with a hammer. The frame becomes one modelled, animated machine, and you work it by its parts. This page lists the
+pack's diegetic working blocks and says, for each, whether it stays one block, becomes a formed multiblock, or climbs
+from one block to a multiblock by tier. It also says which framework does the forming.
+
+Status: **decided** by Ian's card, 2026-12-05 (`docs/progression/DESIGN-CALLS.md` § "Formed multiblocks"): the Exile
+form step; the five ladder top tiers plus the built kiln and the bloomery; the Engineer's Hammer as the forming tool;
+the trip-hammer forge first.
+
+## What the pack has today
+
+| Framework | Where | What it does | What it lacks |
+| --- | --- | --- | --- |
+| Exile Core multiblocks | `exile/multiblocks/*.json` (storehouse, factory hall); rules `libs/exile-rules/.../multiblock/MultiblockPattern`; `MultiblockControllerBlockEntity`, `MultiblockWatcher` | Data patterns with tags, any facing, add-on slots, a controller that rechecks the shape when a block nearby changes | **No forming.** The blocks stay as they are, nothing turns into one model, and the controller keeps watching its shape |
+| Workshop rooms | `workshop/WorkshopScanner`, `exile/workshops/*.json` | A hub plus whatever touches it, kinds by tag, any shape, flood fill on use | A room, not a machine: no shape and no single model, on purpose |
+| Station ladders | `exile/station_ladders/*.json`, `crafting/tier/` | The tier rises in place. Tier 4 needs parts touching the station | Tier 4 has no shape of its own: it reads as a bench with things next to it |
+| Kiln and blast furnace | Core `pottery/`, `smelting/` | Built from walls of any size (1³ to 5³), a shaft of any height, glow on the bricks | Variable size on purpose |
+| Immersive Engineering | the `immersiveengineering` jar; kept: coke oven, blast furnace, improved blast furnace, excavator, sample drill (DESIGN-CALLS § Immersive Engineering) | Hammer forming, one model per machine, the frame given back when broken | Its API ties each machine to IE's NBT templates and Java logic classes, and IE starts at Act 3 |
+| Create, Oritech | their jars | Create machines are single blocks that the player composes into lines. Oritech has its own machine frames | Not ours to change (rule 1) |
+
+## The proposal in one line
+
+**Give Exile Core's multiblock patterns an IE-style form step, and use it only where a machine has a fixed,
+recognisable shape: the top tier of each artisan ladder, plus the processing machines the processing-tiers session
+defines.** Rooms stay rooms, hand-work stays one block, and IE keeps forming its own kept machines.
+
+### How forming works (the framework)
+
+1. **Data first.** A definition in `exile/multiblocks/` gains an optional `form` block: the forming tool (a tag), the
+   formed model, and a name for each pattern key (`"A": "anvil"`, `"B": "bellows"`). Patterns, tags, facing and
+   add-on slots stay as they are.
+2. **Strike to form.** Use a forming tool on any block of a complete shape and it forms. On an incomplete shape the
+   cue kit's `want` ghosts show the missing blocks where they go, the same ghosts every station uses.
+3. **One machine.** The frame's blocks become `formed_part` blocks with no block entity of their own. They keep their
+   original states in the master's block entity. The master draws one model: a baked model for the still body, and
+   GeckoLib only for the parts that move (the trip hammer's arm, the loom's heddles).
+4. **Point at the part.** A use on the formed machine goes to the part under the crosshair. Its pattern key names the
+   part, through the Part kit (`part/`, #1842). The step files' `part` field (`exile/station_steps`, docs/
+   crafting-stations.md) is the same name, so a player, a townsperson and the Spacetime simulation drive the same
+   parts. No sneak modes.
+5. **Break to unform.** Breaking any part gives back every frame block except the one broken, which drops. This is
+   IE's rule, so nothing is lost.
+6. **Soft gates hold.** A tier-4 station whose shape is unformed or broken works as tier 3 (crafting-stations.md
+   rule 6). Forming adds the top tier and never locks the tiers below it.
+
+**The forming tool is IE's Engineer's Hammer** (Ian's card: "the primary tool"). It is the first entry of the tag
+`#exile_core:forming_hammers`, so a later tool can join without code, but none does unless Ian says so. Since the
+kiln and the bloomery form, and both are Act 1, the hammer's gate moves from Act 3 (workbench, Engineering 15) to Act 1
+(workbench, with a skill gate an Act 1 crafter can meet): iron from the crucible and a handle. It is a tool, not gear (rule 6). Default; Ian
+may move it back. An unformed kiln or bloomery keeps working exactly as today (soft gate, guard "nothing new is
+required"), so nobody needs the hammer to fire their first bricks.
+
+**Why not IE's own API.** Writing each machine against IE's API needs a Java logic class and an NBT template per
+machine, and a hard dependency on IE in Exile Core for machines that open before IE does. It also leaves the step
+files and the Spacetime side unable to name its parts. Exile's patterns are already data, tested in `exile-rules`, and
+read by tag. Forming is the one piece they lack. IE's five kept machines stay IE's. Its hammer is one of the forming
+tools, and its look (one model, the frame given back) is the reference.
+
+**Performance** (docs/performance.md). A formed machine is cheaper than the same frame left loose. One block entity
+ticks and the parts have none. The watcher stops tracking it, because only breaking one of its own parts can change
+it. The still body is one baked model, and only moving parts animate, culled by distance. Forming is used for a
+handful of top-tier machines per base, not for every bench.
+
+## Block by block
+
+Recommendation key: **One block** stays a single block. **Room** stays a workshop room (hub and what touches it).
+**Pattern** stays an unformed Exile pattern. **Tier → formed** means tiers 1 to 3 are one block, upgraded in place,
+and tier 4 is a formed multiblock. **IE** stays IE's own formed machine. **Elsewhere** is owned by another session.
+
+### Hand-work and Act 0 (one block)
+
+| Block | Act | Recommendation | Why | Framework |
+| --- | --- | --- | --- | --- |
+| Knapping surface, carving | 0 | One block | The work is the hand on the piece. A frame would add nothing | — |
+| Crafting stump | 0 | One block | Ian's card: the stump keeps its grid as it is | — |
+| Clay forming, crucible and moulds | 0 | One block | Hand-shaped and portable. Finite early (rule 5) | — |
+| Salt pan, drying rack, rod holder | 0 | One block | One verb each, placed anywhere in the camp | — |
+| Pit kiln, charcoal pit | 0 | Pattern (as now) | A pit or a pile of any size, sealed by hand. Not a fixed shape | Core `pottery/` |
+
+### Joinery (crafting-stations.md, #2136)
+
+| Block | Act | Recommendation | Why | Framework |
+| --- | --- | --- | --- | --- |
+| Workbench, engineering bench (tiers 1-3) | 1-4 | One block | General crafting on a grid, upgraded in place | crafting `tier/` |
+| Grand assembly table (tier 4) | 7 | **Tier → formed** | A long table with a press and an arm over it. The press and the deployer become one shape that strikes a whole bill at once, not two blocks set next to it | Exile form |
+
+### Smithy (#2132, #1186)
+
+| Block | Act | Recommendation | Why | Framework |
+| --- | --- | --- | --- | --- |
+| Stone and steel anvils, quench trough | 1-5 | One block | Tinkers' forge steps are hand strikes on one anvil | Exile Tinkers |
+| Assembly bench, gunsmith's vise, grindstone, fletching table | 1 | One block | Hand-work at one place each | Exile Tinkers |
+| Trip-hammer forge (tier 4) | 7 | **Tier → formed** | The clearest IE-style machine: hearth, bellows, a shaft and a hammer arm in one frame. Rotation drives the arm | Exile form, Create shaft input |
+| Blast furnace (Exile bloomery) | 1 | **Formed** (Ian's card) | One template per shaft height, the tallest that matches forms. The formed model draws the glow by heat and shows the charge going down the shaft. The parts are the throat (charge), bellows (pump) and taphole (tap). Unformed it works as today | Exile form |
+
+### Textile (#2135, #1188)
+
+| Block | Act | Recommendation | Why | Framework |
+| --- | --- | --- | --- | --- |
+| Loom table, floor loom, spinning wheel | 1-4 | One block | Hand strokes at one station | Chipped, Core |
+| Power loom (tier 4) | 6 | **Tier → formed** | A frame of beams, heddles and a beam roll, driven by rotation. It reads as a loom from across the room | Exile form, Create shaft input |
+
+### Apothecary (#2134, #1184)
+
+| Block | Act | Recommendation | Why | Framework |
+| --- | --- | --- | --- | --- |
+| Alchemy cauldron, clay cauldron, Alchemy bench | 0-1 | One block | The 3D brew map on the liquid is the work | Core `alchemy/` |
+| Great cauldron (tier 4) | 6 | **Tier → formed** | Today "a ring of three cauldrons". Formed, it is one big copper vat on a brick firebox with a gantry ladle: one brew map, three times the batch | Exile form |
+
+### Arcana (#2130, #1185)
+
+| Block | Act | Recommendation | Why | Framework |
+| --- | --- | --- | --- | --- |
+| Arcana bench, scribe's desk | 1-5 | One block | Hand inscription at a desk | Core |
+| Observatory (tier 4) | 7 | **Tier → formed** | A telescope on a stone plinth under open sky, with a brass orrery that turns to the moon phase. The workings at night read from its dial | Exile form |
+
+### Rooms (stay rooms)
+
+| Block | Act | Recommendation | Why | Framework |
+| --- | --- | --- | --- | --- |
+| Cook's Table kitchen, full kitchen | 1-4 | Room | Its appliances are Farmer's Delight's and others', each worked by hand. A formed kitchen would hide them | `workshop/` |
+| Chemist's lab, full lab (tub, hearth, retort, cupel) | 0-6 | Room | Each appliance is its own hand verb (stir, rake, pull). The room is the machine | `workshop/` |
+| Carpenter's shop, textile room, study | 1-5 | Room | Any shape the player builds. Ian: every process has its own workroom | `workshop/`, `StationRooms` |
+| Clean room | 6 | Room | A sealed room of any size | Core clean room |
+
+### Storage, industry and town
+
+| Block | Act | Recommendation | Why | Framework |
+| --- | --- | --- | --- | --- |
+| Built kiln | 1 | **Formed** (Ian's card) | One template per size, 1³ to 5³, so the size is still the player's choice: the largest that matches forms. The model's bricks glow by heat. The parts are the hatch (load), firebox (fuel) and flue. Unformed it works as today | Exile form |
+| Storehouse | 2 | Pattern (as now) | Any wall block may be a rack, and the inside is the stockpile. Forming would hide both | Exile pattern |
+| Factory hall | 9 | Pattern (as now) | Ports anywhere in the shell, any shell material | Exile pattern |
+| Coke oven, blast furnace, improved blast furnace, excavator, sample drill | 4-6 | IE | Already IE's formed machines | IE |
+| Create machines, Oritech machines | 2-9 | As they are | Create's lines are the player's own multiblock. Oritech keeps its frames | Create, Oritech |
+| Sawmill to factory, and the other tiered processing machines | 1-9 | **Elsewhere** (processing-tiers session) | That session sets which machines scale from one block to a formed multiblock. It should use this same form step, so the pack has one framework | Exile form |
+| Larder, ice house, smokehouse, well (designed, not built) | 1-5 | **Elsewhere** (food-systems session, #475) | Each could be formed from birth. Its owner decides | Exile form |
+| Market stall, trade post, Work Crates, Town Ledger, turrets, wires, scrubber | 0-8 | One block | One verb each, placed many times | — |
+
+**Seven conversions:** the top tiers of the joinery, smithy, textile, apothecary and Arcana ladders, plus the built
+kiln and the bloomery (Ian's card, 2026-12-05). No new station: each gets a shape for something that already exists,
+with its own verb. The rest stay as they are.
+
+## Mekanism and Industrial Foregoing, formed
+
+Ian, 2026-12-05, while this was being decided: "we also want industrial foregoing types [blocks] but I want you to make
+multiblocks out of them", then "let's also consider mekanism ... I want you to multiblockify it, and of course, I want
+it to be all part of the progression, either be its own tier or something like that - preserved in a way that gives
+everything its unique place".
+
+Both mods were audited job by job against the ledger, the way Immersive Engineering was (DESIGN-CALLS § Immersive
+Engineering). Ian then chose by card:
+
+- **Native, no jars.** Every machine below is built on the form step (#2298) and named for what it does, not for the
+  mod that inspired it. Mekanism's assets may be reused where its license allows. Neither jar comes in. IF's machines
+  run from screens and would add about 90 items to cut. Mekanism's separate gas network clashes with the pack's rule
+  that gases are fluids.
+- **Mekanism's ore chain is Act 6's own tier**, between Create's x2 (Acts 1-6) and Oritech's Act 7 chain. The
+  processing-tiers session owns the ore ladder; its issue lands where those tiers say.
+- **All four Mekanism set pieces** and **every IF-style machine offered**, including a second pass over the families
+  first marked for cutting ("let's revisit those 35 families").
+
+| Machine | Act | Its one verb | Inspired by | What stays beside it | Issue |
+| --- | --- | --- | --- | --- | --- |
+| Fish weir | 2 | Trap the fish of a river, by biome and season | IF marine fisher | Fishing net, crab trap, Tide | [#2354](https://github.com/cybersicilian/exilecraft/issues/2354) |
+| Grain silo | 2 | Hold one crop in bulk, kept from rot, read on a gauge | IF black hole unit | Drawers, Create vaults | [#2355](https://github.com/cybersicilian/exilecraft/issues/2355) |
+| Milking parlour | 3 | Take a herd's produce without slaughter | IF rancher, feeder, baby separator | Husbandry's lower tiers (#316) | [#2350](https://github.com/cybersicilian/exilecraft/issues/2350) |
+| Abattoir | 4 | Butcher penned livestock in bulk, no XP | IF mob crusher | Hunting by hand | [#2352](https://github.com/cybersicilian/exilecraft/issues/2352) |
+| Biogas digester | 4 | Rot waste into methane | IF bioreactor | Diesel's biofuels, Biomass | [#2356](https://github.com/cybersicilian/exilecraft/issues/2356) |
+| Stoneworks yard | 4 | Dress rubble into building stone in bulk | IF stonework factory | Masonry table, Create milling | [#2358](https://github.com/cybersicilian/exilecraft/issues/2358) |
+| Evaporation tower | 5 | Distil brine up a heated tower (lithium) | Mekanism thermal evaporation | Salt pan, heated-mixer salt | [#2341](https://github.com/cybersicilian/exilecraft/issues/2341) |
+| Purification and injection plants | 6 | Wash ore with gas: x3 with oxygen, x4 with acid | Mekanism ore chain | Create x2, Oritech's Act 7 chain | [#2340](https://github.com/cybersicilian/exilecraft/issues/2340) |
+| Field gantry | 6 | Reap and resow a whole plot in one pass | IF plant gatherer and sower | Create harvester (reaps only) | [#2353](https://github.com/cybersicilian/exilecraft/issues/2353) |
+| Deep Bore | 7 | Tune the spoil by lens (ore family, or a fluid) | IF laser drill, fluid laser | Oritech deep drill (Act 8, pure ore) | [#2347](https://github.com/cybersicilian/exilecraft/issues/2347) |
+| Latex works | 7 | Cure plantation latex into plastic | IF latex processing | Oritech refinery | [#2351](https://github.com/cybersicilian/exilecraft/issues/2351) |
+| Fusion reactor and daylight breeder | 9 | Ignite and hold a plasma, with tritium bred by the local sun | Mekanism fusion, solar neutron activator | CelesTech star power, Oritech fission | [#2342](https://github.com/cybersicilian/exilecraft/issues/2342) |
+| Dissolving plant | 9 | Dissolve and recrystallise Moon ores into new metals | Mekanism dissolution and crystallizer | No ore multiplier | [#2343](https://github.com/cybersicilian/exilecraft/issues/2343) |
+| Teleporter pads | 9 | Send a body between two built pads, at a high power cost | Mekanism teleporter | Roads, trains, airships | [#2345](https://github.com/cybersicilian/exilecraft/issues/2345) |
+| Hydroponic Bay | 9 | Grow without soil, in vacuum | IF hydroponic bed, plant fertiliser | Soil farming | [#2348](https://github.com/cybersicilian/exilecraft/issues/2348) |
+| Reclaimer | 9 | Reclaim waste into fertiliser, soil and water | IF sewer, composter, sludge refiner | — | [#2349](https://github.com/cybersicilian/exilecraft/issues/2349) |
+| Cloning vat | 10 | Grow livestock or a critter from a genome | IF mob duplicator, via genomics | Breeding | [#2360](https://github.com/cybersicilian/exilecraft/issues/2360) |
+
+**Defaults, not on the cards** (each can be reopened):
+
+- **Osmium's verb:** contacts and pivots that never wear, the opposite of graphite's contacts, which do (#1507).
+- **Fission:** Oritech's reactor stays Act 8's.
+- **Food through the suit:** IF's meat feeder and Mekanism's nutritional liquifier become one small station (not a
+  multiblock), part of space rations (#926).
+
+**Cut** (no formed version):
+
+| Cut | Rule |
+| --- | --- |
+| Enchantment machines, essence, resourceful furnace | No XP (rule 8) |
+| Infinity tools, MekaSuit, Meka-Tool, jetpacks | No vanilla-style gear (rule 6); Tinkers, prefabs and implants own gear |
+| Wither builder | It would farm a progression boss |
+| Range, speed and efficiency addons; Mekanism factory tiers; upgrades | Stat tiers (rule 2): the formed frame is the tier |
+| Mycelial and pitiful generators, Mekanism's generators, boiler, turbine, induction matrix | One fuel table (rule 7); power is the power ladder's |
+| QIO, transporters, pipes, black hole controller | AE2, Create logistics |
+| Digital miner, Mekanism crushers, sawmill, smelter, combiner, infuser, electrolytic separator, chemical plants, SPS | Each job has an owner (rule 1), or the combiner makes ore (rule 5) |
+| Mob detector, stasis chamber, dissolution chamber, fermentation, potion brewer, spores recreator, fluid extractor | Each job has an owner (rule 1) |
+
+## Order of work
+
+| Issue | Piece | Blocked on |
+| --- | --- | --- |
+| [#2298](https://github.com/cybersicilian/exilecraft/issues/2298) | **The form step** in Exile Core: pure rules in `exile-rules` (form, unform, part lookup by key), then the `formed_part` block, the master's renderer, `#exile_core:forming_hammers`, and the hammer's ledger row moved to Act 1 | — |
+| [#2299](https://github.com/cybersicilian/exilecraft/issues/2299) | **Trip-hammer forge**, the proof. Its parts are the plainest (hearth, bellows, shaft, arm), and the smithy's step file names them already | #2298 |
+| [#2300](https://github.com/cybersicilian/exilecraft/issues/2300) | Power loom | #2298 |
+| [#2301](https://github.com/cybersicilian/exilecraft/issues/2301) | Grand assembly table | #2298 |
+| [#2302](https://github.com/cybersicilian/exilecraft/issues/2302) | Great cauldron | #2298 |
+| [#2303](https://github.com/cybersicilian/exilecraft/issues/2303) | Observatory | #2298 |
+| [#2305](https://github.com/cybersicilian/exilecraft/issues/2305) | Built kiln, sized 1³ to 5³ | #2298 |
+| [#2306](https://github.com/cybersicilian/exilecraft/issues/2306) | Bloomery, sized by shaft | #2298 |
+
+The seventeen Mekanism- and IF-style machines (table above) are each blocked on #2298 too.
+
+Each machine needs a model made with the pack's 3D-models pipeline (docs/bosses/README.md), and a GameTest that forms
+it, works one part and unforms it. Nothing is built yet: the form step is not a small change, so it waits for its own
+pass.
+
+## Rules held
+
+- **Skeuomorphic first, point at the part:** a formed machine is used at the part you look at, with no sneak modes
+  and no screen.
+- **One mod per job:** IE keeps its kept machines, Create its contraptions, rooms their rooms. The form step is one
+  framework that serves every consumer.
+- **Lean:** five tiers that already exist get a shape, and no new stations are added.
+- **Soft gates:** an unformed tier 4 works as tier 3.
+- **Performance:** formed machines tick one block entity and stop shape-watching.
