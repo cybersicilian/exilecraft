@@ -29,8 +29,8 @@ progression"; "each individual part of each individual mod").
 ## The progression map (canvas)
 
 The acts x pillars grid is a Composite Office board Ian can sketch on: [Exilecraft: progression
-canvas](http://127.0.0.1:8765/open?route=office%2Fo-d20d36a4bfc6). How to draw on it and have a sketch carried out:
-[docs/progression/canvas/README.md](../progression/canvas/README.md).
+canvas](http://127.0.0.1:8765/open?route=office%2Fo-d20d36a4bfc6). The grid as a page: [docs/progression/canvas/README.md](../progression/canvas/README.md); how to draw on it
+and have a sketch carried out: [HOWTO.md](../progression/canvas/HOWTO.md).
 
 ## How to use it
 
