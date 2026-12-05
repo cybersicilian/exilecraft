@@ -88,7 +88,7 @@
         "tconstruct:modifiers",
         "createbigcannons:artillery"
       ],
-      "status": "designed",
+      "status": "built",
       "issue": "#1073",
       "notes": "Built at Act 3: Tinkers bronze, cast cannons on bronze mounts (Siegecraft), the nailgun, the Wilden Chimera. The broadhead is #1073; verdigris alloy as a Tinkers material is #934 (verdigris is its ingredient, crushed from patina copper).",
       "also": [
@@ -203,7 +203,7 @@
         "aether:materials",
         "tconstruct:modifiers"
       ],
-      "status": "designed",
+      "status": "built",
       "issue": "#1073",
       "notes": "Built beside it: gravitite's Uplift, terrasteel's Terra Beam and elementium's Pixie Kin (#633, #766). The Warden's rework is #562; the Sculk tine trophy #543.",
       "also": [
@@ -256,7 +256,7 @@
         "alexsmobs:void_worm",
         "tconstruct:tools"
       ],
-      "status": "designed",
+      "status": "built",
       "issue": "#1073",
       "notes": "Built: the Gaia Guardian and the Void Worm. Enderite needs its outer-End ore row (#1073). The Dragon's harpoon-and-winch rework is #562; the Perch crystal sentry #543.",
       "also": [
