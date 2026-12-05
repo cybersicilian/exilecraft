@@ -1,0 +1,54 @@
+# The pack's pure rules on both sides (#2256): Java JUnit for libs/exile-rules and cargo test for the
+# Rust port in libs/exile-sim/rules. Both read the same golden histories (tests/fixtures), so they share triggers.
+name: Rules and sim tests
+
+on:
+  push:
+    paths:
+      - "libs/exile-rules/**"
+      - "libs/exile-sim/rules/**"
+      - ".github/workflows/rules-sim-tests.yml"
+      - "settings.gradle"
+      - "build.gradle"
+      - "gradle.properties"
+      - "gradle/**"
+  pull_request:
+    paths:
+      - "libs/exile-rules/**"
+      - "libs/exile-sim/rules/**"
+      - ".github/workflows/rules-sim-tests.yml"
+      - "settings.gradle"
+      - "build.gradle"
+      - "gradle.properties"
+      - "gradle/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rules-junit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: JUnit for exile-rules
+        run: ./gradlew :exile-rules:test --configure-on-demand --stacktrace
+
+  sim-cargo:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: libs/exile-sim/rules
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: libs/exile-sim/rules
+      - name: cargo test
+        run: cargo test --locked
