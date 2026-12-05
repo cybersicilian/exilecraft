@@ -13,7 +13,7 @@ import java.util.random.RandomGenerator;
  * first deals one offer of up to {@link #STATS} stat boosts (attributes) and up to {@link #PERKS} perks and feats
  * the character is eligible for (always that many when that many are eligible), and the player keeps
  * {@link #PICKS} of them: one stat raise, then another stat raise or a single perk or feat (Ian, 2026-12-04), so
- * every level raises a stat and none takes two perks. A raise counts for less the more of one stat there are
+ * every level raises a stat and none takes two perks. The two raises may be the same stat (Ian, 2026-12-04). A raise counts for less the more of one stat there are
  * ({@link Attribute#worth}); there is no cap. The perk and feat cards are drawn by weight, so the draft leans toward discovery: a card no
  * player in the world has ever picked weighs {@link #WORLD_NEW_WEIGHT}x, one this player has never been dealt
  * {@link #UNSEEN_WEIGHT}x, both together multiply. Knacks fill the perk and feat slots too few perks and feats leave
@@ -67,7 +67,7 @@ public final class Draft {
         public static Card of(Attribute a) { return new Card(Kind.ATTRIBUTE, a.id()); }
     }
 
-    /** {@code ONE_PERK}: more than {@link #PERK_PICKS} perks and feats were kept while a stat raise was offered. */
+    /** {@code DUPLICATE}: the same perk or feat kept twice. {@code ONE_PERK}: more than {@link #PERK_PICKS} perks and feats were kept while a stat raise was offered. */
     public enum ChooseResult { OK, NOTHING_PENDING, WRONG_COUNT, NOT_OFFERED, DUPLICATE, ONE_PERK }
 
     /** The weight a perk or feat card is drawn with. Stat cards are dealt plainly. */
@@ -133,16 +133,17 @@ public final class Draft {
     }
 
     /**
-     * Whether {@code keys} is a valid choice from {@code offer}: {@link #PICKS} distinct offered cards (fewer only when
-     * fewer were dealt), no more than {@link #PERK_PICKS} of them perks or feats while the offer holds a stat raise.
+     * Whether {@code keys} is a valid choice from {@code offer}: {@link #PICKS} offered cards (fewer only when fewer
+     * were dealt), a stat raise may come twice but a perk or feat only once, and no more than {@link #PERK_PICKS} of
+     * them perks or feats while the offer holds a stat raise.
      */
     public static ChooseResult check(List<String> offer, List<String> keys) {
         if (offer.isEmpty()) return ChooseResult.NOTHING_PENDING;
         if (keys.size() != Math.min(PICKS, offer.size())) return ChooseResult.WRONG_COUNT;
-        if (keys.stream().distinct().count() != keys.size()) return ChooseResult.DUPLICATE;
+        List<String> perkKeys = keys.stream().filter(k -> !isStat(k)).toList();
+        if (perkKeys.stream().distinct().count() != perkKeys.size()) return ChooseResult.DUPLICATE;
         for (String k : keys) if (!offer.contains(k)) return ChooseResult.NOT_OFFERED;
-        long perks = keys.stream().filter(k -> !isStat(k)).count();
-        if (perks > PERK_PICKS && offer.stream().anyMatch(Draft::isStat)) return ChooseResult.ONE_PERK;
+        if (perkKeys.size() > PERK_PICKS && offer.stream().anyMatch(Draft::isStat)) return ChooseResult.ONE_PERK;
         return ChooseResult.OK;
     }
 }

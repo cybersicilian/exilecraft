@@ -62,13 +62,27 @@ final class GrowthPage {
 
     boolean scrolled(double mx, double my, double dy) { return scroll.scrolled(mx, my, dy); }
 
-    /** Picks or unpicks a card: a perk or feat takes the place of the one picked before it (one stat raise is always kept). */
+    /**
+     * Picks or unpicks a card. A perk or feat toggles and takes the place of the one picked before it (one stat raise
+     * is always kept). A stat cycles once, twice (the same stat may fill both mounts), then back to none.
+     */
     private void toggle(String key) {
+        if (Draft.isStat(key)) {
+            if (count(key) >= Draft.PICKS) {
+                picked.removeIf(key::equals);
+                return;
+            }
+            if (picked.size() >= Draft.PICKS) picked.stream().filter(k -> !k.equals(key)).findFirst().ifPresent(picked::remove);
+            picked.add(key);
+            return;
+        }
         if (picked.remove(key)) return;
-        if (!Draft.isStat(key)) picked.removeIf(k -> !Draft.isStat(k));
+        picked.removeIf(k -> !Draft.isStat(k));
         picked.add(key);
         if (picked.size() > Draft.PICKS) picked.remove(0);
     }
+
+    private int count(String key) { return (int) picked.stream().filter(key::equals).count(); }
 
     // ---- The offer -------------------------------------------------------------------------------------------
 
@@ -78,17 +92,20 @@ final class GrowthPage {
         if (cards.isEmpty()) return y;
         int cw = (w() - 4 * (cards.size() - 1)) / cards.size();
         for (LedgerView.Card card : cards) {
-            boolean on = picked.contains(card.key());
+            int n = count(card.key());
+            boolean on = n > 0;
             LedgerInk.slip(c.g(), x, y, cw, CARD_H, on);
-            int left = x, width = cw;
+            int left = x, width = cw, times = Math.max(1, n);
             Attribute.byId(card.id()).ifPresent(a -> {
                 LedgerInk.attribute(c.g(), a, left + 5, y + 5);
                 LedgerInk.text(c.g(), c.font(), Component.literal("×" + c.view().character().attributes()[a.ordinal()]), left + 24, y + 10, FADED);
-                LedgerInk.gains(c.g(), c.font(), a, a.limbHealth, a.stamina, a.carry, a.mana, left + 5, y + 25, on ? GOLD : INK);
+                LedgerInk.gains(c.g(), c.font(), a, a.limbHealth * times, a.stamina * times, a.carry * times, a.mana * times,
+                        left + 5, y + 25, on ? GOLD : INK);
             });
             Component name = Component.translatable("exile_core.attribute." + card.id());
+            String hint = n == 0 ? "draft.pick" : n < Draft.PICKS ? "draft.again" : "draft.unpick";
             c.hot().add(x, y, cw, CARD_H, () -> toggle(card.key()), List.of(name.copy().withStyle(ChatFormatting.GOLD),
-                    tr("attribute." + card.id()), tr(on ? "draft.unpick" : "draft.pick").copy().withStyle(ChatFormatting.GRAY)));
+                    tr("attribute." + card.id()), tr(hint).copy().withStyle(ChatFormatting.GRAY)));
             x += width + 4;
         }
         return y + CARD_H;
@@ -137,11 +154,11 @@ final class GrowthPage {
             c.g().blitSprite(LedgerScreen.sprite("pick"), at, y, 20, 20);
             if (i < picked.size()) {
                 String key = picked.get(i);
-                int px = at;
+                int px = at, slot = i;
                 offer.stream().filter(card -> card.key().equals(key)).findFirst().ifPresent(card -> {
                     if (card.attribute()) Attribute.byId(card.id()).ifPresent(a -> LedgerInk.attribute(c.g(), a, px + 2, y + 2));
                     else LedgerInk.perk(c.g(), card.id(), px + 2, y + 2);
-                    c.hot().add(px, y, 20, 20, () -> toggle(key), List.of(tr("draft.unpick")));
+                    c.hot().add(px, y, 20, 20, () -> picked.remove(slot), List.of(tr("draft.unpick")));
                 });
             }
             at += 23;

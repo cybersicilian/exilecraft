@@ -69,7 +69,7 @@ class DraftTest {
         p.deal(List.of(MINING), List.of(), Set.of(), new SplittableRandom(1));
         String vit = Draft.Card.of(Attribute.VITALITY).key();
         assertEquals(Draft.ChooseResult.WRONG_COUNT, p.choose(List.of(vit)));
-        assertEquals(Draft.ChooseResult.DUPLICATE, p.choose(List.of(vit, vit)));
+        assertEquals(Draft.ChooseResult.DUPLICATE, p.choose(List.of(perk("mining.p1"), perk("mining.p1"))));
         assertEquals(Draft.ChooseResult.NOT_OFFERED, p.choose(List.of(vit, perk("mining.p2"))));
         assertEquals(Draft.ChooseResult.OK, p.choose(List.of(vit, perk("mining.p1"))));
         assertEquals(1, p.attribute(Attribute.VITALITY));
@@ -80,7 +80,8 @@ class DraftTest {
         assertFalse(next.contains(perk("mining.p1")));
         assertFalse(next.contains(perk("mining.p2")), "Mining 15 is too low for p2");
         String stam = Draft.Card.of(Attribute.STAMINA).key(), focus = Draft.Card.of(Attribute.FOCUS).key();
-        assertEquals(Draft.ChooseResult.OK, p.choose(List.of(stam, focus)));
+        assertEquals(Draft.ChooseResult.OK, p.choose(List.of(stam, stam)), "the same stat may be raised twice");
+        assertEquals(2, p.attribute(Attribute.STAMINA));
         assertEquals(Draft.ChooseResult.NOTHING_PENDING, p.choose(List.of(stam, focus)));
         assertEquals(0, p.draftsPending());
     }
