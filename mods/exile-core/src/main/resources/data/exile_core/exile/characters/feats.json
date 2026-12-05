@@ -1,7 +1,7 @@
 {
   "_doc": "What each feat from exile/feats does (docs/characters.md): a sickness, damage or attribute lever, or a verb with code of its own (character/BoonVerbs). Feats asked for by id instead (weatherwise, sure_footed, overreach) are not listed.",
   "feats": {
-    "iron_stomach": {"sickness": {"food_poisoning": 0}},
+    "iron_stomach": {"verbs": ["iron_stomach"], "sickness": {"food_poisoning": 0}},
     "night_eyes": {"verbs": ["night_eyes"]},
     "diver": {"verbs": ["diver"], "attributes": [{"attribute": "minecraft:generic.oxygen_bonus", "amount": 2, "operation": "add_value"}]},
     "light_sleeper": {"verbs": ["light_sleeper"]},
