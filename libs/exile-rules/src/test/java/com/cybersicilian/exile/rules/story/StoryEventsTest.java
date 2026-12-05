@@ -1,6 +1,9 @@
 package com.cybersicilian.exile.rules.story;
 
 import com.cybersicilian.exile.rules.realm.RealmFixture;
+import com.cybersicilian.exile.rules.realm.model.Holding;
+import com.cybersicilian.exile.rules.realm.model.Claim;
+import com.cybersicilian.exile.rules.realm.event.RealmEvent.HeirSucceeded;
 import com.cybersicilian.exile.rules.realm.event.Cause;
 import com.cybersicilian.exile.rules.realm.event.Head;
 import com.cybersicilian.exile.rules.realm.event.RealmEvent;
@@ -366,7 +369,7 @@ class StoryEventsTest {
             }
         }
         System.out.println("offered: " + kinds);
-        for (Kind k : List.of(Kind.GIFT, Kind.ASK, Kind.WILL, Kind.FUNERAL, Kind.WIDOW,
+        for (Kind k : List.of(Kind.GIFT, Kind.ASK, Kind.WILL, Kind.FUNERAL,
                 Kind.LEVERAGE, Kind.AMBITION, Kind.HAUNTING, Kind.FEAST, Kind.COURT_DAY, Kind.WEDDING, Kind.WEREGILD, Kind.SUMMONS,
                 Kind.FENCE)) {
             assertTrue(kinds.containsKey(k), "never offered: " + k + " of " + kinds);
@@ -402,6 +405,50 @@ class StoryEventsTest {
         Diary.Open left = teller.season(d, after).open().get(0);
         assertEquals(List.of(Does.SEND, Does.DECLINE), left.event().replies().stream().map(Reply::does).toList(),
                 "the child died too: no one to shelter");
+    }
+
+    /** A widow of another house claims what her husband held when it passes past her (rare in seeded runs). */
+    @Test
+    void aWidowClaimsWhatPassedHerBy() {
+        for (long seed : SEEDS) {
+            StoryWorld w = run(seed).get(SEASONS - 1);
+            int t = w.turn();
+            for (Holding on : w.s.holdings()) {
+                Optional<Person> lord = on.holder().flatMap(w::person).filter(Person::alive);
+                Optional<Person> wife = lord.flatMap(Person::spouse).flatMap(w::person).filter(Person::alive);
+                Optional<Person> heir = lord.flatMap(l -> Adapt.successor(l.id(), w)).flatMap(w::person)
+                        .filter(Person::alive);
+                if (wife.isEmpty() || heir.isEmpty() || heir.get().house().equals(wife.get().house())) continue;
+                Person dead = lord.get(), s = wife.get(), next = heir.get();
+                long id = w.s.nextId();
+                List<Person> people = w.s.people().stream().map(p -> p.id().equals(dead.id()) ? p.died(t) : p).toList();
+                PersonDied died = new PersonDied(head(id, t), dead.id(), RealmEvent.Death.PLAGUE);
+                HeirSucceeded passed = new HeirSucceeded(head(id + 1, t), on.id(), Optional.of(dead.id()), dead.house(),
+                        next.id(), next.house(), 50, false, false);
+                List<Claim> claims = new ArrayList<>(w.s.claims().stream().filter(x -> !(x.house().equals(s.house())
+                        && x.on().equals(on.id()))).toList());
+                claims.add(new Claim(s.house(), on.id(), Claim.Kind.MARRIAGE, 50, t, Cause.GENESIS));
+                claims.sort(Claim.ORDER);
+                RealmState r = with(w, people, List.of(died, passed), t).s;
+                RealmState q = new RealmState(r.version(), r.turn(), r.nextId(), r.holdings(), r.houses(), r.people(),
+                        r.lineages(), claims, r.grudges(), r.wars(), r.pacts(), r.pending(), r.artifacts(), r.sites(),
+                        r.beasts(), r.plots(), r.deJure());
+                List<RealmEvent> history = new ArrayList<>(w.history());
+                history.addAll(List.of(died, passed));
+                StoryWorld now = new StoryWorld(q, w.w, w.c, history);
+                Circle c = alone(now, List.of(new Bond(ME, dead.id(), Bond.Kind.FRIEND, "before", "before", 0)));
+                Optional<Happening> h = Happenings.find(c, Diary.fresh()).stream()
+                        .filter(x -> x.kind() == Kind.WIDOW).findFirst();
+                if (h.isEmpty()) continue;
+                System.out.print(Outline.render(h.get(), c));
+                assertEquals(List.of(), Checks.check(h.get(), c));
+                assertEquals(List.of(Does.BACK, Does.MEDIATE, Does.DECLINE),
+                        h.get().replies().stream().map(Reply::does).toList());
+                assertEquals(Optional.of(Ref.of(s.id())), h.get().role(Role.PATRON));
+                return;
+            }
+        }
+        throw new AssertionError("no widow's claim in any seed");
     }
 
     @Test
