@@ -7557,3 +7557,19 @@ proposal is in `docs/multiblocks.md`. By card:
    (no XP, no vanilla-style gear, no stat tiers, one fuel table, one owner per job) are in `docs/multiblocks.md`.
    Defaults: osmium's verb is contacts and pivots that never wear (#1507); Oritech keeps fission; the meat feeder and
    the nutritional liquifier become one suit-food station under #926.
+
+## Emergent dungeons: delves from the history (2026-12-05, Ian's card)
+
+Ian: "Emergent dungeons and questlines." Every storied site the history leaves is planned as a delve (`story/delve`,
+[docs/emergent-dungeons.md](../emergent-dungeons.md)); his calls on how they are held and built:
+
+1. **Who holds a delve with no beast: its own dead** (recommended). The named dead in its graves rise as restless dead,
+   so the fight is the history's. Lairs keep their beast. Issue #2346.
+2. **Which sites: every storied site, with interiors in a dimension of their own** (Other): "I'm cool with storied
+   sites getting it, but I'd actually consider doing interiors in a special interior dimension that connects to rooms
+   by immersive portals and is quasi procedurally generated." Read as: the shell stands at the site in the overworld;
+   its doorway is an Exile Portals window (our constrained see-through portals, #1572; Immersive Portals stays out,
+   #1228) into a plot in an interior dimension, as factory buildings do, where the rooms are laid from the delve's
+   plan with seeded variation. Issue #2344.
+3. **Builders: template shell, code rooms** (recommended). Shells are templates per shell and culture
+   (`template_site`, structures from models); rooms are laid in code from the plan.
