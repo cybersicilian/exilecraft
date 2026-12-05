@@ -13,7 +13,6 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.function.IntConsumer;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -233,14 +232,9 @@ public final class BossFights {
         due.forEach(id -> lift(server, id));
     }
 
-    /** Nobody on the roster stands: the boss goes, and its fight ends. */
+    /** Nobody on the roster stands: the boss goes in a puff of smoke (no chat line, docs/feedback.md), and its fight ends. */
     private static void wipe(MinecraftServer server, BossFight f) {
         LivingEntity boss = f.boss;
-        Component line = Component.translatable("exile_core.boss_fight.wipe", boss.getDisplayName());
-        for (UUID id : f.roster()) {
-            ServerPlayer p = server.getPlayerList().getPlayer(id);
-            if (p != null) p.sendSystemMessage(line);
-        }
         boss.level().broadcastEntityEvent(boss, EntityEvent.POOF);
         boss.discard();
         end(server, f);
