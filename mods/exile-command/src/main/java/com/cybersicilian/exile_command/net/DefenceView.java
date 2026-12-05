@@ -1,10 +1,12 @@
 package com.cybersicilian.exile_command.net;
 
+import com.cybersicilian.exile.rules.Turrets;
 import com.cybersicilian.exile.rules.command.Alarm;
 import com.cybersicilian.exile.rules.defence.Front;
 import com.cybersicilian.exile.rules.defence.RaidRole;
 import com.cybersicilian.exile.rules.defence.Readiness;
 import com.cybersicilian.exile_command.ExileCommand;
+import com.cybersicilian.exile_command.post.Battles;
 import com.cybersicilian.exile_command.skill.Commanding;
 import java.util.ArrayList;
 import java.util.EnumMap;
@@ -24,14 +26,34 @@ import net.minecraft.server.level.ServerLevel;
  * Server to client (#1908, #1922): the town's alarm and rally point, its edge as the raiders read it (the weak points
  * layer) and the prep list, every 40 ticks while a view is open and at once when the alarm moves. {@code center} is
  * where the survey stood; {@code fronts} and {@code barriers} run round from {@code first} (radians, 0 east), empty when
- * nothing read the edge.
+ * nothing read the edge. {@code guns} are the town's turrets with their cards (#1924); {@code battle} is the fight under
+ * way, else the town's last one.
  */
 public record DefenceView(Alarm.State state, boolean heralded, Optional<BlockPos> rally, BlockPos center, double first,
                           List<Front> fronts, List<Integer> barriers, int side, Set<RaidRole> named, Map<RaidRole, BlockPos> aims,
-                          List<BlockPos> dry, List<Readiness.Line> lines) implements CustomPacketPayload {
+                          List<Gun> guns, List<Readiness.Line> lines, Optional<Battles.Report> battle) implements CustomPacketPayload {
     public static final Type<DefenceView> TYPE = new Type<>(ExileCommand.id("defence"));
     public static final DefenceView NONE = new DefenceView(Alarm.State.PEACE, false, Optional.empty(), BlockPos.ZERO, 0, List.of(),
-            List.of(), -1, Set.of(), Map.of(), List.of(), List.of());
+            List.of(), -1, Set.of(), Map.of(), List.of(), List.of(), Optional.empty());
+
+    /**
+     * A turret as its card shows it: rounds in reach (-1 when the post can't count them), whom it shoots first, whether it
+     * stands down, whether haulers feed its crate, and whether it has a card at all (only Exile Core's turrets do).
+     */
+    public record Gun(BlockPos pos, int rounds, Turrets.Priority priority, boolean stoodDown, boolean fed, boolean card) {
+        public boolean dry() {
+            return rounds == 0;
+        }
+    }
+
+    /** The turrets with nothing to fire. */
+    public List<BlockPos> dry() {
+        return guns.stream().filter(Gun::dry).map(Gun::pos).toList();
+    }
+
+    public Optional<Gun> gun(BlockPos pos) {
+        return guns.stream().filter(g -> g.pos().equals(pos)).findFirst();
+    }
     private static final int MAX = 64;
     public static final StreamCodec<FriendlyByteBuf, DefenceView> CODEC = StreamCodec.of(DefenceView::write, DefenceView::read);
 
@@ -43,7 +65,7 @@ public record DefenceView(Alarm.State state, boolean heralded, Optional<BlockPos
     /** This view as {@code commander} reads it: the raiders' aims only from Commanding 20, Read the Raid (#1951). */
     public DefenceView forCommander(ServerLevel level, UUID commander) {
         if (aims.isEmpty() || Commanding.readsRaid(level, commander)) return this;
-        return new DefenceView(state, heralded, rally, center, first, fronts, barriers, side, named, Map.of(), dry, lines);
+        return new DefenceView(state, heralded, rally, center, first, fronts, barriers, side, named, Map.of(), guns, lines, battle);
     }
 
     private static void write(FriendlyByteBuf b, DefenceView v) {
@@ -70,8 +92,15 @@ public record DefenceView(Alarm.State state, boolean heralded, Optional<BlockPos
             b.writeEnum(r);
             b.writeBlockPos(p);
         });
-        b.writeVarInt(Math.min(MAX, v.dry.size()));
-        for (BlockPos p : v.dry.subList(0, Math.min(MAX, v.dry.size()))) b.writeBlockPos(p);
+        b.writeVarInt(Math.min(MAX, v.guns.size()));
+        for (Gun g : v.guns.subList(0, Math.min(MAX, v.guns.size()))) {
+            b.writeBlockPos(g.pos());
+            b.writeVarInt(g.rounds() + 1);
+            b.writeEnum(g.priority());
+            b.writeBoolean(g.stoodDown());
+            b.writeBoolean(g.fed());
+            b.writeBoolean(g.card());
+        }
         b.writeVarInt(v.lines.size());
         for (Readiness.Line l : v.lines) {
             b.writeEnum(l.need());
@@ -81,6 +110,8 @@ public record DefenceView(Alarm.State state, boolean heralded, Optional<BlockPos
             b.writeVarInt(l.stretch() + 1);
             b.writeBoolean(l.met());
         }
+        b.writeBoolean(v.battle.isPresent());
+        v.battle.ifPresent(r -> r.write(b));
     }
 
     private static DefenceView read(FriendlyByteBuf b) {
@@ -101,8 +132,11 @@ public record DefenceView(Alarm.State state, boolean heralded, Optional<BlockPos
         Map<RaidRole, BlockPos> aims = new EnumMap<>(RaidRole.class);
         for (int i = 0; i < n; i++) aims.put(b.readEnum(RaidRole.class), b.readBlockPos());
         n = cap(b.readVarInt());
-        List<BlockPos> dry = new ArrayList<>(n);
-        for (int i = 0; i < n; i++) dry.add(b.readBlockPos());
+        List<Gun> guns = new ArrayList<>(n);
+        for (int i = 0; i < n; i++) {
+            guns.add(new Gun(b.readBlockPos(), b.readVarInt() - 1, b.readEnum(Turrets.Priority.class), b.readBoolean(), b.readBoolean(),
+                    b.readBoolean()));
+        }
         n = cap(b.readVarInt());
         List<Readiness.Line> lines = new ArrayList<>(n);
         Readiness.Answer[] answers = Readiness.Answer.values();
@@ -112,7 +146,8 @@ public record DefenceView(Alarm.State state, boolean heralded, Optional<BlockPos
             lines.add(new Readiness.Line(need, a == 0 ? null : answers[a - 1], List.copyOf(roleSet(b.readVarInt())),
                     b.readVarInt() - 1, b.readVarInt() - 1, b.readBoolean()));
         }
-        return new DefenceView(state, heralded, rally, center, first, fronts, barriers, side, named, aims, dry, lines);
+        Optional<Battles.Report> battle = b.readBoolean() ? Optional.of(Battles.Report.read(b)) : Optional.empty();
+        return new DefenceView(state, heralded, rally, center, first, fronts, barriers, side, named, aims, guns, lines, battle);
     }
 
     private static int cap(int n) {

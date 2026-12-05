@@ -50,6 +50,8 @@ public final class TacticalScreen extends Screen {
     final PlanTool plans = new PlanTool(this);
     /** The prep list and the alarm pegs (#1908, #1922), down the right side. */
     final PrepList prep = new PrepList(this);
+    /** A turret's card, opened by clicking the turret (#1924). */
+    final TurretCard card = new TurretCard(this);
     private boolean fromServer;
     /** The press went to the roster, so its release isn't a click in the world. */
     private boolean panelPress;
@@ -177,7 +179,9 @@ public final class TacticalScreen extends Screen {
         plans.render(g, font, mouseX, mouseY);
         roster.render(g, font, mouseX, mouseY);
         prep.render(g, font, mouseX, mouseY);
-        if (!roster.contains(mouseX, mouseY) && !plans.contains(mouseX, mouseY) && !prep.contains(mouseX, mouseY)) hover(g, mouseX, mouseY);
+        card.render(g, font, mouseX, mouseY);
+        if (!roster.contains(mouseX, mouseY) && !plans.contains(mouseX, mouseY) && !prep.contains(mouseX, mouseY)
+                && !card.contains(mouseX, mouseY)) hover(g, mouseX, mouseY);
         int mark = width - 12, foot = height - 14;   // the keys wait on the mark's hover
         g.drawString(font, "?", mark, foot, 0xFFDDDDDD);
         if (mouseX >= mark - 6 && mouseY >= foot - 6) {
@@ -258,7 +262,7 @@ public final class TacticalScreen extends Screen {
 
     @Override
     public boolean mouseClicked(double x, double y, int button) {
-        panelPress = roster.click(x, y, button) || prep.click(x, y, button) || plans.click(x, y, button);
+        panelPress = roster.click(x, y, button) || prep.click(x, y, button) || plans.click(x, y, button) || card.click(x, y, button);
         if (!panelPress) input.clicked(x, y, button);
         return true;
     }
@@ -284,7 +288,7 @@ public final class TacticalScreen extends Screen {
 
     @Override
     public boolean keyPressed(int key, int scan, int modifiers) {
-        return roster.key(key) || prep.key(key) || plans.key(key) || input.key(key) || super.keyPressed(key, scan, modifiers);
+        return roster.key(key) || prep.key(key) || card.key(key) || plans.key(key) || input.key(key) || super.keyPressed(key, scan, modifiers);
     }
 
     @Override

@@ -6,6 +6,7 @@ import com.cybersicilian.exile_command.CommandRegistries;
 import com.cybersicilian.exile_command.ExileCommand;
 import com.cybersicilian.exile_command.order.Order;
 import com.cybersicilian.exile_command.post.Alarms;
+import com.cybersicilian.exile_command.post.Battles;
 import com.cybersicilian.exile_command.post.Sessions;
 import com.cybersicilian.exile_command.role.RoleKind;
 import com.cybersicilian.exile_command.role.Roles;
@@ -132,13 +133,17 @@ public final class CommandingGameTest {
         Sessions.track(p.getUUID(), h.getLevel().dimension(), post, 64);
         UUID town = Alarms.town(h.getLevel(), post);
         Skill commanding = Skill.require("commanding");
-        Commanding.alarmMoved(h.getLevel(), town, Alarm.State.PEACE, Alarm.State.BATTLE);
-        Commanding.alarmMoved(h.getLevel(), town, Alarm.State.BATTLE, Alarm.State.PEACE);
+        Alarms.set(h.getLevel(), town, Alarm.State.BATTLE);
+        Alarms.set(h.getLevel(), town, Alarm.State.PEACE);
         h.assertTrue(ExileXp.of(p).progress().xp(commanding) == 0, "a battle where nothing fell trains no one");
-        Commanding.alarmMoved(h.getLevel(), town, Alarm.State.PEACE, Alarm.State.BATTLE);
+        Alarms.set(h.getLevel(), town, Alarm.State.BATTLE);
         h.spawn(EntityType.ZOMBIE, new BlockPos(3, 1, 3)).kill();
-        Commanding.alarmMoved(h.getLevel(), town, Alarm.State.BATTLE, Alarm.State.ALERT);
+        h.assertTrue(Battles.report(h.getLevel(), town).filter(r -> r.running() && r.byWorks() == 1).isPresent(),
+                "the battle report counts the zombie as it falls");
+        Alarms.set(h.getLevel(), town, Alarm.State.ALERT);
         h.assertTrue(ExileXp.of(p).progress().xp(commanding) > 0, "the commander who saw it out trains");
+        h.assertTrue(Battles.report(h.getLevel(), town).filter(r -> !r.running() && r.felled() == 1).isPresent(),
+                "the town keeps the last battle's report");
         Sessions.forget(p.getUUID());
         dismiss(h, p);
         h.succeed();

@@ -130,7 +130,8 @@ public final class Alarms {
         Alarm.State next = Alarm.next(e.state, cause, asked, e.heralded);
         if (next == Alarm.State.BATTLE) e.lastHostile = level.getGameTime();
         if (next == e.state) return false;
-        Commanding.alarmMoved(level, town, e.state, next);
+        Battles.Report ended = Battles.moved(level, town, e, e.state, next);
+        Commanding.alarmMoved(level, town, ended);
         e.state = next;
         if (next == Alarm.State.PEACE) e.muster = null;
         book.setDirty();

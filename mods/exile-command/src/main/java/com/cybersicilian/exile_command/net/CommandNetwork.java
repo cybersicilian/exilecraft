@@ -3,10 +3,12 @@ package com.cybersicilian.exile_command.net;
 import com.cybersicilian.exile_core.cue.Cue;
 
 import com.cybersicilian.exile_command.ExileCommand;
+import com.cybersicilian.exile_command.compat.CoreTurrets;
 import com.cybersicilian.exile_command.logic.Territory;
 import com.cybersicilian.exile_command.logic.Stance;
 import com.cybersicilian.exile_command.order.OrderKind;
 import com.cybersicilian.exile_command.order.Orders;
+import com.cybersicilian.exile.rules.Turrets;
 import com.cybersicilian.exile.rules.command.Alarm;
 import com.cybersicilian.exile_command.post.Alarms;
 import com.cybersicilian.exile_command.post.Planning;
@@ -242,8 +244,22 @@ public final class CommandNetwork {
         }
     }
 
+    /** A turret's card set from the view (#1924): whom it shoots first, whether it stands down, whether haulers feed it. */
+    public record SetTurret(BlockPos at, Turrets.Priority priority, boolean stoodDown, boolean fed) implements CustomPacketPayload {
+        public static final Type<SetTurret> TYPE = new Type<>(ExileCommand.id("set_turret"));
+        public static final StreamCodec<ByteBuf, SetTurret> CODEC = StreamCodec.composite(
+                BlockPos.STREAM_CODEC, SetTurret::at,
+                ByteBufCodecs.idMapper(i -> Turrets.Priority.values()[i], Turrets.Priority::ordinal), SetTurret::priority,
+                ByteBufCodecs.BOOL, SetTurret::stoodDown, ByteBufCodecs.BOOL, SetTurret::fed, SetTurret::new);
+
+        @Override
+        public Type<SetTurret> type() {
+            return TYPE;
+        }
+    }
+
     public static void register(RegisterPayloadHandlersEvent event) {
-        event.registrar("7")
+        event.registrar("8")
                 .playToClient(OpenView.TYPE, OpenView.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> ClientBridge.open(msg)))
                 .playToClient(CloseView.TYPE, CloseView.CODEC, (msg, ctx) -> ctx.enqueueWork(ClientBridge::close))
                 .playToClient(Units.TYPE, Units.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> ClientBridge.units(msg)))
@@ -257,6 +273,9 @@ public final class CommandNetwork {
                 }))
                 .playToServer(SetRally.TYPE, SetRally.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
                     if (ctx.player() instanceof ServerPlayer p) rally(p, msg);
+                }))
+                .playToServer(SetTurret.TYPE, SetTurret.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
+                    if (ctx.player() instanceof ServerPlayer p) turret(p, msg);
                 }))
                 .playToServer(PlanWall.TYPE, PlanWall.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
                     if (ctx.player() instanceof ServerPlayer p) plan(p, msg);
@@ -301,6 +320,19 @@ public final class CommandNetwork {
         } else {
             Cue.no(player, msg.at());
         }
+    }
+
+    /** A turret's card: only one the post sees on the town's land, and only Exile Core's; the readout follows at once. */
+    private static void turret(ServerPlayer player, SetTurret msg) {
+        Sessions.Session s = Sessions.get(player);
+        if (s == null) return;
+        ServerLevel level = player.serverLevel();
+        boolean seen = level.isLoaded(msg.at()) && PostRules.lookout(level, player, s.post(), s.range()).reachesBlock(level, msg.at());
+        if (!seen || !CoreTurrets.configure(level, msg.at(), msg.priority(), msg.stoodDown(), msg.fed())) {
+            Cue.no(player, msg.at());
+            return;
+        }
+        Sync.defence(level, Alarms.town(level, s.post()));
     }
 
     /** A wall planned (or cleared) from the view: refused with a knock-out at its far end, else the outlines at once. */
