@@ -128,5 +128,5 @@ Satiscraftory's `belt_mk1`-`belt_mk3` (Acts 7-9) are cut and replaced by the dri
 | The four belt bodies | #2392 |
 | Mk1 drive pulley | #2383 |
 | Mk2 beam pulley | #2386 |
-| Mk3 the Lumen | not filed yet (GitHub was unreachable on 2026-12-05; text in the orchestration notes folder, belt-power.md) |
+| Mk3 the Lumen | #2419 |
 | The engine's drives and the Lumen span | #2369 (the belt spike) |
