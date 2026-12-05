@@ -38,6 +38,10 @@ import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement
  * spreads them over the whole annulus by area (a golden-angle sunflower), which suits structures that may stand
  * anywhere in a wide span, such as other mods' sets fitted to a finite world (tools/worldgen/structure_spread.py).
  *
+ * <p>{@code "bearing"} (degrees clockwise from the map's north, -z) stands the guaranteed copies on fixed bearings at the
+ * ring's middle radius, with no jitter: copy i at bearing + i x 360 / count. For a landmark the world's geometry fixes,
+ * such as the Stellar Cannon due south of the Foundry on the south pole's meridian (docs/stellar-cannon.md).
+ *
  * <p>{@code "globe": "minecraft:overworld"} lays the spread on that dimension's sphere (#1617, docs/globe.md § Generated
  * on the sphere): "even" shares out the ground of the ball, not of the map, and the outer circles hold as many slots
  * as fit round them on the ball, so copies stand min_spacing apart by great circle. A set without it is flat.
@@ -51,7 +55,7 @@ public final class LandmarkPlacement extends StructurePlacement {
      * products can't add ten more in one step. */
     record Params(int innerRadius, int outerRadius, int count, int guaranteedWithin, int minSpacing, float spacingGrowth,
                   Optional<HolderSet<Biome>> preferred, String spread, int steerRadius, int steerY,
-                  Optional<ResourceKey<Level>> globe) {
+                  Optional<ResourceKey<Level>> globe, Optional<Float> bearing) {
         static final MapCodec<Params> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
                 Codec.INT.fieldOf("inner_radius").forGetter(Params::innerRadius),
                 Codec.INT.fieldOf("outer_radius").forGetter(Params::outerRadius),
@@ -63,7 +67,8 @@ public final class LandmarkPlacement extends StructurePlacement {
                 Codec.STRING.optionalFieldOf("spread", "ring").forGetter(Params::spread),
                 Codec.INT.optionalFieldOf("steer_radius", 160).forGetter(Params::steerRadius),
                 Codec.INT.optionalFieldOf("steer_y", 64).forGetter(Params::steerY),
-                Level.RESOURCE_KEY_CODEC.optionalFieldOf("globe").forGetter(Params::globe)
+                Level.RESOURCE_KEY_CODEC.optionalFieldOf("globe").forGetter(Params::globe),
+                Codec.FLOAT.optionalFieldOf("bearing").forGetter(Params::bearing)
         ).apply(i, Params::new));
     }
 
@@ -156,7 +161,11 @@ public final class LandmarkPlacement extends StructurePlacement {
                 for (int i = 0; i < count; i++) {
                     double a;
                     double rr;
-                    if (even) {
+                    if (params.bearing().isPresent()) {
+                        // Fixed bearings: x = r sin(bearing), z = -r cos(bearing), so a = bearing - 90 degrees here.
+                        a = Math.toRadians(params.bearing().get() + i * 360.0 / count - 90);
+                        rr = (innerRadius + outerRadius) / 2.0;
+                    } else if (even) {
                         // Equal areas: copy i stands at the radius that encloses (i + 1/2)/count of the annulus
                         // (of its ground, on a globe), turned by the golden angle, so no two crowd and no stretch is
                         // left bare.
