@@ -8,7 +8,7 @@ extend oritech's system comprehensively throughout the modpack accordingly?)". H
 grades; every multiblock, built on Oritech's own multiblock model; where a multiblock doesn't fit, rework the
 structure.
 
-Umbrella issue: {UMBRELLA}.
+Umbrella issue: [#2402](https://github.com/cybersicilian/exilecraft/issues/2402).
 
 ## 1. Upgrades: Oritech's model, pack-wide
 
@@ -27,7 +27,7 @@ The pack keeps both ideas and makes them shape-free:
 | Rules | `libs/exile-rules/.../multiblock/upgrade/` (`UpgradeEffect`, `Upgrade`, `UpgradeStats`, `UpgradeSearch`; `UpgradeSearchTest`) | An upgrade's effect as additive fractions (speed, efficiency, capacity, chambers, yield, extender) and its act grade. Stats combine by Oritech's additive rule. The search takes any footprint: every cell touching it is a slot, the first `slots` upgrades count in a fixed order, and extenders follow Oritech's rule, each adding 2 slots. Core quality is the average of the cores in the footprint, or `quality(act)` (1 through Act 2, then +1 every three acts) for a machine with none |
 | Table | `data/<ns>/exile/machine_upgrades/*.json`, `exile_core/multiblock/upgrade/UpgradeTable` | Which blocks are upgrades (kind, act, effect) and which are cores (quality). `exile_core/exile/machine_upgrades/oritech.json` makes Oritech's addons the Act 7 grade (ultimate Act 8) and its cores 1 to 7 |
 | Reader | `exile_core/multiblock/upgrade/MachineUpgrades` | `read(level, footprint, slots, fallbackAct)` for any machine; `mark` lights Oritech's `addon_used` on upgrades that count |
-| Patterns | `MultiblockDefinition` (`"upgrades": { "slots": 4, "act": 1 }`, optional; every structure takes upgrades), `MultiblockControllerBlockEntity.upgrades()`, `FormedMultiblock.upgrades()` | Read on every check beside the shape; the watcher's reach grows by 4 so a placed upgrade wakes the controller. The storehouse multiplies its per-cell density by capacity. The formed machines (#2298) get it through the controller |
+| Patterns | `MultiblockDefinition` (`"upgrades": { "slots": 4, "act": 1 }`, optional; every structure takes upgrades), `MultiblockControllerBlockEntity.upgrades()`, `FormedMultiblock.upgrades()` | Read on every check beside the shape; the watcher's reach grows by 4 so a placed upgrade wakes the controller. The storehouse multiplies its per-cell density by capacity. A formed machine (#2298) keeps its definition, so its master (`multiblock/form/FormedMasterBlockEntity`, found by `FormedParts.master(level, pos)`) reads upgrades with the definition's `upgrades` and its footprint: the wiring is open in [#2405](https://github.com/cybersicilian/exilecraft/issues/2405)'s seam |
 
 Two choices differ from Oritech, because a pack machine has no fixed slot list. Its whole outside counts as slots,
 so a budget (`slots`, default 4, +2 per extender) stands in for Oritech's handful of fixed positions. Oritech's own
@@ -36,18 +36,18 @@ machines keep their native addon search, so nothing counts twice.
 ### Grades
 
 Ian chose per-act grades: each upgrade kind comes in a grade per act, Oritech's blocks being the Act 7 grade. Earlier
-grades are pack blocks yet to be drawn ({GRADES}). This is a deliberate exception to rule 2 and to material roles,
+grades are pack blocks yet to be drawn ([#2404](https://github.com/cybersicilian/exilecraft/issues/2404)). This is a deliberate exception to rule 2 and to material roles,
 for upgrades only. The pack's own core blocks per act, for the frames of Exile multiblocks, land in the same issue.
 
 ### Who reads upgrades
 
 | System | Hook | Issue |
 | --- | --- | --- |
-| Exile patterns (storehouse, factory hall), formed machines | Done in the controller; the storehouse reads capacity | this change, #2298 |
-| Built kiln, bloomery | `pottery/KilnHatchBlockEntity` (`KilnRules.ticks`, `need`, `capacity`), `smelting/BlastFurnaceBlockEntity` (`SMELT_TICKS`, `BURN_PER_TICK`, `BlastRules.capacity`); footprint = chamber walls, shaft and walls | {KILN} |
-| Workshops, station ladders | `WorkshopTableBlockEntity` work seconds, `crafting/tier/StationTiers` `Standing` (stroke ticks, units per stroke); footprint = the station only (a room grows, so its slots would too) | {ROOMS} |
-| Immersive Engineering's kept machines | Coke oven, blast furnaces: `FurnaceHandler` (`processSpeed`, burn time); excavator: `ExcavatorLogic`; sample drill: `SampleDrillBlockEntity`. Footprint from the multiblock's template and orientation | {IE} |
-| Create, TFMG, Tinkers, Satiscraftory, CelesTech | Create boiler `BoilerData`; TFMG `getProcessingDuration` (blast furnace, coke oven, distillation); Tinkers `MeltingModule`/`FuelModule` (precedent: `AlloyCrucible.inShell`); Manifold `MachinePace`; CelesTech `EfectosMejora` (#1399). Create's single-block machines already have `MachineBoosts` | {OTHERS} |
+| Exile patterns (storehouse, factory hall), formed machines | Done in the controller; the storehouse reads capacity. Formed masters: with the seam | this change, #2298, #2405 |
+| Built kiln, bloomery | `pottery/KilnHatchBlockEntity` (`KilnRules.ticks`, `need`, `capacity`), `smelting/BlastFurnaceBlockEntity` (`SMELT_TICKS`, `BURN_PER_TICK`, `BlastRules.capacity`); footprint = chamber walls, shaft and walls | [#2405](https://github.com/cybersicilian/exilecraft/issues/2405) |
+| Workshops, station ladders | `WorkshopTableBlockEntity` work seconds, `crafting/tier/StationTiers` `Standing` (stroke ticks, units per stroke); footprint = the station only (a room grows, so its slots would too) | [#2406](https://github.com/cybersicilian/exilecraft/issues/2406) |
+| Immersive Engineering's kept machines | Coke oven, blast furnaces: `FurnaceHandler` (`processSpeed`, burn time); excavator: `ExcavatorLogic`; sample drill: `SampleDrillBlockEntity`. Footprint from the multiblock's template and orientation | [#2407](https://github.com/cybersicilian/exilecraft/issues/2407) |
+| Create, TFMG, Tinkers, Satiscraftory, CelesTech | Create boiler `BoilerData`; TFMG `getProcessingDuration` (blast furnace, coke oven, distillation); Tinkers `MeltingModule`/`FuelModule` (precedent: `AlloyCrucible.inShell`); Manifold `MachinePace`; CelesTech `EfectosMejora` (#1399). Create's single-block machines already have `MachineBoosts` | [#2408](https://github.com/cybersicilian/exilecraft/issues/2408) |
 
 Each adapter is thin: give the footprint, call `MachineUpgrades.read` when the machine forms or changes, cache the
 result, multiply at the machine's own time, fuel, capacity and output points. A shared `MachineUpgradeHost` interface
@@ -60,19 +60,19 @@ replacement holds the job:
 
 | Block | Its job today | Goes to | Blockers | Issue |
 | --- | --- | --- | --- | --- |
-| Smoker | Kitchen oven part; smoking recipes; Preserving (`NicheMakes`) | The kitchen's oven: Let's Do Smoker's smoking station (`smoker:smoking_station`) and the stoves | 4 smoking recipes' station rows (`food.csv`); butcher and cook work sites | {SMOKER} |
-| Anvil (chipped, damaged) | Forging tier 1; Tinkers repair; renaming; Resonance costs | `exile_tinkers:steel_anvil` | No tier-1 anvil without it (iron and bronze forge on tier 1, Acts 1-3): a pack iron anvil or a steel anvil at tier 1; the steel anvil has no menu by design; AE2's name press swaps to the anvil | {ANVIL} |
-| Smithing table | Toolsmith work site; "trims only" | Steel anvil per the card. Trims already moved to the assembly bench (`TrimPlans`), so only the work site moves | Toolsmith, smith and mechanic work sites | {ANVIL} |
-| Stonecutter | Stonecutting recipes (58 station rows); Masonry | Chipped's mason table, the masonry station | Stonecutting needs a host block | {STONE} |
-| Loom | The textile room's hub; banners; Tailoring | Chipped's loom table as the hub | `TextileRoom`, `LoomResultMixin`, shepherd work site | {LOOM} |
-| Cartography table | Cartographer work site; decor | A survey desk (no block yet) | A block to stand for the desk | {CARTO} |
-| Fletching table, grindstone | Arrows; salvage (`exile_tinkers/station/FletchingTable`, `Grindstone`) | Exile Tinkers' assembly benches | Sneak-use on a bench is the assembly's; joinery tier 2 needs a new part; fletcher, hunter, weaponsmith work sites | {FLETCH} |
-| Enchanting table | Apothic Enchanting's screen; the Enchanting skill | `exile_core:arcana_bench`, opening Apothic's screen | The menu's still-valid check names the vanilla block; bookshelf power reads around the table | {ENCHANT} |
+| Smoker | Kitchen oven part; smoking recipes; Preserving (`NicheMakes`) | The kitchen's oven: Let's Do Smoker's smoking station (`smoker:smoking_station`) and the stoves | 4 smoking recipes' station rows (`food.csv`); butcher and cook work sites | [#2409](https://github.com/cybersicilian/exilecraft/issues/2409) |
+| Anvil (chipped, damaged) | Forging tier 1; Tinkers repair; renaming; Resonance costs | `exile_tinkers:steel_anvil` | No tier-1 anvil without it (iron and bronze forge on tier 1, Acts 1-3): a pack iron anvil or a steel anvil at tier 1; the steel anvil has no menu by design; AE2's name press swaps to the anvil | [#2410](https://github.com/cybersicilian/exilecraft/issues/2410) |
+| Smithing table | Toolsmith work site; "trims only" | Steel anvil per the card. Trims already moved to the assembly bench (`TrimPlans`), so only the work site moves | Toolsmith, smith and mechanic work sites | [#2410](https://github.com/cybersicilian/exilecraft/issues/2410) |
+| Stonecutter | Stonecutting recipes (58 station rows); Masonry | Chipped's mason table, the masonry station | Stonecutting needs a host block | [#2411](https://github.com/cybersicilian/exilecraft/issues/2411) |
+| Loom | The textile room's hub; banners; Tailoring | Chipped's loom table as the hub | `TextileRoom`, `LoomResultMixin`, shepherd work site | [#2413](https://github.com/cybersicilian/exilecraft/issues/2413) |
+| Cartography table | Cartographer work site; decor | A survey desk (no block yet) | A block to stand for the desk | [#2414](https://github.com/cybersicilian/exilecraft/issues/2414) |
+| Fletching table, grindstone | Arrows; salvage (`exile_tinkers/station/FletchingTable`, `Grindstone`) | Exile Tinkers' assembly benches | Sneak-use on a bench is the assembly's; joinery tier 2 needs a new part; fletcher, hunter, weaponsmith work sites | [#2415](https://github.com/cybersicilian/exilecraft/issues/2415) |
+| Enchanting table | Apothic Enchanting's screen; the Enchanting skill | `exile_core:arcana_bench`, opening Apothic's screen | The menu's still-valid check names the vanilla block; bookshelf power reads around the table | [#2416](https://github.com/cybersicilian/exilecraft/issues/2416) |
 
 Townsfolk find work through vanilla points of interest: mason (stonecutter), toolsmith (smithing table), weaponsmith
 (grindstone), fletcher (fletching table), cartographer (cartography table), butcher (smoker), shepherd (loom). Before
 a block goes, its trade gets a site on the replacement (`exile_commons/world/WorkSitePois`, which already does this
-for the armorer, tailor and cleric), with `exile/workplaces/defaults.json` listing both: {SITES}.
+for the armorer, tailor and cleric), with `exile/workplaces/defaults.json` listing both: done in this change (`WorkSitePois`).
 
 Each cut is a ledger row in `docs/progression/ledger/vanilla.csv` (copy the existing cut rows' wording), then
 `tools/progression/build.py` (cuts.md), the hidden tag, and the loot scrub (`scrub_purposeless_loot.py`, through
@@ -89,13 +89,13 @@ call) rather than the multiblock shrunk to one block. A stamp never takes a guar
 station), never leaves the piece's box, and fills the floor under ground cells that would stand on air. A rule tries
 its stamps in order, then its single blocks.
 
-{CENSUS}
+The stamps were written before the template census finished; tuning them to it, and hand-reworking templates where many stations crowd together, is [#2418](https://github.com/cybersicilian/exilecraft/issues/2418).
 
-Code-built pieces (the swamp hut and others) don't pass through templates: {CODEBUILT}.
+Code-built pieces (the swamp hut and others) don't pass through templates: vanilla and mod pieces built in code (YUNG's mineshafts, Twilight Forest's pieces) go through `StructurePieceRewriteMixin` on `StructurePiece.placeBlock`, which swaps a lone station block by the same rules; the pack's own builders and the Lich Tower's markers call `setBlock` directly, [#2417](https://github.com/cybersicilian/exilecraft/issues/2417).
 
 ## Order
 
-1. Upgrades core (this change), then the grades ({GRADES}) so early machines have something to take.
+1. Upgrades core (this change), then the grades ([#2404](https://github.com/cybersicilian/exilecraft/issues/2404)) so early machines have something to take.
 2. Structure stamps for the stations that already have pack replacements (this change).
-3. Work sites ({SITES}), then each cut in the table above.
+3. Work sites (done in this change (`WorkSitePois`)), then each cut in the table above.
 4. Adapters: kiln and bloomery first (Act 1), then rooms, IE, the rest.

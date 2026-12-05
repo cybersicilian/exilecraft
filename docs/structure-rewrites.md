@@ -55,14 +55,39 @@ leaves the piece's box, and fills the floor under ground cells that would stand 
 | `amendments:cauldron_hack` (Moonlight's village cauldrons) | — | `exile_core:cauldron` |
 
 Townsfolk trades whose vanilla job block this removes work at these stations (`exile_commons/world/WorkSitePois`).
-The stamps were written before the template census; tuning them and hand-reworking crowded templates is #CENSUS.
+**The census (2026-12-05).** All 417 jars and vanilla: 10,646 templates, 1,056 of them placing a vanilla work block,
+3,068 placements. By block: crafting table 589, furnace 501, loom 353, smoker 279, grindstone 269, brewing stand
+227, blast furnace 157, anvil 137, smithing table 121, cartography table 111, fletching table 97, stonecutter 89,
+damaged anvil 51, crafter 49, enchanting table 26, chipped anvil 12. By mod: Trek 994, Nova Structures 513, vanilla
+349, MVS 290, Incendium 159, TLC 135, Create LTAB 124.
+
+- **45% are decor, not work places** (1,374): runs of one block used as building material (388; Trek's jungle
+  villages stand on rings of 122 looms), blocks with no open face (574), blocks on stairs, walls or fences (173),
+  grindstones hung from walls and ceilings (163), blocks over air (76). A stamp skips these (`Stamp.workPlace`), so
+  they take the rule's single block.
+- **Work places** (1,694) sit in castles (400), villages (364), lone houses (351), outposts (173), dungeons (99) and
+  ruins (41), across 791 templates; the top 100 hold only 38%, so the runtime stamp carries the bulk. Rooms read
+  clearly: crafting tables in workshops, smokers in kitchens, brewing stands in apothecaries, looms in textile rooms.
+- **Fit:** a two-block stamp fits 90% of work places, a three-block row or 2x2 bench 76%. The bloomery's shaft fits
+  16 of 303 furnaces and 4 of 81 blast furnaces (38 and 9 if it may break the ceiling), a 3x3x3 kiln about 10%. A
+  stamp may carve at most `max_cost` (default 8, two solid blocks; the study 12, bookshelves into the wall behind), so
+  a shaft that would tear through a building falls back to the hearth.
+- Vanilla villages need no hand rework: of 108 work places, 102 take a pair and 84 a row.
+
+Left in [#2418](https://github.com/cybersicilian/exilecraft/issues/2418): stamps per room class (a row3 counter
+merging a kitchen's run of furnaces and smokers, a smithy's hearth line merging its cluster), and hand reworks in a
+data pack of the crowded templates the census names (smithies such as `incendium:castle/rooms/2x1/blacksmith`,
+`neovitae:mini_dungeon/armoury`; one-of-everything rooms such as `trek:overworld/common/mushroom_house`; the TLC lost
+castle's kitchens of 8 to 11 furnaces; `trek:overworld/rare/pillager_mansion`, `goety:dark_manor/dark_manor`). The
+full report, definitions and tables: [structures/station-census.md](structures/station-census.md); the scripts in
+`tools/structures/station_census/` rebuild it (`collect.py` then `stations_census.py`).
 
 **Outside templates.** Code-built pieces (YUNG's mineshaft rooms, Twilight Forest's Dark Tower and Knight
 Stronghold) place blocks one by one through `StructurePiece.placeBlock`, so `mixin/world/StructurePieceRewriteMixin`
 passes each through `StructureRewrites.rewriteOne`: the swaps and the first plain station rule (no stamps, no `near`).
 Artifacts' underground campsite is a feature: `datapacks/exile-world/data/artifacts/worldgen/configured_feature/
 campsite.json` gives it stumps, Chipped tables, stone stoves and the clay cauldron. The pack's own builders
-(capitals, landmarks, the Foundry, the Emporium) and Twilight's Lich Tower markers place blocks directly: #BUILDERS.
+(capitals, landmarks, the Foundry, the Emporium) and Twilight's Lich Tower markers place blocks directly: [#2417](https://github.com/cybersicilian/exilecraft/issues/2417).
 Vanilla's mineshafts and strongholds place no work block; its swamp hut does, but it is switched off.
 
 ## What the swaps leave alone

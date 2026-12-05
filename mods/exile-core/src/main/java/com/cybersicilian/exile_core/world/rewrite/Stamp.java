@@ -10,6 +10,7 @@ import java.util.Optional;
 import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -32,11 +33,18 @@ import net.minecraft.world.level.block.state.properties.Property;
  * piece's box or would take a guarded block (a container, a spawner, a door, another station). {@code support} fills
  * the floor under ground-level cells that stand on air with the block under the station. When no turn fits, the rule
  * falls back to its next stamp, then to its single blocks.
+ *
+ * <p>Only a work place takes a stamp ({@link #workPlace}). The template census (#2418, docs/structure-rewrites.md)
+ * found 45% of vanilla stations in structures are decor: runs of the same block used as building material, blocks hung
+ * from walls and ceilings or set on posts, blocks with no open face. Those get the rule's single block. A turn that
+ * would carve more than {@code max_cost} (default 8: two solid blocks) is refused, so a stamp reworks a room, never
+ * tears through a building.
  */
-record Stamp(String name, List<Cell> cells, boolean support) {
+record Stamp(String name, List<Cell> cells, boolean support, int maxCost) {
     record Cell(int dx, int dy, int dz, String block) {}
 
-    private static final int COST_VOID = 1, COST_SOLID = 4;
+    private static final int COST_VOID = 1, COST_SOLID = 4, DEFAULT_MAX_COST = 8;
+    private static final Direction[] SIDES = {Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST};
 
     static Stamp parse(JsonObject json) {
         List<Cell> cells = new ArrayList<>();
@@ -49,7 +57,8 @@ record Stamp(String name, List<Cell> cells, boolean support) {
             cells.add(cell);
         }
         if (!origin) throw new IllegalArgumentException("stamp needs a cell at [0, 0, 0], where the station stood");
-        return new Stamp(GsonHelper.getAsString(json, "name", "stamp"), List.copyOf(cells), GsonHelper.getAsBoolean(json, "support", true));
+        return new Stamp(GsonHelper.getAsString(json, "name", "stamp"), List.copyOf(cells), GsonHelper.getAsBoolean(json, "support", true),
+                GsonHelper.getAsInt(json, "max_cost", DEFAULT_MAX_COST));
     }
 
     /**
@@ -64,12 +73,13 @@ record Stamp(String name, List<Cell> cells, boolean support) {
             states.put(c, s.get());
         }
         BlockPos origin = piece.pos(i);
+        if (!workPlace(piece, origin, piece.world(i))) return false;
         int first = turnsOf(piece.world(i));
         int best = -1, bestCost = Integer.MAX_VALUE;
         for (int k = 0; k < 4; k++) {
             int turns = (first + k) % 4;
             int cost = cost(piece, i, origin, turns, guarded);
-            if (cost >= 0 && cost < bestCost) { best = turns; bestCost = cost; }
+            if (cost >= 0 && cost <= maxCost && cost < bestCost) { best = turns; bestCost = cost; }
         }
         if (best < 0) return false;
         Rotation rot = rotation(best);
@@ -84,6 +94,26 @@ record Stamp(String name, List<Cell> cells, boolean support) {
             }
         }
         return true;
+    }
+
+    /**
+     * Whether the station stands where someone would work at it, by the census's tests: it stands on a floor (not air,
+     * stairs, a wall or a fence), has an open side, and is not one of a run of the same block (building material).
+     * A station at the bottom of its piece stands on terrain and passes.
+     */
+    static boolean workPlace(Piece piece, BlockPos origin, BlockState station) {
+        BlockState under = piece.worldAt(origin.below());
+        if (under != null && (under.isAir() || under.is(BlockTags.STAIRS) || under.is(BlockTags.WALLS)
+                || under.is(BlockTags.FENCES) || under.is(BlockTags.SLABS))) return false;
+        boolean open = false;
+        int same = 0;
+        for (Direction d : SIDES) {
+            BlockState n = piece.worldAt(origin.relative(d));
+            if (n == null) continue;
+            if (n.isAir()) open = true;
+            else if (n.is(station.getBlock())) same++;
+        }
+        return open && same < 2;
     }
 
     /** What a turn would disturb, or -1 when it may not be used. */

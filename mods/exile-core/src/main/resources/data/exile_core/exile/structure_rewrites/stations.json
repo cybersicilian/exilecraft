@@ -520,6 +520,7 @@
       "stamps": [
         {
           "name": "study",
+          "max_cost": 12,
           "cells": [
             {
               "at": [

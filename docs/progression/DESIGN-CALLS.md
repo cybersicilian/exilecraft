@@ -7589,3 +7589,9 @@ spawns (rule 8) and the Experience Lantern was cut. Calls made, defaults applied
    source the exception allows.
    The amethyst + lapis recipe stays until Resonium refining replaces it (#81).
 4. **A good.** The Liquid Resonance bucket joins the `resonance_goods` commodity, so towns buy and sell it.
+
+## Vanilla work blocks out, every multiblock upgraded (2026-12-05, Ian's cards)
+
+Recorded in [design-calls-upgrades.md](design-calls-upgrades.md): cut all 14 vanilla work blocks and move their
+verbs; per-act upgrade grades with Oritech's addons as Act 7 (an exception to rule 2, for upgrades only); every
+multiblock family on Oritech's model; rework a structure rather than shrink a multiblock.
