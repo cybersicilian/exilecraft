@@ -157,8 +157,9 @@ def wanted() -> dict[str, str]:
         for branch in d["branches"]:
             for n in branch["nodes"]:
                 need(f"{s} {n['id']}", f"perk/{s}/{n['id']}")
-    for f in json.loads((DATA / "feats/feats.json").read_text(encoding="utf-8"))["feats"]:
-        need(f"{BOONS} {f['id']}", f"perk/{f['id']}")
+    for name in ("feats", "knacks"):   # knacks fill a level-up's empty slots and sit in the same Feats row
+        for f in json.loads((DATA / f"feats/{name}.json").read_text(encoding="utf-8"))["feats"]:
+            need(f"{BOONS} {f['id']}", f"perk/{f['id']}")
     for f in json.loads((DATA / "characters/flaws.json").read_text(encoding="utf-8"))["flaws"]:
         need(f"flaws {f['id']}", f"flaw/{f['id']}")
     for b in json.loads((DATA / "backgrounds/landfall.json").read_text(encoding="utf-8"))["backgrounds"]:
