@@ -8,24 +8,28 @@ builders are good at towns and rooms and poor at one-off hero shapes: a sea-stac
 forge-hall under an aqueduct. This workflow makes those shapes from a model and turns the model into a block
 **analogue**: the same silhouette and massing, in our palette, with slopes as stairs and ledges as slabs.
 
-ChatGPT does not make meshes. It makes the look (concept and an orthographic view); an image-to-3D model makes the
-mesh; Python makes the blocks. Claude can also build a mesh by hand in Blender from the concept, which is the better
-road for crisp, regular architecture.
+ChatGPT does not make meshes. It makes the look (a concept painting, an elevation, then an architect's sheet of
+front, side and plan); Claude models the building in Blender from those drawings with a kit of parts; Python makes
+the blocks. Ian, 2026-12-04: "use ChatGPT and you start modelling it yourself". Image-to-3D (the Blender MCP's
+`generate_3d`) stays possible for rough masses, but every generator is off in our add-on, and it would bill the
+account set up there.
 
 ## The steps
 
 | # | Step | Tool | Out | Judged by |
 |---|---|---|---|---|
-| 1 | **Concept**: an establishing painting and a clean orthographic or three-quarter view of one building on flat grey | ChatGPT image generation through `codex exec` ([chatgpt-art](handoff/memory/art-pipeline.md); prompts kept beside the images) | `tools/structures/models/<site>/concept.jpg`, `elevation.jpg`, `prompt.txt` | Ian, on the concept |
-| 2 | **Mesh**, one of two roads: (a) image-to-3D from `elevation.jpg` (Blender MCP `generate_3d`: Tripo, Hunyuan3D or Rodin; costs a credit per model); (b) built in Blender by Claude from primitives and the concept (walls, arches, domes, towers as a kit) | Blender 5.2 with MCP for Blender | `model.glb` | a Blender `look` from four sides |
-| 3 | **Blocks**: voxelise at half-block cells, shapes from the cells, materials from the surface colour matched to the site's palette | `tools/structures/mesh_to_blocks.py` | `<piece>.nbt` (a vanilla structure template) and `<piece>.png` (front, side, top) | the preview, then a Jev or vision pass |
+| 1 | **Concept**: an establishing painting, a clean three-quarter view of one building on flat grey, then an orthographic sheet of the same building (front, side, plan, one scale) | ChatGPT image generation through `codex exec` ([chatgpt-art](handoff/memory/art-pipeline.md); prompts kept beside the images) | `tools/structures/models/<site>/concept.jpg`, `elevation.jpg`, `orthographic.jpg`, the prompts | Ian, on the concept |
+| 2 | **Mesh**: Claude builds the building in Blender from the sheet, a script of kit parts (`tools/blender/kit.py`: boxes, gables, lean-tos, columns, drums, domes, apses, cones, discs, arch panels), one unit a block | Blender 5.2 with MCP for Blender | `<piece>.py` (the script, the source of truth) and `<piece>.glb` | a Blender `look` against the sheet |
+| 3 | **Blocks**: cells tested against the solid, shapes from the cells, materials from the surface colour matched to the site's palette | `tools/structures/mesh_to_blocks.py` | `<piece>.nbt` (a vanilla structure template) and `<piece>.png` (front, side, top) | the preview, then the blocks themselves in Blender: `tools/structures/blocks_obj.py` writes the template as an OBJ of cubes, slabs, stairs and posts to import |
 | 4 | **Detail**: doors, windows, stairs inside, floors, lights, furniture, loot; the parts a model never has | the capitals' `BuildingPlanner`/`Furnisher` for rooms, by hand for the rest | the finished template | in game |
 | 5 | **Place**: the template laid per chunk at its site, levelled or embedded, rewritten through `StructureRewrites` like every structure | Exile Wilderness (template sites, [#2262](https://github.com/cybersicilian/exilecraft/issues/2262)) | the site in the world | Ian, in game |
 
-Which road for the mesh: organic and rough masses (a sea-stack, a cavern spur, a ruin, a statue) come out well from
-image-to-3D, which smooths and blobs; regular architecture (colonnades, domes, buttresses) comes out better built
-from a kit in Blender, where every column is straight and the proportions are ours. A site usually mixes both: the
-stack from a generated model, the towers on it from the kit.
+**Modelling for blocks.** Build at the block grid: whole units on faces where you can, walls at least one block
+thick, details that should read at least a block across. Windows, doors and gilt lines are thin **painted** panels on
+the wall in their own materials (`window`, `door`, `trim`), passed to the converter with `--paint`: they turn the
+wall's own blocks to glass or gold instead of jutting out a block. Every part is a closed solid wound one way (the
+kit does both), so overlapping parts simply join. Rough masses (a sea-stack, a cavern spur) are lofts of rings in the
+same kit, or a mesh brought in from elsewhere and converted with `--inside flood`.
 
 ## The converter
 
@@ -35,9 +39,14 @@ stack from a generated model, the towers on it from the kit.
   coloured from the texture at each point; flat ones from their material colour (`mesh_io.py`).
 - **Size**: `--height` in blocks, or `--scale` blocks per mesh unit. Y is up (glTF's frame is the game's: +x east,
   +z south); an OBJ from a Z-up tool takes `--up z`.
-- **Shapes** (`voxel.py`): each block is split into 2x2x2 cells. All eight filled is a full block; the bottom or top
-  four a slab; four plus two on one side a stair whose high step faces that side; a thin upright run a wall post;
-  anything mostly filled a full block. The table is `SHAPES`, and `test_mesh_to_blocks.py` checks it.
+- **Solid** (`voxel.py`): with `--inside parity` (the default, for built models) each block is split into 2x2x2
+  cells, and a cell is filled when at least half its volume is inside the model, found by counting, up each column,
+  the surfaces a ray enters and leaves (non-zero winding, at quarter-block resolution). Faces on block boundaries
+  stay on them, and a 45-degree roof's diagonal blocks come out six cells full: stairs. `--inside flood` floods the
+  outside round the sampled surface instead, for generated meshes full of holes.
+- **Shapes**: all eight cells filled is a full block; the bottom or top four a slab; four plus two on one side a stair
+  whose high step faces that side; a thin upright run a wall post; anything mostly filled a full block. The table is
+  `SHAPES`, and `test_mesh_to_blocks.py` checks it.
 - **Inside**: `--fill solid` fills the inside with the palette's `core`; `shell` keeps walls `--shell` blocks thick
   and leaves the inside empty, written as air with `--carve` so placing the template clears land or water there;
   `surface` keeps only what the mesh's skin passes through.
@@ -49,10 +58,17 @@ stack from a generated model, the towers on it from the kit.
   texture colour.
 - **Out**: a structure template (`nbt_write.py`, DataVersion 3955 for 1.21.1) and a preview sheet. The template
   loads with `/place template` (vanilla) for a look in game.
+- **Judging as blocks**: `python3 -I tools/structures/blocks_obj.py x.nbt --palette <palette> --out x_blocks.obj`
+  writes the template's blocks in their shapes (faces between full blocks dropped), and Blender imports it
+  (`bpy.ops.wm.obj_import`, Z up) for a look from any side. Build that geometry outside Blender: building it
+  face by face inside Blender's Python got Blender killed on a loaded machine.
 
 Tested: `python3 -I tools/structures/test_mesh_to_blocks.py` (the shape table; a tower with a pyramid roof whose four
-slopes come out as stairs facing the peak, its walls as full blocks, its inside carved). Not yet run on a generated
-model: that is the first job of [#2263](https://github.com/cybersicilian/exilecraft/issues/2263).
+slopes come out as stairs facing the peak, its walls as full blocks, its inside carved). First real piece: the
+Basilica of the Lens ([#2263](https://github.com/cybersicilian/exilecraft/issues/2263)): `basilica.py` (158 kit parts)
+to `basilica.glb` to `basilica.nbt`, 84 x 99 x 106 blocks, 29,170 blocks (smooth quartz, polished diorite, gold,
+light blue glass; 2,512 stairs and 4,349 slabs, mostly roofs and the dome) with the inside carved;
+`basilica_blocks.jpg` is the block render. Not yet placed in a game ([#2262](https://github.com/cybersicilian/exilecraft/issues/2262)) or furnished.
 
 ## Rules it keeps
 

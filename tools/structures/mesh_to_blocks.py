@@ -133,6 +133,9 @@ def main() -> int:
     ap.add_argument("--fill", choices=("solid", "shell", "surface"), default="shell")
     ap.add_argument("--shell", type=int, default=1, help="shell wall thickness in blocks")
     ap.add_argument("--carve", action="store_true", help="write the shell's inside as air")
+    ap.add_argument("--inside", choices=("parity", "flood"), default="parity",
+                    help="parity: every part a closed solid (built models); flood: fill round the surface (generated)")
+    ap.add_argument("--paint", nargs="*", default=[], help="material names that colour the blocks they lie on")
     ap.add_argument("--smooth", type=int, default=1, help="majority-vote passes over materials")
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--preview", type=Path)
@@ -141,7 +144,8 @@ def main() -> int:
 
     palette = json.loads(args.palette.read_text())
     fams: list[Family] = palette["families"]
-    grid = voxelize(mesh_io.load(args.mesh, args.up), args.height, args.scale, args.fill, args.shell)
+    grid = voxelize(mesh_io.load(args.mesh, args.up), args.height, args.scale, args.fill, args.shell, args.inside,
+                    frozenset(args.paint))
     fam = families_of(grid, fams, args.smooth)
     blocks = list(states(grid, fam, fams, palette["core"], args.carve))
     nbt_write.write_template(args.out, grid.size, blocks)

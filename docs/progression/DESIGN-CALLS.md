@@ -7489,3 +7489,6 @@ convert those into structural analogues and create that into a workflow?", and t
    stands. **Their overseers serve Kaplan's Core** (by card): Thanok's iron goes down to the Hearth. Its verb is
    *unchain* (#2267).
 5. **Terraced capitals** (default): Grand Aester and Olsyippius's tiers share one new `CityPlanner` layout (#2264).
+6. **Claude models, ChatGPT draws** (Ian, 2026-12-04: "use ChatGPT and you start modelling it yourself"). No
+   image-to-3D: ChatGPT draws the concept, elevation and an architect's sheet; Claude scripts the building in Blender
+   from `tools/blender/kit.py`. The first piece, the Basilica of the Lens, closed #2263.
