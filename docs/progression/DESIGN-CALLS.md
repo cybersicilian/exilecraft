@@ -7453,3 +7453,22 @@ visual". Details in `families/vehicles.md` § "Carts work like Eco's"; check in 
 ## Unwired perks stay in the draft (2026-12-04, Ian's call)
 
 Only 138 of the 1,194 skill perks act yet; the rest are deferred in `exile/perk_status/deferred.json` under #1818-#1821, #1837 and #2233. Asked whether the level-up draft should deal only perks that act until the rest land, Ian said "No, keep offering". The draft keeps dealing every eligible perk; each one's verb lands under its issue. Feats are all wired (38 of 38, `check_traits.py`).
+
+## Structures from models; Olsyippius, Grand Aester, the Mines of Thanok (2026-12-04, Ian's calls)
+
+Ian: "we need to build out more structures and structure diversity. could we do 3d modelling with chatgpt and then
+convert those into structural analogues and create that into a workflow?", and three places to flesh out. Workflow in
+`docs/structures-from-models.md`; places in `docs/places/`.
+
+1. **The workflow** (default): ChatGPT draws the concept and an orthographic view (it makes no meshes); the mesh comes
+   from image-to-3D (Blender MCP `generate_3d`) for rough masses or from a Blender kit for regular architecture;
+   `tools/structures/mesh_to_blocks.py` turns it into a vanilla template with stairs, slabs and walls from half-block
+   cells and materials from a per-site palette. Placing templates in worldgen: #2262; first real model: #2263.
+2. **Olsyippius is a free port** (by card): harbour houses answering to no faction; Companies' realm houses can take
+   a seat. Its verb is *ascend*: the one built road from the sea to the Welkin (#2265).
+3. **The Adherents are the faith of the returning Light, a fifth core faction, and the Vigil hides inside it** (by
+   card). Grand Aester's verb is *absolve*: pardons through the crime system's pardon (#2266).
+4. **Thanok's underclass are Runehands**, the existing species (Ian: "runehand instead of dwarf"), so realms rule 5
+   stands. **Their overseers serve Kaplan's Core** (by card): Thanok's iron goes down to the Hearth. Its verb is
+   *unchain* (#2267).
+5. **Terraced capitals** (default): Grand Aester and Olsyippius's tiers share one new `CityPlanner` layout (#2264).
