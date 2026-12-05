@@ -1147,10 +1147,12 @@ filled map is the survey map (#239). The plan and what's left is #520.
 - **Maps in the hotbar** keep drawing as you walk, as the one in your hand does.
 - **The atlas** (`world/atlas/`): a book of maps, made from a book and an empty map.
   - It fills itself: nothing needs feeding to it (no paper, #2245). Filled maps carried loose go into it by themselves,
-    except those in either hand and locked ones (kept for walls); one can also be dropped on it to bind it at once (#2248).
+    except those in either hand and locked ones (kept for walls). Those show on a Bind strip in the open atlas's
+    top-left corner: click one, or Bind all (`client/AtlasBinding`, `world/atlas/AtlasBind`, #2270).
   - The first one is found on Gepetto, a corpse slumped against the Wake Library's wall west of the door, over the
-    open grave he was dug from, its earth heaped beside it, by a cairn carved "Gepetto, Loyal Father" and in Urun under
-    it, *Gepetto lurshel oda* (`WakeLibrary.gepetto`, `cairn_gepetto` in tools/urun/grove.py). He is
+    open grave he was dug from, its earth heaped beside it, by a cairn whose dressed stone is cut "Gepetto, Loyal Father"
+    and in Urun under it, *Gepetto lurshel oda* (`WakeLibrary.gepetto`, `cairn_gepetto` in tools/urun/grove.py,
+    `carving/CarvedStoneBlock`, #2270). He carries an atlas, spoiled food and a few coins. He is
     `exile_frontier:looted_corpse` (loot `chests/wake_corpse`): each player searches him for their own atlas, as Lootr
     keeps chests (`corpse/LootedCorpseBlockEntity`). Any structure can lay such a corpse with `LootedCorpseBlock.place`.
   - It works anywhere in your inventory, best in its own Curios slot (`atlas`).

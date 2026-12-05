@@ -23,8 +23,9 @@ import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
 /**
  * The atlas: a book of maps that fills itself. Carried (best in its own Curios slot), it draws the map you're on, starts
  * the next one when you walk off the edge, and is the minimap (see {@link AtlasTicker}); nothing needs feeding to it.
- * Filled maps you carry loose go into it by themselves (not those in hand, nor locked ones); one may also be dropped
- * onto it in your inventory to bind it in at once. Used, it opens on all its maps.
+ * Filled maps you carry loose go into it by themselves (not those in hand, nor locked ones); the rest are bound from
+ * the strip on its open pages ({@code client.AtlasBinding}), or by dropping one on it in your inventory. Used, it
+ * opens on all its maps.
  */
 public class AtlasItem extends Item {
     public AtlasItem(Properties properties) {
@@ -59,21 +60,34 @@ public class AtlasItem extends Item {
         if (player.level().isClientSide) {
             return true; // the server binds it in (only it knows where a map lies) and syncs the result
         }
-        AtlasContents was = contents(atlas);
-        AtlasContents now = was;
-        MapId id = other.get(DataComponents.MAP_ID);
-        MapItemSavedData data = id == null ? null : MapItem.getSavedData(id, player.level());
-        if (data != null) {
-            now = was.with(new AtlasContents.Sheet(id.id(), data.centerX, data.centerZ, data.scale,
-                    data.dimension.location().toString()));
-            if (now != was) {
-                other.shrink(1);
-            }
-        }
-        if (now != was) {
-            atlas.set(Atlases.CONTENTS.get(), now);
+        if (bind(atlas, List.of(other), player.level())) {
             player.level().playSound(null, player.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.8f, 1.0f);
         }
+        return true;
+    }
+
+    /**
+     * Binds into the atlas one copy of each of these filled maps it doesn't hold yet, taking it from its stack (the
+     * drop on the atlas, the atlas's own Bind strip, and the carried atlas gathering loose maps all come here). True
+     * if any went in. Server side: only the server knows where a map lies.
+     */
+    public static boolean bind(ItemStack atlas, List<ItemStack> maps, Level level) {
+        AtlasContents was = contents(atlas);
+        AtlasContents now = was;
+        for (ItemStack map : maps) {
+            MapId id = map.get(DataComponents.MAP_ID);
+            MapItemSavedData data = id == null || now.full() ? null : MapItem.getSavedData(id, level);
+            if (data == null || now.has(id.id())) {
+                continue;
+            }
+            now = now.with(new AtlasContents.Sheet(id.id(), data.centerX, data.centerZ, data.scale,
+                    data.dimension.location().toString()));
+            map.shrink(1);
+        }
+        if (now == was) {
+            return false;
+        }
+        atlas.set(Atlases.CONTENTS.get(), now);
         return true;
     }
 

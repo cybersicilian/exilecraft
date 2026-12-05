@@ -81,6 +81,8 @@ public final class AtlasScreen extends Screen {
     private LandmarkList landmarks;
     /** Whether the press now held began on the landmarks, so dragging it doesn't pan the plate. */
     private boolean onList;
+    private AtlasBinding binding;
+    private boolean bound; // the last press bound a map: its release is not a click on the plate
 
     private AtlasScreen(InteractionHand hand, double x, double z) {
         super(Component.translatable("item.exile_wilderness.atlas"));
@@ -113,6 +115,7 @@ public final class AtlasScreen extends Screen {
     @Override
     protected void init() {
         page = new GazetteerPage(font);
+        binding = new AtlasBinding(font);
         landmarks = new LandmarkList(font, at -> {
             cx = at.x() + 0.5;
             cz = at.z() + 0.5;
@@ -214,6 +217,11 @@ public final class AtlasScreen extends Screen {
         AtlasFurniture.rose(g, font, p[2] - 20, p[1] + 22);
         AtlasFurniture.scaleBar(g, font, p, ppb());
         drawCartouche(g, p, atlas, contents, sheets.size());
+        ItemStack loose = ItemStack.EMPTY;
+        if (minecraft != null && minecraft.player != null) {
+            binding.refresh(minecraft.player.getInventory(), contents);
+            loose = binding.draw(g, p, mouseX, mouseY);
+        }
         if (sheets.isEmpty()) {
             centred(g, Component.translatable("screen.exile_wilderness.atlas.empty"), (p[0] + p[2]) / 2, (p[1] + p[3]) / 2 - 4, FADED_INK);
         }
@@ -222,6 +230,9 @@ public final class AtlasScreen extends Screen {
         }
         if (listing()) {
             landmarks.tooltip(g, mouseX, mouseY);
+        }
+        if (!loose.isEmpty()) {
+            g.renderTooltip(font, loose, mouseX, mouseY);
         }
         if (mark != null) {
             g.renderTooltip(font, mark.label(), mouseX, mouseY);
@@ -426,6 +437,10 @@ public final class AtlasScreen extends Screen {
         pressX = mouseX;
         pressY = mouseY;
         onList = listing() && mouseX >= listBox()[0] - 6;
+        bound = button == 0 && binding.clicked(mouseX, mouseY);
+        if (bound) {
+            return true;
+        }
         if (listing() && button == 0 && landmarks.clicked(mouseX, mouseY)) { // off the list, only lets the search go
             return true;
         }
@@ -434,6 +449,10 @@ public final class AtlasScreen extends Screen {
 
     @Override
     public boolean mouseReleased(double mouseX, double mouseY, int button) {
+        if (bound) {
+            bound = false;
+            return true;
+        }
         int[] at = plate();
         if (button == 1 && !onList && minecraft != null && minecraft.level != null && mouseX >= at[0] && mouseX <= at[2] && mouseY >= at[1] && mouseY <= at[3]
                 && MapLayers.order(view(at), Mth.floor(cx + (mouseX - (at[0] + at[2]) / 2.0) / ppb()), Mth.floor(cz + (mouseY - (at[1] + at[3]) / 2.0) / ppb()), hasShiftDown())) {

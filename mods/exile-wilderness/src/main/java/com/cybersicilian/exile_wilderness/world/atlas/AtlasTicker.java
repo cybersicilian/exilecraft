@@ -91,24 +91,16 @@ public final class AtlasTicker {
      */
     private static void gather(ServerPlayer player, ItemStack atlas) {
         net.minecraft.world.entity.player.Inventory inv = player.getInventory();
-        AtlasContents was = AtlasItem.contents(atlas);
-        AtlasContents now = was;
-        for (int i = 0; i < inv.items.size() && !now.full(); i++) {
+        List<ItemStack> loose = new ArrayList<>();
+        for (int i = 0; i < inv.items.size(); i++) {
             ItemStack stack = inv.items.get(i);
-            if (i == inv.selected || !(stack.getItem() instanceof MapItem)) {
-                continue;
-            }
             MapId id = stack.get(DataComponents.MAP_ID);
             MapItemSavedData data = id == null ? null : player.serverLevel().getMapData(id);
-            if (data == null || data.locked || now.has(id.id())) {
-                continue;
+            if (i != inv.selected && stack.getItem() instanceof MapItem && data != null && !data.locked) {
+                loose.add(stack);
             }
-            now = now.with(new AtlasContents.Sheet(id.id(), data.centerX, data.centerZ, data.scale,
-                    data.dimension.location().toString()));
-            stack.shrink(1);
         }
-        if (now != was) {
-            atlas.set(Atlases.CONTENTS.get(), now);
+        if (AtlasItem.bind(atlas, loose, player.level())) {
             player.level().playSound(null, player.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.8f, 1.0f);
         }
     }

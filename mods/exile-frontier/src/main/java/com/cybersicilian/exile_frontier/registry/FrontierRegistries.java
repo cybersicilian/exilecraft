@@ -302,6 +302,12 @@ public final class FrontierRegistries {
                             .isValidSpawn((state, getter, pos, type) -> false)
                             .isRedstoneConductor((state, getter, pos) -> false));
 
+    /** A fieldstone with words cut in its face (a cairn's epitaph). Scenery: unbreakable. */
+    public static final DeferredBlock<com.cybersicilian.exile_frontier.carving.CarvedStoneBlock> CARVED_STONE =
+            BLOCKS.registerBlock("carved_stone", com.cybersicilian.exile_frontier.carving.CarvedStoneBlock::new,
+                    BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(-1.0F, 3600000.0F)
+                            .sound(SoundType.STONE).noLootTable().isValidSpawn((state, getter, pos, type) -> false));
+
     /** The Wake Hall's Specimen Glass: shows and opens your Bestiary. Part of the hall: unbreakable. */
     public static final DeferredBlock<Block> SPECIMEN_GLASS = BLOCKS.registerBlock("specimen_glass",
             com.cybersicilian.exile_frontier.wake.SpecimenGlassBlock::new,
@@ -362,6 +368,9 @@ public final class FrontierRegistries {
     public static final Supplier<BlockEntityType<com.cybersicilian.exile_frontier.corpse.LootedCorpseBlockEntity>> LOOTED_CORPSE_ENTITY =
             BLOCK_ENTITIES.register("looted_corpse", () -> BlockEntityType.Builder.of(
                     com.cybersicilian.exile_frontier.corpse.LootedCorpseBlockEntity::new, LOOTED_CORPSE.get()).build(null));
+    public static final Supplier<BlockEntityType<com.cybersicilian.exile_frontier.carving.CarvedStoneBlockEntity>> CARVED_STONE_ENTITY =
+            BLOCK_ENTITIES.register("carved_stone", () -> BlockEntityType.Builder.of(
+                    com.cybersicilian.exile_frontier.carving.CarvedStoneBlockEntity::new, CARVED_STONE.get()).build(null));
     public static final Supplier<BlockEntityType<CryopodBlockEntity>> CRYOPOD_ENTITY =
             BLOCK_ENTITIES.register("cryopod",
                     () -> BlockEntityType.Builder.of(CryopodBlockEntity::new, CRYOPOD.get()).build(null));

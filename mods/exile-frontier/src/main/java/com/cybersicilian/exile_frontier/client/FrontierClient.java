@@ -65,6 +65,7 @@ public final class FrontierClient {
         event.registerBlockEntityRenderer(FrontierRegistries.WORKS_ENTITY.get(), FoundryWorksClient::renderer);
         event.registerBlockEntityRenderer(FrontierRegistries.BOSS_OMEN_ENTITY.get(), BossOmenRenderer::new);
         event.registerBlockEntityRenderer(FrontierRegistries.LOOTED_CORPSE_ENTITY.get(), CorpseRenderer::new);
+        event.registerBlockEntityRenderer(FrontierRegistries.CARVED_STONE_ENTITY.get(), CarvedStoneRenderer::new);
     }
 
     @SubscribeEvent

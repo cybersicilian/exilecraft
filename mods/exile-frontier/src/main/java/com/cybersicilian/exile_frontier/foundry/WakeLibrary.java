@@ -159,7 +159,8 @@ final class WakeLibrary {
     /**
      * Gepetto (#2248): his corpse sat against the wall west of the door, facing out, over the open grave he was dug from,
      * its earth heaped beside it; and against the wall at his right hand, his cairn, carved "Gepetto, Loyal Father" and
-     * the same in Urun under it ({@code cairn_gepetto} in the Grove's inscriptions, tools/urun/grove.py).
+     * the same in Urun under it, cut into its dressed stone ({@code cairn_gepetto} in the Grove's inscriptions,
+     * tools/urun/grove.py; {@link com.cybersicilian.exile_frontier.carving.CarvedStoneBlock}).
      */
     private void gepetto(int y) {
         int z = SOUTH + 1;
@@ -173,22 +174,16 @@ final class WakeLibrary {
         b.set(-6, y + 1, z + 1, Blocks.DIRT);
         b.set(-6, y + 1, z + 2, Blocks.ROOTED_DIRT);
         b.set(-6, y + 2, z + 2, Blocks.COARSE_DIRT);
-        b.set(-5, y + 1, z, Blocks.MOSSY_COBBLESTONE); // the cairn: fieldstones piled against the wall
-        b.set(-6, y + 1, z, Blocks.COBBLESTONE);
+        b.set(-6, y + 1, z, Blocks.COBBLESTONE); // the cairn: fieldstones piled against the wall round the cut one
         b.set(-6, y + 2, z, Blocks.MOSSY_COBBLESTONE);
         b.set(-5, y + 2, z, Blocks.COBBLESTONE_WALL);
-        b.set(-5, y + 1, z + 1, Blocks.OAK_WALL_SIGN.defaultBlockState()
-                .setValue(net.minecraft.world.level.block.WallSignBlock.FACING, Direction.SOUTH));
-        if (level.getBlockEntity(new BlockPos(-5, y + 1, z + 1))
-                instanceof net.minecraft.world.level.block.entity.SignBlockEntity sign) {
-            net.minecraft.world.level.block.entity.SignText text = sign.getFrontText();
-            net.minecraft.network.chat.Component[] lines = GroveLore.lines("cairn_gepetto");
-            for (int i = 0; i < lines.length; i++) {
-                text = text.setMessage(i, lines[i]);
+        List<net.minecraft.network.chat.Component> words = new java.util.ArrayList<>();
+        for (net.minecraft.network.chat.Component line : GroveLore.lines("cairn_gepetto")) {
+            if (!line.getString().isEmpty()) {
+                words.add(line);
             }
-            sign.setText(text, true);
-            sign.setWaxed(true);
         }
+        com.cybersicilian.exile_frontier.carving.CarvedStoneBlock.place(level, new BlockPos(-5, y + 1, z), Direction.SOUTH, words);
     }
 
     /**
