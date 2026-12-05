@@ -23,8 +23,8 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
- * What a carried atlas does each tick: draws the map you stand on (as a map in hand would), starts a new map on a
- * blank sheet when you walk off every map it has (on vanilla's map grid, so the new one meets the last edge to edge),
+ * What a carried atlas does each tick: draws the map you stand on (as a map in hand would), starts a new map by itself
+ * when you walk off every map it has (on vanilla's map grid, so the new one meets the last edge to edge; no paper),
  * letters its maps with place names, and sends the maps round you to your client for the minimap. Vanilla sends a
  * map's pixels only to players carrying that map loose, so the atlas sends its own: what changed since it last sent.
  */
@@ -54,7 +54,7 @@ public final class AtlasTicker {
         String dim = level.dimension().location().toString();
         AtlasContents c = AtlasItem.contents(atlas);
         AtlasContents.Sheet here = c.at(dim, player.getX(), player.getZ());
-        if (here == null && c.paper() > 0 && player.tickCount % 10 == 0) {
+        if (here == null && !c.full() && player.tickCount % 10 == 0) {
             here = startMap(player, atlas, c);
         }
         if (here != null) {
@@ -111,7 +111,7 @@ public final class AtlasTicker {
         }
     }
 
-    /** A new map from a blank sheet, centred on vanilla's grid cell for this spot at the atlas's scale. */
+    /** A new map, centred on vanilla's grid cell for this spot at the atlas's scale. */
     private static AtlasContents.Sheet startMap(ServerPlayer player, ItemStack atlas, AtlasContents c) {
         ItemStack made = MapItem.create(player.level(), player.getBlockX(), player.getBlockZ(), (byte) c.scale(), true, false);
         MapId id = made.get(DataComponents.MAP_ID);
@@ -121,7 +121,7 @@ public final class AtlasTicker {
         }
         AtlasContents.Sheet sheet = new AtlasContents.Sheet(id.id(), data.centerX, data.centerZ, data.scale,
                 data.dimension.location().toString());
-        atlas.set(Atlases.CONTENTS.get(), c.with(sheet).withPaper(-1));
+        atlas.set(Atlases.CONTENTS.get(), c.with(sheet));
         player.level().playSound(null, player.blockPosition(), SoundEvents.UI_CARTOGRAPHY_TABLE_TAKE_RESULT, SoundSource.PLAYERS, 0.6f, 1.0f);
         return sheet;
     }
