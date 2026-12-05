@@ -72,6 +72,8 @@ public final class ExileWilderness {
         Landmarks.register(modBus);
         com.cybersicilian.exile_wilderness.world.capital.Capitals.register(modBus);
         com.cybersicilian.exile_wilderness.world.capital.CapitalBuildings.init(); // its buildings, for the location tag
+        // Template sites: model-made structure templates placed whole (docs/structures-from-models.md, #2262).
+        com.cybersicilian.exile_wilderness.world.site.TemplateSites.register(modBus);
         // The Core's heart: the Hearth cavern carved by the hollow density function, and Kaplan's Keep in it (#1943).
         com.cybersicilian.exile_wilderness.world.noise.Hollow.register(modBus);
         com.cybersicilian.exile_wilderness.world.keep.KaplansKeep.register(modBus);

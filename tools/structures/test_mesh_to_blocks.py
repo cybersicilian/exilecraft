@@ -79,12 +79,13 @@ class Tower(unittest.TestCase):
             root = templates.read_nbt(out.read_bytes())
             names = [root["palette"][b["state"]]["Name"] for b in root["blocks"]]
             counts = Counter(names)
-            self.assertEqual(root["size"][1], 16)  # 14 tall + margin
+            self.assertEqual(root["size"][1], 14)  # 14 tall, cropped to its blocks
+            self.assertEqual(min(b["pos"][1] for b in root["blocks"]), 0)  # the base is y 0
             self.assertGreater(counts["minecraft:polished_diorite"], 150)  # four walls and a floor
             self.assertGreater(counts["minecraft:waxed_oxidized_cut_copper_stairs"], 10)  # the roof's slopes
             self.assertGreater(counts["minecraft:air"], 100)  # the carved inside
             walls = [b["pos"] for b in root["blocks"] if root["palette"][b["state"]]["Name"].endswith("diorite")]
-            self.assertTrue(all(p[1] <= 11 for p in walls))
+            self.assertTrue(all(p[1] <= 10 for p in walls))
 
 
 if __name__ == "__main__":

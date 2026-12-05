@@ -90,6 +90,17 @@ def states(grid: Grid, fam: np.ndarray, fams: list[Family], core: str, carve: bo
             yield (x, y, z), "minecraft:air", {}
 
 
+def crop(blocks: list) -> tuple[tuple[int, int, int], list]:
+    """The blocks shifted so their bounding box starts at 0, 0, 0, with its size: a template's base is then its
+    lowest block (y 0), which is where a placed site meets the ground."""
+    if not blocks:
+        return (1, 1, 1), []
+    lo = [min(b[0][i] for b in blocks) for i in range(3)]
+    hi = [max(b[0][i] for b in blocks) for i in range(3)]
+    size = tuple(int(h - l + 1) for l, h in zip(lo, hi))
+    return size, [((x - lo[0], y - lo[1], z - lo[2]), name, props) for (x, y, z), name, props in blocks]
+
+
 def preview(grid: Grid, fam: np.ndarray, fams: list[Family], core: str, path: Path, px: int) -> None:
     """Front (from the south), side (from the east) and top views side by side, shaded by depth."""
     colour = np.array([_hex(f["color"]) for f in fams] + [(128, 128, 128)], float)
@@ -126,9 +137,9 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("mesh", type=Path)
     ap.add_argument("--palette", type=Path, required=True)
-    size = ap.add_mutually_exclusive_group(required=True)
-    size.add_argument("--height", type=float, help="the model's height in blocks")
-    size.add_argument("--scale", type=float, help="blocks per mesh unit")
+    sizing = ap.add_mutually_exclusive_group(required=True)
+    sizing.add_argument("--height", type=float, help="the model's height in blocks")
+    sizing.add_argument("--scale", type=float, help="blocks per mesh unit")
     ap.add_argument("--up", choices=("y", "z"), default="y", help="an OBJ's up axis (GLB is always y)")
     ap.add_argument("--fill", choices=("solid", "shell", "surface"), default="shell")
     ap.add_argument("--shell", type=int, default=1, help="shell wall thickness in blocks")
@@ -147,13 +158,13 @@ def main() -> int:
     grid = voxelize(mesh_io.load(args.mesh, args.up), args.height, args.scale, args.fill, args.shell, args.inside,
                     frozenset(args.paint))
     fam = families_of(grid, fams, args.smooth)
-    blocks = list(states(grid, fam, fams, palette["core"], args.carve))
-    nbt_write.write_template(args.out, grid.size, blocks)
+    size, blocks = crop(list(states(grid, fam, fams, palette["core"], args.carve)))
+    nbt_write.write_template(args.out, size, blocks)
     if args.preview:
         preview(grid, fam, fams, palette["core"], args.preview, args.px)
     counts = Counter(name for _, name, _ in blocks)
     shapes = Counter(SHAPES[c].kind for c in grid.codes[grid.codes > 0].tolist())
-    print(json.dumps({"size": grid.size, "blocks": len(blocks), "shapes": dict(shapes),
+    print(json.dumps({"size": size, "blocks": len(blocks), "shapes": dict(shapes),
                       "by_block": dict(counts.most_common())}, indent=1))
     return 0
 

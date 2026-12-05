@@ -56,8 +56,9 @@ same kit, or a mesh brought in from elsewhere and converted with `--inside flood
 - **Palettes** (`tools/structures/palettes/`): one per site, five to eight families, vanilla blocks so the
   structure rewrites and the decor motifs see them as they see any template. Colours are each block's average
   texture colour.
-- **Out**: a structure template (`nbt_write.py`, DataVersion 3955 for 1.21.1) and a preview sheet. The template
-  loads with `/place template` (vanilla) for a look in game.
+- **Out**: a structure template (`nbt_write.py`, DataVersion 3955 for 1.21.1) and a preview sheet. The template is
+  cropped to its blocks, so its base (where it meets the ground) is y 0. It loads with `/place template` (vanilla)
+  for a look in game.
 - **Judging as blocks**: `python3 -I tools/structures/blocks_obj.py x.nbt --palette <palette> --out x_blocks.obj`
   writes the template's blocks in their shapes (faces between full blocks dropped), and Blender imports it
   (`bpy.ops.wm.obj_import`, Z up) for a look from any side. Build that geometry outside Blender: building it
@@ -67,8 +68,34 @@ Tested: `python3 -I tools/structures/test_mesh_to_blocks.py` (the shape table; a
 slopes come out as stairs facing the peak, its walls as full blocks, its inside carved). First real piece: the
 Basilica of the Lens ([#2263](https://github.com/cybersicilian/exilecraft/issues/2263)): `basilica.py` (158 kit parts)
 to `basilica.glb` to `basilica.nbt`, 84 x 99 x 106 blocks, 29,170 blocks (smooth quartz, polished diorite, gold,
-light blue glass; 2,512 stairs and 4,349 slabs, mostly roofs and the dome) with the inside carved;
-`basilica_blocks.jpg` is the block render. Not yet placed in a game ([#2262](https://github.com/cybersicilian/exilecraft/issues/2262)) or furnished.
+light blue glass; 2,512 stairs and 4,349 slabs, mostly roofs and the dome); `basilica_blocks.jpg` is the block
+render. As a site it is converted without `--carve` (80 x 92 x 104 cropped, no air entries) and placed as
+`exile_wilderness:basilica_of_the_lens`; not yet furnished ([#2266](https://github.com/cybersicilian/exilecraft/issues/2266)).
+
+## Placing a template site
+
+Exile Wilderness's `template_site` structure type (`world/site/`, [#2262](https://github.com/cybersicilian/exilecraft/issues/2262))
+places any template whole. Put the `.nbt` in `data/<ns>/structure/sites/<site>.nbt` and a structure beside it:
+
+```json
+{"type": "exile_wilderness:template_site", "template": "exile_wilderness:sites/basilica_of_the_lens",
+ "ground": "surface", "sink": 0, "clear": true, "foundation": {"Name": "minecraft:polished_diorite"},
+ "biomes": "#minecraft:is_overworld", "step": "surface_structures", "spawn_overrides": {}, "terrain_adaptation": "none"}
+```
+
+- **Where**: centred on the start chunk, turned a random quarter about its own centre, its base on the median ground
+  under its footprint (`ground`: `surface`, where water's top counts, or `ocean_floor`), less `sink` blocks.
+- **How**: one piece, which vanilla's template piece lays one chunk at a time (each pass clipped to its chunk), so
+  there are no seams and no chunk holds more than its share. Each pass first clears the plot (the template's box from
+  its base up) in its chunk when `clear` is on, so templates carry no air; then, with a `foundation` block, fills
+  down under every column the base fills, to the ground or 48 blocks.
+- **Limits**: a template may reach 120 blocks from its centre (a start's pieces stay within eight chunks of it). The
+  plot is a box: on steep land it leaves a cut; terraced plots are [#2264](https://github.com/cybersicilian/exilecraft/issues/2264).
+  No structure set yet: a site comes in with `/place structure exile_wilderness:<site>` until its place in the world
+  is decided (Grand Aester [#2266](https://github.com/cybersicilian/exilecraft/issues/2266)).
+- **Tested**: `TemplateSiteGameTest` (batch `template_site`) lays `sites/test_site` (`tools/structures/test_site.py`)
+  across four chunks in every quarter turn and checks it block for block against the template laid whole, the cleared
+  mound, the foundation and the open bay, and a save and load of the piece.
 
 ## Rules it keeps
 
