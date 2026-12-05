@@ -63,3 +63,10 @@ Human (Ian), older:
 - Agents: [#2097](https://github.com/cybersicilian/exilecraft/issues/2097) small: rebake the Slag Regent through the stump and self-collision passes once its drafts land; done when `boss_checks.py --only slag_regent` reports no problems.
 - Human (Ian): [#1897](https://github.com/cybersicilian/exilecraft/issues/1897) small: walk the Grove of Einhar on a new world (all mods built 3 Dec; `SKIP_BUILD=1` install, since the untracked law work's test fails); agents run `EinharsGroveGameTest` in the GameTest slot; done when the issue's boxes are ticked.
 - Human (Ian): [#1890](https://github.com/cybersicilian/exilecraft/issues/1890) small: walk the Foundry from the Wake Hall to the Descent and wake the Keeper, listening; all eight tracks are in. Agents fix what he reports.
+
+## Moved from HANDOFF.md Triage (2026-12-04, hand-off snapshot)
+
+- Agents: [#1811](https://github.com/cybersicilian/exilecraft/issues/1811) small (boots as HANDOFF allows): see the marks (Angler, Builder, reeve, shops) change in a client, and the two-column talk box ([#1810](https://github.com/cybersicilian/exilecraft/issues/1810)); done when both are seen right.
+- Agents (one game slot): [#1943](https://github.com/cybersicilian/exilecraft/issues/1943) small: see the Hearth and Kaplan's Keep in a new world's Core; done when the issue's boxes are ticked.
+- Agents: [#1942](https://github.com/cybersicilian/exilecraft/issues/1942) large: Kaplan after slice 1 (the floor): Hand, Clamp, trespasser, hoist, adds, scenes, parts, the keep placing him; done when every GameTest in docs/bosses/23-kaplan.md passes.
+- Agents (one game slot): [#2067](https://github.com/cybersicilian/exilecraft/issues/2067) medium: see Kaplan in a client (`/summon exile_frontier:kaplan`: the held axe, the leg solve's signs, the phase smokes), then `KaplanParts`; his remaining clips are [#2202](https://github.com/cybersicilian/exilecraft/issues/2202); done when he fights in a client on his own clips.
