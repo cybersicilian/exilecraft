@@ -134,7 +134,7 @@ The eight bespoke scenes:
 | S1 | Eleven Names | the reader | 15 s | A slow push-in on the Archive's open ledger; the page turns to the eleven names, the reader's own last, with its Iteration count. The page then opens in the player's hands (`Cue.read`). | F10 |
 | S2 | The Seal Breaks | everyone at the fight | 20 s | The Dragon's fall shot, then the Seal Shard cracks in close-up; the camera tilts up as the End's sky splits along the seal's mark and the first meteor drops through. | F07 |
 | S3 | The Engine Wakes | everyone in the hangar | 12 s | Dust falls from the hangar roof; lamps come on in a row; the war engine's eye lights. Leads straight into its reveal. | the boss's intro bars |
-| S4 | The Cannon | everyone at the Cannon | 30 s | The four chargers light one at a time, each with its Reach's note; the barrel swings; the beam goes up and the camera rides it into the sky until the Hollow Star fills the frame; white; the Dark Realm. | F08 |
+| S4 | The Cannon | everyone at the Cannon | 30 s | The four chargers light one at a time, each with its Reach's note; the bore lights from the bottom up and the Vigil's dead rise as ash; the beam goes up and the camera rides it into the sky until the Hollow Star fills the frame; white; the Dark Realm. | F08 |
 | S5 | The Sky Fills With Stars | everyone in the Realm | 60 s | The Star's shell breaks; its hoard streams up and out. Cut (by fade) to each player back at their pod in the Wake Hall at night, the roof open; the camera rises through it and the sky fills with stars, one bell at a time. Credits follow. | F05 |
 | S6 | The Twelfth Pod | everyone in the emptied Realm | 20 s | Frost on a pod no one has seen; the Archon's hand on the glass; he stands. He speaks one line (a `Cue.say` bubble). | F09 |
 | S7 | The Archivist | the player, the first time they see him in his cell | 9 s | Over his shoulder, out through the bars at the sleeper; a cut to the nave and a slow push in through the hatch in his door onto his face, his name on the lower bar. He turns to them as it starts and speaks one line as it ends. | the Archive's ground track (none of its own yet) |
@@ -295,8 +295,9 @@ come on in a row, one clunk per lamp on each *b* of the boss's intro; 9 the engi
 reveal, skipping the reveal's inhale.
 
 **S4 The Cannon** (30 s, everyone at the Cannon): 0 the camera faces the chargers; 0-8 the four chargers light one at
-a time, each on a *b*, each with its Reach's bell (F08's four strikes are the same notes); 8-14 the barrel swings, a
-rising hum; 14 the shot, white flash, the Cannon's blast sound, F08 at its peak; 14-26 the camera rides the beam up
+a time, each on a *b*, each with its Reach's bell (F08's four strikes are the same notes); 8-14 the bore lights
+turn by turn from the bottom of the world up, a rising hum, and the Vigil's dead lift off the Kneeling Ring as ash
+(the gun is the polar axis and never moves: [stellar-cannon.md](stellar-cannon.md)); 14 the shot, white flash, the Cannon's blast sound, F08 at its peak; 14-26 the camera rides the beam up
 until the Hollow Star fills the frame; 26-30 white, F08 swallowed by silence; the group arrives in the Dark Realm with
 only D12.
 

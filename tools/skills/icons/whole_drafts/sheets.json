@@ -1,5 +1,5 @@
 {
- "_doc": "The boons', flaws' and origins' whole icons (docs/sprite-style.md): each sheet's draft is <sheet>_raw.png from <sheet>_prompt.txt (ChatGPT image_gen through codex exec), fitted by tools/textures/whole_icons.py into tools/skills/icons/whole/, which skill_icons.py ships in place of the composed picture.",
+ "_doc": "The boons', feats', knacks', flaws' and origins' whole icons (docs/sprite-style.md): each sheet's draft is <sheet>_raw.png from <sheet>_prompt.txt (ChatGPT image_gen through codex exec), fitted by tools/textures/whole_icons.py into tools/skills/icons/whole/, which skill_icons.py ships in place of the composed picture.",
  "boons": {
   "grid": [
    6,
@@ -87,6 +87,34 @@
    "origin/courier",
    "origin/deckhand",
    "origin/stablehand"
+  ]
+ },
+ "feats": {
+  "grid": [
+   5,
+   4
+  ],
+  "cells": [
+   "perk/cats_feet",
+   "perk/wader",
+   "perk/silver_tongue",
+   "perk/quick_draw",
+   "perk/hard_headed",
+   "perk/always_room",
+   "perk/idle_mending",
+   "perk/terrier",
+   "perk/marked",
+   "perk/ward_of_faith",
+   "perk/road_hardened",
+   "perk/stingproof",
+   "perk/ember_soles",
+   "perk/soft_tread",
+   "perk/pincushion",
+   "perk/steady_gaze",
+   "perk/gravewarden",
+   "perk/spider_kin",
+   "perk/unwithering",
+   null
   ]
  }
 }

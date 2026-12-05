@@ -44,7 +44,9 @@ carry the energy.
   fade, so loops can be cut.
 - **Append the group's house tail** (next section) to every Style, word for word.
 - **On Suno v6** (the score's model, rule 6): use Advanced mode. It has no Instrumental switch, so every Style starts
-  `instrumental` and Lyrics holds only the bracketed Shape; Exclude Styles is under More Options. Download WAV.
+  `instrumental` and Lyrics holds only the bracketed Shape; Exclude Styles is under More Options. Download WAV;
+  when its WAV won't prepare, the M4A (Opus, about 140 kbps) will do, noted as the cue sheet's `source`, until a WAV
+  replaces it.
 - Default Shape for an ambient track: `[Intro] [Theme] [Breakdown] [Theme] [Outro]`. For a boss:
   `[Intro: tell] [Phase 1] [Build] [Phase 2] [Break] [Phase 3] [End: hard stop]`. For an ambient bed:
   `[Intro] [Drift] [Drift] [Outro]`.

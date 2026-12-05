@@ -7435,3 +7435,17 @@ The streams branch (fitted reaches, valley sides, stream shores) and `main` (#15
 3. **Two shores, two classes**: `Shores` dresses a stream's banks (bars, islands, grit, plants); `LakeShores` raises a
    rim of land round a lake standing over lower ground. Lakes are painted from `Channel.lakeAt` before the valley
    sides are shaped, so a lake's columns are never cut as a stream's bank.
+
+## Carts like Eco: controls, weighed holds, visible loads (2026-12-04, Ian's call)
+
+Ian: "vehicles like this really should work like eco"; "keep storage balanced like in eco and limited; and have it be
+visual". Details in `families/vehicles.md` § "Carts work like Eco's"; check in a client: #2246.
+
+1. **Use the vehicle, no hidden key.** Use takes hold or lets go (the horse you ride, if you ride one); sneak-use
+   opens a goods cart's hold; a cart someone else draws seats you. Astikor's R stays as a shortcut. Driving from a seat
+   with WASD (Eco's other half) declined: pulling on foot already steers it.
+2. **Slots and weight, in stone blocks.** Barrow 9 / 48, hand cart 18 / 96, supply cart 27 / 256; metal 2, stone 1,
+   wood ½, soft ⅒, items 1/16 (ingots ¼). Guessed from the block's sound, tags override. Defaults applied; tune in
+   `VehicleKind` and `#exile_core:load/*`.
+3. **A load drags**: up to 30% slower at full, 60% for a person pulling the animals' supply cart.
+4. **The load is a pile as big as the weight**, layer by layer from the middle out, heaping over the boards when full.

@@ -12,6 +12,7 @@ missing, and the biomes and tags it would give are then not checked), in the pac
   cancellers. A static tree is a feature with a trunk placer or trunk provider whose blocks are wood, a mod's own tree
   feature type, or a huge fungus, nested in other features too (and, where an id has no JSON, vanilla's tree names).
 - every template pool element that places one (a village's or a camp's decor tree).
+- every CODE_PLACED feature, which a mod's Java places by key (Blooming Nature's oasis palms), still a static tree.
 - our own Java that names vanilla's tree features.
 
 Cancelled means what Dynamic Trees 1.7.2 does: the cancellers whose selector takes the biome are pooled (types,
@@ -51,6 +52,11 @@ EXCEPTIONS = {
     r"incendium:inverted_forest/.*": "warped trees that hang from the ceiling; Dynamic Trees grows up only",
     r"incendium:castle/.*": "potted fungi in the Nether castle's farms and statues, part of the building",
     r"trek:(village/.*|feature/tree/(oak|pine|spruce|swamp_oak))": "only Trek's villages use these, and they are off",
+}
+# Configured features a mod's Java feature places by key, out of every canceller's sight: each must be overridden to a
+# living tree (exile_core:species), so it is checked wherever the mod is in the pack.
+CODE_PLACED = {
+    "bloomingnature:trees/fan_palm/fan_palm": "bloomingnature:oasis_pond plants two to four round its pond",
 }
 
 
@@ -330,6 +336,14 @@ class Pack:
                         yield f"pool {pool}: {json.dumps(e.get('feature'))} ({t})"
 
 
+    def code_trees(self):
+        """One line per CODE_PLACED feature that is still a static tree."""
+        for name, why in sorted(CODE_PLACED.items()):
+            t = self.tree_type(name) if ("worldgen/configured_feature", name) in self.f else None
+            if t:
+                yield f"code {name}: {why} ({t})"
+
+
 def excepted(name):
     return any(re.fullmatch(p, name) for p in EXCEPTIONS)
 
@@ -353,7 +367,7 @@ def main():
     ap.add_argument("--report", action="store_true")
     a = ap.parse_args()
     pack = Pack(*load(a.run))
-    left = [*pack.biome_trees(), *pack.pool_trees(), *java_trees()]
+    left = [*pack.biome_trees(), *pack.pool_trees(), *pack.code_trees(), *java_trees()]
     print("\n".join(left) or "No static trees left.")
     if left:
         print(f"{len(left)} static trees", file=sys.stderr)

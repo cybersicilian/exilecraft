@@ -37,8 +37,9 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
  * the hand cart. Chests refuse placeable blocks (the storage rule), so the barrow is how loose earth, stone and logs
  * move. Its verb is the tip: sneak-use it with its nose at a stockpile and the load is shelved there in one go, blocks
  * onto the piles and items into the chests within two blocks ({@link StockpileService#putNear}); what is left goes into any
- * other container at the nose, and the rest stays. Plain use opens the tray. It is AstikorCarts' drawn vehicle underneath (hitch and let go
- * with the cart key, wood from the planks, the load shown in the tray), turned round: the barrow stands ahead of
+ * other container at the nose, and the rest stays; anywhere else sneak-use opens the tray ({@link CartControls}), which
+ * holds as much as {@link com.cybersicilian.exile_core.vehicle.VehicleKind#WHEELBARROW} allows. It is AstikorCarts' drawn vehicle underneath
+ * (use it to take hold and let go, wood from the planks, the load heaped in the tray), turned round: the barrow stands ahead of
  * whoever pushes it, facing where they face, and is solid only when parked so the pusher never walks into it.
  * Players push it, and so does anything in {@code #exile_core:pushes_wheelbarrows} (townsfolk).
  */
@@ -114,14 +115,7 @@ public final class WheelbarrowEntity extends AbstractCargoCart {
         return isAlive() && getPulling() == null;
     }
 
-    @Override
-    public InteractionResult interact(Player player, InteractionHand hand) {
-        if (!player.isSecondaryUseActive()) return super.interact(player, hand);
-        if (!level().isClientSide()) tip();
-        return InteractionResult.sidedSuccess(level().isClientSide());
-    }
-
-    /** Tips the load out at the nose: onto the stockpile and into its chests, then into any container there. */
+    /** Tips the load out at the nose: onto the stockpile and into its chests, then into any container there; false when nothing went. */
     public boolean tip() {
         Vec3 ahead = Vec3.directionFromRotation(0.0F, getYRot());
         BlockPos nose = BlockPos.containing(position().add(ahead.scale(NOSE)).add(0, 0.4, 0));
@@ -139,7 +133,7 @@ public final class WheelbarrowEntity extends AbstractCargoCart {
                 moved = true;
             }
         }
-        playSound(moved ? SoundEvents.GRAVEL_FALL : SoundEvents.WOOD_HIT, 0.8F, moved ? 0.9F : 1.3F);
+        if (moved) playSound(SoundEvents.GRAVEL_FALL, 0.8F, 0.9F);
         return moved;
     }
 

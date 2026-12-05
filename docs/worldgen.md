@@ -1146,9 +1146,10 @@ filled map is the survey map (#239). The plan and what's left is #520.
   record when settlements are named (#131).
 - **Maps in the hotbar** keep drawing as you walk, as the one in your hand does.
 - **The atlas** (`world/atlas/`): a book of maps, made from a book and an empty map.
-  - Drop filled maps on it to bind them in, and paper or empty maps for blank sheets.
+  - It fills itself: nothing needs feeding to it (no paper, #2245). A filled map made elsewhere can still be dropped on
+    it to bind it in.
   - It works anywhere in your inventory, best in its own Curios slot (`atlas`).
-  - Carried, it draws the map you're on, starts a new map from a blank sheet when you walk off every map it has, and
+  - Carried, it draws the map you're on, starts a new map when you walk off every map it has (up to 512), and
     letters its maps. New maps go on vanilla's map grid at the atlas's scale (256 blocks a map), so each meets the
     last edge to edge.
   - Opened, it lists the peaks, villages, landmarks and landforms its maps letter (`client/LandmarkList`, #1814), so the

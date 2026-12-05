@@ -385,7 +385,7 @@ public final class AtlasScreen extends Screen {
     private void drawCartouche(GuiGraphics g, int[] p, ItemStack atlas, AtlasContents contents, int here) {
         Component name = atlas.getHoverName();
         String region = PlaceSync.current().region();
-        Component held = Component.translatable("screen.exile_wilderness.atlas.held", here, contents.paper());
+        Component held = Component.translatable("screen.exile_wilderness.atlas.held", here, contents.maps().size());
         int w = Math.max(font.width(name) + 16, Math.max(Math.round(font.width(held) * 0.75f), Math.round(font.width(region) * 0.75f)) + 16);
         int h = region.isEmpty() ? 26 : 33;
         int x0 = p[0] + 8;

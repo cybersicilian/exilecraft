@@ -58,6 +58,8 @@ public final class ExileClient {
         com.cybersicilian.exile_core.survey.client.InstrumentRoll.init(modBus);
         com.cybersicilian.exile_core.stamina.client.StaminaClient.init();
         com.cybersicilian.exile_core.inventory.client.InventoryClient.init(modBus);
+        modBus.addListener((net.neoforged.neoforge.client.event.RegisterMenuScreensEvent e) -> e.register(
+                com.cybersicilian.exile_core.vehicle.HoldMenu.TYPE.get(), com.cybersicilian.exile_core.vehicle.client.HoldScreen::new));
         if (net.neoforged.fml.ModList.get().isLoaded("irons_spellbooks")) {
             com.cybersicilian.exile_core.compat.client.IronsSpellbooksCompat.init();
         }

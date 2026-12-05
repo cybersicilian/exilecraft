@@ -14,7 +14,6 @@ import net.minecraft.world.inventory.ClickAction;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.MapItem;
 import net.minecraft.world.level.Level;
@@ -22,9 +21,10 @@ import net.minecraft.world.level.saveddata.maps.MapId;
 import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
 
 /**
- * The atlas: a book of maps. Drop a filled map onto it in your inventory to bind it in; drop paper or blank maps on it
- * for the sheets it starts new maps on. Carried (best in its own Curios slot), it draws the map you're on, starts the
- * next one when you walk off the edge, and is the minimap (see {@link AtlasTicker}). Used, it opens on all its maps.
+ * The atlas: a book of maps that fills itself. Carried (best in its own Curios slot), it draws the map you're on, starts
+ * the next one when you walk off the edge, and is the minimap (see {@link AtlasTicker}); nothing needs feeding to it.
+ * A filled map found or made elsewhere may still be dropped onto it in your inventory to bind it in. Used, it opens
+ * on all its maps.
  */
 public class AtlasItem extends Item {
     public AtlasItem(Properties properties) {
@@ -53,8 +53,7 @@ public class AtlasItem extends Item {
         if (action != ClickAction.PRIMARY || other.isEmpty() || !slot.allowModification(player)) {
             return false;
         }
-        boolean ours = other.is(Items.PAPER) || other.is(Items.MAP) || other.getItem() instanceof MapItem;
-        if (!ours) {
+        if (!(other.getItem() instanceof MapItem)) {
             return false;
         }
         if (player.level().isClientSide) {
@@ -62,20 +61,13 @@ public class AtlasItem extends Item {
         }
         AtlasContents was = contents(atlas);
         AtlasContents now = was;
-        if (other.is(Items.PAPER) || other.is(Items.MAP)) {
-            int room = AtlasContents.MAX_PAPER - was.paper();
-            int take = Math.min(room, other.getCount());
-            now = was.withPaper(take);
-            other.shrink(take);
-        } else if (other.getItem() instanceof MapItem) {
-            MapId id = other.get(DataComponents.MAP_ID);
-            MapItemSavedData data = id == null ? null : MapItem.getSavedData(id, player.level());
-            if (data != null) {
-                now = was.with(new AtlasContents.Sheet(id.id(), data.centerX, data.centerZ, data.scale,
-                        data.dimension.location().toString()));
-                if (now != was) {
-                    other.shrink(1);
-                }
+        MapId id = other.get(DataComponents.MAP_ID);
+        MapItemSavedData data = id == null ? null : MapItem.getSavedData(id, player.level());
+        if (data != null) {
+            now = was.with(new AtlasContents.Sheet(id.id(), data.centerX, data.centerZ, data.scale,
+                    data.dimension.location().toString()));
+            if (now != was) {
+                other.shrink(1);
             }
         }
         if (now != was) {
@@ -88,7 +80,7 @@ public class AtlasItem extends Item {
     @Override
     public void appendHoverText(ItemStack atlas, TooltipContext context, List<Component> lines, TooltipFlag flag) {
         AtlasContents c = contents(atlas);
-        lines.add(Component.translatable("item.exile_wilderness.atlas.contents", c.maps().size(), c.paper())
+        lines.add(Component.translatable("item.exile_wilderness.atlas.contents", c.maps().size())
                 .withStyle(ChatFormatting.GRAY));
     }
 }

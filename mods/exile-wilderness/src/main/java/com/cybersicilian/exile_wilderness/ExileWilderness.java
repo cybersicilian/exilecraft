@@ -75,6 +75,8 @@ public final class ExileWilderness {
         // The Core's heart: the Hearth cavern carved by the hollow density function, and Kaplan's Keep in it (#1943).
         com.cybersicilian.exile_wilderness.world.noise.Hollow.register(modBus);
         com.cybersicilian.exile_wilderness.world.keep.KaplansKeep.register(modBus);
+        // The Stellar Cannon's muzzle at the south pole and the Vigil round it (docs/stellar-cannon.md, #1576).
+        com.cybersicilian.exile_wilderness.world.cannon.StellarCannon.register(modBus);
         // Floating islands: minor ones in the overworld's sky, major ones in the Welkin (docs/welkin.md).
         com.cybersicilian.exile_wilderness.world.island.SkyIslands.register(modBus);
         com.cybersicilian.exile_wilderness.world.globe.Globes.register(modBus); // placing on the ball: globe_density, globe_spread, the ground metric (#1617)
