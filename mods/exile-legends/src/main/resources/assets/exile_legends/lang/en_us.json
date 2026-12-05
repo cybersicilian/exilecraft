@@ -1,6 +1,7 @@
 {
   "world_prep.exile_legends.ages": "The ages before the Wake",
   "exile_legends.ages.lands": "Reading the lands",
+  "exile_legends.ages.lands_found": "Finding the regions: %s of %s places",
   "exile_legends.ages.lands_read": "Reading the lands: %s of %s regions",
   "exile_legends.ages.year": "Year %s of %s",
   "exile_legends.ages.unreachable": "The simulation is out of reach; waiting for it",

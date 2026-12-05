@@ -51,16 +51,29 @@ public final class RealmLands {
         ball = Ball.of(geo.regions().cells());
     }
 
-    /** Hears how far a survey has read: regions read, of how many. Called on the pool's threads, in any order. */
-    @FunctionalInterface
+    /**
+     * Hears how far a survey has gone: first the sweep (places whose region is found, Geography.regionsWithin), then
+     * the lands (regions read). Called on the pool's threads, in any order.
+     */
     public interface Progress {
+        Progress NONE = new Progress() {
+            @Override
+            public void found(int done, int total) {
+            }
+
+            @Override
+            public void read(int done, int total) {
+            }
+        };
+
+        void found(int done, int total);
+
         void read(int done, int total);
     }
 
     /** The lands within {@code radius} blocks of the map's middle, on the calling thread alone. */
     public static LandSurvey survey(Geography geo, int radius) {
-        return survey(geo, radius, Runnable::run, (done, total) -> {
-        });
+        return survey(geo, radius, Runnable::run, Progress.NONE);
     }
 
     /**
@@ -72,7 +85,7 @@ public final class RealmLands {
     }
 
     private LandSurvey read(int radius, Executor pool, Progress progress) {
-        List<Region> land = geo.regionsWithin(0, 0, radius, pool).stream()
+        List<Region> land = geo.regionsWithin(0, 0, radius, pool, progress::found).stream()
                 .filter(r -> !r.kind().water() && !r.key().equals(Regions.BOUNDARY_SEAS)).toList();
         Map<Region.Key, Integer> fed = new ConcurrentHashMap<>();
         AtomicInteger done = new AtomicInteger();

@@ -29,13 +29,24 @@ class RealmLandsThreadsTest {
         LandSurvey one = RealmLands.survey(first, REACH);
         long t1 = System.nanoTime();
         ExecutorService pool = Executors.newFixedThreadPool(THREADS);
+        AtomicLong found = new AtomicLong();
         AtomicLong heard = new AtomicLong();
+        AtomicLong foundFirst = new AtomicLong(-1);
         Set<Thread> readers = ConcurrentHashMap.newKeySet();
         LandSurvey many;
         try {
-            many = RealmLands.survey(second, REACH, pool, (done, total) -> {
-                readers.add(Thread.currentThread());
-                heard.accumulateAndGet((long) total << 32 | done, Math::max);
+            many = RealmLands.survey(second, REACH, pool, new RealmLands.Progress() {
+                @Override
+                public void found(int done, int total) {
+                    found.accumulateAndGet((long) total << 32 | done, Math::max);
+                }
+
+                @Override
+                public void read(int done, int total) {
+                    foundFirst.compareAndSet(-1, found.get());
+                    readers.add(Thread.currentThread());
+                    heard.accumulateAndGet((long) total << 32 | done, Math::max);
+                }
             });
         } finally {
             pool.shutdown();
@@ -50,6 +61,8 @@ class RealmLandsThreadsTest {
         }
         assertEquals(one, many, "the whole survey");
         assertEquals(heard.get() >>> 32, heard.get() & 0xFFFFFFFFL, "the progress heard reaches every region read");
+        assertTrue(found.get() >>> 32 > 0, "the sweep reports its places");
+        assertEquals(found.get() >>> 32, foundFirst.get() & 0xFFFFFFFFL, "the sweep is whole before the first region is read");
         assertTrue(readers.size() > 1, "regions read on more than one thread: " + readers.size());
     }
 }

@@ -7,6 +7,7 @@ import com.cybersicilian.exile.rules.realm.world.LandSurvey;
 import com.cybersicilian.exile.rules.sim.Prehistory;
 import com.cybersicilian.exile.rules.sim.SimService;
 import com.cybersicilian.exile_core.api.ExileServices;
+import com.cybersicilian.exile_core.api.LandSurveyor;
 import com.cybersicilian.exile_core.naming.PeopleNames;
 import com.cybersicilian.exile_core.sim.SimSetup;
 import com.cybersicilian.exile_core.world.prep.WorldPrep;
@@ -58,22 +59,24 @@ final class RealmHistory {
 
     private static void make(MinecraftServer server, RealmData data) {
         Optional<Prehistory.Ages> ages = RealmPeoples.INSTANCE.ages();
-        AtomicLong lands = new AtomicLong();   // regions read, and of how many in the high half: the most heard so far
-        Optional<CompletableFuture<LandSurvey>> read = ExileServices.lands().survey(server,
-                (done, total) -> lands.accumulateAndGet((long) total << 32 | done, Math::max));
+        AtomicLong lands = new AtomicLong();   // the most heard so far: SurveyBar.pack
+        Optional<CompletableFuture<LandSurvey>> read = ExileServices.lands().survey(server, new LandSurveyor.Progress() {
+            @Override
+            public void found(int done, int total) {
+                lands.accumulateAndGet(SurveyBar.pack(0, done, total), Math::max);
+            }
+
+            @Override
+            public void read(int done, int total) {
+                lands.accumulateAndGet(SurveyBar.pack(1, done, total), Math::max);
+            }
+        });
         if (ages.isEmpty() || RealmPeoples.INSTANCE.peoples().isEmpty() || read.isEmpty()) {
             ExileLegends.LOG.warn("No history for this world: {}", read.isEmpty() ? "its map has no named regions" : "no peoples or ages in the data");
             return;
         }
         STAGE.detail(Component.translatableWithFallback("exile_legends.ages.lands", "Reading the lands"));
-        if (!await(server, read.get()::isDone, () -> {
-            long l = lands.get();
-            if (l != 0) {
-                STAGE.progress((int) l, l >>> 32);
-                STAGE.detail(Component.translatableWithFallback("exile_legends.ages.lands_read", "Reading the lands: %s of %s regions",
-                        (int) l, l >>> 32));
-            }
-        })) return;
+        if (!await(server, read.get()::isDone, () -> SurveyBar.show(STAGE, lands.get()))) return;
         LandSurvey survey = read.get().join();
         SimService.Spec spec = Prehistory.spec(server.overworld().getSeed(), survey, RealmPeoples.INSTANCE.peoples(),
                 PeopleNames.peoples(), ages.get());

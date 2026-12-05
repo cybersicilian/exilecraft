@@ -14,6 +14,7 @@ import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Executor;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Supplier;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -423,14 +424,22 @@ public final class Geography {
 
     /** Every region with land within radius of (cx, cz), nearest first: for the places command and tours. */
     public List<Region> regionsWithin(int cx, int cz, int radius) {
-        return regionsWithin(cx, cz, radius, Runnable::run);
+        return regionsWithin(cx, cz, radius, Runnable::run, (done, total) -> {
+        });
+    }
+
+    /** Hears a count of work done, of how many (called on the pool's threads, in any order). */
+    @FunctionalInterface
+    public interface Tally {
+        void at(int done, int total);
     }
 
     /**
      * As above, the sweep's region keys found on the pool's threads (a key is pure: Regions.keyAt, the dear part) and
      * the regions built on this one in the sweep's order, so their names are claimed as they would be without a pool.
+     * found hears the sweep's places whose key is found, of how many.
      */
-    public List<Region> regionsWithin(int cx, int cz, int radius, Executor pool) {
+    public List<Region> regionsWithin(int cx, int cz, int radius, Executor pool, Tally found) {
         List<int[]> sweep = new ArrayList<>();
         int step = Math.max(32, regions.size() / 6);
         for (int r = 0; r <= radius; r += step) {
@@ -441,7 +450,9 @@ public final class Geography {
             }
         }
         Region.Key[] keys = new Region.Key[sweep.size()];
-        int batch = 64;
+        int batch = 16;
+        AtomicInteger done = new AtomicInteger();
+        found.at(0, keys.length);
         List<CompletableFuture<Void>> work = new ArrayList<>();
         for (int from = 0; from < keys.length; from += batch) {
             int lo = from;
@@ -449,6 +460,7 @@ public final class Geography {
                 for (int i = lo; i < Math.min(keys.length, lo + batch); i++) {
                     keys[i] = regions.keyAt(sweep.get(i)[0], sweep.get(i)[1]);
                 }
+                found.at(done.addAndGet(Math.min(keys.length, lo + batch) - lo), keys.length);
             }, pool));
         }
         CompletableFuture.allOf(work.toArray(CompletableFuture[]::new)).join();

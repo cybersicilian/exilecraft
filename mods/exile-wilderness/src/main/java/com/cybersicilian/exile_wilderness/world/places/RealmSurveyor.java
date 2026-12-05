@@ -33,7 +33,17 @@ final class RealmSurveyor implements LandSurveyor {
             ExecutorService pool = Executors.newFixedThreadPool(Math.max(1, Runtime.getRuntime().availableProcessors() - 2),
                     Thread.ofPlatform().daemon().priority(Thread.MIN_PRIORITY).name("Exile-Lands-", 1).factory());
             try {
-                return RealmLands.survey(geo, radius, pool, progress::read);
+                return RealmLands.survey(geo, radius, pool, new RealmLands.Progress() {
+                    @Override
+                    public void found(int done, int total) {
+                        progress.found(done, total);
+                    }
+
+                    @Override
+                    public void read(int done, int total) {
+                        progress.read(done, total);
+                    }
+                });
             } finally {
                 pool.shutdown();
             }

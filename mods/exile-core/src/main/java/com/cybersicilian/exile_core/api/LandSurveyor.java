@@ -9,12 +9,25 @@ import net.minecraft.server.level.ServerLevel;
 
 /** Reads the world's map as the lands its history runs on (#1421). Exile Wilderness installs its regions. */
 public interface LandSurveyor {
-    /** Hears how far a survey has read: regions read, of how many. Called on the survey's own threads, in any order. */
-    @FunctionalInterface
+    /**
+     * Hears how far a survey has gone, in two parts: first the map's sweep (places whose region is found), then the lands
+     * (regions read). Called on the survey's own threads, in any order: keep the most heard.
+     */
     interface Progress {
-        Progress NONE = (done, total) -> {
+        Progress NONE = new Progress() {
+            @Override
+            public void found(int done, int total) {
+            }
+
+            @Override
+            public void read(int done, int total) {
+            }
         };
 
+        /** The sweep: places whose region is found, of how many. */
+        void found(int done, int total);
+
+        /** The lands: regions read, of how many. */
         void read(int done, int total);
     }
 
