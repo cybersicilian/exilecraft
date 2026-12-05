@@ -6,6 +6,7 @@ import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
 import com.cybersicilian.exile_frontier.boss.parts.BossPartEntity;
 import com.cybersicilian.exile_frontier.boss.parts.BossParts;
+import com.cybersicilian.exile_frontier.boss.parts.Kneel;
 import com.cybersicilian.exile_frontier.boss.parts.Limbs;
 import com.cybersicilian.exile_frontier.boss.parts.PartedBoss;
 import com.cybersicilian.exile_frontier.boss.parts.WorldClockController;
@@ -122,9 +123,11 @@ public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
     public static final byte WHIRL_CUE = 78;
     public static final byte SLOP_CUE = 79;
     public static final byte VAULT_CUE = 80;
+    /** On its knees, tongs and torch arm hammered into the floor before it ({@link Kneel}, #2093). */
+    public static final byte KNEEL_CUE = 81;
     /** Each cue's clip ({@code animation.foundry_keeper.<clip>}), by cue id less {@link #CLAP_CUE}. */
     private static final String[] CLIPS = {"tong_clap", "pour", "cast_throw", "quenched", "blowout", "stamp", "summon",
-            "flame_arm", "whirligig", KeeperSlop.CLIP, KeeperVault.CLIP};
+            "flame_arm", "whirligig", KeeperSlop.CLIP, KeeperVault.CLIP, Kneel.STRIKE};
     /** Ticks its phase turn holds it: the stamp clip's 1.5 s. */
     private static final int PHASE_REEL = 30;
     /** The summon clip's length in ticks (16 beats of B06 at 140 bpm); a shorter reveal plays the stamp. */
@@ -167,23 +170,32 @@ public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
      * tongs, which break away and end the cast throws, since that hand dips and throws them; the right forearm, the
      * Mould Torch's arm, which breaks off at the elbow and takes the torch and the Whirligigs with it.
      */
+    /** Each shin's health, as a share of its own, and how much slower each lost one leaves it. */
+    private static final float LEG_SHARE = 0.06F, LEG_SLOW = 0.4F;
     private static final BossParts.Spec PARTS = new BossParts.Spec(
             ResourceLocation.fromNamespaceAndPath(ExileFrontier.MOD_ID, "foundry_keeper"), 1.0F,
             List.of(BossParts.Hitbox.of("mask", "head"), BossParts.Hitbox.of("crucible", "cradle"),
-                    BossParts.Hitbox.of("left_tongs"), BossParts.Hitbox.of("right_forearm")),
+                    BossParts.Hitbox.of("left_tongs"), BossParts.Hitbox.of("right_forearm"),
+                    BossParts.Hitbox.of("left_shin"), BossParts.Hitbox.of("right_shin")),
             List.of(BossParts.Zone.weak("head", 1.25F),
                     BossParts.Zone.breaks("cradle", 0.7F, 0.06F, 1.5F).chips(Blocks.CUT_COPPER.defaultBlockState()),
                     BossParts.Zone.breaks("left_tongs", 1.0F, 0.05F, 0.0F),
-                    BossParts.Zone.breaks("right_forearm", 1.0F, 0.07F, 0.0F)),
+                    BossParts.Zone.breaks("right_forearm", 1.0F, 0.07F, 0.0F),
+                    BossParts.Zone.breaks("left_shin", 0.9F, LEG_SHARE, 0.0F),
+                    BossParts.Zone.breaks("right_shin", 0.9F, LEG_SHARE, 0.0F)),
             Blocks.ANVIL.defaultBlockState(), SoundEvents.IRON_GOLEM_DAMAGE, SoundEvents.ANVIL_DESTROY);
     /**
      * What its limbs make (Limbs): the left tongs dip and throw the casts; the right forearm burns the Mould Torch and
-     * whips up the Whirligigs; the clap and the vault need one tong-arm left to swing or to plant.
+     * whips up the Whirligigs; the clap and the vault need one tong-arm left to swing or to plant. A shin broken at the
+     * knee brings it to its knees (Kneel, #2093): it can't vault, and its opener in reach is the kneel strike.
      */
     static final Limbs LIMBS = Limbs.declare(PARTS.model(), Limbs.builder()
             .held("left_tongs", "cast_throw", "tong_clap", KeeperVault.CLIP)
             .arm("right_forearm", "flame_arm", "whirligig", "tong_clap", KeeperVault.CLIP)
+            .kneels(LEG_SLOW, "left_shin", "right_shin", KeeperVault.CLIP)
             .build());
+    /** Its blow from its knees: tongs and torch arm hammered into the floor before it. */
+    private static final Kneel.Strike KNEEL_STRIKE = new Kneel.Strike(2.2, 2.0, 0.8F);
 
     @Override
     protected BossParts.Spec partSpec() {
@@ -291,7 +303,25 @@ public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
      */
     @Override
     public boolean doHurtTarget(Entity target) {
-        return target instanceof LivingEntity living && !ranged.burning() && pourLine.isEmpty() && combos.open(living);
+        if (!(target instanceof LivingEntity living) || ranged.burning() || !pourLine.isEmpty()) return false;
+        return Kneel.kneeling(this) && KNEEL_STRIKE.reaches(this, living) ? kneelStrike(living) : combos.open(living);
+    }
+
+    /**
+     * On its knees (Kneel, #2093), its opener: both arms up, then hammered into the floor before it {@link Kneel#TELL}
+     * ticks later through the ring marked there. False when it can't swing or the director has no room for the tell.
+     */
+    private boolean kneelStrike(LivingEntity target) {
+        if (!(level() instanceof ServerLevel level) || heat.stands() || windingUp() || combos.running()
+                || !director.admit(target.getUUID(), level.getGameTime(), Kneel.TELL)) {
+            return false;
+        }
+        Kneel.face(this, target);
+        Vec3 at = KNEEL_STRIKE.at(this);
+        cue(KNEEL_CUE);
+        windup(Kneel.TELL, new GroundMark(at, KNEEL_STRIKE.radius(), FX.get("mark")),
+                () -> Kneel.lands(this, KNEEL_STRIKE, at, FX.get("soot")));
+        return true;
     }
 
     /**
@@ -366,7 +396,7 @@ public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
 
     @Override
     public void handleEntityEvent(byte id) {
-        if (id >= CLAP_CUE && id <= VAULT_CUE) {
+        if (id >= CLAP_CUE && id <= KNEEL_CUE) {
             triggerAnim("action", CLIPS[id - CLAP_CUE]);
             return;
         }
@@ -447,6 +477,8 @@ public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
         }
         action.triggerableAnim("death", RawAnimation.begin().thenPlayAndHold("animation.foundry_keeper.death"));
         controllers.add(BossFx.on(action)); // smoke, slopped iron and foley: boss_drafts/foundry_keeper.effects.json
+        // Last, so its legs win: on its knees once a shin is lost, whatever it does above them (Kneel, #2093).
+        controllers.add(Kneel.controller(this, "foundry_keeper"));
     }
 
     @Override

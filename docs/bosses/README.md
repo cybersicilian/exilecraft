@@ -297,8 +297,8 @@ can read, and still Minecraftesque (box models, pixel art from palette ramps, tw
    zone or sits under one. As it bakes, `bosses.py` gives each limb zone a `<zone>_stump` (`geo_stumps.py`): the root
    end of the limb's own cubes, two fifths out, with a torn, stepped face. It sits beside the limb, under its parent,
    so it stays when the limb hides, and it takes the limb's look, chipped where plated. What a loss costs is data
-   beside the spec: `Limbs.declare(model, Limbs.builder().legs(slow, ...).arm(zone, moves...).held(zone,
-   moves...).tail(zone, slow, moves...))`. When a limb breaks (`PartHooks`, before the boss's own `onPartBroken`):
+   beside the spec: `Limbs.declare(model, Limbs.builder().legs(slow, ...).kneels(slow, left, right,
+   standing...).arm(zone, moves...).held(zone, moves...).tail(zone, slow, moves...))`. When a limb breaks (`PartHooks`, before the boss's own `onPartBroken`):
    - the boss reels (`FrontierBoss.reel`): 24 ticks, or 12 for a dropped tool. It holds its ground and facing and
      starts nothing; a blow already winding still lands.
    - a leg or tail slows it. The slows add up, to at most 70%.
@@ -306,6 +306,13 @@ can read, and still Minecraftesque (box models, pixel art from palette ramps, tw
      (`BossGeoRenderer`).
    - a move is gone once every limb that makes it is lost. The boss asks `LIMBS.can(parts(), "tong_clap")` before it
      starts the move.
+   - a biped (`kneels`) that loses either shin goes down on its knees (Ian, 2026-12-04, #2093; `boss/parts/Kneel`). Its
+     `kneel` loop, or `drag` while it moves, plays on a controller of its own after the moves (`Kneel.controller`) and
+     keys only the legs and the root's height, so every move it still makes comes from the ground; the server poses its
+     hitboxes the same way. The moves only a standing body makes (its `standing` list: a leap, a vault, a pirouette)
+     are gone, and its close blow is the `kneel_strike`: arms up, then down into the floor before its knees 20 ticks
+     after the cue (`Kneel.TELL`), through a ring marked there. `tools/textures/kneel.py` writes the three clips for
+     each biped (`BIPEDS`) and keeps every spring, hang and steadied bone out of the two loops.
 
    What breaks today:
    - The Keeper's torch arm breaks at the elbow. Its flame arm, whirligig and tong clap end, and the torch goes out.
@@ -314,9 +321,14 @@ can read, and still Minecraftesque (box models, pixel art from palette ramps, tw
      do the same.
    - The Regent's maul ends the pummel and its ladle ends the fling. With the maul gone, its slam lands short and
      weaker, from the haft.
-   - Vohr's blade leaves her the haft's reach, and losing her spike ends Pierce.
-
-   A biped's legs don't break yet (#2093), and neither do Vohr's left arm and claws (#2095).
+   - Vohr's blade leaves her the haft's reach; losing her spike, or the left forearm that throws it (#2095), ends
+     Pierce.
+   - The Keeper's, the Regent's and Vohr's shins break at the knee and bring them to their knees (#2093). The Keeper
+     can't vault; the Regent can't leap, and its fists, not a stamp, start its waves; Vohr loses her long step,
+     pirouette, fouettés, arabesque and Turning, and chops from her knees every other turn.
+   - The bosses still in drafts have their limbs as zones with stumps (#2094): the Mossback's six legs and whistle
+     stacks, the Cannon Walker's and the Concord's shins, the Abbot's and the Concord's forearms, the Iron Harrier's
+     talons and tail. Their losses are declared when their fights are built.
 10. **No part passes through another** (Ian, 2026-12-03: "don't collide into themselves in animations").
     `bosses.py` runs `geo_unclip.py` on every clip it bakes:
     - It poses the model each frame as GeckoLib does, every cube an oriented box, and measures by separating axes how

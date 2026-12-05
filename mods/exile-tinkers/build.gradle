@@ -161,6 +161,8 @@ dependencies {
     compileOnly project(':exile-commons')
     localRuntime project(':exile-commons')
     localRuntime project(':exile-core')
+    // And Monster Expansion (boss/parts, #890).
+    localRuntime project(':monster-expansion')
     // -PwithTide (dev only): the Tide fork's jar (build mods/tide first, FORK.md) and Cloth Config 15.0.140 (Modrinth
     // izKINKFg, as pack/mods pins), for TideRodGameTest (#349). Tide is its own Gradle build, outside the root build.
     if (project.hasProperty('withTide')) {

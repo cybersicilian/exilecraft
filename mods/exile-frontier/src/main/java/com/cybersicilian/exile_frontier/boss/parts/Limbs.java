@@ -3,6 +3,7 @@ package com.cybersicilian.exile_frontier.boss.parts;
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.boss.FrontierBoss;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -25,13 +26,16 @@ import org.jetbrains.annotations.Nullable;
  *   leans toward the side it lost legs on, {@link #LEAN} degrees a leg up to {@link #MOST_LEAN};</li>
  *   <li>a move is gone once every limb that makes it is lost ({@link #can}): one arm's swing ends with that arm, a slam
  *   either arm can make ends only with both. The boss asks before it starts one.</li>
+ *   <li>a biped ({@link Builder#kneels}) that loses either leg goes down on its knees ({@link #kneeling}, Ian,
+ *   2026-12-04, #2093): it drags itself, its moves play from the ground ({@link Kneel}), and the moves only a standing
+ *   body makes (a stamp, a leap, a pirouette) are gone.</li>
  * </ul>
  * A boss declares its losses beside its spec, by model ({@link #declare}), and every parted mob finds them by its
  * spec's model ({@link Parted#limbs}), so no boss needs code of its own for any of this. {@code boss_checks.py} fails a
  * boss whose limb zone has no loss declared.
  */
-public record Limbs(List<Loss> losses) {
-    public static final Limbs NONE = new Limbs(List.of());
+public record Limbs(List<Loss> losses, boolean kneels, Set<String> standing) {
+    public static final Limbs NONE = new Limbs(List.of(), false, Set.of());
     /** The most of its speed a mob's lost limbs may take. */
     public static final float MOST_SLOW = 0.7F;
     /** Ticks a mob reels when a limb comes off; a held tool reels it half as long. */
@@ -48,6 +52,7 @@ public record Limbs(List<Loss> losses) {
 
     public Limbs {
         losses = List.copyOf(losses);
+        standing = Set.copyOf(standing);
     }
 
     /** Declares the losses of the mob whose spec draws {@code model}; returns them. */
@@ -73,8 +78,17 @@ public record Limbs(List<Loss> losses) {
         return null;
     }
 
-    /** Whether {@code move} can still be made: true unless every limb that makes it is lost. */
+    /** Whether a biped is on its knees: it {@link Builder#kneels kneels} and has lost a leg. */
+    public boolean kneeling(BossParts parts) {
+        return kneels && lost(parts, Kind.LEG) > 0;
+    }
+
+    /**
+     * Whether {@code move} can still be made: true unless every limb that makes it is lost, or it is a move only a
+     * standing body makes and the mob is on its knees.
+     */
     public boolean can(BossParts parts, String move) {
+        if (standing.contains(move) && kneeling(parts)) return false;
         boolean made = false;
         for (Loss loss : losses) {
             if (!loss.moves().contains(move)) continue;
@@ -133,10 +147,23 @@ public record Limbs(List<Loss> losses) {
     /** Builds a mob's losses, a limb at a time. */
     public static final class Builder {
         private final List<Loss> losses = new ArrayList<>();
+        private final Set<String> standing = new HashSet<>();
+        private boolean kneels;
 
         /** Legs, each slowing the mob by {@code slow} once lost; it leans toward the side it lost them on. */
         public Builder legs(float slow, String... zones) {
             for (String zone : zones) losses.add(new Loss(zone, Kind.LEG, slow, REEL, Set.of()));
+            return this;
+        }
+
+        /**
+         * A biped's two legs ({@code left}, {@code right}, each a shin that breaks at the knee): losing either slows it by
+         * {@code slow} and brings it to its knees ({@link Kneel}), where the {@code standing} moves are gone.
+         */
+        public Builder kneels(float slow, String left, String right, String... standing) {
+            legs(slow, left, right);
+            kneels = true;
+            this.standing.addAll(List.of(standing));
             return this;
         }
 
@@ -159,7 +186,7 @@ public record Limbs(List<Loss> losses) {
         }
 
         public Limbs build() {
-            return new Limbs(losses);
+            return new Limbs(losses, kneels, standing);
         }
     }
 }

@@ -39,6 +39,7 @@ sys.path.insert(0, os.path.join(HERE, ".."))
 sys.path.insert(0, HERE)
 from geo_build import cube, ring, rod  # noqa: E402
 from vohr_ym_terat_clips import clips  # noqa: E402
+from kneel import apply as kneeling  # noqa: E402
 
 SIDES = {"left": 1, "right": -1}
 MODEL = "vohr_ym_terat"
@@ -282,10 +283,11 @@ def choreo() -> dict:
     # Her head holds its own facing while her body moves under it (the clips' gaze keys are in the model's frame);
     # her pitch follows a little, so a deep fold still tips the mask. Not when her strings are cut or she dies.
     steady = {"shade": {"weight": [0.85, 1.0, 0.9], "except": ["unpaid", "death", "shade"]}}
-    return {"_doc": "Vohr Ym Terat's clips as key poses (tools/textures/anim.py), written by vohr_ym_terat_rig.py from "
+    out = {"_doc": "Vohr Ym Terat's clips as key poses (tools/textures/anim.py), written by vohr_ym_terat_rig.py from "
                     "vohr_ym_terat_clips.py. Impact frames match the server's tells (VohrAttacks); a clip's marks are "
                     "those timings for tools/textures/geo_viewer.",
             "model": MODEL, "fps": 20, "springs": springs, "steady": steady, "clips": clips()}
+    return kneeling(out, MODEL)  # her kneel, drag and kneel strike for broken legs (#2093)
 
 
 def main() -> None:

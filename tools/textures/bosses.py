@@ -40,12 +40,11 @@ ASSETS = os.path.join(HERE, "..", "..", "mods", "exile-frontier", "src", "main",
 # boss: the models its draft holds (the boss's own first), sharing its materials and animation file.
 BOSSES = {"slag_regent": ["slag_regent"], "gale_orrery": ["gale_orrery", "orrery_planet", "loose_storm"],
           "tolling_ring": ["tolling_ring", "tolling_bell"], "foundry_keeper": ["foundry_keeper"],
-          "splinter_matriarch": ["splinter_matriarch", "splinterling", "egg_sac"],
-          "mossback_engine": ["mossback_engine"],
-          "siege_loom": ["siege_loom"], "cannon_walker": ["cannon_walker"],
-          "drill_abbot": ["drill_abbot", "lay_brother"]}
-BOSSES["vohr_ym_terat"] = ["vohr_ym_terat"]
+          "splinter_matriarch": ["splinter_matriarch", "splinterling", "egg_sac"], "mossback_engine": ["mossback_engine"],
+          "siege_loom": ["siege_loom"],
+          "cannon_walker": ["cannon_walker"], "drill_abbot": ["drill_abbot", "lay_brother"]}
 BOSSES["ooze_regent"] = ["ooze_regent", "gel_cork"]
+BOSSES["vohr_ym_terat"] = ["vohr_ym_terat"]
 BOSSES["concord_engine"] = ["concord_engine"]  # the three Act 9 hangar engines coupled (plan 25)
 # model: its other skins, the same UVs painted with materials swapped (``<model>_<variant>.png`` and its glowmask), for a
 # boss whose look follows where it rose: the Ooze Regent and its corks in earth slime on an earth slime island.
@@ -58,7 +57,9 @@ RETIME: dict[tuple[str, str], float] = {}
 # Frontier's BossCracks. ``zones`` are every zone the boss's BossParts.Spec names, weak spots too (each cracks from its
 # own start by its own hits); ``origins`` the bones the rest of the body cracks from, in the order they break out.
 CRACKS = {
-    "slag_regent": {"zones": ["head", "core", "plate_chest", "plate_back", "plate_left", "plate_right", "maul", "ladle"],
+    # Its shins break at the knee and bring it to its knees (#2093, kneel.py), as they do the Keeper and Vohr.
+    "slag_regent": {"zones": ["head", "core", "plate_chest", "plate_back", "plate_left", "plate_right", "maul", "ladle",
+                              "left_shin", "right_shin"],
                     "origins": ["torso", "left_leg", "right_arm", "left_arm"], "molten": True},
     "gale_orrery": {"zones": ["glass", "bob", "vane"] + [f"segment_{i}" for i in range(8)] + ["planet_a", "planet_b"]
                     + [f"gimbal_{i}" for i in range(8)] + [f"orbit_{t}_{j}" for t in "ab" for j in range(4)],
@@ -67,34 +68,40 @@ CRACKS = {
     "tolling_ring": {"zones": [f"bell_{i}" for i in range(8)] + [f"hoop_{i}" for i in range(8)]
                      + [f"spoke_{i}" for i in range(4)],
                      "origins": ["hub", "tenor_bell", "chain_1"]},
-    "foundry_keeper": {"zones": ["head", "cradle", "left_tongs", "right_forearm"],
+    "foundry_keeper": {"zones": ["head", "cradle", "left_tongs", "right_forearm", "left_shin", "right_shin"],
                        "origins": ["shell", "crucible", "right_arm", "left_leg"], "molten": True},
-    # The heart gear cracks by its own hits (x2 while flipped); the shell from the middle plate out; moss never does.
-    "mossback_engine": {"zones": ["heart"], "origins": ["plate3_shell", "head", "tail", "plate1_shell", "plate5_shell"]},
-    # The Splinter Matriarch's brood (a PartedMob): the back crystal and every leg crack by their own hits, as
-    # SplinterlingParts names them.
-    "splinterling": {"zones": ["crystal"] + [f"leg_{s}{i}" for s in "lr" for i in range(1, 5)], "origins": ["body", "head"]},
     # The Splinter Core, the five spires and her eight legs crack by their own hits (a leg snaps off at the hip, leaving
     # its stump); her chitin splits along glowing Resonance lines.
     "splinter_matriarch": {"zones": ["core", "spire_a", "spire_b1", "spire_b2", "spire_c1", "spire_c2"]
                            + [f"leg_{s}{i}_femur" for s in "lr" for i in range(1, 5)],
                            "origins": ["thorax", "abdomen", "head", "leg_l2_femur", "leg_r3_femur"]},
+    # Her brood (a PartedMob): the back crystal and every leg crack by their own hits, as SplinterlingParts names them.
+    "splinterling": {"zones": ["crystal"] + [f"leg_{s}{i}" for s in "lr" for i in range(1, 5)], "origins": ["body", "head"]},
+    # The heart gear cracks by its own hits (x2 while flipped); the shell from the middle plate out; moss never does.
+    # Each piston leg snaps off at the hip, leaving its stump; the tail's whistle stacks shear off and its shriek ends.
+    "mossback_engine": {"zones": ["heart", "stacks"] + [f"leg_{s}{i}" for s in "lr" for i in range(2, 5)], "origins": ["plate3_shell", "head", "tail", "plate1_shell", "plate5_shell"]},
     # The carriage and jacquard crack by their own hits; a shuttle box breaks away and its side's picks end.
     "siege_loom": {"zones": ["carriage", "jacquard", "shuttle_box_l", "shuttle_box_r"],
                    "origins": ["girder_l", "girder_r", "truck_l", "truck_r", "reed"]},
-    # The mantlet, breech and barrel crack by their own hits; a mortar well wrecks at its share, leaving its stump.
-    "cannon_walker": {"zones": ["mantlet", "breech", "barrel", "mortar_l", "mortar_r"],
+    # The mantlet, breech and barrel crack by their own hits; a mortar well wrecks at its share, leaving its stump; a
+    # leg's shin snaps at the knee, leaving the thigh and its ram.
+    "cannon_walker": {"zones": ["mantlet", "breech", "barrel", "mortar_l", "mortar_r"]
+                      + [f"leg_{k}_shin" for k in ("fl", "fr", "bl", "br")],
                       "origins": ["hull", "turret", "leg_fl_shin", "leg_br_shin"]},
-    # The bit, gearbox, hopper and censer crack by their own hits; the treads and hood crack with the body.
-    "drill_abbot": {"zones": ["bit", "gearbox", "hopper", "censer"],
+    # The bit, gearbox, hopper and censer crack by their own hits; the right forearm on the shaft breaks off at the
+    # elbow; the treads and hood crack with the body.
+    "drill_abbot": {"zones": ["bit", "gearbox", "hopper", "censer", "arm_r_fore"],
                     "origins": ["hull", "torso", "tread_l", "tread_r", "hood"]},
 }
-# The mask (her weak spot), the spike and the blade crack by their own hits; her motley from the chest down.
-CRACKS["vohr_ym_terat"] = {"zones": ["mask", "spike", "blade"], "origins": ["bodice", "waist", "right_arm", "left_leg"]}
 # The nucleus (the weak point) cracks by its own hits, the crown's crystals as the body is hurt; gel never cracks.
 CRACKS["ooze_regent"] = {"zones": ["nucleus"], "origins": ["crown"]}
-# The heart, the kingpin, the bit and the card crack by their own hits; the deck, torso and jacquard with the body.
-CRACKS["concord_engine"] = {"zones": ["heart", "w_kingpin", "a_bit", "l_card"],
+# The mask (her weak spot), the spike, the blade and her left forearm (it throws the spike, #2095) crack by their own
+# hits; her motley from the chest down.
+CRACKS["vohr_ym_terat"] = {"zones": ["mask", "spike", "blade", "left_forearm", "left_shin", "right_shin"], "origins": ["bodice", "waist", "right_arm", "left_leg"]}
+# The heart, the kingpin, the bit and the card crack by their own hits; the deck, torso and jacquard with the body. As
+# on the Walker and the Abbot, a shin snaps at the knee and a forearm at the elbow.
+CRACKS["concord_engine"] = {"zones": ["heart", "w_kingpin", "a_bit", "l_card", "a_arm_l_fore", "a_arm_r_fore"]
+                            + [f"w_leg_{k}_shin" for k in ("fl", "fr", "bl", "br")],
                             "origins": ["w_hull", "a_torso", "l_jacquard", "w_leg_fl_shin", "w_leg_br_shin"]}
 # The new Act 9 trio (#2079). The Sapper Leviathan's fourteen ring plates, three tooth clusters and goad-seat crack by
 # their own hits (a plate that breaks falls away and bares the flesh under it); its flesh is wounded, never cracked.
@@ -109,9 +116,11 @@ CRACKS["crane_foreman"] = {"zones": [f"head_{h}" for h in ("bucket", "torch", "h
                            + [f"hose_{h}" for h in ("bucket", "torch", "hook", "ball")] + ["furnace", "head_foreman"],
                            "origins": ["chassis", "slew", "boom_bucket_0", "boom_ball_0"]}
 # The Iron Harrier's sixteen sail panels and its glass eye crack by their own hits (a rent panel tears away and bares
-# the ribs; four rent on a wing lower its stall line); its hull cracks as its body.
+# the ribs; four rent on a wing lower its stall line); its hull cracks as its body. Each talon's claws break off (its
+# rakes end with both), and the tail's vanes shear away, so it can no longer brake a dive.
 BOSSES["iron_harrier"] = ["iron_harrier"]
-CRACKS["iron_harrier"] = {"zones": [f"sail_{w}_{k}" for w in ("fl", "fr", "bl", "br") for k in range(4)] + ["eye"],
+CRACKS["iron_harrier"] = {"zones": [f"sail_{w}_{k}" for w in ("fl", "fr", "bl", "br") for k in range(4)]
+                          + ["eye", "talon_l_claws", "talon_r_claws", "tail"],
                           "origins": ["hull", "prow", "tail", "horn"]}
 # Kaplan (docs/bosses/23-kaplan.md, #2067): the clamp's earth, its three hoops, the mask, the axe's beard and the fire
 # (phase 4) crack by their own hits; his cloth from the torso, hips and legs; his legs and hands wound, weeping embers.
@@ -121,6 +130,7 @@ CRACKS["kaplan"] = {"zones": ["clamp", "hoop_0", "hoop_1", "hoop_2", "mask", "ax
 # model: bones its renderer hides at rest (another look, a state drawn in one move), with their children, which the
 # self-collision pass (``geo_unclip.py``) and check (``boss_checks.py``) leave out.
 HIDDEN: dict[str, list[str]] = {}
+HIDDEN["iron_harrier"] = ["afterburner", "grapnel"]  # Dissonant's burn; phase two's line, dropped in its own clips
 # model: clips the self-collision pass leaves as drafted, where parts are meant to pass through (say why on the line).
 UNCLIP_SKIP: dict[str, set[str]] = {}
 # Kaplan's fists are solved onto his axe each frame (geo_grip): turning an arm clear would pull a fist off the haft.

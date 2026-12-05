@@ -4,6 +4,7 @@ import com.cybersicilian.exile_frontier.boss.GroundArc;
 import com.cybersicilian.exile_frontier.boss.GroundLane;
 import com.cybersicilian.exile_frontier.boss.GroundMark;
 import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
+import com.cybersicilian.exile_frontier.boss.parts.Kneel;
 import com.cybersicilian.exile_frontier.boss.vohr.VohrShadow.Lane;
 import com.cybersicilian.exile_frontier.boss.vohr.VohrYmTeratEntity.Act;
 import java.util.HashSet;
@@ -80,6 +81,8 @@ final class VohrAttacks {
     private final VohrYmTeratEntity her;
     private final VohrCombos combos;
     private int cooldown = 60;
+    /** On her knees, whether this turn is the kneel strike's (she alternates it with her dance). */
+    private boolean kneelNext;
     /** The spike in flight: where it left, its run, and the tick it left; who it has hit on each pass. */
     private @Nullable Vec3 spikeFrom, spikeRun;
     private int spikeFor;
@@ -113,7 +116,28 @@ final class VohrAttacks {
         }
         LivingEntity target = her.getTarget();
         if (target == null || !target.isAlive() || her.busy()) return;
+        // On her knees, she chops at whoever is in reach every other turn, and dances what she still can between.
+        kneelNext = !kneelNext;
+        if (kneelNext && Kneel.kneeling(her) && VohrBody.KNEEL_STRIKE.reaches(her, target)
+                && kneelStrike(target, level.getGameTime())) {
+            cooldown = Kneel.TELL + 10;
+            return;
+        }
         if (!combos.open(target)) cooldown = 10;
+    }
+
+    /**
+     * On her knees (Kneel, #2093): the scythe up over her head and chopped into the floor before her
+     * {@link Kneel#TELL} ticks later, through the ring marked there.
+     */
+    private boolean kneelStrike(LivingEntity target, long now) {
+        if (!her.director().admit(target.getUUID(), now, Kneel.TELL)) return false;
+        Kneel.face(her, target);
+        Vec3 at = VohrBody.KNEEL_STRIKE.at(her);
+        her.act(Act.KNEEL_STRIKE);
+        her.windUp(Kneel.TELL, new GroundMark(at, VohrBody.KNEEL_STRIKE.radius(), GOLD),
+                () -> Kneel.lands(her, VohrBody.KNEEL_STRIKE, at, VohrShadow.FX.get("ink")));
+        return true;
     }
 
     /** Starts {@code move} aimed at {@code partner}, as a string's link. False when the director refuses it. */
@@ -342,7 +366,7 @@ final class VohrAttacks {
         Vec3 to = from.add(dir.scale(reach));
         her.act(Act.PIERCE);
         her.windUp(PIERCE_TELL, new GroundLane(from, to, PIERCE_HALF, GOLD), () -> {
-            if (her.parts().broken("spike")) return;
+            if (!VohrBody.canPierce(her)) return;
             spikeFrom = from.add(0, 2.0, 0);
             spikeRun = to.subtract(from);
             spikeFor = 0;

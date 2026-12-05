@@ -225,7 +225,8 @@ final class VohrCombos implements BossCombo.Dancer<VohrCombos.Move, VohrCombos.R
 
     @Override
     public boolean can(Move move) {
-        if (move == Move.PIERCE && her.parts().broken("spike")) return false;
+        if (move == Move.PIERCE && !VohrBody.canPierce(her)) return false;
+        if (!VohrBody.LIMBS.can(her.parts(), move.act.clip)) return false; // on her knees, nothing danced on pointe
         return baked(move.act);
     }
 

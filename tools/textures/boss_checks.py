@@ -51,13 +51,11 @@ DRAFTS = os.path.join(HERE, "boss_drafts")
 # one that should not break (it is the boss's verb, or its body). Keep each reason a line.
 NOT_LIMBS: dict[str, dict[str, str]] = {
     "ooze_regent": {"femur": "a bone adrift in its gel, flotsam it carries, not a limb of its own"},
+    "sapper_leviathan": {"tail_wire": "the bronze wire sewing its tail's mouth shut, which bursts in Dissonant (unseam)"},
+    "vohr_ym_terat": {"right_claws": "the scythe hand's grip on the haft: the blade breaks, the hand holding it does not"},
 }
 # model: limb gaps held open under an issue: listed as todo, not failed. The issue says what is wanted.
-LATER: dict[str, dict[str, str]] = {
-    "foundry_keeper": {"left_leg": "#2093", "right_leg": "#2093"},
-    "slag_regent": {"left_leg": "#2093", "right_leg": "#2093"},
-    "vohr_ym_terat": {"left_leg": "#2093", "right_leg": "#2093", "left_arm": "#2095", "right_claws": "#2095"},
-}
+LATER: dict[str, dict[str, str]] = {}
 # model: limb zones that fall whole, with no stump left (a tentacle of gel, a strand), and why.
 NO_STUMP: dict[str, dict[str, str]] = {}
 # model: the Java sources holding its BossParts.Spec and its Limbs, for a boss whose fight exists.
@@ -115,9 +113,9 @@ def java_zones(model: str) -> tuple[list[str] | None, dict[str, str]] | None:
         zones = [name.strip('"') for kind, name, _, share in calls
                  if kind == "weak" or share.strip().rstrip("F") not in ("0", "0.0")]
     losses: dict[str, str] = {}
-    for kind, args in re.findall(r'\.(legs|arm|held|tail)\(([^)]*)\)', text):
-        names = re.findall(r'"([^"]+)"', args)
-        for zone in names if kind == "legs" else names[:1]:
+    for kind, args in re.findall(r'\.(legs|kneels|arm|held|tail)\(([^)]*)\)', text):
+        names = re.findall(r'"([^"]+)"', args)  # kneels: the two legs, then the moves it can't make on its knees
+        for zone in names if kind == "legs" else names[:2] if kind == "kneels" else names[:1]:
             losses[zone] = kind
     return zones, losses
 

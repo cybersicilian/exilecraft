@@ -5,6 +5,7 @@ import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.boss.fx.BossParticles;
 import com.cybersicilian.exile_frontier.boss.parts.BossPartEntity;
 import com.cybersicilian.exile_frontier.boss.parts.BossParts;
+import com.cybersicilian.exile_frontier.boss.parts.Kneel;
 import com.cybersicilian.exile_frontier.boss.parts.Limbs;
 import com.cybersicilian.exile_frontier.boss.parts.PartedBoss;
 import com.cybersicilian.exile_frontier.boss.parts.WorldClockController;
@@ -112,6 +113,8 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
     public static final byte LEAP_CUE = 79;
     /** The Flue Barrage: its organ of stacks lobs jets of fire in a run ({@link RegentOrgan}). */
     public static final byte ORGAN_CUE = 80;
+    /** On its knees, both fists into the floor ({@link Kneel}): its slam, and the stamp that starts a wave. */
+    public static final byte KNEEL_CUE = 81;
     /**
      * Ticks from a blow's cue to its landing, each its clip's impact frame (tools/textures/boss_drafts/
      * slag_regent.choreo.json): the maul strikes at 0.95 s, the ladle lets go at 0.6 s.
@@ -127,7 +130,7 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
     private static final double SLAM_REACH = 2.9;
     /** Each cue's clip ({@code animation.slag_regent.<clip>}), by cue id less {@link #SLAM_CUE}. */
     private static final String[] CLIPS = {"maul_slam", "stamp", "ladle_fling", "stoke_call", "gutter", "shed",
-            "backdraft", "summon", RegentPummel.CLIP, RegentLeap.CLIP, RegentOrgan.CLIP};
+            "backdraft", "summon", RegentPummel.CLIP, RegentLeap.CLIP, RegentOrgan.CLIP, Kneel.STRIKE};
     /** The summon clip's length in ticks (16 beats of B07 at 136 bpm); a shorter reveal plays the stoke call. */
     private static final int SUMMON_TICKS = 141;
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("animation.slag_regent.idle");
@@ -223,24 +226,35 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
      * once that plate is gone; the maul, whose clinker head breaks off and spills Cinderite, leaving the slam a short
      * blow of its forearm's stump and ending the pummel; the ladle, which breaks away, pours its slag and ends the fling.
      */
+    /** Each shin's health, as a share of its own, and how much slower each lost one leaves it. */
+    private static final float LEG_SHARE = 0.06F, LEG_SLOW = 0.4F;
     private static final BossParts.Spec PARTS = new BossParts.Spec(
             ResourceLocation.fromNamespaceAndPath(ExileFrontier.MOD_ID, "slag_regent"), 1.0F,
             List.of(BossParts.Hitbox.of("head"), BossParts.Hitbox.of("plate_chest", "plate_chest", "core"),
                     BossParts.Hitbox.of("plate_back"), BossParts.Hitbox.of("plate_left"),
-                    BossParts.Hitbox.of("plate_right"), BossParts.Hitbox.of("maul"), BossParts.Hitbox.of("ladle")),
+                    BossParts.Hitbox.of("plate_right"), BossParts.Hitbox.of("maul"), BossParts.Hitbox.of("ladle"),
+                    BossParts.Hitbox.of("left_shin"), BossParts.Hitbox.of("right_shin")),
             List.of(BossParts.Zone.weak("head", 1.25F), BossParts.Zone.weak("core", 2.0F),
                     BossParts.Zone.breaks("plate_chest", 0.6F, 0.06F, 1.0F),
                     BossParts.Zone.breaks("plate_back", 0.6F, 0.06F, 1.0F),
                     BossParts.Zone.breaks("plate_left", 0.6F, 0.04F, 1.0F),
                     BossParts.Zone.breaks("plate_right", 0.6F, 0.04F, 1.0F),
                     BossParts.Zone.breaks("maul", 0.8F, 0.08F, 0.0F),
-                    BossParts.Zone.breaks("ladle", 1.0F, 0.05F, 0.0F)),
+                    BossParts.Zone.breaks("ladle", 1.0F, 0.05F, 0.0F),
+                    BossParts.Zone.breaks("left_shin", 0.8F, LEG_SHARE, 0.0F),
+                    BossParts.Zone.breaks("right_shin", 0.8F, LEG_SHARE, 0.0F)),
             Blocks.BLACKSTONE.defaultBlockState(), SoundEvents.STONE_BREAK, SoundEvents.DECORATED_POT_SHATTER);
-    /** What its limbs make (Limbs): the maul is the pummel's fist; the ladle flings. */
+    /**
+     * What its limbs make (Limbs): the maul is the pummel's fist; the ladle flings; a shin broken at the knee brings it
+     * to its knees (Kneel, #2093), where it can't leap, and its slam and stamp become the kneel strike.
+     */
     static final Limbs LIMBS = Limbs.declare(PARTS.model(), Limbs.builder()
             .held("maul", "pummel")
             .held("ladle", "ladle_fling")
+            .kneels(LEG_SLOW, "left_shin", "right_shin", RegentLeap.CLIP)
             .build());
+    /** Its blow from its knees: both fists, maul and ladle, into the floor just before them. */
+    private static final Kneel.Strike KNEEL_STRIKE = new Kneel.Strike(2.4, 2.2, 0.8F);
     /**
      * With its maul broken, the slam lands this share of the way out to where the maul would have, in a ring this much
      * smaller, and this much weaker.
@@ -325,7 +339,7 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
 
     @Override
     public void handleEntityEvent(byte id) {
-        if (id >= SLAM_CUE && id <= ORGAN_CUE) {
+        if (id >= SLAM_CUE && id <= KNEEL_CUE) {
             triggerAnim("action", CLIPS[id - SLAM_CUE]);
             cueTicks[id - SLAM_CUE] = tickCount;
             return;
@@ -448,6 +462,8 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
         // slag regent's plates should breathe and pulse with magma"), up to twice as fast as the shed nears.
         controllers.add(new AnimationController<>(this, "breathe", 0, state -> state.setAndContinue(BREATHE))
                 .setAnimationSpeedHandler(regent -> 1.0 + regent.strain()));
+        // Last, so its legs win: on its knees once a shin is lost, whatever it does above them (Kneel, #2093).
+        controllers.add(Kneel.controller(this, "slag_regent"));
     }
 
     @Override
@@ -549,6 +565,15 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
     public boolean doHurtTarget(Entity target) {
         if (draught.stands() || windingUp()) {
             return false; // guttering or drawing breath, it swings at nobody
+        }
+        if (Kneel.kneeling(this)) {
+            if (!KNEEL_STRIKE.reaches(this, target)) return false;
+            Kneel.face(this, target);
+            Vec3 at = KNEEL_STRIKE.at(this);
+            cue(KNEEL_CUE);
+            windup(Kneel.TELL, new GroundMark(at, KNEEL_STRIKE.radius(), FX.get("slagfire")),
+                    () -> Kneel.lands(this, KNEEL_STRIKE, at, FX.get("clinker")));
+            return true;
         }
         Vec3 head = parts().boneAt(CLIPS[0], SLAM_IMPACT, "maul");
         Vec3 maul = head != null ? new Vec3(head.x, getY(), head.z)
@@ -695,7 +720,7 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
             return; // the tell cap is full: the next period brings the wave
         }
         waves.add(newWave(home));
-        cue(STAMP_CUE);
+        cue(Kneel.kneeling(this) ? KNEEL_CUE : STAMP_CUE); // on its knees, its fists start the wave (Kneel.TELL 20)
         if (phase() >= 3 && director.admit(null, now, WAVE_TELEGRAPH)) {
             // A twin from behind the target, so they're caught between two rings.
             Vec3 dir = new Vec3(target.getX() - home.x, 0, target.getZ() - home.z);
