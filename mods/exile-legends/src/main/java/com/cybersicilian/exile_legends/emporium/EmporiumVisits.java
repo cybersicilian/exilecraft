@@ -12,7 +12,6 @@ import com.cybersicilian.exile_legends.emporium.EmporiumSettings.Settings;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -86,13 +85,6 @@ public final class EmporiumVisits {
         BlockPos at = new BlockPos(door.x(), door.y(), door.z());
         level.playSound(null, at, SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.BLOCKS, 1.0F, 1.6F);
         level.playSound(null, at, SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.BLOCKS, 0.8F, 1.9F);
-        player.sendSystemMessage(rhev("door", 6));
-    }
-
-    private static Component rhev(String kind, int variants) {
-        return Component.translatable("message.exile_legends.rhev.speaker").withStyle(ChatFormatting.GOLD)
-                .append(Component.translatable("message.exile_legends.rhev." + kind + "." + (int) (Math.random() * variants))
-                        .withStyle(ChatFormatting.WHITE));
     }
 
     /** Every tick: glow at the open door, take in whoever walks through it, close up when the shop is empty. */
@@ -160,7 +152,7 @@ public final class EmporiumVisits {
         ServerLevel shop = server == null ? null : server.getLevel(EmporiumRoom.DIMENSION);
         if (shop == null) return;
         if (DoorRules.banned(data.bans.get(player.getUUID()), WorldCalendar.today(server))) {
-            player.sendSystemMessage(rhev("banned", 3));
+            Cue.no(player);   // a banned face is turned away: the knock at their hands, no line in chat
             return;
         }
         // Back out the way they came: the side of the door they faced it from.
