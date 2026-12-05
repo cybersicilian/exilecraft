@@ -1057,5 +1057,11 @@
     {"exile_core:item/sextant": ["brass", "silver", "blackened_iron"]},
     {"exile_core:item/optic_lens": ["brass", "enamel", "topaz", "copper"]},
     {"exile_core:item/lore_book": ["rumble_hide", "parchment"]}
+  ]},
+  "keepsakes": {"grid": [2, 1], "cells": [
+    {"exile_frontier:item/rag_doll": ["parchment", "collier_leather", "blood"]}
+  ]},
+  "keepsake_note": {"grid": [1, 1], "cells": [
+    {"exile_core:item/note": ["parchment", "carbon"]}
   ]}
 }

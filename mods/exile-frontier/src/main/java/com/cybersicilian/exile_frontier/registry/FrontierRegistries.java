@@ -302,6 +302,9 @@ public final class FrontierRegistries {
                             .isValidSpawn((state, getter, pos, type) -> false)
                             .isRedstoneConductor((state, getter, pos) -> false));
 
+    /** Gepetto's keepsake from his child, found on his corpse by the Wake Library (#2272). */
+    public static final DeferredItem<Item> RAG_DOLL = ITEMS.registerSimpleItem("rag_doll", new Item.Properties().stacksTo(1));
+
     /** A fieldstone with words cut in its face (a cairn's epitaph). Scenery: unbreakable. */
     public static final DeferredBlock<com.cybersicilian.exile_frontier.carving.CarvedStoneBlock> CARVED_STONE =
             BLOCKS.registerBlock("carved_stone", com.cybersicilian.exile_frontier.carving.CarvedStoneBlock::new,
