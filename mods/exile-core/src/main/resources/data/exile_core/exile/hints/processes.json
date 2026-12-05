@@ -30,6 +30,12 @@
     "text": "exile_core.hint.process.prep_table",
     "tooltip": true
   },
+  "larder": {
+    "trigger": "look",
+    "match": "exile_core:larder",
+    "text": "exile_core.hint.process.larder",
+    "tooltip": true
+  },
   "workshop_table": {
     "trigger": "look",
     "match": "exile_core:chemists_bench",

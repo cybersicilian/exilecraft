@@ -1909,6 +1909,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:larder",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:leaching_tub",
       "act": 0,
       "change": "keep",

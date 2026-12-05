@@ -7541,3 +7541,7 @@ Ian: "Emergent dungeons and questlines." Every storied site the history leaves i
    plan with seeded variation. Issue #2344.
 3. **Builders: template shell, code rooms** (recommended). Shells are templates per shell and culture
    (`template_site`, structures from models); rooms are laid in code from the plan.
+
+## Better food systems (2026-12-05)
+
+Moved to `docs/progression/design-calls-food.md`.

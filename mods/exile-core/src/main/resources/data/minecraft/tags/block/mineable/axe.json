@@ -35,6 +35,7 @@
     "exile_core:chemists_bench",
     "exile_core:leaching_tub",
     "exile_core:listening_drum",
-    "exile_core:bound_chest"
+    "exile_core:bound_chest",
+    "exile_core:larder"
   ]
 }

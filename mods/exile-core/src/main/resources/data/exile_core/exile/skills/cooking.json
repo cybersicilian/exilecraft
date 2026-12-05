@@ -97,7 +97,7 @@
         {
           "id": "curing_chamber",
           "name": "Curing Chamber",
-          "text": "cure hams and cheeses into aged goods that improve with time",
+          "text": "cured cuts left on the larder age: a grade for each further 7 cool days, up to 2",
           "level": 5
         },
         {
