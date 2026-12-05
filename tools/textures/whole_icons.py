@@ -79,8 +79,12 @@ def main() -> int:
     args = ap.parse_args()
     icons: dict[str, Image.Image] = {}
     for sheet, spec in json.loads((args.drafts / "sheets.json").read_text()).items():
-        if not sheet.startswith("_"):   # "_doc" and the like are notes
-            icons.update(fit_sheet(args.drafts, sheet, spec))
+        if sheet.startswith("_"):   # "_doc" and the like are notes
+            continue
+        if not (args.drafts / f"{sheet}_raw.png").exists():   # not drawn yet: its icons stay as they are
+            print(f"{sheet}: no draft yet, skipped")
+            continue
+        icons.update(fit_sheet(args.drafts, sheet, spec))
     for sprite, im in icons.items():
         p = args.out / f"{sprite}.png"
         p.parent.mkdir(parents=True, exist_ok=True)
