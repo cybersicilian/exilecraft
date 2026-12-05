@@ -1,0 +1,12 @@
+{
+  "entity": "legendary_monsters:endersent",
+  "kind": "boss",
+  "act": 8,
+  "level": 65,
+  "habitat": [
+    "legendary_monsters:ancient_tower_remains"
+  ],
+  "drops": "legendary_monsters:entities/endersent",
+  "lore": "exile_bestiary.account.legendary_monsters.endersent",
+  "behaviour": "exile_core.bestiary.legendary_monsters.endersent.behaviour"
+}

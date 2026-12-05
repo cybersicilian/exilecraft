@@ -1,0 +1,18 @@
+{
+  "entity": "legendary_monsters:dune_sentinel",
+  "kind": "boss",
+  "act": 3,
+  "level": 20,
+  "habitat": [
+    "legendary_monsters:ruined_pyramid"
+  ],
+  "drops": "legendary_monsters:entities/dune_sentinel",
+  "weaknesses": [
+    "blunt"
+  ],
+  "resistances": [
+    "blades"
+  ],
+  "lore": "exile_bestiary.account.legendary_monsters.dune_sentinel",
+  "behaviour": "exile_core.bestiary.legendary_monsters.dune_sentinel.behaviour"
+}

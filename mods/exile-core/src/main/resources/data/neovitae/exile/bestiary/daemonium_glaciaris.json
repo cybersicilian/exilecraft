@@ -1,0 +1,18 @@
+{
+  "entity": "neovitae:daemonium_glaciaris",
+  "kind": "monster",
+  "act": 7,
+  "level": 58,
+  "habitat": [
+    "neovitae:dungeon"
+  ],
+  "drops": "neovitae:entities/daemonium_glaciaris",
+  "weaknesses": [
+    "fire"
+  ],
+  "resistances": [
+    "cold"
+  ],
+  "lore": "exile_bestiary.account.neovitae.daemonium_glaciaris",
+  "behaviour": "exile_core.bestiary.neovitae.daemonium_glaciaris.behaviour"
+}

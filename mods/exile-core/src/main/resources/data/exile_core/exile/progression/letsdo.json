@@ -15075,10 +15075,10 @@
     },
     {
       "id": "meadow:camera",
-      "act": 4,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
-      "level": 22,
+      "level": 5,
       "station": "exile:carpentry_bench"
     },
     {

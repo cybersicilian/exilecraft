@@ -1,0 +1,19 @@
+{
+  "entity": "goety:flame_construct",
+  "kind": "creature",
+  "act": 5,
+  "level": 25,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "weaknesses": [
+    "cold",
+    "blunt"
+  ],
+  "resistances": [
+    "fire",
+    "blades"
+  ],
+  "lore": "exile_bestiary.account.goety.flame_construct",
+  "behaviour": "exile_core.bestiary.goety.flame_construct.behaviour"
+}

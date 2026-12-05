@@ -1,0 +1,18 @@
+{
+  "entity": "mowziesmobs:bluff",
+  "kind": "monster",
+  "act": 5,
+  "level": 36,
+  "habitat": [
+    "mowziesmobs:monastery"
+  ],
+  "drops": "mowziesmobs:entities/bluff",
+  "weaknesses": [
+    "blunt"
+  ],
+  "resistances": [
+    "blades"
+  ],
+  "lore": "exile_bestiary.account.mowziesmobs.bluff",
+  "behaviour": "exile_core.bestiary.mowziesmobs.bluff.behaviour"
+}

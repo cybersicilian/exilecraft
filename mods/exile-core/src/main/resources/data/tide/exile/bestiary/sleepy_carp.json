@@ -1,0 +1,12 @@
+{
+  "entity": "tide:sleepy_carp",
+  "kind": "critter",
+  "act": 7,
+  "level": 35,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "drops": "tide:entities/sleepy_carp",
+  "lore": "exile_bestiary.account.tide.sleepy_carp",
+  "behaviour": "exile_core.bestiary.tide.sleepy_carp.behaviour"
+}

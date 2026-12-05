@@ -1,0 +1,14 @@
+{
+  "entity": "legendary_monsters:chorusling",
+  "kind": "monster",
+  "act": 8,
+  "level": 65,
+  "habitat": [
+    "minecraft:end_highlands",
+    "minecraft:end_midlands",
+    "minecraft:small_end_islands"
+  ],
+  "drops": "legendary_monsters:entities/chorusling",
+  "lore": "exile_bestiary.account.legendary_monsters.chorusling",
+  "behaviour": "exile_core.bestiary.legendary_monsters.chorusling.behaviour"
+}

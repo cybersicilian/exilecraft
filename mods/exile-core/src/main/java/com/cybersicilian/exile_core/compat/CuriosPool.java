@@ -10,6 +10,7 @@ import java.util.Map;
 import javax.annotation.Nullable;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.ai.attributes.Attribute;
@@ -22,6 +23,8 @@ import top.theillusivec4.curios.api.SlotContext;
 import top.theillusivec4.curios.api.event.CurioAttributeModifierEvent;
 import top.theillusivec4.curios.api.type.ISlotType;
 import top.theillusivec4.curios.api.type.capability.ICurio;
+import top.theillusivec4.curios.api.type.capability.ICuriosItemHandler;
+import top.theillusivec4.curios.api.type.inventory.ICurioStacksHandler;
 import top.theillusivec4.curios.api.type.inventory.IDynamicStackHandler;
 
 /**
@@ -46,6 +49,7 @@ import top.theillusivec4.curios.api.type.inventory.IDynamicStackHandler;
 public final class CuriosPool {
     static final ResourceLocation POOL_VALIDATOR = ResourceLocation.fromNamespaceAndPath("exile_core", "pool");
     static final ResourceLocation MIRROR_VALIDATOR = ResourceLocation.fromNamespaceAndPath("exile_core", "mirror");
+    private static final ResourceLocation OPEN = ResourceLocation.fromNamespaceAndPath("exile_core", "eight_arms");
     /** Worn parts count as their own kind of slot at these indices, clear of the pool's, so modifier ids never collide. */
     private static final int PART_INDEX_OFFSET = 64;
     private static final String CURIOS = "curios";
@@ -55,6 +59,7 @@ public final class CuriosPool {
     static void init() {
         AccessoryPool.provide(CuriosPool::fits);
         AccessoryPool.provideWear(CuriosPool::wear);
+        AccessoryPool.provideOpen(CuriosPool::open);
         CuriosApi.registerCurioPredicate(POOL_VALIDATOR, result -> fits(result.stack()));
         CuriosApi.registerCurioPredicate(MIRROR_VALIDATOR, result -> result.stack().has(AccessoryRegistry.MIRROR.get()));
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, CuriosPool::nativeStats);
@@ -82,6 +87,15 @@ public final class CuriosPool {
             }
             return false;
         }).orElse(false);
+    }
+
+    /** A body with arms for every slot (docs/characters.md, Mantlefolk): the pool opens to its most. */
+    private static void open(ServerPlayer player, boolean all) {
+        ICuriosItemHandler inv = CuriosApi.getCuriosInventory(player).orElse(null);
+        ICurioStacksHandler pool = inv == null ? null : inv.getStacksHandler(AccessoryPool.POOL).orElse(null);
+        if (pool == null || pool.getModifiers().containsKey(OPEN) == all) return;
+        if (all) inv.addTransientSlotModifier(AccessoryPool.POOL, OPEN, Accessories.POOL_MAX - Accessories.POOL_START, AttributeModifier.Operation.ADD_VALUE);
+        else inv.removeSlotModifier(AccessoryPool.POOL, OPEN);
     }
 
     /** The kind of slot the stack was made for: its first Curios slot tag besides the pool and the own slots. */

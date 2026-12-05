@@ -12,7 +12,7 @@
 	defaultTomatoVineRope = "supplementaries:rope"
 
 [crafting]
-	# EMI is the recipe viewer; the pot's recipe book is a second menu
+	# the Ledger shows recipes; the pot's recipe book is a second menu
 	enableCookingPotRecipeBook = false
 
 [overrides]

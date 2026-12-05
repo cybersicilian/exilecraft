@@ -1,6 +1,6 @@
 {
   "entity": "butterflies:lava",
-  "kind": "creature",
+  "kind": "critter",
   "act": 4,
   "habitat": [
     "minecraft:the_nether"

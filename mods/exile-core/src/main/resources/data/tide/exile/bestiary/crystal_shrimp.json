@@ -1,0 +1,12 @@
+{
+  "entity": "tide:crystal_shrimp",
+  "kind": "critter",
+  "act": 1,
+  "level": 5,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "drops": "tide:entities/crystal_shrimp",
+  "lore": "exile_bestiary.account.tide.crystal_shrimp",
+  "behaviour": "exile_core.bestiary.tide.crystal_shrimp.behaviour"
+}

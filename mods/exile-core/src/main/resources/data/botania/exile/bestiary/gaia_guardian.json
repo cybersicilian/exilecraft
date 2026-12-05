@@ -1,0 +1,12 @@
+{
+  "entity": "botania:gaia_guardian",
+  "kind": "boss",
+  "act": 8,
+  "level": 66,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "drops": "botania:entities/gaia_guardian",
+  "lore": "exile_bestiary.account.botania.gaia_guardian",
+  "behaviour": "exile_core.bestiary.botania.gaia_guardian.behaviour"
+}

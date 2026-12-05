@@ -1,8 +1,9 @@
 {
   "skill": "coaching",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Coaching. You didn't fight. But you had opinions.",
-  "trained_by": "an ally killing a foe within 8 blocks of you while you've dealt no damage for ten seconds.",
+  "trained_by": "allies killing foes within 8 blocks while you hold back",
   "stations": "None",
   "root": {
     "name": "Coaching",
@@ -10,14 +11,18 @@
   },
   "bonuses": [
     {
-      "stat": "coaching.callout_range",
+      "stat": "coaching.rally",
       "at99": 0.3,
-      "text": "callout range"
+      "text": "damage dealt by allies within 8 blocks of you",
+      "kind": "damage",
+      "by": "allies"
     },
     {
-      "stat": "coaching.allies_near_gain",
-      "at99": 0.2,
-      "text": "allies near you gain adrenaline faster"
+      "stat": "coaching.second_wind",
+      "at99": 0.3,
+      "text": "less stamina spent by allies within 8 blocks of you",
+      "kind": "stamina",
+      "by": "allies"
     }
   ],
   "unlocks": [
@@ -47,25 +52,25 @@
           "id": "told_you_so",
           "name": "Told You So",
           "text": "when a foe you called out hits an ally, you both gain adrenaline",
-          "level": 15
+          "level": 5
         },
         {
           "id": "hype",
           "name": "Hype",
           "text": "cheer and allies within 8 blocks gain adrenaline",
-          "level": 30
+          "level": 25
         },
         {
           "id": "scouting_report",
           "name": "Scouting Report",
           "text": "watch a foe for three seconds and everyone sees its weak limb",
-          "level": 50
+          "level": 40
         },
         {
           "id": "read_the_play",
           "name": "Read the Play",
           "text": "you and your allies see where a foe is about to strike",
-          "level": 70
+          "level": 65
         },
         {
           "id": "championship_season",

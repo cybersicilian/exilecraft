@@ -1,6 +1,6 @@
 {
   "entity": "friendsandfoes:penguin",
-  "kind": "creature",
+  "kind": "critter",
   "act": 2,
   "level": 20,
   "habitat": [

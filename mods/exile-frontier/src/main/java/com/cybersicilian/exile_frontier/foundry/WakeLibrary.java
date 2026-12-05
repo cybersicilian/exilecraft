@@ -1,7 +1,7 @@
 package com.cybersicilian.exile_frontier.foundry;
 
+import com.cybersicilian.exile.rules.world.Shelving;
 import com.cybersicilian.exile_frontier.ExileFrontier;
-import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -12,25 +12,29 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.BarrelBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.LecternBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.LecternBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.block.state.properties.Property;
-import net.minecraft.world.level.block.state.properties.SlabType;
 
 /**
  * The library: the Wake Hall's antechamber, in front of its south door, where the guide books are kept. Ian,
- * 2026-12-01: nobody spawns with a guide any more; the library holds four of each. The crypt's skull portal is its
- * inner door, and the copper backs of the hall's two south pods stand either side of it. Bookcases line the east,
- * west and south walls, two shelves high, and every book on
- * {@link LibraryShelves} stands on them as a Supplementaries book pile of four copies, the pack's own guides first,
- * nearest the hall. Shelf space left over is for the players' own books. Without Supplementaries (the dev and
- * GameTest runs) a barrel on the shelf holds each book's four copies instead.
+ * 2026-12-01: nobody spawns with a guide any more; the library holds four of each. 2026-12-02: the books looked too
+ * ordered and the room not like a library, so it is fitted as an old reading room ({@link WakeStalls}): stalls of
+ * bookcases down both sides, a nook in each, and a loft under an open timber roof, over the door.
+ *
+ * <p>The crypt's skull portal is its inner door, and the copper backs of the hall's two south pods stand either side
+ * of it. Every book on {@link LibraryShelves} stands in Supplementaries book piles of one to four mixed titles
+ * ({@link Shelving}), four copies of each near its neighbours on the list, the pack's own guides nearest the hall; a
+ * written one also lies open on the lectern there. Without Supplementaries (the dev and GameTest runs) a barrel holds
+ * each pile's books instead.
  *
  * <p>It is built with the hall and after it, so its gable roof runs into the hall's hipped one, and earth is banked
  * against its sides like the barrow's. Only new worlds get it.
@@ -39,9 +43,11 @@ final class WakeLibrary {
     static final int HALF = 6; // the side walls stand this far out from the axis, clear of the south pods' backs
     static final int NORTH = WakeHall.R + 1; // the line of the hall's portal; the hall's south wall closes the room
     static final int SOUTH = NORTH + 10; // the south wall, with the door out to the grass
-    private static final int HALLS_OWN = NORTH + 1; // up to here the portal and the pods' backs are the hall's
+    static final int APRON = 3; // rows of worn ground before the door, as far as the Wake Grove's pad
+    static final int HALLS_OWN = NORTH + 1; // up to here the portal and the pods' backs are the hall's
     static final int COPIES = 4;
-    private static final int[] SHELVES = {2, 4}; // the piles' heights over the floor
+    private static final int PER_PILE = 4;
+    private static final int SECTION = 5; // titles in a row that readers have jumbled together
     private static final ResourceLocation PILE =
             ResourceLocation.fromNamespaceAndPath("supplementaries", "book_pile_horizontal");
 
@@ -62,37 +68,11 @@ final class WakeLibrary {
         walls(y);
         door(y);
         roof(y);
-        shelve(y);
-        FoundryDecor.chainDown(b, 0, y + 6, NORTH + 3, 0, Blocks.LANTERN);
-        FoundryDecor.chainDown(b, 0, y + 6, SOUTH - 3, 0, Blocks.LANTERN);
-        for (int x : new int[]{-HALF + 1, HALF - 1}) {
-            for (int z : new int[]{HALLS_OWN + 1, SOUTH - 1}) {
-                if (b.chance(x, y + 5, z, 2)) {
-                    b.set(x, y + 5, z, Blocks.COBWEB);
-                }
-            }
-        }
+        gableWindow(y);
+        WakeStalls stalls = new WakeStalls(b);
+        stalls.build(y);
+        shelve(y, stalls);
         banks(y);
-    }
-
-    /**
-     * The pile spots in shelf order: the lower shelf round the room from the hall's door (west wall, south wall,
-     * east wall), then the upper shelf the same way.
-     */
-    static List<Spot> spots(int y) {
-        List<Spot> out = new ArrayList<>();
-        for (int shelf : SHELVES) {
-            for (int z = HALLS_OWN + 1; z <= SOUTH - 1; z++) {
-                out.add(new Spot(new BlockPos(-HALF + 1, y + shelf, z), Direction.EAST));
-            }
-            for (int x : new int[]{-4, -3, -2, 2, 3, 4}) {
-                out.add(new Spot(new BlockPos(x, y + shelf, SOUTH - 1), Direction.NORTH));
-            }
-            for (int z = SOUTH - 1; z >= HALLS_OWN + 1; z--) {
-                out.add(new Spot(new BlockPos(HALF - 1, y + shelf, z), Direction.WEST));
-            }
-        }
-        return out;
     }
 
     /**
@@ -101,9 +81,9 @@ final class WakeLibrary {
      */
     private void plot(int y) {
         for (int x = -HALF - 3; x <= HALF + 3; x++) {
-            for (int z = NORTH; z <= SOUTH + 2; z++) {
+            for (int z = NORTH; z <= SOUTH + APRON; z++) {
                 if (z > HALLS_OWN) {
-                    for (int dy = 1; dy <= 24; dy++) {
+                    for (int dy = 1; dy <= WakeHall.CLEARED; dy++) {
                         b.set(x, y + dy, z, Blocks.AIR);
                     }
                 }
@@ -169,7 +149,8 @@ final class WakeLibrary {
 
     /**
      * A gable roof of deepslate tiles along the room, overhanging by one, its ridge running north into the hall's
-     * hipped roof: each course reaches back until it meets the hall's at the same height.
+     * hipped roof: each course reaches back until it meets the hall's at the same height. Over the room it is open
+     * to the ridge, its slopes lined with dark oak, so a reader looks up into timber.
      */
     private void roof(int y) {
         int eave = HALF + 1;
@@ -182,6 +163,10 @@ final class WakeLibrary {
                     if (Math.abs(x) == rr) {
                         b.set(x, ry, z, rr == 0 ? Blocks.DEEPSLATE_TILES.defaultBlockState()
                                 : FoundryBuilder.stair(Blocks.DEEPSLATE_TILE_STAIRS, x > 0 ? Direction.WEST : Direction.EAST, false));
+                    } else if (j > 0 && z > HALLS_OWN && z < SOUTH) {
+                        b.set(x, ry, z, Math.abs(x) < rr - 1 ? Blocks.AIR.defaultBlockState()
+                                : x == 0 ? Blocks.DARK_OAK_PLANKS.defaultBlockState()
+                                : FoundryBuilder.stair(Blocks.DARK_OAK_STAIRS, x > 0 ? Direction.EAST : Direction.WEST, true));
                     } else if (j > 0 && z <= SOUTH) {
                         if (z == SOUTH && j > 1) {
                             b.mix(x, ry, z, FoundryPalette.BARROW_WALL); // the gable end
@@ -194,54 +179,76 @@ final class WakeLibrary {
         }
     }
 
-    /** The bookcases, and a pile of four copies of each shelved book on them, in shelf order. */
-    private void shelve(int y) {
-        BlockState shelfBoard = Blocks.DARK_OAK_SLAB.defaultBlockState().setValue(SlabBlock.TYPE, SlabType.TOP);
-        List<Spot> spots = spots(y);
-        for (Spot spot : spots) {
-            BlockPos under = spot.at().below();
-            b.set(under.getX(), under.getY(), under.getZ(),
-                    under.getY() == y + 1 ? Blocks.BOOKSHELF.defaultBlockState() : shelfBoard);
+    /** Amber glass in the south gable, over the loft's desk. */
+    private void gableWindow(int y) {
+        for (int x = -1; x <= 1; x++) {
+            b.set(x, y + 7, SOUTH, Blocks.BROWN_STAINED_GLASS);
+            b.set(x, y + 8, SOUTH, x == 0 ? Blocks.ORANGE_STAINED_GLASS : Blocks.BROWN_STAINED_GLASS);
         }
-        List<ItemStack> books = LibraryShelves.INSTANCE.books(level.registryAccess());
-        if (books.size() > spots.size()) {
-            ExileFrontier.LOG.error("The Wake Hall library has room for {} books; {} are shelved, so the last {} are"
-                    + " left off", spots.size(), books.size(), books.size() - spots.size());
-        }
-        Block pile = BuiltInRegistries.BLOCK.getOptional(PILE).orElse(null);
-        for (int i = 0; i < Math.min(books.size(), spots.size()); i++) {
-            place(spots.get(i), books.get(i), pile);
-        }
+        b.set(0, y + 9, SOUTH, Blocks.BROWN_STAINED_GLASS);
     }
 
-    /** One book's four copies: a book pile when Supplementaries is here, else a barrel. */
-    private void place(Spot spot, ItemStack book, Block pile) {
+    /** Deals every shelved book onto the stalls' places and dresses the places left bare. */
+    private void shelve(int y, WakeStalls stalls) {
+        List<Spot> spots = WakeStalls.spots(y);
+        List<ItemStack> books = LibraryShelves.INSTANCE.books(level.registryAccess());
+        int room = Shelving.room(COPIES, spots.size(), PER_PILE);
+        if (books.size() > room) {
+            ExileFrontier.LOG.error("The Wake Hall library has room for {} books; {} are shelved, so the last {} are"
+                    + " left off", room, books.size(), books.size() - room);
+        }
+        List<List<Integer>> piles = Shelving.deal(books.size(), COPIES, spots.size(), PER_PILE, SECTION,
+                FoundryBuilder.labyrinthSeed(level.getSeed()));
+        Block pile = BuiltInRegistries.BLOCK.getOptional(PILE).orElse(null);
+        for (int i = 0; i < spots.size(); i++) {
+            List<ItemStack> held = piles.get(i).stream().map(books::get).toList();
+            stalls.seat(y, spots.get(i), !held.isEmpty());
+            if (!held.isEmpty()) {
+                place(spots.get(i), held, pile);
+            }
+        }
+        books.stream().filter(book -> book.is(Items.WRITTEN_BOOK)).findFirst().ifPresent(book -> openOnLectern(y, book));
+    }
+
+    /** One pile's books: a book pile when Supplementaries is here, else a barrel. */
+    private void place(Spot spot, List<ItemStack> held, Block pile) {
         BlockPos at = spot.at();
-        BlockState state = pile != null ? pileState(pile, spot.facing())
+        BlockState state = pile != null ? pileState(pile, spot.facing(), held.size())
                 : Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, spot.facing());
         b.set(at.getX(), at.getY(), at.getZ(), state);
         BlockEntity be = level.getBlockEntity(at);
         if (be == null) {
-            ExileFrontier.LOG.error("No block entity for the library's {} at {}", book.getHoverName().getString(), at);
+            ExileFrontier.LOG.error("No block entity for the library's pile at {}", at);
             return;
         }
         // Through the saved form, not setItem: a book pile pads itself out with plain books on every change.
-        NonNullList<ItemStack> copies = NonNullList.withSize(COPIES, ItemStack.EMPTY);
-        for (int i = 0; i < COPIES; i++) {
-            copies.set(i, book.copyWithCount(1));
+        NonNullList<ItemStack> books = NonNullList.withSize(PER_PILE, ItemStack.EMPTY);
+        for (int i = 0; i < held.size(); i++) {
+            books.set(i, held.get(i).copyWithCount(1));
         }
         CompoundTag tag = new CompoundTag();
-        ContainerHelper.saveAllItems(tag, copies, level.registryAccess());
+        ContainerHelper.saveAllItems(tag, books, level.registryAccess());
         be.loadWithComponents(tag, level.registryAccess());
         be.setChanged();
     }
 
-    /** An upright pile of four, its spines facing {@code facing}. Read by name: Supplementaries isn't compiled in. */
-    private static BlockState pileState(Block pile, Direction facing) {
+    /** The first written guide open on a lectern by the hall's door: a copy over the four on the shelves. */
+    private void openOnLectern(int y, ItemStack book) {
+        BlockPos at = new BlockPos(-2, y + 1, HALLS_OWN + 1);
+        b.set(at.getX(), at.getY(), at.getZ(), Blocks.LECTERN.defaultBlockState()
+                .setValue(LecternBlock.FACING, Direction.EAST).setValue(LecternBlock.HAS_BOOK, true));
+        if (level.getBlockEntity(at) instanceof LecternBlockEntity lectern) {
+            lectern.setBook(book.copyWithCount(1));
+            lectern.setChanged();
+        }
+    }
+
+    /** An upright pile, its spines facing {@code facing}. Read by name: Supplementaries isn't compiled in. */
+    private static BlockState pileState(Block pile, Direction facing, int held) {
         BlockState state = pile.defaultBlockState();
         for (Property<?> p : state.getProperties()) {
             if (p instanceof IntegerProperty books && p.getName().equals("books")) {
-                state = state.setValue(books, COPIES);
+                state = state.setValue(books, held);
             } else if (p instanceof DirectionProperty face && p.getName().equals("facing")) {
                 state = state.setValue(face, facing);
             }

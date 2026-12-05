@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "exile_wilderness:boundary_sea"
+    "exile_wilderness:boundary_sea",
+    "exile_wilderness:barrier_reef"
   ]
 }

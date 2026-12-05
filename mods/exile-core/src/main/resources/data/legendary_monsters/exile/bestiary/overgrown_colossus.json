@@ -1,0 +1,18 @@
+{
+  "entity": "legendary_monsters:overgrown_colossus",
+  "kind": "boss",
+  "act": 4,
+  "level": 28,
+  "habitat": [
+    "legendary_monsters:mossy_temple"
+  ],
+  "drops": "legendary_monsters:entities/overgrown_colossus",
+  "weaknesses": [
+    "blunt"
+  ],
+  "resistances": [
+    "blades"
+  ],
+  "lore": "exile_bestiary.account.legendary_monsters.overgrown_colossus",
+  "behaviour": "exile_core.bestiary.legendary_monsters.overgrown_colossus.behaviour"
+}

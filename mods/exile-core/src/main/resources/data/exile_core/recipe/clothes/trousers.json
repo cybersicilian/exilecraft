@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "WCW",
+    "W W",
+    "W W"
+  ],
+  "key": {
+    "W": {
+      "tag": "minecraft:wool"
+    },
+    "C": {
+      "tag": "exile_core:cordage"
+    }
+  },
+  "result": {
+    "id": "exile_core:clothes/trousers",
+    "count": 1
+  }
+}

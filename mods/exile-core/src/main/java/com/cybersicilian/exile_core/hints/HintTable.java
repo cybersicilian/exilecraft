@@ -18,8 +18,9 @@ import net.minecraft.util.profiling.ProfilerFiller;
  * The first-steps hints, from {@code data/<ns>/exile/hints/*.json}. Each file maps a key to one hint; the hint's id
  * is {@code <ns>:<key>} (or the key itself, if it already has a namespace):
  * <pre>{ "first_log": { "trigger": "pickup", "match": "#minecraft:logs", "text": "exile_core.hint.first_log",
- *                    "delay": 20, "order": 0, "replaces": "other_mod:some_hint" } }</pre>
- * Keys starting with {@code _} are notes and skipped. Only {@code trigger} and {@code text} are required. See {@link ExileHints} for the triggers Core fires.
+ *                    "delay": 20, "order": 0, "replaces": "other_mod:some_hint", "tooltip": true } }</pre>
+ * Keys starting with {@code _} are notes and skipped. Only {@code trigger} and {@code text} are required.
+ * {@code tooltip} marks a diegetic process's how-to: that once it also stands in the world as a card ({@link HintTip}). See {@link ExileHints} for the triggers Core fires.
  */
 public final class HintTable extends SimpleJsonResourceReloadListener {
     public static final HintTable INSTANCE = new HintTable();
@@ -42,7 +43,8 @@ public final class HintTable extends SimpleJsonResourceReloadListener {
                         String id = e.getKey().contains(":") ? e.getKey() : file.getNamespace() + ":" + e.getKey();
                         hints.add(new Hint(id, str(o, "trigger"), str(o, "match"), str(o, "text"),
                                 o.has("delay") ? o.get("delay").getAsInt() : 0,
-                                o.has("order") ? o.get("order").getAsInt() : 0, str(o, "replaces")));
+                                o.has("order") ? o.get("order").getAsInt() : 0, str(o, "replaces"),
+                                o.has("tooltip") && o.get("tooltip").getAsBoolean()));
                     } catch (RuntimeException ex) {
                         ExileCore.LOGGER.error("Bad hint {} in {}: {}", e.getKey(), file, ex.getMessage());
                     }

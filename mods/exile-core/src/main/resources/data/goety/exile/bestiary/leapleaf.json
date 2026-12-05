@@ -1,0 +1,15 @@
+{
+  "entity": "goety:leapleaf",
+  "kind": "creature",
+  "act": 6,
+  "level": 30,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "drops": "goety:entities/leapleaf",
+  "weaknesses": [
+    "fire"
+  ],
+  "lore": "exile_bestiary.account.goety.leapleaf",
+  "behaviour": "exile_core.bestiary.goety.leapleaf.behaviour"
+}

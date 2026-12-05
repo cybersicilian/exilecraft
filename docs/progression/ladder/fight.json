@@ -274,7 +274,7 @@
       ]
     },
     "9": {
-      "verb": "Break the war engines: the Second Starfall brings the Siege Loom (plug its card), the Cannon Walker (get under the guns) and the Drill Abbot (dig in), and their metals come only from the wrecks: engine bronze, gunmetal and drill carbide.",
+      "verb": "Break the war engines: the Second Starfall wakes the Sapper Leviathan (make it overreach), the Crane Foreman (knot its booms) and the Iron Harrier (make it stall), and their metals come only from the wrecks: the Leviathan's carbide teeth and the Foreman's blued booms.",
       "materials": [
         "engine bronze",
         "gunmetal",
@@ -287,7 +287,7 @@
       ],
       "status": "designed",
       "issue": "#563",
-      "notes": "The three metals as Tinkers materials are #934; the trophies (Abbot's bore, Loomed pavise, Walker's breech) #543. CelesTech's combat drones are Summoning's Act 9 tool."
+      "notes": "The new trio replaced the Loom, Walker and Abbot on 2026-12-03 (Ian's cards; plans docs/bosses/13-15). The metals as Tinkers materials are #934 (C8 folds drill carbide into tungsten and gunmetal into nethersteel); the trophies (Sapper's jaw, Wrecking ball, Harrier's talon) #543. CelesTech's combat drones are Summoning's Act 9 tool."
     },
     "10": {
       "verb": "Take the Reaches: each Reach's boss guards a key (the Escapement, the Crucible Wyrm, the Arc Tyrant, the Prism Choir); Tensium stores a strike for the next swing and Fulgurium arms energy weapons, and the Hollow Star falls in the Dark Realm for Nullium, which unmakes.",

@@ -12,7 +12,7 @@ const SLOT = 480; // sites stand in slots 480 apart, three by three to a block
 const TILE_CELLS = 3; // the claim spreads over 96-block tiles (3 drainage cells)
 const REACH = 2400 / 96; // a Dijkstra to 2,400 blocks, in tile steps
 const KIND_COST = { downs: 1, waste: 1, fells: 1.3, wood: 1.5, snow: 1.5, marsh: 1.6, range: 2, water: 1 };
-const REGION_KINDS = ['sea', 'coast', 'range', 'fells', 'snowfield', 'waste', 'marsh', 'vale', 'wood', 'downs'];
+const REGION_KINDS = ['sea', 'coast', 'range', 'fells', 'snowfield', 'waste', 'marsh', 'vale', 'wood', 'hills', 'downs'];
 
 /**
  * Uneven sites: each block keeps one slot for certain, the rest fill by a slow seeded density field. On the sphere a
@@ -296,16 +296,20 @@ function describeRegions(world, sites, regionOf, namer) {
     }
     const share = land ? domN / land : 0;
     const highShare = land ? highN[r] / land : 0;
+    const woodShare = land ? (kinds[r].wood || 0) / land : 0;
+    // As geo/RegionKind.classify: fells only on high, open ground (a wooded height is a forest, a river cut a vale);
+    // rolling ground that is not high is hills (Ian, 2026-12-04: too many places were named Fells).
     let kind;
     if (wf >= 0.6) kind = 'sea';
     else if (wf >= 0.25) kind = 'coast';
     else if (highShare >= 0.4 || meanY >= 165) kind = 'range';
-    else if (highShare >= 0.15 || meanY >= 110 || (dom === 'fells' && share >= 0.4)) kind = 'fells';
     else if (dom === 'snow' && share >= 0.4) kind = 'snowfield';
     else if (dom === 'waste' && share >= 0.4) kind = 'waste';
     else if (dom === 'marsh' && share >= 0.4) kind = 'marsh';
+    else if (highShare >= 0.15 || meanY >= 110) kind = woodShare >= 0.45 ? 'wood' : river[r] ? 'vale' : 'fells';
     else if (river[r]) kind = 'vale';
     else if (dom === 'wood') kind = 'wood';
+    else if (dom === 'fells' && share >= 0.4) kind = 'hills';
     else kind = 'downs';
     const voice = namer.voiceFor(site.ring, Math.round(site.x), Math.round(site.z));
     const { name, stem } = namer.name(voice, kind, Math.round(site.x), Math.round(site.z));

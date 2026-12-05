@@ -1,0 +1,17 @@
+{
+  "entity": "goety:grave_monstrosity",
+  "kind": "creature",
+  "act": 5,
+  "level": 25,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "weaknesses": [
+    "blunt"
+  ],
+  "resistances": [
+    "blades"
+  ],
+  "lore": "exile_bestiary.account.goety.grave_monstrosity",
+  "behaviour": "exile_core.bestiary.goety.grave_monstrosity.behaviour"
+}

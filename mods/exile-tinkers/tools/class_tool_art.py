@@ -10,7 +10,8 @@ toward the tip, p across it, negative toward the lit top-left), as our own desig
 - Brass horn: a curving tube from a mouthpiece (the reed) to a flared bell.
 - Lute: a pear-shaped body with a rose hole and a neck to the pegbox; the strings run over both.
 
-part_art.py draws these small only (16 px): the class tools' models are not large.
+The sprites in the game come from ChatGPT drafts (tools/textures/tinkers_tool_drafts.py, #1794); these shapes are the
+frame the drafts and the modifier overlays keep to. part_art.py draws these small only (16 px): the class tools' models are not large.
 """
 from __future__ import annotations
 

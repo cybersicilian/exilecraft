@@ -1,5 +1,5 @@
 {
-  "_comment": "Exile Core's HUD wings beside the hotbar, in survival: rested; armoured and hurt with something in the off hand; then under water with air running out. Needs Exile Core: ../../gradlew runClient -PlensTour=hud -PlensMods=exile-core (run `../../gradlew jar` in mods/exile-core first). Force a face with -Dexile.hud.face=gauge|lamp to shoot the others.",
+  "_comment": "Exile Core's crown HUD over the hotbar, in survival: rested; armoured and hurt with something in the off hand; then under water with air running out. Needs Exile Core: ../../gradlew runClient -PlensTour=hud -PlensMods=exile-core (run `../../gradlew jar` in mods/exile-core first).",
   "hud": true,
   "render_distance": 6,
   "wait_ticks": 20,

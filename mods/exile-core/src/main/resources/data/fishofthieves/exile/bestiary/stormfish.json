@@ -1,0 +1,17 @@
+{
+  "entity": "fishofthieves:stormfish",
+  "kind": "critter",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#minecraft:is_ocean",
+    "minecraft:sparse_jungle",
+    "fishofthieves:tropical_island"
+  ],
+  "drops": "fishofthieves:entities/stormfish",
+  "resistances": [
+    "lightning"
+  ],
+  "lore": "exile_bestiary.account.fishofthieves.stormfish",
+  "behaviour": "exile_core.bestiary.fishofthieves.stormfish.behaviour"
+}

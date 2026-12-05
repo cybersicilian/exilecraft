@@ -4,98 +4,155 @@
     {
       "rolls": {
         "type": "minecraft:uniform",
-        "min": 4,
-        "max": 7
+        "min": 3,
+        "max": 4
       },
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "minecraft:gold_ingot",
-          "weight": 8,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 3,
-                "max": 8
-              }
-            }
-          ]
+          "type": "minecraft:loot_table",
+          "value": "exile_frontier:site/foundry/vault_metals_act5",
+          "weight": 10
         },
         {
-          "type": "minecraft:item",
-          "name": "minecraft:diamond",
-          "weight": 3,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
+          "type": "minecraft:loot_table",
+          "value": "exile_frontier:site/foundry/minerals_act5",
+          "weight": 4
         },
         {
-          "type": "minecraft:item",
-          "name": "exile_frontier:scorchsteel_ingot",
-          "weight": 6,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 5
-              }
-            }
-          ]
+          "type": "minecraft:loot_table",
+          "value": "exile_frontier:site/foundry/parts_act5",
+          "weight": 3
         },
         {
-          "type": "minecraft:item",
-          "name": "exile_frontier:bellbronze_ingot",
-          "weight": 5,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 6
-              }
-            }
-          ]
+          "type": "minecraft:loot_table",
+          "value": "exile_frontier:site/foundry/dark_arts_act5",
+          "weight": 3
         },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_frontier:site/foundry/gunsmith_act5",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_frontier:site/foundry/foci_act5",
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_frontier:site/foundry/vault_relics_act5",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_frontier:site/foundry/scroll_fine",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_frontier:site/foundry/gem",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_frontier:site/foundry/sigils_act5",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_frontier:site/foundry/glyphs_act5",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_frontier:site/foundry/hats_act5",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_frontier:site/foundry/records_act5",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_frontier:site/foundry/cosmetics_act5",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "exile_frontier:site/foundry/instruments_act5",
+          "weight": 2
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.5
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
         {
           "type": "exile_commons:coins",
           "value": {
             "type": "minecraft:uniform",
-            "min": 200,
-            "max": 600
-          },
-          "weight": 4
-        },
+            "min": 60,
+            "max": 180
+          }
+        }
+      ],
+      "name": "exile_coins"
+    },
+    {
+      "rolls": 1,
+      "entries": [
         {
-          "type": "minecraft:item",
-          "name": "minecraft:amethyst_shard",
-          "weight": 4,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 3,
-                "max": 8
-              }
-            }
-          ]
-        },
+          "type": "exile_commons:coins",
+          "value": {
+            "type": "minecraft:uniform",
+            "min": 300,
+            "max": 900
+          }
+        }
+      ],
+      "name": "exile_coins",
+      "conditions": [
         {
-          "type": "minecraft:item",
-          "name": "exile_frontier:cast_key",
-          "weight": 1
+          "condition": "minecraft:random_chance",
+          "chance": 0.7
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "exile_commons:coins",
+          "value": 30000
+        }
+      ],
+      "name": "exile_coins",
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.1
         }
       ]
     }

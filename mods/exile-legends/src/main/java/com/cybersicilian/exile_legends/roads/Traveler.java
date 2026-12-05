@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_legends.roads;
 
+import com.cybersicilian.exile_commons.town.Settlement;
+import com.cybersicilian.exile_commons.town.Townsperson;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -41,6 +43,10 @@ public final class Traveler {
     public int people;
     /** Refugees' townsperson ids, so they keep who they are in the town they reach. */
     public final java.util.List<UUID> folk = new java.util.ArrayList<>();
+    /** Their town records (skills, regard, needs), by id; a record saved before 2026-12-02 has none. */
+    public final Map<UUID, Townsperson> records = new HashMap<>();
+    /** The name of someone who walked out alone (#1720), or null: a group, or any other traveler. */
+    @javax.annotation.Nullable public String walker;
     /** Copper the traveler can pay out: a pilgrim's guide fee. */
     public long purse;
     /** A pilgrim's landmark (the Chronicle entry it walks to), or 0. */
@@ -129,6 +135,30 @@ public final class Traveler {
     public Set<UUID> escorts() {
         return company.entrySet().stream().filter(e -> e.getValue() >= ESCORT_SECONDS)
                 .map(Map.Entry::getKey).collect(Collectors.toSet());
+    }
+
+    /** Takes someone off their town's ledger and on the road as they are; a hired hand's post is left behind. */
+    public void carry(Settlement town, Townsperson p) {
+        town.remove(p.id);
+        p.employment = null;
+        p.spawnPending = false;
+        folk.add(p.id);
+        records.put(p.id, p);
+        people = folk.size();
+    }
+
+    /**
+     * Puts someone carried on a town's ledger, the same person, to be given a body there. With no bed left they are
+     * taken in unhoused: nobody who set out is lost for want of one.
+     */
+    public Townsperson settle(Settlement town, UUID id) {
+        Townsperson p = records.getOrDefault(id, new Townsperson(id, null));
+        p.housed = town.freeBedrooms > 0;
+        p.ownsBedroom = true;
+        p.spawnPending = true;
+        if (p.housed) town.freeBedrooms--;
+        town.people.add(p);
+        return p;
     }
 
     public int cargoUnits() {

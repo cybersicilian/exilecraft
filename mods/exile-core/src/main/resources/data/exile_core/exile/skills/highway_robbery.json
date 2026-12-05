@@ -1,8 +1,9 @@
 {
   "skill": "highway_robbery",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Highway Robbery. Stand and deliver. Please.",
-  "trained_by": "a traveller handing over goods at weapon-point on a road: hold a drawn weapon on a caravan, a travelling merchant or a pilgrim on a Via Romana road for three seconds (use-on-entity, one check of your gear and group against its escort). It hands over part of its cargo, or its escort fights. Reports THEFT, and ASSAULT if anyone is hurt. Standing drops with both realms on the link (R3: \"banditry is a road\").",
+  "trained_by": "holding up travellers on the road with a drawn weapon",
   "stations": "None",
   "root": {
     "name": "Highway Robbery",
@@ -12,12 +13,9 @@
     {
       "stat": "highway_robbery.cargo_handed_over",
       "at99": 0.3,
-      "text": "cargo handed over"
-    },
-    {
-      "stat": "highway_robbery.grudge_standing_lost",
-      "at99": 0.3,
-      "text": "less grudge and standing lost for a robbery without blood"
+      "text": "cargo handed over",
+      "kind": "custom",
+      "pending": "#1001"
     }
   ],
   "unlocks": [
@@ -27,7 +25,7 @@
     },
     {
       "level": 45,
-      "text": "Roadblock: a log or a cart across a Via Romana road halts the next caravan there"
+      "text": "Roadblock: a log or a cart across a road halts the next caravan there"
     },
     {
       "level": 70,
@@ -47,25 +45,25 @@
           "id": "lie_in_wait",
           "name": "Lie in Wait",
           "text": "crouched by a road, you hear caravans coming from 64 blocks",
-          "level": 15
+          "level": 5
         },
         {
           "id": "spook_the_horses",
           "name": "Spook the Horses",
           "text": "a shot over a caravan scatters its pack animals and their loads",
-          "level": 30
+          "level": 25
         },
         {
           "id": "toll_collector",
           "name": "Toll Collector",
           "text": "put up your own toll sign on a road; caravans pay a little rather than risk it",
-          "level": 50
+          "level": 40
         },
         {
           "id": "over_the_hedge",
           "name": "Over the Hedge",
           "text": "a pursuing escort loses your trail once you leave the road",
-          "level": 70
+          "level": 65
         },
         {
           "id": "legend_of_the_road",

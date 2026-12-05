@@ -25,7 +25,7 @@ class FoundingRecordTest {
         for (String k : List.of("record_starfall", "record_post_raised", "record_tower_raised", "record_workshop_raised",
                 "record_joined", "record_survivor_came", "record_married", "record_rivalry", "record_tower_fell",
                 "record_post_abandoned", "record_village_founded", "record_left_for_foundry", "record_died",
-                "record_foundry_sealed")) {
+                "record_foundry_sealed", "record_einhar_buried")) {
             TEMPLATES.put(k, "{who} " + k);
         }
         TEMPLATES.put("record_starfall", "the Starfall came down.");

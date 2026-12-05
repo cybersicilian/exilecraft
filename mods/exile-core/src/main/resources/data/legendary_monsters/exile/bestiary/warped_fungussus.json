@@ -1,0 +1,12 @@
+{
+  "entity": "legendary_monsters:warped_fungussus",
+  "kind": "boss",
+  "act": 4,
+  "level": 28,
+  "habitat": [
+    "legendary_monsters:warped_fungussus_nest"
+  ],
+  "drops": "legendary_monsters:entities/warped_fungussus",
+  "lore": "exile_bestiary.account.legendary_monsters.warped_fungussus",
+  "behaviour": "exile_core.bestiary.legendary_monsters.warped_fungussus.behaviour"
+}

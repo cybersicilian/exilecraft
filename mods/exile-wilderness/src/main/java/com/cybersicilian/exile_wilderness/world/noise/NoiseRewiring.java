@@ -16,7 +16,8 @@ import net.minecraft.world.level.levelgen.DensityFunctions;
  * Re-wires registered density functions while a RandomState is built from its settings: inside {@link #during}, each
  * reference to a listed function maps to what its wrap makes of it, so every function that reads it (heights, caves,
  * the biome climate) sees the change. Nothing else is touched, and outside {@link #during} every mapping goes on as
- * vanilla's. The hook is SeaHolderMixin, where a reference still knows the registered function it names.
+ * vanilla's. The hooks are SeaHolderMixin and SeaCoordinateMixin, where a reference (a function's argument, a
+ * spline's coordinate) still knows the registered function it names.
  *
  * <p>Pure mechanism: callers (the Boundary Seas, the Welkin) decide what to wrap. A wrap receives the function already
  * mapped and returns its replacement, whose own children must already be mapped too.

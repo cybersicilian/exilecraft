@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:tag",
+          "name": "exile_frontier:site/foundry/pictures_act4",
+          "expand": true
+        }
+      ]
+    }
+  ]
+}

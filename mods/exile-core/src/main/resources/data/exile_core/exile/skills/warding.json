@@ -1,7 +1,8 @@
 {
   "skill": "warding",
   "area": "fight",
-  "trained_by": "Healing, warding and shielding allies, and treating wounds",
+  "importance": 2,
+  "trained_by": "healing, warding and shielding allies, and treating wounds",
   "stations": "None",
   "root": {
     "name": "Warding",
@@ -11,12 +12,16 @@
     {
       "stat": "warding.healing",
       "at99": 0.5,
-      "text": "healing"
+      "text": "power of healing and holy spells",
+      "kind": "attribute",
+      "attribute": "irons_spellbooks:holy_spell_power"
     },
     {
       "stat": "warding.ward_strength",
-      "at99": 0.3,
-      "text": "ward strength"
+      "at99": 0.2,
+      "text": "less harm to allies within 8 blocks of you",
+      "kind": "harm",
+      "to": "allies"
     }
   ],
   "unlocks": [
@@ -46,25 +51,25 @@
           "id": "radiance",
           "name": "Radiance",
           "text": "bolts that hit a foe mend allies near it",
-          "level": 15
+          "level": 5
         },
         {
           "id": "soothe",
           "name": "Soothe",
           "text": "a heal calms an ally's Resonance-sickness hallucinations for a while",
-          "level": 30
+          "level": 25
         },
         {
           "id": "triage",
           "name": "Triage",
           "text": "see allies' limb health through walls",
-          "level": 50
+          "level": 40
         },
         {
           "id": "lifeline",
           "name": "Lifeline",
           "text": "link to one ally, and damage past half their health splits with you",
-          "level": 70
+          "level": 65
         },
         {
           "id": "rekindle",
@@ -82,25 +87,25 @@
           "id": "aegis_ward",
           "name": "Aegis Ward",
           "text": "shield an ally's limb against its next hit",
-          "level": 15
+          "level": 5
         },
         {
           "id": "threshold",
           "name": "Threshold",
           "text": "ward a doorway so hostiles can't pass while you hold it",
-          "level": 30
+          "level": 25
         },
         {
           "id": "spell_ward",
           "name": "Spell Ward",
           "text": "a ward on an ally takes the next spell that hits them",
-          "level": 50
+          "level": 40
         },
         {
           "id": "warded_rest",
           "name": "Warded Rest",
           "text": "allies who sleep in a room you warded wake with one injury healed",
-          "level": 70
+          "level": 65
         },
         {
           "id": "sanctuary",
@@ -118,25 +123,25 @@
           "id": "tourniquet",
           "name": "Tourniquet",
           "text": "stop a limb's bleeding yourself",
-          "level": 15
+          "level": 5
         },
         {
           "id": "splint_self",
           "name": "Splint Self",
           "text": "splint your own broken limb",
-          "level": 30
+          "level": 25
         },
         {
           "id": "second_breath",
           "name": "Second Breath",
           "text": "you can't be killed outright from above half health",
-          "level": 50
+          "level": 40
         },
         {
           "id": "field_surgeon",
           "name": "Field Surgeon",
           "text": "treat allies' limbs",
-          "level": 70
+          "level": 65
         },
         {
           "id": "last_stand",

@@ -50,7 +50,7 @@ public final class UnattendedCatch {
         int luck = (int) params.getLuck() + BaitUtils.getCombinedLuck(rod) + (angler == null ? 0 : CatchGates.luckBonus(angler));
         FishingContext context = new FishingContext(level, null, rod, level.getRandom(), at, pos, luck,
                 medium.id().getPath(), biome, TideUtils.findClosestNonWaterBiome(level, pos, 12, 2).orElse(biome),
-                level.dimension(), TideUtils.getTemperatureAt(pos, level), level.getMoonPhase(), SeasonsCompat.getSeason(level));
+                level.dimension(), TideUtils.getTemperatureAt(pos, level), level.getMoonPhase(), SeasonsCompat.getSeason(level, pos));
         CatchResult result = CatchGates.asAngler(angler, () -> Tide.FISHING_MANAGER.getFishSelector().getResult(context));
         if (result.isEmpty()) return List.of();
         BaitContents.Mutable bait = new BaitContents.Mutable(TideItemData.BAIT_CONTENTS.getOrDefault(rod, new BaitContents()));

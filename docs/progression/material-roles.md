@@ -522,8 +522,8 @@ or kept from the mods' defaults. Each move keeps the recipe's act on another ing
     Act 0-1 and soul sand is Act 4. They need a token per ring, or a ruling that the ring is the gate.
   - The Flügel Tiara and Goety's flight focus (Prometheum, Act 9). Elementium or gaia with feathers puts free
     flight at Act 8. The Act 9 metal whose role is flight is aluminium.
-  - MineTorio's dimension gate (nickel, Act 7). Non-locality is Prometheum's, which is Act 9, and the gate opens
-    the biter dimension at Act 7. Its nickel is written as field coils, which is nickel's role.
+  - MineTorio's dimension gate (nickel, Act 7). Closed 2026-12-03: the gate is cut, and the biter dimension is
+    reached down the Outlands' burrows (#1952).
   - The apiary (silver, Act 2). Its own Act 2 part is the Shardglass window or the Royal Comb, and neither has an
     item yet (DESIGN-CALLS, nature 3).
   - Satiscraftory's Mk3 lane belt is cut in the same pass (rule 2: a speed tier), so its titanium went with it.
@@ -544,9 +544,9 @@ as an Act 8 part beside its duratium.
 - Recommend (a). Not applied: implants are also where duratium is the gate, which is one of Ian's calls below.
 
 **Ian's calls (asked 2026-12-01, #1386).** Four collisions are his to settle; nothing was changed for them.
-- **Nickel and neodymium, both magnets.** Nickel is an ingredient of 27 things we ship recipes for: Oritech's
+- **Nickel and neodymium, both magnets.** Nickel is an ingredient of 26 things we ship recipes for: Oritech's
   magnetic coil (and through it every motor), the AE2 charger and inscriber, CelesTech's magnetic rolling mill, nine
-  tier I implants, the two extruders, Manifold's four parts, the dimension gate, the pulverizer, the magnetic
+  tier I implants, the two extruders, Manifold's four parts, the pulverizer, the magnetic
   stabilizer, the vent cap, the pantograph and tensioner, the freeze base, energite. Neodymium is in seven: the
   alternator and electric motor (their poles), Alex's Caves' magnetic activator, Iron's Artifice's mechanical
   components, the eyes of moss and magma, a stew.

@@ -14,6 +14,7 @@ source of truth; `tools/progression/build.py` turns it into the data the game re
 - `terraria/`: the Terraria audit (2026-11-30, #1183): every boss, biome, event, item family, NPC and mechanic of Terraria and its biggest mods, sorted by the verb it gives against what the pack already has, how the arc lines up with our acts, the narrative fit, and the build list with its issues.
 - `gems.json`: the gem roster (Ian, 2026-12-01: every socket gem is a mineral; the system is [docs/gemstones.md](../gemstones.md)): each gem's home, act, rough, cut and its one verb. `tools/progression/check_gems.py` checks it (one verb per gem, every Apotheosis gem mapped) and writes `gems.md`; CI runs it with `--check`.
 - `combat-classes.md`: the four combat archetypes (Melee, Ranged, Magic, Summoning) and what each gets at every act; `magic-by-act.md` is magic's side of it.
+- `superskills.md`: the twelve superskills over all 130 skills, their groups and perks; every new skill joins one.
 - `skills-30.md`: the 30-skill core layout that replaces the 21 skills below; the table under "Skills (21)" is stale until #547. The 30 are not a cap: more skills, uneven areas and odd-shaped constellations are fine (DESIGN-CALLS.md § skills: asymmetry is fine).
 
 The design source is the design document (https://claude.ai/artifact/JQE1ytuzYsVpaN5YUYSwCm), copied in
@@ -51,9 +52,9 @@ single rows wherever an item has its own place on the ladder.
 - `loot`: loot table changed (act-appropriate drops, cut items removed).
 - `worldgen`: where or whether it generates changed.
 - `merge`: the item stays for compatibility but is unified into another (Almost Unified or a recipe that converts it);
-  hidden from EMI.
-- `hide`: still exists (needed by another mod or a structure) but is not offered: recipe removed, hidden from EMI.
-- `cut`: removed from play: recipes and loot removed, hidden from EMI; `replaced_by` says what does the job.
+  hidden from the Catalogue.
+- `hide`: still exists (needed by another mod or a structure) but is not offered: recipe removed, hidden from the Catalogue.
+- `cut`: removed from play: recipes and loot removed, hidden from the Catalogue; `replaced_by` says what does the job.
 - `hook`: needs Exile Core (or another of our mods) to do it; the row names the issue.
 
 ## Acts
@@ -128,7 +129,7 @@ physical station (a Create press, a Tinkers smeltery) is its own station: use it
 3. **Logical completion and congruency.** A variant exists across every family it belongs to; siblings share tags,
    fuel, compost, food, ore and tool behaviour (`data/exile_core/exile/congruency/pack.json`). Fix gaps with tags.
 4. **Skeuomorphic first.** In-world surfaces over menus; menus only with a reason (AE2, Tinkers, Apotheosis, Chipped
-   benches, EMI, inventory). Guide books and quest books are hidden (the Ledger replaces them). Nobody spawns with
+   benches, inventory). Guide books and quest books are hidden (the Ledger replaces them). Nobody spawns with
    a guide: the Wake Hall's library keeps four copies of each on its shelves (Ian, 2026-12-01).
 5. **Finite early.** No infinite resource before Act 7 except Create's cobblestone generator. Infinite fluids, ore
    generators, mob farms in a box, item duplicators and free power all wait for Act 7 or Hardmode, or are cut.
@@ -224,7 +225,7 @@ No KubeJS (ROSTER.md: data packs instead). In order of preference:
     hand: `tools/tags/audit_tags.py` generates them into `datapacks/exile-tags/` (regen.sh runs it).
   - Shared `c:` and `minecraft:` tag files are written only by their owners: `#c:` material tags by the
     processing-and-materials family, `minecraft:` tags by the vanilla family. Others ask in their notes.
-- **Generated from the ledger** (never by hand): the hidden-from-EMI tag `c:hidden_from_recipe_viewers`, the EMI
+- **Generated from the ledger** (never by hand): the hidden-from-the-Catalogue tag `c:hidden_from_recipe_viewers`, the
   index, and Exile Core's act and gate table `data/exile_core/exile/progression/<family>.json`. Run
   `python3 tools/progression/build.py --index DIR --write` (it also validates every row; without `--write` it only
   reports what would change).
@@ -289,7 +290,7 @@ JSON), tags, worldgen and nested jars (`jarjar`); Minecraft's own is `1.21.1.jso
 - Storage Drawers is in as a stockpile, gated by Resonium (Act 3); compacting, conversion and void upgrades stay;
   creative and vending upgrades cut (#76). AE2 cells may hold blocks from Act 7.
 - Create Cobblestone stays (the one early infinite). Create: Power Loader only with access limited (#72). Contraption
-  Terminals stays but moves off Tom's Simple Storage onto our storage (#73).
+  Terminals and Tom's Simple Storage are cut: a contraption's chests and vaults count as nearby storage instead (#73).
 - Ars Nouveau is removed (Iron's Spells is the one magic system). Every Compat completes wood sets (#88).
 - RightClickHarvest in, Quark's Simple Harvest off, harvesting pays Farming XP and respects soil, for every crop (#101).
 - The world is laid out in act rings around the Foundry (world generation, #106, PR #105).
@@ -314,7 +315,7 @@ JSON), tags, worldgen and nested jars (`jarjar`); Minecraft's own is `1.21.1.jso
 | `nature` | dynamictrees, dynamictreesplus, dtquark, dtterralith, complicated_bees, sereneseasons, mysticalagriculture, cucumber, weather2, coroutil, autumnity, blueprint, butterflies, mysticalagradditions, enhancedcelestials2core, enhancedcelestials2defaultlunarevents |
 
 | `weathering` | immersive_weathering; moss, cracks and rust carried to every fitting block family in the pack (`families/weathering.md`) |
-| `storage` | ae2, ae2wtlib, megacells, extendedae, schematicenergistics, storagedrawers, sophisticatedbackpacks, sophisticatedcore, toms_storage, createcontraptionterminals, curios, polymorph, trashslot, merequester |
+| `storage` | ae2, ae2wtlib, megacells, extendedae, schematicenergistics, storagedrawers, sophisticatedbackpacks, sophisticatedcore, curios, polymorph, trashslot, merequester |
 | `gear` | tconstruct, mantle, apotheosis, apothic_enchanting, apothic_attributes, apothic_spawners, create_sa, creategoggles, bettercombat, firstaid, parcool, parcoolxsable, gravestone, ftbultimine, immersive_armors, distractingtrims; and every tool, weapon and armor item in every other mod |
 | `automata` | modulargolems, clay; Summoning's constructs: Modular Golems and the Clay Soldiers port (`docs/automata.md`); Friends and Foes' tuff golem rides in its file |
 | `late-tech` | oritech, celestech, rocketnautics, cyberspace; Oritech is our fork in mods/oritech, Cosmonautics is rocketnautics |

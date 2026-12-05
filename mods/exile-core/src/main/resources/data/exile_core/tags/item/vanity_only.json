@@ -1,6 +1,7 @@
 {
-  "_comment": "Fauna family: cosmetics worn only in vanity slots (tools/progression/generators/fauna).",
+  "_comment": "Cosmetics worn only in vanity slots: Exile Core's clothes and the fauna family's (tools/progression/generators/fauna).",
   "values": [
+    "#exile_core:clothes",
     {
       "id": "alexsmobs:fedora",
       "required": false

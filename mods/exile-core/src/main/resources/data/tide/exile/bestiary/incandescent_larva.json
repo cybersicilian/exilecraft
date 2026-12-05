@@ -1,0 +1,12 @@
+{
+  "entity": "tide:incandescent_larva",
+  "kind": "critter",
+  "act": 7,
+  "level": 35,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "drops": "tide:entities/incandescent_larva",
+  "lore": "exile_bestiary.account.tide.incandescent_larva",
+  "behaviour": "exile_core.bestiary.tide.incandescent_larva.behaviour"
+}

@@ -12,7 +12,11 @@ import java.util.UUID;
  * carries more and loses less. Roads are Via Romana roads (Ian, 1 Dec 2026): the world glue (RoadWorks) lays them
  * along {@link Link#route} as {@link Link#nextBlock()} advances and charts the finished road so players can travel
  * it, and a road a player charts between two towns counts as theirs ({@link #charted}). Towns no longer lay
- * minecart rails. This class decides what gets built, how fast, and what it costs.
+ * minecart rails. A realm road ({@link Link#trunk}, Ian, 2026-12-03) joins two towns of one realm on the way to its
+ * capital ({@code world/TownRealms}): it opens and is built whatever its length, and once a road it carries trade the
+ * whole way. A link whose route crosses open sea ({@link Link#sea}, #1950) is a sea lane: no road or rails are laid
+ * over the water, and boats carry it ({@link Kind#RIVER}) from the day both towns could lay a road, docks or no. This
+ * class decides what gets built, how fast, and what it costs.
  */
 public final class Transport {
     /** A kind of link, from worst to best. */
@@ -70,6 +74,18 @@ public final class Transport {
         /** The finished road is charted as a Via Romana road, with a signpost at each town. */
         public boolean charted;
         /**
+         * A realm road: town b feeds town a on the way to their realm's capital ({@code world/TownRealms}). Built
+         * whatever its length, from town a outward, and in range the whole way once it is a road.
+         */
+        public boolean trunk;
+        /**
+         * The route crosses open sea ({@code RoutePlanner.crossesSea}, #1950): a sea lane, which boats carry and no
+         * builder paves. Set when the route is surveyed ({@link #surveyed}); a road a player charts is never one.
+         */
+        public boolean sea;
+        /** The route has been read for open sea, so {@link #sea} holds. */
+        public boolean surveyed;
+        /**
          * The tab between the two towns: copper town b owes town a for staples sent on credit (negative when a owes
          * b). Paid down from the debtor's treasury before each day's trade (economy.trade.TownTrade, #1422).
          */
@@ -90,9 +106,14 @@ public final class Transport {
             return building == null ? 1 : Math.min(1, laid / length);
         }
 
-        /** Does this link carry trade and migrants at all? */
+        /** Does this link carry trade and migrants at all? A realm road does once it is a road. */
         public boolean inRange() {
-            return length <= built.range;
+            return length <= built.range || (trunk && built.ordinal() >= Kind.ROAD.ordinal());
+        }
+
+        /** Can a link of this kind span it? Any kind can span a realm road. */
+        boolean spans(Kind k) {
+            return trunk || length <= k.range;
         }
     }
 
@@ -102,9 +123,13 @@ public final class Transport {
             if (k == Kind.RIVER && !riverConnects) {
                 return false;
             }
+            return grown(k) && (k.feature == null || (featuresA.contains(k.feature) && featuresB.contains(k.feature)));
+        }
+
+        /** Are both towns big enough, and the act far enough on, for this kind (buildings aside)? */
+        boolean grown(Kind k) {
             Tier low = tierA.ordinal() < tierB.ordinal() ? tierA : tierB;
-            return low.ordinal() >= k.minTier.ordinal() && act >= k.minAct
-                    && (k.feature == null || (featuresA.contains(k.feature) && featuresB.contains(k.feature)));
+            return low.ordinal() >= k.minTier.ordinal() && act >= k.minAct;
         }
     }
 
@@ -123,6 +148,28 @@ public final class Transport {
         return link.length <= best(link, ends).range ? link : null;
     }
 
+    /**
+     * A realm road from town {@code from} to {@code toward}, the town it feeds on the way to the realm's capital,
+     * {@code straight} blocks apart: opened whatever the distance, as a worn trail that {@link #day} builds up from
+     * {@code toward}'s end.
+     */
+    public static Link trunk(UUID toward, UUID from, double straight) {
+        Link link = new Link(toward, from, (int) Math.round(straight * DETOUR));
+        link.trunk = true;
+        return link;
+    }
+
+    /**
+     * A realm road the realm no longer wants that nothing was ever done on: no road begun, no tab between the towns,
+     * and too far apart for any kind the towns could have to open it by reach. It can be dropped.
+     */
+    public static boolean idle(Link link, Ends ends) {
+        if (link.trunk || link.built != Kind.TRAIL || link.building != null || link.owed != 0 || link.charted) {
+            return false;
+        }
+        return link.length > best(link, ends).range;
+    }
+
     /** One day on a link: plan the best kind the ends now allow, and let town a's builders lay it from its market. */
     public static double day(Link link, Ends ends, int builders, Market market) {
         plan(link, ends);
@@ -133,7 +180,7 @@ public final class Transport {
     public static Kind best(Link link, Ends ends) {
         Kind best = link.built;
         for (Kind k : Kind.values()) {
-            if (k.ordinal() > best.ordinal() && ends.allows(k) && link.length <= k.range) {
+            if (k.ordinal() > best.ordinal() && allows(link, ends, k) && link.spans(k)) {
                 best = k;
             }
         }
@@ -141,10 +188,23 @@ public final class Transport {
     }
 
     /**
+     * Can the towns have this kind on this link? Over open sea only boats (#1950): no road or rails are laid over the
+     * water, and a sea lane needs no dock, since a boat puts in at any shore.
+     */
+    private static boolean allows(Link link, Ends ends, Kind k) {
+        if (!link.sea) return ends.allows(k);
+        return k == Kind.RIVER && ends.grown(k);
+    }
+
+    /**
      * Daily planning: start building the best kind the towns can now have. Kinds that need no building
      * (a river with docks at both ends) open at once.
      */
     public static void plan(Link link, Ends ends) {
+        if (link.sea && link.building != null) { // found to cross open sea: the builders stop (#1950)
+            link.building = null;
+            link.laid = 0;
+        }
         Kind target = best(link, ends);
         if (target == link.built || target == link.building) {
             return;
@@ -196,6 +256,8 @@ public final class Transport {
     public static void charted(Link link, Route route) {
         link.route = route;
         link.charted = true;
+        link.sea = false; // the player's road is on the ground, whatever it crosses
+        link.surveyed = true;
         link.paved.set(0, route.size());
         if (link.built.ordinal() < Kind.ROAD.ordinal()) link.built = Kind.ROAD;
         if (link.building != null && link.building.ordinal() <= Kind.ROAD.ordinal()) {

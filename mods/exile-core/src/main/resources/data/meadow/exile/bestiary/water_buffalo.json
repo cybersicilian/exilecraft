@@ -1,0 +1,14 @@
+{
+  "entity": "meadow:water_buffalo",
+  "kind": "creature",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#minecraft:is_savanna",
+    "#minecraft:is_river",
+    "minecraft:swamp"
+  ],
+  "drops": "meadow:entities/water_buffalo",
+  "lore": "exile_bestiary.account.meadow.water_buffalo",
+  "behaviour": "exile_core.bestiary.meadow.water_buffalo.behaviour"
+}

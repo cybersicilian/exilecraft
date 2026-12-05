@@ -1,0 +1,29 @@
+{
+ "providers": [
+  {
+   "type": "space",
+   "advances": {
+    " ": 1
+   }
+  },
+  {
+   "type": "bitmap",
+   "file": "exile_core:font/script/osvtest.png",
+   "ascent": 7,
+   "height": 8,
+   "chars": [
+    "sSaAiIeEhHzZuU",
+    "fFlLoOyY01234567",
+    ".,:;!?-'\"()",
+    "",
+    "",
+    "",
+    "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000"
+   ]
+  },
+  {
+   "type": "reference",
+   "id": "minecraft:default"
+  }
+ ]
+}

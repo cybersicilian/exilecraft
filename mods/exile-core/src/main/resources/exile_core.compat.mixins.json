@@ -12,6 +12,7 @@
     "pack.BackpackOpenPayloadMixin",
     "pack.BackpackContextItemAccess",
     "pack.TransferLockedRowsMixin",
+    "quark.ExtractLockedRowsMixin",
     "pack.CraftingUpgradeStationMixin",
     "ae2.InscriberCleanRoomMixin",
     "ae2.QuantumClusterBeamMixin",
@@ -60,11 +61,24 @@
     "oritech.OritechFirstRunMixin",
     "oritech.AcceleratorFirstRunMixin",
     "oritech.OritechFirstWorkMixin",
-    "irons.PortalFrameCrossingMixin"
+    "irons.PortalFrameCrossingMixin",
+    "irons.ScrollForgeActMixin",
+    "sereneseasons.SeasonHooksMixin",
+    "sereneseasons.ModFertilityMixin",
+    "sereneseasons.RandomUpdateHandlerMixin",
+    "sereneseasons.SeasonSensorBlockMixin",
+    "dynamictrees.SereneSeasonsSeasonProviderMixin"
   ],
   "client": [
     "pack.client.StorageScreenBandMixin",
     "firstaid.client.StatusTextMixin",
+    "firstaid.client.LoginTipMixin",
+    "firstaid.client.AdrenalineDisplayMixin",
+    "firstaid.client.AdrenalineFeedbackMixin",
+    "firstaid.client.AdrenalineWashMixin",
+    "firstaid.client.PainDisplayMixin",
+    "perception.client.ShakeStrengthMixin",
+    "monsterexpansion.client.RoarShakeMixin",
     "jumpoverfences.client.FenceHopMixin",
     "irons.client.SpellWheelKitMixin",
     "sodium.BlockRendererPaintMixin",
@@ -78,7 +92,9 @@
     "create.WrappedGetterPaintMixin",
     "celestech.client.PlanetasMoonMixin",
     "iris.CelestialUniformsSkyMixin",
-    "iris.ShadowMatricesSkyMixin"
+    "iris.ShadowMatricesSkyMixin",
+    "sereneseasons.client.SeasonColorHandlersMixin",
+    "sereneseasons.client.ModClientMixin"
   ],
   "injectors": {
     "defaultRequire": 1

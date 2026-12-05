@@ -1,0 +1,18 @@
+{
+  "entity": "tide:ember_koi",
+  "kind": "critter",
+  "act": 4,
+  "level": 20,
+  "habitat": [
+    "minecraft:the_nether"
+  ],
+  "drops": "tide:entities/ember_koi",
+  "weaknesses": [
+    "cold"
+  ],
+  "resistances": [
+    "fire"
+  ],
+  "lore": "exile_bestiary.account.tide.ember_koi",
+  "behaviour": "exile_core.bestiary.tide.ember_koi.behaviour"
+}

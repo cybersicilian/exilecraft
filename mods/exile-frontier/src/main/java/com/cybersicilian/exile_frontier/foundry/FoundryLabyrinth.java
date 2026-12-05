@@ -89,7 +89,6 @@ final class FoundryLabyrinth {
     final int layers;
     final IntFunction<FoundryBuilder.Style> styleFor;
     final IntFunction<Theme> themeFor;
-    final ResourceKey<LootTable> loot;
     private final Map<Node, Room> rooms = new LinkedHashMap<>();
     /** Fewer reachable rooms than this and the layout is redone from the next seed. */
     static final int MIN_ROOMS = 24;
@@ -100,8 +99,7 @@ final class FoundryLabyrinth {
      * @param styleFor the dressing for each layer, 0 at the top
      */
     FoundryLabyrinth(FoundryBuilder builder, ServerLevel level, long seed, int top, int maxLayers,
-                     IntFunction<FoundryBuilder.Style> styleFor, IntFunction<Theme> themeFor,
-                     ResourceKey<LootTable> loot) {
+                     IntFunction<FoundryBuilder.Style> styleFor, IntFunction<Theme> themeFor) {
         this.b = builder;
         this.level = level;
         this.seed = seed;
@@ -113,7 +111,6 @@ final class FoundryLabyrinth {
         this.layers = l;
         this.styleFor = styleFor;
         this.themeFor = themeFor;
-        this.loot = loot;
     }
 
     /** The first (top) layer's floor: the entry room under the main stair. */
@@ -223,6 +220,7 @@ final class FoundryLabyrinth {
                 }
             }
         }
+        carver.runnels(new FoundryAccents(b));
         b.addHall(new FoundryBuilder.Hall(entry.cx - entry.hx, entry.f + 1, entry.cz - entry.hz,
                 entry.cx + entry.hx, entry.f + entry.h, entry.cz + entry.hz));
         ExileFrontier.LOG.info("Foundry labyrinth: {} rooms on {} layers, Descent at {} {} {}", rooms.size(), layers,

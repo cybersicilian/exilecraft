@@ -1,0 +1,12 @@
+{
+  "entity": "tide:snatcher_squid",
+  "kind": "critter",
+  "act": 8,
+  "level": 40,
+  "habitat": [
+    "minecraft:the_end"
+  ],
+  "drops": "tide:entities/snatcher_squid",
+  "lore": "exile_bestiary.account.tide.snatcher_squid",
+  "behaviour": "exile_core.bestiary.tide.snatcher_squid.behaviour"
+}

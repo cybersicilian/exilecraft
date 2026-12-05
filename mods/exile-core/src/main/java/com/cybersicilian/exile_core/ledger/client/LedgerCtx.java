@@ -25,7 +25,9 @@ record LedgerCtx(GuiGraphics g, Font font, LedgerView view, int lx, int rx, int 
 
     int wrap(Component c, int x, int y, int colour) { return LedgerInk.wrap(g, font, c, x, y, w(), colour); }
 
-    void header(Component c, int x) { LedgerInk.header(g, font, c, x, top); }
+    void header(Component c, int x) { header(c, x, top); }
+
+    void header(Component c, int x, int y) { LedgerInk.header(g, font, c, x, y); }
 
     static Component tr(String key, Object... args) { return Component.translatable("exile_core.ledger." + key, args); }
 }

@@ -1,0 +1,34 @@
+{
+  "_note": "The law (#1427, docs/crime/law.md): written into the Diary the first time each moment happens. Fired by law/Theft, law/Witnesses and law/Arrivals with the trigger exile_commons:law.",
+  "law_owned": {
+    "trigger": "exile_commons:law",
+    "match": "owned",
+    "text": "exile_commons.hint.law.owned"
+  },
+  "law_seen": {
+    "trigger": "exile_commons:law",
+    "match": "seen",
+    "text": "exile_commons.hint.law.seen",
+    "tooltip": true
+  },
+  "law_unseen": {
+    "trigger": "exile_commons:law",
+    "match": "unseen",
+    "text": "exile_commons.hint.law.unseen"
+  },
+  "law_heat": {
+    "trigger": "exile_commons:law",
+    "match": "heat",
+    "text": "exile_commons.hint.law.heat"
+  },
+  "law_town_heat": {
+    "trigger": "exile_commons:law",
+    "match": "town_heat",
+    "text": "exile_commons.hint.law.town_heat"
+  },
+  "law_warrant": {
+    "trigger": "exile_commons:law",
+    "match": "warrant",
+    "text": "exile_commons.hint.law.warrant"
+  }
+}

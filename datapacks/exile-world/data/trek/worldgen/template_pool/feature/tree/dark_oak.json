@@ -1,0 +1,24 @@
+{
+  "_comment": "The abandoned castle's dark oaks are Dynamic Trees dark oaks (exile_core:species; README rule 1). Trek's other tree pools serve only its villages, which the pack has off.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mr_trek"
+    }
+  ],
+  "name": "dark_oak",
+  "elements": [
+    {
+      "element": {
+        "element_type": "minecraft:feature_pool_element",
+        "projection": "rigid",
+        "feature": {
+          "feature": "exile_core:species/dark_oak",
+          "placement": []
+        }
+      },
+      "weight": 1
+    }
+  ],
+  "fallback": "trek:feature/tree/dark_oak"
+}

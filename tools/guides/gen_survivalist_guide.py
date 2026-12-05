@@ -29,15 +29,15 @@ PAGES = [
     ("The First Hour",
      "Pull grass for plant fibre. Pick up loose stones and fallen sticks. Strike a tree bare-handed for a log. "
      "The barrels by the pod door hold food, torches and bandages."),
-    ("The Stump",
-     "Peel a log bare-handed for a bark strip. The strip in your one grid square makes a crafting mat; lay the mat "
-     "on a log for a crafting stump. Use its top to lay items, a side to craft. A log makes planks; two make sticks."),
-    ("Cordage",
-     "Three plant fibre twist into cordage; two cordage make a binding. To whittle a handle, hold a knife, sneak-use "
-     "a stick on a block top to lay it, then sweep the blade across it. A knife also cuts fibre from grass."),
     ("Knapping",
      "Only hard stone flakes: flint, or loose andesite, granite or basalt. Sneak-use it on a block top to lay it, "
      "sneak-use again to pick a head, then strike the chips outside the outline with another stone."),
+    ("The Stump",
+     "Set down a log and use a knife on its top: it becomes a crafting stump. Any knapped blade is a knife. Break the "
+     "stump to carry it. Use its top to lay items, a side to craft. A log makes planks; two make sticks."),
+    ("Cordage",
+     "Three plant fibre twist into cordage; two cordage make a binding. To whittle a handle, hold a knife, sneak-use "
+     "a stick on a block top to lay it, then sweep the blade across it. A knife also cuts fibre from grass."),
     ("A Tool",
      "Head, handle and binding make a tool; a knife needs no binding. Two patterns over two planks make a Tinker "
      "Station: join the parts there. Mend a tool when it wears."),

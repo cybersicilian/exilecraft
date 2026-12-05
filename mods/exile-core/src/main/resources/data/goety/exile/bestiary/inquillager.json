@@ -1,0 +1,12 @@
+{
+  "entity": "goety:inquillager",
+  "kind": "monster",
+  "act": 5,
+  "level": 42,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "drops": "goety:entities/inquillager",
+  "lore": "exile_bestiary.account.goety.inquillager",
+  "behaviour": "exile_core.bestiary.goety.inquillager.behaviour"
+}

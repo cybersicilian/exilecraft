@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:entity",
+  "random_sequence": "exile_wilderness:entities/tree_frog",
+  "pools": [
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_wilderness:tree_frog_slime"
+        }
+      ]
+    }
+  ]
+}

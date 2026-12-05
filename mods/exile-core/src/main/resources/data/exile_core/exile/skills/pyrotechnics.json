@@ -1,8 +1,9 @@
 {
   "skill": "pyrotechnics",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Pyrotechnics. Ooh. Aah.",
-  "trained_by": "launching fireworks, more for shapes you've never launched (firework use; crossbow shot).",
+  "trained_by": "launching fireworks, more for new shapes",
   "stations": "None",
   "root": {
     "name": "Pyrotechnics",
@@ -11,13 +12,17 @@
   "bonuses": [
     {
       "stat": "pyrotechnics.firework_damage",
-      "at99": 0.3,
-      "text": "firework damage"
+      "at99": 1.0,
+      "text": "firework damage",
+      "kind": "damage",
+      "damage": "minecraft:fireworks"
     },
     {
       "stat": "pyrotechnics.gunpowder_rocket",
-      "at99": 0.3,
-      "text": "less gunpowder per rocket"
+      "at99": 0.5,
+      "text": "chance a rocket craft hands back one ingredient",
+      "kind": "save",
+      "outputs": "minecraft:firework_rocket"
     }
   ],
   "unlocks": [
@@ -47,25 +52,25 @@
           "id": "crowd_pleaser",
           "name": "Crowd Pleaser",
           "text": "townsfolk who watch your show like you more",
-          "level": 15
+          "level": 5
         },
         {
           "id": "scatter",
           "name": "Scatter",
           "text": "a firework into a crowd of mobs scatters them",
-          "level": 30
+          "level": 25
         },
         {
           "id": "fuse_timing",
           "name": "Fuse Timing",
           "text": "choose exactly how high a rocket bursts",
-          "level": 50
+          "level": 40
         },
         {
           "id": "homing_rocket",
           "name": "Homing Rocket",
           "text": "a crossbow firework curves after the foe you looked at",
-          "level": 70
+          "level": 65
         },
         {
           "id": "finale",

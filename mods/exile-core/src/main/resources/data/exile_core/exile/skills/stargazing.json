@@ -1,8 +1,9 @@
 {
   "skill": "stargazing",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Stargazing. The sky is enormous and has no idea who you are.",
-  "trained_by": "looking at the night sky through a spyglass, once per direction per night (spyglass use, aimed above the horizon).",
+  "trained_by": "looking at the night sky through a spyglass",
   "stations": "None",
   "root": {
     "name": "Stargazing",
@@ -10,14 +11,11 @@
   },
   "bonuses": [
     {
-      "stat": "stargazing.spyglass_zoom",
-      "at99": 0.3,
-      "text": "spyglass zoom"
-    },
-    {
       "stat": "stargazing.falling_star_chance",
       "at99": 0.5,
-      "text": "falling star chance"
+      "text": "falling star chance",
+      "kind": "custom",
+      "pending": "#1001"
     }
   ],
   "unlocks": [
@@ -47,25 +45,25 @@
           "id": "north_star",
           "name": "North Star",
           "text": "one star always points north",
-          "level": 15
+          "level": 5
         },
         {
           "id": "make_a_wish",
           "name": "Make a Wish",
           "text": "wish on a falling star and your next catch, harvest or chest gives its best",
-          "level": 30
+          "level": 25
         },
         {
           "id": "meteor_watch",
           "name": "Meteor Watch",
           "text": "a night of watching can bring one more falling star",
-          "level": 50
+          "level": 40
         },
         {
           "id": "lunar_calendar",
           "name": "Lunar Calendar",
           "text": "see the moon's phase for the next seven nights",
-          "level": 70
+          "level": 65
         },
         {
           "id": "star_crossed",

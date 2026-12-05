@@ -1,0 +1,17 @@
+{
+  "entity": "goety:sunken_skeleton_servant",
+  "kind": "creature",
+  "act": 5,
+  "level": 25,
+  "habitat": [
+    "#minecraft:is_ocean"
+  ],
+  "weaknesses": [
+    "blunt"
+  ],
+  "resistances": [
+    "piercing"
+  ],
+  "lore": "exile_bestiary.account.goety.sunken_skeleton_servant",
+  "behaviour": "exile_core.bestiary.goety.sunken_skeleton_servant.behaviour"
+}

@@ -8,6 +8,7 @@
       "supplementaries:cage"
     ]
   },
+  "slim": true,
   "room": "museum",
   "dialogue": {
     "greet": [

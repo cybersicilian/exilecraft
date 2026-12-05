@@ -27,6 +27,7 @@ public final class ExileLegends {
         com.cybersicilian.exile_commons.world.ServiceObjectives.register(
                 (player, objective) -> com.cybersicilian.exile_legends.reeve.ReeveData.get(player.server).objectiveDone(objective));
         com.cybersicilian.exile_legends.hooks.HooksInit.init(modBus);
+        com.cybersicilian.exile_core.api.ExileServices.installChronicle(com.cybersicilian.exile_legends.world.ChronicleRecord.INSTANCE);   // the History skill reads it
         com.cybersicilian.exile_legends.book.ChronicleBookInit.init(modBus);
         com.cybersicilian.exile_legends.memorial.MemorialInit.init(modBus);
         com.cybersicilian.exile_legends.storied.StoriedInit.init(modBus);
@@ -41,6 +42,9 @@ public final class ExileLegends {
         com.cybersicilian.exile_legends.raids.RaidsInit.init(modBus);
         com.cybersicilian.exile_legends.calling.CallingInit.init(modBus);
         com.cybersicilian.exile_legends.record.RecordInit.init(modBus);
+        com.cybersicilian.exile_legends.realm.RealmInit.init();
+        com.cybersicilian.exile_legends.realm.law.HunterInit.init(modBus);   // the courts' bounty hunters (docs/crime/realm.md)
+        com.cybersicilian.exile_legends.realm.toll.TollInit.init(modBus);   // toll posts on the roads (#1914)
         com.cybersicilian.exile_legends.vermin.VerminInit.init(modBus);
         com.cybersicilian.exile_legends.seep.SeepInit.init(modBus);
         com.cybersicilian.exile_legends.heat.HeatInit.init(modBus);

@@ -2,8 +2,10 @@ package com.cybersicilian.exile.rules;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 /**
@@ -13,12 +15,29 @@ import java.util.Set;
 public final class RoomScan {
     public static final int DEFAULT_MAX_VOLUME = 4096;
 
-    public record Room(boolean enclosed, Set<Pos> interior, List<Pos> doors, int windows, int lights,
-                       List<Placed> furniture, int floorArea) {
+    /**
+     * @param windowCells the glass in the walls
+     * @param walls       wall blocks around the room, floor and ceiling included
+     * @param unworked    how many of them are bare ground ({@link BlockGrid#unworked})
+     */
+    public record Room(boolean enclosed, Set<Pos> interior, List<Pos> doors, List<Pos> windowCells, int lights,
+                       List<Placed> furniture, int floorArea, int walls, int unworked) {
         public int volume() { return interior.size(); }
+
+        public int windows() { return windowCells.size(); }
     }
 
     public record Placed(Pos pos, FurnitureSpec spec) {}
+
+    /** Every floor in the room, one over another: a column counts once for each place in it to stand, and at least once. */
+    private static int floorArea(Set<Pos> interior) {
+        Map<Long, Integer> standing = new HashMap<>();
+        for (Pos p : interior) {
+            boolean floor = !interior.contains(p.offset(0, -1, 0)) && interior.contains(p.offset(0, 1, 0));
+            standing.merge(((long) p.x() << 32) ^ (p.z() & 0xffffffffL), floor ? 1 : 0, Integer::sum);
+        }
+        return standing.values().stream().mapToInt(n -> Math.max(1, n)).sum();
+    }
 
     private static final int[][] DIRS = {{1, 0, 0}, {-1, 0, 0}, {0, 1, 0}, {0, -1, 0}, {0, 0, 1}, {0, 0, -1}};
 
@@ -31,16 +50,18 @@ public final class RoomScan {
         Set<Pos> windows = new HashSet<>();
         Set<Pos> lights = new HashSet<>();
         Set<Pos> scoredWalls = new HashSet<>();
+        int unworked = 0;
         List<Placed> furniture = new ArrayList<>();
         ArrayDeque<Pos> queue = new ArrayDeque<>();
         if (grid.kind(start.x(), start.y(), start.z()) != BlockGrid.Kind.OPEN) {
-            return new Room(false, Set.of(), List.of(), 0, 0, List.of(), 0);
+            return new Room(false, Set.of(), List.of(), List.of(), 0, List.of(), 0, 0, 0);
         }
         queue.add(start);
         seen.add(start);
         while (!queue.isEmpty()) {
             if (seen.size() > maxVolume) {
-                return new Room(false, seen, new ArrayList<>(doors), windows.size(), lights.size(), furniture, 0);
+                return new Room(false, seen, new ArrayList<>(doors), new ArrayList<>(windows), lights.size(), furniture, 0,
+                        scoredWalls.size(), unworked);
             }
             Pos p = queue.poll();
             FurnitureSpec f = grid.furniture(p.x(), p.y(), p.z());
@@ -57,13 +78,13 @@ public final class RoomScan {
                         if (scoredWalls.add(n)) {
                             FurnitureSpec wallFurniture = grid.furniture(n.x(), n.y(), n.z());
                             if (wallFurniture != null) furniture.add(new Placed(n, wallFurniture));
+                            else if (grid.unworked(n.x(), n.y(), n.z())) unworked++;
                         }
                     }
                 }
             }
         }
-        Set<Long> floor = new HashSet<>();
-        for (Pos p : seen) floor.add(((long) p.x() << 32) ^ (p.z() & 0xffffffffL));
-        return new Room(true, seen, new ArrayList<>(doors), windows.size(), lights.size(), furniture, floor.size());
+        return new Room(true, seen, new ArrayList<>(doors), new ArrayList<>(windows), lights.size(), furniture,
+                floorArea(seen), scoredWalls.size(), unworked);
     }
 }

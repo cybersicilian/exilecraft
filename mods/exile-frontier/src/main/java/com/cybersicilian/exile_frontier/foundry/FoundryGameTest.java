@@ -20,6 +20,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -155,6 +156,53 @@ public final class FoundryGameTest {
                 "an Ascent gate in " + level.dimension().location() + ", outside the landing's layer, moved the player");
     }
 
+    /** The Wake Hall has one Caretaker, nothing hurts it, and it walks to the pods. */
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void theCaretakerKeepsTheHall(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        CryoData cryo = CryoData.get(level.getServer());
+        helper.assertTrue(!cryo.pods().isEmpty(), "the Foundry has no cryopods");
+        BlockPos home = WakeDevices.caretaker(cryo.pods().get(0).at().getY() - 1);
+        level.getChunkAt(home);
+        helper.runAtTickTime(3, () -> {
+            List<CaretakerEntity> found = level.getEntitiesOfClass(CaretakerEntity.class, new AABB(home).inflate(WakeHall.R * 2));
+            helper.assertTrue(found.size() == 1, "expected one Caretaker in the Wake Hall, found " + found.size());
+            CaretakerEntity caretaker = found.get(0);
+            caretaker.hurt(level.damageSources().generic(), 100.0F);
+            helper.assertTrue(caretaker.getHealth() == caretaker.getMaxHealth(), "the Caretaker was hurt");
+            helper.assertTrue(com.cybersicilian.exile_core.cue.Dialogues.exists(CaretakerEntity.TALK),
+                    "the Caretaker's dialogue tree didn't load (see the log for its problems)");
+            for (CryoData.Pod pod : cryo.pods()) {
+                Path path = caretaker.getNavigation().createPath(pod.at().relative(pod.out(), 3), 1);
+                helper.assertTrue(path != null && path.canReach(), "the Caretaker can't walk to the pod at " + pod.at());
+            }
+            helper.succeed();
+        });
+    }
+
+    /** Whatever its bay looks like, every pod opens on clear floor, and the supply barrels can be reached. */
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void podsAndSuppliesStandInTheOpen(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        CryoData cryo = CryoData.get(level.getServer());
+        helper.assertTrue(!cryo.pods().isEmpty(), "the Foundry has no cryopods");
+        for (CryoData.Pod pod : cryo.pods()) {
+            for (int step = 1; step <= 3; step++) {
+                for (int dy = 0; dy <= 1; dy++) {
+                    BlockPos at = pod.at().relative(pod.out(), step).above(dy);
+                    helper.assertTrue(level.getBlockState(at).getCollisionShape(level, at).max(Direction.Axis.Y) < 0.3,
+                            level.getBlockState(at) + " stands in the way of the pod at " + pod.at());
+                }
+            }
+        }
+        for (BlockPos barrel : WakeHall.supplies(cryo.pods().get(0).at().getY() - 1)) {
+            helper.assertTrue(level.getBlockEntity(barrel) instanceof Container, "no supply barrel at " + barrel);
+            helper.assertTrue(Direction.Plane.HORIZONTAL.stream().anyMatch(d -> level.getBlockState(barrel.relative(d)).isAir()),
+                    "the supply barrel at " + barrel + " is walled in");
+        }
+        helper.succeed();
+    }
+
     /** The library in front of the Wake Hall holds four copies of every shelved book this game has. */
     @GameTest(template = "empty", timeoutTicks = 100)
     public static void libraryHoldsFourOfEveryGuide(GameTestHelper helper) {
@@ -166,7 +214,7 @@ public final class FoundryGameTest {
         helper.assertTrue(books.size() >= 2, "only " + books.size() + " books to shelve (the pack's own guides are two)");
         for (ItemStack book : books) {
             int copies = 0;
-            for (WakeLibrary.Spot spot : WakeLibrary.spots(y)) {
+            for (WakeLibrary.Spot spot : WakeStalls.spots(y)) {
                 if (level.getBlockEntity(spot.at()) instanceof Container shelf) {
                     for (int i = 0; i < shelf.getContainerSize(); i++) {
                         if (ItemStack.isSameItemSameComponents(shelf.getItem(i), book)) {

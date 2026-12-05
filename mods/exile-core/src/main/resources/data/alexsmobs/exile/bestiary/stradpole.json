@@ -1,6 +1,6 @@
 {
   "entity": "alexsmobs:stradpole",
-  "kind": "creature",
+  "kind": "critter",
   "act": 5,
   "level": 50,
   "habitat": [

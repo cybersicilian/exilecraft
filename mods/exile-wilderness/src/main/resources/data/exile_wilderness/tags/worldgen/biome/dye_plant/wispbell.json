@@ -1,6 +1,10 @@
 {
   "values": [
     {
+      "id": "exile_wilderness:fogwood",
+      "required": false
+    },
+    {
       "id": "terralith:cloud_forest",
       "required": false
     },

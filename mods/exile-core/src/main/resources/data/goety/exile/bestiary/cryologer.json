@@ -1,0 +1,18 @@
+{
+  "entity": "goety:cryologer",
+  "kind": "monster",
+  "act": 5,
+  "level": 42,
+  "habitat": [
+    "goety:secluded_igloo"
+  ],
+  "drops": "goety:entities/cryologer",
+  "weaknesses": [
+    "fire"
+  ],
+  "resistances": [
+    "cold"
+  ],
+  "lore": "exile_bestiary.account.goety.cryologer",
+  "behaviour": "exile_core.bestiary.goety.cryologer.behaviour"
+}

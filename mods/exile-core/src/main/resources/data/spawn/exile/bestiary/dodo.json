@@ -1,6 +1,6 @@
 {
   "entity": "spawn:dodo",
-  "kind": "creature",
+  "kind": "critter",
   "act": 2,
   "level": 20,
   "habitat": [

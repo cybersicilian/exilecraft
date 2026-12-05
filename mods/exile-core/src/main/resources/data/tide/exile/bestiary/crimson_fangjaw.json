@@ -1,0 +1,18 @@
+{
+  "entity": "tide:crimson_fangjaw",
+  "kind": "critter",
+  "act": 4,
+  "level": 20,
+  "habitat": [
+    "minecraft:the_nether"
+  ],
+  "drops": "tide:entities/crimson_fangjaw",
+  "weaknesses": [
+    "cold"
+  ],
+  "resistances": [
+    "fire"
+  ],
+  "lore": "exile_bestiary.account.tide.crimson_fangjaw",
+  "behaviour": "exile_core.bestiary.tide.crimson_fangjaw.behaviour"
+}

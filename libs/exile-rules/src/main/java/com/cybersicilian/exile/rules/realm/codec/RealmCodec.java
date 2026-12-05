@@ -67,7 +67,7 @@ public final class RealmCodec {
      * {@code outgrowSeasons}, which starts at 0. Version 1 predates regnal names: its people and lineages lack
      * {@code ordinal}, and each was the first of its name. Version 2 predates the site ledger: it starts with none.
      * Version 3 predates site names: its sites bore none. Version 4 predates beasts: it knows none (and a config from
-     * then has no roster).
+     * then has no roster). Version 5 predates plots: nobody was plotting.
      */
     @SuppressWarnings("unchecked")
     public static Map<String, Object> migrate(Map<String, Object> tree) {
@@ -83,6 +83,7 @@ public final class RealmCodec {
         if (version < 3) t.putIfAbsent("sites", List.of());
         if (version < 4) t.put("sites", withDefault(t.get("sites"), "names", List.of()));
         if (version < 5) t.putIfAbsent("beasts", List.of());
+        if (version < 6) t.putIfAbsent("plots", List.of());
         t.put("version", RealmVersion.CURRENT);
         return t;
     }

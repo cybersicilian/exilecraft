@@ -1,0 +1,15 @@
+{
+  "entity": "aether:aerwhale",
+  "kind": "creature",
+  "act": 5,
+  "level": 36,
+  "habitat": [
+    "aether:skyroot_forest",
+    "aether:skyroot_woodland",
+    "aether:skyroot_meadow",
+    "aether:skyroot_grove"
+  ],
+  "drops": "aether:entities/aerwhale",
+  "lore": "exile_bestiary.account.aether.aerwhale",
+  "behaviour": "exile_core.bestiary.aether.aerwhale.behaviour"
+}

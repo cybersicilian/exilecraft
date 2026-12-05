@@ -8,7 +8,13 @@
       "Vorsk", "Brakka", "Skel", "Murk", "Rusk", "Thrag", "Gorm", "Harg", "Kesk", "Mokk", "Nagh", "Rorn", "Slig", "Turv",
       "Vask", "Yarg", "Zarn", "Fesk", "Grax", "Kruv", "Oszak", "Dagra"],
     "bynames": ["Ashgrip", "Rustjaw", "Saltmouth", "Cinderhand", "Cold-Iron", "Shardback", "Mirefoot", "Thornwise",
-      "Bellbreaker", "Slagborn", "Glasseye", "Crookback", "Hollowsong", "Nine-Scars", "Wakeless"]
+      "Bellbreaker", "Slagborn", "Glasseye", "Crookback", "Hollowsong", "Nine-Scars", "Wakeless"],
+    "lands": ["Skarrgath", "Vrakmor", "Ghuldoth", "Morgrul", "Drogmaw", "Throkkul", "Gorvash", "Uldrek", "Naxthar",
+      "Gloamrak", "Rustmaw", "Bonegath", "Slagdoth", "Grimhask", "Kragvek", "Gallowrok", "Scabrak", "Ashgul",
+      "Dreadmaw", "Murkul", "Thulgor", "Zulgath", "Hagrot", "Brakdun", "Grevok", "Torgul", "Ruskmaw", "Sootrak",
+      "Cindermaw", "Blightgorr", "Hookrak", "Chaindoth", "Grueholt", "Vorgath", "Khorvash", "Teldrok", "Haskmar",
+      "Gutrak", "Mawdun", "Scourgul", "Rotgath", "Wormdoth", "Sloughrak", "Cragmok", "Dregvash", "Gristmaw", "Galldun",
+      "Grubnath", "Shardvek", "Hollokk"]
   },
   "parts": {
     "given": {"kind": "mix", "of": [
@@ -41,10 +47,19 @@
       "Riven", "Sunken", "Scoured", "Last", "Unwaking", "Blind", "Grey", "Broken", "Shriven", "Unmade", "Unnamed",
       "Waning", "Wretched", "Rusted", "Bellbound", "Hollow-Eyed", "Tongueless", "Outcast"],
     "family": {"kind": "derived", "from": "byname", "forms": ["%s"]},
-    "place": {"kind": "syllabic", "slots": [
-      {"parts": ["Gh", "Vrak", "Mor", "Skarr", "Ul", "Dread", "Khor", "Nax", "Grim", "Vex", "Thur", "Zul"]},
-      {"parts": ["a", "o", "u", "ag", "ok", "ur"], "chance": 0.5},
-      {"parts": ["gath", "mok", "rak", "doth", "kul", "gorr", "nath", "zir", "vek", "thar"]}]}
+    "land": {"kind": "mix", "of": [
+      {"weight": 8, "kind": "syllabic", "slots": [
+        {"parts": ["Vrak", "Mor", "Skarr", "Khor", "Nax", "Grim", "Vex", "Thur", "Zul", "Krag", "Drog", "Vor", "Brak",
+          "Gor", "Hask", "Rusk", "Teld", "Gloam", "Rust", "Bone", "Slag", "Soot", "Gall", "Grue", "Murk", "Throk",
+          "Scab", "Rot", "Dreg", "Grist", "Shard", "Ghul", "Uld", "Dread", "Kharr", "Mold", "Blight", "Carr", "Sear",
+          "Wrack", "Grave", "Cinder", "Marrow", "Pale", "Black", "Drear", "Bleak", "Lorn", "Gnash", "Skul", "Sunder",
+          "Worm", "Thrall"]},
+        {"parts": ["gath", "mok", "rak", "doth", "kul", "gorr", "nath", "zir", "vek", "thar", "maw", "gul", "drok",
+          "hask", "vash", "dun", "mar", "grul", "dek", "fang", "howl", "grim", "wrack", "mire", "reach", "spur",
+          "cleft"]}]},
+      {"weight": 2, "kind": "markov", "corpus": "lands", "order": 3, "min": 5, "max": 9},
+      {"weight": 1, "kind": "list", "corpus": "lands"}]},
+    "place": {"kind": "derived", "from": "land", "forms": ["%s"]}
   },
   "forms": {
     "person": {"{given} {byname}": 5, "{given} the {epithet}": 4, "{given} {byname} the {epithet}": 1,

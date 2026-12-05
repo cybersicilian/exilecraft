@@ -1,13 +1,18 @@
 package com.cybersicilian.exile_wilderness.world.worldmap;
 
 import com.cybersicilian.exile_wilderness.world.gazetteer.RegionTowns;
+import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.world.landmark.LandmarkPlacement;
+import com.cybersicilian.exile_wilderness.world.places.DryLand;
 import com.cybersicilian.exile_wilderness.world.rings.RingBiomeSource;
+import com.cybersicilian.exile_wilderness.world.rings.RingStructures;
 import com.cybersicilian.exile_wilderness.world.sea.BoundarySea;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
 import java.util.TreeMap;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
@@ -16,6 +21,7 @@ import java.util.function.Consumer;
 import java.util.regex.Pattern;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.tags.StructureTags;
 import net.minecraft.world.level.ChunkPos;
@@ -31,22 +37,27 @@ import net.minecraft.world.level.levelgen.structure.StructureSet;
 import net.minecraft.world.level.levelgen.structure.placement.ConcentricRingsStructurePlacement;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
 import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
 import net.neoforged.fml.ModList;
 
 /**
- * Where the overworld's structures stand, predicted for the whole map without generating it, on the surface grid the
- * map has already sampled (the height at a site is its nearest sample's): every structure set's placement is replayed (random spread region by region, concentric rings, Exile's landmark circles), each placement
- * chunk is tested as chunk generation tests it (frequency, exclusion zones), and the set's structure is chosen by
- * vanilla's weighted draw, each candidate kept only if the biome at the site is one it may stand in. Generation can
- * still turn a few down (a jigsaw that doesn't fit, a mod's own terrain check), so the sites are a forecast. Sorted
- * into settlements, landmarks and other structures. A placement of another kind is counted and left out.
+ * Where the overworld's structures stand, predicted for the whole map without generating it: every structure set's
+ * placement is replayed (random spread region by region, concentric rings, Exile's landmark circles), each placement
+ * chunk is tested as chunk generation tests it (frequency, exclusion zones, Exile's ring holds), and the set's
+ * structure is chosen by vanilla's weighted draw, each candidate kept only if its own start test passes: the one
+ * generation runs (Structure.findValidGenerationPoint), with the structure's terrain checks (Moogs' no-liquid rule,
+ * Exile's dry-ground search, a delegating structure's spawn condition, a mod's own config), the biome at its start,
+ * and {@link DryLand}. A cheap biome test on the map's surface grid (the height at a site is its nearest sample's)
+ * comes first, so only a plausible candidate runs the real one. The site is where its start stands. A jigsaw's pieces
+ * are not assembled, so one that wouldn't fit still shows: the sites are a forecast. Sorted into settlements,
+ * landmarks and other structures. A placement of another kind is counted and left out.
  */
 public final class WorldMapPlaces {
     /** One structure the map shows: id, name, layer (settlement, landmark or structure) and the mod it comes from. */
     public record Kind(String id, String name, String layer, String mod) {
     }
 
-    /** at holds (x, z, kind) triples, the site's block at the chunk's middle. */
+    /** at holds (x, z, kind) triples, the block the site's start stands on. */
     public record Result(List<Kind> kinds, int[] at, List<RegionTowns.Founded> towns, Map<String, Integer> skipped) {
     }
 
@@ -55,13 +66,20 @@ public final class WorldMapPlaces {
     private final ChunkGeneratorStructureState state;
     private final WorldMapSampler.Source src;
     private final int radius;
+    private final RegistryAccess registries;
+    private final StructureTemplateManager templates;
+    /** Structures whose own start test threw: the cheap test stands in for them (logged once each). */
+    private final Set<String> failed = ConcurrentHashMap.newKeySet();
     private final Map<Holder<Structure>, Integer> kindIndex = new ConcurrentHashMap<>();
     private final List<Kind> kinds = new ArrayList<>();
 
-    public WorldMapPlaces(ChunkGeneratorStructureState state, WorldMapSampler.Source src, int radius) {
+    public WorldMapPlaces(ChunkGeneratorStructureState state, WorldMapSampler.Source src, int radius,
+                          RegistryAccess registries, StructureTemplateManager templates) {
         this.state = state;
         this.src = src;
         this.radius = radius;
+        this.registries = registries;
+        this.templates = templates;
     }
 
     /** The surface heights the sites stand on (the map's own grid); set before run. */
@@ -91,6 +109,7 @@ public final class WorldMapPlaces {
                 progress.accept("World map: sites " + 100 * done / jobs.size() + "%");
             }
         }
+        progress.accept("World map: land structures kept off water: " + DryLand.report());
         all.sort(Comparator.<int[]>comparingInt(a -> a[2]).thenComparingInt(a -> a[0]).thenComparingInt(a -> a[1]));
         int[] at = new int[all.size() * 3];
         for (int n = 0; n < all.size(); n++) {
@@ -112,9 +131,10 @@ public final class WorldMapPlaces {
             int x = c.getMiddleBlockX();
             int z = c.getMiddleBlockZ();
             if (WorldMapSampler.onMap(src, sea, x, z) && placement.isStructureChunk(state, c.x, c.z)) {
-                Holder<Structure> pick = choose(set.value().structures(), c, x, z, source, climate);
-                if (pick != null) {
-                    out.add(new int[] {x, z, kindOf(pick, placement)});
+                int[] site = choose(set.value().structures(), c, x, z, source, climate);
+                if (site != null) {
+                    site[2] = kindOf(set.value().structures().get(site[2]).structure(), placement);
+                    out.add(site);
                 }
             }
         });
@@ -142,13 +162,16 @@ public final class WorldMapPlaces {
         }
     }
 
-    /** Vanilla's draw among a set's structures (ChunkGenerator.createStructures), the biome test standing in for generation. */
-    private Holder<Structure> choose(List<StructureSet.StructureSelectionEntry> entries, ChunkPos c, int x, int z,
-                                     BiomeSource source, Climate.Sampler climate) {
+    /**
+     * Vanilla's draw among a set's structures (ChunkGenerator.createStructures): the first that starts, as
+     * {x, z, index of its entry}, or null.
+     */
+    private int[] choose(List<StructureSet.StructureSelectionEntry> entries, ChunkPos c, int x, int z,
+                         BiomeSource source, Climate.Sampler climate) {
         int y = heightAt(x, z);
         if (entries.size() == 1) {
-            Holder<Structure> only = entries.get(0).structure();
-            return fits(only.value(), x, y, z, source, climate) ? only : null;
+            int[] at = start(entries.get(0).structure(), c, x, y, z, source, climate);
+            return at == null ? null : new int[] {at[0], at[1], 0};
         }
         List<StructureSet.StructureSelectionEntry> left = new ArrayList<>(entries);
         WorldgenRandom random = new WorldgenRandom(new LegacyRandomSource(0L));
@@ -168,13 +191,41 @@ public final class WorldMapPlaces {
                 k++;
             }
             StructureSet.StructureSelectionEntry e = left.get(k);
-            if (fits(e.structure().value(), x, y, z, source, climate)) {
-                return e.structure();
+            int[] at = start(e.structure(), c, x, y, z, source, climate);
+            if (at != null) {
+                return new int[] {at[0], at[1], entries.indexOf(e)};
             }
             left.remove(k);
             total -= e.weight();
         }
         return null;
+    }
+
+    /**
+     * Where this structure would start in this chunk, {x, z}, or null: Exile's ring hold, the cheap biome test, then
+     * the structure's own start test as generation runs it (DryLand included).
+     */
+    private int[] start(Holder<Structure> h, ChunkPos c, int x, int y, int z, BiomeSource source, Climate.Sampler climate) {
+        Structure s = h.value();
+        if (RingStructures.refuses(src.generator(), h, c) || !fits(s, x, y, z, source, climate)) {
+            return null;
+        }
+        String id = h.unwrapKey().map(k -> k.location().toString()).orElse("unknown");
+        if (failed.contains(id)) {
+            return new int[] {x, z};
+        }
+        try {
+            Optional<Structure.GenerationStub> stub = s.findValidGenerationPoint(new Structure.GenerationContext(
+                    registries, src.generator(), source, src.random(), templates, state.getLevelSeed(), c,
+                    src.heights(), s.biomes()::contains));
+            return stub.map(p -> new int[] {p.position().getX(), p.position().getZ()}).orElse(null);
+        } catch (RuntimeException ex) {
+            if (failed.add(id)) {
+                ExileWilderness.LOGGER.warn("World map: {}'s own start test failed off the game thread ({}); its sites "
+                        + "use the biome test alone.", id, ex.toString());
+            }
+            return new int[] {x, z};
+        }
     }
 
     /** The surface height at the grid sample nearest (x, z). */

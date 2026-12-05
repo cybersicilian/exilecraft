@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_wilderness.world.drainage;
 
+import com.cybersicilian.exile_core.world.prep.WorldPrep;
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.geo.drainage.Channel;
 import com.cybersicilian.exile_wilderness.geo.drainage.DrainageConfig;
@@ -16,6 +17,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ForkJoinPool;
 import java.util.stream.IntStream;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -43,7 +45,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public final class Drainage {
     static final ResourceLocation CONFIG = ExileWilderness.id("drainage/overworld.json");
     /** Bump when the plan reads the land differently, so cached readings are dropped. */
-    private static final int VERSION = 2; // 2: the surface from the final density, not the smooth one
+    private static final int VERSION = 3; // 2: the surface from the final density; 3: flat_cache at y = 0, as chunk fill
 
     private static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(Registries.FEATURE, ExileWilderness.MODID);
     public static final DeferredHolder<Feature<?>, DrainageFeature> FEATURE = FEATURES.register("drainage", DrainageFeature::new);
@@ -54,6 +56,9 @@ public final class Drainage {
             return channel.plan();
         }
     }
+
+    /** The read, as a stage of making the world (the loading screen counts its cells). */
+    static final WorldPrep.Stage READ = WorldPrep.declare("exile_wilderness:drainage", 35, 60, "Reading the land for rivers and lakes");
 
     private static final Object LOCK = new Object();
     private static volatile CompletableFuture<Optional<Planned>> pending;
@@ -66,9 +71,18 @@ public final class Drainage {
         FEATURES.register(modBus);
         NeoForge.EVENT_BUS.addListener(Drainage::onLevelLoad);
         NeoForge.EVENT_BUS.addListener(Drainage::onStarted);
+        // Every level is made and wired by then, so the read starts as soon as it can and runs beside the spawn's
+        // early generation instead of waiting for the first chunk to want its water.
+        WorldPrep.beforeSpawn(server -> {
+            ServerLevel overworld = server.overworld();
+            if (overworld != null) {
+                start(overworld);
+            }
+        });
         NeoForge.EVENT_BUS.addListener(Drainage::onStopped);
         NeoForge.EVENT_BUS.addListener(Currents::onEntityTick);
         NeoForge.EVENT_BUS.addListener(DrainageCommands::register);
+        NeoForge.EVENT_BUS.addListener(DrainageBench::register);
     }
 
     private static void onLevelLoad(LevelEvent.Load event) {
@@ -95,6 +109,11 @@ public final class Drainage {
     /** The overworld's plan, worked out on the first ask (the asker waits); null when drainage is off. */
     static Planned plan(ServerLevel level) {
         return start(level).join().orElse(null);
+    }
+
+    /** Waits for the overworld's plan, off the server thread. */
+    public static void await(ServerLevel level) {
+        start(level).join();
     }
 
     /** The plan if it is ready, without waiting; null while it is worked out or when drainage is off. */
@@ -155,7 +174,9 @@ public final class Drainage {
             DrainageCache c = cache;
             float[] rain;
             boolean cached = c != null && c.holds(key, grid.cells());
+            READ.begin(cached ? 0 : grid.cells());
             if (cached) {
+                READ.detail(Component.literal("Kept with the world from its first start"));
                 System.arraycopy(c.surface(), 0, grid.surface(), 0, grid.cells());
                 rain = c.rain();
             } else {
@@ -174,32 +195,43 @@ public final class Drainage {
                     grid.cells(), grid.cell(), cached ? "loaded from the level" : "read from the terrain",
                     (read - t0) / 1_000_000, (System.nanoTime() - read) / 1_000_000, s.streamCells(), s.lakes(),
                     s.lakeCells(), s.sealedWaters(), s.wetCells(), s.buriedCells(), config.tunnelCover());
+            READ.end();
             if (!cached) {
-                compare(grid, land);
+                Thread check = new Thread(() -> compare(grid, land), "Exile Wilderness drainage check");
+                check.setDaemon(true);
+                check.setPriority(Thread.MIN_PRIORITY);
+                check.start(); // a log line only: the plan doesn't wait on it
             }
-            Channel channel = new Channel(plan, seed);
+            Channel channel = new Channel(plan, seed, land::surfaceNear);
             return Optional.of(new Planned(channel, Watercourses.of(channel, config.riverArea()), config, ms, cached));
         } catch (RuntimeException ex) {
+            READ.end();
             ExileWilderness.LOGGER.error("Drainage: the plan failed; the overworld keeps the terrain's own water.", ex);
             return Optional.empty();
         }
     }
 
-    /** Reads every cell inside the circle (and a ring of sea past it) on all but two of the machine's cores. */
+    /**
+     * Reads every cell inside the circle (and a ring of sea past it) on all but two of the machine's cores, each with
+     * its own column-cached copy of the terrain ({@link LandSurface#forThread}), counting cells off for the screen.
+     */
     private static void read(DrainageGrid grid, LandSurface land, float[] rain) {
         int threads = Math.max(1, Runtime.getRuntime().availableProcessors() - 2);
         ForkJoinPool pool = new ForkJoinPool(threads);
+        ThreadLocal<LandSurface> local = ThreadLocal.withInitial(land::forThread);
         try {
             pool.submit(() -> IntStream.range(0, grid.cells()).parallel().forEach(k -> {
+                READ.advance(1);
                 if (grid.sink(k)) {
                     grid.surface()[k] = grid.seaLevel() - 20;
                     rain[k] = 1;
                     return;
                 }
+                LandSurface mine = local.get();
                 int x = (int) grid.centre(grid.col(k));
                 int z = (int) grid.centre(grid.row(k));
-                grid.surface()[k] = land.surface(x, z);
-                rain[k] = land.rain(x, z);
+                grid.surface()[k] = mine.surface(x, z);
+                rain[k] = mine.rain(x, z);
             })).join();
         } finally {
             pool.shutdown();

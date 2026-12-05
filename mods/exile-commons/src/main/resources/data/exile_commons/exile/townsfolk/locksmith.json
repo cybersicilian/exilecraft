@@ -1,0 +1,56 @@
+{
+  "_comment": "The locksmith (docs/crime/stores.md): sells lockpicks and the three locks (exile_core lockpick/LockItems). Comes once someone in town carries a lock or a pick. Fitting a lock needs no one: sneak-use it on a door or container.",
+  "name": "Locksmith",
+  "order": 55,
+  "arrival": {
+    "kind": "holding",
+    "items": [
+      "exile_core:lockpick",
+      "exile_core:iron_lock",
+      "exile_core:brass_lock",
+      "exile_core:steel_lock"
+    ]
+  },
+  "slim": true,
+  "room": "bedroom",
+  "dialogue": {
+    "greet": [
+      "exile_commons.locksmith.greet.1",
+      "exile_commons.locksmith.greet.2",
+      "exile_commons.locksmith.greet.3"
+    ]
+  },
+  "goods": [],
+  "wares": [
+    {
+      "item": "exile_core:lockpick",
+      "count": 1,
+      "copper": 30
+    },
+    {
+      "item": "exile_core:iron_lock",
+      "count": 1,
+      "copper": 60
+    },
+    {
+      "item": "exile_core:brass_lock",
+      "count": 1,
+      "copper": 150,
+      "per_day": 2
+    },
+    {
+      "item": "exile_core:steel_lock",
+      "count": 1,
+      "copper": 300,
+      "after": "boss/foundry_keeper",
+      "per_day": 2
+    }
+  ],
+  "likes": [
+    "smith",
+    "guard"
+  ],
+  "dislikes": [
+    "exile_commons:fence"
+  ]
+}

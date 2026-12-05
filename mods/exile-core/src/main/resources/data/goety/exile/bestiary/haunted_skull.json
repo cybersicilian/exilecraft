@@ -1,0 +1,14 @@
+{
+  "entity": "goety:haunted_skull",
+  "kind": "creature",
+  "act": 5,
+  "level": 25,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "weaknesses": [
+    "blunt"
+  ],
+  "lore": "exile_bestiary.account.goety.haunted_skull",
+  "behaviour": "exile_core.bestiary.goety.haunted_skull.behaviour"
+}

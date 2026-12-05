@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_wilderness.world.places;
 
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.geo.DiscoveryXp;
 import com.cybersicilian.exile_wilderness.geo.Geography;
@@ -20,7 +21,8 @@ import net.neoforged.fml.event.lifecycle.InterModProcessEvent;
  * finds for themselves (a region, river, lake, peak, village or landmark) comes here once: the first on the server is
  * written down by name, and the place's title says "Discovered by" them for everyone after. XP goes through Exile
  * Core, which hands over its award over IMC ("exploration_xp": a BiConsumer of ServerPlayer and base XP), so neither
- * mod needs the other; without Core no XP is given and the names are still kept.
+ * mod needs the other; without Core no XP is given and the names are still kept. The region and the land that hold the
+ * world spawn are written down like the rest but train nothing: every character wakes in them.
  */
 public final class Discoveries extends SavedData {
     private static final String FILE = "exile_wilderness_discoveries";
@@ -78,13 +80,13 @@ public final class Discoveries extends SavedData {
         boolean first = !d.firsts.contains(key);
         if (first) {
             CompoundTag e = new CompoundTag();
-            e.putString("by", player.getGameProfile().getName());
+            e.putString("by", Characters.name(player));
             e.putUUID("uuid", player.getUUID());
             e.putLong("day", server.overworld().getDayTime() / 24000L);
             d.firsts.put(key, e);
             d.setDirty();
         }
-        double xp = xp(player, kind, at, first);
+        double xp = xp(player, key, kind, at, first);
         if (xp > 0 && award != null) {
             award.accept(player, xp);
         }
@@ -92,24 +94,26 @@ public final class Discoveries extends SavedData {
                 kind, first ? " first on the server" : "", Math.round(xp));
         String by = d.firsts.getCompound(key).getString("by");
         Component line = label.copy();
-        String in = kind.equals("region") ? null : LandmarkDiscovery.regionOf(player, at);
+        String in = PlaceDiscovery.area(kind) ? null : LandmarkDiscovery.regionOf(player, at);
         if (in != null) { // places nest: a landmark, village, peak or river lies in a region
             line = Component.translatable("exile_wilderness.place_in", label, in);
         }
         return line.copy().append(Component.literal(" · ")).append(Component.translatable("exile_wilderness.discovered_by", by));
     }
 
-    private static double xp(ServerPlayer player, String kind, BlockPos at, boolean first) {
+    private static double xp(ServerPlayer player, String key, String kind, BlockPos at, boolean first) {
         DiscoveryXp rule = Places.discoveryXp();
         Geography g = Places.of(player.server.overworld());
-        if (rule == null || g == null) {
+        BlockPos wake = player.server.overworld().getSharedSpawnPos();
+        if (rule == null || g == null || g.holds(key, wake.getX(), wake.getZ())) {
             return 0;
         }
         if (unit <= 0) {
             int border = RingInstaller.borderRadius() > 0 ? RingInstaller.borderRadius() : 10000;
             unit = rule.unit(g.regions().cells(), border);
         }
-        int ring = player.level() == player.server.overworld() ? g.regions().cells().ringOf(g.regions().cells().cellAt(at.getX(), at.getZ())) : 0;
+        int ring = player.level() == player.server.overworld()
+                ? DiscoveryXp.ring(g.regions().cells(), at.getX(), at.getZ()) : rule.offMapRing();
         return rule.xp(unit, kind, ring, first);
     }
 }

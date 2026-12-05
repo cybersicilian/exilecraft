@@ -13,10 +13,10 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
 /**
- * Vanilla's crafting grids (the inventory's, now one cell, and any crafting menu) are "your own grid": they make only
+ * Vanilla's crafting grids (the inventory's 2x2, now shut, and any crafting menu) are "your own grid": they make only
  * what {@link StationAssignments} allows {@link StationAssignments#HAND}. A recipe that belongs to a station crafts
- * only there. When the first match is a station's, another match your own grid may make (a log makes planks at the
- * stump, but a stump in your hands) is used instead.
+ * only there. When the first match is a station's, another match your own grid may make (a recipe your
+ * hands own over a station's on the same items) is used instead.
  */
 @Mixin(CraftingMenu.class)
 abstract class CraftingMenuStationMixin {

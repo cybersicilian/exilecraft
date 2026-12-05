@@ -1,0 +1,51 @@
+{
+  "name": "Umvuthi",
+  "people": "exile_legends:umvuthana",
+  "species": [
+    "umvuthana"
+  ],
+  "kin": [],
+  "sounds": {
+    "kind": "phonetic",
+    "onsets": {
+      "mv": 2,
+      "nk": 1,
+      "v": 3,
+      "z": 2,
+      "t": 3,
+      "k": 3,
+      "m": 3,
+      "n": 2,
+      "th": 2,
+      "w": 2,
+      "b": 2,
+      "nd": 1
+    },
+    "nuclei": {
+      "u": 4,
+      "a": 4,
+      "i": 3,
+      "o": 2,
+      "e": 2
+    },
+    "codas": {
+      "n": 1,
+      "m": 1
+    },
+    "onset_chance": 0.95,
+    "coda_chance": 0.06,
+    "final_coda_chance": 0.06
+  },
+  "speakers": [
+    "mowziesmobs:umvuthana",
+    "mowziesmobs:umvuthana_crane",
+    "mowziesmobs:umvuthana_raptor"
+  ],
+  "mutters": [
+    "exile_core.mutter.umvuthi.1",
+    "exile_core.mutter.umvuthi.2",
+    "exile_core.mutter.umvuthi.3",
+    "exile_core.mutter.umvuthi.4",
+    "exile_core.mutter.umvuthi.5"
+  ]
+}

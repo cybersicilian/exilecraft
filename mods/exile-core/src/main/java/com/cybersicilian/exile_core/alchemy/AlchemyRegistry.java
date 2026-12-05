@@ -74,6 +74,10 @@ public final class AlchemyRegistry {
     public static final Supplier<BlockEntityType<AlchemistCauldronBlockEntity>> CAULDRON_BE =
             BLOCK_ENTITIES.register("cauldron",
                     () -> BlockEntityType.Builder.of(AlchemistCauldronBlockEntity::new, CAULDRON.get(), CLAY_CAULDRON.get()).build(null));
+    /** The Alchemy bench, the apothecary's hub: its entity hosts the recipe-card rack (Ian, 2026-12-03). */
+    public static final Supplier<BlockEntityType<AlchemyBenchBlockEntity>> BENCH_BE =
+            BLOCK_ENTITIES.register("alchemy_bench",
+                    () -> BlockEntityType.Builder.of(AlchemyBenchBlockEntity::new, BENCH.get()).build(null));
 
     // --- items ---
     public static final DeferredItem<BlockItem> CAULDRON_ITEM = ITEMS.registerSimpleBlockItem(CAULDRON);

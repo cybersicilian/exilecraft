@@ -1,0 +1,11 @@
+{
+  "entity": "ars_nouveau:wixie",
+  "kind": "creature",
+  "act": 4,
+  "level": 20,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "lore": "exile_bestiary.account.ars_nouveau.wixie",
+  "behaviour": "exile_core.bestiary.ars_nouveau.wixie.behaviour"
+}

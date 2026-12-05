@@ -57,6 +57,16 @@ public final class FieldWater {
     static void init() {
         NeoForge.EVENT_BUS.addListener(FieldWater::onPre);
         NeoForge.EVENT_BUS.addListener(FieldWater::onPost);
+        NeoForge.EVENT_BUS.addListener(FieldWater::onHarvest);
+    }
+
+    /** A ripe crop taken by hand from a field kept watered in a dry place trains Hydrology (#2145). */
+    private static void onHarvest(net.neoforged.neoforge.event.level.BlockEvent.BreakEvent e) {
+        if (!(e.getLevel() instanceof ServerLevel level)) return;
+        BlockState state = e.getState();
+        if (!(state.getBlock() instanceof net.minecraft.world.level.block.CropBlock crop) || !crop.isMaxAge(state)) return;
+        if (fieldAt(level, e.getPos(), state) == Irrigation.Field.WATERED)
+            com.cybersicilian.exile_core.event.HandActs.fieldHarvested(e.getPlayer());
     }
 
     /** What the rule makes of the crop at {@code crop}, or null when it is not standing on farmland. */

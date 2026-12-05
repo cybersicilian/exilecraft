@@ -45,19 +45,16 @@ REMAP = {
     "key.parcool.hide_in_block": (U, "C is crawl, always live"),
     "key.loadToolbarActivator": (U, "creative hotbar saving; the pack is survival"),
     "key.saveToolbarActivator": (U, "creative hotbar saving; the pack is survival"),
-    "key.toms_storage.open_terminal": (U, "storage terminals are opened in the world (#73)"),
     "mod.chiselsandbits.keys.reset-caches": (U, "debug"),
     "petrolpark.key.qEFFWE": (U, "debug"),
     "petrolpark.key.deleteItem": (U, "debug"),
     # Always-live keys that shared a letter with another always-live key.
     "supplementaries.keybind.quiver": ("key.keyboard.v", "mod default; listed so a later change is noticed"),
-    "key.voice_chat": ("key.keyboard.n:CONTROL", "V is spell casting; the N family is voice chat"),
-    "key.voice_chat_group": (U, "reached from the voice chat menu"),
-    "key.hide_icons": (U, "reached from the voice chat menu"),
     "key.sophisticatedbackpacks.inventory_interaction": ("key.keyboard.c:SHIFT", "C is crawl"),
     "keybinds.give_up": ("key.keyboard.g:CONTROL", "G is accessories; giving up should take two keys"),
+    "keybinds.show_wounds": (U, "no menus: the HUD figure and the Ledger's Body page show the wounds, Core's bandages treat from the hand (#80)"),
     "create_mobile_packages.keyinfo.open_portable_stock_ticker": ("key.keyboard.apostrophe", "G is accessories"),
-    "create_mobile_packages.keyinfo.open_player_networks_screen": ("key.keyboard.h:CONTROL", "H is wounds"),
+    "create_mobile_packages.keyinfo.open_player_networks_screen": ("key.keyboard.h:CONTROL", "mod default's H sat beside First Aid's wounds; kept off the plain key"),
     "key.oritech.augment_screen": ("key.keyboard.g:SHIFT", "G is accessories"),
     "key.celestech.implante_modo": ("key.keyboard.n:ALT", "implants are worn inside; their keys live on Alt"),
     "key.celestech.implante_sobremarcha": ("key.keyboard.g:ALT", "implants live on Alt"),
@@ -68,7 +65,7 @@ REMAP = {
     "key.celestech.visor_alternar": ("key.keyboard.v:ALT", "V is spell casting"),
     "key.celestech.visor_prospectar": ("key.keyboard.b:ALT", "B is the backpack"),
     "key.jetpack.toggle_active.description": ("key.keyboard.j:ALT", "G is accessories; J is the Ledger"),
-    "key.jetpack.toggle_hover.description": ("key.keyboard.h:ALT", "H is wounds"),
+    "key.jetpack.toggle_hover.description": ("key.keyboard.h:ALT", "worn gear lives on Alt"),
     # A rule may not take chat or movement keys, so these tool keys sit on Alt even with the rule.
     # Both shift keys of a vehicle on C would tie with the vehicle console's C.
     "tfmg.keyinfo.transmission_shift_up": ("key.keyboard.page.up", "C and V are the console's; Page Up/Down shift gears"),
@@ -77,6 +74,9 @@ REMAP = {
     "key.irons_artifice.open_modifier_menu": (U, "the vise replaces Iron's modifier menu; the server refuses its packet"),
     "key.ntgl.attachments": (U, "the vise replaces NTGL's attachment screen"),
     "key.ntgl.leave": (U, "G is accessories; NTGL's power armor is cut (guns.csv: NTGL is CGS's runtime only)"),
+    # M is the atlas (Ian, 2026-12-04); what sat beside it keeps its letter on a modifier.
+    "key.mute_microphone": ("key.keyboard.m:CONTROL", "M is the atlas; on Ctrl a map press never mutes you"),
+    "key.goety.lich.nightVision": ("key.keyboard.m:SHIFT", "M is the atlas; only a lich uses it"),
 }
 REMAP.update({f"key.ntgl.debug_{k}": (U, "NTGL's model-tuning debug keys") for k in (
     "x_add", "x_sub", "y_add", "y_sub", "z_add", "z_sub", "rx_add", "rx_sub", "ry_add", "ry_sub", "rz_add", "rz_sub",

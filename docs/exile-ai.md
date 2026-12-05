@@ -3,7 +3,9 @@
 Ian, 2026-12-01: "Once the world is generated, I want you to use AI to generate questlines and flesh in the world.
 For this system I want you to use Dwarf Fortress to help generate history, and Skyrim to model inspiration for quest
 lines, character arcs, etc." Then: "this should synergize with Jev, btw, to wrap around Exile AI, a core of
-generative AI features to flesh out the world, orchestrate the story, and develop narrative events."
+generative AI features to flesh out the world, orchestrate the story, and develop narrative events." Later: emergent
+stories and events like CK3 and Skyrim, adapting when characters die (§ Emergent stories). Then: "another major
+inspiration for narrative and story telling here is Rimworld btw" (§ RimWorld's part).
 
 Status: **planned**, with Ian's calls in (§ Calls for Ian). Epic [#1649](https://github.com/cybersicilian/exilecraft/issues/1649);
 phase issues under § Phases.
@@ -21,6 +23,8 @@ phase issues under § Phases.
   lands, and with no key, budget or network the whole system runs on templates.
 - **Dwarf Fortress itself is the yardstick**, not the engine: a dev-time tool compares our histories with DF legends
   exports, so the history has the variety good quests need.
+- **RimWorld sets the pace and the small stories**: one storyteller spaces every human trouble so each can be felt and
+  answered, and people's moods, memories, ties and pasts make stories of their own.
 
 ## Where it sits
 
@@ -36,7 +40,7 @@ world plan ─▶ history (realm rules, DF-style) ─▶ site ledger, frozen
 
 ## Rules
 
-1. **Rules own facts; AI proposes.** This is the split the simulation server already has (realms R4). Exile AI
+1. **Rules own facts; AI proposes.** This is the split the simulation has ([spacetime.md](spacetime.md)). Exile AI
    returns typed proposals (a questline, a figure's want, a narrative event), and pure rules accept them into the
    **story ledger** or drop them. Nothing the writer says becomes true because it was written.
 2. **Text says only what happened** (lore-generation rule 4), for AI text too. Every claim in written text cites a
@@ -118,6 +122,84 @@ realm issue):
 | **The main quest** | **The saga**: the Starfall spine and the acts stay authored (the advancement tabs). Each world adds one saga, its central conflict picked from its own history (a house's century-old claim, a beast that razed a kingdom, a usurper's line) and threaded across the acts as each act band opens. It gates nothing | The whole ledger, the act table |
 | **The journal and the compass** | **The Ledger's Journal spread** (entries in the player's own hand) and **atlas pins**. No quest log menu, no HUD tracker ([feedback.md](feedback.md)) | Ledger, atlas |
 
+## RimWorld's part: the pace, and the small stories
+
+Ian, 2026-12-01: "another major inspiration for narrative and story telling here is Rimworld btw". RimWorld's lesson:
+a story is pressure on people you know, spaced so each blow can be felt and answered. Much of its ground is built
+already in Legends (moods, memories, ties, raid pressure, art that shows what happened). What is new is one pace,
+riches, three breaks and townsfolk with a past. CK3's events (§ Emergent stories) say who acts; this says when.
+
+| RimWorld does | Exile AI does | Built from |
+| --- | --- | --- |
+| **A storyteller** paces everything: Cassandra rises and rests, Phoebe is quiet, Randy does as he likes | **One pace for every world** (Ian's card): rise, peak, rest, over all people's doings (§ The pace). No storyteller to pick | Raids' and invasions' rest days (built), § Narrative events' season budget, the event budget (#1698); new `Pacing`, [#1718](https://github.com/cybersicilian/exilecraft/issues/1718) |
+| **Threat points** from wealth and colonists, eased after losses | **Raid pressure** reads size, smoke and, new, the town's **riches**; a hurt town's pressure falls and climbs back (Ian's card). The act still picks who comes, and party scaling sizes bosses | Legends `ThreatPressure` (built: `SIZE`, `POLLUTION`, `EVOLUTION`, `WEALTH`) and `Pacing.ease`, [#1719](https://github.com/cybersicilian/exilecraft/issues/1719) |
+| **A mix of incidents**, good ones among the bad | Each event has a **tone** (kindness, news, trouble, threat). In a rest only kindness and news come, and after a loss a kindness comes first: a friend's gift, a linked town's aid, a visitor | #1698's catalogue, relief's `TownTies` aid (built), travelling merchants (built) |
+| **Letters that say what is coming**, and quests that name their danger | **A sign before every strike**: the herald names an invasion's side and roles, a plot shows a sign, a black mood is said a day early. A letter that asks something **names its price** beside each reply (who will take it as a wrong, what it risks), from the ledger | Invasion herald (built), plots' sign (#1697, built), `Words.letter` replies (#1698) |
+| **Needs and moods, then mental breaks** | **Black moods**: refuse, sulk, quarrel (built), and Ian's three: **walk out, come to blows, drink the stores**. Each shows a sign and can be headed off; none kills | Legends `FolkRules` and `Breaks` over Commons' needs and mood, [#1720](https://github.com/cybersicilian/exilecraft/issues/1720) (§ The pace, Built) |
+| **Thoughts**: named, weighted, fading | **Memories**, which talk says aloud. An event leaves one on every townsperson it touched, so the next talk knows of it | Legends `Memory` (built); written by #1698 and [#1718](https://github.com/cybersicilian/exilecraft/issues/1718)'s hurts |
+| **Opinions, romances, rivalries, social fights** | **Ties** forming, marrying and souring are event sources: a courtship, a feud, a mentor's pride. Players have ends of their own | Legends `Tie` and family (built), player ties (#1696) |
+| **Inspirations** | **The Calling**: a maker seized by a work, with grief when it fails | Legends `calling/` (built) |
+| **Backstories**: a childhood and an adulthood | **A past**: two ledger facts, where they come from and what befell them, with a memory and a tie to it. A player's own past is their background, which the story never adds to | New [#1721](https://github.com/cybersicilian/exilecraft/issues/1721); figures through #1658; [characters.md](characters.md) |
+| **Arrivals with strings**: a chased refugee, a wanderer, a raider who is your colonist's brother | Refugees and pilgrims come from real towns (built), and a fugitive on the road is a scene (#1699). A raid leader who is someone's kin waits on exile facts in the history (#1665) | `RoadPlanner` (built), #1699, #1665 |
+| **Tales, and art that depicts them** | **The Chronicle is the tale recorder.** A memorial is carved with a nearby entry, a relic depicts one, gear keeps its deeds, and an artifact's engraving is its first notable deed. Songs wait on the history's works (#1665) | Memorials, the Calling's relics, storied gear (all built), R9 `ArtRecipe` (rules built, #1425) |
+| **Losing is a story** | Nobody is essential: a lost invasion sacks the town and calls its friends, and questlines adapt to the dead | Relief, the sack, `Adapt` (#1695, built) |
+
+### The pace
+
+**One tension per town**, shared by everyone in it (the pack is played together); a party on the road carries its own
+(#262). It remembers what was loud, how many **seen days** ago (days with a player near enough to be raided), and how
+badly the town was hurt. Anything loud asks it first. Rules, with defaults to tune on
+[#1718](https://github.com/cybersicilian/exilecraft/issues/1718):
+
+1. **It times people, not the world.** Raid bands, invasions, plots' strikes on players and trouble events ask it.
+   Storms, floods, plague, Starfalls and beasts are read as loud and never held, made or chosen: the storyteller is
+   never why a tornado came.
+2. **Rise, peak, rest.** After a loud moment, a rest of 5 seen days; after two within 14, 10. Past the rest each quiet
+   day lifts the odds of what already wants to come by a tenth, to half again at most, so a long peace ends by
+   itself.
+3. **It only holds, and only before the sign.** Raid pressure, invasion chances and plots decide what wants to come;
+   the pace says "not yet". What was heralded or signed comes.
+4. **Hurt is eased.** A sack, the dead of a raid or lapsed relief cuts raid pressure by up to half. It heals over 14
+   seen days, twice as fast once the relief asks are met, so helping is the way back.
+5. **Riches draw eyes; needs don't.** Wealth is the town's treasury and its stock above its own four-day target, on a
+   log curve capped at full smoke's weight. A player's pack, chests and bank never count. The raid's Chronicle line
+   names what drew it, so it can be answered: spend it, guard it, clean the air.
+6. **The season's budget sits under it.** The director still opens at most two questlines a realm a season; the pace
+   decides the day.
+
+**Built ([#1718](https://github.com/cybersicilian/exilecraft/issues/1718); rules tested, not booted).** `story` `Pacing` keeps a `Tension` per place: `may` (a `Blow`
+or an event's `Tone`), `blow`, `odds`, `hurt`, `relieved`, `ease`. A place just met starts with a rest. The same
+trouble going on (a herald, its night, its end) counts once, and its rest starts when it ends. After a peak's long
+rest the count starts over, so what always wants to come falls on seen days 5, 10, 20, 25, 35, 40. Legends
+`pace/TownPace` saves each town's. Raid bands and invasions ask it: a raid's five-day rest is now the town's shared
+one, and an invasion asks before its herald. A toll (the Long Toll) is the players' own choice, so it is counted and
+not asked. Hurts: a lost invasion 1, a disaster a half, lapsed relief a quarter, each townsperson killed under attack a
+fifth. `PacingTest` runs 20 seeded years. Still to ask it: plots' strikes and events
+([#1698](https://github.com/cybersicilian/exilecraft/issues/1698)), the seasonal pass ([#1662](https://github.com/cybersicilian/exilecraft/issues/1662)), beasts' raids as blows ([#1694](https://github.com/cybersicilian/exilecraft/issues/1694)).
+
+**Built ([#1719](https://github.com/cybersicilian/exilecraft/issues/1719); rules tested, not booted).** Riches are Commons' `Settlement.riches`: the treasury plus each
+good's stock over its own target, at base value. `ThreatPressure.WEALTH` reads them on a log curve: ten topaz draw
+about 6, a sapphire about 21, ten sapphires or more 40. `RaidDirector` reads every town's pressure through
+`Pacing.ease`, so a hurt town is likelier to be passed over and draws a smaller band. A raid's Chronicle line says
+what drew it most (`RaidCause`: its size, the smoke over it, the smoke of years, its riches). Invasions keep their
+own chances and read only the rest.
+
+**Built ([#1720](https://github.com/cybersicilian/exilecraft/issues/1720); rules tested, not booted).** Legends `folk/Breaks`. A trait picks the break
+(`traits.json` `black_mood`: solitary and restless folk `walk_out`, hot-tempered `come_to_blows`, night owls `drink`).
+The black mood only **says** it: talk and the Census Board give the line ("I have half a mind to go.") for a day, and a
+later dawn brings it, one a town a day, unless it was headed off:
+
+| Break | What happens | Headed off by |
+| --- | --- | --- |
+| Walk out | To the linked town with a bed they like best, else a rival town's in road range. A letter on the Census Board for eight days gives the strongest bad memory or the worst need. They walk as a named traveler and settle as the same person (skills, regard, memories, ties) | Talk, a liked gift; before dawn their liked room built, the need met, or mood at 30 |
+| Come to blows | Two rivals fight in the street, eight seconds of fists if it is seen, by the rules if not. Nobody goes under 20 of 40 health. The loser smarts, and kin may take their side | Talk; a hit on either (it lands on neither); a guard of the watch |
+| Drink the stores | They keep to the tavern and drink two units an hour, never past half the stock they sat down to | Talk, food, company (a player for half a minute, or a friend in a fair mood), a guard |
+
+What can't be done turns into the old moods: no rival quarrels; no road, tavern or drink sulks. **Commons' clock** for
+its unhappiest (`Migration.clock`) asks Legends first, which has them say they may go instead. A grown child leaving
+for a room of their own still goes, and leaves a letter. Refugees travel the same way now, so they arrive as
+themselves, with a body. Letters you answer are [#1698](https://github.com/cybersicilian/exilecraft/issues/1698): it takes these as events and their letters as its first.
+
 ## What a questline is
 
 A `Questline` is a pure record in `libs/exile-rules` `story`:
@@ -171,15 +253,48 @@ history told.
   Jev replaces (#1656).
 - **Spread.** Each house is patron of two questlines before any house gets more, and each archetype is capped at
   four. A world with few houses fills its quota of 24 in further rounds of two per house.
-- **The test.** `StoryDirectorTest` prints seed 2027: 19 questlines (8 kinds plus order lines), none turned down,
-  read and planned in well under a second. Seeds 7, 11, 2027, 3 and 42 each give 14 to 20 questlines, and nine
-  archetypes fire across them. Investigation needs a pact broken between two living houses and has not fired yet.
-  The same seed gives the same questlines.
+- **Variety** (#1729). A questline has a tenor (the question it puts, which picks the roads that open) and a mood (how
+  it is told), both from its facts. `Variety` picks the telling least like what the plan and the memory hold, and a
+  storyline (an order line or a figure's arc) leads with a tenor no other does and moves from one mood to another.
+  Guards and tables: docs/quest-script.md § Variety. In play: [#1732](https://github.com/cybersicilian/exilecraft/issues/1732).
+- **The test.** `StoryDirectorTest` prints seed 2027: 17 questlines, none turned down, read and planned in well
+  under a second. Seeds 7, 11, 2027, 3 and 42 give 16 to 24 questlines each, and ten archetypes fire across them
+  (Investigation among them). The same seed gives the same questlines.
 - **What the history taught it.** Reeve houses die out fast (#1562). Some seeds end with 10 to 16 living houses, most
   raised late, so few unsettled wrongs join two living houses. Before the site ledger landed, seed 7 had 125 such
   wrongs and none between living houses. So the director also reads what outlives houses: towns in need, heirlooms,
   new lords, and the grown children of the war dead. Longer-lived houses (#1562) feed the feud hooks unchanged.
-  Ruins, tombs, battlefields and lairs become hooks once the director reads the site ledger (#1633, #1680).
+  Tombs, battlefields, vaults, ruins and lairs are now hooks too (§ Places in the story).
+
+### Places in the story
+
+**Built (#1680, `story` `SiteLeads`).** The director reads the site ledger (lore-generation § sites, #1633) and the
+beasts (#1682), so a questline stands somewhere the history made.
+
+- **Leads pinned to places.** A lead whose fact happened at a storied site gets a `SITE` role: the field a parent fell
+  on, the ruin or field an heirloom was lost in. A recovery with no such site goes to the tomb of the heirloom's
+  maker. Storied sites are ruins (fallen seats and hamlets), battlefields, tombs, watchtowers, vaults, shrines, camps
+  and lairs. Standing towns, mines, order houses, roads and bridges are not, since every land's news happens in a
+  town. A pinned lead weighs 5 more.
+- **The reversal goes there.** Vengeance and Exile and Return reach the site. Betrayal, Inheritance, Curse and
+  Investigation read there, and a recovery reads the site on the way to its prize. Any other questline whose
+  objectives miss the site reaches it in its complication.
+- **Ruins are board jobs.** A town razed or ravaged within memory (30 years) is a Board lead for the nearest town
+  with a living lord (fewest hops, then lowest id), which took its survivors. The job is to reach the ruin, then
+  either see relief to the town or petition the lord's liege to remit its tithe. The sacker's ruler, when of another
+  house, is the target.
+- **Bounties** (a new archetype). A living beast that raided a house whose ruler lives is that house's bounty. It is
+  for the town the beast fell on, or the house's seat when that town is gone, and the kin it killed are the fallen.
+  The endings are to slay it in its lair (deed `BEAST_SLAIN`, a Champion's title and coin), to see relief to the town
+  (Reeve), or to petition for the tithe to be remitted. Its shapes are Vengeance and Restoration.
+- **Refs and checks.** The refs are `Ref.SiteRef` and `Ref.BeastRef`, in the roles `SITE` and `BEAST`. Reach and Read
+  take a site as a place; Slay and Find take a living beast. Every site and beast a questline names must be in the
+  ledger. A bounty closes when its beast dies by another hand (`Adapt`, `story.closed.beast_slain`).
+- **The test.** `StorySitesTest` runs seeds 1 to 3 of the featured fixture (40 lands with caves, fords, marsh and a
+  crater, 300 years). Each lead at a tomb, battlefield, vault, lair or ruin builds, passes `Checks` and goes to its
+  place, and the director plans with places and turns none down. Villages sacked by another people burn and their land
+  is settled again ([#1700](https://github.com/cybersicilian/exilecraft/issues/1700)), so a real history's ruin within memory
+  gives the ruin's board job.
 
 ## Deeds: the loop back into the world
 
@@ -206,6 +321,30 @@ After the history, before the first player arrives, and then ahead of the player
 All of it is **story facts**: typed, citing the realm events they rest on, marked as from the director or the
 writer, and saved with the world.
 
+**Built ([#1658](https://github.com/cybersicilian/exilecraft/issues/1658), `story.facts`; in play, not yet seen in a
+world).** `Fleshing.run` makes four kinds of `StoryFact`, each citing the events it rests on and carrying one `Said`
+sentence. `InnerLife` is for every living title-holder or epithet-bearer: want, wound, fear, secret, voice and two
+habits from `Inner`'s closed lists. `FigureFacts` offers only what the figure's events make true (a parent slain, a grudge
+the house holds, a claim on their seat, a plot they hatched and nobody found, an heirloom their house lost), deeds
+before leanings of character. `Picks` picks one question per figure: seeded, or Jev (`Picks.judged`, capped, with the
+seeded pick standing for anything Jev leaves out or answers off the list). `SiteStory` gives who raised a place, how
+it fell and up to three of its dead, with a last page from the latest to die there by more than age. `MinorFigure` is a
+survivor of a place's last sack or raid, or the witness to a figure's murdered kin or a betrayal, named by Peoples.
+`ArtifactEpithet` is the deed of an heirloom's life R9's epithet is drawn from (`Heirlooms.generate` with that one
+deed). A `Said` keeps every name, date and epithet as a slot the ledger fills (`LedgerNames`). `Wording.problems`
+turns down any sentence with a slot it wasn't given, a capitalised word mid-sentence (a name of its own) or a digit,
+and templates pass the same check. `Fleshing.Writer` is the writer's slot (#1656): a sentence that fails the check is
+rejected and the template stands. `FactText` gives how the Chronicle, rumours and talk read each fact. `StoryFactsTest`
+runs three 300-year histories: 49 inner lives, 724 site stories (115 last pages), 172 minor figures and 362 heirloom
+epithets. Every fact cites events in the history, every slot resolves, the same seed gives the same facts, which survive
+a save, an invented name or number is turned down, and Jev's picks stay in the list.
+
+In play (Exile Legends `RealmLore`), right after the history is made, the facts are made off the server thread. They
+go into the Chronicle as `story.*` entries at their places, dated by the latest event they cite: the Chronicle book
+shows them, and the Archive (#1428) will browse them. They are also kept in `LoreData`. When asked for news with none
+fresh, a townsperson tells a story rumour of a place near, or what folk say of the lord of their land (by turns). A
+world made before this has no story facts: the history's events are not kept after it is told.
+
 ## Narrative events each season
 
 After each world turn (R4), the director reads the season's events and the open questlines, and moves the story on:
@@ -218,6 +357,146 @@ After each world turn (R4), the director reads the season's events and the open 
    gate (an exiled heir asking shelter), a rival's move against something a player holds, a beat of a figure's arc.
    Each one acts only through systems that already exist (talk, the board, raids and invasions, R4's events).
 4. **Write** the season's rumours, letters and journal lines.
+
+## Emergent stories: relationships, events, questlines
+
+Ian, 2026-12-01: "I want stories, quests like Skyrim. I want emergent stories and events like CK3 and Skyrim too."
+CK3 is an influence, not a template: he thinks "in terms of events, questlines, relationships". And: "Stories should
+also adapt to characters dying etc., questlines made impossible."
+
+Three layers, each feeding the next. **Relationships** say who cares about whom and why. They make **events**: small
+happenings with one choice. Events left open grow into **questlines** (§ What a questline is). What players do in
+them changes the relationships. All of it stands on the ledger and acts only through systems that exist.
+
+### Relationships
+
+| Between | Kept by | Kinds |
+| --- | --- | --- |
+| Townsfolk | Legends `Tie` (built) | friend, rival, couple, mentor, apprentice |
+| Houses | realm grudges, pacts and marriages (built) | grudge, pact, kin |
+| A player and a person | **new**: Legends ties with a player's end, keyed by `Characters.id` | friend, rival, couple (Legends family's marriage), mentor, apprentice, sworn (in a figure's service), nemesis (a rival wronged twice) |
+| A player and a house or faction | standing and titles (built, R8) | |
+
+A player's ties form from deeds, as townsfolk ties form from days together: carrying a figure's petition makes a
+friend; slaying their kin, exposing them or taking their title makes a rival. Each tie remembers the deed that made
+it, and its other end acts on it every season.
+
+Townsfolk pass word of a character's deeds to their kin and friends, who warm or cool by a share and say what they
+heard (built 2026-12-02, [townsfolk-and-merchants.md](townsfolk-and-merchants.md) § Word gets around). The rest of the
+townsfolk work (age, wants, gatherings) is [plans/npc-deepening.md](plans/npc-deepening.md).
+
+**Epithets** (Ian's card): deeds earn a player one epithet the world uses ("the Kinslayer", "the Merciful",
+"Oathbreaker"), tagged with the realm's traits (`TraitTag`: cruel, just, generous...). Figures read it as they read
+each other's traits: a just reeve cools to a cruel player, a crafty one warms. Talk and rumours say it. A weightier
+deed replaces it.
+
+**Built ([#1696](https://github.com/cybersicilian/exilecraft/issues/1696), `story`; pure rules, play not wired).**
+`Bonds.after` reads a player's ties off the ending they chose, which already says whose standing it moves. Standing
+gained with a house warms its ruler; standing lost cools them. A house's title above friend, other than a town's reeve,
+swears the player to its ruler. A figure slain cools their successor, and leaves no new tie to the slain. Each figure
+takes the ending's strongest effect once. Warmth makes a friend, reconciles a rival and cools a nemesis to a rival; coldness
+makes a rival, turns a friend into one, and a rival wronged again into a nemesis. Wronging a figure the player is sworn
+to is a deed of its own (`OATH_BROKEN`). A `Bond` is one per pair and remembers the questline, ending and turn that made
+it; a deed that only confirms it leaves it as it was. Couple, mentor and apprentice come from Legends and deeds leave
+them be until they wrong one. A `Renown` tallies a player's deeds and holds the heaviest `Epithet` the tally has met
+(`Epithet.defaults()`, eleven names); a lighter or equal one never replaces it. An epithet carries `TraitTag`s, and
+`regard` reads it by `TraitTag.affinity`, the same sum the realm's `Opinion` uses between figures. `Director.planFor`
+plans for one player: a lead with their ties in the cast weighs `tieWeight` (30) more for a friend asking or fallen, or
+a rival to act against, and a third of it for any other tie; an open witness becomes a third house's ruler they
+know, a friend first. With no ties it plans as `plan` does. Over one 300-year history, six ties made of friends and rivals
+among the leads the plain plan passed over raise questlines with one of them asking or opposed from 9 to 11; over
+another, each of 20 rulers, as a friend, is the witness in every open investigation outside their house. Play keeps
+the ties and names the epithet in
+[#1716](https://github.com/cybersicilian/exilecraft/issues/1716).
+
+### Events
+
+An event is typed, cites the facts it rests on, and offers one choice by a verb the pack has.
+
+| From | Events | The choice |
+| --- | --- | --- |
+| A rival | slander (standing falls where it is heard), a bid against your title, blades on the road, poison at a feast, a knife in the night | heed the warning: guard, confront, expose, flee, pay |
+| A friend | a warning, a gift, an ask, an invitation | go, send, decline |
+| A death | a will read (an heirloom, coin or a place left to you), a funeral, an orphan's plea, a widow's claim | attend, take, refuse, take in |
+| A secret found | leverage over a figure | spend it once (back a claim, remit a tithe, free a prisoner, hand over an heirloom), or expose it |
+| Townsfolk ties | a quarrel that grows, a courtship, an apprentice's ambition, a sickness, a haunting (Legends' shades) | mediate, take a side, cure, lay to rest |
+| The road (Skyrim's world encounters) | a courier for you, a funeral procession of the season's dead, a raided caravan (R3), a prisoner under guard or a fugitive (R10), a duel between rival houses' men, exiles at a camp, pilgrims to a shrine, a beast's track to its lair | each its own verb |
+| A gathering | the calendar's feasts ([#1641](https://github.com/cybersicilian/exilecraft/issues/1641)), court days (R8), weddings and funerals seat figures in one place: plots ripen there, rivals meet, matches are made | attend |
+| The player's deeds (Skyrim's Story Manager) | a killing brings the kin's weregild demand or their blades; a famous deed a song, a challenger or a liege's summons; a crime seen the fence (R10) | answer |
+
+**Plots** (R1b's verb, *scheme*). Figures plot over seasons: murder, usurp, sway, slander, steal an heirloom. Traits
+and grudges start them (the crafty plot; the ambitious with a claim usurp; the cruel with a hot grudge murder). A plot
+moves on each world turn, can be found (a rumour, a letter taken, a confession in talk), and ends through events the
+realm already has (`PersonDied` by murder, `Usurped`, `ArtifactMoved`). Found, it is a hook: foil, warn, join or
+expose. Investigation gets its source here.
+
+**Plots on players** (Ian's card: anything, fairly warned). A figure with a grudge against a player may slander them,
+challenge them, send blades, poison them at a feast or come with a knife in the night. **A sign always comes first**
+that the player can read and act on: a friend's warning letter, a rumour, a stranger watching the house, a taster
+taken ill. No sign, no strike. Every strike can be met (a guard posted, a bed left empty, an antidote brewed), so it
+is fair as the player sees it.
+
+**Built ([#1697](https://github.com/cybersicilian/exilecraft/issues/1697)).** The realm's `PLOTS` step (realms.md
+R1b) runs right after the season's deaths, so a murdered lord's titles pass the same season and the lord lies in the
+house tomb. A ruler with a motive the ledger holds and traits that lean to it hatches a murder (for a hot grudge, or
+for a claim on another's title when the claimant is cruel or crafty as well as ambitious; a claim alone makes a
+usurper, [#1702](https://github.com/cybersicilian/exilecraft/issues/1702)) or a theft (of an heirloom their house's
+forebear made). Each season the plot may be found
+(talk, a taken letter, a confession); ripe, it strikes as `PersonDied` (murder) or `ArtifactMoved` (stolen), or the
+plotter is caught. A wronged house swears a grudge on the plotter's. A plot that struck unseen stays a secret while
+its plotter lives. On a player's house a plot signs a season ahead and the realm never strikes; play stages it.
+Five seeded 300-year histories hatch 109 plots: 71 found, 54 struck (34 murders, 20 thefts), 34 abandoned when the
+plotter died first; wars stay within a few percent of a plot-free run's. Ten years of hot grudges on a player's house
+give 14 plots, and each of the 13 strikes had a sign at least a season earlier. In `story`, `Intrigues` opens Investigations from murder plots afoot
+(`PLOT_AFOOT`), struck unseen (`MURDER_UNSOLVED`) or found within memory short of catching the plotter
+(`PLOT_FOUND`). A third house's ruler is the witness, an ally of the plotter's first. `Director.adapt` closes the
+first two once the plot comes to light. `StoryIntriguesTest` checks each road on plots laid by hand. Defaults: 5‰ a season per point of lean to hatch, 4% a season to be found,
+70% to succeed, and at most one plot in the making per eight lands.
+
+**How events reach the player** (Ian's card): **letters they answer**. `Words.letter` brings a sealed letter whose
+page ends in two or three replies, and picking one is the choice. Or a visitor at the gate, a scene on the road, a
+talk option. The Journal spread records each. No event window.
+
+**The storyteller.** Beside the season's questline budget, each player gets an event budget (defaults: one event a day
+near them at most, a quiet day after a loud one, and one plot a season per rival). Events carry a tone and ask the
+town's tension before they come (§ The pace).
+
+### Questlines from events
+
+An event left open, or answered in a way that opens a road, becomes a questline through the director's archetypes. A
+plot found is an Investigation; a will with a disputed heirloom, an Inheritance; a rival's blades, a Vengeance (theirs
+on you, or yours on them); a quarrel that turns deadly, a figure arc. The director prefers a player's own friends and
+rivals for roles, so stories happen to people they know.
+
+### When the cast dies: stories adapt
+
+Nobody is essential. Anyone can die (of age, in a raid, by a plot, at a player's hand) and any war can end. A
+questline never breaks and never sits impossible in the Journal. `Director.adapt` reads the world as it is now and
+does one of three things: it lets the questline **stand**, **recasts** it, or **closes** it with an epilogue line.
+
+| What changed | What the questline does |
+| --- | --- |
+| A person in a role dies (patron, liege, holder, claimant, foe) | The role passes to whoever carries it now: the house's ruler, else their eldest living child, else their spouse, else the house's eldest. The letter says so ("my mother asked you; I ask it in her name"). A grudge passes to the heir, as the realm's grudges do |
+| The successor already plays another part | The world settled it (the claimant inherited, the heirloom came home): it closes |
+| The figure an arc is about dies | The arc ends with them: it closes |
+| A witness dies | What needed them drops; the rest stands if it still passes the checks |
+| An heirloom changes hands | Its rival is now the new holder's ruler; if it came home to the patron's house, it closes |
+| The war ends, or the patron's house dies out | It closes |
+| Too few roads remain | After adapting, a questline must still pass `Checks` (two endings by different verbs, every ref in the ledger). If it can't, it closes |
+
+A closed questline leaves its reason (a typed epilogue key) for the Journal. Deaths arrive two ways: each world turn's
+`PersonDied`, and deaths in play at once. A death the adaptation cannot absorb is still a new hook, and the next
+seasonal pass may open a questline from it. When a player kills a patron, the questline closes on that deed and the
+kin take it as a wrong done to them (a hook against the player, § Relationships).
+
+**Built (#1695, `story` `Adapt`).** `Director.adapt(open, now)` returns an `Adapted` per questline: `STANDS`,
+`RECAST` (each `Recast` names the role, the dead and the successor; `dropped` names the roads that needed the dead) or
+`CLOSED` with a `Closure` whose key (`story.closed.*`) is the Journal's epilogue. `StoryAdaptTest` plans at year 300
+and runs the realm 15 more years over seeds 7, 11, 2027, 3 and 42: 23 questlines stand, 39 are recast (patrons,
+holders and rivals passed to heirs; an heirloom's rival following it to its new house), and 30 close (14 because the
+patron's line ended, 6 settled, 5 with their war, 2 with their figure, 2 with too few roads left, 1 with its heirloom
+home). Killing each planned patron outright passes the ask to kin 65 times and never leaves a questline standing.
+Houses dying young ([#1562](https://github.com/cybersicilian/exilecraft/issues/1562)) drive most closures.
 
 ## At world creation
 
@@ -272,7 +551,10 @@ other users of Kotlin, OkHttp and Jackson.
 - Followers in the field (Ian's Recruits call: no warband in the field).
 - Voiced lines, or images from a model in game (art stays build-time, as R9 has it).
 - A quest log menu, quest markers on the HUD, or icons over quest-givers' heads.
-- Content from Skyrim or Dwarf Fortress: names, races, places, plots.
+- Content from Skyrim, Dwarf Fortress or RimWorld: names, races, places, plots, storytellers.
+- A storyteller to pick, or one that makes storms, plagues or beasts (Ian's cards): it times people's doings only.
+- RimWorld's incidents from nowhere (drop pods, psychic drones, a wanderer who simply joins), its colonist
+  micromanagement, or moods and breaks for players' own characters.
 
 ## Phases
 
@@ -289,7 +571,8 @@ wired in.
    writer's invented name is turned down for the template, a live run with keys writes and keeps one questline, and
    a run without keys is clean. [#1656](https://github.com/cybersicilian/exilecraft/issues/1656)
 3. **Fleshing out the world**: figures' inner lives, site stories, minor figures as story facts, artifact epithets.
-   Done when talk, rumours and the Archive read them. [#1658](https://github.com/cybersicilian/exilecraft/issues/1658)
+   Done when talk, rumours and the Archive read them. [#1658](https://github.com/cybersicilian/exilecraft/issues/1658),
+   rules and play wiring landed 2026-12-03 (§ Fleshing out the world, Built); a fresh world's check is left
 4. **Undertakings in play** (Exile Legends): the story ledger, hooks into talk, boards, books and rumours, objectives,
    the Journal spread, atlas pins, party sharing. Done when one undertaking runs start to finish in game by each of
    two endings. [#1660](https://github.com/cybersicilian/exilecraft/issues/1660)
@@ -298,9 +581,37 @@ wired in.
    budget. [#1662](https://github.com/cybersicilian/exilecraft/issues/1662)
 6. **The saga**: one central conflict per world, from its history, threaded across the act bands. Done when three
    seeds give three different sagas a test prints. [#1664](https://github.com/cybersicilian/exilecraft/issues/1664)
-7. **The DF yardstick** (`tools/df-yardstick/`): any time, beside the others. Done when it prints its three tables for
+7. **Stories adapt** (`story`): `Director.adapt` lets an open questline stand, recasts it, or closes it when its cast
+   dies or the world settles it. Done when a history run on past planning leaves every questline standing, recast
+   with checks passing, or closed with a reason. [#1695](https://github.com/cybersicilian/exilecraft/issues/1695),
+   landed 2026-12-01 (§ When the cast dies, Built).
+8. **Relationships with players**: Legends ties with a player's end, formed from deeds; earned epithets. Done when
+   ties form from deeds and the director casts a player's friends and rivals.
+   [#1696](https://github.com/cybersicilian/exilecraft/issues/1696), pure rules landed 2026-12-01 (§ Relationships,
+   Built); play is [#1716](https://github.com/cybersicilian/exilecraft/issues/1716)
+9. **Plots and secrets** (realm R1b): among figures and on players, a sign before every strike. Done when a seeded
+   history shows plots found and resolved and the director opens Investigations from them.
+   [#1697](https://github.com/cybersicilian/exilecraft/issues/1697), landed 2026-12-01 (§ Events, Built).
+10. **Events and letters you answer**: the event catalogue and budget, `Words.letter` with replies, gatherings,
+    reactions to deeds. Done when a season of events stays in budget and one letter is answered in game.
+    [#1698](https://github.com/cybersicilian/exilecraft/issues/1698)
+11. **Road encounters**: scenes on Via Romana roads from the season's ledger. Done when a road shows two kinds in
+    game. [#1699](https://github.com/cybersicilian/exilecraft/issues/1699)
+12. **The DF yardstick** (`tools/df-yardstick/`): any time, beside the others. Done when it prints its three tables for
    one DF legends export against our seeded runs, and each confirmed gap is a realm issue.
    [#1665](https://github.com/cybersicilian/exilecraft/issues/1665)
+13. **One pace** (`story` `Pacing`): a tension per town that raids, invasions, plot strikes and trouble events ask
+    first. Done when a seeded year keeps its rests and rises, and nothing heralded or signed is cancelled.
+    [#1718](https://github.com/cybersicilian/exilecraft/issues/1718), landed 2026-12-01 (§ The pace, Built)
+14. **Riches and easing** (Legends raid pressure): `WEALTH`, hurt, and a raid that says what drew it. Done when
+    unit tests show a hoard drawing more and a sacked town given time.
+    [#1719](https://github.com/cybersicilian/exilecraft/issues/1719), landed 2026-12-01 (§ The pace, Built)
+15. **Breaks** (Legends folk): walk out, come to blows, drink the stores, each after a sign. Done when unit tests show
+    each break and each way of heading it off. [#1720](https://github.com/cybersicilian/exilecraft/issues/1720),
+    landed 2026-12-02 (§ The pace, Built)
+16. **Townsfolk with a past**: two ledger facts each, after the history runs in the world (#1421). Done when a hundred
+    newcomers' pasts all cite events they could have lived.
+    [#1721](https://github.com/cybersicilian/exilecraft/issues/1721)
 
 ## Calls for Ian
 
@@ -310,4 +621,13 @@ wired in.
 | Jev | Exile AI wraps Jev: one core of generative features, with Jev as its judge (Ian, 2026-12-01) |
 | Writer | Claude Opus 5.5 (Ian, 2026-12-01, question card) |
 | Dwarf Fortress | The yardstick: a dev-time comparison with DF legends exports. DF never ships or runs per world (Ian, 2026-12-01, question card) |
-| Defaults (README rule 10; Ian can overrule any) | Write ahead of the players, not all at once; the Ledger's Journal spread and atlas pins, no quest log; figure arcs without followers; one saga per world; a storyteller budget of two new questlines per realm a season |
+| Emergent stories | Skyrim-style quests, and emergent events like CK3 and Skyrim, as events, questlines and relationships; stories adapt when characters die (Ian, 2026-12-01) |
+| How events reach players | Letters you answer, visitors, scenes and talk; no event window (Ian, 2026-12-01, question card) |
+| Reputation | One earned epithet, tagged with realm traits, that figures, talk and rumours read (Ian, 2026-12-01, question card) |
+| Plots on players | Anything, fairly warned: up to poison at a feast or a knife in the night, always after a sign the player can act on (Ian, 2026-12-01, question card) |
+| RimWorld | A major inspiration for narrative and storytelling (Ian, 2026-12-01) |
+| Storyteller | One pace for every world: rise, peak, rest; no storytellers to pick (Ian, 2026-12-01, question card) |
+| What grows threats | Town size, smoke and the act as now, plus the town's wealth, eased after losses (Ian, 2026-12-01, question card) |
+| The storyteller's reach | All people's doings: events, plot strikes, raid bands and invasions share one tension per town; it may hold one back, never cancels one heralded or signed, and never makes storms or beasts (Ian, 2026-12-01, question card) |
+| Townsfolk breaks | Walk out, come to blows and drink the stores, beside the three built; each after a sign, none deadly (Ian, 2026-12-01, question card) |
+| Defaults (README rule 10; Ian can overrule any) | Write ahead of the players, not all at once; the Ledger's Journal spread and atlas pins, no quest log; figure arcs without followers; one saga per world; a storyteller budget of two new questlines per realm a season; wealth is what the town holds above its needs, never what a player carries or stores; tension counts seen days only; townsfolk's pasts are real ledger facts; the numbers in § The pace |

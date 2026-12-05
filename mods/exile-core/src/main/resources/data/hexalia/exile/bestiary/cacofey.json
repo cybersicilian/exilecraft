@@ -1,0 +1,11 @@
+{
+  "entity": "hexalia:cacofey",
+  "kind": "creature",
+  "act": 3,
+  "level": 15,
+  "habitat": [
+    "#minecraft:is_jungle"
+  ],
+  "lore": "exile_bestiary.account.hexalia.cacofey",
+  "behaviour": "exile_core.bestiary.hexalia.cacofey.behaviour"
+}

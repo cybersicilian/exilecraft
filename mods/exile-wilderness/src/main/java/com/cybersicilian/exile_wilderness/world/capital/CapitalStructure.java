@@ -85,7 +85,8 @@ public final class CapitalStructure extends Structure {
         long seed = ctx.seed() ^ origin.asLong() * 0x9E3779B97F4A7C15L ^ capital.hashCode();
         RandomSource rnd = RandomSource.create(seed);
         LandmarkNames.Culture culture = LandmarkNames.culture(style.culture());
-        String name = String.format(style.titles().get(rnd.nextInt(style.titles().size())), LandmarkNames.name(culture, rnd));
+        String name = LandmarkNames.claim("capital:" + capital, String.format(style.titles().get(rnd.nextInt(style.titles().size())),
+                LandmarkNames.name(culture, rnd)), culture, style.titles(), seed);
         return Optional.of(new GenerationStub(origin, builder -> {
             for (BoundingBox tile : tiles(origin, reach)) {
                 builder.addPiece(new CapitalPiece(capital, seed, origin, name, tile));

@@ -266,6 +266,20 @@ public class Machine implements PowerConsumingFactoryComponent, Steppable {
         if (freedSpace) tryStartCrafting();
     }
 
+    /**
+     * Sets the buffers to what a line replayed elsewhere left in them (#2215) and drops any craft under way (the
+     * replay carried it), then starts the next craft if it can.
+     */
+    public void restoreBuffers(int[] inputs, int[] outputs) {
+        cancelScheduledTask();
+        crafting = false;
+        stalled = false;
+        pausedRemainingTicks = -1;
+        for (int i = 0; i < inputCounts.length && i < inputs.length; i++) inputCounts[i] = Math.max(0, inputs[i]);
+        for (int i = 0; i < outputCounts.length && i < outputs.length; i++) outputCounts[i] = Math.max(0, outputs[i]);
+        tryStartCrafting();
+    }
+
     public void cancelScheduledTask() {
         if (craftTask != null) {
             craftTask.cancel();

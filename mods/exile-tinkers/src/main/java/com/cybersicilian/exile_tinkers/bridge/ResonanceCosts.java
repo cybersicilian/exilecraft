@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_tinkers.bridge;
 
 import com.cybersicilian.exile.rules.units.XpPrice;
+import com.cybersicilian.exile_core.character.CharacterVerbs;
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.compat.XpBridge;
 import com.cybersicilian.exile_core.compat.resonance.ResonancePool;
 import com.cybersicilian.exile_tinkers.ExileTinkers;
@@ -30,7 +32,8 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * is left: level and point charges arrive as XP events (cancelled here, so XP is never really given or taken), and
  * vanilla's table, which lowers the level directly, is caught on the next tick. Closing the screen, logging out or the
  * screen going away any other way zeroes the bar and closes the bridge. Server side only; creative players are not
- * charged by these screens, so they are not lent anything.
+ * charged by these screens, so they are not lent anything. A Runehand's whole bar stands behind what they buy and none
+ * of it is spent (docs/characters.md).
  *
  * <p>Liquid XP needs nothing here: Create: Enchantment Industry's experience fluid is Liquid Resonance (decision R10,
  * Core's {@code LiquidResonance}).
@@ -86,7 +89,7 @@ public final class ResonanceCosts {
             settle(player);
             return;
         }
-        if (player.experienceLevel == lend.levels() && lend.levels() == XpPrice.lendLevels(ResonancePool.amount(player))) {
+        if (player.experienceLevel == lend.levels() && lend.levels() == XpPrice.lendLevels(held(player))) {
             return;
         }
         pay(player, XpPrice.forLevels(lend.levels() - player.experienceLevel));
@@ -112,7 +115,7 @@ public final class ResonanceCosts {
     }
 
     private static void lend(ServerPlayer player, AbstractContainerMenu menu) {
-        int levels = XpPrice.lendLevels(ResonancePool.amount(player));
+        int levels = XpPrice.lendLevels(held(player));
         setLevels(player, levels);
         LENT.put(player.getUUID(), new Lend(menu, levels));
     }
@@ -123,7 +126,12 @@ public final class ResonanceCosts {
         player.setExperienceLevels(levels); // marks the bar for resending
     }
 
+    /** What the screens see the player hold: their Resonance, or a Runehand's whole bar, which they never spend. */
+    private static int held(ServerPlayer player) {
+        return Characters.has(player, CharacterVerbs.RUNE_HAND) ? ResonancePool.capacity(player) : ResonancePool.amount(player);
+    }
+
     private static void pay(ServerPlayer player, int r) {
-        if (r > 0) ResonancePool.spend(player, Math.min(r, ResonancePool.amount(player)));
+        if (r > 0 && !Characters.has(player, CharacterVerbs.RUNE_HAND)) ResonancePool.spend(player, Math.min(r, ResonancePool.amount(player)));
     }
 }

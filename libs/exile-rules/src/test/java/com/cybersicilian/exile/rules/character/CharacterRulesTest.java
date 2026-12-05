@@ -2,15 +2,20 @@ package com.cybersicilian.exile.rules.character;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.cybersicilian.exile.rules.Background;
+import com.cybersicilian.exile.rules.CalorieReserve;
+import com.cybersicilian.exile.rules.Progress;
 import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile.rules.SkillRules;
 import com.cybersicilian.exile.rules.body.Sickness;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Random;
 import java.util.Set;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
@@ -27,7 +32,7 @@ class CharacterRulesTest {
                 new Effects(List.of(), Map.of(), List.of(), Set.of("sinks"), 0)));
         Skill a = Skill.values()[0], b = Skill.values()[1];
         Map<String, Background> backgrounds = Map.of("fisher",
-                new Background("fisher", "Fisher", List.of(a, b), "t", "t", "weak_lungs", "x"));
+                new Background("fisher", "Fisher", Background.Group.ADVENTURER, List.of(a, b), "t", "weak_lungs", "x"));
         Map<String, Flaw> flaws = new LinkedHashMap<>();
         flaws.put("weak_lungs", new Flaw("weak_lungs", "Weak lungs", "", sick(Sickness.LUNG_SICKNESS, 2)));
         flaws.put("glass_bones", new Flaw("glass_bones", "Glass bones", "", new Effects(List.of(), Map.of(),
@@ -62,6 +67,20 @@ class CharacterRulesTest {
     }
 
     @Test
+    void clothesAreCheckedForShape() {
+        Sheet plain = sheet("human", List.of(), List.of());
+        assertEquals(Optional.empty(), Creation.problem(clothed(plain, "head", new Garment("exile_core:clothes/cap", "red", "")), catalog()));
+        assertEquals(Optional.empty(), Creation.problem(clothed(plain, "cape", new Garment("exile_core:cloak", "", "minecraft:cross")), catalog()));
+        assertEquals(Optional.of("clothes"), Creation.problem(clothed(plain, "hand", new Garment("exile_core:clothes/cap", "", "")), catalog()));
+        assertEquals(Optional.of("clothes"), Creation.problem(clothed(plain, "head", new Garment("a cap", "", "")), catalog()));
+        assertEquals(Optional.of("clothes"), Creation.problem(clothed(plain, "head", new Garment("exile_core:cap", "Red!", "")), catalog()));
+    }
+
+    private static Sheet clothed(Sheet s, String place, Garment g) {
+        return new Sheet(s.name(), s.species(), s.background(), s.boons(), s.flaws(), s.look(), Map.of(place, g));
+    }
+
+    @Test
     void capsAndUnknowns() {
         assertEquals(Optional.of("boons"), Creation.problem(sheet("human", List.of("diver", "night_eyes", "sure_footed"), List.of()), catalog()));
         assertEquals(Optional.of("boon"), Creation.problem(sheet("human", List.of("diver", "diver"), List.of("glass_bones")), catalog()));
@@ -89,10 +108,11 @@ class CharacterRulesTest {
     void rosterKeepsOneAwake() {
         Roster r = new Roster();
         UUID first = UUID.randomUUID(), second = UUID.randomUUID();
-        r.put(new Roster.Sleeper(first, "A", "human", "fisher", 1, "minecraft:overworld", 0, 64, 0, 0, true));
+        r.put(new Roster.Sleeper(first, "A", "human", "fisher", 1, "minecraft:overworld", 0, 64, 0, 0, true, null));
         assertEquals(first, r.awake());
+        assertTrue(r.find(first).orElseThrow().look().own());   // no look kept: the account's own skin
         assertTrue(r.canAdd(2));
-        r.put(new Roster.Sleeper(second, "B", "wrought", "fisher", 1, "", 0, 0, 0, 0, false));
+        r.put(new Roster.Sleeper(second, "B", "wrought", "fisher", 1, "", 0, 0, 0, 0, false, null));
         assertFalse(r.canAdd(2));
         assertFalse(r.canWake(second));   // not made yet
         r.put(r.find(second).orElseThrow().named("B", "wrought", "fisher"));
@@ -114,5 +134,35 @@ class CharacterRulesTest {
         Species human = new Species("human", "Human", "", "Many hands", "", "", "", "settler", Effects.NONE);
         assertFalse(human.hasKin());
         assertEquals(0, human.regard(Species.TOWNSFOLK));
+    }
+
+    @Test
+    void aBackgroundMayDrawItsSkills() {
+        Background fisher = catalog().backgrounds().get("fisher");
+        Random rng = new Random(7);
+        assertEquals(fisher.headStart(), fisher.draw(List.of(Skill.values()), rng));
+        Background none = new Background("unremembered", "Unremembered", Background.Group.ADVENTURER, List.of(), "", "sickly", "");
+        assertTrue(none.draws());
+        for (int i = 0; i < 50; i++) {
+            List<Skill> drawn = none.draw(List.of(Skill.values()), rng);
+            assertEquals(Background.HEAD_STARTS, Set.copyOf(drawn).size());
+        }
+        Progress p = new Progress();
+        List<Skill> drawn = none.draw(List.of(Skill.values()), rng);
+        assertTrue(p.chooseBackground(none, drawn));
+        for (Skill s : drawn) assertEquals(SkillRules.HEAD_START_LEVEL, p.level(s));
+        assertThrows(IllegalArgumentException.class, () -> new Background("x", "X", Background.Group.MAGE,
+                List.of(Skill.MINING), "", "", ""));
+    }
+
+    @Test
+    void someBodiesBurnFaster() {
+        CalorieReserve c = new CalorieReserve(100, 100);
+        c.setBurn(2);
+        assertEquals(20, c.drain(10), 1e-9);
+        assertTrue(c.trySpend(30));
+        assertEquals(20, c.calories(), 1e-9);
+        assertFalse(c.trySpend(11));
+        assertEquals(5, c.eat(5), 1e-9);   // eating is not scaled
     }
 }

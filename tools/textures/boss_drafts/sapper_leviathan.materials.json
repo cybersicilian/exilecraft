@@ -1,0 +1,474 @@
+{
+ "root": {
+  "material": "blood",
+  "cracks": "wound"
+ },
+ "collar": {
+  "material": "crude_oil",
+  "finish": [
+   "stitching"
+  ],
+  "cracks": "wound"
+ },
+ "collar_buckles": {
+  "material": "brass"
+ },
+ "shackle": {
+  "material": "iron",
+  "finish": [
+   "rust"
+  ]
+ },
+ "goad_seat": {
+  "material": "brass",
+  "finish": [
+   "filigree"
+  ]
+ },
+ "goad_lamp": {
+  "material": "brass"
+ },
+ "goad_lens": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "head": {
+  "material": "blood",
+  "cracks": "wound"
+ },
+ "head_cap": {
+  "material": "bellbronze",
+  "finish": [
+   "verdigris",
+   "rivets"
+  ]
+ },
+ "scar": {
+  "material": "bone"
+ },
+ "throat": {
+  "material": "ink"
+ },
+ "tail": {
+  "material": "blood",
+  "cracks": "wound"
+ },
+ "tail_lip_l": {
+  "material": "blood",
+  "finish": [
+   "hot"
+  ]
+ },
+ "tail_lip_r": {
+  "material": "blood",
+  "finish": [
+   "hot"
+  ]
+ },
+ "tail_wire": {
+  "material": "bellbronze"
+ },
+ "goad_coil_l": {
+  "material": "copper"
+ },
+ "goad_core_l": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "goad_coil_r": {
+  "material": "copper"
+ },
+ "goad_core_r": {
+  "material": "resonance",
+  "finish": [
+   "glow"
+  ]
+ },
+ "jaw_top": {
+  "material": "bellbronze",
+  "finish": [
+   "verdigris",
+   "rivets"
+  ]
+ },
+ "teeth_top": {
+  "material": "steel"
+ },
+ "jaw_l": {
+  "material": "bellbronze",
+  "finish": [
+   "verdigris",
+   "rivets"
+  ]
+ },
+ "teeth_l": {
+  "material": "steel"
+ },
+ "jaw_r": {
+  "material": "bellbronze",
+  "finish": [
+   "verdigris",
+   "rivets"
+  ]
+ },
+ "teeth_r": {
+  "material": "steel"
+ },
+ "chain_0": {
+  "material": "iron",
+  "finish": [
+   "rust"
+  ]
+ },
+ "chain_1": {
+  "material": "iron",
+  "finish": [
+   "rust"
+  ]
+ },
+ "chain_2": {
+  "material": "iron",
+  "finish": [
+   "rust"
+  ]
+ },
+ "chain_3": {
+  "material": "iron",
+  "finish": [
+   "rust"
+  ]
+ },
+ "chain_4": {
+  "material": "iron",
+  "finish": [
+   "rust"
+  ]
+ },
+ "chain_5": {
+  "material": "iron",
+  "finish": [
+   "rust"
+  ]
+ },
+ "chain_6": {
+  "material": "iron",
+  "finish": [
+   "rust"
+  ]
+ },
+ "chain_7": {
+  "material": "iron",
+  "finish": [
+   "rust"
+  ]
+ },
+ "chain_8": {
+  "material": "iron",
+  "finish": [
+   "rust"
+  ]
+ },
+ "chain_9": {
+  "material": "iron",
+  "finish": [
+   "rust"
+  ]
+ },
+ "chain_10": {
+  "material": "iron",
+  "finish": [
+   "rust"
+  ]
+ },
+ "chain_11": {
+  "material": "iron",
+  "finish": [
+   "rust"
+  ]
+ },
+ "flesh_00": {
+  "material": "blood",
+  "cracks": "wound"
+ },
+ "plate_00": {
+  "material": "bellbronze",
+  "finish": [
+   "verdigris",
+   "rivets"
+  ]
+ },
+ "seam_00": {
+  "material": "blood",
+  "finish": [
+   "hot",
+   "glow"
+  ],
+  "cracks": "wound"
+ },
+ "flesh_01": {
+  "material": "blood",
+  "cracks": "wound"
+ },
+ "plate_01": {
+  "material": "bellbronze",
+  "finish": [
+   "verdigris",
+   "rivets"
+  ]
+ },
+ "seam_01": {
+  "material": "blood",
+  "finish": [
+   "hot",
+   "glow"
+  ],
+  "cracks": "wound"
+ },
+ "flesh_02": {
+  "material": "blood",
+  "cracks": "wound",
+  "same": "flesh_00"
+ },
+ "plate_02": {
+  "material": "bellbronze",
+  "finish": [
+   "verdigris",
+   "rivets"
+  ],
+  "same": "plate_00"
+ },
+ "seam_02": {
+  "material": "blood",
+  "finish": [
+   "hot",
+   "glow"
+  ],
+  "cracks": "wound",
+  "same": "seam_00"
+ },
+ "flesh_03": {
+  "material": "blood",
+  "cracks": "wound",
+  "same": "flesh_01"
+ },
+ "plate_03": {
+  "material": "bellbronze",
+  "finish": [
+   "verdigris",
+   "rivets"
+  ],
+  "same": "plate_01"
+ },
+ "seam_03": {
+  "material": "blood",
+  "finish": [
+   "hot",
+   "glow"
+  ],
+  "cracks": "wound",
+  "same": "seam_01"
+ },
+ "flesh_04": {
+  "material": "blood",
+  "cracks": "wound",
+  "same": "flesh_00"
+ },
+ "plate_04": {
+  "material": "bellbronze",
+  "finish": [
+   "verdigris",
+   "rivets"
+  ],
+  "same": "plate_00"
+ },
+ "seam_04": {
+  "material": "blood",
+  "finish": [
+   "hot",
+   "glow"
+  ],
+  "cracks": "wound",
+  "same": "seam_00"
+ },
+ "flesh_05": {
+  "material": "blood",
+  "cracks": "wound",
+  "same": "flesh_01"
+ },
+ "plate_05": {
+  "material": "bellbronze",
+  "finish": [
+   "verdigris",
+   "rivets"
+  ],
+  "same": "plate_01"
+ },
+ "seam_05": {
+  "material": "blood",
+  "finish": [
+   "hot",
+   "glow"
+  ],
+  "cracks": "wound",
+  "same": "seam_01"
+ },
+ "flesh_06": {
+  "material": "blood",
+  "cracks": "wound",
+  "same": "flesh_00"
+ },
+ "plate_06": {
+  "material": "bellbronze",
+  "finish": [
+   "verdigris",
+   "rivets"
+  ],
+  "same": "plate_00"
+ },
+ "seam_06": {
+  "material": "blood",
+  "finish": [
+   "hot",
+   "glow"
+  ],
+  "cracks": "wound",
+  "same": "seam_00"
+ },
+ "flesh_07": {
+  "material": "blood",
+  "cracks": "wound",
+  "same": "flesh_01"
+ },
+ "plate_07": {
+  "material": "bellbronze",
+  "finish": [
+   "verdigris",
+   "rivets"
+  ],
+  "same": "plate_01"
+ },
+ "seam_07": {
+  "material": "blood",
+  "finish": [
+   "hot",
+   "glow"
+  ],
+  "cracks": "wound",
+  "same": "seam_01"
+ },
+ "flesh_08": {
+  "material": "blood",
+  "cracks": "wound",
+  "same": "flesh_00"
+ },
+ "plate_08": {
+  "material": "bellbronze",
+  "finish": [
+   "verdigris",
+   "rivets"
+  ],
+  "same": "plate_00"
+ },
+ "seam_08": {
+  "material": "blood",
+  "finish": [
+   "hot",
+   "glow"
+  ],
+  "cracks": "wound",
+  "same": "seam_00"
+ },
+ "flesh_09": {
+  "material": "blood",
+  "cracks": "wound",
+  "same": "flesh_01"
+ },
+ "plate_09": {
+  "material": "bellbronze",
+  "finish": [
+   "verdigris",
+   "rivets"
+  ],
+  "same": "plate_01"
+ },
+ "seam_09": {
+  "material": "blood",
+  "finish": [
+   "hot",
+   "glow"
+  ],
+  "cracks": "wound"
+ },
+ "flesh_10": {
+  "material": "blood",
+  "cracks": "wound"
+ },
+ "plate_10": {
+  "material": "bellbronze",
+  "finish": [
+   "verdigris",
+   "rivets"
+  ]
+ },
+ "seam_10": {
+  "material": "blood",
+  "finish": [
+   "hot",
+   "glow"
+  ],
+  "cracks": "wound"
+ },
+ "flesh_11": {
+  "material": "blood",
+  "cracks": "wound"
+ },
+ "plate_11": {
+  "material": "bellbronze",
+  "finish": [
+   "verdigris",
+   "rivets"
+  ]
+ },
+ "seam_11": {
+  "material": "blood",
+  "finish": [
+   "hot",
+   "glow"
+  ],
+  "cracks": "wound"
+ },
+ "flesh_12": {
+  "material": "blood",
+  "cracks": "wound"
+ },
+ "plate_12": {
+  "material": "bellbronze",
+  "finish": [
+   "verdigris",
+   "rivets"
+  ]
+ },
+ "seam_12": {
+  "material": "blood",
+  "finish": [
+   "hot",
+   "glow"
+  ],
+  "cracks": "wound"
+ },
+ "flesh_13": {
+  "material": "blood",
+  "cracks": "wound"
+ },
+ "plate_13": {
+  "material": "bellbronze",
+  "finish": [
+   "verdigris",
+   "rivets"
+  ]
+ }
+}

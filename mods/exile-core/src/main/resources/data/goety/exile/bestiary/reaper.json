@@ -1,0 +1,21 @@
+{
+  "entity": "goety:reaper",
+  "kind": "monster",
+  "act": 5,
+  "level": 42,
+  "habitat": [
+    "goety:graveyard",
+    "goety:crypt",
+    "goety:crypt_boss",
+    "goety:crypt_vault",
+    "goety:crypt_wing_a",
+    "goety:crypt_wing_b",
+    "goety:crypt_wing_c",
+    "goety:crypt_wing_d",
+    "goety:crypt_wing_e",
+    "goety:crypt_wing_f"
+  ],
+  "drops": "goety:entities/reaper",
+  "lore": "exile_bestiary.account.goety.reaper",
+  "behaviour": "exile_core.bestiary.goety.reaper.behaviour"
+}

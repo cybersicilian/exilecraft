@@ -37,8 +37,8 @@ public final class GhostIcons {
         List<ItemStack> ghosts(AbstractContainerMenu menu, Slot slot);
     }
 
-    /** The kit's slot well (tools/gui/kit_textures.py), mostly opaque, laid over the item so it is faint. */
-    private static final int VEIL = 0xB08A7352;
+    /** The slot's dark, mostly opaque, laid over the item so it is faint. */
+    private static final int VEIL = 0xB00E0A08;
     private static final List<Rule> RULES = new CopyOnWriteArrayList<>();
 
     private GhostIcons() {}

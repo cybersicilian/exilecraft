@@ -1,0 +1,10 @@
+Use your built-in image generation tool (image_gen) once to make ONE wide landscape PNG (16:9, as wide as the tool allows), then copy the generated file to ./concept_hall.png in this folder. Do not write code to draw it.
+
+Image: concept art for a dungeon in a dark-fantasy Minecraft modpack, rendered as a moody cinematic in-game screenshot in Minecraft's exact cubic voxel block style (every surface built of one-metre cubes with 16x16 pixel textures, no smooth curves), soft depth of field, drifting soot and fog. Original design.
+
+The place: the Sunken Foundry, an abandoned BELL FOUNDRY sunk deep underground, where a vanished order of artificers cast great bronze bells and tuned every one to the Foundry's single note. This is its great casting hall.
+- Architecture: a tall hall of soot-black dressed stone blocks with a faint cold blue-grey cast, square pillars banded with bronze rings, stepped stone vaults; floors of deep cobalt-blue glazed tiles, crazed and soot-stained, some broken.
+- Centrepiece: a gigantic cracked bronze bell, partly green with verdigris, hanging from heavy iron chains above a round casting pit in the floor; the pit glows with molten orange metal far below.
+- Around the walls: rows of smaller bronze bells hung from iron beams; half-buried bell moulds of dark clay; tall iron tuning forks fixed upright to the walls; cold furnace mouths with iron doors; stone channels in the floor where molten metal once ran.
+- Light: cold and dim above (blue-grey), warm molten orange from below; a few candles; one faint blue-white glow from a carved ring of glyphs around the pit's edge.
+- No people, no creatures, no text, no UI, no watermark.

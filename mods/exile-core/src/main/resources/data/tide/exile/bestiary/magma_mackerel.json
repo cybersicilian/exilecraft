@@ -1,0 +1,18 @@
+{
+  "entity": "tide:magma_mackerel",
+  "kind": "critter",
+  "act": 4,
+  "level": 20,
+  "habitat": [
+    "minecraft:the_nether"
+  ],
+  "drops": "tide:entities/magma_mackerel",
+  "weaknesses": [
+    "cold"
+  ],
+  "resistances": [
+    "fire"
+  ],
+  "lore": "exile_bestiary.account.tide.magma_mackerel",
+  "behaviour": "exile_core.bestiary.tide.magma_mackerel.behaviour"
+}

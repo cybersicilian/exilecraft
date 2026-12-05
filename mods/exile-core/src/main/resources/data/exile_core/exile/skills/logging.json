@@ -1,7 +1,8 @@
 {
   "skill": "logging",
   "area": "settle",
-  "trained_by": "Felling, bucking and clearing stumps by hand; tapping rubber trees",
+  "importance": 1,
+  "trained_by": "felling trees, bucking logs and clearing stumps by hand, and tapping rubber trees",
   "stations": "None",
   "root": {
     "name": "Logging",
@@ -11,12 +12,16 @@
     {
       "stat": "logging.fell_speed",
       "at99": 0.5,
-      "text": "felling and bucking speed"
+      "text": "digging speed with an axe",
+      "kind": "break_speed",
+      "tool": "#minecraft:axes"
     },
     {
       "stat": "logging.logs",
-      "at99": 0.2,
-      "text": "logs"
+      "at99": 0.5,
+      "text": "chance of one more log",
+      "kind": "drops",
+      "blocks": "#minecraft:logs"
     }
   ],
   "unlocks": [
@@ -47,6 +52,18 @@
       "name": "Feller",
       "nodes": [
         {
+          "id": "timber",
+          "name": "Timber!",
+          "text": "shout as a tree goes and animals, townsfolk and friends step out of its way",
+          "level": 5
+        },
+        {
+          "id": "limbing",
+          "name": "Limbing",
+          "text": "a tree you fell sheds its branches as sticks and kindling as it lands",
+          "level": 10
+        },
+        {
           "id": "notch",
           "name": "Notch",
           "text": "cut a notch and the tree lands exactly on your mark",
@@ -56,19 +73,19 @@
           "id": "crown_drop",
           "name": "Crown Drop",
           "text": "drop a tree's crown first for leaves, fruit and nests",
-          "level": 30
+          "level": 25
         },
         {
           "id": "domino",
           "name": "Domino",
           "text": "a falling tree fells the next one it hits",
-          "level": 50
+          "level": 40
         },
         {
           "id": "stump_puller",
           "name": "Stump Puller",
           "text": "pull a stump whole, roots and all, for root wood",
-          "level": 70
+          "level": 65
         },
         {
           "id": "lumberlord",
@@ -83,6 +100,18 @@
       "name": "Sawyer",
       "nodes": [
         {
+          "id": "sawdust",
+          "name": "Sawdust",
+          "text": "the sawdust from your bucking packs into tinder and fuel bricks",
+          "level": 5
+        },
+        {
+          "id": "froe_work",
+          "name": "Froe Work",
+          "text": "split a log into shingles and fence rails with a froe, no saw needed",
+          "level": 10
+        },
+        {
           "id": "quarter_sawing",
           "name": "Quarter-Sawing",
           "text": "choose the grain as you buck; quarter-sawn planks build a new furniture style",
@@ -92,19 +121,19 @@
           "id": "bark_stripper",
           "name": "Bark Stripper",
           "text": "bark for tannin and cork",
-          "level": 30
+          "level": 25
         },
         {
           "id": "fine_grain",
           "name": "Fine Grain",
           "text": "hand-sawn planks count as finer furniture material",
-          "level": 50
+          "level": 40
         },
         {
           "id": "pitch_kiln",
           "name": "Pitch Kiln",
           "text": "turn resin and stumps into pitch and tar for boats and roofs",
-          "level": 70
+          "level": 65
         },
         {
           "id": "curved_timber",
@@ -119,6 +148,18 @@
       "name": "Forester",
       "nodes": [
         {
+          "id": "thinning",
+          "name": "Thinning",
+          "text": "fell the weakest trees of a grove and the rest grow faster",
+          "level": 5
+        },
+        {
+          "id": "windbreak",
+          "name": "Windbreak",
+          "text": "a row of trees you plant shelters the crops and houses behind it from wind and storm",
+          "level": 10
+        },
+        {
           "id": "seed_pocket",
           "name": "Seed Pocket",
           "text": "gather cones and nuts to raise trees from other climates in a nursery bed",
@@ -128,19 +169,19 @@
           "id": "grove_sense",
           "name": "Grove Sense",
           "text": "shows when a felled grove regrows",
-          "level": 30
+          "level": 25
         },
         {
           "id": "coppicing",
           "name": "Coppicing",
           "text": "stumps you leave regrow a trunk",
-          "level": 50
+          "level": 40
         },
         {
           "id": "old_growth",
           "name": "Old Growth",
           "text": "protect a grove and it grows giant trees over the years",
-          "level": 70
+          "level": 65
         },
         {
           "id": "living_timber",

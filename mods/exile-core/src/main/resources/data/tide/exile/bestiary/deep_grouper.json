@@ -1,0 +1,12 @@
+{
+  "entity": "tide:deep_grouper",
+  "kind": "critter",
+  "act": 1,
+  "level": 5,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "drops": "tide:entities/deep_grouper",
+  "lore": "exile_bestiary.account.tide.deep_grouper",
+  "behaviour": "exile_core.bestiary.tide.deep_grouper.behaviour"
+}

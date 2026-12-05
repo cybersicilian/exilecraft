@@ -1,0 +1,12 @@
+{
+  "entity": "tide:manta_ray",
+  "kind": "critter",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#minecraft:is_ocean"
+  ],
+  "drops": "tide:entities/manta_ray",
+  "lore": "exile_bestiary.account.tide.manta_ray",
+  "behaviour": "exile_core.bestiary.tide.manta_ray.behaviour"
+}

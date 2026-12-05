@@ -2,7 +2,7 @@
 """Satiscraftory's device panels (#1271), drawn as the machines' own faces: Ian, 2026-11-30, "interaction with
 constructs like this should be diegetic ... actually have interactive skeuomorphic menus" (docs/feedback.md).
 
-- `gui/miner_panel.png` (176x194): the miner's brass plate. Kit wells (tools/gui/kit_textures.py: brown wells with a
+- `gui/miner_panel.png` (176x194): the miner's brass plate. Brown wells (with a
   shadowed top-left and a lit bottom-right) for the output and the player's inventory, a sunk channel for the drill's
   progress, a lamp socket, a round boss under the selector knob, an engraved rule above the inventory, a rivet in each
   corner. No lettering.
@@ -32,7 +32,7 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "mods/satiscraftory/src/main/resources/assets/satiscraftory/textures/gui"
 RAMPS = json.loads((ROOT / "tools/textures/palette.json").read_text())["ramps"]
 OUTLINE = "1e120a"                                  # Bezel.java, the kit's outline
-WELL, WELL_SHADOW, WELL_LIT = "8a7352", "3a2a1c", "eedfb8"   # kit_textures.py: a slot's well and its bevel
+WELL, WELL_SHADOW, WELL_LIT = "8a7352", "3a2a1c", "eedfb8"   # a slot's well and its bevel
 
 
 def c(hex_: str, a: int = 255) -> tuple[int, int, int, int]:

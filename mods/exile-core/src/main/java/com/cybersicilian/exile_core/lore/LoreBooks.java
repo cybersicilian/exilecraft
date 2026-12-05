@@ -4,6 +4,9 @@ import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.bestiary.Bestiary;
 import com.cybersicilian.exile_core.cue.Words;
+import com.cybersicilian.exile_core.event.NicheActs;
+import com.cybersicilian.exile_core.history.History;
+import com.cybersicilian.exile_core.tongue.Hearing;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.ledger.Ledger;
 import com.google.gson.Gson;
@@ -51,7 +54,7 @@ public final class LoreBooks {
     private static final Set<String> KINDS = Set.of("journal", "letter", "field_notes", "treatise");
     private LoreBooks() {}
 
-    public record Definition(ResourceLocation id, String kind, String title, String author, int act, List<String> text, Skill skill, ResourceLocation entity) {}
+    public record Definition(ResourceLocation id, String kind, String title, String author, int act, List<String> text, Skill skill, ResourceLocation entity, String tongue) {}
 
     public static void init(IEventBus bus) {
         ITEMS.register(bus);
@@ -73,7 +76,8 @@ public final class LoreBooks {
                     List<String> text = new ArrayList<>();
                     o.getAsJsonArray("text").forEach(page -> text.add(page.getAsString()));
                     if (text.isEmpty() || text.size() > 60) throw new IllegalArgumentException("expected 1-60 pages");
-                    next.put(id, new Definition(id, kind, o.get("title").getAsString(), o.get("author").getAsString(), o.get("act").getAsInt(), List.copyOf(text), skill, entity));
+                    next.put(id, new Definition(id, kind, o.get("title").getAsString(), o.get("author").getAsString(), o.get("act").getAsInt(), List.copyOf(text), skill, entity,
+                            o.has("tongue") ? o.get("tongue").getAsString() : ""));
                 } catch (RuntimeException ex) { ExileCore.LOGGER.error("Bad lore book {}: {}", id, ex.toString()); }
             });
             DEFINITIONS.clear(); DEFINITIONS.putAll(next);
@@ -103,6 +107,7 @@ public final class LoreBooks {
         if (library.record(key.toString(), player)) {
             if (def.skill() != null) ExileXp.grantLevel(player, def.skill());
             if (def.kind().equals("field_notes") && def.entity() != null) Bestiary.study(player, def.entity(), 1);
+            if (def.kind().equals("journal") || def.kind().equals("letter")) NicheActs.credit(player, History.READ_ACCOUNT, null, 0);
             Ledger.noted(player);
         }
         show(player, def);
@@ -120,7 +125,8 @@ public final class LoreBooks {
         List<Component> lines = new ArrayList<>();
         lines.add(Component.literal(def.title())); lines.add(Component.literal("by " + def.author()));
         for (String page : def.text()) lines.add(Component.literal(page));
-        Words.read(player, lines);
+        // a title and author read in any tongue; the pages are in their own (docs/languages.md)
+        Words.read(player, lines, Hearing.page(player, def.tongue(), def.id().toString()), 2);
     }
     public static ListTag writeLibrary(ServerPlayer player) {
         ListTag result = new ListTag();
@@ -131,6 +137,7 @@ public final class LoreBooks {
             if (def == null) continue;
             CompoundTag row = library.entries.getCompound(id).copy();
             row.putString("id", id); row.putString("kind", def.kind()); row.putString("title", def.title()); row.putString("author", def.author()); row.putInt("act", def.act());
+            if (def.entity() != null) row.putString("entity", def.entity().toString());
             ListTag pages = new ListTag(); for (String page : def.text()) pages.add(StringTag.valueOf(page)); row.put("text", pages);
             result.add(row);
         }

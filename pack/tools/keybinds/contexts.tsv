@@ -46,7 +46,6 @@ key.creategbd.beam_reactor_toggle	IN_GAME	Create-Guardian-Beam-Defense-1.3.7.1b-
 key.paraglider.paragliderSettings	IN_GAME	Paraglider-neoforge-21.1.5.jar
 key.createrailwaysnavigator.route_overlay_options	UNIVERSAL	createrailwaysnavigator-0.10.1-beta+mc1.21.1-neoforge.jar
 key.curios.open.desc	UNIVERSAL	curios-neoforge-9.6.1+1.21.1.jar
-key.disable_voice_chat	UNIVERSAL	voicechat-neoforge-1.21.1-2.6.22.jar
 key.drop	unknown	
 key.exile_core.adrenaline_dodge	unknown	
 key.exile_core.ledger	unknown	
@@ -56,7 +55,6 @@ key.forward	unknown
 key.ftbultimine	UNIVERSAL	ftb-ultimine-neoforge-2101.1.15.jar
 key.fullscreen	unknown	
 key.guideme.guide	GUI	guideme-21.1.22.jar
-key.hide_icons	UNIVERSAL	voicechat-neoforge-1.21.1-2.6.22.jar
 key.hotbar.1	unknown	
 key.hotbar.2	unknown	
 key.hotbar.3	unknown	
@@ -80,7 +78,6 @@ key.jetpack.toggle_hover.description	unknown
 key.jump	unknown	
 key.left	unknown	
 key.loadToolbarActivator	unknown	
-key.mute_microphone	UNIVERSAL	voicechat-neoforge-1.21.1-2.6.22.jar
 key.oritech.augment_screen	UNIVERSAL	oritech-neoforge-1.21.1-1.2.14.jar
 key.parcool.breakfall	UNIVERSAL	ParCool-1.21.1-4.0.2.0.jar
 key.parcool.crawl	UNIVERSAL	ParCool-1.21.1-4.0.2.0.jar
@@ -112,13 +109,10 @@ key.swapOffhand	unknown
 key.tconstruct.helmet_interact	unknown	
 key.tconstruct.leggings_interact	unknown	
 key.togglePerspective	unknown	
-key.toms_storage.open_terminal	IN_GAME	toms_storage-1.21-2.4.2.jar
 key.twilightforest.item_display_map_cycle	unknown	
 key.twilightforest.swap_hotbar	unknown	
 key.twilightforest.zoom	unknown	
 key.use	unknown	
-key.voice_chat	UNIVERSAL	voicechat-neoforge-1.21.1-2.6.22.jar
-key.voice_chat_group	UNIVERSAL	voicechat-neoforge-1.21.1-2.6.22.jar
 keybinds.give_up	UNIVERSAL	firstaid-1.3.6+neoforge1.21.1.jar
 keybinds.show_wounds	UNIVERSAL	firstaid-1.3.6+neoforge1.21.1.jar
 keyinfo.copycats.fill_copycat	unknown	
@@ -153,3 +147,6 @@ tfmg.keyinfo.custom_button	unknown
 tfmg.keyinfo.engine_start	unknown	
 tfmg.keyinfo.transmission_shift_down	unknown	
 tfmg.keyinfo.transmission_shift_up	unknown	
+key.exile_wilderness.atlas	IN_GAME	report
+key.mute_microphone	UNIVERSAL	report
+key.goety.lich.nightVision	UNIVERSAL	report

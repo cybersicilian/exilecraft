@@ -1,0 +1,12 @@
+{
+  "entity": "minetorio:overmind",
+  "kind": "boss",
+  "act": 8,
+  "level": 65,
+  "habitat": [
+    "minetorio:biter_dimension",
+    "minecraft:overworld"
+  ],
+  "lore": "exile_bestiary.account.minetorio.overmind",
+  "behaviour": "exile_core.bestiary.minetorio.overmind.behaviour"
+}

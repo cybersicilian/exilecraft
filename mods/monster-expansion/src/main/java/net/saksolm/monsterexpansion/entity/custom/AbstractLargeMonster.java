@@ -103,7 +103,8 @@ public abstract class AbstractLargeMonster<T extends Enum<T> & IMonsterAbilities
    extends TamableAnimal
    implements PlayerRideable,
    MenuProvider,
-   IBehavioralEntity<T> {
+   IBehavioralEntity<T>,
+   MonsterPartHost {
    protected static final EntityDataAccessor<Boolean> IS_NAV_PIVOTING = SynchedEntityData.defineId(AbstractLargeMonster.class, EntityDataSerializers.BOOLEAN);
    protected static final EntityDataAccessor<Float> NAV_PIVOT_START_YAW = SynchedEntityData.defineId(
       AbstractLargeMonster.class, EntityDataSerializers.FLOAT
@@ -477,6 +478,11 @@ public abstract class AbstractLargeMonster<T extends Enum<T> & IMonsterAbilities
          this.hasValidTargetCache = false;
          this.cachedTargetRef = null;
       }
+   }
+
+   @Override
+   public boolean hurtPart(MonsterPartEntity<?> part, DamageSource source, float amount) {
+      return part instanceof LargeMonsterPartEntity<?> large && this.onPartAttacked(large, source, amount);
    }
 
    public boolean onPartAttacked(LargeMonsterPartEntity<?> pPart, DamageSource pSource, float pAmount) {

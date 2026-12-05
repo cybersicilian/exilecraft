@@ -1,0 +1,13 @@
+{
+  "entity": "tide:snook",
+  "kind": "critter",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#minecraft:is_beach",
+    "minecraft:stony_shore"
+  ],
+  "drops": "tide:entities/snook",
+  "lore": "exile_bestiary.account.tide.snook",
+  "behaviour": "exile_core.bestiary.tide.snook.behaviour"
+}

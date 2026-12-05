@@ -92,6 +92,7 @@ public final class FactoryPortBlock extends BaseEntityBlock {
             Role next = state.getValue(ROLE).next();
             be.setRole(next);   // the port's face shows its role (blockstate role=...)
             if (player instanceof ServerPlayer sp) Cue.mark(sp, pos);
+            com.cybersicilian.exile_core.event.HandActs.portTurned(player);   // Engineering (#2145)
         }
         return ItemInteractionResult.sidedSuccess(level.isClientSide());
     }

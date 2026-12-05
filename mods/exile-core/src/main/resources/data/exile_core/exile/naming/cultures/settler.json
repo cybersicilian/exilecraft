@@ -38,7 +38,27 @@
       "Dyer", "Turner", "Salter", "Potter", "Collier", "Glazier", "Roper", "Tinker", "Smith", "Wright", "Reeve",
       "Hayward", "Shepherd", "Brewer", "Baxter", "Skinner", "Lister", "Tucker", "Slater", "Hooper", "Bowyer", "Thresher",
       "Cutler", "Lorimer", "Pinder", "Walker", "Fisher", "Waller", "Coker", "Kilner", "Lampwright", "Bellfounder",
-      "Netter", "Saltwright", "Wheelwright", "Tiler", "Carver", "Peatcutter", "Ropewright", "Tanner"]
+      "Netter", "Saltwright", "Wheelwright", "Tiler", "Carver", "Peatcutter", "Ropewright", "Tanner"],
+    "lands": ["Alder", "Aspen", "Bracken", "Briar", "Broom", "Burdock", "Campion", "Clover", "Elder", "Fennel",
+      "Furze", "Gorse", "Hazel", "Heather", "Hollin", "Juniper", "Linden", "Mallow", "Medlar", "Nettle", "Rowan",
+      "Sallow", "Sedge", "Sloe", "Sorrel", "Tansy", "Teasel", "Thistle", "Whin", "Willow", "Woad", "Yarrow", "Brock",
+      "Crane", "Curlew", "Dunnock", "Finch", "Hart", "Kestrel", "Kite", "Lapwing", "Linnet", "Merlin", "Otter",
+      "Plover", "Raven", "Rook", "Snipe", "Stoat", "Teal", "Wren", "Ember", "Cinder", "Tallow", "Pewter", "Flint",
+      "Slate", "Chalk", "Marl", "Kiln", "Kettle", "Lantern", "Anvil", "Hearth", "Harrow", "Spindle", "Barley", "Malt",
+      "Wether", "Tinder", "Wendle", "Thrimble", "Brindle", "Haskell", "Skelling", "Scarth", "Garrow", "Corran",
+      "Tarrow", "Mirkle", "Hobbet", "Ketter", "Linnow", "Ebbet", "Quarne", "Pennock", "Raskel", "Sallen", "Tolley",
+      "Ambry", "Callow", "Eskel", "Gaddle", "Hennet", "Ivel", "Jessel", "Kennet", "Lowther", "Marrick", "Nessel",
+      "Orrin", "Pellow", "Quenby", "Rendle", "Tamble", "Ulver", "Varrow", "Whitlow", "Yeldon", "Dimble", "Fallow",
+      "Rimble", "Swithe", "Tavy", "Wrexen", "Gloam", "Sabber", "Huckle", "Fettle", "Mardle", "Cobble", "Tumble",
+      "Dapple", "Kindle", "Hollock", "Wimble", "Ravel"],
+    "places": ["Wendleby", "Thrimbleton", "Ashcombe", "Hollinwick", "Kettlethorpe", "Marrowfield", "Brindlehurst",
+      "Corranbridge", "Eskelby", "Garrowmouth", "Linnowstead", "Pennockham", "Quenbury", "Rendlesham", "Sallenford",
+      "Tamblewick", "Ulverston", "Varrowdale", "Whitlowmere", "Yeldonhythe", "Ambridge", "Callowfield", "Dimbleby",
+      "Ebbetsford", "Fettlecombe", "Gaddlesby", "Hennetworth", "Ivelcester", "Jesselthwaite", "Kennetbury",
+      "Lowtherham", "Mardleton", "Nesselgarth", "Orrinstow", "Pellowcote", "Rimbleford", "Swithebridge", "Tavistead",
+      "Wrexenhall", "Hobbetsend", "Mirklehope", "Raskelby", "Tolleshunt", "Cobblewick", "Huckleby", "Kindlemere",
+      "Hollockden", "Wimbleworth", "Ravelston", "Saltcaster", "Emberwich", "Flintham", "Kilnsey", "Harrowgate",
+      "Spindleton", "Barleythorpe"]
   },
   "parts": {
     "given_female": {"kind": "mix", "of": [
@@ -100,14 +120,41 @@
       {"weight": 1.5, "kind": "derived", "from": "given_male", "forms": {"%sson": 4, "%s": 2, "%skin": 0.3}},
       {"weight": 0.8, "kind": "derived", "from": "place", "forms": ["%s"]},
       {"weight": 1, "kind": "markov", "corpus": "family", "order": 3, "min": 4, "max": 12}]},
-    "place": {"kind": "syllabic", "slots": [
-      {"parts": ["Ash", "Cold", "Brack", "Fen", "Holl", "Stone", "Thorn", "Wether", "Grey", "Mill", "Rook", "Elder",
-        "Bell", "Copper", "Ember", "Gale", "Heron", "Lantern", "Quarry", "Reed", "Slate", "Weir", "Cinder", "Fern", "Rill",
-        "Kiln", "Sorrel", "Tallow", "Wren", "Alder", "Birk", "Crow", "Hazel", "Lark", "Marl", "Oak", "Rush", "Salt",
-        "Sedge", "Whin", "Yarrow", "Otter", "Swale", "Harrow", "Dun", "Black", "Long", "Low", "High", "Nether"]},
-      {"parts": ["ford", "holm", "wick", "stead", "mere", "by", "ridge", "fall", "hollow", "watch", "cote", "ley", "reach",
-        "cross", "gate", "fold", "brook", "end", "barrow", "ham", "ton", "thorpe", "combe", "thwaite", "den", "hurst",
-        "field", "well", "bridge", "haven", "mouth", "ey", "wood", "dale", "moor", "shaw", "bury", "worth"]}]}
+    "root": {"kind": "mix", "of": [
+      {"weight": 2, "kind": "list", "corpus": "lands"},
+      {"weight": 3, "kind": "markov", "corpus": "lands", "order": 3, "min": 5, "max": 8}]},
+    "land": {"kind": "mix", "of": [
+      {"weight": 3, "kind": "derived", "from": "root", "forms": ["%s"]},
+      {"weight": 8, "kind": "syllabic", "slots": [
+        {"parts": ["Ash", "Black", "Bright", "Cold", "Copper", "Crow", "Dun", "Elder", "Fen", "Flint", "Frost", "Gold",
+          "Grey", "Hale", "Hart", "Hazel", "Heron", "High", "Holly", "Iron", "Kettle", "Lark", "Long", "Mill",
+          "Nether", "Old", "Rain", "Red", "Reed", "Rook", "Rush", "Salt", "Sedge", "Silver", "Sloe", "Snow", "Stark",
+          "Still", "Storm", "Swan", "Thorn", "Under", "West", "East", "North", "White", "Wild", "Wind", "Wolf", "Wren",
+          "Bram", "Briar", "Cinder", "Ember", "Hollin", "Ling", "Marl", "Nettle", "Whin", "Brack", "Birk", "Wether",
+          "Kiln", "Bell", "Weir", "Ebb", "Tarrow", "Wendle", "Gloam", "Hob", "Quarn", "Rime", "Sorrel", "Ketter",
+          "Wyrm", "Drake", "Witch", "Hag", "Wight", "Grim", "Shuck", "Barrow", "Oath", "Giant", "Crown", "Raven",
+          "Lantern", "Sorrow", "Hollow", "Widow", "Pilgrim", "Saint"]},
+        {"parts": ["thorn", "ling", "wyn", "ock", "well", "wick", "stow", "ridge", "cott", "shaw", "worth", "more",
+          "garth", "hope", "lock", "stone", "wold", "ard", "wen", "low", "holt", "mark", "reach", "watch", "spire",
+          "barrow", "hallow", "vane", "rest"]}]}]},
+    "place": {"kind": "mix", "of": [
+      {"weight": 8, "kind": "syllabic", "slots": [
+        {"parts": ["Ash", "Cold", "Brack", "Fen", "Hollin", "Stone", "Thorn", "Wether", "Grey", "Mill", "Rook",
+          "Elder", "Bell", "Copper", "Ember", "Gale", "Heron", "Lantern", "Quarry", "Reed", "Slate", "Weir", "Cinder",
+          "Fern", "Rill", "Kiln", "Sorrel", "Tallow", "Wren", "Alder", "Birk", "Crow", "Hazel", "Lark", "Marl", "Rush",
+          "Salt", "Sedge", "Whin", "Yarrow", "Otter", "Harrow", "Dun", "Black", "Long", "Nether", "Wendle", "Garrow",
+          "Corran", "Tarrow", "Kennet", "Marrick", "Rendle", "Ulver", "Varrow", "Hobbet", "Pennock", "Eskel", "Callow",
+          "Dimble", "Linnow", "Quarne", "Rimble", "Tamble", "Brindle", "Kettle", "Spindle", "Barley", "Flint", "Swan",
+          "Wolf", "Kestrel", "Curlew", "Linden", "Rowan", "Bracken", "Tinder", "Hearth", "Wyrm", "Drake", "Witch",
+          "Grim", "Barrow", "Oath", "Raven", "Pilgrim", "Crown", "Widow"]},
+        {"parts": ["by", "thorpe", "wick", "ham", "ton", "stead", "worth", "ley", "den", "hurst", "combe", "thwaite",
+          "ford", "bridge", "holm", "mere", "cote", "field", "fold", "garth", "haven", "hythe", "mouth", "bury",
+          "cross", "gate", "well", "ridge", "wood", "dale", "moor", "shaw", "end", "brook", "minster", "stow",
+          "chester", "caster", "wich", "ingham", "hope", "bourne", "hall", "market", "marsh", "barrow", "fell", "side"]}]},
+      {"weight": 4, "kind": "derived", "from": "root", "forms": {"%sby": 3, "%ston": 3, "%swick": 2, "%sham": 2,
+        "%sford": 2, "%sley": 1, "%sthorpe": 1, "%sbury": 1}},
+      {"weight": 2, "kind": "markov", "corpus": "places", "order": 3, "min": 5, "max": 12},
+      {"weight": 1, "kind": "list", "corpus": "places"}]}
   },
   "forms": {
     "person": {"{given} {family}": 30, "{given} {given} {family}": 3, "{given} of {place}": 2, "{given} {family}-{family}": 1}

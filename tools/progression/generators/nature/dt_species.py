@@ -17,7 +17,7 @@ mods/exile-core/src/main/resources:
 
 Textures come from the wood's own mod, read from its jar in the pack run (default pack-run/client/mods): the log's
 model gives bark and rings, the primitive leaves' blockstate gives the leaves model, the primitive sapling's item model
-gives the seed sprite. A wood whose mod has no jar there is written with the conventional paths and reported.
+gives the seed sprite (our own textures/item/<species>_seed.png, drawn by tools/textures/item_drafts.py, wins). A wood whose mod has no jar there is written with the conventional paths and reported.
 World generation (trees/exile_core/world_gen) and the cancellers stay hand-kept: they are choices per biome.
 
 dt_woods/<mod>.json, per entry (anything under "extra" is merged into the Dynamic Trees JSON as is):
@@ -493,8 +493,10 @@ def build(woods, jars):
         put(f"assets/{NS}/blockstates/{sid}_sapling.json", {"variants": {"": {"model": f"{NS}:block/saplings/{sid}"}}})
         put(f"assets/{NS}/models/block/saplings/{sid}.json", {"parent": s.get("sapling_model", parent),
                                                                "render_type": "minecraft:cutout_mipped", "textures": textures})
+        own = os.path.exists(os.path.join(RES, f"assets/{NS}/textures/item/{sid}_seed.png"))  # drawn: item_drafts.py
         put(f"assets/{NS}/models/item/{sid}_seed.json", {"parent": "dynamictrees:item/standard_seed",
-                                                          "textures": {"layer0": jars.sprite(s["sapling"]) if s.get("sapling")
+                                                          "textures": {"layer0": f"{NS}:item/{sid}_seed" if own
+                                                                       else jars.sprite(s["sapling"]) if s.get("sapling")
                                                                        else "dynamictrees:item/oak_seed"}})
         drop = s.get("seed_drop", f"{NS}:{sid}_seed")
         put(f"data/{NS}/loot_table/trees/voluntary/{sid}.json", table(f"trees/voluntary/{sid}", *([pool(

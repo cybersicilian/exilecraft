@@ -1,104 +1,209 @@
 {
   "feats": [
     {
-      "id": "second_wind",
-      "name": "Second Wind",
-      "text": "Get up alone when downed, once a day"
+      "id": "iron_stomach",
+      "name": "Iron Stomach",
+      "text": "Raw meat and turned food never make you sick."
     },
     {
       "id": "night_eyes",
       "name": "Night Eyes",
-      "text": "See by moonlight as well as at dusk"
-    },
-    {
-      "id": "iron_stomach",
-      "name": "Iron Stomach",
-      "text": "Eat raw meat and turned food without sickness"
+      "text": "See in the dark outdoors at night, whenever the moon is up."
     },
     {
       "id": "diver",
       "name": "Diver",
-      "text": "Clear sight underwater"
-    },
-    {
-      "id": "ambidextrous",
-      "name": "Ambidextrous",
-      "text": "Use any tool in your off hand"
-    },
-    {
-      "id": "quick_hands",
-      "name": "Quick Hands",
-      "text": "Swap hotbar rows in a fight without a pause"
+      "text": "See far under water, and hold your breath three times as long."
     },
     {
       "id": "light_sleeper",
       "name": "Light Sleeper",
-      "text": "Wake when a hostile comes near your bed"
+      "text": "Sleep with monsters near, and wake when one comes for you."
     },
     {
       "id": "polyglot",
       "name": "Polyglot",
-      "text": "Read Reach scripts and old lore stones"
+      "text": "Learn languages twice as fast, by ear and from books."
     },
     {
       "id": "weatherwise",
       "name": "Weatherwise",
-      "text": "Feel a storm coming a day ahead"
+      "text": "Feel a storm coming a day ahead."
     },
     {
       "id": "sure_footed",
       "name": "Sure-Footed",
-      "text": "No slipping on ice, mud or wet stone"
+      "text": "Never slip on ice, mud or wet stone."
     },
     {
       "id": "thick_skin",
       "name": "Thick Skin",
-      "text": "Brush through thorns, cactus and nettles"
+      "text": "Thorns, cactus and berry bushes don't hurt you, and brush and webs don't slow you."
     },
     {
       "id": "unshaken",
       "name": "Unshaken",
-      "text": "No hallucinations from Resonance sickness"
+      "text": "Nothing makes you nauseous or blinds you."
     },
     {
       "id": "overreach",
       "name": "Overreach",
-      "text": "Sprint past empty stamina, at the cost of limb strain"
+      "text": "Keep sprinting on empty stamina, at the cost of hurting your legs."
     },
     {
       "id": "packrat",
       "name": "Packrat",
-      "text": "One more belt pouch"
+      "text": "One more row of inventory."
     },
     {
       "id": "wayfinder",
       "name": "Wayfinder",
-      "text": "Always feel the direction of your bed"
-    },
-    {
-      "id": "good_company",
-      "name": "Good Company",
-      "text": "Townsfolk travelling with you fight beside you"
+      "text": "Crouch still to see a trail pointing to your bed."
     },
     {
       "id": "rally",
       "name": "Rally",
-      "text": "A shout that stops your group's bleeding, once a fight"
+      "text": "Once a minute, your kill refills the stamina of every player within 12 blocks."
     },
     {
       "id": "resonant_body",
       "name": "Resonant Body",
-      "text": "Carry a charged Resonium crystal as a second mana pool"
+      "text": "Lightning doesn't hurt you. It fills your Resonance."
     },
     {
       "id": "barehanded",
       "name": "Barehanded",
-      "text": "Unarmed blows stagger"
+      "text": "Bare-handed blows hit 3 harder and stagger."
     },
     {
       "id": "hardy_traveller",
       "name": "Hardy Traveller",
-      "text": "Rest in a tent as well as in a bed"
+      "text": "A night's sleep anywhere rests you as well as one at home."
+    },
+    {
+      "id": "last_stand",
+      "name": "Last Stand",
+      "text": "Once a day, a killing blow gives you 6 seconds on your feet, unhurt. Kill a foe in them and you live."
+    },
+    {
+      "id": "hard_landing",
+      "name": "Hard Landing",
+      "text": "Land on a foe and it takes your fall's damage. You take half."
+    },
+    {
+      "id": "stock_still",
+      "name": "Stock Still",
+      "text": "Crouch still, and foes notice you from a tenth as far."
+    },
+    {
+      "id": "beast_friend",
+      "name": "Beast Friend",
+      "text": "Wild animals never attack you unless you strike them first."
+    },
+    {
+      "id": "loyal_beasts",
+      "name": "Loyal Beasts",
+      "text": "A tamed animal that would die goes home to your bed instead, once a day each."
+    },
+    {
+      "id": "flint_fingers",
+      "name": "Flint Fingers",
+      "text": "Sneak and use an empty hand to light campfires and candles."
+    },
+    {
+      "id": "grudge",
+      "name": "Grudge",
+      "text": "The kind of foe that last killed you shows through walls, within 24 blocks."
+    },
+    {
+      "id": "sapper",
+      "name": "Sapper",
+      "text": "Explosions you set off never hurt you."
+    },
+    {
+      "id": "death_grip",
+      "name": "Death Grip",
+      "text": "Keep what's in your main hand when you die."
+    },
+    {
+      "id": "magpie",
+      "name": "Magpie",
+      "text": "Dropped items within 5 blocks fly to you."
+    },
+    {
+      "id": "fire_blooded",
+      "name": "Fire-Blooded",
+      "text": "Fire hurts you half as much, and while you burn, what you strike burns."
+    },
+    {
+      "id": "arrow_catcher",
+      "name": "Arrow Catcher",
+      "text": "With an empty hand, catch arrows from in front, one every 2 seconds."
+    },
+    {
+      "id": "light_step",
+      "name": "Light Step",
+      "text": "Pressure plates and tripwires don't feel you, and you never trample crops."
+    },
+    {
+      "id": "cats_feet",
+      "name": "Cat's Feet",
+      "text": "Falls of up to 10 blocks never hurt you."
+    },
+    {
+      "id": "wader",
+      "name": "Wader",
+      "text": "Water doesn't slow you down."
+    },
+    {
+      "id": "silver_tongue",
+      "name": "Silver Tongue",
+      "text": "Townsfolk start 20 points warmer to you."
+    },
+    {
+      "id": "quick_draw",
+      "name": "Quick Draw",
+      "text": "Your blows on a foe that isn't after you hit twice as hard."
+    },
+    {
+      "id": "hard_headed",
+      "name": "Hard-headed",
+      "text": "Falling blocks, anvils and dripstone never hurt you."
+    },
+    {
+      "id": "always_room",
+      "name": "Always Room",
+      "text": "You can eat when you're full."
+    },
+    {
+      "id": "idle_mending",
+      "name": "Idle Mending",
+      "text": "Stand still for 10 seconds and your wounds start to close."
+    },
+    {
+      "id": "terrier",
+      "name": "Terrier",
+      "text": "Silverfish, endermites, rats and cave spiders die to one blow from you."
+    },
+    {
+      "id": "marked",
+      "name": "Marked",
+      "text": "A foe you strike shows through walls to you for a minute."
+    },
+    {
+      "id": "ward_of_faith",
+      "name": "Ward of Faith",
+      "text": "Harming brews, witches and evoker fangs do you half harm."
+    },
+    {
+      "id": "road_hardened",
+      "name": "Road-hardened",
+      "text": "Soul sand, honey and other dragging ground don't slow you."
+    },
+    {
+      "id": "stingproof",
+      "name": "Stingproof",
+      "text": "Bee stings never hurt you, and smoke never gives you lung sickness."
     }
   ]
 }

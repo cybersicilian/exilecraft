@@ -3,6 +3,7 @@ package com.cybersicilian.exile.rules.bestiary;
 import com.cybersicilian.exile.rules.judge.Json;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -82,6 +83,25 @@ public record Systema(Map<String, List<String>> genera, Map<String, String> spec
         });
         return out;
     }
+
+    /**
+     * The page a creature's studies count for: its own, else the page of its species (a caterpillar counts for its
+     * butterfly, a summoned wolf for the wolf). Of several pages of one species it is the one whose id the creature's
+     * builds on, else vanilla's; with neither the creature has none.
+     *
+     * @param pages the entity ids that have a page
+     */
+    public Optional<String> page(String entity, Collection<String> pages) {
+        if (pages.contains(entity)) return Optional.of(entity);
+        String name = species.get(entity);
+        if (name == null) return Optional.empty();
+        List<String> same = pages.stream().filter(p -> name.equals(species.get(p))).sorted().toList();
+        if (same.size() < 2) return same.stream().findFirst();
+        Optional<String> root = same.stream().filter(p -> path(entity).contains(path(p))).max(Comparator.comparingInt((String p) -> path(p).length()).thenComparing(Comparator.reverseOrder()));
+        return root.isPresent() ? root : same.stream().filter(p -> p.startsWith("minecraft:")).findFirst();
+    }
+
+    private static String path(String id) { return id.substring(id.indexOf(':') + 1); }
 
     /** The given entities the table does not name, sorted. */
     public List<String> unnamed(Collection<String> entities) {

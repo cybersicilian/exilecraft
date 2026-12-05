@@ -1,0 +1,17 @@
+{
+  "entity": "modulargolems:dog_golem",
+  "kind": "creature",
+  "act": 1,
+  "level": 5,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "weaknesses": [
+    "blunt"
+  ],
+  "resistances": [
+    "blades"
+  ],
+  "lore": "exile_bestiary.account.modulargolems.dog_golem",
+  "behaviour": "exile_core.bestiary.modulargolems.dog_golem.behaviour"
+}

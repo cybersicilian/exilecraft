@@ -1,7 +1,8 @@
 {
   "skill": "hunting",
   "area": "settle",
-  "trained_by": "Tracking and killing game animals, field-dressing a kill and mounting trophies",
+  "importance": 2,
+  "trained_by": "tracking and killing game, field-dressing kills and mounting trophies",
   "stations": "None",
   "root": {
     "name": "Hunting",
@@ -10,13 +11,17 @@
   "bonuses": [
     {
       "stat": "hunting.yield",
-      "at99": 0.3,
-      "text": "hide and meat from game"
+      "at99": 0.5,
+      "text": "chance of one more hide or cut from a beast you kill",
+      "kind": "drops",
+      "mobs": "#exile_core:pelted"
     },
     {
       "stat": "hunting.notice",
-      "at99": 0.3,
-      "text": "game notices you later"
+      "at99": 0.4,
+      "text": "less distance wild beasts notice you from",
+      "kind": "unseen",
+      "by": "#exile_core:pelted"
     }
   ],
   "unlocks": [
@@ -50,25 +55,25 @@
           "id": "spoor",
           "name": "Spoor",
           "text": "game leaves tracks you can follow on any ground",
-          "level": 15
+          "level": 5
         },
         {
           "id": "blood_trail",
           "name": "Blood Trail",
           "text": "a wounded animal leaves a trail",
-          "level": 30
+          "level": 25
         },
         {
           "id": "bedding_grounds",
           "name": "Bedding Grounds",
           "text": "see where a species sleeps, and when",
-          "level": 50
+          "level": 40
         },
         {
           "id": "quarry_sign",
           "name": "Quarry Sign",
           "text": "once you've found one print of a bestiary creature, its tracks show on your map",
-          "level": 70
+          "level": 65
         },
         {
           "id": "legendary_game",
@@ -86,25 +91,25 @@
           "id": "wind_sense",
           "name": "Wind Sense",
           "text": "see the wind; game downwind can't smell you",
-          "level": 15
+          "level": 5
         },
         {
           "id": "hide",
           "name": "Hide",
           "text": "a placed blind hides you from game",
-          "level": 30
+          "level": 25
         },
         {
           "id": "still_hunt",
           "name": "Still Hunt",
           "text": "standing still, you vanish from game",
-          "level": 50
+          "level": 40
         },
         {
           "id": "clean_kill",
           "name": "Clean Kill",
           "text": "a kill on an unaware animal is instant and spoils nothing",
-          "level": 70
+          "level": 65
         },
         {
           "id": "apex",
@@ -122,25 +127,25 @@
           "id": "field_dressing",
           "name": "Field Dressing",
           "text": "dress a kill on the spot for a better hide",
-          "level": 15
+          "level": 5
         },
         {
           "id": "mount",
           "name": "Mount",
-          "text": "dress any game animal for the drop its Handcrafted trophy needs at the carpentry bench",
-          "level": 30
+          "text": "dress any game animal for the drop its trophy needs at the carpentry bench",
+          "level": 25
         },
         {
           "id": "trophy_score",
           "name": "Trophy Score",
           "text": "the Ledger scores each trophy, and the mount shows it",
-          "level": 50
+          "level": 40
         },
         {
           "id": "hunting_lodge",
           "name": "Hunting Lodge",
           "text": "a room of mounted trophies is a room type for the home score",
-          "level": 70
+          "level": 65
         },
         {
           "id": "bounty",

@@ -1,0 +1,18 @@
+{
+  "entity": "neovitae:daemonium_ignis",
+  "kind": "monster",
+  "act": 7,
+  "level": 58,
+  "habitat": [
+    "neovitae:dungeon"
+  ],
+  "drops": "neovitae:entities/daemonium_ignis",
+  "weaknesses": [
+    "cold"
+  ],
+  "resistances": [
+    "fire"
+  ],
+  "lore": "exile_bestiary.account.neovitae.daemonium_ignis",
+  "behaviour": "exile_core.bestiary.neovitae.daemonium_ignis.behaviour"
+}

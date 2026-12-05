@@ -1,12 +1,7 @@
 plugins {
     id 'java-library'
-    id 'net.neoforged.moddev' version '2.0.148'
+    id 'net.neoforged.moddev'
     id 'idea'
-}
-
-tasks.named('wrapper', Wrapper).configure {
-    gradleVersion = '9.2.1'
-    distributionType = Wrapper.DistributionType.BIN
 }
 
 version = mod_version
@@ -86,10 +81,10 @@ repositories {
 }
 
 dependencies {
-    // Exile Core, resolved from the composite build (settings.gradle at the repo root): its name engine
+    // Exile Core, a project in the root build (settings.gradle at the repo root): its name engine
     // (exile_core.naming.PeopleNames) names the landmarks' people.
-    compileOnly "com.cybersicilian.exile_core:exile_core:0.1.0"
-    localRuntime "com.cybersicilian.exile_core:exile_core:0.1.0"
+    compileOnly project(':exile-core')
+    localRuntime project(':exile-core')
     // TerraBlender places the redwood grove. Optional at runtime: the mod checks ModList before touching it.
     compileOnly "com.github.glitchfiend:TerraBlender-neoforge:${terrablender_version}"
     localRuntime "com.github.glitchfiend:TerraBlender-neoforge:${terrablender_version}"

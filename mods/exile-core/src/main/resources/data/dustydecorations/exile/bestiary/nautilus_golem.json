@@ -1,0 +1,11 @@
+{
+  "entity": "dustydecorations:nautilus_golem",
+  "kind": "creature",
+  "act": 1,
+  "level": 5,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "lore": "exile_bestiary.account.dustydecorations.nautilus_golem",
+  "behaviour": "exile_core.bestiary.dustydecorations.nautilus_golem.behaviour"
+}

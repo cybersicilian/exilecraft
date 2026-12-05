@@ -1,8 +1,9 @@
 {
   "skill": "salvage",
   "area": "odd",
+  "importance": 3,
   "discovered": "New skill: Salvage. One person's wreck is another person's parts bin.",
-  "trained_by": "breaking down a worn-out tool or armour piece, a broken-down machine, or a wreck in the world (shipwrecks, ruined machines). The Ledger's teardown is research, which teaches; salvage only gives parts.",
+  "trained_by": "breaking down worn gear, broken machines and wrecks",
   "stations": "None",
   "root": {
     "name": "Salvage",
@@ -12,12 +13,9 @@
     {
       "stat": "salvage.parts_salvage",
       "at99": 0.3,
-      "text": "parts from salvage"
-    },
-    {
-      "stat": "salvage.time_strip_wreck",
-      "at99": 0.3,
-      "text": "less time to strip a wreck"
+      "text": "parts from salvage",
+      "kind": "custom",
+      "pending": "#1001"
     }
   ],
   "unlocks": [
@@ -47,25 +45,25 @@
           "id": "pick_clean",
           "name": "Pick Clean",
           "text": "stripping a shipwreck or ruin gives up its nails, hinges and fittings",
-          "level": 15
+          "level": 5
         },
         {
           "id": "sort_the_scrap",
           "name": "Sort the Scrap",
           "text": "salvage sorts itself by metal as it comes off",
-          "level": 30
+          "level": 25
         },
         {
           "id": "jury_rig",
           "name": "Jury Rig",
           "text": "a broken tool works one more time when you need it",
-          "level": 50
+          "level": 40
         },
         {
           "id": "parts_catalogue",
           "name": "Parts Catalogue",
           "text": "the Ledger lists every part you've salvaged and what it fits",
-          "level": 70
+          "level": 65
         },
         {
           "id": "rebuilt",

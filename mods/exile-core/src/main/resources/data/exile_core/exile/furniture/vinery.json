@@ -294,13 +294,13 @@
     "act": 1
   },
   "vinery:flower_box": {
-    "category": "decor",
+    "category": "plant",
     "value": 1,
     "room": "any",
     "act": 1
   },
   "vinery:flower_pot_big": {
-    "category": "decor",
+    "category": "plant",
     "value": 1,
     "room": "any",
     "act": 1

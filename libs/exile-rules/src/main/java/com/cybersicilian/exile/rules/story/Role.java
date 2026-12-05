@@ -33,5 +33,10 @@ public enum Role {
     /** The patron's seat town, where service is done and deliveries end. */
     HOME,
     /** A town at stake: the goal's seat town in a war. */
-    TOWN
+    TOWN,
+    /** A place the history made where it happened or must be done: the field a parent fell on, the tomb of an
+     * heirloom's maker, a ruin, a lair (#1680). The shape's reversal goes there before the land. */
+    SITE,
+    /** A beast that still lives (#1682). */
+    BEAST
 }

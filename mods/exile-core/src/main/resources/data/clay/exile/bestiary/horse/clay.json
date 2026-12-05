@@ -1,0 +1,12 @@
+{
+  "entity": "clay:horse/clay",
+  "kind": "creature",
+  "act": 1,
+  "level": 5,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "drops": "clay:entities/horse/clay",
+  "lore": "exile_bestiary.account.clay.horse.clay",
+  "behaviour": "exile_core.bestiary.clay.horse.clay.behaviour"
+}

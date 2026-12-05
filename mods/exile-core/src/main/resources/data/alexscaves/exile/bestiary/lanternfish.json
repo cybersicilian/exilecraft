@@ -1,6 +1,6 @@
 {
   "entity": "alexscaves:lanternfish",
-  "kind": "creature",
+  "kind": "critter",
   "act": 4,
   "habitat": [
     "alexscaves:abyssal_chasm"

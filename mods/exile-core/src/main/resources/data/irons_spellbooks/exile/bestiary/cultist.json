@@ -1,0 +1,12 @@
+{
+  "entity": "irons_spellbooks:cultist",
+  "kind": "monster",
+  "act": 5,
+  "level": 42,
+  "habitat": [
+    "irons_spellbooks:catacombs"
+  ],
+  "drops": "irons_spellbooks:entities/cultist",
+  "lore": "exile_bestiary.account.irons_spellbooks.cultist",
+  "behaviour": "exile_core.bestiary.irons_spellbooks.cultist.behaviour"
+}

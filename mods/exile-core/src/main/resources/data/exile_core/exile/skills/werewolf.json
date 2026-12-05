@@ -1,8 +1,9 @@
 {
   "skill": "werewolf",
   "area": "odd",
+  "importance": 3,
   "discovered": "New skill: Werewolf. The moon has your number now.",
-  "trained_by": "the full moon's turn (once a night) and kills made while a werewolf (act_xp/forms.json).",
+  "trained_by": "turning at the full moon, and killing as a werewolf",
   "stations": "None",
   "root": {
     "name": "Werewolf",
@@ -12,7 +13,8 @@
     {
       "stat": "werewolf.beast_damage",
       "at99": 0.5,
-      "text": "harder hits in beast shape"
+      "text": "damage in beast shape",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -42,25 +44,25 @@
           "id": "scent_trail",
           "name": "Scent Trail",
           "text": "the last creature you hit leaves a trail of tracks you can follow",
-          "level": 15
+          "level": 5
         },
         {
           "id": "pounce",
           "name": "Pounce",
           "text": "a sprinting jump onto a foe lands as a strike",
-          "level": 30
+          "level": 25
         },
         {
           "id": "hamstring",
           "name": "Hamstring",
           "text": "a bite from behind leaves a foe limping",
-          "level": 50
+          "level": 40
         },
         {
           "id": "run_them_down",
           "name": "Run Them Down",
           "text": "in beast shape, a fleeing creature can't outrun you",
-          "level": 70
+          "level": 65
         },
         {
           "id": "apex",
@@ -78,25 +80,25 @@
           "id": "wolf_kin",
           "name": "Wolf Kin",
           "text": "wild wolves never turn on you, and follow you a while",
-          "level": 15
+          "level": 5
         },
         {
           "id": "alphas_call",
           "name": "Alpha's Call",
           "text": "your bite marks a foe, and your tamed wolves all go for it",
-          "level": 30
+          "level": 25
         },
         {
           "id": "moonsworn",
           "name": "Moonsworn",
           "text": "pass the curse to a willing friend: they crouch to accept your bite",
-          "level": 50
+          "level": 40
         },
         {
           "id": "pack_tactics",
           "name": "Pack Tactics",
           "text": "each wolf or werewolf fighting beside you makes your bites land harder",
-          "level": 70
+          "level": 65
         },
         {
           "id": "lord_of_the_hunt",
@@ -114,25 +116,25 @@
           "id": "claws",
           "name": "Claws",
           "text": "in beast shape, your bare hands cut like a blade",
-          "level": 15
+          "level": 5
         },
         {
           "id": "shrug_off",
           "name": "Shrug Off",
           "text": "in beast shape, poison and bleeding wear off fast",
-          "level": 30
+          "level": 25
         },
         {
           "id": "moonlit_mending",
           "name": "Moonlit Mending",
           "text": "in beast shape, wounds close while you stand in moonlight",
-          "level": 50
+          "level": 40
         },
         {
           "id": "silverscar",
           "name": "Silverscar",
           "text": "a silver wound you survive scars over, and silver stops biting harder",
-          "level": 70
+          "level": 65
         },
         {
           "id": "undying_beast",

@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_core.cue;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.tongue.Heard;
+import com.cybersicilian.exile_core.tongue.Hearing;
 import com.cybersicilian.exile_core.net.ToClient;
 import java.util.ArrayList;
 import java.util.List;
@@ -16,6 +18,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.Filterable;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
@@ -27,7 +30,7 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 /**
  * Words that belong to the world rather than the screen (one-mod rule: no expository on-screen text). Three homes:
  * <ul>
- *   <li>{@link #say}: a speaker's line, in a small parchment bubble over their head that follows them and fades.
+ *   <li>{@link #say}: a speaker's line, in a small dusk bubble over their head that follows them and fades.
  *       Everyone near sees it. Dialogue only; never figures or instructions.</li>
  *   <li>{@link #read}: a document the player is looking at (a town ledger, a board of asks, a census): a parchment
  *       page opens, as if reading the thing itself. Closing it returns to play.</li>
@@ -45,21 +48,26 @@ public final class Words {
     public static final double EARSHOT = 16;
     static final int MAX_LINES = 64;
 
-    /** Server to client: {@code speaker} says {@code line}. */
-    public record Say(int speaker, Component line) implements CustomPacketPayload {
+    /** Server to client: {@code speaker} says {@code line}, heard so by this listener. */
+    public record Say(int speaker, Component line, Heard heard) implements CustomPacketPayload {
         public static final Type<Say> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "say"));
         public static final StreamCodec<RegistryFriendlyByteBuf, Say> CODEC = StreamCodec.composite(
-                ByteBufCodecs.VAR_INT, Say::speaker, ComponentSerialization.TRUSTED_STREAM_CODEC, Say::line, Say::new);
+                ByteBufCodecs.VAR_INT, Say::speaker, ComponentSerialization.TRUSTED_STREAM_CODEC, Say::line,
+                Heard.CODEC, Say::heard, Say::new);
 
         @Override
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
-    /** Server to client: open a parchment with these lines (the client lays them out into pages). */
-    public record Read(List<Component> lines) implements CustomPacketPayload {
+    /**
+     * Server to client: open a parchment with these lines (the client lays them out into pages). Those from {@code from}
+     * on are in {@code heard}'s tongue; a title and its author before them are in ours.
+     */
+    public record Read(List<Component> lines, Heard heard, int from) implements CustomPacketPayload {
         public static final Type<Read> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "read"));
         public static final StreamCodec<RegistryFriendlyByteBuf, Read> CODEC = StreamCodec.composite(
-                ComponentSerialization.TRUSTED_STREAM_CODEC.apply(ByteBufCodecs.list(MAX_LINES)), Read::lines, Read::new);
+                ComponentSerialization.TRUSTED_STREAM_CODEC.apply(ByteBufCodecs.list(MAX_LINES)), Read::lines,
+                Heard.CODEC, Read::heard, ByteBufCodecs.VAR_INT, Read::from, Read::new);
 
         @Override
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
@@ -74,23 +82,35 @@ public final class Words {
         r.playToClient(Read.TYPE, Read.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onRead.accept(msg)));
     }
 
-    /** {@code speaker} says a line: a bubble over their head for everyone in earshot, and a murmur. */
-    public static void say(Entity speaker, Component line) {
+    /**
+     * {@code speaker} says a line: a bubble over their head for everyone in earshot, and a murmur. A speaker of another
+     * tongue is understood by each listener as far as they know it ({@link Hearing}).
+     */
+    public static void say(Entity speaker, Component line) { say(speaker, line, SoundEvents.VILLAGER_AMBIENT, 0.3f, 1.25f); }
+
+    /** {@link #say(Entity, Component)} in the speaker's own voice, at the pitch it was recorded. */
+    public static void say(Entity speaker, Component line, SoundEvent voice) { say(speaker, line, voice, 0.6f, 0.9f); }
+
+    private static void say(Entity speaker, Component line, SoundEvent voice, float volume, float pitch) {
         if (!(speaker.level() instanceof ServerLevel level)) return;
-        Say msg = new Say(speaker.getId(), line);
         for (ServerPlayer p : level.players()) {
-            if (p.distanceToSqr(speaker) <= EARSHOT * EARSHOT) ToClient.send(p, msg);
+            if (p.distanceToSqr(speaker) <= EARSHOT * EARSHOT) {
+                ToClient.send(p, new Say(speaker.getId(), line, Hearing.speech(p, speaker)));
+            }
         }
-        level.playSound(null, speaker.getX(), speaker.getEyeY(), speaker.getZ(), SoundEvents.VILLAGER_AMBIENT,
-                SoundSource.NEUTRAL, 0.3f, 1.25f + level.random.nextFloat() * 0.2f);
+        level.playSound(null, speaker.getX(), speaker.getEyeY(), speaker.getZ(), voice,
+                SoundSource.NEUTRAL, volume, pitch + level.random.nextFloat() * 0.2f);
     }
 
     /** The player reads a document: a parchment opens with these lines. */
-    public static void read(ServerPlayer player, List<? extends Component> lines) {
+    public static void read(ServerPlayer player, List<? extends Component> lines) { read(player, lines, Heard.PLAIN, 0); }
+
+    /** A document whose lines from {@code from} on are in another tongue. */
+    public static void read(ServerPlayer player, List<? extends Component> lines, Heard heard, int from) {
         if (lines.isEmpty()) return;
         List<Component> out = new ArrayList<>(lines.subList(0, Math.min(lines.size(), MAX_LINES)));
         player.playNotifySound(SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.6f, 1.0f);
-        ToClient.send(player, new Read(out));
+        ToClient.send(player, new Read(out, heard, from));
     }
 
     public static void read(ServerPlayer player, Component... lines) { read(player, List.of(lines)); }

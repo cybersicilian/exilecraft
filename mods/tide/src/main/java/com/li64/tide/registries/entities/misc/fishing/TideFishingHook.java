@@ -855,7 +855,7 @@ public class TideFishingHook extends Projectile {
                 netherOverride ? Level.NETHER : level().dimension(),
                 Mth.clamp(sampleTemperature() + temperatureAddition, -1.0f, 1.0f),
                 level().getMoonPhase(),
-                SeasonsCompat.getSeason(level())
+                SeasonsCompat.getSeason(level(), blockPosition())
         );
     }
 

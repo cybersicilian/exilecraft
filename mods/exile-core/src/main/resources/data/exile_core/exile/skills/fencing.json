@@ -1,8 +1,9 @@
 {
   "skill": "fencing",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Fencing. Not the one with swords.",
-  "trained_by": "selling marked (stolen) goods to a fence (the fence's sale, more for value).",
+  "trained_by": "selling stolen goods to a fence",
   "stations": "None",
   "root": {
     "name": "Fencing",
@@ -12,12 +13,14 @@
     {
       "stat": "fencing.fence_s_cut",
       "at99": 0.3,
-      "text": "less fence's cut"
+      "text": "less fence's cut",
+      "kind": "custom"
     },
     {
       "stat": "fencing.price_marked_goods",
       "at99": 0.2,
-      "text": "price for marked goods"
+      "text": "price for marked goods",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -47,25 +50,25 @@
           "id": "know_a_guy",
           "name": "Know a Guy",
           "text": "in a town with no fence, the tavern keeper points you to the nearest",
-          "level": 15
+          "level": 5
         },
         {
           "id": "far_from_home",
           "name": "Far from Home",
           "text": "marked goods sell for more the farther from where they were taken",
-          "level": 30
+          "level": 25
         },
         {
           "id": "no_questions",
           "name": "No Questions",
           "text": "fences buy stolen artifacts and boss trophies",
-          "level": 50
+          "level": 40
         },
         {
           "id": "back_room",
           "name": "Back Room",
           "text": "a fence hides you in its back room; guards hunting you walk past",
-          "level": 70
+          "level": 65
         },
         {
           "id": "made",

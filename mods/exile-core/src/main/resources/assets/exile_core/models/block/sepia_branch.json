@@ -1,0 +1,7 @@
+{
+  "loader": "dynamictrees:branch",
+  "textures": {
+    "bark": "garnished:block/sepia_stem",
+    "rings": "garnished:block/sepia_stem_top"
+  }
+}

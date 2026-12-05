@@ -1,0 +1,15 @@
+{
+  "entity": "mowziesmobs:foliaath",
+  "kind": "monster",
+  "act": 3,
+  "level": 20,
+  "habitat": [
+    "#minecraft:is_jungle"
+  ],
+  "drops": "mowziesmobs:entities/foliaath",
+  "weaknesses": [
+    "fire"
+  ],
+  "lore": "exile_bestiary.account.mowziesmobs.foliaath",
+  "behaviour": "exile_core.bestiary.mowziesmobs.foliaath.behaviour"
+}

@@ -188,7 +188,7 @@
     "f": "#c:ingots/energite",
     "s": "oritech:flux_gate",
     "c": "oritech:advanced_battery",
-    "b": "oritech:basic_generator_block"
+    "b": "createaddition:alternator"
    },
    "why": "A wide array of silicon wafers over fluix (6x3, Act 8)."
   },

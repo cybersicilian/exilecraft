@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.IntFunction;
 
 /**
  * The naming voices of the world's cultures, read from voices.json, plus which voices name the land in each ring.
@@ -57,6 +58,17 @@ public final class Voices {
         return fallback;
     }
 
+    /**
+     * A feature's draws for {@link NameBook#claim}: roll 0 is the stem and form it has always had (the stem from
+     * mix(h, 1), the form from mix(h, 2)); each later roll a new stem and form, for when the name is taken.
+     */
+    public IntFunction<NameBook.Named> draws(Voice voice, String feature, long h) {
+        return roll -> {
+            String stem = voice.word("stem", Seeded.mix(h, roll == 0 ? 1 : 1000 + roll));
+            return new NameBook.Named(stem, name(voice, feature, stem, Seeded.mix(h, roll == 0 ? 2 : 2000 + roll)));
+        };
+    }
+
     /** The feature's name in a voice, or in the fallback voice's form when the voice has none. */
     public String name(Voice voice, String feature, String stem, long h) {
         return (voice.hasForm(feature) ? voice : fallback).form(feature, stem, h);
@@ -64,9 +76,15 @@ public final class Voices {
 
     /**
      * Reads {"fallback": id, "voices": {id: {"words": {recipe: [{"parts": [...], "chance": c}]}, "forms": {feature:
-     * [patterns]}}}} and a ring table {ring: {voice: weight}} (the "default" ring covers unlisted ones).
+     * [patterns]}}}} and a ring table {ring: {voice: weight}} (the "default" ring covers unlisted ones). Words come
+     * from the tables alone.
      */
     public static Voices parse(JsonObject root, JsonObject rings) {
+        return parse(root, rings, WordSource.NONE);
+    }
+
+    /** As {@link #parse(JsonObject, JsonObject)}, with words from the source before the tables. */
+    public static Voices parse(JsonObject root, JsonObject rings, WordSource source) {
         Map<String, Voice> out = new LinkedHashMap<>();
         for (Map.Entry<String, JsonElement> e : root.getAsJsonObject("voices").entrySet()) {
             JsonObject o = e.getValue().getAsJsonObject();
@@ -86,7 +104,7 @@ public final class Voices {
                     forms.put(f.getKey(), strings(f.getValue().getAsJsonArray()));
                 }
             }
-            out.put(e.getKey(), new Voice(e.getKey(), Map.copyOf(words), Map.copyOf(forms)));
+            out.put(e.getKey(), new Voice(e.getKey(), Map.copyOf(words), Map.copyOf(forms), source));
         }
         Map<String, Map<String, Integer>> byRing = new LinkedHashMap<>();
         if (rings != null) {

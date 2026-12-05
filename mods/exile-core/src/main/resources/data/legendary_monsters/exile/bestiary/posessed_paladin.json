@@ -1,0 +1,18 @@
+{
+  "entity": "legendary_monsters:posessed_paladin",
+  "kind": "boss",
+  "act": 7,
+  "level": 55,
+  "habitat": [
+    "legendary_monsters:collapsed_kingdom"
+  ],
+  "drops": "legendary_monsters:entities/posessed_paladin",
+  "weaknesses": [
+    "blunt"
+  ],
+  "resistances": [
+    "blades"
+  ],
+  "lore": "exile_bestiary.account.legendary_monsters.posessed_paladin",
+  "behaviour": "exile_core.bestiary.legendary_monsters.posessed_paladin.behaviour"
+}

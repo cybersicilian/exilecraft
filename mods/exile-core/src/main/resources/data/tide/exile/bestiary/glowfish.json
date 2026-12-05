@@ -1,0 +1,12 @@
+{
+  "entity": "tide:glowfish",
+  "kind": "critter",
+  "act": 1,
+  "level": 5,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "drops": "tide:entities/glowfish",
+  "lore": "exile_bestiary.account.tide.glowfish",
+  "behaviour": "exile_core.bestiary.tide.glowfish.behaviour"
+}

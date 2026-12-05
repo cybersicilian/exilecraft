@@ -1,0 +1,13 @@
+{
+  "entity": "goety:vizier",
+  "kind": "boss",
+  "act": 5,
+  "level": 36,
+  "habitat": [
+    "goety:sorcerous_keep",
+    "minecraft:mansion"
+  ],
+  "drops": "goety:entities/vizier",
+  "lore": "exile_bestiary.account.goety.vizier",
+  "behaviour": "exile_core.bestiary.goety.vizier.behaviour"
+}

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.alchemy;
 
+import com.cybersicilian.exile_core.character.CharacterVerbs;
 import com.cybersicilian.exile_core.net.PrivateGlow;
 import com.cybersicilian.exile_core.spellcraft.FallenStars;
 import java.util.Optional;
@@ -68,8 +69,8 @@ public final class SenseVerbs {
         if (AlchemyEffects.level(p, CLEARSIGHT) > 0) {
             for (LivingEntity l : near(p, SIGHT_RANGE, LivingEntity::isInvisible)) show(p, ParticleTypes.ENCHANT, l.position().add(0, l.getBbHeight() / 2, 0), 6);
         }
-        if (AlchemyEffects.level(p, SOULSIGHT) > 0) soulsight(p);
-        else if (!PrivateGlow.lit(p).isEmpty()) PrivateGlow.clear(p);
+        if (soulsighted(p)) soulsight(p);
+        else if (!PrivateGlow.lit(p).isEmpty() && !CharacterVerbs.scenting(p)) PrivateGlow.clear(p);
         if (p.tickCount % (20 * WEATHER_EVERY) == 0 && AlchemyEffects.level(p, WEATHERGLASS) > 0) weatherglass(p);
     }
 
@@ -106,6 +107,9 @@ public final class SenseVerbs {
             for (int y = 1; y <= 8; y += 2) show(p, ParticleTypes.END_ROD, star.position().add(0, y, 0), 1);
         }
     }
+
+    /** Whether Soulsight lights what the player sees now. */
+    public static boolean soulsighted(ServerPlayer p) { return AlchemyEffects.level(p, SOULSIGHT) > 0; }
 
     static void soulsight(ServerPlayer p) {
         PrivateGlow.show(p, near(p, SIGHT_RANGE, l -> l instanceof Enemy));

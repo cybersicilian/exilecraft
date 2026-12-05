@@ -1,8 +1,9 @@
 package com.cybersicilian.exile_core.bestiary;
 
 import com.cybersicilian.exile_core.ExileCore;
-import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -28,7 +29,8 @@ public final class CritterCatch {
 
     private record Watch(ServerPlayer player, Entity target) {}
 
-    private static final List<Watch> WATCHING = new ArrayList<>();
+    /** A set, so two hooks watching one swing (this and the critter net, #626) still make one study. */
+    private static final Set<Watch> WATCHING = new LinkedHashSet<>();
 
     private CritterCatch() {}
 
@@ -47,6 +49,11 @@ public final class CritterCatch {
     /** Notes a possible catch, settled at the end of the server tick. */
     public static void watch(ServerPlayer player, Entity target) {
         if (target.isAlive()) WATCHING.add(new Watch(player, target));
+    }
+
+    /** Drops the watch on a creature, so a critter moved from one holder to another (net to jar) isn't a second catch. */
+    public static void forget(Entity target) {
+        WATCHING.removeIf(w -> w.target() == target);
     }
 
     /** End of tick: every watched creature that was taken whole (removed, not dead) is a study for its catcher. */

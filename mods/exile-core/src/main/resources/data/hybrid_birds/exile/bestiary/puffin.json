@@ -1,6 +1,6 @@
 {
   "entity": "hybrid_birds:puffin",
-  "kind": "creature",
+  "kind": "critter",
   "act": 0,
   "habitat": [
     "minecraft:cold_ocean",

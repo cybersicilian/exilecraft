@@ -1,0 +1,12 @@
+{
+  "entity": "tide:amber_rockfish",
+  "kind": "critter",
+  "act": 8,
+  "level": 40,
+  "habitat": [
+    "minecraft:the_end"
+  ],
+  "drops": "tide:entities/amber_rockfish",
+  "lore": "exile_bestiary.account.tide.amber_rockfish",
+  "behaviour": "exile_core.bestiary.tide.amber_rockfish.behaviour"
+}

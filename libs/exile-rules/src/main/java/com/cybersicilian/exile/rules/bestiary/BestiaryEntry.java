@@ -23,26 +23,30 @@ import java.util.Set;
  * @param drops       the loot table the drops page lists, or empty when it drops nothing
  * @param weaknesses  damage kinds it takes more from
  * @param resistances damage kinds it takes less from
+ * @param prey        entity ids, or {@code #} entity tags, it hunts by a will the game can't read off its goals
+ * @param flees       the same, for what it runs from
  * @param lore        translation key of the lore line, or empty
  * @param behaviour   translation key of the behaviour note, or empty
  * @param stages      what each study count reveals, in rising order
  */
 public record BestiaryEntry(String entity, Kind kind, int act, int level, List<String> habitat, String drops,
-                            List<String> weaknesses, List<String> resistances, String lore, String behaviour,
-                            List<Stage> stages) {
-    /** What a creature is to the book: it picks the default stages and how the page is drawn. */
+                            List<String> weaknesses, List<String> resistances, List<String> prey, List<String> flees,
+                            String lore, String behaviour, List<Stage> stages) {
+    /** What a creature is to the book: it picks the default stages and how the page is drawn. A critter fits a jar, a cage or a bucket. */
     public enum Kind {
-        MONSTER, BOSS, CREATURE, TOWNSFOLK;
+        MONSTER, BOSS, CREATURE, CRITTER, TOWNSFOLK;
 
         public String id() { return name().toLowerCase(Locale.ROOT); }
     }
 
     /**
-     * A thing a stage can reveal, in the bible's order: name and sketch, habitat, scientific name and level, drops,
-     * weaknesses, lore. The scientific name comes from the {@link Systema}, not the page.
+     * A thing a stage can reveal, in the bible's order: name and sketch, habitat, scientific name, size and level, drops
+     * the sketches from every side and the body's shared traits, weaknesses, habits and who hunts whom, lore. The
+     * scientific name comes from the {@link Systema}; the size, the sketches, the traits and most of the {@link Ecology}
+     * from the creature itself, not the page.
      */
     public enum Field {
-        NAME, SKETCH, HABITAT, TAXON, LEVEL, HEALTH, DROPS, WEAKNESSES, RESISTANCES, BEHAVIOUR, LORE;
+        NAME, SKETCH, HABITAT, TAXON, SIZE, LEVEL, HEALTH, POSES, TRAITS, DROPS, WEAKNESSES, RESISTANCES, BEHAVIOUR, ECOLOGY, LORE;
 
         public String id() { return name().toLowerCase(Locale.ROOT); }
 
@@ -59,18 +63,22 @@ public record BestiaryEntry(String entity, Kind kind, int act, int level, List<S
     public static final int MAX_LEVEL = 100;
     /** The highest reveal: a study count at or past the last stage shows the whole page. */
     private static final List<List<Field>> DEFAULT_REVEALS = List.of(
-            List.of(Field.NAME, Field.SKETCH), List.of(Field.HABITAT, Field.TAXON, Field.LEVEL, Field.HEALTH), List.of(Field.DROPS),
-            List.of(Field.WEAKNESSES, Field.RESISTANCES, Field.BEHAVIOUR), List.of(Field.LORE));
+            List.of(Field.NAME, Field.SKETCH), List.of(Field.HABITAT, Field.TAXON, Field.SIZE, Field.LEVEL, Field.HEALTH),
+            List.of(Field.DROPS, Field.POSES, Field.TRAITS),
+            List.of(Field.WEAKNESSES, Field.RESISTANCES, Field.BEHAVIOUR, Field.ECOLOGY), List.of(Field.LORE));
     private static final Map<Kind, int[]> DEFAULT_AT = Map.of(
             Kind.MONSTER, new int[] {1, 5, 10, 20, 30},
             Kind.BOSS, new int[] {1, 2, 3, 5, 8},
             Kind.CREATURE, new int[] {1, 3, 5, 10, 15},
+            Kind.CRITTER, new int[] {1, 3, 5, 10, 15},
             Kind.TOWNSFOLK, new int[] {1, 2, 3, 4, 5});
 
     public BestiaryEntry {
         habitat = List.copyOf(habitat);
         weaknesses = List.copyOf(weaknesses);
         resistances = List.copyOf(resistances);
+        prey = List.copyOf(prey);
+        flees = List.copyOf(flees);
         stages = List.copyOf(stages);
     }
 
@@ -95,8 +103,9 @@ public record BestiaryEntry(String entity, Kind kind, int act, int level, List<S
         int act = (int) num(m, "act", 0);
         int level = (int) num(m, "level", Math.max(1, Math.min(MAX_LEVEL, act * 10)));
         BestiaryEntry e = new BestiaryEntry(entity, kind, act, level, strings(m, "habitat"), str(m, "drops", ""),
-                strings(m, "weaknesses"), strings(m, "resistances"), str(m, "lore", ""), str(m, "behaviour", ""),
-                m.containsKey("stages") ? withTaxon(stages(m.get("stages"))) : List.of());
+                strings(m, "weaknesses"), strings(m, "resistances"), strings(m, "prey"), strings(m, "flees"),
+                str(m, "lore", ""), str(m, "behaviour", ""),
+                m.containsKey("stages") ? withDerived(stages(m.get("stages"))) : List.of());
         return m.containsKey("stages") ? e : e.withDefaultStages();
     }
 
@@ -108,7 +117,8 @@ public record BestiaryEntry(String entity, Kind kind, int act, int level, List<S
             for (Field f : s.reveals()) if (has(f)) reveals.add(f);
             if (!reveals.isEmpty()) trimmed.add(new Stage(s.at(), reveals));
         }
-        return new BestiaryEntry(entity, kind, act, level, habitat, drops, weaknesses, resistances, lore, behaviour, trimmed);
+        return new BestiaryEntry(entity, kind, act, level, habitat, drops, weaknesses, resistances, prey, flees, lore, behaviour,
+                trimmed);
     }
 
     /** Everything wrong with the entry, in words; empty when it is sound. */
@@ -134,12 +144,13 @@ public record BestiaryEntry(String entity, Kind kind, int act, int level, List<S
     }
 
     /**
-     * Whether the entry carries data for a field (name, sketch, level and health come from the entity, the
-     * scientific name from the Systema, so the page always has them).
+     * Whether the entry carries data for a field (name, sketches, size, level, health, traits and ecology come from the
+     * entity, the scientific name from the Systema, so the page always has them).
      */
     public boolean has(Field f) {
         return switch (f) {
-            case NAME, SKETCH, HABITAT, TAXON, LEVEL, HEALTH -> f != Field.HABITAT || !habitat.isEmpty();
+            case NAME, SKETCH, TAXON, SIZE, LEVEL, HEALTH, POSES, TRAITS, ECOLOGY -> true;
+            case HABITAT -> !habitat.isEmpty();
             case DROPS -> !drops.isEmpty();
             case WEAKNESSES -> !weaknesses.isEmpty();
             case RESISTANCES -> !resistances.isEmpty();
@@ -187,15 +198,29 @@ public record BestiaryEntry(String entity, Kind kind, int act, int level, List<S
     }
 
     /**
-     * Stages written before the scientific name existed don't list it: it then rides with the stage that reveals the
-     * habitat, or the first stage when none does, so every page shows it.
+     * Stages written before a page drew the scientific name, the size, the further sketches, the traits and the ecology
+     * don't list them: the name and size then ride with the stage that reveals the habitat, the sketches and traits with
+     * the one that reveals the drops and the ecology with the habits (each else with the one before it, at last the
+     * first), so every page shows them.
      */
-    private static List<Stage> withTaxon(List<Stage> stages) {
-        if (stages.isEmpty() || stages.stream().anyMatch(s -> s.reveals().contains(Field.TAXON))) return stages;
-        int at = 0;
-        for (int i = 0; i < stages.size(); i++) if (stages.get(i).reveals().contains(Field.HABITAT)) at = i;
+    private static List<Stage> withDerived(List<Stage> stages) {
+        if (stages.isEmpty()) return stages;
+        int habitat = Math.max(0, stageOf(stages, Field.HABITAT)), drops = stageOf(stages, Field.DROPS), habits = stageOf(stages, Field.BEHAVIOUR);
+        if (drops < 0) drops = habitat;
+        List<Stage> out = with(with(stages, Field.TAXON, habitat), Field.SIZE, habitat);
+        return with(with(with(out, Field.POSES, drops), Field.TRAITS, drops), Field.ECOLOGY, habits < 0 ? drops : habits);
+    }
+
+    private static int stageOf(List<Stage> stages, Field f) {
+        for (int i = 0; i < stages.size(); i++) if (stages.get(i).reveals().contains(f)) return i;
+        return -1;
+    }
+
+    /** The stages with {@code f} added to stage {@code at}, unless one already reveals it. */
+    private static List<Stage> with(List<Stage> stages, Field f, int at) {
+        if (stageOf(stages, f) >= 0) return stages;
         List<Stage> out = new ArrayList<>(stages);
-        EnumSet<Field> reveals = EnumSet.of(Field.TAXON);
+        EnumSet<Field> reveals = EnumSet.of(f);
         reveals.addAll(stages.get(at).reveals());
         out.set(at, new Stage(stages.get(at).at(), reveals));
         return out;

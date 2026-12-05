@@ -1,0 +1,18 @@
+{
+  "entity": "goety:grave_golem",
+  "kind": "creature",
+  "act": 5,
+  "level": 25,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "drops": "goety:entities/grave_golem",
+  "weaknesses": [
+    "blunt"
+  ],
+  "resistances": [
+    "blades"
+  ],
+  "lore": "exile_bestiary.account.goety.grave_golem",
+  "behaviour": "exile_core.bestiary.goety.grave_golem.behaviour"
+}

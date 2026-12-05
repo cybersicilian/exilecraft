@@ -1,0 +1,12 @@
+{
+  "entity": "tide:chorus_cod",
+  "kind": "critter",
+  "act": 8,
+  "level": 40,
+  "habitat": [
+    "minecraft:the_end"
+  ],
+  "drops": "tide:entities/chorus_cod",
+  "lore": "exile_bestiary.account.tide.chorus_cod",
+  "behaviour": "exile_core.bestiary.tide.chorus_cod.behaviour"
+}

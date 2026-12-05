@@ -1,0 +1,26 @@
+{
+  "entity": "goety:cairn_necromancer",
+  "kind": "monster",
+  "act": 5,
+  "level": 42,
+  "habitat": [
+    "goety:crypt",
+    "goety:crypt_boss",
+    "goety:crypt_vault",
+    "goety:crypt_wing_a",
+    "goety:crypt_wing_b",
+    "goety:crypt_wing_c",
+    "goety:crypt_wing_d",
+    "goety:crypt_wing_e",
+    "goety:crypt_wing_f"
+  ],
+  "drops": "goety:entities/cairn_necromancer",
+  "weaknesses": [
+    "blunt"
+  ],
+  "resistances": [
+    "cold"
+  ],
+  "lore": "exile_bestiary.account.goety.cairn_necromancer",
+  "behaviour": "exile_core.bestiary.goety.cairn_necromancer.behaviour"
+}

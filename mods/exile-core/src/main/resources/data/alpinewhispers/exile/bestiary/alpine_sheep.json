@@ -1,0 +1,18 @@
+{
+  "entity": "alpinewhispers:alpine_sheep",
+  "kind": "creature",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "minecraft:taiga",
+    "minecraft:snowy_taiga",
+    "minecraft:old_growth_pine_taiga",
+    "minecraft:old_growth_spruce_taiga",
+    "minecraft:snowy_plains",
+    "minecraft:grove",
+    "minecraft:snowy_slopes"
+  ],
+  "drops": "alpinewhispers:entities/alpine_sheep",
+  "lore": "exile_bestiary.account.alpinewhispers.alpine_sheep",
+  "behaviour": "exile_core.bestiary.alpinewhispers.alpine_sheep.behaviour"
+}

@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.compat.pack;
 
 import com.cybersicilian.exile_core.inventory.AccessorySlots;
 import com.cybersicilian.exile_core.inventory.BodySlots;
+import com.cybersicilian.exile_core.inventory.CarriedSlots;
 import com.cybersicilian.exile_core.inventory.HandGrid;
 import com.cybersicilian.exile_core.vanity.Vanity;
 import com.cybersicilian.exile_core.vanity.VanityContainer;
@@ -30,7 +31,7 @@ import net.p3pp3rf1y.sophisticatedbackpacks.common.gui.BackpackContext;
  * which would reset them after the super constructor) and handed back on every rebuild. Extra slots carry no
  * position: {@code PackInventoryScreen} places them, since where the band sits depends on the storage rows shown.
  */
-public final class PackInventoryMenu extends BackpackContainer implements HandGrid.Host {
+public final class PackInventoryMenu extends BackpackContainer implements HandGrid.Host, CarriedSlots {
     /** The worn pack's context: the Curios back slot, opened as the inventory (not "from the inventory"). */
     public static BackpackContext worn() {
         return new BackpackContext.Item(PackHosting.CURIOS_HANDLER, PackHosting.BACK, 0);
@@ -134,6 +135,10 @@ public final class PackInventoryMenu extends BackpackContainer implements HandGr
 
     @Override
     public List<Slot> handCells() { return body.subList(CELLS, ARMOUR); }
+
+    /** The backpack's storage, then your rows and the hotbar: Sophisticated's slot order. */
+    @Override
+    public List<Slot> carriedSlots() { return slots.subList(0, getNumberOfStorageInventorySlots() + 36); }
 
     @Override
     public void broadcastChanges() {

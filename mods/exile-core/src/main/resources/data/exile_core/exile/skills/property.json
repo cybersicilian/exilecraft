@@ -1,8 +1,9 @@
 {
   "skill": "property",
   "area": "odd",
+  "importance": 3,
   "discovered": "New skill: Property. You own a house you don't live in. Congratulations on joining the problem.",
-  "trained_by": "a townsfolk moving into a bedroom in a house you built (the dawn move-in), and each week they stay.",
+  "trained_by": "townsfolk moving into houses you built, and staying",
   "stations": "None",
   "root": {
     "name": "Property",
@@ -12,12 +13,9 @@
     {
       "stat": "property.rent",
       "at99": 0.3,
-      "text": "rent"
-    },
-    {
-      "stat": "property.tenants_moods_rise",
-      "at99": 0.3,
-      "text": "tenants' moods rise faster in homes you built"
+      "text": "rent",
+      "kind": "custom",
+      "pending": "#1001"
     }
   ],
   "unlocks": [
@@ -47,25 +45,25 @@
           "id": "show_round",
           "name": "Show Round",
           "text": "walk a newcomer through a house and they know whether it suits them",
-          "level": 15
+          "level": 5
         },
         {
           "id": "fix_it",
           "name": "Fix It",
           "text": "mend a tenant's broken bed, door or light and their mood lifts",
-          "level": 30
+          "level": 25
         },
         {
           "id": "rent_holiday",
           "name": "Rent Holiday",
           "text": "waive a week's rent and the tenant's liking jumps",
-          "level": 50
+          "level": 40
         },
         {
           "id": "notice",
           "name": "Notice",
           "text": "ask a tenant to leave without the town holding a grudge",
-          "level": 70
+          "level": 65
         },
         {
           "id": "boarding_house",

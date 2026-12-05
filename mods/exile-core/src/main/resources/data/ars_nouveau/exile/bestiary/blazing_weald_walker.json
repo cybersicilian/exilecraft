@@ -1,0 +1,17 @@
+{
+  "entity": "ars_nouveau:blazing_weald_walker",
+  "kind": "creature",
+  "act": 5,
+  "level": 25,
+  "habitat": [
+    "ars_nouveau:archwood_forest"
+  ],
+  "weaknesses": [
+    "cold"
+  ],
+  "resistances": [
+    "fire"
+  ],
+  "lore": "exile_bestiary.account.ars_nouveau.blazing_weald_walker",
+  "behaviour": "exile_core.bestiary.ars_nouveau.blazing_weald_walker.behaviour"
+}

@@ -1,0 +1,12 @@
+{
+  "entity": "tide:lapis_lanternfish",
+  "kind": "critter",
+  "act": 1,
+  "level": 5,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "drops": "tide:entities/lapis_lanternfish",
+  "lore": "exile_bestiary.account.tide.lapis_lanternfish",
+  "behaviour": "exile_core.bestiary.tide.lapis_lanternfish.behaviour"
+}

@@ -3,8 +3,11 @@ package com.cybersicilian.exile_core.data;
 import com.cybersicilian.exile.rules.Feats;
 import com.cybersicilian.exile.rules.Progress;
 import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile.rules.SkillTree;
 import com.cybersicilian.exile.rules.XpCurve;
 import com.cybersicilian.exile.rules.XpMultiplier;
+import com.cybersicilian.exile_core.skills.ExileSkills;
+import com.cybersicilian.exile_core.skills.SkillTable;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundSetExperiencePacket;
 import net.minecraft.server.level.ServerPlayer;
@@ -14,8 +17,9 @@ import net.minecraft.sounds.SoundSource;
 
 /**
  * The one door every skill XP award goes through: meals x home multiplier, and no calories, no XP (with bodily needs
- * off, body.Needs, the home alone and no calorie gate). Fractions of a point carry to the skill's next award. Each skill level-up feeds the character level (Skills and
- * perks tab). The vanilla XP bar shows the skill last trained.
+ * off, body.Needs, the home alone and no calorie gate). Fractions of a point carry to the skill's next award. Every
+ * skill's level feeds the character level (Skills and perks tab), but for the bonus skills (Social, Overachiever). A superskill
+ * follows the average of the skills under it ({@link SkillTree}). The vanilla XP bar shows the skill last trained.
  */
 public final class ExileXp {
     private ExileXp() {}
@@ -34,21 +38,65 @@ public final class ExileXp {
         return f;
     }
 
+    private static final java.util.List<java.util.function.BiConsumer<ServerPlayer, Skill>> TRAINED =
+            new java.util.concurrent.CopyOnWriteArrayList<>();
+
+    /** Told of every award that gave XP: the player and the skill it trained (never a superskill). */
+    public static void onTrained(java.util.function.BiConsumer<ServerPlayer, Skill> listener) { TRAINED.add(listener); }
+
     /** Awards {@code baseXp} to {@code skill}; returns the XP actually given. */
     public static long award(ServerPlayer player, Skill skill, double baseXp) {
         if (player instanceof FakePlayer) return 0; // machines (deployers, planes) running on their own train nothing
         PlayerData data = of(player);
         data.setNeedsOff(com.cybersicilian.exile_core.body.Needs.off(player));
-        long given = data.xpCarry().take(skill,
-                XpMultiplier.earned(baseXp * boost(player), data.multiplier(), !data.calories().empty(), data.needsOff()));
+        Skill above = SkillTable.tree().over(skill).orElse(null);
+        double learning = above == null ? 1 : 1 + ExileSkills.bonus(player, above.id() + ".learning");
+        double bonus = com.cybersicilian.exile_core.skills.Social.lift(player)
+                * com.cybersicilian.exile_core.skills.Overachiever.lift(player, skill);   // the bonus skills' flat bonuses
+        bonus *= com.cybersicilian.exile.rules.Foundation.factor(data.progress(), skill);   // its foundation: faster behind, braked far ahead
+        long given = data.xpCarry().take(skill, XpMultiplier.earned(baseXp * boost(player) * learning * bonus, data.multiplier(),
+                !data.calories().empty(), data.needsOff()));
         if (given <= 0) return 0;
+        // The party's rubber band (company.Band): past the ceiling the XP waits in the skill's cache; with room, it pays back.
+        com.cybersicilian.exile.rules.company.RubberBand.Split band = com.cybersicilian.exile_core.company.Band.pass(player, skill, given);
+        if (band.toSkill() <= 0) {
+            com.cybersicilian.exile_core.ledger.Ledger.held(player, skill, band.cached());
+            return 0;
+        }
+        given = band.toSkill();
+        SkillTable.tree().headStart(data.progress(), skill);
+        long before = data.progress().xp(skill);
         Progress.Gain gain = data.progress().addXp(skill, given);
         report(player, gain);
         data.lastTrained = skill;
         showBar(player, skill);
         com.cybersicilian.exile_core.ledger.Ledger.gained(player, skill, given, gain.leveled());
+        feedSuper(player, above);
         com.cybersicilian.exile_core.event.NicheActs.taught(player, skill);
+        com.cybersicilian.exile_core.skills.Overachiever.after(player, skill, before, given);   // XP past 99
+        com.cybersicilian.exile_core.skills.Social.after(player, skill, baseXp);                // XP earned in a party
+        for (var t : TRAINED) t.accept(player, skill);
         return given;
+    }
+
+    /**
+     * Adds XP already earned through {@link #award} to another skill (Overachiever's share of XP past 99): no multiplier,
+     * calories or rubber band a second time.
+     */
+    public static void credit(ServerPlayer player, Skill skill, long xp) {
+        if (xp <= 0 || player instanceof FakePlayer) return;
+        Progress.Gain gain = of(player).progress().addXp(skill, xp);
+        report(player, gain);
+        com.cybersicilian.exile_core.ledger.Ledger.gained(player, skill, xp, gain.leveled());
+    }
+
+    /** Brings a superskill to the average of the skills under it, one of which just gained. The HUD hears of it only when it levels. */
+    private static void feedSuper(ServerPlayer player, Skill above) {
+        if (above == null) return;
+        Progress.Gain gain = SkillTable.tree().settle(of(player).progress(), above);
+        if (gain.xp() <= 0) return;
+        report(player, gain);
+        if (gain.leveled()) com.cybersicilian.exile_core.ledger.Ledger.gained(player, above, gain.xp(), true);
     }
 
     /**
@@ -65,9 +113,11 @@ public final class ExileXp {
         report(player, gain);
         showBar(player, skill);
         com.cybersicilian.exile_core.ledger.Ledger.gained(player, skill, gain.xp(), true);
+        feedSuper(player, SkillTable.tree().over(skill).orElse(null));
     }
 
     static void report(ServerPlayer player, Progress.Gain gain) {
+        com.cybersicilian.exile_core.skills.Bravery.gained(player, gain);
         // No text (one-mod rule: feedback is diegetic). A skill level shows as the HUD ticker's gold flash; a
         // character level rings out, deals the next level-up draft, and the Ledger's bookmark glows on the HUD until
         // every offer is chosen from.
@@ -77,6 +127,7 @@ public final class ExileXp {
         if (gain.characterLevelsGained() > 0) {
             player.level().playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1f, 1f);
             com.cybersicilian.exile_core.skills.SkillDraft.dealIfNeeded(player);
+            com.cybersicilian.exile_core.company.Fellows.saw(player);   // the party's average and ceilings move
         }
     }
 

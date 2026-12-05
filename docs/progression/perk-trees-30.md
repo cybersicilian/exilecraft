@@ -258,28 +258,11 @@ day; 99 every kill of a pelted beast gives its pelt. Flat bonus: +30% hide and m
 | Stalker | Wind Sense: see the wind; game downwind can't smell you | Hide: a placed blind hides you from game | Still Hunt: standing still, you vanish from game | Clean Kill: a kill on an unaware animal is instant and spoils nothing | Apex: predators take you for one of their own and never strike first |
 | Trophy Hunter | Field Dressing: dress a kill on the spot for a better hide | Mount: dress any game animal for the drop its Handcrafted trophy needs at the carpentry bench | Trophy Score: the Ledger scores each trophy, and the mount shows it | Hunting Lodge: a room of mounted trophies is a room type for the home score | Bounty: townsfolk post bounties on dangerous animals near town, and pay you for them |
 
-## Backgrounds: fifteen, one per pair of skills
+## Backgrounds
 
-Thirty skills make fifteen backgrounds with a two-skill head start each, covering every skill exactly once. The ten
-old backgrounds had Cooking and Agility twice.
-
-| Background | Head start | Good trait | Flaw |
-| --- | --- | --- | --- |
-| Smith's apprentice | Smithing, Mining | A wider quench window | Burn-scarred: 15% more fire damage |
-| Field engineer | Engineering, Construction | Starts with a Create wrench | Nearsighted: the map shows less until you make spectacles |
-| Hedge chemist | Alchemy, Foraging (was Cooking) | Flasks hold one more charge | Weak lungs: lung sickness sets in twice as fast |
-| Cartographer | Exploration, Agility | Starts with a charcoal map and a compass | Restless: the same bed three nights running rests you less |
-| Homesteader | Farming, Cooking | Reads soil from day one | Picky eater: three disliked foods instead of one |
-| Sellsword | Warrior, Sentinel | A better first sword head | Notorious: townsfolk start one step cooler |
-| Fisher | Fishing, Throwing | Reads the weather a day ahead | Landsick: 10% less stamina underground |
-| Woodsman | Logging, Archery | Chooses where trees fall from level 1 | Heavy-footed: mobs and sculk hear you from farther |
-| Hedge mage | Channeling, Arcana | Starts with three lightning scrolls | Thin-blooded: Resonance sickness sets in sooner |
-| Drifter | Tailoring, Trade (was Agility) | Starts with a bedroll and a patched pack | Rootless: a home's multiplier builds up slower |
-| Gunhand (new) | Gunnery, Gunsmithing | Starts with a flintlock and a pouch of rounds | Powder-deaf: you hear mobs' footsteps from half as far |
-| Chorister (new) | Performance, Warding | Inspiration starts each fight half full | Soft hands: tools wear 15% faster |
-| Garrison artificer (new) | Summoning, Siegecraft | Starts with a wound construct core | Stiff: 10% less stamina |
-| Jeweller (new) | Gemcutting, Enchanting | Sees gem grades from day one | Delicate: 15% more fall damage |
-| Stockman (new) | Husbandry, Hunting | Starts with a herding dog | Smells of the byre: game spooks from farther |
+The fifteen this draft made (one per pair of skills) grew to twenty-seven in six groups, each with a kit, on 1 Dec 2026
+(#1707). They are kept by hand in `data/exile_core/exile/backgrounds/landfall.json`, and
+[`docs/characters.md`](../characters.md) § "Backgrounds" is their table; this file's generator no longer writes them.
 
 ## Perk points
 

@@ -3,12 +3,16 @@ package com.cybersicilian.exile_wilderness.world.landmark;
 import com.cybersicilian.exile.rules.names.Peoples;
 import com.cybersicilian.exile.rules.names.Sex;
 import com.cybersicilian.exile_core.naming.PeopleNames;
+import com.cybersicilian.exile_wilderness.geo.NameBook;
 import com.cybersicilian.exile_wilderness.geo.Voice;
 import com.cybersicilian.exile_wilderness.geo.Voices;
+import com.cybersicilian.exile_wilderness.world.places.PeopleWords;
+import com.cybersicilian.exile_wilderness.world.places.Places;
 import com.google.gson.JsonParser;
 import java.io.InputStreamReader;
 import java.io.Reader;
 import java.nio.charset.StandardCharsets;
+import java.util.List;
 import java.util.Locale;
 import java.util.SplittableRandom;
 import net.minecraft.util.RandomSource;
@@ -22,11 +26,11 @@ import net.minecraft.util.RandomSource;
  * <li>HOLLOWED: the raiders (vanilla's illagers) who serve the Hollow Star, the pack's last enemy. Hard stops, doubled
  * consonants, names that sound carved.</li>
  * </ul>
- * A landmark's own name is its culture's "place" word from the tables the land is named from
- * (data/exile_wilderness/geography/voices.json), read once from the mod's jar so worldgen threads need no server; a
- * datapack's copy of that file renames the land, not the landmarks. Its people (the founder, the last keeper) are named
- * by Exile Core's name engine, as townsfolk and raid chiefs are (docs/naming.md): the culture of the same id, in its
- * "person" form. {@link PeopleNames} answers from Core's jar before any reload, so worldgen threads can draw from it.
+ * A landmark's own name is its culture's "place" word, as the land's are (PeopleWords: Exile Core's name engine, with
+ * the tables of data/exile_wilderness/geography/voices.json behind it, read once from the mod's jar so worldgen threads
+ * need no server; a datapack's copy of that file changes the land, not the landmarks). Its people (the founder, the
+ * last keeper) are named by Exile Core's name engine, as townsfolk and raid chiefs are (docs/naming.md): the culture of
+ * the same id, in its "person" form. {@link PeopleNames} answers from Core's jar before any reload, so worldgen threads can draw from it.
  */
 public final class LandmarkNames {
     public enum Culture {
@@ -48,7 +52,7 @@ public final class LandmarkNames {
 
     private static Voices load() {
         try (Reader r = new InputStreamReader(LandmarkNames.class.getResourceAsStream(TABLES), StandardCharsets.UTF_8)) {
-            return Voices.parse(JsonParser.parseReader(r).getAsJsonObject(), null);
+            return Voices.parse(JsonParser.parseReader(r).getAsJsonObject(), null, PeopleWords.SOURCE);
         } catch (Exception e) {
             throw new IllegalStateException("Can't read the naming tables " + TABLES, e);
         }
@@ -56,6 +60,21 @@ public final class LandmarkNames {
 
     static Voice voice(Culture culture) {
         return VOICES.get(culture.id());
+    }
+
+    /**
+     * A landmark's title claimed in the server's register of place names (Places.names), so no other place has it:
+     * the first title it always had, unless another place holds that, else a title on a fresh name of its culture
+     * drawn from the seed and the roll.
+     */
+    public static String claim(String owner, String first, Culture culture, List<String> titles, long seed) {
+        return Places.names().claim(owner, roll -> {
+            if (roll == 0) {
+                return new NameBook.Named("", first);
+            }
+            RandomSource r = RandomSource.create(seed ^ 0x9E3779B97F4A7C15L * roll);
+            return new NameBook.Named("", String.format(titles.get(r.nextInt(titles.size())), name(culture, r)));
+        }).name();
     }
 
     /** A place name in the culture's voice: Aelaris, Ashford, Vrakgath. */

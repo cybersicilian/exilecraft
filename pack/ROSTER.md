@@ -17,8 +17,7 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | Curios API | `curios` | 9.6.1+1.21.1 | LGPL-3.0-or-later | One generic accessory pool (3 to 6) and the back slot; every other mod's per-kind slots taken off the player (docs/accessories.md). Kept with Accessories on purpose (Ian, 2026-11-29, #516): our pool, combinations, HUD plate row and ammo slots are written against `CuriosApi`, and the Accessories Compatibility Layer runs every Curios slot on Accessories, so the player sees one slot system. Boot check: #632 |
 | Artifacts | `artifacts` | 13.2.5 | MIT | About 45 Terraria-style accessories found in loot, worn in the pool; combinations join them (docs/accessories.md) |
 | Almost Unified | `almostunified` | 1.21.1-1.4.2+neoforge | LicenseRef-All-Rights-Reserved |  |
-| EMI | `emi` | 1.1.24+1.21.1+neoforge | MIT |  |
-| JEI | `jei` | 19.76.1.484 | MIT | Never seen: EMI hides its UI and reads its plugins, so Create, its addons, Apotheosis, Iron's Spells, Chipped and ~30 more JEI-only mods show in EMI |
+| JEI | `jei` | 19.76.1.484 | MIT | Never seen: the Ledger turns its screens off and reads its plugins, so Create, its addons, Apotheosis, Iron's Spells, Chipped and ~30 more mods' recipes show in the Ledger (#1758). Both sides |
 | Jade 🔍 | `jade` | 15.10.6+neoforge | CC-BY-NC-SA-4.0 |  |
 | Storage Drawers | `storagedrawers` | 1.21.1-13.11.4 | MIT | Bulk storage for blocks and items; counts as a stockpile. Compacting drawers and the conversion and void upgrades stay; recipes need resonance crystals or another magical element; AE2 disks take over at higher tiers (Ian, 2026-11-28; #76) |
 | Sophisticated Backpacks | `sophisticated-backpacks` | 1.21.1-3.26.23.2263 | ARR | Worn in a Curios slot; tiers and upgrades on the act ladder (#95) |
@@ -26,17 +25,7 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | Polymorph | `polymorph` | 1.1.0+1.21.1 | LGPL-3.0-or-later |  |
 | Crafting Tweaks | `crafting-tweaks` | 21.1.11+neoforge-1.21.1 | LicenseRef-All-Rights-Reserved | Both sides (Ian, 2026-11-29). Rotate, balance, clear and spread buttons and keys on crafting grids. Grids are bought cell by cell (#20), so check it never moves items into locked cells (#571). Needs Balm |
 | Stack Refill | `stack-refill` | 1.21.1-6.2 | LicenseRef-All-Rights-Reserved | Both sides (Ian, 2026-11-29). Refills the hand from the inventory when its last item is used; Quark's Automatic Tool Restock is already off. Kept as shipped (#608, DESIGN-CALLS). Whether it pulls from backpacks or Curios slots is a playtest item (#632). Needs Collective |
-| EMI Loot | `emi-loot` | 0.7.10+1.21+neoforge | MIT | Both sides (the server sends loot tables). Chest, block and mob drops as EMI recipes. Our mob-loot filter (LivingDropsEvent, #16) runs after loot tables, so EMI may show drops the filter strips (#588). Needs Fzzy Config |
-| EMI Ores | `emi-ores` | 1.3+1.21.1+neoforge | LGPL-3.0-only | Both sides. Ore heights and biomes read from placed features, so `datapacks/exile-ores` shows as written |
-| EMIffect | `emiffect` | 2.1.6+mc1.21.1 | MIT | Client. Status effects as EMI entries with descriptions |
-| Universal Enchantment Info | `uei` | 1.6.0-neoforge+1.21.1 | MIT | Client. Enchantment pages (items, exclusions, levels); chosen over EMI Enchanting (last build 2024) |
-| EMI Professions | `emi-professions-emip` | 1.0.3 | MIT | Client. Villager workstations per profession |
-| EMI Addon: Extra Mod Integrations | `extra-mod-integrations` | 1.0.3+1.21.1.neoforge | MIT | Client. EMI categories for mods that ship none |
-| Let's Do EMI Compat | `lets-do-emi-compat` | 2.0.3 | MIT | Client. Native EMI recipes for Let's Do Vinery |
-| EMI: Create Schematics | `emi-create-schematics` | 1.1.0 | MIT | Client. Schematics in EMI favourites |
-| EMI For Create Stock | `emi-for-create-stock` | 1.0.8 (beta) | MIT | Client. Request and craft from EMI in Create's Stock Keeper screen |
-| EMI Patternizer | `emi-patternizer` | 1.1.3 (beta) | LGPL-3.0-only | Client. Encodes AE2 patterns from EMI's recipe tree |
-| EMI Discovery | `emi-discovery` | 2.2.0+1.21.1 | MIT | Both sides (Ian, 2026-11-29). EMI shows only items the player has held, and recipes made wholly from known items; known items are kept per player and world on the client. Advancements can unlock items, tags or mods (`config/emi_discovery/`), a hook for the acts; pre-discovered items in `config/emi_discovery_pre_discovered.json` (#588). Needs Cloth Config, already in |
+| Universal Enchantment Info | `uei` | 1.6.0-neoforge+1.21.1 | MIT | Client. Enchantment pages (items, exclusions, levels); read through JEI into the Ledger |
 
 ## Magic (rooted in tech)
 
@@ -127,7 +116,7 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 |---|---|---|---|---|
 | Tectonic | `tectonic` | 3.0.28-neoforge-21.1 | MIT | Default preset (#40) |
 | Lithostitched | `lithostitched` | 1.8.1-neoforge-21.1 | MIT |  |
-| Terralith | `terralith` | 2.6.2 | LicenseRef-Stardust-Labs-License | Its structures and recipe changes off (`pack/config/terralith.json`, #40) |
+| Terralith | `terralith` | 2.6.2 | LicenseRef-Stardust-Labs-License | Its structures, recipe changes and welcome message off (`pack/config/terralith.json`, #40) |
 | TerraBlender | `terrablender` | 4.1.0.8 (beta) | LGPL-3.0-only |  |
 | Incendium Legacy | `incendium` | 5.4.4 (alpha) | LicenseRef-Stardust-Labs-License | Alpha build. Brings its own weapons: convert or cut per the gear rule |
 | Amplified Nether | `amplified-nether` | 1.2.16 | LicenseRef-Stardust-Labs-License |  |
@@ -192,7 +181,6 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Create Encased | `create-encased` | 1.21.1-1.10.1-fix1 | MIT |  |
 | Create: Mobile Packages | `create-mobile-packages` | 1.21.1-0.7.8 | MIT |  |
 | Create: Frogport Reworked | `create-frogport-reworked` | 1.0.1 | LicenseRef-All-Rights-Reserved |  |
-| Create Contraption Terminals | `create-contraption-terminals` | 1.21.1-1.4.0 | MIT | Kept; to be retooled so it does not stand up Tom's Simple Storage as a second storage system (Ian, 2026-11-28; #73) |
 | Create: Pattern Schematics | `create-pattern-schematics` | 2.0.10 | MIT |  |
 | Create: SchematicChecker | `createschematicchecker` | 1.21.1-3.30.63-6.0-neoforge | GPL-3.0-only |  |
 | Create Smart Bounds | `create-smart-bounds` | 1.0.0 | MIT |  |
@@ -350,7 +338,7 @@ upstream ships them; Vinery's row stays under food. Each still needs its fit pas
 fermenter, one fishing engine, one animal per mod, the furniture catalogue, worldgen rings), tracked by area: kitchen #579, drinks #580,
 worldgen #581, fauna #582, decor #583, gear #584. Bakery, Brewery and Candlelight are the "Farm & Charm compat" lines, the only 1.21.1 builds
 (the plain ones are Legacy, 1.20.1). NetherVinery has no 1.21.1 build. The community addons (Ninjdai's and others)
-are not part of this set; Let's Do EMI Compat is in, under the EMI addons.
+are not part of this set.
 
 | Mod | Slug | Version | License | Notes |
 |---|---|---|---|---|
@@ -390,7 +378,6 @@ are not part of this set; Let's Do EMI Compat is in, under the EMI addons.
 | Mod | Slug | Version | License | Notes |
 |---|---|---|---|---|
 | e4mc | `e4mc` | 6.2.3-neoforge | MIT |  |
-| Simple Voice Chat | `simple-voice-chat` | neoforge-1.21.1-2.6.22 | LicenseRef-All-Rights-Reserved |  |
 | Chunky | `chunky` | 1.4.23 | GPL-3.0-only | Server only: pre-generation is a server job (it once crashed singleplayer world creation through Distant Horizons, now cut, #151) |
 | Auth Me | `auth-me` | 9.0.1+1.21.1 | MIT | Client only. Re-logs into a Microsoft account from the "invalid session" disconnect screen, so nobody restarts the launcher mid-session (Ian, 2026-11-29) |
 | TrashSlot | `trashslot` | 21.1.11+neoforge-1.21.1 | ARR | Both sides. A delete slot in the inventory screen (Ian, 2026-11-29); Trash Cans, the block, stays cut. UI kit check (#592). Needs Balm |
@@ -418,7 +405,7 @@ Subtle motion, added 2026-11-29 (Ian: "Door animations please and other subtle a
 | Particular ✨ Reforged | `particular-reforged` | 1.21.1-NeoForge-1.6.1 | LGPL-3.0-only | Falling leaves with ripples, fireflies at dusk, pollen and spores, waterfall foam, cold breath, footstep dust, campfire embers. Taken over Falling Leaves and Subtle Effects: one mod, configurable per effect |
 | Better Animations Collection | `better-animations-collection` | v21.1.1-1.21.1-NeoForge | MPL-2.0 | Vanilla mobs' parts move (ghast and squid tentacles, wolf tails, wings). Needs Puzzles Lib |
 | Not Enough Animations | `not-enough-animations` | 1.12.7 | LicenseRef-tr7zw-Protective-License | First-person animations seen in third person (the Ledger, maps, eating) |
-| Perception | `perception` | 0.2.1 | LicenseRef-All-Rights-Reserved | Client only (Ian, 2026-11-29). Trails behind projectiles and entities, directional screen shake from loud sounds. Kept as shipped (#608, DESIGN-CALLS). The shake off switch for motion-sick players is its own `enabledShakesModule` (trails and chromatic aberration have one each); the fps cost is #36 |
+| Perception | `perception` | 0.2.1 | LicenseRef-All-Rights-Reserved | Client only (Ian, 2026-11-29). Trails behind projectiles and entities, directional screen shake from loud sounds. Kept for both (#608, DESIGN-CALLS), the shake at half strength and less with Bravery (`skills/Bravery`); its chromatic aberration is off in `pack/config/perception.yaml`, as it blacked out the screen on explosions. The shake off switch for motion-sick players is its own `enabledShakesModule` (trails have one too); the fps cost is #36 |
 
 ## Performance and shaders
 
@@ -463,13 +450,13 @@ The look pass (#323). None of these adds a system; each is held to the fps budge
 | FancyMenu | `fancymenu` | 3.11.0 | DSMSL v3.1 | Title screen: `config/fancymenu/customization/exilecraft_title_screen.txt`: the Exilecraft logo (EXILECRAFT, the BC27 plaque and the motto IACTA TENEBRIS EST; it replaces the vanilla logo; on screen it is `exilecraft_logo.apng`, animated by `tools/title-logo-anim.py` through the tech ladder: stone, brass and rotation, copper and electricity, steel and laser, in an 8 s loop), a moonlit exile's-camp backdrop, and Exilecraft splash lines (`assets/exilecraft_splashes.txt`). The logo and backdrop were generated with ChatGPT (through `codex exec`); the raw images and prompts are in `tools/title-art/`, and `tools/title-art.py` turns them into the assets (2026-11-30; redrawn dark for the Exilecraft rebrand the same night). Buttons keep Exile Core's UI-kit widget sprites. The older night-sky art from `tools/ui-kit-screens.py` (`exile_title.png`, `exile_loading.png`) is no longer referenced; the emblem and bar textures still back Drippy's early window. License read 2026-11-29: modpacks may reference it from Keksuccino's Modrinth or CurseForge pages but must never bundle the jar, so it stays a packwiz download and never goes in an export's overrides |
 | Drippy Loading Screen | `drippy-loading-screen` | 3.1.5 | DSMSL v3 | Loading screens: `config/drippyloadingscreen/options.txt` (early window: the blurred Exilecraft backdrop, the Exile emblem and bars) and `customization/exilecraft_loading_overlay.txt` (the same backdrop, with the Exilecraft logo in place of Mojang's). Same license terms as FancyMenu |
 | Seamless Loading Screen | `seamless-loading-screen` | 2.2.1+1.21 | MIT | Client (Ian, 2026-11-29). Shows a screenshot of where you left while the world loads. `config/seamless_loading_screen.json`: on for servers too (its default is off, and the group plays on one), tinted the UI kit's leather brown, blurred, world icons updated. Drippy keeps the resource-load overlay; this one covers joining a world. Needs YACL, already in |
-| Sound Physics Remastered | `sound-physics-remastered` | neoforge-1.21.1-1.5.2 (beta) | GPL-3.0-only | Reverb and muffling: caves, halls and the Foundry sound like what they are. Reverb rays cut from 32 x 4 to 24 x 3 for the budget (`config/sound_physics_remastered/`). Hooks Simple Voice Chat |
+| Sound Physics Remastered | `sound-physics-remastered` | neoforge-1.21.1-1.5.2 (beta) | GPL-3.0-only | Reverb and muffling: caves, halls and the Foundry sound like what they are. Reverb rays cut from 32 x 4 to 24 x 3 for the budget (`config/sound_physics_remastered/`) |
 | AmbientSounds | `ambientsounds` | 6.3.11 | LGPL-3.0-only | Background sound by biome and time of day. Frontier's biomes are covered by their tags (Verdigris Wilds is `#is_jungle`, Redwood Grove `#is_taiga`), so no engine override is needed; the Reaches get entries when their dimensions exist |
 | Presence Footsteps (NeoForge port) | `presence-footsteps-forge` | 1.1.0 | MIT | Footsteps by the material underfoot. An unofficial port: watch its cost with many mobs |
 | Particle Rain | `particle-rain` | 4.0.4 | MIT | Rain, snow, sand and fog particles. Capped at 1000 particles (default 1500) for the budget (`config/particlerain/config.json`) |
 | ItemPhysic Lite | `itemphysic-lite` | 1.6.13 | LGPL-2.1-only | Dropped items lie flat |
 | 3D Skin Layers | `3dskinlayers` | 1.11.4 | tr7zw Protective License | Friends' skins in 3D. Same author and terms as Entity Culling: fine as a download reference |
-| Better Clouds | `better-clouds` | 1.13.11+1.21.1-neoforge | MPL-2.0 | Client only (#884), in place of Simple Clouds (never added: PolyForm Perimeter licence, unproven with Iris). Volumetric clouds in vanilla style, coloured by Serene Seasons. It draws under Iris shaders (its `irisSupport` option) and ships a Complementary Reimagined preset: pick that preset at the playtest (#672) when the pack shader is on. Needs YACL, already in. Its "GPU not fully compatible" chat warning (every Mac: OpenGL 4.1) is off by default: `config/defaultoptions/extra/config/betterclouds-v1.json` sets `gpu_incompatible_message_enabled` false on first launch. |
+| Better Clouds | `better-clouds` | 1.13.11+1.21.1-neoforge | MPL-2.0 | Client only (#884), in place of Simple Clouds (never added: PolyForm Perimeter licence, unproven with Iris). Volumetric clouds in vanilla style, coloured by Serene Seasons. It draws under Iris shaders (its `irisSupport` option) and ships a Complementary Reimagined preset: pick that preset at the playtest (#672) when the pack shader is on. Needs YACL, already in. Its "GPU not fully compatible" chat warning (every Mac: OpenGL 4.1) is off by default: `config/defaultoptions/extra/config/betterclouds-v1.json` sets `gpuIncompatibleMessageEnabled` false on first launch. |
 | [ETF] Entity Texture Features | `entitytexturefeatures` | 7.2.8 | LGPL-3.0-only | Draws gilded critters gold by their name (#457; `assets/<ns>/etf/random/entity/`, drawn by `tools/textures/gild_critters.py`), and is the route for retexturing outlier mobs |
 | Cosy Critters & Creepy Crawlies | `cosy-critters` | 0.3.3+1.21.1-neoforge | MIT | Client only (Ian, 2026-12-01). Ambient particles, not mobs: bird flocks over forests that scatter when something moves near, moths at lights open to the sky, tiny spiders out of cobwebs. Each is a tell; nothing to catch or name (the collectable critters stay the fauna mods'). Birds capped at 32 (default 50), the Hat Man off (`config/cosycritters.json`). Calls `design-calls-mod-wave-1201-b.md`; checks #1460 |
 
@@ -500,7 +487,6 @@ with the hostile and wild mobs above; where this wave and that fauna pass disagr
 | Integrated API | `integrated-api` | 1.21.1-1.10.0 | AGPL-3.0-only | integrated-aether |
 | Kiwi | `kiwi` | 15.8.7 | MIT | For Fast Scrolling; client only |
 | OctoLib (ShatterLib) | `shatterbyte-lib` | 0.6.3.3+1.21 | ARR | For Immersive UI; client only |
-| Fzzy Config | `fzzy-config` | 0.7.7+fix1+1.21+neoforge | LicenseRef-TDL-M | emi-loot (both sides) |
 | Balm | `balm` | 21.0.67+neoforge-1.21.1 | LicenseRef-All-Rights-Reserved | For Default Options and Crafting Tweaks; both sides since Crafting Tweaks came in (2026-11-29) |
 | Moog's Structure Lib | `moogs-structure-lib` | 3.4.2 | MIT | For Moog's Voyager Structures |
 | MidnightLib | `midnightlib` | 1.10.0+1.21.1 | MIT | For Cull Leaves; client only |
@@ -550,7 +536,6 @@ with the hostile and wild mobs above; where this wave and that fauna pass disagr
 | CodxLib | `codxlib` | 1.6.1-neoforge+1.21.1 | CC-BY-NC-ND-4.0 | alexs-mobs-continued, alexs-caves-continued, both Alex's Delight bridges |
 | Ritchie's Projectile Library | `rpl` | 2.1.2 | MIT | create-big-cannons |
 | Strut Your Stuff (Struts) | `strut-your-stuff` | 1.3.1 | MIT | create-bits-n-bobs |
-| Tom's Simple Storage Mod | `toms-storage` | 1.21-2.4.2 | MIT | create-contraption-terminals; FLAG: pulled in by Contraption Terminals; second storage network vs AE2 (#49) |
 | YUNG's API | `yungs-api` | 1.21.1-NeoForge-5.1.9 | LGPL-3.0-only | yungs-better-witch-huts, yungs-better-end-island, yungs-extras, yungs-better-nether-fortresses |
 | Zeta | `zeta` | 1.1-41 | CC-BY-NC-SA-3.0 | quark |
 | Bookshelf | `bookshelf-lib` | 21.1.81 | LGPL-2.1-only | distracting-trims |

@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_legends.roads;
 
+import com.cybersicilian.exile_commons.town.Townsperson;
+import com.cybersicilian.exile_commons.world.SettlementData;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -51,6 +53,7 @@ public final class RoadsData extends SavedData {
             c.putLong("landmark", t.landmarkEntry);
             c.putString("status", t.status.name());
             if (t.merchant != null) c.putUUID("merchant", t.merchant);
+            if (t.walker != null) c.putString("walker", t.walker);
             CompoundTag cargo = new CompoundTag();
             t.cargo.forEach(cargo::putInt);
             c.put("cargo", cargo);
@@ -61,6 +64,8 @@ public final class RoadsData extends SavedData {
             for (UUID u : t.folk) {
                 CompoundTag f = new CompoundTag();
                 f.putUUID("u", u);
+                Townsperson p = t.records.get(u);
+                if (p != null) f.put("record", SettlementData.savePerson(p));
                 folk.add(f);
             }
             c.put("folk", folk);
@@ -102,7 +107,12 @@ public final class RoadsData extends SavedData {
             for (String k : cargo.getAllKeys()) t.cargo.put(k, cargo.getInt(k));
             CompoundTag company = c.getCompound("company");
             for (String k : company.getAllKeys()) t.company.put(UUID.fromString(k), company.getInt(k));
-            for (Tag f : c.getList("folk", Tag.TAG_COMPOUND)) t.folk.add(((CompoundTag) f).getUUID("u"));
+            for (Tag raw2 : c.getList("folk", Tag.TAG_COMPOUND)) {
+                CompoundTag f = (CompoundTag) raw2;
+                t.folk.add(f.getUUID("u"));
+                if (f.contains("record", Tag.TAG_COMPOUND)) t.records.put(f.getUUID("u"), SettlementData.loadPerson(f.getCompound("record")));
+            }
+            if (c.contains("walker")) t.walker = c.getString("walker");
             if (c.hasUUID("merchant")) t.merchant = c.getUUID("merchant");
             d.travelers.add(t);
         }

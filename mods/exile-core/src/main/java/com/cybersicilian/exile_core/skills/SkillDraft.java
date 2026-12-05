@@ -13,14 +13,15 @@ import java.util.SplittableRandom;
 import net.minecraft.server.level.ServerPlayer;
 
 /**
- * Exile Core's side of the level-up {@link Draft}: deals a player's next offer from the skills and feats tables (a form's tree only while in the form) and
+ * Exile Core's side of the level-up {@link Draft}: deals a player's next offer from the skills and feats tables (a form's tree only while in the form; knacks
+ * fill what perks and feats leave empty) and
  * the world's {@link PerkCensus}, and keeps two cards of it. The Ledger and {@code /exile draft} both come here.
  */
 public final class SkillDraft {
     private SkillDraft() {}
 
-    /** A card as the pages show it: what it is called, what it does, which skill it belongs to and its icon. */
-    public record Shown(Draft.Card card, String name, String text, Skill skill, String icon) {}
+    /** A card as the pages show it: what it is called, what it does and which skill it belongs to. */
+    public record Shown(Draft.Card card, String name, String text, Skill skill) {}
 
     /** The trees this player may be dealt from: every skill's, but a form's only while in the form ({@link Forms}). */
     public static List<Perks.Constellation> trees(ServerPlayer player) {
@@ -34,11 +35,11 @@ public final class SkillDraft {
         Progress p = ExileXp.of(player).progress();
         if (!p.offer().isEmpty() && p.offer().stream().anyMatch(k -> describe(k)
                 .map(c -> c.skill() != null && !Forms.visible(player, c.skill())).orElse(true))) p.restoreOffer(List.of());
-        return p.deal(trees(player), SkillTable.feats().keySet(), PerkCensus.get(player.server).picked(),
+        return p.deal(trees(player), SkillTable.feats().keySet(), SkillTable.knacks().keySet(), PerkCensus.get(player.server).picked(),
                 new SplittableRandom(player.getRandom().nextLong()));
     }
 
-    /** Keeps two cards of the offer on the table; the perks and feats among them join the world's census. */
+    /** Keeps two cards of the offer on the table, one a stat raise; the perks and feats among them join the world's census. */
     public static Draft.ChooseResult choose(ServerPlayer player, List<String> keys) {
         dealIfNeeded(player);
         Progress p = ExileXp.of(player).progress();
@@ -50,17 +51,16 @@ public final class SkillDraft {
         return r;
     }
 
-    /** The card behind a key, with its words and icon, or empty when no table knows it. */
+    /** The card behind a key, with its words, or empty when no table knows it. */
     public static Optional<Shown> describe(String key) {
         Draft.Card c = Draft.Card.parse(key).orElse(null);
         if (c == null) return Optional.empty();
         return switch (c.kind()) {
             case ATTRIBUTE -> com.cybersicilian.exile.rules.Attribute.byId(c.id())
-                    .map(a -> new Shown(c, "", "", null, ""));
+                    .map(a -> new Shown(c, "", "", null));
             case PERK -> SkillTable.node(c.id()).filter(n -> !n.isRoot())
-                    .map(n -> new Shown(c, n.name(), n.text(), n.skill(), SkillTable.icon(n.id())));
-            case FEAT -> Optional.ofNullable(SkillTable.feats().get(c.id()))
-                    .map(f -> new Shown(c, f.name(), f.text(), null, SkillTable.icon(f.id())));
+                    .map(n -> new Shown(c, n.name(), n.text(), n.skill()));
+            case FEAT -> SkillTable.feat(c.id()).map(f -> new Shown(c, f.name(), f.text(), null));
         };
     }
 }

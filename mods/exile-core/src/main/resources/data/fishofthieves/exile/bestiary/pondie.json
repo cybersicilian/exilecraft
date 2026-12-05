@@ -1,0 +1,13 @@
+{
+  "entity": "fishofthieves:pondie",
+  "kind": "critter",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#minecraft:is_river",
+    "#minecraft:is_forest"
+  ],
+  "drops": "fishofthieves:entities/pondie",
+  "lore": "exile_bestiary.account.fishofthieves.pondie",
+  "behaviour": "exile_core.bestiary.fishofthieves.pondie.behaviour"
+}

@@ -23,8 +23,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
  * Vanilla's inventory screen makes room for the dye slots: the player preview narrows for the dye column on its right
- * (the box is redrawn narrower first), and the recipe book's button, which stood over the cape's dye slot, is gone (EMI
- * is the pack's recipe viewer). A book left open is closed, since nothing could close it now.
+ * (the box is redrawn narrower first), and the recipe book's button, which stood over the cape's dye slot, is gone (the
+ * Ledger is the pack's recipe viewer). A book left open is closed, since nothing could close it now.
  */
 @Mixin(InventoryScreen.class)
 public abstract class InventoryScreenDyeMixin extends EffectRenderingInventoryScreen<InventoryMenu> {

@@ -10,13 +10,18 @@ import java.util.Optional;
 public record Deed(Kind kind, Ref subject, Optional<Ref> object) {
     public enum Kind {
         ARTIFACT_RETURNED, ARTIFACT_KEPT, ARTIFACT_RANSOMED,
+        /** Laid to rest in a land or a tomb, out of every hand. */
+        ARTIFACT_LAID,
         FIGURE_SLAIN, FIGURE_ATONED,
         GRUDGE_SETTLED, WEREGILD_PAID,
         TOWN_RELIEVED, TITHE_REMITTED, PETITION_CARRIED, UNREST_PUT_DOWN,
         BETRAYER_EXPOSED, PROOF_BURIED,
         CLAIM_PRESSED, CLAIM_BACKED, CLAIM_RENOUNCED, CLAIM_PROVEN,
         SIDE_TAKEN, PEACE_CARRIED, PACT_OFFERED,
-        BARGAIN_KEPT, BARGAIN_REFUSED
+        BARGAIN_KEPT, BARGAIN_REFUSED,
+        BEAST_SLAIN,
+        /** Not an ending's: a deed that wronged a figure the player was sworn to ({@link Bonds}). */
+        OATH_BROKEN
     }
 
     public static Deed of(Kind kind, Ref subject) {

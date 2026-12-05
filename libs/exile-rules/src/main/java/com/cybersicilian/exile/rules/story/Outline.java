@@ -1,11 +1,13 @@
 package com.cybersicilian.exile.rules.story;
 
 import com.cybersicilian.exile.rules.realm.model.Artifact;
+import com.cybersicilian.exile.rules.realm.model.Beast;
 import com.cybersicilian.exile.rules.realm.model.Holding;
 import com.cybersicilian.exile.rules.realm.model.House;
 import com.cybersicilian.exile.rules.realm.model.Ids.HouseId;
 import com.cybersicilian.exile.rules.realm.model.Ids.LandId;
 import com.cybersicilian.exile.rules.realm.model.Person;
+import com.cybersicilian.exile.rules.realm.model.Site;
 import com.cybersicilian.exile.rules.realm.model.War;
 import com.cybersicilian.exile.rules.realm.world.TownView;
 
@@ -26,7 +28,7 @@ public final class Outline {
         b.append(q.archetype()).append(q.wraps().map(a -> " of " + a).orElse("")).append(" · ").append(q.shape())
                 .append(" · acts ").append(q.band().low()).append('-').append(q.band().high())
                 .append(" · hook ").append(q.hook().kind()).append(" in year ")
-                .append(q.hook().turn() / StoryWorld.TURNS_A_YEAR).append('\n');
+                .append(q.hook().turn() / StoryWorld.TURNS_A_YEAR).append(" · ").append(telling(q.telling())).append('\n');
         for (Cast c : q.cast()) {
             b.append("    ").append(c.role().name().toLowerCase(Locale.ROOT)).append(": ").append(name(c.ref(), w))
                     .append('\n');
@@ -45,6 +47,11 @@ public final class Outline {
                     .append(rewards(e.rewards(), w)).append('\n');
         }
         return b.toString();
+    }
+
+    private static String telling(Telling t) {
+        String s = t.tenor() + ", " + t.mood() + (t.moves() ? " to " + t.close() : "");
+        return s.toLowerCase(Locale.ROOT);
     }
 
     private static String objective(Objective o, StoryWorld w) {
@@ -78,6 +85,8 @@ public final class Outline {
             case Ref.TownRef t -> w.town(t.id()).map(x -> town(x, w)).orElse("a town gone");
             case Ref.ArtifactRef a -> w.artifact(a.id()).map(x -> artifact(x, w)).orElse("a lost thing");
             case Ref.WarRef x -> w.war(x.v()).map(v -> war(v, w)).orElse("a war ended");
+            case Ref.SiteRef x -> w.site(x.id()).map(s -> site(s, w)).orElse("a place forgotten");
+            case Ref.BeastRef x -> w.beast(x.id()).map(b -> beast(b, w)).orElse("a beast forgotten");
         };
     }
 
@@ -113,6 +122,15 @@ public final class Outline {
 
     private static String war(War x, StoryWorld w) {
         return "the war of " + house(x.attacker(), w) + " on " + house(x.defender(), w);
+    }
+
+    private static String site(Site s, StoryWorld w) {
+        String kind = s.settlement() ? "town" : s.kind().name().toLowerCase(Locale.ROOT).replace('_', ' ');
+        return (s.standing() ? "the " + kind : "the ruin of the " + kind) + " in " + land(s.land(), w);
+    }
+
+    private static String beast(Beast b, StoryWorld w) {
+        return "the " + b.kind().replace('_', ' ') + " of " + land(b.land(), w) + (b.alive() ? "" : " (slain)");
     }
 
     private static String roman(int n) {

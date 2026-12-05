@@ -82,8 +82,8 @@ sets for the woods below. Every other wood is an Exile Core species from
 `tools/progression/generators/nature/dt_woods/` (#812): the modded overworld woods, the orchards, Tinkers' slime trees,
 the Twilight Forest, the Aether, the Undergarden, the Otherside and Trail&Tales' crystal crabapple. The 1 Dec 2026
 audit of `#minecraft:logs` records every wood without a species and why in DESIGN-CALLS § "Every #minecraft:logs wood
-(#812 audit)". Young and mature redwoods are species since #1374 (great and elder stay ours, #71). **Gap left (kept static until
-done):** Garnished's sepia fungus (#1375).
+(#812 audit)". Young and mature redwoods are species since #1374 (great and elder stay ours, #71) and Garnished's
+sepia fungus since #1375. What stays static, with reasons: `EXCEPTIONS` in `tools/pack-audit/static_trees.py`.
 
 ## Hooks needed (each can become an issue)
 
@@ -323,6 +323,11 @@ they are (ROSTER). Meteor and space moss ids are lang keys left from older versi
    `bestiary/CritterCatch` watches right-click interacts with `#exile_core:critter_catchers`, but Bok's
    `ButterflyNetItem` catches on a left click (`onLeftClickEntity`), so add an `AttackEntityEvent` watch and the two
    nets to the tag. Done when: a game test catches a butterfly with the net and its page gains a study.
+   2026-12-02 (Ian: "The butterfly net should work with all critters"): Exile Core's `critters/CritterNet` makes the
+   empty nets (`#exile_core:critter_nets`) catch every creature whose bestiary page is a critter, into
+   `exile_core:netted_critter` (Bok's full net art); Bok's butterflies still go into Bok's own nets. Using it frees
+   the critter, or puts it in the jar, cage or water bucket in the other hand. A plain net burns on a fiery critter.
+   GameTests: `CritterNetGameTest` (three, not yet run).
 2. Hanging specimens score. What: butterfly scrolls (entity `ButterflyScroll`, hung like a painting) count as decor
    2 in the room scan. Why: pinned specimens are the collection's display piece and the scan reads blocks only.
    Where: Core `world/RoomSummaries` (or the furniture table, keyed by entity type). Done when: a room with a hung

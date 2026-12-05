@@ -1,0 +1,12 @@
+{
+  "entity": "legendary_monsters:beheaded_knight",
+  "kind": "boss",
+  "act": 7,
+  "level": 55,
+  "habitat": [
+    "legendary_monsters:collapsed_kingdom"
+  ],
+  "drops": "legendary_monsters:entities/beheaded_knight",
+  "lore": "exile_bestiary.account.legendary_monsters.beheaded_knight",
+  "behaviour": "exile_core.bestiary.legendary_monsters.beheaded_knight.behaviour"
+}

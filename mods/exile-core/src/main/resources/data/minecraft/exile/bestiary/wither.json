@@ -9,6 +9,9 @@
     "fire",
     "cold"
   ],
+  "prey": [
+    "minecraft:player"
+  ],
   "lore": "exile_core.bestiary.minecraft.wither.lore",
   "behaviour": "exile_core.bestiary.minecraft.wither.behaviour"
 }

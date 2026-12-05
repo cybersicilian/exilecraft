@@ -1,0 +1,12 @@
+{
+  "entity": "tide:nephrosilu",
+  "kind": "critter",
+  "act": 7,
+  "level": 35,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "drops": "tide:entities/nephrosilu",
+  "lore": "exile_bestiary.account.tide.nephrosilu",
+  "behaviour": "exile_core.bestiary.tide.nephrosilu.behaviour"
+}

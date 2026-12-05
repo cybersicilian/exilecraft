@@ -1,8 +1,9 @@
 {
   "skill": "skating",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Skating. Ice is just a floor that's trying too hard.",
-  "trained_by": "moving fast on ice (the block under you, on the stamina tick).",
+  "trained_by": "moving fast on ice",
   "stations": "None",
   "root": {
     "name": "Skating",
@@ -12,12 +13,12 @@
     {
       "stat": "skating.speed_ice",
       "at99": 0.3,
-      "text": "speed on ice"
-    },
-    {
-      "stat": "skating.fall_damage_onto",
-      "at99": 0.5,
-      "text": "less fall damage onto ice"
+      "text": "speed on ice",
+      "kind": "attribute",
+      "attribute": "minecraft:generic.movement_speed",
+      "when": [
+        "on_ice"
+      ]
     }
   ],
   "unlocks": [
@@ -47,25 +48,25 @@
           "id": "slapshot",
           "name": "Slapshot",
           "text": "hit a block or item on ice and it slides far",
-          "level": 15
+          "level": 5
         },
         {
           "id": "sled",
           "name": "Sled",
           "text": "a boat on snow rides like one on ice",
-          "level": 30
+          "level": 25
         },
         {
           "id": "packed_snow",
           "name": "Packed Snow",
           "text": "snow you skate over packs into ice",
-          "level": 50
+          "level": 40
         },
         {
           "id": "blade_kick",
           "name": "Blade Kick",
           "text": "a kick while skating throws ice shards",
-          "level": 70
+          "level": 65
         },
         {
           "id": "figure_eight",

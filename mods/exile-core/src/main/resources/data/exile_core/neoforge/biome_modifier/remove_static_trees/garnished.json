@@ -1,0 +1,8 @@
+{
+  "_comment": "Garnished's sepia fungus trees are minecraft:huge_fungus in the soul sand valley, where Dynamic Trees' fungus canceller (the Nether's forests only) doesn't reach, so they are removed here and grow as Exile Core's Dynamic Trees sepia fungus (#1375; trees/exile_core/world_gen/default.json). The small wild fungi stay.",
+  "neoforge:conditions": [ { "type": "neoforge:mod_loaded", "modid": "garnished" } ],
+  "type": "neoforge:remove_features",
+  "biomes": "minecraft:soul_sand_valley",
+  "features": "garnished:sepia_fungus_tree_placed",
+  "steps": [ "vegetal_decoration" ]
+}

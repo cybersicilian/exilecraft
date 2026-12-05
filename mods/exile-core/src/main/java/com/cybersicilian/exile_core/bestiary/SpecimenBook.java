@@ -1,0 +1,74 @@
+package com.cybersicilian.exile_core.bestiary;
+
+import com.cybersicilian.exile.rules.bestiary.Specimen;
+import com.cybersicilian.exile.rules.bestiary.Specimen.Book;
+import com.cybersicilian.exile_core.ExileCore;
+import com.google.gson.Gson;
+import com.google.gson.JsonElement;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.resources.ResourceManager;
+import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
+import net.minecraft.util.profiling.ProfilerFiller;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.fml.ModList;
+
+/**
+ * The Herbarium's and the Lapidary's pages: every {@code data/<namespace>/exile/cabinet/*.json}, read through
+ * {@link Specimen} (docs/bestiary.md, "The Herbarium and the Lapidary"). A page keeps only the items this game has, and
+ * one with none left is not in the book.
+ */
+public final class SpecimenBook extends SimpleJsonResourceReloadListener {
+    private static volatile Map<ResourceLocation, Specimen> specimens = Map.of();
+    private static volatile Map<Item, ResourceLocation> byItem = Map.of();
+    private static volatile Map<String, ResourceLocation> byGem = Map.of();
+
+    static final SpecimenBook INSTANCE = new SpecimenBook();
+
+    private SpecimenBook() { super(new Gson(), "exile/cabinet"); }
+
+    @Override
+    protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager manager, ProfilerFiller profiler) {
+        Map<ResourceLocation, Specimen> loaded = new HashMap<>();
+        Map<Item, ResourceLocation> items = new HashMap<>();
+        Map<String, ResourceLocation> gems = new HashMap<>();
+        boolean cut = ModList.get().isLoaded(GemStacks.APOTHEOSIS);
+        files.forEach((file, json) -> {
+            try {
+                for (Specimen s : Specimen.parse(json.toString())) {
+                    List<String> here = s.items().stream().filter(i -> BuiltInRegistries.ITEM.containsKey(ResourceLocation.parse(i))).toList();
+                    String gem = cut ? s.gem() : "";
+                    if (here.isEmpty() && gem.isEmpty()) continue;
+                    ResourceLocation id = ResourceLocation.parse(s.id());
+                    loaded.put(id, new Specimen(s.id(), s.kind(), s.latin(), s.act(), s.lineage(), s.hardness(), here, gem));
+                    here.forEach(i -> items.put(BuiltInRegistries.ITEM.get(ResourceLocation.parse(i)), id));
+                    if (!gem.isEmpty()) gems.put(gem, id);
+                }
+            } catch (RuntimeException e) {
+                ExileCore.LOGGER.error("Specimen file {} does not parse: {}", file, e.getMessage());
+            }
+        });
+        specimens = Map.copyOf(loaded);
+        byItem = Map.copyOf(items);
+        byGem = Map.copyOf(gems);
+        ExileCore.LOGGER.info("Specimens: {} plants, {} minerals", count(Book.HERBARIUM), count(Book.LAPIDARY));
+    }
+
+    static Optional<Specimen> get(ResourceLocation id) { return Optional.ofNullable(specimens.get(id)); }
+
+    /** What a stack is a specimen of: its item, or the gem it is cut as. */
+    static Optional<Specimen> of(ItemStack stack) {
+        ResourceLocation id = byItem.get(stack.getItem());
+        return Optional.ofNullable(id != null ? id : GemStacks.gem(stack).map(byGem::get).orElse(null)).flatMap(SpecimenBook::get);
+    }
+
+    static List<Specimen> all() { return new ArrayList<>(specimens.values()); }
+
+    static int count(Book book) { return (int) specimens.values().stream().filter(s -> s.book() == book).count(); }
+}

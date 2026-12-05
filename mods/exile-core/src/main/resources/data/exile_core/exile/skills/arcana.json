@@ -1,7 +1,8 @@
 {
   "skill": "arcana",
   "area": "make",
-  "trained_by": "Running Resonance machines, growing focus crystals, inscribing spell pages and writing spellcraft circles",
+  "importance": 1,
+  "trained_by": "running Resonance machines, growing focus crystals, writing spell pages and spellcraft circles",
   "stations": "Arcana bench, inscription table",
   "root": {
     "name": "Arcana",
@@ -11,12 +12,16 @@
     {
       "stat": "arcana.resonance_output",
       "at99": 0.3,
-      "text": "Resonance Coil output: more FE from each mB of a coil you build"
+      "text": "output of Resonance Coils you build",
+      "kind": "custom"
     },
     {
       "stat": "arcana.crystal_yield",
-      "at99": 0.3,
-      "text": "chance of one more shard from a crystal cluster you break"
+      "at99": 0.5,
+      "text": "chance of one more shard from a crystal cluster",
+      "kind": "drops",
+      "blocks": "#c:clusters",
+      "no_silk": true
     }
   ],
   "unlocks": [
@@ -26,7 +31,7 @@
     },
     {
       "level": 20,
-      "text": "ring 4"
+      "text": "ring 4 of the station grid"
     },
     {
       "level": 30,
@@ -34,7 +39,7 @@
     },
     {
       "level": 45,
-      "text": "ring 5"
+      "text": "ring 5 of the station grid"
     },
     {
       "level": 60,
@@ -42,7 +47,7 @@
     },
     {
       "level": 70,
-      "text": "ring 6"
+      "text": "ring 6 of the station grid"
     },
     {
       "level": 99,
@@ -58,25 +63,37 @@
           "id": "ink_charging",
           "name": "Ink Charging",
           "text": "charge ink in a Resonance machine to write spell pages",
+          "level": 5
+        },
+        {
+          "id": "palimpsest",
+          "name": "Palimpsest",
+          "text": "scrape a spell page you wrote back to a blank and write it again",
+          "level": 10
+        },
+        {
+          "id": "illumination",
+          "name": "Illumination",
+          "text": "a gilded page set on a lectern counts as decor and lights the room",
           "level": 15
         },
         {
           "id": "copyist",
           "name": "Copyist",
           "text": "copy a page you own onto a blank",
-          "level": 30
+          "level": 25
         },
         {
           "id": "scrolls",
           "name": "Scrolls",
           "text": "write a page as a one-use scroll anyone can read",
-          "level": 50
+          "level": 40
         },
         {
           "id": "focus_cutting",
           "name": "Focus Cutting",
           "text": "recut a focus crystal to change its spell's shape (bolt, cone or ring)",
-          "level": 70
+          "level": 65
         },
         {
           "id": "living_tome",
@@ -94,25 +111,37 @@
           "id": "hum",
           "name": "Hum",
           "text": "Resonance machines show their output",
+          "level": 5
+        },
+        {
+          "id": "tingle",
+          "name": "Tingle",
+          "text": "you feel Resonance sickness coming while there's still time to step away",
+          "level": 10
+        },
+        {
+          "id": "hand_tuning",
+          "name": "Hand Tuning",
+          "text": "tap a Resonance machine with an empty hand to nudge its charge up or down a step",
           "level": 15
         },
         {
           "id": "grounding",
           "name": "Grounding",
           "text": "discharge Resonance sickness into a grounding rod",
-          "level": 30
+          "level": 25
         },
         {
           "id": "resonant_coupling",
           "name": "Resonant Coupling",
           "text": "link two Resonance machines to share a charge",
-          "level": 50
+          "level": 40
         },
         {
           "id": "charged_strike",
           "name": "Charged Strike",
           "text": "charge a Tinkers tool so its next blow releases stored Resonance",
-          "level": 70
+          "level": 65
         },
         {
           "id": "resonant_soul",
@@ -127,6 +156,18 @@
       "name": "Crystalwright",
       "nodes": [
         {
+          "id": "pick_early",
+          "name": "Pick Early",
+          "text": "harvest a crystal before it's grown and it keeps what it has, not just a shard",
+          "level": 5
+        },
+        {
+          "id": "shard_shot",
+          "name": "Shard Shot",
+          "text": "throw a chip of crystal and it bursts with a pinch of its school's spell",
+          "level": 10
+        },
+        {
           "id": "seed_shard",
           "name": "Seed Shard",
           "text": "grow a new crystal from a chip of one you own",
@@ -136,19 +177,19 @@
           "id": "second_fusion",
           "name": "Second Fusion",
           "text": "a crystal you grow takes two fused cards",
-          "level": 30
+          "level": 25
         },
         {
           "id": "twinned_growth",
           "name": "Twinned Growth",
           "text": "grow two crystals in one Resonance cycle",
-          "level": 50
+          "level": 40
         },
         {
           "id": "flaw_reading",
           "name": "Flaw Reading",
           "text": "see a crystal's slots, draw and flaws before it finishes growing",
-          "level": 70
+          "level": 65
         },
         {
           "id": "bichrome",

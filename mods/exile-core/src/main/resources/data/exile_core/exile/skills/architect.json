@@ -1,0 +1,90 @@
+{
+  "skill": "architect",
+  "area": "super",
+  "importance": 2,
+  "discovered": "New skill: Architect. It has not fallen down yet.",
+  "trained_by": "training any skill under it",
+  "stations": "None",
+  "groups": [
+    {
+      "id": "building",
+      "name": "Building",
+      "skills": [
+        "construction",
+        "masonry"
+      ]
+    },
+    {
+      "id": "grounds",
+      "name": "Grounds",
+      "skills": [
+        "gardening",
+        "hydrology"
+      ]
+    },
+    {
+      "id": "estate",
+      "name": "Estate",
+      "skills": [
+        "property",
+        "tidying"
+      ]
+    }
+  ],
+  "root": {
+    "name": "Architect",
+    "text": "Free: names Architect as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "architect.learning",
+      "at99": 0.25,
+      "text": "Architect skills train faster",
+      "kind": "custom"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "an Architect skill you find starts at level 5"
+    },
+    {
+      "level": 45,
+      "text": "an Architect skill you find starts at level 10"
+    },
+    {
+      "level": 70,
+      "text": "an Architect skill you find starts at level 15"
+    },
+    {
+      "level": 99,
+      "text": "an Architect skill you find starts at level 20"
+    }
+  ],
+  "branches": [
+    {
+      "id": "mastery",
+      "name": "Mastery",
+      "nodes": [
+        {
+          "id": "builders_reach",
+          "name": "Builder's Reach",
+          "text": "reach 2 blocks farther with a block in your hand",
+          "level": 15
+        },
+        {
+          "id": "taken_down_whole",
+          "name": "Taken Down Whole",
+          "text": "blocks you break in your own home come away whole, glass and all, ores aside",
+          "level": 40
+        },
+        {
+          "id": "built_to_last",
+          "name": "Built to Last",
+          "text": "while you are within 64 blocks, no blast breaks your home",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

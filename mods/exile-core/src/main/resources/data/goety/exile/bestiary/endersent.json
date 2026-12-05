@@ -1,0 +1,12 @@
+{
+  "entity": "goety:endersent",
+  "kind": "monster",
+  "act": 8,
+  "level": 66,
+  "habitat": [
+    "goety:final_terminal"
+  ],
+  "drops": "goety:entities/endersent",
+  "lore": "exile_bestiary.account.goety.endersent",
+  "behaviour": "exile_core.bestiary.goety.endersent.behaviour"
+}

@@ -1,8 +1,9 @@
 {
   "skill": "dodging",
   "area": "odd",
+  "importance": 3,
   "discovered": "New skill: Dodging. Being missed. Professionally.",
-  "trained_by": "an arrow, bolt or bullet missing you by less than a block, or a melee swing that misses you in reach (projectile impact near you; a swing that hits nothing).",
+  "trained_by": "arrows, shots and swings narrowly missing you",
   "stations": "None",
   "root": {
     "name": "Dodging",
@@ -12,12 +13,14 @@
     {
       "stat": "dodging.dodge_window",
       "at99": 0.2,
-      "text": "dodge window"
+      "text": "dodge window",
+      "kind": "custom"
     },
     {
       "stat": "dodging.stamina_dodge",
-      "at99": 0.3,
-      "text": "less stamina per dodge"
+      "at99": 0.4,
+      "text": "less stamina per dodge",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -47,25 +50,25 @@
           "id": "taunt",
           "name": "Taunt",
           "text": "a foe that misses you twice running staggers itself",
-          "level": 15
+          "level": 5
         },
         {
           "id": "matador",
           "name": "Matador",
           "text": "step aside from a charging mob and it slams into whatever is behind you",
-          "level": 30
+          "level": 25
         },
         {
           "id": "friendly_fire",
           "name": "Friendly Fire",
           "text": "a shot that misses you can hit the foe behind you",
-          "level": 50
+          "level": 40
         },
         {
           "id": "dance_partner",
           "name": "Dance Partner",
           "text": "dodge a swing and you end up behind the foe",
-          "level": 70
+          "level": 65
         },
         {
           "id": "bullet_time",

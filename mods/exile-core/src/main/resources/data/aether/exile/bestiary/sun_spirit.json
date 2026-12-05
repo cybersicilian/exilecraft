@@ -1,0 +1,18 @@
+{
+  "entity": "aether:sun_spirit",
+  "kind": "boss",
+  "act": 7,
+  "level": 60,
+  "habitat": [
+    "aether:gold_dungeon"
+  ],
+  "drops": "aether:entities/sun_spirit",
+  "weaknesses": [
+    "cold"
+  ],
+  "resistances": [
+    "fire"
+  ],
+  "lore": "exile_bestiary.account.aether.sun_spirit",
+  "behaviour": "exile_core.bestiary.aether.sun_spirit.behaviour"
+}

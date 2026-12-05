@@ -1,0 +1,20 @@
+{
+  "entity": "goety:crypt_slime",
+  "kind": "monster",
+  "act": 5,
+  "level": 42,
+  "habitat": [
+    "goety:crypt",
+    "goety:crypt_boss",
+    "goety:crypt_vault",
+    "goety:crypt_wing_a",
+    "goety:crypt_wing_b",
+    "goety:crypt_wing_c",
+    "goety:crypt_wing_d",
+    "goety:crypt_wing_e",
+    "goety:crypt_wing_f"
+  ],
+  "drops": "goety:entities/crypt_slime",
+  "lore": "exile_bestiary.account.goety.crypt_slime",
+  "behaviour": "exile_core.bestiary.goety.crypt_slime.behaviour"
+}

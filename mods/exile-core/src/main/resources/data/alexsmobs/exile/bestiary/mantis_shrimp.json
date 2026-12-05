@@ -1,6 +1,6 @@
 {
   "entity": "alexsmobs:mantis_shrimp",
-  "kind": "creature",
+  "kind": "critter",
   "act": 3,
   "level": 30,
   "habitat": [

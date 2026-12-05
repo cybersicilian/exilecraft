@@ -10,7 +10,10 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
 import net.minecraft.world.level.levelgen.structure.placement.StructurePlacementType;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.EntityTravelToDimensionEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -38,6 +41,9 @@ public final class Globes {
         MODIFIERS.register(modBus);
         PLACEMENTS.register(modBus);
         ExileServices.installSurfaces(Globes::metric);
+        // The globe's crossings past a dimension's own guard (MineTorio's biter world, the hive), heard last.
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, true, EntityTravelToDimensionEvent.class,
+                DeliberateTravel::onTravel);
     }
 
     /**

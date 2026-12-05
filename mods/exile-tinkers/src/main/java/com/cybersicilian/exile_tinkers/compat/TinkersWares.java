@@ -30,11 +30,20 @@ public final class TinkersWares {
     private TinkersWares() {}
 
     public static void register() {
-        Wares.register(TinkersWares::make);
+        Wares.register(new Wares.Maker() {
+            @Override
+            public Optional<ItemStack> make(Item item, int count) { return TinkersWares.make(item, count, List.of()); }
+
+            @Override
+            public Optional<ItemStack> make(Item item, int count, List<String> prefer) { return TinkersWares.make(item, count, prefer); }
+        });
     }
 
-    static Optional<ItemStack> make(Item item, int count) {
-        if (item instanceof IMaterialItem part) return part(part, count);
+    /** {@code prefer} goes before the everyday materials, where a tool bites or guards and in a part. */
+    static Optional<ItemStack> make(Item item, int count, List<String> prefer) {
+        List<String> hard = new ArrayList<>(prefer);
+        hard.addAll(HARD);
+        if (item instanceof IMaterialItem part) return part(part, count, hard);
         if (!(item instanceof IModifiable tool)) return Optional.empty();
         List<MaterialStatsId> slots = ToolMaterialHook.stats(tool.getToolDefinition());
         if (slots.isEmpty()) return Optional.empty();
@@ -42,7 +51,7 @@ public final class TinkersWares {
         List<MaterialVariant> materials = new ArrayList<>(slots.size());
         for (MaterialStatsId slot : slots) {
             String path = slot.getPath();
-            List<String> order = path.contains("head") || path.contains("plating") ? HARD : SOFT;
+            List<String> order = path.contains("head") || path.contains("plating") ? hard : SOFT;
             Optional<MaterialVariantId> fit = order.stream().map(MaterialVariantId::parse)
                     .filter(m -> registry.getMaterialStats(m.getId(), slot).isPresent()).findFirst();
             if (fit.isEmpty()) return Optional.empty();
@@ -53,9 +62,9 @@ public final class TinkersWares {
         return Optional.of(made);
     }
 
-    /** A tool part (a pick head, a handle) of the first everyday material it takes. */
-    private static Optional<ItemStack> part(IMaterialItem part, int count) {
-        return HARD.stream().map(MaterialVariantId::parse).filter(m -> part.canUseMaterial(m.getId())).findFirst()
+    /** A tool part (a pick head, a handle) of the first of {@code hard} it takes. */
+    private static Optional<ItemStack> part(IMaterialItem part, int count, List<String> hard) {
+        return hard.stream().map(MaterialVariantId::parse).filter(m -> part.canUseMaterial(m.getId())).findFirst()
                 .map(m -> part.withMaterial(m).copyWithCount(count));
     }
 }

@@ -1,0 +1,18 @@
+{
+  "entity": "legendary_monsters:skeloraptor",
+  "kind": "creature",
+  "act": 5,
+  "level": 36,
+  "habitat": [
+    "minecraft:soul_sand_valley",
+    "legendary_monsters:skeletosaurus_nest"
+  ],
+  "weaknesses": [
+    "blunt"
+  ],
+  "resistances": [
+    "piercing"
+  ],
+  "lore": "exile_bestiary.account.legendary_monsters.skeloraptor",
+  "behaviour": "exile_core.bestiary.legendary_monsters.skeloraptor.behaviour"
+}

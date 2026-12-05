@@ -1,8 +1,9 @@
 {
   "skill": "fasting",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Fasting. Technically this is a skill. Technically.",
-  "trained_by": "going hungry (low calories, on the stamina tick), more the hungrier you are.",
+  "trained_by": "going hungry",
   "stations": "None",
   "root": {
     "name": "Fasting",
@@ -10,14 +11,13 @@
   },
   "bonuses": [
     {
-      "stat": "fasting.calorie_drain_hungry",
-      "at99": 0.3,
-      "text": "less calorie drain while hungry"
-    },
-    {
-      "stat": "fasting.healing_first_meal",
-      "at99": 0.3,
-      "text": "healing from the first meal after hunger"
+      "stat": "fasting.hungry_stamina",
+      "at99": 0.8,
+      "text": "less stamina spent while you're hungry",
+      "kind": "stamina",
+      "when": [
+        "hungry"
+      ]
     }
   ],
   "unlocks": [
@@ -47,25 +47,25 @@
           "id": "grumbling",
           "name": "Grumbling",
           "text": "your stomach growls, and nearby townsfolk feed you",
-          "level": 15
+          "level": 5
         },
         {
           "id": "break_fast",
           "name": "Break Fast",
           "text": "the first meal after a day's fast heals every limb",
-          "level": 30
+          "level": 25
         },
         {
           "id": "light_on_your_feet",
           "name": "Light on Your Feet",
           "text": "when you're hungry you jump higher and land softer",
-          "level": 50
+          "level": 40
         },
         {
           "id": "hollow",
           "name": "Hollow",
           "text": "when you're hungry, mobs that track by smell lose you",
-          "level": 70
+          "level": 65
         },
         {
           "id": "vision_quest",

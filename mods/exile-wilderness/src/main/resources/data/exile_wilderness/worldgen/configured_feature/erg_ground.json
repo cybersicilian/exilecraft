@@ -1,0 +1,28 @@
+{
+  "type": "exile_wilderness:ground_cover",
+  "config": {
+    "biome": "exile_wilderness:stormglass_erg",
+    "layers": [
+      {
+        "state": {
+          "type": "minecraft:simple_state_provider",
+          "state": {
+            "Name": "minecraft:sand"
+          }
+        },
+        "depth": 4
+      },
+      {
+        "state": {
+          "type": "minecraft:simple_state_provider",
+          "state": {
+            "Name": "minecraft:sandstone"
+          }
+        },
+        "depth": 4
+      }
+    ],
+    "dunes": 10,
+    "clear": true
+  }
+}

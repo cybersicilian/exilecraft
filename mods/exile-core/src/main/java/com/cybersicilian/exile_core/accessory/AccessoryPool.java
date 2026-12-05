@@ -2,10 +2,12 @@ package com.cybersicilian.exile_core.accessory;
 
 import com.cybersicilian.exile.rules.Accessories;
 import java.util.Set;
+import java.util.function.BiConsumer;
 import java.util.function.BiPredicate;
 import java.util.function.Predicate;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -35,6 +37,7 @@ public final class AccessoryPool {
     private static volatile Predicate<ItemStack> fits = stack -> stack.is(EXTRA) && !stack.is(REFUSED);
     private static volatile BiPredicate<Player, ItemStack> wearer = (player, stack) -> false;
     private static volatile Predicate<ItemStack> more = stack -> false;
+    private static volatile BiConsumer<ServerPlayer, Boolean> opener = (player, all) -> {};
 
     private AccessoryPool() {}
 
@@ -55,6 +58,12 @@ public final class AccessoryPool {
      * the server; on the client it only answers whether it would) and says whether it did.
      */
     public static void provideWear(BiPredicate<Player, ItemStack> wear) { wearer = wear; }
+
+    /** Set once at setup by the accessory mod's compat: opens every slot the pool can grow to, or closes them again. */
+    public static void provideOpen(BiConsumer<ServerPlayer, Boolean> open) { opener = open; }
+
+    /** Opens the pool to {@link Accessories#POOL_MAX} for this player, or puts it back; no change when it is so already. */
+    public static void open(ServerPlayer player, boolean all) { opener.accept(player, all); }
 
     /** Puts one of the stack in a free pool slot; true when it went (or, on the client, would go) there. */
     public static boolean wear(Player player, ItemStack stack) {

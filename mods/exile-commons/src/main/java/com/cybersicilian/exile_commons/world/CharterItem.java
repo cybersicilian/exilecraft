@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_commons.world;
 
+import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -38,7 +39,7 @@ public final class CharterItem extends BlockItem {
             InteractionResult result = super.place(context);
             if (result.consumesAction()) {
                 String name = customName != null ? customName.getString()
-                        : context.getPlayer() != null ? context.getPlayer().getName().getString() + "'s Town" : "Town";
+                        : context.getPlayer() != null ? Characters.name(context.getPlayer()) + "'s Town" : "Town";
                 data.found(level, context.getClickedPos(), name);
                 Cue.done(level, context.getClickedPos());   // founded: the hall's charter stands
                 Item statue = BuiltInRegistries.ITEM.get(WAYSIDE_STATUE);

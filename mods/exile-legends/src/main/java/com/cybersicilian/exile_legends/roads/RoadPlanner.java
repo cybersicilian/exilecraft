@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_legends.roads;
 
+import com.cybersicilian.exile_commons.town.Migration;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
@@ -8,6 +9,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Random;
+import java.util.Set;
 import java.util.UUID;
 
 /**
@@ -163,6 +165,21 @@ public final class RoadPlanner {
         t.people = Math.min(group, to.freeBedrooms());
         lastRefugees.put(from.id(), day);
         return Optional.of(t);
+    }
+
+    /**
+     * Where someone who walks out goes (#1720): the linked town with a bed they would like best, by its mood and how
+     * the two towns stand ({@link Migration#STANDING_MOOD}); with none, a rival's, a town in road range with a bed
+     * that stands ill with theirs. Empty: nowhere to go.
+     */
+    public static Optional<Migration.Place> walkOutTo(Migration.Place from, Collection<Migration.Place> towns, Set<UUID> linked,
+                                                      Migration.Ties ties) {
+        List<Migration.Place> room = towns.stream().filter(t -> !t.id().equals(from.id()) && t.freeBedrooms() > 0).toList();
+        Comparator<Migration.Place> liked = Comparator.<Migration.Place>comparingDouble(t -> t.mood()
+                + Migration.STANDING_MOOD * ties.standing(from.id(), t.id())).thenComparing(Migration.Place::id);
+        return room.stream().filter(t -> linked.contains(t.id())).max(liked)
+                .or(() -> room.stream().filter(t -> ties.standing(from.id(), t.id()) < 0
+                        && Migration.distance(from, t) <= Migration.ROAD_RANGE).max(liked));
     }
 
     static Optional<Traveler> pilgrim(long day, TownView from, Collection<Landmark> landmarks, Random rng) {

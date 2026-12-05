@@ -38,11 +38,19 @@
       "required": false
     },
     {
+      "id": "exile_core:hay_crane_nest",
+      "required": false
+    },
+    {
       "id": "exile_core:hay_crow_nest",
       "required": false
     },
     {
       "id": "exile_core:hay_dodo_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:hay_finch_nest",
       "required": false
     },
     {
@@ -54,7 +62,15 @@
       "required": false
     },
     {
+      "id": "exile_core:hay_heron_nest",
+      "required": false
+    },
+    {
       "id": "exile_core:hay_hummingbird_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:hay_kingfisher_nest",
       "required": false
     },
     {
@@ -79,6 +95,10 @@
     },
     {
       "id": "exile_core:hay_quackling_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:hay_quail_nest",
       "required": false
     },
     {
@@ -110,11 +130,23 @@
       "required": false
     },
     {
+      "id": "exile_core:hay_thrush_nest",
+      "required": false
+    },
+    {
       "id": "exile_core:hay_toucan_nest",
       "required": false
     },
     {
       "id": "exile_core:hay_vulture_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:hay_woodpecker_nest",
+      "required": false
+    },
+    {
+      "id": "exile_core:hay_wren_nest",
       "required": false
     },
     {

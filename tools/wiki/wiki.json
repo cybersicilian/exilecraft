@@ -214,7 +214,7 @@
       "item": "minecraft:magma_cream"
     },
     "exile_commons:townsperson": {
-      "face": "exile_frontier:entity/resident/peddler"
+      "face": "exile_frontier:face/peddler"
     },
     "farmersdelight:rotten_tomato": {
       "item": "farmersdelight:rotten_tomato"
@@ -412,10 +412,10 @@
       "item": "exile_commons:garnet_bead"
     },
     "exile_legends:peddler": {
-      "face": "exile_frontier:entity/resident/peddler"
+      "face": "exile_frontier:face/peddler"
     },
     "exile_legends:wayfarer": {
-      "face": "exile_frontier:entity/resident/peddler"
+      "face": "exile_frontier:face/peddler"
     },
     "exile_legends:shade": {
       "face": "minecraft:entity/player/wide/steve"

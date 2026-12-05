@@ -1,6 +1,6 @@
 {
   "entity": "alexscaves:radgill",
-  "kind": "creature",
+  "kind": "critter",
   "act": 8,
   "habitat": [
     "alexscaves:toxic_caves"

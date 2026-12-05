@@ -215,7 +215,7 @@
    "act": 5,
    "side": false,
    "boss": "The Slag Regent",
-   "status": "built (stand-in)",
+   "status": "built",
    "verb": "Choke its draught: crank the four flue dampers shut",
    "model": "Walking blast furnace, 4.4 blocks"
   },
@@ -335,6 +335,15 @@
    "status": "new",
    "verb": "Carry the stars home against its pull while the group covers",
    "model": "24-block Nullium cube, star of rays, 40 blocks"
+  },
+  {
+   "rung": "10 Core",
+   "act": 10,
+   "side": false,
+   "boss": "Kaplan, Lieutenant of Einhar",
+   "status": "new (arena built; fight #1942)",
+   "verb": "Drop the floor under him: cut out the keys of the bay he stands on, and lose that floor",
+   "model": "Hooded giant collier, a smoking charcoal clamp on his back, a bearded felling axe; 9 blocks"
   },
   {
    "rung": "10 Afterlight",
@@ -1633,6 +1642,13 @@
    "role": "The wild's variety, 86 animals and monsters across every biome: the source of scutes, shells, horns and tentacles that Tinkers takes as modifier inputs, wild meats, and critters for jars, plus the straddleboard's lava surfing.",
    "gap": "",
    "takes": [
+    {
+     "from": "tconstruct:tools",
+     "via": "part",
+     "what": "its recipes that asked for a vanilla fishing rod or helmet take the Tinkers build",
+     "known": true,
+     "optional": false
+    },
     {
      "from": "terralith:biomes",
      "via": "place",
@@ -6774,7 +6790,7 @@
     {
      "from": "exile_tinkers:act0_tools",
      "via": "part",
-     "what": "a bark strip makes the crafting mat that turns a log into its crafting stump; two tan a barked hide",
+     "what": "a knapped knife cuts the top of a log into its crafting stump; two bark strips tan a barked hide",
      "known": true,
      "optional": false
     },
@@ -7975,7 +7991,7 @@
     {
      "to": "exile_core:stations",
      "via": "part",
-     "what": "a bark strip makes the crafting mat that turns a log into its crafting stump; two tan a barked hide"
+     "what": "a knapped knife cuts the top of a log into its crafting stump; two bark strips tan a barked hide"
     },
     {
      "to": "tconstruct:tools",
@@ -12824,6 +12840,13 @@
    "gap": "",
    "takes": [
     {
+     "from": "vinery:vineyard",
+     "via": "material",
+     "what": "the cherry is Vinery's (Seed Delight's merged into it)",
+     "known": true,
+     "optional": false
+    },
+    {
      "from": "minecraft:farming",
      "via": "material",
      "what": "rose bushes, cherry leaves, saplings, pumpkin and melon seeds",
@@ -13128,6 +13151,11 @@
     }
    ],
    "feeds": [
+    {
+     "to": "goety:decor",
+     "via": "material",
+     "what": "its cut end stones are Stoneworks' (Goety's merged into them); its End recipes take those"
+    },
     {
      "to": "immersive_weathering:aging",
      "via": "place",
@@ -13562,6 +13590,11 @@
      "to": "exile_tinkers:assembly",
      "via": "part",
      "what": "Tinkers parts: blades, handles, plating and maille"
+    },
+    {
+     "to": "alexsmobs:creatures",
+     "via": "part",
+     "what": "its recipes that asked for a vanilla fishing rod or helmet take the Tinkers build"
     },
     {
      "to": "farmersdelight:kitchen",
@@ -14107,6 +14140,11 @@
     }
    ],
    "feeds": [
+    {
+     "to": "seeddelight:forage",
+     "via": "material",
+     "what": "the cherry is Vinery's (Seed Delight's merged into it)"
+    },
     {
      "to": "vinery:winery",
      "via": "material",
@@ -15502,6 +15540,11 @@
      "to": "kaleidoscope_cookery:wok",
      "via": "material",
      "what": "flour (#c:flours/wheat) and oil from the millstone"
+    },
+    {
+     "to": "twilightdelight:dishes",
+     "via": "material",
+     "what": "wheat dough (#c:foods/dough/wheat)"
     },
     {
      "to": "creategoggles:goggles",
@@ -19174,6 +19217,13 @@
    "gap": "",
    "takes": [
     {
+     "from": "expandeddelight:pantry",
+     "via": "material",
+     "what": "its cheese dishes take the cask's cheese slice (its own cheese merged into it)",
+     "known": true,
+     "optional": true
+    },
+    {
      "from": "minecraft:farming",
      "via": "material",
      "what": "the sniffer's ancient crops, cherry and pitcher",
@@ -19909,6 +19959,11 @@
      "to": "culturaldelights:kitchen",
      "via": "part",
      "what": "the cask's cheese in crackers, chips and wraps (one cheese maker, #1384)"
+    },
+    {
+     "to": "trailandtales_delight:dishes",
+     "via": "material",
+     "what": "its cheese dishes take the cask's cheese slice (its own cheese merged into it)"
     },
     {
      "to": "displaydelight:plates",
@@ -25119,6 +25174,13 @@
    "gap": "",
    "takes": [
     {
+     "from": "create:processing",
+     "via": "material",
+     "what": "wheat dough (#c:foods/dough/wheat)",
+     "known": true,
+     "optional": false
+    },
+    {
      "from": "twilightforest:dimension",
      "via": "place",
      "what": "the forest's plants and creatures",
@@ -26178,6 +26240,13 @@
    "role": "Six wood sets and the crypt, ominous, shade, siltstone and marble palettes, made at the carpentry bench and masonry table like every set.",
    "gap": "",
    "takes": [
+    {
+     "from": "stoneworks:stone_forms",
+     "via": "material",
+     "what": "its cut end stones are Stoneworks' (Goety's merged into them); its End recipes take those",
+     "known": true,
+     "optional": true
+    },
     {
      "from": "goety:places",
      "via": "place",
@@ -32090,31 +32159,31 @@
  "stats": {
   "matrix": {
    "subsystems": 515,
-   "links": 1772,
+   "links": 1777,
    "mods": 261
   },
   "ledger": {
-   "rows": 23816,
+   "rows": 23903,
    "byChange": {
-    "keep": 10981,
+    "keep": 11058,
     "loot": 529,
-    "cut": 5624,
-    "hide": 2331,
+    "cut": 5628,
+    "hide": 2330,
     "hook": 555,
     "merge": 952,
     "retag": 50,
-    "recipe": 1710,
+    "recipe": 1712,
     "config": 86,
-    "gate": 836,
-    "worldgen": 162
+    "gate": 837,
+    "worldgen": 166
    },
    "byActChange": {
     "1": {
-     "keep": 2106,
+     "keep": 2125,
      "hook": 74,
      "merge": 243,
      "hide": 410,
-     "recipe": 396,
+     "recipe": 397,
      "loot": 54,
      "worldgen": 27,
      "retag": 13,
@@ -32125,22 +32194,22 @@
     "2": {
      "loot": 67,
      "merge": 87,
-     "keep": 1176,
+     "keep": 1181,
      "hook": 38,
-     "recipe": 118,
+     "recipe": 119,
      "hide": 38,
-     "worldgen": 16,
+     "worldgen": 19,
      "config": 13,
-     "gate": 45,
+     "gate": 46,
      "retag": 1
     },
     "4": {
      "loot": 140,
      "merge": 98,
      "recipe": 200,
-     "keep": 962,
+     "keep": 966,
      "worldgen": 17,
-     "hook": 26,
+     "hook": 25,
      "cut": 3,
      "hide": 94,
      "gate": 113,
@@ -32149,10 +32218,10 @@
     },
     "5": {
      "loot": 81,
-     "keep": 670,
+     "keep": 657,
      "hide": 156,
      "retag": 3,
-     "recipe": 91,
+     "recipe": 90,
      "config": 13,
      "merge": 47,
      "gate": 85,
@@ -32173,30 +32242,30 @@
      "cut": 4
     },
     "cut": {
-     "cut": 5609
+     "cut": 5613
     },
     "0": {
-     "hide": 1097,
+     "hide": 1096,
      "hook": 74,
-     "keep": 3745,
+     "keep": 3784,
      "merge": 227,
      "loot": 52,
      "config": 24,
-     "recipe": 488,
+     "recipe": 489,
      "cut": 4,
      "gate": 9,
      "retag": 14,
      "worldgen": 28
     },
     "3": {
-     "keep": 1014,
+     "keep": 1036,
      "merge": 64,
      "hook": 47,
-     "recipe": 151,
+     "recipe": 152,
      "gate": 114,
      "hide": 211,
      "loot": 43,
-     "worldgen": 19,
+     "worldgen": 20,
      "config": 10,
      "cut": 1,
      "retag": 10
@@ -32214,16 +32283,16 @@
      "config": 1
     },
     "7": {
-     "keep": 385,
+     "keep": 386,
      "loot": 35,
      "hide": 136,
-     "recipe": 100,
+     "recipe": 99,
      "worldgen": 4,
      "gate": 48,
      "config": 1,
      "cut": 2,
      "merge": 77,
-     "hook": 44,
+     "hook": 45,
      "retag": 4
     },
     "9": {
@@ -32285,11 +32354,11 @@
     },
     "bosses": {
      "5": 111,
-     "0": 115,
+     "0": 117,
      "3": 102,
-     "1": 101,
+     "1": 104,
      "6": 10,
-     "4": 50,
+     "4": 51,
      "2": 69,
      "8": 34,
      "7": 20,
@@ -32340,11 +32409,11 @@
     },
     "decor": {
      "0": 1184,
-     "2": 25,
+     "2": 26,
      "4": 248,
-     "5": 29,
+     "5": 13,
      "1": 857,
-     "3": 44,
+     "3": 60,
      "6": 1,
      "8": 17
     },
@@ -32357,8 +32426,14 @@
      "2": 61,
      "8": 42
     },
+    "explosives": {
+     "1": 7,
+     "2": 4,
+     "3": 1,
+     "4": 1
+    },
     "factory-sim": {
-     "7": 55,
+     "7": 52,
      "4": 18,
      "1": 20,
      "6": 34,
@@ -32370,8 +32445,8 @@
      "2": 1
     },
     "fauna": {
-     "0": 283,
-     "1": 138,
+     "0": 295,
+     "1": 141,
      "5": 30,
      "3": 136,
      "8": 13,
@@ -32397,7 +32472,7 @@
     "food": {
      "1": 377,
      "3": 518,
-     "0": 471,
+     "0": 479,
      "4": 111,
      "8": 65,
      "2": 593,
@@ -32439,7 +32514,7 @@
     "guns": {
      "2": 29,
      "4": 14,
-     "3": 10,
+     "3": 9,
      "5": 4,
      "0": 10,
      "1": 11
@@ -32474,8 +32549,8 @@
     },
     "letsdo": {
      "0": 1514,
-     "1": 399,
-     "4": 10,
+     "1": 400,
+     "4": 9,
      "3": 66,
      "2": 131,
      "8": 2,
@@ -32505,19 +32580,19 @@
      "8": 35,
      "1": 137,
      "5": 43,
-     "2": 51,
+     "2": 52,
      "4": 42,
      "6": 4
     },
     "nature": {
-     "0": 453,
-     "4": 54,
-     "1": 105,
+     "0": 470,
+     "4": 55,
+     "1": 110,
      "8": 215,
-     "2": 47,
-     "3": 31,
-     "7": 226,
-     "5": 13,
+     "2": 50,
+     "3": 37,
+     "7": 230,
+     "5": 15,
      "6": 2,
      "10": 21,
      "9": 47
@@ -32545,7 +32620,7 @@
     "storage": {
      "7": 106,
      "1": 30,
-     "0": 13,
+     "0": 12,
      "8": 44,
      "9": 26,
      "3": 30,
@@ -32578,13 +32653,14 @@
      "5": 22
     },
     "vehicles": {
-     "0": 42,
-     "3": 89,
-     "4": 73,
+     "0": 43,
+     "3": 91,
+     "4": 74,
      "5": 34,
      "8": 17,
      "1": 26,
      "7": 6,
+     "2": 1,
      "9": 4
     },
     "vitae": {
@@ -32600,7 +32676,7 @@
     "warfare": {
      "9": 70,
      "4": 32,
-     "1": 3,
+     "1": 4,
      "3": 13,
      "5": 9,
      "7": 8,

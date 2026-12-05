@@ -174,7 +174,7 @@
     "act": 4
   },
   "dustydecorations:fall_garland": {
-    "category": "decor",
+    "category": "banner",
     "value": 1,
     "room": "any",
     "act": 1
@@ -408,7 +408,7 @@
     "act": 0
   },
   "dustydecorations:posters": {
-    "category": "decor",
+    "category": "picture",
     "value": 1,
     "room": "any",
     "act": 0
@@ -438,7 +438,7 @@
     "act": 1
   },
   "dustydecorations:sailor_flag": {
-    "category": "decor",
+    "category": "banner",
     "value": 1,
     "room": "any",
     "act": 0
@@ -588,7 +588,7 @@
     "act": 0
   },
   "dustydecorations:winter_garland": {
-    "category": "decor",
+    "category": "banner",
     "value": 1,
     "room": "any",
     "act": 1

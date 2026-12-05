@@ -1,0 +1,15 @@
+{
+  "entity": "tide:soulscale",
+  "kind": "critter",
+  "act": 4,
+  "level": 20,
+  "habitat": [
+    "minecraft:the_nether"
+  ],
+  "drops": "tide:entities/soulscale",
+  "resistances": [
+    "fire"
+  ],
+  "lore": "exile_bestiary.account.tide.soulscale",
+  "behaviour": "exile_core.bestiary.tide.soulscale.behaviour"
+}

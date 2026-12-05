@@ -5,6 +5,7 @@
     "kind": "flag",
     "flag": "killed/goety"
   },
+  "slim": false,
   "room": "bedroom",
   "dialogue": {
     "greet": [

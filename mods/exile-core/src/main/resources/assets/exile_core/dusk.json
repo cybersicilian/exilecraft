@@ -1,0 +1,13 @@
+{
+  "skip": [
+    "complicated_bees:textures/gui/patchouli/",
+    "coroutil:textures/gui/book512",
+    "exile_core:textures/gui/sprites/ledger/"
+  ],
+  "force": [
+    "quark:textures/misc/matrix_enchanting.png"
+  ],
+  "dark": [
+    "exile_core:textures/gui/container/inventory.png"
+  ]
+}

@@ -1,16 +1,19 @@
 package com.li64.tide.compat;
 
 import com.li64.tide.Tide;
+import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.function.BiFunction;
 import java.util.function.BiPredicate;
 import java.util.function.Consumer;
 import java.util.function.Function;
@@ -39,6 +42,8 @@ import java.util.function.ToIntFunction;
  *   {@link UnattendedCatch#roll} at once, for a line fished with no hook (a rod left in a holder).</li>
  *   <li>{@code "depth_band"} (FORK.md, change 12): a {@code ToIntFunction<Player>}, the band of a depth hazard where the
  *   player stands (the pack's Deep), 0 for none; the depth meter shows the highest beside its depth.</li>
+ *   <li>{@code "season"} (FORK.md, change 13): a {@code BiFunction<Level, BlockPos, String>}, the season at a place
+ *   ({@code spring}, {@code summer}, {@code autumn} or {@code winter}), or null for the seasons mod's own.</li>
  * </ul>
  * Only JDK and Minecraft types cross the boundary, so neither mod compiles against the other.
  */
@@ -51,6 +56,7 @@ public final class CatchGates {
     public static final String TARGET_WEIGHT = "target_weight";
     public static final String CATCH_ROLLER = "catch_roller";
     public static final String DEPTH_BAND = "depth_band";
+    public static final String SEASON = "season";
     /** Tide's hook in flight: it falls this much a tick and keeps {@link #DRAG} of its speed ({@code TideFishingHook.tick}). */
     private static final double GRAVITY = 0.03, DRAG = 0.92;
 
@@ -59,6 +65,7 @@ public final class CatchGates {
     private static final List<ToIntFunction<Player>> LUCK = new CopyOnWriteArrayList<>();
     private static final List<ToIntFunction<Player>> LURE = new CopyOnWriteArrayList<>();
     private static final List<ToIntFunction<Player>> DEPTH = new CopyOnWriteArrayList<>();
+    private static final List<BiFunction<Level, BlockPos, String>> SEASONS = new CopyOnWriteArrayList<>();
     private static final List<Function<Player, Vec3>> AIM = new CopyOnWriteArrayList<>();
     private static final List<ToDoubleBiFunction<Player, Item>> TARGET = new CopyOnWriteArrayList<>();
     /** The angler of a catch picked with no hook ({@link UnattendedCatch}), so their gates still apply. */
@@ -75,6 +82,10 @@ public final class CatchGates {
         }
         if (method.equals(DEPTH_BAND) && gate instanceof ToIntFunction<?> band) {
             DEPTH.add((ToIntFunction<Player>) band);
+            return;
+        }
+        if (method.equals(SEASON) && gate instanceof BiFunction<?, ?, ?> season) {
+            SEASONS.add((BiFunction<Level, BlockPos, String>) season);
             return;
         }
         if (method.equals(CAST_AIM) && gate instanceof Function<?, ?> aim) {
@@ -123,6 +134,15 @@ public final class CatchGates {
         int band = 0;
         for (ToIntFunction<Player> b : DEPTH) band = Math.max(band, b.applyAsInt(player));
         return band;
+    }
+
+    /** The season at a place (FORK.md, change 13), or null to ask the seasons mod. */
+    public static @Nullable String season(Level level, BlockPos pos) {
+        for (BiFunction<Level, BlockPos, String> s : SEASONS) {
+            String season = s.apply(level, pos);
+            if (season != null) return season;
+        }
+        return null;
     }
 
     /** Runs {@code pick} with {@code angler} as the angler of a hookless catch (FORK.md, change 10). */

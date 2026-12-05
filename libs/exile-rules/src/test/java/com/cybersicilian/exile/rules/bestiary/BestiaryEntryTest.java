@@ -44,11 +44,20 @@ class BestiaryEntryTest {
     }
 
     @Test
+    void aCritterFillsLikeACreature() {
+        BestiaryEntry e = BestiaryEntry.parse("{\"entity\": \"tide:carp\", \"kind\": \"critter\", \"habitat\": [\"#minecraft:is_river\"]}");
+        assertEquals(Kind.CRITTER, e.kind());
+        assertEquals(List.of(), e.problems());
+        assertEquals(BestiaryEntry.defaultStages(Kind.CREATURE), BestiaryEntry.defaultStages(Kind.CRITTER));
+    }
+
+    @Test
     void stagesFillWithStudies() {
         BestiaryEntry e = BestiaryEntry.parse(RING);
         assertEquals(EnumSet.noneOf(Field.class), e.revealed(0, 0, false));
         assertEquals(EnumSet.of(Field.NAME, Field.SKETCH), e.revealed(1, 0, false));
-        assertEquals(EnumSet.of(Field.NAME, Field.SKETCH, Field.HABITAT, Field.TAXON, Field.LEVEL, Field.HEALTH, Field.DROPS),
+        assertEquals(EnumSet.of(Field.NAME, Field.SKETCH, Field.HABITAT, Field.TAXON, Field.SIZE, Field.LEVEL, Field.HEALTH,
+                        Field.POSES, Field.TRAITS, Field.DROPS),
                 e.revealed(3, 0, false));
         assertEquals(EnumSet.allOf(Field.class), e.revealed(8, 0, false));
         assertEquals(4, e.stageReached(5, 0, false));
@@ -73,10 +82,12 @@ class BestiaryEntryTest {
         assertEquals(Kind.MONSTER, e.kind());
         assertEquals(10, e.level());
         assertEquals(List.of("minecraft:overworld"), e.habitat());
-        // Default monster stages at 1, 5, 10, 20, 30, trimmed to what the entry carries: no drops stage, no
-        // weaknesses stage, so the lore comes at 30 as the fourth stage.
-        assertEquals(List.of(1, 5, 30), e.stages().stream().map(BestiaryEntry.Stage::at).toList());
-        assertEquals(EnumSet.of(Field.LORE), e.stages().get(2).reveals());
+        // Default monster stages at 1, 5, 10, 20, 30, trimmed to what the entry carries: no drops, so ten studies show
+        // the further sketches and the traits only; no weaknesses or habits, so twenty show its prey and hunters only.
+        assertEquals(List.of(1, 5, 10, 20, 30), e.stages().stream().map(BestiaryEntry.Stage::at).toList());
+        assertEquals(EnumSet.of(Field.POSES, Field.TRAITS), e.stages().get(2).reveals());
+        assertEquals(EnumSet.of(Field.ECOLOGY), e.stages().get(3).reveals());
+        assertEquals(EnumSet.of(Field.LORE), e.stages().get(4).reveals());
         assertEquals(List.of(), e.problems());
         assertEquals(List.of(1, 2, 3, 5, 8), BestiaryEntry.defaultStages(Kind.BOSS).stream().map(BestiaryEntry.Stage::at).toList());
     }

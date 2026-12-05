@@ -9,35 +9,11 @@ Biome feature lists keep vanilla's steps and relative order, and our own feature
 biomes add no feature-order cycle (#199). Textures come from tools/textures (build_families.py).
 """
 import json
-import pathlib
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent / "src/main/resources"
-NS = "exile_wilderness"
+from biomegen import (AIR, MONSTERS, NS, ROOT, STONE_BLOBS, block_state, feature, i, merge_lang, merge_tag, mob,
+                      simple, spawns_modifier, surface, w, write_biome)
+
 SETS = [("chalk", "chalk"), ("polished_chalk", "polished_chalk"), ("chalk_bricks", "chalk_brick")]
-
-
-def w(path, obj):
-    p = ROOT / path
-    p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps(obj, indent=2) + "\n")
-
-
-def merge_tag(kind, path, values):
-    ns, name = path.split(":")
-    p = ROOT / f"data/{ns}/tags/{kind}/{name}.json"
-    old = json.loads(p.read_text())["values"] if p.exists() else []
-    w(f"data/{ns}/tags/{kind}/{name}.json", {"replace": False, "values": old + [v for v in values if v not in old]})
-
-
-def merge_lang(entries):
-    p = ROOT / f"assets/{NS}/lang/en_us.json"
-    lang = json.loads(p.read_text()) if p.exists() else {}
-    lang.update(entries)
-    w(f"assets/{NS}/lang/en_us.json", lang)
-
-
-def i(name):
-    return f"{NS}:{name}"
 
 
 def b(name):
@@ -155,7 +131,9 @@ def title(name):
 for base, prefix in SETS:
     tex = b(base)
     model(base, {"parent": "minecraft:block/cube_all", "textures": {"all": tex}})
-    states(base, {"variants": {"": {"model": b(base)}}})
+    # The texture family owns polished chalk's Athena connected-texture blockstate.
+    if base != "polished_chalk":
+        states(base, {"variants": {"": {"model": b(base)}}})
     item_model(base, {"parent": b(base)})
     drop_self(base)
     LANG[f"block.{NS}.{base}"] = title(base)
@@ -301,30 +279,6 @@ shaped("wattle_fence_gate", ["#W#", "#W#"], {"W": {"item": i("withy")}, "#": {"i
        i("wattle_fence_gate"), 1)
 
 # ---- Worldgen features ---------------------------------------------------------------------------------------
-def feature(name, configured, placement):
-    w(f"data/{NS}/worldgen/configured_feature/{name}.json", configured)
-    w(f"data/{NS}/worldgen/placed_feature/{name}.json", {"feature": i(name), "placement": placement})
-
-
-def surface(*extra):
-    return list(extra) + [{"type": "minecraft:in_square"},
-                          {"type": "minecraft:heightmap", "heightmap": "WORLD_SURFACE_WG"},
-                          {"type": "minecraft:biome"}]
-
-
-def simple(state, predicate):
-    return {"feature": {"type": "minecraft:simple_block", "config": {"to_place": state}},
-            "placement": [{"type": "minecraft:block_predicate_filter", "predicate": predicate}]}
-
-
-def block_state(name, props=None):
-    s = {"Name": name}
-    if props:
-        s["Properties"] = props
-    return {"type": "minecraft:simple_state_provider", "state": s}
-
-
-AIR = {"type": "minecraft:matching_blocks", "blocks": "minecraft:air"}
 NEAR_WATER = {"type": "minecraft:any_of", "predicates": [
     {"type": "minecraft:matching_fluids", "offset": o, "fluids": ["minecraft:water", "minecraft:flowing_water"]}
     for o in ([1, -1, 0], [-1, -1, 0], [0, -1, 1], [0, -1, -1])]}
@@ -392,44 +346,25 @@ feature("coppice_bluebells", {"type": "minecraft:random_patch", "config": {"trie
         "feature": simple(block_state("minecraft:cornflower"), AIR)}},
     surface({"type": "minecraft:count", "count": 2}))
 
+# The Grove of Einhar (docs/grove-of-einhar.md): the order's old coppice round the Foundry, its stools thick in the cants.
+feature("grove_stools", {"type": "minecraft:random_patch", "config": {"tries": 32, "xz_spread": 7, "y_spread": 1,
+        "feature": simple({"type": "minecraft:randomized_int_state_provider", "property": "age",
+                  "values": {"type": "minecraft:uniform", "min_inclusive": 1, "max_inclusive": 3},
+                  "source": block_state(i("coppice_stool"), {"age": "1"})},
+                 {"type": "minecraft:all_of", "predicates": [AIR, {"type": "minecraft:matching_blocks",
+                  "offset": [0, -1, 0], "blocks": ["minecraft:grass_block", "minecraft:dirt", "minecraft:podzol"]}]})}},
+    surface({"type": "minecraft:count", "count": 5}))
+
+
 # ---- Biomes --------------------------------------------------------------------------------------------------
-STONE_BLOBS = ["minecraft:ore_dirt", "minecraft:ore_gravel", "minecraft:ore_granite_upper", "minecraft:ore_granite_lower",
-               "minecraft:ore_diorite_upper", "minecraft:ore_diorite_lower", "minecraft:ore_andesite_upper",
-               "minecraft:ore_andesite_lower", "minecraft:ore_tuff"]
-MONSTERS = [{"type": "minecraft:spider", "maxCount": 4, "minCount": 4, "weight": 100},
-            {"type": "minecraft:zombie", "maxCount": 4, "minCount": 4, "weight": 95},
-            {"type": "minecraft:zombie_villager", "maxCount": 1, "minCount": 1, "weight": 5},
-            {"type": "minecraft:skeleton", "maxCount": 4, "minCount": 4, "weight": 100},
-            {"type": "minecraft:creeper", "maxCount": 4, "minCount": 4, "weight": 100},
-            {"type": "minecraft:slime", "maxCount": 4, "minCount": 4, "weight": 100},
-            {"type": "minecraft:enderman", "maxCount": 4, "minCount": 1, "weight": 10},
-            {"type": "minecraft:witch", "maxCount": 1, "minCount": 1, "weight": 5}]
-
-
-def mob(t, weight, lo, hi):
-    return {"type": t, "maxCount": hi, "minCount": lo, "weight": weight}
-
-
 def biome(name, temperature, downfall, effects, lakes, ores_extra, vegetation, creatures, water=None):
-    w(f"data/{NS}/worldgen/biome/{name}.json", {
-        "has_precipitation": True, "temperature": temperature, "downfall": downfall,
-        "effects": {"fog_color": 12638463, "sky_color": effects.pop("sky", 7907327),
-                    "water_color": effects.pop("water", 4159204), "water_fog_color": effects.pop("water_fog", 329011),
-                    **effects,
-                    "mood_sound": {"block_search_extent": 8, "offset": 2.0, "sound": "minecraft:ambient.cave",
-                                   "tick_delay": 6000}},
-        "carvers": {"air": ["minecraft:cave", "minecraft:cave_extra_underground", "minecraft:canyon"]},
-        # Vanilla's steps and order; ores come from exile-ores' biome modifiers; ours go last in a step.
-        "features": [
-            [], ["minecraft:lake_lava_underground", "minecraft:lake_lava_surface"] + lakes,
-            ["minecraft:amethyst_geode"], ["minecraft:monster_room", "minecraft:monster_room_deep"], [], [],
-            STONE_BLOBS + ["minecraft:disk_sand", "minecraft:disk_clay", "minecraft:disk_gravel"] + ores_extra,
-            [], ["minecraft:spring_water", "minecraft:spring_lava"],
-            ["minecraft:glow_lichen"] + vegetation, ["minecraft:freeze_top_layer"]],
-        "spawn_costs": {},
-        "spawners": {"ambient": [mob("minecraft:bat", 10, 8, 8)], "axolotls": [], "misc": [],
-                     "underground_water_creature": [mob("minecraft:glow_squid", 10, 4, 6)],
-                     "water_ambient": water or [], "water_creature": [], "creature": creatures, "monster": MONSTERS}})
+    # Vanilla's steps and order; ores come from exile-ores' biome modifiers; ours go last in a step.
+    write_biome(name, temperature, downfall, effects, [
+        [], ["minecraft:lake_lava_underground", "minecraft:lake_lava_surface"] + lakes,
+        ["minecraft:amethyst_geode"], ["minecraft:monster_room", "minecraft:monster_room_deep"], [], [],
+        STONE_BLOBS + ["minecraft:disk_sand", "minecraft:disk_clay", "minecraft:disk_gravel"] + ores_extra,
+        [], ["minecraft:spring_water", "minecraft:spring_lava"],
+        ["minecraft:glow_lichen"] + vegetation, ["minecraft:freeze_top_layer"]], creatures, water)
 
 
 biome("sedgemere", 0.7, 0.9,
@@ -455,6 +390,20 @@ biome("hazel_coppice", 0.65, 0.8, {"grass_color": 0x79A951, "foliage_color": 0x6
       [mob("minecraft:sheep", 8, 2, 4), mob("minecraft:pig", 6, 2, 4), mob("minecraft:chicken", 6, 2, 4),
        mob("minecraft:fox", 6, 2, 3), mob("minecraft:rabbit", 4, 2, 3)])
 
+# The Grove of Einhar: laid by its privileged place round the Foundry (geography/privileged.json), nowhere else.
+# A shade deeper than the Hazel Coppice; oak standards over the stools (Dynamic Trees: oak, chestnut, birch, apple oak).
+biome("grove_of_einhar", 0.65, 0.8, {"grass_color": 0x5E9E46, "foliage_color": 0x4F8F36},
+      [], [],
+      ["minecraft:forest_flowers", "minecraft:flower_default", "minecraft:patch_grass_forest",
+       "minecraft:brown_mushroom_normal", "minecraft:red_mushroom_normal",
+       i("coppice_oaks"), i("grove_stools"), i("coppice_bluebells")],
+      [mob("minecraft:sheep", 8, 2, 4), mob("minecraft:pig", 6, 2, 4), mob("minecraft:chicken", 4, 2, 4),
+       mob("minecraft:fox", 4, 2, 3), mob("minecraft:rabbit", 6, 2, 3)])
+merge_tag("worldgen/biome", "minecraft:is_overworld", [i("grove_of_einhar")])
+merge_tag("worldgen/biome", "minecraft:is_forest", [i("grove_of_einhar")])
+merge_tag("worldgen/biome", "exile_wilderness:palette_only", [i("grove_of_einhar")])
+merge_tag("worldgen/biome", "exile_wilderness:own_slot", [i("grove_of_einhar")])
+
 BIOMES = [i("sedgemere"), i("chalk_downs"), i("hazel_coppice")]
 for t in ("is_overworld", "stronghold_biased_to", "has_structure/mineshaft"):
     merge_tag("worldgen/biome", f"minecraft:{t}", BIOMES)
@@ -471,13 +420,13 @@ SPAWNS = {
     "chalk_downs_alexsmobs": ("alexsmobs", i("chalk_downs"), [mob("alexsmobs:crow", 6, 2, 4)]),
     "hazel_coppice_naturalist": ("naturalist", i("hazel_coppice"), [mob("naturalist:deer", 6, 1, 3),
                                                                      mob("naturalist:hedgehog", 4, 1, 2)]),
+    "grove_of_einhar_naturalist": ("naturalist", i("grove_of_einhar"), [mob("naturalist:deer", 8, 1, 3),
+                                                                         mob("naturalist:hedgehog", 4, 1, 2)]),
 }
 for name, (modid, biome_id, spawners) in SPAWNS.items():
-    w(f"data/{NS}/neoforge/biome_modifier/{name}.json", {
-        "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": modid}],
-        "type": "neoforge:add_spawns", "biomes": biome_id, "spawners": spawners})
+    spawns_modifier(name, modid, biome_id, spawners)
 
 LANG.update({f"biome.{NS}.sedgemere": "Sedgemere", f"biome.{NS}.chalk_downs": "Chalk Downs",
-             f"biome.{NS}.hazel_coppice": "Hazel Coppice"})
+             f"biome.{NS}.hazel_coppice": "Hazel Coppice", f"biome.{NS}.grove_of_einhar": "Grove of Einhar"})
 merge_lang(LANG)
 print("ok")

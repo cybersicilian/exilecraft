@@ -1,0 +1,12 @@
+{
+  "entity": "tide:bedrock_bug",
+  "kind": "critter",
+  "act": 7,
+  "level": 35,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "drops": "tide:entities/bedrock_bug",
+  "lore": "exile_bestiary.account.tide.bedrock_bug",
+  "behaviour": "exile_core.bestiary.tide.bedrock_bug.behaviour"
+}

@@ -80,7 +80,7 @@ public final class Prefabs {
     public static final List<Set> SETS = List.of(
             Set.full("divine", ResourceLocation.fromNamespaceAndPath("immersive_armors", "divine")),
             Set.full("fur", null),
-            Set.worn("bloomwrap", "hexalia", slots("hat", "robes", "leggings", "boots")),
+            Set.worn("bloomwrap", "hexalia", prefixed("bloomwrap", slots("hat", "robes", "leggings", "boots"))),
             Set.worn("silkweave", "hexalia", prefixed("silkweave", HOOD)),
             Set.worn("moonweave", "hexalia", prefixed("moonweave", HOOD)),
             Set.worn("bogshade", "hexalia", Map.of(ArmorItem.Type.BOOTS, "bogshade_boots")),

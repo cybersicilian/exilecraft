@@ -15,7 +15,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 /**
  * Client side of the inventory: its screen, and the inventory key opening it in place of vanilla's (the server opens
  * the menu and sends the screen back). Creative keeps its own screen. It counts as the inventory for what sits on the
- * inventory ({@link InventoryViews}: the Ledger's ribbon, the nearby-storage sheet, which pins past the vanity strip).
+ * inventory ({@link InventoryViews}: the name plate, the nearby-storage sheet, which pins past the vanity strip).
  */
 public final class InventoryClient {
     private InventoryClient() {}
@@ -23,7 +23,8 @@ public final class InventoryClient {
     public static void init(IEventBus modBus) {
         modBus.addListener((RegisterMenuScreensEvent e) -> e.register(ExileInventory.MENU.get(), ExileInventoryScreen::new));
         // the vanity strip right of the panel; the eyes stand in the column's gutter
-        InventoryViews.register(s -> s instanceof ExileInventoryScreen, VanityLayout.STRIP_WIDTH, 1, 0);
+        InventoryViews.register(s -> s instanceof ExileInventoryScreen, VanityLayout.STRIP_WIDTH, 1, 0,
+                s -> ((ExileInventoryScreen) s).left());
         NeoForge.EVENT_BUS.addListener((ScreenEvent.Opening e) -> {
             if (e.getNewScreen() instanceof InventoryScreen && openInstead()) e.setCanceled(true);
         });

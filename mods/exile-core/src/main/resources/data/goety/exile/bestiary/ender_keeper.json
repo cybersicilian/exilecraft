@@ -1,0 +1,12 @@
+{
+  "entity": "goety:ender_keeper",
+  "kind": "boss",
+  "act": 8,
+  "level": 60,
+  "habitat": [
+    "goety:final_terminal"
+  ],
+  "drops": "goety:entities/ender_keeper",
+  "lore": "exile_bestiary.account.goety.ender_keeper",
+  "behaviour": "exile_core.bestiary.goety.ender_keeper.behaviour"
+}

@@ -4,11 +4,13 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.cybersicilian.exile_commons.town.Migration;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
+import java.util.Set;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
 
@@ -93,6 +95,24 @@ class RoadsTest {
         assertEquals(roomy.id(), out.get(0).to);
         assertEquals(2, out.get(0).people, "three would go, but only two beds wait");
         assertTrue(last.containsKey(sad.id()));
+    }
+
+    /** #1720: a linked town with a bed, the best liked; with none, a rival's in road range; else nowhere. */
+    @Test
+    void whoWalksOutGoesToALinkedTownThenARivals() {
+        Migration.Place from = new Migration.Place(UUID.randomUUID(), 0, 0, 40, 0);
+        Migration.Place full = new Migration.Place(UUID.randomUUID(), 50, 0, 90, 0);
+        Migration.Place linked = new Migration.Place(UUID.randomUUID(), 900, 0, 50, 1);
+        Migration.Place dear = new Migration.Place(UUID.randomUUID(), 800, 0, 45, 1);
+        Migration.Place rival = new Migration.Place(UUID.randomUUID(), 300, 0, 60, 2);
+        Migration.Place neutral = new Migration.Place(UUID.randomUUID(), 200, 0, 95, 2);
+        Migration.Ties ties = (a, b) -> b.equals(dear.id()) ? 20 : b.equals(rival.id()) ? -10 : 0;
+        List<Migration.Place> all = List.of(full, linked, dear, rival, neutral);
+        Set<UUID> links = Set.of(full.id(), linked.id(), dear.id());
+        assertEquals(dear, RoadPlanner.walkOutTo(from, all, links, ties).orElseThrow(), "the one that stood by theirs");
+        assertEquals(linked, RoadPlanner.walkOutTo(from, all, links, (a, b) -> 0).orElseThrow());
+        assertEquals(rival, RoadPlanner.walkOutTo(from, all, Set.of(full.id()), ties).orElseThrow(), "no linked bed: a rival's");
+        assertTrue(RoadPlanner.walkOutTo(from, List.of(full, neutral), Set.of(full.id()), ties).isEmpty());
     }
 
     @Test

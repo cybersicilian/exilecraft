@@ -1,0 +1,11 @@
+{
+  "entity": "goety:poison_anemone",
+  "kind": "creature",
+  "act": 5,
+  "level": 25,
+  "habitat": [
+    "#minecraft:is_ocean"
+  ],
+  "lore": "exile_bestiary.account.goety.poison_anemone",
+  "behaviour": "exile_core.bestiary.goety.poison_anemone.behaviour"
+}

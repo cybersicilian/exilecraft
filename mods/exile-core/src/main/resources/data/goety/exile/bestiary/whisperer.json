@@ -1,0 +1,15 @@
+{
+  "entity": "goety:whisperer",
+  "kind": "creature",
+  "act": 6,
+  "level": 30,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "drops": "goety:entities/whisperer",
+  "weaknesses": [
+    "fire"
+  ],
+  "lore": "exile_bestiary.account.goety.whisperer",
+  "behaviour": "exile_core.bestiary.goety.whisperer.behaviour"
+}

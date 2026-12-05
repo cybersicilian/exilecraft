@@ -1,0 +1,18 @@
+{
+  "entity": "legendary_monsters:flame_drifter",
+  "kind": "monster",
+  "act": 8,
+  "level": 65,
+  "habitat": [
+    "legendary_monsters:space_station"
+  ],
+  "drops": "legendary_monsters:entities/flame_drifter",
+  "weaknesses": [
+    "cold"
+  ],
+  "resistances": [
+    "fire"
+  ],
+  "lore": "exile_bestiary.account.legendary_monsters.flame_drifter",
+  "behaviour": "exile_core.bestiary.legendary_monsters.flame_drifter.behaviour"
+}

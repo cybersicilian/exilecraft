@@ -13,14 +13,17 @@ import com.cybersicilian.exile_core.fishing.FlyCasting;
 import com.cybersicilian.exile_core.fishing.LegendSeeker;
 import com.cybersicilian.exile_core.fishing.NightLines;
 import com.cybersicilian.exile_core.fishing.Tackle;
+import com.cybersicilian.exile_core.sky.LocalSeasons;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.BiFunction;
 import java.util.function.BiPredicate;
 import java.util.function.Function;
 import java.util.function.ToDoubleBiFunction;
 import java.util.function.ToIntFunction;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -31,6 +34,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.InterModComms;
@@ -132,6 +136,10 @@ public final class Fishing {
         // The Deep's band on the depth meter's reading (#1299, FORK.md change 12): the sounding road.
         ToIntFunction<Player> deep = p -> p instanceof ServerPlayer sp ? AreaExposure.depthBand(sp) : 0;
         InterModComms.sendTo(TIDE, "depth_band", () -> deep);
+        // The season where the line is (docs/sky.md § Seasons, FORK.md change 13); null off the globe: Tide's own.
+        BiFunction<Level, BlockPos, String> season = (level, at) ->
+                LocalSeasons.local(level) ? LocalSeasons.at(level, at).season().id() : null;
+        InterModComms.sendTo(TIDE, "season", () -> season);
         ExileCore.LOGGER.info("Exile Core: Fishing gates sent to Tide");
     }
 }

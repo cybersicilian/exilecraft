@@ -1,0 +1,12 @@
+{
+  "entity": "tide:anchovy",
+  "kind": "critter",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#minecraft:is_ocean"
+  ],
+  "drops": "tide:entities/anchovy",
+  "lore": "exile_bestiary.account.tide.anchovy",
+  "behaviour": "exile_core.bestiary.tide.anchovy.behaviour"
+}

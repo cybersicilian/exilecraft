@@ -1,7 +1,8 @@
 {
   "skill": "construction",
   "area": "make",
-  "trained_by": "Building and furnishing rooms (first placement of each piece), repairing breaches in buildings, carrying a block whole 8 blocks or more",
+  "importance": 1,
+  "trained_by": "building and furnishing rooms, repairing breaches, and carrying blocks whole",
   "stations": "Carpentry, masonry",
   "root": {
     "name": "Construction",
@@ -10,13 +11,23 @@
   "bonuses": [
     {
       "stat": "construction.furniture_value",
-      "at99": 0.2,
-      "text": "furniture value"
+      "at99": 0.25,
+      "text": "furniture value",
+      "kind": "custom"
     },
     {
       "stat": "construction.material",
       "at99": 0.3,
-      "text": "less material per piece"
+      "text": "less material per piece",
+      "kind": "custom"
+    },
+    {
+      "stat": "construction.reach",
+      "at99": 2,
+      "text": "blocks more reach",
+      "kind": "attribute",
+      "attribute": "minecraft:player.block_interaction_range",
+      "op": "add"
     }
   ],
   "unlocks": [
@@ -26,7 +37,7 @@
     },
     {
       "level": 20,
-      "text": "ring 4; lift a full chest or a skill station"
+      "text": "ring 4 of the station grid; lift a full chest or a skill station"
     },
     {
       "level": 30,
@@ -38,11 +49,11 @@
     },
     {
       "level": 45,
-      "text": "ring 5"
+      "text": "ring 5 of the station grid"
     },
     {
       "level": 70,
-      "text": "ring 6"
+      "text": "ring 6 of the station grid"
     },
     {
       "level": 99,
@@ -57,29 +68,41 @@
         {
           "id": "joinery",
           "name": "Joinery",
-          "text": "furniture without nails, which can be lifted and moved whole; your own crafting grid grows to 2x2",
-          "level": 15,
+          "text": "furniture without nails, which can be lifted and moved whole; opens your own crafting grid, 2x2",
+          "level": 5,
           "grants": {
-            "hand_grid.ring": 1
+            "hand_grid.ring": 2
           }
+        },
+        {
+          "id": "creaky_boards",
+          "name": "Creaky Boards",
+          "text": "boards you lay creak under any foot but yours, so you hear who walks your floors",
+          "level": 10
+        },
+        {
+          "id": "built_ins",
+          "name": "Built-ins",
+          "text": "a cupboard or shelf you build into a wall holds things like a chest and counts as furniture",
+          "level": 15
         },
         {
           "id": "mouldings",
           "name": "Mouldings",
           "text": "carve profiles into wood for new block shapes",
-          "level": 30
+          "level": 25
         },
         {
           "id": "heirloom",
           "name": "Heirloom",
           "text": "one piece per room counts double",
-          "level": 50
+          "level": 40
         },
         {
           "id": "fine_work",
           "name": "Fine Work",
           "text": "furniture keeps its value when moved; your own crafting grid grows to 3x3",
-          "level": 70,
+          "level": 65,
           "grants": {
             "hand_grid.ring": 1
           }
@@ -97,6 +120,18 @@
       "name": "Mason",
       "nodes": [
         {
+          "id": "rubble_fill",
+          "name": "Rubble Fill",
+          "text": "a wall with a core of rubble and gravel stands as well as solid stone",
+          "level": 5
+        },
+        {
+          "id": "good_draw",
+          "name": "Good Draw",
+          "text": "a fireplace you build carries its smoke up and out, so it never fills the room",
+          "level": 10
+        },
+        {
           "id": "dry_stone",
           "name": "Dry Stone",
           "text": "mortarless walls that drain and never crack",
@@ -106,19 +141,19 @@
           "id": "arches",
           "name": "Arches",
           "text": "arches and vaults that span gaps without supports",
-          "level": 30
+          "level": 25
         },
         {
           "id": "murder_holes",
           "name": "Murder Holes",
           "text": "defensive features that raiders have to deal with",
-          "level": 50
+          "level": 40
         },
         {
           "id": "breach_mender",
           "name": "Breach Mender",
           "text": "repairs in your town are free",
-          "level": 70
+          "level": 65
         },
         {
           "id": "bastion",
@@ -133,6 +168,18 @@
       "name": "Glazier",
       "nodes": [
         {
+          "id": "cullet",
+          "name": "Cullet",
+          "text": "broken glass you sweep up melts back into glass",
+          "level": 5
+        },
+        {
+          "id": "one_way_pane",
+          "name": "One-Way Pane",
+          "text": "a pane you silver lets you see out while nobody sees in",
+          "level": 10
+        },
+        {
           "id": "leaded_lights",
           "name": "Leaded Lights",
           "text": "glazed windows count as windows for room light",
@@ -142,19 +189,19 @@
           "id": "stained_glass",
           "name": "Stained Glass",
           "text": "glass in a decor style of its own",
-          "level": 30
+          "level": 25
         },
         {
           "id": "skylights",
           "name": "Skylights",
           "text": "rooms lit by day need no lamps",
-          "level": 50
+          "level": 40
         },
         {
           "id": "lamplighter",
           "name": "Lamplighter",
           "text": "lamps on a wire timer that light themselves at dusk",
-          "level": 70
+          "level": 65
         },
         {
           "id": "grand_hall",

@@ -1,0 +1,18 @@
+{
+  "entity": "aether:sentry",
+  "kind": "monster",
+  "act": 5,
+  "level": 36,
+  "habitat": [
+    "aether:bronze_dungeon"
+  ],
+  "drops": "aether:entities/sentry",
+  "weaknesses": [
+    "blunt"
+  ],
+  "resistances": [
+    "blades"
+  ],
+  "lore": "exile_bestiary.account.aether.sentry",
+  "behaviour": "exile_core.bestiary.aether.sentry.behaviour"
+}

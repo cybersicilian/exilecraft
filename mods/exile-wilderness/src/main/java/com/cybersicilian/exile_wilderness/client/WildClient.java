@@ -14,6 +14,7 @@ import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.neoforge.client.gui.map.RegisterMapDecorationRenderersEvent;
 import net.neoforged.neoforge.common.NeoForge;
@@ -55,15 +56,31 @@ public final class WildClient {
         MapLabels.register(event);
     }
 
+    /** Running water's foam, spray, bubbles and drifting leaves and twigs. */
+    @SubscribeEvent
+    static void particles(RegisterParticleProvidersEvent event) {
+        com.cybersicilian.exile_wilderness.client.stream.StreamParticles.register(event);
+    }
+
     /** The Foxfire Hollows' glowworm. */
     @SubscribeEvent
     static void renderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(com.cybersicilian.exile_wilderness.entity.WildEntities.GLOWWORM.get(), GlowwormRenderer::new);
+        com.cybersicilian.exile_wilderness.entity.WildEntities.BIRDS.forEach((kind, type) ->
+                event.registerEntityRenderer(type.get(), ctx -> new WildBirdRenderer(ctx, kind)));
+        com.cybersicilian.exile_wilderness.entity.WildEntities.INSECTS.forEach((kind, type) ->
+                event.registerEntityRenderer(type.get(), ctx -> new WildInsectRenderer(ctx, kind)));
+        com.cybersicilian.exile_wilderness.entity.WildEntities.SALAMANDERS.forEach((kind, type) ->
+                event.registerEntityRenderer(type.get(), ctx -> new SalamanderRenderer(ctx, kind)));
+        event.registerEntityRenderer(com.cybersicilian.exile_wilderness.entity.WildEntities.TREE_FROG.get(), TreeFrogRenderer::new);
     }
 
     @SubscribeEvent
     static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(GlowwormRenderer.LAYER, GlowwormRenderer.Model::createBodyLayer);
+        WildBirdRenderer.LAYERS.forEach((build, layer) -> event.registerLayerDefinition(layer, () -> WildBirdModel.layer(build)));
+        WildInsectRenderer.LAYERS.forEach((kind, layer) -> event.registerLayerDefinition(layer, () -> WildInsectRenderer.Model.layer(kind)));
+        event.registerLayerDefinition(SalamanderRenderer.LAYER, SalamanderRenderer.Model::layer);
     }
 
     @SubscribeEvent

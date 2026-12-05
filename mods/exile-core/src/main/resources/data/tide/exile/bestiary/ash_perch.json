@@ -1,0 +1,18 @@
+{
+  "entity": "tide:ash_perch",
+  "kind": "critter",
+  "act": 4,
+  "level": 20,
+  "habitat": [
+    "minecraft:the_nether"
+  ],
+  "drops": "tide:entities/ash_perch",
+  "weaknesses": [
+    "cold"
+  ],
+  "resistances": [
+    "fire"
+  ],
+  "lore": "exile_bestiary.account.tide.ash_perch",
+  "behaviour": "exile_core.bestiary.tide.ash_perch.behaviour"
+}

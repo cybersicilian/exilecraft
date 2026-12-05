@@ -1,0 +1,12 @@
+{
+  "entity": "goety:trampler",
+  "kind": "monster",
+  "act": 5,
+  "level": 42,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "drops": "goety:entities/trampler",
+  "lore": "exile_bestiary.account.goety.trampler",
+  "behaviour": "exile_core.bestiary.goety.trampler.behaviour"
+}

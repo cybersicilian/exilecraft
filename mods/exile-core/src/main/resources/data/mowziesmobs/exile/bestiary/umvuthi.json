@@ -1,0 +1,12 @@
+{
+  "entity": "mowziesmobs:umvuthi",
+  "kind": "boss",
+  "act": 5,
+  "level": 36,
+  "habitat": [
+    "mowziesmobs:umvuthana_grove"
+  ],
+  "drops": "mowziesmobs:entities/umvuthi",
+  "lore": "exile_bestiary.account.mowziesmobs.umvuthi",
+  "behaviour": "exile_core.bestiary.mowziesmobs.umvuthi.behaviour"
+}

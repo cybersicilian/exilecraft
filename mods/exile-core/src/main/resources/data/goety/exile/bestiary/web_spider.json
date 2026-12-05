@@ -1,0 +1,13 @@
+{
+  "entity": "goety:web_spider",
+  "kind": "monster",
+  "act": 3,
+  "level": 26,
+  "habitat": [
+    "goety:spider_den",
+    "goety:crypt"
+  ],
+  "drops": "goety:entities/web_spider",
+  "lore": "exile_bestiary.account.goety.web_spider",
+  "behaviour": "exile_core.bestiary.goety.web_spider.behaviour"
+}

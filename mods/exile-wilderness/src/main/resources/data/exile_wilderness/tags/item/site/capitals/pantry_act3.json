@@ -1,0 +1,76 @@
+{
+  "values": [
+    {
+      "id": "create:wheat_flour",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:cooking_oil",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:vinegar",
+      "required": false
+    },
+    {
+      "id": "exile_core:rock_salt",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:cinnamon",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:yeast",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:cabbage",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:onion",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:rice",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:tomato",
+      "required": false
+    },
+    {
+      "id": "minecraft:apple",
+      "required": false
+    },
+    {
+      "id": "minecraft:beetroot",
+      "required": false
+    },
+    {
+      "id": "minecraft:carrot",
+      "required": false
+    },
+    {
+      "id": "minecraft:egg",
+      "required": false
+    },
+    {
+      "id": "minecraft:potato",
+      "required": false
+    },
+    {
+      "id": "minecraft:sugar",
+      "required": false
+    },
+    {
+      "id": "minecraft:wheat",
+      "required": false
+    },
+    {
+      "id": "ubesdelight:garlic",
+      "required": false
+    }
+  ]
+}

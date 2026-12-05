@@ -1,0 +1,200 @@
+{
+  "values": [
+    {
+      "id": "ars_nouveau:glyph_amplify",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:glyph_bounce",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:glyph_break",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:glyph_bubble",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:glyph_cut",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:glyph_delay",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:glyph_dispel",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:glyph_evaporate",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:glyph_freeze",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:glyph_gust",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:glyph_harm",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:glyph_harvest",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:glyph_ignite",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:glyph_interact",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:glyph_launch",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:glyph_leap",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:glyph_light",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:glyph_pantomime",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:glyph_phantom_block",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:glyph_pickup",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:glyph_place_block",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:glyph_prestidigitation",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:glyph_projectile",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:glyph_pull",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:glyph_randomize",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:glyph_redstone_signal",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:glyph_rotate",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:glyph_rune",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:glyph_self",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:glyph_sensitive",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:glyph_snare",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:glyph_toss",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:glyph_touch",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:glyph_underfoot",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:glyph_wind_burst",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:glyph_filter_dark",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:glyph_filter_light",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:glyph_ride",
+      "required": false
+    },
+    {
+      "id": "toomanyglyphs:glyph_filter_animal",
+      "required": false
+    },
+    {
+      "id": "toomanyglyphs:glyph_filter_block",
+      "required": false
+    },
+    {
+      "id": "toomanyglyphs:glyph_filter_entity",
+      "required": false
+    },
+    {
+      "id": "toomanyglyphs:glyph_filter_item",
+      "required": false
+    },
+    {
+      "id": "toomanyglyphs:glyph_filter_living",
+      "required": false
+    },
+    {
+      "id": "toomanyglyphs:glyph_filter_living_not_monster",
+      "required": false
+    },
+    {
+      "id": "toomanyglyphs:glyph_filter_living_not_player",
+      "required": false
+    },
+    {
+      "id": "toomanyglyphs:glyph_filter_monster",
+      "required": false
+    },
+    {
+      "id": "toomanyglyphs:glyph_filter_player",
+      "required": false
+    },
+    {
+      "id": "toomanyglyphs:glyph_ray",
+      "required": false
+    },
+    {
+      "id": "toomanyglyphs:glyph_reverse_direction",
+      "required": false
+    }
+  ]
+}

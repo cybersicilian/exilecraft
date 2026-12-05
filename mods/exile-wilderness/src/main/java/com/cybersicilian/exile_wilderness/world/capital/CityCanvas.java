@@ -2,7 +2,7 @@ package com.cybersicilian.exile_wilderness.world.capital;
 
 import com.cybersicilian.exile_wilderness.city.Rect;
 import com.cybersicilian.exile_wilderness.city.Side;
-import com.cybersicilian.exile_wilderness.world.decor.DecorPalettes;
+import com.cybersicilian.exile_core.world.decor.DecorPalettes;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;

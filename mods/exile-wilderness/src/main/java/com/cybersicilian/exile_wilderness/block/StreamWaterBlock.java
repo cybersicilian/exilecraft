@@ -1,8 +1,7 @@
 package com.cybersicilian.exile_wilderness.block;
 
+import com.cybersicilian.exile_wilderness.client.stream.StreamEffects;
 import net.minecraft.core.BlockPos;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -15,7 +14,7 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * Running water: plain water (the same fluid, a source a bucket takes) that remembers which way its stream runs. The
- * drainage carving lays it in every stream, so the stream shows the flowing texture turned downstream and carries
+ * drainage lays it in every stream and along the top of every river, so the water shows the flowing texture turned downstream and carries
  * whatever floats in it, a boat someone rides included, by vanilla's own fluid push (StreamFlowMixin hands the stored
  * direction to FlowingFluid.getFlow). Water it spreads, and water a bucket puts back, is plain water.
  */
@@ -47,13 +46,12 @@ public final class StreamWaterBlock extends LiquidBlock {
         return HEADINGS[state.getValue(FLOW)];
     }
 
-    /** Open running water murmurs now and then, as flowing water does. */
+    /**
+     * Running water's life, on the client only (StreamEffects): its murmur, spray and foam where it falls and a fall's
+     * roar, bubbles and drifting leaves and twigs on the current.
+     */
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-        if (random.nextInt(64) == 0 && level.getBlockState(pos.above()).isAir()) {
-            level.playLocalSound(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, SoundEvents.WATER_AMBIENT,
-                    SoundSource.BLOCKS, random.nextFloat() * 0.25F + 0.75F, random.nextFloat() + 0.5F, false);
-        }
-        super.animateTick(state, level, pos, random);
+        StreamEffects.animate(state, level, pos, random);
     }
 }

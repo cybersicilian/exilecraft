@@ -1,0 +1,12 @@
+{
+  "entity": "butterflies:peacemaker_vindicator",
+  "kind": "monster",
+  "act": 2,
+  "level": 18,
+  "habitat": [
+    "minecraft:mansion",
+    "#minecraft:village"
+  ],
+  "lore": "exile_bestiary.account.butterflies.peacemaker_vindicator",
+  "behaviour": "exile_core.bestiary.butterflies.peacemaker_vindicator.behaviour"
+}

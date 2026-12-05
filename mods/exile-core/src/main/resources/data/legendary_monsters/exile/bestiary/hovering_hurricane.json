@@ -1,0 +1,12 @@
+{
+  "entity": "legendary_monsters:hovering_hurricane",
+  "kind": "monster",
+  "act": 3,
+  "level": 20,
+  "habitat": [
+    "legendary_monsters:cloudy_temple"
+  ],
+  "drops": "legendary_monsters:entities/hovering_hurricane",
+  "lore": "exile_bestiary.account.legendary_monsters.hovering_hurricane",
+  "behaviour": "exile_core.bestiary.legendary_monsters.hovering_hurricane.behaviour"
+}

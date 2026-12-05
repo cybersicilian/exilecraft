@@ -1,0 +1,39 @@
+{
+ "_doc": "The Sapper Leviathan's own particles (#2079): the living sapper's matter, apart from every other boss's earth and blood. Clods of steppe spoil it throws up and their dun dust, grit of bronze ground off its plates, the yellow bile it retches, its dark blood where a seam splits, the goad's blue Resonance arc and the broken chain's orange sparks. Each is exile_frontier:sapper_leviathan/<name>, registered at startup by boss/fx/BossParticles and drawn by client/BossParticle; its sprites are textures/particle/sapper_leviathan/<name>_<i>.png, hand-pixeled in tools/textures/boss_drafts/sapper_leviathan.particles.txt and written by tools/textures/boss_particles.py. 'models' throw this set. Fields: docs/bosses/README.md, Building a boss's look, step 4.",
+ "models": ["sapper_leviathan"],
+ "particles": {
+  "spoil": {
+   "_doc": "A clod of steppe earth thrown up by a breach or a dive: dark peat that tumbles, falls and lands.",
+   "frames": 4, "pick": "random", "life": [24, 40], "size": [0.08, 0.16], "gravity": 0.04, "friction": 0.98,
+   "spin": 0.2, "collide": true
+  },
+  "spoil_dust": {
+   "_doc": "The dun dust off thrown spoil: a low billow that spreads and settles.",
+   "frames": 4, "pick": "age", "life": [20, 34], "size": [0.2, 0.35], "scale": [0.6, 1.2, 1.6],
+   "alpha": [0.9, 0.6, 0], "gravity": 0.002, "friction": 0.88
+  },
+  "grit": {
+   "_doc": "Grit ground off its ring plates: bronze flecks in stone dust that fall fast.",
+   "frames": 3, "pick": "random", "life": [10, 20], "size": [0.04, 0.07], "gravity": 0.03, "friction": 0.95,
+   "collide": true
+  },
+  "bile": {
+   "_doc": "A gout of its yellow bile: a drop that stretches as it falls and splashes where it lands.",
+   "frames": 4, "pick": "age", "life": [16, 28], "size": [0.06, 0.1], "gravity": 0.04, "friction": 0.97,
+   "collide": true
+  },
+  "blood": {
+   "_doc": "Its dark blood from a split seam or a bared ring: a drop that falls and splashes.",
+   "frames": 4, "pick": "age", "life": [16, 28], "size": [0.05, 0.09], "gravity": 0.04, "friction": 0.97,
+   "collide": true
+  },
+  "goad_spark": {
+   "_doc": "The goad's arc: a forked blue Resonance spark off its coils that cracks and dies.",
+   "frames": 4, "pick": "age", "life": [4, 8], "size": [0.1, 0.16], "jitter": 0.02, "glow": true
+  },
+  "chain_spark": {
+   "_doc": "Iron on iron where the chain drags and breaks: an orange spark that bursts and falls.",
+   "frames": 4, "pick": "age", "life": [6, 12], "size": [0.05, 0.09], "gravity": 0.03, "friction": 0.9, "glow": true
+  }
+ }
+}

@@ -1,4 +1,4 @@
-"""Pixel primitives for 16x16 biome icons in EMI Ores' style.
+"""Pixel primitives for 16x16 biome icons.
 
 General-purpose: a Canvas with noise-shaded fills, terrain columns, trees and small props.
 Nothing here knows about a particular biome; specs.py composes these into scenes.
@@ -6,7 +6,7 @@ Nothing here knows about a particular biome; specs.py composes these into scenes
 import random
 
 N = 16
-DAY_SKY = '7fabfe'  # EMI Ores' shared overworld sky
+DAY_SKY = '7fabfe'  # the shared overworld sky
 
 
 def rgb(c):

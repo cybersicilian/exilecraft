@@ -17,6 +17,7 @@
     { "act": 10, "entity": "exile_frontier:crucible_wyrm" },
     { "act": 10, "entity": "exile_frontier:arc_tyrant" },
     { "act": 10, "entity": "exile_frontier:prism_choir" },
+    { "act": 10, "entity": "exile_frontier:kaplan" },
     { "act": 10, "entity": "exile_frontier:hollow_star" }
   ]
 }

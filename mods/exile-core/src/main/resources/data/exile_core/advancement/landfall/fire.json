@@ -36,7 +36,7 @@
       "conditions": {
         "advancements": [
           "exile_core:landfall/twist",
-          "exile_core:landfall/edge",
+          "exile_core:landfall/hafted",
           "exile_core:landfall/bound"
         ],
         "any": false

@@ -1,7 +1,9 @@
 {
   "skill": "tailoring",
   "area": "make",
-  "trained_by": "Spinning, weaving, tanning and sewing: cloth and leather for traveller's gear, bags, pouches, tents, sails, tome bindings and upholstery",
+  "importance": 2,
+  "foundation": "husbandry",
+  "trained_by": "spinning, weaving, tanning and sewing",
   "stations": "Loom, tanning rack, sewing table",
   "root": {
     "name": "Tailoring",
@@ -11,12 +13,14 @@
     {
       "stat": "tailoring.dye",
       "at99": 0.5,
-      "text": "chance a pattern woven at the loom leaves its dye"
+      "text": "chance a pattern woven at the loom leaves its dye",
+      "kind": "custom"
     },
     {
       "stat": "tailoring.thread",
       "at99": 0.3,
-      "text": "less thread and hide"
+      "text": "less thread and hide",
+      "kind": "custom"
     }
   ],
   "unlocks": [
@@ -58,25 +62,25 @@
           "id": "patterns",
           "name": "Patterns",
           "text": "patterned cloth that counts as a new decor style",
-          "level": 15
+          "level": 5
         },
         {
           "id": "upholstery",
           "name": "Upholstery",
           "text": "restyle furniture without rebuilding it",
-          "level": 30
+          "level": 25
         },
         {
           "id": "tapestry",
           "name": "Tapestry",
           "text": "decor counts as one more variety category",
-          "level": 50
+          "level": 40
         },
         {
           "id": "dye_vats",
           "name": "Dye Vats",
           "text": "dye blocks and cloth in place, in the world",
-          "level": 70
+          "level": 65
         },
         {
           "id": "resonant_weave",
@@ -94,25 +98,25 @@
           "id": "tanning_pits",
           "name": "Tanning Pits",
           "text": "tan hides with bark tannin into leather grades",
-          "level": 15
+          "level": 5
         },
         {
           "id": "tooling",
           "name": "Tooling",
           "text": "stamp leather with patterns that count as decor",
-          "level": 30
+          "level": 25
         },
         {
           "id": "quivers",
           "name": "Quivers",
           "text": "a quiver that sorts arrows by type, so you switch without a menu",
-          "level": 50
+          "level": 40
         },
         {
           "id": "saddler",
           "name": "Saddler",
           "text": "saddles, packs and harness for mounts and pack animals",
-          "level": 70
+          "level": 65
         },
         {
           "id": "hidebound",
@@ -130,19 +134,19 @@
           "id": "bedroll",
           "name": "Bedroll",
           "text": "sleep in the field and wake where you lay",
-          "level": 15
+          "level": 5
         },
         {
           "id": "tents",
           "name": "Tents",
           "text": "a pitched tent counts as a small room for the home multiplier",
-          "level": 30
+          "level": 25
         },
         {
           "id": "pouches",
           "name": "Pouches",
           "text": "belt pouches that hold flasks or ammo outside the bag, and sewn pockets: your second row of your own (+9 slots)",
-          "level": 50,
+          "level": 40,
           "grants": {
             "inventory.rows": 1
           }
@@ -151,7 +155,7 @@
           "id": "glider",
           "name": "Glider",
           "text": "the paraglider rides the wind's gusts",
-          "level": 70
+          "level": 65
         },
         {
           "id": "expedition_kit",

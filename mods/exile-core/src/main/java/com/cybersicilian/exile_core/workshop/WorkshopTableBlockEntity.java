@@ -8,6 +8,7 @@ import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.crafting.RackHost;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_core.pollution.PollutionData;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.work.Step;
@@ -47,6 +48,8 @@ import net.neoforged.neoforge.items.IItemHandler;
  * workshop's boosts (#1159), never slows it. A townsperson works it as a station (#1160): the lid sample of an
  * <i>out</i> crate touching the table names what to make.
  */
+@KeepsState.Exempt("A worksite: the recipe it last showed and a batch it holds belong to its room and appliances; it "
+        + "has no settings.")
 public final class WorkshopTableBlockEntity extends BlockEntity implements RackHost, Workable.Station {
     /** A worker's ring cap when no worker is known yet (a townsperson's next step); {@link #start} checks the real one. */
     private static final int ANY_RING = 6;
@@ -184,7 +187,9 @@ public final class WorkshopTableBlockEntity extends BlockEntity implements RackH
         if (!be.held.tick()) return;
         Batch b = be.held;
         be.held = null;
-        for (ItemStack s : b.finish(sl)) Block.popResourceFromFace(level, pos, Direction.UP, s);
+        List<ItemStack> made = b.finish(sl);
+        Cue.made(sl, pos, made);   // what the batch made pops up over the table, then drops out on top
+        for (ItemStack s : made) Block.popResourceFromFace(level, pos, Direction.UP, s);
         level.playSound(null, pos, SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS, 0.4f, 1.4f);
         Cue.done(sl, pos);
         be.setChanged();

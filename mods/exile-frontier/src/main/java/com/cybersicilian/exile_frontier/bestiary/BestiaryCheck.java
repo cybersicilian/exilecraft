@@ -25,7 +25,11 @@ public final class BestiaryCheck implements ResourceManagerReloadListener {
             FrontierRegistries.TOLLING_RING, FrontierRegistries.TOLLING_BELL,
             FrontierRegistries.FOUNDRY_KEEPER,
             FrontierRegistries.SLAG_REGENT,
-            FrontierRegistries.GALE_ORRERY, FrontierRegistries.ORRERY_PLANET);
+            FrontierRegistries.GALE_ORRERY, FrontierRegistries.ORRERY_PLANET,
+            FrontierRegistries.SPLINTER_MATRIARCH, FrontierRegistries.SPLINTERLING,
+            FrontierRegistries.VOHR_YM_TERAT,
+            FrontierRegistries.KAPLAN,
+            FrontierRegistries.CARETAKER);
 
     @Override
     public void onResourceManagerReload(ResourceManager manager) {

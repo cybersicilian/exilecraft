@@ -1,0 +1,294 @@
+{
+  "_comment": "The Scintillant Sands and the ziggurat (docs/ziggurat.md, #1556). Run with -PlensWithFoundry (brings Exile Frontier): the Sands at noon (drawn at dusk), the ziggurat rising and raised, floor 1 before and after the gate seals, then floors 2 to 4 woken, each shot and cleared with /exile_frontier ziggurat clear. On each upper floor a survival step 8 blocks off the centre island: on the parkour floor the sinking sand drops the player a floor (see the y in lens-ziggurat.txt). Lens worlds start Peaceful, which removes the floors' monsters as they wake, so the setup sets Normal. The raise gets a minute (a fresh dev world lags it; the builder logs its ticks and ms). Survival steps wear Resistance V, so the floor's monsters can't end the tour.",
+  "render_distance": 16,
+  "wait_ticks": 120,
+  "hud": true,
+  "setup": [
+    "gamemode spectator",
+    "difficulty normal",
+    "gamerule doDaylightCycle false",
+    "gamerule doWeatherCycle false",
+    "gamerule doMobSpawning false",
+    "time set 6000",
+    "weather clear"
+  ],
+  "stops": [
+    {
+      "name": "sands-wide",
+      "phases": [
+        {
+          "commands": [
+            "@biome exile_frontier:scintillant_sands"
+          ],
+          "wait_ticks": 240
+        },
+        {
+          "commands": [
+            "@ground 30 30 25"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "sands-low",
+      "phases": [
+        {
+          "commands": [
+            "@ground 3 200 -15"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "rising",
+      "settle": false,
+      "phases": [
+        {
+          "commands": [
+            "exile_frontier ziggurat raise"
+          ],
+          "wait_ticks": 20
+        },
+        {
+          "commands": [
+            "tp @s ~ ~25 ~110 facing ~ ~ ~"
+          ],
+          "wait_ticks": 60
+        }
+      ]
+    },
+    {
+      "name": "raised-south",
+      "phases": [
+        {
+          "commands": [],
+          "wait_ticks": 1200
+        },
+        {
+          "commands": [
+            "exile_frontier ziggurat info"
+          ],
+          "wait_ticks": 40
+        }
+      ]
+    },
+    {
+      "name": "raised-aerial",
+      "phases": [
+        {
+          "commands": [
+            "exile_frontier ziggurat visit 1",
+            "tp @s ~120 ~110 ~120 facing ~2 ~70 ~"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "floor1-hall",
+      "phases": [
+        {
+          "commands": [
+            "exile_frontier ziggurat visit 1",
+            "tp @s ~2 ~2 ~27 facing ~2 ~1 ~"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "floor1-gathering",
+      "settle": false,
+      "phases": [
+        {
+          "commands": [
+            "gamemode survival",
+            "effect give @s minecraft:resistance infinite 4 true",
+            "effect give @s minecraft:saturation infinite 0 true",
+            "exile_frontier ziggurat visit 1"
+          ],
+          "wait_ticks": 40
+        },
+        {
+          "commands": [
+            "exile_frontier ziggurat info"
+          ],
+          "wait_ticks": 10
+        }
+      ]
+    },
+    {
+      "name": "floor1-sealed-gate",
+      "phases": [
+        {
+          "commands": [],
+          "wait_ticks": 240
+        },
+        {
+          "commands": [
+            "exile_frontier ziggurat info",
+            "gamemode spectator",
+            "tp @s ~2 ~1 ~24 facing ~2 ~1 ~40"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "floor1-awake",
+      "phases": [
+        {
+          "commands": [
+            "exile_frontier ziggurat info",
+            "exile_frontier ziggurat visit 1",
+            "tp @s ~2 ~3 ~ facing ~2 ~1 ~-20"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "floor1-cleared",
+      "phases": [
+        {
+          "commands": [
+            "exile_frontier ziggurat clear",
+            "exile_frontier ziggurat visit 1",
+            "tp @s ~-4 ~2 ~ facing ~2 ~ ~"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "floor2-woken",
+      "phases": [
+        {
+          "commands": [
+            "gamemode survival",
+            "exile_frontier ziggurat visit 2"
+          ],
+          "wait_ticks": 40
+        },
+        {
+          "commands": [
+            "exile_frontier ziggurat info",
+            "gamemode spectator",
+            "tp @s ~2 ~3 ~ facing ~2 ~1 ~-20"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "floor2-step",
+      "phases": [
+        {
+          "commands": [
+            "gamemode survival",
+            "exile_frontier ziggurat visit 2",
+            "tp @s ~2 ~ ~8"
+          ],
+          "wait_ticks": 80
+        }
+      ]
+    },
+    {
+      "name": "floor2-cleared",
+      "phases": [
+        {
+          "commands": [
+            "gamemode spectator",
+            "exile_frontier ziggurat clear",
+            "exile_frontier ziggurat visit 2",
+            "tp @s ~2 ~3 ~ facing ~2 ~1 ~-20"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "floor3-woken",
+      "phases": [
+        {
+          "commands": [
+            "gamemode survival",
+            "exile_frontier ziggurat visit 3"
+          ],
+          "wait_ticks": 40
+        },
+        {
+          "commands": [
+            "exile_frontier ziggurat info",
+            "gamemode spectator",
+            "tp @s ~2 ~3 ~ facing ~2 ~1 ~-20"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "floor3-step",
+      "phases": [
+        {
+          "commands": [
+            "gamemode survival",
+            "exile_frontier ziggurat visit 3",
+            "tp @s ~2 ~ ~8"
+          ],
+          "wait_ticks": 80
+        }
+      ]
+    },
+    {
+      "name": "floor3-cleared",
+      "phases": [
+        {
+          "commands": [
+            "gamemode spectator",
+            "exile_frontier ziggurat clear",
+            "exile_frontier ziggurat visit 3",
+            "tp @s ~2 ~3 ~ facing ~2 ~1 ~-20"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "floor4-woken",
+      "phases": [
+        {
+          "commands": [
+            "gamemode survival",
+            "exile_frontier ziggurat visit 4"
+          ],
+          "wait_ticks": 40
+        },
+        {
+          "commands": [
+            "exile_frontier ziggurat info",
+            "gamemode spectator",
+            "tp @s ~2 ~3 ~ facing ~2 ~1 ~-20"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "floor4-step",
+      "phases": [
+        {
+          "commands": [
+            "gamemode survival",
+            "exile_frontier ziggurat visit 4",
+            "tp @s ~2 ~ ~8"
+          ],
+          "wait_ticks": 80
+        }
+      ]
+    },
+    {
+      "name": "floor4-cleared",
+      "phases": [
+        {
+          "commands": [
+            "gamemode spectator",
+            "exile_frontier ziggurat clear",
+            "exile_frontier ziggurat visit 4",
+            "tp @s ~2 ~3 ~ facing ~2 ~1 ~-20"
+          ]
+        }
+      ]
+    }
+  ]
+}

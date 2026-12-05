@@ -1,8 +1,9 @@
 {
   "skill": "rustling",
   "area": "odd",
+  "importance": 5,
   "discovered": "New skill: Rustling. The cow came willingly.",
-  "trained_by": "leading an owned animal (a town pen's livestock, a lord's horse, a stable's mount) off its owner's land on a lead (checked once, when you cross the settlement's bounds with it). Reports THEFT if seen.",
+  "trained_by": "leading owned animals off their owner's land",
   "stations": "None",
   "root": {
     "name": "Rustling",
@@ -12,12 +13,9 @@
     {
       "stat": "rustling.speed_leading_animals",
       "at99": 0.3,
-      "text": "speed leading animals"
-    },
-    {
-      "stat": "rustling.noise_them",
-      "at99": 0.3,
-      "text": "less noise from them"
+      "text": "speed leading animals",
+      "kind": "custom",
+      "pending": "#1001"
     }
   ],
   "unlocks": [
@@ -47,25 +45,25 @@
           "id": "quiet_gate",
           "name": "Quiet Gate",
           "text": "a pen gate you open and shut makes no sound",
-          "level": 15
+          "level": 5
         },
         {
           "id": "hush",
           "name": "Hush",
           "text": "an animal on your lead makes no noise",
-          "level": 30
+          "level": 25
         },
         {
           "id": "hide_in_the_herd",
           "name": "Hide in the Herd",
           "text": "crouched among animals, you're unseen",
-          "level": 50
+          "level": 40
         },
         {
           "id": "horse_thief",
           "name": "Horse Thief",
           "text": "pull a raider off its horse and ride away on it",
-          "level": 70
+          "level": 65
         },
         {
           "id": "long_rope",

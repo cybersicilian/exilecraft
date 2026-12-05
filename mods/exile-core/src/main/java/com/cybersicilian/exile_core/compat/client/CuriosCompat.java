@@ -4,7 +4,6 @@ import com.cybersicilian.exile.rules.Ammo;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.hud.client.HudBadge;
 import com.cybersicilian.exile_core.hud.client.HudGlyph;
-import com.cybersicilian.exile_core.hud.client.HudSide;
 import com.cybersicilian.exile_core.hud.client.HudStrip;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -36,7 +35,7 @@ import top.theillusivec4.curios.common.network.client.CPacketToggleRender;
  * ({@code compat/CuriosAccessories}): Curios' key opens the same inventory, and its toggle button is switched off in
  * {@code pack/config/curios-client.toml}. What Curios' screen offered comes along: each accessory that can be hidden
  * gets a small show/hide stud left of its slot (an eye, open or shut), on every inventory view. What you wear also
- * shows on the worn strip beside the HUD's right wing ({@link HudStrip}), with any cooldown. Only loaded with Curios.
+ * shows on the worn strip right of the hotbar ({@link HudStrip}), with any cooldown. Only loaded with Curios.
  */
 public final class CuriosCompat {
     private CuriosCompat() {}
@@ -46,7 +45,8 @@ public final class CuriosCompat {
             if (e.getNewScreen() instanceof ICuriosScreen && InventoryClient.openInstead()) e.setCanceled(true);
         });
         NeoForge.EVENT_BUS.addListener(CuriosCompat::renderToggles);
-        HudStrip.add(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "curios"), HudStrip.ORDER_CURIOS, HudSide.RIGHT, CuriosCompat::worn);
+        com.cybersicilian.exile_core.ui.client.dusk.GearCompare.add(CuriosCompat::inPlaceOf);
+        HudStrip.add(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "curios"), HudStrip.ORDER_CURIOS, CuriosCompat::worn);
     }
 
     /** The ammo rows are a store, not something worn: the hotbar's weapon shows what they feed. */
@@ -63,6 +63,19 @@ public final class CuriosCompat {
                 ItemStack s = stacks.getStackInSlot(i);
                 if (!s.isEmpty()) out.add(HudBadge.worn(s, p.getCooldowns().getCooldownPercent(s.getItem(), partialTick)));
             }
+        }
+        return out;
+    }
+
+    /** What is worn in the Curios slots the stack could go in, for comparing it. */
+    private static List<ItemStack> inPlaceOf(net.minecraft.world.entity.player.Player p, ItemStack stack) {
+        Map<String, ICurioStacksHandler> curios = CuriosApi.getCuriosInventory(p).map(h -> h.getCurios()).orElse(Map.of());
+        List<ItemStack> out = new ArrayList<>();
+        for (String id : CuriosApi.getItemStackSlots(stack, p).keySet()) {
+            ICurioStacksHandler handler = NOT_WORN.contains(id) ? null : curios.get(id);
+            if (handler == null) continue;
+            IDynamicStackHandler stacks = handler.getStacks();
+            for (int i = 0; i < stacks.getSlots(); i++) out.add(stacks.getStackInSlot(i));
         }
         return out;
     }

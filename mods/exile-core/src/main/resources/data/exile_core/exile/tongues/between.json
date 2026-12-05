@@ -1,0 +1,52 @@
+{
+  "name": "Between-speech",
+  "people": "exile_legends:gleaning",
+  "species": [
+    "endling"
+  ],
+  "kin": [],
+  "sounds": {
+    "kind": "phonetic",
+    "onsets": {
+      "vw": 2,
+      "x": 2,
+      "zh": 2,
+      "v": 2,
+      "y": 2,
+      "s": 1,
+      "th": 1,
+      "w": 2,
+      "q": 1
+    },
+    "nuclei": {
+      "e": 3,
+      "ei": 2,
+      "o": 2,
+      "i": 2,
+      "ia": 1,
+      "u": 1
+    },
+    "codas": {
+      "v": 2,
+      "sh": 2,
+      "zh": 1,
+      "l": 1,
+      "x": 1
+    },
+    "onset_chance": 0.8,
+    "coda_chance": 0.35,
+    "final_coda_chance": 0.5
+  },
+  "speakers": [
+    "minecraft:enderman",
+    "endermanoverhaul:spirit",
+    "eternalnether:warped_enderman"
+  ],
+  "mutters": [
+    "exile_core.mutter.between.1",
+    "exile_core.mutter.between.2",
+    "exile_core.mutter.between.3",
+    "exile_core.mutter.between.4",
+    "exile_core.mutter.between.5"
+  ]
+}

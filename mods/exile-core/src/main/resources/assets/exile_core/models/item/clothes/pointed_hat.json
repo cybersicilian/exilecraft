@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "exile_core:item/clothes/pointed_hat",
+    "layer1": "exile_core:item/clothes/pointed_hat_second"
+  }
+}

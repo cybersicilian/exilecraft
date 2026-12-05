@@ -1,8 +1,9 @@
 {
   "skill": "grave_robbing",
   "area": "odd",
+  "importance": 4,
   "discovered": "New skill: Grave Robbing. Respect the dead. Rob them anyway.",
-  "trained_by": "taking grave goods from a crypt's, a tomb's or a graveyard's coffins and chests, the first take from each. A townsperson's grave in a town's graveyard joins it if Commons buries its dead. A friend's GraveStone grave stays Undertaking's. A town's grave reports VANDALISM, and the dead's kin hold a grudge. A cursed grave good trains Cursed too. One time in three, less the bonus, a robbed grave wakes its dead beside it: a husk in the desert, a stray in the cold, else a zombie or a skeleton.",
+  "trained_by": "taking goods from coffins, tombs and graves",
   "stations": "None",
   "root": {
     "name": "Grave Robbing",
@@ -12,22 +13,24 @@
     {
       "stat": "grave_robbing.grave_goods",
       "at99": 0.3,
-      "text": "grave goods"
+      "text": "grave goods",
+      "kind": "custom"
     },
     {
       "stat": "grave_robbing.chance_robbed_grave",
       "at99": 0.5,
-      "text": "less chance a robbed grave wakes its dead"
+      "text": "less chance a robbed grave wakes its dead",
+      "kind": "custom"
     }
   ],
   "unlocks": [
     {
       "level": 20,
-      "text": "Fresh Earth: opening a grave marks the others near that still hold goods (a puff of dust)"
+      "text": "Fresh Earth: opening a grave marks others nearby that still hold goods"
     },
     {
       "level": 45,
-      "text": "Heirloom: an old grave can hold a lost artifact (R9)"
+      "text": "Heirloom: an old grave can hold a lost artifact"
     },
     {
       "level": 70,
@@ -47,25 +50,25 @@
           "id": "quiet_spade",
           "name": "Quiet Spade",
           "text": "digging or brushing in a crypt makes no vibration",
-          "level": 15
+          "level": 5
         },
         {
           "id": "witching_hour",
           "name": "Witching Hour",
           "text": "grave goods roll better after midnight",
-          "level": 30
+          "level": 25
         },
         {
           "id": "fill_it_in",
           "name": "Fill It In",
           "text": "a grave you fill back in looks untouched: no grudge, no report",
-          "level": 50
+          "level": 40
         },
         {
           "id": "restless_help",
           "name": "Restless Help",
           "text": "a grave you rob at night raises its occupant to fight beside you for a minute",
-          "level": 70
+          "level": 65
         },
         {
           "id": "let_them_lie",
