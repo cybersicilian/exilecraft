@@ -19,7 +19,7 @@ use std::io::{BufRead, BufReader, Lines};
 use std::path::PathBuf;
 
 /// The kinds of event there are. Between them the goldens hold every one.
-const KINDS: usize = 46;
+const KINDS: usize = 50;
 /// Hops between founding seats, as the Java fixture seats them.
 const GAP: i32 = 3;
 
@@ -162,11 +162,16 @@ fn live_heirs_40() {
     holds("live_heirs_40");
 }
 
+#[test]
+fn court_40() {
+    holds("court_40");
+}
+
 /// Between them the goldens hold every kind of event, so none is ported unseen.
 #[test]
 fn every_kind_of_event_is_held() {
     let mut kinds = BTreeSet::new();
-    for name in ["featured_40", "featured_90", "plain_40", "heirs_48", "live_48", "live_heirs_40"] {
+    for name in ["featured_40", "featured_90", "plain_40", "heirs_48", "live_48", "live_heirs_40", "court_40"] {
         let mut golden = Golden::open(name);
         golden.start();
         while let Some(t) = golden.line::<Turn>() {
