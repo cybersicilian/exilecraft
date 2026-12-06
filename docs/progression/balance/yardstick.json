@@ -878,7 +878,7 @@
       "act": 7,
       "skill_level": 46,
       "melee": {
-        "head": "manyullyn",
+        "head": "starsteel",
         "handle": "manyullyn",
         "hit": 10.84,
         "speed": 1.661,
@@ -1002,7 +1002,7 @@
       "act": 8,
       "skill_level": 55,
       "melee": {
-        "head": "manyullyn",
+        "head": "starsteel",
         "handle": "manyullyn",
         "hit": 11.24,
         "speed": 1.689,

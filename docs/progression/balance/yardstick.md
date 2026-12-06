@@ -14,8 +14,8 @@ and `budgets.json`. Do not edit: change the data. Plan: [../balance.md](../balan
 | 4 | 22 | steeleaf / scorchsteel | 8.8 | 1.67 | 14.7 | 16 (steel) | 8 | 4.6 | fire + |
 | 5 | 30 | manyullyn / manyullyn | 10.1 | 1.61 | 16.3 | 20 (fiery) | 6 | 3.1 | cold −, fire +++ |
 | 6 | 38 | manyullyn / manyullyn | 10.5 | 1.64 | 17.2 | 20 (fiery) | 6 | 3.1 | cold −, fire +++ |
-| 7 | 46 | manyullyn / manyullyn | 10.8 | 1.66 | 18.0 | 20 (fiery) | 6 | 3.1 | cold −, fire +++ |
-| 8 | 55 | manyullyn / manyullyn | 11.2 | 1.69 | 19.0 | 20 (fiery) | 6 | 3.1 | cold −, fire +++ |
+| 7 | 46 | starsteel / manyullyn | 10.8 | 1.66 | 18.0 | 20 (fiery) | 6 | 3.1 | cold −, fire +++ |
+| 8 | 55 | starsteel / manyullyn | 11.2 | 1.69 | 19.0 | 20 (fiery) | 6 | 3.1 | cold −, fire +++ |
 | 9 | 65 | moonhorn / manyullyn | 12.1 | 1.72 | 20.8 | 20 (moonhorn) | 12 | 2.8 | none |
 | 10 | 75 | moonhorn / manyullyn | 12.6 | 1.75 | 22.0 | 20 (moonhorn) | 12 | 2.8 | none |
 
