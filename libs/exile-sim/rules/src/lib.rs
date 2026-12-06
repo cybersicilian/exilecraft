@@ -8,3 +8,4 @@ pub mod econ;
 pub mod factory;
 pub mod realm;
 pub mod simcore;
+pub mod story;

@@ -21,6 +21,7 @@ Not part of the Gradle build. Homebrew's own Rust has no Wasm target:
 | `dice` | Every roll, a counter hash |
 | `simcore` | What every system shares ([docs/spacetime.md § The sim core](../../../docs/spacetime.md)): one clock model, the determinism harness (any cut of time, a trip through rows, a second run), the contract with the game, and the realm's towns from the economy's |
 | `econ`, `factory` | The economy's townsfolk and caravans, and factory lines nobody is near |
+| `story` | The story director ([#1756](https://github.com/cybersicilian/exilecraft/issues/1756)): a history's ledger in (`StoryWorld`), a plan of questlines out (`story::plan`, `plan_for` with a player's ties and memory). Its leads, arcs, tellings, checks, variety and order lines are ported; adapting open questlines, events and letters, ties and the pace are not yet |
 
 A new system goes in as a `simcore::harness::Stepper`, passes the harness in `simcore/tests.rs`, and gets a row in
 `simcore::contract::SYSTEMS`. Rows are JSON text, so serde_json's `float_roundtrip` stays on; maths goes through
@@ -37,6 +38,20 @@ orders and sieges fought on-screen. `cargo test` reproduces every event, state a
 
 JSON is the Java's `RealmCodec` form, so either side reads the other's. Exponentials use `libm`, so native and Wasm give
 the same bits. Ids, rolls and lists keep the Java's order: the order of `new_id` calls is part of the rules.
+
+### The story director's goldens
+
+`tests/fixtures/story` are the plans the Java director printed at the realm goldens' snapshot turns (50 cuts, each the
+world's plan and one player's with three ties and a memory). `cargo test --test story` builds the story world from the
+realm golden at each cut and plans again; `StoryGoldenTest` (`:exile-rules:test`) fails when the Java no longer does.
+To write them again without Gradle, from libs/exile-rules:
+
+    find src/main/java -name '*.java' > /tmp/srcs
+    echo src/test/java/com/cybersicilian/exile/rules/story/StoryGolden.java >> /tmp/srcs
+    javac -nowarn -d /tmp/rules @/tmp/srcs && java -cp /tmp/rules com.cybersicilian.exile.rules.story.StoryGolden
+
+The director's reasons for turning a telling down name refs as the Java's records print (`PersonRef[id=PersonId[v=5]]`),
+so `Ref`'s `Display` keeps that form.
 
 ## Not ported
 
