@@ -49,6 +49,7 @@ public final class ExileTinkers {
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_tinkers.modifier.Kindling::onBurnTime);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_tinkers.modifier.ThunderstrikeModifier::spareWielder);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_tinkers.modifier.BreathingTank::onTick);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_tinkers.vessel.BladeCasting::onHit);   // Rune Strike, Spellblade (#2421)
         com.cybersicilian.exile_tinkers.modifier.BroadheadModifier.register();
         com.cybersicilian.exile_tinkers.modifier.DisplaceModifier.register();
         com.cybersicilian.exile_tinkers.modifier.Hushed.register();

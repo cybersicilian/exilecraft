@@ -91,7 +91,9 @@ public final class VesselItem extends ModifiableItem {
         if (!bothHandsFree(p, p.getUsedItemHand())) return;
         Vessel.Stats s = stats(stack);
         int cap = Vessel.chargeCap(ExileSkills.level(p, Skill.CHANNELING));
-        DeckRuntime.use(p, p.getUsedItemHand(), s, Vessel.chargeLevels(s, HOLD - timeLeft, cap));
+        int levels = Vessel.chargeLevels(s, HOLD - timeLeft, cap);
+        if (cap > 0 && levels >= cap && ExileSkills.has(p, DeckRuntime.GRAND_DECK)) DeckRuntime.playAll(p, p.getUsedItemHand(), s, levels);   // #2421
+        else DeckRuntime.use(p, p.getUsedItemHand(), s, levels);
     }
 
     /** A found vessel is dealt its deck on its first tick in a player's inventory (#2403). */

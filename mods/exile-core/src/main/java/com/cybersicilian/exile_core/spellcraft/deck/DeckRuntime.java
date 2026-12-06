@@ -194,6 +194,21 @@ public final class DeckRuntime {
         return new Played(Outcome.CAST, fired, cast.recharge());
     }
 
+    /** Channeling's Grand Deck (#2421): a staff let go at its full charge plays every cast left in its deck at once. */
+    public static final String GRAND_DECK = "channeling.grand_deck";
+    static final int MOST_CASTS = 32;
+
+    /** Grand Deck: plays cast after cast until the deck runs out (or a cast is beyond the caster), then recharges. */
+    public static void playAll(ServerPlayer p, InteractionHand hand, Vessel.Stats stats, int empowered) {
+        ItemStack vessel = p.getItemInHand(hand);
+        if (p.getCooldowns().isOnCooldown(vessel.getItem())) return;
+        for (int i = 0; i < MOST_CASTS; i++) {
+            Played r = play(p, vessel, stats, empowered);
+            if (r.outcome() != Outcome.CAST || r.recharge()) break;
+        }
+        p.getCooldowns().addCooldown(vessel.getItem(), stats.binding().recharge());
+    }
+
     /** Channeling's Spellwright perks read here: Cut the Deck (sneak-use) and Reprise (the last cast again, free). */
     public static final String CUT_THE_DECK = "channeling.cut_the_deck", REPRISE = "channeling.reprise";
 
@@ -339,7 +354,34 @@ public final class DeckRuntime {
         }
         if (!from.atCaster() && back == null) relocate(caught, Origin.caster(p), from);
         if (strength != 1f) caught.forEach(pr -> STRENGTH.put(pr, strength));
+        if (from.atCaster() && !caught.isEmpty() && com.cybersicilian.exile_core.skills.ExileSkills.has(p, CLOSE_QUARTERS)) closeQuarters(p, caught);
         return caught;
+    }
+
+    /** Channeling's Close Quarters (#2421): a spell cast at a foe within 3 blocks can't miss. */
+    public static final String CLOSE_QUARTERS = "channeling.close_quarters";
+    static final double CLOSE = 3, CLOSE_DOT = 0.5;
+
+    /** Turns every shot of the cast straight at the nearest hostile within 3 blocks ahead of the caster. */
+    private static void closeQuarters(ServerPlayer p, List<Projectile> caught) {
+        Vec3 eye = p.getEyePosition(), look = p.getLookAngle();
+        net.minecraft.world.entity.LivingEntity foe = null;
+        double best = CLOSE * CLOSE;
+        for (net.minecraft.world.entity.LivingEntity o : p.level().getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class,
+                p.getBoundingBox().inflate(CLOSE), o -> o.isAlive() && o instanceof net.minecraft.world.entity.monster.Enemy && p.hasLineOfSight(o))) {
+            Vec3 to = o.getBoundingBox().getCenter().subtract(eye);
+            if (to.lengthSqr() < best && to.normalize().dot(look) >= CLOSE_DOT) {
+                best = to.lengthSqr();
+                foe = o;
+            }
+        }
+        if (foe == null) return;
+        for (Projectile pr : caught) {
+            double speed = pr.getDeltaMovement().length();
+            Vec3 aim = foe.getBoundingBox().getCenter().subtract(pr.position()).normalize().scale(Math.max(speed, 0.5));
+            pr.setDeltaMovement(aim);
+            pr.hurtMarked = true;
+        }
     }
 
     private static void joined(EntityJoinLevelEvent e) {
