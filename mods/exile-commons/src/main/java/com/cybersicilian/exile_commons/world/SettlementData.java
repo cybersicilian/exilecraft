@@ -61,6 +61,17 @@ public final class SettlementData extends SavedData {
             this.center = center;
         }
 
+        /**
+         * Where visitors set down (D6 follow-up, #2464): the middle of the town's biggest commercial district, else its
+         * centre. Travelling merchants stand here and arriving caravans unload here. Only x and z mean anything.
+         */
+        public BlockPos square() {
+            return districts.largest(com.cybersicilian.exile.rules.district.DistrictKind.COMMERCIAL).map(d -> {
+                int[] m = d.cells.middle();
+                return new BlockPos(m[0], center.getY(), m[1]);
+            }).orElse(center);
+        }
+
         /** Restocks every specialist's wares on a new settlement day. */
         public void rollWares(long day) {
             if (waresDay == day) return;

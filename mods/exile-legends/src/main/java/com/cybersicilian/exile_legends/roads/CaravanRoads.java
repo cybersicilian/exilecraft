@@ -78,8 +78,8 @@ final class CaravanRoads {
         if (from.isEmpty() || to.isEmpty() || !from.get().dimension.equals(to.get().dimension)) return Optional.empty();
         SettlementData.Town a = from.get(), b = to.get();
         Traveler t = new Traveler(new UUID(0x636172617661L, c.id()), Traveler.Role.PEDDLER, c.from(), c.to(),
-                a.settlement.name, b.settlement.name, a.dimension, a.center.getX(), a.center.getZ(), b.center.getX(),
-                b.center.getZ(), c.leftAt() / 24000.0, (c.arrives() - c.leftAt()) / 24000.0);
+                a.settlement.name, b.settlement.name, a.dimension, a.square().getX(), a.square().getZ(), b.square().getX(),
+                b.square().getZ(), c.leftAt() / 24000.0, (c.arrives() - c.leftAt()) / 24000.0);  // market to market (#2464)
         t.caravan = c.id();
         t.people = 1;
         t.cargo.put(c.good(), (int) Math.floor(c.cargo()));
