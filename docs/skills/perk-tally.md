@@ -5,7 +5,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 `exile/perk_status/deferred.json` with their reason, and their tooltip says they are not in play yet.
 **Guided** counts perks whose tooltip names what they need and how to use them.
 
-**461 of 1194 perks live (38%), 733 waiting.**
+**465 of 1194 perks live (38%), 729 waiting.**
 
 | Area | Skill | Live | Perks | Guided |
 |---|---|---:|---:|---:|
@@ -78,7 +78,6 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | doing_time | 1 | 5 | 5 |
 | odd | eating | 1 | 5 | 5 |
 | odd | getting_lost | 1 | 5 | 5 |
-| odd | hats | 1 | 5 | 5 |
 | odd | hosting | 1 | 5 | 5 |
 | odd | hydrology | 1 | 5 | 5 |
 | odd | improvised_weapons | 1 | 5 | 5 |
@@ -95,15 +94,14 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | dodging | 2 | 5 | 5 |
 | odd | firemaking | 2 | 5 | 5 |
 | odd | gliding | 2 | 5 | 5 |
+| odd | hats | 2 | 5 | 5 |
 | odd | intimidation | 2 | 5 | 5 |
 | odd | napping | 2 | 5 | 5 |
 | odd | pest_control | 2 | 5 | 5 |
-| odd | pyrotechnics | 2 | 5 | 5 |
 | odd | riding | 2 | 5 | 5 |
 | odd | self_awareness | 2 | 5 | 5 |
 | odd | snowball_fights | 2 | 5 | 5 |
 | odd | spellshock | 2 | 5 | 5 |
-| odd | vandalism | 2 | 5 | 5 |
 | odd | afterglow | 3 | 5 | 5 |
 | odd | arson | 3 | 5 | 5 |
 | odd | bartering | 3 | 5 | 5 |
@@ -115,11 +113,13 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | jumping | 3 | 5 | 5 |
 | odd | petting | 3 | 5 | 5 |
 | odd | plundering | 3 | 5 | 5 |
+| odd | pyrotechnics | 3 | 5 | 5 |
 | odd | resilience | 3 | 5 | 5 |
 | odd | rustling | 3 | 5 | 5 |
 | odd | shivering | 3 | 5 | 5 |
 | odd | sprinting | 3 | 5 | 5 |
 | odd | under_pressure | 3 | 5 | 5 |
+| odd | vandalism | 3 | 5 | 5 |
 | odd | vampire | 11 | 15 | 15 |
 | odd | allergies | 4 | 5 | 5 |
 | odd | antivenom | 4 | 5 | 5 |
@@ -154,7 +154,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | settle | foraging | 0 | 15 | 15 |
 | settle | trade | 0 | 15 | 15 |
 | settle | farming | 1 | 15 | 15 |
-| settle | husbandry | 1 | 15 | 15 |
+| settle | husbandry | 2 | 15 | 15 |
 | settle | logging | 4 | 21 | 21 |
 | settle | agility | 5 | 15 | 15 |
 | settle | hunting | 5 | 15 | 15 |

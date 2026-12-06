@@ -273,6 +273,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.skills.ArcheryDraw.init();   // Archery: Deadeye, Barrage (#2421)
         com.cybersicilian.exile_core.skills.CompanyPerks.init();   // Toast, Pied Piper, Pass It On (#2421)
         com.cybersicilian.exile_core.skills.GlidePerks.init();   // Gliding: Barrel Roll, Strafe (#2421)
+        com.cybersicilian.exile_core.skills.TrickPerks.init();   // Gentle Touch, Boomerang Brim, Finale, Tip Over (#2421)
         game.addListener((AddReloadListenerEvent e) -> {
             e.addListener(SkillXpTable.INSTANCE);
             e.addListener(com.cybersicilian.exile_core.data.ActXpTable.INSTANCE);
