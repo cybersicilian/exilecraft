@@ -53,8 +53,9 @@ Three things stand out:
 
 1. Every ladder cell from Act 1 to Act 9 is built or wired (`check_ladder.py`: 0 open below Act 10), and each act tab
    turns on 15 or more required nodes with plain how-to lines (#1408, #1895).
-2. `pacing.py report` shows no act from 4 to 9 below half its neighbours' rows per level, reached by adding content to
-   the later acts, never by moving early rows.
+2. `pacing.py report` shows no act from 4 to 9 below half its neighbours' verbs per level (distinct things to do, so a
+   family of more resources such as Mystical Agriculture's counts once, #2371), reached by adding content to the later
+   acts, never by moving early rows.
 3. The Reaches' redraft is approved (#2286), and one Reach is playable end to end on it.
 
 ## Order
