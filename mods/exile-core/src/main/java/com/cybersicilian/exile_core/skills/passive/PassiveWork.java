@@ -147,10 +147,9 @@ public final class PassiveWork {
         double skip = Math.min(Passives.MOST, Passives.own(p, Kind.WEAR,
                 pv -> pv.items() != null && pv.items().test(stack.getItemHolder()), Cue.Hit.NONE)
                 + com.cybersicilian.exile_core.skills.Overachiever.spareWear(p));   // Muscle Memory (#2421)
-        if (skip <= 0) return amount;
         int kept = amount;
-        for (int i = 0; i < amount; i++) if (p.getRandom().nextDouble() < skip) kept--;
-        return kept;
+        if (skip > 0) for (int i = 0; i < amount; i++) if (p.getRandom().nextDouble() < skip) kept--;
+        return com.cybersicilian.exile_core.skills.OddmentPerks.juryRig(p, stack, kept);   // Salvage's Jury Rig (#2421)
     }
 
     /** The share of a stamina cost the player pays: their own rows and the best ally's aura. */
