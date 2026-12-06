@@ -58,8 +58,9 @@ public final class Ledger {
 
     /** The choices the book can make. */
     /** DRAFT's arg is the kept cards' keys joined by commas. */
+    /** HISTORY_YEARS's arg is "from,to" (the chosen years of the History page) or "" for every year (#1726). */
     /** BREW_*'s arg is a remembered brew's key (#1220, the Alchemy page). */
-    public enum Action { DRAFT, BACKGROUND, LEGENDARY, FLAW, CONTEST_ROOM, READ_BOOK, BREW_BOOKMARK, BREW_REPEAT, BREW_CARD }
+    public enum Action { DRAFT, BACKGROUND, LEGENDARY, FLAW, CONTEST_ROOM, READ_BOOK, BREW_BOOKMARK, BREW_REPEAT, BREW_CARD, HISTORY_YEARS }
 
     /** Client to server: a choice made in the book. */
     public record Act(Action action, String arg) implements CustomPacketPayload {
@@ -239,6 +240,11 @@ public final class Ledger {
     static void act(ServerPlayer player, Act act) {
         if (act.action() == Action.READ_BOOK) {
             com.cybersicilian.exile_core.lore.LoreBooks.open(player, act.arg());
+            return;
+        }
+        if (act.action() == Action.HISTORY_YEARS) {
+            HistoryPage.choose(player, act.arg());
+            sendPages(player);
             return;
         }
         Progress p = ExileXp.of(player).progress();

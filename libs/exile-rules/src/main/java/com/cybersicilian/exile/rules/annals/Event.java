@@ -8,6 +8,14 @@ import java.util.UUID;
  * it concerned, and whether it was a major one. A Chronicle entry is one.
  */
 public interface Event {
+    /** The high bit of an id that belongs to the realms' own history, so it never clashes with the Chronicle's ids. */
+    long REALM = 1L << 62;
+
+    /** An id in the realms' own history: the ledger's number, marked. */
+    static long realmId(long number) { return REALM | number; }
+
+    default boolean realm() { return (id() & REALM) != 0; }
+
     long id();
 
     long dated();
