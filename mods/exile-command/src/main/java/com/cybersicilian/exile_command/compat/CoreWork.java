@@ -129,6 +129,17 @@ public final class CoreWork {
         return out;
     }
 
+    /** Whether the block is a Work Crate chalked "out" (a district's output, #2445). */
+    public static boolean isOutCrate(BlockGetter level, BlockPos pos) {
+        BlockState state = level.getBlockState(pos);
+        return state.is(WorkRegistry.WORK_CRATE.get()) && state.getValue(WorkCrateBlock.MARK) == WorkMark.OUT;
+    }
+
+    /** Whether a crop may be sown at {@code pos} now (Core's season read; true without Core or Serene Seasons). */
+    public static boolean inSeason(net.minecraft.world.level.Level level, BlockPos pos, BlockState crop) {
+        return !loaded() || com.cybersicilian.exile_core.food.WildHarvest.inSeason(level, pos, crop);
+    }
+
     /** Whether the block is a Work Crate chalked "in" (a squad's supply crate, #1049); the client asks it too. */
     public static boolean isInCrate(BlockGetter level, BlockPos pos) {
         BlockState state = level.getBlockState(pos);

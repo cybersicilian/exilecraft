@@ -57,6 +57,16 @@ public final class WildHarvest extends LootModifier {
     /** Called by {@code compat.sereneseasons.Seasons.init()}: the local season's crop tag at a place. */
     public static void installSeasons(BiFunction<Level, BlockPos, TagKey<Block>> tagAt) { seasonTag = tagAt; }
 
+    /**
+     * Whether a plant may be sown where it stands now: true without Serene Seasons, for a plant in no season tag or a
+     * year-round one, and in its own season; false out of season (a town's field lies fallow then, #2445).
+     */
+    public static boolean inSeason(Level level, BlockPos pos, BlockState state) {
+        BiFunction<Level, BlockPos, TagKey<Block>> tagAt = seasonTag;
+        if (tagAt == null || state.is(YEAR_ROUND) || !(state.is(SPRING) || state.is(SUMMER) || state.is(AUTUMN) || state.is(WINTER))) return true;
+        return state.is(tagAt.apply(level, pos));
+    }
+
     @SubscribeEvent
     static void register(RegisterEvent e) {
         e.register(NeoForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS,

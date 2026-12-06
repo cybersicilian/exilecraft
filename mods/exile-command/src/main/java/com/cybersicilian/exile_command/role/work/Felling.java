@@ -12,7 +12,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
-import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -21,14 +20,11 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.items.IItemHandler;
 
 /**
  * A woodlot's trees as the world shows them (D2, #2444). A tree is a trunk of logs standing on soil with leaves that
@@ -41,11 +37,44 @@ final class Felling {
 
     private Felling() {}
 
-    /** One tree to fell: its stump, its logs top first, its species (the log's id). */
-    record Job(BlockPos stump, List<BlockPos> logs, String species) {}
+    /**
+     * One tree to fell: its stump, its logs top first, its species (the log's id). A stroke takes the highest log
+     * left; when none is, a sapling goes on the stump, or the job owes one until there is a sapling to plant.
+     */
+    static final class Job extends DistrictJob {
+        final BlockPos stump;
+        final List<BlockPos> logs;
+        final String species;
+        private final BlockPos stores;
+
+        Job(BlockPos stump, List<BlockPos> logs, String species, BlockPos stores) {
+            this.stump = stump;
+            this.logs = logs;
+            this.species = species;
+            this.stores = stores;
+        }
+
+        @Override
+        BlockPos at() { return stump; }
+
+        @Override
+        Stroke stroke(ServerLevel level, net.minecraft.world.entity.PathfinderMob hand) {
+            for (BlockPos log : logs) {
+                if (!level.getBlockState(log).is(BlockTags.LOGS)) continue;
+                level.destroyBlock(log, true, hand);
+                return Stroke.MORE;
+            }
+            return Stroke.NONE;
+        }
+
+        @Override
+        boolean settled(ServerLevel level) {
+            return !level.getBlockState(stump).isAir() || replant(level, stump, species, stores);
+        }
+    }
 
     /** The next tree the woodlot's plan fells, for a woodcutter of trade level {@code level} at {@code from}. */
-    static Optional<Job> next(ServerLevel level, Districts.District lot, int tradeLevel, BlockPos from) {
+    static Optional<DistrictJob> next(ServerLevel level, Districts.District lot, int tradeLevel, BlockPos from, BlockPos stores) {
         List<WoodlotPlan.Tree> trees = new ArrayList<>();
         Map<WoodlotPlan.Tree, Job> jobs = new HashMap<>();
         Set<BlockPos> seen = new HashSet<>();
@@ -69,9 +98,9 @@ final class Felling {
             WoodlotPlan.Tree t = new WoodlotPlan.Tree(base.getX(), base.getY(), base.getZ(), species, logs.size());
             trees.add(t);
             logs.sort(Comparator.comparingInt(BlockPos::getY).reversed());
-            jobs.put(t, new Job(base, logs, species));
+            jobs.put(t, new Job(base, logs, species, stores));
         });
-        return WoodlotPlan.fell(trees, tradeLevel, from.getX(), from.getZ()).stream().map(jobs::get).findFirst();
+        return WoodlotPlan.fell(trees, tradeLevel, from.getX(), from.getZ()).stream().<DistrictJob>map(jobs::get).findFirst();
     }
 
     /** Follows the logs joined to {@code base} into {@code logs}; true if leaves that grew there touch them. */
@@ -121,33 +150,5 @@ final class Felling {
         Optional<Yards.Yard> yard = Yards.of(level, stores);
         if (yard.isPresent() && !CoreStores.take(level, yard.get().at(), Hauler.NEAR_STORES, s -> s.is(sapling), 1).isEmpty()) return true;
         return !CoreStores.take(level, stores, Hauler.STORES, s -> s.is(sapling), 1).isEmpty();
-    }
-
-    /** A container standing on the district's ground holding something {@code wanted}: where its tool is kept. */
-    static Optional<BlockPos> toolbox(ServerLevel level, Districts.District d, Predicate<ItemStack> wanted) {
-        BlockPos[] found = {null};
-        d.cells.forEach((x, z) -> {
-            if (found[0] != null) return;
-            BlockPos p = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(x, 0, z)).below();
-            IItemHandler h = level.getBlockEntity(p) == null ? null : level.getCapability(Capabilities.ItemHandler.BLOCK, p, null);
-            if (h == null) return;
-            for (int i = 0; i < h.getSlots(); i++) {
-                if (wanted.test(h.getStackInSlot(i))) {
-                    found[0] = p.immutable();
-                    return;
-                }
-            }
-        });
-        return Optional.ofNullable(found[0]);
-    }
-
-    /** Takes one {@code wanted} item out of the container at {@code at}; empty if it has none now. */
-    static ItemStack take(ServerLevel level, BlockPos at, Predicate<ItemStack> wanted) {
-        IItemHandler h = level.getCapability(Capabilities.ItemHandler.BLOCK, at, null);
-        if (h == null) return ItemStack.EMPTY;
-        for (int i = 0; i < h.getSlots(); i++) {
-            if (wanted.test(h.getStackInSlot(i))) return h.extractItem(i, 1, false);
-        }
-        return ItemStack.EMPTY;
     }
 }
