@@ -13,10 +13,12 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.CriticalHitEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
@@ -56,6 +58,7 @@ public final class Precision {
                     if (ctx.player() instanceof ServerPlayer p) read(p, msg.item());
                 })));
         NeoForge.EVENT_BUS.addListener(EventPriority.LOW, Precision::onCrit);
+        NeoForge.EVENT_BUS.addListener(Precision::onHairline);
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> LAST.remove(e.getEntity().getUUID()));
     }
 
@@ -77,5 +80,17 @@ public final class Precision {
         if (!e.isCriticalHit() || !(e.getEntity() instanceof ServerPlayer p)) return;
         double bonus = ExileSkills.bonus(p, CRIT_DAMAGE);
         if (bonus > 0) e.setDamageMultiplier((float) (e.getDamageMultiplier() * (1 + bonus)));
+    }
+
+    /** Hairline (#2421): a hit that would leave a foe alive with under this share of its health finishes it. */
+    public static final String HAIRLINE = "precision.hairline";
+    static final float HAIRLINE_SHARE = 0.02F;
+
+    private static void onHairline(LivingDamageEvent.Pre e) {
+        if (!(e.getSource().getEntity() instanceof ServerPlayer p) || e.getEntity() == p) return;
+        LivingEntity hit = e.getEntity();
+        float left = hit.getHealth() - e.getNewDamage();
+        if (left <= 0 || left >= HAIRLINE_SHARE * hit.getMaxHealth() || !NicheActs.real(p) || !ExileSkills.has(p, HAIRLINE)) return;
+        e.setNewDamage(hit.getHealth());
     }
 }

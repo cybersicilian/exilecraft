@@ -19,6 +19,7 @@ import net.minecraft.world.entity.projectile.Snowball;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.FallingBlock;
 import net.minecraft.world.level.block.PointedDripstoneBlock;
 import net.minecraft.world.level.block.WebBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -34,11 +35,13 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  * Small knacks of the hand (#2421), each on one thing the player already does: Trapfinding's Cut Loose (a web breaks in
  * one swing), Spelunking's Stalactite Drop (strike hanging dripstone and it falls), Pest Control's Swatter (a book or
  * paper kills vermin in one swat) and Snowball Fights' Down the Collar (a snowball that hits a player leaves them
- * shivering).
+ * shivering) and Spelunking's Cave-In (strike a loose ceiling and it all comes down).
  */
 public final class KnackPerks {
     public static final String CUT_LOOSE = "trapfinding.cut_loose", STALACTITE_DROP = "spelunking.stalactite_drop",
-            SWATTER = "pest_control.swatter", DOWN_THE_COLLAR = "snowball_fights.down_the_collar";
+            SWATTER = "pest_control.swatter", DOWN_THE_COLLAR = "snowball_fights.down_the_collar", CAVE_IN = "spelunking.cave_in";
+    /** Cave-In: the most of a loose ceiling one strike brings down. */
+    static final int CAVE_IN_MAX = 32;
     static final TagKey<EntityType<?>> VERMIN = TagKey.create(Registries.ENTITY_TYPE,
             ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "vermin"));
     /** Cut Loose: a dig speed that takes any web in one swing, bare-handed (hardness 4 needs over 400). */
@@ -65,7 +68,9 @@ public final class KnackPerks {
     /** Stalactite Drop: a strike on hanging dripstone brings the whole stalactite down from its base, tip first to hurt. */
     private static void onStrike(PlayerInteractEvent.LeftClickBlock e) {
         if (e.getAction() != PlayerInteractEvent.LeftClickBlock.Action.START || !(e.getEntity() instanceof ServerPlayer p)
-                || !hanging(e.getLevel().getBlockState(e.getPos())) || !NicheActs.real(p) || !ExileSkills.has(p, STALACTITE_DROP)) return;
+                || !NicheActs.real(p)) return;
+        if (!hanging(e.getLevel().getBlockState(e.getPos()))) { caveIn(p, e.getPos(), e); return; }
+        if (!ExileSkills.has(p, STALACTITE_DROP)) return;
         ServerLevel level = p.serverLevel();
         BlockPos top = e.getPos();
         while (hanging(level.getBlockState(top.above()))) top = top.above();
@@ -80,6 +85,24 @@ public final class KnackPerks {
                 break;
             }
             at.move(Direction.DOWN);
+            s = level.getBlockState(at);
+        }
+        e.setCanceled(true);
+    }
+
+    /**
+     * Cave-In: a strike on a loose ceiling (sand, gravel, anything that falls) with open air under it brings the
+     * struck block and every loose block stacked above it down at once.
+     */
+    private static void caveIn(ServerPlayer p, BlockPos struck, PlayerInteractEvent.LeftClickBlock e) {
+        ServerLevel level = p.serverLevel();
+        BlockState s = level.getBlockState(struck);
+        if (!(s.getBlock() instanceof FallingBlock) || !FallingBlock.isFree(level.getBlockState(struck.below()))
+                || !ExileSkills.has(p, CAVE_IN)) return;
+        BlockPos.MutableBlockPos at = struck.mutable();
+        for (int n = 0; n < CAVE_IN_MAX && s.getBlock() instanceof FallingBlock; n++) {
+            FallingBlockEntity.fall(level, at, s);
+            at.move(Direction.UP);
             s = level.getBlockState(at);
         }
         e.setCanceled(true);
