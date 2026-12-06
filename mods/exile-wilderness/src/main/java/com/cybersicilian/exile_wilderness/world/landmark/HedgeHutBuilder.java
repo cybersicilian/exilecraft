@@ -116,7 +116,7 @@ final class HedgeHutBuilder {
                 : Blocks.WATER_CAULDRON.defaultBlockState().setValue(LayeredCauldronBlock.LEVEL, level));
         pl.loot(2, DECK + 1, -2, Blocks.BARREL.defaultBlockState().setValue(BlockStateProperties.FACING, Direction.UP), LOOT, rnd);
         Ruin.lectern(pl, 2, DECK + 1, 1, Direction.WEST, LandmarkLore.hedgeNotes(piece, RandomSource.create(piece.seed)));
-        pl.decor(STYLE, "desk", -2, DECK + 1, 1, Direction.EAST, rnd, Blocks.CRAFTING_TABLE.defaultBlockState());
+        pl.decor(STYLE, "desk", -2, DECK + 1, 1, Direction.EAST, rnd, Blocks.CARTOGRAPHY_TABLE.defaultBlockState());
         pl.decor(STYLE, "chair", -1, DECK + 1, 1, Direction.WEST, rnd, Blocks.SPRUCE_STAIRS.defaultBlockState());
         pl.furnish(STYLE, "shelf", -2, DECK + 3, -1, Direction.EAST, rnd);
         pl.decor(STYLE, "store", 1, DECK + 1, -2, null, rnd, Blocks.BARREL.defaultBlockState());

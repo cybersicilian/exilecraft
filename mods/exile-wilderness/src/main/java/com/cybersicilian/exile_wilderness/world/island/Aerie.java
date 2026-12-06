@@ -83,8 +83,8 @@ final class Aerie {
             }
         }
         pl.set(0, 8, 0, Blocks.LIGHTNING_ROD.defaultBlockState().setValue(LightningRodBlock.FACING, Direction.UP));
-        // Inside: the unlit bulb, a little moss, and the sky chest against the back wall, facing the door.
-        pl.set(0, 4, 0, Blocks.WEATHERED_COPPER_BULB.defaultBlockState());
+        // Inside: the old copper lamp housing (bulbs are cut), a little moss, and the sky chest against the back wall, facing the door.
+        pl.set(0, 4, 0, Blocks.WEATHERED_COPPER_GRATE.defaultBlockState());
         for (int i = 0; i < 3; i++) {
             if (rnd.nextBoolean()) {
                 pl.set(rnd.nextInt(5) - 2, 1, rnd.nextInt(4) - 1, Blocks.MOSS_CARPET.defaultBlockState());

@@ -23,11 +23,11 @@
     "barrel": [{"block": "minecraft:barrel", "fallback": true}],
     "stove": ["candlelight:deepslate_stove", {"block": "minecraft:smoker", "fallback": true}],
     "hearth": ["supplementaries:fire_pit", {"block": "minecraft:campfire", "fallback": true}],
-    "pot": ["farmersdelight:cooking_pot", {"block": "minecraft:cauldron", "fallback": true}],
+    "pot": ["farmersdelight:cooking_pot", {"block": "exile_core:cauldron", "fallback": true}],
     "bell": [{"block": "minecraft:bell", "fallback": true}],
     "anvil": [{"block": "minecraft:anvil", "fallback": true}],
-    "forge": [{"block": "minecraft:blast_furnace", "fallback": true}],
-    "workbench": [{"block": "minecraft:crafting_table", "fallback": true}],
+    "forge": [{"block": "exile_core:blast_furnace", "fallback": true}],
+    "workbench": [{"block": "exile_core:workbench", "fallback": true}],
     "tool_rack": ["amendments:tool_hook", {"block": "minecraft:smithing_table", "fallback": true}],
     "grindstone": [{"block": "minecraft:grindstone", "fallback": true}],
     "fletching": [{"block": "minecraft:fletching_table", "fallback": true}],
@@ -51,11 +51,11 @@
     "skull": ["amendments:skull_pile", "amendments:skull_candle_soul", {"block": "minecraft:skeleton_skull", "fallback": true}],
     "trophy": ["handcrafted:pillager_trophy", "handcrafted:vindicator_trophy", "handcrafted:evoker_trophy", {"block": "minecraft:skeleton_skull", "fallback": true}],
     "hay": [{"block": "minecraft:hay_block", "fallback": true}],
-    "trough": [{"block": "minecraft:cauldron", "fallback": true}],
+    "trough": [{"block": "exile_core:cauldron", "fallback": true}],
     "bones": [{"block": "minecraft:bone_block", "fallback": true}],
     "coffin": ["exile_legends:coffin", {"block": "minecraft:polished_blackstone_slab", "fallback": true}],
     "headstone": ["exile_legends:headstone", {"block": "minecraft:polished_blackstone_wall", "fallback": true}],
-    "flask_shelf": ["supplementaries:jar_tinted", {"block": "minecraft:brewing_stand", "fallback": true}],
+    "flask_shelf": ["supplementaries:jar_tinted", {"block": "minecraft:decorated_pot", "fallback": true}],
     "pit": [{"block": "minecraft:magma_block", "fallback": true}]
   }
 }

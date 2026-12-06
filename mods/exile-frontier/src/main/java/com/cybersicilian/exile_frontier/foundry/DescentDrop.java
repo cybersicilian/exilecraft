@@ -58,10 +58,10 @@ public final class DescentDrop {
     private static final int HALF = 1;
     /** Pit depth under the plane, so a crouching player's eyes still cross it. */
     private static final int PIT = 3;
-    /** The landing pad, the glow you look down at through the hole: lit copper bulbs, Artificer work. */
-    static final BlockState PAD = FoundryBuilder.litBulb(Blocks.WAXED_COPPER_BULB);
+    /** The landing pad, the glow you look down at through the hole. */
+    static final BlockState PAD = FoundryBuilder.LAMP;
     /** The odd light in the shaft's rock wall. */
-    private static final BlockState WALL_LIGHT = FoundryBuilder.litBulb(Blocks.WAXED_WEATHERED_COPPER_BULB);
+    private static final BlockState WALL_LIGHT = FoundryBuilder.LAMP;
     /** Players in free fall down the shaft, for the trail and the landing. */
     private static final Set<UUID> FALLING = new HashSet<>();
 
