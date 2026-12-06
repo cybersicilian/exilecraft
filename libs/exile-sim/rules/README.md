@@ -21,7 +21,7 @@ Not part of the Gradle build. Homebrew's own Rust has no Wasm target:
 | `dice` | Every roll, a counter hash |
 | `simcore` | What every system shares ([docs/spacetime.md § The sim core](../../../docs/spacetime.md)): one clock model, the determinism harness (any cut of time, a trip through rows, a second run), the contract with the game, and the realm's towns from the economy's |
 | `econ`, `factory` | The economy's townsfolk and caravans, and factory lines nobody is near |
-| `story` | The story director ([#1756](https://github.com/cybersicilian/exilecraft/issues/1756)): a history's ledger in (`StoryWorld`), a plan of questlines out (`story::plan`, `plan_for` with a player's ties and memory). Its leads, arcs, tellings, checks, variety and order lines are ported; adapting open questlines, events and letters, ties and the pace are not yet |
+| `story` | The story director ([#1756](https://github.com/cybersicilian/exilecraft/issues/1756)): a history's ledger in (`StoryWorld`), a plan of questlines out (`story::plan`, `plan_for` with a player's ties and memory). Its leads, arcs, tellings, checks, variety and order lines are ported, and the pace (`story::pace`, the Java's `Pacing`); adapting open questlines, events and letters, and ties are not yet |
 
 A new system goes in as a `simcore::harness::Stepper`, passes the harness in `simcore/tests.rs`, and gets a row in
 `simcore::contract::SYSTEMS`. Rows are JSON text, so serde_json's `float_roundtrip` stays on; maths goes through
@@ -49,6 +49,11 @@ To write them again without Gradle, from libs/exile-rules:
     find src/main/java -name '*.java' > /tmp/srcs
     echo src/test/java/com/cybersicilian/exile/rules/story/StoryGolden.java >> /tmp/srcs
     javac -nowarn -d /tmp/rules @/tmp/srcs && java -cp /tmp/rules com.cybersicilian.exile.rules.story.StoryGolden
+
+`tests/fixtures/story/pace.jsonl.gz` is the pace's: 24 seeded years at one place, every call the Java's `Pacing` took
+(days seen, missed and counted twice, blows, troubles going on under one id, hurts, relief) with the tension after it
+and the pace's answers. `cargo test --test pace` replays them; `PaceGoldenTest` holds the Java. Compiled as above with
+`PaceGolden.java` added to the sources, `java -cp /tmp/rules com.cybersicilian.exile.rules.story.PaceGolden` writes it.
 
 The director's reasons for turning a telling down name refs as the Java's records print (`PersonRef[id=PersonId[v=5]]`),
 so `Ref`'s `Display` keeps that form.

@@ -3,9 +3,11 @@
 //! builds and checks each way it can be told, keeps the plan varied and wraps the strongest houses' crises in order
 //! lines. Pure and seeded: the same history, seed and ties give the same plan as the Java (`tests/story.rs`).
 //!
+//! [`pace`] is the one pace over people's doings (the Java's `Pacing`), held to traces the Java prints (`tests/pace.rs`).
+//!
 //! Not ported yet: adapting open questlines to the world as it changes (`Adapt`), events and letters (`Storyteller`,
-//! `Happenings`, `Circle`), ties and renown (`Bonds`, `Rivalries`, `Passings`), the pace (`Pacing`), delves and the
-//! facts' wording. The Java is still the truth for those.
+//! `Happenings`, `Circle`), ties and renown (`Bonds`, `Rivalries`, `Passings`), delves and the facts' wording. The Java
+//! is still the truth for those.
 
 mod arcs;
 mod build;
@@ -14,6 +16,7 @@ pub mod director;
 mod hooks;
 mod intrigues;
 mod legacies;
+pub mod pace;
 pub mod model;
 mod places;
 pub mod refs;

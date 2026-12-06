@@ -184,7 +184,7 @@ Every system that simulates the world, where it runs, and whether it moves. Move
 | Town links and trade planning | Commons `TownLinks.step` | day | no (paving does) | caravans only | #2326 |
 | Calendar, season of a place | Core `WorldCalendar`, rules `Reckoning`, `LocalSeason` | day | no | no | #2322 |
 | Town pace and tension | Legends `PaceHooks` | 100 ticks | no | no | with #2324 |
-| Story director, questlines | libs/exile-rules `story` (unused in play) | on demand | no | the director, golden (`story::plan`); adapt, events and letters, ties, pace not yet | #1756 |
+| Story director, questlines | libs/exile-rules `story` (unused in play) | on demand | no | the director (`story::plan`) and the pace (`story::pace`), golden; adapt, events and letters, ties not yet | #1756 |
 | Faction standing, squad payday | Legends, Command | events, daily | no | no | not yet: small, player-facing |
 | Via Romana travellers | Legends `RoadsManager` | daily plan, walkers near players | the walkers | no | not yet: the plan could ride with #2326 |
 | Weather hazards, pollution emitters, raids, invasions, wanderers, vermin, toll posts, hamlet raising | Core, Legends | ticks | **yes**: they place blocks and entities near players | no | stay in the sandbox; at most their slow ledgers (pollution decay, herd pressure) move |
@@ -209,8 +209,9 @@ fixtures the Java prints, before any Java is deleted.
    JSON runs in the module, and whether it also needs a Rust target is settled here. [#1756](https://github.com/cybersicilian/exilecraft/issues/1756)
    **The director is ported (2026-12-06):** `story` in the rules crate plans as the Java does (leads, arcs, tellings,
    checks, variety, order lines), held to 50 golden plans the Java prints at the realm goldens' snapshots
-   (`tests/story.rs`, `StoryGoldenTest`). Left: adapting open questlines, events and letters, ties and renown, the pace,
-   the module's reducer and view, Skald's IR interpreter, and moving Legends and Wilderness off the Java packages.
+   (`tests/story.rs`, `StoryGoldenTest`). **The pace too** (`story::pace`, 2026-12-06), held to 24 seeded years of
+   calls the Java's `Pacing` printed (`tests/pace.rs`, `PaceGoldenTest`). Left: adapting open questlines, events and
+   letters, ties and renown, the module's reducer and view, Skald's IR interpreter, and moving Legends and Wilderness off the Java packages.
 5. **Automation** (M): line hand-over, rates and stocks as rows, trade reading them. [#1757](https://github.com/cybersicilian/exilecraft/issues/1757)
    The database half is done (2026-12-04): the rules crate's `factory` (Manifold's `LineReplay` over a whole line) and
    `factory_hand` / `factory_take` in the economy module, run with each world's clock and shown on the economy page.
