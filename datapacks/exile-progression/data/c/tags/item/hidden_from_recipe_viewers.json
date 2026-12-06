@@ -38182,6 +38182,10 @@
       "required": false
     },
     {
+      "id": "minecraft:stonecutter",
+      "required": false
+    },
+    {
       "id": "minecraft:stray_spawn_egg",
       "required": false
     },

@@ -8819,10 +8819,7 @@
     {
       "id": "minecraft:stonecutter",
       "act": 0,
-      "change": "hook",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "change": "cut"
     },
     {
       "id": "minecraft:stray_spawn_egg",

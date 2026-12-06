@@ -52,6 +52,7 @@ public final class FiniteWorld {
         DrySpawners.init();
         NeverSpawns.init();
         RetiredStations.init();
+        MasonTable.init();
         DropFreeBuild.init();
         SaltLicks.init();
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(FiniteWorldTable.INSTANCE));

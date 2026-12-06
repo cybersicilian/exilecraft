@@ -22,8 +22,9 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 /**
  * Vanilla workstations the pack cuts but the world still places: village and ruin furnaces
- * (docs/progression/vanilla-rework.md s1-2), village smokers (the smoking station smokes, #2409) and the brewing
- * stands of churches, igloos and End ships (brewing is Exile Core alchemy). Placed ones stay as decor and job sites, but they never open (this), never work
+ * (docs/progression/vanilla-rework.md s1-2), village smokers (the smoking station smokes, #2409), stonecutters (the
+ * mason table cuts stone, #2411) and the brewing stands of churches, igloos and End ships (brewing is Exile Core
+ * alchemy). Placed ones stay as decor and job sites, but they never open (this), never work
  * ({@code mixin.RetiredFurnaceMixin}, {@code mixin.RetiredBrewingStandMixin}, so a funnel can't feed one either), and
  * using one shows where the work went. A station is retired by its block tag, so another mod's variant joins by tag.
  */
@@ -36,6 +37,10 @@ public final class RetiredStations {
     public static final TagKey<Block> SMOKERS = TagKey.create(Registries.BLOCK,
             ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "retired_smokers"));
 
+    /** Stonecutters that never cut again: the mason table's sides do (#2411). */
+    public static final TagKey<Block> STONECUTTERS = TagKey.create(Registries.BLOCK,
+            ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "retired_stonecutters"));
+
     /** A retired kind: its blocks, and the stations that do its work now (shown as a cue). */
     private record Retired(TagKey<Block> blocks, Supplier<List<ItemLike>> where) {}
 
@@ -43,9 +48,15 @@ public final class RetiredStations {
             new Retired(SmeltingRegistry.RETIRED,
                     () -> List.of(PotteryRegistry.KILN_HATCH.get(), SmeltingRegistry.BLAST_FURNACE.get())),
             new Retired(BREWING, () -> List.of(AlchemyRegistry.BENCH.get(), AlchemyRegistry.CAULDRON.get())),
-            new Retired(SMOKERS, RetiredStations::smokingStation));
+            new Retired(SMOKERS, RetiredStations::smokingStation),
+            new Retired(STONECUTTERS, () -> named("chipped", "mason_table")));
 
     private RetiredStations() {}
+
+    /** The item of that id, or nothing when its mod isn't loaded (then the kind is not retired: nothing does its work). */
+    private static List<ItemLike> named(String ns, String path) {
+        return BuiltInRegistries.ITEM.getOptional(ResourceLocation.fromNamespaceAndPath(ns, path)).map(i -> List.<ItemLike>of(i)).orElse(List.of());
+    }
 
     /** The smoking station where Let's Do Smoker is loaded, else the Cook's table. */
     private static List<ItemLike> smokingStation() {
@@ -70,7 +81,7 @@ public final class RetiredStations {
     }
 
     private static Retired kindOf(BlockState state) {
-        for (Retired r : ALL) if (state.is(r.blocks())) return r;
+        for (Retired r : ALL) if (state.is(r.blocks()) && !r.where().get().isEmpty()) return r;
         return null;
     }
 

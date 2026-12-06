@@ -58150,7 +58150,7 @@
       "change": "keep",
       "skill": "construction",
       "level": 5,
-      "station": "minecraft:stonecutter"
+      "station": "exile:masonry_table"
     },
     {
       "id": "copycats:copycat_glass_fluid_pipe",

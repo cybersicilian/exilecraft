@@ -93,6 +93,7 @@
     "FishingHookAccess",
     "StructureTemplateManagerAccess",
     "RetiredFurnaceMixin",
+    "MasonTableStonecutterMixin",
     "RetiredBrewingStandMixin",
     "RetiredHopperMixin",
     "TwilightPortalLitMixin",
