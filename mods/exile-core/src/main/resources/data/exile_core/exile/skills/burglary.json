@@ -46,7 +46,15 @@
           "text": "a drop of four blocks makes no noise and does no harm",
           "level": 5,
           "needs": "",
-          "how": "Works by itself: a drop of four blocks makes no noise and does no harm."
+          "how": "Works by itself: a drop of four blocks makes no noise and does no harm.",
+          "effects": [
+            {
+              "kind": "attribute",
+              "attribute": "minecraft:generic.safe_fall_distance",
+              "op": "add",
+              "value": 1.0
+            }
+          ]
         },
         {
           "id": "make_yourself_at_home",

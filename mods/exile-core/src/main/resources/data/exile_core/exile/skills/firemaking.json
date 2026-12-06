@@ -55,7 +55,19 @@
           "text": "cross fire and campfires without burning",
           "level": 25,
           "needs": "",
-          "how": "Works by itself: you cross fire and campfires without burning."
+          "how": "Works by itself: you cross fire and campfires without burning.",
+          "effects": [
+            {
+              "kind": "harm",
+              "damage": "minecraft:in_fire",
+              "value": 1.0
+            },
+            {
+              "kind": "harm",
+              "damage": "minecraft:campfire",
+              "value": 1.0
+            }
+          ]
         },
         {
           "id": "firebreak",

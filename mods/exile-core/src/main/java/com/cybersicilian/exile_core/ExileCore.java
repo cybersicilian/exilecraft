@@ -214,6 +214,8 @@ public final class ExileCore {
         com.cybersicilian.exile_core.skills.ThrownStones.init();   // a dropped stone: Pebble Drop, Distraction (#2421)
         com.cybersicilian.exile_core.skills.LichPerks.init();   // Lich: Chill Touch (#2421)
         com.cybersicilian.exile_core.skills.ResiliencePerks.init();   // Resilience: Callus (#2421)
+        com.cybersicilian.exile_core.skills.FirePerks.init();   // on fire: Pat It Out, Flare, Stop Drop and Roll (#2421)
+        com.cybersicilian.exile_core.skills.OddJobPerks.init();   // Strong Stomach, Shiny (#2421)
         com.cybersicilian.exile_core.skills.LoggingPerks.init();  // Logging hand perks: bark, timber, limbing (#2421)
         com.cybersicilian.exile_core.skills.ArcanaPerks.init();   // Arcana: hum, tingle, grounding, resonant soul, charged strike, pick early (#2421)
         game.addListener((AddReloadListenerEvent e) -> {

@@ -5,7 +5,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 `exile/perk_status/deferred.json` with their reason, and their tooltip says they are not in play yet.
 **Guided** counts perks whose tooltip names what they need and how to use them.
 
-**200 of 1194 perks live (16%), 994 waiting.**
+**207 of 1194 perks live (17%), 987 waiting.**
 
 | Area | Skill | Live | Perks | Guided |
 |---|---|---:|---:|---:|
@@ -32,14 +32,10 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | make | chemistry | 3 | 9 | 9 |
 | odd | afterglow | 0 | 5 | 5 |
 | odd | allergies | 0 | 5 | 5 |
-| odd | antivenom | 0 | 5 | 5 |
-| odd | bartering | 0 | 5 | 5 |
 | odd | bird_feeding | 0 | 5 | 5 |
-| odd | burglary | 0 | 5 | 5 |
 | odd | bushcraft | 0 | 5 | 5 |
 | odd | caravaneering | 0 | 5 | 5 |
 | odd | carousing | 0 | 5 | 5 |
-| odd | clumsiness | 0 | 5 | 5 |
 | odd | coaching | 0 | 5 | 5 |
 | odd | corrosion | 0 | 5 | 5 |
 | odd | curating | 0 | 5 | 5 |
@@ -51,11 +47,9 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | dodging | 0 | 5 | 5 |
 | odd | dyeing | 0 | 5 | 5 |
 | odd | eating | 0 | 5 | 5 |
-| odd | emberskin | 0 | 5 | 5 |
 | odd | falling | 0 | 5 | 5 |
 | odd | fencing | 0 | 5 | 5 |
 | odd | fermentation | 0 | 5 | 5 |
-| odd | firemaking | 0 | 5 | 5 |
 | odd | forgery | 0 | 5 | 5 |
 | odd | freeloading | 0 | 5 | 5 |
 | odd | gardening | 0 | 5 | 5 |
@@ -129,9 +123,14 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | werewolf | 0 | 15 | 15 |
 | odd | lich | 1 | 15 | 15 |
 | odd | vampire | 2 | 15 | 15 |
+| odd | antivenom | 1 | 5 | 5 |
+| odd | bartering | 1 | 5 | 5 |
 | odd | bounty_hunting | 1 | 5 | 5 |
+| odd | burglary | 1 | 5 | 5 |
+| odd | clumsiness | 1 | 5 | 5 |
 | odd | doing_time | 1 | 5 | 5 |
 | odd | fasting | 1 | 5 | 5 |
+| odd | firemaking | 1 | 5 | 5 |
 | odd | intimidation | 1 | 5 | 5 |
 | odd | masonry | 1 | 5 | 5 |
 | odd | resilience | 1 | 5 | 5 |
@@ -139,6 +138,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | sneaking | 1 | 5 | 5 |
 | odd | bomb_squad | 2 | 5 | 5 |
 | odd | bribery | 2 | 5 | 5 |
+| odd | emberskin | 2 | 5 | 5 |
 | odd | arson | 3 | 5 | 5 |
 | odd | plundering | 3 | 5 | 5 |
 | odd | grave_robbing | 4 | 5 | 5 |
