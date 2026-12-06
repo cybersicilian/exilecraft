@@ -53,6 +53,33 @@ public final class Scaling {
         return 1 + cfg.bossExtraPerPlayer() * (Math.max(1, players) - 1);
     }
 
+    /** Ordinary mobs count at most this many players near (docs/progression/balance.md § Multiplayer, #2476). */
+    public static final int PARTY_MOB_CAP = 4;
+    /** Per extra player near a spawn: health x(1 + this), so four players face x1.75. */
+    public static final double PARTY_MOB_HEALTH = 0.25;
+    /** Per extra player near a spawn: the pack grows by this share (+35% each, so x2.05 for four). */
+    public static final double PARTY_MOB_GROUP = 0.35;
+
+    /** The extra players an ordinary mob counts: the players near it at spawn, less one, capped at {@link #PARTY_MOB_CAP}. */
+    public static int partyExtras(int players) {
+        return Math.max(0, Math.min(PARTY_MOB_CAP, players) - 1);
+    }
+
+    /** Health factor for an ordinary mob spawned with this many players near (damage is never scaled). */
+    public static double partyMobHealth(int players) {
+        return 1 + PARTY_MOB_HEALTH * partyExtras(players);
+    }
+
+    /**
+     * How many extra mobs join one spawned with this many players near, for a uniform roll in [0, 1): the whole part of
+     * the pack's growth always, the fraction by chance, so a pack grows by {@link #PARTY_MOB_GROUP} per extra player on average.
+     */
+    public static int partyMobJoiners(int players, double unit) {
+        double extra = PARTY_MOB_GROUP * partyExtras(players);
+        int whole = (int) Math.floor(extra);
+        return whole + (unit < extra - whole ? 1 : 0);
+    }
+
     /** The act whose band contains this level (the lowest such act). */
     public static int actForLevel(int level) {
         for (int act = 0; act < ACT_BANDS.length; act++) if (level <= ACT_BANDS[act][1]) return act;

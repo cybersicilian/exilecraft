@@ -68,4 +68,16 @@ class ScalingTest {
         assertEquals(27, Inventory.slotsForAct(3));
         assertEquals(54, Inventory.slotsForAct(9));
     }
+
+    @Test
+    void partyMobsGrowWithPlayersNear() {
+        assertEquals(1.0, Scaling.partyMobHealth(1), 1e-9);
+        assertEquals(1.75, Scaling.partyMobHealth(4), 1e-9);
+        assertEquals(1.75, Scaling.partyMobHealth(9), 1e-9, "capped at four");
+        assertEquals(0, Scaling.partyMobJoiners(1, 0.0));
+        assertEquals(1, Scaling.partyMobJoiners(2, 0.34));
+        assertEquals(0, Scaling.partyMobJoiners(2, 0.36));
+        assertEquals(1, Scaling.partyMobJoiners(4, 0.99), "1.05 extra: one always");
+        assertEquals(2, Scaling.partyMobJoiners(4, 0.01));
+    }
 }
