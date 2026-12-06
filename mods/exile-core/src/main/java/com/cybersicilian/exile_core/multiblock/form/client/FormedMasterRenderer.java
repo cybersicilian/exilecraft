@@ -26,7 +26,7 @@ import net.minecraft.world.phys.AABB;
 /**
  * Draws a formed machine from its master (#2298): its formed model, turned with the machine about the controller, or,
  * for a machine with no model of its own, each replaced cell's original block where it stood, so it looks exactly like
- * its frame. The parts themselves are invisible.
+ * its frame. The parts themselves are invisible. What the machine holds is drawn after, by its {@link FormedDressings}.
  */
 public final class FormedMasterRenderer implements BlockEntityRenderer<FormedMasterBlockEntity> {
     private final BlockRenderDispatcher blocks;
@@ -46,6 +46,7 @@ public final class FormedMasterRenderer implements BlockEntityRenderer<FormedMas
             blocks.getModelRenderer().renderModel(pose.last(), buffers.getBuffer(Sheets.cutoutBlockSheet()), null, model,
                     1f, 1f, 1f, light, OverlayTexture.NO_OVERLAY);
             pose.popPose();
+            FormedDressings.draw(be, partial, pose, buffers, light, overlay);
             return;
         }
         BlockPos origin = be.getBlockPos();
@@ -59,6 +60,7 @@ public final class FormedMasterRenderer implements BlockEntityRenderer<FormedMas
             blocks.renderSingleBlock(state, pose, buffers, lit, OverlayTexture.NO_OVERLAY);
             pose.popPose();
         }
+        FormedDressings.draw(be, partial, pose, buffers, light, overlay);
     }
 
     /** The baked formed model, or null when there is none (or it failed to load) and the frame is drawn instead. */

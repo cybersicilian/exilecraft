@@ -43,6 +43,7 @@ public final class Seasons {
         LocalSky.installDayOfYear(Seasons::yearClock);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(Seasons::onHarvest);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(Seasons::onWildGrow);
+        com.cybersicilian.exile_core.food.WildHarvest.installSeasons(Seasons::seasonTag);   // wild patches' harvest (#2390)
     }
 
     /**

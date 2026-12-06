@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check that wild food plants follow the local season (#2361).
+"""Check that wild food plants and farmed crops follow the local season (#2361, #2390).
 
     python3 tools/progression/check_forage.py [--index DIR] [--list]
 
@@ -9,10 +9,17 @@ or a wild_* id), plus ALSO (wild bushes other ledgers carry). A plant follows th
 fertility tags (sereneseasons:{spring,summer,autumn,winter,year_round}_crops) name it: Serene Seasons cancels a
 tagged block's random tick out of its seasons (its MixinBlockStateBase), and Core's ModFertilityMixin reads the season
 where the block stands. The tags come from Serene Seasons' jar (its defaults: through --index, else the jar in
-$PACK_RUN/*/mods), every data pack (datapacks/*) and our mods' resources, with NeoForge's "remove" entries applied.
+$PACK_RUN/*/mods), every other mod jar beside it (Farmer's Delight, Expanded Delight and the like ship their own
+crops' tags), every data pack (datapacks/*) and our mods' resources, with NeoForge's "remove" entries applied.
 A #tag of another mod's jar is read only with --index; without it it covers nothing (a NOTE says so).
 
-Exits 1 when a wild food plant has no season tag and is not in ASEASONAL (plants of places with no seasons). Warns,
+Farmed crops (#2390) are the kept block rows of the food ledgers (FARM_LEDGERS) that are crops: a crop id (CROP_ID:
+*_crop, *_stem, budding_*, *_panicles, a non-wild *_plant or *_bush ...) or a planting gate (CROP_GATE: "planted",
+"Crop:", "plant seeds"), less crates, pots, seeds, saplings and wild patches (those are the wild plants above).
+
+Exits 1 when a wild food plant has no season tag and is not in ASEASONAL (plants of places with no seasons), or a
+farmed crop has none and is not in SEASONLESS_CROPS (the explicit year-round list: crops that never grow or grow
+where there are no seasons). Warns,
 without failing, when one is fertile in winter outside WINTER_OK (the rule: almost nothing fruits in winter,
 docs/seasons.md), and when a Dynamic Trees fruit species has no fruiting season (trees/exile_core/species, read by
 Core's SereneSeasonsSeasonProviderMixin). --list prints every wild food plant with its seasons.
@@ -24,11 +31,15 @@ import build
 from repo_paths import PACK_RUN
 
 LEDGERS = ("food.csv", "letsdo.csv", "nature.csv")
+FARM_LEDGERS = ("food.csv", "letsdo.csv")
 SEASONS = ("spring", "summer", "autumn", "winter")
 WILD_GATE = re.compile(r"\bwild\b|\bforag", re.I)
 WILD_ID = re.compile(r"^wild_|_bush\b|bush$|_shrub$|_plant$|_colony$")
 NOT_BLOCK = re.compile(r"_seeds?$")
 DROPPED = {"hide", "cut", "merge"}
+CROP_ID = re.compile(r"_crops?$|_crop_block$|_crop_body$|_stem$|panicles?$|^budding_|_on_rope$|_bush$|_plant$")
+CROP_GATE = re.compile(r"\bplanted\b|\bcrop\b\s*[:,]|plant (its |the )?seeds", re.I)
+NOT_CROP = re.compile(r"crate|potted|_pot$|sapling|seeds?$|planter|plant_bowl|^wild_|_leaves$|lattice")
 
 # Wild fruiting bushes the food ledger doesn't carry as blocks.
 ALSO = ("minecraft:sweet_berry_bush", "autumnity:foul_berry_bush", "autumnity:tall_foul_berry_bush")
@@ -41,7 +52,19 @@ ASEASONAL = {
 # Rows the id rule catches that are not wild food plants.
 NOT_PLANTS = {"bloomingnature:wild_sunflower": "a flower", "bloomingnature:wild_vines": "a vine",
               "bloomingnature:dry_bush": "dead scrub", "bloomingnature:dry_bush_tall": "dead scrub",
-              "kaleidoscope_cookery:wild_mushroom_rabbit_soup": "a dish"}
+              "kaleidoscope_cookery:wild_mushroom_rabbit_soup": "a dish",
+              "farmersdelight:rice_panicle": "an item; the crop block is rice_panicles"}
+# Farmed crops that need no season tag: they never grow (an attached stem only holds its fruit), or they grow where
+# Serene Seasons turns no year (the sea, the End, the Twilight Forest).
+SEASONLESS_CROPS = {
+    "fruitsdelight:attached_hamimelon_stem": "an attached stem never grows (vanilla's attached stems are untagged too)",
+    "goetydelight:attached_ectoplasmic_melon_stem": "an attached stem never grows",
+    "garnished:dulse_kelp_plant": "underwater kelp",
+    "garnished:vermilion_kelp_plant": "underwater kelp",
+    "garnished:small_chorus_plant": "the End",
+    "twilightdelight:fiddlehead_clump*": "the Twilight Forest",
+    "twilightdelight:mushgloom_colony": "the Twilight Forest",
+}
 # Wild food plants that may fruit in winter (year-round mushrooms).
 WINTER_OK = {"farmersdelight:brown_mushroom_colony", "farmersdelight:red_mushroom_colony"}
 
@@ -64,6 +87,20 @@ def wild_plants():
     return out
 
 
+def farmed_crops():
+    """id -> ledger, for every farmed crop block the food ledgers keep (not wild patches: wild_plants has those)."""
+    out = {}
+    for name in FARM_LEDGERS:
+        for r in csv.DictReader(open(os.path.join(build.ROOT, "docs/progression/ledger", name), encoding="utf-8")):
+            i = r["item"]
+            if r["kind"] != "block" or r["change"] in DROPPED or ":" not in i or i in NOT_PLANTS:
+                continue
+            path = i.split(":", 1)[1]
+            if not NOT_CROP.search(path) and (CROP_ID.search(path.replace("*", "")) or CROP_GATE.search(r["gate"])):
+                out[i] = name
+    return out
+
+
 def entries(obj, key):
     return [v if isinstance(v, str) else v.get("id", "") for v in obj.get(key, [])]
 
@@ -72,15 +109,23 @@ def jar_defaults(idx):
     """Serene Seasons' own tag files, as {season: (values, removes)}."""
     if idx:
         return {s: (sorted(idx["tags"].get(f"sereneseasons:block/{s}_crops", ())), []) for s in SEASONS + ("year_round",)}
-    jars = sorted(glob.glob(os.path.join(PACK_RUN, "*/mods/SereneSeasons-*.jar")))
+    jars = sorted(glob.glob(os.path.join(PACK_RUN, "*/mods/SereneSeasons-*.jar")), key=os.path.getmtime)
     if not jars:
         print("NOTE no Serene Seasons jar under PACK_RUN and no --index: its default tags are not read")
         return {}
-    out = {}
-    with zipfile.ZipFile(jars[0]) as z:
-        for s in SEASONS + ("year_round",):
-            obj = json.loads(z.read(f"data/sereneseasons/tags/block/{s}_crops.json"))
-            out[s] = (entries(obj, "values"), entries(obj, "remove"))
+    out = {s: ([], []) for s in SEASONS + ("year_round",)}
+    # the newest install's mods folder: Serene Seasons' own tags and every other jar's sereneseasons tags
+    for jar in sorted(glob.glob(os.path.join(os.path.dirname(jars[-1]), "*.jar"))):
+        try:
+            with zipfile.ZipFile(jar) as z:
+                names = set(z.namelist())
+                for s in out:
+                    n = f"data/sereneseasons/tags/block/{s}_crops.json"
+                    if n in names:
+                        obj = json.loads(z.read(n))
+                        out[s][0].extend(entries(obj, "values")); out[s][1].extend(entries(obj, "remove"))
+        except (zipfile.BadZipFile, ValueError) as e:
+            print(f"NOTE {os.path.basename(jar)} not read: {e}")
     return out
 
 
@@ -135,6 +180,13 @@ def main(argv):
             errs.append(f"{i} ({src}): no season tag (sereneseasons:<season>_crops) and not in ASEASONAL")
         if "winter" in seasons and i not in WINTER_OK:
             warns.append(f"{i}: fertile in winter (not in WINTER_OK)")
+    crops = {i: src for i, src in farmed_crops().items() if i not in plants}
+    for i, src in sorted(crops.items()):
+        seasons = [s for s in SEASONS if fertile(i, resolved[s])]
+        if "--list" in argv:
+            print(f"  {i:48} {','.join(seasons) or '-':28} {src} (farmed)")
+        if not seasons and i not in SEASONLESS_CROPS:
+            errs.append(f"{i} ({src}, farmed): no season tag (sereneseasons:<season>_crops) and not in SEASONLESS_CROPS")
     for p in sorted(glob.glob(os.path.join(SPECIES, "*.json"))):
         d = json.load(open(p, encoding="utf-8"))
         if d.get("fruits") and "fruiting" not in d.get("seasonal_offsets", {}):
@@ -145,7 +197,7 @@ def main(argv):
         print("WARN", w)
     for e in errs:
         print("ERROR", e)
-    print(f"{len(plants)} wild food plants; {len(errs)} without a season; {len(warns)} warnings")
+    print(f"{len(plants)} wild food plants, {len(crops)} farmed crops; {len(errs)} without a season; {len(warns)} warnings")
     return 1 if errs else 0
 
 

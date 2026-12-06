@@ -69,6 +69,14 @@ public final class ExileFood {
             COMPONENTS.registerComponentType("cured", b -> b.persistent(com.mojang.serialization.Codec.unit(net.minecraft.util.Unit.INSTANCE))
                     .networkSynchronized(net.minecraft.network.codec.StreamCodec.unit(net.minecraft.util.Unit.INSTANCE)));
 
+    /**
+     * The mercury and arsenic a food carries out of smog ({@link GrownWhere}, #2385). Read by #981 for the body, the tell
+     * and the cure; tainted stacks merge keeping the worse load ({@link FoodStacks}).
+     */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<com.cybersicilian.exile.rules.Toxins.Load>> TOXINS =
+            COMPONENTS.registerComponentType("toxins",
+                    b -> b.persistent(GrownWhere.LOAD_CODEC).networkSynchronized(GrownWhere.LOAD_STREAM));
+
     /** The food system's player state; kept through death like PlayerData. */
     public static final Supplier<AttachmentType<FoodState>> STATE =
             ATTACHMENTS.register("food", () -> AttachmentType.serializable(FoodState::new).copyOnDeath().build());
@@ -115,9 +123,11 @@ public final class ExileFood {
         COMPONENTS.register(modBus);
         ATTACHMENTS.register(modBus);
         LOOT_FUNCTIONS.register(modBus);
+        GrownWhere.LOOT_MODIFIERS.register(modBus);
         com.cybersicilian.exile_core.food.campfire.CampfireRegistry.init(modBus);
         Beverages.init(modBus);
         com.cybersicilian.exile_core.food.husbandry.Livestock.init(modBus);
+        com.cybersicilian.exile_core.food.pickle.PickleRegistry.init(modBus);
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
                 e.accept(COOKS_TABLE_ITEM.get());

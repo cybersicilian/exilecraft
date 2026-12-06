@@ -107,10 +107,10 @@
         {
           "id": "curing_chamber",
           "name": "Curing Chamber",
-          "text": "cured cuts left on the larder age: a grade for each further 7 cool days, up to 2",
+          "text": "cured cuts and cheese wheels left on a larder age: a grade for each further 7 cool days, up to 2",
           "level": 5,
           "needs": "a larder",
-          "how": "Hang cured cuts in a larder in cool rooms; each further 7 cool days adds a grade, up to 2."
+          "how": "Hang cured cuts or cheese wheels on a larder in a cool room; each further 7 cool days adds a grade, up to 2 (a wheel counts from its first cool day)."
         },
         {
           "id": "clamp_storage",

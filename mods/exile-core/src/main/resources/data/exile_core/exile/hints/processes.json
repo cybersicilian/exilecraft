@@ -42,6 +42,12 @@
     "text": "exile_core.hint.process.grow_room",
     "tooltip": true
   },
+  "pickling": {
+    "trigger": "look",
+    "match": "exile_core:crock|exile_core:pickling_crock",
+    "text": "exile_core.hint.process.pickling",
+    "tooltip": true
+  },
   "larder": {
     "trigger": "look",
     "match": "exile_core:larder",

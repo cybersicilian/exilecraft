@@ -200,6 +200,26 @@
     {
       "id": "#culturaldelights:seasons/autumn_crops",
       "required": false
+    },
+    {
+      "id": "expandeddelight:peanut_crop",
+      "required": false
+    },
+    {
+      "id": "ubesdelight:ube_crop",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:eggplants",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:white_eggplants",
+      "required": false
+    },
+    {
+      "id": "trailandtales_delight:budding_crystal_crabapple",
+      "required": false
     }
   ]
 }

@@ -67,6 +67,28 @@ class CuringTest {
     }
 
     @Test
+    void cheeseAgesFromItsFirstCoolDayWithThePerkOnly() {
+        assertEquals(0, Curing.agedCheeseGrades(30, false), "no perk, no grades");
+        assertEquals(0, Curing.agedCheeseGrades(6, true));
+        assertEquals(1, Curing.agedCheeseGrades(7, true), "no cure first: seven cool days age a wheel");
+        assertEquals(2, Curing.agedCheeseGrades(14, true));
+        assertEquals(2, Curing.agedCheeseGrades(100, true));
+    }
+
+    @Test
+    void theMarkNamesTheNextStep() {
+        assertEquals(3, Curing.nextStep(1, false, false), "an uncured cut waits for its cure");
+        assertEquals(0, Curing.nextStep(3, false, false), "cured, and no perk: nothing more comes");
+        assertEquals(10, Curing.nextStep(3, false, true));
+        assertEquals(17, Curing.nextStep(12, false, true));
+        assertEquals(0, Curing.nextStep(17, false, true), "fully aged");
+        assertEquals(7, Curing.nextStep(0, true, true), "a wheel has no cure step");
+        assertEquals(14, Curing.nextStep(8, true, true));
+        assertEquals(0, Curing.nextStep(14, true, true));
+        assertEquals(0, Curing.nextStep(2, true, false));
+    }
+
+    @Test
     void curedFoodKeepsLongerAndIsSafeRaw() {
         Spoilage.Shelf raw = Spoilage.FoodGroup.RAW_MEAT.shelf();
         Spoilage.Shelf cured = Curing.curedShelf(raw);

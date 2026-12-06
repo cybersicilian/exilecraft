@@ -1,0 +1,34 @@
+{
+  "_comment": "Produce that pickles in a crock of brine (#980, docs/food-systems.md: cucumbers, onions, cabbage, eggs and fish). Pickled food keeps x6 (Spoilage.Preservation.PICKLED).",
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:crops/cucumber",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:cucumber",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:onion",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:cabbage",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:cabbage_leaf",
+      "required": false
+    },
+    {
+      "id": "#c:eggs",
+      "required": false
+    },
+    {
+      "id": "#c:foods/raw_fish",
+      "required": false
+    }
+  ]
+}

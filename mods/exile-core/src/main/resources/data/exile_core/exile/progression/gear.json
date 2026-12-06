@@ -1679,6 +1679,11 @@
       "level": 1
     },
     {
+      "id": "exile_core:curing_chamber",
+      "act": 2,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:cypress_crafting_stump",
       "act": 0,
       "change": "keep"
@@ -2108,6 +2113,11 @@
     {
       "id": "exile_core:pick_head_mould",
       "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:pickling_crock",
+      "act": 1,
       "change": "keep"
     },
     {

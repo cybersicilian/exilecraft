@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.food.larder;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.food.ExileFood;
 import com.cybersicilian.exile_core.part.FacingEntityBlock;
 import com.mojang.serialization.MapCodec;
@@ -24,8 +25,9 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.Shapes;
 
 /**
- * The larder (docs/food-systems.md § The slice, #706): a curing frame with four bone hooks. Use a salted raw cut on it
- * to hang it; use it with an empty hand to take down the most-cured cut. The cure itself is {@link LarderBlockEntity}'s.
+ * The larder (docs/food-systems.md § The slice, #706): a curing frame with four bone hooks. Use a salted raw cut or a
+ * cheese wheel (#2362) on it to hang it; use it with an empty hand to take down the most-cured cut. The cure itself is
+ * {@link CuringRack}'s, kept by {@link LarderBlockEntity}.
  * Anything else in hand passes through (a block still places against it).
  */
 public final class LarderBlock extends FacingEntityBlock {
@@ -50,9 +52,10 @@ public final class LarderBlock extends FacingEntityBlock {
     @Override
     protected ItemInteractionResult useItemOn(ItemStack held, BlockState state, Level level, BlockPos pos, Player player,
                                               InteractionHand hand, BlockHitResult hit) {
-        if (!LarderBlockEntity.hangable(held)) return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+        if (!CuringRack.hangable(held)) return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
         if (level.isClientSide) return ItemInteractionResult.SUCCESS;
         if (!(level.getBlockEntity(pos) instanceof LarderBlockEntity larder) || !larder.hang(held)) {
+            if (player instanceof ServerPlayer sp) Cue.no(sp, pos);   // every hook full: the knock
             return ItemInteractionResult.CONSUME;
         }
         level.playSound(null, pos, SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 0.8f, 0.9f);

@@ -5,6 +5,7 @@ import com.cybersicilian.exile.rules.GrowRoom.Place;
 import com.cybersicilian.exile.rules.GrowRoom.Spec;
 import com.cybersicilian.exile.rules.GrowRoom.Test;
 import com.cybersicilian.exile.rules.GrowRoom.Verdict;
+import com.cybersicilian.exile.rules.RoomSummary;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.hints.ExileHints;
@@ -56,6 +57,8 @@ import net.neoforged.neoforge.event.level.BlockEvent;
  *   <li>{@link #holds}: asked from {@code FieldWater.onPre}; scans only where the sky fails the crop, as frost does.</li>
  *   <li>{@link #greenhouse}: Serene Seasons' greenhouse test ({@code SeasonalCropGrowthHandlerMixin}); an
  *   out-of-season crop in a lit room grows as in season.</li>
+ *   <li>{@link #cleanAir}: the clean greenhouse (Act 7, #2385), a room that passes SEALED and FILTERED; asked by
+ *   {@code PollutionEvents.onCropGrow} (no smog slow-down) and {@code food.GrownWhere} (no toxin stamp).</li>
  * </ul>
  * Verdicts are cached per 4x4x4 cell for {@link RoomClimates#REFRESH_TICKS}, so a field scans its room a few times a
  * minute. A failing crop shows the players near it a ghost of what the room lacks ({@code shows}), as the clean room
@@ -72,7 +75,8 @@ public final class GrowRooms extends SimpleJsonResourceReloadListener {
     private static final Set<Test> LIT = Set.copyOf(EnumSet.of(Test.LIT));
 
     private record Key(ResourceKey<Level> dim, long cell, Set<Test> needs) {}
-    private record Cached(long at, Verdict verdict) {}
+    /** A verdict and whether the room was closed at all: only a closed room that fails shows its ghost for clean air. */
+    private record Cached(long at, Verdict verdict, boolean enclosed) {}
 
     private volatile Spec spec = Spec.DEFAULT;
     private volatile Set<ResourceLocation> sunless = Set.of(
@@ -124,6 +128,18 @@ public final class GrowRooms extends SimpleJsonResourceReloadListener {
         return INSTANCE.cached(server, crop, LIT).verdict.passes();
     }
 
+    /**
+     * Is the crop at {@code crop} in a clean greenhouse: a room that passes SEALED and FILTERED ({@link GrowRoom#CLEAN_AIR})?
+     * Asked only where the air is polluted, so clean country scans nothing. When a closed room fails and the verdict is
+     * fresh, the players near see the ghost of what it lacks (an iron door, an encased fan); an open field shows none.
+     */
+    public static boolean cleanAir(ServerLevel level, BlockPos crop) {
+        Cached c = INSTANCE.cached(level, crop, GrowRoom.CLEAN_AIR);
+        if (c.verdict.passes()) return true;
+        if (c.enclosed && c.at == level.getGameTime()) INSTANCE.cueFailure(level, crop, c.verdict.failed().orElseThrow());
+        return false;
+    }
+
     /** The grow room verdict for the room around {@code pos}, fresh, for the tests {@code needs} (commands, tests). */
     public static Verdict judge(Level level, BlockPos pos, Set<Test> needs) {
         return GrowRoom.judge(RoomSummaries.around(level, pos), needs, INSTANCE.spec, CleanRooms.INSTANCE.spec());
@@ -146,7 +162,9 @@ public final class GrowRooms extends SimpleJsonResourceReloadListener {
         long now = level.getGameTime();
         Cached c = cache.get(key);
         if (c == null || now - c.at >= RoomClimates.REFRESH_TICKS || now < c.at) {
-            c = new Cached(now, judge(level, pos, needs));
+            RoomSummary room = RoomSummaries.around(level, pos);
+            Verdict v = GrowRoom.judge(room, needs, spec, CleanRooms.INSTANCE.spec());
+            c = new Cached(now, v, room != null && room.climate().enclosed());
             cache.put(key, c);
         }
         return c;

@@ -27,6 +27,9 @@ public final class GrowRoom {
         public String id() { return name().toLowerCase(); }
     }
 
+    /** The clean greenhouse's needs (Act 7, #2385): sealed and filtered, so smog neither slows nor taints a crop. */
+    public static final Set<Test> CLEAN_AIR = Set.copyOf(EnumSet.of(Test.SEALED, Test.FILTERED));
+
     /**
      * @param floorPerLamp floor columns one grow light covers (16: a 4x4 patch per lamp)
      * @param minSkyLight  sky light at the crop below which the sky fails it (underground, low sun)

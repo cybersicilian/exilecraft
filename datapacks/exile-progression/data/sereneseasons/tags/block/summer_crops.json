@@ -204,6 +204,54 @@
     {
       "id": "#culturaldelights:seasons/summer_crops",
       "required": false
+    },
+    {
+      "id": "expandeddelight:peanut_crop",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:sweet_potato_crop",
+      "required": false
+    },
+    {
+      "id": "ubesdelight:lemongrass_crop",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:cucumbers",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:eggplants",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:white_eggplants",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:budding_beans",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:rope_beans",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:stick_beans",
+      "required": false
+    },
+    {
+      "id": "goetydelight:ectoplasmic_melon_stem",
+      "required": false
+    },
+    {
+      "id": "trailandtales_delight:budding_lantern_fruit",
+      "required": false
+    },
+    {
+      "id": "trailandtales_delight:lantern_fruits",
+      "required": false
     }
   ]
 }

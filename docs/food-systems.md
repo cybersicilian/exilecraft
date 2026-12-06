@@ -33,7 +33,7 @@ The core is deep, and most of it is built. This proposal does not rebuild any of
 | # | Part of the loop | Gap | Why it matters |
 | --- | --- | --- | --- |
 | 1 | Keeping | **No place to cure meat.** Salting is a grid recipe (x3); the larder the kitchen table promised (#706) was never built, and the Cooking skill's Curing Chamber perk had no verb. | Autumn's work in the calendar is Salting. Without a cure, a winter larder is salt and luck, and cured meat (ham, fish) has no skeuomorphic home. |
-| 2 | Keeping | **Pickling is a number with no act.** `Spoilage.Preservation.PICKLED` (x6) exists, but nothing stamps it; vinegar has no preserving job (#980). | Vegetables and fruit have no long keep apart from cold. |
+| 2 | Keeping | **Pickling is a number with no act** (built, #980: the pickling crock stamps `Preservation.PICKLED`, x6). | Vegetables and fruit have no long keep apart from cold. |
 | 3 | Getting | **Husbandry gives produce without care** (#316 is designed, not built; the trough-first cut is built, #2357). Livestock milk, lay and shear whether fed or not. | Ian wants husbandry; animals are scenery with drops. |
 | 4 | Getting | **Wild food does not follow the season** (built, #2361). Crops do, migrants do, fish do; berry bushes, nut trees and wild greens fruit all year. | Foraging is the Act 0 road to food and should be seasonal like everything else. |
 | 5 | Cooking | **Most vessels still open menus:** the pot is by hand (#704), the keg, kettle and barrels are not (#498, #1097). | Rule 4, skeuomorphic first. |
@@ -54,13 +54,13 @@ One verb per piece, each in its act. Small additions that plug into systems alre
 | Piece | Verb | Act | Plugs into | Issue |
 | --- | --- | --- | --- | --- |
 | **Larder** | **cure** | 0 | Salting (`SaltRecipe`), rooms (`RoomClimates`), `Cooking.dishCooked`, the Curing Chamber perk | #706 (built, § The slice) |
-| Pickling crock | **pickle** | 1 | Crocks (`PotteryStorageBlock`), vinegar from fermenting, `Preservation.PICKLED` | #980 |
+| Pickling crock | **pickle** | 1 | Crocks (`PotteryStorageBlock`), vinegar from fermenting, `Preservation.PICKLED` | #980 (built) |
 | Feeding trough and produce | **tend** | 0-1 | Animal Feeding Trough (in the pack), #316's genome | #2357 (Ian: trough first), #316 |
 | Wild food in season | **forage** | 0 | Serene Seasons' crop tags on wild plants, the local season | #2361 |
 | Vessels by hand: keg, kettle, barrel | **stir and serve** | 1-2 | `HandFed`, `Vessels`, `VesselRenderer` | #498, #1097 |
 | Signature Dish, Master Chef | **name a dish** | 3+ | `TableEffects`, the Cook's Table | #1822 |
 | Twelve table effects by cuisine | (each its own work verb) | 1-4 | `TableEffects`, `refine_foods.py` | #2191 |
-| Aged cheese on the larder | **age** | 1 | The larder; Expanded Delight's cheese wheels | #2362 |
+| Aged cheese on the larder | **age** | 1 | The larder; Expanded Delight's cheese wheels (built) | #2362 |
 | Tastes by species | **savour** | 0 | `FoodState`, `Cuisine`, the species table | #1791 (Ian: by species) |
 | ~~Diet tell~~ | | | | Ian: no; the XP multiplier stays the only effect |
 
@@ -71,15 +71,24 @@ One verb per piece, each in its act. Small additions that plug into systems alre
   cut of #316: produce follows care.
 - **Forage in season.** Wild bushes, nut trees and wild greens carry Serene Seasons' fertility tags, so they fruit in
   their months like crops: greens in spring, berries in summer, nuts and fruit in autumn, almost nothing in winter. Only
-  tags and a check script; no new block.
+  tags and a check script; no new block. A static wild patch (the `wild_*` patches, which never grow) broken out of its
+  local season gives its seed or plant, not its food (#2390, `exile_core:wild_in_season`, Core's `WildHarvest`). Every
+  farmed crop of the food ledgers carries a season tag too, or sits on the check's explicit seasonless list
+  (`tools/progression/check_forage.py`, #2390). Out of season a farmed crop stops (Ian's card, design call 24); a lit grow room or a glass greenhouse
+  still grows it.
 - Hunting and fishing stay as they are.
 
 ### Keeping it
 
 - **Cure (the larder, built).** See § The slice.
-- **Pickle.** Vinegar and produce in a lidded crock pickle in a few days (x6, the rules' number). Cucumbers, onions,
-  cabbage, eggs and fish. #980 carries it with the other preservatives (lye, saltpeter).
-- **Age cheese.** A cheese wheel on the larder's shelf gains grades with the Curing Chamber perk, as cured cuts do.
+- **Pickle (the pickling crock, built, not yet booted).** Vinegar poured into an empty crock makes brine (a bottle
+  covers 4 pieces, a crock holds 16 of one kind); produce goes in, the lid goes on when the brine is used up or by
+  hand, and 3 sealed days later an empty hand takes the batch out, keeping x6, safe raw (`Pickling`, `food/pickle/`).
+  Any room will do: the vinegar keeps it, where the larder needs the cold. Cucumbers come out pickles, eggs pickled
+  eggs; onions, cabbage and raw fish stay themselves, marked pickled (`#exile_core:picklable`). Saltpeter's pink cure
+  is proposed and lye has no food job (design-calls-food 21-23).
+- **Age cheese (built, #2362).** A cheese wheel hangs on a larder hook in a net and gains grades with the Curing
+  Chamber perk, as cured cuts do (§ The slice).
 
 ### Cooking
 
@@ -135,12 +144,41 @@ rule, the parlour by #2357's fed-today rule, and the hydroponic bay answers #235
   - it counts as a **campfire-tier dish** for variety and the stomach.
 - **Curing Chamber (Cooking 5 perk).** A cured cut left hanging keeps curing: each further 7 cool days adds a grade,
   up to two. Ham hung through a winter comes down better than it went up.
+- **Aged cheese (#2362).** A cheese wheel (`#exile_core:ageable_cheese`: Expanded Delight's cow and goat wheels,
+  Brewin' and Chewin's scarlet wheel) hangs on a hook in a net, a little lower than a cut and still. It is not salted
+  and needs no cure, so it is never marked Cured and pays no XP; it only ages. With the perk each 7 cool days from the
+  first add a grade to its own, up to two; without it, it comes down as it went up (its batch day settled for the
+  rooms it hung in).
+- **How far (#2363).** Looking at a larder shows one mark per filled hook on the look-at panel: the cut's icon, then
+  its cool days over its next step's (`2/3d` to the cure; with the perk `5/10d` to the next aged grade). With no step
+  left it shows the days alone; a cured cut is green. The figures are the server's, so they fit the looker's perk.
+  A full larder knocks.
 - **Recipe:** two logs over two bones (the hooks), at the stump. Placeholder art (spruce posts, chain hooks)
   until the block-art pass.
 - It joins the kitchen as `storage`, and the kitchen workroom.
 
-Code: `libs/exile-rules/.../Curing.java` (the rules, unit-tested), `food/larder/` (block, block entity, renderer),
-`FoodStacks` (the cured shelf and the safe raw food), `FoodClient` (the tooltip line).
+Code: `libs/exile-rules/.../Curing.java` (the rules, unit-tested), `food/larder/` (block, block entity, and
+`CuringRack`, the hooks both the larder and the chamber use), `food/client/LarderRenderer`, `FoodStacks` (the cured
+shelf and the safe raw food), `FoodClient` (the tooltip line), `compat/jade/CuringJade` (the marks).
+
+### The curing chamber (#2374, written)
+
+The larder's formed upper tier, **Act 2** (the form step's hammer is any hammer, Act 0-1; the chains' iron is Act 2's).
+Verb: **cure, at scale.** `exile/multiblocks/curing_chamber.json`: a walled room 5x5 and 4 high (mud or stone bricks,
+bricks, cobblestone, packed mud, planks or logs), a plank or slab roof whose centre log is the ridge beam (the
+controller), a kept door or doorway in the front, and a ceiling of nine chains over the 3x3 floor. Strike it with any
+hammer and it forms; no model, so the frame's own blocks are drawn.
+
+- **Point at a chain:** a salted cut or a wheel hangs on it (four to a chain, 36 in all, draft); an empty hand takes
+  down its most-cured cut; a full chain knocks. The cuts hang round the chain, drawn as the larder's.
+- **Same rule:** every chain is a `CuringRack`, brought up to today about every ten seconds in the room read under the
+  first chain, once a day. Cool days cure, the room and season decide, the perk ages.
+- **Unformed** (any block broken), every hook's cut drops under its chain, cured or settled as a larder's would.
+- The look-at marks show the chain you look at.
+
+Code: `food/larder/CuringChamber` (behaviour, registers itself), `ChamberRacks` (the chains in the machine's data),
+`food/client/CuringChamberRenderer` (a `FormedDressings` entry: what a formed machine holds, drawn over its frame),
+`CuringChamberGameTest` (forms, cures, unforms). Not yet compiled or GameTested.
 
 ## Seams
 
@@ -154,5 +192,5 @@ Code: `libs/exile-rules/.../Curing.java` (the rules, unit-tested), `food/larder/
 
 - #706 (larder, closed by the slice; the smoking station's XP moved to #1792), #980 (pickling and preservatives), #316 (husbandry; the trough first),
   #498 and #1097 (vessels), #1822 (Signature Dish), #2191 (table effects), #1791 (tastes), #1792 (kitchen follow-ups).
-- New: #2374 (formed curing chamber), #2357 (trough first), #2359 (late food), #2361 (forage in season), #2362 (aged cheese), #2363 (larder
+- New: #2374 (formed curing chamber), #2357 (trough first), #2359 (late food), #2361 (forage in season), #2390 (its harvest and farmed crops), #2362 (aged cheese), #2363 (larder
   follow-ups).

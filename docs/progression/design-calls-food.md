@@ -64,3 +64,66 @@ slice, the larder, is built (#706). Calls made by default (README rule 10); Ian'
     wart, fungi and cave vines (`crops/sunless`) never need lamps. Consequence, per Ian's "every place the sky fails":
     farmland crops in the Nether and Undergarden and under an opaque roof need a lit room. SEALED and FILTERED are
     written in the rule (they reuse the clean room) and wait for #2385.
+17. **Grow clean, built (#2385).** A room that passes the clean room's SEALED and FILTERED tests
+    (`GrowRoom.CLEAN_AIR`) is a clean greenhouse: smog neither slows its crops nor taints their food. Outside one, food
+    dropped by a taintable crop (`#exile_core:crops/taintable`) where the chunk's pressure is past 0.25 carries a
+    toxin load (`exile_core:toxins`): 6 mercury and 4 arsenic at full pressure, times the pressure, rounded up
+    (drafts, in `loot_modifiers/grown_where.json`). Choices made: the load is whole units so few distinct stacks
+    form; tainted stacks merge to the worse load and never into clean ones; seeds stay clean (only food drops are
+    stamped); only a closed room that fails shows a ghost of what it lacks, so open fields in smog show nothing.
+    Until #977 the metals split by these fixed amounts. The body, the tell and the cure stay #981's.
+18. **Wild patches' harvest and farmed crops' seasons, built (#2390).** Out of its local season a static wild patch
+    (seasonal tag, not year-round, and no random ticks: crops and bushes tick, so they stay `Seasons.onWildGrow`'s)
+    drops no food. Food is what the pack's food table knows (`FoodStacks.food`) or `c:foods`; planting stock is
+    `c:seeds` or any block item. Food that is not planting stock goes; food that is also planting stock (a wild carrot,
+    an onion) is cut to one, so the patch still gives something to plant; seeds, straw and the patch itself stay.
+    Farmed crops: most mods' jars already tag their crops; the pack adds where the jar is missing or disagrees with the
+    real crop and the wild patch's season (in `datapacks/exile-progression`, with the other farmed crops): peanut
+    summer and autumn (jar: spring only), sweet potato summer, ube autumn, garlic spring, lemongrass's base block spring
+    and summer like its leaf and stalk; Cultural Delights' crops (its `#culturaldelights:seasons/*` tags no longer
+    exist in its jar) cucumbers summer, eggplants summer and autumn, beans spring and summer; Trail and Tales' lantern
+    fruit summer, crystal crabapple autumn; Goety Delight's ectoplasmic melon stem summer like the melon. Attached
+    stems, kelp, End and Twilight Forest crops are on the check's seasonless list.
+19. **Aged cheese and the larder's marks (#2362, #2363 item 3).** A wheel hangs on a larder hook in a net rather
+    than a new shelf slot: one hook kind, one renderer, and the wheel's flat item sprite reads as a wheel in a net. It
+    never gets Cured and pays no XP; with the Curing Chamber perk each 7 cool days from its first add a grade to its own
+    stamp, up to two (the cut's numbers, no cure step: `Curing.agedCheeseGrades`). The tag
+    `exile_core:ageable_cheese` holds Expanded Delight's two wheels and Brewin' and Chewin's scarlet wheel (kept at
+    Act 4), all `required: false`. The readout is the look-at panel (Jade, `CuringJade`), icon first: each hook's cut
+    icon and `days/next step`, green when cured; the swaying cut stays the in-world cue for "still curing".
+20. **Curing chamber (#2374), Act 2.** A 5x5x4 room with a ceiling of nine chains, four hooks each (36 cuts, draft
+    `Curing.CHAMBER_HOOKS_PER_CHAIN = 4`), the ridge-beam log as controller, the door kept. Act 2 because forming
+    needs only a hammer (Act 0-1) and the issue's range starts at 2; the chains' iron sets it. No new climate: the
+    chamber cures by the room it makes (read under the first chain), so a stone chamber in a cellar cures all year
+    and a plank one in a summer field doesn't. Formed machines got a client hook, `FormedDressings`, to draw what
+    they hold over their frame (the chamber's cuts; reusable for a kiln's glow).
+21. **Pickling crock, built unbooted (#980).** No new block to craft: vinegar (`#exile_core:vinegar`, Cultural
+    Delights' bottle from the keg) poured into an empty plain crock makes it a pickling crock, and breaking one gives
+    the plain crock back. Brine is counted in pieces it covers: a bottle covers 4, a crock holds 16 of one kind (drafts,
+    `Pickling.COVER`, `Pickling.CAPACITY`). The lid goes on by itself when the brine is used up or the crock is full,
+    or with an empty hand; with the lid on, an empty hand takes the batch out once 3 sealed days have passed (draft
+    `Pickling.DAYS`) or shows the time dial. Pickling works in any room (the vinegar keeps it, not the cold), which is
+    its one job against the larder's cold cure. There is no lifting the lid early: breaking the crock gives the batch
+    back as it went in, its batch day settled at a crock's rate. Out of the brine the batch is stamped through
+    `Cooking.dishCooked` (Cooking XP, the cook's grade), keeps x6 (`Preservation.PICKLED`), is safe raw and at least
+    a campfire-tier dish (`Pickling.pickled`, the cure's rule). Cucumbers come out as Cultural Delights' pickle and
+    eggs as its pickled egg (`Pickling.BECOMES`); onions, cabbage and raw fish stay themselves, marked pickled
+    (`#exile_core:picklable`). Consequences: the keg's pickle and pickled-egg recipes
+    (`culturaldelights:aging/fermenting/{pickle,pickled_egg}`) become second routes; they stay as a `hook` (rule 9)
+    until the crock is booted, then are cut by recipe rule. Vinegar's ledger row is Act 2 (paced: travel-cuisines)
+    while the keg and its inputs (water, sugar, a brown mushroom) are Act 1; the default is to move vinegar to Act 1 so
+    pickling is the Act 1 verb this document gives it.
+22. **Saltpeter: the pink cure, proposed (#980).** Its one job: the longest keep, for meat only, on top of salt. A
+    salted raw meat cut rubbed with saltpeter (`#c:dusts/saltpeter`) at the stump is marked `exile_core:nitre`; cured
+    on the larder it keeps 16 times as long instead of 8 (draft `Curing.NITRE_KEEPS`). Fish takes no saltpeter. Not
+    built: it touches the larder lane (`Curing`, `LarderBlockEntity`) and `SaltRecipe`, so it lands after that lane.
+23. **Lye: no food job of its own.** Lye (potassium hydroxide, the leaching tub, #1120) keeps its job, soap. The
+    pack has no olives, and the one pretzel is an Act 4 kitchen dish, so lye-cured olives and pretzels would be new
+    content for no gap. Nixtamal is real chemistry with slaked lime (calcium hydroxide, also the leaching tub's, Act
+    0), not lye: the lean form is one recipe change, Cultural Delights' corn dough taking slaked lime (masa), proposed
+    rather than built. Neither preserves food, so #980's preserving verbs are salt, the cure and pickling (and
+    saltpeter, if Ian takes 22).
+24. **Farmed crops stop out of season (Ian's card, 2026-12-06, #2390 item 3).** Serene Seasons'
+    `out_of_season_crop_behavior = 1` in `pack/config/sereneseasons/fertility.toml`: a farmed crop out of its season
+    doesn't grow at all (it used to creep at 1/6). A lit grow room (#2382) or a glass greenhouse still grows it, so
+    winter farming is a reason to build one. Wild plants already stopped (call 15).

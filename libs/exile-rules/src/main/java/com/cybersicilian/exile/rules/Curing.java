@@ -5,8 +5,10 @@ package com.cybersicilian.exile.rules;
  * whole days it hangs in a cool room (cellar rate or colder); days in a warm or hot room cure nothing and age it at the
  * room's rate, as any container does. A cured cut keeps {@link #KEEPS} times as long as the raw cut, is safe to eat
  * raw and counts as a campfire-tier dish. With the Cooking skill's Curing Chamber perk a cured cut left hanging ages:
- * each further {@link #AGE_DAYS} cool days add a grade, up to {@link #MAX_AGED_GRADES}. Numbers marked draft are first
- * drafts (README rule 10), recorded in DESIGN-CALLS.
+ * each further {@link #AGE_DAYS} cool days add a grade, up to {@link #MAX_AGED_GRADES}. A cheese wheel hangs too (#2362):
+ * it is not salted and needs no cure, so it only ages, from its first cool day. The formed curing chamber (#2374) hangs
+ * {@link #CHAMBER_HOOKS_PER_CHAIN} on each of its chains by the same rule. Numbers marked draft are first drafts (README
+ * rule 10), recorded in docs/progression/design-calls-food.md.
  */
 public final class Curing {
     private Curing() {}
@@ -21,6 +23,8 @@ public final class Curing {
     public static final double AGE_DAYS = 7;
     /** Draft (Curing Chamber): the most grades ageing adds. */
     public static final int MAX_AGED_GRADES = 2;
+    /** Draft (curing chamber, #2374): hooks on each chain of a formed curing chamber. */
+    public static final int CHAMBER_HOOKS_PER_CHAIN = 4;
 
     /** Whether a room cures: cellar rate or colder. */
     public static boolean cool(Spoilage.Storage room) { return room.rate() <= Spoilage.Storage.CELLAR.rate(); }
@@ -58,7 +62,28 @@ public final class Curing {
     /** The grades ageing adds to a cured cut: none without the Curing Chamber perk or before the cure. */
     public static int agedGrades(double coolDays, boolean curingChamber) {
         if (!curingChamber || coolDays < CURE_DAYS) return 0;
-        return (int) Math.min(MAX_AGED_GRADES, Math.floor((coolDays - CURE_DAYS) / AGE_DAYS));
+        return aged(coolDays - CURE_DAYS);
+    }
+
+    /** The grades ageing adds to a cheese wheel (#2362): it needs no cure, so it ages from its first cool day; perk only. */
+    public static int agedCheeseGrades(double coolDays, boolean curingChamber) {
+        return curingChamber ? aged(coolDays) : 0;
+    }
+
+    private static int aged(double ageingDays) {
+        return (int) Math.min(MAX_AGED_GRADES, Math.floor(Math.max(0, ageingDays) / AGE_DAYS));
+    }
+
+    /**
+     * The cool days at which a hook's next step comes, for its look-at mark (#2363): the cure for an uncured cut, then,
+     * with the perk, each aged grade; 0 when nothing more comes (no perk, or fully aged). A wheel has no cure step.
+     */
+    public static int nextStep(double coolDays, boolean cheese, boolean curingChamber) {
+        if (!cheese && coolDays < CURE_DAYS) return (int) CURE_DAYS;
+        if (!curingChamber) return 0;
+        double start = cheese ? 0 : CURE_DAYS;
+        int grades = aged(coolDays - start);
+        return grades >= MAX_AGED_GRADES ? 0 : (int) Math.ceil(start + (grades + 1) * AGE_DAYS);
     }
 
     /** A cured cut's shelf: {@link #KEEPS} times the raw cut's; a food that never rots is unchanged. */

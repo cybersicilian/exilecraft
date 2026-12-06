@@ -114,16 +114,30 @@ Fields near a factory get slower and poison the cook. Moving the farm away works
 - The encased fan in the wall is the filter, as in the clean room. Its job is the same air; the player builds it once
   and knows it twice.
 
-**Code.**
+**Built (#2385, 2026-12-06; not yet compiled or booted).**
 
-- `GrowRoom` (above): the `CLEAN_AIR` need is SEALED + FILTERED.
-- `PollutionEvents.onCropGrow`: skip the penalty when `GrowRooms.cleanAir(level, pos)`.
-- `mods/exile-core/.../food/GrownWhere.java` (new): a global loot modifier on crop block loot. It stamps #981's
-  toxin component on food drops from a chunk past the taint line, unless the crop stood in a clean greenhouse. A loot
-  modifier catches hand harvest, Create's harvester and the field gantry (#2353) alike, since all of them roll the
-  crop's loot table.
-- The stamp's tooltip and tell are #981's (`FoodClient`). This piece adds no item and no block.
-- GameTest: the same wheat in a polluted chunk comes out stamped in the open and clean in a sealed, filtered room.
+- `Toxins` (rules, `ToxinsTest`): the load is whole units of mercury and arsenic. Past the taint line a harvest
+  carries `ceil(full × pressure)` of each: 6 mercury and 4 arsenic at full pressure (*drafts*), so just past the line
+  it is 2 and 2. At or under the line, or in a clean greenhouse, none. `Toxins.growth` gives a clean greenhouse full
+  growth. Until #977 the split between the metals is the spec's; then the chunk's own shares replace it.
+- `GrowRoom.CLEAN_AIR` = SEALED + FILTERED, judged by the clean room's own tests and numbers.
+- `GrowRooms.cleanAir(level, pos)`: the cached verdict (per 4x4x4 cell, as LIT). A closed room that fails shows the
+  players near the ghost of what it lacks (an iron door for SEALED, an encased fan for FILTERED, from
+  `grow_room.json`'s `shows`); an open field shows nothing.
+- `PollutionEvents.onCropGrow`: the room is asked only when smog would skip the tick; in a clean greenhouse it doesn't.
+- `food/GrownWhere.java`: the global loot modifier `exile_core:grown_where` (file
+  `data/exile_core/loot_modifiers/grown_where.json`, with `taint_line`, `mercury`, `arsenic`). It touches only blocks
+  in `#exile_core:crops/taintable` (`#minecraft:crops`, `#c:crops`, melon, sweet berries, cocoa) and only food drops,
+  so seeds stay clean. Clean country never scans a room. The load rides on the stack as the `exile_core:toxins`
+  component (`ExileFood.TOXINS`).
+- Stacking: two tainted stacks merge keeping the worse of each metal (`Toxins.Load.worse`, `FoodStacks.merge`); a
+  tainted stack never merges into a clean one.
+- GameTest `GrownWhereGameTest`: ripe potatoes in an open field drop tainted under heavy smog and clean in clean air.
+  The sealed, filtered room is covered in `ToxinsTest`; an in-world greenhouse GameTest needs Create's encased fan in
+  the test run.
+- #981 reads `ExileFood.TOXINS` (or `GrownWhere.load(stack)`) when food is eaten and adds it to the body with
+  `Toxins.Load.plus`; the tooltip, the tell and the charcoal cure are its own. Cooked dishes do not yet inherit their
+  ingredients' load; that is #981's too.
 
 ## Act 8: the End (a new place, no new rule)
 
