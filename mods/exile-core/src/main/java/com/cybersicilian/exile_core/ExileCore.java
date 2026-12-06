@@ -213,6 +213,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.skills.ArcheryPerks.init();   // Archery hit perks: headshots, snares (#2421)
         com.cybersicilian.exile_core.skills.ArcheryVolleys.init();   // Archery loose perks: Piercing, Rain, Stormfront (#2421)
         com.cybersicilian.exile_core.skills.GunneryPerks.init();   // Gunnery hit perks: Point Blank, Crippling Shot (#2421)
+        com.cybersicilian.exile_core.skills.MishapPerks.init();   // Falling, Bomb Squad, Cursed, Getting Ambushed perks (#2421)
         com.cybersicilian.exile_core.skills.ThrownStones.init();   // a dropped stone: Pebble Drop, Distraction (#2421)
         com.cybersicilian.exile_core.skills.LichPerks.init();   // Lich: Chill Touch (#2421)
         com.cybersicilian.exile_core.skills.ResiliencePerks.init();   // Resilience: Callus (#2421)

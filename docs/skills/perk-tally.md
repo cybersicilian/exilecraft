@@ -5,7 +5,7 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 `exile/perk_status/deferred.json` with their reason, and their tooltip says they are not in play yet.
 **Guided** counts perks whose tooltip names what they need and how to use them.
 
-**231 of 1194 perks live (19%), 963 waiting.**
+**236 of 1194 perks live (19%), 958 waiting.**
 
 | Area | Skill | Live | Perks | Guided |
 |---|---|---:|---:|---:|
@@ -39,19 +39,16 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | coaching | 0 | 5 | 5 |
 | odd | corrosion | 0 | 5 | 5 |
 | odd | curating | 0 | 5 | 5 |
-| odd | cursed | 0 | 5 | 5 |
 | odd | cybernetics | 0 | 5 | 5 |
 | odd | digging | 0 | 5 | 5 |
 | odd | dodging | 0 | 5 | 5 |
 | odd | dyeing | 0 | 5 | 5 |
 | odd | eating | 0 | 5 | 5 |
-| odd | falling | 0 | 5 | 5 |
 | odd | fencing | 0 | 5 | 5 |
 | odd | fermentation | 0 | 5 | 5 |
 | odd | forgery | 0 | 5 | 5 |
 | odd | freeloading | 0 | 5 | 5 |
 | odd | gardening | 0 | 5 | 5 |
-| odd | getting_ambushed | 0 | 5 | 5 |
 | odd | getting_lost | 0 | 5 | 5 |
 | odd | gift_giving | 0 | 5 | 5 |
 | odd | gliding | 0 | 5 | 5 |
@@ -115,11 +112,13 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | bounty_hunting | 1 | 5 | 5 |
 | odd | burglary | 1 | 5 | 5 |
 | odd | clumsiness | 1 | 5 | 5 |
+| odd | cursed | 1 | 5 | 5 |
 | odd | deep_breaths | 1 | 5 | 5 |
 | odd | disguise | 1 | 5 | 5 |
 | odd | doing_time | 1 | 5 | 5 |
 | odd | fasting | 1 | 5 | 5 |
 | odd | firemaking | 1 | 5 | 5 |
+| odd | getting_ambushed | 1 | 5 | 5 |
 | odd | improvised_armour | 1 | 5 | 5 |
 | odd | intimidation | 1 | 5 | 5 |
 | odd | masonry | 1 | 5 | 5 |
@@ -136,11 +135,12 @@ id is hooked in code or data (or it grants a count, or carries effect rows); the
 | odd | antivenom | 2 | 5 | 5 |
 | odd | bribery | 2 | 5 | 5 |
 | odd | emberskin | 2 | 5 | 5 |
+| odd | falling | 2 | 5 | 5 |
 | odd | spelunking | 2 | 5 | 5 |
 | odd | arson | 3 | 5 | 5 |
-| odd | bomb_squad | 3 | 5 | 5 |
 | odd | plundering | 3 | 5 | 5 |
 | odd | rotproof | 3 | 5 | 5 |
+| odd | bomb_squad | 4 | 5 | 5 |
 | odd | grave_robbing | 4 | 5 | 5 |
 | odd | bravery | 5 | 5 | 5 |
 | odd | commanding | 5 | 5 | 5 |
