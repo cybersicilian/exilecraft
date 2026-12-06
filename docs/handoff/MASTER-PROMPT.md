@@ -1,7 +1,7 @@
 # Master prompt: continue all of Exilecraft's open work
 
 Paste everything below the line, whole, into a fresh agent: Claude (Code, desktop or claude.ai) or ChatGPT (Codex or chat).
-It works cold. Snapshot of **2026-12-06**: 1,222 open issues, `main` at `83a8e2ab`. Whoever changes the picture below
+It works cold. Snapshot of **2026-12-06**: about 1,150 open issues after the clean-up (#2490), `main` at `83a8e2ab`. Whoever changes the picture below
 updates this file (and regenerates [open-issues-by-area.md](open-issues-by-area.md)).
 
 ---
@@ -82,9 +82,16 @@ Since 2026-12-05 most code has landed **not compiled**, by Ian's rule (§ 4). M1
 #1076, #564, #448, #1077. Do not settle Pyrrhium or Prismium before then.
 
 ### Waiting on Ian (ask, batched as question cards; never decide for him)
-#2093 (can biped bosses' legs break), #2077 (play a boss through `/exile trial`), #1971 (Skald laws), #1959 (throw the
-charges), #547 (perk-tree draft), #80 item 2 (sickness cures), #1600 (climate by latitude), #1328 (burrower eruptions),
+#2077 (play a boss through `/exile trial`), #1971 (Skald laws), #1959 (throw the
+charges), #547 (perk-tree draft), #80 item 2 (sickness cures), #1600 (climate by latitude), the calls in #2490,
 #2286 (Act 10 redraft), and the M1 build window.
+
+### Alongside every milestone: streamline (#2490)
+The 6 Dec audit ([docs/plans/streamline-2026-12-06.md](docs/plans/streamline-2026-12-06.md)) found 19 places where two
+or more mechanics do one job: the town economy twice, three machine-upgrade routes, six regard systems, many quest and
+bounty surfaces, and others. Before building in an area, read its merge row and build toward the one system, never a
+new parallel one. When code lands and only a look in play is left, close the issue and put its check on an area list
+(#2489 and the others the report names).
 
 ## 3. The loop for every task
 
